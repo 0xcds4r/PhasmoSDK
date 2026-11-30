@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_AimIK;
-
-struct alignas(8) RootMotion_FinalIK_AimController : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_AimIK* ik;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_AimController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
     float weight;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::unity::Transform* target;  // 0x30
+    Il2CppObject* target;  // 0x30
     float targetSwitchSmoothTime;  // 0x38
     float weightSmoothTime;  // 0x3c
     bool smoothTurnTowardsTarget;  // 0x40
@@ -42,23 +42,27 @@ struct alignas(8) RootMotion_FinalIK_AimController : ::pha::unity::MonoBehaviour
     float maxMagnitudeDelta;  // 0x48
     float slerpSpeed;  // 0x4c
     float smoothDampTime;  // 0x50
-    ::pha::unity::Vector3 pivotOffsetFromRoot;  // 0x54
+    Il2CppObject* pivotOffsetFromRoot;  // 0x54
+    uint8_t _pad_0x5c[0x4];
     float minDistance;  // 0x60
-    ::pha::unity::Vector3 offset;  // 0x64
+    Il2CppObject* offset;  // 0x64
+    uint8_t _pad_0x6c[0x4];
     float maxRootAngle;  // 0x70
     bool turnToTarget;  // 0x74
     uint8_t _pad_0x75[0x3];
     float turnToTargetTime;  // 0x78
     bool useAnimatedAimDirection;  // 0x7c
     uint8_t _pad_0x7d[0x3];
-    ::pha::unity::Vector3 animatedAimDirection;  // 0x80
-    uint8_t _pad_0x8c[0x4];
-    ::pha::unity::Transform* lastTarget;  // 0x90
+    Il2CppObject* animatedAimDirection;  // 0x80
+    uint8_t _pad_0x88[0x8];
+    Il2CppObject* lastTarget;  // 0x90
     float switchWeight;  // 0x98
     float switchWeightV;  // 0x9c
     float weightV;  // 0xa0
-    ::pha::unity::Vector3 lastPosition;  // 0xa4
-    ::pha::unity::Vector3 dir;  // 0xb0
+    Il2CppObject* lastPosition;  // 0xa4
+    uint8_t _pad_0xac[0x4];
+    Il2CppObject* dir;  // 0xb0
+    uint8_t _pad_0xb8[0x4];
     bool lastSmoothTowardsTarget;  // 0xbc
     bool turningToTarget;  // 0xbd
     uint8_t _pad_0xbe[0x2];
@@ -67,9 +71,86 @@ struct alignas(8) RootMotion_FinalIK_AimController : ::pha::unity::MonoBehaviour
     float yawV;  // 0xc8
     float pitchV;  // 0xcc
     float dirMagV;  // 0xd0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.AimController");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_pivot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pivot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ApplyMinDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyMinDistance", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RootRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RootRotation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* TurnToTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnToTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0xd4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_AimController) == 0xd8, "sizeof(RootMotion_FinalIK_AimController)");
+static_assert(offsetof(RootMotion_FinalIK_AimController, ik) == 0x20, "RootMotion_FinalIK_AimController.ik");
+static_assert(offsetof(RootMotion_FinalIK_AimController, weight) == 0x28, "RootMotion_FinalIK_AimController.weight");
+static_assert(offsetof(RootMotion_FinalIK_AimController, target) == 0x30, "RootMotion_FinalIK_AimController.target");
+static_assert(offsetof(RootMotion_FinalIK_AimController, targetSwitchSmoothTime) == 0x38, "RootMotion_FinalIK_AimController.targetSwitchSmoothTime");
+static_assert(offsetof(RootMotion_FinalIK_AimController, weightSmoothTime) == 0x3c, "RootMotion_FinalIK_AimController.weightSmoothTime");
+static_assert(offsetof(RootMotion_FinalIK_AimController, smoothTurnTowardsTarget) == 0x40, "RootMotion_FinalIK_AimController.smoothTurnTowardsTarget");
+static_assert(offsetof(RootMotion_FinalIK_AimController, maxRadiansDelta) == 0x44, "RootMotion_FinalIK_AimController.maxRadiansDelta");
+static_assert(offsetof(RootMotion_FinalIK_AimController, maxMagnitudeDelta) == 0x48, "RootMotion_FinalIK_AimController.maxMagnitudeDelta");
+static_assert(offsetof(RootMotion_FinalIK_AimController, slerpSpeed) == 0x4c, "RootMotion_FinalIK_AimController.slerpSpeed");
+static_assert(offsetof(RootMotion_FinalIK_AimController, smoothDampTime) == 0x50, "RootMotion_FinalIK_AimController.smoothDampTime");
+static_assert(offsetof(RootMotion_FinalIK_AimController, pivotOffsetFromRoot) == 0x54, "RootMotion_FinalIK_AimController.pivotOffsetFromRoot");
+static_assert(offsetof(RootMotion_FinalIK_AimController, minDistance) == 0x60, "RootMotion_FinalIK_AimController.minDistance");
+static_assert(offsetof(RootMotion_FinalIK_AimController, offset) == 0x64, "RootMotion_FinalIK_AimController.offset");
+static_assert(offsetof(RootMotion_FinalIK_AimController, maxRootAngle) == 0x70, "RootMotion_FinalIK_AimController.maxRootAngle");
+static_assert(offsetof(RootMotion_FinalIK_AimController, turnToTarget) == 0x74, "RootMotion_FinalIK_AimController.turnToTarget");
+static_assert(offsetof(RootMotion_FinalIK_AimController, turnToTargetTime) == 0x78, "RootMotion_FinalIK_AimController.turnToTargetTime");
+static_assert(offsetof(RootMotion_FinalIK_AimController, useAnimatedAimDirection) == 0x7c, "RootMotion_FinalIK_AimController.useAnimatedAimDirection");
+static_assert(offsetof(RootMotion_FinalIK_AimController, animatedAimDirection) == 0x80, "RootMotion_FinalIK_AimController.animatedAimDirection");
+static_assert(offsetof(RootMotion_FinalIK_AimController, lastTarget) == 0x90, "RootMotion_FinalIK_AimController.lastTarget");
+static_assert(offsetof(RootMotion_FinalIK_AimController, switchWeight) == 0x98, "RootMotion_FinalIK_AimController.switchWeight");
+static_assert(offsetof(RootMotion_FinalIK_AimController, switchWeightV) == 0x9c, "RootMotion_FinalIK_AimController.switchWeightV");
+static_assert(offsetof(RootMotion_FinalIK_AimController, weightV) == 0xa0, "RootMotion_FinalIK_AimController.weightV");
+static_assert(offsetof(RootMotion_FinalIK_AimController, lastPosition) == 0xa4, "RootMotion_FinalIK_AimController.lastPosition");
+static_assert(offsetof(RootMotion_FinalIK_AimController, dir) == 0xb0, "RootMotion_FinalIK_AimController.dir");
+static_assert(offsetof(RootMotion_FinalIK_AimController, lastSmoothTowardsTarget) == 0xbc, "RootMotion_FinalIK_AimController.lastSmoothTowardsTarget");
+static_assert(offsetof(RootMotion_FinalIK_AimController, turningToTarget) == 0xbd, "RootMotion_FinalIK_AimController.turningToTarget");
+static_assert(offsetof(RootMotion_FinalIK_AimController, turnToTargetMlp) == 0xc0, "RootMotion_FinalIK_AimController.turnToTargetMlp");
+static_assert(offsetof(RootMotion_FinalIK_AimController, turnToTargetMlpV) == 0xc4, "RootMotion_FinalIK_AimController.turnToTargetMlpV");
+static_assert(offsetof(RootMotion_FinalIK_AimController, yawV) == 0xc8, "RootMotion_FinalIK_AimController.yawV");
+static_assert(offsetof(RootMotion_FinalIK_AimController, pitchV) == 0xcc, "RootMotion_FinalIK_AimController.pitchV");
+static_assert(offsetof(RootMotion_FinalIK_AimController, dirMagV) == 0xd0, "RootMotion_FinalIK_AimController.dirMagV");
 
 }  // namespace pha::game

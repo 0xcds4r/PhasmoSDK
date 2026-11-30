@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Xml_Schema_ConstraintStruct;
-
-struct alignas(8) System_Xml_Schema_SelectorActiveAxis : ::pha::game::System_Xml_Schema_ActiveAxis {
-    ::pha::game::System_Xml_Schema_ConstraintStruct* cs;  // 0x28
-    ::pha::game::System_Collections_ArrayList* KSs;  // 0x30
+#pragma pack(push, 1)
+struct System_Xml_Schema_SelectorActiveAxis : ::pha::game::System_Xml_Schema_ActiveAxis {
+    Il2CppObject* cs;  // 0x28
+    Il2CppObject* KSs;  // 0x30
     int32_t KSpointer;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.SelectorActiveAxis");
+        return klass;
+    }
+    int32_t get_lastDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool EndElement(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    int32_t PushKS(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushKS", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* PopKS() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopKS", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_SelectorActiveAxis) == 0x40, "sizeof(System_Xml_Schema_SelectorActiveAxis)");
+static_assert(offsetof(System_Xml_Schema_SelectorActiveAxis, cs) == 0x28, "System_Xml_Schema_SelectorActiveAxis.cs");
+static_assert(offsetof(System_Xml_Schema_SelectorActiveAxis, KSs) == 0x30, "System_Xml_Schema_SelectorActiveAxis.KSs");
+static_assert(offsetof(System_Xml_Schema_SelectorActiveAxis, KSpointer) == 0x38, "System_Xml_Schema_SelectorActiveAxis.KSpointer");
 
 }  // namespace pha::game

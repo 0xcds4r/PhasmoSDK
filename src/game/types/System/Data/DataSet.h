@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,29 +30,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyChangedEventHandler;
-struct System_Data_DataRelationCollection;
-struct System_Data_DataRowCreatedEventHandler;
-struct System_Data_DataSetClearEventhandler;
-struct System_Data_DataTableCollection;
-struct System_Data_DataViewManager;
-struct System_Data_MergeFailedEventHandler;
-struct System_Data_PropertyCollection;
-struct System_EventHandler;
-struct System_Globalization_CultureInfo;
-
-struct alignas(8) System_Data_DataSet : ::pha::game::System_ComponentModel_MarshalByValueComponent {
-    ::pha::game::System_Data_DataViewManager* _defaultViewManager;  // 0x20
-    ::pha::game::System_Data_DataTableCollection* _tableCollection;  // 0x28
-    ::pha::game::System_Data_DataRelationCollection* _relationCollection;  // 0x30
-    ::pha::game::System_Data_PropertyCollection* _extendedProperties;  // 0x38
-    ::pha::il2cpp::Il2CppString* _dataSetName;  // 0x40
-    ::pha::il2cpp::Il2CppString* _datasetPrefix;  // 0x48
-    ::pha::il2cpp::Il2CppString* _namespaceURI;  // 0x50
+#pragma pack(push, 1)
+struct System_Data_DataSet : ::pha::game::System_ComponentModel_MarshalByValueComponent {
+    Il2CppObject* _defaultViewManager;  // 0x20
+    Il2CppObject* _tableCollection;  // 0x28
+    Il2CppObject* _relationCollection;  // 0x30
+    Il2CppObject* _extendedProperties;  // 0x38
+    Il2CppString* _dataSetName;  // 0x40
+    Il2CppString* _datasetPrefix;  // 0x48
+    Il2CppString* _namespaceURI;  // 0x50
     bool _enforceConstraints;  // 0x58
     bool _caseSensitive;  // 0x59
     uint8_t _pad_0x5a[0x6];
-    ::pha::game::System_Globalization_CultureInfo* _culture;  // 0x60
+    Il2CppObject* _culture;  // 0x60
     bool _cultureUserSet;  // 0x68
     bool _fInReadXml;  // 0x69
     bool _fInLoadDiffgram;  // 0x6a
@@ -60,21 +51,640 @@ struct alignas(8) System_Data_DataSet : ::pha::game::System_ComponentModel_Marsh
     bool _fEnableCascading;  // 0x6d
     bool _fIsSchemaLoading;  // 0x6e
     uint8_t _pad_0x6f[0x1];
-    ::pha::il2cpp::Il2CppString* _mainTableName;  // 0x70
-    int32_t _remotingFormat;  // 0x78
-    uint8_t _pad_0x7c[0x4];
+    Il2CppString* _mainTableName;  // 0x70
+    Il2CppObject* _remotingFormat;  // 0x78
     Il2CppObject* _defaultViewManagerLock;  // 0x80
     int32_t _objectID;  // 0x88
     bool _useDataSetSchemaOnly;  // 0x8c
     bool _udtIsWrapped;  // 0x8d
     uint8_t _pad_0x8e[0x2];
-    ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanging;  // 0x90
-    ::pha::game::System_Data_MergeFailedEventHandler* MergeFailed;  // 0x98
-    ::pha::game::System_Data_DataRowCreatedEventHandler* DataRowCreated;  // 0xa0
-    ::pha::game::System_Data_DataSetClearEventhandler* ClearFunctionCalled;  // 0xa8
-    ::pha::game::System_EventHandler* Initialized;  // 0xb0
+    Il2CppObject* PropertyChanging;  // 0x90
+    Il2CppObject* MergeFailed;  // 0x98
+    Il2CppObject* DataRowCreated;  // 0xa0
+    Il2CppObject* ClearFunctionCalled;  // 0xa8
+    Il2CppObject* Initialized;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataSet");
+        return klass;
+    }
+    Il2CppObject* get_RemotingFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RemotingFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_RemotingFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RemotingFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SchemaSerializationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaSerializationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InitializeDerivedDataSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeDerivedDataSet", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SerializeDataSet(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeDataSet", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void DeserializeDataSet(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeDataSet", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void DeserializeDataSetSchema(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeDataSetSchema", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void DeserializeDataSetData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeDataSetData", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeDataSetProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeDataSetProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DeserializeDataSetProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeDataSetProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SerializeRelations(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeRelations", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DeserializeRelations(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeRelations", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FailedEnableConstraints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FailedEnableConstraints", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_CaseSensitive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CaseSensitive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CaseSensitive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CaseSensitive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DefaultViewManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultViewManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_EnforceConstraints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnforceConstraints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EnforceConstraints(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnforceConstraints", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RestoreEnforceConstraints(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreEnforceConstraints", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnableConstraints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableConstraints", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_DataSetName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataSetName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DataSetName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DataSetName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Namespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Namespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Namespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Prefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Prefix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ExtendedProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExtendedProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Locale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Locale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Locale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Locale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLocaleValue(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLocaleValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ShouldSerializeLocale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldSerializeLocale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Site() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Site", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Site(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Site", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Relations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Relations", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Tables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Tables", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_Initialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_Initialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_Initialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_Initialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BeginInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t EstimatedXmlStringSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EstimatedXmlStringSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* GetRemotingDiffGram(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRemotingDiffGram", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetXmlSchemaForRemoting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXmlSchemaForRemoting", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void ReadXmlSchema(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadXmlSchema", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadXmlSchema(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadXmlSchema", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool MoveToElement(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static void MoveToElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToElement", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void ReadEndElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadEndElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadXSDSchema(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadXSDSchema", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReadXDRSchema(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadXDRSchema", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteXmlSchema(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteXmlSchema", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadXml(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadXml", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void InferSchema(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InferSchema", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ReadXmlDiffgram(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadXmlDiffgram", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ReadXml(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadXml", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void WriteXml(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteXml", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Merge(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Merge", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Merge(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Merge", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnPropertyChanging(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPropertyChanging", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnMergeFailed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMergeFailed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RaiseMergeFailed(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseMergeFailed", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnDataRowCreated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDataRowCreated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnClearFunctionCalled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnClearFunctionCalled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitialized", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRemoveTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemoveTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRemovedTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemovedTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRemoveRelation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemoveRelation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRemoveRelationHack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemoveRelationHack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RaisePropertyChanging(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaisePropertyChanging", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* TopLevelTables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TopLevelTables", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* TopLevelTables(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TopLevelTables", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ValidateCaseConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateCaseConstraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ValidateLocaleConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateLocaleConstraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* FindTable(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTable", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void ReadXmlSerializable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadXmlSerializable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetDataSetSchema(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataSetSchema", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppString* get_MainTableName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MainTableName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_MainTableName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MainTableName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ObjectID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataSet) == 0xb8, "sizeof(System_Data_DataSet)");
+static_assert(offsetof(System_Data_DataSet, _defaultViewManager) == 0x20, "System_Data_DataSet._defaultViewManager");
+static_assert(offsetof(System_Data_DataSet, _tableCollection) == 0x28, "System_Data_DataSet._tableCollection");
+static_assert(offsetof(System_Data_DataSet, _relationCollection) == 0x30, "System_Data_DataSet._relationCollection");
+static_assert(offsetof(System_Data_DataSet, _extendedProperties) == 0x38, "System_Data_DataSet._extendedProperties");
+static_assert(offsetof(System_Data_DataSet, _dataSetName) == 0x40, "System_Data_DataSet._dataSetName");
+static_assert(offsetof(System_Data_DataSet, _datasetPrefix) == 0x48, "System_Data_DataSet._datasetPrefix");
+static_assert(offsetof(System_Data_DataSet, _namespaceURI) == 0x50, "System_Data_DataSet._namespaceURI");
+static_assert(offsetof(System_Data_DataSet, _enforceConstraints) == 0x58, "System_Data_DataSet._enforceConstraints");
+static_assert(offsetof(System_Data_DataSet, _caseSensitive) == 0x59, "System_Data_DataSet._caseSensitive");
+static_assert(offsetof(System_Data_DataSet, _culture) == 0x60, "System_Data_DataSet._culture");
+static_assert(offsetof(System_Data_DataSet, _cultureUserSet) == 0x68, "System_Data_DataSet._cultureUserSet");
+static_assert(offsetof(System_Data_DataSet, _fInReadXml) == 0x69, "System_Data_DataSet._fInReadXml");
+static_assert(offsetof(System_Data_DataSet, _fInLoadDiffgram) == 0x6a, "System_Data_DataSet._fInLoadDiffgram");
+static_assert(offsetof(System_Data_DataSet, _fTopLevelTable) == 0x6b, "System_Data_DataSet._fTopLevelTable");
+static_assert(offsetof(System_Data_DataSet, _fInitInProgress) == 0x6c, "System_Data_DataSet._fInitInProgress");
+static_assert(offsetof(System_Data_DataSet, _fEnableCascading) == 0x6d, "System_Data_DataSet._fEnableCascading");
+static_assert(offsetof(System_Data_DataSet, _fIsSchemaLoading) == 0x6e, "System_Data_DataSet._fIsSchemaLoading");
+static_assert(offsetof(System_Data_DataSet, _mainTableName) == 0x70, "System_Data_DataSet._mainTableName");
+static_assert(offsetof(System_Data_DataSet, _remotingFormat) == 0x78, "System_Data_DataSet._remotingFormat");
+static_assert(offsetof(System_Data_DataSet, _defaultViewManagerLock) == 0x80, "System_Data_DataSet._defaultViewManagerLock");
+static_assert(offsetof(System_Data_DataSet, _objectID) == 0x88, "System_Data_DataSet._objectID");
+static_assert(offsetof(System_Data_DataSet, _useDataSetSchemaOnly) == 0x8c, "System_Data_DataSet._useDataSetSchemaOnly");
+static_assert(offsetof(System_Data_DataSet, _udtIsWrapped) == 0x8d, "System_Data_DataSet._udtIsWrapped");
+static_assert(offsetof(System_Data_DataSet, PropertyChanging) == 0x90, "System_Data_DataSet.PropertyChanging");
+static_assert(offsetof(System_Data_DataSet, MergeFailed) == 0x98, "System_Data_DataSet.MergeFailed");
+static_assert(offsetof(System_Data_DataSet, DataRowCreated) == 0xa0, "System_Data_DataSet.DataRowCreated");
+static_assert(offsetof(System_Data_DataSet, ClearFunctionCalled) == 0xa8, "System_Data_DataSet.ClearFunctionCalled");
+static_assert(offsetof(System_Data_DataSet, Initialized) == 0xb0, "System_Data_DataSet.Initialized");
 
 }  // namespace pha::game

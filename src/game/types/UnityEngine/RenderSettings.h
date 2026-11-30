@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,302 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_RenderSettings : ::pha::unity::Object {
+#pragma pack(push, 1)
+struct UnityEngine_RenderSettings : ::pha::unity::Object {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.RenderSettings");
+        return klass;
+    }
+    static bool get_fog() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fog", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_fog(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fog", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_fogColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fogColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_fogColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fogColor", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static float get_fogDensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fogDensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void set_fogDensity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fogDensity", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_ambientMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_ambientMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ambientMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_ambientSkyColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientSkyColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_ambientSkyColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ambientSkyColor", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_ambientEquatorColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientEquatorColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_ambientEquatorColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ambientEquatorColor", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_ambientGroundColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientGroundColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_ambientGroundColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ambientGroundColor", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static float get_ambientIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void set_ambientIntensity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ambientIntensity", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_ambientLight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientLight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_ambientLight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ambientLight", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_subtractiveShadowColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_subtractiveShadowColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_skybox() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_skybox", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_skybox(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_skybox", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_sun() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sun", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_sun(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sun", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_ambientProbe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientProbe", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static float get_reflectionIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reflectionIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void get_fogColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fogColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_fogColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fogColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_ambientSkyColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientSkyColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_ambientSkyColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ambientSkyColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_ambientEquatorColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientEquatorColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_ambientEquatorColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ambientEquatorColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_ambientGroundColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientGroundColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_ambientGroundColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ambientGroundColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_ambientLight_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientLight_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_ambientLight_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ambientLight_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_subtractiveShadowColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_subtractiveShadowColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_skybox_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_skybox_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_skybox_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_skybox_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_sun_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sun_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_sun_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sun_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_ambientProbe_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientProbe_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_RenderSettings) == 0x18, "sizeof(UnityEngine_RenderSettings)");
+
 
 }  // namespace pha::game

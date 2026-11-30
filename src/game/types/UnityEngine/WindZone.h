@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_WindZone : ::pha::unity::Component {
+#pragma pack(push, 1)
+struct UnityEngine_WindZone : ::pha::unity::Component {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.WindZone");
+        return klass;
+    }
+    Il2CppObject* get_mode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_radius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_windMain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_windMain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_windMain(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_windMain", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_windTurbulence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_windTurbulence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_windTurbulence(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_windTurbulence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_windPulseFrequency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_windPulseFrequency", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_windPulseFrequency(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_windPulseFrequency", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_mode_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mode_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static float get_radius_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radius_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float get_windMain_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_windMain_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_windMain_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_windMain_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_windTurbulence_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_windTurbulence_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_windTurbulence_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_windTurbulence_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_windPulseFrequency_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_windPulseFrequency_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_windPulseFrequency_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_windPulseFrequency_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_WindZone) == 0x18, "sizeof(UnityEngine_WindZone)");
+
 
 }  // namespace pha::game

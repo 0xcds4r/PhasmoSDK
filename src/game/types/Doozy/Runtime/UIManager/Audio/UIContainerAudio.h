@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioClip;
-
-struct alignas(8) Doozy_Runtime_UIManager_Audio_UIContainerAudio : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseUIContainerAnimator {
-    ::pha::unity::AudioSource* AudioSource;  // 0x50
-    ::pha::game::UnityEngine_AudioClip* ShowAudioClip;  // 0x58
-    ::pha::game::UnityEngine_AudioClip* HideAudioClip;  // 0x60
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Audio_UIContainerAudio : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseUIContainerAnimator {
+    Il2CppObject* AudioSource;  // 0x50
+    Il2CppObject* ShowAudioClip;  // 0x58
+    Il2CppObject* HideAudioClip;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Audio.UIContainerAudio");
+        return klass;
+    }
+    Il2CppObject* get_showAudioClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showAudioClip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ReverseShow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReverseShow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetToStartValues(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetToStartValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_hideAudioClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hideAudioClip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ReverseHide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReverseHide", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopAllReactions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopAllReactions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Hide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hide", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InstantShow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantShow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InstantHide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantHide", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_audioSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Show() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Show", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_hasAudioSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasAudioSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Audio_UIContainerAudio) == 0x68, "sizeof(Doozy_Runtime_UIManager_Audio_UIContainerAudio)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Audio_UIContainerAudio, AudioSource) == 0x50, "Doozy_Runtime_UIManager_Audio_UIContainerAudio.AudioSource");
+static_assert(offsetof(Doozy_Runtime_UIManager_Audio_UIContainerAudio, ShowAudioClip) == 0x58, "Doozy_Runtime_UIManager_Audio_UIContainerAudio.ShowAudioClip");
+static_assert(offsetof(Doozy_Runtime_UIManager_Audio_UIContainerAudio, HideAudioClip) == 0x60, "Doozy_Runtime_UIManager_Audio_UIContainerAudio.HideAudioClip");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_VelocityObstacle : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 Velocity;  // 0x10
-    ::pha::unity::Vector3 Center;  // 0x1c
-    float Radius;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_VelocityObstacle {
+    Il2CppObject* Velocity;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* Center;  // 0xc
+    uint8_t _pad_0x14[0x4];
+    float Radius;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.VelocityObstacle");
+        return klass;
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_VelocityObstacle) == 0x30, "sizeof(Micosmo_SensorToolkit_VelocityObstacle)");
+static_assert(offsetof(Micosmo_SensorToolkit_VelocityObstacle, Velocity) == 0x0, "Micosmo_SensorToolkit_VelocityObstacle.Velocity");
+static_assert(offsetof(Micosmo_SensorToolkit_VelocityObstacle, Center) == 0xc, "Micosmo_SensorToolkit_VelocityObstacle.Center");
+static_assert(offsetof(Micosmo_SensorToolkit_VelocityObstacle, Radius) == 0x18, "Micosmo_SensorToolkit_VelocityObstacle.Radius");
 
 }  // namespace pha::game

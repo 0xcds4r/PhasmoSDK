@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_UIManager_UIViewSignalData : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _viewCategory_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _viewName_k__BackingField;  // 0x18
-    int32_t _execute_k__BackingField;  // 0x20
-    int32_t _playerIndex_k__BackingField;  // 0x24
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_UIViewSignalData {
+    Il2CppString* _viewCategory_k__BackingField;  // 0x0
+    Il2CppString* _viewName_k__BackingField;  // 0x8
+    Il2CppObject* _execute_k__BackingField;  // 0x10
+    int32_t _playerIndex_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.UIViewSignalData");
+        return klass;
+    }
+    bool get_globalCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_globalCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_viewName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_viewName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_categoryCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_categoryCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    Il2CppString* get_viewCategory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_viewCategory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_execute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_execute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_inputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void set_viewCategory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_viewCategory", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_viewName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_viewName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_playerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_playerIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playerIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d1c__d1e__d30__d28__d36__d30__d2a__d33__d30_ get_execute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_execute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1c__d1e__d30__d28__d36__d30__d2a__d33__d30_>(this);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_UIViewSignalData) == 0x28, "sizeof(Doozy_Runtime_UIManager_UIViewSignalData)");
+
 
 }  // namespace pha::game

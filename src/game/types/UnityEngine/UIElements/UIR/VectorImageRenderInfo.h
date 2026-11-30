@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/UIR/Alloc.h"
-#include "game/types/UnityEngine/UIElements/UIR/LinkedPoolItem_VectorImageRenderInfo_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,15 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_UIR_GradientRemap;
-
-struct alignas(8) UnityEngine_UIElements_UIR_VectorImageRenderInfo : ::pha::game::UnityEngine_UIElements_UIR_LinkedPoolItem_VectorImageRenderInfo_ {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_VectorImageRenderInfo : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
     int32_t useCount;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_UIElements_UIR_GradientRemap* firstGradientRemap;  // 0x20
-    ::pha::game::UnityEngine_UIElements_UIR_Alloc gradientSettingsAlloc;  // 0x28
+    Il2CppObject* firstGradientRemap;  // 0x20
+    Il2CppObject* gradientSettingsAlloc;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.VectorImageRenderInfo");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_VectorImageRenderInfo) == 0x40, "sizeof(UnityEngine_UIElements_UIR_VectorImageRenderInfo)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_VectorImageRenderInfo, useCount) == 0x18, "UnityEngine_UIElements_UIR_VectorImageRenderInfo.useCount");
+static_assert(offsetof(UnityEngine_UIElements_UIR_VectorImageRenderInfo, firstGradientRemap) == 0x20, "UnityEngine_UIElements_UIR_VectorImageRenderInfo.firstGradientRemap");
+static_assert(offsetof(UnityEngine_UIElements_UIR_VectorImageRenderInfo, gradientSettingsAlloc) == 0x28, "UnityEngine_UIElements_UIR_VectorImageRenderInfo.gradientSettingsAlloc");
 
 }  // namespace pha::game

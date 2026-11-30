@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ES3Internal_AESEncryptionAlgorithm : ::pha::game::ES3Internal_EncryptionAlgorithm {
-};
+struct Stream;
 
-static_assert(sizeof(ES3Internal_AESEncryptionAlgorithm) == 0x10, "sizeof(ES3Internal_AESEncryptionAlgorithm)");
+#pragma pack(push, 1)
+struct ES3Internal_AESEncryptionAlgorithm : ::pha::game::ES3Internal_EncryptionAlgorithm {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.AESEncryptionAlgorithm");
+        return klass;
+    }
+    uint8_t Encrypt(uint8_t a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encrypt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
+    uint8_t Decrypt(uint8_t a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decrypt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
+    void Encrypt(::pha::game::Stream* a0, ::pha::game::Stream* a1, Il2CppString* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encrypt", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Decrypt(::pha::game::Stream* a0, ::pha::game::Stream* a1, Il2CppString* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decrypt", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

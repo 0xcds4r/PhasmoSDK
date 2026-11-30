@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_Cache_RequestCache;
-struct System_Net_Cache_RequestCacheValidator;
-
-struct alignas(8) System_Net_Cache_RequestCacheBinding : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_Cache_RequestCache* m_RequestCache;  // 0x10
-    ::pha::game::System_Net_Cache_RequestCacheValidator* m_CacheValidator;  // 0x18
+#pragma pack(push, 1)
+struct System_Net_Cache_RequestCacheBinding : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_RequestCache;  // 0x10
+    Il2CppObject* m_CacheValidator;  // 0x18
+    Il2CppObject* m_Policy;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Cache.RequestCacheBinding");
+        return klass;
+    }
+    Il2CppObject* get_Cache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Cache", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Validator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Validator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Policy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Policy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Cache_RequestCacheBinding) == 0x20, "sizeof(System_Net_Cache_RequestCacheBinding)");
+static_assert(offsetof(System_Net_Cache_RequestCacheBinding, m_RequestCache) == 0x10, "System_Net_Cache_RequestCacheBinding.m_RequestCache");
+static_assert(offsetof(System_Net_Cache_RequestCacheBinding, m_CacheValidator) == 0x18, "System_Net_Cache_RequestCacheBinding.m_CacheValidator");
+static_assert(offsetof(System_Net_Cache_RequestCacheBinding, m_Policy) == 0x20, "System_Net_Cache_RequestCacheBinding.m_Policy");
 
 }  // namespace pha::game

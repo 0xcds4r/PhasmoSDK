@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Micosmo/SensorToolkit/BasePulsableSensor.h"
-#include "game/types/Micosmo/SensorToolkit/PulseJob.h"
 
 namespace pha::game {
 
@@ -30,35 +30,285 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_LocomotionSystem;
-struct Micosmo_SensorToolkit_ObservableEffect;
-struct Micosmo_SensorToolkit_ObservableInt;
-struct Micosmo_SensorToolkit_PulseRoutine;
-struct Micosmo_SensorToolkit_SteerDanger;
-struct Micosmo_SensorToolkit_SteerDecision;
-struct Micosmo_SensorToolkit_SteerInterest;
-struct Micosmo_SensorToolkit_SteerSeek;
-struct Micosmo_SensorToolkit_SteerVO;
-struct System_Action;
-struct UnityEngine_Rigidbody2D;
-
-struct alignas(8) Micosmo_SensorToolkit_SteeringSensor2D : ::pha::game::Micosmo_SensorToolkit_BasePulsableSensor {
-    ::pha::game::Micosmo_SensorToolkit_ObservableInt* resolution;  // 0x30
-    ::pha::game::Micosmo_SensorToolkit_SteerSeek* seek;  // 0x38
-    ::pha::game::Micosmo_SensorToolkit_SteerInterest* interest;  // 0x40
-    ::pha::game::Micosmo_SensorToolkit_SteerDanger* danger;  // 0x48
-    ::pha::game::Micosmo_SensorToolkit_SteerVO* velocity;  // 0x50
-    ::pha::game::Micosmo_SensorToolkit_SteerDecision* decision;  // 0x58
-    ::pha::game::Micosmo_SensorToolkit_PulseRoutine* pulseRoutine;  // 0x60
-    int32_t LocomotionMode;  // 0x68
-    uint8_t _pad_0x6c[0x4];
-    ::pha::game::UnityEngine_Rigidbody2D* RigidBody;  // 0x70
-    ::pha::game::Micosmo_SensorToolkit_LocomotionSystem* locomotion;  // 0x78
-    ::pha::game::System_Action* OnPulsed;  // 0x80
-    ::pha::game::Micosmo_SensorToolkit_ObservableEffect* gridConfigEffect;  // 0x88
-    ::pha::game::Micosmo_SensorToolkit_PulseJob pulseJob;  // 0x90
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_SteeringSensor2D : ::pha::game::Micosmo_SensorToolkit_BasePulsableSensor {
+    Il2CppObject* resolution;  // 0x30
+    Il2CppObject* seek;  // 0x38
+    Il2CppObject* interest;  // 0x40
+    Il2CppObject* danger;  // 0x48
+    Il2CppObject* velocity;  // 0x50
+    Il2CppObject* decision;  // 0x58
+    Il2CppObject* pulseRoutine;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* locomotion;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* field_90;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.SteeringSensor2D");
+        return klass;
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Danger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Danger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Locomotion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Locomotion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PulseInterval(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PulseInterval", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SeekTo(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SeekTo", {"UnityEngine.Vector3", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::PulseRoutine_u__d2c__d30__d32__d35__d31__d1c__d29__d24__d29_ get_PulseUpdateFunction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PulseUpdateFunction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PulseRoutine_u__d2c__d30__d32__d35__d31__d1c__d29__d24__d29_>(this);
+    }
+    void ArriveTo(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ArriveTo", {"UnityEngine.Transform", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetSteeringVector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSteeringVector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Wander() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Wander", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::PulseRoutine_u__d26__d1e__d28__d24__d29__d3b__d37__d2c__d31_ get_PulseMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PulseMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PulseRoutine_u__d26__d1e__d28__d24__d29__d3b__d37__d2c__d31_>(this);
+    }
+    Il2CppObject* get_Decision() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Decision", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsSeeking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSeeking", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void remove_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Interest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Interest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetSpeedCandidate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpeedCandidate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SeekDirection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SeekDirection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsDestinationReached() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDestinationReached", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_PulseUpdateFunction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PulseUpdateFunction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_PulseMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PulseMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Resolution(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Resolution", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Seek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Seek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Resolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Resolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void PulseAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PulseAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_PulseInterval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PulseInterval", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_Velocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Velocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_SteeringSensor2D) == 0xa0, "sizeof(Micosmo_SensorToolkit_SteeringSensor2D)");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, resolution) == 0x30, "Micosmo_SensorToolkit_SteeringSensor2D.resolution");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, seek) == 0x38, "Micosmo_SensorToolkit_SteeringSensor2D.seek");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, interest) == 0x40, "Micosmo_SensorToolkit_SteeringSensor2D.interest");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, danger) == 0x48, "Micosmo_SensorToolkit_SteeringSensor2D.danger");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, velocity) == 0x50, "Micosmo_SensorToolkit_SteeringSensor2D.velocity");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, decision) == 0x58, "Micosmo_SensorToolkit_SteeringSensor2D.decision");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, pulseRoutine) == 0x60, "Micosmo_SensorToolkit_SteeringSensor2D.pulseRoutine");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, field_68) == 0x68, "Micosmo_SensorToolkit_SteeringSensor2D.field_68");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, field_70) == 0x70, "Micosmo_SensorToolkit_SteeringSensor2D.field_70");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, locomotion) == 0x78, "Micosmo_SensorToolkit_SteeringSensor2D.locomotion");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, field_80) == 0x80, "Micosmo_SensorToolkit_SteeringSensor2D.field_80");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, field_88) == 0x88, "Micosmo_SensorToolkit_SteeringSensor2D.field_88");
+static_assert(offsetof(Micosmo_SensorToolkit_SteeringSensor2D, field_90) == 0x90, "Micosmo_SensorToolkit_SteeringSensor2D.field_90");
 
 }  // namespace pha::game

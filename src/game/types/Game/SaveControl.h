@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct SaveControl : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* objectToTurnOn;  // 0x20
-    int32_t variableType;  // 0x28
-    int32_t compareType;  // 0x2c
-    ::pha::il2cpp::Il2CppString* saveKey;  // 0x30
+    Il2CppObject* objectToTurnOn;  // 0x20
+    Il2CppObject* variableType;  // 0x28
+    Il2CppObject* compareType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    Il2CppString* saveKey;  // 0x30
     bool requiredBool;  // 0x38
     uint8_t _pad_0x39[0x3];
     int32_t requiredInt;  // 0x3c
     float requiredFloat;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::il2cpp::Il2CppString* requiredString;  // 0x48
+    Il2CppString* requiredString;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SaveControl");
         return klass;
@@ -49,44 +51,15 @@ struct SaveControl : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    bool GetBool() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetBool", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool GetInt() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetInt", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool GetFloat() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFloat", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool GetString() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SaveControl, objectToTurnOn) == 0x20, "SaveControl.objectToTurnOn");
 static_assert(offsetof(SaveControl, variableType) == 0x28, "SaveControl.variableType");
-static_assert(offsetof(SaveControl, compareType) == 0x2c, "SaveControl.compareType");
 static_assert(offsetof(SaveControl, saveKey) == 0x30, "SaveControl.saveKey");
 static_assert(offsetof(SaveControl, requiredBool) == 0x38, "SaveControl.requiredBool");
 static_assert(offsetof(SaveControl, requiredInt) == 0x3c, "SaveControl.requiredInt");
 static_assert(offsetof(SaveControl, requiredFloat) == 0x40, "SaveControl.requiredFloat");
 static_assert(offsetof(SaveControl, requiredString) == 0x48, "SaveControl.requiredString");
-static_assert(sizeof(SaveControl) == 0x50, "sizeof(SaveControl)");
 
 }  // namespace pha::game

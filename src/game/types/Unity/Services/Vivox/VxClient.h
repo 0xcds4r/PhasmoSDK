@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,147 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__AsyncResult_vx_resp_base_t__;
-struct Unity_Services_Vivox_VxClient_HandleEventMessage;
-struct Unity_Services_Vivox_VxTokenGen;
+struct VxClient_HandleEventMessage;
 
-struct alignas(8) Unity_Services_Vivox_VxClient : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_string__AsyncResult_vx_resp_base_t__* _pendingRequests;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_VxClient : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _pendingRequests;  // 0x10
     int64_t _nextRequestId;  // 0x18
     int32_t _startCount;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::il2cpp::Il2CppString* defaultRealm;  // 0x28
+    Il2CppString* defaultRealm;  // 0x28
     bool IsQuitting;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::Unity_Services_Vivox_VxTokenGen* tokenGen;  // 0x38
-    ::pha::game::Unity_Services_Vivox_VxClient_HandleEventMessage* EventMessageReceived;  // 0x40
+    Il2CppObject* tokenGen;  // 0x38
+    ::pha::game::VxClient_HandleEventMessage* EventMessageReceived;  // 0x40
     bool disposed;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.VxClient");
+        return klass;
+    }
+    static void ResetClientNoDomainReload() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetClientNoDomainReload", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool get_PlatformNotSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlatformNotSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_Started() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Started", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void add_EventMessageReceived(::pha::game::VxClient_HandleEventMessage* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_EventMessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_EventMessageReceived(::pha::game::VxClient_HandleEventMessage* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_EventMessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InstanceOnMainLoopRun(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstanceOnMainLoopRun", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* BeginIssueRequest(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginIssueRequest", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* EndIssueRequest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndIssueRequest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_VxClient) == 0x50, "sizeof(Unity_Services_Vivox_VxClient)");
+static_assert(offsetof(Unity_Services_Vivox_VxClient, _pendingRequests) == 0x10, "Unity_Services_Vivox_VxClient._pendingRequests");
+static_assert(offsetof(Unity_Services_Vivox_VxClient, _nextRequestId) == 0x18, "Unity_Services_Vivox_VxClient._nextRequestId");
+static_assert(offsetof(Unity_Services_Vivox_VxClient, _startCount) == 0x20, "Unity_Services_Vivox_VxClient._startCount");
+static_assert(offsetof(Unity_Services_Vivox_VxClient, defaultRealm) == 0x28, "Unity_Services_Vivox_VxClient.defaultRealm");
+static_assert(offsetof(Unity_Services_Vivox_VxClient, IsQuitting) == 0x30, "Unity_Services_Vivox_VxClient.IsQuitting");
+static_assert(offsetof(Unity_Services_Vivox_VxClient, tokenGen) == 0x38, "Unity_Services_Vivox_VxClient.tokenGen");
+static_assert(offsetof(Unity_Services_Vivox_VxClient, EventMessageReceived) == 0x40, "Unity_Services_Vivox_VxClient.EventMessageReceived");
+static_assert(offsetof(Unity_Services_Vivox_VxClient, disposed) == 0x48, "Unity_Services_Vivox_VxClient.disposed");
 
 }  // namespace pha::game

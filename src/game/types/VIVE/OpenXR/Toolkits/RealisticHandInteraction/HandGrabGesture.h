@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabGesture {
-    uint32_t thumbPose;  // 0x0
-    uint32_t indexPose;  // 0x4
-    uint32_t middlePose;  // 0x8
-    uint32_t ringPose;  // 0xc
-    uint32_t pinkyPose;  // 0x10
+    Il2CppObject* thumbPose;  // 0x0
+    Il2CppObject* indexPose() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* middlePose;  // 0x8
+    Il2CppObject* ringPose() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    Il2CppObject* pinkyPose;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.HandGrabGesture");
+        return klass;
+    }
+    static Il2CppObject* get_Identity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Identity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Update(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabGesture) == 0x14, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabGesture)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabGesture, thumbPose) == 0x0, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabGesture.thumbPose");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabGesture, middlePose) == 0x8, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabGesture.middlePose");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabGesture, pinkyPose) == 0x10, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabGesture.pinkyPose");
 
 }  // namespace pha::game

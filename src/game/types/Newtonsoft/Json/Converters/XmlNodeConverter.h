@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,272 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Converters_XmlNodeConverter : ::pha::game::Newtonsoft_Json_JsonConverter {
-    ::pha::il2cpp::Il2CppString* _DeserializeRootElementName_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_XmlNodeConverter : ::pha::game::Newtonsoft_Json_JsonConverter {
+    Il2CppString* _DeserializeRootElementName_k__BackingField;  // 0x10
     bool _WriteArrayAttribute_k__BackingField;  // 0x18
     bool _OmitRootObject_k__BackingField;  // 0x19
     bool _EncodeSpecialCharacters_k__BackingField;  // 0x1a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.XmlNodeConverter");
+        return klass;
+    }
+    Il2CppString* get_DeserializeRootElementName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeserializeRootElementName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DeserializeRootElementName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeserializeRootElementName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_WriteArrayAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WriteArrayAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_WriteArrayAttribute(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_WriteArrayAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_OmitRootObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OmitRootObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_OmitRootObject(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OmitRootObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_EncodeSpecialCharacters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EncodeSpecialCharacters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EncodeSpecialCharacters(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EncodeSpecialCharacters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteJson(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteJson", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* WrapXml(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WrapXml", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void PushParentNamespaces(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushParentNamespaces", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* ResolveFullName(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveFullName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* GetPropertyName(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPropertyName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    bool IsArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SerializeGroupedNodes(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeGroupedNodes", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SerializeNode(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeNode", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static bool AllSameName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllSameName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* ReadJson(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadJson", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void DeserializeValue(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeValue", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void ReadElement(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadElement", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void CreateElement(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3, Il2CppObject* a4, Il2CppString* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateElement", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void AddAttribute(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3, Il2CppString* a4, Il2CppObject* a5, Il2CppString* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAttribute", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppString* ConvertTokenToXmlValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertTokenToXmlValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void ReadArrayElements(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadArrayElements", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void AddJsonArrayAttribute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddJsonArrayAttribute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ShouldReadInto(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldReadInto", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* ReadAttributeElements(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAttributeElements", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void CreateInstruction(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInstruction", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void CreateDocumentType(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDocumentType", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* CreateElement(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateElement", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void DeserializeNode(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeNode", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool IsNamespaceAttribute(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNamespaceAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool ValueAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValueAttributes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool CanConvert(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanConvert", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsXObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsXObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsXmlNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsXmlNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
     uint8_t _tail_0x1b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Converters_XmlNodeConverter) == 0x20, "sizeof(Newtonsoft_Json_Converters_XmlNodeConverter)");
+
 
 }  // namespace pha::game

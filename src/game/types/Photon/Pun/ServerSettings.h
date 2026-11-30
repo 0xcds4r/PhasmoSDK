@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_AppSettings;
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) Photon_Pun_ServerSettings : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::Photon_Realtime_AppSettings* AppSettings;  // 0x18
-    ::pha::il2cpp::Il2CppString* DevRegion;  // 0x20
-    int32_t PunLogging;  // 0x28
-    bool EnableSupportLogger;  // 0x2c
-    bool RunInBackground;  // 0x2d
-    bool StartInOfflineMode;  // 0x2e
-    uint8_t _pad_0x2f[0x1];
-    ::pha::game::System_Collections_Generic_List_string_* RpcList;  // 0x30
+#pragma pack(push, 1)
+struct Photon_Pun_ServerSettings : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* AppSettings;  // 0x18
+    Il2CppString* DevRegion;  // 0x20
+    Il2CppObject* PunLogging;  // 0x28
+    bool EnableSupportLogger() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    bool RunInBackground() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2d, sizeof(value)); return value; }
+    bool StartInOfflineMode() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2e, sizeof(value)); return value; }
+    Il2CppObject* RpcList;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.ServerSettings");
+        return klass;
+    }
+    void UseCloud(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseCloud", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static bool IsAppId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAppId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* get_BestRegionSummaryInPreferences() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BestRegionSummaryInPreferences", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void ResetBestRegionCodeInPreferences() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetBestRegionCodeInPreferences", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_ServerSettings) == 0x38, "sizeof(Photon_Pun_ServerSettings)");
+static_assert(offsetof(Photon_Pun_ServerSettings, AppSettings) == 0x18, "Photon_Pun_ServerSettings.AppSettings");
+static_assert(offsetof(Photon_Pun_ServerSettings, DevRegion) == 0x20, "Photon_Pun_ServerSettings.DevRegion");
+static_assert(offsetof(Photon_Pun_ServerSettings, PunLogging) == 0x28, "Photon_Pun_ServerSettings.PunLogging");
+static_assert(offsetof(Photon_Pun_ServerSettings, RpcList) == 0x30, "Photon_Pun_ServerSettings.RpcList");
 
 }  // namespace pha::game

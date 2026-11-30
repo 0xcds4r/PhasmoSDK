@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_PlayerAccounts_IdToken : ::pha::game::Unity_Services_Authentication_PlayerAccounts_BaseJwt {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* Audience;  // 0x20
-    ::pha::il2cpp::Il2CppString* _Email_k__BackingField;  // 0x28
-    bool _EmailVerified_k__BackingField;  // 0x30
-    bool _IsPrivateEmail_k__BackingField;  // 0x31
-    uint8_t _pad_0x32[0x6];
-    ::pha::il2cpp::Il2CppString* Issuer;  // 0x38
-    ::pha::il2cpp::Il2CppString* JwtId;  // 0x40
-    ::pha::il2cpp::Il2CppString* _Nonce_k__BackingField;  // 0x48
-    ::pha::il2cpp::Il2CppString* Subject;  // 0x50
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerAccounts_IdToken : ::pha::game::Unity_Services_Authentication_PlayerAccounts_BaseJwt {
+    Il2CppString* Audience;  // 0x20
+    uint8_t _pad_0x28[0x10];
+    Il2CppString* Issuer;  // 0x38
+    Il2CppString* JwtId;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppString* Subject;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerAccounts.IdToken");
+        return klass;
+    }
+    Il2CppString* get_Email() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Email", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Email(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Email", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_EmailVerified() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EmailVerified", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EmailVerified(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EmailVerified", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsPrivateEmail() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPrivateEmail", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsPrivateEmail(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsPrivateEmail", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Nonce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Nonce", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Nonce(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Nonce", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_IdToken) == 0x58, "sizeof(Unity_Services_Authentication_PlayerAccounts_IdToken)");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_IdToken, Audience) == 0x20, "Unity_Services_Authentication_PlayerAccounts_IdToken.Audience");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_IdToken, Issuer) == 0x38, "Unity_Services_Authentication_PlayerAccounts_IdToken.Issuer");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_IdToken, JwtId) == 0x40, "Unity_Services_Authentication_PlayerAccounts_IdToken.JwtId");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_IdToken, Subject) == 0x50, "Unity_Services_Authentication_PlayerAccounts_IdToken.Subject");
 
 }  // namespace pha::game

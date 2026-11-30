@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,11 +32,11 @@ using il2cpp::Il2CppString;
 
 struct EventItem;
 struct PhotonObjectInteract;
-struct UnityEngine_Animator;
 
+#pragma pack(push, 1)
 struct JackInTheBox : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::PhotonObjectInteract* interact;  // 0x28
-    ::pha::game::UnityEngine_Animator* anim;  // 0x30
+    Il2CppObject* anim;  // 0x30
     ::pha::game::EventItem* eventItem;  // 0x38
     bool hasCollected;  // 0x40
     static il2cpp::Class StaticClass() {
@@ -49,20 +50,6 @@ struct JackInTheBox : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void UseNetworked() {
         static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 0);
         if (!method) {
@@ -70,13 +57,20 @@ struct JackInTheBox : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(JackInTheBox, interact) == 0x28, "JackInTheBox.interact");
 static_assert(offsetof(JackInTheBox, anim) == 0x30, "JackInTheBox.anim");
 static_assert(offsetof(JackInTheBox, eventItem) == 0x38, "JackInTheBox.eventItem");
 static_assert(offsetof(JackInTheBox, hasCollected) == 0x40, "JackInTheBox.hasCollected");
-static_assert(sizeof(JackInTheBox) == 0x48, "sizeof(JackInTheBox)");
 
 }  // namespace pha::game

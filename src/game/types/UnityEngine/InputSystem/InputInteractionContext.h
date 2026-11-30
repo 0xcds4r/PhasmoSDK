@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputActionState/TriggerState.h"
+#include "game/types/InputActionState/TriggerState.h"
 
 namespace pha::game {
 
@@ -29,15 +30,182 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputActionState;
-
-struct alignas(8) UnityEngine_InputSystem_InputInteractionContext : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_InputActionState* m_State;  // 0x10
-    int32_t m_Flags;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_InputSystem_InputActionState_TriggerState m_TriggerState;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputInteractionContext {
+    Il2CppObject* m_State;  // 0x0
+    ::pha::game::InputInteractionContext_Flags m_Flags;  // 0x8
+    ::pha::game::InputActionState_TriggerState m_TriggerState;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputInteractionContext");
+        return klass;
+    }
+    Il2CppObject* get_action() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_action", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_control() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_control", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_phase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_phase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    double get_time() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_time", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_startTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    bool get_timerHasExpired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timerHasExpired", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_timerHasExpired(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_timerHasExpired", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isWaiting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isWaiting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isStarted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isStarted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float ComputeMagnitude() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeMagnitude", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool ControlIsActuated(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ControlIsActuated", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Started() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Started", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Performed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Performed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PerformedAndStayStarted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformedAndStayStarted", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PerformedAndStayPerformed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformedAndStayPerformed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Canceled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Canceled", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Waiting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Waiting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetTimeout(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTimeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTotalTimeoutCompletionTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTotalTimeoutCompletionTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_mapIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mapIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_controlIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controlIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_bindingIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindingIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_interactionIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputInteractionContext) == 0x58, "sizeof(UnityEngine_InputSystem_InputInteractionContext)");
+static_assert(offsetof(UnityEngine_InputSystem_InputInteractionContext, m_State) == 0x0, "UnityEngine_InputSystem_InputInteractionContext.m_State");
+static_assert(offsetof(UnityEngine_InputSystem_InputInteractionContext, m_Flags) == 0x8, "UnityEngine_InputSystem_InputInteractionContext.m_Flags");
+static_assert(offsetof(UnityEngine_InputSystem_InputInteractionContext, m_TriggerState) == 0xc, "UnityEngine_InputSystem_InputInteractionContext.m_TriggerState");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_IWebProxy;
-
-struct alignas(8) System_Net_Configuration_DefaultProxySectionInternal : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_IWebProxy* webProxy;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_Configuration_DefaultProxySectionInternal : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* webProxy;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Configuration.DefaultProxySectionInternal");
+        return klass;
+    }
+    static Il2CppObject* GetDefaultProxy_UsingOldMonoCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultProxy_UsingOldMonoCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetSystemWebProxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSystemWebProxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_ClassSyncObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClassSyncObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetSection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_WebProxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WebProxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Configuration_DefaultProxySectionInternal) == 0x18, "sizeof(System_Net_Configuration_DefaultProxySectionInternal)");
+static_assert(offsetof(System_Net_Configuration_DefaultProxySectionInternal, webProxy) == 0x10, "System_Net_Configuration_DefaultProxySectionInternal.webProxy");
 
 }  // namespace pha::game

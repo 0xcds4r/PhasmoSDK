@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/UIElements/Manipulator.h"
-#include "game/types/UnityEngine/UIElements/ManipulatorActivationFilter.h"
 
 namespace pha::game {
 
@@ -30,14 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ManipulatorActivationFilter_;
-
-struct alignas(8) UnityEngine_UIElements_MouseManipulator : ::pha::game::UnityEngine_UIElements_Manipulator {
-    ::pha::game::System_Collections_Generic_List_ManipulatorActivationFilter_* _activators_k__BackingField;  // 0x18
-    ::pha::game::UnityEngine_UIElements_ManipulatorActivationFilter m_currentActivator;  // 0x20
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_MouseManipulator : ::pha::game::UnityEngine_UIElements_Manipulator {
+    Il2CppObject* _activators_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.MouseManipulator");
+        return klass;
+    }
+    Il2CppObject* get_activators() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activators", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_activators(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activators", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_MouseManipulator) == 0x30, "sizeof(UnityEngine_UIElements_MouseManipulator)");
+static_assert(offsetof(UnityEngine_UIElements_MouseManipulator, _activators_k__BackingField) == 0x18, "UnityEngine_UIElements_MouseManipulator.<activators>k__BackingField");
 
 }  // namespace pha::game

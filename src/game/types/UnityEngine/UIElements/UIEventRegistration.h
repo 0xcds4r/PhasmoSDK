@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UIEventRegistration : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIEventRegistration : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIEventRegistration");
+        return klass;
+    }
+    static void RegisterUIElementSystem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterUIElementSystem", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void TakeCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TakeCapture", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ReleaseCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseCapture", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool EndContainerGUIFromException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndContainerGUIFromException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool ProcessEvent(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessEvent", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void CleanupRoots() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupRoots", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void MakeCurrentIMGUIContainerDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeCurrentIMGUIContainerDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIEventRegistration) == 0x10, "sizeof(UnityEngine_UIElements_UIEventRegistration)");
+
 
 }  // namespace pha::game

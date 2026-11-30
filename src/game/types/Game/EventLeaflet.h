@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,42 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
 struct EventBoardManager;
 struct ProgressBar;
-struct SeasonalTrophyUnlockStatus;
-struct TMPro_TextMeshProUGUI;
 struct TextLocaliserUI;
 struct TrophyUpgrades;
-struct UnityEngine_CanvasGroup;
-struct UnityEngine_UI_Button;
 
+#pragma pack(push, 1)
 struct EventLeaflet : ::pha::unity::MonoBehaviour {
     ::pha::game::EventBoardManager* eventBoardManager;  // 0x20
-    ::pha::game::UnityEngine_UI_Button* openButton;  // 0x28
-    ::pha::unity::Transform* frontPage;  // 0x30
-    ::pha::unity::Transform* insideLeftPage;  // 0x38
-    ::pha::unity::Transform* rightPage;  // 0x40
-    Il2CppArray<::pha::game::ProgressBar*>* frontProgressBars;  // 0x48
-    Il2CppArray<::pha::game::ProgressBar*>* insideProgressBars;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_CanvasGroup*>* canvasGroups;  // 0x58
+    Il2CppObject* openButton;  // 0x28
+    Il2CppObject* frontPage;  // 0x30
+    Il2CppObject* insideLeftPage;  // 0x38
+    Il2CppObject* rightPage;  // 0x40
+    ::pha::game::ProgressBar* frontProgressBars;  // 0x48
+    ::pha::game::ProgressBar* insideProgressBars;  // 0x50
+    Il2CppObject* canvasGroups;  // 0x58
     ::pha::game::TextLocaliserUI* trophyUpgradeText;  // 0x60
-    int32_t eventLeafletType;  // 0x68
-    int32_t seasonalEventType;  // 0x6c
+    Il2CppObject* eventLeafletType;  // 0x68
+    ::pha::game::SeasonalEventController_SeasonalEventType seasonalEventType() const { ::pha::game::SeasonalEventController_SeasonalEventType value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x6c, sizeof(value)); return value; }
     ::pha::game::TrophyUpgrades* trophyUpgrades;  // 0x70
-    int32_t challengeType;  // 0x78
-    ::pha::unity::Vector3 originalPosition;  // 0x7c
-    ::pha::unity::Vector3 originalRotation;  // 0x88
+    Il2CppObject* challengeType;  // 0x78
+    Il2CppObject* originalPosition() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x7c, sizeof(value)); return value; }
+    uint8_t _pad_0x80[0x8];
+    Il2CppObject* originalRotation;  // 0x88
+    uint8_t _pad_0x90[0x4];
     float originalScale;  // 0x94
-    ::pha::game::DG_Tweening_Sequence* sequence;  // 0x98
-    ::pha::game::TMPro_TextMeshProUGUI* timeRemainingText;  // 0xa0
-    ::pha::game::System_DateTime endDate;  // 0xa8
+    Il2CppObject* sequence;  // 0x98
+    Il2CppObject* timeRemainingText;  // 0xa0
+    Il2CppObject* endDate;  // 0xa8
+    bool field_b0;  // 0xb0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EventLeaflet");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Open() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Open", 0);
         if (!method) {
             return;
         }
@@ -77,69 +82,6 @@ struct EventLeaflet : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InitializeSeasonalEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitializeSeasonalEvent", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateSeasonalUI(Il2CppObject* a0, ::pha::game::SeasonalTrophyUnlockStatus* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSeasonalUI", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void UpdatePersonalRewardProgress(double a0, int32_t a1, ::pha::game::SeasonalTrophyUnlockStatus* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePersonalRewardProgress", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void UpdateTimeRemaining() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTimeRemaining", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InitializeChallengeEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitializeChallengeEvent", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateAchievementProgressValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAchievementProgressValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateProgressBars(int32_t a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateProgressBars", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void Open() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Open", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void Close() {
         static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
         if (!method) {
@@ -147,35 +89,23 @@ struct EventLeaflet : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnEventProgressUpdated(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEventProgressUpdated", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* HandleEventProgressUpdatedAsync(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventProgressUpdatedAsync", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void OnPersonalRewardProgressUpdated() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPersonalRewardProgressUpdated", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* HandlePersonalRewardProgressUpdatedAsync() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HandlePersonalRewardProgressUpdatedAsync", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
     }
+    uint8_t _tail_0xb1[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EventLeaflet, eventBoardManager) == 0x20, "EventLeaflet.eventBoardManager");
 static_assert(offsetof(EventLeaflet, openButton) == 0x28, "EventLeaflet.openButton");
@@ -187,15 +117,13 @@ static_assert(offsetof(EventLeaflet, insideProgressBars) == 0x50, "EventLeaflet.
 static_assert(offsetof(EventLeaflet, canvasGroups) == 0x58, "EventLeaflet.canvasGroups");
 static_assert(offsetof(EventLeaflet, trophyUpgradeText) == 0x60, "EventLeaflet.trophyUpgradeText");
 static_assert(offsetof(EventLeaflet, eventLeafletType) == 0x68, "EventLeaflet.eventLeafletType");
-static_assert(offsetof(EventLeaflet, seasonalEventType) == 0x6c, "EventLeaflet.seasonalEventType");
 static_assert(offsetof(EventLeaflet, trophyUpgrades) == 0x70, "EventLeaflet.trophyUpgrades");
 static_assert(offsetof(EventLeaflet, challengeType) == 0x78, "EventLeaflet.challengeType");
-static_assert(offsetof(EventLeaflet, originalPosition) == 0x7c, "EventLeaflet.originalPosition");
 static_assert(offsetof(EventLeaflet, originalRotation) == 0x88, "EventLeaflet.originalRotation");
 static_assert(offsetof(EventLeaflet, originalScale) == 0x94, "EventLeaflet.originalScale");
 static_assert(offsetof(EventLeaflet, sequence) == 0x98, "EventLeaflet.sequence");
 static_assert(offsetof(EventLeaflet, timeRemainingText) == 0xa0, "EventLeaflet.timeRemainingText");
 static_assert(offsetof(EventLeaflet, endDate) == 0xa8, "EventLeaflet.endDate");
-static_assert(sizeof(EventLeaflet) == 0xb0, "sizeof(EventLeaflet)");
+static_assert(offsetof(EventLeaflet, field_b0) == 0xb0, "EventLeaflet.field_b0");
 
 }  // namespace pha::game

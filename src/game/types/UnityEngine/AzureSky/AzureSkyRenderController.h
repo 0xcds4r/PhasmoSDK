@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Cubemap;
-struct UnityEngine_Material;
-struct UnityEngine_Shader;
-struct UnityEngine_Texture2D;
-
-struct alignas(8) UnityEngine_AzureSky_AzureSkyRenderController : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* m_sunTransform;  // 0x20
-    ::pha::unity::Transform* m_moonTransform;  // 0x28
-    ::pha::game::UnityEngine_Material* m_skyMaterial;  // 0x30
-    ::pha::game::UnityEngine_Material* m_fogMaterial;  // 0x38
-    ::pha::game::UnityEngine_Shader* m_emptySkyShader;  // 0x40
-    ::pha::game::UnityEngine_Shader* m_staticCloudsShader;  // 0x48
-    ::pha::game::UnityEngine_Shader* m_dynamicCloudsShader;  // 0x50
-    ::pha::game::UnityEngine_Texture2D* m_sunTexture;  // 0x58
-    ::pha::game::UnityEngine_Texture2D* m_moonTexture;  // 0x60
-    ::pha::game::UnityEngine_Cubemap* m_starfieldTexture;  // 0x68
-    ::pha::game::UnityEngine_Texture2D* m_dynamicCloudsTexture;  // 0x70
-    ::pha::game::UnityEngine_Texture2D* staticCloudTexture;  // 0x78
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureSkyRenderController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_sunTransform;  // 0x20
+    Il2CppObject* m_moonTransform;  // 0x28
+    Il2CppObject* m_skyMaterial;  // 0x30
+    Il2CppObject* m_fogMaterial;  // 0x38
+    Il2CppObject* m_emptySkyShader;  // 0x40
+    Il2CppObject* m_staticCloudsShader;  // 0x48
+    Il2CppObject* m_dynamicCloudsShader;  // 0x50
+    Il2CppObject* m_sunTexture;  // 0x58
+    Il2CppObject* m_moonTexture;  // 0x60
+    Il2CppObject* m_starfieldTexture;  // 0x68
+    Il2CppObject* m_dynamicCloudsTexture;  // 0x70
+    Il2CppObject* staticCloudTexture;  // 0x78
     float molecularDensity;  // 0x80
     float wavelengthR;  // 0x84
     float wavelengthG;  // 0x88
@@ -57,18 +54,24 @@ struct alignas(8) UnityEngine_AzureSky_AzureSkyRenderController : ::pha::unity::
     float scattering;  // 0xa4
     float luminance;  // 0xa8
     float exposure;  // 0xac
-    ::pha::unity::Color rayleighColor;  // 0xb0
-    ::pha::unity::Color mieColor;  // 0xc0
-    ::pha::unity::Color scatteringColor;  // 0xd0
+    Il2CppObject* rayleighColor;  // 0xb0
+    uint8_t _pad_0xb8[0x8];
+    Il2CppObject* mieColor;  // 0xc0
+    uint8_t _pad_0xc8[0x8];
+    Il2CppObject* scatteringColor;  // 0xd0
+    uint8_t _pad_0xd8[0x8];
     float sunTextureSize;  // 0xe0
     float sunTextureIntensity;  // 0xe4
-    ::pha::unity::Color sunTextureColor;  // 0xe8
+    Il2CppObject* sunTextureColor;  // 0xe8
+    uint8_t _pad_0xf0[0x8];
     float moonTextureSize;  // 0xf8
     float moonTextureIntensity;  // 0xfc
-    ::pha::unity::Color moonTextureColor;  // 0x100
+    Il2CppObject* moonTextureColor;  // 0x100
+    uint8_t _pad_0x108[0x8];
     float starsIntensity;  // 0x110
     float milkyWayIntensity;  // 0x114
-    ::pha::unity::Color starfieldColor;  // 0x118
+    Il2CppObject* starfieldColor;  // 0x118
+    uint8_t _pad_0x120[0x8];
     float starfieldRotationX;  // 0x128
     float starfieldRotationY;  // 0x12c
     float starfieldRotationZ;  // 0x130
@@ -85,9 +88,11 @@ struct alignas(8) UnityEngine_AzureSky_AzureSkyRenderController : ::pha::unity::
     float dynamicCloudsDirection;  // 0x15c
     float dynamicCloudsSpeed;  // 0x160
     float dynamicCloudsDensity;  // 0x164
-    ::pha::unity::Color dynamicCloudsColor1;  // 0x168
-    ::pha::unity::Color dynamicCloudsColor2;  // 0x178
-    ::pha::unity::Vector2 m_dynamicCloudsDirection;  // 0x188
+    Il2CppObject* dynamicCloudsColor1;  // 0x168
+    uint8_t _pad_0x170[0x8];
+    Il2CppObject* dynamicCloudsColor2;  // 0x178
+    uint8_t _pad_0x180[0x8];
+    Il2CppObject* m_dynamicCloudsDirection;  // 0x188
     float staticCloudLayer1Speed;  // 0x190
     float staticCloudLayer2Speed;  // 0x194
     float m_staticCloudLayer1Speed;  // 0x198
@@ -96,15 +101,169 @@ struct alignas(8) UnityEngine_AzureSky_AzureSkyRenderController : ::pha::unity::
     float staticCloudExtinction;  // 0x1a4
     float staticCloudSaturation;  // 0x1a8
     float staticCloudOpacity;  // 0x1ac
-    ::pha::unity::Color staticCloudColor;  // 0x1b0
-    int32_t m_shaderUpdateMode;  // 0x1c0
-    int32_t m_scatteringMode;  // 0x1c4
-    int32_t m_cloudMode;  // 0x1c8
-    ::pha::unity::Quaternion m_starfieldRotation;  // 0x1cc
-    ::pha::unity::Matrix4x4 m_starfieldRotationMatrix;  // 0x1dc
-    uint8_t _tail_0x21c[0x4];
+    Il2CppObject* staticCloudColor;  // 0x1b0
+    uint8_t _pad_0x1b8[0x8];
+    Il2CppObject* m_shaderUpdateMode;  // 0x1c0
+    Il2CppObject* m_scatteringMode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c4, sizeof(value)); return value; }
+    Il2CppObject* m_cloudMode;  // 0x1c8
+    bool horizonBlackout() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1cc, sizeof(value)); return value; }
+    float horizonBlackoutOffset;  // 0x1d0
+    Il2CppObject* m_starfieldRotation;  // 0x1d4
+    uint8_t _pad_0x1dc[0x8];
+    Il2CppObject* m_starfieldRotationMatrix;  // 0x1e4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureSkyRenderController");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeShaderUniforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeShaderUniforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateShaderUniforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateShaderUniforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateLocalShaderUniforms(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLocalShaderUniforms", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateGlobalShaderUniforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGlobalShaderUniforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ComputeRayleigh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeRayleigh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ComputeMie() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeMie", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ComputeCloudPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeCloudPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateSkySettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSkySettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x1ec[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureSkyRenderController) == 0x220, "sizeof(UnityEngine_AzureSky_AzureSkyRenderController)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_sunTransform) == 0x20, "UnityEngine_AzureSky_AzureSkyRenderController.m_sunTransform");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_moonTransform) == 0x28, "UnityEngine_AzureSky_AzureSkyRenderController.m_moonTransform");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_skyMaterial) == 0x30, "UnityEngine_AzureSky_AzureSkyRenderController.m_skyMaterial");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_fogMaterial) == 0x38, "UnityEngine_AzureSky_AzureSkyRenderController.m_fogMaterial");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_emptySkyShader) == 0x40, "UnityEngine_AzureSky_AzureSkyRenderController.m_emptySkyShader");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_staticCloudsShader) == 0x48, "UnityEngine_AzureSky_AzureSkyRenderController.m_staticCloudsShader");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_dynamicCloudsShader) == 0x50, "UnityEngine_AzureSky_AzureSkyRenderController.m_dynamicCloudsShader");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_sunTexture) == 0x58, "UnityEngine_AzureSky_AzureSkyRenderController.m_sunTexture");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_moonTexture) == 0x60, "UnityEngine_AzureSky_AzureSkyRenderController.m_moonTexture");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_starfieldTexture) == 0x68, "UnityEngine_AzureSky_AzureSkyRenderController.m_starfieldTexture");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_dynamicCloudsTexture) == 0x70, "UnityEngine_AzureSky_AzureSkyRenderController.m_dynamicCloudsTexture");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, staticCloudTexture) == 0x78, "UnityEngine_AzureSky_AzureSkyRenderController.staticCloudTexture");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, molecularDensity) == 0x80, "UnityEngine_AzureSky_AzureSkyRenderController.molecularDensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, wavelengthR) == 0x84, "UnityEngine_AzureSky_AzureSkyRenderController.wavelengthR");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, wavelengthG) == 0x88, "UnityEngine_AzureSky_AzureSkyRenderController.wavelengthG");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, wavelengthB) == 0x8c, "UnityEngine_AzureSky_AzureSkyRenderController.wavelengthB");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, kr) == 0x90, "UnityEngine_AzureSky_AzureSkyRenderController.kr");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, km) == 0x94, "UnityEngine_AzureSky_AzureSkyRenderController.km");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, rayleigh) == 0x98, "UnityEngine_AzureSky_AzureSkyRenderController.rayleigh");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, mie) == 0x9c, "UnityEngine_AzureSky_AzureSkyRenderController.mie");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, mieDistance) == 0xa0, "UnityEngine_AzureSky_AzureSkyRenderController.mieDistance");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, scattering) == 0xa4, "UnityEngine_AzureSky_AzureSkyRenderController.scattering");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, luminance) == 0xa8, "UnityEngine_AzureSky_AzureSkyRenderController.luminance");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, exposure) == 0xac, "UnityEngine_AzureSky_AzureSkyRenderController.exposure");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, rayleighColor) == 0xb0, "UnityEngine_AzureSky_AzureSkyRenderController.rayleighColor");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, mieColor) == 0xc0, "UnityEngine_AzureSky_AzureSkyRenderController.mieColor");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, scatteringColor) == 0xd0, "UnityEngine_AzureSky_AzureSkyRenderController.scatteringColor");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, sunTextureSize) == 0xe0, "UnityEngine_AzureSky_AzureSkyRenderController.sunTextureSize");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, sunTextureIntensity) == 0xe4, "UnityEngine_AzureSky_AzureSkyRenderController.sunTextureIntensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, sunTextureColor) == 0xe8, "UnityEngine_AzureSky_AzureSkyRenderController.sunTextureColor");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, moonTextureSize) == 0xf8, "UnityEngine_AzureSky_AzureSkyRenderController.moonTextureSize");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, moonTextureIntensity) == 0xfc, "UnityEngine_AzureSky_AzureSkyRenderController.moonTextureIntensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, moonTextureColor) == 0x100, "UnityEngine_AzureSky_AzureSkyRenderController.moonTextureColor");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, starsIntensity) == 0x110, "UnityEngine_AzureSky_AzureSkyRenderController.starsIntensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, milkyWayIntensity) == 0x114, "UnityEngine_AzureSky_AzureSkyRenderController.milkyWayIntensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, starfieldColor) == 0x118, "UnityEngine_AzureSky_AzureSkyRenderController.starfieldColor");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, starfieldRotationX) == 0x128, "UnityEngine_AzureSky_AzureSkyRenderController.starfieldRotationX");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, starfieldRotationY) == 0x12c, "UnityEngine_AzureSky_AzureSkyRenderController.starfieldRotationY");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, starfieldRotationZ) == 0x130, "UnityEngine_AzureSky_AzureSkyRenderController.starfieldRotationZ");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, fogScatteringScale) == 0x134, "UnityEngine_AzureSky_AzureSkyRenderController.fogScatteringScale");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, globalFogDistance) == 0x138, "UnityEngine_AzureSky_AzureSkyRenderController.globalFogDistance");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, globalFogSmoothStep) == 0x13c, "UnityEngine_AzureSky_AzureSkyRenderController.globalFogSmoothStep");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, globalFogDensity) == 0x140, "UnityEngine_AzureSky_AzureSkyRenderController.globalFogDensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, heightFogDistance) == 0x144, "UnityEngine_AzureSky_AzureSkyRenderController.heightFogDistance");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, heightFogSmoothStep) == 0x148, "UnityEngine_AzureSky_AzureSkyRenderController.heightFogSmoothStep");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, heightFogDensity) == 0x14c, "UnityEngine_AzureSky_AzureSkyRenderController.heightFogDensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, heightFogStart) == 0x150, "UnityEngine_AzureSky_AzureSkyRenderController.heightFogStart");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, heightFogEnd) == 0x154, "UnityEngine_AzureSky_AzureSkyRenderController.heightFogEnd");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, dynamicCloudsAltitude) == 0x158, "UnityEngine_AzureSky_AzureSkyRenderController.dynamicCloudsAltitude");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, dynamicCloudsDirection) == 0x15c, "UnityEngine_AzureSky_AzureSkyRenderController.dynamicCloudsDirection");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, dynamicCloudsSpeed) == 0x160, "UnityEngine_AzureSky_AzureSkyRenderController.dynamicCloudsSpeed");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, dynamicCloudsDensity) == 0x164, "UnityEngine_AzureSky_AzureSkyRenderController.dynamicCloudsDensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, dynamicCloudsColor1) == 0x168, "UnityEngine_AzureSky_AzureSkyRenderController.dynamicCloudsColor1");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, dynamicCloudsColor2) == 0x178, "UnityEngine_AzureSky_AzureSkyRenderController.dynamicCloudsColor2");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_dynamicCloudsDirection) == 0x188, "UnityEngine_AzureSky_AzureSkyRenderController.m_dynamicCloudsDirection");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, staticCloudLayer1Speed) == 0x190, "UnityEngine_AzureSky_AzureSkyRenderController.staticCloudLayer1Speed");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, staticCloudLayer2Speed) == 0x194, "UnityEngine_AzureSky_AzureSkyRenderController.staticCloudLayer2Speed");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_staticCloudLayer1Speed) == 0x198, "UnityEngine_AzureSky_AzureSkyRenderController.m_staticCloudLayer1Speed");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_staticCloudLayer2Speed) == 0x19c, "UnityEngine_AzureSky_AzureSkyRenderController.m_staticCloudLayer2Speed");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, staticCloudScattering) == 0x1a0, "UnityEngine_AzureSky_AzureSkyRenderController.staticCloudScattering");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, staticCloudExtinction) == 0x1a4, "UnityEngine_AzureSky_AzureSkyRenderController.staticCloudExtinction");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, staticCloudSaturation) == 0x1a8, "UnityEngine_AzureSky_AzureSkyRenderController.staticCloudSaturation");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, staticCloudOpacity) == 0x1ac, "UnityEngine_AzureSky_AzureSkyRenderController.staticCloudOpacity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, staticCloudColor) == 0x1b0, "UnityEngine_AzureSky_AzureSkyRenderController.staticCloudColor");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_shaderUpdateMode) == 0x1c0, "UnityEngine_AzureSky_AzureSkyRenderController.m_shaderUpdateMode");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_cloudMode) == 0x1c8, "UnityEngine_AzureSky_AzureSkyRenderController.m_cloudMode");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, horizonBlackoutOffset) == 0x1d0, "UnityEngine_AzureSky_AzureSkyRenderController.horizonBlackoutOffset");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_starfieldRotation) == 0x1d4, "UnityEngine_AzureSky_AzureSkyRenderController.m_starfieldRotation");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSkyRenderController, m_starfieldRotationMatrix) == 0x1e4, "UnityEngine_AzureSky_AzureSkyRenderController.m_starfieldRotationMatrix");
 
 }  // namespace pha::game

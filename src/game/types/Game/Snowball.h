@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_ParticleSystem;
-
+#pragma pack(push, 1)
 struct Snowball : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::UnityEngine_ParticleSystem* puff;  // 0x28
-    ::pha::game::UnityEngine_MeshRenderer* meshRend;  // 0x30
-    bool triggered;  // 0x38
+    Il2CppObject* puff;  // 0x28
+    Il2CppObject* meshRend;  // 0x30
+    Il2CppObject* rb;  // 0x38
+    float velocityFalloff;  // 0x40
+    bool triggered;  // 0x44
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Snowball");
         return klass;
     }
-    void SnowballImpact(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SnowballImpact", 1);
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
     void ImpactNetworked() {
         static const il2cpp::Method method = StaticClass().GetMethod("ImpactNetworked", 0);
@@ -54,19 +55,14 @@ struct Snowball : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* SnowballSequence() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SnowballSequence", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    uint8_t _tail_0x39[0x7];
+    uint8_t _tail_0x45[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Snowball, puff) == 0x28, "Snowball.puff");
 static_assert(offsetof(Snowball, meshRend) == 0x30, "Snowball.meshRend");
-static_assert(offsetof(Snowball, triggered) == 0x38, "Snowball.triggered");
-static_assert(sizeof(Snowball) == 0x40, "sizeof(Snowball)");
+static_assert(offsetof(Snowball, rb) == 0x38, "Snowball.rb");
+static_assert(offsetof(Snowball, velocityFalloff) == 0x40, "Snowball.velocityFalloff");
+static_assert(offsetof(Snowball, triggered) == 0x44, "Snowball.triggered");
 
 }  // namespace pha::game

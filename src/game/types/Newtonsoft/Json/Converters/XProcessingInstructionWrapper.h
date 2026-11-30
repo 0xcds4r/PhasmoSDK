@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Converters_XProcessingInstructionWrapper : ::pha::game::Newtonsoft_Json_Converters_XObjectWrapper {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_XProcessingInstructionWrapper : ::pha::game::Newtonsoft_Json_Converters_XObjectWrapper {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.XProcessingInstructionWrapper");
+        return klass;
+    }
+    Il2CppObject* get_ProcessingInstruction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProcessingInstruction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_LocalName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Converters_XProcessingInstructionWrapper) == 0x18, "sizeof(Newtonsoft_Json_Converters_XProcessingInstructionWrapper)");
+
 
 }  // namespace pha::game

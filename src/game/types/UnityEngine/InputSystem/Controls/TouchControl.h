@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputControl_TouchState_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,31 +28,238 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_AxisControl;
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_DeltaControl;
-struct UnityEngine_InputSystem_Controls_DoubleControl;
-struct UnityEngine_InputSystem_Controls_IntegerControl;
-struct UnityEngine_InputSystem_Controls_TouchPhaseControl;
-struct UnityEngine_InputSystem_Controls_TouchPressControl;
-struct UnityEngine_InputSystem_Controls_Vector2Control;
-
-struct alignas(8) UnityEngine_InputSystem_Controls_TouchControl : ::pha::game::UnityEngine_InputSystem_InputControl_TouchState_ {
-    ::pha::game::UnityEngine_InputSystem_Controls_TouchPressControl* _press_k__BackingField;  // 0x1e8
-    ::pha::game::UnityEngine_InputSystem_Controls_IntegerControl* _displayIndex_k__BackingField;  // 0x1f0
-    ::pha::game::UnityEngine_InputSystem_Controls_IntegerControl* _touchId_k__BackingField;  // 0x1f8
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control* _position_k__BackingField;  // 0x200
-    ::pha::game::UnityEngine_InputSystem_Controls_DeltaControl* _delta_k__BackingField;  // 0x208
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _pressure_k__BackingField;  // 0x210
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control* _radius_k__BackingField;  // 0x218
-    ::pha::game::UnityEngine_InputSystem_Controls_TouchPhaseControl* _phase_k__BackingField;  // 0x220
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _indirectTouch_k__BackingField;  // 0x228
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _tap_k__BackingField;  // 0x230
-    ::pha::game::UnityEngine_InputSystem_Controls_IntegerControl* _tapCount_k__BackingField;  // 0x238
-    ::pha::game::UnityEngine_InputSystem_Controls_DoubleControl* _startTime_k__BackingField;  // 0x240
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control* _startPosition_k__BackingField;  // 0x248
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Controls_TouchControl : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _press_k__BackingField;  // 0x10
+    Il2CppObject* _displayIndex_k__BackingField;  // 0x18
+    Il2CppObject* _touchId_k__BackingField;  // 0x20
+    Il2CppObject* _position_k__BackingField;  // 0x28
+    Il2CppObject* _delta_k__BackingField;  // 0x30
+    Il2CppObject* _pressure_k__BackingField;  // 0x38
+    Il2CppObject* _radius_k__BackingField;  // 0x40
+    Il2CppObject* _phase_k__BackingField;  // 0x48
+    Il2CppObject* _indirectTouch_k__BackingField;  // 0x50
+    Il2CppObject* _tap_k__BackingField;  // 0x58
+    Il2CppObject* _tapCount_k__BackingField;  // 0x60
+    Il2CppObject* _startTime_k__BackingField;  // 0x68
+    Il2CppObject* _startPosition_k__BackingField;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Controls.TouchControl");
+        return klass;
+    }
+    Il2CppObject* get_press() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_press", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_press(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_press", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_displayIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_displayIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_touchId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_touchId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_touchId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_delta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_delta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_delta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_delta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pressure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pressure(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pressure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_radius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_radius(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_radius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_phase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_phase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_phase(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_phase", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_indirectTouch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_indirectTouch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_indirectTouch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_indirectTouch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_tap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_tap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_tapCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tapCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_tapCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tapCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_startTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_startTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_startPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_startPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isInProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadUnprocessedValueFromState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUnprocessedValueFromState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void WriteValueIntoState(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValueIntoState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Controls_TouchControl) == 0x250, "sizeof(UnityEngine_InputSystem_Controls_TouchControl)");
+
 
 }  // namespace pha::game

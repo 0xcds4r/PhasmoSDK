@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_XmlCharacterData : ::pha::game::System_Xml_XmlLinkedNode {
-    ::pha::il2cpp::Il2CppString* data;  // 0x20
+#pragma pack(push, 1)
+struct System_Xml_XmlCharacterData : ::pha::game::System_Xml_XmlLinkedNode {
+    Il2CppString* data;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlCharacterData");
+        return klass;
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Value(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_InnerText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InnerText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_InnerText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InnerText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Data(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Data", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CheckOnData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckOnData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlCharacterData) == 0x28, "sizeof(System_Xml_XmlCharacterData)");
+static_assert(offsetof(System_Xml_XmlCharacterData, data) == 0x20, "System_Xml_XmlCharacterData.data");
 
 }  // namespace pha::game

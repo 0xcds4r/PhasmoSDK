@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/Background.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_StyleBackground : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_Background m_Value;  // 0x10
-    int32_t m_Keyword;  // 0x30
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleBackground {
+    Il2CppObject* m_Value;  // 0x0
+    uint8_t _pad_0x8[0x18];
+    Il2CppObject* m_Keyword;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleBackground");
+        return klass;
+    }
+    Il2CppObject* get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_value(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_keyword() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_keyword", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_keyword(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_keyword", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleBackground) == 0x38, "sizeof(UnityEngine_UIElements_StyleBackground)");
+static_assert(offsetof(UnityEngine_UIElements_StyleBackground, m_Value) == 0x0, "UnityEngine_UIElements_StyleBackground.m_Value");
+static_assert(offsetof(UnityEngine_UIElements_StyleBackground, m_Keyword) == 0x20, "UnityEngine_UIElements_StyleBackground.m_Keyword");
 
 }  // namespace pha::game

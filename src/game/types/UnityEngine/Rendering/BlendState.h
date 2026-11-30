@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/RenderTargetBlendState.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,20 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_BlendState {
-    ::pha::game::UnityEngine_Rendering_RenderTargetBlendState m_BlendState0;  // 0x0
-    ::pha::game::UnityEngine_Rendering_RenderTargetBlendState m_BlendState1;  // 0x8
-    ::pha::game::UnityEngine_Rendering_RenderTargetBlendState m_BlendState2;  // 0x10
-    ::pha::game::UnityEngine_Rendering_RenderTargetBlendState m_BlendState3;  // 0x18
-    ::pha::game::UnityEngine_Rendering_RenderTargetBlendState m_BlendState4;  // 0x20
-    ::pha::game::UnityEngine_Rendering_RenderTargetBlendState m_BlendState5;  // 0x28
-    ::pha::game::UnityEngine_Rendering_RenderTargetBlendState m_BlendState6;  // 0x30
-    ::pha::game::UnityEngine_Rendering_RenderTargetBlendState m_BlendState7;  // 0x38
+    Il2CppObject* m_BlendState0;  // 0x0
+    Il2CppObject* m_BlendState1;  // 0x8
+    Il2CppObject* m_BlendState2;  // 0x10
+    Il2CppObject* m_BlendState3;  // 0x18
+    Il2CppObject* m_BlendState4;  // 0x20
+    Il2CppObject* m_BlendState5;  // 0x28
+    Il2CppObject* m_BlendState6;  // 0x30
+    Il2CppObject* m_BlendState7;  // 0x38
     uint8_t m_SeparateMRTBlendStates;  // 0x40
     uint8_t m_AlphaToMask;  // 0x41
     int16_t m_Padding;  // 0x42
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BlendState");
+        return klass;
+    }
+    static Il2CppObject* get_defaultValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void set_blendState0(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_blendState0", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BlendState) == 0x44, "sizeof(UnityEngine_Rendering_BlendState)");
+static_assert(offsetof(UnityEngine_Rendering_BlendState, m_BlendState0) == 0x0, "UnityEngine_Rendering_BlendState.m_BlendState0");
+static_assert(offsetof(UnityEngine_Rendering_BlendState, m_BlendState1) == 0x8, "UnityEngine_Rendering_BlendState.m_BlendState1");
+static_assert(offsetof(UnityEngine_Rendering_BlendState, m_BlendState2) == 0x10, "UnityEngine_Rendering_BlendState.m_BlendState2");
+static_assert(offsetof(UnityEngine_Rendering_BlendState, m_BlendState3) == 0x18, "UnityEngine_Rendering_BlendState.m_BlendState3");
+static_assert(offsetof(UnityEngine_Rendering_BlendState, m_BlendState4) == 0x20, "UnityEngine_Rendering_BlendState.m_BlendState4");
+static_assert(offsetof(UnityEngine_Rendering_BlendState, m_BlendState5) == 0x28, "UnityEngine_Rendering_BlendState.m_BlendState5");
+static_assert(offsetof(UnityEngine_Rendering_BlendState, m_BlendState6) == 0x30, "UnityEngine_Rendering_BlendState.m_BlendState6");
+static_assert(offsetof(UnityEngine_Rendering_BlendState, m_BlendState7) == 0x38, "UnityEngine_Rendering_BlendState.m_BlendState7");
+static_assert(offsetof(UnityEngine_Rendering_BlendState, m_SeparateMRTBlendStates) == 0x40, "UnityEngine_Rendering_BlendState.m_SeparateMRTBlendStates");
+static_assert(offsetof(UnityEngine_Rendering_BlendState, m_AlphaToMask) == 0x41, "UnityEngine_Rendering_BlendState.m_AlphaToMask");
+static_assert(offsetof(UnityEngine_Rendering_BlendState, m_Padding) == 0x42, "UnityEngine_Rendering_BlendState.m_Padding");
 
 }  // namespace pha::game

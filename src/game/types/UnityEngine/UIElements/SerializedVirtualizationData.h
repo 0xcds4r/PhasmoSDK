@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_SerializedVirtualizationData : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector2 scrollOffset;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_SerializedVirtualizationData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* scrollOffset;  // 0x10
     int32_t firstVisibleIndex;  // 0x18
     float contentPadding;  // 0x1c
     float contentHeight;  // 0x20
     int32_t anchoredItemIndex;  // 0x24
     float anchorOffset;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.SerializedVirtualizationData");
+        return klass;
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_SerializedVirtualizationData) == 0x30, "sizeof(UnityEngine_UIElements_SerializedVirtualizationData)");
+static_assert(offsetof(UnityEngine_UIElements_SerializedVirtualizationData, scrollOffset) == 0x10, "UnityEngine_UIElements_SerializedVirtualizationData.scrollOffset");
+static_assert(offsetof(UnityEngine_UIElements_SerializedVirtualizationData, firstVisibleIndex) == 0x18, "UnityEngine_UIElements_SerializedVirtualizationData.firstVisibleIndex");
+static_assert(offsetof(UnityEngine_UIElements_SerializedVirtualizationData, contentPadding) == 0x1c, "UnityEngine_UIElements_SerializedVirtualizationData.contentPadding");
+static_assert(offsetof(UnityEngine_UIElements_SerializedVirtualizationData, contentHeight) == 0x20, "UnityEngine_UIElements_SerializedVirtualizationData.contentHeight");
+static_assert(offsetof(UnityEngine_UIElements_SerializedVirtualizationData, anchoredItemIndex) == 0x24, "UnityEngine_UIElements_SerializedVirtualizationData.anchoredItemIndex");
+static_assert(offsetof(UnityEngine_UIElements_SerializedVirtualizationData, anchorOffset) == 0x28, "UnityEngine_UIElements_SerializedVirtualizationData.anchorOffset");
 
 }  // namespace pha::game

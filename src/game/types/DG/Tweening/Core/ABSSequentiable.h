@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_TweenCallback;
-
-struct alignas(8) DG_Tweening_Core_ABSSequentiable : ::pha::il2cpp::Il2CppObject {
-    int32_t tweenType;  // 0x10
-    float sequencedPosition;  // 0x14
+#pragma pack(push, 1)
+struct DG_Tweening_Core_ABSSequentiable : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* tweenType;  // 0x10
+    float sequencedPosition() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
     float sequencedEndPosition;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::DG_Tweening_TweenCallback* onStart;  // 0x20
+    Il2CppObject* onStart;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Core.ABSSequentiable");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Core_ABSSequentiable) == 0x28, "sizeof(DG_Tweening_Core_ABSSequentiable)");
+static_assert(offsetof(DG_Tweening_Core_ABSSequentiable, tweenType) == 0x10, "DG_Tweening_Core_ABSSequentiable.tweenType");
+static_assert(offsetof(DG_Tweening_Core_ABSSequentiable, sequencedEndPosition) == 0x18, "DG_Tweening_Core_ABSSequentiable.sequencedEndPosition");
+static_assert(offsetof(DG_Tweening_Core_ABSSequentiable, onStart) == 0x20, "DG_Tweening_Core_ABSSequentiable.onStart");
 
 }  // namespace pha::game

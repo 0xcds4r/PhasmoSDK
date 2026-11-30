@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/NativeArray_byte_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Profiling_DebugScreenCapture : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Collections_NativeArray_byte_ _RawImageDataReference_k__BackingField;  // 0x10
-    int32_t _ImageFormat_k__BackingField;  // 0x20
-    int32_t _Width_k__BackingField;  // 0x24
-    int32_t _Height_k__BackingField;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct Unity_Profiling_DebugScreenCapture {
+    Il2CppObject* _RawImageDataReference_k__BackingField;  // 0x0
+    Il2CppObject* _ImageFormat_k__BackingField;  // 0x8
+    int32_t _Width_k__BackingField;  // 0x10
+    int32_t _Height_k__BackingField;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Profiling.DebugScreenCapture");
+        return klass;
+    }
+    void set_RawImageDataReference(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RawImageDataReference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ImageFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ImageFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Width(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Width", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Height(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Height", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Profiling_DebugScreenCapture) == 0x30, "sizeof(Unity_Profiling_DebugScreenCapture)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Cursor : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Cursor : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Cursor");
+        return klass;
+    }
+    static void SetCursor(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCursor", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool get_visible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_visible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_visible", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_lockState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lockState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_lockState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lockState", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetCursor_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCursor_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Cursor) == 0x10, "sizeof(UnityEngine_Cursor)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_BipedIK;
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_Demos_BipedIKvsAnimatorIK : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Animator* animator;  // 0x20
-    ::pha::game::RootMotion_FinalIK_BipedIK* bipedIK;  // 0x28
-    ::pha::unity::Transform* lookAtTargetBiped;  // 0x30
-    ::pha::unity::Transform* lookAtTargetAnimator;  // 0x38
+#pragma pack(push, 1)
+struct RootMotion_Demos_BipedIKvsAnimatorIK : ::pha::unity::MonoBehaviour {
+    Il2CppObject* animator;  // 0x20
+    Il2CppObject* bipedIK;  // 0x28
+    Il2CppObject* lookAtTargetBiped;  // 0x30
+    Il2CppObject* lookAtTargetAnimator;  // 0x38
     float lookAtWeight;  // 0x40
     float lookAtBodyWeight;  // 0x44
     float lookAtHeadWeight;  // 0x48
@@ -43,16 +42,46 @@ struct alignas(8) RootMotion_Demos_BipedIKvsAnimatorIK : ::pha::unity::MonoBehav
     float lookAtClampWeightHead;  // 0x54
     float lookAtClampWeightEyes;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::unity::Transform* footTargetBiped;  // 0x60
-    ::pha::unity::Transform* footTargetAnimator;  // 0x68
+    Il2CppObject* footTargetBiped;  // 0x60
+    Il2CppObject* footTargetAnimator;  // 0x68
     float footPositionWeight;  // 0x70
     float footRotationWeight;  // 0x74
-    ::pha::unity::Transform* handTargetBiped;  // 0x78
-    ::pha::unity::Transform* handTargetAnimator;  // 0x80
+    Il2CppObject* handTargetBiped;  // 0x78
+    Il2CppObject* handTargetAnimator;  // 0x80
     float handPositionWeight;  // 0x88
     float handRotationWeight;  // 0x8c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.BipedIKvsAnimatorIK");
+        return klass;
+    }
+    void OnAnimatorIK(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAnimatorIK", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_BipedIKvsAnimatorIK) == 0x90, "sizeof(RootMotion_Demos_BipedIKvsAnimatorIK)");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, animator) == 0x20, "RootMotion_Demos_BipedIKvsAnimatorIK.animator");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, bipedIK) == 0x28, "RootMotion_Demos_BipedIKvsAnimatorIK.bipedIK");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, lookAtTargetBiped) == 0x30, "RootMotion_Demos_BipedIKvsAnimatorIK.lookAtTargetBiped");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, lookAtTargetAnimator) == 0x38, "RootMotion_Demos_BipedIKvsAnimatorIK.lookAtTargetAnimator");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, lookAtWeight) == 0x40, "RootMotion_Demos_BipedIKvsAnimatorIK.lookAtWeight");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, lookAtBodyWeight) == 0x44, "RootMotion_Demos_BipedIKvsAnimatorIK.lookAtBodyWeight");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, lookAtHeadWeight) == 0x48, "RootMotion_Demos_BipedIKvsAnimatorIK.lookAtHeadWeight");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, lookAtEyesWeight) == 0x4c, "RootMotion_Demos_BipedIKvsAnimatorIK.lookAtEyesWeight");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, lookAtClampWeight) == 0x50, "RootMotion_Demos_BipedIKvsAnimatorIK.lookAtClampWeight");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, lookAtClampWeightHead) == 0x54, "RootMotion_Demos_BipedIKvsAnimatorIK.lookAtClampWeightHead");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, lookAtClampWeightEyes) == 0x58, "RootMotion_Demos_BipedIKvsAnimatorIK.lookAtClampWeightEyes");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, footTargetBiped) == 0x60, "RootMotion_Demos_BipedIKvsAnimatorIK.footTargetBiped");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, footTargetAnimator) == 0x68, "RootMotion_Demos_BipedIKvsAnimatorIK.footTargetAnimator");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, footPositionWeight) == 0x70, "RootMotion_Demos_BipedIKvsAnimatorIK.footPositionWeight");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, footRotationWeight) == 0x74, "RootMotion_Demos_BipedIKvsAnimatorIK.footRotationWeight");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, handTargetBiped) == 0x78, "RootMotion_Demos_BipedIKvsAnimatorIK.handTargetBiped");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, handTargetAnimator) == 0x80, "RootMotion_Demos_BipedIKvsAnimatorIK.handTargetAnimator");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, handPositionWeight) == 0x88, "RootMotion_Demos_BipedIKvsAnimatorIK.handPositionWeight");
+static_assert(offsetof(RootMotion_Demos_BipedIKvsAnimatorIK, handRotationWeight) == 0x8c, "RootMotion_Demos_BipedIKvsAnimatorIK.handRotationWeight");
 
 }  // namespace pha::game

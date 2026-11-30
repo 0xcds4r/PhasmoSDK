@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,267 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_OpenXR_OpenXRRuntime : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_OpenXRRuntime : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.OpenXRRuntime");
+        return klass;
+    }
+    static Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_apiVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_apiVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_pluginVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pluginVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static bool isRuntimeAPIVersionGreaterThan1_1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("isRuntimeAPIVersionGreaterThan1_1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool IsExtensionEnabled(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsExtensionEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsExtensionEnabled(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsExtensionEnabled", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static uint32_t GetExtensionVersion(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExtensionVersion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static Il2CppString* GetEnabledExtensions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnabledExtensions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* GetAvailableExtensions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAvailableExtensions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void add_wantsToQuit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_wantsToQuit", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_wantsToQuit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_wantsToQuit", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_wantsToRestart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_wantsToRestart", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_wantsToRestart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_wantsToRestart", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_retryInitializationOnFormFactorErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_retryInitializationOnFormFactorErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_retryInitializationOnFormFactorErrors(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_retryInitializationOnFormFactorErrors", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool InvokeEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool ShouldQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldQuit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool ShouldRestart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldRestart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool Internal_GetRuntimeName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetRuntimeName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool Internal_GetRuntimeVersion(uint16_t a0, uint16_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetRuntimeVersion", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool Internal_GetAPIVersion(uint16_t a0, uint16_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetAPIVersion", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool Internal_GetPluginVersion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetPluginVersion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool Internal_IsExtensionEnabled(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_IsExtensionEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static uint32_t Internal_GetExtensionVersion(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetExtensionVersion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t Internal_GetEnabledExtensionCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetEnabledExtensionCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    static bool Internal_GetEnabledExtensionNamePtr(uint32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetEnabledExtensionNamePtr", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void Internal_SetSoftRestartLoopAtInitialization(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetSoftRestartLoopAtInitialization", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool Internal_GetSoftRestartLoopAtInitialization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetSoftRestartLoopAtInitialization", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool Internal_GetEnabledExtensionName(uint32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetEnabledExtensionName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static uint32_t Internal_GetAvailableExtensionCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetAvailableExtensionCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    static bool Internal_GetAvailableExtensionNamePtr(uint32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetAvailableExtensionNamePtr", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Internal_GetAvailableExtensionName(uint32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetAvailableExtensionName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Internal_GetLastError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetLastError", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetLastError(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastError", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void LogLastError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogLastError", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_OpenXRRuntime) == 0x10, "sizeof(UnityEngine_XR_OpenXR_OpenXRRuntime)");
+
 
 }  // namespace pha::game

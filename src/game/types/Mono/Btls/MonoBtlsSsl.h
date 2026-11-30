@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,366 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Btls_MonoBtlsBio;
-struct Mono_Btls_MonoBtlsSsl_PrintErrorsCallbackFunc;
+struct MonoBtlsSsl_BoringSslHandle;
+struct MonoBtlsSsl_PrintErrorsCallbackFunc;
 
-struct alignas(8) Mono_Btls_MonoBtlsSsl : ::pha::game::Mono_Btls_MonoBtlsObject {
-    ::pha::game::Mono_Btls_MonoBtlsBio* bio;  // 0x20
-    ::pha::game::Mono_Btls_MonoBtlsSsl_PrintErrorsCallbackFunc* printErrorsFunc;  // 0x28
-    intptr_t printErrorsFuncPtr;  // 0x30
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsSsl : ::pha::game::Mono_Btls_MonoBtlsObject {
+    Il2CppObject* bio;  // 0x20
+    ::pha::game::MonoBtlsSsl_PrintErrorsCallbackFunc* printErrorsFunc;  // 0x28
+    Il2CppObject* printErrorsFuncPtr;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsSsl");
+        return klass;
+    }
+    static void mono_btls_ssl_destroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_destroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* mono_btls_ssl_new(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_new", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t mono_btls_ssl_use_certificate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_use_certificate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t mono_btls_ssl_use_private_key(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_use_private_key", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t mono_btls_ssl_add_chain_certificate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_add_chain_certificate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t mono_btls_ssl_accept(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_accept", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t mono_btls_ssl_connect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_connect", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t mono_btls_ssl_handshake(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_handshake", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void mono_btls_ssl_close(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_close", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t mono_btls_ssl_shutdown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_shutdown", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void mono_btls_ssl_set_quiet_shutdown(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_set_quiet_shutdown", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void mono_btls_ssl_set_bio(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_set_bio", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t mono_btls_ssl_read(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t mono_btls_ssl_write(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_write", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t mono_btls_ssl_get_error(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_get_error", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t mono_btls_ssl_get_version(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_get_version", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t mono_btls_ssl_get_cipher(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_get_cipher", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* mono_btls_ssl_get_peer_certificate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_get_peer_certificate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void mono_btls_ssl_print_errors_cb(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_print_errors_cb", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t mono_btls_ssl_set_server_name(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_set_server_name", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static Il2CppObject* mono_btls_ssl_get_server_name(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_get_server_name", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void mono_btls_ssl_set_renegotiate_mode(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_set_renegotiate_mode", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t mono_btls_ssl_renegotiate_pending(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_renegotiate_pending", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static ::pha::game::MonoBtlsSsl_BoringSslHandle* Create_internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create_internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::MonoBtlsSsl_BoringSslHandle*>(a0);
+    }
+    ::pha::game::MonoBtlsSsl_BoringSslHandle* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoBtlsSsl_BoringSslHandle*>(this);
+    }
+    void SetBio(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBio", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ThrowError(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowError", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetError(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetError", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetCertificate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCertificate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPrivateKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPrivateKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddIntermediateCertificate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddIntermediateCertificate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Accept() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Accept", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Connect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Handshake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Handshake", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static int32_t PrintErrorsCallback(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrintErrorsCallback", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    Il2CppString* GetErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void PrintErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrintErrors", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Read(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Write(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t GetVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetCipher() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCipher", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetPeerCertificate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPeerCertificate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetServerName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetServerName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetServerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetServerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Shutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Shutdown", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetQuietShutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetQuietShutdown", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetRenegotiateMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenegotiateMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool RenegotiatePending() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenegotiatePending", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_MonoBtlsSsl) == 0x38, "sizeof(Mono_Btls_MonoBtlsSsl)");
+static_assert(offsetof(Mono_Btls_MonoBtlsSsl, bio) == 0x20, "Mono_Btls_MonoBtlsSsl.bio");
+static_assert(offsetof(Mono_Btls_MonoBtlsSsl, printErrorsFunc) == 0x28, "Mono_Btls_MonoBtlsSsl.printErrorsFunc");
+static_assert(offsetof(Mono_Btls_MonoBtlsSsl, printErrorsFuncPtr) == 0x30, "Mono_Btls_MonoBtlsSsl.printErrorsFuncPtr");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,153 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_JobHandle_;
-struct Unity_XR_CoreUtils_Bindings_BindingsGroup;
-struct Unity_XR_CoreUtils_Bindings_Variables_BindableVariable_AffordanceStateData_;
-struct Unity_XR_CoreUtils_Collections_HashSetList_IAsyncAffordanceStateReceiver_;
-struct Unity_XR_CoreUtils_Collections_HashSetList_ISynchronousAffordanceStateReceiver_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider : ::pha::unity::MonoBehaviour {
     float m_TransitionDuration;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::Unity_XR_CoreUtils_Bindings_Variables_BindableVariable_AffordanceStateData_* m_AffordanceStateData;  // 0x28
-    ::pha::game::Unity_XR_CoreUtils_Collections_HashSetList_IAsyncAffordanceStateReceiver_* m_AsyncAffordanceReceivers;  // 0x30
-    ::pha::game::Unity_XR_CoreUtils_Collections_HashSetList_ISynchronousAffordanceStateReceiver_* m_SynchronousAffordanceReceivers;  // 0x38
-    ::pha::game::System_Collections_Generic_List_JobHandle_* m_ScheduledJobs;  // 0x40
-    ::pha::game::Unity_XR_CoreUtils_Bindings_BindingsGroup* m_BindingsGroup;  // 0x48
-    float m_TimeSinceLastStateUpdate;  // 0x50
-    bool m_IsFirstFrame;  // 0x54
-    bool m_CompletingTweens;  // 0x55
-    uint8_t _pad_0x56[0x2];
-    float m_InterpolationSpeed;  // 0x58
-    float m_MaxTransitionDuration;  // 0x5c
+    Il2CppObject* m_AffordanceStateData;  // 0x28
+    Il2CppObject* m_AffordanceStateDataBeforeSet;  // 0x30
+    Il2CppObject* m_PreviousAffordanceStateData() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x32, sizeof(value)); return value; }
+    Il2CppObject* m_AsyncAffordanceReceivers;  // 0x38
+    Il2CppObject* m_SynchronousAffordanceReceivers;  // 0x40
+    Il2CppObject* m_ScheduledJobs;  // 0x48
+    Il2CppObject* m_BindingsGroup;  // 0x50
+    float m_TimeSinceLastStateUpdate;  // 0x58
+    bool m_IsFirstFrame;  // 0x5c
+    bool m_CompletingTweens;  // 0x5d
+    uint8_t _pad_0x5e[0x2];
+    float m_InterpolationSpeed;  // 0x60
+    float m_MaxTransitionDuration;  // 0x64
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.State.BaseAffordanceStateProvider");
+        return klass;
+    }
+    float get_transitionDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transitionDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_transitionDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_transitionDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isCurrentlyTransitioning() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCurrentlyTransitioning", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_currentAffordanceStateData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentAffordanceStateData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BindToProviders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindToProviders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearBindings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearBindings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateAffordanceState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAffordanceState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnAffordanceStateUpdated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAffordanceStateUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CompleteJobs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteJobs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void DoTween(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoTween", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RefreshTransitionDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshTransitionDuration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider) == 0x60, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider, m_TransitionDuration) == 0x20, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider.m_TransitionDuration");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider, m_AffordanceStateData) == 0x28, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider.m_AffordanceStateData");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider, m_AffordanceStateDataBeforeSet) == 0x30, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider.m_AffordanceStateDataBeforeSet");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider, m_AsyncAffordanceReceivers) == 0x38, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider.m_AsyncAffordanceReceivers");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider, m_SynchronousAffordanceReceivers) == 0x40, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider.m_SynchronousAffordanceReceivers");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider, m_ScheduledJobs) == 0x48, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider.m_ScheduledJobs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider, m_BindingsGroup) == 0x50, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider.m_BindingsGroup");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider, m_TimeSinceLastStateUpdate) == 0x58, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider.m_TimeSinceLastStateUpdate");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider, m_IsFirstFrame) == 0x5c, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider.m_IsFirstFrame");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider, m_CompletingTweens) == 0x5d, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider.m_CompletingTweens");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider, m_InterpolationSpeed) == 0x60, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider.m_InterpolationSpeed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider, m_MaxTransitionDuration) == 0x64, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider.m_MaxTransitionDuration");
 
 }  // namespace pha::game

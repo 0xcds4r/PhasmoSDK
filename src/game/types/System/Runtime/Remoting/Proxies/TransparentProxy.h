@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Mono/RuntimeRemoteClassHandle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Remoting_Proxies_RealProxy;
-
-struct alignas(8) System_Runtime_Remoting_Proxies_TransparentProxy : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_Remoting_Proxies_RealProxy* _rp;  // 0x10
-    ::pha::game::Mono_RuntimeRemoteClassHandle _class;  // 0x18
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Proxies_TransparentProxy : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _rp;  // 0x10
+    Il2CppObject* _class;  // 0x18
     bool _custom_type_info;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Proxies.TransparentProxy");
+        return klass;
+    }
+    Il2CppObject* GetProxyType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProxyType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsContextBoundObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsContextBoundObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_TargetContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool InCurrentContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InCurrentContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* LoadRemoteFieldNew(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadRemoteFieldNew", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void StoreRemoteField(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreRemoteField", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Proxies_TransparentProxy) == 0x28, "sizeof(System_Runtime_Remoting_Proxies_TransparentProxy)");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_TransparentProxy, _rp) == 0x10, "System_Runtime_Remoting_Proxies_TransparentProxy._rp");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_TransparentProxy, _class) == 0x18, "System_Runtime_Remoting_Proxies_TransparentProxy._class");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_TransparentProxy, _custom_type_info) == 0x20, "System_Runtime_Remoting_Proxies_TransparentProxy._custom_type_info");
 
 }  // namespace pha::game

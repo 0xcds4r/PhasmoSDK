@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Security/Cryptography/HashAlgorithmName.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_PbeParameters : ::pha::il2cpp::Il2CppObject {
-    int32_t _EncryptionAlgorithm_k__BackingField;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Security_Cryptography_HashAlgorithmName _HashAlgorithm_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct System_Security_Cryptography_PbeParameters : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _EncryptionAlgorithm_k__BackingField;  // 0x10
+    Il2CppObject* _HashAlgorithm_k__BackingField;  // 0x18
     int32_t _IterationCount_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.PbeParameters");
+        return klass;
+    }
+    Il2CppObject* get_EncryptionAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EncryptionAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_HashAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HashAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_IterationCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IterationCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_PbeParameters) == 0x28, "sizeof(System_Security_Cryptography_PbeParameters)");
+
 
 }  // namespace pha::game

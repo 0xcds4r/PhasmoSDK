@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,88 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* buf;  // 0x10
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer : ::pha::il2cpp::Il2CppObject {
+    uint8_t buf;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t start;  // 0x18
     int32_t end;  // 0x1c
     uint32_t bits;  // 0x20
     int32_t bitCount;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Net.Utilities.Zip.Compression.PendingBuffer");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteShort(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteShort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteBlock(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBlock", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    int32_t get_BitCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BitCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void AlignToByte() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlignToByte", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteBits(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBits", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteShortMSB(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteShortMSB", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsFlushed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFlushed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t Flush(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer) == 0x28, "sizeof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer)");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer, buf) == 0x10, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer.buf");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer, start) == 0x18, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer.start");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer, end) == 0x1c, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer.end");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer, bits) == 0x20, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer.bits");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer, bitCount) == 0x24, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer.bitCount");
 
 }  // namespace pha::game

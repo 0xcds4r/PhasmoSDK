@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/Toolkits/RealisticHandInteraction/JointData.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,20 +28,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerData;
-
-struct alignas(8) VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData : ::pha::il2cpp::Il2CppObject {
     bool valid;  // 0x10
     bool isTracked;  // 0x11
     uint8_t _pad_0x12[0x2];
-    ::pha::unity::Vector3 normal;  // 0x14
-    ::pha::unity::Vector3 direction;  // 0x20
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData palm;  // 0x30
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData wrist;  // 0x58
-    Il2CppArray<::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerData*>* fingers;  // 0x80
+    Il2CppObject* normal;  // 0x14
+    uint8_t _pad_0x1c[0x4];
+    Il2CppObject* direction;  // 0x20
+    uint8_t _pad_0x28[0x4];
+    Il2CppObject* palm;  // 0x2c
+    uint8_t _pad_0x34[0x20];
+    Il2CppObject* wrist;  // 0x54
+    uint8_t _pad_0x5c[0x24];
+    Il2CppObject* fingers;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.HandData");
+        return klass;
+    }
+    Il2CppObject* get_thumb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_thumb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_index", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_middle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_middle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ring() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ring", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_pinky() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pinky", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool GetJointPosition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJointPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool GetJointRotation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJointRotation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool GetDefaultJointRotationInGesture(bool a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultJointRotationInGesture", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    static void GetJointIndex(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJointIndex", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData) == 0x88, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData, valid) == 0x10, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData.valid");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData, isTracked) == 0x11, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData.isTracked");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData, normal) == 0x14, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData.normal");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData, direction) == 0x20, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData.direction");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData, palm) == 0x2c, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData.palm");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData, wrist) == 0x54, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData.wrist");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData, fingers) == 0x80, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandData.fingers");
 
 }  // namespace pha::game

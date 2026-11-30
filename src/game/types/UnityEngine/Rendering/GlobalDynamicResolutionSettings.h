@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,32 +28,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_GlobalDynamicResolutionSettings {
     bool enabled;  // 0x0
     bool useMipBias;  // 0x1
-    bool enableDLSS;  // 0x2
-    uint8_t _pad_0x3[0x1];
-    uint32_t DLSSPerfQualitySetting;  // 0x4
-    int32_t DLSSInjectionPoint;  // 0x8
-    bool DLSSUseOptimalSettings;  // 0xc
-    uint8_t _pad_0xd[0x3];
-    float DLSSSharpness;  // 0x10
-    bool fsrOverrideSharpness;  // 0x14
-    uint8_t _pad_0x15[0x3];
-    float fsrSharpness;  // 0x18
-    float maxPercentage;  // 0x1c
-    float minPercentage;  // 0x20
-    uint8_t dynResType;  // 0x24
-    uint8_t upsampleFilter;  // 0x25
-    bool forceResolution;  // 0x26
-    uint8_t _pad_0x27[0x1];
-    float forcedPercentage;  // 0x28
-    float lowResTransparencyMinimumThreshold;  // 0x2c
-    float rayTracingHalfResThreshold;  // 0x30
-    float lowResSSGIMinimumThreshold;  // 0x34
-    float lowResVolumetricCloudsMinimumThreshold;  // 0x38
+    uint8_t _pad_0x2[0x6];
+    Il2CppObject* advancedUpscalersByPriority;  // 0x8
+    uint32_t DLSSPerfQualitySetting;  // 0x10
+    ::pha::game::DynamicResolutionHandler_UpsamplerScheduleType DLSSInjectionPoint;  // 0x14
+    ::pha::game::DynamicResolutionHandler_UpsamplerScheduleType TAAUInjectionPoint;  // 0x18
+    ::pha::game::DynamicResolutionHandler_UpsamplerScheduleType STPInjectionPoint;  // 0x1c
+    ::pha::game::DynamicResolutionHandler_UpsamplerScheduleType defaultInjectionPoint;  // 0x20
+    bool DLSSUseOptimalSettings;  // 0x24
+    uint8_t _pad_0x25[0x3];
+    float DLSSSharpness;  // 0x28
+    bool FSR2EnableSharpness;  // 0x2c
+    uint8_t _pad_0x2d[0x3];
+    float FSR2Sharpness;  // 0x30
+    bool FSR2UseOptimalSettings;  // 0x34
+    uint8_t _pad_0x35[0x3];
+    uint32_t FSR2QualitySetting;  // 0x38
+    ::pha::game::DynamicResolutionHandler_UpsamplerScheduleType FSR2InjectionPoint;  // 0x3c
+    bool fsrOverrideSharpness;  // 0x40
+    uint8_t _pad_0x41[0x3];
+    float fsrSharpness;  // 0x44
+    float maxPercentage;  // 0x48
+    float minPercentage;  // 0x4c
+    Il2CppObject* dynResType;  // 0x50
+    Il2CppObject* upsampleFilter() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x51, sizeof(value)); return value; }
+    bool forceResolution() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x52, sizeof(value)); return value; }
+    float forcedPercentage() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x54, sizeof(value)); return value; }
+    float lowResTransparencyMinimumThreshold;  // 0x58
+    float rayTracingHalfResThreshold;  // 0x5c
+    float lowResSSGIMinimumThreshold;  // 0x60
+    float lowResVolumetricCloudsMinimumThreshold;  // 0x64
+    bool enableDLSS;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.GlobalDynamicResolutionSettings");
+        return klass;
+    }
+    static Il2CppObject* NewDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NewDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    uint8_t _tail_0x69[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_GlobalDynamicResolutionSettings) == 0x3c, "sizeof(UnityEngine_Rendering_GlobalDynamicResolutionSettings)");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, enabled) == 0x0, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.enabled");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, useMipBias) == 0x1, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.useMipBias");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, advancedUpscalersByPriority) == 0x8, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.advancedUpscalersByPriority");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, DLSSPerfQualitySetting) == 0x10, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.DLSSPerfQualitySetting");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, DLSSInjectionPoint) == 0x14, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.DLSSInjectionPoint");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, TAAUInjectionPoint) == 0x18, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.TAAUInjectionPoint");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, STPInjectionPoint) == 0x1c, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.STPInjectionPoint");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, defaultInjectionPoint) == 0x20, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.defaultInjectionPoint");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, DLSSUseOptimalSettings) == 0x24, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.DLSSUseOptimalSettings");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, DLSSSharpness) == 0x28, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.DLSSSharpness");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, FSR2EnableSharpness) == 0x2c, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.FSR2EnableSharpness");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, FSR2Sharpness) == 0x30, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.FSR2Sharpness");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, FSR2UseOptimalSettings) == 0x34, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.FSR2UseOptimalSettings");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, FSR2QualitySetting) == 0x38, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.FSR2QualitySetting");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, FSR2InjectionPoint) == 0x3c, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.FSR2InjectionPoint");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, fsrOverrideSharpness) == 0x40, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.fsrOverrideSharpness");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, fsrSharpness) == 0x44, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.fsrSharpness");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, maxPercentage) == 0x48, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.maxPercentage");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, minPercentage) == 0x4c, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.minPercentage");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, dynResType) == 0x50, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.dynResType");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, lowResTransparencyMinimumThreshold) == 0x58, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.lowResTransparencyMinimumThreshold");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, rayTracingHalfResThreshold) == 0x5c, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.rayTracingHalfResThreshold");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, lowResSSGIMinimumThreshold) == 0x60, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.lowResSSGIMinimumThreshold");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, lowResVolumetricCloudsMinimumThreshold) == 0x64, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.lowResVolumetricCloudsMinimumThreshold");
+static_assert(offsetof(UnityEngine_Rendering_GlobalDynamicResolutionSettings, enableDLSS) == 0x68, "UnityEngine_Rendering_GlobalDynamicResolutionSettings.enableDLSS");
 
 }  // namespace pha::game

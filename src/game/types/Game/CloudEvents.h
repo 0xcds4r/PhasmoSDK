@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) CloudEvents : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct CloudEvents : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CloudEvents");
         return klass;
     }
-    static Il2CppObject* GetStatic_playerModule() {
-        return StaticClass().GetStaticField<Il2CppObject*>("playerModule");
+    static void add_OnLocalBadgesUpdated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnLocalBadgesUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
     }
-    static Il2CppObject* GetStatic_moderationModule() {
-        return StaticClass().GetStaticField<Il2CppObject*>("moderationModule");
+    static void remove_OnLocalBadgesUpdated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnLocalBadgesUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
     }
-    static Il2CppString* GetStatic_localPlayerBadges() {
-        return StaticClass().GetStaticField<Il2CppString*>("localPlayerBadges");
+    static Il2CppObject* GetSaveCommands() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSaveCommands", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
     }
-    static Il2CppObject* GetStatic_lastServerTime() {
-        return StaticClass().GetStaticField<Il2CppObject*>("lastServerTime");
-    }
-    static Il2CppObject* GetStatic_lastServerTimeRetrievalTime() {
-        return StaticClass().GetStaticField<Il2CppObject*>("lastServerTimeRetrievalTime");
+    static Il2CppObject* AcknowledgeSaveCommands(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcknowledgeSaveCommands", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
     }
     static Il2CppObject* HasReservedName(Il2CppString* a0, Il2CppString* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("HasReservedName", 2);
@@ -63,6 +78,20 @@ struct alignas(8) CloudEvents : ::pha::il2cpp::Il2CppObject {
     }
     static Il2CppObject* SelfReport(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SelfReport", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ReportPlayer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReportPlayer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ToCloudReportPlayerRequest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToCloudReportPlayerRequest", 1);
         if (!method) {
             return {};
         }
@@ -124,8 +153,22 @@ struct alignas(8) CloudEvents : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<Il2CppObject*>();
     }
+    static Il2CppObject* UpdateLocalPlayerCosmetics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLocalPlayerCosmetics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
     static Il2CppObject* GetLocalPlayerBadgesAsync() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetLocalPlayerBadgesAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetCurrentTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentTime", 0);
         if (!method) {
             return {};
         }
@@ -138,12 +181,19 @@ struct alignas(8) CloudEvents : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<Il2CppObject*>();
     }
-    static ::pha::game::RoleType GetLastPlayerTypes() {
+    static Il2CppObject* GetNextUpdateTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextUpdateTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static ::pha::game::u__d1e__d24__d2d__d1c__d38__d36__d2f__d1c__d35_ GetLastPlayerTypes() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetLastPlayerTypes", 0);
         if (!method) {
             return {};
         }
-        return method.InvokeStatic<::pha::game::RoleType>();
+        return method.InvokeStatic<::pha::game::u__d1e__d24__d2d__d1c__d38__d36__d2f__d1c__d35_>();
     }
     static Il2CppString* GetAccountIDForLocalUser() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetAccountIDForLocalUser", 0);
@@ -159,8 +209,23 @@ struct alignas(8) CloudEvents : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<Il2CppObject*>(a0);
     }
+    static Il2CppObject* GetCloudCosmetics(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCloudCosmetics", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* PlayerAuthenticate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayerAuthenticate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(CloudEvents) == 0x10, "sizeof(CloudEvents)");
+
 
 }  // namespace pha::game

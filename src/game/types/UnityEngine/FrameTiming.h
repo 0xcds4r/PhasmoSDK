@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_FrameTiming : ::pha::il2cpp::Il2CppObject {
-    double cpuFrameTime;  // 0x10
-    double cpuMainThreadFrameTime;  // 0x18
-    double cpuMainThreadPresentWaitTime;  // 0x20
-    double cpuRenderThreadFrameTime;  // 0x28
-    double gpuFrameTime;  // 0x30
-    uint64_t frameStartTimestamp;  // 0x38
-    uint64_t firstSubmitTimestamp;  // 0x40
-    uint64_t cpuTimePresentCalled;  // 0x48
-    uint64_t cpuTimeFrameComplete;  // 0x50
-    float heightScale;  // 0x58
-    float widthScale;  // 0x5c
-    uint32_t syncInterval;  // 0x60
-    uint8_t _tail_0x64[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_FrameTiming {
+    double cpuFrameTime;  // 0x0
+    double cpuMainThreadFrameTime;  // 0x8
+    double cpuMainThreadPresentWaitTime;  // 0x10
+    double cpuRenderThreadFrameTime;  // 0x18
+    double gpuFrameTime;  // 0x20
+    uint64_t frameStartTimestamp;  // 0x28
+    uint64_t firstSubmitTimestamp;  // 0x30
+    uint64_t cpuTimePresentCalled;  // 0x38
+    uint64_t cpuTimeFrameComplete;  // 0x40
+    float heightScale;  // 0x48
+    float widthScale;  // 0x4c
+    uint32_t syncInterval;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.FrameTiming");
+        return klass;
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_FrameTiming) == 0x68, "sizeof(UnityEngine_FrameTiming)");
+static_assert(offsetof(UnityEngine_FrameTiming, cpuFrameTime) == 0x0, "UnityEngine_FrameTiming.cpuFrameTime");
+static_assert(offsetof(UnityEngine_FrameTiming, cpuMainThreadFrameTime) == 0x8, "UnityEngine_FrameTiming.cpuMainThreadFrameTime");
+static_assert(offsetof(UnityEngine_FrameTiming, cpuMainThreadPresentWaitTime) == 0x10, "UnityEngine_FrameTiming.cpuMainThreadPresentWaitTime");
+static_assert(offsetof(UnityEngine_FrameTiming, cpuRenderThreadFrameTime) == 0x18, "UnityEngine_FrameTiming.cpuRenderThreadFrameTime");
+static_assert(offsetof(UnityEngine_FrameTiming, gpuFrameTime) == 0x20, "UnityEngine_FrameTiming.gpuFrameTime");
+static_assert(offsetof(UnityEngine_FrameTiming, frameStartTimestamp) == 0x28, "UnityEngine_FrameTiming.frameStartTimestamp");
+static_assert(offsetof(UnityEngine_FrameTiming, firstSubmitTimestamp) == 0x30, "UnityEngine_FrameTiming.firstSubmitTimestamp");
+static_assert(offsetof(UnityEngine_FrameTiming, cpuTimePresentCalled) == 0x38, "UnityEngine_FrameTiming.cpuTimePresentCalled");
+static_assert(offsetof(UnityEngine_FrameTiming, cpuTimeFrameComplete) == 0x40, "UnityEngine_FrameTiming.cpuTimeFrameComplete");
+static_assert(offsetof(UnityEngine_FrameTiming, heightScale) == 0x48, "UnityEngine_FrameTiming.heightScale");
+static_assert(offsetof(UnityEngine_FrameTiming, widthScale) == 0x4c, "UnityEngine_FrameTiming.widthScale");
+static_assert(offsetof(UnityEngine_FrameTiming, syncInterval) == 0x50, "UnityEngine_FrameTiming.syncInterval");
 
 }  // namespace pha::game

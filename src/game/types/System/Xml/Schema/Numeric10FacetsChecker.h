@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Decimal.h"
 #include "game/types/System/Xml/Schema/FacetsChecker.h"
 
 namespace pha::game {
@@ -30,11 +30,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_Numeric10FacetsChecker : ::pha::game::System_Xml_Schema_FacetsChecker {
-    ::pha::game::System_Decimal maxValue;  // 0x10
-    ::pha::game::System_Decimal minValue;  // 0x28
+#pragma pack(push, 1)
+struct System_Xml_Schema_Numeric10FacetsChecker : ::pha::game::System_Xml_Schema_FacetsChecker {
+    Il2CppObject* maxValue;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* minValue;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.Numeric10FacetsChecker");
+        return klass;
+    }
+    Il2CppObject* CheckTotalAndFractionDigits(Il2CppObject* a0, int32_t a1, int32_t a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckTotalAndFractionDigits", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_Numeric10FacetsChecker) == 0x40, "sizeof(System_Xml_Schema_Numeric10FacetsChecker)");
+static_assert(offsetof(System_Xml_Schema_Numeric10FacetsChecker, maxValue) == 0x10, "System_Xml_Schema_Numeric10FacetsChecker.maxValue");
+static_assert(offsetof(System_Xml_Schema_Numeric10FacetsChecker, minValue) == 0x20, "System_Xml_Schema_Numeric10FacetsChecker.minValue");
 
 }  // namespace pha::game

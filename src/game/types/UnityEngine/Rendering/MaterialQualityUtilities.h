@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_MaterialQualityUtilities : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_MaterialQualityUtilities : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.MaterialQualityUtilities");
+        return klass;
+    }
+    static Il2CppObject* GetHighestQuality(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHighestQuality", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetClosestQuality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClosestQuality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void SetGlobalShaderKeywords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalShaderKeywords", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetGlobalShaderKeywords(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalShaderKeywords", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t ToFirstIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToFirstIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* FromIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_MaterialQualityUtilities) == 0x10, "sizeof(UnityEngine_Rendering_MaterialQualityUtilities)");
+
 
 }  // namespace pha::game

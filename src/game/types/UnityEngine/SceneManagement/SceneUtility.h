@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_SceneManagement_SceneUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_SceneManagement_SceneUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SceneManagement.SceneUtility");
+        return klass;
+    }
+    static int32_t GetBuildIndexByScenePath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBuildIndexByScenePath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetBuildIndexByScenePath_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBuildIndexByScenePath_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SceneManagement_SceneUtility) == 0x10, "sizeof(UnityEngine_SceneManagement_SceneUtility)");
+
 
 }  // namespace pha::game

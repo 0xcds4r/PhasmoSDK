@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Graphic;
-struct UnityEngine_UI_Toggle;
-
-struct alignas(8) Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Toggle* toggle;  // 0x20
-    ::pha::game::UnityEngine_UI_Graphic* _graphic;  // 0x28
-    ::pha::unity::Color NormalOnColor;  // 0x30
-    ::pha::unity::Color NormalOffColor;  // 0x40
-    ::pha::unity::Color HoverOnColor;  // 0x50
-    ::pha::unity::Color HoverOffColor;  // 0x60
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition : ::pha::unity::MonoBehaviour {
+    Il2CppObject* toggle;  // 0x20
+    Il2CppObject* _graphic;  // 0x28
+    Il2CppObject* NormalOnColor;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* NormalOffColor;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* HoverOnColor;  // 0x50
+    uint8_t _pad_0x58[0x8];
+    Il2CppObject* HoverOffColor;  // 0x60
+    uint8_t _pad_0x68[0x8];
     bool isHover;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.GraphicToggleIsOnTransition");
+        return klass;
+    }
+    void OnPointerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValueChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValueChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x71[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition) == 0x78, "sizeof(Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition, toggle) == 0x20, "Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition.toggle");
+static_assert(offsetof(Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition, _graphic) == 0x28, "Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition._graphic");
+static_assert(offsetof(Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition, NormalOnColor) == 0x30, "Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition.NormalOnColor");
+static_assert(offsetof(Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition, NormalOffColor) == 0x40, "Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition.NormalOffColor");
+static_assert(offsetof(Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition, HoverOnColor) == 0x50, "Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition.HoverOnColor");
+static_assert(offsetof(Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition, HoverOffColor) == 0x60, "Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition.HoverOffColor");
+static_assert(offsetof(Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition, isHover) == 0x70, "Photon_Pun_UtilityScripts_GraphicToggleIsOnTransition.isHover");
 
 }  // namespace pha::game

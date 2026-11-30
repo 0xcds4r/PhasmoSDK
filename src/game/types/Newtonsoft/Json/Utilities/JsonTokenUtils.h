@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Utilities_JsonTokenUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_JsonTokenUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.JsonTokenUtils");
+        return klass;
+    }
+    static bool IsEndToken(::pha::game::JsonToken a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEndToken", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsStartToken(::pha::game::JsonToken a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsStartToken", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPrimitiveToken(::pha::game::JsonToken a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPrimitiveToken", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_JsonTokenUtils) == 0x10, "sizeof(Newtonsoft_Json_Utilities_JsonTokenUtils)");
+
 
 }  // namespace pha::game

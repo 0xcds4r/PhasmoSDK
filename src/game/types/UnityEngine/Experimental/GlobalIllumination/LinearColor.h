@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Experimental_GlobalIllumination_LinearColor {
     float m_red;  // 0x0
     float m_green;  // 0x4
     float m_blue;  // 0x8
     float m_intensity;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.GlobalIllumination.LinearColor");
+        return klass;
+    }
+    float get_red() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_red", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_red(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_red", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_green() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_green", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_green(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_green", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_blue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_blue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_blue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Convert(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Black() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Black", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_GlobalIllumination_LinearColor) == 0x10, "sizeof(UnityEngine_Experimental_GlobalIllumination_LinearColor)");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LinearColor, m_red) == 0x0, "UnityEngine_Experimental_GlobalIllumination_LinearColor.m_red");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LinearColor, m_green) == 0x4, "UnityEngine_Experimental_GlobalIllumination_LinearColor.m_green");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LinearColor, m_blue) == 0x8, "UnityEngine_Experimental_GlobalIllumination_LinearColor.m_blue");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LinearColor, m_intensity) == 0xc, "UnityEngine_Experimental_GlobalIllumination_LinearColor.m_intensity");
 
 }  // namespace pha::game

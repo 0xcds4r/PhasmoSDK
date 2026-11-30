@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/System_Diagnostics_Tracing_EventSource.h"
+#include "game/types/System/Diagnostics/Tracing/EventSource.h"
 
 namespace pha::game {
 
@@ -29,9 +30,141 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_NetEventSource : ::pha::game::System_Diagnostics_Tracing_EventSource {
+#pragma pack(push, 1)
+struct System_Net_NetEventSource : ::pha::game::System_Diagnostics_Tracing_EventSource {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.NetEventSource");
+        return klass;
+    }
+    static void Enter(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Enter", {"System.Object", "System.Object", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Enter(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enter", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    void Enter(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Enter", {"System.String", "System.String", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void Exit(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Exit", {"System.Object", "System.Object", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void Exit(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Exit", {"System.String", "System.String", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void Info(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Info", {"System.Object", "System.Object", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void Info(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Info", {"System.String", "System.String", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void Error(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Error", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void ErrorMessage(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ErrorMessage", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void Fail(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fail", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void CriticalFailure(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CriticalFailure", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void Associate(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Associate", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void Associate(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Associate", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static bool get_IsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppString* IdOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IdOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t GetHashCode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* Format(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Format", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void WriteEvent(int32_t a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEvent", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_NetEventSource) == 0x18, "sizeof(System_Net_NetEventSource)");
+
 
 }  // namespace pha::game

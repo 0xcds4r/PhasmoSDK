@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_IKConstraintBend : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Transform* bone1;  // 0x10
-    ::pha::unity::Transform* bone2;  // 0x18
-    ::pha::unity::Transform* bone3;  // 0x20
-    ::pha::unity::Transform* bendGoal;  // 0x28
-    ::pha::unity::Vector3 direction;  // 0x30
-    ::pha::unity::Quaternion rotationOffset;  // 0x3c
+struct Warning_Logger;
+
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKConstraintBend : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* bone1;  // 0x10
+    Il2CppObject* bone2;  // 0x18
+    Il2CppObject* bone3;  // 0x20
+    Il2CppObject* bendGoal;  // 0x28
+    Il2CppObject* direction;  // 0x30
+    uint8_t _pad_0x38[0x4];
+    Il2CppObject* rotationOffset;  // 0x3c
+    uint8_t _pad_0x44[0x8];
     float weight;  // 0x4c
-    ::pha::unity::Vector3 defaultLocalDirection;  // 0x50
-    ::pha::unity::Vector3 defaultChildDirection;  // 0x5c
+    Il2CppObject* defaultLocalDirection;  // 0x50
+    uint8_t _pad_0x58[0x4];
+    Il2CppObject* defaultChildDirection;  // 0x5c
+    uint8_t _pad_0x64[0x4];
     float clampF;  // 0x68
     int32_t chainIndex1;  // 0x6c
     int32_t nodeIndex1;  // 0x70
@@ -44,11 +52,102 @@ struct alignas(8) RootMotion_FinalIK_IKConstraintBend : ::pha::il2cpp::Il2CppObj
     int32_t nodeIndex2;  // 0x78
     int32_t chainIndex3;  // 0x7c
     int32_t nodeIndex3;  // 0x80
-    bool _initiated_k__BackingField;  // 0x84
+    uint8_t _pad_0x84[0x1];
     bool limbOrientationsSet;  // 0x85
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKConstraintBend");
+        return klass;
+    }
+    bool IsValid(Il2CppObject* a0, ::pha::game::Warning_Logger* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool get_initiated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_initiated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_initiated(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_initiated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetBones(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBones", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Initiate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLimbOrientation(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLimbOrientation", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void LimitBend(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LimitBend", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetDir(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDir", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* OrthoToLimb(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OrthoToLimb", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* OrthoToBone1(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OrthoToBone1", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
     uint8_t _tail_0x86[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKConstraintBend) == 0x88, "sizeof(RootMotion_FinalIK_IKConstraintBend)");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, bone1) == 0x10, "RootMotion_FinalIK_IKConstraintBend.bone1");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, bone2) == 0x18, "RootMotion_FinalIK_IKConstraintBend.bone2");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, bone3) == 0x20, "RootMotion_FinalIK_IKConstraintBend.bone3");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, bendGoal) == 0x28, "RootMotion_FinalIK_IKConstraintBend.bendGoal");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, direction) == 0x30, "RootMotion_FinalIK_IKConstraintBend.direction");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, rotationOffset) == 0x3c, "RootMotion_FinalIK_IKConstraintBend.rotationOffset");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, weight) == 0x4c, "RootMotion_FinalIK_IKConstraintBend.weight");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, defaultLocalDirection) == 0x50, "RootMotion_FinalIK_IKConstraintBend.defaultLocalDirection");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, defaultChildDirection) == 0x5c, "RootMotion_FinalIK_IKConstraintBend.defaultChildDirection");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, clampF) == 0x68, "RootMotion_FinalIK_IKConstraintBend.clampF");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, chainIndex1) == 0x6c, "RootMotion_FinalIK_IKConstraintBend.chainIndex1");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, nodeIndex1) == 0x70, "RootMotion_FinalIK_IKConstraintBend.nodeIndex1");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, chainIndex2) == 0x74, "RootMotion_FinalIK_IKConstraintBend.chainIndex2");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, nodeIndex2) == 0x78, "RootMotion_FinalIK_IKConstraintBend.nodeIndex2");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, chainIndex3) == 0x7c, "RootMotion_FinalIK_IKConstraintBend.chainIndex3");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, nodeIndex3) == 0x80, "RootMotion_FinalIK_IKConstraintBend.nodeIndex3");
+static_assert(offsetof(RootMotion_FinalIK_IKConstraintBend, limbOrientationsSet) == 0x85, "RootMotion_FinalIK_IKConstraintBend.limbOrientationsSet");
 
 }  // namespace pha::game

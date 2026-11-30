@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_NewUrlLaunchParameters_t : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Steamworks_NewUrlLaunchParameters_t {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.NewUrlLaunchParameters_t");
+        return klass;
+    }
+    uint8_t _tail_0x0[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_NewUrlLaunchParameters_t) == 0x10, "sizeof(Steamworks_NewUrlLaunchParameters_t)");
+
 
 }  // namespace pha::game

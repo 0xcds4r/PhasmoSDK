@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,9 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/DefaultInputActions/PlayerActions.h"
+#include "game/types/DefaultInputActions/UIActions.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,39 +31,210 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_DefaultInputActions_IPlayerActions;
-struct UnityEngine_InputSystem_DefaultInputActions_IUIActions;
-struct UnityEngine_InputSystem_InputAction;
-struct UnityEngine_InputSystem_InputActionAsset;
-struct UnityEngine_InputSystem_InputActionMap;
+struct DefaultInputActions_IPlayerActions;
+struct DefaultInputActions_IUIActions;
 
-struct alignas(8) UnityEngine_InputSystem_DefaultInputActions : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_InputActionAsset* _asset_k__BackingField;  // 0x10
-    ::pha::game::UnityEngine_InputSystem_InputActionMap* m_Player;  // 0x18
-    ::pha::game::UnityEngine_InputSystem_DefaultInputActions_IPlayerActions* m_PlayerActionsCallbackInterface;  // 0x20
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_Player_Move;  // 0x28
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_Player_Look;  // 0x30
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_Player_Fire;  // 0x38
-    ::pha::game::UnityEngine_InputSystem_InputActionMap* m_UI;  // 0x40
-    ::pha::game::UnityEngine_InputSystem_DefaultInputActions_IUIActions* m_UIActionsCallbackInterface;  // 0x48
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_UI_Navigate;  // 0x50
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_UI_Submit;  // 0x58
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_UI_Cancel;  // 0x60
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_UI_Point;  // 0x68
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_UI_Click;  // 0x70
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_UI_ScrollWheel;  // 0x78
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_UI_MiddleClick;  // 0x80
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_UI_RightClick;  // 0x88
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_UI_TrackedDevicePosition;  // 0x90
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_UI_TrackedDeviceOrientation;  // 0x98
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_DefaultInputActions : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* m_Player;  // 0x18
+    ::pha::game::DefaultInputActions_IPlayerActions* m_PlayerActionsCallbackInterface;  // 0x20
+    Il2CppObject* m_Player_Move;  // 0x28
+    Il2CppObject* m_Player_Look;  // 0x30
+    Il2CppObject* m_Player_Fire;  // 0x38
+    Il2CppObject* m_UI;  // 0x40
+    ::pha::game::DefaultInputActions_IUIActions* m_UIActionsCallbackInterface;  // 0x48
+    Il2CppObject* m_UI_Navigate;  // 0x50
+    Il2CppObject* m_UI_Submit;  // 0x58
+    Il2CppObject* m_UI_Cancel;  // 0x60
+    Il2CppObject* m_UI_Point;  // 0x68
+    Il2CppObject* m_UI_Click;  // 0x70
+    Il2CppObject* m_UI_ScrollWheel;  // 0x78
+    Il2CppObject* m_UI_MiddleClick;  // 0x80
+    Il2CppObject* m_UI_RightClick;  // 0x88
+    Il2CppObject* m_UI_TrackedDevicePosition;  // 0x90
+    Il2CppObject* m_UI_TrackedDeviceOrientation;  // 0x98
     int32_t m_KeyboardMouseSchemeIndex;  // 0xa0
     int32_t m_GamepadSchemeIndex;  // 0xa4
     int32_t m_TouchSchemeIndex;  // 0xa8
     int32_t m_JoystickSchemeIndex;  // 0xac
     int32_t m_XRSchemeIndex;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.DefaultInputActions");
+        return klass;
+    }
+    Il2CppObject* get_asset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_asset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_bindingMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindingMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_bindingMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindingMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_devices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_devices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_devices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_devices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_controlSchemes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controlSchemes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Enable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Disable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_bindings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* FindAction(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindAction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t FindBinding(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindBinding", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    ::pha::game::DefaultInputActions_PlayerActions get_Player() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Player", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DefaultInputActions_PlayerActions>(this);
+    }
+    ::pha::game::DefaultInputActions_UIActions get_UI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DefaultInputActions_UIActions>(this);
+    }
+    Il2CppObject* get_KeyboardMouseScheme() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyboardMouseScheme", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_GamepadScheme() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GamepadScheme", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TouchScheme() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TouchScheme", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_JoystickScheme() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_JoystickScheme", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XRScheme() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XRScheme", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0xb4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_DefaultInputActions) == 0xb8, "sizeof(UnityEngine_InputSystem_DefaultInputActions)");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_Player) == 0x18, "UnityEngine_InputSystem_DefaultInputActions.m_Player");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_PlayerActionsCallbackInterface) == 0x20, "UnityEngine_InputSystem_DefaultInputActions.m_PlayerActionsCallbackInterface");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_Player_Move) == 0x28, "UnityEngine_InputSystem_DefaultInputActions.m_Player_Move");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_Player_Look) == 0x30, "UnityEngine_InputSystem_DefaultInputActions.m_Player_Look");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_Player_Fire) == 0x38, "UnityEngine_InputSystem_DefaultInputActions.m_Player_Fire");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_UI) == 0x40, "UnityEngine_InputSystem_DefaultInputActions.m_UI");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_UIActionsCallbackInterface) == 0x48, "UnityEngine_InputSystem_DefaultInputActions.m_UIActionsCallbackInterface");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_UI_Navigate) == 0x50, "UnityEngine_InputSystem_DefaultInputActions.m_UI_Navigate");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_UI_Submit) == 0x58, "UnityEngine_InputSystem_DefaultInputActions.m_UI_Submit");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_UI_Cancel) == 0x60, "UnityEngine_InputSystem_DefaultInputActions.m_UI_Cancel");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_UI_Point) == 0x68, "UnityEngine_InputSystem_DefaultInputActions.m_UI_Point");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_UI_Click) == 0x70, "UnityEngine_InputSystem_DefaultInputActions.m_UI_Click");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_UI_ScrollWheel) == 0x78, "UnityEngine_InputSystem_DefaultInputActions.m_UI_ScrollWheel");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_UI_MiddleClick) == 0x80, "UnityEngine_InputSystem_DefaultInputActions.m_UI_MiddleClick");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_UI_RightClick) == 0x88, "UnityEngine_InputSystem_DefaultInputActions.m_UI_RightClick");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_UI_TrackedDevicePosition) == 0x90, "UnityEngine_InputSystem_DefaultInputActions.m_UI_TrackedDevicePosition");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_UI_TrackedDeviceOrientation) == 0x98, "UnityEngine_InputSystem_DefaultInputActions.m_UI_TrackedDeviceOrientation");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_KeyboardMouseSchemeIndex) == 0xa0, "UnityEngine_InputSystem_DefaultInputActions.m_KeyboardMouseSchemeIndex");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_GamepadSchemeIndex) == 0xa4, "UnityEngine_InputSystem_DefaultInputActions.m_GamepadSchemeIndex");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_TouchSchemeIndex) == 0xa8, "UnityEngine_InputSystem_DefaultInputActions.m_TouchSchemeIndex");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_JoystickSchemeIndex) == 0xac, "UnityEngine_InputSystem_DefaultInputActions.m_JoystickSchemeIndex");
+static_assert(offsetof(UnityEngine_InputSystem_DefaultInputActions, m_XRSchemeIndex) == 0xb0, "UnityEngine_InputSystem_DefaultInputActions.m_XRSchemeIndex");
 
 }  // namespace pha::game

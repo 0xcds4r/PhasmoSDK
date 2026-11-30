@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Reactions_FloatReaction;
-
-struct alignas(8) Doozy_Runtime_Nody_Nodes_TimeScaleNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
-    ::pha::game::Doozy_Runtime_Reactor_Reactions_FloatReaction* _timeScaleReaction_k__BackingField;  // 0xb0
+#pragma pack(push, 1)
+struct Doozy_Runtime_Nody_Nodes_TimeScaleNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
+    uint8_t _pad_0x78[0x40];
     float TargetValue;  // 0xb8
     bool AnimateValue;  // 0xbc
     uint8_t _pad_0xbd[0x3];
     float AnimationDuration;  // 0xc0
-    int32_t AnimationEase;  // 0xc4
-    bool WaitForAnimationToFinish;  // 0xc8
-    uint8_t _tail_0xc9[0x7];
+    Il2CppObject* AnimationEase;  // 0xc4
+    bool WaitForAnimationToFinish() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc8, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Nody.Nodes.TimeScaleNode");
+        return klass;
+    }
+    void set_timeScaleReaction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_timeScaleReaction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_timeScaleReaction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timeScaleReaction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppString* get_timescaleAnimationId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timescaleAnimationId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    uint8_t _tail_0xcc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Nody_Nodes_TimeScaleNode) == 0xd0, "sizeof(Doozy_Runtime_Nody_Nodes_TimeScaleNode)");
+static_assert(offsetof(Doozy_Runtime_Nody_Nodes_TimeScaleNode, TargetValue) == 0xb8, "Doozy_Runtime_Nody_Nodes_TimeScaleNode.TargetValue");
+static_assert(offsetof(Doozy_Runtime_Nody_Nodes_TimeScaleNode, AnimateValue) == 0xbc, "Doozy_Runtime_Nody_Nodes_TimeScaleNode.AnimateValue");
+static_assert(offsetof(Doozy_Runtime_Nody_Nodes_TimeScaleNode, AnimationDuration) == 0xc0, "Doozy_Runtime_Nody_Nodes_TimeScaleNode.AnimationDuration");
+static_assert(offsetof(Doozy_Runtime_Nody_Nodes_TimeScaleNode, AnimationEase) == 0xc4, "Doozy_Runtime_Nody_Nodes_TimeScaleNode.AnimationEase");
 
 }  // namespace pha::game

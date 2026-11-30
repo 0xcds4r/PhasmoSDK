@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,155 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_GraphicsSettings : ::pha::unity::Object {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_GraphicsSettings : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.GraphicsSettings");
+        return klass;
+    }
+    static bool get_lightsUseLinearIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightsUseLinearIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_lightsUseLinearIntensity(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lightsUseLinearIntensity", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_lightsUseColorTemperature(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lightsUseColorTemperature", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_useScriptableRenderPipelineBatching(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useScriptableRenderPipelineBatching", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool HasShaderDefine(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasShaderDefine", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool HasShaderDefine(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasShaderDefine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* get_INTERNAL_currentRenderPipeline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_INTERNAL_currentRenderPipeline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_currentRenderPipeline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentRenderPipeline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_isScriptableRenderPipelineEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isScriptableRenderPipelineEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_currentRenderPipelineAssetType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentRenderPipelineAssetType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_INTERNAL_defaultRenderPipeline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_INTERNAL_defaultRenderPipeline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_defaultRenderPipeline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultRenderPipeline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetDefaultShader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultShader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetDefaultMaterial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultMaterial", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Internal_GetSettingsForRenderPipeline(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetSettingsForRenderPipeline", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Internal_GetCurrentRenderPipelineGlobalSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetCurrentRenderPipelineGlobalSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool TryGetCurrentRenderPipelineGlobalSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetCurrentRenderPipelineGlobalSettings", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* get_INTERNAL_currentRenderPipeline_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_INTERNAL_currentRenderPipeline_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_INTERNAL_defaultRenderPipeline_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_INTERNAL_defaultRenderPipeline_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Internal_GetSettingsForRenderPipeline_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetSettingsForRenderPipeline_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_GraphicsSettings) == 0x18, "sizeof(UnityEngine_Rendering_GraphicsSettings)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Data_Sqlite_SQLiteTypeNames : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* typeName;  // 0x10
-    int32_t dataType;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SQLiteTypeNames {
+    Il2CppString* typeName;  // 0x0
+    Il2CppObject* dataType;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SQLiteTypeNames");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SQLiteTypeNames) == 0x20, "sizeof(Mono_Data_Sqlite_SQLiteTypeNames)");
+static_assert(offsetof(Mono_Data_Sqlite_SQLiteTypeNames, typeName) == 0x0, "Mono_Data_Sqlite_SQLiteTypeNames.typeName");
+static_assert(offsetof(Mono_Data_Sqlite_SQLiteTypeNames, dataType) == 0x8, "Mono_Data_Sqlite_SQLiteTypeNames.dataType");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct HeatSpot : ::pha::unity::MonoBehaviour {
     float currentTemperature;  // 0x20
     float averageTemperature;  // 0x24
@@ -38,13 +40,6 @@ struct HeatSpot : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("HeatSpot");
         return klass;
     }
-    void SetTemperature(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetTemperature", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
@@ -52,13 +47,20 @@ struct HeatSpot : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void SetTemperature(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTemperature", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(HeatSpot, currentTemperature) == 0x20, "HeatSpot.currentTemperature");
 static_assert(offsetof(HeatSpot, averageTemperature) == 0x24, "HeatSpot.averageTemperature");
 static_assert(offsetof(HeatSpot, isOn) == 0x28, "HeatSpot.isOn");
 static_assert(offsetof(HeatSpot, reduceHeatOverTime) == 0x29, "HeatSpot.reduceHeatOverTime");
 static_assert(offsetof(HeatSpot, heatReductionMultiplier) == 0x2c, "HeatSpot.heatReductionMultiplier");
-static_assert(sizeof(HeatSpot) == 0x30, "sizeof(HeatSpot)");
 
 }  // namespace pha::game

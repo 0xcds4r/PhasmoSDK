@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,32 +31,20 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct StoreItem;
-struct System_Collections_Generic_Dictionary_StoreItem__Queue_GameObject__;
-struct System_Collections_Generic_Dictionary_string__Queue_GameObject__;
-struct System_Collections_Generic_List_ObjectPooler_Pool_;
-struct System_Collections_Generic_List_ObjectPooler_TierEquipmentPool_;
 
+#pragma pack(push, 1)
 struct ObjectPooler : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
-    ::pha::game::System_Collections_Generic_List_ObjectPooler_Pool_* pools;  // 0x28
-    ::pha::game::System_Collections_Generic_List_ObjectPooler_TierEquipmentPool_* tieredPools;  // 0x30
-    ::pha::game::System_Collections_Generic_Dictionary_string__Queue_GameObject__* poolDictionary;  // 0x38
-    ::pha::game::System_Collections_Generic_Dictionary_StoreItem__Queue_GameObject__* equipmentPoolDictionary;  // 0x40
+    Il2CppObject* pools;  // 0x28
+    Il2CppObject* tieredPools;  // 0x30
+    Il2CppObject* poolDictionary;  // 0x38
+    Il2CppObject* equipmentPoolDictionary;  // 0x40
+    bool field_48;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ObjectPooler");
         return klass;
     }
-    static ::pha::game::ObjectPooler* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::ObjectPooler*>("instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void DestroyEquipmentPool() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyEquipmentPool", 0);
         if (!method) {
             return;
         }
@@ -68,19 +57,26 @@ struct ObjectPooler : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
-    void SetupPools() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupPools", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* SpawnFromPool(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnFromPool", 4);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SpawnFromPool(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpawnFromPool", 5);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
     }
     Il2CppObject* SpawnFromEquipmentPool(::pha::game::StoreItem* a0, Il2CppObject* a1, Il2CppObject* a2) {
         static const il2cpp::Method method = StaticClass().GetMethod("SpawnFromEquipmentPool", 3);
@@ -89,19 +85,14 @@ struct ObjectPooler : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
     }
-    void DestroyEquipmentPool() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DestroyEquipmentPool", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
+    uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ObjectPooler, pools) == 0x28, "ObjectPooler.pools");
 static_assert(offsetof(ObjectPooler, tieredPools) == 0x30, "ObjectPooler.tieredPools");
 static_assert(offsetof(ObjectPooler, poolDictionary) == 0x38, "ObjectPooler.poolDictionary");
 static_assert(offsetof(ObjectPooler, equipmentPoolDictionary) == 0x40, "ObjectPooler.equipmentPoolDictionary");
-static_assert(sizeof(ObjectPooler) == 0x48, "sizeof(ObjectPooler)");
+static_assert(offsetof(ObjectPooler, field_48) == 0x48, "ObjectPooler.field_48");
 
 }  // namespace pha::game

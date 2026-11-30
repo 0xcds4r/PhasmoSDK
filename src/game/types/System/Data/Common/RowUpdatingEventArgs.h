@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_Common_DataTableMapping;
-struct System_Data_DataRow;
-struct System_Data_IDbCommand;
-struct System_Exception;
-
-struct alignas(8) System_Data_Common_RowUpdatingEventArgs : ::pha::game::System_EventArgs {
-    ::pha::game::System_Data_IDbCommand* _command;  // 0x10
-    int32_t _statementType;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Data_Common_DataTableMapping* _tableMapping;  // 0x20
-    ::pha::game::System_Exception* _errors;  // 0x28
-    ::pha::game::System_Data_DataRow* _dataRow;  // 0x30
-    int32_t _status;  // 0x38
-    uint8_t _tail_0x3c[0x4];
+#pragma pack(push, 1)
+struct System_Data_Common_RowUpdatingEventArgs : ::pha::game::System_EventArgs {
+    Il2CppObject* _command;  // 0x10
+    Il2CppObject* _statementType;  // 0x18
+    Il2CppObject* _tableMapping;  // 0x20
+    Il2CppObject* _errors;  // 0x28
+    Il2CppObject* _dataRow;  // 0x30
+    Il2CppObject* _status;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.RowUpdatingEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_BaseCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_BaseCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BaseCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Command() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Command", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Command(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Command", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Errors(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Errors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Row() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Row", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_StatementType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StatementType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Status() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Status", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Status(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Status", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_TableMapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TableMapping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_RowUpdatingEventArgs) == 0x40, "sizeof(System_Data_Common_RowUpdatingEventArgs)");
+static_assert(offsetof(System_Data_Common_RowUpdatingEventArgs, _command) == 0x10, "System_Data_Common_RowUpdatingEventArgs._command");
+static_assert(offsetof(System_Data_Common_RowUpdatingEventArgs, _statementType) == 0x18, "System_Data_Common_RowUpdatingEventArgs._statementType");
+static_assert(offsetof(System_Data_Common_RowUpdatingEventArgs, _tableMapping) == 0x20, "System_Data_Common_RowUpdatingEventArgs._tableMapping");
+static_assert(offsetof(System_Data_Common_RowUpdatingEventArgs, _errors) == 0x28, "System_Data_Common_RowUpdatingEventArgs._errors");
+static_assert(offsetof(System_Data_Common_RowUpdatingEventArgs, _dataRow) == 0x30, "System_Data_Common_RowUpdatingEventArgs._dataRow");
+static_assert(offsetof(System_Data_Common_RowUpdatingEventArgs, _status) == 0x38, "System_Data_Common_RowUpdatingEventArgs._status");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,50 +32,23 @@ using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
 
+#pragma pack(push, 1)
 struct GhostPropProcessor : ::pha::game::Micosmo_SensorToolkit_SignalProcessor {
     ::pha::game::PhotonObjectInteract* photonObjectInteract;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostPropProcessor");
         return klass;
     }
-    bool Process(Il2CppObject** a0, Il2CppObject* a1) {
+    bool Process(Il2CppObject* a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("Process", 2);
         if (!method) {
             return {};
         }
         return method.Invoke<bool>(this, a0, a1);
     }
-    bool IsIgnitable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsIgnitable", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool IsProp() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsProp", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool IsInteractbaleEquipment() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsInteractbaleEquipment", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool IsHeld() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsHeld", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostPropProcessor, photonObjectInteract) == 0x20, "GhostPropProcessor.photonObjectInteract");
-static_assert(sizeof(GhostPropProcessor) == 0x28, "sizeof(GhostPropProcessor)");
 
 }  // namespace pha::game

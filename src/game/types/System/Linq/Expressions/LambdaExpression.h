@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,114 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_LambdaExpression : ::pha::game::System_Linq_Expressions_Expression {
-    ::pha::game::System_Linq_Expressions_Expression* _body;  // 0x10
+#pragma pack(push, 1)
+struct System_Linq_Expressions_LambdaExpression : ::pha::game::System_Linq_Expressions_Expression {
+    Il2CppObject* _body;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.LambdaExpression");
+        return klass;
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TypeCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeCore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_PublicType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublicType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_NameCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameCore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Body() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Body", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ReturnType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReturnType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_TailCall() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TailCall", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_TailCallCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TailCallCore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetParameter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParameter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_ParameterCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParameterCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* Compile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Compile(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compile", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_LambdaExpression) == 0x18, "sizeof(System_Linq_Expressions_LambdaExpression)");
+static_assert(offsetof(System_Linq_Expressions_LambdaExpression, _body) == 0x10, "System_Linq_Expressions_LambdaExpression._body");
 
 }  // namespace pha::game

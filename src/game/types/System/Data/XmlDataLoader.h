@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,31 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Collections_Stack;
-struct System_Data_DataSet;
-struct System_Data_DataTable;
-struct System_Data_XmlToDatasetMap;
-struct System_Xml_XmlElement;
-struct System_Xml_XmlReader;
-
-struct alignas(8) System_Data_XmlDataLoader : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataSet* _dataSet;  // 0x10
-    ::pha::game::System_Data_XmlToDatasetMap* _nodeToSchemaMap;  // 0x18
-    ::pha::game::System_Collections_Hashtable* _nodeToRowMap;  // 0x20
-    ::pha::game::System_Collections_Stack* _childRowsStack;  // 0x28
-    ::pha::game::System_Collections_Hashtable* _htableExcludedNS;  // 0x30
+#pragma pack(push, 1)
+struct System_Data_XmlDataLoader : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _dataSet;  // 0x10
+    Il2CppObject* _nodeToSchemaMap;  // 0x18
+    Il2CppObject* _nodeToRowMap;  // 0x20
+    Il2CppObject* _childRowsStack;  // 0x28
+    Il2CppObject* _htableExcludedNS;  // 0x30
     bool _fIsXdr;  // 0x38
     bool _isDiffgram;  // 0x39
     uint8_t _pad_0x3a[0x6];
-    ::pha::game::System_Xml_XmlElement* _topMostNode;  // 0x40
+    Il2CppObject* _topMostNode;  // 0x40
     bool _ignoreSchema;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::System_Data_DataTable* _dataTable;  // 0x50
+    Il2CppObject* _dataTable;  // 0x50
     bool _isTableLevel;  // 0x58
     bool _fromInference;  // 0x59
     uint8_t _pad_0x5a[0x6];
-    ::pha::game::System_Xml_XmlReader* _dataReader;  // 0x60
+    Il2CppObject* _dataReader;  // 0x60
     Il2CppObject* _XSD_XMLNS_NS;  // 0x68
     Il2CppObject* _XDR_SCHEMA;  // 0x70
     Il2CppObject* _XDRNS;  // 0x78
@@ -64,8 +58,177 @@ struct alignas(8) System_Data_XmlDataLoader : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* _DIFFID;  // 0xb0
     Il2CppObject* _HASCHANGES;  // 0xb8
     Il2CppObject* _ROWORDER;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.XmlDataLoader");
+        return klass;
+    }
+    bool get_FromInference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FromInference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_FromInference(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FromInference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AttachRows(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttachRows", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t CountNonNSAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CountNonNSAttributes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppString* GetValueForTextOnlyColums(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueForTextOnlyColums", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetInitialTextFromNodes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInitialTextFromNodes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetTextOnlyColumn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextOnlyColumn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRowFromElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRowFromElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool FColumnElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FColumnElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool FExcludedNamespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FExcludedNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsTextLikeNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTextLikeNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsTextOnly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTextOnly", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void LoadRowData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadRowData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LoadRows(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadRows", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetRowValueFromXmlText(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRowValueFromXmlText", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void InitNameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitNameTable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LoadTopMostTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadTopMostTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LoadTable(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadTable", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LoadColumn(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadColumn", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ProcessXsdSchema() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessXsdSchema", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_XmlDataLoader) == 0xc8, "sizeof(System_Data_XmlDataLoader)");
+static_assert(offsetof(System_Data_XmlDataLoader, _dataSet) == 0x10, "System_Data_XmlDataLoader._dataSet");
+static_assert(offsetof(System_Data_XmlDataLoader, _nodeToSchemaMap) == 0x18, "System_Data_XmlDataLoader._nodeToSchemaMap");
+static_assert(offsetof(System_Data_XmlDataLoader, _nodeToRowMap) == 0x20, "System_Data_XmlDataLoader._nodeToRowMap");
+static_assert(offsetof(System_Data_XmlDataLoader, _childRowsStack) == 0x28, "System_Data_XmlDataLoader._childRowsStack");
+static_assert(offsetof(System_Data_XmlDataLoader, _htableExcludedNS) == 0x30, "System_Data_XmlDataLoader._htableExcludedNS");
+static_assert(offsetof(System_Data_XmlDataLoader, _fIsXdr) == 0x38, "System_Data_XmlDataLoader._fIsXdr");
+static_assert(offsetof(System_Data_XmlDataLoader, _isDiffgram) == 0x39, "System_Data_XmlDataLoader._isDiffgram");
+static_assert(offsetof(System_Data_XmlDataLoader, _topMostNode) == 0x40, "System_Data_XmlDataLoader._topMostNode");
+static_assert(offsetof(System_Data_XmlDataLoader, _ignoreSchema) == 0x48, "System_Data_XmlDataLoader._ignoreSchema");
+static_assert(offsetof(System_Data_XmlDataLoader, _dataTable) == 0x50, "System_Data_XmlDataLoader._dataTable");
+static_assert(offsetof(System_Data_XmlDataLoader, _isTableLevel) == 0x58, "System_Data_XmlDataLoader._isTableLevel");
+static_assert(offsetof(System_Data_XmlDataLoader, _fromInference) == 0x59, "System_Data_XmlDataLoader._fromInference");
+static_assert(offsetof(System_Data_XmlDataLoader, _dataReader) == 0x60, "System_Data_XmlDataLoader._dataReader");
+static_assert(offsetof(System_Data_XmlDataLoader, _XSD_XMLNS_NS) == 0x68, "System_Data_XmlDataLoader._XSD_XMLNS_NS");
+static_assert(offsetof(System_Data_XmlDataLoader, _XDR_SCHEMA) == 0x70, "System_Data_XmlDataLoader._XDR_SCHEMA");
+static_assert(offsetof(System_Data_XmlDataLoader, _XDRNS) == 0x78, "System_Data_XmlDataLoader._XDRNS");
+static_assert(offsetof(System_Data_XmlDataLoader, _SQL_SYNC) == 0x80, "System_Data_XmlDataLoader._SQL_SYNC");
+static_assert(offsetof(System_Data_XmlDataLoader, _UPDGNS) == 0x88, "System_Data_XmlDataLoader._UPDGNS");
+static_assert(offsetof(System_Data_XmlDataLoader, _XSD_SCHEMA) == 0x90, "System_Data_XmlDataLoader._XSD_SCHEMA");
+static_assert(offsetof(System_Data_XmlDataLoader, _XSDNS) == 0x98, "System_Data_XmlDataLoader._XSDNS");
+static_assert(offsetof(System_Data_XmlDataLoader, _DFFNS) == 0xa0, "System_Data_XmlDataLoader._DFFNS");
+static_assert(offsetof(System_Data_XmlDataLoader, _MSDNS) == 0xa8, "System_Data_XmlDataLoader._MSDNS");
+static_assert(offsetof(System_Data_XmlDataLoader, _DIFFID) == 0xb0, "System_Data_XmlDataLoader._DIFFID");
+static_assert(offsetof(System_Data_XmlDataLoader, _HASCHANGES) == 0xb8, "System_Data_XmlDataLoader._HASCHANGES");
+static_assert(offsetof(System_Data_XmlDataLoader, _ROWORDER) == 0xc0, "System_Data_XmlDataLoader._ROWORDER");
 
 }  // namespace pha::game

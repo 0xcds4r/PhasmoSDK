@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_VolumeParameter : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_VolumeParameter : ::pha::il2cpp::Il2CppObject {
     bool m_OverrideState;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.VolumeParameter");
+        return klass;
+    }
+    bool get_overrideState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overrideState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_overrideState(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Interp(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Interp", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool IsObjectParameter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsObjectParameter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_VolumeParameter) == 0x18, "sizeof(UnityEngine_Rendering_VolumeParameter)");
+static_assert(offsetof(UnityEngine_Rendering_VolumeParameter, m_OverrideState) == 0x10, "UnityEngine_Rendering_VolumeParameter.m_OverrideState");
 
 }  // namespace pha::game

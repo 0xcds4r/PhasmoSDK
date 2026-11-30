@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_StringReader : ::pha::game::System_IO_TextReader {
-    ::pha::il2cpp::Il2CppString* _s;  // 0x18
+#pragma pack(push, 1)
+struct System_IO_StringReader : ::pha::game::System_IO_TextReader {
+    Il2CppString* _s;  // 0x18
     int32_t _pos;  // 0x20
     int32_t _length;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.StringReader");
+        return klass;
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t Peek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Peek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Read() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Read(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    Il2CppString* ReadToEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadToEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ReadLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* ReadLineAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadLineAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadAsync(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_StringReader) == 0x28, "sizeof(System_IO_StringReader)");
+static_assert(offsetof(System_IO_StringReader, _s) == 0x18, "System_IO_StringReader._s");
+static_assert(offsetof(System_IO_StringReader, _pos) == 0x20, "System_IO_StringReader._pos");
+static_assert(offsetof(System_IO_StringReader, _length) == 0x24, "System_IO_StringReader._length");
 
 }  // namespace pha::game

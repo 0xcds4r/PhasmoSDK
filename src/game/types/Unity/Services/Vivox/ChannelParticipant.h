@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyChangedEventHandler;
-struct Unity_Services_Vivox_AccountId;
-struct Unity_Services_Vivox_IChannelSession;
-
-struct alignas(8) Unity_Services_Vivox_ChannelParticipant : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Vivox_IChannelSession* _parent;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_ChannelParticipant : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _parent;  // 0x10
     bool _speechDetected;  // 0x18
     bool _textActive;  // 0x19
     bool _audioActive;  // 0x1a
@@ -43,13 +41,164 @@ struct alignas(8) Unity_Services_Vivox_ChannelParticipant : ::pha::il2cpp::Il2Cp
     bool _unavailableRenderDevice;  // 0x2a
     bool _localMute;  // 0x2b
     int32_t _localVolumeAdjustment;  // 0x2c
-    ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0x30
-    bool _IsSelf_k__BackingField;  // 0x38
-    uint8_t _pad_0x39[0x7];
-    ::pha::game::Unity_Services_Vivox_AccountId* _Account_k__BackingField;  // 0x40
-    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x48
+    Il2CppObject* PropertyChanged;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.ChannelParticipant");
+        return klass;
+    }
+    bool get__internalMute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__internalMute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set__internalMute(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set__internalMute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get__internalVolumeAdjustment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__internalVolumeAdjustment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set__internalVolumeAdjustment(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set__internalVolumeAdjustment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ParentChannelSession() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentChannelSession", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsSelf() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSelf", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Account() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Account", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_SpeechDetected(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SpeechDetected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_IsMutedForAll(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsMutedForAll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_LocalMute(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LocalMute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_LocalVolumeAdjustment(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LocalVolumeAdjustment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_InText(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_InAudio(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InAudio", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_UnavailableCaptureDevice(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UnavailableCaptureDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_UnavailableRenderDevice(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UnavailableRenderDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_AudioEnergy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AudioEnergy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_AudioEnergy(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AudioEnergy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_ChannelParticipant) == 0x50, "sizeof(Unity_Services_Vivox_ChannelParticipant)");
+static_assert(offsetof(Unity_Services_Vivox_ChannelParticipant, _parent) == 0x10, "Unity_Services_Vivox_ChannelParticipant._parent");
+static_assert(offsetof(Unity_Services_Vivox_ChannelParticipant, _speechDetected) == 0x18, "Unity_Services_Vivox_ChannelParticipant._speechDetected");
+static_assert(offsetof(Unity_Services_Vivox_ChannelParticipant, _textActive) == 0x19, "Unity_Services_Vivox_ChannelParticipant._textActive");
+static_assert(offsetof(Unity_Services_Vivox_ChannelParticipant, _audioActive) == 0x1a, "Unity_Services_Vivox_ChannelParticipant._audioActive");
+static_assert(offsetof(Unity_Services_Vivox_ChannelParticipant, _audioEnergy) == 0x20, "Unity_Services_Vivox_ChannelParticipant._audioEnergy");
+static_assert(offsetof(Unity_Services_Vivox_ChannelParticipant, _isMutedForEveryone) == 0x28, "Unity_Services_Vivox_ChannelParticipant._isMutedForEveryone");
+static_assert(offsetof(Unity_Services_Vivox_ChannelParticipant, _unavailableCaptureDevice) == 0x29, "Unity_Services_Vivox_ChannelParticipant._unavailableCaptureDevice");
+static_assert(offsetof(Unity_Services_Vivox_ChannelParticipant, _unavailableRenderDevice) == 0x2a, "Unity_Services_Vivox_ChannelParticipant._unavailableRenderDevice");
+static_assert(offsetof(Unity_Services_Vivox_ChannelParticipant, _localMute) == 0x2b, "Unity_Services_Vivox_ChannelParticipant._localMute");
+static_assert(offsetof(Unity_Services_Vivox_ChannelParticipant, _localVolumeAdjustment) == 0x2c, "Unity_Services_Vivox_ChannelParticipant._localVolumeAdjustment");
+static_assert(offsetof(Unity_Services_Vivox_ChannelParticipant, PropertyChanged) == 0x30, "Unity_Services_Vivox_ChannelParticipant.PropertyChanged");
 
 }  // namespace pha::game

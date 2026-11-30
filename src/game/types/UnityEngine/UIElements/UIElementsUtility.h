@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UIElementsUtility : ::pha::il2cpp::Il2CppObject {
-};
+struct GUILayoutUtility_LayoutCache;
 
-static_assert(sizeof(UnityEngine_UIElements_UIElementsUtility) == 0x10, "sizeof(UnityEngine_UIElements_UIElementsUtility)");
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIElementsUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIElementsUtility");
+        return klass;
+    }
+    static bool get_isOSXContextualMenuPlatform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isOSXContextualMenuPlatform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void RegisterCachedPanel(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCachedPanel", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RemoveCachedPanel(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCachedPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool TryGetPanel(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetPanel", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void BeginContainerGUI(::pha::game::GUILayoutUtility_LayoutCache* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginContainerGUI", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void EndContainerGUI(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndContainerGUI", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* CreateEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEvent", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool DoDispatch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoDispatch", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void GetAllPanels(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllPanels", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetPanelsIterator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPanelsIterator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static float PixelsPerUnitScaleForElement(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PixelsPerUnitScaleForElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static Il2CppString* ParseMenuName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseMenuName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

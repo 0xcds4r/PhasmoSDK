@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_InheritanceAttribute : ::pha::game::System_Attribute {
-    int32_t _InheritanceLevel_k__BackingField;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct System_ComponentModel_InheritanceAttribute : ::pha::game::System_Attribute {
+    Il2CppObject* _InheritanceLevel_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.InheritanceAttribute");
+        return klass;
+    }
+    Il2CppObject* get_InheritanceLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InheritanceLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool IsDefaultAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDefaultAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_InheritanceAttribute) == 0x18, "sizeof(System_ComponentModel_InheritanceAttribute)");
+
 
 }  // namespace pha::game

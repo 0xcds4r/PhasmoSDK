@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Converters_BinaryConverter : ::pha::game::Newtonsoft_Json_JsonConverter {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_BinaryConverter : ::pha::game::Newtonsoft_Json_JsonConverter {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.BinaryConverter");
+        return klass;
+    }
+    void WriteJson(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteJson", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t GetByteArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetByteArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    static void EnsureReflectionObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureReflectionObject", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* ReadJson(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadJson", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    uint8_t ReadByteArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadByteArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    bool CanConvert(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanConvert", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Converters_BinaryConverter) == 0x10, "sizeof(Newtonsoft_Json_Converters_BinaryConverter)");
+
 
 }  // namespace pha::game

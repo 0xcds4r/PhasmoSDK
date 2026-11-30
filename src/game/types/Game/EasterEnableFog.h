@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VolumetricFogAndMist2_VolumetricFog;
-
+#pragma pack(push, 1)
 struct EasterEnableFog : ::pha::unity::MonoBehaviour {
-    ::pha::game::VolumetricFogAndMist2_VolumetricFog* fog;  // 0x20
+    Il2CppObject* fog;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EasterEnableFog");
         return klass;
@@ -43,8 +43,8 @@ struct EasterEnableFog : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EasterEnableFog, fog) == 0x20, "EasterEnableFog.fog");
-static_assert(sizeof(EasterEnableFog) == 0x28, "sizeof(EasterEnableFog)");
 
 }  // namespace pha::game

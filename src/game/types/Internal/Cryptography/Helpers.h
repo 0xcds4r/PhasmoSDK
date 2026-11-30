@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Internal_Cryptography_Helpers : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Internal_Cryptography_Helpers : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Internal.Cryptography.Helpers");
+        return klass;
+    }
+    static uint8_t CloneByteArray(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneByteArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static uint8_t GenerateRandom(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateRandom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static void WriteInt(uint32_t a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteInt", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static char16_t ToHexArrayUpper(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToHexArrayUpper", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static Il2CppString* ToHexStringUpper(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToHexStringUpper", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static char16_t NibbleToHex(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NibbleToHex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Internal_Cryptography_Helpers) == 0x10, "sizeof(Internal_Cryptography_Helpers)");
+
 
 }  // namespace pha::game

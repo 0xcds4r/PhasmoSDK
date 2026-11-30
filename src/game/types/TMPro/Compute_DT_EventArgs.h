@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_Compute_DT_EventArgs : ::pha::il2cpp::Il2CppObject {
-    int32_t EventType;  // 0x10
-    float ProgressPercentage;  // 0x14
-    Il2CppArray<::pha::unity::Color*>* Colors;  // 0x18
+#pragma pack(push, 1)
+struct TMPro_Compute_DT_EventArgs : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* EventType;  // 0x10
+    float ProgressPercentage() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    Il2CppObject* Colors;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.Compute_DT_EventArgs");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_Compute_DT_EventArgs) == 0x20, "sizeof(TMPro_Compute_DT_EventArgs)");
+static_assert(offsetof(TMPro_Compute_DT_EventArgs, EventType) == 0x10, "TMPro_Compute_DT_EventArgs.EventType");
+static_assert(offsetof(TMPro_Compute_DT_EventArgs, Colors) == 0x18, "TMPro_Compute_DT_EventArgs.Colors");
 
 }  // namespace pha::game

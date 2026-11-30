@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,141 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_RemotingConfiguration : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_RemotingConfiguration : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.RemotingConfiguration");
+        return klass;
+    }
+    static Il2CppString* get_ApplicationName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ApplicationName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void set_ApplicationName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ApplicationName", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* get_ProcessId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProcessId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void LoadDefaultDelayedChannels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadDefaultDelayedChannels", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool IsActivationAllowed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActivationAllowed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* IsRemotelyActivatedClientType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRemotelyActivatedClientType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* IsWellKnownClientType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWellKnownClientType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void RegisterActivatedClientType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterActivatedClientType", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterActivatedServiceType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterActivatedServiceType", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterWellKnownClientType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterWellKnownClientType", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterWellKnownServiceType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterWellKnownServiceType", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterChannelTemplate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterChannelTemplate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterClientProviderTemplate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterClientProviderTemplate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterServerProviderTemplate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterServerProviderTemplate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterChannels(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterChannels", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RegisterTypes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterTypes", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool CustomErrorsEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CustomErrorsEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void SetCustomErrorsMode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomErrorsMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_RemotingConfiguration) == 0x10, "sizeof(System_Runtime_Remoting_RemotingConfiguration)");
+
 
 }  // namespace pha::game

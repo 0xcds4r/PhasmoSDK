@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_EndPointManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_EndPointManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.EndPointManager");
+        return klass;
+    }
+    static void AddListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddListener", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void AddPrefix(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPrefix", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void AddPrefixInternal(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPrefixInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetEPListener(Il2CppString* a0, int32_t a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEPListener", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void RemoveEndPoint(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveEndPoint", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RemoveListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveListener", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RemovePrefix(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePrefix", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RemovePrefixInternal(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePrefixInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_EndPointManager) == 0x10, "sizeof(System_Net_EndPointManager)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/Utilities/CallbackArray_Action_InputEventPtr__.h"
+#include "game/types/InputEventTrace/DeviceInfo.h"
 
 namespace pha::game {
 
@@ -29,17 +30,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Func_InputEventPtr__InputDevice__bool_;
-struct UnityEngine_InputSystem_LowLevel_InputEventTrace_DeviceInfo;
+struct InputEventTrace_ReplayController;
+struct Stream;
 
-struct alignas(8) UnityEngine_InputSystem_LowLevel_InputEventTrace : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_InputEventTrace : ::pha::il2cpp::Il2CppObject {
     int32_t m_ChangeCounter;  // 0x10
     bool m_Enabled;  // 0x14
     uint8_t _pad_0x15[0x3];
-    ::pha::game::System_Func_InputEventPtr__InputDevice__bool_* m_OnFilterEvent;  // 0x18
+    Il2CppObject* m_OnFilterEvent;  // 0x18
     int32_t m_DeviceId;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_InputSystem_Utilities_CallbackArray_Action_InputEventPtr__ m_EventListeners;  // 0x28
+    Il2CppObject* m_EventListeners;  // 0x28
+    uint8_t _pad_0x30[0x48];
     int64_t m_EventBufferSize;  // 0x78
     int64_t m_MaxEventBufferSize;  // 0x80
     int64_t m_GrowIncrementSize;  // 0x88
@@ -51,9 +54,288 @@ struct alignas(8) UnityEngine_InputSystem_LowLevel_InputEventTrace : ::pha::il2c
     bool m_HasWrapped;  // 0xb8
     bool m_RecordFrameMarkers;  // 0xb9
     uint8_t _pad_0xba[0x6];
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_LowLevel_InputEventTrace_DeviceInfo*>* m_DeviceInfos;  // 0xc0
+    ::pha::game::InputEventTrace_DeviceInfo m_DeviceInfos;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.InputEventTrace");
+        return klass;
+    }
+    static Il2CppObject* get_FrameMarkerEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FrameMarkerEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    int32_t get_deviceId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_deviceId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_recordFrameMarkers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_recordFrameMarkers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_recordFrameMarkers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_recordFrameMarkers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_eventCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_totalEventSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalEventSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_allocatedSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allocatedSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_maxSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppObject* get_deviceInfos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceInfos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_onFilterEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onFilterEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onFilterEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onFilterEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_onEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteTo(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteTo", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteTo(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteTo", {"Stream"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadFrom(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ReadFrom", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadFrom(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ReadFrom", {"Stream"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* LoadFrom(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LoadFrom", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* LoadFrom(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LoadFrom", {"Stream"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    ::pha::game::InputEventTrace_ReplayController* Replay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Replay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputEventTrace_ReplayController*>(this);
+    }
+    bool Resize(int64_t a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Resize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Enable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Disable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool GetNextEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_m_EventBuffer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_m_EventBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_m_EventBufferHead(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_m_EventBufferHead", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_m_EventBufferTail(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_m_EventBufferTail", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Allocate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Allocate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBeforeUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInputEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInputEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* get_kFileFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_kFileFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_InputEventTrace) == 0xc8, "sizeof(UnityEngine_InputSystem_LowLevel_InputEventTrace)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_ChangeCounter) == 0x10, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_ChangeCounter");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_Enabled) == 0x14, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_Enabled");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_OnFilterEvent) == 0x18, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_OnFilterEvent");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_DeviceId) == 0x20, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_DeviceId");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_EventListeners) == 0x28, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_EventListeners");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_EventBufferSize) == 0x78, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_EventBufferSize");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_MaxEventBufferSize) == 0x80, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_MaxEventBufferSize");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_GrowIncrementSize) == 0x88, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_GrowIncrementSize");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_EventCount) == 0x90, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_EventCount");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_EventSizeInBytes) == 0x98, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_EventSizeInBytes");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_EventBufferStorage) == 0xa0, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_EventBufferStorage");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_EventBufferHeadStorage) == 0xa8, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_EventBufferHeadStorage");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_EventBufferTailStorage) == 0xb0, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_EventBufferTailStorage");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_HasWrapped) == 0xb8, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_HasWrapped");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_RecordFrameMarkers) == 0xb9, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_RecordFrameMarkers");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventTrace, m_DeviceInfos) == 0xc0, "UnityEngine_InputSystem_LowLevel_InputEventTrace.m_DeviceInfos");
 
 }  // namespace pha::game

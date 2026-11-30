@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,43 +28,263 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Threading_Tasks_TaskCompletionSource_Client_ConnectionState_;
-struct Unity_Services_Core_Scheduler_Internal_IActionScheduler;
-struct Unity_Services_Core_Telemetry_Internal_IMetrics;
-struct Unity_Services_Core_Threading_Internal_IUnityThreadUtils;
-struct Unity_Services_Wire_Internal_CommandManager;
-struct Unity_Services_Wire_Internal_Configuration;
-struct Unity_Services_Wire_Internal_IBackoffStrategy;
-struct Unity_Services_Wire_Internal_ISubscriptionRepository;
-struct Unity_Services_Wire_Internal_IWebSocket;
-struct Unity_Services_Wire_Internal_IWebsocketFactory;
-
-struct alignas(8) Unity_Services_Wire_Internal_Client : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Wire_Internal_ISubscriptionRepository* SubscriptionRepository;  // 0x10
-    ::pha::game::System_Threading_Tasks_TaskCompletionSource_Client_ConnectionState_* m_ConnectionCompletionSource;  // 0x18
-    ::pha::game::System_Threading_Tasks_TaskCompletionSource_Client_ConnectionState_* m_DisconnectionCompletionSource;  // 0x20
-    int32_t m_ConnectionState;  // 0x28
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Internal_Client : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* SubscriptionRepository;  // 0x10
+    Il2CppObject* m_ConnectionCompletionSource;  // 0x18
+    Il2CppObject* m_DisconnectionCompletionSource;  // 0x20
+    ::pha::game::Client_ConnectionState m_ConnectionState;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::Unity_Services_Wire_Internal_IWebSocket* m_WebsocketClient;  // 0x30
-    ::pha::game::Unity_Services_Wire_Internal_IBackoffStrategy* m_Backoff;  // 0x38
-    ::pha::game::Unity_Services_Wire_Internal_CommandManager* m_CommandManager;  // 0x40
-    ::pha::game::Unity_Services_Wire_Internal_Configuration* m_Config;  // 0x48
-    ::pha::game::Unity_Services_Core_Telemetry_Internal_IMetrics* m_Metrics;  // 0x50
-    ::pha::game::Unity_Services_Core_Threading_Internal_IUnityThreadUtils* m_ThreadUtils;  // 0x58
-    ::pha::game::Unity_Services_Wire_Internal_IWebsocketFactory* m_WebsocketFactory;  // 0x60
-    ::pha::game::System_Action* m_OnConnected;  // 0x68
+    Il2CppObject* m_WebsocketClient;  // 0x30
+    Il2CppObject* m_Backoff;  // 0x38
+    Il2CppObject* m_CommandManager;  // 0x40
+    Il2CppObject* m_Config;  // 0x48
+    Il2CppObject* m_Metrics;  // 0x50
+    Il2CppObject* m_ThreadUtils;  // 0x58
+    Il2CppObject* m_WebsocketFactory;  // 0x60
+    Il2CppObject* m_OnConnected;  // 0x68
     bool m_WantConnected;  // 0x70
     uint8_t _pad_0x71[0x7];
-    Il2CppArray<uint8_t>* k_PongMessage;  // 0x78
+    uint8_t k_PongMessage;  // 0x78
+    uint8_t _pad_0x79[0x7];
     bool m_Disabled;  // 0x80
     bool m_Pong;  // 0x81
     uint8_t _pad_0x82[0x2];
     uint32_t m_ServerPingIntervalS;  // 0x84
-    ::pha::game::Unity_Services_Core_Scheduler_Internal_IActionScheduler* m_ActionScheduler;  // 0x88
-    int64_t m_PingDeadlineScheduledId;  // 0x90
+    Il2CppObject* m_NetworkCheckInterval;  // 0x88
+    Il2CppObject* m_ActionScheduler;  // 0x90
+    int64_t m_PingDeadlineScheduledId;  // 0x98
+    int64_t m_ReconnectionActionId;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Internal.Client");
+        return klass;
+    }
+    void add_m_OnConnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_m_OnConnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_m_OnConnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_m_OnConnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* InitNetworkUtil(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworkUtil", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SendCommandAsync(uint32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendCommandAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void OnIdentityChanged(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnIdentityChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* DisconnectAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisconnectAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ResetAsync(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ConnectAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnWebsocketOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWebsocketOpen", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupPingDeadline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupPingDeadline", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CancelPingDeadline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelPingDeadline", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PingDeadline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PingDeadline", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnWebsocketMessage(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWebsocketMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleServerPing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleServerPing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnWebsocketError(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWebsocketError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnWebsocketClose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWebsocketClose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t CheckNetworkState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckNetworkState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    void InitWebsocket() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitWebsocket", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ShouldReconnect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldReconnect", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ChangeConnectionState(::pha::game::Client_ConnectionState a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeConnectionState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandlePushMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandlePushMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleCommandReply(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleCommandReply", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* SubscribeAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubscribeAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateChannel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateChannel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* UnsubscribeAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsubscribeAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void WebsocketOpenListener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WebsocketOpenListener", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WebsocketCloseListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WebsocketCloseListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WebsocketErrorListener(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WebsocketErrorListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WebsocketMessageListener(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WebsocketMessageListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Internal_Client) == 0x98, "sizeof(Unity_Services_Wire_Internal_Client)");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, SubscriptionRepository) == 0x10, "Unity_Services_Wire_Internal_Client.SubscriptionRepository");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_ConnectionCompletionSource) == 0x18, "Unity_Services_Wire_Internal_Client.m_ConnectionCompletionSource");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_DisconnectionCompletionSource) == 0x20, "Unity_Services_Wire_Internal_Client.m_DisconnectionCompletionSource");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_ConnectionState) == 0x28, "Unity_Services_Wire_Internal_Client.m_ConnectionState");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_WebsocketClient) == 0x30, "Unity_Services_Wire_Internal_Client.m_WebsocketClient");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_Backoff) == 0x38, "Unity_Services_Wire_Internal_Client.m_Backoff");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_CommandManager) == 0x40, "Unity_Services_Wire_Internal_Client.m_CommandManager");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_Config) == 0x48, "Unity_Services_Wire_Internal_Client.m_Config");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_Metrics) == 0x50, "Unity_Services_Wire_Internal_Client.m_Metrics");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_ThreadUtils) == 0x58, "Unity_Services_Wire_Internal_Client.m_ThreadUtils");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_WebsocketFactory) == 0x60, "Unity_Services_Wire_Internal_Client.m_WebsocketFactory");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_OnConnected) == 0x68, "Unity_Services_Wire_Internal_Client.m_OnConnected");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_WantConnected) == 0x70, "Unity_Services_Wire_Internal_Client.m_WantConnected");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, k_PongMessage) == 0x78, "Unity_Services_Wire_Internal_Client.k_PongMessage");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_Disabled) == 0x80, "Unity_Services_Wire_Internal_Client.m_Disabled");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_Pong) == 0x81, "Unity_Services_Wire_Internal_Client.m_Pong");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_ServerPingIntervalS) == 0x84, "Unity_Services_Wire_Internal_Client.m_ServerPingIntervalS");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_NetworkCheckInterval) == 0x88, "Unity_Services_Wire_Internal_Client.m_NetworkCheckInterval");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_ActionScheduler) == 0x90, "Unity_Services_Wire_Internal_Client.m_ActionScheduler");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_PingDeadlineScheduledId) == 0x98, "Unity_Services_Wire_Internal_Client.m_PingDeadlineScheduledId");
+static_assert(offsetof(Unity_Services_Wire_Internal_Client, m_ReconnectionActionId) == 0xa0, "Unity_Services_Wire_Internal_Client.m_ReconnectionActionId");
 
 }  // namespace pha::game

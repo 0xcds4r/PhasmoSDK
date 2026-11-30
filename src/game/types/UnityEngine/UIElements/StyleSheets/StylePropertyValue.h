@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/StyleValueHandle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_StyleSheet;
-
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_StyleSheets_StylePropertyValue {
-    ::pha::game::UnityEngine_UIElements_StyleSheet* sheet;  // 0x0
-    ::pha::game::UnityEngine_UIElements_StyleValueHandle handle;  // 0x8
+    Il2CppObject* sheet;  // 0x0
+    Il2CppObject* handle;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.StylePropertyValue");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_StylePropertyValue) == 0x10, "sizeof(UnityEngine_UIElements_StyleSheets_StylePropertyValue)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StylePropertyValue, sheet) == 0x0, "UnityEngine_UIElements_StyleSheets_StylePropertyValue.sheet");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StylePropertyValue, handle) == 0x8, "UnityEngine_UIElements_StyleSheets_StylePropertyValue.handle");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_ComponentModel_LicenseException : ::pha::game::System_SystemException {
-    ::pha::game::System_Type* type;  // 0x90
+#pragma pack(push, 1)
+struct System_ComponentModel_LicenseException : ::pha::game::System_SystemException {
+    Il2CppObject* type;  // 0x90
     Il2CppObject* instance;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.LicenseException");
+        return klass;
+    }
+    Il2CppObject* get_LicensedType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LicensedType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_LicenseException) == 0xa0, "sizeof(System_ComponentModel_LicenseException)");
+static_assert(offsetof(System_ComponentModel_LicenseException, type) == 0x90, "System_ComponentModel_LicenseException.type");
+static_assert(offsetof(System_ComponentModel_LicenseException, instance) == 0x98, "System_ComponentModel_LicenseException.instance");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_InternalCodePageDataItem : ::pha::il2cpp::Il2CppObject {
-    uint16_t codePage;  // 0x10
-    uint16_t uiFamilyCodePage;  // 0x12
-    uint32_t flags;  // 0x14
-    ::pha::il2cpp::Il2CppString* Names;  // 0x18
+#pragma pack(push, 1)
+struct System_Globalization_InternalCodePageDataItem {
+    uint16_t codePage;  // 0x0
+    uint16_t uiFamilyCodePage;  // 0x2
+    uint32_t flags;  // 0x4
+    Il2CppString* Names;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.InternalCodePageDataItem");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_InternalCodePageDataItem) == 0x20, "sizeof(System_Globalization_InternalCodePageDataItem)");
+static_assert(offsetof(System_Globalization_InternalCodePageDataItem, codePage) == 0x0, "System_Globalization_InternalCodePageDataItem.codePage");
+static_assert(offsetof(System_Globalization_InternalCodePageDataItem, uiFamilyCodePage) == 0x2, "System_Globalization_InternalCodePageDataItem.uiFamilyCodePage");
+static_assert(offsetof(System_Globalization_InternalCodePageDataItem, flags) == 0x4, "System_Globalization_InternalCodePageDataItem.flags");
+static_assert(offsetof(System_Globalization_InternalCodePageDataItem, Names) == 0x8, "System_Globalization_InternalCodePageDataItem.Names");
 
 }  // namespace pha::game

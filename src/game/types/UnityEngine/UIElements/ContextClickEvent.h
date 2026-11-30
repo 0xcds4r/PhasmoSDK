@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/MouseEventBase_ContextClickEvent_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_ContextClickEvent : ::pha::game::UnityEngine_UIElements_MouseEventBase_ContextClickEvent_ {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ContextClickEvent : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ContextClickEvent");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ContextClickEvent) == 0xc0, "sizeof(UnityEngine_UIElements_ContextClickEvent)");
+
 
 }  // namespace pha::game

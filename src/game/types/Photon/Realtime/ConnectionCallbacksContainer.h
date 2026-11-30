@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Collections/Generic/List/IConnectionCallbacks_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_LoadBalancingClient;
-
-struct alignas(8) Photon_Realtime_ConnectionCallbacksContainer : ::pha::game::System_Collections_Generic_List_IConnectionCallbacks_ {
-    ::pha::game::Photon_Realtime_LoadBalancingClient* client;  // 0x28
+#pragma pack(push, 1)
+struct Photon_Realtime_ConnectionCallbacksContainer : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x18];
+    Il2CppObject* client;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.ConnectionCallbacksContainer");
+        return klass;
+    }
+    void OnConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnConnectedToMaster() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnectedToMaster", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRegionListReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRegionListReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisconnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCustomAuthenticationResponse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomAuthenticationResponse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCustomAuthenticationFailed(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomAuthenticationFailed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_ConnectionCallbacksContainer) == 0x30, "sizeof(Photon_Realtime_ConnectionCallbacksContainer)");
+static_assert(offsetof(Photon_Realtime_ConnectionCallbacksContainer, client) == 0x28, "Photon_Realtime_ConnectionCallbacksContainer.client");
 
 }  // namespace pha::game

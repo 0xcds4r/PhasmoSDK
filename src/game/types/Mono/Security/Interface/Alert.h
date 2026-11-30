@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_Interface_Alert : ::pha::il2cpp::Il2CppObject {
-    uint8_t level;  // 0x10
-    uint8_t description;  // 0x11
-    uint8_t _tail_0x12[0x6];
+#pragma pack(push, 1)
+struct Mono_Security_Interface_Alert : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* level;  // 0x10
+    Il2CppObject* description() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x11, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Interface.Alert");
+        return klass;
+    }
+    Il2CppObject* get_Level() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Level", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Description() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Description", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void inferAlertLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("inferAlertLevel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Interface_Alert) == 0x18, "sizeof(Mono_Security_Interface_Alert)");
+static_assert(offsetof(Mono_Security_Interface_Alert, level) == 0x10, "Mono_Security_Interface_Alert.level");
 
 }  // namespace pha::game

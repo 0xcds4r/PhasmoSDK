@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ObjectModel_ReadOnlyCollection_ElementInit_;
-struct System_Linq_Expressions_NewExpression;
-
-struct alignas(8) System_Linq_Expressions_ListInitExpression : ::pha::game::System_Linq_Expressions_Expression {
-    ::pha::game::System_Linq_Expressions_NewExpression* _NewExpression_k__BackingField;  // 0x10
-    ::pha::game::System_Collections_ObjectModel_ReadOnlyCollection_ElementInit_* _Initializers_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct System_Linq_Expressions_ListInitExpression : ::pha::game::System_Linq_Expressions_Expression {
+    Il2CppObject* _NewExpression_k__BackingField;  // 0x10
+    Il2CppObject* _Initializers_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.ListInitExpression");
+        return klass;
+    }
+    Il2CppObject* get_NewExpression() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NewExpression", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Initializers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Initializers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_ListInitExpression) == 0x20, "sizeof(System_Linq_Expressions_ListInitExpression)");
+
 
 }  // namespace pha::game

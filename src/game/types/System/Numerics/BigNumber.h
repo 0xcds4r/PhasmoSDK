@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Numerics_BigNumber : ::pha::il2cpp::Il2CppObject {
-};
+struct BigNumber_BigNumberBuffer;
 
-static_assert(sizeof(System_Numerics_BigNumber) == 0x10, "sizeof(System_Numerics_BigNumber)");
+#pragma pack(push, 1)
+struct System_Numerics_BigNumber : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Numerics.BigNumber");
+        return klass;
+    }
+    static bool TryValidateParseStyleInteger(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryValidateParseStyleInteger", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool TryParseBigInteger(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseBigInteger", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool HexNumberToBigInteger(::pha::game::BigNumber_BigNumberBuffer* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HexNumberToBigInteger", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool NumberToBigInteger(::pha::game::BigNumber_BigNumberBuffer* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NumberToBigInteger", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static char16_t ParseFormatSpecifier(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseFormatSpecifier", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0, a1);
+    }
+    static Il2CppString* FormatBigIntegerToHex(bool a0, Il2CppObject* a1, char16_t a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5, int32_t a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatBigIntegerToHex", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static Il2CppString* FormatBigInteger(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatBigInteger", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppString* FormatBigInteger(bool a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, int32_t a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatBigInteger", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

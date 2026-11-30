@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,144 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UI_DefaultControls : ::pha::il2cpp::Il2CppObject {
-};
+struct DefaultControls_IFactoryControls;
+struct DefaultControls_Resources;
 
-static_assert(sizeof(UnityEngine_UI_DefaultControls) == 0x10, "sizeof(UnityEngine_UI_DefaultControls)");
+#pragma pack(push, 1)
+struct UnityEngine_UI_DefaultControls : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.DefaultControls");
+        return klass;
+    }
+    static ::pha::game::DefaultControls_IFactoryControls* get_factory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_factory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::DefaultControls_IFactoryControls*>();
+    }
+    static Il2CppObject* CreateUIElementRoot(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUIElementRoot", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateUIObject(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUIObject", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void SetDefaultTextValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaultTextValues", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetDefaultColorTransitionValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaultColorTransitionValues", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetParentAndAlign(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParentAndAlign", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetLayerRecursively(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayerRecursively", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* CreatePanel(::pha::game::DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePanel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateButton(::pha::game::DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateButton", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateText(::pha::game::DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateText", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateImage(::pha::game::DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateImage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateRawImage(::pha::game::DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRawImage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateSlider(::pha::game::DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSlider", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateScrollbar(::pha::game::DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateScrollbar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateToggle(::pha::game::DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateToggle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateInputField(::pha::game::DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInputField", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateDropdown(::pha::game::DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDropdown", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateScrollView(::pha::game::DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateScrollView", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

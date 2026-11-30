@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_Toolkits_RealisticHandInteraction_DataWrapper : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_DataWrapper : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.DataWrapper");
+        return klass;
+    }
+    static bool Validate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool IsHandTracked(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHandTracked", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetJointPose(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJointPose", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_DataWrapper) == 0x10, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_DataWrapper)");
+
 
 }  // namespace pha::game

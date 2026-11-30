@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_ShowIfAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    ::pha::il2cpp::Il2CppString* _propName_k__BackingField;  // 0x10
-    Il2CppObject* _propValue_k__BackingField;  // 0x18
-    Il2CppObject* _otherPropValue_k__BackingField;  // 0x20
-    bool _indent_k__BackingField;  // 0x28
-    uint8_t _pad_0x29[0x3];
-    int32_t _mode_k__BackingField;  // 0x2c
+#pragma pack(push, 1)
+struct RootMotion_ShowIfAttribute : ::pha::game::UnityEngine_PropertyAttribute {
+    Il2CppString* _propName_k__BackingField;  // 0x18
+    Il2CppObject* _propValue_k__BackingField;  // 0x20
+    Il2CppObject* _otherPropValue_k__BackingField;  // 0x28
+    bool _indent_k__BackingField;  // 0x30
+    uint8_t _pad_0x31[0x3];
+    Il2CppObject* _mode_k__BackingField;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.ShowIfAttribute");
+        return klass;
+    }
+    Il2CppString* get_propName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_propName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_propName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_propName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_propValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_propValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_propValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_propValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_otherPropValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_otherPropValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_otherPropValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_otherPropValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_indent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_indent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_indent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_indent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_mode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_mode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_ShowIfAttribute) == 0x30, "sizeof(RootMotion_ShowIfAttribute)");
+static_assert(offsetof(RootMotion_ShowIfAttribute, _propName_k__BackingField) == 0x18, "RootMotion_ShowIfAttribute.<propName>k__BackingField");
+static_assert(offsetof(RootMotion_ShowIfAttribute, _propValue_k__BackingField) == 0x20, "RootMotion_ShowIfAttribute.<propValue>k__BackingField");
+static_assert(offsetof(RootMotion_ShowIfAttribute, _otherPropValue_k__BackingField) == 0x28, "RootMotion_ShowIfAttribute.<otherPropValue>k__BackingField");
+static_assert(offsetof(RootMotion_ShowIfAttribute, _indent_k__BackingField) == 0x30, "RootMotion_ShowIfAttribute.<indent>k__BackingField");
+static_assert(offsetof(RootMotion_ShowIfAttribute, _mode_k__BackingField) == 0x34, "RootMotion_ShowIfAttribute.<mode>k__BackingField");
 
 }  // namespace pha::game

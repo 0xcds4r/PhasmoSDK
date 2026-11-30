@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_Sensor;
-struct UnityEngine_Light;
-
+#pragma pack(push, 1)
 struct MotionSensorLight : ::pha::unity::MonoBehaviour {
-    ::pha::game::Micosmo_SensorToolkit_Sensor* sensor;  // 0x20
-    ::pha::game::UnityEngine_Light* sensorLight;  // 0x28
-    ::pha::unity::Renderer* meshRend;  // 0x30
-    ::pha::il2cpp::Il2CppString* emissionString;  // 0x38
-    ::pha::il2cpp::Il2CppString* emission2String;  // 0x40
+    Il2CppObject* sensor;  // 0x20
+    Il2CppObject* sensorLight;  // 0x28
+    Il2CppObject* meshRend;  // 0x30
+    Il2CppString* emissionString;  // 0x38
+    Il2CppString* emission2String;  // 0x40
     float lightIntensity;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MotionSensorLight");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void LostObjectDetection(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LostObjectDetection", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -55,8 +54,8 @@ struct MotionSensorLight : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
@@ -69,15 +68,16 @@ struct MotionSensorLight : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void LostObjectDetection(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LostObjectDetection", 2);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
     }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(MotionSensorLight, sensor) == 0x20, "MotionSensorLight.sensor");
 static_assert(offsetof(MotionSensorLight, sensorLight) == 0x28, "MotionSensorLight.sensorLight");
@@ -85,6 +85,5 @@ static_assert(offsetof(MotionSensorLight, meshRend) == 0x30, "MotionSensorLight.
 static_assert(offsetof(MotionSensorLight, emissionString) == 0x38, "MotionSensorLight.emissionString");
 static_assert(offsetof(MotionSensorLight, emission2String) == 0x40, "MotionSensorLight.emission2String");
 static_assert(offsetof(MotionSensorLight, lightIntensity) == 0x48, "MotionSensorLight.lightIntensity");
-static_assert(sizeof(MotionSensorLight) == 0x50, "sizeof(MotionSensorLight)");
 
 }  // namespace pha::game

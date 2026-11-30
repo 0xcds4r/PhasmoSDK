@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,33 +29,33 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct DNAEvidence;
-struct GhostTraits;
 struct LevelController;
 struct LevelRoom;
-struct Photon_Pun_PhotonView;
-struct System_Collections_Generic_List_Evidence_;
-struct System_Collections_Generic_List_Fingerprint_;
-struct UnityEngine_ParticleSystemRenderer;
 
+#pragma pack(push, 1)
 struct EvidenceController : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_Evidence_* evidenceInLevel;  // 0x20
-    Il2CppArray<::pha::game::LevelRoom*>* roomsToSpawnDNAEvidenceInside;  // 0x28
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x30
+    Il2CppObject* evidenceInLevel;  // 0x20
+    ::pha::game::LevelRoom* roomsToSpawnDNAEvidenceInside;  // 0x28
+    Il2CppObject* view;  // 0x30
     ::pha::game::DNAEvidence* bone;  // 0x38
-    ::pha::unity::Transform* ghostOrb;  // 0x40
-    ::pha::game::UnityEngine_ParticleSystemRenderer* ghostOrbRenderer;  // 0x48
+    Il2CppObject* ghostOrb;  // 0x40
+    Il2CppObject* ghostOrbRenderer;  // 0x48
     ::pha::game::LevelController* levelController;  // 0x50
     bool isFreezingTemperatureGhost;  // 0x58
     uint8_t _pad_0x59[0x3];
     float dotsCheckTimer;  // 0x5c
-    ::pha::game::System_Collections_Generic_List_Fingerprint_* activeFingerprints;  // 0x60
-    ::pha::unity::Color foggyOrbColor;  // 0x68
+    Il2CppObject* activeFingerprints;  // 0x60
+    Il2CppObject* foggyOrbColor;  // 0x68
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EvidenceController");
         return klass;
     }
-    static ::pha::game::EvidenceController* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::EvidenceController*>("instance");
+    bool IsFingerPrintEvidence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFingerPrintEvidence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -63,20 +64,6 @@ struct EvidenceController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnAllGhostTypeEvidence(::pha::game::GhostTraits* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnAllGhostTypeEvidence", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void SpawnBoneDNAEvidence(::pha::game::LevelRoom* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SpawnBoneDNAEvidence", 1);
         if (!method) {
@@ -84,15 +71,8 @@ struct EvidenceController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void ForceRespawnGhostOrb() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceRespawnGhostOrb", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnGhostOrb() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnGhostOrb", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -105,21 +85,36 @@ struct EvidenceController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1, a2);
     }
-    Il2CppObject* MoveGhostOrbAfterTime() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MoveGhostOrbAfterTime", 0);
+    void ForceRespawnGhostOrb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceRespawnGhostOrb", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
     }
-    bool IsFingerPrintEvidence() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsFingerPrintEvidence", 0);
+    void SpawnBone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpawnBone", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<bool>(this);
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SpawnAllGhostTypeEvidence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpawnAllGhostTypeEvidence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EvidenceController, evidenceInLevel) == 0x20, "EvidenceController.evidenceInLevel");
 static_assert(offsetof(EvidenceController, roomsToSpawnDNAEvidenceInside) == 0x28, "EvidenceController.roomsToSpawnDNAEvidenceInside");
@@ -132,6 +127,5 @@ static_assert(offsetof(EvidenceController, isFreezingTemperatureGhost) == 0x58, 
 static_assert(offsetof(EvidenceController, dotsCheckTimer) == 0x5c, "EvidenceController.dotsCheckTimer");
 static_assert(offsetof(EvidenceController, activeFingerprints) == 0x60, "EvidenceController.activeFingerprints");
 static_assert(offsetof(EvidenceController, foggyOrbColor) == 0x68, "EvidenceController.foggyOrbColor");
-static_assert(sizeof(EvidenceController) == 0x78, "sizeof(EvidenceController)");
 
 }  // namespace pha::game

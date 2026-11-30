@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,477 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TextCore_LowLevel_FontEngine : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_LowLevel_FontEngine : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.LowLevel.FontEngine");
+        return klass;
+    }
+    static Il2CppObject* LoadFontFace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFontFace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t LoadFontFace_Internal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFontFace_Internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* LoadFontFace(Il2CppString* a0, float a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LoadFontFace", {"System.String", "System.Single", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static int32_t LoadFontFace_With_Size_And_FaceIndex_Internal(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFontFace_With_Size_And_FaceIndex_Internal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t LoadFontFace_With_Size_and_FaceIndex_FromFont_Internal(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFontFace_With_Size_and_FaceIndex_FromFont_Internal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static Il2CppObject* LoadFontFace(Il2CppString* a0, Il2CppString* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LoadFontFace", {"System.String", "System.String", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static int32_t LoadFontFace_With_Size_by_FamilyName_and_StyleName_Internal(Il2CppString* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFontFace_With_Size_by_FamilyName_and_StyleName_Internal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static Il2CppObject* UnloadFontFace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadFontFace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t UnloadFontFace_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadFontFace_Internal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool IsColorFontFace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsColorFontFace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool TryGetSystemFontReference(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetSystemFontReference", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetSystemFontReference_Internal(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetSystemFontReference_Internal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppObject* GetFaceInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFaceInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t GetFaceInfo_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFaceInfo_Internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* GetFontFaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFontFaces", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* GetFontFaces_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFontFaces_Internal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static uint32_t GetVariantGlyphIndex(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVariantGlyphIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static uint32_t GetGlyphIndex(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGlyphIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static bool TryGetGlyphWithUnicodeValue(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetGlyphWithUnicodeValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetGlyphWithUnicodeValue_Internal(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetGlyphWithUnicodeValue_Internal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetGlyphWithIndexValue(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetGlyphWithIndexValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetGlyphWithIndexValue_Internal(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetGlyphWithIndexValue_Internal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void SetTextureUploadMode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTextureUploadMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool TryAddGlyphToTexture(uint32_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddGlyphToTexture", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static bool TryAddGlyphToTexture_Internal(uint32_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7, Il2CppObject* a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddGlyphToTexture_Internal", 10);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static bool TryAddGlyphsToTexture(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddGlyphsToTexture", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static bool TryAddGlyphsToTexture_Internal(uint32_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7, Il2CppObject* a8, Il2CppObject* a9, int32_t a10) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddGlyphsToTexture_Internal", 11);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    }
+    static Il2CppObject* GetAllLigatureSubstitutionRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllLigatureSubstitutionRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetLigatureSubstitutionRecords(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetLigatureSubstitutionRecords", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t PopulateLigatureSubstitutionRecordMarshallingArray(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateLigatureSubstitutionRecordMarshallingArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t GetLigatureSubstitutionRecordsFromMarshallingArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLigatureSubstitutionRecordsFromMarshallingArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* GetGlyphPairAdjustmentTable(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGlyphPairAdjustmentTable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t PopulatePairAdjustmentRecordMarshallingArray_from_KernTable(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulatePairAdjustmentRecordMarshallingArray_from_KernTable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static Il2CppObject* GetAllPairAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllPairAdjustmentRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetPairAdjustmentRecords(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetPairAdjustmentRecords", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t PopulatePairAdjustmentRecordMarshallingArray(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulatePairAdjustmentRecordMarshallingArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t GetPairAdjustmentRecordsFromMarshallingArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPairAdjustmentRecordsFromMarshallingArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* GetAllMarkToBaseAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllMarkToBaseAdjustmentRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetMarkToBaseAdjustmentRecords(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetMarkToBaseAdjustmentRecords", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t PopulateMarkToBaseAdjustmentRecordMarshallingArray(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateMarkToBaseAdjustmentRecordMarshallingArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t GetMarkToBaseAdjustmentRecordsFromMarshallingArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMarkToBaseAdjustmentRecordsFromMarshallingArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* GetAllMarkToMarkAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllMarkToMarkAdjustmentRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetMarkToMarkAdjustmentRecords(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetMarkToMarkAdjustmentRecords", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t PopulateMarkToMarkAdjustmentRecordMarshallingArray(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateMarkToMarkAdjustmentRecordMarshallingArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t GetMarkToMarkAdjustmentRecordsFromMarshallingArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMarkToMarkAdjustmentRecordsFromMarshallingArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void GlyphIndexToMarshallingArray(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GlyphIndexToMarshallingArray", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ResetAtlasTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetAtlasTexture", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t LoadFontFace_Internal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFontFace_Internal_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t LoadFontFace_With_Size_And_FaceIndex_Internal_Injected(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFontFace_With_Size_And_FaceIndex_Internal_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t LoadFontFace_With_Size_and_FaceIndex_FromFont_Internal_Injected(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFontFace_With_Size_and_FaceIndex_FromFont_Internal_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t LoadFontFace_With_Size_by_FamilyName_and_StyleName_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFontFace_With_Size_by_FamilyName_and_StyleName_Internal_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static bool TryGetSystemFontReference_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetSystemFontReference_Internal_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryAddGlyphToTexture_Internal_Injected(uint32_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7, Il2CppObject* a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddGlyphToTexture_Internal_Injected", 10);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static bool TryAddGlyphsToTexture_Internal_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7, Il2CppObject* a8, Il2CppObject* a9, int32_t a10) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddGlyphsToTexture_Internal_Injected", 11);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    }
+    static int32_t PopulateLigatureSubstitutionRecordMarshallingArray_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateLigatureSubstitutionRecordMarshallingArray_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t PopulatePairAdjustmentRecordMarshallingArray_from_KernTable_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulatePairAdjustmentRecordMarshallingArray_from_KernTable_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void GetAllPairAdjustmentRecords_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllPairAdjustmentRecords_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t PopulatePairAdjustmentRecordMarshallingArray_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulatePairAdjustmentRecordMarshallingArray_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t GetPairAdjustmentRecordsFromMarshallingArray_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPairAdjustmentRecordsFromMarshallingArray_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void GetAllMarkToBaseAdjustmentRecords_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllMarkToBaseAdjustmentRecords_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t PopulateMarkToBaseAdjustmentRecordMarshallingArray_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateMarkToBaseAdjustmentRecordMarshallingArray_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t GetMarkToBaseAdjustmentRecordsFromMarshallingArray_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMarkToBaseAdjustmentRecordsFromMarshallingArray_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void GetAllMarkToMarkAdjustmentRecords_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllMarkToMarkAdjustmentRecords_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t PopulateMarkToMarkAdjustmentRecordMarshallingArray_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateMarkToMarkAdjustmentRecordMarshallingArray_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t GetMarkToMarkAdjustmentRecordsFromMarshallingArray_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMarkToMarkAdjustmentRecordsFromMarshallingArray_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void ResetAtlasTexture_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetAtlasTexture_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_LowLevel_FontEngine) == 0x10, "sizeof(UnityEngine_TextCore_LowLevel_FontEngine)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,188 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_MotionVectorsPersistentData : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::unity::Matrix4x4*>* m_ViewProjection;  // 0x10
-    Il2CppArray<::pha::unity::Matrix4x4*>* m_PreviousViewProjection;  // 0x18
-    Il2CppArray<int32_t>* m_LastFrameIndex;  // 0x20
-    Il2CppArray<float>* m_PrevAspectRatio;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_MotionVectorsPersistentData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Projection;  // 0x10
+    Il2CppObject* m_View;  // 0x18
+    Il2CppObject* m_ViewProjection;  // 0x20
+    Il2CppObject* m_PreviousProjection;  // 0x28
+    Il2CppObject* m_PreviousView;  // 0x30
+    Il2CppObject* m_PreviousViewProjection;  // 0x38
+    Il2CppObject* m_PreviousPreviousProjection;  // 0x40
+    Il2CppObject* m_PreviousPreviousView;  // 0x48
+    int32_t m_LastFrameIndex;  // 0x50
+    uint8_t _pad_0x54[0x4];
+    float m_PrevAspectRatio;  // 0x58
+    uint8_t _pad_0x5c[0x4];
+    float m_deltaTime;  // 0x60
+    float m_lastDeltaTime;  // 0x64
+    Il2CppObject* m_worldSpaceCameraPos;  // 0x68
+    uint8_t _pad_0x70[0x4];
+    Il2CppObject* m_previousWorldSpaceCameraPos;  // 0x74
+    uint8_t _pad_0x7c[0x4];
+    Il2CppObject* m_previousPreviousWorldSpaceCameraPos;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.MotionVectorsPersistentData");
+        return klass;
+    }
+    int32_t get_lastFrameIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastFrameIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_viewProjection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_viewProjection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_previousViewProjection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousViewProjection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_viewProjectionStereo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_viewProjectionStereo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_previousViewProjectionStereo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousViewProjectionStereo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_projectionStereo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_projectionStereo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_previousProjectionStereo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousProjectionStereo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_previousPreviousProjectionStereo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousPreviousProjectionStereo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_viewStereo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_viewStereo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_previousViewStereo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousViewStereo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_previousPreviousViewStereo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousPreviousViewStereo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_deltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_lastDeltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastDeltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_worldSpaceCameraPos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_worldSpaceCameraPos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_previousWorldSpaceCameraPos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousWorldSpaceCameraPos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_previousPreviousWorldSpaceCameraPos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousPreviousWorldSpaceCameraPos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static int32_t GetXRMultiPassId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXRMultiPassId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void Update(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetGlobalMotionMatrices(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalMotionMatrices", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData) == 0x30, "sizeof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_Projection) == 0x10, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_Projection");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_View) == 0x18, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_View");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_ViewProjection) == 0x20, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_ViewProjection");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_PreviousProjection) == 0x28, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_PreviousProjection");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_PreviousView) == 0x30, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_PreviousView");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_PreviousViewProjection) == 0x38, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_PreviousViewProjection");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_PreviousPreviousProjection) == 0x40, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_PreviousPreviousProjection");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_PreviousPreviousView) == 0x48, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_PreviousPreviousView");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_LastFrameIndex) == 0x50, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_LastFrameIndex");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_PrevAspectRatio) == 0x58, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_PrevAspectRatio");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_deltaTime) == 0x60, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_deltaTime");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_lastDeltaTime) == 0x64, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_lastDeltaTime");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_worldSpaceCameraPos) == 0x68, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_worldSpaceCameraPos");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_previousWorldSpaceCameraPos) == 0x74, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_previousWorldSpaceCameraPos");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorsPersistentData, m_previousPreviousWorldSpaceCameraPos) == 0x80, "UnityEngine_Rendering_Universal_MotionVectorsPersistentData.m_previousPreviousWorldSpaceCameraPos");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture2D;
-
-struct alignas(8) UnityEngine_SecondarySpriteTexture : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    ::pha::game::UnityEngine_Texture2D* texture;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_SecondarySpriteTexture {
+    Il2CppString* name;  // 0x0
+    Il2CppObject* texture;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SecondarySpriteTexture");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SecondarySpriteTexture) == 0x20, "sizeof(UnityEngine_SecondarySpriteTexture)");
+static_assert(offsetof(UnityEngine_SecondarySpriteTexture, name) == 0x0, "UnityEngine_SecondarySpriteTexture.name");
+static_assert(offsetof(UnityEngine_SecondarySpriteTexture, texture) == 0x8, "UnityEngine_SecondarySpriteTexture.texture");
 
 }  // namespace pha::game

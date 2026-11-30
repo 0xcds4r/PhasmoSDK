@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_Oid : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _value;  // 0x10
-    ::pha::il2cpp::Il2CppString* _friendlyName;  // 0x18
-    int32_t _group;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct System_Security_Cryptography_Oid : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _value;  // 0x10
+    Il2CppString* _friendlyName;  // 0x18
+    Il2CppObject* _group;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.Oid");
+        return klass;
+    }
+    static Il2CppObject* FromOidValue(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromOidValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Value(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_FriendlyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FriendlyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_Oid) == 0x28, "sizeof(System_Security_Cryptography_Oid)");
+static_assert(offsetof(System_Security_Cryptography_Oid, _value) == 0x10, "System_Security_Cryptography_Oid._value");
+static_assert(offsetof(System_Security_Cryptography_Oid, _friendlyName) == 0x18, "System_Security_Cryptography_Oid._friendlyName");
+static_assert(offsetof(System_Security_Cryptography_Oid, _group) == 0x20, "System_Security_Cryptography_Oid._group");
 
 }  // namespace pha::game

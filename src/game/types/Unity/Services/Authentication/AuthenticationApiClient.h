@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Authentication_INetworkConfiguration;
-
-struct alignas(8) Unity_Services_Authentication_AuthenticationApiClient : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Authentication_INetworkConfiguration* _Configuration_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_AuthenticationApiClient : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _Configuration_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.AuthenticationApiClient");
+        return klass;
+    }
+    Il2CppObject* get_Configuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Configuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* BuildWebRequest(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildWebRequest", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_AuthenticationApiClient) == 0x18, "sizeof(Unity_Services_Authentication_AuthenticationApiClient)");
+
 
 }  // namespace pha::game

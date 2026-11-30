@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_LowLevel_PointerState : ::pha::il2cpp::Il2CppObject {
-    uint32_t pointerId;  // 0x10
-    ::pha::unity::Vector2 position;  // 0x14
-    ::pha::unity::Vector2 delta;  // 0x1c
-    float pressure;  // 0x24
-    ::pha::unity::Vector2 radius;  // 0x28
-    uint16_t buttons;  // 0x30
-    uint16_t displayIndex;  // 0x32
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_PointerState {
+    uint32_t pointerId;  // 0x0
+    Il2CppObject* position;  // 0x4
+    Il2CppObject* delta;  // 0xc
+    float pressure;  // 0x14
+    Il2CppObject* radius;  // 0x18
+    uint16_t buttons;  // 0x20
+    uint16_t displayIndex;  // 0x22
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.PointerState");
+        return klass;
+    }
+    static Il2CppObject* get_kFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_kFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_PointerState) == 0x38, "sizeof(UnityEngine_InputSystem_LowLevel_PointerState)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PointerState, pointerId) == 0x0, "UnityEngine_InputSystem_LowLevel_PointerState.pointerId");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PointerState, position) == 0x4, "UnityEngine_InputSystem_LowLevel_PointerState.position");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PointerState, delta) == 0xc, "UnityEngine_InputSystem_LowLevel_PointerState.delta");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PointerState, pressure) == 0x14, "UnityEngine_InputSystem_LowLevel_PointerState.pressure");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PointerState, radius) == 0x18, "UnityEngine_InputSystem_LowLevel_PointerState.radius");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PointerState, buttons) == 0x20, "UnityEngine_InputSystem_LowLevel_PointerState.buttons");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PointerState, displayIndex) == 0x22, "UnityEngine_InputSystem_LowLevel_PointerState.displayIndex");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Nody_Nodes_DebugNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
-    ::pha::il2cpp::Il2CppString* Message;  // 0xb0
+#pragma pack(push, 1)
+struct Doozy_Runtime_Nody_Nodes_DebugNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
+    uint8_t _pad_0x78[0x38];
+    Il2CppString* Message;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Nody.Nodes.DebugNode");
+        return klass;
+    }
+    void set_message(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_message", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_minNumberOfOutputPorts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minNumberOfOutputPorts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_minNumberOfInputPorts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minNumberOfInputPorts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Nody_Nodes_DebugNode) == 0xb8, "sizeof(Doozy_Runtime_Nody_Nodes_DebugNode)");
+static_assert(offsetof(Doozy_Runtime_Nody_Nodes_DebugNode, Message) == 0xb0, "Doozy_Runtime_Nody_Nodes_DebugNode.Message");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,25 +30,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolver_IterationDelegate;
-struct RootMotion_FinalIK_RotationLimit;
+struct IKSolver_Bone;
+struct IKSolver_IterationDelegate;
 
-struct alignas(8) RootMotion_FinalIK_IKSolverAim : ::pha::game::RootMotion_FinalIK_IKSolverHeuristic {
-    ::pha::unity::Transform* transform;  // 0x88
-    ::pha::unity::Vector3 axis;  // 0x90
-    ::pha::unity::Vector3 poleAxis;  // 0x9c
-    ::pha::unity::Vector3 polePosition;  // 0xa8
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolverAim : ::pha::game::RootMotion_FinalIK_IKSolverHeuristic {
+    Il2CppObject* transform;  // 0x88
+    Il2CppObject* axis;  // 0x90
+    uint8_t _pad_0x98[0x4];
+    Il2CppObject* poleAxis;  // 0x9c
+    uint8_t _pad_0xa4[0x4];
+    Il2CppObject* polePosition;  // 0xa8
+    uint8_t _pad_0xb0[0x4];
     float poleWeight;  // 0xb4
-    ::pha::unity::Transform* poleTarget;  // 0xb8
+    Il2CppObject* poleTarget;  // 0xb8
     float clampWeight;  // 0xc0
     int32_t clampSmoothing;  // 0xc4
-    ::pha::game::RootMotion_FinalIK_IKSolver_IterationDelegate* OnPreIteration;  // 0xc8
+    ::pha::game::IKSolver_IterationDelegate* OnPreIteration;  // 0xc8
     float step;  // 0xd0
-    ::pha::unity::Vector3 clampedIKPosition;  // 0xd4
-    ::pha::game::RootMotion_FinalIK_RotationLimit* transformLimit;  // 0xe0
-    ::pha::unity::Transform* lastTransform;  // 0xe8
+    Il2CppObject* clampedIKPosition;  // 0xd4
+    uint8_t _pad_0xdc[0x4];
+    Il2CppObject* transformLimit;  // 0xe0
+    Il2CppObject* lastTransform;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolverAim");
+        return klass;
+    }
+    float GetAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_transformAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transformAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_transformPoleAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transformPoleAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_minBones() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minBones", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Solve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Solve", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetClampedIKPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClampedIKPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RotateToTarget(Il2CppObject* a0, ::pha::game::IKSolver_Bone* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateToTarget", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* get_localDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_localDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolverAim) == 0xf0, "sizeof(RootMotion_FinalIK_IKSolverAim)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, transform) == 0x88, "RootMotion_FinalIK_IKSolverAim.transform");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, axis) == 0x90, "RootMotion_FinalIK_IKSolverAim.axis");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, poleAxis) == 0x9c, "RootMotion_FinalIK_IKSolverAim.poleAxis");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, polePosition) == 0xa8, "RootMotion_FinalIK_IKSolverAim.polePosition");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, poleWeight) == 0xb4, "RootMotion_FinalIK_IKSolverAim.poleWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, poleTarget) == 0xb8, "RootMotion_FinalIK_IKSolverAim.poleTarget");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, clampWeight) == 0xc0, "RootMotion_FinalIK_IKSolverAim.clampWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, clampSmoothing) == 0xc4, "RootMotion_FinalIK_IKSolverAim.clampSmoothing");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, OnPreIteration) == 0xc8, "RootMotion_FinalIK_IKSolverAim.OnPreIteration");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, step) == 0xd0, "RootMotion_FinalIK_IKSolverAim.step");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, clampedIKPosition) == 0xd4, "RootMotion_FinalIK_IKSolverAim.clampedIKPosition");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, transformLimit) == 0xe0, "RootMotion_FinalIK_IKSolverAim.transformLimit");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverAim, lastTransform) == 0xe8, "RootMotion_FinalIK_IKSolverAim.lastTransform");
 
 }  // namespace pha::game

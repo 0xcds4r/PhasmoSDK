@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_CompositionLayer_ViveCompositionLayerColorScaleBias : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
-    bool m_ColorScaleBiasExtensionEnabled;  // 0x50
-    uint8_t _tail_0x51[0x7];
+#pragma pack(push, 1)
+struct VIVE_OpenXR_CompositionLayer_ViveCompositionLayerColorScaleBias : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
+    bool m_ColorScaleBiasExtensionEnabled;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.CompositionLayer.ViveCompositionLayerColorScaleBias");
+        return klass;
+    }
+    static void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WARNING(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ERROR(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool get_ColorScaleBiasExtensionEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ColorScaleBiasExtensionEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static void VIVEOpenXR_Submit_CompositionLayerColorBias(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVEOpenXR_Submit_CompositionLayerColorBias", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void Submit_CompositionLayerColorBias(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Submit_CompositionLayerColorBias", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t _tail_0x71[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_CompositionLayer_ViveCompositionLayerColorScaleBias) == 0x58, "sizeof(VIVE_OpenXR_CompositionLayer_ViveCompositionLayerColorScaleBias)");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_ViveCompositionLayerColorScaleBias, m_ColorScaleBiasExtensionEnabled) == 0x70, "VIVE_OpenXR_CompositionLayer_ViveCompositionLayerColorScaleBias.m_ColorScaleBiasExtensionEnabled");
 
 }  // namespace pha::game

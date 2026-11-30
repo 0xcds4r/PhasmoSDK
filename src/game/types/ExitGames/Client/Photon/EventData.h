@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_ParameterDictionary;
-
-struct alignas(8) ExitGames_Client_Photon_EventData : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_EventData : ::pha::il2cpp::Il2CppObject {
     uint8_t Code;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::ExitGames_Client_Photon_ParameterDictionary* Parameters;  // 0x18
+    Il2CppObject* Parameters;  // 0x18
     uint8_t SenderKey;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t sender;  // 0x24
     uint8_t CustomDataKey;  // 0x28
     uint8_t _pad_0x29[0x7];
     Il2CppObject* customData;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.EventData");
+        return klass;
+    }
+    Il2CppObject* get_Item(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t get_Sender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Sender", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Sender(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Sender", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CustomData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CustomData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CustomData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CustomData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToStringFull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToStringFull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_EventData) == 0x38, "sizeof(ExitGames_Client_Photon_EventData)");
+static_assert(offsetof(ExitGames_Client_Photon_EventData, Code) == 0x10, "ExitGames_Client_Photon_EventData.Code");
+static_assert(offsetof(ExitGames_Client_Photon_EventData, Parameters) == 0x18, "ExitGames_Client_Photon_EventData.Parameters");
+static_assert(offsetof(ExitGames_Client_Photon_EventData, SenderKey) == 0x20, "ExitGames_Client_Photon_EventData.SenderKey");
+static_assert(offsetof(ExitGames_Client_Photon_EventData, sender) == 0x24, "ExitGames_Client_Photon_EventData.sender");
+static_assert(offsetof(ExitGames_Client_Photon_EventData, CustomDataKey) == 0x28, "ExitGames_Client_Photon_EventData.CustomDataKey");
+static_assert(offsetof(ExitGames_Client_Photon_EventData, customData) == 0x30, "ExitGames_Client_Photon_EventData.customData");
 
 }  // namespace pha::game

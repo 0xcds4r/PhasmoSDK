@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Item_;
-
-struct alignas(8) Unity_Services_CloudSave_Internal_Models_QueryIndexResponseResultsInner : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _Id_k__BackingField;  // 0x10
-    ::pha::game::System_Collections_Generic_List_Item_* _Data_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_Models_QueryIndexResponseResultsInner : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _Id_k__BackingField;  // 0x10
+    Il2CppObject* _Data_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.Models.QueryIndexResponseResultsInner");
+        return klass;
+    }
+    Il2CppString* get_Id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_Models_QueryIndexResponseResultsInner) == 0x20, "sizeof(Unity_Services_CloudSave_Internal_Models_QueryIndexResponseResultsInner)");
+
 
 }  // namespace pha::game

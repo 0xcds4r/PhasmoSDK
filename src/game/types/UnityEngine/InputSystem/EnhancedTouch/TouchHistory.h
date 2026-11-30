@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_EnhancedTouch_Finger;
-struct UnityEngine_InputSystem_LowLevel_InputStateHistory_TouchState_;
-
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_EnhancedTouch_TouchHistory {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputStateHistory_TouchState_* m_History;  // 0x0
-    ::pha::game::UnityEngine_InputSystem_EnhancedTouch_Finger* m_Finger;  // 0x8
+    Il2CppObject* m_History;  // 0x0
+    Il2CppObject* m_Finger;  // 0x8
     int32_t m_Count;  // 0x10
     int32_t m_StartIndex;  // 0x14
     uint32_t m_Version;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.EnhancedTouch.TouchHistory");
+        return klass;
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CheckValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckValid", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_EnhancedTouch_TouchHistory) == 0x20, "sizeof(UnityEngine_InputSystem_EnhancedTouch_TouchHistory)");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchHistory, m_History) == 0x0, "UnityEngine_InputSystem_EnhancedTouch_TouchHistory.m_History");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchHistory, m_Finger) == 0x8, "UnityEngine_InputSystem_EnhancedTouch_TouchHistory.m_Finger");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchHistory, m_Count) == 0x10, "UnityEngine_InputSystem_EnhancedTouch_TouchHistory.m_Count");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchHistory, m_StartIndex) == 0x14, "UnityEngine_InputSystem_EnhancedTouch_TouchHistory.m_StartIndex");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchHistory, m_Version) == 0x18, "UnityEngine_InputSystem_EnhancedTouch_TouchHistory.m_Version");
 
 }  // namespace pha::game

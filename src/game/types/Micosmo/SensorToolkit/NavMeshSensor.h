@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,9 +22,7 @@
 #include "unity/Types.h"
 
 #include "game/types/Micosmo/SensorToolkit/BasePulsableSensor.h"
-#include "game/types/Micosmo/SensorToolkit/RayShape.h"
-#include "game/types/Micosmo/SensorToolkit/SphereShape.h"
-#include "game/types/UnityEngine/AI/NavMeshHit.h"
+#include "game/types/Game/u__d28__d1e__d34__d36__d2c__d25__d3b__d38__d39_.h"
 
 namespace pha::game {
 
@@ -32,26 +31,161 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_ObstructionEvent;
-struct Micosmo_SensorToolkit_PulseRoutine;
-struct System_Action;
-
-struct alignas(8) Micosmo_SensorToolkit_NavMeshSensor : ::pha::game::Micosmo_SensorToolkit_BasePulsableSensor {
-    int32_t Test;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::Micosmo_SensorToolkit_RayShape Ray;  // 0x38
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::Micosmo_SensorToolkit_SphereShape Sphere;  // 0x50
-    int32_t AreaMask;  // 0x54
-    ::pha::game::Micosmo_SensorToolkit_PulseRoutine* pulseRoutine;  // 0x58
-    ::pha::game::Micosmo_SensorToolkit_ObstructionEvent* onObstruction;  // 0x60
-    ::pha::game::Micosmo_SensorToolkit_ObstructionEvent* onClear;  // 0x68
-    ::pha::game::System_Action* OnPulsed;  // 0x70
-    ::pha::game::UnityEngine_AI_NavMeshHit hit;  // 0x78
-    bool isObstructed;  // 0x9c
-    uint8_t _tail_0x9d[0x3];
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_NavMeshSensor : ::pha::game::Micosmo_SensorToolkit_BasePulsableSensor {
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* field_34() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    uint8_t _pad_0x38[0x10];
+    Il2CppObject* field_48;  // 0x48
+    int32_t field_4c() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
+    Il2CppObject* pulseRoutine;  // 0x50
+    Il2CppObject* onObstruction;  // 0x58
+    Il2CppObject* onClear;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    uint8_t _pad_0x78[0x1c];
+    bool field_94;  // 0x94
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.NavMeshSensor");
+        return klass;
+    }
+    Il2CppObject* get_OnObstruction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OnObstruction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_PulseInterval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PulseInterval", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void remove_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PulseAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PulseAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_PulseInterval(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PulseInterval", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::PulseRoutine_u__d26__d1e__d28__d24__d29__d3b__d37__d2c__d31_ get_PulseMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PulseMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PulseRoutine_u__d26__d1e__d28__d24__d29__d3b__d37__d2c__d31_>(this);
+    }
+    void set_PulseMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PulseMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_OnClear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OnClear", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d28__d1e__d34__d36__d2c__d25__d3b__d38__d39_ GetObstructionRayHit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObstructionRayHit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d28__d1e__d34__d36__d2c__d25__d3b__d38__d39_>(this);
+    }
+    bool get_IsObstructed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsObstructed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::u__d28__d1e__d34__d36__d2c__d25__d3b__d38__d39_ GetDetectionRayHit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectionRayHit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d28__d1e__d34__d36__d2c__d25__d3b__d38__d39_>(this, a0);
+    }
+    uint8_t _tail_0x95[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_NavMeshSensor) == 0xa0, "sizeof(Micosmo_SensorToolkit_NavMeshSensor)");
+static_assert(offsetof(Micosmo_SensorToolkit_NavMeshSensor, field_30) == 0x30, "Micosmo_SensorToolkit_NavMeshSensor.field_30");
+static_assert(offsetof(Micosmo_SensorToolkit_NavMeshSensor, field_48) == 0x48, "Micosmo_SensorToolkit_NavMeshSensor.field_48");
+static_assert(offsetof(Micosmo_SensorToolkit_NavMeshSensor, pulseRoutine) == 0x50, "Micosmo_SensorToolkit_NavMeshSensor.pulseRoutine");
+static_assert(offsetof(Micosmo_SensorToolkit_NavMeshSensor, onObstruction) == 0x58, "Micosmo_SensorToolkit_NavMeshSensor.onObstruction");
+static_assert(offsetof(Micosmo_SensorToolkit_NavMeshSensor, onClear) == 0x60, "Micosmo_SensorToolkit_NavMeshSensor.onClear");
+static_assert(offsetof(Micosmo_SensorToolkit_NavMeshSensor, field_68) == 0x68, "Micosmo_SensorToolkit_NavMeshSensor.field_68");
+static_assert(offsetof(Micosmo_SensorToolkit_NavMeshSensor, field_70) == 0x70, "Micosmo_SensorToolkit_NavMeshSensor.field_70");
+static_assert(offsetof(Micosmo_SensorToolkit_NavMeshSensor, field_94) == 0x94, "Micosmo_SensorToolkit_NavMeshSensor.field_94");
 
 }  // namespace pha::game

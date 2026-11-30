@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Authorization : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_Message;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_Authorization : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_Message;  // 0x10
     bool m_Complete;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::il2cpp::Il2CppString* ModuleAuthenticationType;  // 0x20
+    Il2CppString* ModuleAuthenticationType;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Authorization");
+        return klass;
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_Complete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Complete", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Authorization) == 0x28, "sizeof(System_Net_Authorization)");
+static_assert(offsetof(System_Net_Authorization, m_Message) == 0x10, "System_Net_Authorization.m_Message");
+static_assert(offsetof(System_Net_Authorization, m_Complete) == 0x18, "System_Net_Authorization.m_Complete");
+static_assert(offsetof(System_Net_Authorization, ModuleAuthenticationType) == 0x20, "System_Net_Authorization.ModuleAuthenticationType");
 
 }  // namespace pha::game

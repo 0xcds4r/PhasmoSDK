@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityStandardAssets_Utility_FOVKick : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Camera* Camera;  // 0x10
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_FOVKick : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Camera;  // 0x10
     float FOVIncrease;  // 0x18
     float TimeToIncrease;  // 0x1c
     float TimeToDecrease;  // 0x20
     bool fovUp;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.FOVKick");
+        return klass;
+    }
     uint8_t _tail_0x25[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_FOVKick) == 0x28, "sizeof(UnityStandardAssets_Utility_FOVKick)");
+static_assert(offsetof(UnityStandardAssets_Utility_FOVKick, Camera) == 0x10, "UnityStandardAssets_Utility_FOVKick.Camera");
+static_assert(offsetof(UnityStandardAssets_Utility_FOVKick, FOVIncrease) == 0x18, "UnityStandardAssets_Utility_FOVKick.FOVIncrease");
+static_assert(offsetof(UnityStandardAssets_Utility_FOVKick, TimeToIncrease) == 0x1c, "UnityStandardAssets_Utility_FOVKick.TimeToIncrease");
+static_assert(offsetof(UnityStandardAssets_Utility_FOVKick, TimeToDecrease) == 0x20, "UnityStandardAssets_Utility_FOVKick.TimeToDecrease");
+static_assert(offsetof(UnityStandardAssets_Utility_FOVKick, fovUp) == 0x24, "UnityStandardAssets_Utility_FOVKick.fovUp");
 
 }  // namespace pha::game

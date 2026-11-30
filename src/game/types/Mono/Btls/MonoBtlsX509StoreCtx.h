@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Mono/Btls/MonoBtlsObject.h"
-#include "game/types/System/Nullable_int_.h"
 
 namespace pha::game {
 
@@ -30,10 +30,158 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Btls_MonoBtlsX509StoreCtx : ::pha::game::Mono_Btls_MonoBtlsObject {
-    ::pha::game::System_Nullable_int_ verifyResult;  // 0x20
-};
+struct MonoBtlsX509StoreCtx_BoringX509StoreCtxHandle;
 
-static_assert(sizeof(Mono_Btls_MonoBtlsX509StoreCtx) == 0x28, "sizeof(Mono_Btls_MonoBtlsX509StoreCtx)");
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsX509StoreCtx : ::pha::game::Mono_Btls_MonoBtlsObject {
+    Il2CppObject* verifyResult;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsX509StoreCtx");
+        return klass;
+    }
+    ::pha::game::MonoBtlsX509StoreCtx_BoringX509StoreCtxHandle* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoBtlsX509StoreCtx_BoringX509StoreCtxHandle*>(this);
+    }
+    static Il2CppObject* mono_btls_x509_store_ctx_new() {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_store_ctx_new", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* mono_btls_x509_store_ctx_from_ptr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_store_ctx_from_ptr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* mono_btls_x509_store_ctx_get_error(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_store_ctx_get_error", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* mono_btls_x509_store_ctx_get_chain(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_store_ctx_get_chain", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t mono_btls_x509_store_ctx_init(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_store_ctx_init", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t mono_btls_x509_store_ctx_set_param(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_store_ctx_set_param", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t mono_btls_x509_store_ctx_verify_cert(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_store_ctx_verify_cert", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* mono_btls_x509_store_ctx_get_untrusted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_store_ctx_get_untrusted", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* mono_btls_x509_store_ctx_up_ref(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_store_ctx_up_ref", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void mono_btls_x509_store_ctx_free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_store_ctx_free", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::MonoBtlsX509StoreCtx_BoringX509StoreCtxHandle* Create_internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create_internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::MonoBtlsX509StoreCtx_BoringX509StoreCtxHandle*>(a0);
+    }
+    Il2CppObject* GetError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetChain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetUntrusted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUntrusted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Initialize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetVerifyParam(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVerifyParam", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_VerifyResult() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VerifyResult", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Verify() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Verify", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* Copy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(Mono_Btls_MonoBtlsX509StoreCtx, verifyResult) == 0x20, "Mono_Btls_MonoBtlsX509StoreCtx.verifyResult");
 
 }  // namespace pha::game

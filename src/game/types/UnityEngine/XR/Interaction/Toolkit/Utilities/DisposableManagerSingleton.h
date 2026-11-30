@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_XR_CoreUtils_Collections_HashSetList_IDisposable_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Utilities_DisposableManagerSingleton : ::pha::unity::MonoBehaviour {
-    ::pha::game::Unity_XR_CoreUtils_Collections_HashSetList_IDisposable_* m_Disposables;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Utilities_DisposableManagerSingleton : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Disposables;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Utilities.DisposableManagerSingleton");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationQuit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisposeAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void RegisterDisposable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDisposable", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ResetStaticsOnLoad() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetStaticsOnLoad", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_DisposableManagerSingleton) == 0x28, "sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_DisposableManagerSingleton)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_DisposableManagerSingleton, m_Disposables) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Utilities_DisposableManagerSingleton.m_Disposables");
 
 }  // namespace pha::game

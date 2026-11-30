@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_KeyframeUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_KeyframeUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.KeyframeUtility");
+        return klass;
+    }
+    static void ResetAnimationCurve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetAnimationCurve", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* LerpSingleKeyframe(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LerpSingleKeyframe", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetKeyframeAndClampEdge(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyframeAndClampEdge", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* FetchKeyFromIndexClampEdge(Il2CppObject* a0, int32_t a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FetchKeyFromIndexClampEdge", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void EvalCurveSegmentAndDeriv(float a0, float a1, Il2CppObject* a2, Il2CppObject* a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvalCurveSegmentAndDeriv", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* EvalKeyAtTime(Il2CppObject* a0, int32_t a1, int32_t a2, float a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvalKeyAtTime", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static void InterpAnimationCurve(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InterpAnimationCurve", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_KeyframeUtility) == 0x10, "sizeof(UnityEngine_Rendering_KeyframeUtility)");
+
 
 }  // namespace pha::game

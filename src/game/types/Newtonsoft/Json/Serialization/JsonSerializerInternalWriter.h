@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,259 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_object_;
-struct System_Type;
-
-struct alignas(8) Newtonsoft_Json_Serialization_JsonSerializerInternalWriter : ::pha::game::Newtonsoft_Json_Serialization_JsonSerializerInternalBase {
-    ::pha::game::System_Type* _rootType;  // 0x38
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_JsonSerializerInternalWriter : ::pha::game::Newtonsoft_Json_Serialization_JsonSerializerInternalBase {
+    Il2CppObject* _rootType;  // 0x38
     int32_t _rootLevel;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::System_Collections_Generic_List_object_* _serializeStack;  // 0x48
+    Il2CppObject* _serializeStack;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.JsonSerializerInternalWriter");
+        return klass;
+    }
+    void Serialize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetInternalSerializer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInternalSerializer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetContractSafe(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContractSafe", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SerializePrimitive(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializePrimitive", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void SerializeValue(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeValue", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* ResolveIsReference(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveIsReference", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool ShouldWriteReference(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldWriteReference", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    bool ShouldWriteProperty(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldWriteProperty", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool CheckForCircularReference(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForCircularReference", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void WriteReference(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteReference", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* GetReference(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReference", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    static bool TryConvertToString(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryConvertToString", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    void SerializeString(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeString", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnSerializing(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSerializing", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnSerialized(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSerialized", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeObject(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeObject", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    bool CalculatePropertyValues(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculatePropertyValues", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void WriteObjectStart(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteObjectStart", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    bool HasCreatorParameter(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasCreatorParameter", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void WriteReferenceIdProperty(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteReferenceIdProperty", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteTypeProperty(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTypeProperty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SerializeConvertable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeConvertable", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void SerializeList(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeList", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    bool WriteStartArray(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartArray", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void SerializeISerializable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeISerializable", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void SerializeDynamic(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeDynamic", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    bool ShouldWriteDynamicProperty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldWriteDynamicProperty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ShouldWriteType(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldWriteType", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    void SerializeDictionary(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeDictionary", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppString* GetPropertyName(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPropertyName", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3);
+    }
+    void HandleError(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleError", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ShouldSerialize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldSerialize", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool IsSpecified(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSpecified", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_JsonSerializerInternalWriter) == 0x50, "sizeof(Newtonsoft_Json_Serialization_JsonSerializerInternalWriter)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonSerializerInternalWriter, _rootType) == 0x38, "Newtonsoft_Json_Serialization_JsonSerializerInternalWriter._rootType");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonSerializerInternalWriter, _rootLevel) == 0x40, "Newtonsoft_Json_Serialization_JsonSerializerInternalWriter._rootLevel");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonSerializerInternalWriter, _serializeStack) == 0x48, "Newtonsoft_Json_Serialization_JsonSerializerInternalWriter._serializeStack");
 
 }  // namespace pha::game

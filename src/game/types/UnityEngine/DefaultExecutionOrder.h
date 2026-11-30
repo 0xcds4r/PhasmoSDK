@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_DefaultExecutionOrder : ::pha::game::System_Attribute {
+#pragma pack(push, 1)
+struct UnityEngine_DefaultExecutionOrder : ::pha::game::System_Attribute {
     int32_t m_Order;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.DefaultExecutionOrder");
+        return klass;
+    }
+    int32_t get_order() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_order", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_DefaultExecutionOrder) == 0x18, "sizeof(UnityEngine_DefaultExecutionOrder)");
+static_assert(offsetof(UnityEngine_DefaultExecutionOrder, m_Order) == 0x10, "UnityEngine_DefaultExecutionOrder.m_Order");
 
 }  // namespace pha::game

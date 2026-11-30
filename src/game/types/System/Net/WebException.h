@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_WebResponse;
-
-struct alignas(8) System_Net_WebException : ::pha::game::System_InvalidOperationException {
-    int32_t m_Status;  // 0x90
-    uint8_t _pad_0x94[0x4];
-    ::pha::game::System_Net_WebResponse* m_Response;  // 0x98
-    int32_t m_InternalStatus;  // 0xa0
-    uint8_t _tail_0xa4[0x4];
+#pragma pack(push, 1)
+struct System_Net_WebException : ::pha::game::System_InvalidOperationException {
+    Il2CppObject* m_Status;  // 0x90
+    Il2CppObject* m_Response;  // 0x98
+    Il2CppObject* m_InternalStatus;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebException");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Status() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Status", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Response() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Response", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebException) == 0xa8, "sizeof(System_Net_WebException)");
+static_assert(offsetof(System_Net_WebException, m_Status) == 0x90, "System_Net_WebException.m_Status");
+static_assert(offsetof(System_Net_WebException, m_Response) == 0x98, "System_Net_WebException.m_Response");
+static_assert(offsetof(System_Net_WebException, m_InternalStatus) == 0xa0, "System_Net_WebException.m_InternalStatus");
 
 }  // namespace pha::game

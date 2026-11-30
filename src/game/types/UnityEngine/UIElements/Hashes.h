@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/Hashes/_hashes_e__FixedBuffer.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_Hashes {
-    ::pha::game::UnityEngine_UIElements_Hashes__hashes_e__FixedBuffer hashes;  // 0x0
+    Il2CppObject* hashes;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Hashes");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Hashes) == 0x4, "sizeof(UnityEngine_UIElements_Hashes)");
+static_assert(offsetof(UnityEngine_UIElements_Hashes, hashes) == 0x0, "UnityEngine_UIElements_Hashes.hashes");
 
 }  // namespace pha::game

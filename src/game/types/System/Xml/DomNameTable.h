@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlDocument;
-struct System_Xml_XmlName;
-struct System_Xml_XmlNameTable;
-
-struct alignas(8) System_Xml_DomNameTable : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Xml_XmlName*>* entries;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_DomNameTable : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* entries;  // 0x10
     int32_t count;  // 0x18
     int32_t mask;  // 0x1c
-    ::pha::game::System_Xml_XmlDocument* ownerDocument;  // 0x20
-    ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x28
+    Il2CppObject* ownerDocument;  // 0x20
+    Il2CppObject* nameTable;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.DomNameTable");
+        return klass;
+    }
+    Il2CppObject* GetName(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetName", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* AddName(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddName", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void Grow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_DomNameTable) == 0x30, "sizeof(System_Xml_DomNameTable)");
+static_assert(offsetof(System_Xml_DomNameTable, entries) == 0x10, "System_Xml_DomNameTable.entries");
+static_assert(offsetof(System_Xml_DomNameTable, count) == 0x18, "System_Xml_DomNameTable.count");
+static_assert(offsetof(System_Xml_DomNameTable, mask) == 0x1c, "System_Xml_DomNameTable.mask");
+static_assert(offsetof(System_Xml_DomNameTable, ownerDocument) == 0x20, "System_Xml_DomNameTable.ownerDocument");
+static_assert(offsetof(System_Xml_DomNameTable, nameTable) == 0x28, "System_Xml_DomNameTable.nameTable");
 
 }  // namespace pha::game

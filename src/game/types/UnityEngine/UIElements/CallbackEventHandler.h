@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,138 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_EventCallbackRegistry;
-
-struct alignas(8) UnityEngine_UIElements_CallbackEventHandler : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_CallbackEventHandler : ::pha::il2cpp::Il2CppObject {
     bool isIMGUIContainer;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::UnityEngine_UIElements_EventCallbackRegistry* m_CallbackRegistry;  // 0x18
+    Il2CppObject* m_CallbackRegistry;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.CallbackEventHandler");
+        return klass;
+    }
+    void SendEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SendEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ExecuteDefaultActionAtTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteDefaultActionAtTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleEventBubbleUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleEventBubbleUpDisabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUpDisabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleEventBubbleUpInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUpInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleEventTrickleDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventTrickleDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleEventTrickleDownDisabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventTrickleDownDisabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleEventTrickleDownInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventTrickleDownInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteDefaultAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteDefaultAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteDefaultActionDisabledAtTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteDefaultActionDisabledAtTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteDefaultActionDisabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteDefaultActionDisabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteDefaultActionInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteDefaultActionInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteDefaultActionDisabledInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteDefaultActionDisabledInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteDefaultActionAtTargetInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteDefaultActionAtTargetInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteDefaultActionDisabledAtTargetInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteDefaultActionDisabledAtTargetInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NotifyPropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyPropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_CallbackEventHandler) == 0x20, "sizeof(UnityEngine_UIElements_CallbackEventHandler)");
+static_assert(offsetof(UnityEngine_UIElements_CallbackEventHandler, isIMGUIContainer) == 0x10, "UnityEngine_UIElements_CallbackEventHandler.isIMGUIContainer");
+static_assert(offsetof(UnityEngine_UIElements_CallbackEventHandler, m_CallbackRegistry) == 0x18, "UnityEngine_UIElements_CallbackEventHandler.m_CallbackRegistry");
 
 }  // namespace pha::game

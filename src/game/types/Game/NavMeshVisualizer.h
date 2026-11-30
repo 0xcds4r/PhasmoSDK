@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_MeshFilter_;
-struct System_Collections_Generic_List_MeshRenderer_;
-struct Unity_AI_Navigation_NavMeshSurface;
-
+#pragma pack(push, 1)
 struct NavMeshVisualizer : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::Color*>* meshColors;  // 0x20
-    Il2CppArray<::pha::game::Unity_AI_Navigation_NavMeshSurface*>* navMeshSurfaces;  // 0x28
-    ::pha::game::System_Collections_Generic_List_MeshFilter_* meshFilters;  // 0x30
-    ::pha::game::System_Collections_Generic_List_MeshRenderer_* meshRenderers;  // 0x38
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* navMeshSurfaces;  // 0x28
+    Il2CppObject* meshFilters;  // 0x30
+    Il2CppObject* meshRenderers;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    bool field_48;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("NavMeshVisualizer");
         return klass;
     }
+    uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(NavMeshVisualizer, meshColors) == 0x20, "NavMeshVisualizer.meshColors");
+static_assert(offsetof(NavMeshVisualizer, field_20) == 0x20, "NavMeshVisualizer.field_20");
 static_assert(offsetof(NavMeshVisualizer, navMeshSurfaces) == 0x28, "NavMeshVisualizer.navMeshSurfaces");
 static_assert(offsetof(NavMeshVisualizer, meshFilters) == 0x30, "NavMeshVisualizer.meshFilters");
 static_assert(offsetof(NavMeshVisualizer, meshRenderers) == 0x38, "NavMeshVisualizer.meshRenderers");
-static_assert(sizeof(NavMeshVisualizer) == 0x40, "sizeof(NavMeshVisualizer)");
+static_assert(offsetof(NavMeshVisualizer, field_40) == 0x40, "NavMeshVisualizer.field_40");
+static_assert(offsetof(NavMeshVisualizer, field_48) == 0x48, "NavMeshVisualizer.field_48");
 
 }  // namespace pha::game

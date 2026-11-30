@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_GlobalJavaObjectRef : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_GlobalJavaObjectRef : ::pha::il2cpp::Il2CppObject {
     bool m_disposed;  // 0x10
     uint8_t _pad_0x11[0x7];
-    intptr_t m_jobject;  // 0x18
+    Il2CppObject* m_jobject;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GlobalJavaObjectRef");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GlobalJavaObjectRef) == 0x20, "sizeof(UnityEngine_GlobalJavaObjectRef)");
+static_assert(offsetof(UnityEngine_GlobalJavaObjectRef, m_disposed) == 0x10, "UnityEngine_GlobalJavaObjectRef.m_disposed");
+static_assert(offsetof(UnityEngine_GlobalJavaObjectRef, m_jobject) == 0x18, "UnityEngine_GlobalJavaObjectRef.m_jobject");
 
 }  // namespace pha::game

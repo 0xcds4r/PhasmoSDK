@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/Utilities/PrimitiveValue.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,122 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Utilities_NamedValue : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x10
-    ::pha::game::UnityEngine_InputSystem_Utilities_PrimitiveValue _value_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Utilities_NamedValue {
+    Il2CppString* _name_k__BackingField;  // 0x0
+    Il2CppObject* _value_k__BackingField;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Utilities.NamedValue");
+        return klass;
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_value(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ConvertTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* ParseMultiple(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseMultiple", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ParseParameter(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseParameter", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void ApplyToObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyToObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Utilities_NamedValue) == 0x50, "sizeof(UnityEngine_InputSystem_Utilities_NamedValue)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,174 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_CullingGroup_StateChanged;
+struct CullingGroup_StateChanged;
 
-struct alignas(8) UnityEngine_CullingGroup : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
-    ::pha::game::UnityEngine_CullingGroup_StateChanged* m_OnStateChanged;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_CullingGroup : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    ::pha::game::CullingGroup_StateChanged* m_OnStateChanged;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.CullingGroup");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisposeInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_targetCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetBoundingSpheres(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoundingSpheres", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetBoundingSphereCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoundingSphereCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t QueryIndices(bool a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueryIndices", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t QueryIndices(bool a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueryIndices", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    void SetBoundingDistances(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoundingDistances", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetDistanceReferencePoint_InternalVector3(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDistanceReferencePoint_InternalVector3", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetDistanceReferencePoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDistanceReferencePoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void SendEvents(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendEvents", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* Init(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void FinalizerFailure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinalizerFailure", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void DisposeInternal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeInternal_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_targetCamera_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetCamera_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetBoundingSpheres_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoundingSpheres_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetBoundingSphereCount_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoundingSphereCount_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t QueryIndices_Injected(Il2CppObject* a0, bool a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueryIndices_Injected", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    static void SetBoundingDistances_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoundingDistances_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetDistanceReferencePoint_InternalVector3_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDistanceReferencePoint_InternalVector3_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void FinalizerFailure_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinalizerFailure_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_CullingGroup) == 0x20, "sizeof(UnityEngine_CullingGroup)");
+static_assert(offsetof(UnityEngine_CullingGroup, m_Ptr) == 0x10, "UnityEngine_CullingGroup.m_Ptr");
+static_assert(offsetof(UnityEngine_CullingGroup, m_OnStateChanged) == 0x18, "UnityEngine_CullingGroup.m_OnStateChanged");
 
 }  // namespace pha::game

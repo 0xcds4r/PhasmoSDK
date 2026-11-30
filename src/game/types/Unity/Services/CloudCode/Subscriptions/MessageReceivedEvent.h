@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,21 +28,165 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_CloudCode_Subscriptions_MessageReceivedEvent : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* data_base64;  // 0x10
-    ::pha::il2cpp::Il2CppString* time;  // 0x18
-    ::pha::il2cpp::Il2CppString* _Message_k__BackingField;  // 0x20
-    ::pha::game::System_DateTime _Time_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _SpecVersion_k__BackingField;  // 0x30
-    ::pha::il2cpp::Il2CppString* _Id_k__BackingField;  // 0x38
-    ::pha::il2cpp::Il2CppString* _Source_k__BackingField;  // 0x40
-    ::pha::il2cpp::Il2CppString* _Type_k__BackingField;  // 0x48
-    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x50
-    ::pha::il2cpp::Il2CppString* _EnvironmentId_k__BackingField;  // 0x58
-    ::pha::il2cpp::Il2CppString* _CorrelationId_k__BackingField;  // 0x60
-    ::pha::il2cpp::Il2CppString* _MessageType_k__BackingField;  // 0x68
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Subscriptions_MessageReceivedEvent : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* data_base64;  // 0x10
+    Il2CppString* time;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Subscriptions.MessageReceivedEvent");
+        return klass;
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Message(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Message", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Time() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Time", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Time(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Time", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_SpecVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SpecVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_SpecVersion(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SpecVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Id(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Id", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Source() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Source", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Source(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Source", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Type(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Type", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ProjectId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProjectId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ProjectId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ProjectId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_EnvironmentId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnvironmentId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_EnvironmentId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnvironmentId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_CorrelationId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CorrelationId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_CorrelationId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CorrelationId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_MessageType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MessageType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_MessageType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MessageType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeserialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Subscriptions_MessageReceivedEvent) == 0x70, "sizeof(Unity_Services_CloudCode_Subscriptions_MessageReceivedEvent)");
+static_assert(offsetof(Unity_Services_CloudCode_Subscriptions_MessageReceivedEvent, data_base64) == 0x10, "Unity_Services_CloudCode_Subscriptions_MessageReceivedEvent.data_base64");
+static_assert(offsetof(Unity_Services_CloudCode_Subscriptions_MessageReceivedEvent, time) == 0x18, "Unity_Services_CloudCode_Subscriptions_MessageReceivedEvent.time");
 
 }  // namespace pha::game

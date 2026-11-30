@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Authentication_IProfile;
-struct Unity_Services_Core_Configuration_Internal_ICloudProjectId;
-
-struct alignas(8) Unity_Services_Authentication_AuthenticationCache : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Core_Configuration_Internal_ICloudProjectId* m_CloudProjectId;  // 0x10
-    ::pha::game::Unity_Services_Authentication_IProfile* m_Profile;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_AuthenticationCache : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_CloudProjectId;  // 0x10
+    Il2CppObject* m_Profile;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.AuthenticationCache");
+        return klass;
+    }
+    Il2CppString* get_CloudProjectId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CloudProjectId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Profile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Profile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_OldPrefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OldPrefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool HasKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void DeleteKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void SetString(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetString", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Migrate(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Migrate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetOldKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOldKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_AuthenticationCache) == 0x20, "sizeof(Unity_Services_Authentication_AuthenticationCache)");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationCache, m_CloudProjectId) == 0x10, "Unity_Services_Authentication_AuthenticationCache.m_CloudProjectId");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationCache, m_Profile) == 0x18, "Unity_Services_Authentication_AuthenticationCache.m_Profile");
 
 }  // namespace pha::game

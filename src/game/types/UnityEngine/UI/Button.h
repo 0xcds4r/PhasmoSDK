@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Button_ButtonClickedEvent;
+struct Button_ButtonClickedEvent;
 
-struct alignas(8) UnityEngine_UI_Button : ::pha::game::UnityEngine_UI_Selectable {
-    ::pha::game::UnityEngine_UI_Button_ButtonClickedEvent* m_OnClick;  // 0x100
+#pragma pack(push, 1)
+struct UnityEngine_UI_Button : ::pha::game::UnityEngine_UI_Selectable {
+    ::pha::game::Button_ButtonClickedEvent* m_OnClick;  // 0x100
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.Button");
+        return klass;
+    }
+    ::pha::game::Button_ButtonClickedEvent* get_onClick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onClick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Button_ButtonClickedEvent*>(this);
+    }
+    void set_onClick(::pha::game::Button_ButtonClickedEvent* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Press() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Press", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* OnFinishSubmit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFinishSubmit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_Button) == 0x108, "sizeof(UnityEngine_UI_Button)");
+static_assert(offsetof(UnityEngine_UI_Button, m_OnClick) == 0x100, "UnityEngine_UI_Button.m_OnClick");
 
 }  // namespace pha::game

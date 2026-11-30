@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Allocator2D_Area_;
-struct UnityEngine_UIElements_UIR_Allocator2D_Row;
+struct Allocator2D_Alloc2D;
+struct Allocator2D_Row;
 
-struct alignas(8) UnityEngine_UIElements_UIR_Allocator2D : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector2Int m_MinSize;  // 0x10
-    ::pha::unity::Vector2Int m_MaxSize;  // 0x18
-    ::pha::unity::Vector2Int m_MaxAllocSize;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_Allocator2D : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_MinSize;  // 0x10
+    Il2CppObject* m_MaxSize;  // 0x18
+    Il2CppObject* m_MaxAllocSize;  // 0x20
     int32_t m_RowHeightBias;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_UIElements_UIR_Allocator2D_Row*>* m_Rows;  // 0x30
-    ::pha::game::System_Collections_Generic_List_Allocator2D_Area_* m_Areas;  // 0x38
+    ::pha::game::Allocator2D_Row* m_Rows;  // 0x30
+    Il2CppObject* m_Areas;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.Allocator2D");
+        return klass;
+    }
+    bool TryAllocate(int32_t a0, int32_t a1, ::pha::game::Allocator2D_Alloc2D* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAllocate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void Free(::pha::game::Allocator2D_Alloc2D* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Free", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void BuildAreas(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAreas", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* ComputeMaxAllocSize(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeMaxAllocSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static ::pha::game::Allocator2D_Row* BuildRowArray(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildRowArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Allocator2D_Row*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_Allocator2D) == 0x40, "sizeof(UnityEngine_UIElements_UIR_Allocator2D)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Allocator2D, m_MinSize) == 0x10, "UnityEngine_UIElements_UIR_Allocator2D.m_MinSize");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Allocator2D, m_MaxSize) == 0x18, "UnityEngine_UIElements_UIR_Allocator2D.m_MaxSize");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Allocator2D, m_MaxAllocSize) == 0x20, "UnityEngine_UIElements_UIR_Allocator2D.m_MaxAllocSize");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Allocator2D, m_RowHeightBias) == 0x28, "UnityEngine_UIElements_UIR_Allocator2D.m_RowHeightBias");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Allocator2D, m_Rows) == 0x30, "UnityEngine_UIElements_UIR_Allocator2D.m_Rows");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Allocator2D, m_Areas) == 0x38, "UnityEngine_UIElements_UIR_Allocator2D.m_Areas");
 
 }  // namespace pha::game

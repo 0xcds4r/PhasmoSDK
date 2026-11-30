@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,10 +29,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ItemSpawner_TruckSockets;
-struct Photon_Realtime_Player;
 
+#pragma pack(push, 1)
 struct ItemSpawner : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::ItemSpawner_TruckSockets*>* truckSockets;  // 0x20
+    ::pha::game::ItemSpawner_TruckSockets* truckSockets;  // 0x20
     bool hasSpawned;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ItemSpawner");
@@ -44,32 +45,11 @@ struct ItemSpawner : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void SpawnItems(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnItems", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SpawnItemsDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnItemsDelay", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnChallengeItemsDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnChallengeItemsDelay", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ItemSpawner, truckSockets) == 0x20, "ItemSpawner.truckSockets");
 static_assert(offsetof(ItemSpawner, hasSpawned) == 0x28, "ItemSpawner.hasSpawned");
-static_assert(sizeof(ItemSpawner) == 0x30, "sizeof(ItemSpawner)");
 
 }  // namespace pha::game

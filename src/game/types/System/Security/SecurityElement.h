@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,150 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
+struct SecurityElement_SecurityAttribute;
 
-struct alignas(8) System_Security_SecurityElement : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* text;  // 0x10
-    ::pha::il2cpp::Il2CppString* tag;  // 0x18
-    ::pha::game::System_Collections_ArrayList* attributes;  // 0x20
-    ::pha::game::System_Collections_ArrayList* children;  // 0x28
+#pragma pack(push, 1)
+struct System_Security_SecurityElement : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* text;  // 0x10
+    Il2CppString* tag;  // 0x18
+    Il2CppObject* attributes;  // 0x20
+    Il2CppObject* children;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.SecurityElement");
+        return klass;
+    }
+    Il2CppObject* get_Children() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Children", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Tag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Tag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddAttribute(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAttribute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddChild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddChild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppString* Escape(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Escape", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* Unescape(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unescape", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool IsValidAttributeName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidAttributeName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValidAttributeValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidAttributeValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValidTag(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidTag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValidText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidText", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* SearchForChildByTag(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SearchForChildByTag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* SearchForTextOfTag(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SearchForTextOfTag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void ToXml(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToXml", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    ::pha::game::SecurityElement_SecurityAttribute* GetAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::SecurityElement_SecurityAttribute*>(this, a0);
+    }
+    void set_m_strText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_m_strText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* SearchForTextOfLocalName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SearchForTextOfLocalName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_SecurityElement) == 0x30, "sizeof(System_Security_SecurityElement)");
+static_assert(offsetof(System_Security_SecurityElement, text) == 0x10, "System_Security_SecurityElement.text");
+static_assert(offsetof(System_Security_SecurityElement, tag) == 0x18, "System_Security_SecurityElement.tag");
+static_assert(offsetof(System_Security_SecurityElement, attributes) == 0x20, "System_Security_SecurityElement.attributes");
+static_assert(offsetof(System_Security_SecurityElement, children) == 0x28, "System_Security_SecurityElement.children");
 
 }  // namespace pha::game

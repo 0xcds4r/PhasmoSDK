@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_X509Certificates_X509ChainStatus : ::pha::il2cpp::Il2CppObject {
-    int32_t status;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::il2cpp::Il2CppString* info;  // 0x18
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X509ChainStatus {
+    Il2CppObject* status;  // 0x0
+    Il2CppString* info;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X509ChainStatus");
+        return klass;
+    }
+    Il2CppObject* get_Status() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Status", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Status(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Status", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_StatusInformation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_StatusInformation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppString* GetInformation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInformation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509ChainStatus) == 0x20, "sizeof(System_Security_Cryptography_X509Certificates_X509ChainStatus)");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainStatus, status) == 0x0, "System_Security_Cryptography_X509Certificates_X509ChainStatus.status");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainStatus, info) == 0x8, "System_Security_Cryptography_X509Certificates_X509ChainStatus.info");
 
 }  // namespace pha::game

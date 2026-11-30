@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudSave_Internal_IApiErrorHandler;
-struct Unity_Services_CloudSave_Internal_IPlayerFilesApiClient;
-
-struct alignas(8) Unity_Services_CloudSave_Internal_PlayerFilesService : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_CloudSave_Internal_IPlayerFilesApiClient* m_PlayerFilesApiClient;  // 0x10
-    ::pha::game::Unity_Services_CloudSave_Internal_IApiErrorHandler* m_ErrorHandler;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_PlayerFilesService : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_PlayerFilesApiClient;  // 0x10
+    Il2CppObject* m_ErrorHandler;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.PlayerFilesService");
+        return klass;
+    }
+    Il2CppObject* ListAllAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ListAllAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SaveAsync(Il2CppString* a0, uint8_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* LoadBytesAsync(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadBytesAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_PlayerFilesService) == 0x20, "sizeof(Unity_Services_CloudSave_Internal_PlayerFilesService)");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_PlayerFilesService, m_PlayerFilesApiClient) == 0x10, "Unity_Services_CloudSave_Internal_PlayerFilesService.m_PlayerFilesApiClient");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_PlayerFilesService, m_ErrorHandler) == 0x18, "Unity_Services_CloudSave_Internal_PlayerFilesService.m_ErrorHandler");
 
 }  // namespace pha::game

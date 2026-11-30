@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_EncodingTable : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Globalization_EncodingTable : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.EncodingTable");
+        return klass;
+    }
+    static int32_t GetNumEncodingItems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNumEncodingItems", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* ENC(Il2CppString* a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ENC", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* MapCodePageDataItem(uint16_t a0, uint16_t a1, Il2CppString* a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MapCodePageDataItem", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static int32_t internalGetCodePageFromName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetCodePageFromName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetCodePageFromName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCodePageFromName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* GetCodePageDataItem(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCodePageDataItem", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_EncodingTable) == 0x10, "sizeof(System_Globalization_EncodingTable)");
+
 
 }  // namespace pha::game

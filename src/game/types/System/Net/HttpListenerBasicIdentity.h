@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_HttpListenerBasicIdentity : ::pha::game::System_Security_Principal_GenericIdentity {
-    ::pha::il2cpp::Il2CppString* password;  // 0x88
+#pragma pack(push, 1)
+struct System_Net_HttpListenerBasicIdentity : ::pha::game::System_Security_Principal_GenericIdentity {
+    Il2CppString* password;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.HttpListenerBasicIdentity");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_HttpListenerBasicIdentity) == 0x90, "sizeof(System_Net_HttpListenerBasicIdentity)");
+static_assert(offsetof(System_Net_HttpListenerBasicIdentity, password) == 0x88, "System_Net_HttpListenerBasicIdentity.password");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,34 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_CameraControllerFPS;
-struct RootMotion_FinalIK_AimIK;
-struct RootMotion_FinalIK_FullBodyBipedIK;
-struct RootMotion_FinalIK_Recoil;
-
-struct alignas(8) RootMotion_Demos_FPSAiming : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_Demos_FPSAiming : ::pha::unity::MonoBehaviour {
     float aimWeight;  // 0x20
     float sightWeight;  // 0x24
     float maxAngle;  // 0x28
-    ::pha::unity::Vector3 aimOffset;  // 0x2c
+    Il2CppObject* aimOffset;  // 0x2c
+    uint8_t _pad_0x34[0x4];
     bool animatePhysics;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::unity::Transform* gun;  // 0x40
-    ::pha::unity::Transform* gunTarget;  // 0x48
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x50
-    ::pha::game::RootMotion_FinalIK_AimIK* gunAim;  // 0x58
-    ::pha::game::RootMotion_FinalIK_AimIK* headAim;  // 0x60
-    ::pha::game::RootMotion_CameraControllerFPS* cam;  // 0x68
-    ::pha::game::RootMotion_FinalIK_Recoil* recoil;  // 0x70
+    Il2CppObject* gun;  // 0x40
+    Il2CppObject* gunTarget;  // 0x48
+    Il2CppObject* ik;  // 0x50
+    Il2CppObject* gunAim;  // 0x58
+    Il2CppObject* headAim;  // 0x60
+    Il2CppObject* cam;  // 0x68
+    Il2CppObject* recoil;  // 0x70
     float cameraRecoilWeight;  // 0x78
-    ::pha::unity::Vector3 gunTargetDefaultLocalPosition;  // 0x7c
-    ::pha::unity::Vector3 gunTargetDefaultLocalRotation;  // 0x88
-    ::pha::unity::Vector3 camDefaultLocalPosition;  // 0x94
-    ::pha::unity::Vector3 camRelativeToGunTarget;  // 0xa0
+    Il2CppObject* gunTargetDefaultLocalPosition;  // 0x7c
+    uint8_t _pad_0x84[0x4];
+    Il2CppObject* gunTargetDefaultLocalRotation;  // 0x88
+    uint8_t _pad_0x90[0x4];
+    Il2CppObject* camDefaultLocalPosition;  // 0x94
+    uint8_t _pad_0x9c[0x4];
+    Il2CppObject* camRelativeToGunTarget;  // 0xa0
+    uint8_t _pad_0xa8[0x4];
     bool updateFrame;  // 0xac
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.FPSAiming");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Aiming() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Aiming", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LookDownTheSight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookDownTheSight", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RotateCharacter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateCharacter", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0xad[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_FPSAiming) == 0xb0, "sizeof(RootMotion_Demos_FPSAiming)");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, aimWeight) == 0x20, "RootMotion_Demos_FPSAiming.aimWeight");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, sightWeight) == 0x24, "RootMotion_Demos_FPSAiming.sightWeight");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, maxAngle) == 0x28, "RootMotion_Demos_FPSAiming.maxAngle");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, aimOffset) == 0x2c, "RootMotion_Demos_FPSAiming.aimOffset");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, animatePhysics) == 0x38, "RootMotion_Demos_FPSAiming.animatePhysics");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, gun) == 0x40, "RootMotion_Demos_FPSAiming.gun");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, gunTarget) == 0x48, "RootMotion_Demos_FPSAiming.gunTarget");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, ik) == 0x50, "RootMotion_Demos_FPSAiming.ik");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, gunAim) == 0x58, "RootMotion_Demos_FPSAiming.gunAim");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, headAim) == 0x60, "RootMotion_Demos_FPSAiming.headAim");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, cam) == 0x68, "RootMotion_Demos_FPSAiming.cam");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, recoil) == 0x70, "RootMotion_Demos_FPSAiming.recoil");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, cameraRecoilWeight) == 0x78, "RootMotion_Demos_FPSAiming.cameraRecoilWeight");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, gunTargetDefaultLocalPosition) == 0x7c, "RootMotion_Demos_FPSAiming.gunTargetDefaultLocalPosition");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, gunTargetDefaultLocalRotation) == 0x88, "RootMotion_Demos_FPSAiming.gunTargetDefaultLocalRotation");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, camDefaultLocalPosition) == 0x94, "RootMotion_Demos_FPSAiming.camDefaultLocalPosition");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, camRelativeToGunTarget) == 0xa0, "RootMotion_Demos_FPSAiming.camRelativeToGunTarget");
+static_assert(offsetof(RootMotion_Demos_FPSAiming, updateFrame) == 0xac, "RootMotion_Demos_FPSAiming.updateFrame");
 
 }  // namespace pha::game

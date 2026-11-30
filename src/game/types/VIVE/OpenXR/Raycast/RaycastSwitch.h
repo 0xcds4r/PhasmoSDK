@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,144 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_Raycast_RaycastSwitch_ControllerSettings;
-struct VIVE_OpenXR_Raycast_RaycastSwitch_GazeSettings;
-struct VIVE_OpenXR_Raycast_RaycastSwitch_HandSettings;
+struct RaycastSwitch_ControllerSettings;
+struct RaycastSwitch_GazeSettings;
+struct RaycastSwitch_HandSettings;
 
-struct alignas(8) VIVE_OpenXR_Raycast_RaycastSwitch : ::pha::unity::MonoBehaviour {
-    ::pha::game::VIVE_OpenXR_Raycast_RaycastSwitch_GazeSettings* m_GazeRaycast;  // 0x20
-    ::pha::game::VIVE_OpenXR_Raycast_RaycastSwitch_ControllerSettings* m_ControllerRaycast;  // 0x28
-    ::pha::game::VIVE_OpenXR_Raycast_RaycastSwitch_HandSettings* m_HandRaycast;  // 0x30
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Raycast_RaycastSwitch : ::pha::unity::MonoBehaviour {
+    ::pha::game::RaycastSwitch_GazeSettings* m_GazeRaycast;  // 0x20
+    ::pha::game::RaycastSwitch_ControllerSettings* m_ControllerRaycast;  // 0x28
+    ::pha::game::RaycastSwitch_HandSettings* m_HandRaycast;  // 0x30
     bool m_Enabled;  // 0x38
     uint8_t _pad_0x39[0x3];
     int32_t printFrame;  // 0x3c
     bool printLog;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Raycast.RaycastSwitch");
+        return klass;
+    }
+    void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::RaycastSwitch_GazeSettings* get_GazeRaycast() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GazeRaycast", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::RaycastSwitch_GazeSettings*>(this);
+    }
+    void set_GazeRaycast(::pha::game::RaycastSwitch_GazeSettings* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GazeRaycast", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static ::pha::game::RaycastSwitch_GazeSettings* get_Gaze() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Gaze", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::RaycastSwitch_GazeSettings*>();
+    }
+    ::pha::game::RaycastSwitch_ControllerSettings* get_ControllerRaycast() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ControllerRaycast", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::RaycastSwitch_ControllerSettings*>(this);
+    }
+    void set_ControllerRaycast(::pha::game::RaycastSwitch_ControllerSettings* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ControllerRaycast", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static ::pha::game::RaycastSwitch_ControllerSettings* get_Controller() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Controller", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::RaycastSwitch_ControllerSettings*>();
+    }
+    ::pha::game::RaycastSwitch_HandSettings* get_HandRaycast() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HandRaycast", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::RaycastSwitch_HandSettings*>(this);
+    }
+    void set_HandRaycast(::pha::game::RaycastSwitch_HandSettings* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HandRaycast", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static ::pha::game::RaycastSwitch_HandSettings* get_Hand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Hand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::RaycastSwitch_HandSettings*>();
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Raycast_RaycastSwitch) == 0x48, "sizeof(VIVE_OpenXR_Raycast_RaycastSwitch)");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastSwitch, m_GazeRaycast) == 0x20, "VIVE_OpenXR_Raycast_RaycastSwitch.m_GazeRaycast");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastSwitch, m_ControllerRaycast) == 0x28, "VIVE_OpenXR_Raycast_RaycastSwitch.m_ControllerRaycast");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastSwitch, m_HandRaycast) == 0x30, "VIVE_OpenXR_Raycast_RaycastSwitch.m_HandRaycast");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastSwitch, m_Enabled) == 0x38, "VIVE_OpenXR_Raycast_RaycastSwitch.m_Enabled");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastSwitch, printFrame) == 0x3c, "VIVE_OpenXR_Raycast_RaycastSwitch.printFrame");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastSwitch, printLog) == 0x40, "VIVE_OpenXR_Raycast_RaycastSwitch.printLog");
 
 }  // namespace pha::game

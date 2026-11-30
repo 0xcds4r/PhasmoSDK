@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Data/DataKey.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,34 +28,317 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyChangedEventHandler;
-struct System_Data_DataSet;
-struct System_Data_ForeignKeyConstraint;
-struct System_Data_PropertyCollection;
-struct System_Data_UniqueConstraint;
-
-struct alignas(8) System_Data_DataRelation : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataSet* _dataSet;  // 0x10
-    ::pha::game::System_Data_PropertyCollection* _extendedProperties;  // 0x18
-    ::pha::il2cpp::Il2CppString* _relationName;  // 0x20
-    ::pha::game::System_Data_DataKey _childKey;  // 0x28
-    ::pha::game::System_Data_DataKey _parentKey;  // 0x30
-    ::pha::game::System_Data_UniqueConstraint* _parentKeyConstraint;  // 0x38
-    ::pha::game::System_Data_ForeignKeyConstraint* _childKeyConstraint;  // 0x40
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _parentColumnNames;  // 0x48
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _childColumnNames;  // 0x50
-    ::pha::il2cpp::Il2CppString* _parentTableName;  // 0x58
-    ::pha::il2cpp::Il2CppString* _childTableName;  // 0x60
-    ::pha::il2cpp::Il2CppString* _parentTableNamespace;  // 0x68
-    ::pha::il2cpp::Il2CppString* _childTableNamespace;  // 0x70
+#pragma pack(push, 1)
+struct System_Data_DataRelation : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _dataSet;  // 0x10
+    Il2CppObject* _extendedProperties;  // 0x18
+    Il2CppString* _relationName;  // 0x20
+    Il2CppObject* _childKey;  // 0x28
+    Il2CppObject* _parentKey;  // 0x30
+    Il2CppObject* _parentKeyConstraint;  // 0x38
+    Il2CppObject* _childKeyConstraint;  // 0x40
+    Il2CppString* _parentColumnNames;  // 0x48
+    Il2CppString* _childColumnNames;  // 0x50
+    Il2CppString* _parentTableName;  // 0x58
+    Il2CppString* _childTableName;  // 0x60
+    Il2CppString* _parentTableNamespace;  // 0x68
+    Il2CppString* _childTableNamespace;  // 0x70
     bool _nested;  // 0x78
     bool _createConstraints;  // 0x79
     bool _checkMultipleNested;  // 0x7a
     uint8_t _pad_0x7b[0x1];
     int32_t _objectID;  // 0x7c
-    ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanging;  // 0x80
+    Il2CppObject* PropertyChanging;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataRelation");
+        return klass;
+    }
+    Il2CppObject* get_ChildColumns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChildColumns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChildColumnsReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChildColumnsReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChildKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChildKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChildTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChildTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DataSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_ParentColumnNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentColumnNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ChildColumnNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChildColumnNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool IsKeyNull(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsKeyNull", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetChildRows(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildRows", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* GetParentRows(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentRows", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* GetParentRow(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentRow", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    void SetDataSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDataSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ParentColumns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentColumns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ParentColumnsReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentColumnsReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ParentKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ParentTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_RelationName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RelationName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void CheckNamespaceValidityForNestedRelations(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckNamespaceValidityForNestedRelations", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckNestedRelations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckNestedRelations", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_Nested() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Nested", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Nested(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Nested", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ParentKeyConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentKeyConstraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetParentKeyConstraint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParentKeyConstraint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ChildKeyConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChildKeyConstraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ExtendedProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExtendedProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_CheckMultipleNested() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CheckMultipleNested", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CheckMultipleNested(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CheckMultipleNested", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetChildKeyConstraint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChildKeyConstraint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckStateForProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckStateForProperty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Create(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* Clone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnPropertyChanging(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPropertyChanging", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RaisePropertyChanging(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaisePropertyChanging", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void ValidateMultipleNestedRelations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateMultipleNestedRelations", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsAutoGenerated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAutoGenerated", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t get_ObjectID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataRelation) == 0x88, "sizeof(System_Data_DataRelation)");
+static_assert(offsetof(System_Data_DataRelation, _dataSet) == 0x10, "System_Data_DataRelation._dataSet");
+static_assert(offsetof(System_Data_DataRelation, _extendedProperties) == 0x18, "System_Data_DataRelation._extendedProperties");
+static_assert(offsetof(System_Data_DataRelation, _relationName) == 0x20, "System_Data_DataRelation._relationName");
+static_assert(offsetof(System_Data_DataRelation, _childKey) == 0x28, "System_Data_DataRelation._childKey");
+static_assert(offsetof(System_Data_DataRelation, _parentKey) == 0x30, "System_Data_DataRelation._parentKey");
+static_assert(offsetof(System_Data_DataRelation, _parentKeyConstraint) == 0x38, "System_Data_DataRelation._parentKeyConstraint");
+static_assert(offsetof(System_Data_DataRelation, _childKeyConstraint) == 0x40, "System_Data_DataRelation._childKeyConstraint");
+static_assert(offsetof(System_Data_DataRelation, _parentColumnNames) == 0x48, "System_Data_DataRelation._parentColumnNames");
+static_assert(offsetof(System_Data_DataRelation, _childColumnNames) == 0x50, "System_Data_DataRelation._childColumnNames");
+static_assert(offsetof(System_Data_DataRelation, _parentTableName) == 0x58, "System_Data_DataRelation._parentTableName");
+static_assert(offsetof(System_Data_DataRelation, _childTableName) == 0x60, "System_Data_DataRelation._childTableName");
+static_assert(offsetof(System_Data_DataRelation, _parentTableNamespace) == 0x68, "System_Data_DataRelation._parentTableNamespace");
+static_assert(offsetof(System_Data_DataRelation, _childTableNamespace) == 0x70, "System_Data_DataRelation._childTableNamespace");
+static_assert(offsetof(System_Data_DataRelation, _nested) == 0x78, "System_Data_DataRelation._nested");
+static_assert(offsetof(System_Data_DataRelation, _createConstraints) == 0x79, "System_Data_DataRelation._createConstraints");
+static_assert(offsetof(System_Data_DataRelation, _checkMultipleNested) == 0x7a, "System_Data_DataRelation._checkMultipleNested");
+static_assert(offsetof(System_Data_DataRelation, _objectID) == 0x7c, "System_Data_DataRelation._objectID");
+static_assert(offsetof(System_Data_DataRelation, PropertyChanging) == 0x80, "System_Data_DataRelation.PropertyChanging");
 
 }  // namespace pha::game

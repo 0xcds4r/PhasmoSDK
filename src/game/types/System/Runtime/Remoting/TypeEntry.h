@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_TypeEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* assembly_name;  // 0x10
-    ::pha::il2cpp::Il2CppString* type_name;  // 0x18
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_TypeEntry : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* assembly_name;  // 0x10
+    Il2CppString* type_name;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.TypeEntry");
+        return klass;
+    }
+    Il2CppString* get_AssemblyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AssemblyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_AssemblyName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AssemblyName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_TypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_TypeName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TypeName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_TypeEntry) == 0x20, "sizeof(System_Runtime_Remoting_TypeEntry)");
+static_assert(offsetof(System_Runtime_Remoting_TypeEntry, assembly_name) == 0x10, "System_Runtime_Remoting_TypeEntry.assembly_name");
+static_assert(offsetof(System_Runtime_Remoting_TypeEntry, type_name) == 0x18, "System_Runtime_Remoting_TypeEntry.type_name");
 
 }  // namespace pha::game

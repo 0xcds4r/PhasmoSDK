@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
 #include "game/types/System/Net/CommandStream.h"
 
 namespace pha::game {
@@ -30,36 +30,284 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_IPEndPoint;
-struct System_Net_Sockets_Socket;
-struct System_Net_TlsStream;
-struct System_Text_StringBuilder;
-struct System_Uri;
-struct System_WeakReference;
+struct CommandStream_PipelineEntry;
+struct Stream;
 
-struct alignas(8) System_Net_FtpControlStream : ::pha::game::System_Net_CommandStream {
-    ::pha::game::System_Net_Sockets_Socket* _dataSocket;  // 0x88
-    ::pha::game::System_Net_IPEndPoint* _passiveEndPoint;  // 0x90
-    ::pha::game::System_Net_TlsStream* _tlsStream;  // 0x98
-    ::pha::game::System_Text_StringBuilder* _bannerMessage;  // 0xa0
-    ::pha::game::System_Text_StringBuilder* _welcomeMessage;  // 0xa8
-    ::pha::game::System_Text_StringBuilder* _exitMessage;  // 0xb0
-    ::pha::game::System_WeakReference* _credentials;  // 0xb8
-    ::pha::il2cpp::Il2CppString* _currentTypeSetting;  // 0xc0
+#pragma pack(push, 1)
+struct System_Net_FtpControlStream : ::pha::game::System_Net_CommandStream {
+    Il2CppObject* _dataSocket;  // 0x88
+    Il2CppObject* _passiveEndPoint;  // 0x90
+    Il2CppObject* _tlsStream;  // 0x98
+    Il2CppObject* _bannerMessage;  // 0xa0
+    Il2CppObject* _welcomeMessage;  // 0xa8
+    Il2CppObject* _exitMessage;  // 0xb0
+    Il2CppObject* _credentials;  // 0xb8
+    Il2CppString* _currentTypeSetting;  // 0xc0
     int64_t _contentLength;  // 0xc8
-    ::pha::game::System_DateTime _lastModified;  // 0xd0
+    Il2CppObject* _lastModified;  // 0xd0
     bool _dataHandshakeStarted;  // 0xd8
     uint8_t _pad_0xd9[0x7];
-    ::pha::il2cpp::Il2CppString* _loginDirectory;  // 0xe0
-    ::pha::il2cpp::Il2CppString* _establishedServerDirectory;  // 0xe8
-    ::pha::il2cpp::Il2CppString* _requestedServerDirectory;  // 0xf0
-    ::pha::game::System_Uri* _responseUri;  // 0xf8
-    uint8_t _loginState;  // 0x100
-    uint8_t _pad_0x101[0x3];
-    int32_t StatusCode;  // 0x104
-    ::pha::il2cpp::Il2CppString* StatusLine;  // 0x108
+    Il2CppString* _loginDirectory;  // 0xe0
+    Il2CppString* _establishedServerDirectory;  // 0xe8
+    Il2CppString* _requestedServerDirectory;  // 0xf0
+    Il2CppObject* _responseUri;  // 0xf8
+    Il2CppObject* _loginState;  // 0x100
+    Il2CppObject* StatusCode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x104, sizeof(value)); return value; }
+    Il2CppString* StatusLine;  // 0x108
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.FtpControlStream");
+        return klass;
+    }
+    Il2CppObject* get_Credentials() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Credentials", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Credentials(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Credentials", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AbortConnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AbortConnect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void AcceptCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcceptCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ConnectCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SSLHandshakeCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SSLHandshakeCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    ::pha::game::CommandStream_PipelineInstruction QueueOrCreateFtpDataStream(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueOrCreateFtpDataStream", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CommandStream_PipelineInstruction>(this, a0);
+    }
+    void ClearState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::CommandStream_PipelineInstruction PipelineCallback(::pha::game::CommandStream_PipelineEntry* a0, Il2CppObject* a1, bool a2, ::pha::game::Stream* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PipelineCallback", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CommandStream_PipelineInstruction>(this, a0, a1, a2, a3);
+    }
+    ::pha::game::CommandStream_PipelineEntry* BuildCommandsList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildCommandsList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CommandStream_PipelineEntry*>(this, a0);
+    }
+    ::pha::game::CommandStream_PipelineInstruction QueueOrCreateDataConection(::pha::game::CommandStream_PipelineEntry* a0, Il2CppObject* a1, bool a2, ::pha::game::Stream* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueOrCreateDataConection", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CommandStream_PipelineInstruction>(this, a0, a1, a2, a3, a4);
+    }
+    static void GetPathInfo(::pha::game::FtpControlStream_GetPathOption a0, Il2CppObject* a1, Il2CppString* a2, Il2CppString* a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPathInfo", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    Il2CppString* FormatAddress(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatAddress", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* FormatAddressV6(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatAddressV6", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    int64_t get_ContentLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppObject* get_LastModified() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastModified", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ResponseUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResponseUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_BannerMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BannerMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_WelcomeMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WelcomeMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ExitMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExitMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int64_t GetContentLengthFrom213Response(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContentLengthFrom213Response", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    Il2CppObject* GetLastModifiedFrom213Response(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastModifiedFrom213Response", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void TryUpdateResponseUri(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryUpdateResponseUri", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void TryUpdateContentLength(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryUpdateContentLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetLoginDirectory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLoginDirectory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    int32_t GetPortV4(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPortV4", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetPortV6(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPortV6", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void CreateFtpListenerSocket(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFtpListenerSocket", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetPortCommandLine(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPortCommandLine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* FormatFtpCommand(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatFtpCommand", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppObject* CreateFtpDataSocket(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFtpDataSocket", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool CheckValid(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckValid", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    Il2CppObject* IsFtpDataStreamWriteable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFtpDataStreamWriteable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_FtpControlStream) == 0x110, "sizeof(System_Net_FtpControlStream)");
+static_assert(offsetof(System_Net_FtpControlStream, _dataSocket) == 0x88, "System_Net_FtpControlStream._dataSocket");
+static_assert(offsetof(System_Net_FtpControlStream, _passiveEndPoint) == 0x90, "System_Net_FtpControlStream._passiveEndPoint");
+static_assert(offsetof(System_Net_FtpControlStream, _tlsStream) == 0x98, "System_Net_FtpControlStream._tlsStream");
+static_assert(offsetof(System_Net_FtpControlStream, _bannerMessage) == 0xa0, "System_Net_FtpControlStream._bannerMessage");
+static_assert(offsetof(System_Net_FtpControlStream, _welcomeMessage) == 0xa8, "System_Net_FtpControlStream._welcomeMessage");
+static_assert(offsetof(System_Net_FtpControlStream, _exitMessage) == 0xb0, "System_Net_FtpControlStream._exitMessage");
+static_assert(offsetof(System_Net_FtpControlStream, _credentials) == 0xb8, "System_Net_FtpControlStream._credentials");
+static_assert(offsetof(System_Net_FtpControlStream, _currentTypeSetting) == 0xc0, "System_Net_FtpControlStream._currentTypeSetting");
+static_assert(offsetof(System_Net_FtpControlStream, _contentLength) == 0xc8, "System_Net_FtpControlStream._contentLength");
+static_assert(offsetof(System_Net_FtpControlStream, _lastModified) == 0xd0, "System_Net_FtpControlStream._lastModified");
+static_assert(offsetof(System_Net_FtpControlStream, _dataHandshakeStarted) == 0xd8, "System_Net_FtpControlStream._dataHandshakeStarted");
+static_assert(offsetof(System_Net_FtpControlStream, _loginDirectory) == 0xe0, "System_Net_FtpControlStream._loginDirectory");
+static_assert(offsetof(System_Net_FtpControlStream, _establishedServerDirectory) == 0xe8, "System_Net_FtpControlStream._establishedServerDirectory");
+static_assert(offsetof(System_Net_FtpControlStream, _requestedServerDirectory) == 0xf0, "System_Net_FtpControlStream._requestedServerDirectory");
+static_assert(offsetof(System_Net_FtpControlStream, _responseUri) == 0xf8, "System_Net_FtpControlStream._responseUri");
+static_assert(offsetof(System_Net_FtpControlStream, _loginState) == 0x100, "System_Net_FtpControlStream._loginState");
+static_assert(offsetof(System_Net_FtpControlStream, StatusLine) == 0x108, "System_Net_FtpControlStream.StatusLine");
 
 }  // namespace pha::game

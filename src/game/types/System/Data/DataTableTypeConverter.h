@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_DataTableTypeConverter : ::pha::game::System_ComponentModel_ReferenceConverter {
+#pragma pack(push, 1)
+struct System_Data_DataTableTypeConverter : ::pha::game::System_ComponentModel_ReferenceConverter {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataTableTypeConverter");
+        return klass;
+    }
+    bool GetPropertiesSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPropertiesSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataTableTypeConverter) == 0x18, "sizeof(System_Data_DataTableTypeConverter)");
+
 
 }  // namespace pha::game

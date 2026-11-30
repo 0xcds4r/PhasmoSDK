@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Windows_Speech_SemanticMeaning : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* key;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* values;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Windows_Speech_SemanticMeaning {
+    Il2CppString* key;  // 0x0
+    Il2CppString* values;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Windows.Speech.SemanticMeaning");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Windows_Speech_SemanticMeaning) == 0x20, "sizeof(UnityEngine_Windows_Speech_SemanticMeaning)");
+static_assert(offsetof(UnityEngine_Windows_Speech_SemanticMeaning, key) == 0x0, "UnityEngine_Windows_Speech_SemanticMeaning.key");
+static_assert(offsetof(UnityEngine_Windows_Speech_SemanticMeaning, values) == 0x8, "UnityEngine_Windows_Speech_SemanticMeaning.values");
 
 }  // namespace pha::game

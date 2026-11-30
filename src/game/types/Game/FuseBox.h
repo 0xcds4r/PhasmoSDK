@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,56 +31,61 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct DOTweenRotate;
-struct FuseBox_FuseBoxTripEvent;
 struct LightPulse;
 struct LightSource;
 struct Noise;
 struct PhotonObjectInteract;
-struct System_Collections_Generic_List_LightSwitch_;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Light;
-struct VLB_VolumetricLightBeamHD;
 
+#pragma pack(push, 1)
 struct FuseBox : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    int32_t fuseboxType;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::unity::Renderer* rend;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_Light*>* lights;  // 0x38
-    Il2CppArray<::pha::game::VLB_VolumetricLightBeamHD*>* volumetricLights;  // 0x40
-    Il2CppArray<::pha::game::LightPulse*>* lightPulses;  // 0x48
-    Il2CppArray<::pha::unity::Renderer*>* rendsToTurnOff;  // 0x50
-    Il2CppArray<::pha::game::LightSource*>* lightSourcesWithoutSwitches;  // 0x58
-    Il2CppArray<::pha::game::DOTweenRotate*>* rotatingObjects;  // 0x60
-    ::pha::unity::AudioSource* loopSource;  // 0x68
+    Il2CppObject* fuseboxType;  // 0x28
+    Il2CppObject* rends;  // 0x30
+    Il2CppObject* lights;  // 0x38
+    Il2CppObject* volumetricLights;  // 0x40
+    ::pha::game::LightPulse* lightPulses;  // 0x48
+    Il2CppObject* rendsToTurnOff;  // 0x50
+    ::pha::game::LightSource* lightSourcesWithoutSwitches;  // 0x58
+    ::pha::game::DOTweenRotate* rotatingObjects;  // 0x60
+    Il2CppObject* loopSource;  // 0x68
     ::pha::game::Noise* noise;  // 0x70
-    ::pha::unity::Transform* parentObject;  // 0x78
-    ::pha::game::UnityEngine_AudioClip* onClip;  // 0x80
-    ::pha::game::UnityEngine_AudioClip* offClip;  // 0x88
+    Il2CppObject* parentObject;  // 0x78
+    Il2CppObject* onClip;  // 0x80
+    Il2CppObject* offClip;  // 0x88
     bool isOn;  // 0x90
     uint8_t _pad_0x91[0x7];
-    ::pha::game::System_Collections_Generic_List_LightSwitch_* switches;  // 0x98
+    Il2CppObject* switches;  // 0x98
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0xa0
     int32_t currentOnLights;  // 0xa8
     int32_t maxLights;  // 0xac
-    ::pha::unity::Transform* mapIcon;  // 0xb0
-    ::pha::unity::Transform* shakeObject;  // 0xb8
-    ::pha::unity::Transform* handleObject;  // 0xc0
-    ::pha::unity::Vector3 hanldeOnAngle;  // 0xc8
-    ::pha::unity::Vector3 handleOffAngle;  // 0xd4
-    ::pha::unity::GameObject* brokenFuseBoxObject;  // 0xe0
+    Il2CppObject* mapIcon;  // 0xb0
+    Il2CppObject* shakeObject;  // 0xb8
+    Il2CppObject* handleObject;  // 0xc0
+    Il2CppObject* hanldeOnAngle;  // 0xc8
+    uint8_t _pad_0xd0[0x4];
+    Il2CppObject* handleOffAngle;  // 0xd4
+    uint8_t _pad_0xdc[0x4];
+    Il2CppObject* brokenFuseBoxObject;  // 0xe0
     bool isBroken;  // 0xe8
     uint8_t _pad_0xe9[0x7];
-    ::pha::game::FuseBox_FuseBoxTripEvent* OnFuseBoxTrip;  // 0xf0
+    Il2CppObject* field_f0;  // 0xf0
+    Il2CppObject* field_f8;  // 0xf8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("FuseBox");
         return klass;
     }
-    void SetFloorType(::pha::game::LevelRoom_Type a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetFloorType", 1);
+    Il2CppObject* TurnOffAllLights(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOffAllLights", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void UseNetworked(bool a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 3);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1, a2);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -88,6 +94,13 @@ struct FuseBox : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
+    void TurnOff(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     void BreakFuseBox(bool a0, bool a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("BreakFuseBox", 2);
         if (!method) {
@@ -95,36 +108,8 @@ struct FuseBox : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void TurnOff(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseNetworked(bool a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void ToggleOn(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleOn", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ToggleOff(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleOff", 1);
+    void SetFloorType(::pha::game::LevelRoom_Type a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFloorType", 1);
         if (!method) {
             return;
         }
@@ -137,17 +122,25 @@ struct FuseBox : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* TurnOffAllLights(bool a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOffAllLights", 2);
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
+        method.Invoke<void>(this);
+    }
+    void GhostUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GhostUse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(FuseBox, fuseboxType) == 0x28, "FuseBox.fuseboxType");
-static_assert(offsetof(FuseBox, rend) == 0x30, "FuseBox.rend");
+static_assert(offsetof(FuseBox, rends) == 0x30, "FuseBox.rends");
 static_assert(offsetof(FuseBox, lights) == 0x38, "FuseBox.lights");
 static_assert(offsetof(FuseBox, volumetricLights) == 0x40, "FuseBox.volumetricLights");
 static_assert(offsetof(FuseBox, lightPulses) == 0x48, "FuseBox.lightPulses");
@@ -171,7 +164,7 @@ static_assert(offsetof(FuseBox, hanldeOnAngle) == 0xc8, "FuseBox.hanldeOnAngle")
 static_assert(offsetof(FuseBox, handleOffAngle) == 0xd4, "FuseBox.handleOffAngle");
 static_assert(offsetof(FuseBox, brokenFuseBoxObject) == 0xe0, "FuseBox.brokenFuseBoxObject");
 static_assert(offsetof(FuseBox, isBroken) == 0xe8, "FuseBox.isBroken");
-static_assert(offsetof(FuseBox, OnFuseBoxTrip) == 0xf0, "FuseBox.OnFuseBoxTrip");
-static_assert(sizeof(FuseBox) == 0xf8, "sizeof(FuseBox)");
+static_assert(offsetof(FuseBox, field_f0) == 0xf0, "FuseBox.field_f0");
+static_assert(offsetof(FuseBox, field_f8) == 0xf8, "FuseBox.field_f8");
 
 }  // namespace pha::game

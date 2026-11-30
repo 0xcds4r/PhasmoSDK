@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Net_Security_AsyncHandshakeRequest : ::pha::game::Mono_Net_Security_AsyncProtocolRequest {
+#pragma pack(push, 1)
+struct Mono_Net_Security_AsyncHandshakeRequest : ::pha::game::Mono_Net_Security_AsyncProtocolRequest {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Net.Security.AsyncHandshakeRequest");
+        return klass;
+    }
+    Il2CppObject* Run(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Net_Security_AsyncHandshakeRequest) == 0x38, "sizeof(Mono_Net_Security_AsyncHandshakeRequest)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,39 +30,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
+struct Crucifix_StageRenderers;
 struct Evidence;
-struct UnityEngine_AudioClip;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_ParticleSystem;
 
+#pragma pack(push, 1)
 struct Crucifix : ::pha::game::Equipment {
-    ::pha::game::Evidence* evidence;  // 0x170
-    ::pha::game::UnityEngine_AudioClip* burningClip;  // 0x178
-    Il2CppArray<::pha::game::UnityEngine_ParticleSystem*>* particles;  // 0x180
-    ::pha::unity::Color glowColor;  // 0x188
-    Il2CppArray<::pha::unity::GameObject*>* allModels;  // 0x198
-    Il2CppArray<::pha::game::UnityEngine_MeshRenderer*>* allRenderers;  // 0x1a0
-    int32_t useCount;  // 0x1a8
-    int32_t range;  // 0x1ac
-    int32_t maxUses;  // 0x1b0
-    bool hasBeenUsed;  // 0x1b4
-    uint8_t _pad_0x1b5[0x3];
-    ::pha::game::DG_Tweening_Sequence* burnSequence;  // 0x1b8
-    bool stoppedCursedHunt;  // 0x1c0
+    ::pha::game::Evidence* photoEvidence;  // 0x3d8
+    ::pha::game::Evidence* videoEvidence;  // 0x3e0
+    Il2CppObject* burningClip;  // 0x3e8
+    Il2CppObject* particles;  // 0x3f0
+    Il2CppObject* glowColor;  // 0x3f8
+    uint8_t _pad_0x400[0x8];
+    Il2CppObject* allModels;  // 0x408
+    ::pha::game::Crucifix_StageRenderers* allRenderers;  // 0x410
+    int32_t useCount;  // 0x418
+    int32_t field_41c;  // 0x41c
+    int32_t field_420;  // 0x420
+    bool field_424;  // 0x424
+    uint8_t _pad_0x425[0x3];
+    float dropDelay;  // 0x428
+    uint8_t _pad_0x42c[0x4];
+    Il2CppObject* burnSequence;  // 0x430
+    bool field_438;  // 0x438
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Crucifix");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void DropCrucifix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DropCrucifix", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
@@ -88,21 +91,30 @@ struct Crucifix : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    uint8_t _tail_0x1c1[0x7];
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x439[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Crucifix, evidence) == 0x170, "Crucifix.evidence");
-static_assert(offsetof(Crucifix, burningClip) == 0x178, "Crucifix.burningClip");
-static_assert(offsetof(Crucifix, particles) == 0x180, "Crucifix.particles");
-static_assert(offsetof(Crucifix, glowColor) == 0x188, "Crucifix.glowColor");
-static_assert(offsetof(Crucifix, allModels) == 0x198, "Crucifix.allModels");
-static_assert(offsetof(Crucifix, allRenderers) == 0x1a0, "Crucifix.allRenderers");
-static_assert(offsetof(Crucifix, useCount) == 0x1a8, "Crucifix.useCount");
-static_assert(offsetof(Crucifix, range) == 0x1ac, "Crucifix.range");
-static_assert(offsetof(Crucifix, maxUses) == 0x1b0, "Crucifix.maxUses");
-static_assert(offsetof(Crucifix, hasBeenUsed) == 0x1b4, "Crucifix.hasBeenUsed");
-static_assert(offsetof(Crucifix, burnSequence) == 0x1b8, "Crucifix.burnSequence");
-static_assert(offsetof(Crucifix, stoppedCursedHunt) == 0x1c0, "Crucifix.stoppedCursedHunt");
-static_assert(sizeof(Crucifix) == 0x1c8, "sizeof(Crucifix)");
+static_assert(offsetof(Crucifix, photoEvidence) == 0x3d8, "Crucifix.photoEvidence");
+static_assert(offsetof(Crucifix, videoEvidence) == 0x3e0, "Crucifix.videoEvidence");
+static_assert(offsetof(Crucifix, burningClip) == 0x3e8, "Crucifix.burningClip");
+static_assert(offsetof(Crucifix, particles) == 0x3f0, "Crucifix.particles");
+static_assert(offsetof(Crucifix, glowColor) == 0x3f8, "Crucifix.glowColor");
+static_assert(offsetof(Crucifix, allModels) == 0x408, "Crucifix.allModels");
+static_assert(offsetof(Crucifix, allRenderers) == 0x410, "Crucifix.allRenderers");
+static_assert(offsetof(Crucifix, useCount) == 0x418, "Crucifix.useCount");
+static_assert(offsetof(Crucifix, field_41c) == 0x41c, "Crucifix.field_41c");
+static_assert(offsetof(Crucifix, field_420) == 0x420, "Crucifix.field_420");
+static_assert(offsetof(Crucifix, field_424) == 0x424, "Crucifix.field_424");
+static_assert(offsetof(Crucifix, dropDelay) == 0x428, "Crucifix.dropDelay");
+static_assert(offsetof(Crucifix, burnSequence) == 0x430, "Crucifix.burnSequence");
+static_assert(offsetof(Crucifix, field_438) == 0x438, "Crucifix.field_438");
 
 }  // namespace pha::game

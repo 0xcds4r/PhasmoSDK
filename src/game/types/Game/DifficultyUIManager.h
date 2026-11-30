@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,347 +33,102 @@ using il2cpp::Il2CppString;
 struct AreYouSure;
 struct Difficulty;
 struct DifficultyOption;
-struct Doozy_Runtime_UIManager_Components_UIToggle;
-struct Doozy_Runtime_UIManager_Containers_UIView;
-struct Photon_Realtime_Player;
-struct TMPro_TMP_Text;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
+struct GhostCollection;
 
+#pragma pack(push, 1)
 struct DifficultyUIManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::DifficultyOption* sanityPillRestoration;  // 0x28
-    ::pha::game::DifficultyOption* startingSanity;  // 0x30
-    ::pha::game::DifficultyOption* sanityDrain;  // 0x38
-    ::pha::game::DifficultyOption* sprinting;  // 0x40
-    ::pha::game::DifficultyOption* flashlights;  // 0x48
-    ::pha::game::DifficultyOption* loseItemsOnDeath;  // 0x50
-    ::pha::game::DifficultyOption* playerSpeed;  // 0x58
-    ::pha::game::DifficultyOption* evidenceGiven;  // 0x60
-    ::pha::game::DifficultyOption* changingFavouriteRoom;  // 0x68
-    ::pha::game::DifficultyOption* interactionAmount;  // 0x70
-    ::pha::game::DifficultyOption* eventFrequency;  // 0x78
-    ::pha::game::DifficultyOption* huntDuration;  // 0x80
-    ::pha::game::DifficultyOption* gracePeriod;  // 0x88
-    ::pha::game::DifficultyOption* fingerprintChance;  // 0x90
-    ::pha::game::DifficultyOption* fingerprintDuration;  // 0x98
-    ::pha::game::DifficultyOption* friendlyGhost;  // 0xa0
-    ::pha::game::DifficultyOption* killsExtendHuntDuration;  // 0xa8
-    ::pha::game::DifficultyOption* roamingFrequency;  // 0xb0
-    ::pha::game::DifficultyOption* ghostSpeed;  // 0xb8
-    ::pha::game::DifficultyOption* setupTime;  // 0xc0
-    ::pha::game::DifficultyOption* weather;  // 0xc8
-    ::pha::game::DifficultyOption* amountOfDoorsOpen;  // 0xd0
-    ::pha::game::DifficultyOption* amountOfHidingPlaces;  // 0xd8
-    ::pha::game::DifficultyOption* sanityMonitor;  // 0xe0
-    ::pha::game::DifficultyOption* activityMonitor;  // 0xe8
-    ::pha::game::DifficultyOption* fuseBoxVisibleOnMap;  // 0xf0
-    ::pha::game::DifficultyOption* fuseBoxStartPower;  // 0xf8
-    ::pha::game::DifficultyOption* cursedPossessionsQuantity;  // 0x100
-    Il2CppArray<::pha::game::DifficultyOption*>* chosenCursedItems;  // 0x108
-    ::pha::game::Doozy_Runtime_UIManager_Containers_UIView* view;  // 0x110
-    ::pha::game::AreYouSure* areYouSure;  // 0x118
-    ::pha::game::UnityEngine_UI_Button* leftArrow;  // 0x120
-    ::pha::game::UnityEngine_UI_Button* rightArrow;  // 0x128
-    ::pha::game::UnityEngine_UI_Button* amateurPresetButton;  // 0x130
-    ::pha::game::UnityEngine_UI_Button* intermediatePresetButton;  // 0x138
-    ::pha::game::UnityEngine_UI_Button* professionalPresetButton;  // 0x140
-    ::pha::game::UnityEngine_UI_Button* nightmarePresetButton;  // 0x148
-    ::pha::game::UnityEngine_UI_Button* insanityPresetButton;  // 0x150
-    ::pha::game::UnityEngine_UI_Button* bronzePresetButton;  // 0x158
-    ::pha::game::UnityEngine_UI_Button* silverPresetButton;  // 0x160
-    ::pha::game::UnityEngine_UI_Button* goldPresetButton;  // 0x168
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIToggle* playerToggle;  // 0x170
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIToggle* ghostToggle;  // 0x178
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIToggle* contractToggle;  // 0x180
-    ::pha::game::UnityEngine_UI_Button* editButton;  // 0x188
-    ::pha::game::UnityEngine_UI_Button* randomiseButton;  // 0x190
-    ::pha::game::UnityEngine_UI_Button* custom1PresetButton;  // 0x198
-    ::pha::game::UnityEngine_UI_Button* custom2PresetButton;  // 0x1a0
-    ::pha::game::UnityEngine_UI_Button* custom3PresetButton;  // 0x1a8
-    ::pha::game::UnityEngine_UI_Button* saveButton;  // 0x1b0
-    Il2CppArray<::pha::game::TMPro_TextMeshProUGUI*>* customMultiplierText;  // 0x1b8
-    ::pha::game::TMPro_TextMeshProUGUI* difficultyTitle;  // 0x1c0
-    ::pha::game::TMPro_TextMeshProUGUI* difficultyDescription;  // 0x1c8
-    ::pha::game::TMPro_TextMeshProUGUI* customDescriptionText;  // 0x1d0
-    ::pha::game::TMPro_TextMeshProUGUI* challengeDescriptionText;  // 0x1d8
-    ::pha::unity::GameObject* lockedObject;  // 0x1e0
-    ::pha::game::TMPro_TMP_Text* lockedText;  // 0x1e8
-    ::pha::unity::GameObject* challengeObject;  // 0x1f0
-    ::pha::game::UnityEngine_UI_Image* eventSticker;  // 0x1f8
-    ::pha::game::TMPro_TextMeshProUGUI* rewardMultiplierText;  // 0x200
-    ::pha::game::UnityEngine_UI_Image* apocalypseSticker;  // 0x208
-    ::pha::game::UnityEngine_Sprite* bronzeSticker;  // 0x210
-    ::pha::game::UnityEngine_Sprite* silverSticker;  // 0x218
-    ::pha::game::UnityEngine_Sprite* goldSticker;  // 0x220
-    ::pha::game::Difficulty* amateurDifficulty;  // 0x228
-    ::pha::game::Difficulty* intermediateDifficulty;  // 0x230
-    ::pha::game::Difficulty* professionalDifficulty;  // 0x238
-    ::pha::game::Difficulty* nightmareDifficulty;  // 0x240
-    ::pha::game::Difficulty* insanityDifficulty;  // 0x248
-    ::pha::game::Difficulty* bronzeDifficulty;  // 0x250
-    ::pha::game::Difficulty* silverDifficulty;  // 0x258
-    ::pha::game::Difficulty* goldDifficulty;  // 0x260
-    Il2CppArray<::pha::game::Difficulty*>* customDifficulties;  // 0x268
-    ::pha::game::Difficulty* selectedDifficulty;  // 0x270
-    ::pha::game::Difficulty* appliedDifficulty;  // 0x278
-    float oldMultiplier;  // 0x280
+    Il2CppObject* playerInput;  // 0x28
+    ::pha::game::DifficultyOption* sanityPillRestoration;  // 0x30
+    ::pha::game::DifficultyOption* startingSanity;  // 0x38
+    ::pha::game::DifficultyOption* sanityDrain;  // 0x40
+    ::pha::game::DifficultyOption* sprinting;  // 0x48
+    ::pha::game::DifficultyOption* flashlights;  // 0x50
+    ::pha::game::DifficultyOption* loseItemsOnDeath;  // 0x58
+    ::pha::game::DifficultyOption* playerSpeed;  // 0x60
+    ::pha::game::DifficultyOption* evidenceGiven;  // 0x68
+    ::pha::game::DifficultyOption* changingFavouriteRoom;  // 0x70
+    ::pha::game::DifficultyOption* interactionAmount;  // 0x78
+    ::pha::game::DifficultyOption* eventFrequency;  // 0x80
+    ::pha::game::DifficultyOption* huntDuration;  // 0x88
+    ::pha::game::DifficultyOption* gracePeriod;  // 0x90
+    ::pha::game::DifficultyOption* fingerprintChance;  // 0x98
+    ::pha::game::DifficultyOption* fingerprintDuration;  // 0xa0
+    ::pha::game::DifficultyOption* friendlyGhost;  // 0xa8
+    ::pha::game::DifficultyOption* killsExtendHuntDuration;  // 0xb0
+    ::pha::game::DifficultyOption* roamingFrequency;  // 0xb8
+    ::pha::game::DifficultyOption* ghostSpeed;  // 0xc0
+    ::pha::game::DifficultyOption* ghostType;  // 0xc8
+    ::pha::game::DifficultyOption* setupTime;  // 0xd0
+    ::pha::game::DifficultyOption* weather;  // 0xd8
+    ::pha::game::DifficultyOption* amountOfDoorsOpen;  // 0xe0
+    ::pha::game::DifficultyOption* amountOfHidingPlaces;  // 0xe8
+    ::pha::game::DifficultyOption* sanityMonitor;  // 0xf0
+    ::pha::game::DifficultyOption* activityMonitor;  // 0xf8
+    ::pha::game::DifficultyOption* fuseBoxVisibleOnMap;  // 0x100
+    ::pha::game::DifficultyOption* fuseBoxStartPower;  // 0x108
+    ::pha::game::DifficultyOption* cursedPossessionsQuantity;  // 0x110
+    ::pha::game::DifficultyOption* chosenCursedItems;  // 0x118
+    Il2CppObject* view;  // 0x120
+    ::pha::game::AreYouSure* areYouSure;  // 0x128
+    Il2CppObject* leftArrow;  // 0x130
+    Il2CppObject* rightArrow;  // 0x138
+    Il2CppObject* amateurPresetButton;  // 0x140
+    Il2CppObject* intermediatePresetButton;  // 0x148
+    Il2CppObject* professionalPresetButton;  // 0x150
+    Il2CppObject* nightmarePresetButton;  // 0x158
+    Il2CppObject* insanityPresetButton;  // 0x160
+    Il2CppObject* bronzePresetButton;  // 0x168
+    Il2CppObject* silverPresetButton;  // 0x170
+    Il2CppObject* goldPresetButton;  // 0x178
+    Il2CppObject* playerToggle;  // 0x180
+    Il2CppObject* ghostToggle;  // 0x188
+    Il2CppObject* contractToggle;  // 0x190
+    Il2CppObject* editButton;  // 0x198
+    Il2CppObject* randomiseButton;  // 0x1a0
+    Il2CppObject* backButton;  // 0x1a8
+    Il2CppObject* custom1PresetButton;  // 0x1b0
+    Il2CppObject* custom2PresetButton;  // 0x1b8
+    Il2CppObject* custom3PresetButton;  // 0x1c0
+    Il2CppObject* customDifficultyTitleInput;  // 0x1c8
+    Il2CppObject* legacyCustomTitleInput;  // 0x1d0
+    Il2CppObject* saveButton;  // 0x1d8
+    Il2CppObject* customMultiplierText;  // 0x1e0
+    Il2CppObject* difficultyTitle;  // 0x1e8
+    Il2CppObject* difficultyDescription;  // 0x1f0
+    Il2CppObject* customDescriptionText;  // 0x1f8
+    Il2CppObject* challengeDescriptionText;  // 0x200
+    Il2CppObject* lockedObject;  // 0x208
+    Il2CppObject* lockedText;  // 0x210
+    Il2CppObject* challengeObject;  // 0x218
+    Il2CppObject* eventSticker;  // 0x220
+    Il2CppObject* showChallengeSettingsButton;  // 0x228
+    bool field_230;  // 0x230
+    uint8_t _pad_0x231[0x7];
+    Il2CppObject* rewardMultiplierText;  // 0x238
+    Il2CppObject* apocalypseSticker;  // 0x240
+    Il2CppObject* bronzeSticker;  // 0x248
+    Il2CppObject* silverSticker;  // 0x250
+    Il2CppObject* goldSticker;  // 0x258
+    Il2CppObject* noProgressSticker;  // 0x260
+    ::pha::game::Difficulty* amateurDifficulty;  // 0x268
+    ::pha::game::Difficulty* intermediateDifficulty;  // 0x270
+    ::pha::game::Difficulty* professionalDifficulty;  // 0x278
+    ::pha::game::Difficulty* nightmareDifficulty;  // 0x280
+    ::pha::game::Difficulty* insanityDifficulty;  // 0x288
+    ::pha::game::Difficulty* bronzeDifficulty;  // 0x290
+    ::pha::game::Difficulty* silverDifficulty;  // 0x298
+    ::pha::game::Difficulty* goldDifficulty;  // 0x2a0
+    ::pha::game::Difficulty* customDifficulties;  // 0x2a8
+    bool field_2b0;  // 0x2b0
+    uint8_t _pad_0x2b1[0x7];
+    ::pha::game::Difficulty* field_2b8;  // 0x2b8
+    ::pha::game::Difficulty* field_2c0;  // 0x2c0
+    ::pha::game::GhostCollection* allGhostsData;  // 0x2c8
+    float oldMultiplier;  // 0x2d0
+    bool field_2d4;  // 0x2d4
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DifficultyUIManager");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ChangeDifficulty(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeDifficulty", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RefreshButtonVisibility() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RefreshButtonVisibility", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LoadPresetDifficulties() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadPresetDifficulties", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Randomise() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Randomise", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyDifficulty(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyDifficulty", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ForceSyncDifficulty(::pha::game::Difficulty* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceSyncDifficulty", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SyncDifficultyValues(uint8_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncDifficultyValues", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    bool HasHackedValues(Il2CppString** a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasHackedValues", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void SetPresetDifficulty(::pha::game::LevelDifficulty a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPresetDifficulty", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetCustomDifficultyPreset(::pha::game::Difficulty* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomDifficultyPreset", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetDifficultyText(::pha::game::Difficulty* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetDifficultyText", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CustomDifficultyChanged() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CustomDifficultyChanged", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SaveCustomDifficulty() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SaveCustomDifficulty", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetCustomServerProperty(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomServerProperty", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetSelectedDifficultyUI() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetSelectedDifficultyUI", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetRewardMultiplier() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetRewardMultiplier", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetDifficultyOptionsStatus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetDifficultyOptionsStatus", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ShowPlayerSettings() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ShowPlayerSettings", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ShowGhostSettings() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ShowGhostSettings", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ShowContractSettings() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ShowContractSettings", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetPlayerDifficultyValues(::pha::game::Difficulty* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerDifficultyValues", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this, a0);
-    }
-    Il2CppString* GetGhostDifficultyValues(::pha::game::Difficulty* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetGhostDifficultyValues", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this, a0);
-    }
-    Il2CppString* GetContractDifficultyValues(::pha::game::Difficulty* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetContractDifficultyValues", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this, a0);
-    }
-    void ChangeSanityPillRestoration() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeSanityPillRestoration", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetSanityPillRestoration() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSanityPillRestoration", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeStartingSanity() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeStartingSanity", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetStartingSanity() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetStartingSanity", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeSanityDrainSpeed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeSanityDrainSpeed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetSanityDrainSpeed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSanityDrainSpeed", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeSprinting() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeSprinting", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetSprinting() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSprinting", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeFlashlights() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeFlashlights", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     Il2CppString* GetFlashlights() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetFlashlights", 0);
@@ -381,12 +137,19 @@ struct DifficultyUIManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void ChangeLoseItemsOnDeath() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeLoseItemsOnDeath", 0);
+    Il2CppString* GetEventFrequency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventFrequency", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void ForceSyncDifficulty(::pha::game::Difficulty* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceSyncDifficulty", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     Il2CppString* GetLoseItemsOnDeath() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetLoseItemsOnDeath", 0);
@@ -395,12 +158,12 @@ struct DifficultyUIManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void ChangePlayerSpeed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangePlayerSpeed", 0);
+    Il2CppString* GetStartingSanity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStartingSanity", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.Invoke<Il2CppString*>(this);
     }
     Il2CppString* GetPlayerSpeed() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerSpeed", 0);
@@ -409,40 +172,19 @@ struct DifficultyUIManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void ChangeEvidenceAmount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeEvidenceAmount", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetEvidenceAmount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetEvidenceAmount", 0);
+    Il2CppString* GetActivityMonitor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActivityMonitor", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void ChangeFavouriteRoomFrequency() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeFavouriteRoomFrequency", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetFavouriteRoomFrequency() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFavouriteRoomFrequency", 0);
+    Il2CppString* GetGhostSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGhostSpeed", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeInteractionFrequency() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeInteractionFrequency", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     Il2CppString* GetInteractionFrequency() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetInteractionFrequency", 0);
@@ -451,54 +193,12 @@ struct DifficultyUIManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void ChangeEventFrequency() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeEventFrequency", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetEventFrequency() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetEventFrequency", 0);
+    Il2CppString* GetEvidenceAmount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEvidenceAmount", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeHuntDuration() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeHuntDuration", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetHuntDuration() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetHuntDuration", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeGracePeriod() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeGracePeriod", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetGracePeriod() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetGracePeriod", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeFingerprintChance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeFingerprintChance", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     Il2CppString* GetFingerprintChance() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetFingerprintChance", 0);
@@ -507,22 +207,43 @@ struct DifficultyUIManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void ChangeFingerprintDuration() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeFingerprintDuration", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetFingerprintDuration() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFingerprintDuration", 0);
+    Il2CppString* GetGracePeriod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGracePeriod", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void ChangeFriendlyGhost() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeFriendlyGhost", 0);
+    Il2CppString* GetFuseboxStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFuseboxStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetSanityMonitor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSanityMonitor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetRoamingFrequency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRoamingFrequency", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetGhostType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGhostType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -535,12 +256,47 @@ struct DifficultyUIManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void ChangeKillsExtendHuntDuration() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeKillsExtendHuntDuration", 0);
+    Il2CppString* GetHuntDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHuntDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetFingerprintDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFingerprintDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void ApplyDifficulty(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyDifficulty", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetHidingPlaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHidingPlaces", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetSanityDrainSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSanityDrainSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SyncDifficultyValues(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncDifficultyValues", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
     Il2CppString* GetKillsExtendHuntDuration() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetKillsExtendHuntDuration", 0);
@@ -549,41 +305,6 @@ struct DifficultyUIManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void ChangeRoamingFrequency() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeRoamingFrequency", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetRoamingFrequency() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetRoamingFrequency", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeGhostSpeed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeGhostSpeed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetGhostSpeed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetGhostSpeed", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeSetupTime() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeSetupTime", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     Il2CppString* GetSetupTime() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetSetupTime", 0);
         if (!method) {
@@ -591,8 +312,15 @@ struct DifficultyUIManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void ChangeWeather() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeWeather", 0);
+    Il2CppString* GetSprinting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSprinting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void EditTitleText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EditTitleText", 0);
         if (!method) {
             return;
         }
@@ -605,96 +333,19 @@ struct DifficultyUIManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void ChangeDoorsOpen() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeDoorsOpen", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppString* GetDoorsOpen() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetDoorsOpen", 0);
+    bool HasHackedValues(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasHackedValues", 1);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeHidingPlaces() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeHidingPlaces", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetHidingPlaces() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetHidingPlaces", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeSanityMonitor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeSanityMonitor", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetSanityMonitor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSanityMonitor", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeActivityMonitor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeActivityMonitor", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetActivityMonitor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetActivityMonitor", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeFuseboxVisible() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeFuseboxVisible", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetFuseboxVisible() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFuseboxVisible", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeFuseboxStart() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeFuseboxStart", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetFuseboxStart() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFuseboxStart", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void ChangeCursedPossessionsAmount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeCursedPossessionsAmount", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
+        return method.Invoke<bool>(this, a0);
     }
     Il2CppString* GetCursedPossessionsAmount() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetCursedPossessionsAmount", 0);
@@ -703,106 +354,138 @@ struct DifficultyUIManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void ChangeCursedPossession(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeCursedPossession", 1);
+    Il2CppString* GetFavouriteRoomFrequency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFavouriteRoomFrequency", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, a0);
+        return method.Invoke<Il2CppString*>(this);
     }
-    void OnLanguageChanged() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageChanged", 0);
+    Il2CppString* GetSanityPillRestoration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSanityPillRestoration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetDoorsOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDoorsOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool TryGetDifficulty(Il2CppObject* a0, ::pha::game::Difficulty* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetDifficulty", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* GetFuseboxVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFuseboxVisible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OnPlayerEnteredRoom(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoom", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    uint8_t _tail_0x284[0x4];
+    uint8_t _tail_0x2d5[0x3];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(DifficultyUIManager, sanityPillRestoration) == 0x28, "DifficultyUIManager.sanityPillRestoration");
-static_assert(offsetof(DifficultyUIManager, startingSanity) == 0x30, "DifficultyUIManager.startingSanity");
-static_assert(offsetof(DifficultyUIManager, sanityDrain) == 0x38, "DifficultyUIManager.sanityDrain");
-static_assert(offsetof(DifficultyUIManager, sprinting) == 0x40, "DifficultyUIManager.sprinting");
-static_assert(offsetof(DifficultyUIManager, flashlights) == 0x48, "DifficultyUIManager.flashlights");
-static_assert(offsetof(DifficultyUIManager, loseItemsOnDeath) == 0x50, "DifficultyUIManager.loseItemsOnDeath");
-static_assert(offsetof(DifficultyUIManager, playerSpeed) == 0x58, "DifficultyUIManager.playerSpeed");
-static_assert(offsetof(DifficultyUIManager, evidenceGiven) == 0x60, "DifficultyUIManager.evidenceGiven");
-static_assert(offsetof(DifficultyUIManager, changingFavouriteRoom) == 0x68, "DifficultyUIManager.changingFavouriteRoom");
-static_assert(offsetof(DifficultyUIManager, interactionAmount) == 0x70, "DifficultyUIManager.interactionAmount");
-static_assert(offsetof(DifficultyUIManager, eventFrequency) == 0x78, "DifficultyUIManager.eventFrequency");
-static_assert(offsetof(DifficultyUIManager, huntDuration) == 0x80, "DifficultyUIManager.huntDuration");
-static_assert(offsetof(DifficultyUIManager, gracePeriod) == 0x88, "DifficultyUIManager.gracePeriod");
-static_assert(offsetof(DifficultyUIManager, fingerprintChance) == 0x90, "DifficultyUIManager.fingerprintChance");
-static_assert(offsetof(DifficultyUIManager, fingerprintDuration) == 0x98, "DifficultyUIManager.fingerprintDuration");
-static_assert(offsetof(DifficultyUIManager, friendlyGhost) == 0xa0, "DifficultyUIManager.friendlyGhost");
-static_assert(offsetof(DifficultyUIManager, killsExtendHuntDuration) == 0xa8, "DifficultyUIManager.killsExtendHuntDuration");
-static_assert(offsetof(DifficultyUIManager, roamingFrequency) == 0xb0, "DifficultyUIManager.roamingFrequency");
-static_assert(offsetof(DifficultyUIManager, ghostSpeed) == 0xb8, "DifficultyUIManager.ghostSpeed");
-static_assert(offsetof(DifficultyUIManager, setupTime) == 0xc0, "DifficultyUIManager.setupTime");
-static_assert(offsetof(DifficultyUIManager, weather) == 0xc8, "DifficultyUIManager.weather");
-static_assert(offsetof(DifficultyUIManager, amountOfDoorsOpen) == 0xd0, "DifficultyUIManager.amountOfDoorsOpen");
-static_assert(offsetof(DifficultyUIManager, amountOfHidingPlaces) == 0xd8, "DifficultyUIManager.amountOfHidingPlaces");
-static_assert(offsetof(DifficultyUIManager, sanityMonitor) == 0xe0, "DifficultyUIManager.sanityMonitor");
-static_assert(offsetof(DifficultyUIManager, activityMonitor) == 0xe8, "DifficultyUIManager.activityMonitor");
-static_assert(offsetof(DifficultyUIManager, fuseBoxVisibleOnMap) == 0xf0, "DifficultyUIManager.fuseBoxVisibleOnMap");
-static_assert(offsetof(DifficultyUIManager, fuseBoxStartPower) == 0xf8, "DifficultyUIManager.fuseBoxStartPower");
-static_assert(offsetof(DifficultyUIManager, cursedPossessionsQuantity) == 0x100, "DifficultyUIManager.cursedPossessionsQuantity");
-static_assert(offsetof(DifficultyUIManager, chosenCursedItems) == 0x108, "DifficultyUIManager.chosenCursedItems");
-static_assert(offsetof(DifficultyUIManager, view) == 0x110, "DifficultyUIManager.view");
-static_assert(offsetof(DifficultyUIManager, areYouSure) == 0x118, "DifficultyUIManager.areYouSure");
-static_assert(offsetof(DifficultyUIManager, leftArrow) == 0x120, "DifficultyUIManager.leftArrow");
-static_assert(offsetof(DifficultyUIManager, rightArrow) == 0x128, "DifficultyUIManager.rightArrow");
-static_assert(offsetof(DifficultyUIManager, amateurPresetButton) == 0x130, "DifficultyUIManager.amateurPresetButton");
-static_assert(offsetof(DifficultyUIManager, intermediatePresetButton) == 0x138, "DifficultyUIManager.intermediatePresetButton");
-static_assert(offsetof(DifficultyUIManager, professionalPresetButton) == 0x140, "DifficultyUIManager.professionalPresetButton");
-static_assert(offsetof(DifficultyUIManager, nightmarePresetButton) == 0x148, "DifficultyUIManager.nightmarePresetButton");
-static_assert(offsetof(DifficultyUIManager, insanityPresetButton) == 0x150, "DifficultyUIManager.insanityPresetButton");
-static_assert(offsetof(DifficultyUIManager, bronzePresetButton) == 0x158, "DifficultyUIManager.bronzePresetButton");
-static_assert(offsetof(DifficultyUIManager, silverPresetButton) == 0x160, "DifficultyUIManager.silverPresetButton");
-static_assert(offsetof(DifficultyUIManager, goldPresetButton) == 0x168, "DifficultyUIManager.goldPresetButton");
-static_assert(offsetof(DifficultyUIManager, playerToggle) == 0x170, "DifficultyUIManager.playerToggle");
-static_assert(offsetof(DifficultyUIManager, ghostToggle) == 0x178, "DifficultyUIManager.ghostToggle");
-static_assert(offsetof(DifficultyUIManager, contractToggle) == 0x180, "DifficultyUIManager.contractToggle");
-static_assert(offsetof(DifficultyUIManager, editButton) == 0x188, "DifficultyUIManager.editButton");
-static_assert(offsetof(DifficultyUIManager, randomiseButton) == 0x190, "DifficultyUIManager.randomiseButton");
-static_assert(offsetof(DifficultyUIManager, custom1PresetButton) == 0x198, "DifficultyUIManager.custom1PresetButton");
-static_assert(offsetof(DifficultyUIManager, custom2PresetButton) == 0x1a0, "DifficultyUIManager.custom2PresetButton");
-static_assert(offsetof(DifficultyUIManager, custom3PresetButton) == 0x1a8, "DifficultyUIManager.custom3PresetButton");
-static_assert(offsetof(DifficultyUIManager, saveButton) == 0x1b0, "DifficultyUIManager.saveButton");
-static_assert(offsetof(DifficultyUIManager, customMultiplierText) == 0x1b8, "DifficultyUIManager.customMultiplierText");
-static_assert(offsetof(DifficultyUIManager, difficultyTitle) == 0x1c0, "DifficultyUIManager.difficultyTitle");
-static_assert(offsetof(DifficultyUIManager, difficultyDescription) == 0x1c8, "DifficultyUIManager.difficultyDescription");
-static_assert(offsetof(DifficultyUIManager, customDescriptionText) == 0x1d0, "DifficultyUIManager.customDescriptionText");
-static_assert(offsetof(DifficultyUIManager, challengeDescriptionText) == 0x1d8, "DifficultyUIManager.challengeDescriptionText");
-static_assert(offsetof(DifficultyUIManager, lockedObject) == 0x1e0, "DifficultyUIManager.lockedObject");
-static_assert(offsetof(DifficultyUIManager, lockedText) == 0x1e8, "DifficultyUIManager.lockedText");
-static_assert(offsetof(DifficultyUIManager, challengeObject) == 0x1f0, "DifficultyUIManager.challengeObject");
-static_assert(offsetof(DifficultyUIManager, eventSticker) == 0x1f8, "DifficultyUIManager.eventSticker");
-static_assert(offsetof(DifficultyUIManager, rewardMultiplierText) == 0x200, "DifficultyUIManager.rewardMultiplierText");
-static_assert(offsetof(DifficultyUIManager, apocalypseSticker) == 0x208, "DifficultyUIManager.apocalypseSticker");
-static_assert(offsetof(DifficultyUIManager, bronzeSticker) == 0x210, "DifficultyUIManager.bronzeSticker");
-static_assert(offsetof(DifficultyUIManager, silverSticker) == 0x218, "DifficultyUIManager.silverSticker");
-static_assert(offsetof(DifficultyUIManager, goldSticker) == 0x220, "DifficultyUIManager.goldSticker");
-static_assert(offsetof(DifficultyUIManager, amateurDifficulty) == 0x228, "DifficultyUIManager.amateurDifficulty");
-static_assert(offsetof(DifficultyUIManager, intermediateDifficulty) == 0x230, "DifficultyUIManager.intermediateDifficulty");
-static_assert(offsetof(DifficultyUIManager, professionalDifficulty) == 0x238, "DifficultyUIManager.professionalDifficulty");
-static_assert(offsetof(DifficultyUIManager, nightmareDifficulty) == 0x240, "DifficultyUIManager.nightmareDifficulty");
-static_assert(offsetof(DifficultyUIManager, insanityDifficulty) == 0x248, "DifficultyUIManager.insanityDifficulty");
-static_assert(offsetof(DifficultyUIManager, bronzeDifficulty) == 0x250, "DifficultyUIManager.bronzeDifficulty");
-static_assert(offsetof(DifficultyUIManager, silverDifficulty) == 0x258, "DifficultyUIManager.silverDifficulty");
-static_assert(offsetof(DifficultyUIManager, goldDifficulty) == 0x260, "DifficultyUIManager.goldDifficulty");
-static_assert(offsetof(DifficultyUIManager, customDifficulties) == 0x268, "DifficultyUIManager.customDifficulties");
-static_assert(offsetof(DifficultyUIManager, selectedDifficulty) == 0x270, "DifficultyUIManager.selectedDifficulty");
-static_assert(offsetof(DifficultyUIManager, appliedDifficulty) == 0x278, "DifficultyUIManager.appliedDifficulty");
-static_assert(offsetof(DifficultyUIManager, oldMultiplier) == 0x280, "DifficultyUIManager.oldMultiplier");
-static_assert(sizeof(DifficultyUIManager) == 0x288, "sizeof(DifficultyUIManager)");
+static_assert(offsetof(DifficultyUIManager, playerInput) == 0x28, "DifficultyUIManager.playerInput");
+static_assert(offsetof(DifficultyUIManager, sanityPillRestoration) == 0x30, "DifficultyUIManager.sanityPillRestoration");
+static_assert(offsetof(DifficultyUIManager, startingSanity) == 0x38, "DifficultyUIManager.startingSanity");
+static_assert(offsetof(DifficultyUIManager, sanityDrain) == 0x40, "DifficultyUIManager.sanityDrain");
+static_assert(offsetof(DifficultyUIManager, sprinting) == 0x48, "DifficultyUIManager.sprinting");
+static_assert(offsetof(DifficultyUIManager, flashlights) == 0x50, "DifficultyUIManager.flashlights");
+static_assert(offsetof(DifficultyUIManager, loseItemsOnDeath) == 0x58, "DifficultyUIManager.loseItemsOnDeath");
+static_assert(offsetof(DifficultyUIManager, playerSpeed) == 0x60, "DifficultyUIManager.playerSpeed");
+static_assert(offsetof(DifficultyUIManager, evidenceGiven) == 0x68, "DifficultyUIManager.evidenceGiven");
+static_assert(offsetof(DifficultyUIManager, changingFavouriteRoom) == 0x70, "DifficultyUIManager.changingFavouriteRoom");
+static_assert(offsetof(DifficultyUIManager, interactionAmount) == 0x78, "DifficultyUIManager.interactionAmount");
+static_assert(offsetof(DifficultyUIManager, eventFrequency) == 0x80, "DifficultyUIManager.eventFrequency");
+static_assert(offsetof(DifficultyUIManager, huntDuration) == 0x88, "DifficultyUIManager.huntDuration");
+static_assert(offsetof(DifficultyUIManager, gracePeriod) == 0x90, "DifficultyUIManager.gracePeriod");
+static_assert(offsetof(DifficultyUIManager, fingerprintChance) == 0x98, "DifficultyUIManager.fingerprintChance");
+static_assert(offsetof(DifficultyUIManager, fingerprintDuration) == 0xa0, "DifficultyUIManager.fingerprintDuration");
+static_assert(offsetof(DifficultyUIManager, friendlyGhost) == 0xa8, "DifficultyUIManager.friendlyGhost");
+static_assert(offsetof(DifficultyUIManager, killsExtendHuntDuration) == 0xb0, "DifficultyUIManager.killsExtendHuntDuration");
+static_assert(offsetof(DifficultyUIManager, roamingFrequency) == 0xb8, "DifficultyUIManager.roamingFrequency");
+static_assert(offsetof(DifficultyUIManager, ghostSpeed) == 0xc0, "DifficultyUIManager.ghostSpeed");
+static_assert(offsetof(DifficultyUIManager, ghostType) == 0xc8, "DifficultyUIManager.ghostType");
+static_assert(offsetof(DifficultyUIManager, setupTime) == 0xd0, "DifficultyUIManager.setupTime");
+static_assert(offsetof(DifficultyUIManager, weather) == 0xd8, "DifficultyUIManager.weather");
+static_assert(offsetof(DifficultyUIManager, amountOfDoorsOpen) == 0xe0, "DifficultyUIManager.amountOfDoorsOpen");
+static_assert(offsetof(DifficultyUIManager, amountOfHidingPlaces) == 0xe8, "DifficultyUIManager.amountOfHidingPlaces");
+static_assert(offsetof(DifficultyUIManager, sanityMonitor) == 0xf0, "DifficultyUIManager.sanityMonitor");
+static_assert(offsetof(DifficultyUIManager, activityMonitor) == 0xf8, "DifficultyUIManager.activityMonitor");
+static_assert(offsetof(DifficultyUIManager, fuseBoxVisibleOnMap) == 0x100, "DifficultyUIManager.fuseBoxVisibleOnMap");
+static_assert(offsetof(DifficultyUIManager, fuseBoxStartPower) == 0x108, "DifficultyUIManager.fuseBoxStartPower");
+static_assert(offsetof(DifficultyUIManager, cursedPossessionsQuantity) == 0x110, "DifficultyUIManager.cursedPossessionsQuantity");
+static_assert(offsetof(DifficultyUIManager, chosenCursedItems) == 0x118, "DifficultyUIManager.chosenCursedItems");
+static_assert(offsetof(DifficultyUIManager, view) == 0x120, "DifficultyUIManager.view");
+static_assert(offsetof(DifficultyUIManager, areYouSure) == 0x128, "DifficultyUIManager.areYouSure");
+static_assert(offsetof(DifficultyUIManager, leftArrow) == 0x130, "DifficultyUIManager.leftArrow");
+static_assert(offsetof(DifficultyUIManager, rightArrow) == 0x138, "DifficultyUIManager.rightArrow");
+static_assert(offsetof(DifficultyUIManager, amateurPresetButton) == 0x140, "DifficultyUIManager.amateurPresetButton");
+static_assert(offsetof(DifficultyUIManager, intermediatePresetButton) == 0x148, "DifficultyUIManager.intermediatePresetButton");
+static_assert(offsetof(DifficultyUIManager, professionalPresetButton) == 0x150, "DifficultyUIManager.professionalPresetButton");
+static_assert(offsetof(DifficultyUIManager, nightmarePresetButton) == 0x158, "DifficultyUIManager.nightmarePresetButton");
+static_assert(offsetof(DifficultyUIManager, insanityPresetButton) == 0x160, "DifficultyUIManager.insanityPresetButton");
+static_assert(offsetof(DifficultyUIManager, bronzePresetButton) == 0x168, "DifficultyUIManager.bronzePresetButton");
+static_assert(offsetof(DifficultyUIManager, silverPresetButton) == 0x170, "DifficultyUIManager.silverPresetButton");
+static_assert(offsetof(DifficultyUIManager, goldPresetButton) == 0x178, "DifficultyUIManager.goldPresetButton");
+static_assert(offsetof(DifficultyUIManager, playerToggle) == 0x180, "DifficultyUIManager.playerToggle");
+static_assert(offsetof(DifficultyUIManager, ghostToggle) == 0x188, "DifficultyUIManager.ghostToggle");
+static_assert(offsetof(DifficultyUIManager, contractToggle) == 0x190, "DifficultyUIManager.contractToggle");
+static_assert(offsetof(DifficultyUIManager, editButton) == 0x198, "DifficultyUIManager.editButton");
+static_assert(offsetof(DifficultyUIManager, randomiseButton) == 0x1a0, "DifficultyUIManager.randomiseButton");
+static_assert(offsetof(DifficultyUIManager, backButton) == 0x1a8, "DifficultyUIManager.backButton");
+static_assert(offsetof(DifficultyUIManager, custom1PresetButton) == 0x1b0, "DifficultyUIManager.custom1PresetButton");
+static_assert(offsetof(DifficultyUIManager, custom2PresetButton) == 0x1b8, "DifficultyUIManager.custom2PresetButton");
+static_assert(offsetof(DifficultyUIManager, custom3PresetButton) == 0x1c0, "DifficultyUIManager.custom3PresetButton");
+static_assert(offsetof(DifficultyUIManager, customDifficultyTitleInput) == 0x1c8, "DifficultyUIManager.customDifficultyTitleInput");
+static_assert(offsetof(DifficultyUIManager, legacyCustomTitleInput) == 0x1d0, "DifficultyUIManager.legacyCustomTitleInput");
+static_assert(offsetof(DifficultyUIManager, saveButton) == 0x1d8, "DifficultyUIManager.saveButton");
+static_assert(offsetof(DifficultyUIManager, customMultiplierText) == 0x1e0, "DifficultyUIManager.customMultiplierText");
+static_assert(offsetof(DifficultyUIManager, difficultyTitle) == 0x1e8, "DifficultyUIManager.difficultyTitle");
+static_assert(offsetof(DifficultyUIManager, difficultyDescription) == 0x1f0, "DifficultyUIManager.difficultyDescription");
+static_assert(offsetof(DifficultyUIManager, customDescriptionText) == 0x1f8, "DifficultyUIManager.customDescriptionText");
+static_assert(offsetof(DifficultyUIManager, challengeDescriptionText) == 0x200, "DifficultyUIManager.challengeDescriptionText");
+static_assert(offsetof(DifficultyUIManager, lockedObject) == 0x208, "DifficultyUIManager.lockedObject");
+static_assert(offsetof(DifficultyUIManager, lockedText) == 0x210, "DifficultyUIManager.lockedText");
+static_assert(offsetof(DifficultyUIManager, challengeObject) == 0x218, "DifficultyUIManager.challengeObject");
+static_assert(offsetof(DifficultyUIManager, eventSticker) == 0x220, "DifficultyUIManager.eventSticker");
+static_assert(offsetof(DifficultyUIManager, showChallengeSettingsButton) == 0x228, "DifficultyUIManager.showChallengeSettingsButton");
+static_assert(offsetof(DifficultyUIManager, field_230) == 0x230, "DifficultyUIManager.field_230");
+static_assert(offsetof(DifficultyUIManager, rewardMultiplierText) == 0x238, "DifficultyUIManager.rewardMultiplierText");
+static_assert(offsetof(DifficultyUIManager, apocalypseSticker) == 0x240, "DifficultyUIManager.apocalypseSticker");
+static_assert(offsetof(DifficultyUIManager, bronzeSticker) == 0x248, "DifficultyUIManager.bronzeSticker");
+static_assert(offsetof(DifficultyUIManager, silverSticker) == 0x250, "DifficultyUIManager.silverSticker");
+static_assert(offsetof(DifficultyUIManager, goldSticker) == 0x258, "DifficultyUIManager.goldSticker");
+static_assert(offsetof(DifficultyUIManager, noProgressSticker) == 0x260, "DifficultyUIManager.noProgressSticker");
+static_assert(offsetof(DifficultyUIManager, amateurDifficulty) == 0x268, "DifficultyUIManager.amateurDifficulty");
+static_assert(offsetof(DifficultyUIManager, intermediateDifficulty) == 0x270, "DifficultyUIManager.intermediateDifficulty");
+static_assert(offsetof(DifficultyUIManager, professionalDifficulty) == 0x278, "DifficultyUIManager.professionalDifficulty");
+static_assert(offsetof(DifficultyUIManager, nightmareDifficulty) == 0x280, "DifficultyUIManager.nightmareDifficulty");
+static_assert(offsetof(DifficultyUIManager, insanityDifficulty) == 0x288, "DifficultyUIManager.insanityDifficulty");
+static_assert(offsetof(DifficultyUIManager, bronzeDifficulty) == 0x290, "DifficultyUIManager.bronzeDifficulty");
+static_assert(offsetof(DifficultyUIManager, silverDifficulty) == 0x298, "DifficultyUIManager.silverDifficulty");
+static_assert(offsetof(DifficultyUIManager, goldDifficulty) == 0x2a0, "DifficultyUIManager.goldDifficulty");
+static_assert(offsetof(DifficultyUIManager, customDifficulties) == 0x2a8, "DifficultyUIManager.customDifficulties");
+static_assert(offsetof(DifficultyUIManager, field_2b0) == 0x2b0, "DifficultyUIManager.field_2b0");
+static_assert(offsetof(DifficultyUIManager, field_2b8) == 0x2b8, "DifficultyUIManager.field_2b8");
+static_assert(offsetof(DifficultyUIManager, field_2c0) == 0x2c0, "DifficultyUIManager.field_2c0");
+static_assert(offsetof(DifficultyUIManager, allGhostsData) == 0x2c8, "DifficultyUIManager.allGhostsData");
+static_assert(offsetof(DifficultyUIManager, oldMultiplier) == 0x2d0, "DifficultyUIManager.oldMultiplier");
+static_assert(offsetof(DifficultyUIManager, field_2d4) == 0x2d4, "DifficultyUIManager.field_2d4");
 
 }  // namespace pha::game

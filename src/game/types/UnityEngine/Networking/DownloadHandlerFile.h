@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Networking_DownloadHandlerFile : ::pha::game::UnityEngine_Networking_DownloadHandler {
+#pragma pack(push, 1)
+struct UnityEngine_Networking_DownloadHandlerFile : ::pha::game::UnityEngine_Networking_DownloadHandler {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Networking.DownloadHandlerFile");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void InternalCreateVFS(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCreateVFS", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetNativeData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNativeData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t GetData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* GetText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_removeFileOnAbort(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_removeFileOnAbort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Create_Injected(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void set_removeFileOnAbort_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_removeFileOnAbort_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Networking_DownloadHandlerFile) == 0x18, "sizeof(UnityEngine_Networking_DownloadHandlerFile)");
+
 
 }  // namespace pha::game

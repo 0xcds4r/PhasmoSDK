@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,30 +30,209 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_STPrefs : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::unity::Color redEditorTextColour;  // 0x18
-    ::pha::unity::Color activeSensorEditorColour;  // 0x28
-    ::pha::unity::Color signalBoundsColour;  // 0x38
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_STPrefs : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* redEditorTextColour;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* activeSensorEditorColour;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* signalBoundsColour;  // 0x38
+    uint8_t _pad_0x40[0x8];
     bool showEyeIconInSignal;  // 0x48
     uint8_t _pad_0x49[0x3];
-    ::pha::unity::Color rangeColour;  // 0x4c
-    ::pha::unity::Color castingRayColour;  // 0x5c
-    ::pha::unity::Color castingBlockedRayColour;  // 0x6c
-    ::pha::unity::Color castingShapeColour;  // 0x7c
-    ::pha::unity::Color rayHitNormalColour;  // 0x8c
-    ::pha::unity::Color losFovColour;  // 0x9c
-    uint8_t _pad_0xac[0x4];
-    Il2CppArray<::pha::unity::Color*>* rayVisibilityGradient;  // 0xb0
-    ::pha::unity::Color losRayBlockedColour;  // 0xb8
-    ::pha::unity::Color steeringVectorColour;  // 0xc8
-    ::pha::unity::Color dangerColour;  // 0xd8
-    ::pha::unity::Color interestColour;  // 0xe8
-    ::pha::unity::Color lowSpeedColour;  // 0xf8
-    ::pha::unity::Color collisionSpeedColour;  // 0x108
-    ::pha::unity::Color highSpeedColour;  // 0x118
-    ::pha::unity::Color decisionColour;  // 0x128
+    Il2CppObject* rangeColour;  // 0x4c
+    uint8_t _pad_0x54[0x8];
+    Il2CppObject* castingRayColour;  // 0x5c
+    uint8_t _pad_0x64[0x8];
+    Il2CppObject* castingBlockedRayColour;  // 0x6c
+    uint8_t _pad_0x74[0x8];
+    Il2CppObject* castingShapeColour;  // 0x7c
+    uint8_t _pad_0x84[0x8];
+    Il2CppObject* rayHitNormalColour;  // 0x8c
+    uint8_t _pad_0x94[0x8];
+    Il2CppObject* losFovColour;  // 0x9c
+    uint8_t _pad_0xa4[0xc];
+    Il2CppObject* rayVisibilityGradient;  // 0xb0
+    Il2CppObject* losRayBlockedColour;  // 0xb8
+    uint8_t _pad_0xc0[0x8];
+    Il2CppObject* steeringVectorColour;  // 0xc8
+    uint8_t _pad_0xd0[0x8];
+    Il2CppObject* dangerColour;  // 0xd8
+    uint8_t _pad_0xe0[0x8];
+    Il2CppObject* interestColour;  // 0xe8
+    uint8_t _pad_0xf0[0x8];
+    Il2CppObject* lowSpeedColour;  // 0xf8
+    uint8_t _pad_0x100[0x8];
+    Il2CppObject* collisionSpeedColour;  // 0x108
+    uint8_t _pad_0x110[0x8];
+    Il2CppObject* highSpeedColour;  // 0x118
+    uint8_t _pad_0x120[0x8];
+    Il2CppObject* decisionColour;  // 0x128
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.STPrefs");
+        return klass;
+    }
+    static Il2CppObject* get_CollisionSpeedColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CollisionSpeedColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_DangerColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DangerColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CastingBlockedRayColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CastingBlockedRayColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_RayVisibilityGradient() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RayVisibilityGradient", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_DecisionColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DecisionColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_RayHitNormalColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RayHitNormalColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_LowSpeedColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LowSpeedColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_ActiveSensorEditorColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ActiveSensorEditorColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_ShowEyeIconInSignal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShowEyeIconInSignal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_CastingShapeColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CastingShapeColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_LOSFovColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LOSFovColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_LOSRayBlockedColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LOSRayBlockedColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_InterestColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InterestColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_RedEditorTextColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RedEditorTextColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_RangeColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RangeColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CastingRayColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CastingRayColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_SignalBoundsColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SignalBoundsColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_SteeringVectorColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SteeringVectorColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_HighSpeedColour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HighSpeedColour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_STPrefs) == 0x138, "sizeof(Micosmo_SensorToolkit_STPrefs)");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, redEditorTextColour) == 0x18, "Micosmo_SensorToolkit_STPrefs.redEditorTextColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, activeSensorEditorColour) == 0x28, "Micosmo_SensorToolkit_STPrefs.activeSensorEditorColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, signalBoundsColour) == 0x38, "Micosmo_SensorToolkit_STPrefs.signalBoundsColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, showEyeIconInSignal) == 0x48, "Micosmo_SensorToolkit_STPrefs.showEyeIconInSignal");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, rangeColour) == 0x4c, "Micosmo_SensorToolkit_STPrefs.rangeColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, castingRayColour) == 0x5c, "Micosmo_SensorToolkit_STPrefs.castingRayColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, castingBlockedRayColour) == 0x6c, "Micosmo_SensorToolkit_STPrefs.castingBlockedRayColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, castingShapeColour) == 0x7c, "Micosmo_SensorToolkit_STPrefs.castingShapeColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, rayHitNormalColour) == 0x8c, "Micosmo_SensorToolkit_STPrefs.rayHitNormalColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, losFovColour) == 0x9c, "Micosmo_SensorToolkit_STPrefs.losFovColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, rayVisibilityGradient) == 0xb0, "Micosmo_SensorToolkit_STPrefs.rayVisibilityGradient");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, losRayBlockedColour) == 0xb8, "Micosmo_SensorToolkit_STPrefs.losRayBlockedColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, steeringVectorColour) == 0xc8, "Micosmo_SensorToolkit_STPrefs.steeringVectorColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, dangerColour) == 0xd8, "Micosmo_SensorToolkit_STPrefs.dangerColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, interestColour) == 0xe8, "Micosmo_SensorToolkit_STPrefs.interestColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, lowSpeedColour) == 0xf8, "Micosmo_SensorToolkit_STPrefs.lowSpeedColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, collisionSpeedColour) == 0x108, "Micosmo_SensorToolkit_STPrefs.collisionSpeedColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, highSpeedColour) == 0x118, "Micosmo_SensorToolkit_STPrefs.highSpeedColour");
+static_assert(offsetof(Micosmo_SensorToolkit_STPrefs, decisionColour) == 0x128, "Micosmo_SensorToolkit_STPrefs.decisionColour");
 
 }  // namespace pha::game

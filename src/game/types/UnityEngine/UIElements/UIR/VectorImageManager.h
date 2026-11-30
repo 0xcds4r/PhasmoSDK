@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_VectorImage__VectorImageRenderInfo_;
-struct UnityEngine_UIElements_AtlasBase;
-struct UnityEngine_UIElements_UIR_GradientRemapPool;
-struct UnityEngine_UIElements_UIR_GradientSettingsAtlas;
-struct UnityEngine_UIElements_UIR_VectorImageRenderInfoPool;
-
-struct alignas(8) UnityEngine_UIElements_UIR_VectorImageManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_AtlasBase* m_Atlas;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_VectorImage__VectorImageRenderInfo_* m_Registered;  // 0x18
-    ::pha::game::UnityEngine_UIElements_UIR_VectorImageRenderInfoPool* m_RenderInfoPool;  // 0x20
-    ::pha::game::UnityEngine_UIElements_UIR_GradientRemapPool* m_GradientRemapPool;  // 0x28
-    ::pha::game::UnityEngine_UIElements_UIR_GradientSettingsAtlas* m_GradientSettingsAtlas;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_VectorImageManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Atlas;  // 0x10
+    Il2CppObject* m_Registered;  // 0x18
+    Il2CppObject* m_RenderInfoPool;  // 0x20
+    Il2CppObject* m_GradientRemapPool;  // 0x28
+    Il2CppObject* m_GradientSettingsAtlas;  // 0x30
     bool m_LoggedExhaustedSettingsAtlas;  // 0x38
-    bool _disposed_k__BackingField;  // 0x39
-    uint8_t _tail_0x3a[0x6];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.VectorImageManager");
+        return klass;
+    }
+    Il2CppObject* get_atlas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Commit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Commit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* AddUser(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUser", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Register(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_VectorImageManager) == 0x40, "sizeof(UnityEngine_UIElements_UIR_VectorImageManager)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_VectorImageManager, m_Atlas) == 0x10, "UnityEngine_UIElements_UIR_VectorImageManager.m_Atlas");
+static_assert(offsetof(UnityEngine_UIElements_UIR_VectorImageManager, m_Registered) == 0x18, "UnityEngine_UIElements_UIR_VectorImageManager.m_Registered");
+static_assert(offsetof(UnityEngine_UIElements_UIR_VectorImageManager, m_RenderInfoPool) == 0x20, "UnityEngine_UIElements_UIR_VectorImageManager.m_RenderInfoPool");
+static_assert(offsetof(UnityEngine_UIElements_UIR_VectorImageManager, m_GradientRemapPool) == 0x28, "UnityEngine_UIElements_UIR_VectorImageManager.m_GradientRemapPool");
+static_assert(offsetof(UnityEngine_UIElements_UIR_VectorImageManager, m_GradientSettingsAtlas) == 0x30, "UnityEngine_UIElements_UIR_VectorImageManager.m_GradientSettingsAtlas");
+static_assert(offsetof(UnityEngine_UIElements_UIR_VectorImageManager, m_LoggedExhaustedSettingsAtlas) == 0x38, "UnityEngine_UIElements_UIR_VectorImageManager.m_LoggedExhaustedSettingsAtlas");
 
 }  // namespace pha::game

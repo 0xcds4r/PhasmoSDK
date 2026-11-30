@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_SubscriptionStatus_Platform_;
-
-struct alignas(8) Viveport_SubscriptionStatus : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_SubscriptionStatus_Platform_* _Platforms_k__BackingField;  // 0x10
-    int32_t _Type_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Viveport_SubscriptionStatus : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _Platforms_k__BackingField;  // 0x10
+    ::pha::game::SubscriptionStatus_TransactionType _Type_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Viveport.SubscriptionStatus");
+        return klass;
+    }
+    Il2CppObject* get_Platforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Platforms", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Platforms(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Platforms", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::SubscriptionStatus_TransactionType get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::SubscriptionStatus_TransactionType>(this);
+    }
+    void set_Type(::pha::game::SubscriptionStatus_TransactionType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Type", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Viveport_SubscriptionStatus) == 0x20, "sizeof(Viveport_SubscriptionStatus)");
+
 
 }  // namespace pha::game

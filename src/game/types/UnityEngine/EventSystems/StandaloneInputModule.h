@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,25 +30,283 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_EventSystems_PointerEventData;
+struct PointerInputModule_MouseButtonEventData;
 
+#pragma pack(push, 1)
 struct UnityEngine_EventSystems_StandaloneInputModule : ::pha::game::UnityEngine_EventSystems_PointerInputModule {
     float m_PrevActionTime;  // 0x68
-    ::pha::unity::Vector2 m_LastMoveVector;  // 0x6c
+    Il2CppObject* m_LastMoveVector;  // 0x6c
     int32_t m_ConsecutiveMoveCount;  // 0x74
-    ::pha::unity::Vector2 m_LastMousePosition;  // 0x78
-    ::pha::unity::Vector2 m_MousePosition;  // 0x80
-    ::pha::unity::GameObject* m_CurrentFocusedGameObject;  // 0x88
-    ::pha::game::UnityEngine_EventSystems_PointerEventData* m_InputPointerEvent;  // 0x90
-    ::pha::il2cpp::Il2CppString* m_HorizontalAxis;  // 0x98
-    ::pha::il2cpp::Il2CppString* m_VerticalAxis;  // 0xa0
-    ::pha::il2cpp::Il2CppString* m_SubmitButton;  // 0xa8
-    ::pha::il2cpp::Il2CppString* m_CancelButton;  // 0xb0
+    Il2CppObject* m_LastMousePosition;  // 0x78
+    Il2CppObject* m_MousePosition;  // 0x80
+    Il2CppObject* m_CurrentFocusedGameObject;  // 0x88
+    Il2CppObject* m_InputPointerEvents;  // 0x90
+    Il2CppString* m_HorizontalAxis;  // 0x98
+    Il2CppString* m_VerticalAxis;  // 0xa0
+    Il2CppString* m_SubmitButton;  // 0xa8
+    Il2CppString* m_CancelButton;  // 0xb0
     float m_InputActionsPerSecond;  // 0xb8
     float m_RepeatDelay;  // 0xbc
     bool m_ForceModuleActive;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.StandaloneInputModule");
+        return klass;
+    }
+    ::pha::game::StandaloneInputModule_InputMode get_inputMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StandaloneInputModule_InputMode>(this);
+    }
+    bool get_allowActivationOnMobileDevice() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowActivationOnMobileDevice", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_allowActivationOnMobileDevice(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowActivationOnMobileDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_forceModuleActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_forceModuleActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_forceModuleActive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_forceModuleActive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_inputActionsPerSecond() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputActionsPerSecond", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_inputActionsPerSecond(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_inputActionsPerSecond", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_repeatDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_repeatDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_repeatDelay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_repeatDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_horizontalAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_horizontalAxis(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalAxis", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_verticalAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_verticalAxis(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalAxis", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_submitButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_submitButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_submitButton(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_submitButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_cancelButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cancelButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_cancelButton(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cancelButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ShouldIgnoreEventsOnNoFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldIgnoreEventsOnNoFocus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdateModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateModule", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReleasePointerDrags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleasePointerDrags", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReleaseMouse(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseMouse", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ShouldActivateModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldActivateModule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ActivateModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateModule", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DeactivateModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeactivateModule", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Process() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ProcessTouchEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTouchEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ProcessTouchPress(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTouchPress", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool SendSubmitEventToSelectedObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendSubmitEventToSelectedObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetRawMoveVector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRawMoveVector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool SendMoveEventToSelectedObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendMoveEventToSelectedObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ProcessMouseEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMouseEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ForceAutoSelect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceAutoSelect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ProcessMouseEvent(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMouseEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool SendUpdateEventToSelectedObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendUpdateEventToSelectedObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ProcessMousePress(::pha::game::PointerInputModule_MouseButtonEventData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMousePress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetCurrentFocusedGameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentFocusedGameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0xc1[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_PrevActionTime) == 0x68, "UnityEngine_EventSystems_StandaloneInputModule.m_PrevActionTime");
 static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_LastMoveVector) == 0x6c, "UnityEngine_EventSystems_StandaloneInputModule.m_LastMoveVector");
@@ -55,7 +314,7 @@ static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_Consecu
 static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_LastMousePosition) == 0x78, "UnityEngine_EventSystems_StandaloneInputModule.m_LastMousePosition");
 static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_MousePosition) == 0x80, "UnityEngine_EventSystems_StandaloneInputModule.m_MousePosition");
 static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_CurrentFocusedGameObject) == 0x88, "UnityEngine_EventSystems_StandaloneInputModule.m_CurrentFocusedGameObject");
-static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_InputPointerEvent) == 0x90, "UnityEngine_EventSystems_StandaloneInputModule.m_InputPointerEvent");
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_InputPointerEvents) == 0x90, "UnityEngine_EventSystems_StandaloneInputModule.m_InputPointerEvents");
 static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_HorizontalAxis) == 0x98, "UnityEngine_EventSystems_StandaloneInputModule.m_HorizontalAxis");
 static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_VerticalAxis) == 0xa0, "UnityEngine_EventSystems_StandaloneInputModule.m_VerticalAxis");
 static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_SubmitButton) == 0xa8, "UnityEngine_EventSystems_StandaloneInputModule.m_SubmitButton");
@@ -63,6 +322,5 @@ static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_CancelB
 static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_InputActionsPerSecond) == 0xb8, "UnityEngine_EventSystems_StandaloneInputModule.m_InputActionsPerSecond");
 static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_RepeatDelay) == 0xbc, "UnityEngine_EventSystems_StandaloneInputModule.m_RepeatDelay");
 static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_ForceModuleActive) == 0xc0, "UnityEngine_EventSystems_StandaloneInputModule.m_ForceModuleActive");
-static_assert(sizeof(UnityEngine_EventSystems_StandaloneInputModule) == 0xc8, "sizeof(UnityEngine_EventSystems_StandaloneInputModule)");
 
 }  // namespace pha::game

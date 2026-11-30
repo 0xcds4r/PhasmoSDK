@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,46 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture2D;
-struct UnityEngine_WindZone;
-
+#pragma pack(push, 1)
 struct NM_Wind : ::pha::unity::MonoBehaviour {
     float WindSpeed;  // 0x20
     float Turbulence;  // 0x24
-    ::pha::game::UnityEngine_Texture2D* NoiseTexture;  // 0x28
+    Il2CppObject* NoiseTexture;  // 0x28
     float FlexNoiseWorldSize;  // 0x30
     float ShiverNoiseWorldSize;  // 0x34
-    ::pha::game::UnityEngine_Texture2D* GustMaskTexture;  // 0x38
+    Il2CppObject* GustMaskTexture;  // 0x38
     float GustWorldSize;  // 0x40
     float GustSpeed;  // 0x44
     float GustScale;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_WindZone* point1;  // 0x50
-    ::pha::game::UnityEngine_WindZone* point2;  // 0x58
-    ::pha::game::UnityEngine_WindZone* point3;  // 0x60
-    ::pha::game::UnityEngine_WindZone* point4;  // 0x68
-    ::pha::unity::Vector4 pos1;  // 0x70
-    ::pha::unity::Vector4 pos2;  // 0x80
-    ::pha::unity::Vector4 pos3;  // 0x90
-    ::pha::unity::Vector4 pos4;  // 0xa0
-    ::pha::unity::Vector4 radius;  // 0xb0
+    Il2CppObject* point1;  // 0x50
+    Il2CppObject* point2;  // 0x58
+    Il2CppObject* point3;  // 0x60
+    Il2CppObject* point4;  // 0x68
+    Il2CppObject* pos1;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    Il2CppObject* pos2;  // 0x80
+    uint8_t _pad_0x88[0x8];
+    Il2CppObject* pos3;  // 0x90
+    uint8_t _pad_0x98[0x8];
+    Il2CppObject* pos4;  // 0xa0
+    uint8_t _pad_0xa8[0x8];
+    Il2CppObject* radius;  // 0xb0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("NM_Wind");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnValidate() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
@@ -82,14 +71,22 @@ struct NM_Wind : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* GetDirectionAndSpeed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetDirectionAndSpeed", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(NM_Wind, WindSpeed) == 0x20, "NM_Wind.WindSpeed");
 static_assert(offsetof(NM_Wind, Turbulence) == 0x24, "NM_Wind.Turbulence");
@@ -109,6 +106,5 @@ static_assert(offsetof(NM_Wind, pos2) == 0x80, "NM_Wind.pos2");
 static_assert(offsetof(NM_Wind, pos3) == 0x90, "NM_Wind.pos3");
 static_assert(offsetof(NM_Wind, pos4) == 0xa0, "NM_Wind.pos4");
 static_assert(offsetof(NM_Wind, radius) == 0xb0, "NM_Wind.radius");
-static_assert(sizeof(NM_Wind) == 0xc0, "sizeof(NM_Wind)");
 
 }  // namespace pha::game

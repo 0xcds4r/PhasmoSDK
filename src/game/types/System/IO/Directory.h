@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Directory : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IO_Directory : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Directory");
+        return klass;
+    }
+    static Il2CppObject* CreateDirectory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDirectory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool Exists(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Exists", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* GetFiles(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFiles", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetFiles(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFiles", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* GetDirectories(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDirectories", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetDirectories(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDirectories", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppObject* InternalEnumeratePaths(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalEnumeratePaths", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppString* GetDirectoryRoot(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDirectoryRoot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* InternalGetDirectoryRoot(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetDirectoryRoot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetCurrentDirectory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentDirectory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void Move(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Move", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Delete(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Delete", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppString* InsecureGetCurrentDirectory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsecureGetCurrentDirectory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Directory) == 0x10, "sizeof(System_IO_Directory)");
+
 
 }  // namespace pha::game

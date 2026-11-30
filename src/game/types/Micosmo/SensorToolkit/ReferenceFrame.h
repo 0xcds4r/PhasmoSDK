@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Micosmo_SensorToolkit_ReferenceFrame {
-    ::pha::unity::Vector3 Forward;  // 0x0
-    ::pha::unity::Vector3 Right;  // 0xc
-    ::pha::unity::Vector3 Up;  // 0x18
+    Il2CppObject* Position;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* Forward;  // 0xc
+    uint8_t _pad_0x14[0x4];
+    Il2CppObject* Right;  // 0x18
+    uint8_t _pad_0x20[0x4];
+    Il2CppObject* Up;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.ReferenceFrame");
+        return klass;
+    }
+    static Il2CppObject* get_Identity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Identity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_ReferenceFrame) == 0x24, "sizeof(Micosmo_SensorToolkit_ReferenceFrame)");
+static_assert(offsetof(Micosmo_SensorToolkit_ReferenceFrame, Position) == 0x0, "Micosmo_SensorToolkit_ReferenceFrame.Position");
+static_assert(offsetof(Micosmo_SensorToolkit_ReferenceFrame, Forward) == 0xc, "Micosmo_SensorToolkit_ReferenceFrame.Forward");
+static_assert(offsetof(Micosmo_SensorToolkit_ReferenceFrame, Right) == 0x18, "Micosmo_SensorToolkit_ReferenceFrame.Right");
+static_assert(offsetof(Micosmo_SensorToolkit_ReferenceFrame, Up) == 0x24, "Micosmo_SensorToolkit_ReferenceFrame.Up");
 
 }  // namespace pha::game

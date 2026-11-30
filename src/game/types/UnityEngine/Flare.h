@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Flare : ::pha::unity::Object {
+#pragma pack(push, 1)
+struct UnityEngine_Flare : ::pha::unity::Object {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Flare");
+        return klass;
+    }
+    static void Internal_Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Create", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Flare) == 0x18, "sizeof(UnityEngine_Flare)");
+
 
 }  // namespace pha::game

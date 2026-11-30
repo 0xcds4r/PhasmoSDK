@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_RSAParameters : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* Exponent;  // 0x10
-    Il2CppArray<uint8_t>* Modulus;  // 0x18
-    Il2CppArray<uint8_t>* P;  // 0x20
-    Il2CppArray<uint8_t>* Q;  // 0x28
-    Il2CppArray<uint8_t>* DP;  // 0x30
-    Il2CppArray<uint8_t>* DQ;  // 0x38
-    Il2CppArray<uint8_t>* InverseQ;  // 0x40
-    Il2CppArray<uint8_t>* D;  // 0x48
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RSAParameters {
+    uint8_t Exponent;  // 0x0
+    uint8_t _pad_0x1[0x7];
+    uint8_t Modulus;  // 0x8
+    uint8_t _pad_0x9[0x7];
+    uint8_t P;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    uint8_t Q;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    uint8_t DP;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    uint8_t DQ;  // 0x28
+    uint8_t _pad_0x29[0x7];
+    uint8_t InverseQ;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    uint8_t D;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RSAParameters");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RSAParameters) == 0x50, "sizeof(System_Security_Cryptography_RSAParameters)");
+static_assert(offsetof(System_Security_Cryptography_RSAParameters, Exponent) == 0x0, "System_Security_Cryptography_RSAParameters.Exponent");
+static_assert(offsetof(System_Security_Cryptography_RSAParameters, Modulus) == 0x8, "System_Security_Cryptography_RSAParameters.Modulus");
+static_assert(offsetof(System_Security_Cryptography_RSAParameters, P) == 0x10, "System_Security_Cryptography_RSAParameters.P");
+static_assert(offsetof(System_Security_Cryptography_RSAParameters, Q) == 0x18, "System_Security_Cryptography_RSAParameters.Q");
+static_assert(offsetof(System_Security_Cryptography_RSAParameters, DP) == 0x20, "System_Security_Cryptography_RSAParameters.DP");
+static_assert(offsetof(System_Security_Cryptography_RSAParameters, DQ) == 0x28, "System_Security_Cryptography_RSAParameters.DQ");
+static_assert(offsetof(System_Security_Cryptography_RSAParameters, InverseQ) == 0x30, "System_Security_Cryptography_RSAParameters.InverseQ");
+static_assert(offsetof(System_Security_Cryptography_RSAParameters, D) == 0x38, "System_Security_Cryptography_RSAParameters.D");
 
 }  // namespace pha::game

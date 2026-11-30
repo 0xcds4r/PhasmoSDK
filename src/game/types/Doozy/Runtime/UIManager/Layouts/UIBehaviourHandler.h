@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,24 +28,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Coroutine;
-struct UnityEngine_Events_UnityAction;
-struct UnityEngine_RectTransform;
-struct UnityEngine_UI_LayoutGroup;
-
-struct alignas(8) Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
-    ::pha::game::UnityEngine_RectTransform* m_RectTransform;  // 0x20
-    ::pha::game::UnityEngine_UI_LayoutGroup* m_LayoutGroup;  // 0x28
-    ::pha::game::UnityEngine_Events_UnityAction* _onRectTransformDimensionsChanged_k__BackingField;  // 0x30
-    int32_t _lastDirty_k__BackingField;  // 0x38
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    int32_t field_38;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_Coroutine* _setDirtyCoroutine_k__BackingField;  // 0x40
-    int32_t _lastRefreshLayout_k__BackingField;  // 0x48
-    int32_t _activeChildCount_k__BackingField;  // 0x4c
-    bool _hasLayoutGroup_k__BackingField;  // 0x50
+    Il2CppObject* field_40;  // 0x40
+    int32_t field_48;  // 0x48
+    int32_t field_4c;  // 0x4c
+    bool field_50;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Layouts.UIBehaviourHandler");
+        return klass;
+    }
+    void SetDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_layoutGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layoutGroup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnRectTransformDimensionsChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRectTransformDimensionsChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ForceRebuildLayoutImmediate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceRebuildLayoutImmediate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RefreshLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_onRectTransformDimensionsChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onRectTransformDimensionsChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MarkLayoutForRebuild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkLayoutForRebuild", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_onRectTransformDimensionsChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onRectTransformDimensionsChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x51[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler) == 0x58, "sizeof(Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler, field_20) == 0x20, "Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler.field_20");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler, field_28) == 0x28, "Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler.field_28");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler, field_30) == 0x30, "Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler.field_30");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler, field_38) == 0x38, "Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler.field_38");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler, field_40) == 0x40, "Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler.field_40");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler, field_48) == 0x48, "Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler.field_48");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler, field_4c) == 0x4c, "Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler.field_4c");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler, field_50) == 0x50, "Doozy_Runtime_UIManager_Layouts_UIBehaviourHandler.field_50");
 
 }  // namespace pha::game

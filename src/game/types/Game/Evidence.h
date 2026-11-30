@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,35 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct PhotoValues;
-struct UnityEngine_Events_UnityEvent;
+struct MediaValues;
 
+#pragma pack(push, 1)
 struct Evidence : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::PhotoValues* photoValue;  // 0x28
-    bool hasAlreadyTakenPhoto;  // 0x30
-    bool resetTakenPhotoOnEnable;  // 0x31
-    uint8_t _pad_0x32[0x6];
-    ::pha::game::UnityEngine_Events_UnityEvent* OnPhotoTaken;  // 0x38
+    ::pha::game::MediaValues* photoValue;  // 0x28
+    bool resetTakenMediaOnEnable;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    Il2CppObject* OnMediaTaken;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* OnEvidenceReset;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Evidence");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void CaptureEvidence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CaptureEvidence", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveOnMediaTakenEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveOnMediaTakenEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SyncHasTakenPhoto(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncHasTakenPhoto", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -70,26 +79,76 @@ struct Evidence : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void TakenPhoto() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TakenPhoto", 0);
+    bool HasAlreadyTakenMedia() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasAlreadyTakenMedia", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasAlreadyTakenMedia(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasAlreadyTakenMedia", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SyncHasTakenPhoto() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncHasTakenPhoto", 0);
+    void RemoveOnEvidenceResetEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveOnEvidenceResetEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetEvidence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetEvidence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void AddOnEvidenceResetEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOnEvidenceResetEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CanBeCapturedByMedia(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanBeCapturedByMedia", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void AddOnMediaTakenEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOnMediaTakenEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Evidence, photoValue) == 0x28, "Evidence.photoValue");
-static_assert(offsetof(Evidence, hasAlreadyTakenPhoto) == 0x30, "Evidence.hasAlreadyTakenPhoto");
-static_assert(offsetof(Evidence, resetTakenPhotoOnEnable) == 0x31, "Evidence.resetTakenPhotoOnEnable");
-static_assert(offsetof(Evidence, OnPhotoTaken) == 0x38, "Evidence.OnPhotoTaken");
-static_assert(sizeof(Evidence) == 0x40, "sizeof(Evidence)");
+static_assert(offsetof(Evidence, resetTakenMediaOnEnable) == 0x30, "Evidence.resetTakenMediaOnEnable");
+static_assert(offsetof(Evidence, OnMediaTaken) == 0x38, "Evidence.OnMediaTaken");
+static_assert(offsetof(Evidence, field_40) == 0x40, "Evidence.field_40");
+static_assert(offsetof(Evidence, OnEvidenceReset) == 0x48, "Evidence.OnEvidenceReset");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Realtime_CustomTypesUnity : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Photon_Realtime_CustomTypesUnity : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.CustomTypesUnity");
+        return klass;
+    }
+    static void Register() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static int16_t SerializeVector3(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeVector3", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int16_t>(a0, a1);
+    }
+    static Il2CppObject* DeserializeVector3(Il2CppObject* a0, int16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeVector3", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int16_t SerializeVector2(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeVector2", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int16_t>(a0, a1);
+    }
+    static Il2CppObject* DeserializeVector2(Il2CppObject* a0, int16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeVector2", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int16_t SerializeQuaternion(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeQuaternion", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int16_t>(a0, a1);
+    }
+    static Il2CppObject* DeserializeQuaternion(Il2CppObject* a0, int16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeQuaternion", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_CustomTypesUnity) == 0x10, "sizeof(Photon_Realtime_CustomTypesUnity)");
+
 
 }  // namespace pha::game

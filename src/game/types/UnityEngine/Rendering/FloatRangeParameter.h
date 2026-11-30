@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/VolumeParameter_Vector2_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_FloatRangeParameter : ::pha::game::UnityEngine_Rendering_VolumeParameter_Vector2_ {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_FloatRangeParameter : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
     float min;  // 0x20
     float max;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.FloatRangeParameter");
+        return klass;
+    }
+    Il2CppObject* get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_value(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Interp(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Interp", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_FloatRangeParameter) == 0x28, "sizeof(UnityEngine_Rendering_FloatRangeParameter)");
+static_assert(offsetof(UnityEngine_Rendering_FloatRangeParameter, min) == 0x20, "UnityEngine_Rendering_FloatRangeParameter.min");
+static_assert(offsetof(UnityEngine_Rendering_FloatRangeParameter, max) == 0x24, "UnityEngine_Rendering_FloatRangeParameter.max");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/JournalController/Ghost.h"
+#include "game/types/Game/Ghost.h"
 
 namespace pha::game {
 
@@ -29,148 +30,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct CollectableItemDisplay;
+struct CollectableJournalItem;
 struct ControlsManager;
-struct GameGraphicsManager;
+struct EvidenceButton;
+struct EvidenceMediaDB;
+struct GhostButton;
+struct GhostCollection;
 struct JournalController_JournalTab;
+struct JournalEvidenceSyncController;
+struct JournalGhostSyncController;
+struct JournalRigController;
 struct Journal_PhotoPage;
-struct KeyInfo;
+struct LocalPCPlayer;
+struct LocalVRPlayer;
 struct PauseMenuController;
-struct Photon_Pun_PhotonView;
-struct Player;
 struct PlayersList;
-struct System_Collections_Generic_List_JournalController_Ghost_;
-struct System_Collections_Generic_List_evidenceType_;
-struct TMPro_TMP_InputField;
-struct TMPro_TMP_Text;
-struct TMPro_TextMeshProUGUI;
 struct ThreeStateButton;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Canvas;
-struct UnityEngine_UI_Image;
-struct UnityEngine_UI_InputField;
+struct VoiceRecognitionUI;
 
+#pragma pack(push, 1)
 struct JournalController : ::pha::unity::MonoBehaviour {
     ::pha::game::PauseMenuController* pauseMenuController;  // 0x20
     ::pha::game::PlayersList* playerList;  // 0x28
-    ::pha::unity::GameObject* content;  // 0x30
-    ::pha::unity::GameObject* pauseMenu;  // 0x38
-    ::pha::unity::GameObject* journalMenu;  // 0x40
-    ::pha::unity::GameObject* recentPlayersMenu;  // 0x48
-    ::pha::unity::GameObject* reportPage;  // 0x50
-    ::pha::game::GameGraphicsManager* graphicManager;  // 0x58
-    ::pha::game::Journal_PhotoPage* photoPage;  // 0x60
-    ::pha::game::UnityEngine_Canvas* canvas;  // 0x68
-    ::pha::unity::AudioSource* openSource;  // 0x70
-    ::pha::game::UnityEngine_AudioClip* openClip;  // 0x78
-    ::pha::game::UnityEngine_AudioClip* closeClip;  // 0x80
-    ::pha::game::UnityEngine_AudioClip* pauseFlip;  // 0x88
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* pageTurns;  // 0x90
-    bool isOpen;  // 0x98
-    bool isVRJournal;  // 0x99
-    uint8_t _pad_0x9a[0x2];
-    int32_t ghostPageIndex;  // 0x9c
-    Il2CppArray<::pha::unity::GameObject*>* pages;  // 0xa0
-    Il2CppArray<::pha::game::JournalController_JournalTab*>* journalTabs;  // 0xa8
-    Il2CppArray<::pha::game::JournalController_JournalTab*>* pauseMenuTabs;  // 0xb0
-    ::pha::unity::GameObject* left;  // 0xb8
-    ::pha::unity::GameObject* right;  // 0xc0
-    ::pha::game::TMPro_TextMeshProUGUI* leftPageNumber;  // 0xc8
-    ::pha::game::TMPro_TextMeshProUGUI* rightPageNumber;  // 0xd0
-    int32_t currentPageIndex;  // 0xd8
-    uint8_t _pad_0xdc[0x4];
-    ::pha::game::TMPro_TMP_InputField* reportInputField;  // 0xe0
-    ::pha::game::UnityEngine_UI_InputField* legacyReportInputField;  // 0xe8
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0xf0
-    ::pha::game::Player* player;  // 0xf8
-    ::pha::game::ControlsManager* controlsManager;  // 0x100
-    ::pha::game::TMPro_TextMeshProUGUI* caseNoText;  // 0x108
-    ::pha::game::TMPro_TextMeshProUGUI* ghostNameText;  // 0x110
-    ::pha::game::TMPro_TextMeshProUGUI* respondsToText;  // 0x118
-    ::pha::game::TMPro_TMP_Text* mainKeyText;  // 0x120
-    ::pha::game::TMPro_TMP_Text* secondaryKeyText;  // 0x128
-    ::pha::game::UnityEngine_UI_Image* mainKeyImage;  // 0x130
-    ::pha::game::UnityEngine_UI_Image* secondaryKeyImage;  // 0x138
-    ::pha::game::TMPro_TextMeshProUGUI* objective1;  // 0x140
-    ::pha::game::TMPro_TextMeshProUGUI* objective2;  // 0x148
-    ::pha::game::TMPro_TextMeshProUGUI* objective3;  // 0x150
-    Il2CppArray<::pha::game::UnityEngine_UI_Image*>* objectivesComplete;  // 0x158
-    Il2CppArray<::pha::game::ThreeStateButton*>* allGhostTypeButtons;  // 0x160
-    Il2CppArray<::pha::game::ThreeStateButton*>* allEvidenceTypeButtons;  // 0x168
-    ::pha::game::System_Collections_Generic_List_evidenceType_* selectedEvidence;  // 0x170
-    ::pha::game::System_Collections_Generic_List_evidenceType_* removedEvidence;  // 0x178
-    ::pha::game::System_Collections_Generic_List_JournalController_Ghost_* correctGhosts;  // 0x180
-    ::pha::game::System_Collections_Generic_List_JournalController_Ghost_* allGhosts;  // 0x188
-    ::pha::game::JournalController_Ghost selectedGhost;  // 0x190
-    bool hasGhostEvidence;  // 0x1b0
+    ::pha::game::JournalRigController* field_30;  // 0x30
+    Il2CppObject* content;  // 0x38
+    Il2CppObject* pauseMenu;  // 0x40
+    Il2CppObject* journalMenu;  // 0x48
+    Il2CppObject* recentPlayersMenu;  // 0x50
+    Il2CppObject* reportPage;  // 0x58
+    Il2CppObject* evidencePage;  // 0x60
+    ::pha::game::Journal_PhotoPage* photoPage;  // 0x68
+    Il2CppObject* gamepadCursor;  // 0x70
+    Il2CppObject* canvasRaycaster;  // 0x78
+    Il2CppObject* canvas;  // 0x80
+    Il2CppObject* openSource;  // 0x88
+    Il2CppObject* openClip;  // 0x90
+    Il2CppObject* closeClip;  // 0x98
+    Il2CppObject* pauseFlip;  // 0xa0
+    Il2CppObject* pageTurns;  // 0xa8
+    bool field_b0;  // 0xb0
+    uint8_t _pad_0xb1[0x3];
+    int32_t ghostPageIndex;  // 0xb4
+    Il2CppObject* pages;  // 0xb8
+    ::pha::game::JournalController_JournalTab* journalTabs;  // 0xc0
+    ::pha::game::JournalController_JournalTab* pauseMenuTabs;  // 0xc8
+    Il2CppObject* left;  // 0xd0
+    Il2CppObject* right;  // 0xd8
+    Il2CppObject* leftPageNumber;  // 0xe0
+    Il2CppObject* rightPageNumber;  // 0xe8
+    int32_t currentPageIndex;  // 0xf0
+    uint8_t _pad_0xf4[0x4];
+    Il2CppObject* reportInputField;  // 0xf8
+    Il2CppObject* legacyReportInputField;  // 0x100
+    Il2CppObject* view;  // 0x108
+    ::pha::game::LocalPCPlayer* field_110;  // 0x110
+    ::pha::game::ControlsManager* controlsManager;  // 0x118
+    ::pha::game::LocalVRPlayer* field_120;  // 0x120
+    Il2CppObject* caseNoText;  // 0x128
+    Il2CppObject* ghostNameText;  // 0x130
+    Il2CppObject* respondsToText;  // 0x138
+    ::pha::game::CollectableItemDisplay* collectableItems;  // 0x140
+    Il2CppObject* genderImage;  // 0x148
+    Il2CppObject* maleGenderImage;  // 0x150
+    Il2CppObject* femaleGenderImage;  // 0x158
+    Il2CppObject* objective1;  // 0x160
+    Il2CppObject* objective2;  // 0x168
+    Il2CppObject* objective3;  // 0x170
+    Il2CppObject* objectivesComplete;  // 0x178
+    Il2CppObject* objectivesFailed;  // 0x180
+    ::pha::game::EvidenceMediaDB* field_188;  // 0x188
+    ::pha::game::GhostCollection* allGhostsData;  // 0x190
+    ::pha::game::GhostButton* allGhostTypeButtons;  // 0x198
+    ::pha::game::EvidenceButton* allEvidenceTypeButtons;  // 0x1a0
+    ::pha::game::JournalEvidenceSyncController* field_1a8;  // 0x1a8
+    ::pha::game::JournalGhostSyncController* field_1b0;  // 0x1b0
+    Il2CppObject* field_1b8;  // 0x1b8
+    Il2CppObject* field_1c0;  // 0x1c0
+    Il2CppObject* field_1c8;  // 0x1c8
+    Il2CppObject* field_1d0;  // 0x1d0
+    ::pha::game::Ghost selectedGhost;  // 0x1d8
+    Il2CppObject* field_1f8;  // 0x1f8
+    Il2CppObject* field_200;  // 0x200
+    float field_208;  // 0x208
+    float field_20c;  // 0x20c
+    ::pha::game::VoiceRecognitionUI* field_210;  // 0x210
+    Il2CppObject* field_218;  // 0x218
+    Il2CppObject* field_220;  // 0x220
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("JournalController");
         return klass;
     }
+    void CompleteSideMission(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteSideMission", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InitOverviewPage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitOverviewPage", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnLanguageRefresh() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageRefresh", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CreateGhosts() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateGhosts", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OpenCloseJournal(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenCloseJournal", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OpenJournalPSVR2() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenJournalPSVR2", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateCanvasState(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCanvasState", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OpenOptions() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenOptions", 0);
         if (!method) {
             return;
         }
@@ -183,15 +142,36 @@ struct JournalController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void NextPage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("NextPage", 0);
+    void ScratchWrongEvidence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScratchWrongEvidence", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void PreviousPage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PreviousPage", 0);
+    void FilterOutEvidence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FilterOutEvidence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetGhostTypeButtons(::pha::game::ThreeStateButton* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetGhostTypeButtons", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnselectGhost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnselectGhost", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenEvidencePage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenEvidencePage", 0);
         if (!method) {
             return;
         }
@@ -204,6 +184,167 @@ struct JournalController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    ::pha::game::EvidenceButton* get_EvidenceButtons() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EvidenceButtons", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::EvidenceButton*>(this);
+    }
+    void PreviousTabButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreviousTabButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PreviousPauseMenuTabButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreviousPauseMenuTabButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenOptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenOptions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddCollectableItem(::pha::game::CollectableJournalItem* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCollectableItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveEvidence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveEvidence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SelectGhost(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectGhost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OpenJournalPSVR2(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenJournalPSVR2", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreviousPage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreviousPage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddEvidence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddEvidence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SyncOpenState(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncOpenState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PlayPageTurn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayPageTurn", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetGhostTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGhostTypes", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StateChangeSync(bool a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StateChangeSync", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void NextPage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextPage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isOpenOnPause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isOpenOnPause", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::GhostButton* get_GhostButtons() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GhostButtons", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::GhostButton*>(this);
+    }
+    void PageSync(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PageSync", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void HighlightGhostEvidence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HighlightGhostEvidence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSelectedTab() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSelectedTab", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d36__d23__d23__d2d__d2c__d31__d27__d34__d32__u__d2b__d1c__d23__d2a__d3b__d2f__d36__d38__d31_ GetGhostType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGhostType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d36__d23__d23__d2d__d2c__d31__d27__d34__d32__u__d2b__d1c__d23__d2a__d3b__d2f__d36__d38__d31_>(this);
+    }
     void GoToPage(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("GoToPage", {"UnityEngine.GameObject"});
         if (!method) {
@@ -211,15 +352,15 @@ struct JournalController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    int32_t GetCurrentTabIndex() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentTabIndex", 0);
+    void UpdateCanvasState(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCanvasState", 2);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<int32_t>(this);
+        method.Invoke<void>(this, a0, a1);
     }
-    void PreviousTabButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PreviousTabButton", 0);
+    void NextPauseMenuTabButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextPauseMenuTabButton", 0);
         if (!method) {
             return;
         }
@@ -232,171 +373,100 @@ struct JournalController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    int32_t GetCurrentPauseMenuTabIndex() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentPauseMenuTabIndex", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this);
-    }
-    void PreviousPauseMenuTabButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PreviousPauseMenuTabButton", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void NextPauseMenuTabButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("NextPauseMenuTabButton", 0);
+    void OpenCloseJournal(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenCloseJournal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FailSideMission(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FailSideMission", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void PlayPageTurn() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayPageTurn", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PageSync(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PageSync", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void AddKey(::pha::game::KeyInfo* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddKey", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CompleteSideMission(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CompleteSideMission", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    ::pha::game::GhostTraits_Type GetGhostType() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetGhostType", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::GhostTraits_Type>(this);
-    }
-    void SetGhostTypes() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetGhostTypes", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AddEvidence(::pha::game::evidenceType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddEvidence", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RemoveEvidence(::pha::game::evidenceType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveEvidence", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void FilterOutEvidence(::pha::game::evidenceType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FilterOutEvidence", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SelectGhost(::pha::game::GhostTraits_Type a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SelectGhost", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ScratchWrongEvidence() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ScratchWrongEvidence", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetGhostTypeButtons(::pha::game::ThreeStateButton* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetGhostTypeButtons", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    uint8_t _tail_0x1b1[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(JournalController, pauseMenuController) == 0x20, "JournalController.pauseMenuController");
 static_assert(offsetof(JournalController, playerList) == 0x28, "JournalController.playerList");
-static_assert(offsetof(JournalController, content) == 0x30, "JournalController.content");
-static_assert(offsetof(JournalController, pauseMenu) == 0x38, "JournalController.pauseMenu");
-static_assert(offsetof(JournalController, journalMenu) == 0x40, "JournalController.journalMenu");
-static_assert(offsetof(JournalController, recentPlayersMenu) == 0x48, "JournalController.recentPlayersMenu");
-static_assert(offsetof(JournalController, reportPage) == 0x50, "JournalController.reportPage");
-static_assert(offsetof(JournalController, graphicManager) == 0x58, "JournalController.graphicManager");
-static_assert(offsetof(JournalController, photoPage) == 0x60, "JournalController.photoPage");
-static_assert(offsetof(JournalController, canvas) == 0x68, "JournalController.canvas");
-static_assert(offsetof(JournalController, openSource) == 0x70, "JournalController.openSource");
-static_assert(offsetof(JournalController, openClip) == 0x78, "JournalController.openClip");
-static_assert(offsetof(JournalController, closeClip) == 0x80, "JournalController.closeClip");
-static_assert(offsetof(JournalController, pauseFlip) == 0x88, "JournalController.pauseFlip");
-static_assert(offsetof(JournalController, pageTurns) == 0x90, "JournalController.pageTurns");
-static_assert(offsetof(JournalController, isOpen) == 0x98, "JournalController.isOpen");
-static_assert(offsetof(JournalController, isVRJournal) == 0x99, "JournalController.isVRJournal");
-static_assert(offsetof(JournalController, ghostPageIndex) == 0x9c, "JournalController.ghostPageIndex");
-static_assert(offsetof(JournalController, pages) == 0xa0, "JournalController.pages");
-static_assert(offsetof(JournalController, journalTabs) == 0xa8, "JournalController.journalTabs");
-static_assert(offsetof(JournalController, pauseMenuTabs) == 0xb0, "JournalController.pauseMenuTabs");
-static_assert(offsetof(JournalController, left) == 0xb8, "JournalController.left");
-static_assert(offsetof(JournalController, right) == 0xc0, "JournalController.right");
-static_assert(offsetof(JournalController, leftPageNumber) == 0xc8, "JournalController.leftPageNumber");
-static_assert(offsetof(JournalController, rightPageNumber) == 0xd0, "JournalController.rightPageNumber");
-static_assert(offsetof(JournalController, currentPageIndex) == 0xd8, "JournalController.currentPageIndex");
-static_assert(offsetof(JournalController, reportInputField) == 0xe0, "JournalController.reportInputField");
-static_assert(offsetof(JournalController, legacyReportInputField) == 0xe8, "JournalController.legacyReportInputField");
-static_assert(offsetof(JournalController, view) == 0xf0, "JournalController.view");
-static_assert(offsetof(JournalController, player) == 0xf8, "JournalController.player");
-static_assert(offsetof(JournalController, controlsManager) == 0x100, "JournalController.controlsManager");
-static_assert(offsetof(JournalController, caseNoText) == 0x108, "JournalController.caseNoText");
-static_assert(offsetof(JournalController, ghostNameText) == 0x110, "JournalController.ghostNameText");
-static_assert(offsetof(JournalController, respondsToText) == 0x118, "JournalController.respondsToText");
-static_assert(offsetof(JournalController, mainKeyText) == 0x120, "JournalController.mainKeyText");
-static_assert(offsetof(JournalController, secondaryKeyText) == 0x128, "JournalController.secondaryKeyText");
-static_assert(offsetof(JournalController, mainKeyImage) == 0x130, "JournalController.mainKeyImage");
-static_assert(offsetof(JournalController, secondaryKeyImage) == 0x138, "JournalController.secondaryKeyImage");
-static_assert(offsetof(JournalController, objective1) == 0x140, "JournalController.objective1");
-static_assert(offsetof(JournalController, objective2) == 0x148, "JournalController.objective2");
-static_assert(offsetof(JournalController, objective3) == 0x150, "JournalController.objective3");
-static_assert(offsetof(JournalController, objectivesComplete) == 0x158, "JournalController.objectivesComplete");
-static_assert(offsetof(JournalController, allGhostTypeButtons) == 0x160, "JournalController.allGhostTypeButtons");
-static_assert(offsetof(JournalController, allEvidenceTypeButtons) == 0x168, "JournalController.allEvidenceTypeButtons");
-static_assert(offsetof(JournalController, selectedEvidence) == 0x170, "JournalController.selectedEvidence");
-static_assert(offsetof(JournalController, removedEvidence) == 0x178, "JournalController.removedEvidence");
-static_assert(offsetof(JournalController, correctGhosts) == 0x180, "JournalController.correctGhosts");
-static_assert(offsetof(JournalController, allGhosts) == 0x188, "JournalController.allGhosts");
-static_assert(offsetof(JournalController, selectedGhost) == 0x190, "JournalController.selectedGhost");
-static_assert(offsetof(JournalController, hasGhostEvidence) == 0x1b0, "JournalController.hasGhostEvidence");
-static_assert(sizeof(JournalController) == 0x1b8, "sizeof(JournalController)");
+static_assert(offsetof(JournalController, field_30) == 0x30, "JournalController.field_30");
+static_assert(offsetof(JournalController, content) == 0x38, "JournalController.content");
+static_assert(offsetof(JournalController, pauseMenu) == 0x40, "JournalController.pauseMenu");
+static_assert(offsetof(JournalController, journalMenu) == 0x48, "JournalController.journalMenu");
+static_assert(offsetof(JournalController, recentPlayersMenu) == 0x50, "JournalController.recentPlayersMenu");
+static_assert(offsetof(JournalController, reportPage) == 0x58, "JournalController.reportPage");
+static_assert(offsetof(JournalController, evidencePage) == 0x60, "JournalController.evidencePage");
+static_assert(offsetof(JournalController, photoPage) == 0x68, "JournalController.photoPage");
+static_assert(offsetof(JournalController, gamepadCursor) == 0x70, "JournalController.gamepadCursor");
+static_assert(offsetof(JournalController, canvasRaycaster) == 0x78, "JournalController.canvasRaycaster");
+static_assert(offsetof(JournalController, canvas) == 0x80, "JournalController.canvas");
+static_assert(offsetof(JournalController, openSource) == 0x88, "JournalController.openSource");
+static_assert(offsetof(JournalController, openClip) == 0x90, "JournalController.openClip");
+static_assert(offsetof(JournalController, closeClip) == 0x98, "JournalController.closeClip");
+static_assert(offsetof(JournalController, pauseFlip) == 0xa0, "JournalController.pauseFlip");
+static_assert(offsetof(JournalController, pageTurns) == 0xa8, "JournalController.pageTurns");
+static_assert(offsetof(JournalController, field_b0) == 0xb0, "JournalController.field_b0");
+static_assert(offsetof(JournalController, ghostPageIndex) == 0xb4, "JournalController.ghostPageIndex");
+static_assert(offsetof(JournalController, pages) == 0xb8, "JournalController.pages");
+static_assert(offsetof(JournalController, journalTabs) == 0xc0, "JournalController.journalTabs");
+static_assert(offsetof(JournalController, pauseMenuTabs) == 0xc8, "JournalController.pauseMenuTabs");
+static_assert(offsetof(JournalController, left) == 0xd0, "JournalController.left");
+static_assert(offsetof(JournalController, right) == 0xd8, "JournalController.right");
+static_assert(offsetof(JournalController, leftPageNumber) == 0xe0, "JournalController.leftPageNumber");
+static_assert(offsetof(JournalController, rightPageNumber) == 0xe8, "JournalController.rightPageNumber");
+static_assert(offsetof(JournalController, currentPageIndex) == 0xf0, "JournalController.currentPageIndex");
+static_assert(offsetof(JournalController, reportInputField) == 0xf8, "JournalController.reportInputField");
+static_assert(offsetof(JournalController, legacyReportInputField) == 0x100, "JournalController.legacyReportInputField");
+static_assert(offsetof(JournalController, view) == 0x108, "JournalController.view");
+static_assert(offsetof(JournalController, field_110) == 0x110, "JournalController.field_110");
+static_assert(offsetof(JournalController, controlsManager) == 0x118, "JournalController.controlsManager");
+static_assert(offsetof(JournalController, field_120) == 0x120, "JournalController.field_120");
+static_assert(offsetof(JournalController, caseNoText) == 0x128, "JournalController.caseNoText");
+static_assert(offsetof(JournalController, ghostNameText) == 0x130, "JournalController.ghostNameText");
+static_assert(offsetof(JournalController, respondsToText) == 0x138, "JournalController.respondsToText");
+static_assert(offsetof(JournalController, collectableItems) == 0x140, "JournalController.collectableItems");
+static_assert(offsetof(JournalController, genderImage) == 0x148, "JournalController.genderImage");
+static_assert(offsetof(JournalController, maleGenderImage) == 0x150, "JournalController.maleGenderImage");
+static_assert(offsetof(JournalController, femaleGenderImage) == 0x158, "JournalController.femaleGenderImage");
+static_assert(offsetof(JournalController, objective1) == 0x160, "JournalController.objective1");
+static_assert(offsetof(JournalController, objective2) == 0x168, "JournalController.objective2");
+static_assert(offsetof(JournalController, objective3) == 0x170, "JournalController.objective3");
+static_assert(offsetof(JournalController, objectivesComplete) == 0x178, "JournalController.objectivesComplete");
+static_assert(offsetof(JournalController, objectivesFailed) == 0x180, "JournalController.objectivesFailed");
+static_assert(offsetof(JournalController, field_188) == 0x188, "JournalController.field_188");
+static_assert(offsetof(JournalController, allGhostsData) == 0x190, "JournalController.allGhostsData");
+static_assert(offsetof(JournalController, allGhostTypeButtons) == 0x198, "JournalController.allGhostTypeButtons");
+static_assert(offsetof(JournalController, allEvidenceTypeButtons) == 0x1a0, "JournalController.allEvidenceTypeButtons");
+static_assert(offsetof(JournalController, field_1a8) == 0x1a8, "JournalController.field_1a8");
+static_assert(offsetof(JournalController, field_1b0) == 0x1b0, "JournalController.field_1b0");
+static_assert(offsetof(JournalController, field_1b8) == 0x1b8, "JournalController.field_1b8");
+static_assert(offsetof(JournalController, field_1c0) == 0x1c0, "JournalController.field_1c0");
+static_assert(offsetof(JournalController, field_1c8) == 0x1c8, "JournalController.field_1c8");
+static_assert(offsetof(JournalController, field_1d0) == 0x1d0, "JournalController.field_1d0");
+static_assert(offsetof(JournalController, selectedGhost) == 0x1d8, "JournalController.selectedGhost");
+static_assert(offsetof(JournalController, field_1f8) == 0x1f8, "JournalController.field_1f8");
+static_assert(offsetof(JournalController, field_200) == 0x200, "JournalController.field_200");
+static_assert(offsetof(JournalController, field_208) == 0x208, "JournalController.field_208");
+static_assert(offsetof(JournalController, field_20c) == 0x20c, "JournalController.field_20c");
+static_assert(offsetof(JournalController, field_210) == 0x210, "JournalController.field_210");
+static_assert(offsetof(JournalController, field_218) == 0x218, "JournalController.field_218");
+static_assert(offsetof(JournalController, field_220) == 0x220, "JournalController.field_220");
 
 }  // namespace pha::game

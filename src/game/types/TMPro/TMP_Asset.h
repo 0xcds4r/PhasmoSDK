@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,105 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) TMPro_TMP_Asset : ::pha::game::UnityEngine_ScriptableObject {
-    int32_t m_InstanceID;  // 0x18
-    int32_t hashCode;  // 0x1c
-    ::pha::game::UnityEngine_Material* material;  // 0x20
-    int32_t materialHashCode;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct TMPro_TMP_Asset : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppString* m_Version;  // 0x18
+    int32_t m_InstanceID;  // 0x20
+    int32_t m_HashCode;  // 0x24
+    Il2CppObject* m_FaceInfo;  // 0x28
+    uint8_t _pad_0x30[0x58];
+    Il2CppObject* m_Material;  // 0x88
+    int32_t m_MaterialHashCode;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_Asset");
+        return klass;
+    }
+    Il2CppString* get_version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_version(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_version", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_instanceID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instanceID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_hashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_hashCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hashCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_faceInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_faceInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_faceInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_faceInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_material() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_material", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_material(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_material", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_materialHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_materialHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_materialHashCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_materialHashCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x94[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_Asset) == 0x30, "sizeof(TMPro_TMP_Asset)");
+static_assert(offsetof(TMPro_TMP_Asset, m_Version) == 0x18, "TMPro_TMP_Asset.m_Version");
+static_assert(offsetof(TMPro_TMP_Asset, m_InstanceID) == 0x20, "TMPro_TMP_Asset.m_InstanceID");
+static_assert(offsetof(TMPro_TMP_Asset, m_HashCode) == 0x24, "TMPro_TMP_Asset.m_HashCode");
+static_assert(offsetof(TMPro_TMP_Asset, m_FaceInfo) == 0x28, "TMPro_TMP_Asset.m_FaceInfo");
+static_assert(offsetof(TMPro_TMP_Asset, m_Material) == 0x88, "TMPro_TMP_Asset.m_Material");
+static_assert(offsetof(TMPro_TMP_Asset, m_MaterialHashCode) == 0x90, "TMPro_TMP_Asset.m_MaterialHashCode");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,46 +28,503 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FullBodyBipedIK;
-struct RootMotion_FinalIK_InteractionEffector;
-struct RootMotion_FinalIK_InteractionLookAt;
-struct RootMotion_FinalIK_InteractionSystem_InteractionDelegate;
-struct RootMotion_FinalIK_InteractionSystem_InteractionEventDelegate;
-struct System_Collections_Generic_List_InteractionTrigger_;
-struct System_Collections_Generic_List_int_;
+struct InteractionSystem_InteractionDelegate;
+struct InteractionSystem_InteractionEventDelegate;
+struct InteractionTrigger_Range;
 
-struct alignas(8) RootMotion_FinalIK_InteractionSystem : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* targetTag;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_InteractionSystem : ::pha::unity::MonoBehaviour {
+    Il2CppString* targetTag;  // 0x20
     float fadeInTime;  // 0x28
     float speed;  // 0x2c
-    float resetToDefaultsSpeed;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::unity::Collider* characterCollider;  // 0x38
-    ::pha::unity::Transform* FPSCamera;  // 0x40
-    ::pha::unity::LayerMask camRaycastLayers;  // 0x48
-    float camRaycastDistance;  // 0x4c
-    ::pha::game::System_Collections_Generic_List_InteractionTrigger_* _triggersInRange_k__BackingField;  // 0x50
-    ::pha::game::System_Collections_Generic_List_InteractionTrigger_* inContact;  // 0x58
-    ::pha::game::System_Collections_Generic_List_int_* bestRangeIndexes;  // 0x60
-    ::pha::game::RootMotion_FinalIK_InteractionSystem_InteractionDelegate* OnInteractionStart;  // 0x68
-    ::pha::game::RootMotion_FinalIK_InteractionSystem_InteractionDelegate* OnInteractionPause;  // 0x70
-    ::pha::game::RootMotion_FinalIK_InteractionSystem_InteractionDelegate* OnInteractionPickUp;  // 0x78
-    ::pha::game::RootMotion_FinalIK_InteractionSystem_InteractionDelegate* OnInteractionResume;  // 0x80
-    ::pha::game::RootMotion_FinalIK_InteractionSystem_InteractionDelegate* OnInteractionStop;  // 0x88
-    ::pha::game::RootMotion_FinalIK_InteractionSystem_InteractionEventDelegate* OnInteractionEvent;  // 0x90
-    ::pha::unity::RaycastHit raycastHit;  // 0x98
-    uint8_t _pad_0xc4[0x4];
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* fullBody;  // 0xc8
-    ::pha::game::RootMotion_FinalIK_InteractionLookAt* lookAt;  // 0xd0
-    Il2CppArray<::pha::game::RootMotion_FinalIK_InteractionEffector*>* interactionEffectors;  // 0xd8
-    bool _initiated_k__BackingField;  // 0xe0
-    uint8_t _pad_0xe1[0x7];
-    ::pha::unity::Collider* lastCollider;  // 0xe8
-    ::pha::unity::Collider* c;  // 0xf0
+    float switchInteractionSpeed;  // 0x30
+    float resetToDefaultsSpeed;  // 0x34
+    Il2CppObject* characterCollider;  // 0x38
+    Il2CppObject* FPSCamera;  // 0x40
+    Il2CppObject* camRaycastLayers;  // 0x48
+    float camRaycastDistance() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
+    uint8_t _pad_0x50[0x8];
+    Il2CppObject* inContact;  // 0x58
+    Il2CppObject* bestRangeIndexes;  // 0x60
+    ::pha::game::InteractionSystem_InteractionDelegate* OnInteractionStart;  // 0x68
+    ::pha::game::InteractionSystem_InteractionDelegate* OnInteractionPause;  // 0x70
+    ::pha::game::InteractionSystem_InteractionDelegate* OnInteractionPickUp;  // 0x78
+    ::pha::game::InteractionSystem_InteractionDelegate* OnInteractionResume;  // 0x80
+    ::pha::game::InteractionSystem_InteractionDelegate* OnInteractionStop;  // 0x88
+    ::pha::game::InteractionSystem_InteractionEventDelegate* OnInteractionEvent;  // 0x90
+    Il2CppObject* raycastHit;  // 0x98
+    uint8_t _pad_0xa0[0x28];
+    Il2CppObject* fullBody;  // 0xc8
+    Il2CppObject* lookAt;  // 0xd0
+    Il2CppObject* interactionEffectors;  // 0xd8
+    uint8_t _pad_0xe0[0x8];
+    Il2CppObject* lastCollider;  // 0xe8
+    Il2CppObject* c;  // 0xf0
     float lastTime;  // 0xf8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.InteractionSystem");
+        return klass;
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTutorial1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial1", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTutorial2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial2", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTutorial3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial3", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTutorial4() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial4", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SupportGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ASThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ASThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_inInteraction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inInteraction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsInInteraction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInInteraction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsPaused(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPaused", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsPaused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPaused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsInSync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInSync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool StartInteraction(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartInteraction", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool StartInteractionWithClosestTarget(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartInteractionWithClosestTarget", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    int32_t GetClosestTargetIndex(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClosestTargetIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    bool StartInteraction(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartInteraction", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool PauseInteraction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PauseInteraction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ResumeInteraction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResumeInteraction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool StopInteraction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopInteraction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void PauseAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PauseAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResumeAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResumeAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetInteractionObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInteractionObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    float GetProgress(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProgress", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetMinActiveProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMinActiveProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool TriggerInteraction(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerInteraction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    ::pha::game::InteractionTrigger_Range* GetClosestInteractionRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClosestInteractionRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InteractionTrigger_Range*>(this);
+    }
+    Il2CppObject* GetClosestInteractionObjectInRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClosestInteractionObjectInRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetClosestInteractionTargetInRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClosestInteractionTargetInRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetClosestInteractionObjectsInRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClosestInteractionObjectsInRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetClosestInteractionTargetsInRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClosestInteractionTargetsInRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool TriggerEffectorsReady(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerEffectorsReady", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    ::pha::game::InteractionTrigger_Range* GetTriggerRange(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTriggerRange", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InteractionTrigger_Range*>(this, a0);
+    }
+    int32_t GetClosestTriggerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClosestTriggerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void StoreDefaults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaults", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_ik() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ik", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ik(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ik", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_triggersInRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_triggersInRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_triggersInRange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_triggersInRange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_initiated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_initiated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_initiated(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_initiated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InteractionPause(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InteractionPause", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InteractionResume(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InteractionResume", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InteractionStop(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InteractionStop", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LookAtInteraction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookAtInteraction", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnTriggerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTriggerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ContactIsInRange(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContactIsInRange", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Raycasting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycasting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTriggerEventBroadcasting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTriggerEventBroadcasting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateEffectors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateEffectors", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPreFBBIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPreFBBIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPostFBBIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostFBBIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsValid(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TriggerIndexIsValid(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerIndexIsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
     uint8_t _tail_0xfc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_InteractionSystem) == 0x100, "sizeof(RootMotion_FinalIK_InteractionSystem)");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, targetTag) == 0x20, "RootMotion_FinalIK_InteractionSystem.targetTag");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, fadeInTime) == 0x28, "RootMotion_FinalIK_InteractionSystem.fadeInTime");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, speed) == 0x2c, "RootMotion_FinalIK_InteractionSystem.speed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, switchInteractionSpeed) == 0x30, "RootMotion_FinalIK_InteractionSystem.switchInteractionSpeed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, resetToDefaultsSpeed) == 0x34, "RootMotion_FinalIK_InteractionSystem.resetToDefaultsSpeed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, characterCollider) == 0x38, "RootMotion_FinalIK_InteractionSystem.characterCollider");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, FPSCamera) == 0x40, "RootMotion_FinalIK_InteractionSystem.FPSCamera");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, camRaycastLayers) == 0x48, "RootMotion_FinalIK_InteractionSystem.camRaycastLayers");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, inContact) == 0x58, "RootMotion_FinalIK_InteractionSystem.inContact");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, bestRangeIndexes) == 0x60, "RootMotion_FinalIK_InteractionSystem.bestRangeIndexes");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, OnInteractionStart) == 0x68, "RootMotion_FinalIK_InteractionSystem.OnInteractionStart");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, OnInteractionPause) == 0x70, "RootMotion_FinalIK_InteractionSystem.OnInteractionPause");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, OnInteractionPickUp) == 0x78, "RootMotion_FinalIK_InteractionSystem.OnInteractionPickUp");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, OnInteractionResume) == 0x80, "RootMotion_FinalIK_InteractionSystem.OnInteractionResume");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, OnInteractionStop) == 0x88, "RootMotion_FinalIK_InteractionSystem.OnInteractionStop");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, OnInteractionEvent) == 0x90, "RootMotion_FinalIK_InteractionSystem.OnInteractionEvent");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, raycastHit) == 0x98, "RootMotion_FinalIK_InteractionSystem.raycastHit");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, fullBody) == 0xc8, "RootMotion_FinalIK_InteractionSystem.fullBody");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, lookAt) == 0xd0, "RootMotion_FinalIK_InteractionSystem.lookAt");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, interactionEffectors) == 0xd8, "RootMotion_FinalIK_InteractionSystem.interactionEffectors");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, lastCollider) == 0xe8, "RootMotion_FinalIK_InteractionSystem.lastCollider");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, c) == 0xf0, "RootMotion_FinalIK_InteractionSystem.c");
+static_assert(offsetof(RootMotion_FinalIK_InteractionSystem, lastTime) == 0xf8, "RootMotion_FinalIK_InteractionSystem.lastTime");
 
 }  // namespace pha::game

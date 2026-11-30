@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,139 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FullBodyBipedIK;
-struct RootMotion_FinalIK_GrounderFBBIK_SpineEffector;
+struct GrounderFBBIK_SpineEffector;
+struct Grounding_Leg;
 
-struct alignas(8) RootMotion_FinalIK_GrounderFBBIK : ::pha::game::RootMotion_FinalIK_Grounder {
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x50
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_GrounderFBBIK : ::pha::game::RootMotion_FinalIK_Grounder {
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* ik;  // 0x50
     float spineBend;  // 0x58
     float spineSpeed;  // 0x5c
-    Il2CppArray<::pha::game::RootMotion_FinalIK_GrounderFBBIK_SpineEffector*>* spine;  // 0x60
-    Il2CppArray<::pha::unity::Transform*>* feet;  // 0x68
-    ::pha::unity::Vector3 spineOffset;  // 0x70
+    ::pha::game::GrounderFBBIK_SpineEffector* spine;  // 0x60
+    Il2CppObject* feet;  // 0x68
+    Il2CppObject* spineOffset;  // 0x70
+    uint8_t _pad_0x78[0x4];
     bool firstSolve;  // 0x7c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.GrounderFBBIK");
+        return klass;
+    }
+    void OpenTutorial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reinitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reinitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsReadyToInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReadyToInitiate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Initiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSolverUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSolverUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLegIK(Il2CppObject* a0, ::pha::game::Grounding_Leg* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLegIK", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPostSolverUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostSolverUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x7d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_GrounderFBBIK) == 0x80, "sizeof(RootMotion_FinalIK_GrounderFBBIK)");
+static_assert(offsetof(RootMotion_FinalIK_GrounderFBBIK, ik) == 0x50, "RootMotion_FinalIK_GrounderFBBIK.ik");
+static_assert(offsetof(RootMotion_FinalIK_GrounderFBBIK, spineBend) == 0x58, "RootMotion_FinalIK_GrounderFBBIK.spineBend");
+static_assert(offsetof(RootMotion_FinalIK_GrounderFBBIK, spineSpeed) == 0x5c, "RootMotion_FinalIK_GrounderFBBIK.spineSpeed");
+static_assert(offsetof(RootMotion_FinalIK_GrounderFBBIK, spine) == 0x60, "RootMotion_FinalIK_GrounderFBBIK.spine");
+static_assert(offsetof(RootMotion_FinalIK_GrounderFBBIK, feet) == 0x68, "RootMotion_FinalIK_GrounderFBBIK.feet");
+static_assert(offsetof(RootMotion_FinalIK_GrounderFBBIK, spineOffset) == 0x70, "RootMotion_FinalIK_GrounderFBBIK.spineOffset");
+static_assert(offsetof(RootMotion_FinalIK_GrounderFBBIK, firstSolve) == 0x7c, "RootMotion_FinalIK_GrounderFBBIK.firstSolve");
 
 }  // namespace pha::game

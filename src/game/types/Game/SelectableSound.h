@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,49 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Components_UIButton;
-struct Doozy_Runtime_UIManager_Components_UIToggle;
 struct HoverEvent;
-struct UnityEngine_AudioClip;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Toggle;
 
+#pragma pack(push, 1)
 struct SelectableSound : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::UnityEngine_UI_Button*>* allButtons;  // 0x20
-    Il2CppArray<::pha::game::Doozy_Runtime_UIManager_Components_UIButton*>* allUIButtons;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_UI_Toggle*>* allToggles;  // 0x30
-    Il2CppArray<::pha::game::Doozy_Runtime_UIManager_Components_UIToggle*>* allUIToggles;  // 0x38
-    Il2CppArray<::pha::game::HoverEvent*>* allHoverEvents;  // 0x40
-    ::pha::unity::AudioSource* audioSource;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* clickSounds;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* hoverSounds;  // 0x58
+    bool manuallyCallEventRegistration;  // 0x20
+    bool field_21;  // 0x21
+    uint8_t _pad_0x22[0x6];
+    Il2CppObject* allButtons;  // 0x28
+    Il2CppObject* allUIButtons;  // 0x30
+    Il2CppObject* allToggles;  // 0x38
+    Il2CppObject* allUIToggles;  // 0x40
+    ::pha::game::HoverEvent* allHoverEvents;  // 0x48
+    Il2CppObject* audioSource;  // 0x50
+    Il2CppObject* clickSounds;  // 0x58
+    Il2CppObject* hoverSounds;  // 0x60
+    int32_t field_68;  // 0x68
+    bool field_6c;  // 0x6c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SelectableSound");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Reset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Click(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Click", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Hover() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Hover", 0);
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
         if (!method) {
             return;
         }
@@ -82,16 +63,42 @@ struct SelectableSound : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void RegisterButtonAndToggleListeners() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterButtonAndToggleListeners", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x6d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(SelectableSound, allButtons) == 0x20, "SelectableSound.allButtons");
-static_assert(offsetof(SelectableSound, allUIButtons) == 0x28, "SelectableSound.allUIButtons");
-static_assert(offsetof(SelectableSound, allToggles) == 0x30, "SelectableSound.allToggles");
-static_assert(offsetof(SelectableSound, allUIToggles) == 0x38, "SelectableSound.allUIToggles");
-static_assert(offsetof(SelectableSound, allHoverEvents) == 0x40, "SelectableSound.allHoverEvents");
-static_assert(offsetof(SelectableSound, audioSource) == 0x48, "SelectableSound.audioSource");
-static_assert(offsetof(SelectableSound, clickSounds) == 0x50, "SelectableSound.clickSounds");
-static_assert(offsetof(SelectableSound, hoverSounds) == 0x58, "SelectableSound.hoverSounds");
-static_assert(sizeof(SelectableSound) == 0x60, "sizeof(SelectableSound)");
+static_assert(offsetof(SelectableSound, manuallyCallEventRegistration) == 0x20, "SelectableSound.manuallyCallEventRegistration");
+static_assert(offsetof(SelectableSound, field_21) == 0x21, "SelectableSound.field_21");
+static_assert(offsetof(SelectableSound, allButtons) == 0x28, "SelectableSound.allButtons");
+static_assert(offsetof(SelectableSound, allUIButtons) == 0x30, "SelectableSound.allUIButtons");
+static_assert(offsetof(SelectableSound, allToggles) == 0x38, "SelectableSound.allToggles");
+static_assert(offsetof(SelectableSound, allUIToggles) == 0x40, "SelectableSound.allUIToggles");
+static_assert(offsetof(SelectableSound, allHoverEvents) == 0x48, "SelectableSound.allHoverEvents");
+static_assert(offsetof(SelectableSound, audioSource) == 0x50, "SelectableSound.audioSource");
+static_assert(offsetof(SelectableSound, clickSounds) == 0x58, "SelectableSound.clickSounds");
+static_assert(offsetof(SelectableSound, hoverSounds) == 0x60, "SelectableSound.hoverSounds");
+static_assert(offsetof(SelectableSound, field_68) == 0x68, "SelectableSound.field_68");
+static_assert(offsetof(SelectableSound, field_6c) == 0x6c, "SelectableSound.field_6c");
 
 }  // namespace pha::game

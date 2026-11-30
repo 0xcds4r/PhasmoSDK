@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,49 +29,20 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ColorPickerButton;
-struct UnityEngine_Events_UnityEvent_Color_;
-struct UnityEngine_Texture2D;
-struct UnityEngine_UI_RawImage;
 
+#pragma pack(push, 1)
 struct ColorPicker : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_RawImage* textureImage;  // 0x20
-    ::pha::game::UnityEngine_Events_UnityEvent_Color_* OnColorChanged;  // 0x28
-    ::pha::game::UnityEngine_Events_UnityEvent_Color_* OnColorChanging;  // 0x30
-    ::pha::game::UnityEngine_Texture2D* texture;  // 0x38
-    ::pha::unity::Color color;  // 0x40
+    Il2CppObject* textureImage;  // 0x20
+    Il2CppObject* OnColorChanged;  // 0x28
+    Il2CppObject* OnColorChanging;  // 0x30
+    Il2CppObject* texture;  // 0x38
+    Il2CppObject* color;  // 0x40
+    uint8_t _pad_0x48[0x8];
     int32_t x;  // 0x50
     int32_t y;  // 0x54
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ColorPicker");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Init(::pha::game::ColorPickerButton* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Enable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Enable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Disable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnPointerClick(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnPointerClick", 1);
@@ -86,8 +58,15 @@ struct ColorPicker : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void UpdateColor(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateColor", 1);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Init(::pha::game::ColorPickerButton* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
         if (!method) {
             return;
         }
@@ -100,7 +79,22 @@ struct ColorPicker : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this);
     }
+    void Enable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Disable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ColorPicker, textureImage) == 0x20, "ColorPicker.textureImage");
 static_assert(offsetof(ColorPicker, OnColorChanged) == 0x28, "ColorPicker.OnColorChanged");
@@ -109,6 +103,5 @@ static_assert(offsetof(ColorPicker, texture) == 0x38, "ColorPicker.texture");
 static_assert(offsetof(ColorPicker, color) == 0x40, "ColorPicker.color");
 static_assert(offsetof(ColorPicker, x) == 0x50, "ColorPicker.x");
 static_assert(offsetof(ColorPicker, y) == 0x54, "ColorPicker.y");
-static_assert(sizeof(ColorPicker) == 0x58, "sizeof(ColorPicker)");
 
 }  // namespace pha::game

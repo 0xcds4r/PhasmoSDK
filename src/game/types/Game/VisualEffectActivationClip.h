@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,10 +32,30 @@ using il2cpp::Il2CppString;
 
 struct VisualEffectActivationBehaviour;
 
-struct alignas(8) VisualEffectActivationClip : ::pha::game::UnityEngine_Playables_PlayableAsset {
+#pragma pack(push, 1)
+struct VisualEffectActivationClip : ::pha::game::UnityEngine_Playables_PlayableAsset {
     ::pha::game::VisualEffectActivationBehaviour* activationBehavior;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualEffectActivationClip");
+        return klass;
+    }
+    Il2CppObject* get_clipCaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipCaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreatePlayable(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePlayable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualEffectActivationClip) == 0x20, "sizeof(VisualEffectActivationClip)");
+static_assert(offsetof(VisualEffectActivationClip, activationBehavior) == 0x18, "VisualEffectActivationClip.activationBehavior");
 
 }  // namespace pha::game

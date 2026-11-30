@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/NativeArray_float2_.h"
-#include "game/types/Unity/Collections/NativeArray_uint_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,21 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_ZBinningJob : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Collections_NativeArray_uint_ bins;  // 0x10
-    ::pha::game::Unity_Collections_NativeArray_float2_ minMaxZs;  // 0x20
-    float zBinScale;  // 0x30
-    float zBinOffset;  // 0x34
-    int32_t binCount;  // 0x38
-    int32_t wordsPerTile;  // 0x3c
-    int32_t lightCount;  // 0x40
-    int32_t reflectionProbeCount;  // 0x44
-    int32_t batchCount;  // 0x48
-    int32_t viewCount;  // 0x4c
-    bool isOrthographic;  // 0x50
-    uint8_t _tail_0x51[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ZBinningJob {
+    Il2CppObject* bins;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* minMaxZs;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    float zBinScale;  // 0x20
+    float zBinOffset;  // 0x24
+    int32_t binCount;  // 0x28
+    int32_t wordsPerTile;  // 0x2c
+    int32_t lightCount;  // 0x30
+    int32_t reflectionProbeCount;  // 0x34
+    int32_t batchCount;  // 0x38
+    int32_t viewCount;  // 0x3c
+    bool isOrthographic;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ZBinningJob");
+        return klass;
+    }
+    static uint32_t EncodeHeader(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EncodeHeader", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static Il2CppObject* DecodeHeader(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecodeHeader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Execute(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FillZBins(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillZBins", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ZBinningJob) == 0x58, "sizeof(UnityEngine_Rendering_Universal_ZBinningJob)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ZBinningJob, bins) == 0x0, "UnityEngine_Rendering_Universal_ZBinningJob.bins");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ZBinningJob, minMaxZs) == 0x10, "UnityEngine_Rendering_Universal_ZBinningJob.minMaxZs");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ZBinningJob, zBinScale) == 0x20, "UnityEngine_Rendering_Universal_ZBinningJob.zBinScale");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ZBinningJob, zBinOffset) == 0x24, "UnityEngine_Rendering_Universal_ZBinningJob.zBinOffset");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ZBinningJob, binCount) == 0x28, "UnityEngine_Rendering_Universal_ZBinningJob.binCount");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ZBinningJob, wordsPerTile) == 0x2c, "UnityEngine_Rendering_Universal_ZBinningJob.wordsPerTile");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ZBinningJob, lightCount) == 0x30, "UnityEngine_Rendering_Universal_ZBinningJob.lightCount");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ZBinningJob, reflectionProbeCount) == 0x34, "UnityEngine_Rendering_Universal_ZBinningJob.reflectionProbeCount");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ZBinningJob, batchCount) == 0x38, "UnityEngine_Rendering_Universal_ZBinningJob.batchCount");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ZBinningJob, viewCount) == 0x3c, "UnityEngine_Rendering_Universal_ZBinningJob.viewCount");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ZBinningJob, isOrthographic) == 0x40, "UnityEngine_Rendering_Universal_ZBinningJob.isOrthographic");
 
 }  // namespace pha::game

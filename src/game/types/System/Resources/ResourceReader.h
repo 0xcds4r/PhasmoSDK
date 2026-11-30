@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,31 +28,213 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__ResourceLocator_;
-struct System_IO_BinaryReader;
-struct System_IO_UnmanagedMemoryStream;
-struct System_RuntimeType;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryFormatter;
+struct ResourceReader_ResourceEnumerator;
 
-struct alignas(8) System_Resources_ResourceReader : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_BinaryReader* _store;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_string__ResourceLocator_* _resCache;  // 0x18
+#pragma pack(push, 1)
+struct System_Resources_ResourceReader : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _store;  // 0x10
+    Il2CppObject* _resCache;  // 0x18
     int64_t _nameSectionOffset;  // 0x20
     int64_t _dataSectionOffset;  // 0x28
-    Il2CppArray<int32_t>* _nameHashes;  // 0x30
-    void* _nameHashesPtr;  // 0x38
-    Il2CppArray<int32_t>* _namePositions;  // 0x40
-    void* _namePositionsPtr;  // 0x48
-    Il2CppArray<::pha::game::System_RuntimeType*>* _typeTable;  // 0x50
-    Il2CppArray<int32_t>* _typeNamePositions;  // 0x58
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryFormatter* _objFormatter;  // 0x60
+    int32_t _nameHashes;  // 0x30
+    uint8_t _pad_0x34[0xc];
+    int32_t _namePositions;  // 0x40
+    uint8_t _pad_0x44[0xc];
+    Il2CppObject* _typeTable;  // 0x50
+    int32_t _typeNamePositions;  // 0x58
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* _objFormatter;  // 0x60
     int32_t _numResources;  // 0x68
     uint8_t _pad_0x6c[0x4];
-    ::pha::game::System_IO_UnmanagedMemoryStream* _ums;  // 0x70
+    Il2CppObject* _ums;  // 0x70
     int32_t _version;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Resources.ResourceReader");
+        return klass;
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t ReadUnalignedI4(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUnalignedI4", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void SkipString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipString", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetNameHash(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetNamePosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNamePosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::ResourceReader_ResourceEnumerator* GetEnumeratorInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumeratorInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ResourceReader_ResourceEnumerator*>(this);
+    }
+    int32_t FindPosForResource(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindPosForResource", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool CompareStringEqualsName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareStringEqualsName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* AllocateStringForNameIndex(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateStringForNameIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppObject* GetValueForNameIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueForNameIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* LoadString(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* LoadObject(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* LoadObject(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadObject", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* LoadObjectV1(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadObjectV1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* _LoadObjectV1(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_LoadObjectV1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* LoadObjectV2(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadObjectV2", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* _LoadObjectV2(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_LoadObjectV2", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* DeserializeObject(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ReadResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadResources", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void _ReadResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("_ReadResources", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* FindType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
     uint8_t _tail_0x7c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Resources_ResourceReader) == 0x80, "sizeof(System_Resources_ResourceReader)");
+static_assert(offsetof(System_Resources_ResourceReader, _store) == 0x10, "System_Resources_ResourceReader._store");
+static_assert(offsetof(System_Resources_ResourceReader, _resCache) == 0x18, "System_Resources_ResourceReader._resCache");
+static_assert(offsetof(System_Resources_ResourceReader, _nameSectionOffset) == 0x20, "System_Resources_ResourceReader._nameSectionOffset");
+static_assert(offsetof(System_Resources_ResourceReader, _dataSectionOffset) == 0x28, "System_Resources_ResourceReader._dataSectionOffset");
+static_assert(offsetof(System_Resources_ResourceReader, _nameHashes) == 0x30, "System_Resources_ResourceReader._nameHashes");
+static_assert(offsetof(System_Resources_ResourceReader, _namePositions) == 0x40, "System_Resources_ResourceReader._namePositions");
+static_assert(offsetof(System_Resources_ResourceReader, _typeTable) == 0x50, "System_Resources_ResourceReader._typeTable");
+static_assert(offsetof(System_Resources_ResourceReader, _typeNamePositions) == 0x58, "System_Resources_ResourceReader._typeNamePositions");
+static_assert(offsetof(System_Resources_ResourceReader, _objFormatter) == 0x60, "System_Resources_ResourceReader._objFormatter");
+static_assert(offsetof(System_Resources_ResourceReader, _numResources) == 0x68, "System_Resources_ResourceReader._numResources");
+static_assert(offsetof(System_Resources_ResourceReader, _ums) == 0x70, "System_Resources_ResourceReader._ums");
+static_assert(offsetof(System_Resources_ResourceReader, _version) == 0x78, "System_Resources_ResourceReader._version");
 
 }  // namespace pha::game

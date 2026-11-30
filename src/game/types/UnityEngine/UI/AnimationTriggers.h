@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,94 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UI_AnimationTriggers : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_NormalTrigger;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_HighlightedTrigger;  // 0x18
-    ::pha::il2cpp::Il2CppString* m_PressedTrigger;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_SelectedTrigger;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_DisabledTrigger;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_UI_AnimationTriggers : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_NormalTrigger;  // 0x10
+    Il2CppString* m_HighlightedTrigger;  // 0x18
+    Il2CppString* m_PressedTrigger;  // 0x20
+    Il2CppString* m_SelectedTrigger;  // 0x28
+    Il2CppString* m_DisabledTrigger;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.AnimationTriggers");
+        return klass;
+    }
+    Il2CppString* get_normalTrigger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalTrigger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_normalTrigger(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_normalTrigger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_highlightedTrigger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highlightedTrigger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_highlightedTrigger(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_highlightedTrigger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_pressedTrigger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressedTrigger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_pressedTrigger(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pressedTrigger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_selectedTrigger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedTrigger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_selectedTrigger(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectedTrigger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_disabledTrigger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disabledTrigger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_disabledTrigger(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disabledTrigger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_AnimationTriggers) == 0x38, "sizeof(UnityEngine_UI_AnimationTriggers)");
+static_assert(offsetof(UnityEngine_UI_AnimationTriggers, m_NormalTrigger) == 0x10, "UnityEngine_UI_AnimationTriggers.m_NormalTrigger");
+static_assert(offsetof(UnityEngine_UI_AnimationTriggers, m_HighlightedTrigger) == 0x18, "UnityEngine_UI_AnimationTriggers.m_HighlightedTrigger");
+static_assert(offsetof(UnityEngine_UI_AnimationTriggers, m_PressedTrigger) == 0x20, "UnityEngine_UI_AnimationTriggers.m_PressedTrigger");
+static_assert(offsetof(UnityEngine_UI_AnimationTriggers, m_SelectedTrigger) == 0x28, "UnityEngine_UI_AnimationTriggers.m_SelectedTrigger");
+static_assert(offsetof(UnityEngine_UI_AnimationTriggers, m_DisabledTrigger) == 0x30, "UnityEngine_UI_AnimationTriggers.m_DisabledTrigger");
 
 }  // namespace pha::game

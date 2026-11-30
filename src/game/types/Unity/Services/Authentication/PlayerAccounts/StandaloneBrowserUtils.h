@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_string_;
-struct System_Net_HttpListener;
-
-struct alignas(8) Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_string_* AuthCodeReceivedEvent;  // 0x10
-    ::pha::game::System_Net_HttpListener* m_HttpListener;  // 0x18
-    ::pha::game::System_Nullable_int_ m_BoundPort;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* AuthCodeReceivedEvent;  // 0x10
+    Il2CppObject* m_HttpListener;  // 0x18
+    Il2CppObject* m_BoundPort;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerAccounts.StandaloneBrowserUtils");
+        return klass;
+    }
+    void add_AuthCodeReceivedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_AuthCodeReceivedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_AuthCodeReceivedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_AuthCodeReceivedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetRedirectUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRedirectUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Bind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* LaunchUrlAsync(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LaunchUrlAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Dismiss() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dismiss", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void SendBrowserResponse(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendBrowserResponse", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppString* GetAuthCode(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAuthCode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils) == 0x28, "sizeof(Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils)");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils, AuthCodeReceivedEvent) == 0x10, "Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils.AuthCodeReceivedEvent");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils, m_HttpListener) == 0x18, "Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils.m_HttpListener");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils, m_BoundPort) == 0x20, "Unity_Services_Authentication_PlayerAccounts_StandaloneBrowserUtils.m_BoundPort");
 
 }  // namespace pha::game

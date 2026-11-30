@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,252 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_PeerBase;
-
-struct alignas(8) ExitGames_Client_Photon_IPhotonSocket : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::ExitGames_Client_Photon_PeerBase* peerBase;  // 0x10
-    uint8_t Protocol;  // 0x18
-    bool PollReceive;  // 0x19
-    uint8_t _pad_0x1a[0x2];
-    int32_t _State_k__BackingField;  // 0x1c
-    ::pha::il2cpp::Il2CppString* ConnectAddress;  // 0x20
-    ::pha::il2cpp::Il2CppString* _ServerAddress_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _ProxyServerAddress_k__BackingField;  // 0x30
-    int32_t _ServerPort_k__BackingField;  // 0x38
-    bool _AddressResolvedAsIpv6_k__BackingField;  // 0x3c
-    uint8_t _pad_0x3d[0x3];
-    ::pha::il2cpp::Il2CppString* _UrlProtocol_k__BackingField;  // 0x40
-    ::pha::il2cpp::Il2CppString* _UrlPath_k__BackingField;  // 0x48
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_IPhotonSocket : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* peerBase;  // 0x10
+    Il2CppObject* Protocol;  // 0x18
+    bool PollReceive() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x19, sizeof(value)); return value; }
+    Il2CppString* ConnectAddress;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.IPhotonSocket");
+        return klass;
+    }
+    Il2CppObject* get_Listener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Listener", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_MTU() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MTU", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_State() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_State", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_State(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_State", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Connected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Connected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_ServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ServerAddress(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ServerAddress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ProxyServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProxyServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ProxyServerAddress(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ProxyServerAddress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppString* get_ServerIpAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServerIpAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void set_ServerIpAddress(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ServerIpAddress", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    int32_t get_ServerPort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServerPort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ServerPort(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ServerPort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AddressResolvedAsIpv6() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AddressResolvedAsIpv6", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AddressResolvedAsIpv6(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AddressResolvedAsIpv6", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_UrlProtocol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UrlProtocol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_UrlProtocol(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UrlProtocol", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_UrlPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UrlPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_UrlPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UrlPath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_SerializationProtocol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SerializationProtocol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Connect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Disconnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disconnect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* Send(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Receive(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Receive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void HandleReceivedDatagram(uint8_t a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleReceivedDatagram", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool ReportDebugOfLevel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReportDebugOfLevel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void EnqueueDebugReturn(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnqueueDebugReturn", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void HandleException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleException", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryParseAddress(Il2CppString* a0, Il2CppString* a1, uint16_t a2, Il2CppString* a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseAddress", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    bool IpAddressTryParse(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IpAddressTryParse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetIpAddresses(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIpAddresses", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t AddressSortComparer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddressSortComparer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    static Il2CppObject* GetIpAddress(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIpAddress", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_IPhotonSocket) == 0x50, "sizeof(ExitGames_Client_Photon_IPhotonSocket)");
+static_assert(offsetof(ExitGames_Client_Photon_IPhotonSocket, peerBase) == 0x10, "ExitGames_Client_Photon_IPhotonSocket.peerBase");
+static_assert(offsetof(ExitGames_Client_Photon_IPhotonSocket, Protocol) == 0x18, "ExitGames_Client_Photon_IPhotonSocket.Protocol");
+static_assert(offsetof(ExitGames_Client_Photon_IPhotonSocket, ConnectAddress) == 0x20, "ExitGames_Client_Photon_IPhotonSocket.ConnectAddress");
 
 }  // namespace pha::game

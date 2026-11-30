@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Collections_UnsafeQueueData : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_FirstBlock;  // 0x10
-    intptr_t m_LastBlock;  // 0x18
-    int32_t m_MaxItems;  // 0x20
-    int32_t m_CurrentRead;  // 0x24
-    void* m_CurrentWriteBlockTLS;  // 0x28
-};
+struct AllocatorManager_AllocatorHandle;
 
-static_assert(sizeof(Unity_Collections_UnsafeQueueData) == 0x30, "sizeof(Unity_Collections_UnsafeQueueData)");
+#pragma pack(push, 1)
+struct Unity_Collections_UnsafeQueueData {
+    Il2CppObject* m_FirstBlock;  // 0x0
+    Il2CppObject* m_LastBlock;  // 0x8
+    int32_t m_MaxItems;  // 0x10
+    int32_t m_CurrentRead;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.UnsafeQueueData");
+        return klass;
+    }
+    void SetCurrentWriteBlockTLS(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentWriteBlockTLS", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void DeallocateQueue(Il2CppObject* a0, ::pha::game::AllocatorManager_AllocatorHandle* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeallocateQueue", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(Unity_Collections_UnsafeQueueData, m_FirstBlock) == 0x0, "Unity_Collections_UnsafeQueueData.m_FirstBlock");
+static_assert(offsetof(Unity_Collections_UnsafeQueueData, m_LastBlock) == 0x8, "Unity_Collections_UnsafeQueueData.m_LastBlock");
+static_assert(offsetof(Unity_Collections_UnsafeQueueData, m_MaxItems) == 0x10, "Unity_Collections_UnsafeQueueData.m_MaxItems");
+static_assert(offsetof(Unity_Collections_UnsafeQueueData, m_CurrentRead) == 0x14, "Unity_Collections_UnsafeQueueData.m_CurrentRead");
 
 }  // namespace pha::game

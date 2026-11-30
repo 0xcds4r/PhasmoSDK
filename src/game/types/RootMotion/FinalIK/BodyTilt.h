@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_OffsetPose;
-
-struct alignas(8) RootMotion_FinalIK_BodyTilt : ::pha::game::RootMotion_FinalIK_OffsetModifier {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_BodyTilt : ::pha::game::RootMotion_FinalIK_OffsetModifier {
     float tiltSpeed;  // 0x38
     float tiltSensitivity;  // 0x3c
-    ::pha::game::RootMotion_FinalIK_OffsetPose* poseLeft;  // 0x40
-    ::pha::game::RootMotion_FinalIK_OffsetPose* poseRight;  // 0x48
+    Il2CppObject* poseLeft;  // 0x40
+    Il2CppObject* poseRight;  // 0x48
     float tiltAngle;  // 0x50
-    ::pha::unity::Vector3 lastForward;  // 0x54
+    Il2CppObject* lastForward;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.BodyTilt");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnModifyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnModifyOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_BodyTilt) == 0x60, "sizeof(RootMotion_FinalIK_BodyTilt)");
+static_assert(offsetof(RootMotion_FinalIK_BodyTilt, tiltSpeed) == 0x38, "RootMotion_FinalIK_BodyTilt.tiltSpeed");
+static_assert(offsetof(RootMotion_FinalIK_BodyTilt, tiltSensitivity) == 0x3c, "RootMotion_FinalIK_BodyTilt.tiltSensitivity");
+static_assert(offsetof(RootMotion_FinalIK_BodyTilt, poseLeft) == 0x40, "RootMotion_FinalIK_BodyTilt.poseLeft");
+static_assert(offsetof(RootMotion_FinalIK_BodyTilt, poseRight) == 0x48, "RootMotion_FinalIK_BodyTilt.poseRight");
+static_assert(offsetof(RootMotion_FinalIK_BodyTilt, tiltAngle) == 0x50, "RootMotion_FinalIK_BodyTilt.tiltAngle");
+static_assert(offsetof(RootMotion_FinalIK_BodyTilt, lastForward) == 0x54, "RootMotion_FinalIK_BodyTilt.lastForward");
 
 }  // namespace pha::game

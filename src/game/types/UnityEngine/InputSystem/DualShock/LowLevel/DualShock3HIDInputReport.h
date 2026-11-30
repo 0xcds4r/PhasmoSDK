@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/DualShock/LowLevel/DualShock3HIDInputReport/_padding3_e__FixedBuffer.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,23 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport : ::pha::il2cpp::Il2CppObject {
-    uint16_t padding1;  // 0x10
-    uint8_t buttons1;  // 0x12
-    uint8_t buttons2;  // 0x13
-    uint8_t buttons3;  // 0x14
-    uint8_t padding2;  // 0x15
-    uint8_t leftStickX;  // 0x16
-    uint8_t leftStickY;  // 0x17
-    uint8_t rightStickX;  // 0x18
-    uint8_t rightStickY;  // 0x19
-    uint8_t _pad_0x1a[0x6];
-    ::pha::game::UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport__padding3_e__FixedBuffer padding3;  // 0x20
-    uint8_t leftTrigger;  // 0x21
-    uint8_t rightTrigger;  // 0x22
-    uint8_t _tail_0x23[0x5];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport {
+    uint16_t padding1;  // 0x0
+    uint8_t buttons1;  // 0x2
+    uint8_t buttons2;  // 0x3
+    uint8_t buttons3;  // 0x4
+    uint8_t padding2;  // 0x5
+    uint8_t leftStickX;  // 0x6
+    uint8_t leftStickY;  // 0x7
+    uint8_t rightStickX;  // 0x8
+    uint8_t rightStickY;  // 0x9
+    Il2CppObject* padding3;  // 0xa
+    uint8_t leftTrigger;  // 0x12
+    uint8_t rightTrigger;  // 0x13
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.DualShock.LowLevel.DualShock3HIDInputReport");
+        return klass;
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport) == 0x28, "sizeof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport)");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport, padding1) == 0x0, "UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport.padding1");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport, buttons1) == 0x2, "UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport.buttons1");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport, buttons2) == 0x3, "UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport.buttons2");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport, buttons3) == 0x4, "UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport.buttons3");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport, padding2) == 0x5, "UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport.padding2");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport, leftStickX) == 0x6, "UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport.leftStickX");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport, leftStickY) == 0x7, "UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport.leftStickY");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport, rightStickX) == 0x8, "UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport.rightStickX");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport, rightStickY) == 0x9, "UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport.rightStickY");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport, padding3) == 0xa, "UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport.padding3");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport, leftTrigger) == 0x12, "UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport.leftTrigger");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport, rightTrigger) == 0x13, "UnityEngine_InputSystem_DualShock_LowLevel_DualShock3HIDInputReport.rightTrigger");
 
 }  // namespace pha::game

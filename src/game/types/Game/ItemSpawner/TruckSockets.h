@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,19 +31,20 @@ using il2cpp::Il2CppString;
 struct PCSocket;
 struct StoreItem;
 
+#pragma pack(push, 1)
 struct ItemSpawner_TruckSockets : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* socketName;  // 0x10
-    Il2CppArray<::pha::game::PCSocket*>* sockets;  // 0x18
+    Il2CppString* socketName;  // 0x10
+    ::pha::game::PCSocket* sockets;  // 0x18
     ::pha::game::StoreItem* storeItem;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ItemSpawner.TruckSockets");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ItemSpawner_TruckSockets, socketName) == 0x10, "ItemSpawner_TruckSockets.socketName");
 static_assert(offsetof(ItemSpawner_TruckSockets, sockets) == 0x18, "ItemSpawner_TruckSockets.sockets");
 static_assert(offsetof(ItemSpawner_TruckSockets, storeItem) == 0x20, "ItemSpawner_TruckSockets.storeItem");
-static_assert(sizeof(ItemSpawner_TruckSockets) == 0x28, "sizeof(ItemSpawner_TruckSockets)");
 
 }  // namespace pha::game

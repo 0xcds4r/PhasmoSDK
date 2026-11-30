@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,137 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_NonAllocDictionary_byte__object_;
-struct ExitGames_Client_Photon_StructWrapping_StructWrapperPools;
-
-struct alignas(8) ExitGames_Client_Photon_ParameterDictionary : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::ExitGames_Client_Photon_NonAllocDictionary_byte__object_* paramDict;  // 0x10
-    ::pha::game::ExitGames_Client_Photon_StructWrapping_StructWrapperPools* wrapperPools;  // 0x18
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_ParameterDictionary : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* paramDict;  // 0x10
+    Il2CppObject* wrapperPools;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.ParameterDictionary");
+        return klass;
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Item(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Add(uint8_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.Byte", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Add(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.Byte", "System.Byte"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Add(uint8_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.Byte", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Add(uint8_t a0, int16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.Byte", "System.Int16"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Add(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.Byte", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Add(uint8_t a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.Byte", "System.Int64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Add(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.Byte", "System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ContainsKey(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* TryGetObject(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TryGetValue(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* ToStringFull(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToStringFull", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_ParameterDictionary) == 0x20, "sizeof(ExitGames_Client_Photon_ParameterDictionary)");
+static_assert(offsetof(ExitGames_Client_Photon_ParameterDictionary, paramDict) == 0x10, "ExitGames_Client_Photon_ParameterDictionary.paramDict");
+static_assert(offsetof(ExitGames_Client_Photon_ParameterDictionary, wrapperPools) == 0x18, "ExitGames_Client_Photon_ParameterDictionary.wrapperPools");
 
 }  // namespace pha::game

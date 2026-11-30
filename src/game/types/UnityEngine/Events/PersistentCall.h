@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_ArgumentCache;
-
-struct alignas(8) UnityEngine_Events_PersistentCall : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Object* m_Target;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_TargetAssemblyTypeName;  // 0x18
-    ::pha::il2cpp::Il2CppString* m_MethodName;  // 0x20
-    int32_t m_Mode;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_Events_ArgumentCache* m_Arguments;  // 0x30
-    int32_t m_CallState;  // 0x38
-    uint8_t _tail_0x3c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Events_PersistentCall : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Target;  // 0x10
+    Il2CppString* m_TargetAssemblyTypeName;  // 0x18
+    Il2CppString* m_MethodName;  // 0x20
+    Il2CppObject* m_Mode;  // 0x28
+    Il2CppObject* m_Arguments;  // 0x30
+    Il2CppObject* m_CallState;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Events.PersistentCall");
+        return klass;
+    }
+    Il2CppObject* get_target() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_target", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_targetAssemblyTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetAssemblyTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_methodName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_methodName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_mode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_arguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_arguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetRuntimeCall(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRuntimeCall", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* GetObjectCall(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectCall", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void OnBeforeSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAfterDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Events_PersistentCall) == 0x40, "sizeof(UnityEngine_Events_PersistentCall)");
+static_assert(offsetof(UnityEngine_Events_PersistentCall, m_Target) == 0x10, "UnityEngine_Events_PersistentCall.m_Target");
+static_assert(offsetof(UnityEngine_Events_PersistentCall, m_TargetAssemblyTypeName) == 0x18, "UnityEngine_Events_PersistentCall.m_TargetAssemblyTypeName");
+static_assert(offsetof(UnityEngine_Events_PersistentCall, m_MethodName) == 0x20, "UnityEngine_Events_PersistentCall.m_MethodName");
+static_assert(offsetof(UnityEngine_Events_PersistentCall, m_Mode) == 0x28, "UnityEngine_Events_PersistentCall.m_Mode");
+static_assert(offsetof(UnityEngine_Events_PersistentCall, m_Arguments) == 0x30, "UnityEngine_Events_PersistentCall.m_Arguments");
+static_assert(offsetof(UnityEngine_Events_PersistentCall, m_CallState) == 0x38, "UnityEngine_Events_PersistentCall.m_CallState");
 
 }  // namespace pha::game

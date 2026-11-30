@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
+struct Stream;
 
-struct alignas(8) Mono_Security_Authenticode_AuthenticodeBase : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* fileblock;  // 0x10
-    ::pha::game::System_IO_Stream* fs;  // 0x18
+#pragma pack(push, 1)
+struct Mono_Security_Authenticode_AuthenticodeBase : ::pha::il2cpp::Il2CppObject {
+    uint8_t fileblock;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    ::pha::game::Stream* fs;  // 0x18
     int32_t blockNo;  // 0x20
     int32_t blockLength;  // 0x24
     int32_t peOffset;  // 0x28
@@ -39,9 +42,78 @@ struct alignas(8) Mono_Security_Authenticode_AuthenticodeBase : ::pha::il2cpp::I
     int32_t dirSecuritySize;  // 0x30
     int32_t coffSymbolTableOffset;  // 0x34
     bool pe64;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Authenticode.AuthenticodeBase");
+        return klass;
+    }
+    int32_t get_PEOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PEOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Open(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Open", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Open(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Open", {"System.Byte"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadFirstBlock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadFirstBlock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t ProcessFirstBlock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessFirstBlock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t GetSecurityEntry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSecurityEntry", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t GetHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
     uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Authenticode_AuthenticodeBase) == 0x40, "sizeof(Mono_Security_Authenticode_AuthenticodeBase)");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeBase, fileblock) == 0x10, "Mono_Security_Authenticode_AuthenticodeBase.fileblock");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeBase, fs) == 0x18, "Mono_Security_Authenticode_AuthenticodeBase.fs");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeBase, blockNo) == 0x20, "Mono_Security_Authenticode_AuthenticodeBase.blockNo");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeBase, blockLength) == 0x24, "Mono_Security_Authenticode_AuthenticodeBase.blockLength");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeBase, peOffset) == 0x28, "Mono_Security_Authenticode_AuthenticodeBase.peOffset");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeBase, dirSecurityOffset) == 0x2c, "Mono_Security_Authenticode_AuthenticodeBase.dirSecurityOffset");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeBase, dirSecuritySize) == 0x30, "Mono_Security_Authenticode_AuthenticodeBase.dirSecuritySize");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeBase, coffSymbolTableOffset) == 0x34, "Mono_Security_Authenticode_AuthenticodeBase.coffSymbolTableOffset");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeBase, pe64) == 0x38, "Mono_Security_Authenticode_AuthenticodeBase.pe64");
 
 }  // namespace pha::game

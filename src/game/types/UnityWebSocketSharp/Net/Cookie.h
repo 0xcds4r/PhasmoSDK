@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,30 +28,231 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Uri;
-
-struct alignas(8) UnityWebSocketSharp_Net_Cookie : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _comment;  // 0x10
-    ::pha::game::System_Uri* _commentUri;  // 0x18
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_Net_Cookie : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _comment;  // 0x10
+    Il2CppObject* _commentUri;  // 0x18
     bool _discard;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::il2cpp::Il2CppString* _domain;  // 0x28
-    ::pha::game::System_DateTime _expires;  // 0x30
+    Il2CppString* _domain;  // 0x28
+    Il2CppObject* _expires;  // 0x30
     bool _httpOnly;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::il2cpp::Il2CppString* _name;  // 0x40
-    ::pha::il2cpp::Il2CppString* _path;  // 0x48
-    ::pha::il2cpp::Il2CppString* _port;  // 0x50
-    Il2CppArray<int32_t>* _ports;  // 0x58
-    ::pha::il2cpp::Il2CppString* _sameSite;  // 0x60
+    Il2CppString* _name;  // 0x40
+    Il2CppString* _path;  // 0x48
+    Il2CppString* _port;  // 0x50
+    int32_t _ports;  // 0x58
+    uint8_t _pad_0x5c[0x4];
+    Il2CppString* _sameSite;  // 0x60
     bool _secure;  // 0x68
     uint8_t _pad_0x69[0x7];
-    ::pha::game::System_DateTime _timeStamp;  // 0x70
-    ::pha::il2cpp::Il2CppString* _value;  // 0x78
+    Il2CppObject* _timeStamp;  // 0x70
+    Il2CppString* _value;  // 0x78
     int32_t _version;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.Net.Cookie");
+        return klass;
+    }
+    void set_MaxAge(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxAge", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_SameSite(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SameSite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Comment(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Comment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_CommentUri(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CommentUri", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Discard(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Discard", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Domain(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Domain", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Expired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Expired", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Expires() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Expires", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Expires(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Expires", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_HttpOnly(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HttpOnly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Path() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Path", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Path(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Path", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Port(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Port", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Secure(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Secure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Version(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Version", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t hash(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("hash", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    void init(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("init", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static bool tryCreatePorts(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("tryCreatePorts", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool EqualsWithoutValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EqualsWithoutValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* ToRequestString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToRequestString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static bool TryCreate(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryCreate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x84[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_Net_Cookie) == 0x88, "sizeof(UnityWebSocketSharp_Net_Cookie)");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _comment) == 0x10, "UnityWebSocketSharp_Net_Cookie._comment");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _commentUri) == 0x18, "UnityWebSocketSharp_Net_Cookie._commentUri");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _discard) == 0x20, "UnityWebSocketSharp_Net_Cookie._discard");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _domain) == 0x28, "UnityWebSocketSharp_Net_Cookie._domain");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _expires) == 0x30, "UnityWebSocketSharp_Net_Cookie._expires");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _httpOnly) == 0x38, "UnityWebSocketSharp_Net_Cookie._httpOnly");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _name) == 0x40, "UnityWebSocketSharp_Net_Cookie._name");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _path) == 0x48, "UnityWebSocketSharp_Net_Cookie._path");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _port) == 0x50, "UnityWebSocketSharp_Net_Cookie._port");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _ports) == 0x58, "UnityWebSocketSharp_Net_Cookie._ports");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _sameSite) == 0x60, "UnityWebSocketSharp_Net_Cookie._sameSite");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _secure) == 0x68, "UnityWebSocketSharp_Net_Cookie._secure");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _timeStamp) == 0x70, "UnityWebSocketSharp_Net_Cookie._timeStamp");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _value) == 0x78, "UnityWebSocketSharp_Net_Cookie._value");
+static_assert(offsetof(UnityWebSocketSharp_Net_Cookie, _version) == 0x80, "UnityWebSocketSharp_Net_Cookie._version");
 
 }  // namespace pha::game

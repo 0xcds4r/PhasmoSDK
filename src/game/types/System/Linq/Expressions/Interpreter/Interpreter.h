@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Linq/Expressions/Interpreter/InstructionArray.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,21 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_ParameterExpression__LocalVariable_;
-struct System_Linq_Expressions_Interpreter_DebugInfo;
-struct System_Linq_Expressions_Interpreter_RuntimeLabel;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_Interpreter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Linq_Expressions_Interpreter_InstructionArray _instructions;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _objects;  // 0x38
-    Il2CppArray<::pha::game::System_Linq_Expressions_Interpreter_RuntimeLabel*>* _labels;  // 0x40
-    Il2CppArray<::pha::game::System_Linq_Expressions_Interpreter_DebugInfo*>* _debugInfos;  // 0x48
-    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x50
-    int32_t _LocalCount_k__BackingField;  // 0x58
-    uint8_t _pad_0x5c[0x4];
-    ::pha::game::System_Collections_Generic_Dictionary_ParameterExpression__LocalVariable_* _ClosureVariables_k__BackingField;  // 0x60
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_Interpreter : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _instructions;  // 0x10
+    uint8_t _pad_0x18[0x20];
+    Il2CppObject* _objects;  // 0x38
+    Il2CppObject* _labels;  // 0x40
+    Il2CppObject* _debugInfos;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.Interpreter");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_LocalCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ClosureSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClosureSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Instructions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instructions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ClosureVariables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClosureVariables", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Run(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_Interpreter) == 0x68, "sizeof(System_Linq_Expressions_Interpreter_Interpreter)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_Interpreter, _instructions) == 0x10, "System_Linq_Expressions_Interpreter_Interpreter._instructions");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_Interpreter, _objects) == 0x38, "System_Linq_Expressions_Interpreter_Interpreter._objects");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_Interpreter, _labels) == 0x40, "System_Linq_Expressions_Interpreter_Interpreter._labels");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_Interpreter, _debugInfos) == 0x48, "System_Linq_Expressions_Interpreter_Interpreter._debugInfos");
 
 }  // namespace pha::game

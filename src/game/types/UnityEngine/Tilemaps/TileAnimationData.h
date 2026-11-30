@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-
-struct alignas(8) UnityEngine_Tilemaps_TileAnimationData : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_Sprite*>* m_AnimatedSprites;  // 0x10
-    float m_AnimationSpeed;  // 0x18
-    float m_AnimationStartTime;  // 0x1c
-    int32_t m_Flags;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Tilemaps_TileAnimationData {
+    Il2CppObject* m_AnimatedSprites;  // 0x0
+    float m_AnimationSpeed;  // 0x8
+    float m_AnimationStartTime;  // 0xc
+    Il2CppObject* m_Flags;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Tilemaps.TileAnimationData");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Tilemaps_TileAnimationData) == 0x28, "sizeof(UnityEngine_Tilemaps_TileAnimationData)");
+static_assert(offsetof(UnityEngine_Tilemaps_TileAnimationData, m_AnimatedSprites) == 0x0, "UnityEngine_Tilemaps_TileAnimationData.m_AnimatedSprites");
+static_assert(offsetof(UnityEngine_Tilemaps_TileAnimationData, m_AnimationSpeed) == 0x8, "UnityEngine_Tilemaps_TileAnimationData.m_AnimationSpeed");
+static_assert(offsetof(UnityEngine_Tilemaps_TileAnimationData, m_AnimationStartTime) == 0xc, "UnityEngine_Tilemaps_TileAnimationData.m_AnimationStartTime");
+static_assert(offsetof(UnityEngine_Tilemaps_TileAnimationData, m_Flags) == 0x10, "UnityEngine_Tilemaps_TileAnimationData.m_Flags");
 
 }  // namespace pha::game

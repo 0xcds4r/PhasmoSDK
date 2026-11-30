@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -34,72 +35,59 @@ struct HeatSpot;
 struct LevelRoom;
 struct LightPulse;
 struct PhotonObjectInteract;
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_Light;
-struct UnityEngine_ParticleSystem;
 
+#pragma pack(push, 1)
 struct FireSource : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x28
-    ::pha::unity::GameObject* flame;  // 0x30
-    ::pha::game::UnityEngine_Light* flameLight;  // 0x38
+    Il2CppObject* flame;  // 0x30
+    Il2CppObject* flameLight;  // 0x38
     ::pha::game::Equipment* equipment;  // 0x40
-    ::pha::unity::AudioSource* blowOutSource;  // 0x48
-    ::pha::unity::AudioSource* igniteSource;  // 0x50
-    ::pha::game::UnityEngine_ParticleSystem* flameParticles;  // 0x58
-    ::pha::game::LevelRoom* effectedRoom;  // 0x60
-    ::pha::game::HeatSpot* heatSpot;  // 0x68
-    ::pha::game::LightPulse* lightPulse;  // 0x70
-    bool lightFromFireSources;  // 0x78
-    bool isWaterproof;  // 0x79
-    uint8_t _pad_0x7a[0x6];
-    ::pha::unity::Transform* emfOverrideTransform;  // 0x80
-    float checkTimer;  // 0x88
-    uint8_t _pad_0x8c[0x4];
-    ::pha::game::UnityEngine_Events_UnityEvent* OnUse;  // 0x90
-    bool isOn;  // 0x98
-    uint8_t _pad_0x99[0x3];
-    ::pha::unity::LayerMask roomColliderMask;  // 0x9c
+    Il2CppObject* blowOutAudioClips;  // 0x48
+    Il2CppObject* blowOutSource;  // 0x50
+    Il2CppObject* extinguishParticle;  // 0x58
+    Il2CppObject* igniteSource;  // 0x60
+    Il2CppObject* flameParticles;  // 0x68
+    ::pha::game::LevelRoom* effectedRoom;  // 0x70
+    ::pha::game::HeatSpot* heatSpot;  // 0x78
+    ::pha::game::LightPulse* lightPulse;  // 0x80
+    Il2CppObject* sensor;  // 0x88
+    bool lightFromFireSources;  // 0x90
+    bool isWaterproof;  // 0x91
+    uint8_t _pad_0x92[0x6];
+    Il2CppObject* emfOverrideTransform;  // 0x98
+    float checkTimer;  // 0xa0
+    uint8_t _pad_0xa4[0x4];
+    Il2CppObject* OnUse;  // 0xa8
+    bool field_b0;  // 0xb0
+    uint8_t _pad_0xb1[0x3];
+    Il2CppObject* roomColliderMask;  // 0xb4
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("FireSource");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void IgniteFireNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IgniteFireNetworked", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetCheckTimer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetCheckTimer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnTriggerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
+    void BlowOutFire(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlowOutFire", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    void Extinguish() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Extinguish", 0);
         if (!method) {
             return;
         }
@@ -112,85 +100,15 @@ struct FireSource : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void UseNetworked() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Light() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Light", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Extinguish() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Extinguish", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool IsPlayerEquipment(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsPlayerEquipment", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void BlowOutFire(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("BlowOutFire", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void BlowOutFireNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("BlowOutFireNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void IgniteFire(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IgniteFire", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void IgniteFireNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IgniteFireNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void IncreaseOnryoCandleCount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IncreaseOnryoCandleCount", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool CanGhostBlowOutFire() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanGhostBlowOutFire", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void CheckIfPlayerIsStandingOutside() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfPlayerIsStandingOutside", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
@@ -203,25 +121,71 @@ struct FireSource : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<bool>(this);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseNetworked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void IgniteFire(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IgniteFire", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BlowOutFireNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlowOutFireNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Light() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Light", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xbc[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(FireSource, photonInteract) == 0x28, "FireSource.photonInteract");
 static_assert(offsetof(FireSource, flame) == 0x30, "FireSource.flame");
 static_assert(offsetof(FireSource, flameLight) == 0x38, "FireSource.flameLight");
 static_assert(offsetof(FireSource, equipment) == 0x40, "FireSource.equipment");
-static_assert(offsetof(FireSource, blowOutSource) == 0x48, "FireSource.blowOutSource");
-static_assert(offsetof(FireSource, igniteSource) == 0x50, "FireSource.igniteSource");
-static_assert(offsetof(FireSource, flameParticles) == 0x58, "FireSource.flameParticles");
-static_assert(offsetof(FireSource, effectedRoom) == 0x60, "FireSource.effectedRoom");
-static_assert(offsetof(FireSource, heatSpot) == 0x68, "FireSource.heatSpot");
-static_assert(offsetof(FireSource, lightPulse) == 0x70, "FireSource.lightPulse");
-static_assert(offsetof(FireSource, lightFromFireSources) == 0x78, "FireSource.lightFromFireSources");
-static_assert(offsetof(FireSource, isWaterproof) == 0x79, "FireSource.isWaterproof");
-static_assert(offsetof(FireSource, emfOverrideTransform) == 0x80, "FireSource.emfOverrideTransform");
-static_assert(offsetof(FireSource, checkTimer) == 0x88, "FireSource.checkTimer");
-static_assert(offsetof(FireSource, OnUse) == 0x90, "FireSource.OnUse");
-static_assert(offsetof(FireSource, isOn) == 0x98, "FireSource.isOn");
-static_assert(offsetof(FireSource, roomColliderMask) == 0x9c, "FireSource.roomColliderMask");
-static_assert(sizeof(FireSource) == 0xa0, "sizeof(FireSource)");
+static_assert(offsetof(FireSource, blowOutAudioClips) == 0x48, "FireSource.blowOutAudioClips");
+static_assert(offsetof(FireSource, blowOutSource) == 0x50, "FireSource.blowOutSource");
+static_assert(offsetof(FireSource, extinguishParticle) == 0x58, "FireSource.extinguishParticle");
+static_assert(offsetof(FireSource, igniteSource) == 0x60, "FireSource.igniteSource");
+static_assert(offsetof(FireSource, flameParticles) == 0x68, "FireSource.flameParticles");
+static_assert(offsetof(FireSource, effectedRoom) == 0x70, "FireSource.effectedRoom");
+static_assert(offsetof(FireSource, heatSpot) == 0x78, "FireSource.heatSpot");
+static_assert(offsetof(FireSource, lightPulse) == 0x80, "FireSource.lightPulse");
+static_assert(offsetof(FireSource, sensor) == 0x88, "FireSource.sensor");
+static_assert(offsetof(FireSource, lightFromFireSources) == 0x90, "FireSource.lightFromFireSources");
+static_assert(offsetof(FireSource, isWaterproof) == 0x91, "FireSource.isWaterproof");
+static_assert(offsetof(FireSource, emfOverrideTransform) == 0x98, "FireSource.emfOverrideTransform");
+static_assert(offsetof(FireSource, checkTimer) == 0xa0, "FireSource.checkTimer");
+static_assert(offsetof(FireSource, OnUse) == 0xa8, "FireSource.OnUse");
+static_assert(offsetof(FireSource, field_b0) == 0xb0, "FireSource.field_b0");
+static_assert(offsetof(FireSource, roomColliderMask) == 0xb4, "FireSource.roomColliderMask");
 
 }  // namespace pha::game

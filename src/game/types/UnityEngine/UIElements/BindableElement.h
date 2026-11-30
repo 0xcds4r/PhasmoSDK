@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_IBinding;
-
-struct alignas(8) UnityEngine_UIElements_BindableElement : ::pha::game::UnityEngine_UIElements_VisualElement {
-    ::pha::game::UnityEngine_UIElements_IBinding* _binding_k__BackingField;  // 0x3c8
-    ::pha::il2cpp::Il2CppString* _bindingPath_k__BackingField;  // 0x3d0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_BindableElement : ::pha::game::UnityEngine_UIElements_VisualElement {
+    Il2CppObject* _binding_k__BackingField;  // 0x4a8
+    Il2CppString* _bindingPath_k__BackingField;  // 0x4b0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.BindableElement");
+        return klass;
+    }
+    Il2CppObject* get_binding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_binding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_bindingPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindingPath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_BindableElement) == 0x3d8, "sizeof(UnityEngine_UIElements_BindableElement)");
+static_assert(offsetof(UnityEngine_UIElements_BindableElement, _binding_k__BackingField) == 0x4a8, "UnityEngine_UIElements_BindableElement.<binding>k__BackingField");
+static_assert(offsetof(UnityEngine_UIElements_BindableElement, _bindingPath_k__BackingField) == 0x4b0, "UnityEngine_UIElements_BindableElement.<bindingPath>k__BackingField");
 
 }  // namespace pha::game

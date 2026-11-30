@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,19 +29,44 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct BlockedZone_Block;
-struct UnityEngine_Material;
 
+#pragma pack(push, 1)
 struct BlockedZone : ::pha::unity::MonoBehaviour {
     bool randomBlocker;  // 0x20
     bool randomCover;  // 0x21
     uint8_t _pad_0x22[0x6];
-    Il2CppArray<::pha::game::BlockedZone_Block*>* blockers;  // 0x28
-    Il2CppArray<::pha::game::BlockedZone_Block*>* covers;  // 0x30
-    ::pha::game::UnityEngine_Material* fadeMaterial;  // 0x38
+    ::pha::game::BlockedZone_Block* blockers;  // 0x28
+    ::pha::game::BlockedZone_Block* covers;  // 0x30
+    Il2CppObject* fadeMaterial;  // 0x38
     bool isBlocked;  // 0x40
+    uint8_t _pad_0x41[0x3];
+    float field_44;  // 0x44
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("BlockedZone");
         return klass;
+    }
+    void OnTriggerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RequestUnblockZone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestUnblockZone", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void BlockZone(int32_t a0, int32_t a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("BlockZone", 2);
@@ -49,29 +75,22 @@ struct BlockedZone : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void UnblockZone() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnblockZone", 0);
+    void UnblockZoneCheap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnblockZoneCheap", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void EnableClutter(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnableClutter", 1);
+    void OnTriggerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void HideObjects(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HideObjects", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(BlockedZone, randomBlocker) == 0x20, "BlockedZone.randomBlocker");
 static_assert(offsetof(BlockedZone, randomCover) == 0x21, "BlockedZone.randomCover");
@@ -79,6 +98,8 @@ static_assert(offsetof(BlockedZone, blockers) == 0x28, "BlockedZone.blockers");
 static_assert(offsetof(BlockedZone, covers) == 0x30, "BlockedZone.covers");
 static_assert(offsetof(BlockedZone, fadeMaterial) == 0x38, "BlockedZone.fadeMaterial");
 static_assert(offsetof(BlockedZone, isBlocked) == 0x40, "BlockedZone.isBlocked");
-static_assert(sizeof(BlockedZone) == 0x48, "sizeof(BlockedZone)");
+static_assert(offsetof(BlockedZone, field_44) == 0x44, "BlockedZone.field_44");
+static_assert(offsetof(BlockedZone, field_48) == 0x48, "BlockedZone.field_48");
+static_assert(offsetof(BlockedZone, field_50) == 0x50, "BlockedZone.field_50");
 
 }  // namespace pha::game

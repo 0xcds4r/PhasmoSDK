@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,380 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Char : ::pha::il2cpp::Il2CppObject {
-    uint16_t m_value;  // 0x10
-    uint8_t _tail_0x12[0x6];
+#pragma pack(push, 1)
+struct System_Char {
+    char16_t m_value;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Char");
+        return klass;
+    }
+    static bool IsLatin1(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLatin1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsAscii(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAscii", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetLatin1UnicodeCategory(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLatin1UnicodeCategory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Equals(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareTo", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t CompareTo(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareTo", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppString* ToString(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static char16_t Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static bool TryParse(Il2CppString* a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool IsDigit(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool CheckLetter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckLetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLetter(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsWhiteSpaceLatin1(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWhiteSpaceLatin1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsWhiteSpace(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWhiteSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsUpper(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUpper", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLower(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLower", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool CheckPunctuation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckPunctuation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPunctuation(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPunctuation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool CheckLetterOrDigit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckLetterOrDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLetterOrDigit(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLetterOrDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static char16_t ToUpper(char16_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUpper", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0, a1);
+    }
+    static char16_t ToUpper(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUpper", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static char16_t ToUpperInvariant(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUpperInvariant", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static char16_t ToLower(char16_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToLower", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0, a1);
+    }
+    static char16_t ToLower(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToLower", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static char16_t ToLowerInvariant(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToLowerInvariant", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    Il2CppObject* GetTypeCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool IsControl(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsControl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLetterOrDigit(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLetterOrDigit", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool CheckNumber(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsNumber(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsNumber(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNumber", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool CheckSeparator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSeparator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSeparatorLatin1(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSeparatorLatin1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSeparator(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSeparator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSurrogate(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSurrogate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSurrogate(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSurrogate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool CheckSymbol(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSymbol", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSymbol(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSymbol", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsWhiteSpace(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWhiteSpace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* GetUnicodeCategory(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnicodeCategory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetUnicodeCategory(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnicodeCategory", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool IsHighSurrogate(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHighSurrogate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsHighSurrogate(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHighSurrogate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool IsLowSurrogate(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLowSurrogate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSurrogatePair(char16_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSurrogatePair", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppString* ConvertFromUtf32(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertFromUtf32", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t ConvertToUtf32(char16_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ConvertToUtf32", {"System.Char", "System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t ConvertToUtf32(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ConvertToUtf32", {"System.String", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Char) == 0x18, "sizeof(System_Char)");
+static_assert(offsetof(System_Char, m_value) == 0x0, "System_Char.m_value");
 
 }  // namespace pha::game

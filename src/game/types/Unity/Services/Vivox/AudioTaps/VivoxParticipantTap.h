@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Vivox_AudioTaps_VivoxParticipantTap : ::pha::game::Unity_Services_Vivox_AudioTaps_VivoxAudioTap {
-    ::pha::il2cpp::Il2CppString* m_ParticipantUri;  // 0x68
-    ::pha::il2cpp::Il2CppString* m_ParticipantName;  // 0x70
-    ::pha::il2cpp::Il2CppString* m_LastParticipantName;  // 0x78
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_AudioTaps_VivoxParticipantTap : ::pha::game::Unity_Services_Vivox_AudioTaps_VivoxAudioTap {
+    uint8_t _pad_0x60[0x8];
+    Il2CppString* m_ParticipantUri;  // 0x68
+    Il2CppString* m_ParticipantName;  // 0x70
+    Il2CppString* m_LastParticipantName;  // 0x78
     bool m_SilenceInChannelAudioMix;  // 0x80
     bool m_LastSilenceInChannelAudioMix;  // 0x81
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.AudioTaps.VivoxParticipantTap");
+        return klass;
+    }
+    Il2CppString* get_ParticipantName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParticipantName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ParticipantName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ParticipantName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SilenceInChannelAudioMix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SilenceInChannelAudioMix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SilenceInChannelAudioMix(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SilenceInChannelAudioMix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_Identifier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Identifier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t RegisterTap(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterTap", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t DoAudioFilterRead(int32_t a0, float a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoAudioFilterRead", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
     uint8_t _tail_0x82[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_AudioTaps_VivoxParticipantTap) == 0x88, "sizeof(Unity_Services_Vivox_AudioTaps_VivoxParticipantTap)");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxParticipantTap, m_ParticipantUri) == 0x68, "Unity_Services_Vivox_AudioTaps_VivoxParticipantTap.m_ParticipantUri");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxParticipantTap, m_ParticipantName) == 0x70, "Unity_Services_Vivox_AudioTaps_VivoxParticipantTap.m_ParticipantName");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxParticipantTap, m_LastParticipantName) == 0x78, "Unity_Services_Vivox_AudioTaps_VivoxParticipantTap.m_LastParticipantName");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxParticipantTap, m_SilenceInChannelAudioMix) == 0x80, "Unity_Services_Vivox_AudioTaps_VivoxParticipantTap.m_SilenceInChannelAudioMix");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxParticipantTap, m_LastSilenceInChannelAudioMix) == 0x81, "Unity_Services_Vivox_AudioTaps_VivoxParticipantTap.m_LastSilenceInChannelAudioMix");
 
 }  // namespace pha::game

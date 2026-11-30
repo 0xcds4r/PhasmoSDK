@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputEventBuffer.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,23 +28,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_LowLevel_InputEvent;
-
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_LowLevel_InputEventStream {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputEventBuffer m_NativeBuffer;  // 0x0
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputEvent* m_CurrentNativeEventReadPtr;  // 0x20
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputEvent* m_CurrentNativeEventWritePtr;  // 0x28
+    Il2CppObject* m_NativeBuffer;  // 0x0
+    uint8_t _pad_0x8[0x28];
     int32_t m_RemainingNativeEventCount;  // 0x30
     int32_t m_MaxAppendedEvents;  // 0x34
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputEventBuffer m_AppendBuffer;  // 0x38
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputEvent* m_CurrentAppendEventReadPtr;  // 0x58
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputEvent* m_CurrentAppendEventWritePtr;  // 0x60
+    Il2CppObject* m_AppendBuffer;  // 0x38
+    uint8_t _pad_0x40[0x28];
     int32_t m_RemainingAppendEventCount;  // 0x68
     int32_t m_NumEventsRetainedInBuffer;  // 0x6c
     bool m_IsOpen;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.InputEventStream");
+        return klass;
+    }
+    bool get_isOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_remainingEventCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_remainingEventCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_numEventsRetainedInBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numEventsRetainedInBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint32_t get_numBytesRetainedInBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numBytesRetainedInBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void Close(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CleanUpAfterException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanUpAfterException", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Write(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x71[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_InputEventStream) == 0x78, "sizeof(UnityEngine_InputSystem_LowLevel_InputEventStream)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventStream, m_NativeBuffer) == 0x0, "UnityEngine_InputSystem_LowLevel_InputEventStream.m_NativeBuffer");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventStream, m_RemainingNativeEventCount) == 0x30, "UnityEngine_InputSystem_LowLevel_InputEventStream.m_RemainingNativeEventCount");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventStream, m_MaxAppendedEvents) == 0x34, "UnityEngine_InputSystem_LowLevel_InputEventStream.m_MaxAppendedEvents");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventStream, m_AppendBuffer) == 0x38, "UnityEngine_InputSystem_LowLevel_InputEventStream.m_AppendBuffer");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventStream, m_RemainingAppendEventCount) == 0x68, "UnityEngine_InputSystem_LowLevel_InputEventStream.m_RemainingAppendEventCount");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventStream, m_NumEventsRetainedInBuffer) == 0x6c, "UnityEngine_InputSystem_LowLevel_InputEventStream.m_NumEventsRetainedInBuffer");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventStream, m_IsOpen) == 0x70, "UnityEngine_InputSystem_LowLevel_InputEventStream.m_IsOpen");
 
 }  // namespace pha::game

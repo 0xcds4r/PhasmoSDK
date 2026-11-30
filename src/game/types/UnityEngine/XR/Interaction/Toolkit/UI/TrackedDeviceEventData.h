@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Vector3_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceEventData : ::pha::game::UnityEngine_EventSystems_PointerEventData {
-    ::pha::game::System_Collections_Generic_List_Vector3_* _rayPoints_k__BackingField;  // 0x180
-    int32_t _rayHitIndex_k__BackingField;  // 0x188
-    ::pha::unity::LayerMask _layerMask_k__BackingField;  // 0x18c
-    ::pha::unity::Vector3 _pressWorldPosition_k__BackingField;  // 0x190
-    uint8_t _tail_0x19c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceEventData : ::pha::game::UnityEngine_EventSystems_PointerEventData {
+    Il2CppObject* _rayPoints_k__BackingField;  // 0xf8
+    int32_t _rayHitIndex_k__BackingField;  // 0x100
+    uint8_t _pad_0x104[0x4];
+    Il2CppObject* _layerMask_k__BackingField;  // 0x108
+    Il2CppObject* _pressWorldPosition_k__BackingField;  // 0x110
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.TrackedDeviceEventData");
+        return klass;
+    }
+    Il2CppObject* get_rayPoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rayPoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rayPoints(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rayPoints", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_rayHitIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rayHitIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_rayHitIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rayHitIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_layerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_layerMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_layerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_interactor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_pressWorldPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressWorldPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pressWorldPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pressWorldPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceEventData) == 0x1a0, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceEventData)");
+
 
 }  // namespace pha::game

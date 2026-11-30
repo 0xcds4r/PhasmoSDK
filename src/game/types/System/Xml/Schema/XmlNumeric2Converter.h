@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_XmlNumeric2Converter : ::pha::game::System_Xml_Schema_XmlBaseConverter {
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlNumeric2Converter : ::pha::game::System_Xml_Schema_XmlBaseConverter {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlNumeric2Converter");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    double ToDouble(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDouble", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    double ToDouble(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDouble", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    float ToSingle(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToSingle", {"System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float ToSingle(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToSingle", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float ToSingle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToSingle", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppString* ToString(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppObject* ChangeType(double a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlNumeric2Converter) == 0x28, "sizeof(System_Xml_Schema_XmlNumeric2Converter)");
+
 
 }  // namespace pha::game

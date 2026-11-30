@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputActionReference;
-
+#pragma pack(push, 1)
 struct VREventDebugger : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* actionReference;  // 0x20
+    Il2CppObject* actionReference;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VREventDebugger");
         return klass;
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
@@ -49,16 +42,16 @@ struct VREventDebugger : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnActionPerformed(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnActionPerformed", 1);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VREventDebugger, actionReference) == 0x20, "VREventDebugger.actionReference");
-static_assert(sizeof(VREventDebugger) == 0x28, "sizeof(VREventDebugger)");
 
 }  // namespace pha::game

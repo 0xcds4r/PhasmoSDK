@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXInputAxisBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_AxisProperty;  // 0x28
-    ::pha::il2cpp::Il2CppString* AxisName;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXInputAxisBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
+    Il2CppObject* m_AxisProperty;  // 0x28
+    Il2CppString* AxisName;  // 0x30
     float AccumulateSpeed;  // 0x38
     bool Accumulate;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXInputAxisBinder");
+        return klass;
+    }
+    Il2CppString* get_AxisProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AxisProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_AxisProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AxisProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdateBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x3d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXInputAxisBinder) == 0x40, "sizeof(UnityEngine_VFX_Utility_VFXInputAxisBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputAxisBinder, m_AxisProperty) == 0x28, "UnityEngine_VFX_Utility_VFXInputAxisBinder.m_AxisProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputAxisBinder, AxisName) == 0x30, "UnityEngine_VFX_Utility_VFXInputAxisBinder.AxisName");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputAxisBinder, AccumulateSpeed) == 0x38, "UnityEngine_VFX_Utility_VFXInputAxisBinder.AccumulateSpeed");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputAxisBinder, Accumulate) == 0x3c, "UnityEngine_VFX_Utility_VFXInputAxisBinder.Accumulate");
 
 }  // namespace pha::game

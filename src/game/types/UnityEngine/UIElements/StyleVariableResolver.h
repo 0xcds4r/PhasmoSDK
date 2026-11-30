@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/StyleVariableResolver/ResolveContext.h"
+#include "game/types/StyleVariableResolver/ResolveContext.h"
 
 namespace pha::game {
 
@@ -29,23 +30,131 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_StylePropertyValue_;
-struct System_Collections_Generic_Stack_StyleVariableResolver_ResolveContext_;
-struct System_Collections_Generic_Stack_string_;
-struct UnityEngine_UIElements_StyleProperty;
-struct UnityEngine_UIElements_StyleSheets_StylePropertyValueMatcher;
-struct UnityEngine_UIElements_StyleVariableContext;
-
-struct alignas(8) UnityEngine_UIElements_StyleVariableResolver : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_StyleSheets_StylePropertyValueMatcher* m_Matcher;  // 0x10
-    ::pha::game::System_Collections_Generic_List_StylePropertyValue_* m_ResolvedValues;  // 0x18
-    ::pha::game::System_Collections_Generic_Stack_string_* m_ResolvedVarStack;  // 0x20
-    ::pha::game::UnityEngine_UIElements_StyleProperty* m_Property;  // 0x28
-    ::pha::game::System_Collections_Generic_Stack_StyleVariableResolver_ResolveContext_* m_ContextStack;  // 0x30
-    ::pha::game::UnityEngine_UIElements_StyleVariableResolver_ResolveContext m_CurrentContext;  // 0x38
-    ::pha::game::UnityEngine_UIElements_StyleVariableContext* _variableContext_k__BackingField;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleVariableResolver : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Matcher;  // 0x10
+    Il2CppObject* m_ResolvedValues;  // 0x18
+    Il2CppObject* m_ResolvedVarStack;  // 0x20
+    Il2CppObject* m_Property;  // 0x28
+    Il2CppObject* m_ContextStack;  // 0x30
+    ::pha::game::StyleVariableResolver_ResolveContext m_CurrentContext;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleVariableResolver");
+        return klass;
+    }
+    Il2CppObject* get_currentSheet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentSheet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_currentHandles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentHandles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_resolvedValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_resolvedValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_variableContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_variableContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_variableContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_variableContext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Init(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void PushContext(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushContext", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PopContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopContext", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ResolveVarFunction(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveVarFunction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    ::pha::game::StyleVariableResolver_Result ResolveVarFunction(int32_t a0, int32_t a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveVarFunction", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StyleVariableResolver_Result>(this, a0, a1, a2);
+    }
+    bool ValidateResolvedValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateResolvedValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::StyleVariableResolver_Result ResolveVariable(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveVariable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StyleVariableResolver_Result>(this, a0);
+    }
+    ::pha::game::StyleVariableResolver_Result ResolveFallback(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveFallback", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StyleVariableResolver_Result>(this, a0, a1);
+    }
+    static void ParseVarFunction(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseVarFunction", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleVariableResolver) == 0x50, "sizeof(UnityEngine_UIElements_StyleVariableResolver)");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariableResolver, m_Matcher) == 0x10, "UnityEngine_UIElements_StyleVariableResolver.m_Matcher");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariableResolver, m_ResolvedValues) == 0x18, "UnityEngine_UIElements_StyleVariableResolver.m_ResolvedValues");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariableResolver, m_ResolvedVarStack) == 0x20, "UnityEngine_UIElements_StyleVariableResolver.m_ResolvedVarStack");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariableResolver, m_Property) == 0x28, "UnityEngine_UIElements_StyleVariableResolver.m_Property");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariableResolver, m_ContextStack) == 0x30, "UnityEngine_UIElements_StyleVariableResolver.m_ContextStack");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariableResolver, m_CurrentContext) == 0x38, "UnityEngine_UIElements_StyleVariableResolver.m_CurrentContext");
 
 }  // namespace pha::game

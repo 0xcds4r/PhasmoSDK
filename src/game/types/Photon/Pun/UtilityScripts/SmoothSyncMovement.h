@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_UtilityScripts_SmoothSyncMovement : ::pha::game::Photon_Pun_MonoBehaviourPun {
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_SmoothSyncMovement : ::pha::game::Photon_Pun_MonoBehaviourPun {
     float SmoothingDelay;  // 0x28
-    ::pha::unity::Vector3 correctPlayerPos;  // 0x2c
-    ::pha::unity::Quaternion correctPlayerRot;  // 0x38
+    Il2CppObject* correctPlayerPos;  // 0x2c
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* correctPlayerRot;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.SmoothSyncMovement");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPhotonSerializeView(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPhotonSerializeView", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_SmoothSyncMovement) == 0x48, "sizeof(Photon_Pun_UtilityScripts_SmoothSyncMovement)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_SmoothSyncMovement, SmoothingDelay) == 0x28, "Photon_Pun_UtilityScripts_SmoothSyncMovement.SmoothingDelay");
+static_assert(offsetof(Photon_Pun_UtilityScripts_SmoothSyncMovement, correctPlayerPos) == 0x2c, "Photon_Pun_UtilityScripts_SmoothSyncMovement.correctPlayerPos");
+static_assert(offsetof(Photon_Pun_UtilityScripts_SmoothSyncMovement, correctPlayerRot) == 0x38, "Photon_Pun_UtilityScripts_SmoothSyncMovement.correctPlayerRot");
 
 }  // namespace pha::game

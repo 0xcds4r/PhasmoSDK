@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VolumetricFogAndMist2_PointLightManager : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* trackingCenter;  // 0x20
+#pragma pack(push, 1)
+struct VolumetricFogAndMist2_PointLightManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* trackingCenter;  // 0x20
     float distanceSortTimeInterval;  // 0x28
     bool excludeLightsBehind;  // 0x2c
     uint8_t _pad_0x2d[0x3];
     float inscattering;  // 0x30
     float intensity;  // 0x34
     float insideAtten;  // 0x38
-    int32_t lastPointLightsCount;  // 0x3c
-    Il2CppArray<::pha::unity::Vector4*>* pointLightColorBuffer;  // 0x40
-    Il2CppArray<::pha::unity::Vector4*>* pointLightPositionBuffer;  // 0x48
-    float distanceSortLastTime;  // 0x50
-    uint8_t _tail_0x54[0x4];
+    float blending;  // 0x3c
+    bool enableDistanceDimmer;  // 0x40
+    uint8_t _pad_0x41[0x3];
+    float distanceStartDimming;  // 0x44
+    float distanceDeactivation;  // 0x48
+    int32_t lastPointLightsCount;  // 0x4c
+    Il2CppObject* pointLightColorBuffer;  // 0x50
+    Il2CppObject* pointLightPositionBuffer;  // 0x58
+    float distanceSortLastTime;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VolumetricFogAndMist2.PointLightManager");
+        return klass;
+    }
+    Il2CppString* get_managerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_managerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SubmitPointLightData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubmitPointLightData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void RegisterPointLight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterPointLight", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UnregisterPointLight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterPointLight", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void TrackPointLights(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrackPointLights", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t pointLightsDistanceComparer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("pointLightsDistanceComparer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void Refresh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Refresh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x64[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VolumetricFogAndMist2_PointLightManager) == 0x58, "sizeof(VolumetricFogAndMist2_PointLightManager)");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, trackingCenter) == 0x20, "VolumetricFogAndMist2_PointLightManager.trackingCenter");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, distanceSortTimeInterval) == 0x28, "VolumetricFogAndMist2_PointLightManager.distanceSortTimeInterval");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, excludeLightsBehind) == 0x2c, "VolumetricFogAndMist2_PointLightManager.excludeLightsBehind");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, inscattering) == 0x30, "VolumetricFogAndMist2_PointLightManager.inscattering");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, intensity) == 0x34, "VolumetricFogAndMist2_PointLightManager.intensity");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, insideAtten) == 0x38, "VolumetricFogAndMist2_PointLightManager.insideAtten");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, blending) == 0x3c, "VolumetricFogAndMist2_PointLightManager.blending");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, enableDistanceDimmer) == 0x40, "VolumetricFogAndMist2_PointLightManager.enableDistanceDimmer");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, distanceStartDimming) == 0x44, "VolumetricFogAndMist2_PointLightManager.distanceStartDimming");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, distanceDeactivation) == 0x48, "VolumetricFogAndMist2_PointLightManager.distanceDeactivation");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, lastPointLightsCount) == 0x4c, "VolumetricFogAndMist2_PointLightManager.lastPointLightsCount");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, pointLightColorBuffer) == 0x50, "VolumetricFogAndMist2_PointLightManager.pointLightColorBuffer");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, pointLightPositionBuffer) == 0x58, "VolumetricFogAndMist2_PointLightManager.pointLightPositionBuffer");
+static_assert(offsetof(VolumetricFogAndMist2_PointLightManager, distanceSortLastTime) == 0x60, "VolumetricFogAndMist2_PointLightManager.distanceSortLastTime");
 
 }  // namespace pha::game

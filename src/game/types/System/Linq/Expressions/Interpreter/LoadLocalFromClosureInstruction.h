@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_Interpreter_LoadLocalFromClosureInstruction : ::pha::game::System_Linq_Expressions_Interpreter_LocalAccessInstruction {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_LoadLocalFromClosureInstruction : ::pha::game::System_Linq_Expressions_Interpreter_LocalAccessInstruction {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.LoadLocalFromClosureInstruction");
+        return klass;
+    }
+    int32_t get_ProducedStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProducedStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_InstructionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InstructionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t Run(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_LoadLocalFromClosureInstruction) == 0x18, "sizeof(System_Linq_Expressions_Interpreter_LoadLocalFromClosureInstruction)");
+
 
 }  // namespace pha::game

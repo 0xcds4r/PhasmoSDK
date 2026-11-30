@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_DataTableMapping_;
-
-struct alignas(8) System_Data_Common_DataTableMappingCollection : ::pha::game::System_MarshalByRefObject {
-    ::pha::game::System_Collections_Generic_List_DataTableMapping_* _items;  // 0x18
+#pragma pack(push, 1)
+struct System_Data_Common_DataTableMappingCollection : ::pha::game::System_MarshalByRefObject {
+    Il2CppObject* _items;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.DataTableMappingCollection");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t IndexOf(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void ValidateSourceTable(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateSourceTable", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_DataTableMappingCollection) == 0x20, "sizeof(System_Data_Common_DataTableMappingCollection)");
+static_assert(offsetof(System_Data_Common_DataTableMappingCollection, _items) == 0x18, "System_Data_Common_DataTableMappingCollection._items");
 
 }  // namespace pha::game

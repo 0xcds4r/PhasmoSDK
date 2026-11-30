@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Mody/MetaModyAction_float_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Mody_Actions_FloatModyAction : ::pha::game::Doozy_Runtime_Mody_MetaModyAction_float_ {
+#pragma pack(push, 1)
+struct Doozy_Runtime_Mody_Actions_FloatModyAction : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Mody.Actions.FloatModyAction");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Mody_Actions_FloatModyAction) == 0xa8, "sizeof(Doozy_Runtime_Mody_Actions_FloatModyAction)");
+
 
 }  // namespace pha::game

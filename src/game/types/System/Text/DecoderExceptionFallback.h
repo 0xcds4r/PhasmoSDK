@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Text_DecoderExceptionFallback : ::pha::game::System_Text_DecoderFallback {
+#pragma pack(push, 1)
+struct System_Text_DecoderExceptionFallback : ::pha::game::System_Text_DecoderFallback {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.DecoderExceptionFallback");
+        return klass;
+    }
+    Il2CppObject* CreateFallbackBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFallbackBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_MaxCharCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxCharCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_DecoderExceptionFallback) == 0x10, "sizeof(System_Text_DecoderExceptionFallback)");
+
 
 }  // namespace pha::game

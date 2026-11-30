@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/ContactPair.h"
-#include "game/types/UnityEngine/ContactPairHeader.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,16 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ContactPoint;
-
-struct alignas(8) UnityEngine_Collision : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_ContactPairHeader m_Header;  // 0x10
-    ::pha::game::UnityEngine_ContactPair m_Pair;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_Collision : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Header;  // 0x10
+    uint8_t _pad_0x18[0x20];
+    Il2CppObject* m_Pair;  // 0x38
+    uint8_t _pad_0x40[0x20];
     bool m_Flipped;  // 0x60
     uint8_t _pad_0x61[0x7];
-    Il2CppArray<::pha::game::UnityEngine_ContactPoint*>* m_LegacyContacts;  // 0x68
+    Il2CppObject* m_LegacyContacts;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Collision");
+        return klass;
+    }
+    Il2CppObject* get_relativeVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_relativeVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rigidbody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rigidbody", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_body() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_body", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_collider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_collider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_gameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Flipped(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Flipped", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_contactCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contactCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_contacts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contacts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Reuse(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reuse", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetContact(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContact", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Collision) == 0x70, "sizeof(UnityEngine_Collision)");
+static_assert(offsetof(UnityEngine_Collision, m_Header) == 0x10, "UnityEngine_Collision.m_Header");
+static_assert(offsetof(UnityEngine_Collision, m_Pair) == 0x38, "UnityEngine_Collision.m_Pair");
+static_assert(offsetof(UnityEngine_Collision, m_Flipped) == 0x60, "UnityEngine_Collision.m_Flipped");
+static_assert(offsetof(UnityEngine_Collision, m_LegacyContacts) == 0x68, "UnityEngine_Collision.m_LegacyContacts");
 
 }  // namespace pha::game

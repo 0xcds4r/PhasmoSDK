@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrGetSystemPropertiesDelegate;
+struct OpenXRHelper_xrGetInstanceProcAddrDelegate;
+struct OpenXRHelper_xrGetSystemPropertiesDelegate;
 
-struct alignas(8) VIVE_OpenXR_Feature_CommonWrapper : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Feature_CommonWrapper : ::pha::il2cpp::Il2CppObject {
     bool isInited;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0x18
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetSystemPropertiesDelegate* XrGetSystemProperties;  // 0x20
+    ::pha::game::OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0x18
+    ::pha::game::OpenXRHelper_xrGetSystemPropertiesDelegate* XrGetSystemProperties;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Feature.CommonWrapper");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool OnInstanceCreate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void OnInstanceDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetInstanceProcAddr(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstanceProcAddr", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetSystemProperties(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSystemProperties", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Feature_CommonWrapper) == 0x28, "sizeof(VIVE_OpenXR_Feature_CommonWrapper)");
+static_assert(offsetof(VIVE_OpenXR_Feature_CommonWrapper, isInited) == 0x10, "VIVE_OpenXR_Feature_CommonWrapper.isInited");
+static_assert(offsetof(VIVE_OpenXR_Feature_CommonWrapper, XrGetInstanceProcAddr) == 0x18, "VIVE_OpenXR_Feature_CommonWrapper.XrGetInstanceProcAddr");
+static_assert(offsetof(VIVE_OpenXR_Feature_CommonWrapper, XrGetSystemProperties) == 0x20, "VIVE_OpenXR_Feature_CommonWrapper.XrGetSystemProperties");
 
 }  // namespace pha::game

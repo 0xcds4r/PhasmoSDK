@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_InvokableCallList;
-struct UnityEngine_Events_PersistentCallGroup;
-
-struct alignas(8) UnityEngine_Events_UnityEventBase : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Events_InvokableCallList* m_Calls;  // 0x10
-    ::pha::game::UnityEngine_Events_PersistentCallGroup* m_PersistentCalls;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Events_UnityEventBase : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Calls;  // 0x10
+    Il2CppObject* m_PersistentCalls;  // 0x18
     bool m_CallsDirty;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Events.UnityEventBase");
+        return klass;
+    }
+    Il2CppObject* FindMethod_Impl(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindMethod_Impl", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetDelegate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDelegate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* FindMethod(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* FindMethod(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindMethod", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    int32_t GetPersistentEventCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPersistentEventCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void DirtyPersistentCalls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DirtyPersistentCalls", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RebuildPersistentCallsIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RebuildPersistentCallsIfNeeded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddCall(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCall", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveListener(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveListener", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveAllListeners() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAllListeners", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* PrepareInvoke() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareInvoke", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* GetValidMethodInfo(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValidMethodInfo", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Events_UnityEventBase) == 0x28, "sizeof(UnityEngine_Events_UnityEventBase)");
+static_assert(offsetof(UnityEngine_Events_UnityEventBase, m_Calls) == 0x10, "UnityEngine_Events_UnityEventBase.m_Calls");
+static_assert(offsetof(UnityEngine_Events_UnityEventBase, m_PersistentCalls) == 0x18, "UnityEngine_Events_UnityEventBase.m_PersistentCalls");
+static_assert(offsetof(UnityEngine_Events_UnityEventBase, m_CallsDirty) == 0x20, "UnityEngine_Events_UnityEventBase.m_CallsDirty");
 
 }  // namespace pha::game

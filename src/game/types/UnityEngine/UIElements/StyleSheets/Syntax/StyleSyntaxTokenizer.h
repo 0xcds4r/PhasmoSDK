@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,75 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_StyleSyntaxToken_;
-
-struct alignas(8) UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxTokenizer : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_StyleSyntaxToken_* m_Tokens;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxTokenizer : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Tokens;  // 0x10
     int32_t m_CurrentTokenIndex;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.Syntax.StyleSyntaxTokenizer");
+        return klass;
+    }
+    Il2CppObject* get_current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* PeekNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PeekNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Tokenize(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Tokenize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool IsNextCharacter(Il2CppString* a0, int32_t a1, char16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNextCharacter", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool IsNextLetterOrDash(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNextLetterOrDash", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool IsNextNumber(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNextNumber", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static int32_t GlobCharacter(Il2CppString* a0, int32_t a1, char16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GlobCharacter", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxTokenizer) == 0x20, "sizeof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxTokenizer)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxTokenizer, m_Tokens) == 0x10, "UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxTokenizer.m_Tokens");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxTokenizer, m_CurrentTokenIndex) == 0x18, "UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxTokenizer.m_CurrentTokenIndex");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,114 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_CancellationTokenSource;
-
+#pragma pack(push, 1)
 struct System_Threading_CancellationToken {
-    ::pha::game::System_Threading_CancellationTokenSource* _source;  // 0x0
+    Il2CppObject* _source;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.CancellationToken");
+        return klass;
+    }
+    static Il2CppObject* get_None() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_None", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_IsCancellationRequested() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCancellationRequested", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanBeCanceled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanBeCanceled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* Register(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Register(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Register(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* InternalRegisterWithoutEC(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRegisterWithoutEC", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Register(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    void ThrowIfCancellationRequested() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfCancellationRequested", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ThrowOperationCanceledException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowOperationCanceledException", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_CancellationToken) == 0x8, "sizeof(System_Threading_CancellationToken)");
+static_assert(offsetof(System_Threading_CancellationToken, _source) == 0x0, "System_Threading_CancellationToken._source");
 
 }  // namespace pha::game

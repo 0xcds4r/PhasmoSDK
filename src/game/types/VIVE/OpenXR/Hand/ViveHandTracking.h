@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,14 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/XR/OpenXR/Features/OpenXRFeature.h"
-#include "game/types/VIVE/OpenXR/Hand/XrHandJointLocationsEXT.h"
-#include "game/types/VIVE/OpenXR/Hand/XrHandTrackerEXT.h"
-#include "game/types/VIVE/OpenXR/Hand/XrSystemHandTrackingPropertiesEXT.h"
-#include "game/types/VIVE/OpenXR/XrInstance.h"
-#include "game/types/VIVE/OpenXR/XrSession.h"
-#include "game/types/VIVE/OpenXR/XrSpace.h"
-#include "game/types/VIVE/OpenXR/XrSystemId.h"
-#include "game/types/VIVE/OpenXR/XrSystemProperties.h"
 
 namespace pha::game {
 
@@ -37,49 +30,256 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_Hand_ViveHandTrackingHelper_xrCreateHandTrackerEXTDelegate;
-struct VIVE_OpenXR_Hand_ViveHandTrackingHelper_xrDestroyHandTrackerEXTDelegate;
-struct VIVE_OpenXR_Hand_ViveHandTrackingHelper_xrLocateHandJointsEXTDelegate;
-struct VIVE_OpenXR_Hand_XrHandJointLocationEXT;
-struct VIVE_OpenXR_OpenXRHelper_xrCreateReferenceSpaceDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrDestroySpaceDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrEnumerateReferenceSpacesDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrGetSystemPropertiesDelegate;
+struct OpenXRHelper_xrCreateReferenceSpaceDelegate;
+struct OpenXRHelper_xrDestroySpaceDelegate;
+struct OpenXRHelper_xrEnumerateReferenceSpacesDelegate;
+struct OpenXRHelper_xrGetInstanceProcAddrDelegate;
+struct OpenXRHelper_xrGetSystemPropertiesDelegate;
+struct ViveHandTrackingHelper_xrCreateHandTrackerEXTDelegate;
+struct ViveHandTrackingHelper_xrDestroyHandTrackerEXTDelegate;
+struct ViveHandTrackingHelper_xrLocateHandJointsEXTDelegate;
 
-struct alignas(8) VIVE_OpenXR_Hand_ViveHandTracking : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
-    bool m_XrInstanceCreated;  // 0x50
-    uint8_t _pad_0x51[0x7];
-    ::pha::game::VIVE_OpenXR_XrInstance m_XrInstance;  // 0x58
-    ::pha::game::VIVE_OpenXR_XrSystemId m_XrSystemId;  // 0x60
-    bool m_XrSessionCreated;  // 0x68
-    uint8_t _pad_0x69[0x7];
-    ::pha::game::VIVE_OpenXR_XrSession m_XrSession;  // 0x70
-    bool hasReferenceSpaceLocal;  // 0x78
-    bool hasReferenceSpaceStage;  // 0x79
-    uint8_t _pad_0x7a[0x6];
-    ::pha::game::VIVE_OpenXR_XrSpace m_ReferenceSpaceLocal;  // 0x80
-    ::pha::game::VIVE_OpenXR_XrSpace m_ReferenceSpaceStage;  // 0x88
-    bool hasLeftHandTracker;  // 0x90
-    bool hasRightHandTracker;  // 0x91
-    uint8_t _pad_0x92[0x6];
-    ::pha::game::VIVE_OpenXR_Hand_XrHandTrackerEXT leftHandTracker;  // 0x98
-    ::pha::game::VIVE_OpenXR_Hand_XrHandTrackerEXT rightHandTracker;  // 0xa0
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0xa8
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetSystemPropertiesDelegate* xrGetSystemProperties;  // 0xb0
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrEnumerateReferenceSpacesDelegate* xrEnumerateReferenceSpaces;  // 0xb8
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrCreateReferenceSpaceDelegate* xrCreateReferenceSpace;  // 0xc0
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrDestroySpaceDelegate* xrDestroySpace;  // 0xc8
-    ::pha::game::VIVE_OpenXR_Hand_ViveHandTrackingHelper_xrCreateHandTrackerEXTDelegate* xrCreateHandTrackerEXT;  // 0xd0
-    ::pha::game::VIVE_OpenXR_Hand_ViveHandTrackingHelper_xrDestroyHandTrackerEXTDelegate* xrDestroyHandTrackerEXT;  // 0xd8
-    ::pha::game::VIVE_OpenXR_Hand_ViveHandTrackingHelper_xrLocateHandJointsEXTDelegate* xrLocateHandJointsEXT;  // 0xe0
-    ::pha::game::VIVE_OpenXR_Hand_XrSystemHandTrackingPropertiesEXT handTrackingSystemProperties;  // 0xe8
-    ::pha::game::VIVE_OpenXR_XrSystemProperties systemProperties;  // 0x100
-    Il2CppArray<::pha::game::VIVE_OpenXR_Hand_XrHandJointLocationEXT*>* jointLocationsL;  // 0x140
-    Il2CppArray<::pha::game::VIVE_OpenXR_Hand_XrHandJointLocationEXT*>* jointLocationsR;  // 0x148
-    ::pha::game::VIVE_OpenXR_Hand_XrHandJointLocationsEXT locations;  // 0x150
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Hand_ViveHandTracking : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
+    bool m_XrInstanceCreated;  // 0x70
+    uint8_t _pad_0x71[0x7];
+    Il2CppObject* m_XrInstance;  // 0x78
+    Il2CppObject* m_XrSystemId;  // 0x80
+    bool m_XrSessionCreated;  // 0x88
+    uint8_t _pad_0x89[0x7];
+    Il2CppObject* m_XrSession;  // 0x90
+    bool hasReferenceSpaceLocal;  // 0x98
+    bool hasReferenceSpaceStage;  // 0x99
+    uint8_t _pad_0x9a[0x6];
+    Il2CppObject* m_ReferenceSpaceLocal;  // 0xa0
+    Il2CppObject* m_ReferenceSpaceStage;  // 0xa8
+    bool hasLeftHandTracker;  // 0xb0
+    bool hasRightHandTracker;  // 0xb1
+    uint8_t _pad_0xb2[0x6];
+    Il2CppObject* leftHandTracker;  // 0xb8
+    Il2CppObject* rightHandTracker;  // 0xc0
+    ::pha::game::OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0xc8
+    ::pha::game::OpenXRHelper_xrGetSystemPropertiesDelegate* xrGetSystemProperties;  // 0xd0
+    ::pha::game::OpenXRHelper_xrEnumerateReferenceSpacesDelegate* xrEnumerateReferenceSpaces;  // 0xd8
+    ::pha::game::OpenXRHelper_xrCreateReferenceSpaceDelegate* xrCreateReferenceSpace;  // 0xe0
+    ::pha::game::OpenXRHelper_xrDestroySpaceDelegate* xrDestroySpace;  // 0xe8
+    ::pha::game::ViveHandTrackingHelper_xrCreateHandTrackerEXTDelegate* xrCreateHandTrackerEXT;  // 0xf0
+    ::pha::game::ViveHandTrackingHelper_xrDestroyHandTrackerEXTDelegate* xrDestroyHandTrackerEXT;  // 0xf8
+    ::pha::game::ViveHandTrackingHelper_xrLocateHandJointsEXTDelegate* xrLocateHandJointsEXT;  // 0x100
+    Il2CppObject* handTrackingSystemProperties;  // 0x108
+    uint8_t _pad_0x110[0x10];
+    Il2CppObject* systemProperties;  // 0x120
+    uint8_t _pad_0x128[0x38];
+    Il2CppObject* jointLocationsL;  // 0x160
+    Il2CppObject* jointLocationsR;  // 0x168
+    Il2CppObject* locations;  // 0x170
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Hand.ViveHandTracking");
+        return klass;
+    }
+    void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WARNING(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ERROR(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* HookGetInstanceProcAddr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HookGetInstanceProcAddr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* intercept_xrWaitFrame_xrGetInstanceProcAddr(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("intercept_xrWaitFrame_xrGetInstanceProcAddr", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static int32_t intercepted_xrWaitFrame(uint64_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("intercepted_xrWaitFrame", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnInstanceDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSystemChange(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSystemChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetSystemProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSystemProperties", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* EnumerateReferenceSpaces(uint32_t a0, uint32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnumerateReferenceSpaces", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* CreateReferenceSpace(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateReferenceSpace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* DestroySpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroySpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateHandTrackerEXT(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateHandTrackerEXT", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* DestroyHandTrackerEXT(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyHandTrackerEXT", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* LocateHandJointsEXT(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocateHandJointsEXT", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool GetXrFunctionDelegates(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXrFunctionDelegates", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetTrackingOriginMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTrackingOriginMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsReferenceSpaceTypeSupported(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReferenceSpaceTypeSupported", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool IsHandTrackingSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHandTrackingSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool CreateHandTrackers(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateHandTrackers", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool GetHandTrackingSpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHandTrackingSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool GetJointLocations(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJointLocations", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Hand_ViveHandTracking) == 0x170, "sizeof(VIVE_OpenXR_Hand_ViveHandTracking)");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, m_XrInstanceCreated) == 0x70, "VIVE_OpenXR_Hand_ViveHandTracking.m_XrInstanceCreated");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, m_XrInstance) == 0x78, "VIVE_OpenXR_Hand_ViveHandTracking.m_XrInstance");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, m_XrSystemId) == 0x80, "VIVE_OpenXR_Hand_ViveHandTracking.m_XrSystemId");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, m_XrSessionCreated) == 0x88, "VIVE_OpenXR_Hand_ViveHandTracking.m_XrSessionCreated");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, m_XrSession) == 0x90, "VIVE_OpenXR_Hand_ViveHandTracking.m_XrSession");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, hasReferenceSpaceLocal) == 0x98, "VIVE_OpenXR_Hand_ViveHandTracking.hasReferenceSpaceLocal");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, hasReferenceSpaceStage) == 0x99, "VIVE_OpenXR_Hand_ViveHandTracking.hasReferenceSpaceStage");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, m_ReferenceSpaceLocal) == 0xa0, "VIVE_OpenXR_Hand_ViveHandTracking.m_ReferenceSpaceLocal");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, m_ReferenceSpaceStage) == 0xa8, "VIVE_OpenXR_Hand_ViveHandTracking.m_ReferenceSpaceStage");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, hasLeftHandTracker) == 0xb0, "VIVE_OpenXR_Hand_ViveHandTracking.hasLeftHandTracker");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, hasRightHandTracker) == 0xb1, "VIVE_OpenXR_Hand_ViveHandTracking.hasRightHandTracker");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, leftHandTracker) == 0xb8, "VIVE_OpenXR_Hand_ViveHandTracking.leftHandTracker");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, rightHandTracker) == 0xc0, "VIVE_OpenXR_Hand_ViveHandTracking.rightHandTracker");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, XrGetInstanceProcAddr) == 0xc8, "VIVE_OpenXR_Hand_ViveHandTracking.XrGetInstanceProcAddr");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, xrGetSystemProperties) == 0xd0, "VIVE_OpenXR_Hand_ViveHandTracking.xrGetSystemProperties");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, xrEnumerateReferenceSpaces) == 0xd8, "VIVE_OpenXR_Hand_ViveHandTracking.xrEnumerateReferenceSpaces");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, xrCreateReferenceSpace) == 0xe0, "VIVE_OpenXR_Hand_ViveHandTracking.xrCreateReferenceSpace");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, xrDestroySpace) == 0xe8, "VIVE_OpenXR_Hand_ViveHandTracking.xrDestroySpace");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, xrCreateHandTrackerEXT) == 0xf0, "VIVE_OpenXR_Hand_ViveHandTracking.xrCreateHandTrackerEXT");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, xrDestroyHandTrackerEXT) == 0xf8, "VIVE_OpenXR_Hand_ViveHandTracking.xrDestroyHandTrackerEXT");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, xrLocateHandJointsEXT) == 0x100, "VIVE_OpenXR_Hand_ViveHandTracking.xrLocateHandJointsEXT");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, handTrackingSystemProperties) == 0x108, "VIVE_OpenXR_Hand_ViveHandTracking.handTrackingSystemProperties");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, systemProperties) == 0x120, "VIVE_OpenXR_Hand_ViveHandTracking.systemProperties");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, jointLocationsL) == 0x160, "VIVE_OpenXR_Hand_ViveHandTracking.jointLocationsL");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, jointLocationsR) == 0x168, "VIVE_OpenXR_Hand_ViveHandTracking.jointLocationsR");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandTracking, locations) == 0x170, "VIVE_OpenXR_Hand_ViveHandTracking.locations");
 
 }  // namespace pha::game

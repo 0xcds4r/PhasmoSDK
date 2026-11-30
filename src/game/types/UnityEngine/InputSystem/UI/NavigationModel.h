@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_EventSystems_AxisEventData;
-
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_UI_NavigationModel {
-    ::pha::unity::Vector2 move;  // 0x0
+    Il2CppObject* move;  // 0x0
     int32_t consecutiveMoveCount;  // 0x8
-    int32_t lastMoveDirection;  // 0xc
-    float lastMoveTime;  // 0x10
+    Il2CppObject* lastMoveDirection;  // 0xc
+    float lastMoveTime() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x10, sizeof(value)); return value; }
     uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_EventSystems_AxisEventData* eventData;  // 0x18
+    Il2CppObject* eventData;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.UI.NavigationModel");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_UI_NavigationModel) == 0x20, "sizeof(UnityEngine_InputSystem_UI_NavigationModel)");
+static_assert(offsetof(UnityEngine_InputSystem_UI_NavigationModel, move) == 0x0, "UnityEngine_InputSystem_UI_NavigationModel.move");
+static_assert(offsetof(UnityEngine_InputSystem_UI_NavigationModel, consecutiveMoveCount) == 0x8, "UnityEngine_InputSystem_UI_NavigationModel.consecutiveMoveCount");
+static_assert(offsetof(UnityEngine_InputSystem_UI_NavigationModel, lastMoveDirection) == 0xc, "UnityEngine_InputSystem_UI_NavigationModel.lastMoveDirection");
+static_assert(offsetof(UnityEngine_InputSystem_UI_NavigationModel, eventData) == 0x18, "UnityEngine_InputSystem_UI_NavigationModel.eventData");
 
 }  // namespace pha::game

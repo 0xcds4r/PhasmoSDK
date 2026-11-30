@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_TrackingSpaceOrigin : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_TrackingSpaceOrigin : ::pha::unity::MonoBehaviour {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.TrackingSpaceOrigin");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_TrackingSpaceOrigin) == 0x20, "sizeof(VIVE_OpenXR_TrackingSpaceOrigin)");
+
 
 }  // namespace pha::game

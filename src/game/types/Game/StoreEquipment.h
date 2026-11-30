@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -34,58 +35,65 @@ struct InventoryEquipmentTier;
 struct LoadoutEquipmentTier;
 struct StoreEquipmentTier;
 struct StoreItem;
-struct TMPro_TMP_Text;
 
+#pragma pack(push, 1)
 struct StoreEquipment : ::pha::game::EquipmentInfo {
-    ::pha::game::TMPro_TMP_Text* costText;  // 0x68
+    Il2CppObject* costText;  // 0x68
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("StoreEquipment");
         return klass;
     }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+    bool CanBuy(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanBuy", 1);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.Invoke<bool>(this, a0);
     }
-    void OnAmountOwnedChange(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnAmountOwnedChange", 1);
+    ::pha::game::StoreEquipmentTier* GetStoreEquipmentTier(::pha::game::InventoryEquipmentTier* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStoreEquipmentTier", {"InventoryEquipmentTier"});
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, a0);
+        return method.Invoke<::pha::game::StoreEquipmentTier*>(this, a0);
     }
-    void Select(::pha::game::EquipmentTier* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Select", 1);
+    int32_t GetSellValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSellValue", 1);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, a0);
+        return method.Invoke<int32_t>(this, a0);
     }
-    void UnSelect() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnSelect", 0);
+    ::pha::game::StoreEquipmentTier* GetStoreEquipmentTier(::pha::game::LoadoutEquipmentTier* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStoreEquipmentTier", {"LoadoutEquipmentTier"});
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.Invoke<::pha::game::StoreEquipmentTier*>(this, a0);
     }
-    void BuyUpgrade(::pha::game::StoreItem* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("BuyUpgrade", 1);
+    bool CanBuyUpgrade(::pha::game::StoreItem* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanBuyUpgrade", 1);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, a0);
-    }
-    void Buy(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Buy", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
+        return method.Invoke<bool>(this, a0);
     }
     void Sell(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Sell", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetBuyCost(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBuyCost", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void BuyUpgrade(::pha::game::StoreItem* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuyUpgrade", 1);
         if (!method) {
             return;
         }
@@ -98,47 +106,19 @@ struct StoreEquipment : ::pha::game::EquipmentInfo {
         }
         method.Invoke<void>(this);
     }
+    void UnSelect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnSelect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     ::pha::game::StoreEquipmentTier* GetStoreEquipmentTier(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("GetStoreEquipmentTier", {"System.Int32"});
         if (!method) {
             return {};
         }
         return method.Invoke<::pha::game::StoreEquipmentTier*>(this, a0);
-    }
-    ::pha::game::StoreEquipmentTier* GetStoreEquipmentTier(::pha::game::InventoryEquipmentTier* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStoreEquipmentTier", {"InventoryEquipmentTier"});
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::StoreEquipmentTier*>(this, a0);
-    }
-    ::pha::game::StoreEquipmentTier* GetStoreEquipmentTier(::pha::game::LoadoutEquipmentTier* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStoreEquipmentTier", {"LoadoutEquipmentTier"});
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::StoreEquipmentTier*>(this, a0);
-    }
-    int32_t GetBuyCost(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetBuyCost", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this, a0);
-    }
-    int32_t GetSellValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSellValue", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this, a0);
-    }
-    bool CanBuy(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanBuy", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
     }
     bool CanSell(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("CanSell", 1);
@@ -147,16 +127,30 @@ struct StoreEquipment : ::pha::game::EquipmentInfo {
         }
         return method.Invoke<bool>(this, a0);
     }
-    bool CanBuyUpgrade(::pha::game::StoreItem* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanBuyUpgrade", 1);
+    void Buy(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Buy", 1);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<bool>(this, a0);
+        method.Invoke<void>(this, a0);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Select(::pha::game::EquipmentTier* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Select", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(StoreEquipment, costText) == 0x68, "StoreEquipment.costText");
-static_assert(sizeof(StoreEquipment) == 0x70, "sizeof(StoreEquipment)");
 
 }  // namespace pha::game

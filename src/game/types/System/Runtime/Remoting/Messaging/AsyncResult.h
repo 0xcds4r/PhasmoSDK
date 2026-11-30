@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,166 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Remoting_Messaging_IMessage;
-struct System_Runtime_Remoting_Messaging_IMessageCtrl;
-struct System_Runtime_Remoting_Messaging_MonoMethodMessage;
-struct System_Threading_ExecutionContext;
-struct System_Threading_WaitCallback;
-struct System_Threading_WaitHandle;
-
-struct alignas(8) System_Runtime_Remoting_Messaging_AsyncResult : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_AsyncResult : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* async_state;  // 0x10
-    ::pha::game::System_Threading_WaitHandle* handle;  // 0x18
+    Il2CppObject* handle;  // 0x18
     Il2CppObject* async_delegate;  // 0x20
-    intptr_t data;  // 0x28
+    Il2CppObject* data;  // 0x28
     Il2CppObject* object_data;  // 0x30
     bool sync_completed;  // 0x38
     bool completed;  // 0x39
     bool endinvoke_called;  // 0x3a
     uint8_t _pad_0x3b[0x5];
     Il2CppObject* async_callback;  // 0x40
-    ::pha::game::System_Threading_ExecutionContext* current;  // 0x48
-    ::pha::game::System_Threading_ExecutionContext* original;  // 0x50
+    Il2CppObject* current;  // 0x48
+    Il2CppObject* original;  // 0x50
     int64_t add_time;  // 0x58
-    ::pha::game::System_Runtime_Remoting_Messaging_MonoMethodMessage* call_message;  // 0x60
-    ::pha::game::System_Runtime_Remoting_Messaging_IMessageCtrl* message_ctrl;  // 0x68
-    ::pha::game::System_Runtime_Remoting_Messaging_IMessage* reply_message;  // 0x70
-    ::pha::game::System_Threading_WaitCallback* orig_cb;  // 0x78
+    Il2CppObject* call_message;  // 0x60
+    Il2CppObject* message_ctrl;  // 0x68
+    Il2CppObject* reply_message;  // 0x70
+    Il2CppObject* orig_cb;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.AsyncResult");
+        return klass;
+    }
+    Il2CppObject* get_AsyncState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AsyncWaitHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncWaitHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_CompletedSynchronously() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompletedSynchronously", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_EndInvokeCalled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EndInvokeCalled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EndInvokeCalled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EndInvokeCalled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_AsyncDelegate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncDelegate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NextSink() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NextSink", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* AsyncProcessMessage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncProcessMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetReplyMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReplyMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetMessageCtrl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMessageCtrl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetCompletedSynchronously(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCompletedSynchronously", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* EndInvoke() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndInvoke", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SyncProcessMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncProcessMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_CallMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CallMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CallMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Invoke() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_AsyncResult) == 0x80, "sizeof(System_Runtime_Remoting_Messaging_AsyncResult)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, async_state) == 0x10, "System_Runtime_Remoting_Messaging_AsyncResult.async_state");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, handle) == 0x18, "System_Runtime_Remoting_Messaging_AsyncResult.handle");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, async_delegate) == 0x20, "System_Runtime_Remoting_Messaging_AsyncResult.async_delegate");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, data) == 0x28, "System_Runtime_Remoting_Messaging_AsyncResult.data");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, object_data) == 0x30, "System_Runtime_Remoting_Messaging_AsyncResult.object_data");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, sync_completed) == 0x38, "System_Runtime_Remoting_Messaging_AsyncResult.sync_completed");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, completed) == 0x39, "System_Runtime_Remoting_Messaging_AsyncResult.completed");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, endinvoke_called) == 0x3a, "System_Runtime_Remoting_Messaging_AsyncResult.endinvoke_called");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, async_callback) == 0x40, "System_Runtime_Remoting_Messaging_AsyncResult.async_callback");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, current) == 0x48, "System_Runtime_Remoting_Messaging_AsyncResult.current");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, original) == 0x50, "System_Runtime_Remoting_Messaging_AsyncResult.original");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, add_time) == 0x58, "System_Runtime_Remoting_Messaging_AsyncResult.add_time");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, call_message) == 0x60, "System_Runtime_Remoting_Messaging_AsyncResult.call_message");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, message_ctrl) == 0x68, "System_Runtime_Remoting_Messaging_AsyncResult.message_ctrl");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, reply_message) == 0x70, "System_Runtime_Remoting_Messaging_AsyncResult.reply_message");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_AsyncResult, orig_cb) == 0x78, "System_Runtime_Remoting_Messaging_AsyncResult.orig_cb");
 
 }  // namespace pha::game

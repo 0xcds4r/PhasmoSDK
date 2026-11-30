@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityStandardAssets_Utility_SimpleMouseRotator : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Vector2 rotationRange;  // 0x20
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_SimpleMouseRotator : ::pha::unity::MonoBehaviour {
+    Il2CppObject* rotationRange;  // 0x20
     float rotationSpeed;  // 0x28
     float dampingTime;  // 0x2c
     bool autoZeroVerticalOnMobile;  // 0x30
     bool autoZeroHorizontalOnMobile;  // 0x31
     bool relative;  // 0x32
     uint8_t _pad_0x33[0x1];
-    ::pha::unity::Vector3 m_TargetAngles;  // 0x34
-    ::pha::unity::Vector3 m_FollowAngles;  // 0x40
-    ::pha::unity::Vector3 m_FollowVelocity;  // 0x4c
-    ::pha::unity::Quaternion m_OriginalRotation;  // 0x58
+    Il2CppObject* m_TargetAngles;  // 0x34
+    uint8_t _pad_0x3c[0x4];
+    Il2CppObject* m_FollowAngles;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* m_FollowVelocity;  // 0x4c
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* m_OriginalRotation;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.SimpleMouseRotator");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_SimpleMouseRotator) == 0x68, "sizeof(UnityStandardAssets_Utility_SimpleMouseRotator)");
+static_assert(offsetof(UnityStandardAssets_Utility_SimpleMouseRotator, rotationRange) == 0x20, "UnityStandardAssets_Utility_SimpleMouseRotator.rotationRange");
+static_assert(offsetof(UnityStandardAssets_Utility_SimpleMouseRotator, rotationSpeed) == 0x28, "UnityStandardAssets_Utility_SimpleMouseRotator.rotationSpeed");
+static_assert(offsetof(UnityStandardAssets_Utility_SimpleMouseRotator, dampingTime) == 0x2c, "UnityStandardAssets_Utility_SimpleMouseRotator.dampingTime");
+static_assert(offsetof(UnityStandardAssets_Utility_SimpleMouseRotator, autoZeroVerticalOnMobile) == 0x30, "UnityStandardAssets_Utility_SimpleMouseRotator.autoZeroVerticalOnMobile");
+static_assert(offsetof(UnityStandardAssets_Utility_SimpleMouseRotator, autoZeroHorizontalOnMobile) == 0x31, "UnityStandardAssets_Utility_SimpleMouseRotator.autoZeroHorizontalOnMobile");
+static_assert(offsetof(UnityStandardAssets_Utility_SimpleMouseRotator, relative) == 0x32, "UnityStandardAssets_Utility_SimpleMouseRotator.relative");
+static_assert(offsetof(UnityStandardAssets_Utility_SimpleMouseRotator, m_TargetAngles) == 0x34, "UnityStandardAssets_Utility_SimpleMouseRotator.m_TargetAngles");
+static_assert(offsetof(UnityStandardAssets_Utility_SimpleMouseRotator, m_FollowAngles) == 0x40, "UnityStandardAssets_Utility_SimpleMouseRotator.m_FollowAngles");
+static_assert(offsetof(UnityStandardAssets_Utility_SimpleMouseRotator, m_FollowVelocity) == 0x4c, "UnityStandardAssets_Utility_SimpleMouseRotator.m_FollowVelocity");
+static_assert(offsetof(UnityStandardAssets_Utility_SimpleMouseRotator, m_OriginalRotation) == 0x58, "UnityStandardAssets_Utility_SimpleMouseRotator.m_OriginalRotation");
 
 }  // namespace pha::game

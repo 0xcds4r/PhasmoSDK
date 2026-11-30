@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/CullingResults.h"
-#include "game/types/UnityEngine/Rendering/ShadowSplitData.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,16 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_ShadowDrawingSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_CullingResults m_CullingResults;  // 0x10
-    int32_t m_LightIndex;  // 0x20
-    int32_t m_UseRenderingLayerMaskTest;  // 0x24
-    ::pha::game::UnityEngine_Rendering_ShadowSplitData m_SplitData;  // 0x28
-    int32_t m_ObjectsFilter;  // 0x8c
-    int32_t m_ProjectionType;  // 0x90
-    uint8_t _tail_0x94[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ShadowDrawingSettings {
+    Il2CppObject* m_CullingResults;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    int32_t m_LightIndex;  // 0x10
+    int32_t m_SplitIndex;  // 0x14
+    int32_t m_UseRenderingLayerMaskTest;  // 0x18
+    uint32_t m_BatchLayerMask;  // 0x1c
+    Il2CppObject* m_SplitData;  // 0x20
+    uint8_t _pad_0x28[0xf4];
+    Il2CppObject* m_ObjectsFilter;  // 0x11c
+    Il2CppObject* m_ProjectionType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x120, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ShadowDrawingSettings");
+        return klass;
+    }
+    void set_useRenderingLayerMaskTest(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useRenderingLayerMaskTest", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x124[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ShadowDrawingSettings) == 0x98, "sizeof(UnityEngine_Rendering_ShadowDrawingSettings)");
+static_assert(offsetof(UnityEngine_Rendering_ShadowDrawingSettings, m_CullingResults) == 0x0, "UnityEngine_Rendering_ShadowDrawingSettings.m_CullingResults");
+static_assert(offsetof(UnityEngine_Rendering_ShadowDrawingSettings, m_LightIndex) == 0x10, "UnityEngine_Rendering_ShadowDrawingSettings.m_LightIndex");
+static_assert(offsetof(UnityEngine_Rendering_ShadowDrawingSettings, m_SplitIndex) == 0x14, "UnityEngine_Rendering_ShadowDrawingSettings.m_SplitIndex");
+static_assert(offsetof(UnityEngine_Rendering_ShadowDrawingSettings, m_UseRenderingLayerMaskTest) == 0x18, "UnityEngine_Rendering_ShadowDrawingSettings.m_UseRenderingLayerMaskTest");
+static_assert(offsetof(UnityEngine_Rendering_ShadowDrawingSettings, m_BatchLayerMask) == 0x1c, "UnityEngine_Rendering_ShadowDrawingSettings.m_BatchLayerMask");
+static_assert(offsetof(UnityEngine_Rendering_ShadowDrawingSettings, m_SplitData) == 0x20, "UnityEngine_Rendering_ShadowDrawingSettings.m_SplitData");
+static_assert(offsetof(UnityEngine_Rendering_ShadowDrawingSettings, m_ObjectsFilter) == 0x11c, "UnityEngine_Rendering_ShadowDrawingSettings.m_ObjectsFilter");
 
 }  // namespace pha::game

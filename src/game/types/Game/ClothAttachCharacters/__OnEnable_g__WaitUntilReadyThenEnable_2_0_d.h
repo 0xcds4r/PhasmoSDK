@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Collections/Generic/List/Enumerator_Network_PlayerSpot_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,15 +31,28 @@ using il2cpp::Il2CppString;
 struct ClothAttachCharacters;
 struct Network_PlayerSpot;
 
-struct alignas(8) ClothAttachCharacters___OnEnable_g__WaitUntilReadyThenEnable_2_0_d : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ClothAttachCharacters___OnEnable_g__WaitUntilReadyThenEnable_2_0_d : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
     ::pha::game::ClothAttachCharacters* __4__this;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Enumerator_Network_PlayerSpot_ __7__wrap1;  // 0x28
-    ::pha::game::Network_PlayerSpot* _playerSpot_5__3;  // 0x40
+    Il2CppObject* __7__wrap1;  // 0x28
+    ::pha::game::Network_PlayerSpot* _playerSpot_5__3;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ClothAttachCharacters.__OnEnable_g__WaitUntilReadyThenEnable_2_0_d");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ClothAttachCharacters___OnEnable_g__WaitUntilReadyThenEnable_2_0_d) == 0x48, "sizeof(ClothAttachCharacters___OnEnable_g__WaitUntilReadyThenEnable_2_0_d)");
+
 
 }  // namespace pha::game

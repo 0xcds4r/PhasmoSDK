@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputControl_Quaternion_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_AxisControl;
-
-struct alignas(8) UnityEngine_InputSystem_Controls_QuaternionControl : ::pha::game::UnityEngine_InputSystem_InputControl_Quaternion_ {
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _x_k__BackingField;  // 0x198
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _y_k__BackingField;  // 0x1a0
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _z_k__BackingField;  // 0x1a8
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _w_k__BackingField;  // 0x1b0
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Controls_QuaternionControl : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _x_k__BackingField;  // 0x10
+    Il2CppObject* _y_k__BackingField;  // 0x18
+    Il2CppObject* _z_k__BackingField;  // 0x20
+    Il2CppObject* _w_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Controls.QuaternionControl");
+        return klass;
+    }
+    Il2CppObject* get_x() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_x", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_x(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_x", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_y() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_y", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_y(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_y", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_z() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_z", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_z(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_z", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_w() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_w", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_w(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_w", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadUnprocessedValueFromState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUnprocessedValueFromState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void WriteValueIntoState(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValueIntoState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* CalculateOptimizedControlDataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateOptimizedControlDataType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Controls_QuaternionControl) == 0x1b8, "sizeof(UnityEngine_InputSystem_Controls_QuaternionControl)");
+
 
 }  // namespace pha::game

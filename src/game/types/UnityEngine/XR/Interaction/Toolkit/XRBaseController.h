@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/InteractionState.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,39 +28,407 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Animator;
-struct UnityEngine_XR_Interaction_Toolkit_XRControllerState;
+struct XRBaseController_HapticImpulseChannel;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRBaseController : ::pha::unity::MonoBehaviour {
-    int32_t m_UpdateTrackingType;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_XRBaseController : ::pha::unity::MonoBehaviour {
+    ::pha::game::XRBaseController_UpdateType m_UpdateTrackingType;  // 0x20
     bool m_EnableInputTracking;  // 0x24
     bool m_EnableInputActions;  // 0x25
     uint8_t _pad_0x26[0x2];
-    ::pha::unity::Transform* m_ModelPrefab;  // 0x28
-    ::pha::unity::Transform* m_ModelParent;  // 0x30
-    ::pha::unity::Transform* m_Model;  // 0x38
+    Il2CppObject* m_ModelPrefab;  // 0x28
+    Il2CppObject* m_ModelParent;  // 0x30
+    Il2CppObject* m_Model;  // 0x38
     bool m_AnimateModel;  // 0x40
     uint8_t _pad_0x41[0x7];
-    ::pha::il2cpp::Il2CppString* m_ModelSelectTransition;  // 0x48
-    ::pha::il2cpp::Il2CppString* m_ModelDeSelectTransition;  // 0x50
+    Il2CppString* m_ModelSelectTransition;  // 0x48
+    Il2CppString* m_ModelDeSelectTransition;  // 0x50
     bool m_HideControllerModel;  // 0x58
-    uint8_t _pad_0x59[0x7];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_InteractionState m_SelectInteractionState;  // 0x60
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_InteractionState m_ActivateInteractionState;  // 0x68
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_InteractionState m_UIPressInteractionState;  // 0x70
-    ::pha::unity::Vector2 m_UIScrollValue;  // 0x78
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRControllerState* m_ControllerState;  // 0x80
+    uint8_t _pad_0x59[0x3];
+    Il2CppObject* m_SelectInteractionState;  // 0x5c
+    Il2CppObject* m_ActivateInteractionState;  // 0x64
+    Il2CppObject* m_UIPressInteractionState;  // 0x6c
+    Il2CppObject* m_UIScrollValue;  // 0x74
+    uint8_t _pad_0x7c[0x4];
+    Il2CppObject* m_ControllerState;  // 0x80
     bool m_CreateControllerState;  // 0x88
     uint8_t _pad_0x89[0x7];
-    ::pha::game::UnityEngine_Animator* m_ModelAnimator;  // 0x90
+    Il2CppObject* m_ModelAnimator;  // 0x90
     bool m_HasWarnedAnimatorMissing;  // 0x98
     bool m_PerformSetup;  // 0x99
-    uint8_t _pad_0x9a[0x2];
-    float _anchorControlDeadzone_k__BackingField;  // 0x9c
-    float _anchorControlOffAxisDeadzone_k__BackingField;  // 0xa0
-    uint8_t _tail_0xa4[0x4];
+    uint8_t _pad_0x9a[0x6];
+    ::pha::game::XRBaseController_HapticImpulseChannel* m_HapticChannel;  // 0xa0
+    Il2CppObject* m_HapticChannelGroup;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.XRBaseController");
+        return klass;
+    }
+    bool GetControllerState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetControllerState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SetControllerState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetControllerState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_modelTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_modelTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_modelTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_modelTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_anchorControlDeadzone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchorControlDeadzone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_anchorControlDeadzone(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anchorControlDeadzone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_anchorControlOffAxisDeadzone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchorControlOffAxisDeadzone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_anchorControlOffAxisDeadzone(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anchorControlOffAxisDeadzone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::XRBaseController_UpdateType get_updateTrackingType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateTrackingType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRBaseController_UpdateType>(this);
+    }
+    void set_updateTrackingType(::pha::game::XRBaseController_UpdateType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_updateTrackingType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableInputTracking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableInputTracking", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableInputTracking(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableInputTracking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableInputActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableInputActions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableInputActions(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableInputActions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_modelPrefab() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_modelPrefab", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_modelPrefab(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_modelPrefab", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_modelParent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_modelParent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_modelParent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_modelParent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_model() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_model", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_model(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_model", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_animateModel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animateModel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_animateModel(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_animateModel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_modelSelectTransition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_modelSelectTransition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_modelSelectTransition(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_modelSelectTransition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_modelDeSelectTransition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_modelDeSelectTransition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_modelDeSelectTransition(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_modelDeSelectTransition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hideControllerModel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hideControllerModel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hideControllerModel(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hideControllerModel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectInteractionState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectInteractionState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_activateInteractionState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activateInteractionState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_uiPressInteractionState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiPressInteractionState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_uiScrollValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiScrollValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_currentControllerState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentControllerState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_currentControllerState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentControllerState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupModel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupModel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupControllerState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupControllerState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetModelPrefab() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetModelPrefab", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateController", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBeforeRender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeRender", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyControllerState(::pha::game::XRInteractionUpdateOrder_UpdatePhase a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyControllerState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateTrackingInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTrackingInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateControllerModelAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateControllerModelAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool SendHapticImpulse(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendHapticImpulse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRBaseController) == 0xa8, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRBaseController)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_UpdateTrackingType) == 0x20, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_UpdateTrackingType");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_EnableInputTracking) == 0x24, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_EnableInputTracking");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_EnableInputActions) == 0x25, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_EnableInputActions");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_ModelPrefab) == 0x28, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_ModelPrefab");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_ModelParent) == 0x30, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_ModelParent");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_Model) == 0x38, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_Model");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_AnimateModel) == 0x40, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_AnimateModel");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_ModelSelectTransition) == 0x48, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_ModelSelectTransition");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_ModelDeSelectTransition) == 0x50, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_ModelDeSelectTransition");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_HideControllerModel) == 0x58, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_HideControllerModel");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_SelectInteractionState) == 0x5c, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_SelectInteractionState");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_ActivateInteractionState) == 0x64, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_ActivateInteractionState");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_UIPressInteractionState) == 0x6c, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_UIPressInteractionState");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_UIScrollValue) == 0x74, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_UIScrollValue");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_ControllerState) == 0x80, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_ControllerState");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_CreateControllerState) == 0x88, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_CreateControllerState");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_ModelAnimator) == 0x90, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_ModelAnimator");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_HasWarnedAnimatorMissing) == 0x98, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_HasWarnedAnimatorMissing");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_PerformSetup) == 0x99, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_PerformSetup");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_HapticChannel) == 0xa0, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_HapticChannel");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseController, m_HapticChannelGroup) == 0xa8, "UnityEngine_XR_Interaction_Toolkit_XRBaseController.m_HapticChannelGroup");
 
 }  // namespace pha::game

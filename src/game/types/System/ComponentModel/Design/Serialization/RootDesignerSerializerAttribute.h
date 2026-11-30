@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_Design_Serialization_RootDesignerSerializerAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _typeId;  // 0x10
-    bool _Reloadable_k__BackingField;  // 0x18
-    uint8_t _pad_0x19[0x7];
-    ::pha::il2cpp::Il2CppString* _SerializerTypeName_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _SerializerBaseTypeName_k__BackingField;  // 0x28
+#pragma pack(push, 1)
+struct System_ComponentModel_Design_Serialization_RootDesignerSerializerAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _typeId;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.Design.Serialization.RootDesignerSerializerAttribute");
+        return klass;
+    }
+    Il2CppString* get_SerializerBaseTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SerializerBaseTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_TypeId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_Design_Serialization_RootDesignerSerializerAttribute) == 0x30, "sizeof(System_ComponentModel_Design_Serialization_RootDesignerSerializerAttribute)");
+static_assert(offsetof(System_ComponentModel_Design_Serialization_RootDesignerSerializerAttribute, _typeId) == 0x10, "System_ComponentModel_Design_Serialization_RootDesignerSerializerAttribute._typeId");
 
 }  // namespace pha::game

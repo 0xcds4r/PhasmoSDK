@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,30 +28,220 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Net_Security_MonoTlsStream;
-struct System_IO_Stream;
-struct System_Net_NetworkCredential;
-struct System_Net_ServicePoint;
-struct System_Net_Sockets_Socket;
-struct System_Net_WebConnectionTunnel;
-struct System_Net_WebOperation;
+struct Stream;
 
-struct alignas(8) System_Net_WebConnection : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_NetworkCredential* ntlm_credentials;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_WebConnection : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* ntlm_credentials;  // 0x10
     bool ntlm_authenticated;  // 0x18
     bool unsafe_sharing;  // 0x19
     uint8_t _pad_0x1a[0x6];
-    ::pha::game::System_IO_Stream* networkStream;  // 0x20
-    ::pha::game::System_Net_Sockets_Socket* socket;  // 0x28
-    ::pha::game::Mono_Net_Security_MonoTlsStream* monoTlsStream;  // 0x30
-    ::pha::game::System_Net_WebConnectionTunnel* tunnel;  // 0x38
+    ::pha::game::Stream* networkStream;  // 0x20
+    Il2CppObject* socket;  // 0x28
+    Il2CppObject* monoTlsStream;  // 0x30
+    Il2CppObject* tunnel;  // 0x38
     int32_t disposed;  // 0x40
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::System_Net_ServicePoint* _ServicePoint_k__BackingField;  // 0x48
-    ::pha::game::System_DateTime idleSince;  // 0x50
-    ::pha::game::System_Net_WebOperation* currentOperation;  // 0x58
+    uint8_t _pad_0x44[0xc];
+    Il2CppObject* idleSince;  // 0x50
+    Il2CppObject* currentOperation;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebConnection");
+        return klass;
+    }
+    Il2CppObject* get_ServicePoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServicePoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool CanReuse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanReuse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool CheckReusable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckReusable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* Connect(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateStream(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateStream", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* InitConnection(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitConnection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* GetException(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetException", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool ReadLine(uint8_t a0, int32_t a1, int32_t a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadLine", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    bool CanReuseConnection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanReuseConnection", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool PrepareSharingNtlm(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareSharingNtlm", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Close(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CloseSocket() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseSocket", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_Closed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Closed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_IdleSince() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IdleSince", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool StartOperation(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartOperation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Continue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Continue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetNtlm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetNtlm", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_NtlmAuthenticated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NtlmAuthenticated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_NtlmAuthenticated(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NtlmAuthenticated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_NtlmCredential() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NtlmCredential", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_NtlmCredential(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NtlmCredential", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_UnsafeAuthenticatedConnectionSharing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnsafeAuthenticatedConnectionSharing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UnsafeAuthenticatedConnectionSharing(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UnsafeAuthenticatedConnectionSharing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebConnection) == 0x60, "sizeof(System_Net_WebConnection)");
+static_assert(offsetof(System_Net_WebConnection, ntlm_credentials) == 0x10, "System_Net_WebConnection.ntlm_credentials");
+static_assert(offsetof(System_Net_WebConnection, ntlm_authenticated) == 0x18, "System_Net_WebConnection.ntlm_authenticated");
+static_assert(offsetof(System_Net_WebConnection, unsafe_sharing) == 0x19, "System_Net_WebConnection.unsafe_sharing");
+static_assert(offsetof(System_Net_WebConnection, networkStream) == 0x20, "System_Net_WebConnection.networkStream");
+static_assert(offsetof(System_Net_WebConnection, socket) == 0x28, "System_Net_WebConnection.socket");
+static_assert(offsetof(System_Net_WebConnection, monoTlsStream) == 0x30, "System_Net_WebConnection.monoTlsStream");
+static_assert(offsetof(System_Net_WebConnection, tunnel) == 0x38, "System_Net_WebConnection.tunnel");
+static_assert(offsetof(System_Net_WebConnection, disposed) == 0x40, "System_Net_WebConnection.disposed");
+static_assert(offsetof(System_Net_WebConnection, idleSince) == 0x50, "System_Net_WebConnection.idleSince");
+static_assert(offsetof(System_Net_WebConnection, currentOperation) == 0x58, "System_Net_WebConnection.currentOperation");
 
 }  // namespace pha::game

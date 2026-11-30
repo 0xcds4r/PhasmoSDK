@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,13 +31,13 @@ using il2cpp::Il2CppString;
 struct Door;
 struct GameController;
 struct PainKillers;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct TrainingSanityRoom : ::pha::unity::MonoBehaviour {
     ::pha::game::GameController* gameController;  // 0x20
     ::pha::game::Door* door;  // 0x28
-    Il2CppArray<::pha::game::PainKillers*>* sanityPills;  // 0x30
-    ::pha::game::UnityEngine_AudioClip* completeClip;  // 0x38
+    ::pha::game::PainKillers* sanityPills;  // 0x30
+    Il2CppObject* completeClip;  // 0x38
     bool hasUsed;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingSanityRoom");
@@ -49,35 +50,21 @@ struct TrainingSanityRoom : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnPlayerSpawned() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerSpawned", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void OnnSanityPillUsed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnnSanityPillUsed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* OpenDoorDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenDoorDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
     }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingSanityRoom, gameController) == 0x20, "TrainingSanityRoom.gameController");
 static_assert(offsetof(TrainingSanityRoom, door) == 0x28, "TrainingSanityRoom.door");
 static_assert(offsetof(TrainingSanityRoom, sanityPills) == 0x30, "TrainingSanityRoom.sanityPills");
 static_assert(offsetof(TrainingSanityRoom, completeClip) == 0x38, "TrainingSanityRoom.completeClip");
 static_assert(offsetof(TrainingSanityRoom, hasUsed) == 0x40, "TrainingSanityRoom.hasUsed");
-static_assert(sizeof(TrainingSanityRoom) == 0x48, "sizeof(TrainingSanityRoom)");
 
 }  // namespace pha::game

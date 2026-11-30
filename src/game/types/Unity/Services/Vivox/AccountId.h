@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,104 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Vivox_AccountId : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _domain;  // 0x10
-    ::pha::il2cpp::Il2CppString* _displayname;  // 0x18
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _spokenLanguages;  // 0x20
-    ::pha::il2cpp::Il2CppString* _Issuer_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x30
-    ::pha::il2cpp::Il2CppString* _EnvironmentId_k__BackingField;  // 0x38
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_AccountId : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _domain;  // 0x10
+    Il2CppString* _displayname;  // 0x18
+    Il2CppString* _spokenLanguages;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.AccountId");
+        return klass;
+    }
+    Il2CppString* get_Issuer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Issuer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_EnvironmentId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnvironmentId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_SpokenLanguages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SpokenLanguages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_AccountName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AccountName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisplayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool IsNullOrEmpty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNullOrEmpty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool IsValidName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_AccountId) == 0x40, "sizeof(Unity_Services_Vivox_AccountId)");
+static_assert(offsetof(Unity_Services_Vivox_AccountId, _domain) == 0x10, "Unity_Services_Vivox_AccountId._domain");
+static_assert(offsetof(Unity_Services_Vivox_AccountId, _displayname) == 0x18, "Unity_Services_Vivox_AccountId._displayname");
+static_assert(offsetof(Unity_Services_Vivox_AccountId, _spokenLanguages) == 0x20, "Unity_Services_Vivox_AccountId._spokenLanguages");
 
 }  // namespace pha::game

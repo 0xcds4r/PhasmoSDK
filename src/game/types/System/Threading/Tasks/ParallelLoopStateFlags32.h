@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_Tasks_ParallelLoopStateFlags32 : ::pha::game::System_Threading_Tasks_ParallelLoopStateFlags {
+#pragma pack(push, 1)
+struct System_Threading_Tasks_ParallelLoopStateFlags32 : ::pha::game::System_Threading_Tasks_ParallelLoopStateFlags {
     int32_t _lowestBreakIteration;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.ParallelLoopStateFlags32");
+        return klass;
+    }
+    int32_t get_LowestBreakIteration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LowestBreakIteration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool ShouldExitLoop(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldExitLoop", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ShouldExitLoop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldExitLoop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_ParallelLoopStateFlags32) == 0x20, "sizeof(System_Threading_Tasks_ParallelLoopStateFlags32)");
+static_assert(offsetof(System_Threading_Tasks_ParallelLoopStateFlags32, _lowestBreakIteration) == 0x18, "System_Threading_Tasks_ParallelLoopStateFlags32._lowestBreakIteration");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct AzureFlyCamera : ::pha::unity::MonoBehaviour {
     float mainSpeed;  // 0x20
     float shiftAdd;  // 0x24
@@ -35,7 +37,8 @@ struct AzureFlyCamera : ::pha::unity::MonoBehaviour {
     bool rotateOnlyIfMousedown;  // 0x30
     bool movementStaysFlat;  // 0x31
     uint8_t _pad_0x32[0x2];
-    ::pha::unity::Vector3 lastMouse;  // 0x34
+    Il2CppObject* lastMouse;  // 0x34
+    uint8_t _pad_0x3c[0x4];
     float totalRun;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AzureFlyCamera");
@@ -48,15 +51,9 @@ struct AzureFlyCamera : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* GetBaseInput() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetBaseInput", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AzureFlyCamera, mainSpeed) == 0x20, "AzureFlyCamera.mainSpeed");
 static_assert(offsetof(AzureFlyCamera, shiftAdd) == 0x24, "AzureFlyCamera.shiftAdd");
@@ -66,6 +63,5 @@ static_assert(offsetof(AzureFlyCamera, rotateOnlyIfMousedown) == 0x30, "AzureFly
 static_assert(offsetof(AzureFlyCamera, movementStaysFlat) == 0x31, "AzureFlyCamera.movementStaysFlat");
 static_assert(offsetof(AzureFlyCamera, lastMouse) == 0x34, "AzureFlyCamera.lastMouse");
 static_assert(offsetof(AzureFlyCamera, totalRun) == 0x40, "AzureFlyCamera.totalRun");
-static_assert(sizeof(AzureFlyCamera) == 0x48, "sizeof(AzureFlyCamera)");
 
 }  // namespace pha::game

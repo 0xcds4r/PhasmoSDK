@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ValueTuple : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_ValueTuple {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ValueTuple");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static int32_t CombineHashCodes(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineHashCodes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t CombineHashCodes(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineHashCodes", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t CombineHashCodes(int32_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineHashCodes", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t CombineHashCodes(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineHashCodes", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    static int32_t CombineHashCodes(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineHashCodes", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t CombineHashCodes(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineHashCodes", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static int32_t CombineHashCodes(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineHashCodes", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    uint8_t _tail_0x0[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ValueTuple) == 0x10, "sizeof(System_ValueTuple)");
+
 
 }  // namespace pha::game

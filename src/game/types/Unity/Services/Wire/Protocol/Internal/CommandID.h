@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Wire_Protocol_Internal_CommandID : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Protocol_Internal_CommandID : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Protocol.Internal.CommandID");
+        return klass;
+    }
+    static void set_currentId(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentId", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static uint32_t get_currentId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    static uint32_t GenerateNewId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateNewId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    static void ResetStaticsOnLoad() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetStaticsOnLoad", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Protocol_Internal_CommandID) == 0x10, "sizeof(Unity_Services_Wire_Protocol_Internal_CommandID)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_Interpreter_TryFaultHandler : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_TryFaultHandler : ::pha::il2cpp::Il2CppObject {
     int32_t TryStartIndex;  // 0x10
     int32_t TryEndIndex;  // 0x14
     int32_t FinallyStartIndex;  // 0x18
     int32_t FinallyEndIndex;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.TryFaultHandler");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_TryFaultHandler) == 0x20, "sizeof(System_Linq_Expressions_Interpreter_TryFaultHandler)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_TryFaultHandler, TryStartIndex) == 0x10, "System_Linq_Expressions_Interpreter_TryFaultHandler.TryStartIndex");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_TryFaultHandler, TryEndIndex) == 0x14, "System_Linq_Expressions_Interpreter_TryFaultHandler.TryEndIndex");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_TryFaultHandler, FinallyStartIndex) == 0x18, "System_Linq_Expressions_Interpreter_TryFaultHandler.FinallyStartIndex");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_TryFaultHandler, FinallyEndIndex) == 0x1c, "System_Linq_Expressions_Interpreter_TryFaultHandler.FinallyEndIndex");
 
 }  // namespace pha::game

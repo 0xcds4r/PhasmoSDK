@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,160 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_StreamBuffer_;
-struct System_Collections_Generic_Queue_StreamBuffer_;
-
-struct alignas(8) ExitGames_Client_Photon_TPeer : ::pha::game::ExitGames_Client_Photon_PeerBase {
-    ::pha::game::System_Collections_Generic_Queue_StreamBuffer_* incomingList;  // 0x120
-    ::pha::game::System_Collections_Generic_List_StreamBuffer_* outgoingStream;  // 0x128
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_TPeer : ::pha::game::ExitGames_Client_Photon_PeerBase {
+    Il2CppObject* incomingList;  // 0x120
+    Il2CppObject* outgoingStream;  // 0x128
     int32_t lastPingResult;  // 0x130
     uint8_t _pad_0x134[0x4];
-    Il2CppArray<uint8_t>* pingRequest;  // 0x138
+    uint8_t pingRequest;  // 0x138
+    uint8_t _pad_0x139[0x7];
     bool DoFraming;  // 0x140
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.TPeer");
+        return klass;
+    }
+    int32_t get_QueuedIncomingCommandsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QueuedIncomingCommandsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_QueuedOutgoingCommandsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QueuedOutgoingCommandsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool IsTransportEncrypted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTransportEncrypted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Connect(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void OnConnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Disconnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disconnect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopConnection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopConnection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FetchServerTimestamp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FetchServerTimestamp", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnqueueInit(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnqueueInit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool DispatchIncomingCommands() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DispatchIncomingCommands", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool SendOutgoingCommands() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOutgoingCommands", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool SendAcksOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAcksOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool EnqueuePhotonMessage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnqueuePhotonMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool EnqueueMessageAsPayload(Il2CppObject* a0, Il2CppObject* a1, uint8_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnqueueMessageAsPayload", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void SendPing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendPing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SendData(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void ReceiveIncomingCommands(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveIncomingCommands", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReadPingResult(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ReadPingResult", {"System.Byte"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x141[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_TPeer) == 0x148, "sizeof(ExitGames_Client_Photon_TPeer)");
+static_assert(offsetof(ExitGames_Client_Photon_TPeer, incomingList) == 0x120, "ExitGames_Client_Photon_TPeer.incomingList");
+static_assert(offsetof(ExitGames_Client_Photon_TPeer, outgoingStream) == 0x128, "ExitGames_Client_Photon_TPeer.outgoingStream");
+static_assert(offsetof(ExitGames_Client_Photon_TPeer, lastPingResult) == 0x130, "ExitGames_Client_Photon_TPeer.lastPingResult");
+static_assert(offsetof(ExitGames_Client_Photon_TPeer, pingRequest) == 0x138, "ExitGames_Client_Photon_TPeer.pingRequest");
+static_assert(offsetof(ExitGames_Client_Photon_TPeer, DoFraming) == 0x140, "ExitGames_Client_Photon_TPeer.DoFraming");
 
 }  // namespace pha::game

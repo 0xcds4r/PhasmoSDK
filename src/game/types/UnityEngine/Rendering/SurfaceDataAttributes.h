@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_SurfaceDataAttributes : ::pha::game::System_Attribute {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* displayNames;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_SurfaceDataAttributes : ::pha::game::System_Attribute {
+    Il2CppString* displayNames;  // 0x10
     bool isDirection;  // 0x18
     bool sRGBDisplay;  // 0x19
     uint8_t _pad_0x1a[0x2];
-    int32_t precision;  // 0x1c
-    bool checkIsNormalized;  // 0x20
-    uint8_t _pad_0x21[0x7];
-    ::pha::il2cpp::Il2CppString* preprocessor;  // 0x28
+    Il2CppObject* precision;  // 0x1c
+    bool checkIsNormalized() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    uint8_t _pad_0x24[0x4];
+    Il2CppString* preprocessor;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.SurfaceDataAttributes");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_SurfaceDataAttributes) == 0x30, "sizeof(UnityEngine_Rendering_SurfaceDataAttributes)");
+static_assert(offsetof(UnityEngine_Rendering_SurfaceDataAttributes, displayNames) == 0x10, "UnityEngine_Rendering_SurfaceDataAttributes.displayNames");
+static_assert(offsetof(UnityEngine_Rendering_SurfaceDataAttributes, isDirection) == 0x18, "UnityEngine_Rendering_SurfaceDataAttributes.isDirection");
+static_assert(offsetof(UnityEngine_Rendering_SurfaceDataAttributes, sRGBDisplay) == 0x19, "UnityEngine_Rendering_SurfaceDataAttributes.sRGBDisplay");
+static_assert(offsetof(UnityEngine_Rendering_SurfaceDataAttributes, precision) == 0x1c, "UnityEngine_Rendering_SurfaceDataAttributes.precision");
+static_assert(offsetof(UnityEngine_Rendering_SurfaceDataAttributes, preprocessor) == 0x28, "UnityEngine_Rendering_SurfaceDataAttributes.preprocessor");
 
 }  // namespace pha::game

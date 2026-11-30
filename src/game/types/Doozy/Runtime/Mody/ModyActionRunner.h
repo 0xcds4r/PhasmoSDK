@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,41 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Mody_ModyModule;
-struct UnityEngine_ScriptableObject;
-struct UnityEngine_Sprite;
-struct UnityEngine_Texture;
-struct UnityEngine_Texture2D;
-
-struct alignas(8) Doozy_Runtime_Mody_ModyActionRunner : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Doozy_Runtime_Mody_ModyModule* Module;  // 0x10
-    ::pha::il2cpp::Il2CppString* ActionName;  // 0x18
+#pragma pack(push, 1)
+struct Doozy_Runtime_Mody_ModyActionRunner : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Module;  // 0x10
+    Il2CppString* ActionName;  // 0x18
     bool BoolValue;  // 0x20
     uint8_t _pad_0x21[0x3];
-    ::pha::unity::Color ColorValue;  // 0x24
-    uint8_t _pad_0x34[0x4];
+    Il2CppObject* ColorValue;  // 0x24
+    uint8_t _pad_0x2c[0xc];
     double DoubleValue;  // 0x38
     float FloatValue;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::unity::GameObject* GameObjectValue;  // 0x48
+    Il2CppObject* GameObjectValue;  // 0x48
     int32_t IntValue;  // 0x50
     uint8_t _pad_0x54[0x4];
     int64_t LongValue;  // 0x58
-    ::pha::unity::MonoBehaviour* MonoBehaviourValue;  // 0x60
-    ::pha::unity::Object* GenericValue;  // 0x68
-    ::pha::game::UnityEngine_ScriptableObject* ScriptableObjectValue;  // 0x70
-    ::pha::game::UnityEngine_Sprite* SpriteValue;  // 0x78
-    ::pha::il2cpp::Il2CppString* StringValue;  // 0x80
-    ::pha::game::UnityEngine_Texture* TextureValue;  // 0x88
-    ::pha::game::UnityEngine_Texture2D* Texture2DValue;  // 0x90
-    ::pha::unity::Vector2 Vector2Value;  // 0x98
-    ::pha::unity::Vector3 Vector3Value;  // 0xa0
-    ::pha::unity::Vector4 Vector4Value;  // 0xac
-    int32_t Run;  // 0xbc
-    bool IgnoreCooldown;  // 0xc0
-    uint8_t _tail_0xc1[0x7];
+    Il2CppObject* MonoBehaviourValue;  // 0x60
+    Il2CppObject* GenericValue;  // 0x68
+    Il2CppObject* ScriptableObjectValue;  // 0x70
+    Il2CppObject* SpriteValue;  // 0x78
+    Il2CppString* StringValue;  // 0x80
+    Il2CppObject* TextureValue;  // 0x88
+    Il2CppObject* Texture2DValue;  // 0x90
+    Il2CppObject* Vector2Value;  // 0x98
+    Il2CppObject* Vector3Value;  // 0xa0
+    uint8_t _pad_0xa8[0x4];
+    Il2CppObject* Vector4Value;  // 0xac
+    uint8_t _pad_0xb4[0x8];
+    Il2CppObject* Run;  // 0xbc
+    bool IgnoreCooldown() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc0, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Mody.ModyActionRunner");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xc4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Mody_ModyActionRunner) == 0xc8, "sizeof(Doozy_Runtime_Mody_ModyActionRunner)");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, Module) == 0x10, "Doozy_Runtime_Mody_ModyActionRunner.Module");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, ActionName) == 0x18, "Doozy_Runtime_Mody_ModyActionRunner.ActionName");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, BoolValue) == 0x20, "Doozy_Runtime_Mody_ModyActionRunner.BoolValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, ColorValue) == 0x24, "Doozy_Runtime_Mody_ModyActionRunner.ColorValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, DoubleValue) == 0x38, "Doozy_Runtime_Mody_ModyActionRunner.DoubleValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, FloatValue) == 0x40, "Doozy_Runtime_Mody_ModyActionRunner.FloatValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, GameObjectValue) == 0x48, "Doozy_Runtime_Mody_ModyActionRunner.GameObjectValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, IntValue) == 0x50, "Doozy_Runtime_Mody_ModyActionRunner.IntValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, LongValue) == 0x58, "Doozy_Runtime_Mody_ModyActionRunner.LongValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, MonoBehaviourValue) == 0x60, "Doozy_Runtime_Mody_ModyActionRunner.MonoBehaviourValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, GenericValue) == 0x68, "Doozy_Runtime_Mody_ModyActionRunner.GenericValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, ScriptableObjectValue) == 0x70, "Doozy_Runtime_Mody_ModyActionRunner.ScriptableObjectValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, SpriteValue) == 0x78, "Doozy_Runtime_Mody_ModyActionRunner.SpriteValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, StringValue) == 0x80, "Doozy_Runtime_Mody_ModyActionRunner.StringValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, TextureValue) == 0x88, "Doozy_Runtime_Mody_ModyActionRunner.TextureValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, Texture2DValue) == 0x90, "Doozy_Runtime_Mody_ModyActionRunner.Texture2DValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, Vector2Value) == 0x98, "Doozy_Runtime_Mody_ModyActionRunner.Vector2Value");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, Vector3Value) == 0xa0, "Doozy_Runtime_Mody_ModyActionRunner.Vector3Value");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, Vector4Value) == 0xac, "Doozy_Runtime_Mody_ModyActionRunner.Vector4Value");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyActionRunner, Run) == 0xbc, "Doozy_Runtime_Mody_ModyActionRunner.Run");
 
 }  // namespace pha::game

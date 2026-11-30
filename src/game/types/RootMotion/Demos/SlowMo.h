@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_KeyCode;
-
-struct alignas(8) RootMotion_Demos_SlowMo : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::UnityEngine_KeyCode*>* keyCodes;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_Demos_SlowMo : ::pha::unity::MonoBehaviour {
+    Il2CppObject* keyCodes;  // 0x20
     bool mouse0;  // 0x28
     bool mouse1;  // 0x29
     uint8_t _pad_0x2a[0x2];
     float slowMoTimeScale;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.SlowMo");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsSlowMotion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSlowMotion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_SlowMo) == 0x30, "sizeof(RootMotion_Demos_SlowMo)");
+static_assert(offsetof(RootMotion_Demos_SlowMo, keyCodes) == 0x20, "RootMotion_Demos_SlowMo.keyCodes");
+static_assert(offsetof(RootMotion_Demos_SlowMo, mouse0) == 0x28, "RootMotion_Demos_SlowMo.mouse0");
+static_assert(offsetof(RootMotion_Demos_SlowMo, mouse1) == 0x29, "RootMotion_Demos_SlowMo.mouse1");
+static_assert(offsetof(RootMotion_Demos_SlowMo, slowMoTimeScale) == 0x2c, "RootMotion_Demos_SlowMo.slowMoTimeScale");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,14 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/InlineStyleAccess/InlineRule.h"
-#include "game/types/UnityEngine/UIElements/StyleBackgroundSize.h"
-#include "game/types/UnityEngine/UIElements/StyleCursor.h"
-#include "game/types/UnityEngine/UIElements/StyleRotate.h"
-#include "game/types/UnityEngine/UIElements/StyleScale.h"
-#include "game/types/UnityEngine/UIElements/StyleTextShadow.h"
-#include "game/types/UnityEngine/UIElements/StyleTransformOrigin.h"
-#include "game/types/UnityEngine/UIElements/StyleTranslate.h"
+#include "game/types/InlineStyleAccess/InlineRule.h"
 #include "game/types/UnityEngine/UIElements/StyleValueCollection.h"
 
 namespace pha::game {
@@ -37,37 +31,278 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_StyleValueManaged_;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_InlineStyleAccess : ::pha::game::UnityEngine_UIElements_StyleValueCollection {
-    ::pha::game::System_Collections_Generic_List_StyleValueManaged_* m_ValuesManaged;  // 0x18
-    ::pha::game::UnityEngine_UIElements_VisualElement* _ve_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_InlineStyleAccess : ::pha::game::UnityEngine_UIElements_StyleValueCollection {
+    Il2CppObject* m_ValuesManaged;  // 0x18
+    uint8_t _pad_0x20[0x8];
     bool m_HasInlineCursor;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::UnityEngine_UIElements_StyleCursor m_InlineCursor;  // 0x30
+    Il2CppObject* m_InlineCursor;  // 0x30
+    uint8_t _pad_0x38[0x18];
     bool m_HasInlineTextShadow;  // 0x50
-    uint8_t _pad_0x51[0x7];
-    ::pha::game::UnityEngine_UIElements_StyleTextShadow m_InlineTextShadow;  // 0x58
-    bool m_HasInlineTransformOrigin;  // 0x7c
-    uint8_t _pad_0x7d[0x3];
-    ::pha::game::UnityEngine_UIElements_StyleTransformOrigin m_InlineTransformOrigin;  // 0x80
-    bool m_HasInlineTranslate;  // 0x98
-    uint8_t _pad_0x99[0x7];
-    ::pha::game::UnityEngine_UIElements_StyleTranslate m_InlineTranslateOperation;  // 0xa0
-    bool m_HasInlineRotate;  // 0xbc
-    uint8_t _pad_0xbd[0x3];
-    ::pha::game::UnityEngine_UIElements_StyleRotate m_InlineRotateOperation;  // 0xc0
-    bool m_HasInlineScale;  // 0xdc
-    uint8_t _pad_0xdd[0x3];
-    ::pha::game::UnityEngine_UIElements_StyleScale m_InlineScale;  // 0xe0
-    bool m_HasInlineBackgroundSize;  // 0xf4
-    uint8_t _pad_0xf5[0x3];
-    ::pha::game::UnityEngine_UIElements_StyleBackgroundSize m_InlineBackgroundSize;  // 0xf8
-    uint8_t _pad_0x114[0x4];
-    ::pha::game::UnityEngine_UIElements_InlineStyleAccess_InlineRule m_InlineRule;  // 0x118
+    uint8_t _pad_0x51[0x3];
+    Il2CppObject* m_InlineTextShadow;  // 0x54
+    uint8_t _pad_0x5c[0x18];
+    bool m_HasInlineTransformOrigin;  // 0x74
+    uint8_t _pad_0x75[0x3];
+    Il2CppObject* m_InlineTransformOrigin;  // 0x78
+    uint8_t _pad_0x80[0x10];
+    bool m_HasInlineTranslate;  // 0x90
+    uint8_t _pad_0x91[0x3];
+    Il2CppObject* m_InlineTranslateOperation;  // 0x94
+    uint8_t _pad_0x9c[0x14];
+    bool m_HasInlineRotate;  // 0xb0
+    uint8_t _pad_0xb1[0x3];
+    Il2CppObject* m_InlineRotateOperation;  // 0xb4
+    uint8_t _pad_0xbc[0x14];
+    bool m_HasInlineScale;  // 0xd0
+    uint8_t _pad_0xd1[0x3];
+    Il2CppObject* m_InlineScale;  // 0xd4
+    uint8_t _pad_0xdc[0xc];
+    bool m_HasInlineBackgroundSize;  // 0xe8
+    uint8_t _pad_0xe9[0x3];
+    Il2CppObject* m_InlineBackgroundSize;  // 0xec
+    uint8_t _pad_0xf4[0x14];
+    ::pha::game::InlineStyleAccess_InlineRule m_InlineRule;  // 0x108
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.InlineStyleAccess");
+        return klass;
+    }
+    Il2CppObject* get_ve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ve", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ve", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetInlineRule(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInlineRule", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsValueSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValueSet", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ApplyInlineStyles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyInlineStyles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetStyleValueManaged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStyleValueManaged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryGetStyleValueManaged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetStyleValueManaged", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool SetInlineCursor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInlineCursor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ApplyStyleCursor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleCursor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool SetInlineTextShadow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInlineTextShadow", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ApplyStyleTextShadow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleTextShadow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool SetInlineTransformOrigin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInlineTransformOrigin", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ApplyStyleTransformOrigin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleTransformOrigin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool SetInlineTranslate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInlineTranslate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ApplyStyleTranslate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleTranslate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool SetInlineScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInlineScale", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ApplyStyleScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool SetInlineRotate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInlineRotate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ApplyStyleRotate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleRotate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool SetInlineBackgroundSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInlineBackgroundSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ApplyStyleBackgroundSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleBackgroundSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool RemoveInlineStyle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveInlineStyle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ApplyFromComputedStyle(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyFromComputedStyle", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool TryGetInlineCursor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInlineCursor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryGetInlineTextShadow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInlineTextShadow", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryGetInlineTransformOrigin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInlineTransformOrigin", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryGetInlineTranslate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInlineTranslate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryGetInlineRotate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInlineRotate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryGetInlineScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInlineScale", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryGetInlineBackgroundSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInlineBackgroundSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_InlineStyleAccess) == 0x130, "sizeof(UnityEngine_UIElements_InlineStyleAccess)");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_ValuesManaged) == 0x18, "UnityEngine_UIElements_InlineStyleAccess.m_ValuesManaged");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_HasInlineCursor) == 0x28, "UnityEngine_UIElements_InlineStyleAccess.m_HasInlineCursor");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_InlineCursor) == 0x30, "UnityEngine_UIElements_InlineStyleAccess.m_InlineCursor");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_HasInlineTextShadow) == 0x50, "UnityEngine_UIElements_InlineStyleAccess.m_HasInlineTextShadow");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_InlineTextShadow) == 0x54, "UnityEngine_UIElements_InlineStyleAccess.m_InlineTextShadow");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_HasInlineTransformOrigin) == 0x74, "UnityEngine_UIElements_InlineStyleAccess.m_HasInlineTransformOrigin");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_InlineTransformOrigin) == 0x78, "UnityEngine_UIElements_InlineStyleAccess.m_InlineTransformOrigin");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_HasInlineTranslate) == 0x90, "UnityEngine_UIElements_InlineStyleAccess.m_HasInlineTranslate");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_InlineTranslateOperation) == 0x94, "UnityEngine_UIElements_InlineStyleAccess.m_InlineTranslateOperation");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_HasInlineRotate) == 0xb0, "UnityEngine_UIElements_InlineStyleAccess.m_HasInlineRotate");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_InlineRotateOperation) == 0xb4, "UnityEngine_UIElements_InlineStyleAccess.m_InlineRotateOperation");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_HasInlineScale) == 0xd0, "UnityEngine_UIElements_InlineStyleAccess.m_HasInlineScale");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_InlineScale) == 0xd4, "UnityEngine_UIElements_InlineStyleAccess.m_InlineScale");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_HasInlineBackgroundSize) == 0xe8, "UnityEngine_UIElements_InlineStyleAccess.m_HasInlineBackgroundSize");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_InlineBackgroundSize) == 0xec, "UnityEngine_UIElements_InlineStyleAccess.m_InlineBackgroundSize");
+static_assert(offsetof(UnityEngine_UIElements_InlineStyleAccess, m_InlineRule) == 0x108, "UnityEngine_UIElements_InlineStyleAccess.m_InlineRule");
 
 }  // namespace pha::game

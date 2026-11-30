@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Guid.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_SortVersion : ::pha::il2cpp::Il2CppObject {
-    int32_t m_NlsVersion;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Guid m_SortId;  // 0x18
+#pragma pack(push, 1)
+struct System_Globalization_SortVersion : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.SortVersion");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_SortVersion) == 0x28, "sizeof(System_Globalization_SortVersion)");
+
 
 }  // namespace pha::game

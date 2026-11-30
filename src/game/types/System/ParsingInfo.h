@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_DateTimeParse_MatchNumberDelegate;
-struct System_Globalization_Calendar;
+struct DateTimeParse_MatchNumberDelegate;
 
-struct alignas(8) System_ParsingInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Globalization_Calendar* calendar;  // 0x10
-    int32_t dayOfWeek;  // 0x18
-    int32_t timeMark;  // 0x1c
-    bool fUseHour12;  // 0x20
-    bool fUseTwoDigitYear;  // 0x21
-    bool fAllowInnerWhite;  // 0x22
-    bool fAllowTrailingWhite;  // 0x23
-    bool fCustomNumberParser;  // 0x24
-    uint8_t _pad_0x25[0x3];
-    ::pha::game::System_DateTimeParse_MatchNumberDelegate* parseNumberDelegate;  // 0x28
+#pragma pack(push, 1)
+struct System_ParsingInfo {
+    Il2CppObject* calendar;  // 0x0
+    int32_t dayOfWeek;  // 0x8
+    ::pha::game::DateTimeParse_TM timeMark;  // 0xc
+    bool fUseHour12;  // 0x10
+    bool fUseTwoDigitYear;  // 0x11
+    bool fAllowInnerWhite;  // 0x12
+    bool fAllowTrailingWhite;  // 0x13
+    bool fCustomNumberParser;  // 0x14
+    uint8_t _pad_0x15[0x3];
+    ::pha::game::DateTimeParse_MatchNumberDelegate* parseNumberDelegate;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ParsingInfo");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ParsingInfo) == 0x30, "sizeof(System_ParsingInfo)");
+static_assert(offsetof(System_ParsingInfo, calendar) == 0x0, "System_ParsingInfo.calendar");
+static_assert(offsetof(System_ParsingInfo, dayOfWeek) == 0x8, "System_ParsingInfo.dayOfWeek");
+static_assert(offsetof(System_ParsingInfo, timeMark) == 0xc, "System_ParsingInfo.timeMark");
+static_assert(offsetof(System_ParsingInfo, fUseHour12) == 0x10, "System_ParsingInfo.fUseHour12");
+static_assert(offsetof(System_ParsingInfo, fUseTwoDigitYear) == 0x11, "System_ParsingInfo.fUseTwoDigitYear");
+static_assert(offsetof(System_ParsingInfo, fAllowInnerWhite) == 0x12, "System_ParsingInfo.fAllowInnerWhite");
+static_assert(offsetof(System_ParsingInfo, fAllowTrailingWhite) == 0x13, "System_ParsingInfo.fAllowTrailingWhite");
+static_assert(offsetof(System_ParsingInfo, fCustomNumberParser) == 0x14, "System_ParsingInfo.fCustomNumberParser");
+static_assert(offsetof(System_ParsingInfo, parseNumberDelegate) == 0x18, "System_ParsingInfo.parseNumberDelegate");
 
 }  // namespace pha::game

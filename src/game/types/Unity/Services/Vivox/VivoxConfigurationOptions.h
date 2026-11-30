@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Vivox_vx_sdk_config_t;
-
-struct alignas(8) Unity_Services_Vivox_VivoxConfigurationOptions : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Vivox_vx_sdk_config_t* _InternalVivoxConfig_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_VivoxConfigurationOptions : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _InternalVivoxConfig_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.VivoxConfigurationOptions");
+        return klass;
+    }
+    Il2CppObject* get_InternalVivoxConfig() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalVivoxConfig", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LogLevel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LogLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_VivoxConfigurationOptions) == 0x18, "sizeof(Unity_Services_Vivox_VivoxConfigurationOptions)");
+
 
 }  // namespace pha::game

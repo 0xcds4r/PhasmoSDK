@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Micosmo/SensorToolkit/PulseHandle.h"
+#include "game/types/Game/u__d1f__d2b__d26__d1f__d38__d33__d26__d22__d31_.h"
 
 namespace pha::game {
 
@@ -29,14 +30,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_BasePulsableSensor : ::pha::unity::MonoBehaviour {
-    ::pha::game::Micosmo_SensorToolkit_PulseHandle runningPulse;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::Micosmo_SensorToolkit_PulseHandle pendingPulse;  // 0x28
-    bool _ShowDetectionGizmos_k__BackingField;  // 0x2c
-    uint8_t _tail_0x2d[0x3];
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_BasePulsableSensor : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* field_24() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    bool field_28;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.BasePulsableSensor");
+        return klass;
+    }
+    void Pulse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pulse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PulseAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PulseAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d1f__d2b__d26__d1f__d38__d33__d26__d22__d31_ SchedulePulse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SchedulePulse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1f__d2b__d26__d1f__d38__d33__d26__d22__d31_>(this);
+    }
+    void add_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_ShowDetectionGizmos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShowDetectionGizmos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ShowDetectionGizmos(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ShowDetectionGizmos", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_BasePulsableSensor) == 0x30, "sizeof(Micosmo_SensorToolkit_BasePulsableSensor)");
+static_assert(offsetof(Micosmo_SensorToolkit_BasePulsableSensor, field_20) == 0x20, "Micosmo_SensorToolkit_BasePulsableSensor.field_20");
+static_assert(offsetof(Micosmo_SensorToolkit_BasePulsableSensor, field_28) == 0x28, "Micosmo_SensorToolkit_BasePulsableSensor.field_28");
 
 }  // namespace pha::game

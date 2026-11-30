@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrQuaternionf.h"
-#include "game/types/VIVE/OpenXR/XrVector3f.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,11 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_XrPosef {
-    ::pha::game::VIVE_OpenXR_XrQuaternionf orientation;  // 0x0
-    ::pha::game::VIVE_OpenXR_XrVector3f position;  // 0x10
+    Il2CppObject* orientation;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* position;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XrPosef");
+        return klass;
+    }
+    static Il2CppObject* get_Identity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Identity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XrPosef) == 0x1c, "sizeof(VIVE_OpenXR_XrPosef)");
+static_assert(offsetof(VIVE_OpenXR_XrPosef, orientation) == 0x0, "VIVE_OpenXR_XrPosef.orientation");
+static_assert(offsetof(VIVE_OpenXR_XrPosef, position) == 0x10, "VIVE_OpenXR_XrPosef.position");
 
 }  // namespace pha::game

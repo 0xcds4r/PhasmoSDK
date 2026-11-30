@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) Photon_Pun_UtilityScripts_OnClickRpc : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    int32_t Button;  // 0x28
-    int32_t ModifierKey;  // 0x2c
-    int32_t Target;  // 0x30
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_OnClickRpc : ::pha::game::Photon_Pun_MonoBehaviourPun {
+    ::pha::game::PointerEventData_InputButton Button;  // 0x28
+    Il2CppObject* ModifierKey;  // 0x2c
+    Il2CppObject* Target() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_Material* originalMaterial;  // 0x38
-    ::pha::unity::Color originalColor;  // 0x40
+    Il2CppObject* originalMaterial;  // 0x38
+    Il2CppObject* originalColor;  // 0x40
+    uint8_t _pad_0x48[0x8];
     bool isFlashing;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.OnClickRpc");
+        return klass;
+    }
+    void ClickRpc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClickRpc", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ClickFlash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClickFlash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x51[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_OnClickRpc) == 0x58, "sizeof(Photon_Pun_UtilityScripts_OnClickRpc)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnClickRpc, Button) == 0x28, "Photon_Pun_UtilityScripts_OnClickRpc.Button");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnClickRpc, ModifierKey) == 0x2c, "Photon_Pun_UtilityScripts_OnClickRpc.ModifierKey");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnClickRpc, originalMaterial) == 0x38, "Photon_Pun_UtilityScripts_OnClickRpc.originalMaterial");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnClickRpc, originalColor) == 0x40, "Photon_Pun_UtilityScripts_OnClickRpc.originalColor");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnClickRpc, isFlashing) == 0x50, "Photon_Pun_UtilityScripts_OnClickRpc.isFlashing");
 
 }  // namespace pha::game

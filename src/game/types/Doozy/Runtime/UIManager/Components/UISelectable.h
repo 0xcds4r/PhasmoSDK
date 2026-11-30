@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/UIManager/UISelectableState.h"
 #include "game/types/UnityEngine/UI/Selectable.h"
 
 namespace pha::game {
@@ -30,31 +30,335 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Events_UISelectionStateEvent;
-struct Doozy_Runtime_UIManager_Input_MultiplayerInfo;
-struct Doozy_Runtime_UIManager_UIBehaviours;
-struct UnityEngine_RectTransform;
-
-struct alignas(8) Doozy_Runtime_UIManager_Components_UISelectable : ::pha::game::UnityEngine_UI_Selectable {
-    ::pha::game::Doozy_Runtime_UIManager_Input_MultiplayerInfo* MultiplayerInfo;  // 0x100
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Components_UISelectable : ::pha::game::UnityEngine_UI_Selectable {
+    Il2CppObject* MultiplayerInfo;  // 0x100
     bool IsOn;  // 0x108
     uint8_t _pad_0x109[0x7];
-    ::pha::game::UnityEngine_RectTransform* m_RectTransform;  // 0x110
-    int32_t CurrentUISelectionState;  // 0x118
-    bool DeselectAfterPress;  // 0x11c
-    uint8_t _pad_0x11d[0x3];
-    ::pha::game::Doozy_Runtime_UIManager_Events_UISelectionStateEvent* OnSelectionStateChangedCallback;  // 0x120
-    ::pha::il2cpp::Il2CppString* CurrentStateName;  // 0x128
-    ::pha::game::Doozy_Runtime_UIManager_UISelectableState NormalState;  // 0x130
-    ::pha::game::Doozy_Runtime_UIManager_UISelectableState HighlightedState;  // 0x140
-    ::pha::game::Doozy_Runtime_UIManager_UISelectableState PressedState;  // 0x150
-    ::pha::game::Doozy_Runtime_UIManager_UISelectableState SelectedState;  // 0x160
-    ::pha::game::Doozy_Runtime_UIManager_UISelectableState DisabledState;  // 0x170
-    ::pha::game::Doozy_Runtime_UIManager_UIBehaviours* Behaviours;  // 0x180
-    bool _selectableInitialized_k__BackingField;  // 0x188
+    Il2CppObject* field_110;  // 0x110
+    Il2CppObject* CurrentUISelectionState;  // 0x118
+    bool DeselectAfterPress() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x11c, sizeof(value)); return value; }
+    Il2CppObject* field_120;  // 0x120
+    Il2CppString* CurrentStateName;  // 0x128
+    Il2CppObject* NormalState;  // 0x130
+    uint8_t _pad_0x138[0x8];
+    Il2CppObject* HighlightedState;  // 0x140
+    uint8_t _pad_0x148[0x8];
+    Il2CppObject* PressedState;  // 0x150
+    uint8_t _pad_0x158[0x8];
+    Il2CppObject* SelectedState;  // 0x160
+    uint8_t _pad_0x168[0x8];
+    Il2CppObject* DisabledState;  // 0x170
+    uint8_t _pad_0x178[0x8];
+    Il2CppObject* Behaviours;  // 0x180
+    bool field_188;  // 0x188
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Components.UISelectable");
+        return klass;
+    }
+    Il2CppObject* get_disabledState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disabledState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool HasBehaviour(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasBehaviour", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_isOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isOn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* AddBehaviour(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBehaviour", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* get_allUISelectablesArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allUISelectablesArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GraphicUpdateComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GraphicUpdateComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LayoutComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayoutComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isToggle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isToggle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::u__d1d__d2f__d32__d30__d25__d36__d26__d1d__d22_ get_currentUISelectionState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentUISelectionState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d2f__d32__d30__d25__d36__d26__d1d__d22_>(this);
+    }
+    void set_isOn(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isOn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_highlightedState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highlightedState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_behaviours() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_behaviours", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetCurrentUISelectableState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentUISelectableState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetMultiplayerInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMultiplayerInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetBehaviour(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBehaviour", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* RefreshState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void DoStateTransition(::pha::game::Selectable_SelectionState a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoStateTransition", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InstantClearState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantClearState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_currentStateName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentStateName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasMultiplayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasMultiplayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_normalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    Il2CppObject* get_multiplayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::UISelectable_u__d2b__d26__d34__d29__d31__d1c__d36__d1d__d20_ get_selectableType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectableType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UISelectable_u__d2b__d26__d34__d29__d31__d1c__d36__d1d__d20_>(this);
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SetState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_deselectAfterPress(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deselectAfterPress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetUISelectableState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUISelectableState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* get_uiSelectionStates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiSelectionStates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_deselectAfterPress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deselectAfterPress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RemoveBehaviour(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveBehaviour", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pressedState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressedState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_inputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_selectedState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_playerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Rebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x189[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Components_UISelectable) == 0x190, "sizeof(Doozy_Runtime_UIManager_Components_UISelectable)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, MultiplayerInfo) == 0x100, "Doozy_Runtime_UIManager_Components_UISelectable.MultiplayerInfo");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, IsOn) == 0x108, "Doozy_Runtime_UIManager_Components_UISelectable.IsOn");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, field_110) == 0x110, "Doozy_Runtime_UIManager_Components_UISelectable.field_110");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, CurrentUISelectionState) == 0x118, "Doozy_Runtime_UIManager_Components_UISelectable.CurrentUISelectionState");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, field_120) == 0x120, "Doozy_Runtime_UIManager_Components_UISelectable.field_120");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, CurrentStateName) == 0x128, "Doozy_Runtime_UIManager_Components_UISelectable.CurrentStateName");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, NormalState) == 0x130, "Doozy_Runtime_UIManager_Components_UISelectable.NormalState");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, HighlightedState) == 0x140, "Doozy_Runtime_UIManager_Components_UISelectable.HighlightedState");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, PressedState) == 0x150, "Doozy_Runtime_UIManager_Components_UISelectable.PressedState");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, SelectedState) == 0x160, "Doozy_Runtime_UIManager_Components_UISelectable.SelectedState");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, DisabledState) == 0x170, "Doozy_Runtime_UIManager_Components_UISelectable.DisabledState");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, Behaviours) == 0x180, "Doozy_Runtime_UIManager_Components_UISelectable.Behaviours");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISelectable, field_188) == 0x188, "Doozy_Runtime_UIManager_Components_UISelectable.field_188");
 
 }  // namespace pha::game

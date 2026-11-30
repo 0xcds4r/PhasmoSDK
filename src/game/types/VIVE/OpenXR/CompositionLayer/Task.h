@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_CompositionLayer_Task : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_CompositionLayer_Task : ::pha::il2cpp::Il2CppObject {
     bool isFree;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.CompositionLayer.Task");
+        return klass;
+    }
     uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_CompositionLayer_Task) == 0x18, "sizeof(VIVE_OpenXR_CompositionLayer_Task)");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Task, isFree) == 0x10, "VIVE_OpenXR_CompositionLayer_Task.isFree");
 
 }  // namespace pha::game

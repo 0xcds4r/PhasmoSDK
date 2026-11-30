@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_StyleValue_;
-
-struct alignas(8) UnityEngine_UIElements_StyleValueCollection : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_StyleValue_* m_Values;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleValueCollection : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Values;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleValueCollection");
+        return klass;
+    }
+    Il2CppObject* GetStyleLength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStyleFloat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleFloat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStyleInt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStyleColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleColor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStyleBackground(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleBackground", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStyleBackgroundPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleBackgroundPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStyleBackgroundRepeat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleBackgroundRepeat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStyleFont(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleFont", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStyleFontDefinition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleFontDefinition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TryGetStyleValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetStyleValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void SetStyleValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStyleValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleValueCollection) == 0x18, "sizeof(UnityEngine_UIElements_StyleValueCollection)");
+static_assert(offsetof(UnityEngine_UIElements_StyleValueCollection, m_Values) == 0x10, "UnityEngine_UIElements_StyleValueCollection.m_Values");
 
 }  // namespace pha::game

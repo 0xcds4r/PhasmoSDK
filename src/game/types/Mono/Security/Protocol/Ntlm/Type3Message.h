@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_Protocol_Ntlm_Type2Message;
-
-struct alignas(8) Mono_Security_Protocol_Ntlm_Type3Message : ::pha::game::Mono_Security_Protocol_Ntlm_MessageBase {
-    int32_t _level;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    Il2CppArray<uint8_t>* _challenge;  // 0x20
-    ::pha::il2cpp::Il2CppString* _host;  // 0x28
-    ::pha::il2cpp::Il2CppString* _domain;  // 0x30
-    ::pha::il2cpp::Il2CppString* _username;  // 0x38
-    ::pha::il2cpp::Il2CppString* _password;  // 0x40
-    ::pha::game::Mono_Security_Protocol_Ntlm_Type2Message* _type2;  // 0x48
-    Il2CppArray<uint8_t>* _lm;  // 0x50
-    Il2CppArray<uint8_t>* _nt;  // 0x58
+#pragma pack(push, 1)
+struct Mono_Security_Protocol_Ntlm_Type3Message : ::pha::game::Mono_Security_Protocol_Ntlm_MessageBase {
+    Il2CppObject* _level() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    uint8_t _challenge;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    Il2CppString* _host;  // 0x28
+    Il2CppString* _domain;  // 0x30
+    Il2CppString* _username;  // 0x38
+    Il2CppString* _password;  // 0x40
+    Il2CppObject* _type2;  // 0x48
+    uint8_t _lm;  // 0x50
+    uint8_t _pad_0x51[0x7];
+    uint8_t _nt;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Protocol.Ntlm.Type3Message");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_Domain(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Domain", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Password(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Password", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Username(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Username", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Decode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* DecodeString(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecodeString", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    uint8_t EncodeString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EncodeString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t GetBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t _tail_0x59[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Protocol_Ntlm_Type3Message) == 0x60, "sizeof(Mono_Security_Protocol_Ntlm_Type3Message)");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_Type3Message, _challenge) == 0x20, "Mono_Security_Protocol_Ntlm_Type3Message._challenge");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_Type3Message, _host) == 0x28, "Mono_Security_Protocol_Ntlm_Type3Message._host");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_Type3Message, _domain) == 0x30, "Mono_Security_Protocol_Ntlm_Type3Message._domain");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_Type3Message, _username) == 0x38, "Mono_Security_Protocol_Ntlm_Type3Message._username");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_Type3Message, _password) == 0x40, "Mono_Security_Protocol_Ntlm_Type3Message._password");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_Type3Message, _type2) == 0x48, "Mono_Security_Protocol_Ntlm_Type3Message._type2");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_Type3Message, _lm) == 0x50, "Mono_Security_Protocol_Ntlm_Type3Message._lm");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_Type3Message, _nt) == 0x58, "Mono_Security_Protocol_Ntlm_Type3Message._nt");
 
 }  // namespace pha::game

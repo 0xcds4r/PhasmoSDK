@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_AimIK;
-struct RootMotion_FinalIK_FullBodyBipedIK;
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_Demos_FBIKBoxing : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* target;  // 0x20
-    ::pha::unity::Transform* pin;  // 0x28
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x30
-    ::pha::game::RootMotion_FinalIK_AimIK* aim;  // 0x38
+#pragma pack(push, 1)
+struct RootMotion_Demos_FBIKBoxing : ::pha::unity::MonoBehaviour {
+    Il2CppObject* target;  // 0x20
+    Il2CppObject* pin;  // 0x28
+    Il2CppObject* ik;  // 0x30
+    Il2CppObject* aim;  // 0x38
     float weight;  // 0x40
-    int32_t effector;  // 0x44
-    ::pha::game::UnityEngine_AnimationCurve* aimWeight;  // 0x48
-    ::pha::game::UnityEngine_Animator* animator;  // 0x50
+    Il2CppObject* effector;  // 0x44
+    Il2CppObject* aimWeight() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x48, sizeof(value)); return value; }
+    uint8_t _pad_0x4c[0x4];
+    Il2CppObject* animator;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.FBIKBoxing");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_FBIKBoxing) == 0x58, "sizeof(RootMotion_Demos_FBIKBoxing)");
+static_assert(offsetof(RootMotion_Demos_FBIKBoxing, target) == 0x20, "RootMotion_Demos_FBIKBoxing.target");
+static_assert(offsetof(RootMotion_Demos_FBIKBoxing, pin) == 0x28, "RootMotion_Demos_FBIKBoxing.pin");
+static_assert(offsetof(RootMotion_Demos_FBIKBoxing, ik) == 0x30, "RootMotion_Demos_FBIKBoxing.ik");
+static_assert(offsetof(RootMotion_Demos_FBIKBoxing, aim) == 0x38, "RootMotion_Demos_FBIKBoxing.aim");
+static_assert(offsetof(RootMotion_Demos_FBIKBoxing, weight) == 0x40, "RootMotion_Demos_FBIKBoxing.weight");
+static_assert(offsetof(RootMotion_Demos_FBIKBoxing, effector) == 0x44, "RootMotion_Demos_FBIKBoxing.effector");
+static_assert(offsetof(RootMotion_Demos_FBIKBoxing, animator) == 0x50, "RootMotion_Demos_FBIKBoxing.animator");
 
 }  // namespace pha::game

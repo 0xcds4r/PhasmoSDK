@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,235 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_GenericDropdownMenu_MenuItem_;
-struct UnityEngine_UIElements_KeyboardNavigationManipulator;
-struct UnityEngine_UIElements_ScrollView;
-struct UnityEngine_UIElements_VisualElement;
+struct GenericDropdownMenu_MenuItem;
 
-struct alignas(8) UnityEngine_UIElements_GenericDropdownMenu : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_GenericDropdownMenu_MenuItem_* m_Items;  // 0x10
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_MenuContainer;  // 0x18
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_OuterContainer;  // 0x20
-    ::pha::game::UnityEngine_UIElements_ScrollView* m_ScrollView;  // 0x28
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_PanelRootVisualContainer;  // 0x30
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_TargetElement;  // 0x38
-    ::pha::unity::Rect m_DesiredRect;  // 0x40
-    ::pha::game::UnityEngine_UIElements_KeyboardNavigationManipulator* m_NavigationManipulator;  // 0x50
-    bool _isSingleSelectionDropdown_k__BackingField;  // 0x58
-    bool _closeOnParentResize_k__BackingField;  // 0x59
-    uint8_t _pad_0x5a[0x2];
-    ::pha::unity::Vector2 m_MousePosition;  // 0x5c
-    uint8_t _tail_0x64[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_GenericDropdownMenu : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Items;  // 0x10
+    Il2CppObject* m_MenuContainer;  // 0x18
+    Il2CppObject* m_OuterContainer;  // 0x20
+    Il2CppObject* m_ScrollView;  // 0x28
+    Il2CppObject* m_PanelRootVisualContainer;  // 0x30
+    Il2CppObject* m_TargetElement;  // 0x38
+    Il2CppObject* m_DesiredRect;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* m_NavigationManipulator;  // 0x50
+    float m_PositionTop;  // 0x58
+    float m_PositionLeft;  // 0x5c
+    float m_ContentWidth;  // 0x60
+    bool m_FitContentWidth;  // 0x64
+    bool m_ShownAboveTarget;  // 0x65
+    uint8_t _pad_0x66[0x2];
+    Il2CppObject* m_MousePosition;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.GenericDropdownMenu");
+        return klass;
+    }
+    bool get_isSingleSelectionDropdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSingleSelectionDropdown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isSingleSelectionDropdown(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isSingleSelectionDropdown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_closeOnParentResize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_closeOnParentResize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_closeOnParentResize(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_closeOnParentResize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_contentContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnAttachToPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAttachToPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDetachFromPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDetachFromPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Hide(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hide", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Apply(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool Apply(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFocusOut(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocusOut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnParentResized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnParentResized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateSelection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSelection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChangeSelectedIndex(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeSelectedIndex", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t GetSelectedIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSelectedIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void AddItem(Il2CppString* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddItem", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AddSeparator(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSeparator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::GenericDropdownMenu_MenuItem* AddItem(Il2CppString* a0, bool a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddItem", {"System.String", "System.Boolean", "System.Boolean", "System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::GenericDropdownMenu_MenuItem*>(this, a0, a1, a2, a3);
+    }
+    void DropDown(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DropDown", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnTargetElementDetachFromPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTargetElementDetachFromPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnContainerGeometryChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnContainerGeometryChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnInitialDisplay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitialDisplay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnsureVisibilityInParent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureVisibilityInParent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetLargestItemWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLargestItemWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_GenericDropdownMenu) == 0x68, "sizeof(UnityEngine_UIElements_GenericDropdownMenu)");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_Items) == 0x10, "UnityEngine_UIElements_GenericDropdownMenu.m_Items");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_MenuContainer) == 0x18, "UnityEngine_UIElements_GenericDropdownMenu.m_MenuContainer");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_OuterContainer) == 0x20, "UnityEngine_UIElements_GenericDropdownMenu.m_OuterContainer");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_ScrollView) == 0x28, "UnityEngine_UIElements_GenericDropdownMenu.m_ScrollView");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_PanelRootVisualContainer) == 0x30, "UnityEngine_UIElements_GenericDropdownMenu.m_PanelRootVisualContainer");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_TargetElement) == 0x38, "UnityEngine_UIElements_GenericDropdownMenu.m_TargetElement");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_DesiredRect) == 0x40, "UnityEngine_UIElements_GenericDropdownMenu.m_DesiredRect");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_NavigationManipulator) == 0x50, "UnityEngine_UIElements_GenericDropdownMenu.m_NavigationManipulator");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_PositionTop) == 0x58, "UnityEngine_UIElements_GenericDropdownMenu.m_PositionTop");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_PositionLeft) == 0x5c, "UnityEngine_UIElements_GenericDropdownMenu.m_PositionLeft");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_ContentWidth) == 0x60, "UnityEngine_UIElements_GenericDropdownMenu.m_ContentWidth");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_FitContentWidth) == 0x64, "UnityEngine_UIElements_GenericDropdownMenu.m_FitContentWidth");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_ShownAboveTarget) == 0x65, "UnityEngine_UIElements_GenericDropdownMenu.m_ShownAboveTarget");
+static_assert(offsetof(UnityEngine_UIElements_GenericDropdownMenu, m_MousePosition) == 0x68, "UnityEngine_UIElements_GenericDropdownMenu.m_MousePosition");
 
 }  // namespace pha::game

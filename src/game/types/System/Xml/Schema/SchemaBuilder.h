@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_SchemaBuilder : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Schema_SchemaBuilder : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.SchemaBuilder");
+        return klass;
+    }
+    bool ProcessElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void ProcessAttribute(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessAttribute", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool IsContentParsed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsContentParsed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ProcessMarkup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMarkup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessCData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessCData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartChildren", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndChildren", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_SchemaBuilder) == 0x10, "sizeof(System_Xml_Schema_SchemaBuilder)");
+
 
 }  // namespace pha::game

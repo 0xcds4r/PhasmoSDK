@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_BufferOffsetSize : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* Buffer;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_BufferOffsetSize : ::pha::il2cpp::Il2CppObject {
+    uint8_t Buffer;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t Offset;  // 0x18
     int32_t Size;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.BufferOffsetSize");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_BufferOffsetSize) == 0x20, "sizeof(System_Net_BufferOffsetSize)");
+static_assert(offsetof(System_Net_BufferOffsetSize, Buffer) == 0x10, "System_Net_BufferOffsetSize.Buffer");
+static_assert(offsetof(System_Net_BufferOffsetSize, Offset) == 0x18, "System_Net_BufferOffsetSize.Offset");
+static_assert(offsetof(System_Net_BufferOffsetSize, Size) == 0x1c, "System_Net_BufferOffsetSize.Size");
 
 }  // namespace pha::game

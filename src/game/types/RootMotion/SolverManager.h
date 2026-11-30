@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,126 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Animation;
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_SolverManager : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_SolverManager : ::pha::unity::MonoBehaviour {
     bool fixTransforms;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::UnityEngine_Animator* animator;  // 0x28
-    ::pha::game::UnityEngine_Animation* legacy;  // 0x30
+    Il2CppObject* animator;  // 0x28
+    Il2CppObject* legacy;  // 0x30
     bool updateFrame;  // 0x38
     bool componentInitiated;  // 0x39
     bool skipSolverUpdate;  // 0x3a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.SolverManager");
+        return klass;
+    }
+    void Disable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitiateSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateSolver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSolver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_animatePhysics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animatePhysics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Initiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FindAnimatorRecursive(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindAnimatorRecursive", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_isAnimated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isAnimated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSolverExternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSolverExternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x3b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_SolverManager) == 0x40, "sizeof(RootMotion_SolverManager)");
+static_assert(offsetof(RootMotion_SolverManager, fixTransforms) == 0x20, "RootMotion_SolverManager.fixTransforms");
+static_assert(offsetof(RootMotion_SolverManager, animator) == 0x28, "RootMotion_SolverManager.animator");
+static_assert(offsetof(RootMotion_SolverManager, legacy) == 0x30, "RootMotion_SolverManager.legacy");
+static_assert(offsetof(RootMotion_SolverManager, updateFrame) == 0x38, "RootMotion_SolverManager.updateFrame");
+static_assert(offsetof(RootMotion_SolverManager, componentInitiated) == 0x39, "RootMotion_SolverManager.componentInitiated");
+static_assert(offsetof(RootMotion_SolverManager, skipSolverUpdate) == 0x3a, "RootMotion_SolverManager.skipSolverUpdate");
 
 }  // namespace pha::game

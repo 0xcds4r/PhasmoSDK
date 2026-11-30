@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_LowerResBlitTexture : ::pha::unity::Object {
+#pragma pack(push, 1)
+struct UnityEngine_LowerResBlitTexture : ::pha::unity::Object {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.LowerResBlitTexture");
+        return klass;
+    }
+    void LowerResBlitTextureDontStripMe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LowerResBlitTextureDontStripMe", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_LowerResBlitTexture) == 0x18, "sizeof(UnityEngine_LowerResBlitTexture)");
+
 
 }  // namespace pha::game

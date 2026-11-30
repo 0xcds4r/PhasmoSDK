@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/ProfilerStats/StatInfo.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,18 +28,148 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_BaseRecorder : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ProfilerStats_BaseRecorder : ::pha::il2cpp::Il2CppObject {
     int32_t _valuesBufferCapacity;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::ProfilerStats_StatInfo _statInfo;  // 0x18
-    Il2CppArray<double>* _sampleBuffer;  // 0x58
-    double _MaxValue_k__BackingField;  // 0x60
-    double _AverageValue_k__BackingField;  // 0x68
-    double _CurrentValue_k__BackingField;  // 0x70
-    double _LastValue_k__BackingField;  // 0x78
-    Il2CppArray<double>* _LastSampledValues_k__BackingField;  // 0x80
+    Il2CppObject* _statInfo;  // 0x18
+    uint8_t _pad_0x20[0x38];
+    double _sampleBuffer;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.BaseRecorder");
+        return klass;
+    }
+    double get_Values() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Values", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_MaxValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_MaxValue(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_AverageValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AverageValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_AverageValue(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AverageValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_CurrentValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_CurrentValue(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CurrentValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_LastValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_LastValue(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LastValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_LastSampledValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastSampledValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void SampleValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SampleValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ConstructDataBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstructDataBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalculateValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateValuesBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValuesBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OverrideStatInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverrideStatInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetStatInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStatInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_BaseRecorder) == 0x88, "sizeof(ProfilerStats_BaseRecorder)");
+static_assert(offsetof(ProfilerStats_BaseRecorder, _valuesBufferCapacity) == 0x10, "ProfilerStats_BaseRecorder._valuesBufferCapacity");
+static_assert(offsetof(ProfilerStats_BaseRecorder, _statInfo) == 0x18, "ProfilerStats_BaseRecorder._statInfo");
+static_assert(offsetof(ProfilerStats_BaseRecorder, _sampleBuffer) == 0x58, "ProfilerStats_BaseRecorder._sampleBuffer");
 
 }  // namespace pha::game

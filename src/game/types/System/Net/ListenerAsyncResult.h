@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,87 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_AsyncCallback;
-struct System_Exception;
-struct System_Net_HttpListenerContext;
-struct System_Threading_ManualResetEvent;
-
-struct alignas(8) System_Net_ListenerAsyncResult : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_ManualResetEvent* handle;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_ListenerAsyncResult : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* handle;  // 0x10
     bool synch;  // 0x18
     bool completed;  // 0x19
     uint8_t _pad_0x1a[0x6];
-    ::pha::game::System_AsyncCallback* cb;  // 0x20
+    Il2CppObject* cb;  // 0x20
     Il2CppObject* state;  // 0x28
-    ::pha::game::System_Exception* exception;  // 0x30
-    ::pha::game::System_Net_HttpListenerContext* context;  // 0x38
+    Il2CppObject* exception;  // 0x30
+    Il2CppObject* context;  // 0x38
     Il2CppObject* locker;  // 0x40
-    ::pha::game::System_Net_ListenerAsyncResult* forward;  // 0x48
+    Il2CppObject* forward;  // 0x48
     bool EndCalled;  // 0x50
     bool InGet;  // 0x51
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.ListenerAsyncResult");
+        return klass;
+    }
+    static void InvokeCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Complete(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Complete", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AsyncState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AsyncWaitHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncWaitHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_CompletedSynchronously() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompletedSynchronously", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x52[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_ListenerAsyncResult) == 0x58, "sizeof(System_Net_ListenerAsyncResult)");
+static_assert(offsetof(System_Net_ListenerAsyncResult, handle) == 0x10, "System_Net_ListenerAsyncResult.handle");
+static_assert(offsetof(System_Net_ListenerAsyncResult, synch) == 0x18, "System_Net_ListenerAsyncResult.synch");
+static_assert(offsetof(System_Net_ListenerAsyncResult, completed) == 0x19, "System_Net_ListenerAsyncResult.completed");
+static_assert(offsetof(System_Net_ListenerAsyncResult, cb) == 0x20, "System_Net_ListenerAsyncResult.cb");
+static_assert(offsetof(System_Net_ListenerAsyncResult, state) == 0x28, "System_Net_ListenerAsyncResult.state");
+static_assert(offsetof(System_Net_ListenerAsyncResult, exception) == 0x30, "System_Net_ListenerAsyncResult.exception");
+static_assert(offsetof(System_Net_ListenerAsyncResult, context) == 0x38, "System_Net_ListenerAsyncResult.context");
+static_assert(offsetof(System_Net_ListenerAsyncResult, locker) == 0x40, "System_Net_ListenerAsyncResult.locker");
+static_assert(offsetof(System_Net_ListenerAsyncResult, forward) == 0x48, "System_Net_ListenerAsyncResult.forward");
+static_assert(offsetof(System_Net_ListenerAsyncResult, EndCalled) == 0x50, "System_Net_ListenerAsyncResult.EndCalled");
+static_assert(offsetof(System_Net_ListenerAsyncResult, InGet) == 0x51, "System_Net_ListenerAsyncResult.InGet");
 
 }  // namespace pha::game

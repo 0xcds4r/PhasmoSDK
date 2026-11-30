@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,225 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_GUIStyle;
-
-struct alignas(8) UnityEngine_SliderHandler : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Rect position;  // 0x10
-    float currentValue;  // 0x20
-    float size;  // 0x24
-    float start;  // 0x28
-    float end;  // 0x2c
-    ::pha::game::UnityEngine_GUIStyle* slider;  // 0x30
-    ::pha::game::UnityEngine_GUIStyle* thumb;  // 0x38
-    ::pha::game::UnityEngine_GUIStyle* thumbExtent;  // 0x40
-    bool horiz;  // 0x48
-    uint8_t _pad_0x49[0x3];
-    int32_t id;  // 0x4c
+#pragma pack(push, 1)
+struct UnityEngine_SliderHandler {
+    Il2CppObject* position;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    float currentValue;  // 0x10
+    float size;  // 0x14
+    float start;  // 0x18
+    float end;  // 0x1c
+    Il2CppObject* slider;  // 0x20
+    Il2CppObject* thumb;  // 0x28
+    Il2CppObject* thumbExtent;  // 0x30
+    bool horiz;  // 0x38
+    uint8_t _pad_0x39[0x3];
+    int32_t id;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SliderHandler");
+        return klass;
+    }
+    float Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float OnMouseDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMouseDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float OnMouseDrag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMouseDrag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float OnMouseUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMouseUp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float OnRepaint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRepaint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* CurrentEventType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CurrentEventType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t CurrentScrollTroughSide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CurrentScrollTroughSide", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool IsEmptySlider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmptySlider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool SupportsPageMovements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsPageMovements", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float PageMovementValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PageMovementValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float PageUpMovementBound() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PageUpMovementBound", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* CurrentEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CurrentEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float ValueForCurrentMousePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValueForCurrentMousePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float Clamp(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clamp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppObject* ThumbSelectionRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThumbSelectionRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void StartDraggingWithValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartDraggingWithValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* SliderState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SliderState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ThumbExtRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThumbExtRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ThumbRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThumbRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* VerticalThumbRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerticalThumbRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* HorizontalThumbRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HorizontalThumbRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float ClampedCurrentValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClampedCurrentValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float MousePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MousePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float ValuesPerPixel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValuesPerPixel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float ThumbSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThumbSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float MaxValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaxValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float MinValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MinValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SliderHandler) == 0x50, "sizeof(UnityEngine_SliderHandler)");
+static_assert(offsetof(UnityEngine_SliderHandler, position) == 0x0, "UnityEngine_SliderHandler.position");
+static_assert(offsetof(UnityEngine_SliderHandler, currentValue) == 0x10, "UnityEngine_SliderHandler.currentValue");
+static_assert(offsetof(UnityEngine_SliderHandler, size) == 0x14, "UnityEngine_SliderHandler.size");
+static_assert(offsetof(UnityEngine_SliderHandler, start) == 0x18, "UnityEngine_SliderHandler.start");
+static_assert(offsetof(UnityEngine_SliderHandler, end) == 0x1c, "UnityEngine_SliderHandler.end");
+static_assert(offsetof(UnityEngine_SliderHandler, slider) == 0x20, "UnityEngine_SliderHandler.slider");
+static_assert(offsetof(UnityEngine_SliderHandler, thumb) == 0x28, "UnityEngine_SliderHandler.thumb");
+static_assert(offsetof(UnityEngine_SliderHandler, thumbExtent) == 0x30, "UnityEngine_SliderHandler.thumbExtent");
+static_assert(offsetof(UnityEngine_SliderHandler, horiz) == 0x38, "UnityEngine_SliderHandler.horiz");
+static_assert(offsetof(UnityEngine_SliderHandler, id) == 0x3c, "UnityEngine_SliderHandler.id");
 
 }  // namespace pha::game

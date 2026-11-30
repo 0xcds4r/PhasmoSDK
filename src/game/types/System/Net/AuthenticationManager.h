@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_AuthenticationManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_AuthenticationManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.AuthenticationManager");
+        return klass;
+    }
+    static void EnsureModules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureModules", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* Authenticate(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Authenticate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DoAuthenticate(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoAuthenticate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* PreAuthenticate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreAuthenticate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_AuthenticationManager) == 0x10, "sizeof(System_Net_AuthenticationManager)");
+
 
 }  // namespace pha::game

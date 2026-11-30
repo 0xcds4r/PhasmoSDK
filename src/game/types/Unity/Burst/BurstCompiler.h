@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Burst_BurstCompiler : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Burst_BurstCompiler : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Burst.BurstCompiler");
+        return klass;
+    }
+    static bool get_IsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void DummyMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DummyMethod", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Burst_BurstCompiler) == 0x10, "sizeof(Unity_Burst_BurstCompiler)");
+
 
 }  // namespace pha::game

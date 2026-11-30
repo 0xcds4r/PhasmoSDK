@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Net_Security_BufferOffsetSize2 : ::pha::game::Mono_Net_Security_BufferOffsetSize {
+#pragma pack(push, 1)
+struct Mono_Net_Security_BufferOffsetSize2 : ::pha::game::Mono_Net_Security_BufferOffsetSize {
     int32_t InitialSize;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Net.Security.BufferOffsetSize2");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MakeRoom(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AppendData(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendData", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Net_Security_BufferOffsetSize2) == 0x30, "sizeof(Mono_Net_Security_BufferOffsetSize2)");
+static_assert(offsetof(Mono_Net_Security_BufferOffsetSize2, InitialSize) == 0x28, "Mono_Net_Security_BufferOffsetSize2.InitialSize");
 
 }  // namespace pha::game

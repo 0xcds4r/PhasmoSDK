@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,97 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-
-struct alignas(8) UnityEngine_InputSystem_Switch_SwitchProControllerHID : ::pha::game::UnityEngine_InputSystem_Gamepad {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _captureButton_k__BackingField;  // 0x288
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _homeButton_k__BackingField;  // 0x290
-    int32_t m_HandshakeStepIndex;  // 0x298
-    uint8_t _pad_0x29c[0x4];
-    double m_HandshakeTimer;  // 0x2a0
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Switch_SwitchProControllerHID : ::pha::game::UnityEngine_InputSystem_Gamepad {
+    uint8_t _pad_0x210[0x10];
+    int32_t m_HandshakeStepIndex;  // 0x220
+    uint8_t _pad_0x224[0x4];
+    double m_HandshakeTimer;  // 0x228
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Switch.SwitchProControllerHID");
+        return klass;
+    }
+    Il2CppObject* get_captureButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_captureButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_captureButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_captureButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_homeButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_homeButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_homeButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_homeButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnAdded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAdded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandshakeRestart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandshakeRestart", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandshakeTick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandshakeTick", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnNextUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNextUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnStateEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStateEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetStateOffsetForEvent(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStateOffsetForEvent", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool PreProcessEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreProcessEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Switch_SwitchProControllerHID) == 0x2a8, "sizeof(UnityEngine_InputSystem_Switch_SwitchProControllerHID)");
+static_assert(offsetof(UnityEngine_InputSystem_Switch_SwitchProControllerHID, m_HandshakeStepIndex) == 0x220, "UnityEngine_InputSystem_Switch_SwitchProControllerHID.m_HandshakeStepIndex");
+static_assert(offsetof(UnityEngine_InputSystem_Switch_SwitchProControllerHID, m_HandshakeTimer) == 0x228, "UnityEngine_InputSystem_Switch_SwitchProControllerHID.m_HandshakeTimer");
 
 }  // namespace pha::game

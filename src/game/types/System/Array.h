@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,442 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Array : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Array : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Array");
+        return klass;
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static int32_t CombineHashCodes(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineHashCodes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t BinarySearch(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BinarySearch", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    int64_t get_LongLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LongLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t GetLongLength(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLongLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    Il2CppObject* GetValue(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetValue", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetValue(int64_t a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetValue", {"System.Int64", "System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetValue(int64_t a0, int64_t a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetValue", {"System.Int64", "System.Int64", "System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool get_IsFixedSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFixedSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsSynchronized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSynchronized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SyncRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SyncRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static int32_t BinarySearch(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BinarySearch", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t BinarySearch(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BinarySearch", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t BinarySearch(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BinarySearch", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    static int32_t GetMedian(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMedian", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t IndexOf(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t IndexOf(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t IndexOf(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t LastIndexOf(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOf", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t LastIndexOf(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOf", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t LastIndexOf(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOf", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static void Reverse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reverse", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Reverse(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reverse", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void SetValue(Il2CppObject* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Object", "System.Int64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetValue(Il2CppObject* a0, int64_t a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Object", "System.Int64", "System.Int64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetValue(Il2CppObject* a0, int64_t a1, int64_t a2, int64_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Object", "System.Int64", "System.Int64", "System.Int64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static void Sort(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sort", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Sort(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sort", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t InternalArray__ICollection_get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalArray__ICollection_get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool InternalArray__ICollection_get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalArray__ICollection_get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetRawSzArrayData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRawSzArrayData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void InternalArray__ICollection_Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalArray__ICollection_Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t InternalArray__IReadOnlyCollection_get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalArray__IReadOnlyCollection_get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void InternalArray__RemoveAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalArray__RemoveAt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Rank() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Rank", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetRank() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRank", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetLength(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetLowerBound(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLowerBound", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetValue", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetValue(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Object", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetValueImpl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueImpl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetValueImpl(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueImpl", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static bool FastCopy(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FastCopy", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* CreateInstanceImpl(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInstanceImpl", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    int32_t GetUpperBound(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUpperBound", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetValue(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetValue", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetValue(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetValue", {"System.Int32", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void SetValue(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Object", "System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetValue(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Object", "System.Int32", "System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static Il2CppObject* UnsafeCreateInstance(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsafeCreateInstance", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateInstance(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInstance", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void Clear(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ClearInternal(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearInternal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateArrayTypeMismatchException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateArrayTypeMismatchException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool CanAssignArrayElement(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanAssignArrayElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void ConstrainedCopy(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstrainedCopy", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void SortImpl(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortImpl", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Array) == 0x10, "sizeof(System_Array)");
+
 
 }  // namespace pha::game

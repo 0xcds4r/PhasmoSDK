@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_ClampedFloatParameter;
-struct UnityEngine_Rendering_TextureParameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_ColorLookup : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_TextureParameter* texture;  // 0x38
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* contribution;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ColorLookup : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* texture;  // 0x38
+    Il2CppObject* contribution;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ColorLookup");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ValidateLUT() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateLUT", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ColorLookup) == 0x48, "sizeof(UnityEngine_Rendering_Universal_ColorLookup)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorLookup, texture) == 0x38, "UnityEngine_Rendering_Universal_ColorLookup.texture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorLookup, contribution) == 0x40, "UnityEngine_Rendering_Universal_ColorLookup.contribution");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_XR_PoseState {
     bool isTracked;  // 0x0
     uint8_t _pad_0x1[0x3];
-    uint32_t trackingState;  // 0x4
-    ::pha::unity::Vector3 position;  // 0x8
-    ::pha::unity::Quaternion rotation;  // 0x14
-    ::pha::unity::Vector3 velocity;  // 0x24
-    ::pha::unity::Vector3 angularVelocity;  // 0x30
+    Il2CppObject* trackingState;  // 0x4
+    Il2CppObject* position() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint8_t _pad_0xc[0x8];
+    Il2CppObject* rotation;  // 0x14
+    uint8_t _pad_0x1c[0x8];
+    Il2CppObject* velocity;  // 0x24
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* angularVelocity;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.PoseState");
+        return klass;
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_PoseState) == 0x3c, "sizeof(UnityEngine_InputSystem_XR_PoseState)");
+static_assert(offsetof(UnityEngine_InputSystem_XR_PoseState, isTracked) == 0x0, "UnityEngine_InputSystem_XR_PoseState.isTracked");
+static_assert(offsetof(UnityEngine_InputSystem_XR_PoseState, trackingState) == 0x4, "UnityEngine_InputSystem_XR_PoseState.trackingState");
+static_assert(offsetof(UnityEngine_InputSystem_XR_PoseState, rotation) == 0x14, "UnityEngine_InputSystem_XR_PoseState.rotation");
+static_assert(offsetof(UnityEngine_InputSystem_XR_PoseState, velocity) == 0x24, "UnityEngine_InputSystem_XR_PoseState.velocity");
+static_assert(offsetof(UnityEngine_InputSystem_XR_PoseState, angularVelocity) == 0x30, "UnityEngine_InputSystem_XR_PoseState.angularVelocity");
 
 }  // namespace pha::game

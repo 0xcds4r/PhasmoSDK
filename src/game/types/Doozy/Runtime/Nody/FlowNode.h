@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,43 +30,476 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Nody_FlowGraph;
-struct System_Collections_Generic_List_FlowPort_;
-struct UnityEngine_Events_UnityAction;
-struct UnityEngine_Events_UnityAction_FlowDirection_;
-struct UnityEngine_Events_UnityAction_NodeState_;
-
-struct alignas(8) Doozy_Runtime_Nody_FlowNode : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::il2cpp::Il2CppString* FlowGraphId;  // 0x18
-    ::pha::game::Doozy_Runtime_Nody_FlowGraph* _flowGraph_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* NodeId;  // 0x28
-    int32_t NodeType;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::il2cpp::Il2CppString* NodeName;  // 0x38
-    ::pha::il2cpp::Il2CppString* NodeDescription;  // 0x40
-    ::pha::game::System_Collections_Generic_List_FlowPort_* InputPorts;  // 0x48
-    ::pha::game::System_Collections_Generic_List_FlowPort_* OutputPorts;  // 0x50
+#pragma pack(push, 1)
+struct Doozy_Runtime_Nody_FlowNode : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppString* FlowGraphId;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    Il2CppString* NodeId;  // 0x28
+    Il2CppObject* NodeType;  // 0x30
+    Il2CppString* NodeName;  // 0x38
+    Il2CppString* NodeDescription;  // 0x40
+    Il2CppObject* InputPorts;  // 0x48
+    Il2CppObject* OutputPorts;  // 0x50
     bool RunUpdate;  // 0x58
     bool RunFixedUpdate;  // 0x59
     bool RunLateUpdate;  // 0x5a
     uint8_t _pad_0x5b[0x1];
-    int32_t NodeState;  // 0x5c
-    ::pha::game::UnityEngine_Events_UnityAction_NodeState_* _onStateChanged_k__BackingField;  // 0x60
+    Il2CppObject* NodeState;  // 0x5c
+    uint8_t _pad_0x64[0x4];
     bool CanBeDeleted;  // 0x68
     bool Passthrough;  // 0x69
     bool ClearGraphHistory;  // 0x6a
     uint8_t _pad_0x6b[0x1];
-    ::pha::unity::Vector2 Position;  // 0x6c
-    uint8_t _pad_0x74[0x4];
-    ::pha::game::UnityEngine_Events_UnityAction_FlowDirection_* _ping_k__BackingField;  // 0x78
-    ::pha::game::UnityEngine_Events_UnityAction* _refreshNodeEditor_k__BackingField;  // 0x80
-    ::pha::game::UnityEngine_Events_UnityAction* _refreshNodeView_k__BackingField;  // 0x88
-    ::pha::game::UnityEngine_Events_UnityAction* _onEnter_k__BackingField;  // 0x90
-    ::pha::game::UnityEngine_Events_UnityAction* _onExit_k__BackingField;  // 0x98
-    ::pha::game::UnityEngine_Events_UnityAction* _onStart_k__BackingField;  // 0xa0
-    ::pha::game::UnityEngine_Events_UnityAction* _onStop_k__BackingField;  // 0xa8
+    Il2CppObject* Position;  // 0x6c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Nody.FlowNode");
+        return klass;
+    }
+    bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_playerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_flowGraphId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flowGraphId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_flowGraphId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_flowGraphId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_flowGraph() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flowGraph", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_flowGraph(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_flowGraph", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_nodeId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nodeId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_nodeId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_nodeId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d39__d39__d35__d29__d25__d36__d29__d2b__d3a_ get_nodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d39__d39__d35__d29__d25__d36__d29__d2b__d3a_>(this);
+    }
+    Il2CppString* get_nodeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nodeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_nodeName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_nodeName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_nodeDescription() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nodeDescription", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_nodeDescription(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_nodeDescription", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_inputPorts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputPorts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_inputPorts(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_inputPorts", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_firstInputPort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstInputPort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lastInputPort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastInputPort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_inputConnections() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputConnections", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_outputPorts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outputPorts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_outputPorts(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_outputPorts", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_firstOutputPort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstOutputPort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lastOutputPort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastOutputPort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_outputConnections() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outputConnections", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ports() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ports", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_connections() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_connections", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_minNumberOfInputPorts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minNumberOfInputPorts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_minNumberOfOutputPorts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minNumberOfOutputPorts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_runUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_runUpdate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_runUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_runFixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runFixedUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_runFixedUpdate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_runFixedUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_runLateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runLateUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_runLateUpdate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_runLateUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d22__d1c__d31__d22__d2f__d1c__d2d__d21__d36_ get_nodeState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nodeState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d22__d1c__d31__d22__d2f__d1c__d2d__d21__d36_>(this);
+    }
+    void set_nodeState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_nodeState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onStateChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onStateChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onStateChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onStateChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_canBeDeleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canBeDeleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_canBeDeleted(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_canBeDeleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_showPassthroughInEditor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showPassthroughInEditor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_passthrough() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_passthrough", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_passthrough(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_passthrough", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_showClearGraphHistoryInEditor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showClearGraphHistoryInEditor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_clearGraphHistory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clearGraphHistory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_clearGraphHistory(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clearGraphHistory", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ping(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ping", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_refreshNodeEditor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_refreshNodeEditor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_refreshNodeEditor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_refreshNodeEditor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_refreshNodeView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_refreshNodeView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_refreshNodeView(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_refreshNodeView", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onEnter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onExit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onExit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onStop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onStop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onStop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onStop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x74[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Nody_FlowNode) == 0xb0, "sizeof(Doozy_Runtime_Nody_FlowNode)");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, FlowGraphId) == 0x18, "Doozy_Runtime_Nody_FlowNode.FlowGraphId");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, NodeId) == 0x28, "Doozy_Runtime_Nody_FlowNode.NodeId");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, NodeType) == 0x30, "Doozy_Runtime_Nody_FlowNode.NodeType");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, NodeName) == 0x38, "Doozy_Runtime_Nody_FlowNode.NodeName");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, NodeDescription) == 0x40, "Doozy_Runtime_Nody_FlowNode.NodeDescription");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, InputPorts) == 0x48, "Doozy_Runtime_Nody_FlowNode.InputPorts");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, OutputPorts) == 0x50, "Doozy_Runtime_Nody_FlowNode.OutputPorts");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, RunUpdate) == 0x58, "Doozy_Runtime_Nody_FlowNode.RunUpdate");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, RunFixedUpdate) == 0x59, "Doozy_Runtime_Nody_FlowNode.RunFixedUpdate");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, RunLateUpdate) == 0x5a, "Doozy_Runtime_Nody_FlowNode.RunLateUpdate");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, NodeState) == 0x5c, "Doozy_Runtime_Nody_FlowNode.NodeState");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, CanBeDeleted) == 0x68, "Doozy_Runtime_Nody_FlowNode.CanBeDeleted");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, Passthrough) == 0x69, "Doozy_Runtime_Nody_FlowNode.Passthrough");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, ClearGraphHistory) == 0x6a, "Doozy_Runtime_Nody_FlowNode.ClearGraphHistory");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowNode, Position) == 0x6c, "Doozy_Runtime_Nody_FlowNode.Position");
 
 }  // namespace pha::game

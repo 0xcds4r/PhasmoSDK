@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_Text_FontStyleStack {
     uint8_t bold;  // 0x0
     uint8_t italic;  // 0x1
@@ -38,8 +40,43 @@ struct UnityEngine_TextCore_Text_FontStyleStack {
     uint8_t uppercase;  // 0x7
     uint8_t lowercase;  // 0x8
     uint8_t smallcaps;  // 0x9
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.FontStyleStack");
+        return klass;
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_FontStyleStack) == 0xa, "sizeof(UnityEngine_TextCore_Text_FontStyleStack)");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontStyleStack, bold) == 0x0, "UnityEngine_TextCore_Text_FontStyleStack.bold");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontStyleStack, italic) == 0x1, "UnityEngine_TextCore_Text_FontStyleStack.italic");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontStyleStack, underline) == 0x2, "UnityEngine_TextCore_Text_FontStyleStack.underline");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontStyleStack, strikethrough) == 0x3, "UnityEngine_TextCore_Text_FontStyleStack.strikethrough");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontStyleStack, highlight) == 0x4, "UnityEngine_TextCore_Text_FontStyleStack.highlight");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontStyleStack, superscript) == 0x5, "UnityEngine_TextCore_Text_FontStyleStack.superscript");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontStyleStack, subscript) == 0x6, "UnityEngine_TextCore_Text_FontStyleStack.subscript");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontStyleStack, uppercase) == 0x7, "UnityEngine_TextCore_Text_FontStyleStack.uppercase");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontStyleStack, lowercase) == 0x8, "UnityEngine_TextCore_Text_FontStyleStack.lowercase");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontStyleStack, smallcaps) == 0x9, "UnityEngine_TextCore_Text_FontStyleStack.smallcaps");
 
 }  // namespace pha::game

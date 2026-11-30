@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Color_;
-struct System_Collections_Generic_List_Vector3_;
-struct System_Collections_Generic_List_int_;
-struct UnityEngine_Material;
-struct UnityEngine_Mesh;
-
-struct alignas(8) UnityEngine_Rendering_MeshGizmo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Mesh* mesh;  // 0x10
-    ::pha::game::System_Collections_Generic_List_Vector3_* vertices;  // 0x18
-    ::pha::game::System_Collections_Generic_List_int_* indices;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Color_* colors;  // 0x28
-    ::pha::game::UnityEngine_Material* wireMaterial;  // 0x30
-    ::pha::game::UnityEngine_Material* dottedWireMaterial;  // 0x38
-    ::pha::game::UnityEngine_Material* solidMaterial;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_MeshGizmo : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* mesh;  // 0x10
+    Il2CppObject* vertices;  // 0x18
+    Il2CppObject* indices;  // 0x20
+    Il2CppObject* colors;  // 0x28
+    Il2CppObject* wireMaterial;  // 0x30
+    Il2CppObject* dottedWireMaterial;  // 0x38
+    Il2CppObject* solidMaterial;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.MeshGizmo");
+        return klass;
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddWireCube(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddWireCube", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void DrawMesh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMesh", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void RenderWireframe(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderWireframe", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_MeshGizmo) == 0x48, "sizeof(UnityEngine_Rendering_MeshGizmo)");
+static_assert(offsetof(UnityEngine_Rendering_MeshGizmo, mesh) == 0x10, "UnityEngine_Rendering_MeshGizmo.mesh");
+static_assert(offsetof(UnityEngine_Rendering_MeshGizmo, vertices) == 0x18, "UnityEngine_Rendering_MeshGizmo.vertices");
+static_assert(offsetof(UnityEngine_Rendering_MeshGizmo, indices) == 0x20, "UnityEngine_Rendering_MeshGizmo.indices");
+static_assert(offsetof(UnityEngine_Rendering_MeshGizmo, colors) == 0x28, "UnityEngine_Rendering_MeshGizmo.colors");
+static_assert(offsetof(UnityEngine_Rendering_MeshGizmo, wireMaterial) == 0x30, "UnityEngine_Rendering_MeshGizmo.wireMaterial");
+static_assert(offsetof(UnityEngine_Rendering_MeshGizmo, dottedWireMaterial) == 0x38, "UnityEngine_Rendering_MeshGizmo.dottedWireMaterial");
+static_assert(offsetof(UnityEngine_Rendering_MeshGizmo, solidMaterial) == 0x40, "UnityEngine_Rendering_MeshGizmo.solidMaterial");
 
 }  // namespace pha::game

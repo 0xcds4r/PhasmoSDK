@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Realtime_TypedLobbyInfo : ::pha::game::Photon_Realtime_TypedLobby {
+#pragma pack(push, 1)
+struct Photon_Realtime_TypedLobbyInfo : ::pha::game::Photon_Realtime_TypedLobby {
     int32_t PlayerCount;  // 0x20
     int32_t RoomCount;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.TypedLobbyInfo");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_TypedLobbyInfo) == 0x28, "sizeof(Photon_Realtime_TypedLobbyInfo)");
+static_assert(offsetof(Photon_Realtime_TypedLobbyInfo, PlayerCount) == 0x20, "Photon_Realtime_TypedLobbyInfo.PlayerCount");
+static_assert(offsetof(Photon_Realtime_TypedLobbyInfo, RoomCount) == 0x24, "Photon_Realtime_TypedLobbyInfo.RoomCount");
 
 }  // namespace pha::game

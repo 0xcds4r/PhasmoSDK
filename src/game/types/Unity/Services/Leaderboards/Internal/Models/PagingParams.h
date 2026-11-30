@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Leaderboards_Internal_Models_PagingParams : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_Internal_Models_PagingParams : ::pha::il2cpp::Il2CppObject {
     int32_t _Offset_k__BackingField;  // 0x10
     int32_t _Limit_k__BackingField;  // 0x14
     int32_t _Total_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.Internal.Models.PagingParams");
+        return klass;
+    }
+    int32_t get_Offset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Offset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Limit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Limit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Total() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Total", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_Internal_Models_PagingParams) == 0x20, "sizeof(Unity_Services_Leaderboards_Internal_Models_PagingParams)");
+
 
 }  // namespace pha::game

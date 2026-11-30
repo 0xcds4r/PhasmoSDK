@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,191 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_IXRRayProvider;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* m_Target;  // 0x20
-    ::pha::unity::Object* m_AimTargetObject;  // 0x28
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRRayProvider* m_AimTarget;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Target;  // 0x20
+    Il2CppObject* m_AimTargetObject;  // 0x28
+    Il2CppObject* m_AimTarget;  // 0x30
     bool m_UseLocalSpace;  // 0x38
     uint8_t _pad_0x39[0x3];
     float m_AngleStabilization;  // 0x3c
     float m_PositionStabilization;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::unity::Transform* m_ThisTransform;  // 0x48
+    Il2CppObject* m_ThisTransform;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.XRTransformStabilizer");
+        return klass;
+    }
+    Il2CppObject* get_targetTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_targetTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_aimTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_aimTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_aimTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_aimTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useLocalSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useLocalSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useLocalSpace(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useLocalSpace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_angleStabilization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_angleStabilization", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_angleStabilization(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_angleStabilization", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_positionStabilization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_positionStabilization", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_positionStabilization(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_positionStabilization", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ApplyStabilization(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, float a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStabilization", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void ProcessStabilization(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, float a4, float a5, float a6, Il2CppObject* a7, bool a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessStabilization", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void ProcessStabilizationWithoutAimTarget(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, float a4, float a5, Il2CppObject* a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessStabilizationWithoutAimTarget", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void CalculatePoses(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculatePoses", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static float CalculateScaleFactor(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateScaleFactor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static void StabilizeTransform(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, float a4, float a5, float a6, Il2CppObject* a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StabilizeTransform", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void StabilizePosition(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StabilizePosition", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void StabilizeOptimalRotation(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, float a4, float a5, float a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StabilizeOptimalRotation", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static float CalculateStabilizedLerp(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateStabilizedLerp", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static void CalculateRotationParams(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, float a5, float a6, Il2CppObject* a7, float a8, float a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateRotationParams", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer) == 0x50, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer, m_Target) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer.m_Target");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer, m_AimTargetObject) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer.m_AimTargetObject");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer, m_AimTarget) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer.m_AimTarget");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer, m_UseLocalSpace) == 0x38, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer.m_UseLocalSpace");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer, m_AngleStabilization) == 0x3c, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer.m_AngleStabilization");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer, m_PositionStabilization) == 0x40, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer.m_PositionStabilization");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer, m_ThisTransform) == 0x48, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRTransformStabilizer.m_ThisTransform");
 
 }  // namespace pha::game

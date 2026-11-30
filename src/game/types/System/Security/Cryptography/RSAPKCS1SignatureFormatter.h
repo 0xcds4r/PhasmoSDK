@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_RSA;
-
-struct alignas(8) System_Security_Cryptography_RSAPKCS1SignatureFormatter : ::pha::game::System_Security_Cryptography_AsymmetricSignatureFormatter {
-    ::pha::game::System_Security_Cryptography_RSA* rsa;  // 0x10
-    ::pha::il2cpp::Il2CppString* hash;  // 0x18
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RSAPKCS1SignatureFormatter : ::pha::game::System_Security_Cryptography_AsymmetricSignatureFormatter {
+    Il2CppObject* rsa;  // 0x10
+    Il2CppString* hash;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RSAPKCS1SignatureFormatter");
+        return klass;
+    }
+    uint8_t CreateSignature(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSignature", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    void SetHashAlgorithm(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHashAlgorithm", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RSAPKCS1SignatureFormatter) == 0x20, "sizeof(System_Security_Cryptography_RSAPKCS1SignatureFormatter)");
+static_assert(offsetof(System_Security_Cryptography_RSAPKCS1SignatureFormatter, rsa) == 0x10, "System_Security_Cryptography_RSAPKCS1SignatureFormatter.rsa");
+static_assert(offsetof(System_Security_Cryptography_RSAPKCS1SignatureFormatter, hash) == 0x18, "System_Security_Cryptography_RSAPKCS1SignatureFormatter.hash");
 
 }  // namespace pha::game

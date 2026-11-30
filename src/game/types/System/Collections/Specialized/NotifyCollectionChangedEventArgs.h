@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_IList;
-
-struct alignas(8) System_Collections_Specialized_NotifyCollectionChangedEventArgs : ::pha::game::System_EventArgs {
-    int32_t _action;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Collections_IList* _newItems;  // 0x18
-    ::pha::game::System_Collections_IList* _oldItems;  // 0x20
+#pragma pack(push, 1)
+struct System_Collections_Specialized_NotifyCollectionChangedEventArgs : ::pha::game::System_EventArgs {
+    Il2CppObject* _action;  // 0x10
+    Il2CppObject* _newItems;  // 0x18
+    Il2CppObject* _oldItems;  // 0x20
     int32_t _newStartingIndex;  // 0x28
     int32_t _oldStartingIndex;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Collections.Specialized.NotifyCollectionChangedEventArgs");
+        return klass;
+    }
+    void InitializeAddOrRemove(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeAddOrRemove", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void InitializeAdd(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeAdd", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void InitializeRemove(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeRemove", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void InitializeMoveOrReplace(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeMoveOrReplace", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Collections_Specialized_NotifyCollectionChangedEventArgs) == 0x30, "sizeof(System_Collections_Specialized_NotifyCollectionChangedEventArgs)");
+static_assert(offsetof(System_Collections_Specialized_NotifyCollectionChangedEventArgs, _action) == 0x10, "System_Collections_Specialized_NotifyCollectionChangedEventArgs._action");
+static_assert(offsetof(System_Collections_Specialized_NotifyCollectionChangedEventArgs, _newItems) == 0x18, "System_Collections_Specialized_NotifyCollectionChangedEventArgs._newItems");
+static_assert(offsetof(System_Collections_Specialized_NotifyCollectionChangedEventArgs, _oldItems) == 0x20, "System_Collections_Specialized_NotifyCollectionChangedEventArgs._oldItems");
+static_assert(offsetof(System_Collections_Specialized_NotifyCollectionChangedEventArgs, _newStartingIndex) == 0x28, "System_Collections_Specialized_NotifyCollectionChangedEventArgs._newStartingIndex");
+static_assert(offsetof(System_Collections_Specialized_NotifyCollectionChangedEventArgs, _oldStartingIndex) == 0x2c, "System_Collections_Specialized_NotifyCollectionChangedEventArgs._oldStartingIndex");
 
 }  // namespace pha::game

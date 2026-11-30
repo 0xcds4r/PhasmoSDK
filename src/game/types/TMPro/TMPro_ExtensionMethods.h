@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_TMPro_ExtensionMethods : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct TMPro_TMPro_ExtensionMethods : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMPro_ExtensionMethods");
+        return klass;
+    }
+    static int32_t TagToInt(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TagToInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t ToIntArray(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToIntArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* ArrayToString(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ArrayToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* IntToString(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IntToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* UintToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UintToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* IntToString(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IntToString", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static bool Compare(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Compare", {"UnityEngine.Color32", "UnityEngine.Color32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool CompareRGB(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareRGB", {"UnityEngine.Color32", "UnityEngine.Color32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* Multiply(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Multiply", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Tint(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Tint", {"UnityEngine.Color32", "UnityEngine.Color32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Tint(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Tint", {"UnityEngine.Color32", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GammaToLinear(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GammaToLinear", {"UnityEngine.Color32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint8_t GammaToLinear(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GammaToLinear", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static Il2CppObject* MinAlpha(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MinAlpha", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool Compare(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Compare", {"UnityEngine.Vector3", "UnityEngine.Vector3", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMPro_ExtensionMethods) == 0x10, "sizeof(TMPro_TMPro_ExtensionMethods)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,61 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_EventCallbackFunctorBase_;
-
-struct alignas(8) UnityEngine_UIElements_EventCallbackList : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_EventCallbackFunctorBase_* m_List;  // 0x10
-    int32_t _trickleDownCallbackCount_k__BackingField;  // 0x18
-    int32_t _bubbleUpCallbackCount_k__BackingField;  // 0x1c
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_EventCallbackList : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Array;  // 0x10
+    int32_t m_Count;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.EventCallbackList");
+        return klass;
+    }
+    Il2CppObject* Find(int64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Find", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool Remove(int64_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddRange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Span() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Span", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_EventCallbackList) == 0x20, "sizeof(UnityEngine_UIElements_EventCallbackList)");
+static_assert(offsetof(UnityEngine_UIElements_EventCallbackList, m_Array) == 0x10, "UnityEngine_UIElements_EventCallbackList.m_Array");
+static_assert(offsetof(UnityEngine_UIElements_EventCallbackList, m_Count) == 0x18, "UnityEngine_UIElements_EventCallbackList.m_Count");
 
 }  // namespace pha::game

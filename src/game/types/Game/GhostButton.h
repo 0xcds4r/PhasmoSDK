@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/ThreeStateButton.h"
+#include "game/types/Game/NetworkThreeStateButton.h"
 
 namespace pha::game {
 
@@ -29,21 +30,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Image;
+struct Player;
 
-struct GhostButton : ::pha::game::ThreeStateButton {
-    int32_t ghostType;  // 0x58
-    uint8_t _pad_0x5c[0x4];
-    ::pha::game::UnityEngine_UI_Image* scratchImage;  // 0x60
-    Il2CppArray<::pha::game::UnityEngine_Sprite*>* scratchSprites;  // 0x68
-    bool scratched;  // 0x70
+#pragma pack(push, 1)
+struct GhostButton : ::pha::game::NetworkThreeStateButton {
+    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* scratchImage;  // 0x80
+    Il2CppObject* scratchSprites;  // 0x88
+    bool scratched;  // 0x90
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostButton");
         return klass;
     }
+    void SetOtherPlayerButtonState(::pha::game::Player* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOtherPlayerButtonState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Scratch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Scratch", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void Reset() {
         static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -56,27 +77,27 @@ struct GhostButton : ::pha::game::ThreeStateButton {
         }
         method.Invoke<void>(this);
     }
-    void OnClick() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnClick", 0);
+    void OnPointerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void Scratch() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Scratch", 0);
+    void OnPointerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0x71[0x7];
+    uint8_t _tail_0x91[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(GhostButton, ghostType) == 0x58, "GhostButton.ghostType");
-static_assert(offsetof(GhostButton, scratchImage) == 0x60, "GhostButton.scratchImage");
-static_assert(offsetof(GhostButton, scratchSprites) == 0x68, "GhostButton.scratchSprites");
-static_assert(offsetof(GhostButton, scratched) == 0x70, "GhostButton.scratched");
-static_assert(sizeof(GhostButton) == 0x78, "sizeof(GhostButton)");
+static_assert(offsetof(GhostButton, field_78) == 0x78, "GhostButton.field_78");
+static_assert(offsetof(GhostButton, scratchImage) == 0x80, "GhostButton.scratchImage");
+static_assert(offsetof(GhostButton, scratchSprites) == 0x88, "GhostButton.scratchSprites");
+static_assert(offsetof(GhostButton, scratched) == 0x90, "GhostButton.scratched");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Concurrent_ConcurrentQueue_Exception_;
-struct System_Collections_Concurrent_ConcurrentQueue_TaskReplicator_Replica_;
-struct System_Threading_Tasks_TaskScheduler;
-
-struct alignas(8) System_Threading_Tasks_TaskReplicator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_Tasks_TaskScheduler* _scheduler;  // 0x10
+#pragma pack(push, 1)
+struct System_Threading_Tasks_TaskReplicator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _scheduler;  // 0x10
     bool _stopOnFirstFailure;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_Collections_Concurrent_ConcurrentQueue_TaskReplicator_Replica_* _pendingReplicas;  // 0x20
-    ::pha::game::System_Collections_Concurrent_ConcurrentQueue_Exception_* _exceptions;  // 0x28
+    Il2CppObject* _pendingReplicas;  // 0x20
+    Il2CppObject* _exceptions;  // 0x28
     bool _stopReplicating;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.TaskReplicator");
+        return klass;
+    }
+    static int32_t GenerateCooperativeMultitaskingTaskTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateCooperativeMultitaskingTaskTimeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_TaskReplicator) == 0x38, "sizeof(System_Threading_Tasks_TaskReplicator)");
+static_assert(offsetof(System_Threading_Tasks_TaskReplicator, _scheduler) == 0x10, "System_Threading_Tasks_TaskReplicator._scheduler");
+static_assert(offsetof(System_Threading_Tasks_TaskReplicator, _stopOnFirstFailure) == 0x18, "System_Threading_Tasks_TaskReplicator._stopOnFirstFailure");
+static_assert(offsetof(System_Threading_Tasks_TaskReplicator, _pendingReplicas) == 0x20, "System_Threading_Tasks_TaskReplicator._pendingReplicas");
+static_assert(offsetof(System_Threading_Tasks_TaskReplicator, _exceptions) == 0x28, "System_Threading_Tasks_TaskReplicator._exceptions");
+static_assert(offsetof(System_Threading_Tasks_TaskReplicator, _stopReplicating) == 0x30, "System_Threading_Tasks_TaskReplicator._stopReplicating");
 
 }  // namespace pha::game

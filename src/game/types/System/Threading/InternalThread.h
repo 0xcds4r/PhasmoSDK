@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/ConstrainedExecution_CriticalFinalizerObject.h"
+#include "game/types/System/Runtime/ConstrainedExecution/CriticalFinalizerObject.h"
 
 namespace pha::game {
 
@@ -29,32 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_InternalThread : ::pha::game::System_Runtime_ConstrainedExecution_CriticalFinalizerObject {
+#pragma pack(push, 1)
+struct System_Threading_InternalThread : ::pha::game::System_Runtime_ConstrainedExecution_CriticalFinalizerObject {
     int32_t lock_thread_id;  // 0x10
     uint8_t _pad_0x14[0x4];
-    intptr_t handle;  // 0x18
-    intptr_t native_handle;  // 0x20
-    intptr_t name_chars;  // 0x28
+    Il2CppObject* handle;  // 0x18
+    Il2CppObject* native_handle;  // 0x20
+    Il2CppObject* name_chars;  // 0x28
     int32_t name_free;  // 0x30
     int32_t name_length;  // 0x34
-    int32_t state;  // 0x38
-    uint8_t _pad_0x3c[0x4];
+    Il2CppObject* state;  // 0x38
     Il2CppObject* abort_exc;  // 0x40
     int32_t abort_state_handle;  // 0x48
     uint8_t _pad_0x4c[0x4];
     int64_t thread_id;  // 0x50
-    intptr_t debugger_thread;  // 0x58
-    uintptr_t static_data;  // 0x60
-    intptr_t runtime_thread_info;  // 0x68
+    Il2CppObject* debugger_thread;  // 0x58
+    Il2CppObject* static_data;  // 0x60
+    Il2CppObject* runtime_thread_info;  // 0x68
     Il2CppObject* current_appcontext;  // 0x70
     Il2CppObject* root_domain_thread;  // 0x78
-    Il2CppArray<uint8_t>* _serialized_principal;  // 0x80
+    uint8_t _serialized_principal;  // 0x80
+    uint8_t _pad_0x81[0x7];
     int32_t _serialized_principal_version;  // 0x88
     uint8_t _pad_0x8c[0x4];
-    intptr_t appdomain_refs;  // 0x90
+    Il2CppObject* appdomain_refs;  // 0x90
     int32_t interruption_requested;  // 0x98
     uint8_t _pad_0x9c[0x4];
-    intptr_t longlived;  // 0xa0
+    Il2CppObject* longlived;  // 0xa0
     bool threadpool_thread;  // 0xa8
     bool thread_interrupt_requested;  // 0xa9
     uint8_t _pad_0xaa[0x2];
@@ -64,23 +66,81 @@ struct alignas(8) System_Threading_InternalThread : ::pha::game::System_Runtime_
     int32_t critical_region_level;  // 0xb4
     int32_t managed_id;  // 0xb8
     int32_t small_id;  // 0xbc
-    intptr_t manage_callback;  // 0xc0
-    intptr_t flags;  // 0xc8
-    intptr_t thread_pinning_ref;  // 0xd0
-    intptr_t abort_protected_block_count;  // 0xd8
+    Il2CppObject* manage_callback;  // 0xc0
+    Il2CppObject* flags;  // 0xc8
+    Il2CppObject* thread_pinning_ref;  // 0xd0
+    Il2CppObject* abort_protected_block_count;  // 0xd8
     int32_t priority;  // 0xe0
     uint8_t _pad_0xe4[0x4];
-    intptr_t owned_mutex;  // 0xe8
-    intptr_t suspended_event;  // 0xf0
+    Il2CppObject* owned_mutex;  // 0xe8
+    Il2CppObject* suspended_event;  // 0xf0
     int32_t self_suspended;  // 0xf8
     uint8_t _pad_0xfc[0x4];
-    intptr_t thread_state;  // 0x100
-    intptr_t netcore0;  // 0x108
-    intptr_t netcore1;  // 0x110
-    intptr_t netcore2;  // 0x118
-    intptr_t last;  // 0x120
+    Il2CppObject* thread_state;  // 0x100
+    Il2CppObject* netcore0;  // 0x108
+    Il2CppObject* netcore1;  // 0x110
+    Il2CppObject* netcore2;  // 0x118
+    Il2CppObject* last;  // 0x120
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.InternalThread");
+        return klass;
+    }
+    void Thread_free_internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Thread_free_internal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_InternalThread) == 0x128, "sizeof(System_Threading_InternalThread)");
+static_assert(offsetof(System_Threading_InternalThread, lock_thread_id) == 0x10, "System_Threading_InternalThread.lock_thread_id");
+static_assert(offsetof(System_Threading_InternalThread, handle) == 0x18, "System_Threading_InternalThread.handle");
+static_assert(offsetof(System_Threading_InternalThread, native_handle) == 0x20, "System_Threading_InternalThread.native_handle");
+static_assert(offsetof(System_Threading_InternalThread, name_chars) == 0x28, "System_Threading_InternalThread.name_chars");
+static_assert(offsetof(System_Threading_InternalThread, name_free) == 0x30, "System_Threading_InternalThread.name_free");
+static_assert(offsetof(System_Threading_InternalThread, name_length) == 0x34, "System_Threading_InternalThread.name_length");
+static_assert(offsetof(System_Threading_InternalThread, state) == 0x38, "System_Threading_InternalThread.state");
+static_assert(offsetof(System_Threading_InternalThread, abort_exc) == 0x40, "System_Threading_InternalThread.abort_exc");
+static_assert(offsetof(System_Threading_InternalThread, abort_state_handle) == 0x48, "System_Threading_InternalThread.abort_state_handle");
+static_assert(offsetof(System_Threading_InternalThread, thread_id) == 0x50, "System_Threading_InternalThread.thread_id");
+static_assert(offsetof(System_Threading_InternalThread, debugger_thread) == 0x58, "System_Threading_InternalThread.debugger_thread");
+static_assert(offsetof(System_Threading_InternalThread, static_data) == 0x60, "System_Threading_InternalThread.static_data");
+static_assert(offsetof(System_Threading_InternalThread, runtime_thread_info) == 0x68, "System_Threading_InternalThread.runtime_thread_info");
+static_assert(offsetof(System_Threading_InternalThread, current_appcontext) == 0x70, "System_Threading_InternalThread.current_appcontext");
+static_assert(offsetof(System_Threading_InternalThread, root_domain_thread) == 0x78, "System_Threading_InternalThread.root_domain_thread");
+static_assert(offsetof(System_Threading_InternalThread, _serialized_principal) == 0x80, "System_Threading_InternalThread._serialized_principal");
+static_assert(offsetof(System_Threading_InternalThread, _serialized_principal_version) == 0x88, "System_Threading_InternalThread._serialized_principal_version");
+static_assert(offsetof(System_Threading_InternalThread, appdomain_refs) == 0x90, "System_Threading_InternalThread.appdomain_refs");
+static_assert(offsetof(System_Threading_InternalThread, interruption_requested) == 0x98, "System_Threading_InternalThread.interruption_requested");
+static_assert(offsetof(System_Threading_InternalThread, longlived) == 0xa0, "System_Threading_InternalThread.longlived");
+static_assert(offsetof(System_Threading_InternalThread, threadpool_thread) == 0xa8, "System_Threading_InternalThread.threadpool_thread");
+static_assert(offsetof(System_Threading_InternalThread, thread_interrupt_requested) == 0xa9, "System_Threading_InternalThread.thread_interrupt_requested");
+static_assert(offsetof(System_Threading_InternalThread, stack_size) == 0xac, "System_Threading_InternalThread.stack_size");
+static_assert(offsetof(System_Threading_InternalThread, apartment_state) == 0xb0, "System_Threading_InternalThread.apartment_state");
+static_assert(offsetof(System_Threading_InternalThread, critical_region_level) == 0xb4, "System_Threading_InternalThread.critical_region_level");
+static_assert(offsetof(System_Threading_InternalThread, managed_id) == 0xb8, "System_Threading_InternalThread.managed_id");
+static_assert(offsetof(System_Threading_InternalThread, small_id) == 0xbc, "System_Threading_InternalThread.small_id");
+static_assert(offsetof(System_Threading_InternalThread, manage_callback) == 0xc0, "System_Threading_InternalThread.manage_callback");
+static_assert(offsetof(System_Threading_InternalThread, flags) == 0xc8, "System_Threading_InternalThread.flags");
+static_assert(offsetof(System_Threading_InternalThread, thread_pinning_ref) == 0xd0, "System_Threading_InternalThread.thread_pinning_ref");
+static_assert(offsetof(System_Threading_InternalThread, abort_protected_block_count) == 0xd8, "System_Threading_InternalThread.abort_protected_block_count");
+static_assert(offsetof(System_Threading_InternalThread, priority) == 0xe0, "System_Threading_InternalThread.priority");
+static_assert(offsetof(System_Threading_InternalThread, owned_mutex) == 0xe8, "System_Threading_InternalThread.owned_mutex");
+static_assert(offsetof(System_Threading_InternalThread, suspended_event) == 0xf0, "System_Threading_InternalThread.suspended_event");
+static_assert(offsetof(System_Threading_InternalThread, self_suspended) == 0xf8, "System_Threading_InternalThread.self_suspended");
+static_assert(offsetof(System_Threading_InternalThread, thread_state) == 0x100, "System_Threading_InternalThread.thread_state");
+static_assert(offsetof(System_Threading_InternalThread, netcore0) == 0x108, "System_Threading_InternalThread.netcore0");
+static_assert(offsetof(System_Threading_InternalThread, netcore1) == 0x110, "System_Threading_InternalThread.netcore1");
+static_assert(offsetof(System_Threading_InternalThread, netcore2) == 0x118, "System_Threading_InternalThread.netcore2");
+static_assert(offsetof(System_Threading_InternalThread, last) == 0x120, "System_Threading_InternalThread.last");
 
 }  // namespace pha::game

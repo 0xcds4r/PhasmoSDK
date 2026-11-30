@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Decimal.h"
 #include "game/types/System/Xml/Schema/LeafNode.h"
 
 namespace pha::game {
@@ -30,14 +30,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_BitSet;
-
-struct alignas(8) System_Xml_Schema_LeafRangeNode : ::pha::game::System_Xml_Schema_LeafNode {
-    ::pha::game::System_Decimal min;  // 0x18
-    ::pha::game::System_Decimal max;  // 0x30
-    ::pha::game::System_Xml_Schema_BitSet* nextIteration;  // 0x48
+#pragma pack(push, 1)
+struct System_Xml_Schema_LeafRangeNode : ::pha::game::System_Xml_Schema_LeafNode {
+    Il2CppObject* min;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* max;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* nextIteration;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.LeafRangeNode");
+        return klass;
+    }
+    Il2CppObject* get_Max() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Max", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Min() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Min", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NextIteration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NextIteration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_NextIteration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NextIteration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsRangeNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRangeNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ExpandTree(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandTree", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_LeafRangeNode) == 0x50, "sizeof(System_Xml_Schema_LeafRangeNode)");
+static_assert(offsetof(System_Xml_Schema_LeafRangeNode, min) == 0x18, "System_Xml_Schema_LeafRangeNode.min");
+static_assert(offsetof(System_Xml_Schema_LeafRangeNode, max) == 0x28, "System_Xml_Schema_LeafRangeNode.max");
+static_assert(offsetof(System_Xml_Schema_LeafRangeNode, nextIteration) == 0x38, "System_Xml_Schema_LeafRangeNode.nextIteration");
 
 }  // namespace pha::game

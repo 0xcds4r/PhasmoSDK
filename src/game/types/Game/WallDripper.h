@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct WallDripper : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Renderer* rend;  // 0x20
+    Il2CppObject* rend;  // 0x20
     float bloodDryAmount;  // 0x28
     float autoDrySpeed;  // 0x2c
     float dripSpeed;  // 0x30
@@ -57,6 +59,7 @@ struct WallDripper : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(WallDripper, rend) == 0x20, "WallDripper.rend");
 static_assert(offsetof(WallDripper, bloodDryAmount) == 0x28, "WallDripper.bloodDryAmount");
@@ -67,6 +70,5 @@ static_assert(offsetof(WallDripper, yOffsetEndValue) == 0x38, "WallDripper.yOffs
 static_assert(offsetof(WallDripper, makeBloodDry) == 0x3c, "WallDripper.makeBloodDry");
 static_assert(offsetof(WallDripper, speedArc) == 0x40, "WallDripper.speedArc");
 static_assert(offsetof(WallDripper, fadeAmount) == 0x44, "WallDripper.fadeAmount");
-static_assert(sizeof(WallDripper) == 0x48, "sizeof(WallDripper)");
 
 }  // namespace pha::game

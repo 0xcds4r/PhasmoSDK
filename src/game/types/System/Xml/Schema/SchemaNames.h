@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,153 +28,324 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlNameTable;
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_Schema_SchemaNames : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x10
-    ::pha::il2cpp::Il2CppString* NsDataType;  // 0x18
-    ::pha::il2cpp::Il2CppString* NsDataTypeAlias;  // 0x20
-    ::pha::il2cpp::Il2CppString* NsDataTypeOld;  // 0x28
-    ::pha::il2cpp::Il2CppString* NsXml;  // 0x30
-    ::pha::il2cpp::Il2CppString* NsXmlNs;  // 0x38
-    ::pha::il2cpp::Il2CppString* NsXdr;  // 0x40
-    ::pha::il2cpp::Il2CppString* NsXdrAlias;  // 0x48
-    ::pha::il2cpp::Il2CppString* NsXs;  // 0x50
-    ::pha::il2cpp::Il2CppString* NsXsi;  // 0x58
-    ::pha::il2cpp::Il2CppString* XsiType;  // 0x60
-    ::pha::il2cpp::Il2CppString* XsiNil;  // 0x68
-    ::pha::il2cpp::Il2CppString* XsiSchemaLocation;  // 0x70
-    ::pha::il2cpp::Il2CppString* XsiNoNamespaceSchemaLocation;  // 0x78
-    ::pha::il2cpp::Il2CppString* XsdSchema;  // 0x80
-    ::pha::il2cpp::Il2CppString* XdrSchema;  // 0x88
-    ::pha::game::System_Xml_XmlQualifiedName* QnPCData;  // 0x90
-    ::pha::game::System_Xml_XmlQualifiedName* QnXml;  // 0x98
-    ::pha::game::System_Xml_XmlQualifiedName* QnXmlNs;  // 0xa0
-    ::pha::game::System_Xml_XmlQualifiedName* QnDtDt;  // 0xa8
-    ::pha::game::System_Xml_XmlQualifiedName* QnXmlLang;  // 0xb0
-    ::pha::game::System_Xml_XmlQualifiedName* QnName;  // 0xb8
-    ::pha::game::System_Xml_XmlQualifiedName* QnType;  // 0xc0
-    ::pha::game::System_Xml_XmlQualifiedName* QnMaxOccurs;  // 0xc8
-    ::pha::game::System_Xml_XmlQualifiedName* QnMinOccurs;  // 0xd0
-    ::pha::game::System_Xml_XmlQualifiedName* QnInfinite;  // 0xd8
-    ::pha::game::System_Xml_XmlQualifiedName* QnModel;  // 0xe0
-    ::pha::game::System_Xml_XmlQualifiedName* QnOpen;  // 0xe8
-    ::pha::game::System_Xml_XmlQualifiedName* QnClosed;  // 0xf0
-    ::pha::game::System_Xml_XmlQualifiedName* QnContent;  // 0xf8
-    ::pha::game::System_Xml_XmlQualifiedName* QnMixed;  // 0x100
-    ::pha::game::System_Xml_XmlQualifiedName* QnEmpty;  // 0x108
-    ::pha::game::System_Xml_XmlQualifiedName* QnEltOnly;  // 0x110
-    ::pha::game::System_Xml_XmlQualifiedName* QnTextOnly;  // 0x118
-    ::pha::game::System_Xml_XmlQualifiedName* QnOrder;  // 0x120
-    ::pha::game::System_Xml_XmlQualifiedName* QnSeq;  // 0x128
-    ::pha::game::System_Xml_XmlQualifiedName* QnOne;  // 0x130
-    ::pha::game::System_Xml_XmlQualifiedName* QnMany;  // 0x138
-    ::pha::game::System_Xml_XmlQualifiedName* QnRequired;  // 0x140
-    ::pha::game::System_Xml_XmlQualifiedName* QnYes;  // 0x148
-    ::pha::game::System_Xml_XmlQualifiedName* QnNo;  // 0x150
-    ::pha::game::System_Xml_XmlQualifiedName* QnString;  // 0x158
-    ::pha::game::System_Xml_XmlQualifiedName* QnID;  // 0x160
-    ::pha::game::System_Xml_XmlQualifiedName* QnIDRef;  // 0x168
-    ::pha::game::System_Xml_XmlQualifiedName* QnIDRefs;  // 0x170
-    ::pha::game::System_Xml_XmlQualifiedName* QnEntity;  // 0x178
-    ::pha::game::System_Xml_XmlQualifiedName* QnEntities;  // 0x180
-    ::pha::game::System_Xml_XmlQualifiedName* QnNmToken;  // 0x188
-    ::pha::game::System_Xml_XmlQualifiedName* QnNmTokens;  // 0x190
-    ::pha::game::System_Xml_XmlQualifiedName* QnEnumeration;  // 0x198
-    ::pha::game::System_Xml_XmlQualifiedName* QnDefault;  // 0x1a0
-    ::pha::game::System_Xml_XmlQualifiedName* QnXdrSchema;  // 0x1a8
-    ::pha::game::System_Xml_XmlQualifiedName* QnXdrElementType;  // 0x1b0
-    ::pha::game::System_Xml_XmlQualifiedName* QnXdrElement;  // 0x1b8
-    ::pha::game::System_Xml_XmlQualifiedName* QnXdrGroup;  // 0x1c0
-    ::pha::game::System_Xml_XmlQualifiedName* QnXdrAttributeType;  // 0x1c8
-    ::pha::game::System_Xml_XmlQualifiedName* QnXdrAttribute;  // 0x1d0
-    ::pha::game::System_Xml_XmlQualifiedName* QnXdrDataType;  // 0x1d8
-    ::pha::game::System_Xml_XmlQualifiedName* QnXdrDescription;  // 0x1e0
-    ::pha::game::System_Xml_XmlQualifiedName* QnXdrExtends;  // 0x1e8
-    ::pha::game::System_Xml_XmlQualifiedName* QnXdrAliasSchema;  // 0x1f0
-    ::pha::game::System_Xml_XmlQualifiedName* QnDtType;  // 0x1f8
-    ::pha::game::System_Xml_XmlQualifiedName* QnDtValues;  // 0x200
-    ::pha::game::System_Xml_XmlQualifiedName* QnDtMaxLength;  // 0x208
-    ::pha::game::System_Xml_XmlQualifiedName* QnDtMinLength;  // 0x210
-    ::pha::game::System_Xml_XmlQualifiedName* QnDtMax;  // 0x218
-    ::pha::game::System_Xml_XmlQualifiedName* QnDtMin;  // 0x220
-    ::pha::game::System_Xml_XmlQualifiedName* QnDtMinExclusive;  // 0x228
-    ::pha::game::System_Xml_XmlQualifiedName* QnDtMaxExclusive;  // 0x230
-    ::pha::game::System_Xml_XmlQualifiedName* QnTargetNamespace;  // 0x238
-    ::pha::game::System_Xml_XmlQualifiedName* QnVersion;  // 0x240
-    ::pha::game::System_Xml_XmlQualifiedName* QnFinalDefault;  // 0x248
-    ::pha::game::System_Xml_XmlQualifiedName* QnBlockDefault;  // 0x250
-    ::pha::game::System_Xml_XmlQualifiedName* QnFixed;  // 0x258
-    ::pha::game::System_Xml_XmlQualifiedName* QnAbstract;  // 0x260
-    ::pha::game::System_Xml_XmlQualifiedName* QnBlock;  // 0x268
-    ::pha::game::System_Xml_XmlQualifiedName* QnSubstitutionGroup;  // 0x270
-    ::pha::game::System_Xml_XmlQualifiedName* QnFinal;  // 0x278
-    ::pha::game::System_Xml_XmlQualifiedName* QnNillable;  // 0x280
-    ::pha::game::System_Xml_XmlQualifiedName* QnRef;  // 0x288
-    ::pha::game::System_Xml_XmlQualifiedName* QnBase;  // 0x290
-    ::pha::game::System_Xml_XmlQualifiedName* QnDerivedBy;  // 0x298
-    ::pha::game::System_Xml_XmlQualifiedName* QnNamespace;  // 0x2a0
-    ::pha::game::System_Xml_XmlQualifiedName* QnProcessContents;  // 0x2a8
-    ::pha::game::System_Xml_XmlQualifiedName* QnRefer;  // 0x2b0
-    ::pha::game::System_Xml_XmlQualifiedName* QnPublic;  // 0x2b8
-    ::pha::game::System_Xml_XmlQualifiedName* QnSystem;  // 0x2c0
-    ::pha::game::System_Xml_XmlQualifiedName* QnSchemaLocation;  // 0x2c8
-    ::pha::game::System_Xml_XmlQualifiedName* QnValue;  // 0x2d0
-    ::pha::game::System_Xml_XmlQualifiedName* QnUse;  // 0x2d8
-    ::pha::game::System_Xml_XmlQualifiedName* QnForm;  // 0x2e0
-    ::pha::game::System_Xml_XmlQualifiedName* QnElementFormDefault;  // 0x2e8
-    ::pha::game::System_Xml_XmlQualifiedName* QnAttributeFormDefault;  // 0x2f0
-    ::pha::game::System_Xml_XmlQualifiedName* QnItemType;  // 0x2f8
-    ::pha::game::System_Xml_XmlQualifiedName* QnMemberTypes;  // 0x300
-    ::pha::game::System_Xml_XmlQualifiedName* QnXPath;  // 0x308
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdSchema;  // 0x310
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdAnnotation;  // 0x318
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdInclude;  // 0x320
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdImport;  // 0x328
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdElement;  // 0x330
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdAttribute;  // 0x338
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdAttributeGroup;  // 0x340
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdAnyAttribute;  // 0x348
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdGroup;  // 0x350
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdAll;  // 0x358
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdChoice;  // 0x360
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdSequence;  // 0x368
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdAny;  // 0x370
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdNotation;  // 0x378
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdSimpleType;  // 0x380
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdComplexType;  // 0x388
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdUnique;  // 0x390
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdKey;  // 0x398
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdKeyRef;  // 0x3a0
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdSelector;  // 0x3a8
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdField;  // 0x3b0
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdMinExclusive;  // 0x3b8
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdMinInclusive;  // 0x3c0
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdMaxInclusive;  // 0x3c8
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdMaxExclusive;  // 0x3d0
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdTotalDigits;  // 0x3d8
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdFractionDigits;  // 0x3e0
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdLength;  // 0x3e8
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdMinLength;  // 0x3f0
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdMaxLength;  // 0x3f8
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdEnumeration;  // 0x400
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdPattern;  // 0x408
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdDocumentation;  // 0x410
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdAppinfo;  // 0x418
-    ::pha::game::System_Xml_XmlQualifiedName* QnSource;  // 0x420
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdComplexContent;  // 0x428
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdSimpleContent;  // 0x430
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdRestriction;  // 0x438
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdExtension;  // 0x440
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdUnion;  // 0x448
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdList;  // 0x450
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdWhiteSpace;  // 0x458
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdRedefine;  // 0x460
-    ::pha::game::System_Xml_XmlQualifiedName* QnXsdAnyType;  // 0x468
-    Il2CppArray<::pha::game::System_Xml_XmlQualifiedName*>* TokenToQName;  // 0x470
+#pragma pack(push, 1)
+struct System_Xml_Schema_SchemaNames : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* nameTable;  // 0x10
+    Il2CppString* NsDataType;  // 0x18
+    Il2CppString* NsDataTypeAlias;  // 0x20
+    Il2CppString* NsDataTypeOld;  // 0x28
+    Il2CppString* NsXml;  // 0x30
+    Il2CppString* NsXmlNs;  // 0x38
+    Il2CppString* NsXdr;  // 0x40
+    Il2CppString* NsXdrAlias;  // 0x48
+    Il2CppString* NsXs;  // 0x50
+    Il2CppString* NsXsi;  // 0x58
+    Il2CppString* XsiType;  // 0x60
+    Il2CppString* XsiNil;  // 0x68
+    Il2CppString* XsiSchemaLocation;  // 0x70
+    Il2CppString* XsiNoNamespaceSchemaLocation;  // 0x78
+    Il2CppString* XsdSchema;  // 0x80
+    Il2CppString* XdrSchema;  // 0x88
+    Il2CppObject* QnPCData;  // 0x90
+    Il2CppObject* QnXml;  // 0x98
+    Il2CppObject* QnXmlNs;  // 0xa0
+    Il2CppObject* QnDtDt;  // 0xa8
+    Il2CppObject* QnXmlLang;  // 0xb0
+    Il2CppObject* QnName;  // 0xb8
+    Il2CppObject* QnType;  // 0xc0
+    Il2CppObject* QnMaxOccurs;  // 0xc8
+    Il2CppObject* QnMinOccurs;  // 0xd0
+    Il2CppObject* QnInfinite;  // 0xd8
+    Il2CppObject* QnModel;  // 0xe0
+    Il2CppObject* QnOpen;  // 0xe8
+    Il2CppObject* QnClosed;  // 0xf0
+    Il2CppObject* QnContent;  // 0xf8
+    Il2CppObject* QnMixed;  // 0x100
+    Il2CppObject* QnEmpty;  // 0x108
+    Il2CppObject* QnEltOnly;  // 0x110
+    Il2CppObject* QnTextOnly;  // 0x118
+    Il2CppObject* QnOrder;  // 0x120
+    Il2CppObject* QnSeq;  // 0x128
+    Il2CppObject* QnOne;  // 0x130
+    Il2CppObject* QnMany;  // 0x138
+    Il2CppObject* QnRequired;  // 0x140
+    Il2CppObject* QnYes;  // 0x148
+    Il2CppObject* QnNo;  // 0x150
+    Il2CppObject* QnString;  // 0x158
+    Il2CppObject* QnID;  // 0x160
+    Il2CppObject* QnIDRef;  // 0x168
+    Il2CppObject* QnIDRefs;  // 0x170
+    Il2CppObject* QnEntity;  // 0x178
+    Il2CppObject* QnEntities;  // 0x180
+    Il2CppObject* QnNmToken;  // 0x188
+    Il2CppObject* QnNmTokens;  // 0x190
+    Il2CppObject* QnEnumeration;  // 0x198
+    Il2CppObject* QnDefault;  // 0x1a0
+    Il2CppObject* QnXdrSchema;  // 0x1a8
+    Il2CppObject* QnXdrElementType;  // 0x1b0
+    Il2CppObject* QnXdrElement;  // 0x1b8
+    Il2CppObject* QnXdrGroup;  // 0x1c0
+    Il2CppObject* QnXdrAttributeType;  // 0x1c8
+    Il2CppObject* QnXdrAttribute;  // 0x1d0
+    Il2CppObject* QnXdrDataType;  // 0x1d8
+    Il2CppObject* QnXdrDescription;  // 0x1e0
+    Il2CppObject* QnXdrExtends;  // 0x1e8
+    Il2CppObject* QnXdrAliasSchema;  // 0x1f0
+    Il2CppObject* QnDtType;  // 0x1f8
+    Il2CppObject* QnDtValues;  // 0x200
+    Il2CppObject* QnDtMaxLength;  // 0x208
+    Il2CppObject* QnDtMinLength;  // 0x210
+    Il2CppObject* QnDtMax;  // 0x218
+    Il2CppObject* QnDtMin;  // 0x220
+    Il2CppObject* QnDtMinExclusive;  // 0x228
+    Il2CppObject* QnDtMaxExclusive;  // 0x230
+    Il2CppObject* QnTargetNamespace;  // 0x238
+    Il2CppObject* QnVersion;  // 0x240
+    Il2CppObject* QnFinalDefault;  // 0x248
+    Il2CppObject* QnBlockDefault;  // 0x250
+    Il2CppObject* QnFixed;  // 0x258
+    Il2CppObject* QnAbstract;  // 0x260
+    Il2CppObject* QnBlock;  // 0x268
+    Il2CppObject* QnSubstitutionGroup;  // 0x270
+    Il2CppObject* QnFinal;  // 0x278
+    Il2CppObject* QnNillable;  // 0x280
+    Il2CppObject* QnRef;  // 0x288
+    Il2CppObject* QnBase;  // 0x290
+    Il2CppObject* QnDerivedBy;  // 0x298
+    Il2CppObject* QnNamespace;  // 0x2a0
+    Il2CppObject* QnProcessContents;  // 0x2a8
+    Il2CppObject* QnRefer;  // 0x2b0
+    Il2CppObject* QnPublic;  // 0x2b8
+    Il2CppObject* QnSystem;  // 0x2c0
+    Il2CppObject* QnSchemaLocation;  // 0x2c8
+    Il2CppObject* QnValue;  // 0x2d0
+    Il2CppObject* QnUse;  // 0x2d8
+    Il2CppObject* QnForm;  // 0x2e0
+    Il2CppObject* QnElementFormDefault;  // 0x2e8
+    Il2CppObject* QnAttributeFormDefault;  // 0x2f0
+    Il2CppObject* QnItemType;  // 0x2f8
+    Il2CppObject* QnMemberTypes;  // 0x300
+    Il2CppObject* QnXPath;  // 0x308
+    Il2CppObject* QnXsdSchema;  // 0x310
+    Il2CppObject* QnXsdAnnotation;  // 0x318
+    Il2CppObject* QnXsdInclude;  // 0x320
+    Il2CppObject* QnXsdImport;  // 0x328
+    Il2CppObject* QnXsdElement;  // 0x330
+    Il2CppObject* QnXsdAttribute;  // 0x338
+    Il2CppObject* QnXsdAttributeGroup;  // 0x340
+    Il2CppObject* QnXsdAnyAttribute;  // 0x348
+    Il2CppObject* QnXsdGroup;  // 0x350
+    Il2CppObject* QnXsdAll;  // 0x358
+    Il2CppObject* QnXsdChoice;  // 0x360
+    Il2CppObject* QnXsdSequence;  // 0x368
+    Il2CppObject* QnXsdAny;  // 0x370
+    Il2CppObject* QnXsdNotation;  // 0x378
+    Il2CppObject* QnXsdSimpleType;  // 0x380
+    Il2CppObject* QnXsdComplexType;  // 0x388
+    Il2CppObject* QnXsdUnique;  // 0x390
+    Il2CppObject* QnXsdKey;  // 0x398
+    Il2CppObject* QnXsdKeyRef;  // 0x3a0
+    Il2CppObject* QnXsdSelector;  // 0x3a8
+    Il2CppObject* QnXsdField;  // 0x3b0
+    Il2CppObject* QnXsdMinExclusive;  // 0x3b8
+    Il2CppObject* QnXsdMinInclusive;  // 0x3c0
+    Il2CppObject* QnXsdMaxInclusive;  // 0x3c8
+    Il2CppObject* QnXsdMaxExclusive;  // 0x3d0
+    Il2CppObject* QnXsdTotalDigits;  // 0x3d8
+    Il2CppObject* QnXsdFractionDigits;  // 0x3e0
+    Il2CppObject* QnXsdLength;  // 0x3e8
+    Il2CppObject* QnXsdMinLength;  // 0x3f0
+    Il2CppObject* QnXsdMaxLength;  // 0x3f8
+    Il2CppObject* QnXsdEnumeration;  // 0x400
+    Il2CppObject* QnXsdPattern;  // 0x408
+    Il2CppObject* QnXsdDocumentation;  // 0x410
+    Il2CppObject* QnXsdAppinfo;  // 0x418
+    Il2CppObject* QnSource;  // 0x420
+    Il2CppObject* QnXsdComplexContent;  // 0x428
+    Il2CppObject* QnXsdSimpleContent;  // 0x430
+    Il2CppObject* QnXsdRestriction;  // 0x438
+    Il2CppObject* QnXsdExtension;  // 0x440
+    Il2CppObject* QnXsdUnion;  // 0x448
+    Il2CppObject* QnXsdList;  // 0x450
+    Il2CppObject* QnXsdWhiteSpace;  // 0x458
+    Il2CppObject* QnXsdRedefine;  // 0x460
+    Il2CppObject* QnXsdAnyType;  // 0x468
+    Il2CppObject* TokenToQName;  // 0x470
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.SchemaNames");
+        return klass;
+    }
+    void CreateTokenToQNameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTokenToQNameTable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SchemaTypeFromRoot(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SchemaTypeFromRoot", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool IsXSDRoot(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsXSDRoot", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsXDRRoot(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsXDRRoot", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_SchemaNames) == 0x478, "sizeof(System_Xml_Schema_SchemaNames)");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, nameTable) == 0x10, "System_Xml_Schema_SchemaNames.nameTable");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, NsDataType) == 0x18, "System_Xml_Schema_SchemaNames.NsDataType");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, NsDataTypeAlias) == 0x20, "System_Xml_Schema_SchemaNames.NsDataTypeAlias");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, NsDataTypeOld) == 0x28, "System_Xml_Schema_SchemaNames.NsDataTypeOld");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, NsXml) == 0x30, "System_Xml_Schema_SchemaNames.NsXml");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, NsXmlNs) == 0x38, "System_Xml_Schema_SchemaNames.NsXmlNs");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, NsXdr) == 0x40, "System_Xml_Schema_SchemaNames.NsXdr");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, NsXdrAlias) == 0x48, "System_Xml_Schema_SchemaNames.NsXdrAlias");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, NsXs) == 0x50, "System_Xml_Schema_SchemaNames.NsXs");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, NsXsi) == 0x58, "System_Xml_Schema_SchemaNames.NsXsi");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, XsiType) == 0x60, "System_Xml_Schema_SchemaNames.XsiType");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, XsiNil) == 0x68, "System_Xml_Schema_SchemaNames.XsiNil");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, XsiSchemaLocation) == 0x70, "System_Xml_Schema_SchemaNames.XsiSchemaLocation");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, XsiNoNamespaceSchemaLocation) == 0x78, "System_Xml_Schema_SchemaNames.XsiNoNamespaceSchemaLocation");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, XsdSchema) == 0x80, "System_Xml_Schema_SchemaNames.XsdSchema");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, XdrSchema) == 0x88, "System_Xml_Schema_SchemaNames.XdrSchema");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnPCData) == 0x90, "System_Xml_Schema_SchemaNames.QnPCData");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXml) == 0x98, "System_Xml_Schema_SchemaNames.QnXml");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXmlNs) == 0xa0, "System_Xml_Schema_SchemaNames.QnXmlNs");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnDtDt) == 0xa8, "System_Xml_Schema_SchemaNames.QnDtDt");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXmlLang) == 0xb0, "System_Xml_Schema_SchemaNames.QnXmlLang");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnName) == 0xb8, "System_Xml_Schema_SchemaNames.QnName");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnType) == 0xc0, "System_Xml_Schema_SchemaNames.QnType");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnMaxOccurs) == 0xc8, "System_Xml_Schema_SchemaNames.QnMaxOccurs");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnMinOccurs) == 0xd0, "System_Xml_Schema_SchemaNames.QnMinOccurs");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnInfinite) == 0xd8, "System_Xml_Schema_SchemaNames.QnInfinite");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnModel) == 0xe0, "System_Xml_Schema_SchemaNames.QnModel");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnOpen) == 0xe8, "System_Xml_Schema_SchemaNames.QnOpen");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnClosed) == 0xf0, "System_Xml_Schema_SchemaNames.QnClosed");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnContent) == 0xf8, "System_Xml_Schema_SchemaNames.QnContent");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnMixed) == 0x100, "System_Xml_Schema_SchemaNames.QnMixed");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnEmpty) == 0x108, "System_Xml_Schema_SchemaNames.QnEmpty");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnEltOnly) == 0x110, "System_Xml_Schema_SchemaNames.QnEltOnly");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnTextOnly) == 0x118, "System_Xml_Schema_SchemaNames.QnTextOnly");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnOrder) == 0x120, "System_Xml_Schema_SchemaNames.QnOrder");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnSeq) == 0x128, "System_Xml_Schema_SchemaNames.QnSeq");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnOne) == 0x130, "System_Xml_Schema_SchemaNames.QnOne");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnMany) == 0x138, "System_Xml_Schema_SchemaNames.QnMany");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnRequired) == 0x140, "System_Xml_Schema_SchemaNames.QnRequired");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnYes) == 0x148, "System_Xml_Schema_SchemaNames.QnYes");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnNo) == 0x150, "System_Xml_Schema_SchemaNames.QnNo");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnString) == 0x158, "System_Xml_Schema_SchemaNames.QnString");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnID) == 0x160, "System_Xml_Schema_SchemaNames.QnID");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnIDRef) == 0x168, "System_Xml_Schema_SchemaNames.QnIDRef");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnIDRefs) == 0x170, "System_Xml_Schema_SchemaNames.QnIDRefs");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnEntity) == 0x178, "System_Xml_Schema_SchemaNames.QnEntity");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnEntities) == 0x180, "System_Xml_Schema_SchemaNames.QnEntities");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnNmToken) == 0x188, "System_Xml_Schema_SchemaNames.QnNmToken");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnNmTokens) == 0x190, "System_Xml_Schema_SchemaNames.QnNmTokens");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnEnumeration) == 0x198, "System_Xml_Schema_SchemaNames.QnEnumeration");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnDefault) == 0x1a0, "System_Xml_Schema_SchemaNames.QnDefault");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXdrSchema) == 0x1a8, "System_Xml_Schema_SchemaNames.QnXdrSchema");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXdrElementType) == 0x1b0, "System_Xml_Schema_SchemaNames.QnXdrElementType");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXdrElement) == 0x1b8, "System_Xml_Schema_SchemaNames.QnXdrElement");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXdrGroup) == 0x1c0, "System_Xml_Schema_SchemaNames.QnXdrGroup");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXdrAttributeType) == 0x1c8, "System_Xml_Schema_SchemaNames.QnXdrAttributeType");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXdrAttribute) == 0x1d0, "System_Xml_Schema_SchemaNames.QnXdrAttribute");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXdrDataType) == 0x1d8, "System_Xml_Schema_SchemaNames.QnXdrDataType");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXdrDescription) == 0x1e0, "System_Xml_Schema_SchemaNames.QnXdrDescription");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXdrExtends) == 0x1e8, "System_Xml_Schema_SchemaNames.QnXdrExtends");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXdrAliasSchema) == 0x1f0, "System_Xml_Schema_SchemaNames.QnXdrAliasSchema");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnDtType) == 0x1f8, "System_Xml_Schema_SchemaNames.QnDtType");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnDtValues) == 0x200, "System_Xml_Schema_SchemaNames.QnDtValues");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnDtMaxLength) == 0x208, "System_Xml_Schema_SchemaNames.QnDtMaxLength");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnDtMinLength) == 0x210, "System_Xml_Schema_SchemaNames.QnDtMinLength");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnDtMax) == 0x218, "System_Xml_Schema_SchemaNames.QnDtMax");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnDtMin) == 0x220, "System_Xml_Schema_SchemaNames.QnDtMin");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnDtMinExclusive) == 0x228, "System_Xml_Schema_SchemaNames.QnDtMinExclusive");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnDtMaxExclusive) == 0x230, "System_Xml_Schema_SchemaNames.QnDtMaxExclusive");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnTargetNamespace) == 0x238, "System_Xml_Schema_SchemaNames.QnTargetNamespace");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnVersion) == 0x240, "System_Xml_Schema_SchemaNames.QnVersion");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnFinalDefault) == 0x248, "System_Xml_Schema_SchemaNames.QnFinalDefault");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnBlockDefault) == 0x250, "System_Xml_Schema_SchemaNames.QnBlockDefault");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnFixed) == 0x258, "System_Xml_Schema_SchemaNames.QnFixed");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnAbstract) == 0x260, "System_Xml_Schema_SchemaNames.QnAbstract");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnBlock) == 0x268, "System_Xml_Schema_SchemaNames.QnBlock");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnSubstitutionGroup) == 0x270, "System_Xml_Schema_SchemaNames.QnSubstitutionGroup");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnFinal) == 0x278, "System_Xml_Schema_SchemaNames.QnFinal");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnNillable) == 0x280, "System_Xml_Schema_SchemaNames.QnNillable");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnRef) == 0x288, "System_Xml_Schema_SchemaNames.QnRef");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnBase) == 0x290, "System_Xml_Schema_SchemaNames.QnBase");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnDerivedBy) == 0x298, "System_Xml_Schema_SchemaNames.QnDerivedBy");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnNamespace) == 0x2a0, "System_Xml_Schema_SchemaNames.QnNamespace");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnProcessContents) == 0x2a8, "System_Xml_Schema_SchemaNames.QnProcessContents");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnRefer) == 0x2b0, "System_Xml_Schema_SchemaNames.QnRefer");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnPublic) == 0x2b8, "System_Xml_Schema_SchemaNames.QnPublic");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnSystem) == 0x2c0, "System_Xml_Schema_SchemaNames.QnSystem");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnSchemaLocation) == 0x2c8, "System_Xml_Schema_SchemaNames.QnSchemaLocation");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnValue) == 0x2d0, "System_Xml_Schema_SchemaNames.QnValue");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnUse) == 0x2d8, "System_Xml_Schema_SchemaNames.QnUse");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnForm) == 0x2e0, "System_Xml_Schema_SchemaNames.QnForm");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnElementFormDefault) == 0x2e8, "System_Xml_Schema_SchemaNames.QnElementFormDefault");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnAttributeFormDefault) == 0x2f0, "System_Xml_Schema_SchemaNames.QnAttributeFormDefault");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnItemType) == 0x2f8, "System_Xml_Schema_SchemaNames.QnItemType");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnMemberTypes) == 0x300, "System_Xml_Schema_SchemaNames.QnMemberTypes");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXPath) == 0x308, "System_Xml_Schema_SchemaNames.QnXPath");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdSchema) == 0x310, "System_Xml_Schema_SchemaNames.QnXsdSchema");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdAnnotation) == 0x318, "System_Xml_Schema_SchemaNames.QnXsdAnnotation");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdInclude) == 0x320, "System_Xml_Schema_SchemaNames.QnXsdInclude");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdImport) == 0x328, "System_Xml_Schema_SchemaNames.QnXsdImport");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdElement) == 0x330, "System_Xml_Schema_SchemaNames.QnXsdElement");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdAttribute) == 0x338, "System_Xml_Schema_SchemaNames.QnXsdAttribute");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdAttributeGroup) == 0x340, "System_Xml_Schema_SchemaNames.QnXsdAttributeGroup");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdAnyAttribute) == 0x348, "System_Xml_Schema_SchemaNames.QnXsdAnyAttribute");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdGroup) == 0x350, "System_Xml_Schema_SchemaNames.QnXsdGroup");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdAll) == 0x358, "System_Xml_Schema_SchemaNames.QnXsdAll");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdChoice) == 0x360, "System_Xml_Schema_SchemaNames.QnXsdChoice");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdSequence) == 0x368, "System_Xml_Schema_SchemaNames.QnXsdSequence");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdAny) == 0x370, "System_Xml_Schema_SchemaNames.QnXsdAny");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdNotation) == 0x378, "System_Xml_Schema_SchemaNames.QnXsdNotation");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdSimpleType) == 0x380, "System_Xml_Schema_SchemaNames.QnXsdSimpleType");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdComplexType) == 0x388, "System_Xml_Schema_SchemaNames.QnXsdComplexType");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdUnique) == 0x390, "System_Xml_Schema_SchemaNames.QnXsdUnique");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdKey) == 0x398, "System_Xml_Schema_SchemaNames.QnXsdKey");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdKeyRef) == 0x3a0, "System_Xml_Schema_SchemaNames.QnXsdKeyRef");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdSelector) == 0x3a8, "System_Xml_Schema_SchemaNames.QnXsdSelector");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdField) == 0x3b0, "System_Xml_Schema_SchemaNames.QnXsdField");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdMinExclusive) == 0x3b8, "System_Xml_Schema_SchemaNames.QnXsdMinExclusive");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdMinInclusive) == 0x3c0, "System_Xml_Schema_SchemaNames.QnXsdMinInclusive");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdMaxInclusive) == 0x3c8, "System_Xml_Schema_SchemaNames.QnXsdMaxInclusive");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdMaxExclusive) == 0x3d0, "System_Xml_Schema_SchemaNames.QnXsdMaxExclusive");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdTotalDigits) == 0x3d8, "System_Xml_Schema_SchemaNames.QnXsdTotalDigits");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdFractionDigits) == 0x3e0, "System_Xml_Schema_SchemaNames.QnXsdFractionDigits");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdLength) == 0x3e8, "System_Xml_Schema_SchemaNames.QnXsdLength");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdMinLength) == 0x3f0, "System_Xml_Schema_SchemaNames.QnXsdMinLength");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdMaxLength) == 0x3f8, "System_Xml_Schema_SchemaNames.QnXsdMaxLength");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdEnumeration) == 0x400, "System_Xml_Schema_SchemaNames.QnXsdEnumeration");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdPattern) == 0x408, "System_Xml_Schema_SchemaNames.QnXsdPattern");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdDocumentation) == 0x410, "System_Xml_Schema_SchemaNames.QnXsdDocumentation");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdAppinfo) == 0x418, "System_Xml_Schema_SchemaNames.QnXsdAppinfo");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnSource) == 0x420, "System_Xml_Schema_SchemaNames.QnSource");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdComplexContent) == 0x428, "System_Xml_Schema_SchemaNames.QnXsdComplexContent");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdSimpleContent) == 0x430, "System_Xml_Schema_SchemaNames.QnXsdSimpleContent");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdRestriction) == 0x438, "System_Xml_Schema_SchemaNames.QnXsdRestriction");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdExtension) == 0x440, "System_Xml_Schema_SchemaNames.QnXsdExtension");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdUnion) == 0x448, "System_Xml_Schema_SchemaNames.QnXsdUnion");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdList) == 0x450, "System_Xml_Schema_SchemaNames.QnXsdList");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdWhiteSpace) == 0x458, "System_Xml_Schema_SchemaNames.QnXsdWhiteSpace");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdRedefine) == 0x460, "System_Xml_Schema_SchemaNames.QnXsdRedefine");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, QnXsdAnyType) == 0x468, "System_Xml_Schema_SchemaNames.QnXsdAnyType");
+static_assert(offsetof(System_Xml_Schema_SchemaNames, TokenToQName) == 0x470, "System_Xml_Schema_SchemaNames.TokenToQName");
 
 }  // namespace pha::game

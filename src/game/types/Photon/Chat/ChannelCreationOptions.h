@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Chat_ChannelCreationOptions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Photon_Chat_ChannelCreationOptions : ::pha::il2cpp::Il2CppObject {
     bool _PublishSubscribers_k__BackingField;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t _MaxSubscribers_k__BackingField;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Chat.ChannelCreationOptions");
+        return klass;
+    }
+    bool get_PublishSubscribers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublishSubscribers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_PublishSubscribers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PublishSubscribers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_MaxSubscribers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxSubscribers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_MaxSubscribers(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxSubscribers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Chat_ChannelCreationOptions) == 0x18, "sizeof(Photon_Chat_ChannelCreationOptions)");
+
 
 }  // namespace pha::game

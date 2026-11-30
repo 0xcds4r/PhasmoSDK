@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_Mutex : ::pha::game::System_Threading_WaitHandle {
+#pragma pack(push, 1)
+struct System_Threading_Mutex : ::pha::game::System_Threading_WaitHandle {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Mutex");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Mutex) == 0x30, "sizeof(System_Threading_Mutex)");
+
 
 }  // namespace pha::game

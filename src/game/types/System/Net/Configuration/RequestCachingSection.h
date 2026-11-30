@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Configuration_RequestCachingSection : ::pha::game::System_Configuration_ConfigurationSection {
+#pragma pack(push, 1)
+struct System_Net_Configuration_RequestCachingSection : ::pha::game::System_Configuration_ConfigurationSection {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Configuration.RequestCachingSection");
+        return klass;
+    }
+    Il2CppObject* get_DefaultFtpCachePolicy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultFtpCachePolicy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DefaultHttpCachePolicy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultHttpCachePolicy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DefaultPolicyLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultPolicyLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DefaultPolicyLevel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DefaultPolicyLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_DisableAllCaching() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisableAllCaching", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_DisableAllCaching(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DisableAllCaching", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsPrivateCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPrivateCache", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsPrivateCache(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsPrivateCache", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_UnspecifiedMaximumAge() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnspecifiedMaximumAge", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_UnspecifiedMaximumAge(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UnspecifiedMaximumAge", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DeserializeElement(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeElement", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PostDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Configuration_RequestCachingSection) == 0x10, "sizeof(System_Net_Configuration_RequestCachingSection)");
+
 
 }  // namespace pha::game

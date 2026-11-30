@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_Range : ::pha::il2cpp::Il2CppObject {
-    int32_t _min;  // 0x10
-    int32_t _max;  // 0x14
-    bool _isNotNull;  // 0x18
-    uint8_t _tail_0x19[0x7];
+#pragma pack(push, 1)
+struct System_Data_Range {
+    int32_t _min;  // 0x0
+    int32_t _max;  // 0x4
+    bool _isNotNull;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Range");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_Min() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Min", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void CheckNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckNull", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x9[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Range) == 0x20, "sizeof(System_Data_Range)");
+static_assert(offsetof(System_Data_Range, _min) == 0x0, "System_Data_Range._min");
+static_assert(offsetof(System_Data_Range, _max) == 0x4, "System_Data_Range._max");
+static_assert(offsetof(System_Data_Range, _isNotNull) == 0x8, "System_Data_Range._isNotNull");
 
 }  // namespace pha::game

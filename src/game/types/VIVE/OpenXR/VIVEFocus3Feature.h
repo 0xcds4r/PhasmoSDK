@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/XR/OpenXR/Features/OpenXRFeature.h"
-#include "game/types/VIVE/OpenXR/XrInstance.h"
 
 namespace pha::game {
 
@@ -30,13 +30,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate;
+struct OpenXRHelper_xrGetInstanceProcAddrDelegate;
 
-struct alignas(8) VIVE_OpenXR_VIVEFocus3Feature : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
-    ::pha::game::VIVE_OpenXR_XrInstance m_XrInstance;  // 0x50
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0x58
+#pragma pack(push, 1)
+struct VIVE_OpenXR_VIVEFocus3Feature : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
+    Il2CppObject* m_XrInstance;  // 0x70
+    ::pha::game::OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.VIVEFocus3Feature");
+        return klass;
+    }
+    static void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WARNING(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ERROR(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnSessionCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetXrFunctionDelegates(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXrFunctionDelegates", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_VIVEFocus3Feature) == 0x60, "sizeof(VIVE_OpenXR_VIVEFocus3Feature)");
+static_assert(offsetof(VIVE_OpenXR_VIVEFocus3Feature, m_XrInstance) == 0x70, "VIVE_OpenXR_VIVEFocus3Feature.m_XrInstance");
+static_assert(offsetof(VIVE_OpenXR_VIVEFocus3Feature, XrGetInstanceProcAddr) == 0x78, "VIVE_OpenXR_VIVEFocus3Feature.XrGetInstanceProcAddr");
 
 }  // namespace pha::game

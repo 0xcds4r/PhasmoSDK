@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/RenderTextureDescriptor.h"
-#include "game/types/UnityEngine/Rendering/RenderTargetIdentifier.h"
-#include "game/types/UnityEngine/Rendering/ScriptableCullingParameters.h"
+#include "game/types/HDROutputUtils/HDRDisplayInformation.h"
 
 namespace pha::game {
 
@@ -31,26 +30,368 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_XRView_;
-struct UnityEngine_Experimental_Rendering_XROcclusionMesh;
-
-struct alignas(8) UnityEngine_Experimental_Rendering_XRPass : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_XRView_* m_Views;  // 0x10
-    ::pha::game::UnityEngine_Experimental_Rendering_XROcclusionMesh* m_OcclusionMesh;  // 0x18
-    bool _copyDepth_k__BackingField;  // 0x20
-    uint8_t _pad_0x21[0x3];
-    int32_t _multipassId_k__BackingField;  // 0x24
-    int32_t _cullingPassId_k__BackingField;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_Rendering_RenderTargetIdentifier _renderTarget_k__BackingField;  // 0x30
-    ::pha::game::UnityEngine_RenderTextureDescriptor _renderTargetDesc_k__BackingField;  // 0x58
-    uint8_t _pad_0x8c[0x4];
-    ::pha::game::UnityEngine_Rendering_ScriptableCullingParameters _cullingParams_k__BackingField;  // 0x90
-    intptr_t _foveatedRenderingInfo_k__BackingField;  // 0x490
-    float _occlusionMeshScale_k__BackingField;  // 0x498
-    uint8_t _tail_0x49c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_Rendering_XRPass : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Views;  // 0x10
+    Il2CppObject* m_OcclusionMesh;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.Rendering.XRPass");
+        return klass;
+    }
+    static Il2CppObject* CreateDefault(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDefault", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_supportsFoveatedRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsFoveatedRendering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_copyDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_copyDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_copyDepth(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_copyDepth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasMotionVectorPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasMotionVectorPass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hasMotionVectorPass(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hasMotionVectorPass", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_spaceWarpRightHandedNDC() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spaceWarpRightHandedNDC", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_spaceWarpRightHandedNDC(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spaceWarpRightHandedNDC", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isFirstCameraPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isFirstCameraPass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isLastCameraPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isLastCameraPass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_multipassId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multipassId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_multipassId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_multipassId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_cullingPassId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cullingPassId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_cullingPassId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cullingPassId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_renderTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_renderTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_renderTargetDesc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderTargetDesc", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_renderTargetDesc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderTargetDesc", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_motionVectorRenderTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_motionVectorRenderTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_motionVectorRenderTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_motionVectorRenderTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_motionVectorRenderTargetDesc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_motionVectorRenderTargetDesc", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_motionVectorRenderTargetDesc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_motionVectorRenderTargetDesc", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_cullingParams() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cullingParams", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_cullingParams(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cullingParams", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_viewCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_viewCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_singlePassEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_singlePassEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_foveatedRenderingInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_foveatedRenderingInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_foveatedRenderingInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_foveatedRenderingInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isHDRDisplayOutputActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isHDRDisplayOutputActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_hdrDisplayOutputColorGamut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hdrDisplayOutputColorGamut", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::HDROutputUtils_HDRDisplayInformation get_hdrDisplayOutputInformation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hdrDisplayOutputInformation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::HDROutputUtils_HDRDisplayInformation>(this);
+    }
+    float get_occlusionMeshScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_occlusionMeshScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_occlusionMeshScale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_occlusionMeshScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetProjMatrix(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProjMatrix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetViewMatrix(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetViewMatrix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool GetPrevViewValid(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrevViewValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetPrevViewMatrix(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrevViewMatrix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetViewport(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetViewport", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetOcclusionMesh(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOcclusionMesh", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetTextureArraySlice(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextureArraySlice", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool get_hasValidOcclusionMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasValidOcclusionMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RenderDebugXRViewsFrustum() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderDebugXRViewsFrustum", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ApplyXRViewCenterOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyXRViewCenterOffset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void AssignView(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignView", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AssignCullingParams(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignCullingParams", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateCombinedOcclusionMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCombinedOcclusionMesh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitBase(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitBase", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddView(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddView", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_Rendering_XRPass) == 0x4a0, "sizeof(UnityEngine_Experimental_Rendering_XRPass)");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPass, m_Views) == 0x10, "UnityEngine_Experimental_Rendering_XRPass.m_Views");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPass, m_OcclusionMesh) == 0x18, "UnityEngine_Experimental_Rendering_XRPass.m_OcclusionMesh");
 
 }  // namespace pha::game

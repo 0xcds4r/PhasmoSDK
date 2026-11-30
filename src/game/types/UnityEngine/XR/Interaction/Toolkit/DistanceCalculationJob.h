@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/NativeArray_int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_DistanceCalculationJob : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 playerPosition;  // 0x10
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::Unity_Collections_NativeArray_int_ nearPlayer;  // 0x20
-    float maxDistance;  // 0x30
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_DistanceCalculationJob {
+    Il2CppObject* playerPosition;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* nearPlayer;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    float maxDistance;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.DistanceCalculationJob");
+        return klass;
+    }
+    void Execute(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_DistanceCalculationJob) == 0x38, "sizeof(UnityEngine_XR_Interaction_Toolkit_DistanceCalculationJob)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_DistanceCalculationJob, playerPosition) == 0x0, "UnityEngine_XR_Interaction_Toolkit_DistanceCalculationJob.playerPosition");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_DistanceCalculationJob, nearPlayer) == 0x10, "UnityEngine_XR_Interaction_Toolkit_DistanceCalculationJob.nearPlayer");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_DistanceCalculationJob, maxDistance) == 0x20, "UnityEngine_XR_Interaction_Toolkit_DistanceCalculationJob.maxDistance");
 
 }  // namespace pha::game

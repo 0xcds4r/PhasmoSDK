@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_ShaderUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ShaderUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ShaderUtils");
+        return klass;
+    }
+    static Il2CppString* GetShaderPath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShaderPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* GetEnumFromPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumFromPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool IsLWShader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLWShader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static float get_PersistentDeltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PersistentDeltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ShaderUtils) == 0x10, "sizeof(UnityEngine_Rendering_Universal_ShaderUtils)");
+
 
 }  // namespace pha::game

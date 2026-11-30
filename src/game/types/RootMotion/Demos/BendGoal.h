@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_LimbIK;
-
-struct alignas(8) RootMotion_Demos_BendGoal : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_LimbIK* limbIK;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_Demos_BendGoal : ::pha::unity::MonoBehaviour {
+    Il2CppObject* limbIK;  // 0x20
     float weight;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.BendGoal");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_BendGoal) == 0x30, "sizeof(RootMotion_Demos_BendGoal)");
+static_assert(offsetof(RootMotion_Demos_BendGoal, limbIK) == 0x20, "RootMotion_Demos_BendGoal.limbIK");
+static_assert(offsetof(RootMotion_Demos_BendGoal, weight) == 0x28, "RootMotion_Demos_BendGoal.weight");
 
 }  // namespace pha::game

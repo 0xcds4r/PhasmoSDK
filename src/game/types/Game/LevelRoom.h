@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,48 +30,50 @@ using il2cpp::Il2CppString;
 
 struct Door;
 struct Player;
-struct System_Collections_Generic_List_Collider_;
-struct System_Collections_Generic_List_LightSwitch_;
-struct UnityEngine_AudioReverbZone;
-struct UnityEngine_BoxCollider;
 
+#pragma pack(push, 1)
 struct LevelRoom : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_LightSwitch_* lightSwitches;  // 0x20
-    Il2CppArray<::pha::game::Door*>* doors;  // 0x28
-    ::pha::game::System_Collections_Generic_List_Collider_* roomColliders;  // 0x30
-    ::pha::unity::Transform* mirrorCameraOverride;  // 0x38
-    ::pha::game::UnityEngine_AudioReverbZone* audioReverbZone;  // 0x40
-    int32_t roomType;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_BoxCollider* evidenceSpawnOverride;  // 0x50
-    int32_t floorType;  // 0x58
-    uint8_t _pad_0x5c[0x4];
-    ::pha::il2cpp::Il2CppString* roomName;  // 0x60
-    float temperature;  // 0x68
-    float maximumTemperature;  // 0x6c
-    float minimumTemperature;  // 0x70
-    float currentPlayerInRoomTimer;  // 0x74
-    bool allowGhostToRoamToOtherFloor;  // 0x78
-    bool isMostlyDarkRoom;  // 0x79
-    bool roomModifierActive;  // 0x7a
-    bool canRunPlayerEnter;  // 0x7b
+    Il2CppObject* lightSwitches;  // 0x20
+    ::pha::game::Door* doors;  // 0x28
+    Il2CppObject* roomColliders;  // 0x30
+    Il2CppObject* roomCollidersToIgnoreForWander;  // 0x38
+    Il2CppObject* mirrorCameraOverride;  // 0x40
+    Il2CppObject* audioReverbZone;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* staticRenderers;  // 0x58
+    Il2CppObject* visibleRooms;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* evidenceSpawnOverride;  // 0x70
+    ::pha::game::LevelRoom_Type field_78;  // 0x78
+    uint8_t _pad_0x7c[0x4];
+    Il2CppString* roomName;  // 0x80
+    float field_88;  // 0x88
+    float field_8c;  // 0x8c
+    float field_90;  // 0x90
+    float field_94;  // 0x94
+    bool isBasementOrAttic;  // 0x98
+    bool field_99;  // 0x99
+    bool powerCoolsRoom;  // 0x9a
+    bool field_9b;  // 0x9b
+    bool field_9c;  // 0x9c
+    bool field_9d;  // 0x9d
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelRoom");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    bool AreRoomLightsOn(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AreRoomLightsOn", 1);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.Invoke<bool>(this, a0);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void SetStaticRenderersShadowCasting(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStaticRenderersShadowCasting", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -79,76 +82,6 @@ struct LevelRoom : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnTriggerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* TriggerEnterPlayerDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TriggerEnterPlayerDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void SetupChecks() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupChecks", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnWeatherChanged(::pha::game::LevelValues_WeatherProfiles a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnWeatherChanged", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetTemperature(::pha::game::Difficulty_WeatherValueType a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetTemperature", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void ResetTemperature() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetTemperature", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool AreRoomLightsOn(bool* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AreRoomLightsOn", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    bool CheckIfAnyRoomLightIsOff() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfAnyRoomLightIsOff", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool IsPlayerInRoom(::pha::game::Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsPlayerInRoom", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
     bool AnyPlayersInRoom() {
         static const il2cpp::Method method = StaticClass().GetMethod("AnyPlayersInRoom", 0);
         if (!method) {
@@ -156,12 +89,19 @@ struct LevelRoom : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this);
     }
-    ::pha::game::Player* GetPlayersInRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayersInRoom", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetAmountOfProbes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAmountOfProbes", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<::pha::game::Player*>(this);
+        return method.Invoke<int32_t>(this);
     }
     bool ArePlayersTalkingInRoom(float a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ArePlayersTalkingInRoom", 1);
@@ -177,40 +117,88 @@ struct LevelRoom : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    int32_t GetAmountOfProbes() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetAmountOfProbes", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this);
-    }
-    void OnValidate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x7c[0x4];
+    void ResetTemperature() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetTemperature", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_StaticRendererCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StaticRendererCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    ::pha::game::Player* GetPlayersInRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayersInRoom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Player*>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_VisibleRooms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VisibleRooms", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnTriggerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsPlayerInRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPlayerInRoom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    uint8_t _tail_0x9e[0x2];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LevelRoom, lightSwitches) == 0x20, "LevelRoom.lightSwitches");
 static_assert(offsetof(LevelRoom, doors) == 0x28, "LevelRoom.doors");
 static_assert(offsetof(LevelRoom, roomColliders) == 0x30, "LevelRoom.roomColliders");
-static_assert(offsetof(LevelRoom, mirrorCameraOverride) == 0x38, "LevelRoom.mirrorCameraOverride");
-static_assert(offsetof(LevelRoom, audioReverbZone) == 0x40, "LevelRoom.audioReverbZone");
-static_assert(offsetof(LevelRoom, roomType) == 0x48, "LevelRoom.roomType");
-static_assert(offsetof(LevelRoom, evidenceSpawnOverride) == 0x50, "LevelRoom.evidenceSpawnOverride");
-static_assert(offsetof(LevelRoom, floorType) == 0x58, "LevelRoom.floorType");
-static_assert(offsetof(LevelRoom, roomName) == 0x60, "LevelRoom.roomName");
-static_assert(offsetof(LevelRoom, temperature) == 0x68, "LevelRoom.temperature");
-static_assert(offsetof(LevelRoom, maximumTemperature) == 0x6c, "LevelRoom.maximumTemperature");
-static_assert(offsetof(LevelRoom, minimumTemperature) == 0x70, "LevelRoom.minimumTemperature");
-static_assert(offsetof(LevelRoom, currentPlayerInRoomTimer) == 0x74, "LevelRoom.currentPlayerInRoomTimer");
-static_assert(offsetof(LevelRoom, allowGhostToRoamToOtherFloor) == 0x78, "LevelRoom.allowGhostToRoamToOtherFloor");
-static_assert(offsetof(LevelRoom, isMostlyDarkRoom) == 0x79, "LevelRoom.isMostlyDarkRoom");
-static_assert(offsetof(LevelRoom, roomModifierActive) == 0x7a, "LevelRoom.roomModifierActive");
-static_assert(offsetof(LevelRoom, canRunPlayerEnter) == 0x7b, "LevelRoom.canRunPlayerEnter");
-static_assert(sizeof(LevelRoom) == 0x80, "sizeof(LevelRoom)");
+static_assert(offsetof(LevelRoom, roomCollidersToIgnoreForWander) == 0x38, "LevelRoom.roomCollidersToIgnoreForWander");
+static_assert(offsetof(LevelRoom, mirrorCameraOverride) == 0x40, "LevelRoom.mirrorCameraOverride");
+static_assert(offsetof(LevelRoom, audioReverbZone) == 0x48, "LevelRoom.audioReverbZone");
+static_assert(offsetof(LevelRoom, field_50) == 0x50, "LevelRoom.field_50");
+static_assert(offsetof(LevelRoom, staticRenderers) == 0x58, "LevelRoom.staticRenderers");
+static_assert(offsetof(LevelRoom, visibleRooms) == 0x60, "LevelRoom.visibleRooms");
+static_assert(offsetof(LevelRoom, field_68) == 0x68, "LevelRoom.field_68");
+static_assert(offsetof(LevelRoom, evidenceSpawnOverride) == 0x70, "LevelRoom.evidenceSpawnOverride");
+static_assert(offsetof(LevelRoom, field_78) == 0x78, "LevelRoom.field_78");
+static_assert(offsetof(LevelRoom, roomName) == 0x80, "LevelRoom.roomName");
+static_assert(offsetof(LevelRoom, field_88) == 0x88, "LevelRoom.field_88");
+static_assert(offsetof(LevelRoom, field_8c) == 0x8c, "LevelRoom.field_8c");
+static_assert(offsetof(LevelRoom, field_90) == 0x90, "LevelRoom.field_90");
+static_assert(offsetof(LevelRoom, field_94) == 0x94, "LevelRoom.field_94");
+static_assert(offsetof(LevelRoom, isBasementOrAttic) == 0x98, "LevelRoom.isBasementOrAttic");
+static_assert(offsetof(LevelRoom, field_99) == 0x99, "LevelRoom.field_99");
+static_assert(offsetof(LevelRoom, powerCoolsRoom) == 0x9a, "LevelRoom.powerCoolsRoom");
+static_assert(offsetof(LevelRoom, field_9b) == 0x9b, "LevelRoom.field_9b");
+static_assert(offsetof(LevelRoom, field_9c) == 0x9c, "LevelRoom.field_9c");
+static_assert(offsetof(LevelRoom, field_9d) == 0x9d, "LevelRoom.field_9d");
 
 }  // namespace pha::game

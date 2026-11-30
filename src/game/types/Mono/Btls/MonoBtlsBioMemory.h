@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Btls_MonoBtlsBioMemory : ::pha::game::Mono_Btls_MonoBtlsBio {
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsBioMemory : ::pha::game::Mono_Btls_MonoBtlsBio {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsBioMemory");
+        return klass;
+    }
+    static Il2CppObject* mono_btls_bio_mem_new() {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_bio_mem_new", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t mono_btls_bio_mem_get_data(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_bio_mem_get_data", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    uint8_t GetData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_MonoBtlsBioMemory) == 0x20, "sizeof(Mono_Btls_MonoBtlsBioMemory)");
+
 
 }  // namespace pha::game

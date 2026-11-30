@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Light;
-struct UnityEngine_Rendering_FreeCamera;
-struct UnityEngine_UI_Slider;
-struct UnityEngine_UI_Toggle;
-
-struct alignas(8) Kinetic_Debugging_FreeCameraController : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Slider* fovSlider;  // 0x20
-    ::pha::game::UnityEngine_UI_Slider* cameraSpeedSlider;  // 0x28
-    ::pha::game::TMPro_TextMeshProUGUI* fovValueText;  // 0x30
-    ::pha::game::TMPro_TextMeshProUGUI* cameraSpeedValueText;  // 0x38
-    ::pha::game::UnityEngine_UI_Toggle* cameraLightToggle;  // 0x40
-    ::pha::unity::GameObject* settingsCanvas;  // 0x48
-    ::pha::game::UnityEngine_Light* cameraLight;  // 0x50
-    ::pha::unity::Camera* cameraComponent;  // 0x58
-    ::pha::game::UnityEngine_Rendering_FreeCamera* freeCameraComponent;  // 0x60
+#pragma pack(push, 1)
+struct Kinetic_Debugging_FreeCameraController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* fovSlider;  // 0x20
+    Il2CppObject* cameraSpeedSlider;  // 0x28
+    Il2CppObject* fovValueText;  // 0x30
+    Il2CppObject* cameraSpeedValueText;  // 0x38
+    Il2CppObject* cameraLightToggle;  // 0x40
+    Il2CppObject* settingsCanvas;  // 0x48
+    Il2CppObject* cameraLight;  // 0x50
+    Il2CppObject* cameraComponent;  // 0x58
+    Il2CppObject* freeCameraComponent;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Kinetic.Debugging.FreeCameraController");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsSettingsCanvasEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSettingsCanvasEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetCameraMovementEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCameraMovementEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ShowSettingsCanvas(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShowSettingsCanvas", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Kinetic_Debugging_FreeCameraController) == 0x68, "sizeof(Kinetic_Debugging_FreeCameraController)");
+static_assert(offsetof(Kinetic_Debugging_FreeCameraController, fovSlider) == 0x20, "Kinetic_Debugging_FreeCameraController.fovSlider");
+static_assert(offsetof(Kinetic_Debugging_FreeCameraController, cameraSpeedSlider) == 0x28, "Kinetic_Debugging_FreeCameraController.cameraSpeedSlider");
+static_assert(offsetof(Kinetic_Debugging_FreeCameraController, fovValueText) == 0x30, "Kinetic_Debugging_FreeCameraController.fovValueText");
+static_assert(offsetof(Kinetic_Debugging_FreeCameraController, cameraSpeedValueText) == 0x38, "Kinetic_Debugging_FreeCameraController.cameraSpeedValueText");
+static_assert(offsetof(Kinetic_Debugging_FreeCameraController, cameraLightToggle) == 0x40, "Kinetic_Debugging_FreeCameraController.cameraLightToggle");
+static_assert(offsetof(Kinetic_Debugging_FreeCameraController, settingsCanvas) == 0x48, "Kinetic_Debugging_FreeCameraController.settingsCanvas");
+static_assert(offsetof(Kinetic_Debugging_FreeCameraController, cameraLight) == 0x50, "Kinetic_Debugging_FreeCameraController.cameraLight");
+static_assert(offsetof(Kinetic_Debugging_FreeCameraController, cameraComponent) == 0x58, "Kinetic_Debugging_FreeCameraController.cameraComponent");
+static_assert(offsetof(Kinetic_Debugging_FreeCameraController, freeCameraComponent) == 0x60, "Kinetic_Debugging_FreeCameraController.freeCameraComponent");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/VFX/Utility/VFXBinderBase.h"
+#include "game/types/UnityEngine/VFX/Utility/VFXSpaceableBinder.h"
 
 namespace pha::game {
 
@@ -29,15 +30,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXPreviousPositionBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_Property;  // 0x28
-    ::pha::unity::Transform* Target;  // 0x30
-    ::pha::unity::Vector3 oldPosition;  // 0x38
-    uint8_t _tail_0x44[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXPreviousPositionBinder : ::pha::game::UnityEngine_VFX_Utility_VFXSpaceableBinder {
+    Il2CppObject* m_Property;  // 0x30
+    Il2CppObject* Target;  // 0x38
+    Il2CppObject* oldPosition;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXPreviousPositionBinder");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdateBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXPreviousPositionBinder) == 0x48, "sizeof(UnityEngine_VFX_Utility_VFXPreviousPositionBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXPreviousPositionBinder, m_Property) == 0x30, "UnityEngine_VFX_Utility_VFXPreviousPositionBinder.m_Property");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXPreviousPositionBinder, Target) == 0x38, "UnityEngine_VFX_Utility_VFXPreviousPositionBinder.Target");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXPreviousPositionBinder, oldPosition) == 0x40, "UnityEngine_VFX_Utility_VFXPreviousPositionBinder.oldPosition");
 
 }  // namespace pha::game

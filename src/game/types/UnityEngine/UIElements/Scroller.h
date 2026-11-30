@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,149 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_float_;
-struct UnityEngine_UIElements_RepeatButton;
-struct UnityEngine_UIElements_Slider;
-
-struct alignas(8) UnityEngine_UIElements_Scroller : ::pha::game::UnityEngine_UIElements_VisualElement {
-    ::pha::game::System_Action_float_* valueChanged;  // 0x3c8
-    ::pha::game::UnityEngine_UIElements_Slider* _slider_k__BackingField;  // 0x3d0
-    ::pha::game::UnityEngine_UIElements_RepeatButton* _lowButton_k__BackingField;  // 0x3d8
-    ::pha::game::UnityEngine_UIElements_RepeatButton* _highButton_k__BackingField;  // 0x3e0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Scroller : ::pha::game::UnityEngine_UIElements_VisualElement {
+    Il2CppObject* valueChanged;  // 0x4a8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Scroller");
+        return klass;
+    }
+    void add_valueChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_valueChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_valueChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_valueChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_slider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_slider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lowButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lowButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_highButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_value(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_lowValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lowValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_lowValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lowValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_highValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_highValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_highValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_direction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_direction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_direction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_direction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Adjust(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Adjust", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSliderValueChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSliderValueChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ScrollPageUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScrollPageUp", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScrollPageDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScrollPageDown", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScrollPageUp(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScrollPageUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ScrollPageDown(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScrollPageDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Scroller) == 0x3e8, "sizeof(UnityEngine_UIElements_Scroller)");
+static_assert(offsetof(UnityEngine_UIElements_Scroller, valueChanged) == 0x4a8, "UnityEngine_UIElements_Scroller.valueChanged");
 
 }  // namespace pha::game

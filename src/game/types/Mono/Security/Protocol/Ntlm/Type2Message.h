@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_Protocol_Ntlm_Type2Message : ::pha::game::Mono_Security_Protocol_Ntlm_MessageBase {
-    Il2CppArray<uint8_t>* _nonce;  // 0x18
-    ::pha::il2cpp::Il2CppString* _targetName;  // 0x20
-    Il2CppArray<uint8_t>* _targetInfo;  // 0x28
+#pragma pack(push, 1)
+struct Mono_Security_Protocol_Ntlm_Type2Message : ::pha::game::Mono_Security_Protocol_Ntlm_MessageBase {
+    uint8_t _nonce() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    Il2CppString* _targetName;  // 0x20
+    uint8_t _targetInfo;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Protocol.Ntlm.Type2Message");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t get_Nonce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Nonce", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* get_TargetName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t get_TargetInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void Decode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t GetBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Protocol_Ntlm_Type2Message) == 0x30, "sizeof(Mono_Security_Protocol_Ntlm_Type2Message)");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_Type2Message, _targetName) == 0x20, "Mono_Security_Protocol_Ntlm_Type2Message._targetName");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_Type2Message, _targetInfo) == 0x28, "Mono_Security_Protocol_Ntlm_Type2Message._targetInfo");
 
 }  // namespace pha::game

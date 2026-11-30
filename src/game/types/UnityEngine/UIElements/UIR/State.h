@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/TextureId.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_UIR_State {
-    ::pha::game::UnityEngine_Material* material;  // 0x0
-    ::pha::game::UnityEngine_UIElements_TextureId texture;  // 0x8
-    int32_t stencilRef;  // 0xc
+    Il2CppObject* material;  // 0x0
+    Il2CppObject* texture;  // 0x8
+    int32_t stencilRef() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
     float sdfScale;  // 0x10
-    uint8_t _tail_0x14[0x4];
+    float sharpness;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.State");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_State) == 0x18, "sizeof(UnityEngine_UIElements_UIR_State)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_State, material) == 0x0, "UnityEngine_UIElements_UIR_State.material");
+static_assert(offsetof(UnityEngine_UIElements_UIR_State, texture) == 0x8, "UnityEngine_UIElements_UIR_State.texture");
+static_assert(offsetof(UnityEngine_UIElements_UIR_State, sdfScale) == 0x10, "UnityEngine_UIElements_UIR_State.sdfScale");
+static_assert(offsetof(UnityEngine_UIElements_UIR_State, sharpness) == 0x14, "UnityEngine_UIElements_UIR_State.sharpness");
 
 }  // namespace pha::game

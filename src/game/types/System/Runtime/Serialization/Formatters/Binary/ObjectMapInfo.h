@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo : ::pha::il2cpp::Il2CppObject {
     int32_t objectId;  // 0x10
     int32_t numMembers;  // 0x14
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* memberNames;  // 0x18
-    Il2CppArray<::pha::game::System_Type*>* memberTypes;  // 0x20
+    Il2CppString* memberNames;  // 0x18
+    Il2CppObject* memberTypes;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.ObjectMapInfo");
+        return klass;
+    }
+    bool isCompatible(int32_t a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("isCompatible", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo) == 0x28, "sizeof(System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo, objectId) == 0x10, "System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo.objectId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo, numMembers) == 0x14, "System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo.numMembers");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo, memberNames) == 0x18, "System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo.memberNames");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo, memberTypes) == 0x20, "System_Runtime_Serialization_Formatters_Binary_ObjectMapInfo.memberTypes");
 
 }  // namespace pha::game

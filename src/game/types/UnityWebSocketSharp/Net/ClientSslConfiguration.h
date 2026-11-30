@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_Security_LocalCertificateSelectionCallback;
-struct System_Net_Security_RemoteCertificateValidationCallback;
-struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-
-struct alignas(8) UnityWebSocketSharp_Net_ClientSslConfiguration : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_Net_ClientSslConfiguration : ::pha::il2cpp::Il2CppObject {
     bool _checkCertRevocation;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Net_Security_LocalCertificateSelectionCallback* _clientCertSelectionCallback;  // 0x18
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateCollection* _clientCerts;  // 0x20
-    int32_t _enabledSslProtocols;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Net_Security_RemoteCertificateValidationCallback* _serverCertValidationCallback;  // 0x30
-    ::pha::il2cpp::Il2CppString* _targetHost;  // 0x38
+    Il2CppObject* _clientCertSelectionCallback;  // 0x18
+    Il2CppObject* _clientCerts;  // 0x20
+    Il2CppObject* _enabledSslProtocols;  // 0x28
+    Il2CppObject* _serverCertValidationCallback;  // 0x30
+    Il2CppString* _targetHost;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.Net.ClientSslConfiguration");
+        return klass;
+    }
+    bool get_CheckCertificateRevocation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CheckCertificateRevocation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_ClientCertificates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClientCertificates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ClientCertificateSelectionCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClientCertificateSelectionCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_EnabledSslProtocols() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnabledSslProtocols", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_EnabledSslProtocols(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnabledSslProtocols", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ServerCertificateValidationCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServerCertificateValidationCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_TargetHost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetHost", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* defaultSelectClientCertificate(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("defaultSelectClientCertificate", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static bool defaultValidateServerCertificate(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("defaultValidateServerCertificate", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_Net_ClientSslConfiguration) == 0x40, "sizeof(UnityWebSocketSharp_Net_ClientSslConfiguration)");
+static_assert(offsetof(UnityWebSocketSharp_Net_ClientSslConfiguration, _checkCertRevocation) == 0x10, "UnityWebSocketSharp_Net_ClientSslConfiguration._checkCertRevocation");
+static_assert(offsetof(UnityWebSocketSharp_Net_ClientSslConfiguration, _clientCertSelectionCallback) == 0x18, "UnityWebSocketSharp_Net_ClientSslConfiguration._clientCertSelectionCallback");
+static_assert(offsetof(UnityWebSocketSharp_Net_ClientSslConfiguration, _clientCerts) == 0x20, "UnityWebSocketSharp_Net_ClientSslConfiguration._clientCerts");
+static_assert(offsetof(UnityWebSocketSharp_Net_ClientSslConfiguration, _enabledSslProtocols) == 0x28, "UnityWebSocketSharp_Net_ClientSslConfiguration._enabledSslProtocols");
+static_assert(offsetof(UnityWebSocketSharp_Net_ClientSslConfiguration, _serverCertValidationCallback) == 0x30, "UnityWebSocketSharp_Net_ClientSslConfiguration._serverCertValidationCallback");
+static_assert(offsetof(UnityWebSocketSharp_Net_ClientSslConfiguration, _targetHost) == 0x38, "UnityWebSocketSharp_Net_ClientSslConfiguration._targetHost");
 
 }  // namespace pha::game

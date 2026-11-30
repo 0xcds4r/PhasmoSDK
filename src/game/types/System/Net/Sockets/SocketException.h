@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_EndPoint;
-
-struct alignas(8) System_Net_Sockets_SocketException : ::pha::game::System_ComponentModel_Win32Exception {
-    ::pha::game::System_Net_EndPoint* m_EndPoint;  // 0x98
+#pragma pack(push, 1)
+struct System_Net_Sockets_SocketException : ::pha::game::System_ComponentModel_Win32Exception {
+    Il2CppObject* m_EndPoint;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Sockets.SocketException");
+        return klass;
+    }
+    static int32_t WSAGetLastError_icall() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WSAGetLastError_icall", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    int32_t get_ErrorCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ErrorCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_SocketErrorCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SocketErrorCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Sockets_SocketException) == 0xa0, "sizeof(System_Net_Sockets_SocketException)");
+static_assert(offsetof(System_Net_Sockets_SocketException, m_EndPoint) == 0x98, "System_Net_Sockets_SocketException.m_EndPoint");
 
 }  // namespace pha::game

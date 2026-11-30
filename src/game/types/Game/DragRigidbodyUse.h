@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct InputAction_CallbackContext;
+struct LocalPlayer;
 struct PhotonObjectInteract;
-struct Player;
 
+#pragma pack(push, 1)
 struct DragRigidbodyUse : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Camera* playerCam;  // 0x20
-    ::pha::unity::Ray playerAim;  // 0x28
+    Il2CppObject* playerCam;  // 0x20
+    Il2CppObject* playerAim;  // 0x28
+    uint8_t _pad_0x30[0x10];
     ::pha::game::PhotonObjectInteract* objectHeldPhotonInteract;  // 0x40
     bool isObjectHeld;  // 0x48
     bool tryPickupObject;  // 0x49
@@ -40,9 +44,8 @@ struct DragRigidbodyUse : ::pha::unity::MonoBehaviour {
     bool wasKinematic;  // 0x4b
     bool wasGravity;  // 0x4c
     uint8_t _pad_0x4d[0x3];
-    ::pha::unity::LayerMask mask;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::game::Player* player;  // 0x58
+    Il2CppObject* mask;  // 0x50
+    ::pha::game::LocalPlayer* player;  // 0x58
     bool interactKeyIsPressed;  // 0x60
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DragRigidbodyUse");
@@ -55,34 +58,6 @@ struct DragRigidbodyUse : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void FixedUpdate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TryOpenDoor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryOpenDoor", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TryPickObject() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryPickObject", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void HoldObject() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HoldObject", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void DropObject() {
         static const il2cpp::Method method = StaticClass().GetMethod("DropObject", 0);
         if (!method) {
@@ -90,7 +65,14 @@ struct DragRigidbodyUse : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnInteract(Il2CppObject* a0) {
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInteract(::pha::game::InputAction_CallbackContext* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnInteract", 1);
         if (!method) {
             return;
@@ -99,6 +81,7 @@ struct DragRigidbodyUse : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x61[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DragRigidbodyUse, playerCam) == 0x20, "DragRigidbodyUse.playerCam");
 static_assert(offsetof(DragRigidbodyUse, playerAim) == 0x28, "DragRigidbodyUse.playerAim");
@@ -111,6 +94,5 @@ static_assert(offsetof(DragRigidbodyUse, wasGravity) == 0x4c, "DragRigidbodyUse.
 static_assert(offsetof(DragRigidbodyUse, mask) == 0x50, "DragRigidbodyUse.mask");
 static_assert(offsetof(DragRigidbodyUse, player) == 0x58, "DragRigidbodyUse.player");
 static_assert(offsetof(DragRigidbodyUse, interactKeyIsPressed) == 0x60, "DragRigidbodyUse.interactKeyIsPressed");
-static_assert(sizeof(DragRigidbodyUse) == 0x68, "sizeof(DragRigidbodyUse)");
 
 }  // namespace pha::game

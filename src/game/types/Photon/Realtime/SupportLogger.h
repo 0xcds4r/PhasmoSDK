@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,290 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_LoadBalancingClient;
-struct System_Diagnostics_Stopwatch;
+struct Player;
 
-struct alignas(8) Photon_Realtime_SupportLogger : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct Photon_Realtime_SupportLogger : ::pha::unity::MonoBehaviour {
     bool LogTrafficStats;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::Photon_Realtime_LoadBalancingClient* client;  // 0x28
-    ::pha::game::System_Diagnostics_Stopwatch* startStopwatch;  // 0x30
+    Il2CppObject* client;  // 0x28
+    Il2CppObject* startStopwatch;  // 0x30
     bool initialOnApplicationPauseSkipped;  // 0x38
     uint8_t _pad_0x39[0x3];
     int32_t pingMax;  // 0x3c
     int32_t pingMin;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.SupportLogger");
+        return klass;
+    }
+    Il2CppObject* get_Client() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Client", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Client(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Client", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationPause(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationPause", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnApplicationQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationQuit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartLogStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartLogStats", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopLogStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopLogStats", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartTrackValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartTrackValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopTrackValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopTrackValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetFormattedTimestamp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormattedTimestamp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void TrackValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrackValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LogStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogStats", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LogBasics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogBasics", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnConnectedToMaster() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnectedToMaster", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFriendListUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFriendListUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnJoinedLobby() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedLobby", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnLeftLobby() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftLobby", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCreateRoomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCreateRoomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnJoinedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnJoinRoomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnJoinRandomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRandomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnCreatedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCreatedRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnLeftRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisconnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRegionListReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRegionListReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRoomListUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomListUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPlayerEnteredRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPlayerLeftRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerLeftRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRoomPropertiesUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomPropertiesUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPlayerPropertiesUpdate(::pha::game::Player* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerPropertiesUpdate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnMasterClientSwitched(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMasterClientSwitched", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCustomAuthenticationResponse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomAuthenticationResponse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCustomAuthenticationFailed(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomAuthenticationFailed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnLobbyStatisticsUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLobbyStatisticsUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnErrorInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnErrorInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_SupportLogger) == 0x48, "sizeof(Photon_Realtime_SupportLogger)");
+static_assert(offsetof(Photon_Realtime_SupportLogger, LogTrafficStats) == 0x20, "Photon_Realtime_SupportLogger.LogTrafficStats");
+static_assert(offsetof(Photon_Realtime_SupportLogger, client) == 0x28, "Photon_Realtime_SupportLogger.client");
+static_assert(offsetof(Photon_Realtime_SupportLogger, startStopwatch) == 0x30, "Photon_Realtime_SupportLogger.startStopwatch");
+static_assert(offsetof(Photon_Realtime_SupportLogger, initialOnApplicationPauseSkipped) == 0x38, "Photon_Realtime_SupportLogger.initialOnApplicationPauseSkipped");
+static_assert(offsetof(Photon_Realtime_SupportLogger, pingMax) == 0x3c, "Photon_Realtime_SupportLogger.pingMax");
+static_assert(offsetof(Photon_Realtime_SupportLogger, pingMin) == 0x40, "Photon_Realtime_SupportLogger.pingMin");
 
 }  // namespace pha::game

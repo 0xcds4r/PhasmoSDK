@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_ShaderVariablesProbeVolumes : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector4 _PoolDim_CellInMeters;  // 0x10
-    ::pha::unity::Vector4 _MinCellPos_Noise;  // 0x20
-    ::pha::unity::Vector4 _IndicesDim_IndexChunkSize;  // 0x30
-    ::pha::unity::Vector4 _Biases_CellInMinBrick_MinBrickSize;  // 0x40
-    ::pha::unity::Vector4 _LeakReductionParams;  // 0x50
-    ::pha::unity::Vector4 _Weight_MinLoadedCell;  // 0x60
-    ::pha::unity::Vector4 _MaxLoadedCell_FrameIndex;  // 0x70
-    ::pha::unity::Vector4 _NormalizationClamp_Padding12;  // 0x80
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ShaderVariablesProbeVolumes {
+    Il2CppObject* _Offset_LayerCount;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* _MinLoadedCellInEntries_IndirectionEntryDim;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* _MaxLoadedCellInEntries_RcpIndirectionEntryDim;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* _PoolDim_MinBrickSize;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* _RcpPoolDim_XY;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* _MinEntryPos_Noise;  // 0x50
+    uint8_t _pad_0x58[0x8];
+    Il2CppObject* _EntryCount_X_XY_LeakReduction;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    Il2CppObject* _Biases_NormalizationClamp;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    Il2CppObject* _FrameIndex_Weights;  // 0x80
+    uint8_t _pad_0x88[0x8];
+    Il2CppObject* _ProbeVolumeLayerMask;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ShaderVariablesProbeVolumes");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ShaderVariablesProbeVolumes) == 0x90, "sizeof(UnityEngine_Rendering_ShaderVariablesProbeVolumes)");
+static_assert(offsetof(UnityEngine_Rendering_ShaderVariablesProbeVolumes, _Offset_LayerCount) == 0x0, "UnityEngine_Rendering_ShaderVariablesProbeVolumes._Offset_LayerCount");
+static_assert(offsetof(UnityEngine_Rendering_ShaderVariablesProbeVolumes, _MinLoadedCellInEntries_IndirectionEntryDim) == 0x10, "UnityEngine_Rendering_ShaderVariablesProbeVolumes._MinLoadedCellInEntries_IndirectionEntryDim");
+static_assert(offsetof(UnityEngine_Rendering_ShaderVariablesProbeVolumes, _MaxLoadedCellInEntries_RcpIndirectionEntryDim) == 0x20, "UnityEngine_Rendering_ShaderVariablesProbeVolumes._MaxLoadedCellInEntries_RcpIndirectionEntryDim");
+static_assert(offsetof(UnityEngine_Rendering_ShaderVariablesProbeVolumes, _PoolDim_MinBrickSize) == 0x30, "UnityEngine_Rendering_ShaderVariablesProbeVolumes._PoolDim_MinBrickSize");
+static_assert(offsetof(UnityEngine_Rendering_ShaderVariablesProbeVolumes, _RcpPoolDim_XY) == 0x40, "UnityEngine_Rendering_ShaderVariablesProbeVolumes._RcpPoolDim_XY");
+static_assert(offsetof(UnityEngine_Rendering_ShaderVariablesProbeVolumes, _MinEntryPos_Noise) == 0x50, "UnityEngine_Rendering_ShaderVariablesProbeVolumes._MinEntryPos_Noise");
+static_assert(offsetof(UnityEngine_Rendering_ShaderVariablesProbeVolumes, _EntryCount_X_XY_LeakReduction) == 0x60, "UnityEngine_Rendering_ShaderVariablesProbeVolumes._EntryCount_X_XY_LeakReduction");
+static_assert(offsetof(UnityEngine_Rendering_ShaderVariablesProbeVolumes, _Biases_NormalizationClamp) == 0x70, "UnityEngine_Rendering_ShaderVariablesProbeVolumes._Biases_NormalizationClamp");
+static_assert(offsetof(UnityEngine_Rendering_ShaderVariablesProbeVolumes, _FrameIndex_Weights) == 0x80, "UnityEngine_Rendering_ShaderVariablesProbeVolumes._FrameIndex_Weights");
+static_assert(offsetof(UnityEngine_Rendering_ShaderVariablesProbeVolumes, _ProbeVolumeLayerMask) == 0x90, "UnityEngine_Rendering_ShaderVariablesProbeVolumes._ProbeVolumeLayerMask");
 
 }  // namespace pha::game

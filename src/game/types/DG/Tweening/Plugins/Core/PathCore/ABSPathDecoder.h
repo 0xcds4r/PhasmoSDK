@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_Plugins_Core_PathCore_ABSPathDecoder : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct DG_Tweening_Plugins_Core_PathCore_ABSPathDecoder : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.Core.PathCore.ABSPathDecoder");
+        return klass;
+    }
+    void FinalizePath(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinalizePath", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetPoint(float a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoint", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    int32_t get_minInputWaypoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minInputWaypoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_Core_PathCore_ABSPathDecoder) == 0x10, "sizeof(DG_Tweening_Plugins_Core_PathCore_ABSPathDecoder)");
+
 
 }  // namespace pha::game

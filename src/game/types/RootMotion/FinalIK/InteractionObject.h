@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,208 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_InteractionObject_InteractionEvent;
-struct RootMotion_FinalIK_InteractionObject_Multiplier;
-struct RootMotion_FinalIK_InteractionObject_WeightCurve;
-struct RootMotion_FinalIK_InteractionSystem;
-struct RootMotion_FinalIK_InteractionTarget;
+struct InteractionObject_InteractionEvent;
+struct InteractionObject_Multiplier;
+struct InteractionObject_WeightCurve;
 
-struct alignas(8) RootMotion_FinalIK_InteractionObject : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* otherLookAtTarget;  // 0x20
-    ::pha::unity::Transform* otherTargetsRoot;  // 0x28
-    ::pha::unity::Transform* positionOffsetSpace;  // 0x30
-    Il2CppArray<::pha::game::RootMotion_FinalIK_InteractionObject_WeightCurve*>* weightCurves;  // 0x38
-    Il2CppArray<::pha::game::RootMotion_FinalIK_InteractionObject_Multiplier*>* multipliers;  // 0x40
-    Il2CppArray<::pha::game::RootMotion_FinalIK_InteractionObject_InteractionEvent*>* events;  // 0x48
-    float _length_k__BackingField;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::game::RootMotion_FinalIK_InteractionSystem* _lastUsedInteractionSystem_k__BackingField;  // 0x58
-    Il2CppArray<::pha::game::RootMotion_FinalIK_InteractionTarget*>* targets;  // 0x60
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_InteractionObject : ::pha::unity::MonoBehaviour {
+    Il2CppObject* otherLookAtTarget;  // 0x20
+    Il2CppObject* otherTargetsRoot;  // 0x28
+    Il2CppObject* positionOffsetSpace;  // 0x30
+    ::pha::game::InteractionObject_WeightCurve* weightCurves;  // 0x38
+    ::pha::game::InteractionObject_Multiplier* multipliers;  // 0x40
+    ::pha::game::InteractionObject_InteractionEvent* events;  // 0x48
+    uint8_t _pad_0x50[0x10];
+    Il2CppObject* targets;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.InteractionObject");
+        return klass;
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTutorial1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial1", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTutorial2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial2", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTutorial3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial3", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTutorial4() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial4", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SupportGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ASThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ASThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_length(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_length", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_lastUsedInteractionSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastUsedInteractionSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lastUsedInteractionSystem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lastUsedInteractionSystem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Initiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_lookAtTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lookAtTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool CurveUsed(::pha::game::InteractionObject_WeightCurve_Type a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CurveUsed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetTargets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTargets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnStartInteraction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStartInteraction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Apply(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, float a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    float GetValue(::pha::game::InteractionObject_WeightCurve_Type a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    Il2CppObject* get_targetsRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetsRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Apply(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::InteractionObject_WeightCurve_Type a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* GetTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTarget", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetWeightCurveIndex(::pha::game::InteractionObject_WeightCurve_Type a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWeightCurveIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetMultiplierIndex(::pha::game::InteractionObject_WeightCurve_Type a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMultiplierIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_InteractionObject) == 0x68, "sizeof(RootMotion_FinalIK_InteractionObject)");
+static_assert(offsetof(RootMotion_FinalIK_InteractionObject, otherLookAtTarget) == 0x20, "RootMotion_FinalIK_InteractionObject.otherLookAtTarget");
+static_assert(offsetof(RootMotion_FinalIK_InteractionObject, otherTargetsRoot) == 0x28, "RootMotion_FinalIK_InteractionObject.otherTargetsRoot");
+static_assert(offsetof(RootMotion_FinalIK_InteractionObject, positionOffsetSpace) == 0x30, "RootMotion_FinalIK_InteractionObject.positionOffsetSpace");
+static_assert(offsetof(RootMotion_FinalIK_InteractionObject, weightCurves) == 0x38, "RootMotion_FinalIK_InteractionObject.weightCurves");
+static_assert(offsetof(RootMotion_FinalIK_InteractionObject, multipliers) == 0x40, "RootMotion_FinalIK_InteractionObject.multipliers");
+static_assert(offsetof(RootMotion_FinalIK_InteractionObject, events) == 0x48, "RootMotion_FinalIK_InteractionObject.events");
+static_assert(offsetof(RootMotion_FinalIK_InteractionObject, targets) == 0x60, "RootMotion_FinalIK_InteractionObject.targets");
 
 }  // namespace pha::game

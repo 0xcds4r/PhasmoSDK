@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,49 +30,549 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Func_Vector2__Vector2_;
-struct UnityEngine_RenderTexture;
-struct UnityEngine_Shader;
-struct UnityEngine_UIElements_DynamicAtlasSettings;
-struct UnityEngine_UIElements_PanelSettings_RuntimePanelAccess;
-struct UnityEngine_UIElements_PanelTextSettings;
-struct UnityEngine_UIElements_StyleSheet;
-struct UnityEngine_UIElements_ThemeStyleSheet;
-struct UnityEngine_UIElements_UIDocumentList;
+struct PanelSettings_RuntimePanelAccess;
 
-struct alignas(8) UnityEngine_UIElements_PanelSettings : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_UIElements_ThemeStyleSheet* themeUss;  // 0x18
-    ::pha::game::UnityEngine_RenderTexture* m_TargetTexture;  // 0x20
-    int32_t m_ScaleMode;  // 0x28
-    float m_ReferenceSpritePixelsPerUnit;  // 0x2c
-    float m_Scale;  // 0x30
-    float m_ReferenceDpi;  // 0x34
-    float m_FallbackDpi;  // 0x38
-    ::pha::unity::Vector2Int m_ReferenceResolution;  // 0x3c
-    int32_t m_ScreenMatchMode;  // 0x44
-    float m_Match;  // 0x48
-    float m_SortingOrder;  // 0x4c
-    int32_t m_TargetDisplay;  // 0x50
-    bool m_ClearDepthStencil;  // 0x54
-    bool m_ClearColor;  // 0x55
-    uint8_t _pad_0x56[0x2];
-    ::pha::unity::Color m_ColorClearValue;  // 0x58
-    ::pha::game::UnityEngine_UIElements_PanelSettings_RuntimePanelAccess* m_PanelAccess;  // 0x68
-    ::pha::game::UnityEngine_UIElements_UIDocumentList* m_AttachedUIDocumentsList;  // 0x70
-    ::pha::game::UnityEngine_UIElements_DynamicAtlasSettings* m_DynamicAtlasSettings;  // 0x78
-    ::pha::game::UnityEngine_Shader* m_AtlasBlitShader;  // 0x80
-    ::pha::game::UnityEngine_Shader* m_RuntimeShader;  // 0x88
-    ::pha::game::UnityEngine_Shader* m_RuntimeWorldShader;  // 0x90
-    ::pha::game::UnityEngine_UIElements_PanelTextSettings* textSettings;  // 0x98
-    ::pha::unity::Rect m_TargetRect;  // 0xa0
-    float m_ResolvedScale;  // 0xb0
-    uint8_t _pad_0xb4[0x4];
-    ::pha::game::UnityEngine_UIElements_StyleSheet* m_OldThemeUss;  // 0xb8
-    float _ScreenDPI_k__BackingField;  // 0xc0
-    uint8_t _pad_0xc4[0x4];
-    ::pha::game::System_Func_Vector2__Vector2_* m_AssignedScreenToPanel;  // 0xc8
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_PanelSettings : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* themeUss;  // 0x18
+    bool m_DisableNoThemeWarning;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    Il2CppObject* m_TargetTexture;  // 0x28
+    Il2CppObject* m_RenderMode;  // 0x30
+    int32_t m_WorldSpaceLayer() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    Il2CppObject* m_ScaleMode;  // 0x38
+    float m_ReferenceSpritePixelsPerUnit() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    float m_PixelsPerUnit;  // 0x40
+    float m_Scale;  // 0x44
+    float m_ReferenceDpi;  // 0x48
+    float m_FallbackDpi;  // 0x4c
+    Il2CppObject* m_ReferenceResolution;  // 0x50
+    Il2CppObject* m_ScreenMatchMode;  // 0x58
+    float m_Match() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5c, sizeof(value)); return value; }
+    float m_SortingOrder;  // 0x60
+    int32_t m_TargetDisplay;  // 0x64
+    Il2CppObject* m_BindingLogLevel;  // 0x68
+    bool m_ClearDepthStencil() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x6c, sizeof(value)); return value; }
+    bool m_ClearColor() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x6d, sizeof(value)); return value; }
+    Il2CppObject* m_ColorClearValue;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    uint32_t m_VertexBudget;  // 0x80
+    uint8_t _pad_0x84[0x4];
+    ::pha::game::PanelSettings_RuntimePanelAccess* m_PanelAccess;  // 0x88
+    Il2CppObject* m_AttachedUIDocumentsList;  // 0x90
+    Il2CppObject* m_DynamicAtlasSettings;  // 0x98
+    Il2CppObject* m_AtlasBlitShader;  // 0xa0
+    Il2CppObject* m_RuntimeShader;  // 0xa8
+    Il2CppObject* m_RuntimeWorldShader;  // 0xb0
+    Il2CppObject* m_SDFShader;  // 0xb8
+    Il2CppObject* m_BitmapShader;  // 0xc0
+    Il2CppObject* m_SpriteShader;  // 0xc8
+    Il2CppObject* m_ICUDataAsset;  // 0xd0
+    bool forceGammaRendering;  // 0xd8
+    uint8_t _pad_0xd9[0x7];
+    Il2CppObject* textSettings;  // 0xe0
+    Il2CppObject* m_TargetRect;  // 0xe8
+    uint8_t _pad_0xf0[0x8];
+    float m_ResolvedScale;  // 0xf8
+    uint8_t _pad_0xfc[0x4];
+    Il2CppObject* m_OldThemeUss;  // 0x100
+    uint8_t _pad_0x108[0x8];
+    Il2CppObject* m_PanelChangeReceiver;  // 0x110
+    Il2CppObject* m_AssignedScreenToPanel;  // 0x118
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.PanelSettings");
+        return klass;
+    }
+    Il2CppObject* get_themeStyleSheet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_themeStyleSheet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_themeStyleSheet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_themeStyleSheet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_targetTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_targetTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetTexture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_renderMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_renderMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_worldSpaceLayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_worldSpaceLayer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_worldSpaceLayer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_worldSpaceLayer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_scaleMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scaleMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_referenceSpritePixelsPerUnit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_referenceSpritePixelsPerUnit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_referenceSpritePixelsPerUnit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_referenceSpritePixelsPerUnit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_pixelsPerUnit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pixelsPerUnit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_pixelsPerUnit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pixelsPerUnit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_scale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_referenceDpi() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_referenceDpi", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_referenceDpi(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_referenceDpi", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fallbackDpi() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fallbackDpi", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fallbackDpi(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fallbackDpi", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_referenceResolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_referenceResolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_referenceResolution(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_referenceResolution", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_screenMatchMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screenMatchMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_screenMatchMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_screenMatchMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_match() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_match", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_match(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_match", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_sortingOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_sortingOrder(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingOrder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplySortingOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplySortingOrder", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_targetDisplay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetDisplay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_targetDisplay(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetDisplay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_bindingLogLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindingLogLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_bindingLogLevel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindingLogLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_clearDepthStencil() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clearDepthStencil", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_clearDepthStencil(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clearDepthStencil", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_depthClearValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_depthClearValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_clearColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clearColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_clearColor(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clearColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_colorClearValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorClearValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_colorClearValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colorClearValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_vertexBudget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vertexBudget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_vertexBudget(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vertexBudget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_panel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_panel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_visualTree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visualTree", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_dynamicAtlasSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dynamicAtlasSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dynamicAtlasSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dynamicAtlasSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisposePanel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposePanel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_ScreenDPI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ScreenDPI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_ScreenDPI(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ScreenDPI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPanelChangeReceiver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPanelChangeReceiver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetPanelChangeReceiver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPanelChangeReceiver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateScreenDPI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateScreenDPI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyThemeStyleSheet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyThemeStyleSheet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool AssignICUData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignICUData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InitializeShaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeShaders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyPanelSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyPanelSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetScreenToPanelSpaceFunction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScreenToPanelSpaceFunction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float ResolveScale(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveScale", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    Il2CppObject* GetDisplayRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDisplayRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AttachAndInsertUIDocumentToVisualTree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttachAndInsertUIDocumentToVisualTree", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DetachUIDocument(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetachUIDocument", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_PanelSettings) == 0xd0, "sizeof(UnityEngine_UIElements_PanelSettings)");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, themeUss) == 0x18, "UnityEngine_UIElements_PanelSettings.themeUss");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_DisableNoThemeWarning) == 0x20, "UnityEngine_UIElements_PanelSettings.m_DisableNoThemeWarning");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_TargetTexture) == 0x28, "UnityEngine_UIElements_PanelSettings.m_TargetTexture");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_RenderMode) == 0x30, "UnityEngine_UIElements_PanelSettings.m_RenderMode");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_ScaleMode) == 0x38, "UnityEngine_UIElements_PanelSettings.m_ScaleMode");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_PixelsPerUnit) == 0x40, "UnityEngine_UIElements_PanelSettings.m_PixelsPerUnit");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_Scale) == 0x44, "UnityEngine_UIElements_PanelSettings.m_Scale");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_ReferenceDpi) == 0x48, "UnityEngine_UIElements_PanelSettings.m_ReferenceDpi");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_FallbackDpi) == 0x4c, "UnityEngine_UIElements_PanelSettings.m_FallbackDpi");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_ReferenceResolution) == 0x50, "UnityEngine_UIElements_PanelSettings.m_ReferenceResolution");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_ScreenMatchMode) == 0x58, "UnityEngine_UIElements_PanelSettings.m_ScreenMatchMode");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_SortingOrder) == 0x60, "UnityEngine_UIElements_PanelSettings.m_SortingOrder");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_TargetDisplay) == 0x64, "UnityEngine_UIElements_PanelSettings.m_TargetDisplay");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_BindingLogLevel) == 0x68, "UnityEngine_UIElements_PanelSettings.m_BindingLogLevel");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_ColorClearValue) == 0x70, "UnityEngine_UIElements_PanelSettings.m_ColorClearValue");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_VertexBudget) == 0x80, "UnityEngine_UIElements_PanelSettings.m_VertexBudget");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_PanelAccess) == 0x88, "UnityEngine_UIElements_PanelSettings.m_PanelAccess");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_AttachedUIDocumentsList) == 0x90, "UnityEngine_UIElements_PanelSettings.m_AttachedUIDocumentsList");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_DynamicAtlasSettings) == 0x98, "UnityEngine_UIElements_PanelSettings.m_DynamicAtlasSettings");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_AtlasBlitShader) == 0xa0, "UnityEngine_UIElements_PanelSettings.m_AtlasBlitShader");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_RuntimeShader) == 0xa8, "UnityEngine_UIElements_PanelSettings.m_RuntimeShader");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_RuntimeWorldShader) == 0xb0, "UnityEngine_UIElements_PanelSettings.m_RuntimeWorldShader");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_SDFShader) == 0xb8, "UnityEngine_UIElements_PanelSettings.m_SDFShader");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_BitmapShader) == 0xc0, "UnityEngine_UIElements_PanelSettings.m_BitmapShader");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_SpriteShader) == 0xc8, "UnityEngine_UIElements_PanelSettings.m_SpriteShader");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_ICUDataAsset) == 0xd0, "UnityEngine_UIElements_PanelSettings.m_ICUDataAsset");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, forceGammaRendering) == 0xd8, "UnityEngine_UIElements_PanelSettings.forceGammaRendering");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, textSettings) == 0xe0, "UnityEngine_UIElements_PanelSettings.textSettings");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_TargetRect) == 0xe8, "UnityEngine_UIElements_PanelSettings.m_TargetRect");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_ResolvedScale) == 0xf8, "UnityEngine_UIElements_PanelSettings.m_ResolvedScale");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_OldThemeUss) == 0x100, "UnityEngine_UIElements_PanelSettings.m_OldThemeUss");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_PanelChangeReceiver) == 0x110, "UnityEngine_UIElements_PanelSettings.m_PanelChangeReceiver");
+static_assert(offsetof(UnityEngine_UIElements_PanelSettings, m_AssignedScreenToPanel) == 0x118, "UnityEngine_UIElements_PanelSettings.m_AssignedScreenToPanel");
 
 }  // namespace pha::game

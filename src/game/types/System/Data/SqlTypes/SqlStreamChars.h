@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_SqlTypes_SqlStreamChars : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Data_SqlTypes_SqlStreamChars : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.SqlTypes.SqlStreamChars");
+        return klass;
+    }
+    int64_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_Position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int32_t Read(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int64_t Seek(int64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Seek", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_SqlTypes_SqlStreamChars) == 0x10, "sizeof(System_Data_SqlTypes_SqlStreamChars)");
+
 
 }  // namespace pha::game

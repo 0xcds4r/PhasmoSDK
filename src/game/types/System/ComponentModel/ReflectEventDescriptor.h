@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_EventInfo;
-struct System_Reflection_MethodInfo;
-struct System_Type;
-
-struct alignas(8) System_ComponentModel_ReflectEventDescriptor : ::pha::game::System_ComponentModel_EventDescriptor {
-    ::pha::game::System_Type* _type;  // 0x60
-    ::pha::game::System_Type* _componentClass;  // 0x68
-    ::pha::game::System_Reflection_MethodInfo* _addMethod;  // 0x70
-    ::pha::game::System_Reflection_MethodInfo* _removeMethod;  // 0x78
-    ::pha::game::System_Reflection_EventInfo* _realEvent;  // 0x80
+#pragma pack(push, 1)
+struct System_ComponentModel_ReflectEventDescriptor : ::pha::game::System_ComponentModel_EventDescriptor {
+    Il2CppObject* _type;  // 0x60
+    Il2CppObject* _componentClass;  // 0x68
+    Il2CppObject* _addMethod;  // 0x70
+    Il2CppObject* _removeMethod;  // 0x78
+    Il2CppObject* _realEvent;  // 0x80
     bool _filledMethods;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.ReflectEventDescriptor");
+        return klass;
+    }
+    Il2CppObject* get_ComponentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ComponentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_EventType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EventType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsMulticast() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMulticast", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void AddEventHandler(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddEventHandler", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FillAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillAttributes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FillEventInfoAttribute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillEventInfoAttribute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FillMethods() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillMethods", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FillSingleMethodAttribute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillSingleMethodAttribute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveEventHandler(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveEventHandler", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     uint8_t _tail_0x89[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_ReflectEventDescriptor) == 0x90, "sizeof(System_ComponentModel_ReflectEventDescriptor)");
+static_assert(offsetof(System_ComponentModel_ReflectEventDescriptor, _type) == 0x60, "System_ComponentModel_ReflectEventDescriptor._type");
+static_assert(offsetof(System_ComponentModel_ReflectEventDescriptor, _componentClass) == 0x68, "System_ComponentModel_ReflectEventDescriptor._componentClass");
+static_assert(offsetof(System_ComponentModel_ReflectEventDescriptor, _addMethod) == 0x70, "System_ComponentModel_ReflectEventDescriptor._addMethod");
+static_assert(offsetof(System_ComponentModel_ReflectEventDescriptor, _removeMethod) == 0x78, "System_ComponentModel_ReflectEventDescriptor._removeMethod");
+static_assert(offsetof(System_ComponentModel_ReflectEventDescriptor, _realEvent) == 0x80, "System_ComponentModel_ReflectEventDescriptor._realEvent");
+static_assert(offsetof(System_ComponentModel_ReflectEventDescriptor, _filledMethods) == 0x88, "System_ComponentModel_ReflectEventDescriptor._filledMethods");
 
 }  // namespace pha::game

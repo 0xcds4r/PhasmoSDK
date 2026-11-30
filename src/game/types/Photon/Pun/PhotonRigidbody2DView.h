@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rigidbody2D;
-
-struct alignas(8) Photon_Pun_PhotonRigidbody2DView : ::pha::game::Photon_Pun_MonoBehaviourPun {
+#pragma pack(push, 1)
+struct Photon_Pun_PhotonRigidbody2DView : ::pha::game::Photon_Pun_MonoBehaviourPun {
     float m_Distance;  // 0x28
     float m_Angle;  // 0x2c
-    ::pha::game::UnityEngine_Rigidbody2D* m_Body;  // 0x30
-    ::pha::unity::Vector2 m_NetworkPosition;  // 0x38
+    Il2CppObject* m_Body;  // 0x30
+    Il2CppObject* m_NetworkPosition;  // 0x38
     float m_NetworkRotation;  // 0x40
     bool m_SynchronizeVelocity;  // 0x44
     bool m_SynchronizeAngularVelocity;  // 0x45
     bool m_TeleportEnabled;  // 0x46
     uint8_t _pad_0x47[0x1];
     float m_TeleportIfDistanceGreaterThan;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.PhotonRigidbody2DView");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPhotonSerializeView(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPhotonSerializeView", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_PhotonRigidbody2DView) == 0x50, "sizeof(Photon_Pun_PhotonRigidbody2DView)");
+static_assert(offsetof(Photon_Pun_PhotonRigidbody2DView, m_Distance) == 0x28, "Photon_Pun_PhotonRigidbody2DView.m_Distance");
+static_assert(offsetof(Photon_Pun_PhotonRigidbody2DView, m_Angle) == 0x2c, "Photon_Pun_PhotonRigidbody2DView.m_Angle");
+static_assert(offsetof(Photon_Pun_PhotonRigidbody2DView, m_Body) == 0x30, "Photon_Pun_PhotonRigidbody2DView.m_Body");
+static_assert(offsetof(Photon_Pun_PhotonRigidbody2DView, m_NetworkPosition) == 0x38, "Photon_Pun_PhotonRigidbody2DView.m_NetworkPosition");
+static_assert(offsetof(Photon_Pun_PhotonRigidbody2DView, m_NetworkRotation) == 0x40, "Photon_Pun_PhotonRigidbody2DView.m_NetworkRotation");
+static_assert(offsetof(Photon_Pun_PhotonRigidbody2DView, m_SynchronizeVelocity) == 0x44, "Photon_Pun_PhotonRigidbody2DView.m_SynchronizeVelocity");
+static_assert(offsetof(Photon_Pun_PhotonRigidbody2DView, m_SynchronizeAngularVelocity) == 0x45, "Photon_Pun_PhotonRigidbody2DView.m_SynchronizeAngularVelocity");
+static_assert(offsetof(Photon_Pun_PhotonRigidbody2DView, m_TeleportEnabled) == 0x46, "Photon_Pun_PhotonRigidbody2DView.m_TeleportEnabled");
+static_assert(offsetof(Photon_Pun_PhotonRigidbody2DView, m_TeleportIfDistanceGreaterThan) == 0x48, "Photon_Pun_PhotonRigidbody2DView.m_TeleportIfDistanceGreaterThan");
 
 }  // namespace pha::game

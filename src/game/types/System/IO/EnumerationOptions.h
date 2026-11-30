@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,129 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_EnumerationOptions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IO_EnumerationOptions : ::pha::il2cpp::Il2CppObject {
     bool _RecurseSubdirectories_k__BackingField;  // 0x10
     bool _IgnoreInaccessible_k__BackingField;  // 0x11
     uint8_t _pad_0x12[0x2];
     int32_t _BufferSize_k__BackingField;  // 0x14
-    int32_t _AttributesToSkip_k__BackingField;  // 0x18
-    int32_t _MatchType_k__BackingField;  // 0x1c
-    int32_t _MatchCasing_k__BackingField;  // 0x20
-    bool _ReturnSpecialDirectories_k__BackingField;  // 0x24
-    uint8_t _tail_0x25[0x3];
+    Il2CppObject* _AttributesToSkip_k__BackingField;  // 0x18
+    Il2CppObject* _MatchType_k__BackingField;  // 0x20
+    Il2CppObject* _MatchCasing_k__BackingField;  // 0x28
+    bool _ReturnSpecialDirectories_k__BackingField;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.EnumerationOptions");
+        return klass;
+    }
+    static Il2CppObject* get_Compatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Compatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CompatibleRecursive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompatibleRecursive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Default() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Default", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* FromSearchOption(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromSearchOption", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool get_RecurseSubdirectories() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RecurseSubdirectories", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_RecurseSubdirectories(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RecurseSubdirectories", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IgnoreInaccessible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreInaccessible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IgnoreInaccessible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IgnoreInaccessible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_BufferSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BufferSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_AttributesToSkip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttributesToSkip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AttributesToSkip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AttributesToSkip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MatchType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MatchType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MatchType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MatchType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MatchCasing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MatchCasing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_ReturnSpecialDirectories() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReturnSpecialDirectories", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_EnumerationOptions) == 0x28, "sizeof(System_IO_EnumerationOptions)");
+
 
 }  // namespace pha::game

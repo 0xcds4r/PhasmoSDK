@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,62 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Components_UIButton;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_RectTransform;
-struct UnityEngine_UI_ScrollRect;
-struct UnityEngine_UI_XRSlider;
-
+#pragma pack(push, 1)
 struct EULAController : ::pha::unity::MonoBehaviour {
     int32_t currentEULAVersion;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::TMPro_TextMeshProUGUI* acceptText;  // 0x28
-    ::pha::game::TMPro_TextMeshProUGUI* rejectText;  // 0x30
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIButton* acceptButton;  // 0x38
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIButton* rejectButton;  // 0x40
-    ::pha::game::UnityEngine_RectTransform* textArea;  // 0x48
-    ::pha::unity::GameObject* gamerTagContainer;  // 0x50
-    ::pha::game::TMPro_TextMeshProUGUI* gamerTagText;  // 0x58
-    ::pha::game::UnityEngine_UI_XRSlider* slider;  // 0x60
-    ::pha::game::TMPro_TextMeshProUGUI* eulaText;  // 0x68
-    ::pha::game::UnityEngine_UI_ScrollRect* scrollRect;  // 0x70
-    ::pha::game::UnityEngine_RectTransform* rectTransform;  // 0x78
-    ::pha::unity::Color enabledTextColor;  // 0x80
-    ::pha::unity::Color32 disabledTextColor;  // 0x90
-    ::pha::unity::Matrix4x4 projectionMatrix;  // 0x94
-    uint8_t _pad_0xd4[0x4];
-    Il2CppArray<::pha::unity::Vector3*>* corners;  // 0xd8
+    Il2CppObject* acceptText;  // 0x28
+    Il2CppObject* rejectText;  // 0x30
+    Il2CppObject* acceptButton;  // 0x38
+    Il2CppObject* rejectButton;  // 0x40
+    Il2CppObject* textArea;  // 0x48
+    Il2CppObject* gamerTagContainer;  // 0x50
+    Il2CppObject* gamerTagText;  // 0x58
+    Il2CppObject* slider;  // 0x60
+    Il2CppObject* eulaText;  // 0x68
+    Il2CppObject* scrollRect;  // 0x70
+    Il2CppObject* rectTransform;  // 0x78
+    Il2CppObject* nameLayoutGridRectTransform;  // 0x80
+    Il2CppObject* eulaTextRectTransform;  // 0x88
+    Il2CppObject* eulaRaycaster;  // 0x90
+    float TopPadding;  // 0x98
+    float BottomPadding;  // 0x9c
+    Il2CppObject* enabledTextColor;  // 0xa0
+    uint8_t _pad_0xa8[0x8];
+    Il2CppObject* disabledTextColor;  // 0xb0
+    Il2CppObject* projectionMatrix() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xb4, sizeof(value)); return value; }
+    uint8_t _pad_0xb8[0x40];
+    Il2CppObject* corners;  // 0xf8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EULAController");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* SetGamerTag() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetGamerTag", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnScrollbarChange(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnScrollbarChange", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void Accept() {
         static const il2cpp::Method method = StaticClass().GetMethod("Accept", 0);
@@ -91,29 +65,8 @@ struct EULAController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Reject() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reject", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool TestPlanesAABB() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TestPlanesAABB", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    Il2CppObject* GetProjectionMatrix() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetProjectionMatrix", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void SetEUALText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetEUALText", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
@@ -133,7 +86,36 @@ struct EULAController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnScrollbarChange(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnScrollbarChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reject", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EULAController, currentEULAVersion) == 0x20, "EULAController.currentEULAVersion");
 static_assert(offsetof(EULAController, acceptText) == 0x28, "EULAController.acceptText");
@@ -147,10 +129,13 @@ static_assert(offsetof(EULAController, slider) == 0x60, "EULAController.slider")
 static_assert(offsetof(EULAController, eulaText) == 0x68, "EULAController.eulaText");
 static_assert(offsetof(EULAController, scrollRect) == 0x70, "EULAController.scrollRect");
 static_assert(offsetof(EULAController, rectTransform) == 0x78, "EULAController.rectTransform");
-static_assert(offsetof(EULAController, enabledTextColor) == 0x80, "EULAController.enabledTextColor");
-static_assert(offsetof(EULAController, disabledTextColor) == 0x90, "EULAController.disabledTextColor");
-static_assert(offsetof(EULAController, projectionMatrix) == 0x94, "EULAController.projectionMatrix");
-static_assert(offsetof(EULAController, corners) == 0xd8, "EULAController.corners");
-static_assert(sizeof(EULAController) == 0xe0, "sizeof(EULAController)");
+static_assert(offsetof(EULAController, nameLayoutGridRectTransform) == 0x80, "EULAController.nameLayoutGridRectTransform");
+static_assert(offsetof(EULAController, eulaTextRectTransform) == 0x88, "EULAController.eulaTextRectTransform");
+static_assert(offsetof(EULAController, eulaRaycaster) == 0x90, "EULAController.eulaRaycaster");
+static_assert(offsetof(EULAController, TopPadding) == 0x98, "EULAController.TopPadding");
+static_assert(offsetof(EULAController, BottomPadding) == 0x9c, "EULAController.BottomPadding");
+static_assert(offsetof(EULAController, enabledTextColor) == 0xa0, "EULAController.enabledTextColor");
+static_assert(offsetof(EULAController, disabledTextColor) == 0xb0, "EULAController.disabledTextColor");
+static_assert(offsetof(EULAController, corners) == 0xf8, "EULAController.corners");
 
 }  // namespace pha::game

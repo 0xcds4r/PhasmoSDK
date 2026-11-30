@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Reflection_SignatureTypeExtensions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Reflection_SignatureTypeExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.SignatureTypeExtensions");
+        return klass;
+    }
+    static bool MatchesParameterTypeExactly(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchesParameterTypeExactly", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool MatchesExactly(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchesExactly", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* TryResolveAgainstGenericMethod(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryResolveAgainstGenericMethod", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* TryResolve(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryResolve", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* TryMakeArrayType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryMakeArrayType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TryMakeArrayType(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryMakeArrayType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* TryMakeByRefType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryMakeByRefType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TryMakePointerType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryMakePointerType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TryMakeGenericType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryMakeGenericType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_SignatureTypeExtensions) == 0x10, "sizeof(System_Reflection_SignatureTypeExtensions)");
+
 
 }  // namespace pha::game

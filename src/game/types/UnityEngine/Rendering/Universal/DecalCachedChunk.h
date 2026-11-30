@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,18 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/Rendering/Universal/DecalChunk.h"
-#include "game/types/Unity/Collections/NativeArray_BoundingSphere_.h"
-#include "game/types/Unity/Collections/NativeArray/DecalScaleMode_.h"
-#include "game/types/Unity/Collections/NativeArray_bool_.h"
-#include "game/types/Unity/Collections/NativeArray_float2_.h"
-#include "game/types/Unity/Collections/NativeArray_float3_.h"
-#include "game/types/Unity/Collections/NativeArray_float4_.h"
-#include "game/types/Unity/Collections/NativeArray_float4x4_.h"
-#include "game/types/Unity/Collections/NativeArray_float_.h"
-#include "game/types/Unity/Collections/NativeArray_int_.h"
-#include "game/types/Unity/Collections/NativeArray_quaternion_.h"
-#include "game/types/Unity/Collections/NativeArray_uint_.h"
-#include "game/types/Unity/Collections/NativeArray_ulong_.h"
 
 namespace pha::game {
 
@@ -41,11 +30,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_BoundingSphere;
-struct UnityEngine_MaterialPropertyBlock;
-
-struct alignas(8) UnityEngine_Rendering_Universal_DecalCachedChunk : ::pha::game::UnityEngine_Rendering_Universal_DecalChunk {
-    ::pha::game::UnityEngine_MaterialPropertyBlock* propertyBlock;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalCachedChunk : ::pha::game::UnityEngine_Rendering_Universal_DecalChunk {
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* propertyBlock;  // 0x28
     int32_t passIndexDBuffer;  // 0x30
     int32_t passIndexEmissive;  // 0x34
     int32_t passIndexScreenSpace;  // 0x38
@@ -53,25 +41,90 @@ struct alignas(8) UnityEngine_Rendering_Universal_DecalCachedChunk : ::pha::game
     int32_t drawOrder;  // 0x40
     bool isCreated;  // 0x44
     uint8_t _pad_0x45[0x3];
-    ::pha::game::Unity_Collections_NativeArray_float4x4_ decalToWorlds;  // 0x48
-    ::pha::game::Unity_Collections_NativeArray_float4x4_ normalToWorlds;  // 0x58
-    ::pha::game::Unity_Collections_NativeArray_float4x4_ sizeOffsets;  // 0x68
-    ::pha::game::Unity_Collections_NativeArray_float2_ drawDistances;  // 0x78
-    ::pha::game::Unity_Collections_NativeArray_float2_ angleFades;  // 0x88
-    ::pha::game::Unity_Collections_NativeArray_float4_ uvScaleBias;  // 0x98
-    ::pha::game::Unity_Collections_NativeArray_int_ layerMasks;  // 0xa8
-    ::pha::game::Unity_Collections_NativeArray_ulong_ sceneLayerMasks;  // 0xb8
-    ::pha::game::Unity_Collections_NativeArray_float_ fadeFactors;  // 0xc8
-    ::pha::game::Unity_Collections_NativeArray_BoundingSphere_ boundingSpheres;  // 0xd8
-    ::pha::game::Unity_Collections_NativeArray_DecalScaleMode_ scaleModes;  // 0xe8
-    ::pha::game::Unity_Collections_NativeArray_uint_ renderingLayerMasks;  // 0xf8
-    ::pha::game::Unity_Collections_NativeArray_float3_ positions;  // 0x108
-    ::pha::game::Unity_Collections_NativeArray_quaternion_ rotation;  // 0x118
-    ::pha::game::Unity_Collections_NativeArray_float3_ scales;  // 0x128
-    ::pha::game::Unity_Collections_NativeArray_bool_ dirty;  // 0x138
-    Il2CppArray<::pha::game::UnityEngine_BoundingSphere*>* boundingSphereArray;  // 0x148
+    Il2CppObject* decalToWorlds;  // 0x48
+    uint8_t _pad_0x50[0x8];
+    Il2CppObject* normalToWorlds;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* sizeOffsets;  // 0x68
+    uint8_t _pad_0x70[0x8];
+    Il2CppObject* drawDistances;  // 0x78
+    uint8_t _pad_0x80[0x8];
+    Il2CppObject* angleFades;  // 0x88
+    uint8_t _pad_0x90[0x8];
+    Il2CppObject* uvScaleBias;  // 0x98
+    uint8_t _pad_0xa0[0x8];
+    Il2CppObject* layerMasks;  // 0xa8
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* sceneLayerMasks;  // 0xb8
+    uint8_t _pad_0xc0[0x8];
+    Il2CppObject* fadeFactors;  // 0xc8
+    uint8_t _pad_0xd0[0x8];
+    Il2CppObject* boundingSpheres;  // 0xd8
+    uint8_t _pad_0xe0[0x8];
+    Il2CppObject* scaleModes;  // 0xe8
+    uint8_t _pad_0xf0[0x8];
+    Il2CppObject* renderingLayerMasks;  // 0xf8
+    uint8_t _pad_0x100[0x8];
+    Il2CppObject* positions;  // 0x108
+    uint8_t _pad_0x110[0x8];
+    Il2CppObject* rotation;  // 0x118
+    uint8_t _pad_0x120[0x8];
+    Il2CppObject* scales;  // 0x128
+    uint8_t _pad_0x130[0x8];
+    Il2CppObject* dirty;  // 0x138
+    uint8_t _pad_0x140[0x8];
+    Il2CppObject* boundingSphereArray;  // 0x148
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalCachedChunk");
+        return klass;
+    }
+    void RemoveAtSwapBack(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAtSwapBack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCapacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalCachedChunk) == 0x150, "sizeof(UnityEngine_Rendering_Universal_DecalCachedChunk)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, propertyBlock) == 0x28, "UnityEngine_Rendering_Universal_DecalCachedChunk.propertyBlock");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, passIndexDBuffer) == 0x30, "UnityEngine_Rendering_Universal_DecalCachedChunk.passIndexDBuffer");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, passIndexEmissive) == 0x34, "UnityEngine_Rendering_Universal_DecalCachedChunk.passIndexEmissive");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, passIndexScreenSpace) == 0x38, "UnityEngine_Rendering_Universal_DecalCachedChunk.passIndexScreenSpace");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, passIndexGBuffer) == 0x3c, "UnityEngine_Rendering_Universal_DecalCachedChunk.passIndexGBuffer");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, drawOrder) == 0x40, "UnityEngine_Rendering_Universal_DecalCachedChunk.drawOrder");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, isCreated) == 0x44, "UnityEngine_Rendering_Universal_DecalCachedChunk.isCreated");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, decalToWorlds) == 0x48, "UnityEngine_Rendering_Universal_DecalCachedChunk.decalToWorlds");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, normalToWorlds) == 0x58, "UnityEngine_Rendering_Universal_DecalCachedChunk.normalToWorlds");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, sizeOffsets) == 0x68, "UnityEngine_Rendering_Universal_DecalCachedChunk.sizeOffsets");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, drawDistances) == 0x78, "UnityEngine_Rendering_Universal_DecalCachedChunk.drawDistances");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, angleFades) == 0x88, "UnityEngine_Rendering_Universal_DecalCachedChunk.angleFades");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, uvScaleBias) == 0x98, "UnityEngine_Rendering_Universal_DecalCachedChunk.uvScaleBias");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, layerMasks) == 0xa8, "UnityEngine_Rendering_Universal_DecalCachedChunk.layerMasks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, sceneLayerMasks) == 0xb8, "UnityEngine_Rendering_Universal_DecalCachedChunk.sceneLayerMasks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, fadeFactors) == 0xc8, "UnityEngine_Rendering_Universal_DecalCachedChunk.fadeFactors");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, boundingSpheres) == 0xd8, "UnityEngine_Rendering_Universal_DecalCachedChunk.boundingSpheres");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, scaleModes) == 0xe8, "UnityEngine_Rendering_Universal_DecalCachedChunk.scaleModes");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, renderingLayerMasks) == 0xf8, "UnityEngine_Rendering_Universal_DecalCachedChunk.renderingLayerMasks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, positions) == 0x108, "UnityEngine_Rendering_Universal_DecalCachedChunk.positions");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, rotation) == 0x118, "UnityEngine_Rendering_Universal_DecalCachedChunk.rotation");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, scales) == 0x128, "UnityEngine_Rendering_Universal_DecalCachedChunk.scales");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, dirty) == 0x138, "UnityEngine_Rendering_Universal_DecalCachedChunk.dirty");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCachedChunk, boundingSphereArray) == 0x148, "UnityEngine_Rendering_Universal_DecalCachedChunk.boundingSphereArray");
 
 }  // namespace pha::game

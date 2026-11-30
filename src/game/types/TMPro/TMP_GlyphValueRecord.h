@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct TMPro_TMP_GlyphValueRecord {
     float m_XPlacement;  // 0x0
     float m_YPlacement;  // 0x4
     float m_XAdvance;  // 0x8
     float m_YAdvance;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_GlyphValueRecord");
+        return klass;
+    }
+    float get_xPlacement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xPlacement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_xPlacement(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_xPlacement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_yPlacement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yPlacement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_yPlacement(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_yPlacement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_xAdvance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xAdvance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_xAdvance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_xAdvance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_yAdvance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yAdvance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_yAdvance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_yAdvance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* op_Addition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Addition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_GlyphValueRecord) == 0x10, "sizeof(TMPro_TMP_GlyphValueRecord)");
+static_assert(offsetof(TMPro_TMP_GlyphValueRecord, m_XPlacement) == 0x0, "TMPro_TMP_GlyphValueRecord.m_XPlacement");
+static_assert(offsetof(TMPro_TMP_GlyphValueRecord, m_YPlacement) == 0x4, "TMPro_TMP_GlyphValueRecord.m_YPlacement");
+static_assert(offsetof(TMPro_TMP_GlyphValueRecord, m_XAdvance) == 0x8, "TMPro_TMP_GlyphValueRecord.m_XAdvance");
+static_assert(offsetof(TMPro_TMP_GlyphValueRecord, m_YAdvance) == 0xc, "TMPro_TMP_GlyphValueRecord.m_YAdvance");
 
 }  // namespace pha::game

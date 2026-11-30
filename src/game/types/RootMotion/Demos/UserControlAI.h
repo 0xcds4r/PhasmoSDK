@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_Navigator;
-
-struct alignas(8) RootMotion_Demos_UserControlAI : ::pha::game::RootMotion_Demos_UserControlThirdPerson {
-    ::pha::unity::Transform* moveTarget;  // 0x50
+#pragma pack(push, 1)
+struct RootMotion_Demos_UserControlAI : ::pha::game::RootMotion_Demos_UserControlThirdPerson {
+    Il2CppObject* moveTarget;  // 0x50
     float stoppingDistance;  // 0x58
     float stoppingThreshold;  // 0x5c
-    ::pha::game::RootMotion_Demos_Navigator* navigator;  // 0x60
+    Il2CppObject* navigator;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.UserControlAI");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmos", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_UserControlAI) == 0x68, "sizeof(RootMotion_Demos_UserControlAI)");
+static_assert(offsetof(RootMotion_Demos_UserControlAI, moveTarget) == 0x50, "RootMotion_Demos_UserControlAI.moveTarget");
+static_assert(offsetof(RootMotion_Demos_UserControlAI, stoppingDistance) == 0x58, "RootMotion_Demos_UserControlAI.stoppingDistance");
+static_assert(offsetof(RootMotion_Demos_UserControlAI, stoppingThreshold) == 0x5c, "RootMotion_Demos_UserControlAI.stoppingThreshold");
+static_assert(offsetof(RootMotion_Demos_UserControlAI, navigator) == 0x60, "RootMotion_Demos_UserControlAI.navigator");
 
 }  // namespace pha::game

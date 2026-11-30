@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_Protocol_Ntlm_Type1Message : ::pha::game::Mono_Security_Protocol_Ntlm_MessageBase {
-    ::pha::il2cpp::Il2CppString* _host;  // 0x18
-    ::pha::il2cpp::Il2CppString* _domain;  // 0x20
+#pragma pack(push, 1)
+struct Mono_Security_Protocol_Ntlm_Type1Message : ::pha::game::Mono_Security_Protocol_Ntlm_MessageBase {
+    Il2CppString* _host() const { Il2CppString* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    Il2CppString* _domain;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Protocol.Ntlm.Type1Message");
+        return klass;
+    }
+    void set_Domain(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Domain", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Host(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Host", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Decode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t GetBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Protocol_Ntlm_Type1Message) == 0x28, "sizeof(Mono_Security_Protocol_Ntlm_Type1Message)");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_Type1Message, _domain) == 0x20, "Mono_Security_Protocol_Ntlm_Type1Message._domain");
 
 }  // namespace pha::game

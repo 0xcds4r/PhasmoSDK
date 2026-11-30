@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_FixedJoint;
-
+#pragma pack(push, 1)
 struct KinematicToPhysics : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Rigidbody* _body;  // 0x20
-    ::pha::game::UnityEngine_FixedJoint* _joint;  // 0x28
-    ::pha::unity::Rigidbody* _parentBody;  // 0x30
-    bool _wasFullPhysics;  // 0x38
+    Il2CppObject* _body;  // 0x20
+    Il2CppObject* _joint;  // 0x28
+    Il2CppObject* _parentBody;  // 0x30
+    bool _forceJoinToParent;  // 0x38
+    bool field_39;  // 0x39
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("KinematicToPhysics");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void LateUpdate() {
         static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
@@ -52,13 +46,21 @@ struct KinematicToPhysics : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x39[0x7];
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x3a[0x6];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(KinematicToPhysics, _body) == 0x20, "KinematicToPhysics._body");
 static_assert(offsetof(KinematicToPhysics, _joint) == 0x28, "KinematicToPhysics._joint");
 static_assert(offsetof(KinematicToPhysics, _parentBody) == 0x30, "KinematicToPhysics._parentBody");
-static_assert(offsetof(KinematicToPhysics, _wasFullPhysics) == 0x38, "KinematicToPhysics._wasFullPhysics");
-static_assert(sizeof(KinematicToPhysics) == 0x40, "sizeof(KinematicToPhysics)");
+static_assert(offsetof(KinematicToPhysics, _forceJoinToParent) == 0x38, "KinematicToPhysics._forceJoinToParent");
+static_assert(offsetof(KinematicToPhysics, field_39) == 0x39, "KinematicToPhysics.field_39");
 
 }  // namespace pha::game

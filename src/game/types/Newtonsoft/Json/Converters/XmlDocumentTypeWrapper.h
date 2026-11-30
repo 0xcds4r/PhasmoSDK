@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlDocumentType;
-
-struct alignas(8) Newtonsoft_Json_Converters_XmlDocumentTypeWrapper : ::pha::game::Newtonsoft_Json_Converters_XmlNodeWrapper {
-    ::pha::game::System_Xml_XmlDocumentType* _documentType;  // 0x28
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_XmlDocumentTypeWrapper : ::pha::game::Newtonsoft_Json_Converters_XmlNodeWrapper {
+    Il2CppObject* _documentType;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.XmlDocumentTypeWrapper");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_System() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_System", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Public() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Public", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_InternalSubset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalSubset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_LocalName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Converters_XmlDocumentTypeWrapper) == 0x30, "sizeof(Newtonsoft_Json_Converters_XmlDocumentTypeWrapper)");
+static_assert(offsetof(Newtonsoft_Json_Converters_XmlDocumentTypeWrapper, _documentType) == 0x28, "Newtonsoft_Json_Converters_XmlDocumentTypeWrapper._documentType");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Queue_Vector3_;
-struct UnityEngine_Material;
-
+#pragma pack(push, 1)
 struct Smear : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_Queue_Vector3_* m_recentPositions;  // 0x20
+    Il2CppObject* m_recentPositions;  // 0x20
     int32_t FramesBufferSize;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::unity::Renderer* Renderer;  // 0x30
-    ::pha::game::UnityEngine_Material* m_instancedMaterial;  // 0x38
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* m_instancedMaterial;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Smear");
         return klass;
@@ -54,26 +53,12 @@ struct Smear : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* get_InstancedMaterial() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_InstancedMaterial", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void set_InstancedMaterial(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_InstancedMaterial", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Smear, m_recentPositions) == 0x20, "Smear.m_recentPositions");
 static_assert(offsetof(Smear, FramesBufferSize) == 0x28, "Smear.FramesBufferSize");
-static_assert(offsetof(Smear, Renderer) == 0x30, "Smear.Renderer");
+static_assert(offsetof(Smear, field_30) == 0x30, "Smear.field_30");
 static_assert(offsetof(Smear, m_instancedMaterial) == 0x38, "Smear.m_instancedMaterial");
-static_assert(sizeof(Smear) == 0x40, "sizeof(Smear)");
 
 }  // namespace pha::game

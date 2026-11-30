@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,206 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Light;
-
-struct alignas(8) UnityEngine_Rendering_Universal_UniversalAdditionalLightData : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_UniversalAdditionalLightData : ::pha::unity::MonoBehaviour {
     int32_t m_Version;  // 0x20
     bool m_UsePipelineSettings;  // 0x24
     uint8_t _pad_0x25[0x3];
-    ::pha::game::UnityEngine_Light* m_Light;  // 0x28
+    Il2CppObject* m_Light;  // 0x28
     int32_t m_AdditionalLightsShadowResolutionTier;  // 0x30
-    int32_t m_LightLayerMask;  // 0x34
-    uint32_t m_RenderingLayers;  // 0x38
+    Il2CppObject* m_LightLayerMask;  // 0x34
+    uint32_t m_RenderingLayers() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
     bool m_CustomShadowLayers;  // 0x3c
     uint8_t _pad_0x3d[0x3];
-    int32_t m_ShadowLayerMask;  // 0x40
-    uint32_t m_ShadowRenderingLayers;  // 0x44
-    ::pha::unity::Vector2 m_LightCookieSize;  // 0x48
-    ::pha::unity::Vector2 m_LightCookieOffset;  // 0x50
-    int32_t m_SoftShadowQuality;  // 0x58
-    uint8_t _tail_0x5c[0x4];
+    Il2CppObject* m_ShadowLayerMask;  // 0x40
+    uint32_t m_ShadowRenderingLayers() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    Il2CppObject* m_LightCookieSize;  // 0x48
+    Il2CppObject* m_LightCookieOffset;  // 0x50
+    Il2CppObject* m_SoftShadowQuality;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.UniversalAdditionalLightData");
+        return klass;
+    }
+    int32_t get_version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_usePipelineSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_usePipelineSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_usePipelineSettings(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_usePipelineSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_light() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_light", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_additionalLightsShadowResolutionTier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_additionalLightsShadowResolutionTier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_lightLayerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightLayerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lightLayerMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lightLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_renderingLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingLayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_renderingLayers(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderingLayers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_customShadowLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_customShadowLayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_customShadowLayers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_customShadowLayers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_shadowLayerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowLayerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_shadowLayerMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_shadowRenderingLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowRenderingLayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_shadowRenderingLayers(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowRenderingLayers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_lightCookieSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightCookieSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lightCookieSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lightCookieSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_lightCookieOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightCookieOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lightCookieOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lightCookieOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_softShadowQuality() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_softShadowQuality", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_softShadowQuality(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_softShadowQuality", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnBeforeSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAfterDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SyncLightAndShadowLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncLightAndShadowLayers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_UniversalAdditionalLightData) == 0x60, "sizeof(UnityEngine_Rendering_Universal_UniversalAdditionalLightData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalAdditionalLightData, m_Version) == 0x20, "UnityEngine_Rendering_Universal_UniversalAdditionalLightData.m_Version");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalAdditionalLightData, m_UsePipelineSettings) == 0x24, "UnityEngine_Rendering_Universal_UniversalAdditionalLightData.m_UsePipelineSettings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalAdditionalLightData, m_Light) == 0x28, "UnityEngine_Rendering_Universal_UniversalAdditionalLightData.m_Light");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalAdditionalLightData, m_AdditionalLightsShadowResolutionTier) == 0x30, "UnityEngine_Rendering_Universal_UniversalAdditionalLightData.m_AdditionalLightsShadowResolutionTier");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalAdditionalLightData, m_LightLayerMask) == 0x34, "UnityEngine_Rendering_Universal_UniversalAdditionalLightData.m_LightLayerMask");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalAdditionalLightData, m_CustomShadowLayers) == 0x3c, "UnityEngine_Rendering_Universal_UniversalAdditionalLightData.m_CustomShadowLayers");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalAdditionalLightData, m_ShadowLayerMask) == 0x40, "UnityEngine_Rendering_Universal_UniversalAdditionalLightData.m_ShadowLayerMask");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalAdditionalLightData, m_LightCookieSize) == 0x48, "UnityEngine_Rendering_Universal_UniversalAdditionalLightData.m_LightCookieSize");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalAdditionalLightData, m_LightCookieOffset) == 0x50, "UnityEngine_Rendering_Universal_UniversalAdditionalLightData.m_LightCookieOffset");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalAdditionalLightData, m_SoftShadowQuality) == 0x58, "UnityEngine_Rendering_Universal_UniversalAdditionalLightData.m_SoftShadowQuality");
 
 }  // namespace pha::game

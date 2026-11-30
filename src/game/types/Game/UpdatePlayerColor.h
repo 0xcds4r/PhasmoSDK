@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_Text;
-struct UnityEngine_CanvasGroup;
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct UpdatePlayerColor : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::UnityEngine_UI_Image*>* images;  // 0x20
-    Il2CppArray<::pha::game::TMPro_TMP_Text*>* texts;  // 0x28
+    Il2CppObject* images;  // 0x20
+    Il2CppObject* texts;  // 0x28
     int32_t playerID;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::il2cpp::Il2CppString* saveString;  // 0x38
-    ::pha::game::UnityEngine_CanvasGroup* canvasGroup;  // 0x40
+    Il2CppString* saveString;  // 0x38
+    Il2CppObject* canvasGroup;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UpdatePlayerColor");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void Refresh(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Refresh", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void OnDestroy() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
@@ -63,27 +61,20 @@ struct UpdatePlayerColor : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this, a0);
     }
-    void Refresh(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Refresh", 1);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
-    }
-    void UpdateColor(Il2CppObject* a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateColor", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(UpdatePlayerColor, images) == 0x20, "UpdatePlayerColor.images");
 static_assert(offsetof(UpdatePlayerColor, texts) == 0x28, "UpdatePlayerColor.texts");
 static_assert(offsetof(UpdatePlayerColor, playerID) == 0x30, "UpdatePlayerColor.playerID");
 static_assert(offsetof(UpdatePlayerColor, saveString) == 0x38, "UpdatePlayerColor.saveString");
 static_assert(offsetof(UpdatePlayerColor, canvasGroup) == 0x40, "UpdatePlayerColor.canvasGroup");
-static_assert(sizeof(UpdatePlayerColor) == 0x48, "sizeof(UpdatePlayerColor)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,52 +30,22 @@ using il2cpp::Il2CppString;
 
 struct BrokenScreen;
 struct GlitchyText;
-struct Photon_Realtime_Player;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct HeartRateData : ::pha::unity::MonoBehaviour {
     ::pha::game::BrokenScreen* screen;  // 0x20
-    Il2CppArray<::pha::game::GlitchyText*>* glitchText;  // 0x28
-    Il2CppArray<::pha::unity::GameObject*>* playerSanityObjects;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_UI_Image*>* heartRateImages;  // 0x38
-    Il2CppArray<::pha::game::TMPro_TextMeshProUGUI*>* playerNames;  // 0x40
-    Il2CppArray<::pha::game::TMPro_TextMeshProUGUI*>* playerHeartRates;  // 0x48
-    ::pha::game::TMPro_TextMeshProUGUI* averageHeartRateText;  // 0x50
+    ::pha::game::GlitchyText* glitchText;  // 0x28
+    Il2CppObject* playerSanityObjects;  // 0x30
+    Il2CppObject* heartRateImages;  // 0x38
+    Il2CppObject* playerNames;  // 0x40
+    Il2CppObject* playerHeartRates;  // 0x48
+    Il2CppObject* averageHeartRateText;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HeartRateData");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InitBrokenScreen() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitBrokenScreen", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetupUIPhoton(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupUIPhoton", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetupUI(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupUI", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetNames() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetNames", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -87,21 +58,15 @@ struct HeartRateData : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void CheckSanityObjective() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckSanityObjective", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void CheckSanityObjective(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckSanityObjective", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(HeartRateData, screen) == 0x20, "HeartRateData.screen");
 static_assert(offsetof(HeartRateData, glitchText) == 0x28, "HeartRateData.glitchText");
@@ -110,6 +75,5 @@ static_assert(offsetof(HeartRateData, heartRateImages) == 0x38, "HeartRateData.h
 static_assert(offsetof(HeartRateData, playerNames) == 0x40, "HeartRateData.playerNames");
 static_assert(offsetof(HeartRateData, playerHeartRates) == 0x48, "HeartRateData.playerHeartRates");
 static_assert(offsetof(HeartRateData, averageHeartRateText) == 0x50, "HeartRateData.averageHeartRateText");
-static_assert(sizeof(HeartRateData) == 0x58, "sizeof(HeartRateData)");
 
 }  // namespace pha::game

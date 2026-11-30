@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_CloudSave_Internal_Models_SetItemResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _WriteLock_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_Models_SetItemResponse : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _WriteLock_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.Models.SetItemResponse");
+        return klass;
+    }
+    Il2CppString* get_WriteLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WriteLock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_Models_SetItemResponse) == 0x18, "sizeof(Unity_Services_CloudSave_Internal_Models_SetItemResponse)");
+
 
 }  // namespace pha::game

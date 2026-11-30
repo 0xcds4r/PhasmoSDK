@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_MeshBuilderNative : ::pha::il2cpp::Il2CppObject {
-};
+struct MeshBuilderNative_NativeBorderParams;
+struct MeshBuilderNative_NativeColorPage;
+struct MeshBuilderNative_NativeRectParams;
 
-static_assert(sizeof(UnityEngine_UIElements_MeshBuilderNative) == 0x10, "sizeof(UnityEngine_UIElements_MeshBuilderNative)");
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_MeshBuilderNative : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.MeshBuilderNative");
+        return klass;
+    }
+    static Il2CppObject* MakeBorder(::pha::game::MeshBuilderNative_NativeBorderParams* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeBorder", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* MakeSolidRect(::pha::game::MeshBuilderNative_NativeRectParams* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeSolidRect", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* MakeTexturedRect(::pha::game::MeshBuilderNative_NativeRectParams* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeTexturedRect", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* MakeVectorGraphicsStretchBackground(Il2CppObject* a0, uint16_t a1, float a2, float a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, ::pha::game::MeshBuilderNative_NativeColorPage* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeVectorGraphicsStretchBackground", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static Il2CppObject* MakeVectorGraphics9SliceBackground(Il2CppObject* a0, uint16_t a1, float a2, float a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, ::pha::game::MeshBuilderNative_NativeColorPage* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeVectorGraphics9SliceBackground", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void MakeBorder_Injected(::pha::game::MeshBuilderNative_NativeBorderParams* a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeBorder_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void MakeSolidRect_Injected(::pha::game::MeshBuilderNative_NativeRectParams* a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeSolidRect_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void MakeTexturedRect_Injected(::pha::game::MeshBuilderNative_NativeRectParams* a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeTexturedRect_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void MakeVectorGraphicsStretchBackground_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, ::pha::game::MeshBuilderNative_NativeColorPage* a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeVectorGraphicsStretchBackground_Injected", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static void MakeVectorGraphics9SliceBackground_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, ::pha::game::MeshBuilderNative_NativeColorPage* a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeVectorGraphics9SliceBackground_Injected", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

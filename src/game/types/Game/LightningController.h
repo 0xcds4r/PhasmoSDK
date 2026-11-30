@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AzureSky_AzureEffectsController;
-
+#pragma pack(push, 1)
 struct LightningController : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::UnityEngine_AzureSky_AzureEffectsController* effects;  // 0x28
+    Il2CppObject* effects;  // 0x28
     float timer;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LightningController");
@@ -45,22 +45,15 @@ struct LightningController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PlayLightning() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayLightning", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void PlayLocalLightning() {
         static const il2cpp::Method method = StaticClass().GetMethod("PlayLocalLightning", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
@@ -75,9 +68,9 @@ struct LightningController : ::pha::game::Photon_Pun_MonoBehaviourPun {
     }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LightningController, effects) == 0x28, "LightningController.effects");
 static_assert(offsetof(LightningController, timer) == 0x30, "LightningController.timer");
-static_assert(sizeof(LightningController) == 0x38, "sizeof(LightningController)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,25 +30,307 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Mody_ModyEvent;
-struct System_Collections_Generic_List_UIToggle_;
-
-struct alignas(8) Doozy_Runtime_UIManager_Components_UIToggleGroup : ::pha::game::Doozy_Runtime_UIManager_Components_UIToggle {
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Components_UIToggleGroup : ::pha::game::Doozy_Runtime_UIManager_Components_UIToggle {
     bool OverrideInteractabilityForToggles;  // 0x1d8
     uint8_t _pad_0x1d9[0x3];
-    int32_t ToggleGroupValue;  // 0x1dc
-    int32_t Mode;  // 0x1e0
+    Il2CppObject* ToggleGroupValue;  // 0x1dc
+    Il2CppObject* Mode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1e0, sizeof(value)); return value; }
     bool HasMixedValues;  // 0x1e4
     uint8_t _pad_0x1e5[0x3];
-    int32_t AutoSort;  // 0x1e8
-    uint8_t _pad_0x1ec[0x4];
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnToggleGroupMixedValuesCallback;  // 0x1f0
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIToggle* FirstToggle;  // 0x1f8
-    ::pha::game::System_Collections_Generic_List_UIToggle_* _toggles_k__BackingField;  // 0x200
-    bool _toggleGroupInitialized_k__BackingField;  // 0x208
+    Il2CppObject* AutoSort;  // 0x1e8
+    Il2CppObject* field_1f0;  // 0x1f0
+    Il2CppObject* field_1f8;  // 0x1f8
+    Il2CppObject* field_200;  // 0x200
+    bool field_208;  // 0x208
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Components.UIToggleGroup");
+        return klass;
+    }
+    Il2CppObject* get_lastToggleOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastToggleOn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RefreshAllToggleValues(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshAllToggleValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_lastToggleOffIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastToggleOffIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_toggles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toggles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_firstToggleOffIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstToggleOffIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_anyOfTogglesOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anyOfTogglesOff", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_togglesOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_togglesOff", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_allTogglesAreOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allTogglesAreOn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasMixedValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasMixedValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_anyOfTogglesOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anyOfTogglesOn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SortToggles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortToggles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::UIToggleGroup_u__d31__d26__d20__d26__d38__d1f__d2c__d39__d2a_ get_toggleGroupValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toggleGroupValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UIToggleGroup_u__d31__d26__d20__d26__d38__d1f__d2c__d39__d2a_>(this);
+    }
+    int32_t get_numberOfTogglesOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numberOfTogglesOn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_numberOfTogglesOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numberOfTogglesOff", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void UpdateGroupValue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGroupValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_togglesOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_togglesOn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_firstToggleOnIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstToggleOnIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    ::pha::game::UIToggleGroup_u__d27__d23__d1d__d1f__d30__d26__d39__d38__d31_ get_autoSort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoSort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UIToggleGroup_u__d27__d23__d1d__d1f__d30__d26__d39__d38__d31_>(this);
+    }
+    bool get_overrideInteractabilityForToggles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overrideInteractabilityForToggles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_firstToggleOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstToggleOff", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ToggleChangedValue(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleChangedValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void set_autoSort(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_autoSort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_firstToggleOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstToggleOn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_lastToggleOnIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastToggleOnIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void RemoveToggle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveToggle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_allTogglesAreOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allTogglesAreOff", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetFirstToggle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFirstToggle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_numberOfToggles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numberOfToggles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void AutoSortToggles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoSortToggles", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_overrideInteractabilityForToggles(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideInteractabilityForToggles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::UIToggleGroup_u__d20__d38__d24__d28__d2d__d38__d37__d26__d1e_ get_mode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UIToggleGroup_u__d20__d38__d24__d28__d2d__d38__d37__d26__d1e_>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_mode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddToggle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToggle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CleanToggles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanToggles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lastToggleOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastToggleOff", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x209[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Components_UIToggleGroup) == 0x210, "sizeof(Doozy_Runtime_UIManager_Components_UIToggleGroup)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggleGroup, OverrideInteractabilityForToggles) == 0x1d8, "Doozy_Runtime_UIManager_Components_UIToggleGroup.OverrideInteractabilityForToggles");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggleGroup, ToggleGroupValue) == 0x1dc, "Doozy_Runtime_UIManager_Components_UIToggleGroup.ToggleGroupValue");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggleGroup, HasMixedValues) == 0x1e4, "Doozy_Runtime_UIManager_Components_UIToggleGroup.HasMixedValues");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggleGroup, AutoSort) == 0x1e8, "Doozy_Runtime_UIManager_Components_UIToggleGroup.AutoSort");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggleGroup, field_1f0) == 0x1f0, "Doozy_Runtime_UIManager_Components_UIToggleGroup.field_1f0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggleGroup, field_1f8) == 0x1f8, "Doozy_Runtime_UIManager_Components_UIToggleGroup.field_1f8");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggleGroup, field_200) == 0x200, "Doozy_Runtime_UIManager_Components_UIToggleGroup.field_200");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggleGroup, field_208) == 0x208, "Doozy_Runtime_UIManager_Components_UIToggleGroup.field_208");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_VectorImageVertex : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 position;  // 0x10
-    ::pha::unity::Color32 tint;  // 0x1c
-    ::pha::unity::Vector2 uv;  // 0x20
-    uint32_t settingIndex;  // 0x28
-    ::pha::unity::Color32 flags;  // 0x2c
-    ::pha::unity::Vector4 circle;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_VectorImageVertex {
+    Il2CppObject* position;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* tint;  // 0xc
+    Il2CppObject* uv() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x10, sizeof(value)); return value; }
+    uint8_t _pad_0x14[0x4];
+    uint32_t settingIndex;  // 0x18
+    Il2CppObject* flags;  // 0x1c
+    Il2CppObject* circle() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.VectorImageVertex");
+        return klass;
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_VectorImageVertex) == 0x40, "sizeof(UnityEngine_UIElements_VectorImageVertex)");
+static_assert(offsetof(UnityEngine_UIElements_VectorImageVertex, position) == 0x0, "UnityEngine_UIElements_VectorImageVertex.position");
+static_assert(offsetof(UnityEngine_UIElements_VectorImageVertex, tint) == 0xc, "UnityEngine_UIElements_VectorImageVertex.tint");
+static_assert(offsetof(UnityEngine_UIElements_VectorImageVertex, settingIndex) == 0x18, "UnityEngine_UIElements_VectorImageVertex.settingIndex");
+static_assert(offsetof(UnityEngine_UIElements_VectorImageVertex, flags) == 0x1c, "UnityEngine_UIElements_VectorImageVertex.flags");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/AffordanceSystem/Theme/BaseAffordanceTheme_Color_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Primitives_ColorAffordanceTheme : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_BaseAffordanceTheme_Color_ {
-    uint8_t m_ColorBlendMode;  // 0x20
-    uint8_t _pad_0x21[0x3];
-    float m_BlendAmount;  // 0x24
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Primitives_ColorAffordanceTheme : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* m_ColorBlendMode;  // 0x20
+    float m_BlendAmount() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.Theme.Primitives.ColorAffordanceTheme");
+        return klass;
+    }
+    Il2CppObject* get_colorBlendMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorBlendMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_colorBlendMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colorBlendMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_blendAmount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendAmount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_blendAmount(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_blendAmount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Primitives_ColorAffordanceTheme) == 0x28, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Primitives_ColorAffordanceTheme)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Primitives_ColorAffordanceTheme, m_ColorBlendMode) == 0x20, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Primitives_ColorAffordanceTheme.m_ColorBlendMode");
 
 }  // namespace pha::game

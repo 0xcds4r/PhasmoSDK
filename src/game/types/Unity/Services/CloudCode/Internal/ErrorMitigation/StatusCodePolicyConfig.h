@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IDictionary_long__bool_;
-
-struct alignas(8) Unity_Services_CloudCode_Internal_ErrorMitigation_StatusCodePolicyConfig : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_IDictionary_long__bool_* _statusCodesToHandleDict;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Internal_ErrorMitigation_StatusCodePolicyConfig : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _statusCodesToHandleDict;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Internal.ErrorMitigation.StatusCodePolicyConfig");
+        return klass;
+    }
+    void HandleStatusCode(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleStatusCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DontHandleStatusCode(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DontHandleStatusCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsHandledStatusCode(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHandledStatusCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Internal_ErrorMitigation_StatusCodePolicyConfig) == 0x18, "sizeof(Unity_Services_CloudCode_Internal_ErrorMitigation_StatusCodePolicyConfig)");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_ErrorMitigation_StatusCodePolicyConfig, _statusCodesToHandleDict) == 0x10, "Unity_Services_CloudCode_Internal_ErrorMitigation_StatusCodePolicyConfig._statusCodesToHandleDict");
 
 }  // namespace pha::game

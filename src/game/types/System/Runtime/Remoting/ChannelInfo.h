@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_ChannelInfo : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* channelData;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_ChannelInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* channelData;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.ChannelInfo");
+        return klass;
+    }
+    Il2CppObject* get_ChannelData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChannelData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_ChannelInfo) == 0x18, "sizeof(System_Runtime_Remoting_ChannelInfo)");
+static_assert(offsetof(System_Runtime_Remoting_ChannelInfo, channelData) == 0x10, "System_Runtime_Remoting_ChannelInfo.channelData");
 
 }  // namespace pha::game

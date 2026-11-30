@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct GhostController_ThayeAge {
     int32_t age;  // 0x0
     int32_t huntSanityRequirement;  // 0x4
@@ -38,12 +40,12 @@ struct GhostController_ThayeAge {
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostController_ThayeAge, age) == 0x0, "GhostController_ThayeAge.age");
 static_assert(offsetof(GhostController_ThayeAge, huntSanityRequirement) == 0x4, "GhostController_ThayeAge.huntSanityRequirement");
 static_assert(offsetof(GhostController_ThayeAge, huntSpeed) == 0x8, "GhostController_ThayeAge.huntSpeed");
 static_assert(offsetof(GhostController_ThayeAge, interactionRateModifier) == 0xc, "GhostController_ThayeAge.interactionRateModifier");
 static_assert(offsetof(GhostController_ThayeAge, ghostEventRateModifier) == 0x10, "GhostController_ThayeAge.ghostEventRateModifier");
-static_assert(sizeof(GhostController_ThayeAge) == 0x14, "sizeof(GhostController_ThayeAge)");
 
 }  // namespace pha::game

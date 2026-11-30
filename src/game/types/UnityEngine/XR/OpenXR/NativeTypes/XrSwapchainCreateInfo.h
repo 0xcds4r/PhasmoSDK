@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo : ::pha::il2cpp::Il2CppObject {
-    uint32_t Type;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    void* Next;  // 0x18
-    uint64_t CreateFlags;  // 0x20
-    uint64_t UsageFlags;  // 0x28
-    int64_t Format;  // 0x30
-    uint32_t SampleCount;  // 0x38
-    uint32_t Width;  // 0x3c
-    uint32_t Height;  // 0x40
-    uint32_t FaceCount;  // 0x44
-    uint32_t ArraySize;  // 0x48
-    uint32_t MipCount;  // 0x4c
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo {
+    uint32_t Type;  // 0x0
+    uint8_t _pad_0x4[0xc];
+    uint64_t CreateFlags;  // 0x10
+    uint64_t UsageFlags;  // 0x18
+    int64_t Format;  // 0x20
+    uint32_t SampleCount;  // 0x28
+    uint32_t Width;  // 0x2c
+    uint32_t Height;  // 0x30
+    uint32_t FaceCount;  // 0x34
+    uint32_t ArraySize;  // 0x38
+    uint32_t MipCount;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.NativeTypes.XrSwapchainCreateInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo) == 0x50, "sizeof(UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo)");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo, Type) == 0x0, "UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo.Type");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo, CreateFlags) == 0x10, "UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo.CreateFlags");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo, UsageFlags) == 0x18, "UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo.UsageFlags");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo, Format) == 0x20, "UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo.Format");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo, SampleCount) == 0x28, "UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo.SampleCount");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo, Width) == 0x2c, "UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo.Width");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo, Height) == 0x30, "UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo.Height");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo, FaceCount) == 0x34, "UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo.FaceCount");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo, ArraySize) == 0x38, "UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo.ArraySize");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo, MipCount) == 0x3c, "UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainCreateInfo.MipCount");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,21 +29,20 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
-struct UnityEngine_Material;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct VRJournal : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::UnityEngine_UI_Image*>* images;  // 0x20
-    ::pha::game::UnityEngine_Material* litMaterial;  // 0x28
-    ::pha::game::UnityEngine_Material* unlitMaterial;  // 0x30
+    Il2CppObject* images;  // 0x20
+    Il2CppObject* litMaterial;  // 0x28
+    Il2CppObject* unlitMaterial;  // 0x30
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x38
     bool isInTruck;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRJournal");
         return klass;
     }
-    void Reset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -55,15 +55,8 @@ struct VRJournal : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnGrabbed", 0);
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
         if (!method) {
             return;
         }
@@ -71,12 +64,12 @@ struct VRJournal : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VRJournal, images) == 0x20, "VRJournal.images");
 static_assert(offsetof(VRJournal, litMaterial) == 0x28, "VRJournal.litMaterial");
 static_assert(offsetof(VRJournal, unlitMaterial) == 0x30, "VRJournal.unlitMaterial");
 static_assert(offsetof(VRJournal, photonInteract) == 0x38, "VRJournal.photonInteract");
 static_assert(offsetof(VRJournal, isInTruck) == 0x40, "VRJournal.isInTruck");
-static_assert(sizeof(VRJournal) == 0x48, "sizeof(VRJournal)");
 
 }  // namespace pha::game

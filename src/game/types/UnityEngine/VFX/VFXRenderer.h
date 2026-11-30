@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_VFX_VFXRenderer : ::pha::unity::Renderer {
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VFXRenderer : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VFXRenderer");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VFXRenderer) == 0x18, "sizeof(UnityEngine_VFX_VFXRenderer)");
+
 
 }  // namespace pha::game

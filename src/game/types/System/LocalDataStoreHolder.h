@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_LocalDataStore;
-
-struct alignas(8) System_LocalDataStoreHolder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_LocalDataStore* m_Store;  // 0x10
+#pragma pack(push, 1)
+struct System_LocalDataStoreHolder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Store;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.LocalDataStoreHolder");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Store() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Store", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_LocalDataStoreHolder) == 0x18, "sizeof(System_LocalDataStoreHolder)");
+static_assert(offsetof(System_LocalDataStoreHolder, m_Store) == 0x10, "System_LocalDataStoreHolder.m_Store");
 
 }  // namespace pha::game

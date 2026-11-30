@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudCode_Internal_Models_RunModuleArguments;
-
-struct alignas(8) Unity_Services_CloudCode_Internal_CloudCode_RunModuleRequest : ::pha::game::Unity_Services_CloudCode_Internal_CloudCode_CloudCodeApiBaseRequest {
-    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _ModuleName_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _FunctionName_k__BackingField;  // 0x20
-    ::pha::game::Unity_Services_CloudCode_Internal_Models_RunModuleArguments* _RunModuleArguments_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* PathAndQueryParams;  // 0x30
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Internal_CloudCode_RunModuleRequest : ::pha::game::Unity_Services_CloudCode_Internal_CloudCode_CloudCodeApiBaseRequest {
+    uint8_t _pad_0x10[0x20];
+    Il2CppString* PathAndQueryParams;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Internal.CloudCode.RunModuleRequest");
+        return klass;
+    }
+    Il2CppString* get_ProjectId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProjectId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ModuleName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ModuleName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_FunctionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FunctionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_RunModuleArguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RunModuleArguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ConstructUrl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstructUrl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    uint8_t ConstructBody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstructBody", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppObject* ConstructHeaders(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstructHeaders", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Internal_CloudCode_RunModuleRequest) == 0x38, "sizeof(Unity_Services_CloudCode_Internal_CloudCode_RunModuleRequest)");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_CloudCode_RunModuleRequest, PathAndQueryParams) == 0x30, "Unity_Services_CloudCode_Internal_CloudCode_RunModuleRequest.PathAndQueryParams");
 
 }  // namespace pha::game

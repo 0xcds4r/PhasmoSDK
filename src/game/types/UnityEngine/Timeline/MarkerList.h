@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_IMarker_;
-struct System_Collections_Generic_List_ScriptableObject_;
-
+#pragma pack(push, 1)
 struct UnityEngine_Timeline_MarkerList {
-    ::pha::game::System_Collections_Generic_List_ScriptableObject_* m_Objects;  // 0x0
-    ::pha::game::System_Collections_Generic_List_IMarker_* m_Cache;  // 0x8
+    Il2CppObject* m_Objects;  // 0x0
+    Il2CppObject* m_Cache;  // 0x8
     bool m_CacheDirty;  // 0x10
     bool m_HasNotifications;  // 0x11
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.MarkerList");
+        return klass;
+    }
+    Il2CppObject* get_markers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_markers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Remove(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetMarkers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMarkers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRawMarkerList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRawMarkerList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateMarker(Il2CppObject* a0, double a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMarker", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool HasNotifications() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasNotifications", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void BuildCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x12[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_MarkerList) == 0x18, "sizeof(UnityEngine_Timeline_MarkerList)");
+static_assert(offsetof(UnityEngine_Timeline_MarkerList, m_Objects) == 0x0, "UnityEngine_Timeline_MarkerList.m_Objects");
+static_assert(offsetof(UnityEngine_Timeline_MarkerList, m_Cache) == 0x8, "UnityEngine_Timeline_MarkerList.m_Cache");
+static_assert(offsetof(UnityEngine_Timeline_MarkerList, m_CacheDirty) == 0x10, "UnityEngine_Timeline_MarkerList.m_CacheDirty");
+static_assert(offsetof(UnityEngine_Timeline_MarkerList, m_HasNotifications) == 0x11, "UnityEngine_Timeline_MarkerList.m_HasNotifications");
 
 }  // namespace pha::game

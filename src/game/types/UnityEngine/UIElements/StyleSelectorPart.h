@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_StyleSelectorPart : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_Value;  // 0x10
-    int32_t m_Type;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    Il2CppObject* tempData;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSelectorPart {
+    Il2CppString* m_Value;  // 0x0
+    Il2CppObject* m_Type;  // 0x8
+    Il2CppObject* tempData;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSelectorPart");
+        return klass;
+    }
+    Il2CppString* get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_type(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_type", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* CreateClass(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClass", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreatePredicate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePredicate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSelectorPart) == 0x28, "sizeof(UnityEngine_UIElements_StyleSelectorPart)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSelectorPart, m_Value) == 0x0, "UnityEngine_UIElements_StyleSelectorPart.m_Value");
+static_assert(offsetof(UnityEngine_UIElements_StyleSelectorPart, m_Type) == 0x8, "UnityEngine_UIElements_StyleSelectorPart.m_Type");
+static_assert(offsetof(UnityEngine_UIElements_StyleSelectorPart, tempData) == 0x10, "UnityEngine_UIElements_StyleSelectorPart.tempData");
 
 }  // namespace pha::game

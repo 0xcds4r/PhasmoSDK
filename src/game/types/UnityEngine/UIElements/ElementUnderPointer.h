@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_IMouseEvent;
-struct UnityEngine_UIElements_IPointerEvent;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_ElementUnderPointer : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_UIElements_VisualElement*>* m_PendingTopElementUnderPointer;  // 0x10
-    Il2CppArray<::pha::game::UnityEngine_UIElements_VisualElement*>* m_TopElementUnderPointer;  // 0x18
-    Il2CppArray<::pha::game::UnityEngine_UIElements_IPointerEvent*>* m_TriggerPointerEvent;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_UIElements_IMouseEvent*>* m_TriggerMouseEvent;  // 0x28
-    Il2CppArray<::pha::unity::Vector2*>* m_PickingPointerPositions;  // 0x30
-    Il2CppArray<bool>* m_IsPickingPointerTemporaries;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ElementUnderPointer : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_PendingTopElementUnderPointer;  // 0x10
+    Il2CppObject* m_TopElementUnderPointer;  // 0x18
+    Il2CppObject* m_TriggerEvent;  // 0x20
+    Il2CppObject* m_PickingPointerPositions;  // 0x28
+    bool m_IsPickingPointerTemporaries;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ElementUnderPointer");
+        return klass;
+    }
+    Il2CppObject* GetTopElementUnderPointer(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTopElementUnderPointer", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetTopElementUnderPointer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTopElementUnderPointer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetEventPointerPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventPointerPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetTemporaryElementUnderPointer(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTemporaryElementUnderPointer", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetElementUnderPointer(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetElementUnderPointer", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void CommitElementUnderPointers(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CommitElementUnderPointers", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ElementUnderPointer) == 0x40, "sizeof(UnityEngine_UIElements_ElementUnderPointer)");
+static_assert(offsetof(UnityEngine_UIElements_ElementUnderPointer, m_PendingTopElementUnderPointer) == 0x10, "UnityEngine_UIElements_ElementUnderPointer.m_PendingTopElementUnderPointer");
+static_assert(offsetof(UnityEngine_UIElements_ElementUnderPointer, m_TopElementUnderPointer) == 0x18, "UnityEngine_UIElements_ElementUnderPointer.m_TopElementUnderPointer");
+static_assert(offsetof(UnityEngine_UIElements_ElementUnderPointer, m_TriggerEvent) == 0x20, "UnityEngine_UIElements_ElementUnderPointer.m_TriggerEvent");
+static_assert(offsetof(UnityEngine_UIElements_ElementUnderPointer, m_PickingPointerPositions) == 0x28, "UnityEngine_UIElements_ElementUnderPointer.m_PickingPointerPositions");
+static_assert(offsetof(UnityEngine_UIElements_ElementUnderPointer, m_IsPickingPointerTemporaries) == 0x30, "UnityEngine_UIElements_ElementUnderPointer.m_IsPickingPointerTemporaries");
 
 }  // namespace pha::game

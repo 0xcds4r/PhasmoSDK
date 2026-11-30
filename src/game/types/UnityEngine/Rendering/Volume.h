@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,124 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Collider_;
-struct UnityEngine_Rendering_VolumeProfile;
-
-struct alignas(8) UnityEngine_Rendering_Volume : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Volume : ::pha::unity::MonoBehaviour {
     bool m_IsGlobal;  // 0x20
     uint8_t _pad_0x21[0x3];
     float priority;  // 0x24
     float blendDistance;  // 0x28
     float weight;  // 0x2c
-    ::pha::game::UnityEngine_Rendering_VolumeProfile* sharedProfile;  // 0x30
-    ::pha::game::System_Collections_Generic_List_Collider_* m_Colliders;  // 0x38
+    Il2CppObject* sharedProfile;  // 0x30
+    Il2CppObject* m_Colliders;  // 0x38
     int32_t m_PreviousLayer;  // 0x40
     float m_PreviousPriority;  // 0x44
-    ::pha::game::UnityEngine_Rendering_VolumeProfile* m_InternalProfile;  // 0x48
+    Il2CppObject* m_InternalProfile;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Volume");
+        return klass;
+    }
+    bool get_isGlobal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isGlobal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isGlobal(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isGlobal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_profile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_profile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_profile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_profile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_colliders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colliders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_profileRef() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_profileRef", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool HasInstantiatedProfile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasInstantiatedProfile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateLayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLayer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdatePriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePriority", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Volume) == 0x50, "sizeof(UnityEngine_Rendering_Volume)");
+static_assert(offsetof(UnityEngine_Rendering_Volume, m_IsGlobal) == 0x20, "UnityEngine_Rendering_Volume.m_IsGlobal");
+static_assert(offsetof(UnityEngine_Rendering_Volume, priority) == 0x24, "UnityEngine_Rendering_Volume.priority");
+static_assert(offsetof(UnityEngine_Rendering_Volume, blendDistance) == 0x28, "UnityEngine_Rendering_Volume.blendDistance");
+static_assert(offsetof(UnityEngine_Rendering_Volume, weight) == 0x2c, "UnityEngine_Rendering_Volume.weight");
+static_assert(offsetof(UnityEngine_Rendering_Volume, sharedProfile) == 0x30, "UnityEngine_Rendering_Volume.sharedProfile");
+static_assert(offsetof(UnityEngine_Rendering_Volume, m_Colliders) == 0x38, "UnityEngine_Rendering_Volume.m_Colliders");
+static_assert(offsetof(UnityEngine_Rendering_Volume, m_PreviousLayer) == 0x40, "UnityEngine_Rendering_Volume.m_PreviousLayer");
+static_assert(offsetof(UnityEngine_Rendering_Volume, m_PreviousPriority) == 0x44, "UnityEngine_Rendering_Volume.m_PreviousPriority");
+static_assert(offsetof(UnityEngine_Rendering_Volume, m_InternalProfile) == 0x48, "UnityEngine_Rendering_Volume.m_InternalProfile");
 
 }  // namespace pha::game

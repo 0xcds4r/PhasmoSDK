@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_Mesh_Extents : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector2 min;  // 0x10
-    ::pha::unity::Vector2 max;  // 0x18
+#pragma pack(push, 1)
+struct TMPro_Mesh_Extents {
+    Il2CppObject* min;  // 0x0
+    Il2CppObject* max;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.Mesh_Extents");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_Mesh_Extents) == 0x20, "sizeof(TMPro_Mesh_Extents)");
+static_assert(offsetof(TMPro_Mesh_Extents, min) == 0x0, "TMPro_Mesh_Extents.min");
+static_assert(offsetof(TMPro_Mesh_Extents, max) == 0x8, "TMPro_Mesh_Extents.max");
 
 }  // namespace pha::game

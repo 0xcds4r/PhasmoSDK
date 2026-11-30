@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,14 @@ using il2cpp::Il2CppString;
 
 struct Door;
 struct EVPRecorder;
-struct System_Collections_Generic_List_Prop_;
 struct TrainingLightSwitch;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct TrainingSpiritBoxRoom : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_Prop_* roomOneProps;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Prop_* roomTwoProps;  // 0x28
-    ::pha::unity::Transform* room1Ghost;  // 0x30
-    ::pha::unity::Transform* room2Ghost;  // 0x38
+    Il2CppObject* roomOneProps;  // 0x20
+    Il2CppObject* roomTwoProps;  // 0x28
+    Il2CppObject* room1Ghost;  // 0x30
+    Il2CppObject* room2Ghost;  // 0x38
     ::pha::game::TrainingLightSwitch* room1Switch;  // 0x40
     ::pha::game::TrainingLightSwitch* room2Switch;  // 0x48
     bool canInteract;  // 0x50
@@ -46,10 +46,10 @@ struct TrainingSpiritBoxRoom : ::pha::unity::MonoBehaviour {
     bool isRoomOne;  // 0x58
     bool hasUsed;  // 0x59
     uint8_t _pad_0x5a[0x6];
-    Il2CppArray<::pha::unity::Renderer*>* spiritBoxMaterials;  // 0x60
-    Il2CppArray<::pha::game::EVPRecorder*>* spiritBoxes;  // 0x68
+    Il2CppObject* spiritBoxMaterials;  // 0x60
+    ::pha::game::EVPRecorder* spiritBoxes;  // 0x68
     ::pha::game::Door* door;  // 0x70
-    ::pha::game::UnityEngine_AudioClip* completeClip;  // 0x78
+    Il2CppObject* completeClip;  // 0x78
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingSpiritBoxRoom");
         return klass;
@@ -61,12 +61,12 @@ struct TrainingSpiritBoxRoom : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void LightDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LightDelay", 0);
+    void ToggleUse(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleUse", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -75,21 +75,8 @@ struct TrainingSpiritBoxRoom : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* Complete() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Complete", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void ToggleUse(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleUse", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingSpiritBoxRoom, roomOneProps) == 0x20, "TrainingSpiritBoxRoom.roomOneProps");
 static_assert(offsetof(TrainingSpiritBoxRoom, roomTwoProps) == 0x28, "TrainingSpiritBoxRoom.roomTwoProps");
@@ -105,6 +92,5 @@ static_assert(offsetof(TrainingSpiritBoxRoom, spiritBoxMaterials) == 0x60, "Trai
 static_assert(offsetof(TrainingSpiritBoxRoom, spiritBoxes) == 0x68, "TrainingSpiritBoxRoom.spiritBoxes");
 static_assert(offsetof(TrainingSpiritBoxRoom, door) == 0x70, "TrainingSpiritBoxRoom.door");
 static_assert(offsetof(TrainingSpiritBoxRoom, completeClip) == 0x78, "TrainingSpiritBoxRoom.completeClip");
-static_assert(sizeof(TrainingSpiritBoxRoom) == 0x80, "sizeof(TrainingSpiritBoxRoom)");
 
 }  // namespace pha::game

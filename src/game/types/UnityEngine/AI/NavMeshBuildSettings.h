@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/AI/NavMeshBuildDebugSettings.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,27 +28,110 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AI_NavMeshBuildSettings : ::pha::il2cpp::Il2CppObject {
-    int32_t m_AgentTypeID;  // 0x10
-    float m_AgentRadius;  // 0x14
-    float m_AgentHeight;  // 0x18
-    float m_AgentSlope;  // 0x1c
-    float m_AgentClimb;  // 0x20
-    float m_LedgeDropHeight;  // 0x24
-    float m_MaxJumpAcrossDistance;  // 0x28
-    float m_MinRegionArea;  // 0x2c
-    int32_t m_OverrideVoxelSize;  // 0x30
-    float m_VoxelSize;  // 0x34
-    int32_t m_OverrideTileSize;  // 0x38
-    int32_t m_TileSize;  // 0x3c
-    int32_t m_BuildHeightMesh;  // 0x40
-    uint32_t m_MaxJobWorkers;  // 0x44
-    int32_t m_PreserveTilesOutsideBounds;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_AI_NavMeshBuildDebugSettings m_Debug;  // 0x50
-    uint8_t _tail_0x51[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_AI_NavMeshBuildSettings {
+    int32_t m_AgentTypeID;  // 0x0
+    float m_AgentRadius;  // 0x4
+    float m_AgentHeight;  // 0x8
+    float m_AgentSlope;  // 0xc
+    float m_AgentClimb;  // 0x10
+    float m_LedgeDropHeight;  // 0x14
+    float m_MaxJumpAcrossDistance;  // 0x18
+    float m_MinRegionArea;  // 0x1c
+    int32_t m_OverrideVoxelSize;  // 0x20
+    float m_VoxelSize;  // 0x24
+    int32_t m_OverrideTileSize;  // 0x28
+    int32_t m_TileSize;  // 0x2c
+    int32_t m_BuildHeightMesh;  // 0x30
+    uint32_t m_MaxJobWorkers;  // 0x34
+    int32_t m_PreserveTilesOutsideBounds;  // 0x38
+    Il2CppObject* m_Debug;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AI.NavMeshBuildSettings");
+        return klass;
+    }
+    int32_t get_agentTypeID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_agentTypeID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_agentTypeID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_agentTypeID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_agentRadius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_agentRadius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minRegionArea(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minRegionArea", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_overrideVoxelSize(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideVoxelSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_voxelSize(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_voxelSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_overrideTileSize(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideTileSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_tileSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tileSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_buildHeightMesh(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_buildHeightMesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AI_NavMeshBuildSettings) == 0x58, "sizeof(UnityEngine_AI_NavMeshBuildSettings)");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_AgentTypeID) == 0x0, "UnityEngine_AI_NavMeshBuildSettings.m_AgentTypeID");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_AgentRadius) == 0x4, "UnityEngine_AI_NavMeshBuildSettings.m_AgentRadius");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_AgentHeight) == 0x8, "UnityEngine_AI_NavMeshBuildSettings.m_AgentHeight");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_AgentSlope) == 0xc, "UnityEngine_AI_NavMeshBuildSettings.m_AgentSlope");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_AgentClimb) == 0x10, "UnityEngine_AI_NavMeshBuildSettings.m_AgentClimb");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_LedgeDropHeight) == 0x14, "UnityEngine_AI_NavMeshBuildSettings.m_LedgeDropHeight");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_MaxJumpAcrossDistance) == 0x18, "UnityEngine_AI_NavMeshBuildSettings.m_MaxJumpAcrossDistance");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_MinRegionArea) == 0x1c, "UnityEngine_AI_NavMeshBuildSettings.m_MinRegionArea");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_OverrideVoxelSize) == 0x20, "UnityEngine_AI_NavMeshBuildSettings.m_OverrideVoxelSize");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_VoxelSize) == 0x24, "UnityEngine_AI_NavMeshBuildSettings.m_VoxelSize");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_OverrideTileSize) == 0x28, "UnityEngine_AI_NavMeshBuildSettings.m_OverrideTileSize");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_TileSize) == 0x2c, "UnityEngine_AI_NavMeshBuildSettings.m_TileSize");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_BuildHeightMesh) == 0x30, "UnityEngine_AI_NavMeshBuildSettings.m_BuildHeightMesh");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_MaxJobWorkers) == 0x34, "UnityEngine_AI_NavMeshBuildSettings.m_MaxJobWorkers");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_PreserveTilesOutsideBounds) == 0x38, "UnityEngine_AI_NavMeshBuildSettings.m_PreserveTilesOutsideBounds");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSettings, m_Debug) == 0x3c, "UnityEngine_AI_NavMeshBuildSettings.m_Debug");
 
 }  // namespace pha::game

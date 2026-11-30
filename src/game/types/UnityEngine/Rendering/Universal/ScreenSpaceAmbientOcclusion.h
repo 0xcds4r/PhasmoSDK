@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings;
-struct UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion_ScreenSpaceAmbientOcclusionPass;
-struct UnityEngine_Shader;
-struct UnityEngine_Texture2D;
-
-struct alignas(8) UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
-    ::pha::game::UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings* m_Settings;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_Texture2D*>* m_BlueNoise256Textures;  // 0x28
-    ::pha::game::UnityEngine_Shader* m_Shader;  // 0x30
-    ::pha::game::UnityEngine_Material* m_Material;  // 0x38
-    ::pha::game::UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion_ScreenSpaceAmbientOcclusionPass* m_SSAOPass;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
+    Il2CppObject* m_Settings;  // 0x20
+    Il2CppObject* m_Material;  // 0x28
+    Il2CppObject* m_SSAOPass;  // 0x30
+    Il2CppObject* m_Shader;  // 0x38
+    Il2CppObject* m_BlueNoise256Textures;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ScreenSpaceAmbientOcclusion");
+        return klass;
+    }
+    Il2CppObject* get_settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddRenderPasses(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRenderPasses", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryPrepareResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryPrepareResources", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion) == 0x48, "sizeof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion, m_Settings) == 0x20, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion.m_Settings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion, m_Material) == 0x28, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion.m_Material");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion, m_SSAOPass) == 0x30, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion.m_SSAOPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion, m_Shader) == 0x38, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion.m_Shader");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion, m_BlueNoise256Textures) == 0x40, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusion.m_BlueNoise256Textures");
 
 }  // namespace pha::game

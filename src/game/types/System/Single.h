@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,142 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Single : ::pha::il2cpp::Il2CppObject {
-    float m_value;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct System_Single {
+    float m_value;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Single");
+        return klass;
+    }
+    static bool IsFinite(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFinite", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsInfinity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInfinity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsNaN(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNaN", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsNegativeInfinity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNegativeInfinity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPositiveInfinity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPositiveInfinity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareTo", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t CompareTo(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareTo", {"System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Equals(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    bool TryFormat(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryFormat", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    static float Parse(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float Parse(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static bool TryParse(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    Il2CppObject* GetTypeCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Single) == 0x18, "sizeof(System_Single)");
+static_assert(offsetof(System_Single, m_value) == 0x0, "System_Single.m_value");
 
 }  // namespace pha::game

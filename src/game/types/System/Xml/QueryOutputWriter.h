@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,28 +30,237 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_XmlQualifiedName__int_;
-struct System_Xml_BitStack;
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_QueryOutputWriter : ::pha::game::System_Xml_XmlRawWriter {
-    ::pha::game::System_Xml_XmlRawWriter* wrapped;  // 0x28
+#pragma pack(push, 1)
+struct System_Xml_QueryOutputWriter : ::pha::game::System_Xml_XmlRawWriter {
+    Il2CppObject* wrapped;  // 0x28
     bool inCDataSection;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::System_Collections_Generic_Dictionary_XmlQualifiedName__int_* lookupCDataElems;  // 0x38
-    ::pha::game::System_Xml_BitStack* bitsCData;  // 0x40
-    ::pha::game::System_Xml_XmlQualifiedName* qnameCData;  // 0x48
+    Il2CppObject* lookupCDataElems;  // 0x38
+    Il2CppObject* bitsCData;  // 0x40
+    Il2CppObject* qnameCData;  // 0x48
     bool outputDocType;  // 0x50
     bool checkWellFormedDoc;  // 0x51
     bool hasDocElem;  // 0x52
     bool inAttr;  // 0x53
     uint8_t _pad_0x54[0x4];
-    ::pha::il2cpp::Il2CppString* systemId;  // 0x58
-    ::pha::il2cpp::Il2CppString* publicId;  // 0x60
+    Il2CppString* systemId;  // 0x58
+    Il2CppString* publicId;  // 0x60
     int32_t depth;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.QueryOutputWriter");
+        return klass;
+    }
+    void set_NamespaceResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NamespaceResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteXmlDeclaration(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteXmlDeclaration", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteDocType(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDocType", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteStartElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartElement", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteEndElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndElement", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteFullEndElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFullEndElement", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void StartElementContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartElementContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteStartAttribute(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartAttribute", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteEndAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndAttribute", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteNamespaceDeclaration(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNamespaceDeclaration", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_SupportsNamespaceDeclarationInChunks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SupportsNamespaceDeclarationInChunks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void WriteStartNamespaceDeclaration(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartNamespaceDeclaration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteEndNamespaceDeclaration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndNamespaceDeclaration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteCData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteComment(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteComment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteProcessingInstruction(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteProcessingInstruction", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteWhitespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteWhitespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteChars(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteChars", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteEntityRef(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEntityRef", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteCharEntity(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCharEntity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteSurrogateCharEntity(char16_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSurrogateCharEntity", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteRaw(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRaw", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteRaw(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRaw", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool StartCDataSection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartCDataSection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void EndCDataSection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndCDataSection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x6c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_QueryOutputWriter) == 0x70, "sizeof(System_Xml_QueryOutputWriter)");
+static_assert(offsetof(System_Xml_QueryOutputWriter, wrapped) == 0x28, "System_Xml_QueryOutputWriter.wrapped");
+static_assert(offsetof(System_Xml_QueryOutputWriter, inCDataSection) == 0x30, "System_Xml_QueryOutputWriter.inCDataSection");
+static_assert(offsetof(System_Xml_QueryOutputWriter, lookupCDataElems) == 0x38, "System_Xml_QueryOutputWriter.lookupCDataElems");
+static_assert(offsetof(System_Xml_QueryOutputWriter, bitsCData) == 0x40, "System_Xml_QueryOutputWriter.bitsCData");
+static_assert(offsetof(System_Xml_QueryOutputWriter, qnameCData) == 0x48, "System_Xml_QueryOutputWriter.qnameCData");
+static_assert(offsetof(System_Xml_QueryOutputWriter, outputDocType) == 0x50, "System_Xml_QueryOutputWriter.outputDocType");
+static_assert(offsetof(System_Xml_QueryOutputWriter, checkWellFormedDoc) == 0x51, "System_Xml_QueryOutputWriter.checkWellFormedDoc");
+static_assert(offsetof(System_Xml_QueryOutputWriter, hasDocElem) == 0x52, "System_Xml_QueryOutputWriter.hasDocElem");
+static_assert(offsetof(System_Xml_QueryOutputWriter, inAttr) == 0x53, "System_Xml_QueryOutputWriter.inAttr");
+static_assert(offsetof(System_Xml_QueryOutputWriter, systemId) == 0x58, "System_Xml_QueryOutputWriter.systemId");
+static_assert(offsetof(System_Xml_QueryOutputWriter, publicId) == 0x60, "System_Xml_QueryOutputWriter.publicId");
+static_assert(offsetof(System_Xml_QueryOutputWriter, depth) == 0x68, "System_Xml_QueryOutputWriter.depth");
 
 }  // namespace pha::game

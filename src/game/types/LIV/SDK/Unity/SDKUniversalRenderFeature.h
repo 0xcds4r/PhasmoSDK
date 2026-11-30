@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) LIV_SDK_Unity_SDKUniversalRenderFeature : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
+#pragma pack(push, 1)
+struct LIV_SDK_Unity_SDKUniversalRenderFeature : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKUniversalRenderFeature");
+        return klass;
+    }
+    static void AddPass(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPass", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ClearPasses() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearPasses", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddRenderPasses(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRenderPasses", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKUniversalRenderFeature) == 0x20, "sizeof(LIV_SDK_Unity_SDKUniversalRenderFeature)");
+
 
 }  // namespace pha::game

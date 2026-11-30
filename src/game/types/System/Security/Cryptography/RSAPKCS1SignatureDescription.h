@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_RSAPKCS1SignatureDescription : ::pha::game::System_Security_Cryptography_SignatureDescription {
-    ::pha::il2cpp::Il2CppString* _hashAlgorithm;  // 0x30
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RSAPKCS1SignatureDescription : ::pha::game::System_Security_Cryptography_SignatureDescription {
+    Il2CppString* _hashAlgorithm;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RSAPKCS1SignatureDescription");
+        return klass;
+    }
+    Il2CppObject* CreateDeformatter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDeformatter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateFormatter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFormatter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RSAPKCS1SignatureDescription) == 0x38, "sizeof(System_Security_Cryptography_RSAPKCS1SignatureDescription)");
+static_assert(offsetof(System_Security_Cryptography_RSAPKCS1SignatureDescription, _hashAlgorithm) == 0x30, "System_Security_Cryptography_RSAPKCS1SignatureDescription._hashAlgorithm");
 
 }  // namespace pha::game

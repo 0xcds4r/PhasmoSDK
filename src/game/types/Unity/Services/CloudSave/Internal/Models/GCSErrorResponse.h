@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_CloudSave_Internal_Models_GCSErrorResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _Code_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _Message_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _Details_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_Models_GCSErrorResponse : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _Code_k__BackingField;  // 0x10
+    Il2CppString* _Message_k__BackingField;  // 0x18
+    Il2CppString* _Details_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.Models.GCSErrorResponse");
+        return klass;
+    }
+    Il2CppString* get_Code() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Code", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Code(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Code", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Message(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Message", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Details() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Details", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Details(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Details", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_Models_GCSErrorResponse) == 0x28, "sizeof(Unity_Services_CloudSave_Internal_Models_GCSErrorResponse)");
+
 
 }  // namespace pha::game

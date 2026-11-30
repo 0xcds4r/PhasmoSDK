@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Serialization_XmlTypeMapElementInfoList;
-
-struct alignas(8) System_Xml_Serialization_ListMap : ::pha::game::System_Xml_Serialization_ObjectMap {
-    ::pha::game::System_Xml_Serialization_XmlTypeMapElementInfoList* _itemInfo;  // 0x10
-    ::pha::il2cpp::Il2CppString* _choiceMember;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_Serialization_ListMap : ::pha::game::System_Xml_Serialization_ObjectMap {
+    Il2CppObject* _itemInfo;  // 0x10
+    Il2CppString* _choiceMember;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.ListMap");
+        return klass;
+    }
+    void set_ChoiceMember(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ChoiceMember", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ItemInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ItemInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ItemInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* FindElement(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* FindElement(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* FindTextElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTextElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void GetArrayType(int32_t a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArrayType", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_ListMap) == 0x20, "sizeof(System_Xml_Serialization_ListMap)");
+static_assert(offsetof(System_Xml_Serialization_ListMap, _itemInfo) == 0x10, "System_Xml_Serialization_ListMap._itemInfo");
+static_assert(offsetof(System_Xml_Serialization_ListMap, _choiceMember) == 0x18, "System_Xml_Serialization_ListMap._choiceMember");
 
 }  // namespace pha::game

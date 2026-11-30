@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/EventSystems/BaseEventData.h"
-#include "game/types/UnityEngine/EventSystems/RaycastResult.h"
 
 namespace pha::game {
 
@@ -30,48 +30,517 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_GameObject_;
-
-struct alignas(8) UnityEngine_EventSystems_PointerEventData : ::pha::game::UnityEngine_EventSystems_BaseEventData {
-    ::pha::unity::GameObject* _pointerEnter_k__BackingField;  // 0x20
-    ::pha::unity::GameObject* m_PointerPress;  // 0x28
-    ::pha::unity::GameObject* _lastPress_k__BackingField;  // 0x30
-    ::pha::unity::GameObject* _rawPointerPress_k__BackingField;  // 0x38
-    ::pha::unity::GameObject* _pointerDrag_k__BackingField;  // 0x40
-    ::pha::unity::GameObject* _pointerClick_k__BackingField;  // 0x48
-    ::pha::game::UnityEngine_EventSystems_RaycastResult _pointerCurrentRaycast_k__BackingField;  // 0x50
-    ::pha::game::UnityEngine_EventSystems_RaycastResult _pointerPressRaycast_k__BackingField;  // 0xa0
-    ::pha::game::System_Collections_Generic_List_GameObject_* hovered;  // 0xf0
-    bool _eligibleForClick_k__BackingField;  // 0xf8
-    uint8_t _pad_0xf9[0x3];
-    int32_t _displayIndex_k__BackingField;  // 0xfc
-    int32_t _pointerId_k__BackingField;  // 0x100
-    ::pha::unity::Vector2 _position_k__BackingField;  // 0x104
-    ::pha::unity::Vector2 _delta_k__BackingField;  // 0x10c
-    ::pha::unity::Vector2 _pressPosition_k__BackingField;  // 0x114
-    ::pha::unity::Vector3 _worldPosition_k__BackingField;  // 0x11c
-    ::pha::unity::Vector3 _worldNormal_k__BackingField;  // 0x128
-    float _clickTime_k__BackingField;  // 0x134
-    int32_t _clickCount_k__BackingField;  // 0x138
-    ::pha::unity::Vector2 _scrollDelta_k__BackingField;  // 0x13c
-    bool _useDragThreshold_k__BackingField;  // 0x144
-    bool _dragging_k__BackingField;  // 0x145
-    uint8_t _pad_0x146[0x2];
-    int32_t _button_k__BackingField;  // 0x148
-    float _pressure_k__BackingField;  // 0x14c
-    float _tangentialPressure_k__BackingField;  // 0x150
-    float _altitudeAngle_k__BackingField;  // 0x154
-    float _azimuthAngle_k__BackingField;  // 0x158
-    float _twist_k__BackingField;  // 0x15c
-    ::pha::unity::Vector2 _tilt_k__BackingField;  // 0x160
-    int32_t _penStatus_k__BackingField;  // 0x168
-    ::pha::unity::Vector2 _radius_k__BackingField;  // 0x16c
-    ::pha::unity::Vector2 _radiusVariance_k__BackingField;  // 0x174
-    bool _fullyExited_k__BackingField;  // 0x17c
-    bool _reentered_k__BackingField;  // 0x17d
-    uint8_t _tail_0x17e[0x2];
+#pragma pack(push, 1)
+struct UnityEngine_EventSystems_PointerEventData : ::pha::game::UnityEngine_EventSystems_BaseEventData {
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* m_PointerPress;  // 0x28
+    uint8_t _pad_0x30[0xc0];
+    Il2CppObject* hovered;  // 0xf0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.PointerEventData");
+        return klass;
+    }
+    Il2CppObject* get_pointerEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerEnter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pointerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pointerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_lastPress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastPress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lastPress(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lastPress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rawPointerPress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rawPointerPress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rawPointerPress(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rawPointerPress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pointerDrag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerDrag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pointerDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pointerDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pointerClick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerClick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pointerClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pointerCurrentRaycast() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerCurrentRaycast", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pointerCurrentRaycast(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pointerCurrentRaycast", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pointerPressRaycast() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerPressRaycast", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pointerPressRaycast(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pointerPressRaycast", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_eligibleForClick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eligibleForClick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_eligibleForClick(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_eligibleForClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_displayIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_displayIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_pointerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_pointerId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pointerId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_delta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_delta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_delta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_delta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pressPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pressPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pressPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_worldPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_worldPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_worldPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_worldPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_worldNormal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_worldNormal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_worldNormal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_worldNormal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_clickTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clickTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_clickTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clickTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_clickCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clickCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_clickCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clickCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_scrollDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scrollDelta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useDragThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useDragThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useDragThreshold(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useDragThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_dragging() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragging", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_dragging(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dragging", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::PointerEventData_InputButton get_button() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_button", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PointerEventData_InputButton>(this);
+    }
+    void set_button(::pha::game::PointerEventData_InputButton a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_button", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_pressure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_pressure(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pressure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_tangentialPressure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tangentialPressure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_tangentialPressure(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tangentialPressure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_altitudeAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_altitudeAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_altitudeAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_altitudeAngle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_azimuthAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_azimuthAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_azimuthAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_azimuthAngle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_twist() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_twist", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_twist(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_twist", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_tilt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tilt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_tilt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tilt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_penStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_penStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_penStatus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_penStatus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_radius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_radius(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_radius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_radiusVariance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radiusVariance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_radiusVariance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_radiusVariance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_fullyExited() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fullyExited", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_fullyExited(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fullyExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_reentered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reentered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_reentered(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_reentered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsPointerMoving() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPointerMoving", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsScrolling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsScrolling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_enterEventCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enterEventCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_pressEventCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressEventCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_pointerPress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerPress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pointerPress(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pointerPress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EventSystems_PointerEventData) == 0x180, "sizeof(UnityEngine_EventSystems_PointerEventData)");
+static_assert(offsetof(UnityEngine_EventSystems_PointerEventData, m_PointerPress) == 0x28, "UnityEngine_EventSystems_PointerEventData.m_PointerPress");
+static_assert(offsetof(UnityEngine_EventSystems_PointerEventData, hovered) == 0xf0, "UnityEngine_EventSystems_PointerEventData.hovered");
 
 }  // namespace pha::game

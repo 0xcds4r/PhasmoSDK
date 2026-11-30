@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,211 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_GL : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_GL : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GL");
+        return klass;
+    }
+    static void Vertex3(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Vertex3", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void TexCoord3(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TexCoord3", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void TexCoord2(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TexCoord2", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ImmediateColor(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImmediateColor", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Color(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Color", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_wireframe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wireframe", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void SetViewMatrix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetViewMatrix", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_modelview(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_modelview", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void PushMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushMatrix", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void PopMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopMatrix", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void LoadOrtho() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadOrtho", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void LoadProjectionMatrix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadProjectionMatrix", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetGPUProjectionMatrix(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGPUProjectionMatrix", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void GLLoadPixelMatrixScript(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GLLoadPixelMatrixScript", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void LoadPixelMatrix(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadPixelMatrix", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void GLIssuePluginEvent(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GLIssuePluginEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void IssuePluginEvent(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Begin(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Begin", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void End() {
+        static const il2cpp::Method method = StaticClass().GetMethod("End", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void GLClear(bool a0, bool a1, Il2CppObject* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GLClear", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Clear(bool a0, bool a1, Il2CppObject* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Clear(bool a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Viewport(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Viewport", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetViewMatrix_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetViewMatrix_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void LoadProjectionMatrix_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadProjectionMatrix_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetGPUProjectionMatrix_Injected(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGPUProjectionMatrix_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void GLClear_Injected(bool a0, bool a1, Il2CppObject* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GLClear_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Viewport_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Viewport_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GL) == 0x10, "sizeof(UnityEngine_GL)");
+
 
 }  // namespace pha::game

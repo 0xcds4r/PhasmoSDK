@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Data_Function : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _name;  // 0x10
-    int32_t _id;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Type* _result;  // 0x20
+#pragma pack(push, 1)
+struct System_Data_Function : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _name;  // 0x10
+    Il2CppObject* _id;  // 0x18
+    Il2CppObject* _result;  // 0x20
     bool _isValidateArguments;  // 0x28
     bool _isVariantArgumentList;  // 0x29
     uint8_t _pad_0x2a[0x2];
     int32_t _argumentCount;  // 0x2c
-    Il2CppArray<::pha::game::System_Type*>* _parameters;  // 0x30
+    Il2CppObject* _parameters;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Function");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Function) == 0x38, "sizeof(System_Data_Function)");
+static_assert(offsetof(System_Data_Function, _name) == 0x10, "System_Data_Function._name");
+static_assert(offsetof(System_Data_Function, _id) == 0x18, "System_Data_Function._id");
+static_assert(offsetof(System_Data_Function, _result) == 0x20, "System_Data_Function._result");
+static_assert(offsetof(System_Data_Function, _isValidateArguments) == 0x28, "System_Data_Function._isValidateArguments");
+static_assert(offsetof(System_Data_Function, _isVariantArgumentList) == 0x29, "System_Data_Function._isVariantArgumentList");
+static_assert(offsetof(System_Data_Function, _argumentCount) == 0x2c, "System_Data_Function._argumentCount");
+static_assert(offsetof(System_Data_Function, _parameters) == 0x30, "System_Data_Function._parameters");
 
 }  // namespace pha::game

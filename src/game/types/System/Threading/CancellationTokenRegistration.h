@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Threading/SparselyPopulatedArrayAddInfo_CancellationCallbackInfo_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_CancellationCallbackInfo;
-
+#pragma pack(push, 1)
 struct System_Threading_CancellationTokenRegistration {
-    ::pha::game::System_Threading_CancellationCallbackInfo* m_callbackInfo;  // 0x0
-    ::pha::game::System_Threading_SparselyPopulatedArrayAddInfo_CancellationCallbackInfo_ m_registrationInfo;  // 0x8
+    Il2CppObject* m_callbackInfo;  // 0x0
+    Il2CppObject* m_registrationInfo;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.CancellationTokenRegistration");
+        return klass;
+    }
+    bool Unregister() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unregister", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_CancellationTokenRegistration) == 0x18, "sizeof(System_Threading_CancellationTokenRegistration)");
+static_assert(offsetof(System_Threading_CancellationTokenRegistration, m_callbackInfo) == 0x0, "System_Threading_CancellationTokenRegistration.m_callbackInfo");
+static_assert(offsetof(System_Threading_CancellationTokenRegistration, m_registrationInfo) == 0x8, "System_Threading_CancellationTokenRegistration.m_registrationInfo");
 
 }  // namespace pha::game

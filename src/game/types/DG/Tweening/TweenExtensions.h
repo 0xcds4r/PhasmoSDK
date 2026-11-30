@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,288 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_TweenExtensions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct DG_Tweening_TweenExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.TweenExtensions");
+        return klass;
+    }
+    static void Complete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Complete", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Complete(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Complete", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Flip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flip", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ForceInit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceInit", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Goto(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Goto", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void GotoWithCallbacks(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GotoWithCallbacks", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void DoGoto(Il2CppObject* a0, float a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoGoto", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Kill(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Kill", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ManualUpdate(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ManualUpdate", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void PlayBackwards(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayBackwards", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void PlayForward(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayForward", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Restart(Il2CppObject* a0, bool a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Restart", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Rewind(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rewind", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SmoothRewind(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SmoothRewind", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void TogglePause(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TogglePause", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GotoWaypoint(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GotoWaypoint", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* WaitForCompletion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForCompletion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* WaitForRewind(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForRewind", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* WaitForKill(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForKill", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* WaitForElapsedLoops(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForElapsedLoops", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* WaitForPosition(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* WaitForStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForStart", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t CompletedLoops(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompletedLoops", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static float Delay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Delay", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float ElapsedDelay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ElapsedDelay", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Duration(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Duration", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float Elapsed(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Elapsed", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float ElapsedPercentage(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ElapsedPercentage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float ElapsedDirectionalPercentage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ElapsedDirectionalPercentage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static bool IsActive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsBackwards(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBackwards", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLoopingOrExecutingBackwards(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLoopingOrExecutingBackwards", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsComplete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsComplete", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsInitialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInitialized", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPlaying(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPlaying", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t Loops(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Loops", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* PathGetPoint(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PathGetPoint", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* PathGetDrawPoints(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PathGetDrawPoints", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static float PathLength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PathLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_TweenExtensions) == 0x10, "sizeof(DG_Tweening_TweenExtensions)");
+
 
 }  // namespace pha::game

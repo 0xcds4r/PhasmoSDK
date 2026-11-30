@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/UIR/GradientSettingsAtlas/RawTexture.h"
+#include "game/types/GradientSettingsAtlas/RawTexture.h"
 
 namespace pha::game {
 
@@ -29,20 +30,115 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture2D;
-struct UnityEngine_UIElements_UIR_BestFitAllocator;
-
-struct alignas(8) UnityEngine_UIElements_UIR_GradientSettingsAtlas : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_GradientSettingsAtlas : ::pha::il2cpp::Il2CppObject {
     int32_t m_Length;  // 0x10
     int32_t m_ElemWidth;  // 0x14
-    ::pha::game::UnityEngine_UIElements_UIR_BestFitAllocator* m_Allocator;  // 0x18
-    ::pha::game::UnityEngine_Texture2D* m_Atlas;  // 0x20
-    ::pha::game::UnityEngine_UIElements_UIR_GradientSettingsAtlas_RawTexture m_RawAtlas;  // 0x28
-    bool _disposed_k__BackingField;  // 0x38
-    bool _MustCommit_k__BackingField;  // 0x39
-    uint8_t _tail_0x3a[0x6];
+    Il2CppObject* m_Allocator;  // 0x18
+    Il2CppObject* m_Atlas;  // 0x20
+    ::pha::game::GradientSettingsAtlas_RawTexture m_RawAtlas;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.GradientSettingsAtlas");
+        return klass;
+    }
+    int32_t get_length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_atlas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Add(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Write(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool get_MustCommit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MustCommit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_MustCommit(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MustCommit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Commit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Commit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PrepareAtlas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareAtlas", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_GradientSettingsAtlas) == 0x40, "sizeof(UnityEngine_UIElements_UIR_GradientSettingsAtlas)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GradientSettingsAtlas, m_Length) == 0x10, "UnityEngine_UIElements_UIR_GradientSettingsAtlas.m_Length");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GradientSettingsAtlas, m_ElemWidth) == 0x14, "UnityEngine_UIElements_UIR_GradientSettingsAtlas.m_ElemWidth");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GradientSettingsAtlas, m_Allocator) == 0x18, "UnityEngine_UIElements_UIR_GradientSettingsAtlas.m_Allocator");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GradientSettingsAtlas, m_Atlas) == 0x20, "UnityEngine_UIElements_UIR_GradientSettingsAtlas.m_Atlas");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GradientSettingsAtlas, m_RawAtlas) == 0x28, "UnityEngine_UIElements_UIR_GradientSettingsAtlas.m_RawAtlas");
 
 }  // namespace pha::game

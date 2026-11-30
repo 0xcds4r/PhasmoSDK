@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,53 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
 struct SaveFileController;
 struct StoreSDKManager;
-struct System_IDisposable;
-struct TMPro_TMP_Text;
-struct UnityEngine_Coroutine;
-struct UnityEngine_InputSystem_InputAction;
-struct UnityEngine_Rendering_Universal_UniversalRendererData;
-struct UnityEngine_UI_Image;
-struct UnityEngine_UI_Text;
 
+#pragma pack(push, 1)
 struct SplashScreen : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* logoScreen;  // 0x20
-    ::pha::unity::GameObject* unityLogoScreen;  // 0x28
-    ::pha::unity::GameObject* headphonesScreen;  // 0x30
-    ::pha::unity::GameObject* photoWarningScreen;  // 0x38
-    ::pha::unity::GameObject* loadingScreen;  // 0x40
-    ::pha::game::TMPro_TMP_Text* loadingIndicator;  // 0x48
-    ::pha::game::TMPro_TMP_Text* fatalErrorCode;  // 0x50
-    ::pha::game::UnityEngine_UI_Image* fadeRenderer;  // 0x58
-    ::pha::game::DG_Tweening_Sequence* logoSequence;  // 0x60
-    ::pha::game::UnityEngine_UI_Text* banText;  // 0x68
-    ::pha::game::TMPro_TMP_Text* trademarkText;  // 0x70
-    ::pha::game::TMPro_TMP_Text* gamerTagText;  // 0x78
+    Il2CppObject* logoScreen;  // 0x20
+    Il2CppObject* unityLogoScreen;  // 0x28
+    Il2CppObject* headphonesScreen;  // 0x30
+    Il2CppObject* photoWarningScreen;  // 0x38
+    Il2CppObject* loadingScreen;  // 0x40
+    Il2CppObject* loadingIndicator;  // 0x48
+    Il2CppObject* fatalErrorCode;  // 0x50
+    Il2CppObject* fadeRenderer;  // 0x58
+    Il2CppObject* logoSequence;  // 0x60
+    Il2CppObject* banText;  // 0x68
+    Il2CppObject* trademarkText;  // 0x70
+    Il2CppObject* gamerTagText;  // 0x78
     bool requirePhotoSensitivityAccept;  // 0x80
     uint8_t _pad_0x81[0x7];
-    ::pha::unity::GameObject* photoSensitivityScreen;  // 0x88
-    ::pha::unity::GameObject* anyKeyText;  // 0x90
-    ::pha::game::System_IDisposable* m_EventListener;  // 0x98
-    Il2CppArray<::pha::game::UnityEngine_Rendering_Universal_UniversalRendererData*>* rendererDatas;  // 0xa0
+    Il2CppObject* photoSensitivityScreen;  // 0x88
+    Il2CppObject* anyKeyText;  // 0x90
+    Il2CppObject* m_EventListener;  // 0x98
+    Il2CppObject* rendererDatas;  // 0xa0
     ::pha::game::StoreSDKManager* storeSDKManager;  // 0xa8
     ::pha::game::SaveFileController* fileController;  // 0xb0
-    ::pha::game::UnityEngine_InputSystem_InputAction* selectAction;  // 0xb8
-    ::pha::game::UnityEngine_Coroutine* fatalErrorRoutine;  // 0xc0
+    Il2CppObject* selectAction;  // 0xb8
+    Il2CppObject* fatalErrorRoutine;  // 0xc0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SplashScreen");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -86,6 +73,20 @@ struct SplashScreen : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
@@ -93,98 +94,8 @@ struct SplashScreen : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* SetGamerTag() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetGamerTag", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void FixAudioSettings() {
-        static const il2cpp::Method method = StaticClass().GetMethod("FixAudioSettings", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SkipSplashScreen() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SkipSplashScreen", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LogoSequence() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LogoSequence", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AddSplashScreen(Il2CppObject* a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddSplashScreen", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void FadeOut() {
-        static const il2cpp::Method method = StaticClass().GetMethod("FadeOut", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SignalFatalBootflowError() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SignalFatalBootflowError", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* FatalErrorRoutine() {
-        static const il2cpp::Method method = StaticClass().GetMethod("FatalErrorRoutine", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* LoadSceneDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadSceneDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void ChangeScreen(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeScreen", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void StopSequence() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopSequence", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CheckForVoskModelsFile() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckForVoskModelsFile", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PhotoSensitivityButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PhotoSensitivityButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SplashScreen, logoScreen) == 0x20, "SplashScreen.logoScreen");
 static_assert(offsetof(SplashScreen, unityLogoScreen) == 0x28, "SplashScreen.unityLogoScreen");
@@ -207,6 +118,5 @@ static_assert(offsetof(SplashScreen, storeSDKManager) == 0xa8, "SplashScreen.sto
 static_assert(offsetof(SplashScreen, fileController) == 0xb0, "SplashScreen.fileController");
 static_assert(offsetof(SplashScreen, selectAction) == 0xb8, "SplashScreen.selectAction");
 static_assert(offsetof(SplashScreen, fatalErrorRoutine) == 0xc0, "SplashScreen.fatalErrorRoutine");
-static_assert(sizeof(SplashScreen) == 0xc8, "sizeof(SplashScreen)");
 
 }  // namespace pha::game

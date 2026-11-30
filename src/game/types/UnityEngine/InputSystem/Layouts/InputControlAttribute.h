@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,33 +30,361 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Layouts_InputControlAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    ::pha::il2cpp::Il2CppString* _layout_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _variants_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _format_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _usage_k__BackingField;  // 0x30
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _usages_k__BackingField;  // 0x38
-    ::pha::il2cpp::Il2CppString* _parameters_k__BackingField;  // 0x40
-    ::pha::il2cpp::Il2CppString* _processors_k__BackingField;  // 0x48
-    ::pha::il2cpp::Il2CppString* _alias_k__BackingField;  // 0x50
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _aliases_k__BackingField;  // 0x58
-    ::pha::il2cpp::Il2CppString* _useStateFrom_k__BackingField;  // 0x60
-    uint32_t _bit_k__BackingField;  // 0x68
-    uint32_t _offset_k__BackingField;  // 0x6c
-    uint32_t _sizeInBits_k__BackingField;  // 0x70
-    int32_t _arraySize_k__BackingField;  // 0x74
-    ::pha::il2cpp::Il2CppString* _displayName_k__BackingField;  // 0x78
-    ::pha::il2cpp::Il2CppString* _shortDisplayName_k__BackingField;  // 0x80
-    bool _noisy_k__BackingField;  // 0x88
-    bool _synthetic_k__BackingField;  // 0x89
-    bool _dontReset_k__BackingField;  // 0x8a
-    uint8_t _pad_0x8b[0x5];
-    Il2CppObject* _defaultState_k__BackingField;  // 0x90
-    Il2CppObject* _minValue_k__BackingField;  // 0x98
-    Il2CppObject* _maxValue_k__BackingField;  // 0xa0
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Layouts_InputControlAttribute : ::pha::game::UnityEngine_PropertyAttribute {
+    Il2CppString* _layout_k__BackingField;  // 0x18
+    Il2CppString* _variants_k__BackingField;  // 0x20
+    Il2CppString* _name_k__BackingField;  // 0x28
+    Il2CppString* _format_k__BackingField;  // 0x30
+    Il2CppString* _usage_k__BackingField;  // 0x38
+    Il2CppString* _usages_k__BackingField;  // 0x40
+    Il2CppString* _parameters_k__BackingField;  // 0x48
+    Il2CppString* _processors_k__BackingField;  // 0x50
+    Il2CppString* _alias_k__BackingField;  // 0x58
+    Il2CppString* _aliases_k__BackingField;  // 0x60
+    Il2CppString* _useStateFrom_k__BackingField;  // 0x68
+    uint32_t _bit_k__BackingField;  // 0x70
+    uint32_t _offset_k__BackingField;  // 0x74
+    uint32_t _sizeInBits_k__BackingField;  // 0x78
+    int32_t _arraySize_k__BackingField;  // 0x7c
+    Il2CppString* _displayName_k__BackingField;  // 0x80
+    Il2CppString* _shortDisplayName_k__BackingField;  // 0x88
+    bool _noisy_k__BackingField;  // 0x90
+    bool _synthetic_k__BackingField;  // 0x91
+    bool _dontReset_k__BackingField;  // 0x92
+    uint8_t _pad_0x93[0x5];
+    Il2CppObject* _defaultState_k__BackingField;  // 0x98
+    Il2CppObject* _minValue_k__BackingField;  // 0xa0
+    Il2CppObject* _maxValue_k__BackingField;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Layouts.InputControlAttribute");
+        return klass;
+    }
+    Il2CppString* get_layout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_layout(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_layout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_variants() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_variants", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_variants(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_variants", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_format(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_format", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_usage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_usage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_usage(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_usage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_usages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_usages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_usages(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_usages", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_parameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_parameters(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_processors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_processors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_processors(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_processors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_alias() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alias", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_alias(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_alias", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_aliases() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_aliases", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_aliases(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_aliases", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_useStateFrom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useStateFrom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_useStateFrom(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useStateFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_bit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_bit(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_offset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_offset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_offset(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_offset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_sizeInBits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sizeInBits", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_sizeInBits(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sizeInBits", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_arraySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_arraySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_arraySize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_arraySize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_displayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_displayName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_shortDisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shortDisplayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_shortDisplayName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shortDisplayName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_noisy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_noisy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_noisy(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_noisy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_synthetic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_synthetic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_synthetic(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_synthetic", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_dontReset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dontReset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_dontReset(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dontReset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_defaultState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_defaultState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_minValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_minValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_maxValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_maxValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Layouts_InputControlAttribute) == 0xa8, "sizeof(UnityEngine_InputSystem_Layouts_InputControlAttribute)");
+
 
 }  // namespace pha::game

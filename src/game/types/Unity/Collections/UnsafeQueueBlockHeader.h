@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Collections_UnsafeQueueBlockHeader : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Collections_UnsafeQueueBlockHeader* m_NextBlock;  // 0x10
-    int32_t m_NumItems;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct Unity_Collections_UnsafeQueueBlockHeader {
+    uint8_t _pad_0x0[0x8];
+    int32_t m_NumItems;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.UnsafeQueueBlockHeader");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_UnsafeQueueBlockHeader) == 0x20, "sizeof(Unity_Collections_UnsafeQueueBlockHeader)");
+static_assert(offsetof(Unity_Collections_UnsafeQueueBlockHeader, m_NumItems) == 0x8, "Unity_Collections_UnsafeQueueBlockHeader.m_NumItems");
 
 }  // namespace pha::game

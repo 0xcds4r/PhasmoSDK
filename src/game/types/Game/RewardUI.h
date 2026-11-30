@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Objective;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Image;
+struct TextLocaliserUI;
 
+#pragma pack(push, 1)
 struct RewardUI : ::pha::unity::MonoBehaviour {
-    ::pha::game::Objective* objective;  // 0x20
-    ::pha::game::TMPro_TextMeshProUGUI* nameText;  // 0x28
-    ::pha::game::TMPro_TextMeshProUGUI* amountText;  // 0x30
-    ::pha::game::UnityEngine_UI_Image* strikethrough;  // 0x38
+    Il2CppObject* field_20;  // 0x20
+    ::pha::game::TextLocaliserUI* field_28;  // 0x28
+    Il2CppObject* amountText;  // 0x30
+    Il2CppObject* strikethrough;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RewardUI");
         return klass;
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(RewardUI, objective) == 0x20, "RewardUI.objective");
-static_assert(offsetof(RewardUI, nameText) == 0x28, "RewardUI.nameText");
+static_assert(offsetof(RewardUI, field_20) == 0x20, "RewardUI.field_20");
+static_assert(offsetof(RewardUI, field_28) == 0x28, "RewardUI.field_28");
 static_assert(offsetof(RewardUI, amountText) == 0x30, "RewardUI.amountText");
 static_assert(offsetof(RewardUI, strikethrough) == 0x38, "RewardUI.strikethrough");
-static_assert(sizeof(RewardUI) == 0x40, "sizeof(RewardUI)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Selectable;
-struct UnityEngine_UI_Text;
-
-struct alignas(8) Photon_Pun_UtilityScripts_TextButtonTransition : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Text* _text;  // 0x20
-    ::pha::game::UnityEngine_UI_Selectable* Selectable;  // 0x28
-    ::pha::unity::Color NormalColor;  // 0x30
-    ::pha::unity::Color HoverColor;  // 0x40
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_TextButtonTransition : ::pha::unity::MonoBehaviour {
+    Il2CppObject* _text;  // 0x20
+    Il2CppObject* Selectable;  // 0x28
+    Il2CppObject* NormalColor;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* HoverColor;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.TextButtonTransition");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_TextButtonTransition) == 0x50, "sizeof(Photon_Pun_UtilityScripts_TextButtonTransition)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_TextButtonTransition, _text) == 0x20, "Photon_Pun_UtilityScripts_TextButtonTransition._text");
+static_assert(offsetof(Photon_Pun_UtilityScripts_TextButtonTransition, Selectable) == 0x28, "Photon_Pun_UtilityScripts_TextButtonTransition.Selectable");
+static_assert(offsetof(Photon_Pun_UtilityScripts_TextButtonTransition, NormalColor) == 0x30, "Photon_Pun_UtilityScripts_TextButtonTransition.NormalColor");
+static_assert(offsetof(Photon_Pun_UtilityScripts_TextButtonTransition, HoverColor) == 0x40, "Photon_Pun_UtilityScripts_TextButtonTransition.HoverColor");
 
 }  // namespace pha::game

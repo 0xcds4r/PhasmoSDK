@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,114 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_HashCode : ::pha::il2cpp::Il2CppObject {
-    uint32_t _v1;  // 0x10
-    uint32_t _v2;  // 0x14
-    uint32_t _v3;  // 0x18
-    uint32_t _v4;  // 0x1c
-    uint32_t _queue1;  // 0x20
-    uint32_t _queue2;  // 0x24
-    uint32_t _queue3;  // 0x28
-    uint32_t _length;  // 0x2c
+#pragma pack(push, 1)
+struct System_HashCode {
+    uint32_t _v1;  // 0x0
+    uint32_t _v2;  // 0x4
+    uint32_t _v3;  // 0x8
+    uint32_t _v4;  // 0xc
+    uint32_t _queue1;  // 0x10
+    uint32_t _queue2;  // 0x14
+    uint32_t _queue3;  // 0x18
+    uint32_t _length;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.HashCode");
+        return klass;
+    }
+    static uint32_t GenerateGlobalSeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateGlobalSeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    static uint32_t Rol(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rol", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static void Initialize(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static uint32_t Round(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Round", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static uint32_t QueueRound(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueRound", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static uint32_t MixState(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MixState", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1, a2, a3);
+    }
+    static uint32_t MixEmptyState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MixEmptyState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    static uint32_t MixFinal(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MixFinal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    void Add(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t ToHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_HashCode) == 0x30, "sizeof(System_HashCode)");
+static_assert(offsetof(System_HashCode, _v1) == 0x0, "System_HashCode._v1");
+static_assert(offsetof(System_HashCode, _v2) == 0x4, "System_HashCode._v2");
+static_assert(offsetof(System_HashCode, _v3) == 0x8, "System_HashCode._v3");
+static_assert(offsetof(System_HashCode, _v4) == 0xc, "System_HashCode._v4");
+static_assert(offsetof(System_HashCode, _queue1) == 0x10, "System_HashCode._queue1");
+static_assert(offsetof(System_HashCode, _queue2) == 0x14, "System_HashCode._queue2");
+static_assert(offsetof(System_HashCode, _queue3) == 0x18, "System_HashCode._queue3");
+static_assert(offsetof(System_HashCode, _length) == 0x1c, "System_HashCode._length");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Authentication_Internal_IAccessToken;
-
-struct alignas(8) Unity_Services_Wire_Internal_Configuration : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Authentication_Internal_IAccessToken* token;  // 0x10
-    ::pha::il2cpp::Il2CppString* address;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Internal_Configuration : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* token;  // 0x10
+    Il2CppString* address;  // 0x18
     double CommandTimeoutInSeconds;  // 0x20
     double RetrieveTokenTimeoutInSeconds;  // 0x28
-    double MaxServerPingDelay;  // 0x30
+    Il2CppObject* NetworkUtil;  // 0x30
+    double MaxServerPingDelay;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Internal.Configuration");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Internal_Configuration) == 0x38, "sizeof(Unity_Services_Wire_Internal_Configuration)");
+static_assert(offsetof(Unity_Services_Wire_Internal_Configuration, token) == 0x10, "Unity_Services_Wire_Internal_Configuration.token");
+static_assert(offsetof(Unity_Services_Wire_Internal_Configuration, address) == 0x18, "Unity_Services_Wire_Internal_Configuration.address");
+static_assert(offsetof(Unity_Services_Wire_Internal_Configuration, CommandTimeoutInSeconds) == 0x20, "Unity_Services_Wire_Internal_Configuration.CommandTimeoutInSeconds");
+static_assert(offsetof(Unity_Services_Wire_Internal_Configuration, RetrieveTokenTimeoutInSeconds) == 0x28, "Unity_Services_Wire_Internal_Configuration.RetrieveTokenTimeoutInSeconds");
+static_assert(offsetof(Unity_Services_Wire_Internal_Configuration, NetworkUtil) == 0x30, "Unity_Services_Wire_Internal_Configuration.NetworkUtil");
+static_assert(offsetof(Unity_Services_Wire_Internal_Configuration, MaxServerPingDelay) == 0x38, "Unity_Services_Wire_Internal_Configuration.MaxServerPingDelay");
 
 }  // namespace pha::game

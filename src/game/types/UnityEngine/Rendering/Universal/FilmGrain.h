@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_ClampedFloatParameter;
-struct UnityEngine_Rendering_NoInterpTextureParameter;
-struct UnityEngine_Rendering_Universal_FilmGrainLookupParameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_FilmGrain : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_Universal_FilmGrainLookupParameter* type;  // 0x38
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* intensity;  // 0x40
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* response;  // 0x48
-    ::pha::game::UnityEngine_Rendering_NoInterpTextureParameter* texture;  // 0x50
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_FilmGrain : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* type;  // 0x38
+    Il2CppObject* intensity;  // 0x40
+    Il2CppObject* response;  // 0x48
+    Il2CppObject* texture;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.FilmGrain");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_FilmGrain) == 0x58, "sizeof(UnityEngine_Rendering_Universal_FilmGrain)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_FilmGrain, type) == 0x38, "UnityEngine_Rendering_Universal_FilmGrain.type");
+static_assert(offsetof(UnityEngine_Rendering_Universal_FilmGrain, intensity) == 0x40, "UnityEngine_Rendering_Universal_FilmGrain.intensity");
+static_assert(offsetof(UnityEngine_Rendering_Universal_FilmGrain, response) == 0x48, "UnityEngine_Rendering_Universal_FilmGrain.response");
+static_assert(offsetof(UnityEngine_Rendering_Universal_FilmGrain, texture) == 0x50, "UnityEngine_Rendering_Universal_FilmGrain.texture");
 
 }  // namespace pha::game

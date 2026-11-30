@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_IdRefNode : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Id;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Schema_IdRefNode : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Id;  // 0x10
     int32_t LineNo;  // 0x18
     int32_t LinePos;  // 0x1c
-    ::pha::game::System_Xml_Schema_IdRefNode* Next;  // 0x20
+    Il2CppObject* Next;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.IdRefNode");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_IdRefNode) == 0x28, "sizeof(System_Xml_Schema_IdRefNode)");
+static_assert(offsetof(System_Xml_Schema_IdRefNode, Id) == 0x10, "System_Xml_Schema_IdRefNode.Id");
+static_assert(offsetof(System_Xml_Schema_IdRefNode, LineNo) == 0x18, "System_Xml_Schema_IdRefNode.LineNo");
+static_assert(offsetof(System_Xml_Schema_IdRefNode, LinePos) == 0x1c, "System_Xml_Schema_IdRefNode.LinePos");
+static_assert(offsetof(System_Xml_Schema_IdRefNode, Next) == 0x20, "System_Xml_Schema_IdRefNode.Next");
 
 }  // namespace pha::game

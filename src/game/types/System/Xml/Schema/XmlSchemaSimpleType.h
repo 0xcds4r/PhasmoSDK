@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaSimpleTypeContent;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaSimpleType : ::pha::game::System_Xml_Schema_XmlSchemaType {
-    ::pha::game::System_Xml_Schema_XmlSchemaSimpleTypeContent* content;  // 0x98
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaSimpleType : ::pha::game::System_Xml_Schema_XmlSchemaType {
+    Il2CppObject* content;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaSimpleType");
+        return klass;
+    }
+    Il2CppObject* get_Content() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Content", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Content(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Content", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaSimpleType) == 0xa0, "sizeof(System_Xml_Schema_XmlSchemaSimpleType)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSimpleType, content) == 0x98, "System_Xml_Schema_XmlSchemaSimpleType.content");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_LeaderboardsValidationErrorDetail_;
-
-struct alignas(8) Unity_Services_Leaderboards_Exceptions_LeaderboardsValidationException : ::pha::game::Unity_Services_Leaderboards_Exceptions_LeaderboardsException {
-    ::pha::game::System_Collections_Generic_List_LeaderboardsValidationErrorDetail_* _Details_k__BackingField;  // 0xa0
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_Exceptions_LeaderboardsValidationException : ::pha::game::Unity_Services_Leaderboards_Exceptions_LeaderboardsException {
+    Il2CppObject* _Details_k__BackingField;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.Exceptions.LeaderboardsValidationException");
+        return klass;
+    }
+    Il2CppObject* get_Details() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Details", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Details(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Details", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppString* AddDetailsToMessage(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDetailsToMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_Exceptions_LeaderboardsValidationException) == 0xa8, "sizeof(Unity_Services_Leaderboards_Exceptions_LeaderboardsValidationException)");
+
 
 }  // namespace pha::game

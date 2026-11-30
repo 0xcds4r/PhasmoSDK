@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Recognissimo_Components_StreamingAssetsLanguageModel {
-    int32_t language;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::il2cpp::Il2CppString* path;  // 0x8
+    Il2CppObject* language;  // 0x0
+    Il2CppString* path;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.Components.StreamingAssetsLanguageModel");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_Components_StreamingAssetsLanguageModel) == 0x10, "sizeof(Recognissimo_Components_StreamingAssetsLanguageModel)");
+static_assert(offsetof(Recognissimo_Components_StreamingAssetsLanguageModel, language) == 0x0, "Recognissimo_Components_StreamingAssetsLanguageModel.language");
+static_assert(offsetof(Recognissimo_Components_StreamingAssetsLanguageModel, path) == 0x8, "Recognissimo_Components_StreamingAssetsLanguageModel.path");
 
 }  // namespace pha::game

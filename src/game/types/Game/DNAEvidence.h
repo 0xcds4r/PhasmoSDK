@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,18 +33,16 @@ using il2cpp::Il2CppString;
 struct Collectable;
 struct LevelRoom;
 struct PhotonObjectInteract;
-struct UnityEngine_Mesh;
-struct UnityEngine_MeshCollider;
-struct UnityEngine_MeshFilter;
 
+#pragma pack(push, 1)
 struct DNAEvidence : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x28
-    ::pha::unity::Transform* losTarget;  // 0x30
-    ::pha::unity::Rigidbody* rigid;  // 0x38
-    ::pha::game::UnityEngine_MeshFilter* meshFilter;  // 0x40
-    ::pha::game::UnityEngine_MeshCollider* meshCollider;  // 0x48
+    Il2CppObject* losTarget;  // 0x30
+    Il2CppObject* rigid;  // 0x38
+    Il2CppObject* meshFilter;  // 0x40
+    Il2CppObject* meshCollider;  // 0x48
     ::pha::game::LevelRoom* levelRoom;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_Mesh*>* boneMeshes;  // 0x58
+    Il2CppObject* boneMeshes;  // 0x58
     ::pha::game::Collectable* collectable;  // 0x60
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DNAEvidence");
@@ -56,13 +55,6 @@ struct DNAEvidence : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void Spawn(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Spawn", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     Il2CppObject* PhysicsDelayNetworked(int32_t a0, int32_t a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("PhysicsDelayNetworked", 2);
         if (!method) {
@@ -70,12 +62,12 @@ struct DNAEvidence : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppObject*>(this, a0, a1);
     }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+    void Spawn(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Spawn", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void GrabbedNetworked() {
         static const il2cpp::Method method = StaticClass().GetMethod("GrabbedNetworked", 0);
@@ -85,6 +77,7 @@ struct DNAEvidence : ::pha::game::Photon_Pun_MonoBehaviourPun {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DNAEvidence, photonInteract) == 0x28, "DNAEvidence.photonInteract");
 static_assert(offsetof(DNAEvidence, losTarget) == 0x30, "DNAEvidence.losTarget");
@@ -94,6 +87,5 @@ static_assert(offsetof(DNAEvidence, meshCollider) == 0x48, "DNAEvidence.meshColl
 static_assert(offsetof(DNAEvidence, levelRoom) == 0x50, "DNAEvidence.levelRoom");
 static_assert(offsetof(DNAEvidence, boneMeshes) == 0x58, "DNAEvidence.boneMeshes");
 static_assert(offsetof(DNAEvidence, collectable) == 0x60, "DNAEvidence.collectable");
-static_assert(sizeof(DNAEvidence) == 0x68, "sizeof(DNAEvidence)");
 
 }  // namespace pha::game

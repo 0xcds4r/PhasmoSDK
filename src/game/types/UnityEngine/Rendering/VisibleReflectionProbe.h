@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_VisibleReflectionProbe : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Bounds m_Bounds;  // 0x10
-    ::pha::unity::Matrix4x4 m_LocalToWorldMatrix;  // 0x28
-    ::pha::unity::Vector4 m_HdrData;  // 0x68
-    ::pha::unity::Vector3 m_Center;  // 0x78
-    float m_BlendDistance;  // 0x84
-    int32_t m_Importance;  // 0x88
-    int32_t m_BoxProjection;  // 0x8c
-    int32_t m_InstanceId;  // 0x90
-    int32_t m_TextureId;  // 0x94
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_VisibleReflectionProbe {
+    Il2CppObject* m_Bounds;  // 0x0
+    uint8_t _pad_0x8[0x10];
+    Il2CppObject* m_LocalToWorldMatrix;  // 0x18
+    uint8_t _pad_0x20[0x38];
+    Il2CppObject* m_HdrData;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* m_Center;  // 0x68
+    uint8_t _pad_0x70[0x4];
+    float m_BlendDistance;  // 0x74
+    int32_t m_Importance;  // 0x78
+    int32_t m_BoxProjection;  // 0x7c
+    int32_t m_InstanceId;  // 0x80
+    int32_t m_TextureId;  // 0x84
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.VisibleReflectionProbe");
+        return klass;
+    }
+    Il2CppObject* get_texture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_texture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_reflectionProbe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reflectionProbe", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_bounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_localToWorldMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_localToWorldMatrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_hdrData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hdrData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_blendDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_importance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_importance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_isBoxProjection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isBoxProjection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_VisibleReflectionProbe) == 0x98, "sizeof(UnityEngine_Rendering_VisibleReflectionProbe)");
+static_assert(offsetof(UnityEngine_Rendering_VisibleReflectionProbe, m_Bounds) == 0x0, "UnityEngine_Rendering_VisibleReflectionProbe.m_Bounds");
+static_assert(offsetof(UnityEngine_Rendering_VisibleReflectionProbe, m_LocalToWorldMatrix) == 0x18, "UnityEngine_Rendering_VisibleReflectionProbe.m_LocalToWorldMatrix");
+static_assert(offsetof(UnityEngine_Rendering_VisibleReflectionProbe, m_HdrData) == 0x58, "UnityEngine_Rendering_VisibleReflectionProbe.m_HdrData");
+static_assert(offsetof(UnityEngine_Rendering_VisibleReflectionProbe, m_Center) == 0x68, "UnityEngine_Rendering_VisibleReflectionProbe.m_Center");
+static_assert(offsetof(UnityEngine_Rendering_VisibleReflectionProbe, m_BlendDistance) == 0x74, "UnityEngine_Rendering_VisibleReflectionProbe.m_BlendDistance");
+static_assert(offsetof(UnityEngine_Rendering_VisibleReflectionProbe, m_Importance) == 0x78, "UnityEngine_Rendering_VisibleReflectionProbe.m_Importance");
+static_assert(offsetof(UnityEngine_Rendering_VisibleReflectionProbe, m_BoxProjection) == 0x7c, "UnityEngine_Rendering_VisibleReflectionProbe.m_BoxProjection");
+static_assert(offsetof(UnityEngine_Rendering_VisibleReflectionProbe, m_InstanceId) == 0x80, "UnityEngine_Rendering_VisibleReflectionProbe.m_InstanceId");
+static_assert(offsetof(UnityEngine_Rendering_VisibleReflectionProbe, m_TextureId) == 0x84, "UnityEngine_Rendering_VisibleReflectionProbe.m_TextureId");
 
 }  // namespace pha::game

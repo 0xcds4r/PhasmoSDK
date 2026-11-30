@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Profiling_CustomSampler;
-struct UnityEngine_Rendering_CommandBuffer;
-
-struct alignas(8) UnityEngine_Rendering_ProfilingSample : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_CommandBuffer* m_Cmd;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x18
-    bool m_Disposed;  // 0x20
-    uint8_t _pad_0x21[0x7];
-    ::pha::game::UnityEngine_Profiling_CustomSampler* m_Sampler;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ProfilingSample {
+    Il2CppObject* m_Cmd;  // 0x0
+    Il2CppString* m_Name;  // 0x8
+    bool m_Disposed;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    Il2CppObject* m_Sampler;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProfilingSample");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProfilingSample) == 0x30, "sizeof(UnityEngine_Rendering_ProfilingSample)");
+static_assert(offsetof(UnityEngine_Rendering_ProfilingSample, m_Cmd) == 0x0, "UnityEngine_Rendering_ProfilingSample.m_Cmd");
+static_assert(offsetof(UnityEngine_Rendering_ProfilingSample, m_Name) == 0x8, "UnityEngine_Rendering_ProfilingSample.m_Name");
+static_assert(offsetof(UnityEngine_Rendering_ProfilingSample, m_Disposed) == 0x10, "UnityEngine_Rendering_ProfilingSample.m_Disposed");
+static_assert(offsetof(UnityEngine_Rendering_ProfilingSample, m_Sampler) == 0x18, "UnityEngine_Rendering_ProfilingSample.m_Sampler");
 
 }  // namespace pha::game

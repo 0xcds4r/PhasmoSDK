@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AvatarMask : ::pha::unity::Object {
+#pragma pack(push, 1)
+struct UnityEngine_AvatarMask : ::pha::unity::Object {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AvatarMask");
+        return klass;
+    }
+    static void Internal_Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Create", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool GetHumanoidBodyPartActive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHumanoidBodyPartActive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t get_transformCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transformCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* GetTransformPath(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTransformPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    float GetTransformWeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTransformWeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    bool GetTransformActive(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTransformActive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool GetHumanoidBodyPartActive_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHumanoidBodyPartActive_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static int32_t get_transformCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transformCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void GetTransformPath_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTransformPath_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static float GetTransformWeight_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTransformWeight_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AvatarMask) == 0x18, "sizeof(UnityEngine_AvatarMask)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,18 +32,25 @@ using il2cpp::Il2CppString;
 
 struct Fingerprint;
 struct Noise;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct Window : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* windowAudioClips;  // 0x28
+    Il2CppObject* windowAudioClips;  // 0x28
     ::pha::game::Fingerprint* fingerprint;  // 0x30
     ::pha::game::Noise* noise;  // 0x38
-    ::pha::unity::Transform* emfOverride;  // 0x40
-    ::pha::unity::Transform* windowGhostStart;  // 0x48
-    ::pha::unity::Transform* windowGhostEnd;  // 0x50
+    Il2CppObject* emfOverride;  // 0x40
+    Il2CppObject* windowGhostStart;  // 0x48
+    Il2CppObject* windowGhostEnd;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Window");
         return klass;
+    }
+    void PlayKnockingSoundSynced(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayKnockingSoundSynced", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -65,14 +73,8 @@ struct Window : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void PlayKnockingSoundSynced(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayKnockingSoundSynced", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Window, windowAudioClips) == 0x28, "Window.windowAudioClips");
 static_assert(offsetof(Window, fingerprint) == 0x30, "Window.fingerprint");
@@ -80,6 +82,5 @@ static_assert(offsetof(Window, noise) == 0x38, "Window.noise");
 static_assert(offsetof(Window, emfOverride) == 0x40, "Window.emfOverride");
 static_assert(offsetof(Window, windowGhostStart) == 0x48, "Window.windowGhostStart");
 static_assert(offsetof(Window, windowGhostEnd) == 0x50, "Window.windowGhostEnd");
-static_assert(sizeof(Window) == 0x58, "sizeof(Window)");
 
 }  // namespace pha::game

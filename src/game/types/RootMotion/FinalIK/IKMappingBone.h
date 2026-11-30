@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKMapping_BoneMap;
+struct IKMapping_BoneMap;
 
-struct alignas(8) RootMotion_FinalIK_IKMappingBone : ::pha::game::RootMotion_FinalIK_IKMapping {
-    ::pha::unity::Transform* bone;  // 0x10
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKMappingBone : ::pha::game::RootMotion_FinalIK_IKMapping {
+    Il2CppObject* bone;  // 0x10
     float maintainRotationWeight;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::RootMotion_FinalIK_IKMapping_BoneMap* boneMap;  // 0x20
+    ::pha::game::IKMapping_BoneMap* boneMap;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKMappingBone");
+        return klass;
+    }
+    bool IsValid(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Initiate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadPose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WritePose(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKMappingBone) == 0x28, "sizeof(RootMotion_FinalIK_IKMappingBone)");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingBone, bone) == 0x10, "RootMotion_FinalIK_IKMappingBone.bone");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingBone, maintainRotationWeight) == 0x18, "RootMotion_FinalIK_IKMappingBone.maintainRotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingBone, boneMap) == 0x20, "RootMotion_FinalIK_IKMappingBone.boneMap");
 
 }  // namespace pha::game

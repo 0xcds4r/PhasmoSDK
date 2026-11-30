@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_BuddyAllocation : ::pha::il2cpp::Il2CppObject {
-    int32_t level;  // 0x10
-    int32_t index;  // 0x14
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_BuddyAllocation {
+    int32_t level;  // 0x0
+    int32_t index;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.BuddyAllocation");
+        return klass;
+    }
+    Il2CppObject* get_index2D() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_index2D", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_BuddyAllocation) == 0x18, "sizeof(UnityEngine_Rendering_Universal_BuddyAllocation)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_BuddyAllocation, level) == 0x0, "UnityEngine_Rendering_Universal_BuddyAllocation.level");
+static_assert(offsetof(UnityEngine_Rendering_Universal_BuddyAllocation, index) == 0x4, "UnityEngine_Rendering_Universal_BuddyAllocation.index");
 
 }  // namespace pha::game

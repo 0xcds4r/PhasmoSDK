@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,130 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Animations_Vector2Animation;
-struct Doozy_Runtime_Reactor_Reflection_ReflectedVector2;
-
-struct alignas(8) Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator {
-    ::pha::game::Doozy_Runtime_Reactor_Reflection_ReflectedVector2* ValueTarget;  // 0x50
-    ::pha::game::Doozy_Runtime_Reactor_Animations_Vector2Animation* NormalAnimation;  // 0x58
-    ::pha::game::Doozy_Runtime_Reactor_Animations_Vector2Animation* HighlightedAnimation;  // 0x60
-    ::pha::game::Doozy_Runtime_Reactor_Animations_Vector2Animation* PressedAnimation;  // 0x68
-    ::pha::game::Doozy_Runtime_Reactor_Animations_Vector2Animation* SelectedAnimation;  // 0x70
-    ::pha::game::Doozy_Runtime_Reactor_Animations_Vector2Animation* DisabledAnimation;  // 0x78
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator {
+    Il2CppObject* field_50() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    Il2CppObject* NormalAnimation;  // 0x58
+    Il2CppObject* HighlightedAnimation;  // 0x60
+    Il2CppObject* PressedAnimation;  // 0x68
+    Il2CppObject* SelectedAnimation;  // 0x70
+    Il2CppObject* DisabledAnimation;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Animators.UISelectableVector2Animator");
+        return klass;
+    }
+    Il2CppObject* get_disabledAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disabledAnimation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsStateEnabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsStateEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ResetToStartValues(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetToStartValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetAnimation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAnimation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void UpdateSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_normalAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalAnimation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_pressedAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressedAnimation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_highlightedAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highlightedAnimation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_anyAnimationIsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anyAnimationIsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Play(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Play", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StopAllReactions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopAllReactions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_selectedAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedAnimation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator) == 0x80, "sizeof(Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator, NormalAnimation) == 0x58, "Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator.NormalAnimation");
+static_assert(offsetof(Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator, HighlightedAnimation) == 0x60, "Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator.HighlightedAnimation");
+static_assert(offsetof(Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator, PressedAnimation) == 0x68, "Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator.PressedAnimation");
+static_assert(offsetof(Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator, SelectedAnimation) == 0x70, "Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator.SelectedAnimation");
+static_assert(offsetof(Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator, DisabledAnimation) == 0x78, "Doozy_Runtime_UIManager_Animators_UISelectableVector2Animator.DisabledAnimation");
 
 }  // namespace pha::game

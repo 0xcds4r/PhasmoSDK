@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_InputSystem_InputActionReference;
-struct UnityEngine_XR_Interaction_Toolkit_ActionBasedController;
-struct UnityEngine_XR_Interaction_Toolkit_XRRayInteractor;
+struct VRStamina;
 
+#pragma pack(push, 1)
 struct HandTeleportController : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ActionBasedController* directController;  // 0x20
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ActionBasedController* distanceController;  // 0x28
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ActionBasedController* teleportController;  // 0x30
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRRayInteractor* distanceRay;  // 0x38
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRRayInteractor* teleportRay;  // 0x40
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* teleportActivate;  // 0x48
-    ::pha::game::UnityEngine_Events_UnityEvent* OnTeleportActivate;  // 0x50
-    ::pha::game::UnityEngine_Events_UnityEvent* OnTeleportCancel;  // 0x58
+    Il2CppObject* nearFarInteractor;  // 0x20
+    Il2CppObject* teleportController;  // 0x28
+    Il2CppObject* distanceRay;  // 0x30
+    Il2CppObject* teleportRay;  // 0x38
+    Il2CppObject* teleportActivate;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    ::pha::game::VRStamina* vrStamina;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HandTeleportController");
         return klass;
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
@@ -59,37 +51,23 @@ struct HandTeleportController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void TeleportModeActivate(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TeleportModeActivate", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TeleportModeCancel(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TeleportModeCancel", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void DeactivateTeleporter() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DeactivateTeleporter", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(HandTeleportController, directController) == 0x20, "HandTeleportController.directController");
-static_assert(offsetof(HandTeleportController, distanceController) == 0x28, "HandTeleportController.distanceController");
-static_assert(offsetof(HandTeleportController, teleportController) == 0x30, "HandTeleportController.teleportController");
-static_assert(offsetof(HandTeleportController, distanceRay) == 0x38, "HandTeleportController.distanceRay");
-static_assert(offsetof(HandTeleportController, teleportRay) == 0x40, "HandTeleportController.teleportRay");
-static_assert(offsetof(HandTeleportController, teleportActivate) == 0x48, "HandTeleportController.teleportActivate");
-static_assert(offsetof(HandTeleportController, OnTeleportActivate) == 0x50, "HandTeleportController.OnTeleportActivate");
-static_assert(offsetof(HandTeleportController, OnTeleportCancel) == 0x58, "HandTeleportController.OnTeleportCancel");
-static_assert(sizeof(HandTeleportController) == 0x60, "sizeof(HandTeleportController)");
+static_assert(offsetof(HandTeleportController, nearFarInteractor) == 0x20, "HandTeleportController.nearFarInteractor");
+static_assert(offsetof(HandTeleportController, teleportController) == 0x28, "HandTeleportController.teleportController");
+static_assert(offsetof(HandTeleportController, distanceRay) == 0x30, "HandTeleportController.distanceRay");
+static_assert(offsetof(HandTeleportController, teleportRay) == 0x38, "HandTeleportController.teleportRay");
+static_assert(offsetof(HandTeleportController, teleportActivate) == 0x40, "HandTeleportController.teleportActivate");
+static_assert(offsetof(HandTeleportController, field_48) == 0x48, "HandTeleportController.field_48");
+static_assert(offsetof(HandTeleportController, field_50) == 0x50, "HandTeleportController.field_50");
+static_assert(offsetof(HandTeleportController, vrStamina) == 0x58, "HandTeleportController.vrStamina");
 
 }  // namespace pha::game

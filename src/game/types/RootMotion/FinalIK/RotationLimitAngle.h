@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_RotationLimitAngle : ::pha::game::RootMotion_FinalIK_RotationLimit {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_RotationLimitAngle : ::pha::game::RootMotion_FinalIK_RotationLimit {
     float limit;  // 0x40
     float twistLimit;  // 0x44
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.RotationLimitAngle");
+        return klass;
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SupportGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ASThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ASThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* LimitRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LimitRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* LimitSwing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LimitSwing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_RotationLimitAngle) == 0x48, "sizeof(RootMotion_FinalIK_RotationLimitAngle)");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimitAngle, limit) == 0x40, "RootMotion_FinalIK_RotationLimitAngle.limit");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimitAngle, twistLimit) == 0x44, "RootMotion_FinalIK_RotationLimitAngle.twistLimit");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_Plugins_Core_PathCore_ControlPoint : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 a;  // 0x10
-    ::pha::unity::Vector3 b;  // 0x1c
+#pragma pack(push, 1)
+struct DG_Tweening_Plugins_Core_PathCore_ControlPoint {
+    Il2CppObject* a;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* b;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.Core.PathCore.ControlPoint");
+        return klass;
+    }
+    static Il2CppObject* op_Addition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Addition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_Core_PathCore_ControlPoint) == 0x28, "sizeof(DG_Tweening_Plugins_Core_PathCore_ControlPoint)");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_ControlPoint, a) == 0x0, "DG_Tweening_Plugins_Core_PathCore_ControlPoint.a");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_ControlPoint, b) == 0xc, "DG_Tweening_Plugins_Core_PathCore_ControlPoint.b");
 
 }  // namespace pha::game

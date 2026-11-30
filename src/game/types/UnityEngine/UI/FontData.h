@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,209 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Font;
-
-struct alignas(8) UnityEngine_UI_FontData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Font* m_Font;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UI_FontData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Font;  // 0x10
     int32_t m_FontSize;  // 0x18
-    int32_t m_FontStyle;  // 0x1c
-    bool m_BestFit;  // 0x20
-    uint8_t _pad_0x21[0x3];
+    Il2CppObject* m_FontStyle;  // 0x1c
+    bool m_BestFit() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
     int32_t m_MinSize;  // 0x24
     int32_t m_MaxSize;  // 0x28
-    int32_t m_Alignment;  // 0x2c
-    bool m_AlignByGeometry;  // 0x30
-    bool m_RichText;  // 0x31
-    uint8_t _pad_0x32[0x2];
-    int32_t m_HorizontalOverflow;  // 0x34
-    int32_t m_VerticalOverflow;  // 0x38
+    Il2CppObject* m_Alignment;  // 0x2c
+    bool m_AlignByGeometry() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
+    bool m_RichText() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x31, sizeof(value)); return value; }
+    Il2CppObject* m_HorizontalOverflow;  // 0x34
+    Il2CppObject* m_VerticalOverflow() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
     float m_LineSpacing;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.FontData");
+        return klass;
+    }
+    static Il2CppObject* get_defaultFontData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultFontData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_font() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_font", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_font(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_font", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_fontSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_fontSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fontSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fontStyle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontStyle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fontStyle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fontStyle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_bestFit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bestFit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_bestFit(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bestFit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_minSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_minSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_maxSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_maxSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_alignment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alignment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_alignment(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_alignment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_alignByGeometry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alignByGeometry", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_alignByGeometry(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_alignByGeometry", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_richText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_richText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_richText(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_richText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_horizontalOverflow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalOverflow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_horizontalOverflow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalOverflow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_verticalOverflow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalOverflow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_verticalOverflow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalOverflow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_lineSpacing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lineSpacing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_lineSpacing(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lineSpacing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_FontData) == 0x40, "sizeof(UnityEngine_UI_FontData)");
+static_assert(offsetof(UnityEngine_UI_FontData, m_Font) == 0x10, "UnityEngine_UI_FontData.m_Font");
+static_assert(offsetof(UnityEngine_UI_FontData, m_FontSize) == 0x18, "UnityEngine_UI_FontData.m_FontSize");
+static_assert(offsetof(UnityEngine_UI_FontData, m_FontStyle) == 0x1c, "UnityEngine_UI_FontData.m_FontStyle");
+static_assert(offsetof(UnityEngine_UI_FontData, m_MinSize) == 0x24, "UnityEngine_UI_FontData.m_MinSize");
+static_assert(offsetof(UnityEngine_UI_FontData, m_MaxSize) == 0x28, "UnityEngine_UI_FontData.m_MaxSize");
+static_assert(offsetof(UnityEngine_UI_FontData, m_Alignment) == 0x2c, "UnityEngine_UI_FontData.m_Alignment");
+static_assert(offsetof(UnityEngine_UI_FontData, m_HorizontalOverflow) == 0x34, "UnityEngine_UI_FontData.m_HorizontalOverflow");
+static_assert(offsetof(UnityEngine_UI_FontData, m_LineSpacing) == 0x3c, "UnityEngine_UI_FontData.m_LineSpacing");
 
 }  // namespace pha::game

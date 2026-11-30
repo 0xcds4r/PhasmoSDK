@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_ContentValidator : ::pha::il2cpp::Il2CppObject {
-    int32_t contentType;  // 0x10
-    bool isOpen;  // 0x14
-    bool isEmptiable;  // 0x15
-    uint8_t _tail_0x16[0x2];
+#pragma pack(push, 1)
+struct System_Xml_Schema_ContentValidator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* contentType;  // 0x10
+    bool isOpen() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    bool isEmptiable() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x15, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.ContentValidator");
+        return klass;
+    }
+    Il2CppObject* get_ContentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_PreserveWhitespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PreserveWhitespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsEmptiable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEmptiable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsOpen(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsOpen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitValidation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitValidation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ValidateElement(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool CompleteValidation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteValidation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* ExpectedElements(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpectedElements", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ExpectedParticles(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpectedParticles", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static void AddParticleToExpected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddParticleToExpected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void AddParticleToExpected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddParticleToExpected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_ContentValidator) == 0x18, "sizeof(System_Xml_Schema_ContentValidator)");
+static_assert(offsetof(System_Xml_Schema_ContentValidator, contentType) == 0x10, "System_Xml_Schema_ContentValidator.contentType");
 
 }  // namespace pha::game

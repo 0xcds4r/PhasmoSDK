@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_ArraySegment_byte__.h"
-#include "game/types/System/TimeSpan.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,26 +28,119 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_string_;
-struct System_Net_CookieContainer;
-struct System_Net_IWebProxy;
-struct System_Net_WebHeaderCollection;
-struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-
-struct alignas(8) System_Net_WebSockets_ClientWebSocketOptions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_WebSockets_ClientWebSocketOptions : ::pha::il2cpp::Il2CppObject {
     bool _isReadOnly;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Collections_Generic_List_string_* _requestedSubProtocols;  // 0x18
-    ::pha::game::System_Net_WebHeaderCollection* _requestHeaders;  // 0x20
-    ::pha::game::System_TimeSpan _keepAliveInterval;  // 0x28
-    ::pha::game::System_Net_IWebProxy* _proxy;  // 0x30
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateCollection* _clientCertificates;  // 0x38
-    ::pha::game::System_Net_CookieContainer* _cookies;  // 0x40
+    Il2CppObject* _requestedSubProtocols;  // 0x18
+    Il2CppObject* _requestHeaders;  // 0x20
+    Il2CppObject* _keepAliveInterval;  // 0x28
+    Il2CppObject* _proxy;  // 0x30
+    Il2CppObject* _clientCertificates;  // 0x38
+    Il2CppObject* _cookies;  // 0x40
     int32_t _receiveBufferSize;  // 0x48
     int32_t _sendBufferSize;  // 0x4c
-    ::pha::game::System_Nullable_ArraySegment_byte__ _buffer;  // 0x50
+    Il2CppObject* _buffer;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebSockets.ClientWebSocketOptions");
+        return klass;
+    }
+    Il2CppObject* get_RequestHeaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequestHeaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RequestedSubProtocols() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequestedSubProtocols", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Proxy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Proxy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ClientCertificates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClientCertificates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Cookies() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Cookies", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddSubProtocol(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSubProtocol", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_KeepAliveInterval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeepAliveInterval", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_ReceiveBufferSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReceiveBufferSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_SendBufferSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SendBufferSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Buffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Buffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetToReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToReadOnly", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ThrowIfReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfReadOnly", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebSockets_ClientWebSocketOptions) == 0x68, "sizeof(System_Net_WebSockets_ClientWebSocketOptions)");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocketOptions, _isReadOnly) == 0x10, "System_Net_WebSockets_ClientWebSocketOptions._isReadOnly");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocketOptions, _requestedSubProtocols) == 0x18, "System_Net_WebSockets_ClientWebSocketOptions._requestedSubProtocols");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocketOptions, _requestHeaders) == 0x20, "System_Net_WebSockets_ClientWebSocketOptions._requestHeaders");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocketOptions, _keepAliveInterval) == 0x28, "System_Net_WebSockets_ClientWebSocketOptions._keepAliveInterval");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocketOptions, _proxy) == 0x30, "System_Net_WebSockets_ClientWebSocketOptions._proxy");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocketOptions, _clientCertificates) == 0x38, "System_Net_WebSockets_ClientWebSocketOptions._clientCertificates");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocketOptions, _cookies) == 0x40, "System_Net_WebSockets_ClientWebSocketOptions._cookies");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocketOptions, _receiveBufferSize) == 0x48, "System_Net_WebSockets_ClientWebSocketOptions._receiveBufferSize");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocketOptions, _sendBufferSize) == 0x4c, "System_Net_WebSockets_ClientWebSocketOptions._sendBufferSize");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocketOptions, _buffer) == 0x50, "System_Net_WebSockets_ClientWebSocketOptions._buffer");
 
 }  // namespace pha::game

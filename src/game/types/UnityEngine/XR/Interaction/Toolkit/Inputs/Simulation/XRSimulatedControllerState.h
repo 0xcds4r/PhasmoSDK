@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState {
-    ::pha::unity::Vector2 primary2DAxis;  // 0x0
+    Il2CppObject* primary2DAxis;  // 0x0
     float trigger;  // 0x8
     float grip;  // 0xc
-    ::pha::unity::Vector2 secondary2DAxis;  // 0x10
+    Il2CppObject* secondary2DAxis;  // 0x10
     uint16_t buttons;  // 0x18
-    uint8_t _pad_0x1a[0x2];
-    float batteryLevel;  // 0x1c
-    int32_t trackingState;  // 0x20
-    bool isTracked;  // 0x24
-    uint8_t _pad_0x25[0x3];
-    ::pha::unity::Vector3 devicePosition;  // 0x28
-    ::pha::unity::Quaternion deviceRotation;  // 0x34
+    float batteryLevel;  // 0x1a
+    int32_t trackingState;  // 0x1e
+    bool isTracked;  // 0x22
+    Il2CppObject* devicePosition;  // 0x23
+    uint8_t _pad_0x2b[0x4];
+    Il2CppObject* deviceRotation;  // 0x2f
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation.XRSimulatedControllerState");
+        return klass;
+    }
+    static Il2CppObject* get_formatId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_formatId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* WithButton(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithButton", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ToggleButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleButton", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool HasButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasButton", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x37[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState) == 0x44, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState, primary2DAxis) == 0x0, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState.primary2DAxis");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState, trigger) == 0x8, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState.trigger");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState, grip) == 0xc, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState.grip");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState, secondary2DAxis) == 0x10, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState.secondary2DAxis");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState, buttons) == 0x18, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState.buttons");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState, batteryLevel) == 0x1a, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState.batteryLevel");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState, trackingState) == 0x1e, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState.trackingState");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState, isTracked) == 0x22, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState.isTracked");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState, devicePosition) == 0x23, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState.devicePosition");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState, deviceRotation) == 0x2f, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedControllerState.deviceRotation");
 
 }  // namespace pha::game

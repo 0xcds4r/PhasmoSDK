@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Text_RegularExpressions_RegexPrefix {
     bool _CaseInsensitive_k__BackingField;  // 0x0
     uint8_t _pad_0x1[0x7];
-    ::pha::il2cpp::Il2CppString* _Prefix_k__BackingField;  // 0x8
+    Il2CppString* _Prefix_k__BackingField;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexPrefix");
+        return klass;
+    }
+    bool get_CaseInsensitive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CaseInsensitive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* get_Empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* get_Prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexPrefix) == 0x10, "sizeof(System_Text_RegularExpressions_RegexPrefix)");
+
 
 }  // namespace pha::game

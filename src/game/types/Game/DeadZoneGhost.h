@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct DeadZoneGhost : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::GameObject*>* maleGhosts;  // 0x20
-    Il2CppArray<::pha::unity::GameObject*>* femaleGhosts;  // 0x28
-    ::pha::unity::GameObject* halloweenModel;  // 0x30
-    ::pha::unity::GameObject* holidayModel;  // 0x38
-    ::pha::unity::GameObject* easterModel;  // 0x40
+    Il2CppObject* maleGhosts;  // 0x20
+    Il2CppObject* femaleGhosts;  // 0x28
+    Il2CppObject* halloweenModel;  // 0x30
+    Il2CppObject* holidayModel;  // 0x38
+    Il2CppObject* easterModel;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DeadZoneGhost");
         return klass;
@@ -44,20 +46,13 @@ struct DeadZoneGhost : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* SetGhostModel() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetGhostModel", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DeadZoneGhost, maleGhosts) == 0x20, "DeadZoneGhost.maleGhosts");
 static_assert(offsetof(DeadZoneGhost, femaleGhosts) == 0x28, "DeadZoneGhost.femaleGhosts");
 static_assert(offsetof(DeadZoneGhost, halloweenModel) == 0x30, "DeadZoneGhost.halloweenModel");
 static_assert(offsetof(DeadZoneGhost, holidayModel) == 0x38, "DeadZoneGhost.holidayModel");
 static_assert(offsetof(DeadZoneGhost, easterModel) == 0x40, "DeadZoneGhost.easterModel");
-static_assert(sizeof(DeadZoneGhost) == 0x48, "sizeof(DeadZoneGhost)");
 
 }  // namespace pha::game

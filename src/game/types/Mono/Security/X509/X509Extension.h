@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,84 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_ASN1_1;
-
-struct alignas(8) Mono_Security_X509_X509Extension : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* extnOid;  // 0x10
+#pragma pack(push, 1)
+struct Mono_Security_X509_X509Extension : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* extnOid;  // 0x10
     bool extnCritical;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::Mono_Security_ASN1_1* extnValue;  // 0x20
+    Il2CppObject* extnValue;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.X509.X509Extension");
+        return klass;
+    }
+    void Decode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Encode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_Oid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Oid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_Critical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Critical", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void WriteLine(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLine", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_X509_X509Extension) == 0x28, "sizeof(Mono_Security_X509_X509Extension)");
+static_assert(offsetof(Mono_Security_X509_X509Extension, extnOid) == 0x10, "Mono_Security_X509_X509Extension.extnOid");
+static_assert(offsetof(Mono_Security_X509_X509Extension, extnCritical) == 0x18, "Mono_Security_X509_X509Extension.extnCritical");
+static_assert(offsetof(Mono_Security_X509_X509Extension, extnValue) == 0x20, "Mono_Security_X509_X509Extension.extnValue");
 
 }  // namespace pha::game

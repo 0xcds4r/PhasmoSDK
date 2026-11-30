@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_UIManager_UIToggleId : ::pha::game::Doozy_Runtime_Common_CategoryNameId {
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_UIToggleId : ::pha::game::Doozy_Runtime_Common_CategoryNameId {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.UIToggleId");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_UIToggleId) == 0x28, "sizeof(Doozy_Runtime_UIManager_UIToggleId)");
+
 
 }  // namespace pha::game

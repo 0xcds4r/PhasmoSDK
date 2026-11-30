@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,124 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_AxisControl;
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_StickControl;
-struct UnityEngine_InputSystem_Controls_Vector2Control;
-
-struct alignas(8) UnityEngine_InputSystem_Joystick : ::pha::game::UnityEngine_InputSystem_InputDevice {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _trigger_k__BackingField;  // 0x208
-    ::pha::game::UnityEngine_InputSystem_Controls_StickControl* _stick_k__BackingField;  // 0x210
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _twist_k__BackingField;  // 0x218
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control* _hatswitch_k__BackingField;  // 0x220
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Joystick : ::pha::game::UnityEngine_InputSystem_InputDevice {
+    Il2CppObject* _trigger_k__BackingField;  // 0x190
+    Il2CppObject* _stick_k__BackingField;  // 0x198
+    Il2CppObject* _twist_k__BackingField;  // 0x1a0
+    Il2CppObject* _hatswitch_k__BackingField;  // 0x1a8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Joystick");
+        return klass;
+    }
+    Il2CppObject* get_trigger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trigger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trigger(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trigger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_stick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_stick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_twist() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_twist", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_twist(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_twist", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_hatswitch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hatswitch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_hatswitch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hatswitch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_current(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_current", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_all() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_all", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MakeCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeCurrent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAdded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAdded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRemoved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemoved", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Joystick) == 0x228, "sizeof(UnityEngine_InputSystem_Joystick)");
+
 
 }  // namespace pha::game

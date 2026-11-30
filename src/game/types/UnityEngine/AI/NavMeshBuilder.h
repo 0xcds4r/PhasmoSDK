@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AI_NavMeshBuilder : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_AI_NavMeshBuilder : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AI.NavMeshBuilder");
+        return klass;
+    }
+    static Il2CppObject* CollectSourcesInternal(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4, int32_t a5, bool a6, Il2CppObject* a7, bool a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollectSourcesInternal", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static Il2CppObject* BuildNavMeshData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildNavMeshData", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static bool UpdateNavMeshDataListInternal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateNavMeshDataListInternal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* UpdateNavMeshDataAsync(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateNavMeshDataAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* UpdateNavMeshDataAsyncListInternal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateNavMeshDataAsyncListInternal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void CollectSourcesInternal_Injected(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4, int32_t a5, bool a6, Il2CppObject* a7, bool a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollectSourcesInternal_Injected", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static bool UpdateNavMeshDataListInternal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateNavMeshDataListInternal_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* UpdateNavMeshDataAsyncListInternal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateNavMeshDataAsyncListInternal_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AI_NavMeshBuilder) == 0x10, "sizeof(UnityEngine_AI_NavMeshBuilder)");
+
 
 }  // namespace pha::game

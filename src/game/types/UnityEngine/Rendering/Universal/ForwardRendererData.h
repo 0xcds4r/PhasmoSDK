@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,29 +30,129 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_Universal_ForwardRendererData_ShaderResources;
-struct UnityEngine_Rendering_Universal_PostProcessData;
-struct UnityEngine_Rendering_Universal_StencilStateData;
-struct UnityEngine_Rendering_Universal_XRSystemData;
+struct ForwardRendererData_ShaderResources;
 
-struct alignas(8) UnityEngine_Rendering_Universal_ForwardRendererData : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererData {
-    ::pha::game::UnityEngine_Rendering_Universal_ForwardRendererData_ShaderResources* shaders;  // 0x40
-    ::pha::game::UnityEngine_Rendering_Universal_PostProcessData* postProcessData;  // 0x48
-    ::pha::game::UnityEngine_Rendering_Universal_XRSystemData* xrSystemData;  // 0x50
-    ::pha::unity::LayerMask m_OpaqueLayerMask;  // 0x58
-    ::pha::unity::LayerMask m_TransparentLayerMask;  // 0x5c
-    ::pha::game::UnityEngine_Rendering_Universal_StencilStateData* m_DefaultStencilState;  // 0x60
-    bool m_ShadowTransparentReceive;  // 0x68
-    uint8_t _pad_0x69[0x3];
-    int32_t m_RenderingMode;  // 0x6c
-    int32_t m_DepthPrimingMode;  // 0x70
-    bool m_AccurateGbufferNormals;  // 0x74
-    bool m_ClusteredRendering;  // 0x75
-    uint8_t _pad_0x76[0x2];
-    int32_t m_TileSize;  // 0x78
-    uint8_t _tail_0x7c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ForwardRendererData : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererData {
+    ::pha::game::ForwardRendererData_ShaderResources* shaders;  // 0x48
+    Il2CppObject* postProcessData;  // 0x50
+    Il2CppObject* xrSystemData;  // 0x58
+    Il2CppObject* m_OpaqueLayerMask;  // 0x60
+    Il2CppObject* m_TransparentLayerMask() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x64, sizeof(value)); return value; }
+    Il2CppObject* m_DefaultStencilState;  // 0x68
+    bool m_ShadowTransparentReceive;  // 0x70
+    uint8_t _pad_0x71[0x3];
+    ::pha::game::RenderingMode m_RenderingMode;  // 0x74
+    Il2CppObject* m_DepthPrimingMode;  // 0x78
+    bool m_AccurateGbufferNormals() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x7c, sizeof(value)); return value; }
+    bool m_ClusteredRendering() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x7d, sizeof(value)); return value; }
+    Il2CppObject* m_TileSize;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ForwardRendererData");
+        return klass;
+    }
+    Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_opaqueLayerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_opaqueLayerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_opaqueLayerMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_opaqueLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_transparentLayerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transparentLayerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_transparentLayerMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_transparentLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_defaultStencilState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultStencilState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_defaultStencilState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultStencilState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_shadowTransparentReceive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowTransparentReceive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_shadowTransparentReceive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowTransparentReceive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::RenderingMode get_renderingMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::RenderingMode>(this);
+    }
+    void set_renderingMode(::pha::game::RenderingMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderingMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_accurateGbufferNormals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_accurateGbufferNormals", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_accurateGbufferNormals(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_accurateGbufferNormals", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ForwardRendererData) == 0x80, "sizeof(UnityEngine_Rendering_Universal_ForwardRendererData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ForwardRendererData, shaders) == 0x48, "UnityEngine_Rendering_Universal_ForwardRendererData.shaders");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ForwardRendererData, postProcessData) == 0x50, "UnityEngine_Rendering_Universal_ForwardRendererData.postProcessData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ForwardRendererData, xrSystemData) == 0x58, "UnityEngine_Rendering_Universal_ForwardRendererData.xrSystemData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ForwardRendererData, m_OpaqueLayerMask) == 0x60, "UnityEngine_Rendering_Universal_ForwardRendererData.m_OpaqueLayerMask");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ForwardRendererData, m_DefaultStencilState) == 0x68, "UnityEngine_Rendering_Universal_ForwardRendererData.m_DefaultStencilState");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ForwardRendererData, m_ShadowTransparentReceive) == 0x70, "UnityEngine_Rendering_Universal_ForwardRendererData.m_ShadowTransparentReceive");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ForwardRendererData, m_RenderingMode) == 0x74, "UnityEngine_Rendering_Universal_ForwardRendererData.m_RenderingMode");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ForwardRendererData, m_DepthPrimingMode) == 0x78, "UnityEngine_Rendering_Universal_ForwardRendererData.m_DepthPrimingMode");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ForwardRendererData, m_TileSize) == 0x80, "UnityEngine_Rendering_Universal_ForwardRendererData.m_TileSize");
 
 }  // namespace pha::game

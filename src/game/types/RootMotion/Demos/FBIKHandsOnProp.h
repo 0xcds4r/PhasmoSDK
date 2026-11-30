@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FullBodyBipedIK;
-
-struct alignas(8) RootMotion_Demos_FBIKHandsOnProp : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_Demos_FBIKHandsOnProp : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
     bool leftHanded;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.FBIKHandsOnProp");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPreRead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPreRead", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandsOnProp(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandsOnProp", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_FBIKHandsOnProp) == 0x30, "sizeof(RootMotion_Demos_FBIKHandsOnProp)");
+static_assert(offsetof(RootMotion_Demos_FBIKHandsOnProp, ik) == 0x20, "RootMotion_Demos_FBIKHandsOnProp.ik");
+static_assert(offsetof(RootMotion_Demos_FBIKHandsOnProp, leftHanded) == 0x28, "RootMotion_Demos_FBIKHandsOnProp.leftHanded");
 
 }  // namespace pha::game

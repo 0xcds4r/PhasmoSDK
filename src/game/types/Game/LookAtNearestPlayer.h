@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,39 +29,34 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct GameController;
-struct GhostAI;
 
+#pragma pack(push, 1)
 struct LookAtNearestPlayer : ::pha::unity::MonoBehaviour {
-    ::pha::game::GhostAI* ghostAI;  // 0x20
-    ::pha::game::GameController* gameController;  // 0x28
-    float speed;  // 0x30
-    float maxDistance;  // 0x34
-    ::pha::unity::Vector2 minMaxX;  // 0x38
-    ::pha::unity::Vector2 minMaxY;  // 0x40
-    ::pha::unity::Vector2 minMaxZ;  // 0x48
-    ::pha::unity::Vector3 offset;  // 0x50
-    bool local;  // 0x5c
-    bool localClamp;  // 0x5d
-    bool clampX;  // 0x5e
-    bool clampY;  // 0x5f
-    bool clampZ;  // 0x60
-    uint8_t _pad_0x61[0x7];
-    ::pha::unity::Transform* targetPlayer;  // 0x68
-    ::pha::unity::Quaternion originalRot;  // 0x70
-    ::pha::unity::Quaternion newRot;  // 0x80
-    float ry;  // 0x90
-    float rx;  // 0x94
-    float rz;  // 0x98
+    ::pha::game::GameController* gameController;  // 0x20
+    float speed;  // 0x28
+    float maxDistance;  // 0x2c
+    Il2CppObject* minMaxX;  // 0x30
+    Il2CppObject* minMaxY;  // 0x38
+    Il2CppObject* minMaxZ;  // 0x40
+    Il2CppObject* offset;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    bool local;  // 0x54
+    bool localClamp;  // 0x55
+    bool clampX;  // 0x56
+    bool clampY;  // 0x57
+    bool clampZ;  // 0x58
+    uint8_t _pad_0x59[0x7];
+    Il2CppObject* targetPlayer;  // 0x60
+    Il2CppObject* originalRot;  // 0x68
+    uint8_t _pad_0x70[0x8];
+    Il2CppObject* newRot;  // 0x78
+    uint8_t _pad_0x80[0x8];
+    float ry;  // 0x88
+    float rx;  // 0x8c
+    float rz;  // 0x90
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LookAtNearestPlayer");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
@@ -69,8 +65,8 @@ struct LookAtNearestPlayer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void InitNearestPlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitNearestPlayer", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -83,42 +79,27 @@ struct LookAtNearestPlayer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void SetNearestPlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetNearestPlayer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetNearestCamera() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetNearestCamera", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    uint8_t _tail_0x9c[0x4];
+    uint8_t _tail_0x94[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(LookAtNearestPlayer, ghostAI) == 0x20, "LookAtNearestPlayer.ghostAI");
-static_assert(offsetof(LookAtNearestPlayer, gameController) == 0x28, "LookAtNearestPlayer.gameController");
-static_assert(offsetof(LookAtNearestPlayer, speed) == 0x30, "LookAtNearestPlayer.speed");
-static_assert(offsetof(LookAtNearestPlayer, maxDistance) == 0x34, "LookAtNearestPlayer.maxDistance");
-static_assert(offsetof(LookAtNearestPlayer, minMaxX) == 0x38, "LookAtNearestPlayer.minMaxX");
-static_assert(offsetof(LookAtNearestPlayer, minMaxY) == 0x40, "LookAtNearestPlayer.minMaxY");
-static_assert(offsetof(LookAtNearestPlayer, minMaxZ) == 0x48, "LookAtNearestPlayer.minMaxZ");
-static_assert(offsetof(LookAtNearestPlayer, offset) == 0x50, "LookAtNearestPlayer.offset");
-static_assert(offsetof(LookAtNearestPlayer, local) == 0x5c, "LookAtNearestPlayer.local");
-static_assert(offsetof(LookAtNearestPlayer, localClamp) == 0x5d, "LookAtNearestPlayer.localClamp");
-static_assert(offsetof(LookAtNearestPlayer, clampX) == 0x5e, "LookAtNearestPlayer.clampX");
-static_assert(offsetof(LookAtNearestPlayer, clampY) == 0x5f, "LookAtNearestPlayer.clampY");
-static_assert(offsetof(LookAtNearestPlayer, clampZ) == 0x60, "LookAtNearestPlayer.clampZ");
-static_assert(offsetof(LookAtNearestPlayer, targetPlayer) == 0x68, "LookAtNearestPlayer.targetPlayer");
-static_assert(offsetof(LookAtNearestPlayer, originalRot) == 0x70, "LookAtNearestPlayer.originalRot");
-static_assert(offsetof(LookAtNearestPlayer, newRot) == 0x80, "LookAtNearestPlayer.newRot");
-static_assert(offsetof(LookAtNearestPlayer, ry) == 0x90, "LookAtNearestPlayer.ry");
-static_assert(offsetof(LookAtNearestPlayer, rx) == 0x94, "LookAtNearestPlayer.rx");
-static_assert(offsetof(LookAtNearestPlayer, rz) == 0x98, "LookAtNearestPlayer.rz");
-static_assert(sizeof(LookAtNearestPlayer) == 0xa0, "sizeof(LookAtNearestPlayer)");
+static_assert(offsetof(LookAtNearestPlayer, gameController) == 0x20, "LookAtNearestPlayer.gameController");
+static_assert(offsetof(LookAtNearestPlayer, speed) == 0x28, "LookAtNearestPlayer.speed");
+static_assert(offsetof(LookAtNearestPlayer, maxDistance) == 0x2c, "LookAtNearestPlayer.maxDistance");
+static_assert(offsetof(LookAtNearestPlayer, minMaxX) == 0x30, "LookAtNearestPlayer.minMaxX");
+static_assert(offsetof(LookAtNearestPlayer, minMaxY) == 0x38, "LookAtNearestPlayer.minMaxY");
+static_assert(offsetof(LookAtNearestPlayer, minMaxZ) == 0x40, "LookAtNearestPlayer.minMaxZ");
+static_assert(offsetof(LookAtNearestPlayer, offset) == 0x48, "LookAtNearestPlayer.offset");
+static_assert(offsetof(LookAtNearestPlayer, local) == 0x54, "LookAtNearestPlayer.local");
+static_assert(offsetof(LookAtNearestPlayer, localClamp) == 0x55, "LookAtNearestPlayer.localClamp");
+static_assert(offsetof(LookAtNearestPlayer, clampX) == 0x56, "LookAtNearestPlayer.clampX");
+static_assert(offsetof(LookAtNearestPlayer, clampY) == 0x57, "LookAtNearestPlayer.clampY");
+static_assert(offsetof(LookAtNearestPlayer, clampZ) == 0x58, "LookAtNearestPlayer.clampZ");
+static_assert(offsetof(LookAtNearestPlayer, targetPlayer) == 0x60, "LookAtNearestPlayer.targetPlayer");
+static_assert(offsetof(LookAtNearestPlayer, originalRot) == 0x68, "LookAtNearestPlayer.originalRot");
+static_assert(offsetof(LookAtNearestPlayer, newRot) == 0x78, "LookAtNearestPlayer.newRot");
+static_assert(offsetof(LookAtNearestPlayer, ry) == 0x88, "LookAtNearestPlayer.ry");
+static_assert(offsetof(LookAtNearestPlayer, rx) == 0x8c, "LookAtNearestPlayer.rx");
+static_assert(offsetof(LookAtNearestPlayer, rz) == 0x90, "LookAtNearestPlayer.rz");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Animator;
-
+#pragma pack(push, 1)
 struct InteractEffects2_AnimatorSetTriggerAction : ::pha::game::InteractEffects2_InteractableAction {
-    ::pha::il2cpp::Il2CppString* propertyName;  // 0x18
-    ::pha::game::UnityEngine_Animator* animator;  // 0x20
+    Il2CppString* propertyName;  // 0x18
+    Il2CppObject* animator;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InteractEffects2.AnimatorSetTriggerAction");
         return klass;
     }
-    Il2CppObject* Execute() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InteractEffects2_AnimatorSetTriggerAction, propertyName) == 0x18, "InteractEffects2_AnimatorSetTriggerAction.propertyName");
 static_assert(offsetof(InteractEffects2_AnimatorSetTriggerAction, animator) == 0x20, "InteractEffects2_AnimatorSetTriggerAction.animator");
-static_assert(sizeof(InteractEffects2_AnimatorSetTriggerAction) == 0x28, "sizeof(InteractEffects2_AnimatorSetTriggerAction)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_string_;
-
-struct alignas(8) UnityEngine_Android_PermissionCallbacks : ::pha::game::UnityEngine_AndroidJavaProxy {
-    ::pha::game::System_Action_string_* PermissionGranted;  // 0x20
-    ::pha::game::System_Action_string_* PermissionDenied;  // 0x28
-    ::pha::game::System_Action_string_* PermissionDeniedAndDontAskAgain;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_Android_PermissionCallbacks : ::pha::game::UnityEngine_AndroidJavaProxy {
+    Il2CppObject* PermissionGranted;  // 0x20
+    Il2CppObject* PermissionDenied;  // 0x28
+    Il2CppObject* PermissionDeniedAndDontAskAgain;  // 0x30
+    Il2CppObject* PermissionRequestDismissed;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Android.PermissionCallbacks");
+        return klass;
+    }
+    void add_PermissionGranted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PermissionGranted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_PermissionGranted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PermissionGranted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_PermissionDenied(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PermissionDenied", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_PermissionDenied(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PermissionDenied", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_PermissionDeniedAndDontAskAgain(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PermissionDeniedAndDontAskAgain", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_PermissionDeniedAndDontAskAgain(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PermissionDeniedAndDontAskAgain", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Invoke(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void onPermissionResult(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("onPermissionResult", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Android_PermissionCallbacks) == 0x38, "sizeof(UnityEngine_Android_PermissionCallbacks)");
+static_assert(offsetof(UnityEngine_Android_PermissionCallbacks, PermissionGranted) == 0x20, "UnityEngine_Android_PermissionCallbacks.PermissionGranted");
+static_assert(offsetof(UnityEngine_Android_PermissionCallbacks, PermissionDenied) == 0x28, "UnityEngine_Android_PermissionCallbacks.PermissionDenied");
+static_assert(offsetof(UnityEngine_Android_PermissionCallbacks, PermissionDeniedAndDontAskAgain) == 0x30, "UnityEngine_Android_PermissionCallbacks.PermissionDeniedAndDontAskAgain");
+static_assert(offsetof(UnityEngine_Android_PermissionCallbacks, PermissionRequestDismissed) == 0x38, "UnityEngine_Android_PermissionCallbacks.PermissionRequestDismissed");
 
 }  // namespace pha::game

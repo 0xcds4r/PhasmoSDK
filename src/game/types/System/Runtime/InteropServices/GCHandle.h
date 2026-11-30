@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,156 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Runtime_InteropServices_GCHandle {
-    intptr_t handle;  // 0x0
+    Il2CppObject* handle;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.InteropServices.GCHandle");
+        return klass;
+    }
+    bool get_IsAllocated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAllocated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* GetRef(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRef", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void SetRef(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRef", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool CanDereferenceHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanDereferenceHandle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* get_Target() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Target", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Target(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Target", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* AddrOfPinnedObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddrOfPinnedObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Alloc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Alloc", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Alloc(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Alloc", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void Free() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Free", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool CheckCurrentDomain(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCurrentDomain", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTarget", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetTargetHandle(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTargetHandle", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void FreeHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetAddrOfPinnedObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAddrOfPinnedObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* FromIntPtr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromIntPtr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ToIntPtr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToIntPtr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_InteropServices_GCHandle) == 0x8, "sizeof(System_Runtime_InteropServices_GCHandle)");
+static_assert(offsetof(System_Runtime_InteropServices_GCHandle, handle) == 0x0, "System_Runtime_InteropServices_GCHandle.handle");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Principal_IIdentity;
-
-struct alignas(8) System_Security_Principal_GenericPrincipal : ::pha::game::System_Security_Claims_ClaimsPrincipal {
-    ::pha::game::System_Security_Principal_IIdentity* m_identity;  // 0x28
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_roles;  // 0x30
+#pragma pack(push, 1)
+struct System_Security_Principal_GenericPrincipal : ::pha::game::System_Security_Claims_ClaimsPrincipal {
+    Il2CppObject* m_identity;  // 0x28
+    Il2CppString* m_roles;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Principal.GenericPrincipal");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Principal_GenericPrincipal) == 0x38, "sizeof(System_Security_Principal_GenericPrincipal)");
+static_assert(offsetof(System_Security_Principal_GenericPrincipal, m_identity) == 0x28, "System_Security_Principal_GenericPrincipal.m_identity");
+static_assert(offsetof(System_Security_Principal_GenericPrincipal, m_roles) == 0x30, "System_Security_Principal_GenericPrincipal.m_roles");
 
 }  // namespace pha::game

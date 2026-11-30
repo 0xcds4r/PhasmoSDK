@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/Doozy_Runtime_UIManager_Listeners_Internal_BaseListener.h"
+#include "game/types/Doozy/Runtime/UIManager/Listeners/Internal/BaseListener.h"
 
 namespace pha::game {
 
@@ -29,18 +30,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Input_MultiplayerInfo;
-struct Doozy_Runtime_UIManager_UIToggleId;
-struct UnityEngine_Events_UnityAction_UIToggleSignalData_;
-
-struct alignas(8) Doozy_Runtime_UIManager_Listeners_UIToggleListener : ::pha::game::Doozy_Runtime_UIManager_Listeners_Internal_BaseListener {
-    ::pha::game::Doozy_Runtime_UIManager_UIToggleId* ToggleId;  // 0x38
-    int32_t Command;  // 0x40
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::UnityEngine_Events_UnityAction_UIToggleSignalData_* _signalCallback_k__BackingField;  // 0x48
-    ::pha::game::Doozy_Runtime_UIManager_Input_MultiplayerInfo* MultiplayerInfo;  // 0x50
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Listeners_UIToggleListener : ::pha::game::Doozy_Runtime_UIManager_Listeners_Internal_BaseListener {
+    Il2CppObject* ToggleId;  // 0x38
+    Il2CppObject* Command;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* MultiplayerInfo;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Listeners.UIToggleListener");
+        return klass;
+    }
+    Il2CppObject* get_signalCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_signalCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetMultiplayerInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMultiplayerInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_multiplayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_hasMultiplayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasMultiplayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    ::pha::game::u__d28__d1e__d1c__d2b__d21__d1c__d26__d26__d33_ get_command() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_command", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d28__d1e__d1c__d2b__d21__d1c__d26__d26__d33_>(this);
+    }
+    static Il2CppObject* get_inputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    int32_t get_playerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_toggleId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toggleId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Listeners_UIToggleListener) == 0x58, "sizeof(Doozy_Runtime_UIManager_Listeners_UIToggleListener)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Listeners_UIToggleListener, ToggleId) == 0x38, "Doozy_Runtime_UIManager_Listeners_UIToggleListener.ToggleId");
+static_assert(offsetof(Doozy_Runtime_UIManager_Listeners_UIToggleListener, Command) == 0x40, "Doozy_Runtime_UIManager_Listeners_UIToggleListener.Command");
+static_assert(offsetof(Doozy_Runtime_UIManager_Listeners_UIToggleListener, field_48) == 0x48, "Doozy_Runtime_UIManager_Listeners_UIToggleListener.field_48");
+static_assert(offsetof(Doozy_Runtime_UIManager_Listeners_UIToggleListener, MultiplayerInfo) == 0x50, "Doozy_Runtime_UIManager_Listeners_UIToggleListener.MultiplayerInfo");
 
 }  // namespace pha::game

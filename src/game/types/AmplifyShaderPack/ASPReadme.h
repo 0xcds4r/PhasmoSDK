@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct AmplifyShaderPack_ASPReadme_ASPBlock;
-struct AmplifyShaderPack_ASPReadme_ASPSection;
-struct UnityEngine_Texture2D;
+struct ASPReadme_ASPBlock;
+struct ASPReadme_ASPSection;
 
-struct alignas(8) AmplifyShaderPack_ASPReadme : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_Texture2D* Icon;  // 0x18
-    ::pha::il2cpp::Il2CppString* Title;  // 0x20
-    ::pha::game::AmplifyShaderPack_ASPReadme_ASPSection* Description;  // 0x28
-    ::pha::game::AmplifyShaderPack_ASPReadme_ASPSection* PropertiesHeader;  // 0x30
-    Il2CppArray<::pha::game::AmplifyShaderPack_ASPReadme_ASPSection*>* Properties;  // 0x38
-    Il2CppArray<::pha::game::AmplifyShaderPack_ASPReadme_ASPBlock*>* AdditionalProperties;  // 0x40
-    Il2CppArray<::pha::game::AmplifyShaderPack_ASPReadme_ASPBlock*>* AdditionalScripts;  // 0x48
+#pragma pack(push, 1)
+struct AmplifyShaderPack_ASPReadme : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* Icon;  // 0x18
+    Il2CppString* Title;  // 0x20
+    ::pha::game::ASPReadme_ASPSection* Description;  // 0x28
+    ::pha::game::ASPReadme_ASPSection* PropertiesHeader;  // 0x30
+    ::pha::game::ASPReadme_ASPSection* Properties;  // 0x38
+    ::pha::game::ASPReadme_ASPBlock* AdditionalProperties;  // 0x40
+    ::pha::game::ASPReadme_ASPBlock* AdditionalScripts;  // 0x48
     bool LoadedLayout;  // 0x50
     uint8_t _pad_0x51[0x3];
-    int32_t RPType;  // 0x54
+    Il2CppObject* RPType;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("AmplifyShaderPack.ASPReadme");
+        return klass;
+    }
+    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(AmplifyShaderPack_ASPReadme) == 0x58, "sizeof(AmplifyShaderPack_ASPReadme)");
+static_assert(offsetof(AmplifyShaderPack_ASPReadme, Icon) == 0x18, "AmplifyShaderPack_ASPReadme.Icon");
+static_assert(offsetof(AmplifyShaderPack_ASPReadme, Title) == 0x20, "AmplifyShaderPack_ASPReadme.Title");
+static_assert(offsetof(AmplifyShaderPack_ASPReadme, Description) == 0x28, "AmplifyShaderPack_ASPReadme.Description");
+static_assert(offsetof(AmplifyShaderPack_ASPReadme, PropertiesHeader) == 0x30, "AmplifyShaderPack_ASPReadme.PropertiesHeader");
+static_assert(offsetof(AmplifyShaderPack_ASPReadme, Properties) == 0x38, "AmplifyShaderPack_ASPReadme.Properties");
+static_assert(offsetof(AmplifyShaderPack_ASPReadme, AdditionalProperties) == 0x40, "AmplifyShaderPack_ASPReadme.AdditionalProperties");
+static_assert(offsetof(AmplifyShaderPack_ASPReadme, AdditionalScripts) == 0x48, "AmplifyShaderPack_ASPReadme.AdditionalScripts");
+static_assert(offsetof(AmplifyShaderPack_ASPReadme, LoadedLayout) == 0x50, "AmplifyShaderPack_ASPReadme.LoadedLayout");
+static_assert(offsetof(AmplifyShaderPack_ASPReadme, RPType) == 0x54, "AmplifyShaderPack_ASPReadme.RPType");
 
 }  // namespace pha::game

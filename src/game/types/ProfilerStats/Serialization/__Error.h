@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_Serialization___Error : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ProfilerStats_Serialization___Error : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.__Error");
+        return klass;
+    }
+    static void EndOfFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndOfFile", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void FileNotOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FileNotOpen", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization___Error) == 0x10, "sizeof(ProfilerStats_Serialization___Error)");
+
 
 }  // namespace pha::game

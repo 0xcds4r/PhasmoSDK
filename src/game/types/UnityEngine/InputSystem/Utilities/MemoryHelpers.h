@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,143 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Utilities_MemoryHelpers : ::pha::il2cpp::Il2CppObject {
-};
+struct MemoryHelpers_BitRegion;
 
-static_assert(sizeof(UnityEngine_InputSystem_Utilities_MemoryHelpers) == 0x10, "sizeof(UnityEngine_InputSystem_Utilities_MemoryHelpers)");
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Utilities_MemoryHelpers : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Utilities.MemoryHelpers");
+        return klass;
+    }
+    static bool Compare(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::MemoryHelpers_BitRegion* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static uint32_t ComputeFollowingByteOffset(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeFollowingByteOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static void WriteSingleBit(Il2CppObject* a0, uint32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSingleBit", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool ReadSingleBit(Il2CppObject* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSingleBit", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void MemCpyBitRegion(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemCpyBitRegion", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static bool MemCmpBitRegion(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2, uint32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemCmpBitRegion", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static void MemSet(Il2CppObject* a0, int32_t a1, uint8_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemSet", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void MemCpyMasked(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemCpyMasked", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static uint32_t ReadMultipleBitsAsUInt(Il2CppObject* a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadMultipleBitsAsUInt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1, a2);
+    }
+    static void WriteUIntAsMultipleBits(Il2CppObject* a0, uint32_t a1, uint32_t a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteUIntAsMultipleBits", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static int32_t ReadTwosComplementMultipleBitsAsInt(Il2CppObject* a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTwosComplementMultipleBitsAsInt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void WriteIntAsTwosComplementMultipleBits(Il2CppObject* a0, uint32_t a1, uint32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteIntAsTwosComplementMultipleBits", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static int32_t ReadExcessKMultipleBitsAsInt(Il2CppObject* a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadExcessKMultipleBitsAsInt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void WriteIntAsExcessKMultipleBits(Il2CppObject* a0, uint32_t a1, uint32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteIntAsExcessKMultipleBits", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static float ReadMultipleBitsAsNormalizedUInt(Il2CppObject* a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadMultipleBitsAsNormalizedUInt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static void WriteNormalizedUIntAsMultipleBits(Il2CppObject* a0, uint32_t a1, uint32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNormalizedUIntAsMultipleBits", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetBitsInBuffer(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBitsInBuffer", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static uint32_t AlignNatural(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlignNatural", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

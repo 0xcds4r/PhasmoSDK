@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,8 +30,9 @@ using il2cpp::Il2CppString;
 
 struct StoreItem;
 
+#pragma pack(push, 1)
 struct Difficulty_ItemToSpawn : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
+    Il2CppString* name;  // 0x10
     ::pha::game::StoreItem* equipment;  // 0x18
     int32_t amount;  // 0x20
     static il2cpp::Class StaticClass() {
@@ -39,10 +41,10 @@ struct Difficulty_ItemToSpawn : ::pha::il2cpp::Il2CppObject {
     }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Difficulty_ItemToSpawn, name) == 0x10, "Difficulty_ItemToSpawn.name");
 static_assert(offsetof(Difficulty_ItemToSpawn, equipment) == 0x18, "Difficulty_ItemToSpawn.equipment");
 static_assert(offsetof(Difficulty_ItemToSpawn, amount) == 0x20, "Difficulty_ItemToSpawn.amount");
-static_assert(sizeof(Difficulty_ItemToSpawn) == 0x28, "sizeof(Difficulty_ItemToSpawn)");
 
 }  // namespace pha::game

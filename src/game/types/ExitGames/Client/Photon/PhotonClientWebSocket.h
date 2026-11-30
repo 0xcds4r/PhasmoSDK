@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_WebSockets_ClientWebSocket;
-struct System_Threading_Tasks_Task;
-
-struct alignas(8) ExitGames_Client_Photon_PhotonClientWebSocket : ::pha::game::ExitGames_Client_Photon_IPhotonSocket {
-    ::pha::game::System_Net_WebSockets_ClientWebSocket* clientWebSocket;  // 0x50
-    ::pha::game::System_Threading_Tasks_Task* sendTask;  // 0x58
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_PhotonClientWebSocket : ::pha::game::ExitGames_Client_Photon_IPhotonSocket {
+    uint8_t _pad_0x28[0x28];
+    Il2CppObject* clientWebSocket;  // 0x50
+    Il2CppObject* sendTask;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.PhotonClientWebSocket");
+        return klass;
+    }
+    bool Connect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void AsyncConnectAndReceive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncConnectAndReceive", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Disconnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disconnect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* Send(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Receive(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Receive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_PhotonClientWebSocket) == 0x60, "sizeof(ExitGames_Client_Photon_PhotonClientWebSocket)");
+static_assert(offsetof(ExitGames_Client_Photon_PhotonClientWebSocket, clientWebSocket) == 0x50, "ExitGames_Client_Photon_PhotonClientWebSocket.clientWebSocket");
+static_assert(offsetof(ExitGames_Client_Photon_PhotonClientWebSocket, sendTask) == 0x58, "ExitGames_Client_Photon_PhotonClientWebSocket.sendTask");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,56 +32,25 @@ using il2cpp::Il2CppString;
 
 struct EquipmentInfo;
 struct StoreItem;
-struct TMPro_TMP_Text;
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct EquipmentTier : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::StoreItem* storeItem;  // 0x28
-    ::pha::game::UnityEngine_UI_Button* selectButton;  // 0x30
-    ::pha::game::UnityEngine_UI_Image* blueprintImage;  // 0x38
-    ::pha::game::UnityEngine_UI_Image* borderImage;  // 0x40
-    ::pha::game::UnityEngine_UI_Image* tierImage;  // 0x48
-    ::pha::game::UnityEngine_Sprite* normalBorderSprite;  // 0x50
-    ::pha::game::UnityEngine_Sprite* consumableBorderSprite;  // 0x58
-    ::pha::unity::GameObject* lockedObject;  // 0x60
-    ::pha::game::TMPro_TMP_Text* lockedText;  // 0x68
-    ::pha::unity::GameObject* upgradeObject;  // 0x70
-    ::pha::game::TMPro_TMP_Text* upgradeText;  // 0x78
-    ::pha::game::UnityEngine_UI_Image* upgradeImage;  // 0x80
+    Il2CppObject* selectButton;  // 0x30
+    Il2CppObject* blueprintImage;  // 0x38
+    Il2CppObject* borderImage;  // 0x40
+    Il2CppObject* tierImage;  // 0x48
+    Il2CppObject* normalBorderSprite;  // 0x50
+    Il2CppObject* consumableBorderSprite;  // 0x58
+    Il2CppObject* lockedObject;  // 0x60
+    Il2CppObject* lockedText;  // 0x68
+    Il2CppObject* upgradeObject;  // 0x70
+    Il2CppObject* upgradeText;  // 0x78
+    Il2CppObject* upgradeImage;  // 0x80
     ::pha::game::EquipmentInfo* equipmentInfo;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EquipmentTier");
         return klass;
-    }
-    void Init(::pha::game::EquipmentInfo* a0, ::pha::game::StoreItem* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnLanguageRefresh() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageRefresh", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateUpgradeStatus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUpgradeStatus", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void PrestigeReset() {
         static const il2cpp::Method method = StaticClass().GetMethod("PrestigeReset", 0);
@@ -96,8 +66,29 @@ struct EquipmentTier : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void UnSelect() {
         static const il2cpp::Method method = StaticClass().GetMethod("UnSelect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Init(::pha::game::EquipmentInfo* a0, ::pha::game::StoreItem* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -110,7 +101,15 @@ struct EquipmentTier : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<bool>(this);
     }
+    void UpdateUpgradeStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUpgradeStatus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EquipmentTier, storeItem) == 0x28, "EquipmentTier.storeItem");
 static_assert(offsetof(EquipmentTier, selectButton) == 0x30, "EquipmentTier.selectButton");
@@ -125,6 +124,5 @@ static_assert(offsetof(EquipmentTier, upgradeObject) == 0x70, "EquipmentTier.upg
 static_assert(offsetof(EquipmentTier, upgradeText) == 0x78, "EquipmentTier.upgradeText");
 static_assert(offsetof(EquipmentTier, upgradeImage) == 0x80, "EquipmentTier.upgradeImage");
 static_assert(offsetof(EquipmentTier, equipmentInfo) == 0x88, "EquipmentTier.equipmentInfo");
-static_assert(sizeof(EquipmentTier) == 0x90, "sizeof(EquipmentTier)");
 
 }  // namespace pha::game

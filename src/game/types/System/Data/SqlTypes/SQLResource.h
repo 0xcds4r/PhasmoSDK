@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_SqlTypes_SQLResource : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Data_SqlTypes_SQLResource : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.SqlTypes.SQLResource");
+        return klass;
+    }
+    static Il2CppString* get_NullString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NullString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_ArithOverflowMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ArithOverflowMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_DivideByZeroMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DivideByZeroMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_NullValueMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NullValueMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_TruncationMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TruncationMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_DateTimeOverflowMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DateTimeOverflowMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_ConcatDiffCollationMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConcatDiffCollationMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_CompareDiffCollationMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompareDiffCollationMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_ConversionOverflowMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConversionOverflowMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_TimeZoneSpecifiedMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TimeZoneSpecifiedMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_InvalidPrecScaleMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InvalidPrecScaleMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_FormatMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FormatMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* InvalidOpStreamClosed(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidOpStreamClosed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* InvalidOpStreamNonWritable(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidOpStreamNonWritable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* InvalidOpStreamNonReadable(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidOpStreamNonReadable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* InvalidOpStreamNonSeekable(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidOpStreamNonSeekable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_SqlTypes_SQLResource) == 0x10, "sizeof(System_Data_SqlTypes_SQLResource)");
+
 
 }  // namespace pha::game

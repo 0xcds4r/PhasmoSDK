@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_X509_X509ExtensionCollection : ::pha::game::System_Collections_CollectionBase {
+#pragma pack(push, 1)
+struct Mono_Security_X509_X509ExtensionCollection : ::pha::game::System_Collections_CollectionBase {
     bool readOnly;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.X509.X509ExtensionCollection");
+        return klass;
+    }
+    int32_t IndexOf(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_X509_X509ExtensionCollection) == 0x20, "sizeof(Mono_Security_X509_X509ExtensionCollection)");
+static_assert(offsetof(Mono_Security_X509_X509ExtensionCollection, readOnly) == 0x18, "Mono_Security_X509_X509ExtensionCollection.readOnly");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_VFXEventAttribute;
-struct UnityEngine_VFX_VisualEffect;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXEventBinderBase : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_VFX_VisualEffect* target;  // 0x20
-    ::pha::il2cpp::Il2CppString* EventName;  // 0x28
-    ::pha::game::UnityEngine_VFX_VFXEventAttribute* eventAttribute;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXEventBinderBase : ::pha::unity::MonoBehaviour {
+    Il2CppObject* target;  // 0x20
+    Il2CppString* EventName;  // 0x28
+    Il2CppObject* eventAttribute;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXEventBinderBase");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateCacheEventAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCacheEventAttribute", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetEventAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEventAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SendEventToVisualEffect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendEventToVisualEffect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXEventBinderBase) == 0x38, "sizeof(UnityEngine_VFX_Utility_VFXEventBinderBase)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXEventBinderBase, target) == 0x20, "UnityEngine_VFX_Utility_VFXEventBinderBase.target");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXEventBinderBase, EventName) == 0x28, "UnityEngine_VFX_Utility_VFXEventBinderBase.EventName");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXEventBinderBase, eventAttribute) == 0x30, "UnityEngine_VFX_Utility_VFXEventBinderBase.eventAttribute");
 
 }  // namespace pha::game

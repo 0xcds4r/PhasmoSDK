@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Btls_MonoBtlsX509Store;
-struct System_Collections_Generic_List_MonoBtlsX509LookupMono_;
+struct MonoBtlsX509Lookup_BoringX509LookupHandle;
 
-struct alignas(8) Mono_Btls_MonoBtlsX509Lookup : ::pha::game::Mono_Btls_MonoBtlsObject {
-    ::pha::game::Mono_Btls_MonoBtlsX509Store* store;  // 0x20
-    int32_t type;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Collections_Generic_List_MonoBtlsX509LookupMono_* monoLookups;  // 0x30
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsX509Lookup : ::pha::game::Mono_Btls_MonoBtlsObject {
+    Il2CppObject* store;  // 0x20
+    Il2CppObject* type;  // 0x28
+    Il2CppObject* monoLookups;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsX509Lookup");
+        return klass;
+    }
+    ::pha::game::MonoBtlsX509Lookup_BoringX509LookupHandle* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoBtlsX509Lookup_BoringX509LookupHandle*>(this);
+    }
+    static Il2CppObject* mono_btls_x509_lookup_new(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_lookup_new", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t mono_btls_x509_lookup_add_dir(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_lookup_add_dir", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t mono_btls_x509_lookup_add_mono(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_lookup_add_mono", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void mono_btls_x509_lookup_free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_lookup_free", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* mono_btls_x509_lookup_peek_lookup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_lookup_peek_lookup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static ::pha::game::MonoBtlsX509Lookup_BoringX509LookupHandle* Create_internal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create_internal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::MonoBtlsX509Lookup_BoringX509LookupHandle*>(a0, a1);
+    }
+    Il2CppObject* GetNativeLookup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNativeLookup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddDirectory(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDirectory", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddMono(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMono", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddCertificate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCertificate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_MonoBtlsX509Lookup) == 0x38, "sizeof(Mono_Btls_MonoBtlsX509Lookup)");
+static_assert(offsetof(Mono_Btls_MonoBtlsX509Lookup, store) == 0x20, "Mono_Btls_MonoBtlsX509Lookup.store");
+static_assert(offsetof(Mono_Btls_MonoBtlsX509Lookup, type) == 0x28, "Mono_Btls_MonoBtlsX509Lookup.type");
+static_assert(offsetof(Mono_Btls_MonoBtlsX509Lookup, monoLookups) == 0x30, "Mono_Btls_MonoBtlsX509Lookup.monoLookups");
 
 }  // namespace pha::game

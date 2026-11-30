@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputControl_Haptic_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_OpenXR_Input_HapticControl : ::pha::game::UnityEngine_InputSystem_InputControl_Haptic_ {
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_Input_HapticControl : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.Input.HapticControl");
+        return klass;
+    }
+    Il2CppObject* ReadUnprocessedValueFromState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUnprocessedValueFromState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_Input_HapticControl) == 0x180, "sizeof(UnityEngine_XR_OpenXR_Input_HapticControl)");
+
 
 }  // namespace pha::game

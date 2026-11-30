@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Principal_GenericIdentity : ::pha::game::System_Security_Claims_ClaimsIdentity {
-    ::pha::il2cpp::Il2CppString* m_name;  // 0x78
-    ::pha::il2cpp::Il2CppString* m_type;  // 0x80
+#pragma pack(push, 1)
+struct System_Security_Principal_GenericIdentity : ::pha::game::System_Security_Claims_ClaimsIdentity {
+    Il2CppString* m_name;  // 0x78
+    Il2CppString* m_type;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Principal.GenericIdentity");
+        return klass;
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Claims() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Claims", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_AuthenticationType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AuthenticationType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void AddNameClaim() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNameClaim", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Principal_GenericIdentity) == 0x88, "sizeof(System_Security_Principal_GenericIdentity)");
+static_assert(offsetof(System_Security_Principal_GenericIdentity, m_name) == 0x78, "System_Security_Principal_GenericIdentity.m_name");
+static_assert(offsetof(System_Security_Principal_GenericIdentity, m_type) == 0x80, "System_Security_Principal_GenericIdentity.m_type");
 
 }  // namespace pha::game

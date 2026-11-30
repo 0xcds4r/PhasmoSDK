@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/System_Diagnostics_Tracing_EventSource.h"
+#include "game/types/System/Diagnostics/Tracing/EventSource.h"
 
 namespace pha::game {
 
@@ -29,9 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_Tasks_ParallelEtwProvider : ::pha::game::System_Diagnostics_Tracing_EventSource {
+#pragma pack(push, 1)
+struct System_Threading_Tasks_ParallelEtwProvider : ::pha::game::System_Diagnostics_Tracing_EventSource {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.ParallelEtwProvider");
+        return klass;
+    }
+    void ParallelLoopBegin(int32_t a0, int32_t a1, int32_t a2, ::pha::game::ParallelEtwProvider_ForkJoinOperationType a3, int64_t a4, int64_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParallelLoopBegin", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void ParallelLoopEnd(int32_t a0, int32_t a1, int32_t a2, int64_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParallelLoopEnd", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void ParallelFork(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParallelFork", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ParallelJoin(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParallelJoin", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_ParallelEtwProvider) == 0x18, "sizeof(System_Threading_Tasks_ParallelEtwProvider)");
+
 
 }  // namespace pha::game

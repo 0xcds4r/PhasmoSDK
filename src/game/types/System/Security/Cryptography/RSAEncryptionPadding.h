@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Security/Cryptography/HashAlgorithmName.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,116 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_RSAEncryptionPadding : ::pha::il2cpp::Il2CppObject {
-    int32_t _mode;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Security_Cryptography_HashAlgorithmName _oaepHashAlgorithm;  // 0x18
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RSAEncryptionPadding : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _mode;  // 0x10
+    Il2CppObject* _oaepHashAlgorithm;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RSAEncryptionPadding");
+        return klass;
+    }
+    static Il2CppObject* get_Pkcs1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Pkcs1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_OaepSHA1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OaepSHA1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_OaepSHA256() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OaepSHA256", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_OaepSHA384() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OaepSHA384", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_OaepSHA512() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OaepSHA512", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateOaep(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateOaep", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* get_Mode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Mode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_OaepHashAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OaepHashAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static int32_t CombineHashCodes(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineHashCodes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RSAEncryptionPadding) == 0x20, "sizeof(System_Security_Cryptography_RSAEncryptionPadding)");
+static_assert(offsetof(System_Security_Cryptography_RSAEncryptionPadding, _mode) == 0x10, "System_Security_Cryptography_RSAEncryptionPadding._mode");
+static_assert(offsetof(System_Security_Cryptography_RSAEncryptionPadding, _oaepHashAlgorithm) == 0x18, "System_Security_Cryptography_RSAEncryptionPadding._oaepHashAlgorithm");
 
 }  // namespace pha::game

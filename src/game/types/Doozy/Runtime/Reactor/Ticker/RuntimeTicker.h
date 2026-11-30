@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Common/SingletonBehaviour_RuntimeTicker_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Reactor_Ticker_RuntimeTicker : ::pha::game::Doozy_Runtime_Common_SingletonBehaviour_RuntimeTicker_ {
-    bool _initialized_k__BackingField;  // 0x20
+struct u__d22__d28__d1f__d1f__d3b__d3b__d2f__d21__d38_;
+
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Ticker_RuntimeTicker : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    bool field_20;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Ticker.RuntimeTicker");
+        return klass;
+    }
+    static float get_timeSinceStartup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timeSinceStartup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static ::pha::game::u__d22__d28__d1f__d1f__d3b__d3b__d2f__d21__d38_* get_service() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_service", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::u__d22__d28__d1f__d1f__d3b__d3b__d2f__d21__d38_*>();
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Ticker_RuntimeTicker) == 0x28, "sizeof(Doozy_Runtime_Reactor_Ticker_RuntimeTicker)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Ticker_RuntimeTicker, field_20) == 0x20, "Doozy_Runtime_Reactor_Ticker_RuntimeTicker.field_20");
 
 }  // namespace pha::game

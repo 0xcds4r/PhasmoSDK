@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_Sockets_NetworkStream;
-struct System_Net_Sockets_Socket;
-
-struct alignas(8) System_Net_Sockets_TcpClient : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_Sockets_Socket* m_ClientSocket;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_Sockets_TcpClient : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ClientSocket;  // 0x10
     bool m_Active;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_Net_Sockets_NetworkStream* m_DataStream;  // 0x20
-    int32_t m_Family;  // 0x28
-    bool m_CleanedUp;  // 0x2c
-    uint8_t _tail_0x2d[0x3];
+    Il2CppObject* m_DataStream;  // 0x20
+    Il2CppObject* m_Family;  // 0x28
+    bool m_CleanedUp() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Sockets.TcpClient");
+        return klass;
+    }
+    Il2CppObject* get_Client() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Client", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Client(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Client", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Connect(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Connect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* BeginConnect(Il2CppString* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginConnect", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void EndConnect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndConnect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ConnectAsync(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Sockets_TcpClient) == 0x30, "sizeof(System_Net_Sockets_TcpClient)");
+static_assert(offsetof(System_Net_Sockets_TcpClient, m_ClientSocket) == 0x10, "System_Net_Sockets_TcpClient.m_ClientSocket");
+static_assert(offsetof(System_Net_Sockets_TcpClient, m_Active) == 0x18, "System_Net_Sockets_TcpClient.m_Active");
+static_assert(offsetof(System_Net_Sockets_TcpClient, m_DataStream) == 0x20, "System_Net_Sockets_TcpClient.m_DataStream");
+static_assert(offsetof(System_Net_Sockets_TcpClient, m_Family) == 0x28, "System_Net_Sockets_TcpClient.m_Family");
 
 }  // namespace pha::game

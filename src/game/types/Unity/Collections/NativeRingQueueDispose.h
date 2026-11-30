@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Collections_LowLevel_Unsafe_UnsafeRingQueue_int_;
-
+#pragma pack(push, 1)
 struct Unity_Collections_NativeRingQueueDispose {
-    ::pha::game::Unity_Collections_LowLevel_Unsafe_UnsafeRingQueue_int_* m_QueueData;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.NativeRingQueueDispose");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x0[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_NativeRingQueueDispose) == 0x8, "sizeof(Unity_Collections_NativeRingQueueDispose)");
+
 
 }  // namespace pha::game

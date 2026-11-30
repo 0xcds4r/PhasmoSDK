@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,35 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Player;
-struct TMPro_TMP_Text;
-struct UnityEngine_Rendering_Volume;
-
+#pragma pack(push, 1)
 struct VRLoading : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Rendering_Volume* postProcessingVolume;  // 0x20
-    ::pha::game::TMPro_TMP_Text* progressText;  // 0x28
-    ::pha::game::Player* player;  // 0x30
-    ::pha::unity::Camera* cam;  // 0x38
-    ::pha::unity::GameObject* canvasGO;  // 0x40
-    float fadeTime;  // 0x48
-    float actualFadeTime;  // 0x4c
+    Il2CppObject* postProcessingVolume;  // 0x20
+    Il2CppObject* progressText;  // 0x28
+    Il2CppObject* cam;  // 0x30
+    Il2CppObject* canvasGO;  // 0x38
+    bool isLoadScreenInstance;  // 0x40
+    uint8_t _pad_0x41[0x3];
+    float field_44;  // 0x44
+    float field_48;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRLoading");
         return klass;
-    }
-    Il2CppObject* Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void StartFade(bool a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartFade", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
     }
     void StartLoading(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("StartLoading", 1);
@@ -71,15 +56,23 @@ struct VRLoading : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    Il2CppObject* Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VRLoading, postProcessingVolume) == 0x20, "VRLoading.postProcessingVolume");
 static_assert(offsetof(VRLoading, progressText) == 0x28, "VRLoading.progressText");
-static_assert(offsetof(VRLoading, player) == 0x30, "VRLoading.player");
-static_assert(offsetof(VRLoading, cam) == 0x38, "VRLoading.cam");
-static_assert(offsetof(VRLoading, canvasGO) == 0x40, "VRLoading.canvasGO");
-static_assert(offsetof(VRLoading, fadeTime) == 0x48, "VRLoading.fadeTime");
-static_assert(offsetof(VRLoading, actualFadeTime) == 0x4c, "VRLoading.actualFadeTime");
-static_assert(sizeof(VRLoading) == 0x50, "sizeof(VRLoading)");
+static_assert(offsetof(VRLoading, cam) == 0x30, "VRLoading.cam");
+static_assert(offsetof(VRLoading, canvasGO) == 0x38, "VRLoading.canvasGO");
+static_assert(offsetof(VRLoading, isLoadScreenInstance) == 0x40, "VRLoading.isLoadScreenInstance");
+static_assert(offsetof(VRLoading, field_44) == 0x44, "VRLoading.field_44");
+static_assert(offsetof(VRLoading, field_48) == 0x48, "VRLoading.field_48");
 
 }  // namespace pha::game

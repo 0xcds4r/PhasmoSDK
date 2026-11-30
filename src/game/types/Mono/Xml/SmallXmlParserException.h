@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Xml_SmallXmlParserException : ::pha::game::System_SystemException {
+#pragma pack(push, 1)
+struct Mono_Xml_SmallXmlParserException : ::pha::game::System_SystemException {
     int32_t line;  // 0x90
     int32_t column;  // 0x94
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Xml.SmallXmlParserException");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Xml_SmallXmlParserException) == 0x98, "sizeof(Mono_Xml_SmallXmlParserException)");
+static_assert(offsetof(Mono_Xml_SmallXmlParserException, line) == 0x90, "Mono_Xml_SmallXmlParserException.line");
+static_assert(offsetof(Mono_Xml_SmallXmlParserException, column) == 0x94, "Mono_Xml_SmallXmlParserException.column");
 
 }  // namespace pha::game

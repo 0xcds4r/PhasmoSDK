@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,123 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_uint__TMP_GlyphPairAdjustmentRecord_;
-struct System_Collections_Generic_List_TMP_GlyphPairAdjustmentRecord_;
-
-struct alignas(8) TMPro_TMP_FontFeatureTable : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_TMP_GlyphPairAdjustmentRecord_* m_GlyphPairAdjustmentRecords;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_uint__TMP_GlyphPairAdjustmentRecord_* m_GlyphPairAdjustmentRecordLookupDictionary;  // 0x18
+#pragma pack(push, 1)
+struct TMPro_TMP_FontFeatureTable : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_MultipleSubstitutionRecords;  // 0x10
+    Il2CppObject* m_LigatureSubstitutionRecords;  // 0x18
+    Il2CppObject* m_GlyphPairAdjustmentRecords;  // 0x20
+    Il2CppObject* m_MarkToBaseAdjustmentRecords;  // 0x28
+    Il2CppObject* m_MarkToMarkAdjustmentRecords;  // 0x30
+    Il2CppObject* m_LigatureSubstitutionRecordLookup;  // 0x38
+    Il2CppObject* m_GlyphPairAdjustmentRecordLookup;  // 0x40
+    Il2CppObject* m_MarkToBaseAdjustmentRecordLookup;  // 0x48
+    Il2CppObject* m_MarkToMarkAdjustmentRecordLookup;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_FontFeatureTable");
+        return klass;
+    }
+    Il2CppObject* get_multipleSubstitutionRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multipleSubstitutionRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_multipleSubstitutionRecords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_multipleSubstitutionRecords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ligatureRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ligatureRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ligatureRecords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ligatureRecords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_glyphPairAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_glyphPairAdjustmentRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_glyphPairAdjustmentRecords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_glyphPairAdjustmentRecords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MarkToBaseAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MarkToBaseAdjustmentRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MarkToBaseAdjustmentRecords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MarkToBaseAdjustmentRecords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MarkToMarkAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MarkToMarkAdjustmentRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MarkToMarkAdjustmentRecords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MarkToMarkAdjustmentRecords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SortGlyphPairAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortGlyphPairAdjustmentRecords", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SortMarkToBaseAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortMarkToBaseAdjustmentRecords", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SortMarkToMarkAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortMarkToMarkAdjustmentRecords", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_FontFeatureTable) == 0x20, "sizeof(TMPro_TMP_FontFeatureTable)");
+static_assert(offsetof(TMPro_TMP_FontFeatureTable, m_MultipleSubstitutionRecords) == 0x10, "TMPro_TMP_FontFeatureTable.m_MultipleSubstitutionRecords");
+static_assert(offsetof(TMPro_TMP_FontFeatureTable, m_LigatureSubstitutionRecords) == 0x18, "TMPro_TMP_FontFeatureTable.m_LigatureSubstitutionRecords");
+static_assert(offsetof(TMPro_TMP_FontFeatureTable, m_GlyphPairAdjustmentRecords) == 0x20, "TMPro_TMP_FontFeatureTable.m_GlyphPairAdjustmentRecords");
+static_assert(offsetof(TMPro_TMP_FontFeatureTable, m_MarkToBaseAdjustmentRecords) == 0x28, "TMPro_TMP_FontFeatureTable.m_MarkToBaseAdjustmentRecords");
+static_assert(offsetof(TMPro_TMP_FontFeatureTable, m_MarkToMarkAdjustmentRecords) == 0x30, "TMPro_TMP_FontFeatureTable.m_MarkToMarkAdjustmentRecords");
+static_assert(offsetof(TMPro_TMP_FontFeatureTable, m_LigatureSubstitutionRecordLookup) == 0x38, "TMPro_TMP_FontFeatureTable.m_LigatureSubstitutionRecordLookup");
+static_assert(offsetof(TMPro_TMP_FontFeatureTable, m_GlyphPairAdjustmentRecordLookup) == 0x40, "TMPro_TMP_FontFeatureTable.m_GlyphPairAdjustmentRecordLookup");
+static_assert(offsetof(TMPro_TMP_FontFeatureTable, m_MarkToBaseAdjustmentRecordLookup) == 0x48, "TMPro_TMP_FontFeatureTable.m_MarkToBaseAdjustmentRecordLookup");
+static_assert(offsetof(TMPro_TMP_FontFeatureTable, m_MarkToMarkAdjustmentRecordLookup) == 0x50, "TMPro_TMP_FontFeatureTable.m_MarkToMarkAdjustmentRecordLookup");
 
 }  // namespace pha::game

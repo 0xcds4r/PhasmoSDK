@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,101 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Uri;
-
-struct alignas(8) System_UriBuilder : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_UriBuilder : ::pha::il2cpp::Il2CppObject {
     bool _changed;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::il2cpp::Il2CppString* _fragment;  // 0x18
-    ::pha::il2cpp::Il2CppString* _host;  // 0x20
-    ::pha::il2cpp::Il2CppString* _password;  // 0x28
-    ::pha::il2cpp::Il2CppString* _path;  // 0x30
+    Il2CppString* _fragment;  // 0x18
+    Il2CppString* _host;  // 0x20
+    Il2CppString* _password;  // 0x28
+    Il2CppString* _path;  // 0x30
     int32_t _port;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::il2cpp::Il2CppString* _query;  // 0x40
-    ::pha::il2cpp::Il2CppString* _scheme;  // 0x48
-    ::pha::il2cpp::Il2CppString* _schemeDelimiter;  // 0x50
-    ::pha::game::System_Uri* _uri;  // 0x58
-    ::pha::il2cpp::Il2CppString* _username;  // 0x60
+    Il2CppString* _query;  // 0x40
+    Il2CppString* _scheme;  // 0x48
+    Il2CppString* _schemeDelimiter;  // 0x50
+    Il2CppObject* _uri;  // 0x58
+    Il2CppString* _username;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.UriBuilder");
+        return klass;
+    }
+    void Init(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Host() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Host", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Path(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Path", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Port(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Port", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Uri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Uri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SetFieldsFromUri(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFieldsFromUri", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_UriBuilder) == 0x68, "sizeof(System_UriBuilder)");
+static_assert(offsetof(System_UriBuilder, _changed) == 0x10, "System_UriBuilder._changed");
+static_assert(offsetof(System_UriBuilder, _fragment) == 0x18, "System_UriBuilder._fragment");
+static_assert(offsetof(System_UriBuilder, _host) == 0x20, "System_UriBuilder._host");
+static_assert(offsetof(System_UriBuilder, _password) == 0x28, "System_UriBuilder._password");
+static_assert(offsetof(System_UriBuilder, _path) == 0x30, "System_UriBuilder._path");
+static_assert(offsetof(System_UriBuilder, _port) == 0x38, "System_UriBuilder._port");
+static_assert(offsetof(System_UriBuilder, _query) == 0x40, "System_UriBuilder._query");
+static_assert(offsetof(System_UriBuilder, _scheme) == 0x48, "System_UriBuilder._scheme");
+static_assert(offsetof(System_UriBuilder, _schemeDelimiter) == 0x50, "System_UriBuilder._schemeDelimiter");
+static_assert(offsetof(System_UriBuilder, _uri) == 0x58, "System_UriBuilder._uri");
+static_assert(offsetof(System_UriBuilder, _username) == 0x60, "System_UriBuilder._username");
 
 }  // namespace pha::game

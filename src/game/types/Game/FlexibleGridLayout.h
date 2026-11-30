@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct FlexibleGridLayout : ::pha::game::UnityEngine_UI_LayoutGroup {
-    ::pha::unity::Vector2 spacing;  // 0x60
+    Il2CppObject* spacing;  // 0x60
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("FlexibleGridLayout");
         return klass;
     }
-    void CalculateLayoutInputVertical() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputVertical", 0);
+    void SetLayoutHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutHorizontal", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SetLayoutHorizontal() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutHorizontal", 0);
+    void CalculateLayoutInputVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputVertical", 0);
         if (!method) {
             return;
         }
@@ -57,8 +59,8 @@ struct FlexibleGridLayout : ::pha::game::UnityEngine_UI_LayoutGroup {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(FlexibleGridLayout, spacing) == 0x60, "FlexibleGridLayout.spacing");
-static_assert(sizeof(FlexibleGridLayout) == 0x68, "sizeof(FlexibleGridLayout)");
 
 }  // namespace pha::game

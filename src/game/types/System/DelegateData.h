@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_DelegateData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Type* target_type;  // 0x10
-    ::pha::il2cpp::Il2CppString* method_name;  // 0x18
+#pragma pack(push, 1)
+struct System_DelegateData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* target_type;  // 0x10
+    Il2CppString* method_name;  // 0x18
     bool curried_first_arg;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.DelegateData");
+        return klass;
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_DelegateData) == 0x28, "sizeof(System_DelegateData)");
+static_assert(offsetof(System_DelegateData, target_type) == 0x10, "System_DelegateData.target_type");
+static_assert(offsetof(System_DelegateData, method_name) == 0x18, "System_DelegateData.method_name");
+static_assert(offsetof(System_DelegateData, curried_first_arg) == 0x20, "System_DelegateData.curried_first_arg");
 
 }  // namespace pha::game

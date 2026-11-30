@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Utilities_EnumInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_EnumInfo : ::pha::il2cpp::Il2CppObject {
     bool IsFlags;  // 0x10
     uint8_t _pad_0x11[0x7];
-    Il2CppArray<uint64_t>* Values;  // 0x18
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* Names;  // 0x20
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* ResolvedNames;  // 0x28
+    uint64_t Values;  // 0x18
+    Il2CppString* Names;  // 0x20
+    Il2CppString* ResolvedNames;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.EnumInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_EnumInfo) == 0x30, "sizeof(Newtonsoft_Json_Utilities_EnumInfo)");
+static_assert(offsetof(Newtonsoft_Json_Utilities_EnumInfo, IsFlags) == 0x10, "Newtonsoft_Json_Utilities_EnumInfo.IsFlags");
+static_assert(offsetof(Newtonsoft_Json_Utilities_EnumInfo, Values) == 0x18, "Newtonsoft_Json_Utilities_EnumInfo.Values");
+static_assert(offsetof(Newtonsoft_Json_Utilities_EnumInfo, Names) == 0x20, "Newtonsoft_Json_Utilities_EnumInfo.Names");
+static_assert(offsetof(Newtonsoft_Json_Utilities_EnumInfo, ResolvedNames) == 0x28, "Newtonsoft_Json_Utilities_EnumInfo.ResolvedNames");
 
 }  // namespace pha::game

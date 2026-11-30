@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,314 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_IKSolverFullBodyBiped : ::pha::game::RootMotion_FinalIK_IKSolverFullBody {
-    ::pha::unity::Transform* rootNode;  // 0xd0
+struct BipedLimbOrientations_LimbOrientation;
+
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolverFullBodyBiped : ::pha::game::RootMotion_FinalIK_IKSolverFullBody {
+    Il2CppObject* rootNode;  // 0xd0
     float spineStiffness;  // 0xd8
     float pullBodyVertical;  // 0xdc
     float pullBodyHorizontal;  // 0xe0
-    ::pha::unity::Vector3 _pullBodyOffset_k__BackingField;  // 0xe4
-    ::pha::unity::Vector3 offset;  // 0xf0
-    uint8_t _tail_0xfc[0x4];
+    uint8_t _pad_0xe4[0xc];
+    Il2CppObject* offset;  // 0xf0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolverFullBodyBiped");
+        return klass;
+    }
+    Il2CppObject* get_bodyEffector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bodyEffector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftShoulderEffector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftShoulderEffector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightShoulderEffector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightShoulderEffector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftThighEffector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftThighEffector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightThighEffector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightThighEffector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftHandEffector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftHandEffector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightHandEffector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightHandEffector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftFootEffector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftFootEffector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightFootEffector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightFootEffector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftArmChain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftArmChain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightArmChain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightArmChain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftLegChain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftLegChain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightLegChain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightLegChain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftArmMapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftArmMapping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightArmMapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightArmMapping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftLegMapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftLegMapping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightLegMapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightLegMapping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_headMapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_headMapping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetChainWeights(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChainWeights", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetEffectorWeights(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEffectorWeights", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetEffector(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEffector", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetEndEffector(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEndEffector", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetSpineMapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpineMapping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetHeadMapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHeadMapping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetBendConstraint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBendConstraint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SetToReferences(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToReferences", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* DetectRootNodeBone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetectRootNodeBone", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void SetLimbOrientations(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLimbOrientations", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pullBodyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pullBodyOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pullBodyOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pullBodyOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLimbOrientation(Il2CppObject* a0, ::pha::game::BipedLimbOrientations_LimbOrientation* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLimbOrientation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* GetLeftClavicle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeftClavicle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetRightClavicle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRightClavicle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool Contains(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    void ReadPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadPose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PullBody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PullBody", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetBodyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBodyOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetHandBodyPull(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHandBodyPull", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void ApplyBendConstraints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBendConstraints", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WritePose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolverFullBodyBiped) == 0x100, "sizeof(RootMotion_FinalIK_IKSolverFullBodyBiped)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBodyBiped, rootNode) == 0xd0, "RootMotion_FinalIK_IKSolverFullBodyBiped.rootNode");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBodyBiped, spineStiffness) == 0xd8, "RootMotion_FinalIK_IKSolverFullBodyBiped.spineStiffness");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBodyBiped, pullBodyVertical) == 0xdc, "RootMotion_FinalIK_IKSolverFullBodyBiped.pullBodyVertical");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBodyBiped, pullBodyHorizontal) == 0xe0, "RootMotion_FinalIK_IKSolverFullBodyBiped.pullBodyHorizontal");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBodyBiped, offset) == 0xf0, "RootMotion_FinalIK_IKSolverFullBodyBiped.offset");
 
 }  // namespace pha::game

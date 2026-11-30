@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_AimIK;
-struct RootMotion_FinalIK_FullBodyBipedIK;
-struct RootMotion_FinalIK_Recoil;
-
-struct alignas(8) RootMotion_Demos_AnimatorController3rdPersonIK : ::pha::game::RootMotion_Demos_AnimatorController3rdPerson {
+#pragma pack(push, 1)
+struct RootMotion_Demos_AnimatorController3rdPersonIK : ::pha::game::RootMotion_Demos_AnimatorController3rdPerson {
+    uint8_t _pad_0x60[0x8];
     float headLookWeight;  // 0x68
-    ::pha::unity::Vector3 gunHoldOffset;  // 0x6c
-    ::pha::unity::Vector3 leftHandOffset;  // 0x78
-    uint8_t _pad_0x84[0x4];
-    ::pha::game::RootMotion_FinalIK_Recoil* recoil;  // 0x88
-    ::pha::game::RootMotion_FinalIK_AimIK* aim;  // 0x90
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x98
-    ::pha::unity::Vector3 headLookAxis;  // 0xa0
-    ::pha::unity::Vector3 leftHandPosRelToRightHand;  // 0xac
-    ::pha::unity::Quaternion leftHandRotRelToRightHand;  // 0xb8
-    ::pha::unity::Vector3 aimTarget;  // 0xc8
-    ::pha::unity::Quaternion rightHandRotation;  // 0xd4
-    uint8_t _tail_0xe4[0x4];
+    Il2CppObject* gunHoldOffset;  // 0x6c
+    uint8_t _pad_0x74[0x4];
+    Il2CppObject* leftHandOffset;  // 0x78
+    uint8_t _pad_0x80[0x8];
+    Il2CppObject* recoil;  // 0x88
+    Il2CppObject* aim;  // 0x90
+    Il2CppObject* ik;  // 0x98
+    Il2CppObject* headLookAxis;  // 0xa0
+    uint8_t _pad_0xa8[0x4];
+    Il2CppObject* leftHandPosRelToRightHand;  // 0xac
+    uint8_t _pad_0xb4[0x4];
+    Il2CppObject* leftHandRotRelToRightHand;  // 0xb8
+    uint8_t _pad_0xc0[0x8];
+    Il2CppObject* aimTarget;  // 0xc8
+    uint8_t _pad_0xd0[0x4];
+    Il2CppObject* rightHandRotation;  // 0xd4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.AnimatorController3rdPersonIK");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Move(Il2CppObject* a0, bool a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Move", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Read() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AimIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AimIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FBBIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FBBIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPreRead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPreRead", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HeadLookAt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HeadLookAt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xdc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_AnimatorController3rdPersonIK) == 0xe8, "sizeof(RootMotion_Demos_AnimatorController3rdPersonIK)");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPersonIK, headLookWeight) == 0x68, "RootMotion_Demos_AnimatorController3rdPersonIK.headLookWeight");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPersonIK, gunHoldOffset) == 0x6c, "RootMotion_Demos_AnimatorController3rdPersonIK.gunHoldOffset");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPersonIK, leftHandOffset) == 0x78, "RootMotion_Demos_AnimatorController3rdPersonIK.leftHandOffset");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPersonIK, recoil) == 0x88, "RootMotion_Demos_AnimatorController3rdPersonIK.recoil");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPersonIK, aim) == 0x90, "RootMotion_Demos_AnimatorController3rdPersonIK.aim");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPersonIK, ik) == 0x98, "RootMotion_Demos_AnimatorController3rdPersonIK.ik");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPersonIK, headLookAxis) == 0xa0, "RootMotion_Demos_AnimatorController3rdPersonIK.headLookAxis");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPersonIK, leftHandPosRelToRightHand) == 0xac, "RootMotion_Demos_AnimatorController3rdPersonIK.leftHandPosRelToRightHand");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPersonIK, leftHandRotRelToRightHand) == 0xb8, "RootMotion_Demos_AnimatorController3rdPersonIK.leftHandRotRelToRightHand");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPersonIK, aimTarget) == 0xc8, "RootMotion_Demos_AnimatorController3rdPersonIK.aimTarget");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPersonIK, rightHandRotation) == 0xd4, "RootMotion_Demos_AnimatorController3rdPersonIK.rightHandRotation");
 
 }  // namespace pha::game

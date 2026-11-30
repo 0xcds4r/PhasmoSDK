@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,302 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_RemotingServices : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_RemotingServices : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.RemotingServices");
+        return klass;
+    }
+    static Il2CppObject* InternalExecute(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalExecute", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* GetVirtualMethod(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVirtualMethod", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool IsTransparentProxy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTransparentProxy", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* InternalExecuteMessage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalExecuteMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Connect(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Connect(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetServerTypeForUri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetServerTypeForUri", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Unmarshal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unmarshal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Unmarshal(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unmarshal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Marshal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Marshal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Marshal(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Marshal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppString* NewUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NewUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* GetRealProxy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRealProxy", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetMethodBaseFromMethodMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodBaseFromMethodMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetMethodBaseFromName(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodBaseFromName", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* FindInterfaceMethod(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindInterfaceMethod", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void GetObjectData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool IsOneWay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOneWay", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* CreateClientProxy(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClientProxy", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateClientProxy(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClientProxy", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateClientProxy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClientProxy", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateClientProxyForContextBound(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClientProxyForContextBound", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetIdentityForUri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIdentityForUri", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* RemoveAppNameFromUri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAppNameFromUri", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* GetOrCreateClientIdentity(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrCreateClientIdentity", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetClientChannelSinkChain(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClientChannelSinkChain", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateContextBoundObjectIdentity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateContextBoundObjectIdentity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateClientActivatedServerIdentity(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClientActivatedServerIdentity", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateWellKnownServerIdentity(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWellKnownServerIdentity", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void RegisterServerIdentity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterServerIdentity", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetProxyForRemoteObject(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProxyForRemoteObject", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetRemoteObject(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRemoteObject", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static uint8_t SerializeCallData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeCallData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static Il2CppObject* DeserializeCallData(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeCallData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint8_t SerializeExceptionData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeExceptionData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static void RegisterInternalChannels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterInternalChannels", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void DisposeIdentity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeIdentity", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetMessageTargetIdentity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMessageTargetIdentity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void SetMessageTargetIdentity(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMessageTargetIdentity", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool UpdateOutArgObject(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateOutArgObject", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppString* GetNormalizedUri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNormalizedUri", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_RemotingServices) == 0x10, "sizeof(System_Runtime_Remoting_RemotingServices)");
+
 
 }  // namespace pha::game

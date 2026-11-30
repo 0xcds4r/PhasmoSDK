@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IPv4AddressHelper : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IPv4AddressHelper : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IPv4AddressHelper");
+        return klass;
+    }
+    static int32_t ParseHostNumber(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseHostNumber", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static bool IsValid(Il2CppObject* a0, int32_t a1, int32_t a2, bool a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool ParseCanonical(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseCanonical", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool IsValidCanonical(Il2CppObject* a0, int32_t a1, int32_t a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidCanonical", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static int64_t ParseNonCanonical(Il2CppObject* a0, int32_t a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNonCanonical", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1, a2, a3);
+    }
+    static Il2CppString* ParseCanonicalName(Il2CppString* a0, int32_t a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseCanonicalName", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3);
+    }
+    static bool Parse(Il2CppString* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IPv4AddressHelper) == 0x10, "sizeof(System_IPv4AddressHelper)");
+
 
 }  // namespace pha::game

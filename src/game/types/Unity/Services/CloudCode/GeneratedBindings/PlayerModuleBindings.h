@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudCode_ICloudCodeService;
-
-struct alignas(8) Unity_Services_CloudCode_GeneratedBindings_PlayerModuleBindings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_CloudCode_ICloudCodeService* k_Service;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_GeneratedBindings_PlayerModuleBindings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* k_Service;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.GeneratedBindings.PlayerModuleBindings");
+        return klass;
+    }
+    Il2CppObject* GetPlayerCosmetics(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerCosmetics", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CheckForceBackup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForceBackup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetPlayerBadges(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerBadges", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* IsReservedName(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReservedName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetPlayerPlatforms(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerPlatforms", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetChallengeTrophy(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChallengeTrophy", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CheckSwitch2NsoSubscription(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSwitch2NsoSubscription", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* PlayerAuthenticate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayerAuthenticate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetMessages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMessages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* AcknowledgeMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcknowledgeMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetSaveCommands() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSaveCommands", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* AcknowledgeSaveCommands(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcknowledgeSaveCommands", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_GeneratedBindings_PlayerModuleBindings) == 0x18, "sizeof(Unity_Services_CloudCode_GeneratedBindings_PlayerModuleBindings)");
+static_assert(offsetof(Unity_Services_CloudCode_GeneratedBindings_PlayerModuleBindings, k_Service) == 0x10, "Unity_Services_CloudCode_GeneratedBindings_PlayerModuleBindings.k_Service");
 
 }  // namespace pha::game

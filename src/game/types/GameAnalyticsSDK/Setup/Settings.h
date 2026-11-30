@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Organization_;
-struct System_Collections_Generic_List_RuntimePlatform_;
-struct System_Collections_Generic_List_Settings_HelpTypes_;
-struct System_Collections_Generic_List_bool_;
-struct System_Collections_Generic_List_int_;
-struct System_Collections_Generic_List_string_;
-struct UnityEngine_GUIStyle;
-struct UnityEngine_Texture2D;
-
-struct alignas(8) GameAnalyticsSDK_Setup_Settings : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Setup_Settings : ::pha::game::UnityEngine_ScriptableObject {
     int32_t TotalMessagesSubmitted;  // 0x18
     int32_t TotalMessagesFailed;  // 0x1c
     int32_t DesignMessagesSubmitted;  // 0x20
@@ -51,35 +44,35 @@ struct alignas(8) GameAnalyticsSDK_Setup_Settings : ::pha::game::UnityEngine_Scr
     int32_t BusinessMessagesFailed;  // 0x3c
     int32_t UserMessagesSubmitted;  // 0x40
     int32_t UserMessagesFailed;  // 0x44
-    ::pha::il2cpp::Il2CppString* CustomArea;  // 0x48
-    ::pha::game::System_Collections_Generic_List_string_* gameKey;  // 0x50
-    ::pha::game::System_Collections_Generic_List_string_* secretKey;  // 0x58
-    ::pha::game::System_Collections_Generic_List_string_* Build;  // 0x60
-    ::pha::game::System_Collections_Generic_List_string_* SelectedPlatformOrganization;  // 0x68
-    ::pha::game::System_Collections_Generic_List_string_* SelectedPlatformStudio;  // 0x70
-    ::pha::game::System_Collections_Generic_List_string_* SelectedPlatformGame;  // 0x78
-    ::pha::game::System_Collections_Generic_List_int_* SelectedPlatformGameID;  // 0x80
-    ::pha::game::System_Collections_Generic_List_int_* SelectedOrganization;  // 0x88
-    ::pha::game::System_Collections_Generic_List_int_* SelectedStudio;  // 0x90
-    ::pha::game::System_Collections_Generic_List_int_* SelectedGame;  // 0x98
-    ::pha::il2cpp::Il2CppString* NewVersion;  // 0xa0
-    ::pha::il2cpp::Il2CppString* Changes;  // 0xa8
+    Il2CppString* CustomArea;  // 0x48
+    Il2CppObject* gameKey;  // 0x50
+    Il2CppObject* secretKey;  // 0x58
+    Il2CppObject* Build;  // 0x60
+    Il2CppObject* SelectedPlatformOrganization;  // 0x68
+    Il2CppObject* SelectedPlatformStudio;  // 0x70
+    Il2CppObject* SelectedPlatformGame;  // 0x78
+    Il2CppObject* SelectedPlatformGameID;  // 0x80
+    Il2CppObject* SelectedOrganization;  // 0x88
+    Il2CppObject* SelectedStudio;  // 0x90
+    Il2CppObject* SelectedGame;  // 0x98
+    Il2CppString* NewVersion;  // 0xa0
+    Il2CppString* Changes;  // 0xa8
     bool SignUpOpen;  // 0xb0
     uint8_t _pad_0xb1[0x7];
-    ::pha::il2cpp::Il2CppString* StudioName;  // 0xb8
-    ::pha::il2cpp::Il2CppString* GameName;  // 0xc0
-    ::pha::il2cpp::Il2CppString* OrganizationName;  // 0xc8
-    ::pha::il2cpp::Il2CppString* OrganizationIdentifier;  // 0xd0
-    ::pha::il2cpp::Il2CppString* EmailGA;  // 0xd8
-    ::pha::il2cpp::Il2CppString* PasswordGA;  // 0xe0
-    ::pha::il2cpp::Il2CppString* TokenGA;  // 0xe8
-    ::pha::il2cpp::Il2CppString* ExpireTime;  // 0xf0
-    ::pha::il2cpp::Il2CppString* LoginStatus;  // 0xf8
+    Il2CppString* StudioName;  // 0xb8
+    Il2CppString* GameName;  // 0xc0
+    Il2CppString* OrganizationName;  // 0xc8
+    Il2CppString* OrganizationIdentifier;  // 0xd0
+    Il2CppString* EmailGA;  // 0xd8
+    Il2CppString* PasswordGA;  // 0xe0
+    Il2CppString* TokenGA;  // 0xe8
+    Il2CppString* ExpireTime;  // 0xf0
+    Il2CppString* LoginStatus;  // 0xf8
     bool JustSignedUp;  // 0x100
     bool HideSignupWarning;  // 0x101
     bool IntroScreen;  // 0x102
     uint8_t _pad_0x103[0x5];
-    ::pha::game::System_Collections_Generic_List_Organization_* Organizations;  // 0x108
+    Il2CppObject* Organizations;  // 0x108
     bool InfoLogEditor;  // 0x110
     bool InfoLogBuild;  // 0x111
     bool VerboseLogBuild;  // 0x112
@@ -87,36 +80,35 @@ struct alignas(8) GameAnalyticsSDK_Setup_Settings : ::pha::game::UnityEngine_Scr
     bool SendExampleGameDataToMyGame;  // 0x114
     bool InternetConnectivity;  // 0x115
     uint8_t _pad_0x116[0x2];
-    ::pha::game::System_Collections_Generic_List_string_* CustomDimensions01;  // 0x118
-    ::pha::game::System_Collections_Generic_List_string_* CustomDimensions02;  // 0x120
-    ::pha::game::System_Collections_Generic_List_string_* CustomDimensions03;  // 0x128
-    ::pha::game::System_Collections_Generic_List_string_* ResourceItemTypes;  // 0x130
-    ::pha::game::System_Collections_Generic_List_string_* ResourceCurrencies;  // 0x138
-    int32_t LastCreatedGamePlatform;  // 0x140
-    uint8_t _pad_0x144[0x4];
-    ::pha::game::System_Collections_Generic_List_RuntimePlatform_* Platforms;  // 0x148
-    int32_t CurrentInspectorState;  // 0x150
+    Il2CppObject* CustomDimensions01;  // 0x118
+    Il2CppObject* CustomDimensions02;  // 0x120
+    Il2CppObject* CustomDimensions03;  // 0x128
+    Il2CppObject* ResourceItemTypes;  // 0x130
+    Il2CppObject* ResourceCurrencies;  // 0x138
+    Il2CppObject* LastCreatedGamePlatform;  // 0x140
+    Il2CppObject* Platforms;  // 0x148
+    ::pha::game::Settings_InspectorStates CurrentInspectorState;  // 0x150
     uint8_t _pad_0x154[0x4];
-    ::pha::game::System_Collections_Generic_List_Settings_HelpTypes_* ClosedHints;  // 0x158
+    Il2CppObject* ClosedHints;  // 0x158
     bool DisplayHints;  // 0x160
     uint8_t _pad_0x161[0x3];
-    ::pha::unity::Vector2 DisplayHintsScrollState;  // 0x164
+    Il2CppObject* DisplayHintsScrollState;  // 0x164
     uint8_t _pad_0x16c[0x4];
-    ::pha::game::UnityEngine_Texture2D* Logo;  // 0x170
-    ::pha::game::UnityEngine_Texture2D* UpdateIcon;  // 0x178
-    ::pha::game::UnityEngine_Texture2D* InfoIcon;  // 0x180
-    ::pha::game::UnityEngine_Texture2D* DeleteIcon;  // 0x188
-    ::pha::game::UnityEngine_Texture2D* GameIcon;  // 0x190
-    ::pha::game::UnityEngine_Texture2D* HomeIcon;  // 0x198
-    ::pha::game::UnityEngine_Texture2D* InstrumentIcon;  // 0x1a0
-    ::pha::game::UnityEngine_Texture2D* QuestionIcon;  // 0x1a8
-    ::pha::game::UnityEngine_Texture2D* UserIcon;  // 0x1b0
-    ::pha::game::UnityEngine_Texture2D* AmazonIcon;  // 0x1b8
-    ::pha::game::UnityEngine_Texture2D* GooglePlayIcon;  // 0x1c0
-    ::pha::game::UnityEngine_Texture2D* iosIcon;  // 0x1c8
-    ::pha::game::UnityEngine_Texture2D* macIcon;  // 0x1d0
-    ::pha::game::UnityEngine_Texture2D* windowsPhoneIcon;  // 0x1d8
-    ::pha::game::UnityEngine_GUIStyle* SignupButton;  // 0x1e0
+    Il2CppObject* Logo;  // 0x170
+    Il2CppObject* UpdateIcon;  // 0x178
+    Il2CppObject* InfoIcon;  // 0x180
+    Il2CppObject* DeleteIcon;  // 0x188
+    Il2CppObject* GameIcon;  // 0x190
+    Il2CppObject* HomeIcon;  // 0x198
+    Il2CppObject* InstrumentIcon;  // 0x1a0
+    Il2CppObject* QuestionIcon;  // 0x1a8
+    Il2CppObject* UserIcon;  // 0x1b0
+    Il2CppObject* AmazonIcon;  // 0x1b8
+    Il2CppObject* GooglePlayIcon;  // 0x1c0
+    Il2CppObject* iosIcon;  // 0x1c8
+    Il2CppObject* macIcon;  // 0x1d0
+    Il2CppObject* windowsPhoneIcon;  // 0x1d8
+    Il2CppObject* SignupButton;  // 0x1e0
     bool UsePlayerSettingsBuildNumber;  // 0x1e8
     bool SubmitErrors;  // 0x1e9
     bool NativeErrorReporting;  // 0x1ea
@@ -129,15 +121,196 @@ struct alignas(8) GameAnalyticsSDK_Setup_Settings : ::pha::game::UnityEngine_Scr
     int32_t FpsCriticalThreshold;  // 0x1f4
     int32_t FpsCirticalSubmitInterval;  // 0x1f8
     uint8_t _pad_0x1fc[0x4];
-    ::pha::game::System_Collections_Generic_List_bool_* PlatformFoldOut;  // 0x200
+    Il2CppObject* PlatformFoldOut;  // 0x200
     bool CustomDimensions01FoldOut;  // 0x208
     bool CustomDimensions02FoldOut;  // 0x209
     bool CustomDimensions03FoldOut;  // 0x20a
     bool ResourceItemTypesFoldOut;  // 0x20b
     bool ResourceCurrenciesFoldOut;  // 0x20c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Setup.Settings");
+        return klass;
+    }
+    void SetCustomUserID(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomUserID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemovePlatformAtIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePlatformAtIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddPlatform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPlatform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetAvailablePlatforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAvailablePlatforms", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool IsGameKeyValid(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsGameKeyValid", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsSecretKeyValid(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSecretKeyValid", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static void UpdateKeys(int32_t a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateKeys", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void UpdateGameKey(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGameKey", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateSecretKey(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSecretKey", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* GetGameKey(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGameKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetSecretKey(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSecretKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void SetCustomArea(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomArea", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetKeys(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKeys", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     uint8_t _tail_0x20d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Setup_Settings) == 0x210, "sizeof(GameAnalyticsSDK_Setup_Settings)");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, TotalMessagesSubmitted) == 0x18, "GameAnalyticsSDK_Setup_Settings.TotalMessagesSubmitted");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, TotalMessagesFailed) == 0x1c, "GameAnalyticsSDK_Setup_Settings.TotalMessagesFailed");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, DesignMessagesSubmitted) == 0x20, "GameAnalyticsSDK_Setup_Settings.DesignMessagesSubmitted");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, DesignMessagesFailed) == 0x24, "GameAnalyticsSDK_Setup_Settings.DesignMessagesFailed");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, QualityMessagesSubmitted) == 0x28, "GameAnalyticsSDK_Setup_Settings.QualityMessagesSubmitted");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, QualityMessagesFailed) == 0x2c, "GameAnalyticsSDK_Setup_Settings.QualityMessagesFailed");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, ErrorMessagesSubmitted) == 0x30, "GameAnalyticsSDK_Setup_Settings.ErrorMessagesSubmitted");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, ErrorMessagesFailed) == 0x34, "GameAnalyticsSDK_Setup_Settings.ErrorMessagesFailed");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, BusinessMessagesSubmitted) == 0x38, "GameAnalyticsSDK_Setup_Settings.BusinessMessagesSubmitted");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, BusinessMessagesFailed) == 0x3c, "GameAnalyticsSDK_Setup_Settings.BusinessMessagesFailed");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, UserMessagesSubmitted) == 0x40, "GameAnalyticsSDK_Setup_Settings.UserMessagesSubmitted");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, UserMessagesFailed) == 0x44, "GameAnalyticsSDK_Setup_Settings.UserMessagesFailed");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, CustomArea) == 0x48, "GameAnalyticsSDK_Setup_Settings.CustomArea");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, gameKey) == 0x50, "GameAnalyticsSDK_Setup_Settings.gameKey");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, secretKey) == 0x58, "GameAnalyticsSDK_Setup_Settings.secretKey");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, Build) == 0x60, "GameAnalyticsSDK_Setup_Settings.Build");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SelectedPlatformOrganization) == 0x68, "GameAnalyticsSDK_Setup_Settings.SelectedPlatformOrganization");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SelectedPlatformStudio) == 0x70, "GameAnalyticsSDK_Setup_Settings.SelectedPlatformStudio");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SelectedPlatformGame) == 0x78, "GameAnalyticsSDK_Setup_Settings.SelectedPlatformGame");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SelectedPlatformGameID) == 0x80, "GameAnalyticsSDK_Setup_Settings.SelectedPlatformGameID");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SelectedOrganization) == 0x88, "GameAnalyticsSDK_Setup_Settings.SelectedOrganization");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SelectedStudio) == 0x90, "GameAnalyticsSDK_Setup_Settings.SelectedStudio");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SelectedGame) == 0x98, "GameAnalyticsSDK_Setup_Settings.SelectedGame");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, NewVersion) == 0xa0, "GameAnalyticsSDK_Setup_Settings.NewVersion");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, Changes) == 0xa8, "GameAnalyticsSDK_Setup_Settings.Changes");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SignUpOpen) == 0xb0, "GameAnalyticsSDK_Setup_Settings.SignUpOpen");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, StudioName) == 0xb8, "GameAnalyticsSDK_Setup_Settings.StudioName");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, GameName) == 0xc0, "GameAnalyticsSDK_Setup_Settings.GameName");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, OrganizationName) == 0xc8, "GameAnalyticsSDK_Setup_Settings.OrganizationName");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, OrganizationIdentifier) == 0xd0, "GameAnalyticsSDK_Setup_Settings.OrganizationIdentifier");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, EmailGA) == 0xd8, "GameAnalyticsSDK_Setup_Settings.EmailGA");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, PasswordGA) == 0xe0, "GameAnalyticsSDK_Setup_Settings.PasswordGA");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, TokenGA) == 0xe8, "GameAnalyticsSDK_Setup_Settings.TokenGA");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, ExpireTime) == 0xf0, "GameAnalyticsSDK_Setup_Settings.ExpireTime");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, LoginStatus) == 0xf8, "GameAnalyticsSDK_Setup_Settings.LoginStatus");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, JustSignedUp) == 0x100, "GameAnalyticsSDK_Setup_Settings.JustSignedUp");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, HideSignupWarning) == 0x101, "GameAnalyticsSDK_Setup_Settings.HideSignupWarning");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, IntroScreen) == 0x102, "GameAnalyticsSDK_Setup_Settings.IntroScreen");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, Organizations) == 0x108, "GameAnalyticsSDK_Setup_Settings.Organizations");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, InfoLogEditor) == 0x110, "GameAnalyticsSDK_Setup_Settings.InfoLogEditor");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, InfoLogBuild) == 0x111, "GameAnalyticsSDK_Setup_Settings.InfoLogBuild");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, VerboseLogBuild) == 0x112, "GameAnalyticsSDK_Setup_Settings.VerboseLogBuild");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, UseManualSessionHandling) == 0x113, "GameAnalyticsSDK_Setup_Settings.UseManualSessionHandling");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SendExampleGameDataToMyGame) == 0x114, "GameAnalyticsSDK_Setup_Settings.SendExampleGameDataToMyGame");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, InternetConnectivity) == 0x115, "GameAnalyticsSDK_Setup_Settings.InternetConnectivity");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, CustomDimensions01) == 0x118, "GameAnalyticsSDK_Setup_Settings.CustomDimensions01");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, CustomDimensions02) == 0x120, "GameAnalyticsSDK_Setup_Settings.CustomDimensions02");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, CustomDimensions03) == 0x128, "GameAnalyticsSDK_Setup_Settings.CustomDimensions03");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, ResourceItemTypes) == 0x130, "GameAnalyticsSDK_Setup_Settings.ResourceItemTypes");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, ResourceCurrencies) == 0x138, "GameAnalyticsSDK_Setup_Settings.ResourceCurrencies");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, LastCreatedGamePlatform) == 0x140, "GameAnalyticsSDK_Setup_Settings.LastCreatedGamePlatform");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, Platforms) == 0x148, "GameAnalyticsSDK_Setup_Settings.Platforms");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, CurrentInspectorState) == 0x150, "GameAnalyticsSDK_Setup_Settings.CurrentInspectorState");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, ClosedHints) == 0x158, "GameAnalyticsSDK_Setup_Settings.ClosedHints");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, DisplayHints) == 0x160, "GameAnalyticsSDK_Setup_Settings.DisplayHints");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, DisplayHintsScrollState) == 0x164, "GameAnalyticsSDK_Setup_Settings.DisplayHintsScrollState");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, Logo) == 0x170, "GameAnalyticsSDK_Setup_Settings.Logo");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, UpdateIcon) == 0x178, "GameAnalyticsSDK_Setup_Settings.UpdateIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, InfoIcon) == 0x180, "GameAnalyticsSDK_Setup_Settings.InfoIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, DeleteIcon) == 0x188, "GameAnalyticsSDK_Setup_Settings.DeleteIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, GameIcon) == 0x190, "GameAnalyticsSDK_Setup_Settings.GameIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, HomeIcon) == 0x198, "GameAnalyticsSDK_Setup_Settings.HomeIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, InstrumentIcon) == 0x1a0, "GameAnalyticsSDK_Setup_Settings.InstrumentIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, QuestionIcon) == 0x1a8, "GameAnalyticsSDK_Setup_Settings.QuestionIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, UserIcon) == 0x1b0, "GameAnalyticsSDK_Setup_Settings.UserIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, AmazonIcon) == 0x1b8, "GameAnalyticsSDK_Setup_Settings.AmazonIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, GooglePlayIcon) == 0x1c0, "GameAnalyticsSDK_Setup_Settings.GooglePlayIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, iosIcon) == 0x1c8, "GameAnalyticsSDK_Setup_Settings.iosIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, macIcon) == 0x1d0, "GameAnalyticsSDK_Setup_Settings.macIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, windowsPhoneIcon) == 0x1d8, "GameAnalyticsSDK_Setup_Settings.windowsPhoneIcon");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SignupButton) == 0x1e0, "GameAnalyticsSDK_Setup_Settings.SignupButton");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, UsePlayerSettingsBuildNumber) == 0x1e8, "GameAnalyticsSDK_Setup_Settings.UsePlayerSettingsBuildNumber");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SubmitErrors) == 0x1e9, "GameAnalyticsSDK_Setup_Settings.SubmitErrors");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, NativeErrorReporting) == 0x1ea, "GameAnalyticsSDK_Setup_Settings.NativeErrorReporting");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, MaxErrorCount) == 0x1ec, "GameAnalyticsSDK_Setup_Settings.MaxErrorCount");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SubmitFpsAverage) == 0x1f0, "GameAnalyticsSDK_Setup_Settings.SubmitFpsAverage");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, SubmitFpsCritical) == 0x1f1, "GameAnalyticsSDK_Setup_Settings.SubmitFpsCritical");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, IncludeGooglePlay) == 0x1f2, "GameAnalyticsSDK_Setup_Settings.IncludeGooglePlay");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, FpsCriticalThreshold) == 0x1f4, "GameAnalyticsSDK_Setup_Settings.FpsCriticalThreshold");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, FpsCirticalSubmitInterval) == 0x1f8, "GameAnalyticsSDK_Setup_Settings.FpsCirticalSubmitInterval");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, PlatformFoldOut) == 0x200, "GameAnalyticsSDK_Setup_Settings.PlatformFoldOut");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, CustomDimensions01FoldOut) == 0x208, "GameAnalyticsSDK_Setup_Settings.CustomDimensions01FoldOut");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, CustomDimensions02FoldOut) == 0x209, "GameAnalyticsSDK_Setup_Settings.CustomDimensions02FoldOut");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, CustomDimensions03FoldOut) == 0x20a, "GameAnalyticsSDK_Setup_Settings.CustomDimensions03FoldOut");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, ResourceItemTypesFoldOut) == 0x20b, "GameAnalyticsSDK_Setup_Settings.ResourceItemTypesFoldOut");
+static_assert(offsetof(GameAnalyticsSDK_Setup_Settings, ResourceCurrenciesFoldOut) == 0x20c, "GameAnalyticsSDK_Setup_Settings.ResourceCurrenciesFoldOut");
 
 }  // namespace pha::game

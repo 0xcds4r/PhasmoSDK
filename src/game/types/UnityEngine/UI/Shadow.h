@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UI_Shadow : ::pha::game::UnityEngine_UI_BaseMeshEffect {
-    ::pha::unity::Color m_EffectColor;  // 0x28
-    ::pha::unity::Vector2 m_EffectDistance;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_UI_Shadow : ::pha::game::UnityEngine_UI_BaseMeshEffect {
+    Il2CppObject* m_EffectColor;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* m_EffectDistance;  // 0x38
     bool m_UseGraphicAlpha;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.Shadow");
+        return klass;
+    }
+    Il2CppObject* get_effectColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_effectColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_effectColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_effectColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_effectDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_effectDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_effectDistance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_effectDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useGraphicAlpha() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useGraphicAlpha", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useGraphicAlpha(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useGraphicAlpha", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyShadowZeroAlloc(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyShadowZeroAlloc", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void ApplyShadow(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyShadow", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void ModifyMesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ModifyMesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_Shadow) == 0x48, "sizeof(UnityEngine_UI_Shadow)");
+static_assert(offsetof(UnityEngine_UI_Shadow, m_EffectColor) == 0x28, "UnityEngine_UI_Shadow.m_EffectColor");
+static_assert(offsetof(UnityEngine_UI_Shadow, m_EffectDistance) == 0x38, "UnityEngine_UI_Shadow.m_EffectDistance");
+static_assert(offsetof(UnityEngine_UI_Shadow, m_UseGraphicAlpha) == 0x40, "UnityEngine_UI_Shadow.m_UseGraphicAlpha");
 
 }  // namespace pha::game

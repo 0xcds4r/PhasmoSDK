@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,18 +28,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-
-struct alignas(8) System_Net_CookieCollection : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_CookieCollection : ::pha::il2cpp::Il2CppObject {
     int32_t m_version;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Collections_ArrayList* m_list;  // 0x18
-    ::pha::game::System_DateTime m_TimeStamp;  // 0x20
+    Il2CppObject* m_list;  // 0x18
+    Il2CppObject* m_TimeStamp;  // 0x20
     bool m_has_other_versions;  // 0x28
     bool m_IsReadOnly;  // 0x29
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.CookieCollection");
+        return klass;
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsSynchronized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSynchronized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SyncRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SyncRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* TimeStamp(::pha::game::CookieCollection_Stamp a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TimeStamp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool get_IsOtherVersionSeen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOtherVersionSeen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t InternalAdd(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalAdd", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t IndexOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void RemoveAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x2a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_CookieCollection) == 0x30, "sizeof(System_Net_CookieCollection)");
+static_assert(offsetof(System_Net_CookieCollection, m_version) == 0x10, "System_Net_CookieCollection.m_version");
+static_assert(offsetof(System_Net_CookieCollection, m_list) == 0x18, "System_Net_CookieCollection.m_list");
+static_assert(offsetof(System_Net_CookieCollection, m_TimeStamp) == 0x20, "System_Net_CookieCollection.m_TimeStamp");
+static_assert(offsetof(System_Net_CookieCollection, m_has_other_versions) == 0x28, "System_Net_CookieCollection.m_has_other_versions");
+static_assert(offsetof(System_Net_CookieCollection, m_IsReadOnly) == 0x29, "System_Net_CookieCollection.m_IsReadOnly");
 
 }  // namespace pha::game

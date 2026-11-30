@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Experimental_Rendering_XRPass;
-struct UnityEngine_Material;
-struct UnityEngine_Mesh;
-
-struct alignas(8) UnityEngine_Experimental_Rendering_XROcclusionMesh : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Experimental_Rendering_XRPass* m_Pass;  // 0x10
-    ::pha::game::UnityEngine_Mesh* m_CombinedMesh;  // 0x18
-    ::pha::game::UnityEngine_Material* m_Material;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_Rendering_XROcclusionMesh : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Pass;  // 0x10
+    Il2CppObject* m_CombinedMesh;  // 0x18
+    Il2CppObject* m_Material;  // 0x20
     int32_t m_CombinedMeshHashCode;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.Rendering.XROcclusionMesh");
+        return klass;
+    }
+    void SetMaterial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMaterial", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasValidOcclusionMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasValidOcclusionMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RenderOcclusionMesh(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderOcclusionMesh", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void UpdateCombinedMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCombinedMesh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsOcclusionMeshSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOcclusionMeshSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool TryGetOcclusionMeshCombinedHashCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetOcclusionMeshCombinedHashCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CreateOcclusionMeshCombined() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateOcclusionMeshCombined", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_Rendering_XROcclusionMesh) == 0x30, "sizeof(UnityEngine_Experimental_Rendering_XROcclusionMesh)");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XROcclusionMesh, m_Pass) == 0x10, "UnityEngine_Experimental_Rendering_XROcclusionMesh.m_Pass");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XROcclusionMesh, m_CombinedMesh) == 0x18, "UnityEngine_Experimental_Rendering_XROcclusionMesh.m_CombinedMesh");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XROcclusionMesh, m_Material) == 0x20, "UnityEngine_Experimental_Rendering_XROcclusionMesh.m_Material");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XROcclusionMesh, m_CombinedMeshHashCode) == 0x28, "UnityEngine_Experimental_Rendering_XROcclusionMesh.m_CombinedMeshHashCode");
 
 }  // namespace pha::game

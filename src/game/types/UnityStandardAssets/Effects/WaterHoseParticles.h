@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ParticleCollisionEvent_;
-struct UnityEngine_ParticleSystem;
-
-struct alignas(8) UnityStandardAssets_Effects_WaterHoseParticles : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityStandardAssets_Effects_WaterHoseParticles : ::pha::unity::MonoBehaviour {
     float force;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Collections_Generic_List_ParticleCollisionEvent_* m_CollisionEvents;  // 0x28
-    ::pha::game::UnityEngine_ParticleSystem* m_ParticleSystem;  // 0x30
+    Il2CppObject* m_CollisionEvents;  // 0x28
+    Il2CppObject* m_ParticleSystem;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Effects.WaterHoseParticles");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnParticleCollision(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnParticleCollision", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Effects_WaterHoseParticles) == 0x38, "sizeof(UnityStandardAssets_Effects_WaterHoseParticles)");
+static_assert(offsetof(UnityStandardAssets_Effects_WaterHoseParticles, force) == 0x20, "UnityStandardAssets_Effects_WaterHoseParticles.force");
+static_assert(offsetof(UnityStandardAssets_Effects_WaterHoseParticles, m_CollisionEvents) == 0x28, "UnityStandardAssets_Effects_WaterHoseParticles.m_CollisionEvents");
+static_assert(offsetof(UnityStandardAssets_Effects_WaterHoseParticles, m_ParticleSystem) == 0x30, "UnityStandardAssets_Effects_WaterHoseParticles.m_ParticleSystem");
 
 }  // namespace pha::game

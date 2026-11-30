@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_DropdownMenuAction_;
-struct System_Func_DropdownMenuAction__DropdownMenuAction_Status_;
-struct UnityEngine_UIElements_DropdownMenuEventInfo;
-
-struct alignas(8) UnityEngine_UIElements_DropdownMenuAction : ::pha::game::UnityEngine_UIElements_DropdownMenuItem {
-    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x10
-    int32_t _status_k__BackingField;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_UIElements_DropdownMenuEventInfo* _eventInfo_k__BackingField;  // 0x20
-    Il2CppObject* _userData_k__BackingField;  // 0x28
-    ::pha::game::System_Action_DropdownMenuAction_* actionCallback;  // 0x30
-    ::pha::game::System_Func_DropdownMenuAction__DropdownMenuAction_Status_* actionStatusCallback;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_DropdownMenuAction : ::pha::game::UnityEngine_UIElements_DropdownMenuItem {
+    uint8_t _pad_0x10[0x20];
+    Il2CppObject* actionCallback;  // 0x30
+    Il2CppObject* actionStatusCallback;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.DropdownMenuAction");
+        return klass;
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_status(::pha::game::DropdownMenuAction_Status a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_status", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_eventInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_eventInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_userData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_userData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static ::pha::game::DropdownMenuAction_Status AlwaysEnabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlwaysEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::DropdownMenuAction_Status>(a0);
+    }
+    static ::pha::game::DropdownMenuAction_Status AlwaysDisabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlwaysDisabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::DropdownMenuAction_Status>(a0);
+    }
+    void UpdateActionStatus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateActionStatus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_DropdownMenuAction) == 0x40, "sizeof(UnityEngine_UIElements_DropdownMenuAction)");
+static_assert(offsetof(UnityEngine_UIElements_DropdownMenuAction, actionCallback) == 0x30, "UnityEngine_UIElements_DropdownMenuAction.actionCallback");
+static_assert(offsetof(UnityEngine_UIElements_DropdownMenuAction, actionStatusCallback) == 0x38, "UnityEngine_UIElements_DropdownMenuAction.actionStatusCallback");
 
 }  // namespace pha::game

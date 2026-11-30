@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlNameTable;
-
-struct alignas(8) System_Xml_XmlImplementation : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_XmlImplementation : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* nameTable;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlImplementation");
+        return klass;
+    }
+    Il2CppObject* CreateDocument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDocument", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlImplementation) == 0x18, "sizeof(System_Xml_XmlImplementation)");
+static_assert(offsetof(System_Xml_XmlImplementation, nameTable) == 0x10, "System_Xml_XmlImplementation.nameTable");
 
 }  // namespace pha::game

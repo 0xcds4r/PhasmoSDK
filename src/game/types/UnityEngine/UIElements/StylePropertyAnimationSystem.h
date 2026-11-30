@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,45 +28,125 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_StylePropertyId__StylePropertyAnimationSystem_Values_;
-struct System_Collections_Generic_List_StylePropertyAnimationSystem_Values_;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesBackground;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesBackgroundPosition;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesBackgroundRepeat;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesBackgroundSize;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesColor;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesFloat;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesFont;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesFontDefinition;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesInt;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesLength;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesRotate;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesScale;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesTextShadow;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesTransformOrigin;
-struct UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesTranslate;
+struct StylePropertyAnimationSystem_ValuesBackground;
+struct StylePropertyAnimationSystem_ValuesBackgroundPosition;
+struct StylePropertyAnimationSystem_ValuesBackgroundRepeat;
+struct StylePropertyAnimationSystem_ValuesBackgroundSize;
+struct StylePropertyAnimationSystem_ValuesColor;
+struct StylePropertyAnimationSystem_ValuesEnum;
+struct StylePropertyAnimationSystem_ValuesFloat;
+struct StylePropertyAnimationSystem_ValuesFont;
+struct StylePropertyAnimationSystem_ValuesFontDefinition;
+struct StylePropertyAnimationSystem_ValuesInt;
+struct StylePropertyAnimationSystem_ValuesLength;
+struct StylePropertyAnimationSystem_ValuesRotate;
+struct StylePropertyAnimationSystem_ValuesScale;
+struct StylePropertyAnimationSystem_ValuesTextShadow;
+struct StylePropertyAnimationSystem_ValuesTransformOrigin;
+struct StylePropertyAnimationSystem_ValuesTranslate;
 
-struct alignas(8) UnityEngine_UIElements_StylePropertyAnimationSystem : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StylePropertyAnimationSystem : ::pha::il2cpp::Il2CppObject {
     int64_t m_CurrentTimeMs;  // 0x10
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesFloat* m_Floats;  // 0x18
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesInt* m_Ints;  // 0x20
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesLength* m_Lengths;  // 0x28
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesColor* m_Colors;  // 0x30
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesBackground* m_Backgrounds;  // 0x38
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesFontDefinition* m_FontDefinitions;  // 0x40
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesFont* m_Fonts;  // 0x48
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesTextShadow* m_TextShadows;  // 0x50
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesScale* m_Scale;  // 0x58
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesRotate* m_Rotate;  // 0x60
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesTranslate* m_Translate;  // 0x68
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesTransformOrigin* m_TransformOrigin;  // 0x70
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesBackgroundPosition* m_BackgroundPosition;  // 0x78
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesBackgroundRepeat* m_BackgroundRepeat;  // 0x80
-    ::pha::game::UnityEngine_UIElements_StylePropertyAnimationSystem_ValuesBackgroundSize* m_BackgroundSize;  // 0x88
-    ::pha::game::System_Collections_Generic_List_StylePropertyAnimationSystem_Values_* m_AllValues;  // 0x90
-    ::pha::game::System_Collections_Generic_Dictionary_StylePropertyId__StylePropertyAnimationSystem_Values_* m_PropertyToValues;  // 0x98
+    ::pha::game::StylePropertyAnimationSystem_ValuesFloat* m_Floats;  // 0x18
+    ::pha::game::StylePropertyAnimationSystem_ValuesInt* m_Ints;  // 0x20
+    ::pha::game::StylePropertyAnimationSystem_ValuesLength* m_Lengths;  // 0x28
+    ::pha::game::StylePropertyAnimationSystem_ValuesColor* m_Colors;  // 0x30
+    ::pha::game::StylePropertyAnimationSystem_ValuesEnum* m_Enums;  // 0x38
+    ::pha::game::StylePropertyAnimationSystem_ValuesBackground* m_Backgrounds;  // 0x40
+    ::pha::game::StylePropertyAnimationSystem_ValuesFontDefinition* m_FontDefinitions;  // 0x48
+    ::pha::game::StylePropertyAnimationSystem_ValuesFont* m_Fonts;  // 0x50
+    ::pha::game::StylePropertyAnimationSystem_ValuesTextShadow* m_TextShadows;  // 0x58
+    ::pha::game::StylePropertyAnimationSystem_ValuesScale* m_Scale;  // 0x60
+    ::pha::game::StylePropertyAnimationSystem_ValuesRotate* m_Rotate;  // 0x68
+    ::pha::game::StylePropertyAnimationSystem_ValuesTranslate* m_Translate;  // 0x70
+    ::pha::game::StylePropertyAnimationSystem_ValuesTransformOrigin* m_TransformOrigin;  // 0x78
+    ::pha::game::StylePropertyAnimationSystem_ValuesBackgroundPosition* m_BackgroundPosition;  // 0x80
+    ::pha::game::StylePropertyAnimationSystem_ValuesBackgroundRepeat* m_BackgroundRepeat;  // 0x88
+    ::pha::game::StylePropertyAnimationSystem_ValuesBackgroundSize* m_BackgroundSize;  // 0x90
+    Il2CppObject* m_AllValues;  // 0x98
+    Il2CppObject* m_PropertyToValues;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StylePropertyAnimationSystem");
+        return klass;
+    }
+    bool StartTransitionEnum(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartTransitionEnum", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void CancelAllAnimations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelAllAnimations", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CancelAllAnimations(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelAllAnimations", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CancelAnimation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelAnimation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateAnimation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAnimation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetAllAnimations(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllAnimations", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int64_t CurrentTimeMs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CurrentTimeMs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StylePropertyAnimationSystem) == 0xa0, "sizeof(UnityEngine_UIElements_StylePropertyAnimationSystem)");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_CurrentTimeMs) == 0x10, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_CurrentTimeMs");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_Floats) == 0x18, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_Floats");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_Ints) == 0x20, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_Ints");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_Lengths) == 0x28, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_Lengths");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_Colors) == 0x30, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_Colors");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_Enums) == 0x38, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_Enums");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_Backgrounds) == 0x40, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_Backgrounds");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_FontDefinitions) == 0x48, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_FontDefinitions");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_Fonts) == 0x50, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_Fonts");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_TextShadows) == 0x58, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_TextShadows");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_Scale) == 0x60, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_Scale");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_Rotate) == 0x68, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_Rotate");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_Translate) == 0x70, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_Translate");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_TransformOrigin) == 0x78, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_TransformOrigin");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_BackgroundPosition) == 0x80, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_BackgroundPosition");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_BackgroundRepeat) == 0x88, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_BackgroundRepeat");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_BackgroundSize) == 0x90, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_BackgroundSize");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_AllValues) == 0x98, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_AllValues");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyAnimationSystem, m_PropertyToValues) == 0xa0, "UnityEngine_UIElements_StylePropertyAnimationSystem.m_PropertyToValues");
 
 }  // namespace pha::game

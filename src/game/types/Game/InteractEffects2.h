@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,68 +29,34 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
-struct System_Collections_Generic_List_InteractEffects2_InteractableAction_;
 
+#pragma pack(push, 1)
 struct InteractEffects2 : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x20
     bool canTurnOff;  // 0x28
     bool requiresPower;  // 0x29
     bool centeredEmf;  // 0x2a
-    uint8_t _pad_0x2b[0x1];
-    int32_t eMFType;  // 0x2c
-    int32_t emfInteraction;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::unity::Transform* emfSpawnOverride;  // 0x38
-    ::pha::game::System_Collections_Generic_List_InteractEffects2_InteractableAction_* actions;  // 0x40
-    bool isOn;  // 0x48
-    uint8_t _pad_0x49[0x3];
-    float delayTimer;  // 0x4c
-    bool canUse;  // 0x50
+    bool lockedAfterInteraction;  // 0x2b
+    bool isOneTimeGhostInteraction;  // 0x2c
+    uint8_t _pad_0x2d[0x3];
+    float lockDuration;  // 0x30
+    ::pha::game::EMF_Type field_34;  // 0x34
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* emfSpawnOverride;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* actions;  // 0x50
+    bool field_58;  // 0x58
+    uint8_t _pad_0x59[0x3];
+    float delayTimer;  // 0x5c
+    bool field_60;  // 0x60
+    bool field_61;  // 0x61
+    uint8_t _pad_0x62[0x6];
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    bool field_78;  // 0x78
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InteractEffects2");
         return klass;
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Interact(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Interact", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void InteractNetworked(bool a0, bool a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InteractNetworked", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    Il2CppObject* InteractCoroutine(::pha::game::PhotonObjectInteract* a0, bool a1, bool a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InteractCoroutine", 3);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
-    }
-    Il2CppObject* GhostUseDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GhostUseDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
     }
     void OnFuseBoxUse(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnFuseBoxUse", 1);
@@ -105,20 +72,91 @@ struct InteractEffects2 : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0x51[0x7];
+    ::pha::game::PCCanvas_State get_interactionState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PCCanvas_State>(this);
+    }
+    void SetInteractUsable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInteractUsable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ToggleItems(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleItems", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isInteractable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInteractable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InteractNetworked(bool a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InteractNetworked", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetItems(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetItems", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t _tail_0x79[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InteractEffects2, photonInteract) == 0x20, "InteractEffects2.photonInteract");
 static_assert(offsetof(InteractEffects2, canTurnOff) == 0x28, "InteractEffects2.canTurnOff");
 static_assert(offsetof(InteractEffects2, requiresPower) == 0x29, "InteractEffects2.requiresPower");
 static_assert(offsetof(InteractEffects2, centeredEmf) == 0x2a, "InteractEffects2.centeredEmf");
-static_assert(offsetof(InteractEffects2, eMFType) == 0x2c, "InteractEffects2.eMFType");
-static_assert(offsetof(InteractEffects2, emfInteraction) == 0x30, "InteractEffects2.emfInteraction");
-static_assert(offsetof(InteractEffects2, emfSpawnOverride) == 0x38, "InteractEffects2.emfSpawnOverride");
-static_assert(offsetof(InteractEffects2, actions) == 0x40, "InteractEffects2.actions");
-static_assert(offsetof(InteractEffects2, isOn) == 0x48, "InteractEffects2.isOn");
-static_assert(offsetof(InteractEffects2, delayTimer) == 0x4c, "InteractEffects2.delayTimer");
-static_assert(offsetof(InteractEffects2, canUse) == 0x50, "InteractEffects2.canUse");
-static_assert(sizeof(InteractEffects2) == 0x58, "sizeof(InteractEffects2)");
+static_assert(offsetof(InteractEffects2, lockedAfterInteraction) == 0x2b, "InteractEffects2.lockedAfterInteraction");
+static_assert(offsetof(InteractEffects2, isOneTimeGhostInteraction) == 0x2c, "InteractEffects2.isOneTimeGhostInteraction");
+static_assert(offsetof(InteractEffects2, lockDuration) == 0x30, "InteractEffects2.lockDuration");
+static_assert(offsetof(InteractEffects2, field_34) == 0x34, "InteractEffects2.field_34");
+static_assert(offsetof(InteractEffects2, field_38) == 0x38, "InteractEffects2.field_38");
+static_assert(offsetof(InteractEffects2, emfSpawnOverride) == 0x40, "InteractEffects2.emfSpawnOverride");
+static_assert(offsetof(InteractEffects2, field_48) == 0x48, "InteractEffects2.field_48");
+static_assert(offsetof(InteractEffects2, actions) == 0x50, "InteractEffects2.actions");
+static_assert(offsetof(InteractEffects2, field_58) == 0x58, "InteractEffects2.field_58");
+static_assert(offsetof(InteractEffects2, delayTimer) == 0x5c, "InteractEffects2.delayTimer");
+static_assert(offsetof(InteractEffects2, field_60) == 0x60, "InteractEffects2.field_60");
+static_assert(offsetof(InteractEffects2, field_61) == 0x61, "InteractEffects2.field_61");
+static_assert(offsetof(InteractEffects2, field_68) == 0x68, "InteractEffects2.field_68");
+static_assert(offsetof(InteractEffects2, field_70) == 0x70, "InteractEffects2.field_70");
+static_assert(offsetof(InteractEffects2, field_78) == 0x78, "InteractEffects2.field_78");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_GradientColorKey : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Color color;  // 0x10
-    float time;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_GradientColorKey {
+    Il2CppObject* color;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    float time;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GradientColorKey");
+        return klass;
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GradientColorKey) == 0x28, "sizeof(UnityEngine_GradientColorKey)");
+static_assert(offsetof(UnityEngine_GradientColorKey, color) == 0x0, "UnityEngine_GradientColorKey.color");
+static_assert(offsetof(UnityEngine_GradientColorKey, time) == 0x10, "UnityEngine_GradientColorKey.time");
 
 }  // namespace pha::game

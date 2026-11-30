@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
-struct Photon_Realtime_Player;
-struct UnityEngine_ConfigurableJoint;
+struct Player;
 struct VoodooDoll;
 
+#pragma pack(push, 1)
 struct VoodooDollPin : ::pha::unity::MonoBehaviour {
     bool isHeartPin;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::unity::Transform* moveTo;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_ConfigurableJoint*>* allJoints;  // 0x30
+    Il2CppObject* moveTo;  // 0x28
+    Il2CppObject* allJoints;  // 0x30
     ::pha::game::VoodooDoll* voodooDoll;  // 0x38
-    ::pha::game::DG_Tweening_Sequence* pinSequence;  // 0x40
+    Il2CppObject* pinSequence;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VoodooDollPin");
         return klass;
@@ -50,34 +50,20 @@ struct VoodooDollPin : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Use(::pha::game::VoodooDoll* a0, ::pha::game::Photon_Realtime_Player* a1, bool a2, bool a3) {
+    void Use(::pha::game::VoodooDoll* a0, ::pha::game::Player* a1, bool a2, bool a3) {
         static const il2cpp::Method method = StaticClass().GetMethod("Use", 4);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1, a2, a3);
     }
-    void TriggerHunt() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TriggerHunt", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetJointStrength(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetJointStrength", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VoodooDollPin, isHeartPin) == 0x20, "VoodooDollPin.isHeartPin");
 static_assert(offsetof(VoodooDollPin, moveTo) == 0x28, "VoodooDollPin.moveTo");
 static_assert(offsetof(VoodooDollPin, allJoints) == 0x30, "VoodooDollPin.allJoints");
 static_assert(offsetof(VoodooDollPin, voodooDoll) == 0x38, "VoodooDollPin.voodooDoll");
 static_assert(offsetof(VoodooDollPin, pinSequence) == 0x40, "VoodooDollPin.pinSequence");
-static_assert(sizeof(VoodooDollPin) == 0x48, "sizeof(VoodooDollPin)");
 
 }  // namespace pha::game

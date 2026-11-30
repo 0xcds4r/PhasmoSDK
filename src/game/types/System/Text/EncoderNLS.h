@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_Encoding;
-
-struct alignas(8) System_Text_EncoderNLS : ::pha::game::System_Text_Encoder {
-    uint16_t _charLeftOver;  // 0x20
+#pragma pack(push, 1)
+struct System_Text_EncoderNLS : ::pha::game::System_Text_Encoder {
+    char16_t _charLeftOver;  // 0x20
     uint8_t _pad_0x22[0x6];
-    ::pha::game::System_Text_Encoding* _encoding;  // 0x28
+    Il2CppObject* _encoding;  // 0x28
     bool _mustFlush;  // 0x30
     bool _throwOnOverflow;  // 0x31
     uint8_t _pad_0x32[0x2];
     int32_t _charsUsed;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.EncoderNLS");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetByteCount(char16_t a0, int32_t a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetByteCount", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    int32_t GetByteCount(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetByteCount", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t GetBytes(char16_t a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5);
+    }
+    int32_t GetBytes(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    void Convert(char16_t a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4, int32_t a5, bool a6, int32_t a7, int32_t a8, bool a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 10);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    void Convert(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, bool a4, int32_t a5, int32_t a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    Il2CppObject* get_Encoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Encoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_MustFlush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MustFlush", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ClearMustFlush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearMustFlush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_EncoderNLS) == 0x38, "sizeof(System_Text_EncoderNLS)");
+static_assert(offsetof(System_Text_EncoderNLS, _charLeftOver) == 0x20, "System_Text_EncoderNLS._charLeftOver");
+static_assert(offsetof(System_Text_EncoderNLS, _encoding) == 0x28, "System_Text_EncoderNLS._encoding");
+static_assert(offsetof(System_Text_EncoderNLS, _mustFlush) == 0x30, "System_Text_EncoderNLS._mustFlush");
+static_assert(offsetof(System_Text_EncoderNLS, _throwOnOverflow) == 0x31, "System_Text_EncoderNLS._throwOnOverflow");
+static_assert(offsetof(System_Text_EncoderNLS, _charsUsed) == 0x34, "System_Text_EncoderNLS._charsUsed");
 
 }  // namespace pha::game

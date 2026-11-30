@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_Vertex : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 position;  // 0x10
-    ::pha::unity::Color32 tint;  // 0x1c
-    ::pha::unity::Vector2 uv;  // 0x20
-    ::pha::unity::Color32 xformClipPages;  // 0x28
-    ::pha::unity::Color32 ids;  // 0x2c
-    ::pha::unity::Color32 flags;  // 0x30
-    ::pha::unity::Color32 opacityColorPages;  // 0x34
-    ::pha::unity::Color32 settingIndex;  // 0x38
-    ::pha::unity::Vector4 circle;  // 0x3c
-    float textureId;  // 0x4c
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Vertex {
+    Il2CppObject* position;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* tint;  // 0xc
+    Il2CppObject* uv() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x10, sizeof(value)); return value; }
+    uint8_t _pad_0x14[0x4];
+    Il2CppObject* xformClipPages;  // 0x18
+    Il2CppObject* ids() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppObject* flags;  // 0x20
+    Il2CppObject* opacityColorPages() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppObject* settingIndex;  // 0x28
+    Il2CppObject* circle() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    uint8_t _pad_0x30[0xc];
+    float textureId;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Vertex");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Vertex) == 0x50, "sizeof(UnityEngine_UIElements_Vertex)");
+static_assert(offsetof(UnityEngine_UIElements_Vertex, position) == 0x0, "UnityEngine_UIElements_Vertex.position");
+static_assert(offsetof(UnityEngine_UIElements_Vertex, tint) == 0xc, "UnityEngine_UIElements_Vertex.tint");
+static_assert(offsetof(UnityEngine_UIElements_Vertex, xformClipPages) == 0x18, "UnityEngine_UIElements_Vertex.xformClipPages");
+static_assert(offsetof(UnityEngine_UIElements_Vertex, flags) == 0x20, "UnityEngine_UIElements_Vertex.flags");
+static_assert(offsetof(UnityEngine_UIElements_Vertex, settingIndex) == 0x28, "UnityEngine_UIElements_Vertex.settingIndex");
+static_assert(offsetof(UnityEngine_UIElements_Vertex, textureId) == 0x3c, "UnityEngine_UIElements_Vertex.textureId");
 
 }  // namespace pha::game

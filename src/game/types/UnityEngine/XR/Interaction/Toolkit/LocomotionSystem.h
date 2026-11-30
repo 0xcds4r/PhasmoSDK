@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,113 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_LocomotionProvider;
-struct Unity_XR_CoreUtils_XROrigin;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_LocomotionSystem : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_LocomotionProvider* m_CurrentExclusiveProvider;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_LocomotionSystem : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_CurrentExclusiveProvider;  // 0x20
     float m_TimeMadeExclusive;  // 0x28
     float m_Timeout;  // 0x2c
-    ::pha::game::Unity_XR_CoreUtils_XROrigin* m_XROrigin;  // 0x30
+    Il2CppObject* m_XROrigin;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.LocomotionSystem");
+        return klass;
+    }
+    float get_timeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_timeout(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_timeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_xrOrigin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xrOrigin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_xrOrigin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_xrOrigin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_busy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_busy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_xrRig() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xrRig", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_xrRig(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_xrRig", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Busy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Busy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* RequestExclusiveOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestExclusiveOperation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ResetExclusivity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetExclusivity", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* FinishExclusiveOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishExclusiveOperation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_LocomotionSystem) == 0x38, "sizeof(UnityEngine_XR_Interaction_Toolkit_LocomotionSystem)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_LocomotionSystem, m_CurrentExclusiveProvider) == 0x20, "UnityEngine_XR_Interaction_Toolkit_LocomotionSystem.m_CurrentExclusiveProvider");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_LocomotionSystem, m_TimeMadeExclusive) == 0x28, "UnityEngine_XR_Interaction_Toolkit_LocomotionSystem.m_TimeMadeExclusive");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_LocomotionSystem, m_Timeout) == 0x2c, "UnityEngine_XR_Interaction_Toolkit_LocomotionSystem.m_Timeout");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_LocomotionSystem, m_XROrigin) == 0x30, "UnityEngine_XR_Interaction_Toolkit_LocomotionSystem.m_XROrigin");
 
 }  // namespace pha::game

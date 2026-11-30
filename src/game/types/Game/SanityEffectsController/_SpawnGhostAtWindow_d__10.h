@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct SanityEffectsController;
 struct Window;
 
-struct alignas(8) SanityEffectsController__SpawnGhostAtWindow_d__10 : ::pha::il2cpp::Il2CppObject {
-    int32_t __1__state;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppObject* __2__current;  // 0x18
+#pragma pack(push, 1)
+struct SanityEffectsController__SpawnGhostAtWindow_d__10 : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
     ::pha::game::Window* window;  // 0x20
-    ::pha::game::SanityEffectsController* __4__this;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("SanityEffectsController._SpawnGhostAtWindow_d__10");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(SanityEffectsController__SpawnGhostAtWindow_d__10) == 0x30, "sizeof(SanityEffectsController__SpawnGhostAtWindow_d__10)");
+static_assert(offsetof(SanityEffectsController__SpawnGhostAtWindow_d__10, window) == 0x20, "SanityEffectsController__SpawnGhostAtWindow_d__10.window");
 
 }  // namespace pha::game

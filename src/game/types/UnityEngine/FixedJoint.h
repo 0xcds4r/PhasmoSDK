@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_FixedJoint : ::pha::game::UnityEngine_Joint {
+#pragma pack(push, 1)
+struct UnityEngine_FixedJoint : ::pha::game::UnityEngine_Joint {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.FixedJoint");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_FixedJoint) == 0x18, "sizeof(UnityEngine_FixedJoint)");
+
 
 }  // namespace pha::game

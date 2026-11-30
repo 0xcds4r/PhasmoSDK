@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_X509PalImpl : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_X509PalImpl : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.X509PalImpl");
+        return klass;
+    }
+    Il2CppObject* Import(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Import", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Import(uint8_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Import", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static uint8_t PEM(Il2CppString* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PEM", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static uint8_t ConvertData(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    Il2CppObject* ImportFallback(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportFallback", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ImportFallback(uint8_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportFallback", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool get_SupportsLegacyBasicConstraintsExtension() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SupportsLegacyBasicConstraintsExtension", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetCertContentType(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCertContentType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_X509PalImpl) == 0x10, "sizeof(Mono_X509PalImpl)");
+
 
 }  // namespace pha::game

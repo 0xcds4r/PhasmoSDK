@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextCore/LowLevel/GlyphAnchorPoint.h"
-#include "game/types/UnityEngine/TextCore/LowLevel/MarkPositionAdjustment.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,15 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_LowLevel_MarkToBaseAdjustmentRecord {
     uint32_t m_BaseGlyphID;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::UnityEngine_TextCore_LowLevel_GlyphAnchorPoint m_BaseGlyphAnchorPoint;  // 0x8
-    uint32_t m_MarkGlyphID;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_TextCore_LowLevel_MarkPositionAdjustment m_MarkPositionAdjustment;  // 0x18
+    Il2CppObject* m_BaseGlyphAnchorPoint;  // 0x4
+    uint32_t m_MarkGlyphID;  // 0xc
+    Il2CppObject* m_MarkPositionAdjustment;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.LowLevel.MarkToBaseAdjustmentRecord");
+        return klass;
+    }
+    uint32_t get_baseGlyphID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_baseGlyphID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_baseGlyphID(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_baseGlyphID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_baseGlyphAnchorPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_baseGlyphAnchorPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_baseGlyphAnchorPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_baseGlyphAnchorPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_markGlyphID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_markGlyphID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_markGlyphID(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_markGlyphID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_markPositionAdjustment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_markPositionAdjustment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_markPositionAdjustment(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_markPositionAdjustment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_LowLevel_MarkToBaseAdjustmentRecord) == 0x20, "sizeof(UnityEngine_TextCore_LowLevel_MarkToBaseAdjustmentRecord)");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_MarkToBaseAdjustmentRecord, m_BaseGlyphID) == 0x0, "UnityEngine_TextCore_LowLevel_MarkToBaseAdjustmentRecord.m_BaseGlyphID");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_MarkToBaseAdjustmentRecord, m_BaseGlyphAnchorPoint) == 0x4, "UnityEngine_TextCore_LowLevel_MarkToBaseAdjustmentRecord.m_BaseGlyphAnchorPoint");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_MarkToBaseAdjustmentRecord, m_MarkGlyphID) == 0xc, "UnityEngine_TextCore_LowLevel_MarkToBaseAdjustmentRecord.m_MarkGlyphID");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_MarkToBaseAdjustmentRecord, m_MarkPositionAdjustment) == 0x10, "UnityEngine_TextCore_LowLevel_MarkToBaseAdjustmentRecord.m_MarkPositionAdjustment");
 
 }  // namespace pha::game

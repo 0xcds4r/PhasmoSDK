@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_JsonSerializer;
-struct Newtonsoft_Json_Serialization_ErrorContext;
-struct Newtonsoft_Json_Serialization_ITraceWriter;
-struct Newtonsoft_Json_Serialization_JsonSerializerProxy;
-struct Newtonsoft_Json_Utilities_BidirectionalDictionary_string__object_;
-
-struct alignas(8) Newtonsoft_Json_Serialization_JsonSerializerInternalBase : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Newtonsoft_Json_Serialization_ErrorContext* _currentErrorContext;  // 0x10
-    ::pha::game::Newtonsoft_Json_Utilities_BidirectionalDictionary_string__object_* _mappings;  // 0x18
-    ::pha::game::Newtonsoft_Json_JsonSerializer* Serializer;  // 0x20
-    ::pha::game::Newtonsoft_Json_Serialization_ITraceWriter* TraceWriter;  // 0x28
-    ::pha::game::Newtonsoft_Json_Serialization_JsonSerializerProxy* InternalSerializer;  // 0x30
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_JsonSerializerInternalBase : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _currentErrorContext;  // 0x10
+    Il2CppObject* _mappings;  // 0x18
+    Il2CppObject* Serializer;  // 0x20
+    Il2CppObject* TraceWriter;  // 0x28
+    Il2CppObject* InternalSerializer;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.JsonSerializerInternalBase");
+        return klass;
+    }
+    Il2CppObject* get_DefaultReferenceMappings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultReferenceMappings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ResolvedNullValueHandling(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolvedNullValueHandling", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetErrorContext(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetErrorContext", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void ClearErrorContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearErrorContext", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsErrorHandled(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppString* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsErrorHandled", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_JsonSerializerInternalBase) == 0x38, "sizeof(Newtonsoft_Json_Serialization_JsonSerializerInternalBase)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonSerializerInternalBase, _currentErrorContext) == 0x10, "Newtonsoft_Json_Serialization_JsonSerializerInternalBase._currentErrorContext");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonSerializerInternalBase, _mappings) == 0x18, "Newtonsoft_Json_Serialization_JsonSerializerInternalBase._mappings");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonSerializerInternalBase, Serializer) == 0x20, "Newtonsoft_Json_Serialization_JsonSerializerInternalBase.Serializer");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonSerializerInternalBase, TraceWriter) == 0x28, "Newtonsoft_Json_Serialization_JsonSerializerInternalBase.TraceWriter");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonSerializerInternalBase, InternalSerializer) == 0x30, "Newtonsoft_Json_Serialization_JsonSerializerInternalBase.InternalSerializer");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_CameraCaptureBridge : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_CameraCaptureBridge : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.CameraCaptureBridge");
+        return klass;
+    }
+    static bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetCaptureActions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCaptureActions", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetCachedCaptureActionsEnumerator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedCaptureActionsEnumerator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void AddCaptureAction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCaptureAction", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RemoveCaptureAction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCaptureAction", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_CameraCaptureBridge) == 0x10, "sizeof(UnityEngine_Rendering_CameraCaptureBridge)");
+
 
 }  // namespace pha::game

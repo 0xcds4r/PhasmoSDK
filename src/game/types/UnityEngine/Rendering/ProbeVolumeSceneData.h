@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,35 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__Bounds_;
-struct System_Collections_Generic_Dictionary_string__ProbeReferenceVolumeProfile_;
-struct System_Collections_Generic_Dictionary_string__ProbeVolumeBakingProcessSettings_;
-struct System_Collections_Generic_Dictionary_string__bool_;
-struct System_Collections_Generic_List_ProbeVolumeSceneData_BakingSet_;
-struct System_Collections_Generic_List_ProbeVolumeSceneData_SerializableBoundItem_;
-struct System_Collections_Generic_List_ProbeVolumeSceneData_SerializableHasPVItem_;
-struct System_Collections_Generic_List_ProbeVolumeSceneData_SerializablePVBakeSettings_;
-struct System_Collections_Generic_List_ProbeVolumeSceneData_SerializablePVProfile_;
-
-struct alignas(8) UnityEngine_Rendering_ProbeVolumeSceneData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_ProbeVolumeSceneData_SerializableBoundItem_* serializedBounds;  // 0x10
-    ::pha::game::System_Collections_Generic_List_ProbeVolumeSceneData_SerializableHasPVItem_* serializedHasVolumes;  // 0x18
-    ::pha::game::System_Collections_Generic_List_ProbeVolumeSceneData_SerializablePVProfile_* serializedProfiles;  // 0x20
-    ::pha::game::System_Collections_Generic_List_ProbeVolumeSceneData_SerializablePVBakeSettings_* serializedBakeSettings;  // 0x28
-    ::pha::game::System_Collections_Generic_List_ProbeVolumeSceneData_BakingSet_* serializedBakingSets;  // 0x30
-    ::pha::unity::Object* parentAsset;  // 0x38
-    ::pha::il2cpp::Il2CppString* parentSceneDataPropertyName;  // 0x40
-    ::pha::game::System_Collections_Generic_Dictionary_string__Bounds_* sceneBounds;  // 0x48
-    ::pha::game::System_Collections_Generic_Dictionary_string__bool_* hasProbeVolumes;  // 0x50
-    ::pha::game::System_Collections_Generic_Dictionary_string__ProbeReferenceVolumeProfile_* sceneProfiles;  // 0x58
-    ::pha::game::System_Collections_Generic_Dictionary_string__ProbeVolumeBakingProcessSettings_* sceneBakingSettings;  // 0x60
-    ::pha::game::System_Collections_Generic_List_ProbeVolumeSceneData_BakingSet_* bakingSets;  // 0x68
-    ::pha::il2cpp::Il2CppString* m_LightingScenario;  // 0x70
-    ::pha::il2cpp::Il2CppString* m_OtherScenario;  // 0x78
-    float m_ScenarioBlendingFactor;  // 0x80
-    uint8_t _tail_0x84[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ProbeVolumeSceneData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* parentAsset;  // 0x10
+    Il2CppObject* obsoleteSceneBounds;  // 0x18
+    Il2CppObject* obsoleteHasProbeVolumes;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProbeVolumeSceneData");
+        return klass;
+    }
+    void SetParentObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParentObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProbeVolumeSceneData) == 0x88, "sizeof(UnityEngine_Rendering_ProbeVolumeSceneData)");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSceneData, parentAsset) == 0x10, "UnityEngine_Rendering_ProbeVolumeSceneData.parentAsset");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSceneData, obsoleteSceneBounds) == 0x18, "UnityEngine_Rendering_ProbeVolumeSceneData.obsoleteSceneBounds");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSceneData, obsoleteHasProbeVolumes) == 0x20, "UnityEngine_Rendering_ProbeVolumeSceneData.obsoleteHasProbeVolumes");
 
 }  // namespace pha::game

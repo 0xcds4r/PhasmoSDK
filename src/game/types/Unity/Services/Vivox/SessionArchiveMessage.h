@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,25 +28,156 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyChangedEventHandler;
-struct Unity_Services_Vivox_AccountId;
-struct Unity_Services_Vivox_IChannelSession;
-
-struct alignas(8) Unity_Services_Vivox_SessionArchiveMessage : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0x10
-    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x18
-    ::pha::game::System_DateTime _ReceivedTime_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _Message_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _Language_k__BackingField;  // 0x30
-    ::pha::game::Unity_Services_Vivox_IChannelSession* _ChannelSession_k__BackingField;  // 0x38
-    ::pha::game::Unity_Services_Vivox_AccountId* _Sender_k__BackingField;  // 0x40
-    bool _FromSelf_k__BackingField;  // 0x48
-    uint8_t _pad_0x49[0x7];
-    ::pha::il2cpp::Il2CppString* _QueryId_k__BackingField;  // 0x50
-    ::pha::il2cpp::Il2CppString* _MessageId_k__BackingField;  // 0x58
-    ::pha::il2cpp::Il2CppString* _SenderDisplayName_k__BackingField;  // 0x60
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_SessionArchiveMessage : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* PropertyChanged;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.SessionArchiveMessage");
+        return klass;
+    }
+    void add_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Key(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Key", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ReceivedTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReceivedTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ReceivedTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ReceivedTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Message(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Message", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Language() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Language", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Language(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Language", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ChannelSession() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChannelSession", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ChannelSession(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ChannelSession", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Sender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Sender", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Sender(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Sender", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_FromSelf() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FromSelf", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_FromSelf(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FromSelf", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_QueryId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_QueryId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_MessageId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MessageId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_SenderDisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SenderDisplayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_SenderDisplayName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SenderDisplayName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_SessionArchiveMessage) == 0x68, "sizeof(Unity_Services_Vivox_SessionArchiveMessage)");
+static_assert(offsetof(Unity_Services_Vivox_SessionArchiveMessage, PropertyChanged) == 0x10, "Unity_Services_Vivox_SessionArchiveMessage.PropertyChanged");
 
 }  // namespace pha::game

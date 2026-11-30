@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,113 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Buffer : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Buffer : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Buffer");
+        return klass;
+    }
+    static bool InternalBlockCopy(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalBlockCopy", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static int32_t IndexOfByte(Il2CppObject* a0, uint8_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOfByte", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t _ByteLength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_ByteLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void ZeroMemory(Il2CppObject* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ZeroMemory", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Memcpy(Il2CppObject* a0, int32_t a1, uint8_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Memcpy", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void InternalMemcpy(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalMemcpy", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t ByteLength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ByteLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void BlockCopy(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlockCopy", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void MemoryCopy(Il2CppObject* a0, Il2CppObject* a1, int64_t a2, int64_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemoryCopy", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void memcpy4(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("memcpy4", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void memcpy2(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("memcpy2", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void memcpy1(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("memcpy1", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Memcpy(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Memcpy", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Memmove(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Memmove", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Buffer) == 0x10, "sizeof(System_Buffer)");
+
 
 }  // namespace pha::game

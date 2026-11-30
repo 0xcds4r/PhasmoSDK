@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Drawing_Color : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    int64_t value;  // 0x18
-    int16_t knownColor;  // 0x20
-    int16_t state;  // 0x22
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct System_Drawing_Color {
+    Il2CppString* name;  // 0x0
+    int64_t value;  // 0x8
+    int16_t knownColor;  // 0x10
+    int16_t state;  // 0x12
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Drawing.Color");
+        return klass;
+    }
+    uint8_t get_R() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_R", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t get_G() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_G", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t get_B() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_B", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t get_A() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_A", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    bool get_IsKnownColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsKnownColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int64_t get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Drawing_Color) == 0x28, "sizeof(System_Drawing_Color)");
+static_assert(offsetof(System_Drawing_Color, name) == 0x0, "System_Drawing_Color.name");
+static_assert(offsetof(System_Drawing_Color, value) == 0x8, "System_Drawing_Color.value");
+static_assert(offsetof(System_Drawing_Color, knownColor) == 0x10, "System_Drawing_Color.knownColor");
+static_assert(offsetof(System_Drawing_Color, state) == 0x12, "System_Drawing_Color.state");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-
-struct alignas(8) Unity_Burst_BurstCompilerOptions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Burst_BurstCompilerOptions : ::pha::il2cpp::Il2CppObject {
     bool _enableBurstCompilation;  // 0x10
     bool _enableBurstSafetyChecks;  // 0x11
-    bool _IsGlobal_k__BackingField;  // 0x12
-    uint8_t _pad_0x13[0x5];
-    ::pha::game::System_Action* _OptionsChanged_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Burst.BurstCompilerOptions");
+        return klass;
+    }
+    bool get_IsGlobal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsGlobal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_EnableBurstCompilation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnableBurstCompilation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EnableBurstCompilation(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnableBurstCompilation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_EnableBurstSafetyChecks(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnableBurstSafetyChecks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_OptionsChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OptionsChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool TryGetAttribute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* GetBurstCompileAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBurstCompileAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool HasBurstCompileAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasBurstCompileAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void OnOptionsChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnOptionsChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MaybeTriggerRecompilation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaybeTriggerRecompilation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool CheckIsSecondaryUnityProcess() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIsSecondaryUnityProcess", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    uint8_t _tail_0x12[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Burst_BurstCompilerOptions) == 0x20, "sizeof(Unity_Burst_BurstCompilerOptions)");
+static_assert(offsetof(Unity_Burst_BurstCompilerOptions, _enableBurstCompilation) == 0x10, "Unity_Burst_BurstCompilerOptions._enableBurstCompilation");
+static_assert(offsetof(Unity_Burst_BurstCompilerOptions, _enableBurstSafetyChecks) == 0x11, "Unity_Burst_BurstCompilerOptions._enableBurstSafetyChecks");
 
 }  // namespace pha::game

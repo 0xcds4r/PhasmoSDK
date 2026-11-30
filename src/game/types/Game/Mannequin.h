@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/DebouncerFilter.h"
 #include "game/types/Photon/Pun/MonoBehaviourPun.h"
 
 namespace pha::game {
@@ -29,44 +31,121 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct MannequinCollection;
+struct Noise;
+struct PoseManager;
+
+#pragma pack(push, 1)
 struct Mannequin : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::unity::LayerMask mask;  // 0x28
+    Il2CppObject* losMask;  // 0x28
+    ::pha::game::PoseManager* poseManager;  // 0x30
+    ::pha::game::MannequinCollection* field_38;  // 0x38
+    float visibilityCheckInterval;  // 0x40
+    int32_t timeoutSec;  // 0x44
+    ::pha::game::DebouncerFilter field_48;  // 0x48
+    Il2CppObject* headObjects;  // 0x58
+    float poseChangeVolume;  // 0x60
+    uint8_t _pad_0x64[0x4];
+    ::pha::game::Noise* poseChangeNoise;  // 0x68
+    Il2CppObject* poseChangeClips;  // 0x70
+    bool field_78;  // 0x78
+    bool field_79;  // 0x79
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Mannequin");
         return klass;
     }
-    void Teleport() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Teleport", 0);
+    void RandomRotate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RandomRotate", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Rotate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Rotate", 0);
+    void TeleportToPresetPositionNetworked(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TeleportToPresetPositionNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void TriggerTeleportToRandomPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerTeleportToRandomPlayer", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void TeleportNetworked(int32_t a0, Il2CppObject* a1) {
+    void TeleportNetworked(Il2CppObject* a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("TeleportNetworked", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void RotateNetworked(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RotateNetworked", 2);
+    void TriggerPoseChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerPoseChange", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
     }
-    uint8_t _tail_0x2c[0x4];
+    void SetPoseNetworked(int32_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPoseNetworked", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void GroupHeadTurnToFacePlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GroupHeadTurnToFacePlayer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TeleportToPresetPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TeleportToPresetPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RotateNetworked(bool a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateNetworked", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TurnHeadToFacePositionNetworked(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnHeadToFacePositionNetworked", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0x7a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Mannequin, mask) == 0x28, "Mannequin.mask");
-static_assert(sizeof(Mannequin) == 0x30, "sizeof(Mannequin)");
+static_assert(offsetof(Mannequin, losMask) == 0x28, "Mannequin.losMask");
+static_assert(offsetof(Mannequin, poseManager) == 0x30, "Mannequin.poseManager");
+static_assert(offsetof(Mannequin, field_38) == 0x38, "Mannequin.field_38");
+static_assert(offsetof(Mannequin, visibilityCheckInterval) == 0x40, "Mannequin.visibilityCheckInterval");
+static_assert(offsetof(Mannequin, timeoutSec) == 0x44, "Mannequin.timeoutSec");
+static_assert(offsetof(Mannequin, field_48) == 0x48, "Mannequin.field_48");
+static_assert(offsetof(Mannequin, headObjects) == 0x58, "Mannequin.headObjects");
+static_assert(offsetof(Mannequin, poseChangeVolume) == 0x60, "Mannequin.poseChangeVolume");
+static_assert(offsetof(Mannequin, poseChangeNoise) == 0x68, "Mannequin.poseChangeNoise");
+static_assert(offsetof(Mannequin, poseChangeClips) == 0x70, "Mannequin.poseChangeClips");
+static_assert(offsetof(Mannequin, field_78) == 0x78, "Mannequin.field_78");
+static_assert(offsetof(Mannequin, field_79) == 0x79, "Mannequin.field_79");
 
 }  // namespace pha::game

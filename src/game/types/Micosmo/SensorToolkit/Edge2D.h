@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_Edge2D : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector2 P1;  // 0x10
-    ::pha::unity::Vector2 P2;  // 0x18
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_Edge2D {
+    Il2CppObject* P1;  // 0x0
+    Il2CppObject* P2;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.Edge2D");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_Edge2D) == 0x20, "sizeof(Micosmo_SensorToolkit_Edge2D)");
+static_assert(offsetof(Micosmo_SensorToolkit_Edge2D, P1) == 0x0, "Micosmo_SensorToolkit_Edge2D.P1");
+static_assert(offsetof(Micosmo_SensorToolkit_Edge2D, P2) == 0x8, "Micosmo_SensorToolkit_Edge2D.P2");
 
 }  // namespace pha::game

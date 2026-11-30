@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Interop_Kernel32_SYSTEMTIME {
     uint16_t Year;  // 0x0
     uint16_t Month;  // 0x2
@@ -36,8 +38,27 @@ struct Interop_Kernel32_SYSTEMTIME {
     uint16_t Minute;  // 0xa
     uint16_t Second;  // 0xc
     uint16_t Milliseconds;  // 0xe
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.Kernel32.SYSTEMTIME");
+        return klass;
+    }
+    bool Equals(::pha::game::Interop_Kernel32_SYSTEMTIME* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_Kernel32_SYSTEMTIME) == 0x10, "sizeof(Interop_Kernel32_SYSTEMTIME)");
+static_assert(offsetof(Interop_Kernel32_SYSTEMTIME, Year) == 0x0, "Interop_Kernel32_SYSTEMTIME.Year");
+static_assert(offsetof(Interop_Kernel32_SYSTEMTIME, Month) == 0x2, "Interop_Kernel32_SYSTEMTIME.Month");
+static_assert(offsetof(Interop_Kernel32_SYSTEMTIME, DayOfWeek) == 0x4, "Interop_Kernel32_SYSTEMTIME.DayOfWeek");
+static_assert(offsetof(Interop_Kernel32_SYSTEMTIME, Day) == 0x6, "Interop_Kernel32_SYSTEMTIME.Day");
+static_assert(offsetof(Interop_Kernel32_SYSTEMTIME, Hour) == 0x8, "Interop_Kernel32_SYSTEMTIME.Hour");
+static_assert(offsetof(Interop_Kernel32_SYSTEMTIME, Minute) == 0xa, "Interop_Kernel32_SYSTEMTIME.Minute");
+static_assert(offsetof(Interop_Kernel32_SYSTEMTIME, Second) == 0xc, "Interop_Kernel32_SYSTEMTIME.Second");
+static_assert(offsetof(Interop_Kernel32_SYSTEMTIME, Milliseconds) == 0xe, "Interop_Kernel32_SYSTEMTIME.Milliseconds");
 
 }  // namespace pha::game

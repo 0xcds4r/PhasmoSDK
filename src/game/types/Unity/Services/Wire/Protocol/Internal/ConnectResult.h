@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__SubscribeResult_;
-
-struct alignas(8) Unity_Services_Wire_Protocol_Internal_ConnectResult : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Protocol_Internal_ConnectResult : ::pha::il2cpp::Il2CppObject {
     uint32_t ping;  // 0x10
     bool pong;  // 0x14
     uint8_t _pad_0x15[0x3];
-    ::pha::game::System_Collections_Generic_Dictionary_string__SubscribeResult_* subs;  // 0x18
+    Il2CppObject* subs;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Protocol.Internal.ConnectResult");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Protocol_Internal_ConnectResult) == 0x20, "sizeof(Unity_Services_Wire_Protocol_Internal_ConnectResult)");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_ConnectResult, ping) == 0x10, "Unity_Services_Wire_Protocol_Internal_ConnectResult.ping");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_ConnectResult, pong) == 0x14, "Unity_Services_Wire_Protocol_Internal_ConnectResult.pong");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_ConnectResult, subs) == 0x18, "Unity_Services_Wire_Protocol_Internal_ConnectResult.subs");
 
 }  // namespace pha::game

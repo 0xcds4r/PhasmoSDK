@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,168 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Data_Sqlite_SqliteCommand;
-struct System_Collections_Generic_List_SqliteParameter_;
-
-struct alignas(8) Mono_Data_Sqlite_SqliteParameterCollection : ::pha::game::System_Data_Common_DbParameterCollection {
-    ::pha::game::Mono_Data_Sqlite_SqliteCommand* _command;  // 0x18
-    ::pha::game::System_Collections_Generic_List_SqliteParameter_* _parameterList;  // 0x20
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SqliteParameterCollection : ::pha::game::System_Data_Common_DbParameterCollection {
+    Il2CppObject* _command;  // 0x18
+    Il2CppObject* _parameterList;  // 0x20
     bool _unboundFlag;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SqliteParameterCollection");
+        return klass;
+    }
+    bool get_IsSynchronized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSynchronized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsFixedSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFixedSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SyncRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SyncRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* AddWithValue(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddWithValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetParameter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParameter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t IndexOf(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IndexOf", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t IndexOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IndexOf", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Insert(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetParameter(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParameter", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Unbind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unbind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MapParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MapParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SqliteParameterCollection) == 0x30, "sizeof(Mono_Data_Sqlite_SqliteParameterCollection)");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteParameterCollection, _command) == 0x18, "Mono_Data_Sqlite_SqliteParameterCollection._command");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteParameterCollection, _parameterList) == 0x20, "Mono_Data_Sqlite_SqliteParameterCollection._parameterList");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteParameterCollection, _unboundFlag) == 0x28, "Mono_Data_Sqlite_SqliteParameterCollection._unboundFlag");
 
 }  // namespace pha::game

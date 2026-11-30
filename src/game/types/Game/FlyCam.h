@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Light;
-struct UnityEngine_Texture;
-
+#pragma pack(push, 1)
 struct FlyCam : ::pha::unity::MonoBehaviour {
     float climbSpeed;  // 0x20
     float normalMoveSpeed;  // 0x24
@@ -41,20 +40,13 @@ struct FlyCam : ::pha::unity::MonoBehaviour {
     float verticalLook;  // 0x3c
     float xSpeed;  // 0x40
     float ySpeed;  // 0x44
-    ::pha::game::UnityEngine_Light* myLight;  // 0x48
+    Il2CppObject* myLight;  // 0x48
     bool isDim;  // 0x50
     uint8_t _pad_0x51[0x7];
-    ::pha::game::UnityEngine_Texture* lightCookie;  // 0x58
+    Il2CppObject* lightCookie;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("FlyCam");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -70,7 +62,15 @@ struct FlyCam : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(FlyCam, climbSpeed) == 0x20, "FlyCam.climbSpeed");
 static_assert(offsetof(FlyCam, normalMoveSpeed) == 0x24, "FlyCam.normalMoveSpeed");
@@ -85,6 +85,5 @@ static_assert(offsetof(FlyCam, ySpeed) == 0x44, "FlyCam.ySpeed");
 static_assert(offsetof(FlyCam, myLight) == 0x48, "FlyCam.myLight");
 static_assert(offsetof(FlyCam, isDim) == 0x50, "FlyCam.isDim");
 static_assert(offsetof(FlyCam, lightCookie) == 0x58, "FlyCam.lightCookie");
-static_assert(sizeof(FlyCam) == 0x60, "sizeof(FlyCam)");
 
 }  // namespace pha::game

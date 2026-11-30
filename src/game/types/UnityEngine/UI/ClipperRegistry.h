@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Collections_IndexedSet_IClipper_;
-
-struct alignas(8) UnityEngine_UI_ClipperRegistry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UI_Collections_IndexedSet_IClipper_* m_Clippers;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UI_ClipperRegistry : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Clippers;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.ClipperRegistry");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Cull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cull", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Register(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Unregister(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unregister", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Disable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_ClipperRegistry) == 0x18, "sizeof(UnityEngine_UI_ClipperRegistry)");
+static_assert(offsetof(UnityEngine_UI_ClipperRegistry, m_Clippers) == 0x10, "UnityEngine_UI_ClipperRegistry.m_Clippers");
 
 }  // namespace pha::game

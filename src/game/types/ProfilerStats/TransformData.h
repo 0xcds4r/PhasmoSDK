@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_TransformData : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::GameObject* objectReference;  // 0x10
-    int32_t recordData;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct ProfilerStats_TransformData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* objectReference;  // 0x10
+    Il2CppObject* recordData;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.TransformData");
+        return klass;
+    }
+    int32_t GetValuesStride() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValuesStride", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_TransformData) == 0x20, "sizeof(ProfilerStats_TransformData)");
+static_assert(offsetof(ProfilerStats_TransformData, objectReference) == 0x10, "ProfilerStats_TransformData.objectReference");
+static_assert(offsetof(ProfilerStats_TransformData, recordData) == 0x18, "ProfilerStats_TransformData.recordData");
 
 }  // namespace pha::game

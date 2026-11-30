@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-
+#pragma pack(push, 1)
 struct UVCharge : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Renderer* uvRenderer;  // 0x20
+    Il2CppObject* uvRenderer;  // 0x20
     float chargeDuration;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_Events_UnityEvent* OnChargeComplete;  // 0x30
+    bool noDecreaseOnceComplete;  // 0x2c
+    uint8_t _pad_0x2d[0x3];
+    Il2CppObject* OnChargeComplete;  // 0x30
     int32_t id;  // 0x38
+    bool field_3c;  // 0x3c
+    bool chargeForLocalPlayerOnly;  // 0x3d
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UVCharge");
         return klass;
     }
-    void Reset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+    bool get_IsChargeableForLocalPlayerOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsChargeableForLocalPlayerOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void StartDecreaseCharge() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartDecreaseCharge", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    bool get_IsComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsComplete", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void TriggerChargeComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerChargeComplete", 0);
         if (!method) {
             return;
         }
@@ -60,20 +77,30 @@ struct UVCharge : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void StartDecreaseCharge() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartDecreaseCharge", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x3c[0x4];
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x3e[0x2];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(UVCharge, uvRenderer) == 0x20, "UVCharge.uvRenderer");
 static_assert(offsetof(UVCharge, chargeDuration) == 0x28, "UVCharge.chargeDuration");
+static_assert(offsetof(UVCharge, noDecreaseOnceComplete) == 0x2c, "UVCharge.noDecreaseOnceComplete");
 static_assert(offsetof(UVCharge, OnChargeComplete) == 0x30, "UVCharge.OnChargeComplete");
 static_assert(offsetof(UVCharge, id) == 0x38, "UVCharge.id");
-static_assert(sizeof(UVCharge) == 0x40, "sizeof(UVCharge)");
+static_assert(offsetof(UVCharge, field_3c) == 0x3c, "UVCharge.field_3c");
+static_assert(offsetof(UVCharge, chargeForLocalPlayerOnly) == 0x3d, "UVCharge.chargeForLocalPlayerOnly");
 
 }  // namespace pha::game

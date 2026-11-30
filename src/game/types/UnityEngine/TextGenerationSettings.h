@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Font;
-
+#pragma pack(push, 1)
 struct UnityEngine_TextGenerationSettings {
-    ::pha::game::UnityEngine_Font* font;  // 0x0
-    ::pha::unity::Color color;  // 0x8
+    Il2CppObject* font;  // 0x0
+    Il2CppObject* color;  // 0x8
+    uint8_t _pad_0x10[0x8];
     int32_t fontSize;  // 0x18
     float lineSpacing;  // 0x1c
     bool richText;  // 0x20
     uint8_t _pad_0x21[0x3];
     float scaleFactor;  // 0x24
-    int32_t fontStyle;  // 0x28
-    int32_t textAnchor;  // 0x2c
+    Il2CppObject* fontStyle;  // 0x28
+    Il2CppObject* textAnchor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
     bool alignByGeometry;  // 0x30
     bool resizeTextForBestFit;  // 0x31
     uint8_t _pad_0x32[0x2];
@@ -46,14 +47,55 @@ struct UnityEngine_TextGenerationSettings {
     int32_t resizeTextMaxSize;  // 0x38
     bool updateBounds;  // 0x3c
     uint8_t _pad_0x3d[0x3];
-    int32_t verticalOverflow;  // 0x40
-    int32_t horizontalOverflow;  // 0x44
-    ::pha::unity::Vector2 generationExtents;  // 0x48
-    ::pha::unity::Vector2 pivot;  // 0x50
+    Il2CppObject* verticalOverflow;  // 0x40
+    Il2CppObject* horizontalOverflow() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    Il2CppObject* generationExtents;  // 0x48
+    Il2CppObject* pivot;  // 0x50
     bool generateOutOfBounds;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextGenerationSettings");
+        return klass;
+    }
+    bool CompareColors(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareColors", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool CompareVector2(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareVector2", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
     uint8_t _tail_0x59[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextGenerationSettings) == 0x60, "sizeof(UnityEngine_TextGenerationSettings)");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, font) == 0x0, "UnityEngine_TextGenerationSettings.font");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, color) == 0x8, "UnityEngine_TextGenerationSettings.color");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, fontSize) == 0x18, "UnityEngine_TextGenerationSettings.fontSize");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, lineSpacing) == 0x1c, "UnityEngine_TextGenerationSettings.lineSpacing");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, richText) == 0x20, "UnityEngine_TextGenerationSettings.richText");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, scaleFactor) == 0x24, "UnityEngine_TextGenerationSettings.scaleFactor");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, fontStyle) == 0x28, "UnityEngine_TextGenerationSettings.fontStyle");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, alignByGeometry) == 0x30, "UnityEngine_TextGenerationSettings.alignByGeometry");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, resizeTextForBestFit) == 0x31, "UnityEngine_TextGenerationSettings.resizeTextForBestFit");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, resizeTextMinSize) == 0x34, "UnityEngine_TextGenerationSettings.resizeTextMinSize");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, resizeTextMaxSize) == 0x38, "UnityEngine_TextGenerationSettings.resizeTextMaxSize");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, updateBounds) == 0x3c, "UnityEngine_TextGenerationSettings.updateBounds");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, verticalOverflow) == 0x40, "UnityEngine_TextGenerationSettings.verticalOverflow");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, generationExtents) == 0x48, "UnityEngine_TextGenerationSettings.generationExtents");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, pivot) == 0x50, "UnityEngine_TextGenerationSettings.pivot");
+static_assert(offsetof(UnityEngine_TextGenerationSettings, generateOutOfBounds) == 0x58, "UnityEngine_TextGenerationSettings.generateOutOfBounds");
 
 }  // namespace pha::game

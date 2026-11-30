@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_ParticleSystem;
-struct UnityEngine_Shader;
-struct UnityEngine_Texture2D;
-struct UnityEngine_Texture3D;
-struct VLB_RaymarchingQuality;
-
-struct alignas(8) VLB_Config : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct VLB_Config : ::pha::game::UnityEngine_ScriptableObject {
     bool geometryOverrideLayer;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t geometryLayerID;  // 0x1c
-    ::pha::il2cpp::Il2CppString* geometryTag;  // 0x20
+    Il2CppString* geometryTag;  // 0x20
     int32_t geometryRenderQueue;  // 0x28
     int32_t geometryRenderQueueHD;  // 0x2c
-    int32_t m_RenderPipeline;  // 0x30
-    int32_t m_RenderingMode;  // 0x34
+    ::pha::game::RenderPipeline m_RenderPipeline;  // 0x30
+    ::pha::game::RenderingMode m_RenderingMode;  // 0x34
     float ditheringFactor;  // 0x38
     bool useLightColorTemperature;  // 0x3c
     uint8_t _pad_0x3d[0x3];
@@ -53,31 +48,180 @@ struct alignas(8) VLB_Config : ::pha::game::UnityEngine_ScriptableObject {
     float hdBeamsCameraBlendingDistance;  // 0x48
     int32_t urpDepthCameraScriptableRendererIndex;  // 0x4c
     float globalNoiseScale;  // 0x50
-    ::pha::unity::Vector3 globalNoiseVelocity;  // 0x54
-    ::pha::il2cpp::Il2CppString* fadeOutCameraTag;  // 0x60
-    ::pha::game::UnityEngine_Texture3D* noiseTexture3D;  // 0x68
-    ::pha::game::UnityEngine_ParticleSystem* dustParticlesPrefab;  // 0x70
-    ::pha::game::UnityEngine_Texture2D* ditheringNoiseTexture;  // 0x78
-    ::pha::game::UnityEngine_Texture2D* jitteringNoiseTexture;  // 0x80
-    int32_t featureEnabledColorGradient;  // 0x88
-    bool featureEnabledDepthBlend;  // 0x8c
-    bool featureEnabledNoise3D;  // 0x8d
-    bool featureEnabledDynamicOcclusion;  // 0x8e
-    bool featureEnabledMeshSkewing;  // 0x8f
+    Il2CppObject* globalNoiseVelocity;  // 0x54
+    uint8_t _pad_0x5c[0x4];
+    Il2CppString* fadeOutCameraTag;  // 0x60
+    Il2CppObject* noiseTexture3D;  // 0x68
+    Il2CppObject* dustParticlesPrefab;  // 0x70
+    Il2CppObject* ditheringNoiseTexture;  // 0x78
+    Il2CppObject* jitteringNoiseTexture;  // 0x80
+    Il2CppObject* featureEnabledColorGradient;  // 0x88
+    bool featureEnabledDepthBlend() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8c, sizeof(value)); return value; }
+    bool featureEnabledNoise3D() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8d, sizeof(value)); return value; }
+    bool featureEnabledDynamicOcclusion() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8e, sizeof(value)); return value; }
+    bool featureEnabledMeshSkewing() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8f, sizeof(value)); return value; }
     bool featureEnabledShaderAccuracyHigh;  // 0x90
     bool featureEnabledShadow;  // 0x91
     bool featureEnabledCookie;  // 0x92
     uint8_t _pad_0x93[0x5];
-    Il2CppArray<::pha::game::VLB_RaymarchingQuality*>* m_RaymarchingQualities;  // 0x98
+    Il2CppObject* m_RaymarchingQualities;  // 0x98
     int32_t m_DefaultRaymarchingQualityUniqueID;  // 0xa0
     int32_t pluginVersion;  // 0xa4
-    ::pha::game::UnityEngine_Material* _DummyMaterial;  // 0xa8
-    ::pha::game::UnityEngine_Material* _DummyMaterialHD;  // 0xb0
-    ::pha::game::UnityEngine_Shader* _BeamShader;  // 0xb8
-    ::pha::game::UnityEngine_Shader* _BeamShaderHD;  // 0xc0
-    ::pha::unity::Camera* m_CachedFadeOutCamera;  // 0xc8
+    Il2CppObject* _DummyMaterial;  // 0xa8
+    Il2CppObject* _DummyMaterialHD;  // 0xb0
+    Il2CppObject* _BeamShader;  // 0xb8
+    Il2CppObject* _BeamShaderHD;  // 0xc0
+    Il2CppObject* m_CachedFadeOutCamera;  // 0xc8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.Config");
+        return klass;
+    }
+    ::pha::game::RenderingMode get_renderingMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::RenderingMode>(this);
+    }
+    bool get_hasRenderPipelineMismatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasRenderPipelineMismatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_raymarchingQualitiesCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_raymarchingQualitiesCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_SD_useSinglePassShader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SD_useSinglePassShader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_defaultRaymarchingQualityUniqueID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultRaymarchingQualityUniqueID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static void OnStartup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStartup", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    bool get_SD_requiresDoubleSidedMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SD_requiresDoubleSidedMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isHDRPExposureWeightSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isHDRPExposureWeightSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_fadeOutCameraName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fadeOutCameraName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_renderPipeline(::pha::game::RenderPipeline a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderPipeline", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_fadeOutCameraTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fadeOutCameraTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::RenderPipeline get_renderPipeline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderPipeline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::RenderPipeline>(this);
+    }
+    void set_renderingMode(::pha::game::RenderingMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderingMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_Config) == 0xd0, "sizeof(VLB_Config)");
+static_assert(offsetof(VLB_Config, geometryOverrideLayer) == 0x18, "VLB_Config.geometryOverrideLayer");
+static_assert(offsetof(VLB_Config, geometryLayerID) == 0x1c, "VLB_Config.geometryLayerID");
+static_assert(offsetof(VLB_Config, geometryTag) == 0x20, "VLB_Config.geometryTag");
+static_assert(offsetof(VLB_Config, geometryRenderQueue) == 0x28, "VLB_Config.geometryRenderQueue");
+static_assert(offsetof(VLB_Config, geometryRenderQueueHD) == 0x2c, "VLB_Config.geometryRenderQueueHD");
+static_assert(offsetof(VLB_Config, m_RenderPipeline) == 0x30, "VLB_Config.m_RenderPipeline");
+static_assert(offsetof(VLB_Config, m_RenderingMode) == 0x34, "VLB_Config.m_RenderingMode");
+static_assert(offsetof(VLB_Config, ditheringFactor) == 0x38, "VLB_Config.ditheringFactor");
+static_assert(offsetof(VLB_Config, useLightColorTemperature) == 0x3c, "VLB_Config.useLightColorTemperature");
+static_assert(offsetof(VLB_Config, sharedMeshSides) == 0x40, "VLB_Config.sharedMeshSides");
+static_assert(offsetof(VLB_Config, sharedMeshSegments) == 0x44, "VLB_Config.sharedMeshSegments");
+static_assert(offsetof(VLB_Config, hdBeamsCameraBlendingDistance) == 0x48, "VLB_Config.hdBeamsCameraBlendingDistance");
+static_assert(offsetof(VLB_Config, urpDepthCameraScriptableRendererIndex) == 0x4c, "VLB_Config.urpDepthCameraScriptableRendererIndex");
+static_assert(offsetof(VLB_Config, globalNoiseScale) == 0x50, "VLB_Config.globalNoiseScale");
+static_assert(offsetof(VLB_Config, globalNoiseVelocity) == 0x54, "VLB_Config.globalNoiseVelocity");
+static_assert(offsetof(VLB_Config, fadeOutCameraTag) == 0x60, "VLB_Config.fadeOutCameraTag");
+static_assert(offsetof(VLB_Config, noiseTexture3D) == 0x68, "VLB_Config.noiseTexture3D");
+static_assert(offsetof(VLB_Config, dustParticlesPrefab) == 0x70, "VLB_Config.dustParticlesPrefab");
+static_assert(offsetof(VLB_Config, ditheringNoiseTexture) == 0x78, "VLB_Config.ditheringNoiseTexture");
+static_assert(offsetof(VLB_Config, jitteringNoiseTexture) == 0x80, "VLB_Config.jitteringNoiseTexture");
+static_assert(offsetof(VLB_Config, featureEnabledColorGradient) == 0x88, "VLB_Config.featureEnabledColorGradient");
+static_assert(offsetof(VLB_Config, featureEnabledShaderAccuracyHigh) == 0x90, "VLB_Config.featureEnabledShaderAccuracyHigh");
+static_assert(offsetof(VLB_Config, featureEnabledShadow) == 0x91, "VLB_Config.featureEnabledShadow");
+static_assert(offsetof(VLB_Config, featureEnabledCookie) == 0x92, "VLB_Config.featureEnabledCookie");
+static_assert(offsetof(VLB_Config, m_RaymarchingQualities) == 0x98, "VLB_Config.m_RaymarchingQualities");
+static_assert(offsetof(VLB_Config, m_DefaultRaymarchingQualityUniqueID) == 0xa0, "VLB_Config.m_DefaultRaymarchingQualityUniqueID");
+static_assert(offsetof(VLB_Config, pluginVersion) == 0xa4, "VLB_Config.pluginVersion");
+static_assert(offsetof(VLB_Config, _DummyMaterial) == 0xa8, "VLB_Config._DummyMaterial");
+static_assert(offsetof(VLB_Config, _DummyMaterialHD) == 0xb0, "VLB_Config._DummyMaterialHD");
+static_assert(offsetof(VLB_Config, _BeamShader) == 0xb8, "VLB_Config._BeamShader");
+static_assert(offsetof(VLB_Config, _BeamShaderHD) == 0xc0, "VLB_Config._BeamShaderHD");
+static_assert(offsetof(VLB_Config, m_CachedFadeOutCamera) == 0xc8, "VLB_Config.m_CachedFadeOutCamera");
 
 }  // namespace pha::game

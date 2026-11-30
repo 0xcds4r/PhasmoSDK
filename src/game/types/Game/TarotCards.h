@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,52 +31,25 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Evidence;
-struct Photon_Realtime_Player;
-struct System_Collections_Generic_List_GameObject_;
+struct Player;
 struct TarotCard;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct TarotCards : ::pha::game::CursedItem {
-    ::pha::game::Evidence* tarotEvidence;  // 0x178
-    ::pha::game::TarotCard* tarotCard;  // 0x180
-    ::pha::game::UnityEngine_Animator* leftHandAnim;  // 0x188
-    ::pha::game::UnityEngine_Animator* rightHandAnim;  // 0x190
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* cardDrawClips;  // 0x198
-    ::pha::game::System_Collections_Generic_List_GameObject_* cardsInDeck;  // 0x1a0
-    ::pha::game::TarotCard* vrTarotCard;  // 0x1a8
-    ::pha::unity::Collider* vrTarotCardCollider;  // 0x1b0
+    ::pha::game::Evidence* tarotEvidence;  // 0x3e0
+    ::pha::game::TarotCard* tarotCard;  // 0x3e8
+    Il2CppObject* leftHandAnim;  // 0x3f0
+    Il2CppObject* rightHandAnim;  // 0x3f8
+    Il2CppObject* cardDrawClips;  // 0x400
+    Il2CppObject* cardsInDeck;  // 0x408
+    ::pha::game::TarotCard* vrTarotCard;  // 0x410
+    Il2CppObject* vrTarotCardCollider;  // 0x418
+    Il2CppObject* field_420;  // 0x420
+    Il2CppObject* field_428;  // 0x428
+    int32_t field_42c() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x42c, sizeof(value)); return value; }
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TarotCards");
         return klass;
-    }
-    void InitNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool CanUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanUse", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
     }
     void Use() {
         static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
@@ -84,29 +58,8 @@ struct TarotCards : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this);
     }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void ChangeState(int32_t a0, bool a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeState", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void HangedMan(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HangedMan", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TheTower() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TheTower", 0);
+    void PlayCardEffectsNetworked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayCardEffectsNetworked", 0);
         if (!method) {
             return;
         }
@@ -119,12 +72,75 @@ struct TarotCards : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* RevivePlayer(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RevivePlayer", 1);
+    void HangedMan(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HangedMan", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SyncCardTypeAndChance(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncCardTypeAndChance", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool CanUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanUse", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this, a0);
+        return method.Invoke<bool>(this);
+    }
+    void TheTower() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TheTower", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReplaceCard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplaceCard", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void VFXAnimationEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VFXAnimationEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseAnimationFunctionalityPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationFunctionalityPressed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndOfAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndOfAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void SetHasDrawnHighPriestess(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetHasDrawnHighPriestess", 1);
@@ -133,26 +149,19 @@ struct TarotCards : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this, a0);
     }
-    void GrabCard() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabCard", 0);
+    void ToEveryone_SyncCardTypeAndChance_Rpc(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToEveryone_SyncCardTypeAndChance_Rpc", 3);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1, a2);
     }
-    void ResetCardDraw() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetCardDraw", 0);
+    void ToOthers_PlayCardEffects_Rpc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToOthers_PlayCardEffects_Rpc", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
-    }
-    ::pha::game::TarotCards_TarotCardType GetRandomCard() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetRandomCard", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::TarotCards_TarotCardType>(this);
+        method.Invoke<void>(this, a0);
     }
     void BreakItem() {
         static const il2cpp::Method method = StaticClass().GetMethod("BreakItem", 0);
@@ -161,30 +170,46 @@ struct TarotCards : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this);
     }
-    void DeleteDeck() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DeleteDeck", 0);
+    void UseAnimationNetwork(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationNetwork", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
-    void DisableHands() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisableHands", 0);
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InitNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChangeState(int32_t a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeState", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(TarotCards, tarotEvidence) == 0x178, "TarotCards.tarotEvidence");
-static_assert(offsetof(TarotCards, tarotCard) == 0x180, "TarotCards.tarotCard");
-static_assert(offsetof(TarotCards, leftHandAnim) == 0x188, "TarotCards.leftHandAnim");
-static_assert(offsetof(TarotCards, rightHandAnim) == 0x190, "TarotCards.rightHandAnim");
-static_assert(offsetof(TarotCards, cardDrawClips) == 0x198, "TarotCards.cardDrawClips");
-static_assert(offsetof(TarotCards, cardsInDeck) == 0x1a0, "TarotCards.cardsInDeck");
-static_assert(offsetof(TarotCards, vrTarotCard) == 0x1a8, "TarotCards.vrTarotCard");
-static_assert(offsetof(TarotCards, vrTarotCardCollider) == 0x1b0, "TarotCards.vrTarotCardCollider");
-static_assert(sizeof(TarotCards) == 0x1b8, "sizeof(TarotCards)");
+static_assert(offsetof(TarotCards, tarotEvidence) == 0x3e0, "TarotCards.tarotEvidence");
+static_assert(offsetof(TarotCards, tarotCard) == 0x3e8, "TarotCards.tarotCard");
+static_assert(offsetof(TarotCards, leftHandAnim) == 0x3f0, "TarotCards.leftHandAnim");
+static_assert(offsetof(TarotCards, rightHandAnim) == 0x3f8, "TarotCards.rightHandAnim");
+static_assert(offsetof(TarotCards, cardDrawClips) == 0x400, "TarotCards.cardDrawClips");
+static_assert(offsetof(TarotCards, cardsInDeck) == 0x408, "TarotCards.cardsInDeck");
+static_assert(offsetof(TarotCards, vrTarotCard) == 0x410, "TarotCards.vrTarotCard");
+static_assert(offsetof(TarotCards, vrTarotCardCollider) == 0x418, "TarotCards.vrTarotCardCollider");
+static_assert(offsetof(TarotCards, field_420) == 0x420, "TarotCards.field_420");
+static_assert(offsetof(TarotCards, field_428) == 0x428, "TarotCards.field_428");
 
 }  // namespace pha::game

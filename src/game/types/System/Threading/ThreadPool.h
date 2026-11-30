@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_ThreadPool : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Threading_ThreadPool : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.ThreadPool");
+        return klass;
+    }
+    static Il2CppObject* RegisterWaitForSingleObject(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, uint32_t a3, bool a4, Il2CppObject* a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterWaitForSingleObject", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static bool QueueUserWorkItem(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueUserWorkItem", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool QueueUserWorkItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueUserWorkItem", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool UnsafeQueueUserWorkItem(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsafeQueueUserWorkItem", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool QueueUserWorkItemHelper(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueUserWorkItemHelper", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static void UnsafeQueueCustomWorkItem(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsafeQueueCustomWorkItem", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool TryPopCustomWorkItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryPopCustomWorkItem", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool RequestWorkerThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestWorkerThread", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void EnsureVMInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureVMInitialized", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool NotifyWorkItemComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyWorkItemComplete", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void ReportThreadStatus(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReportThreadStatus", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void NotifyWorkItemProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyWorkItemProgress", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void NotifyWorkItemProgressNative() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyWorkItemProgressNative", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void NotifyWorkItemQueued() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyWorkItemQueued", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void InitializeVMTp(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeVMTp", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_IsThreadPoolThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsThreadPoolThread", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_ThreadPool) == 0x10, "sizeof(System_Threading_ThreadPool)");
+
 
 }  // namespace pha::game

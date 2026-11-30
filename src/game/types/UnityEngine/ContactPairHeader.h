@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_ContactPairHeader {
     int32_t m_BodyID;  // 0x0
     int32_t m_OtherBodyID;  // 0x4
-    intptr_t m_StartPtr;  // 0x8
+    Il2CppObject* m_StartPtr;  // 0x8
     uint32_t m_NbPairs;  // 0x10
-    uint16_t m_Flags;  // 0x14
-    uint8_t _pad_0x16[0x2];
-    ::pha::unity::Vector3 m_RelativeVelocity;  // 0x18
-    uint8_t _tail_0x24[0x4];
+    Il2CppObject* m_Flags;  // 0x14
+    Il2CppObject* m_RelativeVelocity() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ContactPairHeader");
+        return klass;
+    }
+    Il2CppObject* get_body() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_body", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_otherBody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_otherBody", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_hasRemovedBody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasRemovedBody", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetContactPair(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContactPair", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ContactPairHeader) == 0x28, "sizeof(UnityEngine_ContactPairHeader)");
+static_assert(offsetof(UnityEngine_ContactPairHeader, m_BodyID) == 0x0, "UnityEngine_ContactPairHeader.m_BodyID");
+static_assert(offsetof(UnityEngine_ContactPairHeader, m_OtherBodyID) == 0x4, "UnityEngine_ContactPairHeader.m_OtherBodyID");
+static_assert(offsetof(UnityEngine_ContactPairHeader, m_StartPtr) == 0x8, "UnityEngine_ContactPairHeader.m_StartPtr");
+static_assert(offsetof(UnityEngine_ContactPairHeader, m_NbPairs) == 0x10, "UnityEngine_ContactPairHeader.m_NbPairs");
+static_assert(offsetof(UnityEngine_ContactPairHeader, m_Flags) == 0x14, "UnityEngine_ContactPairHeader.m_Flags");
 
 }  // namespace pha::game

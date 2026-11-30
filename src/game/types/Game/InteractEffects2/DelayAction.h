@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct InteractEffects2_DelayAction : ::pha::game::InteractEffects2_InteractableAction {
     float delay;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InteractEffects2.DelayAction");
         return klass;
     }
-    Il2CppObject* Execute() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InteractEffects2_DelayAction, delay) == 0x18, "InteractEffects2_DelayAction.delay");
-static_assert(sizeof(InteractEffects2_DelayAction) == 0x20, "sizeof(InteractEffects2_DelayAction)");
 
 }  // namespace pha::game

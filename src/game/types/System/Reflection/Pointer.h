@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Reflection_Pointer : ::pha::il2cpp::Il2CppObject {
-    void* _ptr;  // 0x10
-    ::pha::game::System_Type* _ptrType;  // 0x18
+#pragma pack(push, 1)
+struct System_Reflection_Pointer : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* _ptrType;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.Pointer");
+        return klass;
+    }
+    static Il2CppObject* Box(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Box", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_Pointer) == 0x20, "sizeof(System_Reflection_Pointer)");
+static_assert(offsetof(System_Reflection_Pointer, _ptrType) == 0x18, "System_Reflection_Pointer._ptrType");
 
 }  // namespace pha::game

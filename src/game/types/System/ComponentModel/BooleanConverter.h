@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_BooleanConverter : ::pha::game::System_ComponentModel_TypeConverter {
-};
+struct TypeConverter_StandardValuesCollection;
 
-static_assert(sizeof(System_ComponentModel_BooleanConverter) == 0x10, "sizeof(System_ComponentModel_BooleanConverter)");
+#pragma pack(push, 1)
+struct System_ComponentModel_BooleanConverter : ::pha::game::System_ComponentModel_TypeConverter {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.BooleanConverter");
+        return klass;
+    }
+    bool CanConvertFrom(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanConvertFrom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* ConvertFrom(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertFrom", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    ::pha::game::TypeConverter_StandardValuesCollection* GetStandardValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStandardValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TypeConverter_StandardValuesCollection*>(this, a0);
+    }
+    bool GetStandardValuesExclusive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStandardValuesExclusive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool GetStandardValuesSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStandardValuesSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

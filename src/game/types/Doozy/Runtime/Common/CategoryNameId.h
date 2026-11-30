@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Common_CategoryNameId : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Category;  // 0x10
-    ::pha::il2cpp::Il2CppString* Name;  // 0x18
+#pragma pack(push, 1)
+struct Doozy_Runtime_Common_CategoryNameId : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Category;  // 0x10
+    Il2CppString* Name;  // 0x18
     bool Custom;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Common.CategoryNameId");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Common_CategoryNameId) == 0x28, "sizeof(Doozy_Runtime_Common_CategoryNameId)");
+static_assert(offsetof(Doozy_Runtime_Common_CategoryNameId, Category) == 0x10, "Doozy_Runtime_Common_CategoryNameId.Category");
+static_assert(offsetof(Doozy_Runtime_Common_CategoryNameId, Name) == 0x18, "Doozy_Runtime_Common_CategoryNameId.Name");
+static_assert(offsetof(Doozy_Runtime_Common_CategoryNameId, Custom) == 0x20, "Doozy_Runtime_Common_CategoryNameId.Custom");
 
 }  // namespace pha::game

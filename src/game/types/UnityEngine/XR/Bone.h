@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Bone : ::pha::il2cpp::Il2CppObject {
-    uint64_t m_DeviceId;  // 0x10
-    uint32_t m_FeatureIndex;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Bone {
+    uint64_t m_DeviceId;  // 0x0
+    uint32_t m_FeatureIndex;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Bone");
+        return klass;
+    }
+    uint64_t get_deviceId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this);
+    }
+    uint32_t get_featureIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_featureIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Bone) == 0x20, "sizeof(UnityEngine_XR_Bone)");
+static_assert(offsetof(UnityEngine_XR_Bone, m_DeviceId) == 0x0, "UnityEngine_XR_Bone.m_DeviceId");
+static_assert(offsetof(UnityEngine_XR_Bone, m_FeatureIndex) == 0x8, "UnityEngine_XR_Bone.m_FeatureIndex");
 
 }  // namespace pha::game

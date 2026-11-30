@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_AesTransform : ::pha::game::Mono_Security_Cryptography_SymmetricTransform {
-    Il2CppArray<uint32_t>* expandedKey;  // 0x58
+#pragma pack(push, 1)
+struct System_Security_Cryptography_AesTransform : ::pha::game::Mono_Security_Cryptography_SymmetricTransform {
+    uint32_t expandedKey;  // 0x58
+    uint8_t _pad_0x5c[0x4];
     int32_t Nk;  // 0x60
     int32_t Nr;  // 0x64
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.AesTransform");
+        return klass;
+    }
+    void ECB(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ECB", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint32_t SubByte(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubByte", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    void Encrypt128(uint8_t a0, uint8_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encrypt128", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Decrypt128(uint8_t a0, uint8_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decrypt128", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_AesTransform) == 0x68, "sizeof(System_Security_Cryptography_AesTransform)");
+static_assert(offsetof(System_Security_Cryptography_AesTransform, expandedKey) == 0x58, "System_Security_Cryptography_AesTransform.expandedKey");
+static_assert(offsetof(System_Security_Cryptography_AesTransform, Nk) == 0x60, "System_Security_Cryptography_AesTransform.Nk");
+static_assert(offsetof(System_Security_Cryptography_AesTransform, Nr) == 0x64, "System_Security_Cryptography_AesTransform.Nr");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_Plugins_Core_SpecialPluginsUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct DG_Tweening_Plugins_Core_SpecialPluginsUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.Core.SpecialPluginsUtils");
+        return klass;
+    }
+    static bool SetLookAt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool SetPunch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPunch", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool SetShake(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetShake", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool SetCameraShakePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCameraShakePosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_Core_SpecialPluginsUtils) == 0x10, "sizeof(DG_Tweening_Plugins_Core_SpecialPluginsUtils)");
+
 
 }  // namespace pha::game

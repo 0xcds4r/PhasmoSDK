@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction;
-struct Doozy_Runtime_Reactor_Targets_ReactorSpriteTarget;
-struct System_Collections_Generic_List_Sprite_;
-
-struct alignas(8) Doozy_Runtime_Reactor_Animations_SpriteAnimation : ::pha::game::Doozy_Runtime_Reactor_Animations_ReactorAnimation {
-    ::pha::game::Doozy_Runtime_Reactor_Targets_ReactorSpriteTarget* _spriteTarget_k__BackingField;  // 0x38
-    ::pha::game::System_Collections_Generic_List_Sprite_* Sprites;  // 0x40
-    ::pha::game::Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction* Animation;  // 0x48
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Animations_SpriteAnimation : ::pha::game::Doozy_Runtime_Reactor_Animations_ReactorAnimation {
+    uint8_t _pad_0x28[0x18];
+    Il2CppObject* Sprites;  // 0x40
+    Il2CppObject* Animation;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Animations.SpriteAnimation");
+        return klass;
+    }
+    bool get_isPaused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPaused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isPlaying() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPlaying", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isIdle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isIdle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_animation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_startFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_spriteTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spriteTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_sprites() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sprites", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_inLoopDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inLoopDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_spriteTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spriteTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_startFrame(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_inStartDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inStartDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Animations_SpriteAnimation) == 0x50, "sizeof(Doozy_Runtime_Reactor_Animations_SpriteAnimation)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_SpriteAnimation, Sprites) == 0x40, "Doozy_Runtime_Reactor_Animations_SpriteAnimation.Sprites");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_SpriteAnimation, Animation) == 0x48, "Doozy_Runtime_Reactor_Animations_SpriteAnimation.Animation");
 
 }  // namespace pha::game

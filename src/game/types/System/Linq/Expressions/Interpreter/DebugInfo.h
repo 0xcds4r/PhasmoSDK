@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_Interpreter_DebugInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_DebugInfo : ::pha::il2cpp::Il2CppObject {
     int32_t StartLine;  // 0x10
     int32_t EndLine;  // 0x14
     int32_t Index;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* FileName;  // 0x20
+    Il2CppString* FileName;  // 0x20
     bool IsClear;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.DebugInfo");
+        return klass;
+    }
+    static Il2CppObject* GetMatchingDebugInfo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMatchingDebugInfo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_DebugInfo) == 0x30, "sizeof(System_Linq_Expressions_Interpreter_DebugInfo)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_DebugInfo, StartLine) == 0x10, "System_Linq_Expressions_Interpreter_DebugInfo.StartLine");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_DebugInfo, EndLine) == 0x14, "System_Linq_Expressions_Interpreter_DebugInfo.EndLine");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_DebugInfo, Index) == 0x18, "System_Linq_Expressions_Interpreter_DebugInfo.Index");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_DebugInfo, FileName) == 0x20, "System_Linq_Expressions_Interpreter_DebugInfo.FileName");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_DebugInfo, IsClear) == 0x28, "System_Linq_Expressions_Interpreter_DebugInfo.IsClear");
 
 }  // namespace pha::game

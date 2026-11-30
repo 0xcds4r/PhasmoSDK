@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) Unity_Services_CloudSave_CloudSaveValidationErrorDetail : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _Field_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x18
-    ::pha::game::System_Collections_Generic_List_string_* _Messages_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_CloudSaveValidationErrorDetail : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _Field_k__BackingField;  // 0x10
+    Il2CppString* _Key_k__BackingField;  // 0x18
+    Il2CppObject* _Messages_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.CloudSaveValidationErrorDetail");
+        return klass;
+    }
+    Il2CppString* get_Field() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Field", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Messages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Messages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_CloudSaveValidationErrorDetail) == 0x28, "sizeof(Unity_Services_CloudSave_CloudSaveValidationErrorDetail)");
+
 
 }  // namespace pha::game

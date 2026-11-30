@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,13 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/StyleDataRef_InheritedData_.h"
-#include "game/types/UnityEngine/UIElements/StyleDataRef_LayoutData_.h"
-#include "game/types/UnityEngine/UIElements/StyleDataRef_RareData_.h"
-#include "game/types/UnityEngine/UIElements/StyleDataRef_TransformData_.h"
-#include "game/types/UnityEngine/UIElements/StyleDataRef_TransitionData_.h"
-#include "game/types/UnityEngine/UIElements/StyleDataRef_VisualData_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -34,25 +28,868 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__StylePropertyValue_;
-struct UnityEngine_UIElements_ComputedTransitionProperty;
-struct UnityEngine_Yoga_YogaNode;
-
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_ComputedStyle {
-    ::pha::game::UnityEngine_UIElements_StyleDataRef_InheritedData_ inheritedData;  // 0x0
-    ::pha::game::UnityEngine_UIElements_StyleDataRef_LayoutData_ layoutData;  // 0x8
-    ::pha::game::UnityEngine_UIElements_StyleDataRef_RareData_ rareData;  // 0x10
-    ::pha::game::UnityEngine_UIElements_StyleDataRef_TransformData_ transformData;  // 0x18
-    ::pha::game::UnityEngine_UIElements_StyleDataRef_TransitionData_ transitionData;  // 0x20
-    ::pha::game::UnityEngine_UIElements_StyleDataRef_VisualData_ visualData;  // 0x28
-    ::pha::game::UnityEngine_Yoga_YogaNode* yogaNode;  // 0x30
-    ::pha::game::System_Collections_Generic_Dictionary_string__StylePropertyValue_* customProperties;  // 0x38
-    int64_t matchingRulesHash;  // 0x40
-    float dpiScaling;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_UIElements_ComputedTransitionProperty*>* computedTransitions;  // 0x50
+    Il2CppObject* inheritedData;  // 0x0
+    Il2CppObject* layoutData;  // 0x8
+    Il2CppObject* rareData;  // 0x10
+    Il2CppObject* transformData;  // 0x18
+    Il2CppObject* transitionData;  // 0x20
+    Il2CppObject* visualData;  // 0x28
+    Il2CppObject* customProperties;  // 0x30
+    int64_t matchingRulesHash;  // 0x38
+    float dpiScaling;  // 0x40
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* computedTransitions;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ComputedStyle");
+        return klass;
+    }
+    int32_t get_customPropertiesCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_customPropertiesCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_hasTransition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasTransition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void FinalizeApply(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinalizeApply", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ApplyGlobalKeyword(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyGlobalKeyword", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool ApplyGlobalKeyword(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyGlobalKeyword", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void RemoveCustomStyleProperty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCustomStyleProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyCustomStyleProperty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyCustomStyleProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyAllPropertyInitial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyAllPropertyInitial", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetComputedTransitions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetComputedTransitions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool StartAnimationInlineTextShadow(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartAnimationInlineTextShadow", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool StartAnimationInlineRotate(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartAnimationInlineRotate", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool StartAnimationInlineTranslate(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartAnimationInlineTranslate", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool StartAnimationInlineScale(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartAnimationInlineScale", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool StartAnimationInlineTransformOrigin(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartAnimationInlineTransformOrigin", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool StartAnimationInlineBackgroundSize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartAnimationInlineBackgroundSize", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* get_alignContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alignContent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_alignItems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alignItems", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_alignSelf() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alignSelf", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_backgroundColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backgroundColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_backgroundImage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backgroundImage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_backgroundPositionX() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backgroundPositionX", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_backgroundPositionY() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backgroundPositionY", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_backgroundRepeat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backgroundRepeat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_backgroundSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backgroundSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_borderBottomColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_borderBottomColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_borderBottomLeftRadius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_borderBottomLeftRadius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_borderBottomRightRadius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_borderBottomRightRadius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_borderBottomWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_borderBottomWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_borderLeftColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_borderLeftColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_borderLeftWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_borderLeftWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_borderRightColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_borderRightColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_borderRightWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_borderRightWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_borderTopColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_borderTopColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_borderTopLeftRadius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_borderTopLeftRadius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_borderTopRightRadius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_borderTopRightRadius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_borderTopWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_borderTopWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_bottom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bottom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_color() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_color", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_cursor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_display() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_display", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_flexBasis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexBasis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_flexDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_flexGrow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexGrow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_flexShrink() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexShrink", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_flexWrap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexWrap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_fontSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_height() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_height", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_justifyContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_justifyContent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_left() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_left", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_letterSpacing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_letterSpacing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_marginBottom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginBottom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_marginLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_marginRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_marginTop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginTop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_maxHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_maxWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_minHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_minWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_opacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_opacity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_overflow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overflow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_paddingBottom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_paddingBottom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_paddingLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_paddingLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_paddingRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_paddingRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_paddingTop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_paddingTop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_right() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_right", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rotate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_scale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_textOverflow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textOverflow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_textShadow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textShadow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_top() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_top", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_transformOrigin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transformOrigin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_transitionDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transitionDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_transitionDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transitionDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_transitionProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transitionProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_transitionTimingFunction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transitionTimingFunction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_translate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_translate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_unityBackgroundImageTintColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityBackgroundImageTintColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_unityEditorTextRenderingMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityEditorTextRenderingMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_unityFont() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityFont", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_unityFontDefinition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityFontDefinition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_unityFontStyleAndWeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityFontStyleAndWeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_unityOverflowClipBox() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityOverflowClipBox", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_unityParagraphSpacing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityParagraphSpacing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_unitySliceBottom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unitySliceBottom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_unitySliceLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unitySliceLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_unitySliceRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unitySliceRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_unitySliceScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unitySliceScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_unitySliceTop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unitySliceTop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_unitySliceType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unitySliceType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_unityTextAlign() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityTextAlign", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_unityTextGenerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityTextGenerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_unityTextOutlineColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityTextOutlineColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_unityTextOutlineWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityTextOutlineWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_unityTextOverflowPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityTextOverflowPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_visibility() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visibility", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_whiteSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_whiteSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_width() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_width", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_wordSpacing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wordSpacing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateInitial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInitial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* Acquire() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Acquire", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ApplyStyleValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ApplyStyleValueManaged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleValueManaged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ApplyStyleCursor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleCursor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyStyleTextShadow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleTextShadow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyFromComputedStyle(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyFromComputedStyle", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static bool StartAnimation(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartAnimation", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static bool StartAnimationAllProperty(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartAnimationAllProperty", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool StartAnimationInline(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartAnimationInline", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    void ApplyStyleTransformOrigin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleTransformOrigin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyStyleTranslate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleTranslate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyStyleRotate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleRotate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyStyleScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyStyleBackgroundSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleBackgroundSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* CompareChanges(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareChanges", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ComputedStyle) == 0x58, "sizeof(UnityEngine_UIElements_ComputedStyle)");
+static_assert(offsetof(UnityEngine_UIElements_ComputedStyle, inheritedData) == 0x0, "UnityEngine_UIElements_ComputedStyle.inheritedData");
+static_assert(offsetof(UnityEngine_UIElements_ComputedStyle, layoutData) == 0x8, "UnityEngine_UIElements_ComputedStyle.layoutData");
+static_assert(offsetof(UnityEngine_UIElements_ComputedStyle, rareData) == 0x10, "UnityEngine_UIElements_ComputedStyle.rareData");
+static_assert(offsetof(UnityEngine_UIElements_ComputedStyle, transformData) == 0x18, "UnityEngine_UIElements_ComputedStyle.transformData");
+static_assert(offsetof(UnityEngine_UIElements_ComputedStyle, transitionData) == 0x20, "UnityEngine_UIElements_ComputedStyle.transitionData");
+static_assert(offsetof(UnityEngine_UIElements_ComputedStyle, visualData) == 0x28, "UnityEngine_UIElements_ComputedStyle.visualData");
+static_assert(offsetof(UnityEngine_UIElements_ComputedStyle, customProperties) == 0x30, "UnityEngine_UIElements_ComputedStyle.customProperties");
+static_assert(offsetof(UnityEngine_UIElements_ComputedStyle, matchingRulesHash) == 0x38, "UnityEngine_UIElements_ComputedStyle.matchingRulesHash");
+static_assert(offsetof(UnityEngine_UIElements_ComputedStyle, dpiScaling) == 0x40, "UnityEngine_UIElements_ComputedStyle.dpiScaling");
+static_assert(offsetof(UnityEngine_UIElements_ComputedStyle, computedTransitions) == 0x48, "UnityEngine_UIElements_ComputedStyle.computedTransitions");
 
 }  // namespace pha::game

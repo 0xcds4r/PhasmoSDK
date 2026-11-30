@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_DesignerAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* designerTypeName;  // 0x10
-    ::pha::il2cpp::Il2CppString* designerBaseTypeName;  // 0x18
-    ::pha::il2cpp::Il2CppString* typeId;  // 0x20
+#pragma pack(push, 1)
+struct System_ComponentModel_DesignerAttribute : ::pha::game::System_Attribute {
+    Il2CppString* designerTypeName;  // 0x10
+    Il2CppString* designerBaseTypeName;  // 0x18
+    Il2CppString* typeId;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.DesignerAttribute");
+        return klass;
+    }
+    Il2CppString* get_DesignerBaseTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DesignerBaseTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DesignerTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DesignerTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_TypeId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_DesignerAttribute) == 0x28, "sizeof(System_ComponentModel_DesignerAttribute)");
+static_assert(offsetof(System_ComponentModel_DesignerAttribute, designerTypeName) == 0x10, "System_ComponentModel_DesignerAttribute.designerTypeName");
+static_assert(offsetof(System_ComponentModel_DesignerAttribute, designerBaseTypeName) == 0x18, "System_ComponentModel_DesignerAttribute.designerBaseTypeName");
+static_assert(offsetof(System_ComponentModel_DesignerAttribute, typeId) == 0x20, "System_ComponentModel_DesignerAttribute.typeId");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Management_XRLoader : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Management_XRLoader : ::pha::game::UnityEngine_ScriptableObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Management.XRLoader");
+        return klass;
+    }
+    bool Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Deinitialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deinitialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetSupportedGraphicsDeviceTypes(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSupportedGraphicsDeviceTypes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Management_XRLoader) == 0x18, "sizeof(UnityEngine_XR_Management_XRLoader)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,87 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_AccessControl_CryptoKeySecurity;
-struct System_Security_SecureString;
-
-struct alignas(8) System_Security_Cryptography_CspParameters : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_CspParameters : ::pha::il2cpp::Il2CppObject {
     int32_t ProviderType;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::il2cpp::Il2CppString* ProviderName;  // 0x18
-    ::pha::il2cpp::Il2CppString* KeyContainerName;  // 0x20
+    Il2CppString* ProviderName;  // 0x18
+    Il2CppString* KeyContainerName;  // 0x20
     int32_t KeyNumber;  // 0x28
     int32_t m_flags;  // 0x2c
-    ::pha::game::System_Security_AccessControl_CryptoKeySecurity* m_cryptoKeySecurity;  // 0x30
-    ::pha::game::System_Security_SecureString* m_keyPassword;  // 0x38
-    intptr_t m_parentWindowHandle;  // 0x40
+    Il2CppObject* m_cryptoKeySecurity;  // 0x30
+    Il2CppObject* m_keyPassword;  // 0x38
+    Il2CppObject* m_parentWindowHandle;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.CspParameters");
+        return klass;
+    }
+    Il2CppObject* get_Flags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Flags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Flags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Flags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CryptoKeySecurity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CryptoKeySecurity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CryptoKeySecurity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CryptoKeySecurity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_KeyPassword() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyPassword", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_KeyPassword(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeyPassword", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ParentWindowHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentWindowHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ParentWindowHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ParentWindowHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_CspParameters) == 0x48, "sizeof(System_Security_Cryptography_CspParameters)");
+static_assert(offsetof(System_Security_Cryptography_CspParameters, ProviderType) == 0x10, "System_Security_Cryptography_CspParameters.ProviderType");
+static_assert(offsetof(System_Security_Cryptography_CspParameters, ProviderName) == 0x18, "System_Security_Cryptography_CspParameters.ProviderName");
+static_assert(offsetof(System_Security_Cryptography_CspParameters, KeyContainerName) == 0x20, "System_Security_Cryptography_CspParameters.KeyContainerName");
+static_assert(offsetof(System_Security_Cryptography_CspParameters, KeyNumber) == 0x28, "System_Security_Cryptography_CspParameters.KeyNumber");
+static_assert(offsetof(System_Security_Cryptography_CspParameters, m_flags) == 0x2c, "System_Security_Cryptography_CspParameters.m_flags");
+static_assert(offsetof(System_Security_Cryptography_CspParameters, m_cryptoKeySecurity) == 0x30, "System_Security_Cryptography_CspParameters.m_cryptoKeySecurity");
+static_assert(offsetof(System_Security_Cryptography_CspParameters, m_keyPassword) == 0x38, "System_Security_Cryptography_CspParameters.m_keyPassword");
+static_assert(offsetof(System_Security_Cryptography_CspParameters, m_parentWindowHandle) == 0x40, "System_Security_Cryptography_CspParameters.m_parentWindowHandle");
 
 }  // namespace pha::game

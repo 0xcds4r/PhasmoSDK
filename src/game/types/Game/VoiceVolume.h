@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,31 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Multiplier;
-struct MultiplierCollection;
 struct Player;
+struct u__d23__d37__d34__d32__d3a__d28__d1d__d39__d1f_;
+struct u__d24__d23__d1f__d33__d31__d24__d28__d28__d39_;
 
+#pragma pack(push, 1)
 struct VoiceVolume : ::pha::unity::MonoBehaviour {
     ::pha::game::Player* player;  // 0x20
-    ::pha::game::MultiplierCollection* volumeMultiplierStack;  // 0x28
-    ::pha::game::Multiplier* muteUntilAllPlayersConnectedMultiplier;  // 0x30
-    ::pha::game::Multiplier* deadMuteMultiplier;  // 0x38
-    ::pha::game::Multiplier* interfaceSliderMultiplier;  // 0x40
-    ::pha::game::Multiplier* differingAudioSnapshotMultiplier;  // 0x48
-    ::pha::game::Multiplier* parabolicMultiplier;  // 0x50
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VoiceVolume");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    ::pha::game::u__d23__d37__d34__d32__d3a__d28__d1d__d39__d1f_* get_SliderVolumeMultiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SliderVolumeMultiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d23__d37__d34__d32__d3a__d28__d1d__d39__d1f_*>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    ::pha::game::u__d23__d37__d34__d32__d3a__d28__d1d__d39__d1f_* get_ParabolicMultiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParabolicMultiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d23__d37__d34__d32__d3a__d28__d1d__d39__d1f_*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
@@ -64,64 +80,36 @@ struct VoiceVolume : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void UpdatePlayerVolumeLevels(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerVolumeLevels", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AllPlayersConnected() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AllPlayersConnected", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    ::pha::game::MultiplierCollection* get_VolumeMultiplierStack() {
+    ::pha::game::u__d24__d23__d1f__d33__d31__d24__d28__d28__d39_* get_VolumeMultiplierStack() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_VolumeMultiplierStack", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<::pha::game::MultiplierCollection*>(this);
+        return method.Invoke<::pha::game::u__d24__d23__d1f__d33__d31__d24__d28__d28__d39_*>(this);
     }
-    ::pha::game::Multiplier* get_SliderVolumeMultiplier() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_SliderVolumeMultiplier", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::Multiplier*>(this);
-    }
-    ::pha::game::Multiplier* get_DifferingAudioSnapshotMultiplier() {
+    ::pha::game::u__d23__d37__d34__d32__d3a__d28__d1d__d39__d1f_* get_DifferingAudioSnapshotMultiplier() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_DifferingAudioSnapshotMultiplier", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<::pha::game::Multiplier*>(this);
-    }
-    ::pha::game::Multiplier* get_ParabolicMultiplier() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_ParabolicMultiplier", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::Multiplier*>(this);
+        return method.Invoke<::pha::game::u__d23__d37__d34__d32__d3a__d28__d1d__d39__d1f_*>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VoiceVolume, player) == 0x20, "VoiceVolume.player");
-static_assert(offsetof(VoiceVolume, volumeMultiplierStack) == 0x28, "VoiceVolume.volumeMultiplierStack");
-static_assert(offsetof(VoiceVolume, muteUntilAllPlayersConnectedMultiplier) == 0x30, "VoiceVolume.muteUntilAllPlayersConnectedMultiplier");
-static_assert(offsetof(VoiceVolume, deadMuteMultiplier) == 0x38, "VoiceVolume.deadMuteMultiplier");
-static_assert(offsetof(VoiceVolume, interfaceSliderMultiplier) == 0x40, "VoiceVolume.interfaceSliderMultiplier");
-static_assert(offsetof(VoiceVolume, differingAudioSnapshotMultiplier) == 0x48, "VoiceVolume.differingAudioSnapshotMultiplier");
-static_assert(offsetof(VoiceVolume, parabolicMultiplier) == 0x50, "VoiceVolume.parabolicMultiplier");
-static_assert(sizeof(VoiceVolume) == 0x58, "sizeof(VoiceVolume)");
+static_assert(offsetof(VoiceVolume, field_28) == 0x28, "VoiceVolume.field_28");
+static_assert(offsetof(VoiceVolume, field_30) == 0x30, "VoiceVolume.field_30");
+static_assert(offsetof(VoiceVolume, field_38) == 0x38, "VoiceVolume.field_38");
+static_assert(offsetof(VoiceVolume, field_40) == 0x40, "VoiceVolume.field_40");
+static_assert(offsetof(VoiceVolume, field_48) == 0x48, "VoiceVolume.field_48");
+static_assert(offsetof(VoiceVolume, field_50) == 0x50, "VoiceVolume.field_50");
 
 }  // namespace pha::game

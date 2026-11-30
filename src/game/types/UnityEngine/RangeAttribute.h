@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_RangeAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    float min;  // 0x10
-    float max;  // 0x14
+#pragma pack(push, 1)
+struct UnityEngine_RangeAttribute : ::pha::game::UnityEngine_PropertyAttribute {
+    float min;  // 0x18
+    float max;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.RangeAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_RangeAttribute) == 0x18, "sizeof(UnityEngine_RangeAttribute)");
+static_assert(offsetof(UnityEngine_RangeAttribute, min) == 0x18, "UnityEngine_RangeAttribute.min");
+static_assert(offsetof(UnityEngine_RangeAttribute, max) == 0x1c, "UnityEngine_RangeAttribute.max");
 
 }  // namespace pha::game

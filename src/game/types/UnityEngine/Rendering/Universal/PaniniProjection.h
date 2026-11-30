@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_ClampedFloatParameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_PaniniProjection : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* distance;  // 0x38
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* cropToFit;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_PaniniProjection : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* distance;  // 0x38
+    Il2CppObject* cropToFit;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.PaniniProjection");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_PaniniProjection) == 0x48, "sizeof(UnityEngine_Rendering_Universal_PaniniProjection)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PaniniProjection, distance) == 0x38, "UnityEngine_Rendering_Universal_PaniniProjection.distance");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PaniniProjection, cropToFit) == 0x40, "UnityEngine_Rendering_Universal_PaniniProjection.cropToFit");
 
 }  // namespace pha::game

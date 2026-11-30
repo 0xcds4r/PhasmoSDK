@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,174 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Mathematics_float3 {
     float x;  // 0x0
     float y;  // 0x4
     float z;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Mathematics.float3");
+        return klass;
+    }
+    static Il2CppObject* op_Implicit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Addition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Addition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_Subtraction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Subtraction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_Division(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Division", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_UnaryNegation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_UnaryNegation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* get_xxxx() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xxxx", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_yxxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yxxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_yyyy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yyyy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_zzyz() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_zzyz", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_zzzz() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_zzzz", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_xyz() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xyz", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_yzx() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yzx", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_xy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_xz() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xz", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_yz() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yz", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"UnityEngine.Vector3"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Mathematics_float3) == 0xc, "sizeof(Unity_Mathematics_float3)");
+static_assert(offsetof(Unity_Mathematics_float3, x) == 0x0, "Unity_Mathematics_float3.x");
+static_assert(offsetof(Unity_Mathematics_float3, y) == 0x4, "Unity_Mathematics_float3.y");
+static_assert(offsetof(Unity_Mathematics_float3, z) == 0x8, "Unity_Mathematics_float3.z");
 
 }  // namespace pha::game

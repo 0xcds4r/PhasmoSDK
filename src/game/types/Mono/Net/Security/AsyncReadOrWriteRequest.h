@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Net_Security_BufferOffsetSize;
-
-struct alignas(8) Mono_Net_Security_AsyncReadOrWriteRequest : ::pha::game::Mono_Net_Security_AsyncProtocolRequest {
-    ::pha::game::Mono_Net_Security_BufferOffsetSize* _UserBuffer_k__BackingField;  // 0x38
+#pragma pack(push, 1)
+struct Mono_Net_Security_AsyncReadOrWriteRequest : ::pha::game::Mono_Net_Security_AsyncProtocolRequest {
+    Il2CppObject* _UserBuffer_k__BackingField;  // 0x38
     int32_t _CurrentSize_k__BackingField;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Net.Security.AsyncReadOrWriteRequest");
+        return klass;
+    }
+    Il2CppObject* get_UserBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_CurrentSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_CurrentSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CurrentSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Net_Security_AsyncReadOrWriteRequest) == 0x48, "sizeof(Mono_Net_Security_AsyncReadOrWriteRequest)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/ProbeDilationSettings.h"
-#include "game/types/UnityEngine/Rendering/VirtualOffsetSettings.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,14 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_ProbeVolumeBakingProcessSettings {
-    int32_t m_Version;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::UnityEngine_Rendering_ProbeDilationSettings dilationSettings;  // 0x8
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_Rendering_VirtualOffsetSettings virtualOffsetSettings;  // 0x20
+    ::pha::game::ProbeVolumeBakingProcessSettings_SettingsVersion m_Version;  // 0x0
+    Il2CppObject* dilationSettings;  // 0x4
+    uint8_t _pad_0xc[0xc];
+    Il2CppObject* virtualOffsetSettings;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProbeVolumeBakingProcessSettings");
+        return klass;
+    }
+    static Il2CppObject* get_Default() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Default", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void SetDefaults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaults", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Upgrade() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Upgrade", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProbeVolumeBakingProcessSettings) == 0x38, "sizeof(UnityEngine_Rendering_ProbeVolumeBakingProcessSettings)");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeBakingProcessSettings, m_Version) == 0x0, "UnityEngine_Rendering_ProbeVolumeBakingProcessSettings.m_Version");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeBakingProcessSettings, dilationSettings) == 0x4, "UnityEngine_Rendering_ProbeVolumeBakingProcessSettings.dilationSettings");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeBakingProcessSettings, virtualOffsetSettings) == 0x18, "UnityEngine_Rendering_ProbeVolumeBakingProcessSettings.virtualOffsetSettings");
 
 }  // namespace pha::game

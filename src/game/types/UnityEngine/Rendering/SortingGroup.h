@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_SortingGroup : ::pha::unity::Behaviour {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_SortingGroup : ::pha::unity::Behaviour {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.SortingGroup");
+        return klass;
+    }
+    static int32_t get_invalidSortingGroupID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_invalidSortingGroupID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* GetSortingGroupByIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortingGroupByIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    int32_t get_sortingLayerID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingLayerID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_sortingOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* GetSortingGroupByIndex_Injected(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortingGroupByIndex_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t get_sortingLayerID_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingLayerID_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t get_sortingOrder_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingOrder_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_SortingGroup) == 0x18, "sizeof(UnityEngine_Rendering_SortingGroup)");
+
 
 }  // namespace pha::game

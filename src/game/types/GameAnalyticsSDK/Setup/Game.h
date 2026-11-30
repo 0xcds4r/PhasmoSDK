@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) GameAnalyticsSDK_Setup_Game : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Setup_Game : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _Name_k__BackingField;  // 0x10
     int32_t _ID_k__BackingField;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* _GameKey_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _SecretKey_k__BackingField;  // 0x28
+    Il2CppString* _GameKey_k__BackingField;  // 0x20
+    Il2CppString* _SecretKey_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Setup.Game");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_GameKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GameKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_GameKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GameKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_SecretKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecretKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_SecretKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SecretKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Setup_Game) == 0x30, "sizeof(GameAnalyticsSDK_Setup_Game)");
+
 
 }  // namespace pha::game

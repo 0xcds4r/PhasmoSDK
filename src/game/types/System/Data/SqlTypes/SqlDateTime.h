@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,154 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_SqlTypes_SqlDateTime : ::pha::il2cpp::Il2CppObject {
-    bool m_fNotNull;  // 0x10
-    uint8_t _pad_0x11[0x3];
-    int32_t m_day;  // 0x14
-    int32_t m_time;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct System_Data_SqlTypes_SqlDateTime {
+    bool m_fNotNull;  // 0x0
+    uint8_t _pad_0x1[0x3];
+    int32_t m_day;  // 0x4
+    int32_t m_time;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.SqlTypes.SqlDateTime");
+        return klass;
+    }
+    bool get_IsNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* ToTimeSpan(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToTimeSpan", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ToDateTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDateTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromTimeSpan(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromTimeSpan", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromDateTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromDateTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_DayTicks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DayTicks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_TimeTicks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TimeTicks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_LessThan(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_LessThan", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_GreaterThan(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_GreaterThan", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* LessThan(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LessThan", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GreaterThan(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GreaterThan", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareTo", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* GetXsdType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXsdType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_SqlTypes_SqlDateTime) == 0x20, "sizeof(System_Data_SqlTypes_SqlDateTime)");
+static_assert(offsetof(System_Data_SqlTypes_SqlDateTime, m_fNotNull) == 0x0, "System_Data_SqlTypes_SqlDateTime.m_fNotNull");
+static_assert(offsetof(System_Data_SqlTypes_SqlDateTime, m_day) == 0x4, "System_Data_SqlTypes_SqlDateTime.m_day");
+static_assert(offsetof(System_Data_SqlTypes_SqlDateTime, m_time) == 0x8, "System_Data_SqlTypes_SqlDateTime.m_time");
 
 }  // namespace pha::game

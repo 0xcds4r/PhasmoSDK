@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlValueConverter;
-
-struct alignas(8) System_Xml_Schema_XmlListConverter : ::pha::game::System_Xml_Schema_XmlBaseConverter {
-    ::pha::game::System_Xml_Schema_XmlValueConverter* atomicConverter;  // 0x28
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlListConverter : ::pha::game::System_Xml_Schema_XmlBaseConverter {
+    Il2CppObject* atomicConverter;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlListConverter");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* ChangeType(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeType", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ChangeListType(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeListType", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool IsListType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsListType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* ToList(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToList", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* StringAsList(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringAsList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ListAsString(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ListAsString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppObject* CreateInvalidClrMappingException(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInvalidClrMappingException", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlListConverter) == 0x30, "sizeof(System_Xml_Schema_XmlListConverter)");
+static_assert(offsetof(System_Xml_Schema_XmlListConverter, atomicConverter) == 0x28, "System_Xml_Schema_XmlListConverter.atomicConverter");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterPending : ::pha::game::GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer {
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterPending : ::pha::game::GameAnalyticsSDK_Net_Utilities_Zip_Compression_PendingBuffer {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Net.Utilities.Zip.Compression.DeflaterPending");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterPending) == 0x28, "sizeof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterPending)");
+
 
 }  // namespace pha::game

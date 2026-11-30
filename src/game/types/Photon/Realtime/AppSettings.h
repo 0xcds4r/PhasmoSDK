@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Realtime_AppSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* AppIdRealtime;  // 0x10
-    ::pha::il2cpp::Il2CppString* AppIdFusion;  // 0x18
-    ::pha::il2cpp::Il2CppString* AppIdChat;  // 0x20
-    ::pha::il2cpp::Il2CppString* AppIdVoice;  // 0x28
-    ::pha::il2cpp::Il2CppString* AppVersion;  // 0x30
+#pragma pack(push, 1)
+struct Photon_Realtime_AppSettings : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* AppIdRealtime;  // 0x10
+    Il2CppString* AppIdFusion;  // 0x18
+    Il2CppString* AppIdChat;  // 0x20
+    Il2CppString* AppIdVoice;  // 0x28
+    Il2CppString* AppVersion;  // 0x30
     bool UseNameServer;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::il2cpp::Il2CppString* FixedRegion;  // 0x40
-    ::pha::il2cpp::Il2CppString* BestRegionSummaryFromStorage;  // 0x48
-    ::pha::il2cpp::Il2CppString* Server;  // 0x50
+    Il2CppString* FixedRegion;  // 0x40
+    Il2CppString* BestRegionSummaryFromStorage;  // 0x48
+    Il2CppString* Server;  // 0x50
     int32_t Port;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::il2cpp::Il2CppString* ProxyServer;  // 0x60
-    uint8_t Protocol;  // 0x68
-    bool EnableProtocolFallback;  // 0x69
-    uint8_t _pad_0x6a[0x2];
-    int32_t AuthMode;  // 0x6c
+    Il2CppString* ProxyServer;  // 0x60
+    Il2CppObject* Protocol;  // 0x68
+    bool EnableProtocolFallback() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x69, sizeof(value)); return value; }
+    Il2CppObject* AuthMode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x6c, sizeof(value)); return value; }
     bool EnableLobbyStatistics;  // 0x70
-    uint8_t NetworkLogging;  // 0x71
-    uint8_t _tail_0x72[0x6];
+    Il2CppObject* NetworkLogging;  // 0x71
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.AppSettings");
+        return klass;
+    }
+    bool get_IsMasterServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMasterServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsBestRegion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsBestRegion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsDefaultNameServer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDefaultNameServer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsDefaultPort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDefaultPort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToStringFull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToStringFull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool IsAppId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAppId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppString* HideAppId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HideAppId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* CopyTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t _tail_0x79[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_AppSettings) == 0x78, "sizeof(Photon_Realtime_AppSettings)");
+static_assert(offsetof(Photon_Realtime_AppSettings, AppIdRealtime) == 0x10, "Photon_Realtime_AppSettings.AppIdRealtime");
+static_assert(offsetof(Photon_Realtime_AppSettings, AppIdFusion) == 0x18, "Photon_Realtime_AppSettings.AppIdFusion");
+static_assert(offsetof(Photon_Realtime_AppSettings, AppIdChat) == 0x20, "Photon_Realtime_AppSettings.AppIdChat");
+static_assert(offsetof(Photon_Realtime_AppSettings, AppIdVoice) == 0x28, "Photon_Realtime_AppSettings.AppIdVoice");
+static_assert(offsetof(Photon_Realtime_AppSettings, AppVersion) == 0x30, "Photon_Realtime_AppSettings.AppVersion");
+static_assert(offsetof(Photon_Realtime_AppSettings, UseNameServer) == 0x38, "Photon_Realtime_AppSettings.UseNameServer");
+static_assert(offsetof(Photon_Realtime_AppSettings, FixedRegion) == 0x40, "Photon_Realtime_AppSettings.FixedRegion");
+static_assert(offsetof(Photon_Realtime_AppSettings, BestRegionSummaryFromStorage) == 0x48, "Photon_Realtime_AppSettings.BestRegionSummaryFromStorage");
+static_assert(offsetof(Photon_Realtime_AppSettings, Server) == 0x50, "Photon_Realtime_AppSettings.Server");
+static_assert(offsetof(Photon_Realtime_AppSettings, Port) == 0x58, "Photon_Realtime_AppSettings.Port");
+static_assert(offsetof(Photon_Realtime_AppSettings, ProxyServer) == 0x60, "Photon_Realtime_AppSettings.ProxyServer");
+static_assert(offsetof(Photon_Realtime_AppSettings, Protocol) == 0x68, "Photon_Realtime_AppSettings.Protocol");
+static_assert(offsetof(Photon_Realtime_AppSettings, EnableLobbyStatistics) == 0x70, "Photon_Realtime_AppSettings.EnableLobbyStatistics");
+static_assert(offsetof(Photon_Realtime_AppSettings, NetworkLogging) == 0x71, "Photon_Realtime_AppSettings.NetworkLogging");
 
 }  // namespace pha::game

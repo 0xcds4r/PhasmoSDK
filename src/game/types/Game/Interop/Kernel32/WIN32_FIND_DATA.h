@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,8 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Game/Interop/Kernel32/FILE_TIME.h"
-#include "game/types/Game/Interop/Kernel32/WIN32_FIND_DATA/__cAlternateFileName_e__FixedBuffer.h"
-#include "game/types/Game/Interop/Kernel32/WIN32_FIND_DATA/__cFileName_e__FixedBuffer.h"
 
 namespace pha::game {
 
@@ -31,22 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_Kernel32_WIN32_FIND_DATA : ::pha::il2cpp::Il2CppObject {
-    uint32_t dwFileAttributes;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::Interop_Kernel32_FILE_TIME ftCreationTime;  // 0x18
-    ::pha::game::Interop_Kernel32_FILE_TIME ftLastAccessTime;  // 0x20
-    ::pha::game::Interop_Kernel32_FILE_TIME ftLastWriteTime;  // 0x28
-    uint32_t nFileSizeHigh;  // 0x30
-    uint32_t nFileSizeLow;  // 0x34
-    uint32_t dwReserved0;  // 0x38
-    uint32_t dwReserved1;  // 0x3c
-    ::pha::game::Interop_Kernel32_WIN32_FIND_DATA___cFileName_e__FixedBuffer _cFileName;  // 0x40
-    uint8_t _pad_0x42[0x6];
-    ::pha::game::Interop_Kernel32_WIN32_FIND_DATA___cAlternateFileName_e__FixedBuffer _cAlternateFileName;  // 0x48
-    uint8_t _tail_0x4a[0x6];
+#pragma pack(push, 1)
+struct Interop_Kernel32_WIN32_FIND_DATA {
+    uint32_t dwFileAttributes;  // 0x0
+    ::pha::game::Interop_Kernel32_FILE_TIME ftCreationTime;  // 0x4
+    ::pha::game::Interop_Kernel32_FILE_TIME ftLastAccessTime;  // 0xc
+    ::pha::game::Interop_Kernel32_FILE_TIME ftLastWriteTime;  // 0x14
+    uint32_t nFileSizeHigh;  // 0x1c
+    uint32_t nFileSizeLow;  // 0x20
+    uint32_t dwReserved0;  // 0x24
+    uint32_t dwReserved1;  // 0x28
+    Il2CppObject* _cFileName;  // 0x2c
+    uint8_t _pad_0x34[0x200];
+    Il2CppObject* _cAlternateFileName;  // 0x234
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.Kernel32.WIN32_FIND_DATA");
+        return klass;
+    }
+    Il2CppObject* get_cFileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cFileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetFileName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFileName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x23c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_Kernel32_WIN32_FIND_DATA) == 0x50, "sizeof(Interop_Kernel32_WIN32_FIND_DATA)");
+static_assert(offsetof(Interop_Kernel32_WIN32_FIND_DATA, dwFileAttributes) == 0x0, "Interop_Kernel32_WIN32_FIND_DATA.dwFileAttributes");
+static_assert(offsetof(Interop_Kernel32_WIN32_FIND_DATA, ftCreationTime) == 0x4, "Interop_Kernel32_WIN32_FIND_DATA.ftCreationTime");
+static_assert(offsetof(Interop_Kernel32_WIN32_FIND_DATA, ftLastAccessTime) == 0xc, "Interop_Kernel32_WIN32_FIND_DATA.ftLastAccessTime");
+static_assert(offsetof(Interop_Kernel32_WIN32_FIND_DATA, ftLastWriteTime) == 0x14, "Interop_Kernel32_WIN32_FIND_DATA.ftLastWriteTime");
+static_assert(offsetof(Interop_Kernel32_WIN32_FIND_DATA, nFileSizeHigh) == 0x1c, "Interop_Kernel32_WIN32_FIND_DATA.nFileSizeHigh");
+static_assert(offsetof(Interop_Kernel32_WIN32_FIND_DATA, nFileSizeLow) == 0x20, "Interop_Kernel32_WIN32_FIND_DATA.nFileSizeLow");
+static_assert(offsetof(Interop_Kernel32_WIN32_FIND_DATA, dwReserved0) == 0x24, "Interop_Kernel32_WIN32_FIND_DATA.dwReserved0");
+static_assert(offsetof(Interop_Kernel32_WIN32_FIND_DATA, dwReserved1) == 0x28, "Interop_Kernel32_WIN32_FIND_DATA.dwReserved1");
+static_assert(offsetof(Interop_Kernel32_WIN32_FIND_DATA, _cFileName) == 0x2c, "Interop_Kernel32_WIN32_FIND_DATA._cFileName");
+static_assert(offsetof(Interop_Kernel32_WIN32_FIND_DATA, _cAlternateFileName) == 0x234, "Interop_Kernel32_WIN32_FIND_DATA._cAlternateFileName");
 
 }  // namespace pha::game

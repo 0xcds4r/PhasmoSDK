@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/XRBaseInteractor.h"
+#include "game/types/UnityEngine/XR/Interaction/Toolkit/Interactors/XRBaseInteractor.h"
 
 namespace pha::game {
 
@@ -29,75 +30,963 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_XRBaseInteractable_;
-struct UnityEngine_AudioClip;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_ActivateEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_DeactivateEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_XRBaseController;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor {
-    int32_t m_SelectActionTrigger;  // 0x150
-    bool m_HideControllerOnSelect;  // 0x154
-    bool m_AllowHoveredActivate;  // 0x155
-    uint8_t _pad_0x156[0x2];
-    int32_t m_TargetPriorityMode;  // 0x158
-    bool m_PlayAudioClipOnSelectEntered;  // 0x15c
-    uint8_t _pad_0x15d[0x3];
-    ::pha::game::UnityEngine_AudioClip* m_AudioClipForOnSelectEntered;  // 0x160
-    bool m_PlayAudioClipOnSelectExited;  // 0x168
-    uint8_t _pad_0x169[0x7];
-    ::pha::game::UnityEngine_AudioClip* m_AudioClipForOnSelectExited;  // 0x170
-    bool m_PlayAudioClipOnSelectCanceled;  // 0x178
-    uint8_t _pad_0x179[0x7];
-    ::pha::game::UnityEngine_AudioClip* m_AudioClipForOnSelectCanceled;  // 0x180
-    bool m_PlayAudioClipOnHoverEntered;  // 0x188
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Interactors_XRBaseInteractor {
+    uint8_t _pad_0x160[0x10];
+    ::pha::game::XRBaseControllerInteractor_InputTriggerType m_SelectActionTrigger;  // 0x170
+    bool m_HideControllerOnSelect;  // 0x174
+    bool m_AllowHoveredActivate;  // 0x175
+    uint8_t _pad_0x176[0x2];
+    Il2CppObject* m_TargetPriorityMode;  // 0x178
+    bool m_PlayAudioClipOnSelectEntered() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x17c, sizeof(value)); return value; }
+    Il2CppObject* m_AudioClipForOnSelectEntered;  // 0x180
+    bool m_PlayAudioClipOnSelectExited;  // 0x188
     uint8_t _pad_0x189[0x7];
-    ::pha::game::UnityEngine_AudioClip* m_AudioClipForOnHoverEntered;  // 0x190
-    bool m_PlayAudioClipOnHoverExited;  // 0x198
+    Il2CppObject* m_AudioClipForOnSelectExited;  // 0x190
+    bool m_PlayAudioClipOnSelectCanceled;  // 0x198
     uint8_t _pad_0x199[0x7];
-    ::pha::game::UnityEngine_AudioClip* m_AudioClipForOnHoverExited;  // 0x1a0
-    bool m_PlayAudioClipOnHoverCanceled;  // 0x1a8
+    Il2CppObject* m_AudioClipForOnSelectCanceled;  // 0x1a0
+    bool m_PlayAudioClipOnHoverEntered;  // 0x1a8
     uint8_t _pad_0x1a9[0x7];
-    ::pha::game::UnityEngine_AudioClip* m_AudioClipForOnHoverCanceled;  // 0x1b0
-    bool m_AllowHoverAudioWhileSelecting;  // 0x1b8
-    bool m_PlayHapticsOnSelectEntered;  // 0x1b9
-    uint8_t _pad_0x1ba[0x2];
-    float m_HapticSelectEnterIntensity;  // 0x1bc
-    float m_HapticSelectEnterDuration;  // 0x1c0
-    bool m_PlayHapticsOnSelectExited;  // 0x1c4
-    uint8_t _pad_0x1c5[0x3];
-    float m_HapticSelectExitIntensity;  // 0x1c8
-    float m_HapticSelectExitDuration;  // 0x1cc
-    bool m_PlayHapticsOnSelectCanceled;  // 0x1d0
-    uint8_t _pad_0x1d1[0x3];
-    float m_HapticSelectCancelIntensity;  // 0x1d4
-    float m_HapticSelectCancelDuration;  // 0x1d8
-    bool m_PlayHapticsOnHoverEntered;  // 0x1dc
-    uint8_t _pad_0x1dd[0x3];
-    float m_HapticHoverEnterIntensity;  // 0x1e0
-    float m_HapticHoverEnterDuration;  // 0x1e4
-    bool m_PlayHapticsOnHoverExited;  // 0x1e8
-    uint8_t _pad_0x1e9[0x3];
-    float m_HapticHoverExitIntensity;  // 0x1ec
-    float m_HapticHoverExitDuration;  // 0x1f0
-    bool m_PlayHapticsOnHoverCanceled;  // 0x1f4
-    uint8_t _pad_0x1f5[0x3];
-    float m_HapticHoverCancelIntensity;  // 0x1f8
-    float m_HapticHoverCancelDuration;  // 0x1fc
-    bool m_AllowHoverHapticsWhileSelecting;  // 0x200
-    bool m_AllowActivate;  // 0x201
-    uint8_t _pad_0x202[0x6];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseController* m_Controller;  // 0x208
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_ActivateEventArgs_* m_ActivateEventArgs;  // 0x210
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_DeactivateEventArgs_* m_DeactivateEventArgs;  // 0x218
-    bool m_ToggleSelectActive;  // 0x220
-    bool m_ToggleSelectDeactivatedThisFrame;  // 0x221
-    bool m_WaitingForSelectDeactivate;  // 0x222
-    uint8_t _pad_0x223[0x5];
-    ::pha::unity::AudioSource* m_EffectsAudioSource;  // 0x228
-    ::pha::game::System_Collections_Generic_List_XRBaseInteractable_* _validTargets_k__BackingField;  // 0x230
+    Il2CppObject* m_AudioClipForOnHoverEntered;  // 0x1b0
+    bool m_PlayAudioClipOnHoverExited;  // 0x1b8
+    uint8_t _pad_0x1b9[0x7];
+    Il2CppObject* m_AudioClipForOnHoverExited;  // 0x1c0
+    bool m_PlayAudioClipOnHoverCanceled;  // 0x1c8
+    uint8_t _pad_0x1c9[0x7];
+    Il2CppObject* m_AudioClipForOnHoverCanceled;  // 0x1d0
+    bool m_AllowHoverAudioWhileSelecting;  // 0x1d8
+    bool m_PlayHapticsOnSelectEntered;  // 0x1d9
+    uint8_t _pad_0x1da[0x2];
+    float m_HapticSelectEnterIntensity;  // 0x1dc
+    float m_HapticSelectEnterDuration;  // 0x1e0
+    bool m_PlayHapticsOnSelectExited;  // 0x1e4
+    uint8_t _pad_0x1e5[0x3];
+    float m_HapticSelectExitIntensity;  // 0x1e8
+    float m_HapticSelectExitDuration;  // 0x1ec
+    bool m_PlayHapticsOnSelectCanceled;  // 0x1f0
+    uint8_t _pad_0x1f1[0x3];
+    float m_HapticSelectCancelIntensity;  // 0x1f4
+    float m_HapticSelectCancelDuration;  // 0x1f8
+    bool m_PlayHapticsOnHoverEntered;  // 0x1fc
+    uint8_t _pad_0x1fd[0x3];
+    float m_HapticHoverEnterIntensity;  // 0x200
+    float m_HapticHoverEnterDuration;  // 0x204
+    bool m_PlayHapticsOnHoverExited;  // 0x208
+    uint8_t _pad_0x209[0x3];
+    float m_HapticHoverExitIntensity;  // 0x20c
+    float m_HapticHoverExitDuration;  // 0x210
+    bool m_PlayHapticsOnHoverCanceled;  // 0x214
+    uint8_t _pad_0x215[0x3];
+    float m_HapticHoverCancelIntensity;  // 0x218
+    float m_HapticHoverCancelDuration;  // 0x21c
+    bool m_AllowHoverHapticsWhileSelecting;  // 0x220
+    bool m_AllowActivate;  // 0x221
+    uint8_t _pad_0x222[0x6];
+    Il2CppObject* m_Controller;  // 0x228
+    Il2CppObject* m_ActivateEventArgs;  // 0x230
+    Il2CppObject* m_DeactivateEventArgs;  // 0x238
+    bool m_ToggleSelectActive;  // 0x240
+    bool m_ToggleSelectDeactivatedThisFrame;  // 0x241
+    bool m_WaitingForSelectDeactivate;  // 0x242
+    uint8_t _pad_0x243[0x5];
+    Il2CppObject* m_EffectsAudioSource;  // 0x248
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.XRBaseControllerInteractor");
+        return klass;
+    }
+    bool get_playAudioClipOnSelectEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playAudioClipOnSelectEnter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_audioClipForOnSelectEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioClipForOnSelectEnter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AudioClipForOnSelectEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AudioClipForOnSelectEnter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AudioClipForOnSelectEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AudioClipForOnSelectEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playAudioClipOnSelectExit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playAudioClipOnSelectExit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_audioClipForOnSelectExit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioClipForOnSelectExit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AudioClipForOnSelectExit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AudioClipForOnSelectExit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AudioClipForOnSelectExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AudioClipForOnSelectExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playAudioClipOnHoverEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playAudioClipOnHoverEnter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_audioClipForOnHoverEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioClipForOnHoverEnter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AudioClipForOnHoverEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AudioClipForOnHoverEnter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AudioClipForOnHoverEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AudioClipForOnHoverEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playAudioClipOnHoverExit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playAudioClipOnHoverExit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_audioClipForOnHoverExit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioClipForOnHoverExit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AudioClipForOnHoverExit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AudioClipForOnHoverExit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AudioClipForOnHoverExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AudioClipForOnHoverExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playHapticsOnSelectEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playHapticsOnSelectEnter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_playHapticsOnSelectExit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playHapticsOnSelectExit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_playHapticsOnHoverEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playHapticsOnHoverEnter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_validTargets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_validTargets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::XRBaseControllerInteractor_InputTriggerType get_selectActionTrigger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectActionTrigger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRBaseControllerInteractor_InputTriggerType>(this);
+    }
+    void set_selectActionTrigger(::pha::game::XRBaseControllerInteractor_InputTriggerType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectActionTrigger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hideControllerOnSelect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hideControllerOnSelect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hideControllerOnSelect(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hideControllerOnSelect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_allowHoveredActivate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowHoveredActivate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_allowHoveredActivate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowHoveredActivate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_targetPriorityMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetPriorityMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_targetPriorityMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetPriorityMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playAudioClipOnSelectEntered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playAudioClipOnSelectEntered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playAudioClipOnSelectEntered(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playAudioClipOnSelectEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_audioClipForOnSelectEntered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioClipForOnSelectEntered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_audioClipForOnSelectEntered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_audioClipForOnSelectEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playAudioClipOnSelectExited() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playAudioClipOnSelectExited", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playAudioClipOnSelectExited(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playAudioClipOnSelectExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_audioClipForOnSelectExited() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioClipForOnSelectExited", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_audioClipForOnSelectExited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_audioClipForOnSelectExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playAudioClipOnSelectCanceled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playAudioClipOnSelectCanceled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playAudioClipOnSelectCanceled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playAudioClipOnSelectCanceled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_audioClipForOnSelectCanceled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioClipForOnSelectCanceled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_audioClipForOnSelectCanceled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_audioClipForOnSelectCanceled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playAudioClipOnHoverEntered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playAudioClipOnHoverEntered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playAudioClipOnHoverEntered(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playAudioClipOnHoverEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_audioClipForOnHoverEntered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioClipForOnHoverEntered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_audioClipForOnHoverEntered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_audioClipForOnHoverEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playAudioClipOnHoverExited() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playAudioClipOnHoverExited", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playAudioClipOnHoverExited(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playAudioClipOnHoverExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_audioClipForOnHoverExited() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioClipForOnHoverExited", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_audioClipForOnHoverExited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_audioClipForOnHoverExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playAudioClipOnHoverCanceled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playAudioClipOnHoverCanceled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playAudioClipOnHoverCanceled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playAudioClipOnHoverCanceled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_audioClipForOnHoverCanceled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioClipForOnHoverCanceled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_audioClipForOnHoverCanceled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_audioClipForOnHoverCanceled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_allowHoverAudioWhileSelecting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowHoverAudioWhileSelecting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_allowHoverAudioWhileSelecting(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowHoverAudioWhileSelecting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playHapticsOnSelectEntered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playHapticsOnSelectEntered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playHapticsOnSelectEntered(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playHapticsOnSelectEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_hapticSelectEnterIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticSelectEnterIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_hapticSelectEnterIntensity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticSelectEnterIntensity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_hapticSelectEnterDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticSelectEnterDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_hapticSelectEnterDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticSelectEnterDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playHapticsOnSelectExited() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playHapticsOnSelectExited", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playHapticsOnSelectExited(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playHapticsOnSelectExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_hapticSelectExitIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticSelectExitIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_hapticSelectExitIntensity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticSelectExitIntensity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_hapticSelectExitDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticSelectExitDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_hapticSelectExitDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticSelectExitDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playHapticsOnSelectCanceled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playHapticsOnSelectCanceled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playHapticsOnSelectCanceled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playHapticsOnSelectCanceled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_hapticSelectCancelIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticSelectCancelIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_hapticSelectCancelIntensity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticSelectCancelIntensity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_hapticSelectCancelDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticSelectCancelDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_hapticSelectCancelDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticSelectCancelDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playHapticsOnHoverEntered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playHapticsOnHoverEntered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playHapticsOnHoverEntered(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playHapticsOnHoverEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_hapticHoverEnterIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticHoverEnterIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_hapticHoverEnterIntensity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticHoverEnterIntensity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_hapticHoverEnterDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticHoverEnterDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_hapticHoverEnterDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticHoverEnterDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playHapticsOnHoverExited() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playHapticsOnHoverExited", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playHapticsOnHoverExited(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playHapticsOnHoverExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_hapticHoverExitIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticHoverExitIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_hapticHoverExitIntensity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticHoverExitIntensity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_hapticHoverExitDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticHoverExitDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_hapticHoverExitDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticHoverExitDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_playHapticsOnHoverCanceled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playHapticsOnHoverCanceled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playHapticsOnHoverCanceled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playHapticsOnHoverCanceled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_hapticHoverCancelIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticHoverCancelIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_hapticHoverCancelIntensity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticHoverCancelIntensity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_hapticHoverCancelDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticHoverCancelDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_hapticHoverCancelDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticHoverCancelDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_allowHoverHapticsWhileSelecting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowHoverHapticsWhileSelecting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_allowHoverHapticsWhileSelecting(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowHoverHapticsWhileSelecting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_allowActivate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowActivate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_allowActivate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowActivate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_xrController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xrController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_xrController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_xrController", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* CreateActivateEventArgs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateActivateEventArgs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateDeactivateEventArgs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDeactivateEventArgs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnXRControllerChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnXRControllerChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PreprocessInteractor(::pha::game::XRInteractionUpdateOrder_UpdatePhase a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessInteractor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessInteractor(::pha::game::XRInteractionUpdateOrder_UpdatePhase a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessInteractor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SendActivateEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendActivateEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SendDeactivateEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendDeactivateEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isSelectActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSelectActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isUISelectActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isUISelectActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_uiScrollValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiScrollValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_shouldActivate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shouldActivate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_shouldDeactivate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shouldDeactivate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void GetActivateTargets(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActivateTargets", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSelectEntering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectEntering", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSelectExiting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectExiting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnHoverEntering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverEntering", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnHoverExiting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverExiting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CanPlayHoverAudio(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanPlayHoverAudio", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool CanPlayHoverHaptics(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanPlayHoverHaptics", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool SendHapticImpulse(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendHapticImpulse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void PlayAudio(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayAudio", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CreateEffectsAudioSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEffectsAudioSource", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleSelecting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSelecting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleDeselecting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleDeselecting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor) == 0x238, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_SelectActionTrigger) == 0x170, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_SelectActionTrigger");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HideControllerOnSelect) == 0x174, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HideControllerOnSelect");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_AllowHoveredActivate) == 0x175, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_AllowHoveredActivate");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_TargetPriorityMode) == 0x178, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_TargetPriorityMode");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_AudioClipForOnSelectEntered) == 0x180, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_AudioClipForOnSelectEntered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_PlayAudioClipOnSelectExited) == 0x188, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_PlayAudioClipOnSelectExited");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_AudioClipForOnSelectExited) == 0x190, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_AudioClipForOnSelectExited");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_PlayAudioClipOnSelectCanceled) == 0x198, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_PlayAudioClipOnSelectCanceled");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_AudioClipForOnSelectCanceled) == 0x1a0, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_AudioClipForOnSelectCanceled");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_PlayAudioClipOnHoverEntered) == 0x1a8, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_PlayAudioClipOnHoverEntered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_AudioClipForOnHoverEntered) == 0x1b0, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_AudioClipForOnHoverEntered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_PlayAudioClipOnHoverExited) == 0x1b8, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_PlayAudioClipOnHoverExited");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_AudioClipForOnHoverExited) == 0x1c0, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_AudioClipForOnHoverExited");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_PlayAudioClipOnHoverCanceled) == 0x1c8, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_PlayAudioClipOnHoverCanceled");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_AudioClipForOnHoverCanceled) == 0x1d0, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_AudioClipForOnHoverCanceled");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_AllowHoverAudioWhileSelecting) == 0x1d8, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_AllowHoverAudioWhileSelecting");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_PlayHapticsOnSelectEntered) == 0x1d9, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_PlayHapticsOnSelectEntered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HapticSelectEnterIntensity) == 0x1dc, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HapticSelectEnterIntensity");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HapticSelectEnterDuration) == 0x1e0, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HapticSelectEnterDuration");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_PlayHapticsOnSelectExited) == 0x1e4, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_PlayHapticsOnSelectExited");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HapticSelectExitIntensity) == 0x1e8, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HapticSelectExitIntensity");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HapticSelectExitDuration) == 0x1ec, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HapticSelectExitDuration");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_PlayHapticsOnSelectCanceled) == 0x1f0, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_PlayHapticsOnSelectCanceled");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HapticSelectCancelIntensity) == 0x1f4, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HapticSelectCancelIntensity");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HapticSelectCancelDuration) == 0x1f8, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HapticSelectCancelDuration");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_PlayHapticsOnHoverEntered) == 0x1fc, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_PlayHapticsOnHoverEntered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HapticHoverEnterIntensity) == 0x200, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HapticHoverEnterIntensity");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HapticHoverEnterDuration) == 0x204, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HapticHoverEnterDuration");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_PlayHapticsOnHoverExited) == 0x208, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_PlayHapticsOnHoverExited");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HapticHoverExitIntensity) == 0x20c, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HapticHoverExitIntensity");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HapticHoverExitDuration) == 0x210, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HapticHoverExitDuration");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_PlayHapticsOnHoverCanceled) == 0x214, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_PlayHapticsOnHoverCanceled");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HapticHoverCancelIntensity) == 0x218, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HapticHoverCancelIntensity");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_HapticHoverCancelDuration) == 0x21c, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_HapticHoverCancelDuration");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_AllowHoverHapticsWhileSelecting) == 0x220, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_AllowHoverHapticsWhileSelecting");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_AllowActivate) == 0x221, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_AllowActivate");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_Controller) == 0x228, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_Controller");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_ActivateEventArgs) == 0x230, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_ActivateEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_DeactivateEventArgs) == 0x238, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_DeactivateEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_ToggleSelectActive) == 0x240, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_ToggleSelectActive");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_ToggleSelectDeactivatedThisFrame) == 0x241, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_ToggleSelectDeactivatedThisFrame");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_WaitingForSelectDeactivate) == 0x242, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_WaitingForSelectDeactivate");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor, m_EffectsAudioSource) == 0x248, "UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor.m_EffectsAudioSource");
 
 }  // namespace pha::game

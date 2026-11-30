@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_Manipulator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Target;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Manipulator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Target;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Manipulator");
+        return klass;
+    }
+    void RegisterCallbacksOnTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCallbacksOnTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterCallbacksFromTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterCallbacksFromTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_target() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_target", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_target(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_target", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Manipulator) == 0x18, "sizeof(UnityEngine_UIElements_Manipulator)");
+static_assert(offsetof(UnityEngine_UIElements_Manipulator, m_Target) == 0x10, "UnityEngine_UIElements_Manipulator.m_Target");
 
 }  // namespace pha::game

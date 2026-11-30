@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Resources_MissingSatelliteAssemblyException : ::pha::game::System_SystemException {
-    ::pha::il2cpp::Il2CppString* _cultureName;  // 0x90
+#pragma pack(push, 1)
+struct System_Resources_MissingSatelliteAssemblyException : ::pha::game::System_SystemException {
+    Il2CppString* _cultureName;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Resources.MissingSatelliteAssemblyException");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Resources_MissingSatelliteAssemblyException) == 0x98, "sizeof(System_Resources_MissingSatelliteAssemblyException)");
+static_assert(offsetof(System_Resources_MissingSatelliteAssemblyException, _cultureName) == 0x90, "System_Resources_MissingSatelliteAssemblyException._cultureName");
 
 }  // namespace pha::game

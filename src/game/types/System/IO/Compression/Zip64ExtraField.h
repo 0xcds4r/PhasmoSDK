@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_int_.h"
-#include "game/types/System/Nullable_long_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,15 +28,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_Zip64ExtraField : ::pha::il2cpp::Il2CppObject {
-    uint16_t _size;  // 0x10
-    uint8_t _pad_0x12[0x6];
-    ::pha::game::System_Nullable_long_ _uncompressedSize;  // 0x18
-    ::pha::game::System_Nullable_long_ _compressedSize;  // 0x28
-    ::pha::game::System_Nullable_long_ _localHeaderOffset;  // 0x38
-    ::pha::game::System_Nullable_int_ _startDiskNumber;  // 0x48
-};
+struct Stream;
 
-static_assert(sizeof(System_IO_Compression_Zip64ExtraField) == 0x50, "sizeof(System_IO_Compression_Zip64ExtraField)");
+#pragma pack(push, 1)
+struct System_IO_Compression_Zip64ExtraField {
+    uint16_t _size;  // 0x0
+    uint8_t _pad_0x2[0x6];
+    Il2CppObject* _uncompressedSize;  // 0x8
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* _compressedSize;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* _localHeaderOffset;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* _startDiskNumber;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.Zip64ExtraField");
+        return klass;
+    }
+    uint16_t get_TotalSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint16_t>(this);
+    }
+    Il2CppObject* get_UncompressedSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UncompressedSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_UncompressedSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UncompressedSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CompressedSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompressedSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CompressedSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CompressedSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_LocalHeaderOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalHeaderOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LocalHeaderOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LocalHeaderOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_StartDiskNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StartDiskNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* GetJustZip64Block(::pha::game::Stream* a0, bool a1, bool a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJustZip64Block", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static bool TryGetZip64BlockFromGenericExtraField(Il2CppObject* a0, bool a1, bool a2, bool a3, bool a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetZip64BlockFromGenericExtraField", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* GetAndRemoveZip64Block(Il2CppObject* a0, bool a1, bool a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAndRemoveZip64Block", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static void RemoveZip64Blocks(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveZip64Blocks", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void WriteBlock(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBlock", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(System_IO_Compression_Zip64ExtraField, _size) == 0x0, "System_IO_Compression_Zip64ExtraField._size");
+static_assert(offsetof(System_IO_Compression_Zip64ExtraField, _uncompressedSize) == 0x8, "System_IO_Compression_Zip64ExtraField._uncompressedSize");
+static_assert(offsetof(System_IO_Compression_Zip64ExtraField, _compressedSize) == 0x18, "System_IO_Compression_Zip64ExtraField._compressedSize");
+static_assert(offsetof(System_IO_Compression_Zip64ExtraField, _localHeaderOffset) == 0x28, "System_IO_Compression_Zip64ExtraField._localHeaderOffset");
+static_assert(offsetof(System_IO_Compression_Zip64ExtraField, _startDiskNumber) == 0x38, "System_IO_Compression_Zip64ExtraField._startDiskNumber");
 
 }  // namespace pha::game

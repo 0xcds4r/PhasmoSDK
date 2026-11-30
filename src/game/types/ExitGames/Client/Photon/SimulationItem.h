@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Diagnostics_Stopwatch;
-
-struct alignas(8) ExitGames_Client_Photon_SimulationItem : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Diagnostics_Stopwatch* stopw;  // 0x10
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_SimulationItem : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* stopw;  // 0x10
     int32_t TimeToExecute;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    Il2CppArray<uint8_t>* DelayedData;  // 0x20
-    int32_t _Delay_k__BackingField;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+    uint8_t DelayedData;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.SimulationItem");
+        return klass;
+    }
+    int32_t get_Delay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Delay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Delay(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Delay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_SimulationItem) == 0x30, "sizeof(ExitGames_Client_Photon_SimulationItem)");
+static_assert(offsetof(ExitGames_Client_Photon_SimulationItem, stopw) == 0x10, "ExitGames_Client_Photon_SimulationItem.stopw");
+static_assert(offsetof(ExitGames_Client_Photon_SimulationItem, TimeToExecute) == 0x18, "ExitGames_Client_Photon_SimulationItem.TimeToExecute");
+static_assert(offsetof(ExitGames_Client_Photon_SimulationItem, DelayedData) == 0x20, "ExitGames_Client_Photon_SimulationItem.DelayedData");
 
 }  // namespace pha::game

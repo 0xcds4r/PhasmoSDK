@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_UtilityScripts_ConnectAndJoinRandom : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_ConnectAndJoinRandom : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     bool AutoConnect;  // 0x28
     uint8_t Version;  // 0x29
     uint8_t MaxPlayers;  // 0x2a
     uint8_t _pad_0x2b[0x1];
     int32_t playerTTL;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.ConnectAndJoinRandom");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ConnectNow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectNow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnConnectedToMaster() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnectedToMaster", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnJoinedLobby() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedLobby", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnJoinRandomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRandomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDisconnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnJoinedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_ConnectAndJoinRandom) == 0x30, "sizeof(Photon_Pun_UtilityScripts_ConnectAndJoinRandom)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_ConnectAndJoinRandom, AutoConnect) == 0x28, "Photon_Pun_UtilityScripts_ConnectAndJoinRandom.AutoConnect");
+static_assert(offsetof(Photon_Pun_UtilityScripts_ConnectAndJoinRandom, Version) == 0x29, "Photon_Pun_UtilityScripts_ConnectAndJoinRandom.Version");
+static_assert(offsetof(Photon_Pun_UtilityScripts_ConnectAndJoinRandom, MaxPlayers) == 0x2a, "Photon_Pun_UtilityScripts_ConnectAndJoinRandom.MaxPlayers");
+static_assert(offsetof(Photon_Pun_UtilityScripts_ConnectAndJoinRandom, playerTTL) == 0x2c, "Photon_Pun_UtilityScripts_ConnectAndJoinRandom.playerTTL");
 
 }  // namespace pha::game

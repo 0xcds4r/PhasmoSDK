@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_Demos_TransferMotion : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* to;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_Demos_TransferMotion : ::pha::unity::MonoBehaviour {
+    Il2CppObject* to;  // 0x20
     float transferMotion;  // 0x28
-    ::pha::unity::Vector3 lastPosition;  // 0x2c
+    Il2CppObject* lastPosition;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.TransferMotion");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_TransferMotion) == 0x38, "sizeof(RootMotion_Demos_TransferMotion)");
+static_assert(offsetof(RootMotion_Demos_TransferMotion, to) == 0x20, "RootMotion_Demos_TransferMotion.to");
+static_assert(offsetof(RootMotion_Demos_TransferMotion, transferMotion) == 0x28, "RootMotion_Demos_TransferMotion.transferMotion");
+static_assert(offsetof(RootMotion_Demos_TransferMotion, lastPosition) == 0x2c, "RootMotion_Demos_TransferMotion.lastPosition");
 
 }  // namespace pha::game

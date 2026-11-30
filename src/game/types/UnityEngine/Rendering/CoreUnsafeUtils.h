@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_CoreUnsafeUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_CoreUnsafeUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.CoreUnsafeUtils");
+        return klass;
+    }
+    static void CalculateRadixParams(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateRadixParams", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t CalculateRadixSupportSize(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateRadixSupportSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void CalculateRadixSortSupportArrays(int32_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateRadixSortSupportArrays", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void MergeSort(uint32_t a0, int32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("MergeSort", {"System.UInt32", "System.Int32", "System.UInt32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void InsertionSort(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("InsertionSort", {"System.UInt32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RadixSort(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RadixSort", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void RadixSort(uint32_t a0, int32_t a1, uint32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RadixSort", {"System.UInt32", "System.Int32", "System.UInt32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void QuickSort(uint32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("QuickSort", {"System.UInt32", "System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void QuickSort(uint64_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("QuickSort", {"System.UInt64", "System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t CompareHashes(int32_t a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, int32_t a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareHashes", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void CombineHashes(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineHashes", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool HaveDuplicates(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HaveDuplicates", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_CoreUnsafeUtils) == 0x10, "sizeof(UnityEngine_Rendering_CoreUnsafeUtils)");
+
 
 }  // namespace pha::game

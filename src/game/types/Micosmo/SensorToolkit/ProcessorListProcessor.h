@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_SignalProcessor_;
-
-struct alignas(8) Micosmo_SensorToolkit_ProcessorListProcessor : ::pha::game::Micosmo_SensorToolkit_SignalProcessor {
-    ::pha::game::System_Collections_Generic_List_SignalProcessor_* processors;  // 0x20
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_ProcessorListProcessor : ::pha::game::Micosmo_SensorToolkit_SignalProcessor {
+    Il2CppObject* processors;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.ProcessorListProcessor");
+        return klass;
+    }
+    Il2CppObject* get_Processors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Processors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Process(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_ProcessorListProcessor) == 0x28, "sizeof(Micosmo_SensorToolkit_ProcessorListProcessor)");
+static_assert(offsetof(Micosmo_SensorToolkit_ProcessorListProcessor, processors) == 0x20, "Micosmo_SensorToolkit_ProcessorListProcessor.processors");
 
 }  // namespace pha::game

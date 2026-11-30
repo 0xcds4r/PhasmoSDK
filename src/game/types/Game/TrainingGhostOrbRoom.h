@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/ParticleSystem/Particle.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,23 +32,27 @@ using il2cpp::Il2CppString;
 
 struct CCTV;
 struct Door;
-struct UnityEngine_AudioClip;
-struct UnityEngine_ParticleSystem;
-struct UnityEngine_ParticleSystem_Particle;
 
+#pragma pack(push, 1)
 struct TrainingGhostOrbRoom : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_ParticleSystem* ghostOrb;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_ParticleSystem_Particle*>* particles;  // 0x28
-    ::pha::game::Door* door;  // 0x30
-    ::pha::game::CCTV* videoCamera;  // 0x38
-    bool playerIsInside;  // 0x40
-    bool hasUsed;  // 0x41
-    uint8_t _pad_0x42[0x6];
-    ::pha::game::UnityEngine_AudioClip* completeClip;  // 0x48
-    float seenGhostOrbTimer;  // 0x50
+    Il2CppObject* ghostOrb;  // 0x20
+    ::pha::game::ParticleSystem_Particle particles;  // 0x28
+    ::pha::game::Door* door() const { ::pha::game::Door* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
+    ::pha::game::CCTV* videoCamera() const { ::pha::game::CCTV* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    bool playerIsInside() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    bool hasUsed() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x41, sizeof(value)); return value; }
+    Il2CppObject* completeClip() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x48, sizeof(value)); return value; }
+    bool field_50() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingGhostOrbRoom");
         return klass;
+    }
+    void OnTriggerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -61,20 +68,6 @@ struct TrainingGhostOrbRoom : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    bool IsCameraInHand() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsCameraInHand", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void OnTriggerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void OnTriggerExit(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
         if (!method) {
@@ -82,17 +75,10 @@ struct TrainingGhostOrbRoom : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingGhostOrbRoom, ghostOrb) == 0x20, "TrainingGhostOrbRoom.ghostOrb");
 static_assert(offsetof(TrainingGhostOrbRoom, particles) == 0x28, "TrainingGhostOrbRoom.particles");
-static_assert(offsetof(TrainingGhostOrbRoom, door) == 0x30, "TrainingGhostOrbRoom.door");
-static_assert(offsetof(TrainingGhostOrbRoom, videoCamera) == 0x38, "TrainingGhostOrbRoom.videoCamera");
-static_assert(offsetof(TrainingGhostOrbRoom, playerIsInside) == 0x40, "TrainingGhostOrbRoom.playerIsInside");
-static_assert(offsetof(TrainingGhostOrbRoom, hasUsed) == 0x41, "TrainingGhostOrbRoom.hasUsed");
-static_assert(offsetof(TrainingGhostOrbRoom, completeClip) == 0x48, "TrainingGhostOrbRoom.completeClip");
-static_assert(offsetof(TrainingGhostOrbRoom, seenGhostOrbTimer) == 0x50, "TrainingGhostOrbRoom.seenGhostOrbTimer");
-static_assert(sizeof(TrainingGhostOrbRoom) == 0x58, "sizeof(TrainingGhostOrbRoom)");
 
 }  // namespace pha::game

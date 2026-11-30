@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VLB/TransformUtils/Packed.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,25 +28,191 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VLB_VolumetricLightBeamHD;
-
-struct alignas(8) VLB_VolumetricShadowHD : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct VLB_VolumetricShadowHD : ::pha::unity::MonoBehaviour {
     float m_Strength;  // 0x20
-    int32_t m_UpdateRate;  // 0x24
-    int32_t m_WaitXFrames;  // 0x28
-    ::pha::unity::LayerMask m_LayerMask;  // 0x2c
-    bool m_UseOcclusionCulling;  // 0x30
-    uint8_t _pad_0x31[0x3];
+    Il2CppObject* m_UpdateRate;  // 0x24
+    int32_t m_WaitXFrames() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    Il2CppObject* m_LayerMask;  // 0x2c
+    bool m_UseOcclusionCulling() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
     int32_t m_DepthMapResolution;  // 0x34
-    ::pha::game::VLB_VolumetricLightBeamHD* m_Master;  // 0x38
-    ::pha::game::VLB_TransformUtils_Packed m_TransformPacked;  // 0x40
+    Il2CppObject* m_Master;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    uint8_t _pad_0x48[0x20];
     int32_t m_LastFrameRendered;  // 0x68
     uint8_t _pad_0x6c[0x4];
-    ::pha::unity::Camera* m_DepthCamera;  // 0x70
+    Il2CppObject* m_DepthCamera;  // 0x70
     bool m_NeedToUpdateOcclusionNextFrame;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.VolumetricShadowHD");
+        return klass;
+    }
+    void ProcessOcclusionManually() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessOcclusionManually", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_strength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_strength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void OnWillCameraRenderThisBeam(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWillCameraRenderThisBeam", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_layerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_depthMapResolution(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_depthMapResolution", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get__INTERNAL_LastFrameRendered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__INTERNAL_LastFrameRendered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_useOcclusionCulling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useOcclusionCulling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d2c__d1c__d39__d32__d2b__d2d__d2f__d31__d2c_ get_updateRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d2c__d1c__d39__d32__d2b__d2d__d2f__d31__d2c_>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_layerMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_layerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_updateRate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_updateRate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_waitXFrames(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_waitXFrames", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void ApplyMaterialProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyMaterialProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void UpdateDepthCameraProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDepthCameraProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_useOcclusionCulling(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useOcclusionCulling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_waitXFrames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_waitXFrames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_strength(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_strength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_depthMapResolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_depthMapResolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x79[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_VolumetricShadowHD) == 0x80, "sizeof(VLB_VolumetricShadowHD)");
+static_assert(offsetof(VLB_VolumetricShadowHD, m_Strength) == 0x20, "VLB_VolumetricShadowHD.m_Strength");
+static_assert(offsetof(VLB_VolumetricShadowHD, m_UpdateRate) == 0x24, "VLB_VolumetricShadowHD.m_UpdateRate");
+static_assert(offsetof(VLB_VolumetricShadowHD, m_LayerMask) == 0x2c, "VLB_VolumetricShadowHD.m_LayerMask");
+static_assert(offsetof(VLB_VolumetricShadowHD, m_DepthMapResolution) == 0x34, "VLB_VolumetricShadowHD.m_DepthMapResolution");
+static_assert(offsetof(VLB_VolumetricShadowHD, m_Master) == 0x38, "VLB_VolumetricShadowHD.m_Master");
+static_assert(offsetof(VLB_VolumetricShadowHD, field_40) == 0x40, "VLB_VolumetricShadowHD.field_40");
+static_assert(offsetof(VLB_VolumetricShadowHD, m_LastFrameRendered) == 0x68, "VLB_VolumetricShadowHD.m_LastFrameRendered");
+static_assert(offsetof(VLB_VolumetricShadowHD, m_DepthCamera) == 0x70, "VLB_VolumetricShadowHD.m_DepthCamera");
+static_assert(offsetof(VLB_VolumetricShadowHD, m_NeedToUpdateOcclusionNextFrame) == 0x78, "VLB_VolumetricShadowHD.m_NeedToUpdateOcclusionNextFrame");
 
 }  // namespace pha::game

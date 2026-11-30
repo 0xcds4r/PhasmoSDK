@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/MouseManipulator.h"
+#include "game/types/UnityEngine/UIElements/PointerManipulator.h"
 
 namespace pha::game {
 
@@ -29,12 +30,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_ContextualMenuPopulateEvent_;
-
-struct alignas(8) UnityEngine_UIElements_ContextualMenuManipulator : ::pha::game::UnityEngine_UIElements_MouseManipulator {
-    ::pha::game::System_Action_ContextualMenuPopulateEvent_* m_MenuBuilder;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ContextualMenuManipulator : ::pha::game::UnityEngine_UIElements_PointerManipulator {
+    Il2CppObject* m_MenuBuilder;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ContextualMenuManipulator");
+        return klass;
+    }
+    void RegisterCallbacksOnTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCallbacksOnTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterCallbacksFromTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterCallbacksFromTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsOSXContextualMenuPlatform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOSXContextualMenuPlatform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnPointerUpEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUpEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerDownEventOSX(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDownEventOSX", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUpEventOSX(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUpEventOSX", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMoveEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMoveEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMoveEventOSX(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMoveEventOSX", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessPointerEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessPointerEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnKeyUpEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnKeyUpEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DoDisplayMenu(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoDisplayMenu", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnContextualMenuEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnContextualMenuEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ContextualMenuManipulator) == 0x38, "sizeof(UnityEngine_UIElements_ContextualMenuManipulator)");
+static_assert(offsetof(UnityEngine_UIElements_ContextualMenuManipulator, m_MenuBuilder) == 0x28, "UnityEngine_UIElements_ContextualMenuManipulator.m_MenuBuilder");
 
 }  // namespace pha::game

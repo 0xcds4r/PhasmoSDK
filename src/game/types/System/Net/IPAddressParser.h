@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_IPAddressParser : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_IPAddressParser : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.IPAddressParser");
+        return klass;
+    }
+    static Il2CppObject* Parse(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppString* IPv4AddressToString(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IPv4AddressToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void IPv4AddressToString(uint32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IPv4AddressToString", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t IPv4AddressToStringHelper(uint32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IPv4AddressToStringHelper", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static Il2CppString* IPv6AddressToString(uint16_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IPv6AddressToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppObject* IPv6AddressToStringHelper(uint16_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IPv6AddressToStringHelper", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void FormatIPv4AddressNumber(int32_t a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatIPv4AddressNumber", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool Ipv4StringToAddress(Il2CppObject* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Ipv4StringToAddress", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Ipv6StringToAddress(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Ipv6StringToAddress", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static void AppendSections(uint16_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendSections", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void AppendHex(uint16_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendHex", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static uint32_t ExtractIPv4Address(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtractIPv4Address", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint16_t Reverse(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reverse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint16_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_IPAddressParser) == 0x10, "sizeof(System_Net_IPAddressParser)");
+
 
 }  // namespace pha::game

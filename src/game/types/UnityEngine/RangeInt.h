@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_RangeInt : ::pha::il2cpp::Il2CppObject {
-    int32_t start;  // 0x10
-    int32_t length;  // 0x14
+#pragma pack(push, 1)
+struct UnityEngine_RangeInt {
+    int32_t start;  // 0x0
+    int32_t length;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.RangeInt");
+        return klass;
+    }
+    int32_t get_end() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_end", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_RangeInt) == 0x18, "sizeof(UnityEngine_RangeInt)");
+static_assert(offsetof(UnityEngine_RangeInt, start) == 0x0, "UnityEngine_RangeInt.start");
+static_assert(offsetof(UnityEngine_RangeInt, length) == 0x4, "UnityEngine_RangeInt.length");
 
 }  // namespace pha::game

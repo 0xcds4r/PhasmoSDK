@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,47 +30,46 @@ using il2cpp::Il2CppString;
 
 struct Difficulty;
 struct Map;
-struct Objective;
-struct System_Collections_Generic_List_LevelValues_GameEquipmentLoadout_;
-struct System_Collections_Generic_List_Objective_;
-struct System_Collections_Generic_List_Photo_;
-struct UnityEngine_Events_UnityEvent;
 struct WeatherProfile;
 
+#pragma pack(push, 1)
 struct LevelValues : ::pha::unity::MonoBehaviour {
-    bool stayInServerRoom;  // 0x20
-    bool inGame;  // 0x21
-    bool setupPhase;  // 0x22
-    bool isTutorial;  // 0x23
-    bool isPublicServer;  // 0x24
+    bool field_20;  // 0x20
+    bool field_21;  // 0x21
+    bool field_22;  // 0x22
+    bool field_23;  // 0x23
+    bool field_24;  // 0x24
     uint8_t _pad_0x25[0x3];
-    int32_t maxRoomPlayers;  // 0x28
-    int32_t smallMapIndex;  // 0x2c
-    int32_t mapEventType;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::Difficulty* currentDifficulty;  // 0x38
-    ::pha::game::Difficulty* previousDifficulty;  // 0x40
+    int32_t field_28;  // 0x28
+    int32_t field_2c;  // 0x2c
+    ::pha::game::SeasonalEventController_SeasonalEventType field_30;  // 0x30
+    ::pha::game::SeasonalEventController_SeasonalEventType field_34;  // 0x34
+    ::pha::game::Difficulty* field_38;  // 0x38
+    ::pha::game::Difficulty* field_40;  // 0x40
     ::pha::game::Map* _map;  // 0x48
-    ::pha::game::Objective* mainObjective;  // 0x50
-    ::pha::game::System_Collections_Generic_List_Objective_* sideObjectives;  // 0x58
-    ::pha::game::Objective* dnaObjective;  // 0x60
-    ::pha::game::System_Collections_Generic_List_Photo_* allPhotos;  // 0x68
-    int32_t eventItemsCollected;  // 0x70
-    uint8_t _pad_0x74[0x4];
-    ::pha::game::System_Collections_Generic_List_LevelValues_GameEquipmentLoadout_* equipmentLoadout;  // 0x78
-    ::pha::game::WeatherProfile* currentWeather;  // 0x80
-    bool isMenuMusicMuted;  // 0x88
-    uint8_t _pad_0x89[0x7];
-    ::pha::game::UnityEngine_Events_UnityEvent* OnGraphicsSettingsChanged;  // 0x90
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    int32_t field_78;  // 0x78
+    int32_t field_7c;  // 0x7c
+    bool field_80;  // 0x80
+    uint8_t _pad_0x81[0x3];
+    float field_84;  // 0x84
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* field_90;  // 0x90
+    Il2CppObject* equipmentLoadout;  // 0x98
+    ::pha::game::WeatherProfile* currentWeather;  // 0xa0
+    bool isMenuMusicMuted;  // 0xa8
+    uint8_t _pad_0xa9[0x7];
+    Il2CppObject* field_b0;  // 0xb0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelValues");
         return klass;
     }
-    static ::pha::game::LevelValues* GetStatic__instance() {
-        return StaticClass().GetStaticField<::pha::game::LevelValues*>("_instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void ResetEventScores() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetEventScores", 0);
         if (!method) {
             return;
         }
@@ -82,26 +82,26 @@ struct LevelValues : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    bool IsPerfectGame() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsPerfectGame", 0);
+    Il2CppObject* GetEventScores() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventScores", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<bool>(this);
+        return method.Invoke<Il2CppObject*>(this);
     }
-    int32_t GetInvestigationBonusReward() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetInvestigationBonusReward", 0);
+    void AddEventScore(Il2CppObject* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddEventScore", 2);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<int32_t>(this);
+        method.Invoke<void>(this, a0, a1);
     }
-    ::pha::game::ObjectiveType GetObjectivesTypes() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectivesTypes", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<::pha::game::ObjectiveType>(this);
+        method.Invoke<void>(this);
     }
     bool CompletedMultiplierChallenge() {
         static const il2cpp::Method method = StaticClass().GetMethod("CompletedMultiplierChallenge", 0);
@@ -110,19 +110,33 @@ struct LevelValues : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this);
     }
-    ::pha::game::SeasonalEventController_SeasonalEventType GetActiveSceneEventType() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetActiveSceneEventType", 0);
+    void set_map(::pha::game::Map* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_map", 1);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<::pha::game::SeasonalEventController_SeasonalEventType>(this);
+        method.Invoke<void>(this, a0);
     }
-    static ::pha::game::LevelValues* get_Instance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+    int32_t GetInvestigationBonusReward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInvestigationBonusReward", 0);
         if (!method) {
             return {};
         }
-        return method.InvokeStatic<::pha::game::LevelValues*>();
+        return method.Invoke<int32_t>(this);
+    }
+    ::pha::game::u__d32__d34__d28__d33__d36__d1f__d23__d1f__d2d_ GetObjectivesTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectivesTypes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d32__d34__d28__d33__d36__d1f__d23__d1f__d2d_>(this);
+    }
+    bool IsPerfectGame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPerfectGame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
     }
     ::pha::game::Map* get_map() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_map", 0);
@@ -131,35 +145,42 @@ struct LevelValues : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<::pha::game::Map*>(this);
     }
-    void set_map(::pha::game::Map* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_map", 1);
+    static ::pha::game::LevelValues* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, value);
+        return method.InvokeStatic<::pha::game::LevelValues*>();
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(LevelValues, stayInServerRoom) == 0x20, "LevelValues.stayInServerRoom");
-static_assert(offsetof(LevelValues, inGame) == 0x21, "LevelValues.inGame");
-static_assert(offsetof(LevelValues, setupPhase) == 0x22, "LevelValues.setupPhase");
-static_assert(offsetof(LevelValues, isTutorial) == 0x23, "LevelValues.isTutorial");
-static_assert(offsetof(LevelValues, isPublicServer) == 0x24, "LevelValues.isPublicServer");
-static_assert(offsetof(LevelValues, maxRoomPlayers) == 0x28, "LevelValues.maxRoomPlayers");
-static_assert(offsetof(LevelValues, smallMapIndex) == 0x2c, "LevelValues.smallMapIndex");
-static_assert(offsetof(LevelValues, mapEventType) == 0x30, "LevelValues.mapEventType");
-static_assert(offsetof(LevelValues, currentDifficulty) == 0x38, "LevelValues.currentDifficulty");
-static_assert(offsetof(LevelValues, previousDifficulty) == 0x40, "LevelValues.previousDifficulty");
+static_assert(offsetof(LevelValues, field_20) == 0x20, "LevelValues.field_20");
+static_assert(offsetof(LevelValues, field_21) == 0x21, "LevelValues.field_21");
+static_assert(offsetof(LevelValues, field_22) == 0x22, "LevelValues.field_22");
+static_assert(offsetof(LevelValues, field_23) == 0x23, "LevelValues.field_23");
+static_assert(offsetof(LevelValues, field_24) == 0x24, "LevelValues.field_24");
+static_assert(offsetof(LevelValues, field_28) == 0x28, "LevelValues.field_28");
+static_assert(offsetof(LevelValues, field_2c) == 0x2c, "LevelValues.field_2c");
+static_assert(offsetof(LevelValues, field_30) == 0x30, "LevelValues.field_30");
+static_assert(offsetof(LevelValues, field_34) == 0x34, "LevelValues.field_34");
+static_assert(offsetof(LevelValues, field_38) == 0x38, "LevelValues.field_38");
+static_assert(offsetof(LevelValues, field_40) == 0x40, "LevelValues.field_40");
 static_assert(offsetof(LevelValues, _map) == 0x48, "LevelValues._map");
-static_assert(offsetof(LevelValues, mainObjective) == 0x50, "LevelValues.mainObjective");
-static_assert(offsetof(LevelValues, sideObjectives) == 0x58, "LevelValues.sideObjectives");
-static_assert(offsetof(LevelValues, dnaObjective) == 0x60, "LevelValues.dnaObjective");
-static_assert(offsetof(LevelValues, allPhotos) == 0x68, "LevelValues.allPhotos");
-static_assert(offsetof(LevelValues, eventItemsCollected) == 0x70, "LevelValues.eventItemsCollected");
-static_assert(offsetof(LevelValues, equipmentLoadout) == 0x78, "LevelValues.equipmentLoadout");
-static_assert(offsetof(LevelValues, currentWeather) == 0x80, "LevelValues.currentWeather");
-static_assert(offsetof(LevelValues, isMenuMusicMuted) == 0x88, "LevelValues.isMenuMusicMuted");
-static_assert(offsetof(LevelValues, OnGraphicsSettingsChanged) == 0x90, "LevelValues.OnGraphicsSettingsChanged");
-static_assert(sizeof(LevelValues) == 0x98, "sizeof(LevelValues)");
+static_assert(offsetof(LevelValues, field_50) == 0x50, "LevelValues.field_50");
+static_assert(offsetof(LevelValues, field_58) == 0x58, "LevelValues.field_58");
+static_assert(offsetof(LevelValues, field_60) == 0x60, "LevelValues.field_60");
+static_assert(offsetof(LevelValues, field_68) == 0x68, "LevelValues.field_68");
+static_assert(offsetof(LevelValues, field_70) == 0x70, "LevelValues.field_70");
+static_assert(offsetof(LevelValues, field_78) == 0x78, "LevelValues.field_78");
+static_assert(offsetof(LevelValues, field_7c) == 0x7c, "LevelValues.field_7c");
+static_assert(offsetof(LevelValues, field_80) == 0x80, "LevelValues.field_80");
+static_assert(offsetof(LevelValues, field_84) == 0x84, "LevelValues.field_84");
+static_assert(offsetof(LevelValues, field_88) == 0x88, "LevelValues.field_88");
+static_assert(offsetof(LevelValues, field_90) == 0x90, "LevelValues.field_90");
+static_assert(offsetof(LevelValues, equipmentLoadout) == 0x98, "LevelValues.equipmentLoadout");
+static_assert(offsetof(LevelValues, currentWeather) == 0xa0, "LevelValues.currentWeather");
+static_assert(offsetof(LevelValues, isMenuMusicMuted) == 0xa8, "LevelValues.isMenuMusicMuted");
+static_assert(offsetof(LevelValues, field_b0) == 0xb0, "LevelValues.field_b0");
 
 }  // namespace pha::game

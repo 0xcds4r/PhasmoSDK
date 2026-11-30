@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LIV_SDK_Unity_SDKPriority {
     int8_t pose;  // 0x0
     int8_t clipPlane;  // 0x1
@@ -36,8 +38,34 @@ struct LIV_SDK_Unity_SDKPriority {
     int8_t nearFarAdjustment;  // 0x5
     int8_t groundPlane;  // 0x6
     int8_t reserved2;  // 0x7
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKPriority");
+        return klass;
+    }
+    static Il2CppObject* get_empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKPriority) == 0x8, "sizeof(LIV_SDK_Unity_SDKPriority)");
+static_assert(offsetof(LIV_SDK_Unity_SDKPriority, pose) == 0x0, "LIV_SDK_Unity_SDKPriority.pose");
+static_assert(offsetof(LIV_SDK_Unity_SDKPriority, clipPlane) == 0x1, "LIV_SDK_Unity_SDKPriority.clipPlane");
+static_assert(offsetof(LIV_SDK_Unity_SDKPriority, stage) == 0x2, "LIV_SDK_Unity_SDKPriority.stage");
+static_assert(offsetof(LIV_SDK_Unity_SDKPriority, resolution) == 0x3, "LIV_SDK_Unity_SDKPriority.resolution");
+static_assert(offsetof(LIV_SDK_Unity_SDKPriority, feature) == 0x4, "LIV_SDK_Unity_SDKPriority.feature");
+static_assert(offsetof(LIV_SDK_Unity_SDKPriority, nearFarAdjustment) == 0x5, "LIV_SDK_Unity_SDKPriority.nearFarAdjustment");
+static_assert(offsetof(LIV_SDK_Unity_SDKPriority, groundPlane) == 0x6, "LIV_SDK_Unity_SDKPriority.groundPlane");
+static_assert(offsetof(LIV_SDK_Unity_SDKPriority, reserved2) == 0x7, "LIV_SDK_Unity_SDKPriority.reserved2");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,152 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_CategoryAttribute : ::pha::game::System_Attribute {
+#pragma pack(push, 1)
+struct System_ComponentModel_CategoryAttribute : ::pha::game::System_Attribute {
     bool localized;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::il2cpp::Il2CppString* categoryValue;  // 0x18
+    Il2CppString* categoryValue;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.CategoryAttribute");
+        return klass;
+    }
+    static Il2CppObject* get_Action() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Action", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Appearance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Appearance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Asynchronous() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Asynchronous", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Behavior() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Behavior", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Default() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Default", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Design() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Design", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_DragDrop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DragDrop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Focus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Focus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Layout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Layout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Mouse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Mouse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_WindowStyle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WindowStyle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* get_Category() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Category", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* GetLocalizedString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalizedString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool IsDefaultAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDefaultAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_CategoryAttribute) == 0x20, "sizeof(System_ComponentModel_CategoryAttribute)");
+static_assert(offsetof(System_ComponentModel_CategoryAttribute, localized) == 0x10, "System_ComponentModel_CategoryAttribute.localized");
+static_assert(offsetof(System_ComponentModel_CategoryAttribute, categoryValue) == 0x18, "System_ComponentModel_CategoryAttribute.categoryValue");
 
 }  // namespace pha::game

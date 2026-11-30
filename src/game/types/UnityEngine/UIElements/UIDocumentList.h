@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_UIDocument_;
-
-struct alignas(8) UnityEngine_UIElements_UIDocumentList : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_UIDocument_* m_AttachedUIDocuments;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIDocumentList : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_AttachedUIDocuments;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIDocumentList");
+        return klass;
+    }
+    void RemoveFromListAndFromVisualTree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromListAndFromVisualTree", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddToListAndToVisualTree(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToListAndToVisualTree", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIDocumentList) == 0x18, "sizeof(UnityEngine_UIElements_UIDocumentList)");
+static_assert(offsetof(UnityEngine_UIElements_UIDocumentList, m_AttachedUIDocuments) == 0x10, "UnityEngine_UIElements_UIDocumentList.m_AttachedUIDocuments");
 
 }  // namespace pha::game

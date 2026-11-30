@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Attribute.h"
+#include "game/types/UnityEngine/Scripting/RequiredMemberAttribute.h"
 
 namespace pha::game {
 
@@ -29,9 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Properties_CreatePropertyAttribute : ::pha::game::System_Attribute {
+#pragma pack(push, 1)
+struct Unity_Properties_CreatePropertyAttribute : ::pha::game::UnityEngine_Scripting_RequiredMemberAttribute {
+    bool _ReadOnly_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Properties.CreatePropertyAttribute");
+        return klass;
+    }
+    bool get_ReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ReadOnly(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ReadOnly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Properties_CreatePropertyAttribute) == 0x10, "sizeof(Unity_Properties_CreatePropertyAttribute)");
+
 
 }  // namespace pha::game

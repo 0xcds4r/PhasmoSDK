@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FullBodyBipedIK;
-
-struct alignas(8) RootMotion_Demos_PendulumExample : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_Demos_PendulumExample : ::pha::unity::MonoBehaviour {
     float weight;  // 0x20
     float hangingDistanceMlp;  // 0x24
-    ::pha::unity::Vector3 rootTargetPosition;  // 0x28
-    ::pha::unity::Quaternion rootTargetRotation;  // 0x34
-    uint8_t _pad_0x44[0x4];
-    ::pha::unity::Transform* target;  // 0x48
-    ::pha::unity::Transform* leftHandTarget;  // 0x50
-    ::pha::unity::Transform* rightHandTarget;  // 0x58
-    ::pha::unity::Transform* leftFootTarget;  // 0x60
-    ::pha::unity::Transform* rightFootTarget;  // 0x68
-    ::pha::unity::Transform* pelvisTarget;  // 0x70
-    ::pha::unity::Transform* bodyTarget;  // 0x78
-    ::pha::unity::Transform* headTarget;  // 0x80
-    ::pha::unity::Vector3 pelvisDownAxis;  // 0x88
-    uint8_t _pad_0x94[0x4];
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x98
-    ::pha::unity::Quaternion rootRelativeToPelvis;  // 0xa0
-    ::pha::unity::Vector3 pelvisToRoot;  // 0xb0
+    Il2CppObject* rootTargetPosition;  // 0x28
+    uint8_t _pad_0x30[0x4];
+    Il2CppObject* rootTargetRotation;  // 0x34
+    uint8_t _pad_0x3c[0xc];
+    Il2CppObject* target;  // 0x48
+    Il2CppObject* leftHandTarget;  // 0x50
+    Il2CppObject* rightHandTarget;  // 0x58
+    Il2CppObject* leftFootTarget;  // 0x60
+    Il2CppObject* rightFootTarget;  // 0x68
+    Il2CppObject* pelvisTarget;  // 0x70
+    Il2CppObject* bodyTarget;  // 0x78
+    Il2CppObject* headTarget;  // 0x80
+    Il2CppObject* pelvisDownAxis;  // 0x88
+    uint8_t _pad_0x90[0x8];
+    Il2CppObject* ik;  // 0x98
+    Il2CppObject* rootRelativeToPelvis;  // 0xa0
+    uint8_t _pad_0xa8[0x8];
+    Il2CppObject* pelvisToRoot;  // 0xb0
+    uint8_t _pad_0xb8[0x4];
     float lastWeight;  // 0xbc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.PendulumExample");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_PendulumExample) == 0xc0, "sizeof(RootMotion_Demos_PendulumExample)");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, weight) == 0x20, "RootMotion_Demos_PendulumExample.weight");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, hangingDistanceMlp) == 0x24, "RootMotion_Demos_PendulumExample.hangingDistanceMlp");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, rootTargetPosition) == 0x28, "RootMotion_Demos_PendulumExample.rootTargetPosition");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, rootTargetRotation) == 0x34, "RootMotion_Demos_PendulumExample.rootTargetRotation");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, target) == 0x48, "RootMotion_Demos_PendulumExample.target");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, leftHandTarget) == 0x50, "RootMotion_Demos_PendulumExample.leftHandTarget");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, rightHandTarget) == 0x58, "RootMotion_Demos_PendulumExample.rightHandTarget");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, leftFootTarget) == 0x60, "RootMotion_Demos_PendulumExample.leftFootTarget");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, rightFootTarget) == 0x68, "RootMotion_Demos_PendulumExample.rightFootTarget");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, pelvisTarget) == 0x70, "RootMotion_Demos_PendulumExample.pelvisTarget");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, bodyTarget) == 0x78, "RootMotion_Demos_PendulumExample.bodyTarget");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, headTarget) == 0x80, "RootMotion_Demos_PendulumExample.headTarget");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, pelvisDownAxis) == 0x88, "RootMotion_Demos_PendulumExample.pelvisDownAxis");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, ik) == 0x98, "RootMotion_Demos_PendulumExample.ik");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, rootRelativeToPelvis) == 0xa0, "RootMotion_Demos_PendulumExample.rootRelativeToPelvis");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, pelvisToRoot) == 0xb0, "RootMotion_Demos_PendulumExample.pelvisToRoot");
+static_assert(offsetof(RootMotion_Demos_PendulumExample, lastWeight) == 0xbc, "RootMotion_Demos_PendulumExample.lastWeight");
 
 }  // namespace pha::game

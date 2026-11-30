@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/CountingBloomFilter.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Stack_int_;
-
-struct alignas(8) UnityEngine_UIElements_AncestorFilter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_CountingBloomFilter m_CountingBloomFilter;  // 0x10
-    uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Collections_Generic_Stack_int_* m_HashStack;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_AncestorFilter : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_CountingBloomFilter;  // 0x10
+    uint8_t _pad_0x18[0x3ff8];
+    Il2CppObject* m_HashStack;  // 0x4010
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.AncestorFilter");
+        return klass;
+    }
+    void AddHash(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsCandidate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCandidate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void PushElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PopElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_AncestorFilter) == 0x20, "sizeof(UnityEngine_UIElements_AncestorFilter)");
+static_assert(offsetof(UnityEngine_UIElements_AncestorFilter, m_CountingBloomFilter) == 0x10, "UnityEngine_UIElements_AncestorFilter.m_CountingBloomFilter");
+static_assert(offsetof(UnityEngine_UIElements_AncestorFilter, m_HashStack) == 0x4010, "UnityEngine_UIElements_AncestorFilter.m_HashStack");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Button;
+struct AreYouSure;
 
+#pragma pack(push, 1)
 struct ControlsManager : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* controlsImage;  // 0x20
-    ::pha::unity::GameObject* pcControls;  // 0x28
-    ::pha::unity::GameObject* keyboardObj;  // 0x30
-    ::pha::unity::GameObject* controllerObj;  // 0x38
-    ::pha::unity::GameObject* pcVRImage;  // 0x40
-    ::pha::unity::GameObject* psvr2Image;  // 0x48
-    ::pha::game::UnityEngine_UI_Button* resetButton;  // 0x50
+    Il2CppObject* controlsImage;  // 0x20
+    Il2CppObject* pcControls;  // 0x28
+    Il2CppObject* keyboardObj;  // 0x30
+    Il2CppObject* controllerObj;  // 0x38
+    Il2CppObject* pcVRImage;  // 0x40
+    Il2CppObject* psvr2Image;  // 0x48
+    Il2CppObject* resetButton;  // 0x50
+    ::pha::game::AreYouSure* areYouSure;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ControlsManager");
         return klass;
+    }
+    void LoadControls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadControls", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -55,36 +72,8 @@ struct ControlsManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void LoadControls() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadControls", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ControlsButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ControlsButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void ResetButton() {
         static const il2cpp::Method method = StaticClass().GetMethod("ResetButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
@@ -97,7 +86,22 @@ struct ControlsManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ControlsButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ControlsButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ControlsManager, controlsImage) == 0x20, "ControlsManager.controlsImage");
 static_assert(offsetof(ControlsManager, pcControls) == 0x28, "ControlsManager.pcControls");
@@ -106,6 +110,6 @@ static_assert(offsetof(ControlsManager, controllerObj) == 0x38, "ControlsManager
 static_assert(offsetof(ControlsManager, pcVRImage) == 0x40, "ControlsManager.pcVRImage");
 static_assert(offsetof(ControlsManager, psvr2Image) == 0x48, "ControlsManager.psvr2Image");
 static_assert(offsetof(ControlsManager, resetButton) == 0x50, "ControlsManager.resetButton");
-static_assert(sizeof(ControlsManager) == 0x58, "sizeof(ControlsManager)");
+static_assert(offsetof(ControlsManager, areYouSure) == 0x58, "ControlsManager.areYouSure");
 
 }  // namespace pha::game

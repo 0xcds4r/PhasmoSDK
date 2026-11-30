@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,197 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_File : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IO_File : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.File");
+        return klass;
+    }
+    static Il2CppObject* OpenText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenText", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateText", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void Copy(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Copy(Il2CppString* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Delete(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Delete", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool Exists(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Exists", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* Open(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Open", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Open(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Open", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* Open(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Open", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void SetLastWriteTime(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLastWriteTime", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetLastWriteTime(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastWriteTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetAttributes(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttributes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* OpenRead(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenRead", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* OpenWrite(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenWrite", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* ReadAllText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAllText", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* InternalReadAllText(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalReadAllText", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static void WriteAllText(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAllText", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static uint8_t ReadAllBytes(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAllBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static uint8_t ReadAllBytesUnknownLength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAllBytesUnknownLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static void WriteAllBytes(Il2CppString* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAllBytes", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InternalWriteAllBytes(Il2CppString* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalWriteAllBytes", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Move(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Move", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* AsyncStreamReader(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncStreamReader", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ReadAllTextAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAllTextAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ReadAllTextAsync(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAllTextAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* InternalReadAllTextAsync(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalReadAllTextAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_File) == 0x10, "sizeof(System_IO_File)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,110 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_X509_X509Certificate;
-struct System_Security_Cryptography_X509Certificates_X509CertificateImplCollection;
-
-struct alignas(8) System_Security_Cryptography_X509Certificates_X509Certificate2ImplMono : ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2ImplUnix {
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateImplCollection* intermediateCerts;  // 0xb0
-    ::pha::game::Mono_Security_X509_X509Certificate* _cert;  // 0xb8
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X509Certificate2ImplMono : ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2ImplUnix {
+    uint8_t _pad_0x20[0x90];
+    Il2CppObject* intermediateCerts;  // 0xb0
+    Il2CppObject* _cert;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X509Certificate2ImplMono");
+        return klass;
+    }
+    bool get_IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Cert() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Cert", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t GetRawCertData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRawCertData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    bool get_HasPrivateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasPrivateKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_PrivateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PrivateKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PrivateKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PrivateKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetRSAPrivateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRSAPrivateKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetDSAPrivateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDSAPrivateKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ImportPkcs12(uint8_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ImportPkcs12", {"System.Byte", "System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool Verify(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Verify", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_IntermediateCertificates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IntermediateCertificates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_MonoCertificate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MonoCertificate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509Certificate2ImplMono) == 0xc0, "sizeof(System_Security_Cryptography_X509Certificates_X509Certificate2ImplMono)");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Certificate2ImplMono, intermediateCerts) == 0xb0, "System_Security_Cryptography_X509Certificates_X509Certificate2ImplMono.intermediateCerts");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Certificate2ImplMono, _cert) == 0xb8, "System_Security_Cryptography_X509Certificates_X509Certificate2ImplMono._cert");
 
 }  // namespace pha::game

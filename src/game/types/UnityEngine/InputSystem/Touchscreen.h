@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/InputSystem/Pointer.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/ReadOnlyArray/TouchControl_.h"
 
 namespace pha::game {
 
@@ -30,13 +30,122 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_TouchControl;
-
-struct alignas(8) UnityEngine_InputSystem_Touchscreen : ::pha::game::UnityEngine_InputSystem_Pointer {
-    ::pha::game::UnityEngine_InputSystem_Controls_TouchControl* _primaryTouch_k__BackingField;  // 0x238
-    ::pha::game::UnityEngine_InputSystem_Utilities_ReadOnlyArray_TouchControl_ _touches_k__BackingField;  // 0x240
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Touchscreen : ::pha::game::UnityEngine_InputSystem_Pointer {
+    Il2CppObject* _primaryTouch_k__BackingField;  // 0x1c0
+    Il2CppObject* _touches_k__BackingField;  // 0x1c8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Touchscreen");
+        return klass;
+    }
+    Il2CppObject* get_primaryTouch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_primaryTouch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_primaryTouch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_primaryTouch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_touches() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touches", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_touches(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_touches", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_touchControlArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchControlArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_touchControlArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_touchControlArray", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_current(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_current", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void MakeCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeCurrent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRemoved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemoved", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnNextUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNextUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnStateEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStateEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool MergeForward(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeForward", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void TriggerTap(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerTap", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Touchscreen) == 0x250, "sizeof(UnityEngine_InputSystem_Touchscreen)");
+
 
 }  // namespace pha::game

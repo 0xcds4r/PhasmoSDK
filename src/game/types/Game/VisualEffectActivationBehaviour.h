@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,6 +22,7 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/Playables/PlayableBehaviour.h"
+#include "game/types/Game/VisualEffectActivationBehaviour/EventState.h"
 
 namespace pha::game {
 
@@ -29,16 +31,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-struct VisualEffectActivationBehaviour_EventState;
-
-struct alignas(8) VisualEffectActivationBehaviour : ::pha::game::UnityEngine_Playables_PlayableBehaviour {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* onClipEnter;  // 0x10
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* onClipExit;  // 0x18
-    Il2CppArray<::pha::game::VisualEffectActivationBehaviour_EventState*>* clipEnterEventAttributes;  // 0x20
-    Il2CppArray<::pha::game::VisualEffectActivationBehaviour_EventState*>* clipExitEventAttributes;  // 0x28
+#pragma pack(push, 1)
+struct VisualEffectActivationBehaviour : ::pha::game::UnityEngine_Playables_PlayableBehaviour {
+    Il2CppObject* onClipEnter;  // 0x10
+    Il2CppObject* onClipExit;  // 0x18
+    ::pha::game::VisualEffectActivationBehaviour_EventState clipEnterEventAttributes;  // 0x20
+    ::pha::game::VisualEffectActivationBehaviour_EventState clipExitEventAttributes() const { ::pha::game::VisualEffectActivationBehaviour_EventState value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualEffectActivationBehaviour");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualEffectActivationBehaviour) == 0x30, "sizeof(VisualEffectActivationBehaviour)");
+static_assert(offsetof(VisualEffectActivationBehaviour, onClipEnter) == 0x10, "VisualEffectActivationBehaviour.onClipEnter");
+static_assert(offsetof(VisualEffectActivationBehaviour, onClipExit) == 0x18, "VisualEffectActivationBehaviour.onClipExit");
+static_assert(offsetof(VisualEffectActivationBehaviour, clipEnterEventAttributes) == 0x20, "VisualEffectActivationBehaviour.clipEnterEventAttributes");
 
 }  // namespace pha::game

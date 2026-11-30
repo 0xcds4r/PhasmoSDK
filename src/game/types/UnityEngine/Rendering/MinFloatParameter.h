@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_MinFloatParameter : ::pha::game::UnityEngine_Rendering_FloatParameter {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_MinFloatParameter : ::pha::game::UnityEngine_Rendering_FloatParameter {
+    uint8_t _pad_0x10[0x10];
     float min;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.MinFloatParameter");
+        return klass;
+    }
+    float get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_value(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_MinFloatParameter) == 0x28, "sizeof(UnityEngine_Rendering_MinFloatParameter)");
+static_assert(offsetof(UnityEngine_Rendering_MinFloatParameter, min) == 0x20, "UnityEngine_Rendering_MinFloatParameter.min");
 
 }  // namespace pha::game

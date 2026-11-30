@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TextCore_Text_TextProcessingElement : ::pha::il2cpp::Il2CppObject {
-    int32_t elementType;  // 0x10
-    uint32_t unicode;  // 0x14
-    int32_t stringIndex;  // 0x18
-    int32_t length;  // 0x1c
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_TextProcessingElement {
+    Il2CppObject* elementType;  // 0x0
+    uint32_t unicode() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    int32_t stringIndex;  // 0x8
+    int32_t length;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextProcessingElement");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextProcessingElement) == 0x20, "sizeof(UnityEngine_TextCore_Text_TextProcessingElement)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextProcessingElement, elementType) == 0x0, "UnityEngine_TextCore_Text_TextProcessingElement.elementType");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextProcessingElement, stringIndex) == 0x8, "UnityEngine_TextCore_Text_TextProcessingElement.stringIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextProcessingElement, length) == 0xc, "UnityEngine_TextCore_Text_TextProcessingElement.length");
 
 }  // namespace pha::game

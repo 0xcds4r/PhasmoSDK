@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Text_DecoderReplacementFallbackBuffer : ::pha::game::System_Text_DecoderFallbackBuffer {
-    ::pha::il2cpp::Il2CppString* _strDefault;  // 0x20
+#pragma pack(push, 1)
+struct System_Text_DecoderReplacementFallbackBuffer : ::pha::game::System_Text_DecoderFallbackBuffer {
+    uint8_t _pad_0x10[0x10];
+    Il2CppString* _strDefault;  // 0x20
     int32_t _fallbackCount;  // 0x28
     int32_t _fallbackIndex;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.DecoderReplacementFallbackBuffer");
+        return klass;
+    }
+    bool Fallback(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fallback", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    char16_t GetNextChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    int32_t get_Remaining() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Remaining", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t InternalFallback(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalFallback", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_DecoderReplacementFallbackBuffer) == 0x30, "sizeof(System_Text_DecoderReplacementFallbackBuffer)");
+static_assert(offsetof(System_Text_DecoderReplacementFallbackBuffer, _strDefault) == 0x20, "System_Text_DecoderReplacementFallbackBuffer._strDefault");
+static_assert(offsetof(System_Text_DecoderReplacementFallbackBuffer, _fallbackCount) == 0x28, "System_Text_DecoderReplacementFallbackBuffer._fallbackCount");
+static_assert(offsetof(System_Text_DecoderReplacementFallbackBuffer, _fallbackIndex) == 0x2c, "System_Text_DecoderReplacementFallbackBuffer._fallbackIndex");
 
 }  // namespace pha::game

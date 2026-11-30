@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_PanelTextSettings : ::pha::game::UnityEngine_TextCore_Text_TextSettings {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_PanelTextSettings : ::pha::game::UnityEngine_TextCore_Text_TextSettings {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.PanelTextSettings");
+        return klass;
+    }
+    static Il2CppObject* get_defaultPanelTextSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultPanelTextSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void InitializeDefaultPanelTextSettingsIfNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeDefaultPanelTextSettingsIfNull", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_PanelTextSettings) == 0xa0, "sizeof(UnityEngine_UIElements_PanelTextSettings)");
+
 
 }  // namespace pha::game

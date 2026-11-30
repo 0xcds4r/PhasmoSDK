@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Threading/CancellationToken.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_Tasks_TaskScheduler;
-
-struct alignas(8) System_Threading_Tasks_TaskFactory : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_CancellationToken m_defaultCancellationToken;  // 0x10
-    ::pha::game::System_Threading_Tasks_TaskScheduler* m_defaultScheduler;  // 0x18
-    int32_t m_defaultCreationOptions;  // 0x20
-    int32_t m_defaultContinuationOptions;  // 0x24
+#pragma pack(push, 1)
+struct System_Threading_Tasks_TaskFactory : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_defaultCancellationToken;  // 0x10
+    Il2CppObject* m_defaultScheduler;  // 0x18
+    Il2CppObject* m_defaultCreationOptions;  // 0x20
+    Il2CppObject* m_defaultContinuationOptions() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.TaskFactory");
+        return klass;
+    }
+    Il2CppObject* get_DefaultScheduler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultScheduler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetDefaultScheduler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultScheduler", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void CheckCreationOptions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCreationOptions", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* StartNew(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartNew", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* StartNew(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartNew", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* FromAsync(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* FromAsync(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    static void CheckFromAsyncOptions(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckFromAsyncOptions", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* CommonCWAnyLogic(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CommonCWAnyLogic", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void CheckMultiTaskContinuationOptions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckMultiTaskContinuationOptions", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_TaskFactory) == 0x28, "sizeof(System_Threading_Tasks_TaskFactory)");
+static_assert(offsetof(System_Threading_Tasks_TaskFactory, m_defaultCancellationToken) == 0x10, "System_Threading_Tasks_TaskFactory.m_defaultCancellationToken");
+static_assert(offsetof(System_Threading_Tasks_TaskFactory, m_defaultScheduler) == 0x18, "System_Threading_Tasks_TaskFactory.m_defaultScheduler");
+static_assert(offsetof(System_Threading_Tasks_TaskFactory, m_defaultCreationOptions) == 0x20, "System_Threading_Tasks_TaskFactory.m_defaultCreationOptions");
 
 }  // namespace pha::game

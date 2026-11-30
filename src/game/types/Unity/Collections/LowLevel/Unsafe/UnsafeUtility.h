@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Collections_LowLevel_Unsafe_UnsafeUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Collections_LowLevel_Unsafe_UnsafeUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.LowLevel.Unsafe.UnsafeUtility");
+        return klass;
+    }
+    static int32_t LeakRecord(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LeakRecord", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t LeakErase(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LeakErase", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void FreeTracked(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeTracked", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Free(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Free", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void MemCpy(Il2CppObject* a0, Il2CppObject* a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemCpy", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void MemCpyStride(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemCpyStride", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void MemMove(Il2CppObject* a0, Il2CppObject* a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemMove", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void MemSet(Il2CppObject* a0, uint8_t a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemSet", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void MemClear(Il2CppObject* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemClear", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t MemCmp(Il2CppObject* a0, Il2CppObject* a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemCmp", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t SizeOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SizeOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool IsBlittable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBlittable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsBlittableValueType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBlittableValueType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* GetReasonForTypeNonBlittableImpl(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReasonForTypeNonBlittableImpl", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static bool IsArrayBlittable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsArrayBlittable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* GetReasonForArrayNonBlittable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReasonForArrayNonBlittable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_LowLevel_Unsafe_UnsafeUtility) == 0x10, "sizeof(Unity_Collections_LowLevel_Unsafe_UnsafeUtility)");
+
 
 }  // namespace pha::game

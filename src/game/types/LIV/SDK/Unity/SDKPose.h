@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/LIV/SDK/Unity/SDKMatrix4x4.h"
-#include "game/types/LIV/SDK/Unity/SDKQuaternion.h"
-#include "game/types/LIV/SDK/Unity/SDKVector3.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,18 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LIV_SDK_Unity_SDKPose {
-    ::pha::game::LIV_SDK_Unity_SDKMatrix4x4 projectionMatrix;  // 0x0
-    ::pha::game::LIV_SDK_Unity_SDKVector3 localPosition;  // 0x40
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::LIV_SDK_Unity_SDKQuaternion localRotation;  // 0x50
-    float verticalFieldOfView;  // 0x60
-    float nearClipPlane;  // 0x64
-    float farClipPlane;  // 0x68
-    int32_t unused0;  // 0x6c
-    int32_t unused1;  // 0x70
+    Il2CppObject* projectionMatrix;  // 0x0
+    uint8_t _pad_0x8[0x38];
+    Il2CppObject* localPosition;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* localRotation;  // 0x4c
+    uint8_t _pad_0x54[0x8];
+    float verticalFieldOfView;  // 0x5c
+    float nearClipPlane;  // 0x60
+    float farClipPlane;  // 0x64
+    int32_t unused0;  // 0x68
+    int32_t unused1;  // 0x6c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKPose");
+        return klass;
+    }
+    static Il2CppObject* get_empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKPose) == 0x74, "sizeof(LIV_SDK_Unity_SDKPose)");
+static_assert(offsetof(LIV_SDK_Unity_SDKPose, projectionMatrix) == 0x0, "LIV_SDK_Unity_SDKPose.projectionMatrix");
+static_assert(offsetof(LIV_SDK_Unity_SDKPose, localPosition) == 0x40, "LIV_SDK_Unity_SDKPose.localPosition");
+static_assert(offsetof(LIV_SDK_Unity_SDKPose, localRotation) == 0x4c, "LIV_SDK_Unity_SDKPose.localRotation");
+static_assert(offsetof(LIV_SDK_Unity_SDKPose, verticalFieldOfView) == 0x5c, "LIV_SDK_Unity_SDKPose.verticalFieldOfView");
+static_assert(offsetof(LIV_SDK_Unity_SDKPose, nearClipPlane) == 0x60, "LIV_SDK_Unity_SDKPose.nearClipPlane");
+static_assert(offsetof(LIV_SDK_Unity_SDKPose, farClipPlane) == 0x64, "LIV_SDK_Unity_SDKPose.farClipPlane");
+static_assert(offsetof(LIV_SDK_Unity_SDKPose, unused0) == 0x68, "LIV_SDK_Unity_SDKPose.unused0");
+static_assert(offsetof(LIV_SDK_Unity_SDKPose, unused1) == 0x6c, "LIV_SDK_Unity_SDKPose.unused1");
 
 }  // namespace pha::game

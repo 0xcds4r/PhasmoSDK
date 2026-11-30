@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,32 +28,135 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 rightHandLocalPosition;  // 0x10
-    ::pha::unity::Vector3 leftHandLocalPosition;  // 0x1c
-    ::pha::unity::Vector3 rightHandLocalRotation;  // 0x28
-    ::pha::unity::Vector3 leftHandLocalRotation;  // 0x34
-    int32_t palmReferenceAxis;  // 0x40
-    bool invertAxisForRightHand;  // 0x44
-    bool requirePalmFacingUser;  // 0x45
-    uint8_t _pad_0x46[0x2];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* rightHandLocalPosition;  // 0x10
+    uint8_t _pad_0x18[0x4];
+    Il2CppObject* leftHandLocalPosition;  // 0x1c
+    uint8_t _pad_0x24[0x4];
+    Il2CppObject* rightHandLocalRotation;  // 0x28
+    uint8_t _pad_0x30[0x4];
+    Il2CppObject* leftHandLocalRotation;  // 0x34
+    uint8_t _pad_0x3c[0x4];
+    Il2CppObject* palmReferenceAxis;  // 0x40
+    bool invertAxisForRightHand() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    bool requirePalmFacingUser() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x45, sizeof(value)); return value; }
     float palmFacingUserDegreeAngleThreshold;  // 0x48
     float m_PalmFacingUserDotThreshold;  // 0x4c
     bool requirePalmFacingUp;  // 0x50
     uint8_t _pad_0x51[0x3];
     float palmFacingUpDegreeAngleThreshold;  // 0x54
     float m_PalmFacingUpDotThreshold;  // 0x58
-    bool snapToGaze;  // 0x5c
-    uint8_t _pad_0x5d[0x3];
-    float snapToGazeAngleThreshold;  // 0x60
-    float m_SnapToGazeDotThreshold;  // 0x64
-    float hideDelaySeconds;  // 0x68
-    bool allowSmoothing;  // 0x6c
-    uint8_t _pad_0x6d[0x3];
-    float followLowerSmoothingValue;  // 0x70
-    float followUpperSmoothingValue;  // 0x74
+    float hideDelaySeconds;  // 0x5c
+    float PalmFacingUserHideMenuAngleThresholdDelta;  // 0x60
+    float PalmFacingUpHideMenuAngleThresholdDelta;  // 0x64
+    float m_PalmFacingUserHideMenuDotThreshold;  // 0x68
+    float m_PalmFacingUpHideMenuDotThreshold;  // 0x6c
+    bool snapToGaze;  // 0x70
+    uint8_t _pad_0x71[0x3];
+    float snapToGazeAngleThreshold;  // 0x74
+    float m_SnapToGazeDotThreshold;  // 0x78
+    bool allowSmoothing;  // 0x7c
+    uint8_t _pad_0x7d[0x3];
+    float followLowerSmoothingValue;  // 0x80
+    float followUpperSmoothingValue;  // 0x84
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.BodyUI.FollowPreset");
+        return klass;
+    }
+    float get_palmFacingUserDotThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_palmFacingUserDotThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_palmFacingUpDotThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_palmFacingUpDotThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_palmFacingUserHideMenuDotThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_palmFacingUserHideMenuDotThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_palmFacingUpHideMenuDotThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_palmFacingUpHideMenuDotThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_snapToGazeDotThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_snapToGazeDotThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void ApplyPreset(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyPreset", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ComputeDotProductThresholds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeDotProductThresholds", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static float AngleToDot(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AngleToDot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    Il2CppObject* GetReferenceAxisForTrackingAnchor(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReferenceAxisForTrackingAnchor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetLocalAxis(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalAxis", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset) == 0x78, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, rightHandLocalPosition) == 0x10, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.rightHandLocalPosition");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, leftHandLocalPosition) == 0x1c, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.leftHandLocalPosition");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, rightHandLocalRotation) == 0x28, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.rightHandLocalRotation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, leftHandLocalRotation) == 0x34, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.leftHandLocalRotation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, palmReferenceAxis) == 0x40, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.palmReferenceAxis");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, palmFacingUserDegreeAngleThreshold) == 0x48, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.palmFacingUserDegreeAngleThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, m_PalmFacingUserDotThreshold) == 0x4c, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.m_PalmFacingUserDotThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, requirePalmFacingUp) == 0x50, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.requirePalmFacingUp");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, palmFacingUpDegreeAngleThreshold) == 0x54, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.palmFacingUpDegreeAngleThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, m_PalmFacingUpDotThreshold) == 0x58, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.m_PalmFacingUpDotThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, hideDelaySeconds) == 0x5c, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.hideDelaySeconds");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, PalmFacingUserHideMenuAngleThresholdDelta) == 0x60, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.PalmFacingUserHideMenuAngleThresholdDelta");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, PalmFacingUpHideMenuAngleThresholdDelta) == 0x64, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.PalmFacingUpHideMenuAngleThresholdDelta");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, m_PalmFacingUserHideMenuDotThreshold) == 0x68, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.m_PalmFacingUserHideMenuDotThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, m_PalmFacingUpHideMenuDotThreshold) == 0x6c, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.m_PalmFacingUpHideMenuDotThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, snapToGaze) == 0x70, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.snapToGaze");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, snapToGazeAngleThreshold) == 0x74, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.snapToGazeAngleThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, m_SnapToGazeDotThreshold) == 0x78, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.m_SnapToGazeDotThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, allowSmoothing) == 0x7c, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.allowSmoothing");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, followLowerSmoothingValue) == 0x80, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.followLowerSmoothingValue");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset, followUpperSmoothingValue) == 0x84, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPreset.followUpperSmoothingValue");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,2489 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_CommandBuffer : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
-};
+struct RayTracingAccelerationStructure_BuildSettings;
 
-static_assert(sizeof(UnityEngine_Rendering_CommandBuffer) == 0x18, "sizeof(UnityEngine_Rendering_CommandBuffer)");
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_CommandBuffer : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.CommandBuffer");
+        return klass;
+    }
+    void Internal_RequestAsyncReadback_1(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_1", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_RequestAsyncReadback_2(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_2", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Internal_RequestAsyncReadback_3(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_3", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_RequestAsyncReadback_4(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_4", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Internal_RequestAsyncReadback_5(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_5", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Internal_RequestAsyncReadback_6(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7, Il2CppObject* a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_6", 10);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    void Internal_RequestAsyncReadback_7(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7, Il2CppObject* a8, Il2CppObject* a9, Il2CppObject* a10) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_7", 11);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    }
+    void Internal_RequestAsyncReadback_8(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_8", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_RequestAsyncReadback_9(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_9", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void SetInvertCulling(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInvertCulling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Internal_SetSinglePassStereo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetSinglePassStereo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* InitBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* CreateGPUFence_Internal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGPUFence_Internal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void WaitOnGPUFence_Internal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitOnGPUFence_Internal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReleaseBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Internal_SetComputeFloats(Il2CppObject* a0, int32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeFloats", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetComputeInts(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeInts", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetComputeTextureParam(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeTextureParam", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Internal_SetComputeBufferParam(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeBufferParam", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Internal_SetComputeGraphicsBufferHandleParam(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeGraphicsBufferHandleParam", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Internal_SetComputeGraphicsBufferParam(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeGraphicsBufferParam", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Internal_SetComputeConstantComputeBufferParam(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeConstantComputeBufferParam", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Internal_SetComputeConstantGraphicsBufferParam(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeConstantGraphicsBufferParam", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Internal_DispatchCompute(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DispatchCompute", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Internal_DispatchComputeIndirect(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DispatchComputeIndirect", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Internal_DispatchComputeIndirectGraphicsBuffer(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DispatchComputeIndirectGraphicsBuffer", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Internal_SetRayTracingComputeBufferParam(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingComputeBufferParam", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetRayTracingGraphicsBufferParam(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingGraphicsBufferParam", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetRayTracingGraphicsBufferHandleParam(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingGraphicsBufferHandleParam", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetRayTracingConstantComputeBufferParam(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingConstantComputeBufferParam", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Internal_SetRayTracingConstantGraphicsBufferParam(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingConstantGraphicsBufferParam", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Internal_SetRayTracingTextureParam(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingTextureParam", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetRayTracingFloatParam(Il2CppObject* a0, int32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingFloatParam", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetRayTracingIntParam(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingIntParam", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetRayTracingVectorParam(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingVectorParam", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetRayTracingVectorArrayParam(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingVectorArrayParam", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetRayTracingMatrixParam(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingMatrixParam", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetRayTracingMatrixArrayParam(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingMatrixArrayParam", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetRayTracingFloats(Il2CppObject* a0, int32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingFloats", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetRayTracingInts(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingInts", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_BuildRayTracingAccelerationStructure(Il2CppObject* a0, ::pha::game::RayTracingAccelerationStructure_BuildSettings* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_BuildRayTracingAccelerationStructure", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Internal_SetRayTracingAccelerationStructure(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingAccelerationStructure", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Internal_SetComputeRayTracingAccelerationStructure(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeRayTracingAccelerationStructure", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Internal_DispatchRays(Il2CppObject* a0, Il2CppString* a1, uint32_t a2, uint32_t a3, uint32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DispatchRays", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void CopyCounterValueCC(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyCounterValueCC", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CopyCounterValueGC(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyCounterValueGC", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CopyCounterValueCG(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyCounterValueCG", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CopyCounterValueGG(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyCounterValueGG", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_sizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Internal_DrawMesh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMesh", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Internal_DrawMultipleMeshes(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMultipleMeshes", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void Internal_DrawRenderer(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawRenderer", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Internal_DrawRendererList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawRendererList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Internal_DrawProcedural(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawProcedural", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void Internal_DrawProceduralIndexed(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawProceduralIndexed", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void Internal_DrawProceduralIndirect(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawProceduralIndirect", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void Internal_DrawProceduralIndexedIndirect(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawProceduralIndexedIndirect", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void Internal_DrawProceduralIndirectGraphicsBuffer(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawProceduralIndirectGraphicsBuffer", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void Internal_DrawProceduralIndexedIndirectGraphicsBuffer(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawProceduralIndexedIndirectGraphicsBuffer", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void Internal_DrawMeshInstanced(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMeshInstanced", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void Internal_DrawMeshInstancedProcedural(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMeshInstancedProcedural", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Internal_DrawMeshInstancedIndirect(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMeshInstancedIndirect", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void Internal_DrawMeshInstancedIndirectGraphicsBuffer(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMeshInstancedIndirectGraphicsBuffer", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void Internal_DrawOcclusionMesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawOcclusionMesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetRandomWriteTarget_Texture(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRandomWriteTarget_Texture", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetRandomWriteTarget_GraphicsBuffer(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRandomWriteTarget_GraphicsBuffer", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ClearRandomWriteTargets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearRandomWriteTargets", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetViewport(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetViewport", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnableScissorRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableScissorRect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DisableScissorRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableScissorRect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CopyTexture_Internal(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, Il2CppObject* a7, int32_t a8, int32_t a9, int32_t a10, int32_t a11, int32_t a12) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTexture_Internal", 13);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+    }
+    void Blit_Texture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5, int32_t a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit_Texture", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void Blit_Identifier(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5, int32_t a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit_Identifier", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void GetTemporaryRTWithDescriptor(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTemporaryRTWithDescriptor", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void GetTemporaryRT(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTemporaryRT", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ReleaseTemporaryRT(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseTemporaryRT", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearRenderTarget(bool a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearRenderTarget", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ClearRenderTarget(bool a0, bool a1, Il2CppObject* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ClearRenderTarget", {"System.Boolean", "System.Boolean", "UnityEngine.Color", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void ClearRenderTarget(bool a0, bool a1, Il2CppObject* a2, float a3, uint32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearRenderTarget", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void SetGlobalFloat(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalFloat", {"System.Int32", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalInt(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalInt", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalInteger(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalInteger", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalVector(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalVector", {"System.Int32", "UnityEngine.Vector4"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalColor(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalColor", {"System.Int32", "UnityEngine.Color"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalMatrix(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalMatrix", {"System.Int32", "UnityEngine.Matrix4x4"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EnableShaderKeyword(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableShaderKeyword", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnableGlobalKeyword(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableGlobalKeyword", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnableMaterialKeyword(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableMaterialKeyword", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EnableComputeKeyword(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableComputeKeyword", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EnableKeyword(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableKeyword", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DisableShaderKeyword(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableShaderKeyword", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DisableGlobalKeyword(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableGlobalKeyword", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DisableMaterialKeyword(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableMaterialKeyword", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DisableComputeKeyword(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableComputeKeyword", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DisableKeyword(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableKeyword", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetGlobalKeyword(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalKeyword", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetMaterialKeyword(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMaterialKeyword", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetComputeKeyword(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetComputeKeyword", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetKeyword(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKeyword", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetViewProjectionMatrices(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetViewProjectionMatrices", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalDepthBias(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalDepthBias", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetExecutionFlags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetExecutionFlags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ValidateAgainstExecutionFlags(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateAgainstExecutionFlags", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void SetGlobalFloatArrayListImpl(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalFloatArrayListImpl", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalVectorArrayListImpl(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalVectorArrayListImpl", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalMatrixArrayListImpl(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalMatrixArrayListImpl", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalFloatArray(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalFloatArray", {"System.Int32", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalVectorArray(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalVectorArray", {"System.Int32", "UnityEngine.Vector4"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalMatrixArray(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalMatrixArray", {"System.Int32", "UnityEngine.Matrix4x4"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetLateLatchProjectionMatrices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLateLatchProjectionMatrices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MarkLateLatchMatrixShaderPropertyID(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkLateLatchMatrixShaderPropertyID", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UnmarkLateLatchMatrix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnmarkLateLatchMatrix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetGlobalTexture_Impl(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalTexture_Impl", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetGlobalBufferInternal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalBufferInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalGraphicsBufferInternal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalGraphicsBufferInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetShadowSamplingMode_Impl(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetShadowSamplingMode_Impl", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void IssuePluginEventInternal(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginEventInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void BeginSample(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("BeginSample", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndSample(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("EndSample", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BeginSample_CustomSampler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginSample_CustomSampler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndSample_CustomSampler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndSample_CustomSampler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void IssuePluginEventAndDataInternal(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginEventAndDataInternal", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void IssuePluginCustomBlitInternal(Il2CppObject* a0, uint32_t a1, Il2CppObject* a2, Il2CppObject* a3, uint32_t a4, uint32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginCustomBlitInternal", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void IssuePluginCustomTextureUpdateInternal(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginCustomTextureUpdateInternal", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetGlobalConstantBufferInternal(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalConstantBufferInternal", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetGlobalConstantGraphicsBufferInternal(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalConstantGraphicsBufferInternal", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void IncrementUpdateCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncrementUpdateCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetInstanceMultiplier(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInstanceMultiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetFoveatedRenderingMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFoveatedRenderingMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetWireframe(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWireframe", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ConfigureFoveatedRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureFoveatedRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void CheckThrowOnSetRenderTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckThrowOnSetRenderTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void SetRenderTarget(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTarget", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void ClearRenderTargetSingle_Internal(Il2CppObject* a0, Il2CppObject* a1, float a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearRenderTargetSingle_Internal", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void ClearRenderTargetMulti_Internal(Il2CppObject* a0, Il2CppObject* a1, float a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearRenderTargetMulti_Internal", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetRenderTargetSingle_Internal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTargetSingle_Internal", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void SetRenderTargetColorDepth_Internal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTargetColorDepth_Internal", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void SetRenderTargetMulti_Internal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTargetMulti_Internal", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void SetRenderTargetColorDepthSubtarget(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7, int32_t a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTargetColorDepthSubtarget", 9);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    void SetRenderTargetMultiSubtarget(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7, int32_t a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTargetMultiSubtarget", 9);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    void InternalSetComputeBufferNativeData(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetComputeBufferNativeData", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void InternalSetComputeBufferData(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetComputeBufferData", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void InternalSetComputeBufferCounterValue(Il2CppObject* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetComputeBufferCounterValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InternalSetGraphicsBufferNativeData(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetGraphicsBufferNativeData", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void InternalSetGraphicsBufferData(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetGraphicsBufferData", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void InternalSetGraphicsBufferCounterValue(Il2CppObject* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetGraphicsBufferCounterValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void BeginRenderPass_Internal(int32_t a0, int32_t a1, int32_t a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRenderPass_Internal", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void BeginRenderPass(int32_t a0, int32_t a1, int32_t a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRenderPass", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void NextSubPass_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextSubPass_Internal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void NextSubPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextSubPass", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndRenderPass_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRenderPass_Internal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndRenderPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRenderPass", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupCameraProperties_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupCameraProperties_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetupCameraProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupCameraProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeOnRenderObjectCallbacks_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnRenderObjectCallbacks_Internal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InvokeOnRenderObjectCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnRenderObjectCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateAsyncGraphicsFence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAsyncGraphicsFence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateGraphicsFence(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGraphicsFence", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void WaitOnAsyncGraphicsFence(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitOnAsyncGraphicsFence", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DispatchCompute(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DispatchCompute", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void BuildRayTracingAccelerationStructure(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildRayTracingAccelerationStructure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BuildRayTracingAccelerationStructure(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildRayTracingAccelerationStructure", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DispatchRays(Il2CppObject* a0, Il2CppString* a1, uint32_t a2, uint32_t a3, uint32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DispatchRays", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void DrawMesh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMesh", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void DrawMesh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMesh", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void DrawMesh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMesh", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void DrawMesh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMesh", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void DrawMultipleMeshes(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMultipleMeshes", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void DrawRenderer(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRenderer", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void DrawRenderer(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRenderer", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void DrawRenderer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRenderer", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DrawRendererList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRendererList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DrawProcedural(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawProcedural", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void DrawProcedural(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawProcedural", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void DrawMeshInstanced(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMeshInstanced", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void DrawMeshInstanced(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMeshInstanced", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void DrawMeshInstanced(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMeshInstanced", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void DrawMeshInstancedProcedural(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMeshInstancedProcedural", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void DrawOcclusionMesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawOcclusionMesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetRandomWriteTarget(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRandomWriteTarget", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CopyTexture(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTexture", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalFloat(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalFloat", {"System.String", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalInt(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalInt", {"System.String", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalInteger(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalInteger", {"System.String", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalVector(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalVector", {"System.String", "UnityEngine.Vector4"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalColor(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalColor", {"System.String", "UnityEngine.Color"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalMatrix(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalMatrix", {"System.String", "UnityEngine.Matrix4x4"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalFloatArray(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalFloatArray", {"System.String", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalVectorArray(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalVectorArray", {"System.String", "UnityEngine.Vector4"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGlobalMatrixArray(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGlobalMatrixArray", {"System.String", "UnityEngine.Matrix4x4"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetShadowSamplingMode(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetShadowSamplingMode", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetSinglePassStereo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSinglePassStereo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void IssuePluginEvent(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void IssuePluginEventAndData(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginEventAndData", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void IssuePluginCustomBlit(Il2CppObject* a0, uint32_t a1, Il2CppObject* a2, Il2CppObject* a3, uint32_t a4, uint32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginCustomBlit", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void IssuePluginCustomTextureUpdateV2(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginCustomTextureUpdateV2", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void Internal_RequestAsyncReadback_1_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_1_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_RequestAsyncReadback_2_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_2_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void Internal_RequestAsyncReadback_3_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_3_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_RequestAsyncReadback_4_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_4_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Internal_RequestAsyncReadback_5_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_5_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void Internal_RequestAsyncReadback_6_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7, int32_t a8, Il2CppObject* a9, Il2CppObject* a10) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_6_Injected", 11);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    }
+    static void Internal_RequestAsyncReadback_7_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7, int32_t a8, Il2CppObject* a9, Il2CppObject* a10, Il2CppObject* a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_7_Injected", 12);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static void Internal_RequestAsyncReadback_8_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_8_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_RequestAsyncReadback_9_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestAsyncReadback_9_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void SetInvertCulling_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInvertCulling_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Internal_SetSinglePassStereo_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetSinglePassStereo_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* CreateGPUFence_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGPUFence_Internal_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void WaitOnGPUFence_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitOnGPUFence_Internal_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ReleaseBuffer_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseBuffer_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetComputeFloatParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetComputeFloatParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetComputeIntParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetComputeIntParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetComputeVectorParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetComputeVectorParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetComputeVectorArrayParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetComputeVectorArrayParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetComputeMatrixParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetComputeMatrixParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetComputeMatrixArrayParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetComputeMatrixArrayParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetComputeFloats_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeFloats_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetComputeInts_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeInts_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetComputeTextureParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeTextureParam_Injected", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void Internal_SetComputeBufferParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeBufferParam_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Internal_SetComputeGraphicsBufferHandleParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeGraphicsBufferHandleParam_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Internal_SetComputeGraphicsBufferParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeGraphicsBufferParam_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Internal_SetComputeConstantComputeBufferParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeConstantComputeBufferParam_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void Internal_SetComputeConstantGraphicsBufferParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeConstantGraphicsBufferParam_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void Internal_DispatchCompute_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DispatchCompute_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void Internal_DispatchComputeIndirect_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, uint32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DispatchComputeIndirect_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Internal_DispatchComputeIndirectGraphicsBuffer_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, uint32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DispatchComputeIndirectGraphicsBuffer_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Internal_SetRayTracingComputeBufferParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingComputeBufferParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetRayTracingGraphicsBufferParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingGraphicsBufferParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetRayTracingGraphicsBufferHandleParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingGraphicsBufferHandleParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetRayTracingConstantComputeBufferParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingConstantComputeBufferParam_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void Internal_SetRayTracingConstantGraphicsBufferParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingConstantGraphicsBufferParam_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void Internal_SetRayTracingTextureParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingTextureParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetRayTracingFloatParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingFloatParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetRayTracingIntParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingIntParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetRayTracingVectorParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingVectorParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetRayTracingVectorArrayParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingVectorArrayParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetRayTracingMatrixParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingMatrixParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetRayTracingMatrixArrayParam_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingMatrixArrayParam_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetRayTracingFloats_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingFloats_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetRayTracingInts_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingInts_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_BuildRayTracingAccelerationStructure_Injected(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::RayTracingAccelerationStructure_BuildSettings* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_BuildRayTracingAccelerationStructure_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Internal_SetRayTracingAccelerationStructure_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRayTracingAccelerationStructure_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_SetComputeRayTracingAccelerationStructure_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetComputeRayTracingAccelerationStructure_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Internal_DispatchRays_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, uint32_t a3, uint32_t a4, uint32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DispatchRays_Injected", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void CopyCounterValueCC_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyCounterValueCC_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void CopyCounterValueGC_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyCounterValueGC_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void CopyCounterValueCG_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyCounterValueCG_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void CopyCounterValueGG_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyCounterValueGG_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void get_name_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_name_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_name_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_sizeInBytes_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sizeInBytes_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void Clear_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Internal_DrawMesh_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMesh_Injected", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void Internal_DrawMultipleMeshes_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMultipleMeshes_Injected", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void Internal_DrawRenderer_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawRenderer_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Internal_DrawRendererList_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawRendererList_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Internal_DrawProcedural_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawProcedural_Injected", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void Internal_DrawProceduralIndexed_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, int32_t a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawProceduralIndexed_Injected", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void Internal_DrawProceduralIndirect_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawProceduralIndirect_Injected", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void Internal_DrawProceduralIndexedIndirect_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawProceduralIndexedIndirect_Injected", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void Internal_DrawProceduralIndirectGraphicsBuffer_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawProceduralIndirectGraphicsBuffer_Injected", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void Internal_DrawProceduralIndexedIndirectGraphicsBuffer_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawProceduralIndexedIndirectGraphicsBuffer_Injected", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void Internal_DrawMeshInstanced_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMeshInstanced_Injected", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void Internal_DrawMeshInstancedProcedural_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMeshInstancedProcedural_Injected", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void Internal_DrawMeshInstancedIndirect_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMeshInstancedIndirect_Injected", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void Internal_DrawMeshInstancedIndirectGraphicsBuffer_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMeshInstancedIndirectGraphicsBuffer_Injected", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void Internal_DrawOcclusionMesh_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawOcclusionMesh_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetRandomWriteTarget_Texture_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRandomWriteTarget_Texture_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetRandomWriteTarget_GraphicsBuffer_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRandomWriteTarget_GraphicsBuffer_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void ClearRandomWriteTargets_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearRandomWriteTargets_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetViewport_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetViewport_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EnableScissorRect_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableScissorRect_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void DisableScissorRect_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableScissorRect_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void CopyTexture_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7, Il2CppObject* a8, int32_t a9, int32_t a10, int32_t a11, int32_t a12, int32_t a13) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTexture_Internal_Injected", 14);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13);
+    }
+    static void Blit_Texture_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, int32_t a7, int32_t a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit_Texture_Injected", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void Blit_Identifier_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, int32_t a7, int32_t a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit_Identifier_Injected", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void GetTemporaryRTWithDescriptor_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTemporaryRTWithDescriptor_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void ReleaseTemporaryRT_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseTemporaryRT_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetGlobalFloat_Injected(Il2CppObject* a0, int32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalFloat_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalInt_Injected(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalInt_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalInteger_Injected(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalInteger_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalVector_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalVector_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalColor_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalColor_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalMatrix_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalMatrix_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void EnableShaderKeyword_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableShaderKeyword_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EnableGlobalKeyword_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableGlobalKeyword_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EnableMaterialKeyword_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableMaterialKeyword_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void EnableComputeKeyword_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableComputeKeyword_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void DisableShaderKeyword_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableShaderKeyword_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void DisableGlobalKeyword_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableGlobalKeyword_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void DisableMaterialKeyword_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableMaterialKeyword_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void DisableComputeKeyword_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableComputeKeyword_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalKeyword_Injected(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalKeyword_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetMaterialKeyword_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMaterialKeyword_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetComputeKeyword_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetComputeKeyword_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetViewProjectionMatrices_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetViewProjectionMatrices_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalDepthBias_Injected(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalDepthBias_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetExecutionFlags_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetExecutionFlags_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool ValidateAgainstExecutionFlags_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateAgainstExecutionFlags_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void SetGlobalFloatArrayListImpl_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalFloatArrayListImpl_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalVectorArrayListImpl_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalVectorArrayListImpl_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalMatrixArrayListImpl_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalMatrixArrayListImpl_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalFloatArray_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalFloatArray_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalVectorArray_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalVectorArray_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalMatrixArray_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalMatrixArray_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetLateLatchProjectionMatrices_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLateLatchProjectionMatrices_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void MarkLateLatchMatrixShaderPropertyID_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkLateLatchMatrixShaderPropertyID_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void UnmarkLateLatchMatrix_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnmarkLateLatchMatrix_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetGlobalTexture_Impl_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalTexture_Impl_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetGlobalBufferInternal_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalBufferInternal_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGlobalGraphicsBufferInternal_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalGraphicsBufferInternal_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetShadowSamplingMode_Impl_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetShadowSamplingMode_Impl_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void IssuePluginEventInternal_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginEventInternal_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void BeginSample_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginSample_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EndSample_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndSample_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BeginSample_CustomSampler_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginSample_CustomSampler_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EndSample_CustomSampler_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndSample_CustomSampler_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void IssuePluginEventAndDataInternal_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginEventAndDataInternal_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void IssuePluginCustomBlitInternal_Injected(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2, Il2CppObject* a3, Il2CppObject* a4, uint32_t a5, uint32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginCustomBlitInternal_Injected", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void IssuePluginCustomTextureUpdateInternal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, uint32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginCustomTextureUpdateInternal_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void SetGlobalConstantBufferInternal_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalConstantBufferInternal_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void SetGlobalConstantGraphicsBufferInternal_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalConstantGraphicsBufferInternal_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void IncrementUpdateCount_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncrementUpdateCount_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetInstanceMultiplier_Injected(Il2CppObject* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInstanceMultiplier_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetFoveatedRenderingMode_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFoveatedRenderingMode_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetWireframe_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWireframe_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ConfigureFoveatedRendering_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureFoveatedRendering_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ClearRenderTargetSingle_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, uint32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearRenderTargetSingle_Internal_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void ClearRenderTargetMulti_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, uint32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearRenderTargetMulti_Internal_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void SetRenderTargetSingle_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTargetSingle_Internal_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void SetRenderTargetColorDepth_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTargetColorDepth_Internal_Injected", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void SetRenderTargetMulti_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTargetMulti_Internal_Injected", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void SetRenderTargetColorDepthSubtarget_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, int32_t a7, Il2CppObject* a8, int32_t a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTargetColorDepthSubtarget_Injected", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static void SetRenderTargetMultiSubtarget_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, int32_t a7, Il2CppObject* a8, int32_t a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTargetMultiSubtarget_Injected", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static void InternalSetComputeBufferNativeData_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetComputeBufferNativeData_Injected", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void InternalSetComputeBufferData_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetComputeBufferData_Injected", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void InternalSetComputeBufferCounterValue_Injected(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetComputeBufferCounterValue_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void InternalSetGraphicsBufferNativeData_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetGraphicsBufferNativeData_Injected", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void InternalSetGraphicsBufferData_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetGraphicsBufferData_Injected", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void InternalSetGraphicsBufferCounterValue_Injected(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetGraphicsBufferCounterValue_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void BeginRenderPass_Internal_Injected(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRenderPass_Internal_Injected", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void NextSubPass_Internal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextSubPass_Internal_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void EndRenderPass_Internal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRenderPass_Internal_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetupCameraProperties_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupCameraProperties_Internal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InvokeOnRenderObjectCallbacks_Internal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnRenderObjectCallbacks_Internal_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(UnityEngine_Rendering_CommandBuffer, m_Ptr) == 0x10, "UnityEngine_Rendering_CommandBuffer.m_Ptr");
 
 }  // namespace pha::game

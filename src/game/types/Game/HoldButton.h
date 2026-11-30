@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct HoldButton : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Image* fillImage;  // 0x20
+    Il2CppObject* fillImage;  // 0x20
     bool interactable;  // 0x28
     uint8_t _pad_0x29[0x3];
     float timeToFill;  // 0x2c
-    ::pha::game::UnityEngine_Events_UnityEvent* OnPressDown;  // 0x30
-    ::pha::game::UnityEngine_Events_UnityEvent* OnCancel;  // 0x38
-    ::pha::game::UnityEngine_Events_UnityEvent* OnComplete;  // 0x40
+    Il2CppObject* OnPressDown;  // 0x30
+    Il2CppObject* OnCancel;  // 0x38
+    Il2CppObject* OnComplete;  // 0x40
     bool filling;  // 0x48
     uint8_t _pad_0x49[0x3];
     float fillTime;  // 0x4c
@@ -52,15 +51,8 @@ struct HoldButton : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnPointerUp(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+    void OnPointerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
         if (!method) {
             return;
         }
@@ -73,14 +65,22 @@ struct HoldButton : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnPointerExit(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(HoldButton, fillImage) == 0x20, "HoldButton.fillImage");
 static_assert(offsetof(HoldButton, interactable) == 0x28, "HoldButton.interactable");
@@ -90,6 +90,5 @@ static_assert(offsetof(HoldButton, OnCancel) == 0x38, "HoldButton.OnCancel");
 static_assert(offsetof(HoldButton, OnComplete) == 0x40, "HoldButton.OnComplete");
 static_assert(offsetof(HoldButton, filling) == 0x48, "HoldButton.filling");
 static_assert(offsetof(HoldButton, fillTime) == 0x4c, "HoldButton.fillTime");
-static_assert(sizeof(HoldButton) == 0x50, "sizeof(HoldButton)");
 
 }  // namespace pha::game

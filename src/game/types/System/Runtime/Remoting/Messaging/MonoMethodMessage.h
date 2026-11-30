@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,31 +28,188 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Exception;
-struct System_Reflection_RuntimeMethodInfo;
-struct System_Runtime_Remoting_Identity;
-struct System_Runtime_Remoting_Messaging_AsyncResult;
-struct System_Runtime_Remoting_Messaging_LogicalCallContext;
-struct System_Runtime_Remoting_Messaging_MCMDictionary;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Remoting_Messaging_MonoMethodMessage : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Reflection_RuntimeMethodInfo* method;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* args;  // 0x18
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* names;  // 0x20
-    Il2CppArray<uint8_t>* arg_types;  // 0x28
-    ::pha::game::System_Runtime_Remoting_Messaging_LogicalCallContext* ctx;  // 0x30
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_MonoMethodMessage : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* method;  // 0x10
+    Il2CppObject* args;  // 0x18
+    Il2CppString* names;  // 0x20
+    uint8_t arg_types;  // 0x28
+    uint8_t _pad_0x29[0x7];
+    Il2CppObject* ctx;  // 0x30
     Il2CppObject* rval;  // 0x38
-    ::pha::game::System_Exception* exc;  // 0x40
-    ::pha::game::System_Runtime_Remoting_Messaging_AsyncResult* asyncResult;  // 0x48
-    int32_t call_type;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::il2cpp::Il2CppString* uri;  // 0x58
-    ::pha::game::System_Runtime_Remoting_Messaging_MCMDictionary* properties;  // 0x60
-    ::pha::game::System_Runtime_Remoting_Identity* identity;  // 0x68
-    Il2CppArray<::pha::game::System_Type*>* methodSignature;  // 0x70
+    Il2CppObject* exc;  // 0x40
+    Il2CppObject* asyncResult;  // 0x48
+    Il2CppObject* call_type;  // 0x50
+    Il2CppString* uri;  // 0x58
+    Il2CppObject* properties;  // 0x60
+    Il2CppObject* identity;  // 0x68
+    Il2CppObject* methodSignature;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.MonoMethodMessage");
+        return klass;
+    }
+    void InitMessage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitMessage", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* GetMethodInfo(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodInfo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_ArgCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ArgCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Args() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Args", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_LogicalCallContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LogicalCallContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LogicalCallContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LogicalCallContext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MethodBase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MethodBase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_MethodName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MethodName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_MethodSignature() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MethodSignature", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_TypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Uri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Uri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Uri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Uri", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetArg(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArg", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Exception() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Exception", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_OutArgCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OutArgCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_OutArgs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OutArgs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ReturnValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReturnValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AsyncResult() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncResult", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_CallType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool NeedsOutProcessing(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NeedsOutProcessing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_MonoMethodMessage) == 0x78, "sizeof(System_Runtime_Remoting_Messaging_MonoMethodMessage)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, method) == 0x10, "System_Runtime_Remoting_Messaging_MonoMethodMessage.method");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, args) == 0x18, "System_Runtime_Remoting_Messaging_MonoMethodMessage.args");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, names) == 0x20, "System_Runtime_Remoting_Messaging_MonoMethodMessage.names");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, arg_types) == 0x28, "System_Runtime_Remoting_Messaging_MonoMethodMessage.arg_types");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, ctx) == 0x30, "System_Runtime_Remoting_Messaging_MonoMethodMessage.ctx");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, rval) == 0x38, "System_Runtime_Remoting_Messaging_MonoMethodMessage.rval");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, exc) == 0x40, "System_Runtime_Remoting_Messaging_MonoMethodMessage.exc");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, asyncResult) == 0x48, "System_Runtime_Remoting_Messaging_MonoMethodMessage.asyncResult");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, call_type) == 0x50, "System_Runtime_Remoting_Messaging_MonoMethodMessage.call_type");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, uri) == 0x58, "System_Runtime_Remoting_Messaging_MonoMethodMessage.uri");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, properties) == 0x60, "System_Runtime_Remoting_Messaging_MonoMethodMessage.properties");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, identity) == 0x68, "System_Runtime_Remoting_Messaging_MonoMethodMessage.identity");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MonoMethodMessage, methodSignature) == 0x70, "System_Runtime_Remoting_Messaging_MonoMethodMessage.methodSignature");
 
 }  // namespace pha::game

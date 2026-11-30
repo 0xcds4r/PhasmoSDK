@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,166 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Playables_PlayableOutputHandle {
-    intptr_t m_Handle;  // 0x0
+    Il2CppObject* m_Handle;  // 0x0
     uint32_t m_Version;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Playables.PlayableOutputHandle");
+        return klass;
+    }
+    static Il2CppObject* get_Null() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Null", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool CompareVersion(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareVersion", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetPlayableOutputType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayableOutputType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetReferenceObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetReferenceObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetUserData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUserData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetUserData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUserData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetSourcePlayable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSourcePlayable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetSourcePlayable(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSourcePlayable", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t GetSourceOutputPort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSourceOutputPort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SetWeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PushNotification(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushNotification", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AddNotificationReceiver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNotificationReceiver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void SetReferenceObject_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetReferenceObject_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetUserData_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUserData_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void GetSourcePlayable_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSourcePlayable_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetSourcePlayable_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSourcePlayable_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void PushNotification_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushNotification_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
     uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Playables_PlayableOutputHandle) == 0x10, "sizeof(UnityEngine_Playables_PlayableOutputHandle)");
+static_assert(offsetof(UnityEngine_Playables_PlayableOutputHandle, m_Handle) == 0x0, "UnityEngine_Playables_PlayableOutputHandle.m_Handle");
+static_assert(offsetof(UnityEngine_Playables_PlayableOutputHandle, m_Version) == 0x8, "UnityEngine_Playables_PlayableOutputHandle.m_Version");
 
 }  // namespace pha::game

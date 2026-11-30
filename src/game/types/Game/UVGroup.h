@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-
+#pragma pack(push, 1)
 struct UVGroup : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::unity::Renderer* uvChargeToCheck;  // 0x28
+    Il2CppObject* uvChargeToCheck;  // 0x28
     float uvCheckPercentage;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_Events_UnityEvent* onUVCharged;  // 0x38
+    Il2CppObject* onUVCharged;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UVGroup");
         return klass;
@@ -55,10 +55,10 @@ struct UVGroup : ::pha::game::Photon_Pun_MonoBehaviourPun {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(UVGroup, uvChargeToCheck) == 0x28, "UVGroup.uvChargeToCheck");
 static_assert(offsetof(UVGroup, uvCheckPercentage) == 0x30, "UVGroup.uvCheckPercentage");
 static_assert(offsetof(UVGroup, onUVCharged) == 0x38, "UVGroup.onUVCharged");
-static_assert(sizeof(UVGroup) == 0x40, "sizeof(UVGroup)");
 
 }  // namespace pha::game

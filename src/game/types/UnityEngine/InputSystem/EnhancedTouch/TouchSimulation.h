@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,147 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_InputDevice__InputDeviceChange_;
-struct System_Action_InputEventPtr__InputDevice_;
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Pointer;
-struct UnityEngine_InputSystem_Touchscreen;
-
-struct alignas(8) UnityEngine_InputSystem_EnhancedTouch_TouchSimulation : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_InputSystem_Touchscreen* _simulatedTouchscreen_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_EnhancedTouch_TouchSimulation : ::pha::unity::MonoBehaviour {
+    uint8_t _pad_0x20[0x8];
     int32_t m_NumPointers;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_Pointer*>* m_Pointers;  // 0x30
-    Il2CppArray<::pha::unity::Vector2*>* m_CurrentPositions;  // 0x38
-    Il2CppArray<int32_t>* m_CurrentDisplayIndices;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_Controls_ButtonControl*>* m_Touches;  // 0x48
+    Il2CppObject* m_Pointers;  // 0x30
+    Il2CppObject* m_CurrentPositions;  // 0x38
+    int32_t m_CurrentDisplayIndices;  // 0x40
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* m_Touches;  // 0x48
     int32_t m_LastTouchId;  // 0x50
     int32_t m_PrimaryTouchIndex;  // 0x54
-    ::pha::game::System_Action_InputDevice__InputDeviceChange_* m_OnDeviceChange;  // 0x58
-    ::pha::game::System_Action_InputEventPtr__InputDevice_* m_OnEvent;  // 0x60
+    Il2CppObject* m_OnDeviceChange;  // 0x58
+    Il2CppObject* m_OnEvent;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.EnhancedTouch.TouchSimulation");
+        return klass;
+    }
+    Il2CppObject* get_simulatedTouchscreen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_simulatedTouchscreen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_simulatedTouchscreen(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_simulatedTouchscreen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void Enable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enable", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Disable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Destroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Destroy", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void AddPointer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPointer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemovePointer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePointer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDeviceChange(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeviceChange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTouch(int32_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTouch", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void InstallStateChangeMonitors(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstallStateChangeMonitors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSourceControlChangedValue(Il2CppObject* a0, double a1, Il2CppObject* a2, int64_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSourceControlChangedValue", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void UninstallStateChangeMonitors(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UninstallStateChangeMonitors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_EnhancedTouch_TouchSimulation) == 0x68, "sizeof(UnityEngine_InputSystem_EnhancedTouch_TouchSimulation)");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchSimulation, m_NumPointers) == 0x28, "UnityEngine_InputSystem_EnhancedTouch_TouchSimulation.m_NumPointers");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchSimulation, m_Pointers) == 0x30, "UnityEngine_InputSystem_EnhancedTouch_TouchSimulation.m_Pointers");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchSimulation, m_CurrentPositions) == 0x38, "UnityEngine_InputSystem_EnhancedTouch_TouchSimulation.m_CurrentPositions");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchSimulation, m_CurrentDisplayIndices) == 0x40, "UnityEngine_InputSystem_EnhancedTouch_TouchSimulation.m_CurrentDisplayIndices");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchSimulation, m_Touches) == 0x48, "UnityEngine_InputSystem_EnhancedTouch_TouchSimulation.m_Touches");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchSimulation, m_LastTouchId) == 0x50, "UnityEngine_InputSystem_EnhancedTouch_TouchSimulation.m_LastTouchId");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchSimulation, m_PrimaryTouchIndex) == 0x54, "UnityEngine_InputSystem_EnhancedTouch_TouchSimulation.m_PrimaryTouchIndex");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchSimulation, m_OnDeviceChange) == 0x58, "UnityEngine_InputSystem_EnhancedTouch_TouchSimulation.m_OnDeviceChange");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_TouchSimulation, m_OnEvent) == 0x60, "UnityEngine_InputSystem_EnhancedTouch_TouchSimulation.m_OnEvent");
 
 }  // namespace pha::game

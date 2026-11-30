@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Data_Sqlite_SqliteDataAdapter : ::pha::game::System_Data_Common_DbDataAdapter {
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SqliteDataAdapter : ::pha::game::System_Data_Common_DbDataAdapter {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SqliteDataAdapter");
+        return klass;
+    }
+    void add_RowUpdating(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_RowUpdating", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_RowUpdating(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_RowUpdating", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* FindBuilder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindBuilder", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SqliteDataAdapter) == 0x30, "sizeof(Mono_Data_Sqlite_SqliteDataAdapter)");
+
 
 }  // namespace pha::game

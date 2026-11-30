@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,235 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_IXmlNamespaceResolver;
-struct System_Xml_XmlRawWriterBase64Encoder;
-
-struct alignas(8) System_Xml_XmlRawWriter : ::pha::game::System_Xml_XmlWriter {
-    ::pha::game::System_Xml_XmlRawWriterBase64Encoder* base64Encoder;  // 0x18
-    ::pha::game::System_Xml_IXmlNamespaceResolver* resolver;  // 0x20
+#pragma pack(push, 1)
+struct System_Xml_XmlRawWriter : ::pha::game::System_Xml_XmlWriter {
+    Il2CppObject* base64Encoder;  // 0x18
+    Il2CppObject* resolver;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlRawWriter");
+        return klass;
+    }
+    void WriteStartDocument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartDocument", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteStartDocument(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartDocument", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteEndDocument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndDocument", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteDocType(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDocType", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteEndElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteFullEndElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFullEndElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteBase64(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBase64", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppString* LookupPrefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookupPrefix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* get_WriteState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WriteState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void WriteCData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteCharEntity(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCharEntity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteSurrogateCharEntity(char16_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSurrogateCharEntity", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteWhitespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteWhitespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteChars(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteChars", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteRaw(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRaw", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteRaw(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRaw", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteAttributes(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAttributes", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteNode(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNode", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void set_NamespaceResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NamespaceResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteXmlDeclaration(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteXmlDeclaration", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartElementContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartElementContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRootElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRootElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteEndElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndElement", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteFullEndElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFullEndElement", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteNamespaceDeclaration(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNamespaceDeclaration", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_SupportsNamespaceDeclarationInChunks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SupportsNamespaceDeclarationInChunks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void WriteStartNamespaceDeclaration(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartNamespaceDeclaration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteEndNamespaceDeclaration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndNamespaceDeclaration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteEndBase64() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndBase64", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Close(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlRawWriter) == 0x28, "sizeof(System_Xml_XmlRawWriter)");
+static_assert(offsetof(System_Xml_XmlRawWriter, base64Encoder) == 0x18, "System_Xml_XmlRawWriter.base64Encoder");
+static_assert(offsetof(System_Xml_XmlRawWriter, resolver) == 0x20, "System_Xml_XmlRawWriter.resolver");
 
 }  // namespace pha::game

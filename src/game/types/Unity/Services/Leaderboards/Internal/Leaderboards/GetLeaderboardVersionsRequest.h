@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_int_.h"
 #include "game/types/Unity/Services/Leaderboards/Internal/Leaderboards/LeaderboardsApiBaseRequest.h"
 
 namespace pha::game {
@@ -30,13 +30,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionsRequest : ::pha::game::Unity_Services_Leaderboards_Internal_Leaderboards_LeaderboardsApiBaseRequest {
-    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _LeaderboardId_k__BackingField;  // 0x18
-    ::pha::game::System_Nullable_int_ _Limit_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* PathAndQueryParams;  // 0x28
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionsRequest : ::pha::game::Unity_Services_Leaderboards_Internal_Leaderboards_LeaderboardsApiBaseRequest {
+    uint8_t _pad_0x10[0x18];
+    Il2CppString* PathAndQueryParams;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.Internal.Leaderboards.GetLeaderboardVersionsRequest");
+        return klass;
+    }
+    Il2CppString* get_ProjectId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProjectId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_LeaderboardId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LeaderboardId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Limit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Limit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionsRequest) == 0x30, "sizeof(Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionsRequest)");
+static_assert(offsetof(Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionsRequest, PathAndQueryParams) == 0x28, "Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionsRequest.PathAndQueryParams");
 
 }  // namespace pha::game

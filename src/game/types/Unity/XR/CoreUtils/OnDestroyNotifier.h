@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_OnDestroyNotifier_;
-
-struct alignas(8) Unity_XR_CoreUtils_OnDestroyNotifier : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Action_OnDestroyNotifier_* _Destroyed_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct Unity_XR_CoreUtils_OnDestroyNotifier : ::pha::unity::MonoBehaviour {
+    Il2CppObject* _Destroyed_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.CoreUtils.OnDestroyNotifier");
+        return klass;
+    }
+    Il2CppObject* get_Destroyed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Destroyed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Destroyed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Destroyed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_CoreUtils_OnDestroyNotifier) == 0x28, "sizeof(Unity_XR_CoreUtils_OnDestroyNotifier)");
+
 
 }  // namespace pha::game

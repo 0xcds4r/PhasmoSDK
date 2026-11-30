@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/ProbeBrickPool/BrickChunkAlloc.h"
-#include "game/types/UnityEngine/Rendering/ProbeBrickPool/DataLocation.h"
+#include "game/types/ProbeBrickPool/BrickChunkAlloc.h"
+#include "game/types/ProbeBrickPool/DataLocation.h"
 
 namespace pha::game {
 
@@ -30,21 +31,261 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Stack_ProbeBrickPool_BrickChunkAlloc_;
+struct ProbeReferenceVolume_CellStreamingScratchBuffer;
+struct ProbeReferenceVolume_CellStreamingScratchBufferLayout;
+struct ProbeReferenceVolume_RuntimeResources;
 
-struct alignas(8) UnityEngine_Rendering_ProbeBrickPool : ::pha::il2cpp::Il2CppObject {
-    int32_t _estimatedVMemCost_k__BackingField;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_Rendering_ProbeBrickPool_DataLocation m_Pool;  // 0x18
-    ::pha::game::UnityEngine_Rendering_ProbeBrickPool_BrickChunkAlloc m_NextFreeChunk;  // 0x68
-    uint8_t _pad_0x74[0x4];
-    ::pha::game::System_Collections_Generic_Stack_ProbeBrickPool_BrickChunkAlloc_* m_FreeList;  // 0x78
-    int32_t m_AvailableChunkCount;  // 0x80
-    int32_t m_SHBands;  // 0x84
-    bool m_ContainsValidity;  // 0x88
-    uint8_t _tail_0x89[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ProbeBrickPool : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    ::pha::game::ProbeBrickPool_DataLocation m_Pool;  // 0x18
+    ::pha::game::ProbeBrickPool_BrickChunkAlloc m_NextFreeChunk;  // 0x80
+    uint8_t _pad_0x8c[0x4];
+    Il2CppObject* m_FreeList;  // 0x90
+    int32_t m_AvailableChunkCount;  // 0x98
+    Il2CppObject* m_SHBands;  // 0x9c
+    bool m_ContainsValidity() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa0, sizeof(value)); return value; }
+    bool m_ContainsProbeOcclusion() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa1, sizeof(value)); return value; }
+    bool m_ContainsRenderingLayers() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa2, sizeof(value)); return value; }
+    bool m_ContainsSkyOcclusion() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa3, sizeof(value)); return value; }
+    bool m_ContainsSkyShadingDirection;  // 0xa4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProbeBrickPool");
+        return klass;
+    }
+    static int32_t DivRoundUp(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DivRoundUp", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    int32_t get_estimatedVMemCost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_estimatedVMemCost", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_estimatedVMemCost(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_estimatedVMemCost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppObject* GetValidityTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValidityTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetSkyOcclusionTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSkyOcclusionTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetSkyShadingDirectionIndicesTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSkyShadingDirectionIndicesTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetProbeOcclusionTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProbeOcclusionTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AllocatePool(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocatePool", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    int32_t GetRemainingChunkCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRemainingChunkCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void EnsureTextureValidity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureTextureValidity", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool EnsureTextureValidity(bool a0, bool a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureTextureValidity", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    static int32_t GetChunkSizeInBrickCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChunkSizeInBrickCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GetChunkSizeInProbeCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChunkSizeInProbeCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    int32_t GetPoolWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoolWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetPoolHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoolHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetPoolDimensions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoolDimensions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void GetRuntimeResources(::pha::game::ProbeReferenceVolume_RuntimeResources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRuntimeResources", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static int32_t GetChunkCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChunkCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    bool Allocate(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Allocate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void Deallocate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deallocate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update(::pha::game::ProbeBrickPool_DataLocation* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Update(Il2CppObject* a0, ::pha::game::ProbeReferenceVolume_CellStreamingScratchBuffer* a1, ::pha::game::ProbeReferenceVolume_CellStreamingScratchBufferLayout* a2, Il2CppObject* a3, bool a4, Il2CppObject* a5, Il2CppObject* a6, bool a7, Il2CppObject* a8, bool a9, Il2CppObject* a10, bool a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 12);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    void UpdateValidity(::pha::game::ProbeBrickPool_DataLocation* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValidity", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static Il2CppObject* ProbeCountToDataLocSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProbeCountToDataLocSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t EstimateMemoryCost(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EstimateMemoryCost", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t EstimateMemoryCostForBlending(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EstimateMemoryCostForBlending", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateDataTexture(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppString* a4, bool a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDataTexture", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static ::pha::game::ProbeBrickPool_DataLocation CreateDataLocation(int32_t a0, bool a1, Il2CppObject* a2, Il2CppString* a3, bool a4, bool a5, bool a6, bool a7, bool a8, bool a9, int32_t a10) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDataLocation", 11);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::ProbeBrickPool_DataLocation>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    }
+    static void DerivePoolSizeFromBudget(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DerivePoolSizeFromBudget", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xa5[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProbeBrickPool) == 0x90, "sizeof(UnityEngine_Rendering_ProbeBrickPool)");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickPool, m_Pool) == 0x18, "UnityEngine_Rendering_ProbeBrickPool.m_Pool");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickPool, m_NextFreeChunk) == 0x80, "UnityEngine_Rendering_ProbeBrickPool.m_NextFreeChunk");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickPool, m_FreeList) == 0x90, "UnityEngine_Rendering_ProbeBrickPool.m_FreeList");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickPool, m_AvailableChunkCount) == 0x98, "UnityEngine_Rendering_ProbeBrickPool.m_AvailableChunkCount");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickPool, m_SHBands) == 0x9c, "UnityEngine_Rendering_ProbeBrickPool.m_SHBands");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickPool, m_ContainsSkyShadingDirection) == 0xa4, "UnityEngine_Rendering_ProbeBrickPool.m_ContainsSkyShadingDirection");
 
 }  // namespace pha::game

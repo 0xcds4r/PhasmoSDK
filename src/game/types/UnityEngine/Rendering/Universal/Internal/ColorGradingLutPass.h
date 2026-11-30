@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass_PassData;
+struct ColorGradingLutPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_Material* m_LutBuilderLdr;  // 0xe0
-    ::pha::game::UnityEngine_Material* m_LutBuilderHdr;  // 0xe8
-    int32_t m_HdrLutFormat;  // 0xf0
-    int32_t m_LdrLutFormat;  // 0xf4
-    ::pha::game::UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass_PassData* m_PassData;  // 0xf8
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_InternalLut;  // 0x100
-    bool m_AllowColorGradingACESHDR;  // 0x108
-    uint8_t _tail_0x109[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_LutBuilderLdr;  // 0xb8
+    Il2CppObject* m_LutBuilderHdr;  // 0xc0
+    Il2CppObject* m_HdrLutFormat;  // 0xc8
+    Il2CppObject* m_LdrLutFormat() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xcc, sizeof(value)); return value; }
+    ::pha::game::ColorGradingLutPass_PassData* m_PassData;  // 0xd0
+    Il2CppObject* m_InternalLut;  // 0xd8
+    bool m_AllowColorGradingACESHDR;  // 0xe0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Internal.ColorGradingLutPass");
+        return klass;
+    }
+    void Setup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void ExecutePass(Il2CppObject* a0, ::pha::game::ColorGradingLutPass_PassData* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xe1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass) == 0x110, "sizeof(UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass, m_LutBuilderLdr) == 0xb8, "UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass.m_LutBuilderLdr");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass, m_LutBuilderHdr) == 0xc0, "UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass.m_LutBuilderHdr");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass, m_HdrLutFormat) == 0xc8, "UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass.m_HdrLutFormat");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass, m_PassData) == 0xd0, "UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass.m_PassData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass, m_InternalLut) == 0xd8, "UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass.m_InternalLut");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass, m_AllowColorGradingACESHDR) == 0xe0, "UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass.m_AllowColorGradingACESHDR");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/FilteringSettings.h"
 #include "game/types/UnityEngine/Rendering/Universal/ScriptableRenderPass.h"
 
 namespace pha::game {
@@ -30,29 +30,166 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ShaderTagId_;
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_ProfilingSampler;
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_DBufferSettings;
-struct UnityEngine_Rendering_Universal_DecalDrawDBufferSystem;
+struct DBufferRenderPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_DBufferRenderPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_Rendering_Universal_DecalDrawDBufferSystem* m_DrawSystem;  // 0xe0
-    ::pha::game::UnityEngine_Rendering_Universal_DBufferSettings* m_Settings;  // 0xe8
-    ::pha::game::UnityEngine_Material* m_DBufferClear;  // 0xf0
-    ::pha::game::UnityEngine_Rendering_FilteringSettings m_FilteringSettings;  // 0xf8
-    uint8_t _pad_0x114[0x4];
-    ::pha::game::System_Collections_Generic_List_ShaderTagId_* m_ShaderTagIdList;  // 0x118
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_ProfilingSampler;  // 0x120
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_DBufferClearSampler;  // 0x128
-    bool m_DecalLayers;  // 0x130
-    uint8_t _pad_0x131[0x7];
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_DBufferDepth;  // 0x138
-    Il2CppArray<::pha::game::UnityEngine_Rendering_RTHandle*>* _dBufferColorHandles_k__BackingField;  // 0x140
-    ::pha::game::UnityEngine_Rendering_RTHandle* _depthHandle_k__BackingField;  // 0x148
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DBufferRenderPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_DrawSystem;  // 0xb8
+    Il2CppObject* m_Settings;  // 0xc0
+    Il2CppObject* m_DBufferClear;  // 0xc8
+    Il2CppObject* m_FilteringSettings;  // 0xd0
+    uint8_t _pad_0xd8[0x18];
+    Il2CppObject* m_ShaderTagIdList;  // 0xf0
+    Il2CppObject* m_DBufferClearSampler;  // 0xf8
+    bool m_DecalLayers;  // 0x100
+    uint8_t _pad_0x101[0x7];
+    Il2CppObject* m_DBufferDepth;  // 0x108
+    ::pha::game::DBufferRenderPass_PassData* m_PassData;  // 0x110
+    uint8_t _pad_0x118[0x10];
+    Il2CppObject* dbufferHandles;  // 0x128
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DBufferRenderPass");
+        return klass;
+    }
+    Il2CppObject* get_dBufferColorHandles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dBufferColorHandles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dBufferColorHandles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dBufferColorHandles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_depthHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_depthHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_depthHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_depthHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_dBufferDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dBufferDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Setup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Setup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnCameraSetup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void ExecutePass(Il2CppObject* a0, ::pha::game::DBufferRenderPass_PassData* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetGlobalTextures(Il2CppObject* a0, ::pha::game::DBufferRenderPass_PassData* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalTextures", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetKeywords(Il2CppObject* a0, ::pha::game::DBufferRenderPass_PassData* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKeywords", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Clear(Il2CppObject* a0, ::pha::game::DBufferRenderPass_PassData* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void InitPassData(::pha::game::DBufferRenderPass_PassData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitPassData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* InitRendererListParams(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitRendererListParams", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void RecordRenderGraph(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordRenderGraph", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnCameraCleanup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraCleanup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DBufferRenderPass) == 0x150, "sizeof(UnityEngine_Rendering_Universal_DBufferRenderPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DBufferRenderPass, m_DrawSystem) == 0xb8, "UnityEngine_Rendering_Universal_DBufferRenderPass.m_DrawSystem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DBufferRenderPass, m_Settings) == 0xc0, "UnityEngine_Rendering_Universal_DBufferRenderPass.m_Settings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DBufferRenderPass, m_DBufferClear) == 0xc8, "UnityEngine_Rendering_Universal_DBufferRenderPass.m_DBufferClear");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DBufferRenderPass, m_FilteringSettings) == 0xd0, "UnityEngine_Rendering_Universal_DBufferRenderPass.m_FilteringSettings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DBufferRenderPass, m_ShaderTagIdList) == 0xf0, "UnityEngine_Rendering_Universal_DBufferRenderPass.m_ShaderTagIdList");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DBufferRenderPass, m_DBufferClearSampler) == 0xf8, "UnityEngine_Rendering_Universal_DBufferRenderPass.m_DBufferClearSampler");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DBufferRenderPass, m_DecalLayers) == 0x100, "UnityEngine_Rendering_Universal_DBufferRenderPass.m_DecalLayers");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DBufferRenderPass, m_DBufferDepth) == 0x108, "UnityEngine_Rendering_Universal_DBufferRenderPass.m_DBufferDepth");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DBufferRenderPass, m_PassData) == 0x110, "UnityEngine_Rendering_Universal_DBufferRenderPass.m_PassData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DBufferRenderPass, dbufferHandles) == 0x128, "UnityEngine_Rendering_Universal_DBufferRenderPass.dbufferHandles");
 
 }  // namespace pha::game

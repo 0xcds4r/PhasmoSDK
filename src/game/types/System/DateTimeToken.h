@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_DateTimeToken : ::pha::il2cpp::Il2CppObject {
-    int32_t dtt;  // 0x10
-    int32_t suffix;  // 0x14
-    int32_t num;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct System_DateTimeToken {
+    ::pha::game::DateTimeParse_DTT dtt;  // 0x0
+    Il2CppObject* suffix;  // 0x4
+    int32_t num() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.DateTimeToken");
+        return klass;
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_DateTimeToken) == 0x20, "sizeof(System_DateTimeToken)");
+static_assert(offsetof(System_DateTimeToken, dtt) == 0x0, "System_DateTimeToken.dtt");
+static_assert(offsetof(System_DateTimeToken, suffix) == 0x4, "System_DateTimeToken.suffix");
 
 }  // namespace pha::game

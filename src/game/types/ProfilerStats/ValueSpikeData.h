@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,7 +28,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_ValueSpikeData : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ProfilerStats_ValueSpikeData : ::pha::il2cpp::Il2CppObject {
     int32_t startFrame;  // 0x10
     int32_t endFrame;  // 0x14
     int32_t frameCount;  // 0x18
@@ -36,8 +38,19 @@ struct alignas(8) ProfilerStats_ValueSpikeData : ::pha::il2cpp::Il2CppObject {
     double endTime;  // 0x28
     double timeDuration;  // 0x30
     double maxValue;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.ValueSpikeData");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_ValueSpikeData) == 0x40, "sizeof(ProfilerStats_ValueSpikeData)");
+static_assert(offsetof(ProfilerStats_ValueSpikeData, startFrame) == 0x10, "ProfilerStats_ValueSpikeData.startFrame");
+static_assert(offsetof(ProfilerStats_ValueSpikeData, endFrame) == 0x14, "ProfilerStats_ValueSpikeData.endFrame");
+static_assert(offsetof(ProfilerStats_ValueSpikeData, frameCount) == 0x18, "ProfilerStats_ValueSpikeData.frameCount");
+static_assert(offsetof(ProfilerStats_ValueSpikeData, startTime) == 0x20, "ProfilerStats_ValueSpikeData.startTime");
+static_assert(offsetof(ProfilerStats_ValueSpikeData, endTime) == 0x28, "ProfilerStats_ValueSpikeData.endTime");
+static_assert(offsetof(ProfilerStats_ValueSpikeData, timeDuration) == 0x30, "ProfilerStats_ValueSpikeData.timeDuration");
+static_assert(offsetof(ProfilerStats_ValueSpikeData, maxValue) == 0x38, "ProfilerStats_ValueSpikeData.maxValue");
 
 }  // namespace pha::game

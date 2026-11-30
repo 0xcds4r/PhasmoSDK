@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Utilities_NumberHelpers : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Utilities_NumberHelpers : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Utilities.NumberHelpers");
+        return klass;
+    }
+    static int32_t AlignToMultipleOf(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AlignToMultipleOf", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int64_t AlignToMultipleOf(int64_t a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AlignToMultipleOf", {"System.Int64", "System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1);
+    }
+    static uint32_t AlignToMultipleOf(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AlignToMultipleOf", {"System.UInt32", "System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static bool Approximately(double a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Approximately", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static float IntToNormalizedFloat(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IntToNormalizedFloat", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static int32_t NormalizedFloatToInt(float a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NormalizedFloatToInt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static float UIntToNormalizedFloat(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIntToNormalizedFloat", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static uint32_t NormalizedFloatToUInt(float a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NormalizedFloatToUInt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1, a2);
+    }
+    static uint32_t RemapUIntBitsToNormalizeFloatToUIntBits(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemapUIntBitsToNormalizeFloatToUIntBits", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Utilities_NumberHelpers) == 0x10, "sizeof(UnityEngine_InputSystem_Utilities_NumberHelpers)");
+
 
 }  // namespace pha::game

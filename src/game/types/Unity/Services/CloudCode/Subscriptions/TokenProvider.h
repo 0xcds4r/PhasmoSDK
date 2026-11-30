@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudCode_Internal_Apis_CloudCode_ICloudCodeApiClient;
-struct Unity_Services_Core_Configuration_Internal_ICloudProjectId;
-
-struct alignas(8) Unity_Services_CloudCode_Subscriptions_TokenProvider : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Core_Configuration_Internal_ICloudProjectId* m_CloudProjectId;  // 0x10
-    ::pha::game::Unity_Services_CloudCode_Internal_Apis_CloudCode_ICloudCodeApiClient* m_ApiClient;  // 0x18
-    int32_t m_ProviderMode;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Subscriptions_TokenProvider : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_CloudProjectId;  // 0x10
+    Il2CppObject* m_ApiClient;  // 0x18
+    ::pha::game::TokenProvider_TokenProviderMode m_ProviderMode;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Subscriptions.TokenProvider");
+        return klass;
+    }
+    Il2CppObject* GetTokenAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTokenAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Subscriptions_TokenProvider) == 0x28, "sizeof(Unity_Services_CloudCode_Subscriptions_TokenProvider)");
+static_assert(offsetof(Unity_Services_CloudCode_Subscriptions_TokenProvider, m_CloudProjectId) == 0x10, "Unity_Services_CloudCode_Subscriptions_TokenProvider.m_CloudProjectId");
+static_assert(offsetof(Unity_Services_CloudCode_Subscriptions_TokenProvider, m_ApiClient) == 0x18, "Unity_Services_CloudCode_Subscriptions_TokenProvider.m_ApiClient");
+static_assert(offsetof(Unity_Services_CloudCode_Subscriptions_TokenProvider, m_ProviderMode) == 0x20, "Unity_Services_CloudCode_Subscriptions_TokenProvider.m_ProviderMode");
 
 }  // namespace pha::game

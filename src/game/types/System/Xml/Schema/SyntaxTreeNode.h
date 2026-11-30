@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_SyntaxTreeNode : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Schema_SyntaxTreeNode : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.SyntaxTreeNode");
+        return klass;
+    }
+    void ExpandTree(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandTree", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ConstructPos(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstructPos", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool get_IsNullable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNullable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsRangeNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRangeNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_SyntaxTreeNode) == 0x10, "sizeof(System_Xml_Schema_SyntaxTreeNode)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,149 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ComputeBuffer : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_ComputeBuffer : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ComputeBuffer");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* InitBuffer(int32_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitBuffer", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void DestroyBuffer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_stride() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stride", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SetData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalSetNativeData(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetNativeData", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void InternalSetData(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetData", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void GetData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalGetData(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetData", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    static void DestroyBuffer_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyBuffer_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_count_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_count_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t get_stride_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stride_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void InternalSetNativeData_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetNativeData_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void InternalSetData_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetData_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void InternalGetData_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetData_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ComputeBuffer) == 0x18, "sizeof(UnityEngine_ComputeBuffer)");
+static_assert(offsetof(UnityEngine_ComputeBuffer, m_Ptr) == 0x10, "UnityEngine_ComputeBuffer.m_Ptr");
 
 }  // namespace pha::game

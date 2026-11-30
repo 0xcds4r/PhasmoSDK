@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/LIV/SDK/Unity/SDKClipPlane.h"
-#include "game/types/LIV/SDK/Unity/SDKPose.h"
-#include "game/types/LIV/SDK/Unity/SDKPriority.h"
-#include "game/types/LIV/SDK/Unity/SDKTransform.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,21 +28,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LIV_SDK_Unity_SDKInputFrame {
-    ::pha::game::LIV_SDK_Unity_SDKPose pose;  // 0x0
-    uint8_t _pad_0x74[0x4];
-    ::pha::game::LIV_SDK_Unity_SDKClipPlane clipPlane;  // 0x78
-    uint8_t _pad_0xc4[0x4];
-    ::pha::game::LIV_SDK_Unity_SDKTransform stageTransform;  // 0xc8
-    uint8_t _pad_0xf4[0x4];
-    uint64_t features;  // 0xf8
-    ::pha::game::LIV_SDK_Unity_SDKClipPlane groundClipPlane;  // 0x100
-    uint8_t _pad_0x14c[0x4];
-    uint64_t frameid;  // 0x150
-    uint64_t referenceframe;  // 0x158
-    ::pha::game::LIV_SDK_Unity_SDKPriority priority;  // 0x160
+    Il2CppObject* pose;  // 0x0
+    uint8_t _pad_0x8[0x68];
+    Il2CppObject* clipPlane;  // 0x70
+    uint8_t _pad_0x78[0x44];
+    Il2CppObject* stageTransform;  // 0xbc
+    uint8_t _pad_0xc4[0x24];
+    Il2CppObject* features;  // 0xe8
+    Il2CppObject* groundClipPlane;  // 0xf0
+    uint8_t _pad_0xf8[0x48];
+    uint64_t frameid;  // 0x140
+    uint64_t referenceframe;  // 0x148
+    Il2CppObject* priority;  // 0x150
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKInputFrame");
+        return klass;
+    }
+    static Il2CppObject* get_empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void ReleaseControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseControl", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ObtainControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ObtainControl", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKInputFrame) == 0x168, "sizeof(LIV_SDK_Unity_SDKInputFrame)");
+static_assert(offsetof(LIV_SDK_Unity_SDKInputFrame, pose) == 0x0, "LIV_SDK_Unity_SDKInputFrame.pose");
+static_assert(offsetof(LIV_SDK_Unity_SDKInputFrame, clipPlane) == 0x70, "LIV_SDK_Unity_SDKInputFrame.clipPlane");
+static_assert(offsetof(LIV_SDK_Unity_SDKInputFrame, stageTransform) == 0xbc, "LIV_SDK_Unity_SDKInputFrame.stageTransform");
+static_assert(offsetof(LIV_SDK_Unity_SDKInputFrame, features) == 0xe8, "LIV_SDK_Unity_SDKInputFrame.features");
+static_assert(offsetof(LIV_SDK_Unity_SDKInputFrame, groundClipPlane) == 0xf0, "LIV_SDK_Unity_SDKInputFrame.groundClipPlane");
+static_assert(offsetof(LIV_SDK_Unity_SDKInputFrame, frameid) == 0x140, "LIV_SDK_Unity_SDKInputFrame.frameid");
+static_assert(offsetof(LIV_SDK_Unity_SDKInputFrame, referenceframe) == 0x148, "LIV_SDK_Unity_SDKInputFrame.referenceframe");
+static_assert(offsetof(LIV_SDK_Unity_SDKInputFrame, priority) == 0x150, "LIV_SDK_Unity_SDKInputFrame.priority");
 
 }  // namespace pha::game

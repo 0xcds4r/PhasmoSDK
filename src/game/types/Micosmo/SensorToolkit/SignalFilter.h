@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_GameObject_;
-
-struct alignas(8) Micosmo_SensorToolkit_SignalFilter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_GameObject_* IgnoreList;  // 0x10
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_SignalFilter : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* IgnoreList;  // 0x10
     bool EnableTagFilter;  // 0x18
     uint8_t _pad_0x19[0x7];
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* AllowedTags;  // 0x20
+    Il2CppString* AllowedTags;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.SignalFilter");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_SignalFilter) == 0x28, "sizeof(Micosmo_SensorToolkit_SignalFilter)");
+static_assert(offsetof(Micosmo_SensorToolkit_SignalFilter, IgnoreList) == 0x10, "Micosmo_SensorToolkit_SignalFilter.IgnoreList");
+static_assert(offsetof(Micosmo_SensorToolkit_SignalFilter, EnableTagFilter) == 0x18, "Micosmo_SensorToolkit_SignalFilter.EnableTagFilter");
+static_assert(offsetof(Micosmo_SensorToolkit_SignalFilter, AllowedTags) == 0x20, "Micosmo_SensorToolkit_SignalFilter.AllowedTags");
 
 }  // namespace pha::game

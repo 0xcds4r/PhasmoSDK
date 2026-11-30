@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Mathematics/float3.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,24 +28,215 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_IXRInteractable__float3_;
-struct UnityEngine_XR_Interaction_Toolkit_IXRInteractor;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Transformers_XRSocketGrabTransformer : ::pha::il2cpp::Il2CppObject {
-    bool _canProcess_k__BackingField;  // 0x10
-    uint8_t _pad_0x11[0x3];
-    float _socketSnappingRadius_k__BackingField;  // 0x14
-    int32_t _scaleMode_k__BackingField;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::Unity_Mathematics_float3 _fixedScale_k__BackingField;  // 0x20
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::Unity_Mathematics_float3 _targetBoundsSize_k__BackingField;  // 0x30
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractor* _socketInteractor_k__BackingField;  // 0x40
-    ::pha::game::System_Collections_Generic_Dictionary_IXRInteractable__float3_* m_InitialScale;  // 0x48
-    ::pha::game::System_Collections_Generic_Dictionary_IXRInteractable__float3_* m_InteractableBoundsSize;  // 0x50
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Transformers_XRSocketGrabTransformer : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x30];
+    Il2CppObject* m_InitialScale;  // 0x40
+    Il2CppObject* m_InteractableBoundsSize;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Transformers.XRSocketGrabTransformer");
+        return klass;
+    }
+    bool get_canProcess() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canProcess", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_canProcess(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_canProcess", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_socketSnappingRadius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_socketSnappingRadius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_socketSnappingRadius(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_socketSnappingRadius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_scaleMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scaleMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_scaleOnlyMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleOnlyMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_scaleOnlyMode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleOnlyMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fixedScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fixedScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fixedScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_targetBoundsSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetBoundsSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_targetBoundsSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetBoundsSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_socketInteractor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_socketInteractor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_socketInteractor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_socketInteractor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnLink(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLink", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGrab(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGrab", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGrabCountChanged(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGrabCountChanged", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Process(Il2CppObject* a0, ::pha::game::XRInteractionUpdateOrder_UpdatePhase a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static void UpdateTargetWithoutScale(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTargetWithoutScale", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void UpdateTargetWithScale(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTargetWithScale", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void OnUnlink(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUnlink", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool RegisterInteractableScale(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterInteractableScale", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* ComputeSocketTargetScale(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeSocketTargetScale", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static bool GetTargetPoseForInteractable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTargetPoseForInteractable", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static float FastCalculateRadiusOffset(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FastCalculateRadiusOffset", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3);
+    }
+    static void FastComputeNewTrackedPose(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FastComputeNewTrackedPose", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static bool IsWithinRadius(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWithinRadius", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void CalculateScaleToFit(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateScaleToFit", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRSocketGrabTransformer) == 0x58, "sizeof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRSocketGrabTransformer)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRSocketGrabTransformer, m_InitialScale) == 0x40, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRSocketGrabTransformer.m_InitialScale");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRSocketGrabTransformer, m_InteractableBoundsSize) == 0x48, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRSocketGrabTransformer.m_InteractableBoundsSize");
 
 }  // namespace pha::game

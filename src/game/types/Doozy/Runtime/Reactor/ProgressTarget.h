@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Reactor_ProgressTarget : ::pha::unity::MonoBehaviour {
-    int32_t TargetMode;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_ProgressTarget : ::pha::unity::MonoBehaviour {
+    Il2CppObject* TargetMode;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.ProgressTarget");
+        return klass;
+    }
+    ::pha::game::ProgressTarget_u__d27__d29__d35__d25__d1c__d24__d1d__d31__d27_ get_targetMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ProgressTarget_u__d27__d29__d35__d25__d1c__d24__d1d__d31__d27_>(this);
+    }
+    void set_targetMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_ProgressTarget) == 0x28, "sizeof(Doozy_Runtime_Reactor_ProgressTarget)");
+static_assert(offsetof(Doozy_Runtime_Reactor_ProgressTarget, TargetMode) == 0x20, "Doozy_Runtime_Reactor_ProgressTarget.TargetMode");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_IGroupBoxOption_;
-struct UnityEngine_UIElements_IGroupBox;
-struct UnityEngine_UIElements_IGroupBoxOption;
-
-struct alignas(8) UnityEngine_UIElements_DefaultGroupManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_IGroupBoxOption_* m_GroupOptions;  // 0x10
-    ::pha::game::UnityEngine_UIElements_IGroupBoxOption* m_SelectedOption;  // 0x18
-    ::pha::game::UnityEngine_UIElements_IGroupBox* m_GroupBox;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_DefaultGroupManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_GroupOptions;  // 0x10
+    Il2CppObject* m_SelectedOption;  // 0x18
+    Il2CppObject* m_GroupBox;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.DefaultGroupManager");
+        return klass;
+    }
+    void Init(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnOptionSelectionChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnOptionSelectionChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterOption(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterOption", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterOption(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterOption", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_DefaultGroupManager) == 0x28, "sizeof(UnityEngine_UIElements_DefaultGroupManager)");
+static_assert(offsetof(UnityEngine_UIElements_DefaultGroupManager, m_GroupOptions) == 0x10, "UnityEngine_UIElements_DefaultGroupManager.m_GroupOptions");
+static_assert(offsetof(UnityEngine_UIElements_DefaultGroupManager, m_SelectedOption) == 0x18, "UnityEngine_UIElements_DefaultGroupManager.m_SelectedOption");
+static_assert(offsetof(UnityEngine_UIElements_DefaultGroupManager, m_GroupBox) == 0x20, "UnityEngine_UIElements_DefaultGroupManager.m_GroupBox");
 
 }  // namespace pha::game

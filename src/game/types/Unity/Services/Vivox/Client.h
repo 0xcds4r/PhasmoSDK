@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,176 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Queue_IAsyncResult_;
-struct System_Uri;
-struct Unity_Services_Vivox_AudioInputDevices;
-struct Unity_Services_Vivox_AudioOutputDevices;
-struct Unity_Services_Vivox_ReadWriteDictionary_AccountId__ILoginSession__LoginSession_;
-
-struct alignas(8) Unity_Services_Vivox_Client : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Vivox_ReadWriteDictionary_AccountId__ILoginSession__LoginSession_* _loginSessions;  // 0x10
-    ::pha::game::Unity_Services_Vivox_AudioInputDevices* _inputDevices;  // 0x18
-    ::pha::game::Unity_Services_Vivox_AudioOutputDevices* _outputDevices;  // 0x20
-    ::pha::game::System_Uri* _serverUri;  // 0x28
-    ::pha::il2cpp::Il2CppString* _connectorHandle;  // 0x30
-    ::pha::game::System_Collections_Generic_Queue_IAsyncResult_* _pendingConnectorCreateRequests;  // 0x38
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_Client : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _loginSessions;  // 0x10
+    Il2CppObject* _inputDevices;  // 0x18
+    Il2CppObject* _outputDevices;  // 0x20
+    Il2CppObject* _serverUri;  // 0x28
+    Il2CppString* _connectorHandle;  // 0x30
+    Il2CppObject* _pendingConnectorCreateRequests;  // 0x38
     bool _ttsIsInitialized;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.Client");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_tokenGen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tokenGen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_tokenGen(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tokenGen", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* get_defaultRealm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultRealm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void set_defaultRealm(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultRealm", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void CheckInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckInitialized", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* InitializeAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* BeginGetConnectorHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginGetConnectorHandle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BeginGetConnectorHandle(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginGetConnectorHandle", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppString* EndGetConnectorHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndGetConnectorHandle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void RemoveLoginSession(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLoginSession", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Uninitialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Uninitialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetLoginSession(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLoginSession", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetOrCreateLoginSession(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrCreateLoginSession", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool get_Initialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Initialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_AudioInputDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AudioInputDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AudioOutputDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AudioOutputDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsAudioEchoCancellationEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAudioEchoCancellationEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetAudioEchoCancellation(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAudioEchoCancellation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void RunOnce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunOnce", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void TTSShutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TTSShutdown", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_Client) == 0x48, "sizeof(Unity_Services_Vivox_Client)");
+static_assert(offsetof(Unity_Services_Vivox_Client, _loginSessions) == 0x10, "Unity_Services_Vivox_Client._loginSessions");
+static_assert(offsetof(Unity_Services_Vivox_Client, _inputDevices) == 0x18, "Unity_Services_Vivox_Client._inputDevices");
+static_assert(offsetof(Unity_Services_Vivox_Client, _outputDevices) == 0x20, "Unity_Services_Vivox_Client._outputDevices");
+static_assert(offsetof(Unity_Services_Vivox_Client, _serverUri) == 0x28, "Unity_Services_Vivox_Client._serverUri");
+static_assert(offsetof(Unity_Services_Vivox_Client, _connectorHandle) == 0x30, "Unity_Services_Vivox_Client._connectorHandle");
+static_assert(offsetof(Unity_Services_Vivox_Client, _pendingConnectorCreateRequests) == 0x38, "Unity_Services_Vivox_Client._pendingConnectorCreateRequests");
+static_assert(offsetof(Unity_Services_Vivox_Client, _ttsIsInitialized) == 0x40, "Unity_Services_Vivox_Client._ttsIsInitialized");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/OpenXRAnalytics/InitializeEvent.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,9 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_OpenXR_OpenXRAnalytics : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_OpenXRAnalytics : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.OpenXRAnalytics");
+        return klass;
+    }
+    static bool Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void SendInitializeEvent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendInitializeEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::OpenXRAnalytics_InitializeEvent CreateInitializeEvent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInitializeEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::OpenXRAnalytics_InitializeEvent>(a0);
+    }
+    static void SendPlayerAnalytics(::pha::game::OpenXRAnalytics_InitializeEvent* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendPlayerAnalytics", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_OpenXRAnalytics) == 0x10, "sizeof(UnityEngine_XR_OpenXR_OpenXRAnalytics)");
+
 
 }  // namespace pha::game

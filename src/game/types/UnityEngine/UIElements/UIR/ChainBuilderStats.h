@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_UIR_ChainBuilderStats {
     uint32_t elementsAdded;  // 0x0
     uint32_t elementsRemoved;  // 0x4
@@ -51,9 +53,35 @@ struct UnityEngine_UIElements_UIR_ChainBuilderStats {
     uint32_t updatedMeshAllocations;  // 0x50
     uint32_t newMeshAllocations;  // 0x54
     uint32_t groupTransformElementsChanged;  // 0x58
-    uint32_t immedateRenderersActive;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.ChainBuilderStats");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_ChainBuilderStats) == 0x60, "sizeof(UnityEngine_UIElements_UIR_ChainBuilderStats)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, elementsAdded) == 0x0, "UnityEngine_UIElements_UIR_ChainBuilderStats.elementsAdded");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, elementsRemoved) == 0x4, "UnityEngine_UIElements_UIR_ChainBuilderStats.elementsRemoved");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, recursiveClipUpdates) == 0x8, "UnityEngine_UIElements_UIR_ChainBuilderStats.recursiveClipUpdates");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, recursiveClipUpdatesExpanded) == 0xc, "UnityEngine_UIElements_UIR_ChainBuilderStats.recursiveClipUpdatesExpanded");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, nonRecursiveClipUpdates) == 0x10, "UnityEngine_UIElements_UIR_ChainBuilderStats.nonRecursiveClipUpdates");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, recursiveTransformUpdates) == 0x14, "UnityEngine_UIElements_UIR_ChainBuilderStats.recursiveTransformUpdates");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, recursiveTransformUpdatesExpanded) == 0x18, "UnityEngine_UIElements_UIR_ChainBuilderStats.recursiveTransformUpdatesExpanded");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, recursiveOpacityUpdates) == 0x1c, "UnityEngine_UIElements_UIR_ChainBuilderStats.recursiveOpacityUpdates");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, recursiveOpacityUpdatesExpanded) == 0x20, "UnityEngine_UIElements_UIR_ChainBuilderStats.recursiveOpacityUpdatesExpanded");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, opacityIdUpdates) == 0x24, "UnityEngine_UIElements_UIR_ChainBuilderStats.opacityIdUpdates");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, colorUpdates) == 0x28, "UnityEngine_UIElements_UIR_ChainBuilderStats.colorUpdates");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, colorUpdatesExpanded) == 0x2c, "UnityEngine_UIElements_UIR_ChainBuilderStats.colorUpdatesExpanded");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, recursiveVisualUpdates) == 0x30, "UnityEngine_UIElements_UIR_ChainBuilderStats.recursiveVisualUpdates");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, recursiveVisualUpdatesExpanded) == 0x34, "UnityEngine_UIElements_UIR_ChainBuilderStats.recursiveVisualUpdatesExpanded");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, nonRecursiveVisualUpdates) == 0x38, "UnityEngine_UIElements_UIR_ChainBuilderStats.nonRecursiveVisualUpdates");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, dirtyProcessed) == 0x3c, "UnityEngine_UIElements_UIR_ChainBuilderStats.dirtyProcessed");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, nudgeTransformed) == 0x40, "UnityEngine_UIElements_UIR_ChainBuilderStats.nudgeTransformed");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, boneTransformed) == 0x44, "UnityEngine_UIElements_UIR_ChainBuilderStats.boneTransformed");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, skipTransformed) == 0x48, "UnityEngine_UIElements_UIR_ChainBuilderStats.skipTransformed");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, visualUpdateTransformed) == 0x4c, "UnityEngine_UIElements_UIR_ChainBuilderStats.visualUpdateTransformed");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, updatedMeshAllocations) == 0x50, "UnityEngine_UIElements_UIR_ChainBuilderStats.updatedMeshAllocations");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, newMeshAllocations) == 0x54, "UnityEngine_UIElements_UIR_ChainBuilderStats.newMeshAllocations");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ChainBuilderStats, groupTransformElementsChanged) == 0x58, "UnityEngine_UIElements_UIR_ChainBuilderStats.groupTransformElementsChanged");
 
 }  // namespace pha::game

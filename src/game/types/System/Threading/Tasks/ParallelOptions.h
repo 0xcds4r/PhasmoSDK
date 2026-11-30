@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Threading/CancellationToken.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_Tasks_TaskScheduler;
-
-struct alignas(8) System_Threading_Tasks_ParallelOptions : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_Tasks_TaskScheduler* _scheduler;  // 0x10
+#pragma pack(push, 1)
+struct System_Threading_Tasks_ParallelOptions : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _scheduler;  // 0x10
     int32_t _maxDegreeOfParallelism;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Threading_CancellationToken _cancellationToken;  // 0x20
+    Il2CppObject* _cancellationToken;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.ParallelOptions");
+        return klass;
+    }
+    Il2CppObject* get_TaskScheduler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TaskScheduler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_EffectiveTaskScheduler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EffectiveTaskScheduler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_MaxDegreeOfParallelism() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxDegreeOfParallelism", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_MaxDegreeOfParallelism(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxDegreeOfParallelism", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CancellationToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CancellationToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_EffectiveMaxConcurrencyLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EffectiveMaxConcurrencyLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_ParallelOptions) == 0x28, "sizeof(System_Threading_Tasks_ParallelOptions)");
+static_assert(offsetof(System_Threading_Tasks_ParallelOptions, _scheduler) == 0x10, "System_Threading_Tasks_ParallelOptions._scheduler");
+static_assert(offsetof(System_Threading_Tasks_ParallelOptions, _maxDegreeOfParallelism) == 0x18, "System_Threading_Tasks_ParallelOptions._maxDegreeOfParallelism");
+static_assert(offsetof(System_Threading_Tasks_ParallelOptions, _cancellationToken) == 0x20, "System_Threading_Tasks_ParallelOptions._cancellationToken");
 
 }  // namespace pha::game

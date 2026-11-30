@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MS_Internal_Xml_Cache_XPathNode;
-struct System_Collections_Generic_Dictionary_XPathNodeRef__XPathNodeRef_;
-struct System_Xml_XmlNameTable;
-
-struct alignas(8) System_Xml_XPath_XPathDocument : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::MS_Internal_Xml_Cache_XPathNode*>* pageXmlNmsp;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_XPath_XPathDocument : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* pageXmlNmsp;  // 0x10
     int32_t idxXmlNmsp;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x20
+    Il2CppObject* nameTable;  // 0x20
     bool hasLineInfo;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::System_Collections_Generic_Dictionary_XPathNodeRef__XPathNodeRef_* mapNmsp;  // 0x30
+    Il2CppObject* mapNmsp;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XPath.XPathDocument");
+        return klass;
+    }
+    Il2CppObject* get_NameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_HasLineInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasLineInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t GetXmlNamespaceNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXmlNamespaceNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t LookupNamespaces(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookupNamespaces", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XPath_XPathDocument) == 0x38, "sizeof(System_Xml_XPath_XPathDocument)");
+static_assert(offsetof(System_Xml_XPath_XPathDocument, pageXmlNmsp) == 0x10, "System_Xml_XPath_XPathDocument.pageXmlNmsp");
+static_assert(offsetof(System_Xml_XPath_XPathDocument, idxXmlNmsp) == 0x18, "System_Xml_XPath_XPathDocument.idxXmlNmsp");
+static_assert(offsetof(System_Xml_XPath_XPathDocument, nameTable) == 0x20, "System_Xml_XPath_XPathDocument.nameTable");
+static_assert(offsetof(System_Xml_XPath_XPathDocument, hasLineInfo) == 0x28, "System_Xml_XPath_XPathDocument.hasLineInfo");
+static_assert(offsetof(System_Xml_XPath_XPathDocument, mapNmsp) == 0x30, "System_Xml_XPath_XPathDocument.mapNmsp");
 
 }  // namespace pha::game

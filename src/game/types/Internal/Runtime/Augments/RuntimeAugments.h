@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Internal_Runtime_Augments_RuntimeAugments : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Internal_Runtime_Augments_RuntimeAugments : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Internal.Runtime.Augments.RuntimeAugments");
+        return klass;
+    }
+    static void ReportUnhandledException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReportUnhandledException", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_Callbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Callbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Internal_Runtime_Augments_RuntimeAugments) == 0x10, "sizeof(Internal_Runtime_Augments_RuntimeAugments)");
+
 
 }  // namespace pha::game

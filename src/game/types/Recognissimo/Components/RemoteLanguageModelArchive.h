@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Recognissimo_Components_RemoteLanguageModelArchive {
-    int32_t language;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::il2cpp::Il2CppString* url;  // 0x8
-    ::pha::il2cpp::Il2CppString* entry;  // 0x10
+    Il2CppObject* language;  // 0x0
+    Il2CppString* url;  // 0x8
+    Il2CppString* entry;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.Components.RemoteLanguageModelArchive");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_Components_RemoteLanguageModelArchive) == 0x18, "sizeof(Recognissimo_Components_RemoteLanguageModelArchive)");
+static_assert(offsetof(Recognissimo_Components_RemoteLanguageModelArchive, language) == 0x0, "Recognissimo_Components_RemoteLanguageModelArchive.language");
+static_assert(offsetof(Recognissimo_Components_RemoteLanguageModelArchive, url) == 0x8, "Recognissimo_Components_RemoteLanguageModelArchive.url");
+static_assert(offsetof(Recognissimo_Components_RemoteLanguageModelArchive, entry) == 0x10, "Recognissimo_Components_RemoteLanguageModelArchive.entry");
 
 }  // namespace pha::game

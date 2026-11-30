@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,225 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_InputDevices : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_InputDevices : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.InputDevices");
+        return klass;
+    }
+    static Il2CppObject* GetDeviceAtXRNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceAtXRNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void GetDevices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDevices", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetDevicesWithCharacteristics(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDevicesWithCharacteristics", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void add_deviceConnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_deviceConnected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_deviceConnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_deviceConnected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_deviceDisconnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_deviceDisconnected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_deviceDisconnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_deviceDisconnected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_deviceConfigChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_deviceConfigChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_deviceConfigChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_deviceConfigChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InvokeConnectionEvent(uint64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeConnectionEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetDevices_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDevices_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool SendHapticImpulse(uint64_t a0, uint32_t a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendHapticImpulse", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool TryGetHapticCapabilities(uint64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetHapticCapabilities", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool TryGetFeatureValue_bool(uint64_t a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFeatureValue_bool", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetFeatureValue_UInt32(uint64_t a0, Il2CppString* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFeatureValue_UInt32", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetFeatureValue_float(uint64_t a0, Il2CppString* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFeatureValue_float", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetFeatureValue_Vector2f(uint64_t a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFeatureValue_Vector2f", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetFeatureValue_Vector3f(uint64_t a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFeatureValue_Vector3f", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetFeatureValue_Quaternionf(uint64_t a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFeatureValue_Quaternionf", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool IsDeviceValid(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDeviceValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* GetDeviceName(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* GetDeviceCharacteristics(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceCharacteristics", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void GetDevices_Internal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDevices_Internal_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool TryGetFeatureValue_bool_Injected(uint64_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFeatureValue_bool_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetFeatureValue_UInt32_Injected(uint64_t a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFeatureValue_UInt32_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetFeatureValue_float_Injected(uint64_t a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFeatureValue_float_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetFeatureValue_Vector2f_Injected(uint64_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFeatureValue_Vector2f_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetFeatureValue_Vector3f_Injected(uint64_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFeatureValue_Vector3f_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetFeatureValue_Quaternionf_Injected(uint64_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFeatureValue_Quaternionf_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void GetDeviceName_Injected(uint64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceName_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_InputDevices) == 0x10, "sizeof(UnityEngine_XR_InputDevices)");
+
 
 }  // namespace pha::game

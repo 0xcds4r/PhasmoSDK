@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_SO_NavigationCamera;
-
-struct alignas(8) MeshCombineStudio_NavigationCamera : ::pha::unity::MonoBehaviour {
-    ::pha::game::MeshCombineStudio_SO_NavigationCamera* data;  // 0x20
-    ::pha::unity::Quaternion rot;  // 0x28
-    ::pha::unity::Vector3 currentSpeed;  // 0x38
+#pragma pack(push, 1)
+struct MeshCombineStudio_NavigationCamera : ::pha::unity::MonoBehaviour {
+    Il2CppObject* data;  // 0x20
+    Il2CppObject* rot;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* currentSpeed;  // 0x38
+    uint8_t _pad_0x40[0x4];
     float tStamp;  // 0x44
     float deltaTime;  // 0x48
-    ::pha::unity::Vector3 startPosition;  // 0x4c
-    ::pha::unity::Vector3 position;  // 0x58
-    ::pha::unity::Quaternion startRotation;  // 0x64
+    Il2CppObject* startPosition;  // 0x4c
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* position;  // 0x58
+    uint8_t _pad_0x60[0x4];
+    Il2CppObject* startRotation;  // 0x64
+    uint8_t _pad_0x6c[0x8];
     float scrollWheel;  // 0x74
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.NavigationCamera");
+        return klass;
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetCam() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCam", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RestoreCam() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreCam", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_NavigationCamera) == 0x78, "sizeof(MeshCombineStudio_NavigationCamera)");
+static_assert(offsetof(MeshCombineStudio_NavigationCamera, data) == 0x20, "MeshCombineStudio_NavigationCamera.data");
+static_assert(offsetof(MeshCombineStudio_NavigationCamera, rot) == 0x28, "MeshCombineStudio_NavigationCamera.rot");
+static_assert(offsetof(MeshCombineStudio_NavigationCamera, currentSpeed) == 0x38, "MeshCombineStudio_NavigationCamera.currentSpeed");
+static_assert(offsetof(MeshCombineStudio_NavigationCamera, tStamp) == 0x44, "MeshCombineStudio_NavigationCamera.tStamp");
+static_assert(offsetof(MeshCombineStudio_NavigationCamera, deltaTime) == 0x48, "MeshCombineStudio_NavigationCamera.deltaTime");
+static_assert(offsetof(MeshCombineStudio_NavigationCamera, startPosition) == 0x4c, "MeshCombineStudio_NavigationCamera.startPosition");
+static_assert(offsetof(MeshCombineStudio_NavigationCamera, position) == 0x58, "MeshCombineStudio_NavigationCamera.position");
+static_assert(offsetof(MeshCombineStudio_NavigationCamera, startRotation) == 0x64, "MeshCombineStudio_NavigationCamera.startRotation");
+static_assert(offsetof(MeshCombineStudio_NavigationCamera, scrollWheel) == 0x74, "MeshCombineStudio_NavigationCamera.scrollWheel");
 
 }  // namespace pha::game

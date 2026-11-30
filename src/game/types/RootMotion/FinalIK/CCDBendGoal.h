@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_CCDIK;
-
-struct alignas(8) RootMotion_FinalIK_CCDBendGoal : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_CCDIK* ik;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_CCDBendGoal : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
     float weight;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.CCDBendGoal");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BeforeIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeforeIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_CCDBendGoal) == 0x30, "sizeof(RootMotion_FinalIK_CCDBendGoal)");
+static_assert(offsetof(RootMotion_FinalIK_CCDBendGoal, ik) == 0x20, "RootMotion_FinalIK_CCDBendGoal.ik");
+static_assert(offsetof(RootMotion_FinalIK_CCDBendGoal, weight) == 0x28, "RootMotion_FinalIK_CCDBendGoal.weight");
 
 }  // namespace pha::game

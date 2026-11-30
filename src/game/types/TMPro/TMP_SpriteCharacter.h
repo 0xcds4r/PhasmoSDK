@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_TMP_SpriteCharacter : ::pha::game::TMPro_TMP_TextElement {
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x30
-    int32_t m_HashCode;  // 0x38
-    uint8_t _tail_0x3c[0x4];
+#pragma pack(push, 1)
+struct TMPro_TMP_SpriteCharacter : ::pha::game::TMPro_TMP_TextElement {
+    Il2CppString* m_Name;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_SpriteCharacter");
+        return klass;
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_SpriteCharacter) == 0x40, "sizeof(TMPro_TMP_SpriteCharacter)");
+static_assert(offsetof(TMPro_TMP_SpriteCharacter, m_Name) == 0x30, "TMPro_TMP_SpriteCharacter.m_Name");
 
 }  // namespace pha::game

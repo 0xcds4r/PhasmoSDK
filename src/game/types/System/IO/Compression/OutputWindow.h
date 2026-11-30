@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_OutputWindow : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* _window;  // 0x10
+#pragma pack(push, 1)
+struct System_IO_Compression_OutputWindow : ::pha::il2cpp::Il2CppObject {
+    uint8_t _window;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t _end;  // 0x18
     int32_t _bytesUsed;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.OutputWindow");
+        return klass;
+    }
+    void Write(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteLengthDistance(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLengthDistance", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t CopyFrom(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t get_FreeBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FreeBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_AvailableBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AvailableBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t CopyTo(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_OutputWindow) == 0x20, "sizeof(System_IO_Compression_OutputWindow)");
+static_assert(offsetof(System_IO_Compression_OutputWindow, _window) == 0x10, "System_IO_Compression_OutputWindow._window");
+static_assert(offsetof(System_IO_Compression_OutputWindow, _end) == 0x18, "System_IO_Compression_OutputWindow._end");
+static_assert(offsetof(System_IO_Compression_OutputWindow, _bytesUsed) == 0x1c, "System_IO_Compression_OutputWindow._bytesUsed");
 
 }  // namespace pha::game

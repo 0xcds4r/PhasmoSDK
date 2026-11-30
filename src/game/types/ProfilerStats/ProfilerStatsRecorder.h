@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,8 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/ProfilerStats/BaseRecorder.h"
-#include "game/types/Unity/Profiling/LowLevel/Unsafe/ProfilerRecorderDescription.h"
-#include "game/types/Unity/Profiling/ProfilerRecorder.h"
 
 namespace pha::game {
 
@@ -31,13 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_ProfilerStatsRecorder : ::pha::game::ProfilerStats_BaseRecorder {
-    bool _Initialized_k__BackingField;  // 0x88
-    uint8_t _pad_0x89[0x7];
-    ::pha::game::Unity_Profiling_ProfilerRecorder _profilerRecorder;  // 0x90
-    ::pha::game::Unity_Profiling_LowLevel_Unsafe_ProfilerRecorderDescription _profilerRecorderDescription;  // 0x98
+#pragma pack(push, 1)
+struct ProfilerStats_ProfilerStatsRecorder : ::pha::game::ProfilerStats_BaseRecorder {
+    uint8_t _pad_0x60[0x30];
+    Il2CppObject* _profilerRecorder;  // 0x90
+    Il2CppObject* _profilerRecorderDescription;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.ProfilerStatsRecorder");
+        return klass;
+    }
+    bool get_Initialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Initialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SampleValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SampleValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_ProfilerStatsRecorder) == 0xb0, "sizeof(ProfilerStats_ProfilerStatsRecorder)");
+static_assert(offsetof(ProfilerStats_ProfilerStatsRecorder, _profilerRecorder) == 0x90, "ProfilerStats_ProfilerStatsRecorder._profilerRecorder");
+static_assert(offsetof(ProfilerStats_ProfilerStatsRecorder, _profilerRecorderDescription) == 0x98, "ProfilerStats_ProfilerStatsRecorder._profilerRecorderDescription");
 
 }  // namespace pha::game

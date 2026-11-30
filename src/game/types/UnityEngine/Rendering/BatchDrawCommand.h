@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/BatchID.h"
-#include "game/types/UnityEngine/Rendering/BatchMaterialID.h"
-#include "game/types/UnityEngine/Rendering/BatchMeshID.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,20 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_BatchDrawCommand : ::pha::il2cpp::Il2CppObject {
-    uint32_t visibleOffset;  // 0x10
-    uint32_t visibleCount;  // 0x14
-    ::pha::game::UnityEngine_Rendering_BatchID batchID;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_Rendering_BatchMaterialID materialID;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_Rendering_BatchMeshID meshID;  // 0x28
-    uint16_t submeshIndex;  // 0x2c
-    uint16_t splitVisibilityMask;  // 0x2e
-    int32_t flags;  // 0x30
-    int32_t sortingPosition;  // 0x34
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_BatchDrawCommand {
+    Il2CppObject* flags;  // 0x0
+    Il2CppObject* batchID() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* materialID;  // 0x8
+    uint16_t splitVisibilityMask() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    uint16_t lightmapIndex() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xe, sizeof(value)); return value; }
+    int32_t sortingPosition;  // 0x10
+    uint32_t visibleOffset;  // 0x14
+    uint32_t visibleCount;  // 0x18
+    Il2CppObject* meshID;  // 0x1c
+    uint16_t submeshIndex() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    uint16_t unusedPadding2() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x22, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BatchDrawCommand");
+        return klass;
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BatchDrawCommand) == 0x38, "sizeof(UnityEngine_Rendering_BatchDrawCommand)");
+static_assert(offsetof(UnityEngine_Rendering_BatchDrawCommand, flags) == 0x0, "UnityEngine_Rendering_BatchDrawCommand.flags");
+static_assert(offsetof(UnityEngine_Rendering_BatchDrawCommand, materialID) == 0x8, "UnityEngine_Rendering_BatchDrawCommand.materialID");
+static_assert(offsetof(UnityEngine_Rendering_BatchDrawCommand, sortingPosition) == 0x10, "UnityEngine_Rendering_BatchDrawCommand.sortingPosition");
+static_assert(offsetof(UnityEngine_Rendering_BatchDrawCommand, visibleOffset) == 0x14, "UnityEngine_Rendering_BatchDrawCommand.visibleOffset");
+static_assert(offsetof(UnityEngine_Rendering_BatchDrawCommand, visibleCount) == 0x18, "UnityEngine_Rendering_BatchDrawCommand.visibleCount");
+static_assert(offsetof(UnityEngine_Rendering_BatchDrawCommand, meshID) == 0x1c, "UnityEngine_Rendering_BatchDrawCommand.meshID");
 
 }  // namespace pha::game

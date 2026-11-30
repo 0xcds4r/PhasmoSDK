@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Net_Security_BufferOffsetSize : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* Buffer;  // 0x10
+#pragma pack(push, 1)
+struct Mono_Net_Security_BufferOffsetSize : ::pha::il2cpp::Il2CppObject {
+    uint8_t Buffer;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t Offset;  // 0x18
     int32_t Size;  // 0x1c
     int32_t TotalBytes;  // 0x20
     bool Complete;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Net.Security.BufferOffsetSize");
+        return klass;
+    }
+    int32_t get_EndOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EndOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Remaining() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Remaining", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x25[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Net_Security_BufferOffsetSize) == 0x28, "sizeof(Mono_Net_Security_BufferOffsetSize)");
+static_assert(offsetof(Mono_Net_Security_BufferOffsetSize, Buffer) == 0x10, "Mono_Net_Security_BufferOffsetSize.Buffer");
+static_assert(offsetof(Mono_Net_Security_BufferOffsetSize, Offset) == 0x18, "Mono_Net_Security_BufferOffsetSize.Offset");
+static_assert(offsetof(Mono_Net_Security_BufferOffsetSize, Size) == 0x1c, "Mono_Net_Security_BufferOffsetSize.Size");
+static_assert(offsetof(Mono_Net_Security_BufferOffsetSize, TotalBytes) == 0x20, "Mono_Net_Security_BufferOffsetSize.TotalBytes");
+static_assert(offsetof(Mono_Net_Security_BufferOffsetSize, Complete) == 0x24, "Mono_Net_Security_BufferOffsetSize.Complete");
 
 }  // namespace pha::game

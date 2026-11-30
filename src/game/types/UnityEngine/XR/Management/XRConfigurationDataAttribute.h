@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Management_XRConfigurationDataAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _displayName_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _buildSettingsKey_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_XR_Management_XRConfigurationDataAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _displayName_k__BackingField;  // 0x10
+    Il2CppString* _buildSettingsKey_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Management.XRConfigurationDataAttribute");
+        return klass;
+    }
+    Il2CppString* get_displayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_displayName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_buildSettingsKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_buildSettingsKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_buildSettingsKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_buildSettingsKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Management_XRConfigurationDataAttribute) == 0x20, "sizeof(UnityEngine_XR_Management_XRConfigurationDataAttribute)");
+
 
 }  // namespace pha::game

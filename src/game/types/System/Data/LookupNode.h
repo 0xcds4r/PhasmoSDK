@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataColumn;
-struct System_Data_DataRelation;
-
-struct alignas(8) System_Data_LookupNode : ::pha::game::System_Data_ExpressionNode {
-    ::pha::il2cpp::Il2CppString* _relationName;  // 0x18
-    ::pha::il2cpp::Il2CppString* _columnName;  // 0x20
-    ::pha::game::System_Data_DataColumn* _column;  // 0x28
-    ::pha::game::System_Data_DataRelation* _relation;  // 0x30
+#pragma pack(push, 1)
+struct System_Data_LookupNode : ::pha::game::System_Data_ExpressionNode {
+    Il2CppString* _relationName;  // 0x18
+    Il2CppString* _columnName;  // 0x20
+    Il2CppObject* _column;  // 0x28
+    Il2CppObject* _relation;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.LookupNode");
+        return klass;
+    }
+    void Bind(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Eval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Eval(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Eval(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsConstant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsConstant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTableConstant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTableConstant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasLocalAggregate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasLocalAggregate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasRemoteAggregate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasRemoteAggregate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool DependsOn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DependsOn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* Optimize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Optimize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_LookupNode) == 0x38, "sizeof(System_Data_LookupNode)");
+static_assert(offsetof(System_Data_LookupNode, _relationName) == 0x18, "System_Data_LookupNode._relationName");
+static_assert(offsetof(System_Data_LookupNode, _columnName) == 0x20, "System_Data_LookupNode._columnName");
+static_assert(offsetof(System_Data_LookupNode, _column) == 0x28, "System_Data_LookupNode._column");
+static_assert(offsetof(System_Data_LookupNode, _relation) == 0x30, "System_Data_LookupNode._relation");
 
 }  // namespace pha::game

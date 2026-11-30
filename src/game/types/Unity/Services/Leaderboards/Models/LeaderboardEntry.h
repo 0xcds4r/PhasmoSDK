@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,17 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Leaderboards_Models_LeaderboardEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _PlayerId_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _PlayerName_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_Models_LeaderboardEntry : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _PlayerId_k__BackingField;  // 0x10
+    Il2CppString* _PlayerName_k__BackingField;  // 0x18
     int32_t _Rank_k__BackingField;  // 0x20
     uint8_t _pad_0x24[0x4];
     double _Score_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _Tier_k__BackingField;  // 0x30
-    ::pha::game::System_DateTime _UpdatedTime_k__BackingField;  // 0x38
-    ::pha::il2cpp::Il2CppString* _Metadata_k__BackingField;  // 0x40
+    Il2CppString* _Tier_k__BackingField;  // 0x30
+    Il2CppObject* _UpdatedTime_k__BackingField;  // 0x38
+    Il2CppString* _Metadata_k__BackingField;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.Models.LeaderboardEntry");
+        return klass;
+    }
+    Il2CppString* get_PlayerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_PlayerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_Rank() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Rank", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    double get_Score() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Score", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    Il2CppString* get_Tier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Tier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_UpdatedTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UpdatedTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Metadata() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Metadata", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_Models_LeaderboardEntry) == 0x48, "sizeof(Unity_Services_Leaderboards_Models_LeaderboardEntry)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_AimIK;
-struct RootMotion_FinalIK_AimPoser;
-struct RootMotion_FinalIK_AimPoser_Pose;
-struct RootMotion_FinalIK_LookAtIK;
-struct UnityEngine_Animator;
+struct AimPoser_Pose;
 
-struct alignas(8) RootMotion_Demos_SimpleAimingSystem : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_AimPoser* aimPoser;  // 0x20
-    ::pha::game::RootMotion_FinalIK_AimIK* aim;  // 0x28
-    ::pha::game::RootMotion_FinalIK_LookAtIK* lookAt;  // 0x30
-    ::pha::game::UnityEngine_Animator* animator;  // 0x38
+#pragma pack(push, 1)
+struct RootMotion_Demos_SimpleAimingSystem : ::pha::unity::MonoBehaviour {
+    Il2CppObject* aimPoser;  // 0x20
+    Il2CppObject* aim;  // 0x28
+    Il2CppObject* lookAt;  // 0x30
+    Il2CppObject* animator;  // 0x38
     float crossfadeTime;  // 0x40
     float minAimDistance;  // 0x44
-    ::pha::game::RootMotion_FinalIK_AimPoser_Pose* aimPose;  // 0x48
-    ::pha::game::RootMotion_FinalIK_AimPoser_Pose* lastPose;  // 0x50
+    ::pha::game::AimPoser_Pose* aimPose;  // 0x48
+    ::pha::game::AimPoser_Pose* lastPose;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.SimpleAimingSystem");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Pose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LimitAimTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LimitAimTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DirectCrossFade(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DirectCrossFade", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_SimpleAimingSystem) == 0x58, "sizeof(RootMotion_Demos_SimpleAimingSystem)");
+static_assert(offsetof(RootMotion_Demos_SimpleAimingSystem, aimPoser) == 0x20, "RootMotion_Demos_SimpleAimingSystem.aimPoser");
+static_assert(offsetof(RootMotion_Demos_SimpleAimingSystem, aim) == 0x28, "RootMotion_Demos_SimpleAimingSystem.aim");
+static_assert(offsetof(RootMotion_Demos_SimpleAimingSystem, lookAt) == 0x30, "RootMotion_Demos_SimpleAimingSystem.lookAt");
+static_assert(offsetof(RootMotion_Demos_SimpleAimingSystem, animator) == 0x38, "RootMotion_Demos_SimpleAimingSystem.animator");
+static_assert(offsetof(RootMotion_Demos_SimpleAimingSystem, crossfadeTime) == 0x40, "RootMotion_Demos_SimpleAimingSystem.crossfadeTime");
+static_assert(offsetof(RootMotion_Demos_SimpleAimingSystem, minAimDistance) == 0x44, "RootMotion_Demos_SimpleAimingSystem.minAimDistance");
+static_assert(offsetof(RootMotion_Demos_SimpleAimingSystem, aimPose) == 0x48, "RootMotion_Demos_SimpleAimingSystem.aimPose");
+static_assert(offsetof(RootMotion_Demos_SimpleAimingSystem, lastPose) == 0x50, "RootMotion_Demos_SimpleAimingSystem.lastPose");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,125 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_CanvasTracker__CanvasOptimizer_CanvasState_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer : ::pha::unity::MonoBehaviour {
     float m_RayPositionIgnoreAngle;  // 0x20
     float m_RayFacingIgnoreAngle;  // 0x24
     float m_RayPositionIgnoreDistance;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::unity::Camera* m_CullingCamera;  // 0x30
-    ::pha::unity::Transform* m_CullingCameraTransform;  // 0x38
-    ::pha::game::System_Collections_Generic_Dictionary_CanvasTracker__CanvasOptimizer_CanvasState_* m_CanvasTrackers;  // 0x40
+    Il2CppObject* m_CullingCamera;  // 0x30
+    Il2CppObject* m_CullingCameraTransform;  // 0x38
+    Il2CppObject* m_CanvasTrackers;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.CanvasOptimizer");
+        return klass;
+    }
+    float get_rayPositionIgnoreAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rayPositionIgnoreAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_rayPositionIgnoreAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rayPositionIgnoreAngle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_rayFacingIgnoreAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rayFacingIgnoreAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_rayFacingIgnoreAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rayFacingIgnoreAngle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_rayPositionIgnoreDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rayPositionIgnoreDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_rayPositionIgnoreDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rayPositionIgnoreDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterCanvas(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCanvas", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterCanvas(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterCanvas", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* InitializeCanvasTracking(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeCanvasTracking", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void CheckForNestedCanvasChanges() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForNestedCanvasChanges", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckForOutOfViewCanvases() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForOutOfViewCanvases", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FindCullingCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindCullingCamera", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer) == 0x48, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer, m_RayPositionIgnoreAngle) == 0x20, "UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer.m_RayPositionIgnoreAngle");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer, m_RayFacingIgnoreAngle) == 0x24, "UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer.m_RayFacingIgnoreAngle");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer, m_RayPositionIgnoreDistance) == 0x28, "UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer.m_RayPositionIgnoreDistance");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer, m_CullingCamera) == 0x30, "UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer.m_CullingCamera");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer, m_CullingCameraTransform) == 0x38, "UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer.m_CullingCameraTransform");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer, m_CanvasTrackers) == 0x40, "UnityEngine_XR_Interaction_Toolkit_UI_CanvasOptimizer.m_CanvasTrackers");
 
 }  // namespace pha::game

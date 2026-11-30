@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VLB_EffectAbstractBase;
-
-struct alignas(8) VLB_EffectFromProfile : ::pha::unity::MonoBehaviour {
-    ::pha::game::VLB_EffectAbstractBase* m_EffectProfile;  // 0x20
-    ::pha::game::VLB_EffectAbstractBase* m_EffectInstance;  // 0x28
+#pragma pack(push, 1)
+struct VLB_EffectFromProfile : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_EffectProfile;  // 0x20
+    Il2CppObject* m_EffectInstance;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.EffectFromProfile");
+        return klass;
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_effectProfile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_effectProfile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_effectProfile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_effectProfile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitInstanceFromProfile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitInstanceFromProfile", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_EffectFromProfile) == 0x30, "sizeof(VLB_EffectFromProfile)");
+static_assert(offsetof(VLB_EffectFromProfile, m_EffectProfile) == 0x20, "VLB_EffectFromProfile.m_EffectProfile");
+static_assert(offsetof(VLB_EffectFromProfile, m_EffectInstance) == 0x28, "VLB_EffectFromProfile.m_EffectInstance");
 
 }  // namespace pha::game

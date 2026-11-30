@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,422 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_SqlTypes_SqlDecimal : ::pha::il2cpp::Il2CppObject {
-    uint8_t _bStatus;  // 0x10
-    uint8_t _bLen;  // 0x11
-    uint8_t _bPrec;  // 0x12
-    uint8_t _bScale;  // 0x13
-    uint32_t _data1;  // 0x14
-    uint32_t _data2;  // 0x18
-    uint32_t _data3;  // 0x1c
-    uint32_t _data4;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct System_Data_SqlTypes_SqlDecimal {
+    uint8_t _bStatus;  // 0x0
+    uint8_t _bLen;  // 0x1
+    uint8_t _bPrec;  // 0x2
+    uint8_t _bScale;  // 0x3
+    uint32_t _data1;  // 0x4
+    uint32_t _data2;  // 0x8
+    uint32_t _data3;  // 0xc
+    uint32_t _data4;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.SqlTypes.SqlDecimal");
+        return klass;
+    }
+    uint8_t CalculatePrecision() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculatePrecision", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    bool VerifyPrecision(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyPrecision", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_IsNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsPositive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPositive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetPositive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPositive", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetSignBit(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSignBit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_Scale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Scale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    int32_t get_Data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    double ToDouble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDouble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    Il2CppObject* ToDecimal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDecimal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* op_Implicit(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_UnaryNegation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_UnaryNegation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Addition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Addition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_Subtraction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Subtraction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_Multiply(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Multiply", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_Division(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Division", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void ZeroToMaxLen(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ZeroToMaxLen", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    bool FZero() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FZero", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool FGt10_38() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FGt10_38", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool FGt10_38(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FGt10_38", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static uint8_t BGetPrecUI4(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BGetPrecUI4", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static uint8_t BGetPrecUI8(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BGetPrecUI8", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    void AddULong(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddULong", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MultByULong(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MultByULong", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t DivByULong(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DivByULong", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    void AdjustScale(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdjustScale", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t LAbsCmp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LAbsCmp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static void MpMove(uint32_t a0, int32_t a1, uint32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MpMove", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void MpSet(uint32_t a0, int32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MpSet", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void MpNormalize(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MpNormalize", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void MpMul1(uint32_t a0, int32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MpMul1", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void MpDiv1(uint32_t a0, int32_t a1, uint32_t a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MpDiv1", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static uint64_t DWL(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DWL", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1);
+    }
+    static uint32_t HI(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HI", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t LO(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LO", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static void MpDiv(uint32_t a0, int32_t a1, uint32_t a2, int32_t a3, uint32_t a4, int32_t a5, uint32_t a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MpDiv", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    Il2CppObject* CompareNm(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareNm", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void CheckValidPrecScale(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckValidPrecScale", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_LessThan(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_LessThan", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_GreaterThan(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_GreaterThan", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* LessThan(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LessThan", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GreaterThan(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GreaterThan", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* ToSqlDouble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToSqlDouble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ToSqlInt64() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToSqlInt64", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ToSqlMoney() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToSqlMoney", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static char16_t ChFromDigit(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChFromDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    void StoreFromWorkingArray(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreFromWorkingArray", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetToZero() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToZero", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareTo", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* GetXsdType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXsdType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_SqlTypes_SqlDecimal) == 0x28, "sizeof(System_Data_SqlTypes_SqlDecimal)");
+static_assert(offsetof(System_Data_SqlTypes_SqlDecimal, _bStatus) == 0x0, "System_Data_SqlTypes_SqlDecimal._bStatus");
+static_assert(offsetof(System_Data_SqlTypes_SqlDecimal, _bLen) == 0x1, "System_Data_SqlTypes_SqlDecimal._bLen");
+static_assert(offsetof(System_Data_SqlTypes_SqlDecimal, _bPrec) == 0x2, "System_Data_SqlTypes_SqlDecimal._bPrec");
+static_assert(offsetof(System_Data_SqlTypes_SqlDecimal, _bScale) == 0x3, "System_Data_SqlTypes_SqlDecimal._bScale");
+static_assert(offsetof(System_Data_SqlTypes_SqlDecimal, _data1) == 0x4, "System_Data_SqlTypes_SqlDecimal._data1");
+static_assert(offsetof(System_Data_SqlTypes_SqlDecimal, _data2) == 0x8, "System_Data_SqlTypes_SqlDecimal._data2");
+static_assert(offsetof(System_Data_SqlTypes_SqlDecimal, _data3) == 0xc, "System_Data_SqlTypes_SqlDecimal._data3");
+static_assert(offsetof(System_Data_SqlTypes_SqlDecimal, _data4) == 0x10, "System_Data_SqlTypes_SqlDecimal._data4");
 
 }  // namespace pha::game

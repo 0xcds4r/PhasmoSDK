@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,187 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Attribute;
-struct System_ComponentModel_AttributeCollection;
-
-struct alignas(8) System_ComponentModel_MemberDescriptor : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    ::pha::il2cpp::Il2CppString* displayName;  // 0x18
+#pragma pack(push, 1)
+struct System_ComponentModel_MemberDescriptor : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* name;  // 0x10
+    Il2CppString* displayName;  // 0x18
     int32_t nameHash;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_ComponentModel_AttributeCollection* attributeCollection;  // 0x28
-    Il2CppArray<::pha::game::System_Attribute*>* attributes;  // 0x30
-    Il2CppArray<::pha::game::System_Attribute*>* originalAttributes;  // 0x38
+    Il2CppObject* attributeCollection;  // 0x28
+    Il2CppObject* attributes;  // 0x30
+    Il2CppObject* originalAttributes;  // 0x38
     bool attributesFiltered;  // 0x40
     bool attributesFilled;  // 0x41
     uint8_t _pad_0x42[0x2];
     int32_t metadataVersion;  // 0x44
-    ::pha::il2cpp::Il2CppString* category;  // 0x48
-    ::pha::il2cpp::Il2CppString* description;  // 0x50
+    Il2CppString* category;  // 0x48
+    Il2CppString* description;  // 0x50
     Il2CppObject* lockCookie;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.MemberDescriptor");
+        return klass;
+    }
+    Il2CppObject* get_AttributeArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttributeArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AttributeArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AttributeArray", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Attributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Attributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Category() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Category", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Description() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Description", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsBrowsable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsBrowsable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_NameHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_DesignTimeOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DesignTimeOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_DisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisplayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void CheckAttributesValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckAttributesValid", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateAttributeCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAttributeCollection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void FillAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillAttributes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FilterAttributesIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FilterAttributesIfNeeded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* FindMethod(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindMethod", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* FindMethod(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindMethod", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetInvocationTarget(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInvocationTarget", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* GetSite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSite", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetInvokee(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInvokee", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_MemberDescriptor) == 0x60, "sizeof(System_ComponentModel_MemberDescriptor)");
+static_assert(offsetof(System_ComponentModel_MemberDescriptor, name) == 0x10, "System_ComponentModel_MemberDescriptor.name");
+static_assert(offsetof(System_ComponentModel_MemberDescriptor, displayName) == 0x18, "System_ComponentModel_MemberDescriptor.displayName");
+static_assert(offsetof(System_ComponentModel_MemberDescriptor, nameHash) == 0x20, "System_ComponentModel_MemberDescriptor.nameHash");
+static_assert(offsetof(System_ComponentModel_MemberDescriptor, attributeCollection) == 0x28, "System_ComponentModel_MemberDescriptor.attributeCollection");
+static_assert(offsetof(System_ComponentModel_MemberDescriptor, attributes) == 0x30, "System_ComponentModel_MemberDescriptor.attributes");
+static_assert(offsetof(System_ComponentModel_MemberDescriptor, originalAttributes) == 0x38, "System_ComponentModel_MemberDescriptor.originalAttributes");
+static_assert(offsetof(System_ComponentModel_MemberDescriptor, attributesFiltered) == 0x40, "System_ComponentModel_MemberDescriptor.attributesFiltered");
+static_assert(offsetof(System_ComponentModel_MemberDescriptor, attributesFilled) == 0x41, "System_ComponentModel_MemberDescriptor.attributesFilled");
+static_assert(offsetof(System_ComponentModel_MemberDescriptor, metadataVersion) == 0x44, "System_ComponentModel_MemberDescriptor.metadataVersion");
+static_assert(offsetof(System_ComponentModel_MemberDescriptor, category) == 0x48, "System_ComponentModel_MemberDescriptor.category");
+static_assert(offsetof(System_ComponentModel_MemberDescriptor, description) == 0x50, "System_ComponentModel_MemberDescriptor.description");
+static_assert(offsetof(System_ComponentModel_MemberDescriptor, lockCookie) == 0x58, "System_ComponentModel_MemberDescriptor.lockCookie");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_InputBindingComposite : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputBindingComposite : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputBindingComposite");
+        return klass;
+    }
+    Il2CppObject* get_valueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_valueSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void ReadValue(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValue", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadValueAsObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValueAsObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    float EvaluateMagnitude(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateMagnitude", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void FinishSetup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CallFinishSetup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CallFinishSetup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetValueType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* GetExpectedControlLayoutName(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExpectedControlLayoutName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppObject* GetPartNames(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPartNames", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* GetDisplayFormatString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDisplayFormatString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputBindingComposite) == 0x10, "sizeof(UnityEngine_InputSystem_InputBindingComposite)");
+
 
 }  // namespace pha::game

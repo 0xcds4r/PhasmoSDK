@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ModifierSpec_;
-struct System_Collections_Generic_List_TypeIdentifier_;
-struct System_Collections_Generic_List_TypeSpec_;
-struct System_TypeIdentifier;
-
-struct alignas(8) System_TypeSpec : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_TypeIdentifier* name;  // 0x10
-    ::pha::il2cpp::Il2CppString* assembly_name;  // 0x18
-    ::pha::game::System_Collections_Generic_List_TypeIdentifier_* nested;  // 0x20
-    ::pha::game::System_Collections_Generic_List_TypeSpec_* generic_params;  // 0x28
-    ::pha::game::System_Collections_Generic_List_ModifierSpec_* modifier_spec;  // 0x30
+#pragma pack(push, 1)
+struct System_TypeSpec : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* name;  // 0x10
+    Il2CppString* assembly_name;  // 0x18
+    Il2CppObject* nested;  // 0x20
+    Il2CppObject* generic_params;  // 0x28
+    Il2CppObject* modifier_spec;  // 0x30
     bool is_byref;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::il2cpp::Il2CppString* display_fullname;  // 0x40
+    Il2CppString* display_fullname;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.TypeSpec");
+        return klass;
+    }
+    bool get_HasModifiers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasModifiers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* GetDisplayFullName(::pha::game::TypeSpec_DisplayNameFormat a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDisplayFullName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetModifierString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetModifierString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* get_DisplayFullName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisplayFullName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* UnescapeInternalName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnescapeInternalName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    Il2CppObject* Resolve(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Resolve", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void AddName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddModifier(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddModifier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void SkipSpace(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipSpace", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BoundCheck(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BoundCheck", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* ParsedTypeIdentifier(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParsedTypeIdentifier", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Parse(Il2CppString* a0, int32_t a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_TypeSpec) == 0x48, "sizeof(System_TypeSpec)");
+static_assert(offsetof(System_TypeSpec, name) == 0x10, "System_TypeSpec.name");
+static_assert(offsetof(System_TypeSpec, assembly_name) == 0x18, "System_TypeSpec.assembly_name");
+static_assert(offsetof(System_TypeSpec, nested) == 0x20, "System_TypeSpec.nested");
+static_assert(offsetof(System_TypeSpec, generic_params) == 0x28, "System_TypeSpec.generic_params");
+static_assert(offsetof(System_TypeSpec, modifier_spec) == 0x30, "System_TypeSpec.modifier_spec");
+static_assert(offsetof(System_TypeSpec, is_byref) == 0x38, "System_TypeSpec.is_byref");
+static_assert(offsetof(System_TypeSpec, display_fullname) == 0x40, "System_TypeSpec.display_fullname");
 
 }  // namespace pha::game

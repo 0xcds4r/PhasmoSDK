@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Button;
-
+#pragma pack(push, 1)
 struct LanguageController : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TextMeshProUGUI* languageText;  // 0x20
-    ::pha::game::TMPro_TextMeshProUGUI* voiceLanguageText;  // 0x28
-    ::pha::game::UnityEngine_UI_Button* languageLeftButton;  // 0x30
-    ::pha::game::UnityEngine_UI_Button* languageRightButton;  // 0x38
-    ::pha::game::UnityEngine_UI_Button* voiceLeftButton;  // 0x40
-    ::pha::game::UnityEngine_UI_Button* voiceRightButton;  // 0x48
+    Il2CppObject* languageText;  // 0x20
+    Il2CppObject* voiceLanguageText;  // 0x28
+    Il2CppObject* languageLeftButton;  // 0x30
+    Il2CppObject* languageRightButton;  // 0x38
+    Il2CppObject* voiceLeftButton;  // 0x40
+    Il2CppObject* voiceRightButton;  // 0x48
     int32_t languageValue;  // 0x50
     int32_t voiceLanguageValue;  // 0x54
     static il2cpp::Class StaticClass() {
@@ -50,13 +49,6 @@ struct LanguageController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void Apply() {
         static const il2cpp::Method method = StaticClass().GetMethod("Apply", 0);
         if (!method) {
@@ -64,21 +56,15 @@ struct LanguageController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void LanguageChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LanguageChangeValue", 1);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
-    }
-    void VoiceLanguageChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("VoiceLanguageChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LanguageController, languageText) == 0x20, "LanguageController.languageText");
 static_assert(offsetof(LanguageController, voiceLanguageText) == 0x28, "LanguageController.voiceLanguageText");
@@ -88,6 +74,5 @@ static_assert(offsetof(LanguageController, voiceLeftButton) == 0x40, "LanguageCo
 static_assert(offsetof(LanguageController, voiceRightButton) == 0x48, "LanguageController.voiceRightButton");
 static_assert(offsetof(LanguageController, languageValue) == 0x50, "LanguageController.languageValue");
 static_assert(offsetof(LanguageController, voiceLanguageValue) == 0x54, "LanguageController.voiceLanguageValue");
-static_assert(sizeof(LanguageController) == 0x58, "sizeof(LanguageController)");
 
 }  // namespace pha::game

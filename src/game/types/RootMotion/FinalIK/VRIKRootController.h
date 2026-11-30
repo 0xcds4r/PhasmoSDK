@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_VRIK;
+struct VRIKCalibrator_CalibrationData;
 
-struct alignas(8) RootMotion_FinalIK_VRIKRootController : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Vector3 _pelvisTargetRight_k__BackingField;  // 0x20
-    uint8_t _pad_0x2c[0x4];
-    ::pha::unity::Transform* pelvisTarget;  // 0x30
-    ::pha::unity::Transform* leftFootTarget;  // 0x38
-    ::pha::unity::Transform* rightFootTarget;  // 0x40
-    ::pha::game::RootMotion_FinalIK_VRIK* ik;  // 0x48
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_VRIKRootController : ::pha::unity::MonoBehaviour {
+    uint8_t _pad_0x20[0x10];
+    Il2CppObject* pelvisTarget;  // 0x30
+    Il2CppObject* leftFootTarget;  // 0x38
+    Il2CppObject* rightFootTarget;  // 0x40
+    Il2CppObject* ik;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.VRIKRootController");
+        return klass;
+    }
+    Il2CppObject* get_pelvisTargetRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pelvisTargetRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pelvisTargetRight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pelvisTargetRight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Calibrate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Calibrate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Calibrate(::pha::game::VRIKCalibrator_CalibrationData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Calibrate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPreUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPreUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_VRIKRootController) == 0x50, "sizeof(RootMotion_FinalIK_VRIKRootController)");
+static_assert(offsetof(RootMotion_FinalIK_VRIKRootController, pelvisTarget) == 0x30, "RootMotion_FinalIK_VRIKRootController.pelvisTarget");
+static_assert(offsetof(RootMotion_FinalIK_VRIKRootController, leftFootTarget) == 0x38, "RootMotion_FinalIK_VRIKRootController.leftFootTarget");
+static_assert(offsetof(RootMotion_FinalIK_VRIKRootController, rightFootTarget) == 0x40, "RootMotion_FinalIK_VRIKRootController.rightFootTarget");
+static_assert(offsetof(RootMotion_FinalIK_VRIKRootController, ik) == 0x48, "RootMotion_FinalIK_VRIKRootController.ik");
 
 }  // namespace pha::game

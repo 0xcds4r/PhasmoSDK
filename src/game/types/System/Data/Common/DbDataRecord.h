@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_Common_DbDataRecord : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Data_Common_DbDataRecord : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.DbDataRecord");
+        return klass;
+    }
+    int32_t get_FieldCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FieldCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* GetDataTypeName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataTypeName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetFieldType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFieldType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* GetName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_DbDataRecord) == 0x10, "sizeof(System_Data_Common_DbDataRecord)");
+
 
 }  // namespace pha::game

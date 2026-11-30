@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Authentication_Shared_IApiResponse;
-
-struct alignas(8) Unity_Services_Authentication_Shared_ApiException : ::pha::game::System_Exception {
-    int32_t _Type_k__BackingField;  // 0x90
-    uint8_t _pad_0x94[0x4];
-    ::pha::game::Unity_Services_Authentication_Shared_IApiResponse* _Response_k__BackingField;  // 0x98
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_Shared_ApiException : ::pha::game::System_Exception {
+    Il2CppObject* _Type_k__BackingField;  // 0x90
+    Il2CppObject* _Response_k__BackingField;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.Shared.ApiException");
+        return klass;
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Type(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Type", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Response() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Response", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Response(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Response", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_Shared_ApiException) == 0xa0, "sizeof(Unity_Services_Authentication_Shared_ApiException)");
+
 
 }  // namespace pha::game

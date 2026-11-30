@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-
-struct alignas(8) System_Runtime_Remoting_Channels_SinkProviderData : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* sinkName;  // 0x10
-    ::pha::game::System_Collections_ArrayList* children;  // 0x18
-    ::pha::game::System_Collections_Hashtable* properties;  // 0x20
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Channels_SinkProviderData : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* sinkName;  // 0x10
+    Il2CppObject* children;  // 0x18
+    Il2CppObject* properties;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Channels.SinkProviderData");
+        return klass;
+    }
+    Il2CppObject* get_Children() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Children", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Channels_SinkProviderData) == 0x28, "sizeof(System_Runtime_Remoting_Channels_SinkProviderData)");
+static_assert(offsetof(System_Runtime_Remoting_Channels_SinkProviderData, sinkName) == 0x10, "System_Runtime_Remoting_Channels_SinkProviderData.sinkName");
+static_assert(offsetof(System_Runtime_Remoting_Channels_SinkProviderData, children) == 0x18, "System_Runtime_Remoting_Channels_SinkProviderData.children");
+static_assert(offsetof(System_Runtime_Remoting_Channels_SinkProviderData, properties) == 0x20, "System_Runtime_Remoting_Channels_SinkProviderData.properties");
 
 }  // namespace pha::game

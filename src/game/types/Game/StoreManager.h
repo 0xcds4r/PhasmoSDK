@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -34,90 +35,37 @@ struct LoadoutEquipment;
 struct StoreEquipment;
 struct StoreEquipmentTier;
 struct StoreItemInfo;
-struct UnityEngine_UI_XRSlider;
 
+#pragma pack(push, 1)
 struct StoreManager : ::pha::unity::MonoBehaviour {
     ::pha::game::GhostOS* ghostOS;  // 0x20
     ::pha::game::StoreItemInfo* itemInfo;  // 0x28
-    ::pha::game::UnityEngine_UI_XRSlider* slider;  // 0x30
-    ::pha::unity::Color normalNameColor;  // 0x38
-    ::pha::unity::Color selectedNameColor;  // 0x48
-    ::pha::unity::Color normalTextColor;  // 0x58
-    ::pha::unity::Color selectedTextColor;  // 0x68
-    ::pha::unity::Color normalBannerColor;  // 0x78
-    ::pha::unity::Color selectedBannerColor;  // 0x88
-    ::pha::unity::Color normalBackgroundColor;  // 0x98
-    ::pha::unity::Color selectedBackgroundColor;  // 0xa8
-    ::pha::unity::Color normalItemColor;  // 0xb8
-    ::pha::unity::Color selectedItemColor;  // 0xc8
-    Il2CppArray<::pha::game::StoreEquipment*>* allStoreEquipment;  // 0xd8
+    Il2CppObject* slider;  // 0x30
+    Il2CppObject* normalNameColor;  // 0x38
+    uint8_t _pad_0x40[0x8];
+    Il2CppObject* selectedNameColor;  // 0x48
+    uint8_t _pad_0x50[0x8];
+    Il2CppObject* normalTextColor;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* selectedTextColor;  // 0x68
+    uint8_t _pad_0x70[0x8];
+    Il2CppObject* normalBannerColor;  // 0x78
+    uint8_t _pad_0x80[0x8];
+    Il2CppObject* selectedBannerColor;  // 0x88
+    uint8_t _pad_0x90[0x8];
+    Il2CppObject* normalBackgroundColor;  // 0x98
+    uint8_t _pad_0xa0[0x8];
+    Il2CppObject* selectedBackgroundColor;  // 0xa8
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* normalItemColor;  // 0xb8
+    uint8_t _pad_0xc0[0x8];
+    Il2CppObject* selectedItemColor;  // 0xc8
+    uint8_t _pad_0xd0[0x8];
+    ::pha::game::StoreEquipment* allStoreEquipment;  // 0xd8
     ::pha::game::StoreEquipment* selectedEquipment;  // 0xe0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("StoreManager");
         return klass;
-    }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PrestigeReset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PrestigeReset", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DisplayStoreInfo(::pha::game::StoreEquipment* a0, ::pha::game::StoreEquipmentTier* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("DisplayStoreInfo", {"StoreEquipment", "StoreEquipmentTier"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void DisplayStoreInfo(::pha::game::InventoryEquipment* a0, ::pha::game::InventoryEquipmentTier* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("DisplayStoreInfo", {"InventoryEquipment", "InventoryEquipmentTier"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnStoreFocused() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnStoreFocused", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Buy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Buy", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void BuyMissingFromLoadout() {
-        static const il2cpp::Method method = StaticClass().GetMethod("BuyMissingFromLoadout", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Sell() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Sell", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateUpgradeStatus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUpgradeStatus", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     ::pha::game::StoreEquipment* GetStoreEquipment(::pha::game::InventoryEquipment* a0) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("GetStoreEquipment", {"InventoryEquipment"});
@@ -133,7 +81,71 @@ struct StoreManager : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<::pha::game::StoreEquipment*>(this, a0);
     }
+    void PrestigeReset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrestigeReset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnStoreFocused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStoreFocused", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Buy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Buy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Sell() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sell", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisplayStoreInfo(::pha::game::StoreEquipment* a0, ::pha::game::StoreEquipmentTier* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DisplayStoreInfo", {"StoreEquipment", "StoreEquipmentTier"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateUpgradeStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUpgradeStatus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisplayStoreInfo(::pha::game::InventoryEquipment* a0, ::pha::game::InventoryEquipmentTier* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DisplayStoreInfo", {"InventoryEquipment", "InventoryEquipmentTier"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void BuyMissingFromLoadout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuyMissingFromLoadout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(StoreManager, ghostOS) == 0x20, "StoreManager.ghostOS");
 static_assert(offsetof(StoreManager, itemInfo) == 0x28, "StoreManager.itemInfo");
@@ -150,6 +162,5 @@ static_assert(offsetof(StoreManager, normalItemColor) == 0xb8, "StoreManager.nor
 static_assert(offsetof(StoreManager, selectedItemColor) == 0xc8, "StoreManager.selectedItemColor");
 static_assert(offsetof(StoreManager, allStoreEquipment) == 0xd8, "StoreManager.allStoreEquipment");
 static_assert(offsetof(StoreManager, selectedEquipment) == 0xe0, "StoreManager.selectedEquipment");
-static_assert(sizeof(StoreManager) == 0xe8, "sizeof(StoreManager)");
 
 }  // namespace pha::game

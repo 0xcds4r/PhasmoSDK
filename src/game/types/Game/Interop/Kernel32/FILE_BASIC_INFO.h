@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_Kernel32_FILE_BASIC_INFO : ::pha::il2cpp::Il2CppObject {
-    int64_t CreationTime;  // 0x10
-    int64_t LastAccessTime;  // 0x18
-    int64_t LastWriteTime;  // 0x20
-    int64_t ChangeTime;  // 0x28
-    uint32_t FileAttributes;  // 0x30
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct Interop_Kernel32_FILE_BASIC_INFO {
+    int64_t CreationTime;  // 0x0
+    int64_t LastAccessTime;  // 0x8
+    int64_t LastWriteTime;  // 0x10
+    int64_t ChangeTime;  // 0x18
+    uint32_t FileAttributes;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.Kernel32.FILE_BASIC_INFO");
+        return klass;
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_Kernel32_FILE_BASIC_INFO) == 0x38, "sizeof(Interop_Kernel32_FILE_BASIC_INFO)");
+static_assert(offsetof(Interop_Kernel32_FILE_BASIC_INFO, CreationTime) == 0x0, "Interop_Kernel32_FILE_BASIC_INFO.CreationTime");
+static_assert(offsetof(Interop_Kernel32_FILE_BASIC_INFO, LastAccessTime) == 0x8, "Interop_Kernel32_FILE_BASIC_INFO.LastAccessTime");
+static_assert(offsetof(Interop_Kernel32_FILE_BASIC_INFO, LastWriteTime) == 0x10, "Interop_Kernel32_FILE_BASIC_INFO.LastWriteTime");
+static_assert(offsetof(Interop_Kernel32_FILE_BASIC_INFO, ChangeTime) == 0x18, "Interop_Kernel32_FILE_BASIC_INFO.ChangeTime");
+static_assert(offsetof(Interop_Kernel32_FILE_BASIC_INFO, FileAttributes) == 0x20, "Interop_Kernel32_FILE_BASIC_INFO.FileAttributes");
 
 }  // namespace pha::game

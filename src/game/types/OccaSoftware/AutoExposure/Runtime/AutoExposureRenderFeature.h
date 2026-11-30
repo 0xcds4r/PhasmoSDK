@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct OccaSoftware_AutoExposure_Runtime_AutoExposureOverride;
-struct OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature_AutoExposureComputeRenderPass;
-struct OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature_AutoExposureFragmentRenderPass;
-struct OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature_Settings;
+struct AutoExposureRenderFeature_Settings;
 
-struct alignas(8) OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
-    ::pha::game::OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature_Settings* settings;  // 0x20
-    ::pha::game::OccaSoftware_AutoExposure_Runtime_AutoExposureOverride* autoExposure;  // 0x28
-    ::pha::game::OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature_AutoExposureComputeRenderPass* computeRenderPass;  // 0x30
-    ::pha::game::OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature_AutoExposureFragmentRenderPass* fragmentRenderPass;  // 0x38
-    bool warningReported;  // 0x40
-    uint8_t _pad_0x41[0x3];
-    int32_t passType;  // 0x44
+#pragma pack(push, 1)
+struct OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
+    ::pha::game::AutoExposureRenderFeature_Settings* settings;  // 0x20
+    Il2CppObject* autoExposure;  // 0x28
+    Il2CppObject* computeRenderPass;  // 0x30
+    Il2CppObject* fragmentRenderPass;  // 0x38
+    bool computeShaderUnavailable;  // 0x40
+    bool warningReported;  // 0x41
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("OccaSoftware.AutoExposure.Runtime.AutoExposureRenderFeature");
+        return klass;
+    }
+    bool DeviceSupportsComputeShaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeviceSupportsComputeShaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool DeviceSupportsTargetLoadStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeviceSupportsTargetLoadStore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    bool DeviceHasXRSinglePassInstancedRenderingEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeviceHasXRSinglePassInstancedRenderingEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Recreate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Recreate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Setup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool RegisterAutoExposureStackComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterAutoExposureStackComponent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InitializeCompute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeCompute", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeFragment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeFragment", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddRenderPasses(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRenderPasses", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReportFragmentFallback(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReportFragmentFallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x42[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature) == 0x48, "sizeof(OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature)");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature, settings) == 0x20, "OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature.settings");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature, autoExposure) == 0x28, "OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature.autoExposure");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature, computeRenderPass) == 0x30, "OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature.computeRenderPass");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature, fragmentRenderPass) == 0x38, "OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature.fragmentRenderPass");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature, computeShaderUnavailable) == 0x40, "OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature.computeShaderUnavailable");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature, warningReported) == 0x41, "OccaSoftware_AutoExposure_Runtime_AutoExposureRenderFeature.warningReported");
 
 }  // namespace pha::game

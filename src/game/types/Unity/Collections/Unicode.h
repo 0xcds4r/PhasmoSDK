@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Unicode/Rune.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,9 +30,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Collections_Unicode : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Collections_Unicode {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.Unicode");
+        return klass;
+    }
+    static bool IsValidCodePoint(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidCodePoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool NotTrailer(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotTrailer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static ::pha::game::Unicode_Rune get_ReplacementCharacter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReplacementCharacter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Unicode_Rune>();
+    }
+    static Il2CppObject* Utf8ToUcs(::pha::game::Unicode_Rune* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Utf8ToUcs", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* UcsToUtf16(Il2CppObject* a0, int32_t a1, int32_t a2, ::pha::game::Unicode_Rune* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UcsToUtf16", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* Utf8ToUtf16(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Utf8ToUtf16", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    uint8_t _tail_0x0[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_Unicode) == 0x10, "sizeof(Unity_Collections_Unicode)");
+
 
 }  // namespace pha::game

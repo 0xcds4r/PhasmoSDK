@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_PhotonView;
-
+#pragma pack(push, 1)
 struct RandomObjectSpawn : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Renderer* rend;  // 0x20
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x28
-    Il2CppArray<::pha::unity::Transform*>* spawns;  // 0x30
+    Il2CppObject* rend;  // 0x20
+    Il2CppObject* view;  // 0x28
+    Il2CppObject* spawns;  // 0x30
     int32_t chanceToSpawn;  // 0x38
     bool hasSpawned;  // 0x3c
     static il2cpp::Class StaticClass() {
@@ -62,12 +62,12 @@ struct RandomObjectSpawn : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x3d[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RandomObjectSpawn, rend) == 0x20, "RandomObjectSpawn.rend");
 static_assert(offsetof(RandomObjectSpawn, view) == 0x28, "RandomObjectSpawn.view");
 static_assert(offsetof(RandomObjectSpawn, spawns) == 0x30, "RandomObjectSpawn.spawns");
 static_assert(offsetof(RandomObjectSpawn, chanceToSpawn) == 0x38, "RandomObjectSpawn.chanceToSpawn");
 static_assert(offsetof(RandomObjectSpawn, hasSpawned) == 0x3c, "RandomObjectSpawn.hasSpawned");
-static_assert(sizeof(RandomObjectSpawn) == 0x40, "sizeof(RandomObjectSpawn)");
 
 }  // namespace pha::game

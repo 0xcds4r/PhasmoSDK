@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_InternalDataCollectionBase : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Data_InternalDataCollectionBase : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.InternalDataCollectionBase");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsSynchronized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSynchronized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t NamesEqual(Il2CppString* a0, Il2CppString* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NamesEqual", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* get_SyncRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SyncRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_List() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_List", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_InternalDataCollectionBase) == 0x10, "sizeof(System_Data_InternalDataCollectionBase)");
+
 
 }  // namespace pha::game

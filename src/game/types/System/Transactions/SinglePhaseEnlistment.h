@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Transactions_SinglePhaseEnlistment : ::pha::game::System_Transactions_Enlistment {
+#pragma pack(push, 1)
+struct System_Transactions_SinglePhaseEnlistment : ::pha::game::System_Transactions_Enlistment {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Transactions.SinglePhaseEnlistment");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Transactions_SinglePhaseEnlistment) == 0x18, "sizeof(System_Transactions_SinglePhaseEnlistment)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/FixedBytes16Align8.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Collections_FixedBytes32Align8 {
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0000;  // 0x0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0016;  // 0x10
+    Il2CppObject* offset0000;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* offset0016;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.FixedBytes32Align8");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_FixedBytes32Align8) == 0x20, "sizeof(Unity_Collections_FixedBytes32Align8)");
+static_assert(offsetof(Unity_Collections_FixedBytes32Align8, offset0000) == 0x0, "Unity_Collections_FixedBytes32Align8.offset0000");
+static_assert(offsetof(Unity_Collections_FixedBytes32Align8, offset0016) == 0x10, "Unity_Collections_FixedBytes32Align8.offset0016");
 
 }  // namespace pha::game

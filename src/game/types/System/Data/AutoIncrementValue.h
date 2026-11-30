@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_AutoIncrementValue : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Data_AutoIncrementValue : ::pha::il2cpp::Il2CppObject {
     bool _Auto_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.AutoIncrementValue");
+        return klass;
+    }
+    bool get_Auto() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Auto", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Auto(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Auto", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Current(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Current", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_Seed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Seed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_Seed(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Seed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_Step() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Step", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_Step(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Step", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetCurrent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetCurrentAndIncrement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentAndIncrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveAfter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveAfter", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_AutoIncrementValue) == 0x18, "sizeof(System_Data_AutoIncrementValue)");
+static_assert(offsetof(System_Data_AutoIncrementValue, _Auto_k__BackingField) == 0x10, "System_Data_AutoIncrementValue.<Auto>k__BackingField");
 
 }  // namespace pha::game

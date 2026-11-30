@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/Serialization/StreamingContext.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,23 +28,226 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Serialization_DeserializationEventHandler;
-struct System_Runtime_Serialization_ISurrogateSelector;
-struct System_Runtime_Serialization_ObjectHolder;
-struct System_Runtime_Serialization_ObjectHolderList;
-struct System_Runtime_Serialization_SerializationEventHandler;
-
-struct alignas(8) System_Runtime_Serialization_ObjectManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_Serialization_DeserializationEventHandler* m_onDeserializationHandler;  // 0x10
-    ::pha::game::System_Runtime_Serialization_SerializationEventHandler* m_onDeserializedHandler;  // 0x18
-    Il2CppArray<::pha::game::System_Runtime_Serialization_ObjectHolder*>* m_objects;  // 0x20
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_ObjectManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_onDeserializationHandler;  // 0x10
+    Il2CppObject* m_onDeserializedHandler;  // 0x18
+    Il2CppObject* m_objects;  // 0x20
     Il2CppObject* m_topObject;  // 0x28
-    ::pha::game::System_Runtime_Serialization_ObjectHolderList* m_specialFixupObjects;  // 0x30
+    Il2CppObject* m_specialFixupObjects;  // 0x30
     int64_t m_fixupCount;  // 0x38
-    ::pha::game::System_Runtime_Serialization_ISurrogateSelector* m_selector;  // 0x40
-    ::pha::game::System_Runtime_Serialization_StreamingContext m_context;  // 0x48
+    Il2CppObject* m_selector;  // 0x40
+    Il2CppObject* m_context;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.ObjectManager");
+        return klass;
+    }
+    bool CanCallGetType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanCallGetType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void set_TopObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TopObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_TopObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TopObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SpecialFixupObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SpecialFixupObjects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* FindObjectHolder(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindObjectHolder", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* FindOrCreateObjectHolder(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindOrCreateObjectHolder", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void AddObjectHolder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddObjectHolder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetCompletionInfo(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompletionInfo", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void FixupSpecialObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixupSpecialObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ResolveObjectReference(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveObjectReference", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool DoValueTypeFixup(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoValueTypeFixup", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void CompleteObject(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteObject", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DoNewlyRegisteredObjectFixups(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoNewlyRegisteredObjectFixups", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetObject(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void RegisterString(Il2CppString* a0, int64_t a1, Il2CppObject* a2, int64_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterString", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void RegisterObject(Il2CppObject* a0, int64_t a1, Il2CppObject* a2, int64_t a3, Il2CppObject* a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterObject", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void CompleteISerializableObject(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteISerializableObject", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static Il2CppObject* GetConstructor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetConstructor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void DoFixups() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoFixups", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterFixup(Il2CppObject* a0, int64_t a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterFixup", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void RecordFixup(int64_t a0, Il2CppObject* a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordFixup", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void RecordDelayedFixup(int64_t a0, Il2CppString* a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordDelayedFixup", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void RecordArrayElementFixup(int64_t a0, int32_t a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordArrayElementFixup", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void RaiseDeserializationEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseDeserializationEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddOnDeserialization(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOnDeserialization", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddOnDeserialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOnDeserialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RaiseOnDeserializedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseOnDeserializedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RaiseOnDeserializingEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseOnDeserializingEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_ObjectManager) == 0x58, "sizeof(System_Runtime_Serialization_ObjectManager)");
+static_assert(offsetof(System_Runtime_Serialization_ObjectManager, m_onDeserializationHandler) == 0x10, "System_Runtime_Serialization_ObjectManager.m_onDeserializationHandler");
+static_assert(offsetof(System_Runtime_Serialization_ObjectManager, m_onDeserializedHandler) == 0x18, "System_Runtime_Serialization_ObjectManager.m_onDeserializedHandler");
+static_assert(offsetof(System_Runtime_Serialization_ObjectManager, m_objects) == 0x20, "System_Runtime_Serialization_ObjectManager.m_objects");
+static_assert(offsetof(System_Runtime_Serialization_ObjectManager, m_topObject) == 0x28, "System_Runtime_Serialization_ObjectManager.m_topObject");
+static_assert(offsetof(System_Runtime_Serialization_ObjectManager, m_specialFixupObjects) == 0x30, "System_Runtime_Serialization_ObjectManager.m_specialFixupObjects");
+static_assert(offsetof(System_Runtime_Serialization_ObjectManager, m_fixupCount) == 0x38, "System_Runtime_Serialization_ObjectManager.m_fixupCount");
+static_assert(offsetof(System_Runtime_Serialization_ObjectManager, m_selector) == 0x40, "System_Runtime_Serialization_ObjectManager.m_selector");
+static_assert(offsetof(System_Runtime_Serialization_ObjectManager, m_context) == 0x48, "System_Runtime_Serialization_ObjectManager.m_context");
 
 }  // namespace pha::game

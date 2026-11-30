@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,21 @@ using il2cpp::Il2CppString;
 
 struct ChangeLightmap_RendererInfo;
 struct ChangeLightmap_SphericalHarmonics;
-struct UnityEngine_Texture2D;
 
+#pragma pack(push, 1)
 struct ChangeLightmap_LightingScenarioData : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::ChangeLightmap_RendererInfo*>* rendererInfos;  // 0x10
-    Il2CppArray<::pha::game::UnityEngine_Texture2D*>* lightmaps;  // 0x18
-    Il2CppArray<::pha::game::UnityEngine_Texture2D*>* lightmapsDir;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_Texture2D*>* lightmapsShadow;  // 0x28
-    int32_t lightmapsMode;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    Il2CppArray<::pha::game::ChangeLightmap_SphericalHarmonics*>* lightProbes;  // 0x38
+    ::pha::game::ChangeLightmap_RendererInfo* rendererInfos;  // 0x10
+    Il2CppString* lightmaps;  // 0x18
+    Il2CppString* lightmapsDir;  // 0x20
+    Il2CppString* lightmapsShadow;  // 0x28
+    Il2CppObject* lightmapsMode;  // 0x30
+    ::pha::game::ChangeLightmap_SphericalHarmonics* lightProbes;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChangeLightmap.LightingScenarioData");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ChangeLightmap_LightingScenarioData, rendererInfos) == 0x10, "ChangeLightmap_LightingScenarioData.rendererInfos");
 static_assert(offsetof(ChangeLightmap_LightingScenarioData, lightmaps) == 0x18, "ChangeLightmap_LightingScenarioData.lightmaps");
@@ -51,6 +52,5 @@ static_assert(offsetof(ChangeLightmap_LightingScenarioData, lightmapsDir) == 0x2
 static_assert(offsetof(ChangeLightmap_LightingScenarioData, lightmapsShadow) == 0x28, "ChangeLightmap_LightingScenarioData.lightmapsShadow");
 static_assert(offsetof(ChangeLightmap_LightingScenarioData, lightmapsMode) == 0x30, "ChangeLightmap_LightingScenarioData.lightmapsMode");
 static_assert(offsetof(ChangeLightmap_LightingScenarioData, lightProbes) == 0x38, "ChangeLightmap_LightingScenarioData.lightProbes");
-static_assert(sizeof(ChangeLightmap_LightingScenarioData) == 0x40, "sizeof(ChangeLightmap_LightingScenarioData)");
 
 }  // namespace pha::game

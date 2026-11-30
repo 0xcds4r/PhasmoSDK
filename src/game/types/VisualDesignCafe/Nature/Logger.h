@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Stack_Stopwatch_;
-
-struct alignas(8) VisualDesignCafe_Nature_Logger : ::pha::il2cpp::Il2CppObject {
-    bool _Debug_k__BackingField;  // 0x10
-    uint8_t _pad_0x11[0x7];
-    ::pha::il2cpp::Il2CppString* _prefix;  // 0x18
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_Logger : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppString* _prefix;  // 0x18
     int32_t _indent;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Collections_Generic_Stack_Stopwatch_* _timers;  // 0x28
+    Il2CppObject* _timers;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.Logger");
+        return klass;
+    }
+    int64_t get_ElapsedMilliseconds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElapsedMilliseconds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    bool get_Debug() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Debug", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Debug(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Debug", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartTimer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartTimer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int64_t StopTimer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopTimer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void Indent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Indent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Unindent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unindent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Log(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Log", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LogFormat(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogFormat", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LogWarning(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogWarning", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LogWarningFormat(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogWarningFormat", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LogError(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LogErrorFormat(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogErrorFormat", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* GetIndent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_Logger) == 0x30, "sizeof(VisualDesignCafe_Nature_Logger)");
+static_assert(offsetof(VisualDesignCafe_Nature_Logger, _prefix) == 0x18, "VisualDesignCafe_Nature_Logger._prefix");
+static_assert(offsetof(VisualDesignCafe_Nature_Logger, _indent) == 0x20, "VisualDesignCafe_Nature_Logger._indent");
+static_assert(offsetof(VisualDesignCafe_Nature_Logger, _timers) == 0x28, "VisualDesignCafe_Nature_Logger._timers");
 
 }  // namespace pha::game

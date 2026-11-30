@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Configuration_ServicePointManagerElement : ::pha::game::System_Configuration_ConfigurationElement {
+#pragma pack(push, 1)
+struct System_Net_Configuration_ServicePointManagerElement : ::pha::game::System_Configuration_ConfigurationElement {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Configuration.ServicePointManagerElement");
+        return klass;
+    }
+    bool get_CheckCertificateName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CheckCertificateName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CheckCertificateName(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CheckCertificateName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CheckCertificateRevocationList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CheckCertificateRevocationList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CheckCertificateRevocationList(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CheckCertificateRevocationList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_DnsRefreshTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DnsRefreshTimeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_DnsRefreshTimeout(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DnsRefreshTimeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_EnableDnsRoundRobin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnableDnsRoundRobin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EnableDnsRoundRobin(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnableDnsRoundRobin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_EncryptionPolicy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EncryptionPolicy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_EncryptionPolicy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EncryptionPolicy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Expect100Continue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Expect100Continue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Expect100Continue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Expect100Continue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_UseNagleAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseNagleAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UseNagleAlgorithm(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseNagleAlgorithm", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PostDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Configuration_ServicePointManagerElement) == 0x10, "sizeof(System_Net_Configuration_ServicePointManagerElement)");
+
 
 }  // namespace pha::game

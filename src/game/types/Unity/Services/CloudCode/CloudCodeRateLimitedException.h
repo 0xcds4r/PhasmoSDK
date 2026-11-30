@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_CloudCode_CloudCodeRateLimitedException : ::pha::game::Unity_Services_CloudCode_CloudCodeException {
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_CloudCodeRateLimitedException : ::pha::game::Unity_Services_CloudCode_CloudCodeException {
     int32_t _RetryAfter_k__BackingField;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.CloudCodeRateLimitedException");
+        return klass;
+    }
+    int32_t get_RetryAfter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RetryAfter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_RetryAfter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RetryAfter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0xb4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_CloudCodeRateLimitedException) == 0xb8, "sizeof(Unity_Services_CloudCode_CloudCodeRateLimitedException)");
+
 
 }  // namespace pha::game

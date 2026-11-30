@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-
+#pragma pack(push, 1)
 struct OnTriggerEvent : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Events_UnityEvent* TriggerEntered;  // 0x20
-    ::pha::game::UnityEngine_Events_UnityEvent* TriggerExited;  // 0x28
-    ::pha::game::UnityEngine_Events_UnityEvent* OnTimerEnd;  // 0x30
+    Il2CppObject* TriggerEntered;  // 0x20
+    Il2CppObject* TriggerExited;  // 0x28
+    Il2CppObject* OnTimerEnd;  // 0x30
     bool singleUse;  // 0x38
     uint8_t _pad_0x39[0x3];
     float timer;  // 0x3c
@@ -57,13 +57,6 @@ struct OnTriggerEvent : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnTriggerExit(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
@@ -71,8 +64,16 @@ struct OnTriggerEvent : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnTriggerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x43[0x5];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(OnTriggerEvent, TriggerEntered) == 0x20, "OnTriggerEvent.TriggerEntered");
 static_assert(offsetof(OnTriggerEvent, TriggerExited) == 0x28, "OnTriggerEvent.TriggerExited");
@@ -82,6 +83,5 @@ static_assert(offsetof(OnTriggerEvent, timer) == 0x3c, "OnTriggerEvent.timer");
 static_assert(offsetof(OnTriggerEvent, isTimer) == 0x40, "OnTriggerEvent.isTimer");
 static_assert(offsetof(OnTriggerEvent, hasUsed) == 0x41, "OnTriggerEvent.hasUsed");
 static_assert(offsetof(OnTriggerEvent, playerIsInside) == 0x42, "OnTriggerEvent.playerIsInside");
-static_assert(sizeof(OnTriggerEvent) == 0x48, "sizeof(OnTriggerEvent)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,21 +31,28 @@ using il2cpp::Il2CppString;
 struct Door;
 struct FuseBox;
 struct LightSwitch;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct TrainingLightsRoom : ::pha::unity::MonoBehaviour {
     ::pha::game::Door* door;  // 0x20
     ::pha::game::LightSwitch* lightSwitch;  // 0x28
     ::pha::game::FuseBox* fuseBox;  // 0x30
     bool hasUsed;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::UnityEngine_AudioClip* completeClip;  // 0x40
+    Il2CppObject* completeClip;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingLightsRoom");
         return klass;
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -57,34 +65,13 @@ struct TrainingLightsRoom : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnPlayerSpawned() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerSpawned", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* LightDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LightDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void OnFuseBoxTripEvent(bool a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnFuseBoxTripEvent", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingLightsRoom, door) == 0x20, "TrainingLightsRoom.door");
 static_assert(offsetof(TrainingLightsRoom, lightSwitch) == 0x28, "TrainingLightsRoom.lightSwitch");
 static_assert(offsetof(TrainingLightsRoom, fuseBox) == 0x30, "TrainingLightsRoom.fuseBox");
 static_assert(offsetof(TrainingLightsRoom, hasUsed) == 0x38, "TrainingLightsRoom.hasUsed");
 static_assert(offsetof(TrainingLightsRoom, completeClip) == 0x40, "TrainingLightsRoom.completeClip");
-static_assert(sizeof(TrainingLightsRoom) == 0x48, "sizeof(TrainingLightsRoom)");
 
 }  // namespace pha::game

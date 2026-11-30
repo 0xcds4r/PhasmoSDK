@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_DefaultJsonNameTable_Entry;
+struct DefaultJsonNameTable_Entry;
 
-struct alignas(8) Newtonsoft_Json_DefaultJsonNameTable : ::pha::game::Newtonsoft_Json_JsonNameTable {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_DefaultJsonNameTable : ::pha::game::Newtonsoft_Json_JsonNameTable {
     int32_t _count;  // 0x10
     uint8_t _pad_0x14[0x4];
-    Il2CppArray<::pha::game::Newtonsoft_Json_DefaultJsonNameTable_Entry*>* _entries;  // 0x18
+    ::pha::game::DefaultJsonNameTable_Entry* _entries;  // 0x18
     int32_t _mask;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.DefaultJsonNameTable");
+        return klass;
+    }
+    Il2CppString* Get(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    Il2CppString* Add(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* AddEntry(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddEntry", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    void Grow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool TextEquals(Il2CppString* a0, char16_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TextEquals", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_DefaultJsonNameTable) == 0x28, "sizeof(Newtonsoft_Json_DefaultJsonNameTable)");
+static_assert(offsetof(Newtonsoft_Json_DefaultJsonNameTable, _count) == 0x10, "Newtonsoft_Json_DefaultJsonNameTable._count");
+static_assert(offsetof(Newtonsoft_Json_DefaultJsonNameTable, _entries) == 0x18, "Newtonsoft_Json_DefaultJsonNameTable._entries");
+static_assert(offsetof(Newtonsoft_Json_DefaultJsonNameTable, _mask) == 0x20, "Newtonsoft_Json_DefaultJsonNameTable._mask");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/InteractionLayerMask.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,75 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ActionBasedContinuousPhysicsMoveProvider;
+struct ActionBasedContinuousPhysicsTurnProvider;
 struct BlinkTeleportationProvider;
-struct FootstepController;
 struct HandTeleportController;
-struct Photon_Pun_PhotonView;
-struct Player;
-struct UnityEngine_Animator;
-struct UnityEngine_LineRenderer;
-struct UnityEngine_XR_Interaction_Toolkit_ActionBasedContinuousTurnProvider;
-struct UnityEngine_XR_Interaction_Toolkit_ActionBasedController;
-struct UnityEngine_XR_Interaction_Toolkit_ActionBasedSnapTurnProvider;
-struct UnityEngine_XR_Interaction_Toolkit_XRDirectInteractor;
-struct UnityEngine_XR_Interaction_Toolkit_XRRayInteractor;
+struct LocalVRPlayer;
+struct VRBelt;
 struct VRCrouch;
+struct VRFootstepController;
+struct VRStamina;
 
+#pragma pack(push, 1)
 struct VRMovementSettings : ::pha::unity::MonoBehaviour {
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
-    ::pha::game::Player* player;  // 0x28
-    ::pha::unity::Transform* xrRigOffset;  // 0x30
-    ::pha::unity::Transform* xrBodyOffset;  // 0x38
-    ::pha::unity::Transform* head;  // 0x40
-    ::pha::unity::Transform* leftControllerGrabModel;  // 0x48
-    ::pha::unity::Transform* rightControllerGrabModel;  // 0x50
-    ::pha::unity::Transform* leftController;  // 0x58
-    ::pha::unity::Transform* rightController;  // 0x60
-    ::pha::game::FootstepController* footsteps;  // 0x68
-    ::pha::game::VRCrouch* crouch;  // 0x70
-    ::pha::unity::Transform* walkieTalkieBeltTransform;  // 0x78
-    ::pha::unity::Transform* journalBeltTransform;  // 0x80
-    ::pha::unity::Transform* walkieTalkieHeadTransform;  // 0x88
-    ::pha::unity::Transform* journalHeadTransform;  // 0x90
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ActionBasedController* distanceGrabLeftController;  // 0x98
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ActionBasedController* distanceGrabRightController;  // 0xa0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRDirectInteractor* directGrabLeft;  // 0xa8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRDirectInteractor* directGrabRight;  // 0xb0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRRayInteractor* distanceGrabLeft;  // 0xb8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRRayInteractor* distanceGrabRight;  // 0xc0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_InteractionLayerMask directGrabDistanceEnabledMask;  // 0xc8
-    ::pha::game::ActionBasedContinuousPhysicsMoveProvider* smoothLocomotion;  // 0xd0
-    ::pha::unity::GameObject* sprintIndicator;  // 0xd8
-    ::pha::unity::GameObject* walkIndicator;  // 0xe0
-    ::pha::game::BlinkTeleportationProvider* teleportProvider;  // 0xe8
-    ::pha::game::HandTeleportController* leftHandTeleport;  // 0xf0
-    ::pha::game::HandTeleportController* rightHandTeleport;  // 0xf8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ActionBasedController* leftTeleportController;  // 0x100
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ActionBasedController* rightTeleportController;  // 0x108
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRRayInteractor* leftTeleportRay;  // 0x110
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRRayInteractor* rightTeleportRay;  // 0x118
-    ::pha::game::UnityEngine_LineRenderer* leftTeleportLineVisual;  // 0x120
-    ::pha::game::UnityEngine_LineRenderer* rightTeleportLineVisual;  // 0x128
-    ::pha::unity::LayerMask defaultMask;  // 0x130
-    ::pha::unity::LayerMask teleportMask;  // 0x134
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ActionBasedContinuousTurnProvider* smoothTurn;  // 0x138
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ActionBasedSnapTurnProvider* snapTurn;  // 0x140
-    ::pha::game::UnityEngine_Animator* anim;  // 0x148
-    bool isFrozen;  // 0x150
+    ::pha::game::LocalVRPlayer* player;  // 0x20
+    Il2CppObject* xrRigOffset;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* head;  // 0x38
+    Il2CppObject* leftController;  // 0x40
+    Il2CppObject* rightController;  // 0x48
+    ::pha::game::VRFootstepController* field_50;  // 0x50
+    ::pha::game::VRCrouch* crouch;  // 0x58
+    ::pha::game::VRStamina* stamina;  // 0x60
+    ::pha::game::VRBelt* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* directGrabDistanceEnabledMask;  // 0x80
+    Il2CppObject* leftInteractionCaster;  // 0x88
+    Il2CppObject* rightInteractionCaster;  // 0x90
+    Il2CppObject* field_98;  // 0x98
+    Il2CppObject* sprintIndicator;  // 0xa0
+    Il2CppObject* walkIndicator;  // 0xa8
+    ::pha::game::BlinkTeleportationProvider* teleportProvider;  // 0xb0
+    ::pha::game::HandTeleportController* leftHandTeleport;  // 0xb8
+    ::pha::game::HandTeleportController* rightHandTeleport;  // 0xc0
+    Il2CppObject* leftControllerInputActions;  // 0xc8
+    Il2CppObject* rightControllerInputActions;  // 0xd0
+    Il2CppObject* leftTeleportRay;  // 0xd8
+    Il2CppObject* rightTeleportRay;  // 0xe0
+    Il2CppObject* leftTeleportLineVisual;  // 0xe8
+    Il2CppObject* rightTeleportLineVisual;  // 0xf0
+    Il2CppObject* defaultMask;  // 0xf8
+    Il2CppObject* teleportMask() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xfc, sizeof(value)); return value; }
+    ::pha::game::ActionBasedContinuousPhysicsTurnProvider* smoothTurn;  // 0x100
+    Il2CppObject* snapTurn;  // 0x108
+    Il2CppObject* anim;  // 0x110
+    bool field_118;  // 0x118
+    bool field_119;  // 0x119
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRMovementSettings");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void ApplyFSRSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyFSRSettings", 0);
         if (!method) {
             return;
         }
@@ -110,29 +91,8 @@ struct VRMovementSettings : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void ApplySettings() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplySettings", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DisableAllMovement() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisableAllMovement", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyBeltOffset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBeltOffset", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyToolPlacement() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyToolPlacement", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
@@ -145,50 +105,8 @@ struct VRMovementSettings : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ApplyFSRSettings() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyFSRSettings", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyLeftHanded() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyLeftHanded", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyMovementSetting() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyMovementSetting", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyRotationSetting() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyRotationSetting", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplySmoothRotationSpeed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplySmoothRotationSpeed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplySnapAngleSetting() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplySnapAngleSetting", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyMovementDirectionSetting() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyMovementDirectionSetting", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -208,8 +126,22 @@ struct VRMovementSettings : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void ApplyTeleportGrabSetting() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyTeleportGrabSetting", 0);
+    void ApplySettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplySettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyBeltOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBeltOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisableAllMovement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableAllMovement", 0);
         if (!method) {
             return;
         }
@@ -222,49 +154,42 @@ struct VRMovementSettings : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0x151[0x7];
+    uint8_t _tail_0x11a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(VRMovementSettings, view) == 0x20, "VRMovementSettings.view");
-static_assert(offsetof(VRMovementSettings, player) == 0x28, "VRMovementSettings.player");
-static_assert(offsetof(VRMovementSettings, xrRigOffset) == 0x30, "VRMovementSettings.xrRigOffset");
-static_assert(offsetof(VRMovementSettings, xrBodyOffset) == 0x38, "VRMovementSettings.xrBodyOffset");
-static_assert(offsetof(VRMovementSettings, head) == 0x40, "VRMovementSettings.head");
-static_assert(offsetof(VRMovementSettings, leftControllerGrabModel) == 0x48, "VRMovementSettings.leftControllerGrabModel");
-static_assert(offsetof(VRMovementSettings, rightControllerGrabModel) == 0x50, "VRMovementSettings.rightControllerGrabModel");
-static_assert(offsetof(VRMovementSettings, leftController) == 0x58, "VRMovementSettings.leftController");
-static_assert(offsetof(VRMovementSettings, rightController) == 0x60, "VRMovementSettings.rightController");
-static_assert(offsetof(VRMovementSettings, footsteps) == 0x68, "VRMovementSettings.footsteps");
-static_assert(offsetof(VRMovementSettings, crouch) == 0x70, "VRMovementSettings.crouch");
-static_assert(offsetof(VRMovementSettings, walkieTalkieBeltTransform) == 0x78, "VRMovementSettings.walkieTalkieBeltTransform");
-static_assert(offsetof(VRMovementSettings, journalBeltTransform) == 0x80, "VRMovementSettings.journalBeltTransform");
-static_assert(offsetof(VRMovementSettings, walkieTalkieHeadTransform) == 0x88, "VRMovementSettings.walkieTalkieHeadTransform");
-static_assert(offsetof(VRMovementSettings, journalHeadTransform) == 0x90, "VRMovementSettings.journalHeadTransform");
-static_assert(offsetof(VRMovementSettings, distanceGrabLeftController) == 0x98, "VRMovementSettings.distanceGrabLeftController");
-static_assert(offsetof(VRMovementSettings, distanceGrabRightController) == 0xa0, "VRMovementSettings.distanceGrabRightController");
-static_assert(offsetof(VRMovementSettings, directGrabLeft) == 0xa8, "VRMovementSettings.directGrabLeft");
-static_assert(offsetof(VRMovementSettings, directGrabRight) == 0xb0, "VRMovementSettings.directGrabRight");
-static_assert(offsetof(VRMovementSettings, distanceGrabLeft) == 0xb8, "VRMovementSettings.distanceGrabLeft");
-static_assert(offsetof(VRMovementSettings, distanceGrabRight) == 0xc0, "VRMovementSettings.distanceGrabRight");
-static_assert(offsetof(VRMovementSettings, directGrabDistanceEnabledMask) == 0xc8, "VRMovementSettings.directGrabDistanceEnabledMask");
-static_assert(offsetof(VRMovementSettings, smoothLocomotion) == 0xd0, "VRMovementSettings.smoothLocomotion");
-static_assert(offsetof(VRMovementSettings, sprintIndicator) == 0xd8, "VRMovementSettings.sprintIndicator");
-static_assert(offsetof(VRMovementSettings, walkIndicator) == 0xe0, "VRMovementSettings.walkIndicator");
-static_assert(offsetof(VRMovementSettings, teleportProvider) == 0xe8, "VRMovementSettings.teleportProvider");
-static_assert(offsetof(VRMovementSettings, leftHandTeleport) == 0xf0, "VRMovementSettings.leftHandTeleport");
-static_assert(offsetof(VRMovementSettings, rightHandTeleport) == 0xf8, "VRMovementSettings.rightHandTeleport");
-static_assert(offsetof(VRMovementSettings, leftTeleportController) == 0x100, "VRMovementSettings.leftTeleportController");
-static_assert(offsetof(VRMovementSettings, rightTeleportController) == 0x108, "VRMovementSettings.rightTeleportController");
-static_assert(offsetof(VRMovementSettings, leftTeleportRay) == 0x110, "VRMovementSettings.leftTeleportRay");
-static_assert(offsetof(VRMovementSettings, rightTeleportRay) == 0x118, "VRMovementSettings.rightTeleportRay");
-static_assert(offsetof(VRMovementSettings, leftTeleportLineVisual) == 0x120, "VRMovementSettings.leftTeleportLineVisual");
-static_assert(offsetof(VRMovementSettings, rightTeleportLineVisual) == 0x128, "VRMovementSettings.rightTeleportLineVisual");
-static_assert(offsetof(VRMovementSettings, defaultMask) == 0x130, "VRMovementSettings.defaultMask");
-static_assert(offsetof(VRMovementSettings, teleportMask) == 0x134, "VRMovementSettings.teleportMask");
-static_assert(offsetof(VRMovementSettings, smoothTurn) == 0x138, "VRMovementSettings.smoothTurn");
-static_assert(offsetof(VRMovementSettings, snapTurn) == 0x140, "VRMovementSettings.snapTurn");
-static_assert(offsetof(VRMovementSettings, anim) == 0x148, "VRMovementSettings.anim");
-static_assert(offsetof(VRMovementSettings, isFrozen) == 0x150, "VRMovementSettings.isFrozen");
-static_assert(sizeof(VRMovementSettings) == 0x158, "sizeof(VRMovementSettings)");
+static_assert(offsetof(VRMovementSettings, player) == 0x20, "VRMovementSettings.player");
+static_assert(offsetof(VRMovementSettings, xrRigOffset) == 0x28, "VRMovementSettings.xrRigOffset");
+static_assert(offsetof(VRMovementSettings, field_30) == 0x30, "VRMovementSettings.field_30");
+static_assert(offsetof(VRMovementSettings, head) == 0x38, "VRMovementSettings.head");
+static_assert(offsetof(VRMovementSettings, leftController) == 0x40, "VRMovementSettings.leftController");
+static_assert(offsetof(VRMovementSettings, rightController) == 0x48, "VRMovementSettings.rightController");
+static_assert(offsetof(VRMovementSettings, field_50) == 0x50, "VRMovementSettings.field_50");
+static_assert(offsetof(VRMovementSettings, crouch) == 0x58, "VRMovementSettings.crouch");
+static_assert(offsetof(VRMovementSettings, stamina) == 0x60, "VRMovementSettings.stamina");
+static_assert(offsetof(VRMovementSettings, field_68) == 0x68, "VRMovementSettings.field_68");
+static_assert(offsetof(VRMovementSettings, field_70) == 0x70, "VRMovementSettings.field_70");
+static_assert(offsetof(VRMovementSettings, field_78) == 0x78, "VRMovementSettings.field_78");
+static_assert(offsetof(VRMovementSettings, directGrabDistanceEnabledMask) == 0x80, "VRMovementSettings.directGrabDistanceEnabledMask");
+static_assert(offsetof(VRMovementSettings, leftInteractionCaster) == 0x88, "VRMovementSettings.leftInteractionCaster");
+static_assert(offsetof(VRMovementSettings, rightInteractionCaster) == 0x90, "VRMovementSettings.rightInteractionCaster");
+static_assert(offsetof(VRMovementSettings, field_98) == 0x98, "VRMovementSettings.field_98");
+static_assert(offsetof(VRMovementSettings, sprintIndicator) == 0xa0, "VRMovementSettings.sprintIndicator");
+static_assert(offsetof(VRMovementSettings, walkIndicator) == 0xa8, "VRMovementSettings.walkIndicator");
+static_assert(offsetof(VRMovementSettings, teleportProvider) == 0xb0, "VRMovementSettings.teleportProvider");
+static_assert(offsetof(VRMovementSettings, leftHandTeleport) == 0xb8, "VRMovementSettings.leftHandTeleport");
+static_assert(offsetof(VRMovementSettings, rightHandTeleport) == 0xc0, "VRMovementSettings.rightHandTeleport");
+static_assert(offsetof(VRMovementSettings, leftControllerInputActions) == 0xc8, "VRMovementSettings.leftControllerInputActions");
+static_assert(offsetof(VRMovementSettings, rightControllerInputActions) == 0xd0, "VRMovementSettings.rightControllerInputActions");
+static_assert(offsetof(VRMovementSettings, leftTeleportRay) == 0xd8, "VRMovementSettings.leftTeleportRay");
+static_assert(offsetof(VRMovementSettings, rightTeleportRay) == 0xe0, "VRMovementSettings.rightTeleportRay");
+static_assert(offsetof(VRMovementSettings, leftTeleportLineVisual) == 0xe8, "VRMovementSettings.leftTeleportLineVisual");
+static_assert(offsetof(VRMovementSettings, rightTeleportLineVisual) == 0xf0, "VRMovementSettings.rightTeleportLineVisual");
+static_assert(offsetof(VRMovementSettings, defaultMask) == 0xf8, "VRMovementSettings.defaultMask");
+static_assert(offsetof(VRMovementSettings, smoothTurn) == 0x100, "VRMovementSettings.smoothTurn");
+static_assert(offsetof(VRMovementSettings, snapTurn) == 0x108, "VRMovementSettings.snapTurn");
+static_assert(offsetof(VRMovementSettings, anim) == 0x110, "VRMovementSettings.anim");
+static_assert(offsetof(VRMovementSettings, field_118) == 0x118, "VRMovementSettings.field_118");
+static_assert(offsetof(VRMovementSettings, field_119) == 0x119, "VRMovementSettings.field_119");
 
 }  // namespace pha::game

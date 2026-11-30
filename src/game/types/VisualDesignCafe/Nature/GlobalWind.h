@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VisualDesignCafe/Nature/WindSettings.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,33 +28,189 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture2D;
-struct UnityEngine_WindZone;
-
-struct alignas(8) VisualDesignCafe_Nature_GlobalWind : ::pha::unity::MonoBehaviour {
-    ::pha::game::VisualDesignCafe_Nature_WindSettings _windSettings;  // 0x20
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_WindZone* _sourceWindZone;  // 0x38
-    ::pha::game::UnityEngine_Texture2D* _gustNoise;  // 0x40
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_GlobalWind : ::pha::unity::MonoBehaviour {
+    Il2CppObject* _windSettings;  // 0x20
+    uint8_t _pad_0x28[0x10];
+    Il2CppObject* _sourceWindZone;  // 0x38
+    Il2CppObject* _gustNoise;  // 0x40
     int32_t _selectedPreset;  // 0x48
-    ::pha::unity::Quaternion _cachedRotation;  // 0x4c
+    Il2CppObject* _cachedRotation;  // 0x4c
+    uint8_t _pad_0x54[0x8];
     float _cachedWindMain;  // 0x5c
     float _cachedWindPulseFrequency;  // 0x60
     float _cachedWindTurbulence;  // 0x64
     double _smoothWindOffset;  // 0x68
     double _cachedTime;  // 0x70
-    ::pha::unity::Vector2 _windOffset;  // 0x78
-    ::pha::unity::Vector2 _prevWindOffset;  // 0x80
-    ::pha::unity::Vector2 _direction;  // 0x88
-    ::pha::unity::Vector2 _directionVelocity;  // 0x90
+    Il2CppObject* _windOffset;  // 0x78
+    Il2CppObject* _prevWindOffset;  // 0x80
+    Il2CppObject* _direction;  // 0x88
+    Il2CppObject* _directionVelocity;  // 0x90
     float _strength;  // 0x98
     float _strengthVelocity;  // 0x9c
     float _speed;  // 0xa0
     float _speedVelocity;  // 0xa4
     float _turbulence;  // 0xa8
     float _turbulenceVelocity;  // 0xac
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.GlobalWind");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_Instance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Instance", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_Settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Settings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Settings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Zone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Zone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Zone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Zone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_GustNoise() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GustNoise", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_GustNoise(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GustNoise", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetFloatingOrigin(double a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFloatingOrigin", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    float Wrap(double a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Wrap", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    void UpdateTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CopyAndApply() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyAndApply", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CopyFromWindZone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFromWindZone", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool WindZoneHasChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WindZoneHasChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CacheWindZoneProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CacheWindZoneProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateWindZone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateWindZone", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateDirection(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDirection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_GlobalWind) == 0xb0, "sizeof(VisualDesignCafe_Nature_GlobalWind)");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _windSettings) == 0x20, "VisualDesignCafe_Nature_GlobalWind._windSettings");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _sourceWindZone) == 0x38, "VisualDesignCafe_Nature_GlobalWind._sourceWindZone");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _gustNoise) == 0x40, "VisualDesignCafe_Nature_GlobalWind._gustNoise");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _selectedPreset) == 0x48, "VisualDesignCafe_Nature_GlobalWind._selectedPreset");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _cachedRotation) == 0x4c, "VisualDesignCafe_Nature_GlobalWind._cachedRotation");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _cachedWindMain) == 0x5c, "VisualDesignCafe_Nature_GlobalWind._cachedWindMain");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _cachedWindPulseFrequency) == 0x60, "VisualDesignCafe_Nature_GlobalWind._cachedWindPulseFrequency");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _cachedWindTurbulence) == 0x64, "VisualDesignCafe_Nature_GlobalWind._cachedWindTurbulence");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _smoothWindOffset) == 0x68, "VisualDesignCafe_Nature_GlobalWind._smoothWindOffset");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _cachedTime) == 0x70, "VisualDesignCafe_Nature_GlobalWind._cachedTime");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _windOffset) == 0x78, "VisualDesignCafe_Nature_GlobalWind._windOffset");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _prevWindOffset) == 0x80, "VisualDesignCafe_Nature_GlobalWind._prevWindOffset");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _direction) == 0x88, "VisualDesignCafe_Nature_GlobalWind._direction");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _directionVelocity) == 0x90, "VisualDesignCafe_Nature_GlobalWind._directionVelocity");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _strength) == 0x98, "VisualDesignCafe_Nature_GlobalWind._strength");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _strengthVelocity) == 0x9c, "VisualDesignCafe_Nature_GlobalWind._strengthVelocity");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _speed) == 0xa0, "VisualDesignCafe_Nature_GlobalWind._speed");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _speedVelocity) == 0xa4, "VisualDesignCafe_Nature_GlobalWind._speedVelocity");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _turbulence) == 0xa8, "VisualDesignCafe_Nature_GlobalWind._turbulence");
+static_assert(offsetof(VisualDesignCafe_Nature_GlobalWind, _turbulenceVelocity) == 0xac, "VisualDesignCafe_Nature_GlobalWind._turbulenceVelocity");
 
 }  // namespace pha::game

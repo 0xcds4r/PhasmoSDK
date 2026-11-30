@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_Universal_InclusiveRange {
     int16_t start;  // 0x0
     int16_t end;  // 0x2
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.InclusiveRange");
+        return klass;
+    }
+    void Expand(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Expand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clamp(int16_t a0, int16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clamp", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_isEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Contains(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppObject* Merge(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Merge", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* get_empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_InclusiveRange) == 0x4, "sizeof(UnityEngine_Rendering_Universal_InclusiveRange)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_InclusiveRange, start) == 0x0, "UnityEngine_Rendering_Universal_InclusiveRange.start");
+static_assert(offsetof(UnityEngine_Rendering_Universal_InclusiveRange, end) == 0x2, "UnityEngine_Rendering_Universal_InclusiveRange.end");
 
 }  // namespace pha::game

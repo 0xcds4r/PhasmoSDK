@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_TimerCallback;
+struct Timer_Scheduler;
 
-struct alignas(8) System_Threading_Timer : ::pha::game::System_MarshalByRefObject {
-    ::pha::game::System_Threading_TimerCallback* callback;  // 0x18
+#pragma pack(push, 1)
+struct System_Threading_Timer : ::pha::game::System_MarshalByRefObject {
+    Il2CppObject* callback;  // 0x18
     Il2CppObject* state;  // 0x20
     int64_t due_time_ms;  // 0x28
     int64_t period_ms;  // 0x30
@@ -40,9 +42,70 @@ struct alignas(8) System_Threading_Timer : ::pha::game::System_MarshalByRefObjec
     bool disposed;  // 0x40
     bool is_dead;  // 0x41
     bool is_added;  // 0x42
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Timer");
+        return klass;
+    }
+    static ::pha::game::Timer_Scheduler* get_scheduler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scheduler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Timer_Scheduler*>();
+    }
+    void Init(Il2CppObject* a0, Il2CppObject* a1, int64_t a2, int64_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool Change(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Change", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Change(int64_t a0, int64_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Change", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void KeepRootedWhileScheduled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeepRootedWhileScheduled", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static int64_t GetTimeMonotonic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTimeMonotonic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>();
+    }
     uint8_t _tail_0x43[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Timer) == 0x48, "sizeof(System_Threading_Timer)");
+static_assert(offsetof(System_Threading_Timer, callback) == 0x18, "System_Threading_Timer.callback");
+static_assert(offsetof(System_Threading_Timer, state) == 0x20, "System_Threading_Timer.state");
+static_assert(offsetof(System_Threading_Timer, due_time_ms) == 0x28, "System_Threading_Timer.due_time_ms");
+static_assert(offsetof(System_Threading_Timer, period_ms) == 0x30, "System_Threading_Timer.period_ms");
+static_assert(offsetof(System_Threading_Timer, next_run) == 0x38, "System_Threading_Timer.next_run");
+static_assert(offsetof(System_Threading_Timer, disposed) == 0x40, "System_Threading_Timer.disposed");
+static_assert(offsetof(System_Threading_Timer, is_dead) == 0x41, "System_Threading_Timer.is_dead");
+static_assert(offsetof(System_Threading_Timer, is_added) == 0x42, "System_Threading_Timer.is_added");
 
 }  // namespace pha::game

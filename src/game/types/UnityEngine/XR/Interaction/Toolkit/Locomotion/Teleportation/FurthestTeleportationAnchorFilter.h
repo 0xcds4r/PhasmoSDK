@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_FurthestTeleportationAnchorFilter : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_FurthestTeleportationAnchorFilter : ::pha::game::UnityEngine_ScriptableObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation.FurthestTeleportationAnchorFilter");
+        return klass;
+    }
+    int32_t GetDestinationAnchorIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDestinationAnchorIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_FurthestTeleportationAnchorFilter) == 0x18, "sizeof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_FurthestTeleportationAnchorFilter)");
+
 
 }  // namespace pha::game

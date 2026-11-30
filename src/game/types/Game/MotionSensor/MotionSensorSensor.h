@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,41 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_Sensor;
-struct UnityEngine_Light;
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct MotionSensor_MotionSensorSensor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Micosmo_SensorToolkit_Sensor* sensor;  // 0x10
-    ::pha::game::UnityEngine_Light* light;  // 0x18
-    ::pha::unity::GameObject* visualObject;  // 0x20
-    ::pha::game::UnityEngine_UI_Image* mapIcon;  // 0x28
-    ::pha::il2cpp::Il2CppString* emissionString;  // 0x30
-    ::pha::il2cpp::Il2CppString* emission2String;  // 0x38
-    float lightIntensity;  // 0x40
-    bool isActive;  // 0x44
+    Il2CppObject* sensor;  // 0x10
+    Il2CppObject* light;  // 0x18
+    Il2CppObject* visualObject;  // 0x20
+    Il2CppObject* mapIcon;  // 0x28
+    Il2CppObject* verticalMapIcon;  // 0x30
+    Il2CppString* emissionString;  // 0x38
+    Il2CppString* emission2String;  // 0x40
+    float lightIntensity;  // 0x48
+    bool isActive;  // 0x4c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MotionSensor.MotionSensorSensor");
         return klass;
     }
-    void SetActive(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetActive", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    uint8_t _tail_0x45[0x3];
+    uint8_t _tail_0x4d[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(MotionSensor_MotionSensorSensor, sensor) == 0x10, "MotionSensor_MotionSensorSensor.sensor");
 static_assert(offsetof(MotionSensor_MotionSensorSensor, light) == 0x18, "MotionSensor_MotionSensorSensor.light");
 static_assert(offsetof(MotionSensor_MotionSensorSensor, visualObject) == 0x20, "MotionSensor_MotionSensorSensor.visualObject");
 static_assert(offsetof(MotionSensor_MotionSensorSensor, mapIcon) == 0x28, "MotionSensor_MotionSensorSensor.mapIcon");
-static_assert(offsetof(MotionSensor_MotionSensorSensor, emissionString) == 0x30, "MotionSensor_MotionSensorSensor.emissionString");
-static_assert(offsetof(MotionSensor_MotionSensorSensor, emission2String) == 0x38, "MotionSensor_MotionSensorSensor.emission2String");
-static_assert(offsetof(MotionSensor_MotionSensorSensor, lightIntensity) == 0x40, "MotionSensor_MotionSensorSensor.lightIntensity");
-static_assert(offsetof(MotionSensor_MotionSensorSensor, isActive) == 0x44, "MotionSensor_MotionSensorSensor.isActive");
-static_assert(sizeof(MotionSensor_MotionSensorSensor) == 0x48, "sizeof(MotionSensor_MotionSensorSensor)");
+static_assert(offsetof(MotionSensor_MotionSensorSensor, verticalMapIcon) == 0x30, "MotionSensor_MotionSensorSensor.verticalMapIcon");
+static_assert(offsetof(MotionSensor_MotionSensorSensor, emissionString) == 0x38, "MotionSensor_MotionSensorSensor.emissionString");
+static_assert(offsetof(MotionSensor_MotionSensorSensor, emission2String) == 0x40, "MotionSensor_MotionSensorSensor.emission2String");
+static_assert(offsetof(MotionSensor_MotionSensorSensor, lightIntensity) == 0x48, "MotionSensor_MotionSensorSensor.lightIntensity");
+static_assert(offsetof(MotionSensor_MotionSensorSensor, isActive) == 0x4c, "MotionSensor_MotionSensorSensor.isActive");
 
 }  // namespace pha::game

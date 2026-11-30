@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_ShaderKeywordSet : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_KeywordState;  // 0x10
-    intptr_t m_Shader;  // 0x18
-    intptr_t m_ComputeShader;  // 0x20
-    uint64_t m_StateIndex;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ShaderKeywordSet {
+    Il2CppObject* m_KeywordState;  // 0x0
+    Il2CppObject* m_Shader;  // 0x8
+    Il2CppObject* m_ComputeShader;  // 0x10
+    uint64_t m_StateIndex;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ShaderKeywordSet");
+        return klass;
+    }
+    static bool IsKeywordNameEnabled(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsKeywordNameEnabled", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* GetEnabledKeywords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnabledKeywords", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void CheckKeywordCompatible(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckKeywordCompatible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsEnabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static int32_t ShaderKeywordComparer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShaderKeywordComparer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static bool IsKeywordNameEnabled_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsKeywordNameEnabled_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* GetEnabledKeywords_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnabledKeywords_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ShaderKeywordSet) == 0x30, "sizeof(UnityEngine_Rendering_ShaderKeywordSet)");
+static_assert(offsetof(UnityEngine_Rendering_ShaderKeywordSet, m_KeywordState) == 0x0, "UnityEngine_Rendering_ShaderKeywordSet.m_KeywordState");
+static_assert(offsetof(UnityEngine_Rendering_ShaderKeywordSet, m_Shader) == 0x8, "UnityEngine_Rendering_ShaderKeywordSet.m_Shader");
+static_assert(offsetof(UnityEngine_Rendering_ShaderKeywordSet, m_ComputeShader) == 0x10, "UnityEngine_Rendering_ShaderKeywordSet.m_ComputeShader");
+static_assert(offsetof(UnityEngine_Rendering_ShaderKeywordSet, m_StateIndex) == 0x18, "UnityEngine_Rendering_ShaderKeywordSet.m_StateIndex");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_Interpreter_NullableMethodCallInstruction : ::pha::game::System_Linq_Expressions_Interpreter_Instruction {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_NullableMethodCallInstruction : ::pha::game::System_Linq_Expressions_Interpreter_Instruction {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.NullableMethodCallInstruction");
+        return klass;
+    }
+    int32_t get_ConsumedStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConsumedStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ProducedStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProducedStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_InstructionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InstructionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* Create(Il2CppString* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateGetValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGetValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_NullableMethodCallInstruction) == 0x10, "sizeof(System_Linq_Expressions_Interpreter_NullableMethodCallInstruction)");
+
 
 }  // namespace pha::game

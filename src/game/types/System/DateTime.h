@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,520 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_DateTime {
     uint64_t _dateData;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.DateTime");
+        return klass;
+    }
+    int64_t get_InternalTicks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalTicks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    uint64_t get_InternalKind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalKind", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this);
+    }
+    Il2CppObject* Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Add(double a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* AddDays(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDays", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AddHours(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddHours", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AddMilliseconds(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMilliseconds", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AddMonths(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMonths", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AddSeconds(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSeconds", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AddTicks(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTicks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AddYears(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddYears", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static int32_t Compare(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareTo", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static int64_t DateToTicks(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DateToTicks", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1, a2);
+    }
+    static int64_t TimeToTicks(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TimeToTicks", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1, a2);
+    }
+    static int32_t DaysInMonth(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DaysInMonth", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int64_t DoubleDateToTicks(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoubleDateToTicks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppObject* FromBinary(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromBinary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromBinaryRaw(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromBinaryRaw", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromFileTime(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromFileTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromFileTimeUtc(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromFileTimeUtc", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromOADate(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromOADate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* SpecifyKind(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpecifyKind", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* get_Date() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Date", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetDatePart(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDatePart", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void GetDatePart(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDatePart", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    int32_t get_Day() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Day", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_DayOfWeek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DayOfWeek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_DayOfYear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DayOfYear", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Hour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Hour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool IsAmbiguousDaylightSavingTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAmbiguousDaylightSavingTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Kind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Kind", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Millisecond() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Millisecond", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Minute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Minute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Month() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Month", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* get_Now() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Now", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    int32_t get_Second() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Second", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int64_t get_Ticks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Ticks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppObject* get_TimeOfDay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TimeOfDay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Year() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Year", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool IsLeapYear(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLeapYear", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Parse(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Parse(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    Il2CppObject* Subtract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Subtract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static double TicksToOADate(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TicksToOADate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0);
+    }
+    double ToOADate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToOADate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    int64_t ToFileTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToFileTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t ToFileTimeUtc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToFileTimeUtc", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppObject* ToLocalTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToLocalTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ToLocalTime(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToLocalTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    bool TryFormat(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryFormat", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* ToUniversalTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUniversalTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool TryParse(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool TryParse(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParse", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* op_Addition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Addition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_LessThan(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_LessThan", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_LessThanOrEqual(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_LessThanOrEqual", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_GreaterThan(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_GreaterThan", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_GreaterThanOrEqual(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_GreaterThanOrEqual", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    Il2CppObject* GetTypeCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool TryCreate(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryCreate", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static Il2CppObject* get_UtcNow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UtcNow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int64_t GetSystemTimeAsFileTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSystemTimeAsFileTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>();
+    }
+    int64_t ToBinaryRaw() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToBinaryRaw", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_DateTime) == 0x8, "sizeof(System_DateTime)");
+static_assert(offsetof(System_DateTime, _dateData) == 0x0, "System_DateTime._dateData");
 
 }  // namespace pha::game

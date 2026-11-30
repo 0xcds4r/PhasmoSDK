@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_PrimitiveArray : ::pha::il2cpp::Il2CppObject {
-    int32_t code;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppArray<bool>* booleanA;  // 0x18
-    Il2CppArray<char16_t>* charA;  // 0x20
-    Il2CppArray<double>* doubleA;  // 0x28
-    Il2CppArray<int16_t>* int16A;  // 0x30
-    Il2CppArray<int32_t>* int32A;  // 0x38
-    Il2CppArray<int64_t>* int64A;  // 0x40
-    Il2CppArray<int8_t>* sbyteA;  // 0x48
-    Il2CppArray<float>* singleA;  // 0x50
-    Il2CppArray<uint16_t>* uint16A;  // 0x58
-    Il2CppArray<uint32_t>* uint32A;  // 0x60
-    Il2CppArray<uint64_t>* uint64A;  // 0x68
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_PrimitiveArray : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* code;  // 0x10
+    bool booleanA;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    char16_t charA;  // 0x20
+    uint8_t _pad_0x22[0x6];
+    double doubleA;  // 0x28
+    int16_t int16A;  // 0x30
+    uint8_t _pad_0x32[0x6];
+    int32_t int32A;  // 0x38
+    uint8_t _pad_0x3c[0x4];
+    int64_t int64A;  // 0x40
+    int8_t sbyteA;  // 0x48
+    uint8_t _pad_0x49[0x7];
+    float singleA;  // 0x50
+    uint8_t _pad_0x54[0x4];
+    uint16_t uint16A;  // 0x58
+    uint8_t _pad_0x5a[0x6];
+    uint32_t uint32A;  // 0x60
+    uint8_t _pad_0x64[0x4];
+    uint64_t uint64A;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.PrimitiveArray");
+        return klass;
+    }
+    void Init(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetValue(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray) == 0x70, "sizeof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray, code) == 0x10, "System_Runtime_Serialization_Formatters_Binary_PrimitiveArray.code");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray, booleanA) == 0x18, "System_Runtime_Serialization_Formatters_Binary_PrimitiveArray.booleanA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray, charA) == 0x20, "System_Runtime_Serialization_Formatters_Binary_PrimitiveArray.charA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray, doubleA) == 0x28, "System_Runtime_Serialization_Formatters_Binary_PrimitiveArray.doubleA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray, int16A) == 0x30, "System_Runtime_Serialization_Formatters_Binary_PrimitiveArray.int16A");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray, int32A) == 0x38, "System_Runtime_Serialization_Formatters_Binary_PrimitiveArray.int32A");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray, int64A) == 0x40, "System_Runtime_Serialization_Formatters_Binary_PrimitiveArray.int64A");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray, sbyteA) == 0x48, "System_Runtime_Serialization_Formatters_Binary_PrimitiveArray.sbyteA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray, singleA) == 0x50, "System_Runtime_Serialization_Formatters_Binary_PrimitiveArray.singleA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray, uint16A) == 0x58, "System_Runtime_Serialization_Formatters_Binary_PrimitiveArray.uint16A");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray, uint32A) == 0x60, "System_Runtime_Serialization_Formatters_Binary_PrimitiveArray.uint32A");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_PrimitiveArray, uint64A) == 0x68, "System_Runtime_Serialization_Formatters_Binary_PrimitiveArray.uint64A");
 
 }  // namespace pha::game

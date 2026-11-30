@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ES3Internal_ES3RefIdDictionary;
-
-struct alignas(8) ES3Internal_ES3Prefab : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct ES3Internal_ES3Prefab : ::pha::unity::MonoBehaviour {
     int64_t prefabId;  // 0x20
-    ::pha::game::ES3Internal_ES3RefIdDictionary* localRefs;  // 0x28
+    Il2CppObject* localRefs;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.ES3Prefab");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int64_t Get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    int64_t Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    Il2CppObject* GetReferences() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReferences", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ApplyReferences(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyReferences", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int64_t GetNewRefID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNewRefID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Internal_ES3Prefab) == 0x30, "sizeof(ES3Internal_ES3Prefab)");
+static_assert(offsetof(ES3Internal_ES3Prefab, prefabId) == 0x20, "ES3Internal_ES3Prefab.prefabId");
+static_assert(offsetof(ES3Internal_ES3Prefab, localRefs) == 0x28, "ES3Internal_ES3Prefab.localRefs");
 
 }  // namespace pha::game

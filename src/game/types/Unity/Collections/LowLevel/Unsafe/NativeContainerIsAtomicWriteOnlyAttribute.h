@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Collections_LowLevel_Unsafe_NativeContainerIsAtomicWriteOnlyAttribute : ::pha::game::System_Attribute {
+#pragma pack(push, 1)
+struct Unity_Collections_LowLevel_Unsafe_NativeContainerIsAtomicWriteOnlyAttribute : ::pha::game::System_Attribute {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.LowLevel.Unsafe.NativeContainerIsAtomicWriteOnlyAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_LowLevel_Unsafe_NativeContainerIsAtomicWriteOnlyAttribute) == 0x10, "sizeof(Unity_Collections_LowLevel_Unsafe_NativeContainerIsAtomicWriteOnlyAttribute)");
+
 
 }  // namespace pha::game

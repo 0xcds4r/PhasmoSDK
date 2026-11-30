@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
+struct Stream;
 
-struct alignas(8) System_ComponentModel_Design_RuntimeLicenseContext : ::pha::game::System_ComponentModel_LicenseContext {
-    ::pha::game::System_Collections_Hashtable* savedLicenseKeys;  // 0x10
+#pragma pack(push, 1)
+struct System_ComponentModel_Design_RuntimeLicenseContext : ::pha::game::System_ComponentModel_LicenseContext {
+    Il2CppObject* savedLicenseKeys;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.Design.RuntimeLicenseContext");
+        return klass;
+    }
+    Il2CppString* GetLocalPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetSavedLicenseKey(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSavedLicenseKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    ::pha::game::Stream* CaseInsensitiveManifestResourceStreamLookup(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CaseInsensitiveManifestResourceStreamLookup", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_Design_RuntimeLicenseContext) == 0x18, "sizeof(System_ComponentModel_Design_RuntimeLicenseContext)");
+static_assert(offsetof(System_ComponentModel_Design_RuntimeLicenseContext, savedLicenseKeys) == 0x10, "System_ComponentModel_Design_RuntimeLicenseContext.savedLicenseKeys");
 
 }  // namespace pha::game

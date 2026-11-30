@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,158 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_BinaryExpression : ::pha::game::System_Linq_Expressions_Expression {
-    ::pha::game::System_Linq_Expressions_Expression* _Right_k__BackingField;  // 0x10
-    ::pha::game::System_Linq_Expressions_Expression* _Left_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct System_Linq_Expressions_BinaryExpression : ::pha::game::System_Linq_Expressions_Expression {
+    Il2CppObject* _Right_k__BackingField;  // 0x10
+    Il2CppObject* _Left_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.BinaryExpression");
+        return klass;
+    }
+    bool get_CanReduce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanReduce", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool IsOpAssignment(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOpAssignment", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* get_Right() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Right", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Left() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Left", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Method() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Method", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Update(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* Reduce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reduce", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* GetBinaryOpFromAssignmentOp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBinaryOpFromAssignmentOp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* ReduceVariable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReduceVariable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReduceMember() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReduceMember", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReduceIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReduceIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Conversion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Conversion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetConversion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetConversion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsLifted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLifted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsLiftedToNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLiftedToNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* Accept(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Accept", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool get_IsLiftedLogical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLiftedLogical", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsReferenceComparison() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReferenceComparison", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* ReduceUserdefinedLifted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReduceUserdefinedLifted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_BinaryExpression) == 0x20, "sizeof(System_Linq_Expressions_BinaryExpression)");
+static_assert(offsetof(System_Linq_Expressions_BinaryExpression, _Right_k__BackingField) == 0x10, "System_Linq_Expressions_BinaryExpression.<Right>k__BackingField");
+static_assert(offsetof(System_Linq_Expressions_BinaryExpression, _Left_k__BackingField) == 0x18, "System_Linq_Expressions_BinaryExpression.<Left>k__BackingField");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,88 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_BakerTransform;
-
-struct alignas(8) RootMotion_GenericBaker : ::pha::game::RootMotion_Baker {
+#pragma pack(push, 1)
+struct RootMotion_GenericBaker : ::pha::game::RootMotion_Baker {
     bool markAsLegacy;  // 0x98
     uint8_t _pad_0x99[0x7];
-    ::pha::unity::Transform* root;  // 0xa0
-    ::pha::unity::Transform* rootNode;  // 0xa8
-    Il2CppArray<::pha::unity::Transform*>* ignoreList;  // 0xb0
-    Il2CppArray<::pha::unity::Transform*>* bakePositionList;  // 0xb8
-    Il2CppArray<::pha::game::RootMotion_BakerTransform*>* children;  // 0xc0
-    ::pha::game::RootMotion_BakerTransform* rootChild;  // 0xc8
+    Il2CppObject* root;  // 0xa0
+    Il2CppObject* rootNode;  // 0xa8
+    Il2CppObject* ignoreList;  // 0xb0
+    Il2CppObject* bakePositionList;  // 0xb8
+    Il2CppObject* children;  // 0xc0
+    Il2CppObject* rootChild;  // 0xc8
     int32_t rootChildIndex;  // 0xd0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.GenericBaker");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetCharacterRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacterRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnStartBaking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStartBaking", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSetLoopFrame(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSetLoopFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSetCurves(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSetCurves", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSetKeyframes(float a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSetKeyframes", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsIgnored(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsIgnored", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool BakePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BakePosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
     uint8_t _tail_0xd4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_GenericBaker) == 0xd8, "sizeof(RootMotion_GenericBaker)");
+static_assert(offsetof(RootMotion_GenericBaker, markAsLegacy) == 0x98, "RootMotion_GenericBaker.markAsLegacy");
+static_assert(offsetof(RootMotion_GenericBaker, root) == 0xa0, "RootMotion_GenericBaker.root");
+static_assert(offsetof(RootMotion_GenericBaker, rootNode) == 0xa8, "RootMotion_GenericBaker.rootNode");
+static_assert(offsetof(RootMotion_GenericBaker, ignoreList) == 0xb0, "RootMotion_GenericBaker.ignoreList");
+static_assert(offsetof(RootMotion_GenericBaker, bakePositionList) == 0xb8, "RootMotion_GenericBaker.bakePositionList");
+static_assert(offsetof(RootMotion_GenericBaker, children) == 0xc0, "RootMotion_GenericBaker.children");
+static_assert(offsetof(RootMotion_GenericBaker, rootChild) == 0xc8, "RootMotion_GenericBaker.rootChild");
+static_assert(offsetof(RootMotion_GenericBaker, rootChildIndex) == 0xd0, "RootMotion_GenericBaker.rootChildIndex");
 
 }  // namespace pha::game

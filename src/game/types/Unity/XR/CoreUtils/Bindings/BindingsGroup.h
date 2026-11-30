@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_IEventBinding_;
-
-struct alignas(8) Unity_XR_CoreUtils_Bindings_BindingsGroup : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_IEventBinding_* m_Bindings;  // 0x10
+#pragma pack(push, 1)
+struct Unity_XR_CoreUtils_Bindings_BindingsGroup : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Bindings;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.CoreUtils.Bindings.BindingsGroup");
+        return klass;
+    }
+    void AddBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Bind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Unbind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unbind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_CoreUtils_Bindings_BindingsGroup) == 0x18, "sizeof(Unity_XR_CoreUtils_Bindings_BindingsGroup)");
+static_assert(offsetof(Unity_XR_CoreUtils_Bindings_BindingsGroup, m_Bindings) == 0x10, "Unity_XR_CoreUtils_Bindings_BindingsGroup.m_Bindings");
 
 }  // namespace pha::game

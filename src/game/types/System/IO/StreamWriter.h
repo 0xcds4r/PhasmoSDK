@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,237 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
-struct System_Text_Encoder;
-struct System_Text_Encoding;
-struct System_Threading_Tasks_Task;
+struct Stream;
 
-struct alignas(8) System_IO_StreamWriter : ::pha::game::System_IO_TextWriter {
-    ::pha::game::System_IO_Stream* _stream;  // 0x30
-    ::pha::game::System_Text_Encoding* _encoding;  // 0x38
-    ::pha::game::System_Text_Encoder* _encoder;  // 0x40
-    Il2CppArray<uint8_t>* _byteBuffer;  // 0x48
-    Il2CppArray<char16_t>* _charBuffer;  // 0x50
+#pragma pack(push, 1)
+struct System_IO_StreamWriter : ::pha::game::System_IO_TextWriter {
+    ::pha::game::Stream* _stream;  // 0x30
+    Il2CppObject* _encoding;  // 0x38
+    Il2CppObject* _encoder;  // 0x40
+    uint8_t _byteBuffer;  // 0x48
+    uint8_t _pad_0x49[0x7];
+    char16_t _charBuffer;  // 0x50
+    uint8_t _pad_0x52[0x6];
     int32_t _charPos;  // 0x58
     int32_t _charLen;  // 0x5c
     bool _autoFlush;  // 0x60
     bool _haveWrittenPreamble;  // 0x61
     bool _closable;  // 0x62
     uint8_t _pad_0x63[0x5];
-    ::pha::game::System_Threading_Tasks_Task* _asyncWriteTask;  // 0x68
+    Il2CppObject* _asyncWriteTask;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.StreamWriter");
+        return klass;
+    }
+    void CheckAsyncTaskInProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckAsyncTaskInProgress", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ThrowAsyncIOInProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowAsyncIOInProgress", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* get_UTF8NoBOM() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UTF8NoBOM", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Init(::pha::game::Stream* a0, Il2CppObject* a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Flush(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void set_AutoFlush(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AutoFlush", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Stream* get_BaseStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    bool get_LeaveOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LeaveOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Encoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Encoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Write(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteSpan(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSpan", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Write(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteLine(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* WriteAsync(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* WriteAsyncInternal(Il2CppObject* a0, Il2CppString* a1, char16_t a2, int32_t a3, int32_t a4, char16_t a5, bool a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAsyncInternal", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    Il2CppObject* WriteAsync(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static Il2CppObject* WriteAsyncInternal(Il2CppObject* a0, Il2CppObject* a1, char16_t a2, int32_t a3, int32_t a4, char16_t a5, bool a6, bool a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAsyncInternal", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    Il2CppObject* WriteLineAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLineAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* WriteLineAsync(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLineAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* FlushAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CharPos_Prop(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CharPos_Prop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_HaveWrittenPreamble_Prop(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HaveWrittenPreamble_Prop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* FlushAsyncInternal(bool a0, bool a1, char16_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushAsyncInternal", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* FlushAsyncInternal(Il2CppObject* a0, bool a1, bool a2, char16_t a3, int32_t a4, bool a5, Il2CppObject* a6, Il2CppObject* a7, uint8_t a8, ::pha::game::Stream* a9, Il2CppObject* a10) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushAsyncInternal", 11);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_StreamWriter) == 0x70, "sizeof(System_IO_StreamWriter)");
+static_assert(offsetof(System_IO_StreamWriter, _stream) == 0x30, "System_IO_StreamWriter._stream");
+static_assert(offsetof(System_IO_StreamWriter, _encoding) == 0x38, "System_IO_StreamWriter._encoding");
+static_assert(offsetof(System_IO_StreamWriter, _encoder) == 0x40, "System_IO_StreamWriter._encoder");
+static_assert(offsetof(System_IO_StreamWriter, _byteBuffer) == 0x48, "System_IO_StreamWriter._byteBuffer");
+static_assert(offsetof(System_IO_StreamWriter, _charBuffer) == 0x50, "System_IO_StreamWriter._charBuffer");
+static_assert(offsetof(System_IO_StreamWriter, _charPos) == 0x58, "System_IO_StreamWriter._charPos");
+static_assert(offsetof(System_IO_StreamWriter, _charLen) == 0x5c, "System_IO_StreamWriter._charLen");
+static_assert(offsetof(System_IO_StreamWriter, _autoFlush) == 0x60, "System_IO_StreamWriter._autoFlush");
+static_assert(offsetof(System_IO_StreamWriter, _haveWrittenPreamble) == 0x61, "System_IO_StreamWriter._haveWrittenPreamble");
+static_assert(offsetof(System_IO_StreamWriter, _closable) == 0x62, "System_IO_StreamWriter._closable");
+static_assert(offsetof(System_IO_StreamWriter, _asyncWriteTask) == 0x68, "System_IO_StreamWriter._asyncWriteTask");
 
 }  // namespace pha::game

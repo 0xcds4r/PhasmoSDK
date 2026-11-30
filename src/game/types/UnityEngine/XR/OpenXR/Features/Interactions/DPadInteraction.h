@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
-    float forceThresholdLeft;  // 0x50
-    float forceThresholdReleaseLeft;  // 0x54
-    float centerRegionLeft;  // 0x58
-    float wedgeAngleLeft;  // 0x5c
-    bool isStickyLeft;  // 0x60
-    uint8_t _pad_0x61[0x3];
-    float forceThresholdRight;  // 0x64
-    float forceThresholdReleaseRight;  // 0x68
-    float centerRegionRight;  // 0x6c
-    float wedgeAngleRight;  // 0x70
-    bool isStickyRight;  // 0x74
-    uint8_t _pad_0x75[0x3];
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* extensionStrings;  // 0x78
-};
+struct OpenXRInteractionFeature_ActionMapConfig;
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction) == 0x80, "sizeof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction)");
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
+    float forceThresholdLeft;  // 0x70
+    float forceThresholdReleaseLeft;  // 0x74
+    float centerRegionLeft;  // 0x78
+    float wedgeAngleLeft;  // 0x7c
+    bool isStickyLeft;  // 0x80
+    uint8_t _pad_0x81[0x3];
+    float forceThresholdRight;  // 0x84
+    float forceThresholdReleaseRight;  // 0x88
+    float centerRegionRight;  // 0x8c
+    float wedgeAngleRight;  // 0x90
+    bool isStickyRight;  // 0x94
+    uint8_t _pad_0x95[0x3];
+    Il2CppString* extensionStrings;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.Features.Interactions.DPadInteraction");
+        return klass;
+    }
+    bool get_IsAdditive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAdditive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void RegisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetDeviceLayoutName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceLayoutName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void RegisterActionMapsWithRuntime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterActionMapsWithRuntime", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddAdditiveActions(Il2CppObject* a0, ::pha::game::OpenXRInteractionFeature_ActionMapConfig* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAdditiveActions", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction, forceThresholdLeft) == 0x70, "UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction.forceThresholdLeft");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction, forceThresholdReleaseLeft) == 0x74, "UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction.forceThresholdReleaseLeft");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction, centerRegionLeft) == 0x78, "UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction.centerRegionLeft");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction, wedgeAngleLeft) == 0x7c, "UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction.wedgeAngleLeft");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction, isStickyLeft) == 0x80, "UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction.isStickyLeft");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction, forceThresholdRight) == 0x84, "UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction.forceThresholdRight");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction, forceThresholdReleaseRight) == 0x88, "UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction.forceThresholdReleaseRight");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction, centerRegionRight) == 0x8c, "UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction.centerRegionRight");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction, wedgeAngleRight) == 0x90, "UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction.wedgeAngleRight");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction, isStickyRight) == 0x94, "UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction.isStickyRight");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction, extensionStrings) == 0x98, "UnityEngine_XR_OpenXR_Features_Interactions_DPadInteraction.extensionStrings");
 
 }  // namespace pha::game

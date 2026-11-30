@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_VFX_VFXExpressionValues : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VFXExpressionValues : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VFXExpressionValues");
+        return klass;
+    }
+    static Il2CppObject* CreateExpressionValuesWrapper(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateExpressionValuesWrapper", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool GetBool(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBool", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetInt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    uint32_t GetUInt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    float GetFloat(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppObject* GetVector3(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVector3", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool GetBool_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBool_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static int32_t GetInt_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static uint32_t GetUInt_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUInt_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static float GetFloat_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloat_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static void GetVector3_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVector3_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VFXExpressionValues) == 0x18, "sizeof(UnityEngine_VFX_VFXExpressionValues)");
+static_assert(offsetof(UnityEngine_VFX_VFXExpressionValues, m_Ptr) == 0x10, "UnityEngine_VFX_VFXExpressionValues.m_Ptr");
 
 }  // namespace pha::game

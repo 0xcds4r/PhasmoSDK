@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,35 +30,264 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_AsymmetricAlgorithm;
-struct System_Security_Cryptography_X509Certificates_X500DistinguishedName;
-struct System_Security_Cryptography_X509Certificates_X509Certificate2Collection;
-struct System_Security_Cryptography_X509Certificates_X509ChainElement;
-struct System_Security_Cryptography_X509Certificates_X509ChainElementCollection;
-struct System_Security_Cryptography_X509Certificates_X509ChainPolicy;
-struct System_Security_Cryptography_X509Certificates_X509ChainStatus;
-struct System_Security_Cryptography_X509Certificates_X509Store;
+struct X509Crl_X509CrlEntry;
 
-struct alignas(8) System_Security_Cryptography_X509Certificates_X509ChainImplMono : ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainImpl {
-    int32_t location;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainElementCollection* elements;  // 0x18
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainPolicy* policy;  // 0x20
-    Il2CppArray<::pha::game::System_Security_Cryptography_X509Certificates_X509ChainStatus*>* status;  // 0x28
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X509ChainImplMono : ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainImpl {
+    Il2CppObject* location;  // 0x10
+    Il2CppObject* elements;  // 0x18
+    Il2CppObject* policy;  // 0x20
+    Il2CppObject* status;  // 0x28
     int32_t max_path_length;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Security_Cryptography_X509Certificates_X500DistinguishedName* working_issuer_name;  // 0x38
-    ::pha::game::System_Security_Cryptography_AsymmetricAlgorithm* working_public_key;  // 0x40
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainElement* bce_restriction;  // 0x48
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2Collection* roots;  // 0x50
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2Collection* cas;  // 0x58
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Store* root_store;  // 0x60
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Store* ca_store;  // 0x68
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Store* user_root_store;  // 0x70
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Store* user_ca_store;  // 0x78
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2Collection* collection;  // 0x80
+    Il2CppObject* working_issuer_name;  // 0x38
+    Il2CppObject* working_public_key;  // 0x40
+    Il2CppObject* bce_restriction;  // 0x48
+    Il2CppObject* roots;  // 0x50
+    Il2CppObject* cas;  // 0x58
+    Il2CppObject* root_store;  // 0x60
+    Il2CppObject* ca_store;  // 0x68
+    Il2CppObject* user_root_store;  // 0x70
+    Il2CppObject* user_ca_store;  // 0x78
+    Il2CppObject* collection;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X509ChainImplMono");
+        return klass;
+    }
+    bool get_IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_ChainElements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainElements", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChainPolicy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainPolicy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChainStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddStatus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddStatus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Build(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Build", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Roots() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Roots", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_CertificateAuthorities() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CertificateAuthorities", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_LMRootStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LMRootStore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_UserRootStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserRootStore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_LMCAStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LMCAStore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_UserCAStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserCAStore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_CertificateCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CertificateCollection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* BuildChainFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildChainFrom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SelectBestFromCollection(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectBestFromCollection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* FindParent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindParent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsChainComplete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsChainComplete", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsSelfIssued(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSelfIssued", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ValidateChain(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateChain", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Process(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PrepareForNextCertificate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareForNextCertificate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WrapUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WrapUp", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessCertificateExtensions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessCertificateExtensions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsSignedWith(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSignedWith", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* GetSubjectKeyIdentifier(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSubjectKeyIdentifier", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void CheckRevocationOnChain(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckRevocationOnChain", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* CheckCrls(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCrls", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    Il2CppObject* FindCrl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindCrl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool ProcessCrlExtensions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessCrlExtensions", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ProcessCrlEntryExtensions(::pha::game::X509Crl_X509CrlEntry* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessCrlEntryExtensions", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509ChainImplMono) == 0x88, "sizeof(System_Security_Cryptography_X509Certificates_X509ChainImplMono)");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, location) == 0x10, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.location");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, elements) == 0x18, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.elements");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, policy) == 0x20, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.policy");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, status) == 0x28, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.status");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, max_path_length) == 0x30, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.max_path_length");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, working_issuer_name) == 0x38, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.working_issuer_name");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, working_public_key) == 0x40, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.working_public_key");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, bce_restriction) == 0x48, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.bce_restriction");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, roots) == 0x50, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.roots");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, cas) == 0x58, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.cas");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, root_store) == 0x60, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.root_store");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, ca_store) == 0x68, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.ca_store");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, user_root_store) == 0x70, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.user_root_store");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, user_ca_store) == 0x78, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.user_ca_store");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainImplMono, collection) == 0x80, "System_Security_Cryptography_X509Certificates_X509ChainImplMono.collection");
 
 }  // namespace pha::game

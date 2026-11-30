@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,141 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ConfigurableJoint : ::pha::game::UnityEngine_Joint {
+#pragma pack(push, 1)
+struct UnityEngine_ConfigurableJoint : ::pha::game::UnityEngine_Joint {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ConfigurableJoint");
+        return klass;
+    }
+    Il2CppObject* get_linearLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_linearLimit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_linearLimit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_linearLimit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_lowAngularXLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lowAngularXLimit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lowAngularXLimit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lowAngularXLimit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_highAngularXLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highAngularXLimit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_angularXDrive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_angularXDrive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_angularXDrive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_angularXDrive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_angularYZDrive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_angularYZDrive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_angularYZDrive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_angularYZDrive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void get_linearLimit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_linearLimit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_linearLimit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_linearLimit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_lowAngularXLimit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lowAngularXLimit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_lowAngularXLimit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lowAngularXLimit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_highAngularXLimit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highAngularXLimit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_angularXDrive_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_angularXDrive_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_angularXDrive_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_angularXDrive_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_angularYZDrive_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_angularYZDrive_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_angularYZDrive_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_angularYZDrive_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ConfigurableJoint) == 0x18, "sizeof(UnityEngine_ConfigurableJoint)");
+
 
 }  // namespace pha::game

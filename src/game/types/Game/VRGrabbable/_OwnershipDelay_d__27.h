@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VRGrabbable;
-
-struct alignas(8) VRGrabbable__OwnershipDelay_d__27 : ::pha::il2cpp::Il2CppObject {
-    int32_t __1__state;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppObject* __2__current;  // 0x18
-    ::pha::game::VRGrabbable* __4__this;  // 0x20
+#pragma pack(push, 1)
+struct VRGrabbable__OwnershipDelay_d__27 : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    bool leftHand;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VRGrabbable._OwnershipDelay_d__27");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VRGrabbable__OwnershipDelay_d__27) == 0x28, "sizeof(VRGrabbable__OwnershipDelay_d__27)");
+static_assert(offsetof(VRGrabbable__OwnershipDelay_d__27, leftHand) == 0x20, "VRGrabbable__OwnershipDelay_d__27.leftHand");
 
 }  // namespace pha::game

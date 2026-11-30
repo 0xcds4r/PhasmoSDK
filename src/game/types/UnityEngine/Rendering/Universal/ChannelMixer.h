@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_ClampedFloatParameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_ChannelMixer : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* redOutRedIn;  // 0x38
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* redOutGreenIn;  // 0x40
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* redOutBlueIn;  // 0x48
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* greenOutRedIn;  // 0x50
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* greenOutGreenIn;  // 0x58
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* greenOutBlueIn;  // 0x60
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* blueOutRedIn;  // 0x68
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* blueOutGreenIn;  // 0x70
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* blueOutBlueIn;  // 0x78
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ChannelMixer : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* redOutRedIn;  // 0x38
+    Il2CppObject* redOutGreenIn;  // 0x40
+    Il2CppObject* redOutBlueIn;  // 0x48
+    Il2CppObject* greenOutRedIn;  // 0x50
+    Il2CppObject* greenOutGreenIn;  // 0x58
+    Il2CppObject* greenOutBlueIn;  // 0x60
+    Il2CppObject* blueOutRedIn;  // 0x68
+    Il2CppObject* blueOutGreenIn;  // 0x70
+    Il2CppObject* blueOutBlueIn;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ChannelMixer");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ChannelMixer) == 0x80, "sizeof(UnityEngine_Rendering_Universal_ChannelMixer)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ChannelMixer, redOutRedIn) == 0x38, "UnityEngine_Rendering_Universal_ChannelMixer.redOutRedIn");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ChannelMixer, redOutGreenIn) == 0x40, "UnityEngine_Rendering_Universal_ChannelMixer.redOutGreenIn");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ChannelMixer, redOutBlueIn) == 0x48, "UnityEngine_Rendering_Universal_ChannelMixer.redOutBlueIn");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ChannelMixer, greenOutRedIn) == 0x50, "UnityEngine_Rendering_Universal_ChannelMixer.greenOutRedIn");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ChannelMixer, greenOutGreenIn) == 0x58, "UnityEngine_Rendering_Universal_ChannelMixer.greenOutGreenIn");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ChannelMixer, greenOutBlueIn) == 0x60, "UnityEngine_Rendering_Universal_ChannelMixer.greenOutBlueIn");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ChannelMixer, blueOutRedIn) == 0x68, "UnityEngine_Rendering_Universal_ChannelMixer.blueOutRedIn");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ChannelMixer, blueOutGreenIn) == 0x70, "UnityEngine_Rendering_Universal_ChannelMixer.blueOutGreenIn");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ChannelMixer, blueOutBlueIn) == 0x78, "UnityEngine_Rendering_Universal_ChannelMixer.blueOutBlueIn");
 
 }  // namespace pha::game

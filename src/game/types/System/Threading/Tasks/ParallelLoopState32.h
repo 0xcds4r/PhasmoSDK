@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_Tasks_ParallelLoopStateFlags32;
-
-struct alignas(8) System_Threading_Tasks_ParallelLoopState32 : ::pha::game::System_Threading_Tasks_ParallelLoopState {
-    ::pha::game::System_Threading_Tasks_ParallelLoopStateFlags32* _sharedParallelStateFlags;  // 0x18
+#pragma pack(push, 1)
+struct System_Threading_Tasks_ParallelLoopState32 : ::pha::game::System_Threading_Tasks_ParallelLoopState {
+    Il2CppObject* _sharedParallelStateFlags;  // 0x18
     int32_t _currentIteration;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.ParallelLoopState32");
+        return klass;
+    }
+    void set_CurrentIteration(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CurrentIteration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_ParallelLoopState32) == 0x28, "sizeof(System_Threading_Tasks_ParallelLoopState32)");
+static_assert(offsetof(System_Threading_Tasks_ParallelLoopState32, _sharedParallelStateFlags) == 0x18, "System_Threading_Tasks_ParallelLoopState32._sharedParallelStateFlags");
+static_assert(offsetof(System_Threading_Tasks_ParallelLoopState32, _currentIteration) == 0x20, "System_Threading_Tasks_ParallelLoopState32._currentIteration");
 
 }  // namespace pha::game

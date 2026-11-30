@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_SerStack : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* objects;  // 0x10
-    ::pha::il2cpp::Il2CppString* stackId;  // 0x18
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_SerStack : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* objects;  // 0x10
+    Il2CppString* stackId;  // 0x18
     int32_t top;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.SerStack");
+        return klass;
+    }
+    void Push(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Push", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Pop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void IncreaseCapacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncreaseCapacity", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Peek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Peek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* PeekPeek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PeekPeek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_SerStack) == 0x28, "sizeof(System_Runtime_Serialization_Formatters_Binary_SerStack)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerStack, objects) == 0x10, "System_Runtime_Serialization_Formatters_Binary_SerStack.objects");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerStack, stackId) == 0x18, "System_Runtime_Serialization_Formatters_Binary_SerStack.stackId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerStack, top) == 0x20, "System_Runtime_Serialization_Formatters_Binary_SerStack.top");
 
 }  // namespace pha::game

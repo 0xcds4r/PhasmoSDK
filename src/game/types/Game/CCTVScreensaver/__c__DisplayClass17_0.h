@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct CCTVScreensaver;
-
-struct alignas(8) CCTVScreensaver___c__DisplayClass17_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::CCTVScreensaver* __4__this;  // 0x10
+#pragma pack(push, 1)
+struct CCTVScreensaver___c__DisplayClass17_0 : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
     bool enable;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("CCTVScreensaver.__c__DisplayClass17_0");
+        return klass;
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(CCTVScreensaver___c__DisplayClass17_0) == 0x20, "sizeof(CCTVScreensaver___c__DisplayClass17_0)");
+static_assert(offsetof(CCTVScreensaver___c__DisplayClass17_0, enable) == 0x18, "CCTVScreensaver___c__DisplayClass17_0.enable");
 
 }  // namespace pha::game

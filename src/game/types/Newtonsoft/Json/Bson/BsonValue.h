@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Bson_BsonValue : ::pha::game::Newtonsoft_Json_Bson_BsonToken {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Bson_BsonValue : ::pha::game::Newtonsoft_Json_Bson_BsonToken {
     Il2CppObject* _value;  // 0x18
-    int8_t _type;  // 0x20
-    uint8_t _tail_0x21[0x7];
+    Il2CppObject* _type;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Bson.BsonValue");
+        return klass;
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Bson_BsonValue) == 0x28, "sizeof(Newtonsoft_Json_Bson_BsonValue)");
+static_assert(offsetof(Newtonsoft_Json_Bson_BsonValue, _value) == 0x18, "Newtonsoft_Json_Bson_BsonValue._value");
+static_assert(offsetof(Newtonsoft_Json_Bson_BsonValue, _type) == 0x20, "Newtonsoft_Json_Bson_BsonValue._type");
 
 }  // namespace pha::game

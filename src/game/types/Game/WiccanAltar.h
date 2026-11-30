@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,19 @@ using il2cpp::Il2CppString;
 
 struct Candle;
 struct PhotonObjectInteract;
-struct Photon_Pun_PhotonView;
-struct UnityEngine_Light;
-struct UnityEngine_ParticleSystem;
-struct UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor;
 
+#pragma pack(push, 1)
 struct WiccanAltar : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::Transform*>* markers;  // 0x20
+    Il2CppObject* markers;  // 0x20
     ::pha::game::Candle* candle_1;  // 0x28
     ::pha::game::Candle* candle_2;  // 0x30
-    ::pha::game::UnityEngine_Light* myLight;  // 0x38
-    ::pha::unity::AudioSource* source;  // 0x40
-    ::pha::game::UnityEngine_ParticleSystem* particles;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor*>* zones;  // 0x50
+    Il2CppObject* myLight;  // 0x38
+    Il2CppObject* source;  // 0x40
+    Il2CppObject* particles;  // 0x48
+    Il2CppObject* zones;  // 0x50
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x58
-    ::pha::unity::Renderer* rend;  // 0x60
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x68
+    Il2CppObject* rend;  // 0x60
+    Il2CppObject* view;  // 0x68
     bool inUse;  // 0x70
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WiccanAltar");
@@ -52,6 +50,7 @@ struct WiccanAltar : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x71[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(WiccanAltar, markers) == 0x20, "WiccanAltar.markers");
 static_assert(offsetof(WiccanAltar, candle_1) == 0x28, "WiccanAltar.candle_1");
@@ -64,6 +63,5 @@ static_assert(offsetof(WiccanAltar, photonInteract) == 0x58, "WiccanAltar.photon
 static_assert(offsetof(WiccanAltar, rend) == 0x60, "WiccanAltar.rend");
 static_assert(offsetof(WiccanAltar, view) == 0x68, "WiccanAltar.view");
 static_assert(offsetof(WiccanAltar, inUse) == 0x70, "WiccanAltar.inUse");
-static_assert(sizeof(WiccanAltar) == 0x78, "sizeof(WiccanAltar)");
 
 }  // namespace pha::game

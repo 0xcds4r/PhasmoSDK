@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Collections/Generic/List/IMatchmakingCallbacks_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_LoadBalancingClient;
-
-struct alignas(8) Photon_Realtime_MatchMakingCallbacksContainer : ::pha::game::System_Collections_Generic_List_IMatchmakingCallbacks_ {
-    ::pha::game::Photon_Realtime_LoadBalancingClient* client;  // 0x28
+#pragma pack(push, 1)
+struct Photon_Realtime_MatchMakingCallbacksContainer : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x18];
+    Il2CppObject* client;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.MatchMakingCallbacksContainer");
+        return klass;
+    }
+    void OnCreatedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCreatedRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnJoinedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCreateRoomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCreateRoomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnJoinRandomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRandomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnJoinRoomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnLeftRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFriendListUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFriendListUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_MatchMakingCallbacksContainer) == 0x30, "sizeof(Photon_Realtime_MatchMakingCallbacksContainer)");
+static_assert(offsetof(Photon_Realtime_MatchMakingCallbacksContainer, client) == 0x28, "Photon_Realtime_MatchMakingCallbacksContainer.client");
 
 }  // namespace pha::game

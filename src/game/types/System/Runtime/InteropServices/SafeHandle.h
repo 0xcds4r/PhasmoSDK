@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/ConstrainedExecution_CriticalFinalizerObject.h"
+#include "game/types/System/Runtime/ConstrainedExecution/CriticalFinalizerObject.h"
 
 namespace pha::game {
 
@@ -29,14 +30,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_InteropServices_SafeHandle : ::pha::game::System_Runtime_ConstrainedExecution_CriticalFinalizerObject {
-    intptr_t handle;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_InteropServices_SafeHandle : ::pha::game::System_Runtime_ConstrainedExecution_CriticalFinalizerObject {
+    Il2CppObject* handle;  // 0x10
     int32_t _state;  // 0x18
     bool _ownsHandle;  // 0x1c
     bool _fullyInitialized;  // 0x1d
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.InteropServices.SafeHandle");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* DangerousGetHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DangerousGetHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsClosed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsClosed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsInvalid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInvalid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ReleaseHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetHandleAsInvalid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHandleAsInvalid", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DangerousAddRef(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DangerousAddRef", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DangerousRelease() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DangerousRelease", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InternalDispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalDispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InternalFinalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalFinalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DangerousReleaseInternal(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DangerousReleaseInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x1e[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_InteropServices_SafeHandle) == 0x20, "sizeof(System_Runtime_InteropServices_SafeHandle)");
+static_assert(offsetof(System_Runtime_InteropServices_SafeHandle, handle) == 0x10, "System_Runtime_InteropServices_SafeHandle.handle");
+static_assert(offsetof(System_Runtime_InteropServices_SafeHandle, _state) == 0x18, "System_Runtime_InteropServices_SafeHandle._state");
+static_assert(offsetof(System_Runtime_InteropServices_SafeHandle, _ownsHandle) == 0x1c, "System_Runtime_InteropServices_SafeHandle._ownsHandle");
+static_assert(offsetof(System_Runtime_InteropServices_SafeHandle, _fullyInitialized) == 0x1d, "System_Runtime_InteropServices_SafeHandle._fullyInitialized");
 
 }  // namespace pha::game

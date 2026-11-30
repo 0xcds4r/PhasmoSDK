@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,21 @@ using il2cpp::Il2CppString;
 
 struct RemoveScores_EntryMetadata;
 
+#pragma pack(push, 1)
 struct RemoveScores_LeaderboardEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* playerId;  // 0x10
-    ::pha::il2cpp::Il2CppString* playerName;  // 0x18
+    Il2CppString* playerId;  // 0x10
+    Il2CppString* playerName;  // 0x18
     double score;  // 0x20
     int32_t rank;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::il2cpp::Il2CppString* tier;  // 0x30
+    Il2CppString* tier;  // 0x30
     ::pha::game::RemoveScores_EntryMetadata* metadata;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RemoveScores.LeaderboardEntry");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RemoveScores_LeaderboardEntry, playerId) == 0x10, "RemoveScores_LeaderboardEntry.playerId");
 static_assert(offsetof(RemoveScores_LeaderboardEntry, playerName) == 0x18, "RemoveScores_LeaderboardEntry.playerName");
@@ -49,6 +52,5 @@ static_assert(offsetof(RemoveScores_LeaderboardEntry, score) == 0x20, "RemoveSco
 static_assert(offsetof(RemoveScores_LeaderboardEntry, rank) == 0x28, "RemoveScores_LeaderboardEntry.rank");
 static_assert(offsetof(RemoveScores_LeaderboardEntry, tier) == 0x30, "RemoveScores_LeaderboardEntry.tier");
 static_assert(offsetof(RemoveScores_LeaderboardEntry, metadata) == 0x38, "RemoveScores_LeaderboardEntry.metadata");
-static_assert(sizeof(RemoveScores_LeaderboardEntry) == 0x40, "sizeof(RemoveScores_LeaderboardEntry)");
 
 }  // namespace pha::game

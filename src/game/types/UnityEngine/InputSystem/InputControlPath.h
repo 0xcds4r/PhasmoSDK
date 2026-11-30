@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,166 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_InputControlPath : ::pha::il2cpp::Il2CppObject {
-};
+struct InputControlLayout_ControlItem;
+struct InputControlPath_ParsedPathComponent;
+struct InputControlPath_PathParser;
 
-static_assert(sizeof(UnityEngine_InputSystem_InputControlPath) == 0x10, "sizeof(UnityEngine_InputSystem_InputControlPath)");
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputControlPath : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputControlPath");
+        return klass;
+    }
+    static Il2CppString* CleanSlashes(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanSlashes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* Combine(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Combine", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* ToHumanReadableString(Il2CppString* a0, ::pha::game::InputControlPath_HumanReadableStringOptions a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToHumanReadableString", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppString* ToHumanReadableString(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, ::pha::game::InputControlPath_HumanReadableStringOptions a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToHumanReadableString", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppString* TryGetDeviceUsages(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetDeviceUsages", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* TryGetDeviceLayout(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetDeviceLayout", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* TryGetControlLayout(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetControlLayout", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* FindControlLayoutRecursive(::pha::game::InputControlPath_PathParser* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("FindControlLayoutRecursive", {"InputControlPath.PathParser", "System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static bool ControlLayoutMatchesPathComponent(::pha::game::InputControlLayout_ControlItem* a0, ::pha::game::InputControlPath_PathParser* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ControlLayoutMatchesPathComponent", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool StringMatches(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringMatches", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* TryFindControl(Il2CppObject* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryFindControl", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* TryFindControls(Il2CppObject* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryFindControls", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static int32_t TryFindControls(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryFindControls", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* TryFindChild(Il2CppObject* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryFindChild", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static bool Matches(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Matches", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool MatchControlComponent(::pha::game::InputControlPath_ParsedPathComponent* a0, ::pha::game::InputControlLayout_ControlItem* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchControlComponent", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool MatchesPrefix(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchesPrefix", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool MatchesRecursive(::pha::game::InputControlPath_PathParser* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchesRecursive", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool MatchPathComponent(Il2CppString* a0, Il2CppString* a1, int32_t a2, ::pha::game::InputControlPath_PathComponentType a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchPathComponent", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool PathComponentCanYieldMultipleMatches(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PathComponentCanYieldMultipleMatches", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

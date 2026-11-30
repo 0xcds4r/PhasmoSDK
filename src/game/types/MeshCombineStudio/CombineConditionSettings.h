@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/MeshCombineStudio/CombineCondition.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) MeshCombineStudio_CombineConditionSettings : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct MeshCombineStudio_CombineConditionSettings : ::pha::il2cpp::Il2CppObject {
     bool foldout;  // 0x10
     bool sameMaterial;  // 0x11
     bool sameShadowCastingMode;  // 0x12
@@ -45,10 +43,28 @@ struct alignas(8) MeshCombineStudio_CombineConditionSettings : ::pha::il2cpp::Il
     bool sameStaticEditorFlags;  // 0x1a
     bool sameLayer;  // 0x1b
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_Material* material;  // 0x20
-    ::pha::game::MeshCombineStudio_CombineCondition combineCondition;  // 0x28
+    Il2CppObject* material;  // 0x20
+    Il2CppObject* combineCondition;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.CombineConditionSettings");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_CombineConditionSettings) == 0x60, "sizeof(MeshCombineStudio_CombineConditionSettings)");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, foldout) == 0x10, "MeshCombineStudio_CombineConditionSettings.foldout");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, sameMaterial) == 0x11, "MeshCombineStudio_CombineConditionSettings.sameMaterial");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, sameShadowCastingMode) == 0x12, "MeshCombineStudio_CombineConditionSettings.sameShadowCastingMode");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, sameReceiveShadows) == 0x13, "MeshCombineStudio_CombineConditionSettings.sameReceiveShadows");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, sameReceiveGI) == 0x14, "MeshCombineStudio_CombineConditionSettings.sameReceiveGI");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, sameLightmapScale) == 0x15, "MeshCombineStudio_CombineConditionSettings.sameLightmapScale");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, sameLightProbeUsage) == 0x16, "MeshCombineStudio_CombineConditionSettings.sameLightProbeUsage");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, sameReflectionProbeUsage) == 0x17, "MeshCombineStudio_CombineConditionSettings.sameReflectionProbeUsage");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, sameProbeAnchor) == 0x18, "MeshCombineStudio_CombineConditionSettings.sameProbeAnchor");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, sameMotionVectorGenerationMode) == 0x19, "MeshCombineStudio_CombineConditionSettings.sameMotionVectorGenerationMode");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, sameStaticEditorFlags) == 0x1a, "MeshCombineStudio_CombineConditionSettings.sameStaticEditorFlags");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, sameLayer) == 0x1b, "MeshCombineStudio_CombineConditionSettings.sameLayer");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, material) == 0x20, "MeshCombineStudio_CombineConditionSettings.material");
+static_assert(offsetof(MeshCombineStudio_CombineConditionSettings, combineCondition) == 0x28, "MeshCombineStudio_CombineConditionSettings.combineCondition");
 
 }  // namespace pha::game

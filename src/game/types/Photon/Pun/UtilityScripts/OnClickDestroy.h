@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_UtilityScripts_OnClickDestroy : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    int32_t Button;  // 0x28
-    int32_t ModifierKey;  // 0x2c
-    bool DestroyByRpc;  // 0x30
-    uint8_t _tail_0x31[0x7];
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_OnClickDestroy : ::pha::game::Photon_Pun_MonoBehaviourPun {
+    ::pha::game::PointerEventData_InputButton Button;  // 0x28
+    Il2CppObject* ModifierKey;  // 0x2c
+    bool DestroyByRpc() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.OnClickDestroy");
+        return klass;
+    }
+    Il2CppObject* DestroyRpc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyRpc", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_OnClickDestroy) == 0x38, "sizeof(Photon_Pun_UtilityScripts_OnClickDestroy)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnClickDestroy, Button) == 0x28, "Photon_Pun_UtilityScripts_OnClickDestroy.Button");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnClickDestroy, ModifierKey) == 0x2c, "Photon_Pun_UtilityScripts_OnClickDestroy.ModifierKey");
 
 }  // namespace pha::game

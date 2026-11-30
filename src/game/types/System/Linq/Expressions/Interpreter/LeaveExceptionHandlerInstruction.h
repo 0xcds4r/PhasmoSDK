@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_Interpreter_LeaveExceptionHandlerInstruction : ::pha::game::System_Linq_Expressions_Interpreter_IndexedBranchInstruction {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_LeaveExceptionHandlerInstruction : ::pha::game::System_Linq_Expressions_Interpreter_IndexedBranchInstruction {
     bool _hasValue;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.LeaveExceptionHandlerInstruction");
+        return klass;
+    }
+    Il2CppString* get_InstructionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InstructionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_ConsumedStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConsumedStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ProducedStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProducedStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* Create(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    int32_t Run(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_LeaveExceptionHandlerInstruction) == 0x20, "sizeof(System_Linq_Expressions_Interpreter_LeaveExceptionHandlerInstruction)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LeaveExceptionHandlerInstruction, _hasValue) == 0x18, "System_Linq_Expressions_Interpreter_LeaveExceptionHandlerInstruction._hasValue");
 
 }  // namespace pha::game

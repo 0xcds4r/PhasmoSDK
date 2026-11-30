@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,232 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Collections_ArrayList : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _items;  // 0x10
+#pragma pack(push, 1)
+struct System_Collections_ArrayList : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _items;  // 0x10
     int32_t _size;  // 0x18
     int32_t _version;  // 0x1c
     Il2CppObject* _syncRoot;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Collections.ArrayList");
+        return klass;
+    }
+    void set_Capacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Capacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsFixedSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFixedSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsSynchronized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSynchronized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SyncRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SyncRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* Adapter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Adapter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    int32_t Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void AddRange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CopyTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CopyTo(int32_t a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void EnsureCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureCapacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t IndexOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Insert(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InsertRange(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertRange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* ReadOnly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadOnly", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveRange(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveRange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Sort(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Sort(int32_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sort", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* ToArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ToArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Collections_ArrayList) == 0x28, "sizeof(System_Collections_ArrayList)");
+static_assert(offsetof(System_Collections_ArrayList, _items) == 0x10, "System_Collections_ArrayList._items");
+static_assert(offsetof(System_Collections_ArrayList, _size) == 0x18, "System_Collections_ArrayList._size");
+static_assert(offsetof(System_Collections_ArrayList, _version) == 0x1c, "System_Collections_ArrayList._version");
+static_assert(offsetof(System_Collections_ArrayList, _syncRoot) == 0x20, "System_Collections_ArrayList._syncRoot");
 
 }  // namespace pha::game

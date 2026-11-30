@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,38 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Animator;
-struct UnityEngine_MeshRenderer;
-
+#pragma pack(push, 1)
 struct Gun : ::pha::game::Equipment {
-    ::pha::unity::GameObject* bulletPrefab;  // 0x170
-    ::pha::game::UnityEngine_Animator* anim;  // 0x178
-    ::pha::unity::Transform* bulletSpawn;  // 0x180
-    Il2CppArray<::pha::game::UnityEngine_MeshRenderer*>* allRenderers;  // 0x188
-    float bulletForce;  // 0x190
-    float cooldownTime;  // 0x194
-    ::pha::unity::GameObject* bullet;  // 0x198
-    float nextFireTime;  // 0x1a0
+    Il2CppObject* bulletPrefab;  // 0x3d8
+    Il2CppObject* anim;  // 0x3e0
+    Il2CppObject* bulletSpawn;  // 0x3e8
+    Il2CppObject* allRenderers;  // 0x3f0
+    float bulletForce;  // 0x3f8
+    float cooldownTime;  // 0x3fc
+    Il2CppObject* bullet;  // 0x400
+    float nextFireTime;  // 0x408
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Gun");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void Grabbed() {
         static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
         if (!method) {
             return;
         }
@@ -73,24 +58,24 @@ struct Gun : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void Shoot() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Shoot", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x1a4[0x4];
+    uint8_t _tail_0x40c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Gun, bulletPrefab) == 0x170, "Gun.bulletPrefab");
-static_assert(offsetof(Gun, anim) == 0x178, "Gun.anim");
-static_assert(offsetof(Gun, bulletSpawn) == 0x180, "Gun.bulletSpawn");
-static_assert(offsetof(Gun, allRenderers) == 0x188, "Gun.allRenderers");
-static_assert(offsetof(Gun, bulletForce) == 0x190, "Gun.bulletForce");
-static_assert(offsetof(Gun, cooldownTime) == 0x194, "Gun.cooldownTime");
-static_assert(offsetof(Gun, bullet) == 0x198, "Gun.bullet");
-static_assert(offsetof(Gun, nextFireTime) == 0x1a0, "Gun.nextFireTime");
-static_assert(sizeof(Gun) == 0x1a8, "sizeof(Gun)");
+static_assert(offsetof(Gun, bulletPrefab) == 0x3d8, "Gun.bulletPrefab");
+static_assert(offsetof(Gun, anim) == 0x3e0, "Gun.anim");
+static_assert(offsetof(Gun, bulletSpawn) == 0x3e8, "Gun.bulletSpawn");
+static_assert(offsetof(Gun, allRenderers) == 0x3f0, "Gun.allRenderers");
+static_assert(offsetof(Gun, bulletForce) == 0x3f8, "Gun.bulletForce");
+static_assert(offsetof(Gun, cooldownTime) == 0x3fc, "Gun.cooldownTime");
+static_assert(offsetof(Gun, bullet) == 0x400, "Gun.bullet");
+static_assert(offsetof(Gun, nextFireTime) == 0x408, "Gun.nextFireTime");
 
 }  // namespace pha::game

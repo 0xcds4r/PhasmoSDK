@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,49 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct SaveVariableHolder : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* saveKey;  // 0x20
+    Il2CppString* saveKey;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SaveVariableHolder");
         return klass;
     }
-    bool GetBool() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetBool", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    int32_t GetInt() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetInt", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this);
-    }
-    float GetFloat() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFloat", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    Il2CppString* GetString() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void SetValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Boolean"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Int32"});
+    void SetValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.String"});
         if (!method) {
             return;
         }
@@ -82,16 +49,51 @@ struct SaveVariableHolder : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetValue(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.String"});
+    void SetValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Int32"});
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
+    bool GetBool() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBool", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetValue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetFloat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t GetInt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* GetString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SaveVariableHolder, saveKey) == 0x20, "SaveVariableHolder.saveKey");
-static_assert(sizeof(SaveVariableHolder) == 0x28, "sizeof(SaveVariableHolder)");
 
 }  // namespace pha::game

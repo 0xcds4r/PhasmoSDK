@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,135 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) VisualDesignCafe_ShaderX_Materials_BaseMaterial : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Material* Material;  // 0x10
+#pragma pack(push, 1)
+struct VisualDesignCafe_ShaderX_Materials_BaseMaterial : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Material;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.ShaderX.Materials.BaseMaterial");
+        return klass;
+    }
+    void Validate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetKeyword(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKeyword", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool GetKeyword(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyword", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TrySetInt(Il2CppString* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetInt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TrySetFloat(Il2CppString* a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetFloat", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    float TryGetFloat(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFloat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    bool TrySetTexture(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetTexture", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    Il2CppObject* TryGetTexture(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetTexture", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TrySetColor(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetColor", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    Il2CppObject* TryGetColor(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetColor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TrySetVector(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetVector", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    Il2CppObject* TryGetVector(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetVector", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool GetMotionVectorsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMotionVectorsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ValidatePasses(bool a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidatePasses", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ComputeStencilProperties(bool a0, bool a1, bool a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7, int32_t a8, int32_t a9, int32_t a10) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeStencilProperties", 11);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    }
+    void SetupStencil(bool a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupStencil", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_ShaderX_Materials_BaseMaterial) == 0x18, "sizeof(VisualDesignCafe_ShaderX_Materials_BaseMaterial)");
+static_assert(offsetof(VisualDesignCafe_ShaderX_Materials_BaseMaterial, Material) == 0x10, "VisualDesignCafe_ShaderX_Materials_BaseMaterial.Material");
 
 }  // namespace pha::game

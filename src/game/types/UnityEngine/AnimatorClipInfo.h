@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_AnimatorClipInfo {
     int32_t m_ClipInstanceID;  // 0x0
     float m_Weight;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AnimatorClipInfo");
+        return klass;
+    }
+    Il2CppObject* get_clip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_weight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_weight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    static Il2CppObject* InstanceIDToAnimationClipPPtr(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstanceIDToAnimationClipPPtr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InstanceIDToAnimationClipPPtr_Injected(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstanceIDToAnimationClipPPtr_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AnimatorClipInfo) == 0x8, "sizeof(UnityEngine_AnimatorClipInfo)");
+static_assert(offsetof(UnityEngine_AnimatorClipInfo, m_ClipInstanceID) == 0x0, "UnityEngine_AnimatorClipInfo.m_ClipInstanceID");
+static_assert(offsetof(UnityEngine_AnimatorClipInfo, m_Weight) == 0x4, "UnityEngine_AnimatorClipInfo.m_Weight");
 
 }  // namespace pha::game

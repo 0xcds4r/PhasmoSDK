@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Reflection_ExceptionHandlingClause : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Type* catch_type;  // 0x10
+#pragma pack(push, 1)
+struct System_Reflection_ExceptionHandlingClause : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* catch_type;  // 0x10
     int32_t filter_offset;  // 0x18
-    int32_t flags;  // 0x1c
-    int32_t try_offset;  // 0x20
+    Il2CppObject* flags;  // 0x1c
+    int32_t try_offset() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
     int32_t try_length;  // 0x24
     int32_t handler_offset;  // 0x28
     int32_t handler_length;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.ExceptionHandlingClause");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_ExceptionHandlingClause) == 0x30, "sizeof(System_Reflection_ExceptionHandlingClause)");
+static_assert(offsetof(System_Reflection_ExceptionHandlingClause, catch_type) == 0x10, "System_Reflection_ExceptionHandlingClause.catch_type");
+static_assert(offsetof(System_Reflection_ExceptionHandlingClause, filter_offset) == 0x18, "System_Reflection_ExceptionHandlingClause.filter_offset");
+static_assert(offsetof(System_Reflection_ExceptionHandlingClause, flags) == 0x1c, "System_Reflection_ExceptionHandlingClause.flags");
+static_assert(offsetof(System_Reflection_ExceptionHandlingClause, try_length) == 0x24, "System_Reflection_ExceptionHandlingClause.try_length");
+static_assert(offsetof(System_Reflection_ExceptionHandlingClause, handler_offset) == 0x28, "System_Reflection_ExceptionHandlingClause.handler_offset");
+static_assert(offsetof(System_Reflection_ExceptionHandlingClause, handler_length) == 0x2c, "System_Reflection_ExceptionHandlingClause.handler_length");
 
 }  // namespace pha::game

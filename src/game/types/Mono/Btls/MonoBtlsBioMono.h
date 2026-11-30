@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Mono/Btls/MonoBtlsBio.h"
-#include "game/types/System/Runtime/InteropServices/GCHandle.h"
 
 namespace pha::game {
 
@@ -30,23 +30,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Btls_IMonoBtlsBioMono;
-struct Mono_Btls_MonoBtlsBioMono_BioControlFunc;
-struct Mono_Btls_MonoBtlsBioMono_BioReadFunc;
-struct Mono_Btls_MonoBtlsBioMono_BioWriteFunc;
+struct MonoBtlsBioMono_BioControlFunc;
+struct MonoBtlsBioMono_BioReadFunc;
+struct MonoBtlsBioMono_BioWriteFunc;
 
-struct alignas(8) Mono_Btls_MonoBtlsBioMono : ::pha::game::Mono_Btls_MonoBtlsBio {
-    ::pha::game::System_Runtime_InteropServices_GCHandle handle;  // 0x20
-    intptr_t instance;  // 0x28
-    ::pha::game::Mono_Btls_MonoBtlsBioMono_BioReadFunc* readFunc;  // 0x30
-    ::pha::game::Mono_Btls_MonoBtlsBioMono_BioWriteFunc* writeFunc;  // 0x38
-    ::pha::game::Mono_Btls_MonoBtlsBioMono_BioControlFunc* controlFunc;  // 0x40
-    intptr_t readFuncPtr;  // 0x48
-    intptr_t writeFuncPtr;  // 0x50
-    intptr_t controlFuncPtr;  // 0x58
-    ::pha::game::Mono_Btls_IMonoBtlsBioMono* backend;  // 0x60
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsBioMono : ::pha::game::Mono_Btls_MonoBtlsBio {
+    Il2CppObject* handle;  // 0x20
+    Il2CppObject* instance;  // 0x28
+    ::pha::game::MonoBtlsBioMono_BioReadFunc* readFunc;  // 0x30
+    ::pha::game::MonoBtlsBioMono_BioWriteFunc* writeFunc;  // 0x38
+    ::pha::game::MonoBtlsBioMono_BioControlFunc* controlFunc;  // 0x40
+    Il2CppObject* readFuncPtr;  // 0x48
+    Il2CppObject* writeFuncPtr;  // 0x50
+    Il2CppObject* controlFuncPtr;  // 0x58
+    Il2CppObject* backend;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsBioMono");
+        return klass;
+    }
+    static Il2CppObject* mono_btls_bio_mono_new() {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_bio_mono_new", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void mono_btls_bio_mono_initialize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_bio_mono_initialize", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    int64_t Control(::pha::game::MonoBtlsBioMono_ControlCommand a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Control", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0, a1);
+    }
+    int32_t OnRead(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRead", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    static int32_t OnRead(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRead", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    int32_t OnWrite(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWrite", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    static int32_t OnWrite(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWrite", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int64_t Control(Il2CppObject* a0, ::pha::game::MonoBtlsBioMono_ControlCommand a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Control", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1, a2);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_MonoBtlsBioMono) == 0x68, "sizeof(Mono_Btls_MonoBtlsBioMono)");
+static_assert(offsetof(Mono_Btls_MonoBtlsBioMono, handle) == 0x20, "Mono_Btls_MonoBtlsBioMono.handle");
+static_assert(offsetof(Mono_Btls_MonoBtlsBioMono, instance) == 0x28, "Mono_Btls_MonoBtlsBioMono.instance");
+static_assert(offsetof(Mono_Btls_MonoBtlsBioMono, readFunc) == 0x30, "Mono_Btls_MonoBtlsBioMono.readFunc");
+static_assert(offsetof(Mono_Btls_MonoBtlsBioMono, writeFunc) == 0x38, "Mono_Btls_MonoBtlsBioMono.writeFunc");
+static_assert(offsetof(Mono_Btls_MonoBtlsBioMono, controlFunc) == 0x40, "Mono_Btls_MonoBtlsBioMono.controlFunc");
+static_assert(offsetof(Mono_Btls_MonoBtlsBioMono, readFuncPtr) == 0x48, "Mono_Btls_MonoBtlsBioMono.readFuncPtr");
+static_assert(offsetof(Mono_Btls_MonoBtlsBioMono, writeFuncPtr) == 0x50, "Mono_Btls_MonoBtlsBioMono.writeFuncPtr");
+static_assert(offsetof(Mono_Btls_MonoBtlsBioMono, controlFuncPtr) == 0x58, "Mono_Btls_MonoBtlsBioMono.controlFuncPtr");
+static_assert(offsetof(Mono_Btls_MonoBtlsBioMono, backend) == 0x60, "Mono_Btls_MonoBtlsBioMono.backend");
 
 }  // namespace pha::game

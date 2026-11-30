@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_MaterialPropertyBlock;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialPropertyBlockHelper : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase {
-    ::pha::game::UnityEngine_MaterialPropertyBlock* m_PropertyBlock;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialPropertyBlockHelper : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase {
+    Il2CppObject* m_PropertyBlock;  // 0x30
     bool m_IsDirty;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.Rendering.MaterialPropertyBlockHelper");
+        return klass;
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetMaterialPropertyBlock(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaterialPropertyBlock", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialPropertyBlockHelper) == 0x40, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialPropertyBlockHelper)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialPropertyBlockHelper, m_PropertyBlock) == 0x30, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialPropertyBlockHelper.m_PropertyBlock");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialPropertyBlockHelper, m_IsDirty) == 0x38, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialPropertyBlockHelper.m_IsDirty");
 
 }  // namespace pha::game

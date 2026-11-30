@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_VisibleLight;
-struct UnityEngine_Rendering_VisibleReflectionProbe;
-
-struct alignas(8) UnityEngine_Rendering_CullingAllocationInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_VisibleLight* visibleLightsPtr;  // 0x10
-    ::pha::game::UnityEngine_Rendering_VisibleLight* visibleOffscreenVertexLightsPtr;  // 0x18
-    ::pha::game::UnityEngine_Rendering_VisibleReflectionProbe* visibleReflectionProbesPtr;  // 0x20
-    int32_t visibleLightCount;  // 0x28
-    int32_t visibleOffscreenVertexLightCount;  // 0x2c
-    int32_t visibleReflectionProbeCount;  // 0x30
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_CullingAllocationInfo {
+    uint8_t _pad_0x0[0x18];
+    int32_t visibleLightCount;  // 0x18
+    int32_t visibleOffscreenVertexLightCount;  // 0x1c
+    int32_t visibleReflectionProbeCount;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.CullingAllocationInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_CullingAllocationInfo) == 0x38, "sizeof(UnityEngine_Rendering_CullingAllocationInfo)");
+static_assert(offsetof(UnityEngine_Rendering_CullingAllocationInfo, visibleLightCount) == 0x18, "UnityEngine_Rendering_CullingAllocationInfo.visibleLightCount");
+static_assert(offsetof(UnityEngine_Rendering_CullingAllocationInfo, visibleOffscreenVertexLightCount) == 0x1c, "UnityEngine_Rendering_CullingAllocationInfo.visibleOffscreenVertexLightCount");
+static_assert(offsetof(UnityEngine_Rendering_CullingAllocationInfo, visibleReflectionProbeCount) == 0x20, "UnityEngine_Rendering_CullingAllocationInfo.visibleReflectionProbeCount");
 
 }  // namespace pha::game

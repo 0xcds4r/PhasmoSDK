@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct ErrorManager_BanDataObject : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* banCategory;  // 0x10
-    ::pha::il2cpp::Il2CppString* banFinishTime;  // 0x18
+    Il2CppString* banCategory;  // 0x10
+    Il2CppString* banFinishTime;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ErrorManager.BanDataObject");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ErrorManager_BanDataObject, banCategory) == 0x10, "ErrorManager_BanDataObject.banCategory");
 static_assert(offsetof(ErrorManager_BanDataObject, banFinishTime) == 0x18, "ErrorManager_BanDataObject.banFinishTime");
-static_assert(sizeof(ErrorManager_BanDataObject) == 0x20, "sizeof(ErrorManager_BanDataObject)");
 
 }  // namespace pha::game

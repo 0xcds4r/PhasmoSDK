@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Common_RandomFloat;
-struct Doozy_Runtime_Common_RandomInt;
-struct UnityEngine_AnimationCurve;
+struct u__d22__d3a__d24__d31__d34__d2d__d21__d24__d2a_;
 
-struct alignas(8) Doozy_Runtime_Reactor_ReactionSettings : ::pha::il2cpp::Il2CppObject {
-    int32_t PlayMode;  // 0x10
-    int32_t EaseMode;  // 0x14
-    int32_t Ease;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_AnimationCurve* Curve;  // 0x20
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_ReactionSettings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* PlayMode;  // 0x10
+    Il2CppObject* EaseMode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    Il2CppObject* Ease;  // 0x18
+    Il2CppObject* Curve;  // 0x20
     float StartDelay;  // 0x28
     float Duration;  // 0x2c
     int32_t Loops;  // 0x30
@@ -46,17 +45,341 @@ struct alignas(8) Doozy_Runtime_Reactor_ReactionSettings : ::pha::il2cpp::Il2Cpp
     bool UseRandomLoops;  // 0x3a
     bool UseRandomLoopDelay;  // 0x3b
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::Doozy_Runtime_Common_RandomFloat* RandomStartDelay;  // 0x40
-    ::pha::game::Doozy_Runtime_Common_RandomFloat* RandomDuration;  // 0x48
-    ::pha::game::Doozy_Runtime_Common_RandomInt* RandomLoops;  // 0x50
-    ::pha::game::Doozy_Runtime_Common_RandomFloat* RandomLoopDelay;  // 0x58
+    Il2CppObject* RandomStartDelay;  // 0x40
+    Il2CppObject* RandomDuration;  // 0x48
+    Il2CppObject* RandomLoops;  // 0x50
+    Il2CppObject* RandomLoopDelay;  // 0x58
     float Strength;  // 0x60
     int32_t Vibration;  // 0x64
     float Elasticity;  // 0x68
     bool FadeOutShake;  // 0x6c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.ReactionSettings");
+        return klass;
+    }
+    void set_ease(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ease", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_startDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_loopDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loopDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_loops() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loops", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_randomLoopDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_randomLoopDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_useRandomDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useRandomDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_easeMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_easeMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasLoops() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasLoops", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_loopDelay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_loopDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_useRandomLoopDelay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useRandomLoopDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d38__d26__d2b__d35__d1d__d29__d35__d1e__d37_ get_ease() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ease", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d38__d26__d2b__d35__d1d__d29__d35__d1e__d37_>(this);
+    }
+    bool get_fadeOutShake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fadeOutShake", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_useRandomStartDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useRandomStartDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_strength(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_strength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_vibration(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vibration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_randomLoops() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_randomLoops", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_randomDuration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_randomDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_randomStartDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_randomStartDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_randomLoopDelay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_randomLoopDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useRandomLoopDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useRandomLoopDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_strength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_strength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_playMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_duration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_duration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_useRandomStartDelay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useRandomStartDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_elasticity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_elasticity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_randomDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_randomDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_vibration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vibration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_useRandomLoops() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useRandomLoops", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_curve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_curve", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d22__d30__d2f__d1d__d33__d34__d2e__d34__d32_ get_easeMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_easeMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d22__d30__d2f__d1d__d33__d34__d2e__d34__d32_>(this);
+    }
+    void set_randomStartDelay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_randomStartDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_elasticity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_elasticity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_curve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_curve", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::u__d22__d3a__d24__d31__d34__d2d__d21__d24__d2a_* get_easing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_easing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d22__d3a__d24__d31__d34__d2d__d21__d24__d2a_*>(this);
+    }
+    void set_loops(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_loops", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fadeOutShake(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fadeOutShake", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_useRandomLoops(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useRandomLoops", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_startDelay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d3b__d28__d1f__d3b__d32__d2d__d2b__d22__d26_ get_playMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d3b__d28__d1f__d3b__d32__d2d__d2b__d22__d26_>(this);
+    }
+    void set_randomLoops(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_randomLoops", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_useRandomDuration(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useRandomDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x6d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_ReactionSettings) == 0x70, "sizeof(Doozy_Runtime_Reactor_ReactionSettings)");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, PlayMode) == 0x10, "Doozy_Runtime_Reactor_ReactionSettings.PlayMode");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, Ease) == 0x18, "Doozy_Runtime_Reactor_ReactionSettings.Ease");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, Curve) == 0x20, "Doozy_Runtime_Reactor_ReactionSettings.Curve");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, StartDelay) == 0x28, "Doozy_Runtime_Reactor_ReactionSettings.StartDelay");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, Duration) == 0x2c, "Doozy_Runtime_Reactor_ReactionSettings.Duration");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, Loops) == 0x30, "Doozy_Runtime_Reactor_ReactionSettings.Loops");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, LoopDelay) == 0x34, "Doozy_Runtime_Reactor_ReactionSettings.LoopDelay");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, UseRandomStartDelay) == 0x38, "Doozy_Runtime_Reactor_ReactionSettings.UseRandomStartDelay");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, UseRandomDuration) == 0x39, "Doozy_Runtime_Reactor_ReactionSettings.UseRandomDuration");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, UseRandomLoops) == 0x3a, "Doozy_Runtime_Reactor_ReactionSettings.UseRandomLoops");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, UseRandomLoopDelay) == 0x3b, "Doozy_Runtime_Reactor_ReactionSettings.UseRandomLoopDelay");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, RandomStartDelay) == 0x40, "Doozy_Runtime_Reactor_ReactionSettings.RandomStartDelay");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, RandomDuration) == 0x48, "Doozy_Runtime_Reactor_ReactionSettings.RandomDuration");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, RandomLoops) == 0x50, "Doozy_Runtime_Reactor_ReactionSettings.RandomLoops");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, RandomLoopDelay) == 0x58, "Doozy_Runtime_Reactor_ReactionSettings.RandomLoopDelay");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, Strength) == 0x60, "Doozy_Runtime_Reactor_ReactionSettings.Strength");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, Vibration) == 0x64, "Doozy_Runtime_Reactor_ReactionSettings.Vibration");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, Elasticity) == 0x68, "Doozy_Runtime_Reactor_ReactionSettings.Elasticity");
+static_assert(offsetof(Doozy_Runtime_Reactor_ReactionSettings, FadeOutShake) == 0x6c, "Doozy_Runtime_Reactor_ReactionSettings.FadeOutShake");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_UtilityScripts_PunTeams : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
-};
+struct Player;
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_PunTeams) == 0x28, "sizeof(Photon_Pun_UtilityScripts_PunTeams)");
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_PunTeams : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.PunTeams");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnJoinedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnLeftRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPlayerPropertiesUpdate(::pha::game::Player* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerPropertiesUpdate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnPlayerLeftRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerLeftRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPlayerEnteredRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateTeams() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTeams", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

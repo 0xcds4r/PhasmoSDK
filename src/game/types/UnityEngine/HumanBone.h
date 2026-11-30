@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/HumanLimit.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_HumanBone : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_BoneName;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_HumanName;  // 0x18
-    ::pha::game::UnityEngine_HumanLimit limit;  // 0x20
-    uint8_t _tail_0x4c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_HumanBone {
+    Il2CppString* m_BoneName;  // 0x0
+    Il2CppString* m_HumanName;  // 0x8
+    Il2CppObject* limit;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.HumanBone");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_HumanBone) == 0x50, "sizeof(UnityEngine_HumanBone)");
+static_assert(offsetof(UnityEngine_HumanBone, m_BoneName) == 0x0, "UnityEngine_HumanBone.m_BoneName");
+static_assert(offsetof(UnityEngine_HumanBone, m_HumanName) == 0x8, "UnityEngine_HumanBone.m_HumanName");
+static_assert(offsetof(UnityEngine_HumanBone, limit) == 0x10, "UnityEngine_HumanBone.limit");
 
 }  // namespace pha::game

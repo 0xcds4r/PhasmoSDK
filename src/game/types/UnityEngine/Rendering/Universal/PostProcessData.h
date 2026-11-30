@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_Universal_PostProcessData_ShaderResources;
-struct UnityEngine_Rendering_Universal_PostProcessData_TextureResources;
+struct PostProcessData_ShaderResources;
+struct PostProcessData_TextureResources;
 
-struct alignas(8) UnityEngine_Rendering_Universal_PostProcessData : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_Rendering_Universal_PostProcessData_ShaderResources* shaders;  // 0x18
-    ::pha::game::UnityEngine_Rendering_Universal_PostProcessData_TextureResources* textures;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_PostProcessData : ::pha::game::UnityEngine_ScriptableObject {
+    ::pha::game::PostProcessData_ShaderResources* shaders;  // 0x18
+    ::pha::game::PostProcessData_TextureResources* textures;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.PostProcessData");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_PostProcessData) == 0x28, "sizeof(UnityEngine_Rendering_Universal_PostProcessData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessData, shaders) == 0x18, "UnityEngine_Rendering_Universal_PostProcessData.shaders");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessData, textures) == 0x20, "UnityEngine_Rendering_Universal_PostProcessData.textures");
 
 }  // namespace pha::game

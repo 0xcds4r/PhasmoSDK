@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,520 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_ScriptableRenderContext {
-    intptr_t m_Ptr;  // 0x0
+    Il2CppObject* m_Ptr;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ScriptableRenderContext");
+        return klass;
+    }
+    static void BeginRenderPass_Internal(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, Il2CppObject* a5, int32_t a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRenderPass_Internal", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void BeginSubPass_Internal(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, bool a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginSubPass_Internal", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void EndSubPass_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndSubPass_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void EndRenderPass_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRenderPass_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool HasInvokeOnRenderObjectCallbacks_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasInvokeOnRenderObjectCallbacks_Internal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void Internal_Cull(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Cull", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Internal_CullShadowCasters(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CullShadowCasters", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitializeSortSettings(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeSortSettings", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void Submit_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Submit_Internal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool SubmitForRenderPassValidation_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubmitForRenderPassValidation_Internal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void GetCameras_Internal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCameras_Internal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DrawRenderers_Internal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, Il2CppObject* a5, Il2CppObject* a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRenderers_Internal", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void EmitGeometryForCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitGeometryForCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void ExecuteCommandBuffer_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCommandBuffer_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteCommandBufferAsync_Internal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCommandBufferAsync_Internal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetupCameraProperties_Internal(Il2CppObject* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupCameraProperties_Internal", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void DrawWireOverlay_Impl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawWireOverlay_Impl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Internal_GetPtr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetPtr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateRendererList_Internal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, Il2CppObject* a5, Il2CppObject* a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRendererList_Internal", 8);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    Il2CppObject* CreateShadowRendererList_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateShadowRendererList_Internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateSkyboxRendererList_Internal(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSkyboxRendererList_Internal", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* CreateGizmoRendererList_Internal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGizmoRendererList_Internal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateUIOverlayRendererList_Internal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUIOverlayRendererList_Internal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateWireOverlayRendererList_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWireOverlayRendererList_Internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void PrepareRendererListsAsync_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareRendererListsAsync_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* QueryRendererListStatus_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueryRendererListStatus_Internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void BeginRenderPass(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRenderPass", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void BeginSubPass(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginSubPass", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void BeginSubPass(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginSubPass", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EndSubPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndSubPass", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndRenderPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRenderPass", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Submit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Submit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool SubmitForRenderPassValidation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubmitForRenderPassValidation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasInvokeOnRenderObjectCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasInvokeOnRenderObjectCallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void GetCameras(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCameras", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DrawRenderers(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRenderers", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ExecuteCommandBuffer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCommandBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteCommandBufferAsync(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCommandBufferAsync", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetupCameraProperties(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupCameraProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetupCameraProperties(Il2CppObject* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupCameraProperties", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void DrawWireOverlay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawWireOverlay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Cull(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cull", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CullShadowCasters(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CullShadowCasters", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* CreateRendererList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRendererList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateShadowRendererList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateShadowRendererList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateSkyboxRendererList(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSkyboxRendererList", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* CreateSkyboxRendererList(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSkyboxRendererList", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* CreateSkyboxRendererList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSkyboxRendererList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateGizmoRendererList(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGizmoRendererList", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateUIOverlayRendererList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUIOverlayRendererList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateUIOverlayRendererList(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUIOverlayRendererList", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateWireOverlayRendererList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWireOverlayRendererList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void PrepareRendererListsAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareRendererListsAsync", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* QueryRendererListStatus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueryRendererListStatus", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void Internal_Cull_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Cull_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Internal_CullShadowCasters_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CullShadowCasters_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitializeSortSettings_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeSortSettings_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void DrawRenderers_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5, Il2CppObject* a6, Il2CppObject* a7, int32_t a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRenderers_Internal_Injected", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void EmitGeometryForCamera_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitGeometryForCamera_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ExecuteCommandBuffer_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCommandBuffer_Internal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ExecuteCommandBufferAsync_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCommandBufferAsync_Internal_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetupCameraProperties_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, bool a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupCameraProperties_Internal_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void DrawWireOverlay_Impl_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawWireOverlay_Impl_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CreateRendererList_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5, Il2CppObject* a6, Il2CppObject* a7, int32_t a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRendererList_Internal_Injected", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static void CreateShadowRendererList_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateShadowRendererList_Internal_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void CreateSkyboxRendererList_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSkyboxRendererList_Internal_Injected", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void CreateGizmoRendererList_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGizmoRendererList_Internal_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void CreateUIOverlayRendererList_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUIOverlayRendererList_Internal_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void CreateWireOverlayRendererList_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWireOverlayRendererList_Internal_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* QueryRendererListStatus_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueryRendererListStatus_Internal_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ScriptableRenderContext) == 0x8, "sizeof(UnityEngine_Rendering_ScriptableRenderContext)");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableRenderContext, m_Ptr) == 0x0, "UnityEngine_Rendering_ScriptableRenderContext.m_Ptr");
 
 }  // namespace pha::game

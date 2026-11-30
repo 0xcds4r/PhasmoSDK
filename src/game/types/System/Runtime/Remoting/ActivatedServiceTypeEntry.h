@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_Remoting_ActivatedServiceTypeEntry : ::pha::game::System_Runtime_Remoting_TypeEntry {
-    ::pha::game::System_Type* obj_type;  // 0x20
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_ActivatedServiceTypeEntry : ::pha::game::System_Runtime_Remoting_TypeEntry {
+    Il2CppObject* obj_type;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.ActivatedServiceTypeEntry");
+        return klass;
+    }
+    Il2CppObject* get_ObjectType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_ActivatedServiceTypeEntry) == 0x28, "sizeof(System_Runtime_Remoting_ActivatedServiceTypeEntry)");
+static_assert(offsetof(System_Runtime_Remoting_ActivatedServiceTypeEntry, obj_type) == 0x20, "System_Runtime_Remoting_ActivatedServiceTypeEntry.obj_type");
 
 }  // namespace pha::game

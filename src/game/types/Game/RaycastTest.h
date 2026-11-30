@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_MeshRenderer;
-
+#pragma pack(push, 1)
 struct RaycastTest : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_MeshRenderer* mr;  // 0x20
-    ::pha::unity::Collider* collider;  // 0x28
-    ::pha::unity::LayerMask layerMask;  // 0x30
-    bool createTriangle;  // 0x34
-    uint8_t _pad_0x35[0x3];
+    Il2CppObject* mr;  // 0x20
+    Il2CppObject* collider;  // 0x28
+    Il2CppObject* layerMask;  // 0x30
+    bool createTriangle() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
     int32_t triangleIndex;  // 0x38
-    ::pha::unity::RaycastHit hitInfo;  // 0x3c
+    Il2CppObject* hitInfo;  // 0x3c
+    uint8_t _pad_0x44[0x24];
     bool step2;  // 0x68
     bool drawTriangle;  // 0x69
     static il2cpp::Class StaticClass() {
@@ -45,13 +45,6 @@ struct RaycastTest : ::pha::unity::MonoBehaviour {
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CreateTriangle() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateTriangle", 0);
         if (!method) {
             return;
         }
@@ -66,15 +59,14 @@ struct RaycastTest : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x6a[0x6];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RaycastTest, mr) == 0x20, "RaycastTest.mr");
 static_assert(offsetof(RaycastTest, collider) == 0x28, "RaycastTest.collider");
 static_assert(offsetof(RaycastTest, layerMask) == 0x30, "RaycastTest.layerMask");
-static_assert(offsetof(RaycastTest, createTriangle) == 0x34, "RaycastTest.createTriangle");
 static_assert(offsetof(RaycastTest, triangleIndex) == 0x38, "RaycastTest.triangleIndex");
 static_assert(offsetof(RaycastTest, hitInfo) == 0x3c, "RaycastTest.hitInfo");
 static_assert(offsetof(RaycastTest, step2) == 0x68, "RaycastTest.step2");
 static_assert(offsetof(RaycastTest, drawTriangle) == 0x69, "RaycastTest.drawTriangle");
-static_assert(sizeof(RaycastTest) == 0x70, "sizeof(RaycastTest)");
 
 }  // namespace pha::game

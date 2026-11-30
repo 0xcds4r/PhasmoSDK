@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_UIR_BMPAlloc {
     int32_t page;  // 0x0
     uint16_t pageLine;  // 0x4
     uint8_t bitIndex;  // 0x6
-    uint8_t ownedState;  // 0x7
+    Il2CppObject* ownedState;  // 0x7
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.BMPAlloc");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0xf[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_BMPAlloc) == 0x8, "sizeof(UnityEngine_UIElements_UIR_BMPAlloc)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_BMPAlloc, page) == 0x0, "UnityEngine_UIElements_UIR_BMPAlloc.page");
+static_assert(offsetof(UnityEngine_UIElements_UIR_BMPAlloc, pageLine) == 0x4, "UnityEngine_UIElements_UIR_BMPAlloc.pageLine");
+static_assert(offsetof(UnityEngine_UIElements_UIR_BMPAlloc, bitIndex) == 0x6, "UnityEngine_UIElements_UIR_BMPAlloc.bitIndex");
+static_assert(offsetof(UnityEngine_UIElements_UIR_BMPAlloc, ownedState) == 0x7, "UnityEngine_UIElements_UIR_BMPAlloc.ownedState");
 
 }  // namespace pha::game

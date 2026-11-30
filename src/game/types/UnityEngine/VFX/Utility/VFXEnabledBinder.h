@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXEnabledBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
-    int32_t check;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXEnabledBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
+    ::pha::game::VFXEnabledBinder_Check check;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_Property;  // 0x30
-    ::pha::unity::GameObject* Target;  // 0x38
+    Il2CppObject* m_Property;  // 0x30
+    Il2CppObject* Target;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXEnabledBinder");
+        return klass;
+    }
+    Il2CppString* get_Property() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Property", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Property(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Property", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdateBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXEnabledBinder) == 0x40, "sizeof(UnityEngine_VFX_Utility_VFXEnabledBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXEnabledBinder, check) == 0x28, "UnityEngine_VFX_Utility_VFXEnabledBinder.check");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXEnabledBinder, m_Property) == 0x30, "UnityEngine_VFX_Utility_VFXEnabledBinder.m_Property");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXEnabledBinder, Target) == 0x38, "UnityEngine_VFX_Utility_VFXEnabledBinder.Target");
 
 }  // namespace pha::game

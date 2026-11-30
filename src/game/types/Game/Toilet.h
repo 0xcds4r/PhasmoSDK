@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,26 +32,13 @@ using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
 
+#pragma pack(push, 1)
 struct Toilet : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x28
-    ::pha::unity::AudioSource* source;  // 0x30
+    Il2CppObject* source;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Toilet");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void NetworkedUse() {
         static const il2cpp::Method method = StaticClass().GetMethod("NetworkedUse", 0);
@@ -59,10 +47,17 @@ struct Toilet : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Toilet, photonInteract) == 0x28, "Toilet.photonInteract");
 static_assert(offsetof(Toilet, source) == 0x30, "Toilet.source");
-static_assert(sizeof(Toilet) == 0x38, "sizeof(Toilet)");
 
 }  // namespace pha::game

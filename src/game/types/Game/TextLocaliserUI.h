@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_TextLocaliserUI_PlatformOverride_;
-struct TMPro_TMP_Text;
-struct TMPro_TextMeshProUGUI;
-
+#pragma pack(push, 1)
 struct TextLocaliserUI : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TextMeshProUGUI* tmpField;  // 0x20
-    ::pha::game::TMPro_TMP_Text* tmpTextField;  // 0x28
-    ::pha::il2cpp::Il2CppString* key;  // 0x30
-    ::pha::il2cpp::Il2CppString* suffix;  // 0x38
-    int32_t language;  // 0x40
-    bool wordWrapping;  // 0x44
-    bool isUsingTextLanguageValue;  // 0x45
-    uint8_t _pad_0x46[0x2];
-    ::pha::game::System_Collections_Generic_List_TextLocaliserUI_PlatformOverride_* platformOverrides;  // 0x48
-    int32_t platformOverride;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::il2cpp::Il2CppString* overrideKey;  // 0x58
+    Il2CppObject* tmpField;  // 0x20
+    Il2CppObject* tmpTextField;  // 0x28
+    Il2CppString* key;  // 0x30
+    Il2CppString* suffix;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    bool field_44() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    bool isUsingTextLanguageValue() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x45, sizeof(value)); return value; }
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* platformOverrides;  // 0x50
+    Il2CppObject* platformOverride;  // 0x58
+    Il2CppString* field_60;  // 0x60
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TextLocaliserUI");
         return klass;
     }
+    Il2CppString* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_TmpTextField() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TmpTextField", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Suffix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Suffix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Key(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Key", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_TmpField() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TmpField", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -62,12 +115,19 @@ struct TextLocaliserUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void Bind(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
+    }
+    void set_Suffix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Suffix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
@@ -76,67 +136,17 @@ struct TextLocaliserUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void LoadText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadText", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LocaliseText(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LocaliseText", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Reset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* get_Key() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void set_Key(Il2CppString* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_Key", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    Il2CppString* get_Suffix() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_Suffix", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void set_Suffix(Il2CppString* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_Suffix", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TextLocaliserUI, tmpField) == 0x20, "TextLocaliserUI.tmpField");
 static_assert(offsetof(TextLocaliserUI, tmpTextField) == 0x28, "TextLocaliserUI.tmpTextField");
 static_assert(offsetof(TextLocaliserUI, key) == 0x30, "TextLocaliserUI.key");
 static_assert(offsetof(TextLocaliserUI, suffix) == 0x38, "TextLocaliserUI.suffix");
-static_assert(offsetof(TextLocaliserUI, language) == 0x40, "TextLocaliserUI.language");
-static_assert(offsetof(TextLocaliserUI, wordWrapping) == 0x44, "TextLocaliserUI.wordWrapping");
-static_assert(offsetof(TextLocaliserUI, isUsingTextLanguageValue) == 0x45, "TextLocaliserUI.isUsingTextLanguageValue");
-static_assert(offsetof(TextLocaliserUI, platformOverrides) == 0x48, "TextLocaliserUI.platformOverrides");
-static_assert(offsetof(TextLocaliserUI, platformOverride) == 0x50, "TextLocaliserUI.platformOverride");
-static_assert(offsetof(TextLocaliserUI, overrideKey) == 0x58, "TextLocaliserUI.overrideKey");
-static_assert(sizeof(TextLocaliserUI) == 0x60, "sizeof(TextLocaliserUI)");
+static_assert(offsetof(TextLocaliserUI, field_40) == 0x40, "TextLocaliserUI.field_40");
+static_assert(offsetof(TextLocaliserUI, field_48) == 0x48, "TextLocaliserUI.field_48");
+static_assert(offsetof(TextLocaliserUI, platformOverrides) == 0x50, "TextLocaliserUI.platformOverrides");
+static_assert(offsetof(TextLocaliserUI, platformOverride) == 0x58, "TextLocaliserUI.platformOverride");
+static_assert(offsetof(TextLocaliserUI, field_60) == 0x60, "TextLocaliserUI.field_60");
 
 }  // namespace pha::game

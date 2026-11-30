@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,228 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Xml_NameTable;
-struct System_Xml_Schema_XmlSchema;
-struct System_Xml_Schema_XmlSchemaSet;
-struct System_Xml_XmlNamespaceManager;
-struct System_Xml_XmlReader;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaInference : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_Schema_XmlSchema* rootSchema;  // 0x10
-    ::pha::game::System_Xml_Schema_XmlSchemaSet* schemaSet;  // 0x18
-    ::pha::game::System_Xml_XmlReader* xtr;  // 0x20
-    ::pha::game::System_Xml_NameTable* nametable;  // 0x28
-    ::pha::il2cpp::Il2CppString* TargetNamespace;  // 0x30
-    ::pha::game::System_Xml_XmlNamespaceManager* NamespaceManager;  // 0x38
-    ::pha::game::System_Collections_ArrayList* schemaList;  // 0x40
-    int32_t occurrence;  // 0x48
-    int32_t typeInference;  // 0x4c
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaInference : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* rootSchema;  // 0x10
+    Il2CppObject* schemaSet;  // 0x18
+    Il2CppObject* xtr;  // 0x20
+    Il2CppObject* nametable;  // 0x28
+    Il2CppString* TargetNamespace;  // 0x30
+    Il2CppObject* NamespaceManager;  // 0x38
+    Il2CppObject* schemaList;  // 0x40
+    ::pha::game::XmlSchemaInference_InferenceOption occurrence;  // 0x48
+    ::pha::game::XmlSchemaInference_InferenceOption typeInference;  // 0x4c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaInference");
+        return klass;
+    }
+    void set_Occurrence(::pha::game::XmlSchemaInference_InferenceOption a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Occurrence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::XmlSchemaInference_InferenceOption get_Occurrence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Occurrence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XmlSchemaInference_InferenceOption>(this);
+    }
+    void set_TypeInference(::pha::game::XmlSchemaInference_InferenceOption a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TypeInference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* InferSchema(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InferSchema", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* InferSchema1(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InferSchema1", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* AddAttribute(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3, bool a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAttribute", 8);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    Il2CppObject* CreateXmlSchema(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateXmlSchema", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AddElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddElement", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void InferElement(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InferElement", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* CheckSimpleContentExtension(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSimpleContentExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetEffectiveSchemaType(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEffectiveSchemaType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* FindMatchingElement(bool a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, bool a4, Il2CppObject* a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindMatchingElement", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void ProcessAttributes(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessAttributes", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void MoveAttributes(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveAttributes", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void MoveAttributes(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveAttributes", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* FindAttribute(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* FindGlobalElement(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindGlobalElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* FindElement(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* FindAttributeRef(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindAttributeRef", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* FindElementRef(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindElementRef", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void MakeExistingAttributesOptional(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeExistingAttributesOptional", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SwitchUseToOptional(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchUseToOptional", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* RefineSimpleType(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefineSimpleType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static int32_t InferSimpleType(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InferSimpleType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t DateTime(Il2CppString* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DateTime", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    Il2CppObject* CreateNewElementforChoice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNewElementforChoice", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static int32_t GetSchemaType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSchemaType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void SetMinMaxOccurs(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMinMaxOccurs", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaInference) == 0x50, "sizeof(System_Xml_Schema_XmlSchemaInference)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInference, rootSchema) == 0x10, "System_Xml_Schema_XmlSchemaInference.rootSchema");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInference, schemaSet) == 0x18, "System_Xml_Schema_XmlSchemaInference.schemaSet");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInference, xtr) == 0x20, "System_Xml_Schema_XmlSchemaInference.xtr");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInference, nametable) == 0x28, "System_Xml_Schema_XmlSchemaInference.nametable");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInference, TargetNamespace) == 0x30, "System_Xml_Schema_XmlSchemaInference.TargetNamespace");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInference, NamespaceManager) == 0x38, "System_Xml_Schema_XmlSchemaInference.NamespaceManager");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInference, schemaList) == 0x40, "System_Xml_Schema_XmlSchemaInference.schemaList");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInference, occurrence) == 0x48, "System_Xml_Schema_XmlSchemaInference.occurrence");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInference, typeInference) == 0x4c, "System_Xml_Schema_XmlSchemaInference.typeInference");
 
 }  // namespace pha::game

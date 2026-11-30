@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_Sockets_Socket;
-
-struct alignas(8) Photon_Realtime_PingMono : ::pha::game::Photon_Realtime_PhotonPing {
-    ::pha::game::System_Net_Sockets_Socket* sock;  // 0x30
+#pragma pack(push, 1)
+struct Photon_Realtime_PingMono : ::pha::game::Photon_Realtime_PhotonPing {
+    Il2CppObject* sock;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.PingMono");
+        return klass;
+    }
+    bool StartPing(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartPing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Done() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Done", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_PingMono) == 0x38, "sizeof(Photon_Realtime_PingMono)");
+static_assert(offsetof(Photon_Realtime_PingMono, sock) == 0x30, "Photon_Realtime_PingMono.sock");
 
 }  // namespace pha::game

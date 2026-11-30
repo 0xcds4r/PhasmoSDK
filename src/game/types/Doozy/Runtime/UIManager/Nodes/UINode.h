@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,30 +30,138 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Reactions_FloatReaction;
-struct Doozy_Runtime_UIManager_Nodes_Listeners_BackButtonNodyListener;
-struct Doozy_Runtime_UIManager_Nodes_Listeners_UIButtonNodyListener;
-struct Doozy_Runtime_UIManager_Nodes_Listeners_UIToggleNodyListener;
-struct Doozy_Runtime_UIManager_Nodes_Listeners_UIViewNodyListener;
-struct System_Collections_Generic_List_StreamNodyListener_;
-struct System_Collections_Generic_List_UIViewShowHideOption_;
+struct u__d24__d23__d37__d1c__d1d__d32__d3b__d28__d23_;
+struct u__d2b__d21__d38__d2f__d34__d2e__d1d__d2f__d37_;
+struct u__d31__d33__d1c__d1d__d31__d23__d3b__d3a__d2c_;
+struct u__d37__d23__d36__d32__d29__d36__d27__d2b__d23_;
 
-struct alignas(8) Doozy_Runtime_UIManager_Nodes_UINode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
-    ::pha::game::System_Collections_Generic_List_UIViewShowHideOption_* OnEnterShowViews;  // 0xb0
-    ::pha::game::System_Collections_Generic_List_UIViewShowHideOption_* OnEnterHideViews;  // 0xb8
-    ::pha::game::System_Collections_Generic_List_UIViewShowHideOption_* OnExitShowViews;  // 0xc0
-    ::pha::game::System_Collections_Generic_List_UIViewShowHideOption_* OnExitHideViews;  // 0xc8
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Nodes_UINode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
+    uint8_t _pad_0x78[0x38];
+    Il2CppObject* OnEnterShowViews;  // 0xb0
+    Il2CppObject* OnEnterHideViews;  // 0xb8
+    Il2CppObject* OnExitShowViews;  // 0xc0
+    Il2CppObject* OnExitHideViews;  // 0xc8
     bool OnEnterHideAllViews;  // 0xd0
     bool OnExitHideAllViews;  // 0xd1
-    uint8_t _pad_0xd2[0x6];
-    ::pha::game::System_Collections_Generic_List_StreamNodyListener_* _streamListeners_k__BackingField;  // 0xd8
-    ::pha::game::Doozy_Runtime_UIManager_Nodes_Listeners_BackButtonNodyListener* _backButtonListener_k__BackingField;  // 0xe0
-    ::pha::game::Doozy_Runtime_UIManager_Nodes_Listeners_UIButtonNodyListener* _uiButtonListener_k__BackingField;  // 0xe8
-    ::pha::game::Doozy_Runtime_UIManager_Nodes_Listeners_UIToggleNodyListener* _uiToggleListener_k__BackingField;  // 0xf0
-    ::pha::game::Doozy_Runtime_UIManager_Nodes_Listeners_UIViewNodyListener* _uiViewListener_k__BackingField;  // 0xf8
-    ::pha::game::Doozy_Runtime_Reactor_Reactions_FloatReaction* _timerReaction_k__BackingField;  // 0x100
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Nodes.UINode");
+        return klass;
+    }
+    ::pha::game::u__d31__d33__d1c__d1d__d31__d23__d3b__d3a__d2c_* get_uiToggleListener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiToggleListener", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d31__d33__d1c__d1d__d31__d23__d3b__d3a__d2c_*>(this);
+    }
+    Il2CppObject* get_streamListeners() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamListeners", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uiButtonListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiButtonListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d24__d23__d37__d1c__d1d__d32__d3b__d28__d23_* get_uiViewListener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiViewListener", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d24__d23__d37__d1c__d1d__d32__d3b__d28__d23_*>(this);
+    }
+    void set_timerReaction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_timerReaction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_uiViewListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiViewListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_canGoBack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canGoBack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_timerReaction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timerReaction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::u__d37__d23__d36__d32__d29__d36__d27__d2b__d23_* get_backButtonListener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backButtonListener", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d37__d23__d36__d32__d29__d36__d27__d2b__d23_*>(this);
+    }
+    void set_uiToggleListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiToggleListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d2b__d21__d38__d2f__d34__d2e__d1d__d2f__d37_* get_uiButtonListener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiButtonListener", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d2b__d21__d38__d2f__d34__d2e__d1d__d2f__d37_*>(this);
+    }
+    bool get_showClearGraphHistoryInEditor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showClearGraphHistoryInEditor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_streamListeners(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_streamListeners", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_backButtonListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_backButtonListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_showPassthroughInEditor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showPassthroughInEditor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0xd2[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Nodes_UINode) == 0x108, "sizeof(Doozy_Runtime_UIManager_Nodes_UINode)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_UINode, OnEnterShowViews) == 0xb0, "Doozy_Runtime_UIManager_Nodes_UINode.OnEnterShowViews");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_UINode, OnEnterHideViews) == 0xb8, "Doozy_Runtime_UIManager_Nodes_UINode.OnEnterHideViews");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_UINode, OnExitShowViews) == 0xc0, "Doozy_Runtime_UIManager_Nodes_UINode.OnExitShowViews");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_UINode, OnExitHideViews) == 0xc8, "Doozy_Runtime_UIManager_Nodes_UINode.OnExitHideViews");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_UINode, OnEnterHideAllViews) == 0xd0, "Doozy_Runtime_UIManager_Nodes_UINode.OnEnterHideAllViews");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_UINode, OnExitHideAllViews) == 0xd1, "Doozy_Runtime_UIManager_Nodes_UINode.OnExitHideAllViews");
 
 }  // namespace pha::game

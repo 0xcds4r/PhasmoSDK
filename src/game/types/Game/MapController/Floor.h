@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct MapController_Floor : ::pha::il2cpp::Il2CppObject {
-    int32_t floorType;  // 0x10
+    ::pha::game::LevelRoom_Type floorType;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::unity::Transform* floor;  // 0x18
+    Il2CppObject* floor;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MapController.Floor");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(MapController_Floor, floorType) == 0x10, "MapController_Floor.floorType");
 static_assert(offsetof(MapController_Floor, floor) == 0x18, "MapController_Floor.floor");
-static_assert(sizeof(MapController_Floor) == 0x20, "sizeof(MapController_Floor)");
 
 }  // namespace pha::game

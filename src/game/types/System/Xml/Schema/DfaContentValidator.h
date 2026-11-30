@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_SymbolsDictionary;
-
-struct alignas(8) System_Xml_Schema_DfaContentValidator : ::pha::game::System_Xml_Schema_ContentValidator {
-    Il2CppArray<Il2CppArray<int32_t>>* transitionTable;  // 0x18
-    ::pha::game::System_Xml_Schema_SymbolsDictionary* symbols;  // 0x20
+#pragma pack(push, 1)
+struct System_Xml_Schema_DfaContentValidator : ::pha::game::System_Xml_Schema_ContentValidator {
+    int32_t transitionTable;  // 0x18
+    uint8_t _pad_0x1c[0x4];
+    Il2CppObject* symbols;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.DfaContentValidator");
+        return klass;
+    }
+    void InitValidation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitValidation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ValidateElement(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool CompleteValidation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteValidation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* ExpectedElements(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpectedElements", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ExpectedParticles(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpectedParticles", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_DfaContentValidator) == 0x28, "sizeof(System_Xml_Schema_DfaContentValidator)");
+static_assert(offsetof(System_Xml_Schema_DfaContentValidator, transitionTable) == 0x18, "System_Xml_Schema_DfaContentValidator.transitionTable");
+static_assert(offsetof(System_Xml_Schema_DfaContentValidator, symbols) == 0x20, "System_Xml_Schema_DfaContentValidator.symbols");
 
 }  // namespace pha::game

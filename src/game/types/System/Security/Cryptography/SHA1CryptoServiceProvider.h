@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_SHA1Internal;
-
-struct alignas(8) System_Security_Cryptography_SHA1CryptoServiceProvider : ::pha::game::System_Security_Cryptography_SHA1 {
-    ::pha::game::System_Security_Cryptography_SHA1Internal* sha;  // 0x28
+#pragma pack(push, 1)
+struct System_Security_Cryptography_SHA1CryptoServiceProvider : ::pha::game::System_Security_Cryptography_SHA1 {
+    Il2CppObject* sha;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.SHA1CryptoServiceProvider");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HashCore(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashCore", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t HashFinal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashFinal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_SHA1CryptoServiceProvider) == 0x30, "sizeof(System_Security_Cryptography_SHA1CryptoServiceProvider)");
+static_assert(offsetof(System_Security_Cryptography_SHA1CryptoServiceProvider, sha) == 0x28, "System_Security_Cryptography_SHA1CryptoServiceProvider.sha");
 
 }  // namespace pha::game

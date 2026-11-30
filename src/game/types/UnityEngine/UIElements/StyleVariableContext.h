@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_StyleVariable_;
-struct System_Collections_Generic_List_int_;
-
-struct alignas(8) UnityEngine_UIElements_StyleVariableContext : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleVariableContext : ::pha::il2cpp::Il2CppObject {
     int32_t m_VariableHash;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Collections_Generic_List_StyleVariable_* m_Variables;  // 0x18
-    ::pha::game::System_Collections_Generic_List_int_* m_SortedHash;  // 0x20
-    ::pha::game::System_Collections_Generic_List_int_* m_UnsortedHash;  // 0x28
+    Il2CppObject* m_Variables;  // 0x18
+    Il2CppObject* m_SortedHash;  // 0x20
+    Il2CppObject* m_UnsortedHash;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleVariableContext");
+        return klass;
+    }
+    void Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddInitialRange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddInitialRange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool TryFindVariable(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryFindVariable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    int32_t GetVariableHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVariableHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleVariableContext) == 0x30, "sizeof(UnityEngine_UIElements_StyleVariableContext)");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariableContext, m_VariableHash) == 0x10, "UnityEngine_UIElements_StyleVariableContext.m_VariableHash");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariableContext, m_Variables) == 0x18, "UnityEngine_UIElements_StyleVariableContext.m_Variables");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariableContext, m_SortedHash) == 0x20, "UnityEngine_UIElements_StyleVariableContext.m_SortedHash");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariableContext, m_UnsortedHash) == 0x28, "UnityEngine_UIElements_StyleVariableContext.m_UnsortedHash");
 
 }  // namespace pha::game

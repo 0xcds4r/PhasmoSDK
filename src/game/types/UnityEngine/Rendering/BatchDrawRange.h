@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/BatchFilterSettings.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_BatchDrawRange : ::pha::il2cpp::Il2CppObject {
-    uint32_t drawCommandsBegin;  // 0x10
-    uint32_t drawCommandsCount;  // 0x14
-    ::pha::game::UnityEngine_Rendering_BatchFilterSettings filterSettings;  // 0x18
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_BatchDrawRange {
+    Il2CppObject* drawCommandsType;  // 0x0
+    uint32_t drawCommandsBegin() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    uint32_t drawCommandsCount;  // 0x8
+    uint8_t _pad_0xc[0x4];
+    Il2CppObject* filterSettings;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BatchDrawRange");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BatchDrawRange) == 0x28, "sizeof(UnityEngine_Rendering_BatchDrawRange)");
+static_assert(offsetof(UnityEngine_Rendering_BatchDrawRange, drawCommandsType) == 0x0, "UnityEngine_Rendering_BatchDrawRange.drawCommandsType");
+static_assert(offsetof(UnityEngine_Rendering_BatchDrawRange, drawCommandsCount) == 0x8, "UnityEngine_Rendering_BatchDrawRange.drawCommandsCount");
+static_assert(offsetof(UnityEngine_Rendering_BatchDrawRange, filterSettings) == 0x10, "UnityEngine_Rendering_BatchDrawRange.filterSettings");
 
 }  // namespace pha::game

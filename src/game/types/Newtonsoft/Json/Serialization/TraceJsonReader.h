@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,140 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_JsonTextWriter;
-struct System_IO_StringWriter;
-
-struct alignas(8) Newtonsoft_Json_Serialization_TraceJsonReader : ::pha::game::Newtonsoft_Json_JsonReader {
-    ::pha::game::Newtonsoft_Json_JsonReader* _innerReader;  // 0x80
-    ::pha::game::Newtonsoft_Json_JsonTextWriter* _textWriter;  // 0x88
-    ::pha::game::System_IO_StringWriter* _sw;  // 0x90
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_TraceJsonReader : ::pha::game::Newtonsoft_Json_JsonReader {
+    uint8_t _pad_0x70[0x8];
+    Il2CppObject* _innerReader;  // 0x78
+    Il2CppObject* _textWriter;  // 0x80
+    Il2CppObject* _sw;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.TraceJsonReader");
+        return klass;
+    }
+    Il2CppString* GetDeserializedJsonMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeserializedJsonMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Read() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* ReadAsInt32() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsInt32", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ReadAsString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t ReadAsBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppObject* ReadAsDecimal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsDecimal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadAsDouble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsDouble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadAsBoolean() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsBoolean", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadAsDateTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsDateTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadAsDateTimeOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsDateTimeOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void WriteCurrentToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCurrentToken", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_Depth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Depth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_Path() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Path", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    ::pha::game::JsonToken get_TokenType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TokenType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::JsonToken>(this);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_TraceJsonReader) == 0x98, "sizeof(Newtonsoft_Json_Serialization_TraceJsonReader)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_TraceJsonReader, _innerReader) == 0x78, "Newtonsoft_Json_Serialization_TraceJsonReader._innerReader");
+static_assert(offsetof(Newtonsoft_Json_Serialization_TraceJsonReader, _textWriter) == 0x80, "Newtonsoft_Json_Serialization_TraceJsonReader._textWriter");
+static_assert(offsetof(Newtonsoft_Json_Serialization_TraceJsonReader, _sw) == 0x88, "Newtonsoft_Json_Serialization_TraceJsonReader._sw");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Threading_Tasks_ValueTask {
     Il2CppObject* _obj;  // 0x0
     int16_t _token;  // 0x8
     bool _continueOnCapturedContext;  // 0xa
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.ValueTask");
+        return klass;
+    }
+    static Il2CppObject* get_CompletedTask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompletedTask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* AsTask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsTask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetTaskForValueTaskSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTaskForValueTaskSource", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsCompletedSuccessfully() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompletedSuccessfully", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ThrowIfCompletedUnsuccessfully() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfCompletedUnsuccessfully", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetAwaiter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAwaiter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ConfigureAwait(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureAwait", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
     uint8_t _tail_0xb[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_ValueTask) == 0x10, "sizeof(System_Threading_Tasks_ValueTask)");
+static_assert(offsetof(System_Threading_Tasks_ValueTask, _obj) == 0x0, "System_Threading_Tasks_ValueTask._obj");
+static_assert(offsetof(System_Threading_Tasks_ValueTask, _token) == 0x8, "System_Threading_Tasks_ValueTask._token");
+static_assert(offsetof(System_Threading_Tasks_ValueTask, _continueOnCapturedContext) == 0xa, "System_Threading_Tasks_ValueTask._continueOnCapturedContext");
 
 }  // namespace pha::game

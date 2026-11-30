@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_KeyValuePair_string__string__;
-struct UnityEngine_Networking_UnityWebRequest;
-
-struct alignas(8) ES3Internal_ES3WebClass : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* url;  // 0x10
-    ::pha::il2cpp::Il2CppString* apiKey;  // 0x18
-    ::pha::game::System_Collections_Generic_List_KeyValuePair_string__string__* formData;  // 0x20
-    ::pha::game::UnityEngine_Networking_UnityWebRequest* _webRequest;  // 0x28
+#pragma pack(push, 1)
+struct ES3Internal_ES3WebClass : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* url;  // 0x10
+    Il2CppString* apiKey;  // 0x18
+    Il2CppObject* formData;  // 0x20
+    Il2CppObject* _webRequest;  // 0x28
     bool isDone;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::il2cpp::Il2CppString* error;  // 0x38
+    Il2CppString* error;  // 0x38
     int64_t errorCode;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.ES3WebClass");
+        return klass;
+    }
+    float get_uploadProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uploadProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_downloadProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_downloadProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_isError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool IsNetworkError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNetworkError", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void AddPOSTField(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPOSTField", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* GetUser(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUser", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppObject* CreateWWWForm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWWWForm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool HandleError(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleError", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* SendWebRequest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendWebRequest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Internal_ES3WebClass) == 0x48, "sizeof(ES3Internal_ES3WebClass)");
+static_assert(offsetof(ES3Internal_ES3WebClass, url) == 0x10, "ES3Internal_ES3WebClass.url");
+static_assert(offsetof(ES3Internal_ES3WebClass, apiKey) == 0x18, "ES3Internal_ES3WebClass.apiKey");
+static_assert(offsetof(ES3Internal_ES3WebClass, formData) == 0x20, "ES3Internal_ES3WebClass.formData");
+static_assert(offsetof(ES3Internal_ES3WebClass, _webRequest) == 0x28, "ES3Internal_ES3WebClass._webRequest");
+static_assert(offsetof(ES3Internal_ES3WebClass, isDone) == 0x30, "ES3Internal_ES3WebClass.isDone");
+static_assert(offsetof(ES3Internal_ES3WebClass, error) == 0x38, "ES3Internal_ES3WebClass.error");
+static_assert(offsetof(ES3Internal_ES3WebClass, errorCode) == 0x40, "ES3Internal_ES3WebClass.errorCode");
 
 }  // namespace pha::game

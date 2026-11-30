@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,176 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IK;
-struct RootMotion_FinalIK_RagdollUtility_Child;
-struct RootMotion_FinalIK_RagdollUtility_Rigidbone;
-struct UnityEngine_Animator;
+struct RagdollUtility_Child;
+struct RagdollUtility_Rigidbone;
 
-struct alignas(8) RootMotion_FinalIK_RagdollUtility : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_IK* ik;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_RagdollUtility : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
     float ragdollToAnimationTime;  // 0x28
     bool applyIkOnRagdoll;  // 0x2c
     uint8_t _pad_0x2d[0x3];
     float applyVelocity;  // 0x30
     float applyAngularVelocity;  // 0x34
-    ::pha::game::UnityEngine_Animator* animator;  // 0x38
-    Il2CppArray<::pha::game::RootMotion_FinalIK_RagdollUtility_Rigidbone*>* rigidbones;  // 0x40
-    Il2CppArray<::pha::game::RootMotion_FinalIK_RagdollUtility_Child*>* children;  // 0x48
+    Il2CppObject* animator;  // 0x38
+    ::pha::game::RagdollUtility_Rigidbone* rigidbones;  // 0x40
+    ::pha::game::RagdollUtility_Child* children;  // 0x48
     bool enableRagdollFlag;  // 0x50
     uint8_t _pad_0x51[0x3];
-    int32_t animatorUpdateMode;  // 0x54
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IK*>* allIKComponents;  // 0x58
-    Il2CppArray<bool>* fixTransforms;  // 0x60
+    Il2CppObject* animatorUpdateMode;  // 0x54
+    Il2CppObject* allIKComponents() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x58, sizeof(value)); return value; }
+    uint8_t _pad_0x5c[0x4];
+    bool fixTransforms;  // 0x60
+    uint8_t _pad_0x61[0x7];
     float ragdollWeight;  // 0x68
     float ragdollWeightV;  // 0x6c
     bool fixedFrame;  // 0x70
     uint8_t _pad_0x71[0x7];
-    Il2CppArray<bool>* disabledIKComponents;  // 0x78
+    bool disabledIKComponents;  // 0x78
+    uint8_t _pad_0x79[0x7];
+    bool animatorDisabled;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.RagdollUtility");
+        return klass;
+    }
+    void EnableRagdoll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableRagdoll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisableRagdoll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableRagdoll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* DisableRagdollSmooth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableRagdollSmooth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AfterLastIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AfterLastIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AfterAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AfterAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFinalPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFinalPose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RagdollEnabler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RagdollEnabler", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isRagdoll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRagdoll", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RecordVelocities() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordVelocities", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_ikUsed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ikUsed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void StoreLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x81[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_RagdollUtility) == 0x80, "sizeof(RootMotion_FinalIK_RagdollUtility)");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, ik) == 0x20, "RootMotion_FinalIK_RagdollUtility.ik");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, ragdollToAnimationTime) == 0x28, "RootMotion_FinalIK_RagdollUtility.ragdollToAnimationTime");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, applyIkOnRagdoll) == 0x2c, "RootMotion_FinalIK_RagdollUtility.applyIkOnRagdoll");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, applyVelocity) == 0x30, "RootMotion_FinalIK_RagdollUtility.applyVelocity");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, applyAngularVelocity) == 0x34, "RootMotion_FinalIK_RagdollUtility.applyAngularVelocity");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, animator) == 0x38, "RootMotion_FinalIK_RagdollUtility.animator");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, rigidbones) == 0x40, "RootMotion_FinalIK_RagdollUtility.rigidbones");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, children) == 0x48, "RootMotion_FinalIK_RagdollUtility.children");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, enableRagdollFlag) == 0x50, "RootMotion_FinalIK_RagdollUtility.enableRagdollFlag");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, animatorUpdateMode) == 0x54, "RootMotion_FinalIK_RagdollUtility.animatorUpdateMode");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, fixTransforms) == 0x60, "RootMotion_FinalIK_RagdollUtility.fixTransforms");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, ragdollWeight) == 0x68, "RootMotion_FinalIK_RagdollUtility.ragdollWeight");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, ragdollWeightV) == 0x6c, "RootMotion_FinalIK_RagdollUtility.ragdollWeightV");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, fixedFrame) == 0x70, "RootMotion_FinalIK_RagdollUtility.fixedFrame");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, disabledIKComponents) == 0x78, "RootMotion_FinalIK_RagdollUtility.disabledIKComponents");
+static_assert(offsetof(RootMotion_FinalIK_RagdollUtility, animatorDisabled) == 0x80, "RootMotion_FinalIK_RagdollUtility.animatorDisabled");
 
 }  // namespace pha::game

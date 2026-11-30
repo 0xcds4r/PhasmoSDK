@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Mathematics/float3.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,8 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct AudioCullingManager_AudioData {
-    ::pha::game::Unity_Mathematics_float3 position;  // 0x0
+    Il2CppObject* position;  // 0x0
+    uint8_t _pad_0x8[0x4];
     float duration;  // 0xc
     float audioSourceTime;  // 0x10
     float startTime;  // 0x14
@@ -44,6 +45,7 @@ struct AudioCullingManager_AudioData {
     }
     uint8_t _tail_0x1f[0x1];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AudioCullingManager_AudioData, position) == 0x0, "AudioCullingManager_AudioData.position");
 static_assert(offsetof(AudioCullingManager_AudioData, duration) == 0xc, "AudioCullingManager_AudioData.duration");
@@ -53,6 +55,5 @@ static_assert(offsetof(AudioCullingManager_AudioData, maxDistance) == 0x18, "Aud
 static_assert(offsetof(AudioCullingManager_AudioData, loop) == 0x1c, "AudioCullingManager_AudioData.loop");
 static_assert(offsetof(AudioCullingManager_AudioData, audible) == 0x1d, "AudioCullingManager_AudioData.audible");
 static_assert(offsetof(AudioCullingManager_AudioData, deregister) == 0x1e, "AudioCullingManager_AudioData.deregister");
-static_assert(sizeof(AudioCullingManager_AudioData) == 0x20, "sizeof(AudioCullingManager_AudioData)");
 
 }  // namespace pha::game

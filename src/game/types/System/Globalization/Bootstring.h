@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_Bootstring : ::pha::il2cpp::Il2CppObject {
-    uint16_t delimiter;  // 0x10
+#pragma pack(push, 1)
+struct System_Globalization_Bootstring : ::pha::il2cpp::Il2CppObject {
+    char16_t delimiter;  // 0x10
     uint8_t _pad_0x12[0x2];
     int32_t base_num;  // 0x14
     int32_t tmin;  // 0x18
@@ -37,8 +39,55 @@ struct alignas(8) System_Globalization_Bootstring : ::pha::il2cpp::Il2CppObject 
     int32_t damp;  // 0x24
     int32_t initial_bias;  // 0x28
     int32_t initial_n;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.Bootstring");
+        return klass;
+    }
+    Il2CppString* Encode(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    char16_t EncodeDigit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EncodeDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    int32_t DecodeDigit(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecodeDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t Adapt(int32_t a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Adapt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    Il2CppString* Decode(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_Bootstring) == 0x30, "sizeof(System_Globalization_Bootstring)");
+static_assert(offsetof(System_Globalization_Bootstring, delimiter) == 0x10, "System_Globalization_Bootstring.delimiter");
+static_assert(offsetof(System_Globalization_Bootstring, base_num) == 0x14, "System_Globalization_Bootstring.base_num");
+static_assert(offsetof(System_Globalization_Bootstring, tmin) == 0x18, "System_Globalization_Bootstring.tmin");
+static_assert(offsetof(System_Globalization_Bootstring, tmax) == 0x1c, "System_Globalization_Bootstring.tmax");
+static_assert(offsetof(System_Globalization_Bootstring, skew) == 0x20, "System_Globalization_Bootstring.skew");
+static_assert(offsetof(System_Globalization_Bootstring, damp) == 0x24, "System_Globalization_Bootstring.damp");
+static_assert(offsetof(System_Globalization_Bootstring, initial_bias) == 0x28, "System_Globalization_Bootstring.initial_bias");
+static_assert(offsetof(System_Globalization_Bootstring, initial_n) == 0x2c, "System_Globalization_Bootstring.initial_n");
 
 }  // namespace pha::game

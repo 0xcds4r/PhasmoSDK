@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_Encoding;
-
-struct alignas(8) System_Text_InternalEncoderBestFitFallback : ::pha::game::System_Text_EncoderFallback {
-    ::pha::game::System_Text_Encoding* _encoding;  // 0x10
-    Il2CppArray<char16_t>* _arrayBestFit;  // 0x18
+#pragma pack(push, 1)
+struct System_Text_InternalEncoderBestFitFallback : ::pha::game::System_Text_EncoderFallback {
+    Il2CppObject* _encoding;  // 0x10
+    char16_t _arrayBestFit;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.InternalEncoderBestFitFallback");
+        return klass;
+    }
+    Il2CppObject* CreateFallbackBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFallbackBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_MaxCharCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxCharCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x1a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_InternalEncoderBestFitFallback) == 0x20, "sizeof(System_Text_InternalEncoderBestFitFallback)");
+static_assert(offsetof(System_Text_InternalEncoderBestFitFallback, _encoding) == 0x10, "System_Text_InternalEncoderBestFitFallback._encoding");
+static_assert(offsetof(System_Text_InternalEncoderBestFitFallback, _arrayBestFit) == 0x18, "System_Text_InternalEncoderBestFitFallback._arrayBestFit");
 
 }  // namespace pha::game

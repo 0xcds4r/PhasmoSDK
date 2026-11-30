@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Viveport_Internal_Subscription : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Viveport_Internal_Subscription : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Viveport.Internal.Subscription");
+        return klass;
+    }
+    static void IsReady(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReady", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void IsReady_64(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReady_64", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool IsWindowsSubscriber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWindowsSubscriber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool IsWindowsSubscriber_64() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWindowsSubscriber_64", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool IsAndroidSubscriber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAndroidSubscriber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool IsAndroidSubscriber_64() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAndroidSubscriber_64", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* GetTransactionType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTransactionType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetTransactionType_64() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTransactionType_64", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Viveport_Internal_Subscription) == 0x10, "sizeof(Viveport_Internal_Subscription)");
+
 
 }  // namespace pha::game

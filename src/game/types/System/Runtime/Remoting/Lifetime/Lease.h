@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
 #include "game/types/System/MarshalByRefObject.h"
-#include "game/types/System/TimeSpan.h"
 
 namespace pha::game {
 
@@ -31,22 +30,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Queue;
-struct System_Runtime_Remoting_Lifetime_Lease_RenewalDelegate;
+struct Lease_RenewalDelegate;
 
-struct alignas(8) System_Runtime_Remoting_Lifetime_Lease : ::pha::game::System_MarshalByRefObject {
-    ::pha::game::System_DateTime _leaseExpireTime;  // 0x18
-    int32_t _currentState;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::System_TimeSpan _initialLeaseTime;  // 0x28
-    ::pha::game::System_TimeSpan _renewOnCallTime;  // 0x30
-    ::pha::game::System_TimeSpan _sponsorshipTimeout;  // 0x38
-    ::pha::game::System_Collections_ArrayList* _sponsors;  // 0x40
-    ::pha::game::System_Collections_Queue* _renewingSponsors;  // 0x48
-    ::pha::game::System_Runtime_Remoting_Lifetime_Lease_RenewalDelegate* _renewalDelegate;  // 0x50
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Lifetime_Lease : ::pha::game::System_MarshalByRefObject {
+    Il2CppObject* _leaseExpireTime;  // 0x18
+    Il2CppObject* _currentState;  // 0x20
+    Il2CppObject* _initialLeaseTime;  // 0x28
+    Il2CppObject* _renewOnCallTime;  // 0x30
+    Il2CppObject* _sponsorshipTimeout;  // 0x38
+    Il2CppObject* _sponsors;  // 0x40
+    Il2CppObject* _renewingSponsors;  // 0x48
+    ::pha::game::Lease_RenewalDelegate* _renewalDelegate;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Lifetime.Lease");
+        return klass;
+    }
+    Il2CppObject* get_CurrentLeaseTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentLeaseTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_CurrentState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Activate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Activate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_RenewOnCallTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RenewOnCallTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Renew(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Renew", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Unregister(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unregister", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckNextSponsor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckNextSponsor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessSponsorResponse(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessSponsorResponse", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Lifetime_Lease) == 0x58, "sizeof(System_Runtime_Remoting_Lifetime_Lease)");
+static_assert(offsetof(System_Runtime_Remoting_Lifetime_Lease, _leaseExpireTime) == 0x18, "System_Runtime_Remoting_Lifetime_Lease._leaseExpireTime");
+static_assert(offsetof(System_Runtime_Remoting_Lifetime_Lease, _currentState) == 0x20, "System_Runtime_Remoting_Lifetime_Lease._currentState");
+static_assert(offsetof(System_Runtime_Remoting_Lifetime_Lease, _initialLeaseTime) == 0x28, "System_Runtime_Remoting_Lifetime_Lease._initialLeaseTime");
+static_assert(offsetof(System_Runtime_Remoting_Lifetime_Lease, _renewOnCallTime) == 0x30, "System_Runtime_Remoting_Lifetime_Lease._renewOnCallTime");
+static_assert(offsetof(System_Runtime_Remoting_Lifetime_Lease, _sponsorshipTimeout) == 0x38, "System_Runtime_Remoting_Lifetime_Lease._sponsorshipTimeout");
+static_assert(offsetof(System_Runtime_Remoting_Lifetime_Lease, _sponsors) == 0x40, "System_Runtime_Remoting_Lifetime_Lease._sponsors");
+static_assert(offsetof(System_Runtime_Remoting_Lifetime_Lease, _renewingSponsors) == 0x48, "System_Runtime_Remoting_Lifetime_Lease._renewingSponsors");
+static_assert(offsetof(System_Runtime_Remoting_Lifetime_Lease, _renewalDelegate) == 0x50, "System_Runtime_Remoting_Lifetime_Lease._renewalDelegate");
 
 }  // namespace pha::game

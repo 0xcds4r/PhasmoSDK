@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Resources_ResourceLocator {
     Il2CppObject* _value;  // 0x0
     int32_t _dataPos;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Resources.ResourceLocator");
+        return klass;
+    }
+    int32_t get_DataPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Value(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool CanCache(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanCache", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
     uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Resources_ResourceLocator) == 0x10, "sizeof(System_Resources_ResourceLocator)");
+static_assert(offsetof(System_Resources_ResourceLocator, _value) == 0x0, "System_Resources_ResourceLocator._value");
+static_assert(offsetof(System_Resources_ResourceLocator, _dataPos) == 0x8, "System_Resources_ResourceLocator._dataPos");
 
 }  // namespace pha::game

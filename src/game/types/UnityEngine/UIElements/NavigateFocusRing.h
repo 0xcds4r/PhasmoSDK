@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_VisualElement;
-struct UnityEngine_UIElements_VisualElementFocusRing;
+struct NavigateFocusRing_ChangeDirection;
 
-struct alignas(8) UnityEngine_UIElements_NavigateFocusRing : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Root;  // 0x10
-    ::pha::game::UnityEngine_UIElements_VisualElementFocusRing* m_Ring;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_NavigateFocusRing : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Root;  // 0x10
+    Il2CppObject* m_Ring;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.NavigateFocusRing");
+        return klass;
+    }
+    Il2CppObject* get_focusController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_focusController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetFocusChangeDirection(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFocusChangeDirection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetNextFocusable(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextFocusable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetNextFocusable2D(Il2CppObject* a0, ::pha::game::NavigateFocusRing_ChangeDirection* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextFocusable2D", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static bool IsActive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsNavigable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNavigable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_NavigateFocusRing) == 0x20, "sizeof(UnityEngine_UIElements_NavigateFocusRing)");
+static_assert(offsetof(UnityEngine_UIElements_NavigateFocusRing, m_Root) == 0x10, "UnityEngine_UIElements_NavigateFocusRing.m_Root");
+static_assert(offsetof(UnityEngine_UIElements_NavigateFocusRing, m_Ring) == 0x18, "UnityEngine_UIElements_NavigateFocusRing.m_Ring");
 
 }  // namespace pha::game

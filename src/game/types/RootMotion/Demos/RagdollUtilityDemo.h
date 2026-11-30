@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_RagdollUtility;
-
-struct alignas(8) RootMotion_Demos_RagdollUtilityDemo : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_RagdollUtility* ragdollUtility;  // 0x20
-    ::pha::unity::Transform* root;  // 0x28
-    ::pha::unity::Rigidbody* pelvis;  // 0x30
+#pragma pack(push, 1)
+struct RootMotion_Demos_RagdollUtilityDemo : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ragdollUtility;  // 0x20
+    Il2CppObject* root;  // 0x28
+    Il2CppObject* pelvis;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.RagdollUtilityDemo");
+        return klass;
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_RagdollUtilityDemo) == 0x38, "sizeof(RootMotion_Demos_RagdollUtilityDemo)");
+static_assert(offsetof(RootMotion_Demos_RagdollUtilityDemo, ragdollUtility) == 0x20, "RootMotion_Demos_RagdollUtilityDemo.ragdollUtility");
+static_assert(offsetof(RootMotion_Demos_RagdollUtilityDemo, root) == 0x28, "RootMotion_Demos_RagdollUtilityDemo.root");
+static_assert(offsetof(RootMotion_Demos_RagdollUtilityDemo, pelvis) == 0x30, "RootMotion_Demos_RagdollUtilityDemo.pelvis");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_TemplateAsset_AttributeOverride_;
-struct System_Collections_Generic_List_VisualTreeAsset_SlotUsageEntry_;
-
-struct alignas(8) UnityEngine_UIElements_TemplateAsset : ::pha::game::UnityEngine_UIElements_VisualElementAsset {
-    ::pha::il2cpp::Il2CppString* m_TemplateAlias;  // 0x70
-    ::pha::game::System_Collections_Generic_List_TemplateAsset_AttributeOverride_* m_AttributeOverrides;  // 0x78
-    ::pha::game::System_Collections_Generic_List_VisualTreeAsset_SlotUsageEntry_* m_SlotUsages;  // 0x80
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TemplateAsset : ::pha::game::UnityEngine_UIElements_VisualElementAsset {
+    Il2CppString* m_TemplateAlias;  // 0x90
+    Il2CppObject* m_AttributeOverrides;  // 0x98
+    Il2CppObject* m_SerializedDataOverride;  // 0xa0
+    Il2CppObject* m_SlotUsages;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TemplateAsset");
+        return klass;
+    }
+    Il2CppObject* get_attributeOverrides() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_attributeOverrides", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_serializedDataOverrides() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_serializedDataOverrides", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Instantiate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Instantiate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_slotUsages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_slotUsages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TemplateAsset) == 0x88, "sizeof(UnityEngine_UIElements_TemplateAsset)");
+static_assert(offsetof(UnityEngine_UIElements_TemplateAsset, m_TemplateAlias) == 0x90, "UnityEngine_UIElements_TemplateAsset.m_TemplateAlias");
+static_assert(offsetof(UnityEngine_UIElements_TemplateAsset, m_AttributeOverrides) == 0x98, "UnityEngine_UIElements_TemplateAsset.m_AttributeOverrides");
+static_assert(offsetof(UnityEngine_UIElements_TemplateAsset, m_SerializedDataOverride) == 0xa0, "UnityEngine_UIElements_TemplateAsset.m_SerializedDataOverride");
+static_assert(offsetof(UnityEngine_UIElements_TemplateAsset, m_SlotUsages) == 0xa8, "UnityEngine_UIElements_TemplateAsset.m_SlotUsages");
 
 }  // namespace pha::game

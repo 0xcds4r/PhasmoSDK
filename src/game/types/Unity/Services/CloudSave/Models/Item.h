@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_DateTime_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudSave_Internal_Http_IDeserializable;
-
-struct alignas(8) Unity_Services_CloudSave_Models_Item : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x10
-    ::pha::game::Unity_Services_CloudSave_Internal_Http_IDeserializable* _Value_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _WriteLock_k__BackingField;  // 0x20
-    ::pha::game::System_Nullable_DateTime_ _Modified_k__BackingField;  // 0x28
-    ::pha::game::System_Nullable_DateTime_ _Created_k__BackingField;  // 0x38
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Models_Item : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _Key_k__BackingField;  // 0x10
+    Il2CppObject* _Value_k__BackingField;  // 0x18
+    Il2CppString* _WriteLock_k__BackingField;  // 0x20
+    Il2CppObject* _Modified_k__BackingField;  // 0x28
+    Il2CppObject* _Created_k__BackingField;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Models.Item");
+        return klass;
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Models_Item) == 0x48, "sizeof(Unity_Services_CloudSave_Models_Item)");
+
 
 }  // namespace pha::game

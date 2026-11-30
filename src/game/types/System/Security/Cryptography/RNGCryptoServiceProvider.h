@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_RNGCryptoServiceProvider : ::pha::game::System_Security_Cryptography_RandomNumberGenerator {
-    intptr_t _handle;  // 0x10
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RNGCryptoServiceProvider : ::pha::game::System_Security_Cryptography_RandomNumberGenerator {
+    Il2CppObject* _handle;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RNGCryptoServiceProvider");
+        return klass;
+    }
+    void Check() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Check", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool RngOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RngOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* RngInitialize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RngInitialize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* RngGetBytes(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RngGetBytes", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void RngClose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RngClose", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void GetBytes(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetBytes(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetNonZeroBytes(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNonZeroBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RNGCryptoServiceProvider) == 0x18, "sizeof(System_Security_Cryptography_RNGCryptoServiceProvider)");
+static_assert(offsetof(System_Security_Cryptography_RNGCryptoServiceProvider, _handle) == 0x10, "System_Security_Cryptography_RNGCryptoServiceProvider._handle");
 
 }  // namespace pha::game

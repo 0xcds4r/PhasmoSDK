@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_PackingAttribute : ::pha::game::System_Attribute {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* displayNames;  // 0x10
-    Il2CppArray<float>* range;  // 0x18
-    int32_t packingScheme;  // 0x20
-    int32_t offsetInSource;  // 0x24
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_PackingAttribute : ::pha::game::System_Attribute {
+    Il2CppString* displayNames;  // 0x10
+    float range;  // 0x18
+    uint8_t _pad_0x1c[0x4];
+    Il2CppObject* packingScheme;  // 0x20
+    int32_t offsetInSource() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
     int32_t sizeInBits;  // 0x28
     bool isDirection;  // 0x2c
     bool sRGBDisplay;  // 0x2d
     bool checkIsNormalized;  // 0x2e
     uint8_t _pad_0x2f[0x1];
-    ::pha::il2cpp::Il2CppString* preprocessor;  // 0x30
+    Il2CppString* preprocessor;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.PackingAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_PackingAttribute) == 0x38, "sizeof(UnityEngine_Rendering_PackingAttribute)");
+static_assert(offsetof(UnityEngine_Rendering_PackingAttribute, displayNames) == 0x10, "UnityEngine_Rendering_PackingAttribute.displayNames");
+static_assert(offsetof(UnityEngine_Rendering_PackingAttribute, range) == 0x18, "UnityEngine_Rendering_PackingAttribute.range");
+static_assert(offsetof(UnityEngine_Rendering_PackingAttribute, packingScheme) == 0x20, "UnityEngine_Rendering_PackingAttribute.packingScheme");
+static_assert(offsetof(UnityEngine_Rendering_PackingAttribute, sizeInBits) == 0x28, "UnityEngine_Rendering_PackingAttribute.sizeInBits");
+static_assert(offsetof(UnityEngine_Rendering_PackingAttribute, isDirection) == 0x2c, "UnityEngine_Rendering_PackingAttribute.isDirection");
+static_assert(offsetof(UnityEngine_Rendering_PackingAttribute, sRGBDisplay) == 0x2d, "UnityEngine_Rendering_PackingAttribute.sRGBDisplay");
+static_assert(offsetof(UnityEngine_Rendering_PackingAttribute, checkIsNormalized) == 0x2e, "UnityEngine_Rendering_PackingAttribute.checkIsNormalized");
+static_assert(offsetof(UnityEngine_Rendering_PackingAttribute, preprocessor) == 0x30, "UnityEngine_Rendering_PackingAttribute.preprocessor");
 
 }  // namespace pha::game

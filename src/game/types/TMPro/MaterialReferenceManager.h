@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,155 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__Material_;
-struct System_Collections_Generic_Dictionary_int__TMP_ColorGradient_;
-struct System_Collections_Generic_Dictionary_int__TMP_FontAsset_;
-struct System_Collections_Generic_Dictionary_int__TMP_SpriteAsset_;
-
-struct alignas(8) TMPro_MaterialReferenceManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_int__Material_* m_FontMaterialReferenceLookup;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_int__TMP_FontAsset_* m_FontAssetReferenceLookup;  // 0x18
-    ::pha::game::System_Collections_Generic_Dictionary_int__TMP_SpriteAsset_* m_SpriteAssetReferenceLookup;  // 0x20
-    ::pha::game::System_Collections_Generic_Dictionary_int__TMP_ColorGradient_* m_ColorGradientReferenceLookup;  // 0x28
+#pragma pack(push, 1)
+struct TMPro_MaterialReferenceManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_FontMaterialReferenceLookup;  // 0x10
+    Il2CppObject* m_FontAssetReferenceLookup;  // 0x18
+    Il2CppObject* m_SpriteAssetReferenceLookup;  // 0x20
+    Il2CppObject* m_ColorGradientReferenceLookup;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.MaterialReferenceManager");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void AddFontAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFontAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void AddFontAssetInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFontAssetInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void AddSpriteAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSpriteAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void AddSpriteAssetInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSpriteAssetInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void AddSpriteAsset(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSpriteAsset", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void AddSpriteAssetInternal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSpriteAssetInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void AddFontMaterial(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFontMaterial", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void AddFontMaterialInternal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFontMaterialInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void AddColorGradientPreset(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddColorGradientPreset", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void AddColorGradientPreset_Internal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddColorGradientPreset_Internal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static bool TryGetFontAsset(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFontAsset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool TryGetFontAssetInternal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFontAssetInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool TryGetSpriteAsset(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetSpriteAsset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool TryGetSpriteAssetInternal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetSpriteAssetInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool TryGetColorGradientPreset(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetColorGradientPreset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool TryGetColorGradientPresetInternal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetColorGradientPresetInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool TryGetMaterial(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetMaterial", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool TryGetMaterialInternal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetMaterialInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_MaterialReferenceManager) == 0x30, "sizeof(TMPro_MaterialReferenceManager)");
+static_assert(offsetof(TMPro_MaterialReferenceManager, m_FontMaterialReferenceLookup) == 0x10, "TMPro_MaterialReferenceManager.m_FontMaterialReferenceLookup");
+static_assert(offsetof(TMPro_MaterialReferenceManager, m_FontAssetReferenceLookup) == 0x18, "TMPro_MaterialReferenceManager.m_FontAssetReferenceLookup");
+static_assert(offsetof(TMPro_MaterialReferenceManager, m_SpriteAssetReferenceLookup) == 0x20, "TMPro_MaterialReferenceManager.m_SpriteAssetReferenceLookup");
+static_assert(offsetof(TMPro_MaterialReferenceManager, m_ColorGradientReferenceLookup) == 0x28, "TMPro_MaterialReferenceManager.m_ColorGradientReferenceLookup");
 
 }  // namespace pha::game

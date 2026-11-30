@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_IEventHandler;
-
-struct alignas(8) UnityEngine_UIElements_PointerDispatchState : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_UIElements_IEventHandler*>* m_PendingPointerCapture;  // 0x10
-    Il2CppArray<::pha::game::UnityEngine_UIElements_IEventHandler*>* m_PointerCapture;  // 0x18
-    Il2CppArray<bool>* m_ShouldSendCompatibilityMouseEvents;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_PointerDispatchState : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_PendingPointerCapture;  // 0x10
+    Il2CppObject* m_PointerCapture;  // 0x18
+    bool m_ShouldSendCompatibilityMouseEvents;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.PointerDispatchState");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetCapturingElement(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCapturingElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool HasPointerCapture(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasPointerCapture", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void CapturePointer(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CapturePointer", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReleasePointer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleasePointer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReleasePointer(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleasePointer", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ProcessPointerCapture(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessPointerCapture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ActivateCompatibilityMouseEvents(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateCompatibilityMouseEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreventCompatibilityMouseEvents(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreventCompatibilityMouseEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ShouldSendCompatibilityMouseEvents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldSendCompatibilityMouseEvents", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_PointerDispatchState) == 0x28, "sizeof(UnityEngine_UIElements_PointerDispatchState)");
+static_assert(offsetof(UnityEngine_UIElements_PointerDispatchState, m_PendingPointerCapture) == 0x10, "UnityEngine_UIElements_PointerDispatchState.m_PendingPointerCapture");
+static_assert(offsetof(UnityEngine_UIElements_PointerDispatchState, m_PointerCapture) == 0x18, "UnityEngine_UIElements_PointerDispatchState.m_PointerCapture");
+static_assert(offsetof(UnityEngine_UIElements_PointerDispatchState, m_ShouldSendCompatibilityMouseEvents) == 0x20, "UnityEngine_UIElements_PointerDispatchState.m_ShouldSendCompatibilityMouseEvents");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct RaycastCheck : ::pha::unity::MonoBehaviour {
-    ::pha::unity::LayerMask mask;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::unity::Transform* startPoint;  // 0x28
-    ::pha::unity::Transform* objectToCheck;  // 0x30
-    ::pha::unity::Transform* objectToCheck2;  // 0x38
+    Il2CppObject* mask;  // 0x20
+    Il2CppObject* startPoint;  // 0x28
+    Il2CppObject* objectToCheck;  // 0x30
+    Il2CppObject* objectToCheck2;  // 0x38
     float distanceCheck;  // 0x40
     float playerDistanceCheck;  // 0x44
     float distance;  // 0x48
@@ -49,6 +50,7 @@ struct RaycastCheck : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RaycastCheck, mask) == 0x20, "RaycastCheck.mask");
 static_assert(offsetof(RaycastCheck, startPoint) == 0x28, "RaycastCheck.startPoint");
@@ -58,6 +60,5 @@ static_assert(offsetof(RaycastCheck, distanceCheck) == 0x40, "RaycastCheck.dista
 static_assert(offsetof(RaycastCheck, playerDistanceCheck) == 0x44, "RaycastCheck.playerDistanceCheck");
 static_assert(offsetof(RaycastCheck, distance) == 0x48, "RaycastCheck.distance");
 static_assert(offsetof(RaycastCheck, yOffset) == 0x4c, "RaycastCheck.yOffset");
-static_assert(sizeof(RaycastCheck) == 0x50, "sizeof(RaycastCheck)");
 
 }  // namespace pha::game

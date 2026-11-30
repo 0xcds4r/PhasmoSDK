@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_AxisControl;
-
-struct alignas(8) UnityEngine_InputSystem_PressureSensor : ::pha::game::UnityEngine_InputSystem_Sensor {
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _atmosphericPressure_k__BackingField;  // 0x208
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_PressureSensor : ::pha::game::UnityEngine_InputSystem_Sensor {
+    Il2CppObject* _atmosphericPressure_k__BackingField;  // 0x190
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.PressureSensor");
+        return klass;
+    }
+    Il2CppObject* get_atmosphericPressure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atmosphericPressure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_atmosphericPressure(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_atmosphericPressure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_current(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_current", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void MakeCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeCurrent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRemoved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemoved", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_PressureSensor) == 0x210, "sizeof(UnityEngine_InputSystem_PressureSensor)");
+
 
 }  // namespace pha::game

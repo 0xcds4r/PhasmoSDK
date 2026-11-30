@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Realtime_PhotonPing : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* DebugString;  // 0x10
+#pragma pack(push, 1)
+struct Photon_Realtime_PhotonPing : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* DebugString;  // 0x10
     bool Successful;  // 0x18
     bool GotResult;  // 0x19
     uint8_t _pad_0x1a[0x2];
     int32_t PingLength;  // 0x1c
-    Il2CppArray<uint8_t>* PingBytes;  // 0x20
+    uint8_t PingBytes;  // 0x20
+    uint8_t _pad_0x21[0x7];
     uint8_t PingId;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.PhotonPing");
+        return klass;
+    }
+    bool StartPing(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartPing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Done() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Done", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_PhotonPing) == 0x30, "sizeof(Photon_Realtime_PhotonPing)");
+static_assert(offsetof(Photon_Realtime_PhotonPing, DebugString) == 0x10, "Photon_Realtime_PhotonPing.DebugString");
+static_assert(offsetof(Photon_Realtime_PhotonPing, Successful) == 0x18, "Photon_Realtime_PhotonPing.Successful");
+static_assert(offsetof(Photon_Realtime_PhotonPing, GotResult) == 0x19, "Photon_Realtime_PhotonPing.GotResult");
+static_assert(offsetof(Photon_Realtime_PhotonPing, PingLength) == 0x1c, "Photon_Realtime_PhotonPing.PingLength");
+static_assert(offsetof(Photon_Realtime_PhotonPing, PingBytes) == 0x20, "Photon_Realtime_PhotonPing.PingBytes");
+static_assert(offsetof(Photon_Realtime_PhotonPing, PingId) == 0x28, "Photon_Realtime_PhotonPing.PingId");
 
 }  // namespace pha::game

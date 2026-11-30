@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_RegularExpressions_RegexCharClass;
-
-struct alignas(8) System_Text_RegularExpressions_RegexFC : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Text_RegularExpressions_RegexCharClass* _cc;  // 0x10
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_RegexFC : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _cc;  // 0x10
     bool _nullable;  // 0x18
-    bool _CaseInsensitive_k__BackingField;  // 0x19
-    uint8_t _tail_0x1a[0x6];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexFC");
+        return klass;
+    }
+    bool AddFC(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFC", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool get_CaseInsensitive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CaseInsensitive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CaseInsensitive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CaseInsensitive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetFirstChars(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFirstChars", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexFC) == 0x20, "sizeof(System_Text_RegularExpressions_RegexFC)");
+static_assert(offsetof(System_Text_RegularExpressions_RegexFC, _cc) == 0x10, "System_Text_RegularExpressions_RegexFC._cc");
+static_assert(offsetof(System_Text_RegularExpressions_RegexFC, _nullable) == 0x18, "System_Text_RegularExpressions_RegexFC._nullable");
 
 }  // namespace pha::game

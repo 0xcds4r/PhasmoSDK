@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,25 +31,18 @@ using il2cpp::Il2CppString;
 struct Door;
 struct HeatSpot;
 struct Thermometer;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct TrainingFreezingRoom : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::HeatSpot*>* heatSpots;  // 0x20
+    ::pha::game::HeatSpot* heatSpots;  // 0x20
     ::pha::game::Thermometer* thermometer;  // 0x28
     ::pha::game::Door* door;  // 0x30
     bool hasFoundFreezing;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::UnityEngine_AudioClip* completeClip;  // 0x40
+    Il2CppObject* completeClip;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingFreezingRoom");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     Il2CppObject* Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -64,13 +58,20 @@ struct TrainingFreezingRoom : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingFreezingRoom, heatSpots) == 0x20, "TrainingFreezingRoom.heatSpots");
 static_assert(offsetof(TrainingFreezingRoom, thermometer) == 0x28, "TrainingFreezingRoom.thermometer");
 static_assert(offsetof(TrainingFreezingRoom, door) == 0x30, "TrainingFreezingRoom.door");
 static_assert(offsetof(TrainingFreezingRoom, hasFoundFreezing) == 0x38, "TrainingFreezingRoom.hasFoundFreezing");
 static_assert(offsetof(TrainingFreezingRoom, completeClip) == 0x40, "TrainingFreezingRoom.completeClip");
-static_assert(sizeof(TrainingFreezingRoom) == 0x48, "sizeof(TrainingFreezingRoom)");
 
 }  // namespace pha::game

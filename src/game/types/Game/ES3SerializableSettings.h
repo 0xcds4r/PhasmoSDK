@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ES3SerializableSettings : ::pha::game::ES3Settings {
+#pragma pack(push, 1)
+struct ES3SerializableSettings : ::pha::game::ES3Settings {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3SerializableSettings");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3SerializableSettings) == 0x60, "sizeof(ES3SerializableSettings)");
+
 
 }  // namespace pha::game

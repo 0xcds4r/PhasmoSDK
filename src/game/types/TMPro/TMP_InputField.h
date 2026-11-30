@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,139 +30,1881 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_FontAsset;
-struct TMPro_TMP_InputField_OnChangeEvent;
-struct TMPro_TMP_InputField_OnValidateInput;
-struct TMPro_TMP_InputField_SelectionEvent;
-struct TMPro_TMP_InputField_SubmitEvent;
-struct TMPro_TMP_InputField_TextSelectionEvent;
-struct TMPro_TMP_InputField_TouchScreenKeyboardEvent;
-struct TMPro_TMP_InputValidator;
-struct TMPro_TMP_ScrollbarEventHandler;
-struct TMPro_TMP_Text;
-struct UnityEngine_CanvasRenderer;
-struct UnityEngine_Coroutine;
-struct UnityEngine_Event;
-struct UnityEngine_EventSystems_IScrollHandler;
-struct UnityEngine_Mesh;
-struct UnityEngine_RectTransform;
-struct UnityEngine_TouchScreenKeyboard;
-struct UnityEngine_UIVertex;
-struct UnityEngine_UI_Graphic;
-struct UnityEngine_UI_LayoutGroup;
-struct UnityEngine_UI_RectMask2D;
-struct UnityEngine_UI_Scrollbar;
-struct UnityEngine_WaitForSecondsRealtime;
+struct TMP_InputField_OnChangeEvent;
+struct TMP_InputField_OnValidateInput;
+struct TMP_InputField_SelectionEvent;
+struct TMP_InputField_SubmitEvent;
+struct TMP_InputField_TextSelectionEvent;
+struct TMP_InputField_TouchScreenKeyboardEvent;
 
-struct alignas(8) TMPro_TMP_InputField : ::pha::game::UnityEngine_UI_Selectable {
-    ::pha::game::UnityEngine_TouchScreenKeyboard* m_SoftKeyboard;  // 0x100
-    ::pha::game::UnityEngine_RectTransform* m_RectTransform;  // 0x108
-    ::pha::game::UnityEngine_RectTransform* m_TextViewport;  // 0x110
-    ::pha::game::UnityEngine_UI_RectMask2D* m_TextComponentRectMask;  // 0x118
-    ::pha::game::UnityEngine_UI_RectMask2D* m_TextViewportRectMask;  // 0x120
-    ::pha::unity::Rect m_CachedViewportRect;  // 0x128
-    ::pha::game::TMPro_TMP_Text* m_TextComponent;  // 0x138
-    ::pha::game::UnityEngine_RectTransform* m_TextComponentRectTransform;  // 0x140
-    ::pha::game::UnityEngine_UI_Graphic* m_Placeholder;  // 0x148
-    ::pha::game::UnityEngine_UI_Scrollbar* m_VerticalScrollbar;  // 0x150
-    ::pha::game::TMPro_TMP_ScrollbarEventHandler* m_VerticalScrollbarEventHandler;  // 0x158
-    bool m_IsDrivenByLayoutComponents;  // 0x160
-    uint8_t _pad_0x161[0x7];
-    ::pha::game::UnityEngine_UI_LayoutGroup* m_LayoutGroup;  // 0x168
-    ::pha::game::UnityEngine_EventSystems_IScrollHandler* m_IScrollHandlerParent;  // 0x170
-    float m_ScrollPosition;  // 0x178
-    float m_ScrollSensitivity;  // 0x17c
-    int32_t m_ContentType;  // 0x180
-    int32_t m_InputType;  // 0x184
-    uint16_t m_AsteriskChar;  // 0x188
-    uint8_t _pad_0x18a[0x2];
-    int32_t m_KeyboardType;  // 0x18c
-    int32_t m_LineType;  // 0x190
-    bool m_HideMobileInput;  // 0x194
-    bool m_HideSoftKeyboard;  // 0x195
-    uint8_t _pad_0x196[0x2];
-    int32_t m_CharacterValidation;  // 0x198
-    uint8_t _pad_0x19c[0x4];
-    ::pha::il2cpp::Il2CppString* m_RegexValue;  // 0x1a0
-    float m_GlobalPointSize;  // 0x1a8
-    int32_t m_CharacterLimit;  // 0x1ac
-    ::pha::game::TMPro_TMP_InputField_SubmitEvent* m_OnEndEdit;  // 0x1b0
-    ::pha::game::TMPro_TMP_InputField_SubmitEvent* m_OnSubmit;  // 0x1b8
-    ::pha::game::TMPro_TMP_InputField_SelectionEvent* m_OnSelect;  // 0x1c0
-    ::pha::game::TMPro_TMP_InputField_SelectionEvent* m_OnDeselect;  // 0x1c8
-    ::pha::game::TMPro_TMP_InputField_TextSelectionEvent* m_OnTextSelection;  // 0x1d0
-    ::pha::game::TMPro_TMP_InputField_TextSelectionEvent* m_OnEndTextSelection;  // 0x1d8
-    ::pha::game::TMPro_TMP_InputField_OnChangeEvent* m_OnValueChanged;  // 0x1e0
-    ::pha::game::TMPro_TMP_InputField_TouchScreenKeyboardEvent* m_OnTouchScreenKeyboardStatusChanged;  // 0x1e8
-    ::pha::game::TMPro_TMP_InputField_OnValidateInput* m_OnValidateInput;  // 0x1f0
-    ::pha::unity::Color m_CaretColor;  // 0x1f8
-    bool m_CustomCaretColor;  // 0x208
-    uint8_t _pad_0x209[0x3];
-    ::pha::unity::Color m_SelectionColor;  // 0x20c
-    uint8_t _pad_0x21c[0x4];
-    ::pha::il2cpp::Il2CppString* m_Text;  // 0x220
-    float m_CaretBlinkRate;  // 0x228
-    int32_t m_CaretWidth;  // 0x22c
-    bool m_ReadOnly;  // 0x230
-    bool m_RichText;  // 0x231
-    uint8_t _pad_0x232[0x2];
-    int32_t m_StringPosition;  // 0x234
-    int32_t m_StringSelectPosition;  // 0x238
-    int32_t m_CaretPosition;  // 0x23c
-    int32_t m_CaretSelectPosition;  // 0x240
-    uint8_t _pad_0x244[0x4];
-    ::pha::game::UnityEngine_RectTransform* caretRectTrans;  // 0x248
-    Il2CppArray<::pha::game::UnityEngine_UIVertex*>* m_CursorVerts;  // 0x250
-    ::pha::game::UnityEngine_CanvasRenderer* m_CachedInputRenderer;  // 0x258
-    ::pha::unity::Vector2 m_LastPosition;  // 0x260
-    ::pha::game::UnityEngine_Mesh* m_Mesh;  // 0x268
-    bool m_AllowInput;  // 0x270
-    bool m_ShouldActivateNextUpdate;  // 0x271
-    bool m_UpdateDrag;  // 0x272
-    bool m_DragPositionOutOfBounds;  // 0x273
-    bool m_CaretVisible;  // 0x274
-    uint8_t _pad_0x275[0x3];
-    ::pha::game::UnityEngine_Coroutine* m_BlinkCoroutine;  // 0x278
-    float m_BlinkStartTime;  // 0x280
-    uint8_t _pad_0x284[0x4];
-    ::pha::game::UnityEngine_Coroutine* m_DragCoroutine;  // 0x288
-    ::pha::il2cpp::Il2CppString* m_OriginalText;  // 0x290
-    bool m_WasCanceled;  // 0x298
-    bool m_HasDoneFocusTransition;  // 0x299
-    uint8_t _pad_0x29a[0x6];
-    ::pha::game::UnityEngine_WaitForSecondsRealtime* m_WaitForSecondsRealtime;  // 0x2a0
-    bool m_PreventCallback;  // 0x2a8
-    bool m_TouchKeyboardAllowsInPlaceEditing;  // 0x2a9
-    bool m_IsTextComponentUpdateRequired;  // 0x2aa
-    bool m_isLastKeyBackspace;  // 0x2ab
-    float m_PointerDownClickStartTime;  // 0x2ac
-    float m_KeyDownStartTime;  // 0x2b0
-    float m_DoubleClickDelay;  // 0x2b4
-    bool m_IsCompositionActive;  // 0x2b8
-    bool m_ShouldUpdateIMEWindowPosition;  // 0x2b9
-    uint8_t _pad_0x2ba[0x2];
-    int32_t m_PreviousIMEInsertionLine;  // 0x2bc
-    ::pha::game::TMPro_TMP_FontAsset* m_GlobalFontAsset;  // 0x2c0
-    bool m_OnFocusSelectAll;  // 0x2c8
-    bool m_isSelectAll;  // 0x2c9
-    bool m_ResetOnDeActivation;  // 0x2ca
-    bool m_SelectionStillActive;  // 0x2cb
-    bool m_ReleaseSelection;  // 0x2cc
-    uint8_t _pad_0x2cd[0x3];
-    ::pha::unity::GameObject* m_PreviouslySelectedObject;  // 0x2d0
-    bool m_RestoreOriginalTextOnEscape;  // 0x2d8
-    bool m_isRichTextEditingAllowed;  // 0x2d9
-    uint8_t _pad_0x2da[0x2];
-    int32_t m_LineLimit;  // 0x2dc
-    ::pha::game::TMPro_TMP_InputValidator* m_InputValidator;  // 0x2e0
-    bool m_isSelected;  // 0x2e8
-    bool m_IsStringPositionDirty;  // 0x2e9
-    bool m_IsCaretPositionDirty;  // 0x2ea
-    bool m_forceRectTransformAdjustment;  // 0x2eb
-    uint8_t _pad_0x2ec[0x4];
-    ::pha::game::UnityEngine_Event* m_ProcessingEvent;  // 0x2f0
+#pragma pack(push, 1)
+struct TMPro_TMP_InputField : ::pha::game::UnityEngine_UI_Selectable {
+    Il2CppObject* m_SoftKeyboard;  // 0x100
+    Il2CppObject* m_RectTransform;  // 0x108
+    Il2CppObject* m_TextViewport;  // 0x110
+    Il2CppObject* m_TextComponentRectMask;  // 0x118
+    Il2CppObject* m_TextViewportRectMask;  // 0x120
+    Il2CppObject* m_TextComponent;  // 0x128
+    Il2CppObject* m_TextComponentRectTransform;  // 0x130
+    Il2CppObject* m_Placeholder;  // 0x138
+    Il2CppObject* m_VerticalScrollbar;  // 0x140
+    Il2CppObject* m_VerticalScrollbarEventHandler;  // 0x148
+    bool m_IsDrivenByLayoutComponents;  // 0x150
+    uint8_t _pad_0x151[0x7];
+    Il2CppObject* m_LayoutGroup;  // 0x158
+    Il2CppObject* m_IScrollHandlerParent;  // 0x160
+    float m_ScrollPosition;  // 0x168
+    float m_ScrollSensitivity;  // 0x16c
+    ::pha::game::TMP_InputField_ContentType m_ContentType;  // 0x170
+    ::pha::game::TMP_InputField_InputType m_InputType;  // 0x174
+    char16_t m_AsteriskChar;  // 0x178
+    uint8_t _pad_0x17a[0x2];
+    Il2CppObject* m_KeyboardType;  // 0x17c
+    ::pha::game::TMP_InputField_LineType m_LineType() const { ::pha::game::TMP_InputField_LineType value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x180, sizeof(value)); return value; }
+    bool m_HideMobileInput;  // 0x184
+    bool m_HideSoftKeyboard;  // 0x185
+    uint8_t _pad_0x186[0x2];
+    ::pha::game::TMP_InputField_CharacterValidation m_CharacterValidation;  // 0x188
+    uint8_t _pad_0x18c[0x4];
+    Il2CppString* m_RegexValue;  // 0x190
+    float m_GlobalPointSize;  // 0x198
+    int32_t m_CharacterLimit;  // 0x19c
+    ::pha::game::TMP_InputField_SubmitEvent* m_OnEndEdit;  // 0x1a0
+    ::pha::game::TMP_InputField_SubmitEvent* m_OnSubmit;  // 0x1a8
+    ::pha::game::TMP_InputField_SelectionEvent* m_OnSelect;  // 0x1b0
+    ::pha::game::TMP_InputField_SelectionEvent* m_OnDeselect;  // 0x1b8
+    ::pha::game::TMP_InputField_TextSelectionEvent* m_OnTextSelection;  // 0x1c0
+    ::pha::game::TMP_InputField_TextSelectionEvent* m_OnEndTextSelection;  // 0x1c8
+    ::pha::game::TMP_InputField_OnChangeEvent* m_OnValueChanged;  // 0x1d0
+    ::pha::game::TMP_InputField_TouchScreenKeyboardEvent* m_OnTouchScreenKeyboardStatusChanged;  // 0x1d8
+    ::pha::game::TMP_InputField_OnValidateInput* m_OnValidateInput;  // 0x1e0
+    Il2CppObject* m_CaretColor;  // 0x1e8
+    uint8_t _pad_0x1f0[0x8];
+    bool m_CustomCaretColor;  // 0x1f8
+    uint8_t _pad_0x1f9[0x3];
+    Il2CppObject* m_SelectionColor;  // 0x1fc
+    uint8_t _pad_0x204[0xc];
+    Il2CppString* m_Text;  // 0x210
+    float m_CaretBlinkRate;  // 0x218
+    int32_t m_CaretWidth;  // 0x21c
+    bool m_ReadOnly;  // 0x220
+    bool m_RichText;  // 0x221
+    uint8_t _pad_0x222[0x2];
+    int32_t m_StringPosition;  // 0x224
+    int32_t m_StringSelectPosition;  // 0x228
+    int32_t m_CaretPosition;  // 0x22c
+    int32_t m_CaretSelectPosition;  // 0x230
+    uint8_t _pad_0x234[0x4];
+    Il2CppObject* caretRectTrans;  // 0x238
+    Il2CppObject* m_CursorVerts;  // 0x240
+    Il2CppObject* m_CachedInputRenderer;  // 0x248
+    Il2CppObject* m_LastPosition;  // 0x250
+    Il2CppObject* m_Mesh;  // 0x258
+    bool m_AllowInput;  // 0x260
+    bool m_ShouldActivateNextUpdate;  // 0x261
+    bool m_UpdateDrag;  // 0x262
+    bool m_DragPositionOutOfBounds;  // 0x263
+    bool m_CaretVisible;  // 0x264
+    uint8_t _pad_0x265[0x3];
+    Il2CppObject* m_BlinkCoroutine;  // 0x268
+    float m_BlinkStartTime;  // 0x270
+    uint8_t _pad_0x274[0x4];
+    Il2CppObject* m_DragCoroutine;  // 0x278
+    Il2CppString* m_OriginalText;  // 0x280
+    bool m_WasCanceled;  // 0x288
+    bool m_HasDoneFocusTransition;  // 0x289
+    uint8_t _pad_0x28a[0x6];
+    Il2CppObject* m_WaitForSecondsRealtime;  // 0x290
+    bool m_PreventCallback;  // 0x298
+    bool m_TouchKeyboardAllowsInPlaceEditing;  // 0x299
+    bool m_IsTextComponentUpdateRequired;  // 0x29a
+    bool m_HasTextBeenRemoved;  // 0x29b
+    float m_PointerDownClickStartTime;  // 0x29c
+    float m_KeyDownStartTime;  // 0x2a0
+    float m_DoubleClickDelay;  // 0x2a4
+    bool m_IsApplePlatform;  // 0x2a8
+    bool m_IsCompositionActive;  // 0x2a9
+    bool m_ShouldUpdateIMEWindowPosition;  // 0x2aa
+    uint8_t _pad_0x2ab[0x1];
+    int32_t m_PreviousIMEInsertionLine;  // 0x2ac
+    Il2CppObject* m_GlobalFontAsset;  // 0x2b0
+    bool m_OnFocusSelectAll;  // 0x2b8
+    bool m_isSelectAll;  // 0x2b9
+    bool m_ResetOnDeActivation;  // 0x2ba
+    bool m_SelectionStillActive;  // 0x2bb
+    bool m_ReleaseSelection;  // 0x2bc
+    uint8_t _pad_0x2bd[0x3];
+    Il2CppObject* m_LastKeyCode;  // 0x2c0
+    Il2CppObject* m_PreviouslySelectedObject;  // 0x2c8
+    bool m_KeepTextSelectionVisible;  // 0x2d0
+    bool m_RestoreOriginalTextOnEscape;  // 0x2d1
+    bool m_isRichTextEditingAllowed;  // 0x2d2
+    uint8_t _pad_0x2d3[0x1];
+    int32_t m_LineLimit;  // 0x2d4
+    bool isAlert;  // 0x2d8
+    uint8_t _pad_0x2d9[0x7];
+    Il2CppObject* m_InputValidator;  // 0x2e0
+    bool m_ShouldActivateOnSelect;  // 0x2e8
+    bool m_isSelected;  // 0x2e9
+    bool m_IsStringPositionDirty;  // 0x2ea
+    bool m_IsCaretPositionDirty;  // 0x2eb
+    bool m_forceRectTransformAdjustment;  // 0x2ec
+    bool m_IsKeyboardBeingClosedInHoloLens;  // 0x2ed
+    uint8_t _pad_0x2ee[0x2];
+    Il2CppObject* m_ProcessingEvent;  // 0x2f0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_InputField");
+        return klass;
+    }
+    Il2CppObject* get_inputSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_compositionString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compositionString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_compositionLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compositionLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_mesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_shouldActivateOnSelect(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shouldActivateOnSelect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_shouldActivateOnSelect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shouldActivateOnSelect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_shouldHideMobileInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shouldHideMobileInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_shouldHideMobileInput(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shouldHideMobileInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_shouldHideSoftKeyboard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shouldHideSoftKeyboard", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_shouldHideSoftKeyboard(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shouldHideSoftKeyboard", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool isKeyboardUsingEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("isKeyboardUsingEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool isUWP() {
+        static const il2cpp::Method method = StaticClass().GetMethod("isUWP", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTextWithoutNotify(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTextWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetText(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetText", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_isFocused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isFocused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_caretBlinkRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_caretBlinkRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_caretBlinkRate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_caretBlinkRate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_caretWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_caretWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_caretWidth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_caretWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_textViewport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textViewport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_textViewport(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textViewport", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_textComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textComponent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_textComponent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textComponent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_placeholder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_placeholder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_placeholder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_placeholder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_verticalScrollbar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalScrollbar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_verticalScrollbar(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalScrollbar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_scrollSensitivity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollSensitivity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scrollSensitivity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollSensitivity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_caretColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_caretColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_caretColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_caretColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_customCaretColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_customCaretColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_customCaretColor(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_customCaretColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectionColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectionColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectionColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectionColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_SubmitEvent* get_onEndEdit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onEndEdit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_SubmitEvent*>(this);
+    }
+    void set_onEndEdit(::pha::game::TMP_InputField_SubmitEvent* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onEndEdit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_SubmitEvent* get_onSubmit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onSubmit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_SubmitEvent*>(this);
+    }
+    void set_onSubmit(::pha::game::TMP_InputField_SubmitEvent* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_SelectionEvent* get_onSelect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onSelect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_SelectionEvent*>(this);
+    }
+    void set_onSelect(::pha::game::TMP_InputField_SelectionEvent* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onSelect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_SelectionEvent* get_onDeselect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onDeselect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_SelectionEvent*>(this);
+    }
+    void set_onDeselect(::pha::game::TMP_InputField_SelectionEvent* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onDeselect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_TextSelectionEvent* get_onTextSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onTextSelection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_TextSelectionEvent*>(this);
+    }
+    void set_onTextSelection(::pha::game::TMP_InputField_TextSelectionEvent* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onTextSelection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_TextSelectionEvent* get_onEndTextSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onEndTextSelection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_TextSelectionEvent*>(this);
+    }
+    void set_onEndTextSelection(::pha::game::TMP_InputField_TextSelectionEvent* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onEndTextSelection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_OnChangeEvent* get_onValueChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onValueChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_OnChangeEvent*>(this);
+    }
+    void set_onValueChanged(::pha::game::TMP_InputField_OnChangeEvent* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onValueChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_TouchScreenKeyboardEvent* get_onTouchScreenKeyboardStatusChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onTouchScreenKeyboardStatusChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_TouchScreenKeyboardEvent*>(this);
+    }
+    void set_onTouchScreenKeyboardStatusChanged(::pha::game::TMP_InputField_TouchScreenKeyboardEvent* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onTouchScreenKeyboardStatusChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_OnValidateInput* get_onValidateInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onValidateInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_OnValidateInput*>(this);
+    }
+    void set_onValidateInput(::pha::game::TMP_InputField_OnValidateInput* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onValidateInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_characterLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_characterLimit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_characterLimit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_characterLimit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_pointSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_pointSize(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pointSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fontAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fontAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fontAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_onFocusSelectAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onFocusSelectAll", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_onFocusSelectAll(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onFocusSelectAll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_resetOnDeActivation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_resetOnDeActivation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_resetOnDeActivation(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_resetOnDeActivation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_keepTextSelectionVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_keepTextSelectionVisible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_keepTextSelectionVisible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_keepTextSelectionVisible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_restoreOriginalTextOnEscape() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_restoreOriginalTextOnEscape", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_restoreOriginalTextOnEscape(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_restoreOriginalTextOnEscape", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isRichTextEditingAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRichTextEditingAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isRichTextEditingAllowed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isRichTextEditingAllowed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_ContentType get_contentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_ContentType>(this);
+    }
+    void set_contentType(::pha::game::TMP_InputField_ContentType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_contentType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_LineType get_lineType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lineType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_LineType>(this);
+    }
+    void set_lineType(::pha::game::TMP_InputField_LineType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lineType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_lineLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lineLimit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_lineLimit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lineLimit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_InputType get_inputType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_InputType>(this);
+    }
+    void set_inputType(::pha::game::TMP_InputField_InputType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_inputType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_touchScreenKeyboard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchScreenKeyboard", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_keyboardType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_keyboardType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_keyboardType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_keyboardType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_CharacterValidation get_characterValidation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_characterValidation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_CharacterValidation>(this);
+    }
+    void set_characterValidation(::pha::game::TMP_InputField_CharacterValidation a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_characterValidation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_inputValidator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputValidator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_inputValidator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_inputValidator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_readOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_readOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_readOnly(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_readOnly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_richText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_richText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_richText(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_richText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_multiLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    char16_t get_asteriskChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_asteriskChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    void set_asteriskChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_asteriskChar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_wasCanceled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wasCanceled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ClampStringPos(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClampStringPos", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClampCaretPos(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClampCaretPos", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t ClampArrayIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClampArrayIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t get_caretPositionInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_caretPositionInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_caretPositionInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_caretPositionInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_stringPositionInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stringPositionInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_stringPositionInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stringPositionInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_caretSelectPositionInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_caretSelectPositionInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_caretSelectPositionInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_caretSelectPositionInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_stringSelectPositionInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stringSelectPositionInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_stringSelectPositionInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stringSelectPositionInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasSelection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_caretPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_caretPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_caretPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_caretPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_selectionAnchorPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectionAnchorPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_selectionAnchorPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectionAnchorPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_selectionFocusPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectionFocusPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_selectionFocusPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectionFocusPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_stringPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stringPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_stringPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stringPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_selectionStringAnchorPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectionStringAnchorPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_selectionStringAnchorPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectionStringAnchorPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_selectionStringFocusPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectionStringFocusPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_selectionStringFocusPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectionStringFocusPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ON_TEXT_CHANGED(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_TEXT_CHANGED", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CaretBlink() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CaretBlink", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetCaretVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCaretVisible", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetCaretActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCaretActive", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SelectAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MoveTextEnd(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveTextEnd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveTextStart(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveTextStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveToEndOfLine(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToEndOfLine", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void MoveToStartOfLine(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToStartOfLine", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppString* get_clipboard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipboard", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void set_clipboard(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clipboard", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool InPlaceEditing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InPlaceEditing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool InPlaceEditingChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InPlaceEditingChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool TouchScreenKeyboardShouldBeUsed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TouchScreenKeyboardShouldBeUsed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdateKeyboardStringPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateKeyboardStringPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateStringPositionFromKeyboard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateStringPositionFromKeyboard", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool MayDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MayDrag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnBeginDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeginDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* MouseDragOutsideRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MouseDragOutsideRect", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnEndDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEndDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_InputField_EditState KeyPressed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeyPressed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_InputField_EditState>(this, a0);
+    }
+    bool IsValidChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ProcessEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnUpdateSelected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdateSelected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnScroll(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnScroll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetScrollPositionRelativeToViewport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScrollPositionRelativeToViewport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppString* GetSelectedString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSelectedString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t FindNextWordBegin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNextWordBegin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void MoveRight(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveRight", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t FindPrevWordBegin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindPrevWordBegin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void MoveLeft(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveLeft", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t LineUpCharacterPosition(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LineUpCharacterPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t LineDownCharacterPosition(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LineDownCharacterPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t PageUpCharacterPosition(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PageUpCharacterPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t PageDownCharacterPosition(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PageDownCharacterPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void MoveDown(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveDown(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveDown", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void MoveUp(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveUp(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveUp", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void MovePageUp(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MovePageUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MovePageUp(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MovePageUp", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void MovePageDown(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MovePageDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MovePageDown(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MovePageDown", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Delete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Delete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DeleteKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteKey", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Backspace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Backspace", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Append(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Append(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Insert(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateTouchKeyboardFromEditChanges() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTouchKeyboardFromEditChanges", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendOnValueChangedAndUpdateLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOnValueChangedAndUpdateLabel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendOnValueChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOnValueChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendOnEndEdit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOnEndEdit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendOnSubmit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOnSubmit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendOnFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOnFocus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendOnFocusLost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOnFocusLost", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendOnTextSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOnTextSelection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendOnEndTextSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOnEndTextSelection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendTouchScreenKeyboardStatusChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendTouchScreenKeyboardStatusChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLabel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateScrollbar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateScrollbar", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnScrollbarValueChange(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnScrollbarValueChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateMaskRegions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMaskRegions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AdjustTextPositionRelativeToViewport(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdjustTextPositionRelativeToViewport", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetCaretPositionFromStringIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCaretPositionFromStringIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetMinCaretPositionFromStringIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMinCaretPositionFromStringIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetMaxCaretPositionFromStringIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxCaretPositionFromStringIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetStringIndexFromCaretPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStringIndexFromCaretPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void UpdateStringIndexFromCaretPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateStringIndexFromCaretPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateCaretPositionFromStringIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCaretPositionFromStringIndex", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ForceLabelUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceLabelUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MarkGeometryAsDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkGeometryAsDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Rebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LayoutComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayoutComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GraphicUpdateComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GraphicUpdateComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateGeometry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGeometry", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AssignPositioningIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignPositioningIfNeeded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFillVBO(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFillVBO", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GenerateCaret(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateCaret", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CreateCursorVerts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCursorVerts", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GenerateHighlight(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateHighlight", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AdjustRectTransformRelativeToViewport(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdjustRectTransformRelativeToViewport", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    char16_t Validate(Il2CppString* a0, int32_t a1, char16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0, a1, a2);
+    }
+    void ActivateInputField() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateInputField", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ActivateInputFieldInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateInputFieldInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSelect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnControlClick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnControlClick", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReleaseSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseSelection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DeactivateInputField(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeactivateInputField", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeselect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeselect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCancel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCancel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnforceContentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnforceContentType", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetTextComponentWrapMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTextComponentWrapMode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetTextComponentRichTextMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTextComponentRichTextMode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetToCustomIfContentTypeIsNot(::pha::game::TMP_InputField_ContentType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToCustomIfContentTypeIsNot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetToCustom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToCustom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetToCustom(::pha::game::TMP_InputField_CharacterValidation a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToCustom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DoStateTransition(::pha::game::Selectable_SelectionState a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoStateTransition", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CalculateLayoutInputHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputHorizontal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalculateLayoutInputVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputVertical", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_minWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_preferredWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preferredWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_flexibleWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexibleWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_minHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_preferredHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preferredHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_flexibleHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexibleHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_layoutPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layoutPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SetGlobalPointSize(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalPointSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetGlobalFontAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalFontAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_InputField) == 0x2f8, "sizeof(TMPro_TMP_InputField)");
+static_assert(offsetof(TMPro_TMP_InputField, m_SoftKeyboard) == 0x100, "TMPro_TMP_InputField.m_SoftKeyboard");
+static_assert(offsetof(TMPro_TMP_InputField, m_RectTransform) == 0x108, "TMPro_TMP_InputField.m_RectTransform");
+static_assert(offsetof(TMPro_TMP_InputField, m_TextViewport) == 0x110, "TMPro_TMP_InputField.m_TextViewport");
+static_assert(offsetof(TMPro_TMP_InputField, m_TextComponentRectMask) == 0x118, "TMPro_TMP_InputField.m_TextComponentRectMask");
+static_assert(offsetof(TMPro_TMP_InputField, m_TextViewportRectMask) == 0x120, "TMPro_TMP_InputField.m_TextViewportRectMask");
+static_assert(offsetof(TMPro_TMP_InputField, m_TextComponent) == 0x128, "TMPro_TMP_InputField.m_TextComponent");
+static_assert(offsetof(TMPro_TMP_InputField, m_TextComponentRectTransform) == 0x130, "TMPro_TMP_InputField.m_TextComponentRectTransform");
+static_assert(offsetof(TMPro_TMP_InputField, m_Placeholder) == 0x138, "TMPro_TMP_InputField.m_Placeholder");
+static_assert(offsetof(TMPro_TMP_InputField, m_VerticalScrollbar) == 0x140, "TMPro_TMP_InputField.m_VerticalScrollbar");
+static_assert(offsetof(TMPro_TMP_InputField, m_VerticalScrollbarEventHandler) == 0x148, "TMPro_TMP_InputField.m_VerticalScrollbarEventHandler");
+static_assert(offsetof(TMPro_TMP_InputField, m_IsDrivenByLayoutComponents) == 0x150, "TMPro_TMP_InputField.m_IsDrivenByLayoutComponents");
+static_assert(offsetof(TMPro_TMP_InputField, m_LayoutGroup) == 0x158, "TMPro_TMP_InputField.m_LayoutGroup");
+static_assert(offsetof(TMPro_TMP_InputField, m_IScrollHandlerParent) == 0x160, "TMPro_TMP_InputField.m_IScrollHandlerParent");
+static_assert(offsetof(TMPro_TMP_InputField, m_ScrollPosition) == 0x168, "TMPro_TMP_InputField.m_ScrollPosition");
+static_assert(offsetof(TMPro_TMP_InputField, m_ScrollSensitivity) == 0x16c, "TMPro_TMP_InputField.m_ScrollSensitivity");
+static_assert(offsetof(TMPro_TMP_InputField, m_ContentType) == 0x170, "TMPro_TMP_InputField.m_ContentType");
+static_assert(offsetof(TMPro_TMP_InputField, m_InputType) == 0x174, "TMPro_TMP_InputField.m_InputType");
+static_assert(offsetof(TMPro_TMP_InputField, m_AsteriskChar) == 0x178, "TMPro_TMP_InputField.m_AsteriskChar");
+static_assert(offsetof(TMPro_TMP_InputField, m_KeyboardType) == 0x17c, "TMPro_TMP_InputField.m_KeyboardType");
+static_assert(offsetof(TMPro_TMP_InputField, m_HideMobileInput) == 0x184, "TMPro_TMP_InputField.m_HideMobileInput");
+static_assert(offsetof(TMPro_TMP_InputField, m_HideSoftKeyboard) == 0x185, "TMPro_TMP_InputField.m_HideSoftKeyboard");
+static_assert(offsetof(TMPro_TMP_InputField, m_CharacterValidation) == 0x188, "TMPro_TMP_InputField.m_CharacterValidation");
+static_assert(offsetof(TMPro_TMP_InputField, m_RegexValue) == 0x190, "TMPro_TMP_InputField.m_RegexValue");
+static_assert(offsetof(TMPro_TMP_InputField, m_GlobalPointSize) == 0x198, "TMPro_TMP_InputField.m_GlobalPointSize");
+static_assert(offsetof(TMPro_TMP_InputField, m_CharacterLimit) == 0x19c, "TMPro_TMP_InputField.m_CharacterLimit");
+static_assert(offsetof(TMPro_TMP_InputField, m_OnEndEdit) == 0x1a0, "TMPro_TMP_InputField.m_OnEndEdit");
+static_assert(offsetof(TMPro_TMP_InputField, m_OnSubmit) == 0x1a8, "TMPro_TMP_InputField.m_OnSubmit");
+static_assert(offsetof(TMPro_TMP_InputField, m_OnSelect) == 0x1b0, "TMPro_TMP_InputField.m_OnSelect");
+static_assert(offsetof(TMPro_TMP_InputField, m_OnDeselect) == 0x1b8, "TMPro_TMP_InputField.m_OnDeselect");
+static_assert(offsetof(TMPro_TMP_InputField, m_OnTextSelection) == 0x1c0, "TMPro_TMP_InputField.m_OnTextSelection");
+static_assert(offsetof(TMPro_TMP_InputField, m_OnEndTextSelection) == 0x1c8, "TMPro_TMP_InputField.m_OnEndTextSelection");
+static_assert(offsetof(TMPro_TMP_InputField, m_OnValueChanged) == 0x1d0, "TMPro_TMP_InputField.m_OnValueChanged");
+static_assert(offsetof(TMPro_TMP_InputField, m_OnTouchScreenKeyboardStatusChanged) == 0x1d8, "TMPro_TMP_InputField.m_OnTouchScreenKeyboardStatusChanged");
+static_assert(offsetof(TMPro_TMP_InputField, m_OnValidateInput) == 0x1e0, "TMPro_TMP_InputField.m_OnValidateInput");
+static_assert(offsetof(TMPro_TMP_InputField, m_CaretColor) == 0x1e8, "TMPro_TMP_InputField.m_CaretColor");
+static_assert(offsetof(TMPro_TMP_InputField, m_CustomCaretColor) == 0x1f8, "TMPro_TMP_InputField.m_CustomCaretColor");
+static_assert(offsetof(TMPro_TMP_InputField, m_SelectionColor) == 0x1fc, "TMPro_TMP_InputField.m_SelectionColor");
+static_assert(offsetof(TMPro_TMP_InputField, m_Text) == 0x210, "TMPro_TMP_InputField.m_Text");
+static_assert(offsetof(TMPro_TMP_InputField, m_CaretBlinkRate) == 0x218, "TMPro_TMP_InputField.m_CaretBlinkRate");
+static_assert(offsetof(TMPro_TMP_InputField, m_CaretWidth) == 0x21c, "TMPro_TMP_InputField.m_CaretWidth");
+static_assert(offsetof(TMPro_TMP_InputField, m_ReadOnly) == 0x220, "TMPro_TMP_InputField.m_ReadOnly");
+static_assert(offsetof(TMPro_TMP_InputField, m_RichText) == 0x221, "TMPro_TMP_InputField.m_RichText");
+static_assert(offsetof(TMPro_TMP_InputField, m_StringPosition) == 0x224, "TMPro_TMP_InputField.m_StringPosition");
+static_assert(offsetof(TMPro_TMP_InputField, m_StringSelectPosition) == 0x228, "TMPro_TMP_InputField.m_StringSelectPosition");
+static_assert(offsetof(TMPro_TMP_InputField, m_CaretPosition) == 0x22c, "TMPro_TMP_InputField.m_CaretPosition");
+static_assert(offsetof(TMPro_TMP_InputField, m_CaretSelectPosition) == 0x230, "TMPro_TMP_InputField.m_CaretSelectPosition");
+static_assert(offsetof(TMPro_TMP_InputField, caretRectTrans) == 0x238, "TMPro_TMP_InputField.caretRectTrans");
+static_assert(offsetof(TMPro_TMP_InputField, m_CursorVerts) == 0x240, "TMPro_TMP_InputField.m_CursorVerts");
+static_assert(offsetof(TMPro_TMP_InputField, m_CachedInputRenderer) == 0x248, "TMPro_TMP_InputField.m_CachedInputRenderer");
+static_assert(offsetof(TMPro_TMP_InputField, m_LastPosition) == 0x250, "TMPro_TMP_InputField.m_LastPosition");
+static_assert(offsetof(TMPro_TMP_InputField, m_Mesh) == 0x258, "TMPro_TMP_InputField.m_Mesh");
+static_assert(offsetof(TMPro_TMP_InputField, m_AllowInput) == 0x260, "TMPro_TMP_InputField.m_AllowInput");
+static_assert(offsetof(TMPro_TMP_InputField, m_ShouldActivateNextUpdate) == 0x261, "TMPro_TMP_InputField.m_ShouldActivateNextUpdate");
+static_assert(offsetof(TMPro_TMP_InputField, m_UpdateDrag) == 0x262, "TMPro_TMP_InputField.m_UpdateDrag");
+static_assert(offsetof(TMPro_TMP_InputField, m_DragPositionOutOfBounds) == 0x263, "TMPro_TMP_InputField.m_DragPositionOutOfBounds");
+static_assert(offsetof(TMPro_TMP_InputField, m_CaretVisible) == 0x264, "TMPro_TMP_InputField.m_CaretVisible");
+static_assert(offsetof(TMPro_TMP_InputField, m_BlinkCoroutine) == 0x268, "TMPro_TMP_InputField.m_BlinkCoroutine");
+static_assert(offsetof(TMPro_TMP_InputField, m_BlinkStartTime) == 0x270, "TMPro_TMP_InputField.m_BlinkStartTime");
+static_assert(offsetof(TMPro_TMP_InputField, m_DragCoroutine) == 0x278, "TMPro_TMP_InputField.m_DragCoroutine");
+static_assert(offsetof(TMPro_TMP_InputField, m_OriginalText) == 0x280, "TMPro_TMP_InputField.m_OriginalText");
+static_assert(offsetof(TMPro_TMP_InputField, m_WasCanceled) == 0x288, "TMPro_TMP_InputField.m_WasCanceled");
+static_assert(offsetof(TMPro_TMP_InputField, m_HasDoneFocusTransition) == 0x289, "TMPro_TMP_InputField.m_HasDoneFocusTransition");
+static_assert(offsetof(TMPro_TMP_InputField, m_WaitForSecondsRealtime) == 0x290, "TMPro_TMP_InputField.m_WaitForSecondsRealtime");
+static_assert(offsetof(TMPro_TMP_InputField, m_PreventCallback) == 0x298, "TMPro_TMP_InputField.m_PreventCallback");
+static_assert(offsetof(TMPro_TMP_InputField, m_TouchKeyboardAllowsInPlaceEditing) == 0x299, "TMPro_TMP_InputField.m_TouchKeyboardAllowsInPlaceEditing");
+static_assert(offsetof(TMPro_TMP_InputField, m_IsTextComponentUpdateRequired) == 0x29a, "TMPro_TMP_InputField.m_IsTextComponentUpdateRequired");
+static_assert(offsetof(TMPro_TMP_InputField, m_HasTextBeenRemoved) == 0x29b, "TMPro_TMP_InputField.m_HasTextBeenRemoved");
+static_assert(offsetof(TMPro_TMP_InputField, m_PointerDownClickStartTime) == 0x29c, "TMPro_TMP_InputField.m_PointerDownClickStartTime");
+static_assert(offsetof(TMPro_TMP_InputField, m_KeyDownStartTime) == 0x2a0, "TMPro_TMP_InputField.m_KeyDownStartTime");
+static_assert(offsetof(TMPro_TMP_InputField, m_DoubleClickDelay) == 0x2a4, "TMPro_TMP_InputField.m_DoubleClickDelay");
+static_assert(offsetof(TMPro_TMP_InputField, m_IsApplePlatform) == 0x2a8, "TMPro_TMP_InputField.m_IsApplePlatform");
+static_assert(offsetof(TMPro_TMP_InputField, m_IsCompositionActive) == 0x2a9, "TMPro_TMP_InputField.m_IsCompositionActive");
+static_assert(offsetof(TMPro_TMP_InputField, m_ShouldUpdateIMEWindowPosition) == 0x2aa, "TMPro_TMP_InputField.m_ShouldUpdateIMEWindowPosition");
+static_assert(offsetof(TMPro_TMP_InputField, m_PreviousIMEInsertionLine) == 0x2ac, "TMPro_TMP_InputField.m_PreviousIMEInsertionLine");
+static_assert(offsetof(TMPro_TMP_InputField, m_GlobalFontAsset) == 0x2b0, "TMPro_TMP_InputField.m_GlobalFontAsset");
+static_assert(offsetof(TMPro_TMP_InputField, m_OnFocusSelectAll) == 0x2b8, "TMPro_TMP_InputField.m_OnFocusSelectAll");
+static_assert(offsetof(TMPro_TMP_InputField, m_isSelectAll) == 0x2b9, "TMPro_TMP_InputField.m_isSelectAll");
+static_assert(offsetof(TMPro_TMP_InputField, m_ResetOnDeActivation) == 0x2ba, "TMPro_TMP_InputField.m_ResetOnDeActivation");
+static_assert(offsetof(TMPro_TMP_InputField, m_SelectionStillActive) == 0x2bb, "TMPro_TMP_InputField.m_SelectionStillActive");
+static_assert(offsetof(TMPro_TMP_InputField, m_ReleaseSelection) == 0x2bc, "TMPro_TMP_InputField.m_ReleaseSelection");
+static_assert(offsetof(TMPro_TMP_InputField, m_LastKeyCode) == 0x2c0, "TMPro_TMP_InputField.m_LastKeyCode");
+static_assert(offsetof(TMPro_TMP_InputField, m_PreviouslySelectedObject) == 0x2c8, "TMPro_TMP_InputField.m_PreviouslySelectedObject");
+static_assert(offsetof(TMPro_TMP_InputField, m_KeepTextSelectionVisible) == 0x2d0, "TMPro_TMP_InputField.m_KeepTextSelectionVisible");
+static_assert(offsetof(TMPro_TMP_InputField, m_RestoreOriginalTextOnEscape) == 0x2d1, "TMPro_TMP_InputField.m_RestoreOriginalTextOnEscape");
+static_assert(offsetof(TMPro_TMP_InputField, m_isRichTextEditingAllowed) == 0x2d2, "TMPro_TMP_InputField.m_isRichTextEditingAllowed");
+static_assert(offsetof(TMPro_TMP_InputField, m_LineLimit) == 0x2d4, "TMPro_TMP_InputField.m_LineLimit");
+static_assert(offsetof(TMPro_TMP_InputField, isAlert) == 0x2d8, "TMPro_TMP_InputField.isAlert");
+static_assert(offsetof(TMPro_TMP_InputField, m_InputValidator) == 0x2e0, "TMPro_TMP_InputField.m_InputValidator");
+static_assert(offsetof(TMPro_TMP_InputField, m_ShouldActivateOnSelect) == 0x2e8, "TMPro_TMP_InputField.m_ShouldActivateOnSelect");
+static_assert(offsetof(TMPro_TMP_InputField, m_isSelected) == 0x2e9, "TMPro_TMP_InputField.m_isSelected");
+static_assert(offsetof(TMPro_TMP_InputField, m_IsStringPositionDirty) == 0x2ea, "TMPro_TMP_InputField.m_IsStringPositionDirty");
+static_assert(offsetof(TMPro_TMP_InputField, m_IsCaretPositionDirty) == 0x2eb, "TMPro_TMP_InputField.m_IsCaretPositionDirty");
+static_assert(offsetof(TMPro_TMP_InputField, m_forceRectTransformAdjustment) == 0x2ec, "TMPro_TMP_InputField.m_forceRectTransformAdjustment");
+static_assert(offsetof(TMPro_TMP_InputField, m_IsKeyboardBeingClosedInHoloLens) == 0x2ed, "TMPro_TMP_InputField.m_IsKeyboardBeingClosedInHoloLens");
+static_assert(offsetof(TMPro_TMP_InputField, m_ProcessingEvent) == 0x2f0, "TMPro_TMP_InputField.m_ProcessingEvent");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,205 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Xml_XmlCharType {
-    Il2CppArray<uint8_t>* charProperties;  // 0x0
+    uint8_t charProperties;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlCharType");
+        return klass;
+    }
+    static Il2CppObject* get_StaticLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StaticLock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void InitInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitInstance", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SetProperties(uint8_t a0, Il2CppString* a1, uint8_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProperties", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool IsWhiteSpace(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWhiteSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsNCNameSingleChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNCNameSingleChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsStartNCNameSingleChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsStartNCNameSingleChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsNameSingleChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNameSingleChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsCharData(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCharData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsPubidChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPubidChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsTextChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTextChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsLetter(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsNCNameCharXml4e(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNCNameCharXml4e", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsStartNCNameCharXml4e(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsStartNCNameCharXml4e", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsNameCharXml4e(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNameCharXml4e", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool IsDigit(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsHighSurrogate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHighSurrogate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLowSurrogate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLowSurrogate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSurrogate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSurrogate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t CombineSurrogateChar(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineSurrogateChar", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void SplitSurrogateChar(int32_t a0, char16_t a1, char16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SplitSurrogateChar", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    bool IsOnlyWhitespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOnlyWhitespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t IsOnlyWhitespaceWithPos(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOnlyWhitespaceWithPos", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t IsOnlyCharData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOnlyCharData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static bool IsOnlyDigits(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOnlyDigits", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    int32_t IsPublicId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPublicId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static bool InRange(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InRange", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlCharType) == 0x8, "sizeof(System_Xml_XmlCharType)");
+static_assert(offsetof(System_Xml_XmlCharType, charProperties) == 0x0, "System_Xml_XmlCharType.charProperties");
 
 }  // namespace pha::game

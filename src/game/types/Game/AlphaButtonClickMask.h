@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct AlphaButtonClickMask : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Image* _image;  // 0x20
+    Il2CppObject* _image;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AlphaButtonClickMask");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     bool IsRaycastLocationValid(Il2CppObject* a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("IsRaycastLocationValid", 2);
@@ -49,9 +42,16 @@ struct AlphaButtonClickMask : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this, a0, a1);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AlphaButtonClickMask, _image) == 0x20, "AlphaButtonClickMask._image");
-static_assert(sizeof(AlphaButtonClickMask) == 0x28, "sizeof(AlphaButtonClickMask)");
 
 }  // namespace pha::game

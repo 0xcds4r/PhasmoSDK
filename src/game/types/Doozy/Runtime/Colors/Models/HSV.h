@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Colors_Models_HSV : ::pha::il2cpp::Il2CppObject {
-    float h;  // 0x10
-    float s;  // 0x14
-    float v;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct Doozy_Runtime_Colors_Models_HSV {
+    float h;  // 0x0
+    float s;  // 0x4
+    float v;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Colors.Models.HSV");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Colors_Models_HSV) == 0x20, "sizeof(Doozy_Runtime_Colors_Models_HSV)");
+static_assert(offsetof(Doozy_Runtime_Colors_Models_HSV, h) == 0x0, "Doozy_Runtime_Colors_Models_HSV.h");
+static_assert(offsetof(Doozy_Runtime_Colors_Models_HSV, s) == 0x4, "Doozy_Runtime_Colors_Models_HSV.s");
+static_assert(offsetof(Doozy_Runtime_Colors_Models_HSV, v) == 0x8, "Doozy_Runtime_Colors_Models_HSV.v");
 
 }  // namespace pha::game

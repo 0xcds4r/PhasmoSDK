@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,9 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Game/Interop/Kernel32/SYSTEMTIME.h"
-#include "game/types/Game/Interop/Kernel32/TIME_DYNAMIC_ZONE_INFORMATION/_DaylightName_e__FixedBuffer.h"
-#include "game/types/Game/Interop/Kernel32/TIME_DYNAMIC_ZONE_INFORMATION/_StandardName_e__FixedBuffer.h"
-#include "game/types/Game/Interop/Kernel32/TIME_DYNAMIC_ZONE_INFORMATION/_TimeZoneKeyName_e__FixedBuffer.h"
 
 namespace pha::game {
 
@@ -32,24 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION : ::pha::il2cpp::Il2CppObject {
-    int32_t Bias;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION__StandardName_e__FixedBuffer StandardName;  // 0x18
-    uint8_t _pad_0x1a[0x6];
-    ::pha::game::Interop_Kernel32_SYSTEMTIME StandardDate;  // 0x20
-    int32_t StandardBias;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION__DaylightName_e__FixedBuffer DaylightName;  // 0x38
-    uint8_t _pad_0x3a[0x6];
-    ::pha::game::Interop_Kernel32_SYSTEMTIME DaylightDate;  // 0x40
-    int32_t DaylightBias;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::game::Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION__TimeZoneKeyName_e__FixedBuffer TimeZoneKeyName;  // 0x58
-    uint8_t DynamicDaylightTimeDisabled;  // 0x5a
-    uint8_t _tail_0x5b[0x5];
+#pragma pack(push, 1)
+struct Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION {
+    int32_t Bias;  // 0x0
+    Il2CppObject* StandardName;  // 0x4
+    uint8_t _pad_0xc[0x38];
+    ::pha::game::Interop_Kernel32_SYSTEMTIME StandardDate;  // 0x44
+    int32_t StandardBias;  // 0x54
+    Il2CppObject* DaylightName;  // 0x58
+    uint8_t _pad_0x60[0x38];
+    ::pha::game::Interop_Kernel32_SYSTEMTIME DaylightDate;  // 0x98
+    int32_t DaylightBias;  // 0xa8
+    Il2CppObject* TimeZoneKeyName;  // 0xac
+    uint8_t _pad_0xb4[0xf8];
+    uint8_t DynamicDaylightTimeDisabled;  // 0x1ac
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.Kernel32.TIME_DYNAMIC_ZONE_INFORMATION");
+        return klass;
+    }
+    Il2CppString* GetTimeZoneKeyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTimeZoneKeyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x1ad[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION) == 0x60, "sizeof(Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION)");
+static_assert(offsetof(Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION, Bias) == 0x0, "Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION.Bias");
+static_assert(offsetof(Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION, StandardName) == 0x4, "Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION.StandardName");
+static_assert(offsetof(Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION, StandardDate) == 0x44, "Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION.StandardDate");
+static_assert(offsetof(Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION, StandardBias) == 0x54, "Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION.StandardBias");
+static_assert(offsetof(Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION, DaylightName) == 0x58, "Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION.DaylightName");
+static_assert(offsetof(Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION, DaylightDate) == 0x98, "Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION.DaylightDate");
+static_assert(offsetof(Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION, DaylightBias) == 0xa8, "Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION.DaylightBias");
+static_assert(offsetof(Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION, TimeZoneKeyName) == 0xac, "Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION.TimeZoneKeyName");
+static_assert(offsetof(Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION, DynamicDaylightTimeDisabled) == 0x1ac, "Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION.DynamicDaylightTimeDisabled");
 
 }  // namespace pha::game

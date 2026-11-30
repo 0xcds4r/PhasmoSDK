@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,47 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Player;
-struct UnityEngine_Rendering_Universal_ScriptableRendererFeature;
-struct UnityEngine_Rendering_Volume;
-struct UnityEngine_Rendering_VolumeProfile;
+struct LocalPlayer;
 
+#pragma pack(push, 1)
 struct PlayerGraphics : ::pha::unity::MonoBehaviour {
-    ::pha::game::Player* player;  // 0x20
-    ::pha::game::UnityEngine_Rendering_Volume* postProcessingVolume;  // 0x28
-    ::pha::game::UnityEngine_Rendering_VolumeProfile* deadProfile;  // 0x30
-    ::pha::game::UnityEngine_Rendering_VolumeProfile* menuProfile;  // 0x38
-    ::pha::game::UnityEngine_Rendering_VolumeProfile* gameProfile;  // 0x40
-    ::pha::game::UnityEngine_Rendering_VolumeProfile* nightVisionProfile;  // 0x48
-    ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature* ambientOcclusion;  // 0x50
-    ::pha::game::UnityEngine_Rendering_VolumeProfile* aliveProfile;  // 0x58
+    ::pha::game::LocalPlayer* player;  // 0x20
+    Il2CppObject* postProcessingVolume;  // 0x28
+    Il2CppObject* deadProfile;  // 0x30
+    Il2CppObject* menuProfile;  // 0x38
+    Il2CppObject* gameProfile;  // 0x40
+    Il2CppObject* nightVisionProfile;  // 0x48
+    Il2CppObject* ambientOcclusion;  // 0x50
+    Il2CppObject* colorBlindnessFeature;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerGraphics");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyGraphicsSettings() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyGraphicsSettings", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyDeadPostProcessing() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyDeadPostProcessing", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyAlivePostProcessing() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyAlivePostProcessing", 0);
+    void ApplyBrightnessSetting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBrightnessSetting", 0);
         if (!method) {
             return;
         }
@@ -80,15 +61,22 @@ struct PlayerGraphics : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void UnApplyNightVisionProfile() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnApplyNightVisionProfile", 0);
+    void ApplyColorBlindMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyColorBlindMode", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void ApplyBrightnessSetting() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBrightnessSetting", 0);
+    void ApplyEyeAdaptionSetting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyEyeAdaptionSetting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
@@ -101,8 +89,22 @@ struct PlayerGraphics : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void UnApplyNightVisionProfile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnApplyNightVisionProfile", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void ApplyScreenSpaceReflectionSetting() {
         static const il2cpp::Method method = StaticClass().GetMethod("ApplyScreenSpaceReflectionSetting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyBloomSetting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBloomSetting", 0);
         if (!method) {
             return;
         }
@@ -129,20 +131,6 @@ struct PlayerGraphics : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ApplyBloomSetting() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBloomSetting", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyEyeAdaptionSetting() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyEyeAdaptionSetting", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void ApplyRadiantGISetting() {
         static const il2cpp::Method method = StaticClass().GetMethod("ApplyRadiantGISetting", 0);
         if (!method) {
@@ -150,7 +138,36 @@ struct PlayerGraphics : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyAlivePostProcessing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyAlivePostProcessing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyAPVIntensityMultiplier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyAPVIntensityMultiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyDeadPostProcessing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyDeadPostProcessing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayerGraphics, player) == 0x20, "PlayerGraphics.player");
 static_assert(offsetof(PlayerGraphics, postProcessingVolume) == 0x28, "PlayerGraphics.postProcessingVolume");
@@ -159,7 +176,9 @@ static_assert(offsetof(PlayerGraphics, menuProfile) == 0x38, "PlayerGraphics.men
 static_assert(offsetof(PlayerGraphics, gameProfile) == 0x40, "PlayerGraphics.gameProfile");
 static_assert(offsetof(PlayerGraphics, nightVisionProfile) == 0x48, "PlayerGraphics.nightVisionProfile");
 static_assert(offsetof(PlayerGraphics, ambientOcclusion) == 0x50, "PlayerGraphics.ambientOcclusion");
-static_assert(offsetof(PlayerGraphics, aliveProfile) == 0x58, "PlayerGraphics.aliveProfile");
-static_assert(sizeof(PlayerGraphics) == 0x60, "sizeof(PlayerGraphics)");
+static_assert(offsetof(PlayerGraphics, colorBlindnessFeature) == 0x58, "PlayerGraphics.colorBlindnessFeature");
+static_assert(offsetof(PlayerGraphics, field_60) == 0x60, "PlayerGraphics.field_60");
+static_assert(offsetof(PlayerGraphics, field_68) == 0x68, "PlayerGraphics.field_68");
+static_assert(offsetof(PlayerGraphics, field_70) == 0x70, "PlayerGraphics.field_70");
 
 }  // namespace pha::game

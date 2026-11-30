@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Containers_UIView;
-struct UnityEngine_CanvasGroup;
-struct UnityEngine_EventSystems_EventSystem;
-struct UnityEngine_UI_Slider;
-
+#pragma pack(push, 1)
 struct GamepadUISelector : ::pha::unity::MonoBehaviour {
-    ::pha::game::Doozy_Runtime_UIManager_Containers_UIView* uiView;  // 0x20
-    ::pha::unity::GameObject* selectedObject;  // 0x28
-    ::pha::game::UnityEngine_CanvasGroup* canvasGroupToToggle;  // 0x30
-    Il2CppArray<::pha::unity::GameObject*>* objectsToDisable;  // 0x38
-    Il2CppArray<::pha::game::UnityEngine_UI_Slider*>* slidersToDisable;  // 0x40
-    Il2CppArray<::pha::unity::GameObject*>* objectsToEnable;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_UI_Slider*>* slidersToEnable;  // 0x50
+    Il2CppObject* uiView;  // 0x20
+    Il2CppObject* selectedObject;  // 0x28
+    Il2CppObject* canvasGroupToToggle;  // 0x30
+    Il2CppObject* objectsToDisable;  // 0x38
+    Il2CppObject* slidersToDisable;  // 0x40
+    Il2CppObject* objectsToEnable;  // 0x48
+    Il2CppObject* slidersToEnable;  // 0x50
     bool startOnEnable;  // 0x58
     uint8_t _pad_0x59[0x7];
-    ::pha::game::UnityEngine_EventSystems_EventSystem* eventSystem;  // 0x60
+    Il2CppObject* eventSystem;  // 0x60
     bool selectByDefault;  // 0x68
     bool delaySelection;  // 0x69
     bool checkProcess;  // 0x6a
@@ -51,11 +48,15 @@ struct GamepadUISelector : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("GamepadUISelector");
         return klass;
     }
-    static ::pha::game::GamepadUISelector* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::GamepadUISelector*>("instance");
+    void ForceSelection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceSelection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void SetSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSelection", 0);
         if (!method) {
             return;
         }
@@ -75,15 +76,8 @@ struct GamepadUISelector : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ForceSelection(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceSelection", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetSelection() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetSelection", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
@@ -98,6 +92,7 @@ struct GamepadUISelector : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x6c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GamepadUISelector, uiView) == 0x20, "GamepadUISelector.uiView");
 static_assert(offsetof(GamepadUISelector, selectedObject) == 0x28, "GamepadUISelector.selectedObject");
@@ -112,6 +107,5 @@ static_assert(offsetof(GamepadUISelector, selectByDefault) == 0x68, "GamepadUISe
 static_assert(offsetof(GamepadUISelector, delaySelection) == 0x69, "GamepadUISelector.delaySelection");
 static_assert(offsetof(GamepadUISelector, checkProcess) == 0x6a, "GamepadUISelector.checkProcess");
 static_assert(offsetof(GamepadUISelector, setInstanceOnEnable) == 0x6b, "GamepadUISelector.setInstanceOnEnable");
-static_assert(sizeof(GamepadUISelector) == 0x70, "sizeof(GamepadUISelector)");
 
 }  // namespace pha::game

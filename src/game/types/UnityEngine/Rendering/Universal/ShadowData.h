@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,35 +28,177 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Vector4_;
-struct System_Collections_Generic_List_int_;
-
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_Universal_ShadowData {
-    bool supportsMainLightShadows;  // 0x0
-    bool mainLightShadowsEnabled;  // 0x1
-    bool requiresScreenSpaceShadowResolve;  // 0x2
-    uint8_t _pad_0x3[0x1];
-    int32_t mainLightShadowmapWidth;  // 0x4
-    int32_t mainLightShadowmapHeight;  // 0x8
-    int32_t mainLightShadowCascadesCount;  // 0xc
-    ::pha::unity::Vector3 mainLightShadowCascadesSplit;  // 0x10
-    float mainLightShadowCascadeBorder;  // 0x1c
-    bool supportsAdditionalLightShadows;  // 0x20
-    bool additionalLightShadowsEnabled;  // 0x21
-    uint8_t _pad_0x22[0x2];
-    int32_t additionalLightsShadowmapWidth;  // 0x24
-    int32_t additionalLightsShadowmapHeight;  // 0x28
-    bool supportsSoftShadows;  // 0x2c
-    uint8_t _pad_0x2d[0x3];
-    int32_t shadowmapDepthBufferBits;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Collections_Generic_List_Vector4_* bias;  // 0x38
-    ::pha::game::System_Collections_Generic_List_int_* resolution;  // 0x40
-    bool isKeywordAdditionalLightShadowsEnabled;  // 0x48
-    bool isKeywordSoftShadowsEnabled;  // 0x49
-    uint8_t _tail_0x4a[0x6];
+    Il2CppObject* frameData;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ShadowData");
+        return klass;
+    }
+    Il2CppObject* get_universalShadowData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_universalShadowData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_supportsMainLightShadows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsMainLightShadows", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mainLightShadowsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainLightShadowsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mainLightShadowmapWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainLightShadowmapWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mainLightShadowmapHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainLightShadowmapHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mainLightShadowCascadesCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainLightShadowCascadesCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mainLightShadowCascadesSplit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainLightShadowCascadesSplit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mainLightShadowCascadeBorder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainLightShadowCascadeBorder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_supportsAdditionalLightShadows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsAdditionalLightShadows", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_additionalLightShadowsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_additionalLightShadowsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_additionalLightsShadowmapWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_additionalLightsShadowmapWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_additionalLightsShadowmapHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_additionalLightsShadowmapHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_supportsSoftShadows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsSoftShadows", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_shadowmapDepthBufferBits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowmapDepthBufferBits", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_bias() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bias", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_resolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_resolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_isKeywordAdditionalLightShadowsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isKeywordAdditionalLightShadowsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_isKeywordSoftShadowsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isKeywordSoftShadowsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mainLightShadowResolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainLightShadowResolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mainLightRenderTargetWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainLightRenderTargetWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mainLightRenderTargetHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainLightRenderTargetHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_visibleLightsShadowCullingInfos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visibleLightsShadowCullingInfos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_shadowAtlasLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowAtlasLayout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ShadowData) == 0x50, "sizeof(UnityEngine_Rendering_Universal_ShadowData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowData, frameData) == 0x0, "UnityEngine_Rendering_Universal_ShadowData.frameData");
 
 }  // namespace pha::game

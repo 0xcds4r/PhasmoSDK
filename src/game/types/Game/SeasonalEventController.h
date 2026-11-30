@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModuleBindings;
-struct Unity_Services_CloudCode_GeneratedBindings_SeasonalEvents_SeasonalEventModule_EventProgress;
+struct Map;
 
+#pragma pack(push, 1)
 struct SeasonalEventController : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_CloudCode_GeneratedBindings_SeasonalEvents_SeasonalEventModule_EventProgress* _eventProgress;  // 0x10
-    uint8_t _pad_0x18[0x10];
-    int32_t CurrentSeasonalEvent;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModuleBindings* seasonalEventModule;  // 0x30
+    Il2CppObject* _eventProgress;  // 0x10
+    Il2CppObject* OnEventProgressUpdated;  // 0x18
+    ::pha::game::SeasonalEventController_SeasonalEventType CurrentSeasonalEvent;  // 0x20
+    bool hasDisabledSeasonalEventMaps;  // 0x24
+    uint8_t _pad_0x25[0x3];
+    Il2CppObject* seasonalEventModule;  // 0x28
+    Il2CppObject* _eventLock;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SeasonalEventController");
         return klass;
     }
-    static ::pha::game::SeasonalEventController* GetStatic__instance() {
-        return StaticClass().GetStaticField<::pha::game::SeasonalEventController*>("_instance");
+    static ::pha::game::SeasonalEventController* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::SeasonalEventController*>();
+    }
+    Il2CppObject* get_eventProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_eventProgress(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_eventProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OnEventProgressUpdated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnEventProgressUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnEventProgressUpdated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnEventProgressUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckForPersonalReward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForPersonalReward", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_HasDisabledSeasonalEventMaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasDisabledSeasonalEventMaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_HasDisabledSeasonalEventMaps(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HasDisabledSeasonalEventMaps", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     ::pha::game::SeasonalEventController_SeasonalEventType GetSeasonalEvent() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetSeasonalEvent", 0);
@@ -57,15 +113,22 @@ struct SeasonalEventController : ::pha::il2cpp::Il2CppObject {
         }
         return method.Invoke<bool>(this, a0);
     }
-    Il2CppObject* IsEventMap(::pha::game::LevelType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsEventMap", 1);
+    Il2CppObject* IsEventMap(::pha::game::Map* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsEventMap", {"Map", "System.Boolean"});
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this, a0);
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
     }
     Il2CppObject* GetEventProgress() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetEventProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetEventProgressNotAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventProgressNotAsync", 0);
         if (!method) {
             return {};
         }
@@ -85,33 +148,12 @@ struct SeasonalEventController : ::pha::il2cpp::Il2CppObject {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    Il2CppObject* ClaimEventReward() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ClaimEventReward", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* SaveEventProgress(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SaveEventProgress", 1);
+    Il2CppObject* SaveEventProgress(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SaveEventProgress", {"System.UInt32"});
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void CheckForPersonalReward() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckForPersonalReward", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* GetFoilBadgeRewardProgress() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFoilBadgeRewardProgress", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
     }
     int64_t GetTrophyUpgradeLevels() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetTrophyUpgradeLevels", 0);
@@ -127,32 +169,21 @@ struct SeasonalEventController : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<int64_t>(a0, a1);
     }
-    static ::pha::game::SeasonalEventController* get_Instance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<::pha::game::SeasonalEventController*>();
-    }
-    Il2CppObject* get_eventProgress() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_eventProgress", 0);
+    Il2CppObject* GetLoginRewards() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLoginRewards", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_eventProgress(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_eventProgress", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SeasonalEventController, _eventProgress) == 0x10, "SeasonalEventController._eventProgress");
-static_assert(offsetof(SeasonalEventController, CurrentSeasonalEvent) == 0x28, "SeasonalEventController.CurrentSeasonalEvent");
-static_assert(offsetof(SeasonalEventController, seasonalEventModule) == 0x30, "SeasonalEventController.seasonalEventModule");
-static_assert(sizeof(SeasonalEventController) == 0x38, "sizeof(SeasonalEventController)");
+static_assert(offsetof(SeasonalEventController, OnEventProgressUpdated) == 0x18, "SeasonalEventController.OnEventProgressUpdated");
+static_assert(offsetof(SeasonalEventController, CurrentSeasonalEvent) == 0x20, "SeasonalEventController.CurrentSeasonalEvent");
+static_assert(offsetof(SeasonalEventController, hasDisabledSeasonalEventMaps) == 0x24, "SeasonalEventController.hasDisabledSeasonalEventMaps");
+static_assert(offsetof(SeasonalEventController, seasonalEventModule) == 0x28, "SeasonalEventController.seasonalEventModule");
+static_assert(offsetof(SeasonalEventController, _eventLock) == 0x30, "SeasonalEventController._eventLock");
 
 }  // namespace pha::game

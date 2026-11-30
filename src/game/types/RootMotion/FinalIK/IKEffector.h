@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_IKEffector : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Transform* bone;  // 0x10
-    ::pha::unity::Transform* target;  // 0x18
+struct IKSolver_Node;
+
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKEffector : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* bone;  // 0x10
+    Il2CppObject* target;  // 0x18
     float positionWeight;  // 0x20
     float rotationWeight;  // 0x24
-    ::pha::unity::Vector3 position;  // 0x28
-    ::pha::unity::Quaternion rotation;  // 0x34
-    ::pha::unity::Vector3 positionOffset;  // 0x44
-    bool _isEndEffector_k__BackingField;  // 0x50
+    Il2CppObject* position;  // 0x28
+    uint8_t _pad_0x30[0x4];
+    Il2CppObject* rotation;  // 0x34
+    uint8_t _pad_0x3c[0x8];
+    Il2CppObject* positionOffset;  // 0x44
+    uint8_t _pad_0x4c[0x5];
     bool effectChildNodes;  // 0x51
     uint8_t _pad_0x52[0x2];
     float maintainRelativePositionWeight;  // 0x54
-    Il2CppArray<::pha::unity::Transform*>* childBones;  // 0x58
-    ::pha::unity::Transform* planeBone1;  // 0x60
-    ::pha::unity::Transform* planeBone2;  // 0x68
-    ::pha::unity::Transform* planeBone3;  // 0x70
-    ::pha::unity::Quaternion planeRotationOffset;  // 0x78
+    Il2CppObject* childBones;  // 0x58
+    Il2CppObject* planeBone1;  // 0x60
+    Il2CppObject* planeBone2;  // 0x68
+    Il2CppObject* planeBone3;  // 0x70
+    Il2CppObject* planeRotationOffset;  // 0x78
+    uint8_t _pad_0x80[0x8];
     float posW;  // 0x88
     float rotW;  // 0x8c
-    Il2CppArray<::pha::unity::Vector3*>* localPositions;  // 0x90
+    Il2CppObject* localPositions;  // 0x90
     bool usePlaneNodes;  // 0x98
     uint8_t _pad_0x99[0x3];
-    ::pha::unity::Quaternion animatedPlaneRotation;  // 0x9c
-    ::pha::unity::Vector3 animatedPosition;  // 0xac
+    Il2CppObject* animatedPlaneRotation;  // 0x9c
+    uint8_t _pad_0xa4[0x8];
+    Il2CppObject* animatedPosition;  // 0xac
+    uint8_t _pad_0xb4[0x4];
     bool firstUpdate;  // 0xb8
     uint8_t _pad_0xb9[0x3];
     int32_t chainIndex;  // 0xbc
@@ -62,10 +71,138 @@ struct alignas(8) RootMotion_FinalIK_IKEffector : ::pha::il2cpp::Il2CppObject {
     int32_t plane3ChainIndex;  // 0xd4
     int32_t plane3NodeIndex;  // 0xd8
     uint8_t _pad_0xdc[0x4];
-    Il2CppArray<int32_t>* childChainIndexes;  // 0xe0
-    Il2CppArray<int32_t>* childNodeIndexes;  // 0xe8
+    int32_t childChainIndexes;  // 0xe0
+    uint8_t _pad_0xe4[0x4];
+    int32_t childNodeIndexes;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKEffector");
+        return klass;
+    }
+    ::pha::game::IKSolver_Node* GetNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Node*>(this, a0);
+    }
+    bool get_isEndEffector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEndEffector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isEndEffector(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isEndEffector", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PinToBone(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PinToBone", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsValid(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Initiate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetToTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPreSolve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPreSolve", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPostWrite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostWrite", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetPlaneRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlaneRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Update(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetPosition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    uint8_t _tail_0xec[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKEffector) == 0xf0, "sizeof(RootMotion_FinalIK_IKEffector)");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, bone) == 0x10, "RootMotion_FinalIK_IKEffector.bone");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, target) == 0x18, "RootMotion_FinalIK_IKEffector.target");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, positionWeight) == 0x20, "RootMotion_FinalIK_IKEffector.positionWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, rotationWeight) == 0x24, "RootMotion_FinalIK_IKEffector.rotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, position) == 0x28, "RootMotion_FinalIK_IKEffector.position");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, rotation) == 0x34, "RootMotion_FinalIK_IKEffector.rotation");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, positionOffset) == 0x44, "RootMotion_FinalIK_IKEffector.positionOffset");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, effectChildNodes) == 0x51, "RootMotion_FinalIK_IKEffector.effectChildNodes");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, maintainRelativePositionWeight) == 0x54, "RootMotion_FinalIK_IKEffector.maintainRelativePositionWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, childBones) == 0x58, "RootMotion_FinalIK_IKEffector.childBones");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, planeBone1) == 0x60, "RootMotion_FinalIK_IKEffector.planeBone1");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, planeBone2) == 0x68, "RootMotion_FinalIK_IKEffector.planeBone2");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, planeBone3) == 0x70, "RootMotion_FinalIK_IKEffector.planeBone3");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, planeRotationOffset) == 0x78, "RootMotion_FinalIK_IKEffector.planeRotationOffset");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, posW) == 0x88, "RootMotion_FinalIK_IKEffector.posW");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, rotW) == 0x8c, "RootMotion_FinalIK_IKEffector.rotW");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, localPositions) == 0x90, "RootMotion_FinalIK_IKEffector.localPositions");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, usePlaneNodes) == 0x98, "RootMotion_FinalIK_IKEffector.usePlaneNodes");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, animatedPlaneRotation) == 0x9c, "RootMotion_FinalIK_IKEffector.animatedPlaneRotation");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, animatedPosition) == 0xac, "RootMotion_FinalIK_IKEffector.animatedPosition");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, firstUpdate) == 0xb8, "RootMotion_FinalIK_IKEffector.firstUpdate");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, chainIndex) == 0xbc, "RootMotion_FinalIK_IKEffector.chainIndex");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, nodeIndex) == 0xc0, "RootMotion_FinalIK_IKEffector.nodeIndex");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, plane1ChainIndex) == 0xc4, "RootMotion_FinalIK_IKEffector.plane1ChainIndex");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, plane1NodeIndex) == 0xc8, "RootMotion_FinalIK_IKEffector.plane1NodeIndex");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, plane2ChainIndex) == 0xcc, "RootMotion_FinalIK_IKEffector.plane2ChainIndex");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, plane2NodeIndex) == 0xd0, "RootMotion_FinalIK_IKEffector.plane2NodeIndex");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, plane3ChainIndex) == 0xd4, "RootMotion_FinalIK_IKEffector.plane3ChainIndex");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, plane3NodeIndex) == 0xd8, "RootMotion_FinalIK_IKEffector.plane3NodeIndex");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, childChainIndexes) == 0xe0, "RootMotion_FinalIK_IKEffector.childChainIndexes");
+static_assert(offsetof(RootMotion_FinalIK_IKEffector, childNodeIndexes) == 0xe8, "RootMotion_FinalIK_IKEffector.childNodeIndexes");
 
 }  // namespace pha::game

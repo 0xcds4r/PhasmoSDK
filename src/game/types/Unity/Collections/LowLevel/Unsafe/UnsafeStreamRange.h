@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlock;
-
-struct alignas(8) Unity_Collections_LowLevel_Unsafe_UnsafeStreamRange : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlock* Block;  // 0x10
-    int32_t OffsetInFirstBlock;  // 0x18
-    int32_t ElementCount;  // 0x1c
-    int32_t LastOffset;  // 0x20
-    int32_t NumberOfBlocks;  // 0x24
+#pragma pack(push, 1)
+struct Unity_Collections_LowLevel_Unsafe_UnsafeStreamRange {
+    uint8_t _pad_0x0[0x8];
+    int32_t OffsetInFirstBlock;  // 0x8
+    int32_t ElementCount;  // 0xc
+    int32_t LastOffset;  // 0x10
+    int32_t NumberOfBlocks;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.LowLevel.Unsafe.UnsafeStreamRange");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamRange) == 0x28, "sizeof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamRange)");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamRange, OffsetInFirstBlock) == 0x8, "Unity_Collections_LowLevel_Unsafe_UnsafeStreamRange.OffsetInFirstBlock");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamRange, ElementCount) == 0xc, "Unity_Collections_LowLevel_Unsafe_UnsafeStreamRange.ElementCount");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamRange, LastOffset) == 0x10, "Unity_Collections_LowLevel_Unsafe_UnsafeStreamRange.LastOffset");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamRange, NumberOfBlocks) == 0x14, "Unity_Collections_LowLevel_Unsafe_UnsafeStreamRange.NumberOfBlocks");
 
 }  // namespace pha::game

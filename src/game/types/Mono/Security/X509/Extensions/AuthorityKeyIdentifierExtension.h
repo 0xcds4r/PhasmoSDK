@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Mono/Security/X509/X509Extension.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_X509_Extensions_AuthorityKeyIdentifierExtension : ::pha::game::Mono_Security_X509_X509Extension {
-    Il2CppArray<uint8_t>* aki;  // 0x28
+#pragma pack(push, 1)
+struct Mono_Security_X509_Extensions_AuthorityKeyIdentifierExtension : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x18];
+    uint8_t aki;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.X509.Extensions.AuthorityKeyIdentifierExtension");
+        return klass;
+    }
+    void Decode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Encode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t get_Identifier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Identifier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_X509_Extensions_AuthorityKeyIdentifierExtension) == 0x30, "sizeof(Mono_Security_X509_Extensions_AuthorityKeyIdentifierExtension)");
+static_assert(offsetof(Mono_Security_X509_Extensions_AuthorityKeyIdentifierExtension, aki) == 0x28, "Mono_Security_X509_Extensions_AuthorityKeyIdentifierExtension.aki");
 
 }  // namespace pha::game

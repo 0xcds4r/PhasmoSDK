@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/RenderPipelineGlobalSettings.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,33 +28,132 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings : ::pha::game::UnityEngine_Rendering_RenderPipelineGlobalSettings {
-    int32_t k_AssetVersion;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_RenderingLayerNames;  // 0x20
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_PrefixedRenderingLayerNames;  // 0x28
-    uint32_t m_ValidRenderingLayers;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::il2cpp::Il2CppString* lightLayerName0;  // 0x38
-    ::pha::il2cpp::Il2CppString* lightLayerName1;  // 0x40
-    ::pha::il2cpp::Il2CppString* lightLayerName2;  // 0x48
-    ::pha::il2cpp::Il2CppString* lightLayerName3;  // 0x50
-    ::pha::il2cpp::Il2CppString* lightLayerName4;  // 0x58
-    ::pha::il2cpp::Il2CppString* lightLayerName5;  // 0x60
-    ::pha::il2cpp::Il2CppString* lightLayerName6;  // 0x68
-    ::pha::il2cpp::Il2CppString* lightLayerName7;  // 0x70
-    bool m_StripDebugVariants;  // 0x78
-    bool m_StripUnusedPostProcessingVariants;  // 0x79
-    bool m_StripUnusedVariants;  // 0x7a
-    bool m_StripUnusedLODCrossFadeVariants;  // 0x7b
-    bool m_StripScreenCoordOverrideVariants;  // 0x7c
-    bool supportRuntimeDebugDisplay;  // 0x7d
-    uint8_t _pad_0x7e[0x2];
-    int32_t m_ShaderVariantLogLevel;  // 0x80
-    bool m_ExportShaderVariants;  // 0x84
-    uint8_t _tail_0x85[0x3];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* m_ShaderStrippingSetting;  // 0x20
+    Il2CppObject* m_URPShaderStrippingSetting;  // 0x28
+    Il2CppObject* m_ShaderVariantLogLevel;  // 0x30
+    bool m_ExportShaderVariants() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    bool m_StripDebugVariants() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x35, sizeof(value)); return value; }
+    bool m_StripUnusedPostProcessingVariants() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x36, sizeof(value)); return value; }
+    bool m_StripUnusedVariants() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x37, sizeof(value)); return value; }
+    bool m_StripScreenCoordOverrideVariants;  // 0x38
+    bool supportRuntimeDebugDisplay;  // 0x39
+    bool m_EnableRenderGraph;  // 0x3a
+    uint8_t _pad_0x3b[0x5];
+    Il2CppObject* m_Settings;  // 0x40
+    int32_t m_AssetVersion;  // 0x48
+    uint8_t _pad_0x4c[0x4];
+    Il2CppObject* m_ObsoleteDefaultVolumeProfile;  // 0x50
+    Il2CppString* m_RenderingLayerNames;  // 0x58
+    uint32_t m_ValidRenderingLayers;  // 0x60
+    uint8_t _pad_0x64[0x4];
+    Il2CppString* lightLayerName0;  // 0x68
+    Il2CppString* lightLayerName1;  // 0x70
+    Il2CppString* lightLayerName2;  // 0x78
+    Il2CppString* lightLayerName3;  // 0x80
+    Il2CppString* lightLayerName4;  // 0x88
+    Il2CppString* lightLayerName5;  // 0x90
+    Il2CppString* lightLayerName6;  // 0x98
+    Il2CppString* lightLayerName7;  // 0xa0
+    Il2CppObject* apvScenesData;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings");
+        return klass;
+    }
+    bool get_stripUnusedLODCrossFadeVariants() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stripUnusedLODCrossFadeVariants", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_stripUnusedLODCrossFadeVariants(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stripUnusedLODCrossFadeVariants", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_settingsList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_settingsList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsAtLastVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAtLastVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* GetOrCreateDefaultVolumeProfile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrCreateDefaultVolumeProfile", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppString* get_prefixedLightLayerNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_prefixedLightLayerNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_lightLayerNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightLayerNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void ResetRenderingLayerNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetRenderingLayerNames", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetOrCreateAPVSceneData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrCreateAPVSceneData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings) == 0x88, "sizeof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, m_ShaderStrippingSetting) == 0x20, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.m_ShaderStrippingSetting");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, m_URPShaderStrippingSetting) == 0x28, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.m_URPShaderStrippingSetting");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, m_ShaderVariantLogLevel) == 0x30, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.m_ShaderVariantLogLevel");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, m_StripScreenCoordOverrideVariants) == 0x38, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.m_StripScreenCoordOverrideVariants");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, supportRuntimeDebugDisplay) == 0x39, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.supportRuntimeDebugDisplay");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, m_EnableRenderGraph) == 0x3a, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.m_EnableRenderGraph");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, m_Settings) == 0x40, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.m_Settings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, m_AssetVersion) == 0x48, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.m_AssetVersion");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, m_ObsoleteDefaultVolumeProfile) == 0x50, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.m_ObsoleteDefaultVolumeProfile");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, m_RenderingLayerNames) == 0x58, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.m_RenderingLayerNames");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, m_ValidRenderingLayers) == 0x60, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.m_ValidRenderingLayers");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, lightLayerName0) == 0x68, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.lightLayerName0");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, lightLayerName1) == 0x70, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.lightLayerName1");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, lightLayerName2) == 0x78, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.lightLayerName2");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, lightLayerName3) == 0x80, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.lightLayerName3");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, lightLayerName4) == 0x88, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.lightLayerName4");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, lightLayerName5) == 0x90, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.lightLayerName5");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, lightLayerName6) == 0x98, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.lightLayerName6");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, lightLayerName7) == 0xa0, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.lightLayerName7");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings, apvScenesData) == 0xa8, "UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings.apvScenesData");
 
 }  // namespace pha::game

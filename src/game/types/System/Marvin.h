@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Marvin : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Marvin : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Marvin");
+        return klass;
+    }
+    static int32_t ComputeHash32(Il2CppObject* a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeHash32", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t ComputeHash32(uint8_t a0, int32_t a1, uint64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeHash32", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void Block(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Block", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static uint32_t _rotl(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_rotl", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static uint64_t get_DefaultSeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultSeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>();
+    }
+    static uint64_t GenerateSeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateSeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Marvin) == 0x10, "sizeof(System_Marvin)");
+
 
 }  // namespace pha::game

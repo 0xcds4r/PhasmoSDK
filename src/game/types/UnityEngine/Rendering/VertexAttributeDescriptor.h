@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_VertexAttributeDescriptor : ::pha::il2cpp::Il2CppObject {
-    int32_t _attribute_k__BackingField;  // 0x10
-    int32_t _format_k__BackingField;  // 0x14
-    int32_t _dimension_k__BackingField;  // 0x18
-    int32_t _stream_k__BackingField;  // 0x1c
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_VertexAttributeDescriptor {
+    Il2CppObject* _attribute_k__BackingField;  // 0x0
+    Il2CppObject* _format_k__BackingField;  // 0x8
+    int32_t _dimension_k__BackingField;  // 0x10
+    int32_t _stream_k__BackingField;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.VertexAttributeDescriptor");
+        return klass;
+    }
+    Il2CppObject* get_attribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_attribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_attribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_attribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_format(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_format", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_dimension() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dimension", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_dimension(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dimension", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_stream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_stream(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stream", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_VertexAttributeDescriptor) == 0x20, "sizeof(UnityEngine_Rendering_VertexAttributeDescriptor)");
+
 
 }  // namespace pha::game

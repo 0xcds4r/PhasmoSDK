@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) UnityEngine_Timeline_SupportsChildTracksAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_Type* childType;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_SupportsChildTracksAttribute : ::pha::game::System_Attribute {
+    Il2CppObject* childType;  // 0x10
     int32_t levels;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.SupportsChildTracksAttribute");
+        return klass;
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_SupportsChildTracksAttribute) == 0x20, "sizeof(UnityEngine_Timeline_SupportsChildTracksAttribute)");
+static_assert(offsetof(UnityEngine_Timeline_SupportsChildTracksAttribute, childType) == 0x10, "UnityEngine_Timeline_SupportsChildTracksAttribute.childType");
+static_assert(offsetof(UnityEngine_Timeline_SupportsChildTracksAttribute, levels) == 0x18, "UnityEngine_Timeline_SupportsChildTracksAttribute.levels");
 
 }  // namespace pha::game

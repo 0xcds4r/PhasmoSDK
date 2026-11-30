@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,21 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextCore/Text/Extents.h"
-#include "game/types/UnityEngine/TextCore/Text/FontStyleStack.h"
-#include "game/types/UnityEngine/TextCore/Text/HighlightState.h"
-#include "game/types/UnityEngine/TextCore/Text/TextBackingContainer.h"
-#include "game/types/UnityEngine/TextCore/Text/TextGenerator/SpecialCharacter.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_Color32_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_HighlightState_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_MaterialReference_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_TextAlignment_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_TextColorGradient_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_TextFontWeight_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_WordWrapState_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_float_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_int_.h"
-#include "game/types/UnityEngine/TextCore/Text/WordWrapState.h"
+#include "game/types/TextGenerator/SpecialCharacter.h"
 
 namespace pha::game {
 
@@ -43,155 +30,523 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__int_;
-struct UnityEngine_Material;
-struct UnityEngine_TextCore_Text_FontAsset;
-struct UnityEngine_TextCore_Text_MaterialReference;
-struct UnityEngine_TextCore_Text_RichTextTagAttribute;
-struct UnityEngine_TextCore_Text_SpriteAsset;
-struct UnityEngine_TextCore_Text_TextColorGradient;
-struct UnityEngine_TextCore_Text_TextElement;
-struct UnityEngine_TextCore_Text_TextElementInfo;
-struct UnityEngine_TextCore_Text_TextProcessingElement;
-
-struct alignas(8) UnityEngine_TextCore_Text_TextGenerator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_TextCore_Text_TextBackingContainer m_TextBackingArray;  // 0x10
-    Il2CppArray<::pha::game::UnityEngine_TextCore_Text_TextProcessingElement*>* m_TextProcessingArray;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_TextGenerator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_TextBackingArray;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* m_TextProcessingArray;  // 0x20
     int32_t m_InternalTextProcessingArraySize;  // 0x28
     bool m_VertexBufferAutoSizeReduction;  // 0x2c
     uint8_t _pad_0x2d[0x3];
-    Il2CppArray<char16_t>* m_HtmlTag;  // 0x30
-    ::pha::game::UnityEngine_TextCore_Text_HighlightState m_HighlightState;  // 0x38
-    bool m_IsIgnoringAlignment;  // 0x50
-    uint8_t _pad_0x51[0x7];
-    Il2CppArray<::pha::unity::Vector3*>* m_RectTransformCorners;  // 0x58
-    float m_MarginWidth;  // 0x60
-    float m_MarginHeight;  // 0x64
-    float m_PreferredWidth;  // 0x68
-    float m_PreferredHeight;  // 0x6c
-    ::pha::game::UnityEngine_TextCore_Text_FontAsset* m_CurrentFontAsset;  // 0x70
-    ::pha::game::UnityEngine_Material* m_CurrentMaterial;  // 0x78
-    int32_t m_CurrentMaterialIndex;  // 0x80
-    uint8_t _pad_0x84[0x4];
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_MaterialReference_ m_MaterialReferenceStack;  // 0x88
-    float m_Padding;  // 0xe0
-    uint8_t _pad_0xe4[0x4];
-    ::pha::game::UnityEngine_TextCore_Text_SpriteAsset* m_CurrentSpriteAsset;  // 0xe8
-    int32_t m_TotalCharacterCount;  // 0xf0
-    float m_FontSize;  // 0xf4
-    float m_FontScaleMultiplier;  // 0xf8
-    float m_CurrentFontSize;  // 0xfc
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_float_ m_SizeStack;  // 0x100
-    Il2CppArray<::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_int_*>* m_TextStyleStacks;  // 0x120
-    int32_t m_TextStyleStackDepth;  // 0x128
-    int32_t m_FontStyleInternal;  // 0x12c
-    ::pha::game::UnityEngine_TextCore_Text_FontStyleStack m_FontStyleStack;  // 0x130
-    uint8_t _pad_0x13a[0x2];
-    int32_t m_FontWeightInternal;  // 0x13c
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_TextFontWeight_ m_FontWeightStack;  // 0x140
-    int32_t m_LineJustification;  // 0x160
-    uint8_t _pad_0x164[0x4];
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_TextAlignment_ m_LineJustificationStack;  // 0x168
-    float m_BaselineOffset;  // 0x188
-    uint8_t _pad_0x18c[0x4];
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_float_ m_BaselineOffsetStack;  // 0x190
-    ::pha::unity::Color32 m_FontColor32;  // 0x1b0
-    ::pha::unity::Color32 m_HtmlColor;  // 0x1b4
-    ::pha::unity::Color32 m_UnderlineColor;  // 0x1b8
-    ::pha::unity::Color32 m_StrikethroughColor;  // 0x1bc
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_Color32_ m_ColorStack;  // 0x1c0
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_Color32_ m_UnderlineColorStack;  // 0x1e0
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_Color32_ m_StrikethroughColorStack;  // 0x200
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_Color32_ m_HighlightColorStack;  // 0x220
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_HighlightState_ m_HighlightStateStack;  // 0x240
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_int_ m_ItalicAngleStack;  // 0x278
-    ::pha::game::UnityEngine_TextCore_Text_TextColorGradient* m_ColorGradientPreset;  // 0x298
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_TextColorGradient_ m_ColorGradientStack;  // 0x2a0
-    bool m_ColorGradientPresetIsTinted;  // 0x2c8
-    uint8_t _pad_0x2c9[0x7];
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_int_ m_ActionStack;  // 0x2d0
-    float m_LineOffset;  // 0x2f0
-    float m_LineHeight;  // 0x2f4
-    bool m_IsDrivenLineSpacing;  // 0x2f8
-    uint8_t _pad_0x2f9[0x3];
-    float m_CSpacing;  // 0x2fc
-    float m_MonoSpacing;  // 0x300
-    float m_XAdvance;  // 0x304
-    float m_TagLineIndent;  // 0x308
-    float m_TagIndent;  // 0x30c
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_float_ m_IndentStack;  // 0x310
-    bool m_TagNoParsing;  // 0x330
-    uint8_t _pad_0x331[0x3];
-    int32_t m_CharacterCount;  // 0x334
-    int32_t m_FirstCharacterOfLine;  // 0x338
-    int32_t m_LastCharacterOfLine;  // 0x33c
-    int32_t m_FirstVisibleCharacterOfLine;  // 0x340
-    int32_t m_LastVisibleCharacterOfLine;  // 0x344
-    float m_MaxLineAscender;  // 0x348
-    float m_MaxLineDescender;  // 0x34c
-    int32_t m_LineNumber;  // 0x350
-    int32_t m_LineVisibleCharacterCount;  // 0x354
-    int32_t m_LineVisibleSpaceCount;  // 0x358
-    int32_t m_FirstOverflowCharacterIndex;  // 0x35c
-    int32_t m_PageNumber;  // 0x360
-    float m_MarginLeft;  // 0x364
-    float m_MarginRight;  // 0x368
-    float m_Width;  // 0x36c
-    ::pha::game::UnityEngine_TextCore_Text_Extents m_MeshExtents;  // 0x370
-    float m_MaxCapHeight;  // 0x380
-    float m_MaxAscender;  // 0x384
-    float m_MaxDescender;  // 0x388
-    bool m_IsNewPage;  // 0x38c
-    bool m_IsNonBreakingSpace;  // 0x38d
-    uint8_t _pad_0x38e[0x2];
-    ::pha::game::UnityEngine_TextCore_Text_WordWrapState m_SavedWordWrapState;  // 0x390
-    ::pha::game::UnityEngine_TextCore_Text_WordWrapState m_SavedLineState;  // 0x738
-    ::pha::game::UnityEngine_TextCore_Text_WordWrapState m_SavedEllipsisState;  // 0xae0
-    ::pha::game::UnityEngine_TextCore_Text_WordWrapState m_SavedLastValidState;  // 0xe88
-    ::pha::game::UnityEngine_TextCore_Text_WordWrapState m_SavedSoftLineBreakState;  // 0x1230
-    uint8_t m_TextElementType;  // 0x15d8
-    bool m_isTextLayoutPhase;  // 0x15d9
-    uint8_t _pad_0x15da[0x2];
-    int32_t m_SpriteIndex;  // 0x15dc
-    ::pha::unity::Color32 m_SpriteColor;  // 0x15e0
-    uint8_t _pad_0x15e4[0x4];
-    ::pha::game::UnityEngine_TextCore_Text_TextElement* m_CachedTextElement;  // 0x15e8
-    ::pha::unity::Color32 m_HighlightColor;  // 0x15f0
-    float m_CharWidthAdjDelta;  // 0x15f4
-    float m_MaxFontSize;  // 0x15f8
-    float m_MinFontSize;  // 0x15fc
-    int32_t m_AutoSizeIterationCount;  // 0x1600
-    int32_t m_AutoSizeMaxIterationCount;  // 0x1604
-    bool m_IsAutoSizePointSizeSet;  // 0x1608
-    uint8_t _pad_0x1609[0x3];
-    float m_StartOfLineAscender;  // 0x160c
-    float m_LineSpacingDelta;  // 0x1610
-    uint8_t _pad_0x1614[0x4];
-    Il2CppArray<::pha::game::UnityEngine_TextCore_Text_MaterialReference*>* m_MaterialReferences;  // 0x1618
-    int32_t m_SpriteCount;  // 0x1620
-    uint8_t _pad_0x1624[0x4];
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_int_ m_StyleStack;  // 0x1628
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_WordWrapState_ m_EllipsisInsertionCandidateStack;  // 0x1648
-    int32_t m_SpriteAnimationId;  // 0x1a10
-    int32_t m_ItalicAngle;  // 0x1a14
-    ::pha::unity::Vector3 m_FXScale;  // 0x1a18
-    ::pha::unity::Quaternion m_FXRotation;  // 0x1a24
-    int32_t m_LastBaseGlyphIndex;  // 0x1a34
-    float m_PageAscender;  // 0x1a38
-    uint8_t _pad_0x1a3c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_TextCore_Text_RichTextTagAttribute*>* m_XmlAttribute;  // 0x1a40
-    Il2CppArray<float>* m_AttributeParameterValues;  // 0x1a48
-    ::pha::game::System_Collections_Generic_Dictionary_int__int_* m_MaterialReferenceIndexLookup;  // 0x1a50
-    bool m_IsCalculatingPreferredValues;  // 0x1a58
-    uint8_t _pad_0x1a59[0x7];
-    ::pha::game::UnityEngine_TextCore_Text_SpriteAsset* m_DefaultSpriteAsset;  // 0x1a60
-    bool m_TintSprite;  // 0x1a68
-    uint8_t _pad_0x1a69[0x7];
-    ::pha::game::UnityEngine_TextCore_Text_TextGenerator_SpecialCharacter m_Ellipsis;  // 0x1a70
-    ::pha::game::UnityEngine_TextCore_Text_TextGenerator_SpecialCharacter m_Underline;  // 0x1a90
-    Il2CppArray<::pha::game::UnityEngine_TextCore_Text_TextElementInfo*>* m_InternalTextElementInfo;  // 0x1ab0
+    char16_t m_HtmlTag;  // 0x30
+    uint8_t _pad_0x32[0x6];
+    Il2CppObject* m_HighlightState;  // 0x38
+    uint8_t _pad_0x40[0xc];
+    bool m_IsIgnoringAlignment;  // 0x4c
+    bool m_IsTextTruncated;  // 0x4d
+    uint8_t _pad_0x4e[0x2];
+    Il2CppObject* m_RectTransformCorners;  // 0x50
+    float m_MarginWidth;  // 0x58
+    float m_MarginHeight;  // 0x5c
+    float m_PreferredWidth;  // 0x60
+    float m_PreferredHeight;  // 0x64
+    Il2CppObject* m_CurrentFontAsset;  // 0x68
+    Il2CppObject* m_CurrentMaterial;  // 0x70
+    int32_t m_CurrentMaterialIndex;  // 0x78
+    uint8_t _pad_0x7c[0x4];
+    Il2CppObject* m_MaterialReferenceStack;  // 0x80
+    uint8_t _pad_0x88[0x50];
+    float m_Padding;  // 0xd8
+    uint8_t _pad_0xdc[0x4];
+    Il2CppObject* m_CurrentSpriteAsset;  // 0xe0
+    int32_t m_TotalCharacterCount;  // 0xe8
+    float m_FontSize;  // 0xec
+    float m_FontScaleMultiplier;  // 0xf0
+    float m_CurrentFontSize;  // 0xf4
+    Il2CppObject* m_SizeStack;  // 0xf8
+    uint8_t _pad_0x100[0x18];
+    Il2CppObject* m_TextStyleStacks;  // 0x118
+    int32_t m_TextStyleStackDepth;  // 0x120
+    Il2CppObject* m_FontStyleInternal;  // 0x124
+    Il2CppObject* m_FontStyleStack() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x128, sizeof(value)); return value; }
+    uint8_t _pad_0x12c[0x8];
+    Il2CppObject* m_FontWeightInternal;  // 0x134
+    Il2CppObject* m_FontWeightStack() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x138, sizeof(value)); return value; }
+    uint8_t _pad_0x13c[0x1c];
+    Il2CppObject* m_LineJustification;  // 0x158
+    Il2CppObject* m_LineJustificationStack;  // 0x160
+    uint8_t _pad_0x168[0x18];
+    float m_BaselineOffset;  // 0x180
+    uint8_t _pad_0x184[0x4];
+    Il2CppObject* m_BaselineOffsetStack;  // 0x188
+    uint8_t _pad_0x190[0x18];
+    Il2CppObject* m_FontColor32;  // 0x1a8
+    Il2CppObject* m_HtmlColor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1ac, sizeof(value)); return value; }
+    Il2CppObject* m_UnderlineColor;  // 0x1b0
+    Il2CppObject* m_StrikethroughColor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1b4, sizeof(value)); return value; }
+    Il2CppObject* m_ColorStack;  // 0x1b8
+    uint8_t _pad_0x1c0[0x18];
+    Il2CppObject* m_UnderlineColorStack;  // 0x1d8
+    uint8_t _pad_0x1e0[0x18];
+    Il2CppObject* m_StrikethroughColorStack;  // 0x1f8
+    uint8_t _pad_0x200[0x18];
+    Il2CppObject* m_HighlightColorStack;  // 0x218
+    uint8_t _pad_0x220[0x18];
+    Il2CppObject* m_HighlightStateStack;  // 0x238
+    uint8_t _pad_0x240[0x28];
+    Il2CppObject* m_ItalicAngleStack;  // 0x268
+    uint8_t _pad_0x270[0x18];
+    Il2CppObject* m_ColorGradientPreset;  // 0x288
+    Il2CppObject* m_ColorGradientStack;  // 0x290
+    uint8_t _pad_0x298[0x20];
+    bool m_ColorGradientPresetIsTinted;  // 0x2b8
+    uint8_t _pad_0x2b9[0x7];
+    Il2CppObject* m_ActionStack;  // 0x2c0
+    uint8_t _pad_0x2c8[0x18];
+    float m_LineOffset;  // 0x2e0
+    float m_LineHeight;  // 0x2e4
+    bool m_IsDrivenLineSpacing;  // 0x2e8
+    uint8_t _pad_0x2e9[0x3];
+    float m_CSpacing;  // 0x2ec
+    float m_MonoSpacing;  // 0x2f0
+    bool m_DuoSpace;  // 0x2f4
+    uint8_t _pad_0x2f5[0x3];
+    float m_XAdvance;  // 0x2f8
+    float m_TagLineIndent;  // 0x2fc
+    float m_TagIndent;  // 0x300
+    uint8_t _pad_0x304[0x4];
+    Il2CppObject* m_IndentStack;  // 0x308
+    uint8_t _pad_0x310[0x18];
+    bool m_TagNoParsing;  // 0x328
+    uint8_t _pad_0x329[0x3];
+    int32_t m_CharacterCount;  // 0x32c
+    int32_t m_FirstCharacterOfLine;  // 0x330
+    int32_t m_LastCharacterOfLine;  // 0x334
+    int32_t m_FirstVisibleCharacterOfLine;  // 0x338
+    int32_t m_LastVisibleCharacterOfLine;  // 0x33c
+    float m_MaxLineAscender;  // 0x340
+    float m_MaxLineDescender;  // 0x344
+    int32_t m_LineNumber;  // 0x348
+    int32_t m_LineVisibleCharacterCount;  // 0x34c
+    int32_t m_LineVisibleSpaceCount;  // 0x350
+    int32_t m_FirstOverflowCharacterIndex;  // 0x354
+    float m_MarginLeft;  // 0x358
+    float m_MarginRight;  // 0x35c
+    float m_Width;  // 0x360
+    Il2CppObject* m_MeshExtents;  // 0x364
+    uint8_t _pad_0x36c[0x8];
+    float m_MaxCapHeight;  // 0x374
+    float m_MaxAscender;  // 0x378
+    float m_MaxDescender;  // 0x37c
+    bool m_IsNonBreakingSpace;  // 0x380
+    uint8_t _pad_0x381[0x7];
+    Il2CppObject* m_SavedWordWrapState;  // 0x388
+    uint8_t _pad_0x390[0x390];
+    Il2CppObject* m_SavedLineState;  // 0x720
+    uint8_t _pad_0x728[0x390];
+    Il2CppObject* m_SavedEllipsisState;  // 0xab8
+    uint8_t _pad_0xac0[0x390];
+    Il2CppObject* m_SavedLastValidState;  // 0xe50
+    uint8_t _pad_0xe58[0x390];
+    Il2CppObject* m_SavedSoftLineBreakState;  // 0x11e8
+    uint8_t _pad_0x11f0[0x390];
+    Il2CppObject* m_TextElementType;  // 0x1580
+    bool m_isTextLayoutPhase() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1581, sizeof(value)); return value; }
+    int32_t m_SpriteIndex() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1584, sizeof(value)); return value; }
+    Il2CppObject* m_SpriteColor;  // 0x1588
+    Il2CppObject* m_CachedTextElement;  // 0x1590
+    Il2CppObject* m_HighlightColor;  // 0x1598
+    float m_CharWidthAdjDelta() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x159c, sizeof(value)); return value; }
+    float m_MaxFontSize;  // 0x15a0
+    float m_MinFontSize;  // 0x15a4
+    int32_t m_AutoSizeIterationCount;  // 0x15a8
+    int32_t m_AutoSizeMaxIterationCount;  // 0x15ac
+    float m_StartOfLineAscender;  // 0x15b0
+    float m_LineSpacingDelta;  // 0x15b4
+    Il2CppObject* m_MaterialReferences;  // 0x15b8
+    int32_t m_SpriteCount;  // 0x15c0
+    uint8_t _pad_0x15c4[0x4];
+    Il2CppObject* m_StyleStack;  // 0x15c8
+    uint8_t _pad_0x15d0[0x18];
+    Il2CppObject* m_EllipsisInsertionCandidateStack;  // 0x15e8
+    uint8_t _pad_0x15f0[0x3b0];
+    int32_t m_SpriteAnimationId;  // 0x19a0
+    int32_t m_ItalicAngle;  // 0x19a4
+    Il2CppObject* m_FXScale;  // 0x19a8
+    uint8_t _pad_0x19b0[0x4];
+    Il2CppObject* m_FXRotation;  // 0x19b4
+    uint8_t _pad_0x19bc[0x8];
+    int32_t m_LastBaseGlyphIndex;  // 0x19c4
+    float m_PageAscender;  // 0x19c8
+    uint8_t _pad_0x19cc[0x4];
+    Il2CppObject* m_XmlAttribute;  // 0x19d0
+    float m_AttributeParameterValues;  // 0x19d8
+    uint8_t _pad_0x19dc[0x4];
+    Il2CppObject* m_MaterialReferenceIndexLookup;  // 0x19e0
+    bool m_IsCalculatingPreferredValues;  // 0x19e8
+    bool m_TintSprite;  // 0x19e9
+    uint8_t _pad_0x19ea[0x6];
+    ::pha::game::TextGenerator_SpecialCharacter m_Ellipsis;  // 0x19f0
+    ::pha::game::TextGenerator_SpecialCharacter m_Underline;  // 0x1a10
+    Il2CppObject* m_InternalTextElementInfo;  // 0x1a30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextGenerator");
+        return klass;
+    }
+    static bool get_IsExecutingJob() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsExecutingJob", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_IsExecutingJob(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsExecutingJob", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void GenerateText(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateText", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_isTextTruncated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTextTruncated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void GenerateTextMesh(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateTextMesh", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ValidateHtmlTag(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateHtmlTag", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void CloseLastLinkTag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseLastLinkTag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CloseAllLinkTags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseAllLinkTags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CloseLinkTag(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseLinkTag", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ClearMarkupTagAttributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearMarkupTagAttributes", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SaveWordWrappingState(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveWordWrappingState", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    int32_t RestoreWordWrappingState(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreWordWrappingState", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void SaveGlyphVertexInfo(float a0, float a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveGlyphVertexInfo", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void SaveSpriteVertexInfo(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveSpriteVertexInfo", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void DrawUnderlineMesh(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, float a4, float a5, Il2CppObject* a6, Il2CppObject* a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawUnderlineMesh", 9);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    void DrawTextHighlight(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawTextHighlight", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    static void ClearMesh(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearMesh", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void LayoutPhase(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayoutPhase", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ParsingPhase(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParsingPhase", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void InsertNewLine(int32_t a0, float a1, float a2, float a3, float a4, float a5, float a6, float a7, bool a8, float a9, Il2CppObject* a10, Il2CppObject* a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertNewLine", 12);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    Il2CppObject* GetPreferredValues(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreferredValues", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetPreferredValuesInternal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreferredValuesInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CalculatePreferredValues(float a0, Il2CppObject* a1, bool a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculatePreferredValues", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void Prepare(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Prepare", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool PrepareFontAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareFontAsset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t SetArraySizes(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetArraySizes", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetTextElement(Il2CppObject* a0, uint32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextElement", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void PopulateTextBackingArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateTextBackingArray", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PopulateTextProcessingArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateTextProcessingArray", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool PopulateFontAsset(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateFontAsset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void ComputeMarginSize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeMarginSize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool GetSpecialCharacters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpecialCharacters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool GetEllipsisSpecialCharacter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEllipsisSpecialCharacter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool GetUnderlineSpecialCharacter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnderlineSpecialCharacter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void DoMissingGlyphCallback(uint32_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoMissingGlyphCallback", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextGenerator) == 0x1ab8, "sizeof(UnityEngine_TextCore_Text_TextGenerator)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_TextBackingArray) == 0x10, "UnityEngine_TextCore_Text_TextGenerator.m_TextBackingArray");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_TextProcessingArray) == 0x20, "UnityEngine_TextCore_Text_TextGenerator.m_TextProcessingArray");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_InternalTextProcessingArraySize) == 0x28, "UnityEngine_TextCore_Text_TextGenerator.m_InternalTextProcessingArraySize");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_VertexBufferAutoSizeReduction) == 0x2c, "UnityEngine_TextCore_Text_TextGenerator.m_VertexBufferAutoSizeReduction");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_HtmlTag) == 0x30, "UnityEngine_TextCore_Text_TextGenerator.m_HtmlTag");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_HighlightState) == 0x38, "UnityEngine_TextCore_Text_TextGenerator.m_HighlightState");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_IsIgnoringAlignment) == 0x4c, "UnityEngine_TextCore_Text_TextGenerator.m_IsIgnoringAlignment");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_IsTextTruncated) == 0x4d, "UnityEngine_TextCore_Text_TextGenerator.m_IsTextTruncated");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_RectTransformCorners) == 0x50, "UnityEngine_TextCore_Text_TextGenerator.m_RectTransformCorners");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MarginWidth) == 0x58, "UnityEngine_TextCore_Text_TextGenerator.m_MarginWidth");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MarginHeight) == 0x5c, "UnityEngine_TextCore_Text_TextGenerator.m_MarginHeight");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_PreferredWidth) == 0x60, "UnityEngine_TextCore_Text_TextGenerator.m_PreferredWidth");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_PreferredHeight) == 0x64, "UnityEngine_TextCore_Text_TextGenerator.m_PreferredHeight");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_CurrentFontAsset) == 0x68, "UnityEngine_TextCore_Text_TextGenerator.m_CurrentFontAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_CurrentMaterial) == 0x70, "UnityEngine_TextCore_Text_TextGenerator.m_CurrentMaterial");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_CurrentMaterialIndex) == 0x78, "UnityEngine_TextCore_Text_TextGenerator.m_CurrentMaterialIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MaterialReferenceStack) == 0x80, "UnityEngine_TextCore_Text_TextGenerator.m_MaterialReferenceStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_Padding) == 0xd8, "UnityEngine_TextCore_Text_TextGenerator.m_Padding");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_CurrentSpriteAsset) == 0xe0, "UnityEngine_TextCore_Text_TextGenerator.m_CurrentSpriteAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_TotalCharacterCount) == 0xe8, "UnityEngine_TextCore_Text_TextGenerator.m_TotalCharacterCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_FontSize) == 0xec, "UnityEngine_TextCore_Text_TextGenerator.m_FontSize");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_FontScaleMultiplier) == 0xf0, "UnityEngine_TextCore_Text_TextGenerator.m_FontScaleMultiplier");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_CurrentFontSize) == 0xf4, "UnityEngine_TextCore_Text_TextGenerator.m_CurrentFontSize");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_SizeStack) == 0xf8, "UnityEngine_TextCore_Text_TextGenerator.m_SizeStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_TextStyleStacks) == 0x118, "UnityEngine_TextCore_Text_TextGenerator.m_TextStyleStacks");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_TextStyleStackDepth) == 0x120, "UnityEngine_TextCore_Text_TextGenerator.m_TextStyleStackDepth");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_FontStyleInternal) == 0x124, "UnityEngine_TextCore_Text_TextGenerator.m_FontStyleInternal");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_FontWeightInternal) == 0x134, "UnityEngine_TextCore_Text_TextGenerator.m_FontWeightInternal");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_LineJustification) == 0x158, "UnityEngine_TextCore_Text_TextGenerator.m_LineJustification");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_LineJustificationStack) == 0x160, "UnityEngine_TextCore_Text_TextGenerator.m_LineJustificationStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_BaselineOffset) == 0x180, "UnityEngine_TextCore_Text_TextGenerator.m_BaselineOffset");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_BaselineOffsetStack) == 0x188, "UnityEngine_TextCore_Text_TextGenerator.m_BaselineOffsetStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_FontColor32) == 0x1a8, "UnityEngine_TextCore_Text_TextGenerator.m_FontColor32");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_UnderlineColor) == 0x1b0, "UnityEngine_TextCore_Text_TextGenerator.m_UnderlineColor");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_ColorStack) == 0x1b8, "UnityEngine_TextCore_Text_TextGenerator.m_ColorStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_UnderlineColorStack) == 0x1d8, "UnityEngine_TextCore_Text_TextGenerator.m_UnderlineColorStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_StrikethroughColorStack) == 0x1f8, "UnityEngine_TextCore_Text_TextGenerator.m_StrikethroughColorStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_HighlightColorStack) == 0x218, "UnityEngine_TextCore_Text_TextGenerator.m_HighlightColorStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_HighlightStateStack) == 0x238, "UnityEngine_TextCore_Text_TextGenerator.m_HighlightStateStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_ItalicAngleStack) == 0x268, "UnityEngine_TextCore_Text_TextGenerator.m_ItalicAngleStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_ColorGradientPreset) == 0x288, "UnityEngine_TextCore_Text_TextGenerator.m_ColorGradientPreset");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_ColorGradientStack) == 0x290, "UnityEngine_TextCore_Text_TextGenerator.m_ColorGradientStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_ColorGradientPresetIsTinted) == 0x2b8, "UnityEngine_TextCore_Text_TextGenerator.m_ColorGradientPresetIsTinted");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_ActionStack) == 0x2c0, "UnityEngine_TextCore_Text_TextGenerator.m_ActionStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_LineOffset) == 0x2e0, "UnityEngine_TextCore_Text_TextGenerator.m_LineOffset");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_LineHeight) == 0x2e4, "UnityEngine_TextCore_Text_TextGenerator.m_LineHeight");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_IsDrivenLineSpacing) == 0x2e8, "UnityEngine_TextCore_Text_TextGenerator.m_IsDrivenLineSpacing");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_CSpacing) == 0x2ec, "UnityEngine_TextCore_Text_TextGenerator.m_CSpacing");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MonoSpacing) == 0x2f0, "UnityEngine_TextCore_Text_TextGenerator.m_MonoSpacing");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_DuoSpace) == 0x2f4, "UnityEngine_TextCore_Text_TextGenerator.m_DuoSpace");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_XAdvance) == 0x2f8, "UnityEngine_TextCore_Text_TextGenerator.m_XAdvance");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_TagLineIndent) == 0x2fc, "UnityEngine_TextCore_Text_TextGenerator.m_TagLineIndent");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_TagIndent) == 0x300, "UnityEngine_TextCore_Text_TextGenerator.m_TagIndent");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_IndentStack) == 0x308, "UnityEngine_TextCore_Text_TextGenerator.m_IndentStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_TagNoParsing) == 0x328, "UnityEngine_TextCore_Text_TextGenerator.m_TagNoParsing");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_CharacterCount) == 0x32c, "UnityEngine_TextCore_Text_TextGenerator.m_CharacterCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_FirstCharacterOfLine) == 0x330, "UnityEngine_TextCore_Text_TextGenerator.m_FirstCharacterOfLine");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_LastCharacterOfLine) == 0x334, "UnityEngine_TextCore_Text_TextGenerator.m_LastCharacterOfLine");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_FirstVisibleCharacterOfLine) == 0x338, "UnityEngine_TextCore_Text_TextGenerator.m_FirstVisibleCharacterOfLine");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_LastVisibleCharacterOfLine) == 0x33c, "UnityEngine_TextCore_Text_TextGenerator.m_LastVisibleCharacterOfLine");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MaxLineAscender) == 0x340, "UnityEngine_TextCore_Text_TextGenerator.m_MaxLineAscender");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MaxLineDescender) == 0x344, "UnityEngine_TextCore_Text_TextGenerator.m_MaxLineDescender");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_LineNumber) == 0x348, "UnityEngine_TextCore_Text_TextGenerator.m_LineNumber");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_LineVisibleCharacterCount) == 0x34c, "UnityEngine_TextCore_Text_TextGenerator.m_LineVisibleCharacterCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_LineVisibleSpaceCount) == 0x350, "UnityEngine_TextCore_Text_TextGenerator.m_LineVisibleSpaceCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_FirstOverflowCharacterIndex) == 0x354, "UnityEngine_TextCore_Text_TextGenerator.m_FirstOverflowCharacterIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MarginLeft) == 0x358, "UnityEngine_TextCore_Text_TextGenerator.m_MarginLeft");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MarginRight) == 0x35c, "UnityEngine_TextCore_Text_TextGenerator.m_MarginRight");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_Width) == 0x360, "UnityEngine_TextCore_Text_TextGenerator.m_Width");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MeshExtents) == 0x364, "UnityEngine_TextCore_Text_TextGenerator.m_MeshExtents");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MaxCapHeight) == 0x374, "UnityEngine_TextCore_Text_TextGenerator.m_MaxCapHeight");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MaxAscender) == 0x378, "UnityEngine_TextCore_Text_TextGenerator.m_MaxAscender");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MaxDescender) == 0x37c, "UnityEngine_TextCore_Text_TextGenerator.m_MaxDescender");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_IsNonBreakingSpace) == 0x380, "UnityEngine_TextCore_Text_TextGenerator.m_IsNonBreakingSpace");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_SavedWordWrapState) == 0x388, "UnityEngine_TextCore_Text_TextGenerator.m_SavedWordWrapState");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_SavedLineState) == 0x720, "UnityEngine_TextCore_Text_TextGenerator.m_SavedLineState");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_SavedEllipsisState) == 0xab8, "UnityEngine_TextCore_Text_TextGenerator.m_SavedEllipsisState");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_SavedLastValidState) == 0xe50, "UnityEngine_TextCore_Text_TextGenerator.m_SavedLastValidState");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_SavedSoftLineBreakState) == 0x11e8, "UnityEngine_TextCore_Text_TextGenerator.m_SavedSoftLineBreakState");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_TextElementType) == 0x1580, "UnityEngine_TextCore_Text_TextGenerator.m_TextElementType");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_SpriteColor) == 0x1588, "UnityEngine_TextCore_Text_TextGenerator.m_SpriteColor");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_CachedTextElement) == 0x1590, "UnityEngine_TextCore_Text_TextGenerator.m_CachedTextElement");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_HighlightColor) == 0x1598, "UnityEngine_TextCore_Text_TextGenerator.m_HighlightColor");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MaxFontSize) == 0x15a0, "UnityEngine_TextCore_Text_TextGenerator.m_MaxFontSize");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MinFontSize) == 0x15a4, "UnityEngine_TextCore_Text_TextGenerator.m_MinFontSize");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_AutoSizeIterationCount) == 0x15a8, "UnityEngine_TextCore_Text_TextGenerator.m_AutoSizeIterationCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_AutoSizeMaxIterationCount) == 0x15ac, "UnityEngine_TextCore_Text_TextGenerator.m_AutoSizeMaxIterationCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_StartOfLineAscender) == 0x15b0, "UnityEngine_TextCore_Text_TextGenerator.m_StartOfLineAscender");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_LineSpacingDelta) == 0x15b4, "UnityEngine_TextCore_Text_TextGenerator.m_LineSpacingDelta");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MaterialReferences) == 0x15b8, "UnityEngine_TextCore_Text_TextGenerator.m_MaterialReferences");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_SpriteCount) == 0x15c0, "UnityEngine_TextCore_Text_TextGenerator.m_SpriteCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_StyleStack) == 0x15c8, "UnityEngine_TextCore_Text_TextGenerator.m_StyleStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_EllipsisInsertionCandidateStack) == 0x15e8, "UnityEngine_TextCore_Text_TextGenerator.m_EllipsisInsertionCandidateStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_SpriteAnimationId) == 0x19a0, "UnityEngine_TextCore_Text_TextGenerator.m_SpriteAnimationId");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_ItalicAngle) == 0x19a4, "UnityEngine_TextCore_Text_TextGenerator.m_ItalicAngle");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_FXScale) == 0x19a8, "UnityEngine_TextCore_Text_TextGenerator.m_FXScale");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_FXRotation) == 0x19b4, "UnityEngine_TextCore_Text_TextGenerator.m_FXRotation");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_LastBaseGlyphIndex) == 0x19c4, "UnityEngine_TextCore_Text_TextGenerator.m_LastBaseGlyphIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_PageAscender) == 0x19c8, "UnityEngine_TextCore_Text_TextGenerator.m_PageAscender");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_XmlAttribute) == 0x19d0, "UnityEngine_TextCore_Text_TextGenerator.m_XmlAttribute");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_AttributeParameterValues) == 0x19d8, "UnityEngine_TextCore_Text_TextGenerator.m_AttributeParameterValues");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_MaterialReferenceIndexLookup) == 0x19e0, "UnityEngine_TextCore_Text_TextGenerator.m_MaterialReferenceIndexLookup");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_IsCalculatingPreferredValues) == 0x19e8, "UnityEngine_TextCore_Text_TextGenerator.m_IsCalculatingPreferredValues");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_TintSprite) == 0x19e9, "UnityEngine_TextCore_Text_TextGenerator.m_TintSprite");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_Ellipsis) == 0x19f0, "UnityEngine_TextCore_Text_TextGenerator.m_Ellipsis");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_Underline) == 0x1a10, "UnityEngine_TextCore_Text_TextGenerator.m_Underline");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerator, m_InternalTextElementInfo) == 0x1a30, "UnityEngine_TextCore_Text_TextGenerator.m_InternalTextElementInfo");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_FontAsset;
-struct TMPro_TMP_SpriteAsset;
-struct UnityEngine_Material;
-
+#pragma pack(push, 1)
 struct TMPro_MaterialReference {
     int32_t index;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::TMPro_TMP_FontAsset* fontAsset;  // 0x8
-    ::pha::game::TMPro_TMP_SpriteAsset* spriteAsset;  // 0x10
-    ::pha::game::UnityEngine_Material* material;  // 0x18
+    Il2CppObject* fontAsset;  // 0x8
+    Il2CppObject* spriteAsset;  // 0x10
+    Il2CppObject* material;  // 0x18
     bool isDefaultMaterial;  // 0x20
     bool isFallbackMaterial;  // 0x21
     uint8_t _pad_0x22[0x6];
-    ::pha::game::UnityEngine_Material* fallbackMaterial;  // 0x28
+    Il2CppObject* fallbackMaterial;  // 0x28
     float padding;  // 0x30
     int32_t referenceCount;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.MaterialReference");
+        return klass;
+    }
+    static bool Contains(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_MaterialReference) == 0x38, "sizeof(TMPro_MaterialReference)");
+static_assert(offsetof(TMPro_MaterialReference, index) == 0x0, "TMPro_MaterialReference.index");
+static_assert(offsetof(TMPro_MaterialReference, fontAsset) == 0x8, "TMPro_MaterialReference.fontAsset");
+static_assert(offsetof(TMPro_MaterialReference, spriteAsset) == 0x10, "TMPro_MaterialReference.spriteAsset");
+static_assert(offsetof(TMPro_MaterialReference, material) == 0x18, "TMPro_MaterialReference.material");
+static_assert(offsetof(TMPro_MaterialReference, isDefaultMaterial) == 0x20, "TMPro_MaterialReference.isDefaultMaterial");
+static_assert(offsetof(TMPro_MaterialReference, isFallbackMaterial) == 0x21, "TMPro_MaterialReference.isFallbackMaterial");
+static_assert(offsetof(TMPro_MaterialReference, fallbackMaterial) == 0x28, "TMPro_MaterialReference.fallbackMaterial");
+static_assert(offsetof(TMPro_MaterialReference, padding) == 0x30, "TMPro_MaterialReference.padding");
+static_assert(offsetof(TMPro_MaterialReference, referenceCount) == 0x34, "TMPro_MaterialReference.referenceCount");
 
 }  // namespace pha::game

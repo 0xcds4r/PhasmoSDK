@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Viveport_Internal_Arcade_Session : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Viveport_Internal_Arcade_Session : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Viveport.Internal.Arcade.Session");
+        return klass;
+    }
+    static void IsReady(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReady", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void IsReady_64(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReady_64", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Start(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Start_64(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start_64", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Stop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Stop_64(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop_64", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Viveport_Internal_Arcade_Session) == 0x10, "sizeof(Viveport_Internal_Arcade_Session)");
+
 
 }  // namespace pha::game

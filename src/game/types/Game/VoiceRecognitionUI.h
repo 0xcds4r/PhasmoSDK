@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,106 +29,43 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct GamepadButton;
-struct UnityEngine_Canvas;
-struct UnityEngine_UI_Image;
 struct VoiceRecognitionUIButton;
-struct VoiceRecognitionUI_PageChangedEvent;
-struct VoiceRecognitionUI_QuestionPhraseRecognisedEvent;
-struct VoiceRecognitionUI_VRUIButton;
-struct VoiceRecognitionUI_WishPhraseRecognisedEvent;
 
+#pragma pack(push, 1)
 struct VoiceRecognitionUI : ::pha::unity::MonoBehaviour {
     ::pha::game::VoiceRecognitionUIButton* button1;  // 0x20
     ::pha::game::VoiceRecognitionUIButton* button2;  // 0x28
     ::pha::game::VoiceRecognitionUIButton* button3;  // 0x30
     ::pha::game::VoiceRecognitionUIButton* button4;  // 0x38
-    ::pha::unity::GameObject* layoutGroup;  // 0x40
-    ::pha::game::UnityEngine_UI_Image* backgroundImage;  // 0x48
-    Il2CppArray<::pha::game::GamepadButton*>* gamepadButtons;  // 0x50
-    ::pha::game::VoiceRecognitionUI_QuestionPhraseRecognisedEvent* OnQuestionPhraseRecognised;  // 0x58
-    ::pha::game::VoiceRecognitionUI_WishPhraseRecognisedEvent* OnWishPhraseRecognised;  // 0x60
-    ::pha::game::VoiceRecognitionUI_PageChangedEvent* OnPageChanged;  // 0x68
-    uint8_t _pad_0x70[0x4];
-    bool canClick;  // 0x74
-    uint8_t _pad_0x75[0x3];
-    float delayTime;  // 0x78
-    bool canClickImmediately;  // 0x7c
+    Il2CppObject* layoutGroup;  // 0x40
+    Il2CppObject* backgroundImage;  // 0x48
+    ::pha::game::GamepadButton* gamepadButtons;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    int32_t field_78;  // 0x78
+    bool field_7c;  // 0x7c
     uint8_t _pad_0x7d[0x3];
-    float immediateClickDelayTime;  // 0x80
-    uint8_t _pad_0x84[0x4];
-    ::pha::game::UnityEngine_Canvas* canvas;  // 0x88
+    float field_80;  // 0x80
+    bool field_84;  // 0x84
+    uint8_t _pad_0x85[0x3];
+    float field_88;  // 0x88
+    uint8_t _pad_0x8c[0x4];
+    Il2CppObject* canvas;  // 0x90
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VoiceRecognitionUI");
         return klass;
     }
-    static bool GetStatic_isActive() {
-        return StaticClass().GetStaticField<bool>("isActive");
-    }
-    bool IsActive() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ChangePage(::pha::game::VoiceRecognitionUI_VRUIButton* a0, ::pha::game::VoiceRecognitionUI_VRUIButton* a1, ::pha::game::VoiceRecognitionUI_VRUIButton* a2, ::pha::game::VoiceRecognitionUI_VRUIButton* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangePage", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    void ButtonClick(::pha::game::Question_QuestionType a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("ButtonClick", {"Question.QuestionType", "System.Int32"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void ButtonClick(::pha::game::Wish_WishType a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("ButtonClick", {"Wish.WishType", "System.Int32"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void ToggleUI(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleUI", 1);
+    void SetCurrentPageWithoutNotify(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentPageWithoutNotify", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StartDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartDelay", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StartSmallDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartSmallDelay", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SkipDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SkipDelay", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -140,7 +78,64 @@ struct VoiceRecognitionUI : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<int32_t>(this);
     }
+    void ToggleUI(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleUI", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ChangePage(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangePage", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SkipDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipDelay", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ToggleUIEventCallback(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleUIEventCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static ::pha::game::VoiceRecognitionUI* GetActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::VoiceRecognitionUI*>();
+    }
+    static bool IsAnyActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAnyActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VoiceRecognitionUI, button1) == 0x20, "VoiceRecognitionUI.button1");
 static_assert(offsetof(VoiceRecognitionUI, button2) == 0x28, "VoiceRecognitionUI.button2");
@@ -149,14 +144,15 @@ static_assert(offsetof(VoiceRecognitionUI, button4) == 0x38, "VoiceRecognitionUI
 static_assert(offsetof(VoiceRecognitionUI, layoutGroup) == 0x40, "VoiceRecognitionUI.layoutGroup");
 static_assert(offsetof(VoiceRecognitionUI, backgroundImage) == 0x48, "VoiceRecognitionUI.backgroundImage");
 static_assert(offsetof(VoiceRecognitionUI, gamepadButtons) == 0x50, "VoiceRecognitionUI.gamepadButtons");
-static_assert(offsetof(VoiceRecognitionUI, OnQuestionPhraseRecognised) == 0x58, "VoiceRecognitionUI.OnQuestionPhraseRecognised");
-static_assert(offsetof(VoiceRecognitionUI, OnWishPhraseRecognised) == 0x60, "VoiceRecognitionUI.OnWishPhraseRecognised");
-static_assert(offsetof(VoiceRecognitionUI, OnPageChanged) == 0x68, "VoiceRecognitionUI.OnPageChanged");
-static_assert(offsetof(VoiceRecognitionUI, canClick) == 0x74, "VoiceRecognitionUI.canClick");
-static_assert(offsetof(VoiceRecognitionUI, delayTime) == 0x78, "VoiceRecognitionUI.delayTime");
-static_assert(offsetof(VoiceRecognitionUI, canClickImmediately) == 0x7c, "VoiceRecognitionUI.canClickImmediately");
-static_assert(offsetof(VoiceRecognitionUI, immediateClickDelayTime) == 0x80, "VoiceRecognitionUI.immediateClickDelayTime");
-static_assert(offsetof(VoiceRecognitionUI, canvas) == 0x88, "VoiceRecognitionUI.canvas");
-static_assert(sizeof(VoiceRecognitionUI) == 0x90, "sizeof(VoiceRecognitionUI)");
+static_assert(offsetof(VoiceRecognitionUI, field_58) == 0x58, "VoiceRecognitionUI.field_58");
+static_assert(offsetof(VoiceRecognitionUI, field_60) == 0x60, "VoiceRecognitionUI.field_60");
+static_assert(offsetof(VoiceRecognitionUI, field_68) == 0x68, "VoiceRecognitionUI.field_68");
+static_assert(offsetof(VoiceRecognitionUI, field_70) == 0x70, "VoiceRecognitionUI.field_70");
+static_assert(offsetof(VoiceRecognitionUI, field_78) == 0x78, "VoiceRecognitionUI.field_78");
+static_assert(offsetof(VoiceRecognitionUI, field_7c) == 0x7c, "VoiceRecognitionUI.field_7c");
+static_assert(offsetof(VoiceRecognitionUI, field_80) == 0x80, "VoiceRecognitionUI.field_80");
+static_assert(offsetof(VoiceRecognitionUI, field_84) == 0x84, "VoiceRecognitionUI.field_84");
+static_assert(offsetof(VoiceRecognitionUI, field_88) == 0x88, "VoiceRecognitionUI.field_88");
+static_assert(offsetof(VoiceRecognitionUI, canvas) == 0x90, "VoiceRecognitionUI.canvas");
 
 }  // namespace pha::game

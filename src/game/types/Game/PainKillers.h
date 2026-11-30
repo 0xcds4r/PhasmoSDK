@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioClip;
+struct Player;
 
+#pragma pack(push, 1)
 struct PainKillers : ::pha::game::Equipment {
-    ::pha::game::UnityEngine_AudioClip* audioClip;  // 0x170
-    int32_t restorationTime;  // 0x178
+    Il2CppObject* audioClip;  // 0x3d8
+    int32_t restorationTime;  // 0x3e0
+    bool deactivateOnUse;  // 0x3e4
+    uint8_t _pad_0x3e5[0x3];
+    Il2CppObject* field_3e8;  // 0x3e8
+    Il2CppObject* field_3f0;  // 0x3f0
+    uint8_t _pad_0x3f8[0x4];
+    Il2CppObject* field_3fc;  // 0x3fc
+    uint8_t _pad_0x404[0x8];
+    bool field_40c;  // 0x40c
+    uint8_t _pad_0x40d[0x3];
+    ::pha::game::Player* field_410;  // 0x410
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PainKillers");
         return klass;
     }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+    void EndOfAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndOfAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
         if (!method) {
             return;
         }
@@ -52,11 +71,37 @@ struct PainKillers : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    uint8_t _tail_0x17c[0x4];
+    void UseAnimationNetwork(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationNetwork", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void VFXAnimationEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VFXAnimationEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(PainKillers, audioClip) == 0x170, "PainKillers.audioClip");
-static_assert(offsetof(PainKillers, restorationTime) == 0x178, "PainKillers.restorationTime");
-static_assert(sizeof(PainKillers) == 0x180, "sizeof(PainKillers)");
+static_assert(offsetof(PainKillers, audioClip) == 0x3d8, "PainKillers.audioClip");
+static_assert(offsetof(PainKillers, restorationTime) == 0x3e0, "PainKillers.restorationTime");
+static_assert(offsetof(PainKillers, deactivateOnUse) == 0x3e4, "PainKillers.deactivateOnUse");
+static_assert(offsetof(PainKillers, field_3e8) == 0x3e8, "PainKillers.field_3e8");
+static_assert(offsetof(PainKillers, field_3f0) == 0x3f0, "PainKillers.field_3f0");
+static_assert(offsetof(PainKillers, field_3fc) == 0x3fc, "PainKillers.field_3fc");
+static_assert(offsetof(PainKillers, field_40c) == 0x40c, "PainKillers.field_40c");
+static_assert(offsetof(PainKillers, field_410) == 0x410, "PainKillers.field_410");
 
 }  // namespace pha::game

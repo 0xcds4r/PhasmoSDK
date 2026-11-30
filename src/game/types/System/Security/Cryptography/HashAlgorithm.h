@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,195 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_HashAlgorithm : ::pha::il2cpp::Il2CppObject {
+struct Stream;
+
+#pragma pack(push, 1)
+struct System_Security_Cryptography_HashAlgorithm : ::pha::il2cpp::Il2CppObject {
     bool _disposed;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t HashSizeValue;  // 0x14
-    Il2CppArray<uint8_t>* HashValue;  // 0x18
+    uint8_t HashValue;  // 0x18
+    uint8_t _pad_0x19[0x7];
     int32_t State;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.HashAlgorithm");
+        return klass;
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Create(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    int32_t get_HashSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HashSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t get_Hash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Hash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t ComputeHash(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ComputeHash", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    bool TryComputeHash(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryComputeHash", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    uint8_t ComputeHash(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeHash", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
+    uint8_t ComputeHash(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ComputeHash", {"Stream"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t CaptureHashCodeAndReinitialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CaptureHashCodeAndReinitialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_InputBlockSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InputBlockSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_OutputBlockSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OutputBlockSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_CanTransformMultipleBlocks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanTransformMultipleBlocks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanReuseTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanReuseTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t TransformBlock(uint8_t a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransformBlock", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    uint8_t TransformFinalBlock(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransformFinalBlock", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
+    void ValidateTransformBlock(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateTransformBlock", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void HashCore(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashCore", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t HashFinal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashFinal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HashCore(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashCore", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryHashFinal(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryHashFinal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_HashAlgorithm) == 0x28, "sizeof(System_Security_Cryptography_HashAlgorithm)");
+static_assert(offsetof(System_Security_Cryptography_HashAlgorithm, _disposed) == 0x10, "System_Security_Cryptography_HashAlgorithm._disposed");
+static_assert(offsetof(System_Security_Cryptography_HashAlgorithm, HashSizeValue) == 0x14, "System_Security_Cryptography_HashAlgorithm.HashSizeValue");
+static_assert(offsetof(System_Security_Cryptography_HashAlgorithm, HashValue) == 0x18, "System_Security_Cryptography_HashAlgorithm.HashValue");
+static_assert(offsetof(System_Security_Cryptography_HashAlgorithm, State) == 0x20, "System_Security_Cryptography_HashAlgorithm.State");
 
 }  // namespace pha::game

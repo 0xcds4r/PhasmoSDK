@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_ProfilerStatsUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ProfilerStats_ProfilerStatsUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.ProfilerStatsUtils");
+        return klass;
+    }
+    static void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static double GetProfilerValueAsMb(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProfilerValueAsMb", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0);
+    }
+    static double GetProfilerValueAsMs(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProfilerValueAsMs", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0);
+    }
+    static double GetProfilerNiceValue(int64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProfilerNiceValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1);
+    }
+    static double GetFrameTimingNiceValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFrameTimingNiceValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1);
+    }
+    static Il2CppObject* GetAllProfilerRecorderDescriptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllProfilerRecorderDescriptions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetStatInfoDescriptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStatInfoDescriptions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool TryGetRecorderDescription(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetRecorderDescription", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* GetCustomStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomStats", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetAvailableStats(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAvailableStats", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetAvailableStatsCategorized(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAvailableStatsCategorized", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* GetStatUnitSuffix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStatUnitSuffix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetSerializationPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSerializationPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static uint16_t GetProfilerCategory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProfilerCategory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint16_t>(a0);
+    }
+    static Il2CppObject* GetAllProfilerCategories() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllProfilerCategories", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_ProfilerStatsUtils) == 0x10, "sizeof(ProfilerStats_ProfilerStatsUtils)");
+
 
 }  // namespace pha::game

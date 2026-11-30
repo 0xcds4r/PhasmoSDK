@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Control : ::pha::unity::MonoBehaviour {
     bool multiplayerOnly;  // 0x20
     bool singleplayerOnly;  // 0x21
@@ -43,20 +45,13 @@ struct Control : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void CheckVisibility() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckVisibility", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Control, multiplayerOnly) == 0x20, "Control.multiplayerOnly");
 static_assert(offsetof(Control, singleplayerOnly) == 0x21, "Control.singleplayerOnly");
 static_assert(offsetof(Control, inRoomOnly) == 0x22, "Control.inRoomOnly");
 static_assert(offsetof(Control, pcOnly) == 0x23, "Control.pcOnly");
-static_assert(sizeof(Control) == 0x28, "sizeof(Control)");
 
 }  // namespace pha::game

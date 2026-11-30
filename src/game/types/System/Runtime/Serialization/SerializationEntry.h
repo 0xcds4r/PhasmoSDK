@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_Serialization_SerializationEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _name;  // 0x10
-    Il2CppObject* _value;  // 0x18
-    ::pha::game::System_Type* _type;  // 0x20
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_SerializationEntry {
+    Il2CppString* _name;  // 0x0
+    Il2CppObject* _value;  // 0x8
+    Il2CppObject* _type;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.SerializationEntry");
+        return klass;
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_SerializationEntry) == 0x28, "sizeof(System_Runtime_Serialization_SerializationEntry)");
+static_assert(offsetof(System_Runtime_Serialization_SerializationEntry, _name) == 0x0, "System_Runtime_Serialization_SerializationEntry._name");
+static_assert(offsetof(System_Runtime_Serialization_SerializationEntry, _value) == 0x8, "System_Runtime_Serialization_SerializationEntry._value");
+static_assert(offsetof(System_Runtime_Serialization_SerializationEntry, _type) == 0x10, "System_Runtime_Serialization_SerializationEntry._type");
 
 }  // namespace pha::game

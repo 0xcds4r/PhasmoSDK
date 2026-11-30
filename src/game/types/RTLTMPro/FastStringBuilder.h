@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,170 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RTLTMPro_FastStringBuilder : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct RTLTMPro_FastStringBuilder : ::pha::il2cpp::Il2CppObject {
     int32_t length;  // 0x10
     uint8_t _pad_0x14[0x4];
-    Il2CppArray<int32_t>* array;  // 0x18
+    int32_t array;  // 0x18
+    uint8_t _pad_0x1c[0x4];
     int32_t capacity;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RTLTMPro.FastStringBuilder");
+        return klass;
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Length(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Length", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* op_Implicit(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    int32_t Get(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Set(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Append(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Append(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Insert(int32_t a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Insert(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Insert", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveAll(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Remove(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Reverse(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reverse", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Reverse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reverse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Substring(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Substring", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToDebugString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDebugString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Replace(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Replace", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnsureCapacity(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureCapacity", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void Copy(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RTLTMPro_FastStringBuilder) == 0x28, "sizeof(RTLTMPro_FastStringBuilder)");
+static_assert(offsetof(RTLTMPro_FastStringBuilder, length) == 0x10, "RTLTMPro_FastStringBuilder.length");
+static_assert(offsetof(RTLTMPro_FastStringBuilder, array) == 0x18, "RTLTMPro_FastStringBuilder.array");
+static_assert(offsetof(RTLTMPro_FastStringBuilder, capacity) == 0x20, "RTLTMPro_FastStringBuilder.capacity");
 
 }  // namespace pha::game

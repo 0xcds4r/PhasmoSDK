@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,32 +28,199 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataExpression;
-struct System_Data_DataTable;
-struct System_Data_ExpressionNode;
-struct System_Data_Index;
-struct System_Data_IndexField;
-struct System_Data_Select_ColumnInfo;
+struct Select_ColumnInfo;
 
-struct alignas(8) System_Data_Select : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataTable* _table;  // 0x10
-    Il2CppArray<::pha::game::System_Data_IndexField*>* _indexFields;  // 0x18
-    int32_t _recordStates;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Data_DataExpression* _rowFilter;  // 0x28
-    ::pha::game::System_Data_ExpressionNode* _expression;  // 0x30
-    ::pha::game::System_Data_Index* _index;  // 0x38
-    Il2CppArray<int32_t>* _records;  // 0x40
+#pragma pack(push, 1)
+struct System_Data_Select : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _table;  // 0x10
+    Il2CppObject* _indexFields;  // 0x18
+    Il2CppObject* _recordStates;  // 0x20
+    Il2CppObject* _rowFilter;  // 0x28
+    Il2CppObject* _expression;  // 0x30
+    Il2CppObject* _index;  // 0x38
+    int32_t _records;  // 0x40
+    uint8_t _pad_0x44[0x4];
     int32_t _recordCount;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_Data_ExpressionNode* _linearExpression;  // 0x50
+    Il2CppObject* _linearExpression;  // 0x50
     bool _candidatesForBinarySearch;  // 0x58
     uint8_t _pad_0x59[0x7];
-    Il2CppArray<::pha::game::System_Data_Select_ColumnInfo*>* _candidateColumns;  // 0x60
+    ::pha::game::Select_ColumnInfo* _candidateColumns;  // 0x60
     int32_t _nCandidates;  // 0x68
     int32_t _matchedCandidates;  // 0x6c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Select");
+        return klass;
+    }
+    bool IsSupportedOperator(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSupportedOperator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void AnalyzeExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AnalyzeExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CompareSortIndexDesc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareSortIndexDesc", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool FindSortIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSortIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t CompareClosestCandidateIndexDesc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareClosestCandidateIndexDesc", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool FindClosestCandidateIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindClosestCandidateIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InitCandidateColumns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitCandidateColumns", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateIndex", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsOperatorIn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOperatorIn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void BuildLinearExpression() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildLinearExpression", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SelectRows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectRows", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetRows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRows", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool AcceptRecord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcceptRecord", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t Eval(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t Evaluate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Evaluate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t FindFirstMatchingRecord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindFirstMatchingRecord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t FindLastMatchingRecord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindLastMatchingRecord", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetBinaryFilteredRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBinaryFilteredRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetLinearFilteredRecords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLinearFilteredRecords", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetLinearFilteredRows(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLinearFilteredRows", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t CompareRecords(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareRecords", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void Sort(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sort", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Select) == 0x70, "sizeof(System_Data_Select)");
+static_assert(offsetof(System_Data_Select, _table) == 0x10, "System_Data_Select._table");
+static_assert(offsetof(System_Data_Select, _indexFields) == 0x18, "System_Data_Select._indexFields");
+static_assert(offsetof(System_Data_Select, _recordStates) == 0x20, "System_Data_Select._recordStates");
+static_assert(offsetof(System_Data_Select, _rowFilter) == 0x28, "System_Data_Select._rowFilter");
+static_assert(offsetof(System_Data_Select, _expression) == 0x30, "System_Data_Select._expression");
+static_assert(offsetof(System_Data_Select, _index) == 0x38, "System_Data_Select._index");
+static_assert(offsetof(System_Data_Select, _records) == 0x40, "System_Data_Select._records");
+static_assert(offsetof(System_Data_Select, _recordCount) == 0x48, "System_Data_Select._recordCount");
+static_assert(offsetof(System_Data_Select, _linearExpression) == 0x50, "System_Data_Select._linearExpression");
+static_assert(offsetof(System_Data_Select, _candidatesForBinarySearch) == 0x58, "System_Data_Select._candidatesForBinarySearch");
+static_assert(offsetof(System_Data_Select, _candidateColumns) == 0x60, "System_Data_Select._candidateColumns");
+static_assert(offsetof(System_Data_Select, _nCandidates) == 0x68, "System_Data_Select._nCandidates");
+static_assert(offsetof(System_Data_Select, _matchedCandidates) == 0x6c, "System_Data_Select._matchedCandidates");
 
 }  // namespace pha::game

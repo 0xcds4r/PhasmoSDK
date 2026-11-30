@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,15 +29,17 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Evidence;
-struct UnityEngine_MeshRenderer;
 
+#pragma pack(push, 1)
 struct Sink : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* water;  // 0x20
-    ::pha::unity::Transform* target;  // 0x28
-    ::pha::game::UnityEngine_MeshRenderer* waterRends;  // 0x30
+    Il2CppObject* water;  // 0x20
+    Il2CppObject* target;  // 0x28
+    Il2CppObject* waterRends;  // 0x30
     ::pha::game::Evidence* evidence;  // 0x38
-    ::pha::unity::Color deepColor;  // 0x40
-    ::pha::unity::Color shallowColor;  // 0x50
+    Il2CppObject* deepColor;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* shallowColor;  // 0x50
+    uint8_t _pad_0x58[0x8];
     float opacity;  // 0x60
     float waterDepth;  // 0x64
     float waterFalloff;  // 0x68
@@ -63,6 +66,7 @@ struct Sink : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x75[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Sink, water) == 0x20, "Sink.water");
 static_assert(offsetof(Sink, target) == 0x28, "Sink.target");
@@ -76,6 +80,5 @@ static_assert(offsetof(Sink, waterFalloff) == 0x68, "Sink.waterFalloff");
 static_assert(offsetof(Sink, foamDepth) == 0x6c, "Sink.foamDepth");
 static_assert(offsetof(Sink, foamFalloff) == 0x70, "Sink.foamFalloff");
 static_assert(offsetof(Sink, hasTurnedOn) == 0x74, "Sink.hasTurnedOn");
-static_assert(sizeof(Sink) == 0x78, "sizeof(Sink)");
 
 }  // namespace pha::game

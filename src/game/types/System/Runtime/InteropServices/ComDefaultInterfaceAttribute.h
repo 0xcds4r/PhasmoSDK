@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_InteropServices_ComDefaultInterfaceAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_Type* _val;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_InteropServices_ComDefaultInterfaceAttribute : ::pha::game::System_Attribute {
+    Il2CppObject* _val;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.InteropServices.ComDefaultInterfaceAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_InteropServices_ComDefaultInterfaceAttribute) == 0x18, "sizeof(System_Runtime_InteropServices_ComDefaultInterfaceAttribute)");
+static_assert(offsetof(System_Runtime_InteropServices_ComDefaultInterfaceAttribute, _val) == 0x10, "System_Runtime_InteropServices_ComDefaultInterfaceAttribute._val");
 
 }  // namespace pha::game

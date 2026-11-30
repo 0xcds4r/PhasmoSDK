@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,109 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Serialization_UnreferencedObjectEventHandler;
-struct System_Xml_Serialization_XmlAttributeEventHandler;
-struct System_Xml_Serialization_XmlElementEventHandler;
-struct System_Xml_Serialization_XmlMapping;
-struct System_Xml_Serialization_XmlNodeEventHandler;
-struct System_Xml_Serialization_XmlSerializer_SerializerData;
+struct Stream;
+struct XmlSerializer_SerializerData;
 
-struct alignas(8) System_Xml_Serialization_XmlSerializer : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlSerializer : ::pha::il2cpp::Il2CppObject {
     bool customSerializer;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Xml_Serialization_XmlMapping* typeMapping;  // 0x18
-    ::pha::game::System_Xml_Serialization_XmlSerializer_SerializerData* serializerData;  // 0x20
-    ::pha::game::System_Xml_Serialization_UnreferencedObjectEventHandler* onUnreferencedObject;  // 0x28
-    ::pha::game::System_Xml_Serialization_XmlAttributeEventHandler* onUnknownAttribute;  // 0x30
-    ::pha::game::System_Xml_Serialization_XmlElementEventHandler* onUnknownElement;  // 0x38
-    ::pha::game::System_Xml_Serialization_XmlNodeEventHandler* onUnknownNode;  // 0x40
+    Il2CppObject* typeMapping;  // 0x18
+    ::pha::game::XmlSerializer_SerializerData* serializerData;  // 0x20
+    Il2CppObject* onUnreferencedObject;  // 0x28
+    Il2CppObject* onUnknownAttribute;  // 0x30
+    Il2CppObject* onUnknownElement;  // 0x38
+    Il2CppObject* onUnknownNode;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlSerializer");
+        return klass;
+    }
+    Il2CppObject* get_Mapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Mapping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnUnknownAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUnknownAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnUnknownElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUnknownElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnUnknownNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUnknownNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnUnreferencedObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUnreferencedObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateReader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateReader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateWriter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWriter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Deserialize(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Deserialize", {"Stream"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Serialize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* CreateWriter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWriter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateReader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateReader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlSerializer) == 0x48, "sizeof(System_Xml_Serialization_XmlSerializer)");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializer, customSerializer) == 0x10, "System_Xml_Serialization_XmlSerializer.customSerializer");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializer, typeMapping) == 0x18, "System_Xml_Serialization_XmlSerializer.typeMapping");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializer, serializerData) == 0x20, "System_Xml_Serialization_XmlSerializer.serializerData");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializer, onUnreferencedObject) == 0x28, "System_Xml_Serialization_XmlSerializer.onUnreferencedObject");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializer, onUnknownAttribute) == 0x30, "System_Xml_Serialization_XmlSerializer.onUnknownAttribute");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializer, onUnknownElement) == 0x38, "System_Xml_Serialization_XmlSerializer.onUnknownElement");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializer, onUnknownNode) == 0x40, "System_Xml_Serialization_XmlSerializer.onUnknownNode");
 
 }  // namespace pha::game

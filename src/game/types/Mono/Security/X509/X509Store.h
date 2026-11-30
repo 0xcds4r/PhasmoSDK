@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_X509_X509CertificateCollection;
-struct System_Collections_ArrayList;
-
-struct alignas(8) Mono_Security_X509_X509Store : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _storePath;  // 0x10
-    ::pha::game::Mono_Security_X509_X509CertificateCollection* _certificates;  // 0x18
-    ::pha::game::System_Collections_ArrayList* _crls;  // 0x20
+#pragma pack(push, 1)
+struct Mono_Security_X509_X509Store : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _storePath;  // 0x10
+    Il2CppObject* _certificates;  // 0x18
+    Il2CppObject* _crls;  // 0x20
     bool _crl;  // 0x28
     bool _newFormat;  // 0x29
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.X509.X509Store");
+        return klass;
+    }
+    Il2CppObject* get_Certificates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Certificates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Crls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Crls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t Load(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Load", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    Il2CppObject* LoadCertificate(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadCertificate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* LoadCrl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadCrl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool CheckStore(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckStore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* BuildCertificatesCollection(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildCertificatesCollection", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BuildCrlsCollection(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildCrlsCollection", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
     uint8_t _tail_0x2a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_X509_X509Store) == 0x30, "sizeof(Mono_Security_X509_X509Store)");
+static_assert(offsetof(Mono_Security_X509_X509Store, _storePath) == 0x10, "Mono_Security_X509_X509Store._storePath");
+static_assert(offsetof(Mono_Security_X509_X509Store, _certificates) == 0x18, "Mono_Security_X509_X509Store._certificates");
+static_assert(offsetof(Mono_Security_X509_X509Store, _crls) == 0x20, "Mono_Security_X509_X509Store._crls");
+static_assert(offsetof(Mono_Security_X509_X509Store, _crl) == 0x28, "Mono_Security_X509_X509Store._crl");
+static_assert(offsetof(Mono_Security_X509_X509Store, _newFormat) == 0x29, "Mono_Security_X509_X509Store._newFormat");
 
 }  // namespace pha::game

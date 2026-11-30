@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_PersistentCall_;
-
-struct alignas(8) UnityEngine_Events_PersistentCallGroup : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_PersistentCall_* m_Calls;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Events_PersistentCallGroup : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Calls;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Events.PersistentCallGroup");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Initialize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Events_PersistentCallGroup) == 0x18, "sizeof(UnityEngine_Events_PersistentCallGroup)");
+static_assert(offsetof(UnityEngine_Events_PersistentCallGroup, m_Calls) == 0x10, "UnityEngine_Events_PersistentCallGroup.m_Calls");
 
 }  // namespace pha::game

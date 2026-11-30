@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/Inputs/Simulation/Hands/HandExpressionName.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_XRSimulatedHandState {
-    ::pha::unity::Vector3 _position_k__BackingField;  // 0x0
-    ::pha::unity::Quaternion _rotation_k__BackingField;  // 0xc
-    ::pha::unity::Vector3 _euler_k__BackingField;  // 0x1c
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionName _expressionName_k__BackingField;  // 0x28
+    Il2CppObject* _position_k__BackingField;  // 0x0
+    Il2CppObject* _rotation_k__BackingField;  // 0x8
+    Il2CppObject* _euler_k__BackingField;  // 0x10
+    bool _isTracked_k__BackingField;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    Il2CppObject* _expressionName_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation.Hands.XRSimulatedHandState");
+        return klass;
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_euler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_euler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_euler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_euler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isTracked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTracked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isTracked(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTracked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_expressionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_expressionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_expressionName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_expressionName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_XRSimulatedHandState) == 0x38, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_XRSimulatedHandState)");
+
 
 }  // namespace pha::game

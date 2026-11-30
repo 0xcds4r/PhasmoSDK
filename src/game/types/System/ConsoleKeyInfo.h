@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ConsoleKeyInfo : ::pha::il2cpp::Il2CppObject {
-    uint16_t _keyChar;  // 0x10
-    uint8_t _pad_0x12[0x2];
-    int32_t _key;  // 0x14
-    int32_t _mods;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct System_ConsoleKeyInfo {
+    char16_t _keyChar;  // 0x0
+    uint8_t _pad_0x2[0x2];
+    Il2CppObject* _key;  // 0x4
+    Il2CppObject* _mods() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ConsoleKeyInfo");
+        return klass;
+    }
+    char16_t get_KeyChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    Il2CppObject* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ConsoleKeyInfo) == 0x20, "sizeof(System_ConsoleKeyInfo)");
+static_assert(offsetof(System_ConsoleKeyInfo, _keyChar) == 0x0, "System_ConsoleKeyInfo._keyChar");
+static_assert(offsetof(System_ConsoleKeyInfo, _key) == 0x4, "System_ConsoleKeyInfo._key");
 
 }  // namespace pha::game

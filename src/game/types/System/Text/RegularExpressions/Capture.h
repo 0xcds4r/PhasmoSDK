@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Text_RegularExpressions_Capture : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_Capture : ::pha::il2cpp::Il2CppObject {
     int32_t _Index_k__BackingField;  // 0x10
     int32_t _Length_k__BackingField;  // 0x14
-    ::pha::il2cpp::Il2CppString* _Text_k__BackingField;  // 0x18
+    Il2CppString* _Text_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.Capture");
+        return klass;
+    }
+    int32_t get_Index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Index", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Index(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Index", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Length(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Length", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetLeftSubstring() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeftSubstring", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetRightSubstring() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRightSubstring", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_Capture) == 0x20, "sizeof(System_Text_RegularExpressions_Capture)");
+static_assert(offsetof(System_Text_RegularExpressions_Capture, _Index_k__BackingField) == 0x10, "System_Text_RegularExpressions_Capture.<Index>k__BackingField");
+static_assert(offsetof(System_Text_RegularExpressions_Capture, _Length_k__BackingField) == 0x14, "System_Text_RegularExpressions_Capture.<Length>k__BackingField");
+static_assert(offsetof(System_Text_RegularExpressions_Capture, _Text_k__BackingField) == 0x18, "System_Text_RegularExpressions_Capture.<Text>k__BackingField");
 
 }  // namespace pha::game

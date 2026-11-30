@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Interactions_SlowTapInteraction : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Interactions_SlowTapInteraction : ::pha::il2cpp::Il2CppObject {
     float duration;  // 0x10
     float pressPoint;  // 0x14
     double m_SlowTapStartTime;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Interactions.SlowTapInteraction");
+        return klass;
+    }
+    float get_durationOrDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_durationOrDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_pressPointOrDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressPointOrDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Process(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Interactions_SlowTapInteraction) == 0x20, "sizeof(UnityEngine_InputSystem_Interactions_SlowTapInteraction)");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_SlowTapInteraction, duration) == 0x10, "UnityEngine_InputSystem_Interactions_SlowTapInteraction.duration");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_SlowTapInteraction, pressPoint) == 0x14, "UnityEngine_InputSystem_Interactions_SlowTapInteraction.pressPoint");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_SlowTapInteraction, m_SlowTapStartTime) == 0x18, "UnityEngine_InputSystem_Interactions_SlowTapInteraction.m_SlowTapStartTime");
 
 }  // namespace pha::game

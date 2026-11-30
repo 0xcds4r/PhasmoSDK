@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,84 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Random : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Random : ::pha::il2cpp::Il2CppObject {
     int32_t _inext;  // 0x10
     int32_t _inextp;  // 0x14
-    Il2CppArray<int32_t>* _seedArray;  // 0x18
+    int32_t _seedArray;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Random");
+        return klass;
+    }
+    double Sample() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sample", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    int32_t InternalSample() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSample", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static int32_t GenerateSeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateSeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GenerateGlobalSeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateGlobalSeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    int32_t Next() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Next", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    double GetSampleForLargeRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSampleForLargeRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    int32_t Next(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Next", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t Next(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Next", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void NextBytes(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Random) == 0x20, "sizeof(System_Random)");
+static_assert(offsetof(System_Random, _inext) == 0x10, "System_Random._inext");
+static_assert(offsetof(System_Random, _inextp) == 0x14, "System_Random._inextp");
+static_assert(offsetof(System_Random, _seedArray) == 0x18, "System_Random._seedArray");
 
 }  // namespace pha::game

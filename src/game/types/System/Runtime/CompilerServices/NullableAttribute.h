@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_CompilerServices_NullableAttribute : ::pha::game::System_Attribute {
-    Il2CppArray<uint8_t>* NullableFlags;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_NullableAttribute : ::pha::game::System_Attribute {
+    uint8_t NullableFlags;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.NullableAttribute");
+        return klass;
+    }
+    uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_NullableAttribute) == 0x18, "sizeof(System_Runtime_CompilerServices_NullableAttribute)");
+static_assert(offsetof(System_Runtime_CompilerServices_NullableAttribute, NullableFlags) == 0x10, "System_Runtime_CompilerServices_NullableAttribute.NullableFlags");
 
 }  // namespace pha::game

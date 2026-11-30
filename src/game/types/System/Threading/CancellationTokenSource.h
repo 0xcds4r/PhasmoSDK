@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,197 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_CancellationCallbackInfo;
-struct System_Threading_ManualResetEvent;
-struct System_Threading_SparselyPopulatedArray_CancellationCallbackInfo_;
-struct System_Threading_Timer;
-
-struct alignas(8) System_Threading_CancellationTokenSource : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_ManualResetEvent* _kernelEvent;  // 0x10
-    Il2CppArray<::pha::game::System_Threading_SparselyPopulatedArray_CancellationCallbackInfo_*>* _registeredCallbacksLists;  // 0x18
+#pragma pack(push, 1)
+struct System_Threading_CancellationTokenSource : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _kernelEvent;  // 0x10
+    Il2CppObject* _registeredCallbacksLists;  // 0x18
     int32_t _state;  // 0x20
     int32_t _threadIDExecutingCallbacks;  // 0x24
     bool _disposed;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::System_Threading_CancellationCallbackInfo* _executingCallback;  // 0x30
-    ::pha::game::System_Threading_Timer* _timer;  // 0x38
+    Il2CppObject* _executingCallback;  // 0x30
+    Il2CppObject* _timer;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.CancellationTokenSource");
+        return klass;
+    }
+    bool get_IsCancellationRequested() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCancellationRequested", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsCancellationCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCancellationCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsDisposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDisposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_ThreadIDExecutingCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ThreadIDExecutingCallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ThreadIDExecutingCallbacks(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ThreadIDExecutingCallbacks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Token() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Token", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ExecutingCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExecutingCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void InitializeWithTimer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeWithTimer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Cancel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cancel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Cancel(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cancel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CancelAfter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CancelAfter", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void TimerCallbackLogic(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TimerCallbackLogic", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ThrowIfDisposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfDisposed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ThrowObjectDisposedException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowObjectDisposedException", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppObject* InternalRegister(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRegister", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void NotifyCancellation(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyCancellation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteCallbackHandlers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCallbackHandlers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CancellationCallbackCoreWork_OnSyncContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancellationCallbackCoreWork_OnSyncContext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CancellationCallbackCoreWork(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancellationCallbackCoreWork", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* CreateLinkedTokenSource(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateLinkedTokenSource", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateLinkedTokenSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateLinkedTokenSource", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void WaitForCallbackToComplete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForCallbackToComplete", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_CancellationTokenSource) == 0x40, "sizeof(System_Threading_CancellationTokenSource)");
+static_assert(offsetof(System_Threading_CancellationTokenSource, _kernelEvent) == 0x10, "System_Threading_CancellationTokenSource._kernelEvent");
+static_assert(offsetof(System_Threading_CancellationTokenSource, _registeredCallbacksLists) == 0x18, "System_Threading_CancellationTokenSource._registeredCallbacksLists");
+static_assert(offsetof(System_Threading_CancellationTokenSource, _state) == 0x20, "System_Threading_CancellationTokenSource._state");
+static_assert(offsetof(System_Threading_CancellationTokenSource, _threadIDExecutingCallbacks) == 0x24, "System_Threading_CancellationTokenSource._threadIDExecutingCallbacks");
+static_assert(offsetof(System_Threading_CancellationTokenSource, _disposed) == 0x28, "System_Threading_CancellationTokenSource._disposed");
+static_assert(offsetof(System_Threading_CancellationTokenSource, _executingCallback) == 0x30, "System_Threading_CancellationTokenSource._executingCallback");
+static_assert(offsetof(System_Threading_CancellationTokenSource, _timer) == 0x38, "System_Threading_CancellationTokenSource._timer");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,62 +30,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
 struct PhotonObjectInteract;
 struct TarotCards;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Mesh;
-struct UnityEngine_MeshFilter;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_ParticleSystem;
 
+#pragma pack(push, 1)
 struct TarotCard : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::TarotCards* cards;  // 0x28
-    ::pha::game::UnityEngine_MeshFilter* meshFilter;  // 0x30
-    ::pha::game::UnityEngine_MeshRenderer* meshRend;  // 0x38
-    ::pha::unity::Collider* col;  // 0x40
-    ::pha::game::UnityEngine_ParticleSystem* smoke;  // 0x48
-    ::pha::game::UnityEngine_ParticleSystem* sparks;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_Mesh*>* allCardMeshes;  // 0x58
-    ::pha::unity::Color foolColor;  // 0x60
-    ::pha::unity::Color wheelGoodColor;  // 0x70
-    ::pha::unity::Color wheelBadColor;  // 0x80
-    ::pha::unity::Color towerColor;  // 0x90
-    ::pha::unity::Color devilColor;  // 0xa0
-    ::pha::unity::Color deathColor;  // 0xb0
-    ::pha::unity::Color hermitColor;  // 0xc0
-    ::pha::unity::Color moonColor;  // 0xd0
-    ::pha::unity::Color sunColor;  // 0xe0
-    ::pha::unity::Color priestessColor;  // 0xf0
-    ::pha::unity::Color hangedManColor;  // 0x100
-    ::pha::game::UnityEngine_ParticleSystem* foolParticles;  // 0x110
-    ::pha::game::UnityEngine_AudioClip* foolClip;  // 0x118
-    ::pha::unity::Color brightColor;  // 0x120
+    Il2CppObject* meshFilter;  // 0x30
+    Il2CppObject* meshRend;  // 0x38
+    Il2CppObject* col;  // 0x40
+    Il2CppObject* smoke;  // 0x48
+    Il2CppObject* sparks;  // 0x50
+    Il2CppObject* allCardMeshes;  // 0x58
+    Il2CppObject* foolColor;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    Il2CppObject* wheelGoodColor;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    Il2CppObject* wheelBadColor;  // 0x80
+    uint8_t _pad_0x88[0x8];
+    Il2CppObject* towerColor;  // 0x90
+    uint8_t _pad_0x98[0x8];
+    Il2CppObject* devilColor;  // 0xa0
+    uint8_t _pad_0xa8[0x8];
+    Il2CppObject* deathColor;  // 0xb0
+    uint8_t _pad_0xb8[0x8];
+    Il2CppObject* hermitColor;  // 0xc0
+    uint8_t _pad_0xc8[0x8];
+    Il2CppObject* moonColor;  // 0xd0
+    uint8_t _pad_0xd8[0x8];
+    Il2CppObject* sunColor;  // 0xe0
+    uint8_t _pad_0xe8[0x8];
+    Il2CppObject* priestessColor;  // 0xf0
+    uint8_t _pad_0xf8[0x8];
+    Il2CppObject* hangedManColor;  // 0x100
+    uint8_t _pad_0x108[0x8];
+    Il2CppObject* foolParticles;  // 0x110
+    Il2CppObject* foolClip;  // 0x118
+    Il2CppObject* brightColor;  // 0x120
+    uint8_t _pad_0x128[0x8];
     ::pha::game::PhotonObjectInteract* interact;  // 0x130
-    ::pha::unity::Color originalColor;  // 0x138
-    int32_t cardType;  // 0x148
-    uint8_t _pad_0x14c[0x4];
-    ::pha::unity::Transform* originalParent;  // 0x150
-    ::pha::unity::Vector3 originalPosition;  // 0x158
-    uint8_t _pad_0x164[0x4];
-    ::pha::game::DG_Tweening_Sequence* particleSequence;  // 0x168
+    Il2CppObject* originalColor;  // 0x138
+    uint8_t _pad_0x140[0x8];
+    Il2CppObject* field_148;  // 0x148
+    int32_t field_14c() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14c, sizeof(value)); return value; }
+    Il2CppObject* originalParent;  // 0x150
+    Il2CppObject* originalPosition;  // 0x158
+    uint8_t _pad_0x160[0x4];
+    Il2CppObject* field_164;  // 0x164
+    bool field_168() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x168, sizeof(value)); return value; }
+    bool field_169() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x169, sizeof(value)); return value; }
+    uint8_t _pad_0x16c[0x4];
+    Il2CppObject* particleSequence;  // 0x170
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TarotCard");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void SetCardTypeAndChance(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCardTypeAndChance", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
-    void Grab() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grab", 0);
+    void EnableMesh(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableMesh", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void GrabNetworked() {
         static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 0);
@@ -93,8 +106,8 @@ struct TarotCard : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void UnGrab() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrab", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -107,98 +120,57 @@ struct TarotCard : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void SetCard(::pha::game::TarotCards_TarotCardType a0) {
+    void ActivateCard(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateCard", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnablePlayerView(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnablePlayerView", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetCardVisuals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCardVisuals", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetCard(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetCard", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void ActivateCard() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ActivateCard", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SetCardEffectsColor(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetCardEffectsColor", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UseFool() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseFool", 0);
+    void ReplaceCard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplaceCard", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void UseWheelOfFortune() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseWheelOfFortune", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseTower() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseTower", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseDevil() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseDevil", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseDeath() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseDeath", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseHermit() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseHermit", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseMoon() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseMoon", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseSun() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseSun", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseHighPriestess() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseHighPriestess", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseHangedMan() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseHangedMan", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TarotCard, cards) == 0x28, "TarotCard.cards");
 static_assert(offsetof(TarotCard, meshFilter) == 0x30, "TarotCard.meshFilter");
@@ -223,10 +195,10 @@ static_assert(offsetof(TarotCard, foolClip) == 0x118, "TarotCard.foolClip");
 static_assert(offsetof(TarotCard, brightColor) == 0x120, "TarotCard.brightColor");
 static_assert(offsetof(TarotCard, interact) == 0x130, "TarotCard.interact");
 static_assert(offsetof(TarotCard, originalColor) == 0x138, "TarotCard.originalColor");
-static_assert(offsetof(TarotCard, cardType) == 0x148, "TarotCard.cardType");
+static_assert(offsetof(TarotCard, field_148) == 0x148, "TarotCard.field_148");
 static_assert(offsetof(TarotCard, originalParent) == 0x150, "TarotCard.originalParent");
 static_assert(offsetof(TarotCard, originalPosition) == 0x158, "TarotCard.originalPosition");
-static_assert(offsetof(TarotCard, particleSequence) == 0x168, "TarotCard.particleSequence");
-static_assert(sizeof(TarotCard) == 0x170, "sizeof(TarotCard)");
+static_assert(offsetof(TarotCard, field_164) == 0x164, "TarotCard.field_164");
+static_assert(offsetof(TarotCard, particleSequence) == 0x170, "TarotCard.particleSequence");
 
 }  // namespace pha::game

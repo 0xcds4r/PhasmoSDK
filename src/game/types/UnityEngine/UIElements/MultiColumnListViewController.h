@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,121 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_MultiColumnController;
-
-struct alignas(8) UnityEngine_UIElements_MultiColumnListViewController : ::pha::game::UnityEngine_UIElements_BaseListViewController {
-    ::pha::game::UnityEngine_UIElements_MultiColumnController* m_ColumnController;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_MultiColumnListViewController : ::pha::game::UnityEngine_UIElements_BaseListViewController {
+    Il2CppObject* m_ColumnController;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.MultiColumnListViewController");
+        return klass;
+    }
+    Il2CppObject* get_columnController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_columnController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void PreRefresh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreRefresh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SortIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortIfNeeded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InvokeMakeItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeMakeItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeBindItem(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeBindItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetItemForIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetItemForIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetIndexForId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexForId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetIdForIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIdForIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* MakeItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void BindItem(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UnbindItem(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnbindItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DestroyItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PrepareView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareView", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateReorderClassList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateReorderClassList", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_MultiColumnListViewController) == 0x50, "sizeof(UnityEngine_UIElements_MultiColumnListViewController)");
+static_assert(offsetof(UnityEngine_UIElements_MultiColumnListViewController, m_ColumnController) == 0x48, "UnityEngine_UIElements_MultiColumnListViewController.m_ColumnController");
 
 }  // namespace pha::game

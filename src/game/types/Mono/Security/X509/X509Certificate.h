@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,37 +28,243 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_ASN1_1;
-struct Mono_Security_X509_X509ExtensionCollection;
-struct System_Security_Cryptography_DSA;
-struct System_Security_Cryptography_RSA;
-
-struct alignas(8) Mono_Security_X509_X509Certificate : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Mono_Security_ASN1_1* decoder;  // 0x10
-    Il2CppArray<uint8_t>* m_encodedcert;  // 0x18
-    ::pha::game::System_DateTime m_from;  // 0x20
-    ::pha::game::System_DateTime m_until;  // 0x28
-    ::pha::game::Mono_Security_ASN1_1* issuer;  // 0x30
-    ::pha::il2cpp::Il2CppString* m_issuername;  // 0x38
-    ::pha::il2cpp::Il2CppString* m_keyalgo;  // 0x40
-    Il2CppArray<uint8_t>* m_keyalgoparams;  // 0x48
-    ::pha::game::Mono_Security_ASN1_1* subject;  // 0x50
-    ::pha::il2cpp::Il2CppString* m_subject;  // 0x58
-    Il2CppArray<uint8_t>* m_publickey;  // 0x60
-    Il2CppArray<uint8_t>* signature;  // 0x68
-    ::pha::il2cpp::Il2CppString* m_signaturealgo;  // 0x70
-    Il2CppArray<uint8_t>* m_signaturealgoparams;  // 0x78
-    Il2CppArray<uint8_t>* certhash;  // 0x80
-    ::pha::game::System_Security_Cryptography_RSA* _rsa;  // 0x88
-    ::pha::game::System_Security_Cryptography_DSA* _dsa;  // 0x90
+#pragma pack(push, 1)
+struct Mono_Security_X509_X509Certificate : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* decoder;  // 0x10
+    uint8_t m_encodedcert;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    Il2CppObject* m_from;  // 0x20
+    Il2CppObject* m_until;  // 0x28
+    Il2CppObject* issuer;  // 0x30
+    Il2CppString* m_issuername;  // 0x38
+    Il2CppString* m_keyalgo;  // 0x40
+    uint8_t m_keyalgoparams;  // 0x48
+    uint8_t _pad_0x49[0x7];
+    Il2CppObject* subject;  // 0x50
+    Il2CppString* m_subject;  // 0x58
+    uint8_t m_publickey;  // 0x60
+    uint8_t _pad_0x61[0x7];
+    uint8_t signature;  // 0x68
+    uint8_t _pad_0x69[0x7];
+    Il2CppString* m_signaturealgo;  // 0x70
+    uint8_t m_signaturealgoparams;  // 0x78
+    uint8_t _pad_0x79[0x7];
+    uint8_t certhash;  // 0x80
+    uint8_t _pad_0x81[0x7];
+    Il2CppObject* _rsa;  // 0x88
+    Il2CppObject* _dsa;  // 0x90
     int32_t version;  // 0x98
     uint8_t _pad_0x9c[0x4];
-    Il2CppArray<uint8_t>* serialnumber;  // 0xa0
-    Il2CppArray<uint8_t>* issuerUniqueID;  // 0xa8
-    Il2CppArray<uint8_t>* subjectUniqueID;  // 0xb0
-    ::pha::game::Mono_Security_X509_X509ExtensionCollection* extensions;  // 0xb8
+    uint8_t serialnumber;  // 0xa0
+    uint8_t _pad_0xa1[0x7];
+    uint8_t issuerUniqueID;  // 0xa8
+    uint8_t _pad_0xa9[0x7];
+    uint8_t subjectUniqueID;  // 0xb0
+    uint8_t _pad_0xb1[0x7];
+    Il2CppObject* extensions;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.X509.X509Certificate");
+        return klass;
+    }
+    void Parse(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t GetUnsignedBigInteger(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnsignedBigInteger", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    Il2CppObject* get_DSA() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DSA", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DSA(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DSA", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Extensions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Extensions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t get_Hash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Hash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* get_IssuerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IssuerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_KeyAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t get_KeyAlgorithmParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyAlgorithmParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_KeyAlgorithmParameters(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeyAlgorithmParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_PublicKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublicKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppObject* get_RSA() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RSA", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_RSA(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RSA", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_RawData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RawData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t get_SerialNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SerialNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t get_Signature() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Signature", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* get_SubjectName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SubjectName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_ValidFrom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValidFrom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ValidUntil() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValidUntil", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCurrent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool WasCurrent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WasCurrent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_IsSelfSigned() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSelfSigned", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static uint8_t PEM(Il2CppString* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PEM", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_X509_X509Certificate) == 0xc0, "sizeof(Mono_Security_X509_X509Certificate)");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, decoder) == 0x10, "Mono_Security_X509_X509Certificate.decoder");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, m_encodedcert) == 0x18, "Mono_Security_X509_X509Certificate.m_encodedcert");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, m_from) == 0x20, "Mono_Security_X509_X509Certificate.m_from");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, m_until) == 0x28, "Mono_Security_X509_X509Certificate.m_until");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, issuer) == 0x30, "Mono_Security_X509_X509Certificate.issuer");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, m_issuername) == 0x38, "Mono_Security_X509_X509Certificate.m_issuername");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, m_keyalgo) == 0x40, "Mono_Security_X509_X509Certificate.m_keyalgo");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, m_keyalgoparams) == 0x48, "Mono_Security_X509_X509Certificate.m_keyalgoparams");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, subject) == 0x50, "Mono_Security_X509_X509Certificate.subject");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, m_subject) == 0x58, "Mono_Security_X509_X509Certificate.m_subject");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, m_publickey) == 0x60, "Mono_Security_X509_X509Certificate.m_publickey");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, signature) == 0x68, "Mono_Security_X509_X509Certificate.signature");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, m_signaturealgo) == 0x70, "Mono_Security_X509_X509Certificate.m_signaturealgo");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, m_signaturealgoparams) == 0x78, "Mono_Security_X509_X509Certificate.m_signaturealgoparams");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, certhash) == 0x80, "Mono_Security_X509_X509Certificate.certhash");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, _rsa) == 0x88, "Mono_Security_X509_X509Certificate._rsa");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, _dsa) == 0x90, "Mono_Security_X509_X509Certificate._dsa");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, version) == 0x98, "Mono_Security_X509_X509Certificate.version");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, serialnumber) == 0xa0, "Mono_Security_X509_X509Certificate.serialnumber");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, issuerUniqueID) == 0xa8, "Mono_Security_X509_X509Certificate.issuerUniqueID");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, subjectUniqueID) == 0xb0, "Mono_Security_X509_X509Certificate.subjectUniqueID");
+static_assert(offsetof(Mono_Security_X509_X509Certificate, extensions) == 0xb8, "Mono_Security_X509_X509Certificate.extensions");
 
 }  // namespace pha::game

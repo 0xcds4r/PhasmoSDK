@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Specialized_NameValueCollection;
-
-struct alignas(8) UnityWebSocketSharp_Net_AuthenticationChallenge : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Specialized_NameValueCollection* _parameters;  // 0x10
-    int32_t _scheme;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_Net_AuthenticationChallenge : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _parameters;  // 0x10
+    Il2CppObject* _scheme;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.Net.AuthenticationChallenge");
+        return klass;
+    }
+    Il2CppObject* get_Parameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Scheme() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Scheme", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppString* CreateNonceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNonceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ParseParameters(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseParameters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppString* ToBasicString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToBasicString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToDigestString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDigestString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_Net_AuthenticationChallenge) == 0x20, "sizeof(UnityWebSocketSharp_Net_AuthenticationChallenge)");
+static_assert(offsetof(UnityWebSocketSharp_Net_AuthenticationChallenge, _parameters) == 0x10, "UnityWebSocketSharp_Net_AuthenticationChallenge._parameters");
+static_assert(offsetof(UnityWebSocketSharp_Net_AuthenticationChallenge, _scheme) == 0x18, "UnityWebSocketSharp_Net_AuthenticationChallenge._scheme");
 
 }  // namespace pha::game

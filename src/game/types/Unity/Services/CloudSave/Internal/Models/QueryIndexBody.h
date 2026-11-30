@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,17 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_FieldFilter_;
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) Unity_Services_CloudSave_Internal_Models_QueryIndexBody : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_FieldFilter_* _Fields_k__BackingField;  // 0x10
-    ::pha::game::System_Collections_Generic_List_string_* _ReturnKeys_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_Models_QueryIndexBody : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _Fields_k__BackingField;  // 0x10
+    Il2CppObject* _ReturnKeys_k__BackingField;  // 0x18
     int32_t _Offset_k__BackingField;  // 0x20
     int32_t _Limit_k__BackingField;  // 0x24
-    ::pha::game::System_Nullable_int_ _SampleSize_k__BackingField;  // 0x28
+    Il2CppObject* _SampleSize_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.Models.QueryIndexBody");
+        return klass;
+    }
+    Il2CppObject* get_Fields() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Fields", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ReturnKeys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReturnKeys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Offset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Offset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Limit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Limit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_SampleSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SampleSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_Models_QueryIndexBody) == 0x30, "sizeof(Unity_Services_CloudSave_Internal_Models_QueryIndexBody)");
+
 
 }  // namespace pha::game

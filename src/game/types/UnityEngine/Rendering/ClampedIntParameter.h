@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_ClampedIntParameter : ::pha::game::UnityEngine_Rendering_IntParameter {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ClampedIntParameter : ::pha::game::UnityEngine_Rendering_IntParameter {
+    uint8_t _pad_0x10[0x10];
     int32_t min;  // 0x20
     int32_t max;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ClampedIntParameter");
+        return klass;
+    }
+    int32_t get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_value(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ClampedIntParameter) == 0x28, "sizeof(UnityEngine_Rendering_ClampedIntParameter)");
+static_assert(offsetof(UnityEngine_Rendering_ClampedIntParameter, min) == 0x20, "UnityEngine_Rendering_ClampedIntParameter.min");
+static_assert(offsetof(UnityEngine_Rendering_ClampedIntParameter, max) == 0x24, "UnityEngine_Rendering_ClampedIntParameter.max");
 
 }  // namespace pha::game

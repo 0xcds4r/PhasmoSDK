@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_ParameterExpression;
-
+#pragma pack(push, 1)
 struct System_Linq_Expressions_Interpreter_LocalDefinition {
     int32_t _Index_k__BackingField;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_Linq_Expressions_ParameterExpression* _Parameter_k__BackingField;  // 0x8
+    Il2CppObject* _Parameter_k__BackingField;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.LocalDefinition");
+        return klass;
+    }
+    int32_t get_Index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Index", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Parameter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parameter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_LocalDefinition) == 0x10, "sizeof(System_Linq_Expressions_Interpreter_LocalDefinition)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputEventBuffer.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/InlinedArray/InputActionMap_.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/InlinedArray/InputActionState_.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/InlinedArray/InputAction_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,22 +28,145 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_InputAction_CallbackContext_;
-struct System_Action_object__InputActionChange_;
+struct InputAction_CallbackContext;
 
-struct alignas(8) UnityEngine_InputSystem_Utilities_InputActionTrace : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Utilities_InputActionTrace : ::pha::il2cpp::Il2CppObject {
     bool m_SubscribedToAll;  // 0x10
     bool m_OnActionChangeHooked;  // 0x11
     uint8_t _pad_0x12[0x6];
-    ::pha::game::UnityEngine_InputSystem_Utilities_InlinedArray_InputAction_ m_SubscribedActions;  // 0x18
-    ::pha::game::UnityEngine_InputSystem_Utilities_InlinedArray_InputActionMap_ m_SubscribedActionMaps;  // 0x30
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputEventBuffer m_EventBuffer;  // 0x48
-    ::pha::game::UnityEngine_InputSystem_Utilities_InlinedArray_InputActionState_ m_ActionMapStates;  // 0x68
-    ::pha::game::UnityEngine_InputSystem_Utilities_InlinedArray_InputActionState_ m_ActionMapStateClones;  // 0x80
-    ::pha::game::System_Action_InputAction_CallbackContext_* m_CallbackDelegate;  // 0x98
-    ::pha::game::System_Action_object__InputActionChange_* m_ActionChangeDelegate;  // 0xa0
+    Il2CppObject* m_SubscribedActions;  // 0x18
+    uint8_t _pad_0x20[0x10];
+    Il2CppObject* m_SubscribedActionMaps;  // 0x30
+    uint8_t _pad_0x38[0x10];
+    Il2CppObject* m_EventBuffer;  // 0x48
+    uint8_t _pad_0x50[0x18];
+    Il2CppObject* m_ActionMapStates;  // 0x68
+    uint8_t _pad_0x70[0x10];
+    Il2CppObject* m_ActionMapStateClones;  // 0x80
+    uint8_t _pad_0x88[0x10];
+    Il2CppObject* m_CallbackDelegate;  // 0x98
+    Il2CppObject* m_ActionChangeDelegate;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Utilities.InputActionTrace");
+        return klass;
+    }
+    Il2CppObject* get_buffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_buffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SubscribeToAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubscribeToAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnsubscribeFromAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsubscribeFromAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RecordAction(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisposeInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void HookOnActionChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HookOnActionChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnhookOnActionChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnhookOnActionChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnActionChange(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnActionChange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CloneActionStateBeforeBindingsChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneActionStateBeforeBindingsChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Utilities_InputActionTrace) == 0xa8, "sizeof(UnityEngine_InputSystem_Utilities_InputActionTrace)");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_InputActionTrace, m_SubscribedToAll) == 0x10, "UnityEngine_InputSystem_Utilities_InputActionTrace.m_SubscribedToAll");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_InputActionTrace, m_OnActionChangeHooked) == 0x11, "UnityEngine_InputSystem_Utilities_InputActionTrace.m_OnActionChangeHooked");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_InputActionTrace, m_SubscribedActions) == 0x18, "UnityEngine_InputSystem_Utilities_InputActionTrace.m_SubscribedActions");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_InputActionTrace, m_SubscribedActionMaps) == 0x30, "UnityEngine_InputSystem_Utilities_InputActionTrace.m_SubscribedActionMaps");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_InputActionTrace, m_EventBuffer) == 0x48, "UnityEngine_InputSystem_Utilities_InputActionTrace.m_EventBuffer");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_InputActionTrace, m_ActionMapStates) == 0x68, "UnityEngine_InputSystem_Utilities_InputActionTrace.m_ActionMapStates");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_InputActionTrace, m_ActionMapStateClones) == 0x80, "UnityEngine_InputSystem_Utilities_InputActionTrace.m_ActionMapStateClones");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_InputActionTrace, m_CallbackDelegate) == 0x98, "UnityEngine_InputSystem_Utilities_InputActionTrace.m_CallbackDelegate");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_InputActionTrace, m_ActionChangeDelegate) == 0xa0, "UnityEngine_InputSystem_Utilities_InputActionTrace.m_ActionChangeDelegate");
 
 }  // namespace pha::game

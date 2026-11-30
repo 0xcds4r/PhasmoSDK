@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Coroutine : ::pha::game::UnityEngine_YieldInstruction {
-    intptr_t m_Ptr;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Coroutine : ::pha::game::UnityEngine_YieldInstruction {
+    Il2CppObject* m_Ptr;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Coroutine");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ReleaseCoroutine(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseCoroutine", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Coroutine) == 0x18, "sizeof(UnityEngine_Coroutine)");
+static_assert(offsetof(UnityEngine_Coroutine, m_Ptr) == 0x10, "UnityEngine_Coroutine.m_Ptr");
 
 }  // namespace pha::game

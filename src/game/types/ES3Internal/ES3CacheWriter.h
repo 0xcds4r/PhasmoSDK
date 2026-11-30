@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/ES3Writer.h"
+#include "game/types/Game/u__d29__d20__d2e__d1e__d23__d27__d34__d2d__d32_.h"
 
 namespace pha::game {
 
@@ -29,12 +30,254 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ES3File;
-
-struct alignas(8) ES3Internal_ES3CacheWriter : ::pha::game::ES3Writer {
-    ::pha::game::ES3File* es3File;  // 0x28
+#pragma pack(push, 1)
+struct ES3Internal_ES3CacheWriter : ::pha::game::u__d29__d20__d2e__d1e__d23__d27__d34__d2d__d32_ {
+    Il2CppObject* es3File;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.ES3CacheWriter");
+        return klass;
+    }
+    void WritePrimitive(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrimitive(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrimitive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrimitive(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.Double"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrimitive(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.Int64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrimitive(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.UInt64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrimitive(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.UInt32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrimitive(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.Byte"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrimitive(int8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.SByte"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrimitive(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.Int16"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrimitive(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.UInt16"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrimitive(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrimitive(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WritePrimitive", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNull", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool CharacterRequiresEscaping(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CharacterRequiresEscaping", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void WriteCommaIfRequired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCommaIfRequired", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteRawProperty(Il2CppString* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRawProperty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void StartWriteFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartWriteFile", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndWriteFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndWriteFile", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartWriteProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartWriteProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndWriteProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndWriteProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartWriteObject(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartWriteObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndWriteObject(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndWriteObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartWriteCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartWriteCollection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndWriteCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndWriteCollection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartWriteCollectionItem(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartWriteCollectionItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndWriteCollectionItem(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndWriteCollectionItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartWriteDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartWriteDictionary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndWriteDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndWriteDictionary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartWriteDictionaryKey(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartWriteDictionaryKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndWriteDictionaryKey(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndWriteDictionaryKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartWriteDictionaryValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartWriteDictionaryValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndWriteDictionaryValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndWriteDictionaryValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Internal_ES3CacheWriter) == 0x30, "sizeof(ES3Internal_ES3CacheWriter)");
+static_assert(offsetof(ES3Internal_ES3CacheWriter, es3File) == 0x28, "ES3Internal_ES3CacheWriter.es3File");
 
 }  // namespace pha::game

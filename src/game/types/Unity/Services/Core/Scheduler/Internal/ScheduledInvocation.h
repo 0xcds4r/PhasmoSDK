@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-
-struct alignas(8) Unity_Services_Core_Scheduler_Internal_ScheduledInvocation : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action* Action;  // 0x10
-    ::pha::game::System_DateTime InvocationTime;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Core_Scheduler_Internal_ScheduledInvocation : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Action;  // 0x10
+    Il2CppObject* InvocationTime;  // 0x18
     int64_t ActionId;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Scheduler.Internal.ScheduledInvocation");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Scheduler_Internal_ScheduledInvocation) == 0x28, "sizeof(Unity_Services_Core_Scheduler_Internal_ScheduledInvocation)");
+static_assert(offsetof(Unity_Services_Core_Scheduler_Internal_ScheduledInvocation, Action) == 0x10, "Unity_Services_Core_Scheduler_Internal_ScheduledInvocation.Action");
+static_assert(offsetof(Unity_Services_Core_Scheduler_Internal_ScheduledInvocation, InvocationTime) == 0x18, "Unity_Services_Core_Scheduler_Internal_ScheduledInvocation.InvocationTime");
+static_assert(offsetof(Unity_Services_Core_Scheduler_Internal_ScheduledInvocation, ActionId) == 0x20, "Unity_Services_Core_Scheduler_Internal_ScheduledInvocation.ActionId");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct UnityEngine_Coroutine;
-
-struct alignas(8) Unity_XR_Oculus_OculusRestarter : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Action* onAfterRestart;  // 0x20
-    ::pha::game::System_Action* onAfterShutdown;  // 0x28
-    ::pha::game::System_Action* onQuit;  // 0x30
-    ::pha::game::System_Action* onAfterCoroutine;  // 0x38
-    ::pha::game::UnityEngine_Coroutine* m_Coroutine;  // 0x40
-    ::pha::game::UnityEngine_Coroutine* m_pauseAndRestartCoroutine;  // 0x48
+#pragma pack(push, 1)
+struct Unity_XR_Oculus_OculusRestarter : ::pha::unity::MonoBehaviour {
+    Il2CppObject* onAfterRestart;  // 0x20
+    Il2CppObject* onAfterShutdown;  // 0x28
+    Il2CppObject* onQuit;  // 0x30
+    Il2CppObject* onAfterCoroutine;  // 0x38
+    Il2CppObject* m_Coroutine;  // 0x40
+    Il2CppObject* m_pauseAndRestartCoroutine;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.Oculus.OculusRestarter");
+        return klass;
+    }
+    void ResetCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isRunning() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRunning", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static float get_TimeBetweenRestartAttempts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TimeBetweenRestartAttempts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void set_TimeBetweenRestartAttempts(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TimeBetweenRestartAttempts", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_PauseAndRestartAttempts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PauseAndRestartAttempts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void PauseAndRestart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PauseAndRestart", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* PauseAndRestartCoroutine(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PauseAndRestartCoroutine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* RestartCoroutine(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestartCoroutine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_Oculus_OculusRestarter) == 0x50, "sizeof(Unity_XR_Oculus_OculusRestarter)");
+static_assert(offsetof(Unity_XR_Oculus_OculusRestarter, onAfterRestart) == 0x20, "Unity_XR_Oculus_OculusRestarter.onAfterRestart");
+static_assert(offsetof(Unity_XR_Oculus_OculusRestarter, onAfterShutdown) == 0x28, "Unity_XR_Oculus_OculusRestarter.onAfterShutdown");
+static_assert(offsetof(Unity_XR_Oculus_OculusRestarter, onQuit) == 0x30, "Unity_XR_Oculus_OculusRestarter.onQuit");
+static_assert(offsetof(Unity_XR_Oculus_OculusRestarter, onAfterCoroutine) == 0x38, "Unity_XR_Oculus_OculusRestarter.onAfterCoroutine");
+static_assert(offsetof(Unity_XR_Oculus_OculusRestarter, m_Coroutine) == 0x40, "Unity_XR_Oculus_OculusRestarter.m_Coroutine");
+static_assert(offsetof(Unity_XR_Oculus_OculusRestarter, m_pauseAndRestartCoroutine) == 0x48, "Unity_XR_Oculus_OculusRestarter.m_pauseAndRestartCoroutine");
 
 }  // namespace pha::game

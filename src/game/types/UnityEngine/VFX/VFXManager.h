@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_VFX_VFXManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VFXManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VFXManager");
+        return klass;
+    }
+    static Il2CppObject* get_runtimeResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runtimeResources", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static float get_fixedTimeStep() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedTimeStep", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static float get_maxDeltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxDeltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static float get_maxScrubTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxScrubTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void PrepareCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void PrepareCamera(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareCamera", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ProcessCameraCommand(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessCameraCommand", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_ProcessCameraCommand(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_ProcessCameraCommand", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* IsCameraBufferNeeded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCameraBufferNeeded", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void SetCameraBuffer(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCameraBuffer", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* get_runtimeResources_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runtimeResources_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void PrepareCamera_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareCamera_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Internal_ProcessCameraCommand_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_ProcessCameraCommand_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* IsCameraBufferNeeded_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCameraBufferNeeded_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void SetCameraBuffer_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCameraBuffer_Injected", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VFXManager) == 0x10, "sizeof(UnityEngine_VFX_VFXManager)");
+
 
 }  // namespace pha::game

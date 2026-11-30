@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_XRBaseController_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_DeviceBasedContinuousMoveProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_ContinuousMoveProviderBase {
-    int32_t m_InputBinding;  // 0x78
-    uint8_t _pad_0x7c[0x4];
-    ::pha::game::System_Collections_Generic_List_XRBaseController_* m_Controllers;  // 0x80
-    float m_DeadzoneMin;  // 0x88
-    float m_DeadzoneMax;  // 0x8c
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_DeviceBasedContinuousMoveProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_ContinuousMoveProviderBase {
+    ::pha::game::DeviceBasedContinuousMoveProvider_InputAxes m_InputBinding;  // 0xc8
+    uint8_t _pad_0xcc[0x4];
+    Il2CppObject* m_Controllers;  // 0xd0
+    float m_DeadzoneMin;  // 0xd8
+    float m_DeadzoneMax;  // 0xdc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.DeviceBasedContinuousMoveProvider");
+        return klass;
+    }
+    ::pha::game::DeviceBasedContinuousMoveProvider_InputAxes get_inputBinding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputBinding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DeviceBasedContinuousMoveProvider_InputAxes>(this);
+    }
+    void set_inputBinding(::pha::game::DeviceBasedContinuousMoveProvider_InputAxes a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_inputBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_controllers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controllers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_controllers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_controllers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_deadzoneMin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deadzoneMin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_deadzoneMin(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deadzoneMin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_deadzoneMax() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deadzoneMax", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_deadzoneMax(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deadzoneMax", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ReadInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetDeadzoneAdjustedValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetDeadzoneAdjustedValue", {"UnityEngine.Vector2"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    float GetDeadzoneAdjustedValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetDeadzoneAdjustedValue", {"System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_DeviceBasedContinuousMoveProvider) == 0x90, "sizeof(UnityEngine_XR_Interaction_Toolkit_DeviceBasedContinuousMoveProvider)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_DeviceBasedContinuousMoveProvider, m_InputBinding) == 0xc8, "UnityEngine_XR_Interaction_Toolkit_DeviceBasedContinuousMoveProvider.m_InputBinding");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_DeviceBasedContinuousMoveProvider, m_Controllers) == 0xd0, "UnityEngine_XR_Interaction_Toolkit_DeviceBasedContinuousMoveProvider.m_Controllers");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_DeviceBasedContinuousMoveProvider, m_DeadzoneMin) == 0xd8, "UnityEngine_XR_Interaction_Toolkit_DeviceBasedContinuousMoveProvider.m_DeadzoneMin");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_DeviceBasedContinuousMoveProvider, m_DeadzoneMax) == 0xdc, "UnityEngine_XR_Interaction_Toolkit_DeviceBasedContinuousMoveProvider.m_DeadzoneMax");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,159 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-struct System_Net_AutoWebProxyScriptEngine;
-struct System_Net_ICredentials;
-struct System_Text_RegularExpressions_Regex;
-struct System_Uri;
-
-struct alignas(8) System_Net_WebProxy : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_WebProxy : ::pha::il2cpp::Il2CppObject {
     bool _UseRegistry;  // 0x10
     bool _BypassOnLocal;  // 0x11
     bool m_EnableAutoproxy;  // 0x12
     uint8_t _pad_0x13[0x5];
-    ::pha::game::System_Uri* _ProxyAddress;  // 0x18
-    ::pha::game::System_Collections_ArrayList* _BypassList;  // 0x20
-    ::pha::game::System_Net_ICredentials* _Credentials;  // 0x28
-    Il2CppArray<::pha::game::System_Text_RegularExpressions_Regex*>* _RegExBypassList;  // 0x30
-    ::pha::game::System_Collections_Hashtable* _ProxyHostAddresses;  // 0x38
-    ::pha::game::System_Net_AutoWebProxyScriptEngine* m_ScriptEngine;  // 0x40
+    Il2CppObject* _ProxyAddress;  // 0x18
+    Il2CppObject* _BypassList;  // 0x20
+    Il2CppObject* _Credentials;  // 0x28
+    Il2CppObject* _RegExBypassList;  // 0x30
+    Il2CppObject* _ProxyHostAddresses;  // 0x38
+    Il2CppObject* m_ScriptEngine;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebProxy");
+        return klass;
+    }
+    Il2CppObject* get_Credentials() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Credentials", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_UseDefaultCredentials() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseDefaultCredentials", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UseDefaultCredentials(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseDefaultCredentials", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetProxy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProxy", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void UpdateRegExList(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRegExList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsMatchInBypassList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMatchInBypassList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsLocal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLocal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsLocalInProxyHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLocalInProxyHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsBypassed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBypassed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsBypassedManual(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBypassedManual", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_ScriptEngine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ScriptEngine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* CreateDefaultProxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDefaultProxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void UnsafeUpdateFromRegistry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsafeUpdateFromRegistry", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool GetProxyAuto(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProxyAuto", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsBypassedAuto(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBypassedAuto", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool AreAllBypassed(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AreAllBypassed", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* ProxyUri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProxyUri", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebProxy) == 0x48, "sizeof(System_Net_WebProxy)");
+static_assert(offsetof(System_Net_WebProxy, _UseRegistry) == 0x10, "System_Net_WebProxy._UseRegistry");
+static_assert(offsetof(System_Net_WebProxy, _BypassOnLocal) == 0x11, "System_Net_WebProxy._BypassOnLocal");
+static_assert(offsetof(System_Net_WebProxy, m_EnableAutoproxy) == 0x12, "System_Net_WebProxy.m_EnableAutoproxy");
+static_assert(offsetof(System_Net_WebProxy, _ProxyAddress) == 0x18, "System_Net_WebProxy._ProxyAddress");
+static_assert(offsetof(System_Net_WebProxy, _BypassList) == 0x20, "System_Net_WebProxy._BypassList");
+static_assert(offsetof(System_Net_WebProxy, _Credentials) == 0x28, "System_Net_WebProxy._Credentials");
+static_assert(offsetof(System_Net_WebProxy, _RegExBypassList) == 0x30, "System_Net_WebProxy._RegExBypassList");
+static_assert(offsetof(System_Net_WebProxy, _ProxyHostAddresses) == 0x38, "System_Net_WebProxy._ProxyHostAddresses");
+static_assert(offsetof(System_Net_WebProxy, m_ScriptEngine) == 0x40, "System_Net_WebProxy.m_ScriptEngine");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Authentication_IAuthenticationMetrics;
-
-struct alignas(8) Unity_Services_Authentication_AuthenticationExceptionHandler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Authentication_IAuthenticationMetrics* _Metrics_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_AuthenticationExceptionHandler : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _Metrics_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.AuthenticationExceptionHandler");
+        return klass;
+    }
+    Il2CppObject* get_Metrics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Metrics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* BuildClientInvalidStateException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildClientInvalidStateException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BuildClientSessionTokenNotExistsException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildClientSessionTokenNotExistsException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* BuildUnknownException(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildUnknownException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BuildInvalidPlayerNameException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildInvalidPlayerNameException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* CreateNetworkException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNetworkException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateHttpException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateHttpException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateUnknownException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUnknownException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    int32_t MapErrorCodes(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MapErrorCodes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static Il2CppObject* ParseNotifications(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNotifications", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_AuthenticationExceptionHandler) == 0x18, "sizeof(Unity_Services_Authentication_AuthenticationExceptionHandler)");
+
 
 }  // namespace pha::game

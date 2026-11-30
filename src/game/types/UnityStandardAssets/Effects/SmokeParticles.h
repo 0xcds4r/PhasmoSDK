@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioClip;
-
-struct alignas(8) UnityStandardAssets_Effects_SmokeParticles : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* extinguishSounds;  // 0x20
+#pragma pack(push, 1)
+struct UnityStandardAssets_Effects_SmokeParticles : ::pha::unity::MonoBehaviour {
+    Il2CppObject* extinguishSounds;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Effects.SmokeParticles");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Effects_SmokeParticles) == 0x28, "sizeof(UnityStandardAssets_Effects_SmokeParticles)");
+static_assert(offsetof(UnityStandardAssets_Effects_SmokeParticles, extinguishSounds) == 0x20, "UnityStandardAssets_Effects_SmokeParticles.extinguishSounds");
 
 }  // namespace pha::game

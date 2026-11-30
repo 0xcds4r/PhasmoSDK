@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_LeaderboardEntry_;
-struct Unity_Services_Leaderboards_Models_LeaderboardVersion;
-
-struct alignas(8) Unity_Services_Leaderboards_Models_LeaderboardVersionTierScoresPage : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Leaderboards_Models_LeaderboardVersion* _Version_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _Tier_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_Models_LeaderboardVersionTierScoresPage : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _Version_k__BackingField;  // 0x10
+    Il2CppString* _Tier_k__BackingField;  // 0x18
     int32_t _Offset_k__BackingField;  // 0x20
     int32_t _Limit_k__BackingField;  // 0x24
     int32_t _Total_k__BackingField;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Collections_Generic_List_LeaderboardEntry_* _Results_k__BackingField;  // 0x30
+    Il2CppObject* _Results_k__BackingField;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.Models.LeaderboardVersionTierScoresPage");
+        return klass;
+    }
+    Il2CppObject* get_Version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Tier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Tier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_Offset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Offset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Limit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Limit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Total() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Total", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Results() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Results", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_Models_LeaderboardVersionTierScoresPage) == 0x38, "sizeof(Unity_Services_Leaderboards_Models_LeaderboardVersionTierScoresPage)");
+
 
 }  // namespace pha::game

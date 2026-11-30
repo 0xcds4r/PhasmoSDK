@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_TMPro_EventManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct TMPro_TMPro_EventManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMPro_EventManager");
+        return klass;
+    }
+    static void ON_MATERIAL_PROPERTY_CHANGED(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_MATERIAL_PROPERTY_CHANGED", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ON_FONT_PROPERTY_CHANGED(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_FONT_PROPERTY_CHANGED", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ON_SPRITE_ASSET_PROPERTY_CHANGED(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_SPRITE_ASSET_PROPERTY_CHANGED", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ON_TEXTMESHPRO_PROPERTY_CHANGED(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_TEXTMESHPRO_PROPERTY_CHANGED", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ON_DRAG_AND_DROP_MATERIAL_CHANGED(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_DRAG_AND_DROP_MATERIAL_CHANGED", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ON_TEXT_STYLE_PROPERTY_CHANGED(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_TEXT_STYLE_PROPERTY_CHANGED", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ON_COLOR_GRADIENT_PROPERTY_CHANGED(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_COLOR_GRADIENT_PROPERTY_CHANGED", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ON_TEXT_CHANGED(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_TEXT_CHANGED", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ON_TMP_SETTINGS_CHANGED() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_TMP_SETTINGS_CHANGED", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ON_RESOURCES_LOADED() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_RESOURCES_LOADED", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ON_TEXTMESHPRO_UGUI_PROPERTY_CHANGED(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_TEXTMESHPRO_UGUI_PROPERTY_CHANGED", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ON_COMPUTE_DT_EVENT(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ON_COMPUTE_DT_EVENT", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMPro_EventManager) == 0x10, "sizeof(TMPro_TMPro_EventManager)");
+
 
 }  // namespace pha::game

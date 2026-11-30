@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,28 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/ParticleSystem/CollisionModule.h"
+#include "game/types/ParticleSystem/ColorBySpeedModule.h"
+#include "game/types/ParticleSystem/ColorOverLifetimeModule.h"
+#include "game/types/ParticleSystem/EmissionModule.h"
+#include "game/types/ParticleSystem/ExternalForcesModule.h"
+#include "game/types/ParticleSystem/ForceOverLifetimeModule.h"
+#include "game/types/ParticleSystem/InheritVelocityModule.h"
+#include "game/types/ParticleSystem/LightsModule.h"
+#include "game/types/ParticleSystem/LimitVelocityOverLifetimeModule.h"
+#include "game/types/ParticleSystem/MainModule.h"
+#include "game/types/ParticleSystem/NoiseModule.h"
+#include "game/types/ParticleSystem/RotationBySpeedModule.h"
+#include "game/types/ParticleSystem/RotationOverLifetimeModule.h"
+#include "game/types/ParticleSystem/ShapeModule.h"
+#include "game/types/ParticleSystem/SizeBySpeedModule.h"
+#include "game/types/ParticleSystem/SizeOverLifetimeModule.h"
+#include "game/types/ParticleSystem/SubEmittersModule.h"
+#include "game/types/ParticleSystem/TextureSheetAnimationModule.h"
+#include "game/types/ParticleSystem/TrailModule.h"
+#include "game/types/ParticleSystem/TriggerModule.h"
+#include "game/types/ParticleSystem/VelocityOverLifetimeModule.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,48 +50,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ParticleSystem : ::pha::unity::Component {
+struct ParticleSystem_EmitParams;
+struct ParticleSystem_Particle;
+
+#pragma pack(push, 1)
+struct UnityEngine_ParticleSystem : ::pha::unity::Component {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ParticleSystem");
         return klass;
     }
-    void Play() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Play", 0);
+    void Emit(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Emit", 5);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
     }
-    void Stop() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+    void Emit(::pha::game::ParticleSystem_Particle* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Emit", {"ParticleSystem.Particle"});
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void Pause() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Pause", 0);
+    void set_enableEmission(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableEmission", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void Clear() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+    float get_startLifetime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startLifetime", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
-    }
-    void Emit(int32_t count) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("Emit", {"System.Int32"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, count);
+        return method.Invoke<float>(this);
     }
     bool get_isPlaying() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_isPlaying", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isEmitting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEmitting", 0);
         if (!method) {
             return {};
         }
@@ -102,15 +129,520 @@ struct alignas(8) UnityEngine_ParticleSystem : ::pha::unity::Component {
         }
         return method.Invoke<float>(this);
     }
-    void set_time(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_time", {"System.Single"});
+    void set_time(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_time", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useAutoRandomSeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useAutoRandomSeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useAutoRandomSeed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useAutoRandomSeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetParticles(::pha::game::ParticleSystem_Particle* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParticles", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetParticles(::pha::game::ParticleSystem_Particle* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParticles", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetParticles(::pha::game::ParticleSystem_Particle* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParticles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetParticles(::pha::game::ParticleSystem_Particle* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParticles", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t GetParticles(::pha::game::ParticleSystem_Particle* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParticles", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetParticles(::pha::game::ParticleSystem_Particle* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParticles", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void SetCustomParticleData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomParticleData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t GetCustomParticleData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomParticleData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void Simulate(float a0, bool a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Simulate", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Simulate(float a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Simulate", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Simulate(float a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Simulate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Simulate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Simulate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Play(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Play", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Play() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Play", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Pause(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pause", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Pause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pause", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Stop(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Stop(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Emit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Emit", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Emit_Internal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Emit_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Emit(::pha::game::ParticleSystem_EmitParams* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Emit", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitOld_Internal(::pha::game::ParticleSystem_Particle* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitOld_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TriggerSubEmitter(int32_t a0, ::pha::game::ParticleSystem_Particle* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerSubEmitter", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void TriggerSubEmitterForParticle(int32_t a0, ::pha::game::ParticleSystem_Particle* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerSubEmitterForParticle", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    ::pha::game::ParticleSystem_MainModule get_main() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_main", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_MainModule>(this);
+    }
+    ::pha::game::ParticleSystem_EmissionModule get_emission() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_emission", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_EmissionModule>(this);
+    }
+    ::pha::game::ParticleSystem_ShapeModule get_shape() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shape", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_ShapeModule>(this);
+    }
+    ::pha::game::ParticleSystem_VelocityOverLifetimeModule get_velocityOverLifetime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_velocityOverLifetime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_VelocityOverLifetimeModule>(this);
+    }
+    ::pha::game::ParticleSystem_LimitVelocityOverLifetimeModule get_limitVelocityOverLifetime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_limitVelocityOverLifetime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_LimitVelocityOverLifetimeModule>(this);
+    }
+    ::pha::game::ParticleSystem_InheritVelocityModule get_inheritVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inheritVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_InheritVelocityModule>(this);
+    }
+    ::pha::game::ParticleSystem_ForceOverLifetimeModule get_forceOverLifetime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_forceOverLifetime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_ForceOverLifetimeModule>(this);
+    }
+    ::pha::game::ParticleSystem_ColorOverLifetimeModule get_colorOverLifetime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorOverLifetime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_ColorOverLifetimeModule>(this);
+    }
+    ::pha::game::ParticleSystem_ColorBySpeedModule get_colorBySpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorBySpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_ColorBySpeedModule>(this);
+    }
+    ::pha::game::ParticleSystem_SizeOverLifetimeModule get_sizeOverLifetime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sizeOverLifetime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_SizeOverLifetimeModule>(this);
+    }
+    ::pha::game::ParticleSystem_SizeBySpeedModule get_sizeBySpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sizeBySpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_SizeBySpeedModule>(this);
+    }
+    ::pha::game::ParticleSystem_RotationOverLifetimeModule get_rotationOverLifetime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotationOverLifetime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_RotationOverLifetimeModule>(this);
+    }
+    ::pha::game::ParticleSystem_RotationBySpeedModule get_rotationBySpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotationBySpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_RotationBySpeedModule>(this);
+    }
+    ::pha::game::ParticleSystem_ExternalForcesModule get_externalForces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_externalForces", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_ExternalForcesModule>(this);
+    }
+    ::pha::game::ParticleSystem_NoiseModule get_noise() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_noise", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_NoiseModule>(this);
+    }
+    ::pha::game::ParticleSystem_CollisionModule get_collision() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_collision", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_CollisionModule>(this);
+    }
+    ::pha::game::ParticleSystem_TriggerModule get_trigger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trigger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_TriggerModule>(this);
+    }
+    ::pha::game::ParticleSystem_SubEmittersModule get_subEmitters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_subEmitters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_SubEmittersModule>(this);
+    }
+    ::pha::game::ParticleSystem_TextureSheetAnimationModule get_textureSheetAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textureSheetAnimation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_TextureSheetAnimationModule>(this);
+    }
+    ::pha::game::ParticleSystem_LightsModule get_lights() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lights", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_LightsModule>(this);
+    }
+    ::pha::game::ParticleSystem_TrailModule get_trails() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trails", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ParticleSystem_TrailModule>(this);
+    }
+    static bool get_isPlaying_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPlaying_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool get_isEmitting_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEmitting_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool get_isStopped_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isStopped_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool get_isPaused_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPaused_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t get_particleCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_particleCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static float get_time_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_time_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_time_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_time_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_useAutoRandomSeed_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useAutoRandomSeed_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void set_useAutoRandomSeed_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useAutoRandomSeed_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetParticles_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParticles_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static int32_t GetParticles_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParticles_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static void SetCustomParticleData_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomParticleData_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t GetCustomParticleData_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomParticleData_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void Simulate_Injected(Il2CppObject* a0, float a1, bool a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Simulate_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Play_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Play_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Pause_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pause_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Stop_Injected(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Clear_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Emit_Internal_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Emit_Internal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Emit_Injected(Il2CppObject* a0, ::pha::game::ParticleSystem_EmitParams* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Emit_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void EmitOld_Internal_Injected(Il2CppObject* a0, ::pha::game::ParticleSystem_Particle* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitOld_Internal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void TriggerSubEmitterForParticle_Injected(Il2CppObject* a0, int32_t a1, ::pha::game::ParticleSystem_Particle* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerSubEmitterForParticle_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
     }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ParticleSystem) == 0x18, "sizeof(UnityEngine_ParticleSystem)");
+
 
 }  // namespace pha::game

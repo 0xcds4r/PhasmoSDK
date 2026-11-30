@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct LegacyBadge;
-struct PrestigeBadge;
-struct UnityEngine_MeshRenderer;
-
+#pragma pack(push, 1)
 struct PlayerCharacter : ::pha::game::Photon_Pun_MonoBehaviourPun {
     bool isMaleCharacter;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::UnityEngine_MeshRenderer* vrRadio;  // 0x30
-    ::pha::unity::GameObject* headphones;  // 0x38
-    ::pha::unity::Transform* headAttach;  // 0x40
-    ::pha::game::LegacyBadge* legacyBadge;  // 0x48
-    ::pha::game::PrestigeBadge* prestigeBadge;  // 0x50
+    Il2CppObject* vrRadio;  // 0x30
+    Il2CppObject* headphones;  // 0x38
+    Il2CppObject* headAttach;  // 0x40
+    Il2CppObject* gameObjectsToToggle;  // 0x48
+    Il2CppObject* headRenderersToTurnOff;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerCharacter");
         return klass;
     }
-    void TurnHeadphones(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnHeadphones", 1);
+    void AttachToHead(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttachToHead", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChangeHeadObjectsLayer(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeHeadObjectsLayer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChangeModelLayerToVisible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeModelLayerToVisible", 1);
         if (!method) {
             return;
         }
@@ -59,21 +71,63 @@ struct PlayerCharacter : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void AttachToHead(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttachToHead", 1);
+    void ChangeHeadObjectsShadowCastingModeShadowsOnly(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeHeadObjectsShadowCastingModeShadowsOnly", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetModelObjectsVisible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetModelObjectsVisible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TurnHeadphones(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnHeadphones", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChangeLocalHeadObjectsToShadowCastingModeShadowsOnly(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeLocalHeadObjectsToShadowCastingModeShadowsOnly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPlayerBodyType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerBodyType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayerCharacter, isMaleCharacter) == 0x28, "PlayerCharacter.isMaleCharacter");
 static_assert(offsetof(PlayerCharacter, vrRadio) == 0x30, "PlayerCharacter.vrRadio");
 static_assert(offsetof(PlayerCharacter, headphones) == 0x38, "PlayerCharacter.headphones");
 static_assert(offsetof(PlayerCharacter, headAttach) == 0x40, "PlayerCharacter.headAttach");
-static_assert(offsetof(PlayerCharacter, legacyBadge) == 0x48, "PlayerCharacter.legacyBadge");
-static_assert(offsetof(PlayerCharacter, prestigeBadge) == 0x50, "PlayerCharacter.prestigeBadge");
-static_assert(sizeof(PlayerCharacter) == 0x58, "sizeof(PlayerCharacter)");
+static_assert(offsetof(PlayerCharacter, gameObjectsToToggle) == 0x48, "PlayerCharacter.gameObjectsToToggle");
+static_assert(offsetof(PlayerCharacter, headRenderersToTurnOff) == 0x50, "PlayerCharacter.headRenderersToTurnOff");
 
 }  // namespace pha::game

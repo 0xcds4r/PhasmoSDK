@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/UIR/ChainBuilderStats.h"
-#include "game/types/UnityEngine/UIElements/UIR/RenderChain/DepthOrderedDirtyTracking.h"
-#include "game/types/UnityEngine/UIElements/UIR/UIRVEShaderInfoAllocator.h"
+#include "game/types/RenderChain/DepthOrderedDirtyTracking.h"
 
 namespace pha::game {
 
@@ -31,59 +30,467 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RenderChain_RenderNodeData_;
-struct UnityEngine_Material;
-struct UnityEngine_Shader;
-struct UnityEngine_UIElements_AtlasBase;
-struct UnityEngine_UIElements_BaseVisualElementPanel;
-struct UnityEngine_UIElements_TextureRegistry;
-struct UnityEngine_UIElements_UIR_BasicNodePool_TextureEntry_;
-struct UnityEngine_UIElements_UIR_Implementation_UIRStylePainter;
-struct UnityEngine_UIElements_UIR_JobManager;
-struct UnityEngine_UIElements_UIR_LinkedPool_RenderChainCommand_;
-struct UnityEngine_UIElements_UIR_OpacityIdAccelerator;
-struct UnityEngine_UIElements_UIR_RenderChainCommand;
-struct UnityEngine_UIElements_UIR_TempAllocator_Vertex_;
-struct UnityEngine_UIElements_UIR_TempAllocator_ushort_;
-struct UnityEngine_UIElements_UIR_UIRenderDevice;
-struct UnityEngine_UIElements_UIR_VectorImageManager;
+struct RenderChain_VisualChangesProcessor;
 
-struct alignas(8) UnityEngine_UIElements_UIR_RenderChain : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_UIR_RenderChainCommand* m_FirstCommand;  // 0x10
-    ::pha::game::UnityEngine_UIElements_UIR_RenderChain_DepthOrderedDirtyTracking m_DirtyTracker;  // 0x18
-    ::pha::game::UnityEngine_UIElements_UIR_LinkedPool_RenderChainCommand_* m_CommandPool;  // 0x40
-    ::pha::game::UnityEngine_UIElements_UIR_BasicNodePool_TextureEntry_* m_TexturePool;  // 0x48
-    ::pha::game::System_Collections_Generic_List_RenderChain_RenderNodeData_* m_RenderNodesData;  // 0x50
-    ::pha::game::UnityEngine_Shader* m_DefaultShader;  // 0x58
-    ::pha::game::UnityEngine_Shader* m_DefaultWorldSpaceShader;  // 0x60
-    ::pha::game::UnityEngine_Material* m_DefaultMat;  // 0x68
-    ::pha::game::UnityEngine_Material* m_DefaultWorldSpaceMat;  // 0x70
-    bool m_BlockDirtyRegistration;  // 0x78
-    uint8_t _pad_0x79[0x3];
-    int32_t m_StaticIndex;  // 0x7c
-    int32_t m_ActiveRenderNodes;  // 0x80
-    int32_t m_CustomMaterialCommands;  // 0x84
-    ::pha::game::UnityEngine_UIElements_UIR_ChainBuilderStats m_Stats;  // 0x88
-    uint32_t m_StatsElementsAdded;  // 0xe8
-    uint32_t m_StatsElementsRemoved;  // 0xec
-    ::pha::game::UnityEngine_UIElements_TextureRegistry* m_TextureRegistry;  // 0xf0
-    ::pha::game::UnityEngine_UIElements_UIR_OpacityIdAccelerator* _opacityIdAccelerator_k__BackingField;  // 0xf8
-    bool _disposed_k__BackingField;  // 0x100
-    uint8_t _pad_0x101[0x7];
-    ::pha::game::UnityEngine_UIElements_BaseVisualElementPanel* _panel_k__BackingField;  // 0x108
-    ::pha::game::UnityEngine_UIElements_UIR_UIRenderDevice* _device_k__BackingField;  // 0x110
-    ::pha::game::UnityEngine_UIElements_AtlasBase* _atlas_k__BackingField;  // 0x118
-    ::pha::game::UnityEngine_UIElements_UIR_VectorImageManager* _vectorImageManager_k__BackingField;  // 0x120
-    ::pha::game::UnityEngine_UIElements_UIR_TempAllocator_Vertex_* _vertsPool_k__BackingField;  // 0x128
-    ::pha::game::UnityEngine_UIElements_UIR_TempAllocator_ushort_* _indicesPool_k__BackingField;  // 0x130
-    ::pha::game::UnityEngine_UIElements_UIR_JobManager* _jobManager_k__BackingField;  // 0x138
-    ::pha::game::UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator shaderInfoAllocator;  // 0x140
-    ::pha::game::UnityEngine_UIElements_UIR_Implementation_UIRStylePainter* _painter_k__BackingField;  // 0x210
-    bool _drawStats_k__BackingField;  // 0x218
-    bool _drawInCameras_k__BackingField;  // 0x219
-    uint8_t _tail_0x21a[0x6];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_RenderChain : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_FirstCommand;  // 0x10
+    ::pha::game::RenderChain_DepthOrderedDirtyTracking m_DirtyTracker;  // 0x18
+    ::pha::game::RenderChain_VisualChangesProcessor* m_VisualChangesProcessor;  // 0x40
+    Il2CppObject* m_CommandPool;  // 0x48
+    Il2CppObject* m_ExtraDataPool;  // 0x50
+    Il2CppObject* m_MeshHandleNodePool;  // 0x58
+    Il2CppObject* m_TexturePool;  // 0x60
+    Il2CppObject* m_ExtraData;  // 0x68
+    Il2CppObject* m_MeshGenerationDeferrer;  // 0x70
+    Il2CppObject* m_DefaultMat;  // 0x78
+    bool m_BlockDirtyRegistration;  // 0x80
+    uint8_t _pad_0x81[0x3];
+    Il2CppObject* m_Stats;  // 0x84
+    uint8_t _pad_0x8c[0x54];
+    uint32_t m_StatsElementsAdded;  // 0xe0
+    uint32_t m_StatsElementsRemoved;  // 0xe4
+    Il2CppObject* m_TextureRegistry;  // 0xe8
+    uint8_t _pad_0xf0[0x40];
+    Il2CppObject* entryRecorder;  // 0x130
+    uint8_t _pad_0x138[0x10];
+    Il2CppObject* shaderInfoAllocator;  // 0x148
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.RenderChain");
+        return klass;
+    }
+    Il2CppObject* get_opacityIdAccelerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_opacityIdAccelerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_opacityIdAccelerator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_opacityIdAccelerator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_statsByRef() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_statsByRef", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ProcessChanges() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessChanges", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SerializeCommandsForCameras() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeCommandsForCameras", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Render() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UIEOnChildAdded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIEOnChildAdded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UIEOnChildrenReordered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIEOnChildrenReordered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UIEOnChildRemoving(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIEOnChildRemoving", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UIEOnRenderHintsChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIEOnRenderHintsChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UIEOnClippingChanged(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIEOnClippingChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UIEOnOpacityChanged(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIEOnOpacityChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UIEOnColorChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIEOnColorChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UIEOnTransformOrSizeChanged(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIEOnTransformOrSizeChanged", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void UIEOnVisualsChanged(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIEOnVisualsChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UIEOnOpacityIdChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIEOnOpacityIdChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UIEOnDisableRenderingChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIEOnDisableRenderingChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_panel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_panel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_panel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_panel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_device() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_device", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_device(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_device", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_elementBuilder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_elementBuilder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_atlas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_atlas(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_atlas", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_vectorImageManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vectorImageManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_vectorImageManager(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vectorImageManager", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_tempMeshAllocator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tempMeshAllocator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_tempMeshAllocator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tempMeshAllocator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_meshWriteDataPool() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_meshWriteDataPool", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_entryPool() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_entryPool", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_meshGenerationDeferrer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_meshGenerationDeferrer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_meshGenerationNodeManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_meshGenerationNodeManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_meshGenerationNodeManager(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_meshGenerationNodeManager", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_jobManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_jobManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_jobManager(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_jobManager", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_drawStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_drawStats", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_drawStats(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_drawStats", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_drawInCameras() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_drawInCameras", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isFlat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isFlat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_forceGammaRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_forceGammaRendering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void EnsureFitsDepth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureFitsDepth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChildWillBeRemoved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChildWillBeRemoved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* AllocCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void FreeCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRenderCommandAdded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRenderCommandAdded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRenderCommandsRemoved(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRenderCommandsRemoved", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RepaintTexturedElements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RepaintTexturedElements", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetOrAddExtraData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrAddExtraData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void FreeExtraData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeExtraData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InsertExtraMesh(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertExtraMesh", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FreeExtraMeshes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeExtraMeshes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InsertTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertTexture", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void ResetTextures(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetTextures", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DrawStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawStats", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* GetFirstElementInPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFirstElementInPanel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_RenderChain) == 0x220, "sizeof(UnityEngine_UIElements_UIR_RenderChain)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_FirstCommand) == 0x10, "UnityEngine_UIElements_UIR_RenderChain.m_FirstCommand");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_DirtyTracker) == 0x18, "UnityEngine_UIElements_UIR_RenderChain.m_DirtyTracker");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_VisualChangesProcessor) == 0x40, "UnityEngine_UIElements_UIR_RenderChain.m_VisualChangesProcessor");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_CommandPool) == 0x48, "UnityEngine_UIElements_UIR_RenderChain.m_CommandPool");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_ExtraDataPool) == 0x50, "UnityEngine_UIElements_UIR_RenderChain.m_ExtraDataPool");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_MeshHandleNodePool) == 0x58, "UnityEngine_UIElements_UIR_RenderChain.m_MeshHandleNodePool");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_TexturePool) == 0x60, "UnityEngine_UIElements_UIR_RenderChain.m_TexturePool");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_ExtraData) == 0x68, "UnityEngine_UIElements_UIR_RenderChain.m_ExtraData");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_MeshGenerationDeferrer) == 0x70, "UnityEngine_UIElements_UIR_RenderChain.m_MeshGenerationDeferrer");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_DefaultMat) == 0x78, "UnityEngine_UIElements_UIR_RenderChain.m_DefaultMat");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_BlockDirtyRegistration) == 0x80, "UnityEngine_UIElements_UIR_RenderChain.m_BlockDirtyRegistration");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_Stats) == 0x84, "UnityEngine_UIElements_UIR_RenderChain.m_Stats");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_StatsElementsAdded) == 0xe0, "UnityEngine_UIElements_UIR_RenderChain.m_StatsElementsAdded");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_StatsElementsRemoved) == 0xe4, "UnityEngine_UIElements_UIR_RenderChain.m_StatsElementsRemoved");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, m_TextureRegistry) == 0xe8, "UnityEngine_UIElements_UIR_RenderChain.m_TextureRegistry");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, entryRecorder) == 0x130, "UnityEngine_UIElements_UIR_RenderChain.entryRecorder");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChain, shaderInfoAllocator) == 0x148, "UnityEngine_UIElements_UIR_RenderChain.shaderInfoAllocator");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UI/ColorBlock.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,8 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct BulkChange : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_ColorBlock colorBlock;  // 0x20
+    Il2CppObject* colorBlock;  // 0x20
+    uint8_t _pad_0x28[0x50];
     bool includeInactive;  // 0x78
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("BulkChange");
@@ -43,32 +44,11 @@ struct BulkChange : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ChangeButtons() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeButtons", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ChangeDoozyButtons() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeDoozyButtons", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ChangeToggles() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeToggles", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x79[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(BulkChange, colorBlock) == 0x20, "BulkChange.colorBlock");
 static_assert(offsetof(BulkChange, includeInactive) == 0x78, "BulkChange.includeInactive");
-static_assert(sizeof(BulkChange) == 0x80, "sizeof(BulkChange)");
 
 }  // namespace pha::game

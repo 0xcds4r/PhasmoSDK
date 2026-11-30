@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/Length.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,105 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_BackgroundSize {
-    int32_t m_SizeType;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::UnityEngine_UIElements_Length m_X;  // 0x8
-    ::pha::game::UnityEngine_UIElements_Length m_Y;  // 0x10
+    Il2CppObject* m_SizeType;  // 0x0
+    Il2CppObject* m_X() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* m_Y;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.BackgroundSize");
+        return klass;
+    }
+    Il2CppObject* get_sizeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sizeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sizeType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sizeType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_x() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_x", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_x(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_x", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_y() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_y", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_y(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_y", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Initial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_BackgroundSize) == 0x18, "sizeof(UnityEngine_UIElements_BackgroundSize)");
+static_assert(offsetof(UnityEngine_UIElements_BackgroundSize, m_SizeType) == 0x0, "UnityEngine_UIElements_BackgroundSize.m_SizeType");
+static_assert(offsetof(UnityEngine_UIElements_BackgroundSize, m_Y) == 0xc, "UnityEngine_UIElements_BackgroundSize.m_Y");
 
 }  // namespace pha::game

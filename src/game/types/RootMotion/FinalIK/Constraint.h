@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_Constraint : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Transform* transform;  // 0x10
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_Constraint : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* transform;  // 0x10
     float weight;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.Constraint");
+        return klass;
+    }
+    bool get_isValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdateConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateConstraint", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_Constraint) == 0x20, "sizeof(RootMotion_FinalIK_Constraint)");
+static_assert(offsetof(RootMotion_FinalIK_Constraint, transform) == 0x10, "RootMotion_FinalIK_Constraint.transform");
+static_assert(offsetof(RootMotion_FinalIK_Constraint, weight) == 0x18, "RootMotion_FinalIK_Constraint.weight");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/ReadOnlySpan_char_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_DTSubString : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_ReadOnlySpan_char_ s;  // 0x10
-    int32_t index;  // 0x20
-    int32_t length;  // 0x24
-    int32_t type;  // 0x28
-    int32_t value;  // 0x2c
+#pragma pack(push, 1)
+struct System_DTSubString {
+    Il2CppObject* s;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    int32_t index;  // 0x10
+    int32_t length;  // 0x14
+    Il2CppObject* type;  // 0x18
+    int32_t value() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.DTSubString");
+        return klass;
+    }
+    char16_t get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_DTSubString) == 0x30, "sizeof(System_DTSubString)");
+static_assert(offsetof(System_DTSubString, s) == 0x0, "System_DTSubString.s");
+static_assert(offsetof(System_DTSubString, index) == 0x10, "System_DTSubString.index");
+static_assert(offsetof(System_DTSubString, length) == 0x14, "System_DTSubString.length");
+static_assert(offsetof(System_DTSubString, type) == 0x18, "System_DTSubString.type");
 
 }  // namespace pha::game

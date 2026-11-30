@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Newtonsoft_Json_JsonPosition {
-    int32_t Type;  // 0x0
-    int32_t Position;  // 0x4
-    ::pha::il2cpp::Il2CppString* PropertyName;  // 0x8
+    Il2CppObject* Type;  // 0x0
+    int32_t Position() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppString* PropertyName;  // 0x8
     bool HasIndex;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.JsonPosition");
+        return klass;
+    }
+    int32_t CalculateLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void WriteTo(Il2CppObject* a0, Il2CppObject* a1, char16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTo", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static bool TypeHasIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TypeHasIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* BuildPath(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildPath", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* FormatMessage(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatMessage", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
     uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_JsonPosition) == 0x18, "sizeof(Newtonsoft_Json_JsonPosition)");
+static_assert(offsetof(Newtonsoft_Json_JsonPosition, Type) == 0x0, "Newtonsoft_Json_JsonPosition.Type");
+static_assert(offsetof(Newtonsoft_Json_JsonPosition, PropertyName) == 0x8, "Newtonsoft_Json_JsonPosition.PropertyName");
+static_assert(offsetof(Newtonsoft_Json_JsonPosition, HasIndex) == 0x10, "Newtonsoft_Json_JsonPosition.HasIndex");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_AccessToken : ::pha::game::Unity_Services_Authentication_BaseJwt {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* Audience;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_AccessToken : ::pha::game::Unity_Services_Authentication_BaseJwt {
+    Il2CppString* Audience;  // 0x10
     int64_t IssuedAt;  // 0x18
-    ::pha::il2cpp::Il2CppString* Subject;  // 0x20
+    Il2CppString* Subject;  // 0x20
     int64_t Expiration;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.AccessToken");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_AccessToken) == 0x30, "sizeof(Unity_Services_Authentication_AccessToken)");
+static_assert(offsetof(Unity_Services_Authentication_AccessToken, Audience) == 0x10, "Unity_Services_Authentication_AccessToken.Audience");
+static_assert(offsetof(Unity_Services_Authentication_AccessToken, IssuedAt) == 0x18, "Unity_Services_Authentication_AccessToken.IssuedAt");
+static_assert(offsetof(Unity_Services_Authentication_AccessToken, Subject) == 0x20, "Unity_Services_Authentication_AccessToken.Subject");
+static_assert(offsetof(Unity_Services_Authentication_AccessToken, Expiration) == 0x28, "Unity_Services_Authentication_AccessToken.Expiration");
 
 }  // namespace pha::game

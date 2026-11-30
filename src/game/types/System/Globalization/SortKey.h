@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_SortKey : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* source;  // 0x10
-    Il2CppArray<uint8_t>* key;  // 0x18
-    int32_t options;  // 0x20
-    int32_t lcid;  // 0x24
+#pragma pack(push, 1)
+struct System_Globalization_SortKey : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* source;  // 0x10
+    uint8_t key;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    Il2CppObject* options;  // 0x20
+    int32_t lcid() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.SortKey");
+        return klass;
+    }
+    static int32_t Compare(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    Il2CppString* get_OriginalString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OriginalString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t get_KeyData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_SortKey) == 0x28, "sizeof(System_Globalization_SortKey)");
+static_assert(offsetof(System_Globalization_SortKey, source) == 0x10, "System_Globalization_SortKey.source");
+static_assert(offsetof(System_Globalization_SortKey, key) == 0x18, "System_Globalization_SortKey.key");
+static_assert(offsetof(System_Globalization_SortKey, options) == 0x20, "System_Globalization_SortKey.options");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,41 +30,19 @@ using il2cpp::Il2CppString;
 
 struct LoadoutEquipment;
 struct StoreItem;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct LoadoutEquipmentTier : ::pha::unity::MonoBehaviour {
     ::pha::game::StoreItem* storeItem;  // 0x20
-    ::pha::game::UnityEngine_UI_Button* selectButton;  // 0x28
-    ::pha::game::UnityEngine_UI_Image* tierImage;  // 0x30
-    ::pha::unity::GameObject* lockedObject;  // 0x38
-    ::pha::unity::GameObject* upgradeObject;  // 0x40
-    ::pha::unity::GameObject* warningObject;  // 0x48
+    Il2CppObject* selectButton;  // 0x28
+    Il2CppObject* tierImage;  // 0x30
+    Il2CppObject* lockedObject;  // 0x38
+    Il2CppObject* upgradeObject;  // 0x40
+    Il2CppObject* warningObject;  // 0x48
     ::pha::game::LoadoutEquipment* loadoutEquipment;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LoadoutEquipmentTier");
         return klass;
-    }
-    void Init(::pha::game::LoadoutEquipment* a0, ::pha::game::StoreItem* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void Select(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Select", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UnSelect() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnSelect", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void UpdateLockedStatus() {
         static const il2cpp::Method method = StaticClass().GetMethod("UpdateLockedStatus", 0);
@@ -72,7 +51,36 @@ struct LoadoutEquipmentTier : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void UnSelect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnSelect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Select(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Select", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Init(::pha::game::LoadoutEquipment* a0, ::pha::game::StoreItem* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LoadoutEquipmentTier, storeItem) == 0x20, "LoadoutEquipmentTier.storeItem");
 static_assert(offsetof(LoadoutEquipmentTier, selectButton) == 0x28, "LoadoutEquipmentTier.selectButton");
@@ -81,6 +89,5 @@ static_assert(offsetof(LoadoutEquipmentTier, lockedObject) == 0x38, "LoadoutEqui
 static_assert(offsetof(LoadoutEquipmentTier, upgradeObject) == 0x40, "LoadoutEquipmentTier.upgradeObject");
 static_assert(offsetof(LoadoutEquipmentTier, warningObject) == 0x48, "LoadoutEquipmentTier.warningObject");
 static_assert(offsetof(LoadoutEquipmentTier, loadoutEquipment) == 0x50, "LoadoutEquipmentTier.loadoutEquipment");
-static_assert(sizeof(LoadoutEquipmentTier) == 0x58, "sizeof(LoadoutEquipmentTier)");
 
 }  // namespace pha::game

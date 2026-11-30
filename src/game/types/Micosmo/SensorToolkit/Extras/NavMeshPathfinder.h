@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,130 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_ObservableTransform;
-struct UnityEngine_Coroutine;
-
-struct alignas(8) Micosmo_SensorToolkit_Extras_NavMeshPathfinder : ::pha::unity::MonoBehaviour {
-    float AgentRadius;  // 0x20
-    float AgentHeight;  // 0x24
-    float RecalculateTime;  // 0x28
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_Extras_NavMeshPathfinder : ::pha::unity::MonoBehaviour {
+    float field_20;  // 0x20
+    float field_24;  // 0x24
+    float field_28;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::Micosmo_SensorToolkit_ObservableTransform* target;  // 0x30
-    bool IsPathReady;  // 0x38
+    Il2CppObject* target;  // 0x30
+    bool field_38;  // 0x38
     uint8_t _pad_0x39[0x3];
-    float RemainingDistance;  // 0x3c
-    bool IsDestinationReached;  // 0x40
+    float field_3c;  // 0x3c
+    bool field_40;  // 0x40
     uint8_t _pad_0x41[0x3];
-    ::pha::unity::Vector3 targetPosition;  // 0x44
-    int32_t mode;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::unity::NavMeshAgent* agent;  // 0x58
-    Il2CppArray<::pha::unity::Vector3*>* corners;  // 0x60
-    ::pha::game::UnityEngine_Coroutine* calculatePathRoutineInstance;  // 0x68
-    int32_t pathLength;  // 0x70
-    float stuckTimer;  // 0x74
+    Il2CppObject* field_44;  // 0x44
+    uint8_t _pad_0x4c[0x4];
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    int32_t field_70;  // 0x70
+    float field_74;  // 0x74
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.Extras.NavMeshPathfinder");
+        return klass;
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopAndClear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopAndClear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_NextCorner() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NextCorner", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_TargetPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Target() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Target", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetTargetPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTargetPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTargetTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTargetTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder) == 0x78, "sizeof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder)");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_20) == 0x20, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_20");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_24) == 0x24, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_24");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_28) == 0x28, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_28");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, target) == 0x30, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.target");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_38) == 0x38, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_38");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_3c) == 0x3c, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_3c");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_40) == 0x40, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_40");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_44) == 0x44, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_44");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_50) == 0x50, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_50");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_58) == 0x58, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_58");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_60) == 0x60, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_60");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_68) == 0x68, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_68");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_70) == 0x70, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_70");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_NavMeshPathfinder, field_74) == 0x74, "Micosmo_SensorToolkit_Extras_NavMeshPathfinder.field_74");
 
 }  // namespace pha::game

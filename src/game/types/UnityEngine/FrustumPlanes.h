@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_FrustumPlanes : ::pha::il2cpp::Il2CppObject {
-    float left;  // 0x10
-    float right;  // 0x14
-    float bottom;  // 0x18
-    float top;  // 0x1c
-    float zNear;  // 0x20
-    float zFar;  // 0x24
+#pragma pack(push, 1)
+struct UnityEngine_FrustumPlanes {
+    float left;  // 0x0
+    float right;  // 0x4
+    float bottom;  // 0x8
+    float top;  // 0xc
+    float zNear;  // 0x10
+    float zFar;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.FrustumPlanes");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_FrustumPlanes) == 0x28, "sizeof(UnityEngine_FrustumPlanes)");
+static_assert(offsetof(UnityEngine_FrustumPlanes, left) == 0x0, "UnityEngine_FrustumPlanes.left");
+static_assert(offsetof(UnityEngine_FrustumPlanes, right) == 0x4, "UnityEngine_FrustumPlanes.right");
+static_assert(offsetof(UnityEngine_FrustumPlanes, bottom) == 0x8, "UnityEngine_FrustumPlanes.bottom");
+static_assert(offsetof(UnityEngine_FrustumPlanes, top) == 0xc, "UnityEngine_FrustumPlanes.top");
+static_assert(offsetof(UnityEngine_FrustumPlanes, zNear) == 0x10, "UnityEngine_FrustumPlanes.zNear");
+static_assert(offsetof(UnityEngine_FrustumPlanes, zFar) == 0x14, "UnityEngine_FrustumPlanes.zFar");
 
 }  // namespace pha::game

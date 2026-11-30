@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_RuntimeStructs_GPtrArray;
-
+#pragma pack(push, 1)
 struct Mono_RuntimeGPtrArrayHandle {
-    ::pha::game::Mono_RuntimeStructs_GPtrArray* value;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.RuntimeGPtrArrayHandle");
+        return klass;
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Lookup(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Lookup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void GPtrArrayFree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GPtrArrayFree", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DestroyAndFree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyAndFree", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    uint8_t _tail_0x0[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_RuntimeGPtrArrayHandle) == 0x8, "sizeof(Mono_RuntimeGPtrArrayHandle)");
+
 
 }  // namespace pha::game

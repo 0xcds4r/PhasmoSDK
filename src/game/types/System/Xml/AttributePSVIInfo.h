@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaInfo;
-
-struct alignas(8) System_Xml_AttributePSVIInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* localName;  // 0x10
-    ::pha::il2cpp::Il2CppString* namespaceUri;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_AttributePSVIInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* localName;  // 0x10
+    Il2CppString* namespaceUri;  // 0x18
     Il2CppObject* typedAttributeValue;  // 0x20
-    ::pha::game::System_Xml_Schema_XmlSchemaInfo* attributeSchemaInfo;  // 0x28
+    Il2CppObject* attributeSchemaInfo;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.AttributePSVIInfo");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_AttributePSVIInfo) == 0x30, "sizeof(System_Xml_AttributePSVIInfo)");
+static_assert(offsetof(System_Xml_AttributePSVIInfo, localName) == 0x10, "System_Xml_AttributePSVIInfo.localName");
+static_assert(offsetof(System_Xml_AttributePSVIInfo, namespaceUri) == 0x18, "System_Xml_AttributePSVIInfo.namespaceUri");
+static_assert(offsetof(System_Xml_AttributePSVIInfo, typedAttributeValue) == 0x20, "System_Xml_AttributePSVIInfo.typedAttributeValue");
+static_assert(offsetof(System_Xml_AttributePSVIInfo, attributeSchemaInfo) == 0x28, "System_Xml_AttributePSVIInfo.attributeSchemaInfo");
 
 }  // namespace pha::game

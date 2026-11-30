@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/DrawingSettings/_shaderPassNames_e__FixedBuffer.h"
-#include "game/types/UnityEngine/Rendering/SortingSettings.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,20 +28,129 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_DrawingSettings {
-    ::pha::game::UnityEngine_Rendering_SortingSettings m_SortingSettings;  // 0x0
-    ::pha::game::UnityEngine_Rendering_DrawingSettings__shaderPassNames_e__FixedBuffer shaderPassNames;  // 0x60
-    int32_t m_PerObjectData;  // 0x64
-    int32_t m_Flags;  // 0x68
-    int32_t m_OverrideShaderID;  // 0x6c
-    int32_t m_OverrideShaderPassIndex;  // 0x70
-    int32_t m_OverrideMaterialInstanceId;  // 0x74
-    int32_t m_OverrideMaterialPassIndex;  // 0x78
-    int32_t m_fallbackMaterialInstanceId;  // 0x7c
-    int32_t m_MainLightIndex;  // 0x80
-    int32_t m_UseSrpBatcher;  // 0x84
+    Il2CppObject* m_SortingSettings;  // 0x0
+    uint8_t _pad_0x8[0x58];
+    Il2CppObject* shaderPassNames;  // 0x60
+    uint8_t _pad_0x68[0x38];
+    Il2CppObject* m_PerObjectData;  // 0xa0
+    Il2CppObject* m_Flags() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa4, sizeof(value)); return value; }
+    int32_t m_OverrideShaderID;  // 0xa8
+    int32_t m_OverrideShaderPassIndex;  // 0xac
+    int32_t m_OverrideMaterialInstanceId;  // 0xb0
+    int32_t m_OverrideMaterialPassIndex;  // 0xb4
+    int32_t m_fallbackMaterialInstanceId;  // 0xb8
+    int32_t m_MainLightIndex;  // 0xbc
+    int32_t m_UseSrpBatcher;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.DrawingSettings");
+        return klass;
+    }
+    void set_perObjectData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_perObjectData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_enableDynamicBatching(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableDynamicBatching", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_enableInstancing(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableInstancing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_overrideMaterial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideMaterial", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_overrideShader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideShader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_overrideMaterialPassIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideMaterialPassIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_overrideShaderPassIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideShaderPassIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_mainLightIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mainLightIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetShaderPassName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShaderPassName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetShaderPassName(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetShaderPassName", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    uint8_t _tail_0xc4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_DrawingSettings) == 0x88, "sizeof(UnityEngine_Rendering_DrawingSettings)");
+static_assert(offsetof(UnityEngine_Rendering_DrawingSettings, m_SortingSettings) == 0x0, "UnityEngine_Rendering_DrawingSettings.m_SortingSettings");
+static_assert(offsetof(UnityEngine_Rendering_DrawingSettings, shaderPassNames) == 0x60, "UnityEngine_Rendering_DrawingSettings.shaderPassNames");
+static_assert(offsetof(UnityEngine_Rendering_DrawingSettings, m_PerObjectData) == 0xa0, "UnityEngine_Rendering_DrawingSettings.m_PerObjectData");
+static_assert(offsetof(UnityEngine_Rendering_DrawingSettings, m_OverrideShaderID) == 0xa8, "UnityEngine_Rendering_DrawingSettings.m_OverrideShaderID");
+static_assert(offsetof(UnityEngine_Rendering_DrawingSettings, m_OverrideShaderPassIndex) == 0xac, "UnityEngine_Rendering_DrawingSettings.m_OverrideShaderPassIndex");
+static_assert(offsetof(UnityEngine_Rendering_DrawingSettings, m_OverrideMaterialInstanceId) == 0xb0, "UnityEngine_Rendering_DrawingSettings.m_OverrideMaterialInstanceId");
+static_assert(offsetof(UnityEngine_Rendering_DrawingSettings, m_OverrideMaterialPassIndex) == 0xb4, "UnityEngine_Rendering_DrawingSettings.m_OverrideMaterialPassIndex");
+static_assert(offsetof(UnityEngine_Rendering_DrawingSettings, m_fallbackMaterialInstanceId) == 0xb8, "UnityEngine_Rendering_DrawingSettings.m_fallbackMaterialInstanceId");
+static_assert(offsetof(UnityEngine_Rendering_DrawingSettings, m_MainLightIndex) == 0xbc, "UnityEngine_Rendering_DrawingSettings.m_MainLightIndex");
+static_assert(offsetof(UnityEngine_Rendering_DrawingSettings, m_UseSrpBatcher) == 0xc0, "UnityEngine_Rendering_DrawingSettings.m_UseSrpBatcher");
 
 }  // namespace pha::game

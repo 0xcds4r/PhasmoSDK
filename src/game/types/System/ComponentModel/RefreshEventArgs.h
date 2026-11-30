@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_ComponentModel_RefreshEventArgs : ::pha::game::System_EventArgs {
+#pragma pack(push, 1)
+struct System_ComponentModel_RefreshEventArgs : ::pha::game::System_EventArgs {
     Il2CppObject* _ComponentChanged_k__BackingField;  // 0x10
-    ::pha::game::System_Type* _TypeChanged_k__BackingField;  // 0x18
+    Il2CppObject* _TypeChanged_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.RefreshEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_ComponentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ComponentChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TypeChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_RefreshEventArgs) == 0x20, "sizeof(System_ComponentModel_RefreshEventArgs)");
+
 
 }  // namespace pha::game

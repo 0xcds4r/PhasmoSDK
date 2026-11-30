@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_LabelScopeInfo_;
-struct System_Linq_Expressions_Interpreter_BranchLabel;
-struct System_Linq_Expressions_LabelTarget;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_LabelInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Linq_Expressions_LabelTarget* _node;  // 0x10
-    ::pha::game::System_Linq_Expressions_Interpreter_BranchLabel* _label;  // 0x18
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_LabelInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _node;  // 0x10
+    Il2CppObject* _label;  // 0x18
     Il2CppObject* _definitions;  // 0x20
-    ::pha::game::System_Collections_Generic_List_LabelScopeInfo_* _references;  // 0x28
+    Il2CppObject* _references;  // 0x28
     bool _acrossBlockJump;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.LabelInfo");
+        return klass;
+    }
+    Il2CppObject* GetLabel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLabel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Reference(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Define(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Define", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ValidateJump(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateJump", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ValidateFinish() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateFinish", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnsureLabel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureLabel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool DefinedIn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefinedIn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_HasDefinitions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasDefinitions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* FirstDefinition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FirstDefinition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddDefinition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDefinition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasMultipleDefinitions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasMultipleDefinitions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_LabelInfo) == 0x38, "sizeof(System_Linq_Expressions_Interpreter_LabelInfo)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LabelInfo, _node) == 0x10, "System_Linq_Expressions_Interpreter_LabelInfo._node");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LabelInfo, _label) == 0x18, "System_Linq_Expressions_Interpreter_LabelInfo._label");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LabelInfo, _definitions) == 0x20, "System_Linq_Expressions_Interpreter_LabelInfo._definitions");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LabelInfo, _references) == 0x28, "System_Linq_Expressions_Interpreter_LabelInfo._references");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LabelInfo, _acrossBlockJump) == 0x30, "System_Linq_Expressions_Interpreter_LabelInfo._acrossBlockJump");
 
 }  // namespace pha::game

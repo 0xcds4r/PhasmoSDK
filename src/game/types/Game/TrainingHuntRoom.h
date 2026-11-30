@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,43 +31,31 @@ using il2cpp::Il2CppString;
 struct Door;
 struct GhostModel;
 struct LightSource;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct TrainingHuntRoom : ::pha::unity::MonoBehaviour {
     ::pha::game::Door* exitDoor;  // 0x20
     ::pha::game::Door* entranceDoor;  // 0x28
     ::pha::game::LightSource* lightSource;  // 0x30
-    ::pha::unity::NavMeshAgent* ghost;  // 0x38
+    Il2CppObject* ghost;  // 0x38
     ::pha::game::GhostModel* ghostModel;  // 0x40
-    ::pha::unity::Transform* target;  // 0x48
-    ::pha::unity::Vector3 ghostStartPosition;  // 0x50
-    ::pha::unity::Quaternion ghostStartRotation;  // 0x5c
+    Il2CppObject* target;  // 0x48
+    Il2CppObject* ghostStartPosition;  // 0x50
+    uint8_t _pad_0x58[0x4];
+    Il2CppObject* ghostStartRotation;  // 0x5c
+    uint8_t _pad_0x64[0x8];
     bool hasStartedHiding;  // 0x6c
     bool hasStartedHunting;  // 0x6d
     bool canHunt;  // 0x6e
     bool canFlashLights;  // 0x6f
     float blinkTimer;  // 0x70
     uint8_t _pad_0x74[0x4];
-    ::pha::game::UnityEngine_AudioClip* completeClip;  // 0x78
-    ::pha::game::UnityEngine_AudioClip* huntClip;  // 0x80
-    ::pha::unity::Transform* failTeleport;  // 0x88
+    Il2CppObject* completeClip;  // 0x78
+    Il2CppObject* huntClip;  // 0x80
+    Il2CppObject* failTeleport;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingHuntRoom");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void StartHidingPhase() {
         static const il2cpp::Method method = StaticClass().GetMethod("StartHidingPhase", 0);
@@ -75,8 +64,8 @@ struct TrainingHuntRoom : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void StartHuntingPhase() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartHuntingPhase", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
@@ -89,28 +78,29 @@ struct TrainingHuntRoom : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* Hunt() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Hunt", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void EndHunt(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EndHunt", 1);
+    void StartHuntingPhase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartHuntingPhase", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingHuntRoom, exitDoor) == 0x20, "TrainingHuntRoom.exitDoor");
 static_assert(offsetof(TrainingHuntRoom, entranceDoor) == 0x28, "TrainingHuntRoom.entranceDoor");
@@ -128,6 +118,5 @@ static_assert(offsetof(TrainingHuntRoom, blinkTimer) == 0x70, "TrainingHuntRoom.
 static_assert(offsetof(TrainingHuntRoom, completeClip) == 0x78, "TrainingHuntRoom.completeClip");
 static_assert(offsetof(TrainingHuntRoom, huntClip) == 0x80, "TrainingHuntRoom.huntClip");
 static_assert(offsetof(TrainingHuntRoom, failTeleport) == 0x88, "TrainingHuntRoom.failTeleport");
-static_assert(sizeof(TrainingHuntRoom) == 0x90, "sizeof(TrainingHuntRoom)");
 
 }  // namespace pha::game

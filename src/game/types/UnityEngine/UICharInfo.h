@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UICharInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector2 cursorPos;  // 0x10
-    float charWidth;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UICharInfo {
+    Il2CppObject* cursorPos;  // 0x0
+    float charWidth;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UICharInfo");
+        return klass;
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UICharInfo) == 0x20, "sizeof(UnityEngine_UICharInfo)");
+static_assert(offsetof(UnityEngine_UICharInfo, cursorPos) == 0x0, "UnityEngine_UICharInfo.cursorPos");
+static_assert(offsetof(UnityEngine_UICharInfo, charWidth) == 0x8, "UnityEngine_UICharInfo.charWidth");
 
 }  // namespace pha::game

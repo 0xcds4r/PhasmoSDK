@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputActionProperty.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,28 +28,347 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputAction;
+struct InputAction_CallbackContext;
 
-struct alignas(8) UnityEngine_InputSystem_XR_TrackedPoseDriver : ::pha::unity::MonoBehaviour {
-    int32_t m_TrackingType;  // 0x20
-    int32_t m_UpdateType;  // 0x24
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XR_TrackedPoseDriver : ::pha::unity::MonoBehaviour {
+    ::pha::game::TrackedPoseDriver_TrackingType m_TrackingType;  // 0x20
+    ::pha::game::TrackedPoseDriver_UpdateType m_UpdateType;  // 0x24
     bool m_IgnoreTrackingState;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_PositionInput;  // 0x30
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_RotationInput;  // 0x48
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_TrackingStateInput;  // 0x60
-    ::pha::unity::Vector3 m_CurrentPosition;  // 0x78
-    ::pha::unity::Quaternion m_CurrentRotation;  // 0x84
-    int32_t m_CurrentTrackingState;  // 0x94
+    Il2CppObject* m_PositionInput;  // 0x30
+    uint8_t _pad_0x38[0x10];
+    Il2CppObject* m_RotationInput;  // 0x48
+    uint8_t _pad_0x50[0x10];
+    Il2CppObject* m_TrackingStateInput;  // 0x60
+    uint8_t _pad_0x68[0x10];
+    Il2CppObject* m_CurrentPosition;  // 0x78
+    uint8_t _pad_0x80[0x4];
+    Il2CppObject* m_CurrentRotation;  // 0x84
+    uint8_t _pad_0x8c[0x8];
+    ::pha::game::TrackedPoseDriver_TrackingStates m_CurrentTrackingState;  // 0x94
     bool m_RotationBound;  // 0x98
     bool m_PositionBound;  // 0x99
     bool m_TrackingStateBound;  // 0x9a
     bool m_IsFirstUpdate;  // 0x9b
     uint8_t _pad_0x9c[0x4];
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_PositionAction;  // 0xa0
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_RotationAction;  // 0xa8
+    Il2CppObject* m_PositionAction;  // 0xa0
+    Il2CppObject* m_RotationAction;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.TrackedPoseDriver");
+        return klass;
+    }
+    ::pha::game::TrackedPoseDriver_TrackingType get_trackingType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackingType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TrackedPoseDriver_TrackingType>(this);
+    }
+    void set_trackingType(::pha::game::TrackedPoseDriver_TrackingType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackingType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TrackedPoseDriver_UpdateType get_updateType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TrackedPoseDriver_UpdateType>(this);
+    }
+    void set_updateType(::pha::game::TrackedPoseDriver_UpdateType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_updateType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ignoreTrackingState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreTrackingState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreTrackingState(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreTrackingState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_positionInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_positionInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_positionInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_positionInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rotationInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotationInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rotationInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotationInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackingStateInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackingStateInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackingStateInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackingStateInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BindActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnbindActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnbindActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BindPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BindRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindRotation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BindTrackingState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindTrackingState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnbindPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnbindPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnbindRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnbindRotation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnbindTrackingState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnbindTrackingState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPositionPerformed(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPositionPerformed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPositionCanceled(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPositionCanceled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRotationPerformed(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRotationPerformed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRotationCanceled(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRotationCanceled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTrackingStatePerformed(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTrackingStatePerformed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTrackingStateCanceled(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTrackingStateCanceled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCallback", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadTrackingState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTrackingState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBeforeRender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeRender", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PerformUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLocalTransform(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLocalTransform", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool HasStereoCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasStereoCamera", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_positionAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_positionAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_positionAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_positionAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rotationAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotationAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rotationAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotationAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_TrackedPoseDriver) == 0xb0, "sizeof(UnityEngine_InputSystem_XR_TrackedPoseDriver)");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_TrackingType) == 0x20, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_TrackingType");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_UpdateType) == 0x24, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_UpdateType");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_IgnoreTrackingState) == 0x28, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_IgnoreTrackingState");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_PositionInput) == 0x30, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_PositionInput");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_RotationInput) == 0x48, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_RotationInput");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_TrackingStateInput) == 0x60, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_TrackingStateInput");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_CurrentPosition) == 0x78, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_CurrentPosition");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_CurrentRotation) == 0x84, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_CurrentRotation");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_CurrentTrackingState) == 0x94, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_CurrentTrackingState");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_RotationBound) == 0x98, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_RotationBound");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_PositionBound) == 0x99, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_PositionBound");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_TrackingStateBound) == 0x9a, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_TrackingStateBound");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_IsFirstUpdate) == 0x9b, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_IsFirstUpdate");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_PositionAction) == 0xa0, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_PositionAction");
+static_assert(offsetof(UnityEngine_InputSystem_XR_TrackedPoseDriver, m_RotationAction) == 0xa8, "UnityEngine_InputSystem_XR_TrackedPoseDriver.m_RotationAction");
 
 }  // namespace pha::game

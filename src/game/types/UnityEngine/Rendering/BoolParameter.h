@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/VolumeParameter_bool_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_BoolParameter : ::pha::game::UnityEngine_Rendering_VolumeParameter_bool_ {
-    int32_t displayType;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_BoolParameter : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    ::pha::game::BoolParameter_DisplayType displayType;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BoolParameter");
+        return klass;
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BoolParameter) == 0x28, "sizeof(UnityEngine_Rendering_BoolParameter)");
+static_assert(offsetof(UnityEngine_Rendering_BoolParameter, displayType) == 0x20, "UnityEngine_Rendering_BoolParameter.displayType");
 
 }  // namespace pha::game

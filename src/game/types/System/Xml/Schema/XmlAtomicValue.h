@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Xml/Schema/XmlAtomicValue/Union.h"
 #include "game/types/System/Xml/XPath/XPathItem.h"
+#include "game/types/XmlAtomicValue/Union.h"
 
 namespace pha::game {
 
@@ -30,18 +31,110 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlAtomicValue_NamespacePrefixForQName;
-struct System_Xml_Schema_XmlSchemaType;
+struct XmlAtomicValue_NamespacePrefixForQName;
 
-struct alignas(8) System_Xml_Schema_XmlAtomicValue : ::pha::game::System_Xml_XPath_XPathItem {
-    ::pha::game::System_Xml_Schema_XmlSchemaType* xmlType;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlAtomicValue : ::pha::game::System_Xml_XPath_XPathItem {
+    Il2CppObject* xmlType;  // 0x10
     Il2CppObject* objVal;  // 0x18
-    int32_t clrType;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Xml_Schema_XmlAtomicValue_Union unionVal;  // 0x28
-    ::pha::game::System_Xml_Schema_XmlAtomicValue_NamespacePrefixForQName* nsPrefix;  // 0x50
+    Il2CppObject* clrType;  // 0x20
+    ::pha::game::XmlAtomicValue_Union unionVal;  // 0x28
+    ::pha::game::XmlAtomicValue_NamespacePrefixForQName* nsPrefix;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlAtomicValue");
+        return klass;
+    }
+    Il2CppObject* get_XmlType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TypedValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypedValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_ValueAsBoolean() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueAsBoolean", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_ValueAsDateTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueAsDateTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    double get_ValueAsDouble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueAsDouble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    int32_t get_ValueAsInt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueAsInt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int64_t get_ValueAsLong() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueAsLong", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppObject* ValueAs(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValueAs", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetPrefixFromQName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrefixFromQName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlAtomicValue) == 0x58, "sizeof(System_Xml_Schema_XmlAtomicValue)");
+static_assert(offsetof(System_Xml_Schema_XmlAtomicValue, xmlType) == 0x10, "System_Xml_Schema_XmlAtomicValue.xmlType");
+static_assert(offsetof(System_Xml_Schema_XmlAtomicValue, objVal) == 0x18, "System_Xml_Schema_XmlAtomicValue.objVal");
+static_assert(offsetof(System_Xml_Schema_XmlAtomicValue, clrType) == 0x20, "System_Xml_Schema_XmlAtomicValue.clrType");
+static_assert(offsetof(System_Xml_Schema_XmlAtomicValue, unionVal) == 0x28, "System_Xml_Schema_XmlAtomicValue.unionVal");
+static_assert(offsetof(System_Xml_Schema_XmlAtomicValue, nsPrefix) == 0x30, "System_Xml_Schema_XmlAtomicValue.nsPrefix");
 
 }  // namespace pha::game

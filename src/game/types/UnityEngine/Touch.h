@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,161 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Touch : ::pha::il2cpp::Il2CppObject {
-    int32_t m_FingerId;  // 0x10
-    ::pha::unity::Vector2 m_Position;  // 0x14
-    ::pha::unity::Vector2 m_RawPosition;  // 0x1c
-    ::pha::unity::Vector2 m_PositionDelta;  // 0x24
-    float m_TimeDelta;  // 0x2c
-    int32_t m_TapCount;  // 0x30
-    int32_t m_Phase;  // 0x34
-    int32_t m_Type;  // 0x38
-    float m_Pressure;  // 0x3c
-    float m_maximumPossiblePressure;  // 0x40
-    float m_Radius;  // 0x44
-    float m_RadiusVariance;  // 0x48
-    float m_AltitudeAngle;  // 0x4c
-    float m_AzimuthAngle;  // 0x50
-    uint8_t _tail_0x54[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Touch {
+    int32_t m_FingerId;  // 0x0
+    Il2CppObject* m_Position;  // 0x4
+    Il2CppObject* m_RawPosition;  // 0xc
+    Il2CppObject* m_PositionDelta;  // 0x14
+    float m_TimeDelta;  // 0x1c
+    int32_t m_TapCount;  // 0x20
+    Il2CppObject* m_Phase;  // 0x24
+    Il2CppObject* m_Type() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    float m_Pressure;  // 0x2c
+    float m_maximumPossiblePressure;  // 0x30
+    float m_Radius;  // 0x34
+    float m_RadiusVariance;  // 0x38
+    float m_AltitudeAngle;  // 0x3c
+    float m_AzimuthAngle;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Touch");
+        return klass;
+    }
+    int32_t get_fingerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fingerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rawPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rawPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rawPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rawPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deltaPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deltaPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deltaPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_deltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_tapCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tapCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_phase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_phase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_pressure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_maximumPossiblePressure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maximumPossiblePressure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_altitudeAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_altitudeAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_azimuthAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_azimuthAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_radius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_radiusVariance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radiusVariance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Touch) == 0x58, "sizeof(UnityEngine_Touch)");
+static_assert(offsetof(UnityEngine_Touch, m_FingerId) == 0x0, "UnityEngine_Touch.m_FingerId");
+static_assert(offsetof(UnityEngine_Touch, m_Position) == 0x4, "UnityEngine_Touch.m_Position");
+static_assert(offsetof(UnityEngine_Touch, m_RawPosition) == 0xc, "UnityEngine_Touch.m_RawPosition");
+static_assert(offsetof(UnityEngine_Touch, m_PositionDelta) == 0x14, "UnityEngine_Touch.m_PositionDelta");
+static_assert(offsetof(UnityEngine_Touch, m_TimeDelta) == 0x1c, "UnityEngine_Touch.m_TimeDelta");
+static_assert(offsetof(UnityEngine_Touch, m_TapCount) == 0x20, "UnityEngine_Touch.m_TapCount");
+static_assert(offsetof(UnityEngine_Touch, m_Phase) == 0x24, "UnityEngine_Touch.m_Phase");
+static_assert(offsetof(UnityEngine_Touch, m_Pressure) == 0x2c, "UnityEngine_Touch.m_Pressure");
+static_assert(offsetof(UnityEngine_Touch, m_maximumPossiblePressure) == 0x30, "UnityEngine_Touch.m_maximumPossiblePressure");
+static_assert(offsetof(UnityEngine_Touch, m_Radius) == 0x34, "UnityEngine_Touch.m_Radius");
+static_assert(offsetof(UnityEngine_Touch, m_RadiusVariance) == 0x38, "UnityEngine_Touch.m_RadiusVariance");
+static_assert(offsetof(UnityEngine_Touch, m_AltitudeAngle) == 0x3c, "UnityEngine_Touch.m_AltitudeAngle");
+static_assert(offsetof(UnityEngine_Touch, m_AzimuthAngle) == 0x40, "UnityEngine_Touch.m_AzimuthAngle");
 
 }  // namespace pha::game

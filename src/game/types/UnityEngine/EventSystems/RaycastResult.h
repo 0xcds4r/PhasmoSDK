@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_EventSystems_BaseRaycaster;
-
+#pragma pack(push, 1)
 struct UnityEngine_EventSystems_RaycastResult {
-    ::pha::unity::GameObject* m_GameObject;  // 0x0
-    ::pha::game::UnityEngine_EventSystems_BaseRaycaster* module;  // 0x8
+    Il2CppObject* m_GameObject;  // 0x0
+    Il2CppObject* module;  // 0x8
     float distance;  // 0x10
     float index;  // 0x14
     int32_t depth;  // 0x18
@@ -39,12 +39,66 @@ struct UnityEngine_EventSystems_RaycastResult {
     int32_t sortingGroupOrder;  // 0x20
     int32_t sortingLayer;  // 0x24
     int32_t sortingOrder;  // 0x28
-    ::pha::unity::Vector3 worldPosition;  // 0x2c
-    ::pha::unity::Vector3 worldNormal;  // 0x38
-    ::pha::unity::Vector2 screenPosition;  // 0x44
+    Il2CppObject* worldPosition;  // 0x2c
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* worldNormal;  // 0x38
+    uint8_t _pad_0x40[0x4];
+    Il2CppObject* screenPosition;  // 0x44
     int32_t displayIndex;  // 0x4c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.RaycastResult");
+        return klass;
+    }
+    Il2CppObject* get_gameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_gameObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_gameObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EventSystems_RaycastResult) == 0x50, "sizeof(UnityEngine_EventSystems_RaycastResult)");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, m_GameObject) == 0x0, "UnityEngine_EventSystems_RaycastResult.m_GameObject");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, module) == 0x8, "UnityEngine_EventSystems_RaycastResult.module");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, distance) == 0x10, "UnityEngine_EventSystems_RaycastResult.distance");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, index) == 0x14, "UnityEngine_EventSystems_RaycastResult.index");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, depth) == 0x18, "UnityEngine_EventSystems_RaycastResult.depth");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, sortingGroupID) == 0x1c, "UnityEngine_EventSystems_RaycastResult.sortingGroupID");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, sortingGroupOrder) == 0x20, "UnityEngine_EventSystems_RaycastResult.sortingGroupOrder");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, sortingLayer) == 0x24, "UnityEngine_EventSystems_RaycastResult.sortingLayer");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, sortingOrder) == 0x28, "UnityEngine_EventSystems_RaycastResult.sortingOrder");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, worldPosition) == 0x2c, "UnityEngine_EventSystems_RaycastResult.worldPosition");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, worldNormal) == 0x38, "UnityEngine_EventSystems_RaycastResult.worldNormal");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, screenPosition) == 0x44, "UnityEngine_EventSystems_RaycastResult.screenPosition");
+static_assert(offsetof(UnityEngine_EventSystems_RaycastResult, displayIndex) == 0x4c, "UnityEngine_EventSystems_RaycastResult.displayIndex");
 
 }  // namespace pha::game

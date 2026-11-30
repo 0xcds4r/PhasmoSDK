@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,148 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MS_Internal_Xml_Cache_XPathNodeInfoAtom;
-
-struct alignas(8) MS_Internal_Xml_Cache_XPathNode : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::MS_Internal_Xml_Cache_XPathNodeInfoAtom* _info;  // 0x10
-    uint16_t _idxSibling;  // 0x18
-    uint16_t _idxParent;  // 0x1a
-    uint16_t _idxSimilar;  // 0x1c
-    uint16_t _posOffset;  // 0x1e
-    uint32_t _props;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::il2cpp::Il2CppString* _value;  // 0x28
+#pragma pack(push, 1)
+struct MS_Internal_Xml_Cache_XPathNode {
+    Il2CppObject* _info;  // 0x0
+    uint16_t _idxSibling;  // 0x8
+    uint16_t _idxParent;  // 0xa
+    uint16_t _idxSimilar;  // 0xc
+    uint16_t _posOffset;  // 0xe
+    uint32_t _props;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    Il2CppString* _value;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MS.Internal.Xml.Cache.XPathNode");
+        return klass;
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_LocalName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_NamespaceUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamespaceUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Document() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Document", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_LineNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LineNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_LinePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LinePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_CollapsedLinePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CollapsedLinePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_PageInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PageInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetParent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetSibling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSibling", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool get_IsXmlNamespaceNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsXmlNamespaceNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasSibling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasSibling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasCollapsedText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasCollapsedText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasNamespaceDecls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasNamespaceDecls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MS_Internal_Xml_Cache_XPathNode) == 0x30, "sizeof(MS_Internal_Xml_Cache_XPathNode)");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathNode, _info) == 0x0, "MS_Internal_Xml_Cache_XPathNode._info");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathNode, _idxSibling) == 0x8, "MS_Internal_Xml_Cache_XPathNode._idxSibling");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathNode, _idxParent) == 0xa, "MS_Internal_Xml_Cache_XPathNode._idxParent");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathNode, _idxSimilar) == 0xc, "MS_Internal_Xml_Cache_XPathNode._idxSimilar");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathNode, _posOffset) == 0xe, "MS_Internal_Xml_Cache_XPathNode._posOffset");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathNode, _props) == 0x10, "MS_Internal_Xml_Cache_XPathNode._props");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathNode, _value) == 0x18, "MS_Internal_Xml_Cache_XPathNode._value");
 
 }  // namespace pha::game

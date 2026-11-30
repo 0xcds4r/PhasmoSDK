@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,202 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_DelegateData;
-struct System_Reflection_MethodInfo;
-
-struct alignas(8) System_Delegate : ::pha::il2cpp::Il2CppObject {
-    intptr_t method_ptr;  // 0x10
-    intptr_t invoke_impl;  // 0x18
+#pragma pack(push, 1)
+struct System_Delegate : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* method_ptr;  // 0x10
+    Il2CppObject* invoke_impl;  // 0x18
     Il2CppObject* m_target;  // 0x20
-    intptr_t method;  // 0x28
-    intptr_t delegate_trampoline;  // 0x30
-    intptr_t extra_arg;  // 0x38
-    intptr_t method_code;  // 0x40
-    intptr_t interp_method;  // 0x48
-    intptr_t interp_invoke_impl;  // 0x50
-    ::pha::game::System_Reflection_MethodInfo* method_info;  // 0x58
-    ::pha::game::System_Reflection_MethodInfo* original_method_info;  // 0x60
-    ::pha::game::System_DelegateData* data;  // 0x68
+    Il2CppObject* method;  // 0x28
+    Il2CppObject* delegate_trampoline;  // 0x30
+    Il2CppObject* extra_arg;  // 0x38
+    Il2CppObject* method_code;  // 0x40
+    Il2CppObject* interp_method;  // 0x48
+    Il2CppObject* interp_invoke_impl;  // 0x50
+    Il2CppObject* method_info;  // 0x58
+    Il2CppObject* original_method_info;  // 0x60
+    Il2CppObject* data;  // 0x68
     bool method_is_virtual;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Delegate");
+        return klass;
+    }
+    Il2CppObject* get_Method() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Method", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetVirtualMethod_internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVirtualMethod_internal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Target() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Target", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* CreateDelegate_internal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDelegate_internal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static bool arg_type_match(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("arg_type_match", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool arg_type_match_this(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("arg_type_match_this", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool return_type_match(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("return_type_match", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* CreateDelegate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDelegate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetCandidateMethod(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCandidateMethod", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetMethodImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetInvocationList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInvocationList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Combine(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Combine", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Combine(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Combine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* CombineImpl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineImpl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* Remove(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* RemoveImpl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveImpl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* AllocDelegateLike_internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocDelegateLike_internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
     uint8_t _tail_0x71[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Delegate) == 0x78, "sizeof(System_Delegate)");
+static_assert(offsetof(System_Delegate, method_ptr) == 0x10, "System_Delegate.method_ptr");
+static_assert(offsetof(System_Delegate, invoke_impl) == 0x18, "System_Delegate.invoke_impl");
+static_assert(offsetof(System_Delegate, m_target) == 0x20, "System_Delegate.m_target");
+static_assert(offsetof(System_Delegate, method) == 0x28, "System_Delegate.method");
+static_assert(offsetof(System_Delegate, delegate_trampoline) == 0x30, "System_Delegate.delegate_trampoline");
+static_assert(offsetof(System_Delegate, extra_arg) == 0x38, "System_Delegate.extra_arg");
+static_assert(offsetof(System_Delegate, method_code) == 0x40, "System_Delegate.method_code");
+static_assert(offsetof(System_Delegate, interp_method) == 0x48, "System_Delegate.interp_method");
+static_assert(offsetof(System_Delegate, interp_invoke_impl) == 0x50, "System_Delegate.interp_invoke_impl");
+static_assert(offsetof(System_Delegate, method_info) == 0x58, "System_Delegate.method_info");
+static_assert(offsetof(System_Delegate, original_method_info) == 0x60, "System_Delegate.original_method_info");
+static_assert(offsetof(System_Delegate, data) == 0x68, "System_Delegate.data");
+static_assert(offsetof(System_Delegate, method_is_virtual) == 0x70, "System_Delegate.method_is_virtual");
 
 }  // namespace pha::game

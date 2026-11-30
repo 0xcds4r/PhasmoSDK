@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,170 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_EventTrigger_Entry_;
-
-struct alignas(8) UnityEngine_EventSystems_EventTrigger : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_EventTrigger_Entry_* m_Delegates;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_EventSystems_EventTrigger : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Delegates;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.EventTrigger");
+        return klass;
+    }
+    Il2CppObject* get_delegates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_delegates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_delegates(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_delegates", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_triggers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_triggers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_triggers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_triggers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnPointerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDrop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSelect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeselect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeselect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnScroll(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnScroll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnUpdateSelected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdateSelected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnInitializePotentialDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitializePotentialDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnBeginDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeginDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEndDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEndDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCancel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCancel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EventSystems_EventTrigger) == 0x28, "sizeof(UnityEngine_EventSystems_EventTrigger)");
+static_assert(offsetof(UnityEngine_EventSystems_EventTrigger, m_Delegates) == 0x20, "UnityEngine_EventSystems_EventTrigger.m_Delegates");
 
 }  // namespace pha::game

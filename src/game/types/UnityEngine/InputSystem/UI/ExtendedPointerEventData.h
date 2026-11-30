@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,164 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputControl;
-struct UnityEngine_InputSystem_InputDevice;
-
-struct alignas(8) UnityEngine_InputSystem_UI_ExtendedPointerEventData : ::pha::game::UnityEngine_EventSystems_PointerEventData {
-    ::pha::game::UnityEngine_InputSystem_InputControl* _control_k__BackingField;  // 0x180
-    ::pha::game::UnityEngine_InputSystem_InputDevice* _device_k__BackingField;  // 0x188
-    int32_t _touchId_k__BackingField;  // 0x190
-    int32_t _pointerType_k__BackingField;  // 0x194
-    int32_t _uiToolkitPointerId_k__BackingField;  // 0x198
-    ::pha::unity::Vector3 _trackedDevicePosition_k__BackingField;  // 0x19c
-    ::pha::unity::Quaternion _trackedDeviceOrientation_k__BackingField;  // 0x1a8
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_UI_ExtendedPointerEventData : ::pha::game::UnityEngine_EventSystems_PointerEventData {
+    Il2CppObject* _control_k__BackingField;  // 0xf8
+    Il2CppObject* _device_k__BackingField;  // 0x100
+    int32_t _touchId_k__BackingField;  // 0x108
+    uint8_t _pad_0x10c[0x4];
+    Il2CppObject* _pointerType_k__BackingField;  // 0x110
+    int32_t _uiToolkitPointerId_k__BackingField;  // 0x118
+    uint8_t _pad_0x11c[0x4];
+    Il2CppObject* _trackedDevicePosition_k__BackingField;  // 0x120
+    Il2CppObject* _trackedDeviceOrientation_k__BackingField;  // 0x128
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.UI.ExtendedPointerEventData");
+        return klass;
+    }
+    Il2CppObject* get_control() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_control", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_control(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_control", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_device() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_device", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_device(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_device", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_touchId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_touchId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_touchId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pointerType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pointerType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pointerType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_uiToolkitPointerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiToolkitPointerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_uiToolkitPointerId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiToolkitPointerId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackedDevicePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackedDevicePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackedDevicePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackedDevicePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackedDeviceOrientation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackedDeviceOrientation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackedDeviceOrientation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackedDeviceOrientation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static int32_t MakePointerIdForTouch(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakePointerIdForTouch", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t TouchIdFromPointerId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TouchIdFromPointerId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void ReadDeviceState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadDeviceState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static int32_t GetPenPointerId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPenPointerId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetTouchPointerId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTouchPointerId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_UI_ExtendedPointerEventData) == 0x1b8, "sizeof(UnityEngine_InputSystem_UI_ExtendedPointerEventData)");
+
 
 }  // namespace pha::game

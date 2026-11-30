@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_MeshCombiner;
-struct System_Collections_Generic_List_MeshCombiner_;
-struct UnityEngine_GUIStyle;
-
-struct alignas(8) MeshCombineStudio_SwapCombineKey : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_MeshCombiner_* meshCombinerList;  // 0x20
-    ::pha::game::MeshCombineStudio_MeshCombiner* meshCombiner;  // 0x28
-    ::pha::game::UnityEngine_GUIStyle* textStyle;  // 0x30
+#pragma pack(push, 1)
+struct MeshCombineStudio_SwapCombineKey : ::pha::unity::MonoBehaviour {
+    Il2CppObject* meshCombinerList;  // 0x20
+    Il2CppObject* meshCombiner;  // 0x28
+    Il2CppObject* textStyle;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.SwapCombineKey");
+        return klass;
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_SwapCombineKey) == 0x38, "sizeof(MeshCombineStudio_SwapCombineKey)");
+static_assert(offsetof(MeshCombineStudio_SwapCombineKey, meshCombinerList) == 0x20, "MeshCombineStudio_SwapCombineKey.meshCombinerList");
+static_assert(offsetof(MeshCombineStudio_SwapCombineKey, meshCombiner) == 0x28, "MeshCombineStudio_SwapCombineKey.meshCombiner");
+static_assert(offsetof(MeshCombineStudio_SwapCombineKey, textStyle) == 0x30, "MeshCombineStudio_SwapCombineKey.textStyle");
 
 }  // namespace pha::game

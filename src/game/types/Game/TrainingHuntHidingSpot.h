@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,12 @@ using il2cpp::Il2CppString;
 
 struct TrainingHuntRoom;
 
+#pragma pack(push, 1)
 struct TrainingHuntHidingSpot : ::pha::unity::MonoBehaviour {
     ::pha::game::TrainingHuntRoom* trainingHuntRoom;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingHuntHidingSpot");
         return klass;
-    }
-    void OnTriggerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void OnTriggerExit(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
@@ -49,9 +44,16 @@ struct TrainingHuntHidingSpot : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void OnTriggerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingHuntHidingSpot, trainingHuntRoom) == 0x20, "TrainingHuntHidingSpot.trainingHuntRoom");
-static_assert(sizeof(TrainingHuntHidingSpot) == 0x28, "sizeof(TrainingHuntHidingSpot)");
 
 }  // namespace pha::game

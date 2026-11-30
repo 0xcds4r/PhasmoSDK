@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,101 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_X509_X501 : ::pha::il2cpp::Il2CppObject {
-};
+struct X520_AttributeTypeAndValue;
 
-static_assert(sizeof(Mono_Security_X509_X501) == 0x10, "sizeof(Mono_Security_X509_X501)");
+#pragma pack(push, 1)
+struct Mono_Security_X509_X501 : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.X509.X501");
+        return klass;
+    }
+    static Il2CppString* ToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* ToString(Il2CppObject* a0, bool a1, Il2CppString* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3);
+    }
+    static void AppendEntry(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendEntry", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static ::pha::game::X520_AttributeTypeAndValue* GetAttributeFromOid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttributeFromOid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::X520_AttributeTypeAndValue*>(a0);
+    }
+    static bool IsOid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static ::pha::game::X520_AttributeTypeAndValue* ReadAttribute(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::X520_AttributeTypeAndValue*>(a0, a1);
+    }
+    static bool IsHex(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* ReadHex(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadHex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static int32_t ReadEscaped(Il2CppObject* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadEscaped", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t ReadQuoted(Il2CppObject* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadQuoted", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static Il2CppString* ReadValue(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppObject* FromString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,164 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_PlayerInput;
-
-struct alignas(8) Doozy_Runtime_UIManager_Input_MultiplayerInfo : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Input_MultiplayerInfo : ::pha::unity::MonoBehaviour {
     bool AutoUpdate;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t CustomPlayerIndex;  // 0x24
     bool UseCustomPlayerIndex;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::UnityEngine_InputSystem_PlayerInput* PlayerInput;  // 0x30
+    Il2CppObject* PlayerInput;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Input.MultiplayerInfo");
+        return klass;
+    }
+    bool get_useCustomPlayerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useCustomPlayerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_ignorePlayerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignorePlayerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_autoUpdate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_autoUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    Il2CppObject* SetPlayerInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerInput", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* get_inputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_autoUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* SetAutoUpdate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAutoUpdate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_customPlayerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_customPlayerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void UpdateReferences() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateReferences", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_playerInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playerInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_playerInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_playerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_hasPlayerInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasPlayerInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useCustomPlayerIndex(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useCustomPlayerIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SetCustomPlayerIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomPlayerIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_customPlayerIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_customPlayerIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* SetUseCustomPlayerIndex(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUseCustomPlayerIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Input_MultiplayerInfo) == 0x38, "sizeof(Doozy_Runtime_UIManager_Input_MultiplayerInfo)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_MultiplayerInfo, AutoUpdate) == 0x20, "Doozy_Runtime_UIManager_Input_MultiplayerInfo.AutoUpdate");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_MultiplayerInfo, CustomPlayerIndex) == 0x24, "Doozy_Runtime_UIManager_Input_MultiplayerInfo.CustomPlayerIndex");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_MultiplayerInfo, UseCustomPlayerIndex) == 0x28, "Doozy_Runtime_UIManager_Input_MultiplayerInfo.UseCustomPlayerIndex");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_MultiplayerInfo, PlayerInput) == 0x30, "Doozy_Runtime_UIManager_Input_MultiplayerInfo.PlayerInput");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_StyleComplexSelector;
-struct UnityEngine_UIElements_StyleSheet;
-
-struct alignas(8) UnityEngine_UIElements_RuleMatcher : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_StyleSheet* sheet;  // 0x10
-    ::pha::game::UnityEngine_UIElements_StyleComplexSelector* complexSelector;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_RuleMatcher {
+    Il2CppObject* sheet;  // 0x0
+    Il2CppObject* complexSelector;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.RuleMatcher");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_RuleMatcher) == 0x20, "sizeof(UnityEngine_UIElements_RuleMatcher)");
+static_assert(offsetof(UnityEngine_UIElements_RuleMatcher, sheet) == 0x0, "UnityEngine_UIElements_RuleMatcher.sheet");
+static_assert(offsetof(UnityEngine_UIElements_RuleMatcher, complexSelector) == 0x8, "UnityEngine_UIElements_RuleMatcher.complexSelector");
 
 }  // namespace pha::game

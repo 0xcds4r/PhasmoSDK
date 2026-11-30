@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/ProfilerStats/StatInfo.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,19 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ValueSpikeData_;
-
-struct alignas(8) ProfilerStats_ValueSpikesAnalysisData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::ProfilerStats_StatInfo statInfo;  // 0x10
-    ::pha::game::System_Collections_Generic_List_ValueSpikeData_* valueSpikes;  // 0x50
+#pragma pack(push, 1)
+struct ProfilerStats_ValueSpikesAnalysisData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* statInfo;  // 0x10
+    uint8_t _pad_0x18[0x38];
+    Il2CppObject* valueSpikes;  // 0x50
     int32_t spikesCount;  // 0x58
     uint8_t _pad_0x5c[0x4];
     double spikeMaxDuration;  // 0x60
     double spikeAverageDuration;  // 0x68
     double spikeMaxValue;  // 0x70
     double spikeAverageValue;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.ValueSpikesAnalysisData");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_ValueSpikesAnalysisData) == 0x80, "sizeof(ProfilerStats_ValueSpikesAnalysisData)");
+static_assert(offsetof(ProfilerStats_ValueSpikesAnalysisData, statInfo) == 0x10, "ProfilerStats_ValueSpikesAnalysisData.statInfo");
+static_assert(offsetof(ProfilerStats_ValueSpikesAnalysisData, valueSpikes) == 0x50, "ProfilerStats_ValueSpikesAnalysisData.valueSpikes");
+static_assert(offsetof(ProfilerStats_ValueSpikesAnalysisData, spikesCount) == 0x58, "ProfilerStats_ValueSpikesAnalysisData.spikesCount");
+static_assert(offsetof(ProfilerStats_ValueSpikesAnalysisData, spikeMaxDuration) == 0x60, "ProfilerStats_ValueSpikesAnalysisData.spikeMaxDuration");
+static_assert(offsetof(ProfilerStats_ValueSpikesAnalysisData, spikeAverageDuration) == 0x68, "ProfilerStats_ValueSpikesAnalysisData.spikeAverageDuration");
+static_assert(offsetof(ProfilerStats_ValueSpikesAnalysisData, spikeMaxValue) == 0x70, "ProfilerStats_ValueSpikesAnalysisData.spikeMaxValue");
+static_assert(offsetof(ProfilerStats_ValueSpikesAnalysisData, spikeAverageValue) == 0x78, "ProfilerStats_ValueSpikesAnalysisData.spikeAverageValue");
 
 }  // namespace pha::game

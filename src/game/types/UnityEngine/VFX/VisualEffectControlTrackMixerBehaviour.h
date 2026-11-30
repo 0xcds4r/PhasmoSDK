@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_VisualEffect;
-struct UnityEngine_VFX_VisualEffectControlTrackController;
-
-struct alignas(8) UnityEngine_VFX_VisualEffectControlTrackMixerBehaviour : ::pha::game::UnityEngine_Playables_PlayableBehaviour {
-    ::pha::game::UnityEngine_VFX_VisualEffectControlTrackController* m_ScrubbingCacheHelper;  // 0x10
-    ::pha::game::UnityEngine_VFX_VisualEffect* m_Target;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VisualEffectControlTrackMixerBehaviour : ::pha::game::UnityEngine_Playables_PlayableBehaviour {
+    Il2CppObject* m_ScrubbingCacheHelper;  // 0x10
+    Il2CppObject* m_Target;  // 0x18
     bool m_ReinitWithBinding;  // 0x20
     bool m_ReinitWithUnbinding;  // 0x21
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VisualEffectControlTrackMixerBehaviour");
+        return klass;
+    }
+    void Init(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ApplyFrame(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyFrame", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void BindVFX(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindVFX", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnbindVFX() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnbindVFX", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PrepareFrame(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareFrame", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnBehaviourPause(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBehaviourPause", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InvalidateScrubbingHelper() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidateScrubbingHelper", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPlayableCreate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayableCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPlayableDestroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayableDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x22[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VisualEffectControlTrackMixerBehaviour) == 0x28, "sizeof(UnityEngine_VFX_VisualEffectControlTrackMixerBehaviour)");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrackMixerBehaviour, m_ScrubbingCacheHelper) == 0x10, "UnityEngine_VFX_VisualEffectControlTrackMixerBehaviour.m_ScrubbingCacheHelper");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrackMixerBehaviour, m_Target) == 0x18, "UnityEngine_VFX_VisualEffectControlTrackMixerBehaviour.m_Target");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrackMixerBehaviour, m_ReinitWithBinding) == 0x20, "UnityEngine_VFX_VisualEffectControlTrackMixerBehaviour.m_ReinitWithBinding");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrackMixerBehaviour, m_ReinitWithUnbinding) == 0x21, "UnityEngine_VFX_VisualEffectControlTrackMixerBehaviour.m_ReinitWithUnbinding");
 
 }  // namespace pha::game

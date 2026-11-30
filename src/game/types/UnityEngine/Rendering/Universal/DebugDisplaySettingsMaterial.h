@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/DebugDisplaySettingsMaterial/AlbedoDebugValidationPresetData.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,23 +30,246 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial_AlbedoDebugValidationPresetData;
-
-struct alignas(8) UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial_AlbedoDebugValidationPresetData*>* m_AlbedoDebugValidationPresetData;  // 0x10
-    int32_t m_AlbedoValidationPreset;  // 0x18
-    float _albedoMinLuminance_k__BackingField;  // 0x1c
-    float _albedoMaxLuminance_k__BackingField;  // 0x20
-    float m_AlbedoHueTolerance;  // 0x24
-    float m_AlbedoSaturationTolerance;  // 0x28
-    ::pha::unity::Color _albedoCompareColor_k__BackingField;  // 0x2c
-    float _metallicMinValue_k__BackingField;  // 0x3c
-    float _metallicMaxValue_k__BackingField;  // 0x40
-    int32_t _materialValidationMode_k__BackingField;  // 0x44
-    int32_t _materialDebugMode_k__BackingField;  // 0x48
-    int32_t _vertexAttributeDebugMode_k__BackingField;  // 0x4c
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::DebugDisplaySettingsMaterial_AlbedoDebugValidationPresetData m_AlbedoDebugValidationPresetData;  // 0x10
+    ::pha::game::DebugDisplaySettingsMaterial_AlbedoDebugValidationPreset m_AlbedoValidationPreset() const { ::pha::game::DebugDisplaySettingsMaterial_AlbedoDebugValidationPreset value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    float m_AlbedoHueTolerance() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    float m_AlbedoSaturationTolerance() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    uint8_t _pad_0x30[0x20];
+    Il2CppObject* debugRenderingLayersColors;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DebugDisplaySettingsMaterial");
+        return klass;
+    }
+    ::pha::game::DebugDisplaySettingsMaterial_AlbedoDebugValidationPreset get_albedoValidationPreset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_albedoValidationPreset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DebugDisplaySettingsMaterial_AlbedoDebugValidationPreset>(this);
+    }
+    void set_albedoValidationPreset(::pha::game::DebugDisplaySettingsMaterial_AlbedoDebugValidationPreset a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_albedoValidationPreset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_albedoMinLuminance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_albedoMinLuminance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_albedoMinLuminance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_albedoMinLuminance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_albedoMaxLuminance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_albedoMaxLuminance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_albedoMaxLuminance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_albedoMaxLuminance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_albedoHueTolerance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_albedoHueTolerance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_albedoHueTolerance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_albedoHueTolerance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_albedoSaturationTolerance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_albedoSaturationTolerance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_albedoSaturationTolerance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_albedoSaturationTolerance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_albedoCompareColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_albedoCompareColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_albedoCompareColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_albedoCompareColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_metallicMinValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_metallicMinValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_metallicMinValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_metallicMinValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_metallicMaxValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_metallicMaxValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_metallicMaxValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_metallicMaxValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_renderingLayersSelectedLight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingLayersSelectedLight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_renderingLayersSelectedLight(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderingLayersSelectedLight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_selectedLightShadowLayerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedLightShadowLayerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_selectedLightShadowLayerMask(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectedLightShadowLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_renderingLayerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingLayerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_renderingLayerMask(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderingLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t GetDebugLightLayersMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDebugLightLayersMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    Il2CppObject* get_materialValidationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_materialValidationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_materialValidationMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_materialValidationMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_materialDebugMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_materialDebugMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_materialDebugMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_materialDebugMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_vertexAttributeDebugMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vertexAttributeDebugMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_vertexAttributeDebugMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vertexAttributeDebugMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AreAnySettingsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AreAnySettingsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsPostProcessingAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPostProcessingAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsLightingActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLightingActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial) == 0x50, "sizeof(UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial, m_AlbedoDebugValidationPresetData) == 0x10, "UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial.m_AlbedoDebugValidationPresetData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial, debugRenderingLayersColors) == 0x50, "UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial.debugRenderingLayersColors");
 
 }  // namespace pha::game

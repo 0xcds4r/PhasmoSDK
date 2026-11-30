@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Dynamic_Utils_ContractUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Dynamic_Utils_ContractUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Dynamic.Utils.ContractUtils");
+        return klass;
+    }
+    static Il2CppObject* get_Unreachable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Unreachable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void Requires(bool a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Requires", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RequiresNotNull(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequiresNotNull", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RequiresNotNull(Il2CppObject* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequiresNotNull", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppString* GetParamName(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParamName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Dynamic_Utils_ContractUtils) == 0x10, "sizeof(System_Dynamic_Utils_ContractUtils)");
+
 
 }  // namespace pha::game

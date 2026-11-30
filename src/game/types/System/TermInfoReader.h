@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,77 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_TermInfoReader : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_TermInfoReader : ::pha::il2cpp::Il2CppObject {
     int32_t boolSize;  // 0x10
     int32_t numSize;  // 0x14
     int32_t strOffsets;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    Il2CppArray<uint8_t>* buffer;  // 0x20
+    uint8_t buffer;  // 0x20
+    uint8_t _pad_0x21[0x7];
     int32_t booleansOffset;  // 0x28
     int32_t intOffset;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.TermInfoReader");
+        return klass;
+    }
+    void DetermineVersion(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetermineVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadHeader(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadHeader", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReadNames(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadNames", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t GetStringBytes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStringBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    int16_t GetInt16(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt16", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int16_t>(this, a0, a1);
+    }
+    Il2CppString* GetString(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    uint8_t GetStringBytes(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStringBytes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_TermInfoReader) == 0x30, "sizeof(System_TermInfoReader)");
+static_assert(offsetof(System_TermInfoReader, boolSize) == 0x10, "System_TermInfoReader.boolSize");
+static_assert(offsetof(System_TermInfoReader, numSize) == 0x14, "System_TermInfoReader.numSize");
+static_assert(offsetof(System_TermInfoReader, strOffsets) == 0x18, "System_TermInfoReader.strOffsets");
+static_assert(offsetof(System_TermInfoReader, buffer) == 0x20, "System_TermInfoReader.buffer");
+static_assert(offsetof(System_TermInfoReader, booleansOffset) == 0x28, "System_TermInfoReader.booleansOffset");
+static_assert(offsetof(System_TermInfoReader, intOffset) == 0x2c, "System_TermInfoReader.intOffset");
 
 }  // namespace pha::game

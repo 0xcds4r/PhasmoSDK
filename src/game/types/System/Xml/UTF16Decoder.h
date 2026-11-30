@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Text/Decoder.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_UTF16Decoder : ::pha::game::System_Text_Decoder {
+#pragma pack(push, 1)
+struct System_Xml_UTF16Decoder : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
     bool bigEndian;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t lastByte;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.UTF16Decoder");
+        return klass;
+    }
+    int32_t GetCharCount(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharCount", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t GetCharCount(uint8_t a0, int32_t a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharCount", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    int32_t GetChars(uint8_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChars", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    void Convert(uint8_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4, int32_t a5, bool a6, int32_t a7, int32_t a8, bool a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 10);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_UTF16Decoder) == 0x28, "sizeof(System_Xml_UTF16Decoder)");
+static_assert(offsetof(System_Xml_UTF16Decoder, bigEndian) == 0x20, "System_Xml_UTF16Decoder.bigEndian");
+static_assert(offsetof(System_Xml_UTF16Decoder, lastByte) == 0x24, "System_Xml_UTF16Decoder.lastByte");
 
 }  // namespace pha::game

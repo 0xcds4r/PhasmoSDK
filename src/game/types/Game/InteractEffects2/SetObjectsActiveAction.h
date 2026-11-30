@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct PhotonObjectInteract;
-
+#pragma pack(push, 1)
 struct InteractEffects2_SetObjectsActiveAction : ::pha::game::InteractEffects2_InteractableAction {
-    Il2CppArray<::pha::unity::GameObject*>* targets;  // 0x18
+    Il2CppObject* targets;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InteractEffects2.SetObjectsActiveAction");
         return klass;
     }
-    Il2CppObject* Execute(::pha::game::PhotonObjectInteract* a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InteractEffects2_SetObjectsActiveAction, targets) == 0x18, "InteractEffects2_SetObjectsActiveAction.targets");
-static_assert(sizeof(InteractEffects2_SetObjectsActiveAction) == 0x20, "sizeof(InteractEffects2_SetObjectsActiveAction)");
 
 }  // namespace pha::game

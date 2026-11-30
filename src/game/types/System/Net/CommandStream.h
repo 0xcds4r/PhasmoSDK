@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,31 +30,187 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_CommandStream_PipelineEntry;
-struct System_Net_ResponseDescription;
-struct System_Net_WebRequest;
-struct System_Text_Decoder;
-struct System_Text_Encoding;
+struct CommandStream_PipelineEntry;
+struct Stream;
 
-struct alignas(8) System_Net_CommandStream : ::pha::game::System_Net_NetworkStreamWrapper {
-    bool _recoverableFailure;  // 0x38
-    uint8_t _pad_0x39[0x7];
-    ::pha::game::System_Net_WebRequest* _request;  // 0x40
-    bool _isAsync;  // 0x48
-    bool _aborted;  // 0x49
-    uint8_t _pad_0x4a[0x6];
-    Il2CppArray<::pha::game::System_Net_CommandStream_PipelineEntry*>* _commands;  // 0x50
+#pragma pack(push, 1)
+struct System_Net_CommandStream : ::pha::game::System_Net_NetworkStreamWrapper {
+    bool _recoverableFailure() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    Il2CppObject* _request() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    bool _isAsync() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x48, sizeof(value)); return value; }
+    bool _aborted() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x49, sizeof(value)); return value; }
+    ::pha::game::CommandStream_PipelineEntry* _commands;  // 0x50
     int32_t _index;  // 0x58
     bool _doRead;  // 0x5c
     bool _doSend;  // 0x5d
     uint8_t _pad_0x5e[0x2];
-    ::pha::game::System_Net_ResponseDescription* _currentResponseDescription;  // 0x60
-    ::pha::il2cpp::Il2CppString* _abortReason;  // 0x68
-    ::pha::il2cpp::Il2CppString* _buffer;  // 0x70
-    ::pha::game::System_Text_Encoding* _encoding;  // 0x78
-    ::pha::game::System_Text_Decoder* _decoder;  // 0x80
+    Il2CppObject* _currentResponseDescription;  // 0x60
+    Il2CppString* _abortReason;  // 0x68
+    Il2CppString* _buffer;  // 0x70
+    Il2CppObject* _encoding;  // 0x78
+    Il2CppObject* _decoder;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.CommandStream");
+        return klass;
+    }
+    void Abort(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeRequestCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeRequestCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_RecoverableFailure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RecoverableFailure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void MarkAsRecoverableFailure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkAsRecoverableFailure", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::Stream* SubmitRequest(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubmitRequest", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this, a0, a1, a2);
+    }
+    void ClearState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::CommandStream_PipelineEntry* BuildCommandsList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildCommandsList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CommandStream_PipelineEntry*>(this, a0);
+    }
+    void InitCommandPipeline(Il2CppObject* a0, ::pha::game::CommandStream_PipelineEntry* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitCommandPipeline", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CheckContinuePipeline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckContinuePipeline", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::Stream* ContinueCommandPipeline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContinueCommandPipeline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    bool PostSendCommandProcessing(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostSendCommandProcessing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool PostReadCommandProcessing(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostReadCommandProcessing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    ::pha::game::CommandStream_PipelineInstruction PipelineCallback(::pha::game::CommandStream_PipelineEntry* a0, Il2CppObject* a1, bool a2, ::pha::game::Stream* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PipelineCallback", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CommandStream_PipelineInstruction>(this, a0, a1, a2, a3);
+    }
+    static void ReadCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WriteCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_Encoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Encoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Encoding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Encoding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CheckValid(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckValid", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReceiveCommandResponse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveCommandResponse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ReceiveCommandResponseCallback(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveCommandResponseCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_CommandStream) == 0x88, "sizeof(System_Net_CommandStream)");
+static_assert(offsetof(System_Net_CommandStream, _commands) == 0x50, "System_Net_CommandStream._commands");
+static_assert(offsetof(System_Net_CommandStream, _index) == 0x58, "System_Net_CommandStream._index");
+static_assert(offsetof(System_Net_CommandStream, _doRead) == 0x5c, "System_Net_CommandStream._doRead");
+static_assert(offsetof(System_Net_CommandStream, _doSend) == 0x5d, "System_Net_CommandStream._doSend");
+static_assert(offsetof(System_Net_CommandStream, _currentResponseDescription) == 0x60, "System_Net_CommandStream._currentResponseDescription");
+static_assert(offsetof(System_Net_CommandStream, _abortReason) == 0x68, "System_Net_CommandStream._abortReason");
+static_assert(offsetof(System_Net_CommandStream, _buffer) == 0x70, "System_Net_CommandStream._buffer");
+static_assert(offsetof(System_Net_CommandStream, _encoding) == 0x78, "System_Net_CommandStream._encoding");
+static_assert(offsetof(System_Net_CommandStream, _decoder) == 0x80, "System_Net_CommandStream._decoder");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Micosmo_SensorToolkit_BezierCurve2D {
-    ::pha::unity::Vector2 P1;  // 0x0
-    ::pha::unity::Vector2 P2;  // 0x8
-    ::pha::unity::Vector2 P3;  // 0x10
+    Il2CppObject* P1;  // 0x0
+    Il2CppObject* P2;  // 0x8
+    Il2CppObject* P3;  // 0x10
     int32_t Segments;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.BezierCurve2D");
+        return klass;
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_BezierCurve2D) == 0x1c, "sizeof(Micosmo_SensorToolkit_BezierCurve2D)");
+static_assert(offsetof(Micosmo_SensorToolkit_BezierCurve2D, P1) == 0x0, "Micosmo_SensorToolkit_BezierCurve2D.P1");
+static_assert(offsetof(Micosmo_SensorToolkit_BezierCurve2D, P2) == 0x8, "Micosmo_SensorToolkit_BezierCurve2D.P2");
+static_assert(offsetof(Micosmo_SensorToolkit_BezierCurve2D, P3) == 0x10, "Micosmo_SensorToolkit_BezierCurve2D.P3");
+static_assert(offsetof(Micosmo_SensorToolkit_BezierCurve2D, Segments) == 0x18, "Micosmo_SensorToolkit_BezierCurve2D.Segments");
 
 }  // namespace pha::game

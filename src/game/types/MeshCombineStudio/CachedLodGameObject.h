@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MeshCombineStudio_CachedLodGameObject : ::pha::game::MeshCombineStudio_CachedGameObject {
-    ::pha::unity::Vector3 center;  // 0xe8
+#pragma pack(push, 1)
+struct MeshCombineStudio_CachedLodGameObject : ::pha::game::MeshCombineStudio_CachedGameObject {
+    Il2CppObject* center;  // 0xe8
+    uint8_t _pad_0xf0[0x4];
     int32_t lodCount;  // 0xf4
     int32_t lodLevel;  // 0xf8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.CachedLodGameObject");
+        return klass;
+    }
     uint8_t _tail_0xfc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_CachedLodGameObject) == 0x100, "sizeof(MeshCombineStudio_CachedLodGameObject)");
+static_assert(offsetof(MeshCombineStudio_CachedLodGameObject, center) == 0xe8, "MeshCombineStudio_CachedLodGameObject.center");
+static_assert(offsetof(MeshCombineStudio_CachedLodGameObject, lodCount) == 0xf4, "MeshCombineStudio_CachedLodGameObject.lodCount");
+static_assert(offsetof(MeshCombineStudio_CachedLodGameObject, lodLevel) == 0xf8, "MeshCombineStudio_CachedLodGameObject.lodLevel");
 
 }  // namespace pha::game

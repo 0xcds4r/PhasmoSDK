@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Game/PhotonPlayerId.h"
-#include "game/types/Game/PlatformPlayerId.h"
 
 namespace pha::game {
 
@@ -30,29 +30,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_Text;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct RecentPlayer : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonPlayerId playerID;  // 0x20
-    ::pha::game::PlatformPlayerId platformPlayerId;  // 0x30
-    ::pha::il2cpp::Il2CppString* playerName;  // 0x40
-    ::pha::game::UnityEngine_UI_Button* reportButton;  // 0x48
-    ::pha::game::UnityEngine_UI_Button* profileButton;  // 0x50
-    ::pha::game::UnityEngine_UI_Image* profileButtonIcon;  // 0x58
-    ::pha::game::UnityEngine_UI_Button* friendButton;  // 0x60
-    ::pha::game::UnityEngine_UI_Image* friendButtonIcon;  // 0x68
-    ::pha::game::UnityEngine_UI_Image* reportButtonIcon;  // 0x70
-    ::pha::game::UnityEngine_UI_Image* platformIcon;  // 0x78
-    ::pha::game::TMPro_TMP_Text* text;  // 0x80
-    bool isBlocked;  // 0x88
-    uint8_t _pad_0x89[0x7];
-    ::pha::game::UnityEngine_UI_Button* blockButton;  // 0x90
-    ::pha::game::UnityEngine_UI_Image* blockButtonIcon;  // 0x98
+    Il2CppObject* field_30;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppString* field_40;  // 0x40
+    Il2CppString* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* text;  // 0x88
+    bool isBlocked;  // 0x90
+    uint8_t _pad_0x91[0x7];
+    Il2CppObject* blockButton;  // 0x98
+    Il2CppObject* blockButtonIcon;  // 0xa0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RecentPlayer");
         return klass;
+    }
+    void SetPlayerName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void OpenPlayerPage() {
         static const il2cpp::Method method = StaticClass().GetMethod("OpenPlayerPage", 0);
@@ -62,21 +68,22 @@ struct RecentPlayer : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RecentPlayer, playerID) == 0x20, "RecentPlayer.playerID");
-static_assert(offsetof(RecentPlayer, platformPlayerId) == 0x30, "RecentPlayer.platformPlayerId");
-static_assert(offsetof(RecentPlayer, playerName) == 0x40, "RecentPlayer.playerName");
-static_assert(offsetof(RecentPlayer, reportButton) == 0x48, "RecentPlayer.reportButton");
-static_assert(offsetof(RecentPlayer, profileButton) == 0x50, "RecentPlayer.profileButton");
-static_assert(offsetof(RecentPlayer, profileButtonIcon) == 0x58, "RecentPlayer.profileButtonIcon");
-static_assert(offsetof(RecentPlayer, friendButton) == 0x60, "RecentPlayer.friendButton");
-static_assert(offsetof(RecentPlayer, friendButtonIcon) == 0x68, "RecentPlayer.friendButtonIcon");
-static_assert(offsetof(RecentPlayer, reportButtonIcon) == 0x70, "RecentPlayer.reportButtonIcon");
-static_assert(offsetof(RecentPlayer, platformIcon) == 0x78, "RecentPlayer.platformIcon");
-static_assert(offsetof(RecentPlayer, text) == 0x80, "RecentPlayer.text");
-static_assert(offsetof(RecentPlayer, isBlocked) == 0x88, "RecentPlayer.isBlocked");
-static_assert(offsetof(RecentPlayer, blockButton) == 0x90, "RecentPlayer.blockButton");
-static_assert(offsetof(RecentPlayer, blockButtonIcon) == 0x98, "RecentPlayer.blockButtonIcon");
-static_assert(sizeof(RecentPlayer) == 0xa0, "sizeof(RecentPlayer)");
+static_assert(offsetof(RecentPlayer, field_30) == 0x30, "RecentPlayer.field_30");
+static_assert(offsetof(RecentPlayer, field_40) == 0x40, "RecentPlayer.field_40");
+static_assert(offsetof(RecentPlayer, field_48) == 0x48, "RecentPlayer.field_48");
+static_assert(offsetof(RecentPlayer, field_50) == 0x50, "RecentPlayer.field_50");
+static_assert(offsetof(RecentPlayer, field_58) == 0x58, "RecentPlayer.field_58");
+static_assert(offsetof(RecentPlayer, field_60) == 0x60, "RecentPlayer.field_60");
+static_assert(offsetof(RecentPlayer, field_68) == 0x68, "RecentPlayer.field_68");
+static_assert(offsetof(RecentPlayer, field_70) == 0x70, "RecentPlayer.field_70");
+static_assert(offsetof(RecentPlayer, field_78) == 0x78, "RecentPlayer.field_78");
+static_assert(offsetof(RecentPlayer, field_80) == 0x80, "RecentPlayer.field_80");
+static_assert(offsetof(RecentPlayer, text) == 0x88, "RecentPlayer.text");
+static_assert(offsetof(RecentPlayer, isBlocked) == 0x90, "RecentPlayer.isBlocked");
+static_assert(offsetof(RecentPlayer, blockButton) == 0x98, "RecentPlayer.blockButton");
+static_assert(offsetof(RecentPlayer, blockButtonIcon) == 0xa0, "RecentPlayer.blockButtonIcon");
 
 }  // namespace pha::game

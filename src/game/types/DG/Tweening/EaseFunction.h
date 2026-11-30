@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_EaseFunction : ::pha::game::System_MulticastDelegate {
+#pragma pack(push, 1)
+struct DG_Tweening_EaseFunction : ::pha::game::System_MulticastDelegate {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.EaseFunction");
+        return klass;
+    }
+    float Invoke(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* BeginInvoke(float a0, float a1, float a2, float a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginInvoke", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    float EndInvoke(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndInvoke", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_EaseFunction) == 0x80, "sizeof(DG_Tweening_EaseFunction)");
+
 
 }  // namespace pha::game

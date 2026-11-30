@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_JsonSerializerSettings;
-struct Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks;
-struct Unity_Services_Wire_Internal_IChannel;
-
-struct alignas(8) Unity_Services_CloudCode_Subscriptions_SubscriptionChannel : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Newtonsoft_Json_JsonSerializerSettings* m_JsonSerializerSettings;  // 0x10
-    ::pha::game::Unity_Services_Wire_Internal_IChannel* m_Channel;  // 0x18
-    ::pha::game::Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks* _Callbacks_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Subscriptions_SubscriptionChannel : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_JsonSerializerSettings;  // 0x10
+    Il2CppObject* m_Channel;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Subscriptions.SubscriptionChannel");
+        return klass;
+    }
+    Il2CppObject* get_Callbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Callbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SubscribeAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubscribeAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* UnsubscribeAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsubscribeAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnSubscriptionMessage(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubscriptionMessage", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnSubscriptionMessageBytes(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubscriptionMessageBytes", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnSubscriptionNewState(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubscriptionNewState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnSubscriptionKick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubscriptionKick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSubscriptionError(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubscriptionError", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppString* DefaultErrorMessage(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefaultErrorMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Subscriptions_SubscriptionChannel) == 0x28, "sizeof(Unity_Services_CloudCode_Subscriptions_SubscriptionChannel)");
+static_assert(offsetof(Unity_Services_CloudCode_Subscriptions_SubscriptionChannel, m_JsonSerializerSettings) == 0x10, "Unity_Services_CloudCode_Subscriptions_SubscriptionChannel.m_JsonSerializerSettings");
+static_assert(offsetof(Unity_Services_CloudCode_Subscriptions_SubscriptionChannel, m_Channel) == 0x18, "Unity_Services_CloudCode_Subscriptions_SubscriptionChannel.m_Channel");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RenderTexture;
-
-struct alignas(8) VisualDesignCafe_Nature_Rendering_Camera : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 _DeltaPosition_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_Rendering_Camera : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0xc];
     float _orthographicSize;  // 0x1c
     float _nearClipPlane;  // 0x20
     float _farClipPlane;  // 0x24
-    ::pha::unity::Vector3 _position;  // 0x28
-    ::pha::unity::Quaternion _rotation;  // 0x34
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::UnityEngine_RenderTexture* _renderTexture;  // 0x48
+    Il2CppObject* _position;  // 0x28
+    uint8_t _pad_0x30[0x4];
+    Il2CppObject* _rotation;  // 0x34
+    uint8_t _pad_0x3c[0xc];
+    Il2CppObject* _renderTexture;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.Rendering.Camera");
+        return klass;
+    }
+    Il2CppObject* get_RenderTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RenderTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ProjectionMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProjectionMatrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ViewMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ViewMatrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DeltaPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeltaPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DeltaPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeltaPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Rotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Rotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateRenderTexture(int32_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRenderTexture", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void FitToZone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FitToZone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_Rendering_Camera) == 0x50, "sizeof(VisualDesignCafe_Nature_Rendering_Camera)");
+static_assert(offsetof(VisualDesignCafe_Nature_Rendering_Camera, _orthographicSize) == 0x1c, "VisualDesignCafe_Nature_Rendering_Camera._orthographicSize");
+static_assert(offsetof(VisualDesignCafe_Nature_Rendering_Camera, _nearClipPlane) == 0x20, "VisualDesignCafe_Nature_Rendering_Camera._nearClipPlane");
+static_assert(offsetof(VisualDesignCafe_Nature_Rendering_Camera, _farClipPlane) == 0x24, "VisualDesignCafe_Nature_Rendering_Camera._farClipPlane");
+static_assert(offsetof(VisualDesignCafe_Nature_Rendering_Camera, _position) == 0x28, "VisualDesignCafe_Nature_Rendering_Camera._position");
+static_assert(offsetof(VisualDesignCafe_Nature_Rendering_Camera, _rotation) == 0x34, "VisualDesignCafe_Nature_Rendering_Camera._rotation");
+static_assert(offsetof(VisualDesignCafe_Nature_Rendering_Camera, _renderTexture) == 0x48, "VisualDesignCafe_Nature_Rendering_Camera._renderTexture");
 
 }  // namespace pha::game

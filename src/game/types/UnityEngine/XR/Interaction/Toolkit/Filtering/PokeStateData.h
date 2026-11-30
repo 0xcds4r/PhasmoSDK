@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,121 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_PokeStateData : ::pha::il2cpp::Il2CppObject {
-    bool _meetsRequirements_k__BackingField;  // 0x10
-    uint8_t _pad_0x11[0x3];
-    ::pha::unity::Vector3 _pokeInteractionPoint_k__BackingField;  // 0x14
-    ::pha::unity::Vector3 _axisAlignedPokeInteractionPoint_k__BackingField;  // 0x20
-    float _interactionStrength_k__BackingField;  // 0x2c
-    ::pha::unity::Vector3 _axisNormal_k__BackingField;  // 0x30
-    uint8_t _pad_0x3c[0x4];
-    ::pha::unity::Transform* _target_k__BackingField;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Filtering_PokeStateData {
+    bool _meetsRequirements_k__BackingField;  // 0x0
+    uint8_t _pad_0x1[0x7];
+    Il2CppObject* _pokeInteractionPoint_k__BackingField;  // 0x8
+    Il2CppObject* _axisAlignedPokeInteractionPoint_k__BackingField;  // 0x10
+    float _interactionStrength_k__BackingField;  // 0x18
+    uint8_t _pad_0x1c[0x4];
+    Il2CppObject* _axisNormal_k__BackingField;  // 0x20
+    Il2CppObject* _target_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Filtering.PokeStateData");
+        return klass;
+    }
+    bool get_meetsRequirements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_meetsRequirements", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_meetsRequirements(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_meetsRequirements", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pokeInteractionPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pokeInteractionPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pokeInteractionPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pokeInteractionPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_axisAlignedPokeInteractionPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_axisAlignedPokeInteractionPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_axisAlignedPokeInteractionPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_axisAlignedPokeInteractionPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_interactionStrength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionStrength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_interactionStrength(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactionStrength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_axisNormal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_axisNormal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_axisNormal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_axisNormal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_target() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_target", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_target(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_target", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_PokeStateData) == 0x48, "sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_PokeStateData)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,75 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
-struct System_Reflection_MethodInfo;
+struct Stream;
 
-struct alignas(8) System_Data_SqlTypes_SqlXml : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Reflection_MethodInfo* _createSqlReaderMethodInfo;  // 0x10
+#pragma pack(push, 1)
+struct System_Data_SqlTypes_SqlXml : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _createSqlReaderMethodInfo;  // 0x10
     bool _fNotNull;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_IO_Stream* _stream;  // 0x20
+    ::pha::game::Stream* _stream;  // 0x20
     bool _firstCreateReader;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.SqlTypes.SqlXml");
+        return klass;
+    }
+    Il2CppObject* CreateReader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateReader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* CreateSqlXmlReader(::pha::game::Stream* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSqlXmlReader", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateSqlReaderDelegate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSqlReaderDelegate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CreateSqlReaderMethodInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CreateSqlReaderMethodInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_IsNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNull", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* GetXsdType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXsdType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_SqlTypes_SqlXml) == 0x30, "sizeof(System_Data_SqlTypes_SqlXml)");
+static_assert(offsetof(System_Data_SqlTypes_SqlXml, _createSqlReaderMethodInfo) == 0x10, "System_Data_SqlTypes_SqlXml._createSqlReaderMethodInfo");
+static_assert(offsetof(System_Data_SqlTypes_SqlXml, _fNotNull) == 0x18, "System_Data_SqlTypes_SqlXml._fNotNull");
+static_assert(offsetof(System_Data_SqlTypes_SqlXml, _stream) == 0x20, "System_Data_SqlTypes_SqlXml._stream");
+static_assert(offsetof(System_Data_SqlTypes_SqlXml, _firstCreateReader) == 0x28, "System_Data_SqlTypes_SqlXml._firstCreateReader");
 
 }  // namespace pha::game

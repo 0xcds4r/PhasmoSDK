@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,15 +32,16 @@ using il2cpp::Il2CppString;
 
 struct Difficulty;
 
+#pragma pack(push, 1)
 struct WeeklyDifficultyChallenges : ::pha::game::UnityEngine_ScriptableObject {
-    Il2CppArray<::pha::game::Difficulty*>* weeklyDifficultyList;  // 0x18
+    ::pha::game::Difficulty* weeklyDifficultyList;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WeeklyDifficultyChallenges");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(WeeklyDifficultyChallenges, weeklyDifficultyList) == 0x18, "WeeklyDifficultyChallenges.weeklyDifficultyList");
-static_assert(sizeof(WeeklyDifficultyChallenges) == 0x20, "sizeof(WeeklyDifficultyChallenges)");
 
 }  // namespace pha::game

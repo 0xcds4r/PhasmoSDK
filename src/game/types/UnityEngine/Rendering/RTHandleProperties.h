@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_RTHandleProperties {
-    ::pha::unity::Vector2Int previousViewportSize;  // 0x0
-    ::pha::unity::Vector2Int previousRenderTargetSize;  // 0x8
-    ::pha::unity::Vector2Int currentViewportSize;  // 0x10
-    ::pha::unity::Vector2Int currentRenderTargetSize;  // 0x18
-    ::pha::unity::Vector4 rtHandleScale;  // 0x20
+    Il2CppObject* previousViewportSize;  // 0x0
+    Il2CppObject* previousRenderTargetSize;  // 0x8
+    Il2CppObject* currentViewportSize;  // 0x10
+    Il2CppObject* currentRenderTargetSize;  // 0x18
+    Il2CppObject* rtHandleScale;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.RTHandleProperties");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_RTHandleProperties) == 0x30, "sizeof(UnityEngine_Rendering_RTHandleProperties)");
+static_assert(offsetof(UnityEngine_Rendering_RTHandleProperties, previousViewportSize) == 0x0, "UnityEngine_Rendering_RTHandleProperties.previousViewportSize");
+static_assert(offsetof(UnityEngine_Rendering_RTHandleProperties, previousRenderTargetSize) == 0x8, "UnityEngine_Rendering_RTHandleProperties.previousRenderTargetSize");
+static_assert(offsetof(UnityEngine_Rendering_RTHandleProperties, currentViewportSize) == 0x10, "UnityEngine_Rendering_RTHandleProperties.currentViewportSize");
+static_assert(offsetof(UnityEngine_Rendering_RTHandleProperties, currentRenderTargetSize) == 0x18, "UnityEngine_Rendering_RTHandleProperties.currentRenderTargetSize");
+static_assert(offsetof(UnityEngine_Rendering_RTHandleProperties, rtHandleScale) == 0x20, "UnityEngine_Rendering_RTHandleProperties.rtHandleScale");
 
 }  // namespace pha::game

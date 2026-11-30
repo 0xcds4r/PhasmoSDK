@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_XRBaseController_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_DeviceBasedSnapTurnProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase {
-    int32_t m_TurnUsage;  // 0x68
-    uint8_t _pad_0x6c[0x4];
-    ::pha::game::System_Collections_Generic_List_XRBaseController_* m_Controllers;  // 0x70
-    float m_DeadZone;  // 0x78
-    uint8_t _tail_0x7c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_DeviceBasedSnapTurnProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase {
+    ::pha::game::DeviceBasedSnapTurnProvider_InputAxes m_TurnUsage;  // 0xb8
+    uint8_t _pad_0xbc[0x4];
+    Il2CppObject* m_Controllers;  // 0xc0
+    float m_DeadZone;  // 0xc8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.DeviceBasedSnapTurnProvider");
+        return klass;
+    }
+    ::pha::game::DeviceBasedSnapTurnProvider_InputAxes get_turnUsage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_turnUsage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DeviceBasedSnapTurnProvider_InputAxes>(this);
+    }
+    void set_turnUsage(::pha::game::DeviceBasedSnapTurnProvider_InputAxes a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_turnUsage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_controllers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controllers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_controllers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_controllers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_deadZone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deadZone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_deadZone(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deadZone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ReadInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0xcc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_DeviceBasedSnapTurnProvider) == 0x80, "sizeof(UnityEngine_XR_Interaction_Toolkit_DeviceBasedSnapTurnProvider)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_DeviceBasedSnapTurnProvider, m_TurnUsage) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_DeviceBasedSnapTurnProvider.m_TurnUsage");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_DeviceBasedSnapTurnProvider, m_Controllers) == 0xc0, "UnityEngine_XR_Interaction_Toolkit_DeviceBasedSnapTurnProvider.m_Controllers");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_DeviceBasedSnapTurnProvider, m_DeadZone) == 0xc8, "UnityEngine_XR_Interaction_Toolkit_DeviceBasedSnapTurnProvider.m_DeadZone");
 
 }  // namespace pha::game

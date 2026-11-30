@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_InputTracking : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_InputTracking : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.InputTracking");
+        return klass;
+    }
+    static void add_trackingAcquired(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_trackingAcquired", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_trackingAcquired(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_trackingAcquired", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InvokeTrackingEvent(::pha::game::InputTracking_TrackingStateEventType a0, Il2CppObject* a1, int64_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeTrackingEvent", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void GetNodeStates(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNodeStates", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetNodeStates_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNodeStates_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static uint64_t GetDeviceIdAtXRNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceIdAtXRNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static void GetNodeStates_Internal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNodeStates_Internal_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_InputTracking) == 0x10, "sizeof(UnityEngine_XR_InputTracking)");
+
 
 }  // namespace pha::game

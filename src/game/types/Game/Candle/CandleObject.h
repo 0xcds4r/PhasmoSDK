@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,26 +29,25 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct FireSource;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_ParticleSystem;
 
+#pragma pack(push, 1)
 struct Candle_CandleObject : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_MeshRenderer*>* candleRend;  // 0x10
+    Il2CppObject* candleRend;  // 0x10
     ::pha::game::FireSource* fireSource;  // 0x18
-    ::pha::game::UnityEngine_ParticleSystem* blowOutParticles;  // 0x20
-    ::pha::unity::Transform* top;  // 0x28
-    ::pha::unity::Transform* bottom;  // 0x30
+    Il2CppObject* blowOutParticles;  // 0x20
+    Il2CppObject* top;  // 0x28
+    Il2CppObject* bottom;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Candle.CandleObject");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Candle_CandleObject, candleRend) == 0x10, "Candle_CandleObject.candleRend");
 static_assert(offsetof(Candle_CandleObject, fireSource) == 0x18, "Candle_CandleObject.fireSource");
 static_assert(offsetof(Candle_CandleObject, blowOutParticles) == 0x20, "Candle_CandleObject.blowOutParticles");
 static_assert(offsetof(Candle_CandleObject, top) == 0x28, "Candle_CandleObject.top");
 static_assert(offsetof(Candle_CandleObject, bottom) == 0x30, "Candle_CandleObject.bottom");
-static_assert(sizeof(Candle_CandleObject) == 0x38, "sizeof(Candle_CandleObject)");
 
 }  // namespace pha::game

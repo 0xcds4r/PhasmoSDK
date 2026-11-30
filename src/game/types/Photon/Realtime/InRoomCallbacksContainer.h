@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Collections/Generic/List/IInRoomCallbacks_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_LoadBalancingClient;
+struct Player;
 
-struct alignas(8) Photon_Realtime_InRoomCallbacksContainer : ::pha::game::System_Collections_Generic_List_IInRoomCallbacks_ {
-    ::pha::game::Photon_Realtime_LoadBalancingClient* client;  // 0x28
+#pragma pack(push, 1)
+struct Photon_Realtime_InRoomCallbacksContainer : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x18];
+    Il2CppObject* client;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.InRoomCallbacksContainer");
+        return klass;
+    }
+    void OnPlayerEnteredRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPlayerLeftRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerLeftRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRoomPropertiesUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomPropertiesUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPlayerPropertiesUpdate(::pha::game::Player* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerPropertiesUpdate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnMasterClientSwitched(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMasterClientSwitched", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_InRoomCallbacksContainer) == 0x30, "sizeof(Photon_Realtime_InRoomCallbacksContainer)");
+static_assert(offsetof(Photon_Realtime_InRoomCallbacksContainer, client) == 0x28, "Photon_Realtime_InRoomCallbacksContainer.client");
 
 }  // namespace pha::game

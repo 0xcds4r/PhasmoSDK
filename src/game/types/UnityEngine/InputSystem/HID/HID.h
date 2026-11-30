@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/HID/HID/HIDDeviceDescriptor.h"
-#include "game/types/UnityEngine/InputSystem/InputDevice.h"
+#include "game/types/HID/HIDDeviceDescriptor.h"
 
 namespace pha::game {
 
@@ -30,12 +30,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_HID_HID : ::pha::game::UnityEngine_InputSystem_InputDevice {
-    bool m_HaveParsedHIDDescriptor;  // 0x208
-    uint8_t _pad_0x209[0x7];
-    ::pha::game::UnityEngine_InputSystem_HID_HID_HIDDeviceDescriptor m_HIDDescriptor;  // 0x210
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_HID_HID : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x180];
+    bool m_HaveParsedHIDDescriptor;  // 0x190
+    uint8_t _pad_0x191[0x7];
+    ::pha::game::HID_HIDDeviceDescriptor m_HIDDescriptor;  // 0x198
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.HID.HID");
+        return klass;
+    }
+    static Il2CppObject* get_QueryHIDReportDescriptorDeviceCommandType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QueryHIDReportDescriptorDeviceCommandType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_QueryHIDReportDescriptorSizeDeviceCommandType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QueryHIDReportDescriptorSizeDeviceCommandType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_QueryHIDParsedReportDescriptorDeviceCommandType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QueryHIDParsedReportDescriptorDeviceCommandType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    ::pha::game::HID_HIDDeviceDescriptor get_hidDescriptor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hidDescriptor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::HID_HIDDeviceDescriptor>(this);
+    }
+    static Il2CppString* OnFindLayoutForDevice(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFindLayoutForDevice", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static ::pha::game::HID_HIDDeviceDescriptor ReadHIDDeviceDescriptor(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadHIDDeviceDescriptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::HID_HIDDeviceDescriptor>(a0, a1);
+    }
+    static Il2CppString* UsagePageToString(::pha::game::HID_UsagePage a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UsagePageToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* UsageToString(::pha::game::HID_UsagePage a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UsageToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_HID_HID) == 0x240, "sizeof(UnityEngine_InputSystem_HID_HID)");
+static_assert(offsetof(UnityEngine_InputSystem_HID_HID, m_HaveParsedHIDDescriptor) == 0x190, "UnityEngine_InputSystem_HID_HID.m_HaveParsedHIDDescriptor");
+static_assert(offsetof(UnityEngine_InputSystem_HID_HID, m_HIDDescriptor) == 0x198, "UnityEngine_InputSystem_HID_HID.m_HIDDescriptor");
 
 }  // namespace pha::game

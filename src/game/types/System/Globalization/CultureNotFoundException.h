@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/ArgumentException.h"
-#include "game/types/System/Nullable_int_.h"
 
 namespace pha::game {
 
@@ -30,11 +30,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_CultureNotFoundException : ::pha::game::System_ArgumentException {
-    ::pha::il2cpp::Il2CppString* _invalidCultureName;  // 0x98
-    ::pha::game::System_Nullable_int_ _invalidCultureId;  // 0xa0
+#pragma pack(push, 1)
+struct System_Globalization_CultureNotFoundException : ::pha::game::System_ArgumentException {
+    Il2CppString* _invalidCultureName;  // 0x98
+    Il2CppObject* _invalidCultureId;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.CultureNotFoundException");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_InvalidCultureId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InvalidCultureId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_InvalidCultureName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InvalidCultureName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppString* get_DefaultMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    Il2CppString* get_FormatedInvalidCultureId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FormatedInvalidCultureId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_CultureNotFoundException) == 0xa8, "sizeof(System_Globalization_CultureNotFoundException)");
+static_assert(offsetof(System_Globalization_CultureNotFoundException, _invalidCultureName) == 0x98, "System_Globalization_CultureNotFoundException._invalidCultureName");
+static_assert(offsetof(System_Globalization_CultureNotFoundException, _invalidCultureId) == 0xa0, "System_Globalization_CultureNotFoundException._invalidCultureId");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Font;
-struct UnityEngine_GUIContent;
-struct UnityEngine_GUIStyle;
-struct UnityEngine_Gradient;
-struct UnityEngine_Texture;
-
-struct alignas(8) MeshCombineStudio_MCS_FPSCounter : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct MeshCombineStudio_MCS_FPSCounter : ::pha::unity::MonoBehaviour {
     float interval;  // 0x20
-    int32_t displayType;  // 0x24
-    ::pha::unity::Vector2 gradientRange;  // 0x28
-    ::pha::game::UnityEngine_Font* fontRun;  // 0x30
-    ::pha::game::UnityEngine_Font* fontResult;  // 0x38
-    ::pha::game::UnityEngine_Texture* logo;  // 0x40
+    Il2CppObject* field_24;  // 0x24
+    Il2CppObject* gradientRange() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* fontRun;  // 0x30
+    Il2CppObject* fontResult;  // 0x38
+    Il2CppObject* logo;  // 0x40
     bool showLogoOnResultsScreen;  // 0x48
     uint8_t _pad_0x49[0x3];
-    int32_t showHideButton;  // 0x4c
-    bool acceptInput;  // 0x50
-    bool reset;  // 0x51
-    uint8_t _pad_0x52[0x2];
+    Il2CppObject* showHideButton;  // 0x4c
+    bool acceptInput() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    bool reset() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x51, sizeof(value)); return value; }
     float currentFPS;  // 0x54
     float averageFPS;  // 0x58
     float minimumFPS;  // 0x5c
@@ -55,34 +51,137 @@ struct alignas(8) MeshCombineStudio_MCS_FPSCounter : ::pha::unity::MonoBehaviour
     uint8_t _pad_0x6c[0x4];
     double tStamp;  // 0x70
     double tStampTemp;  // 0x78
-    ::pha::il2cpp::Il2CppString* currentFPSText;  // 0x80
-    ::pha::il2cpp::Il2CppString* avgFPSText;  // 0x88
-    ::pha::il2cpp::Il2CppString* minFPSText;  // 0x90
-    ::pha::il2cpp::Il2CppString* maxFSPText;  // 0x98
-    ::pha::game::UnityEngine_GUIStyle* bigStyle;  // 0xa0
-    ::pha::game::UnityEngine_GUIStyle* bigStyleShadow;  // 0xa8
-    ::pha::game::UnityEngine_GUIStyle* smallStyle;  // 0xb0
-    ::pha::game::UnityEngine_GUIStyle* smallStyleShadow;  // 0xb8
-    ::pha::game::UnityEngine_GUIStyle* smallStyleLabel;  // 0xc0
-    ::pha::game::UnityEngine_GUIStyle* headerStyle;  // 0xc8
-    Il2CppArray<::pha::unity::Rect*>* rectsRun;  // 0xd0
-    Il2CppArray<::pha::unity::Rect*>* rectsResult;  // 0xd8
-    ::pha::game::UnityEngine_Gradient* gradient;  // 0xe0
+    Il2CppString* currentFPSText;  // 0x80
+    Il2CppString* avgFPSText;  // 0x88
+    Il2CppString* minFPSText;  // 0x90
+    Il2CppString* maxFSPText;  // 0x98
+    Il2CppObject* bigStyle;  // 0xa0
+    Il2CppObject* bigStyleShadow;  // 0xa8
+    Il2CppObject* smallStyle;  // 0xb0
+    Il2CppObject* smallStyleShadow;  // 0xb8
+    Il2CppObject* smallStyleLabel;  // 0xc0
+    Il2CppObject* headerStyle;  // 0xc8
+    Il2CppObject* rectsRun;  // 0xd0
+    Il2CppObject* rectsResult;  // 0xd8
+    Il2CppObject* gradient;  // 0xe0
     float columnRight;  // 0xe8
     float columnLeft;  // 0xec
-    ::pha::unity::Color fontShadow;  // 0xf0
-    ::pha::unity::Color label;  // 0x100
-    ::pha::unity::Color colorCurrent;  // 0x110
-    ::pha::unity::Color colorAvg;  // 0x120
-    ::pha::game::UnityEngine_GUIContent* resultHeaderGUI;  // 0x130
-    ::pha::game::UnityEngine_GUIContent* reslutLabelAvgGUI;  // 0x138
-    ::pha::game::UnityEngine_GUIContent* avgTextGUI;  // 0x140
-    ::pha::game::UnityEngine_GUIContent* instructions;  // 0x148
-    ::pha::unity::Vector2 screenSize;  // 0x150
-    int32_t oldDisplayType;  // 0x158
-    uint8_t _tail_0x15c[0x4];
+    Il2CppObject* fontShadow;  // 0xf0
+    uint8_t _pad_0xf8[0x8];
+    Il2CppObject* label;  // 0x100
+    uint8_t _pad_0x108[0x8];
+    Il2CppObject* colorCurrent;  // 0x110
+    uint8_t _pad_0x118[0x8];
+    Il2CppObject* colorAvg;  // 0x120
+    uint8_t _pad_0x128[0x8];
+    Il2CppObject* resultHeaderGUI;  // 0x130
+    Il2CppObject* reslutLabelAvgGUI;  // 0x138
+    Il2CppObject* avgTextGUI;  // 0x140
+    Il2CppObject* instructions;  // 0x148
+    Il2CppObject* screenSize;  // 0x150
+    Il2CppObject* field_158;  // 0x158
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.MCS_FPSCounter");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartBenchmark() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartBenchmark", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopBenchmark() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopBenchmark", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_MCS_FPSCounter) == 0x160, "sizeof(MeshCombineStudio_MCS_FPSCounter)");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, interval) == 0x20, "MeshCombineStudio_MCS_FPSCounter.interval");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, field_24) == 0x24, "MeshCombineStudio_MCS_FPSCounter.field_24");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, fontRun) == 0x30, "MeshCombineStudio_MCS_FPSCounter.fontRun");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, fontResult) == 0x38, "MeshCombineStudio_MCS_FPSCounter.fontResult");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, logo) == 0x40, "MeshCombineStudio_MCS_FPSCounter.logo");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, showLogoOnResultsScreen) == 0x48, "MeshCombineStudio_MCS_FPSCounter.showLogoOnResultsScreen");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, showHideButton) == 0x4c, "MeshCombineStudio_MCS_FPSCounter.showHideButton");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, currentFPS) == 0x54, "MeshCombineStudio_MCS_FPSCounter.currentFPS");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, averageFPS) == 0x58, "MeshCombineStudio_MCS_FPSCounter.averageFPS");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, minimumFPS) == 0x5c, "MeshCombineStudio_MCS_FPSCounter.minimumFPS");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, maximumFPS) == 0x60, "MeshCombineStudio_MCS_FPSCounter.maximumFPS");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, totalFrameCount) == 0x64, "MeshCombineStudio_MCS_FPSCounter.totalFrameCount");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, tempFrameCount) == 0x68, "MeshCombineStudio_MCS_FPSCounter.tempFrameCount");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, tStamp) == 0x70, "MeshCombineStudio_MCS_FPSCounter.tStamp");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, tStampTemp) == 0x78, "MeshCombineStudio_MCS_FPSCounter.tStampTemp");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, currentFPSText) == 0x80, "MeshCombineStudio_MCS_FPSCounter.currentFPSText");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, avgFPSText) == 0x88, "MeshCombineStudio_MCS_FPSCounter.avgFPSText");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, minFPSText) == 0x90, "MeshCombineStudio_MCS_FPSCounter.minFPSText");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, maxFSPText) == 0x98, "MeshCombineStudio_MCS_FPSCounter.maxFSPText");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, bigStyle) == 0xa0, "MeshCombineStudio_MCS_FPSCounter.bigStyle");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, bigStyleShadow) == 0xa8, "MeshCombineStudio_MCS_FPSCounter.bigStyleShadow");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, smallStyle) == 0xb0, "MeshCombineStudio_MCS_FPSCounter.smallStyle");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, smallStyleShadow) == 0xb8, "MeshCombineStudio_MCS_FPSCounter.smallStyleShadow");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, smallStyleLabel) == 0xc0, "MeshCombineStudio_MCS_FPSCounter.smallStyleLabel");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, headerStyle) == 0xc8, "MeshCombineStudio_MCS_FPSCounter.headerStyle");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, rectsRun) == 0xd0, "MeshCombineStudio_MCS_FPSCounter.rectsRun");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, rectsResult) == 0xd8, "MeshCombineStudio_MCS_FPSCounter.rectsResult");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, gradient) == 0xe0, "MeshCombineStudio_MCS_FPSCounter.gradient");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, columnRight) == 0xe8, "MeshCombineStudio_MCS_FPSCounter.columnRight");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, columnLeft) == 0xec, "MeshCombineStudio_MCS_FPSCounter.columnLeft");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, fontShadow) == 0xf0, "MeshCombineStudio_MCS_FPSCounter.fontShadow");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, label) == 0x100, "MeshCombineStudio_MCS_FPSCounter.label");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, colorCurrent) == 0x110, "MeshCombineStudio_MCS_FPSCounter.colorCurrent");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, colorAvg) == 0x120, "MeshCombineStudio_MCS_FPSCounter.colorAvg");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, resultHeaderGUI) == 0x130, "MeshCombineStudio_MCS_FPSCounter.resultHeaderGUI");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, reslutLabelAvgGUI) == 0x138, "MeshCombineStudio_MCS_FPSCounter.reslutLabelAvgGUI");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, avgTextGUI) == 0x140, "MeshCombineStudio_MCS_FPSCounter.avgTextGUI");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, instructions) == 0x148, "MeshCombineStudio_MCS_FPSCounter.instructions");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, screenSize) == 0x150, "MeshCombineStudio_MCS_FPSCounter.screenSize");
+static_assert(offsetof(MeshCombineStudio_MCS_FPSCounter, field_158) == 0x158, "MeshCombineStudio_MCS_FPSCounter.field_158");
 
 }  // namespace pha::game

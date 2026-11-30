@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_AI_NavMeshBuildDebugSettings {
     uint8_t m_Flags;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AI.NavMeshBuildDebugSettings");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AI_NavMeshBuildDebugSettings) == 0x1, "sizeof(UnityEngine_AI_NavMeshBuildDebugSettings)");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildDebugSettings, m_Flags) == 0x0, "UnityEngine_AI_NavMeshBuildDebugSettings.m_Flags");
 
 }  // namespace pha::game

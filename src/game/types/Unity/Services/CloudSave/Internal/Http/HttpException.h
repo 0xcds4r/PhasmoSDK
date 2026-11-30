@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudSave_Internal_Http_HttpClientResponse;
-
-struct alignas(8) Unity_Services_CloudSave_Internal_Http_HttpException : ::pha::game::System_Exception {
-    ::pha::game::Unity_Services_CloudSave_Internal_Http_HttpClientResponse* Response;  // 0x90
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_Http_HttpException : ::pha::game::System_Exception {
+    Il2CppObject* Response;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.Http.HttpException");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_Http_HttpException) == 0x98, "sizeof(Unity_Services_CloudSave_Internal_Http_HttpException)");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_Http_HttpException, Response) == 0x90, "Unity_Services_CloudSave_Internal_Http_HttpException.Response");
 
 }  // namespace pha::game

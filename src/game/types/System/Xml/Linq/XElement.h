@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,158 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Linq_XAttribute;
-struct System_Xml_Linq_XName;
-
-struct alignas(8) System_Xml_Linq_XElement : ::pha::game::System_Xml_Linq_XContainer {
-    ::pha::game::System_Xml_Linq_XName* name;  // 0x30
-    ::pha::game::System_Xml_Linq_XAttribute* lastAttr;  // 0x38
+#pragma pack(push, 1)
+struct System_Xml_Linq_XElement : ::pha::game::System_Xml_Linq_XContainer {
+    Il2CppObject* name;  // 0x30
+    Il2CppObject* lastAttr;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.XElement");
+        return klass;
+    }
+    bool get_HasAttributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasAttributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* Attribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Attribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Attributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Attributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* GetPrefixOfNamespace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrefixOfNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void WriteTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddAttributeSkipNotify(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAttributeSkipNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AppendAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AppendAttributeSkipNotify(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendAttributeSkipNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CloneNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttributes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* GetNamespaceOfPrefixInScope(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNamespaceOfPrefixInScope", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    void ReadElementFrom(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadElementFrom", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReadElementFromImpl(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadElementFromImpl", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetEndElementLineInfo(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEndElementLineInfo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ValidateNode(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateNode", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_XElement) == 0x40, "sizeof(System_Xml_Linq_XElement)");
+static_assert(offsetof(System_Xml_Linq_XElement, name) == 0x30, "System_Xml_Linq_XElement.name");
+static_assert(offsetof(System_Xml_Linq_XElement, lastAttr) == 0x38, "System_Xml_Linq_XElement.lastAttr");
 
 }  // namespace pha::game

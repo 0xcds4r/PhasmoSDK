@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_Interpreter_Interpreter;
-struct System_Linq_Expressions_LambdaExpression;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_LightDelegateCreator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Linq_Expressions_LambdaExpression* _lambda;  // 0x10
-    ::pha::game::System_Linq_Expressions_Interpreter_Interpreter* _Interpreter_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_LightDelegateCreator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _lambda;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.LightDelegateCreator");
+        return klass;
+    }
+    Il2CppObject* get_Interpreter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Interpreter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateDelegate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDelegate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateDelegate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDelegate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_LightDelegateCreator) == 0x20, "sizeof(System_Linq_Expressions_Interpreter_LightDelegateCreator)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LightDelegateCreator, _lambda) == 0x10, "System_Linq_Expressions_Interpreter_LightDelegateCreator._lambda");
 
 }  // namespace pha::game

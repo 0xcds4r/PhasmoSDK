@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_AimIK;
-struct RootMotion_FinalIK_GrounderFBBIK;
-struct RootMotion_FinalIK_LimbIK;
-
-struct alignas(8) RootMotion_Demos_SecondHandOnGun : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_AimIK* aim;  // 0x20
-    ::pha::game::RootMotion_FinalIK_LimbIK* leftArmIK;  // 0x28
-    ::pha::unity::Transform* leftHand;  // 0x30
-    ::pha::unity::Transform* rightHand;  // 0x38
-    ::pha::game::RootMotion_FinalIK_GrounderFBBIK* grounder;  // 0x40
-    ::pha::unity::Vector3 leftHandPositionOffset;  // 0x48
-    ::pha::unity::Vector3 leftHandRotationOffset;  // 0x54
-    ::pha::unity::Vector3 leftHandPosRelToRight;  // 0x60
-    ::pha::unity::Quaternion leftHandRotRelToRight;  // 0x6c
-    uint8_t _tail_0x7c[0x4];
+#pragma pack(push, 1)
+struct RootMotion_Demos_SecondHandOnGun : ::pha::unity::MonoBehaviour {
+    Il2CppObject* aim;  // 0x20
+    Il2CppObject* leftArmIK;  // 0x28
+    Il2CppObject* leftHand;  // 0x30
+    Il2CppObject* rightHand;  // 0x38
+    Il2CppObject* grounder;  // 0x40
+    Il2CppObject* leftHandPositionOffset;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    Il2CppObject* leftHandRotationOffset;  // 0x54
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* leftHandPosRelToRight;  // 0x60
+    uint8_t _pad_0x68[0x4];
+    Il2CppObject* leftHandRotRelToRight;  // 0x6c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.SecondHandOnGun");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x74[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_SecondHandOnGun) == 0x80, "sizeof(RootMotion_Demos_SecondHandOnGun)");
+static_assert(offsetof(RootMotion_Demos_SecondHandOnGun, aim) == 0x20, "RootMotion_Demos_SecondHandOnGun.aim");
+static_assert(offsetof(RootMotion_Demos_SecondHandOnGun, leftArmIK) == 0x28, "RootMotion_Demos_SecondHandOnGun.leftArmIK");
+static_assert(offsetof(RootMotion_Demos_SecondHandOnGun, leftHand) == 0x30, "RootMotion_Demos_SecondHandOnGun.leftHand");
+static_assert(offsetof(RootMotion_Demos_SecondHandOnGun, rightHand) == 0x38, "RootMotion_Demos_SecondHandOnGun.rightHand");
+static_assert(offsetof(RootMotion_Demos_SecondHandOnGun, grounder) == 0x40, "RootMotion_Demos_SecondHandOnGun.grounder");
+static_assert(offsetof(RootMotion_Demos_SecondHandOnGun, leftHandPositionOffset) == 0x48, "RootMotion_Demos_SecondHandOnGun.leftHandPositionOffset");
+static_assert(offsetof(RootMotion_Demos_SecondHandOnGun, leftHandRotationOffset) == 0x54, "RootMotion_Demos_SecondHandOnGun.leftHandRotationOffset");
+static_assert(offsetof(RootMotion_Demos_SecondHandOnGun, leftHandPosRelToRight) == 0x60, "RootMotion_Demos_SecondHandOnGun.leftHandPosRelToRight");
+static_assert(offsetof(RootMotion_Demos_SecondHandOnGun, leftHandRotRelToRight) == 0x6c, "RootMotion_Demos_SecondHandOnGun.leftHandRotRelToRight");
 
 }  // namespace pha::game

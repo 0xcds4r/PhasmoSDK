@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct DG_Tweening_Plugins_Options_VectorOptions {
-    int32_t axisConstraint;  // 0x0
-    bool snapping;  // 0x4
-    uint8_t _tail_0x5[0x3];
+    Il2CppObject* axisConstraint;  // 0x0
+    bool snapping() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.Options.VectorOptions");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_Options_VectorOptions) == 0x8, "sizeof(DG_Tweening_Plugins_Options_VectorOptions)");
+static_assert(offsetof(DG_Tweening_Plugins_Options_VectorOptions, axisConstraint) == 0x0, "DG_Tweening_Plugins_Options_VectorOptions.axisConstraint");
 
 }  // namespace pha::game

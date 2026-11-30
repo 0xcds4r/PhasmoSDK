@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/NativeArray_int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TypeDispatchData : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::unity::Object*>* changed;  // 0x10
-    ::pha::game::Unity_Collections_NativeArray_int_ changedID;  // 0x18
-    ::pha::game::Unity_Collections_NativeArray_int_ destroyedID;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_TypeDispatchData {
+    Il2CppObject* changed;  // 0x0
+    Il2CppObject* changedID;  // 0x8
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* destroyedID;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TypeDispatchData");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TypeDispatchData) == 0x38, "sizeof(UnityEngine_TypeDispatchData)");
+static_assert(offsetof(UnityEngine_TypeDispatchData, changed) == 0x0, "UnityEngine_TypeDispatchData.changed");
+static_assert(offsetof(UnityEngine_TypeDispatchData, changedID) == 0x8, "UnityEngine_TypeDispatchData.changedID");
+static_assert(offsetof(UnityEngine_TypeDispatchData, destroyedID) == 0x18, "UnityEngine_TypeDispatchData.destroyedID");
 
 }  // namespace pha::game

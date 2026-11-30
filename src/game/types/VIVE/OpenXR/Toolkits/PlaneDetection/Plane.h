@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_Toolkits_PlaneDetection_Plane : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 scale;  // 0x10
-    ::pha::unity::Vector3 center;  // 0x1c
-    Il2CppArray<::pha::unity::Vector3*>* verticesRaw;  // 0x28
-    Il2CppArray<::pha::unity::Vector3*>* verticesGenerated;  // 0x30
-    Il2CppArray<::pha::unity::Vector2*>* uvsGenerated;  // 0x38
-    Il2CppArray<int32_t>* indicesGenerated;  // 0x40
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_PlaneDetection_Plane : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* scale;  // 0x10
+    uint8_t _pad_0x18[0x4];
+    Il2CppObject* center;  // 0x1c
+    uint8_t _pad_0x24[0x4];
+    Il2CppObject* verticesRaw;  // 0x28
+    Il2CppObject* verticesGenerated;  // 0x30
+    Il2CppObject* uvsGenerated;  // 0x38
+    int32_t indicesGenerated;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.PlaneDetection.Plane");
+        return klass;
+    }
+    static Il2CppObject* CreateFromVertices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFromVertices", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_PlaneDetection_Plane) == 0x48, "sizeof(VIVE_OpenXR_Toolkits_PlaneDetection_Plane)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_Plane, scale) == 0x10, "VIVE_OpenXR_Toolkits_PlaneDetection_Plane.scale");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_Plane, center) == 0x1c, "VIVE_OpenXR_Toolkits_PlaneDetection_Plane.center");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_Plane, verticesRaw) == 0x28, "VIVE_OpenXR_Toolkits_PlaneDetection_Plane.verticesRaw");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_Plane, verticesGenerated) == 0x30, "VIVE_OpenXR_Toolkits_PlaneDetection_Plane.verticesGenerated");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_Plane, uvsGenerated) == 0x38, "VIVE_OpenXR_Toolkits_PlaneDetection_Plane.uvsGenerated");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_Plane, indicesGenerated) == 0x40, "VIVE_OpenXR_Toolkits_PlaneDetection_Plane.indicesGenerated");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) UnityEngine_InputSystem_Composites_TwoModifiersComposite : ::pha::game::UnityEngine_InputSystem_InputBindingComposite {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Composites_TwoModifiersComposite : ::pha::game::UnityEngine_InputSystem_InputBindingComposite {
     int32_t modifier1;  // 0x10
     int32_t modifier2;  // 0x14
     int32_t binding;  // 0x18
@@ -39,11 +39,71 @@ struct alignas(8) UnityEngine_InputSystem_Composites_TwoModifiersComposite : ::p
     uint8_t _pad_0x1d[0x3];
     int32_t m_ValueSizeInBytes;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Type* m_ValueType;  // 0x28
+    Il2CppObject* m_ValueType;  // 0x28
     bool m_BindingIsButton;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Composites.TwoModifiersComposite");
+        return klass;
+    }
+    Il2CppObject* get_valueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_valueSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float EvaluateMagnitude(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateMagnitude", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void ReadValue(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValue", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool ModifiersArePressed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ModifiersArePressed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void FinishSetup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ReadValueAsObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValueAsObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Composites_TwoModifiersComposite) == 0x38, "sizeof(UnityEngine_InputSystem_Composites_TwoModifiersComposite)");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_TwoModifiersComposite, modifier1) == 0x10, "UnityEngine_InputSystem_Composites_TwoModifiersComposite.modifier1");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_TwoModifiersComposite, modifier2) == 0x14, "UnityEngine_InputSystem_Composites_TwoModifiersComposite.modifier2");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_TwoModifiersComposite, binding) == 0x18, "UnityEngine_InputSystem_Composites_TwoModifiersComposite.binding");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_TwoModifiersComposite, overrideModifiersNeedToBePressedFirst) == 0x1c, "UnityEngine_InputSystem_Composites_TwoModifiersComposite.overrideModifiersNeedToBePressedFirst");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_TwoModifiersComposite, m_ValueSizeInBytes) == 0x20, "UnityEngine_InputSystem_Composites_TwoModifiersComposite.m_ValueSizeInBytes");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_TwoModifiersComposite, m_ValueType) == 0x28, "UnityEngine_InputSystem_Composites_TwoModifiersComposite.m_ValueType");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_TwoModifiersComposite, m_BindingIsButton) == 0x30, "UnityEngine_InputSystem_Composites_TwoModifiersComposite.m_BindingIsButton");
 
 }  // namespace pha::game

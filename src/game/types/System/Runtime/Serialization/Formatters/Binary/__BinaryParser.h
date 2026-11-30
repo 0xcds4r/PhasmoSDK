@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,50 +28,350 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_BinaryReader;
-struct System_IO_Stream;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryAssemblyInfo;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryCrossAppDomainString;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryObject;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryObjectString;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryObjectWithMap;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryObjectWithMapTyped;
-struct System_Runtime_Serialization_Formatters_Binary_MemberPrimitiveTyped;
-struct System_Runtime_Serialization_Formatters_Binary_MemberPrimitiveUnTyped;
-struct System_Runtime_Serialization_Formatters_Binary_MemberReference;
-struct System_Runtime_Serialization_Formatters_Binary_ObjectNull;
-struct System_Runtime_Serialization_Formatters_Binary_ObjectReader;
-struct System_Runtime_Serialization_Formatters_Binary_ParseRecord;
-struct System_Runtime_Serialization_Formatters_Binary_SerStack;
-struct System_Runtime_Serialization_Formatters_Binary_SizedArray;
+struct Stream;
 
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary___BinaryParser : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_ObjectReader* objectReader;  // 0x10
-    ::pha::game::System_IO_Stream* input;  // 0x18
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary___BinaryParser : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* objectReader;  // 0x10
+    ::pha::game::Stream* input;  // 0x18
     int64_t topId;  // 0x20
     int64_t headerId;  // 0x28
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_SizedArray* objectMapIdTable;  // 0x30
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_SizedArray* assemIdToAssemblyTable;  // 0x38
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_SerStack* stack;  // 0x40
-    int32_t expectedType;  // 0x48
-    uint8_t _pad_0x4c[0x4];
+    Il2CppObject* objectMapIdTable;  // 0x30
+    Il2CppObject* assemIdToAssemblyTable;  // 0x38
+    Il2CppObject* stack;  // 0x40
+    Il2CppObject* expectedType;  // 0x48
     Il2CppObject* expectedTypeInformation;  // 0x50
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_ParseRecord* PRS;  // 0x58
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryAssemblyInfo* systemAssemblyInfo;  // 0x60
-    ::pha::game::System_IO_BinaryReader* dataReader;  // 0x68
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_SerStack* opPool;  // 0x70
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryObject* binaryObject;  // 0x78
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryObjectWithMap* bowm;  // 0x80
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryObjectWithMapTyped* bowmt;  // 0x88
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryObjectString* objectString;  // 0x90
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryCrossAppDomainString* crossAppDomainString;  // 0x98
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_MemberPrimitiveTyped* memberPrimitiveTyped;  // 0xa0
-    Il2CppArray<uint8_t>* byteBuffer;  // 0xa8
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_MemberPrimitiveUnTyped* memberPrimitiveUnTyped;  // 0xb0
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_MemberReference* memberReference;  // 0xb8
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_ObjectNull* objectNull;  // 0xc0
+    Il2CppObject* PRS;  // 0x58
+    Il2CppObject* systemAssemblyInfo;  // 0x60
+    Il2CppObject* dataReader;  // 0x68
+    Il2CppObject* opPool;  // 0x70
+    Il2CppObject* binaryObject;  // 0x78
+    Il2CppObject* bowm;  // 0x80
+    Il2CppObject* bowmt;  // 0x88
+    Il2CppObject* objectString;  // 0x90
+    Il2CppObject* crossAppDomainString;  // 0x98
+    Il2CppObject* memberPrimitiveTyped;  // 0xa0
+    uint8_t byteBuffer;  // 0xa8
+    uint8_t _pad_0xa9[0x7];
+    Il2CppObject* memberPrimitiveUnTyped;  // 0xb0
+    Il2CppObject* memberReference;  // 0xb8
+    Il2CppObject* objectNull;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.__BinaryParser");
+        return klass;
+    }
+    Il2CppObject* get_SystemAssemblyInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SystemAssemblyInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ObjectMapIdTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectMapIdTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AssemIdToAssemblyTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AssemIdToAssemblyTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_prs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_prs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Run() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadBegin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBegin", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadEnd", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ReadBoolean() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBoolean", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t ReadByte() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadByte", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t ReadBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    void ReadBytes(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBytes", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    char16_t ReadChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    char16_t ReadChars(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadChars", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    Il2CppObject* ReadDecimal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadDecimal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float ReadSingle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSingle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    double ReadDouble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadDouble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    int16_t ReadInt16() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInt16", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int16_t>(this);
+    }
+    int32_t ReadInt32() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInt32", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int64_t ReadInt64() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInt64", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int8_t ReadSByte() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSByte", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int8_t>(this);
+    }
+    Il2CppString* ReadString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* ReadTimeSpan() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTimeSpan", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadDateTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadDateTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint16_t ReadUInt16() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUInt16", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint16_t>(this);
+    }
+    uint32_t ReadUInt32() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUInt32", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    uint64_t ReadUInt64() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUInt64", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this);
+    }
+    void ReadSerializationHeaderRecord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSerializationHeaderRecord", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadAssembly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAssembly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadObject", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadCrossAppDomainMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCrossAppDomainMap", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadObjectString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadObjectString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadMemberPrimitiveTyped() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadMemberPrimitiveTyped", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadArray", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadArrayAsBytes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadArrayAsBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadMemberPrimitiveUnTyped() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadMemberPrimitiveUnTyped", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadMemberReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadMemberReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadObjectNull(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadObjectNull", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadMessageEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadMessageEnd", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetOp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void PutOp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PutOp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary___BinaryParser) == 0xc8, "sizeof(System_Runtime_Serialization_Formatters_Binary___BinaryParser)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, objectReader) == 0x10, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.objectReader");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, input) == 0x18, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.input");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, topId) == 0x20, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.topId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, headerId) == 0x28, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.headerId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, objectMapIdTable) == 0x30, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.objectMapIdTable");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, assemIdToAssemblyTable) == 0x38, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.assemIdToAssemblyTable");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, stack) == 0x40, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.stack");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, expectedType) == 0x48, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.expectedType");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, expectedTypeInformation) == 0x50, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.expectedTypeInformation");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, PRS) == 0x58, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.PRS");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, systemAssemblyInfo) == 0x60, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.systemAssemblyInfo");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, dataReader) == 0x68, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.dataReader");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, opPool) == 0x70, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.opPool");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, binaryObject) == 0x78, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.binaryObject");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, bowm) == 0x80, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.bowm");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, bowmt) == 0x88, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.bowmt");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, objectString) == 0x90, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.objectString");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, crossAppDomainString) == 0x98, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.crossAppDomainString");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, memberPrimitiveTyped) == 0xa0, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.memberPrimitiveTyped");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, byteBuffer) == 0xa8, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.byteBuffer");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, memberPrimitiveUnTyped) == 0xb0, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.memberPrimitiveUnTyped");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, memberReference) == 0xb8, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.memberReference");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryParser, objectNull) == 0xc0, "System_Runtime_Serialization_Formatters_Binary___BinaryParser.objectNull");
 
 }  // namespace pha::game

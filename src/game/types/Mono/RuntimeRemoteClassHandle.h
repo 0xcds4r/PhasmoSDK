@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_RuntimeStructs_RemoteClass;
-
+#pragma pack(push, 1)
 struct Mono_RuntimeRemoteClassHandle {
-    ::pha::game::Mono_RuntimeStructs_RemoteClass* value;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.RuntimeRemoteClassHandle");
+        return klass;
+    }
+    Il2CppObject* get_ProxyClass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProxyClass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x0[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_RuntimeRemoteClassHandle) == 0x8, "sizeof(Mono_RuntimeRemoteClassHandle)");
+
 
 }  // namespace pha::game

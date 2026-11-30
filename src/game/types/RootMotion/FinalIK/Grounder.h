@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_Grounder_GrounderDelegate;
-struct RootMotion_FinalIK_Grounding;
+struct Grounder_GrounderDelegate;
+struct Grounding_Leg;
 
-struct alignas(8) RootMotion_FinalIK_Grounder : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_Grounder : ::pha::unity::MonoBehaviour {
     float weight;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::RootMotion_FinalIK_Grounding* solver;  // 0x28
-    ::pha::game::RootMotion_FinalIK_Grounder_GrounderDelegate* OnPreGrounder;  // 0x30
-    ::pha::game::RootMotion_FinalIK_Grounder_GrounderDelegate* OnPostGrounder;  // 0x38
-    ::pha::game::RootMotion_FinalIK_Grounder_GrounderDelegate* OnPostIK;  // 0x40
-    bool _initiated_k__BackingField;  // 0x48
-    uint8_t _tail_0x49[0x7];
+    Il2CppObject* solver;  // 0x28
+    ::pha::game::Grounder_GrounderDelegate* OnPreGrounder;  // 0x30
+    ::pha::game::Grounder_GrounderDelegate* OnPostGrounder;  // 0x38
+    ::pha::game::Grounder_GrounderDelegate* OnPostIK;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.Grounder");
+        return klass;
+    }
+    void ResetPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_initiated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_initiated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_initiated(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_initiated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetSpineOffsetTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpineOffsetTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void LogWarning(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogWarning", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetLegSpineBendVector(::pha::game::Grounding_Leg* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLegSpineBendVector", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetLegSpineTangent(::pha::game::Grounding_Leg* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLegSpineTangent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_Grounder) == 0x50, "sizeof(RootMotion_FinalIK_Grounder)");
+static_assert(offsetof(RootMotion_FinalIK_Grounder, weight) == 0x20, "RootMotion_FinalIK_Grounder.weight");
+static_assert(offsetof(RootMotion_FinalIK_Grounder, solver) == 0x28, "RootMotion_FinalIK_Grounder.solver");
+static_assert(offsetof(RootMotion_FinalIK_Grounder, OnPreGrounder) == 0x30, "RootMotion_FinalIK_Grounder.OnPreGrounder");
+static_assert(offsetof(RootMotion_FinalIK_Grounder, OnPostGrounder) == 0x38, "RootMotion_FinalIK_Grounder.OnPostGrounder");
+static_assert(offsetof(RootMotion_FinalIK_Grounder, OnPostIK) == 0x40, "RootMotion_FinalIK_Grounder.OnPostIK");
 
 }  // namespace pha::game

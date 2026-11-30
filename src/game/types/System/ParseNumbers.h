@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,113 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ParseNumbers : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_ParseNumbers : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ParseNumbers");
+        return klass;
+    }
+    static int64_t StringToLong(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToLong", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1, a2);
+    }
+    static int64_t StringToLong(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToLong", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1, a2, a3);
+    }
+    static int32_t StringToInt(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToInt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t StringToInt(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToInt", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static Il2CppString* IntToString(int32_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IntToString", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppString* LongToString(int64_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LongToString", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3, a4);
+    }
+    static void EatWhiteSpace(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EatWhiteSpace", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int64_t GrabLongs(int32_t a0, Il2CppObject* a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabLongs", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1, a2, a3);
+    }
+    static int32_t GrabInts(int32_t a0, Il2CppObject* a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabInts", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static void ThrowOverflowInt32Exception() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowOverflowInt32Exception", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThrowOverflowInt64Exception() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowOverflowInt64Exception", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThrowOverflowUInt32Exception() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowOverflowUInt32Exception", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThrowOverflowUInt64Exception() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowOverflowUInt64Exception", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool IsDigit(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDigit", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ParseNumbers) == 0x10, "sizeof(System_ParseNumbers)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Playables/PlayableOutputHandle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Experimental_Playables_TexturePlayableOutput : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Playables_PlayableOutputHandle m_Handle;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_Playables_TexturePlayableOutput {
+    Il2CppObject* m_Handle;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.Playables.TexturePlayableOutput");
+        return klass;
+    }
+    Il2CppObject* GetHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_Playables_TexturePlayableOutput) == 0x20, "sizeof(UnityEngine_Experimental_Playables_TexturePlayableOutput)");
+static_assert(offsetof(UnityEngine_Experimental_Playables_TexturePlayableOutput, m_Handle) == 0x0, "UnityEngine_Experimental_Playables_TexturePlayableOutput.m_Handle");
 
 }  // namespace pha::game

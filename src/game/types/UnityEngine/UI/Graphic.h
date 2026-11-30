@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,39 +28,453 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Canvas;
-struct UnityEngine_CanvasRenderer;
-struct UnityEngine_Events_UnityAction;
-struct UnityEngine_Material;
-struct UnityEngine_Mesh;
-struct UnityEngine_RectTransform;
-struct UnityEngine_UI_CoroutineTween_TweenRunner_ColorTween_;
-
-struct alignas(8) UnityEngine_UI_Graphic : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
-    ::pha::game::UnityEngine_Material* m_Material;  // 0x20
-    ::pha::unity::Color m_Color;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UI_Graphic : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* m_Material;  // 0x20
+    Il2CppObject* m_Color;  // 0x28
+    uint8_t _pad_0x30[0x8];
     bool m_SkipLayoutUpdate;  // 0x38
     bool m_SkipMaterialUpdate;  // 0x39
     bool m_RaycastTarget;  // 0x3a
     bool m_RaycastTargetCache;  // 0x3b
-    ::pha::unity::Vector4 m_RaycastPadding;  // 0x3c
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_RectTransform* m_RectTransform;  // 0x50
-    ::pha::game::UnityEngine_CanvasRenderer* m_CanvasRenderer;  // 0x58
-    ::pha::game::UnityEngine_Canvas* m_Canvas;  // 0x60
+    Il2CppObject* m_RaycastPadding;  // 0x3c
+    uint8_t _pad_0x44[0xc];
+    Il2CppObject* m_RectTransform;  // 0x50
+    Il2CppObject* m_CanvasRenderer;  // 0x58
+    Il2CppObject* m_Canvas;  // 0x60
     bool m_VertsDirty;  // 0x68
     bool m_MaterialDirty;  // 0x69
     uint8_t _pad_0x6a[0x6];
-    ::pha::game::UnityEngine_Events_UnityAction* m_OnDirtyLayoutCallback;  // 0x70
-    ::pha::game::UnityEngine_Events_UnityAction* m_OnDirtyVertsCallback;  // 0x78
-    ::pha::game::UnityEngine_Events_UnityAction* m_OnDirtyMaterialCallback;  // 0x80
-    ::pha::game::UnityEngine_Mesh* m_CachedMesh;  // 0x88
-    Il2CppArray<::pha::unity::Vector2*>* m_CachedUvs;  // 0x90
-    ::pha::game::UnityEngine_UI_CoroutineTween_TweenRunner_ColorTween_* m_ColorTweenRunner;  // 0x98
-    bool _useLegacyMeshGeneration_k__BackingField;  // 0xa0
-    uint8_t _tail_0xa1[0x7];
+    Il2CppObject* m_OnDirtyLayoutCallback;  // 0x70
+    Il2CppObject* m_OnDirtyVertsCallback;  // 0x78
+    Il2CppObject* m_OnDirtyMaterialCallback;  // 0x80
+    Il2CppObject* m_CachedMesh;  // 0x88
+    Il2CppObject* m_CachedUvs;  // 0x90
+    Il2CppObject* m_ColorTweenRunner;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.Graphic");
+        return klass;
+    }
+    static Il2CppObject* get_defaultGraphicMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultGraphicMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_color() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_color", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_color(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_color", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_raycastTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_raycastTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_raycastTarget(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_raycastTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_raycastPadding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_raycastPadding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_raycastPadding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_raycastPadding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useLegacyMeshGeneration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useLegacyMeshGeneration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useLegacyMeshGeneration(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useLegacyMeshGeneration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAllDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAllDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLayoutDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetVerticesDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVerticesDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetMaterialDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMaterialDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetRaycastDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRaycastDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRectTransformDimensionsChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRectTransformDimensionsChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBeforeTransformParentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeTransformParentChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTransformParentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTransformParentChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_depth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_depth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_canvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canvas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CacheCanvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CacheCanvas", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_canvasRenderer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canvasRenderer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_defaultMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_material() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_material", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_material(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_material", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_materialForRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_materialForRendering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mainTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCanvasHierarchyChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCanvasHierarchyChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCullingChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCullingChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Rebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LayoutComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayoutComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GraphicUpdateComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GraphicUpdateComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMaterial", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateGeometry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGeometry", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoMeshGeneration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoMeshGeneration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoLegacyMeshGeneration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoLegacyMeshGeneration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* get_workerMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_workerMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void OnFillVBO(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFillVBO", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetNativeSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNativeSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Raycast(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Raycast(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    Il2CppObject* PixelAdjustPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PixelAdjustPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetPixelAdjustedRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPixelAdjustedRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CrossFadeColor(Il2CppObject* a0, float a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CrossFadeColor", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void CrossFadeColor(Il2CppObject* a0, float a1, bool a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CrossFadeColor", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* CreateColorFromAlpha(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateColorFromAlpha", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void CrossFadeAlpha(float a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CrossFadeAlpha", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void RegisterDirtyLayoutCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDirtyLayoutCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterDirtyLayoutCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDirtyLayoutCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterDirtyVerticesCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDirtyVerticesCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterDirtyVerticesCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDirtyVerticesCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterDirtyMaterialCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDirtyMaterialCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterDirtyMaterialCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDirtyMaterialCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_Graphic) == 0xa8, "sizeof(UnityEngine_UI_Graphic)");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_Material) == 0x20, "UnityEngine_UI_Graphic.m_Material");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_Color) == 0x28, "UnityEngine_UI_Graphic.m_Color");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_SkipLayoutUpdate) == 0x38, "UnityEngine_UI_Graphic.m_SkipLayoutUpdate");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_SkipMaterialUpdate) == 0x39, "UnityEngine_UI_Graphic.m_SkipMaterialUpdate");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_RaycastTarget) == 0x3a, "UnityEngine_UI_Graphic.m_RaycastTarget");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_RaycastTargetCache) == 0x3b, "UnityEngine_UI_Graphic.m_RaycastTargetCache");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_RaycastPadding) == 0x3c, "UnityEngine_UI_Graphic.m_RaycastPadding");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_RectTransform) == 0x50, "UnityEngine_UI_Graphic.m_RectTransform");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_CanvasRenderer) == 0x58, "UnityEngine_UI_Graphic.m_CanvasRenderer");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_Canvas) == 0x60, "UnityEngine_UI_Graphic.m_Canvas");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_VertsDirty) == 0x68, "UnityEngine_UI_Graphic.m_VertsDirty");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_MaterialDirty) == 0x69, "UnityEngine_UI_Graphic.m_MaterialDirty");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_OnDirtyLayoutCallback) == 0x70, "UnityEngine_UI_Graphic.m_OnDirtyLayoutCallback");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_OnDirtyVertsCallback) == 0x78, "UnityEngine_UI_Graphic.m_OnDirtyVertsCallback");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_OnDirtyMaterialCallback) == 0x80, "UnityEngine_UI_Graphic.m_OnDirtyMaterialCallback");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_CachedMesh) == 0x88, "UnityEngine_UI_Graphic.m_CachedMesh");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_CachedUvs) == 0x90, "UnityEngine_UI_Graphic.m_CachedUvs");
+static_assert(offsetof(UnityEngine_UI_Graphic, m_ColorTweenRunner) == 0x98, "UnityEngine_UI_Graphic.m_ColorTweenRunner");
 
 }  // namespace pha::game

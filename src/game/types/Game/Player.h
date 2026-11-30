@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Photon/Pun/MonoBehaviourPun.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,109 +30,94 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ClosetZone;
 struct DeadPlayer;
-struct DragRigidbodyUse;
-struct FirstPersonController;
+struct EquipmentGrabIKController;
+struct Evidence;
 struct FootstepController;
-struct HeadMountedSocket;
+struct IKFOVController;
 struct JournalController;
 struct LevelRoom;
-struct PCCanvas;
-struct PCControls;
-struct PCCrouch;
-struct PCFlashlight;
-struct PCItemSway;
-struct PCMenu;
-struct PCPropGrab;
+struct LocalPlayer;
+struct NetworkedCrouch;
+struct NetworkedHeadMountedSocket;
+struct NetworkedPropGrab;
+struct NetworkedStamina;
 struct PhotonObjectInteract;
-struct Photon_Pun_PhotonView;
-struct PhysicsCharacterController;
 struct PlayerAudio;
 struct PlayerCharacter;
-struct PlayerGraphics;
+struct PlayerCharacterAnimations;
+struct PlayerCosmetics;
 struct PlayerLOSTarget;
 struct PlayerSanity;
-struct PlayerSensors;
-struct PlayerStamina;
 struct PlayerStats;
-struct System_Collections_Generic_List_KeyInfo_;
-struct TrailerCamera;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioListener;
-struct UnityEngine_InputSystem_PlayerInput;
-struct UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor;
-struct UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor;
-struct VRBelt;
-struct VRLoading;
-struct VRMovementSettings;
+struct Wristwatch;
 
-struct Player : ::pha::unity::MonoBehaviour {
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
-    bool isDead;  // 0x28
-    bool isDyingLocally;  // 0x29
-    uint8_t _pad_0x2a[0x2];
-    int32_t modelID;  // 0x2c
-    ::pha::game::PlayerCharacter* playerCharacter;  // 0x30
-    ::pha::game::ClosetZone* closet;  // 0x38
-    ::pha::unity::GameObject* headObject;  // 0x40
-    ::pha::unity::Transform* trackedHead;  // 0x48
-    ::pha::game::System_Collections_Generic_List_KeyInfo_* keys;  // 0x50
-    ::pha::unity::Camera* cam;  // 0x58
-    ::pha::game::LevelRoom* currentRoom;  // 0x60
-    ::pha::unity::Transform* mapIcon;  // 0x68
-    ::pha::game::PhotonObjectInteract* rightCurrentHeldObject;  // 0x70
-    ::pha::game::PhotonObjectInteract* leftCurrentHeldObject;  // 0x78
-    Il2CppArray<::pha::unity::GameObject*>* characterModels;  // 0x80
-    ::pha::unity::GameObject* ghostDeathHands;  // 0x88
-    ::pha::unity::LayerMask ghostRaycastMask;  // 0x90
-    uint8_t _pad_0x94[0x4];
-    ::pha::game::HeadMountedSocket* headSocket;  // 0x98
-    Il2CppArray<::pha::game::PlayerLOSTarget*>* losTargets;  // 0xa0
-    ::pha::unity::Transform* aiTargetPoint;  // 0xa8
-    ::pha::unity::GameObject* deadBodyPrefab;  // 0xb0
-    ::pha::game::DeadPlayer* deadPlayer;  // 0xb8
-    ::pha::game::PlayerSanity* playerSanity;  // 0xc0
-    ::pha::game::PlayerStats* playerStats;  // 0xc8
-    ::pha::game::FootstepController* footstepController;  // 0xd0
-    ::pha::game::JournalController* journalController;  // 0xd8
-    Il2CppArray<::pha::unity::Renderer*>* allRends;  // 0xe0
-    bool isSafeGhostCursed;  // 0xe8
-    uint8_t _pad_0xe9[0x7];
-    ::pha::game::PlayerAudio* playerAudio;  // 0xf0
-    ::pha::game::PlayerGraphics* playerGraphics;  // 0xf8
-    ::pha::game::PlayerSensors* playerSensors;  // 0x100
-    ::pha::game::PlayerStamina* stamina;  // 0x108
-    float movementSpeed;  // 0x110
-    bool monkeyPawLeaveEffectIsActive;  // 0x114
-    uint8_t _pad_0x115[0x3];
-    ::pha::game::PhysicsCharacterController* charController;  // 0x118
-    ::pha::game::UnityEngine_AudioListener* listener;  // 0x120
-    ::pha::game::FirstPersonController* firstPersonController;  // 0x128
-    ::pha::game::PCPropGrab* pcPropGrab;  // 0x130
-    ::pha::game::DragRigidbodyUse* dragRigidBodyUse;  // 0x138
-    ::pha::game::PCCanvas* pcCanvas;  // 0x140
-    ::pha::game::PCCrouch* pcCrouch;  // 0x148
-    ::pha::game::PCMenu* pcMenu;  // 0x150
-    ::pha::game::PCControls* pcControls;  // 0x158
-    ::pha::game::PCFlashlight* pcFlashlight;  // 0x160
-    ::pha::game::UnityEngine_Animator* charAnim;  // 0x168
-    ::pha::game::UnityEngine_InputSystem_PlayerInput* playerInput;  // 0x170
-    ::pha::game::PCItemSway* itemSway;  // 0x178
-    ::pha::game::PCItemSway* lightSway;  // 0x180
-    ::pha::unity::Transform* deadPlayerSpawnPoint;  // 0x188
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor* leftHandInteractor;  // 0x190
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor* rightHandInteractor;  // 0x198
-    ::pha::unity::Transform* xrOrigin;  // 0x1a0
-    ::pha::game::VRMovementSettings* movementSettings;  // 0x1a8
-    ::pha::game::VRBelt* vrBelt;  // 0x1b0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor* leftVRBeltDropZone;  // 0x1b8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor* rightVRBeltDropZone;  // 0x1c0
-    ::pha::game::TrailerCamera* trailerCamera;  // 0x1c8
-    ::pha::game::VRLoading* vrLoading;  // 0x1d0
+#pragma pack(push, 1)
+struct Player : ::pha::game::Photon_Pun_MonoBehaviourPun {
+    bool field_28;  // 0x28
+    bool field_29;  // 0x29
+    bool field_2a;  // 0x2a
+    bool field_2b;  // 0x2b
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* headObject;  // 0x38
+    Il2CppObject* keys;  // 0x40
+    ::pha::game::LevelRoom* currentRoom;  // 0x48
+    Il2CppObject* mapIcon;  // 0x50
+    ::pha::game::PhotonObjectInteract* rightCurrentHeldObject;  // 0x58
+    ::pha::game::PhotonObjectInteract* leftCurrentHeldObject;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    ::pha::game::NetworkedHeadMountedSocket* headSocket;  // 0x70
+    ::pha::game::PlayerLOSTarget* field_78;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    ::pha::game::PlayerSanity* field_88;  // 0x88
+    ::pha::game::PlayerStats* field_90;  // 0x90
+    ::pha::game::FootstepController* field_98;  // 0x98
+    bool field_a0;  // 0xa0
+    uint8_t _pad_0xa1[0x7];
+    ::pha::game::Wristwatch* field_a8;  // 0xa8
+    Il2CppObject* field_b0;  // 0xb0
+    Il2CppObject* field_b8;  // 0xb8
+    ::pha::game::JournalController* journalController;  // 0xc0
+    Il2CppObject* field_c8;  // 0xc8
+    ::pha::game::DeadPlayer* field_d0;  // 0xd0
+    ::pha::game::PlayerAudio* playerAudio;  // 0xd8
+    ::pha::game::NetworkedStamina* field_e0;  // 0xe0
+    ::pha::game::NetworkedCrouch* field_e8;  // 0xe8
+    ::pha::game::NetworkedPropGrab* field_f0;  // 0xf0
+    ::pha::game::PlayerCharacterAnimations* field_f8;  // 0xf8
+    bool field_100;  // 0x100
+    uint8_t _pad_0x101[0x7];
+    ::pha::game::LocalPlayer* field_108;  // 0x108
+    ::pha::game::PlayerCharacter* field_110;  // 0x110
+    Il2CppObject* charAnim;  // 0x118
+    Il2CppObject* field_120;  // 0x120
+    ::pha::game::EquipmentGrabIKController* field_128;  // 0x128
+    ::pha::game::IKFOVController* field_130;  // 0x130
+    Il2CppObject* field_138;  // 0x138
+    ::pha::game::PlayerCosmetics* field_140;  // 0x140
+    bool field_148;  // 0x148
+    uint8_t _pad_0x149[0x7];
+    ::pha::game::Evidence* field_150;  // 0x150
+    ::pha::game::Evidence* field_158;  // 0x158
+    Il2CppObject* field_160;  // 0x160
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Player");
         return klass;
+    }
+    bool get_DeadPlayerSpawned() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeadPlayerSpawned", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsVRPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsVRPlayer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -152,13 +140,6 @@ struct Player : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ActivateOrDeactivateRecordingCam(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ActivateOrDeactivateRecordingCam", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void Teleport(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Teleport", 1);
         if (!method) {
@@ -166,50 +147,78 @@ struct Player : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void RevivePlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RevivePlayer", 0);
+    void SetupPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupPlayer", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* Revive(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Revive", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void KillPlayer(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("KillPlayer", 1);
+    void SetupNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupNetworked", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void StartKillingPlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartKillingPlayer", 0);
+    void SetBodyTransform(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBodyTransform", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
-    void RemoveHighPriestess(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveHighPriestess", 1);
+    void SetBodyRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBodyRotation", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void SendRemoveHighPriestess() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SendRemoveHighPriestess", 0);
+    void SetBodyPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBodyPosition", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void SpawnDeadBodyNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnDeadBodyNetworked", 1);
+    void SetHeadTransform(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHeadTransform", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetHeadPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHeadPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetHeadRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHeadRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ToggleFreezePlayerMovement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleFreezePlayerMovement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ToggleFreezePlayerRotation(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleFreezePlayerRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RevivePlayer(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RevivePlayer", 1);
         if (!method) {
             return;
         }
@@ -222,68 +231,89 @@ struct Player : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    Il2CppObject* StartKillingPlayerNetworked(bool a0, bool a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartKillingPlayerNetworked", 3);
+    Il2CppObject* Revive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Revive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void FinishPlayerRevive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishPlayerRevive", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendRemoveHighPriestess(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendRemoveHighPriestess", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveHighPriestess(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveHighPriestess", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BeginDeathSequence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginDeathSequence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NotifyOfDeathStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyOfDeathStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishDeathSequence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishDeathSequence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* StartDeathAnimation(int32_t a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartDeathAnimation", 3);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
     }
-    void DeadRoomEffects() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DeadRoomEffects", 0);
+    void CompleteDeathSequenceNetworked(bool a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteDeathSequenceNetworked", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void DisableDeadPlayerVoice() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableDeadPlayerVoice", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void ToggleFreezePlayer(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleFreezePlayer", 1);
+    void NotifyOfDeathEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyOfDeathEnd", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    void SetPlayerSpeed(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerSpeed", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Dead(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Dead", 2);
+    void ToEveryone_NotifyOfDeathEnd_Rpc(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToEveryone_NotifyOfDeathEnd_Rpc", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
-    }
-    void ApplyFOV() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyFOV", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyMouseSensitivity() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyMouseSensitivity", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyHeadBob() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyHeadBob", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplySprintMode() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplySprintMode", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void ForceDropPropsNetworked(bool a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("ForceDropPropsNetworked", 2);
@@ -291,13 +321,6 @@ struct Player : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this, a0, a1);
-    }
-    void ForceDropProps(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceDropProps", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void ChangeVRInteraction(bool a0, bool a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("ChangeVRInteraction", 2);
@@ -313,6 +336,13 @@ struct Player : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this, a0);
     }
+    void SetPlayerModelLayer(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerModelLayer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
@@ -320,87 +350,58 @@ struct Player : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool get_DeadPlayerSpawned() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_DeadPlayerSpawned", 0);
+    static ::pha::game::Player* GetPlayerFromActorID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerFromActorID", 1);
         if (!method) {
             return {};
         }
-        return method.Invoke<bool>(this);
-    }
-    bool get_IsVRPlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_IsVRPlayer", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
+        return method.InvokeStatic<::pha::game::Player*>(a0);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Player, view) == 0x20, "Player.view");
-static_assert(offsetof(Player, isDead) == 0x28, "Player.isDead");
-static_assert(offsetof(Player, isDyingLocally) == 0x29, "Player.isDyingLocally");
-static_assert(offsetof(Player, modelID) == 0x2c, "Player.modelID");
-static_assert(offsetof(Player, playerCharacter) == 0x30, "Player.playerCharacter");
-static_assert(offsetof(Player, closet) == 0x38, "Player.closet");
-static_assert(offsetof(Player, headObject) == 0x40, "Player.headObject");
-static_assert(offsetof(Player, trackedHead) == 0x48, "Player.trackedHead");
-static_assert(offsetof(Player, keys) == 0x50, "Player.keys");
-static_assert(offsetof(Player, cam) == 0x58, "Player.cam");
-static_assert(offsetof(Player, currentRoom) == 0x60, "Player.currentRoom");
-static_assert(offsetof(Player, mapIcon) == 0x68, "Player.mapIcon");
-static_assert(offsetof(Player, rightCurrentHeldObject) == 0x70, "Player.rightCurrentHeldObject");
-static_assert(offsetof(Player, leftCurrentHeldObject) == 0x78, "Player.leftCurrentHeldObject");
-static_assert(offsetof(Player, characterModels) == 0x80, "Player.characterModels");
-static_assert(offsetof(Player, ghostDeathHands) == 0x88, "Player.ghostDeathHands");
-static_assert(offsetof(Player, ghostRaycastMask) == 0x90, "Player.ghostRaycastMask");
-static_assert(offsetof(Player, headSocket) == 0x98, "Player.headSocket");
-static_assert(offsetof(Player, losTargets) == 0xa0, "Player.losTargets");
-static_assert(offsetof(Player, aiTargetPoint) == 0xa8, "Player.aiTargetPoint");
-static_assert(offsetof(Player, deadBodyPrefab) == 0xb0, "Player.deadBodyPrefab");
-static_assert(offsetof(Player, deadPlayer) == 0xb8, "Player.deadPlayer");
-static_assert(offsetof(Player, playerSanity) == 0xc0, "Player.playerSanity");
-static_assert(offsetof(Player, playerStats) == 0xc8, "Player.playerStats");
-static_assert(offsetof(Player, footstepController) == 0xd0, "Player.footstepController");
-static_assert(offsetof(Player, journalController) == 0xd8, "Player.journalController");
-static_assert(offsetof(Player, allRends) == 0xe0, "Player.allRends");
-static_assert(offsetof(Player, isSafeGhostCursed) == 0xe8, "Player.isSafeGhostCursed");
-static_assert(offsetof(Player, playerAudio) == 0xf0, "Player.playerAudio");
-static_assert(offsetof(Player, playerGraphics) == 0xf8, "Player.playerGraphics");
-static_assert(offsetof(Player, playerSensors) == 0x100, "Player.playerSensors");
-static_assert(offsetof(Player, stamina) == 0x108, "Player.stamina");
-static_assert(offsetof(Player, movementSpeed) == 0x110, "Player.movementSpeed");
-static_assert(offsetof(Player, monkeyPawLeaveEffectIsActive) == 0x114, "Player.monkeyPawLeaveEffectIsActive");
-static_assert(offsetof(Player, charController) == 0x118, "Player.charController");
-static_assert(offsetof(Player, listener) == 0x120, "Player.listener");
-static_assert(offsetof(Player, firstPersonController) == 0x128, "Player.firstPersonController");
-static_assert(offsetof(Player, pcPropGrab) == 0x130, "Player.pcPropGrab");
-static_assert(offsetof(Player, dragRigidBodyUse) == 0x138, "Player.dragRigidBodyUse");
-static_assert(offsetof(Player, pcCanvas) == 0x140, "Player.pcCanvas");
-static_assert(offsetof(Player, pcCrouch) == 0x148, "Player.pcCrouch");
-static_assert(offsetof(Player, pcMenu) == 0x150, "Player.pcMenu");
-static_assert(offsetof(Player, pcControls) == 0x158, "Player.pcControls");
-static_assert(offsetof(Player, pcFlashlight) == 0x160, "Player.pcFlashlight");
-static_assert(offsetof(Player, charAnim) == 0x168, "Player.charAnim");
-static_assert(offsetof(Player, playerInput) == 0x170, "Player.playerInput");
-static_assert(offsetof(Player, itemSway) == 0x178, "Player.itemSway");
-static_assert(offsetof(Player, lightSway) == 0x180, "Player.lightSway");
-static_assert(offsetof(Player, deadPlayerSpawnPoint) == 0x188, "Player.deadPlayerSpawnPoint");
-static_assert(offsetof(Player, leftHandInteractor) == 0x190, "Player.leftHandInteractor");
-static_assert(offsetof(Player, rightHandInteractor) == 0x198, "Player.rightHandInteractor");
-static_assert(offsetof(Player, xrOrigin) == 0x1a0, "Player.xrOrigin");
-static_assert(offsetof(Player, movementSettings) == 0x1a8, "Player.movementSettings");
-static_assert(offsetof(Player, vrBelt) == 0x1b0, "Player.vrBelt");
-static_assert(offsetof(Player, leftVRBeltDropZone) == 0x1b8, "Player.leftVRBeltDropZone");
-static_assert(offsetof(Player, rightVRBeltDropZone) == 0x1c0, "Player.rightVRBeltDropZone");
-static_assert(offsetof(Player, trailerCamera) == 0x1c8, "Player.trailerCamera");
-static_assert(offsetof(Player, vrLoading) == 0x1d0, "Player.vrLoading");
-static_assert(sizeof(Player) == 0x1d8, "sizeof(Player)");
+static_assert(offsetof(Player, field_28) == 0x28, "Player.field_28");
+static_assert(offsetof(Player, field_29) == 0x29, "Player.field_29");
+static_assert(offsetof(Player, field_2a) == 0x2a, "Player.field_2a");
+static_assert(offsetof(Player, field_2b) == 0x2b, "Player.field_2b");
+static_assert(offsetof(Player, field_30) == 0x30, "Player.field_30");
+static_assert(offsetof(Player, headObject) == 0x38, "Player.headObject");
+static_assert(offsetof(Player, keys) == 0x40, "Player.keys");
+static_assert(offsetof(Player, currentRoom) == 0x48, "Player.currentRoom");
+static_assert(offsetof(Player, mapIcon) == 0x50, "Player.mapIcon");
+static_assert(offsetof(Player, rightCurrentHeldObject) == 0x58, "Player.rightCurrentHeldObject");
+static_assert(offsetof(Player, leftCurrentHeldObject) == 0x60, "Player.leftCurrentHeldObject");
+static_assert(offsetof(Player, field_68) == 0x68, "Player.field_68");
+static_assert(offsetof(Player, headSocket) == 0x70, "Player.headSocket");
+static_assert(offsetof(Player, field_78) == 0x78, "Player.field_78");
+static_assert(offsetof(Player, field_80) == 0x80, "Player.field_80");
+static_assert(offsetof(Player, field_88) == 0x88, "Player.field_88");
+static_assert(offsetof(Player, field_90) == 0x90, "Player.field_90");
+static_assert(offsetof(Player, field_98) == 0x98, "Player.field_98");
+static_assert(offsetof(Player, field_a0) == 0xa0, "Player.field_a0");
+static_assert(offsetof(Player, field_a8) == 0xa8, "Player.field_a8");
+static_assert(offsetof(Player, field_b0) == 0xb0, "Player.field_b0");
+static_assert(offsetof(Player, field_b8) == 0xb8, "Player.field_b8");
+static_assert(offsetof(Player, journalController) == 0xc0, "Player.journalController");
+static_assert(offsetof(Player, field_c8) == 0xc8, "Player.field_c8");
+static_assert(offsetof(Player, field_d0) == 0xd0, "Player.field_d0");
+static_assert(offsetof(Player, playerAudio) == 0xd8, "Player.playerAudio");
+static_assert(offsetof(Player, field_e0) == 0xe0, "Player.field_e0");
+static_assert(offsetof(Player, field_e8) == 0xe8, "Player.field_e8");
+static_assert(offsetof(Player, field_f0) == 0xf0, "Player.field_f0");
+static_assert(offsetof(Player, field_f8) == 0xf8, "Player.field_f8");
+static_assert(offsetof(Player, field_100) == 0x100, "Player.field_100");
+static_assert(offsetof(Player, field_108) == 0x108, "Player.field_108");
+static_assert(offsetof(Player, field_110) == 0x110, "Player.field_110");
+static_assert(offsetof(Player, charAnim) == 0x118, "Player.charAnim");
+static_assert(offsetof(Player, field_120) == 0x120, "Player.field_120");
+static_assert(offsetof(Player, field_128) == 0x128, "Player.field_128");
+static_assert(offsetof(Player, field_130) == 0x130, "Player.field_130");
+static_assert(offsetof(Player, field_138) == 0x138, "Player.field_138");
+static_assert(offsetof(Player, field_140) == 0x140, "Player.field_140");
+static_assert(offsetof(Player, field_148) == 0x148, "Player.field_148");
+static_assert(offsetof(Player, field_150) == 0x150, "Player.field_150");
+static_assert(offsetof(Player, field_158) == 0x158, "Player.field_158");
+static_assert(offsetof(Player, field_160) == 0x160, "Player.field_160");
 
 }  // namespace pha::game

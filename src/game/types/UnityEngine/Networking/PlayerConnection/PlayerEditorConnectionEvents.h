@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_PlayerEditorConnectionEvents_MessageTypeSubscribers_;
-struct UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents_ConnectionChangeEvent;
+struct PlayerEditorConnectionEvents_ConnectionChangeEvent;
 
-struct alignas(8) UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_PlayerEditorConnectionEvents_MessageTypeSubscribers_* messageTypeSubscribers;  // 0x10
-    ::pha::game::UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents_ConnectionChangeEvent* connectionEvent;  // 0x18
-    ::pha::game::UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents_ConnectionChangeEvent* disconnectionEvent;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_MessageTypeSubscribers;  // 0x10
+    Il2CppObject* m_SubscriberLookup;  // 0x18
+    ::pha::game::PlayerEditorConnectionEvents_ConnectionChangeEvent* connectionEvent;  // 0x20
+    ::pha::game::PlayerEditorConnectionEvents_ConnectionChangeEvent* disconnectionEvent;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Networking.PlayerConnection.PlayerEditorConnectionEvents");
+        return klass;
+    }
+    Il2CppObject* get_messageTypeSubscribers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_messageTypeSubscribers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void BuildLookup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildLookup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InvokeMessageIdSubscribers(Il2CppObject* a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeMessageIdSubscribers", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* AddAndCreate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAndCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void UnregisterManagedCallback(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterManagedCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents) == 0x28, "sizeof(UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents)");
+static_assert(offsetof(UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents, m_MessageTypeSubscribers) == 0x10, "UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents.m_MessageTypeSubscribers");
+static_assert(offsetof(UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents, m_SubscriberLookup) == 0x18, "UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents.m_SubscriberLookup");
+static_assert(offsetof(UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents, connectionEvent) == 0x20, "UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents.connectionEvent");
+static_assert(offsetof(UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents, disconnectionEvent) == 0x28, "UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents.disconnectionEvent");
 
 }  // namespace pha::game

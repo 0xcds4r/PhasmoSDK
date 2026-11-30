@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_InteractionObject;
-struct RootMotion_FinalIK_InteractionSystem;
-
-struct alignas(8) RootMotion_Demos_InteractionC2CDemo : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_InteractionSystem* character1;  // 0x20
-    ::pha::game::RootMotion_FinalIK_InteractionSystem* character2;  // 0x28
-    ::pha::game::RootMotion_FinalIK_InteractionObject* handShake;  // 0x30
+#pragma pack(push, 1)
+struct RootMotion_Demos_InteractionC2CDemo : ::pha::unity::MonoBehaviour {
+    Il2CppObject* character1;  // 0x20
+    Il2CppObject* character2;  // 0x28
+    Il2CppObject* handShake;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.InteractionC2CDemo");
+        return klass;
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_InteractionC2CDemo) == 0x38, "sizeof(RootMotion_Demos_InteractionC2CDemo)");
+static_assert(offsetof(RootMotion_Demos_InteractionC2CDemo, character1) == 0x20, "RootMotion_Demos_InteractionC2CDemo.character1");
+static_assert(offsetof(RootMotion_Demos_InteractionC2CDemo, character2) == 0x28, "RootMotion_Demos_InteractionC2CDemo.character2");
+static_assert(offsetof(RootMotion_Demos_InteractionC2CDemo, handShake) == 0x30, "RootMotion_Demos_InteractionC2CDemo.handShake");
 
 }  // namespace pha::game

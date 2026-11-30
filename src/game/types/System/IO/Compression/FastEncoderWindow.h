@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_FastEncoderWindow : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* _window;  // 0x10
+#pragma pack(push, 1)
+struct System_IO_Compression_FastEncoderWindow : ::pha::il2cpp::Il2CppObject {
+    uint8_t _window;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t _bufPos;  // 0x18
     int32_t _bufEnd;  // 0x1c
-    Il2CppArray<uint16_t>* _prev;  // 0x20
-    Il2CppArray<uint16_t>* _lookup;  // 0x28
+    uint16_t _prev;  // 0x20
+    uint8_t _pad_0x22[0x6];
+    uint16_t _lookup;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.FastEncoderWindow");
+        return klass;
+    }
+    int32_t get_BytesAvailable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BytesAvailable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_UnprocessedInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnprocessedInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void FlushWindow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushWindow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetWindow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetWindow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_FreeWindowSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FreeWindowSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void CopyBytes(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyBytes", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void MoveWindows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveWindows", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint32_t HashValue(uint32_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0, a1);
+    }
+    uint32_t InsertString(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    void InsertStrings(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertStrings", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool GetNextSymbolOrMatch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextSymbolOrMatch", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t FindMatch(int32_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindMatch", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    uint8_t _tail_0x2a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_FastEncoderWindow) == 0x30, "sizeof(System_IO_Compression_FastEncoderWindow)");
+static_assert(offsetof(System_IO_Compression_FastEncoderWindow, _window) == 0x10, "System_IO_Compression_FastEncoderWindow._window");
+static_assert(offsetof(System_IO_Compression_FastEncoderWindow, _bufPos) == 0x18, "System_IO_Compression_FastEncoderWindow._bufPos");
+static_assert(offsetof(System_IO_Compression_FastEncoderWindow, _bufEnd) == 0x1c, "System_IO_Compression_FastEncoderWindow._bufEnd");
+static_assert(offsetof(System_IO_Compression_FastEncoderWindow, _prev) == 0x20, "System_IO_Compression_FastEncoderWindow._prev");
+static_assert(offsetof(System_IO_Compression_FastEncoderWindow, _lookup) == 0x28, "System_IO_Compression_FastEncoderWindow._lookup");
 
 }  // namespace pha::game

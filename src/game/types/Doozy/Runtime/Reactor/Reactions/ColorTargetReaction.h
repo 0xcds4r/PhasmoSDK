@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Targets_ReactorColorTarget;
-
-struct alignas(8) Doozy_Runtime_Reactor_Reactions_ColorTargetReaction : ::pha::game::Doozy_Runtime_Reactor_Reactions_ColorReaction {
-    ::pha::game::Doozy_Runtime_Reactor_Targets_ReactorColorTarget* _colorTarget_k__BackingField;  // 0x150
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Reactions_ColorTargetReaction : ::pha::game::Doozy_Runtime_Reactor_Reactions_ColorReaction {
+    uint8_t _pad_0x10[0x148];
     bool Enabled;  // 0x158
     uint8_t _pad_0x159[0x3];
-    ::pha::unity::Color StartColor;  // 0x15c
-    int32_t FromReferenceValue;  // 0x16c
-    int32_t ToReferenceValue;  // 0x170
-    ::pha::unity::Color FromCustomValue;  // 0x174
-    ::pha::unity::Color ToCustomValue;  // 0x184
+    Il2CppObject* StartColor;  // 0x15c
+    uint8_t _pad_0x164[0x8];
+    Il2CppObject* FromReferenceValue;  // 0x16c
+    Il2CppObject* ToReferenceValue() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x170, sizeof(value)); return value; }
+    Il2CppObject* FromCustomValue;  // 0x174
+    uint8_t _pad_0x17c[0x8];
+    Il2CppObject* ToCustomValue;  // 0x184
+    uint8_t _pad_0x18c[0x8];
     float FromHueOffset;  // 0x194
     float ToHueOffset;  // 0x198
     float FromSaturationOffset;  // 0x19c
@@ -48,9 +51,257 @@ struct alignas(8) Doozy_Runtime_Reactor_Reactions_ColorTargetReaction : ::pha::g
     float ToLightnessOffset;  // 0x1a8
     float FromAlphaOffset;  // 0x1ac
     float ToAlphaOffset;  // 0x1b0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Reactions.ColorTargetReaction");
+        return klass;
+    }
+    Il2CppObject* get_toCustomValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toCustomValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_toHueOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toHueOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_startColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_toReferenceValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toReferenceValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_toLightnessOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toLightnessOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_colorTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colorTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_toCustomValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toCustomValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_startColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_toAlphaOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toAlphaOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fromHueOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromHueOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_toLightnessOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toLightnessOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fromLightnessOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromLightnessOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_ get_fromReferenceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromReferenceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_>(this);
+    }
+    float get_fromAlphaOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromAlphaOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_toHueOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toHueOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_currentColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fromSaturationOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromSaturationOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_toAlphaOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toAlphaOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_currentColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_fromLightnessOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromLightnessOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fromCustomValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromCustomValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fromAlphaOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromAlphaOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_ get_toReferenceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toReferenceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_>(this);
+    }
+    float get_toSaturationOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toSaturationOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_toSaturationOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toSaturationOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_colorTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_fromSaturationOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromSaturationOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_fromCustomValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromCustomValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_fromHueOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromHueOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fromReferenceValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromReferenceValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x1b4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction) == 0x1b8, "sizeof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, Enabled) == 0x158, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.Enabled");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, StartColor) == 0x15c, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.StartColor");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, FromReferenceValue) == 0x16c, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.FromReferenceValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, FromCustomValue) == 0x174, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.FromCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, ToCustomValue) == 0x184, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.ToCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, FromHueOffset) == 0x194, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.FromHueOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, ToHueOffset) == 0x198, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.ToHueOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, FromSaturationOffset) == 0x19c, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.FromSaturationOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, ToSaturationOffset) == 0x1a0, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.ToSaturationOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, FromLightnessOffset) == 0x1a4, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.FromLightnessOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, ToLightnessOffset) == 0x1a8, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.ToLightnessOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, FromAlphaOffset) == 0x1ac, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.FromAlphaOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ColorTargetReaction, ToAlphaOffset) == 0x1b0, "Doozy_Runtime_Reactor_Reactions_ColorTargetReaction.ToAlphaOffset");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/AssemblyVersion.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AssemblyFullName : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Name;  // 0x10
-    ::pha::game::UnityEngine_AssemblyVersion Version;  // 0x18
-    ::pha::il2cpp::Il2CppString* PublicKeyToken;  // 0x20
-    ::pha::il2cpp::Il2CppString* Culture;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_AssemblyFullName {
+    Il2CppString* Name;  // 0x0
+    Il2CppObject* Version;  // 0x8
+    Il2CppString* PublicKeyToken;  // 0x10
+    Il2CppString* Culture;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AssemblyFullName");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AssemblyFullName) == 0x30, "sizeof(UnityEngine_AssemblyFullName)");
+static_assert(offsetof(UnityEngine_AssemblyFullName, Name) == 0x0, "UnityEngine_AssemblyFullName.Name");
+static_assert(offsetof(UnityEngine_AssemblyFullName, Version) == 0x8, "UnityEngine_AssemblyFullName.Version");
+static_assert(offsetof(UnityEngine_AssemblyFullName, PublicKeyToken) == 0x10, "UnityEngine_AssemblyFullName.PublicKeyToken");
+static_assert(offsetof(UnityEngine_AssemblyFullName, Culture) == 0x18, "UnityEngine_AssemblyFullName.Culture");
 
 }  // namespace pha::game

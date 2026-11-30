@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_VRIK;
-
-struct alignas(8) RootMotion_Demos_VRController : ::pha::unity::MonoBehaviour {
-    int32_t inputMode;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_Demos_VRController : ::pha::unity::MonoBehaviour {
+    ::pha::game::VRController_InputMode inputMode;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::RootMotion_FinalIK_VRIK* ik;  // 0x28
-    ::pha::unity::Transform* centerEyeAnchor;  // 0x30
+    Il2CppObject* ik;  // 0x28
+    Il2CppObject* centerEyeAnchor;  // 0x30
     float walkSpeed;  // 0x38
     float runSpeed;  // 0x3c
     float walkForwardSpeedMlp;  // 0x40
     float runForwardSpeedMlp;  // 0x44
-    ::pha::unity::Vector3 smoothInput;  // 0x48
-    ::pha::unity::Vector3 smoothInputV;  // 0x54
+    Il2CppObject* smoothInput;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    Il2CppObject* smoothInputV;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.VRController");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_VRController) == 0x60, "sizeof(RootMotion_Demos_VRController)");
+static_assert(offsetof(RootMotion_Demos_VRController, inputMode) == 0x20, "RootMotion_Demos_VRController.inputMode");
+static_assert(offsetof(RootMotion_Demos_VRController, ik) == 0x28, "RootMotion_Demos_VRController.ik");
+static_assert(offsetof(RootMotion_Demos_VRController, centerEyeAnchor) == 0x30, "RootMotion_Demos_VRController.centerEyeAnchor");
+static_assert(offsetof(RootMotion_Demos_VRController, walkSpeed) == 0x38, "RootMotion_Demos_VRController.walkSpeed");
+static_assert(offsetof(RootMotion_Demos_VRController, runSpeed) == 0x3c, "RootMotion_Demos_VRController.runSpeed");
+static_assert(offsetof(RootMotion_Demos_VRController, walkForwardSpeedMlp) == 0x40, "RootMotion_Demos_VRController.walkForwardSpeedMlp");
+static_assert(offsetof(RootMotion_Demos_VRController, runForwardSpeedMlp) == 0x44, "RootMotion_Demos_VRController.runForwardSpeedMlp");
+static_assert(offsetof(RootMotion_Demos_VRController, smoothInput) == 0x48, "RootMotion_Demos_VRController.smoothInput");
+static_assert(offsetof(RootMotion_Demos_VRController, smoothInputV) == 0x54, "RootMotion_Demos_VRController.smoothInputV");
 
 }  // namespace pha::game

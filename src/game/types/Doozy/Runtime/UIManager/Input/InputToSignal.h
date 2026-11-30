@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,186 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputAction;
-struct UnityEngine_InputSystem_PlayerInput;
-struct UnityEngine_InputSystem_UI_InputSystemUIInputModule;
-
-struct alignas(8) Doozy_Runtime_UIManager_Input_InputToSignal : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Input_InputToSignal : ::pha::unity::MonoBehaviour {
     bool AutoConnect;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::UnityEngine_InputSystem_UI_InputSystemUIInputModule* UIInputModule;  // 0x28
-    ::pha::game::UnityEngine_InputSystem_PlayerInput* PlayerInput;  // 0x30
+    Il2CppObject* UIInputModule;  // 0x28
+    Il2CppObject* PlayerInput;  // 0x30
     int32_t PlayerIndex;  // 0x38
-    int32_t InputActionName;  // 0x3c
-    ::pha::il2cpp::Il2CppString* CustomInputActionName;  // 0x40
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_Action;  // 0x48
-    bool m_IsConnected;  // 0x50
+    Il2CppObject* InputActionName;  // 0x3c
+    Il2CppString* CustomInputActionName() const { Il2CppString* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* field_48;  // 0x48
+    bool field_50;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Input.InputToSignal");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void CleanDatabase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanDatabase", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    bool get_hasPlayerInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasPlayerInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_playerInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isConnected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_uiInputModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiInputModule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ConnectToCustomAction(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ConnectToCustomAction", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_hasUIInputModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasUIInputModule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_playerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* Disconnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disconnect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_inputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_hasCustomActionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasCustomActionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_autoConnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoConnect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* ConnectToAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectToAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_action() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_action", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_inputActionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputActionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* get_database() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_database", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* Connect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x51[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Input_InputToSignal) == 0x58, "sizeof(Doozy_Runtime_UIManager_Input_InputToSignal)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_InputToSignal, AutoConnect) == 0x20, "Doozy_Runtime_UIManager_Input_InputToSignal.AutoConnect");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_InputToSignal, UIInputModule) == 0x28, "Doozy_Runtime_UIManager_Input_InputToSignal.UIInputModule");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_InputToSignal, PlayerInput) == 0x30, "Doozy_Runtime_UIManager_Input_InputToSignal.PlayerInput");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_InputToSignal, PlayerIndex) == 0x38, "Doozy_Runtime_UIManager_Input_InputToSignal.PlayerIndex");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_InputToSignal, InputActionName) == 0x3c, "Doozy_Runtime_UIManager_Input_InputToSignal.InputActionName");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_InputToSignal, field_48) == 0x48, "Doozy_Runtime_UIManager_Input_InputToSignal.field_48");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_InputToSignal, field_50) == 0x50, "Doozy_Runtime_UIManager_Input_InputToSignal.field_50");
 
 }  // namespace pha::game

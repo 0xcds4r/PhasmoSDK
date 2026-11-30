@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_RTHandle;
-
-struct alignas(8) UnityEngine_Rendering_Universal_CapturePass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_CameraColorHandle;  // 0xe0
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_CapturePass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_CameraColorHandle;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.CapturePass");
+        return klass;
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RecordRenderGraph(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordRenderGraph", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_CapturePass) == 0xe8, "sizeof(UnityEngine_Rendering_Universal_CapturePass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_CapturePass, m_CameraColorHandle) == 0xb8, "UnityEngine_Rendering_Universal_CapturePass.m_CameraColorHandle");
 
 }  // namespace pha::game

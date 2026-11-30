@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/RootMotion/Demos/UserControlThirdPerson/State.h"
+#include "game/types/UserControlThirdPerson/State.h"
 
 namespace pha::game {
 
@@ -29,15 +30,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_Demos_UserControlThirdPerson : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_Demos_UserControlThirdPerson : ::pha::unity::MonoBehaviour {
     bool walkByDefault;  // 0x20
     bool canCrouch;  // 0x21
     bool canJump;  // 0x22
-    uint8_t _pad_0x23[0x5];
-    ::pha::game::RootMotion_Demos_UserControlThirdPerson_State state;  // 0x28
-    ::pha::unity::Transform* cam;  // 0x48
+    uint8_t _pad_0x23[0x1];
+    ::pha::game::UserControlThirdPerson_State state;  // 0x24
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* cam;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.UserControlThirdPerson");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_UserControlThirdPerson) == 0x50, "sizeof(RootMotion_Demos_UserControlThirdPerson)");
+static_assert(offsetof(RootMotion_Demos_UserControlThirdPerson, walkByDefault) == 0x20, "RootMotion_Demos_UserControlThirdPerson.walkByDefault");
+static_assert(offsetof(RootMotion_Demos_UserControlThirdPerson, canCrouch) == 0x21, "RootMotion_Demos_UserControlThirdPerson.canCrouch");
+static_assert(offsetof(RootMotion_Demos_UserControlThirdPerson, canJump) == 0x22, "RootMotion_Demos_UserControlThirdPerson.canJump");
+static_assert(offsetof(RootMotion_Demos_UserControlThirdPerson, state) == 0x24, "RootMotion_Demos_UserControlThirdPerson.state");
+static_assert(offsetof(RootMotion_Demos_UserControlThirdPerson, cam) == 0x48, "RootMotion_Demos_UserControlThirdPerson.cam");
 
 }  // namespace pha::game

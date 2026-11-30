@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Photon_Realtime_PhotonPortDefinition {
     uint16_t NameServerPort;  // 0x0
     uint16_t MasterServerPort;  // 0x2
     uint16_t GameServerPort;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.PhotonPortDefinition");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_PhotonPortDefinition) == 0x6, "sizeof(Photon_Realtime_PhotonPortDefinition)");
+static_assert(offsetof(Photon_Realtime_PhotonPortDefinition, NameServerPort) == 0x0, "Photon_Realtime_PhotonPortDefinition.NameServerPort");
+static_assert(offsetof(Photon_Realtime_PhotonPortDefinition, MasterServerPort) == 0x2, "Photon_Realtime_PhotonPortDefinition.MasterServerPort");
+static_assert(offsetof(Photon_Realtime_PhotonPortDefinition, GameServerPort) == 0x4, "Photon_Realtime_PhotonPortDefinition.GameServerPort");
 
 }  // namespace pha::game

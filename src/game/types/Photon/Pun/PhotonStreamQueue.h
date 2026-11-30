@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_object_;
-
-struct alignas(8) Photon_Pun_PhotonStreamQueue : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Photon_Pun_PhotonStreamQueue : ::pha::il2cpp::Il2CppObject {
     int32_t m_SampleRate;  // 0x10
     int32_t m_SampleCount;  // 0x14
     int32_t m_ObjectsPerSample;  // 0x18
     float m_LastSampleTime;  // 0x1c
     int32_t m_LastFrameCount;  // 0x20
     int32_t m_NextObjectIndex;  // 0x24
-    ::pha::game::System_Collections_Generic_List_object_* m_Objects;  // 0x28
+    Il2CppObject* m_Objects;  // 0x28
     bool m_IsWriting;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.PhotonStreamQueue");
+        return klass;
+    }
+    void BeginWritePackage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginWritePackage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendNext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendNext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool HasQueuedObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasQueuedObjects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* ReceiveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Serialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Deserialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deserialize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_PhotonStreamQueue) == 0x38, "sizeof(Photon_Pun_PhotonStreamQueue)");
+static_assert(offsetof(Photon_Pun_PhotonStreamQueue, m_SampleRate) == 0x10, "Photon_Pun_PhotonStreamQueue.m_SampleRate");
+static_assert(offsetof(Photon_Pun_PhotonStreamQueue, m_SampleCount) == 0x14, "Photon_Pun_PhotonStreamQueue.m_SampleCount");
+static_assert(offsetof(Photon_Pun_PhotonStreamQueue, m_ObjectsPerSample) == 0x18, "Photon_Pun_PhotonStreamQueue.m_ObjectsPerSample");
+static_assert(offsetof(Photon_Pun_PhotonStreamQueue, m_LastSampleTime) == 0x1c, "Photon_Pun_PhotonStreamQueue.m_LastSampleTime");
+static_assert(offsetof(Photon_Pun_PhotonStreamQueue, m_LastFrameCount) == 0x20, "Photon_Pun_PhotonStreamQueue.m_LastFrameCount");
+static_assert(offsetof(Photon_Pun_PhotonStreamQueue, m_NextObjectIndex) == 0x24, "Photon_Pun_PhotonStreamQueue.m_NextObjectIndex");
+static_assert(offsetof(Photon_Pun_PhotonStreamQueue, m_Objects) == 0x28, "Photon_Pun_PhotonStreamQueue.m_Objects");
+static_assert(offsetof(Photon_Pun_PhotonStreamQueue, m_IsWriting) == 0x30, "Photon_Pun_PhotonStreamQueue.m_IsWriting");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,25 +30,210 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Common_Events_BoolEvent;
-struct Doozy_Runtime_Mody_ModyEvent;
-struct Doozy_Runtime_UIManager_Components_UIToggleGroup;
-struct Doozy_Runtime_UIManager_UIToggleId;
-struct UnityEngine_Events_UnityAction_ToggleValueChangedEvent_;
+struct u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_;
 
-struct alignas(8) Doozy_Runtime_UIManager_Components_UIToggle : ::pha::game::Doozy_Runtime_UIManager_Components_UISelectable {
-    ::pha::game::Doozy_Runtime_UIManager_UIToggleId* Id;  // 0x190
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnToggleOnCallback;  // 0x198
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnInstantToggleOnCallback;  // 0x1a0
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnToggleOffCallback;  // 0x1a8
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnInstantToggleOffCallback;  // 0x1b0
-    ::pha::game::Doozy_Runtime_Common_Events_BoolEvent* OnValueChangedCallback;  // 0x1b8
-    ::pha::game::UnityEngine_Events_UnityAction_ToggleValueChangedEvent_* _onToggleValueChangedCallback_k__BackingField;  // 0x1c0
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIToggleGroup* ToggleGroup;  // 0x1c8
-    bool _toggleInitialized_k__BackingField;  // 0x1d0
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Components_UIToggle : ::pha::game::Doozy_Runtime_UIManager_Components_UISelectable {
+    Il2CppObject* field_190;  // 0x190
+    Il2CppObject* field_198;  // 0x198
+    Il2CppObject* field_1a0;  // 0x1a0
+    Il2CppObject* field_1a8;  // 0x1a8
+    Il2CppObject* field_1b0;  // 0x1b0
+    Il2CppObject* field_1b8;  // 0x1b8
+    Il2CppObject* field_1c0;  // 0x1c0
+    Il2CppObject* ToggleGroup;  // 0x1c8
+    bool field_1d0;  // 0x1d0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Components.UIToggle");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_toggleGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toggleGroup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RemoveFromToggleGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromToggleGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isOn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_onToggleValueChangedCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onToggleValueChangedCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* get_database() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_database", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_availableToggles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_availableToggles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_inToggleGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inToggleGroup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static ::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_* get_stream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_*>();
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* GetToggles(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetToggles", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetSelectedToggle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSelectedToggle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool SelectToggle(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectToggle", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool get_isSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSelected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::UISelectable_u__d2b__d26__d34__d29__d31__d1c__d36__d1d__d20_ get_selectableType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectableType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UISelectable_u__d2b__d26__d34__d29__d31__d1c__d36__d1d__d20_>(this);
+    }
+    static Il2CppObject* GetAvailableToggles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAvailableToggles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void set_isOn(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isOn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddToToggleGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToToggleGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_onToggleValueChangedCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onToggleValueChangedCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetAllTogglesInCategory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllTogglesInCategory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void OnSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x1d1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Components_UIToggle) == 0x1d8, "sizeof(Doozy_Runtime_UIManager_Components_UIToggle)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggle, field_190) == 0x190, "Doozy_Runtime_UIManager_Components_UIToggle.field_190");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggle, field_198) == 0x198, "Doozy_Runtime_UIManager_Components_UIToggle.field_198");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggle, field_1a0) == 0x1a0, "Doozy_Runtime_UIManager_Components_UIToggle.field_1a0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggle, field_1a8) == 0x1a8, "Doozy_Runtime_UIManager_Components_UIToggle.field_1a8");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggle, field_1b0) == 0x1b0, "Doozy_Runtime_UIManager_Components_UIToggle.field_1b0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggle, field_1b8) == 0x1b8, "Doozy_Runtime_UIManager_Components_UIToggle.field_1b8");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggle, field_1c0) == 0x1c0, "Doozy_Runtime_UIManager_Components_UIToggle.field_1c0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggle, ToggleGroup) == 0x1c8, "Doozy_Runtime_UIManager_Components_UIToggle.ToggleGroup");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIToggle, field_1d0) == 0x1d0, "Doozy_Runtime_UIManager_Components_UIToggle.field_1d0");
 
 }  // namespace pha::game

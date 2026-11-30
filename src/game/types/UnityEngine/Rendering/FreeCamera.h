@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputAction;
-
-struct alignas(8) UnityEngine_Rendering_FreeCamera : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_FreeCamera : ::pha::unity::MonoBehaviour {
     float m_LookSpeedController;  // 0x20
     float m_LookSpeedMouse;  // 0x24
     float m_MoveSpeed;  // 0x28
     float m_MoveSpeedIncrement;  // 0x2c
     float m_Turbo;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_InputSystem_InputAction* lookAction;  // 0x38
-    ::pha::game::UnityEngine_InputSystem_InputAction* moveAction;  // 0x40
-    ::pha::game::UnityEngine_InputSystem_InputAction* speedAction;  // 0x48
-    ::pha::game::UnityEngine_InputSystem_InputAction* yMoveAction;  // 0x50
+    Il2CppObject* lookAction;  // 0x38
+    Il2CppObject* moveAction;  // 0x40
+    Il2CppObject* speedAction;  // 0x48
+    Il2CppObject* yMoveAction;  // 0x50
     float inputRotateAxisX;  // 0x58
     float inputRotateAxisY;  // 0x5c
     float inputChangeSpeed;  // 0x60
@@ -49,9 +49,59 @@ struct alignas(8) UnityEngine_Rendering_FreeCamera : ::pha::unity::MonoBehaviour
     bool leftShiftBoost;  // 0x70
     bool leftShift;  // 0x71
     bool fire1;  // 0x72
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.FreeCamera");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterInputs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterInputs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateInputs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInputs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x73[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_FreeCamera) == 0x78, "sizeof(UnityEngine_Rendering_FreeCamera)");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, m_LookSpeedController) == 0x20, "UnityEngine_Rendering_FreeCamera.m_LookSpeedController");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, m_LookSpeedMouse) == 0x24, "UnityEngine_Rendering_FreeCamera.m_LookSpeedMouse");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, m_MoveSpeed) == 0x28, "UnityEngine_Rendering_FreeCamera.m_MoveSpeed");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, m_MoveSpeedIncrement) == 0x2c, "UnityEngine_Rendering_FreeCamera.m_MoveSpeedIncrement");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, m_Turbo) == 0x30, "UnityEngine_Rendering_FreeCamera.m_Turbo");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, lookAction) == 0x38, "UnityEngine_Rendering_FreeCamera.lookAction");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, moveAction) == 0x40, "UnityEngine_Rendering_FreeCamera.moveAction");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, speedAction) == 0x48, "UnityEngine_Rendering_FreeCamera.speedAction");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, yMoveAction) == 0x50, "UnityEngine_Rendering_FreeCamera.yMoveAction");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, inputRotateAxisX) == 0x58, "UnityEngine_Rendering_FreeCamera.inputRotateAxisX");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, inputRotateAxisY) == 0x5c, "UnityEngine_Rendering_FreeCamera.inputRotateAxisY");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, inputChangeSpeed) == 0x60, "UnityEngine_Rendering_FreeCamera.inputChangeSpeed");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, inputVertical) == 0x64, "UnityEngine_Rendering_FreeCamera.inputVertical");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, inputHorizontal) == 0x68, "UnityEngine_Rendering_FreeCamera.inputHorizontal");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, inputYAxis) == 0x6c, "UnityEngine_Rendering_FreeCamera.inputYAxis");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, leftShiftBoost) == 0x70, "UnityEngine_Rendering_FreeCamera.leftShiftBoost");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, leftShift) == 0x71, "UnityEngine_Rendering_FreeCamera.leftShift");
+static_assert(offsetof(UnityEngine_Rendering_FreeCamera, fire1) == 0x72, "UnityEngine_Rendering_FreeCamera.fire1");
 
 }  // namespace pha::game

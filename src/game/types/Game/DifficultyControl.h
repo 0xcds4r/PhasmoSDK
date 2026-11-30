@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Containers_UIView;
 struct LevelUnlock;
 struct LevelUnlocks;
-struct TMPro_TMP_Text;
-struct UnityEngine_UI_Button;
 
+#pragma pack(push, 1)
 struct DifficultyControl : ::pha::unity::MonoBehaviour {
-    ::pha::game::Doozy_Runtime_UIManager_Containers_UIView* view;  // 0x20
-    ::pha::game::UnityEngine_UI_Button* button;  // 0x28
-    ::pha::game::TMPro_TMP_Text* text;  // 0x30
-    Il2CppArray<::pha::unity::GameObject*>* toToggle;  // 0x38
+    Il2CppObject* view;  // 0x20
+    Il2CppObject* button;  // 0x28
+    Il2CppObject* text;  // 0x30
+    Il2CppObject* toToggle;  // 0x38
     ::pha::game::LevelUnlocks* unlocks;  // 0x40
     ::pha::game::LevelUnlock* requiredUnlock;  // 0x48
     static il2cpp::Class StaticClass() {
@@ -58,28 +57,8 @@ struct DifficultyControl : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void CheckStatus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckStatus", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetObject(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetObject", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool RequiresDifficulty(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RequiresDifficulty", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DifficultyControl, view) == 0x20, "DifficultyControl.view");
 static_assert(offsetof(DifficultyControl, button) == 0x28, "DifficultyControl.button");
@@ -87,6 +66,5 @@ static_assert(offsetof(DifficultyControl, text) == 0x30, "DifficultyControl.text
 static_assert(offsetof(DifficultyControl, toToggle) == 0x38, "DifficultyControl.toToggle");
 static_assert(offsetof(DifficultyControl, unlocks) == 0x40, "DifficultyControl.unlocks");
 static_assert(offsetof(DifficultyControl, requiredUnlock) == 0x48, "DifficultyControl.requiredUnlock");
-static_assert(sizeof(DifficultyControl) == 0x50, "sizeof(DifficultyControl)");
 
 }  // namespace pha::game

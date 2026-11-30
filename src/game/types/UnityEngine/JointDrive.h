@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_JointDrive : ::pha::il2cpp::Il2CppObject {
-    float m_PositionSpring;  // 0x10
-    float m_PositionDamper;  // 0x14
-    float m_MaximumForce;  // 0x18
-    int32_t m_UseAcceleration;  // 0x1c
+#pragma pack(push, 1)
+struct UnityEngine_JointDrive {
+    float m_PositionSpring;  // 0x0
+    float m_PositionDamper;  // 0x4
+    float m_MaximumForce;  // 0x8
+    int32_t m_UseAcceleration;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.JointDrive");
+        return klass;
+    }
+    void set_positionSpring(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_positionSpring", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_JointDrive) == 0x20, "sizeof(UnityEngine_JointDrive)");
+static_assert(offsetof(UnityEngine_JointDrive, m_PositionSpring) == 0x0, "UnityEngine_JointDrive.m_PositionSpring");
+static_assert(offsetof(UnityEngine_JointDrive, m_PositionDamper) == 0x4, "UnityEngine_JointDrive.m_PositionDamper");
+static_assert(offsetof(UnityEngine_JointDrive, m_MaximumForce) == 0x8, "UnityEngine_JointDrive.m_MaximumForce");
+static_assert(offsetof(UnityEngine_JointDrive, m_UseAcceleration) == 0xc, "UnityEngine_JointDrive.m_UseAcceleration");
 
 }  // namespace pha::game

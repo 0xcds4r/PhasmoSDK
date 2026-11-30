@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,157 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_CharacterController;
-struct UnityEngine_XR_Interaction_Toolkit_LocomotionProvider;
-struct Unity_XR_CoreUtils_XROrigin;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_LocomotionProvider* m_LocomotionProvider;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_LocomotionProvider;  // 0x20
     float m_MinHeight;  // 0x28
     float m_MaxHeight;  // 0x2c
-    ::pha::game::Unity_XR_CoreUtils_XROrigin* m_XROrigin;  // 0x30
-    ::pha::game::UnityEngine_CharacterController* m_CharacterController;  // 0x38
+    Il2CppObject* m_XROrigin;  // 0x30
+    Il2CppObject* m_CharacterController;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.CharacterControllerDriver");
+        return klass;
+    }
+    Il2CppObject* get_locomotionProvider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_locomotionProvider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_locomotionProvider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_locomotionProvider", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_minHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minHeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_maxHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxHeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_xrOrigin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xrOrigin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_xrRig() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xrRig", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_characterController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_characterController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateCharacterController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCharacterController", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Subscribe(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Subscribe", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Unsubscribe(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unsubscribe", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetupCharacterController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupCharacterController", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBeginLocomotion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeginLocomotion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEndLocomotion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEndLocomotion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver) == 0x40, "sizeof(UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver, m_LocomotionProvider) == 0x20, "UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver.m_LocomotionProvider");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver, m_MinHeight) == 0x28, "UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver.m_MinHeight");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver, m_MaxHeight) == 0x2c, "UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver.m_MaxHeight");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver, m_XROrigin) == 0x30, "UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver.m_XROrigin");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver, m_CharacterController) == 0x38, "UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver.m_CharacterController");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_SubsystemDescriptor : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _id_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_SubsystemDescriptor : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _id_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SubsystemDescriptor");
+        return klass;
+    }
+    Il2CppString* get_id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* CreateImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SubsystemDescriptor) == 0x18, "sizeof(UnityEngine_SubsystemDescriptor)");
+
 
 }  // namespace pha::game

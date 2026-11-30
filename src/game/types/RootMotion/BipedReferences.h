@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,211 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_BipedReferences : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Transform* root;  // 0x10
-    ::pha::unity::Transform* pelvis;  // 0x18
-    ::pha::unity::Transform* leftThigh;  // 0x20
-    ::pha::unity::Transform* leftCalf;  // 0x28
-    ::pha::unity::Transform* leftFoot;  // 0x30
-    ::pha::unity::Transform* rightThigh;  // 0x38
-    ::pha::unity::Transform* rightCalf;  // 0x40
-    ::pha::unity::Transform* rightFoot;  // 0x48
-    ::pha::unity::Transform* leftUpperArm;  // 0x50
-    ::pha::unity::Transform* leftForearm;  // 0x58
-    ::pha::unity::Transform* leftHand;  // 0x60
-    ::pha::unity::Transform* rightUpperArm;  // 0x68
-    ::pha::unity::Transform* rightForearm;  // 0x70
-    ::pha::unity::Transform* rightHand;  // 0x78
-    ::pha::unity::Transform* head;  // 0x80
-    Il2CppArray<::pha::unity::Transform*>* spine;  // 0x88
-    Il2CppArray<::pha::unity::Transform*>* eyes;  // 0x90
-};
+struct BipedReferences_AutoDetectParams;
 
-static_assert(sizeof(RootMotion_BipedReferences) == 0x98, "sizeof(RootMotion_BipedReferences)");
+#pragma pack(push, 1)
+struct RootMotion_BipedReferences : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* root;  // 0x10
+    Il2CppObject* pelvis;  // 0x18
+    Il2CppObject* leftThigh;  // 0x20
+    Il2CppObject* leftCalf;  // 0x28
+    Il2CppObject* leftFoot;  // 0x30
+    Il2CppObject* rightThigh;  // 0x38
+    Il2CppObject* rightCalf;  // 0x40
+    Il2CppObject* rightFoot;  // 0x48
+    Il2CppObject* leftUpperArm;  // 0x50
+    Il2CppObject* leftForearm;  // 0x58
+    Il2CppObject* leftHand;  // 0x60
+    Il2CppObject* rightUpperArm;  // 0x68
+    Il2CppObject* rightForearm;  // 0x70
+    Il2CppObject* rightHand;  // 0x78
+    Il2CppObject* head;  // 0x80
+    Il2CppObject* spine;  // 0x88
+    Il2CppObject* eyes;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.BipedReferences");
+        return klass;
+    }
+    bool get_isFilled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isFilled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsEmpty(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmpty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Contains(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool AutoDetectReferences(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::BipedReferences_AutoDetectParams* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoDetectReferences", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void DetectReferencesByNaming(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::BipedReferences_AutoDetectParams* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetectReferencesByNaming", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void AssignHumanoidReferences(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::BipedReferences_AutoDetectParams* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignHumanoidReferences", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool SetupError(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupError", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool SetupWarning(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupWarning", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool IsNeckBone(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNeckBone", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool AddBoneToEyes(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::BipedReferences_AutoDetectParams* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBoneToEyes", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool AddBoneToSpine(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::BipedReferences_AutoDetectParams* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBoneToSpine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void DetectLimb(::pha::game::BipedNaming_BoneType a0, ::pha::game::BipedNaming_BoneSide a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetectLimb", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void AddBoneToHierarchy(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBoneToHierarchy", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool LimbError(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LimbError", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool LimbWarning(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LimbWarning", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool SpineError(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpineError", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool SpineWarning(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpineWarning", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool EyesError(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EyesError", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool EyesWarning(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EyesWarning", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool RootHeightWarning(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RootHeightWarning", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool FacingAxisWarning(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FacingAxisWarning", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static float GetVerticalOffset(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVerticalOffset", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(RootMotion_BipedReferences, root) == 0x10, "RootMotion_BipedReferences.root");
+static_assert(offsetof(RootMotion_BipedReferences, pelvis) == 0x18, "RootMotion_BipedReferences.pelvis");
+static_assert(offsetof(RootMotion_BipedReferences, leftThigh) == 0x20, "RootMotion_BipedReferences.leftThigh");
+static_assert(offsetof(RootMotion_BipedReferences, leftCalf) == 0x28, "RootMotion_BipedReferences.leftCalf");
+static_assert(offsetof(RootMotion_BipedReferences, leftFoot) == 0x30, "RootMotion_BipedReferences.leftFoot");
+static_assert(offsetof(RootMotion_BipedReferences, rightThigh) == 0x38, "RootMotion_BipedReferences.rightThigh");
+static_assert(offsetof(RootMotion_BipedReferences, rightCalf) == 0x40, "RootMotion_BipedReferences.rightCalf");
+static_assert(offsetof(RootMotion_BipedReferences, rightFoot) == 0x48, "RootMotion_BipedReferences.rightFoot");
+static_assert(offsetof(RootMotion_BipedReferences, leftUpperArm) == 0x50, "RootMotion_BipedReferences.leftUpperArm");
+static_assert(offsetof(RootMotion_BipedReferences, leftForearm) == 0x58, "RootMotion_BipedReferences.leftForearm");
+static_assert(offsetof(RootMotion_BipedReferences, leftHand) == 0x60, "RootMotion_BipedReferences.leftHand");
+static_assert(offsetof(RootMotion_BipedReferences, rightUpperArm) == 0x68, "RootMotion_BipedReferences.rightUpperArm");
+static_assert(offsetof(RootMotion_BipedReferences, rightForearm) == 0x70, "RootMotion_BipedReferences.rightForearm");
+static_assert(offsetof(RootMotion_BipedReferences, rightHand) == 0x78, "RootMotion_BipedReferences.rightHand");
+static_assert(offsetof(RootMotion_BipedReferences, head) == 0x80, "RootMotion_BipedReferences.head");
+static_assert(offsetof(RootMotion_BipedReferences, spine) == 0x88, "RootMotion_BipedReferences.spine");
+static_assert(offsetof(RootMotion_BipedReferences, eyes) == 0x90, "RootMotion_BipedReferences.eyes");
 
 }  // namespace pha::game

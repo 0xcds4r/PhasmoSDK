@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_PenData : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector2 position;  // 0x10
-    ::pha::unity::Vector2 tilt;  // 0x18
-    int32_t penStatus;  // 0x20
-    float twist;  // 0x24
-    float pressure;  // 0x28
-    int32_t contactType;  // 0x2c
-    ::pha::unity::Vector2 deltaPos;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_PenData {
+    Il2CppObject* position;  // 0x0
+    Il2CppObject* tilt;  // 0x8
+    Il2CppObject* penStatus;  // 0x10
+    float twist() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    float pressure;  // 0x18
+    Il2CppObject* contactType;  // 0x1c
+    Il2CppObject* deltaPos() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.PenData");
+        return klass;
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_PenData) == 0x38, "sizeof(UnityEngine_PenData)");
+static_assert(offsetof(UnityEngine_PenData, position) == 0x0, "UnityEngine_PenData.position");
+static_assert(offsetof(UnityEngine_PenData, tilt) == 0x8, "UnityEngine_PenData.tilt");
+static_assert(offsetof(UnityEngine_PenData, penStatus) == 0x10, "UnityEngine_PenData.penStatus");
+static_assert(offsetof(UnityEngine_PenData, pressure) == 0x18, "UnityEngine_PenData.pressure");
+static_assert(offsetof(UnityEngine_PenData, contactType) == 0x1c, "UnityEngine_PenData.contactType");
 
 }  // namespace pha::game

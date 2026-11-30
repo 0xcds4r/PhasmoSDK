@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,136 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_TypeLimiter;
-
-struct alignas(8) System_Data_FunctionNode : ::pha::game::System_Data_ExpressionNode {
-    ::pha::il2cpp::Il2CppString* _name;  // 0x18
+#pragma pack(push, 1)
+struct System_Data_FunctionNode : ::pha::game::System_Data_ExpressionNode {
+    Il2CppString* _name;  // 0x18
     int32_t _info;  // 0x20
     int32_t _argumentCount;  // 0x24
-    Il2CppArray<::pha::game::System_Data_ExpressionNode*>* _arguments;  // 0x28
-    ::pha::game::System_Data_TypeLimiter* _capturedLimiter;  // 0x30
+    Il2CppObject* _arguments;  // 0x28
+    Il2CppObject* _capturedLimiter;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.FunctionNode");
+        return klass;
+    }
+    void AddArgument(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddArgument", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Bind(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Eval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Eval(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Eval(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsConstant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsConstant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTableConstant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTableConstant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasLocalAggregate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasLocalAggregate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasRemoteAggregate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasRemoteAggregate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool DependsOn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DependsOn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* Optimize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Optimize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetDataType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* EvalFunction(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvalFunction", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* get_Aggregate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Aggregate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsAggregate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAggregate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Check() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Check", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_FunctionNode) == 0x38, "sizeof(System_Data_FunctionNode)");
+static_assert(offsetof(System_Data_FunctionNode, _name) == 0x18, "System_Data_FunctionNode._name");
+static_assert(offsetof(System_Data_FunctionNode, _info) == 0x20, "System_Data_FunctionNode._info");
+static_assert(offsetof(System_Data_FunctionNode, _argumentCount) == 0x24, "System_Data_FunctionNode._argumentCount");
+static_assert(offsetof(System_Data_FunctionNode, _arguments) == 0x28, "System_Data_FunctionNode._arguments");
+static_assert(offsetof(System_Data_FunctionNode, _capturedLimiter) == 0x30, "System_Data_FunctionNode._capturedLimiter");
 
 }  // namespace pha::game

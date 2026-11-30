@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/TMPro/TMP_GlyphValueRecord.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct TMPro_TMP_GlyphAdjustmentRecord {
     uint32_t m_GlyphIndex;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::TMPro_TMP_GlyphValueRecord m_GlyphValueRecord;  // 0x8
+    Il2CppObject* m_GlyphValueRecord;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_GlyphAdjustmentRecord");
+        return klass;
+    }
+    uint32_t get_glyphIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_glyphIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_glyphIndex(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_glyphIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_glyphValueRecord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_glyphValueRecord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_glyphValueRecord(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_glyphValueRecord", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_GlyphAdjustmentRecord) == 0x18, "sizeof(TMPro_TMP_GlyphAdjustmentRecord)");
+static_assert(offsetof(TMPro_TMP_GlyphAdjustmentRecord, m_GlyphIndex) == 0x0, "TMPro_TMP_GlyphAdjustmentRecord.m_GlyphIndex");
+static_assert(offsetof(TMPro_TMP_GlyphAdjustmentRecord, m_GlyphValueRecord) == 0x4, "TMPro_TMP_GlyphAdjustmentRecord.m_GlyphValueRecord");
 
 }  // namespace pha::game

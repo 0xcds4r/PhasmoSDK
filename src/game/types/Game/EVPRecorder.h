@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,65 +31,65 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct EVPRecorder_CurveAudioClip;
-struct Micosmo_SensorToolkit_Sensor;
 struct SpeechRecognitionController;
-struct System_Collections_Generic_List_Question_;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_UI_Image;
 struct VoiceRecognitionUI;
 
+#pragma pack(push, 1)
 struct EVPRecorder : ::pha::game::Equipment {
-    ::pha::game::Micosmo_SensorToolkit_Sensor* sensor;  // 0x170
-    ::pha::game::UnityEngine_MeshRenderer* model;  // 0x178
-    ::pha::unity::Transform* needle;  // 0x180
-    ::pha::game::VoiceRecognitionUI* pcVoiceRecognitionUI;  // 0x188
-    ::pha::game::VoiceRecognitionUI* vrVoiceRecognitionUI;  // 0x190
-    ::pha::game::VoiceRecognitionUI* voiceRecognitionUI;  // 0x198
-    ::pha::game::SpeechRecognitionController* speechRecognitionController;  // 0x1a0
-    float interactionRange;  // 0x1a8
-    uint8_t _pad_0x1ac[0x4];
-    ::pha::unity::AudioSource* loopSource;  // 0x1b0
-    ::pha::unity::AudioSource* responseSource;  // 0x1b8
-    Il2CppArray<::pha::game::EVPRecorder_CurveAudioClip*>* difficultyClips;  // 0x1c0
-    Il2CppArray<::pha::game::EVPRecorder_CurveAudioClip*>* locationAnswerClips;  // 0x1c8
-    Il2CppArray<::pha::game::EVPRecorder_CurveAudioClip*>* aboutAnswerClips;  // 0x1d0
-    Il2CppArray<::pha::game::EVPRecorder_CurveAudioClip*>* deogenClips;  // 0x1d8
-    ::pha::unity::GameObject* canvas;  // 0x1e0
-    ::pha::game::TMPro_TextMeshProUGUI* fmText;  // 0x1e8
-    ::pha::game::UnityEngine_UI_Image* microphoneIcon;  // 0x1f0
-    ::pha::game::UnityEngine_UI_Image* ghostResponseIcon;  // 0x1f8
-    ::pha::game::UnityEngine_UI_Image* nothingDetectedIcon;  // 0x200
-    ::pha::unity::Color32 iconOnColour;  // 0x208
-    ::pha::unity::Color32 iconOffColour;  // 0x20c
-    ::pha::unity::Color emissionMaxColour;  // 0x210
-    int32_t currentStep;  // 0x220
-    float needleInterval;  // 0x224
-    float scanTimer;  // 0x228
-    float scanInterval;  // 0x22c
-    float currentScan;  // 0x230
-    bool scanForward;  // 0x234
-    uint8_t _pad_0x235[0x3];
-    ::pha::game::System_Collections_Generic_List_Question_* questions;  // 0x238
-    float responseTimer;  // 0x240
-    bool hasAnswered;  // 0x244
-    uint8_t _pad_0x245[0x3];
-    int32_t responseChecks;  // 0x248
-    bool hasResetEffects;  // 0x24c
-    bool isUsingTextVoiceLanguage;  // 0x24d
+    Il2CppObject* sensor;  // 0x3d8
+    Il2CppObject* model;  // 0x3e0
+    Il2CppObject* needle;  // 0x3e8
+    ::pha::game::VoiceRecognitionUI* pcVoiceRecognitionUI;  // 0x3f0
+    ::pha::game::VoiceRecognitionUI* vrVoiceRecognitionUI;  // 0x3f8
+    ::pha::game::VoiceRecognitionUI* voiceRecognitionUI;  // 0x400
+    ::pha::game::SpeechRecognitionController* speechRecognitionController;  // 0x408
+    float interactionRange;  // 0x410
+    uint8_t _pad_0x414[0x4];
+    Il2CppObject* loopSource;  // 0x418
+    Il2CppObject* responseSource;  // 0x420
+    ::pha::game::EVPRecorder_CurveAudioClip* difficultyClips;  // 0x428
+    ::pha::game::EVPRecorder_CurveAudioClip* locationAnswerClips;  // 0x430
+    ::pha::game::EVPRecorder_CurveAudioClip* aboutAnswerClips;  // 0x438
+    ::pha::game::EVPRecorder_CurveAudioClip* deogenClips;  // 0x440
+    Il2CppObject* canvas;  // 0x448
+    Il2CppObject* fmText;  // 0x450
+    Il2CppObject* microphoneIcon;  // 0x458
+    Il2CppObject* ghostResponseIcon;  // 0x460
+    Il2CppObject* nothingDetectedIcon;  // 0x468
+    Il2CppObject* iconOnColour;  // 0x470
+    Il2CppObject* iconOffColour() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x474, sizeof(value)); return value; }
+    Il2CppObject* emissionMaxColour;  // 0x478
+    uint8_t _pad_0x480[0x8];
+    int32_t field_488;  // 0x488
+    float field_48c;  // 0x48c
+    float field_490;  // 0x490
+    float field_494;  // 0x494
+    float field_498;  // 0x498
+    bool field_49c;  // 0x49c
+    uint8_t _pad_0x49d[0x3];
+    Il2CppObject* field_4a0;  // 0x4a0
+    float field_4a8;  // 0x4a8
+    bool field_4ac;  // 0x4ac
+    uint8_t _pad_0x4ad[0x3];
+    int32_t field_4b0;  // 0x4b0
+    bool field_4b4;  // 0x4b4
+    bool field_4b5;  // 0x4b5
+    uint8_t _pad_0x4b6[0x2];
+    Il2CppObject* field_4b8;  // 0x4b8
+    Il2CppObject* field_4c0;  // 0x4c0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EVPRecorder");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void TurnOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void InitializeVoiceRecognitionUI() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitializeVoiceRecognitionUI", 0);
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
         if (!method) {
             return;
         }
@@ -101,22 +102,29 @@ struct EVPRecorder : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupKeywords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupKeywords", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlayAboutSound(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayAboutSound", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
         if (!method) {
             return;
         }
@@ -129,26 +137,26 @@ struct EVPRecorder : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+    void PlayDifficultySound(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayDifficultySound", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GrabNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void ChangeMixer(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ChangeMixer", 1);
@@ -157,85 +165,43 @@ struct EVPRecorder : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0);
     }
-    void Scan() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Scan", 0);
+    void PlayLocationSound(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayLocationSound", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void NetworkUseAnimationFunctionalityPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkUseAnimationFunctionalityPressed", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void UpdatePlayerTalking() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerTalking", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void UpdateHuntEffects() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateHuntEffects", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetEffects() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetEffects", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* FailCheck() {
-        static const il2cpp::Method method = StaticClass().GetMethod("FailCheck", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* ShowAnswerUI() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ShowAnswerUI", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void TurnOff() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool IsCorrectGhostType() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsCorrectGhostType", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void SetupKeywords() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupKeywords", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RefreshVoiceRecognitionUIVisibility(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RefreshVoiceRecognitionUIVisibility", 1);
+    void PlayDeogenSound(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayDeogenSound", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnSpeechRecognitionChanged(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSpeechRecognitionChanged", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PhraseRecognised(::pha::game::Question_QuestionType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PhraseRecognised", 1);
+    void OnInventorySwitch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwitch", 1);
         if (!method) {
             return;
         }
@@ -248,127 +214,57 @@ struct EVPRecorder : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0);
     }
-    void AutoResponseCheck() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AutoResponseCheck", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void DifficultyAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DifficultyAnswer", 0);
+    void UseAnimationFunctionalityPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationFunctionalityPressed", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void LocationAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LocationAnswer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AgeAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AgeAnswer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PlayDifficultySound(int32_t a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayDifficultySound", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void PlayLocationSound(int32_t a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayLocationSound", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void PlayAboutSound(int32_t a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayAboutSound", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void PlayDeogenSound(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayDeogenSound", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool AttemptDeogenAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptDeogenAnswer", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void PlaySound(::pha::game::EVPRecorder_CurveAudioClip* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaySound", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    bool CanAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanAnswer", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool CanAutoRespond() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanAutoRespond", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    uint8_t _tail_0x24e[0x2];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(EVPRecorder, sensor) == 0x170, "EVPRecorder.sensor");
-static_assert(offsetof(EVPRecorder, model) == 0x178, "EVPRecorder.model");
-static_assert(offsetof(EVPRecorder, needle) == 0x180, "EVPRecorder.needle");
-static_assert(offsetof(EVPRecorder, pcVoiceRecognitionUI) == 0x188, "EVPRecorder.pcVoiceRecognitionUI");
-static_assert(offsetof(EVPRecorder, vrVoiceRecognitionUI) == 0x190, "EVPRecorder.vrVoiceRecognitionUI");
-static_assert(offsetof(EVPRecorder, voiceRecognitionUI) == 0x198, "EVPRecorder.voiceRecognitionUI");
-static_assert(offsetof(EVPRecorder, speechRecognitionController) == 0x1a0, "EVPRecorder.speechRecognitionController");
-static_assert(offsetof(EVPRecorder, interactionRange) == 0x1a8, "EVPRecorder.interactionRange");
-static_assert(offsetof(EVPRecorder, loopSource) == 0x1b0, "EVPRecorder.loopSource");
-static_assert(offsetof(EVPRecorder, responseSource) == 0x1b8, "EVPRecorder.responseSource");
-static_assert(offsetof(EVPRecorder, difficultyClips) == 0x1c0, "EVPRecorder.difficultyClips");
-static_assert(offsetof(EVPRecorder, locationAnswerClips) == 0x1c8, "EVPRecorder.locationAnswerClips");
-static_assert(offsetof(EVPRecorder, aboutAnswerClips) == 0x1d0, "EVPRecorder.aboutAnswerClips");
-static_assert(offsetof(EVPRecorder, deogenClips) == 0x1d8, "EVPRecorder.deogenClips");
-static_assert(offsetof(EVPRecorder, canvas) == 0x1e0, "EVPRecorder.canvas");
-static_assert(offsetof(EVPRecorder, fmText) == 0x1e8, "EVPRecorder.fmText");
-static_assert(offsetof(EVPRecorder, microphoneIcon) == 0x1f0, "EVPRecorder.microphoneIcon");
-static_assert(offsetof(EVPRecorder, ghostResponseIcon) == 0x1f8, "EVPRecorder.ghostResponseIcon");
-static_assert(offsetof(EVPRecorder, nothingDetectedIcon) == 0x200, "EVPRecorder.nothingDetectedIcon");
-static_assert(offsetof(EVPRecorder, iconOnColour) == 0x208, "EVPRecorder.iconOnColour");
-static_assert(offsetof(EVPRecorder, iconOffColour) == 0x20c, "EVPRecorder.iconOffColour");
-static_assert(offsetof(EVPRecorder, emissionMaxColour) == 0x210, "EVPRecorder.emissionMaxColour");
-static_assert(offsetof(EVPRecorder, currentStep) == 0x220, "EVPRecorder.currentStep");
-static_assert(offsetof(EVPRecorder, needleInterval) == 0x224, "EVPRecorder.needleInterval");
-static_assert(offsetof(EVPRecorder, scanTimer) == 0x228, "EVPRecorder.scanTimer");
-static_assert(offsetof(EVPRecorder, scanInterval) == 0x22c, "EVPRecorder.scanInterval");
-static_assert(offsetof(EVPRecorder, currentScan) == 0x230, "EVPRecorder.currentScan");
-static_assert(offsetof(EVPRecorder, scanForward) == 0x234, "EVPRecorder.scanForward");
-static_assert(offsetof(EVPRecorder, questions) == 0x238, "EVPRecorder.questions");
-static_assert(offsetof(EVPRecorder, responseTimer) == 0x240, "EVPRecorder.responseTimer");
-static_assert(offsetof(EVPRecorder, hasAnswered) == 0x244, "EVPRecorder.hasAnswered");
-static_assert(offsetof(EVPRecorder, responseChecks) == 0x248, "EVPRecorder.responseChecks");
-static_assert(offsetof(EVPRecorder, hasResetEffects) == 0x24c, "EVPRecorder.hasResetEffects");
-static_assert(offsetof(EVPRecorder, isUsingTextVoiceLanguage) == 0x24d, "EVPRecorder.isUsingTextVoiceLanguage");
-static_assert(sizeof(EVPRecorder) == 0x250, "sizeof(EVPRecorder)");
+static_assert(offsetof(EVPRecorder, sensor) == 0x3d8, "EVPRecorder.sensor");
+static_assert(offsetof(EVPRecorder, model) == 0x3e0, "EVPRecorder.model");
+static_assert(offsetof(EVPRecorder, needle) == 0x3e8, "EVPRecorder.needle");
+static_assert(offsetof(EVPRecorder, pcVoiceRecognitionUI) == 0x3f0, "EVPRecorder.pcVoiceRecognitionUI");
+static_assert(offsetof(EVPRecorder, vrVoiceRecognitionUI) == 0x3f8, "EVPRecorder.vrVoiceRecognitionUI");
+static_assert(offsetof(EVPRecorder, voiceRecognitionUI) == 0x400, "EVPRecorder.voiceRecognitionUI");
+static_assert(offsetof(EVPRecorder, speechRecognitionController) == 0x408, "EVPRecorder.speechRecognitionController");
+static_assert(offsetof(EVPRecorder, interactionRange) == 0x410, "EVPRecorder.interactionRange");
+static_assert(offsetof(EVPRecorder, loopSource) == 0x418, "EVPRecorder.loopSource");
+static_assert(offsetof(EVPRecorder, responseSource) == 0x420, "EVPRecorder.responseSource");
+static_assert(offsetof(EVPRecorder, difficultyClips) == 0x428, "EVPRecorder.difficultyClips");
+static_assert(offsetof(EVPRecorder, locationAnswerClips) == 0x430, "EVPRecorder.locationAnswerClips");
+static_assert(offsetof(EVPRecorder, aboutAnswerClips) == 0x438, "EVPRecorder.aboutAnswerClips");
+static_assert(offsetof(EVPRecorder, deogenClips) == 0x440, "EVPRecorder.deogenClips");
+static_assert(offsetof(EVPRecorder, canvas) == 0x448, "EVPRecorder.canvas");
+static_assert(offsetof(EVPRecorder, fmText) == 0x450, "EVPRecorder.fmText");
+static_assert(offsetof(EVPRecorder, microphoneIcon) == 0x458, "EVPRecorder.microphoneIcon");
+static_assert(offsetof(EVPRecorder, ghostResponseIcon) == 0x460, "EVPRecorder.ghostResponseIcon");
+static_assert(offsetof(EVPRecorder, nothingDetectedIcon) == 0x468, "EVPRecorder.nothingDetectedIcon");
+static_assert(offsetof(EVPRecorder, iconOnColour) == 0x470, "EVPRecorder.iconOnColour");
+static_assert(offsetof(EVPRecorder, emissionMaxColour) == 0x478, "EVPRecorder.emissionMaxColour");
+static_assert(offsetof(EVPRecorder, field_488) == 0x488, "EVPRecorder.field_488");
+static_assert(offsetof(EVPRecorder, field_48c) == 0x48c, "EVPRecorder.field_48c");
+static_assert(offsetof(EVPRecorder, field_490) == 0x490, "EVPRecorder.field_490");
+static_assert(offsetof(EVPRecorder, field_494) == 0x494, "EVPRecorder.field_494");
+static_assert(offsetof(EVPRecorder, field_498) == 0x498, "EVPRecorder.field_498");
+static_assert(offsetof(EVPRecorder, field_49c) == 0x49c, "EVPRecorder.field_49c");
+static_assert(offsetof(EVPRecorder, field_4a0) == 0x4a0, "EVPRecorder.field_4a0");
+static_assert(offsetof(EVPRecorder, field_4a8) == 0x4a8, "EVPRecorder.field_4a8");
+static_assert(offsetof(EVPRecorder, field_4ac) == 0x4ac, "EVPRecorder.field_4ac");
+static_assert(offsetof(EVPRecorder, field_4b0) == 0x4b0, "EVPRecorder.field_4b0");
+static_assert(offsetof(EVPRecorder, field_4b4) == 0x4b4, "EVPRecorder.field_4b4");
+static_assert(offsetof(EVPRecorder, field_4b5) == 0x4b5, "EVPRecorder.field_4b5");
+static_assert(offsetof(EVPRecorder, field_4b8) == 0x4b8, "EVPRecorder.field_4b8");
+static_assert(offsetof(EVPRecorder, field_4c0) == 0x4c0, "EVPRecorder.field_4c0");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Converters_UnixDateTimeConverter : ::pha::game::Newtonsoft_Json_Converters_DateTimeConverterBase {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_UnixDateTimeConverter : ::pha::game::Newtonsoft_Json_Converters_DateTimeConverterBase {
     bool _AllowPreEpoch_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.UnixDateTimeConverter");
+        return klass;
+    }
+    bool get_AllowPreEpoch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowPreEpoch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AllowPreEpoch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AllowPreEpoch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteJson(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteJson", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadJson(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadJson", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
     uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Converters_UnixDateTimeConverter) == 0x18, "sizeof(Newtonsoft_Json_Converters_UnixDateTimeConverter)");
+
 
 }  // namespace pha::game

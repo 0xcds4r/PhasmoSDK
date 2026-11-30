@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,142 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataColumn;
-struct System_Data_DataColumnCollection;
-struct System_Data_DataTable;
-
-struct alignas(8) System_Data_Common_DbSchemaTable : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataTable* _dataTable;  // 0x10
-    ::pha::game::System_Data_DataColumnCollection* _columns;  // 0x18
-    Il2CppArray<::pha::game::System_Data_DataColumn*>* _columnCache;  // 0x20
+#pragma pack(push, 1)
+struct System_Data_Common_DbSchemaTable : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _dataTable;  // 0x10
+    Il2CppObject* _columns;  // 0x18
+    Il2CppObject* _columnCache;  // 0x20
     bool _returnProviderSpecificTypes;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.DbSchemaTable");
+        return klass;
+    }
+    Il2CppObject* get_ColumnName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ColumnName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_BaseServerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseServerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_BaseColumnName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseColumnName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_BaseTableName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseTableName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_BaseCatalogName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseCatalogName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_BaseSchemaName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseSchemaName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_IsAutoIncrement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAutoIncrement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_IsUnique() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUnique", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_IsKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_IsRowVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRowVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AllowDBNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowDBNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_IsExpression() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsExpression", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_IsHidden() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsHidden", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_IsLong() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLong", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CachedDataColumn(::pha::game::DbSchemaTable_ColumnEnum a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CachedDataColumn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CachedDataColumn(::pha::game::DbSchemaTable_ColumnEnum a0, ::pha::game::DbSchemaTable_ColumnEnum a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CachedDataColumn", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_DbSchemaTable) == 0x30, "sizeof(System_Data_Common_DbSchemaTable)");
+static_assert(offsetof(System_Data_Common_DbSchemaTable, _dataTable) == 0x10, "System_Data_Common_DbSchemaTable._dataTable");
+static_assert(offsetof(System_Data_Common_DbSchemaTable, _columns) == 0x18, "System_Data_Common_DbSchemaTable._columns");
+static_assert(offsetof(System_Data_Common_DbSchemaTable, _columnCache) == 0x20, "System_Data_Common_DbSchemaTable._columnCache");
+static_assert(offsetof(System_Data_Common_DbSchemaTable, _returnProviderSpecificTypes) == 0x28, "System_Data_Common_DbSchemaTable._returnProviderSpecificTypes");
 
 }  // namespace pha::game

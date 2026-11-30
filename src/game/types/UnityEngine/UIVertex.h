@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIVertex : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 position;  // 0x10
-    ::pha::unity::Vector3 normal;  // 0x1c
-    ::pha::unity::Vector4 tangent;  // 0x28
-    ::pha::unity::Color32 color;  // 0x38
-    ::pha::unity::Vector4 uv0;  // 0x3c
-    ::pha::unity::Vector4 uv1;  // 0x4c
-    ::pha::unity::Vector4 uv2;  // 0x5c
-    ::pha::unity::Vector4 uv3;  // 0x6c
-    uint8_t _tail_0x7c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIVertex {
+    Il2CppObject* position;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* normal;  // 0xc
+    uint8_t _pad_0x14[0x4];
+    Il2CppObject* tangent;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* color;  // 0x28
+    Il2CppObject* uv0() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    uint8_t _pad_0x30[0xc];
+    Il2CppObject* uv1;  // 0x3c
+    uint8_t _pad_0x44[0x8];
+    Il2CppObject* uv2;  // 0x4c
+    uint8_t _pad_0x54[0x8];
+    Il2CppObject* uv3;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIVertex");
+        return klass;
+    }
+    uint8_t _tail_0x64[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIVertex) == 0x80, "sizeof(UnityEngine_UIVertex)");
+static_assert(offsetof(UnityEngine_UIVertex, position) == 0x0, "UnityEngine_UIVertex.position");
+static_assert(offsetof(UnityEngine_UIVertex, normal) == 0xc, "UnityEngine_UIVertex.normal");
+static_assert(offsetof(UnityEngine_UIVertex, tangent) == 0x18, "UnityEngine_UIVertex.tangent");
+static_assert(offsetof(UnityEngine_UIVertex, color) == 0x28, "UnityEngine_UIVertex.color");
+static_assert(offsetof(UnityEngine_UIVertex, uv1) == 0x3c, "UnityEngine_UIVertex.uv1");
+static_assert(offsetof(UnityEngine_UIVertex, uv2) == 0x4c, "UnityEngine_UIVertex.uv2");
+static_assert(offsetof(UnityEngine_UIVertex, uv3) == 0x5c, "UnityEngine_UIVertex.uv3");
 
 }  // namespace pha::game

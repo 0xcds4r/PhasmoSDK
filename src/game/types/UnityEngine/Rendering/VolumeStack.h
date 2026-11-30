@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_Type__VolumeComponent_;
-struct System_ValueTuple_VolumeParameter__VolumeParameter_;
-
-struct alignas(8) UnityEngine_Rendering_VolumeStack : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_Type__VolumeComponent_* components;  // 0x10
-    Il2CppArray<::pha::game::System_ValueTuple_VolumeParameter__VolumeParameter_*>* defaultParameters;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_VolumeStack : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* components;  // 0x10
+    Il2CppObject* parameters;  // 0x18
     bool requiresReset;  // 0x20
-    uint8_t _tail_0x21[0x7];
+    bool requiresResetForAllProperties;  // 0x21
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.VolumeStack");
+        return klass;
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reload(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reload", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetComponent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetComponent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isValid(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isValid", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x22[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_VolumeStack) == 0x28, "sizeof(UnityEngine_Rendering_VolumeStack)");
+static_assert(offsetof(UnityEngine_Rendering_VolumeStack, components) == 0x10, "UnityEngine_Rendering_VolumeStack.components");
+static_assert(offsetof(UnityEngine_Rendering_VolumeStack, parameters) == 0x18, "UnityEngine_Rendering_VolumeStack.parameters");
+static_assert(offsetof(UnityEngine_Rendering_VolumeStack, requiresReset) == 0x20, "UnityEngine_Rendering_VolumeStack.requiresReset");
+static_assert(offsetof(UnityEngine_Rendering_VolumeStack, requiresResetForAllProperties) == 0x21, "UnityEngine_Rendering_VolumeStack.requiresResetForAllProperties");
 
 }  // namespace pha::game

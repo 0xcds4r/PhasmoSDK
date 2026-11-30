@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/DeltaStateEvent/_stateData_e__FixedBuffer.h"
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputEvent.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/FourCC.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,14 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_LowLevel_DeltaStateEvent {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputEvent baseEvent;  // 0x0
-    ::pha::game::UnityEngine_InputSystem_Utilities_FourCC stateFormat;  // 0x18
-    uint32_t stateOffset;  // 0x1c
-    ::pha::game::UnityEngine_InputSystem_LowLevel_DeltaStateEvent__stateData_e__FixedBuffer stateData;  // 0x20
-    uint8_t _tail_0x21[0x7];
+    Il2CppObject* baseEvent;  // 0x0
+    uint8_t _pad_0x8[0xc];
+    Il2CppObject* stateFormat;  // 0x14
+    uint32_t stateOffset() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    Il2CppObject* stateData;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.DeltaStateEvent");
+        return klass;
+    }
+    uint32_t get_deltaStateSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaStateSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    Il2CppObject* get_typeStatic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_typeStatic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ToEventPtr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToEventPtr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* From(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("From", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_DeltaStateEvent) == 0x28, "sizeof(UnityEngine_InputSystem_LowLevel_DeltaStateEvent)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_DeltaStateEvent, baseEvent) == 0x0, "UnityEngine_InputSystem_LowLevel_DeltaStateEvent.baseEvent");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_DeltaStateEvent, stateFormat) == 0x14, "UnityEngine_InputSystem_LowLevel_DeltaStateEvent.stateFormat");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_DeltaStateEvent, stateData) == 0x1c, "UnityEngine_InputSystem_LowLevel_DeltaStateEvent.stateData");
 
 }  // namespace pha::game

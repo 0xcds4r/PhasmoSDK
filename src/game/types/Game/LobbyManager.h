@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,120 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Components_UIButton;
 struct LobbyController;
 struct ServerListItem;
-struct System_Collections_Generic_List_RoomInfoWithDetails_;
-struct TMPro_TMP_Text;
-struct TMPro_TextMeshProUGUI;
 struct ThreeStateButton;
-struct UnityEngine_UI_Button;
 
+#pragma pack(push, 1)
 struct LobbyManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     ::pha::game::LobbyController* lobbyControl;  // 0x28
-    ::pha::game::TMPro_TextMeshProUGUI* populationText;  // 0x30
-    ::pha::game::TMPro_TextMeshProUGUI* crossPlayWarningText;  // 0x38
-    Il2CppArray<::pha::game::ServerListItem*>* allServerItems;  // 0x40
-    ::pha::game::TMPro_TMP_Text* regionText;  // 0x48
-    ::pha::game::UnityEngine_UI_Button* regionButton;  // 0x50
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIButton* createLobbyButton;  // 0x58
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIButton* joinPrivateLobbyButton;  // 0x60
-    ::pha::game::ThreeStateButton* customFilterButton;  // 0x68
-    ::pha::game::TMPro_TextMeshProUGUI* pageText;  // 0x70
-    ::pha::game::UnityEngine_UI_Button* leftButton;  // 0x78
-    ::pha::game::UnityEngine_UI_Button* rightButton;  // 0x80
-    ::pha::game::TMPro_TextMeshProUGUI* languageText;  // 0x88
-    ::pha::game::System_Collections_Generic_List_RoomInfoWithDetails_* allRoomsList;  // 0x90
-    int32_t languageValue;  // 0x98
-    int32_t pageIndex;  // 0x9c
-    bool hasPlayed;  // 0xa0
+    Il2CppObject* populationText;  // 0x30
+    Il2CppObject* crossPlayWarningText;  // 0x38
+    ::pha::game::ServerListItem* allServerItems;  // 0x40
+    Il2CppObject* regionText;  // 0x48
+    Il2CppObject* regionButton;  // 0x50
+    Il2CppObject* createLobbyButton;  // 0x58
+    Il2CppObject* joinPrivateLobbyButton;  // 0x60
+    ::pha::game::ThreeStateButton* customFilterPlaystyleCasual;  // 0x68
+    ::pha::game::ThreeStateButton* customFilterPlaystyleHardcore;  // 0x70
+    ::pha::game::ThreeStateButton* customFilterPlaystyleRoleplay;  // 0x78
+    ::pha::game::ThreeStateButton* customFilterDifficultyDefault;  // 0x80
+    ::pha::game::ThreeStateButton* customFilterDifficultyCustom;  // 0x88
+    ::pha::game::ThreeStateButton* customFilterDifficultyChallenge;  // 0x90
+    ::pha::game::ThreeStateButton* customFilterRequirementsVr;  // 0x98
+    ::pha::game::ThreeStateButton* customFilterRequirementsMicrophone;  // 0xa0
+    Il2CppObject* pageText;  // 0xa8
+    Il2CppObject* leftButton;  // 0xb0
+    Il2CppObject* rightButton;  // 0xb8
+    Il2CppObject* languageText;  // 0xc0
+    Il2CppObject* field_c8;  // 0xc8
+    int32_t field_d0;  // 0xd0
+    int32_t field_d4;  // 0xd4
+    bool hasPlayed;  // 0xd8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LobbyManager");
         return klass;
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void JoinServer(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("JoinServer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ChangeRegion(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeRegion", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ApplyFilters() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyFilters", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RefreshList() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RefreshList", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void NextPage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("NextPage", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PreviousPage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PreviousPage", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetPageText(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPageText", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetCurrentRoomList() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentRoomList", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* Filter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Filter", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void EnableUiNavigation(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnableUiNavigation", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void LanguageChangeValue(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("LanguageChangeValue", 1);
@@ -151,29 +71,15 @@ struct LobbyManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this, a0);
     }
-    bool IsCustomDifficulty(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsCustomDifficulty", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    Il2CppString* GetRegionString() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetRegionString", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetLanguageText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetLanguageText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
     void OnConnectedToMaster() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnConnectedToMaster", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyFilters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyFilters", 0);
         if (!method) {
             return;
         }
@@ -186,12 +92,47 @@ struct LobbyManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void OnRoomListUpdate(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomListUpdate", 1);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void JoinServer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("JoinServer", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void PreviousPage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreviousPage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void NextPage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextPage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ChangeRegion(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeRegion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RefreshList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshList", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void OnDisconnected(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
@@ -200,8 +141,30 @@ struct LobbyManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0xa1[0x7];
+    void OnRoomListUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomListUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsCustomDifficulty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCustomDifficulty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    uint8_t _tail_0xd9[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LobbyManager, lobbyControl) == 0x28, "LobbyManager.lobbyControl");
 static_assert(offsetof(LobbyManager, populationText) == 0x30, "LobbyManager.populationText");
@@ -211,15 +174,21 @@ static_assert(offsetof(LobbyManager, regionText) == 0x48, "LobbyManager.regionTe
 static_assert(offsetof(LobbyManager, regionButton) == 0x50, "LobbyManager.regionButton");
 static_assert(offsetof(LobbyManager, createLobbyButton) == 0x58, "LobbyManager.createLobbyButton");
 static_assert(offsetof(LobbyManager, joinPrivateLobbyButton) == 0x60, "LobbyManager.joinPrivateLobbyButton");
-static_assert(offsetof(LobbyManager, customFilterButton) == 0x68, "LobbyManager.customFilterButton");
-static_assert(offsetof(LobbyManager, pageText) == 0x70, "LobbyManager.pageText");
-static_assert(offsetof(LobbyManager, leftButton) == 0x78, "LobbyManager.leftButton");
-static_assert(offsetof(LobbyManager, rightButton) == 0x80, "LobbyManager.rightButton");
-static_assert(offsetof(LobbyManager, languageText) == 0x88, "LobbyManager.languageText");
-static_assert(offsetof(LobbyManager, allRoomsList) == 0x90, "LobbyManager.allRoomsList");
-static_assert(offsetof(LobbyManager, languageValue) == 0x98, "LobbyManager.languageValue");
-static_assert(offsetof(LobbyManager, pageIndex) == 0x9c, "LobbyManager.pageIndex");
-static_assert(offsetof(LobbyManager, hasPlayed) == 0xa0, "LobbyManager.hasPlayed");
-static_assert(sizeof(LobbyManager) == 0xa8, "sizeof(LobbyManager)");
+static_assert(offsetof(LobbyManager, customFilterPlaystyleCasual) == 0x68, "LobbyManager.customFilterPlaystyleCasual");
+static_assert(offsetof(LobbyManager, customFilterPlaystyleHardcore) == 0x70, "LobbyManager.customFilterPlaystyleHardcore");
+static_assert(offsetof(LobbyManager, customFilterPlaystyleRoleplay) == 0x78, "LobbyManager.customFilterPlaystyleRoleplay");
+static_assert(offsetof(LobbyManager, customFilterDifficultyDefault) == 0x80, "LobbyManager.customFilterDifficultyDefault");
+static_assert(offsetof(LobbyManager, customFilterDifficultyCustom) == 0x88, "LobbyManager.customFilterDifficultyCustom");
+static_assert(offsetof(LobbyManager, customFilterDifficultyChallenge) == 0x90, "LobbyManager.customFilterDifficultyChallenge");
+static_assert(offsetof(LobbyManager, customFilterRequirementsVr) == 0x98, "LobbyManager.customFilterRequirementsVr");
+static_assert(offsetof(LobbyManager, customFilterRequirementsMicrophone) == 0xa0, "LobbyManager.customFilterRequirementsMicrophone");
+static_assert(offsetof(LobbyManager, pageText) == 0xa8, "LobbyManager.pageText");
+static_assert(offsetof(LobbyManager, leftButton) == 0xb0, "LobbyManager.leftButton");
+static_assert(offsetof(LobbyManager, rightButton) == 0xb8, "LobbyManager.rightButton");
+static_assert(offsetof(LobbyManager, languageText) == 0xc0, "LobbyManager.languageText");
+static_assert(offsetof(LobbyManager, field_c8) == 0xc8, "LobbyManager.field_c8");
+static_assert(offsetof(LobbyManager, field_d0) == 0xd0, "LobbyManager.field_d0");
+static_assert(offsetof(LobbyManager, field_d4) == 0xd4, "LobbyManager.field_d4");
+static_assert(offsetof(LobbyManager, hasPlayed) == 0xd8, "LobbyManager.hasPlayed");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,36 +28,185 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Specialized_NameValueCollection;
-struct System_IO_Stream;
-struct System_Net_CookieCollection;
-struct System_Net_HttpListenerContext;
-struct System_Net_WebHeaderCollection;
-struct System_Uri;
-struct System_Version;
+struct Stream;
 
-struct alignas(8) System_Net_HttpListenerRequest : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* accept_types;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_HttpListenerRequest : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* accept_types;  // 0x10
     int64_t content_length;  // 0x18
     bool cl_set;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_Net_CookieCollection* cookies;  // 0x28
-    ::pha::game::System_Net_WebHeaderCollection* headers;  // 0x30
-    ::pha::il2cpp::Il2CppString* method;  // 0x38
-    ::pha::game::System_IO_Stream* input_stream;  // 0x40
-    ::pha::game::System_Version* version;  // 0x48
-    ::pha::game::System_Collections_Specialized_NameValueCollection* query_string;  // 0x50
-    ::pha::il2cpp::Il2CppString* raw_url;  // 0x58
-    ::pha::game::System_Uri* url;  // 0x60
-    ::pha::game::System_Uri* referrer;  // 0x68
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* user_languages;  // 0x70
-    ::pha::game::System_Net_HttpListenerContext* context;  // 0x78
+    Il2CppObject* cookies;  // 0x28
+    Il2CppObject* headers;  // 0x30
+    Il2CppString* method;  // 0x38
+    ::pha::game::Stream* input_stream;  // 0x40
+    Il2CppObject* version;  // 0x48
+    Il2CppObject* query_string;  // 0x50
+    Il2CppString* raw_url;  // 0x58
+    Il2CppObject* url;  // 0x60
+    Il2CppObject* referrer;  // 0x68
+    Il2CppString* user_languages;  // 0x70
+    Il2CppObject* context;  // 0x78
     bool is_chunked;  // 0x80
     bool ka_set;  // 0x81
     bool keep_alive;  // 0x82
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.HttpListenerRequest");
+        return klass;
+    }
+    void SetRequestLine(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRequestLine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CreateQueryString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateQueryString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool MaybeUri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaybeUri", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPredefinedScheme(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPredefinedScheme", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool FinishInitialization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishInitialization", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppString* Unquote(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unquote", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void AddHeader(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddHeader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool FlushInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasEntityBody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasEntityBody", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Headers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Headers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::Stream* get_InputStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InputStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    bool get_IsSecureConnection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSecureConnection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_KeepAlive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeepAlive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_LocalEndPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalEndPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ProtocolVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProtocolVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_QueryString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QueryString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Url() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Url", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_UserHostAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserHostAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_UserHostName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserHostName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x83[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_HttpListenerRequest) == 0x88, "sizeof(System_Net_HttpListenerRequest)");
+static_assert(offsetof(System_Net_HttpListenerRequest, accept_types) == 0x10, "System_Net_HttpListenerRequest.accept_types");
+static_assert(offsetof(System_Net_HttpListenerRequest, content_length) == 0x18, "System_Net_HttpListenerRequest.content_length");
+static_assert(offsetof(System_Net_HttpListenerRequest, cl_set) == 0x20, "System_Net_HttpListenerRequest.cl_set");
+static_assert(offsetof(System_Net_HttpListenerRequest, cookies) == 0x28, "System_Net_HttpListenerRequest.cookies");
+static_assert(offsetof(System_Net_HttpListenerRequest, headers) == 0x30, "System_Net_HttpListenerRequest.headers");
+static_assert(offsetof(System_Net_HttpListenerRequest, method) == 0x38, "System_Net_HttpListenerRequest.method");
+static_assert(offsetof(System_Net_HttpListenerRequest, input_stream) == 0x40, "System_Net_HttpListenerRequest.input_stream");
+static_assert(offsetof(System_Net_HttpListenerRequest, version) == 0x48, "System_Net_HttpListenerRequest.version");
+static_assert(offsetof(System_Net_HttpListenerRequest, query_string) == 0x50, "System_Net_HttpListenerRequest.query_string");
+static_assert(offsetof(System_Net_HttpListenerRequest, raw_url) == 0x58, "System_Net_HttpListenerRequest.raw_url");
+static_assert(offsetof(System_Net_HttpListenerRequest, url) == 0x60, "System_Net_HttpListenerRequest.url");
+static_assert(offsetof(System_Net_HttpListenerRequest, referrer) == 0x68, "System_Net_HttpListenerRequest.referrer");
+static_assert(offsetof(System_Net_HttpListenerRequest, user_languages) == 0x70, "System_Net_HttpListenerRequest.user_languages");
+static_assert(offsetof(System_Net_HttpListenerRequest, context) == 0x78, "System_Net_HttpListenerRequest.context");
+static_assert(offsetof(System_Net_HttpListenerRequest, is_chunked) == 0x80, "System_Net_HttpListenerRequest.is_chunked");
+static_assert(offsetof(System_Net_HttpListenerRequest, ka_set) == 0x81, "System_Net_HttpListenerRequest.ka_set");
+static_assert(offsetof(System_Net_HttpListenerRequest, keep_alive) == 0x82, "System_Net_HttpListenerRequest.keep_alive");
 
 }  // namespace pha::game

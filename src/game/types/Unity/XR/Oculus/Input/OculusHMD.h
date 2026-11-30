@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,37 +30,367 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_IntegerControl;
-struct UnityEngine_InputSystem_Controls_QuaternionControl;
-struct UnityEngine_InputSystem_Controls_Vector3Control;
-
-struct alignas(8) Unity_XR_Oculus_Input_OculusHMD : ::pha::game::UnityEngine_InputSystem_XR_XRHMD {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _userPresence_k__BackingField;  // 0x258
-    ::pha::game::UnityEngine_InputSystem_Controls_IntegerControl* _trackingState_k__BackingField;  // 0x260
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _isTracked_k__BackingField;  // 0x268
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _devicePosition_k__BackingField;  // 0x270
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _deviceRotation_k__BackingField;  // 0x278
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _deviceAngularVelocity_k__BackingField;  // 0x280
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _deviceAcceleration_k__BackingField;  // 0x288
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _deviceAngularAcceleration_k__BackingField;  // 0x290
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _leftEyePosition_k__BackingField;  // 0x298
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _leftEyeRotation_k__BackingField;  // 0x2a0
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _leftEyeAngularVelocity_k__BackingField;  // 0x2a8
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _leftEyeAcceleration_k__BackingField;  // 0x2b0
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _leftEyeAngularAcceleration_k__BackingField;  // 0x2b8
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _rightEyePosition_k__BackingField;  // 0x2c0
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _rightEyeRotation_k__BackingField;  // 0x2c8
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _rightEyeAngularVelocity_k__BackingField;  // 0x2d0
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _rightEyeAcceleration_k__BackingField;  // 0x2d8
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _rightEyeAngularAcceleration_k__BackingField;  // 0x2e0
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _centerEyePosition_k__BackingField;  // 0x2e8
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _centerEyeRotation_k__BackingField;  // 0x2f0
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _centerEyeAngularVelocity_k__BackingField;  // 0x2f8
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _centerEyeAcceleration_k__BackingField;  // 0x300
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _centerEyeAngularAcceleration_k__BackingField;  // 0x308
+#pragma pack(push, 1)
+struct Unity_XR_Oculus_Input_OculusHMD : ::pha::game::UnityEngine_InputSystem_XR_XRHMD {
+    Il2CppObject* _userPresence_k__BackingField;  // 0x1e0
+    Il2CppObject* _trackingState_k__BackingField;  // 0x1e8
+    Il2CppObject* _isTracked_k__BackingField;  // 0x1f0
+    Il2CppObject* _devicePosition_k__BackingField;  // 0x1f8
+    Il2CppObject* _deviceRotation_k__BackingField;  // 0x200
+    Il2CppObject* _deviceAngularVelocity_k__BackingField;  // 0x208
+    Il2CppObject* _deviceAcceleration_k__BackingField;  // 0x210
+    Il2CppObject* _deviceAngularAcceleration_k__BackingField;  // 0x218
+    Il2CppObject* _leftEyePosition_k__BackingField;  // 0x220
+    Il2CppObject* _leftEyeRotation_k__BackingField;  // 0x228
+    Il2CppObject* _leftEyeAngularVelocity_k__BackingField;  // 0x230
+    Il2CppObject* _leftEyeAcceleration_k__BackingField;  // 0x238
+    Il2CppObject* _leftEyeAngularAcceleration_k__BackingField;  // 0x240
+    Il2CppObject* _rightEyePosition_k__BackingField;  // 0x248
+    Il2CppObject* _rightEyeRotation_k__BackingField;  // 0x250
+    Il2CppObject* _rightEyeAngularVelocity_k__BackingField;  // 0x258
+    Il2CppObject* _rightEyeAcceleration_k__BackingField;  // 0x260
+    Il2CppObject* _rightEyeAngularAcceleration_k__BackingField;  // 0x268
+    Il2CppObject* _centerEyePosition_k__BackingField;  // 0x270
+    Il2CppObject* _centerEyeRotation_k__BackingField;  // 0x278
+    Il2CppObject* _centerEyeAngularVelocity_k__BackingField;  // 0x280
+    Il2CppObject* _centerEyeAcceleration_k__BackingField;  // 0x288
+    Il2CppObject* _centerEyeAngularAcceleration_k__BackingField;  // 0x290
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.Oculus.Input.OculusHMD");
+        return klass;
+    }
+    Il2CppObject* get_userPresence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_userPresence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_userPresence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_userPresence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackingState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackingState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackingState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackingState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_isTracked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTracked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_isTracked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTracked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_devicePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_devicePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_devicePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_devicePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceAngularVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceAngularVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceAngularVelocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceAngularVelocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceAcceleration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceAcceleration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceAcceleration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceAcceleration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceAngularAcceleration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceAngularAcceleration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceAngularAcceleration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceAngularAcceleration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_leftEyePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftEyePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftEyePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftEyePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_leftEyeRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftEyeRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftEyeRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftEyeRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_leftEyeAngularVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftEyeAngularVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftEyeAngularVelocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftEyeAngularVelocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_leftEyeAcceleration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftEyeAcceleration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftEyeAcceleration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftEyeAcceleration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_leftEyeAngularAcceleration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftEyeAngularAcceleration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftEyeAngularAcceleration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftEyeAngularAcceleration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightEyePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightEyePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightEyePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightEyePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightEyeRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightEyeRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightEyeRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightEyeRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightEyeAngularVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightEyeAngularVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightEyeAngularVelocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightEyeAngularVelocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightEyeAcceleration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightEyeAcceleration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightEyeAcceleration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightEyeAcceleration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightEyeAngularAcceleration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightEyeAngularAcceleration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightEyeAngularAcceleration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightEyeAngularAcceleration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_centerEyePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_centerEyePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_centerEyePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_centerEyePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_centerEyeRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_centerEyeRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_centerEyeRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_centerEyeRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_centerEyeAngularVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_centerEyeAngularVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_centerEyeAngularVelocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_centerEyeAngularVelocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_centerEyeAcceleration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_centerEyeAcceleration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_centerEyeAcceleration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_centerEyeAcceleration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_centerEyeAngularAcceleration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_centerEyeAngularAcceleration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_centerEyeAngularAcceleration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_centerEyeAngularAcceleration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_Oculus_Input_OculusHMD) == 0x310, "sizeof(Unity_XR_Oculus_Input_OculusHMD)");
+
 
 }  // namespace pha::game

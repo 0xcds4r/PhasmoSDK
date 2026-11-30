@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Sockets_LingerOption : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_Sockets_LingerOption : ::pha::il2cpp::Il2CppObject {
     bool enabled;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t lingerTime;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Sockets.LingerOption");
+        return klass;
+    }
+    void set_Enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_LingerTime(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LingerTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Sockets_LingerOption) == 0x18, "sizeof(System_Net_Sockets_LingerOption)");
+static_assert(offsetof(System_Net_Sockets_LingerOption, enabled) == 0x10, "System_Net_Sockets_LingerOption.enabled");
+static_assert(offsetof(System_Net_Sockets_LingerOption, lingerTime) == 0x14, "System_Net_Sockets_LingerOption.lingerTime");
 
 }  // namespace pha::game

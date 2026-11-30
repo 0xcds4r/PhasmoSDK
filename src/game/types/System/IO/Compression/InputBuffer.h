@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_InputBuffer : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* _buffer;  // 0x10
+#pragma pack(push, 1)
+struct System_IO_Compression_InputBuffer : ::pha::il2cpp::Il2CppObject {
+    uint8_t _buffer;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t _start;  // 0x18
     int32_t _end;  // 0x1c
     uint32_t _bitBuffer;  // 0x20
     int32_t _bitsInBuffer;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.InputBuffer");
+        return klass;
+    }
+    int32_t get_AvailableBits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AvailableBits", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_AvailableBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AvailableBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool EnsureBitsAvailable(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureBitsAvailable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    uint32_t TryLoad16Bits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryLoad16Bits", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    uint32_t GetBitMask(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBitMask", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    int32_t GetBits(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBits", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t CopyTo(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    bool NeedsInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NeedsInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetInput(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInput", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SkipBits(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipBits", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SkipToByteBoundary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipToByteBoundary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_InputBuffer) == 0x28, "sizeof(System_IO_Compression_InputBuffer)");
+static_assert(offsetof(System_IO_Compression_InputBuffer, _buffer) == 0x10, "System_IO_Compression_InputBuffer._buffer");
+static_assert(offsetof(System_IO_Compression_InputBuffer, _start) == 0x18, "System_IO_Compression_InputBuffer._start");
+static_assert(offsetof(System_IO_Compression_InputBuffer, _end) == 0x1c, "System_IO_Compression_InputBuffer._end");
+static_assert(offsetof(System_IO_Compression_InputBuffer, _bitBuffer) == 0x20, "System_IO_Compression_InputBuffer._bitBuffer");
+static_assert(offsetof(System_IO_Compression_InputBuffer, _bitsInBuffer) == 0x24, "System_IO_Compression_InputBuffer._bitsInBuffer");
 
 }  // namespace pha::game

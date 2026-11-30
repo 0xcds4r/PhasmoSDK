@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_CallbackMsg_t : ::pha::il2cpp::Il2CppObject {
-    int32_t m_hSteamUser;  // 0x10
-    int32_t m_iCallback;  // 0x14
-    intptr_t m_pubParam;  // 0x18
-    int32_t m_cubParam;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct Steamworks_CallbackMsg_t {
+    int32_t m_hSteamUser;  // 0x0
+    int32_t m_iCallback;  // 0x4
+    Il2CppObject* m_pubParam;  // 0x8
+    int32_t m_cubParam;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.CallbackMsg_t");
+        return klass;
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_CallbackMsg_t) == 0x28, "sizeof(Steamworks_CallbackMsg_t)");
+static_assert(offsetof(Steamworks_CallbackMsg_t, m_hSteamUser) == 0x0, "Steamworks_CallbackMsg_t.m_hSteamUser");
+static_assert(offsetof(Steamworks_CallbackMsg_t, m_iCallback) == 0x4, "Steamworks_CallbackMsg_t.m_iCallback");
+static_assert(offsetof(Steamworks_CallbackMsg_t, m_pubParam) == 0x8, "Steamworks_CallbackMsg_t.m_pubParam");
+static_assert(offsetof(Steamworks_CallbackMsg_t, m_cubParam) == 0x10, "Steamworks_CallbackMsg_t.m_cubParam");
 
 }  // namespace pha::game

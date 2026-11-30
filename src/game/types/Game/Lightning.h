@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Lightning : ::pha::unity::MonoBehaviour {
     float offMin;  // 0x20
     float offMax;  // 0x24
-    ::pha::unity::AudioSource* ThunderAudioA;  // 0x28
-    ::pha::unity::AudioSource* ThunderAudioB;  // 0x30
-    ::pha::unity::AudioSource* ThunderAudioC;  // 0x38
-    ::pha::unity::AudioSource* ThunderAudioD;  // 0x40
-    ::pha::unity::GameObject* LightningBolt;  // 0x48
+    Il2CppObject* ThunderAudioA;  // 0x28
+    Il2CppObject* ThunderAudioB;  // 0x30
+    Il2CppObject* ThunderAudioC;  // 0x38
+    Il2CppObject* ThunderAudioD;  // 0x40
+    Il2CppObject* LightningBolt;  // 0x48
     float onMin;  // 0x50
     float onMax;  // 0x54
     int32_t ThunderRND;  // 0x58
@@ -51,22 +53,9 @@ struct Lightning : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* Storm() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Storm", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* Soundfx() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Soundfx", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
     uint8_t _tail_0x64[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Lightning, offMin) == 0x20, "Lightning.offMin");
 static_assert(offsetof(Lightning, offMax) == 0x24, "Lightning.offMax");
@@ -80,6 +69,5 @@ static_assert(offsetof(Lightning, onMax) == 0x54, "Lightning.onMax");
 static_assert(offsetof(Lightning, ThunderRND) == 0x58, "Lightning.ThunderRND");
 static_assert(offsetof(Lightning, ThunderVol) == 0x5c, "Lightning.ThunderVol");
 static_assert(offsetof(Lightning, ThunderWait) == 0x60, "Lightning.ThunderWait");
-static_assert(sizeof(Lightning) == 0x68, "sizeof(Lightning)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,27 +29,52 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Evidence;
+struct MediaValues;
+struct Prop;
 
+#pragma pack(push, 1)
 struct EMF : ::pha::unity::MonoBehaviour {
-    ::pha::game::Evidence* emfEvidence;  // 0x20
-    int32_t strength;  // 0x28
-    int32_t strengthOffset;  // 0x2c
-    int32_t type;  // 0x30
-    int32_t emfInteractionType;  // 0x34
-    float timerUntilDeath;  // 0x38
+    ::pha::game::Evidence* evidenceComponent;  // 0x20
+    int32_t field_28;  // 0x28
+    int32_t field_2c;  // 0x2c
+    ::pha::game::EMF_Type field_30;  // 0x30
+    uint8_t _pad_0x34[0x4];
+    ::pha::game::MediaValues* interactionVideoValue;  // 0x38
+    ::pha::game::MediaValues* interactionPhotoValue;  // 0x40
+    ::pha::game::MediaValues* lightSwitchValue;  // 0x48
+    ::pha::game::MediaValues* doorValue;  // 0x50
+    ::pha::game::MediaValues* objectMovedVideoValue;  // 0x58
+    ::pha::game::MediaValues* objectMovedPhotoValue;  // 0x60
+    ::pha::game::MediaValues* objectMovedPhotoVideoValue;  // 0x68
+    ::pha::game::MediaValues* fireExtinguishValue;  // 0x70
+    ::pha::game::MediaValues* fireIgniteValue;  // 0x78
+    ::pha::game::MediaValues* radioValue;  // 0x80
+    ::pha::game::MediaValues* phoneValue;  // 0x88
+    ::pha::game::MediaValues* rockingChairValue;  // 0x90
+    ::pha::game::MediaValues* sinkValue;  // 0x98
+    ::pha::game::MediaValues* showerValue;  // 0xa0
+    ::pha::game::MediaValues* campingStoveValue;  // 0xa8
+    ::pha::game::MediaValues* bearTrapValue;  // 0xb0
+    ::pha::game::MediaValues* wallCrucifixValue;  // 0xb8
+    ::pha::game::MediaValues* breakerSwitchValue;  // 0xc0
+    Il2CppObject* field_c8;  // 0xc8
+    float field_cc() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xcc, sizeof(value)); return value; }
+    float field_d0;  // 0xd0
+    uint8_t _pad_0xd4[0x4];
+    ::pha::game::Prop* field_d8;  // 0xd8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EMF");
         return klass;
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void SetParentProp(::pha::game::Prop* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParentProp", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
@@ -61,22 +87,54 @@ struct EMF : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void SetType(::pha::game::EMF_Type a0, int32_t a1, ::pha::game::EMF_EMFInteractionType a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetType", 3);
+    void SetType(::pha::game::EMF_Type a0, int32_t a1, Il2CppObject* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetType", 4);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1, a2);
+        method.Invoke<void>(this, a0, a1, a2, a3);
     }
-    uint8_t _tail_0x3c[0x4];
+    void SetTimerUntilDeath(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTimerUntilDeath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(EMF, emfEvidence) == 0x20, "EMF.emfEvidence");
-static_assert(offsetof(EMF, strength) == 0x28, "EMF.strength");
-static_assert(offsetof(EMF, strengthOffset) == 0x2c, "EMF.strengthOffset");
-static_assert(offsetof(EMF, type) == 0x30, "EMF.type");
-static_assert(offsetof(EMF, emfInteractionType) == 0x34, "EMF.emfInteractionType");
-static_assert(offsetof(EMF, timerUntilDeath) == 0x38, "EMF.timerUntilDeath");
-static_assert(sizeof(EMF) == 0x40, "sizeof(EMF)");
+static_assert(offsetof(EMF, evidenceComponent) == 0x20, "EMF.evidenceComponent");
+static_assert(offsetof(EMF, field_28) == 0x28, "EMF.field_28");
+static_assert(offsetof(EMF, field_2c) == 0x2c, "EMF.field_2c");
+static_assert(offsetof(EMF, field_30) == 0x30, "EMF.field_30");
+static_assert(offsetof(EMF, interactionVideoValue) == 0x38, "EMF.interactionVideoValue");
+static_assert(offsetof(EMF, interactionPhotoValue) == 0x40, "EMF.interactionPhotoValue");
+static_assert(offsetof(EMF, lightSwitchValue) == 0x48, "EMF.lightSwitchValue");
+static_assert(offsetof(EMF, doorValue) == 0x50, "EMF.doorValue");
+static_assert(offsetof(EMF, objectMovedVideoValue) == 0x58, "EMF.objectMovedVideoValue");
+static_assert(offsetof(EMF, objectMovedPhotoValue) == 0x60, "EMF.objectMovedPhotoValue");
+static_assert(offsetof(EMF, objectMovedPhotoVideoValue) == 0x68, "EMF.objectMovedPhotoVideoValue");
+static_assert(offsetof(EMF, fireExtinguishValue) == 0x70, "EMF.fireExtinguishValue");
+static_assert(offsetof(EMF, fireIgniteValue) == 0x78, "EMF.fireIgniteValue");
+static_assert(offsetof(EMF, radioValue) == 0x80, "EMF.radioValue");
+static_assert(offsetof(EMF, phoneValue) == 0x88, "EMF.phoneValue");
+static_assert(offsetof(EMF, rockingChairValue) == 0x90, "EMF.rockingChairValue");
+static_assert(offsetof(EMF, sinkValue) == 0x98, "EMF.sinkValue");
+static_assert(offsetof(EMF, showerValue) == 0xa0, "EMF.showerValue");
+static_assert(offsetof(EMF, campingStoveValue) == 0xa8, "EMF.campingStoveValue");
+static_assert(offsetof(EMF, bearTrapValue) == 0xb0, "EMF.bearTrapValue");
+static_assert(offsetof(EMF, wallCrucifixValue) == 0xb8, "EMF.wallCrucifixValue");
+static_assert(offsetof(EMF, breakerSwitchValue) == 0xc0, "EMF.breakerSwitchValue");
+static_assert(offsetof(EMF, field_c8) == 0xc8, "EMF.field_c8");
+static_assert(offsetof(EMF, field_d0) == 0xd0, "EMF.field_d0");
+static_assert(offsetof(EMF, field_d8) == 0xd8, "EMF.field_d8");
 
 }  // namespace pha::game

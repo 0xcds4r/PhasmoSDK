@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Task_;
-
-struct alignas(8) VIVE_OpenXR_CompositionLayer_TaskPool : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_Task_* pool;  // 0x10
+#pragma pack(push, 1)
+struct VIVE_OpenXR_CompositionLayer_TaskPool : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* pool;  // 0x10
     int32_t index;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.CompositionLayer.TaskPool");
+        return klass;
+    }
+    int32_t Next(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Next", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Lock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Lock", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Release(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_CompositionLayer_TaskPool) == 0x20, "sizeof(VIVE_OpenXR_CompositionLayer_TaskPool)");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_TaskPool, pool) == 0x10, "VIVE_OpenXR_CompositionLayer_TaskPool.pool");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_TaskPool, index) == 0x18, "VIVE_OpenXR_CompositionLayer_TaskPool.index");
 
 }  // namespace pha::game

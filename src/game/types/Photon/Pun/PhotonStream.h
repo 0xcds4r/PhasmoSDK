@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,170 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_object_;
+struct Player;
 
-struct alignas(8) Photon_Pun_PhotonStream : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_object_* writeData;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* readData;  // 0x18
+#pragma pack(push, 1)
+struct Photon_Pun_PhotonStream : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* writeData;  // 0x10
+    Il2CppObject* readData;  // 0x18
     int32_t currentItem;  // 0x20
-    bool _IsWriting_k__BackingField;  // 0x24
-    uint8_t _tail_0x25[0x3];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.PhotonStream");
+        return klass;
+    }
+    bool get_IsWriting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsWriting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsWriting(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsWriting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsReading() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReading", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SetReadStream(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetReadStream", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetWriteStream(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWriteStream", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetWriteStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWriteStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ResetWriteStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetWriteStream", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReceiveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* PeekNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PeekNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SendNext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendNext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CopyToListAndClear(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyToListAndClear", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* ToArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Serialize(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Serialize", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Serialize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Serialize", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Serialize(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Serialize", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Serialize(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Serialize", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Serialize(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Serialize", {"System.Int16"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Serialize(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Serialize", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Serialize(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Serialize", {"Player"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Serialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Serialize", {"UnityEngine.Vector3"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_PhotonStream) == 0x28, "sizeof(Photon_Pun_PhotonStream)");
+static_assert(offsetof(Photon_Pun_PhotonStream, writeData) == 0x10, "Photon_Pun_PhotonStream.writeData");
+static_assert(offsetof(Photon_Pun_PhotonStream, readData) == 0x18, "Photon_Pun_PhotonStream.readData");
+static_assert(offsetof(Photon_Pun_PhotonStream, currentItem) == 0x20, "Photon_Pun_PhotonStream.currentItem");
 
 }  // namespace pha::game

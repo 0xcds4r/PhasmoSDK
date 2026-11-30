@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_RemoteConfig_ConfigManagerImpl;
-
-struct alignas(8) Unity_Services_RemoteConfig_RemoteConfigService : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_RemoteConfig_ConfigManagerImpl* _configManagerImpl;  // 0x10
-    ::pha::il2cpp::Il2CppString* _lastToken;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_RemoteConfig_RemoteConfigService : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _configManagerImpl;  // 0x10
+    Il2CppString* _lastToken;  // 0x18
     bool _autoLoadEnvironment;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.RemoteConfig.RemoteConfigService");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_ConfigManagerImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConfigManagerImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_FetchCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_FetchCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_FetchCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_FetchCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_appConfig() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_appConfig", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_RemoteConfig_RemoteConfigService) == 0x28, "sizeof(Unity_Services_RemoteConfig_RemoteConfigService)");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigService, _configManagerImpl) == 0x10, "Unity_Services_RemoteConfig_RemoteConfigService._configManagerImpl");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigService, _lastToken) == 0x18, "Unity_Services_RemoteConfig_RemoteConfigService._lastToken");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigService, _autoLoadEnvironment) == 0x20, "Unity_Services_RemoteConfig_RemoteConfigService._autoLoadEnvironment");
 
 }  // namespace pha::game

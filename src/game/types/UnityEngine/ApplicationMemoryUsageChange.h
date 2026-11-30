@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ApplicationMemoryUsageChange : ::pha::il2cpp::Il2CppObject {
-    int32_t _memoryUsage_k__BackingField;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_ApplicationMemoryUsageChange {
+    Il2CppObject* _memoryUsage_k__BackingField;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ApplicationMemoryUsageChange");
+        return klass;
+    }
+    void set_memoryUsage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_memoryUsage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ApplicationMemoryUsageChange) == 0x18, "sizeof(UnityEngine_ApplicationMemoryUsageChange)");
+
 
 }  // namespace pha::game

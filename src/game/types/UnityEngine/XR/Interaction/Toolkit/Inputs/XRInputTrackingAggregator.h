@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,87 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputTrackingAggregator : ::pha::il2cpp::Il2CppObject {
-};
+struct EyeGazeInteraction_EyeGazeDevice;
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputTrackingAggregator) == 0x10, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputTrackingAggregator)");
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputTrackingAggregator : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.XRInputTrackingAggregator");
+        return klass;
+    }
+    static Il2CppObject* GetHMDStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHMDStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetEyeGazeStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEyeGazeStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetLeftControllerStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeftControllerStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetRightControllerStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRightControllerStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetLeftTrackedHandStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeftTrackedHandStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetRightTrackedHandStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRightTrackedHandStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetLeftMetaAimHandStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeftMetaAimHandStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetRightMetaAimHandStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRightMetaAimHandStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool TryGetDeviceWithExactCharacteristics(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetDeviceWithExactCharacteristics", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* GetTrackingStatus(::pha::game::EyeGazeInteraction_EyeGazeDevice* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetTrackingStatus", {"EyeGazeInteraction.EyeGazeDevice"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

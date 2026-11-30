@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AzureSky_AzureCelestialBody : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Transform* transform;  // 0x10
-    int32_t type;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureCelestialBody : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* transform;  // 0x10
+    ::pha::game::AzureCelestialBody_Type type;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::unity::Behaviour* behaviour;  // 0x20
+    Il2CppObject* behaviour;  // 0x20
     float distance;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureCelestialBody");
+        return klass;
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureCelestialBody) == 0x30, "sizeof(UnityEngine_AzureSky_AzureCelestialBody)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCelestialBody, transform) == 0x10, "UnityEngine_AzureSky_AzureCelestialBody.transform");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCelestialBody, type) == 0x18, "UnityEngine_AzureSky_AzureCelestialBody.type");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCelestialBody, behaviour) == 0x20, "UnityEngine_AzureSky_AzureCelestialBody.behaviour");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCelestialBody, distance) == 0x28, "UnityEngine_AzureSky_AzureCelestialBody.distance");
 
 }  // namespace pha::game

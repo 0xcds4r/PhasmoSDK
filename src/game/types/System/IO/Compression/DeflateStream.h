@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/IO/Stream.h"
+#include "game/types/Game/Stream.h"
 
 namespace pha::game {
 
@@ -29,17 +30,181 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Compression_DeflateStreamNative;
-
-struct alignas(8) System_IO_Compression_DeflateStream : ::pha::game::System_IO_Stream {
-    ::pha::game::System_IO_Stream* base_stream;  // 0x28
-    int32_t mode;  // 0x30
-    bool leaveOpen;  // 0x34
-    bool disposed;  // 0x35
-    uint8_t _pad_0x36[0x2];
-    ::pha::game::System_IO_Compression_DeflateStreamNative* native;  // 0x38
+#pragma pack(push, 1)
+struct System_IO_Compression_DeflateStream : ::pha::game::Stream {
+    ::pha::game::Stream* base_stream() const { ::pha::game::Stream* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    Il2CppObject* mode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
+    bool leaveOpen() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    bool disposed() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x35, sizeof(value)); return value; }
+    Il2CppObject* native() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.DeflateStream");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t ReadInternal(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInternal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadAsyncMemory(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsyncMemory", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t ReadCore(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCore", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t Read(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    void WriteInternal(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteInternal", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* WriteAsyncMemory(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAsyncMemory", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void WriteCore(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCore", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* BeginRead(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRead", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* BeginWrite(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginWrite", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t EndRead(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRead", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void EndWrite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndWrite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t Seek(int64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Seek", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0, a1);
+    }
+    void SetLength(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CanRead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanRead", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanSeek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanSeek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanWrite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanWrite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int64_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_Position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_Position(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_DeflateStream) == 0x40, "sizeof(System_IO_Compression_DeflateStream)");
+
 
 }  // namespace pha::game

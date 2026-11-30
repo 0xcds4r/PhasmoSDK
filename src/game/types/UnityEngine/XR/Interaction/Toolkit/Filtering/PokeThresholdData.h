@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdData : ::pha::il2cpp::Il2CppObject {
-    int32_t m_PokeDirection;  // 0x10
-    float m_InteractionDepthOffset;  // 0x14
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_PokeDirection;  // 0x10
+    float m_InteractionDepthOffset() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
     bool m_EnablePokeAngleThreshold;  // 0x18
     uint8_t _pad_0x19[0x3];
     float m_PokeAngleThreshold;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Filtering.PokeThresholdData");
+        return klass;
+    }
+    Il2CppObject* get_pokeDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pokeDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pokeDirection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pokeDirection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_interactionDepthOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionDepthOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_interactionDepthOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactionDepthOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enablePokeAngleThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enablePokeAngleThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enablePokeAngleThreshold(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enablePokeAngleThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_pokeAngleThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pokeAngleThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_pokeAngleThreshold(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pokeAngleThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetSelectEntranceVectorDotThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSelectEntranceVectorDotThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdData) == 0x20, "sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdData)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdData, m_PokeDirection) == 0x10, "UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdData.m_PokeDirection");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdData, m_EnablePokeAngleThreshold) == 0x18, "UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdData.m_EnablePokeAngleThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdData, m_PokeAngleThreshold) == 0x1c, "UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdData.m_PokeAngleThreshold");
 
 }  // namespace pha::game

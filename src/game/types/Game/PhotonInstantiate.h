@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,14 +29,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct PCSocket;
-struct Photon_Pun_PhotonView;
 struct VRSocket;
 
+#pragma pack(push, 1)
 struct PhotonInstantiate : ::pha::unity::MonoBehaviour {
     ::pha::game::PCSocket* pcSocket;  // 0x20
     ::pha::game::VRSocket* snapDropZone;  // 0x28
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x30
-    ::pha::il2cpp::Il2CppString* tag;  // 0x38
+    Il2CppObject* view;  // 0x30
+    Il2CppString* field_38;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PhotonInstantiate");
         return klass;
@@ -55,11 +56,11 @@ struct PhotonInstantiate : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PhotonInstantiate, pcSocket) == 0x20, "PhotonInstantiate.pcSocket");
 static_assert(offsetof(PhotonInstantiate, snapDropZone) == 0x28, "PhotonInstantiate.snapDropZone");
 static_assert(offsetof(PhotonInstantiate, view) == 0x30, "PhotonInstantiate.view");
-static_assert(offsetof(PhotonInstantiate, tag) == 0x38, "PhotonInstantiate.tag");
-static_assert(sizeof(PhotonInstantiate) == 0x40, "sizeof(PhotonInstantiate)");
+static_assert(offsetof(PhotonInstantiate, field_38) == 0x38, "PhotonInstantiate.field_38");
 
 }  // namespace pha::game

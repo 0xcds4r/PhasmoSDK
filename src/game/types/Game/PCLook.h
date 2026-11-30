@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct PCLook : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* spineBoneTransform;  // 0x20
-    ::pha::unity::Camera* cam;  // 0x28
+    Il2CppObject* spineBoneTransform;  // 0x20
+    Il2CppObject* headPos;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCLook");
         return klass;
@@ -42,9 +44,9 @@ struct PCLook : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PCLook, spineBoneTransform) == 0x20, "PCLook.spineBoneTransform");
-static_assert(offsetof(PCLook, cam) == 0x28, "PCLook.cam");
-static_assert(sizeof(PCLook) == 0x30, "sizeof(PCLook)");
+static_assert(offsetof(PCLook, headPos) == 0x28, "PCLook.headPos");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,53 +28,101 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_ReactionSettings;
-
-struct alignas(8) Doozy_Runtime_Reactor_Animations_UIAnimationSettings : ::pha::il2cpp::Il2CppObject {
-    int32_t AnimationType;  // 0x10
-    bool MoveEnabled;  // 0x14
-    uint8_t _pad_0x15[0x3];
-    int32_t MoveFromReferenceValue;  // 0x18
-    int32_t MoveToReferenceValue;  // 0x1c
-    ::pha::unity::Vector3 MoveFromCustomValue;  // 0x20
-    ::pha::unity::Vector3 MoveToCustomValue;  // 0x2c
-    ::pha::unity::Vector3 MoveFromOffset;  // 0x38
-    ::pha::unity::Vector3 MoveToOffset;  // 0x44
-    int32_t MoveFromDirection;  // 0x50
-    int32_t MoveToDirection;  // 0x54
-    ::pha::game::Doozy_Runtime_Reactor_ReactionSettings* MoveReactionSettings;  // 0x58
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Animations_UIAnimationSettings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* AnimationType;  // 0x10
+    bool MoveEnabled() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    Il2CppObject* MoveFromReferenceValue;  // 0x18
+    Il2CppObject* MoveToReferenceValue() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppObject* MoveFromCustomValue;  // 0x20
+    uint8_t _pad_0x28[0x4];
+    Il2CppObject* MoveToCustomValue;  // 0x2c
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* MoveFromOffset;  // 0x38
+    uint8_t _pad_0x40[0x4];
+    Il2CppObject* MoveToOffset;  // 0x44
+    uint8_t _pad_0x4c[0x4];
+    Il2CppObject* MoveFromDirection;  // 0x50
+    Il2CppObject* MoveToDirection() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x54, sizeof(value)); return value; }
+    Il2CppObject* MoveReactionSettings;  // 0x58
     bool RotateEnabled;  // 0x60
     uint8_t _pad_0x61[0x3];
-    int32_t RotateFromReferenceValue;  // 0x64
-    int32_t RotateToReferenceValue;  // 0x68
-    ::pha::unity::Vector3 RotateFromCustomValue;  // 0x6c
-    ::pha::unity::Vector3 RotateToCustomValue;  // 0x78
-    ::pha::unity::Vector3 RotateFromOffset;  // 0x84
-    ::pha::unity::Vector3 RotateToOffset;  // 0x90
-    uint8_t _pad_0x9c[0x4];
-    ::pha::game::Doozy_Runtime_Reactor_ReactionSettings* RotateReactionSettings;  // 0xa0
+    Il2CppObject* RotateFromReferenceValue;  // 0x64
+    Il2CppObject* RotateToReferenceValue() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x68, sizeof(value)); return value; }
+    Il2CppObject* RotateFromCustomValue;  // 0x6c
+    uint8_t _pad_0x74[0x4];
+    Il2CppObject* RotateToCustomValue;  // 0x78
+    uint8_t _pad_0x80[0x4];
+    Il2CppObject* RotateFromOffset;  // 0x84
+    uint8_t _pad_0x8c[0x4];
+    Il2CppObject* RotateToOffset;  // 0x90
+    uint8_t _pad_0x98[0x8];
+    Il2CppObject* RotateReactionSettings;  // 0xa0
     bool ScaleEnabled;  // 0xa8
     uint8_t _pad_0xa9[0x3];
-    int32_t ScaleFromReferenceValue;  // 0xac
-    int32_t ScaleToReferenceValue;  // 0xb0
-    ::pha::unity::Vector3 ScaleFromCustomValue;  // 0xb4
-    ::pha::unity::Vector3 ScaleToCustomValue;  // 0xc0
-    ::pha::unity::Vector3 ScaleFromOffset;  // 0xcc
-    ::pha::unity::Vector3 ScaleToOffset;  // 0xd8
-    uint8_t _pad_0xe4[0x4];
-    ::pha::game::Doozy_Runtime_Reactor_ReactionSettings* ScaleReactionSettings;  // 0xe8
+    Il2CppObject* ScaleFromReferenceValue;  // 0xac
+    Il2CppObject* ScaleToReferenceValue() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xb0, sizeof(value)); return value; }
+    Il2CppObject* ScaleFromCustomValue;  // 0xb4
+    uint8_t _pad_0xbc[0x4];
+    Il2CppObject* ScaleToCustomValue;  // 0xc0
+    uint8_t _pad_0xc8[0x4];
+    Il2CppObject* ScaleFromOffset;  // 0xcc
+    uint8_t _pad_0xd4[0x4];
+    Il2CppObject* ScaleToOffset;  // 0xd8
+    uint8_t _pad_0xe0[0x8];
+    Il2CppObject* ScaleReactionSettings;  // 0xe8
     bool FadeEnabled;  // 0xf0
     uint8_t _pad_0xf1[0x3];
-    int32_t FadeFromReferenceValue;  // 0xf4
-    int32_t FadeToReferenceValue;  // 0xf8
+    Il2CppObject* FadeFromReferenceValue;  // 0xf4
+    Il2CppObject* FadeToReferenceValue() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xf8, sizeof(value)); return value; }
     float FadeFromCustomValue;  // 0xfc
     float FadeToCustomValue;  // 0x100
     float FadeFromOffset;  // 0x104
     float FadeToOffset;  // 0x108
     uint8_t _pad_0x10c[0x4];
-    ::pha::game::Doozy_Runtime_Reactor_ReactionSettings* FadeReactionSettings;  // 0x110
+    Il2CppObject* FadeReactionSettings;  // 0x110
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Animations.UIAnimationSettings");
+        return klass;
+    }
+    ::pha::game::u__d2f__d30__d23__d28__d2f__d36__d2a__d34__d23_ get_animationType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animationType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d2f__d30__d23__d28__d2f__d36__d2a__d34__d23_>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings) == 0x118, "sizeof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, AnimationType) == 0x10, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.AnimationType");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, MoveFromReferenceValue) == 0x18, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.MoveFromReferenceValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, MoveFromCustomValue) == 0x20, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.MoveFromCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, MoveToCustomValue) == 0x2c, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.MoveToCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, MoveFromOffset) == 0x38, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.MoveFromOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, MoveToOffset) == 0x44, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.MoveToOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, MoveFromDirection) == 0x50, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.MoveFromDirection");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, MoveReactionSettings) == 0x58, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.MoveReactionSettings");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, RotateEnabled) == 0x60, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.RotateEnabled");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, RotateFromReferenceValue) == 0x64, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.RotateFromReferenceValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, RotateFromCustomValue) == 0x6c, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.RotateFromCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, RotateToCustomValue) == 0x78, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.RotateToCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, RotateFromOffset) == 0x84, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.RotateFromOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, RotateToOffset) == 0x90, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.RotateToOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, RotateReactionSettings) == 0xa0, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.RotateReactionSettings");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, ScaleEnabled) == 0xa8, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.ScaleEnabled");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, ScaleFromReferenceValue) == 0xac, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.ScaleFromReferenceValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, ScaleFromCustomValue) == 0xb4, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.ScaleFromCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, ScaleToCustomValue) == 0xc0, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.ScaleToCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, ScaleFromOffset) == 0xcc, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.ScaleFromOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, ScaleToOffset) == 0xd8, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.ScaleToOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, ScaleReactionSettings) == 0xe8, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.ScaleReactionSettings");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, FadeEnabled) == 0xf0, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.FadeEnabled");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, FadeFromReferenceValue) == 0xf4, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.FadeFromReferenceValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, FadeFromCustomValue) == 0xfc, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.FadeFromCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, FadeToCustomValue) == 0x100, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.FadeToCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, FadeFromOffset) == 0x104, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.FadeFromOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, FadeToOffset) == 0x108, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.FadeToOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimationSettings, FadeReactionSettings) == 0x110, "Doozy_Runtime_Reactor_Animations_UIAnimationSettings.FadeReactionSettings");
 
 }  // namespace pha::game

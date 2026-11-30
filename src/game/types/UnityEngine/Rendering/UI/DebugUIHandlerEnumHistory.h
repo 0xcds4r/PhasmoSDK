@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Text;
+struct DebugUI_Widget;
 
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerEnumHistory : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerEnumField {
-    Il2CppArray<::pha::game::UnityEngine_UI_Text*>* historyValues;  // 0x88
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerEnumHistory : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerEnumField {
+    uint8_t _pad_0x10[0x78];
+    Il2CppObject* historyValues;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerEnumHistory");
+        return klass;
+    }
+    void SetWidget(::pha::game::DebugUI_Widget* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWidget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateValueLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValueLabel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* RefreshAfterSanitization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshAfterSanitization", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerEnumHistory) == 0x90, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerEnumHistory)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerEnumHistory, historyValues) == 0x88, "UnityEngine_Rendering_UI_DebugUIHandlerEnumHistory.historyValues");
 
 }  // namespace pha::game

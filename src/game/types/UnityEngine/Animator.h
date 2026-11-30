@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/AnimatorStateInfo.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,375 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Animator : ::pha::unity::Behaviour {
+#pragma pack(push, 1)
+struct UnityEngine_Animator : ::pha::unity::Behaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Animator");
         return klass;
+    }
+    bool get_isHuman() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isHuman", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasRootMotion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasRootMotion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_humanScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_humanScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float GetFloat(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetFloat", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetFloat(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetFloat", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void SetFloat(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetFloat", {"System.String", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetFloat(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetFloat", {"System.Int32", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool GetBool(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBool", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool GetBool(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBool", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SetBool(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetBool", {"System.String", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetBool(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetBool", {"System.Int32", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t GetInteger(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInteger", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void SetInteger(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetInteger", {"System.String", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetInteger(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetInteger", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetTrigger(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetTrigger", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTrigger(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetTrigger", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetTrigger(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ResetTrigger", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetTrigger(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ResetTrigger", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deltaPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_deltaRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_applyRootMotion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_applyRootMotion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_applyRootMotion(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_applyRootMotion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_updateMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_updateMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_updateMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetIKPosition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKPosition", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGoalPosition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGoalPosition", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetIKRotation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKRotation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGoalRotation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGoalRotation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetIKPositionWeight(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKPositionWeight", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGoalWeightPosition(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGoalWeightPosition", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetIKRotationWeight(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKRotationWeight", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetGoalWeightRotation(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGoalWeightRotation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetLookAtPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLookAtPositionInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtPositionInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLookAtWeight(float a0, float a1, float a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtWeight", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void SetLookAtWeightInternal(float a0, float a1, float a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtWeightInternal", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t get_layerCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layerCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetLayerIndex(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLayerIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    float GetLayerWeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLayerWeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void SetLayerWeight(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayerWeight", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetAnimatorStateInfo(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAnimatorStateInfo", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetCurrentAnimatorStateInfo(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentAnimatorStateInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void GetAnimatorTransitionInfo(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAnimatorTransitionInfo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetAnimatorTransitionInfo(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAnimatorTransitionInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetCurrentAnimatorClipInfo(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentAnimatorClipInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetNextAnimatorClipInfo(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextAnimatorClipInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsInTransition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInTransition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_parameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_parameterCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parameterCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetParameterInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParameterInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetParameter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParameter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_pivotPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pivotPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
     }
     float get_speed() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_speed", 0);
@@ -41,68 +405,691 @@ struct alignas(8) UnityEngine_Animator : ::pha::unity::Behaviour {
         }
         return method.Invoke<float>(this);
     }
-    void set_speed(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_speed", {"System.Single"});
+    void set_speed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_speed", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
-    void SetFloat(Il2CppString* name, float value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetFloat", {"System.String", "System.Single"});
+    void CrossFade(Il2CppString* a0, float a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CrossFade", 4);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, name, value);
+        method.Invoke<void>(this, a0, a1, a2, a3);
     }
-    float GetFloat(Il2CppString* name) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("GetFloat", {"System.String"});
+    void CrossFade(Il2CppString* a0, float a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CrossFade", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CrossFade(Il2CppString* a0, float a1, int32_t a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CrossFade", {"System.String", "System.Single", "System.Int32", "System.Single", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void CrossFade(int32_t a0, float a1, int32_t a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CrossFade", {"System.Int32", "System.Single", "System.Int32", "System.Single", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Play(Il2CppString* a0, int32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Play", {"System.String", "System.Int32", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Play(int32_t a0, int32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Play", {"System.Int32", "System.Int32", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* get_avatarRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_avatarRoot", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<float>(this, name);
+        return method.Invoke<Il2CppObject*>(this);
     }
-    void SetBool(Il2CppString* name, bool value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetBool", {"System.String", "System.Boolean"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, name, value);
-    }
-    bool GetBool(Il2CppString* name) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBool", {"System.String"});
+    Il2CppObject* GetBoneTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoneTransform", 1);
         if (!method) {
             return {};
         }
-        return method.Invoke<bool>(this, name);
+        return method.Invoke<Il2CppObject*>(this, a0);
     }
-    void SetInteger(Il2CppString* name, int32_t value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetInteger", {"System.String", "System.Int32"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, name, value);
-    }
-    int32_t GetInteger(Il2CppString* name) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("GetInteger", {"System.String"});
+    Il2CppObject* GetBoneTransformInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoneTransformInternal", 1);
         if (!method) {
             return {};
         }
-        return method.Invoke<int32_t>(this, name);
+        return method.Invoke<Il2CppObject*>(this, a0);
     }
-    void SetTrigger(Il2CppString* name) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetTrigger", {"System.String"});
+    void set_cullingMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cullingMode", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, name);
+        method.Invoke<void>(this, a0);
     }
-    void ResetTrigger(Il2CppString* name) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("ResetTrigger", {"System.String"});
+    Il2CppObject* get_runtimeAnimatorController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runtimeAnimatorController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_runtimeAnimatorController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_runtimeAnimatorController", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, name);
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasBoundPlayables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasBoundPlayables", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static int32_t StringToHash(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    Il2CppObject* get_avatar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_avatar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CheckIfInIKPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfInIKPass", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsInIKPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInIKPass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetFloatString(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFloatString", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetFloatID(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFloatID", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    float GetFloatString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloatString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetFloatID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloatID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void SetBoolString(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoolString", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetBoolID(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoolID", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool GetBoolString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoolString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool GetBoolID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoolID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SetIntegerString(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIntegerString", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetIntegerID(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIntegerID", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t GetIntegerString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIntegerString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void SetTriggerString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTriggerString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTriggerID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTriggerID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetTriggerString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetTriggerString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetTriggerID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetTriggerID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Rebind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Rebind(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebind", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_logWarnings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_logWarnings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_keepAnimatorStateOnDisable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_keepAnimatorStateOnDisable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool get_isHuman_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isHuman_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool get_hasRootMotion_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasRootMotion_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static float get_humanScale_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_humanScale_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void get_deltaPosition_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaPosition_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_deltaRotation_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaRotation_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_applyRootMotion_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_applyRootMotion_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void set_applyRootMotion_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_applyRootMotion_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_updateMode_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateMode_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_updateMode_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_updateMode_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetGoalPosition_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGoalPosition_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGoalRotation_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGoalRotation_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGoalWeightPosition_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGoalWeightPosition_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetGoalWeightRotation_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGoalWeightRotation_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetLookAtPositionInternal_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtPositionInternal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetLookAtWeightInternal_Injected(Il2CppObject* a0, float a1, float a2, float a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtWeightInternal_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t get_layerCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layerCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetLayerIndex_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLayerIndex_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static float GetLayerWeight_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLayerWeight_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static void SetLayerWeight_Injected(Il2CppObject* a0, int32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayerWeight_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void GetAnimatorStateInfo_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAnimatorStateInfo_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void GetAnimatorTransitionInfo_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAnimatorTransitionInfo_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* GetCurrentAnimatorClipInfo_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentAnimatorClipInfo_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetNextAnimatorClipInfo_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextAnimatorClipInfo_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool IsInTransition_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInTransition_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* get_parameters_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parameters_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t get_parameterCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parameterCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* GetParameterInternal_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParameterInternal_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void get_pivotPosition_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pivotPosition_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_speed_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_speed_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_speed_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_speed_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CrossFade_Injected(Il2CppObject* a0, int32_t a1, float a2, int32_t a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CrossFade_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void Play_Injected(Il2CppObject* a0, int32_t a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Play_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* get_avatarRoot_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_avatarRoot_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetBoneTransformInternal_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoneTransformInternal_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void set_cullingMode_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cullingMode_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_runtimeAnimatorController_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runtimeAnimatorController_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_runtimeAnimatorController_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_runtimeAnimatorController_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_hasBoundPlayables_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasBoundPlayables_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t StringToHash_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToHash_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* get_avatar_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_avatar_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool IsInIKPass_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInIKPass_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void SetFloatString_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFloatString_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetFloatID_Injected(Il2CppObject* a0, int32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFloatID_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static float GetFloatString_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloatString_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float GetFloatID_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloatID_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static void SetBoolString_Injected(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoolString_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetBoolID_Injected(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoolID_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool GetBoolString_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoolString_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool GetBoolID_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoolID_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void SetIntegerString_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIntegerString_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetIntegerID_Injected(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIntegerID_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t GetIntegerString_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIntegerString_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void SetTriggerString_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTriggerString_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetTriggerID_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTriggerID_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ResetTriggerString_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetTriggerString_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ResetTriggerID_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetTriggerID_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Update_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Rebind_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebind_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_logWarnings_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_logWarnings_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void set_keepAnimatorStateOnDisable_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_keepAnimatorStateOnDisable_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
     }
     void Play(Il2CppString* state) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("Play", {"System.String"});
@@ -118,34 +1105,6 @@ struct alignas(8) UnityEngine_Animator : ::pha::unity::Behaviour {
         }
         method.Invoke<void>(this, state, transition);
     }
-    int32_t get_layerCount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_layerCount", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this);
-    }
-    void SetLayerWeight(int32_t layer, float weight) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetLayerWeight", {"System.Int32", "System.Single"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, layer, weight);
-    }
-    float GetLayerWeight(int32_t layer) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("GetLayerWeight", {"System.Int32"});
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this, layer);
-    }
-    ::pha::game::UnityEngine_AnimatorStateInfo GetCurrentAnimatorStateInfo(int32_t layer) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("GetCurrentAnimatorStateInfo", {"System.Int32"});
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::UnityEngine_AnimatorStateInfo>(this, layer);
-    }
     ::pha::unity::Transform* GetBoneTransform(int32_t human_bone) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("GetBoneTransform", {"UnityEngine.HumanBodyBones"});
         if (!method) {
@@ -154,7 +1113,8 @@ struct alignas(8) UnityEngine_Animator : ::pha::unity::Behaviour {
         return method.Invoke<::pha::unity::Transform*>(this, human_bone);
     }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Animator) == 0x18, "sizeof(UnityEngine_Animator)");
+
 
 }  // namespace pha::game

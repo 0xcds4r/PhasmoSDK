@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputStateHistory/Record_TouchState_.h"
+#include "game/types/Touch/GlobalState.h"
 
 namespace pha::game {
 
@@ -29,13 +30,319 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_EnhancedTouch_Finger;
-
-struct alignas(8) UnityEngine_InputSystem_EnhancedTouch_Touch : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_EnhancedTouch_Finger* m_Finger;  // 0x10
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputStateHistory_Record_TouchState_ m_TouchRecord;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_EnhancedTouch_Touch {
+    Il2CppObject* m_Finger;  // 0x0
+    Il2CppObject* m_TouchRecord;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.EnhancedTouch.Touch");
+        return klass;
+    }
+    bool get_valid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_finger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_finger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_phase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_phase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_began() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_began", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_inProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_ended() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ended", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_touchId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_pressure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_radius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    double get_startTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_time() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_time", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    Il2CppObject* get_screen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_screenPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screenPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_startScreenPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startScreenPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_delta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_delta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_tapCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tapCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_isTap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_displayIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_isInProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint32_t get_updateStepCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateStepCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    uint32_t get_uniqueId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uniqueId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    Il2CppObject* get_state() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_state", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_extraData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_extraData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_history() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_history", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_activeTouches() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeTouches", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_fingers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fingers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_activeFingers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeFingers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_screens() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screens", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void add_onFingerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onFingerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onFingerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onFingerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onFingerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onFingerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onFingerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onFingerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onFingerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onFingerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onFingerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onFingerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_maxHistoryLengthPerFinger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxHistoryLengthPerFinger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static void AddTouchscreen(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTouchscreen", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RemoveTouchscreen(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveTouchscreen", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void BeginUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static ::pha::game::Touch_GlobalState CreateGlobalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGlobalState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Touch_GlobalState>();
+    }
+    static Il2CppObject* SaveAndResetState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveAndResetState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_EnhancedTouch_Touch) == 0x28, "sizeof(UnityEngine_InputSystem_EnhancedTouch_Touch)");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_Touch, m_Finger) == 0x0, "UnityEngine_InputSystem_EnhancedTouch_Touch.m_Finger");
+static_assert(offsetof(UnityEngine_InputSystem_EnhancedTouch_Touch, m_TouchRecord) == 0x8, "UnityEngine_InputSystem_EnhancedTouch_Touch.m_TouchRecord");
 
 }  // namespace pha::game

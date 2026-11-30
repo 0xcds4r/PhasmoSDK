@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,78 +30,714 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Coroutine;
-struct UnityEngine_Gradient;
-struct VLB_BeamGeometrySD;
-struct VLB_VolumetricLightBeamSD_OnBeamGeometryInitialized;
-struct VLB_VolumetricLightBeamSD_OnWillCameraRenderCB;
-
-struct alignas(8) VLB_VolumetricLightBeamSD : ::pha::game::VLB_VolumetricLightBeamAbstractBase {
+#pragma pack(push, 1)
+struct VLB_VolumetricLightBeamSD : ::pha::game::VLB_VolumetricLightBeamAbstractBase {
     bool colorFromLight;  // 0x38
     uint8_t _pad_0x39[0x3];
-    int32_t colorMode;  // 0x3c
-    ::pha::unity::Color color;  // 0x40
-    ::pha::game::UnityEngine_Gradient* colorGradient;  // 0x50
+    ::pha::game::ColorMode field_3c;  // 0x3c
+    Il2CppObject* colorValue;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* colorGradient;  // 0x50
     bool intensityFromLight;  // 0x58
     bool intensityModeAdvanced;  // 0x59
     uint8_t _pad_0x5a[0x2];
-    float intensityInside;  // 0x5c
-    float intensityOutside;  // 0x60
+    float alphaInside;  // 0x5c
+    float alpha;  // 0x60
     float intensityMultiplier;  // 0x64
     float hdrpExposureWeight;  // 0x68
-    int32_t blendingMode;  // 0x6c
-    bool spotAngleFromLight;  // 0x70
-    uint8_t _pad_0x71[0x3];
+    Il2CppObject* field_6c;  // 0x6c
+    bool angleFromLight() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x70, sizeof(value)); return value; }
     float spotAngle;  // 0x74
     float spotAngleMultiplier;  // 0x78
-    float coneRadiusStart;  // 0x7c
-    int32_t shaderAccuracy;  // 0x80
-    int32_t geomMeshType;  // 0x84
-    int32_t geomCustomSides;  // 0x88
+    float radiusStart;  // 0x7c
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* field_84() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x84, sizeof(value)); return value; }
+    int32_t geomSides;  // 0x88
     int32_t geomCustomSegments;  // 0x8c
-    ::pha::unity::Vector3 skewingLocalForwardDirection;  // 0x90
-    uint8_t _pad_0x9c[0x4];
-    ::pha::unity::Transform* clippingPlaneTransform;  // 0xa0
+    Il2CppObject* skewingLocalForwardDirection;  // 0x90
+    uint8_t _pad_0x98[0x8];
+    Il2CppObject* clippingPlaneTransform;  // 0xa0
     bool geomCap;  // 0xa8
     uint8_t _pad_0xa9[0x3];
-    int32_t attenuationEquation;  // 0xac
-    float attenuationCustomBlending;  // 0xb0
-    float fallOffStart;  // 0xb4
-    float fallOffEnd;  // 0xb8
-    bool fallOffEndFromLight;  // 0xbc
+    Il2CppObject* field_ac;  // 0xac
+    float attenuationCustomBlending() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xb0, sizeof(value)); return value; }
+    float fadeStart;  // 0xb4
+    float fadeEnd;  // 0xb8
+    bool fadeEndFromLight;  // 0xbc
     uint8_t _pad_0xbd[0x3];
     float fallOffEndMultiplier;  // 0xc0
     float depthBlendDistance;  // 0xc4
     float cameraClippingDistance;  // 0xc8
     float glareFrontal;  // 0xcc
     float glareBehind;  // 0xd0
-    float fresnelPow;  // 0xd4
-    int32_t noiseMode;  // 0xd8
-    float noiseIntensity;  // 0xdc
+    float fresnelPowOutside;  // 0xd4
+    Il2CppObject* field_d8;  // 0xd8
+    float noiseIntensity() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xdc, sizeof(value)); return value; }
     bool noiseScaleUseGlobal;  // 0xe0
     uint8_t _pad_0xe1[0x3];
     float noiseScaleLocal;  // 0xe4
     bool noiseVelocityUseGlobal;  // 0xe8
     uint8_t _pad_0xe9[0x3];
-    ::pha::unity::Vector3 noiseVelocityLocal;  // 0xec
-    int32_t dimensions;  // 0xf8
-    ::pha::unity::Vector2 tiltFactor;  // 0xfc
-    int32_t m_INTERNAL_DynamicOcclusionMode;  // 0x104
-    bool m_INTERNAL_DynamicOcclusionMode_Runtime;  // 0x108
-    uint8_t _pad_0x109[0x7];
-    ::pha::game::VLB_VolumetricLightBeamSD_OnWillCameraRenderCB* onWillCameraRenderThisBeam;  // 0x110
-    ::pha::game::VLB_VolumetricLightBeamSD_OnBeamGeometryInitialized* m_OnBeamGeometryInitialized;  // 0x118
+    Il2CppObject* noiseVelocityLocal;  // 0xec
+    uint8_t _pad_0xf4[0x4];
+    Il2CppObject* field_f8;  // 0xf8
+    Il2CppObject* tiltFactor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xfc, sizeof(value)); return value; }
+    uint8_t _pad_0x100[0x4];
+    Il2CppObject* field_104;  // 0x104
+    bool field_108() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x108, sizeof(value)); return value; }
+    uint8_t _pad_0x10c[0x4];
+    Il2CppObject* field_110;  // 0x110
+    Il2CppObject* field_118;  // 0x118
     bool _TrackChangesDuringPlaytime;  // 0x120
     uint8_t _pad_0x121[0x3];
     int32_t _SortingLayerID;  // 0x124
     int32_t _SortingOrder;  // 0x128
     float _FadeOutBegin;  // 0x12c
     float _FadeOutEnd;  // 0x130
-    uint32_t __INTERNAL_InstancedMaterialGroupID_k__BackingField;  // 0x134
-    ::pha::game::VLB_BeamGeometrySD* m_BeamGeom;  // 0x138
-    ::pha::game::UnityEngine_Coroutine* m_CoPlaytimeUpdate;  // 0x140
+    uint32_t field_134;  // 0x134
+    Il2CppObject* m_BeamGeom;  // 0x138
+    Il2CppObject* m_CoPlaytimeUpdate;  // 0x140
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.VolumetricLightBeamSD");
+        return klass;
+    }
+    ::pha::game::ColorMode get_usedColorMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_usedColorMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ColorMode>(this);
+    }
+    void RegisterOnBeamGeometryInitializedCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterOnBeamGeometryInitializedCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useIntensityFromAttachedLightSpot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useIntensityFromAttachedLightSpot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_fadeOutBegin(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fadeOutBegin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fadeStart(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fadeStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useFallOffEndFromAttachedLightSpot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useFallOffEndFromAttachedLightSpot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_beamGlobalForward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_beamGlobalForward", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_coneVolume() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_coneVolume", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_beamLocalForward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_beamLocalForward", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void _INTERNAL_SetDynamicOcclusionCallback(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_INTERNAL_SetDynamicOcclusionCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_noiseEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_noiseEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetBeamGeometry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBeamGeometry", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_coneRadiusEnd(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_coneRadiusEnd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__u__d34__d20__d33__d3b__d33__d37__d31__d1c__d38__DynamicOcclusion get__INTERNAL_DynamicOcclusionMode_Runtime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__INTERNAL_DynamicOcclusionMode_Runtime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__u__d34__d20__d33__d3b__d33__d37__d31__d1c__d38__DynamicOcclusion>(this);
+    }
+    float get_coneApexOffsetZ() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_coneApexOffsetZ", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_isTilted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTilted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_canHaveMeshSkewing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canHaveMeshSkewing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_noiseEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_noiseEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fadeEndFromLight(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fadeEndFromLight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_alphaInside() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alphaInside", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float GetInsideBeamFactorFromObjectSpacePos(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInsideBeamFactorFromObjectSpacePos", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float get_attenuationLerpLinearQuad() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_attenuationLerpLinearQuad", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_isCurrentlyTrackingChanges() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCurrentlyTrackingChanges", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isNoiseEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isNoiseEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_intensityGlobal(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_intensityGlobal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_geomSegments(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_geomSegments", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsScalable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsScalable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_meshVerticesCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_meshVerticesCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void UpdateAfterManualPropertyChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAfterManualPropertyChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_sortingOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_beamInternalLocalRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_beamInternalLocalRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_coneApexPositionGlobal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_coneApexPositionGlobal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_meshTrianglesCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_meshTrianglesCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_fadeEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fadeEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_geomSides(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_geomSides", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_alphaOutside() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alphaOutside", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_sortingLayerID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingLayerID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    ::pha::game::u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__u__d34__d20__d33__d3b__d33__d37__d31__d1c__d38__DynamicOcclusion get__INTERNAL_DynamicOcclusionMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__INTERNAL_DynamicOcclusionMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__u__d34__d20__d33__d3b__d33__d37__d31__d1c__d38__DynamicOcclusion>(this);
+    }
+    float get_fadeOutEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fadeOutEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void remove_onWillCameraRenderThisBeam(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onWillCameraRenderThisBeam", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useSpotAngleFromAttachedLightSpot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useSpotAngleFromAttachedLightSpot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void GenerateGeometry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateGeometry", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_intensityGlobal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intensityGlobal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_additionalClippingPlane() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_additionalClippingPlane", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sortingLayerID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingLayerID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ComputeRaycastGlobalVector(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeRaycastGlobalVector", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* get_sortingLayerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingLayerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_alphaInside(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_alphaInside", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_coneApexPositionLocal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_coneApexPositionLocal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_geomSegments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_geomSegments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set__INTERNAL_DynamicOcclusionMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set__INTERNAL_DynamicOcclusionMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_alphaOutside(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_alphaOutside", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_raycastDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_raycastDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_coneAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_coneAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_raycastGlobalRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_raycastGlobalRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint32_t get__INTERNAL_InstancedMaterialGroupID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__INTERNAL_InstancedMaterialGroupID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    float get_maxGeometryDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxGeometryDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_coneRadiusEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_coneRadiusEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void _INTERNAL_OnWillCameraRenderThisBeam(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_INTERNAL_OnWillCameraRenderThisBeam", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_onWillCameraRenderThisBeam(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onWillCameraRenderThisBeam", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fadeEnd(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fadeEnd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Generate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Generate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_hasMeshSkewing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasMeshSkewing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_geomSides() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_geomSides", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void GetInsideAndOutsideIntensity(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInsideAndOutsideIntensity", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetLossyScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLossyScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sortingOrder(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingOrder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fadeOutBegin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fadeOutBegin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppString* get_meshStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_meshStats", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_trackChangesDuringPlaytime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackChangesDuringPlaytime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_raycastGlobalUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_raycastGlobalUp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isFadeOutEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isFadeOutEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_sortingLayerName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingLayerName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_trackChangesDuringPlaytime(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackChangesDuringPlaytime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_skewingLocalForwardDirectionNormalized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_skewingLocalForwardDirectionNormalized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_fadeStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fadeStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_blendingModeAsInt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendingModeAsInt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_raycastGlobalForward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_raycastGlobalForward", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_fadeEndFromLight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fadeEndFromLight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_fadeOutEnd(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fadeOutEnd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetInsideBeamFactor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInsideBeamFactor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_VolumetricLightBeamSD) == 0x148, "sizeof(VLB_VolumetricLightBeamSD)");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, colorFromLight) == 0x38, "VLB_VolumetricLightBeamSD.colorFromLight");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, field_3c) == 0x3c, "VLB_VolumetricLightBeamSD.field_3c");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, colorValue) == 0x40, "VLB_VolumetricLightBeamSD.colorValue");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, colorGradient) == 0x50, "VLB_VolumetricLightBeamSD.colorGradient");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, intensityFromLight) == 0x58, "VLB_VolumetricLightBeamSD.intensityFromLight");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, intensityModeAdvanced) == 0x59, "VLB_VolumetricLightBeamSD.intensityModeAdvanced");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, alphaInside) == 0x5c, "VLB_VolumetricLightBeamSD.alphaInside");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, alpha) == 0x60, "VLB_VolumetricLightBeamSD.alpha");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, intensityMultiplier) == 0x64, "VLB_VolumetricLightBeamSD.intensityMultiplier");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, hdrpExposureWeight) == 0x68, "VLB_VolumetricLightBeamSD.hdrpExposureWeight");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, field_6c) == 0x6c, "VLB_VolumetricLightBeamSD.field_6c");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, spotAngle) == 0x74, "VLB_VolumetricLightBeamSD.spotAngle");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, spotAngleMultiplier) == 0x78, "VLB_VolumetricLightBeamSD.spotAngleMultiplier");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, radiusStart) == 0x7c, "VLB_VolumetricLightBeamSD.radiusStart");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, field_80) == 0x80, "VLB_VolumetricLightBeamSD.field_80");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, geomSides) == 0x88, "VLB_VolumetricLightBeamSD.geomSides");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, geomCustomSegments) == 0x8c, "VLB_VolumetricLightBeamSD.geomCustomSegments");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, skewingLocalForwardDirection) == 0x90, "VLB_VolumetricLightBeamSD.skewingLocalForwardDirection");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, clippingPlaneTransform) == 0xa0, "VLB_VolumetricLightBeamSD.clippingPlaneTransform");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, geomCap) == 0xa8, "VLB_VolumetricLightBeamSD.geomCap");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, field_ac) == 0xac, "VLB_VolumetricLightBeamSD.field_ac");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, fadeStart) == 0xb4, "VLB_VolumetricLightBeamSD.fadeStart");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, fadeEnd) == 0xb8, "VLB_VolumetricLightBeamSD.fadeEnd");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, fadeEndFromLight) == 0xbc, "VLB_VolumetricLightBeamSD.fadeEndFromLight");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, fallOffEndMultiplier) == 0xc0, "VLB_VolumetricLightBeamSD.fallOffEndMultiplier");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, depthBlendDistance) == 0xc4, "VLB_VolumetricLightBeamSD.depthBlendDistance");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, cameraClippingDistance) == 0xc8, "VLB_VolumetricLightBeamSD.cameraClippingDistance");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, glareFrontal) == 0xcc, "VLB_VolumetricLightBeamSD.glareFrontal");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, glareBehind) == 0xd0, "VLB_VolumetricLightBeamSD.glareBehind");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, fresnelPowOutside) == 0xd4, "VLB_VolumetricLightBeamSD.fresnelPowOutside");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, field_d8) == 0xd8, "VLB_VolumetricLightBeamSD.field_d8");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, noiseScaleUseGlobal) == 0xe0, "VLB_VolumetricLightBeamSD.noiseScaleUseGlobal");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, noiseScaleLocal) == 0xe4, "VLB_VolumetricLightBeamSD.noiseScaleLocal");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, noiseVelocityUseGlobal) == 0xe8, "VLB_VolumetricLightBeamSD.noiseVelocityUseGlobal");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, noiseVelocityLocal) == 0xec, "VLB_VolumetricLightBeamSD.noiseVelocityLocal");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, field_f8) == 0xf8, "VLB_VolumetricLightBeamSD.field_f8");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, field_104) == 0x104, "VLB_VolumetricLightBeamSD.field_104");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, field_110) == 0x110, "VLB_VolumetricLightBeamSD.field_110");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, field_118) == 0x118, "VLB_VolumetricLightBeamSD.field_118");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, _TrackChangesDuringPlaytime) == 0x120, "VLB_VolumetricLightBeamSD._TrackChangesDuringPlaytime");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, _SortingLayerID) == 0x124, "VLB_VolumetricLightBeamSD._SortingLayerID");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, _SortingOrder) == 0x128, "VLB_VolumetricLightBeamSD._SortingOrder");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, _FadeOutBegin) == 0x12c, "VLB_VolumetricLightBeamSD._FadeOutBegin");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, _FadeOutEnd) == 0x130, "VLB_VolumetricLightBeamSD._FadeOutEnd");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, field_134) == 0x134, "VLB_VolumetricLightBeamSD.field_134");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, m_BeamGeom) == 0x138, "VLB_VolumetricLightBeamSD.m_BeamGeom");
+static_assert(offsetof(VLB_VolumetricLightBeamSD, m_CoPlaytimeUpdate) == 0x140, "VLB_VolumetricLightBeamSD.m_CoPlaytimeUpdate");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_HitReaction_HitPointBone;
-struct RootMotion_FinalIK_HitReaction_HitPointEffector;
+struct HitReaction_HitPointBone;
+struct HitReaction_HitPointEffector;
 
-struct alignas(8) RootMotion_FinalIK_HitReaction : ::pha::game::RootMotion_FinalIK_OffsetModifier {
-    Il2CppArray<::pha::game::RootMotion_FinalIK_HitReaction_HitPointEffector*>* effectorHitPoints;  // 0x38
-    Il2CppArray<::pha::game::RootMotion_FinalIK_HitReaction_HitPointBone*>* boneHitPoints;  // 0x40
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_HitReaction : ::pha::game::RootMotion_FinalIK_OffsetModifier {
+    ::pha::game::HitReaction_HitPointEffector* effectorHitPoints;  // 0x38
+    ::pha::game::HitReaction_HitPointBone* boneHitPoints;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.HitReaction");
+        return klass;
+    }
+    bool get_inProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnModifyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnModifyOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Hit(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hit", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_HitReaction) == 0x48, "sizeof(RootMotion_FinalIK_HitReaction)");
+static_assert(offsetof(RootMotion_FinalIK_HitReaction, effectorHitPoints) == 0x38, "RootMotion_FinalIK_HitReaction.effectorHitPoints");
+static_assert(offsetof(RootMotion_FinalIK_HitReaction, boneHitPoints) == 0x40, "RootMotion_FinalIK_HitReaction.boneHitPoints");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_TextCore_Text_FontAsset;
-
-struct alignas(8) UnityEngine_TextCore_Text_FontWeightPair : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_TextCore_Text_FontAsset* regularTypeface;  // 0x10
-    ::pha::game::UnityEngine_TextCore_Text_FontAsset* italicTypeface;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_FontWeightPair {
+    Il2CppObject* regularTypeface;  // 0x0
+    Il2CppObject* italicTypeface;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.FontWeightPair");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_FontWeightPair) == 0x20, "sizeof(UnityEngine_TextCore_Text_FontWeightPair)");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontWeightPair, regularTypeface) == 0x0, "UnityEngine_TextCore_Text_FontWeightPair.regularTypeface");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontWeightPair, italicTypeface) == 0x8, "UnityEngine_TextCore_Text_FontWeightPair.italicTypeface");
 
 }  // namespace pha::game

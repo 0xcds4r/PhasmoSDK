@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,339 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_InteropServices_Marshal : ::pha::il2cpp::Il2CppObject {
-};
+struct Marshal_SecureStringAllocator;
 
-static_assert(sizeof(System_Runtime_InteropServices_Marshal) == 0x10, "sizeof(System_Runtime_InteropServices_Marshal)");
+#pragma pack(push, 1)
+struct System_Runtime_InteropServices_Marshal : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.InteropServices.Marshal");
+        return klass;
+    }
+    static Il2CppObject* AllocCoTaskMem(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocCoTaskMem", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* AllocHGlobal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AllocHGlobal", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void copy_to_unmanaged_fixed(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("copy_to_unmanaged_fixed", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static bool skip_fixed(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("skip_fixed", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void copy_from_unmanaged(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("copy_from_unmanaged", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void copy_from_unmanaged_fixed(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("copy_from_unmanaged_fixed", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void FreeBSTR(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeBSTR", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void FreeCoTaskMem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeCoTaskMem", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void FreeHGlobal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeHGlobal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ClearUnicode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearUnicode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ZeroFreeGlobalAllocUnicode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ZeroFreeGlobalAllocUnicode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t GetHRForException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHRForException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool IsComObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsComObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t GetLastWin32Error() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastWin32Error", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* OffsetOf(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OffsetOf", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppString* PtrToStringAnsi(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PtrToStringAnsi", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* PtrToStringAnsi(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PtrToStringAnsi", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* PtrToStringUni(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PtrToStringUni", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* PtrToStringUni(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PtrToStringUni", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppObject* PtrToStructure(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PtrToStructure", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static uint8_t ReadByte(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadByte", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static uint8_t ReadByte(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadByte", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static int16_t ReadInt16(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInt16", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int16_t>(a0, a1);
+    }
+    static int32_t ReleaseInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t Release(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t SizeOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SizeOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* StringToHGlobalAnsi(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToHGlobalAnsi", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* StringToHGlobalAnsi(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToHGlobalAnsi", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* StringToHGlobalUni(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToHGlobalUni", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* StringToHGlobalUni(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToHGlobalUni", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* SecureStringGlobalAllocator(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SecureStringGlobalAllocator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* SecureStringToUnicode(Il2CppObject* a0, ::pha::game::Marshal_SecureStringAllocator* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SecureStringToUnicode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* SecureStringToGlobalAllocUnicode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SecureStringToGlobalAllocUnicode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void StructureToPtr(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StructureToPtr", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* UnsafeAddrOfPinnedArrayElement(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsafeAddrOfPinnedArrayElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void WriteByte(Il2CppObject* a0, int32_t a1, uint8_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteByte", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void WriteInt16(Il2CppObject* a0, int32_t a1, int16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteInt16", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void WriteInt32(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteInt32", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void WriteInt64(Il2CppObject* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteInt64", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void WriteIntPtr(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteIntPtr", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetDelegateForFunctionPointerInternal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDelegateForFunctionPointerInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetDelegateForFunctionPointer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDelegateForFunctionPointer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetFunctionPointerForDelegateInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFunctionPointerForDelegateInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetFunctionPointerForDelegate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFunctionPointerForDelegate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void SetLastWin32Error(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLastWin32Error", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetCustomMarshalerInstance(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomMarshalerInstance", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

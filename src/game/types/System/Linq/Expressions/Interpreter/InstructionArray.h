@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_KeyValuePair_int__object__;
-struct System_Linq_Expressions_Interpreter_Instruction;
-struct System_Linq_Expressions_Interpreter_RuntimeLabel;
-
+#pragma pack(push, 1)
 struct System_Linq_Expressions_Interpreter_InstructionArray {
     int32_t MaxStackDepth;  // 0x0
     int32_t MaxContinuationDepth;  // 0x4
-    Il2CppArray<::pha::game::System_Linq_Expressions_Interpreter_Instruction*>* Instructions;  // 0x8
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* Objects;  // 0x10
-    Il2CppArray<::pha::game::System_Linq_Expressions_Interpreter_RuntimeLabel*>* Labels;  // 0x18
-    ::pha::game::System_Collections_Generic_List_KeyValuePair_int__object__* DebugCookies;  // 0x20
+    Il2CppObject* Instructions;  // 0x8
+    Il2CppObject* Objects;  // 0x10
+    Il2CppObject* Labels;  // 0x18
+    Il2CppObject* DebugCookies;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.InstructionArray");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_InstructionArray) == 0x28, "sizeof(System_Linq_Expressions_Interpreter_InstructionArray)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionArray, MaxStackDepth) == 0x0, "System_Linq_Expressions_Interpreter_InstructionArray.MaxStackDepth");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionArray, MaxContinuationDepth) == 0x4, "System_Linq_Expressions_Interpreter_InstructionArray.MaxContinuationDepth");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionArray, Instructions) == 0x8, "System_Linq_Expressions_Interpreter_InstructionArray.Instructions");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionArray, Objects) == 0x10, "System_Linq_Expressions_Interpreter_InstructionArray.Objects");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionArray, Labels) == 0x18, "System_Linq_Expressions_Interpreter_InstructionArray.Labels");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionArray, DebugCookies) == 0x20, "System_Linq_Expressions_Interpreter_InstructionArray.DebugCookies");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Tilemaps_TileChangeData : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3Int m_Position;  // 0x10
-    uint8_t _pad_0x1c[0x4];
-    ::pha::unity::Object* m_TileAsset;  // 0x20
-    ::pha::unity::Color m_Color;  // 0x28
-    ::pha::unity::Matrix4x4 m_Transform;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_Tilemaps_TileChangeData {
+    Il2CppObject* m_Position;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* m_TileAsset;  // 0x10
+    Il2CppObject* m_Color;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* m_Transform;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Tilemaps.TileChangeData");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Tilemaps_TileChangeData) == 0x78, "sizeof(UnityEngine_Tilemaps_TileChangeData)");
+static_assert(offsetof(UnityEngine_Tilemaps_TileChangeData, m_Position) == 0x0, "UnityEngine_Tilemaps_TileChangeData.m_Position");
+static_assert(offsetof(UnityEngine_Tilemaps_TileChangeData, m_TileAsset) == 0x10, "UnityEngine_Tilemaps_TileChangeData.m_TileAsset");
+static_assert(offsetof(UnityEngine_Tilemaps_TileChangeData, m_Color) == 0x18, "UnityEngine_Tilemaps_TileChangeData.m_Color");
+static_assert(offsetof(UnityEngine_Tilemaps_TileChangeData, m_Transform) == 0x28, "UnityEngine_Tilemaps_TileChangeData.m_Transform");
 
 }  // namespace pha::game

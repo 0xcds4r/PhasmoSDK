@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,132 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Compression_FastEncoderWindow;
-struct System_IO_Compression_Match;
-
-struct alignas(8) System_IO_Compression_FastEncoder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_Compression_FastEncoderWindow* _inputWindow;  // 0x10
-    ::pha::game::System_IO_Compression_Match* _currentMatch;  // 0x18
+#pragma pack(push, 1)
+struct System_IO_Compression_FastEncoder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _inputWindow;  // 0x10
+    Il2CppObject* _currentMatch;  // 0x18
     double _lastCompressionRatio;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.FastEncoder");
+        return klass;
+    }
+    int32_t get_BytesInHistory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BytesInHistory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_UnprocessedInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnprocessedInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void FlushInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushInput", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    double get_LastCompressionRatio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastCompressionRatio", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void GetBlock(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlock", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void GetCompressedData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompressedData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetBlockHeader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlockHeader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetBlockFooter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlockFooter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetCompressedOutput(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompressedOutput", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void GetCompressedOutput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompressedOutput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool InputAvailable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InputAvailable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool SafeToWriteTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SafeToWriteTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void WriteEndOfBlock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndOfBlock", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void WriteMatch(int32_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteMatch", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void WriteChar(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteChar", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void WriteDeflatePreamble(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDeflatePreamble", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_FastEncoder) == 0x28, "sizeof(System_IO_Compression_FastEncoder)");
+static_assert(offsetof(System_IO_Compression_FastEncoder, _inputWindow) == 0x10, "System_IO_Compression_FastEncoder._inputWindow");
+static_assert(offsetof(System_IO_Compression_FastEncoder, _currentMatch) == 0x18, "System_IO_Compression_FastEncoder._currentMatch");
+static_assert(offsetof(System_IO_Compression_FastEncoder, _lastCompressionRatio) == 0x20, "System_IO_Compression_FastEncoder._lastCompressionRatio");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/Background.h"
-#include "game/types/UnityEngine/UIElements/Length.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,40 +28,458 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_Column_;
-struct System_Action_Column__ColumnDataType_;
-struct System_Action_VisualElement_;
-struct System_Action_VisualElement__int_;
-struct System_Func_VisualElement_;
-struct UnityEngine_UIElements_Columns;
-
-struct alignas(8) UnityEngine_UIElements_Column : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_Title;  // 0x18
-    ::pha::game::UnityEngine_UIElements_Background m_Icon;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Column : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_Name;  // 0x10
+    Il2CppString* m_Title;  // 0x18
+    Il2CppObject* m_Icon;  // 0x20
+    uint8_t _pad_0x28[0x18];
     bool m_Visible;  // 0x40
-    uint8_t _pad_0x41[0x7];
-    ::pha::game::UnityEngine_UIElements_Length m_Width;  // 0x48
-    ::pha::game::UnityEngine_UIElements_Length m_MinWidth;  // 0x50
-    ::pha::game::UnityEngine_UIElements_Length m_MaxWidth;  // 0x58
-    float m_DesiredWidth;  // 0x60
-    bool m_Stretchable;  // 0x64
-    bool m_Sortable;  // 0x65
-    bool m_Optional;  // 0x66
-    bool m_Resizable;  // 0x67
-    ::pha::game::System_Func_VisualElement_* m_MakeHeader;  // 0x68
-    ::pha::game::System_Action_VisualElement_* m_BindHeader;  // 0x70
-    ::pha::game::System_Action_VisualElement_* m_UnbindHeader;  // 0x78
-    ::pha::game::System_Action_VisualElement_* m_DestroyHeader;  // 0x80
-    ::pha::game::System_Func_VisualElement_* m_MakeCell;  // 0x88
-    ::pha::game::System_Action_VisualElement__int_* m_BindCell;  // 0x90
-    ::pha::game::System_Action_VisualElement__int_* m_UnbindCellItem;  // 0x98
-    ::pha::game::System_Action_VisualElement_* _destroyCell_k__BackingField;  // 0xa0
-    ::pha::game::UnityEngine_UIElements_Columns* _collection_k__BackingField;  // 0xa8
-    ::pha::game::System_Action_Column__ColumnDataType_* changed;  // 0xb0
-    ::pha::game::System_Action_Column_* resized;  // 0xb8
+    uint8_t _pad_0x41[0x3];
+    Il2CppObject* m_Width;  // 0x44
+    Il2CppObject* m_MinWidth;  // 0x4c
+    Il2CppObject* m_MaxWidth;  // 0x54
+    float m_DesiredWidth;  // 0x5c
+    bool m_Stretchable;  // 0x60
+    bool m_Sortable;  // 0x61
+    bool m_Optional;  // 0x62
+    bool m_Resizable;  // 0x63
+    uint8_t _pad_0x64[0x4];
+    Il2CppObject* m_HeaderTemplate;  // 0x68
+    Il2CppObject* m_CellTemplate;  // 0x70
+    Il2CppObject* m_MakeHeader;  // 0x78
+    Il2CppObject* m_BindHeader;  // 0x80
+    Il2CppObject* m_UnbindHeader;  // 0x88
+    Il2CppObject* m_DestroyHeader;  // 0x90
+    Il2CppObject* m_MakeCell;  // 0x98
+    Il2CppObject* m_BindCell;  // 0xa0
+    Il2CppObject* m_UnbindCellItem;  // 0xa8
+    Il2CppObject* propertyChanged;  // 0xb0
+    uint8_t _pad_0xb8[0x20];
+    Il2CppObject* changed;  // 0xd8
+    Il2CppObject* resized;  // 0xe0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Column");
+        return klass;
+    }
+    void add_propertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_propertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_propertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_propertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_title() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_title", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_title(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_title", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_icon() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_icon", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_icon(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_icon", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_comparison() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_comparison", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_index", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_displayIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_visibleIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visibleIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_visible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_visible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_visible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_width() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_width", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_width(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_width", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_minWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_minWidth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_maxWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_maxWidth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_desiredWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_desiredWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_desiredWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_desiredWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_sortable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_sortable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_stretchable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stretchable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_stretchable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stretchable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_optional() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_optional", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_optional(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_optional", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_resizable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_resizable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_resizable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_resizable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_bindingPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindingPath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_headerTemplate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_headerTemplate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_headerTemplate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_headerTemplate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_cellTemplate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cellTemplate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_cellTemplate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cellTemplate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_makeHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_makeHeader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_makeHeader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_makeHeader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_bindHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindHeader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_unbindHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unbindHeader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_destroyHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destroyHeader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_makeCell() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_makeCell", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_makeCell(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_makeCell", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_bindCell() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindCell", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_unbindCell() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unbindCell", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_destroyCell() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destroyCell", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_collection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_collection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_collection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_collection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_changed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_changed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_changed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_changed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_resized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_resized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_resized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_resized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NotifyChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NotifyPropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyPropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWidth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetMaxWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxWidth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetMinWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMinWidth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Column) == 0xc0, "sizeof(UnityEngine_UIElements_Column)");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_Name) == 0x10, "UnityEngine_UIElements_Column.m_Name");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_Title) == 0x18, "UnityEngine_UIElements_Column.m_Title");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_Icon) == 0x20, "UnityEngine_UIElements_Column.m_Icon");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_Visible) == 0x40, "UnityEngine_UIElements_Column.m_Visible");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_Width) == 0x44, "UnityEngine_UIElements_Column.m_Width");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_MinWidth) == 0x4c, "UnityEngine_UIElements_Column.m_MinWidth");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_MaxWidth) == 0x54, "UnityEngine_UIElements_Column.m_MaxWidth");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_DesiredWidth) == 0x5c, "UnityEngine_UIElements_Column.m_DesiredWidth");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_Stretchable) == 0x60, "UnityEngine_UIElements_Column.m_Stretchable");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_Sortable) == 0x61, "UnityEngine_UIElements_Column.m_Sortable");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_Optional) == 0x62, "UnityEngine_UIElements_Column.m_Optional");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_Resizable) == 0x63, "UnityEngine_UIElements_Column.m_Resizable");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_HeaderTemplate) == 0x68, "UnityEngine_UIElements_Column.m_HeaderTemplate");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_CellTemplate) == 0x70, "UnityEngine_UIElements_Column.m_CellTemplate");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_MakeHeader) == 0x78, "UnityEngine_UIElements_Column.m_MakeHeader");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_BindHeader) == 0x80, "UnityEngine_UIElements_Column.m_BindHeader");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_UnbindHeader) == 0x88, "UnityEngine_UIElements_Column.m_UnbindHeader");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_DestroyHeader) == 0x90, "UnityEngine_UIElements_Column.m_DestroyHeader");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_MakeCell) == 0x98, "UnityEngine_UIElements_Column.m_MakeCell");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_BindCell) == 0xa0, "UnityEngine_UIElements_Column.m_BindCell");
+static_assert(offsetof(UnityEngine_UIElements_Column, m_UnbindCellItem) == 0xa8, "UnityEngine_UIElements_Column.m_UnbindCellItem");
+static_assert(offsetof(UnityEngine_UIElements_Column, propertyChanged) == 0xb0, "UnityEngine_UIElements_Column.propertyChanged");
+static_assert(offsetof(UnityEngine_UIElements_Column, changed) == 0xd8, "UnityEngine_UIElements_Column.changed");
+static_assert(offsetof(UnityEngine_UIElements_Column, resized) == 0xe0, "UnityEngine_UIElements_Column.resized");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Micosmo/SensorToolkit/DirectionalGrid.h"
-#include "game/types/Micosmo/SensorToolkit/NativeSobolSequence.h"
-#include "game/types/Unity/Collections/NativeArray_VelocityObstacle_.h"
+#include "game/types/Game/u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_.h"
 
 namespace pha::game {
 
@@ -31,36 +30,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_GameObject__VelocityEstimator_;
-struct System_Collections_Generic_List_Sensor_;
-struct System_Collections_Generic_List_SignalProcessor_;
-struct System_Collections_Generic_List_Signal_;
-
-struct alignas(8) Micosmo_SensorToolkit_SteerVO : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_SteerVO : ::pha::il2cpp::Il2CppObject {
     float PreferredSpeed;  // 0x10
     float MaxSpeed;  // 0x14
-    ::pha::game::System_Collections_Generic_List_Sensor_* Sensors;  // 0x18
-    ::pha::game::System_Collections_Generic_List_SignalProcessor_* SignalProcessors;  // 0x20
+    Il2CppObject* Sensors;  // 0x18
+    Il2CppObject* SignalProcessors;  // 0x20
     float AgentRadius;  // 0x28
     float TimeHorizon;  // 0x2c
     int32_t SamplesPerPulse;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::Micosmo_SensorToolkit_DirectionalGrid lowSpeedMap;  // 0x38
-    ::pha::game::Micosmo_SensorToolkit_DirectionalGrid highSpeedMap;  // 0x78
-    ::pha::game::System_Collections_Generic_Dictionary_GameObject__VelocityEstimator_* velocities;  // 0xb8
-    ::pha::game::System_Collections_Generic_Dictionary_GameObject__VelocityEstimator_* nextVelocities;  // 0xc0
-    ::pha::game::Unity_Collections_NativeArray_VelocityObstacle_ sharedVelocityObstacles;  // 0xc8
-    ::pha::game::Micosmo_SensorToolkit_DirectionalGrid sharedLowSpeed;  // 0xd8
-    ::pha::game::Micosmo_SensorToolkit_DirectionalGrid sharedHighSpeed;  // 0x118
-    ::pha::game::Micosmo_SensorToolkit_NativeSobolSequence sobolCell;  // 0x158
-    ::pha::game::Micosmo_SensorToolkit_NativeSobolSequence sobolSpeed;  // 0x188
+    Il2CppObject* lowSpeedMap;  // 0x38
+    uint8_t _pad_0x40[0x38];
+    Il2CppObject* highSpeedMap;  // 0x78
+    uint8_t _pad_0x80[0x38];
+    Il2CppObject* velocities;  // 0xb8
+    Il2CppObject* nextVelocities;  // 0xc0
+    Il2CppObject* sharedVelocityObstacles;  // 0xc8
+    uint8_t _pad_0xd0[0x8];
+    Il2CppObject* sharedLowSpeed;  // 0xd8
+    uint8_t _pad_0xe0[0x38];
+    Il2CppObject* sharedHighSpeed;  // 0x118
+    uint8_t _pad_0x120[0x38];
+    Il2CppObject* sobolCell;  // 0x158
+    uint8_t _pad_0x160[0x28];
+    Il2CppObject* sobolSpeed;  // 0x188
+    uint8_t _pad_0x190[0x28];
     float runningPreferredSpeed;  // 0x1b8
     float runningMaxSpeed;  // 0x1bc
     float completePreferredSpeed;  // 0x1c0
     float completeMaxSpeed;  // 0x1c4
-    ::pha::game::System_Collections_Generic_List_Signal_* worklist;  // 0x1c8
+    Il2CppObject* worklist;  // 0x1c8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.SteerVO");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_ get_HighSpeedMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HighSpeedMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_>(this);
+    }
+    ::pha::game::u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_ get_LowSpeedMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LowSpeedMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_SteerVO) == 0x1d0, "sizeof(Micosmo_SensorToolkit_SteerVO)");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, PreferredSpeed) == 0x10, "Micosmo_SensorToolkit_SteerVO.PreferredSpeed");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, MaxSpeed) == 0x14, "Micosmo_SensorToolkit_SteerVO.MaxSpeed");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, Sensors) == 0x18, "Micosmo_SensorToolkit_SteerVO.Sensors");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, SignalProcessors) == 0x20, "Micosmo_SensorToolkit_SteerVO.SignalProcessors");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, AgentRadius) == 0x28, "Micosmo_SensorToolkit_SteerVO.AgentRadius");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, TimeHorizon) == 0x2c, "Micosmo_SensorToolkit_SteerVO.TimeHorizon");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, SamplesPerPulse) == 0x30, "Micosmo_SensorToolkit_SteerVO.SamplesPerPulse");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, lowSpeedMap) == 0x38, "Micosmo_SensorToolkit_SteerVO.lowSpeedMap");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, highSpeedMap) == 0x78, "Micosmo_SensorToolkit_SteerVO.highSpeedMap");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, velocities) == 0xb8, "Micosmo_SensorToolkit_SteerVO.velocities");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, nextVelocities) == 0xc0, "Micosmo_SensorToolkit_SteerVO.nextVelocities");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, sharedVelocityObstacles) == 0xc8, "Micosmo_SensorToolkit_SteerVO.sharedVelocityObstacles");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, sharedLowSpeed) == 0xd8, "Micosmo_SensorToolkit_SteerVO.sharedLowSpeed");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, sharedHighSpeed) == 0x118, "Micosmo_SensorToolkit_SteerVO.sharedHighSpeed");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, sobolCell) == 0x158, "Micosmo_SensorToolkit_SteerVO.sobolCell");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, sobolSpeed) == 0x188, "Micosmo_SensorToolkit_SteerVO.sobolSpeed");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, runningPreferredSpeed) == 0x1b8, "Micosmo_SensorToolkit_SteerVO.runningPreferredSpeed");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, runningMaxSpeed) == 0x1bc, "Micosmo_SensorToolkit_SteerVO.runningMaxSpeed");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, completePreferredSpeed) == 0x1c0, "Micosmo_SensorToolkit_SteerVO.completePreferredSpeed");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, completeMaxSpeed) == 0x1c4, "Micosmo_SensorToolkit_SteerVO.completeMaxSpeed");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerVO, worklist) == 0x1c8, "Micosmo_SensorToolkit_SteerVO.worklist");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,29 +32,16 @@ using il2cpp::Il2CppString;
 
 struct WalkieTalkie;
 
+#pragma pack(push, 1)
 struct PCVoice : ::pha::game::PlayerVoice {
-    ::pha::game::WalkieTalkie* walkieTalkie;  // 0x90
+    ::pha::game::WalkieTalkie* walkieTalkie;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCVoice");
         return klass;
     }
-    void OnLocalPushToTalk(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLocalPushToTalk", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnGlobalPushToTalk(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnGlobalPushToTalk", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(PCVoice, walkieTalkie) == 0x90, "PCVoice.walkieTalkie");
-static_assert(sizeof(PCVoice) == 0x98, "sizeof(PCVoice)");
+static_assert(offsetof(PCVoice, walkieTalkie) == 0x88, "PCVoice.walkieTalkie");
 
 }  // namespace pha::game

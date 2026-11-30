@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioClip;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeData : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* stateName;  // 0x10
-    ::pha::game::UnityEngine_AudioClip* stateEntered;  // 0x18
-    ::pha::game::UnityEngine_AudioClip* stateExited;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeData : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* stateName;  // 0x10
+    Il2CppObject* stateEntered;  // 0x18
+    Il2CppObject* stateExited;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.Theme.Audio.AudioAffordanceThemeData");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeData) == 0x28, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeData)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeData, stateName) == 0x10, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeData.stateName");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeData, stateEntered) == 0x18, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeData.stateEntered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeData, stateExited) == 0x20, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeData.stateExited");
 
 }  // namespace pha::game

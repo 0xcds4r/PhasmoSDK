@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputActionProperty.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,42 +29,56 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct CameraFocusUI;
-struct DG_Tweening_Sequence;
 struct GamepadButton;
 struct PerspectiveCameraAdjuster;
-struct UnityEngine_CanvasGroup;
-struct UnityEngine_Rendering_Volume;
-struct UnityEngine_UI_Button;
 
+#pragma pack(push, 1)
 struct CameraFocusController : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Camera* worldCam;  // 0x20
-    ::pha::game::UnityEngine_Rendering_Volume* volume;  // 0x28
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty leftAction;  // 0x30
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty rightAction;  // 0x48
-    ::pha::game::UnityEngine_UI_Button* leftButton;  // 0x60
-    ::pha::game::UnityEngine_UI_Button* rightButton;  // 0x68
+    Il2CppObject* worldCam;  // 0x20
+    Il2CppObject* volume;  // 0x28
+    Il2CppObject* leftAction;  // 0x30
+    uint8_t _pad_0x38[0x10];
+    Il2CppObject* rightAction;  // 0x48
+    uint8_t _pad_0x50[0x10];
+    Il2CppObject* leftButton;  // 0x60
+    Il2CppObject* rightButton;  // 0x68
     ::pha::game::GamepadButton* m_leftGamepadButton;  // 0x70
     ::pha::game::GamepadButton* m_rightGamepadButton;  // 0x78
-    ::pha::game::UnityEngine_CanvasGroup* arrowGroup;  // 0x80
+    Il2CppObject* arrowGroup;  // 0x80
     ::pha::game::PerspectiveCameraAdjuster* perspective;  // 0x88
     ::pha::game::CameraFocusUI* menuFocus;  // 0x90
     ::pha::game::CameraFocusUI* mapFocus;  // 0x98
     ::pha::game::CameraFocusUI* shopFocus;  // 0xa0
-    Il2CppArray<::pha::game::CameraFocusUI*>* allFocusCams;  // 0xa8
+    Il2CppObject* allFocusCams;  // 0xa8
     ::pha::game::CameraFocusUI* currentFocus;  // 0xb0
-    ::pha::game::DG_Tweening_Sequence* focusSequence;  // 0xb8
+    Il2CppObject* focusSequence;  // 0xb8
     int32_t currentFocusID;  // 0xc0
     float fieldOfView;  // 0xc4
+    Il2CppObject* field_c8;  // 0xc8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CameraFocusController");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void FadeOutArrows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FadeOutArrows", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static ::pha::game::CameraFocusController* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::CameraFocusController*>();
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -74,12 +87,26 @@ struct CameraFocusController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void UpdateFOV() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFOV", 0);
+    void RegisterCamera(::pha::game::CameraFocusUI* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HideArrows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HideArrows", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void VisibleCanvas(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisibleCanvas", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
     void SetCamera(::pha::game::CameraFocusUI* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetCamera", 1);
@@ -88,82 +115,12 @@ struct CameraFocusController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void NextCamera() {
-        static const il2cpp::Method method = StaticClass().GetMethod("NextCamera", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    int32_t GetNextCameraIndex() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetNextCameraIndex", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this);
-    }
-    void PreviousCamera() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PreviousCamera", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    int32_t GetPreviousCameraIndex() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPreviousCameraIndex", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this);
-    }
-    void ForceMenuCamera() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceMenuCamera", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void NextCamera(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("NextCamera", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PreviousCamera(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PreviousCamera", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool CanGoNext() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanGoNext", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool CanGoPrevious() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanGoPrevious", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
     void ArrowCheck() {
         static const il2cpp::Method method = StaticClass().GetMethod("ArrowCheck", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void VisibleCanvas(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("VisibleCanvas", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void VisibleCanvasAll() {
         static const il2cpp::Method method = StaticClass().GetMethod("VisibleCanvasAll", 0);
@@ -179,21 +136,36 @@ struct CameraFocusController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void FadeOutArrows() {
-        static const il2cpp::Method method = StaticClass().GetMethod("FadeOutArrows", 0);
+    void NextCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextCamera", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void HideArrows() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HideArrows", 0);
+    void ForceMenuCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceMenuCamera", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PreviousCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreviousCamera", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CameraFocusController, worldCam) == 0x20, "CameraFocusController.worldCam");
 static_assert(offsetof(CameraFocusController, volume) == 0x28, "CameraFocusController.volume");
@@ -213,6 +185,6 @@ static_assert(offsetof(CameraFocusController, currentFocus) == 0xb0, "CameraFocu
 static_assert(offsetof(CameraFocusController, focusSequence) == 0xb8, "CameraFocusController.focusSequence");
 static_assert(offsetof(CameraFocusController, currentFocusID) == 0xc0, "CameraFocusController.currentFocusID");
 static_assert(offsetof(CameraFocusController, fieldOfView) == 0xc4, "CameraFocusController.fieldOfView");
-static_assert(sizeof(CameraFocusController) == 0xc8, "sizeof(CameraFocusController)");
+static_assert(offsetof(CameraFocusController, field_c8) == 0xc8, "CameraFocusController.field_c8");
 
 }  // namespace pha::game

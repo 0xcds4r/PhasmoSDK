@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_SecureString;
-
-struct alignas(8) System_Net_NetworkCredential : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_domain;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_userName;  // 0x18
-    ::pha::game::System_Security_SecureString* m_password;  // 0x20
+#pragma pack(push, 1)
+struct System_Net_NetworkCredential : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_domain;  // 0x10
+    Il2CppString* m_userName;  // 0x18
+    Il2CppObject* m_password;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.NetworkCredential");
+        return klass;
+    }
+    Il2CppString* get_UserName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_UserName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UserName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Password() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Password", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Password(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Password", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Domain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Domain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Domain(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Domain", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* InternalGetUserName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetUserName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* InternalGetPassword() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetPassword", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* InternalGetDomain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetDomain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetCredential(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCredential", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_NetworkCredential) == 0x28, "sizeof(System_Net_NetworkCredential)");
+static_assert(offsetof(System_Net_NetworkCredential, m_domain) == 0x10, "System_Net_NetworkCredential.m_domain");
+static_assert(offsetof(System_Net_NetworkCredential, m_userName) == 0x18, "System_Net_NetworkCredential.m_userName");
+static_assert(offsetof(System_Net_NetworkCredential, m_password) == 0x20, "System_Net_NetworkCredential.m_password");
 
 }  // namespace pha::game

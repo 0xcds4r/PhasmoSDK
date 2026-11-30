@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,146 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_object__object_;
-struct System_Collections_Generic_HashSet_VisualElement_;
-struct System_Collections_Generic_List_IBinding_;
-
-struct alignas(8) UnityEngine_UIElements_VisualTreeBindingsUpdater : ::pha::game::UnityEngine_UIElements_BaseVisualTreeHierarchyTrackerUpdater {
-    ::pha::game::System_Collections_Generic_HashSet_VisualElement_* m_ElementsWithBindings;  // 0x38
-    ::pha::game::System_Collections_Generic_HashSet_VisualElement_* m_ElementsToAdd;  // 0x40
-    ::pha::game::System_Collections_Generic_HashSet_VisualElement_* m_ElementsToRemove;  // 0x48
-    int64_t m_LastUpdateTime;  // 0x50
-    ::pha::game::System_Collections_Generic_HashSet_VisualElement_* m_ElementsToBind;  // 0x58
-    ::pha::game::System_Collections_Generic_Dictionary_object__object_* _temporaryObjectCache_k__BackingField;  // 0x60
-    ::pha::game::System_Collections_Generic_List_IBinding_* updatedBindings;  // 0x68
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_VisualTreeBindingsUpdater : ::pha::game::UnityEngine_UIElements_BaseVisualTreeHierarchyTrackerUpdater {
+    Il2CppObject* m_ElementsWithBindings;  // 0x40
+    Il2CppObject* m_ElementsToAdd;  // 0x48
+    Il2CppObject* m_ElementsToRemove;  // 0x50
+    int64_t m_LastUpdateTime;  // 0x58
+    Il2CppObject* m_ElementsToBind;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    Il2CppObject* updatedBindings;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.VisualTreeBindingsUpdater");
+        return klass;
+    }
+    Il2CppObject* get_profilerMarker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_profilerMarker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool get_disableBindingsThrottling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disableBindingsThrottling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    Il2CppObject* GetBindingObjectFromElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBindingObjectFromElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void StartTracking(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartTracking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StopTracking(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopTracking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_temporaryObjectCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_temporaryObjectCache", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* GetAdditionalBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAdditionalBinding", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void StartTrackingRecursive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartTrackingRecursive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StopTrackingRecursive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopTrackingRecursive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnVersionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVersionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnHierarchyChange(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHierarchyChange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static int64_t CurrentTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CurrentTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>();
+    }
+    static bool ShouldProcessBindings(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldProcessBindings", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void PerformTrackingOperations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformTrackingOperations", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateBindings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBindings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_VisualTreeBindingsUpdater) == 0x70, "sizeof(UnityEngine_UIElements_VisualTreeBindingsUpdater)");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeBindingsUpdater, m_ElementsWithBindings) == 0x40, "UnityEngine_UIElements_VisualTreeBindingsUpdater.m_ElementsWithBindings");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeBindingsUpdater, m_ElementsToAdd) == 0x48, "UnityEngine_UIElements_VisualTreeBindingsUpdater.m_ElementsToAdd");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeBindingsUpdater, m_ElementsToRemove) == 0x50, "UnityEngine_UIElements_VisualTreeBindingsUpdater.m_ElementsToRemove");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeBindingsUpdater, m_LastUpdateTime) == 0x58, "UnityEngine_UIElements_VisualTreeBindingsUpdater.m_LastUpdateTime");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeBindingsUpdater, m_ElementsToBind) == 0x60, "UnityEngine_UIElements_VisualTreeBindingsUpdater.m_ElementsToBind");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeBindingsUpdater, updatedBindings) == 0x70, "UnityEngine_UIElements_VisualTreeBindingsUpdater.updatedBindings");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Threading/CancellationToken.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,36 +28,152 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ProfilerStats_ProfilerStatsSettings;
-struct ProfilerStats_Serialization_StatsDataHeader;
-struct ProfilerStats_Serialization_StatsSerializerValues;
-struct System_Threading_CancellationTokenSource;
-struct System_Threading_Tasks_Task;
-
-struct alignas(8) ProfilerStats_Serialization_StatsSerializerBase : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ProfilerStats_Serialization_StatsSerializerBase : ::pha::il2cpp::Il2CppObject {
     uint16_t SERIALIZATION_VERSION;  // 0x10
     uint8_t _pad_0x12[0x6];
-    ::pha::il2cpp::Il2CppString* _targetDir;  // 0x18
-    ::pha::il2cpp::Il2CppString* _filePath;  // 0x20
-    ::pha::game::ProfilerStats_Serialization_StatsSerializerValues* _serializerValues;  // 0x28
-    ::pha::game::ProfilerStats_ProfilerStatsSettings* _profilerStatsSettings;  // 0x30
-    ::pha::game::ProfilerStats_Serialization_StatsDataHeader* _statsDataHeader;  // 0x38
-    Il2CppArray<double>* _capturedTimeSinceStartupBuffer;  // 0x40
-    Il2CppArray<double>* _capturedDeltaTimesBuffer;  // 0x48
+    Il2CppString* _targetDir;  // 0x18
+    Il2CppString* _filePath;  // 0x20
+    Il2CppObject* _serializerValues;  // 0x28
+    Il2CppObject* _profilerStatsSettings;  // 0x30
+    Il2CppObject* _statsDataHeader;  // 0x38
+    double _capturedTimeSinceStartupBuffer;  // 0x40
+    double _capturedDeltaTimesBuffer;  // 0x48
     int32_t _frameTimesValuesStride;  // 0x50
     uint8_t _pad_0x54[0x4];
-    Il2CppArray<double>* _capturedStatsValuesBuffer;  // 0x58
-    Il2CppArray<::pha::unity::Vector3*>* _capturedTransformValuesBuffer;  // 0x60
-    Il2CppArray<int32_t>* _transformValuesStrides;  // 0x68
+    double _capturedStatsValuesBuffer;  // 0x58
+    Il2CppObject* _capturedTransformValuesBuffer;  // 0x60
+    int32_t _transformValuesStrides;  // 0x68
+    uint8_t _pad_0x6c[0x4];
     int32_t _valueBuffersStartIndex;  // 0x70
     int32_t _valueBuffersEndIndex;  // 0x74
     bool _isAsync;  // 0x78
     uint8_t _pad_0x79[0x7];
-    ::pha::game::System_Threading_Tasks_Task* _asyncSerializationTask;  // 0x80
-    ::pha::game::System_Threading_CancellationTokenSource* _cancellationTokenSource;  // 0x88
-    ::pha::game::System_Threading_CancellationToken _cancellationToken;  // 0x90
+    Il2CppObject* _asyncSerializationTask;  // 0x80
+    Il2CppObject* _cancellationTokenSource;  // 0x88
+    Il2CppObject* _cancellationToken;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.StatsSerializerBase");
+        return klass;
+    }
+    Il2CppString* get_FilePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FilePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartNewSession() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartNewSession", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppString* GetTargetDirectory(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTargetDirectory", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    void WriteFileHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFileHeader", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* WriteFileHeaderAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFileHeaderAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void WritePayload(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePayload", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* WritePayloadAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePayloadAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SerializeRecorderBuffers(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeRecorderBuffers", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteCapturedValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCapturedValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* WriteCapturedValuesAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCapturedValuesAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateDataPayload(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDataPayload", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization_StatsSerializerBase) == 0x98, "sizeof(ProfilerStats_Serialization_StatsSerializerBase)");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, SERIALIZATION_VERSION) == 0x10, "ProfilerStats_Serialization_StatsSerializerBase.SERIALIZATION_VERSION");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _targetDir) == 0x18, "ProfilerStats_Serialization_StatsSerializerBase._targetDir");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _filePath) == 0x20, "ProfilerStats_Serialization_StatsSerializerBase._filePath");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _serializerValues) == 0x28, "ProfilerStats_Serialization_StatsSerializerBase._serializerValues");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _profilerStatsSettings) == 0x30, "ProfilerStats_Serialization_StatsSerializerBase._profilerStatsSettings");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _statsDataHeader) == 0x38, "ProfilerStats_Serialization_StatsSerializerBase._statsDataHeader");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _capturedTimeSinceStartupBuffer) == 0x40, "ProfilerStats_Serialization_StatsSerializerBase._capturedTimeSinceStartupBuffer");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _capturedDeltaTimesBuffer) == 0x48, "ProfilerStats_Serialization_StatsSerializerBase._capturedDeltaTimesBuffer");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _frameTimesValuesStride) == 0x50, "ProfilerStats_Serialization_StatsSerializerBase._frameTimesValuesStride");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _capturedStatsValuesBuffer) == 0x58, "ProfilerStats_Serialization_StatsSerializerBase._capturedStatsValuesBuffer");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _capturedTransformValuesBuffer) == 0x60, "ProfilerStats_Serialization_StatsSerializerBase._capturedTransformValuesBuffer");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _transformValuesStrides) == 0x68, "ProfilerStats_Serialization_StatsSerializerBase._transformValuesStrides");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _valueBuffersStartIndex) == 0x70, "ProfilerStats_Serialization_StatsSerializerBase._valueBuffersStartIndex");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _valueBuffersEndIndex) == 0x74, "ProfilerStats_Serialization_StatsSerializerBase._valueBuffersEndIndex");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _isAsync) == 0x78, "ProfilerStats_Serialization_StatsSerializerBase._isAsync");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _asyncSerializationTask) == 0x80, "ProfilerStats_Serialization_StatsSerializerBase._asyncSerializationTask");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _cancellationTokenSource) == 0x88, "ProfilerStats_Serialization_StatsSerializerBase._cancellationTokenSource");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBase, _cancellationToken) == 0x90, "ProfilerStats_Serialization_StatsSerializerBase._cancellationToken");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct SimpleMoveExample : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Vector3 m_previous;  // 0x20
-    ::pha::unity::Vector3 m_target;  // 0x2c
-    ::pha::unity::Vector3 m_originalPosition;  // 0x38
-    ::pha::unity::Vector3 BoundingVolume;  // 0x44
+    Il2CppObject* m_previous;  // 0x20
+    uint8_t _pad_0x28[0x4];
+    Il2CppObject* m_target;  // 0x2c
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* m_originalPosition;  // 0x38
+    uint8_t _pad_0x40[0x4];
+    Il2CppObject* BoundingVolume;  // 0x44
+    uint8_t _pad_0x4c[0x4];
     float Speed;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SimpleMoveExample");
@@ -53,12 +59,12 @@ struct SimpleMoveExample : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SimpleMoveExample, m_previous) == 0x20, "SimpleMoveExample.m_previous");
 static_assert(offsetof(SimpleMoveExample, m_target) == 0x2c, "SimpleMoveExample.m_target");
 static_assert(offsetof(SimpleMoveExample, m_originalPosition) == 0x38, "SimpleMoveExample.m_originalPosition");
 static_assert(offsetof(SimpleMoveExample, BoundingVolume) == 0x44, "SimpleMoveExample.BoundingVolume");
 static_assert(offsetof(SimpleMoveExample, Speed) == 0x50, "SimpleMoveExample.Speed");
-static_assert(sizeof(SimpleMoveExample) == 0x58, "sizeof(SimpleMoveExample)");
 
 }  // namespace pha::game

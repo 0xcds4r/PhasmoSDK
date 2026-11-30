@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/XR/CoreUtils/Datums/Datum_AudioAffordanceTheme_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeDatum : ::pha::game::Unity_XR_CoreUtils_Datums_Datum_AudioAffordanceTheme_ {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeDatum : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.Theme.Audio.AudioAffordanceThemeDatum");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeDatum) == 0x38, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeDatum)");
+
 
 }  // namespace pha::game

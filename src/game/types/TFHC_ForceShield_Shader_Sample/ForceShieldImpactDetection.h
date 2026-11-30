@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) TFHC_ForceShield_Shader_Sample_ForceShieldImpactDetection : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct TFHC_ForceShield_Shader_Sample_ForceShieldImpactDetection : ::pha::unity::MonoBehaviour {
     float hitTime;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_Material* mat;  // 0x28
+    Il2CppObject* mat;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TFHC_ForceShield_Shader_Sample.ForceShieldImpactDetection");
+        return klass;
+    }
+    void OnCollisionEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TFHC_ForceShield_Shader_Sample_ForceShieldImpactDetection) == 0x30, "sizeof(TFHC_ForceShield_Shader_Sample_ForceShieldImpactDetection)");
+static_assert(offsetof(TFHC_ForceShield_Shader_Sample_ForceShieldImpactDetection, hitTime) == 0x20, "TFHC_ForceShield_Shader_Sample_ForceShieldImpactDetection.hitTime");
+static_assert(offsetof(TFHC_ForceShield_Shader_Sample_ForceShieldImpactDetection, mat) == 0x28, "TFHC_ForceShield_Shader_Sample_ForceShieldImpactDetection.mat");
 
 }  // namespace pha::game

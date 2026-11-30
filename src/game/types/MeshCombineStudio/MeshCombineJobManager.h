@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,35 +28,148 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_CamGeometryCapture;
-struct MeshCombineStudio_FastList_MeshCombineJobManager_NewMeshObject_;
-struct MeshCombineStudio_MeshCache_SubMeshCache;
-struct MeshCombineStudio_MeshCombineJobManager_JobSettings;
-struct MeshCombineStudio_MeshCombineJobManager_MeshCombineJobsThread;
-struct System_Collections_Generic_Dictionary_Mesh__MeshCache_;
-struct System_Collections_Generic_Queue_MeshCombineJobManager_MeshCombineJob_;
+struct MeshCombineJobManager_JobSettings;
+struct MeshCombineJobManager_u__d1f__d27__d37__d2d__d22__d25__d2f__d33__d2e_;
 
-struct alignas(8) MeshCombineStudio_MeshCombineJobManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::MeshCombineStudio_MeshCombineJobManager_JobSettings* jobSettings;  // 0x20
-    ::pha::game::MeshCombineStudio_FastList_MeshCombineJobManager_NewMeshObject_* newMeshObjectsPool;  // 0x28
-    ::pha::game::System_Collections_Generic_Dictionary_Mesh__MeshCache_* meshCacheDictionary;  // 0x30
+#pragma pack(push, 1)
+struct MeshCombineStudio_MeshCombineJobManager : ::pha::unity::MonoBehaviour {
+    ::pha::game::MeshCombineJobManager_JobSettings* jobSettings;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
     int32_t totalNewMeshObjects;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_Collections_Generic_Queue_MeshCombineJobManager_MeshCombineJob_* meshCombineJobs;  // 0x40
-    Il2CppArray<::pha::game::MeshCombineStudio_MeshCombineJobManager_MeshCombineJobsThread*>* meshCombineJobsThreads;  // 0x48
-    ::pha::game::MeshCombineStudio_CamGeometryCapture* camGeometryCapture;  // 0x50
+    Il2CppObject* field_40;  // 0x40
+    ::pha::game::MeshCombineJobManager_u__d1f__d27__d37__d2d__d22__d25__d2f__d33__d2e_* field_48;  // 0x48
+    Il2CppObject* camGeometryCapture;  // 0x50
     int32_t cores;  // 0x58
     int32_t threadAmount;  // 0x5c
     int32_t startThreadId;  // 0x60
     int32_t endThreadId;  // 0x64
     bool abort;  // 0x68
     uint8_t _pad_0x69[0x7];
-    ::pha::game::MeshCombineStudio_MeshCache_SubMeshCache* tempMeshCache;  // 0x70
-    ::pha::unity::Ray ray;  // 0x78
-    ::pha::unity::RaycastHit hitInfo;  // 0x90
-    uint8_t _tail_0xbc[0x4];
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* ray;  // 0x78
+    uint8_t _pad_0x80[0x10];
+    Il2CppObject* hitInfo;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.MeshCombineJobManager");
+        return klass;
+    }
+    void AddJob(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddJob", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void CombineMeshesDone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineMeshesDone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteJobs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteJobs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ResetMeshCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetMeshCache", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* CreateInstance(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInstance", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void SetJobMode(::pha::game::MeshCombineJobManager_JobSettings* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetJobMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AbortJobs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AbortJobs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t MeshIntersectsSurface(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MeshIntersectsSurface", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_MeshCombineJobManager) == 0xc0, "sizeof(MeshCombineStudio_MeshCombineJobManager)");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, jobSettings) == 0x20, "MeshCombineStudio_MeshCombineJobManager.jobSettings");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, field_28) == 0x28, "MeshCombineStudio_MeshCombineJobManager.field_28");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, field_30) == 0x30, "MeshCombineStudio_MeshCombineJobManager.field_30");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, totalNewMeshObjects) == 0x38, "MeshCombineStudio_MeshCombineJobManager.totalNewMeshObjects");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, field_40) == 0x40, "MeshCombineStudio_MeshCombineJobManager.field_40");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, field_48) == 0x48, "MeshCombineStudio_MeshCombineJobManager.field_48");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, camGeometryCapture) == 0x50, "MeshCombineStudio_MeshCombineJobManager.camGeometryCapture");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, cores) == 0x58, "MeshCombineStudio_MeshCombineJobManager.cores");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, threadAmount) == 0x5c, "MeshCombineStudio_MeshCombineJobManager.threadAmount");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, startThreadId) == 0x60, "MeshCombineStudio_MeshCombineJobManager.startThreadId");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, endThreadId) == 0x64, "MeshCombineStudio_MeshCombineJobManager.endThreadId");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, abort) == 0x68, "MeshCombineStudio_MeshCombineJobManager.abort");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, field_70) == 0x70, "MeshCombineStudio_MeshCombineJobManager.field_70");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, ray) == 0x78, "MeshCombineStudio_MeshCombineJobManager.ray");
+static_assert(offsetof(MeshCombineStudio_MeshCombineJobManager, hitInfo) == 0x90, "MeshCombineStudio_MeshCombineJobManager.hitInfo");
 
 }  // namespace pha::game

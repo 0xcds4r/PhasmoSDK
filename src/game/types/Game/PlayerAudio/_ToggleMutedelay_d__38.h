@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct PlayerAudio;
-
-struct alignas(8) PlayerAudio__ToggleMutedelay_d__38 : ::pha::il2cpp::Il2CppObject {
-    int32_t __1__state;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppObject* __2__current;  // 0x18
-    ::pha::game::PlayerAudio* __4__this;  // 0x20
-    bool activateVoice;  // 0x28
-    uint8_t _pad_0x29[0x3];
-    int32_t VivoxChannelType;  // 0x2c
+#pragma pack(push, 1)
+struct PlayerAudio__ToggleMutedelay_d__38 : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* channelType;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    bool activateVoice;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PlayerAudio._ToggleMutedelay_d__38");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(PlayerAudio__ToggleMutedelay_d__38) == 0x30, "sizeof(PlayerAudio__ToggleMutedelay_d__38)");
+static_assert(offsetof(PlayerAudio__ToggleMutedelay_d__38, channelType) == 0x20, "PlayerAudio__ToggleMutedelay_d__38.channelType");
+static_assert(offsetof(PlayerAudio__ToggleMutedelay_d__38, activateVoice) == 0x30, "PlayerAudio__ToggleMutedelay_d__38.activateVoice");
 
 }  // namespace pha::game

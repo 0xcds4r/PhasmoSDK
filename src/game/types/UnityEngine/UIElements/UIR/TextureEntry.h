@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/TextureId.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture;
-
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_UIR_TextureEntry {
-    ::pha::game::UnityEngine_Texture* source;  // 0x0
-    ::pha::game::UnityEngine_UIElements_TextureId actual;  // 0x8
-    bool replaced;  // 0xc
-    uint8_t _tail_0xd[0x3];
+    Il2CppObject* source;  // 0x0
+    Il2CppObject* actual;  // 0x8
+    bool replaced() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.TextureEntry");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_TextureEntry) == 0x10, "sizeof(UnityEngine_UIElements_UIR_TextureEntry)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextureEntry, source) == 0x0, "UnityEngine_UIElements_UIR_TextureEntry.source");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextureEntry, actual) == 0x8, "UnityEngine_UIElements_UIR_TextureEntry.actual");
 
 }  // namespace pha::game

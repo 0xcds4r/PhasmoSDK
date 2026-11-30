@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_ReflectionProbe__List_LightSwitch__;
-struct System_Collections_Generic_HashSet_ReflectionProbe_;
+struct MapVariantData;
 
+#pragma pack(push, 1)
 struct ReflectionManager : ::pha::unity::MonoBehaviour {
     float MinLightProbeIntensity;  // 0x20
     float MaxLightProbeIntensity;  // 0x24
-    int32_t EasingFunction;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Collections_Generic_Dictionary_ReflectionProbe__List_LightSwitch__* _probeToLightSwitches;  // 0x30
-    ::pha::game::System_Collections_Generic_HashSet_ReflectionProbe_* _probesToUpdate;  // 0x38
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* _probeToLightSwitches;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* _probesToUpdate;  // 0x40
+    float field_48;  // 0x48
+    float field_4c;  // 0x4c
+    bool field_50;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ReflectionManager");
         return klass;
     }
-    void ResetReflectionProbe(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetReflectionProbe", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -69,12 +66,26 @@ struct ReflectionManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    void ResetReflectionProbe(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetReflectionProbe", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyMapVariant(::pha::game::MapVariantData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyMapVariant", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ResetProbes(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ResetProbes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void OnDestroy() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
@@ -83,29 +94,8 @@ struct ReflectionManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnSceneLoaded(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSceneLoaded", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnSceneLoaded() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSceneLoaded", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnSceneUnloaded(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSceneUnloaded", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnSceneUnloaded() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSceneUnloaded", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
@@ -118,20 +108,6 @@ struct ReflectionManager : ::pha::unity::MonoBehaviour {
         }
         method.InvokeStatic<void>(a0);
     }
-    void ResetAllProbes() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetAllProbes", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RemoveNullProbes() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveNullProbes", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     static ::pha::game::ReflectionManager* get_Instance() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
         if (!method) {
@@ -139,13 +115,32 @@ struct ReflectionManager : ::pha::unity::MonoBehaviour {
         }
         return method.InvokeStatic<::pha::game::ReflectionManager*>();
     }
+    static void AddSceneProbeIntensityOverrides(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSceneProbeIntensityOverrides", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool get_ResetProbes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResetProbes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x51[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ReflectionManager, MinLightProbeIntensity) == 0x20, "ReflectionManager.MinLightProbeIntensity");
 static_assert(offsetof(ReflectionManager, MaxLightProbeIntensity) == 0x24, "ReflectionManager.MaxLightProbeIntensity");
-static_assert(offsetof(ReflectionManager, EasingFunction) == 0x28, "ReflectionManager.EasingFunction");
+static_assert(offsetof(ReflectionManager, field_28) == 0x28, "ReflectionManager.field_28");
 static_assert(offsetof(ReflectionManager, _probeToLightSwitches) == 0x30, "ReflectionManager._probeToLightSwitches");
-static_assert(offsetof(ReflectionManager, _probesToUpdate) == 0x38, "ReflectionManager._probesToUpdate");
-static_assert(sizeof(ReflectionManager) == 0x40, "sizeof(ReflectionManager)");
+static_assert(offsetof(ReflectionManager, field_38) == 0x38, "ReflectionManager.field_38");
+static_assert(offsetof(ReflectionManager, _probesToUpdate) == 0x40, "ReflectionManager._probesToUpdate");
+static_assert(offsetof(ReflectionManager, field_48) == 0x48, "ReflectionManager.field_48");
+static_assert(offsetof(ReflectionManager, field_4c) == 0x4c, "ReflectionManager.field_4c");
+static_assert(offsetof(ReflectionManager, field_50) == 0x50, "ReflectionManager.field_50");
 
 }  // namespace pha::game

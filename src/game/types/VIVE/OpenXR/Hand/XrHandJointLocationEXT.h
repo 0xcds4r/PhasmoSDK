@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrPosef.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_Hand_XrHandJointLocationEXT : ::pha::il2cpp::Il2CppObject {
-    uint64_t locationFlags;  // 0x10
-    ::pha::game::VIVE_OpenXR_XrPosef pose;  // 0x18
-    float radius;  // 0x34
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Hand_XrHandJointLocationEXT {
+    Il2CppObject* locationFlags;  // 0x0
+    Il2CppObject* pose;  // 0x8
+    uint8_t _pad_0x10[0x14];
+    float radius;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Hand.XrHandJointLocationEXT");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Hand_XrHandJointLocationEXT) == 0x38, "sizeof(VIVE_OpenXR_Hand_XrHandJointLocationEXT)");
+static_assert(offsetof(VIVE_OpenXR_Hand_XrHandJointLocationEXT, locationFlags) == 0x0, "VIVE_OpenXR_Hand_XrHandJointLocationEXT.locationFlags");
+static_assert(offsetof(VIVE_OpenXR_Hand_XrHandJointLocationEXT, pose) == 0x8, "VIVE_OpenXR_Hand_XrHandJointLocationEXT.pose");
+static_assert(offsetof(VIVE_OpenXR_Hand_XrHandJointLocationEXT, radius) == 0x24, "VIVE_OpenXR_Hand_XrHandJointLocationEXT.radius");
 
 }  // namespace pha::game

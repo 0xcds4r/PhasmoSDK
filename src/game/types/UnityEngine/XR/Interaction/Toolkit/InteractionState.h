@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_XR_Interaction_Toolkit_InteractionState {
     float m_Value;  // 0x0
     bool m_Active;  // 0x4
     bool m_ActivatedThisFrame;  // 0x5
     bool m_DeactivatedThisFrame;  // 0x6
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.InteractionState");
+        return klass;
+    }
+    float get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_value(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_active() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_active", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_active(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_active", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_activatedThisFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activatedThisFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_activatedThisFrame(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activatedThisFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_deactivatedThisFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deactivatedThisFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_deactivatedThisFrame(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deactivatedThisFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetFrameState(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFrameState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetFrameState(bool a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFrameState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetFrameDependent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFrameDependent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetFrameDependent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetFrameDependent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_deActivatedThisFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deActivatedThisFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_deActivatedThisFrame(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deActivatedThisFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x7[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_InteractionState) == 0x8, "sizeof(UnityEngine_XR_Interaction_Toolkit_InteractionState)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_InteractionState, m_Value) == 0x0, "UnityEngine_XR_Interaction_Toolkit_InteractionState.m_Value");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_InteractionState, m_Active) == 0x4, "UnityEngine_XR_Interaction_Toolkit_InteractionState.m_Active");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_InteractionState, m_ActivatedThisFrame) == 0x5, "UnityEngine_XR_Interaction_Toolkit_InteractionState.m_ActivatedThisFrame");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_InteractionState, m_DeactivatedThisFrame) == 0x6, "UnityEngine_XR_Interaction_Toolkit_InteractionState.m_DeactivatedThisFrame");
 
 }  // namespace pha::game

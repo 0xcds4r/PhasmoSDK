@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_Player;
+struct Player;
 
-struct alignas(8) Photon_Pun_InstantiateParameters : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<int32_t>* viewIDs;  // 0x10
-    uint8_t objLevelPrefix;  // 0x18
-    uint8_t _pad_0x19[0x7];
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* data;  // 0x20
-    uint8_t group;  // 0x28
-    uint8_t _pad_0x29[0x3];
-    ::pha::unity::Quaternion rotation;  // 0x2c
-    ::pha::unity::Vector3 position;  // 0x3c
-    ::pha::il2cpp::Il2CppString* prefabName;  // 0x48
-    ::pha::game::Photon_Realtime_Player* creator;  // 0x50
-    int32_t timestamp;  // 0x58
-    uint8_t _tail_0x5c[0x4];
+#pragma pack(push, 1)
+struct Photon_Pun_InstantiateParameters {
+    int32_t viewIDs;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    uint8_t objLevelPrefix;  // 0x8
+    uint8_t _pad_0x9[0x7];
+    Il2CppObject* data;  // 0x10
+    uint8_t group;  // 0x18
+    uint8_t _pad_0x19[0x3];
+    Il2CppObject* rotation;  // 0x1c
+    uint8_t _pad_0x24[0x8];
+    Il2CppObject* position;  // 0x2c
+    uint8_t _pad_0x34[0x4];
+    Il2CppString* prefabName;  // 0x38
+    ::pha::game::Player* creator;  // 0x40
+    int32_t timestamp;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.InstantiateParameters");
+        return klass;
+    }
+    uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_InstantiateParameters) == 0x60, "sizeof(Photon_Pun_InstantiateParameters)");
+static_assert(offsetof(Photon_Pun_InstantiateParameters, viewIDs) == 0x0, "Photon_Pun_InstantiateParameters.viewIDs");
+static_assert(offsetof(Photon_Pun_InstantiateParameters, objLevelPrefix) == 0x8, "Photon_Pun_InstantiateParameters.objLevelPrefix");
+static_assert(offsetof(Photon_Pun_InstantiateParameters, data) == 0x10, "Photon_Pun_InstantiateParameters.data");
+static_assert(offsetof(Photon_Pun_InstantiateParameters, group) == 0x18, "Photon_Pun_InstantiateParameters.group");
+static_assert(offsetof(Photon_Pun_InstantiateParameters, rotation) == 0x1c, "Photon_Pun_InstantiateParameters.rotation");
+static_assert(offsetof(Photon_Pun_InstantiateParameters, position) == 0x2c, "Photon_Pun_InstantiateParameters.position");
+static_assert(offsetof(Photon_Pun_InstantiateParameters, prefabName) == 0x38, "Photon_Pun_InstantiateParameters.prefabName");
+static_assert(offsetof(Photon_Pun_InstantiateParameters, creator) == 0x40, "Photon_Pun_InstantiateParameters.creator");
+static_assert(offsetof(Photon_Pun_InstantiateParameters, timestamp) == 0x48, "Photon_Pun_InstantiateParameters.timestamp");
 
 }  // namespace pha::game

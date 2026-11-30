@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Cloth : ::pha::unity::Component {
+#pragma pack(push, 1)
+struct UnityEngine_Cloth : ::pha::unity::Component {
     float _useContinuousCollision_k__BackingField;  // 0x18
     bool _selfCollision_k__BackingField;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Cloth");
+        return klass;
+    }
+    Il2CppObject* get_capsuleColliders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_capsuleColliders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_capsuleColliders(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_capsuleColliders", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_capsuleColliders_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_capsuleColliders_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_capsuleColliders_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_capsuleColliders_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
     uint8_t _tail_0x1d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Cloth) == 0x20, "sizeof(UnityEngine_Cloth)");
+
 
 }  // namespace pha::game

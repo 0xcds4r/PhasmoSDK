@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_UxmlStringAttributeDescription;
-
-struct alignas(8) UnityEngine_UIElements_UxmlAttributeOverridesTraits : ::pha::game::UnityEngine_UIElements_UxmlTraits {
-    ::pha::game::UnityEngine_UIElements_UxmlStringAttributeDescription* m_ElementName;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UxmlAttributeOverridesTraits : ::pha::game::UnityEngine_UIElements_UxmlTraits {
+    Il2CppObject* m_ElementName;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UxmlAttributeOverridesTraits");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UxmlAttributeOverridesTraits) == 0x20, "sizeof(UnityEngine_UIElements_UxmlAttributeOverridesTraits)");
+static_assert(offsetof(UnityEngine_UIElements_UxmlAttributeOverridesTraits, m_ElementName) == 0x18, "UnityEngine_UIElements_UxmlAttributeOverridesTraits.m_ElementName");
 
 }  // namespace pha::game

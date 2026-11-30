@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Mono/Net/Security/MobileTlsContext.h"
-#include "game/types/System/Runtime/InteropServices/GCHandle.h"
 
 namespace pha::game {
 
@@ -30,39 +30,206 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_Interface_MonoTlsConnectionInfo;
-struct Mono_Unity_UnityTls_unitytls_key;
-struct Mono_Unity_UnityTls_unitytls_tlsctx;
-struct Mono_Unity_UnityTls_unitytls_tlsctx_certificate_callback;
-struct Mono_Unity_UnityTls_unitytls_tlsctx_read_callback;
-struct Mono_Unity_UnityTls_unitytls_tlsctx_write_callback;
-struct Mono_Unity_UnityTls_unitytls_tlsctx_x509verify_callback;
-struct Mono_Unity_UnityTls_unitytls_x509list;
-struct System_Exception;
-struct System_Security_Cryptography_X509Certificates_X509Certificate;
-struct System_Security_Cryptography_X509Certificates_X509Certificate2;
+struct UnityTls_unitytls_tlsctx_certificate_callback;
+struct UnityTls_unitytls_tlsctx_read_callback;
+struct UnityTls_unitytls_tlsctx_write_callback;
+struct UnityTls_unitytls_tlsctx_x509verify_callback;
+struct UnityTls_unitytls_x509list_ref;
 
-struct alignas(8) Mono_Unity_UnityTlsContext : ::pha::game::Mono_Net_Security_MobileTlsContext {
-    ::pha::game::Mono_Unity_UnityTls_unitytls_tlsctx* tlsContext;  // 0x58
-    ::pha::game::Mono_Unity_UnityTls_unitytls_x509list* requestedClientCertChain;  // 0x60
-    ::pha::game::Mono_Unity_UnityTls_unitytls_key* requestedClientKey;  // 0x68
-    ::pha::game::Mono_Unity_UnityTls_unitytls_tlsctx_read_callback* readCallback;  // 0x70
-    ::pha::game::Mono_Unity_UnityTls_unitytls_tlsctx_write_callback* writeCallback;  // 0x78
-    ::pha::game::Mono_Unity_UnityTls_unitytls_tlsctx_certificate_callback* certificateCallback;  // 0x80
-    ::pha::game::Mono_Unity_UnityTls_unitytls_tlsctx_x509verify_callback* verifyCallback;  // 0x88
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate* localClientCertificate;  // 0x90
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2* remoteCertificate;  // 0x98
-    ::pha::game::Mono_Security_Interface_MonoTlsConnectionInfo* connectioninfo;  // 0xa0
+#pragma pack(push, 1)
+struct Mono_Unity_UnityTlsContext : ::pha::game::Mono_Net_Security_MobileTlsContext {
+    uint8_t _pad_0x18[0x58];
+    ::pha::game::UnityTls_unitytls_tlsctx_read_callback* readCallback;  // 0x70
+    ::pha::game::UnityTls_unitytls_tlsctx_write_callback* writeCallback;  // 0x78
+    ::pha::game::UnityTls_unitytls_tlsctx_certificate_callback* certificateCallback;  // 0x80
+    ::pha::game::UnityTls_unitytls_tlsctx_x509verify_callback* verifyCallback;  // 0x88
+    Il2CppObject* localClientCertificate;  // 0x90
+    Il2CppObject* remoteCertificate;  // 0x98
+    Il2CppObject* connectioninfo;  // 0xa0
     bool isAuthenticated;  // 0xa8
     bool hasContext;  // 0xa9
     bool closedGraceful;  // 0xaa
     uint8_t _pad_0xab[0x5];
-    Il2CppArray<uint8_t>* writeBuffer;  // 0xb0
-    Il2CppArray<uint8_t>* readBuffer;  // 0xb8
-    ::pha::game::System_Runtime_InteropServices_GCHandle handle;  // 0xc0
-    ::pha::game::System_Exception* lastException;  // 0xc8
+    uint8_t writeBuffer;  // 0xb0
+    uint8_t _pad_0xb1[0x7];
+    uint8_t readBuffer;  // 0xb8
+    uint8_t _pad_0xb9[0x7];
+    Il2CppObject* handle;  // 0xc0
+    Il2CppObject* lastException;  // 0xc8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Unity.UnityTlsContext");
+        return klass;
+    }
+    static void ExtractNativeKeyAndChainFromManagedCertificate(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtractNativeKeyAndChainFromManagedCertificate", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    bool get_IsAuthenticated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAuthenticated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_LocalClientCertificate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalClientCertificate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RemoteCertificate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RemoteCertificate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Read(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* Write(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void Renegotiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Renegotiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool PendingRenegotiation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PendingRenegotiation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Shutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Shutdown", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartHandshake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartHandshake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ProcessHandshake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessHandshake", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void FinishHandshake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishHandshake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* WriteCallback(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCallback", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    Il2CppObject* WriteCallback(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCallback", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static Il2CppObject* ReadCallback(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCallback", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    Il2CppObject* ReadCallback(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCallback", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static ::pha::game::UnityTls_unitytls_x509verify_result VerifyCallback(Il2CppObject* a0, ::pha::game::UnityTls_unitytls_x509list_ref* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyCallback", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityTls_unitytls_x509verify_result>(a0, a1, a2);
+    }
+    ::pha::game::UnityTls_unitytls_x509verify_result VerifyCallback(::pha::game::UnityTls_unitytls_x509list_ref* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyCallback", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityTls_unitytls_x509verify_result>(this, a0, a1);
+    }
+    static void CertificateCallback(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CertificateCallback", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    void CertificateCallback(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CertificateCallback", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Unity_UnityTlsContext) == 0xd0, "sizeof(Mono_Unity_UnityTlsContext)");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, readCallback) == 0x70, "Mono_Unity_UnityTlsContext.readCallback");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, writeCallback) == 0x78, "Mono_Unity_UnityTlsContext.writeCallback");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, certificateCallback) == 0x80, "Mono_Unity_UnityTlsContext.certificateCallback");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, verifyCallback) == 0x88, "Mono_Unity_UnityTlsContext.verifyCallback");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, localClientCertificate) == 0x90, "Mono_Unity_UnityTlsContext.localClientCertificate");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, remoteCertificate) == 0x98, "Mono_Unity_UnityTlsContext.remoteCertificate");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, connectioninfo) == 0xa0, "Mono_Unity_UnityTlsContext.connectioninfo");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, isAuthenticated) == 0xa8, "Mono_Unity_UnityTlsContext.isAuthenticated");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, hasContext) == 0xa9, "Mono_Unity_UnityTlsContext.hasContext");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, closedGraceful) == 0xaa, "Mono_Unity_UnityTlsContext.closedGraceful");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, writeBuffer) == 0xb0, "Mono_Unity_UnityTlsContext.writeBuffer");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, readBuffer) == 0xb8, "Mono_Unity_UnityTlsContext.readBuffer");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, handle) == 0xc0, "Mono_Unity_UnityTlsContext.handle");
+static_assert(offsetof(Mono_Unity_UnityTlsContext, lastException) == 0xc8, "Mono_Unity_UnityTlsContext.lastException");
 
 }  // namespace pha::game

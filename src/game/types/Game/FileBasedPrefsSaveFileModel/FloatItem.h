@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) FileBasedPrefsSaveFileModel_FloatItem : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Key;  // 0x10
+#pragma pack(push, 1)
+struct FileBasedPrefsSaveFileModel_FloatItem : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Key;  // 0x10
     float Value;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("FileBasedPrefsSaveFileModel.FloatItem");
+        return klass;
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(FileBasedPrefsSaveFileModel_FloatItem) == 0x20, "sizeof(FileBasedPrefsSaveFileModel_FloatItem)");
+static_assert(offsetof(FileBasedPrefsSaveFileModel_FloatItem, Key) == 0x10, "FileBasedPrefsSaveFileModel_FloatItem.Key");
+static_assert(offsetof(FileBasedPrefsSaveFileModel_FloatItem, Value) == 0x18, "FileBasedPrefsSaveFileModel_FloatItem.Value");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/BottleneckHistogram.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_PerformanceBottleneck_;
-
-struct alignas(8) UnityEngine_Rendering_BottleneckHistory : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_PerformanceBottleneck_* m_Bottlenecks;  // 0x10
-    ::pha::game::UnityEngine_Rendering_BottleneckHistogram Histogram;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_BottleneckHistory : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Bottlenecks;  // 0x10
+    Il2CppObject* Histogram;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BottleneckHistory");
+        return klass;
+    }
+    void DiscardOldSamples(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DiscardOldSamples", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddBottleneckFromAveragedSample(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBottleneckFromAveragedSample", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ComputeHistogram() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeHistogram", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* DetermineBottleneck(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetermineBottleneck", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BottleneckHistory) == 0x28, "sizeof(UnityEngine_Rendering_BottleneckHistory)");
+static_assert(offsetof(UnityEngine_Rendering_BottleneckHistory, m_Bottlenecks) == 0x10, "UnityEngine_Rendering_BottleneckHistory.m_Bottlenecks");
+static_assert(offsetof(UnityEngine_Rendering_BottleneckHistory, Histogram) == 0x18, "UnityEngine_Rendering_BottleneckHistory.Histogram");
 
 }  // namespace pha::game

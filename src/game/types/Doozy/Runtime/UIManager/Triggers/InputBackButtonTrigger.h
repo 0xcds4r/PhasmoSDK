@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Signals_SignalEvent;
-struct Doozy_Runtime_Signals_SignalReceiver;
-
-struct alignas(8) Doozy_Runtime_UIManager_Triggers_InputBackButtonTrigger : ::pha::game::Doozy_Runtime_Signals_SignalProvider {
-    ::pha::game::Doozy_Runtime_Signals_SignalEvent* OnTrigger;  // 0x68
-    ::pha::game::Doozy_Runtime_Signals_SignalReceiver* _receiver_k__BackingField;  // 0x70
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Triggers_InputBackButtonTrigger : ::pha::game::Doozy_Runtime_Signals_SignalProvider {
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Triggers.InputBackButtonTrigger");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Triggers_InputBackButtonTrigger) == 0x78, "sizeof(Doozy_Runtime_UIManager_Triggers_InputBackButtonTrigger)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Triggers_InputBackButtonTrigger, field_68) == 0x68, "Doozy_Runtime_UIManager_Triggers_InputBackButtonTrigger.field_68");
+static_assert(offsetof(Doozy_Runtime_UIManager_Triggers_InputBackButtonTrigger, field_70) == 0x70, "Doozy_Runtime_UIManager_Triggers_InputBackButtonTrigger.field_70");
 
 }  // namespace pha::game

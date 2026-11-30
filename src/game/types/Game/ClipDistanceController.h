@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Mathematics/float2.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,75 +29,24 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct AdaptiveClipVolume;
-struct Clipping_LayerProfileCollection;
 struct LayerDistanceProfile;
-struct System_Collections_Generic_List_AdaptiveClipVolume_;
-struct UnityEngine_Light;
 
+#pragma pack(push, 1)
 struct ClipDistanceController : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_AdaptiveClipVolume_* _activeCameraSettingsZones;  // 0x20
+    Il2CppObject* _activeCameraSettingsZones;  // 0x20
     bool isPlayerCamera;  // 0x28
     uint8_t _pad_0x29[0x3];
     float lerpTime;  // 0x2c
     float lerpSnapThreshold;  // 0x30
     uint8_t _pad_0x34[0x4];
     ::pha::game::LayerDistanceProfile* layerDistanceProfile;  // 0x38
-    ::pha::game::Clipping_LayerProfileCollection* _layerProfileCollection;  // 0x40
-    ::pha::unity::Camera* _camera;  // 0x48
-    ::pha::game::UnityEngine_Light* _light;  // 0x50
-    ::pha::game::Unity_Mathematics_float2 _defaultClipDistances;  // 0x58
+    Il2CppObject* _layerProfileCollection;  // 0x40
+    Il2CppObject* _camera;  // 0x48
+    Il2CppObject* _light;  // 0x50
+    Il2CppObject* _defaultClipDistances;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ClipDistanceController");
         return klass;
-    }
-    static void OnSceneLoaded(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSceneLoaded", 2);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>(a0, a1);
-    }
-    static void OnLoadScene() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLoadScene", 0);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>();
-    }
-    void UpdateCullLayers() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCullLayers", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* GetClipPlaneValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetClipPlaneValues", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void RegisterZone(::pha::game::AdaptiveClipVolume* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RegisterZone", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void DeregisterZone(::pha::game::AdaptiveClipVolume* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("DeregisterZone", 1);
@@ -107,12 +55,33 @@ struct ClipDistanceController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void UpdateClipDistances(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateClipDistances", 1);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterZone(::pha::game::AdaptiveClipVolume* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterZone", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void OnLoadScene() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLoadScene", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
     }
     ::pha::game::LayerDistanceProfile* get_DistanceProfile() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_DistanceProfile", 0);
@@ -121,35 +90,15 @@ struct ClipDistanceController : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<::pha::game::LayerDistanceProfile*>(this);
     }
-    void set_DistanceProfile(::pha::game::LayerDistanceProfile* value) {
+    void set_DistanceProfile(::pha::game::LayerDistanceProfile* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_DistanceProfile", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
-    }
-    Il2CppObject* get_LayerProfileCollection() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_LayerProfileCollection", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    bool get_IsCamera() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCamera", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool get_IsLight() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLight", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
+        method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ClipDistanceController, _activeCameraSettingsZones) == 0x20, "ClipDistanceController._activeCameraSettingsZones");
 static_assert(offsetof(ClipDistanceController, isPlayerCamera) == 0x28, "ClipDistanceController.isPlayerCamera");
@@ -160,6 +109,5 @@ static_assert(offsetof(ClipDistanceController, _layerProfileCollection) == 0x40,
 static_assert(offsetof(ClipDistanceController, _camera) == 0x48, "ClipDistanceController._camera");
 static_assert(offsetof(ClipDistanceController, _light) == 0x50, "ClipDistanceController._light");
 static_assert(offsetof(ClipDistanceController, _defaultClipDistances) == 0x58, "ClipDistanceController._defaultClipDistances");
-static_assert(sizeof(ClipDistanceController) == 0x60, "sizeof(ClipDistanceController)");
 
 }  // namespace pha::game

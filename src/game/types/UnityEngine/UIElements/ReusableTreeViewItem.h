@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,29 +30,159 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_ChangeEvent_bool__;
-struct System_Action_PointerUpEvent_;
-struct UnityEngine_UIElements_EventCallback_ChangeEvent_bool__;
-struct UnityEngine_UIElements_EventCallback_GeometryChangedEvent_;
-struct UnityEngine_UIElements_EventCallback_PointerUpEvent_;
-struct UnityEngine_UIElements_Toggle;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_ReusableTreeViewItem : ::pha::game::UnityEngine_UIElements_ReusableCollectionItem {
-    ::pha::game::UnityEngine_UIElements_Toggle* m_Toggle;  // 0x48
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Container;  // 0x50
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_IndentElement;  // 0x58
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_BindableContainer;  // 0x60
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Checkmark;  // 0x68
-    ::pha::game::System_Action_PointerUpEvent_* onPointerUp;  // 0x70
-    ::pha::game::System_Action_ChangeEvent_bool__* onToggleValueChanged;  // 0x78
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ReusableTreeViewItem : ::pha::game::UnityEngine_UIElements_ReusableCollectionItem {
+    Il2CppObject* m_Toggle;  // 0x48
+    Il2CppObject* m_Container;  // 0x50
+    Il2CppObject* m_IndentElement;  // 0x58
+    Il2CppObject* m_BindableContainer;  // 0x60
+    Il2CppObject* m_Checkmark;  // 0x68
+    Il2CppObject* onPointerUp;  // 0x70
+    Il2CppObject* onToggleValueChanged;  // 0x78
     int32_t m_Depth;  // 0x80
     float m_IndentWidth;  // 0x84
-    ::pha::game::UnityEngine_UIElements_EventCallback_PointerUpEvent_* m_PointerUpCallback;  // 0x88
-    ::pha::game::UnityEngine_UIElements_EventCallback_ChangeEvent_bool__* m_ToggleValueChangedCallback;  // 0x90
-    ::pha::game::UnityEngine_UIElements_EventCallback_GeometryChangedEvent_* m_ToggleGeometryChangedCallback;  // 0x98
+    Il2CppObject* customIndentWidth;  // 0x88
+    Il2CppObject* m_PointerUpCallback;  // 0x90
+    Il2CppObject* m_ToggleValueChangedCallback;  // 0x98
+    Il2CppObject* m_ToggleGeometryChangedCallback;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ReusableTreeViewItem");
+        return klass;
+    }
+    Il2CppObject* get_rootElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_onPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_onToggleValueChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onToggleValueChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onToggleValueChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onToggleValueChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_indentWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_indentWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Init(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitExpandHierarchy(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitExpandHierarchy", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PreAttachElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreAttachElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DetachElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetachElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Indent(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Indent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetExpandedWithoutNotify(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetExpandedWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetToggleVisibility(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToggleVisibility", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnToggleGeometryChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnToggleGeometryChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateIndentLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIndentLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnToggleValueChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnToggleValueChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ReusableTreeViewItem) == 0xa0, "sizeof(UnityEngine_UIElements_ReusableTreeViewItem)");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, m_Toggle) == 0x48, "UnityEngine_UIElements_ReusableTreeViewItem.m_Toggle");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, m_Container) == 0x50, "UnityEngine_UIElements_ReusableTreeViewItem.m_Container");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, m_IndentElement) == 0x58, "UnityEngine_UIElements_ReusableTreeViewItem.m_IndentElement");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, m_BindableContainer) == 0x60, "UnityEngine_UIElements_ReusableTreeViewItem.m_BindableContainer");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, m_Checkmark) == 0x68, "UnityEngine_UIElements_ReusableTreeViewItem.m_Checkmark");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, onPointerUp) == 0x70, "UnityEngine_UIElements_ReusableTreeViewItem.onPointerUp");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, onToggleValueChanged) == 0x78, "UnityEngine_UIElements_ReusableTreeViewItem.onToggleValueChanged");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, m_Depth) == 0x80, "UnityEngine_UIElements_ReusableTreeViewItem.m_Depth");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, m_IndentWidth) == 0x84, "UnityEngine_UIElements_ReusableTreeViewItem.m_IndentWidth");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, customIndentWidth) == 0x88, "UnityEngine_UIElements_ReusableTreeViewItem.customIndentWidth");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, m_PointerUpCallback) == 0x90, "UnityEngine_UIElements_ReusableTreeViewItem.m_PointerUpCallback");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, m_ToggleValueChangedCallback) == 0x98, "UnityEngine_UIElements_ReusableTreeViewItem.m_ToggleValueChangedCallback");
+static_assert(offsetof(UnityEngine_UIElements_ReusableTreeViewItem, m_ToggleGeometryChangedCallback) == 0xa0, "UnityEngine_UIElements_ReusableTreeViewItem.m_ToggleGeometryChangedCallback");
 
 }  // namespace pha::game

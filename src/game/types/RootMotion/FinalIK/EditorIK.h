@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_EditorIKPose;
-struct RootMotion_FinalIK_IK;
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_FinalIK_EditorIK : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Animator* animator;  // 0x20
-    ::pha::game::RootMotion_FinalIK_EditorIKPose* defaultPose;  // 0x28
-    Il2CppArray<::pha::unity::Transform*>* bones;  // 0x30
-    ::pha::game::RootMotion_FinalIK_IK* _ik_k__BackingField;  // 0x38
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_EditorIK : ::pha::unity::MonoBehaviour {
+    Il2CppObject* playableDirector;  // 0x20
+    Il2CppObject* animator;  // 0x28
+    Il2CppObject* defaultPose;  // 0x30
+    Il2CppObject* bones;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.EditorIK");
+        return klass;
+    }
+    Il2CppObject* get_ik() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ik", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ik(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ik", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StoreDefaultPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultPose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Initiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_EditorIK) == 0x40, "sizeof(RootMotion_FinalIK_EditorIK)");
+static_assert(offsetof(RootMotion_FinalIK_EditorIK, playableDirector) == 0x20, "RootMotion_FinalIK_EditorIK.playableDirector");
+static_assert(offsetof(RootMotion_FinalIK_EditorIK, animator) == 0x28, "RootMotion_FinalIK_EditorIK.animator");
+static_assert(offsetof(RootMotion_FinalIK_EditorIK, defaultPose) == 0x30, "RootMotion_FinalIK_EditorIK.defaultPose");
+static_assert(offsetof(RootMotion_FinalIK_EditorIK, bones) == 0x38, "RootMotion_FinalIK_EditorIK.bones");
 
 }  // namespace pha::game

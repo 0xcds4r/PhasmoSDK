@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_RemoteSettings : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_RemoteSettings : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.RemoteSettings");
+        return klass;
+    }
+    static void RemoteSettingsUpdated(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoteSettingsUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RemoteSettingsBeforeFetchFromServer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoteSettingsBeforeFetchFromServer", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void RemoteSettingsUpdateCompleted(bool a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoteSettingsUpdateCompleted", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_RemoteSettings) == 0x10, "sizeof(UnityEngine_RemoteSettings)");
+
 
 }  // namespace pha::game

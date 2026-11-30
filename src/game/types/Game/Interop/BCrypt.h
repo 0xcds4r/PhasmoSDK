@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_BCrypt : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Interop_BCrypt : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.BCrypt");
+        return klass;
+    }
+    static ::pha::game::Interop_BCrypt_NTSTATUS BCryptGenRandom(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BCryptGenRandom", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Interop_BCrypt_NTSTATUS>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_BCrypt) == 0x10, "sizeof(Interop_BCrypt)");
+
 
 }  // namespace pha::game

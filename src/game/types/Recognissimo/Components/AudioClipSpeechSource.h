@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioClip;
-struct UnityEngine_Coroutine;
-
-struct alignas(8) Recognissimo_Components_AudioClipSpeechSource : ::pha::game::Recognissimo_SpeechSource {
-    ::pha::game::UnityEngine_AudioClip* clip;  // 0x70
-    bool readSequentially;  // 0x78
+#pragma pack(push, 1)
+struct Recognissimo_Components_AudioClipSpeechSource : ::pha::game::Recognissimo_SpeechSource {
+    Il2CppObject* field_70;  // 0x70
+    bool field_78;  // 0x78
     uint8_t _pad_0x79[0x7];
-    Il2CppArray<float>* _buffer;  // 0x80
-    bool _isProducing;  // 0x88
+    float field_80;  // 0x80
+    uint8_t _pad_0x84[0x4];
+    bool field_88;  // 0x88
     uint8_t _pad_0x89[0x7];
-    ::pha::game::UnityEngine_Coroutine* _producingCoroutine;  // 0x90
+    Il2CppObject* field_90;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.Components.AudioClipSpeechSource");
+        return klass;
+    }
+    void StartProducing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartProducing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_SampleRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SampleRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopProducing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopProducing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_Components_AudioClipSpeechSource) == 0x98, "sizeof(Recognissimo_Components_AudioClipSpeechSource)");
+static_assert(offsetof(Recognissimo_Components_AudioClipSpeechSource, field_70) == 0x70, "Recognissimo_Components_AudioClipSpeechSource.field_70");
+static_assert(offsetof(Recognissimo_Components_AudioClipSpeechSource, field_78) == 0x78, "Recognissimo_Components_AudioClipSpeechSource.field_78");
+static_assert(offsetof(Recognissimo_Components_AudioClipSpeechSource, field_80) == 0x80, "Recognissimo_Components_AudioClipSpeechSource.field_80");
+static_assert(offsetof(Recognissimo_Components_AudioClipSpeechSource, field_88) == 0x88, "Recognissimo_Components_AudioClipSpeechSource.field_88");
+static_assert(offsetof(Recognissimo_Components_AudioClipSpeechSource, field_90) == 0x90, "Recognissimo_Components_AudioClipSpeechSource.field_90");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,256 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Enum : ::pha::game::System_ValueType {
-};
+struct Enum_EnumResult;
+struct Enum_ValuesAndNames;
 
-static_assert(sizeof(System_Enum) == 0x10, "sizeof(System_Enum)");
+#pragma pack(push, 1)
+struct System_Enum : ::pha::game::System_ValueType {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Enum");
+        return klass;
+    }
+    static ::pha::game::Enum_ValuesAndNames* GetCachedValuesAndNames(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedValuesAndNames", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Enum_ValuesAndNames*>(a0, a1);
+    }
+    static Il2CppString* InternalFormattedHexString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalFormattedHexString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* InternalFormat(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalFormat", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* InternalFlagsFormat(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalFlagsFormat", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static uint64_t ToUInt64(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUInt64", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static int32_t InternalCompareTo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCompareTo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static Il2CppObject* InternalGetUnderlyingType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetUnderlyingType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool GetEnumValuesAndNames(Il2CppObject* a0, uint64_t a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumValuesAndNames", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppObject* InternalBoxEnum(Il2CppObject* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalBoxEnum", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Parse(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Parse(Il2CppObject* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static bool TryParseEnum(Il2CppObject* a0, Il2CppString* a1, bool a2, ::pha::game::Enum_EnumResult* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseEnum", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* GetUnderlyingType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnderlyingType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint64_t InternalGetValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static Il2CppString* GetName(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* GetNames(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNames", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* InternalGetNames(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetNames", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool IsDefined(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDefined", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppString* Format(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Format", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    Il2CppObject* get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool InternalHasFlag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalHasFlag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t get_hashcode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hashcode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppString* ToString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool HasFlag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasFlag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetTypeCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool TryParse(Il2CppObject* a0, Il2CppString* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParse", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool TryParse(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParse", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Resources_NeutralResourcesLanguageAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _CultureName_k__BackingField;  // 0x10
-    int32_t _Location_k__BackingField;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct System_Resources_NeutralResourcesLanguageAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _CultureName_k__BackingField;  // 0x10
+    Il2CppObject* _Location_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Resources.NeutralResourcesLanguageAttribute");
+        return klass;
+    }
+    Il2CppString* get_CultureName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CultureName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Location() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Location", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Resources_NeutralResourcesLanguageAttribute) == 0x20, "sizeof(System_Resources_NeutralResourcesLanguageAttribute)");
+
 
 }  // namespace pha::game

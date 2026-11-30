@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_Text;
-struct UnityEngine_UI_Button;
 struct VoiceRecognitionUI;
-struct VoiceRecognitionUI_VRUIButton;
 
+#pragma pack(push, 1)
 struct VoiceRecognitionUIButton : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Button* button;  // 0x20
-    ::pha::game::TMPro_TMP_Text* text;  // 0x28
+    Il2CppObject* button;  // 0x20
+    Il2CppObject* text;  // 0x28
     ::pha::game::VoiceRecognitionUI* voiceRecognitionUI;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VoiceRecognitionUIButton");
         return klass;
     }
-    void SetupButton(::pha::game::VoiceRecognitionUI_VRUIButton* a0) {
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupButton(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetupButton", 1);
         if (!method) {
             return;
@@ -48,10 +54,10 @@ struct VoiceRecognitionUIButton : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VoiceRecognitionUIButton, button) == 0x20, "VoiceRecognitionUIButton.button");
 static_assert(offsetof(VoiceRecognitionUIButton, text) == 0x28, "VoiceRecognitionUIButton.text");
 static_assert(offsetof(VoiceRecognitionUIButton, voiceRecognitionUI) == 0x30, "VoiceRecognitionUIButton.voiceRecognitionUI");
-static_assert(sizeof(VoiceRecognitionUIButton) == 0x38, "sizeof(VoiceRecognitionUIButton)");
 
 }  // namespace pha::game

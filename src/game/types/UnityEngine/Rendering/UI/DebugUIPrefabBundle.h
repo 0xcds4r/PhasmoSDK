@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RectTransform;
-
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIPrefabBundle : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* type;  // 0x10
-    ::pha::game::UnityEngine_RectTransform* prefab;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIPrefabBundle : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* type;  // 0x10
+    Il2CppObject* prefab;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIPrefabBundle");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIPrefabBundle) == 0x20, "sizeof(UnityEngine_Rendering_UI_DebugUIPrefabBundle)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIPrefabBundle, type) == 0x10, "UnityEngine_Rendering_UI_DebugUIPrefabBundle.type");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIPrefabBundle, prefab) == 0x18, "UnityEngine_Rendering_UI_DebugUIPrefabBundle.prefab");
 
 }  // namespace pha::game

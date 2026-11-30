@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Chat_ChatPeer : ::pha::game::ExitGames_Client_Photon_PhotonPeer {
-    ::pha::il2cpp::Il2CppString* NameServerHost;  // 0x118
+#pragma pack(push, 1)
+struct Photon_Chat_ChatPeer : ::pha::game::ExitGames_Client_Photon_PhotonPeer {
+    uint8_t _pad_0x110[0x8];
+    Il2CppString* NameServerHost;  // 0x118
     uint16_t NameServerPortOverride;  // 0x120
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Chat.ChatPeer");
+        return klass;
+    }
+    Il2CppString* get_NameServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsProtocolSecure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsProtocolSecure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ConfigUnitySockets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigUnitySockets", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetNameServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool AuthenticateOnNameServer(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AuthenticateOnNameServer", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
     uint8_t _tail_0x122[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Chat_ChatPeer) == 0x128, "sizeof(Photon_Chat_ChatPeer)");
+static_assert(offsetof(Photon_Chat_ChatPeer, NameServerHost) == 0x118, "Photon_Chat_ChatPeer.NameServerHost");
+static_assert(offsetof(Photon_Chat_ChatPeer, NameServerPortOverride) == 0x120, "Photon_Chat_ChatPeer.NameServerPortOverride");
 
 }  // namespace pha::game

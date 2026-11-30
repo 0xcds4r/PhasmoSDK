@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/EventBase/TooltipEvent_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_TooltipEvent : ::pha::game::UnityEngine_UIElements_EventBase_TooltipEvent_ {
-    ::pha::il2cpp::Il2CppString* _tooltip_k__BackingField;  // 0x88
-    ::pha::unity::Rect _rect_k__BackingField;  // 0x90
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TooltipEvent : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _tooltip_k__BackingField;  // 0x10
+    Il2CppObject* _rect_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TooltipEvent");
+        return klass;
+    }
+    void set_tooltip(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tooltip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_rect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LocalInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocalInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TooltipEvent) == 0xa0, "sizeof(UnityEngine_UIElements_TooltipEvent)");
+
 
 }  // namespace pha::game

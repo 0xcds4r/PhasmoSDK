@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,104 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputAction;
-struct UnityEngine_InputSystem_InputActionAsset;
-
-struct alignas(8) UnityEngine_InputSystem_InputActionReference : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_InputSystem_InputActionAsset* m_Asset;  // 0x18
-    ::pha::il2cpp::Il2CppString* m_ActionId;  // 0x20
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_Action;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputActionReference : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* m_Asset;  // 0x18
+    Il2CppString* m_ActionId;  // 0x20
+    Il2CppObject* m_Action;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputActionReference");
+        return klass;
+    }
+    Il2CppObject* get_asset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_asset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_action() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_action", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Set(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Set(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetInternal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppString* GetDisplayName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDisplayName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    Il2CppString* ToDisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDisplayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void ResetCachedAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetCachedAction", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppObject* ToInputAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToInputAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputActionReference) == 0x30, "sizeof(UnityEngine_InputSystem_InputActionReference)");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionReference, m_Asset) == 0x18, "UnityEngine_InputSystem_InputActionReference.m_Asset");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionReference, m_ActionId) == 0x20, "UnityEngine_InputSystem_InputActionReference.m_ActionId");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionReference, m_Action) == 0x28, "UnityEngine_InputSystem_InputActionReference.m_Action");
 
 }  // namespace pha::game

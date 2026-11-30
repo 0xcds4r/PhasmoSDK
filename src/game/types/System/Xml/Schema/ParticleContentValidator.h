@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,198 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Stack;
-struct System_Xml_Schema_Positions;
-struct System_Xml_Schema_SymbolsDictionary;
-struct System_Xml_Schema_SyntaxTreeNode;
-
-struct alignas(8) System_Xml_Schema_ParticleContentValidator : ::pha::game::System_Xml_Schema_ContentValidator {
-    ::pha::game::System_Xml_Schema_SymbolsDictionary* symbols;  // 0x18
-    ::pha::game::System_Xml_Schema_Positions* positions;  // 0x20
-    ::pha::game::System_Collections_Stack* stack;  // 0x28
-    ::pha::game::System_Xml_Schema_SyntaxTreeNode* contentNode;  // 0x30
+#pragma pack(push, 1)
+struct System_Xml_Schema_ParticleContentValidator : ::pha::game::System_Xml_Schema_ContentValidator {
+    Il2CppObject* symbols;  // 0x18
+    Il2CppObject* positions;  // 0x20
+    Il2CppObject* stack;  // 0x28
+    Il2CppObject* contentNode;  // 0x30
     bool isPartial;  // 0x38
     uint8_t _pad_0x39[0x3];
     int32_t minMaxNodesCount;  // 0x3c
     bool enableUpaCheck;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.ParticleContentValidator");
+        return klass;
+    }
+    void InitValidation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitValidation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ValidateElement(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool CompleteValidation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteValidation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CloseGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Exists(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Exists", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void AddName(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddName", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddNamespaceList(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNamespaceList", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddLeafNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLeafNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddChoice() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddChoice", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddSequence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSequence", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddStar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddStar", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddPlus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPlus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddQMark() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddQMark", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddLeafRange(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLeafRange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Closure(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Closure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Finish(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finish", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CalculateTotalFollowposForRangeNodes(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateTotalFollowposForRangeNodes", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void CheckCMUPAWithLeafRangeNodes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCMUPAWithLeafRangeNodes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetApplicableMinMaxFollowPos(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetApplicableMinMaxFollowPos", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void CheckUniqueParticleAttribution(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckUniqueParticleAttribution", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CheckUniqueParticleAttribution(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckUniqueParticleAttribution", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t BuildTransitionTable(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildTransitionTable", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_ParticleContentValidator) == 0x48, "sizeof(System_Xml_Schema_ParticleContentValidator)");
+static_assert(offsetof(System_Xml_Schema_ParticleContentValidator, symbols) == 0x18, "System_Xml_Schema_ParticleContentValidator.symbols");
+static_assert(offsetof(System_Xml_Schema_ParticleContentValidator, positions) == 0x20, "System_Xml_Schema_ParticleContentValidator.positions");
+static_assert(offsetof(System_Xml_Schema_ParticleContentValidator, stack) == 0x28, "System_Xml_Schema_ParticleContentValidator.stack");
+static_assert(offsetof(System_Xml_Schema_ParticleContentValidator, contentNode) == 0x30, "System_Xml_Schema_ParticleContentValidator.contentNode");
+static_assert(offsetof(System_Xml_Schema_ParticleContentValidator, isPartial) == 0x38, "System_Xml_Schema_ParticleContentValidator.isPartial");
+static_assert(offsetof(System_Xml_Schema_ParticleContentValidator, minMaxNodesCount) == 0x3c, "System_Xml_Schema_ParticleContentValidator.minMaxNodesCount");
+static_assert(offsetof(System_Xml_Schema_ParticleContentValidator, enableUpaCheck) == 0x40, "System_Xml_Schema_ParticleContentValidator.enableUpaCheck");
 
 }  // namespace pha::game

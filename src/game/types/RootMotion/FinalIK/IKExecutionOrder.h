@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IK;
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_FinalIK_IKExecutionOrder : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IK*>* IKComponents;  // 0x20
-    ::pha::game::UnityEngine_Animator* animator;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKExecutionOrder : ::pha::unity::MonoBehaviour {
+    Il2CppObject* IKComponents;  // 0x20
+    Il2CppObject* animator;  // 0x28
     bool fixedFrame;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKExecutionOrder");
+        return klass;
+    }
+    bool get_animatePhysics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animatePhysics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKExecutionOrder) == 0x38, "sizeof(RootMotion_FinalIK_IKExecutionOrder)");
+static_assert(offsetof(RootMotion_FinalIK_IKExecutionOrder, IKComponents) == 0x20, "RootMotion_FinalIK_IKExecutionOrder.IKComponents");
+static_assert(offsetof(RootMotion_FinalIK_IKExecutionOrder, animator) == 0x28, "RootMotion_FinalIK_IKExecutionOrder.animator");
+static_assert(offsetof(RootMotion_FinalIK_IKExecutionOrder, fixedFrame) == 0x30, "RootMotion_FinalIK_IKExecutionOrder.fixedFrame");
 
 }  // namespace pha::game

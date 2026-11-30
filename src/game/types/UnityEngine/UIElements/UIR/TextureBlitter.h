@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/RectInt.h"
+#include "game/types/TextureBlitter/BlitInfo.h"
 
 namespace pha::game {
 
@@ -29,23 +30,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_TextureBlitter_BlitInfo_;
-struct UnityEngine_Material;
-struct UnityEngine_MaterialPropertyBlock;
-struct UnityEngine_RenderTexture;
-struct UnityEngine_UIElements_UIR_TextureBlitter_BlitInfo;
-
-struct alignas(8) UnityEngine_UIElements_UIR_TextureBlitter : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_UIElements_UIR_TextureBlitter_BlitInfo*>* m_SingleBlit;  // 0x10
-    ::pha::game::UnityEngine_Material* m_BlitMaterial;  // 0x18
-    ::pha::game::UnityEngine_MaterialPropertyBlock* m_Properties;  // 0x20
-    ::pha::game::UnityEngine_RectInt m_Viewport;  // 0x28
-    ::pha::game::UnityEngine_RenderTexture* m_PrevRT;  // 0x38
-    ::pha::game::System_Collections_Generic_List_TextureBlitter_BlitInfo_* m_PendingBlits;  // 0x40
-    bool _disposed_k__BackingField;  // 0x48
-    uint8_t _tail_0x49[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_TextureBlitter : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::TextureBlitter_BlitInfo m_SingleBlit;  // 0x10
+    Il2CppObject* m_BlitMaterial() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    Il2CppObject* m_Properties() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    Il2CppObject* m_Viewport() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    Il2CppObject* m_PrevRT() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    Il2CppObject* m_PendingBlits;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.TextureBlitter");
+        return klass;
+    }
+    bool get_disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void QueueBlit(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueBlit", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void BlitOneNow(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlitOneNow", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Commit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Commit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BeginBlit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginBlit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DoBlit(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoBlit", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EndBlit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndBlit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_TextureBlitter) == 0x50, "sizeof(UnityEngine_UIElements_UIR_TextureBlitter)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextureBlitter, m_SingleBlit) == 0x10, "UnityEngine_UIElements_UIR_TextureBlitter.m_SingleBlit");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextureBlitter, m_PendingBlits) == 0x40, "UnityEngine_UIElements_UIR_TextureBlitter.m_PendingBlits");
 
 }  // namespace pha::game

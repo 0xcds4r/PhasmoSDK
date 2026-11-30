@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_TypeLimiter_Scope;
+struct TypeLimiter_Scope;
 
-struct alignas(8) System_Data_TypeLimiter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_TypeLimiter_Scope* m_instanceScope;  // 0x10
+#pragma pack(push, 1)
+struct System_Data_TypeLimiter : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::TypeLimiter_Scope* m_instanceScope;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.TypeLimiter");
+        return klass;
+    }
+    static bool get_IsTypeLimitingDisabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsTypeLimitingDisabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* Capture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Capture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void EnsureTypeIsAllowed(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureTypeIsAllowed", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_TypeLimiter) == 0x18, "sizeof(System_Data_TypeLimiter)");
+static_assert(offsetof(System_Data_TypeLimiter, m_instanceScope) == 0x10, "System_Data_TypeLimiter.m_instanceScope");
 
 }  // namespace pha::game

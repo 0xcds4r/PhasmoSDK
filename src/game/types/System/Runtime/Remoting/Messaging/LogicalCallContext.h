@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Runtime_Remoting_Messaging_CallContextRemotingData;
-struct System_Runtime_Remoting_Messaging_CallContextSecurityData;
-struct System_Runtime_Remoting_Messaging_Header;
-
-struct alignas(8) System_Runtime_Remoting_Messaging_LogicalCallContext : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Hashtable* m_Datastore;  // 0x10
-    ::pha::game::System_Runtime_Remoting_Messaging_CallContextRemotingData* m_RemotingData;  // 0x18
-    ::pha::game::System_Runtime_Remoting_Messaging_CallContextSecurityData* m_SecurityData;  // 0x20
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_LogicalCallContext : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Datastore;  // 0x10
+    Il2CppObject* m_RemotingData;  // 0x18
+    Il2CppObject* m_SecurityData;  // 0x20
     Il2CppObject* m_HostContext;  // 0x28
     bool m_IsCorrelationMgr;  // 0x30
-    uint8_t _pad_0x31[0x7];
-    Il2CppArray<::pha::game::System_Runtime_Remoting_Messaging_Header*>* _sendHeaders;  // 0x38
-    Il2CppArray<::pha::game::System_Runtime_Remoting_Messaging_Header*>* _recvHeaders;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.LogicalCallContext");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Merge(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Merge", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasUserData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasUserData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Datastore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Datastore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_LogicalCallContext) == 0x48, "sizeof(System_Runtime_Remoting_Messaging_LogicalCallContext)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_LogicalCallContext, m_Datastore) == 0x10, "System_Runtime_Remoting_Messaging_LogicalCallContext.m_Datastore");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_LogicalCallContext, m_RemotingData) == 0x18, "System_Runtime_Remoting_Messaging_LogicalCallContext.m_RemotingData");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_LogicalCallContext, m_SecurityData) == 0x20, "System_Runtime_Remoting_Messaging_LogicalCallContext.m_SecurityData");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_LogicalCallContext, m_HostContext) == 0x28, "System_Runtime_Remoting_Messaging_LogicalCallContext.m_HostContext");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_LogicalCallContext, m_IsCorrelationMgr) == 0x30, "System_Runtime_Remoting_Messaging_LogicalCallContext.m_IsCorrelationMgr");
 
 }  // namespace pha::game

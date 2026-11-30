@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,26 +29,92 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct MouseLook;
-struct UnityEngine_CapsuleCollider;
-struct UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController_AdvancedSettings;
-struct UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController_MovementSettings;
+struct RigidbodyFirstPersonController_AdvancedSettings;
+struct RigidbodyFirstPersonController_MovementSettings;
 
-struct alignas(8) UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Camera* cam;  // 0x20
-    ::pha::game::UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController_MovementSettings* movementSettings;  // 0x28
+#pragma pack(push, 1)
+struct UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* cam;  // 0x20
+    ::pha::game::RigidbodyFirstPersonController_MovementSettings* movementSettings;  // 0x28
     ::pha::game::MouseLook* mouseLook;  // 0x30
-    ::pha::game::UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController_AdvancedSettings* advancedSettings;  // 0x38
-    ::pha::unity::Rigidbody* m_RigidBody;  // 0x40
-    ::pha::game::UnityEngine_CapsuleCollider* m_Capsule;  // 0x48
+    ::pha::game::RigidbodyFirstPersonController_AdvancedSettings* advancedSettings;  // 0x38
+    Il2CppObject* m_RigidBody;  // 0x40
+    Il2CppObject* m_Capsule;  // 0x48
     float m_YRotation;  // 0x50
-    ::pha::unity::Vector3 m_GroundContactNormal;  // 0x54
+    Il2CppObject* m_GroundContactNormal;  // 0x54
+    uint8_t _pad_0x5c[0x4];
     bool m_Jump;  // 0x60
     bool m_PreviouslyGrounded;  // 0x61
     bool m_Jumping;  // 0x62
     bool m_IsGrounded;  // 0x63
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Characters.FirstPerson.RigidbodyFirstPersonController");
+        return klass;
+    }
+    bool get_Jumping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Jumping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_Grounded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Grounded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Velocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Velocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_Running() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Running", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x64[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController) == 0x68, "sizeof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController)");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController, cam) == 0x20, "UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController.cam");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController, movementSettings) == 0x28, "UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController.movementSettings");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController, mouseLook) == 0x30, "UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController.mouseLook");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController, advancedSettings) == 0x38, "UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController.advancedSettings");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController, m_RigidBody) == 0x40, "UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController.m_RigidBody");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController, m_Capsule) == 0x48, "UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController.m_Capsule");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController, m_YRotation) == 0x50, "UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController.m_YRotation");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController, m_GroundContactNormal) == 0x54, "UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController.m_GroundContactNormal");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController, m_Jump) == 0x60, "UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController.m_Jump");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController, m_PreviouslyGrounded) == 0x61, "UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController.m_PreviouslyGrounded");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController, m_Jumping) == 0x62, "UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController.m_Jumping");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController, m_IsGrounded) == 0x63, "UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController.m_IsGrounded");
 
 }  // namespace pha::game

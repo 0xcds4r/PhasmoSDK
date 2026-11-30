@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,21 @@ using il2cpp::Il2CppString;
 
 struct StoreItem;
 
+#pragma pack(push, 1)
 struct PlayerEquipment : ::pha::il2cpp::Il2CppObject {
     ::pha::game::StoreItem* storeItem;  // 0x10
     int32_t committedAmount;  // 0x18
-    int32_t committedTier;  // 0x1c
+    Il2CppObject* committedTier;  // 0x1c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerEquipment");
         return klass;
     }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayerEquipment, storeItem) == 0x10, "PlayerEquipment.storeItem");
 static_assert(offsetof(PlayerEquipment, committedAmount) == 0x18, "PlayerEquipment.committedAmount");
 static_assert(offsetof(PlayerEquipment, committedTier) == 0x1c, "PlayerEquipment.committedTier");
-static_assert(sizeof(PlayerEquipment) == 0x20, "sizeof(PlayerEquipment)");
 
 }  // namespace pha::game

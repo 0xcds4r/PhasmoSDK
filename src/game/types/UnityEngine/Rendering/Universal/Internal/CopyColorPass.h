@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_Internal_CopyColorPass_PassData;
+struct CopyColorPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_Internal_CopyColorPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    int32_t m_SampleOffsetShaderHandle;  // 0xe0
-    uint8_t _pad_0xe4[0x4];
-    ::pha::game::UnityEngine_Material* m_SamplingMaterial;  // 0xe8
-    int32_t m_DownsamplingMethod;  // 0xf0
-    uint8_t _pad_0xf4[0x4];
-    ::pha::game::UnityEngine_Material* m_CopyColorMaterial;  // 0xf8
-    ::pha::game::UnityEngine_Rendering_RTHandle* _source_k__BackingField;  // 0x100
-    ::pha::game::UnityEngine_Rendering_RTHandle* _destination_k__BackingField;  // 0x108
-    int32_t _destinationID_k__BackingField;  // 0x110
-    uint8_t _pad_0x114[0x4];
-    ::pha::game::UnityEngine_Rendering_Universal_Internal_CopyColorPass_PassData* m_PassData;  // 0x118
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Internal_CopyColorPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    int32_t m_SampleOffsetShaderHandle;  // 0xb8
+    uint8_t _pad_0xbc[0x4];
+    Il2CppObject* m_SamplingMaterial;  // 0xc0
+    Il2CppObject* m_DownsamplingMethod;  // 0xc8
+    Il2CppObject* m_CopyColorMaterial;  // 0xd0
+    uint8_t _pad_0xd8[0x10];
+    ::pha::game::CopyColorPass_PassData* m_PassData;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Internal.CopyColorPass");
+        return klass;
+    }
+    Il2CppObject* get_source() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_source", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_source(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_source", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_destination() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destination", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_destination(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_destination", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void ConfigureDescriptor(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureDescriptor", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void OnCameraSetup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void ExecutePass(Il2CppObject* a0, ::pha::game::CopyColorPass_PassData* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    Il2CppObject* Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void RenderToExistingTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderToExistingTexture", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void RenderInternal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderInternal", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Internal_CopyColorPass) == 0x120, "sizeof(UnityEngine_Rendering_Universal_Internal_CopyColorPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_CopyColorPass, m_SampleOffsetShaderHandle) == 0xb8, "UnityEngine_Rendering_Universal_Internal_CopyColorPass.m_SampleOffsetShaderHandle");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_CopyColorPass, m_SamplingMaterial) == 0xc0, "UnityEngine_Rendering_Universal_Internal_CopyColorPass.m_SamplingMaterial");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_CopyColorPass, m_DownsamplingMethod) == 0xc8, "UnityEngine_Rendering_Universal_Internal_CopyColorPass.m_DownsamplingMethod");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_CopyColorPass, m_CopyColorMaterial) == 0xd0, "UnityEngine_Rendering_Universal_Internal_CopyColorPass.m_CopyColorMaterial");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_CopyColorPass, m_PassData) == 0xe8, "UnityEngine_Rendering_Universal_Internal_CopyColorPass.m_PassData");
 
 }  // namespace pha::game

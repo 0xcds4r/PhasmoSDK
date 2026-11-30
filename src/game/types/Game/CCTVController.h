@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,38 +33,57 @@ using il2cpp::Il2CppString;
 struct CCTV;
 struct GameController;
 struct PhotonObjectInteract;
-struct System_Collections_Generic_List_CCTV_;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_Texture;
 
+#pragma pack(push, 1)
 struct CCTVController : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::unity::Renderer* screen;  // 0x28
-    ::pha::game::System_Collections_Generic_List_CCTV_* cctvCameras;  // 0x30
-    int32_t index;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_Texture* texture;  // 0x40
-    ::pha::game::PhotonObjectInteract* truckKeyboardPhotonInteract;  // 0x48
-    ::pha::game::PhotonObjectInteract* truckMousePhotonInteract;  // 0x50
-    ::pha::game::PhotonObjectInteract* rotateLeftPhotonInteract;  // 0x58
-    ::pha::game::PhotonObjectInteract* rotateRightPhotonInteract;  // 0x60
-    ::pha::unity::GameObject* rotationControlsObject;  // 0x68
-    ::pha::game::TMPro_TextMeshProUGUI* screenText;  // 0x70
-    ::pha::game::System_Collections_Generic_List_CCTV_* allFixedCCTVCameras;  // 0x78
-    bool activatedCCTVCameras;  // 0x80
-    uint8_t _pad_0x81[0x7];
-    ::pha::game::System_Collections_Generic_List_CCTV_* allcctvCameras;  // 0x88
-    bool isInTruck;  // 0x90
+    Il2CppObject* screen;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* cctvCameras;  // 0x38
+    int32_t index;  // 0x40
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* texture;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    ::pha::game::PhotonObjectInteract* truckKeyboardPhotonInteract;  // 0x58
+    ::pha::game::PhotonObjectInteract* truckMousePhotonInteract;  // 0x60
+    ::pha::game::PhotonObjectInteract* rotateLeftPhotonInteract;  // 0x68
+    ::pha::game::PhotonObjectInteract* rotateRightPhotonInteract;  // 0x70
+    Il2CppObject* rotationControlsObject;  // 0x78
+    Il2CppObject* screenText;  // 0x80
+    Il2CppObject* field_88;  // 0x88
+    bool field_90;  // 0x90
     uint8_t _pad_0x91[0x7];
-    ::pha::game::GameController* gameController;  // 0x98
-    ::pha::game::UnityEngine_Events_UnityEvent* OnCameraChanged;  // 0xa0
-    bool isPlayerNearScreen;  // 0xa8
+    Il2CppObject* field_98;  // 0x98
+    bool field_a0;  // 0xa0
+    bool field_a1;  // 0xa1
+    uint8_t _pad_0xa2[0x6];
+    ::pha::game::GameController* gameController;  // 0xa8
+    bool nightVisionOnFixedCCTVByDefault;  // 0xb0
+    uint8_t _pad_0xb1[0x7];
+    Il2CppObject* defaultRenderTexture;  // 0xb8
+    Il2CppObject* alternativeRenderTexture;  // 0xc0
+    Il2CppObject* secondaryRenderTexture;  // 0xc8
+    Il2CppObject* OnCameraChanged;  // 0xd0
+    Il2CppObject* field_d8;  // 0xd8
+    Il2CppObject* field_e0;  // 0xe0
+    Il2CppObject* field_e8;  // 0xe8
+    Il2CppObject* field_f0;  // 0xf0
+    ::pha::game::CCTV_CameraType field_f8;  // 0xf8
+    int32_t field_fc;  // 0xfc
+    int32_t field_100;  // 0x100
+    bool field_104;  // 0x104
+    bool field_105;  // 0x105
+    uint8_t _pad_0x106[0x2];
+    Il2CppObject* field_108;  // 0x108
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CCTVController");
         return klass;
     }
-    static ::pha::game::CCTVController* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::CCTVController*>("instance");
+    void NextPage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextPage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -72,15 +92,15 @@ struct CCTVController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void OnAllPlayersConnected() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnAllPlayersConnected", 0);
+    void SyncCameraNetworked(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncCameraNetworked", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void PreviousCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreviousCamera", 0);
         if (!method) {
             return;
         }
@@ -93,6 +113,69 @@ struct CCTVController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<::pha::game::CCTV*>(this);
     }
+    void SetCurrentPage(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentPage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsPlayerNearScreen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPlayerNearScreen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetCCTVCamerasByCameraType(::pha::game::CCTV_CameraType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCCTVCamerasByCameraType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_ElementsPerPage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElementsPerPage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ElementsPerPage(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ElementsPerPage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreviousPage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreviousPage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetPlayerNearScreen(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerNearScreen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetTimerMilliseconds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTimerMilliseconds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetCCTVCamerasByCurrentCameraType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCCTVCamerasByCurrentCameraType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     void AddCamera(::pha::game::CCTV* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AddCamera", 1);
         if (!method) {
@@ -100,29 +183,43 @@ struct CCTVController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void RemoveCamera(::pha::game::CCTV* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCamera", 1);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ChangeCameraNetworked(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ChangeCameraNetworked", {"System.Int32"});
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void RemoveDeactivatedCameras() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveDeactivatedCameras", 0);
+    void ToggleRecording(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleRecording", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RotateRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateRight", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void StartRenderingCCTVMonitor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartRenderingCCTVMonitor", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void StopRenderingCCTVMonitor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopRenderingCCTVMonitor", 0);
+    void RotateLeftProcess() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateLeftProcess", 0);
         if (!method) {
             return;
         }
@@ -135,12 +232,82 @@ struct CCTVController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void NetworkedChangeNightVision() {
-        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedChangeNightVision", 0);
+    Il2CppObject* get_VideoRenderTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VideoRenderTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RemoveCamera(::pha::game::CCTV* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetVideoRenderTexture(::pha::game::CCTV* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVideoRenderTexture", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ChangeCameraNetworked(::pha::game::CCTV* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ChangeCameraNetworked", {"CCTV"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChangeZoom(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeZoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::CCTV_CameraType get_CurrentCameraTypeView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentCameraTypeView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CCTV_CameraType>(this);
+    }
+    void SetZoomLevel(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetZoomLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetActivelyViewingCCTVMonitor(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActivelyViewingCCTVMonitor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartRenderingCCTVMonitor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartRenderingCCTVMonitor", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
+    }
+    Il2CppString* GetTimerString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTimerString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_JournalVideoRenderTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_JournalVideoRenderTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
     }
     void RotateLeft() {
         static const il2cpp::Method method = StaticClass().GetMethod("RotateLeft", 0);
@@ -149,15 +316,8 @@ struct CCTVController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void RotateRight() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RotateRight", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RotateNetworked(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RotateNetworked", 1);
+    void ChangeCameraViewType(::pha::game::CCTV_CameraType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeCameraViewType", 1);
         if (!method) {
             return;
         }
@@ -170,61 +330,97 @@ struct CCTVController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void PreviousCamera() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PreviousCamera", 0);
+    void NetworkedChangeNightVision() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedChangeNightVision", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void ChangeCameraNetworked(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeCameraNetworked", 1);
+    void NetworkedActivelyViewingCCTVMonitor(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedActivelyViewingCCTVMonitor", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RotateNetworked(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateNetworked", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void SyncCameraNetworked(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncCameraNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ActivateCamera(::pha::game::CCTV* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ActivateCamera", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UpdateUI() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUI", 0);
+    void RotateRightProcess() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateRightProcess", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0xa9[0x7];
+    void ChangeZoomProcess(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeZoomProcess", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnteredTruck(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnteredTruck", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SyncCameraViewType(::pha::game::CCTV_CameraType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncCameraViewType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StopRenderingCCTVMonitor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopRenderingCCTVMonitor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CCTVController, screen) == 0x28, "CCTVController.screen");
-static_assert(offsetof(CCTVController, cctvCameras) == 0x30, "CCTVController.cctvCameras");
-static_assert(offsetof(CCTVController, index) == 0x38, "CCTVController.index");
-static_assert(offsetof(CCTVController, texture) == 0x40, "CCTVController.texture");
-static_assert(offsetof(CCTVController, truckKeyboardPhotonInteract) == 0x48, "CCTVController.truckKeyboardPhotonInteract");
-static_assert(offsetof(CCTVController, truckMousePhotonInteract) == 0x50, "CCTVController.truckMousePhotonInteract");
-static_assert(offsetof(CCTVController, rotateLeftPhotonInteract) == 0x58, "CCTVController.rotateLeftPhotonInteract");
-static_assert(offsetof(CCTVController, rotateRightPhotonInteract) == 0x60, "CCTVController.rotateRightPhotonInteract");
-static_assert(offsetof(CCTVController, rotationControlsObject) == 0x68, "CCTVController.rotationControlsObject");
-static_assert(offsetof(CCTVController, screenText) == 0x70, "CCTVController.screenText");
-static_assert(offsetof(CCTVController, allFixedCCTVCameras) == 0x78, "CCTVController.allFixedCCTVCameras");
-static_assert(offsetof(CCTVController, activatedCCTVCameras) == 0x80, "CCTVController.activatedCCTVCameras");
-static_assert(offsetof(CCTVController, allcctvCameras) == 0x88, "CCTVController.allcctvCameras");
-static_assert(offsetof(CCTVController, isInTruck) == 0x90, "CCTVController.isInTruck");
-static_assert(offsetof(CCTVController, gameController) == 0x98, "CCTVController.gameController");
-static_assert(offsetof(CCTVController, OnCameraChanged) == 0xa0, "CCTVController.OnCameraChanged");
-static_assert(offsetof(CCTVController, isPlayerNearScreen) == 0xa8, "CCTVController.isPlayerNearScreen");
-static_assert(sizeof(CCTVController) == 0xb0, "sizeof(CCTVController)");
+static_assert(offsetof(CCTVController, field_30) == 0x30, "CCTVController.field_30");
+static_assert(offsetof(CCTVController, cctvCameras) == 0x38, "CCTVController.cctvCameras");
+static_assert(offsetof(CCTVController, index) == 0x40, "CCTVController.index");
+static_assert(offsetof(CCTVController, texture) == 0x48, "CCTVController.texture");
+static_assert(offsetof(CCTVController, field_50) == 0x50, "CCTVController.field_50");
+static_assert(offsetof(CCTVController, truckKeyboardPhotonInteract) == 0x58, "CCTVController.truckKeyboardPhotonInteract");
+static_assert(offsetof(CCTVController, truckMousePhotonInteract) == 0x60, "CCTVController.truckMousePhotonInteract");
+static_assert(offsetof(CCTVController, rotateLeftPhotonInteract) == 0x68, "CCTVController.rotateLeftPhotonInteract");
+static_assert(offsetof(CCTVController, rotateRightPhotonInteract) == 0x70, "CCTVController.rotateRightPhotonInteract");
+static_assert(offsetof(CCTVController, rotationControlsObject) == 0x78, "CCTVController.rotationControlsObject");
+static_assert(offsetof(CCTVController, screenText) == 0x80, "CCTVController.screenText");
+static_assert(offsetof(CCTVController, field_88) == 0x88, "CCTVController.field_88");
+static_assert(offsetof(CCTVController, field_90) == 0x90, "CCTVController.field_90");
+static_assert(offsetof(CCTVController, field_98) == 0x98, "CCTVController.field_98");
+static_assert(offsetof(CCTVController, field_a0) == 0xa0, "CCTVController.field_a0");
+static_assert(offsetof(CCTVController, field_a1) == 0xa1, "CCTVController.field_a1");
+static_assert(offsetof(CCTVController, gameController) == 0xa8, "CCTVController.gameController");
+static_assert(offsetof(CCTVController, nightVisionOnFixedCCTVByDefault) == 0xb0, "CCTVController.nightVisionOnFixedCCTVByDefault");
+static_assert(offsetof(CCTVController, defaultRenderTexture) == 0xb8, "CCTVController.defaultRenderTexture");
+static_assert(offsetof(CCTVController, alternativeRenderTexture) == 0xc0, "CCTVController.alternativeRenderTexture");
+static_assert(offsetof(CCTVController, secondaryRenderTexture) == 0xc8, "CCTVController.secondaryRenderTexture");
+static_assert(offsetof(CCTVController, OnCameraChanged) == 0xd0, "CCTVController.OnCameraChanged");
+static_assert(offsetof(CCTVController, field_d8) == 0xd8, "CCTVController.field_d8");
+static_assert(offsetof(CCTVController, field_e0) == 0xe0, "CCTVController.field_e0");
+static_assert(offsetof(CCTVController, field_e8) == 0xe8, "CCTVController.field_e8");
+static_assert(offsetof(CCTVController, field_f0) == 0xf0, "CCTVController.field_f0");
+static_assert(offsetof(CCTVController, field_f8) == 0xf8, "CCTVController.field_f8");
+static_assert(offsetof(CCTVController, field_fc) == 0xfc, "CCTVController.field_fc");
+static_assert(offsetof(CCTVController, field_100) == 0x100, "CCTVController.field_100");
+static_assert(offsetof(CCTVController, field_104) == 0x104, "CCTVController.field_104");
+static_assert(offsetof(CCTVController, field_105) == 0x105, "CCTVController.field_105");
+static_assert(offsetof(CCTVController, field_108) == 0x108, "CCTVController.field_108");
 
 }  // namespace pha::game

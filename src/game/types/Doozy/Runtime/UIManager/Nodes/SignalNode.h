@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Signals_SignalPayload;
-
-struct alignas(8) Doozy_Runtime_UIManager_Nodes_SignalNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
-    ::pha::game::Doozy_Runtime_Signals_SignalPayload* Payload;  // 0xb0
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Nodes_SignalNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
+    uint8_t _pad_0x78[0x38];
+    Il2CppObject* Payload;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Nodes.SignalNode");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Nodes_SignalNode) == 0xb8, "sizeof(Doozy_Runtime_UIManager_Nodes_SignalNode)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_SignalNode, Payload) == 0xb0, "Doozy_Runtime_UIManager_Nodes_SignalNode.Payload");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputDeviceCommand.h"
-#include "game/types/UnityEngine/InputSystem/LowLevel/QueryPairedUserAccountCommand/_idBuffer_e__FixedBuffer.h"
-#include "game/types/UnityEngine/InputSystem/LowLevel/QueryPairedUserAccountCommand/_nameBuffer_e__FixedBuffer.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,15 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputDeviceCommand baseCommand;  // 0x10
-    uint64_t handle;  // 0x18
-    ::pha::game::UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand__nameBuffer_e__FixedBuffer nameBuffer;  // 0x20
-    uint8_t _pad_0x21[0x7];
-    ::pha::game::UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand__idBuffer_e__FixedBuffer idBuffer;  // 0x28
-    uint8_t _tail_0x29[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand {
+    Il2CppObject* baseCommand;  // 0x0
+    uint64_t handle;  // 0x8
+    Il2CppObject* nameBuffer;  // 0x10
+    uint8_t _pad_0x18[0x1f8];
+    Il2CppObject* idBuffer;  // 0x210
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.QueryPairedUserAccountCommand");
+        return klass;
+    }
+    static Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* get_id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_id(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_id", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_typeStatic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_typeStatic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand) == 0x30, "sizeof(UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand, baseCommand) == 0x0, "UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand.baseCommand");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand, handle) == 0x8, "UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand.handle");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand, nameBuffer) == 0x10, "UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand.nameBuffer");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand, idBuffer) == 0x210, "UnityEngine_InputSystem_LowLevel_QueryPairedUserAccountCommand.idBuffer");
 
 }  // namespace pha::game

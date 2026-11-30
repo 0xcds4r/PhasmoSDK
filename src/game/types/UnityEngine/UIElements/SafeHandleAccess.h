@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_SafeHandleAccess {
-    intptr_t m_Handle;  // 0x0
+    Il2CppObject* m_Handle;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.SafeHandleAccess");
+        return klass;
+    }
+    bool IsNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_SafeHandleAccess) == 0x8, "sizeof(UnityEngine_UIElements_SafeHandleAccess)");
+static_assert(offsetof(UnityEngine_UIElements_SafeHandleAccess, m_Handle) == 0x0, "UnityEngine_UIElements_SafeHandleAccess.m_Handle");
 
 }  // namespace pha::game

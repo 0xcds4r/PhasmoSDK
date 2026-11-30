@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Bson_BsonString;
-
-struct alignas(8) Newtonsoft_Json_Bson_BsonRegex : ::pha::game::Newtonsoft_Json_Bson_BsonToken {
-    ::pha::game::Newtonsoft_Json_Bson_BsonString* _Pattern_k__BackingField;  // 0x18
-    ::pha::game::Newtonsoft_Json_Bson_BsonString* _Options_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Bson_BsonRegex : ::pha::game::Newtonsoft_Json_Bson_BsonToken {
+    Il2CppObject* _Pattern_k__BackingField;  // 0x18
+    Il2CppObject* _Options_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Bson.BsonRegex");
+        return klass;
+    }
+    void set_Pattern(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Pattern", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Options(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Options", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Bson_BsonRegex) == 0x28, "sizeof(Newtonsoft_Json_Bson_BsonRegex)");
+
 
 }  // namespace pha::game

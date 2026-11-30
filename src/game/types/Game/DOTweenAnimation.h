@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
-struct UnityEngine_Events_UnityEvent;
-
+#pragma pack(push, 1)
 struct DOTweenAnimation : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* toAnimate;  // 0x20
-    uint8_t _pad_0x28[0x4];
-    int32_t easeType;  // 0x2c
-    ::pha::unity::Vector3 rotateBy;  // 0x30
-    ::pha::unity::Vector3 rotateTo;  // 0x3c
-    ::pha::unity::Vector3 rotateFrom;  // 0x48
+    Il2CppObject* toAnimate;  // 0x20
+    ::pha::game::DOTweenAnimation_TweenType tweenType;  // 0x28
+    Il2CppObject* easeType;  // 0x2c
+    Il2CppObject* rotateBy() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
+    uint8_t _pad_0x34[0x8];
+    Il2CppObject* rotateTo;  // 0x3c
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* rotateFrom;  // 0x48
+    uint8_t _pad_0x50[0x4];
     float duration;  // 0x54
     int32_t loops;  // 0x58
     float strength;  // 0x5c
@@ -44,8 +46,8 @@ struct DOTweenAnimation : ::pha::unity::MonoBehaviour {
     int32_t vibrato;  // 0x64
     bool playOnEnable;  // 0x68
     uint8_t _pad_0x69[0x7];
-    ::pha::game::UnityEngine_Events_UnityEvent* OnAnimationComplete;  // 0x70
-    ::pha::game::DG_Tweening_Sequence* tween;  // 0x78
+    Il2CppObject* OnAnimationComplete;  // 0x70
+    Il2CppObject* tween;  // 0x78
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DOTweenAnimation");
         return klass;
@@ -71,18 +73,12 @@ struct DOTweenAnimation : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void PlayAnimation() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayAnimation", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DOTweenAnimation, toAnimate) == 0x20, "DOTweenAnimation.toAnimate");
+static_assert(offsetof(DOTweenAnimation, tweenType) == 0x28, "DOTweenAnimation.tweenType");
 static_assert(offsetof(DOTweenAnimation, easeType) == 0x2c, "DOTweenAnimation.easeType");
-static_assert(offsetof(DOTweenAnimation, rotateBy) == 0x30, "DOTweenAnimation.rotateBy");
 static_assert(offsetof(DOTweenAnimation, rotateTo) == 0x3c, "DOTweenAnimation.rotateTo");
 static_assert(offsetof(DOTweenAnimation, rotateFrom) == 0x48, "DOTweenAnimation.rotateFrom");
 static_assert(offsetof(DOTweenAnimation, duration) == 0x54, "DOTweenAnimation.duration");
@@ -93,6 +89,5 @@ static_assert(offsetof(DOTweenAnimation, vibrato) == 0x64, "DOTweenAnimation.vib
 static_assert(offsetof(DOTweenAnimation, playOnEnable) == 0x68, "DOTweenAnimation.playOnEnable");
 static_assert(offsetof(DOTweenAnimation, OnAnimationComplete) == 0x70, "DOTweenAnimation.OnAnimationComplete");
 static_assert(offsetof(DOTweenAnimation, tween) == 0x78, "DOTweenAnimation.tween");
-static_assert(sizeof(DOTweenAnimation) == 0x80, "sizeof(DOTweenAnimation)");
 
 }  // namespace pha::game

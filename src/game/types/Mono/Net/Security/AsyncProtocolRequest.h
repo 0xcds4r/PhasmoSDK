@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Net_Security_MobileAuthenticatedStream;
-
-struct alignas(8) Mono_Net_Security_AsyncProtocolRequest : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Mono_Net_Security_MobileAuthenticatedStream* _Parent_k__BackingField;  // 0x10
-    bool _RunSynchronously_k__BackingField;  // 0x18
-    uint8_t _pad_0x19[0x3];
-    int32_t _UserResult_k__BackingField;  // 0x1c
+#pragma pack(push, 1)
+struct Mono_Net_Security_AsyncProtocolRequest : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
     int32_t Started;  // 0x20
     int32_t RequestedSize;  // 0x24
     int32_t WriteRequested;  // 0x28
     uint8_t _pad_0x2c[0x4];
     Il2CppObject* locker;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Net.Security.AsyncProtocolRequest");
+        return klass;
+    }
+    Il2CppObject* get_Parent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_RunSynchronously() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RunSynchronously", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_UserResult() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserResult", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_UserResult(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UserResult", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RequestRead(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestRead", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RequestWrite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestWrite", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* StartOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartOperation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ProcessOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessOperation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* InnerRead(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InnerRead", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Run(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Net_Security_AsyncProtocolRequest) == 0x38, "sizeof(Mono_Net_Security_AsyncProtocolRequest)");
+static_assert(offsetof(Mono_Net_Security_AsyncProtocolRequest, Started) == 0x20, "Mono_Net_Security_AsyncProtocolRequest.Started");
+static_assert(offsetof(Mono_Net_Security_AsyncProtocolRequest, RequestedSize) == 0x24, "Mono_Net_Security_AsyncProtocolRequest.RequestedSize");
+static_assert(offsetof(Mono_Net_Security_AsyncProtocolRequest, WriteRequested) == 0x28, "Mono_Net_Security_AsyncProtocolRequest.WriteRequested");
+static_assert(offsetof(Mono_Net_Security_AsyncProtocolRequest, locker) == 0x30, "Mono_Net_Security_AsyncProtocolRequest.locker");
 
 }  // namespace pha::game

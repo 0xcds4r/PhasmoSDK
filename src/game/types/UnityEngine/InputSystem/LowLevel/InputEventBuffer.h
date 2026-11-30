@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/NativeArray_byte_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_LowLevel_InputEventBuffer {
-    ::pha::game::Unity_Collections_NativeArray_byte_ m_Buffer;  // 0x0
+    Il2CppObject* m_Buffer;  // 0x0
+    uint8_t _pad_0x8[0x8];
     int64_t m_SizeInBytes;  // 0x10
     int32_t m_EventCount;  // 0x18
     bool m_WeOwnTheBuffer;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.InputEventBuffer");
+        return klass;
+    }
+    int32_t get_eventCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int64_t get_sizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_capacityInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_capacityInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppObject* get_data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_bufferPtr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bufferPtr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AppendEvent(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AdvanceToNextEvent(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdvanceToNextEvent", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x1d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_InputEventBuffer) == 0x20, "sizeof(UnityEngine_InputSystem_LowLevel_InputEventBuffer)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventBuffer, m_Buffer) == 0x0, "UnityEngine_InputSystem_LowLevel_InputEventBuffer.m_Buffer");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventBuffer, m_SizeInBytes) == 0x10, "UnityEngine_InputSystem_LowLevel_InputEventBuffer.m_SizeInBytes");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventBuffer, m_EventCount) == 0x18, "UnityEngine_InputSystem_LowLevel_InputEventBuffer.m_EventCount");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEventBuffer, m_WeOwnTheBuffer) == 0x1c, "UnityEngine_InputSystem_LowLevel_InputEventBuffer.m_WeOwnTheBuffer");
 
 }  // namespace pha::game

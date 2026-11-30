@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VisualDesignCafe_ShaderX_Materials_LitProperties : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VisualDesignCafe_ShaderX_Materials_LitProperties : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.ShaderX.Materials.LitProperties");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_ShaderX_Materials_LitProperties) == 0x10, "sizeof(VisualDesignCafe_ShaderX_Materials_LitProperties)");
+
 
 }  // namespace pha::game

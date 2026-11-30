@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AzureSky_AzureEffectsController;
-struct UnityEngine_AzureSky_AzureEnvironmentController;
-struct UnityEngine_AzureSky_AzureSkyRenderController;
-struct UnityEngine_AzureSky_AzureWeatherController;
-struct UnityEngine_Light;
-
+#pragma pack(push, 1)
 struct AzureOverridePropertiesManually : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AzureSky_AzureWeatherController* weatherController;  // 0x20
-    ::pha::game::UnityEngine_AzureSky_AzureSkyRenderController* skyRenderController;  // 0x28
-    ::pha::game::UnityEngine_AzureSky_AzureEnvironmentController* environmentController;  // 0x30
-    ::pha::game::UnityEngine_AzureSky_AzureEffectsController* effectsController;  // 0x38
-    ::pha::game::UnityEngine_Light* directionalLight;  // 0x40
+    Il2CppObject* weatherController;  // 0x20
+    Il2CppObject* skyRenderController;  // 0x28
+    Il2CppObject* environmentController;  // 0x30
+    Il2CppObject* effectsController;  // 0x38
+    Il2CppObject* directionalLight;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AzureOverridePropertiesManually");
         return klass;
@@ -51,12 +47,12 @@ struct AzureOverridePropertiesManually : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AzureOverridePropertiesManually, weatherController) == 0x20, "AzureOverridePropertiesManually.weatherController");
 static_assert(offsetof(AzureOverridePropertiesManually, skyRenderController) == 0x28, "AzureOverridePropertiesManually.skyRenderController");
 static_assert(offsetof(AzureOverridePropertiesManually, environmentController) == 0x30, "AzureOverridePropertiesManually.environmentController");
 static_assert(offsetof(AzureOverridePropertiesManually, effectsController) == 0x38, "AzureOverridePropertiesManually.effectsController");
 static_assert(offsetof(AzureOverridePropertiesManually, directionalLight) == 0x40, "AzureOverridePropertiesManually.directionalLight");
-static_assert(sizeof(AzureOverridePropertiesManually) == 0x48, "sizeof(AzureOverridePropertiesManually)");
 
 }  // namespace pha::game

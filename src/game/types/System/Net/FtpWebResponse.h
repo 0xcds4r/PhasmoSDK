@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
 #include "game/types/System/Net/WebResponse.h"
 
 namespace pha::game {
@@ -30,24 +30,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
-struct System_Net_WebHeaderCollection;
-struct System_Uri;
+struct Stream;
 
-struct alignas(8) System_Net_FtpWebResponse : ::pha::game::System_Net_WebResponse {
-    ::pha::game::System_IO_Stream* _responseStream;  // 0x20
+#pragma pack(push, 1)
+struct System_Net_FtpWebResponse : ::pha::game::System_Net_WebResponse {
+    ::pha::game::Stream* _responseStream;  // 0x20
     int64_t _contentLength;  // 0x28
-    ::pha::game::System_Uri* _responseUri;  // 0x30
-    int32_t _statusCode;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::il2cpp::Il2CppString* _statusLine;  // 0x40
-    ::pha::game::System_Net_WebHeaderCollection* _ftpRequestHeaders;  // 0x48
-    ::pha::game::System_DateTime _lastModified;  // 0x50
-    ::pha::il2cpp::Il2CppString* _bannerMessage;  // 0x58
-    ::pha::il2cpp::Il2CppString* _welcomeMessage;  // 0x60
-    ::pha::il2cpp::Il2CppString* _exitMessage;  // 0x68
+    Il2CppObject* _responseUri;  // 0x30
+    Il2CppObject* _statusCode;  // 0x38
+    Il2CppString* _statusLine;  // 0x40
+    Il2CppObject* _ftpRequestHeaders;  // 0x48
+    Il2CppObject* _lastModified;  // 0x50
+    Il2CppString* _bannerMessage;  // 0x58
+    Il2CppString* _welcomeMessage;  // 0x60
+    Il2CppString* _exitMessage;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.FtpWebResponse");
+        return klass;
+    }
+    void UpdateStatus(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateStatus", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    ::pha::game::Stream* GetResponseStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    void SetResponseStream(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetResponseStream", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Headers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Headers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ResponseUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResponseUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_StatusCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StatusCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_FtpWebResponse) == 0x70, "sizeof(System_Net_FtpWebResponse)");
+static_assert(offsetof(System_Net_FtpWebResponse, _responseStream) == 0x20, "System_Net_FtpWebResponse._responseStream");
+static_assert(offsetof(System_Net_FtpWebResponse, _contentLength) == 0x28, "System_Net_FtpWebResponse._contentLength");
+static_assert(offsetof(System_Net_FtpWebResponse, _responseUri) == 0x30, "System_Net_FtpWebResponse._responseUri");
+static_assert(offsetof(System_Net_FtpWebResponse, _statusCode) == 0x38, "System_Net_FtpWebResponse._statusCode");
+static_assert(offsetof(System_Net_FtpWebResponse, _statusLine) == 0x40, "System_Net_FtpWebResponse._statusLine");
+static_assert(offsetof(System_Net_FtpWebResponse, _ftpRequestHeaders) == 0x48, "System_Net_FtpWebResponse._ftpRequestHeaders");
+static_assert(offsetof(System_Net_FtpWebResponse, _lastModified) == 0x50, "System_Net_FtpWebResponse._lastModified");
+static_assert(offsetof(System_Net_FtpWebResponse, _bannerMessage) == 0x58, "System_Net_FtpWebResponse._bannerMessage");
+static_assert(offsetof(System_Net_FtpWebResponse, _welcomeMessage) == 0x60, "System_Net_FtpWebResponse._welcomeMessage");
+static_assert(offsetof(System_Net_FtpWebResponse, _exitMessage) == 0x68, "System_Net_FtpWebResponse._exitMessage");
 
 }  // namespace pha::game

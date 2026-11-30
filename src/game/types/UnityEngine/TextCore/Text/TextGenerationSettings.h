@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,76 +28,126 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_TextCore_Text_FontAsset;
-struct UnityEngine_TextCore_Text_SpriteAsset;
-struct UnityEngine_TextCore_Text_TextColorGradient;
-struct UnityEngine_TextCore_Text_TextSettings;
-struct UnityEngine_TextCore_Text_TextStyleSheet;
-
-struct alignas(8) UnityEngine_TextCore_Text_TextGenerationSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* text;  // 0x10
-    ::pha::unity::Rect screenRect;  // 0x18
-    ::pha::unity::Vector4 margins;  // 0x28
-    float scale;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_TextCore_Text_FontAsset* fontAsset;  // 0x40
-    ::pha::game::UnityEngine_Material* material;  // 0x48
-    ::pha::game::UnityEngine_TextCore_Text_SpriteAsset* spriteAsset;  // 0x50
-    ::pha::game::UnityEngine_TextCore_Text_TextStyleSheet* styleSheet;  // 0x58
-    int32_t fontStyle;  // 0x60
-    uint8_t _pad_0x64[0x4];
-    ::pha::game::UnityEngine_TextCore_Text_TextSettings* textSettings;  // 0x68
-    int32_t textAlignment;  // 0x70
-    int32_t overflowMode;  // 0x74
-    bool wordWrap;  // 0x78
-    uint8_t _pad_0x79[0x3];
-    float wordWrappingRatio;  // 0x7c
-    ::pha::unity::Color color;  // 0x80
-    ::pha::game::UnityEngine_TextCore_Text_TextColorGradient* fontColorGradient;  // 0x90
-    ::pha::game::UnityEngine_TextCore_Text_TextColorGradient* fontColorGradientPreset;  // 0x98
-    bool tintSprites;  // 0xa0
-    bool overrideRichTextColors;  // 0xa1
-    bool shouldConvertToLinearSpace;  // 0xa2
-    uint8_t _pad_0xa3[0x1];
-    float fontSize;  // 0xa4
-    bool autoSize;  // 0xa8
-    uint8_t _pad_0xa9[0x3];
-    float fontSizeMin;  // 0xac
-    float fontSizeMax;  // 0xb0
-    bool enableKerning;  // 0xb4
-    bool richText;  // 0xb5
-    bool isRightToLeft;  // 0xb6
-    uint8_t _pad_0xb7[0x1];
-    float extraPadding;  // 0xb8
-    bool parseControlCharacters;  // 0xbc
-    bool isOrthographic;  // 0xbd
-    bool tagNoParsing;  // 0xbe
-    uint8_t _pad_0xbf[0x1];
-    float characterSpacing;  // 0xc0
-    float wordSpacing;  // 0xc4
-    float lineSpacing;  // 0xc8
-    float paragraphSpacing;  // 0xcc
-    float lineSpacingMax;  // 0xd0
-    int32_t textWrappingMode;  // 0xd4
-    int32_t maxVisibleCharacters;  // 0xd8
-    int32_t maxVisibleWords;  // 0xdc
-    int32_t maxVisibleLines;  // 0xe0
-    int32_t firstVisibleCharacter;  // 0xe4
-    bool useMaxVisibleDescender;  // 0xe8
-    uint8_t _pad_0xe9[0x3];
-    int32_t fontWeight;  // 0xec
-    int32_t pageToDisplay;  // 0xf0
-    int32_t horizontalMapping;  // 0xf4
-    int32_t verticalMapping;  // 0xf8
-    float uvLineOffset;  // 0xfc
-    int32_t geometrySortingOrder;  // 0x100
-    bool inverseYAxis;  // 0x104
-    uint8_t _pad_0x105[0x3];
-    float charWidthMaxAdj;  // 0x108
-    int32_t inputSource;  // 0x10c
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_TextGenerationSettings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_RenderedText;  // 0x10
+    uint8_t _pad_0x18[0x18];
+    Il2CppString* m_CachedRenderedText;  // 0x30
+    Il2CppObject* screenRect;  // 0x38
+    uint8_t _pad_0x40[0x8];
+    float pixelsPerPoint;  // 0x48
+    bool isEditorRenderingModeBitmap;  // 0x4c
+    uint8_t _pad_0x4d[0x3];
+    Il2CppObject* fontAsset;  // 0x50
+    Il2CppObject* fontStyle;  // 0x58
+    Il2CppObject* textSettings;  // 0x60
+    Il2CppObject* textAlignment;  // 0x68
+    Il2CppObject* overflowMode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x6c, sizeof(value)); return value; }
+    Il2CppObject* color;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    bool shouldConvertToLinearSpace;  // 0x80
+    uint8_t _pad_0x81[0x3];
+    float fontSize;  // 0x84
+    bool emojiFallbackSupport;  // 0x88
+    bool richText;  // 0x89
+    bool isRightToLeft;  // 0x8a
+    uint8_t _pad_0x8b[0x1];
+    float extraPadding;  // 0x8c
+    bool parseControlCharacters;  // 0x90
+    bool isPlaceholder;  // 0x91
+    uint8_t _pad_0x92[0x2];
+    float characterSpacing;  // 0x94
+    float wordSpacing;  // 0x98
+    float paragraphSpacing;  // 0x9c
+    Il2CppObject* textWrappingMode;  // 0xa0
+    Il2CppObject* fontWeight() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa4, sizeof(value)); return value; }
+    bool isIMGUI;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextGenerationSettings");
+        return klass;
+    }
+    Il2CppObject* get_renderedText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderedText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_renderedText(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderedText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0xa9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextGenerationSettings) == 0x110, "sizeof(UnityEngine_TextCore_Text_TextGenerationSettings)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, m_RenderedText) == 0x10, "UnityEngine_TextCore_Text_TextGenerationSettings.m_RenderedText");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, m_CachedRenderedText) == 0x30, "UnityEngine_TextCore_Text_TextGenerationSettings.m_CachedRenderedText");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, screenRect) == 0x38, "UnityEngine_TextCore_Text_TextGenerationSettings.screenRect");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, pixelsPerPoint) == 0x48, "UnityEngine_TextCore_Text_TextGenerationSettings.pixelsPerPoint");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, isEditorRenderingModeBitmap) == 0x4c, "UnityEngine_TextCore_Text_TextGenerationSettings.isEditorRenderingModeBitmap");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, fontAsset) == 0x50, "UnityEngine_TextCore_Text_TextGenerationSettings.fontAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, fontStyle) == 0x58, "UnityEngine_TextCore_Text_TextGenerationSettings.fontStyle");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, textSettings) == 0x60, "UnityEngine_TextCore_Text_TextGenerationSettings.textSettings");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, textAlignment) == 0x68, "UnityEngine_TextCore_Text_TextGenerationSettings.textAlignment");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, color) == 0x70, "UnityEngine_TextCore_Text_TextGenerationSettings.color");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, shouldConvertToLinearSpace) == 0x80, "UnityEngine_TextCore_Text_TextGenerationSettings.shouldConvertToLinearSpace");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, fontSize) == 0x84, "UnityEngine_TextCore_Text_TextGenerationSettings.fontSize");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, emojiFallbackSupport) == 0x88, "UnityEngine_TextCore_Text_TextGenerationSettings.emojiFallbackSupport");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, richText) == 0x89, "UnityEngine_TextCore_Text_TextGenerationSettings.richText");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, isRightToLeft) == 0x8a, "UnityEngine_TextCore_Text_TextGenerationSettings.isRightToLeft");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, extraPadding) == 0x8c, "UnityEngine_TextCore_Text_TextGenerationSettings.extraPadding");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, parseControlCharacters) == 0x90, "UnityEngine_TextCore_Text_TextGenerationSettings.parseControlCharacters");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, isPlaceholder) == 0x91, "UnityEngine_TextCore_Text_TextGenerationSettings.isPlaceholder");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, characterSpacing) == 0x94, "UnityEngine_TextCore_Text_TextGenerationSettings.characterSpacing");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, wordSpacing) == 0x98, "UnityEngine_TextCore_Text_TextGenerationSettings.wordSpacing");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, paragraphSpacing) == 0x9c, "UnityEngine_TextCore_Text_TextGenerationSettings.paragraphSpacing");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, textWrappingMode) == 0xa0, "UnityEngine_TextCore_Text_TextGenerationSettings.textWrappingMode");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextGenerationSettings, isIMGUI) == 0xa8, "UnityEngine_TextCore_Text_TextGenerationSettings.isIMGUI");
 
 }  // namespace pha::game

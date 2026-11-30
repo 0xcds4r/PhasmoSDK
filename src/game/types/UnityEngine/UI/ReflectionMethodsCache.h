@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_ReflectionMethodsCache_GetRayIntersectionAllCallback;
-struct UnityEngine_UI_ReflectionMethodsCache_GetRayIntersectionAllNonAllocCallback;
-struct UnityEngine_UI_ReflectionMethodsCache_GetRaycastNonAllocCallback;
-struct UnityEngine_UI_ReflectionMethodsCache_Raycast2DCallback;
-struct UnityEngine_UI_ReflectionMethodsCache_Raycast3DCallback;
-struct UnityEngine_UI_ReflectionMethodsCache_RaycastAllCallback;
+struct ReflectionMethodsCache_GetRayIntersectionAllCallback;
+struct ReflectionMethodsCache_GetRayIntersectionAllNonAllocCallback;
+struct ReflectionMethodsCache_GetRaycastNonAllocCallback;
+struct ReflectionMethodsCache_Raycast2DCallback;
+struct ReflectionMethodsCache_Raycast3DCallback;
+struct ReflectionMethodsCache_RaycastAllCallback;
 
-struct alignas(8) UnityEngine_UI_ReflectionMethodsCache : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UI_ReflectionMethodsCache_Raycast3DCallback* raycast3D;  // 0x10
-    ::pha::game::UnityEngine_UI_ReflectionMethodsCache_RaycastAllCallback* raycast3DAll;  // 0x18
-    ::pha::game::UnityEngine_UI_ReflectionMethodsCache_GetRaycastNonAllocCallback* getRaycastNonAlloc;  // 0x20
-    ::pha::game::UnityEngine_UI_ReflectionMethodsCache_Raycast2DCallback* raycast2D;  // 0x28
-    ::pha::game::UnityEngine_UI_ReflectionMethodsCache_GetRayIntersectionAllCallback* getRayIntersectionAll;  // 0x30
-    ::pha::game::UnityEngine_UI_ReflectionMethodsCache_GetRayIntersectionAllNonAllocCallback* getRayIntersectionAllNonAlloc;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_UI_ReflectionMethodsCache : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::ReflectionMethodsCache_Raycast3DCallback* raycast3D;  // 0x10
+    ::pha::game::ReflectionMethodsCache_RaycastAllCallback* raycast3DAll;  // 0x18
+    ::pha::game::ReflectionMethodsCache_GetRaycastNonAllocCallback* getRaycastNonAlloc;  // 0x20
+    ::pha::game::ReflectionMethodsCache_Raycast2DCallback* raycast2D;  // 0x28
+    ::pha::game::ReflectionMethodsCache_GetRayIntersectionAllCallback* getRayIntersectionAll;  // 0x30
+    ::pha::game::ReflectionMethodsCache_GetRayIntersectionAllNonAllocCallback* getRayIntersectionAllNonAlloc;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.ReflectionMethodsCache");
+        return klass;
+    }
+    static Il2CppObject* get_Singleton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Singleton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_ReflectionMethodsCache) == 0x40, "sizeof(UnityEngine_UI_ReflectionMethodsCache)");
+static_assert(offsetof(UnityEngine_UI_ReflectionMethodsCache, raycast3D) == 0x10, "UnityEngine_UI_ReflectionMethodsCache.raycast3D");
+static_assert(offsetof(UnityEngine_UI_ReflectionMethodsCache, raycast3DAll) == 0x18, "UnityEngine_UI_ReflectionMethodsCache.raycast3DAll");
+static_assert(offsetof(UnityEngine_UI_ReflectionMethodsCache, getRaycastNonAlloc) == 0x20, "UnityEngine_UI_ReflectionMethodsCache.getRaycastNonAlloc");
+static_assert(offsetof(UnityEngine_UI_ReflectionMethodsCache, raycast2D) == 0x28, "UnityEngine_UI_ReflectionMethodsCache.raycast2D");
+static_assert(offsetof(UnityEngine_UI_ReflectionMethodsCache, getRayIntersectionAll) == 0x30, "UnityEngine_UI_ReflectionMethodsCache.getRayIntersectionAll");
+static_assert(offsetof(UnityEngine_UI_ReflectionMethodsCache, getRayIntersectionAllNonAlloc) == 0x38, "UnityEngine_UI_ReflectionMethodsCache.getRayIntersectionAllNonAlloc");
 
 }  // namespace pha::game

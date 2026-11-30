@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Mono/Unity/UnityTls/unitytls_x509list/ref.h"
 #include "game/types/System/Security/Cryptography/X509Certificates/X509ChainImpl.h"
+#include "game/types/UnityTls/unitytls_x509list_ref.h"
 
 namespace pha::game {
 
@@ -30,21 +31,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Unity_UnityTls_unitytls_x509list;
-struct System_Collections_Generic_List_X509ChainStatus_;
-struct System_Security_Cryptography_X509Certificates_X509ChainElementCollection;
-struct System_Security_Cryptography_X509Certificates_X509ChainPolicy;
-
-struct alignas(8) Mono_Unity_X509ChainImplUnityTls : ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainImpl {
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainElementCollection* elements;  // 0x10
-    ::pha::game::Mono_Unity_UnityTls_unitytls_x509list* ownedList;  // 0x18
-    ::pha::game::Mono_Unity_UnityTls_unitytls_x509list_ref nativeCertificateChain;  // 0x20
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainPolicy* policy;  // 0x28
-    ::pha::game::System_Collections_Generic_List_X509ChainStatus_* chainStatusList;  // 0x30
+#pragma pack(push, 1)
+struct Mono_Unity_X509ChainImplUnityTls : ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainImpl {
+    Il2CppObject* elements;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    ::pha::game::UnityTls_unitytls_x509list_ref nativeCertificateChain;  // 0x20
+    Il2CppObject* policy;  // 0x28
+    Il2CppObject* chainStatusList;  // 0x30
     bool reverseOrder;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Unity.X509ChainImplUnityTls");
+        return klass;
+    }
+    bool get_IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::UnityTls_unitytls_x509list_ref get_NativeCertificateChain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NativeCertificateChain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityTls_unitytls_x509list_ref>(this);
+    }
+    Il2CppObject* get_ChainElements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainElements", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddStatus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddStatus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ChainPolicy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainPolicy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChainStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Build(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Build", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Unity_X509ChainImplUnityTls) == 0x40, "sizeof(Mono_Unity_X509ChainImplUnityTls)");
+static_assert(offsetof(Mono_Unity_X509ChainImplUnityTls, elements) == 0x10, "Mono_Unity_X509ChainImplUnityTls.elements");
+static_assert(offsetof(Mono_Unity_X509ChainImplUnityTls, nativeCertificateChain) == 0x20, "Mono_Unity_X509ChainImplUnityTls.nativeCertificateChain");
+static_assert(offsetof(Mono_Unity_X509ChainImplUnityTls, policy) == 0x28, "Mono_Unity_X509ChainImplUnityTls.policy");
+static_assert(offsetof(Mono_Unity_X509ChainImplUnityTls, chainStatusList) == 0x30, "Mono_Unity_X509ChainImplUnityTls.chainStatusList");
+static_assert(offsetof(Mono_Unity_X509ChainImplUnityTls, reverseOrder) == 0x38, "Mono_Unity_X509ChainImplUnityTls.reverseOrder");
 
 }  // namespace pha::game

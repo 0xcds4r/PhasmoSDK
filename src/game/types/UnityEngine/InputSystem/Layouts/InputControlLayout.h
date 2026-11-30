@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_bool_.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/FourCC.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/InlinedArray_InternedString_.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/InternedString.h"
+#include "game/types/InputControlLayout/CacheRefInstance.h"
+#include "game/types/InputControlLayout/ControlItem.h"
 
 namespace pha::game {
 
@@ -32,27 +31,348 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-struct UnityEngine_InputSystem_Layouts_InputControlLayout_ControlItem;
-
-struct alignas(8) UnityEngine_InputSystem_Layouts_InputControlLayout : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_Utilities_InternedString m_Name;  // 0x10
-    ::pha::game::System_Type* m_Type;  // 0x20
-    ::pha::game::UnityEngine_InputSystem_Utilities_InternedString m_Variants;  // 0x28
-    ::pha::game::UnityEngine_InputSystem_Utilities_FourCC m_StateFormat;  // 0x38
-    int32_t m_StateSizeInBytes;  // 0x3c
-    ::pha::game::System_Nullable_bool_ m_UpdateBeforeRender;  // 0x40
-    uint8_t _pad_0x42[0x6];
-    ::pha::game::UnityEngine_InputSystem_Utilities_InlinedArray_InternedString_ m_BaseLayouts;  // 0x48
-    ::pha::game::UnityEngine_InputSystem_Utilities_InlinedArray_InternedString_ m_AppliedOverrides;  // 0x68
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_Utilities_InternedString*>* m_CommonUsages;  // 0x88
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_Layouts_InputControlLayout_ControlItem*>* m_Controls;  // 0x90
-    ::pha::il2cpp::Il2CppString* m_DisplayName;  // 0x98
-    ::pha::il2cpp::Il2CppString* m_Description;  // 0xa0
-    int32_t m_Flags;  // 0xa8
-    uint8_t _tail_0xac[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Layouts_InputControlLayout : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Name;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* m_Type;  // 0x20
+    Il2CppObject* m_Variants;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* m_StateFormat;  // 0x38
+    int32_t m_StateSizeInBytes() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    Il2CppObject* m_UpdateBeforeRender;  // 0x40
+    Il2CppObject* m_BaseLayouts;  // 0x48
+    uint8_t _pad_0x50[0x18];
+    Il2CppObject* m_AppliedOverrides;  // 0x68
+    uint8_t _pad_0x70[0x18];
+    Il2CppObject* m_CommonUsages;  // 0x88
+    ::pha::game::InputControlLayout_ControlItem m_Controls;  // 0x90
+    Il2CppString* m_DisplayName() const { Il2CppString* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x98, sizeof(value)); return value; }
+    Il2CppString* m_Description() const { Il2CppString* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa0, sizeof(value)); return value; }
+    ::pha::game::InputControlLayout_Flags m_Flags() const { ::pha::game::InputControlLayout_Flags value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa8, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Layouts.InputControlLayout");
+        return klass;
+    }
+    static Il2CppObject* get_DefaultVariant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultVariant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_displayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_variants() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_variants", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_stateFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_stateSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_baseLayouts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_baseLayouts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_appliedOverrides() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_appliedOverrides", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_commonUsages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_commonUsages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_controls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_updateBeforeRender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateBeforeRender", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDeviceLayout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isControlLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isControlLayout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isOverride() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isOverride", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isOverride(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isOverride", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isGenericTypeOfDevice() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isGenericTypeOfDevice", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isGenericTypeOfDevice(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isGenericTypeOfDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hideInUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hideInUI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hideInUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hideInUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isNoisy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isNoisy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isNoisy(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isNoisy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_canRunInBackground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canRunInBackground", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_canRunInBackground(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_canRunInBackground", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputControlLayout_ControlItem get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputControlLayout_ControlItem>(this, a0);
+    }
+    Il2CppObject* FindControl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindControl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* FindControlIncludingArrayElements(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindControlIncludingArrayElements", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* FromType(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppString* ToJson() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToJson", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* FromJson(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromJson", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void AddControlItems(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddControlItems", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void AddControlItemsFromFields(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddControlItemsFromFields", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void AddControlItemsFromProperties(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddControlItemsFromProperties", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void AddControlItemsFromMembers(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddControlItemsFromMembers", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void AddControlItemsFromMember(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddControlItemsFromMember", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static ::pha::game::InputControlLayout_ControlItem CreateControlItemFromMember(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateControlItemFromMember", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::InputControlLayout_ControlItem>(a0, a1);
+    }
+    static Il2CppString* InferLayoutFromValueType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InferLayoutFromValueType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void MergeLayout(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeLayout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* CreateLookupTableForControls(::pha::game::InputControlLayout_ControlItem* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateLookupTableForControls", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool VariantsMatch(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("VariantsMatch", {"System.String", "System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void ParseHeaderFieldsFromJson(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseHeaderFieldsFromJson", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* get_cache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cache", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static ::pha::game::InputControlLayout_CacheRefInstance CacheRef() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CacheRef", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::InputControlLayout_CacheRefInstance>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Layouts_InputControlLayout) == 0xb0, "sizeof(UnityEngine_InputSystem_Layouts_InputControlLayout)");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputControlLayout, m_Name) == 0x10, "UnityEngine_InputSystem_Layouts_InputControlLayout.m_Name");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputControlLayout, m_Type) == 0x20, "UnityEngine_InputSystem_Layouts_InputControlLayout.m_Type");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputControlLayout, m_Variants) == 0x28, "UnityEngine_InputSystem_Layouts_InputControlLayout.m_Variants");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputControlLayout, m_StateFormat) == 0x38, "UnityEngine_InputSystem_Layouts_InputControlLayout.m_StateFormat");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputControlLayout, m_UpdateBeforeRender) == 0x40, "UnityEngine_InputSystem_Layouts_InputControlLayout.m_UpdateBeforeRender");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputControlLayout, m_BaseLayouts) == 0x48, "UnityEngine_InputSystem_Layouts_InputControlLayout.m_BaseLayouts");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputControlLayout, m_AppliedOverrides) == 0x68, "UnityEngine_InputSystem_Layouts_InputControlLayout.m_AppliedOverrides");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputControlLayout, m_CommonUsages) == 0x88, "UnityEngine_InputSystem_Layouts_InputControlLayout.m_CommonUsages");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputControlLayout, m_Controls) == 0x90, "UnityEngine_InputSystem_Layouts_InputControlLayout.m_Controls");
 
 }  // namespace pha::game

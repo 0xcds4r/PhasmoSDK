@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,32 +28,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_AzureThunderSettings_;
-struct UnityEngine_VFX_VisualEffect;
-struct UnityEngine_WindZone;
-
-struct alignas(8) UnityEngine_AzureSky_AzureEffectsController : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_WindZone* windZone;  // 0x20
-    ::pha::unity::AudioSource* lightRainAudioSource;  // 0x28
-    ::pha::unity::AudioSource* heavyRainAudioSource;  // 0x30
-    ::pha::unity::AudioSource* heavyWindAudioSource;  // 0x38
-    ::pha::game::UnityEngine_VFX_VisualEffect* lightRainParticle;  // 0x40
-    ::pha::game::UnityEngine_VFX_VisualEffect* heavyRainParticle;  // 0x48
-    ::pha::game::UnityEngine_VFX_VisualEffect* bloodRainParticle;  // 0x50
-    ::pha::game::UnityEngine_VFX_VisualEffect* snowParticle;  // 0x58
-    float lightRainIntensity;  // 0x60
-    float heavyRainIntensity;  // 0x64
-    float bloodRainIntensity;  // 0x68
-    float snowIntensity;  // 0x6c
-    float lightRainSoundFx;  // 0x70
-    float heavyRainSoundFx;  // 0x74
-    float heavyWindSoundFx;  // 0x78
-    float windSpeed;  // 0x7c
-    float windDirection;  // 0x80
-    uint8_t _pad_0x84[0x4];
-    ::pha::game::System_Collections_Generic_List_AzureThunderSettings_* thunderSettingsList;  // 0x88
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureEffectsController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* windZone;  // 0x20
+    Il2CppObject* lightRainAudioSource;  // 0x28
+    Il2CppObject* mediumRainAudioSource;  // 0x30
+    Il2CppObject* heavyRainAudioSource;  // 0x38
+    Il2CppObject* lightWindAudioSource;  // 0x40
+    Il2CppObject* mediumWindAudioSource;  // 0x48
+    Il2CppObject* heavyWindAudioSource;  // 0x50
+    Il2CppObject* lightRainParticle;  // 0x58
+    Il2CppObject* heavyRainParticle;  // 0x60
+    Il2CppObject* bloodRainParticle;  // 0x68
+    Il2CppObject* snowParticle;  // 0x70
+    float lightRainIntensity;  // 0x78
+    float heavyRainIntensity;  // 0x7c
+    float bloodRainIntensity;  // 0x80
+    float snowIntensity;  // 0x84
+    float lightRainSoundFx;  // 0x88
+    float mediumRainSoundFx;  // 0x8c
+    float heavyRainSoundFx;  // 0x90
+    float lightWindSoundFx;  // 0x94
+    float mediumWindSoundFx;  // 0x98
+    float heavyWindSoundFx;  // 0x9c
+    float windSpeed;  // 0xa0
+    float windDirection;  // 0xa4
+    Il2CppObject* thunderSettingsList;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureEffectsController");
+        return klass;
+    }
+    void UpdateEffects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateEffects", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SoundEffectController(float a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SoundEffectController", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ParticleEffectController(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParticleEffectController", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InstantiateThunderEffect(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantiateThunderEffect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureEffectsController) == 0x90, "sizeof(UnityEngine_AzureSky_AzureEffectsController)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, windZone) == 0x20, "UnityEngine_AzureSky_AzureEffectsController.windZone");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, lightRainAudioSource) == 0x28, "UnityEngine_AzureSky_AzureEffectsController.lightRainAudioSource");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, mediumRainAudioSource) == 0x30, "UnityEngine_AzureSky_AzureEffectsController.mediumRainAudioSource");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, heavyRainAudioSource) == 0x38, "UnityEngine_AzureSky_AzureEffectsController.heavyRainAudioSource");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, lightWindAudioSource) == 0x40, "UnityEngine_AzureSky_AzureEffectsController.lightWindAudioSource");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, mediumWindAudioSource) == 0x48, "UnityEngine_AzureSky_AzureEffectsController.mediumWindAudioSource");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, heavyWindAudioSource) == 0x50, "UnityEngine_AzureSky_AzureEffectsController.heavyWindAudioSource");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, lightRainParticle) == 0x58, "UnityEngine_AzureSky_AzureEffectsController.lightRainParticle");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, heavyRainParticle) == 0x60, "UnityEngine_AzureSky_AzureEffectsController.heavyRainParticle");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, bloodRainParticle) == 0x68, "UnityEngine_AzureSky_AzureEffectsController.bloodRainParticle");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, snowParticle) == 0x70, "UnityEngine_AzureSky_AzureEffectsController.snowParticle");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, lightRainIntensity) == 0x78, "UnityEngine_AzureSky_AzureEffectsController.lightRainIntensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, heavyRainIntensity) == 0x7c, "UnityEngine_AzureSky_AzureEffectsController.heavyRainIntensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, bloodRainIntensity) == 0x80, "UnityEngine_AzureSky_AzureEffectsController.bloodRainIntensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, snowIntensity) == 0x84, "UnityEngine_AzureSky_AzureEffectsController.snowIntensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, lightRainSoundFx) == 0x88, "UnityEngine_AzureSky_AzureEffectsController.lightRainSoundFx");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, mediumRainSoundFx) == 0x8c, "UnityEngine_AzureSky_AzureEffectsController.mediumRainSoundFx");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, heavyRainSoundFx) == 0x90, "UnityEngine_AzureSky_AzureEffectsController.heavyRainSoundFx");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, lightWindSoundFx) == 0x94, "UnityEngine_AzureSky_AzureEffectsController.lightWindSoundFx");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, mediumWindSoundFx) == 0x98, "UnityEngine_AzureSky_AzureEffectsController.mediumWindSoundFx");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, heavyWindSoundFx) == 0x9c, "UnityEngine_AzureSky_AzureEffectsController.heavyWindSoundFx");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, windSpeed) == 0xa0, "UnityEngine_AzureSky_AzureEffectsController.windSpeed");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, windDirection) == 0xa4, "UnityEngine_AzureSky_AzureEffectsController.windDirection");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEffectsController, thunderSettingsList) == 0xa8, "UnityEngine_AzureSky_AzureEffectsController.thunderSettingsList");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,150 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_CompareInfo;
-
-struct alignas(8) System_Data_SqlTypes_SqlString : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_value;  // 0x10
-    ::pha::game::System_Globalization_CompareInfo* m_cmpInfo;  // 0x18
-    int32_t m_lcid;  // 0x20
-    int32_t m_flag;  // 0x24
-    bool m_fNotNull;  // 0x28
-    uint8_t _tail_0x29[0x7];
+#pragma pack(push, 1)
+struct System_Data_SqlTypes_SqlString {
+    Il2CppString* m_value;  // 0x0
+    Il2CppObject* m_cmpInfo;  // 0x8
+    int32_t m_lcid;  // 0x10
+    Il2CppObject* m_flag;  // 0x14
+    bool m_fNotNull() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.SqlTypes.SqlString");
+        return klass;
+    }
+    bool get_IsNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetCompareInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCompareInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* op_Implicit(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* op_Addition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Addition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t StringCompare(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringCompare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static Il2CppObject* Compare(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void ValidateSqlCompareOptions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateSqlCompareOptions", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* CompareOptionsFromSqlCompareOptions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareOptionsFromSqlCompareOptions", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool FBinarySort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FBinarySort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static int32_t CompareBinary(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareBinary", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t CompareBinary2(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareBinary2", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareTo", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* GetXsdType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXsdType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_SqlTypes_SqlString) == 0x30, "sizeof(System_Data_SqlTypes_SqlString)");
+static_assert(offsetof(System_Data_SqlTypes_SqlString, m_value) == 0x0, "System_Data_SqlTypes_SqlString.m_value");
+static_assert(offsetof(System_Data_SqlTypes_SqlString, m_cmpInfo) == 0x8, "System_Data_SqlTypes_SqlString.m_cmpInfo");
+static_assert(offsetof(System_Data_SqlTypes_SqlString, m_lcid) == 0x10, "System_Data_SqlTypes_SqlString.m_lcid");
+static_assert(offsetof(System_Data_SqlTypes_SqlString, m_flag) == 0x14, "System_Data_SqlTypes_SqlString.m_flag");
 
 }  // namespace pha::game

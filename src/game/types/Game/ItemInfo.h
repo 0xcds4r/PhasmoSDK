@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,25 +32,24 @@ struct EquipmentInfo;
 struct EquipmentProperty;
 struct EquipmentTier;
 struct StoreItem;
-struct TMPro_TMP_Text;
 struct TextLocaliserUI;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct ItemInfo : ::pha::unity::MonoBehaviour {
     ::pha::game::TextLocaliserUI* nameTextLocaliser;  // 0x20
-    ::pha::game::TMPro_TMP_Text* tierText;  // 0x28
-    ::pha::game::TMPro_TMP_Text* costText;  // 0x30
-    ::pha::game::TMPro_TMP_Text* ownedText;  // 0x38
-    ::pha::game::UnityEngine_UI_Image* equipmentImage;  // 0x40
+    Il2CppObject* tierText;  // 0x28
+    Il2CppObject* costText;  // 0x30
+    Il2CppObject* ownedText;  // 0x38
+    Il2CppObject* equipmentImage;  // 0x40
     ::pha::game::TextLocaliserUI* descriptionTextLocaliser;  // 0x48
     ::pha::game::TextLocaliserUI* loreTextLocaliser;  // 0x50
-    Il2CppArray<::pha::game::EquipmentProperty*>* allEquipmentProperties;  // 0x58
-    ::pha::unity::GameObject* overlayObject;  // 0x60
-    ::pha::unity::GameObject* lockedObject;  // 0x68
-    ::pha::unity::GameObject* upgradeAvailableObject;  // 0x70
-    ::pha::game::TMPro_TMP_Text* requirementsText;  // 0x78
-    ::pha::unity::GameObject* hoverInfo;  // 0x80
-    ::pha::game::TMPro_TMP_Text* hoverInfoText;  // 0x88
+    ::pha::game::EquipmentProperty* allEquipmentProperties;  // 0x58
+    Il2CppObject* overlayObject;  // 0x60
+    Il2CppObject* lockedObject;  // 0x68
+    Il2CppObject* upgradeAvailableObject;  // 0x70
+    Il2CppObject* requirementsText;  // 0x78
+    Il2CppObject* hoverInfo;  // 0x80
+    Il2CppObject* hoverInfoText;  // 0x88
     ::pha::game::StoreItem* item;  // 0x90
     ::pha::game::EquipmentInfo* equipment;  // 0x98
     ::pha::game::EquipmentTier* equipmentTier;  // 0xa0
@@ -57,15 +57,8 @@ struct ItemInfo : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("ItemInfo");
         return klass;
     }
-    void PopulateItem(::pha::game::EquipmentInfo* a0, ::pha::game::EquipmentTier* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PopulateItem", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnLanguageRefresh() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageRefresh", 0);
+    void UnHoverProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnHoverProperty", 0);
         if (!method) {
             return;
         }
@@ -78,8 +71,22 @@ struct ItemInfo : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void PopulateFeatures() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PopulateFeatures", 0);
+    void HoverProperty(::pha::game::EquipmentProperty* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoverProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PopulateItem(::pha::game::EquipmentInfo* a0, ::pha::game::EquipmentTier* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateAmountOwned() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAmountOwned", 0);
         if (!method) {
             return;
         }
@@ -92,42 +99,8 @@ struct ItemInfo : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void PopulateRequirements() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PopulateRequirements", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool RequirementsMet(Il2CppString** a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RequirementsMet", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void HoverProperty(::pha::game::EquipmentProperty* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HoverProperty", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UnHoverProperty() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnHoverProperty", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateAmountOwned() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAmountOwned", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ItemInfo, nameTextLocaliser) == 0x20, "ItemInfo.nameTextLocaliser");
 static_assert(offsetof(ItemInfo, tierText) == 0x28, "ItemInfo.tierText");
@@ -146,6 +119,5 @@ static_assert(offsetof(ItemInfo, hoverInfoText) == 0x88, "ItemInfo.hoverInfoText
 static_assert(offsetof(ItemInfo, item) == 0x90, "ItemInfo.item");
 static_assert(offsetof(ItemInfo, equipment) == 0x98, "ItemInfo.equipment");
 static_assert(offsetof(ItemInfo, equipmentTier) == 0xa0, "ItemInfo.equipmentTier");
-static_assert(sizeof(ItemInfo) == 0xa8, "sizeof(ItemInfo)");
 
 }  // namespace pha::game

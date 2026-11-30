@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_TextureXR : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_TextureXR : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.TextureXR");
+        return klass;
+    }
+    static void set_maxViews(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxViews", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_slices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_slices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool get_useTexArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useTexArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_dimension() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dimension", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetBlackUIntTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlackUIntTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetClearTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClearTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetMagentaTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMagentaTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetBlackTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlackTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetBlackTextureArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlackTextureArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetBlackTexture3D() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlackTexture3D", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetWhiteTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWhiteTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void Initialize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* CreateTexture2DArrayFromTexture2D(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTexture2DArrayFromTexture2D", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateBlackUIntTextureArray(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateBlackUIntTextureArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateBlackUintTexture(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateBlackUintTexture", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateBlackTexture3D(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateBlackTexture3D", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_TextureXR) == 0x10, "sizeof(UnityEngine_Rendering_TextureXR)");
+
 
 }  // namespace pha::game

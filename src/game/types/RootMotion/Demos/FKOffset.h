@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_FKOffset_Offset;
-struct UnityEngine_Animator;
+struct FKOffset_Offset;
 
-struct alignas(8) RootMotion_Demos_FKOffset : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::RootMotion_Demos_FKOffset_Offset*>* offsets;  // 0x20
-    ::pha::game::UnityEngine_Animator* animator;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_Demos_FKOffset : ::pha::unity::MonoBehaviour {
+    ::pha::game::FKOffset_Offset* offsets;  // 0x20
+    Il2CppObject* animator;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.FKOffset");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_FKOffset) == 0x30, "sizeof(RootMotion_Demos_FKOffset)");
+static_assert(offsetof(RootMotion_Demos_FKOffset, offsets) == 0x20, "RootMotion_Demos_FKOffset.offsets");
+static_assert(offsetof(RootMotion_Demos_FKOffset, animator) == 0x28, "RootMotion_Demos_FKOffset.animator");
 
 }  // namespace pha::game

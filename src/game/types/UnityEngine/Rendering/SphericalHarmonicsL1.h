@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_SphericalHarmonicsL1 : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector4 shAr;  // 0x10
-    ::pha::unity::Vector4 shAg;  // 0x20
-    ::pha::unity::Vector4 shAb;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_SphericalHarmonicsL1 {
+    Il2CppObject* shAr;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* shAg;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* shAb;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.SphericalHarmonicsL1");
+        return klass;
+    }
+    static Il2CppObject* op_Addition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Addition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_Subtraction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Subtraction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_Multiply(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Multiply", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_Division(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Division", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_SphericalHarmonicsL1) == 0x40, "sizeof(UnityEngine_Rendering_SphericalHarmonicsL1)");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL1, shAr) == 0x0, "UnityEngine_Rendering_SphericalHarmonicsL1.shAr");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL1, shAg) == 0x10, "UnityEngine_Rendering_SphericalHarmonicsL1.shAg");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL1, shAb) == 0x20, "UnityEngine_Rendering_SphericalHarmonicsL1.shAb");
 
 }  // namespace pha::game

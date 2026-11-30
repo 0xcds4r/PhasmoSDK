@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Common_CategoryNameItem : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Category;  // 0x10
-    ::pha::il2cpp::Il2CppString* Name;  // 0x18
+#pragma pack(push, 1)
+struct Doozy_Runtime_Common_CategoryNameItem : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Category;  // 0x10
+    Il2CppString* Name;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Common.CategoryNameItem");
+        return klass;
+    }
+    Il2CppString* get_category() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_category", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Common_CategoryNameItem) == 0x20, "sizeof(Doozy_Runtime_Common_CategoryNameItem)");
+static_assert(offsetof(Doozy_Runtime_Common_CategoryNameItem, Category) == 0x10, "Doozy_Runtime_Common_CategoryNameItem.Category");
+static_assert(offsetof(Doozy_Runtime_Common_CategoryNameItem, Name) == 0x18, "Doozy_Runtime_Common_CategoryNameItem.Name");
 
 }  // namespace pha::game

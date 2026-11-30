@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Linq_JToken;
-
-struct alignas(8) Newtonsoft_Json_Linq_JTokenReader : ::pha::game::Newtonsoft_Json_JsonReader {
-    ::pha::game::Newtonsoft_Json_Linq_JToken* _root;  // 0x80
-    ::pha::il2cpp::Il2CppString* _initialPath;  // 0x88
-    ::pha::game::Newtonsoft_Json_Linq_JToken* _parent;  // 0x90
-    ::pha::game::Newtonsoft_Json_Linq_JToken* _current;  // 0x98
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Linq_JTokenReader : ::pha::game::Newtonsoft_Json_JsonReader {
+    uint8_t _pad_0x70[0x8];
+    Il2CppObject* _root;  // 0x78
+    Il2CppString* _initialPath;  // 0x80
+    Il2CppObject* _parent;  // 0x88
+    Il2CppObject* _current;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Linq.JTokenReader");
+        return klass;
+    }
+    Il2CppObject* get_CurrentToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Read() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ReadOver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadOver", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ReadToEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadToEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetEndToken(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEndToken", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool ReadInto(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInto", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool SetEnd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEnd", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SetToken(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* SafeToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SafeToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* get_Path() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Path", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Linq_JTokenReader) == 0xa0, "sizeof(Newtonsoft_Json_Linq_JTokenReader)");
+static_assert(offsetof(Newtonsoft_Json_Linq_JTokenReader, _root) == 0x78, "Newtonsoft_Json_Linq_JTokenReader._root");
+static_assert(offsetof(Newtonsoft_Json_Linq_JTokenReader, _initialPath) == 0x80, "Newtonsoft_Json_Linq_JTokenReader._initialPath");
+static_assert(offsetof(Newtonsoft_Json_Linq_JTokenReader, _parent) == 0x88, "Newtonsoft_Json_Linq_JTokenReader._parent");
+static_assert(offsetof(Newtonsoft_Json_Linq_JTokenReader, _current) == 0x90, "Newtonsoft_Json_Linq_JTokenReader._current");
 
 }  // namespace pha::game

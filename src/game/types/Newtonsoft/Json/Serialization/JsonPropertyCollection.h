@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Collections/ObjectModel/KeyedCollection_string__JsonProperty_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_JsonProperty_;
-struct System_Type;
-
-struct alignas(8) Newtonsoft_Json_Serialization_JsonPropertyCollection : ::pha::game::System_Collections_ObjectModel_KeyedCollection_string__JsonProperty_ {
-    ::pha::game::System_Type* _type;  // 0x30
-    ::pha::game::System_Collections_Generic_List_JsonProperty_* _list;  // 0x38
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_JsonPropertyCollection : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x20];
+    Il2CppObject* _type;  // 0x30
+    Il2CppObject* _list;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.JsonPropertyCollection");
+        return klass;
+    }
+    Il2CppString* GetKeyForItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyForItem", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void AddProperty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetClosestMatchProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClosestMatchProperty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TryGetProperty(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetProperty", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetProperty(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProperty", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_JsonPropertyCollection) == 0x40, "sizeof(Newtonsoft_Json_Serialization_JsonPropertyCollection)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonPropertyCollection, _type) == 0x30, "Newtonsoft_Json_Serialization_JsonPropertyCollection._type");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonPropertyCollection, _list) == 0x38, "Newtonsoft_Json_Serialization_JsonPropertyCollection._list");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/NativeArray_InclusiveRange_.h"
-#include "game/types/Unity/Collections/NativeArray_uint_.h"
-#include "game/types/Unity/Mathematics/int2.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,16 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_TileRangeExpansionJob : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Collections_NativeArray_InclusiveRange_ tileRanges;  // 0x10
-    ::pha::game::Unity_Collections_NativeArray_uint_ tileMasks;  // 0x20
-    int32_t rangesPerItem;  // 0x30
-    int32_t itemsPerTile;  // 0x34
-    int32_t wordsPerTile;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::Unity_Mathematics_int2 tileResolution;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_TileRangeExpansionJob {
+    Il2CppObject* tileRanges;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* tileMasks;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    int32_t rangesPerItem;  // 0x20
+    int32_t itemsPerTile;  // 0x24
+    int32_t wordsPerTile;  // 0x28
+    Il2CppObject* tileResolution;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.TileRangeExpansionJob");
+        return klass;
+    }
+    void Execute(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_TileRangeExpansionJob) == 0x48, "sizeof(UnityEngine_Rendering_Universal_TileRangeExpansionJob)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TileRangeExpansionJob, tileRanges) == 0x0, "UnityEngine_Rendering_Universal_TileRangeExpansionJob.tileRanges");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TileRangeExpansionJob, tileMasks) == 0x10, "UnityEngine_Rendering_Universal_TileRangeExpansionJob.tileMasks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TileRangeExpansionJob, rangesPerItem) == 0x20, "UnityEngine_Rendering_Universal_TileRangeExpansionJob.rangesPerItem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TileRangeExpansionJob, itemsPerTile) == 0x24, "UnityEngine_Rendering_Universal_TileRangeExpansionJob.itemsPerTile");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TileRangeExpansionJob, wordsPerTile) == 0x28, "UnityEngine_Rendering_Universal_TileRangeExpansionJob.wordsPerTile");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TileRangeExpansionJob, tileResolution) == 0x2c, "UnityEngine_Rendering_Universal_TileRangeExpansionJob.tileResolution");
 
 }  // namespace pha::game

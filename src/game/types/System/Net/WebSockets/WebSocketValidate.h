@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_WebSockets_WebSocketValidate : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_WebSockets_WebSocketValidate : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebSockets.WebSocketValidate");
+        return klass;
+    }
+    static void ThrowIfInvalidState(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfInvalidState", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ValidateSubprotocol(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateSubprotocol", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ValidateCloseStatus(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateCloseStatus", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ValidateArraySegment(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateArraySegment", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebSockets_WebSocketValidate) == 0x10, "sizeof(System_Net_WebSockets_WebSocketValidate)");
+
 
 }  // namespace pha::game

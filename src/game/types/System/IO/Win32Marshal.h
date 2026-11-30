@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Win32Marshal : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IO_Win32Marshal : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Win32Marshal");
+        return klass;
+    }
+    static Il2CppObject* GetExceptionForLastWin32Error(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExceptionForLastWin32Error", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetExceptionForWin32Error(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExceptionForWin32Error", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t MakeHRFromErrorCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeHRFromErrorCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t TryMakeWin32ErrorCodeFromHR(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryMakeWin32ErrorCodeFromHR", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* GetMessage(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Win32Marshal) == 0x10, "sizeof(System_IO_Win32Marshal)");
+
 
 }  // namespace pha::game

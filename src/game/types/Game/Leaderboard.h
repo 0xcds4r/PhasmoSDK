@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,17 +31,18 @@ using il2cpp::Il2CppString;
 struct CameraFocusUI;
 struct LeaderboardEntry;
 
+#pragma pack(push, 1)
 struct Leaderboard : ::pha::unity::MonoBehaviour {
     ::pha::game::LeaderboardEntry* localPlayerEntry;  // 0x20
-    Il2CppArray<::pha::game::LeaderboardEntry*>* leaderboardEntries;  // 0x28
-    Il2CppArray<::pha::game::LeaderboardEntry*>* currentLeaderboardEntires;  // 0x30
+    ::pha::game::LeaderboardEntry* leaderboardEntries;  // 0x28
+    ::pha::game::LeaderboardEntry* currentLeaderboardEntires;  // 0x30
     ::pha::game::CameraFocusUI* cameraFocusUI;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Leaderboard");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -53,61 +55,19 @@ struct Leaderboard : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void TryUpdateLeaderboard(::pha::game::Authenticate_AuthenticationType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryUpdateLeaderboard", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UpdateLeaderboard() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLeaderboard", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* SetTop10Scores() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetTop10Scores", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* SetCurrentScores() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentScores", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void SetTop10LocalPlayerScore() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetTop10LocalPlayerScore", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    ::pha::game::StoreSDKManager_StoreSDKType GetPlatformType(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPlatformType", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::StoreSDKManager_StoreSDKType>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Leaderboard, localPlayerEntry) == 0x20, "Leaderboard.localPlayerEntry");
 static_assert(offsetof(Leaderboard, leaderboardEntries) == 0x28, "Leaderboard.leaderboardEntries");
 static_assert(offsetof(Leaderboard, currentLeaderboardEntires) == 0x30, "Leaderboard.currentLeaderboardEntires");
 static_assert(offsetof(Leaderboard, cameraFocusUI) == 0x38, "Leaderboard.cameraFocusUI");
-static_assert(sizeof(Leaderboard) == 0x40, "sizeof(Leaderboard)");
 
 }  // namespace pha::game

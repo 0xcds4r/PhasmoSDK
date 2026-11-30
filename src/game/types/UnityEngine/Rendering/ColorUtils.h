@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_ColorUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ColorUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ColorUtils");
+        return klass;
+    }
+    static float get_lensImperfectionExposureScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lensImperfectionExposureScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static float StandardIlluminantY(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StandardIlluminantY", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static Il2CppObject* CIExyToLMS(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CIExyToLMS", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ColorBalanceToLMSCoeffs(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColorBalanceToLMSCoeffs", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* PrepareShadowsMidtonesHighlights(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareShadowsMidtonesHighlights", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* PrepareLiftGammaGain(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareLiftGammaGain", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* PrepareSplitToning(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareSplitToning", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static float Luminance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Luminance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float ComputeEV100(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeEV100", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float ConvertEV100ToExposure(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertEV100ToExposure", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float ConvertExposureToEV100(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertExposureToEV100", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float ComputeEV100FromAvgLuminance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeEV100FromAvgLuminance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float ComputeISO(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeISO", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static uint32_t ToHex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToHex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static Il2CppObject* ToRGBA(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToRGBA", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ColorUtils) == 0x10, "sizeof(UnityEngine_Rendering_ColorUtils)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_Collider__CachedGameObject_;
-struct System_Collections_Generic_Dictionary_LODGroup__CachedGameObject_;
-struct System_Collections_Generic_List_CachedGameObject_;
-struct System_Collections_Generic_List_CachedLodGameObject_;
-struct System_Collections_Generic_List_Collider_;
-struct System_Collections_Generic_List_GameObject_;
-struct System_Collections_Generic_List_LODGroup_;
-
-struct alignas(8) MeshCombineStudio_MeshCombinerData : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_Dictionary_Collider__CachedGameObject_* colliderLookup;  // 0x20
-    ::pha::game::System_Collections_Generic_Dictionary_LODGroup__CachedGameObject_* lodGroupLookup;  // 0x28
-    ::pha::game::System_Collections_Generic_List_GameObject_* combinedGameObjects;  // 0x30
-    ::pha::game::System_Collections_Generic_List_CachedGameObject_* foundObjects;  // 0x38
-    ::pha::game::System_Collections_Generic_List_CachedLodGameObject_* foundLodObjects;  // 0x40
-    ::pha::game::System_Collections_Generic_List_LODGroup_* foundLodGroups;  // 0x48
-    ::pha::game::System_Collections_Generic_List_Collider_* foundColliders;  // 0x50
+#pragma pack(push, 1)
+struct MeshCombineStudio_MeshCombinerData : ::pha::unity::MonoBehaviour {
+    Il2CppObject* colliderLookup;  // 0x20
+    Il2CppObject* lodGroupLookup;  // 0x28
+    Il2CppObject* combinedGameObjects;  // 0x30
+    Il2CppObject* foundObjects;  // 0x38
+    Il2CppObject* foundLodObjects;  // 0x40
+    Il2CppObject* foundLodGroups;  // 0x48
+    Il2CppObject* foundColliders;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.MeshCombinerData");
+        return klass;
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_MeshCombinerData) == 0x58, "sizeof(MeshCombineStudio_MeshCombinerData)");
+static_assert(offsetof(MeshCombineStudio_MeshCombinerData, colliderLookup) == 0x20, "MeshCombineStudio_MeshCombinerData.colliderLookup");
+static_assert(offsetof(MeshCombineStudio_MeshCombinerData, lodGroupLookup) == 0x28, "MeshCombineStudio_MeshCombinerData.lodGroupLookup");
+static_assert(offsetof(MeshCombineStudio_MeshCombinerData, combinedGameObjects) == 0x30, "MeshCombineStudio_MeshCombinerData.combinedGameObjects");
+static_assert(offsetof(MeshCombineStudio_MeshCombinerData, foundObjects) == 0x38, "MeshCombineStudio_MeshCombinerData.foundObjects");
+static_assert(offsetof(MeshCombineStudio_MeshCombinerData, foundLodObjects) == 0x40, "MeshCombineStudio_MeshCombinerData.foundLodObjects");
+static_assert(offsetof(MeshCombineStudio_MeshCombinerData, foundLodGroups) == 0x48, "MeshCombineStudio_MeshCombinerData.foundLodGroups");
+static_assert(offsetof(MeshCombineStudio_MeshCombinerData, foundColliders) == 0x50, "MeshCombineStudio_MeshCombinerData.foundColliders");
 
 }  // namespace pha::game

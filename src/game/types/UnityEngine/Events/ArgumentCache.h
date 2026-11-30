@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Events_ArgumentCache : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Object* m_ObjectArgument;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_ObjectArgumentAssemblyTypeName;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Events_ArgumentCache : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ObjectArgument;  // 0x10
+    Il2CppString* m_ObjectArgumentAssemblyTypeName;  // 0x18
     int32_t m_IntArgument;  // 0x20
     float m_FloatArgument;  // 0x24
-    ::pha::il2cpp::Il2CppString* m_StringArgument;  // 0x28
+    Il2CppString* m_StringArgument;  // 0x28
     bool m_BoolArgument;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Events.ArgumentCache");
+        return klass;
+    }
+    Il2CppObject* get_unityObjectArgument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityObjectArgument", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_unityObjectArgumentAssemblyTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityObjectArgumentAssemblyTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_intArgument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intArgument", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_floatArgument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_floatArgument", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppString* get_stringArgument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stringArgument", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_boolArgument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_boolArgument", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnBeforeSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAfterDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Events_ArgumentCache) == 0x38, "sizeof(UnityEngine_Events_ArgumentCache)");
+static_assert(offsetof(UnityEngine_Events_ArgumentCache, m_ObjectArgument) == 0x10, "UnityEngine_Events_ArgumentCache.m_ObjectArgument");
+static_assert(offsetof(UnityEngine_Events_ArgumentCache, m_ObjectArgumentAssemblyTypeName) == 0x18, "UnityEngine_Events_ArgumentCache.m_ObjectArgumentAssemblyTypeName");
+static_assert(offsetof(UnityEngine_Events_ArgumentCache, m_IntArgument) == 0x20, "UnityEngine_Events_ArgumentCache.m_IntArgument");
+static_assert(offsetof(UnityEngine_Events_ArgumentCache, m_FloatArgument) == 0x24, "UnityEngine_Events_ArgumentCache.m_FloatArgument");
+static_assert(offsetof(UnityEngine_Events_ArgumentCache, m_StringArgument) == 0x28, "UnityEngine_Events_ArgumentCache.m_StringArgument");
+static_assert(offsetof(UnityEngine_Events_ArgumentCache, m_BoolArgument) == 0x30, "UnityEngine_Events_ArgumentCache.m_BoolArgument");
 
 }  // namespace pha::game

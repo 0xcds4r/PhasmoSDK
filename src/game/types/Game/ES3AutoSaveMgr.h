@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct ES3AutoSave;
 struct ES3SerializableSettings;
-struct System_Collections_Generic_HashSet_ES3AutoSave_;
 
-struct alignas(8) ES3AutoSaveMgr : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* key;  // 0x20
-    int32_t saveEvent;  // 0x28
-    int32_t loadEvent;  // 0x2c
-    ::pha::game::ES3SerializableSettings* settings;  // 0x30
-    ::pha::game::System_Collections_Generic_HashSet_ES3AutoSave_* autoSaves;  // 0x38
+#pragma pack(push, 1)
+struct ES3AutoSaveMgr : ::pha::unity::MonoBehaviour {
+    Il2CppString* field_20;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_2c() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    ::pha::game::ES3SerializableSettings* field_30;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3AutoSaveMgr");
+        return klass;
+    }
+    void Load() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Load", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationQuit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationPause(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationPause", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static ::pha::game::ES3AutoSaveMgr* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::ES3AutoSaveMgr*>();
+    }
+    void Save() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Save", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void RemoveAutoSave(::pha::game::ES3AutoSave* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAutoSave", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void AddAutoSave(::pha::game::ES3AutoSave* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAutoSave", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::ES3AutoSaveMgr* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::ES3AutoSaveMgr*>();
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GetAutoSaves() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAutoSaves", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3AutoSaveMgr) == 0x40, "sizeof(ES3AutoSaveMgr)");
+static_assert(offsetof(ES3AutoSaveMgr, field_20) == 0x20, "ES3AutoSaveMgr.field_20");
+static_assert(offsetof(ES3AutoSaveMgr, field_28) == 0x28, "ES3AutoSaveMgr.field_28");
+static_assert(offsetof(ES3AutoSaveMgr, field_30) == 0x30, "ES3AutoSaveMgr.field_30");
+static_assert(offsetof(ES3AutoSaveMgr, field_38) == 0x38, "ES3AutoSaveMgr.field_38");
 
 }  // namespace pha::game

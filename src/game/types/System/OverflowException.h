@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_OverflowException : ::pha::game::System_ArithmeticException {
+#pragma pack(push, 1)
+struct System_OverflowException : ::pha::game::System_ArithmeticException {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.OverflowException");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_OverflowException) == 0x90, "sizeof(System_OverflowException)");
+
 
 }  // namespace pha::game

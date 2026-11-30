@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_GUILayoutOption : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_GUILayoutOption : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::GUILayoutOption_Type type;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* value;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GUILayoutOption");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GUILayoutOption) == 0x20, "sizeof(UnityEngine_GUILayoutOption)");
+static_assert(offsetof(UnityEngine_GUILayoutOption, type) == 0x10, "UnityEngine_GUILayoutOption.type");
+static_assert(offsetof(UnityEngine_GUILayoutOption, value) == 0x18, "UnityEngine_GUILayoutOption.value");
 
 }  // namespace pha::game

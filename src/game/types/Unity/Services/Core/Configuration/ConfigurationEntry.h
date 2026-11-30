@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Core_Configuration_ConfigurationEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_Value;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Core_Configuration_ConfigurationEntry : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_Value;  // 0x10
     bool m_IsReadOnly;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Configuration.ConfigurationEntry");
+        return klass;
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool TrySetValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppObject* op_Implicit(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Configuration_ConfigurationEntry) == 0x20, "sizeof(Unity_Services_Core_Configuration_ConfigurationEntry)");
+static_assert(offsetof(Unity_Services_Core_Configuration_ConfigurationEntry, m_Value) == 0x10, "Unity_Services_Core_Configuration_ConfigurationEntry.m_Value");
+static_assert(offsetof(Unity_Services_Core_Configuration_ConfigurationEntry, m_IsReadOnly) == 0x18, "Unity_Services_Core_Configuration_ConfigurationEntry.m_IsReadOnly");
 
 }  // namespace pha::game

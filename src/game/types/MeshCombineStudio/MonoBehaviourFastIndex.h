@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_IFastIndexList;
+struct u__d33__d1c__d2f__d26__d37__d1d__d2d__d27__d30_;
 
-struct alignas(8) MeshCombineStudio_MonoBehaviourFastIndex : ::pha::unity::MonoBehaviour {
-    ::pha::game::MeshCombineStudio_IFastIndexList* _List_k__BackingField;  // 0x20
-    int32_t _ListIndex_k__BackingField;  // 0x28
+#pragma pack(push, 1)
+struct MeshCombineStudio_MonoBehaviourFastIndex : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    int32_t field_28;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.MonoBehaviourFastIndex");
+        return klass;
+    }
+    void set_List(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_List", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveFromList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromList", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_ListIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ListIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d33__d1c__d2f__d26__d37__d1d__d2d__d27__d30_* get_List() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_List", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d33__d1c__d2f__d26__d37__d1d__d2d__d27__d30_*>(this);
+    }
+    int32_t get_ListIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ListIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_MonoBehaviourFastIndex) == 0x30, "sizeof(MeshCombineStudio_MonoBehaviourFastIndex)");
+static_assert(offsetof(MeshCombineStudio_MonoBehaviourFastIndex, field_20) == 0x20, "MeshCombineStudio_MonoBehaviourFastIndex.field_20");
+static_assert(offsetof(MeshCombineStudio_MonoBehaviourFastIndex, field_28) == 0x28, "MeshCombineStudio_MonoBehaviourFastIndex.field_28");
 
 }  // namespace pha::game

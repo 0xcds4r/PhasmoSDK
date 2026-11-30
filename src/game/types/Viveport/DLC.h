@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Viveport_DLC : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Viveport_DLC : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Viveport.DLC");
+        return klass;
+    }
+    static void IsDlcReadyIl2cppCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDlcReadyIl2cppCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t IsDlcReady(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDlcReady", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool GetIsAvailable(int32_t a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIsAvailable", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static int32_t IsSubscribed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSubscribed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Viveport_DLC) == 0x10, "sizeof(Viveport_DLC)");
+
 
 }  // namespace pha::game

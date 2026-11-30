@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,172 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Reactions_UIFadeReaction;
-struct Doozy_Runtime_Reactor_Reactions_UIMoveReaction;
-struct Doozy_Runtime_Reactor_Reactions_UIRotateReaction;
-struct Doozy_Runtime_Reactor_Reactions_UIScaleReaction;
-struct UnityEngine_CanvasGroup;
-struct UnityEngine_RectTransform;
-
-struct alignas(8) Doozy_Runtime_Reactor_Animations_UIAnimation : ::pha::game::Doozy_Runtime_Reactor_Animations_ReactorAnimation {
-    ::pha::game::UnityEngine_RectTransform* _rectTransform_k__BackingField;  // 0x38
-    ::pha::game::UnityEngine_CanvasGroup* _canvasGroup_k__BackingField;  // 0x40
-    int32_t AnimationType;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::Doozy_Runtime_Reactor_Reactions_UIMoveReaction* Move;  // 0x50
-    ::pha::game::Doozy_Runtime_Reactor_Reactions_UIRotateReaction* Rotate;  // 0x58
-    ::pha::game::Doozy_Runtime_Reactor_Reactions_UIScaleReaction* Scale;  // 0x60
-    ::pha::game::Doozy_Runtime_Reactor_Reactions_UIFadeReaction* Fade;  // 0x68
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Animations_UIAnimation : ::pha::game::Doozy_Runtime_Reactor_Animations_ReactorAnimation {
+    uint8_t _pad_0x28[0x20];
+    Il2CppObject* AnimationType;  // 0x48
+    Il2CppObject* Move;  // 0x50
+    Il2CppObject* Rotate;  // 0x58
+    Il2CppObject* Scale;  // 0x60
+    Il2CppObject* Fade;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Animations.UIAnimation");
+        return klass;
+    }
+    bool get_isActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::u__d2f__d30__d23__d28__d2f__d36__d2a__d34__d23_ get_animationType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animationType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d2f__d30__d23__d28__d2f__d36__d2a__d34__d23_>(this);
+    }
+    Il2CppObject* get_startRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_animationType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_animationType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_inLoopDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inLoopDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_startAlpha(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startAlpha", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isPaused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPaused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_canvasGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_canvasGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_startScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_startPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_startRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isPlaying() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPlaying", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_canvasGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canvasGroup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rectTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rectTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_startPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_startAlpha() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startAlpha", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_isIdle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isIdle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_startScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_inStartDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inStartDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Animations_UIAnimation) == 0x70, "sizeof(Doozy_Runtime_Reactor_Animations_UIAnimation)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimation, AnimationType) == 0x48, "Doozy_Runtime_Reactor_Animations_UIAnimation.AnimationType");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimation, Move) == 0x50, "Doozy_Runtime_Reactor_Animations_UIAnimation.Move");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimation, Rotate) == 0x58, "Doozy_Runtime_Reactor_Animations_UIAnimation.Rotate");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimation, Scale) == 0x60, "Doozy_Runtime_Reactor_Animations_UIAnimation.Scale");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_UIAnimation, Fade) == 0x68, "Doozy_Runtime_Reactor_Animations_UIAnimation.Fade");
 
 }  // namespace pha::game

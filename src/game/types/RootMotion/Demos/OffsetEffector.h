@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_OffsetEffector_EffectorLink;
+struct OffsetEffector_EffectorLink;
 
-struct alignas(8) RootMotion_Demos_OffsetEffector : ::pha::game::RootMotion_FinalIK_OffsetModifier {
-    ::pha::unity::Transform* anchor;  // 0x38
-    Il2CppArray<::pha::game::RootMotion_Demos_OffsetEffector_EffectorLink*>* effectorLinks;  // 0x40
-    ::pha::unity::Vector3 posRelToAnchor;  // 0x48
-    ::pha::unity::Quaternion rotRelToAnchor;  // 0x54
-    uint8_t _tail_0x64[0x4];
+#pragma pack(push, 1)
+struct RootMotion_Demos_OffsetEffector : ::pha::game::RootMotion_FinalIK_OffsetModifier {
+    Il2CppObject* anchor;  // 0x38
+    ::pha::game::OffsetEffector_EffectorLink* effectorLinks;  // 0x40
+    Il2CppObject* posRelToAnchor;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    Il2CppObject* rotRelToAnchor;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.OffsetEffector");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnModifyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnModifyOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Anchor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Anchor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_OffsetEffector) == 0x68, "sizeof(RootMotion_Demos_OffsetEffector)");
+static_assert(offsetof(RootMotion_Demos_OffsetEffector, anchor) == 0x38, "RootMotion_Demos_OffsetEffector.anchor");
+static_assert(offsetof(RootMotion_Demos_OffsetEffector, effectorLinks) == 0x40, "RootMotion_Demos_OffsetEffector.effectorLinks");
+static_assert(offsetof(RootMotion_Demos_OffsetEffector, posRelToAnchor) == 0x48, "RootMotion_Demos_OffsetEffector.posRelToAnchor");
+static_assert(offsetof(RootMotion_Demos_OffsetEffector, rotRelToAnchor) == 0x54, "RootMotion_Demos_OffsetEffector.rotRelToAnchor");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-
-struct alignas(8) TMPro_TMP_SpriteGlyph : ::pha::game::UnityEngine_TextCore_Glyph {
-    ::pha::game::UnityEngine_Sprite* sprite;  // 0x50
+#pragma pack(push, 1)
+struct TMPro_TMP_SpriteGlyph : ::pha::game::UnityEngine_TextCore_Glyph {
+    Il2CppObject* sprite;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_SpriteGlyph");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_SpriteGlyph) == 0x58, "sizeof(TMPro_TMP_SpriteGlyph)");
+static_assert(offsetof(TMPro_TMP_SpriteGlyph, sprite) == 0x48, "TMPro_TMP_SpriteGlyph.sprite");
 
 }  // namespace pha::game

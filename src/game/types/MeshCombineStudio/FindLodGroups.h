@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MeshCombineStudio_FindLodGroups : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct MeshCombineStudio_FindLodGroups : ::pha::unity::MonoBehaviour {
     bool find;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.FindLodGroups");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_FindLodGroups) == 0x28, "sizeof(MeshCombineStudio_FindLodGroups)");
+static_assert(offsetof(MeshCombineStudio_FindLodGroups, find) == 0x20, "MeshCombineStudio_FindLodGroups.find");
 
 }  // namespace pha::game

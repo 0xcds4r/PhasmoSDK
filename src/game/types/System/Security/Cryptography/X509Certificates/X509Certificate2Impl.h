@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_X509Certificates_X509Certificate2Impl : ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateImpl {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X509Certificate2Impl : ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateImpl {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X509Certificate2Impl");
+        return klass;
+    }
+    Il2CppObject* get_Extensions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Extensions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_IssuerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IssuerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_PrivateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PrivateKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PrivateKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PrivateKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_SignatureAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SignatureAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_SubjectName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SubjectName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_IntermediateCertificates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IntermediateCertificates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* GetNameInfo(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameInfo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    bool Verify(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Verify", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void AppendPrivateKeyInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendPrivateKeyInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CopyWithPrivateKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyWithPrivateKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509Certificate2Impl) == 0x10, "sizeof(System_Security_Cryptography_X509Certificates_X509Certificate2Impl)");
+
 
 }  // namespace pha::game

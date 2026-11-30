@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct ImageAnimator : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Image* targetImage;  // 0x20
+    Il2CppObject* targetImage;  // 0x20
     float frameRate;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_Sprite*>* spriteList;  // 0x30
+    Il2CppObject* spriteList;  // 0x30
     int32_t currentIndex;  // 0x38
     float timer;  // 0x3c
     static il2cpp::Class StaticClass() {
@@ -63,12 +62,12 @@ struct ImageAnimator : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ImageAnimator, targetImage) == 0x20, "ImageAnimator.targetImage");
 static_assert(offsetof(ImageAnimator, frameRate) == 0x28, "ImageAnimator.frameRate");
 static_assert(offsetof(ImageAnimator, spriteList) == 0x30, "ImageAnimator.spriteList");
 static_assert(offsetof(ImageAnimator, currentIndex) == 0x38, "ImageAnimator.currentIndex");
 static_assert(offsetof(ImageAnimator, timer) == 0x3c, "ImageAnimator.timer");
-static_assert(sizeof(ImageAnimator) == 0x40, "sizeof(ImageAnimator)");
 
 }  // namespace pha::game

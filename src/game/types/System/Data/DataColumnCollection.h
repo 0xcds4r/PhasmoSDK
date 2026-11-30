@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,29 +30,313 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Generic_Dictionary_string__DataColumn_;
-struct System_ComponentModel_CollectionChangeEventHandler;
-struct System_Data_DataColumn;
-struct System_Data_DataTable;
-
-struct alignas(8) System_Data_DataColumnCollection : ::pha::game::System_Data_InternalDataCollectionBase {
-    ::pha::game::System_Data_DataTable* _table;  // 0x10
-    ::pha::game::System_Collections_ArrayList* _list;  // 0x18
+#pragma pack(push, 1)
+struct System_Data_DataColumnCollection : ::pha::game::System_Data_InternalDataCollectionBase {
+    Il2CppObject* _table;  // 0x10
+    Il2CppObject* _list;  // 0x18
     int32_t _defaultNameIndex;  // 0x20
     uint8_t _pad_0x24[0x4];
-    Il2CppArray<::pha::game::System_Data_DataColumn*>* _delayedAddRangeColumns;  // 0x28
-    ::pha::game::System_Collections_Generic_Dictionary_string__DataColumn_* _columnFromName;  // 0x30
+    Il2CppObject* _delayedAddRangeColumns;  // 0x28
+    Il2CppObject* _columnFromName;  // 0x30
     bool _fInClear;  // 0x38
     uint8_t _pad_0x39[0x7];
-    Il2CppArray<::pha::game::System_Data_DataColumn*>* _columnsImplementingIChangeTracking;  // 0x40
+    Il2CppObject* _columnsImplementingIChangeTracking;  // 0x40
     int32_t _nColumnsImplementingIChangeTracking;  // 0x48
     int32_t _nColumnsImplementingIRevertibleChangeTracking;  // 0x4c
-    ::pha::game::System_ComponentModel_CollectionChangeEventHandler* CollectionChanged;  // 0x50
-    ::pha::game::System_ComponentModel_CollectionChangeEventHandler* CollectionChanging;  // 0x58
-    ::pha::game::System_ComponentModel_CollectionChangeEventHandler* ColumnPropertyChanged;  // 0x60
+    Il2CppObject* CollectionChanged;  // 0x50
+    Il2CppObject* CollectionChanging;  // 0x58
+    Il2CppObject* ColumnPropertyChanged;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataColumnCollection");
+        return klass;
+    }
+    Il2CppObject* get_List() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_List", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ColumnsImplementingIChangeTracking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ColumnsImplementingIChangeTracking", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_ColumnsImplementingIChangeTrackingCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ColumnsImplementingIChangeTrackingCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ColumnsImplementingIRevertibleChangeTrackingCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ColumnsImplementingIRevertibleChangeTrackingCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddAt(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAt", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Add(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void add_CollectionChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_CollectionChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_CollectionChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_CollectionChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_ColumnPropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_ColumnPropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_ColumnPropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_ColumnPropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ArrayAdd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ArrayAdd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ArrayAdd(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ArrayAdd", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ArrayRemove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ArrayRemove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* AssignName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void BaseAdd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BaseAdd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BaseGroupSwitch(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BaseGroupSwitch", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void BaseRemove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BaseRemove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CanRemove(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanRemove", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void CheckIChangeTracking(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIChangeTracking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Contains(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Contains(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    int32_t IndexOf(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t IndexOfCaseInsensitive(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOfCaseInsensitive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void FinishInitCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishInitCollection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* MakeName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void OnCollectionChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollectionChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCollectionChanging(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollectionChanging", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnColumnPropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnColumnPropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterColumnName(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterColumnName", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool CanRegisterName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanRegisterName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddColumnsImplementingIChangeTrackingList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddColumnsImplementingIChangeTrackingList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveColumnsImplementingIChangeTrackingList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveColumnsImplementingIChangeTrackingList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataColumnCollection) == 0x68, "sizeof(System_Data_DataColumnCollection)");
+static_assert(offsetof(System_Data_DataColumnCollection, _table) == 0x10, "System_Data_DataColumnCollection._table");
+static_assert(offsetof(System_Data_DataColumnCollection, _list) == 0x18, "System_Data_DataColumnCollection._list");
+static_assert(offsetof(System_Data_DataColumnCollection, _defaultNameIndex) == 0x20, "System_Data_DataColumnCollection._defaultNameIndex");
+static_assert(offsetof(System_Data_DataColumnCollection, _delayedAddRangeColumns) == 0x28, "System_Data_DataColumnCollection._delayedAddRangeColumns");
+static_assert(offsetof(System_Data_DataColumnCollection, _columnFromName) == 0x30, "System_Data_DataColumnCollection._columnFromName");
+static_assert(offsetof(System_Data_DataColumnCollection, _fInClear) == 0x38, "System_Data_DataColumnCollection._fInClear");
+static_assert(offsetof(System_Data_DataColumnCollection, _columnsImplementingIChangeTracking) == 0x40, "System_Data_DataColumnCollection._columnsImplementingIChangeTracking");
+static_assert(offsetof(System_Data_DataColumnCollection, _nColumnsImplementingIChangeTracking) == 0x48, "System_Data_DataColumnCollection._nColumnsImplementingIChangeTracking");
+static_assert(offsetof(System_Data_DataColumnCollection, _nColumnsImplementingIRevertibleChangeTracking) == 0x4c, "System_Data_DataColumnCollection._nColumnsImplementingIRevertibleChangeTracking");
+static_assert(offsetof(System_Data_DataColumnCollection, CollectionChanged) == 0x50, "System_Data_DataColumnCollection.CollectionChanged");
+static_assert(offsetof(System_Data_DataColumnCollection, CollectionChanging) == 0x58, "System_Data_DataColumnCollection.CollectionChanging");
+static_assert(offsetof(System_Data_DataColumnCollection, ColumnPropertyChanged) == 0x60, "System_Data_DataColumnCollection.ColumnPropertyChanged");
 
 }  // namespace pha::game

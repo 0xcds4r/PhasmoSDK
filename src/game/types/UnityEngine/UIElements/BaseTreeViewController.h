@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,393 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__TreeItem_;
-struct System_Collections_Generic_HashSet_int_;
-struct System_Collections_Generic_List_TreeViewItemWrapper_;
-struct System_Collections_Generic_List_int_;
-
-struct alignas(8) UnityEngine_UIElements_BaseTreeViewController : ::pha::game::UnityEngine_UIElements_CollectionViewController {
-    ::pha::game::System_Collections_Generic_Dictionary_int__TreeItem_* m_TreeItems;  // 0x30
-    ::pha::game::System_Collections_Generic_List_int_* m_RootIndices;  // 0x38
-    ::pha::game::System_Collections_Generic_List_TreeViewItemWrapper_* m_ItemWrappers;  // 0x40
-    ::pha::game::System_Collections_Generic_HashSet_int_* m_TreeItemIdsWithItemWrappers;  // 0x48
-    ::pha::game::System_Collections_Generic_List_TreeViewItemWrapper_* m_WrapperInsertionList;  // 0x50
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_BaseTreeViewController : ::pha::game::UnityEngine_UIElements_CollectionViewController {
+    Il2CppObject* m_Hierarchy;  // 0x30
+    Il2CppObject* m_HierarchyFlattened;  // 0x38
+    Il2CppObject* m_HierarchyViewModel;  // 0x40
+    Il2CppObject* m_IdToNodeDictionary;  // 0x48
+    Il2CppObject* m_TreeViewDataProperty;  // 0x50
+    bool m_HierarchyHasPendingChanged;  // 0x58
+    uint8_t _pad_0x59[0x7];
+    Il2CppObject* itemExpandedChanged;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.BaseTreeViewController");
+        return klass;
+    }
+    Il2CppObject* get_baseTreeView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_baseTreeView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_itemExpandedChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_itemExpandedChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_itemExpandedChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_itemExpandedChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_hierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hierarchy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_hierarchy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hierarchy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DisposeHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeHierarchy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_itemsSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_itemsSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_itemsSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_itemsSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetAllItemIds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllItemIds", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetParentId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetChildrenIds(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildrenIds", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Move(int32_t a0, int32_t a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Move", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void InvokeMakeItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeMakeItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeBindItem(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeBindItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InvokeDestroyItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeDestroyItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PostInitRegistration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostInitRegistration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnItemPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnItemPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RaiseItemExpandedChanged(int32_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseItemExpandedChanged", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnToggleValueChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnToggleValueChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetIndexForId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexForId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetIdForIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIdForIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool HasChildren(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasChildren", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Exists(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Exists", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasChildrenByIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasChildrenByIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetChildrenIdsByIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildrenIdsByIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetChildIndexForId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildIndexForId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetIndentationDepth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndentationDepth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetIndentationDepthByIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndentationDepthByIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool CanChangeExpandedState(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanChangeExpandedState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsExpanded(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsExpanded", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsExpandedByIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsExpandedByIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ExpandItemByIndex(int32_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandItemByIndex", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ExpandItem(int32_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandItem", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CollapseItemByIndex(int32_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollapseItemByIndex", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CollapseItem(int32_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollapseItem", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ExpandItemByNode(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandItemByNode", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CollapseItemByNode(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollapseItemByNode", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void GetExpandedItemIds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExpandedItemIds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsViewDataKeyEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsViewDataKeyEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void PreRefresh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreRefresh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsIndexValid(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsIndexValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsChildOf(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsChildOf", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void RaiseItemParentChanged(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseItemParentChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* CreateNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void UpdateIdToNodeDictionary(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIdToNodeDictionary", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ClearIdToNodeDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearIdToNodeDictionary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSortOrder(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSortOrder", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnViewDataReadyUpdateNodes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnViewDataReadyUpdateNodes", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateHierarchy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetHierarchyNodeById(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHierarchyNodeById", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetHierarchyNodeByIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHierarchyNodeByIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_BaseTreeViewController) == 0x58, "sizeof(UnityEngine_UIElements_BaseTreeViewController)");
+static_assert(offsetof(UnityEngine_UIElements_BaseTreeViewController, m_Hierarchy) == 0x30, "UnityEngine_UIElements_BaseTreeViewController.m_Hierarchy");
+static_assert(offsetof(UnityEngine_UIElements_BaseTreeViewController, m_HierarchyFlattened) == 0x38, "UnityEngine_UIElements_BaseTreeViewController.m_HierarchyFlattened");
+static_assert(offsetof(UnityEngine_UIElements_BaseTreeViewController, m_HierarchyViewModel) == 0x40, "UnityEngine_UIElements_BaseTreeViewController.m_HierarchyViewModel");
+static_assert(offsetof(UnityEngine_UIElements_BaseTreeViewController, m_IdToNodeDictionary) == 0x48, "UnityEngine_UIElements_BaseTreeViewController.m_IdToNodeDictionary");
+static_assert(offsetof(UnityEngine_UIElements_BaseTreeViewController, m_TreeViewDataProperty) == 0x50, "UnityEngine_UIElements_BaseTreeViewController.m_TreeViewDataProperty");
+static_assert(offsetof(UnityEngine_UIElements_BaseTreeViewController, m_HierarchyHasPendingChanged) == 0x58, "UnityEngine_UIElements_BaseTreeViewController.m_HierarchyHasPendingChanged");
+static_assert(offsetof(UnityEngine_UIElements_BaseTreeViewController, itemExpandedChanged) == 0x60, "UnityEngine_UIElements_BaseTreeViewController.itemExpandedChanged");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_KeySequence;
-struct System_Xml_Schema_LocatedActiveAxis;
-
-struct alignas(8) System_Xml_Schema_KSStruct : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Schema_KSStruct : ::pha::il2cpp::Il2CppObject {
     int32_t depth;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Xml_Schema_KeySequence* ks;  // 0x18
-    Il2CppArray<::pha::game::System_Xml_Schema_LocatedActiveAxis*>* fields;  // 0x20
+    Il2CppObject* ks;  // 0x18
+    Il2CppObject* fields;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.KSStruct");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_KSStruct) == 0x28, "sizeof(System_Xml_Schema_KSStruct)");
+static_assert(offsetof(System_Xml_Schema_KSStruct, depth) == 0x10, "System_Xml_Schema_KSStruct.depth");
+static_assert(offsetof(System_Xml_Schema_KSStruct, ks) == 0x18, "System_Xml_Schema_KSStruct.ks");
+static_assert(offsetof(System_Xml_Schema_KSStruct, fields) == 0x20, "System_Xml_Schema_KSStruct.fields");
 
 }  // namespace pha::game

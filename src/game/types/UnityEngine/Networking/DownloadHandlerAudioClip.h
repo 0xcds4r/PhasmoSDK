@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/Networking/DownloadHandler.h"
-#include "game/types/Unity/Collections/NativeArray_byte_.h"
 
 namespace pha::game {
 
@@ -30,10 +30,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Networking_DownloadHandlerAudioClip : ::pha::game::UnityEngine_Networking_DownloadHandler {
-    ::pha::game::Unity_Collections_NativeArray_byte_ m_NativeData;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Networking_DownloadHandlerAudioClip : ::pha::game::UnityEngine_Networking_DownloadHandler {
+    Il2CppObject* m_NativeData;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Networking.DownloadHandlerAudioClip");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void InternalCreateAudioClip(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCreateAudioClip", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetNativeData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNativeData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_audioClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioClip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* GetContent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Create_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* get_audioClip_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioClip_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Networking_DownloadHandlerAudioClip) == 0x28, "sizeof(UnityEngine_Networking_DownloadHandlerAudioClip)");
+static_assert(offsetof(UnityEngine_Networking_DownloadHandlerAudioClip, m_NativeData) == 0x18, "UnityEngine_Networking_DownloadHandlerAudioClip.m_NativeData");
 
 }  // namespace pha::game

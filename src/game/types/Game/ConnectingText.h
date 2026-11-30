@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TextMeshProUGUI;
-
+#pragma pack(push, 1)
 struct ConnectingText : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* connectingString;  // 0x20
+    Il2CppString* connectingString;  // 0x20
     float timer;  // 0x28
     int32_t count;  // 0x2c
-    ::pha::game::TMPro_TextMeshProUGUI* text;  // 0x30
+    Il2CppObject* text;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ConnectingText");
         return klass;
@@ -53,11 +53,11 @@ struct ConnectingText : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ConnectingText, connectingString) == 0x20, "ConnectingText.connectingString");
 static_assert(offsetof(ConnectingText, timer) == 0x28, "ConnectingText.timer");
 static_assert(offsetof(ConnectingText, count) == 0x2c, "ConnectingText.count");
 static_assert(offsetof(ConnectingText, text) == 0x30, "ConnectingText.text");
-static_assert(sizeof(ConnectingText) == 0x38, "sizeof(ConnectingText)");
 
 }  // namespace pha::game

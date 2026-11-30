@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Image;
-struct UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis;
-
-struct alignas(8) UnityStandardAssets_CrossPlatformInput_TouchPad : ::pha::unity::MonoBehaviour {
-    int32_t axesToUse;  // 0x20
-    int32_t controlStyle;  // 0x24
-    ::pha::il2cpp::Il2CppString* horizontalAxisName;  // 0x28
-    ::pha::il2cpp::Il2CppString* verticalAxisName;  // 0x30
+#pragma pack(push, 1)
+struct UnityStandardAssets_CrossPlatformInput_TouchPad : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* field_24() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppString* horizontalAxisName;  // 0x28
+    Il2CppString* verticalAxisName;  // 0x30
     float Xsensitivity;  // 0x38
     float Ysensitivity;  // 0x3c
-    ::pha::unity::Vector3 m_StartPos;  // 0x40
-    ::pha::unity::Vector2 m_PreviousDelta;  // 0x4c
-    ::pha::unity::Vector3 m_JoytickOutput;  // 0x54
+    Il2CppObject* m_StartPos;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* m_PreviousDelta;  // 0x4c
+    Il2CppObject* m_JoytickOutput;  // 0x54
+    uint8_t _pad_0x5c[0x4];
     bool m_UseX;  // 0x60
     bool m_UseY;  // 0x61
     uint8_t _pad_0x62[0x6];
-    ::pha::game::UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis* m_HorizontalVirtualAxis;  // 0x68
-    ::pha::game::UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis* m_VerticalVirtualAxis;  // 0x70
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
     bool m_Dragging;  // 0x78
     uint8_t _pad_0x79[0x3];
     int32_t m_Id;  // 0x7c
-    ::pha::unity::Vector2 m_PreviousTouchPos;  // 0x80
-    ::pha::unity::Vector3 m_Center;  // 0x88
-    uint8_t _pad_0x94[0x4];
-    ::pha::game::UnityEngine_UI_Image* m_Image;  // 0x98
+    Il2CppObject* m_PreviousTouchPos;  // 0x80
+    Il2CppObject* m_Center;  // 0x88
+    uint8_t _pad_0x90[0x8];
+    Il2CppObject* m_Image;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.CrossPlatformInput.TouchPad");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_CrossPlatformInput_TouchPad) == 0xa0, "sizeof(UnityStandardAssets_CrossPlatformInput_TouchPad)");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, field_20) == 0x20, "UnityStandardAssets_CrossPlatformInput_TouchPad.field_20");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, horizontalAxisName) == 0x28, "UnityStandardAssets_CrossPlatformInput_TouchPad.horizontalAxisName");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, verticalAxisName) == 0x30, "UnityStandardAssets_CrossPlatformInput_TouchPad.verticalAxisName");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, Xsensitivity) == 0x38, "UnityStandardAssets_CrossPlatformInput_TouchPad.Xsensitivity");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, Ysensitivity) == 0x3c, "UnityStandardAssets_CrossPlatformInput_TouchPad.Ysensitivity");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, m_StartPos) == 0x40, "UnityStandardAssets_CrossPlatformInput_TouchPad.m_StartPos");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, m_PreviousDelta) == 0x4c, "UnityStandardAssets_CrossPlatformInput_TouchPad.m_PreviousDelta");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, m_JoytickOutput) == 0x54, "UnityStandardAssets_CrossPlatformInput_TouchPad.m_JoytickOutput");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, m_UseX) == 0x60, "UnityStandardAssets_CrossPlatformInput_TouchPad.m_UseX");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, m_UseY) == 0x61, "UnityStandardAssets_CrossPlatformInput_TouchPad.m_UseY");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, field_68) == 0x68, "UnityStandardAssets_CrossPlatformInput_TouchPad.field_68");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, field_70) == 0x70, "UnityStandardAssets_CrossPlatformInput_TouchPad.field_70");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, m_Dragging) == 0x78, "UnityStandardAssets_CrossPlatformInput_TouchPad.m_Dragging");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, m_Id) == 0x7c, "UnityStandardAssets_CrossPlatformInput_TouchPad.m_Id");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, m_PreviousTouchPos) == 0x80, "UnityStandardAssets_CrossPlatformInput_TouchPad.m_PreviousTouchPos");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, m_Center) == 0x88, "UnityStandardAssets_CrossPlatformInput_TouchPad.m_Center");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TouchPad, m_Image) == 0x98, "UnityStandardAssets_CrossPlatformInput_TouchPad.m_Image");
 
 }  // namespace pha::game

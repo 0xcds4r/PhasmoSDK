@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_CapsuleCollider;
-struct UnityEngine_PhysicMaterial;
-
-struct alignas(8) RootMotion_Demos_CharacterBase : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* gravityTarget;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_Demos_CharacterBase : ::pha::unity::MonoBehaviour {
+    Il2CppObject* gravityTarget;  // 0x20
     float gravityMultiplier;  // 0x28
     float airborneThreshold;  // 0x2c
     float slopeStartAngle;  // 0x30
     float slopeEndAngle;  // 0x34
     float spherecastRadius;  // 0x38
-    ::pha::unity::LayerMask groundLayers;  // 0x3c
-    ::pha::game::UnityEngine_PhysicMaterial* zeroFrictionMaterial;  // 0x40
-    ::pha::game::UnityEngine_PhysicMaterial* highFrictionMaterial;  // 0x48
-    ::pha::unity::Rigidbody* r;  // 0x50
+    Il2CppObject* groundLayers;  // 0x3c
+    Il2CppObject* zeroFrictionMaterial() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* highFrictionMaterial;  // 0x48
+    Il2CppObject* r;  // 0x50
     float originalHeight;  // 0x58
-    ::pha::unity::Vector3 originalCenter;  // 0x5c
-    ::pha::game::UnityEngine_CapsuleCollider* capsule;  // 0x68
+    Il2CppObject* originalCenter;  // 0x5c
+    uint8_t _pad_0x64[0x4];
+    Il2CppObject* capsule;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.CharacterBase");
+        return klass;
+    }
+    void Move(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Move", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetGravity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGravity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetSpherecastHit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpherecastHit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float GetAngleFromForward(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAngleFromForward", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void RigidbodyRotateAround(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RigidbodyRotateAround", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ScaleCapsule(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScaleCapsule", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HighFriction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HighFriction", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ZeroFriction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ZeroFriction", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetSlopeDamper(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSlopeDamper", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_CharacterBase) == 0x70, "sizeof(RootMotion_Demos_CharacterBase)");
+static_assert(offsetof(RootMotion_Demos_CharacterBase, gravityTarget) == 0x20, "RootMotion_Demos_CharacterBase.gravityTarget");
+static_assert(offsetof(RootMotion_Demos_CharacterBase, gravityMultiplier) == 0x28, "RootMotion_Demos_CharacterBase.gravityMultiplier");
+static_assert(offsetof(RootMotion_Demos_CharacterBase, airborneThreshold) == 0x2c, "RootMotion_Demos_CharacterBase.airborneThreshold");
+static_assert(offsetof(RootMotion_Demos_CharacterBase, slopeStartAngle) == 0x30, "RootMotion_Demos_CharacterBase.slopeStartAngle");
+static_assert(offsetof(RootMotion_Demos_CharacterBase, slopeEndAngle) == 0x34, "RootMotion_Demos_CharacterBase.slopeEndAngle");
+static_assert(offsetof(RootMotion_Demos_CharacterBase, spherecastRadius) == 0x38, "RootMotion_Demos_CharacterBase.spherecastRadius");
+static_assert(offsetof(RootMotion_Demos_CharacterBase, groundLayers) == 0x3c, "RootMotion_Demos_CharacterBase.groundLayers");
+static_assert(offsetof(RootMotion_Demos_CharacterBase, highFrictionMaterial) == 0x48, "RootMotion_Demos_CharacterBase.highFrictionMaterial");
+static_assert(offsetof(RootMotion_Demos_CharacterBase, r) == 0x50, "RootMotion_Demos_CharacterBase.r");
+static_assert(offsetof(RootMotion_Demos_CharacterBase, originalHeight) == 0x58, "RootMotion_Demos_CharacterBase.originalHeight");
+static_assert(offsetof(RootMotion_Demos_CharacterBase, originalCenter) == 0x5c, "RootMotion_Demos_CharacterBase.originalCenter");
+static_assert(offsetof(RootMotion_Demos_CharacterBase, capsule) == 0x68, "RootMotion_Demos_CharacterBase.capsule");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_UI_DebugUIHandlerContainer;
+struct DebugUI_Widget;
 
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerHBox : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget {
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerContainer* m_Container;  // 0x60
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerHBox : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget {
+    Il2CppObject* m_Container;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerHBox");
+        return klass;
+    }
+    void SetWidget(::pha::game::DebugUI_Widget* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWidget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool OnSelection(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* Next() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Next", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerHBox) == 0x68, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerHBox)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerHBox, m_Container) == 0x60, "UnityEngine_Rendering_UI_DebugUIHandlerHBox.m_Container");
 
 }  // namespace pha::game

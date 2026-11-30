@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_string_;
-struct System_Security_Authentication_ExtendedProtection_ServiceNameCollection;
-
-struct alignas(8) System_Net_ServiceNameStore : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_string_* serviceNames;  // 0x10
-    ::pha::game::System_Security_Authentication_ExtendedProtection_ServiceNameCollection* serviceNameCollection;  // 0x18
+#pragma pack(push, 1)
+struct System_Net_ServiceNameStore : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* serviceNames;  // 0x10
+    Il2CppObject* serviceNameCollection;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.ServiceNameStore");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_ServiceNameStore) == 0x20, "sizeof(System_Net_ServiceNameStore)");
+static_assert(offsetof(System_Net_ServiceNameStore, serviceNames) == 0x10, "System_Net_ServiceNameStore.serviceNames");
+static_assert(offsetof(System_Net_ServiceNameStore, serviceNameCollection) == 0x18, "System_Net_ServiceNameStore.serviceNameCollection");
 
 }  // namespace pha::game

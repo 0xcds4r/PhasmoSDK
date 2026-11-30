@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,76 +30,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
+struct Evidence;
 struct LevelRoom;
-struct Micosmo_SensorToolkit_Sensor;
-struct Player;
-struct System_Action_InputAction_CallbackContext_;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Canvas;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct Thermometer : ::pha::game::Equipment {
-    ::pha::game::UnityEngine_MeshRenderer* rend;  // 0x170
-    ::pha::game::TMPro_TextMeshProUGUI* temperatureText;  // 0x178
-    ::pha::game::TMPro_TextMeshProUGUI* celciusText;  // 0x180
-    ::pha::unity::GameObject* holdText;  // 0x188
-    ::pha::game::UnityEngine_Canvas* canvas;  // 0x190
-    ::pha::game::UnityEngine_UI_Image* holdBars;  // 0x198
-    ::pha::unity::GameObject* holdScreen;  // 0x1a0
-    ::pha::unity::GameObject* tempScreen;  // 0x1a8
-    ::pha::unity::GameObject* holdIcon;  // 0x1b0
-    ::pha::game::Micosmo_SensorToolkit_Sensor* heatSensor;  // 0x1b8
-    float measureTime;  // 0x1c0
-    float timer;  // 0x1c4
-    float currentTemp;  // 0x1c8
-    uint8_t _pad_0x1cc[0x4];
-    ::pha::game::LevelRoom* room;  // 0x1d0
-    ::pha::unity::Color emissionMaxColour;  // 0x1d8
-    bool hasReset;  // 0x1e8
-    uint8_t _pad_0x1e9[0x7];
-    ::pha::game::DG_Tweening_Sequence* chargeSequence;  // 0x1f0
-    ::pha::game::DG_Tweening_Sequence* measureSequence;  // 0x1f8
-    bool isMeasuringTime;  // 0x200
-    uint8_t _pad_0x201[0x3];
-    float measuring;  // 0x204
-    ::pha::game::System_Action_InputAction_CallbackContext_* pauseAction;  // 0x208
-    ::pha::game::System_Action_InputAction_CallbackContext_* journalAction;  // 0x210
+    Il2CppObject* rend;  // 0x3d8
+    Il2CppObject* temperatureText;  // 0x3e0
+    Il2CppObject* celciusText;  // 0x3e8
+    Il2CppObject* holdText;  // 0x3f0
+    Il2CppObject* canvas;  // 0x3f8
+    Il2CppObject* holdBars;  // 0x400
+    Il2CppObject* holdScreen;  // 0x408
+    Il2CppObject* tempScreen;  // 0x410
+    Il2CppObject* holdIcon;  // 0x418
+    Il2CppObject* heatSensor;  // 0x420
+    float measureTime;  // 0x428
+    uint8_t _pad_0x42c[0x4];
+    ::pha::game::Evidence* photoEvidence;  // 0x430
+    float field_438;  // 0x438
+    float field_43c;  // 0x43c
+    ::pha::game::LevelRoom* room;  // 0x440
+    Il2CppObject* emissionMaxColour;  // 0x448
+    uint8_t _pad_0x450[0x8];
+    bool field_458;  // 0x458
+    uint8_t _pad_0x459[0x7];
+    Il2CppObject* field_460;  // 0x460
+    Il2CppObject* field_468;  // 0x468
+    bool field_470;  // 0x470
+    uint8_t _pad_0x471[0x3];
+    float field_474;  // 0x474
+    Il2CppObject* field_478;  // 0x478
+    Il2CppObject* field_480;  // 0x480
+    Il2CppObject* field_488;  // 0x488
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Thermometer");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void HoldUseUnpress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoldUseUnpress", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void UseEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseEvent", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnApplicationFocus(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationFocus", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -111,8 +95,43 @@ struct Thermometer : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0);
     }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
+    float GetRendTemperature() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRendTemperature", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SyncPhotoEvidence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncPhotoEvidence", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
         if (!method) {
             return;
         }
@@ -125,107 +144,60 @@ struct Thermometer : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void UseUnpress() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseUnpress", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void UseUnpressEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseUnpressEvent", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnPlayerChangedRoom(::pha::game::Player* a0, ::pha::game::LevelRoom* a1, ::pha::game::LevelRoom* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerChangedRoom", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void SetCurrentRoom(::pha::game::LevelRoom* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentRoom", 1);
+    void OnApplicationFocus(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationFocus", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void StartMeasuringTemperature() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartMeasuringTemperature", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void TakeTemperature() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TakeTemperature", 0);
+    void HoldUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoldUse", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    float GetRendTemperature() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetRendTemperature", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void OnPulsed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPulsed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    float ConvertToFahrenheit(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToFahrenheit", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this, a0);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Thermometer, rend) == 0x170, "Thermometer.rend");
-static_assert(offsetof(Thermometer, temperatureText) == 0x178, "Thermometer.temperatureText");
-static_assert(offsetof(Thermometer, celciusText) == 0x180, "Thermometer.celciusText");
-static_assert(offsetof(Thermometer, holdText) == 0x188, "Thermometer.holdText");
-static_assert(offsetof(Thermometer, canvas) == 0x190, "Thermometer.canvas");
-static_assert(offsetof(Thermometer, holdBars) == 0x198, "Thermometer.holdBars");
-static_assert(offsetof(Thermometer, holdScreen) == 0x1a0, "Thermometer.holdScreen");
-static_assert(offsetof(Thermometer, tempScreen) == 0x1a8, "Thermometer.tempScreen");
-static_assert(offsetof(Thermometer, holdIcon) == 0x1b0, "Thermometer.holdIcon");
-static_assert(offsetof(Thermometer, heatSensor) == 0x1b8, "Thermometer.heatSensor");
-static_assert(offsetof(Thermometer, measureTime) == 0x1c0, "Thermometer.measureTime");
-static_assert(offsetof(Thermometer, timer) == 0x1c4, "Thermometer.timer");
-static_assert(offsetof(Thermometer, currentTemp) == 0x1c8, "Thermometer.currentTemp");
-static_assert(offsetof(Thermometer, room) == 0x1d0, "Thermometer.room");
-static_assert(offsetof(Thermometer, emissionMaxColour) == 0x1d8, "Thermometer.emissionMaxColour");
-static_assert(offsetof(Thermometer, hasReset) == 0x1e8, "Thermometer.hasReset");
-static_assert(offsetof(Thermometer, chargeSequence) == 0x1f0, "Thermometer.chargeSequence");
-static_assert(offsetof(Thermometer, measureSequence) == 0x1f8, "Thermometer.measureSequence");
-static_assert(offsetof(Thermometer, isMeasuringTime) == 0x200, "Thermometer.isMeasuringTime");
-static_assert(offsetof(Thermometer, measuring) == 0x204, "Thermometer.measuring");
-static_assert(offsetof(Thermometer, pauseAction) == 0x208, "Thermometer.pauseAction");
-static_assert(offsetof(Thermometer, journalAction) == 0x210, "Thermometer.journalAction");
-static_assert(sizeof(Thermometer) == 0x218, "sizeof(Thermometer)");
+static_assert(offsetof(Thermometer, rend) == 0x3d8, "Thermometer.rend");
+static_assert(offsetof(Thermometer, temperatureText) == 0x3e0, "Thermometer.temperatureText");
+static_assert(offsetof(Thermometer, celciusText) == 0x3e8, "Thermometer.celciusText");
+static_assert(offsetof(Thermometer, holdText) == 0x3f0, "Thermometer.holdText");
+static_assert(offsetof(Thermometer, canvas) == 0x3f8, "Thermometer.canvas");
+static_assert(offsetof(Thermometer, holdBars) == 0x400, "Thermometer.holdBars");
+static_assert(offsetof(Thermometer, holdScreen) == 0x408, "Thermometer.holdScreen");
+static_assert(offsetof(Thermometer, tempScreen) == 0x410, "Thermometer.tempScreen");
+static_assert(offsetof(Thermometer, holdIcon) == 0x418, "Thermometer.holdIcon");
+static_assert(offsetof(Thermometer, heatSensor) == 0x420, "Thermometer.heatSensor");
+static_assert(offsetof(Thermometer, measureTime) == 0x428, "Thermometer.measureTime");
+static_assert(offsetof(Thermometer, photoEvidence) == 0x430, "Thermometer.photoEvidence");
+static_assert(offsetof(Thermometer, field_438) == 0x438, "Thermometer.field_438");
+static_assert(offsetof(Thermometer, field_43c) == 0x43c, "Thermometer.field_43c");
+static_assert(offsetof(Thermometer, room) == 0x440, "Thermometer.room");
+static_assert(offsetof(Thermometer, emissionMaxColour) == 0x448, "Thermometer.emissionMaxColour");
+static_assert(offsetof(Thermometer, field_458) == 0x458, "Thermometer.field_458");
+static_assert(offsetof(Thermometer, field_460) == 0x460, "Thermometer.field_460");
+static_assert(offsetof(Thermometer, field_468) == 0x468, "Thermometer.field_468");
+static_assert(offsetof(Thermometer, field_470) == 0x470, "Thermometer.field_470");
+static_assert(offsetof(Thermometer, field_474) == 0x474, "Thermometer.field_474");
+static_assert(offsetof(Thermometer, field_478) == 0x478, "Thermometer.field_478");
+static_assert(offsetof(Thermometer, field_480) == 0x480, "Thermometer.field_480");
+static_assert(offsetof(Thermometer, field_488) == 0x488, "Thermometer.field_488");
 
 }  // namespace pha::game

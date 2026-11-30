@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,229 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MS_Internal_Xml_XPath_XPathScanner;
-
-struct alignas(8) MS_Internal_Xml_XPath_XPathParser : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::MS_Internal_Xml_XPath_XPathScanner* _scanner;  // 0x10
+#pragma pack(push, 1)
+struct MS_Internal_Xml_XPath_XPathParser : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _scanner;  // 0x10
     int32_t _parseDepth;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MS.Internal.Xml.XPath.XPathParser");
+        return klass;
+    }
+    static Il2CppObject* ParseXPathExpression(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseXPathExpression", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* ParseExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseExpression", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseOrExpr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseOrExpr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseAndExpr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseAndExpr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseEqualityExpr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseEqualityExpr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseRelationalExpr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseRelationalExpr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseAdditiveExpr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseAdditiveExpr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseMultiplicativeExpr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseMultiplicativeExpr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseUnaryExpr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseUnaryExpr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseUnionExpr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseUnionExpr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool IsNodeType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNodeType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* ParsePathExpr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParsePathExpr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseFilterExpr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseFilterExpr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParsePredicate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParsePredicate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseLocationPath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseLocationPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseRelativeLocationPath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseRelativeLocationPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool IsStep(::pha::game::XPathScanner_LexKind a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsStep", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* ParseStep(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseStep", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseNodeTest(Il2CppObject* a0, ::pha::game::Axis_AxisType a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNodeTest", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static bool IsPrimaryExpr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPrimaryExpr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* ParsePrimaryExpr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParsePrimaryExpr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseMethod(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CheckToken(::pha::game::XPathScanner_LexKind a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PassToken(::pha::game::XPathScanner_LexKind a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PassToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NextLex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextLex", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool TestOp(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TestOp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CheckNodeSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckNodeSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* CreateFunctionTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFunctionTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateAxesTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAxesTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    ::pha::game::Axis_AxisType GetAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Axis_AxisType>(this);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MS_Internal_Xml_XPath_XPathParser) == 0x20, "sizeof(MS_Internal_Xml_XPath_XPathParser)");
+static_assert(offsetof(MS_Internal_Xml_XPath_XPathParser, _scanner) == 0x10, "MS_Internal_Xml_XPath_XPathParser._scanner");
+static_assert(offsetof(MS_Internal_Xml_XPath_XPathParser, _parseDepth) == 0x18, "MS_Internal_Xml_XPath_XPathParser._parseDepth");
 
 }  // namespace pha::game

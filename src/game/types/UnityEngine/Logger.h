@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,124 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ILogHandler;
-
-struct alignas(8) UnityEngine_Logger : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_ILogHandler* _logHandler_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Logger : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _logHandler_k__BackingField;  // 0x10
     bool _logEnabled_k__BackingField;  // 0x18
-    uint8_t _pad_0x19[0x3];
-    int32_t _filterLogType_k__BackingField;  // 0x1c
+    uint8_t _pad_0x19[0x7];
+    Il2CppObject* _filterLogType_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Logger");
+        return klass;
+    }
+    Il2CppObject* get_logHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_logHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_logHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_logHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_logEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_logEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_logEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_logEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_filterLogType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_filterLogType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_filterLogType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_filterLogType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsLogTypeAllowed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLogTypeAllowed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppString* GetString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void Log(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Log", {"System.String", "System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LogWarning(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogWarning", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LogError(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogError", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LogException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogException", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LogException(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogException", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LogFormat(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogFormat", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void LogFormat(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogFormat", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Logger) == 0x20, "sizeof(UnityEngine_Logger)");
+
 
 }  // namespace pha::game

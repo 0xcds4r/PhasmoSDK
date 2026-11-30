@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController;
-struct UnityStandardAssets_Utility_CurveControlledBob;
-struct UnityStandardAssets_Utility_LerpControlledBob;
-
-struct alignas(8) UnityStandardAssets_Characters_FirstPerson_HeadBob : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Camera* Camera;  // 0x20
-    ::pha::game::UnityStandardAssets_Utility_CurveControlledBob* motionBob;  // 0x28
-    ::pha::game::UnityStandardAssets_Utility_LerpControlledBob* jumpAndLandingBob;  // 0x30
-    ::pha::game::UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController* rigidbodyFirstPersonController;  // 0x38
+#pragma pack(push, 1)
+struct UnityStandardAssets_Characters_FirstPerson_HeadBob : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* motionBob;  // 0x28
+    Il2CppObject* jumpAndLandingBob;  // 0x30
+    Il2CppObject* rigidbodyFirstPersonController;  // 0x38
     float StrideInterval;  // 0x40
     float RunningStrideLengthen;  // 0x44
     bool m_PreviouslyGrounded;  // 0x48
     uint8_t _pad_0x49[0x3];
-    ::pha::unity::Vector3 m_OriginalCameraPosition;  // 0x4c
+    Il2CppObject* m_OriginalCameraPosition;  // 0x4c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Characters.FirstPerson.HeadBob");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Characters_FirstPerson_HeadBob) == 0x58, "sizeof(UnityStandardAssets_Characters_FirstPerson_HeadBob)");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_HeadBob, field_20) == 0x20, "UnityStandardAssets_Characters_FirstPerson_HeadBob.field_20");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_HeadBob, motionBob) == 0x28, "UnityStandardAssets_Characters_FirstPerson_HeadBob.motionBob");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_HeadBob, jumpAndLandingBob) == 0x30, "UnityStandardAssets_Characters_FirstPerson_HeadBob.jumpAndLandingBob");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_HeadBob, rigidbodyFirstPersonController) == 0x38, "UnityStandardAssets_Characters_FirstPerson_HeadBob.rigidbodyFirstPersonController");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_HeadBob, StrideInterval) == 0x40, "UnityStandardAssets_Characters_FirstPerson_HeadBob.StrideInterval");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_HeadBob, RunningStrideLengthen) == 0x44, "UnityStandardAssets_Characters_FirstPerson_HeadBob.RunningStrideLengthen");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_HeadBob, m_PreviouslyGrounded) == 0x48, "UnityStandardAssets_Characters_FirstPerson_HeadBob.m_PreviouslyGrounded");
+static_assert(offsetof(UnityStandardAssets_Characters_FirstPerson_HeadBob, m_OriginalCameraPosition) == 0x4c, "UnityStandardAssets_Characters_FirstPerson_HeadBob.m_OriginalCameraPosition");
 
 }  // namespace pha::game

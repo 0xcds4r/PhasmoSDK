@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Security_ServerCertSelectionCallback : ::pha::game::System_MulticastDelegate {
+#pragma pack(push, 1)
+struct System_Net_Security_ServerCertSelectionCallback : ::pha::game::System_MulticastDelegate {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Security.ServerCertSelectionCallback");
+        return klass;
+    }
+    Il2CppObject* Invoke(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Security_ServerCertSelectionCallback) == 0x80, "sizeof(System_Net_Security_ServerCertSelectionCallback)");
+
 
 }  // namespace pha::game

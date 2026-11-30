@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_DebugUI_Vector4Field;
-struct UnityEngine_Rendering_UI_DebugUIHandlerContainer;
-struct UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField;
-struct UnityEngine_Rendering_UI_UIFoldout;
-struct UnityEngine_UI_Text;
+struct DebugUI_Vector4Field;
+struct DebugUI_Widget;
 
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerVector4 : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget {
-    ::pha::game::UnityEngine_UI_Text* nameLabel;  // 0x60
-    ::pha::game::UnityEngine_Rendering_UI_UIFoldout* valueToggle;  // 0x68
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField* fieldX;  // 0x70
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField* fieldY;  // 0x78
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField* fieldZ;  // 0x80
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField* fieldW;  // 0x88
-    ::pha::game::UnityEngine_Rendering_DebugUI_Vector4Field* m_Field;  // 0x90
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerContainer* m_Container;  // 0x98
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerVector4 : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget {
+    Il2CppObject* nameLabel;  // 0x60
+    Il2CppObject* valueToggle;  // 0x68
+    Il2CppObject* fieldX;  // 0x70
+    Il2CppObject* fieldY;  // 0x78
+    Il2CppObject* fieldZ;  // 0x80
+    Il2CppObject* fieldW;  // 0x88
+    ::pha::game::DebugUI_Vector4Field* m_Field;  // 0x90
+    Il2CppObject* m_Container;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerVector4");
+        return klass;
+    }
+    void SetWidget(::pha::game::DebugUI_Widget* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWidget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValue(float a0, bool a1, bool a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValue", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void SetupSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool OnSelection(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void OnDeselection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeselection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnIncrement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnIncrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDecrement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDecrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAction", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Next() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Next", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerVector4) == 0xa0, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerVector4)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerVector4, nameLabel) == 0x60, "UnityEngine_Rendering_UI_DebugUIHandlerVector4.nameLabel");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerVector4, valueToggle) == 0x68, "UnityEngine_Rendering_UI_DebugUIHandlerVector4.valueToggle");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerVector4, fieldX) == 0x70, "UnityEngine_Rendering_UI_DebugUIHandlerVector4.fieldX");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerVector4, fieldY) == 0x78, "UnityEngine_Rendering_UI_DebugUIHandlerVector4.fieldY");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerVector4, fieldZ) == 0x80, "UnityEngine_Rendering_UI_DebugUIHandlerVector4.fieldZ");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerVector4, fieldW) == 0x88, "UnityEngine_Rendering_UI_DebugUIHandlerVector4.fieldW");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerVector4, m_Field) == 0x90, "UnityEngine_Rendering_UI_DebugUIHandlerVector4.m_Field");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerVector4, m_Container) == 0x98, "UnityEngine_Rendering_UI_DebugUIHandlerVector4.m_Container");
 
 }  // namespace pha::game

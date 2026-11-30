@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityWebSocketSharp_WebSocket;
-struct Unity_Services_Wire_Internal_WebSocketCloseEventHandler;
-struct Unity_Services_Wire_Internal_WebSocketErrorEventHandler;
-struct Unity_Services_Wire_Internal_WebSocketMessageEventHandler;
-struct Unity_Services_Wire_Internal_WebSocketOpenEventHandler;
-
-struct alignas(8) Unity_Services_Wire_Internal_WebSocket : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Wire_Internal_WebSocketOpenEventHandler* OnOpen;  // 0x10
-    ::pha::game::Unity_Services_Wire_Internal_WebSocketMessageEventHandler* OnMessage;  // 0x18
-    ::pha::game::Unity_Services_Wire_Internal_WebSocketErrorEventHandler* OnError;  // 0x20
-    ::pha::game::Unity_Services_Wire_Internal_WebSocketCloseEventHandler* OnClose;  // 0x28
-    ::pha::game::UnityWebSocketSharp_WebSocket* ws;  // 0x30
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Internal_WebSocket : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _tcpClient;  // 0x10
+    Il2CppObject* OnOpen;  // 0x18
+    Il2CppObject* OnMessage;  // 0x20
+    Il2CppObject* OnError;  // 0x28
+    Il2CppObject* OnClose;  // 0x30
+    Il2CppObject* ws;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Internal.WebSocket");
+        return klass;
+    }
+    void add_OnOpen(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnOpen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnOpen(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnOpen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OnMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OnError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OnClose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnClose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnClose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnClose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Connect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Close(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Send(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetStream(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStream", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Internal_WebSocket) == 0x38, "sizeof(Unity_Services_Wire_Internal_WebSocket)");
+static_assert(offsetof(Unity_Services_Wire_Internal_WebSocket, _tcpClient) == 0x10, "Unity_Services_Wire_Internal_WebSocket._tcpClient");
+static_assert(offsetof(Unity_Services_Wire_Internal_WebSocket, OnOpen) == 0x18, "Unity_Services_Wire_Internal_WebSocket.OnOpen");
+static_assert(offsetof(Unity_Services_Wire_Internal_WebSocket, OnMessage) == 0x20, "Unity_Services_Wire_Internal_WebSocket.OnMessage");
+static_assert(offsetof(Unity_Services_Wire_Internal_WebSocket, OnError) == 0x28, "Unity_Services_Wire_Internal_WebSocket.OnError");
+static_assert(offsetof(Unity_Services_Wire_Internal_WebSocket, OnClose) == 0x30, "Unity_Services_Wire_Internal_WebSocket.OnClose");
+static_assert(offsetof(Unity_Services_Wire_Internal_WebSocket, ws) == 0x38, "Unity_Services_Wire_Internal_WebSocket.ws");
 
 }  // namespace pha::game

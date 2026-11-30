@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,148 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Data_Sqlite_SqliteCommandBuilder : ::pha::game::System_Data_Common_DbCommandBuilder {
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SqliteCommandBuilder : ::pha::game::System_Data_Common_DbCommandBuilder {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SqliteCommandBuilder");
+        return klass;
+    }
+    void ApplyParameterInfo(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyParameterInfo", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppString* GetParameterName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetParameterName", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetParameterName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetParameterName", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetParameterPlaceholder(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParameterPlaceholder", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void SetRowUpdatingHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRowUpdatingHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RowUpdatingEventHandler(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowUpdatingEventHandler", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void set_DataAdapter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DataAdapter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CatalogLocation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CatalogLocation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_CatalogSeparator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CatalogSeparator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_QuotePrefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QuotePrefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_QuotePrefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_QuotePrefix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_QuoteSuffix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QuoteSuffix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_QuoteSuffix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_QuoteSuffix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* QuoteIdentifier(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QuoteIdentifier", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* UnquoteIdentifier(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnquoteIdentifier", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* get_SchemaSeparator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaSeparator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetSchemaTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSchemaTable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool HasSchemaPrimaryKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasSchemaPrimaryKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ResetIsUniqueSchemaColumn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetIsUniqueSchemaColumn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SqliteCommandBuilder) == 0xc0, "sizeof(Mono_Data_Sqlite_SqliteCommandBuilder)");
+
 
 }  // namespace pha::game

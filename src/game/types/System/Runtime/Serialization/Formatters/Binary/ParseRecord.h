@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,61 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Serialization_Formatters_Binary_PrimitiveArray;
-struct System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo;
-struct System_Runtime_Serialization_SerializationInfo;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ParseRecord : ::pha::il2cpp::Il2CppObject {
-    int32_t PRparseTypeEnum;  // 0x10
-    int32_t PRobjectTypeEnum;  // 0x14
-    int32_t PRarrayTypeEnum;  // 0x18
-    int32_t PRmemberTypeEnum;  // 0x1c
-    int32_t PRmemberValueEnum;  // 0x20
-    int32_t PRobjectPositionEnum;  // 0x24
-    ::pha::il2cpp::Il2CppString* PRname;  // 0x28
-    ::pha::il2cpp::Il2CppString* PRvalue;  // 0x30
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_ParseRecord : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* PRparseTypeEnum;  // 0x10
+    Il2CppObject* PRobjectTypeEnum() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    Il2CppObject* PRarrayTypeEnum;  // 0x18
+    Il2CppObject* PRmemberTypeEnum() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppObject* PRmemberValueEnum;  // 0x20
+    Il2CppObject* PRobjectPositionEnum() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppString* PRname;  // 0x28
+    Il2CppString* PRvalue;  // 0x30
     Il2CppObject* PRvarValue;  // 0x38
-    ::pha::il2cpp::Il2CppString* PRkeyDt;  // 0x40
-    ::pha::game::System_Type* PRdtType;  // 0x48
-    int32_t PRdtTypeCode;  // 0x50
-    bool PRisEnum;  // 0x54
-    uint8_t _pad_0x55[0x3];
+    Il2CppString* PRkeyDt;  // 0x40
+    Il2CppObject* PRdtType;  // 0x48
+    Il2CppObject* PRdtTypeCode;  // 0x50
+    bool PRisEnum() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x54, sizeof(value)); return value; }
     int64_t PRobjectId;  // 0x58
     int64_t PRidRef;  // 0x60
-    ::pha::il2cpp::Il2CppString* PRarrayElementTypeString;  // 0x68
-    ::pha::game::System_Type* PRarrayElementType;  // 0x70
+    Il2CppString* PRarrayElementTypeString;  // 0x68
+    Il2CppObject* PRarrayElementType;  // 0x70
     bool PRisArrayVariant;  // 0x78
     uint8_t _pad_0x79[0x3];
-    int32_t PRarrayElementTypeCode;  // 0x7c
-    int32_t PRrank;  // 0x80
+    Il2CppObject* PRarrayElementTypeCode;  // 0x7c
+    int32_t PRrank() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x80, sizeof(value)); return value; }
     uint8_t _pad_0x84[0x4];
-    Il2CppArray<int32_t>* PRlengthA;  // 0x88
-    Il2CppArray<int32_t>* PRpositionA;  // 0x90
-    Il2CppArray<int32_t>* PRlowerBoundA;  // 0x98
-    Il2CppArray<int32_t>* PRupperBoundA;  // 0xa0
-    Il2CppArray<int32_t>* PRindexMap;  // 0xa8
+    int32_t PRlengthA;  // 0x88
+    uint8_t _pad_0x8c[0x4];
+    int32_t PRpositionA;  // 0x90
+    uint8_t _pad_0x94[0x4];
+    int32_t PRlowerBoundA;  // 0x98
+    uint8_t _pad_0x9c[0x4];
+    int32_t PRupperBoundA;  // 0xa0
+    uint8_t _pad_0xa4[0x4];
+    int32_t PRindexMap;  // 0xa8
+    uint8_t _pad_0xac[0x4];
     int32_t PRmemberIndex;  // 0xb0
     int32_t PRlinearlength;  // 0xb4
-    Il2CppArray<int32_t>* PRrectangularMap;  // 0xb8
+    int32_t PRrectangularMap;  // 0xb8
+    uint8_t _pad_0xbc[0x4];
     bool PRisLowerBound;  // 0xc0
     uint8_t _pad_0xc1[0x7];
     int64_t PRtopId;  // 0xc8
     int64_t PRheaderId;  // 0xd0
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo* PRobjectInfo;  // 0xd8
+    Il2CppObject* PRobjectInfo;  // 0xd8
     bool PRisValueTypeFixup;  // 0xe0
     uint8_t _pad_0xe1[0x7];
     Il2CppObject* PRnewObj;  // 0xe8
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* PRobjectA;  // 0xf0
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_PrimitiveArray* PRprimitiveArray;  // 0xf8
+    Il2CppObject* PRobjectA;  // 0xf0
+    Il2CppObject* PRprimitiveArray;  // 0xf8
     bool PRisRegistered;  // 0x100
     uint8_t _pad_0x101[0x7];
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* PRmemberData;  // 0x108
-    ::pha::game::System_Runtime_Serialization_SerializationInfo* PRsi;  // 0x110
+    Il2CppObject* PRmemberData;  // 0x108
+    Il2CppObject* PRsi;  // 0x110
     int32_t PRnullCount;  // 0x118
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.ParseRecord");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x11c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_ParseRecord) == 0x120, "sizeof(System_Runtime_Serialization_Formatters_Binary_ParseRecord)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRparseTypeEnum) == 0x10, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRparseTypeEnum");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRarrayTypeEnum) == 0x18, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRarrayTypeEnum");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRmemberValueEnum) == 0x20, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRmemberValueEnum");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRname) == 0x28, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRname");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRvalue) == 0x30, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRvalue");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRvarValue) == 0x38, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRvarValue");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRkeyDt) == 0x40, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRkeyDt");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRdtType) == 0x48, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRdtType");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRdtTypeCode) == 0x50, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRdtTypeCode");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRobjectId) == 0x58, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRobjectId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRidRef) == 0x60, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRidRef");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRarrayElementTypeString) == 0x68, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRarrayElementTypeString");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRarrayElementType) == 0x70, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRarrayElementType");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRisArrayVariant) == 0x78, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRisArrayVariant");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRarrayElementTypeCode) == 0x7c, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRarrayElementTypeCode");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRlengthA) == 0x88, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRlengthA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRpositionA) == 0x90, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRpositionA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRlowerBoundA) == 0x98, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRlowerBoundA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRupperBoundA) == 0xa0, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRupperBoundA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRindexMap) == 0xa8, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRindexMap");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRmemberIndex) == 0xb0, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRmemberIndex");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRlinearlength) == 0xb4, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRlinearlength");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRrectangularMap) == 0xb8, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRrectangularMap");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRisLowerBound) == 0xc0, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRisLowerBound");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRtopId) == 0xc8, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRtopId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRheaderId) == 0xd0, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRheaderId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRobjectInfo) == 0xd8, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRobjectInfo");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRisValueTypeFixup) == 0xe0, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRisValueTypeFixup");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRnewObj) == 0xe8, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRnewObj");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRobjectA) == 0xf0, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRobjectA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRprimitiveArray) == 0xf8, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRprimitiveArray");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRisRegistered) == 0x100, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRisRegistered");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRmemberData) == 0x108, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRmemberData");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRsi) == 0x110, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRsi");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ParseRecord, PRnullCount) == 0x118, "System_Runtime_Serialization_Formatters_Binary_ParseRecord.PRnullCount");
 
 }  // namespace pha::game

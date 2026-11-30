@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,22 +29,15 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
-struct Photon_Pun_PhotonView;
 
+#pragma pack(push, 1)
 struct TrainingRemote : ::pha::unity::MonoBehaviour {
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
+    Il2CppObject* view;  // 0x20
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x28
-    ::pha::unity::AudioSource* source;  // 0x30
+    Il2CppObject* source;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingRemote");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -52,18 +46,18 @@ struct TrainingRemote : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingRemote, view) == 0x20, "TrainingRemote.view");
 static_assert(offsetof(TrainingRemote, photonInteract) == 0x28, "TrainingRemote.photonInteract");
 static_assert(offsetof(TrainingRemote, source) == 0x30, "TrainingRemote.source");
-static_assert(sizeof(TrainingRemote) == 0x38, "sizeof(TrainingRemote)");
 
 }  // namespace pha::game

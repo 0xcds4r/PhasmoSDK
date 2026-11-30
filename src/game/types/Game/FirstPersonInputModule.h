@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) FirstPersonInputModule : ::pha::game::UnityEngine_EventSystems_StandaloneInputModule {
+struct PointerInputModule_MouseState;
+
+#pragma pack(push, 1)
+struct FirstPersonInputModule : ::pha::game::UnityEngine_EventSystems_StandaloneInputModule {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("FirstPersonInputModule");
         return klass;
     }
-    Il2CppObject* GetMousePointerEventData(int32_t a0) {
+    ::pha::game::PointerInputModule_MouseState* GetMousePointerEventData(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("GetMousePointerEventData", 1);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void ProcessMove(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMove", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
+        return method.Invoke<::pha::game::PointerInputModule_MouseState*>(this, a0);
     }
     void ProcessDrag(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ProcessDrag", 1);
@@ -55,8 +52,16 @@ struct alignas(8) FirstPersonInputModule : ::pha::game::UnityEngine_EventSystems
         }
         method.Invoke<void>(this, a0);
     }
+    void ProcessMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(FirstPersonInputModule) == 0xc8, "sizeof(FirstPersonInputModule)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VLB_VolumetricLightBeamHD2D : ::pha::game::VLB_VolumetricLightBeamHD {
+#pragma pack(push, 1)
+struct VLB_VolumetricLightBeamHD2D : ::pha::game::VLB_VolumetricLightBeamHD {
     int32_t m_SortingLayerID;  // 0xd0
     int32_t m_SortingOrder;  // 0xd4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.VolumetricLightBeamHD2D");
+        return klass;
+    }
+    bool DoesSupportSorting2D() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoesSupportSorting2D", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t GetSortingOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortingOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetSortingLayerID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortingLayerID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_sortingLayerID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingLayerID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_sortingOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_sortingOrder(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingOrder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_sortingLayerID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingLayerID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CopyPropsFrom(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyPropsFrom", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* get_sortingLayerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingLayerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_sortingLayerName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingLayerName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Dimensions GetDimensions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDimensions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Dimensions>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_VolumetricLightBeamHD2D) == 0xd8, "sizeof(VLB_VolumetricLightBeamHD2D)");
+static_assert(offsetof(VLB_VolumetricLightBeamHD2D, m_SortingLayerID) == 0xd0, "VLB_VolumetricLightBeamHD2D.m_SortingLayerID");
+static_assert(offsetof(VLB_VolumetricLightBeamHD2D, m_SortingOrder) == 0xd4, "VLB_VolumetricLightBeamHD2D.m_SortingOrder");
 
 }  // namespace pha::game

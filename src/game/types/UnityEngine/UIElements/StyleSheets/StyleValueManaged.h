@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_StyleSheets_StyleValueManaged : ::pha::il2cpp::Il2CppObject {
-    int32_t id;  // 0x10
-    int32_t keyword;  // 0x14
-    Il2CppObject* value;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheets_StyleValueManaged {
+    Il2CppObject* id;  // 0x0
+    Il2CppObject* keyword() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* value;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.StyleValueManaged");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_StyleValueManaged) == 0x20, "sizeof(UnityEngine_UIElements_StyleSheets_StyleValueManaged)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StyleValueManaged, id) == 0x0, "UnityEngine_UIElements_StyleSheets_StyleValueManaged.id");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StyleValueManaged, value) == 0x8, "UnityEngine_UIElements_StyleSheets_StyleValueManaged.value");
 
 }  // namespace pha::game

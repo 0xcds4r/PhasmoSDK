@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_VRIK;
-struct RootMotion_FinalIK_VRIKCalibrator_CalibrationData;
-struct UnityEngine_InputSystem_InputActionReference;
+struct VRIKCalibrator_CalibrationData;
 
-struct alignas(8) RootMotion_Demos_VRIKCalibrationBasic : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* headsetRemovedAction;  // 0x20
-    ::pha::game::RootMotion_FinalIK_VRIK* ik;  // 0x28
-    ::pha::unity::Transform* centerEyeAnchor;  // 0x30
-    ::pha::unity::Vector3 headAnchorPositionOffset;  // 0x38
-    ::pha::unity::Vector3 headAnchorRotationOffset;  // 0x44
-    ::pha::unity::Transform* leftHandAnchor;  // 0x50
-    ::pha::unity::Transform* rightHandAnchor;  // 0x58
-    ::pha::unity::Vector3 handAnchorPositionOffset;  // 0x60
-    ::pha::unity::Vector3 handAnchorRotationOffset;  // 0x6c
-    float scaleMlp;  // 0x78
-    uint8_t _pad_0x7c[0x4];
-    ::pha::game::RootMotion_FinalIK_VRIKCalibrator_CalibrationData* data;  // 0x80
+#pragma pack(push, 1)
+struct RootMotion_Demos_VRIKCalibrationBasic : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
+    Il2CppObject* centerEyeAnchor;  // 0x28
+    Il2CppObject* headAnchorPositionOffset;  // 0x30
+    uint8_t _pad_0x38[0x4];
+    Il2CppObject* headAnchorRotationOffset;  // 0x3c
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* leftHandAnchor;  // 0x48
+    Il2CppObject* rightHandAnchor;  // 0x50
+    Il2CppObject* handAnchorPositionOffset;  // 0x58
+    uint8_t _pad_0x60[0x4];
+    Il2CppObject* handAnchorRotationOffset;  // 0x64
+    uint8_t _pad_0x6c[0x4];
+    float scaleMlp;  // 0x70
+    uint8_t _pad_0x74[0x4];
+    ::pha::game::VRIKCalibrator_CalibrationData* data;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.VRIKCalibrationBasic");
+        return klass;
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_VRIKCalibrationBasic) == 0x88, "sizeof(RootMotion_Demos_VRIKCalibrationBasic)");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationBasic, ik) == 0x20, "RootMotion_Demos_VRIKCalibrationBasic.ik");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationBasic, centerEyeAnchor) == 0x28, "RootMotion_Demos_VRIKCalibrationBasic.centerEyeAnchor");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationBasic, headAnchorPositionOffset) == 0x30, "RootMotion_Demos_VRIKCalibrationBasic.headAnchorPositionOffset");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationBasic, headAnchorRotationOffset) == 0x3c, "RootMotion_Demos_VRIKCalibrationBasic.headAnchorRotationOffset");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationBasic, leftHandAnchor) == 0x48, "RootMotion_Demos_VRIKCalibrationBasic.leftHandAnchor");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationBasic, rightHandAnchor) == 0x50, "RootMotion_Demos_VRIKCalibrationBasic.rightHandAnchor");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationBasic, handAnchorPositionOffset) == 0x58, "RootMotion_Demos_VRIKCalibrationBasic.handAnchorPositionOffset");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationBasic, handAnchorRotationOffset) == 0x64, "RootMotion_Demos_VRIKCalibrationBasic.handAnchorRotationOffset");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationBasic, scaleMlp) == 0x70, "RootMotion_Demos_VRIKCalibrationBasic.scaleMlp");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationBasic, data) == 0x78, "RootMotion_Demos_VRIKCalibrationBasic.data");
 
 }  // namespace pha::game

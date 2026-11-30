@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,423 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_NativeMethods : ::pha::il2cpp::Il2CppObject {
-};
+struct InteropHelp_UTF8StringHandle;
 
-static_assert(sizeof(Steamworks_NativeMethods) == 0x10, "sizeof(Steamworks_NativeMethods)");
+#pragma pack(push, 1)
+struct Steamworks_NativeMethods : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.NativeMethods");
+        return klass;
+    }
+    static Il2CppObject* SteamInternal_SteamAPI_Init(::pha::game::InteropHelp_UTF8StringHandle* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamInternal_SteamAPI_Init", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void SteamAPI_Shutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamAPI_Shutdown", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool SteamAPI_RestartAppIfNecessary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamAPI_RestartAppIfNecessary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t SteamAPI_GetHSteamPipe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamAPI_GetHSteamPipe", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t SteamAPI_GetHSteamUser() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamAPI_GetHSteamUser", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* SteamInternal_CreateInterface(::pha::game::InteropHelp_UTF8StringHandle* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamInternal_CreateInterface", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* SteamInternal_FindOrCreateUserInterface(Il2CppObject* a0, ::pha::game::InteropHelp_UTF8StringHandle* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamInternal_FindOrCreateUserInterface", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* SteamInternal_FindOrCreateGameServerInterface(Il2CppObject* a0, ::pha::game::InteropHelp_UTF8StringHandle* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamInternal_FindOrCreateGameServerInterface", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void SteamAPI_ManualDispatch_Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamAPI_ManualDispatch_Init", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SteamAPI_ManualDispatch_RunFrame(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamAPI_ManualDispatch_RunFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool SteamAPI_ManualDispatch_GetNextCallback(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamAPI_ManualDispatch_GetNextCallback", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void SteamAPI_ManualDispatch_FreeLastCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamAPI_ManualDispatch_FreeLastCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool SteamAPI_ManualDispatch_GetAPICallResult(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamAPI_ManualDispatch_GetAPICallResult", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t SteamGameServer_GetHSteamPipe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamGameServer_GetHSteamPipe", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool SteamAPI_SteamNetworkingIdentity_IsEqualTo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SteamAPI_SteamNetworkingIdentity_IsEqualTo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool ISteamApps_BIsCybercafe(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamApps_BIsCybercafe", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool ISteamApps_GetCurrentBetaName(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamApps_GetCurrentBetaName", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static int32_t ISteamApps_GetLaunchCommandLine(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamApps_GetLaunchCommandLine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static Il2CppObject* ISteamClient_GetISteamUser(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamUser", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamFriends(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamFriends", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamUtils(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::InteropHelp_UTF8StringHandle* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamUtils", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* ISteamClient_GetISteamMatchmaking(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamMatchmaking", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamMatchmakingServers(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamMatchmakingServers", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamUserStats(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamUserStats", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamApps(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamApps", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamNetworking(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamNetworking", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamRemoteStorage(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamRemoteStorage", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamScreenshots(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamScreenshots", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamGameSearch(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamGameSearch", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void ISteamClient_SetWarningMessageHook(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_SetWarningMessageHook", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* ISteamClient_GetISteamHTTP(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamHTTP", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamUGC(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamUGC", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamMusic(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamMusic", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamMusicRemote(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamMusicRemote", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamHTMLSurface(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamHTMLSurface", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamInventory(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamInventory", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamVideo(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamVideo", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamParentalSettings(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamParentalSettings", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamInput(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamInput", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamParties(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamParties", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamClient_GetISteamRemotePlay(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::InteropHelp_UTF8StringHandle* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamClient_GetISteamRemotePlay", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ISteamFriends_GetPersonaName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamFriends_GetPersonaName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ISteamFriends_GetFriendRelationship(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamFriends_GetFriendRelationship", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void ISteamFriends_ActivateGameOverlay(Il2CppObject* a0, ::pha::game::InteropHelp_UTF8StringHandle* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamFriends_ActivateGameOverlay", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ISteamFriends_ActivateGameOverlayToUser(Il2CppObject* a0, ::pha::game::InteropHelp_UTF8StringHandle* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamFriends_ActivateGameOverlayToUser", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ISteamFriends_ActivateGameOverlayToWebPage(Il2CppObject* a0, ::pha::game::InteropHelp_UTF8StringHandle* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamFriends_ActivateGameOverlayToWebPage", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool ISteamFriends_SetRichPresence(Il2CppObject* a0, ::pha::game::InteropHelp_UTF8StringHandle* a1, ::pha::game::InteropHelp_UTF8StringHandle* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamFriends_SetRichPresence", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void ISteamFriends_ClearRichPresence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamFriends_ClearRichPresence", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool ISteamFriends_InviteUserToGame(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::InteropHelp_UTF8StringHandle* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamFriends_InviteUserToGame", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static uint64_t ISteamUser_GetSteamID(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamUser_GetSteamID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static uint32_t ISteamUser_GetAuthSessionTicket(Il2CppObject* a0, uint8_t a1, int32_t a2, uint32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamUser_GetAuthSessionTicket", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1, a2, a3, a4);
+    }
+    static void ISteamUser_CancelAuthTicket(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamUser_CancelAuthTicket", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool ISteamUserStats_GetAchievement(Il2CppObject* a0, ::pha::game::InteropHelp_UTF8StringHandle* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamUserStats_GetAchievement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool ISteamUserStats_SetAchievement(Il2CppObject* a0, ::pha::game::InteropHelp_UTF8StringHandle* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamUserStats_SetAchievement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool ISteamUserStats_StoreStats(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamUserStats_StoreStats", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* ISteamUserStats_GetAchievementDisplayAttribute(Il2CppObject* a0, ::pha::game::InteropHelp_UTF8StringHandle* a1, ::pha::game::InteropHelp_UTF8StringHandle* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamUserStats_GetAchievementDisplayAttribute", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static uint32_t ISteamUtils_GetAppID(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamUtils_GetAppID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static bool ISteamUtils_IsSteamRunningOnSteamDeck(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ISteamUtils_IsSteamRunningOnSteamDeck", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

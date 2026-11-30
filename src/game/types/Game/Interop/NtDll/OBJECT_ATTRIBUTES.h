@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Interop_UNICODE_STRING;
-
-struct alignas(8) Interop_NtDll_OBJECT_ATTRIBUTES : ::pha::il2cpp::Il2CppObject {
-    uint32_t Length;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t RootDirectory;  // 0x18
-    ::pha::game::Interop_UNICODE_STRING* ObjectName;  // 0x20
-    uint32_t Attributes;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    void* SecurityDescriptor;  // 0x30
-    void* SecurityQualityOfService;  // 0x38
+#pragma pack(push, 1)
+struct Interop_NtDll_OBJECT_ATTRIBUTES {
+    uint32_t Length;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    Il2CppObject* RootDirectory;  // 0x8
+    uint8_t _pad_0x10[0x8];
+    ::pha::game::Interop_NtDll_ObjectAttributes Attributes;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.NtDll.OBJECT_ATTRIBUTES");
+        return klass;
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_NtDll_OBJECT_ATTRIBUTES) == 0x40, "sizeof(Interop_NtDll_OBJECT_ATTRIBUTES)");
+static_assert(offsetof(Interop_NtDll_OBJECT_ATTRIBUTES, Length) == 0x0, "Interop_NtDll_OBJECT_ATTRIBUTES.Length");
+static_assert(offsetof(Interop_NtDll_OBJECT_ATTRIBUTES, RootDirectory) == 0x8, "Interop_NtDll_OBJECT_ATTRIBUTES.RootDirectory");
+static_assert(offsetof(Interop_NtDll_OBJECT_ATTRIBUTES, Attributes) == 0x18, "Interop_NtDll_OBJECT_ATTRIBUTES.Attributes");
 
 }  // namespace pha::game

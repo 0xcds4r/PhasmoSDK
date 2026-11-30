@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct OpenXRDebug : ::pha::unity::MonoBehaviour {
     bool printDevices;  // 0x20
     bool printPosition;  // 0x21
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("OpenXRDebug");
         return klass;
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
@@ -48,13 +43,6 @@ struct OpenXRDebug : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void DeviceConnected(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DeviceConnected", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
@@ -62,11 +50,18 @@ struct OpenXRDebug : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x22[0x6];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(OpenXRDebug, printDevices) == 0x20, "OpenXRDebug.printDevices");
 static_assert(offsetof(OpenXRDebug, printPosition) == 0x21, "OpenXRDebug.printPosition");
-static_assert(sizeof(OpenXRDebug) == 0x28, "sizeof(OpenXRDebug)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AzureSky_AzureWeatherProfile;
-
-struct alignas(8) UnityEngine_AzureSky_AzureWeatherZone : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureWeatherZone : ::pha::unity::MonoBehaviour {
     float blendDistance;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_AzureSky_AzureWeatherProfile* profile;  // 0x28
-    ::pha::unity::Collider* m_tempCollider;  // 0x30
-    ::pha::unity::Color m_gizmosColor1;  // 0x38
+    Il2CppObject* profile;  // 0x28
+    Il2CppObject* m_tempCollider;  // 0x30
+    Il2CppObject* m_gizmosColor1;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureWeatherZone");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmos", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureWeatherZone) == 0x48, "sizeof(UnityEngine_AzureSky_AzureWeatherZone)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherZone, blendDistance) == 0x20, "UnityEngine_AzureSky_AzureWeatherZone.blendDistance");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherZone, profile) == 0x28, "UnityEngine_AzureSky_AzureWeatherZone.profile");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherZone, m_tempCollider) == 0x30, "UnityEngine_AzureSky_AzureWeatherZone.m_tempCollider");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherZone, m_gizmosColor1) == 0x38, "UnityEngine_AzureSky_AzureWeatherZone.m_gizmosColor1");
 
 }  // namespace pha::game

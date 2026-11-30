@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,28 +30,242 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Func_Vector2__Vector2_;
-struct UnityEngine_RenderTexture;
-struct UnityEngine_Shader;
-
-struct alignas(8) UnityEngine_UIElements_BaseRuntimePanel : ::pha::game::UnityEngine_UIElements_Panel {
-    ::pha::unity::GameObject* m_SelectableGameObject;  // 0x160
-    int32_t m_RuntimePanelCreationIndex;  // 0x168
-    float m_SortingPriority;  // 0x16c
-    int32_t resolvedSortingIndex;  // 0x170
-    uint8_t _pad_0x174[0x4];
-    ::pha::game::System_Action* destroyed;  // 0x178
-    ::pha::game::UnityEngine_Shader* m_StandardWorldSpaceShader;  // 0x180
-    bool m_DrawToCameras;  // 0x188
-    uint8_t _pad_0x189[0x7];
-    ::pha::game::UnityEngine_RenderTexture* targetTexture;  // 0x190
-    ::pha::unity::Matrix4x4 panelToWorld;  // 0x198
-    int32_t _targetDisplay_k__BackingField;  // 0x1d8
-    uint8_t _pad_0x1dc[0x4];
-    ::pha::game::System_Func_Vector2__Vector2_* m_ScreenToPanelSpace;  // 0x1e0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_BaseRuntimePanel : ::pha::game::UnityEngine_UIElements_Panel {
+    Il2CppObject* m_SelectableGameObject;  // 0x1b8
+    int32_t m_RuntimePanelCreationIndex;  // 0x1c0
+    float m_SortingPriority;  // 0x1c4
+    int32_t resolvedSortingIndex;  // 0x1c8
+    uint8_t _pad_0x1cc[0x4];
+    Il2CppObject* destroyed;  // 0x1d0
+    Il2CppObject* drawsInCamerasChanged;  // 0x1d8
+    bool m_DrawsInCameras;  // 0x1e0
+    uint8_t _pad_0x1e1[0x3];
+    float m_PixelsPerUnit;  // 0x1e4
+    Il2CppObject* targetTexture;  // 0x1e8
+    int32_t worldSpaceLayer;  // 0x1f0
+    uint8_t _pad_0x1f4[0x4];
+    Il2CppObject* m_ScreenToPanelSpace;  // 0x1f8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.BaseRuntimePanel");
+        return klass;
+    }
+    Il2CppObject* get_selectableGameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectableGameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectableGameObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectableGameObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_sortingPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_sortingPriority(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingPriority", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_destroyed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_destroyed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_destroyed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_destroyed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_drawsInCamerasChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_drawsInCamerasChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_drawsInCamerasChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_drawsInCamerasChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeDrawsInCamerasChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeDrawsInCamerasChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_drawsInCameras() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_drawsInCameras", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_drawsInCameras(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_drawsInCameras", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_pixelsPerUnit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pixelsPerUnit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_pixelsPerUnit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pixelsPerUnit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_targetDisplay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetDisplay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_targetDisplay(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetDisplay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_screenRenderingWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screenRenderingWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_screenRenderingHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screenRenderingHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static int32_t getScreenRenderingHeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getScreenRenderingHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t getScreenRenderingWidth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getScreenRenderingWidth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void Render() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_screenToPanelSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screenToPanelSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_screenToPanelSpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_screenToPanelSpace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ScreenToPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScreenToPanel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool ScreenToPanel(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScreenToPanel", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    void AssignPanelToComponents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignPanelToComponents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PointerLeavesPanel(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PointerLeavesPanel", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PointerEntersPanel(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PointerEntersPanel", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_BaseRuntimePanel) == 0x1e8, "sizeof(UnityEngine_UIElements_BaseRuntimePanel)");
+static_assert(offsetof(UnityEngine_UIElements_BaseRuntimePanel, m_SelectableGameObject) == 0x1b8, "UnityEngine_UIElements_BaseRuntimePanel.m_SelectableGameObject");
+static_assert(offsetof(UnityEngine_UIElements_BaseRuntimePanel, m_RuntimePanelCreationIndex) == 0x1c0, "UnityEngine_UIElements_BaseRuntimePanel.m_RuntimePanelCreationIndex");
+static_assert(offsetof(UnityEngine_UIElements_BaseRuntimePanel, m_SortingPriority) == 0x1c4, "UnityEngine_UIElements_BaseRuntimePanel.m_SortingPriority");
+static_assert(offsetof(UnityEngine_UIElements_BaseRuntimePanel, resolvedSortingIndex) == 0x1c8, "UnityEngine_UIElements_BaseRuntimePanel.resolvedSortingIndex");
+static_assert(offsetof(UnityEngine_UIElements_BaseRuntimePanel, destroyed) == 0x1d0, "UnityEngine_UIElements_BaseRuntimePanel.destroyed");
+static_assert(offsetof(UnityEngine_UIElements_BaseRuntimePanel, drawsInCamerasChanged) == 0x1d8, "UnityEngine_UIElements_BaseRuntimePanel.drawsInCamerasChanged");
+static_assert(offsetof(UnityEngine_UIElements_BaseRuntimePanel, m_DrawsInCameras) == 0x1e0, "UnityEngine_UIElements_BaseRuntimePanel.m_DrawsInCameras");
+static_assert(offsetof(UnityEngine_UIElements_BaseRuntimePanel, m_PixelsPerUnit) == 0x1e4, "UnityEngine_UIElements_BaseRuntimePanel.m_PixelsPerUnit");
+static_assert(offsetof(UnityEngine_UIElements_BaseRuntimePanel, targetTexture) == 0x1e8, "UnityEngine_UIElements_BaseRuntimePanel.targetTexture");
+static_assert(offsetof(UnityEngine_UIElements_BaseRuntimePanel, worldSpaceLayer) == 0x1f0, "UnityEngine_UIElements_BaseRuntimePanel.worldSpaceLayer");
+static_assert(offsetof(UnityEngine_UIElements_BaseRuntimePanel, m_ScreenToPanelSpace) == 0x1f8, "UnityEngine_UIElements_BaseRuntimePanel.m_ScreenToPanelSpace");
 
 }  // namespace pha::game

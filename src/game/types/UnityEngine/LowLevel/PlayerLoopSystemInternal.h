@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-struct UnityEngine_LowLevel_PlayerLoopSystem_UpdateFunction;
+struct PlayerLoopSystem_UpdateFunction;
 
-struct alignas(8) UnityEngine_LowLevel_PlayerLoopSystemInternal : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Type* type;  // 0x10
-    ::pha::game::UnityEngine_LowLevel_PlayerLoopSystem_UpdateFunction* updateDelegate;  // 0x18
-    intptr_t updateFunction;  // 0x20
-    intptr_t loopConditionFunction;  // 0x28
-    int32_t numSubSystems;  // 0x30
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_LowLevel_PlayerLoopSystemInternal {
+    Il2CppObject* type;  // 0x0
+    ::pha::game::PlayerLoopSystem_UpdateFunction* updateDelegate;  // 0x8
+    Il2CppObject* updateFunction;  // 0x10
+    Il2CppObject* loopConditionFunction;  // 0x18
+    int32_t numSubSystems;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.LowLevel.PlayerLoopSystemInternal");
+        return klass;
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_LowLevel_PlayerLoopSystemInternal) == 0x38, "sizeof(UnityEngine_LowLevel_PlayerLoopSystemInternal)");
+static_assert(offsetof(UnityEngine_LowLevel_PlayerLoopSystemInternal, type) == 0x0, "UnityEngine_LowLevel_PlayerLoopSystemInternal.type");
+static_assert(offsetof(UnityEngine_LowLevel_PlayerLoopSystemInternal, updateDelegate) == 0x8, "UnityEngine_LowLevel_PlayerLoopSystemInternal.updateDelegate");
+static_assert(offsetof(UnityEngine_LowLevel_PlayerLoopSystemInternal, updateFunction) == 0x10, "UnityEngine_LowLevel_PlayerLoopSystemInternal.updateFunction");
+static_assert(offsetof(UnityEngine_LowLevel_PlayerLoopSystemInternal, loopConditionFunction) == 0x18, "UnityEngine_LowLevel_PlayerLoopSystemInternal.loopConditionFunction");
+static_assert(offsetof(UnityEngine_LowLevel_PlayerLoopSystemInternal, numSubSystems) == 0x20, "UnityEngine_LowLevel_PlayerLoopSystemInternal.numSubSystems");
 
 }  // namespace pha::game

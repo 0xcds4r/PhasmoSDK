@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/XRSocketInteractor.h"
+#include "game/types/UnityEngine/XR/Interaction/Toolkit/Interactors/XRSocketInteractor.h"
 
 namespace pha::game {
 
@@ -29,23 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_PhotonView;
 struct TierSocket;
 struct Tripod;
-struct VRGrabbable;
 
-struct VRSocket : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor {
-    bool onlyPlaceGrabbedObjects;  // 0x1d8
-    bool requireOwnership;  // 0x1d9
-    uint8_t _pad_0x1da[0x2];
-    int32_t socketType;  // 0x1dc
-    ::pha::game::Tripod* tripod;  // 0x1e0
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x1e8
-    ::pha::game::TierSocket* tierSocket;  // 0x1f0
-    ::pha::unity::Transform* originalAttach;  // 0x1f8
+#pragma pack(push, 1)
+struct VRSocket : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Interactors_XRSocketInteractor {
+    bool onlyPlaceGrabbedObjects;  // 0x200
+    bool requireOwnership;  // 0x201
+    uint8_t _pad_0x202[0x2];
+    ::pha::game::VRSocket_SocketType socketType;  // 0x204
+    ::pha::game::Tripod* tripod;  // 0x208
+    Il2CppObject* view;  // 0x210
+    ::pha::game::TierSocket* tierSocket;  // 0x218
+    Il2CppObject* field_220;  // 0x220
+    Il2CppObject* field_228;  // 0x228
+    Il2CppObject* originalAttach;  // 0x230
+    bool field_238;  // 0x238
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRSocket");
         return klass;
+    }
+    void OnSelectExiting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectExiting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SyncSocket(bool a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncSocket", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -61,26 +78,26 @@ struct VRSocket : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRSocketIntera
         }
         return method.Invoke<bool>(this, a0);
     }
-    bool CanGrab(::pha::game::VRGrabbable* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanGrab", 1);
+    void UpdateIgniterVisual(bool a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIgniterVisual", 2);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<bool>(this, a0);
+        method.Invoke<void>(this, a0, a1);
     }
     bool CanHover(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("CanHover", {"UnityEngine.XR.Interaction.Toolkit.IXRHoverInteractable"});
+        static const il2cpp::Method method = StaticClass().GetMethod("CanHover", 1);
         if (!method) {
             return {};
         }
         return method.Invoke<bool>(this, a0);
     }
-    bool CanHover(::pha::game::VRGrabbable* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("CanHover", {"VRGrabbable"});
+    void EnableCollider(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableCollider", 1);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<bool>(this, a0);
+        method.Invoke<void>(this, a0);
     }
     void OnSelectEntering(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnSelectEntering", 1);
@@ -89,43 +106,40 @@ struct VRSocket : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRSocketIntera
         }
         method.Invoke<void>(this, a0);
     }
-    void OnSelectExiting(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectExiting", 1);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnHoverExited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverExited", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void PlaceInteractable(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInteractable", 1);
+    void OnHoverEntered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverEntered", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void RemoveInteractable(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveInteractable", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SyncSocket(bool a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncSocket", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
+    uint8_t _tail_0x239[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(VRSocket, onlyPlaceGrabbedObjects) == 0x1d8, "VRSocket.onlyPlaceGrabbedObjects");
-static_assert(offsetof(VRSocket, requireOwnership) == 0x1d9, "VRSocket.requireOwnership");
-static_assert(offsetof(VRSocket, socketType) == 0x1dc, "VRSocket.socketType");
-static_assert(offsetof(VRSocket, tripod) == 0x1e0, "VRSocket.tripod");
-static_assert(offsetof(VRSocket, view) == 0x1e8, "VRSocket.view");
-static_assert(offsetof(VRSocket, tierSocket) == 0x1f0, "VRSocket.tierSocket");
-static_assert(offsetof(VRSocket, originalAttach) == 0x1f8, "VRSocket.originalAttach");
-static_assert(sizeof(VRSocket) == 0x200, "sizeof(VRSocket)");
+static_assert(offsetof(VRSocket, onlyPlaceGrabbedObjects) == 0x200, "VRSocket.onlyPlaceGrabbedObjects");
+static_assert(offsetof(VRSocket, requireOwnership) == 0x201, "VRSocket.requireOwnership");
+static_assert(offsetof(VRSocket, socketType) == 0x204, "VRSocket.socketType");
+static_assert(offsetof(VRSocket, tripod) == 0x208, "VRSocket.tripod");
+static_assert(offsetof(VRSocket, view) == 0x210, "VRSocket.view");
+static_assert(offsetof(VRSocket, tierSocket) == 0x218, "VRSocket.tierSocket");
+static_assert(offsetof(VRSocket, field_220) == 0x220, "VRSocket.field_220");
+static_assert(offsetof(VRSocket, field_228) == 0x228, "VRSocket.field_228");
+static_assert(offsetof(VRSocket, originalAttach) == 0x230, "VRSocket.originalAttach");
+static_assert(offsetof(VRSocket, field_238) == 0x238, "VRSocket.field_238");
 
 }  // namespace pha::game

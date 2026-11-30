@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/VLB/EffectAbstractBase.h"
-#include "game/types/VLB/MinMaxRangeFloat.h"
 
 namespace pha::game {
 
@@ -30,12 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VLB_EffectPulse : ::pha::game::VLB_EffectAbstractBase {
+#pragma pack(push, 1)
+struct VLB_EffectPulse : ::pha::game::VLB_EffectAbstractBase {
     float frequency;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::game::VLB_MinMaxRangeFloat intensityAmplitude;  // 0x58
+    Il2CppObject* intensityAmplitude;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.EffectPulse");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_EffectPulse) == 0x60, "sizeof(VLB_EffectPulse)");
+static_assert(offsetof(VLB_EffectPulse, frequency) == 0x50, "VLB_EffectPulse.frequency");
+static_assert(offsetof(VLB_EffectPulse, intensityAmplitude) == 0x54, "VLB_EffectPulse.intensityAmplitude");
 
 }  // namespace pha::game

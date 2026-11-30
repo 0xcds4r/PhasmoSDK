@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Numerics/BigInteger.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,105 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_Rijndael;
-
-struct alignas(8) Photon_SocketServer_Security_DiffieHellmanCryptoProvider : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Numerics_BigInteger prime;  // 0x10
-    ::pha::game::System_Numerics_BigInteger secret;  // 0x20
-    ::pha::game::System_Numerics_BigInteger publicKey;  // 0x30
-    ::pha::game::System_Security_Cryptography_Rijndael* crypto;  // 0x40
-    Il2CppArray<uint8_t>* sharedKey;  // 0x48
+#pragma pack(push, 1)
+struct Photon_SocketServer_Security_DiffieHellmanCryptoProvider : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* prime;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* secret;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* publicKey;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* crypto;  // 0x40
+    uint8_t sharedKey;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.SocketServer.Security.DiffieHellmanCryptoProvider");
+        return klass;
+    }
+    uint8_t get_PublicKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublicKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void DeriveSharedKey(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeriveSharedKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t PhotonBigIntArrayToMsBigIntArray(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PhotonBigIntArrayToMsBigIntArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t MsBigIntArrayToPhotonBigIntArray(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MsBigIntArrayToPhotonBigIntArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t Encrypt(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encrypt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
+    uint8_t Decrypt(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decrypt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CalculatePublicKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculatePublicKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CalculateSharedKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateSharedKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GenerateRandomSecret(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateRandomSecret", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_SocketServer_Security_DiffieHellmanCryptoProvider) == 0x50, "sizeof(Photon_SocketServer_Security_DiffieHellmanCryptoProvider)");
+static_assert(offsetof(Photon_SocketServer_Security_DiffieHellmanCryptoProvider, prime) == 0x10, "Photon_SocketServer_Security_DiffieHellmanCryptoProvider.prime");
+static_assert(offsetof(Photon_SocketServer_Security_DiffieHellmanCryptoProvider, secret) == 0x20, "Photon_SocketServer_Security_DiffieHellmanCryptoProvider.secret");
+static_assert(offsetof(Photon_SocketServer_Security_DiffieHellmanCryptoProvider, publicKey) == 0x30, "Photon_SocketServer_Security_DiffieHellmanCryptoProvider.publicKey");
+static_assert(offsetof(Photon_SocketServer_Security_DiffieHellmanCryptoProvider, crypto) == 0x40, "Photon_SocketServer_Security_DiffieHellmanCryptoProvider.crypto");
+static_assert(offsetof(Photon_SocketServer_Security_DiffieHellmanCryptoProvider, sharedKey) == 0x48, "Photon_SocketServer_Security_DiffieHellmanCryptoProvider.sharedKey");
 
 }  // namespace pha::game

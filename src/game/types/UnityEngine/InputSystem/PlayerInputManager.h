@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputActionProperty.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/CallbackArray_Action_PlayerInput__.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,35 +28,332 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_InputAction_CallbackContext_;
-struct System_Action_InputControl__InputEventPtr_;
-struct UnityEngine_InputSystem_PlayerInputManager_PlayerJoinedEvent;
-struct UnityEngine_InputSystem_PlayerInputManager_PlayerLeftEvent;
+struct InputAction_CallbackContext;
+struct PlayerInputManager_PlayerJoinedEvent;
+struct PlayerInputManager_PlayerLeftEvent;
 
-struct alignas(8) UnityEngine_InputSystem_PlayerInputManager : ::pha::unity::MonoBehaviour {
-    int32_t m_NotificationBehavior;  // 0x20
-    int32_t m_MaxPlayerCount;  // 0x24
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_PlayerInputManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_NotificationBehavior;  // 0x20
+    int32_t m_MaxPlayerCount() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
     bool m_AllowJoining;  // 0x28
     uint8_t _pad_0x29[0x3];
-    int32_t m_JoinBehavior;  // 0x2c
-    ::pha::game::UnityEngine_InputSystem_PlayerInputManager_PlayerJoinedEvent* m_PlayerJoinedEvent;  // 0x30
-    ::pha::game::UnityEngine_InputSystem_PlayerInputManager_PlayerLeftEvent* m_PlayerLeftEvent;  // 0x38
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_JoinAction;  // 0x40
-    ::pha::unity::GameObject* m_PlayerPrefab;  // 0x58
+    Il2CppObject* m_JoinBehavior;  // 0x2c
+    ::pha::game::PlayerInputManager_PlayerJoinedEvent* m_PlayerJoinedEvent() const { ::pha::game::PlayerInputManager_PlayerJoinedEvent* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
+    uint8_t _pad_0x34[0x4];
+    ::pha::game::PlayerInputManager_PlayerLeftEvent* m_PlayerLeftEvent;  // 0x38
+    Il2CppObject* m_JoinAction;  // 0x40
+    uint8_t _pad_0x48[0x10];
+    Il2CppObject* m_PlayerPrefab;  // 0x58
     bool m_SplitScreen;  // 0x60
     bool m_MaintainAspectRatioInSplitScreen;  // 0x61
     uint8_t _pad_0x62[0x2];
     int32_t m_FixedNumberOfSplitScreens;  // 0x64
-    ::pha::unity::Rect m_SplitScreenRect;  // 0x68
+    Il2CppObject* m_SplitScreenRect;  // 0x68
+    uint8_t _pad_0x70[0x8];
     bool m_JoinActionDelegateHooked;  // 0x78
     bool m_UnpairedDeviceUsedDelegateHooked;  // 0x79
     uint8_t _pad_0x7a[0x6];
-    ::pha::game::System_Action_InputAction_CallbackContext_* m_JoinActionDelegate;  // 0x80
-    ::pha::game::System_Action_InputControl__InputEventPtr_* m_UnpairedDeviceUsedDelegate;  // 0x88
-    ::pha::game::UnityEngine_InputSystem_Utilities_CallbackArray_Action_PlayerInput__ m_PlayerJoinedCallbacks;  // 0x90
-    ::pha::game::UnityEngine_InputSystem_Utilities_CallbackArray_Action_PlayerInput__ m_PlayerLeftCallbacks;  // 0xe0
+    Il2CppObject* m_JoinActionDelegate;  // 0x80
+    Il2CppObject* m_UnpairedDeviceUsedDelegate;  // 0x88
+    Il2CppObject* m_PlayerJoinedCallbacks;  // 0x90
+    uint8_t _pad_0x98[0x48];
+    Il2CppObject* m_PlayerLeftCallbacks;  // 0xe0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.PlayerInputManager");
+        return klass;
+    }
+    bool get_splitScreen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_splitScreen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_splitScreen(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_splitScreen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_maintainAspectRatioInSplitScreen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maintainAspectRatioInSplitScreen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_fixedNumberOfSplitScreens() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedNumberOfSplitScreens", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_splitScreenArea() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_splitScreenArea", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_playerCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_maxPlayerCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxPlayerCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_joiningEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_joiningEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_joinBehavior() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_joinBehavior", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_joinBehavior(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_joinBehavior", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_joinAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_joinAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_joinAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_joinAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_notificationBehavior() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_notificationBehavior", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_notificationBehavior(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_notificationBehavior", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::PlayerInputManager_PlayerJoinedEvent* get_playerJoinedEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerJoinedEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PlayerInputManager_PlayerJoinedEvent*>(this);
+    }
+    ::pha::game::PlayerInputManager_PlayerLeftEvent* get_playerLeftEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerLeftEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PlayerInputManager_PlayerLeftEvent*>(this);
+    }
+    void add_onPlayerJoined(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onPlayerJoined", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onPlayerJoined(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onPlayerJoined", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_onPlayerLeft(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onPlayerLeft", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onPlayerLeft(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onPlayerLeft", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_playerPrefab() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerPrefab", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_playerPrefab(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playerPrefab", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_instance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_instance", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void EnableJoining() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableJoining", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisableJoining() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableJoining", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void JoinPlayerFromUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("JoinPlayerFromUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void JoinPlayerFromAction(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("JoinPlayerFromAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void JoinPlayerFromActionIfNotAlreadyJoined(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("JoinPlayerFromActionIfNotAlreadyJoined", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppString* get_messages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_messages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    bool CheckIfPlayerCanJoin(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfPlayerCanJoin", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnUnpairedDeviceUsed(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUnpairedDeviceUsed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSplitScreen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSplitScreen", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsDeviceUsableWithPlayerActions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDeviceUsableWithPlayerActions", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ValidateInputActionAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateInputActionAsset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void NotifyPlayerJoined(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyPlayerJoined", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NotifyPlayerLeft(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyPlayerLeft", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_PlayerInputManager) == 0x130, "sizeof(UnityEngine_InputSystem_PlayerInputManager)");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_NotificationBehavior) == 0x20, "UnityEngine_InputSystem_PlayerInputManager.m_NotificationBehavior");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_AllowJoining) == 0x28, "UnityEngine_InputSystem_PlayerInputManager.m_AllowJoining");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_JoinBehavior) == 0x2c, "UnityEngine_InputSystem_PlayerInputManager.m_JoinBehavior");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_PlayerLeftEvent) == 0x38, "UnityEngine_InputSystem_PlayerInputManager.m_PlayerLeftEvent");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_JoinAction) == 0x40, "UnityEngine_InputSystem_PlayerInputManager.m_JoinAction");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_PlayerPrefab) == 0x58, "UnityEngine_InputSystem_PlayerInputManager.m_PlayerPrefab");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_SplitScreen) == 0x60, "UnityEngine_InputSystem_PlayerInputManager.m_SplitScreen");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_MaintainAspectRatioInSplitScreen) == 0x61, "UnityEngine_InputSystem_PlayerInputManager.m_MaintainAspectRatioInSplitScreen");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_FixedNumberOfSplitScreens) == 0x64, "UnityEngine_InputSystem_PlayerInputManager.m_FixedNumberOfSplitScreens");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_SplitScreenRect) == 0x68, "UnityEngine_InputSystem_PlayerInputManager.m_SplitScreenRect");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_JoinActionDelegateHooked) == 0x78, "UnityEngine_InputSystem_PlayerInputManager.m_JoinActionDelegateHooked");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_UnpairedDeviceUsedDelegateHooked) == 0x79, "UnityEngine_InputSystem_PlayerInputManager.m_UnpairedDeviceUsedDelegateHooked");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_JoinActionDelegate) == 0x80, "UnityEngine_InputSystem_PlayerInputManager.m_JoinActionDelegate");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_UnpairedDeviceUsedDelegate) == 0x88, "UnityEngine_InputSystem_PlayerInputManager.m_UnpairedDeviceUsedDelegate");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_PlayerJoinedCallbacks) == 0x90, "UnityEngine_InputSystem_PlayerInputManager.m_PlayerJoinedCallbacks");
+static_assert(offsetof(UnityEngine_InputSystem_PlayerInputManager, m_PlayerLeftCallbacks) == 0xe0, "UnityEngine_InputSystem_PlayerInputManager.m_PlayerLeftCallbacks");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerRow : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerFoldout {
+struct DebugUI_Table;
+
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerRow : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerFoldout {
     float m_Timer;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerRow");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetChild(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChild", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TryGetChild(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetChild", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsActive(::pha::game::DebugUI_Table* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x84[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerRow) == 0x88, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerRow)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerRow, m_Timer) == 0x80, "UnityEngine_Rendering_UI_DebugUIHandlerRow.m_Timer");
 
 }  // namespace pha::game

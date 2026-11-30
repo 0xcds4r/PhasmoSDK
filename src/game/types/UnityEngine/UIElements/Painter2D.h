@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/SafeHandleAccess.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,17 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_MeshGenerationContext;
-struct UnityEngine_UIElements_UIR_DetachedAllocator;
-
-struct alignas(8) UnityEngine_UIElements_Painter2D : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_MeshGenerationContext* m_Ctx;  // 0x10
-    ::pha::game::UnityEngine_UIElements_UIR_DetachedAllocator* m_DetachedAllocator;  // 0x18
-    ::pha::game::UnityEngine_UIElements_SafeHandleAccess m_Handle;  // 0x20
-    bool m_Disposed;  // 0x28
-    uint8_t _tail_0x29[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Painter2D : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ctx;  // 0x10
+    Il2CppObject* m_DetachedAllocator;  // 0x18
+    Il2CppObject* m_Handle;  // 0x20
+    Il2CppObject* m_JobSnapshots;  // 0x28
+    Il2CppObject* m_JobParameters;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    bool m_Disposed;  // 0x40
+    uint8_t _pad_0x41[0x7];
+    Il2CppObject* m_OnMeshGenerationDelegate;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Painter2D");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void set_isPainterActive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isPainterActive", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void ScheduleJobs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScheduleJobs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnMeshGeneration(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMeshGeneration", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Painter2D) == 0x30, "sizeof(UnityEngine_UIElements_Painter2D)");
+static_assert(offsetof(UnityEngine_UIElements_Painter2D, m_Ctx) == 0x10, "UnityEngine_UIElements_Painter2D.m_Ctx");
+static_assert(offsetof(UnityEngine_UIElements_Painter2D, m_DetachedAllocator) == 0x18, "UnityEngine_UIElements_Painter2D.m_DetachedAllocator");
+static_assert(offsetof(UnityEngine_UIElements_Painter2D, m_Handle) == 0x20, "UnityEngine_UIElements_Painter2D.m_Handle");
+static_assert(offsetof(UnityEngine_UIElements_Painter2D, m_JobSnapshots) == 0x28, "UnityEngine_UIElements_Painter2D.m_JobSnapshots");
+static_assert(offsetof(UnityEngine_UIElements_Painter2D, m_JobParameters) == 0x30, "UnityEngine_UIElements_Painter2D.m_JobParameters");
+static_assert(offsetof(UnityEngine_UIElements_Painter2D, m_Disposed) == 0x40, "UnityEngine_UIElements_Painter2D.m_Disposed");
+static_assert(offsetof(UnityEngine_UIElements_Painter2D, m_OnMeshGenerationDelegate) == 0x48, "UnityEngine_UIElements_Painter2D.m_OnMeshGenerationDelegate");
 
 }  // namespace pha::game

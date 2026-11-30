@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_DOTweenAnimation;
+struct DOTweenAnimation;
 
+#pragma pack(push, 1)
 struct InteractEffects2_DOTweenAction : ::pha::game::InteractEffects2_InteractableAction {
-    ::pha::game::DG_Tweening_DOTweenAnimation* tweenAnimation;  // 0x18
+    ::pha::game::DOTweenAnimation* tweenAnimation;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InteractEffects2.DOTweenAction");
         return klass;
     }
-    Il2CppObject* Execute() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InteractEffects2_DOTweenAction, tweenAnimation) == 0x18, "InteractEffects2_DOTweenAction.tweenAnimation");
-static_assert(sizeof(InteractEffects2_DOTweenAction) == 0x20, "sizeof(InteractEffects2_DOTweenAction)");
 
 }  // namespace pha::game

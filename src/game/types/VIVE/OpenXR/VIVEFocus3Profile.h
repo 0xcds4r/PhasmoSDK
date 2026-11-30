@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,8 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/XR/OpenXR/Features/OpenXRInteractionFeature.h"
-#include "game/types/VIVE/OpenXR/XrInstance.h"
-#include "game/types/VIVE/OpenXR/XrSession.h"
 
 namespace pha::game {
 
@@ -31,22 +30,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_StringBuilder;
-struct VIVE_OpenXR_OpenXRHelper_xrGetInputSourceLocalizedNameDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate;
+struct OpenXRHelper_xrGetInputSourceLocalizedNameDelegate;
+struct OpenXRHelper_xrGetInstanceProcAddrDelegate;
 
-struct alignas(8) VIVE_OpenXR_VIVEFocus3Profile : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
-    ::pha::game::System_Text_StringBuilder* m_sb;  // 0x50
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0x58
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetInputSourceLocalizedNameDelegate* xrGetInputSourceLocalizedName;  // 0x60
-    bool m_XrInstanceCreated;  // 0x68
-    uint8_t _pad_0x69[0x7];
-    ::pha::game::VIVE_OpenXR_XrInstance m_XrInstance;  // 0x70
-    bool m_XrSessionCreated;  // 0x78
-    uint8_t _pad_0x79[0x7];
-    ::pha::game::VIVE_OpenXR_XrSession m_XrSession;  // 0x80
+#pragma pack(push, 1)
+struct VIVE_OpenXR_VIVEFocus3Profile : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
+    Il2CppObject* m_sb;  // 0x70
+    ::pha::game::OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0x78
+    ::pha::game::OpenXRHelper_xrGetInputSourceLocalizedNameDelegate* xrGetInputSourceLocalizedName;  // 0x80
+    bool m_XrInstanceCreated;  // 0x88
+    uint8_t _pad_0x89[0x7];
+    Il2CppObject* m_XrInstance;  // 0x90
+    bool m_XrSessionCreated;  // 0x98
+    uint8_t _pad_0x99[0x7];
+    Il2CppObject* m_XrSession;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.VIVEFocus3Profile");
+        return klass;
+    }
+    Il2CppObject* get_sb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void DEBUG(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ERROR(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterActionMapsWithRuntime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterActionMapsWithRuntime", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool GetXrFunctionDelegates(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXrFunctionDelegates", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetInputSourceName(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInputSourceName", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnInstanceDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_VIVEFocus3Profile) == 0x88, "sizeof(VIVE_OpenXR_VIVEFocus3Profile)");
+static_assert(offsetof(VIVE_OpenXR_VIVEFocus3Profile, m_sb) == 0x70, "VIVE_OpenXR_VIVEFocus3Profile.m_sb");
+static_assert(offsetof(VIVE_OpenXR_VIVEFocus3Profile, XrGetInstanceProcAddr) == 0x78, "VIVE_OpenXR_VIVEFocus3Profile.XrGetInstanceProcAddr");
+static_assert(offsetof(VIVE_OpenXR_VIVEFocus3Profile, xrGetInputSourceLocalizedName) == 0x80, "VIVE_OpenXR_VIVEFocus3Profile.xrGetInputSourceLocalizedName");
+static_assert(offsetof(VIVE_OpenXR_VIVEFocus3Profile, m_XrInstanceCreated) == 0x88, "VIVE_OpenXR_VIVEFocus3Profile.m_XrInstanceCreated");
+static_assert(offsetof(VIVE_OpenXR_VIVEFocus3Profile, m_XrInstance) == 0x90, "VIVE_OpenXR_VIVEFocus3Profile.m_XrInstance");
+static_assert(offsetof(VIVE_OpenXR_VIVEFocus3Profile, m_XrSessionCreated) == 0x98, "VIVE_OpenXR_VIVEFocus3Profile.m_XrSessionCreated");
+static_assert(offsetof(VIVE_OpenXR_VIVEFocus3Profile, m_XrSession) == 0xa0, "VIVE_OpenXR_VIVEFocus3Profile.m_XrSession");
 
 }  // namespace pha::game

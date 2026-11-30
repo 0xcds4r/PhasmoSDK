@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/NativeArray_VisibleLight_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,21 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_Universal_LightData {
-    int32_t mainLightIndex;  // 0x0
-    int32_t additionalLightsCount;  // 0x4
-    int32_t maxPerObjectAdditionalLightsCount;  // 0x8
-    uint8_t _pad_0xc[0x4];
-    ::pha::game::Unity_Collections_NativeArray_VisibleLight_ visibleLights;  // 0x10
-    bool shadeAdditionalLightsPerVertex;  // 0x20
-    bool supportsMixedLighting;  // 0x21
-    bool reflectionProbeBoxProjection;  // 0x22
-    bool reflectionProbeBlending;  // 0x23
-    bool supportsLightLayers;  // 0x24
-    bool supportsAdditionalLights;  // 0x25
-    uint8_t _tail_0x26[0x2];
+    Il2CppObject* frameData;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.LightData");
+        return klass;
+    }
+    Il2CppObject* get_universalLightData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_universalLightData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mainLightIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainLightIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_additionalLightsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_additionalLightsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_maxPerObjectAdditionalLightsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxPerObjectAdditionalLightsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_visibleLights() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visibleLights", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_shadeAdditionalLightsPerVertex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadeAdditionalLightsPerVertex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_supportsMixedLighting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsMixedLighting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_reflectionProbeBoxProjection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reflectionProbeBoxProjection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_reflectionProbeBlending() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reflectionProbeBlending", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_supportsLightLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsLightLayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_supportsAdditionalLights() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsAdditionalLights", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_LightData) == 0x28, "sizeof(UnityEngine_Rendering_Universal_LightData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_LightData, frameData) == 0x0, "UnityEngine_Rendering_Universal_LightData.frameData");
 
 }  // namespace pha::game

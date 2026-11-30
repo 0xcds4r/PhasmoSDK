@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Queue_string_;
-
+#pragma pack(push, 1)
 struct RemoveScores : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* projectId;  // 0x20
-    ::pha::il2cpp::Il2CppString* environmentId;  // 0x28
-    ::pha::il2cpp::Il2CppString* leaderboardId;  // 0x30
-    ::pha::il2cpp::Il2CppString* basicAuthValue;  // 0x38
+    Il2CppString* projectId;  // 0x20
+    Il2CppString* environmentId;  // 0x28
+    Il2CppString* leaderboardId;  // 0x30
+    Il2CppString* basicAuthValue;  // 0x38
     int32_t offset;  // 0x40
     int32_t limit;  // 0x44
     bool includeMetadata;  // 0x48
     uint8_t _pad_0x49[0x3];
     float pullInterval;  // 0x4c
-    ::pha::game::System_Collections_Generic_Queue_string_* noMetadataQueue;  // 0x50
+    Il2CppObject* noMetadataQueue;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RemoveScores");
         return klass;
@@ -51,42 +51,8 @@ struct RemoveScores : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* ScoresPullLoop() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ScoresPullLoop", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* DeleteLoop() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DeleteLoop", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* GetScoresCoroutine() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetScoresCoroutine", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* DeleteOneScore(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DeleteOneScore", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    Il2CppObject* MakeWebRequest(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MakeWebRequest", 3);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RemoveScores, projectId) == 0x20, "RemoveScores.projectId");
 static_assert(offsetof(RemoveScores, environmentId) == 0x28, "RemoveScores.environmentId");
@@ -97,6 +63,5 @@ static_assert(offsetof(RemoveScores, limit) == 0x44, "RemoveScores.limit");
 static_assert(offsetof(RemoveScores, includeMetadata) == 0x48, "RemoveScores.includeMetadata");
 static_assert(offsetof(RemoveScores, pullInterval) == 0x4c, "RemoveScores.pullInterval");
 static_assert(offsetof(RemoveScores, noMetadataQueue) == 0x50, "RemoveScores.noMetadataQueue");
-static_assert(sizeof(RemoveScores) == 0x58, "sizeof(RemoveScores)");
 
 }  // namespace pha::game

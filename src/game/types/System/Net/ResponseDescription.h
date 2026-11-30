@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_StringBuilder;
-
-struct alignas(8) System_Net_ResponseDescription : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_ResponseDescription : ::pha::il2cpp::Il2CppObject {
     bool Multiline;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t Status;  // 0x14
-    ::pha::il2cpp::Il2CppString* StatusDescription;  // 0x18
-    ::pha::game::System_Text_StringBuilder* StatusBuffer;  // 0x20
-    ::pha::il2cpp::Il2CppString* StatusCodeString;  // 0x28
+    Il2CppString* StatusDescription;  // 0x18
+    Il2CppObject* StatusBuffer;  // 0x20
+    Il2CppString* StatusCodeString;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.ResponseDescription");
+        return klass;
+    }
+    bool get_PositiveIntermediate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PositiveIntermediate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_PositiveCompletion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PositiveCompletion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_TransientFailure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TransientFailure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_PermanentFailure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PermanentFailure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_InvalidStatusCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InvalidStatusCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_ResponseDescription) == 0x30, "sizeof(System_Net_ResponseDescription)");
+static_assert(offsetof(System_Net_ResponseDescription, Multiline) == 0x10, "System_Net_ResponseDescription.Multiline");
+static_assert(offsetof(System_Net_ResponseDescription, Status) == 0x14, "System_Net_ResponseDescription.Status");
+static_assert(offsetof(System_Net_ResponseDescription, StatusDescription) == 0x18, "System_Net_ResponseDescription.StatusDescription");
+static_assert(offsetof(System_Net_ResponseDescription, StatusBuffer) == 0x20, "System_Net_ResponseDescription.StatusBuffer");
+static_assert(offsetof(System_Net_ResponseDescription, StatusCodeString) == 0x28, "System_Net_ResponseDescription.StatusCodeString");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,34 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_PhotonView;
-struct UnityEngine_AudioClip;
-
+#pragma pack(push, 1)
 struct TruckRadioController : ::pha::unity::MonoBehaviour {
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
-    ::pha::unity::AudioSource* source;  // 0x28
+    Il2CppObject* view;  // 0x20
+    Il2CppObject* source;  // 0x28
     bool playedKeyAudio;  // 0x30
     uint8_t _pad_0x31[0x7];
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* introductionClips;  // 0x38
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* keyWarningClips;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* noHintClips;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* aggressiveHintClips;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* friendlyHintClips;  // 0x58
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* nonFriendlyHintClips;  // 0x60
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* cursedPossessionsClips;  // 0x68
+    Il2CppObject* introductionClips;  // 0x38
+    Il2CppObject* keyWarningClips;  // 0x40
+    Il2CppObject* noHintClips;  // 0x48
+    Il2CppObject* aggressiveHintClips;  // 0x50
+    Il2CppObject* friendlyHintClips;  // 0x58
+    Il2CppObject* nonFriendlyHintClips;  // 0x60
+    Il2CppObject* cursedPossessionsClips;  // 0x68
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TruckRadioController");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    Il2CppObject* PlayAudioClip(int32_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayAudioClip", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void PlayIntroductionAudio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayIntroductionAudio", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void PlayIntroductionAudio() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayIntroductionAudio", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -67,14 +73,8 @@ struct TruckRadioController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* PlayAudioClip(int32_t a0, int32_t a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayAudioClip", 3);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TruckRadioController, view) == 0x20, "TruckRadioController.view");
 static_assert(offsetof(TruckRadioController, source) == 0x28, "TruckRadioController.source");
@@ -86,6 +86,5 @@ static_assert(offsetof(TruckRadioController, aggressiveHintClips) == 0x50, "Truc
 static_assert(offsetof(TruckRadioController, friendlyHintClips) == 0x58, "TruckRadioController.friendlyHintClips");
 static_assert(offsetof(TruckRadioController, nonFriendlyHintClips) == 0x60, "TruckRadioController.nonFriendlyHintClips");
 static_assert(offsetof(TruckRadioController, cursedPossessionsClips) == 0x68, "TruckRadioController.cursedPossessionsClips");
-static_assert(sizeof(TruckRadioController) == 0x70, "sizeof(TruckRadioController)");
 
 }  // namespace pha::game

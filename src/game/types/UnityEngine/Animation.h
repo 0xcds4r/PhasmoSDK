@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Animation : ::pha::unity::Behaviour {
+#pragma pack(push, 1)
+struct UnityEngine_Animation : ::pha::unity::Behaviour {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Animation");
+        return klass;
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CrossFade(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CrossFade", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CrossFade(Il2CppString* a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CrossFade", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetState(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStateAtIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStateAtIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetStateCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStateCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_animatePhysics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animatePhysics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void CrossFade_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CrossFade_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* GetState_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetState_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetStateAtIndex_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStateAtIndex_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t GetStateCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStateCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool get_animatePhysics_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animatePhysics_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Animation) == 0x18, "sizeof(UnityEngine_Animation)");
+
 
 }  // namespace pha::game

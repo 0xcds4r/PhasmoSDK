@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Reactor/MetaProgressTarget_AudioMixer_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Reactor_Targets_ProgressTargets_AudioMixerProgressTarget : ::pha::game::Doozy_Runtime_Reactor_MetaProgressTarget_AudioMixer_ {
-    ::pha::il2cpp::Il2CppString* ExposedParameterName;  // 0x30
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Targets_ProgressTargets_AudioMixerProgressTarget : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x20];
+    Il2CppString* ExposedParameterName;  // 0x30
     bool UseLogarithmicConversion;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Targets.ProgressTargets.AudioMixerProgressTarget");
+        return klass;
+    }
+    void set_useLogarithmicConversion(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useLogarithmicConversion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_exposedParameterName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_exposedParameterName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_useLogarithmicConversion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useLogarithmicConversion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_exposedParameterName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_exposedParameterName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Targets_ProgressTargets_AudioMixerProgressTarget) == 0x40, "sizeof(Doozy_Runtime_Reactor_Targets_ProgressTargets_AudioMixerProgressTarget)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_AudioMixerProgressTarget, ExposedParameterName) == 0x30, "Doozy_Runtime_Reactor_Targets_ProgressTargets_AudioMixerProgressTarget.ExposedParameterName");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_AudioMixerProgressTarget, UseLogarithmicConversion) == 0x38, "Doozy_Runtime_Reactor_Targets_ProgressTargets_AudioMixerProgressTarget.UseLogarithmicConversion");
 
 }  // namespace pha::game

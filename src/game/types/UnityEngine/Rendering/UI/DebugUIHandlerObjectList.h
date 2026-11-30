@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/UI/DebugUIHandlerField_DebugUI_ObjectListField_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerObjectList : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerField_DebugUI_ObjectListField_ {
+struct DebugUI_Widget;
+
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerObjectList : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x78];
     int32_t m_Index;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerObjectList");
+        return klass;
+    }
+    void SetWidget(::pha::game::DebugUI_Widget* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWidget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnIncrement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnIncrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDecrement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDecrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateValueLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValueLabel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x8c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerObjectList) == 0x90, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerObjectList)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerObjectList, m_Index) == 0x88, "UnityEngine_Rendering_UI_DebugUIHandlerObjectList.m_Index");
 
 }  // namespace pha::game

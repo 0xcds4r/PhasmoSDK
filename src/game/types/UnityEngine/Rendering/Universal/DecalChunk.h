@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Jobs/JobHandle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,97 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_DecalChunk : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalChunk : ::pha::il2cpp::Il2CppObject {
     int32_t _count_k__BackingField;  // 0x10
     int32_t _capacity_k__BackingField;  // 0x14
-    ::pha::game::Unity_Jobs_JobHandle _currentJobHandle_k__BackingField;  // 0x18
+    Il2CppObject* _currentJobHandle_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalChunk");
+        return klass;
+    }
+    int32_t get_count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_count(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_count", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_capacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_capacity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_capacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_capacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_currentJobHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentJobHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_currentJobHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentJobHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Push() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Push", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveAtSwapBack(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAtSwapBack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCapacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResizeNativeArray(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResizeNativeArray", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalChunk) == 0x28, "sizeof(UnityEngine_Rendering_Universal_DecalChunk)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalChunk, _count_k__BackingField) == 0x10, "UnityEngine_Rendering_Universal_DecalChunk.<count>k__BackingField");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalChunk, _capacity_k__BackingField) == 0x14, "UnityEngine_Rendering_Universal_DecalChunk.<capacity>k__BackingField");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalChunk, _currentJobHandle_k__BackingField) == 0x18, "UnityEngine_Rendering_Universal_DecalChunk.<currentJobHandle>k__BackingField");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_EventHandlerList;
-struct System_ComponentModel_ISite;
-
-struct alignas(8) System_ComponentModel_MarshalByValueComponent : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_ComponentModel_ISite* _site;  // 0x10
-    ::pha::game::System_ComponentModel_EventHandlerList* _events;  // 0x18
+#pragma pack(push, 1)
+struct System_ComponentModel_MarshalByValueComponent : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _site;  // 0x10
+    Il2CppObject* _events;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.MarshalByValueComponent");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_Disposed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_Disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_Disposed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_Disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Events() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Events", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Site() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Site", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Site(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Site", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Container() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Container", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetService(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetService", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool get_DesignMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DesignMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_MarshalByValueComponent) == 0x20, "sizeof(System_ComponentModel_MarshalByValueComponent)");
+static_assert(offsetof(System_ComponentModel_MarshalByValueComponent, _site) == 0x10, "System_ComponentModel_MarshalByValueComponent._site");
+static_assert(offsetof(System_ComponentModel_MarshalByValueComponent, _events) == 0x18, "System_ComponentModel_MarshalByValueComponent._events");
 
 }  // namespace pha::game

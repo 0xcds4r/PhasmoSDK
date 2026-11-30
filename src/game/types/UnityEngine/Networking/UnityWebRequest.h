@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,612 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Uri;
-struct UnityEngine_Networking_CertificateHandler;
-struct UnityEngine_Networking_DownloadHandler;
-struct UnityEngine_Networking_UploadHandler;
-
-struct alignas(8) UnityEngine_Networking_UnityWebRequest : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
-    ::pha::game::UnityEngine_Networking_DownloadHandler* m_DownloadHandler;  // 0x18
-    ::pha::game::UnityEngine_Networking_UploadHandler* m_UploadHandler;  // 0x20
-    ::pha::game::UnityEngine_Networking_CertificateHandler* m_CertificateHandler;  // 0x28
-    ::pha::game::System_Uri* m_Uri;  // 0x30
-    bool _disposeCertificateHandlerOnDispose_k__BackingField;  // 0x38
-    bool _disposeDownloadHandlerOnDispose_k__BackingField;  // 0x39
-    bool _disposeUploadHandlerOnDispose_k__BackingField;  // 0x3a
-    uint8_t _tail_0x3b[0x5];
+#pragma pack(push, 1)
+struct UnityEngine_Networking_UnityWebRequest : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    Il2CppObject* m_DownloadHandler;  // 0x18
+    Il2CppObject* m_UploadHandler;  // 0x20
+    Il2CppObject* m_CertificateHandler;  // 0x28
+    Il2CppObject* m_Uri;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Networking.UnityWebRequest");
+        return klass;
+    }
+    static Il2CppString* GetWebErrorString(::pha::game::UnityWebRequest_UnityWebRequestError a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWebErrorString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetHTTPStatusString(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHTTPStatusString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    bool get_disposeCertificateHandlerOnDispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposeCertificateHandlerOnDispose", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposeCertificateHandlerOnDispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposeCertificateHandlerOnDispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_disposeDownloadHandlerOnDispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposeDownloadHandlerOnDispose", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposeDownloadHandlerOnDispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposeDownloadHandlerOnDispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_disposeUploadHandlerOnDispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposeUploadHandlerOnDispose", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposeUploadHandlerOnDispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposeUploadHandlerOnDispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InternalDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InternalSetDefaults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetDefaults", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisposeHandlers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeHandlers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* BeginWebRequest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginWebRequest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SendWebRequest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendWebRequest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Abort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::UnityWebRequest_UnityWebRequestError SetMethod(::pha::game::UnityWebRequest_UnityWebRequestMethod a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityWebRequest_UnityWebRequestError>(this, a0);
+    }
+    void InternalSetMethod(::pha::game::UnityWebRequest_UnityWebRequestMethod a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetMethod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::UnityWebRequest_UnityWebRequestError SetCustomMethod(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityWebRequest_UnityWebRequestError>(this, a0);
+    }
+    void InternalSetCustomMethod(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetCustomMethod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_method(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_method", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::UnityWebRequest_UnityWebRequestError GetError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityWebRequest_UnityWebRequestError>(this);
+    }
+    Il2CppString* get_error() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_error", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_url(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_url", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::UnityWebRequest_UnityWebRequestError SetUrl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUrl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityWebRequest_UnityWebRequestError>(this, a0);
+    }
+    void InternalSetUrl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetUrl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_responseCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_responseCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    float GetUploadProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUploadProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool IsExecuting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsExecuting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_uploadProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uploadProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_isModifiable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isModifiable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isDone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::UnityWebRequest_Result get_result() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_result", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityWebRequest_Result>(this);
+    }
+    float GetDownloadProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDownloadProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_downloadProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_downloadProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    uint64_t get_downloadedBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_downloadedBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this);
+    }
+    ::pha::game::UnityWebRequest_UnityWebRequestError InternalSetRequestHeader(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetRequestHeader", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityWebRequest_UnityWebRequestError>(this, a0, a1);
+    }
+    void SetRequestHeader(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRequestHeader", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* GetResponseHeader(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseHeader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetResponseHeaderKeys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseHeaderKeys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetResponseHeaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseHeaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::UnityWebRequest_UnityWebRequestError SetUploadHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUploadHandler", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityWebRequest_UnityWebRequestError>(this, a0);
+    }
+    Il2CppObject* get_uploadHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uploadHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uploadHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uploadHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::UnityWebRequest_UnityWebRequestError SetDownloadHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDownloadHandler", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityWebRequest_UnityWebRequestError>(this, a0);
+    }
+    Il2CppObject* get_downloadHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_downloadHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_downloadHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_downloadHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_certificateHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_certificateHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::UnityWebRequest_UnityWebRequestError SetTimeoutMsec(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTimeoutMsec", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityWebRequest_UnityWebRequestError>(this, a0);
+    }
+    void set_timeout(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_timeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Get(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Delete(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Delete", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* PostWwwForm(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostWwwForm", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void SetupPostWwwForm(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupPostWwwForm", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* Post(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Post", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void SetupPost(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupPost", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppString* EscapeURL(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EscapeURL", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* EscapeURL(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EscapeURL", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static uint8_t SerializeFormSections(Il2CppObject* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeFormSections", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static uint8_t GenerateBoundary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateBoundary", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>();
+    }
+    static void GetWebErrorString_Injected(::pha::game::UnityWebRequest_UnityWebRequestError a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWebErrorString_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetHTTPStatusString_Injected(int64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHTTPStatusString_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Release_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* BeginWebRequest_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginWebRequest_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void Abort_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::UnityWebRequest_UnityWebRequestError SetMethod_Injected(Il2CppObject* a0, ::pha::game::UnityWebRequest_UnityWebRequestMethod a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMethod_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityWebRequest_UnityWebRequestError>(a0, a1);
+    }
+    static ::pha::game::UnityWebRequest_UnityWebRequestError SetCustomMethod_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomMethod_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityWebRequest_UnityWebRequestError>(a0, a1);
+    }
+    static ::pha::game::UnityWebRequest_UnityWebRequestError GetError_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetError_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityWebRequest_UnityWebRequestError>(a0);
+    }
+    static ::pha::game::UnityWebRequest_UnityWebRequestError SetUrl_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUrl_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityWebRequest_UnityWebRequestError>(a0, a1);
+    }
+    static int64_t get_responseCode_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_responseCode_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static float GetUploadProgress_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUploadProgress_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static bool IsExecuting_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsExecuting_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool get_isModifiable_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isModifiable_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static ::pha::game::UnityWebRequest_Result get_result_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_result_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityWebRequest_Result>(a0);
+    }
+    static float GetDownloadProgress_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDownloadProgress_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static uint64_t get_downloadedBytes_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_downloadedBytes_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static ::pha::game::UnityWebRequest_UnityWebRequestError InternalSetRequestHeader_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetRequestHeader_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityWebRequest_UnityWebRequestError>(a0, a1, a2);
+    }
+    static void GetResponseHeader_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseHeader_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppString* GetResponseHeaderKeys_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseHeaderKeys_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static ::pha::game::UnityWebRequest_UnityWebRequestError SetUploadHandler_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUploadHandler_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityWebRequest_UnityWebRequestError>(a0, a1);
+    }
+    static ::pha::game::UnityWebRequest_UnityWebRequestError SetDownloadHandler_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDownloadHandler_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityWebRequest_UnityWebRequestError>(a0, a1);
+    }
+    static ::pha::game::UnityWebRequest_UnityWebRequestError SetTimeoutMsec_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTimeoutMsec_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityWebRequest_UnityWebRequestError>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Networking_UnityWebRequest) == 0x40, "sizeof(UnityEngine_Networking_UnityWebRequest)");
+static_assert(offsetof(UnityEngine_Networking_UnityWebRequest, m_Ptr) == 0x10, "UnityEngine_Networking_UnityWebRequest.m_Ptr");
+static_assert(offsetof(UnityEngine_Networking_UnityWebRequest, m_DownloadHandler) == 0x18, "UnityEngine_Networking_UnityWebRequest.m_DownloadHandler");
+static_assert(offsetof(UnityEngine_Networking_UnityWebRequest, m_UploadHandler) == 0x20, "UnityEngine_Networking_UnityWebRequest.m_UploadHandler");
+static_assert(offsetof(UnityEngine_Networking_UnityWebRequest, m_CertificateHandler) == 0x28, "UnityEngine_Networking_UnityWebRequest.m_CertificateHandler");
+static_assert(offsetof(UnityEngine_Networking_UnityWebRequest, m_Uri) == 0x30, "UnityEngine_Networking_UnityWebRequest.m_Uri");
 
 }  // namespace pha::game

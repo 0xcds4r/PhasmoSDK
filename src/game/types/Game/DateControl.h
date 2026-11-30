@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct DateControl : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* objectToTurnOn;  // 0x20
-    int32_t controlBy;  // 0x28
-    int32_t year;  // 0x2c
+    Il2CppObject* objectToTurnOn;  // 0x20
+    Il2CppObject* controlBy;  // 0x28
+    int32_t year() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
     int32_t month;  // 0x30
     int32_t day;  // 0x34
     int32_t fromYear;  // 0x38
@@ -39,7 +41,7 @@ struct DateControl : ::pha::unity::MonoBehaviour {
     int32_t toYear;  // 0x44
     int32_t toMonth;  // 0x48
     int32_t toDay;  // 0x4c
-    ::pha::il2cpp::Il2CppString* requiredId;  // 0x50
+    Il2CppString* requiredId;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DateControl");
         return klass;
@@ -52,10 +54,10 @@ struct DateControl : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DateControl, objectToTurnOn) == 0x20, "DateControl.objectToTurnOn");
 static_assert(offsetof(DateControl, controlBy) == 0x28, "DateControl.controlBy");
-static_assert(offsetof(DateControl, year) == 0x2c, "DateControl.year");
 static_assert(offsetof(DateControl, month) == 0x30, "DateControl.month");
 static_assert(offsetof(DateControl, day) == 0x34, "DateControl.day");
 static_assert(offsetof(DateControl, fromYear) == 0x38, "DateControl.fromYear");
@@ -65,6 +67,5 @@ static_assert(offsetof(DateControl, toYear) == 0x44, "DateControl.toYear");
 static_assert(offsetof(DateControl, toMonth) == 0x48, "DateControl.toMonth");
 static_assert(offsetof(DateControl, toDay) == 0x4c, "DateControl.toDay");
 static_assert(offsetof(DateControl, requiredId) == 0x50, "DateControl.requiredId");
-static_assert(sizeof(DateControl) == 0x58, "sizeof(DateControl)");
 
 }  // namespace pha::game

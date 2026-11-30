@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,25 +30,177 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputAction;
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXMouseEventBinder : ::pha::game::UnityEngine_VFX_Utility_VFXEventBinderBase {
-    int32_t activation;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXMouseEventBinder : ::pha::game::UnityEngine_VFX_Utility_VFXEventBinderBase {
+    ::pha::game::VFXMouseEventBinder_Activation activation;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* position;  // 0x40
+    Il2CppObject* position;  // 0x40
     bool RaycastMousePosition;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::UnityEngine_InputSystem_InputAction* mouseDown;  // 0x50
-    ::pha::game::UnityEngine_InputSystem_InputAction* mouseUp;  // 0x58
-    ::pha::game::UnityEngine_InputSystem_InputAction* mouseDragStart;  // 0x60
-    ::pha::game::UnityEngine_InputSystem_InputAction* mouseDragStop;  // 0x68
-    ::pha::game::UnityEngine_InputSystem_InputAction* mouseEnter;  // 0x70
+    Il2CppObject* mouseDown;  // 0x50
+    Il2CppObject* mouseUp;  // 0x58
+    Il2CppObject* mouseDragStart;  // 0x60
+    Il2CppObject* mouseDragStop;  // 0x68
+    Il2CppObject* mouseEnter;  // 0x70
     bool mouseOver;  // 0x78
     bool drag;  // 0x79
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXMouseEventBinder");
+        return klass;
+    }
+    void SetEventAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEventAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RaycastMainCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaycastMainCamera", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RayCastDrag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RayCastDrag", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RayCastAndTriggerEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RayCastAndTriggerEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* GetMousePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMousePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void DoOnMouseDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoOnMouseDown", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoOnMouseUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoOnMouseUp", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoOnMouseDrag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoOnMouseDrag", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoOnMouseOver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoOnMouseOver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoOnMouseEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoOnMouseEnter", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoOnMouseExit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoOnMouseExit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnMouseDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMouseDown", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnMouseUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMouseUp", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnMouseDrag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMouseDrag", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnMouseOver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMouseOver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnMouseEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMouseEnter", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnMouseExit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMouseExit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x7a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXMouseEventBinder) == 0x80, "sizeof(UnityEngine_VFX_Utility_VFXMouseEventBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXMouseEventBinder, activation) == 0x38, "UnityEngine_VFX_Utility_VFXMouseEventBinder.activation");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXMouseEventBinder, position) == 0x40, "UnityEngine_VFX_Utility_VFXMouseEventBinder.position");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXMouseEventBinder, RaycastMousePosition) == 0x48, "UnityEngine_VFX_Utility_VFXMouseEventBinder.RaycastMousePosition");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXMouseEventBinder, mouseDown) == 0x50, "UnityEngine_VFX_Utility_VFXMouseEventBinder.mouseDown");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXMouseEventBinder, mouseUp) == 0x58, "UnityEngine_VFX_Utility_VFXMouseEventBinder.mouseUp");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXMouseEventBinder, mouseDragStart) == 0x60, "UnityEngine_VFX_Utility_VFXMouseEventBinder.mouseDragStart");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXMouseEventBinder, mouseDragStop) == 0x68, "UnityEngine_VFX_Utility_VFXMouseEventBinder.mouseDragStop");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXMouseEventBinder, mouseEnter) == 0x70, "UnityEngine_VFX_Utility_VFXMouseEventBinder.mouseEnter");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXMouseEventBinder, mouseOver) == 0x78, "UnityEngine_VFX_Utility_VFXMouseEventBinder.mouseOver");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXMouseEventBinder, drag) == 0x79, "UnityEngine_VFX_Utility_VFXMouseEventBinder.drag");
 
 }  // namespace pha::game

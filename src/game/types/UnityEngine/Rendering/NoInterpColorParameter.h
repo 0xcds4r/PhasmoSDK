@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/VolumeParameter_Color_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_NoInterpColorParameter : ::pha::game::UnityEngine_Rendering_VolumeParameter_Color_ {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_NoInterpColorParameter : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x18];
     bool hdr;  // 0x28
     bool showAlpha;  // 0x29
     bool showEyeDropper;  // 0x2a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.NoInterpColorParameter");
+        return klass;
+    }
     uint8_t _tail_0x2b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_NoInterpColorParameter) == 0x30, "sizeof(UnityEngine_Rendering_NoInterpColorParameter)");
+static_assert(offsetof(UnityEngine_Rendering_NoInterpColorParameter, hdr) == 0x28, "UnityEngine_Rendering_NoInterpColorParameter.hdr");
+static_assert(offsetof(UnityEngine_Rendering_NoInterpColorParameter, showAlpha) == 0x29, "UnityEngine_Rendering_NoInterpColorParameter.showAlpha");
+static_assert(offsetof(UnityEngine_Rendering_NoInterpColorParameter, showEyeDropper) == 0x2a, "UnityEngine_Rendering_NoInterpColorParameter.showEyeDropper");
 
 }  // namespace pha::game

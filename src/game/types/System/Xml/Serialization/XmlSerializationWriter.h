@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,367 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-struct System_Collections_Queue;
-struct System_Runtime_Serialization_ObjectIDGenerator;
-struct System_Xml_XmlWriter;
-
-struct alignas(8) System_Xml_Serialization_XmlSerializationWriter : ::pha::game::System_Xml_Serialization_XmlSerializationGeneratedCode {
-    ::pha::game::System_Runtime_Serialization_ObjectIDGenerator* idGenerator;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlSerializationWriter : ::pha::game::System_Xml_Serialization_XmlSerializationGeneratedCode {
+    Il2CppObject* idGenerator;  // 0x10
     int32_t qnameCount;  // 0x18
     bool topLevelElement;  // 0x1c
     uint8_t _pad_0x1d[0x3];
-    ::pha::game::System_Collections_ArrayList* namespaces;  // 0x20
-    ::pha::game::System_Xml_XmlWriter* writer;  // 0x28
-    ::pha::game::System_Collections_Queue* referencedElements;  // 0x30
-    ::pha::game::System_Collections_Hashtable* callbacks;  // 0x38
-    ::pha::game::System_Collections_Hashtable* serializedObjects;  // 0x40
+    Il2CppObject* namespaces;  // 0x20
+    Il2CppObject* writer;  // 0x28
+    Il2CppObject* referencedElements;  // 0x30
+    Il2CppObject* callbacks;  // 0x38
+    Il2CppObject* serializedObjects;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlSerializationWriter");
+        return klass;
+    }
+    void Initialize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Writer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Writer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddWriteCallback(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddWriteCallback", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* CreateUnknownAnyElementException(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUnknownAnyElementException", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateUnknownTypeException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CreateUnknownTypeException", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* FromXmlQualifiedName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromXmlQualifiedName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetId(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetId", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    bool AlreadyQueued(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlreadyQueued", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* GetNamespacePrefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNamespacePrefix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetQualifiedName(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetQualifiedName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    void InitCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TopLevelElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TopLevelElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteAttribute(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAttribute", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteAttribute(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAttribute", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteXmlNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteXmlNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteElementEncoded(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteElementEncoded", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void WriteElementLiteral(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteElementLiteral", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void WriteElementQualifiedName(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteElementQualifiedName", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteElementQualifiedName(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteElementQualifiedName", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteElementString(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteElementString", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteElementString(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteElementString", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteEndElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteEndElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteNamespaceDeclarations(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNamespaceDeclarations", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteNullableQualifiedNameEncoded(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNullableQualifiedNameEncoded", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteNullableQualifiedNameLiteral(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNullableQualifiedNameLiteral", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteNullableStringEncoded(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNullableStringEncoded", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteNullableStringLiteral(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNullableStringLiteral", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteNullTagEncoded(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNullTagEncoded", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteNullTagLiteral(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNullTagLiteral", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WritePotentiallyReferencingElement(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePotentiallyReferencingElement", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void WriteReferencedElements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteReferencedElements", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsPrimitiveArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPrimitiveArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void WriteArray(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteArray", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteReferencingElement(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteReferencingElement", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void CheckReferenceQueue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckReferenceQueue", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteSerializable(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSerializable", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteSerializable(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSerializable", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void WriteStartDocument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartDocument", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteStartElement(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartElement", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteStartElement(Il2CppString* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteStartElement", {"System.String", "System.String", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteStartElement(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteStartElement", {"System.String", "System.String", "System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteStartElement(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartElement", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteStartElement(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartElement", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void WriteTypedPrimitive(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTypedPrimitive", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteXmlAttribute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteXmlAttribute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteXsiType(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteXsiType", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlSerializationWriter) == 0x48, "sizeof(System_Xml_Serialization_XmlSerializationWriter)");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationWriter, idGenerator) == 0x10, "System_Xml_Serialization_XmlSerializationWriter.idGenerator");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationWriter, qnameCount) == 0x18, "System_Xml_Serialization_XmlSerializationWriter.qnameCount");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationWriter, topLevelElement) == 0x1c, "System_Xml_Serialization_XmlSerializationWriter.topLevelElement");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationWriter, namespaces) == 0x20, "System_Xml_Serialization_XmlSerializationWriter.namespaces");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationWriter, writer) == 0x28, "System_Xml_Serialization_XmlSerializationWriter.writer");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationWriter, referencedElements) == 0x30, "System_Xml_Serialization_XmlSerializationWriter.referencedElements");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationWriter, callbacks) == 0x38, "System_Xml_Serialization_XmlSerializationWriter.callbacks");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationWriter, serializedObjects) == 0x40, "System_Xml_Serialization_XmlSerializationWriter.serializedObjects");
 
 }  // namespace pha::game

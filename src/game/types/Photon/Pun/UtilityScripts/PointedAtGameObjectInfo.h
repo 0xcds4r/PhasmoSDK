@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Text;
-
-struct alignas(8) Photon_Pun_UtilityScripts_PointedAtGameObjectInfo : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Text* text;  // 0x20
-    ::pha::unity::Transform* focus;  // 0x28
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_PointedAtGameObjectInfo : ::pha::unity::MonoBehaviour {
+    Il2CppObject* text;  // 0x20
+    Il2CppObject* focus;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.PointedAtGameObjectInfo");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetFocus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveFocus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_PointedAtGameObjectInfo) == 0x30, "sizeof(Photon_Pun_UtilityScripts_PointedAtGameObjectInfo)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PointedAtGameObjectInfo, text) == 0x20, "Photon_Pun_UtilityScripts_PointedAtGameObjectInfo.text");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PointedAtGameObjectInfo, focus) == 0x28, "Photon_Pun_UtilityScripts_PointedAtGameObjectInfo.focus");
 
 }  // namespace pha::game

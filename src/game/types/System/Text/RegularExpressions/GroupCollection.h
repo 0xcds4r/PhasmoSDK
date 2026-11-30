@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Text_RegularExpressions_Group;
-struct System_Text_RegularExpressions_Match;
-
-struct alignas(8) System_Text_RegularExpressions_GroupCollection : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Text_RegularExpressions_Match* _match;  // 0x10
-    ::pha::game::System_Collections_Hashtable* _captureMap;  // 0x18
-    Il2CppArray<::pha::game::System_Text_RegularExpressions_Group*>* _groups;  // 0x20
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_GroupCollection : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _match;  // 0x10
+    Il2CppObject* _captureMap;  // 0x18
+    Il2CppObject* _groups;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.GroupCollection");
+        return klass;
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetGroup(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGroup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetGroupImpl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGroupImpl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool get_IsSynchronized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSynchronized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SyncRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SyncRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_GroupCollection) == 0x28, "sizeof(System_Text_RegularExpressions_GroupCollection)");
+static_assert(offsetof(System_Text_RegularExpressions_GroupCollection, _match) == 0x10, "System_Text_RegularExpressions_GroupCollection._match");
+static_assert(offsetof(System_Text_RegularExpressions_GroupCollection, _captureMap) == 0x18, "System_Text_RegularExpressions_GroupCollection._captureMap");
+static_assert(offsetof(System_Text_RegularExpressions_GroupCollection, _groups) == 0x20, "System_Text_RegularExpressions_GroupCollection._groups");
 
 }  // namespace pha::game

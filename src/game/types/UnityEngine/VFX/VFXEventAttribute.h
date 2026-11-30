@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,294 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_VisualEffectAsset;
-
-struct alignas(8) UnityEngine_VFX_VFXEventAttribute : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VFXEventAttribute : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
     bool m_Owner;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::UnityEngine_VFX_VisualEffectAsset* m_VfxAsset;  // 0x20
+    Il2CppObject* m_VfxAsset;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VFXEventAttribute");
+        return klass;
+    }
+    static Il2CppObject* CreateEventAttributeWrapper() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEventAttributeWrapper", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void SetWrapValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWrapValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Internal_Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Internal_InstanciateVFXEventAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_InstanciateVFXEventAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Internal_InitFromAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_InitFromAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_vfxAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vfxAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Internal_Destroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Destroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool HasBool(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasBool", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasInt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasUint(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasUint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasFloat(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasFloat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasVector2(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasVector2", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasVector3(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasVector3", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasVector4(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasVector4", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SetBool(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBool", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetInt(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInt", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetUint(int32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUint", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetFloat(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFloat", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetVector2(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVector2", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetVector3(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVector3", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetVector4(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVector4", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void Internal_InitFromAsset_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_InitFromAsset_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool HasBool_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasBool_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool HasInt_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasInt_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool HasUint_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasUint_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool HasFloat_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasFloat_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool HasVector2_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasVector2_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool HasVector3_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasVector3_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool HasVector4_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasVector4_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void SetBool_Injected(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBool_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetInt_Injected(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInt_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetUint_Injected(Il2CppObject* a0, int32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUint_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetFloat_Injected(Il2CppObject* a0, int32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFloat_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetVector2_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVector2_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetVector3_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVector3_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetVector4_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVector4_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VFXEventAttribute) == 0x28, "sizeof(UnityEngine_VFX_VFXEventAttribute)");
+static_assert(offsetof(UnityEngine_VFX_VFXEventAttribute, m_Ptr) == 0x10, "UnityEngine_VFX_VFXEventAttribute.m_Ptr");
+static_assert(offsetof(UnityEngine_VFX_VFXEventAttribute, m_Owner) == 0x18, "UnityEngine_VFX_VFXEventAttribute.m_Owner");
+static_assert(offsetof(UnityEngine_VFX_VFXEventAttribute, m_VfxAsset) == 0x20, "UnityEngine_VFX_VFXEventAttribute.m_VfxAsset");
 
 }  // namespace pha::game

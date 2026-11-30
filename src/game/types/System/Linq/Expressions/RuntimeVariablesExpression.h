@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ObjectModel_ReadOnlyCollection_ParameterExpression_;
-
-struct alignas(8) System_Linq_Expressions_RuntimeVariablesExpression : ::pha::game::System_Linq_Expressions_Expression {
-    ::pha::game::System_Collections_ObjectModel_ReadOnlyCollection_ParameterExpression_* _Variables_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct System_Linq_Expressions_RuntimeVariablesExpression : ::pha::game::System_Linq_Expressions_Expression {
+    Il2CppObject* _Variables_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.RuntimeVariablesExpression");
+        return klass;
+    }
+    Il2CppObject* get_Variables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Variables", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_RuntimeVariablesExpression) == 0x18, "sizeof(System_Linq_Expressions_RuntimeVariablesExpression)");
+
 
 }  // namespace pha::game

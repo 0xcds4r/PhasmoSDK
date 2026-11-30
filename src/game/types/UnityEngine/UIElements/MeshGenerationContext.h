@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,172 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_IStylePainter;
-struct UnityEngine_UIElements_Painter2D;
-
-struct alignas(8) UnityEngine_UIElements_MeshGenerationContext : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_Painter2D* m_Painter2D;  // 0x10
-    ::pha::game::UnityEngine_UIElements_IStylePainter* painter;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_MeshGenerationContext : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* m_Painter2D;  // 0x18
+    Il2CppObject* m_MeshWriteDataPool;  // 0x20
+    Il2CppObject* m_Allocator;  // 0x28
+    Il2CppObject* m_MeshGenerationDeferrer;  // 0x30
+    Il2CppObject* m_MeshGenerationNodeManager;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.MeshGenerationContext");
+        return klass;
+    }
+    Il2CppObject* get_visualElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visualElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_visualElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_visualElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_painter2D() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_painter2D", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_hasPainter2D() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasPainter2D", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_meshGenerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_meshGenerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_meshGenerator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_meshGenerator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_entryRecorder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_entryRecorder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_entryRecorder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_entryRecorder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_parentEntry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parentEntry", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_parentEntry(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parentEntry", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetTempMeshAllocator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTempMeshAllocator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InsertMeshGenerationNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertMeshGenerationNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InsertUnsafeMeshGenerationNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertUnsafeMeshGenerationNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddMeshGenerationJob(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMeshGenerationJob", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddMeshGenerationCallback(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMeshGenerationCallback", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Begin(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Begin", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void End() {
+        static const il2cpp::Method method = StaticClass().GetMethod("End", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_MeshGenerationContext) == 0x20, "sizeof(UnityEngine_UIElements_MeshGenerationContext)");
+static_assert(offsetof(UnityEngine_UIElements_MeshGenerationContext, m_Painter2D) == 0x18, "UnityEngine_UIElements_MeshGenerationContext.m_Painter2D");
+static_assert(offsetof(UnityEngine_UIElements_MeshGenerationContext, m_MeshWriteDataPool) == 0x20, "UnityEngine_UIElements_MeshGenerationContext.m_MeshWriteDataPool");
+static_assert(offsetof(UnityEngine_UIElements_MeshGenerationContext, m_Allocator) == 0x28, "UnityEngine_UIElements_MeshGenerationContext.m_Allocator");
+static_assert(offsetof(UnityEngine_UIElements_MeshGenerationContext, m_MeshGenerationDeferrer) == 0x30, "UnityEngine_UIElements_MeshGenerationContext.m_MeshGenerationDeferrer");
+static_assert(offsetof(UnityEngine_UIElements_MeshGenerationContext, m_MeshGenerationNodeManager) == 0x38, "UnityEngine_UIElements_MeshGenerationContext.m_MeshGenerationNodeManager");
 
 }  // namespace pha::game

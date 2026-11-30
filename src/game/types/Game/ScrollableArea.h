@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_PlayerInput;
-struct UnityEngine_UI_ScrollRect;
+struct InputAction_CallbackContext;
 
+#pragma pack(push, 1)
 struct ScrollableArea : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_ScrollRect* scrollRect;  // 0x20
+    Il2CppObject* scrollRect;  // 0x20
     float speedMultiplier;  // 0x28
     float xSpeed;  // 0x2c
     float ySpeed;  // 0x30
     float hPos;  // 0x34
     float vPos;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_InputSystem_PlayerInput* playerInput;  // 0x40
+    Il2CppObject* playerInput;  // 0x40
+    Il2CppObject* field_48;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ScrollableArea");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnMove(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnMove", 1);
@@ -57,8 +52,22 @@ struct ScrollableArea : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetScroll(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetScroll", 1);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RightStickScroll(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RightStickScroll", 1);
         if (!method) {
             return;
         }
@@ -71,21 +80,15 @@ struct ScrollableArea : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RightStickScroll(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RightStickScroll", 1);
+    void SetScroll(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScroll", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ScrollableArea, scrollRect) == 0x20, "ScrollableArea.scrollRect");
 static_assert(offsetof(ScrollableArea, speedMultiplier) == 0x28, "ScrollableArea.speedMultiplier");
@@ -94,6 +97,6 @@ static_assert(offsetof(ScrollableArea, ySpeed) == 0x30, "ScrollableArea.ySpeed")
 static_assert(offsetof(ScrollableArea, hPos) == 0x34, "ScrollableArea.hPos");
 static_assert(offsetof(ScrollableArea, vPos) == 0x38, "ScrollableArea.vPos");
 static_assert(offsetof(ScrollableArea, playerInput) == 0x40, "ScrollableArea.playerInput");
-static_assert(sizeof(ScrollableArea) == 0x48, "sizeof(ScrollableArea)");
+static_assert(offsetof(ScrollableArea, field_48) == 0x48, "ScrollableArea.field_48");
 
 }  // namespace pha::game

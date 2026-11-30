@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,18 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_BindIPEndPoint;
-struct System_Net_IPHostEntry;
-struct System_Net_ServicePointManager_SPKey;
-struct System_Net_ServicePointScheduler;
-struct System_Uri;
-struct System_Version;
+struct ServicePointManager_SPKey;
 
-struct alignas(8) System_Net_ServicePoint : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Uri* uri;  // 0x10
-    ::pha::game::System_DateTime lastDnsResolve;  // 0x18
-    ::pha::game::System_Version* protocolVersion;  // 0x20
-    ::pha::game::System_Net_IPHostEntry* host;  // 0x28
+#pragma pack(push, 1)
+struct System_Net_ServicePoint : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* uri;  // 0x10
+    Il2CppObject* lastDnsResolve;  // 0x18
+    Il2CppObject* protocolVersion;  // 0x20
+    Il2CppObject* host;  // 0x28
     bool usesProxy;  // 0x30
     bool sendContinue;  // 0x31
     bool useConnect;  // 0x32
@@ -48,7 +43,7 @@ struct alignas(8) System_Net_ServicePoint : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* hostE;  // 0x38
     bool useNagle;  // 0x40
     uint8_t _pad_0x41[0x7];
-    ::pha::game::System_Net_BindIPEndPoint* endPointCallback;  // 0x48
+    Il2CppObject* endPointCallback;  // 0x48
     bool tcp_keepalive;  // 0x50
     uint8_t _pad_0x51[0x3];
     int32_t tcp_keepalive_time;  // 0x54
@@ -57,14 +52,226 @@ struct alignas(8) System_Net_ServicePoint : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x5d[0x3];
     int32_t connectionLeaseTimeout;  // 0x60
     int32_t receiveBufferSize;  // 0x64
-    ::pha::game::System_Net_ServicePointManager_SPKey* _Key_k__BackingField;  // 0x68
-    ::pha::game::System_Net_ServicePointScheduler* _Scheduler_k__BackingField;  // 0x70
+    uint8_t _pad_0x68[0x10];
     int32_t connectionLimit;  // 0x78
     int32_t maxIdleTime;  // 0x7c
     Il2CppObject* m_ServerCertificateOrBytes;  // 0x80
     Il2CppObject* m_ClientCertificateOrBytes;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.ServicePoint");
+        return klass;
+    }
+    ::pha::game::ServicePointManager_SPKey* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ServicePointManager_SPKey*>(this);
+    }
+    Il2CppObject* get_Scheduler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Scheduler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Scheduler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Scheduler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Address() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Address", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_ConnectionLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConnectionLimit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_ProtocolVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProtocolVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Expect100Continue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Expect100Continue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_UseNagleAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseNagleAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UseNagleAlgorithm(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseNagleAlgorithm", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SendContinue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SendContinue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SendContinue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SendContinue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTcpKeepAlive(bool a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTcpKeepAlive", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void KeepAliveSetup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeepAliveSetup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void PutBytes(uint8_t a0, uint32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PutBytes", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    bool get_UsesProxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UsesProxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UsesProxy(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UsesProxy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_UseConnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseConnect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UseConnect(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseConnect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasTimedOut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasTimedOut", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_HostEntry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HostEntry", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetVersion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SendRequest(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendRequest", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool CloseConnectionGroup(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseConnectionGroup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void FreeServicePoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeServicePoint", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateServerCertificate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateServerCertificate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateClientCertificate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateClientCertificate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CallEndPointDelegate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CallEndPointDelegate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_ServicePoint) == 0x90, "sizeof(System_Net_ServicePoint)");
+static_assert(offsetof(System_Net_ServicePoint, uri) == 0x10, "System_Net_ServicePoint.uri");
+static_assert(offsetof(System_Net_ServicePoint, lastDnsResolve) == 0x18, "System_Net_ServicePoint.lastDnsResolve");
+static_assert(offsetof(System_Net_ServicePoint, protocolVersion) == 0x20, "System_Net_ServicePoint.protocolVersion");
+static_assert(offsetof(System_Net_ServicePoint, host) == 0x28, "System_Net_ServicePoint.host");
+static_assert(offsetof(System_Net_ServicePoint, usesProxy) == 0x30, "System_Net_ServicePoint.usesProxy");
+static_assert(offsetof(System_Net_ServicePoint, sendContinue) == 0x31, "System_Net_ServicePoint.sendContinue");
+static_assert(offsetof(System_Net_ServicePoint, useConnect) == 0x32, "System_Net_ServicePoint.useConnect");
+static_assert(offsetof(System_Net_ServicePoint, hostE) == 0x38, "System_Net_ServicePoint.hostE");
+static_assert(offsetof(System_Net_ServicePoint, useNagle) == 0x40, "System_Net_ServicePoint.useNagle");
+static_assert(offsetof(System_Net_ServicePoint, endPointCallback) == 0x48, "System_Net_ServicePoint.endPointCallback");
+static_assert(offsetof(System_Net_ServicePoint, tcp_keepalive) == 0x50, "System_Net_ServicePoint.tcp_keepalive");
+static_assert(offsetof(System_Net_ServicePoint, tcp_keepalive_time) == 0x54, "System_Net_ServicePoint.tcp_keepalive_time");
+static_assert(offsetof(System_Net_ServicePoint, tcp_keepalive_interval) == 0x58, "System_Net_ServicePoint.tcp_keepalive_interval");
+static_assert(offsetof(System_Net_ServicePoint, disposed) == 0x5c, "System_Net_ServicePoint.disposed");
+static_assert(offsetof(System_Net_ServicePoint, connectionLeaseTimeout) == 0x60, "System_Net_ServicePoint.connectionLeaseTimeout");
+static_assert(offsetof(System_Net_ServicePoint, receiveBufferSize) == 0x64, "System_Net_ServicePoint.receiveBufferSize");
+static_assert(offsetof(System_Net_ServicePoint, connectionLimit) == 0x78, "System_Net_ServicePoint.connectionLimit");
+static_assert(offsetof(System_Net_ServicePoint, maxIdleTime) == 0x7c, "System_Net_ServicePoint.maxIdleTime");
+static_assert(offsetof(System_Net_ServicePoint, m_ServerCertificateOrBytes) == 0x80, "System_Net_ServicePoint.m_ServerCertificateOrBytes");
+static_assert(offsetof(System_Net_ServicePoint, m_ClientCertificateOrBytes) == 0x88, "System_Net_ServicePoint.m_ClientCertificateOrBytes");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_Turret_Part;
+struct Turret_Part;
 
-struct alignas(8) RootMotion_Demos_Turret : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* target;  // 0x20
-    Il2CppArray<::pha::game::RootMotion_Demos_Turret_Part*>* parts;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_Demos_Turret : ::pha::unity::MonoBehaviour {
+    Il2CppObject* target;  // 0x20
+    ::pha::game::Turret_Part* parts;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.Turret");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_Turret) == 0x30, "sizeof(RootMotion_Demos_Turret)");
+static_assert(offsetof(RootMotion_Demos_Turret, target) == 0x20, "RootMotion_Demos_Turret.target");
+static_assert(offsetof(RootMotion_Demos_Turret, parts) == 0x28, "RootMotion_Demos_Turret.parts");
 
 }  // namespace pha::game

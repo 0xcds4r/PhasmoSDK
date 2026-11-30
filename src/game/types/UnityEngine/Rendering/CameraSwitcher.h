@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_GUIContent;
-struct UnityEngine_Rendering_DebugUI_EnumField;
+struct DebugUI_EnumField;
 
-struct alignas(8) UnityEngine_Rendering_CameraSwitcher : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::Camera*>* m_Cameras;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_CameraSwitcher : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Cameras;  // 0x20
     int32_t m_CurrentCameraIndex;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::unity::Camera* m_OriginalCamera;  // 0x30
-    ::pha::unity::Vector3 m_OriginalCameraPosition;  // 0x38
-    ::pha::unity::Quaternion m_OriginalCameraRotation;  // 0x44
-    uint8_t _pad_0x54[0x4];
-    ::pha::unity::Camera* m_CurrentCamera;  // 0x58
-    Il2CppArray<::pha::game::UnityEngine_GUIContent*>* m_CameraNames;  // 0x60
-    Il2CppArray<int32_t>* m_CameraIndices;  // 0x68
-    ::pha::game::UnityEngine_Rendering_DebugUI_EnumField* m_DebugEntry;  // 0x70
+    Il2CppObject* m_OriginalCamera;  // 0x30
+    Il2CppObject* m_OriginalCameraPosition;  // 0x38
+    uint8_t _pad_0x40[0x4];
+    Il2CppObject* m_OriginalCameraRotation;  // 0x44
+    uint8_t _pad_0x4c[0xc];
+    Il2CppObject* m_CurrentCamera;  // 0x58
+    Il2CppObject* m_CameraNames;  // 0x60
+    int32_t m_CameraIndices;  // 0x68
+    uint8_t _pad_0x6c[0x4];
+    ::pha::game::DebugUI_EnumField* m_DebugEntry;  // 0x70
     int32_t m_DebugEntryEnumIndex;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.CameraSwitcher");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetCameraCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCameraCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetNextCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetCameraIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCameraIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x7c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_CameraSwitcher) == 0x80, "sizeof(UnityEngine_Rendering_CameraSwitcher)");
+static_assert(offsetof(UnityEngine_Rendering_CameraSwitcher, m_Cameras) == 0x20, "UnityEngine_Rendering_CameraSwitcher.m_Cameras");
+static_assert(offsetof(UnityEngine_Rendering_CameraSwitcher, m_CurrentCameraIndex) == 0x28, "UnityEngine_Rendering_CameraSwitcher.m_CurrentCameraIndex");
+static_assert(offsetof(UnityEngine_Rendering_CameraSwitcher, m_OriginalCamera) == 0x30, "UnityEngine_Rendering_CameraSwitcher.m_OriginalCamera");
+static_assert(offsetof(UnityEngine_Rendering_CameraSwitcher, m_OriginalCameraPosition) == 0x38, "UnityEngine_Rendering_CameraSwitcher.m_OriginalCameraPosition");
+static_assert(offsetof(UnityEngine_Rendering_CameraSwitcher, m_OriginalCameraRotation) == 0x44, "UnityEngine_Rendering_CameraSwitcher.m_OriginalCameraRotation");
+static_assert(offsetof(UnityEngine_Rendering_CameraSwitcher, m_CurrentCamera) == 0x58, "UnityEngine_Rendering_CameraSwitcher.m_CurrentCamera");
+static_assert(offsetof(UnityEngine_Rendering_CameraSwitcher, m_CameraNames) == 0x60, "UnityEngine_Rendering_CameraSwitcher.m_CameraNames");
+static_assert(offsetof(UnityEngine_Rendering_CameraSwitcher, m_CameraIndices) == 0x68, "UnityEngine_Rendering_CameraSwitcher.m_CameraIndices");
+static_assert(offsetof(UnityEngine_Rendering_CameraSwitcher, m_DebugEntry) == 0x70, "UnityEngine_Rendering_CameraSwitcher.m_DebugEntry");
+static_assert(offsetof(UnityEngine_Rendering_CameraSwitcher, m_DebugEntryEnumIndex) == 0x78, "UnityEngine_Rendering_CameraSwitcher.m_DebugEntryEnumIndex");
 
 }  // namespace pha::game

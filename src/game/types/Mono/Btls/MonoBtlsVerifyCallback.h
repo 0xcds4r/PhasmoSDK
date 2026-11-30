@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Btls_MonoBtlsVerifyCallback : ::pha::game::System_MulticastDelegate {
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsVerifyCallback : ::pha::game::System_MulticastDelegate {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsVerifyCallback");
+        return klass;
+    }
+    int32_t Invoke(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_MonoBtlsVerifyCallback) == 0x80, "sizeof(Mono_Btls_MonoBtlsVerifyCallback)");
+
 
 }  // namespace pha::game

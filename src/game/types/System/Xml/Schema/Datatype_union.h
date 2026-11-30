@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaSimpleType;
-
-struct alignas(8) System_Xml_Schema_Datatype_union : ::pha::game::System_Xml_Schema_Datatype_anySimpleType {
-    Il2CppArray<::pha::game::System_Xml_Schema_XmlSchemaSimpleType*>* types;  // 0x38
+#pragma pack(push, 1)
+struct System_Xml_Schema_Datatype_union : ::pha::game::System_Xml_Schema_Datatype_anySimpleType {
+    Il2CppObject* types;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.Datatype_union");
+        return klass;
+    }
+    Il2CppObject* CreateValueConverter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateValueConverter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t Compare(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* get_ValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TypeCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_FacetsChecker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FacetsChecker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ListValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ListValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ValidRestrictionFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValidRestrictionFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_BaseMemberTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseMemberTypes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool HasAtomicMembers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasAtomicMembers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsUnionBaseOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUnionBaseOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_Datatype_union) == 0x40, "sizeof(System_Xml_Schema_Datatype_union)");
+static_assert(offsetof(System_Xml_Schema_Datatype_union, types) == 0x38, "System_Xml_Schema_Datatype_union.types");
 
 }  // namespace pha::game

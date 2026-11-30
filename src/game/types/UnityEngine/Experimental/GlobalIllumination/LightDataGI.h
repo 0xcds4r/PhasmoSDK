@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Experimental/GlobalIllumination/LinearColor.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,27 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Experimental_GlobalIllumination_LightDataGI : ::pha::il2cpp::Il2CppObject {
-    int32_t instanceID;  // 0x10
-    int32_t cookieID;  // 0x14
-    float cookieScale;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_Experimental_GlobalIllumination_LinearColor color;  // 0x20
-    ::pha::game::UnityEngine_Experimental_GlobalIllumination_LinearColor indirectColor;  // 0x30
-    ::pha::unity::Quaternion orientation;  // 0x40
-    ::pha::unity::Vector3 position;  // 0x50
-    float range;  // 0x5c
-    float coneAngle;  // 0x60
-    float innerConeAngle;  // 0x64
-    float shape0;  // 0x68
-    float shape1;  // 0x6c
-    uint8_t type;  // 0x70
-    uint8_t mode;  // 0x71
-    uint8_t shadow;  // 0x72
-    uint8_t falloff;  // 0x73
-    uint8_t _tail_0x74[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_GlobalIllumination_LightDataGI {
+    int32_t instanceID;  // 0x0
+    int32_t cookieID;  // 0x4
+    float cookieScale;  // 0x8
+    Il2CppObject* color;  // 0xc
+    uint8_t _pad_0x14[0x8];
+    Il2CppObject* indirectColor;  // 0x1c
+    uint8_t _pad_0x24[0x8];
+    Il2CppObject* orientation;  // 0x2c
+    uint8_t _pad_0x34[0x8];
+    Il2CppObject* position;  // 0x3c
+    uint8_t _pad_0x44[0x4];
+    float range;  // 0x48
+    float coneAngle;  // 0x4c
+    float innerConeAngle;  // 0x50
+    float shape0;  // 0x54
+    float shape1;  // 0x58
+    Il2CppObject* type;  // 0x5c
+    Il2CppObject* mode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5d, sizeof(value)); return value; }
+    uint8_t shadow() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5e, sizeof(value)); return value; }
+    Il2CppObject* falloff() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5f, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.GlobalIllumination.LightDataGI");
+        return klass;
+    }
+    void InitNoBake(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitNoBake", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x64[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_GlobalIllumination_LightDataGI) == 0x78, "sizeof(UnityEngine_Experimental_GlobalIllumination_LightDataGI)");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, instanceID) == 0x0, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.instanceID");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, cookieID) == 0x4, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.cookieID");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, cookieScale) == 0x8, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.cookieScale");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, color) == 0xc, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.color");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, indirectColor) == 0x1c, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.indirectColor");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, orientation) == 0x2c, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.orientation");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, position) == 0x3c, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.position");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, range) == 0x48, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.range");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, coneAngle) == 0x4c, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.coneAngle");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, innerConeAngle) == 0x50, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.innerConeAngle");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, shape0) == 0x54, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.shape0");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, shape1) == 0x58, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.shape1");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_LightDataGI, type) == 0x5c, "UnityEngine_Experimental_GlobalIllumination_LightDataGI.type");
 
 }  // namespace pha::game

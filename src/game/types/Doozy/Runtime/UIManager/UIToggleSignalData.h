@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Components_UIToggle;
-
-struct alignas(8) Doozy_Runtime_UIManager_UIToggleSignalData : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _toggleCategory_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _toggleName_k__BackingField;  // 0x18
-    int32_t _state_k__BackingField;  // 0x20
-    int32_t _playerIndex_k__BackingField;  // 0x24
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIToggle* _toggle_k__BackingField;  // 0x28
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_UIToggleSignalData {
+    Il2CppString* _toggleCategory_k__BackingField;  // 0x0
+    Il2CppString* _toggleName_k__BackingField;  // 0x8
+    Il2CppObject* _state_k__BackingField;  // 0x10
+    int32_t _playerIndex_k__BackingField;  // 0x18
+    uint8_t _pad_0x1c[0x4];
+    Il2CppObject* _toggle_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.UIToggleSignalData");
+        return klass;
+    }
+    int32_t get_playerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_toggleCategory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toggleCategory", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_toggleName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toggleName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_playerIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playerIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d28__d1e__d1c__d2b__d21__d1c__d26__d26__d33_ get_state() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_state", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d28__d1e__d1c__d2b__d21__d1c__d26__d26__d33_>(this);
+    }
+    Il2CppString* get_toggleName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toggleName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_toggle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toggle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_toggleCategory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toggleCategory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    void set_toggle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toggle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_state(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_state", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* get_inputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_UIToggleSignalData) == 0x30, "sizeof(Doozy_Runtime_UIManager_UIToggleSignalData)");
+
 
 }  // namespace pha::game

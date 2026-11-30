@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,234 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_RenderPipelineAsset : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_RenderPipelineAsset : ::pha::game::UnityEngine_ScriptableObject {
+    bool _requiresCompatibleRenderPipelineGlobalSettings_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.RenderPipelineAsset");
+        return klass;
+    }
+    ::pha::game::RenderPipeline InternalCreatePipeline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCreatePipeline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::RenderPipeline>(this);
+    }
+    Il2CppObject* get_defaultMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_autodeskInteractiveShader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autodeskInteractiveShader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_autodeskInteractiveTransparentShader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autodeskInteractiveTransparentShader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_autodeskInteractiveMaskedShader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autodeskInteractiveMaskedShader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_terrainDetailLitShader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_terrainDetailLitShader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_terrainDetailGrassShader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_terrainDetailGrassShader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_terrainDetailGrassBillboardShader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_terrainDetailGrassBillboardShader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_defaultParticleMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultParticleMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_defaultLineMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultLineMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_defaultTerrainMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultTerrainMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_defaultUIMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultUIMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_defaultUIOverdrawMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultUIOverdrawMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_defaultUIETC1SupportedMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultUIETC1SupportedMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_default2DMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_default2DMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_default2DMaskMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_default2DMaskMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_defaultShader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultShader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_defaultSpeedTree7Shader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultSpeedTree7Shader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_defaultSpeedTree8Shader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultSpeedTree8Shader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_defaultSpeedTree9Shader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultSpeedTree9Shader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_renderPipelineShaderTag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderPipelineShaderTag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    ::pha::game::RenderPipeline CreatePipeline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePipeline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::RenderPipeline>(this);
+    }
+    Il2CppObject* get_pipelineType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pipelineType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_pipelineTypeFullName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pipelineTypeFullName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void EnsureGlobalSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureGlobalSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_requiresCompatibleRenderPipelineGlobalSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_requiresCompatibleRenderPipelineGlobalSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_renderPipelineType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderPipelineType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_renderingLayerMaskNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingLayerMaskNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_prefixedRenderingLayerMaskNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_prefixedRenderingLayerMaskNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_RenderPipelineAsset) == 0x18, "sizeof(UnityEngine_Rendering_RenderPipelineAsset)");
+
 
 }  // namespace pha::game

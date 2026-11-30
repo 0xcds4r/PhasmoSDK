@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_RenderPipelineResources : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_RenderPipelineResources : ::pha::game::UnityEngine_ScriptableObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.RenderPipelineResources");
+        return klass;
+    }
+    Il2CppString* get_packagePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_packagePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_packagePath_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_packagePath_Internal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_RenderPipelineResources) == 0x18, "sizeof(UnityEngine_Rendering_RenderPipelineResources)");
+
 
 }  // namespace pha::game

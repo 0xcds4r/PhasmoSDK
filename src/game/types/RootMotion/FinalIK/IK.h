@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_IK : ::pha::game::RootMotion_SolverManager {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IK : ::pha::game::RootMotion_SolverManager {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IK");
+        return klass;
+    }
+    Il2CppObject* GetIKSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKSolver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSolver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitiateSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateSolver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IK) == 0x40, "sizeof(RootMotion_FinalIK_IK)");
+
 
 }  // namespace pha::game

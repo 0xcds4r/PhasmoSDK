@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,161 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_StringBuilder;
-struct UnityEngine_InputSystem_InputActionAsset;
-struct UnityEngine_XR_XRInputSubsystem;
-
-struct alignas(8) VIVE_OpenXR_VIVERig : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Text_StringBuilder* m_sb;  // 0x20
-    ::pha::unity::GameObject* m_CameraOffset;  // 0x28
-    ::pha::unity::GameObject* m_CameraObject;  // 0x30
-    int32_t m_TrackingOriginEx;  // 0x38
-    int32_t m_TrackingOrigin;  // 0x3c
-    ::pha::unity::Vector3 cameraPosOffset;  // 0x40
+#pragma pack(push, 1)
+struct VIVE_OpenXR_VIVERig : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_sb;  // 0x20
+    Il2CppObject* m_CameraOffset;  // 0x28
+    Il2CppObject* m_CameraObject;  // 0x30
+    Il2CppObject* m_TrackingOriginEx;  // 0x38
+    Il2CppObject* m_TrackingOrigin() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    Il2CppObject* cameraPosOffset;  // 0x40
+    uint8_t _pad_0x48[0x4];
     float m_CameraYOffset;  // 0x4c
-    ::pha::game::UnityEngine_InputSystem_InputActionAsset* m_ActionAsset;  // 0x50
+    Il2CppObject* m_ActionAsset;  // 0x50
     float m_LastRecenteredTime;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::game::UnityEngine_XR_XRInputSubsystem* m_InputSystem;  // 0x60
+    Il2CppObject* m_InputSystem;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.VIVERig");
+        return klass;
+    }
+    Il2CppObject* get_sb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void DEBUG(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CameraOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CameraOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CameraOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CameraOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CameraObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CameraObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CameraObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CameraObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_TrackingOrigin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TrackingOrigin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_TrackingOrigin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TrackingOrigin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_CameraYOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CameraYOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_CameraYOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CameraYOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_actionAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_actionAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_actionAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_actionAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TrackingOriginUpdated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrackingOriginUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateInputSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInputSystem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_VIVERig) == 0x68, "sizeof(VIVE_OpenXR_VIVERig)");
+static_assert(offsetof(VIVE_OpenXR_VIVERig, m_sb) == 0x20, "VIVE_OpenXR_VIVERig.m_sb");
+static_assert(offsetof(VIVE_OpenXR_VIVERig, m_CameraOffset) == 0x28, "VIVE_OpenXR_VIVERig.m_CameraOffset");
+static_assert(offsetof(VIVE_OpenXR_VIVERig, m_CameraObject) == 0x30, "VIVE_OpenXR_VIVERig.m_CameraObject");
+static_assert(offsetof(VIVE_OpenXR_VIVERig, m_TrackingOriginEx) == 0x38, "VIVE_OpenXR_VIVERig.m_TrackingOriginEx");
+static_assert(offsetof(VIVE_OpenXR_VIVERig, cameraPosOffset) == 0x40, "VIVE_OpenXR_VIVERig.cameraPosOffset");
+static_assert(offsetof(VIVE_OpenXR_VIVERig, m_CameraYOffset) == 0x4c, "VIVE_OpenXR_VIVERig.m_CameraYOffset");
+static_assert(offsetof(VIVE_OpenXR_VIVERig, m_ActionAsset) == 0x50, "VIVE_OpenXR_VIVERig.m_ActionAsset");
+static_assert(offsetof(VIVE_OpenXR_VIVERig, m_LastRecenteredTime) == 0x58, "VIVE_OpenXR_VIVERig.m_LastRecenteredTime");
+static_assert(offsetof(VIVE_OpenXR_VIVERig, m_InputSystem) == 0x60, "VIVE_OpenXR_VIVERig.m_InputSystem");
 
 }  // namespace pha::game

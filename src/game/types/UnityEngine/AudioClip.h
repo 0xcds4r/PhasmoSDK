@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/UnityEngine/Audio/AudioResource.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,14 +30,246 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioClip_PCMReaderCallback;
-struct UnityEngine_AudioClip_PCMSetPositionCallback;
+struct AudioClip_PCMReaderCallback;
+struct AudioClip_PCMSetPositionCallback;
 
-struct alignas(8) UnityEngine_AudioClip : ::pha::unity::Object {
-    ::pha::game::UnityEngine_AudioClip_PCMReaderCallback* m_PCMReaderCallback;  // 0x18
-    ::pha::game::UnityEngine_AudioClip_PCMSetPositionCallback* m_PCMSetPositionCallback;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_AudioClip : ::pha::game::UnityEngine_Audio_AudioResource {
+    uint8_t _pad_0x10[0x8];
+    ::pha::game::AudioClip_PCMReaderCallback* m_PCMReaderCallback;  // 0x18
+    ::pha::game::AudioClip_PCMSetPositionCallback* m_PCMSetPositionCallback;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AudioClip");
+        return klass;
+    }
+    static bool GetData(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool SetData(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppObject* Construct_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Construct_Internal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* GetName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void CreateUserSound(Il2CppString* a0, int32_t a1, int32_t a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUserSound", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    float get_length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_samples() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_samples", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_channels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_channels", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_frequency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_frequency", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool LoadAudioData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadAudioData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_loadState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loadState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool GetData(float a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool SetData(float a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static Il2CppObject* Create(Il2CppString* a0, int32_t a1, int32_t a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* Create(Il2CppString* a0, int32_t a1, int32_t a2, int32_t a3, bool a4, ::pha::game::AudioClip_PCMReaderCallback* a5, ::pha::game::AudioClip_PCMSetPositionCallback* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    void add_m_PCMReaderCallback(::pha::game::AudioClip_PCMReaderCallback* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_m_PCMReaderCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_m_PCMReaderCallback(::pha::game::AudioClip_PCMReaderCallback* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_m_PCMReaderCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_m_PCMSetPositionCallback(::pha::game::AudioClip_PCMSetPositionCallback* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_m_PCMSetPositionCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_m_PCMSetPositionCallback(::pha::game::AudioClip_PCMSetPositionCallback* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_m_PCMSetPositionCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokePCMReaderCallback_Internal(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokePCMReaderCallback_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokePCMSetPositionCallback_Internal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokePCMSetPositionCallback_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool GetData_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetData_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool SetData_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetData_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppObject* Construct_Internal_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Construct_Internal_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void GetName_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetName_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CreateUserSound_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUserSound_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static float get_length_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_length_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static int32_t get_samples_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_samples_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t get_channels_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_channels_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t get_frequency_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_frequency_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool LoadAudioData_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadAudioData_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* get_loadState_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loadState_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AudioClip) == 0x28, "sizeof(UnityEngine_AudioClip)");
+static_assert(offsetof(UnityEngine_AudioClip, m_PCMReaderCallback) == 0x18, "UnityEngine_AudioClip.m_PCMReaderCallback");
+static_assert(offsetof(UnityEngine_AudioClip, m_PCMSetPositionCallback) == 0x20, "UnityEngine_AudioClip.m_PCMSetPositionCallback");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,184 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_BatchRendererGroup_OnPerformCulling;
+struct BatchRendererGroup_OnFinishedCulling;
+struct BatchRendererGroup_OnPerformCulling;
 
-struct alignas(8) UnityEngine_Rendering_BatchRendererGroup : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_GroupHandle;  // 0x10
-    ::pha::game::UnityEngine_Rendering_BatchRendererGroup_OnPerformCulling* m_PerformCulling;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_BatchRendererGroup : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_GroupHandle;  // 0x10
+    ::pha::game::BatchRendererGroup_OnPerformCulling* m_PerformCulling;  // 0x18
+    ::pha::game::BatchRendererGroup_OnFinishedCulling* m_FinishedCulling;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BatchRendererGroup");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* AddDrawCommandBatch(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, uint32_t a3, uint32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDrawCommandBatch", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* AddBatch(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBatch", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void RemoveDrawCommandBatch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveDrawCommandBatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveBatch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveBatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterMaterials(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterMaterials", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UnregisterMaterial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterMaterial", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterMeshes(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterMeshes", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UnregisterMesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterMesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetBufferTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBufferTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_BufferTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BufferTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void Destroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Destroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InvokeOnPerformCulling(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnPerformCulling", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void InvokeOnFinishedCulling(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnFinishedCulling", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool OcclusionTestAABB(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OcclusionTestAABB", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void AddDrawCommandBatch_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, uint32_t a4, uint32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDrawCommandBatch_Injected", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void RemoveDrawCommandBatch_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveDrawCommandBatch_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RegisterMaterials_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterMaterials_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void UnregisterMaterial_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterMaterial_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RegisterMeshes_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterMeshes_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void UnregisterMesh_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterMesh_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool OcclusionTestAABB_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OcclusionTestAABB_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BatchRendererGroup) == 0x20, "sizeof(UnityEngine_Rendering_BatchRendererGroup)");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererGroup, m_GroupHandle) == 0x10, "UnityEngine_Rendering_BatchRendererGroup.m_GroupHandle");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererGroup, m_PerformCulling) == 0x18, "UnityEngine_Rendering_BatchRendererGroup.m_PerformCulling");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererGroup, m_FinishedCulling) == 0x20, "UnityEngine_Rendering_BatchRendererGroup.m_FinishedCulling");
 
 }  // namespace pha::game

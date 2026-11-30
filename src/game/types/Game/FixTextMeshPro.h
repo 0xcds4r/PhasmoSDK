@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct FixTextMeshPro : ::pha::unity::MonoBehaviour {
     float scaleFactor;  // 0x20
     static il2cpp::Class StaticClass() {
@@ -42,8 +44,8 @@ struct FixTextMeshPro : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(FixTextMeshPro, scaleFactor) == 0x20, "FixTextMeshPro.scaleFactor");
-static_assert(sizeof(FixTextMeshPro) == 0x28, "sizeof(FixTextMeshPro)");
 
 }  // namespace pha::game

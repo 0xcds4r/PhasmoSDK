@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ProfilerStats_Serialization_StatsDataHeader;
-struct System_Collections_Generic_List_StatsDataPayload_;
-
-struct alignas(8) ProfilerStats_Serialization_ProfilerStatsData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::ProfilerStats_Serialization_StatsDataHeader* Header;  // 0x10
-    ::pha::game::System_Collections_Generic_List_StatsDataPayload_* StatsData;  // 0x18
+#pragma pack(push, 1)
+struct ProfilerStats_Serialization_ProfilerStatsData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Header;  // 0x10
+    Il2CppObject* StatsData;  // 0x18
     int32_t FrameCount;  // 0x20
     uint8_t _pad_0x24[0x4];
     double SessionTime;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.ProfilerStatsData");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization_ProfilerStatsData) == 0x30, "sizeof(ProfilerStats_Serialization_ProfilerStatsData)");
+static_assert(offsetof(ProfilerStats_Serialization_ProfilerStatsData, Header) == 0x10, "ProfilerStats_Serialization_ProfilerStatsData.Header");
+static_assert(offsetof(ProfilerStats_Serialization_ProfilerStatsData, StatsData) == 0x18, "ProfilerStats_Serialization_ProfilerStatsData.StatsData");
+static_assert(offsetof(ProfilerStats_Serialization_ProfilerStatsData, FrameCount) == 0x20, "ProfilerStats_Serialization_ProfilerStatsData.FrameCount");
+static_assert(offsetof(ProfilerStats_Serialization_ProfilerStatsData, SessionTime) == 0x28, "ProfilerStats_Serialization_ProfilerStatsData.SessionTime");
 
 }  // namespace pha::game

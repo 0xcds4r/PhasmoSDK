@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_BaseListView;
-
-struct alignas(8) UnityEngine_UIElements_ListViewReorderableDragAndDropController : ::pha::game::UnityEngine_UIElements_BaseReorderableDragAndDropController {
-    ::pha::game::UnityEngine_UIElements_BaseListView* m_ListView;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ListViewReorderableDragAndDropController : ::pha::game::UnityEngine_UIElements_BaseReorderableDragAndDropController {
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* m_ListView;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ListViewReorderableDragAndDropController");
+        return klass;
+    }
+    Il2CppObject* HandleDragAndDrop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleDragAndDrop", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnDrop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ListViewReorderableDragAndDropController) == 0x30, "sizeof(UnityEngine_UIElements_ListViewReorderableDragAndDropController)");
+static_assert(offsetof(UnityEngine_UIElements_ListViewReorderableDragAndDropController, m_ListView) == 0x28, "UnityEngine_UIElements_ListViewReorderableDragAndDropController.m_ListView");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings : ::pha::il2cpp::Il2CppObject {
-    int32_t AOMethod;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::ScreenSpaceAmbientOcclusionSettings_AOMethodOptions AOMethod;  // 0x10
     bool Downsample;  // 0x14
     bool AfterOpaque;  // 0x15
     uint8_t _pad_0x16[0x2];
-    int32_t Source;  // 0x18
-    int32_t NormalSamples;  // 0x1c
+    ::pha::game::ScreenSpaceAmbientOcclusionSettings_DepthSource Source;  // 0x18
+    ::pha::game::ScreenSpaceAmbientOcclusionSettings_NormalQuality NormalSamples;  // 0x1c
     float Intensity;  // 0x20
     float DirectLightingStrength;  // 0x24
     float Radius;  // 0x28
-    int32_t Samples;  // 0x2c
-    int32_t BlurQuality;  // 0x30
+    ::pha::game::ScreenSpaceAmbientOcclusionSettings_AOSampleOption Samples;  // 0x2c
+    ::pha::game::ScreenSpaceAmbientOcclusionSettings_BlurQualityOptions BlurQuality;  // 0x30
     float Falloff;  // 0x34
     int32_t SampleCount;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ScreenSpaceAmbientOcclusionSettings");
+        return klass;
+    }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings) == 0x40, "sizeof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings, AOMethod) == 0x10, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings.AOMethod");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings, Downsample) == 0x14, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings.Downsample");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings, AfterOpaque) == 0x15, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings.AfterOpaque");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings, Source) == 0x18, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings.Source");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings, NormalSamples) == 0x1c, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings.NormalSamples");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings, Intensity) == 0x20, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings.Intensity");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings, DirectLightingStrength) == 0x24, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings.DirectLightingStrength");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings, Radius) == 0x28, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings.Radius");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings, Samples) == 0x2c, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings.Samples");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings, BlurQuality) == 0x30, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings.BlurQuality");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings, Falloff) == 0x34, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings.Falloff");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings, SampleCount) == 0x38, "UnityEngine_Rendering_Universal_ScreenSpaceAmbientOcclusionSettings.SampleCount");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,88 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_ProbeVolumeDebug : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ProbeVolumeDebug : ::pha::il2cpp::Il2CppObject {
     bool drawProbes;  // 0x10
     bool drawBricks;  // 0x11
     bool drawCells;  // 0x12
     bool realtimeSubdivision;  // 0x13
     int32_t subdivisionCellUpdatePerFrame;  // 0x14
     float subdivisionDelayInSeconds;  // 0x18
-    int32_t probeShading;  // 0x1c
-    float probeSize;  // 0x20
+    Il2CppObject* probeShading;  // 0x1c
+    float probeSize() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
     float subdivisionViewCullingDistance;  // 0x24
     float probeCullingDistance;  // 0x28
     int32_t maxSubdivToVisualize;  // 0x2c
     int32_t minSubdivToVisualize;  // 0x30
     float exposureCompensation;  // 0x34
-    bool drawVirtualOffsetPush;  // 0x38
+    bool drawProbeSamplingDebug;  // 0x38
     uint8_t _pad_0x39[0x3];
-    float offsetSize;  // 0x3c
-    bool freezeStreaming;  // 0x40
+    float probeSamplingDebugSize;  // 0x3c
+    bool debugWithSamplingNoise;  // 0x40
     uint8_t _pad_0x41[0x3];
-    int32_t otherStateIndex;  // 0x44
+    uint32_t samplingRenderingLayer;  // 0x44
+    bool drawVirtualOffsetPush;  // 0x48
+    uint8_t _pad_0x49[0x3];
+    float offsetSize;  // 0x4c
+    bool freezeStreaming;  // 0x50
+    bool displayCellStreamingScore;  // 0x51
+    bool displayIndexFragmentation;  // 0x52
+    uint8_t _pad_0x53[0x1];
+    int32_t otherStateIndex;  // 0x54
+    bool verboseStreamingLog;  // 0x58
+    bool debugStreaming;  // 0x59
+    bool autoDrawProbes;  // 0x5a
+    bool isolationProbeDebug;  // 0x5b
+    uint8_t visibleLayers;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProbeVolumeDebug");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetReset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x5d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProbeVolumeDebug) == 0x48, "sizeof(UnityEngine_Rendering_ProbeVolumeDebug)");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, drawProbes) == 0x10, "UnityEngine_Rendering_ProbeVolumeDebug.drawProbes");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, drawBricks) == 0x11, "UnityEngine_Rendering_ProbeVolumeDebug.drawBricks");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, drawCells) == 0x12, "UnityEngine_Rendering_ProbeVolumeDebug.drawCells");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, realtimeSubdivision) == 0x13, "UnityEngine_Rendering_ProbeVolumeDebug.realtimeSubdivision");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, subdivisionCellUpdatePerFrame) == 0x14, "UnityEngine_Rendering_ProbeVolumeDebug.subdivisionCellUpdatePerFrame");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, subdivisionDelayInSeconds) == 0x18, "UnityEngine_Rendering_ProbeVolumeDebug.subdivisionDelayInSeconds");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, probeShading) == 0x1c, "UnityEngine_Rendering_ProbeVolumeDebug.probeShading");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, subdivisionViewCullingDistance) == 0x24, "UnityEngine_Rendering_ProbeVolumeDebug.subdivisionViewCullingDistance");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, probeCullingDistance) == 0x28, "UnityEngine_Rendering_ProbeVolumeDebug.probeCullingDistance");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, maxSubdivToVisualize) == 0x2c, "UnityEngine_Rendering_ProbeVolumeDebug.maxSubdivToVisualize");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, minSubdivToVisualize) == 0x30, "UnityEngine_Rendering_ProbeVolumeDebug.minSubdivToVisualize");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, exposureCompensation) == 0x34, "UnityEngine_Rendering_ProbeVolumeDebug.exposureCompensation");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, drawProbeSamplingDebug) == 0x38, "UnityEngine_Rendering_ProbeVolumeDebug.drawProbeSamplingDebug");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, probeSamplingDebugSize) == 0x3c, "UnityEngine_Rendering_ProbeVolumeDebug.probeSamplingDebugSize");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, debugWithSamplingNoise) == 0x40, "UnityEngine_Rendering_ProbeVolumeDebug.debugWithSamplingNoise");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, samplingRenderingLayer) == 0x44, "UnityEngine_Rendering_ProbeVolumeDebug.samplingRenderingLayer");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, drawVirtualOffsetPush) == 0x48, "UnityEngine_Rendering_ProbeVolumeDebug.drawVirtualOffsetPush");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, offsetSize) == 0x4c, "UnityEngine_Rendering_ProbeVolumeDebug.offsetSize");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, freezeStreaming) == 0x50, "UnityEngine_Rendering_ProbeVolumeDebug.freezeStreaming");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, displayCellStreamingScore) == 0x51, "UnityEngine_Rendering_ProbeVolumeDebug.displayCellStreamingScore");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, displayIndexFragmentation) == 0x52, "UnityEngine_Rendering_ProbeVolumeDebug.displayIndexFragmentation");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, otherStateIndex) == 0x54, "UnityEngine_Rendering_ProbeVolumeDebug.otherStateIndex");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, verboseStreamingLog) == 0x58, "UnityEngine_Rendering_ProbeVolumeDebug.verboseStreamingLog");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, debugStreaming) == 0x59, "UnityEngine_Rendering_ProbeVolumeDebug.debugStreaming");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, autoDrawProbes) == 0x5a, "UnityEngine_Rendering_ProbeVolumeDebug.autoDrawProbes");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, isolationProbeDebug) == 0x5b, "UnityEngine_Rendering_ProbeVolumeDebug.isolationProbeDebug");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeDebug, visibleLayers) == 0x5c, "UnityEngine_Rendering_ProbeVolumeDebug.visibleLayers");
 
 }  // namespace pha::game

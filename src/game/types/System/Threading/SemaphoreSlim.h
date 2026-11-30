@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,150 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_ManualResetEvent;
-struct System_Threading_SemaphoreSlim_TaskNode;
+struct SemaphoreSlim_TaskNode;
 
-struct alignas(8) System_Threading_SemaphoreSlim : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Threading_SemaphoreSlim : ::pha::il2cpp::Il2CppObject {
     int32_t m_currentCount;  // 0x10
     int32_t m_maxCount;  // 0x14
     int32_t m_waitCount;  // 0x18
     uint8_t _pad_0x1c[0x4];
     Il2CppObject* m_lockObj;  // 0x20
-    ::pha::game::System_Threading_ManualResetEvent* m_waitHandle;  // 0x28
-    ::pha::game::System_Threading_SemaphoreSlim_TaskNode* m_asyncHead;  // 0x30
-    ::pha::game::System_Threading_SemaphoreSlim_TaskNode* m_asyncTail;  // 0x38
+    Il2CppObject* m_waitHandle;  // 0x28
+    ::pha::game::SemaphoreSlim_TaskNode* m_asyncHead;  // 0x30
+    ::pha::game::SemaphoreSlim_TaskNode* m_asyncTail;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.SemaphoreSlim");
+        return klass;
+    }
+    void Wait() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Wait", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Wait(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Wait", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Wait(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Wait", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool WaitUntilCountOrTimeout(int32_t a0, uint32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitUntilCountOrTimeout", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    Il2CppObject* WaitAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* WaitAsync(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    ::pha::game::SemaphoreSlim_TaskNode* CreateAndAddAsyncWaiter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAndAddAsyncWaiter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::SemaphoreSlim_TaskNode*>(this);
+    }
+    bool RemoveAsyncWaiter(::pha::game::SemaphoreSlim_TaskNode* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAsyncWaiter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* WaitUntilCountOrTimeoutAsync(::pha::game::SemaphoreSlim_TaskNode* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitUntilCountOrTimeoutAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    int32_t Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Release(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static void QueueWaiterTask(::pha::game::SemaphoreSlim_TaskNode* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueWaiterTask", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void CancellationTokenCanceledEventHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancellationTokenCanceledEventHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void CheckDispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppString* GetResourceString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResourceString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_SemaphoreSlim) == 0x40, "sizeof(System_Threading_SemaphoreSlim)");
+static_assert(offsetof(System_Threading_SemaphoreSlim, m_currentCount) == 0x10, "System_Threading_SemaphoreSlim.m_currentCount");
+static_assert(offsetof(System_Threading_SemaphoreSlim, m_maxCount) == 0x14, "System_Threading_SemaphoreSlim.m_maxCount");
+static_assert(offsetof(System_Threading_SemaphoreSlim, m_waitCount) == 0x18, "System_Threading_SemaphoreSlim.m_waitCount");
+static_assert(offsetof(System_Threading_SemaphoreSlim, m_lockObj) == 0x20, "System_Threading_SemaphoreSlim.m_lockObj");
+static_assert(offsetof(System_Threading_SemaphoreSlim, m_waitHandle) == 0x28, "System_Threading_SemaphoreSlim.m_waitHandle");
+static_assert(offsetof(System_Threading_SemaphoreSlim, m_asyncHead) == 0x30, "System_Threading_SemaphoreSlim.m_asyncHead");
+static_assert(offsetof(System_Threading_SemaphoreSlim, m_asyncTail) == 0x38, "System_Threading_SemaphoreSlim.m_asyncTail");
 
 }  // namespace pha::game

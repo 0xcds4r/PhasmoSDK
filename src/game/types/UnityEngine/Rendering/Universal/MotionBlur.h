@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_ClampedFloatParameter;
-struct UnityEngine_Rendering_Universal_MotionBlurModeParameter;
-struct UnityEngine_Rendering_Universal_MotionBlurQualityParameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_MotionBlur : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_Universal_MotionBlurModeParameter* mode;  // 0x38
-    ::pha::game::UnityEngine_Rendering_Universal_MotionBlurQualityParameter* quality;  // 0x40
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* intensity;  // 0x48
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* clamp;  // 0x50
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_MotionBlur : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* mode;  // 0x38
+    Il2CppObject* quality;  // 0x40
+    Il2CppObject* intensity;  // 0x48
+    Il2CppObject* clamp;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.MotionBlur");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_MotionBlur) == 0x58, "sizeof(UnityEngine_Rendering_Universal_MotionBlur)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionBlur, mode) == 0x38, "UnityEngine_Rendering_Universal_MotionBlur.mode");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionBlur, quality) == 0x40, "UnityEngine_Rendering_Universal_MotionBlur.quality");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionBlur, intensity) == 0x48, "UnityEngine_Rendering_Universal_MotionBlur.intensity");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionBlur, clamp) == 0x50, "UnityEngine_Rendering_Universal_MotionBlur.clamp");
 
 }  // namespace pha::game

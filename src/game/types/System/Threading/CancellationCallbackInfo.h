@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_object_;
-struct System_Threading_CancellationTokenSource;
-struct System_Threading_ExecutionContext;
-
-struct alignas(8) System_Threading_CancellationCallbackInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_object_* Callback;  // 0x10
+#pragma pack(push, 1)
+struct System_Threading_CancellationCallbackInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Callback;  // 0x10
     Il2CppObject* StateForCallback;  // 0x18
-    ::pha::game::System_Threading_ExecutionContext* TargetExecutionContext;  // 0x20
-    ::pha::game::System_Threading_CancellationTokenSource* CancellationTokenSource;  // 0x28
+    Il2CppObject* TargetExecutionContext;  // 0x20
+    Il2CppObject* CancellationTokenSource;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.CancellationCallbackInfo");
+        return klass;
+    }
+    void ExecuteCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCallback", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ExecutionContextCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutionContextCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_CancellationCallbackInfo) == 0x30, "sizeof(System_Threading_CancellationCallbackInfo)");
+static_assert(offsetof(System_Threading_CancellationCallbackInfo, Callback) == 0x10, "System_Threading_CancellationCallbackInfo.Callback");
+static_assert(offsetof(System_Threading_CancellationCallbackInfo, StateForCallback) == 0x18, "System_Threading_CancellationCallbackInfo.StateForCallback");
+static_assert(offsetof(System_Threading_CancellationCallbackInfo, TargetExecutionContext) == 0x20, "System_Threading_CancellationCallbackInfo.TargetExecutionContext");
+static_assert(offsetof(System_Threading_CancellationCallbackInfo, CancellationTokenSource) == 0x28, "System_Threading_CancellationCallbackInfo.CancellationTokenSource");
 
 }  // namespace pha::game

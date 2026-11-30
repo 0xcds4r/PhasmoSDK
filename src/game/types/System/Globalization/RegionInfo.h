@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,175 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_RegionInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Globalization_RegionInfo : ::pha::il2cpp::Il2CppObject {
     int32_t regionId;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::il2cpp::Il2CppString* iso2Name;  // 0x18
-    ::pha::il2cpp::Il2CppString* iso3Name;  // 0x20
-    ::pha::il2cpp::Il2CppString* win3Name;  // 0x28
-    ::pha::il2cpp::Il2CppString* englishName;  // 0x30
-    ::pha::il2cpp::Il2CppString* nativeName;  // 0x38
-    ::pha::il2cpp::Il2CppString* currencySymbol;  // 0x40
-    ::pha::il2cpp::Il2CppString* isoCurrencySymbol;  // 0x48
-    ::pha::il2cpp::Il2CppString* currencyEnglishName;  // 0x50
-    ::pha::il2cpp::Il2CppString* currencyNativeName;  // 0x58
+    Il2CppString* iso2Name;  // 0x18
+    Il2CppString* iso3Name;  // 0x20
+    Il2CppString* win3Name;  // 0x28
+    Il2CppString* englishName;  // 0x30
+    Il2CppString* nativeName;  // 0x38
+    Il2CppString* currencySymbol;  // 0x40
+    Il2CppString* isoCurrencySymbol;  // 0x48
+    Il2CppString* currencyEnglishName;  // 0x50
+    Il2CppString* currencyNativeName;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.RegionInfo");
+        return klass;
+    }
+    static Il2CppObject* get_CurrentRegion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentRegion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool GetByTerritory(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetByTerritory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool construct_internal_region_from_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("construct_internal_region_from_name", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* get_CurrencyEnglishName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrencyEnglishName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_CurrencySymbol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrencySymbol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisplayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_EnglishName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnglishName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_GeoId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GeoId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsMetric() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMetric", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_ISOCurrencySymbol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ISOCurrencySymbol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_NativeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NativeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_CurrencyNativeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrencyNativeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ThreeLetterISORegionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ThreeLetterISORegionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ThreeLetterWindowsRegionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ThreeLetterWindowsRegionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_TwoLetterISORegionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TwoLetterISORegionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static void ClearCachedData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearCachedData", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_RegionInfo) == 0x60, "sizeof(System_Globalization_RegionInfo)");
+static_assert(offsetof(System_Globalization_RegionInfo, regionId) == 0x10, "System_Globalization_RegionInfo.regionId");
+static_assert(offsetof(System_Globalization_RegionInfo, iso2Name) == 0x18, "System_Globalization_RegionInfo.iso2Name");
+static_assert(offsetof(System_Globalization_RegionInfo, iso3Name) == 0x20, "System_Globalization_RegionInfo.iso3Name");
+static_assert(offsetof(System_Globalization_RegionInfo, win3Name) == 0x28, "System_Globalization_RegionInfo.win3Name");
+static_assert(offsetof(System_Globalization_RegionInfo, englishName) == 0x30, "System_Globalization_RegionInfo.englishName");
+static_assert(offsetof(System_Globalization_RegionInfo, nativeName) == 0x38, "System_Globalization_RegionInfo.nativeName");
+static_assert(offsetof(System_Globalization_RegionInfo, currencySymbol) == 0x40, "System_Globalization_RegionInfo.currencySymbol");
+static_assert(offsetof(System_Globalization_RegionInfo, isoCurrencySymbol) == 0x48, "System_Globalization_RegionInfo.isoCurrencySymbol");
+static_assert(offsetof(System_Globalization_RegionInfo, currencyEnglishName) == 0x50, "System_Globalization_RegionInfo.currencyEnglishName");
+static_assert(offsetof(System_Globalization_RegionInfo, currencyNativeName) == 0x58, "System_Globalization_RegionInfo.currencyNativeName");
 
 }  // namespace pha::game

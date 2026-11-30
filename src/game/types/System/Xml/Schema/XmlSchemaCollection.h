@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,115 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Threading_ReaderWriterLock;
-struct System_Xml_Schema_SchemaNames;
-struct System_Xml_Schema_ValidationEventHandler;
-struct System_Xml_XmlNameTable;
-struct System_Xml_XmlResolver;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaCollection : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Hashtable* collection;  // 0x10
-    ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x18
-    ::pha::game::System_Xml_Schema_SchemaNames* schemaNames;  // 0x20
-    ::pha::game::System_Threading_ReaderWriterLock* wLock;  // 0x28
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaCollection : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* collection;  // 0x10
+    Il2CppObject* nameTable;  // 0x18
+    Il2CppObject* schemaNames;  // 0x20
+    Il2CppObject* wLock;  // 0x28
     int32_t timeout;  // 0x30
     bool isThreadSafe;  // 0x34
     uint8_t _pad_0x35[0x3];
-    ::pha::game::System_Xml_Schema_ValidationEventHandler* validationEventHandler;  // 0x38
-    ::pha::game::System_Xml_XmlResolver* xmlResolver;  // 0x40
+    Il2CppObject* validationEventHandler;  // 0x38
+    Il2CppObject* xmlResolver;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaCollection");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_NameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_XmlResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_XmlResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetSchemaInfo(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSchemaInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetSchemaNames(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSchemaNames", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Add(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* Add(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void Add(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_EventHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EventHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_EventHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EventHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaCollection) == 0x48, "sizeof(System_Xml_Schema_XmlSchemaCollection)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaCollection, collection) == 0x10, "System_Xml_Schema_XmlSchemaCollection.collection");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaCollection, nameTable) == 0x18, "System_Xml_Schema_XmlSchemaCollection.nameTable");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaCollection, schemaNames) == 0x20, "System_Xml_Schema_XmlSchemaCollection.schemaNames");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaCollection, wLock) == 0x28, "System_Xml_Schema_XmlSchemaCollection.wLock");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaCollection, timeout) == 0x30, "System_Xml_Schema_XmlSchemaCollection.timeout");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaCollection, isThreadSafe) == 0x34, "System_Xml_Schema_XmlSchemaCollection.isThreadSafe");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaCollection, validationEventHandler) == 0x38, "System_Xml_Schema_XmlSchemaCollection.validationEventHandler");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaCollection, xmlResolver) == 0x40, "System_Xml_Schema_XmlSchemaCollection.xmlResolver");
 
 }  // namespace pha::game

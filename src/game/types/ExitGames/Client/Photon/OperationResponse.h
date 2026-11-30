@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_ParameterDictionary;
-
-struct alignas(8) ExitGames_Client_Photon_OperationResponse : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_OperationResponse : ::pha::il2cpp::Il2CppObject {
     uint8_t OperationCode;  // 0x10
     uint8_t _pad_0x11[0x1];
     int16_t ReturnCode;  // 0x12
     uint8_t _pad_0x14[0x4];
-    ::pha::il2cpp::Il2CppString* DebugMessage;  // 0x18
-    ::pha::game::ExitGames_Client_Photon_ParameterDictionary* Parameters;  // 0x20
+    Il2CppString* DebugMessage;  // 0x18
+    Il2CppObject* Parameters;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.OperationResponse");
+        return klass;
+    }
+    Il2CppObject* get_Item(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToStringFull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToStringFull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_OperationResponse) == 0x28, "sizeof(ExitGames_Client_Photon_OperationResponse)");
+static_assert(offsetof(ExitGames_Client_Photon_OperationResponse, OperationCode) == 0x10, "ExitGames_Client_Photon_OperationResponse.OperationCode");
+static_assert(offsetof(ExitGames_Client_Photon_OperationResponse, ReturnCode) == 0x12, "ExitGames_Client_Photon_OperationResponse.ReturnCode");
+static_assert(offsetof(ExitGames_Client_Photon_OperationResponse, DebugMessage) == 0x18, "ExitGames_Client_Photon_OperationResponse.DebugMessage");
+static_assert(offsetof(ExitGames_Client_Photon_OperationResponse, Parameters) == 0x20, "ExitGames_Client_Photon_OperationResponse.Parameters");
 
 }  // namespace pha::game

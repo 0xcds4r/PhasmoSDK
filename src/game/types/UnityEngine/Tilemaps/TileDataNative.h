@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Tilemaps_TileDataNative : ::pha::il2cpp::Il2CppObject {
-    int32_t m_Sprite;  // 0x10
-    ::pha::unity::Color m_Color;  // 0x14
-    ::pha::unity::Matrix4x4 m_Transform;  // 0x24
-    int32_t m_GameObject;  // 0x64
-    int32_t m_Flags;  // 0x68
-    int32_t m_ColliderType;  // 0x6c
+#pragma pack(push, 1)
+struct UnityEngine_Tilemaps_TileDataNative {
+    int32_t m_Sprite;  // 0x0
+    Il2CppObject* m_Color;  // 0x4
+    uint8_t _pad_0xc[0x8];
+    Il2CppObject* m_Transform;  // 0x14
+    uint8_t _pad_0x1c[0x38];
+    int32_t m_GameObject;  // 0x54
+    Il2CppObject* m_Flags;  // 0x58
+    ::pha::game::Tile_ColliderType m_ColliderType() const { ::pha::game::Tile_ColliderType value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5c, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Tilemaps.TileDataNative");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Tilemaps_TileDataNative) == 0x70, "sizeof(UnityEngine_Tilemaps_TileDataNative)");
+static_assert(offsetof(UnityEngine_Tilemaps_TileDataNative, m_Sprite) == 0x0, "UnityEngine_Tilemaps_TileDataNative.m_Sprite");
+static_assert(offsetof(UnityEngine_Tilemaps_TileDataNative, m_Color) == 0x4, "UnityEngine_Tilemaps_TileDataNative.m_Color");
+static_assert(offsetof(UnityEngine_Tilemaps_TileDataNative, m_Transform) == 0x14, "UnityEngine_Tilemaps_TileDataNative.m_Transform");
+static_assert(offsetof(UnityEngine_Tilemaps_TileDataNative, m_GameObject) == 0x54, "UnityEngine_Tilemaps_TileDataNative.m_GameObject");
+static_assert(offsetof(UnityEngine_Tilemaps_TileDataNative, m_Flags) == 0x58, "UnityEngine_Tilemaps_TileDataNative.m_Flags");
 
 }  // namespace pha::game

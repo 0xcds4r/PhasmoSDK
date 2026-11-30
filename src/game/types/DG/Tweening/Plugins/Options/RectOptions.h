@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct DG_Tweening_Plugins_Options_RectOptions {
     bool snapping;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.Options.RectOptions");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_Options_RectOptions) == 0x1, "sizeof(DG_Tweening_Plugins_Options_RectOptions)");
+static_assert(offsetof(DG_Tweening_Plugins_Options_RectOptions, snapping) == 0x0, "DG_Tweening_Plugins_Options_RectOptions.snapping");
 
 }  // namespace pha::game

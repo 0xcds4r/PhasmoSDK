@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/RefreshRate.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Resolution : ::pha::il2cpp::Il2CppObject {
-    int32_t m_Width;  // 0x10
-    int32_t m_Height;  // 0x14
-    ::pha::game::UnityEngine_RefreshRate m_RefreshRate;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Resolution {
+    int32_t m_Width;  // 0x0
+    int32_t m_Height;  // 0x4
+    Il2CppObject* m_RefreshRate;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Resolution");
+        return klass;
+    }
+    int32_t get_width() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_width", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_height() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_height", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_refreshRateRatio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_refreshRateRatio", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_refreshRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_refreshRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Resolution) == 0x20, "sizeof(UnityEngine_Resolution)");
+static_assert(offsetof(UnityEngine_Resolution, m_Width) == 0x0, "UnityEngine_Resolution.m_Width");
+static_assert(offsetof(UnityEngine_Resolution, m_Height) == 0x4, "UnityEngine_Resolution.m_Height");
+static_assert(offsetof(UnityEngine_Resolution, m_RefreshRate) == 0x8, "UnityEngine_Resolution.m_RefreshRate");
 
 }  // namespace pha::game

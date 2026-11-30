@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TextCore_Text_LinkInfo : ::pha::il2cpp::Il2CppObject {
-    int32_t hashCode;  // 0x10
-    int32_t linkIdFirstCharacterIndex;  // 0x14
-    int32_t linkIdLength;  // 0x18
-    int32_t linkTextfirstCharacterIndex;  // 0x1c
-    int32_t linkTextLength;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    Il2CppArray<char16_t>* linkId;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_LinkIdString;  // 0x30
-    ::pha::il2cpp::Il2CppString* m_LinkTextString;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_LinkInfo {
+    int32_t hashCode;  // 0x0
+    int32_t linkIdFirstCharacterIndex;  // 0x4
+    int32_t linkIdLength;  // 0x8
+    int32_t linkTextfirstCharacterIndex;  // 0xc
+    int32_t linkTextLength;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    char16_t linkId;  // 0x18
+    uint8_t _pad_0x1a[0x6];
+    Il2CppString* m_LinkIdString;  // 0x20
+    Il2CppString* m_LinkTextString;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.LinkInfo");
+        return klass;
+    }
+    void SetLinkId(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLinkId", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppString* GetLinkText(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLinkText", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetLinkId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLinkId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_LinkInfo) == 0x40, "sizeof(UnityEngine_TextCore_Text_LinkInfo)");
+static_assert(offsetof(UnityEngine_TextCore_Text_LinkInfo, hashCode) == 0x0, "UnityEngine_TextCore_Text_LinkInfo.hashCode");
+static_assert(offsetof(UnityEngine_TextCore_Text_LinkInfo, linkIdFirstCharacterIndex) == 0x4, "UnityEngine_TextCore_Text_LinkInfo.linkIdFirstCharacterIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_LinkInfo, linkIdLength) == 0x8, "UnityEngine_TextCore_Text_LinkInfo.linkIdLength");
+static_assert(offsetof(UnityEngine_TextCore_Text_LinkInfo, linkTextfirstCharacterIndex) == 0xc, "UnityEngine_TextCore_Text_LinkInfo.linkTextfirstCharacterIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_LinkInfo, linkTextLength) == 0x10, "UnityEngine_TextCore_Text_LinkInfo.linkTextLength");
+static_assert(offsetof(UnityEngine_TextCore_Text_LinkInfo, linkId) == 0x18, "UnityEngine_TextCore_Text_LinkInfo.linkId");
+static_assert(offsetof(UnityEngine_TextCore_Text_LinkInfo, m_LinkIdString) == 0x20, "UnityEngine_TextCore_Text_LinkInfo.m_LinkIdString");
+static_assert(offsetof(UnityEngine_TextCore_Text_LinkInfo, m_LinkTextString) == 0x28, "UnityEngine_TextCore_Text_LinkInfo.m_LinkTextString");
 
 }  // namespace pha::game

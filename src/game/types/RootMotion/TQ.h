@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_TQ : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 t;  // 0x10
-    ::pha::unity::Quaternion q;  // 0x1c
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct RootMotion_TQ : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* t;  // 0x10
+    uint8_t _pad_0x18[0x4];
+    Il2CppObject* q;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.TQ");
+        return klass;
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_TQ) == 0x30, "sizeof(RootMotion_TQ)");
+static_assert(offsetof(RootMotion_TQ, t) == 0x10, "RootMotion_TQ.t");
+static_assert(offsetof(RootMotion_TQ, q) == 0x1c, "RootMotion_TQ.q");
 
 }  // namespace pha::game

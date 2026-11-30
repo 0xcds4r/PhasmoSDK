@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputActionProperty.h"
 #include "game/types/UnityEngine/XR/Interaction/Toolkit/ContinuousTurnProviderBase.h"
 
 namespace pha::game {
@@ -30,11 +30,75 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_ActionBasedContinuousTurnProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_ContinuousTurnProviderBase {
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_LeftHandTurnAction;  // 0x50
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_RightHandTurnAction;  // 0x68
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_ActionBasedContinuousTurnProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_ContinuousTurnProviderBase {
+    Il2CppObject* m_LeftHandTurnAction;  // 0xa0
+    uint8_t _pad_0xa8[0x10];
+    Il2CppObject* m_RightHandTurnAction;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.ActionBasedContinuousTurnProvider");
+        return klass;
+    }
+    Il2CppObject* get_leftHandTurnAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftHandTurnAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftHandTurnAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftHandTurnAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightHandTurnAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightHandTurnAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightHandTurnAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightHandTurnAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetInputActionProperty(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInputActionProperty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_ActionBasedContinuousTurnProvider) == 0x80, "sizeof(UnityEngine_XR_Interaction_Toolkit_ActionBasedContinuousTurnProvider)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedContinuousTurnProvider, m_LeftHandTurnAction) == 0xa0, "UnityEngine_XR_Interaction_Toolkit_ActionBasedContinuousTurnProvider.m_LeftHandTurnAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedContinuousTurnProvider, m_RightHandTurnAction) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_ActionBasedContinuousTurnProvider.m_RightHandTurnAction");
 
 }  // namespace pha::game

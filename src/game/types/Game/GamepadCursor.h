@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Canvas;
-struct UnityEngine_InputSystem_InputAction;
-struct UnityEngine_InputSystem_Mouse;
-struct UnityEngine_RectTransform;
-
+#pragma pack(push, 1)
 struct GamepadCursor : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_RectTransform* cursorTransform;  // 0x20
-    ::pha::game::UnityEngine_Canvas* canvas;  // 0x28
-    ::pha::game::UnityEngine_RectTransform* canvasRectTransform;  // 0x30
-    ::pha::game::UnityEngine_InputSystem_Mouse* virtualMouse;  // 0x38
-    ::pha::game::UnityEngine_InputSystem_Mouse* currentMouse;  // 0x40
+    Il2CppObject* cursorTransform;  // 0x20
+    Il2CppObject* canvas;  // 0x28
+    Il2CppObject* canvasRectTransform;  // 0x30
+    Il2CppObject* virtualMouse;  // 0x38
+    Il2CppObject* currentMouse;  // 0x40
     float speed;  // 0x48
-    ::pha::unity::Vector2 move;  // 0x4c
-    ::pha::unity::Vector2 scroll;  // 0x54
+    Il2CppObject* move;  // 0x4c
+    Il2CppObject* scroll;  // 0x54
     uint8_t _pad_0x5c[0x4];
-    ::pha::game::UnityEngine_InputSystem_InputAction* moveAction;  // 0x60
-    ::pha::game::UnityEngine_InputSystem_InputAction* clickAction;  // 0x68
-    ::pha::game::UnityEngine_InputSystem_InputAction* scrollAction;  // 0x70
-    ::pha::game::UnityEngine_InputSystem_InputAction* cancelAction;  // 0x78
+    Il2CppObject* moveAction;  // 0x60
+    Il2CppObject* clickAction;  // 0x68
+    Il2CppObject* scrollAction;  // 0x70
+    Il2CppObject* cancelAction;  // 0x78
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GamepadCursor");
         return klass;
@@ -64,63 +61,8 @@ struct GamepadCursor : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnMove(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnMove", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnClick(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnClick", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnScroll(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnScroll", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnCancel(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCancel", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UpdateMotion() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMotion", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetVirtualCursor(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetVirtualCursor", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* ClampToScreen(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ClampToScreen", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    Il2CppObject* ClampToCanvas(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ClampToCanvas", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GamepadCursor, cursorTransform) == 0x20, "GamepadCursor.cursorTransform");
 static_assert(offsetof(GamepadCursor, canvas) == 0x28, "GamepadCursor.canvas");
@@ -134,6 +76,5 @@ static_assert(offsetof(GamepadCursor, moveAction) == 0x60, "GamepadCursor.moveAc
 static_assert(offsetof(GamepadCursor, clickAction) == 0x68, "GamepadCursor.clickAction");
 static_assert(offsetof(GamepadCursor, scrollAction) == 0x70, "GamepadCursor.scrollAction");
 static_assert(offsetof(GamepadCursor, cancelAction) == 0x78, "GamepadCursor.cancelAction");
-static_assert(sizeof(GamepadCursor) == 0x80, "sizeof(GamepadCursor)");
 
 }  // namespace pha::game

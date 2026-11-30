@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,222 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_FocusController_FocusedElement_;
-struct UnityEngine_UIElements_Focusable;
-struct UnityEngine_UIElements_IFocusRing;
-struct UnityEngine_UIElements_TextElement;
-
-struct alignas(8) UnityEngine_UIElements_FocusController : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_IFocusRing* _focusRing_k__BackingField;  // 0x10
-    ::pha::game::UnityEngine_UIElements_TextElement* m_SelectedTextElement;  // 0x18
-    ::pha::game::System_Collections_Generic_List_FocusController_FocusedElement_* m_FocusedElements;  // 0x20
-    ::pha::game::UnityEngine_UIElements_Focusable* m_LastFocusedElement;  // 0x28
-    ::pha::game::UnityEngine_UIElements_Focusable* m_LastPendingFocusedElement;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_FocusController : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* m_SelectedTextElement;  // 0x18
+    Il2CppObject* m_FocusedElements;  // 0x20
+    Il2CppObject* m_LastFocusedElement;  // 0x28
+    Il2CppObject* m_LastPendingFocusedElement;  // 0x30
     int32_t m_PendingFocusCount;  // 0x38
-    int32_t _imguiKeyboardControl_k__BackingField;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.FocusController");
+        return klass;
+    }
+    Il2CppObject* get_focusRing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_focusRing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectedTextElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectedTextElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_focusedElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_focusedElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void IgnoreEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IgnoreEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsFocused(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFocused", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetRetargetedFocusedElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRetargetedFocusedElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetLeafFocusedElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeafFocusedElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsLocalElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLocalElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsPendingFocus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPendingFocus", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SetFocusToLastFocusedElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFocusToLastFocusedElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BlurLastFocusedElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlurLastFocusedElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoFocusChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoFocusChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessPendingFocusChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessPendingFocusChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void GetFocusTargets(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFocusTargets", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppObject* FocusNextInDirection(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FocusNextInDirection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void AboutToReleaseFocus(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AboutToReleaseFocus", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void ReleaseFocus(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseFocus", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void AboutToGrabFocus(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AboutToGrabFocus", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void GrabFocus(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabFocus", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Blur(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blur", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SwitchFocus(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchFocus", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SwitchFocus(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchFocus", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SwitchFocusOnEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchFocusOnEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReevaluateFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReevaluateFocus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool GetFocusableParentForPointerEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFocusableParentForPointerEvent", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    int32_t get_imguiKeyboardControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_imguiKeyboardControl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_imguiKeyboardControl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_imguiKeyboardControl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SyncIMGUIFocus(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncIMGUIFocus", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_FocusController) == 0x40, "sizeof(UnityEngine_UIElements_FocusController)");
+static_assert(offsetof(UnityEngine_UIElements_FocusController, m_SelectedTextElement) == 0x18, "UnityEngine_UIElements_FocusController.m_SelectedTextElement");
+static_assert(offsetof(UnityEngine_UIElements_FocusController, m_FocusedElements) == 0x20, "UnityEngine_UIElements_FocusController.m_FocusedElements");
+static_assert(offsetof(UnityEngine_UIElements_FocusController, m_LastFocusedElement) == 0x28, "UnityEngine_UIElements_FocusController.m_LastFocusedElement");
+static_assert(offsetof(UnityEngine_UIElements_FocusController, m_LastPendingFocusedElement) == 0x30, "UnityEngine_UIElements_FocusController.m_LastPendingFocusedElement");
+static_assert(offsetof(UnityEngine_UIElements_FocusController, m_PendingFocusCount) == 0x38, "UnityEngine_UIElements_FocusController.m_PendingFocusCount");
 
 }  // namespace pha::game

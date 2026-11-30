@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_Demos_PlatformRotator : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_Demos_PlatformRotator : ::pha::unity::MonoBehaviour {
     float maxAngle;  // 0x20
     float switchRotationTime;  // 0x24
     float random;  // 0x28
     float rotationSpeed;  // 0x2c
-    ::pha::unity::Vector3 movePosition;  // 0x30
+    Il2CppObject* movePosition;  // 0x30
+    uint8_t _pad_0x38[0x4];
     float moveSpeed;  // 0x3c
     int32_t characterLayer;  // 0x40
-    ::pha::unity::Quaternion defaultRotation;  // 0x44
-    ::pha::unity::Quaternion targetRotation;  // 0x54
-    ::pha::unity::Vector3 targetPosition;  // 0x64
-    ::pha::unity::Vector3 velocity;  // 0x70
-    uint8_t _pad_0x7c[0x4];
-    ::pha::unity::Rigidbody* r;  // 0x80
+    Il2CppObject* defaultRotation;  // 0x44
+    uint8_t _pad_0x4c[0x8];
+    Il2CppObject* targetRotation;  // 0x54
+    uint8_t _pad_0x5c[0x8];
+    Il2CppObject* targetPosition;  // 0x64
+    uint8_t _pad_0x6c[0x4];
+    Il2CppObject* velocity;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    Il2CppObject* r;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.PlatformRotator");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SwitchRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnCollisionEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCollisionExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_PlatformRotator) == 0x88, "sizeof(RootMotion_Demos_PlatformRotator)");
+static_assert(offsetof(RootMotion_Demos_PlatformRotator, maxAngle) == 0x20, "RootMotion_Demos_PlatformRotator.maxAngle");
+static_assert(offsetof(RootMotion_Demos_PlatformRotator, switchRotationTime) == 0x24, "RootMotion_Demos_PlatformRotator.switchRotationTime");
+static_assert(offsetof(RootMotion_Demos_PlatformRotator, random) == 0x28, "RootMotion_Demos_PlatformRotator.random");
+static_assert(offsetof(RootMotion_Demos_PlatformRotator, rotationSpeed) == 0x2c, "RootMotion_Demos_PlatformRotator.rotationSpeed");
+static_assert(offsetof(RootMotion_Demos_PlatformRotator, movePosition) == 0x30, "RootMotion_Demos_PlatformRotator.movePosition");
+static_assert(offsetof(RootMotion_Demos_PlatformRotator, moveSpeed) == 0x3c, "RootMotion_Demos_PlatformRotator.moveSpeed");
+static_assert(offsetof(RootMotion_Demos_PlatformRotator, characterLayer) == 0x40, "RootMotion_Demos_PlatformRotator.characterLayer");
+static_assert(offsetof(RootMotion_Demos_PlatformRotator, defaultRotation) == 0x44, "RootMotion_Demos_PlatformRotator.defaultRotation");
+static_assert(offsetof(RootMotion_Demos_PlatformRotator, targetRotation) == 0x54, "RootMotion_Demos_PlatformRotator.targetRotation");
+static_assert(offsetof(RootMotion_Demos_PlatformRotator, targetPosition) == 0x64, "RootMotion_Demos_PlatformRotator.targetPosition");
+static_assert(offsetof(RootMotion_Demos_PlatformRotator, velocity) == 0x70, "RootMotion_Demos_PlatformRotator.velocity");
+static_assert(offsetof(RootMotion_Demos_PlatformRotator, r) == 0x80, "RootMotion_Demos_PlatformRotator.r");
 
 }  // namespace pha::game

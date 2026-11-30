@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,42 +30,264 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
-struct System_Net_ICredentials;
-struct System_Net_IWebProxy;
-struct System_Net_LazyAsyncResult;
-struct System_Net_WebHeaderCollection;
-struct System_Net_WebResponse;
-struct System_Threading_ManualResetEvent;
-struct System_Uri;
+struct Stream;
 
-struct alignas(8) System_Net_FileWebRequest : ::pha::game::System_Net_WebRequest {
-    ::pha::il2cpp::Il2CppString* m_connectionGroupName;  // 0x38
+#pragma pack(push, 1)
+struct System_Net_FileWebRequest : ::pha::game::System_Net_WebRequest {
+    Il2CppString* m_connectionGroupName;  // 0x38
     int64_t m_contentLength;  // 0x40
-    ::pha::game::System_Net_ICredentials* m_credentials;  // 0x48
-    int32_t m_fileAccess;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::game::System_Net_WebHeaderCollection* m_headers;  // 0x58
-    ::pha::il2cpp::Il2CppString* m_method;  // 0x60
-    ::pha::game::System_Net_IWebProxy* m_proxy;  // 0x68
-    ::pha::game::System_Threading_ManualResetEvent* m_readerEvent;  // 0x70
-    bool m_readPending;  // 0x78
-    uint8_t _pad_0x79[0x7];
-    ::pha::game::System_Net_WebResponse* m_response;  // 0x80
-    ::pha::game::System_IO_Stream* m_stream;  // 0x88
-    bool m_syncHint;  // 0x90
-    uint8_t _pad_0x91[0x3];
-    int32_t m_timeout;  // 0x94
-    ::pha::game::System_Uri* m_uri;  // 0x98
-    bool m_writePending;  // 0xa0
-    bool m_writing;  // 0xa1
-    uint8_t _pad_0xa2[0x6];
-    ::pha::game::System_Net_LazyAsyncResult* m_WriteAResult;  // 0xa8
-    ::pha::game::System_Net_LazyAsyncResult* m_ReadAResult;  // 0xb0
-    int32_t m_Aborted;  // 0xb8
-    uint8_t _tail_0xbc[0x4];
+    Il2CppObject* m_credentials;  // 0x48
+    Il2CppObject* m_fileAccess;  // 0x50
+    Il2CppObject* m_headers;  // 0x58
+    Il2CppString* m_method;  // 0x60
+    bool m_preauthenticate;  // 0x68
+    uint8_t _pad_0x69[0x7];
+    Il2CppObject* m_proxy;  // 0x70
+    Il2CppObject* m_readerEvent;  // 0x78
+    bool m_readPending;  // 0x80
+    uint8_t _pad_0x81[0x7];
+    Il2CppObject* m_response;  // 0x88
+    ::pha::game::Stream* m_stream;  // 0x90
+    bool m_syncHint;  // 0x98
+    uint8_t _pad_0x99[0x3];
+    int32_t m_timeout;  // 0x9c
+    Il2CppObject* m_uri;  // 0xa0
+    bool m_writePending;  // 0xa8
+    bool m_writing;  // 0xa9
+    uint8_t _pad_0xaa[0x6];
+    Il2CppObject* m_WriteAResult;  // 0xb0
+    Il2CppObject* m_ReadAResult;  // 0xb8
+    int32_t m_Aborted;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.FileWebRequest");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_Aborted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Aborted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ConnectionGroupName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ConnectionGroupName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_ContentLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_ContentLength(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ContentLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ContentType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ContentType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Credentials() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Credentials", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Credentials(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Credentials", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Headers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Headers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Method() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Method", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Method(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Method", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_PreAuthenticate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PreAuthenticate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Proxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Proxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Proxy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Proxy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Timeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Timeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Timeout(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Timeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RequestUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequestUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* BeginGetRequestStream(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginGetRequestStream", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* BeginGetResponse(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginGetResponse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool CanGetRequestStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanGetRequestStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::Stream* EndGetRequestStream(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndGetRequestStream", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this, a0);
+    }
+    Il2CppObject* EndGetResponse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndGetResponse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    ::pha::game::Stream* GetRequestStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequestStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    Il2CppObject* GetResponse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void GetRequestStreamCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequestStreamCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetResponseCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void UnblockReader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnblockReader", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_UseDefaultCredentials() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseDefaultCredentials", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Abort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xc4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_FileWebRequest) == 0xc0, "sizeof(System_Net_FileWebRequest)");
+static_assert(offsetof(System_Net_FileWebRequest, m_connectionGroupName) == 0x38, "System_Net_FileWebRequest.m_connectionGroupName");
+static_assert(offsetof(System_Net_FileWebRequest, m_contentLength) == 0x40, "System_Net_FileWebRequest.m_contentLength");
+static_assert(offsetof(System_Net_FileWebRequest, m_credentials) == 0x48, "System_Net_FileWebRequest.m_credentials");
+static_assert(offsetof(System_Net_FileWebRequest, m_fileAccess) == 0x50, "System_Net_FileWebRequest.m_fileAccess");
+static_assert(offsetof(System_Net_FileWebRequest, m_headers) == 0x58, "System_Net_FileWebRequest.m_headers");
+static_assert(offsetof(System_Net_FileWebRequest, m_method) == 0x60, "System_Net_FileWebRequest.m_method");
+static_assert(offsetof(System_Net_FileWebRequest, m_preauthenticate) == 0x68, "System_Net_FileWebRequest.m_preauthenticate");
+static_assert(offsetof(System_Net_FileWebRequest, m_proxy) == 0x70, "System_Net_FileWebRequest.m_proxy");
+static_assert(offsetof(System_Net_FileWebRequest, m_readerEvent) == 0x78, "System_Net_FileWebRequest.m_readerEvent");
+static_assert(offsetof(System_Net_FileWebRequest, m_readPending) == 0x80, "System_Net_FileWebRequest.m_readPending");
+static_assert(offsetof(System_Net_FileWebRequest, m_response) == 0x88, "System_Net_FileWebRequest.m_response");
+static_assert(offsetof(System_Net_FileWebRequest, m_stream) == 0x90, "System_Net_FileWebRequest.m_stream");
+static_assert(offsetof(System_Net_FileWebRequest, m_syncHint) == 0x98, "System_Net_FileWebRequest.m_syncHint");
+static_assert(offsetof(System_Net_FileWebRequest, m_timeout) == 0x9c, "System_Net_FileWebRequest.m_timeout");
+static_assert(offsetof(System_Net_FileWebRequest, m_uri) == 0xa0, "System_Net_FileWebRequest.m_uri");
+static_assert(offsetof(System_Net_FileWebRequest, m_writePending) == 0xa8, "System_Net_FileWebRequest.m_writePending");
+static_assert(offsetof(System_Net_FileWebRequest, m_writing) == 0xa9, "System_Net_FileWebRequest.m_writing");
+static_assert(offsetof(System_Net_FileWebRequest, m_WriteAResult) == 0xb0, "System_Net_FileWebRequest.m_WriteAResult");
+static_assert(offsetof(System_Net_FileWebRequest, m_ReadAResult) == 0xb8, "System_Net_FileWebRequest.m_ReadAResult");
+static_assert(offsetof(System_Net_FileWebRequest, m_Aborted) == 0xc0, "System_Net_FileWebRequest.m_Aborted");
 
 }  // namespace pha::game

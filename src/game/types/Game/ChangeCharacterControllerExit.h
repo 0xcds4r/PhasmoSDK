@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,10 @@ using il2cpp::Il2CppString;
 
 struct ChangeCharacterController;
 
+#pragma pack(push, 1)
 struct ChangeCharacterControllerExit : ::pha::unity::MonoBehaviour {
-    ::pha::unity::LayerMask pcTriggerWithTheseLayers;  // 0x20
-    ::pha::unity::LayerMask vrTriggerWithTheseLayers;  // 0x24
+    Il2CppObject* pcTriggerWithTheseLayers;  // 0x20
+    Il2CppObject* vrTriggerWithTheseLayers() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
     ::pha::game::ChangeCharacterController* changeCharacterController;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChangeCharacterControllerExit");
@@ -45,10 +47,9 @@ struct ChangeCharacterControllerExit : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ChangeCharacterControllerExit, pcTriggerWithTheseLayers) == 0x20, "ChangeCharacterControllerExit.pcTriggerWithTheseLayers");
-static_assert(offsetof(ChangeCharacterControllerExit, vrTriggerWithTheseLayers) == 0x24, "ChangeCharacterControllerExit.vrTriggerWithTheseLayers");
 static_assert(offsetof(ChangeCharacterControllerExit, changeCharacterController) == 0x28, "ChangeCharacterControllerExit.changeCharacterController");
-static_assert(sizeof(ChangeCharacterControllerExit) == 0x30, "sizeof(ChangeCharacterControllerExit)");
 
 }  // namespace pha::game

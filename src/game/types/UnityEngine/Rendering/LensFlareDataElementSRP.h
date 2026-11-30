@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,64 +28,224 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_Gradient;
-struct UnityEngine_Texture;
-
-struct alignas(8) UnityEngine_Rendering_LensFlareDataElementSRP : ::pha::il2cpp::Il2CppObject {
-    bool visible;  // 0x10
-    uint8_t _pad_0x11[0x3];
-    float position;  // 0x14
-    ::pha::unity::Vector2 positionOffset;  // 0x18
-    float angularOffset;  // 0x20
-    ::pha::unity::Vector2 translationScale;  // 0x24
-    float m_LocalIntensity;  // 0x2c
-    ::pha::game::UnityEngine_Texture* lensFlareTexture;  // 0x30
-    float uniformScale;  // 0x38
-    ::pha::unity::Vector2 sizeXY;  // 0x3c
-    bool allowMultipleElement;  // 0x44
-    uint8_t _pad_0x45[0x3];
-    int32_t m_Count;  // 0x48
-    bool preserveAspectRatio;  // 0x4c
-    uint8_t _pad_0x4d[0x3];
-    float rotation;  // 0x50
-    ::pha::unity::Color tint;  // 0x54
-    int32_t blendMode;  // 0x64
-    bool autoRotate;  // 0x68
-    uint8_t _pad_0x69[0x3];
-    int32_t flareType;  // 0x6c
-    bool modulateByLightColor;  // 0x70
-    bool isFoldOpened;  // 0x71
-    uint8_t _pad_0x72[0x2];
-    int32_t distribution;  // 0x74
-    float lengthSpread;  // 0x78
-    uint8_t _pad_0x7c[0x4];
-    ::pha::game::UnityEngine_AnimationCurve* positionCurve;  // 0x80
-    ::pha::game::UnityEngine_AnimationCurve* scaleCurve;  // 0x88
-    int32_t seed;  // 0x90
-    uint8_t _pad_0x94[0x4];
-    ::pha::game::UnityEngine_Gradient* colorGradient;  // 0x98
-    float m_IntensityVariation;  // 0xa0
-    ::pha::unity::Vector2 positionVariation;  // 0xa4
-    float scaleVariation;  // 0xac
-    float rotationVariation;  // 0xb0
-    bool enableRadialDistortion;  // 0xb4
-    uint8_t _pad_0xb5[0x3];
-    ::pha::unity::Vector2 targetSizeDistortion;  // 0xb8
-    ::pha::game::UnityEngine_AnimationCurve* distortionCurve;  // 0xc0
-    bool distortionRelativeToCenter;  // 0xc8
-    uint8_t _pad_0xc9[0x3];
-    float m_FallOff;  // 0xcc
-    float m_EdgeOffset;  // 0xd0
-    int32_t m_SideCount;  // 0xd4
-    float m_SdfRoundness;  // 0xd8
-    bool inverseSDF;  // 0xdc
-    uint8_t _pad_0xdd[0x3];
-    float uniformAngle;  // 0xe0
-    uint8_t _pad_0xe4[0x4];
-    ::pha::game::UnityEngine_AnimationCurve* uniformAngleCurve;  // 0xe8
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_LensFlareDataElementSRP : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* lensFlareDataSRP;  // 0x10
+    bool visible;  // 0x18
+    uint8_t _pad_0x19[0x3];
+    float position;  // 0x1c
+    Il2CppObject* positionOffset;  // 0x20
+    float angularOffset;  // 0x28
+    Il2CppObject* translationScale;  // 0x2c
+    float ringThickness;  // 0x34
+    float hoopFactor;  // 0x38
+    float noiseAmplitude;  // 0x3c
+    int32_t noiseFrequency;  // 0x40
+    float noiseSpeed;  // 0x44
+    float shapeCutOffSpeed;  // 0x48
+    float shapeCutOffRadius;  // 0x4c
+    float m_LocalIntensity;  // 0x50
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* lensFlareTexture;  // 0x58
+    float uniformScale;  // 0x60
+    Il2CppObject* sizeXY;  // 0x64
+    bool allowMultipleElement;  // 0x6c
+    uint8_t _pad_0x6d[0x3];
+    int32_t m_Count;  // 0x70
+    bool preserveAspectRatio;  // 0x74
+    uint8_t _pad_0x75[0x3];
+    float rotation;  // 0x78
+    Il2CppObject* tintColorType;  // 0x7c
+    Il2CppObject* tint() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x80, sizeof(value)); return value; }
+    uint8_t _pad_0x84[0xc];
+    Il2CppObject* tintGradient;  // 0x90
+    Il2CppObject* blendMode;  // 0x98
+    bool autoRotate() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x9c, sizeof(value)); return value; }
+    Il2CppObject* flareType;  // 0xa0
+    bool modulateByLightColor() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa4, sizeof(value)); return value; }
+    bool isFoldOpened() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa5, sizeof(value)); return value; }
+    Il2CppObject* distribution;  // 0xa8
+    float lengthSpread() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xac, sizeof(value)); return value; }
+    Il2CppObject* positionCurve;  // 0xb0
+    Il2CppObject* scaleCurve;  // 0xb8
+    int32_t seed;  // 0xc0
+    uint8_t _pad_0xc4[0x4];
+    Il2CppObject* colorGradient;  // 0xc8
+    float m_IntensityVariation;  // 0xd0
+    Il2CppObject* positionVariation;  // 0xd4
+    float scaleVariation;  // 0xdc
+    float rotationVariation;  // 0xe0
+    bool enableRadialDistortion;  // 0xe4
+    uint8_t _pad_0xe5[0x3];
+    Il2CppObject* targetSizeDistortion;  // 0xe8
+    Il2CppObject* distortionCurve;  // 0xf0
+    bool distortionRelativeToCenter;  // 0xf8
+    uint8_t _pad_0xf9[0x3];
+    float m_FallOff;  // 0xfc
+    float m_EdgeOffset;  // 0x100
+    int32_t m_SideCount;  // 0x104
+    float m_SdfRoundness;  // 0x108
+    bool inverseSDF;  // 0x10c
+    uint8_t _pad_0x10d[0x3];
+    float uniformAngle;  // 0x110
+    uint8_t _pad_0x114[0x4];
+    Il2CppObject* uniformAngleCurve;  // 0x118
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.LensFlareDataElementSRP");
+        return klass;
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_localIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_localIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_localIntensity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_localIntensity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_count(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_count", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_intensityVariation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intensityVariation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_intensityVariation(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_intensityVariation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fallOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fallOff", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fallOff(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fallOff", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_edgeOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_edgeOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_edgeOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_edgeOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_sideCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sideCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_sideCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sideCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_sdfRoundness() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sdfRoundness", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_sdfRoundness(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sdfRoundness", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_LensFlareDataElementSRP) == 0xf0, "sizeof(UnityEngine_Rendering_LensFlareDataElementSRP)");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, lensFlareDataSRP) == 0x10, "UnityEngine_Rendering_LensFlareDataElementSRP.lensFlareDataSRP");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, visible) == 0x18, "UnityEngine_Rendering_LensFlareDataElementSRP.visible");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, position) == 0x1c, "UnityEngine_Rendering_LensFlareDataElementSRP.position");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, positionOffset) == 0x20, "UnityEngine_Rendering_LensFlareDataElementSRP.positionOffset");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, angularOffset) == 0x28, "UnityEngine_Rendering_LensFlareDataElementSRP.angularOffset");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, translationScale) == 0x2c, "UnityEngine_Rendering_LensFlareDataElementSRP.translationScale");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, ringThickness) == 0x34, "UnityEngine_Rendering_LensFlareDataElementSRP.ringThickness");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, hoopFactor) == 0x38, "UnityEngine_Rendering_LensFlareDataElementSRP.hoopFactor");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, noiseAmplitude) == 0x3c, "UnityEngine_Rendering_LensFlareDataElementSRP.noiseAmplitude");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, noiseFrequency) == 0x40, "UnityEngine_Rendering_LensFlareDataElementSRP.noiseFrequency");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, noiseSpeed) == 0x44, "UnityEngine_Rendering_LensFlareDataElementSRP.noiseSpeed");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, shapeCutOffSpeed) == 0x48, "UnityEngine_Rendering_LensFlareDataElementSRP.shapeCutOffSpeed");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, shapeCutOffRadius) == 0x4c, "UnityEngine_Rendering_LensFlareDataElementSRP.shapeCutOffRadius");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, m_LocalIntensity) == 0x50, "UnityEngine_Rendering_LensFlareDataElementSRP.m_LocalIntensity");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, lensFlareTexture) == 0x58, "UnityEngine_Rendering_LensFlareDataElementSRP.lensFlareTexture");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, uniformScale) == 0x60, "UnityEngine_Rendering_LensFlareDataElementSRP.uniformScale");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, sizeXY) == 0x64, "UnityEngine_Rendering_LensFlareDataElementSRP.sizeXY");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, allowMultipleElement) == 0x6c, "UnityEngine_Rendering_LensFlareDataElementSRP.allowMultipleElement");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, m_Count) == 0x70, "UnityEngine_Rendering_LensFlareDataElementSRP.m_Count");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, preserveAspectRatio) == 0x74, "UnityEngine_Rendering_LensFlareDataElementSRP.preserveAspectRatio");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, rotation) == 0x78, "UnityEngine_Rendering_LensFlareDataElementSRP.rotation");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, tintColorType) == 0x7c, "UnityEngine_Rendering_LensFlareDataElementSRP.tintColorType");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, tintGradient) == 0x90, "UnityEngine_Rendering_LensFlareDataElementSRP.tintGradient");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, blendMode) == 0x98, "UnityEngine_Rendering_LensFlareDataElementSRP.blendMode");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, flareType) == 0xa0, "UnityEngine_Rendering_LensFlareDataElementSRP.flareType");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, distribution) == 0xa8, "UnityEngine_Rendering_LensFlareDataElementSRP.distribution");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, positionCurve) == 0xb0, "UnityEngine_Rendering_LensFlareDataElementSRP.positionCurve");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, scaleCurve) == 0xb8, "UnityEngine_Rendering_LensFlareDataElementSRP.scaleCurve");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, seed) == 0xc0, "UnityEngine_Rendering_LensFlareDataElementSRP.seed");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, colorGradient) == 0xc8, "UnityEngine_Rendering_LensFlareDataElementSRP.colorGradient");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, m_IntensityVariation) == 0xd0, "UnityEngine_Rendering_LensFlareDataElementSRP.m_IntensityVariation");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, positionVariation) == 0xd4, "UnityEngine_Rendering_LensFlareDataElementSRP.positionVariation");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, scaleVariation) == 0xdc, "UnityEngine_Rendering_LensFlareDataElementSRP.scaleVariation");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, rotationVariation) == 0xe0, "UnityEngine_Rendering_LensFlareDataElementSRP.rotationVariation");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, enableRadialDistortion) == 0xe4, "UnityEngine_Rendering_LensFlareDataElementSRP.enableRadialDistortion");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, targetSizeDistortion) == 0xe8, "UnityEngine_Rendering_LensFlareDataElementSRP.targetSizeDistortion");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, distortionCurve) == 0xf0, "UnityEngine_Rendering_LensFlareDataElementSRP.distortionCurve");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, distortionRelativeToCenter) == 0xf8, "UnityEngine_Rendering_LensFlareDataElementSRP.distortionRelativeToCenter");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, m_FallOff) == 0xfc, "UnityEngine_Rendering_LensFlareDataElementSRP.m_FallOff");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, m_EdgeOffset) == 0x100, "UnityEngine_Rendering_LensFlareDataElementSRP.m_EdgeOffset");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, m_SideCount) == 0x104, "UnityEngine_Rendering_LensFlareDataElementSRP.m_SideCount");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, m_SdfRoundness) == 0x108, "UnityEngine_Rendering_LensFlareDataElementSRP.m_SdfRoundness");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, inverseSDF) == 0x10c, "UnityEngine_Rendering_LensFlareDataElementSRP.inverseSDF");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, uniformAngle) == 0x110, "UnityEngine_Rendering_LensFlareDataElementSRP.uniformAngle");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataElementSRP, uniformAngleCurve) == 0x118, "UnityEngine_Rendering_LensFlareDataElementSRP.uniformAngleCurve");
 
 }  // namespace pha::game

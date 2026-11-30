@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_SceneManagement_Nodes_UnloadSceneNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
-    int32_t GetSceneBy;  // 0xb0
-    int32_t SceneBuildIndex;  // 0xb4
-    ::pha::il2cpp::Il2CppString* SceneName;  // 0xb8
+#pragma pack(push, 1)
+struct Doozy_Runtime_SceneManagement_Nodes_UnloadSceneNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
+    uint8_t _pad_0x78[0x38];
+    Il2CppObject* GetSceneBy;  // 0xb0
+    int32_t SceneBuildIndex() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xb4, sizeof(value)); return value; }
+    Il2CppString* SceneName;  // 0xb8
     bool WaitForSceneToUnload;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.SceneManagement.Nodes.UnloadSceneNode");
+        return klass;
+    }
     uint8_t _tail_0xc1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_SceneManagement_Nodes_UnloadSceneNode) == 0xc8, "sizeof(Doozy_Runtime_SceneManagement_Nodes_UnloadSceneNode)");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_Nodes_UnloadSceneNode, GetSceneBy) == 0xb0, "Doozy_Runtime_SceneManagement_Nodes_UnloadSceneNode.GetSceneBy");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_Nodes_UnloadSceneNode, SceneName) == 0xb8, "Doozy_Runtime_SceneManagement_Nodes_UnloadSceneNode.SceneName");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_Nodes_UnloadSceneNode, WaitForSceneToUnload) == 0xc0, "Doozy_Runtime_SceneManagement_Nodes_UnloadSceneNode.WaitForSceneToUnload");
 
 }  // namespace pha::game

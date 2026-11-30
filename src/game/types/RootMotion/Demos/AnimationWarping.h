@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/AnimationWarping/Warp.h"
 #include "game/types/RootMotion/FinalIK/OffsetModifier.h"
 
 namespace pha::game {
@@ -29,18 +31,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_AnimationWarping_Warp;
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_Demos_AnimationWarping : ::pha::game::RootMotion_FinalIK_OffsetModifier {
-    ::pha::game::UnityEngine_Animator* animator;  // 0x38
-    int32_t effectorMode;  // 0x40
+#pragma pack(push, 1)
+struct RootMotion_Demos_AnimationWarping : ::pha::game::RootMotion_FinalIK_OffsetModifier {
+    Il2CppObject* animator;  // 0x38
+    ::pha::game::AnimationWarping_EffectorMode effectorMode;  // 0x40
     uint8_t _pad_0x44[0x4];
-    Il2CppArray<::pha::game::RootMotion_Demos_AnimationWarping_Warp*>* warps;  // 0x48
-    int32_t lastMode;  // 0x50
-    uint8_t _tail_0x54[0x4];
+    ::pha::game::AnimationWarping_Warp warps;  // 0x48
+    ::pha::game::AnimationWarping_EffectorMode lastMode() const { ::pha::game::AnimationWarping_EffectorMode value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.AnimationWarping");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetWarpWeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWarpWeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void OnModifyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnModifyOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_AnimationWarping) == 0x58, "sizeof(RootMotion_Demos_AnimationWarping)");
+static_assert(offsetof(RootMotion_Demos_AnimationWarping, animator) == 0x38, "RootMotion_Demos_AnimationWarping.animator");
+static_assert(offsetof(RootMotion_Demos_AnimationWarping, effectorMode) == 0x40, "RootMotion_Demos_AnimationWarping.effectorMode");
+static_assert(offsetof(RootMotion_Demos_AnimationWarping, warps) == 0x48, "RootMotion_Demos_AnimationWarping.warps");
 
 }  // namespace pha::game

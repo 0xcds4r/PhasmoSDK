@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,177 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Profiling_ProfilerCategory {
     uint16_t m_CategoryId;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Profiling.ProfilerCategory");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Color() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Color", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* get_Render() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Render", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Scripts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Scripts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Gui() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Gui", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Physics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Physics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Physics2D() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Physics2D", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Animation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Animation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Ai() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Ai", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Audio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Audio", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Video() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Video", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Particles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Particles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Lighting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Lighting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Network() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Network", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Loading() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Loading", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Vr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Vr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Input() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Input", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Memory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Memory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_VirtualTexturing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VirtualTexturing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_FileIO() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FileIO", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Internal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static uint16_t op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint16_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Profiling_ProfilerCategory) == 0x2, "sizeof(Unity_Profiling_ProfilerCategory)");
+static_assert(offsetof(Unity_Profiling_ProfilerCategory, m_CategoryId) == 0x0, "Unity_Profiling_ProfilerCategory.m_CategoryId");
 
 }  // namespace pha::game

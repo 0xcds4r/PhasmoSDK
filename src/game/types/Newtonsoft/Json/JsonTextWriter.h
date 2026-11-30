@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,27 +30,343 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_IArrayPool_char_;
-struct Newtonsoft_Json_Utilities_Base64Encoder;
-struct System_IO_TextWriter;
-
-struct alignas(8) Newtonsoft_Json_JsonTextWriter : ::pha::game::Newtonsoft_Json_JsonWriter {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_JsonTextWriter : ::pha::game::Newtonsoft_Json_JsonWriter {
     bool _safeAsync;  // 0x60
     uint8_t _pad_0x61[0x7];
-    ::pha::game::System_IO_TextWriter* _writer;  // 0x68
-    ::pha::game::Newtonsoft_Json_Utilities_Base64Encoder* _base64Encoder;  // 0x70
-    uint16_t _indentChar;  // 0x78
+    Il2CppObject* _writer;  // 0x68
+    Il2CppObject* _base64Encoder;  // 0x70
+    char16_t _indentChar;  // 0x78
     uint8_t _pad_0x7a[0x2];
     int32_t _indentation;  // 0x7c
-    uint16_t _quoteChar;  // 0x80
+    char16_t _quoteChar;  // 0x80
     bool _quoteName;  // 0x82
     uint8_t _pad_0x83[0x5];
-    Il2CppArray<bool>* _charEscapeFlags;  // 0x88
-    Il2CppArray<char16_t>* _writeBuffer;  // 0x90
-    ::pha::game::Newtonsoft_Json_IArrayPool_char_* _arrayPool;  // 0x98
-    Il2CppArray<char16_t>* _indentChars;  // 0xa0
+    bool _charEscapeFlags;  // 0x88
+    uint8_t _pad_0x89[0x7];
+    char16_t _writeBuffer;  // 0x90
+    uint8_t _pad_0x92[0x6];
+    Il2CppObject* _arrayPool;  // 0x98
+    char16_t _indentChars;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.JsonTextWriter");
+        return klass;
+    }
+    Il2CppObject* get_Base64Encoder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Base64Encoder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    char16_t get_QuoteChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QuoteChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CloseBufferAndWriter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseBufferAndWriter", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteStartObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartObject", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteStartArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartArray", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteStartConstructor(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartConstructor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteEnd(::pha::game::JsonToken a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEnd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePropertyName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePropertyName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePropertyName(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePropertyName", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnStringEscapeHandlingChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStringEscapeHandlingChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateCharEscapeFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCharEscapeFlags", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteIndent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteIndent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t SetIndentChars() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIndentChars", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void WriteValueDelimiter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValueDelimiter", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteIndentSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteIndentSpace", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteValueInternal(Il2CppString* a0, ::pha::game::JsonToken a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValueInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNull", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteUndefined() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteUndefined", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteRaw(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRaw", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteEscapedString(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEscapedString", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.UInt32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.Int64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.UInt64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.Double"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.Int16"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.UInt16"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.Byte"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteValue(int8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteValue", {"System.SByte"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteComment(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteComment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnsureWriteBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureWriteBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteIntegerValue(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteIntegerValue", {"System.Int64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteIntegerValue(uint64_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteIntegerValue", {"System.UInt64", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t WriteNumberToBuffer(uint64_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteNumberToBuffer", {"System.UInt64", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void WriteIntegerValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteIntegerValue", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteIntegerValue(uint32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteIntegerValue", {"System.UInt32", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t WriteNumberToBuffer(uint32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteNumberToBuffer", {"System.UInt32", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    uint8_t _tail_0xa2[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_JsonTextWriter) == 0xa8, "sizeof(Newtonsoft_Json_JsonTextWriter)");
+static_assert(offsetof(Newtonsoft_Json_JsonTextWriter, _safeAsync) == 0x60, "Newtonsoft_Json_JsonTextWriter._safeAsync");
+static_assert(offsetof(Newtonsoft_Json_JsonTextWriter, _writer) == 0x68, "Newtonsoft_Json_JsonTextWriter._writer");
+static_assert(offsetof(Newtonsoft_Json_JsonTextWriter, _base64Encoder) == 0x70, "Newtonsoft_Json_JsonTextWriter._base64Encoder");
+static_assert(offsetof(Newtonsoft_Json_JsonTextWriter, _indentChar) == 0x78, "Newtonsoft_Json_JsonTextWriter._indentChar");
+static_assert(offsetof(Newtonsoft_Json_JsonTextWriter, _indentation) == 0x7c, "Newtonsoft_Json_JsonTextWriter._indentation");
+static_assert(offsetof(Newtonsoft_Json_JsonTextWriter, _quoteChar) == 0x80, "Newtonsoft_Json_JsonTextWriter._quoteChar");
+static_assert(offsetof(Newtonsoft_Json_JsonTextWriter, _quoteName) == 0x82, "Newtonsoft_Json_JsonTextWriter._quoteName");
+static_assert(offsetof(Newtonsoft_Json_JsonTextWriter, _charEscapeFlags) == 0x88, "Newtonsoft_Json_JsonTextWriter._charEscapeFlags");
+static_assert(offsetof(Newtonsoft_Json_JsonTextWriter, _writeBuffer) == 0x90, "Newtonsoft_Json_JsonTextWriter._writeBuffer");
+static_assert(offsetof(Newtonsoft_Json_JsonTextWriter, _arrayPool) == 0x98, "Newtonsoft_Json_JsonTextWriter._arrayPool");
+static_assert(offsetof(Newtonsoft_Json_JsonTextWriter, _indentChars) == 0xa0, "Newtonsoft_Json_JsonTextWriter._indentChars");
 
 }  // namespace pha::game

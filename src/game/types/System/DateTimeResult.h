@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-#include "game/types/System/ReadOnlySpan_char_.h"
-#include "game/types/System/TimeSpan.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,30 +28,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_Calendar;
-
-struct alignas(8) System_DateTimeResult : ::pha::il2cpp::Il2CppObject {
-    int32_t Year;  // 0x10
-    int32_t Month;  // 0x14
-    int32_t Day;  // 0x18
-    int32_t Hour;  // 0x1c
-    int32_t Minute;  // 0x20
-    int32_t Second;  // 0x24
-    double fraction;  // 0x28
-    int32_t era;  // 0x30
-    int32_t flags;  // 0x34
-    ::pha::game::System_TimeSpan timeZoneOffset;  // 0x38
-    ::pha::game::System_Globalization_Calendar* calendar;  // 0x40
-    ::pha::game::System_DateTime parsedDate;  // 0x48
-    int32_t failure;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::il2cpp::Il2CppString* failureMessageID;  // 0x58
-    Il2CppObject* failureMessageFormatArgument;  // 0x60
-    ::pha::il2cpp::Il2CppString* failureArgumentName;  // 0x68
-    ::pha::game::System_ReadOnlySpan_char_ originalDateTimeString;  // 0x70
-    ::pha::game::System_ReadOnlySpan_char_ failedFormatSpecifier;  // 0x80
+#pragma pack(push, 1)
+struct System_DateTimeResult {
+    int32_t Year;  // 0x0
+    int32_t Month;  // 0x4
+    int32_t Day;  // 0x8
+    int32_t Hour;  // 0xc
+    int32_t Minute;  // 0x10
+    int32_t Second;  // 0x14
+    double fraction;  // 0x18
+    int32_t era;  // 0x20
+    Il2CppObject* flags;  // 0x24
+    Il2CppObject* timeZoneOffset() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* calendar;  // 0x30
+    Il2CppObject* parsedDate;  // 0x38
+    Il2CppObject* failure;  // 0x40
+    Il2CppString* failureMessageID;  // 0x48
+    Il2CppObject* failureMessageFormatArgument;  // 0x50
+    Il2CppString* failureArgumentName;  // 0x58
+    Il2CppObject* originalDateTimeString;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    Il2CppObject* failedFormatSpecifier;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.DateTimeResult");
+        return klass;
+    }
+    void Init(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetDate(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDate", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetBadFormatSpecifierFailure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBadFormatSpecifierFailure", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetBadFormatSpecifierFailure(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBadFormatSpecifierFailure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetBadDateTimeFailure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBadDateTimeFailure", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetFailure(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFailure", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetFailure(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFailure", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetFailure(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFailure", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_DateTimeResult) == 0x90, "sizeof(System_DateTimeResult)");
+static_assert(offsetof(System_DateTimeResult, Year) == 0x0, "System_DateTimeResult.Year");
+static_assert(offsetof(System_DateTimeResult, Month) == 0x4, "System_DateTimeResult.Month");
+static_assert(offsetof(System_DateTimeResult, Day) == 0x8, "System_DateTimeResult.Day");
+static_assert(offsetof(System_DateTimeResult, Hour) == 0xc, "System_DateTimeResult.Hour");
+static_assert(offsetof(System_DateTimeResult, Minute) == 0x10, "System_DateTimeResult.Minute");
+static_assert(offsetof(System_DateTimeResult, Second) == 0x14, "System_DateTimeResult.Second");
+static_assert(offsetof(System_DateTimeResult, fraction) == 0x18, "System_DateTimeResult.fraction");
+static_assert(offsetof(System_DateTimeResult, era) == 0x20, "System_DateTimeResult.era");
+static_assert(offsetof(System_DateTimeResult, flags) == 0x24, "System_DateTimeResult.flags");
+static_assert(offsetof(System_DateTimeResult, calendar) == 0x30, "System_DateTimeResult.calendar");
+static_assert(offsetof(System_DateTimeResult, parsedDate) == 0x38, "System_DateTimeResult.parsedDate");
+static_assert(offsetof(System_DateTimeResult, failure) == 0x40, "System_DateTimeResult.failure");
+static_assert(offsetof(System_DateTimeResult, failureMessageID) == 0x48, "System_DateTimeResult.failureMessageID");
+static_assert(offsetof(System_DateTimeResult, failureMessageFormatArgument) == 0x50, "System_DateTimeResult.failureMessageFormatArgument");
+static_assert(offsetof(System_DateTimeResult, failureArgumentName) == 0x58, "System_DateTimeResult.failureArgumentName");
+static_assert(offsetof(System_DateTimeResult, originalDateTimeString) == 0x60, "System_DateTimeResult.originalDateTimeString");
+static_assert(offsetof(System_DateTimeResult, failedFormatSpecifier) == 0x70, "System_DateTimeResult.failedFormatSpecifier");
 
 }  // namespace pha::game

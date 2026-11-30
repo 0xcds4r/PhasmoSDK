@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,148 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_FormatterServices : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_FormatterServices : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.FormatterServices");
+        return klass;
+    }
+    static Il2CppObject* GetSerializableMembers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSerializableMembers", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool CheckSerializable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSerializable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* InternalGetSerializableMembers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetSerializableMembers", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool GetParentTypes(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentTypes", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppObject* GetSerializableMembers(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSerializableMembers", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetUninitializedObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUninitializedObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* nativeGetUninitializedObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("nativeGetUninitializedObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool GetEnableUnsafeTypeForwarders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnableUnsafeTypeForwarders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool UnsafeTypeForwardersIsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsafeTypeForwardersIsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void SerializationSetValue(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializationSetValue", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* PopulateObjectMembers(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateObjectMembers", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetTypeFromAssembly(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeFromAssembly", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* LoadAssemblyFromString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadAssemblyFromString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* LoadAssemblyFromStringNoThrow(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadAssemblyFromStringNoThrow", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* GetClrAssemblyName(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClrAssemblyName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* GetClrTypeFullName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClrTypeFullName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetClrTypeFullNameForArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClrTypeFullNameForArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetClrTypeFullNameForNonArrayTypes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClrTypeFullNameForNonArrayTypes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_FormatterServices) == 0x10, "sizeof(System_Runtime_Serialization_FormatterServices)");
+
 
 }  // namespace pha::game

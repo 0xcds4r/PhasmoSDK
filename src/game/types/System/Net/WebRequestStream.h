@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,29 +30,188 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_MemoryStream;
-struct System_IO_Stream;
-struct System_Net_WebCompletionSource;
+struct Stream;
 
-struct alignas(8) System_Net_WebRequestStream : ::pha::game::System_Net_WebConnectionStream {
-    ::pha::game::System_IO_MemoryStream* writeBuffer;  // 0x58
+#pragma pack(push, 1)
+struct System_Net_WebRequestStream : ::pha::game::System_Net_WebConnectionStream {
+    uint8_t _pad_0x50[0x8];
+    Il2CppObject* writeBuffer;  // 0x58
     bool requestWritten;  // 0x60
     bool allowBuffering;  // 0x61
     bool sendChunked;  // 0x62
     uint8_t _pad_0x63[0x5];
-    ::pha::game::System_Net_WebCompletionSource* pendingWrite;  // 0x68
+    Il2CppObject* pendingWrite;  // 0x68
     int64_t totalWritten;  // 0x70
-    Il2CppArray<uint8_t>* headers;  // 0x78
+    uint8_t headers;  // 0x78
+    uint8_t _pad_0x79[0x7];
     bool headersSent;  // 0x80
     uint8_t _pad_0x81[0x3];
     int32_t completeRequestWritten;  // 0x84
     int32_t chunkTrailerWritten;  // 0x88
-    uint8_t _pad_0x8c[0x4];
-    ::pha::game::System_IO_Stream* _InnerStream_k__BackingField;  // 0x90
-    bool _KeepAlive_k__BackingField;  // 0x98
-    uint8_t _tail_0x99[0x7];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebRequestStream");
+        return klass;
+    }
+    ::pha::game::Stream* get_InnerStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InnerStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    bool get_KeepAlive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeepAlive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanRead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanRead", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanWrite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanWrite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasWriteBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasWriteBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_WriteBufferLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WriteBufferLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetWriteBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWriteBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* FinishWriting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishWriting", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* WriteAsync(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* WriteAsyncInner(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAsyncInner", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* ProcessWrite(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessWrite", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void CheckWriteOverflow(int64_t a0, int64_t a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckWriteOverflow", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* Initialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetHeadersAsync(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHeadersAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* WriteRequestAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRequestAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* WriteChunkTrailer_inner(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteChunkTrailer_inner", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* WriteChunkTrailer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteChunkTrailer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void KillBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("KillBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadAsync(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool TryReadFromBufferedContent(uint8_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadFromBufferedContent", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void Close_internal(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close_internal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x8c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebRequestStream) == 0xa0, "sizeof(System_Net_WebRequestStream)");
+static_assert(offsetof(System_Net_WebRequestStream, writeBuffer) == 0x58, "System_Net_WebRequestStream.writeBuffer");
+static_assert(offsetof(System_Net_WebRequestStream, requestWritten) == 0x60, "System_Net_WebRequestStream.requestWritten");
+static_assert(offsetof(System_Net_WebRequestStream, allowBuffering) == 0x61, "System_Net_WebRequestStream.allowBuffering");
+static_assert(offsetof(System_Net_WebRequestStream, sendChunked) == 0x62, "System_Net_WebRequestStream.sendChunked");
+static_assert(offsetof(System_Net_WebRequestStream, pendingWrite) == 0x68, "System_Net_WebRequestStream.pendingWrite");
+static_assert(offsetof(System_Net_WebRequestStream, totalWritten) == 0x70, "System_Net_WebRequestStream.totalWritten");
+static_assert(offsetof(System_Net_WebRequestStream, headers) == 0x78, "System_Net_WebRequestStream.headers");
+static_assert(offsetof(System_Net_WebRequestStream, headersSent) == 0x80, "System_Net_WebRequestStream.headersSent");
+static_assert(offsetof(System_Net_WebRequestStream, completeRequestWritten) == 0x84, "System_Net_WebRequestStream.completeRequestWritten");
+static_assert(offsetof(System_Net_WebRequestStream, chunkTrailerWritten) == 0x88, "System_Net_WebRequestStream.chunkTrailerWritten");
 
 }  // namespace pha::game

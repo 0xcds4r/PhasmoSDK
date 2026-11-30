@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_XrVector3f {
     float x;  // 0x0
     float y;  // 0x4
     float z;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XrVector3f");
+        return klass;
+    }
+    static Il2CppObject* get_Zero() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Zero", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_One() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_One", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Up() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Up", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Forward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Forward", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Right() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Right", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XrVector3f) == 0xc, "sizeof(VIVE_OpenXR_XrVector3f)");
+static_assert(offsetof(VIVE_OpenXR_XrVector3f, x) == 0x0, "VIVE_OpenXR_XrVector3f.x");
+static_assert(offsetof(VIVE_OpenXR_XrVector3f, y) == 0x4, "VIVE_OpenXR_XrVector3f.y");
+static_assert(offsetof(VIVE_OpenXR_XrVector3f, z) == 0x8, "VIVE_OpenXR_XrVector3f.z");
 
 }  // namespace pha::game

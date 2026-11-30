@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,31 +28,170 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_IClippable_;
-struct System_Collections_Generic_HashSet_MaskableGraphic_;
-struct System_Collections_Generic_List_RectMask2D_;
-struct UnityEngine_Canvas;
-struct UnityEngine_RectTransform;
-struct UnityEngine_UI_RectangularVertexClipper;
-
-struct alignas(8) UnityEngine_UI_RectMask2D : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
-    ::pha::game::UnityEngine_UI_RectangularVertexClipper* m_VertexClipper;  // 0x20
-    ::pha::game::UnityEngine_RectTransform* m_RectTransform;  // 0x28
-    ::pha::game::System_Collections_Generic_HashSet_MaskableGraphic_* m_MaskableTargets;  // 0x30
-    ::pha::game::System_Collections_Generic_HashSet_IClippable_* m_ClipTargets;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_UI_RectMask2D : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* m_VertexClipper;  // 0x20
+    Il2CppObject* m_RectTransform;  // 0x28
+    Il2CppObject* m_MaskableTargets;  // 0x30
+    Il2CppObject* m_ClipTargets;  // 0x38
     bool m_ShouldRecalculateClipRects;  // 0x40
     uint8_t _pad_0x41[0x7];
-    ::pha::game::System_Collections_Generic_List_RectMask2D_* m_Clippers;  // 0x48
-    ::pha::unity::Rect m_LastClipRectCanvasSpace;  // 0x50
+    Il2CppObject* m_Clippers;  // 0x48
+    Il2CppObject* m_LastClipRectCanvasSpace;  // 0x50
+    uint8_t _pad_0x58[0x8];
     bool m_ForceClip;  // 0x60
     uint8_t _pad_0x61[0x3];
-    ::pha::unity::Vector4 m_Padding;  // 0x64
-    ::pha::unity::Vector2Int m_Softness;  // 0x74
+    Il2CppObject* m_Padding;  // 0x64
+    uint8_t _pad_0x6c[0x8];
+    Il2CppObject* m_Softness;  // 0x74
     uint8_t _pad_0x7c[0x4];
-    ::pha::game::UnityEngine_Canvas* m_Canvas;  // 0x80
-    Il2CppArray<::pha::unity::Vector3*>* m_Corners;  // 0x88
+    Il2CppObject* m_Canvas;  // 0x80
+    Il2CppObject* m_Corners;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.RectMask2D");
+        return klass;
+    }
+    Il2CppObject* get_padding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_padding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_padding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_padding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_softness() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_softness", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_softness(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_softness", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Canvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Canvas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_canvasRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canvasRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsRaycastLocationValid(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRaycastLocationValid", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* get_rootCanvasRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootCanvasRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void PerformClipping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformClipping", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateClipSoftness() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateClipSoftness", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddClippable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddClippable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveClippable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveClippable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTransformParentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTransformParentChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCanvasHierarchyChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCanvasHierarchyChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_RectMask2D) == 0x90, "sizeof(UnityEngine_UI_RectMask2D)");
+static_assert(offsetof(UnityEngine_UI_RectMask2D, m_VertexClipper) == 0x20, "UnityEngine_UI_RectMask2D.m_VertexClipper");
+static_assert(offsetof(UnityEngine_UI_RectMask2D, m_RectTransform) == 0x28, "UnityEngine_UI_RectMask2D.m_RectTransform");
+static_assert(offsetof(UnityEngine_UI_RectMask2D, m_MaskableTargets) == 0x30, "UnityEngine_UI_RectMask2D.m_MaskableTargets");
+static_assert(offsetof(UnityEngine_UI_RectMask2D, m_ClipTargets) == 0x38, "UnityEngine_UI_RectMask2D.m_ClipTargets");
+static_assert(offsetof(UnityEngine_UI_RectMask2D, m_ShouldRecalculateClipRects) == 0x40, "UnityEngine_UI_RectMask2D.m_ShouldRecalculateClipRects");
+static_assert(offsetof(UnityEngine_UI_RectMask2D, m_Clippers) == 0x48, "UnityEngine_UI_RectMask2D.m_Clippers");
+static_assert(offsetof(UnityEngine_UI_RectMask2D, m_LastClipRectCanvasSpace) == 0x50, "UnityEngine_UI_RectMask2D.m_LastClipRectCanvasSpace");
+static_assert(offsetof(UnityEngine_UI_RectMask2D, m_ForceClip) == 0x60, "UnityEngine_UI_RectMask2D.m_ForceClip");
+static_assert(offsetof(UnityEngine_UI_RectMask2D, m_Padding) == 0x64, "UnityEngine_UI_RectMask2D.m_Padding");
+static_assert(offsetof(UnityEngine_UI_RectMask2D, m_Softness) == 0x74, "UnityEngine_UI_RectMask2D.m_Softness");
+static_assert(offsetof(UnityEngine_UI_RectMask2D, m_Canvas) == 0x80, "UnityEngine_UI_RectMask2D.m_Canvas");
+static_assert(offsetof(UnityEngine_UI_RectMask2D, m_Corners) == 0x88, "UnityEngine_UI_RectMask2D.m_Corners");
 
 }  // namespace pha::game

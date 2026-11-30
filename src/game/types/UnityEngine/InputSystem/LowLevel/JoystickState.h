@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_LowLevel_JoystickState : ::pha::il2cpp::Il2CppObject {
-    int32_t buttons;  // 0x10
-    ::pha::unity::Vector2 stick;  // 0x14
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_JoystickState {
+    int32_t buttons;  // 0x0
+    Il2CppObject* stick;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.JoystickState");
+        return klass;
+    }
+    static Il2CppObject* get_kFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_kFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_JoystickState) == 0x20, "sizeof(UnityEngine_InputSystem_LowLevel_JoystickState)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_JoystickState, buttons) == 0x0, "UnityEngine_InputSystem_LowLevel_JoystickState.buttons");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_JoystickState, stick) == 0x4, "UnityEngine_InputSystem_LowLevel_JoystickState.stick");
 
 }  // namespace pha::game

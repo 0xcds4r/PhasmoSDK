@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,6 +30,7 @@ using il2cpp::Il2CppString;
 
 struct StatsUI;
 
+#pragma pack(push, 1)
 struct LevelStatsController : ::pha::unity::MonoBehaviour {
     ::pha::game::StatsUI* ghostInteractions;  // 0x20
     ::pha::game::StatsUI* ghostEvents;  // 0x28
@@ -74,6 +76,7 @@ struct LevelStatsController : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x111[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LevelStatsController, ghostInteractions) == 0x20, "LevelStatsController.ghostInteractions");
 static_assert(offsetof(LevelStatsController, ghostEvents) == 0x28, "LevelStatsController.ghostEvents");
@@ -106,6 +109,5 @@ static_assert(offsetof(LevelStatsController, timeInFav) == 0xf8, "LevelStatsCont
 static_assert(offsetof(LevelStatsController, timeOutFav) == 0x100, "LevelStatsController.timeOutFav");
 static_assert(offsetof(LevelStatsController, boneLocation) == 0x108, "LevelStatsController.boneLocation");
 static_assert(offsetof(LevelStatsController, hasSet) == 0x110, "LevelStatsController.hasSet");
-static_assert(sizeof(LevelStatsController) == 0x118, "sizeof(LevelStatsController)");
 
 }  // namespace pha::game

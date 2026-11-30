@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_UtilityScripts_TurnExtensions : ::pha::il2cpp::Il2CppObject {
-};
+struct Player;
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_TurnExtensions) == 0x10, "sizeof(Photon_Pun_UtilityScripts_TurnExtensions)");
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_TurnExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.TurnExtensions");
+        return klass;
+    }
+    static void SetTurn(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTurn", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t GetTurn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTurn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetTurnStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTurnStart", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetFinishedTurn(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFinishedTurn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void SetFinishedTurn(::pha::game::Player* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFinishedTurn", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

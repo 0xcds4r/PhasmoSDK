@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityWebSocketSharp_Net_NetworkCredential : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _domain;  // 0x10
-    ::pha::il2cpp::Il2CppString* _password;  // 0x18
-    ::pha::il2cpp::Il2CppString* _username;  // 0x20
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_Net_NetworkCredential : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _domain;  // 0x10
+    Il2CppString* _password;  // 0x18
+    Il2CppString* _username;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.Net.NetworkCredential");
+        return klass;
+    }
+    Il2CppString* get_Domain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Domain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Password() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Password", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Username() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Username", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_Net_NetworkCredential) == 0x28, "sizeof(UnityWebSocketSharp_Net_NetworkCredential)");
+static_assert(offsetof(UnityWebSocketSharp_Net_NetworkCredential, _domain) == 0x10, "UnityWebSocketSharp_Net_NetworkCredential._domain");
+static_assert(offsetof(UnityWebSocketSharp_Net_NetworkCredential, _password) == 0x18, "UnityWebSocketSharp_Net_NetworkCredential._password");
+static_assert(offsetof(UnityWebSocketSharp_Net_NetworkCredential, _username) == 0x20, "UnityWebSocketSharp_Net_NetworkCredential._username");
 
 }  // namespace pha::game

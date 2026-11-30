@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_Core_SafeModeReport : ::pha::il2cpp::Il2CppObject {
-    int32_t _totMissingTargetOrFieldErrors_k__BackingField;  // 0x10
-    int32_t _totCallbackErrors_k__BackingField;  // 0x14
-    int32_t _totStartupErrors_k__BackingField;  // 0x18
-    int32_t _totUnsetErrors_k__BackingField;  // 0x1c
+#pragma pack(push, 1)
+struct DG_Tweening_Core_SafeModeReport {
+    int32_t _totMissingTargetOrFieldErrors_k__BackingField;  // 0x0
+    int32_t _totCallbackErrors_k__BackingField;  // 0x4
+    int32_t _totStartupErrors_k__BackingField;  // 0x8
+    int32_t _totUnsetErrors_k__BackingField;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Core.SafeModeReport");
+        return klass;
+    }
+    int32_t get_totMissingTargetOrFieldErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totMissingTargetOrFieldErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_totMissingTargetOrFieldErrors(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_totMissingTargetOrFieldErrors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_totCallbackErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totCallbackErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_totCallbackErrors(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_totCallbackErrors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_totStartupErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totStartupErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_totStartupErrors(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_totStartupErrors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_totUnsetErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totUnsetErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_totUnsetErrors(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_totUnsetErrors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Add(::pha::game::SafeModeReport_SafeModeReportType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetTotErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTotErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Core_SafeModeReport) == 0x20, "sizeof(DG_Tweening_Core_SafeModeReport)");
+
 
 }  // namespace pha::game

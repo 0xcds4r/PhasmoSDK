@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,197 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Utilities_DateTimeUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_DateTimeUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.DateTimeUtils");
+        return klass;
+    }
+    static Il2CppObject* GetUtcOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUtcOffset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ToSerializationMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToSerializationMode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* EnsureDateTime(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureDateTime", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* SwitchToLocalTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchToLocalTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* SwitchToUtcTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchToUtcTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int64_t ToUniversalTicks(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUniversalTicks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static int64_t ToUniversalTicks(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUniversalTicks", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1);
+    }
+    static int64_t ConvertDateTimeToJavaScriptTicks(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertDateTimeToJavaScriptTicks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static int64_t UniversalTicksToJavaScriptTicks(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UniversalTicksToJavaScriptTicks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static Il2CppObject* ConvertJavaScriptTicksToDateTime(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertJavaScriptTicksToDateTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool TryParseDateTimeIso(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseDateTimeIso", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryParseDateTimeOffsetIso(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseDateTimeOffsetIso", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* CreateDateTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDateTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool TryParseMicrosoftDate(Il2CppObject* a0, int64_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseMicrosoftDate", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool TryParseDateTimeMicrosoft(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseDateTimeMicrosoft", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryParseDateTimeExact(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseDateTimeExact", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool TryParseDateTimeOffsetMicrosoft(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseDateTimeOffsetMicrosoft", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool TryParseDateTimeOffsetExact(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseDateTimeOffsetExact", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool TryReadOffset(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadOffset", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void WriteDateTimeString(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDateTimeString", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static int32_t WriteDateTimeString(char16_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDateTimeString", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t WriteDefaultIsoDate(char16_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDefaultIsoDate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void CopyIntToCharArray(char16_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyIntToCharArray", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static int32_t WriteDateTimeOffset(char16_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDateTimeOffset", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static void WriteDateTimeOffsetString(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDateTimeOffsetString", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void GetDateValues(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDateValues", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_DateTimeUtils) == 0x10, "sizeof(Newtonsoft_Json_Utilities_DateTimeUtils)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,136 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_CompositionLayer_Passthrough_CompositionLayerPassthroughAPI : ::pha::il2cpp::Il2CppObject {
-};
+struct ViveCompositionLayerPassthrough_OnPassthroughSessionDestroyDelegate;
 
-static_assert(sizeof(VIVE_OpenXR_CompositionLayer_Passthrough_CompositionLayerPassthroughAPI) == 0x10, "sizeof(VIVE_OpenXR_CompositionLayer_Passthrough_CompositionLayerPassthroughAPI)");
+#pragma pack(push, 1)
+struct VIVE_OpenXR_CompositionLayer_Passthrough_CompositionLayerPassthroughAPI : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.CompositionLayer.Passthrough.CompositionLayerPassthroughAPI");
+        return klass;
+    }
+    static void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WARNING(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ERROR(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool checkPassthroughFeatureInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("checkPassthroughFeatureInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t CreatePlanarPassthrough(Il2CppObject* a0, ::pha::game::ViveCompositionLayerPassthrough_OnPassthroughSessionDestroyDelegate* a1, float a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePlanarPassthrough", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t CreateProjectedPassthrough(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, ::pha::game::ViveCompositionLayerPassthrough_OnPassthroughSessionDestroyDelegate* a7, float a8, uint32_t a9, bool a10, bool a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateProjectedPassthrough", 12);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static int32_t CreateProjectedPassthrough(Il2CppObject* a0, ::pha::game::ViveCompositionLayerPassthrough_OnPassthroughSessionDestroyDelegate* a1, float a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateProjectedPassthrough", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static bool DestroyPassthrough(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyPassthrough", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool SetPassthroughAlpha(int32_t a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPassthroughAlpha", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool SetProjectedPassthroughMesh(int32_t a0, Il2CppObject* a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProjectedPassthroughMesh", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool SetProjectedPassthroughMeshTransform(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProjectedPassthroughMeshTransform", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static bool SetPassthroughLayerType(int32_t a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPassthroughLayerType", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool SetProjectedPassthroughSpaceType(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProjectedPassthroughSpaceType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool SetProjectedPassthroughMeshPosition(int32_t a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProjectedPassthroughMeshPosition", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool SetProjectedPassthroughMeshOrientation(int32_t a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProjectedPassthroughMeshOrientation", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool SetProjectedPassthroughScale(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProjectedPassthroughScale", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* GetCurrentPassthroughLayerIDs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentPassthroughLayerIDs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

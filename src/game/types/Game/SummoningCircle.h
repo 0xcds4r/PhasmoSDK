@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,18 +31,17 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Candle;
-struct DG_Tweening_Sequence;
-struct Player;
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_ParticleSystem;
 
+#pragma pack(push, 1)
 struct SummoningCircle : ::pha::game::CursedItem {
-    ::pha::game::UnityEngine_ParticleSystem* ritualParticles;  // 0x178
-    ::pha::unity::Transform* spawnPoint;  // 0x180
-    Il2CppArray<::pha::game::Candle*>* allCandles;  // 0x188
-    ::pha::game::UnityEngine_Events_UnityEvent* OnSummoningCircleUsed;  // 0x190
-    ::pha::game::DG_Tweening_Sequence* ritualSequence;  // 0x198
-    float insanityOfPlayerWhoLitCircle;  // 0x1a0
+    Il2CppObject* ritualParticles;  // 0x3e0
+    Il2CppObject* spawnPoint;  // 0x3e8
+    ::pha::game::Candle* allCandles;  // 0x3f0
+    Il2CppObject* OnSummoningCircleUsed;  // 0x3f8
+    Il2CppObject* ritualSequence;  // 0x400
+    float insanityOfPlayerWhoLitCircle;  // 0x408
+    uint8_t _pad_0x40c[0x4];
+    Il2CppObject* field_410;  // 0x410
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SummoningCircle");
         return klass;
@@ -53,43 +53,22 @@ struct SummoningCircle : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetupChecks() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupChecks", 0);
+    ::pha::game::Candle* GetAllCandles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllCandles", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.Invoke<::pha::game::Candle*>(this);
     }
-    void InitPhysics() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitPhysics", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CandleLit(::pha::game::Player* a0, ::pha::game::Candle* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CandleLit", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void BeginRitual() {
-        static const il2cpp::Method method = StaticClass().GetMethod("BeginRitual", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    uint8_t _tail_0x1a4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(SummoningCircle, ritualParticles) == 0x178, "SummoningCircle.ritualParticles");
-static_assert(offsetof(SummoningCircle, spawnPoint) == 0x180, "SummoningCircle.spawnPoint");
-static_assert(offsetof(SummoningCircle, allCandles) == 0x188, "SummoningCircle.allCandles");
-static_assert(offsetof(SummoningCircle, OnSummoningCircleUsed) == 0x190, "SummoningCircle.OnSummoningCircleUsed");
-static_assert(offsetof(SummoningCircle, ritualSequence) == 0x198, "SummoningCircle.ritualSequence");
-static_assert(offsetof(SummoningCircle, insanityOfPlayerWhoLitCircle) == 0x1a0, "SummoningCircle.insanityOfPlayerWhoLitCircle");
-static_assert(sizeof(SummoningCircle) == 0x1a8, "sizeof(SummoningCircle)");
+static_assert(offsetof(SummoningCircle, ritualParticles) == 0x3e0, "SummoningCircle.ritualParticles");
+static_assert(offsetof(SummoningCircle, spawnPoint) == 0x3e8, "SummoningCircle.spawnPoint");
+static_assert(offsetof(SummoningCircle, allCandles) == 0x3f0, "SummoningCircle.allCandles");
+static_assert(offsetof(SummoningCircle, OnSummoningCircleUsed) == 0x3f8, "SummoningCircle.OnSummoningCircleUsed");
+static_assert(offsetof(SummoningCircle, ritualSequence) == 0x400, "SummoningCircle.ritualSequence");
+static_assert(offsetof(SummoningCircle, insanityOfPlayerWhoLitCircle) == 0x408, "SummoningCircle.insanityOfPlayerWhoLitCircle");
+static_assert(offsetof(SummoningCircle, field_410) == 0x410, "SummoningCircle.field_410");
 
 }  // namespace pha::game

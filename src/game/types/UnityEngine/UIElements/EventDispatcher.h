@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_IEventDispatchingStrategy_;
-struct System_Collections_Generic_Queue_EventDispatcher_EventRecord_;
-struct System_Collections_Generic_Stack_EventDispatcher_DispatchContext_;
-struct UnityEngine_UIElements_ClickDetector;
-struct UnityEngine_UIElements_EventBase;
-struct UnityEngine_UIElements_PointerDispatchState;
-
-struct alignas(8) UnityEngine_UIElements_EventDispatcher : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_ClickDetector* m_ClickDetector;  // 0x10
-    ::pha::game::System_Collections_Generic_List_IEventDispatchingStrategy_* m_DispatchingStrategies;  // 0x18
-    ::pha::game::System_Collections_Generic_Queue_EventDispatcher_EventRecord_* m_Queue;  // 0x20
-    ::pha::game::UnityEngine_UIElements_PointerDispatchState* _pointerState_k__BackingField;  // 0x28
-    uint32_t m_GateCount;  // 0x30
-    uint32_t m_GateDepth;  // 0x34
-    int32_t m_DispatchStackFrame;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_UIElements_EventBase* m_CurrentEvent;  // 0x40
-    ::pha::game::System_Collections_Generic_Stack_EventDispatcher_DispatchContext_* m_DispatchContexts;  // 0x48
-    bool m_Immediate;  // 0x50
-    bool _processingEvents_k__BackingField;  // 0x51
-    uint8_t _tail_0x52[0x6];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_EventDispatcher : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ClickDetector;  // 0x10
+    Il2CppObject* m_Queue;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    uint32_t m_GateCount;  // 0x28
+    uint32_t m_GateDepth;  // 0x2c
+    int32_t m_DispatchStackFrame;  // 0x30
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* m_CurrentEvent;  // 0x38
+    Il2CppObject* m_DispatchContexts;  // 0x40
+    bool m_Immediate;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.EventDispatcher");
+        return klass;
+    }
+    Il2CppObject* get_pointerState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* CreateDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_dispatchImmediately() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dispatchImmediately", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_processingEvents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_processingEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispatch(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispatch", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool HandleRecursiveState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleRecursiveState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CloseGate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseGate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenGate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenGate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessEventQueue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessEventQueue", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_EventDispatcher) == 0x58, "sizeof(UnityEngine_UIElements_EventDispatcher)");
+static_assert(offsetof(UnityEngine_UIElements_EventDispatcher, m_ClickDetector) == 0x10, "UnityEngine_UIElements_EventDispatcher.m_ClickDetector");
+static_assert(offsetof(UnityEngine_UIElements_EventDispatcher, m_Queue) == 0x18, "UnityEngine_UIElements_EventDispatcher.m_Queue");
+static_assert(offsetof(UnityEngine_UIElements_EventDispatcher, m_GateCount) == 0x28, "UnityEngine_UIElements_EventDispatcher.m_GateCount");
+static_assert(offsetof(UnityEngine_UIElements_EventDispatcher, m_GateDepth) == 0x2c, "UnityEngine_UIElements_EventDispatcher.m_GateDepth");
+static_assert(offsetof(UnityEngine_UIElements_EventDispatcher, m_DispatchStackFrame) == 0x30, "UnityEngine_UIElements_EventDispatcher.m_DispatchStackFrame");
+static_assert(offsetof(UnityEngine_UIElements_EventDispatcher, m_CurrentEvent) == 0x38, "UnityEngine_UIElements_EventDispatcher.m_CurrentEvent");
+static_assert(offsetof(UnityEngine_UIElements_EventDispatcher, m_DispatchContexts) == 0x40, "UnityEngine_UIElements_EventDispatcher.m_DispatchContexts");
+static_assert(offsetof(UnityEngine_UIElements_EventDispatcher, m_Immediate) == 0x48, "UnityEngine_UIElements_EventDispatcher.m_Immediate");
 
 }  // namespace pha::game

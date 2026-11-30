@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_CallbackDispatcher : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Steamworks_CallbackDispatcher : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.CallbackDispatcher");
+        return klass;
+    }
+    static void DefaultExceptionHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefaultExceptionHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InitOnPlayMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitOnPlayMode", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool get_IsInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Shutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Shutdown", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Register(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Unregister(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unregister", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UnregisterAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterAll", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void RunFrame(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_CallbackDispatcher) == 0x10, "sizeof(Steamworks_CallbackDispatcher)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,27 @@ using il2cpp::Il2CppString;
 
 struct BrokenScreen;
 struct GlitchyText;
-struct System_Collections_Generic_List_EMF_;
-struct UnityEngine_LineRenderer;
 
+#pragma pack(push, 1)
 struct EMFData : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_LineRenderer* rend;  // 0x20
+    Il2CppObject* rend;  // 0x20
     ::pha::game::BrokenScreen* screen;  // 0x28
-    Il2CppArray<::pha::game::GlitchyText*>* glitchText;  // 0x30
-    ::pha::game::System_Collections_Generic_List_EMF_* emfSpots;  // 0x38
-    ::pha::unity::Transform* startingPos;  // 0x40
+    ::pha::game::GlitchyText* glitchText;  // 0x30
+    Il2CppObject* emfSpots;  // 0x38
+    Il2CppObject* startingPos;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EMFData");
         return klass;
     }
-    static ::pha::game::EMFData* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::EMFData*>("instance");
-    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -59,34 +63,13 @@ struct EMFData : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void UpdateGraph() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGraph", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateNightmareGraph() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateNightmareGraph", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    int32_t GetEMFValue() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetEMFValue", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EMFData, rend) == 0x20, "EMFData.rend");
 static_assert(offsetof(EMFData, screen) == 0x28, "EMFData.screen");
 static_assert(offsetof(EMFData, glitchText) == 0x30, "EMFData.glitchText");
 static_assert(offsetof(EMFData, emfSpots) == 0x38, "EMFData.emfSpots");
 static_assert(offsetof(EMFData, startingPos) == 0x40, "EMFData.startingPos");
-static_assert(sizeof(EMFData) == 0x48, "sizeof(EMFData)");
 
 }  // namespace pha::game

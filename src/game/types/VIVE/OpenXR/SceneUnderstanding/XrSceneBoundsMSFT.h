@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT {
     uint64_t space;  // 0x0
     int64_t time;  // 0x8
     uint32_t sphereCount;  // 0x10
     uint8_t _pad_0x14[0x4];
-    intptr_t spheres;  // 0x18
+    Il2CppObject* spheres;  // 0x18
     uint32_t boxCount;  // 0x20
     uint8_t _pad_0x24[0x4];
-    intptr_t boxes;  // 0x28
+    Il2CppObject* boxes;  // 0x28
     uint32_t frustumCount;  // 0x30
     uint8_t _pad_0x34[0x4];
-    intptr_t frustums;  // 0x38
+    Il2CppObject* frustums;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrSceneBoundsMSFT");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT) == 0x40, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT, space) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT.space");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT, time) == 0x8, "VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT.time");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT, sphereCount) == 0x10, "VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT.sphereCount");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT, spheres) == 0x18, "VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT.spheres");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT, boxCount) == 0x20, "VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT.boxCount");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT, boxes) == 0x28, "VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT.boxes");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT, frustumCount) == 0x30, "VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT.frustumCount");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT, frustums) == 0x38, "VIVE_OpenXR_SceneUnderstanding_XrSceneBoundsMSFT.frustums");
 
 }  // namespace pha::game

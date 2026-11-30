@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/TextInputBaseField/string_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,94 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_TextField : ::pha::game::UnityEngine_UIElements_TextInputBaseField_string_ {
-};
+struct TextField_TextInput;
 
-static_assert(sizeof(UnityEngine_UIElements_TextField) == 0x458, "sizeof(UnityEngine_UIElements_TextField)");
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TextField : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TextField");
+        return klass;
+    }
+    ::pha::game::TextField_TextInput* get_textInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TextField_TextInput*>(this);
+    }
+    bool get_multiline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_multiline(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_multiline", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_value(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValueWithoutNotify(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateTextFromValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTextFromValue", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleEventBubbleUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnViewDataReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnViewDataReady", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ValueToString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValueToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* StringToValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

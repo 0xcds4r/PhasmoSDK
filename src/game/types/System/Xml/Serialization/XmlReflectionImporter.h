@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,156 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Xml_Serialization_ReflectionHelper;
-struct System_Xml_Serialization_XmlAttributeOverrides;
-
-struct alignas(8) System_Xml_Serialization_XmlReflectionImporter : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* initialDefaultNamespace;  // 0x10
-    ::pha::game::System_Xml_Serialization_XmlAttributeOverrides* attributeOverrides;  // 0x18
-    ::pha::game::System_Collections_ArrayList* includedTypes;  // 0x20
-    ::pha::game::System_Xml_Serialization_ReflectionHelper* helper;  // 0x28
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlReflectionImporter : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* initialDefaultNamespace;  // 0x10
+    Il2CppObject* attributeOverrides;  // 0x18
+    Il2CppObject* includedTypes;  // 0x20
+    Il2CppObject* helper;  // 0x28
     int32_t arrayChoiceCount;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Collections_ArrayList* relatedMaps;  // 0x38
+    Il2CppObject* relatedMaps;  // 0x38
     bool allowPrivateTypes;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlReflectionImporter");
+        return klass;
+    }
+    Il2CppObject* ImportTypeMapping(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportTypeMapping", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ImportTypeMapping(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportTypeMapping", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateTypeMapping(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTypeMapping", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void RegisterDerivedMap(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDerivedMap", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* GetTypeNamespace(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeNamespace", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ImportXmlNodeMapping(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportXmlNodeMapping", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ImportPrimitiveMapping(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportPrimitiveMapping", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ImportEnumMapping(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportEnumMapping", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ImportXmlSerializableMapping(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportXmlSerializableMapping", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void ImportIncludedTypes(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportIncludedTypes", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetReflectionMembers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReflectionMembers", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateMapMember(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMapMember", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ImportElementInfo(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportElementInfo", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* ImportAnyElementInfo(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportAnyElementInfo", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void ImportTextElementInfo(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportTextElementInfo", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    bool CanBeNull(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanBeNull", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void IncludeType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncludeType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetDefaultValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlReflectionImporter) == 0x48, "sizeof(System_Xml_Serialization_XmlReflectionImporter)");
+static_assert(offsetof(System_Xml_Serialization_XmlReflectionImporter, initialDefaultNamespace) == 0x10, "System_Xml_Serialization_XmlReflectionImporter.initialDefaultNamespace");
+static_assert(offsetof(System_Xml_Serialization_XmlReflectionImporter, attributeOverrides) == 0x18, "System_Xml_Serialization_XmlReflectionImporter.attributeOverrides");
+static_assert(offsetof(System_Xml_Serialization_XmlReflectionImporter, includedTypes) == 0x20, "System_Xml_Serialization_XmlReflectionImporter.includedTypes");
+static_assert(offsetof(System_Xml_Serialization_XmlReflectionImporter, helper) == 0x28, "System_Xml_Serialization_XmlReflectionImporter.helper");
+static_assert(offsetof(System_Xml_Serialization_XmlReflectionImporter, arrayChoiceCount) == 0x30, "System_Xml_Serialization_XmlReflectionImporter.arrayChoiceCount");
+static_assert(offsetof(System_Xml_Serialization_XmlReflectionImporter, relatedMaps) == 0x38, "System_Xml_Serialization_XmlReflectionImporter.relatedMaps");
+static_assert(offsetof(System_Xml_Serialization_XmlReflectionImporter, allowPrivateTypes) == 0x40, "System_Xml_Serialization_XmlReflectionImporter.allowPrivateTypes");
 
 }  // namespace pha::game

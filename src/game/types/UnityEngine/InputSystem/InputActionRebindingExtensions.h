@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,110 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_InputActionRebindingExtensions : ::pha::il2cpp::Il2CppObject {
-};
+struct InputActionRebindingExtensions_DeferBindingResolutionWrapper;
+struct InputActionRebindingExtensions_ParameterOverride;
+struct InputActionRebindingExtensions_RebindingOperation;
 
-static_assert(sizeof(UnityEngine_InputSystem_InputActionRebindingExtensions) == 0x10, "sizeof(UnityEngine_InputSystem_InputActionRebindingExtensions)");
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputActionRebindingExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputActionRebindingExtensions");
+        return klass;
+    }
+    static Il2CppObject* GetParameterValue(Il2CppObject* a0, ::pha::game::InputActionRebindingExtensions_ParameterOverride* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParameterValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void ApplyParameterOverride(Il2CppObject* a0, int32_t a1, ::pha::game::InputActionRebindingExtensions_ParameterOverride* a2, int32_t a3, ::pha::game::InputActionRebindingExtensions_ParameterOverride* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyParameterOverride", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static int32_t GetBindingIndex(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBindingIndex", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static Il2CppObject* GetBindingForControl(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBindingForControl", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t GetBindingIndexForControl(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBindingIndexForControl", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static Il2CppString* GetBindingDisplayString(Il2CppObject* a0, int32_t a1, Il2CppString* a2, Il2CppString* a3, ::pha::game::InputBinding_DisplayStringOptions a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBindingDisplayString", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3, a4);
+    }
+    static void ApplyBindingOverride(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBindingOverride", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void ApplyBindingOverrides(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBindingOverrides", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RemoveBindingOverrides(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveBindingOverrides", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void AddBindingOverrideJsonTo(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBindingOverrideJsonTo", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void LoadBindingOverridesFromJsonInternal(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadBindingOverridesFromJsonInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static ::pha::game::InputActionRebindingExtensions_RebindingOperation* PerformInteractiveRebinding(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformInteractiveRebinding", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::InputActionRebindingExtensions_RebindingOperation*>(a0, a1);
+    }
+    static ::pha::game::InputActionRebindingExtensions_DeferBindingResolutionWrapper* DeferBindingResolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeferBindingResolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::InputActionRebindingExtensions_DeferBindingResolutionWrapper*>();
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

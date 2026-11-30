@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct ProfilerStats_StatInfo {
-    ::pha::il2cpp::Il2CppString* Category;  // 0x0
-    ::pha::il2cpp::Il2CppString* Name;  // 0x8
-    ::pha::il2cpp::Il2CppString* DisplayName;  // 0x10
+    Il2CppString* Category;  // 0x0
+    Il2CppString* Name;  // 0x8
+    Il2CppString* DisplayName;  // 0x10
     float ValueBudget;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* UnitSuffix;  // 0x20
+    Il2CppString* UnitSuffix;  // 0x20
     bool IsTypedRecorder;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::il2cpp::Il2CppString* AssemblyName;  // 0x30
-    ::pha::il2cpp::Il2CppString* TypeName;  // 0x38
+    Il2CppString* AssemblyName;  // 0x30
+    Il2CppString* TypeName;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.StatInfo");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_StatInfo) == 0x40, "sizeof(ProfilerStats_StatInfo)");
+static_assert(offsetof(ProfilerStats_StatInfo, Category) == 0x0, "ProfilerStats_StatInfo.Category");
+static_assert(offsetof(ProfilerStats_StatInfo, Name) == 0x8, "ProfilerStats_StatInfo.Name");
+static_assert(offsetof(ProfilerStats_StatInfo, DisplayName) == 0x10, "ProfilerStats_StatInfo.DisplayName");
+static_assert(offsetof(ProfilerStats_StatInfo, ValueBudget) == 0x18, "ProfilerStats_StatInfo.ValueBudget");
+static_assert(offsetof(ProfilerStats_StatInfo, UnitSuffix) == 0x20, "ProfilerStats_StatInfo.UnitSuffix");
+static_assert(offsetof(ProfilerStats_StatInfo, IsTypedRecorder) == 0x28, "ProfilerStats_StatInfo.IsTypedRecorder");
+static_assert(offsetof(ProfilerStats_StatInfo, AssemblyName) == 0x30, "ProfilerStats_StatInfo.AssemblyName");
+static_assert(offsetof(ProfilerStats_StatInfo, TypeName) == 0x38, "ProfilerStats_StatInfo.TypeName");
 
 }  // namespace pha::game

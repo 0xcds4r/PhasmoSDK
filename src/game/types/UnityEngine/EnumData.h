@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Enum;
-struct System_Type;
-
+#pragma pack(push, 1)
 struct UnityEngine_EnumData {
-    Il2CppArray<::pha::game::System_Enum*>* values;  // 0x0
-    Il2CppArray<int32_t>* flagValues;  // 0x8
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* displayNames;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* names;  // 0x18
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* tooltip;  // 0x20
+    Il2CppObject* values;  // 0x0
+    int32_t flagValues;  // 0x8
+    uint8_t _pad_0xc[0x4];
+    Il2CppString* displayNames;  // 0x10
+    Il2CppString* names;  // 0x18
+    Il2CppString* tooltip;  // 0x20
     bool flags;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::System_Type* underlyingType;  // 0x30
-    bool _unsigned;  // 0x38
+    Il2CppObject* underlyingType;  // 0x30
+    bool unsigned_;  // 0x38
     bool serializable;  // 0x39
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EnumData");
+        return klass;
+    }
     uint8_t _tail_0x3a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EnumData) == 0x40, "sizeof(UnityEngine_EnumData)");
+static_assert(offsetof(UnityEngine_EnumData, values) == 0x0, "UnityEngine_EnumData.values");
+static_assert(offsetof(UnityEngine_EnumData, flagValues) == 0x8, "UnityEngine_EnumData.flagValues");
+static_assert(offsetof(UnityEngine_EnumData, displayNames) == 0x10, "UnityEngine_EnumData.displayNames");
+static_assert(offsetof(UnityEngine_EnumData, names) == 0x18, "UnityEngine_EnumData.names");
+static_assert(offsetof(UnityEngine_EnumData, tooltip) == 0x20, "UnityEngine_EnumData.tooltip");
+static_assert(offsetof(UnityEngine_EnumData, flags) == 0x28, "UnityEngine_EnumData.flags");
+static_assert(offsetof(UnityEngine_EnumData, underlyingType) == 0x30, "UnityEngine_EnumData.underlyingType");
+static_assert(offsetof(UnityEngine_EnumData, unsigned_) == 0x38, "UnityEngine_EnumData.unsigned");
+static_assert(offsetof(UnityEngine_EnumData, serializable) == 0x39, "UnityEngine_EnumData.serializable");
 
 }  // namespace pha::game

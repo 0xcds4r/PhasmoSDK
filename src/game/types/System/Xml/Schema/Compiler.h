@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,27 +30,558 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Collections_Stack;
-struct System_Xml_Schema_XmlSchema;
-struct System_Xml_Schema_XmlSchemaObjectTable;
-
-struct alignas(8) System_Xml_Schema_Compiler : ::pha::game::System_Xml_Schema_BaseProcessor {
-    ::pha::il2cpp::Il2CppString* restrictionErrorMsg;  // 0x40
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* attributes;  // 0x48
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* attributeGroups;  // 0x50
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* elements;  // 0x58
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* schemaTypes;  // 0x60
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* groups;  // 0x68
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* notations;  // 0x70
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* examplars;  // 0x78
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* identityConstraints;  // 0x80
-    ::pha::game::System_Collections_Stack* complexTypeStack;  // 0x88
-    ::pha::game::System_Collections_Hashtable* schemasToCompile;  // 0x90
-    ::pha::game::System_Collections_Hashtable* importedSchemas;  // 0x98
-    ::pha::game::System_Xml_Schema_XmlSchema* schemaForSchema;  // 0xa0
+#pragma pack(push, 1)
+struct System_Xml_Schema_Compiler : ::pha::game::System_Xml_Schema_BaseProcessor {
+    Il2CppString* restrictionErrorMsg;  // 0x40
+    Il2CppObject* attributes;  // 0x48
+    Il2CppObject* attributeGroups;  // 0x50
+    Il2CppObject* elements;  // 0x58
+    Il2CppObject* schemaTypes;  // 0x60
+    Il2CppObject* groups;  // 0x68
+    Il2CppObject* notations;  // 0x70
+    Il2CppObject* examplars;  // 0x78
+    Il2CppObject* identityConstraints;  // 0x80
+    Il2CppObject* complexTypeStack;  // 0x88
+    Il2CppObject* schemasToCompile;  // 0x90
+    Il2CppObject* importedSchemas;  // 0x98
+    Il2CppObject* schemaForSchema;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.Compiler");
+        return klass;
+    }
+    bool Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Prepare(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Prepare", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateSForSSimpleTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSForSSimpleTypes", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Output(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Output", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ImportAllCompiledSchemas(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportAllCompiledSchemas", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Compile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CleanupAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CleanupAttributeGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupAttributeGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CleanupComplexType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupComplexType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CleanupSimpleType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupSimpleType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CleanupElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CleanupAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupAttributes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CleanupGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CleanupParticle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupParticle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessSubstitutionGroups() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessSubstitutionGroups", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CompileSubstitutionGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileSubstitutionGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RecursivelyCheckRedefinedGroups(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecursivelyCheckRedefinedGroups", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RecursivelyCheckRedefinedAttributeGroups(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecursivelyCheckRedefinedAttributeGroups", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileSimpleType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileSimpleType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CompileBaseMemberTypes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileBaseMemberTypes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CheckUnionType(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckUnionType", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CompileComplexType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileComplexType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileSimpleContentExtension(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileSimpleContentExtension", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileSimpleContentRestriction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileSimpleContentRestriction", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileComplexContentExtension(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileComplexContentExtension", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CompileComplexContentRestriction(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileComplexContentRestriction", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CheckParticleDerivation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckParticleDerivation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckParticleDerivation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckParticleDerivation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* CompileContentTypeParticle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileContentTypeParticle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CannonicalizeParticle(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannonicalizeParticle", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CannonicalizeElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannonicalizeElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CannonicalizeGroupRef(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannonicalizeGroupRef", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CannonicalizeAll(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannonicalizeAll", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CannonicalizeChoice(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannonicalizeChoice", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CannonicalizeSequence(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannonicalizeSequence", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CannonicalizePointlessRoot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannonicalizePointlessRoot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsValidRestriction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidRestriction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsElementFromElement(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsElementFromElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsElementFromAny(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsElementFromAny", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsAnyFromAny(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAnyFromAny", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsGroupBaseFromAny(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsGroupBaseFromAny", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsElementFromGroupBase(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsElementFromGroupBase", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsChoiceFromChoiceSubstGroup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsChoiceFromChoiceSubstGroup", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsGroupBaseFromGroupBase(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsGroupBaseFromGroupBase", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool IsSequenceFromAll(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSequenceFromAll", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsSequenceFromChoice(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSequenceFromChoice", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsValidOccurrenceRangeRestriction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidOccurrenceRangeRestriction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsValidOccurrenceRangeRestriction(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidOccurrenceRangeRestriction", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    int32_t GetMappingParticle(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMappingParticle", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    bool IsParticleEmptiable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsParticleEmptiable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CalculateEffectiveTotalRange(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateEffectiveTotalRange", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void PushComplexType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushComplexType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetSchemaContentType(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSchemaContentType", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void CompileAttributeGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileAttributeGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileLocalAttributes(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileLocalAttributes", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void CheckAtrributeGroupRestriction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckAtrributeGroupRestriction", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsProcessContentsRestricted(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsProcessContentsRestricted", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    Il2CppObject* CompileAnyAttributeUnion(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileAnyAttributeUnion", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CompileAnyAttributeIntersection(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileAnyAttributeIntersection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void CompileAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetDefaultFixed(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaultFixed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileIdentityConstraint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileIdentityConstraint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CompileComplexContent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileComplexContent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool BuildParticleContentModel(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildParticleContentModel", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void CompileParticleElements(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileParticleElements", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileParticleElements(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileParticleElements", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileComplexTypeElements(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileComplexTypeElements", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetSimpleType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSimpleType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetComplexType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetComplexType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetAnySchemaType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAnySchemaType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CopyPosition(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyPosition", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool IsFixedEqual(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFixedEqual", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_Compiler) == 0xa8, "sizeof(System_Xml_Schema_Compiler)");
+static_assert(offsetof(System_Xml_Schema_Compiler, restrictionErrorMsg) == 0x40, "System_Xml_Schema_Compiler.restrictionErrorMsg");
+static_assert(offsetof(System_Xml_Schema_Compiler, attributes) == 0x48, "System_Xml_Schema_Compiler.attributes");
+static_assert(offsetof(System_Xml_Schema_Compiler, attributeGroups) == 0x50, "System_Xml_Schema_Compiler.attributeGroups");
+static_assert(offsetof(System_Xml_Schema_Compiler, elements) == 0x58, "System_Xml_Schema_Compiler.elements");
+static_assert(offsetof(System_Xml_Schema_Compiler, schemaTypes) == 0x60, "System_Xml_Schema_Compiler.schemaTypes");
+static_assert(offsetof(System_Xml_Schema_Compiler, groups) == 0x68, "System_Xml_Schema_Compiler.groups");
+static_assert(offsetof(System_Xml_Schema_Compiler, notations) == 0x70, "System_Xml_Schema_Compiler.notations");
+static_assert(offsetof(System_Xml_Schema_Compiler, examplars) == 0x78, "System_Xml_Schema_Compiler.examplars");
+static_assert(offsetof(System_Xml_Schema_Compiler, identityConstraints) == 0x80, "System_Xml_Schema_Compiler.identityConstraints");
+static_assert(offsetof(System_Xml_Schema_Compiler, complexTypeStack) == 0x88, "System_Xml_Schema_Compiler.complexTypeStack");
+static_assert(offsetof(System_Xml_Schema_Compiler, schemasToCompile) == 0x90, "System_Xml_Schema_Compiler.schemasToCompile");
+static_assert(offsetof(System_Xml_Schema_Compiler, importedSchemas) == 0x98, "System_Xml_Schema_Compiler.importedSchemas");
+static_assert(offsetof(System_Xml_Schema_Compiler, schemaForSchema) == 0xa0, "System_Xml_Schema_Compiler.schemaForSchema");
 
 }  // namespace pha::game

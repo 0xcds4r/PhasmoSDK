@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_FromBase64Transform : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* _inputBuffer;  // 0x10
+#pragma pack(push, 1)
+struct System_Security_Cryptography_FromBase64Transform : ::pha::il2cpp::Il2CppObject {
+    uint8_t _inputBuffer;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t _inputIndex;  // 0x18
-    int32_t _whitespaces;  // 0x1c
+    Il2CppObject* _whitespaces;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.FromBase64Transform");
+        return klass;
+    }
+    int32_t get_InputBlockSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InputBlockSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_OutputBlockSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OutputBlockSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_CanTransformMultipleBlocks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanTransformMultipleBlocks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanReuseTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanReuseTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t TransformBlock(uint8_t a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransformBlock", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    uint8_t TransformFinalBlock(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransformFinalBlock", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
+    uint8_t DiscardWhiteSpaces(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DiscardWhiteSpaces", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_FromBase64Transform) == 0x20, "sizeof(System_Security_Cryptography_FromBase64Transform)");
+static_assert(offsetof(System_Security_Cryptography_FromBase64Transform, _inputBuffer) == 0x10, "System_Security_Cryptography_FromBase64Transform._inputBuffer");
+static_assert(offsetof(System_Security_Cryptography_FromBase64Transform, _inputIndex) == 0x18, "System_Security_Cryptography_FromBase64Transform._inputIndex");
+static_assert(offsetof(System_Security_Cryptography_FromBase64Transform, _whitespaces) == 0x1c, "System_Security_Cryptography_FromBase64Transform._whitespaces");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaSimpleType;
-struct System_Xml_Schema_XmlSchemaType;
-
-struct alignas(8) System_Xml_XmlNameEx : ::pha::game::System_Xml_XmlName {
+#pragma pack(push, 1)
+struct System_Xml_XmlNameEx : ::pha::game::System_Xml_XmlName {
     uint8_t flags;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::System_Xml_Schema_XmlSchemaSimpleType* memberType;  // 0x50
-    ::pha::game::System_Xml_Schema_XmlSchemaType* schemaType;  // 0x58
+    Il2CppObject* memberType;  // 0x50
+    Il2CppObject* schemaType;  // 0x58
     Il2CppObject* decl;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlNameEx");
+        return klass;
+    }
+    Il2CppObject* get_Validity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Validity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsNil() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNil", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_MemberType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemberType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SchemaType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SchemaElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SchemaAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetValidity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValidity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetIsDefault(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIsDefault", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetIsNil(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIsNil", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlNameEx) == 0x68, "sizeof(System_Xml_XmlNameEx)");
+static_assert(offsetof(System_Xml_XmlNameEx, flags) == 0x48, "System_Xml_XmlNameEx.flags");
+static_assert(offsetof(System_Xml_XmlNameEx, memberType) == 0x50, "System_Xml_XmlNameEx.memberType");
+static_assert(offsetof(System_Xml_XmlNameEx, schemaType) == 0x58, "System_Xml_XmlNameEx.schemaType");
+static_assert(offsetof(System_Xml_XmlNameEx, decl) == 0x60, "System_Xml_XmlNameEx.decl");
 
 }  // namespace pha::game

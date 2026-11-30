@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,101 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ExpressionEvaluator : ::pha::il2cpp::Il2CppObject {
-};
+struct ExpressionEvaluator_Operator;
 
-static_assert(sizeof(UnityEngine_ExpressionEvaluator) == 0x10, "sizeof(UnityEngine_ExpressionEvaluator)");
+#pragma pack(push, 1)
+struct UnityEngine_ExpressionEvaluator : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ExpressionEvaluator");
+        return klass;
+    }
+    static bool EvaluateDouble(Il2CppString* a0, double a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateDouble", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static Il2CppString* InfixToRPN(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InfixToRPN", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool NeedToPop(Il2CppObject* a0, ::pha::game::ExpressionEvaluator_Operator* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NeedToPop", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppString* ExpressionToTokens(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpressionToTokens", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static bool IsCommand(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCommand", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsVariable(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsVariable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsDelayedFunction(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDelayedFunction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsOperator(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOperator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static ::pha::game::ExpressionEvaluator_Operator* TokenToOperator(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TokenToOperator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::ExpressionEvaluator_Operator*>(a0);
+    }
+    static Il2CppString* PreFormatExpression(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreFormatExpression", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* FixUnaryOperators(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixUnaryOperators", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static double EvaluateOp(double a0, ::pha::game::ExpressionEvaluator_Op a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateOp", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1, a2, a3);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

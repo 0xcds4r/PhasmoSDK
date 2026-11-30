@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,167 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
-struct System_Text_Encoder;
-struct System_Text_Encoding;
+struct Stream;
 
-struct alignas(8) System_IO_BinaryWriter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_Stream* OutStream;  // 0x10
-    Il2CppArray<uint8_t>* _buffer;  // 0x18
-    ::pha::game::System_Text_Encoding* _encoding;  // 0x20
-    ::pha::game::System_Text_Encoder* _encoder;  // 0x28
+#pragma pack(push, 1)
+struct System_IO_BinaryWriter : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::Stream* OutStream;  // 0x10
+    uint8_t _buffer;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    Il2CppObject* _encoding;  // 0x20
+    Il2CppObject* _encoder;  // 0x28
     bool _leaveOpen;  // 0x30
     uint8_t _pad_0x31[0x7];
-    Il2CppArray<uint8_t>* _largeByteBuffer;  // 0x38
+    uint8_t _largeByteBuffer;  // 0x38
+    uint8_t _pad_0x39[0x7];
     int32_t _maxChars;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.BinaryWriter");
+        return klass;
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::Stream* get_BaseStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Write(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Byte"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Write(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Double"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Int16"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.UInt16"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.UInt32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Int64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.UInt64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write7BitEncodedInt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write7BitEncodedInt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_BinaryWriter) == 0x48, "sizeof(System_IO_BinaryWriter)");
+static_assert(offsetof(System_IO_BinaryWriter, OutStream) == 0x10, "System_IO_BinaryWriter.OutStream");
+static_assert(offsetof(System_IO_BinaryWriter, _buffer) == 0x18, "System_IO_BinaryWriter._buffer");
+static_assert(offsetof(System_IO_BinaryWriter, _encoding) == 0x20, "System_IO_BinaryWriter._encoding");
+static_assert(offsetof(System_IO_BinaryWriter, _encoder) == 0x28, "System_IO_BinaryWriter._encoder");
+static_assert(offsetof(System_IO_BinaryWriter, _leaveOpen) == 0x30, "System_IO_BinaryWriter._leaveOpen");
+static_assert(offsetof(System_IO_BinaryWriter, _largeByteBuffer) == 0x38, "System_IO_BinaryWriter._largeByteBuffer");
+static_assert(offsetof(System_IO_BinaryWriter, _maxChars) == 0x40, "System_IO_BinaryWriter._maxChars");
 
 }  // namespace pha::game

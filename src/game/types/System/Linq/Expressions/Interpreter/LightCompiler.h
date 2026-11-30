@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,639 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_DebugInfo_;
-struct System_Collections_Generic_Stack_ParameterExpression_;
-struct System_Linq_Expressions_Interpreter_HybridReferenceDictionary_LabelTarget__LabelInfo_;
-struct System_Linq_Expressions_Interpreter_InstructionList;
-struct System_Linq_Expressions_Interpreter_LabelScopeInfo;
-struct System_Linq_Expressions_Interpreter_LocalVariables;
-struct System_Linq_Expressions_StackGuard;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_LightCompiler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Linq_Expressions_Interpreter_InstructionList* _instructions;  // 0x10
-    ::pha::game::System_Linq_Expressions_Interpreter_LocalVariables* _locals;  // 0x18
-    ::pha::game::System_Collections_Generic_List_DebugInfo_* _debugInfos;  // 0x20
-    ::pha::game::System_Linq_Expressions_Interpreter_HybridReferenceDictionary_LabelTarget__LabelInfo_* _treeLabels;  // 0x28
-    ::pha::game::System_Linq_Expressions_Interpreter_LabelScopeInfo* _labelBlock;  // 0x30
-    ::pha::game::System_Collections_Generic_Stack_ParameterExpression_* _exceptionForRethrowStack;  // 0x38
-    ::pha::game::System_Linq_Expressions_Interpreter_LightCompiler* _parent;  // 0x40
-    ::pha::game::System_Linq_Expressions_StackGuard* _guard;  // 0x48
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_LightCompiler : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _instructions;  // 0x10
+    Il2CppObject* _locals;  // 0x18
+    Il2CppObject* _debugInfos;  // 0x20
+    Il2CppObject* _treeLabels;  // 0x28
+    Il2CppObject* _labelBlock;  // 0x30
+    Il2CppObject* _exceptionForRethrowStack;  // 0x38
+    Il2CppObject* _parent;  // 0x40
+    Il2CppObject* _guard;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.LightCompiler");
+        return klass;
+    }
+    Il2CppObject* get_Instructions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instructions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CompileTop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileTop", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* MakeInterpreter(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeInterpreter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CompileConstantExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileConstantExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* EnsureAvailableForClosure(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureAvailableForClosure", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ResolveLocal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveLocal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CompileGetVariable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileGetVariable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitCopyValueType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitCopyValueType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LoadLocalNoValueTypeCopy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadLocalNoValueTypeCopy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool MaybeMutableValueType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaybeMutableValueType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CompileGetBoxedVariable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileGetBoxedVariable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileSetVariable(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileSetVariable", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileParameterExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileParameterExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileBlockExpression(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileBlockExpression", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* CompileBlockStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileBlockStart", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CompileBlockEnd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileBlockEnd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileIndexExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileIndexExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitIndexGet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitIndexGet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileIndexAssignment(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileIndexAssignment", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileMemberAssignment(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileMemberAssignment", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileMemberAssignment(bool a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileMemberAssignment", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void CompileVariableAssignment(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileVariableAssignment", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileAssignBinaryExpression(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileAssignBinaryExpression", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileBinaryExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileBinaryExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileEqual(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileEqual", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CompileNotEqual(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileNotEqual", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CompileComparison(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileComparison", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileArithmetic(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileArithmetic", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CompileConvertUnaryExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileConvertUnaryExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileConvertToType(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileConvertToType", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void CompileNotExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileNotExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileUnaryExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileUnaryExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitUnaryMethodCall(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitUnaryMethodCall", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitUnaryBoolCheck(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitUnaryBoolCheck", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileAndAlsoBinaryExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileAndAlsoBinaryExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileOrElseBinaryExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileOrElseBinaryExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileLogicalBinaryExpression(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileLogicalBinaryExpression", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileMethodLogicalBinaryExpression(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileMethodLogicalBinaryExpression", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileLiftedLogicalBinaryExpression(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileLiftedLogicalBinaryExpression", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileUnliftedLogicalBinaryExpression(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileUnliftedLogicalBinaryExpression", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileConditionalExpression(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileConditionalExpression", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileLoopExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileLoopExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileSwitchExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileSwitchExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileStringSwitchExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileStringSwitchExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileLabelExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileLabelExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileGotoExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileGotoExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PushLabelBlock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushLabelBlock", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PopLabelBlock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopLabelBlock", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* EnsureLabel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureLabel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReferenceLabel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReferenceLabel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* DefineLabel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefineLabel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TryPushLabelBlock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryPushLabelBlock", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void DefineBlockLabels(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefineBlockLabels", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckRethrow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckRethrow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CompileThrowUnaryExpression(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileThrowUnaryExpression", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileTryExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileTryExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileTryFaultExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileTryFaultExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileMethodCallExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileMethodCallExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileMethodCallExpression(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileMethodCallExpression", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* CompileArrayIndexAddress(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileArrayIndexAddress", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void EmitThisForMethodCall(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitThisForMethodCall", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool ShouldWritebackNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldWritebackNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* CompileAddress(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileAddress", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CompileMultiDimArrayAccess(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileMultiDimArrayAccess", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void CompileNewExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileNewExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileMemberExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileMemberExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileMember(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileMember", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CompileNewArrayExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileNewArrayExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileDebugInfoExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileDebugInfoExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileRuntimeVariablesExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileRuntimeVariablesExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileLambdaExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileLambdaExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileCoalesceBinaryExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileCoalesceBinaryExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileInvocationExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileInvocationExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileListInitExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileListInitExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileListInit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileListInit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileMemberInitExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileMemberInitExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileMemberInit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileMemberInit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetMemberType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMemberType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void CompileQuoteUnaryExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileQuoteUnaryExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileUnboxUnaryExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileUnboxUnaryExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileTypeEqualExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileTypeEqualExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileTypeAsExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileTypeAsExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileTypeIsExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileTypeIsExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Compile(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compile", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompileAsVoid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileAsVoid", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompileNoLabelPush(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileNoLabelPush", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Compile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_LightCompiler) == 0x50, "sizeof(System_Linq_Expressions_Interpreter_LightCompiler)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LightCompiler, _instructions) == 0x10, "System_Linq_Expressions_Interpreter_LightCompiler._instructions");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LightCompiler, _locals) == 0x18, "System_Linq_Expressions_Interpreter_LightCompiler._locals");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LightCompiler, _debugInfos) == 0x20, "System_Linq_Expressions_Interpreter_LightCompiler._debugInfos");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LightCompiler, _treeLabels) == 0x28, "System_Linq_Expressions_Interpreter_LightCompiler._treeLabels");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LightCompiler, _labelBlock) == 0x30, "System_Linq_Expressions_Interpreter_LightCompiler._labelBlock");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LightCompiler, _exceptionForRethrowStack) == 0x38, "System_Linq_Expressions_Interpreter_LightCompiler._exceptionForRethrowStack");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LightCompiler, _parent) == 0x40, "System_Linq_Expressions_Interpreter_LightCompiler._parent");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LightCompiler, _guard) == 0x48, "System_Linq_Expressions_Interpreter_LightCompiler._guard");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t next;  // 0x18
-    uint32_t indexCapacityInput;  // 0x20
-    uint32_t indexCountOutput;  // 0x24
-    intptr_t indices;  // 0x28
+#pragma pack(push, 1)
+struct VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT {
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* next;  // 0x8
+    uint32_t indexCapacityInput;  // 0x10
+    uint32_t indexCountOutput;  // 0x14
+    Il2CppObject* indices;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrSceneMeshIndicesUint32MSFT");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT) == 0x30, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT, type) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT.type");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT, next) == 0x8, "VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT.next");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT, indexCapacityInput) == 0x10, "VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT.indexCapacityInput");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT, indexCountOutput) == 0x14, "VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT.indexCountOutput");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT, indices) == 0x18, "VIVE_OpenXR_SceneUnderstanding_XrSceneMeshIndicesUint32MSFT.indices");
 
 }  // namespace pha::game

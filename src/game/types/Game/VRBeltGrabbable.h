@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,37 +31,43 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
-struct Player;
-struct UnityEngine_BoxCollider;
-struct UnityEngine_MeshRenderer;
+struct PlayerCharacterAnimations;
+struct VRPlayer;
 
+#pragma pack(push, 1)
 struct VRBeltGrabbable : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::unity::GameObject* objectToEnableOnGrab;  // 0x28
+    Il2CppObject* objectToEnableOnGrab;  // 0x28
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x30
-    ::pha::game::UnityEngine_BoxCollider* boxCollider;  // 0x38
-    ::pha::game::Player* player;  // 0x40
-    ::pha::unity::Transform* parentTransform;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_MeshRenderer*>* grabbedModels;  // 0x50
-    ::pha::game::UnityEngine_MeshRenderer* beltModel;  // 0x58
-    ::pha::unity::Vector3 grabbedColliderSize;  // 0x60
-    ::pha::unity::Vector3 beltColliderSize;  // 0x6c
-    ::pha::unity::Vector3 shoulderColliderSize;  // 0x78
-    ::pha::unity::Vector3 grabbedColliderCenter;  // 0x84
-    ::pha::unity::Vector3 beltColliderCenter;  // 0x90
-    ::pha::unity::Vector3 shoulderColliderCenter;  // 0x9c
-    ::pha::unity::Vector3 originalWorldSize;  // 0xa8
-    bool init;  // 0xb4
-    bool isGrabbed;  // 0xb5
+    Il2CppObject* view;  // 0x38
+    Il2CppObject* boxCollider;  // 0x40
+    ::pha::game::VRPlayer* player;  // 0x48
+    Il2CppObject* parentTransform;  // 0x50
+    Il2CppObject* grabbedModels;  // 0x58
+    Il2CppObject* beltModel;  // 0x60
+    Il2CppObject* grabbedColliderSize;  // 0x68
+    uint8_t _pad_0x70[0x4];
+    Il2CppObject* beltColliderSize;  // 0x74
+    uint8_t _pad_0x7c[0x4];
+    Il2CppObject* grabbedColliderCenter;  // 0x80
+    uint8_t _pad_0x88[0x4];
+    Il2CppObject* beltColliderCenter;  // 0x8c
+    uint8_t _pad_0x94[0x4];
+    ::pha::game::PlayerCharacterAnimations* field_98;  // 0x98
+    Il2CppObject* field_a0;  // 0xa0
+    uint8_t _pad_0xa8[0x4];
+    bool field_ac;  // 0xac
+    bool field_ad;  // 0xad
+    bool field_ae;  // 0xae
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRBeltGrabbable");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void SetNewParent(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNewParent", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -69,34 +76,6 @@ struct VRBeltGrabbable : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void Initialise() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Initialise", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnGrab() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnGrab", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetNewParent(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetNewParent", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void SetParentNetworked(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetParentNetworked", 1);
         if (!method) {
@@ -104,39 +83,40 @@ struct VRBeltGrabbable : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void ResetTransform() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetTransform", 0);
+    void ShowOrHide(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShowOrHide", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void ShowOrHide(bool a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ShowOrHide", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    uint8_t _tail_0xb6[0x2];
+    uint8_t _tail_0xaf[0x1];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VRBeltGrabbable, objectToEnableOnGrab) == 0x28, "VRBeltGrabbable.objectToEnableOnGrab");
 static_assert(offsetof(VRBeltGrabbable, photonInteract) == 0x30, "VRBeltGrabbable.photonInteract");
-static_assert(offsetof(VRBeltGrabbable, boxCollider) == 0x38, "VRBeltGrabbable.boxCollider");
-static_assert(offsetof(VRBeltGrabbable, player) == 0x40, "VRBeltGrabbable.player");
-static_assert(offsetof(VRBeltGrabbable, parentTransform) == 0x48, "VRBeltGrabbable.parentTransform");
-static_assert(offsetof(VRBeltGrabbable, grabbedModels) == 0x50, "VRBeltGrabbable.grabbedModels");
-static_assert(offsetof(VRBeltGrabbable, beltModel) == 0x58, "VRBeltGrabbable.beltModel");
-static_assert(offsetof(VRBeltGrabbable, grabbedColliderSize) == 0x60, "VRBeltGrabbable.grabbedColliderSize");
-static_assert(offsetof(VRBeltGrabbable, beltColliderSize) == 0x6c, "VRBeltGrabbable.beltColliderSize");
-static_assert(offsetof(VRBeltGrabbable, shoulderColliderSize) == 0x78, "VRBeltGrabbable.shoulderColliderSize");
-static_assert(offsetof(VRBeltGrabbable, grabbedColliderCenter) == 0x84, "VRBeltGrabbable.grabbedColliderCenter");
-static_assert(offsetof(VRBeltGrabbable, beltColliderCenter) == 0x90, "VRBeltGrabbable.beltColliderCenter");
-static_assert(offsetof(VRBeltGrabbable, shoulderColliderCenter) == 0x9c, "VRBeltGrabbable.shoulderColliderCenter");
-static_assert(offsetof(VRBeltGrabbable, originalWorldSize) == 0xa8, "VRBeltGrabbable.originalWorldSize");
-static_assert(offsetof(VRBeltGrabbable, init) == 0xb4, "VRBeltGrabbable.init");
-static_assert(offsetof(VRBeltGrabbable, isGrabbed) == 0xb5, "VRBeltGrabbable.isGrabbed");
-static_assert(sizeof(VRBeltGrabbable) == 0xb8, "sizeof(VRBeltGrabbable)");
+static_assert(offsetof(VRBeltGrabbable, view) == 0x38, "VRBeltGrabbable.view");
+static_assert(offsetof(VRBeltGrabbable, boxCollider) == 0x40, "VRBeltGrabbable.boxCollider");
+static_assert(offsetof(VRBeltGrabbable, player) == 0x48, "VRBeltGrabbable.player");
+static_assert(offsetof(VRBeltGrabbable, parentTransform) == 0x50, "VRBeltGrabbable.parentTransform");
+static_assert(offsetof(VRBeltGrabbable, grabbedModels) == 0x58, "VRBeltGrabbable.grabbedModels");
+static_assert(offsetof(VRBeltGrabbable, beltModel) == 0x60, "VRBeltGrabbable.beltModel");
+static_assert(offsetof(VRBeltGrabbable, grabbedColliderSize) == 0x68, "VRBeltGrabbable.grabbedColliderSize");
+static_assert(offsetof(VRBeltGrabbable, beltColliderSize) == 0x74, "VRBeltGrabbable.beltColliderSize");
+static_assert(offsetof(VRBeltGrabbable, grabbedColliderCenter) == 0x80, "VRBeltGrabbable.grabbedColliderCenter");
+static_assert(offsetof(VRBeltGrabbable, beltColliderCenter) == 0x8c, "VRBeltGrabbable.beltColliderCenter");
+static_assert(offsetof(VRBeltGrabbable, field_98) == 0x98, "VRBeltGrabbable.field_98");
+static_assert(offsetof(VRBeltGrabbable, field_a0) == 0xa0, "VRBeltGrabbable.field_a0");
+static_assert(offsetof(VRBeltGrabbable, field_ac) == 0xac, "VRBeltGrabbable.field_ac");
+static_assert(offsetof(VRBeltGrabbable, field_ad) == 0xad, "VRBeltGrabbable.field_ad");
+static_assert(offsetof(VRBeltGrabbable, field_ae) == 0xae, "VRBeltGrabbable.field_ae");
 
 }  // namespace pha::game

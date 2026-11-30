@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Uri;
-
-struct alignas(8) System_Xml_XmlCachedStream : ::pha::game::System_IO_MemoryStream {
-    ::pha::game::System_Uri* uri;  // 0x50
+#pragma pack(push, 1)
+struct System_Xml_XmlCachedStream : ::pha::game::System_IO_MemoryStream {
+    Il2CppObject* uri;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlCachedStream");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlCachedStream) == 0x58, "sizeof(System_Xml_XmlCachedStream)");
+static_assert(offsetof(System_Xml_XmlCachedStream, uri) == 0x50, "System_Xml_XmlCachedStream.uri");
 
 }  // namespace pha::game

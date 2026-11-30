@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-
-struct alignas(8) Unity_XR_CoreUtils_Bindings_EventBinding : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action* _BindAction_k__BackingField;  // 0x10
-    ::pha::game::System_Action* _UnbindAction_k__BackingField;  // 0x18
-    bool m_IsBound;  // 0x20
-    uint8_t _tail_0x21[0x7];
+#pragma pack(push, 1)
+struct Unity_XR_CoreUtils_Bindings_EventBinding {
+    uint8_t _pad_0x0[0x10];
+    bool m_IsBound;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.CoreUtils.Bindings.EventBinding");
+        return klass;
+    }
+    Il2CppObject* get_BindAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BindAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_BindAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BindAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_UnbindAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnbindAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_UnbindAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UnbindAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsBound() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsBound", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Bind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Unbind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unbind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearBinding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearBinding", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_CoreUtils_Bindings_EventBinding) == 0x28, "sizeof(Unity_XR_CoreUtils_Bindings_EventBinding)");
+static_assert(offsetof(Unity_XR_CoreUtils_Bindings_EventBinding, m_IsBound) == 0x10, "Unity_XR_CoreUtils_Bindings_EventBinding.m_IsBound");
 
 }  // namespace pha::game

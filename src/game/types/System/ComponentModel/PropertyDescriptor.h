@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,207 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_ComponentModel_TypeConverter;
-struct System_Type;
-
-struct alignas(8) System_ComponentModel_PropertyDescriptor : ::pha::game::System_ComponentModel_MemberDescriptor {
-    ::pha::game::System_ComponentModel_TypeConverter* _converter;  // 0x60
-    ::pha::game::System_Collections_Hashtable* _valueChangedHandlers;  // 0x68
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _editors;  // 0x70
-    Il2CppArray<::pha::game::System_Type*>* _editorTypes;  // 0x78
+#pragma pack(push, 1)
+struct System_ComponentModel_PropertyDescriptor : ::pha::game::System_ComponentModel_MemberDescriptor {
+    Il2CppObject* _converter;  // 0x60
+    Il2CppObject* _valueChangedHandlers;  // 0x68
+    Il2CppObject* _editors;  // 0x70
+    Il2CppObject* _editorTypes;  // 0x78
     int32_t _editorCount;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.PropertyDescriptor");
+        return klass;
+    }
+    Il2CppObject* get_ComponentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ComponentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Converter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Converter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsLocalizable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLocalizable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SerializationVisibility() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SerializationVisibility", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_PropertyType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PropertyType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddValueChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddValueChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool CanResetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanResetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* CreateInstance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInstance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void FillAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillAttributes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetChildProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetChildProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetChildProperties", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetChildProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildProperties", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetEditor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEditor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetInvocationTarget(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInvocationTarget", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetTypeFromName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeFromName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnValueChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValueChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveValueChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveValueChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetValueChangedHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueChangedHandler", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ResetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ShouldSerializeValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldSerializeValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_SupportsChangeEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SupportsChangeEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x84[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_PropertyDescriptor) == 0x88, "sizeof(System_ComponentModel_PropertyDescriptor)");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptor, _converter) == 0x60, "System_ComponentModel_PropertyDescriptor._converter");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptor, _valueChangedHandlers) == 0x68, "System_ComponentModel_PropertyDescriptor._valueChangedHandlers");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptor, _editors) == 0x70, "System_ComponentModel_PropertyDescriptor._editors");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptor, _editorTypes) == 0x78, "System_ComponentModel_PropertyDescriptor._editorTypes");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptor, _editorCount) == 0x80, "System_ComponentModel_PropertyDescriptor._editorCount");
 
 }  // namespace pha::game

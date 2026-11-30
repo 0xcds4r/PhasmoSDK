@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Events_PointerEventDataEvent;
-struct UnityEngine_Coroutine;
-
-struct alignas(8) Doozy_Runtime_UIManager_Triggers_PointerLongClickTrigger : ::pha::game::Doozy_Runtime_Signals_SignalProvider {
-    ::pha::game::Doozy_Runtime_UIManager_Events_PointerEventDataEvent* OnTrigger;  // 0x68
-    float m_LongClickTriggerTime;  // 0x70
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Triggers_PointerLongClickTrigger : ::pha::game::Doozy_Runtime_Signals_SignalProvider {
+    Il2CppObject* field_68;  // 0x68
+    float field_70;  // 0x70
     uint8_t _pad_0x74[0x4];
-    ::pha::game::UnityEngine_Coroutine* _run_k__BackingField;  // 0x78
+    Il2CppObject* field_78;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Triggers.PointerLongClickTrigger");
+        return klass;
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Triggers_PointerLongClickTrigger) == 0x80, "sizeof(Doozy_Runtime_UIManager_Triggers_PointerLongClickTrigger)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Triggers_PointerLongClickTrigger, field_68) == 0x68, "Doozy_Runtime_UIManager_Triggers_PointerLongClickTrigger.field_68");
+static_assert(offsetof(Doozy_Runtime_UIManager_Triggers_PointerLongClickTrigger, field_70) == 0x70, "Doozy_Runtime_UIManager_Triggers_PointerLongClickTrigger.field_70");
+static_assert(offsetof(Doozy_Runtime_UIManager_Triggers_PointerLongClickTrigger, field_78) == 0x78, "Doozy_Runtime_UIManager_Triggers_PointerLongClickTrigger.field_78");
 
 }  // namespace pha::game

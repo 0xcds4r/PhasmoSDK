@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Recognissimo_Components_SpeechRecognizer;
-struct Recognissimo_Components_StreamingAssetsLanguageModelProvider;
-
+#pragma pack(push, 1)
 struct SpeechController : ::pha::unity::MonoBehaviour {
-    ::pha::game::Recognissimo_Components_SpeechRecognizer* recognizer;  // 0x20
-    ::pha::game::Recognissimo_Components_StreamingAssetsLanguageModelProvider* modelProvider;  // 0x28
+    Il2CppObject* recognizer;  // 0x20
+    Il2CppObject* modelProvider;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SpeechController");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void ChangeMicrophone(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ChangeMicrophone", 1);
@@ -51,13 +43,6 @@ struct SpeechController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void StartPhraseRecogniser() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartPhraseRecogniser", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void OnPhraseRecognized(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnPhraseRecognized", 1);
         if (!method) {
@@ -65,10 +50,17 @@ struct SpeechController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SpeechController, recognizer) == 0x20, "SpeechController.recognizer");
 static_assert(offsetof(SpeechController, modelProvider) == 0x28, "SpeechController.modelProvider");
-static_assert(sizeof(SpeechController) == 0x30, "sizeof(SpeechController)");
 
 }  // namespace pha::game

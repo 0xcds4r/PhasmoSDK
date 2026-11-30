@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Core_Telemetry_Internal_IMetrics;
-
-struct alignas(8) Unity_Services_Authentication_AuthenticationMetrics : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Core_Telemetry_Internal_IMetrics* m_Metrics;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_AuthenticationMetrics : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Metrics;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.AuthenticationMetrics");
+        return klass;
+    }
+    void SendNetworkErrorMetric() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendNetworkErrorMetric", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendExpiredSessionMetric() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendExpiredSessionMetric", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendClientInvalidStateExceptionMetric() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendClientInvalidStateExceptionMetric", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendClientSessionTokenNotExistsExceptionMetric() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendClientSessionTokenNotExistsExceptionMetric", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_AuthenticationMetrics) == 0x18, "sizeof(Unity_Services_Authentication_AuthenticationMetrics)");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationMetrics, m_Metrics) == 0x10, "Unity_Services_Authentication_AuthenticationMetrics.m_Metrics");
 
 }  // namespace pha::game

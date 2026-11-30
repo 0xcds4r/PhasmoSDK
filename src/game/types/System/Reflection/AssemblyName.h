@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,207 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_CultureInfo;
-struct System_Reflection_StrongNameKeyPair;
-struct System_Version;
-
-struct alignas(8) System_Reflection_AssemblyName : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    ::pha::il2cpp::Il2CppString* codebase;  // 0x18
+#pragma pack(push, 1)
+struct System_Reflection_AssemblyName : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* name;  // 0x10
+    Il2CppString* codebase;  // 0x18
     int32_t major;  // 0x20
     int32_t minor;  // 0x24
     int32_t build;  // 0x28
     int32_t revision;  // 0x2c
-    ::pha::game::System_Globalization_CultureInfo* cultureinfo;  // 0x30
-    int32_t flags;  // 0x38
-    int32_t hashalg;  // 0x3c
-    ::pha::game::System_Reflection_StrongNameKeyPair* keypair;  // 0x40
-    Il2CppArray<uint8_t>* publicKey;  // 0x48
-    Il2CppArray<uint8_t>* keyToken;  // 0x50
-    int32_t versioncompat;  // 0x58
-    uint8_t _pad_0x5c[0x4];
-    ::pha::game::System_Version* version;  // 0x60
-    int32_t processor_architecture;  // 0x68
-    int32_t contentType;  // 0x6c
+    Il2CppObject* cultureinfo;  // 0x30
+    Il2CppObject* flags;  // 0x38
+    Il2CppObject* hashalg() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    Il2CppObject* keypair;  // 0x40
+    uint8_t publicKey;  // 0x48
+    uint8_t _pad_0x49[0x7];
+    uint8_t keyToken;  // 0x50
+    uint8_t _pad_0x51[0x7];
+    Il2CppObject* versioncompat;  // 0x58
+    Il2CppObject* version;  // 0x60
+    Il2CppObject* processor_architecture;  // 0x68
+    Il2CppObject* contentType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x6c, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.AssemblyName");
+        return klass;
+    }
+    static bool ParseAssemblyName(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseAssemblyName", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CultureInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CultureInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CultureInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CultureInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Flags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Flags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Flags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Flags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_FullName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FullName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Version(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Version", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t GetPublicKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPublicKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t GetPublicKeyToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPublicKeyToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    bool get_IsPublicKeyValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPublicKeyValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t InternalGetPublicKeyToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetPublicKeyToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    static void get_public_token(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_public_token", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    uint8_t ComputePublicKeyToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputePublicKeyToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void SetPublicKey(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPublicKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDeserialization(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialization", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FillName(Il2CppObject* a0, Il2CppString* a1, bool a2, bool a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillName", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_AssemblyName) == 0x70, "sizeof(System_Reflection_AssemblyName)");
+static_assert(offsetof(System_Reflection_AssemblyName, name) == 0x10, "System_Reflection_AssemblyName.name");
+static_assert(offsetof(System_Reflection_AssemblyName, codebase) == 0x18, "System_Reflection_AssemblyName.codebase");
+static_assert(offsetof(System_Reflection_AssemblyName, major) == 0x20, "System_Reflection_AssemblyName.major");
+static_assert(offsetof(System_Reflection_AssemblyName, minor) == 0x24, "System_Reflection_AssemblyName.minor");
+static_assert(offsetof(System_Reflection_AssemblyName, build) == 0x28, "System_Reflection_AssemblyName.build");
+static_assert(offsetof(System_Reflection_AssemblyName, revision) == 0x2c, "System_Reflection_AssemblyName.revision");
+static_assert(offsetof(System_Reflection_AssemblyName, cultureinfo) == 0x30, "System_Reflection_AssemblyName.cultureinfo");
+static_assert(offsetof(System_Reflection_AssemblyName, flags) == 0x38, "System_Reflection_AssemblyName.flags");
+static_assert(offsetof(System_Reflection_AssemblyName, keypair) == 0x40, "System_Reflection_AssemblyName.keypair");
+static_assert(offsetof(System_Reflection_AssemblyName, publicKey) == 0x48, "System_Reflection_AssemblyName.publicKey");
+static_assert(offsetof(System_Reflection_AssemblyName, keyToken) == 0x50, "System_Reflection_AssemblyName.keyToken");
+static_assert(offsetof(System_Reflection_AssemblyName, versioncompat) == 0x58, "System_Reflection_AssemblyName.versioncompat");
+static_assert(offsetof(System_Reflection_AssemblyName, version) == 0x60, "System_Reflection_AssemblyName.version");
+static_assert(offsetof(System_Reflection_AssemblyName, processor_architecture) == 0x68, "System_Reflection_AssemblyName.processor_architecture");
 
 }  // namespace pha::game

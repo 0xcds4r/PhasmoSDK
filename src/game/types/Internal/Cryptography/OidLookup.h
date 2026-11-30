@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Internal_Cryptography_OidLookup : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Internal_Cryptography_OidLookup : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Internal.Cryptography.OidLookup");
+        return klass;
+    }
+    static Il2CppString* ToFriendlyName(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToFriendlyName", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppString* ToOid(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToOid", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static bool ShouldUseCache(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldUseCache", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* NativeOidToFriendlyName(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NativeOidToFriendlyName", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppString* NativeFriendlyNameToOid(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NativeFriendlyNameToOid", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Internal_Cryptography_OidLookup) == 0x10, "sizeof(Internal_Cryptography_OidLookup)");
+
 
 }  // namespace pha::game

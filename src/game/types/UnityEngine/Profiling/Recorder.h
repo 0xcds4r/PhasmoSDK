@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Profiling/ProfilerRecorder.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Profiling_Recorder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Profiling_ProfilerRecorder m_RecorderCPU;  // 0x10
-    ::pha::game::Unity_Profiling_ProfilerRecorder m_RecorderGPU;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Profiling_Recorder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_RecorderCPU;  // 0x10
+    Il2CppObject* m_RecorderGPU;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Profiling.Recorder");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_elapsedNanoseconds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_elapsedNanoseconds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_gpuElapsedNanoseconds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gpuElapsedNanoseconds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int32_t get_sampleBlockCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sampleBlockCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_gpuSampleBlockCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gpuSampleBlockCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SetEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Profiling_Recorder) == 0x20, "sizeof(UnityEngine_Profiling_Recorder)");
+static_assert(offsetof(UnityEngine_Profiling_Recorder, m_RecorderCPU) == 0x10, "UnityEngine_Profiling_Recorder.m_RecorderCPU");
+static_assert(offsetof(UnityEngine_Profiling_Recorder, m_RecorderGPU) == 0x18, "UnityEngine_Profiling_Recorder.m_RecorderGPU");
 
 }  // namespace pha::game

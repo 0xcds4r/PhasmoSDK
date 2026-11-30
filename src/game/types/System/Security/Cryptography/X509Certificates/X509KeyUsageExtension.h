@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_X509Certificates_X509KeyUsageExtension : ::pha::game::System_Security_Cryptography_X509Certificates_X509Extension {
-    int32_t _keyUsages;  // 0x28
-    int32_t _status;  // 0x2c
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X509KeyUsageExtension : ::pha::game::System_Security_Cryptography_X509Certificates_X509Extension {
+    Il2CppObject* _keyUsages;  // 0x28
+    Il2CppObject* _status() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X509KeyUsageExtension");
+        return klass;
+    }
+    Il2CppObject* get_KeyUsages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyUsages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetValidFlags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValidFlags", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Decode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t Encode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* ToString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509KeyUsageExtension) == 0x30, "sizeof(System_Security_Cryptography_X509Certificates_X509KeyUsageExtension)");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509KeyUsageExtension, _keyUsages) == 0x28, "System_Security_Cryptography_X509Certificates_X509KeyUsageExtension._keyUsages");
 
 }  // namespace pha::game

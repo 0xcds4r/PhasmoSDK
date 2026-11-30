@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Chat_ChatAppSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* AppIdChat;  // 0x10
-    ::pha::il2cpp::Il2CppString* AppVersion;  // 0x18
-    ::pha::il2cpp::Il2CppString* FixedRegion;  // 0x20
-    ::pha::il2cpp::Il2CppString* Server;  // 0x28
+#pragma pack(push, 1)
+struct Photon_Chat_ChatAppSettings : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* AppIdChat;  // 0x10
+    Il2CppString* AppVersion;  // 0x18
+    Il2CppString* FixedRegion;  // 0x20
+    Il2CppString* Server;  // 0x28
     uint16_t Port;  // 0x30
     uint8_t _pad_0x32[0x6];
-    ::pha::il2cpp::Il2CppString* ProxyServer;  // 0x38
-    uint8_t Protocol;  // 0x40
-    bool EnableProtocolFallback;  // 0x41
-    uint8_t NetworkLogging;  // 0x42
-    uint8_t _tail_0x43[0x5];
+    Il2CppString* ProxyServer;  // 0x38
+    Il2CppObject* Protocol;  // 0x40
+    bool EnableProtocolFallback() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x41, sizeof(value)); return value; }
+    Il2CppObject* NetworkLogging() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x42, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Chat.ChatAppSettings");
+        return klass;
+    }
+    bool get_IsDefaultNameServer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDefaultNameServer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Chat_ChatAppSettings) == 0x48, "sizeof(Photon_Chat_ChatAppSettings)");
+static_assert(offsetof(Photon_Chat_ChatAppSettings, AppIdChat) == 0x10, "Photon_Chat_ChatAppSettings.AppIdChat");
+static_assert(offsetof(Photon_Chat_ChatAppSettings, AppVersion) == 0x18, "Photon_Chat_ChatAppSettings.AppVersion");
+static_assert(offsetof(Photon_Chat_ChatAppSettings, FixedRegion) == 0x20, "Photon_Chat_ChatAppSettings.FixedRegion");
+static_assert(offsetof(Photon_Chat_ChatAppSettings, Server) == 0x28, "Photon_Chat_ChatAppSettings.Server");
+static_assert(offsetof(Photon_Chat_ChatAppSettings, Port) == 0x30, "Photon_Chat_ChatAppSettings.Port");
+static_assert(offsetof(Photon_Chat_ChatAppSettings, ProxyServer) == 0x38, "Photon_Chat_ChatAppSettings.ProxyServer");
+static_assert(offsetof(Photon_Chat_ChatAppSettings, Protocol) == 0x40, "Photon_Chat_ChatAppSettings.Protocol");
 
 }  // namespace pha::game

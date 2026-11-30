@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_Universal_UniversalRenderPipelineEditorResources_MaterialResources;
-struct UnityEngine_Rendering_Universal_UniversalRenderPipelineEditorResources_ShaderResources;
+struct UniversalRenderPipelineEditorResources_MaterialResources;
+struct UniversalRenderPipelineEditorResources_ShaderResources;
 
-struct alignas(8) UnityEngine_Rendering_Universal_UniversalRenderPipelineEditorResources : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_Rendering_Universal_UniversalRenderPipelineEditorResources_ShaderResources* shaders;  // 0x18
-    ::pha::game::UnityEngine_Rendering_Universal_UniversalRenderPipelineEditorResources_MaterialResources* materials;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_UniversalRenderPipelineEditorResources : ::pha::game::UnityEngine_ScriptableObject {
+    ::pha::game::UniversalRenderPipelineEditorResources_ShaderResources* shaders;  // 0x18
+    ::pha::game::UniversalRenderPipelineEditorResources_MaterialResources* materials;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.UniversalRenderPipelineEditorResources");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_UniversalRenderPipelineEditorResources) == 0x28, "sizeof(UnityEngine_Rendering_Universal_UniversalRenderPipelineEditorResources)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineEditorResources, shaders) == 0x18, "UnityEngine_Rendering_Universal_UniversalRenderPipelineEditorResources.shaders");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipelineEditorResources, materials) == 0x20, "UnityEngine_Rendering_Universal_UniversalRenderPipelineEditorResources.materials");
 
 }  // namespace pha::game

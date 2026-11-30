@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,133 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_UtilityScripts_IPunTurnManagerCallbacks;
-struct Photon_Realtime_Player;
-struct System_Collections_Generic_HashSet_Player_;
+struct Player;
 
-struct alignas(8) Photon_Pun_UtilityScripts_PunTurnManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
-    ::pha::game::Photon_Realtime_Player* sender;  // 0x28
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_PunTurnManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
+    ::pha::game::Player* sender;  // 0x28
     float TurnDuration;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::Photon_Pun_UtilityScripts_IPunTurnManagerCallbacks* TurnManagerListener;  // 0x38
-    ::pha::game::System_Collections_Generic_HashSet_Player_* finishedPlayers;  // 0x40
+    Il2CppObject* TurnManagerListener;  // 0x38
+    Il2CppObject* finishedPlayers;  // 0x40
     bool _isOverCallProcessed;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.PunTurnManager");
+        return klass;
+    }
+    int32_t get_Turn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Turn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Turn(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Turn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_ElapsedTimeInTurn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElapsedTimeInTurn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_RemainingSecondsInTurn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RemainingSecondsInTurn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_IsCompletedByAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompletedByAll", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsFinishedByMe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFinishedByMe", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsOver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BeginTurn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginTurn", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendMove(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendMove", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool GetPlayerFinishedTurn(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerFinishedTurn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ProcessOnEvent(uint8_t a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessOnEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRoomPropertiesUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomPropertiesUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_PunTurnManager) == 0x50, "sizeof(Photon_Pun_UtilityScripts_PunTurnManager)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PunTurnManager, sender) == 0x28, "Photon_Pun_UtilityScripts_PunTurnManager.sender");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PunTurnManager, TurnDuration) == 0x30, "Photon_Pun_UtilityScripts_PunTurnManager.TurnDuration");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PunTurnManager, TurnManagerListener) == 0x38, "Photon_Pun_UtilityScripts_PunTurnManager.TurnManagerListener");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PunTurnManager, finishedPlayers) == 0x40, "Photon_Pun_UtilityScripts_PunTurnManager.finishedPlayers");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PunTurnManager, _isOverCallProcessed) == 0x48, "Photon_Pun_UtilityScripts_PunTurnManager._isOverCallProcessed");
 
 }  // namespace pha::game

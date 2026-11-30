@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_HumanLimit {
-    ::pha::unity::Vector3 m_Min;  // 0x0
-    ::pha::unity::Vector3 m_Max;  // 0xc
-    ::pha::unity::Vector3 m_Center;  // 0x18
+    Il2CppObject* m_Min;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* m_Max;  // 0xc
+    uint8_t _pad_0x14[0x4];
+    Il2CppObject* m_Center;  // 0x18
+    uint8_t _pad_0x20[0x4];
     float m_AxisLength;  // 0x24
     int32_t m_UseDefaultValues;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.HumanLimit");
+        return klass;
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_HumanLimit) == 0x2c, "sizeof(UnityEngine_HumanLimit)");
+static_assert(offsetof(UnityEngine_HumanLimit, m_Min) == 0x0, "UnityEngine_HumanLimit.m_Min");
+static_assert(offsetof(UnityEngine_HumanLimit, m_Max) == 0xc, "UnityEngine_HumanLimit.m_Max");
+static_assert(offsetof(UnityEngine_HumanLimit, m_Center) == 0x18, "UnityEngine_HumanLimit.m_Center");
+static_assert(offsetof(UnityEngine_HumanLimit, m_AxisLength) == 0x24, "UnityEngine_HumanLimit.m_AxisLength");
+static_assert(offsetof(UnityEngine_HumanLimit, m_UseDefaultValues) == 0x28, "UnityEngine_HumanLimit.m_UseDefaultValues");
 
 }  // namespace pha::game

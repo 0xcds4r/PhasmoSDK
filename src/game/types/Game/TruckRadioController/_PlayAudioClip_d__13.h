@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Photon/Pun/PhotonMessageInfo.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,20 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TruckRadioController;
-
-struct alignas(8) TruckRadioController__PlayAudioClip_d__13 : ::pha::il2cpp::Il2CppObject {
-    int32_t __1__state;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppObject* __2__current;  // 0x18
-    ::pha::game::Photon_Pun_PhotonMessageInfo info;  // 0x20
+#pragma pack(push, 1)
+struct TruckRadioController__PlayAudioClip_d__13 : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* info;  // 0x20
+    uint8_t _pad_0x28[0x10];
     int32_t id;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::TruckRadioController* __4__this;  // 0x40
+    uint8_t _pad_0x3c[0xc];
     int32_t rand;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TruckRadioController._PlayAudioClip_d__13");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TruckRadioController__PlayAudioClip_d__13) == 0x50, "sizeof(TruckRadioController__PlayAudioClip_d__13)");
+static_assert(offsetof(TruckRadioController__PlayAudioClip_d__13, info) == 0x20, "TruckRadioController__PlayAudioClip_d__13.info");
+static_assert(offsetof(TruckRadioController__PlayAudioClip_d__13, id) == 0x38, "TruckRadioController__PlayAudioClip_d__13.id");
+static_assert(offsetof(TruckRadioController__PlayAudioClip_d__13, rand) == 0x48, "TruckRadioController__PlayAudioClip_d__13.rand");
 
 }  // namespace pha::game

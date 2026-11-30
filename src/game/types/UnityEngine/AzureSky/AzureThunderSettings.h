@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_AudioClip;
-
-struct alignas(8) UnityEngine_AzureSky_AzureThunderSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Transform* thunderPrefab;  // 0x10
-    ::pha::game::UnityEngine_AudioClip* audioClip;  // 0x18
-    ::pha::game::UnityEngine_AnimationCurve* lightFrequency;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureThunderSettings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* thunderPrefab;  // 0x10
+    Il2CppObject* audioClip;  // 0x18
+    Il2CppObject* lightFrequency;  // 0x20
     float audioDelay;  // 0x28
-    ::pha::unity::Vector3 position;  // 0x2c
+    Il2CppObject* position;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureThunderSettings");
+        return klass;
+    }
+    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureThunderSettings) == 0x38, "sizeof(UnityEngine_AzureSky_AzureThunderSettings)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureThunderSettings, thunderPrefab) == 0x10, "UnityEngine_AzureSky_AzureThunderSettings.thunderPrefab");
+static_assert(offsetof(UnityEngine_AzureSky_AzureThunderSettings, audioClip) == 0x18, "UnityEngine_AzureSky_AzureThunderSettings.audioClip");
+static_assert(offsetof(UnityEngine_AzureSky_AzureThunderSettings, lightFrequency) == 0x20, "UnityEngine_AzureSky_AzureThunderSettings.lightFrequency");
+static_assert(offsetof(UnityEngine_AzureSky_AzureThunderSettings, audioDelay) == 0x28, "UnityEngine_AzureSky_AzureThunderSettings.audioDelay");
+static_assert(offsetof(UnityEngine_AzureSky_AzureThunderSettings, position) == 0x2c, "UnityEngine_AzureSky_AzureThunderSettings.position");
 
 }  // namespace pha::game

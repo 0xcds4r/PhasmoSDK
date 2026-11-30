@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,31 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct CosmeticData;
+struct CosmeticItemDB;
+struct CosmeticMaterialOption;
 struct Map;
 struct Prestige;
 struct StoreItem;
-struct System_Collections_Generic_Queue_UnlockPopup_;
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Button;
-struct UnlockPopup;
 struct UnlockUI;
 
+#pragma pack(push, 1)
 struct UnlockPopupUI : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* blackout;  // 0x20
-    ::pha::unity::Transform* popupTransform;  // 0x28
-    ::pha::game::UnityEngine_UI_Button* acceptButton;  // 0x30
-    ::pha::game::UnityEngine_Sprite* moneySprite;  // 0x38
-    ::pha::game::UnityEngine_Sprite* prestigeSprite;  // 0x40
-    ::pha::game::UnityEngine_Sprite* intermediateSprite;  // 0x48
-    ::pha::game::UnityEngine_Sprite* proSprite;  // 0x50
-    ::pha::game::UnityEngine_Sprite* nightmareSprite;  // 0x58
-    ::pha::game::UnityEngine_Sprite* insanitySprite;  // 0x60
-    ::pha::game::UnityEngine_Sprite* customSprite;  // 0x68
-    Il2CppArray<::pha::game::UnlockUI*>* allUnlockSlots;  // 0x70
-    ::pha::game::System_Collections_Generic_Queue_UnlockPopup_* popupsQueue;  // 0x78
-    ::pha::game::UnlockPopup* popup;  // 0x80
-    ::pha::game::UnlockPopup* tempPopup;  // 0x88
-    bool isActive;  // 0x90
+    ::pha::game::CosmeticItemDB* cosmeticItemDB;  // 0x20
+    Il2CppObject* blackout;  // 0x28
+    Il2CppObject* popupTransform;  // 0x30
+    Il2CppObject* acceptButton;  // 0x38
+    Il2CppObject* moneySprite;  // 0x40
+    Il2CppObject* prestigeSprite;  // 0x48
+    Il2CppObject* intermediateSprite;  // 0x50
+    Il2CppObject* proSprite;  // 0x58
+    Il2CppObject* nightmareSprite;  // 0x60
+    Il2CppObject* insanitySprite;  // 0x68
+    Il2CppObject* customSprite;  // 0x70
+    ::pha::game::UnlockUI* allUnlockSlots;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* field_90;  // 0x90
+    bool isActive;  // 0x98
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnlockPopupUI");
         return klass;
@@ -63,8 +65,36 @@ struct UnlockPopupUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void AddUnlock(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddUnlock", {"Prestige"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void AddUnlock(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("AddUnlock", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool AddUnlockCosmeticById(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUnlockCosmeticById", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void AddPrestigeUnlock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPrestigeUnlock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddUnlock(::pha::game::Map* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddUnlock", {"Map"});
         if (!method) {
             return;
         }
@@ -77,20 +107,6 @@ struct UnlockPopupUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void AddUnlock(::pha::game::Map* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("AddUnlock", {"Map"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AddUnlock(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("AddUnlock", {"Prestige"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void AddUnlock(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("AddUnlock", {"System.Int32"});
         if (!method) {
@@ -98,12 +114,19 @@ struct UnlockPopupUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void AddPrestigeUnlock() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddPrestigeUnlock", 0);
+    bool AddUnlockThemeById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUnlockThemeById", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void AddUnlock(::pha::game::CosmeticData* a0, ::pha::game::CosmeticMaterialOption* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUnlock", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
     void Show() {
         static const il2cpp::Method method = StaticClass().GetMethod("Show", 0);
@@ -112,45 +135,25 @@ struct UnlockPopupUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ShowNextPopup() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ShowNextPopup", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void HidePopup() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HidePopup", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Disable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    uint8_t _tail_0x91[0x7];
+    uint8_t _tail_0x99[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(UnlockPopupUI, blackout) == 0x20, "UnlockPopupUI.blackout");
-static_assert(offsetof(UnlockPopupUI, popupTransform) == 0x28, "UnlockPopupUI.popupTransform");
-static_assert(offsetof(UnlockPopupUI, acceptButton) == 0x30, "UnlockPopupUI.acceptButton");
-static_assert(offsetof(UnlockPopupUI, moneySprite) == 0x38, "UnlockPopupUI.moneySprite");
-static_assert(offsetof(UnlockPopupUI, prestigeSprite) == 0x40, "UnlockPopupUI.prestigeSprite");
-static_assert(offsetof(UnlockPopupUI, intermediateSprite) == 0x48, "UnlockPopupUI.intermediateSprite");
-static_assert(offsetof(UnlockPopupUI, proSprite) == 0x50, "UnlockPopupUI.proSprite");
-static_assert(offsetof(UnlockPopupUI, nightmareSprite) == 0x58, "UnlockPopupUI.nightmareSprite");
-static_assert(offsetof(UnlockPopupUI, insanitySprite) == 0x60, "UnlockPopupUI.insanitySprite");
-static_assert(offsetof(UnlockPopupUI, customSprite) == 0x68, "UnlockPopupUI.customSprite");
-static_assert(offsetof(UnlockPopupUI, allUnlockSlots) == 0x70, "UnlockPopupUI.allUnlockSlots");
-static_assert(offsetof(UnlockPopupUI, popupsQueue) == 0x78, "UnlockPopupUI.popupsQueue");
-static_assert(offsetof(UnlockPopupUI, popup) == 0x80, "UnlockPopupUI.popup");
-static_assert(offsetof(UnlockPopupUI, tempPopup) == 0x88, "UnlockPopupUI.tempPopup");
-static_assert(offsetof(UnlockPopupUI, isActive) == 0x90, "UnlockPopupUI.isActive");
-static_assert(sizeof(UnlockPopupUI) == 0x98, "sizeof(UnlockPopupUI)");
+static_assert(offsetof(UnlockPopupUI, cosmeticItemDB) == 0x20, "UnlockPopupUI.cosmeticItemDB");
+static_assert(offsetof(UnlockPopupUI, blackout) == 0x28, "UnlockPopupUI.blackout");
+static_assert(offsetof(UnlockPopupUI, popupTransform) == 0x30, "UnlockPopupUI.popupTransform");
+static_assert(offsetof(UnlockPopupUI, acceptButton) == 0x38, "UnlockPopupUI.acceptButton");
+static_assert(offsetof(UnlockPopupUI, moneySprite) == 0x40, "UnlockPopupUI.moneySprite");
+static_assert(offsetof(UnlockPopupUI, prestigeSprite) == 0x48, "UnlockPopupUI.prestigeSprite");
+static_assert(offsetof(UnlockPopupUI, intermediateSprite) == 0x50, "UnlockPopupUI.intermediateSprite");
+static_assert(offsetof(UnlockPopupUI, proSprite) == 0x58, "UnlockPopupUI.proSprite");
+static_assert(offsetof(UnlockPopupUI, nightmareSprite) == 0x60, "UnlockPopupUI.nightmareSprite");
+static_assert(offsetof(UnlockPopupUI, insanitySprite) == 0x68, "UnlockPopupUI.insanitySprite");
+static_assert(offsetof(UnlockPopupUI, customSprite) == 0x70, "UnlockPopupUI.customSprite");
+static_assert(offsetof(UnlockPopupUI, allUnlockSlots) == 0x78, "UnlockPopupUI.allUnlockSlots");
+static_assert(offsetof(UnlockPopupUI, field_80) == 0x80, "UnlockPopupUI.field_80");
+static_assert(offsetof(UnlockPopupUI, field_88) == 0x88, "UnlockPopupUI.field_88");
+static_assert(offsetof(UnlockPopupUI, field_90) == 0x90, "UnlockPopupUI.field_90");
+static_assert(offsetof(UnlockPopupUI, isActive) == 0x98, "UnlockPopupUI.isActive");
 
 }  // namespace pha::game

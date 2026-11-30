@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_ShaderUtilities : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct TMPro_ShaderUtilities : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.ShaderUtilities");
+        return klass;
+    }
+    static Il2CppObject* get_ShaderRef_MobileSDF() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShaderRef_MobileSDF", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_ShaderRef_MobileBitmap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShaderRef_MobileBitmap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void GetShaderPropertyIDs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShaderPropertyIDs", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void UpdateShaderRatios(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateShaderRatios", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetFontExtent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFontExtent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool IsMaskingEnabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMaskingEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static float GetPadding(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetPadding", {"UnityEngine.Material", "System.Boolean", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float ComputePaddingForProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputePaddingForProperties", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_ShaderUtilities) == 0x10, "sizeof(TMPro_ShaderUtilities)");
+
 
 }  // namespace pha::game

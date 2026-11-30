@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngineInternal_GenericStack : ::pha::game::System_Collections_Stack {
+#pragma pack(push, 1)
+struct UnityEngineInternal_GenericStack : ::pha::game::System_Collections_Stack {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngineInternal.GenericStack");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngineInternal_GenericStack) == 0x28, "sizeof(UnityEngineInternal_GenericStack)");
+
 
 }  // namespace pha::game

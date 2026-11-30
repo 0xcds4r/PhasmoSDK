@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,104 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_TypeConverter_StandardValuesCollection;
-struct System_Type;
+struct TypeConverter_StandardValuesCollection;
 
-struct alignas(8) System_ComponentModel_EnumConverter : ::pha::game::System_ComponentModel_TypeConverter {
-    ::pha::game::System_ComponentModel_TypeConverter_StandardValuesCollection* values;  // 0x10
-    ::pha::game::System_Type* type;  // 0x18
+#pragma pack(push, 1)
+struct System_ComponentModel_EnumConverter : ::pha::game::System_ComponentModel_TypeConverter {
+    ::pha::game::TypeConverter_StandardValuesCollection* values;  // 0x10
+    Il2CppObject* type;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.EnumConverter");
+        return klass;
+    }
+    Il2CppObject* get_EnumType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnumType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::TypeConverter_StandardValuesCollection* get_Values() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Values", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TypeConverter_StandardValuesCollection*>(this);
+    }
+    void set_Values(::pha::game::TypeConverter_StandardValuesCollection* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Values", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CanConvertFrom(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanConvertFrom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool CanConvertTo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanConvertTo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* get_Comparer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Comparer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ConvertFrom(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertFrom", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ConvertTo(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertTo", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    ::pha::game::TypeConverter_StandardValuesCollection* GetStandardValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStandardValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TypeConverter_StandardValuesCollection*>(this, a0);
+    }
+    bool GetStandardValuesExclusive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStandardValuesExclusive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool GetStandardValuesSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStandardValuesSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsValid(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_EnumConverter) == 0x20, "sizeof(System_ComponentModel_EnumConverter)");
+static_assert(offsetof(System_ComponentModel_EnumConverter, values) == 0x10, "System_ComponentModel_EnumConverter.values");
+static_assert(offsetof(System_ComponentModel_EnumConverter, type) == 0x18, "System_ComponentModel_EnumConverter.type");
 
 }  // namespace pha::game

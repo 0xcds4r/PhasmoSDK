@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,283 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Net_Security_MobileAuthenticatedStream;
-struct Mono_Net_Security_MobileTlsProvider;
-struct Mono_Security_Interface_MonoTlsSettings;
-struct System_Net_Security_LocalCertificateSelectionCallback;
-struct System_Net_Security_RemoteCertificateValidationCallback;
-
-struct alignas(8) System_Net_Security_SslStream : ::pha::game::System_Net_Security_AuthenticatedStream {
-    ::pha::game::Mono_Net_Security_MobileTlsProvider* provider;  // 0x38
-    ::pha::game::Mono_Security_Interface_MonoTlsSettings* settings;  // 0x40
-    ::pha::game::System_Net_Security_RemoteCertificateValidationCallback* validationCallback;  // 0x48
-    ::pha::game::System_Net_Security_LocalCertificateSelectionCallback* selectionCallback;  // 0x50
-    ::pha::game::Mono_Net_Security_MobileAuthenticatedStream* impl;  // 0x58
+#pragma pack(push, 1)
+struct System_Net_Security_SslStream : ::pha::game::System_Net_Security_AuthenticatedStream {
+    Il2CppObject* provider() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    Il2CppObject* settings() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    Il2CppObject* validationCallback() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x48, sizeof(value)); return value; }
+    Il2CppObject* selectionCallback;  // 0x50
+    Il2CppObject* impl;  // 0x58
     bool explicitSettings;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Security.SslStream");
+        return klass;
+    }
+    Il2CppObject* get_Impl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Impl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_InternalTargetHost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalTargetHost", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* GetProvider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProvider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void SetAndVerifyValidationCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAndVerifyValidationCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAndVerifySelectionCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAndVerifySelectionCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AuthenticateAsClient(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AuthenticateAsClient", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* BeginAuthenticateAsClient(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginAuthenticateAsClient", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void EndAuthenticateAsClient(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndAuthenticateAsClient", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AuthenticateAsServer(Il2CppObject* a0, bool a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AuthenticateAsServer", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* AuthenticateAsClientAsync(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AuthenticateAsClientAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool get_IsAuthenticated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAuthenticated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_LocalCertificate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalCertificate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_CanSeek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanSeek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanRead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanRead", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanTimeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanWrite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanWrite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_ReadTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReadTimeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ReadTimeout(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ReadTimeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_WriteTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WriteTimeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_WriteTimeout(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_WriteTimeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_Position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_Position(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLength(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t Seek(int64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Seek", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0, a1);
+    }
+    Il2CppObject* FlushAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckDisposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDisposed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t Read(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    void Write(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadAsync(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* WriteAsync(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* BeginRead(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRead", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t EndRead(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRead", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* BeginWrite(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginWrite", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void EndWrite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndWrite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x61[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Security_SslStream) == 0x68, "sizeof(System_Net_Security_SslStream)");
+static_assert(offsetof(System_Net_Security_SslStream, selectionCallback) == 0x50, "System_Net_Security_SslStream.selectionCallback");
+static_assert(offsetof(System_Net_Security_SslStream, impl) == 0x58, "System_Net_Security_SslStream.impl");
+static_assert(offsetof(System_Net_Security_SslStream, explicitSettings) == 0x60, "System_Net_Security_SslStream.explicitSettings");
 
 }  // namespace pha::game

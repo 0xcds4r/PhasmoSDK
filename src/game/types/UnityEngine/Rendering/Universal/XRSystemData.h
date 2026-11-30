@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_Universal_XRSystemData_ShaderResources;
+struct XRSystemData_ShaderResources;
 
-struct alignas(8) UnityEngine_Rendering_Universal_XRSystemData : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_Rendering_Universal_XRSystemData_ShaderResources* shaders;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_XRSystemData : ::pha::game::UnityEngine_ScriptableObject {
+    ::pha::game::XRSystemData_ShaderResources* shaders;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.XRSystemData");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_XRSystemData) == 0x20, "sizeof(UnityEngine_Rendering_Universal_XRSystemData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_XRSystemData, shaders) == 0x18, "UnityEngine_Rendering_Universal_XRSystemData.shaders");
 
 }  // namespace pha::game

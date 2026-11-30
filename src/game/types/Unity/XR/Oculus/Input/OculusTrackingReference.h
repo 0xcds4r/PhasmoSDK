@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputDevice.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,18 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_IntegerControl;
-struct UnityEngine_InputSystem_Controls_QuaternionControl;
-struct UnityEngine_InputSystem_Controls_Vector3Control;
-
-struct alignas(8) Unity_XR_Oculus_Input_OculusTrackingReference : ::pha::game::UnityEngine_InputSystem_InputDevice {
-    ::pha::game::UnityEngine_InputSystem_Controls_IntegerControl* _trackingState_k__BackingField;  // 0x208
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _isTracked_k__BackingField;  // 0x210
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _devicePosition_k__BackingField;  // 0x218
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _deviceRotation_k__BackingField;  // 0x220
+#pragma pack(push, 1)
+struct Unity_XR_Oculus_Input_OculusTrackingReference : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _trackingState_k__BackingField;  // 0x10
+    Il2CppObject* _isTracked_k__BackingField;  // 0x18
+    Il2CppObject* _devicePosition_k__BackingField;  // 0x20
+    Il2CppObject* _deviceRotation_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.Oculus.Input.OculusTrackingReference");
+        return klass;
+    }
+    Il2CppObject* get_trackingState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackingState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackingState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackingState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_isTracked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTracked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_isTracked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTracked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_devicePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_devicePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_devicePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_devicePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_Oculus_Input_OculusTrackingReference) == 0x228, "sizeof(Unity_XR_Oculus_Input_OculusTrackingReference)");
+
 
 }  // namespace pha::game

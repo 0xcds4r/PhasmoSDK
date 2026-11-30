@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/TMPro/TMP_TextElement/Legacy.h"
+#include "game/types/TMPro/TMP_TextElement_Legacy.h"
 
 namespace pha::game {
 
@@ -29,16 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-
-struct alignas(8) TMPro_TMP_Sprite : ::pha::game::TMPro_TMP_TextElement_Legacy {
-    ::pha::il2cpp::Il2CppString* name;  // 0x38
+#pragma pack(push, 1)
+struct TMPro_TMP_Sprite : ::pha::game::TMPro_TMP_TextElement_Legacy {
+    Il2CppString* name;  // 0x38
     int32_t hashCode;  // 0x40
     int32_t unicode;  // 0x44
-    ::pha::unity::Vector2 pivot;  // 0x48
-    ::pha::game::UnityEngine_Sprite* sprite;  // 0x50
+    Il2CppObject* pivot;  // 0x48
+    Il2CppObject* sprite;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_Sprite");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_Sprite) == 0x58, "sizeof(TMPro_TMP_Sprite)");
+static_assert(offsetof(TMPro_TMP_Sprite, name) == 0x38, "TMPro_TMP_Sprite.name");
+static_assert(offsetof(TMPro_TMP_Sprite, hashCode) == 0x40, "TMPro_TMP_Sprite.hashCode");
+static_assert(offsetof(TMPro_TMP_Sprite, unicode) == 0x44, "TMPro_TMP_Sprite.unicode");
+static_assert(offsetof(TMPro_TMP_Sprite, pivot) == 0x48, "TMPro_TMP_Sprite.pivot");
+static_assert(offsetof(TMPro_TMP_Sprite, sprite) == 0x50, "TMPro_TMP_Sprite.sprite");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/RenderQueueRange.h"
-#include "game/types/UnityEngine/Rendering/SortingLayerRange.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,15 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_FilteringSettings {
-    ::pha::game::UnityEngine_Rendering_RenderQueueRange m_RenderQueueRange;  // 0x0
+    Il2CppObject* m_RenderQueueRange;  // 0x0
     int32_t m_LayerMask;  // 0x8
     uint32_t m_RenderingLayerMask;  // 0xc
-    int32_t m_ExcludeMotionVectorObjects;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_Rendering_SortingLayerRange m_SortingLayerRange;  // 0x18
+    uint32_t m_BatchLayerMask;  // 0x10
+    int32_t m_ExcludeMotionVectorObjects;  // 0x14
+    int32_t m_ForceAllMotionVectorObjects;  // 0x18
+    Il2CppObject* m_SortingLayerRange;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.FilteringSettings");
+        return klass;
+    }
+    Il2CppObject* get_renderQueueRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderQueueRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_layerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_layerMask(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_layerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_renderingLayerMask(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderingLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_batchLayerMask(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_batchLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_excludeMotionVectorObjects(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_excludeMotionVectorObjects", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_forceAllMotionVectorObjects(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_forceAllMotionVectorObjects", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_FilteringSettings) == 0x1c, "sizeof(UnityEngine_Rendering_FilteringSettings)");
+static_assert(offsetof(UnityEngine_Rendering_FilteringSettings, m_RenderQueueRange) == 0x0, "UnityEngine_Rendering_FilteringSettings.m_RenderQueueRange");
+static_assert(offsetof(UnityEngine_Rendering_FilteringSettings, m_LayerMask) == 0x8, "UnityEngine_Rendering_FilteringSettings.m_LayerMask");
+static_assert(offsetof(UnityEngine_Rendering_FilteringSettings, m_RenderingLayerMask) == 0xc, "UnityEngine_Rendering_FilteringSettings.m_RenderingLayerMask");
+static_assert(offsetof(UnityEngine_Rendering_FilteringSettings, m_BatchLayerMask) == 0x10, "UnityEngine_Rendering_FilteringSettings.m_BatchLayerMask");
+static_assert(offsetof(UnityEngine_Rendering_FilteringSettings, m_ExcludeMotionVectorObjects) == 0x14, "UnityEngine_Rendering_FilteringSettings.m_ExcludeMotionVectorObjects");
+static_assert(offsetof(UnityEngine_Rendering_FilteringSettings, m_ForceAllMotionVectorObjects) == 0x18, "UnityEngine_Rendering_FilteringSettings.m_ForceAllMotionVectorObjects");
+static_assert(offsetof(UnityEngine_Rendering_FilteringSettings, m_SortingLayerRange) == 0x1c, "UnityEngine_Rendering_FilteringSettings.m_SortingLayerRange");
 
 }  // namespace pha::game

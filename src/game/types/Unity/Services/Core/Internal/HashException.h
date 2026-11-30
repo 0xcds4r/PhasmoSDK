@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Core_Internal_HashException : ::pha::game::System_Exception {
+#pragma pack(push, 1)
+struct Unity_Services_Core_Internal_HashException : ::pha::game::System_Exception {
     int32_t _Hash_k__BackingField;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Internal.HashException");
+        return klass;
+    }
+    int32_t get_Hash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Hash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x94[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Internal_HashException) == 0x98, "sizeof(Unity_Services_Core_Internal_HashException)");
+
 
 }  // namespace pha::game

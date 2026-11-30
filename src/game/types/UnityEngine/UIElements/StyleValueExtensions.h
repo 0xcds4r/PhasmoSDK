@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_StyleValueExtensions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleValueExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleValueExtensions");
+        return klass;
+    }
+    static Il2CppObject* ToLayoutValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToLayoutValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ToRotate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToRotate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ToScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToScale", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ToTranslate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToTranslate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleValueExtensions) == 0x10, "sizeof(UnityEngine_UIElements_StyleValueExtensions)");
+
 
 }  // namespace pha::game

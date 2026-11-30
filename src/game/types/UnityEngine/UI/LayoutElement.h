@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,7 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UI_LayoutElement : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_UI_LayoutElement : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
     bool m_IgnoreLayout;  // 0x20
     uint8_t _pad_0x21[0x3];
     float m_MinWidth;  // 0x24
@@ -39,8 +40,188 @@ struct alignas(8) UnityEngine_UI_LayoutElement : ::pha::game::UnityEngine_EventS
     float m_FlexibleWidth;  // 0x34
     float m_FlexibleHeight;  // 0x38
     int32_t m_LayoutPriority;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.LayoutElement");
+        return klass;
+    }
+    bool get_ignoreLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreLayout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreLayout(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreLayout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CalculateLayoutInputHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputHorizontal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalculateLayoutInputVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputVertical", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_minWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_minHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minHeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_preferredWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preferredWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_preferredWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_preferredWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_preferredHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preferredHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_preferredHeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_preferredHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_flexibleWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexibleWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_flexibleWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_flexibleWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_flexibleHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexibleHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_flexibleHeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_flexibleHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_layoutPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layoutPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_layoutPriority(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_layoutPriority", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTransformParentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTransformParentChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBeforeTransformParentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeTransformParentChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_LayoutElement) == 0x40, "sizeof(UnityEngine_UI_LayoutElement)");
+static_assert(offsetof(UnityEngine_UI_LayoutElement, m_IgnoreLayout) == 0x20, "UnityEngine_UI_LayoutElement.m_IgnoreLayout");
+static_assert(offsetof(UnityEngine_UI_LayoutElement, m_MinWidth) == 0x24, "UnityEngine_UI_LayoutElement.m_MinWidth");
+static_assert(offsetof(UnityEngine_UI_LayoutElement, m_MinHeight) == 0x28, "UnityEngine_UI_LayoutElement.m_MinHeight");
+static_assert(offsetof(UnityEngine_UI_LayoutElement, m_PreferredWidth) == 0x2c, "UnityEngine_UI_LayoutElement.m_PreferredWidth");
+static_assert(offsetof(UnityEngine_UI_LayoutElement, m_PreferredHeight) == 0x30, "UnityEngine_UI_LayoutElement.m_PreferredHeight");
+static_assert(offsetof(UnityEngine_UI_LayoutElement, m_FlexibleWidth) == 0x34, "UnityEngine_UI_LayoutElement.m_FlexibleWidth");
+static_assert(offsetof(UnityEngine_UI_LayoutElement, m_FlexibleHeight) == 0x38, "UnityEngine_UI_LayoutElement.m_FlexibleHeight");
+static_assert(offsetof(UnityEngine_UI_LayoutElement, m_LayoutPriority) == 0x3c, "UnityEngine_UI_LayoutElement.m_LayoutPriority");
 
 }  // namespace pha::game

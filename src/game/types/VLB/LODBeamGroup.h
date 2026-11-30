@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_LODGroup;
-struct VLB_VolumetricLightBeamAbstractBase;
-
-struct alignas(8) VLB_LODBeamGroup : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::VLB_VolumetricLightBeamAbstractBase*>* m_LODBeams;  // 0x20
+#pragma pack(push, 1)
+struct VLB_LODBeamGroup : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_LODBeams;  // 0x20
     bool m_ResetAllLODsLocalTransform;  // 0x28
     uint8_t _pad_0x29[0x3];
-    int32_t m_LOD0PropsToCopy;  // 0x2c
-    bool m_CopyLOD0PropsEachFrame;  // 0x30
-    bool m_CullVolumetricDustParticles;  // 0x31
-    uint8_t _pad_0x32[0x6];
-    ::pha::game::UnityEngine_LODGroup* m_LODGroup;  // 0x38
+    Il2CppObject* m_LOD0PropsToCopy;  // 0x2c
+    bool m_CopyLOD0PropsEachFrame() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
+    bool m_CullVolumetricDustParticles() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x31, sizeof(value)); return value; }
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* m_LODGroup;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.LODBeamGroup");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetLODsFromLODGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLODsFromLODGroup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_LODBeamGroup) == 0x40, "sizeof(VLB_LODBeamGroup)");
+static_assert(offsetof(VLB_LODBeamGroup, m_LODBeams) == 0x20, "VLB_LODBeamGroup.m_LODBeams");
+static_assert(offsetof(VLB_LODBeamGroup, m_ResetAllLODsLocalTransform) == 0x28, "VLB_LODBeamGroup.m_ResetAllLODsLocalTransform");
+static_assert(offsetof(VLB_LODBeamGroup, m_LOD0PropsToCopy) == 0x2c, "VLB_LODBeamGroup.m_LOD0PropsToCopy");
+static_assert(offsetof(VLB_LODBeamGroup, m_LODGroup) == 0x38, "VLB_LODBeamGroup.m_LODGroup");
 
 }  // namespace pha::game

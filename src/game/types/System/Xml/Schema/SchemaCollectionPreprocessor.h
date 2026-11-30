@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,269 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Xml_Schema_XmlSchema;
-struct System_Xml_XmlResolver;
+struct Stream;
 
-struct alignas(8) System_Xml_Schema_SchemaCollectionPreprocessor : ::pha::game::System_Xml_Schema_BaseProcessor {
-    ::pha::game::System_Xml_Schema_XmlSchema* schema;  // 0x40
-    ::pha::il2cpp::Il2CppString* targetNamespace;  // 0x48
+#pragma pack(push, 1)
+struct System_Xml_Schema_SchemaCollectionPreprocessor : ::pha::game::System_Xml_Schema_BaseProcessor {
+    Il2CppObject* schema;  // 0x40
+    Il2CppString* targetNamespace;  // 0x48
     bool buildinIncluded;  // 0x50
     uint8_t _pad_0x51[0x3];
-    int32_t elementFormDefault;  // 0x54
-    int32_t attributeFormDefault;  // 0x58
-    int32_t blockDefault;  // 0x5c
-    int32_t finalDefault;  // 0x60
+    Il2CppObject* elementFormDefault;  // 0x54
+    Il2CppObject* attributeFormDefault() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x58, sizeof(value)); return value; }
+    Il2CppObject* blockDefault;  // 0x5c
+    Il2CppObject* finalDefault() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x60, sizeof(value)); return value; }
     uint8_t _pad_0x64[0x4];
-    ::pha::game::System_Collections_Hashtable* schemaLocations;  // 0x68
-    ::pha::game::System_Collections_Hashtable* referenceNamespaces;  // 0x70
-    ::pha::il2cpp::Il2CppString* Xmlns;  // 0x78
-    ::pha::game::System_Xml_XmlResolver* xmlResolver;  // 0x80
+    Il2CppObject* schemaLocations;  // 0x68
+    Il2CppObject* referenceNamespaces;  // 0x70
+    Il2CppString* Xmlns;  // 0x78
+    Il2CppObject* xmlResolver;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.SchemaCollectionPreprocessor");
+        return klass;
+    }
+    bool Execute(Il2CppObject* a0, Il2CppString* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void Cleanup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_XmlResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_XmlResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LoadExternals(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadExternals", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void BuildRefNamespaces(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildRefNamespaces", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Preprocess(Il2CppObject* a0, Il2CppString* a1, ::pha::game::SchemaCollectionPreprocessor_Compositor a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Preprocess", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void PreprocessRedefine(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessRedefine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t CountGroupSelfReference(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CountGroupSelfReference", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void CheckRefinedGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckRefinedGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckRefinedAttributeGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckRefinedAttributeGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckRefinedSimpleType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckRefinedSimpleType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckRefinedComplexType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckRefinedComplexType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreprocessAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreprocessLocalAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessLocalAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreprocessAttributeContent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessAttributeContent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreprocessAttributeGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessAttributeGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreprocessElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreprocessLocalElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessLocalElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreprocessElementContent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessElementContent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreprocessIdentityConstraint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessIdentityConstraint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreprocessSimpleType(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessSimpleType", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PreprocessComplexType(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessComplexType", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PreprocessGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreprocessNotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessNotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreprocessParticle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessParticle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreprocessAttributes(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessAttributes", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ValidateIdAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateIdAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ValidateNameAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateNameAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ValidateQNameAttribute(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateQNameAttribute", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetParent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PreprocessAnnotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessAnnotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ResolveSchemaLocationUri(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveSchemaLocationUri", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    ::pha::game::Stream* GetSchemaEntity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSchemaEntity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_SchemaCollectionPreprocessor) == 0x88, "sizeof(System_Xml_Schema_SchemaCollectionPreprocessor)");
+static_assert(offsetof(System_Xml_Schema_SchemaCollectionPreprocessor, schema) == 0x40, "System_Xml_Schema_SchemaCollectionPreprocessor.schema");
+static_assert(offsetof(System_Xml_Schema_SchemaCollectionPreprocessor, targetNamespace) == 0x48, "System_Xml_Schema_SchemaCollectionPreprocessor.targetNamespace");
+static_assert(offsetof(System_Xml_Schema_SchemaCollectionPreprocessor, buildinIncluded) == 0x50, "System_Xml_Schema_SchemaCollectionPreprocessor.buildinIncluded");
+static_assert(offsetof(System_Xml_Schema_SchemaCollectionPreprocessor, elementFormDefault) == 0x54, "System_Xml_Schema_SchemaCollectionPreprocessor.elementFormDefault");
+static_assert(offsetof(System_Xml_Schema_SchemaCollectionPreprocessor, blockDefault) == 0x5c, "System_Xml_Schema_SchemaCollectionPreprocessor.blockDefault");
+static_assert(offsetof(System_Xml_Schema_SchemaCollectionPreprocessor, schemaLocations) == 0x68, "System_Xml_Schema_SchemaCollectionPreprocessor.schemaLocations");
+static_assert(offsetof(System_Xml_Schema_SchemaCollectionPreprocessor, referenceNamespaces) == 0x70, "System_Xml_Schema_SchemaCollectionPreprocessor.referenceNamespaces");
+static_assert(offsetof(System_Xml_Schema_SchemaCollectionPreprocessor, Xmlns) == 0x78, "System_Xml_Schema_SchemaCollectionPreprocessor.Xmlns");
+static_assert(offsetof(System_Xml_Schema_SchemaCollectionPreprocessor, xmlResolver) == 0x80, "System_Xml_Schema_SchemaCollectionPreprocessor.xmlResolver");
 
 }  // namespace pha::game

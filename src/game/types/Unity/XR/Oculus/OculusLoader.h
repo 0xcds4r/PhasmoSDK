@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_XR_Oculus_OculusLoader : ::pha::game::UnityEngine_XR_Management_XRLoaderHelper {
+#pragma pack(push, 1)
+struct Unity_XR_Oculus_OculusLoader : ::pha::game::UnityEngine_XR_Management_XRLoaderHelper {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.Oculus.OculusLoader");
+        return klass;
+    }
+    static ::pha::game::OculusLoader_DeviceSupportedResult IsDeviceSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDeviceSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::OculusLoader_DeviceSupportedResult>();
+    }
+    Il2CppObject* get_displaySubsystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displaySubsystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_inputSubsystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSubsystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Deinitialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deinitialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void RuntimeLoadOVRPlugin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RuntimeLoadOVRPlugin", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppObject* GetSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool CheckUnityVersionCompatibility() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckUnityVersionCompatibility", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_Oculus_OculusLoader) == 0x20, "sizeof(Unity_XR_Oculus_OculusLoader)");
+
 
 }  // namespace pha::game

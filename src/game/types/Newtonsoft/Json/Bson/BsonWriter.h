@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Bson_BsonToken;
-
-struct alignas(8) Newtonsoft_Json_Bson_BsonWriter : ::pha::game::Newtonsoft_Json_JsonWriter {
-    ::pha::game::Newtonsoft_Json_Bson_BsonToken* _root;  // 0x60
-    ::pha::game::Newtonsoft_Json_Bson_BsonToken* _parent;  // 0x68
-    ::pha::il2cpp::Il2CppString* _propertyName;  // 0x70
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Bson_BsonWriter : ::pha::game::Newtonsoft_Json_JsonWriter {
+    Il2CppObject* _root;  // 0x60
+    Il2CppObject* _parent;  // 0x68
+    Il2CppString* _propertyName;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Bson.BsonWriter");
+        return klass;
+    }
+    void AddValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddToken(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteObjectId(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteObjectId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteRegex(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRegex", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Bson_BsonWriter) == 0x78, "sizeof(Newtonsoft_Json_Bson_BsonWriter)");
+static_assert(offsetof(Newtonsoft_Json_Bson_BsonWriter, _root) == 0x60, "Newtonsoft_Json_Bson_BsonWriter._root");
+static_assert(offsetof(Newtonsoft_Json_Bson_BsonWriter, _parent) == 0x68, "Newtonsoft_Json_Bson_BsonWriter._parent");
+static_assert(offsetof(Newtonsoft_Json_Bson_BsonWriter, _propertyName) == 0x70, "Newtonsoft_Json_Bson_BsonWriter._propertyName");
 
 }  // namespace pha::game

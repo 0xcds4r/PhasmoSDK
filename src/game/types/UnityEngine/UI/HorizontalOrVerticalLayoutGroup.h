@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,7 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UI_HorizontalOrVerticalLayoutGroup : ::pha::game::UnityEngine_UI_LayoutGroup {
+#pragma pack(push, 1)
+struct UnityEngine_UI_HorizontalOrVerticalLayoutGroup : ::pha::game::UnityEngine_UI_LayoutGroup {
     float m_Spacing;  // 0x60
     bool m_ChildForceExpandWidth;  // 0x64
     bool m_ChildForceExpandHeight;  // 0x65
@@ -38,9 +40,154 @@ struct alignas(8) UnityEngine_UI_HorizontalOrVerticalLayoutGroup : ::pha::game::
     bool m_ChildScaleWidth;  // 0x68
     bool m_ChildScaleHeight;  // 0x69
     bool m_ReverseArrangement;  // 0x6a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.HorizontalOrVerticalLayoutGroup");
+        return klass;
+    }
+    float get_spacing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spacing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_spacing(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spacing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_childForceExpandWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_childForceExpandWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_childForceExpandWidth(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_childForceExpandWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_childForceExpandHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_childForceExpandHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_childForceExpandHeight(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_childForceExpandHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_childControlWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_childControlWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_childControlWidth(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_childControlWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_childControlHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_childControlHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_childControlHeight(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_childControlHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_childScaleWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_childScaleWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_childScaleWidth(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_childScaleWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_childScaleHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_childScaleHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_childScaleHeight(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_childScaleHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_reverseArrangement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reverseArrangement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_reverseArrangement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_reverseArrangement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CalcAlongAxis(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcAlongAxis", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetChildrenAlongAxis(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChildrenAlongAxis", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetChildSizes(Il2CppObject* a0, int32_t a1, bool a2, bool a3, float a4, float a5, float a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildSizes", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
     uint8_t _tail_0x6b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_HorizontalOrVerticalLayoutGroup) == 0x70, "sizeof(UnityEngine_UI_HorizontalOrVerticalLayoutGroup)");
+static_assert(offsetof(UnityEngine_UI_HorizontalOrVerticalLayoutGroup, m_Spacing) == 0x60, "UnityEngine_UI_HorizontalOrVerticalLayoutGroup.m_Spacing");
+static_assert(offsetof(UnityEngine_UI_HorizontalOrVerticalLayoutGroup, m_ChildForceExpandWidth) == 0x64, "UnityEngine_UI_HorizontalOrVerticalLayoutGroup.m_ChildForceExpandWidth");
+static_assert(offsetof(UnityEngine_UI_HorizontalOrVerticalLayoutGroup, m_ChildForceExpandHeight) == 0x65, "UnityEngine_UI_HorizontalOrVerticalLayoutGroup.m_ChildForceExpandHeight");
+static_assert(offsetof(UnityEngine_UI_HorizontalOrVerticalLayoutGroup, m_ChildControlWidth) == 0x66, "UnityEngine_UI_HorizontalOrVerticalLayoutGroup.m_ChildControlWidth");
+static_assert(offsetof(UnityEngine_UI_HorizontalOrVerticalLayoutGroup, m_ChildControlHeight) == 0x67, "UnityEngine_UI_HorizontalOrVerticalLayoutGroup.m_ChildControlHeight");
+static_assert(offsetof(UnityEngine_UI_HorizontalOrVerticalLayoutGroup, m_ChildScaleWidth) == 0x68, "UnityEngine_UI_HorizontalOrVerticalLayoutGroup.m_ChildScaleWidth");
+static_assert(offsetof(UnityEngine_UI_HorizontalOrVerticalLayoutGroup, m_ChildScaleHeight) == 0x69, "UnityEngine_UI_HorizontalOrVerticalLayoutGroup.m_ChildScaleHeight");
+static_assert(offsetof(UnityEngine_UI_HorizontalOrVerticalLayoutGroup, m_ReverseArrangement) == 0x6a, "UnityEngine_UI_HorizontalOrVerticalLayoutGroup.m_ReverseArrangement");
 
 }  // namespace pha::game

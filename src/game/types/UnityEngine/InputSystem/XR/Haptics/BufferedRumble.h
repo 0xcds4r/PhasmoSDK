@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/XR/Haptics/HapticCapabilities.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputDevice;
-
-struct alignas(8) UnityEngine_InputSystem_XR_Haptics_BufferedRumble : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_XR_Haptics_HapticCapabilities _capabilities_k__BackingField;  // 0x10
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_InputSystem_InputDevice* _device_k__BackingField;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XR_Haptics_BufferedRumble {
+    Il2CppObject* _capabilities_k__BackingField;  // 0x0
+    Il2CppObject* _device_k__BackingField;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.Haptics.BufferedRumble");
+        return klass;
+    }
+    Il2CppObject* get_capabilities() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_capabilities", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_capabilities(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_capabilities", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_device() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_device", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_device(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_device", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnqueueRumble(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnqueueRumble", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_Haptics_BufferedRumble) == 0x30, "sizeof(UnityEngine_InputSystem_XR_Haptics_BufferedRumble)");
+
 
 }  // namespace pha::game

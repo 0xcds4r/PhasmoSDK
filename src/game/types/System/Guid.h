@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct Guid_GuidResult;
+
+#pragma pack(push, 1)
 struct System_Guid {
     int32_t _a;  // 0x0
     int16_t _b;  // 0x4
@@ -39,8 +43,219 @@ struct System_Guid {
     uint8_t _i;  // 0xd
     uint8_t _j;  // 0xe
     uint8_t _k;  // 0xf
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Guid");
+        return klass;
+    }
+    static Il2CppObject* NewGuid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NewGuid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Parse", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool TryParseGuid(Il2CppObject* a0, ::pha::game::Guid_GuidStyles a1, ::pha::game::Guid_GuidResult* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseGuid", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryParseGuidWithHexPrefix(Il2CppObject* a0, ::pha::game::Guid_GuidResult* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseGuidWithHexPrefix", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool TryParseGuidWithNoStyle(Il2CppObject* a0, ::pha::game::Guid_GuidResult* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseGuidWithNoStyle", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool TryParseGuidWithDashes(Il2CppObject* a0, ::pha::game::Guid_GuidResult* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseGuidWithDashes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool StringToShort(Il2CppObject* a0, int32_t a1, int32_t a2, int16_t a3, ::pha::game::Guid_GuidResult* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToShort", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool StringToShort(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int16_t a4, ::pha::game::Guid_GuidResult* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToShort", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool StringToInt(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, ::pha::game::Guid_GuidResult* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToInt", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool StringToInt(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, ::pha::game::Guid_GuidResult* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToInt", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool StringToLong(Il2CppObject* a0, int32_t a1, int32_t a2, int64_t a3, ::pha::game::Guid_GuidResult* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToLong", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* EatAllWhitespace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EatAllWhitespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool IsHexPrefix(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHexPrefix", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    void WriteByteHelper(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteByteHelper", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t ToByteArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToByteArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetResult(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResult", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareTo", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    Il2CppString* ToString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static char16_t HexToChar(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HexToChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static int32_t HexsToChars(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HexsToChars", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t HexsToCharsHexOutput(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HexsToCharsHexOutput", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    Il2CppString* ToString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    bool TryFormat(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryFormat", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Guid) == 0x10, "sizeof(System_Guid)");
+static_assert(offsetof(System_Guid, _a) == 0x0, "System_Guid._a");
+static_assert(offsetof(System_Guid, _b) == 0x4, "System_Guid._b");
+static_assert(offsetof(System_Guid, _c) == 0x6, "System_Guid._c");
+static_assert(offsetof(System_Guid, _d) == 0x8, "System_Guid._d");
+static_assert(offsetof(System_Guid, _e) == 0x9, "System_Guid._e");
+static_assert(offsetof(System_Guid, _f) == 0xa, "System_Guid._f");
+static_assert(offsetof(System_Guid, _g) == 0xb, "System_Guid._g");
+static_assert(offsetof(System_Guid, _h) == 0xc, "System_Guid._h");
+static_assert(offsetof(System_Guid, _i) == 0xd, "System_Guid._i");
+static_assert(offsetof(System_Guid, _j) == 0xe, "System_Guid._j");
+static_assert(offsetof(System_Guid, _k) == 0xf, "System_Guid._k");
 
 }  // namespace pha::game

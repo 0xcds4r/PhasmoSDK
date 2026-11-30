@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/Cursor.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,19 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_RareData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_Cursor cursor;  // 0x10
-    int32_t textOverflow;  // 0x28
-    ::pha::unity::Color unityBackgroundImageTintColor;  // 0x2c
-    int32_t unityOverflowClipBox;  // 0x3c
-    int32_t unitySliceBottom;  // 0x40
-    int32_t unitySliceLeft;  // 0x44
-    int32_t unitySliceRight;  // 0x48
-    float unitySliceScale;  // 0x4c
-    int32_t unitySliceTop;  // 0x50
-    int32_t unityTextOverflowPosition;  // 0x54
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_RareData {
+    Il2CppObject* cursor;  // 0x0
+    uint8_t _pad_0x8[0x10];
+    Il2CppObject* textOverflow;  // 0x18
+    Il2CppObject* unityBackgroundImageTintColor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    uint8_t _pad_0x20[0xc];
+    Il2CppObject* unityOverflowClipBox;  // 0x2c
+    int32_t unitySliceBottom() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
+    int32_t unitySliceLeft;  // 0x34
+    int32_t unitySliceRight;  // 0x38
+    float unitySliceScale;  // 0x3c
+    int32_t unitySliceTop;  // 0x40
+    Il2CppObject* unitySliceType;  // 0x44
+    Il2CppObject* unityTextOverflowPosition() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x48, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.RareData");
+        return klass;
+    }
+    Il2CppObject* Copy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_RareData) == 0x58, "sizeof(UnityEngine_UIElements_RareData)");
+static_assert(offsetof(UnityEngine_UIElements_RareData, cursor) == 0x0, "UnityEngine_UIElements_RareData.cursor");
+static_assert(offsetof(UnityEngine_UIElements_RareData, textOverflow) == 0x18, "UnityEngine_UIElements_RareData.textOverflow");
+static_assert(offsetof(UnityEngine_UIElements_RareData, unityOverflowClipBox) == 0x2c, "UnityEngine_UIElements_RareData.unityOverflowClipBox");
+static_assert(offsetof(UnityEngine_UIElements_RareData, unitySliceLeft) == 0x34, "UnityEngine_UIElements_RareData.unitySliceLeft");
+static_assert(offsetof(UnityEngine_UIElements_RareData, unitySliceRight) == 0x38, "UnityEngine_UIElements_RareData.unitySliceRight");
+static_assert(offsetof(UnityEngine_UIElements_RareData, unitySliceScale) == 0x3c, "UnityEngine_UIElements_RareData.unitySliceScale");
+static_assert(offsetof(UnityEngine_UIElements_RareData, unitySliceTop) == 0x40, "UnityEngine_UIElements_RareData.unitySliceTop");
+static_assert(offsetof(UnityEngine_UIElements_RareData, unitySliceType) == 0x44, "UnityEngine_UIElements_RareData.unitySliceType");
 
 }  // namespace pha::game

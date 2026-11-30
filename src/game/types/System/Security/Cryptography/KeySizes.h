@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_KeySizes : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_KeySizes : ::pha::il2cpp::Il2CppObject {
     int32_t m_minSize;  // 0x10
     int32_t m_maxSize;  // 0x14
     int32_t m_skipSize;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.KeySizes");
+        return klass;
+    }
+    int32_t get_MinSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MinSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_MaxSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_SkipSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SkipSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool IsLegal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLegal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool IsLegalKeySize(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLegalKeySize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_KeySizes) == 0x20, "sizeof(System_Security_Cryptography_KeySizes)");
+static_assert(offsetof(System_Security_Cryptography_KeySizes, m_minSize) == 0x10, "System_Security_Cryptography_KeySizes.m_minSize");
+static_assert(offsetof(System_Security_Cryptography_KeySizes, m_maxSize) == 0x14, "System_Security_Cryptography_KeySizes.m_maxSize");
+static_assert(offsetof(System_Security_Cryptography_KeySizes, m_skipSize) == 0x18, "System_Security_Cryptography_KeySizes.m_skipSize");
 
 }  // namespace pha::game

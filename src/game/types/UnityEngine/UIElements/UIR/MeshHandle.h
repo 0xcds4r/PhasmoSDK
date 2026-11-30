@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/UIR/Alloc.h"
-#include "game/types/UnityEngine/UIElements/UIR/LinkedPoolItem_MeshHandle_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,18 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_UIR_Page;
-
-struct alignas(8) UnityEngine_UIElements_UIR_MeshHandle : ::pha::game::UnityEngine_UIElements_UIR_LinkedPoolItem_MeshHandle_ {
-    ::pha::game::UnityEngine_UIElements_UIR_Alloc allocVerts;  // 0x18
-    ::pha::game::UnityEngine_UIElements_UIR_Alloc allocIndices;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_MeshHandle : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* allocVerts;  // 0x18
+    uint8_t _pad_0x20[0x10];
+    Il2CppObject* allocIndices;  // 0x30
+    uint8_t _pad_0x38[0x10];
     uint32_t triangleCount;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_UIElements_UIR_Page* allocPage;  // 0x50
+    Il2CppObject* allocPage;  // 0x50
     uint32_t allocTime;  // 0x58
     uint32_t updateAllocID;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.MeshHandle");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_MeshHandle) == 0x60, "sizeof(UnityEngine_UIElements_UIR_MeshHandle)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_MeshHandle, allocVerts) == 0x18, "UnityEngine_UIElements_UIR_MeshHandle.allocVerts");
+static_assert(offsetof(UnityEngine_UIElements_UIR_MeshHandle, allocIndices) == 0x30, "UnityEngine_UIElements_UIR_MeshHandle.allocIndices");
+static_assert(offsetof(UnityEngine_UIElements_UIR_MeshHandle, triangleCount) == 0x48, "UnityEngine_UIElements_UIR_MeshHandle.triangleCount");
+static_assert(offsetof(UnityEngine_UIElements_UIR_MeshHandle, allocPage) == 0x50, "UnityEngine_UIElements_UIR_MeshHandle.allocPage");
+static_assert(offsetof(UnityEngine_UIElements_UIR_MeshHandle, allocTime) == 0x58, "UnityEngine_UIElements_UIR_MeshHandle.allocTime");
+static_assert(offsetof(UnityEngine_UIElements_UIR_MeshHandle, updateAllocID) == 0x5c, "UnityEngine_UIElements_UIR_MeshHandle.updateAllocID");
 
 }  // namespace pha::game

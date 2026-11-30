@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/ConstrainedExecution_CriticalFinalizerObject.h"
+#include "game/types/ExecutionContext/Reader.h"
+#include "game/types/System/Runtime/ConstrainedExecution/CriticalFinalizerObject.h"
 
 namespace pha::game {
 
@@ -29,24 +31,417 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_MulticastDelegate;
-struct System_Security_Principal_IPrincipal;
-struct System_Threading_ExecutionContext;
-struct System_Threading_InternalThread;
-
-struct alignas(8) System_Threading_Thread : ::pha::game::System_Runtime_ConstrainedExecution_CriticalFinalizerObject {
-    ::pha::game::System_Threading_InternalThread* internal_thread;  // 0x10
+#pragma pack(push, 1)
+struct System_Threading_Thread : ::pha::game::System_Runtime_ConstrainedExecution_CriticalFinalizerObject {
+    Il2CppObject* internal_thread;  // 0x10
     Il2CppObject* m_ThreadStartArg;  // 0x18
     Il2CppObject* pending_exception;  // 0x20
-    ::pha::game::System_MulticastDelegate* m_Delegate;  // 0x28
-    ::pha::game::System_Threading_ExecutionContext* m_ExecutionContext;  // 0x30
+    Il2CppObject* m_Delegate;  // 0x28
+    Il2CppObject* m_ExecutionContext;  // 0x30
     bool m_ExecutionContextBelongsToOuterScope;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::System_Security_Principal_IPrincipal* principal;  // 0x40
+    Il2CppObject* principal;  // 0x40
     int32_t principal_version;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Thread");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Start", {"System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::ExecutionContext_Reader GetExecutionContextReader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExecutionContextReader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ExecutionContext_Reader>(this);
+    }
+    bool get_ExecutionContextBelongsToCurrentScope() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExecutionContextBelongsToCurrentScope", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ExecutionContextBelongsToCurrentScope(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ExecutionContextBelongsToCurrentScope", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetMutableExecutionContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMutableExecutionContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetExecutionContext(::pha::game::ExecutionContext_Reader* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetExecutionContext", {"ExecutionContext.Reader", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void set_Priority(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Priority", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPriorityNative(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPriorityNative", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool JoinInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("JoinInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Join() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Join", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Join(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Join", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static void SleepInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SleepInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Sleep(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sleep", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool YieldInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("YieldInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool Yield() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Yield", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    void SetStartHelper(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStartHelper", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_CurrentUICulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentUICulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetCurrentUICultureNoAppX() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentUICultureNoAppX", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_CurrentCulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentCulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetCurrentCultureNoAppX() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentCultureNoAppX", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void MemoryBarrier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemoryBarrier", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void ConstructInternalThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstructInternalThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Internal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_CurrentContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void GetCurrentThread_icall(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentThread_icall", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetCurrentThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentThread", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CurrentThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentThread", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t get_CurrentThreadId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentThreadId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GetDomainID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDomainID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    bool Thread_internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Thread_internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsThreadPoolThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsThreadPoolThread", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsThreadPoolThreadInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsThreadPoolThreadInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsAlive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAlive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsBackground(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsBackground", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void SetName_icall(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetName_icall", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetName_internal(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetName_internal", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void set_Name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void Abort_internal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort_internal", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void Abort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void SpinWait_nop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpinWait_nop", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SpinWait(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpinWait", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void StartInternal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void SetState(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetState", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ClrState(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClrState", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t SystemMaxStackStize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SystemMaxStackStize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GetProcessDefaultStackSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProcessDefaultStackSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void SetStart(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStart", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t get_ManagedThreadId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ManagedThreadId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static void BeginCriticalRegion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginCriticalRegion", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void EndCriticalRegion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndCriticalRegion", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* ValidateThreadState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateThreadState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Thread) == 0x50, "sizeof(System_Threading_Thread)");
+static_assert(offsetof(System_Threading_Thread, internal_thread) == 0x10, "System_Threading_Thread.internal_thread");
+static_assert(offsetof(System_Threading_Thread, m_ThreadStartArg) == 0x18, "System_Threading_Thread.m_ThreadStartArg");
+static_assert(offsetof(System_Threading_Thread, pending_exception) == 0x20, "System_Threading_Thread.pending_exception");
+static_assert(offsetof(System_Threading_Thread, m_Delegate) == 0x28, "System_Threading_Thread.m_Delegate");
+static_assert(offsetof(System_Threading_Thread, m_ExecutionContext) == 0x30, "System_Threading_Thread.m_ExecutionContext");
+static_assert(offsetof(System_Threading_Thread, m_ExecutionContextBelongsToOuterScope) == 0x38, "System_Threading_Thread.m_ExecutionContextBelongsToOuterScope");
+static_assert(offsetof(System_Threading_Thread, principal) == 0x40, "System_Threading_Thread.principal");
+static_assert(offsetof(System_Threading_Thread, principal_version) == 0x48, "System_Threading_Thread.principal_version");
 
 }  // namespace pha::game

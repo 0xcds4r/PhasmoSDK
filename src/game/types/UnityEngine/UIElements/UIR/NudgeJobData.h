@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UIR_NudgeJobData : ::pha::il2cpp::Il2CppObject {
-    intptr_t src;  // 0x10
-    intptr_t dst;  // 0x18
-    int32_t count;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    intptr_t closingSrc;  // 0x28
-    intptr_t closingDst;  // 0x30
-    int32_t closingCount;  // 0x38
-    ::pha::unity::Matrix4x4 transform;  // 0x3c
-    int32_t vertsBeforeUVDisplacement;  // 0x7c
-    int32_t vertsAfterUVDisplacement;  // 0x80
-    uint8_t _tail_0x84[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_NudgeJobData {
+    Il2CppObject* headSrc;  // 0x0
+    Il2CppObject* headDst;  // 0x8
+    int32_t headCount;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    Il2CppObject* tailSrc;  // 0x18
+    Il2CppObject* tailDst;  // 0x20
+    int32_t tailCount;  // 0x28
+    Il2CppObject* transform;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.NudgeJobData");
+        return klass;
+    }
+    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_NudgeJobData) == 0x88, "sizeof(UnityEngine_UIElements_UIR_NudgeJobData)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_NudgeJobData, headSrc) == 0x0, "UnityEngine_UIElements_UIR_NudgeJobData.headSrc");
+static_assert(offsetof(UnityEngine_UIElements_UIR_NudgeJobData, headDst) == 0x8, "UnityEngine_UIElements_UIR_NudgeJobData.headDst");
+static_assert(offsetof(UnityEngine_UIElements_UIR_NudgeJobData, headCount) == 0x10, "UnityEngine_UIElements_UIR_NudgeJobData.headCount");
+static_assert(offsetof(UnityEngine_UIElements_UIR_NudgeJobData, tailSrc) == 0x18, "UnityEngine_UIElements_UIR_NudgeJobData.tailSrc");
+static_assert(offsetof(UnityEngine_UIElements_UIR_NudgeJobData, tailDst) == 0x20, "UnityEngine_UIElements_UIR_NudgeJobData.tailDst");
+static_assert(offsetof(UnityEngine_UIElements_UIR_NudgeJobData, tailCount) == 0x28, "UnityEngine_UIElements_UIR_NudgeJobData.tailCount");
+static_assert(offsetof(UnityEngine_UIElements_UIR_NudgeJobData, transform) == 0x2c, "UnityEngine_UIElements_UIR_NudgeJobData.transform");
 
 }  // namespace pha::game

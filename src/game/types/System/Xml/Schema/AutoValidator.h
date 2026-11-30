@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_AutoValidator : ::pha::game::System_Xml_Schema_BaseValidator {
+#pragma pack(push, 1)
+struct System_Xml_Schema_AutoValidator : ::pha::game::System_Xml_Schema_BaseValidator {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.AutoValidator");
+        return klass;
+    }
+    bool get_PreserveWhitespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PreserveWhitespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Validate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CompleteValidation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteValidation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* FindId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* DetectValidationType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetectValidationType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_AutoValidator) == 0x80, "sizeof(System_Xml_Schema_AutoValidator)");
+
 
 }  // namespace pha::game

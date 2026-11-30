@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_Shared_ApiRequestPathBuilder : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _baseUrl;  // 0x10
-    ::pha::il2cpp::Il2CppString* _path;  // 0x18
-    ::pha::il2cpp::Il2CppString* _query;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_Shared_ApiRequestPathBuilder : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _baseUrl;  // 0x10
+    Il2CppString* _path;  // 0x18
+    Il2CppString* _query;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.Shared.ApiRequestPathBuilder");
+        return klass;
+    }
+    void AddPathParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPathParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddQueryParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddQueryParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetFullUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFullUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_Shared_ApiRequestPathBuilder) == 0x28, "sizeof(Unity_Services_Authentication_Shared_ApiRequestPathBuilder)");
+static_assert(offsetof(Unity_Services_Authentication_Shared_ApiRequestPathBuilder, _baseUrl) == 0x10, "Unity_Services_Authentication_Shared_ApiRequestPathBuilder._baseUrl");
+static_assert(offsetof(Unity_Services_Authentication_Shared_ApiRequestPathBuilder, _path) == 0x18, "Unity_Services_Authentication_Shared_ApiRequestPathBuilder._path");
+static_assert(offsetof(Unity_Services_Authentication_Shared_ApiRequestPathBuilder, _query) == 0x20, "Unity_Services_Authentication_Shared_ApiRequestPathBuilder._query");
 
 }  // namespace pha::game

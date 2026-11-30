@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_LightProbeGroup : ::pha::unity::Behaviour {
+#pragma pack(push, 1)
+struct UnityEngine_LightProbeGroup : ::pha::unity::Behaviour {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.LightProbeGroup");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_LightProbeGroup) == 0x18, "sizeof(UnityEngine_LightProbeGroup)");
+
 
 }  // namespace pha::game

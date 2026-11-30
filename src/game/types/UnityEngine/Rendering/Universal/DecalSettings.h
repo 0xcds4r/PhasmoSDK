@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_Universal_DBufferSettings;
-struct UnityEngine_Rendering_Universal_DecalScreenSpaceSettings;
-
-struct alignas(8) UnityEngine_Rendering_Universal_DecalSettings : ::pha::il2cpp::Il2CppObject {
-    int32_t technique;  // 0x10
-    float maxDrawDistance;  // 0x14
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalSettings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* technique;  // 0x10
+    float maxDrawDistance() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
     bool decalLayers;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::UnityEngine_Rendering_Universal_DBufferSettings* dBufferSettings;  // 0x20
-    ::pha::game::UnityEngine_Rendering_Universal_DecalScreenSpaceSettings* screenSpaceSettings;  // 0x28
+    Il2CppObject* dBufferSettings;  // 0x20
+    Il2CppObject* screenSpaceSettings;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalSettings");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalSettings) == 0x30, "sizeof(UnityEngine_Rendering_Universal_DecalSettings)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalSettings, technique) == 0x10, "UnityEngine_Rendering_Universal_DecalSettings.technique");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalSettings, decalLayers) == 0x18, "UnityEngine_Rendering_Universal_DecalSettings.decalLayers");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalSettings, dBufferSettings) == 0x20, "UnityEngine_Rendering_Universal_DecalSettings.dBufferSettings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalSettings, screenSpaceSettings) == 0x28, "UnityEngine_Rendering_Universal_DecalSettings.screenSpaceSettings");
 
 }  // namespace pha::game

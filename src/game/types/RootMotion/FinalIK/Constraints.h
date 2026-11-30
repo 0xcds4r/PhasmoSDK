@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_Constraints : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Transform* transform;  // 0x10
-    ::pha::unity::Transform* target;  // 0x18
-    ::pha::unity::Vector3 positionOffset;  // 0x20
-    ::pha::unity::Vector3 position;  // 0x2c
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_Constraints : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* transform;  // 0x10
+    Il2CppObject* target;  // 0x18
+    Il2CppObject* positionOffset;  // 0x20
+    uint8_t _pad_0x28[0x4];
+    Il2CppObject* position;  // 0x2c
+    uint8_t _pad_0x34[0x4];
     float positionWeight;  // 0x38
-    ::pha::unity::Vector3 rotationOffset;  // 0x3c
-    ::pha::unity::Vector3 rotation;  // 0x48
+    Il2CppObject* rotationOffset;  // 0x3c
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* rotation;  // 0x48
+    uint8_t _pad_0x50[0x4];
     float rotationWeight;  // 0x54
+    Il2CppObject* defaultLocalPosition;  // 0x58
+    uint8_t _pad_0x60[0x4];
+    Il2CppObject* defaultLocalRotation;  // 0x64
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.Constraints");
+        return klass;
+    }
+    bool IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Initiate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x6c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_Constraints) == 0x58, "sizeof(RootMotion_FinalIK_Constraints)");
+static_assert(offsetof(RootMotion_FinalIK_Constraints, transform) == 0x10, "RootMotion_FinalIK_Constraints.transform");
+static_assert(offsetof(RootMotion_FinalIK_Constraints, target) == 0x18, "RootMotion_FinalIK_Constraints.target");
+static_assert(offsetof(RootMotion_FinalIK_Constraints, positionOffset) == 0x20, "RootMotion_FinalIK_Constraints.positionOffset");
+static_assert(offsetof(RootMotion_FinalIK_Constraints, position) == 0x2c, "RootMotion_FinalIK_Constraints.position");
+static_assert(offsetof(RootMotion_FinalIK_Constraints, positionWeight) == 0x38, "RootMotion_FinalIK_Constraints.positionWeight");
+static_assert(offsetof(RootMotion_FinalIK_Constraints, rotationOffset) == 0x3c, "RootMotion_FinalIK_Constraints.rotationOffset");
+static_assert(offsetof(RootMotion_FinalIK_Constraints, rotation) == 0x48, "RootMotion_FinalIK_Constraints.rotation");
+static_assert(offsetof(RootMotion_FinalIK_Constraints, rotationWeight) == 0x54, "RootMotion_FinalIK_Constraints.rotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_Constraints, defaultLocalPosition) == 0x58, "RootMotion_FinalIK_Constraints.defaultLocalPosition");
+static_assert(offsetof(RootMotion_FinalIK_Constraints, defaultLocalRotation) == 0x64, "RootMotion_FinalIK_Constraints.defaultLocalRotation");
 
 }  // namespace pha::game

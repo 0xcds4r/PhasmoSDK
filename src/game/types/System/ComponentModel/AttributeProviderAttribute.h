@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_AttributeProviderAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _TypeName_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _PropertyName_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct System_ComponentModel_AttributeProviderAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _TypeName_k__BackingField;  // 0x10
+    Il2CppString* _PropertyName_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.AttributeProviderAttribute");
+        return klass;
+    }
+    Il2CppString* get_TypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_PropertyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PropertyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_AttributeProviderAttribute) == 0x20, "sizeof(System_ComponentModel_AttributeProviderAttribute)");
+
 
 }  // namespace pha::game

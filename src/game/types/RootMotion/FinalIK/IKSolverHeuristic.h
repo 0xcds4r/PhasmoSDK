@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,154 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolver_Bone;
+struct IKSolver_Bone;
+struct IKSolver_Point;
 
-struct alignas(8) RootMotion_FinalIK_IKSolverHeuristic : ::pha::game::RootMotion_FinalIK_IKSolver {
-    ::pha::unity::Transform* target;  // 0x58
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolverHeuristic : ::pha::game::RootMotion_FinalIK_IKSolver {
+    Il2CppObject* target;  // 0x58
     float tolerance;  // 0x60
     int32_t maxIterations;  // 0x64
     bool useRotationLimits;  // 0x68
     bool XY;  // 0x69
     uint8_t _pad_0x6a[0x6];
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKSolver_Bone*>* bones;  // 0x70
-    ::pha::unity::Vector3 lastLocalDirection;  // 0x78
+    ::pha::game::IKSolver_Bone* bones;  // 0x70
+    Il2CppObject* lastLocalDirection;  // 0x78
+    uint8_t _pad_0x80[0x4];
     float chainLength;  // 0x84
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolverHeuristic");
+        return klass;
+    }
+    bool SetChain(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChain", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void AddBone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    ::pha::game::IKSolver_Point* GetPoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this);
+    }
+    ::pha::game::IKSolver_Point* GetPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this, a0);
+    }
+    int32_t get_minBones() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minBones", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_boneLengthCanBeZero() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_boneLengthCanBeZero", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_allowCommonParent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowCommonParent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitiateBones() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateBones", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_localDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_localDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_positionOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_positionOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* GetSingularityOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSingularityOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool SingularityDetected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SingularityDetected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolverHeuristic) == 0x88, "sizeof(RootMotion_FinalIK_IKSolverHeuristic)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverHeuristic, target) == 0x58, "RootMotion_FinalIK_IKSolverHeuristic.target");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverHeuristic, tolerance) == 0x60, "RootMotion_FinalIK_IKSolverHeuristic.tolerance");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverHeuristic, maxIterations) == 0x64, "RootMotion_FinalIK_IKSolverHeuristic.maxIterations");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverHeuristic, useRotationLimits) == 0x68, "RootMotion_FinalIK_IKSolverHeuristic.useRotationLimits");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverHeuristic, XY) == 0x69, "RootMotion_FinalIK_IKSolverHeuristic.XY");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverHeuristic, bones) == 0x70, "RootMotion_FinalIK_IKSolverHeuristic.bones");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverHeuristic, lastLocalDirection) == 0x78, "RootMotion_FinalIK_IKSolverHeuristic.lastLocalDirection");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverHeuristic, chainLength) == 0x84, "RootMotion_FinalIK_IKSolverHeuristic.chainLength");
 
 }  // namespace pha::game

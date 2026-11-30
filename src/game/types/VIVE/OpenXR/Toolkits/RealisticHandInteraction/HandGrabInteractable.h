@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/Toolkits/RealisticHandInteraction/FingerRequirement.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,30 +28,222 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Collider_;
-struct System_Collections_Generic_List_GrabPose_;
-struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractor;
-struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_OnBeginGrabbed;
-struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_OnEndGrabbed;
-
-struct alignas(8) VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable : ::pha::unity::MonoBehaviour {
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractor* m_Grabber;  // 0x20
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Grabber;  // 0x20
     bool m_IsGrabbable;  // 0x28
     bool m_ForceMovable;  // 0x29
-    uint8_t _pad_0x2a[0x6];
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerRequirement m_FingerRequirement;  // 0x30
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::System_Collections_Generic_List_GrabPose_* m_GrabPoses;  // 0x48
-    bool m_ShowAllIndicator;  // 0x50
-    uint8_t _pad_0x51[0x7];
-    ::pha::game::System_Collections_Generic_List_Collider_* allColliders;  // 0x58
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractor* closestGrabber;  // 0x60
-    int32_t bestGrabPoseId;  // 0x68
-    uint8_t _pad_0x6c[0x4];
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_OnBeginGrabbed* onBeginGrabbed;  // 0x70
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_OnEndGrabbed* onEndGrabbed;  // 0x78
+    uint8_t _pad_0x2a[0x2];
+    Il2CppObject* m_FingerRequirement;  // 0x2c
+    uint8_t _pad_0x34[0xc];
+    Il2CppObject* m_GrabPoses;  // 0x40
+    bool m_ShowAllIndicator;  // 0x48
+    uint8_t _pad_0x49[0x7];
+    Il2CppObject* allColliders;  // 0x50
+    Il2CppObject* closestGrabber;  // 0x58
+    int32_t bestGrabPoseId;  // 0x60
+    uint8_t _pad_0x64[0x4];
+    Il2CppObject* onBeginGrabbed;  // 0x68
+    Il2CppObject* onEndGrabbed;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.HandGrabInteractable");
+        return klass;
+    }
+    Il2CppObject* get_grabber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_grabber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isGrabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isGrabbed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isGrabbable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isGrabbable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isGrabbable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isGrabbable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_forceMovable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_forceMovable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_forceMovable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_forceMovable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fingerRequirement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fingerRequirement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_grabPoses() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_grabPoses", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_bestGrabPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bestGrabPose", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetGrabber(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGrabber", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ShowIndicator(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShowIndicator", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    float CalculateDistanceScore(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateDistanceScore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    void AddBeginGrabbedListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBeginGrabbedListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveBeginGrabbedListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveBeginGrabbedListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddEndGrabbedListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddEndGrabbedListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveEndGrabbedListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveEndGrabbedListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AutoGenerateIndicator(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoGenerateIndicator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetClosestPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClosestPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool UpdateBestGrabPose(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBestGrabPose", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    int32_t FindBestGrabPose(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindBestGrabPose", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void ShowIndicatorByIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShowIndicatorByIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ShowAllIndicator(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShowAllIndicator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable) == 0x80, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable, m_Grabber) == 0x20, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable.m_Grabber");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable, m_IsGrabbable) == 0x28, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable.m_IsGrabbable");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable, m_ForceMovable) == 0x29, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable.m_ForceMovable");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable, m_FingerRequirement) == 0x2c, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable.m_FingerRequirement");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable, m_GrabPoses) == 0x40, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable.m_GrabPoses");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable, m_ShowAllIndicator) == 0x48, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable.m_ShowAllIndicator");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable, allColliders) == 0x50, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable.allColliders");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable, closestGrabber) == 0x58, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable.closestGrabber");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable, bestGrabPoseId) == 0x60, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable.bestGrabPoseId");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable, onBeginGrabbed) == 0x68, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable.onBeginGrabbed");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable, onEndGrabbed) == 0x70, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractable.onEndGrabbed");
 
 }  // namespace pha::game

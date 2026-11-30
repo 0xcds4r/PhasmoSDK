@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,8 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/InputSystem/InputDevice.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/InlinedArray/Action_IMECompositionString__.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/InlinedArray/Action_char__.h"
 
 namespace pha::game {
 
@@ -31,22 +30,1055 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_AnyKeyControl;
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_KeyControl;
+struct Key;
 
-struct alignas(8) UnityEngine_InputSystem_Keyboard : ::pha::game::UnityEngine_InputSystem_InputDevice {
-    ::pha::game::UnityEngine_InputSystem_Controls_AnyKeyControl* _anyKey_k__BackingField;  // 0x208
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _shiftKey_k__BackingField;  // 0x210
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _ctrlKey_k__BackingField;  // 0x218
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _altKey_k__BackingField;  // 0x220
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _imeSelected_k__BackingField;  // 0x228
-    ::pha::game::UnityEngine_InputSystem_Utilities_InlinedArray_Action_char__ m_TextInputListeners;  // 0x230
-    ::pha::il2cpp::Il2CppString* m_KeyboardLayoutName;  // 0x248
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_Controls_KeyControl*>* m_Keys;  // 0x250
-    ::pha::game::UnityEngine_InputSystem_Utilities_InlinedArray_Action_IMECompositionString__ m_ImeCompositionListeners;  // 0x258
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Keyboard : ::pha::game::UnityEngine_InputSystem_InputDevice {
+    uint8_t _pad_0x190[0x28];
+    Il2CppObject* m_TextInputListeners;  // 0x1b8
+    uint8_t _pad_0x1c0[0x10];
+    Il2CppString* m_KeyboardLayoutName;  // 0x1d0
+    Il2CppObject* m_Keys;  // 0x1d8
+    Il2CppObject* m_ImeCompositionListeners;  // 0x1e0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Keyboard");
+        return klass;
+    }
+    void add_onTextInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onTextInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onTextInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onTextInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_onIMECompositionChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onIMECompositionChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onIMECompositionChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onIMECompositionChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetIMEEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIMEEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetIMECursorPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIMECursorPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_keyboardLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_keyboardLayout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_keyboardLayout(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_keyboardLayout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_anyKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anyKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_anyKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anyKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_spaceKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spaceKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_enterKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enterKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_tabKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tabKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_backquoteKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backquoteKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_quoteKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_quoteKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_semicolonKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_semicolonKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_commaKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_commaKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_periodKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_periodKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_slashKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_slashKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_backslashKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backslashKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftBracketKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftBracketKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightBracketKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightBracketKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_minusKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minusKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_equalsKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_equalsKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_aKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_aKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_bKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_cKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_dKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_eKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_fKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_gKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_hKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_iKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_iKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_jKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_jKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_kKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_kKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_nKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_oKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_oKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_pKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_qKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_qKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_sKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_tKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_uKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_vKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_wKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_xKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_yKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_zKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_zKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_digit1Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_digit1Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_digit2Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_digit2Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_digit3Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_digit3Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_digit4Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_digit4Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_digit5Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_digit5Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_digit6Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_digit6Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_digit7Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_digit7Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_digit8Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_digit8Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_digit9Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_digit9Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_digit0Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_digit0Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftShiftKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftShiftKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightShiftKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightShiftKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftAltKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftAltKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightAltKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightAltKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftCtrlKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftCtrlKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightCtrlKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightCtrlKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftMetaKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftMetaKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightMetaKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightMetaKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftWindowsKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftWindowsKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightWindowsKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightWindowsKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftAppleKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftAppleKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightAppleKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightAppleKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftCommandKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftCommandKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightCommandKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightCommandKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_contextMenuKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contextMenuKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_escapeKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_escapeKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_leftArrowKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftArrowKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rightArrowKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightArrowKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_upArrowKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_upArrowKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_downArrowKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_downArrowKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_backspaceKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backspaceKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_pageDownKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pageDownKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_pageUpKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pageUpKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_homeKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_homeKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_endKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_endKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_insertKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_insertKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_deleteKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deleteKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_capsLockKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_capsLockKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_scrollLockKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollLockKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numLockKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numLockKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_printScreenKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_printScreenKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_pauseKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pauseKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpadEnterKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpadEnterKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpadDivideKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpadDivideKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpadMultiplyKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpadMultiplyKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpadMinusKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpadMinusKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpadPlusKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpadPlusKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpadPeriodKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpadPeriodKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpadEqualsKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpadEqualsKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpad0Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpad0Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpad1Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpad1Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpad2Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpad2Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpad3Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpad3Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpad4Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpad4Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpad5Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpad5Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpad6Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpad6Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpad7Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpad7Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpad8Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpad8Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_numpad9Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numpad9Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_f1Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_f1Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_f2Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_f2Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_f3Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_f3Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_f4Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_f4Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_f5Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_f5Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_f6Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_f6Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_f7Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_f7Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_f8Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_f8Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_f9Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_f9Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_f10Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_f10Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_f11Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_f11Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_f12Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_f12Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_oem1Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_oem1Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_oem2Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_oem2Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_oem3Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_oem3Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_oem4Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_oem4Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_oem5Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_oem5Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_shiftKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shiftKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_shiftKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shiftKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ctrlKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ctrlKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ctrlKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ctrlKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_altKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_altKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_altKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_altKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_imeSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_imeSelected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_imeSelected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_imeSelected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Item(::pha::game::Key* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_allKeys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allKeys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_current(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_current", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void MakeCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeCurrent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRemoved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemoved", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RefreshConfiguration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshConfiguration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTextInput(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTextInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* FindKeyOnCurrentKeyboardLayout(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindKeyOnCurrentKeyboardLayout", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnIMECompositionChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnIMECompositionChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_keys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_keys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_keys(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_keys", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Keyboard) == 0x270, "sizeof(UnityEngine_InputSystem_Keyboard)");
+static_assert(offsetof(UnityEngine_InputSystem_Keyboard, m_TextInputListeners) == 0x1b8, "UnityEngine_InputSystem_Keyboard.m_TextInputListeners");
+static_assert(offsetof(UnityEngine_InputSystem_Keyboard, m_KeyboardLayoutName) == 0x1d0, "UnityEngine_InputSystem_Keyboard.m_KeyboardLayoutName");
+static_assert(offsetof(UnityEngine_InputSystem_Keyboard, m_Keys) == 0x1d8, "UnityEngine_InputSystem_Keyboard.m_Keys");
+static_assert(offsetof(UnityEngine_InputSystem_Keyboard, m_ImeCompositionListeners) == 0x1e0, "UnityEngine_InputSystem_Keyboard.m_ImeCompositionListeners");
 
 }  // namespace pha::game

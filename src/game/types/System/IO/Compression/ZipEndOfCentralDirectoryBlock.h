@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_ZipEndOfCentralDirectoryBlock : ::pha::il2cpp::Il2CppObject {
-    uint32_t Signature;  // 0x10
-    uint16_t NumberOfThisDisk;  // 0x14
-    uint16_t NumberOfTheDiskWithTheStartOfTheCentralDirectory;  // 0x16
-    uint16_t NumberOfEntriesInTheCentralDirectoryOnThisDisk;  // 0x18
-    uint16_t NumberOfEntriesInTheCentralDirectory;  // 0x1a
-    uint32_t SizeOfCentralDirectory;  // 0x1c
-    uint32_t OffsetOfStartOfCentralDirectoryWithRespectToTheStartingDiskNumber;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    Il2CppArray<uint8_t>* ArchiveComment;  // 0x28
-};
+struct Stream;
 
-static_assert(sizeof(System_IO_Compression_ZipEndOfCentralDirectoryBlock) == 0x30, "sizeof(System_IO_Compression_ZipEndOfCentralDirectoryBlock)");
+#pragma pack(push, 1)
+struct System_IO_Compression_ZipEndOfCentralDirectoryBlock {
+    uint32_t Signature;  // 0x0
+    uint16_t NumberOfThisDisk;  // 0x4
+    uint16_t NumberOfTheDiskWithTheStartOfTheCentralDirectory;  // 0x6
+    uint16_t NumberOfEntriesInTheCentralDirectoryOnThisDisk;  // 0x8
+    uint16_t NumberOfEntriesInTheCentralDirectory;  // 0xa
+    uint32_t SizeOfCentralDirectory;  // 0xc
+    uint32_t OffsetOfStartOfCentralDirectoryWithRespectToTheStartingDiskNumber;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    uint8_t ArchiveComment;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.ZipEndOfCentralDirectoryBlock");
+        return klass;
+    }
+    static void WriteBlock(::pha::game::Stream* a0, int64_t a1, int64_t a2, int64_t a3, uint8_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBlock", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static bool TryReadBlock(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadBlock", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    uint8_t _tail_0x19[0x3];
+};
+#pragma pack(pop)
+
+static_assert(offsetof(System_IO_Compression_ZipEndOfCentralDirectoryBlock, Signature) == 0x0, "System_IO_Compression_ZipEndOfCentralDirectoryBlock.Signature");
+static_assert(offsetof(System_IO_Compression_ZipEndOfCentralDirectoryBlock, NumberOfThisDisk) == 0x4, "System_IO_Compression_ZipEndOfCentralDirectoryBlock.NumberOfThisDisk");
+static_assert(offsetof(System_IO_Compression_ZipEndOfCentralDirectoryBlock, NumberOfTheDiskWithTheStartOfTheCentralDirectory) == 0x6, "System_IO_Compression_ZipEndOfCentralDirectoryBlock.NumberOfTheDiskWithTheStartOfTheCentralDirectory");
+static_assert(offsetof(System_IO_Compression_ZipEndOfCentralDirectoryBlock, NumberOfEntriesInTheCentralDirectoryOnThisDisk) == 0x8, "System_IO_Compression_ZipEndOfCentralDirectoryBlock.NumberOfEntriesInTheCentralDirectoryOnThisDisk");
+static_assert(offsetof(System_IO_Compression_ZipEndOfCentralDirectoryBlock, NumberOfEntriesInTheCentralDirectory) == 0xa, "System_IO_Compression_ZipEndOfCentralDirectoryBlock.NumberOfEntriesInTheCentralDirectory");
+static_assert(offsetof(System_IO_Compression_ZipEndOfCentralDirectoryBlock, SizeOfCentralDirectory) == 0xc, "System_IO_Compression_ZipEndOfCentralDirectoryBlock.SizeOfCentralDirectory");
+static_assert(offsetof(System_IO_Compression_ZipEndOfCentralDirectoryBlock, OffsetOfStartOfCentralDirectoryWithRespectToTheStartingDiskNumber) == 0x10, "System_IO_Compression_ZipEndOfCentralDirectoryBlock.OffsetOfStartOfCentralDirectoryWithRespectToTheStartingDiskNumber");
+static_assert(offsetof(System_IO_Compression_ZipEndOfCentralDirectoryBlock, ArchiveComment) == 0x18, "System_IO_Compression_ZipEndOfCentralDirectoryBlock.ArchiveComment");
 
 }  // namespace pha::game

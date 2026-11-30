@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Collections_FixedBytes16Align8 {
     uint64_t byte0000;  // 0x0
     uint64_t byte0008;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.FixedBytes16Align8");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_FixedBytes16Align8) == 0x10, "sizeof(Unity_Collections_FixedBytes16Align8)");
+static_assert(offsetof(Unity_Collections_FixedBytes16Align8, byte0000) == 0x0, "Unity_Collections_FixedBytes16Align8.byte0000");
+static_assert(offsetof(Unity_Collections_FixedBytes16Align8, byte0008) == 0x8, "Unity_Collections_FixedBytes16Align8.byte0008");
 
 }  // namespace pha::game

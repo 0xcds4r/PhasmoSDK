@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,61 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputActionState;
-
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_InputBindingCompositeContext {
-    ::pha::game::UnityEngine_InputSystem_InputActionState* m_State;  // 0x0
+    Il2CppObject* m_State;  // 0x0
     int32_t m_BindingIndex;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputBindingCompositeContext");
+        return klass;
+    }
+    Il2CppObject* get_controls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float EvaluateMagnitude(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateMagnitude", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    bool ReadValueAsButton(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValueAsButton", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ReadValue(int32_t a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValue", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadValueAsObject(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValueAsObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    double GetPressTime(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPressTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
     uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputBindingCompositeContext) == 0x10, "sizeof(UnityEngine_InputSystem_InputBindingCompositeContext)");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingCompositeContext, m_State) == 0x0, "UnityEngine_InputSystem_InputBindingCompositeContext.m_State");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingCompositeContext, m_BindingIndex) == 0x8, "UnityEngine_InputSystem_InputBindingCompositeContext.m_BindingIndex");
 
 }  // namespace pha::game

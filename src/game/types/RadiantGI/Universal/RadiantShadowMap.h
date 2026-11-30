@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,134 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Light;
-struct UnityEngine_Material;
-struct UnityEngine_RenderTexture;
-
-struct alignas(8) RadiantGI_Universal_RadiantShadowMap : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* target;  // 0x20
+#pragma pack(push, 1)
+struct RadiantGI_Universal_RadiantShadowMap : ::pha::unity::MonoBehaviour {
+    Il2CppObject* target;  // 0x20
     float targetCaptureSize;  // 0x28
-    int32_t resolution;  // 0x2c
-    ::pha::game::UnityEngine_Light* thisLight;  // 0x30
-    ::pha::unity::Camera* captureCamera;  // 0x38
-    ::pha::game::UnityEngine_Material* captureMat;  // 0x40
-    ::pha::unity::Quaternion lastRotation;  // 0x48
-    ::pha::unity::Vector3 lastTargetPos;  // 0x58
-    float lastCaptureSize;  // 0x64
-    ::pha::game::UnityEngine_RenderTexture* rtColors;  // 0x68
-    ::pha::game::UnityEngine_RenderTexture* rtWorldPos;  // 0x70
-    ::pha::game::UnityEngine_RenderTexture* rtNormals;  // 0x78
-    bool needShoot;  // 0x80
-    uint8_t _tail_0x81[0x7];
+    ::pha::game::RadiantShadowMap_ShadowMapResolution resolution;  // 0x2c
+    Il2CppObject* thisLight;  // 0x30
+    Il2CppObject* captureCamera;  // 0x38
+    Il2CppObject* lastRotation;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* lastTargetPos;  // 0x50
+    uint8_t _pad_0x58[0x4];
+    float lastCaptureSize;  // 0x5c
+    Il2CppObject* rtColors;  // 0x60
+    Il2CppObject* rtWorldPos;  // 0x68
+    Il2CppObject* rtNormals;  // 0x70
+    bool needShoot;  // 0x78
+    uint8_t _pad_0x79[0x7];
+    Il2CppObject* captureRendererData;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RadiantGI.Universal.RadiantShadowMap");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void InitTextureScaleAndBias() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitTextureScaleAndBias", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Remove() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupCamera", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool CheckCompatiblePipelineArchitecture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCompatiblePipelineArchitecture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void AssignCaptureRenderer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignCaptureRenderer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RenderToTextureWithURP(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderToTextureWithURP", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* FindTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void DestroyRT(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyRT", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RadiantGI_Universal_RadiantShadowMap) == 0x88, "sizeof(RadiantGI_Universal_RadiantShadowMap)");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, target) == 0x20, "RadiantGI_Universal_RadiantShadowMap.target");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, targetCaptureSize) == 0x28, "RadiantGI_Universal_RadiantShadowMap.targetCaptureSize");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, resolution) == 0x2c, "RadiantGI_Universal_RadiantShadowMap.resolution");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, thisLight) == 0x30, "RadiantGI_Universal_RadiantShadowMap.thisLight");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, captureCamera) == 0x38, "RadiantGI_Universal_RadiantShadowMap.captureCamera");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, lastRotation) == 0x40, "RadiantGI_Universal_RadiantShadowMap.lastRotation");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, lastTargetPos) == 0x50, "RadiantGI_Universal_RadiantShadowMap.lastTargetPos");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, lastCaptureSize) == 0x5c, "RadiantGI_Universal_RadiantShadowMap.lastCaptureSize");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, rtColors) == 0x60, "RadiantGI_Universal_RadiantShadowMap.rtColors");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, rtWorldPos) == 0x68, "RadiantGI_Universal_RadiantShadowMap.rtWorldPos");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, rtNormals) == 0x70, "RadiantGI_Universal_RadiantShadowMap.rtNormals");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, needShoot) == 0x78, "RadiantGI_Universal_RadiantShadowMap.needShoot");
+static_assert(offsetof(RadiantGI_Universal_RadiantShadowMap, captureRendererData) == 0x80, "RadiantGI_Universal_RadiantShadowMap.captureRendererData");
 
 }  // namespace pha::game

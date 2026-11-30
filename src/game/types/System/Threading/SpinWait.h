@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_SpinWait : ::pha::il2cpp::Il2CppObject {
-    int32_t _count;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct System_Threading_SpinWait {
+    int32_t _count;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.SpinWait");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_NextSpinWillYield() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NextSpinWillYield", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SpinOnce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpinOnce", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SpinOnce(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpinOnce", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SpinOnceCore(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpinOnceCore", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_SpinWait) == 0x18, "sizeof(System_Threading_SpinWait)");
+static_assert(offsetof(System_Threading_SpinWait, _count) == 0x0, "System_Threading_SpinWait._count");
 
 }  // namespace pha::game

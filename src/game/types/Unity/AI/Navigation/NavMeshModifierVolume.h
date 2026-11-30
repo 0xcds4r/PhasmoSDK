@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,104 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_int_;
-
-struct alignas(8) Unity_AI_Navigation_NavMeshModifierVolume : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Vector3 m_Size;  // 0x20
-    ::pha::unity::Vector3 m_Center;  // 0x2c
-    int32_t m_Area;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_Collections_Generic_List_int_* m_AffectedAgents;  // 0x40
+#pragma pack(push, 1)
+struct Unity_AI_Navigation_NavMeshModifierVolume : ::pha::unity::MonoBehaviour {
+    uint8_t m_SerializedVersion;  // 0x20
+    uint8_t _pad_0x21[0x3];
+    Il2CppObject* m_Size;  // 0x24
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* m_Center;  // 0x30
+    uint8_t _pad_0x38[0x4];
+    int32_t m_Area;  // 0x3c
+    Il2CppObject* m_AffectedAgents;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.AI.Navigation.NavMeshModifierVolume");
+        return klass;
+    }
+    Il2CppObject* get_size() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_size", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_size(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_size", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_center() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_center", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_center(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_center", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_area() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_area", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_area(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_area", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_activeModifiers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeModifiers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ClearNavMeshModifiers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearNavMeshModifiers", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool AffectsAgentType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AffectsAgentType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_AI_Navigation_NavMeshModifierVolume) == 0x48, "sizeof(Unity_AI_Navigation_NavMeshModifierVolume)");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifierVolume, m_SerializedVersion) == 0x20, "Unity_AI_Navigation_NavMeshModifierVolume.m_SerializedVersion");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifierVolume, m_Size) == 0x24, "Unity_AI_Navigation_NavMeshModifierVolume.m_Size");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifierVolume, m_Center) == 0x30, "Unity_AI_Navigation_NavMeshModifierVolume.m_Center");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifierVolume, m_Area) == 0x3c, "Unity_AI_Navigation_NavMeshModifierVolume.m_Area");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifierVolume, m_AffectedAgents) == 0x40, "Unity_AI_Navigation_NavMeshModifierVolume.m_AffectedAgents");
 
 }  // namespace pha::game

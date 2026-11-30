@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,626 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_GUI : ::pha::il2cpp::Il2CppObject {
-};
+struct GUI_WindowFunction;
 
-static_assert(sizeof(UnityEngine_GUI) == 0x10, "sizeof(UnityEngine_GUI)");
+#pragma pack(push, 1)
+struct UnityEngine_GUI : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GUI");
+        return klass;
+    }
+    static Il2CppObject* get_color() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_color", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_color(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_color", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_backgroundColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backgroundColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_backgroundColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_backgroundColor", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_contentColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_contentColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_contentColor", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_changed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_changed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_changed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_changed", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_usePageScrollbars() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_usePageScrollbars", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_blendMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_blitMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blitMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_roundedRectMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_roundedRectMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_roundedRectWithColorPerBorderMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_roundedRectWithColorPerBorderMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void GrabMouseControl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabMouseControl", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool HasMouseControl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasMouseControl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void ReleaseMouseControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseMouseControl", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SetNextControlName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNextControlName", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* GetNameOfFocusedControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameOfFocusedControl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void FocusControl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FocusControl", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InternalRepaintEditorWindow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRepaintEditorWindow", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* Internal_DoWindow(int32_t a0, int32_t a1, Il2CppObject* a2, ::pha::game::GUI_WindowFunction* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DoWindow", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void DragWindow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DragWindow", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_scrollTroughSide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollTroughSide", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_scrollTroughSide(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollTroughSide", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_nextScrollStepTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nextScrollStepTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_nextScrollStepTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_nextScrollStepTime", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_skin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_skin", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_skin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_skin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void DoSetSkin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoSetSkin", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_matrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_matrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_matrix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_matrix", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Label(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Label", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void DrawTexture(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawTexture", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void DrawTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawTexture", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void DrawTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawTexture", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void DrawTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawTexture", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void DrawTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, float a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, bool a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawTexture", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void DrawTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, float a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, Il2CppObject* a8, Il2CppObject* a9, Il2CppObject* a10, bool a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawTexture", 12);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static bool CalculateScaledTextureRects(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateScaledTextureRects", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static void Box(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Box", {"UnityEngine.Rect", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Box(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Box", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool Button(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Button", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Button(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Button", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool Button(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Button", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool DoRepeatButton(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoRepeatButton", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static Il2CppString* TextField(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TextField", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* PasswordFieldGetStrToShow(Il2CppString* a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PasswordFieldGetStrToShow", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static void DoTextField(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, bool a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoTextField", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void DoTextField(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, bool a3, int32_t a4, Il2CppObject* a5, Il2CppString* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoTextField", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void DoTextField(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, bool a3, int32_t a4, Il2CppObject* a5, Il2CppString* a6, char16_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoTextField", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void HandleTextFieldEventForTouchscreen(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, bool a3, int32_t a4, Il2CppObject* a5, Il2CppString* a6, char16_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleTextFieldEventForTouchscreen", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void HandleTextFieldEventForDesktop(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, bool a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleTextFieldEventForDesktop", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static bool Toggle(Il2CppObject* a0, bool a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Toggle", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool DoControl(Il2CppObject* a0, int32_t a1, bool a2, bool a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoControl", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static void DoLabel(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoLabel", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool DoToggle(Il2CppObject* a0, int32_t a1, bool a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoToggle", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool DoButton(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoButton", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static float HorizontalSlider(Il2CppObject* a0, float a1, float a2, float a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HorizontalSlider", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3, a4, a5);
+    }
+    static float Slider(Il2CppObject* a0, float a1, float a2, float a3, float a4, Il2CppObject* a5, Il2CppObject* a6, bool a7, int32_t a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Slider", 10);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static bool ScrollerRepeatButton(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScrollerRepeatButton", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static float VerticalScrollbar(Il2CppObject* a0, float a1, float a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerticalScrollbar", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3, a4);
+    }
+    static float Scroller(Il2CppObject* a0, float a1, float a2, float a3, float a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, Il2CppObject* a8, bool a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Scroller", 10);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static void BeginGroup(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginGroup", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void BeginGroup(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginGroup", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void EndGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* get_scrollViewStates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollViewStates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Window(int32_t a0, Il2CppObject* a1, ::pha::game::GUI_WindowFunction* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Window", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* DoWindow(int32_t a0, Il2CppObject* a1, ::pha::game::GUI_WindowFunction* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoWindow", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void CallWindowDelegate(::pha::game::GUI_WindowFunction* a0, int32_t a1, int32_t a2, Il2CppObject* a3, int32_t a4, float a5, float a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CallWindowDelegate", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void DragWindow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DragWindow", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void get_color_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_color_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_color_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_color_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_backgroundColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backgroundColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_backgroundColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_backgroundColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_contentColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_contentColor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_contentColor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_blendMaterial_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendMaterial_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_blitMaterial_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blitMaterial_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_roundedRectMaterial_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_roundedRectMaterial_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_roundedRectWithColorPerBorderMaterial_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_roundedRectWithColorPerBorderMaterial_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void SetNextControlName_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNextControlName_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetNameOfFocusedControl_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameOfFocusedControl_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void FocusControl_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FocusControl_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Internal_DoWindow_Injected(int32_t a0, int32_t a1, Il2CppObject* a2, ::pha::game::GUI_WindowFunction* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, bool a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DoWindow_Injected", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void DragWindow_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DragWindow_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

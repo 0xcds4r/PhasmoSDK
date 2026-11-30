@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-
-struct alignas(8) UnityEngine_AzureSky_AzureCustomEvent : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Events_UnityEvent* unityEvent;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureCustomEvent : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* unityEvent;  // 0x10
     int32_t hour;  // 0x18
     int32_t minute;  // 0x1c
     int32_t year;  // 0x20
@@ -38,9 +38,21 @@ struct alignas(8) UnityEngine_AzureSky_AzureCustomEvent : ::pha::il2cpp::Il2CppO
     int32_t day;  // 0x28
     int32_t executedHour;  // 0x2c
     bool isAlreadyExecutedOnThisHour;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureCustomEvent");
+        return klass;
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureCustomEvent) == 0x38, "sizeof(UnityEngine_AzureSky_AzureCustomEvent)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCustomEvent, unityEvent) == 0x10, "UnityEngine_AzureSky_AzureCustomEvent.unityEvent");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCustomEvent, hour) == 0x18, "UnityEngine_AzureSky_AzureCustomEvent.hour");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCustomEvent, minute) == 0x1c, "UnityEngine_AzureSky_AzureCustomEvent.minute");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCustomEvent, year) == 0x20, "UnityEngine_AzureSky_AzureCustomEvent.year");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCustomEvent, month) == 0x24, "UnityEngine_AzureSky_AzureCustomEvent.month");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCustomEvent, day) == 0x28, "UnityEngine_AzureSky_AzureCustomEvent.day");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCustomEvent, executedHour) == 0x2c, "UnityEngine_AzureSky_AzureCustomEvent.executedHour");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCustomEvent, isAlreadyExecutedOnThisHour) == 0x30, "UnityEngine_AzureSky_AzureCustomEvent.isAlreadyExecutedOnThisHour");
 
 }  // namespace pha::game

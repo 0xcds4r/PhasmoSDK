@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,109 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Font;
-struct UnityEngine_TextCore_Text_FontAsset;
-
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_FontDefinition {
-    ::pha::game::UnityEngine_Font* m_Font;  // 0x0
-    ::pha::game::UnityEngine_TextCore_Text_FontAsset* m_FontAsset;  // 0x8
+    Il2CppObject* m_Font;  // 0x0
+    Il2CppObject* m_FontAsset;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.FontDefinition");
+        return klass;
+    }
+    Il2CppObject* get_font() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_font", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_font(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_font", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fontAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fontAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fontAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* FromFont(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromFont", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromSDFFont(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromSDFFont", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_FontDefinition) == 0x10, "sizeof(UnityEngine_UIElements_FontDefinition)");
+static_assert(offsetof(UnityEngine_UIElements_FontDefinition, m_Font) == 0x0, "UnityEngine_UIElements_FontDefinition.m_Font");
+static_assert(offsetof(UnityEngine_UIElements_FontDefinition, m_FontAsset) == 0x8, "UnityEngine_UIElements_FontDefinition.m_FontAsset");
 
 }  // namespace pha::game

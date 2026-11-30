@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VLB_RaymarchingQuality : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
+#pragma pack(push, 1)
+struct VLB_RaymarchingQuality : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* name;  // 0x10
     int32_t stepCount;  // 0x18
     int32_t _UniqueID;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.RaymarchingQuality");
+        return klass;
+    }
+    bool get_hasValidUniqueID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasValidUniqueID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_uniqueID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uniqueID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* get_defaultInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_RaymarchingQuality) == 0x20, "sizeof(VLB_RaymarchingQuality)");
+static_assert(offsetof(VLB_RaymarchingQuality, name) == 0x10, "VLB_RaymarchingQuality.name");
+static_assert(offsetof(VLB_RaymarchingQuality, stepCount) == 0x18, "VLB_RaymarchingQuality.stepCount");
+static_assert(offsetof(VLB_RaymarchingQuality, _UniqueID) == 0x1c, "VLB_RaymarchingQuality._UniqueID");
 
 }  // namespace pha::game

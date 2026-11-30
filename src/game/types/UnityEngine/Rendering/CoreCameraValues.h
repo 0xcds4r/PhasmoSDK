@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_CoreCameraValues {
     int32_t filterMode;  // 0x0
     uint32_t cullingMask;  // 0x4
     int32_t instanceID;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.CoreCameraValues");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_CoreCameraValues) == 0xc, "sizeof(UnityEngine_Rendering_CoreCameraValues)");
+static_assert(offsetof(UnityEngine_Rendering_CoreCameraValues, filterMode) == 0x0, "UnityEngine_Rendering_CoreCameraValues.filterMode");
+static_assert(offsetof(UnityEngine_Rendering_CoreCameraValues, cullingMask) == 0x4, "UnityEngine_Rendering_CoreCameraValues.cullingMask");
+static_assert(offsetof(UnityEngine_Rendering_CoreCameraValues, instanceID) == 0x8, "UnityEngine_Rendering_CoreCameraValues.instanceID");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,8 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Micosmo/SensorToolkit/BasePulsableSensor.h"
-#include "game/types/Micosmo/SensorToolkit/MapToRigidBodyFilter_GameObject__Signal_.h"
-#include "game/types/Micosmo/SensorToolkit/MapToSignalProxyFilter_GameObject__Signal_.h"
 
 namespace pha::game {
 
@@ -31,39 +30,371 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_SensorDetectionEventHandler;
-struct Micosmo_SensorToolkit_SignalFilter;
-struct Micosmo_SensorToolkit_SignalPipeline;
-struct System_Action_Signal__Sensor_;
-struct System_Collections_Generic_List_Component_;
-struct System_Collections_Generic_List_GameObject_;
-struct System_Collections_Generic_List_Sensor_DistanceElement_;
-struct System_Collections_Generic_List_SignalProcessor_;
-struct System_Collections_Generic_List_Signal_;
-struct UnityEngine_Events_UnityEvent;
-
-struct alignas(8) Micosmo_SensorToolkit_Sensor : ::pha::game::Micosmo_SensorToolkit_BasePulsableSensor {
-    ::pha::game::System_Collections_Generic_List_SignalProcessor_* signalProcessors;  // 0x30
-    ::pha::game::Micosmo_SensorToolkit_SensorDetectionEventHandler* OnDetected;  // 0x38
-    ::pha::game::Micosmo_SensorToolkit_SensorDetectionEventHandler* OnLostDetection;  // 0x40
-    ::pha::game::UnityEngine_Events_UnityEvent* OnSomeDetection;  // 0x48
-    ::pha::game::UnityEngine_Events_UnityEvent* OnNoDetection;  // 0x50
-    ::pha::game::System_Action_Signal__Sensor_* OnSignalAdded;  // 0x58
-    ::pha::game::System_Action_Signal__Sensor_* OnSignalChanged;  // 0x60
-    ::pha::game::System_Action_Signal__Sensor_* OnSignalLost;  // 0x68
-    ::pha::game::System_Collections_Generic_List_Signal_* clearList;  // 0x70
-    ::pha::game::System_Collections_Generic_List_GameObject_* golist;  // 0x78
-    ::pha::game::Micosmo_SensorToolkit_SignalFilter* SignalFilter;  // 0x80
-    ::pha::game::Micosmo_SensorToolkit_MapToRigidBodyFilter_GameObject__Signal_ MapToRigidBody;  // 0x88
-    ::pha::game::Micosmo_SensorToolkit_MapToSignalProxyFilter_GameObject__Signal_ MapToSignalProxy;  // 0x90
-    uint8_t _pad_0x91[0x7];
-    ::pha::game::Micosmo_SensorToolkit_SignalPipeline* _signalPipeline;  // 0x98
-    ::pha::game::System_Collections_Generic_List_Signal_* signalWorkList;  // 0xa0
-    ::pha::game::System_Collections_Generic_List_GameObject_* objectWorkList;  // 0xa8
-    ::pha::game::System_Collections_Generic_List_Component_* componentWorkList;  // 0xb0
-    ::pha::game::System_Collections_Generic_List_Sensor_DistanceElement_* distanceWorkList;  // 0xb8
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_Sensor : ::pha::game::Micosmo_SensorToolkit_BasePulsableSensor {
+    Il2CppObject* signalProcessors;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* field_88;  // 0x88
+    uint8_t _pad_0x90[0x8];
+    Il2CppObject* field_98;  // 0x98
+    Il2CppObject* field_a0;  // 0xa0
+    Il2CppObject* field_a8;  // 0xa8
+    Il2CppObject* field_b0;  // 0xb0
+    Il2CppObject* field_b8;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.Sensor");
+        return klass;
+    }
+    Il2CppObject* get_Signals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Signals", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SignalProcessors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SignalProcessors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_OnSignalAdded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnSignalAdded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnSignalAdded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnSignalAdded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OnSignalChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnSignalChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnSignalChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnSignalChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OnSignalLost(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnSignalLost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnSignalLost(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnSignalLost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetSignal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSignal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TryGetSignal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetSignal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsDetected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDetected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetSignals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSignals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetDetections(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetections", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetDetectedComponents(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectedComponents", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetDetectedComponents(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectedComponents", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetSignalsByDistance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSignalsByDistance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetSignalsBySignalStrength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSignalsBySignalStrength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetDetectionsByDistance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectionsByDistance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetDetectionsBySignalStrength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectionsBySignalStrength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetDetectedComponentsByDistance(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectedComponentsByDistance", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetDetectedComponentsByDistance(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectedComponentsByDistance", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetDetectedComponentsBySignalStrength(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectedComponentsBySignalStrength", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetDetectedComponentsBySignalStrength(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectedComponentsBySignalStrength", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetSignalsByDistanceToPoint(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSignalsByDistanceToPoint", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetDetectionsByDistanceToPoint(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectionsByDistanceToPoint", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetDetectedComponentsByDistanceToPoint(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectedComponentsByDistanceToPoint", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetDetectedComponentsByDistanceToPoint(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectedComponentsByDistanceToPoint", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetNearestSignal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNearestSignal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetNearestSignal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetNearestSignal", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStrongestSignal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStrongestSignal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetStrongestSignal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStrongestSignal", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetNearestDetection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNearestDetection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetNearestDetection(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetNearestDetection", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStrongestDetection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStrongestDetection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetStrongestDetection(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStrongestDetection", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetNearestComponent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNearestComponent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStrongestComponent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStrongestComponent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetNearestSignalToPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNearestSignalToPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetNearestSignalToPoint(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetNearestSignalToPoint", {"UnityEngine.Vector3", "System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetNearestDetectionToPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNearestDetectionToPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetNearestDetectionToPoint(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetNearestDetectionToPoint", {"UnityEngine.Vector3", "System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetNearestComponentToPoint(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNearestComponentToPoint", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetNearestComponentToPoint(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNearestComponentToPoint", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_Sensor) == 0xc0, "sizeof(Micosmo_SensorToolkit_Sensor)");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, signalProcessors) == 0x30, "Micosmo_SensorToolkit_Sensor.signalProcessors");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_38) == 0x38, "Micosmo_SensorToolkit_Sensor.field_38");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_40) == 0x40, "Micosmo_SensorToolkit_Sensor.field_40");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_48) == 0x48, "Micosmo_SensorToolkit_Sensor.field_48");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_50) == 0x50, "Micosmo_SensorToolkit_Sensor.field_50");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_58) == 0x58, "Micosmo_SensorToolkit_Sensor.field_58");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_60) == 0x60, "Micosmo_SensorToolkit_Sensor.field_60");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_68) == 0x68, "Micosmo_SensorToolkit_Sensor.field_68");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_70) == 0x70, "Micosmo_SensorToolkit_Sensor.field_70");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_78) == 0x78, "Micosmo_SensorToolkit_Sensor.field_78");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_80) == 0x80, "Micosmo_SensorToolkit_Sensor.field_80");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_88) == 0x88, "Micosmo_SensorToolkit_Sensor.field_88");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_98) == 0x98, "Micosmo_SensorToolkit_Sensor.field_98");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_a0) == 0xa0, "Micosmo_SensorToolkit_Sensor.field_a0");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_a8) == 0xa8, "Micosmo_SensorToolkit_Sensor.field_a8");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_b0) == 0xb0, "Micosmo_SensorToolkit_Sensor.field_b0");
+static_assert(offsetof(Micosmo_SensorToolkit_Sensor, field_b8) == 0xb8, "Micosmo_SensorToolkit_Sensor.field_b8");
 
 }  // namespace pha::game

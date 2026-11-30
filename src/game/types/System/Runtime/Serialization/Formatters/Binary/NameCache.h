@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_NameCache : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_NameCache : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* name;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.NameCache");
+        return klass;
+    }
+    Il2CppObject* GetCachedValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetCachedValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCachedValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_NameCache) == 0x18, "sizeof(System_Runtime_Serialization_Formatters_Binary_NameCache)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameCache, name) == 0x10, "System_Runtime_Serialization_Formatters_Binary_NameCache.name");
 
 }  // namespace pha::game

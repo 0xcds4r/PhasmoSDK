@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataTable;
-
-struct alignas(8) System_Data_DataRowBuilder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataTable* _table;  // 0x10
+#pragma pack(push, 1)
+struct System_Data_DataRowBuilder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _table;  // 0x10
     int32_t _record;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataRowBuilder");
+        return klass;
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataRowBuilder) == 0x20, "sizeof(System_Data_DataRowBuilder)");
+static_assert(offsetof(System_Data_DataRowBuilder, _table) == 0x10, "System_Data_DataRowBuilder._table");
+static_assert(offsetof(System_Data_DataRowBuilder, _record) == 0x18, "System_Data_DataRowBuilder._record");
 
 }  // namespace pha::game

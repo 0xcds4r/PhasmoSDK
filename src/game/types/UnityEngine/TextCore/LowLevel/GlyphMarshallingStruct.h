@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextCore/GlyphMetrics.h"
-#include "game/types/UnityEngine/TextCore/GlyphRect.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,18 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct : ::pha::il2cpp::Il2CppObject {
-    uint32_t index;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_TextCore_GlyphMetrics metrics;  // 0x18
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_TextCore_GlyphRect glyphRect;  // 0x30
-    float scale;  // 0x40
-    int32_t atlasIndex;  // 0x44
-    int32_t classDefinitionType;  // 0x48
-    uint8_t _tail_0x4c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct {
+    uint32_t index;  // 0x0
+    Il2CppObject* metrics;  // 0x4
+    uint8_t _pad_0xc[0xc];
+    Il2CppObject* glyphRect;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    float scale;  // 0x28
+    int32_t atlasIndex;  // 0x2c
+    Il2CppObject* classDefinitionType;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct) == 0x50, "sizeof(UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct)");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct, index) == 0x0, "UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct.index");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct, metrics) == 0x4, "UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct.metrics");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct, glyphRect) == 0x18, "UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct.glyphRect");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct, scale) == 0x28, "UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct.scale");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct, atlasIndex) == 0x2c, "UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct.atlasIndex");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct, classDefinitionType) == 0x30, "UnityEngine_TextCore_LowLevel_GlyphMarshallingStruct.classDefinitionType");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,903 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_GUIStyleState;
-struct UnityEngine_RectOffset;
-
-struct alignas(8) UnityEngine_GUIStyle : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
-    ::pha::game::UnityEngine_GUIStyleState* m_Normal;  // 0x18
-    ::pha::game::UnityEngine_GUIStyleState* m_Hover;  // 0x20
-    ::pha::game::UnityEngine_GUIStyleState* m_Active;  // 0x28
-    ::pha::game::UnityEngine_GUIStyleState* m_Focused;  // 0x30
-    ::pha::game::UnityEngine_GUIStyleState* m_OnNormal;  // 0x38
-    ::pha::game::UnityEngine_GUIStyleState* m_OnHover;  // 0x40
-    ::pha::game::UnityEngine_GUIStyleState* m_OnActive;  // 0x48
-    ::pha::game::UnityEngine_GUIStyleState* m_OnFocused;  // 0x50
-    ::pha::game::UnityEngine_RectOffset* m_Border;  // 0x58
-    ::pha::game::UnityEngine_RectOffset* m_Padding;  // 0x60
-    ::pha::game::UnityEngine_RectOffset* m_Margin;  // 0x68
-    ::pha::game::UnityEngine_RectOffset* m_Overflow;  // 0x70
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x78
+#pragma pack(push, 1)
+struct UnityEngine_GUIStyle : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    Il2CppObject* m_Normal;  // 0x18
+    Il2CppObject* m_Hover;  // 0x20
+    Il2CppObject* m_Active;  // 0x28
+    Il2CppObject* m_Focused;  // 0x30
+    Il2CppObject* m_OnNormal;  // 0x38
+    Il2CppObject* m_OnHover;  // 0x40
+    Il2CppObject* m_OnActive;  // 0x48
+    Il2CppObject* m_OnFocused;  // 0x50
+    Il2CppObject* m_Border;  // 0x58
+    Il2CppObject* m_Padding;  // 0x60
+    Il2CppObject* m_Margin;  // 0x68
+    Il2CppObject* m_Overflow;  // 0x70
+    Il2CppString* m_Name;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GUIStyle");
+        return klass;
+    }
+    Il2CppString* get_rawName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rawName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_rawName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rawName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_font() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_font", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_font(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_font", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_imagePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_imagePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_alignment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alignment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_alignment(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_alignment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_wordWrap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wordWrap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_wordWrap(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wordWrap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_clipping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_contentOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_contentOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_contentOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fixedWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_fixedHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_stretchWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stretchWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_stretchWidth(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stretchWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_stretchHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stretchHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_stretchHeight(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stretchHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_fontSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_fontSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fontSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fontStyle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontStyle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fontStyle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fontStyle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_richText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_richText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_richText(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_richText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Internal_clipOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Internal_clipOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Internal_clipOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Internal_clipOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Internal_Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Internal_Copy(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Copy", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void Internal_Destroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Destroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* GetStyleStatePtr(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleStatePtr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRectOffsetPtr(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRectOffsetPtr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void AssignRectOffset(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignRectOffset", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Internal_Draw(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Draw", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Internal_Draw2(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Draw2", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Internal_DrawCursor(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawCursor", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Internal_DrawWithTextSelection(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3, bool a4, bool a5, bool a6, Il2CppObject* a7, Il2CppObject* a8, Il2CppObject* a9, Il2CppObject* a10) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawWithTextSelection", 11);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    }
+    Il2CppObject* Internal_CalcSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CalcSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Internal_CalcSizeWithConstraints(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CalcSizeWithConstraints", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    float Internal_CalcHeight(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CalcHeight", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    Il2CppObject* Internal_CalcMinMaxWidth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CalcMinMaxWidth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Internal_GetTextRectOffset(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetTextRectOffset", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static void SetMouseTooltip(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMouseTooltip", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool IsTooltipActive(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTooltipActive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static float Internal_GetCursorFlashOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetCursorFlashOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void SetDefaultFont(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaultFont", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetDefaultFont() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultFont", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void Internal_DestroyTextGenerator(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DestroyTextGenerator", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_normal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_border(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_border", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_margin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_margin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_margin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_margin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_padding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_padding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_padding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_padding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_lineHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lineHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Draw(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Draw", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Draw(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Draw", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Draw(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Draw", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Draw(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Draw", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Draw(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, bool a3, bool a4, bool a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Draw", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void DrawCursor(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawCursor", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void DrawWithTextSelection(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3, int32_t a4, int32_t a5, bool a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawWithTextSelection", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void DrawWithTextSelection(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawWithTextSelection", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void DrawWithTextSelection(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawWithTextSelection", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* op_Implicit(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* get_none() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_none", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* GetCursorPixelPosition(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCursorPixelPosition", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* CalcSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CalcSizeWithConstraints(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcSizeWithConstraints", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    float CalcHeight(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcHeight", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    Il2CppObject* GetPreferredSize(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreferredSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool get_isHeightDependantOnWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isHeightDependantOnWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CalcMinMaxWidth(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcMinMaxWidth", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static void GetMeshInfo(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMeshInfo", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void GetDimensions(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDimensions", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void GetLineHeight(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLineHeight", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EmptyManagedCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmptyManagedCache", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void get_rawName_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rawName_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_rawName_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rawName_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_font_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_font_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_font_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_font_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_imagePosition_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_imagePosition_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* get_alignment_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alignment_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_alignment_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_alignment_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_wordWrap_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wordWrap_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void set_wordWrap_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wordWrap_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_clipping_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipping_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void get_contentOffset_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentOffset_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_contentOffset_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_contentOffset_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_fixedWidth_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedWidth_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float get_fixedHeight_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedHeight_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static bool get_stretchWidth_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stretchWidth_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void set_stretchWidth_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stretchWidth_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_stretchHeight_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stretchHeight_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void set_stretchHeight_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stretchHeight_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_fontSize_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontSize_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void set_fontSize_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fontSize_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_fontStyle_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontStyle_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_fontStyle_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fontStyle_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_richText_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_richText_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void set_richText_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_richText_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_Internal_clipOffset_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Internal_clipOffset_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_Internal_clipOffset_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Internal_clipOffset_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* Internal_Copy_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Copy_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetStyleStatePtr_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleStatePtr_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetRectOffsetPtr_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRectOffsetPtr_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void AssignRectOffset_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignRectOffset_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Internal_Draw_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, bool a4, bool a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Draw_Injected", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void Internal_Draw2_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Draw2_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Internal_DrawCursor_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawCursor_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Internal_DrawWithTextSelection_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, bool a4, bool a5, bool a6, bool a7, Il2CppObject* a8, Il2CppObject* a9, Il2CppObject* a10, Il2CppObject* a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawWithTextSelection_Injected", 12);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static void Internal_CalcSize_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CalcSize_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Internal_CalcSizeWithConstraints_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CalcSizeWithConstraints_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static float Internal_CalcHeight_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CalcHeight_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static void Internal_CalcMinMaxWidth_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CalcMinMaxWidth_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Internal_GetTextRectOffset_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetTextRectOffset_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void SetMouseTooltip_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMouseTooltip_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool IsTooltipActive_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTooltipActive_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void SetDefaultFont_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaultFont_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetDefaultFont_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultFont_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GUIStyle) == 0x80, "sizeof(UnityEngine_GUIStyle)");
+static_assert(offsetof(UnityEngine_GUIStyle, m_Ptr) == 0x10, "UnityEngine_GUIStyle.m_Ptr");
+static_assert(offsetof(UnityEngine_GUIStyle, m_Normal) == 0x18, "UnityEngine_GUIStyle.m_Normal");
+static_assert(offsetof(UnityEngine_GUIStyle, m_Hover) == 0x20, "UnityEngine_GUIStyle.m_Hover");
+static_assert(offsetof(UnityEngine_GUIStyle, m_Active) == 0x28, "UnityEngine_GUIStyle.m_Active");
+static_assert(offsetof(UnityEngine_GUIStyle, m_Focused) == 0x30, "UnityEngine_GUIStyle.m_Focused");
+static_assert(offsetof(UnityEngine_GUIStyle, m_OnNormal) == 0x38, "UnityEngine_GUIStyle.m_OnNormal");
+static_assert(offsetof(UnityEngine_GUIStyle, m_OnHover) == 0x40, "UnityEngine_GUIStyle.m_OnHover");
+static_assert(offsetof(UnityEngine_GUIStyle, m_OnActive) == 0x48, "UnityEngine_GUIStyle.m_OnActive");
+static_assert(offsetof(UnityEngine_GUIStyle, m_OnFocused) == 0x50, "UnityEngine_GUIStyle.m_OnFocused");
+static_assert(offsetof(UnityEngine_GUIStyle, m_Border) == 0x58, "UnityEngine_GUIStyle.m_Border");
+static_assert(offsetof(UnityEngine_GUIStyle, m_Padding) == 0x60, "UnityEngine_GUIStyle.m_Padding");
+static_assert(offsetof(UnityEngine_GUIStyle, m_Margin) == 0x68, "UnityEngine_GUIStyle.m_Margin");
+static_assert(offsetof(UnityEngine_GUIStyle, m_Overflow) == 0x70, "UnityEngine_GUIStyle.m_Overflow");
+static_assert(offsetof(UnityEngine_GUIStyle, m_Name) == 0x78, "UnityEngine_GUIStyle.m_Name");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Wire_Protocol_Internal_SubscribeRequest : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* channel;  // 0x10
-    ::pha::il2cpp::Il2CppString* token;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Protocol_Internal_SubscribeRequest : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* channel;  // 0x10
+    Il2CppString* token;  // 0x18
     bool recover;  // 0x20
     uint8_t _pad_0x21[0x7];
     uint64_t offset;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Protocol.Internal.SubscribeRequest");
+        return klass;
+    }
+    static Il2CppObject* getRequestFromRepo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getRequestFromRepo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Protocol_Internal_SubscribeRequest) == 0x30, "sizeof(Unity_Services_Wire_Protocol_Internal_SubscribeRequest)");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_SubscribeRequest, channel) == 0x10, "Unity_Services_Wire_Protocol_Internal_SubscribeRequest.channel");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_SubscribeRequest, token) == 0x18, "Unity_Services_Wire_Protocol_Internal_SubscribeRequest.token");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_SubscribeRequest, recover) == 0x20, "Unity_Services_Wire_Protocol_Internal_SubscribeRequest.recover");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_SubscribeRequest, offset) == 0x28, "Unity_Services_Wire_Protocol_Internal_SubscribeRequest.offset");
 
 }  // namespace pha::game

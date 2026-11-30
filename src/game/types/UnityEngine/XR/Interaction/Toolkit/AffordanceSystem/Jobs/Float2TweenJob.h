@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/AffordanceSystem/Jobs/TweenJobData_float2_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Jobs_Float2TweenJob : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Jobs_TweenJobData_float2_ _jobData_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Jobs_Float2TweenJob {
+    Il2CppObject* _jobData_k__BackingField;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.Jobs.Float2TweenJob");
+        return klass;
+    }
+    Il2CppObject* get_jobData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_jobData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_jobData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_jobData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Execute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Lerp(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Lerp", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool IsNearlyEqual(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNearlyEqual", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Jobs_Float2TweenJob) == 0x68, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Jobs_Float2TweenJob)");
+
 
 }  // namespace pha::game

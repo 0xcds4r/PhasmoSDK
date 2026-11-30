@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_DragAndDropData : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_DragAndDropData : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _paths_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.DragAndDropData");
+        return klass;
+    }
+    Il2CppObject* GetGenericData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_source() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_source", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_paths(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_paths", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_DragAndDropData) == 0x10, "sizeof(UnityEngine_UIElements_DragAndDropData)");
+static_assert(offsetof(UnityEngine_UIElements_DragAndDropData, _paths_k__BackingField) == 0x10, "UnityEngine_UIElements_DragAndDropData.<paths>k__BackingField");
 
 }  // namespace pha::game

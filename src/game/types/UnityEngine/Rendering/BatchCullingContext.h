@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/BatchPackedCullingViewID.h"
-#include "game/types/UnityEngine/Rendering/LODParameters.h"
-#include "game/types/Unity/Collections/NativeArray_CullingSplit_.h"
-#include "game/types/Unity/Collections/NativeArray_Plane_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,25 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_BatchCullingContext : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Collections_NativeArray_Plane_ cullingPlanes;  // 0x10
-    ::pha::game::Unity_Collections_NativeArray_CullingSplit_ cullingSplits;  // 0x20
-    ::pha::game::UnityEngine_Rendering_LODParameters lodParameters;  // 0x30
-    ::pha::unity::Matrix4x4 localToWorldMatrix;  // 0x4c
-    int32_t viewType;  // 0x8c
-    int32_t projectionType;  // 0x90
-    int32_t cullingFlags;  // 0x94
-    ::pha::game::UnityEngine_Rendering_BatchPackedCullingViewID viewID;  // 0x98
-    uint32_t cullingLayerMask;  // 0xa0
-    uint8_t _pad_0xa4[0x4];
-    uint64_t sceneCullingMask;  // 0xa8
-    uint8_t isOrthographic;  // 0xb0
-    uint8_t _pad_0xb1[0x3];
-    int32_t receiverPlaneOffset;  // 0xb4
-    int32_t receiverPlaneCount;  // 0xb8
-    uint8_t _tail_0xbc[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_BatchCullingContext {
+    Il2CppObject* cullingPlanes;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* cullingSplits;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* lodParameters;  // 0x20
+    uint8_t _pad_0x28[0x14];
+    Il2CppObject* localToWorldMatrix;  // 0x3c
+    uint8_t _pad_0x44[0x38];
+    Il2CppObject* viewType;  // 0x7c
+    Il2CppObject* projectionType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x80, sizeof(value)); return value; }
+    Il2CppObject* cullingFlags;  // 0x84
+    Il2CppObject* viewID() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x88, sizeof(value)); return value; }
+    uint8_t _pad_0x8c[0x4];
+    uint32_t cullingLayerMask;  // 0x90
+    uint8_t _pad_0x94[0x4];
+    uint64_t sceneCullingMask;  // 0x98
+    uint16_t splitExclusionMask;  // 0xa0
+    uint8_t isOrthographic;  // 0xa2
+    uint8_t _pad_0xa3[0x1];
+    int32_t receiverPlaneOffset;  // 0xa4
+    int32_t receiverPlaneCount;  // 0xa8
+    uint8_t _pad_0xac[0x4];
+    Il2CppObject* occlusionBuffer;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BatchCullingContext");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BatchCullingContext) == 0xc0, "sizeof(UnityEngine_Rendering_BatchCullingContext)");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, cullingPlanes) == 0x0, "UnityEngine_Rendering_BatchCullingContext.cullingPlanes");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, cullingSplits) == 0x10, "UnityEngine_Rendering_BatchCullingContext.cullingSplits");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, lodParameters) == 0x20, "UnityEngine_Rendering_BatchCullingContext.lodParameters");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, localToWorldMatrix) == 0x3c, "UnityEngine_Rendering_BatchCullingContext.localToWorldMatrix");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, viewType) == 0x7c, "UnityEngine_Rendering_BatchCullingContext.viewType");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, cullingFlags) == 0x84, "UnityEngine_Rendering_BatchCullingContext.cullingFlags");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, cullingLayerMask) == 0x90, "UnityEngine_Rendering_BatchCullingContext.cullingLayerMask");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, sceneCullingMask) == 0x98, "UnityEngine_Rendering_BatchCullingContext.sceneCullingMask");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, splitExclusionMask) == 0xa0, "UnityEngine_Rendering_BatchCullingContext.splitExclusionMask");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, isOrthographic) == 0xa2, "UnityEngine_Rendering_BatchCullingContext.isOrthographic");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, receiverPlaneOffset) == 0xa4, "UnityEngine_Rendering_BatchCullingContext.receiverPlaneOffset");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, receiverPlaneCount) == 0xa8, "UnityEngine_Rendering_BatchCullingContext.receiverPlaneCount");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingContext, occlusionBuffer) == 0xb0, "UnityEngine_Rendering_BatchCullingContext.occlusionBuffer");
 
 }  // namespace pha::game

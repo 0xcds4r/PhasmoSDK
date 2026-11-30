@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_Punycode;
-
-struct alignas(8) System_Globalization_IdnMapping : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Globalization_IdnMapping : ::pha::il2cpp::Il2CppObject {
     bool allow_unassigned;  // 0x10
     bool use_std3;  // 0x11
     uint8_t _pad_0x12[0x6];
-    ::pha::game::System_Globalization_Punycode* puny;  // 0x18
+    Il2CppObject* puny;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.IdnMapping");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* GetAscii(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAscii", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetAscii(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAscii", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    Il2CppString* Convert(Il2CppString* a0, int32_t a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3);
+    }
+    Il2CppString* ToAscii(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToAscii", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    void VerifyLength(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyLength", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* NamePrep(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NamePrep", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    void VerifyProhibitedCharacters(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyProhibitedCharacters", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void VerifyStd3AsciiRules(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyStd3AsciiRules", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* GetUnicode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnicode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetUnicode(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnicode", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    Il2CppString* ToUnicode(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUnicode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_IdnMapping) == 0x20, "sizeof(System_Globalization_IdnMapping)");
+static_assert(offsetof(System_Globalization_IdnMapping, allow_unassigned) == 0x10, "System_Globalization_IdnMapping.allow_unassigned");
+static_assert(offsetof(System_Globalization_IdnMapping, use_std3) == 0x11, "System_Globalization_IdnMapping.use_std3");
+static_assert(offsetof(System_Globalization_IdnMapping, puny) == 0x18, "System_Globalization_IdnMapping.puny");
 
 }  // namespace pha::game

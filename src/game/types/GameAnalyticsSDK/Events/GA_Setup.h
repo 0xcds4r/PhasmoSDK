@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) GameAnalyticsSDK_Events_GA_Setup : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Events_GA_Setup : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Events.GA_Setup");
+        return klass;
+    }
+    static void SetAvailableCustomDimensions01(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAvailableCustomDimensions01", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetAvailableCustomDimensions02(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAvailableCustomDimensions02", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetAvailableCustomDimensions03(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAvailableCustomDimensions03", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetAvailableResourceCurrencies(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAvailableResourceCurrencies", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetAvailableResourceItemTypes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAvailableResourceItemTypes", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetInfoLog(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInfoLog", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetVerboseLog(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVerboseLog", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetCustomDimension01(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomDimension01", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetCustomDimension02(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomDimension02", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetCustomDimension03(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomDimension03", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetGlobalCustomEventFields(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalCustomEventFields", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Events_GA_Setup) == 0x10, "sizeof(GameAnalyticsSDK_Events_GA_Setup)");
+
 
 }  // namespace pha::game

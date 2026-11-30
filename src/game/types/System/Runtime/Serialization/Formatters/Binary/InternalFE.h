@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_InternalFE : ::pha::il2cpp::Il2CppObject {
-    int32_t FEtypeFormat;  // 0x10
-    int32_t FEassemblyFormat;  // 0x14
-    int32_t FEsecurityLevel;  // 0x18
-    int32_t FEserializerTypeEnum;  // 0x1c
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_InternalFE : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* FEtypeFormat;  // 0x10
+    Il2CppObject* FEassemblyFormat() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    Il2CppObject* FEsecurityLevel;  // 0x18
+    Il2CppObject* FEserializerTypeEnum() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.InternalFE");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_InternalFE) == 0x20, "sizeof(System_Runtime_Serialization_Formatters_Binary_InternalFE)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_InternalFE, FEtypeFormat) == 0x10, "System_Runtime_Serialization_Formatters_Binary_InternalFE.FEtypeFormat");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_InternalFE, FEsecurityLevel) == 0x18, "System_Runtime_Serialization_Formatters_Binary_InternalFE.FEsecurityLevel");
 
 }  // namespace pha::game

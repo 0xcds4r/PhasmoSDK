@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,87 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_EventSystems_PhysicsRaycaster : ::pha::game::UnityEngine_EventSystems_BaseRaycaster {
-    ::pha::unity::Camera* m_EventCamera;  // 0x28
-    ::pha::unity::LayerMask m_EventMask;  // 0x30
-    int32_t m_MaxRayIntersections;  // 0x34
+#pragma pack(push, 1)
+struct UnityEngine_EventSystems_PhysicsRaycaster : ::pha::game::UnityEngine_EventSystems_BaseRaycaster {
+    Il2CppObject* m_EventCamera;  // 0x28
+    Il2CppObject* m_EventMask;  // 0x30
+    int32_t m_MaxRayIntersections() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
     int32_t m_LastMaxRayIntersections;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    Il2CppArray<::pha::unity::RaycastHit*>* m_Hits;  // 0x40
+    Il2CppObject* m_Hits;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.PhysicsRaycaster");
+        return klass;
+    }
+    Il2CppObject* get_eventCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_depth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_depth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_finalEventMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_finalEventMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_eventMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_eventMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_eventMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_maxRayIntersections() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxRayIntersections", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_maxRayIntersections(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxRayIntersections", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ComputeRayAndDistance(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeRayAndDistance", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void Raycast(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EventSystems_PhysicsRaycaster) == 0x48, "sizeof(UnityEngine_EventSystems_PhysicsRaycaster)");
+static_assert(offsetof(UnityEngine_EventSystems_PhysicsRaycaster, m_EventCamera) == 0x28, "UnityEngine_EventSystems_PhysicsRaycaster.m_EventCamera");
+static_assert(offsetof(UnityEngine_EventSystems_PhysicsRaycaster, m_EventMask) == 0x30, "UnityEngine_EventSystems_PhysicsRaycaster.m_EventMask");
+static_assert(offsetof(UnityEngine_EventSystems_PhysicsRaycaster, m_LastMaxRayIntersections) == 0x38, "UnityEngine_EventSystems_PhysicsRaycaster.m_LastMaxRayIntersections");
+static_assert(offsetof(UnityEngine_EventSystems_PhysicsRaycaster, m_Hits) == 0x40, "UnityEngine_EventSystems_PhysicsRaycaster.m_Hits");
 
 }  // namespace pha::game

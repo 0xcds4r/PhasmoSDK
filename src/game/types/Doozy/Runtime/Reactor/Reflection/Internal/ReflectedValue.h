@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_ReflectedValue_SearchItem_;
-struct System_Reflection_FieldInfo;
-struct System_Reflection_PropertyInfo;
-
-struct alignas(8) Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Object* Target;  // 0x10
-    ::pha::il2cpp::Il2CppString* FieldName;  // 0x18
-    ::pha::il2cpp::Il2CppString* PropertyName;  // 0x20
-    int32_t ValueDetails;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Reflection_FieldInfo* _targetField_k__BackingField;  // 0x30
-    ::pha::game::System_Reflection_PropertyInfo* _targetProperty_k__BackingField;  // 0x38
-    bool _initialized_k__BackingField;  // 0x40
-    uint8_t _pad_0x41[0x7];
-    ::pha::game::System_Collections_Generic_HashSet_ReflectedValue_SearchItem_* _searchItems_k__BackingField;  // 0x48
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Target;  // 0x10
+    Il2CppString* FieldName;  // 0x18
+    Il2CppString* PropertyName;  // 0x20
+    Il2CppObject* ValueDetails;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Reflection.Internal.ReflectedValue");
+        return klass;
+    }
+    Il2CppObject* get_target() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_target", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_fieldName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fieldName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_propertyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_propertyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    ::pha::game::u__d32__d38__d37__d1f__d2e__d1d__d37__d33__d28_ get_valueDetails() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueDetails", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d32__d38__d37__d1f__d2e__d1d__d37__d33__d28_>(this);
+    }
+    Il2CppObject* get_targetField() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetField", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_targetField(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetField", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_targetProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_targetProperty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_initialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_initialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_initialized(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_initialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_searchItems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_searchItems", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_searchItems(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_searchItems", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue) == 0x50, "sizeof(Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue, Target) == 0x10, "Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue.Target");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue, FieldName) == 0x18, "Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue.FieldName");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue, PropertyName) == 0x20, "Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue.PropertyName");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue, ValueDetails) == 0x28, "Doozy_Runtime_Reactor_Reflection_Internal_ReflectedValue.ValueDetails");
 
 }  // namespace pha::game

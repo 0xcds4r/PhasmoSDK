@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,309 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Input : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Input : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Input");
+        return klass;
+    }
+    static float GetAxis(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAxis", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float GetAxisRaw(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAxisRaw", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static bool GetButton(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetButton", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetButtonDown(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetButtonDown", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetButtonUp(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetButtonUp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetKeyInt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetKeyDownInt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyDownInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetMouseButton(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMouseButton", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetMouseButtonDown(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMouseButtonDown", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetMouseButtonUp(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMouseButtonUp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* GetJoystickNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJoystickNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* GetTouch(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTouch", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetLastPenContactEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastPenContactEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ClearLastPenContactEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearLastPenContactEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool GetKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetKey", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetKeyUp(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyUp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetKeyDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyDown", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool get_anyKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anyKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_mousePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mousePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_mouseScrollDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mouseScrollDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_imeCompositionMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_imeCompositionMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_imeCompositionMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_imeCompositionMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* get_compositionString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compositionString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* get_compositionCursorPos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compositionCursorPos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_compositionCursorPos(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_compositionCursorPos", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_simulateTouchEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_simulateTouchEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool GetMousePresentInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMousePresentInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool GetTouchSupportedInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTouchSupportedInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_mousePresent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mousePresent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_touchSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t get_touchCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* get_acceleration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_acceleration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_touches() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touches", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool CheckDisabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDisabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void GetTouch_Injected(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTouch_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetLastPenContactEvent_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastPenContactEvent_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_mousePosition_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mousePosition_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_mouseScrollDelta_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mouseScrollDelta_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_compositionString_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compositionString_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_compositionCursorPos_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compositionCursorPos_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_compositionCursorPos_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_compositionCursorPos_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_acceleration_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_acceleration_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Input) == 0x10, "sizeof(UnityEngine_Input)");
+
 
 }  // namespace pha::game

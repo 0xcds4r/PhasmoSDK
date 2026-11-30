@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/Length.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,46 +28,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_LayoutData : ::pha::il2cpp::Il2CppObject {
-    int32_t alignContent;  // 0x10
-    int32_t alignItems;  // 0x14
-    int32_t alignSelf;  // 0x18
-    float borderBottomWidth;  // 0x1c
-    float borderLeftWidth;  // 0x20
-    float borderRightWidth;  // 0x24
-    float borderTopWidth;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_LayoutData {
+    Il2CppObject* alignContent;  // 0x0
+    Il2CppObject* alignItems() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* alignSelf;  // 0x8
+    float borderBottomWidth() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    float borderLeftWidth;  // 0x10
+    float borderRightWidth;  // 0x14
+    float borderTopWidth;  // 0x18
+    Il2CppObject* bottom;  // 0x1c
+    Il2CppObject* display;  // 0x24
+    Il2CppObject* flexBasis() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_UIElements_Length bottom;  // 0x30
-    int32_t display;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_UIElements_Length flexBasis;  // 0x40
-    int32_t flexDirection;  // 0x48
-    float flexGrow;  // 0x4c
-    float flexShrink;  // 0x50
-    int32_t flexWrap;  // 0x54
-    ::pha::game::UnityEngine_UIElements_Length height;  // 0x58
-    int32_t justifyContent;  // 0x60
-    uint8_t _pad_0x64[0x4];
-    ::pha::game::UnityEngine_UIElements_Length left;  // 0x68
-    ::pha::game::UnityEngine_UIElements_Length marginBottom;  // 0x70
-    ::pha::game::UnityEngine_UIElements_Length marginLeft;  // 0x78
-    ::pha::game::UnityEngine_UIElements_Length marginRight;  // 0x80
-    ::pha::game::UnityEngine_UIElements_Length marginTop;  // 0x88
-    ::pha::game::UnityEngine_UIElements_Length maxHeight;  // 0x90
-    ::pha::game::UnityEngine_UIElements_Length maxWidth;  // 0x98
-    ::pha::game::UnityEngine_UIElements_Length minHeight;  // 0xa0
-    ::pha::game::UnityEngine_UIElements_Length minWidth;  // 0xa8
-    ::pha::game::UnityEngine_UIElements_Length paddingBottom;  // 0xb0
-    ::pha::game::UnityEngine_UIElements_Length paddingLeft;  // 0xb8
-    ::pha::game::UnityEngine_UIElements_Length paddingRight;  // 0xc0
-    ::pha::game::UnityEngine_UIElements_Length paddingTop;  // 0xc8
-    int32_t position;  // 0xd0
-    uint8_t _pad_0xd4[0x4];
-    ::pha::game::UnityEngine_UIElements_Length right;  // 0xd8
-    ::pha::game::UnityEngine_UIElements_Length top;  // 0xe0
-    ::pha::game::UnityEngine_UIElements_Length width;  // 0xe8
+    Il2CppObject* flexDirection;  // 0x30
+    float flexGrow() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    float flexShrink;  // 0x38
+    Il2CppObject* flexWrap;  // 0x3c
+    Il2CppObject* height() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* justifyContent;  // 0x48
+    Il2CppObject* left() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
+    uint8_t _pad_0x50[0x4];
+    Il2CppObject* marginBottom;  // 0x54
+    Il2CppObject* marginLeft;  // 0x5c
+    Il2CppObject* marginRight;  // 0x64
+    Il2CppObject* marginTop;  // 0x6c
+    Il2CppObject* maxHeight;  // 0x74
+    Il2CppObject* maxWidth;  // 0x7c
+    Il2CppObject* minHeight;  // 0x84
+    Il2CppObject* minWidth;  // 0x8c
+    Il2CppObject* paddingBottom;  // 0x94
+    Il2CppObject* paddingLeft;  // 0x9c
+    Il2CppObject* paddingRight;  // 0xa4
+    Il2CppObject* paddingTop;  // 0xac
+    Il2CppObject* position;  // 0xb4
+    Il2CppObject* right() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xb8, sizeof(value)); return value; }
+    uint8_t _pad_0xbc[0x4];
+    Il2CppObject* top;  // 0xc0
+    Il2CppObject* width;  // 0xc8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.LayoutData");
+        return klass;
+    }
+    Il2CppObject* Copy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_LayoutData) == 0xf0, "sizeof(UnityEngine_UIElements_LayoutData)");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, alignContent) == 0x0, "UnityEngine_UIElements_LayoutData.alignContent");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, alignSelf) == 0x8, "UnityEngine_UIElements_LayoutData.alignSelf");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, borderLeftWidth) == 0x10, "UnityEngine_UIElements_LayoutData.borderLeftWidth");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, borderRightWidth) == 0x14, "UnityEngine_UIElements_LayoutData.borderRightWidth");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, borderTopWidth) == 0x18, "UnityEngine_UIElements_LayoutData.borderTopWidth");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, bottom) == 0x1c, "UnityEngine_UIElements_LayoutData.bottom");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, display) == 0x24, "UnityEngine_UIElements_LayoutData.display");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, flexDirection) == 0x30, "UnityEngine_UIElements_LayoutData.flexDirection");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, flexShrink) == 0x38, "UnityEngine_UIElements_LayoutData.flexShrink");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, flexWrap) == 0x3c, "UnityEngine_UIElements_LayoutData.flexWrap");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, justifyContent) == 0x48, "UnityEngine_UIElements_LayoutData.justifyContent");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, marginBottom) == 0x54, "UnityEngine_UIElements_LayoutData.marginBottom");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, marginLeft) == 0x5c, "UnityEngine_UIElements_LayoutData.marginLeft");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, marginRight) == 0x64, "UnityEngine_UIElements_LayoutData.marginRight");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, marginTop) == 0x6c, "UnityEngine_UIElements_LayoutData.marginTop");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, maxHeight) == 0x74, "UnityEngine_UIElements_LayoutData.maxHeight");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, maxWidth) == 0x7c, "UnityEngine_UIElements_LayoutData.maxWidth");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, minHeight) == 0x84, "UnityEngine_UIElements_LayoutData.minHeight");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, minWidth) == 0x8c, "UnityEngine_UIElements_LayoutData.minWidth");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, paddingBottom) == 0x94, "UnityEngine_UIElements_LayoutData.paddingBottom");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, paddingLeft) == 0x9c, "UnityEngine_UIElements_LayoutData.paddingLeft");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, paddingRight) == 0xa4, "UnityEngine_UIElements_LayoutData.paddingRight");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, paddingTop) == 0xac, "UnityEngine_UIElements_LayoutData.paddingTop");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, position) == 0xb4, "UnityEngine_UIElements_LayoutData.position");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, top) == 0xc0, "UnityEngine_UIElements_LayoutData.top");
+static_assert(offsetof(UnityEngine_UIElements_LayoutData, width) == 0xc8, "UnityEngine_UIElements_LayoutData.width");
 
 }  // namespace pha::game

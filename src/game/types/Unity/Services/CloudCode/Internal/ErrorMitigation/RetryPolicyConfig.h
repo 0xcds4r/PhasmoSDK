@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ExceptionPredicate_;
-
-struct alignas(8) Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig : ::pha::il2cpp::Il2CppObject {
     float _jitterMagnitude;  // 0x10
     float _delayScale;  // 0x14
     float _maxDelayTime;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Collections_Generic_List_ExceptionPredicate_* _exceptionsToHandle;  // 0x20
-    uint32_t _MaxRetries_k__BackingField;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+    Il2CppObject* _exceptionsToHandle;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Internal.ErrorMitigation.RetryPolicyConfig");
+        return klass;
+    }
+    uint32_t get_MaxRetries() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxRetries", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_MaxRetries(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxRetries", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_JitterMagnitude() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_JitterMagnitude", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_JitterMagnitude(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_JitterMagnitude", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_DelayScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DelayScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_DelayScale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DelayScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_MaxDelayTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxDelayTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_MaxDelayTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxDelayTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsHandledException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHandledException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig) == 0x30, "sizeof(Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig)");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig, _jitterMagnitude) == 0x10, "Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig._jitterMagnitude");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig, _delayScale) == 0x14, "Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig._delayScale");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig, _maxDelayTime) == 0x18, "Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig._maxDelayTime");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig, _exceptionsToHandle) == 0x20, "Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig._exceptionsToHandle");
 
 }  // namespace pha::game

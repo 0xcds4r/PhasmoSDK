@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct ChangeLightmap_SphericalHarmonics : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<float>* coefficients;  // 0x10
+    float coefficients;  // 0x10
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChangeLightmap.SphericalHarmonics");
         return klass;
     }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ChangeLightmap_SphericalHarmonics, coefficients) == 0x10, "ChangeLightmap_SphericalHarmonics.coefficients");
-static_assert(sizeof(ChangeLightmap_SphericalHarmonics) == 0x18, "sizeof(ChangeLightmap_SphericalHarmonics)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityStandardAssets_Utility_ObjectResetter;
-
-struct alignas(8) UnityStandardAssets_Effects_Explosive : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* explosionPrefab;  // 0x20
+#pragma pack(push, 1)
+struct UnityStandardAssets_Effects_Explosive : ::pha::unity::MonoBehaviour {
+    Il2CppObject* explosionPrefab;  // 0x20
     float detonationImpactVelocity;  // 0x28
     float sizeMultiplier;  // 0x2c
     bool reset;  // 0x30
@@ -38,9 +38,41 @@ struct alignas(8) UnityStandardAssets_Effects_Explosive : ::pha::unity::MonoBeha
     float resetTimeDelay;  // 0x34
     bool m_Exploded;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::UnityStandardAssets_Utility_ObjectResetter* m_ObjectResetter;  // 0x40
+    Il2CppObject* m_ObjectResetter;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Effects.Explosive");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* OnCollisionEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionEnter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Effects_Explosive) == 0x48, "sizeof(UnityStandardAssets_Effects_Explosive)");
+static_assert(offsetof(UnityStandardAssets_Effects_Explosive, explosionPrefab) == 0x20, "UnityStandardAssets_Effects_Explosive.explosionPrefab");
+static_assert(offsetof(UnityStandardAssets_Effects_Explosive, detonationImpactVelocity) == 0x28, "UnityStandardAssets_Effects_Explosive.detonationImpactVelocity");
+static_assert(offsetof(UnityStandardAssets_Effects_Explosive, sizeMultiplier) == 0x2c, "UnityStandardAssets_Effects_Explosive.sizeMultiplier");
+static_assert(offsetof(UnityStandardAssets_Effects_Explosive, reset) == 0x30, "UnityStandardAssets_Effects_Explosive.reset");
+static_assert(offsetof(UnityStandardAssets_Effects_Explosive, resetTimeDelay) == 0x34, "UnityStandardAssets_Effects_Explosive.resetTimeDelay");
+static_assert(offsetof(UnityStandardAssets_Effects_Explosive, m_Exploded) == 0x38, "UnityStandardAssets_Effects_Explosive.m_Exploded");
+static_assert(offsetof(UnityStandardAssets_Effects_Explosive, m_ObjectResetter) == 0x40, "UnityStandardAssets_Effects_Explosive.m_ObjectResetter");
 
 }  // namespace pha::game

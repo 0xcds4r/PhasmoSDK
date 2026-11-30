@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Realtime_WebFlags : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Photon_Realtime_WebFlags : ::pha::il2cpp::Il2CppObject {
     uint8_t WebhookFlags;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.WebFlags");
+        return klass;
+    }
+    bool get_HttpForward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HttpForward", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_HttpForward(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HttpForward", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SendAuthCookie() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SendAuthCookie", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SendAuthCookie(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SendAuthCookie", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SendSync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SendSync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SendSync(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SendSync", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SendState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SendState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SendState(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SendState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_WebFlags) == 0x18, "sizeof(Photon_Realtime_WebFlags)");
+static_assert(offsetof(Photon_Realtime_WebFlags, WebhookFlags) == 0x10, "Photon_Realtime_WebFlags.WebhookFlags");
 
 }  // namespace pha::game

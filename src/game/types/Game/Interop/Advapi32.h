@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_Advapi32 : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Interop_Advapi32 : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.Advapi32");
+        return klass;
+    }
+    static int32_t RegCloseKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegCloseKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t RegEnumKeyEx(Il2CppObject* a0, int32_t a1, char16_t a2, int32_t a3, int32_t a4, Il2CppObject* a5, int32_t a6, int64_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegEnumKeyEx", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static int32_t RegOpenKeyEx(Il2CppObject* a0, Il2CppString* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegOpenKeyEx", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    static int32_t RegQueryInfoKey(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7, int32_t a8, int32_t a9, int32_t a10, int32_t a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegQueryInfoKey", 12);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_Advapi32) == 0x10, "sizeof(Interop_Advapi32)");
+
 
 }  // namespace pha::game

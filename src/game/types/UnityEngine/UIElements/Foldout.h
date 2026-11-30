@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_KeyboardNavigationManipulator;
-struct UnityEngine_UIElements_Toggle;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_Foldout : ::pha::game::UnityEngine_UIElements_BindableElement {
-    ::pha::game::UnityEngine_UIElements_Toggle* m_Toggle;  // 0x3d8
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Container;  // 0x3e0
-    bool m_Value;  // 0x3e8
-    uint8_t _pad_0x3e9[0x7];
-    ::pha::game::UnityEngine_UIElements_KeyboardNavigationManipulator* m_NavigationManipulator;  // 0x3f0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Foldout : ::pha::game::UnityEngine_UIElements_BindableElement {
+    Il2CppObject* m_Toggle;  // 0x4b8
+    Il2CppObject* m_Container;  // 0x4c0
+    bool m_Value;  // 0x4c8
+    uint8_t _pad_0x4c9[0x7];
+    Il2CppObject* m_NavigationManipulator;  // 0x4d0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Foldout");
+        return klass;
+    }
+    Il2CppObject* get_toggle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toggle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_contentContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_focusable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_focusable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_focusable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_focusable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_toggleOnLabelClick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toggleOnLabelClick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_toggleOnLabelClick(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toggleOnLabelClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_value(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValueWithoutNotify(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnViewDataReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnViewDataReady", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Apply(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool Apply(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnAttachToPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAttachToPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Foldout) == 0x3f8, "sizeof(UnityEngine_UIElements_Foldout)");
+static_assert(offsetof(UnityEngine_UIElements_Foldout, m_Toggle) == 0x4b8, "UnityEngine_UIElements_Foldout.m_Toggle");
+static_assert(offsetof(UnityEngine_UIElements_Foldout, m_Container) == 0x4c0, "UnityEngine_UIElements_Foldout.m_Container");
+static_assert(offsetof(UnityEngine_UIElements_Foldout, m_Value) == 0x4c8, "UnityEngine_UIElements_Foldout.m_Value");
+static_assert(offsetof(UnityEngine_UIElements_Foldout, m_NavigationManipulator) == 0x4d0, "UnityEngine_UIElements_Foldout.m_NavigationManipulator");
 
 }  // namespace pha::game

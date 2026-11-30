@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/UI/PointerModel/ButtonState.h"
+#include "game/types/PointerModel/ButtonState.h"
 
 namespace pha::game {
 
@@ -29,27 +30,193 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_UI_ExtendedPointerEventData;
-
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_UI_PointerModel {
     bool changedThisFrame;  // 0x0
     uint8_t _pad_0x1[0x7];
-    ::pha::game::UnityEngine_InputSystem_UI_PointerModel_ButtonState leftButton;  // 0x8
-    ::pha::game::UnityEngine_InputSystem_UI_PointerModel_ButtonState rightButton;  // 0xa0
-    ::pha::game::UnityEngine_InputSystem_UI_PointerModel_ButtonState middleButton;  // 0x138
-    ::pha::game::UnityEngine_InputSystem_UI_ExtendedPointerEventData* eventData;  // 0x1d0
-    ::pha::unity::Vector2 m_ScreenPosition;  // 0x1d8
-    ::pha::unity::Vector2 m_ScrollDelta;  // 0x1e0
-    ::pha::unity::Vector3 m_WorldPosition;  // 0x1e8
-    ::pha::unity::Quaternion m_WorldOrientation;  // 0x1f4
+    ::pha::game::PointerModel_ButtonState leftButton;  // 0x8
+    ::pha::game::PointerModel_ButtonState rightButton;  // 0xa0
+    ::pha::game::PointerModel_ButtonState middleButton;  // 0x138
+    Il2CppObject* eventData;  // 0x1d0
+    Il2CppObject* m_ScreenPosition;  // 0x1d8
+    Il2CppObject* m_ScrollDelta;  // 0x1e0
+    Il2CppObject* m_WorldPosition;  // 0x1e8
+    uint8_t _pad_0x1f0[0x4];
+    Il2CppObject* m_WorldOrientation;  // 0x1f4
+    uint8_t _pad_0x1fc[0x8];
     float m_Pressure;  // 0x204
     float m_AzimuthAngle;  // 0x208
     float m_AltitudeAngle;  // 0x20c
     float m_Twist;  // 0x210
-    ::pha::unity::Vector2 m_Radius;  // 0x214
+    Il2CppObject* m_Radius;  // 0x214
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.UI.PointerModel");
+        return klass;
+    }
+    Il2CppObject* get_pointerType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_screenPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screenPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_screenPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_screenPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_worldPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_worldPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_worldPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_worldPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_worldOrientation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_worldOrientation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_worldOrientation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_worldOrientation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_scrollDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scrollDelta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_pressure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_pressure(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pressure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_azimuthAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_azimuthAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_azimuthAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_azimuthAngle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_altitudeAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_altitudeAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_altitudeAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_altitudeAngle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_twist() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_twist", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_twist(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_twist", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_radius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_radius(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_radius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFrameFinished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFrameFinished", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CopyTouchOrPenStateFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTouchOrPenStateFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x21c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_UI_PointerModel) == 0x220, "sizeof(UnityEngine_InputSystem_UI_PointerModel)");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, changedThisFrame) == 0x0, "UnityEngine_InputSystem_UI_PointerModel.changedThisFrame");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, leftButton) == 0x8, "UnityEngine_InputSystem_UI_PointerModel.leftButton");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, rightButton) == 0xa0, "UnityEngine_InputSystem_UI_PointerModel.rightButton");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, middleButton) == 0x138, "UnityEngine_InputSystem_UI_PointerModel.middleButton");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, eventData) == 0x1d0, "UnityEngine_InputSystem_UI_PointerModel.eventData");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, m_ScreenPosition) == 0x1d8, "UnityEngine_InputSystem_UI_PointerModel.m_ScreenPosition");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, m_ScrollDelta) == 0x1e0, "UnityEngine_InputSystem_UI_PointerModel.m_ScrollDelta");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, m_WorldPosition) == 0x1e8, "UnityEngine_InputSystem_UI_PointerModel.m_WorldPosition");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, m_WorldOrientation) == 0x1f4, "UnityEngine_InputSystem_UI_PointerModel.m_WorldOrientation");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, m_Pressure) == 0x204, "UnityEngine_InputSystem_UI_PointerModel.m_Pressure");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, m_AzimuthAngle) == 0x208, "UnityEngine_InputSystem_UI_PointerModel.m_AzimuthAngle");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, m_AltitudeAngle) == 0x20c, "UnityEngine_InputSystem_UI_PointerModel.m_AltitudeAngle");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, m_Twist) == 0x210, "UnityEngine_InputSystem_UI_PointerModel.m_Twist");
+static_assert(offsetof(UnityEngine_InputSystem_UI_PointerModel, m_Radius) == 0x214, "UnityEngine_InputSystem_UI_PointerModel.m_Radius");
 
 }  // namespace pha::game

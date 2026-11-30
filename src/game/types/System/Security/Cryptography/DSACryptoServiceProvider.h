@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,225 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_Cryptography_DSAManaged;
-struct Mono_Security_Cryptography_KeyPairPersistence;
+struct Stream;
 
-struct alignas(8) System_Security_Cryptography_DSACryptoServiceProvider : ::pha::game::System_Security_Cryptography_DSA {
-    ::pha::game::Mono_Security_Cryptography_KeyPairPersistence* store;  // 0x20
+#pragma pack(push, 1)
+struct System_Security_Cryptography_DSACryptoServiceProvider : ::pha::game::System_Security_Cryptography_DSA {
+    Il2CppObject* store;  // 0x20
     bool persistKey;  // 0x28
     bool persisted;  // 0x29
     bool privateKeyExportable;  // 0x2a
     bool m_disposed;  // 0x2b
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::Mono_Security_Cryptography_DSAManaged* dsa;  // 0x30
+    Il2CppObject* dsa;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.DSACryptoServiceProvider");
+        return klass;
+    }
+    void Common(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Common", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Common(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Common", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_KeyExchangeAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyExchangeAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_KeySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_PersistKeyInCsp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PersistKeyInCsp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_PersistKeyInCsp(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PersistKeyInCsp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_PublicOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublicOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_SignatureAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SignatureAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool get_UseMachineKeyStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseMachineKeyStore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_UseMachineKeyStore(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseMachineKeyStore", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* ExportParameters(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExportParameters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ImportParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t CreateSignature(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSignature", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t SignData(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SignData", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t SignData(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SignData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
+    uint8_t SignData(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SignData", {"Stream"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t SignHash(uint8_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SignHash", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
+    bool VerifyData(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool VerifyHash(uint8_t a0, Il2CppString* a1, uint8_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyHash", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool VerifySignature(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifySignature", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    uint8_t HashData(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashData", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2, a3);
+    }
+    uint8_t HashData(::pha::game::Stream* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnKeyGenerated(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnKeyGenerated", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_CspKeyContainerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CspKeyContainerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t ExportCspBlob(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExportCspBlob", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    void ImportCspBlob(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportCspBlob", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_DSACryptoServiceProvider) == 0x38, "sizeof(System_Security_Cryptography_DSACryptoServiceProvider)");
+static_assert(offsetof(System_Security_Cryptography_DSACryptoServiceProvider, store) == 0x20, "System_Security_Cryptography_DSACryptoServiceProvider.store");
+static_assert(offsetof(System_Security_Cryptography_DSACryptoServiceProvider, persistKey) == 0x28, "System_Security_Cryptography_DSACryptoServiceProvider.persistKey");
+static_assert(offsetof(System_Security_Cryptography_DSACryptoServiceProvider, persisted) == 0x29, "System_Security_Cryptography_DSACryptoServiceProvider.persisted");
+static_assert(offsetof(System_Security_Cryptography_DSACryptoServiceProvider, privateKeyExportable) == 0x2a, "System_Security_Cryptography_DSACryptoServiceProvider.privateKeyExportable");
+static_assert(offsetof(System_Security_Cryptography_DSACryptoServiceProvider, m_disposed) == 0x2b, "System_Security_Cryptography_DSACryptoServiceProvider.m_disposed");
+static_assert(offsetof(System_Security_Cryptography_DSACryptoServiceProvider, dsa) == 0x30, "System_Security_Cryptography_DSACryptoServiceProvider.dsa");
 
 }  // namespace pha::game

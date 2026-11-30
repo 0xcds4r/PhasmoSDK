@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/Doozy_Runtime_UIManager_Listeners_Internal_BaseListener.h"
+#include "game/types/Doozy/Runtime/UIManager/Listeners/Internal/BaseListener.h"
 
 namespace pha::game {
 
@@ -29,16 +30,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Signals_SignalStream;
-struct Doozy_Runtime_Signals_StreamId;
-struct UnityEngine_Events_UnityAction_Signal_;
+struct u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_;
 
-struct alignas(8) Doozy_Runtime_UIManager_Listeners_SignalListener : ::pha::game::Doozy_Runtime_UIManager_Listeners_Internal_BaseListener {
-    ::pha::game::Doozy_Runtime_Signals_StreamId* StreamId;  // 0x38
-    ::pha::game::UnityEngine_Events_UnityAction_Signal_* _signalCallback_k__BackingField;  // 0x40
-    ::pha::game::Doozy_Runtime_Signals_SignalStream* _stream_k__BackingField;  // 0x48
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Listeners_SignalListener : ::pha::game::Doozy_Runtime_UIManager_Listeners_Internal_BaseListener {
+    Il2CppObject* StreamId;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Listeners.SignalListener");
+        return klass;
+    }
+    Il2CppObject* get_streamId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_signalCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_signalCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_* get_stream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Listeners_SignalListener) == 0x50, "sizeof(Doozy_Runtime_UIManager_Listeners_SignalListener)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Listeners_SignalListener, StreamId) == 0x38, "Doozy_Runtime_UIManager_Listeners_SignalListener.StreamId");
+static_assert(offsetof(Doozy_Runtime_UIManager_Listeners_SignalListener, field_40) == 0x40, "Doozy_Runtime_UIManager_Listeners_SignalListener.field_40");
+static_assert(offsetof(Doozy_Runtime_UIManager_Listeners_SignalListener, field_48) == 0x48, "Doozy_Runtime_UIManager_Listeners_SignalListener.field_48");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__bool_;
-struct TMPro_TMP_Text;
-
-struct alignas(8) TMPro_TMP_SpriteAnimator : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_Dictionary_int__bool_* m_animations;  // 0x20
-    ::pha::game::TMPro_TMP_Text* m_TextComponent;  // 0x28
+#pragma pack(push, 1)
+struct TMPro_TMP_SpriteAnimator : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_animations;  // 0x20
+    Il2CppObject* m_TextComponent;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_SpriteAnimator");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopAllAnimations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopAllAnimations", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoSpriteAnimation(int32_t a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoSpriteAnimation", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* DoSpriteAnimationInternal(int32_t a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoSpriteAnimationInternal", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_SpriteAnimator) == 0x30, "sizeof(TMPro_TMP_SpriteAnimator)");
+static_assert(offsetof(TMPro_TMP_SpriteAnimator, m_animations) == 0x20, "TMPro_TMP_SpriteAnimator.m_animations");
+static_assert(offsetof(TMPro_TMP_SpriteAnimator, m_TextComponent) == 0x28, "TMPro_TMP_SpriteAnimator.m_TextComponent");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/DefaultEventSystem/FocusBasedEventSequenceContext.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,40 +30,168 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Event;
-struct UnityEngine_UIElements_BaseRuntimePanel;
-struct UnityEngine_UIElements_DefaultEventSystem_IInput;
-struct UnityEngine_UIElements_Focusable;
+struct DefaultEventSystem_InputForUIProcessor;
+struct DefaultEventSystem_LegacyInputProcessor;
 
-struct alignas(8) UnityEngine_UIElements_DefaultEventSystem : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_DefaultEventSystem_IInput* m_Input;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_HorizontalAxis;  // 0x18
-    ::pha::il2cpp::Il2CppString* m_VerticalAxis;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_SubmitButton;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_CancelButton;  // 0x30
-    float m_InputActionsPerSecond;  // 0x38
-    float m_RepeatDelay;  // 0x3c
-    bool m_SendingTouchEvents;  // 0x40
-    bool m_SendingPenEvent;  // 0x41
-    uint8_t _pad_0x42[0x6];
-    ::pha::game::UnityEngine_Event* m_Event;  // 0x48
-    ::pha::game::UnityEngine_UIElements_BaseRuntimePanel* m_FocusedPanel;  // 0x50
-    ::pha::game::UnityEngine_UIElements_BaseRuntimePanel* m_PreviousFocusedPanel;  // 0x58
-    ::pha::game::UnityEngine_UIElements_Focusable* m_PreviousFocusedElement;  // 0x60
-    int32_t m_CurrentModifiers;  // 0x68
-    int32_t m_LastMousePressButton;  // 0x6c
-    float m_NextMousePressTime;  // 0x70
-    int32_t m_LastMouseClickCount;  // 0x74
-    ::pha::unity::Vector2 m_LastMousePosition;  // 0x78
-    bool m_MouseProcessedAtLeastOnce;  // 0x80
-    uint8_t _pad_0x81[0x3];
-    int32_t m_ConsecutiveMoveCount;  // 0x84
-    ::pha::unity::Vector2 m_LastMoveVector;  // 0x88
-    float m_PrevActionTime;  // 0x90
-    bool m_IsMoveFromKeyboard;  // 0x94
-    uint8_t _tail_0x95[0x3];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_DefaultEventSystem : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_FocusedPanel;  // 0x10
+    Il2CppObject* m_PreviousFocusedPanel;  // 0x18
+    Il2CppObject* m_PreviousFocusedElement;  // 0x20
+    ::pha::game::DefaultEventSystem_LegacyInputProcessor* m_LegacyInputProcessor;  // 0x28
+    ::pha::game::DefaultEventSystem_InputForUIProcessor* m_InputForUIProcessor;  // 0x30
+    bool m_IsInputReady;  // 0x38
+    bool m_UseInputForUI;  // 0x39
+    bool m_IsInputForUIActive;  // 0x3a
+    bool verbose;  // 0x3b
+    bool logToGameScreen;  // 0x3c
+    uint8_t _pad_0x3d[0x3];
+    Il2CppObject* m_LogLabel;  // 0x40
+    Il2CppObject* m_LogLines;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.DefaultEventSystem");
+        return klass;
+    }
+    bool get_isAppFocused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isAppFocused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ShouldIgnoreEventsOnAppNotFocused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldIgnoreEventsOnAppNotFocused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_focusedPanel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_focusedPanel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_focusedPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_focusedPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update(::pha::game::DefaultEventSystem_UpdateMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::DefaultEventSystem_LegacyInputProcessor* get_legacyInputProcessor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_legacyInputProcessor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DefaultEventSystem_LegacyInputProcessor*>(this);
+    }
+    ::pha::game::DefaultEventSystem_InputForUIProcessor* get_inputForUIProcessor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputForUIProcessor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DefaultEventSystem_InputForUIProcessor*>(this);
+    }
+    void set_isInputReady(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isInputReady", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::DefaultEventSystem_FocusBasedEventSequenceContext FocusBasedEventSequence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FocusBasedEventSequence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DefaultEventSystem_FocusBasedEventSequenceContext>(this);
+    }
+    void RemoveInputProcessor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveInputProcessor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitInputProcessor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitInputProcessor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFocusEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocusEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateFocusedPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFocusedPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* MakeTouchEvent(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeTouchEvent", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* MakePenEvent(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakePenEvent", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void Log(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Log", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LogWarning(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogWarning", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LogToGameScreen(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogToGameScreen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_DefaultEventSystem) == 0x98, "sizeof(UnityEngine_UIElements_DefaultEventSystem)");
+static_assert(offsetof(UnityEngine_UIElements_DefaultEventSystem, m_FocusedPanel) == 0x10, "UnityEngine_UIElements_DefaultEventSystem.m_FocusedPanel");
+static_assert(offsetof(UnityEngine_UIElements_DefaultEventSystem, m_PreviousFocusedPanel) == 0x18, "UnityEngine_UIElements_DefaultEventSystem.m_PreviousFocusedPanel");
+static_assert(offsetof(UnityEngine_UIElements_DefaultEventSystem, m_PreviousFocusedElement) == 0x20, "UnityEngine_UIElements_DefaultEventSystem.m_PreviousFocusedElement");
+static_assert(offsetof(UnityEngine_UIElements_DefaultEventSystem, m_LegacyInputProcessor) == 0x28, "UnityEngine_UIElements_DefaultEventSystem.m_LegacyInputProcessor");
+static_assert(offsetof(UnityEngine_UIElements_DefaultEventSystem, m_InputForUIProcessor) == 0x30, "UnityEngine_UIElements_DefaultEventSystem.m_InputForUIProcessor");
+static_assert(offsetof(UnityEngine_UIElements_DefaultEventSystem, m_IsInputReady) == 0x38, "UnityEngine_UIElements_DefaultEventSystem.m_IsInputReady");
+static_assert(offsetof(UnityEngine_UIElements_DefaultEventSystem, m_UseInputForUI) == 0x39, "UnityEngine_UIElements_DefaultEventSystem.m_UseInputForUI");
+static_assert(offsetof(UnityEngine_UIElements_DefaultEventSystem, m_IsInputForUIActive) == 0x3a, "UnityEngine_UIElements_DefaultEventSystem.m_IsInputForUIActive");
+static_assert(offsetof(UnityEngine_UIElements_DefaultEventSystem, verbose) == 0x3b, "UnityEngine_UIElements_DefaultEventSystem.verbose");
+static_assert(offsetof(UnityEngine_UIElements_DefaultEventSystem, logToGameScreen) == 0x3c, "UnityEngine_UIElements_DefaultEventSystem.logToGameScreen");
+static_assert(offsetof(UnityEngine_UIElements_DefaultEventSystem, m_LogLabel) == 0x40, "UnityEngine_UIElements_DefaultEventSystem.m_LogLabel");
+static_assert(offsetof(UnityEngine_UIElements_DefaultEventSystem, m_LogLines) == 0x48, "UnityEngine_UIElements_DefaultEventSystem.m_LogLines");
 
 }  // namespace pha::game

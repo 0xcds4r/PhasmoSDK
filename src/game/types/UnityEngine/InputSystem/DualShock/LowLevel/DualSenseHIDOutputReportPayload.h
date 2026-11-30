@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload {
     uint8_t enableFlags1;  // 0x0
     uint8_t enableFlags2;  // 0x1
     uint8_t highFrequencyMotorSpeed;  // 0x2
     uint8_t lowFrequencyMotorSpeed;  // 0x3
-    uint8_t redColor;  // 0x4
-    uint8_t greenColor;  // 0x5
-    uint8_t blueColor;  // 0x6
+    uint8_t _pad_0x4[0x28];
+    uint8_t redColor;  // 0x2c
+    uint8_t greenColor;  // 0x2d
+    uint8_t blueColor;  // 0x2e
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.DualShock.LowLevel.DualSenseHIDOutputReportPayload");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload) == 0x7, "sizeof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload)");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload, enableFlags1) == 0x0, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload.enableFlags1");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload, enableFlags2) == 0x1, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload.enableFlags2");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload, highFrequencyMotorSpeed) == 0x2, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload.highFrequencyMotorSpeed");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload, lowFrequencyMotorSpeed) == 0x3, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload.lowFrequencyMotorSpeed");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload, redColor) == 0x2c, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload.redColor");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload, greenColor) == 0x2d, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload.greenColor");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload, blueColor) == 0x2e, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload.blueColor");
 
 }  // namespace pha::game

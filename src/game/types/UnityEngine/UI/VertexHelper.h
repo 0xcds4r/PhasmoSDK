@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,154 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Color32_;
-struct System_Collections_Generic_List_Vector3_;
-struct System_Collections_Generic_List_Vector4_;
-struct System_Collections_Generic_List_int_;
-
-struct alignas(8) UnityEngine_UI_VertexHelper : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_Vector3_* m_Positions;  // 0x10
-    ::pha::game::System_Collections_Generic_List_Color32_* m_Colors;  // 0x18
-    ::pha::game::System_Collections_Generic_List_Vector4_* m_Uv0S;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Vector4_* m_Uv1S;  // 0x28
-    ::pha::game::System_Collections_Generic_List_Vector4_* m_Uv2S;  // 0x30
-    ::pha::game::System_Collections_Generic_List_Vector4_* m_Uv3S;  // 0x38
-    ::pha::game::System_Collections_Generic_List_Vector3_* m_Normals;  // 0x40
-    ::pha::game::System_Collections_Generic_List_Vector4_* m_Tangents;  // 0x48
-    ::pha::game::System_Collections_Generic_List_int_* m_Indices;  // 0x50
+#pragma pack(push, 1)
+struct UnityEngine_UI_VertexHelper : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Positions;  // 0x10
+    Il2CppObject* m_Colors;  // 0x18
+    Il2CppObject* m_Uv0S;  // 0x20
+    Il2CppObject* m_Uv1S;  // 0x28
+    Il2CppObject* m_Uv2S;  // 0x30
+    Il2CppObject* m_Uv3S;  // 0x38
+    Il2CppObject* m_Normals;  // 0x40
+    Il2CppObject* m_Tangents;  // 0x48
+    Il2CppObject* m_Indices;  // 0x50
     bool m_ListsInitalized;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.VertexHelper");
+        return klass;
+    }
+    void InitializeListIfRequired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeListIfRequired", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_currentVertCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentVertCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_currentIndexCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentIndexCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void PopulateUIVertex(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateUIVertex", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetUIVertex(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUIVertex", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FillMesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillMesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddVert(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddVert", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void AddVert(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddVert", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void AddVert(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddVert", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AddVert(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddVert", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddTriangle(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTriangle", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AddUIVertexQuad(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUIVertexQuad", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddUIVertexStream(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUIVertexStream", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddUIVertexTriangleStream(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUIVertexTriangleStream", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetUIVertexStream(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUIVertexStream", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x59[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_VertexHelper) == 0x60, "sizeof(UnityEngine_UI_VertexHelper)");
+static_assert(offsetof(UnityEngine_UI_VertexHelper, m_Positions) == 0x10, "UnityEngine_UI_VertexHelper.m_Positions");
+static_assert(offsetof(UnityEngine_UI_VertexHelper, m_Colors) == 0x18, "UnityEngine_UI_VertexHelper.m_Colors");
+static_assert(offsetof(UnityEngine_UI_VertexHelper, m_Uv0S) == 0x20, "UnityEngine_UI_VertexHelper.m_Uv0S");
+static_assert(offsetof(UnityEngine_UI_VertexHelper, m_Uv1S) == 0x28, "UnityEngine_UI_VertexHelper.m_Uv1S");
+static_assert(offsetof(UnityEngine_UI_VertexHelper, m_Uv2S) == 0x30, "UnityEngine_UI_VertexHelper.m_Uv2S");
+static_assert(offsetof(UnityEngine_UI_VertexHelper, m_Uv3S) == 0x38, "UnityEngine_UI_VertexHelper.m_Uv3S");
+static_assert(offsetof(UnityEngine_UI_VertexHelper, m_Normals) == 0x40, "UnityEngine_UI_VertexHelper.m_Normals");
+static_assert(offsetof(UnityEngine_UI_VertexHelper, m_Tangents) == 0x48, "UnityEngine_UI_VertexHelper.m_Tangents");
+static_assert(offsetof(UnityEngine_UI_VertexHelper, m_Indices) == 0x50, "UnityEngine_UI_VertexHelper.m_Indices");
+static_assert(offsetof(UnityEngine_UI_VertexHelper, m_ListsInitalized) == 0x58, "UnityEngine_UI_VertexHelper.m_ListsInitalized");
 
 }  // namespace pha::game

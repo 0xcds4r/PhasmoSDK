@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) JournalStatsController___c__DisplayClass42_0 : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct JournalStatsController___c__DisplayClass42_0 : ::pha::il2cpp::Il2CppObject {
     int32_t uniqueID;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("JournalStatsController.__c__DisplayClass42_0");
+        return klass;
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(JournalStatsController___c__DisplayClass42_0) == 0x18, "sizeof(JournalStatsController___c__DisplayClass42_0)");
+static_assert(offsetof(JournalStatsController___c__DisplayClass42_0, uniqueID) == 0x10, "JournalStatsController___c__DisplayClass42_0.uniqueID");
 
 }  // namespace pha::game

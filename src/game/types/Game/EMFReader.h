@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,43 +30,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
 struct EmfSourceUI;
-struct Micosmo_SensorToolkit_RangeSensor;
-struct System_Collections_Generic_List_EMF_;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Canvas;
-struct UnityEngine_CanvasGroup;
+struct Evidence;
+struct Noise;
+struct SoundRecorderRecordable;
 
+#pragma pack(push, 1)
 struct EMFReader : ::pha::game::Equipment {
-    ::pha::game::Micosmo_SensorToolkit_RangeSensor* sensor;  // 0x170
-    ::pha::unity::AudioSource* beepSource;  // 0x178
-    ::pha::unity::Renderer* modelRend;  // 0x180
-    ::pha::game::DG_Tweening_Sequence* flickerSequence;  // 0x188
-    ::pha::game::System_Collections_Generic_List_EMF_* emfZones;  // 0x190
-    int32_t strength;  // 0x198
-    float effectsTimer;  // 0x19c
-    float huntEffectsTimer;  // 0x1a0
-    uint8_t _pad_0x1a4[0x4];
-    ::pha::unity::Transform* dialTransform;  // 0x1a8
-    ::pha::unity::Transform* needleTransform;  // 0x1b0
-    ::pha::game::UnityEngine_AudioClip* detectedSound;  // 0x1b8
-    ::pha::game::UnityEngine_AudioClip* emf5Sound;  // 0x1c0
-    Il2CppArray<int32_t>* EMF_ROTATION;  // 0x1c8
-    ::pha::game::UnityEngine_Canvas* canvas;  // 0x1d0
-    ::pha::game::UnityEngine_CanvasGroup* canvasGroup;  // 0x1d8
-    Il2CppArray<::pha::game::EmfSourceUI*>* emfSourceUis;  // 0x1e0
-    ::pha::game::UnityEngine_AudioClip* normalBeep;  // 0x1e8
-    ::pha::game::UnityEngine_AudioClip* emf5Beep;  // 0x1f0
-    ::pha::game::DG_Tweening_Sequence* beepSequence;  // 0x1f8
-    float initialRadius;  // 0x200
-    bool huntEffectsActive;  // 0x204
+    ::pha::game::Evidence* photoEvidence;  // 0x3d8
+    ::pha::game::Evidence* photoEvidenceEMF5;  // 0x3e0
+    Il2CppObject* sensor;  // 0x3e8
+    ::pha::game::Noise* beepSource;  // 0x3f0
+    Il2CppObject* modelRend;  // 0x3f8
+    Il2CppObject* flickerSequence;  // 0x400
+    Il2CppObject* emfZones;  // 0x408
+    int32_t strength;  // 0x410
+    float field_414;  // 0x414
+    float field_418;  // 0x418
+    uint8_t _pad_0x41c[0x4];
+    Il2CppObject* dialTransform;  // 0x420
+    Il2CppObject* dialColliderTransform;  // 0x428
+    Il2CppObject* needleTransform;  // 0x430
+    Il2CppObject* detectedSound;  // 0x438
+    Il2CppObject* emf5Sound;  // 0x440
+    int32_t EMF_ROTATION;  // 0x448
+    uint8_t _pad_0x44c[0x4];
+    ::pha::game::SoundRecorderRecordable* soundRecorderRecordable;  // 0x450
+    Il2CppObject* canvas;  // 0x458
+    Il2CppObject* canvasGroup;  // 0x460
+    ::pha::game::EmfSourceUI* emfSourceUis;  // 0x468
+    Il2CppObject* normalBeep;  // 0x470
+    Il2CppObject* emf5Beep;  // 0x478
+    Il2CppObject* beepSequence;  // 0x480
+    float field_488;  // 0x488
+    bool field_48c;  // 0x48c
+    uint8_t _pad_0x48d[0x3];
+    Il2CppObject* field_490;  // 0x490
+    uint8_t _pad_0x498[0x10];
+    bool field_4a8;  // 0x4a8
+    uint8_t _pad_0x4a9[0x7];
+    Il2CppObject* field_4b0;  // 0x4b0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EMFReader");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void GrabNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
         if (!method) {
             return;
         }
@@ -78,27 +95,6 @@ struct EMFReader : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ChangeMixer(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeMixer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void UseNetworked(bool a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
         if (!method) {
@@ -106,29 +102,29 @@ struct EMFReader : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void EMFDetected(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EMFDetected", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void EMFLostDetection(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EMFLostDetection", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetEMFValue() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetEMFValue", 0);
+    void TurnOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void CalculateStrength() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CalculateStrength", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::Evidence* GetEMFEvidence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEMFEvidence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Evidence*>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -141,79 +137,57 @@ struct EMFReader : ::pha::game::Equipment {
         }
         return method.Invoke<int32_t>(this);
     }
-    void CalculateAudio() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CalculateAudio", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SetPitch(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPitch", 1);
+    void ChangeMixer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeMixer", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void SetNeedleRotation(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetNeedleRotation", 1);
+    void OnInventorySwitch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwitch", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void SetNeedleRotation(float a0, float a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetNeedleRotation", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetDialRotation(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetDialRotation", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PlayFlickerLoop() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayFlickerLoop", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetMalfunction() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetMalfunction", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    uint8_t _tail_0x205[0x3];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(EMFReader, sensor) == 0x170, "EMFReader.sensor");
-static_assert(offsetof(EMFReader, beepSource) == 0x178, "EMFReader.beepSource");
-static_assert(offsetof(EMFReader, modelRend) == 0x180, "EMFReader.modelRend");
-static_assert(offsetof(EMFReader, flickerSequence) == 0x188, "EMFReader.flickerSequence");
-static_assert(offsetof(EMFReader, emfZones) == 0x190, "EMFReader.emfZones");
-static_assert(offsetof(EMFReader, strength) == 0x198, "EMFReader.strength");
-static_assert(offsetof(EMFReader, effectsTimer) == 0x19c, "EMFReader.effectsTimer");
-static_assert(offsetof(EMFReader, huntEffectsTimer) == 0x1a0, "EMFReader.huntEffectsTimer");
-static_assert(offsetof(EMFReader, dialTransform) == 0x1a8, "EMFReader.dialTransform");
-static_assert(offsetof(EMFReader, needleTransform) == 0x1b0, "EMFReader.needleTransform");
-static_assert(offsetof(EMFReader, detectedSound) == 0x1b8, "EMFReader.detectedSound");
-static_assert(offsetof(EMFReader, emf5Sound) == 0x1c0, "EMFReader.emf5Sound");
-static_assert(offsetof(EMFReader, EMF_ROTATION) == 0x1c8, "EMFReader.EMF_ROTATION");
-static_assert(offsetof(EMFReader, canvas) == 0x1d0, "EMFReader.canvas");
-static_assert(offsetof(EMFReader, canvasGroup) == 0x1d8, "EMFReader.canvasGroup");
-static_assert(offsetof(EMFReader, emfSourceUis) == 0x1e0, "EMFReader.emfSourceUis");
-static_assert(offsetof(EMFReader, normalBeep) == 0x1e8, "EMFReader.normalBeep");
-static_assert(offsetof(EMFReader, emf5Beep) == 0x1f0, "EMFReader.emf5Beep");
-static_assert(offsetof(EMFReader, beepSequence) == 0x1f8, "EMFReader.beepSequence");
-static_assert(offsetof(EMFReader, initialRadius) == 0x200, "EMFReader.initialRadius");
-static_assert(offsetof(EMFReader, huntEffectsActive) == 0x204, "EMFReader.huntEffectsActive");
-static_assert(sizeof(EMFReader) == 0x208, "sizeof(EMFReader)");
+static_assert(offsetof(EMFReader, photoEvidence) == 0x3d8, "EMFReader.photoEvidence");
+static_assert(offsetof(EMFReader, photoEvidenceEMF5) == 0x3e0, "EMFReader.photoEvidenceEMF5");
+static_assert(offsetof(EMFReader, sensor) == 0x3e8, "EMFReader.sensor");
+static_assert(offsetof(EMFReader, beepSource) == 0x3f0, "EMFReader.beepSource");
+static_assert(offsetof(EMFReader, modelRend) == 0x3f8, "EMFReader.modelRend");
+static_assert(offsetof(EMFReader, flickerSequence) == 0x400, "EMFReader.flickerSequence");
+static_assert(offsetof(EMFReader, emfZones) == 0x408, "EMFReader.emfZones");
+static_assert(offsetof(EMFReader, strength) == 0x410, "EMFReader.strength");
+static_assert(offsetof(EMFReader, field_414) == 0x414, "EMFReader.field_414");
+static_assert(offsetof(EMFReader, field_418) == 0x418, "EMFReader.field_418");
+static_assert(offsetof(EMFReader, dialTransform) == 0x420, "EMFReader.dialTransform");
+static_assert(offsetof(EMFReader, dialColliderTransform) == 0x428, "EMFReader.dialColliderTransform");
+static_assert(offsetof(EMFReader, needleTransform) == 0x430, "EMFReader.needleTransform");
+static_assert(offsetof(EMFReader, detectedSound) == 0x438, "EMFReader.detectedSound");
+static_assert(offsetof(EMFReader, emf5Sound) == 0x440, "EMFReader.emf5Sound");
+static_assert(offsetof(EMFReader, EMF_ROTATION) == 0x448, "EMFReader.EMF_ROTATION");
+static_assert(offsetof(EMFReader, soundRecorderRecordable) == 0x450, "EMFReader.soundRecorderRecordable");
+static_assert(offsetof(EMFReader, canvas) == 0x458, "EMFReader.canvas");
+static_assert(offsetof(EMFReader, canvasGroup) == 0x460, "EMFReader.canvasGroup");
+static_assert(offsetof(EMFReader, emfSourceUis) == 0x468, "EMFReader.emfSourceUis");
+static_assert(offsetof(EMFReader, normalBeep) == 0x470, "EMFReader.normalBeep");
+static_assert(offsetof(EMFReader, emf5Beep) == 0x478, "EMFReader.emf5Beep");
+static_assert(offsetof(EMFReader, beepSequence) == 0x480, "EMFReader.beepSequence");
+static_assert(offsetof(EMFReader, field_488) == 0x488, "EMFReader.field_488");
+static_assert(offsetof(EMFReader, field_48c) == 0x48c, "EMFReader.field_48c");
+static_assert(offsetof(EMFReader, field_490) == 0x490, "EMFReader.field_490");
+static_assert(offsetof(EMFReader, field_4a8) == 0x4a8, "EMFReader.field_4a8");
+static_assert(offsetof(EMFReader, field_4b0) == 0x4b0, "EMFReader.field_4b0");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,187 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_UI_MaskableGraphic_CullStateChangedEvent;
-struct UnityEngine_UI_RectMask2D;
+struct MaskableGraphic_CullStateChangedEvent;
 
-struct alignas(8) UnityEngine_UI_MaskableGraphic : ::pha::game::UnityEngine_UI_Graphic {
+#pragma pack(push, 1)
+struct UnityEngine_UI_MaskableGraphic : ::pha::game::UnityEngine_UI_Graphic {
+    uint8_t _pad_0xa0[0x8];
     bool m_ShouldRecalculateStencil;  // 0xa8
     uint8_t _pad_0xa9[0x7];
-    ::pha::game::UnityEngine_Material* m_MaskMaterial;  // 0xb0
-    ::pha::game::UnityEngine_UI_RectMask2D* m_ParentMask;  // 0xb8
+    Il2CppObject* m_MaskMaterial;  // 0xb0
+    Il2CppObject* m_ParentMask;  // 0xb8
     bool m_Maskable;  // 0xc0
     bool m_IsMaskingGraphic;  // 0xc1
     bool m_IncludeForMasking;  // 0xc2
     uint8_t _pad_0xc3[0x5];
-    ::pha::game::UnityEngine_UI_MaskableGraphic_CullStateChangedEvent* m_OnCullStateChanged;  // 0xc8
+    ::pha::game::MaskableGraphic_CullStateChangedEvent* m_OnCullStateChanged;  // 0xc8
     bool m_ShouldRecalculate;  // 0xd0
     uint8_t _pad_0xd1[0x3];
     int32_t m_StencilValue;  // 0xd4
-    Il2CppArray<::pha::unity::Vector3*>* m_Corners;  // 0xd8
+    Il2CppObject* m_Corners;  // 0xd8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.MaskableGraphic");
+        return klass;
+    }
+    ::pha::game::MaskableGraphic_CullStateChangedEvent* get_onCullStateChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onCullStateChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MaskableGraphic_CullStateChangedEvent*>(this);
+    }
+    void set_onCullStateChanged(::pha::game::MaskableGraphic_CullStateChangedEvent* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onCullStateChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_maskable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maskable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_maskable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maskable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isMaskingGraphic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isMaskingGraphic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isMaskingGraphic(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isMaskingGraphic", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetModifiedMaterial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetModifiedMaterial", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Cull(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cull", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateCull(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCull", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetClipRect(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetClipRect", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetClipSoftness(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetClipSoftness", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTransformParentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTransformParentChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParentMaskStateChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParentMaskStateChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCanvasHierarchyChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCanvasHierarchyChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_rootCanvasRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootCanvasRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateClipParent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateClipParent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RecalculateClipping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecalculateClipping", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RecalculateMasking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecalculateMasking", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Raycast(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_MaskableGraphic) == 0xe0, "sizeof(UnityEngine_UI_MaskableGraphic)");
+static_assert(offsetof(UnityEngine_UI_MaskableGraphic, m_ShouldRecalculateStencil) == 0xa8, "UnityEngine_UI_MaskableGraphic.m_ShouldRecalculateStencil");
+static_assert(offsetof(UnityEngine_UI_MaskableGraphic, m_MaskMaterial) == 0xb0, "UnityEngine_UI_MaskableGraphic.m_MaskMaterial");
+static_assert(offsetof(UnityEngine_UI_MaskableGraphic, m_ParentMask) == 0xb8, "UnityEngine_UI_MaskableGraphic.m_ParentMask");
+static_assert(offsetof(UnityEngine_UI_MaskableGraphic, m_Maskable) == 0xc0, "UnityEngine_UI_MaskableGraphic.m_Maskable");
+static_assert(offsetof(UnityEngine_UI_MaskableGraphic, m_IsMaskingGraphic) == 0xc1, "UnityEngine_UI_MaskableGraphic.m_IsMaskingGraphic");
+static_assert(offsetof(UnityEngine_UI_MaskableGraphic, m_IncludeForMasking) == 0xc2, "UnityEngine_UI_MaskableGraphic.m_IncludeForMasking");
+static_assert(offsetof(UnityEngine_UI_MaskableGraphic, m_OnCullStateChanged) == 0xc8, "UnityEngine_UI_MaskableGraphic.m_OnCullStateChanged");
+static_assert(offsetof(UnityEngine_UI_MaskableGraphic, m_ShouldRecalculate) == 0xd0, "UnityEngine_UI_MaskableGraphic.m_ShouldRecalculate");
+static_assert(offsetof(UnityEngine_UI_MaskableGraphic, m_StencilValue) == 0xd4, "UnityEngine_UI_MaskableGraphic.m_StencilValue");
+static_assert(offsetof(UnityEngine_UI_MaskableGraphic, m_Corners) == 0xd8, "UnityEngine_UI_MaskableGraphic.m_Corners");
 
 }  // namespace pha::game

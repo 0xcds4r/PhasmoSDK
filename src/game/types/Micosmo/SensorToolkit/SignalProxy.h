@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_SignalProxy : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* ProxyTarget;  // 0x20
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_SignalProxy : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.SignalProxy");
+        return klass;
+    }
+    static Il2CppObject* GetProxyTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProxyTarget", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_SignalProxy) == 0x28, "sizeof(Micosmo_SensorToolkit_SignalProxy)");
+static_assert(offsetof(Micosmo_SensorToolkit_SignalProxy, field_20) == 0x20, "Micosmo_SensorToolkit_SignalProxy.field_20");
 
 }  // namespace pha::game

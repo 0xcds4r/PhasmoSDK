@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_AzureOverrideProperty_OverridePropertySetup_;
-
-struct alignas(8) UnityEngine_AzureSky_AzureOverrideProperty : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureOverrideProperty : ::pha::il2cpp::Il2CppObject {
     float floatOutput;  // 0x10
-    ::pha::unity::Color colorOutput;  // 0x14
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Collections_Generic_List_AzureOverrideProperty_OverridePropertySetup_* overridePropertySetupList;  // 0x28
+    Il2CppObject* colorOutput;  // 0x14
+    uint8_t _pad_0x1c[0xc];
+    Il2CppObject* overridePropertySetupList;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureOverrideProperty");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureOverrideProperty) == 0x30, "sizeof(UnityEngine_AzureSky_AzureOverrideProperty)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureOverrideProperty, floatOutput) == 0x10, "UnityEngine_AzureSky_AzureOverrideProperty.floatOutput");
+static_assert(offsetof(UnityEngine_AzureSky_AzureOverrideProperty, colorOutput) == 0x14, "UnityEngine_AzureSky_AzureOverrideProperty.colorOutput");
+static_assert(offsetof(UnityEngine_AzureSky_AzureOverrideProperty, overridePropertySetupList) == 0x28, "UnityEngine_AzureSky_AzureOverrideProperty.overridePropertySetupList");
 
 }  // namespace pha::game

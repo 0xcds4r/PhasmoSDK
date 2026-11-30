@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_AimPoser_Pose;
+struct AimPoser_Pose;
 
-struct alignas(8) RootMotion_FinalIK_AimPoser : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_AimPoser : ::pha::unity::MonoBehaviour {
     float angleBuffer;  // 0x20
     uint8_t _pad_0x24[0x4];
-    Il2CppArray<::pha::game::RootMotion_FinalIK_AimPoser_Pose*>* poses;  // 0x28
+    ::pha::game::AimPoser_Pose* poses;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.AimPoser");
+        return klass;
+    }
+    ::pha::game::AimPoser_Pose* GetPose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPose", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::AimPoser_Pose*>(this, a0);
+    }
+    void SetPoseActive(::pha::game::AimPoser_Pose* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPoseActive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_AimPoser) == 0x30, "sizeof(RootMotion_FinalIK_AimPoser)");
+static_assert(offsetof(RootMotion_FinalIK_AimPoser, angleBuffer) == 0x20, "RootMotion_FinalIK_AimPoser.angleBuffer");
+static_assert(offsetof(RootMotion_FinalIK_AimPoser, poses) == 0x28, "RootMotion_FinalIK_AimPoser.poses");
 
 }  // namespace pha::game

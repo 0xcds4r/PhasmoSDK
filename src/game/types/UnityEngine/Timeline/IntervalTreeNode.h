@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Timeline_IntervalTreeNode : ::pha::il2cpp::Il2CppObject {
-    int64_t center;  // 0x10
-    int32_t first;  // 0x18
-    int32_t last;  // 0x1c
-    int32_t left;  // 0x20
-    int32_t right;  // 0x24
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_IntervalTreeNode {
+    int64_t center;  // 0x0
+    int32_t first;  // 0x8
+    int32_t last;  // 0xc
+    int32_t left;  // 0x10
+    int32_t right;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.IntervalTreeNode");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_IntervalTreeNode) == 0x28, "sizeof(UnityEngine_Timeline_IntervalTreeNode)");
+static_assert(offsetof(UnityEngine_Timeline_IntervalTreeNode, center) == 0x0, "UnityEngine_Timeline_IntervalTreeNode.center");
+static_assert(offsetof(UnityEngine_Timeline_IntervalTreeNode, first) == 0x8, "UnityEngine_Timeline_IntervalTreeNode.first");
+static_assert(offsetof(UnityEngine_Timeline_IntervalTreeNode, last) == 0xc, "UnityEngine_Timeline_IntervalTreeNode.last");
+static_assert(offsetof(UnityEngine_Timeline_IntervalTreeNode, left) == 0x10, "UnityEngine_Timeline_IntervalTreeNode.left");
+static_assert(offsetof(UnityEngine_Timeline_IntervalTreeNode, right) == 0x14, "UnityEngine_Timeline_IntervalTreeNode.right");
 
 }  // namespace pha::game

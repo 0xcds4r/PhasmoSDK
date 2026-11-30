@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Runtime_Serialization_Formatters_Binary_SerStack;
-
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Hashtable* seenBeforeTable;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* seenBeforeTable;  // 0x10
     int32_t objectInfoIdCount;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_SerStack* oiPool;  // 0x20
+    Il2CppObject* oiPool;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.SerObjectInfoInit");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit) == 0x28, "sizeof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit, seenBeforeTable) == 0x10, "System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit.seenBeforeTable");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit, objectInfoIdCount) == 0x18, "System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit.objectInfoIdCount");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit, oiPool) == 0x20, "System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit.oiPool");
 
 }  // namespace pha::game

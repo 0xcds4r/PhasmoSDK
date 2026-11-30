@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/RenderTargetIdentifier.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,18 +28,137 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_AttachmentDescriptor {
-    int32_t m_LoadAction;  // 0x0
-    int32_t m_StoreAction;  // 0x4
-    int32_t m_Format;  // 0x8
-    uint8_t _pad_0xc[0x4];
-    ::pha::game::UnityEngine_Rendering_RenderTargetIdentifier m_LoadStoreTarget;  // 0x10
-    ::pha::game::UnityEngine_Rendering_RenderTargetIdentifier m_ResolveTarget;  // 0x38
-    ::pha::unity::Color m_ClearColor;  // 0x60
+    Il2CppObject* m_LoadAction;  // 0x0
+    Il2CppObject* m_StoreAction() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* m_Format;  // 0x8
+    Il2CppObject* m_LoadStoreTarget;  // 0x10
+    uint8_t _pad_0x18[0x20];
+    Il2CppObject* m_ResolveTarget;  // 0x38
+    uint8_t _pad_0x40[0x20];
+    Il2CppObject* m_ClearColor;  // 0x60
+    uint8_t _pad_0x68[0x8];
     float m_ClearDepth;  // 0x70
     uint32_t m_ClearStencil;  // 0x74
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.AttachmentDescriptor");
+        return klass;
+    }
+    void set_loadAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_loadAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_storeAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_storeAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_graphicsFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_loadStoreTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loadStoreTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_loadStoreTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_loadStoreTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_resolveTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_resolveTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_clearColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clearColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_clearDepth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clearDepth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_clearStencil(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clearStencil", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ConfigureTarget(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureTarget", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ConfigureResolveTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureResolveTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ConfigureClear(Il2CppObject* a0, float a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureClear", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_AttachmentDescriptor) == 0x78, "sizeof(UnityEngine_Rendering_AttachmentDescriptor)");
+static_assert(offsetof(UnityEngine_Rendering_AttachmentDescriptor, m_LoadAction) == 0x0, "UnityEngine_Rendering_AttachmentDescriptor.m_LoadAction");
+static_assert(offsetof(UnityEngine_Rendering_AttachmentDescriptor, m_Format) == 0x8, "UnityEngine_Rendering_AttachmentDescriptor.m_Format");
+static_assert(offsetof(UnityEngine_Rendering_AttachmentDescriptor, m_LoadStoreTarget) == 0x10, "UnityEngine_Rendering_AttachmentDescriptor.m_LoadStoreTarget");
+static_assert(offsetof(UnityEngine_Rendering_AttachmentDescriptor, m_ResolveTarget) == 0x38, "UnityEngine_Rendering_AttachmentDescriptor.m_ResolveTarget");
+static_assert(offsetof(UnityEngine_Rendering_AttachmentDescriptor, m_ClearColor) == 0x60, "UnityEngine_Rendering_AttachmentDescriptor.m_ClearColor");
+static_assert(offsetof(UnityEngine_Rendering_AttachmentDescriptor, m_ClearDepth) == 0x70, "UnityEngine_Rendering_AttachmentDescriptor.m_ClearDepth");
+static_assert(offsetof(UnityEngine_Rendering_AttachmentDescriptor, m_ClearStencil) == 0x74, "UnityEngine_Rendering_AttachmentDescriptor.m_ClearStencil");
 
 }  // namespace pha::game

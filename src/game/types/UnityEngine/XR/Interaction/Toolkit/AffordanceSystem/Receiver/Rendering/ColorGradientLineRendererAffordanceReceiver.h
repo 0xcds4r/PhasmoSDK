@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,104 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_LineRenderer;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_ColorAffordanceReceiver {
-    ::pha::game::UnityEngine_LineRenderer* m_LineRenderer;  // 0xb0
-    int32_t m_LineColorProperty;  // 0xb8
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_ColorAffordanceReceiver {
+    uint8_t _pad_0xa8[0x8];
+    Il2CppObject* m_LineRenderer;  // 0xb0
+    ::pha::game::ColorGradientLineRendererAffordanceReceiver_LineColorProperty m_LineColorProperty;  // 0xb8
     bool m_DisableXRInteractorLineVisualColorControlIfPresent;  // 0xbc
     uint8_t _pad_0xbd[0x3];
-    ::pha::unity::Color m_InitialStartColor;  // 0xc0
-    ::pha::unity::Color m_InitialEndColor;  // 0xd0
+    Il2CppObject* m_InitialStartColor;  // 0xc0
+    uint8_t _pad_0xc8[0x8];
+    Il2CppObject* m_InitialEndColor;  // 0xd0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.Receiver.Rendering.ColorGradientLineRendererAffordanceReceiver");
+        return klass;
+    }
+    Il2CppObject* get_lineRenderer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lineRenderer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lineRenderer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lineRenderer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::ColorGradientLineRendererAffordanceReceiver_LineColorProperty get_lineColorProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lineColorProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ColorGradientLineRendererAffordanceReceiver_LineColorProperty>(this);
+    }
+    void set_lineColorProperty(::pha::game::ColorGradientLineRendererAffordanceReceiver_LineColorProperty a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lineColorProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_disableXRInteractorLineVisualColorControlIfPresent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disableXRInteractorLineVisualColorControlIfPresent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disableXRInteractorLineVisualColorControlIfPresent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disableXRInteractorLineVisualColorControlIfPresent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAffordanceValueUpdated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAffordanceValueUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CaptureInitialValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CaptureInitialValue", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetCurrentValueForCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentValueForCapture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver) == 0xe0, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver, m_LineRenderer) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver.m_LineRenderer");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver, m_LineColorProperty) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver.m_LineColorProperty");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver, m_DisableXRInteractorLineVisualColorControlIfPresent) == 0xbc, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver.m_DisableXRInteractorLineVisualColorControlIfPresent");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver, m_InitialStartColor) == 0xc0, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver.m_InitialStartColor");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver, m_InitialEndColor) == 0xd0, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_ColorGradientLineRendererAffordanceReceiver.m_InitialEndColor");
 
 }  // namespace pha::game

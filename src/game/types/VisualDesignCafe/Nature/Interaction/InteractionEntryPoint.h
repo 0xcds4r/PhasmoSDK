@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,149 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__InteractionEntryPoint_PerCameraData_;
-struct System_Delegate;
+struct InteractionEntryPoint_PerCameraData;
+struct QualitySettings_InteractionQuality;
 
-struct alignas(8) VisualDesignCafe_Nature_Interaction_InteractionEntryPoint : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_int__InteractionEntryPoint_PerCameraData_* Cameras;  // 0x10
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_Interaction_InteractionEntryPoint : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Cameras;  // 0x10
     int32_t _resolution;  // 0x18
     float _pixelsPerUnit;  // 0x1c
     float _popupSpeed;  // 0x20
     bool _enabled;  // 0x24
     uint8_t _pad_0x25[0x3];
-    ::pha::game::System_Delegate* _beginFrameRenderingDelegate;  // 0x28
+    Il2CppObject* _beginFrameRenderingDelegate;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.Interaction.InteractionEntryPoint");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_Instance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Instance", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void SetDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefault", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnQualitySettingsChanged(::pha::game::QualitySettings_InteractionQuality* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnQualitySettingsChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetInteractionEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInteractionEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DisposeAllCameras() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeAllCameras", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPreRender(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPreRender", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsSupportedCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSupportedCamera", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Render(::pha::game::InteractionEntryPoint_PerCameraData* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    float GetTexelWorldSize(::pha::game::InteractionEntryPoint_PerCameraData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTexelWorldSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float Step(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Step", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    ::pha::game::InteractionEntryPoint_PerCameraData* Setup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InteractionEntryPoint_PerCameraData*>(this, a0);
+    }
+    void Dispose(::pha::game::InteractionEntryPoint_PerCameraData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveUnusedCameras() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveUnusedCameras", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPreRender(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPreRender", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_Interaction_InteractionEntryPoint) == 0x30, "sizeof(VisualDesignCafe_Nature_Interaction_InteractionEntryPoint)");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_InteractionEntryPoint, Cameras) == 0x10, "VisualDesignCafe_Nature_Interaction_InteractionEntryPoint.Cameras");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_InteractionEntryPoint, _resolution) == 0x18, "VisualDesignCafe_Nature_Interaction_InteractionEntryPoint._resolution");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_InteractionEntryPoint, _pixelsPerUnit) == 0x1c, "VisualDesignCafe_Nature_Interaction_InteractionEntryPoint._pixelsPerUnit");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_InteractionEntryPoint, _popupSpeed) == 0x20, "VisualDesignCafe_Nature_Interaction_InteractionEntryPoint._popupSpeed");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_InteractionEntryPoint, _enabled) == 0x24, "VisualDesignCafe_Nature_Interaction_InteractionEntryPoint._enabled");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_InteractionEntryPoint, _beginFrameRenderingDelegate) == 0x28, "VisualDesignCafe_Nature_Interaction_InteractionEntryPoint._beginFrameRenderingDelegate");
 
 }  // namespace pha::game

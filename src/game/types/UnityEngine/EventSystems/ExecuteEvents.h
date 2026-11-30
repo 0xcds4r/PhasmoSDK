@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,148 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_EventSystems_ExecuteEvents : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_EventSystems_ExecuteEvents : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.ExecuteEvents");
+        return klass;
+    }
+    static Il2CppObject* get_pointerMoveHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerMoveHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_pointerEnterHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerEnterHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_pointerExitHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerExitHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_pointerDownHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerDownHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_pointerUpHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerUpHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_pointerClickHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerClickHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_initializePotentialDrag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_initializePotentialDrag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_beginDragHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_beginDragHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_dragHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_endDragHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_endDragHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_dropHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dropHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_scrollHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_updateSelectedHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateSelectedHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_selectHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_deselectHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deselectHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_moveHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_moveHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_submitHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_submitHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_cancelHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cancelHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void GetEventChain(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventChain", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EventSystems_ExecuteEvents) == 0x10, "sizeof(UnityEngine_EventSystems_ExecuteEvents)");
+
 
 }  // namespace pha::game

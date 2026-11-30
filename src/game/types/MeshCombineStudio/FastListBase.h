@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MeshCombineStudio_FastListBase : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct MeshCombineStudio_FastListBase : ::pha::il2cpp::Il2CppObject {
     int32_t Count;  // 0x10
     int32_t _count;  // 0x14
     int32_t arraySize;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.FastListBase");
+        return klass;
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_FastListBase) == 0x20, "sizeof(MeshCombineStudio_FastListBase)");
+static_assert(offsetof(MeshCombineStudio_FastListBase, Count) == 0x10, "MeshCombineStudio_FastListBase.Count");
+static_assert(offsetof(MeshCombineStudio_FastListBase, _count) == 0x14, "MeshCombineStudio_FastListBase._count");
+static_assert(offsetof(MeshCombineStudio_FastListBase, arraySize) == 0x18, "MeshCombineStudio_FastListBase.arraySize");
 
 }  // namespace pha::game

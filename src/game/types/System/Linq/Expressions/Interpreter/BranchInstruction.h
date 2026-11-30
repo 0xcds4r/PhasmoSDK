@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_Interpreter_BranchInstruction : ::pha::game::System_Linq_Expressions_Interpreter_OffsetInstruction {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_BranchInstruction : ::pha::game::System_Linq_Expressions_Interpreter_OffsetInstruction {
     bool _hasResult;  // 0x18
     bool _hasValue;  // 0x19
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.BranchInstruction");
+        return klass;
+    }
+    Il2CppObject* get_Cache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Cache", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_InstructionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InstructionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_ConsumedStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConsumedStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ProducedStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProducedStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Run(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
     uint8_t _tail_0x1a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_BranchInstruction) == 0x20, "sizeof(System_Linq_Expressions_Interpreter_BranchInstruction)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_BranchInstruction, _hasResult) == 0x18, "System_Linq_Expressions_Interpreter_BranchInstruction._hasResult");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_BranchInstruction, _hasValue) == 0x19, "System_Linq_Expressions_Interpreter_BranchInstruction._hasValue");
 
 }  // namespace pha::game

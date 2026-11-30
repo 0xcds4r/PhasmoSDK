@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_CameraController : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* target;  // 0x20
-    ::pha::unity::Transform* rotationSpace;  // 0x28
-    int32_t updateMode;  // 0x30
+#pragma pack(push, 1)
+struct RootMotion_CameraController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* target;  // 0x20
+    Il2CppObject* rotationSpace;  // 0x28
+    ::pha::game::CameraController_UpdateMode updateMode;  // 0x30
     bool lockCursor;  // 0x34
     bool smoothFollow;  // 0x35
     uint8_t _pad_0x36[0x2];
-    ::pha::unity::Vector3 offset;  // 0x38
+    Il2CppObject* offset;  // 0x38
+    uint8_t _pad_0x40[0x4];
     float followSpeed;  // 0x44
     float rotationSensitivity;  // 0x48
     float yMinLimit;  // 0x4c
@@ -48,29 +51,190 @@ struct alignas(8) RootMotion_CameraController : ::pha::unity::MonoBehaviour {
     float maxDistance;  // 0x60
     float zoomSpeed;  // 0x64
     float zoomSensitivity;  // 0x68
-    ::pha::unity::LayerMask blockingLayers;  // 0x6c
-    float blockingRadius;  // 0x70
+    Il2CppObject* blockingLayers;  // 0x6c
+    float blockingRadius() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x70, sizeof(value)); return value; }
     float blockingSmoothTime;  // 0x74
     float blockingOriginOffset;  // 0x78
     float blockedOffset;  // 0x7c
-    float _x_k__BackingField;  // 0x80
-    float _y_k__BackingField;  // 0x84
-    float _distanceTarget_k__BackingField;  // 0x88
-    ::pha::unity::Vector3 targetDistance;  // 0x8c
-    ::pha::unity::Vector3 position;  // 0x98
-    ::pha::unity::Quaternion rotation;  // 0xa4
-    ::pha::unity::Vector3 smoothPosition;  // 0xb4
-    ::pha::unity::Camera* cam;  // 0xc0
+    uint8_t _pad_0x80[0xc];
+    Il2CppObject* targetDistance;  // 0x8c
+    uint8_t _pad_0x94[0x4];
+    Il2CppObject* position;  // 0x98
+    uint8_t _pad_0xa0[0x4];
+    Il2CppObject* rotation;  // 0xa4
+    uint8_t _pad_0xac[0x8];
+    Il2CppObject* smoothPosition;  // 0xb4
+    uint8_t _pad_0xbc[0x4];
+    Il2CppObject* cam;  // 0xc0
     bool fixedFrame;  // 0xc8
     uint8_t _pad_0xc9[0x3];
     float fixedDeltaTime;  // 0xcc
-    ::pha::unity::Quaternion r;  // 0xd0
-    ::pha::unity::Vector3 lastUp;  // 0xe0
+    Il2CppObject* r;  // 0xd0
+    uint8_t _pad_0xd8[0x8];
+    Il2CppObject* lastUp;  // 0xe0
+    uint8_t _pad_0xe8[0x4];
     float blockedDistance;  // 0xec
     float blockedDistanceV;  // 0xf0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.CameraController");
+        return klass;
+    }
+    float get_x() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_x", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_x(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_x", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_y() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_y", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_y(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_y", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_distanceTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_distanceTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_distanceTarget(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_distanceTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAngles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAngles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAngles(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAngles", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInput", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTransform", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTransform(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_zoomAdd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_zoomAdd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float ClampAngle(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClampAngle", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
     uint8_t _tail_0xf4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_CameraController) == 0xf8, "sizeof(RootMotion_CameraController)");
+static_assert(offsetof(RootMotion_CameraController, target) == 0x20, "RootMotion_CameraController.target");
+static_assert(offsetof(RootMotion_CameraController, rotationSpace) == 0x28, "RootMotion_CameraController.rotationSpace");
+static_assert(offsetof(RootMotion_CameraController, updateMode) == 0x30, "RootMotion_CameraController.updateMode");
+static_assert(offsetof(RootMotion_CameraController, lockCursor) == 0x34, "RootMotion_CameraController.lockCursor");
+static_assert(offsetof(RootMotion_CameraController, smoothFollow) == 0x35, "RootMotion_CameraController.smoothFollow");
+static_assert(offsetof(RootMotion_CameraController, offset) == 0x38, "RootMotion_CameraController.offset");
+static_assert(offsetof(RootMotion_CameraController, followSpeed) == 0x44, "RootMotion_CameraController.followSpeed");
+static_assert(offsetof(RootMotion_CameraController, rotationSensitivity) == 0x48, "RootMotion_CameraController.rotationSensitivity");
+static_assert(offsetof(RootMotion_CameraController, yMinLimit) == 0x4c, "RootMotion_CameraController.yMinLimit");
+static_assert(offsetof(RootMotion_CameraController, yMaxLimit) == 0x50, "RootMotion_CameraController.yMaxLimit");
+static_assert(offsetof(RootMotion_CameraController, rotateAlways) == 0x54, "RootMotion_CameraController.rotateAlways");
+static_assert(offsetof(RootMotion_CameraController, rotateOnLeftButton) == 0x55, "RootMotion_CameraController.rotateOnLeftButton");
+static_assert(offsetof(RootMotion_CameraController, rotateOnRightButton) == 0x56, "RootMotion_CameraController.rotateOnRightButton");
+static_assert(offsetof(RootMotion_CameraController, rotateOnMiddleButton) == 0x57, "RootMotion_CameraController.rotateOnMiddleButton");
+static_assert(offsetof(RootMotion_CameraController, distance) == 0x58, "RootMotion_CameraController.distance");
+static_assert(offsetof(RootMotion_CameraController, minDistance) == 0x5c, "RootMotion_CameraController.minDistance");
+static_assert(offsetof(RootMotion_CameraController, maxDistance) == 0x60, "RootMotion_CameraController.maxDistance");
+static_assert(offsetof(RootMotion_CameraController, zoomSpeed) == 0x64, "RootMotion_CameraController.zoomSpeed");
+static_assert(offsetof(RootMotion_CameraController, zoomSensitivity) == 0x68, "RootMotion_CameraController.zoomSensitivity");
+static_assert(offsetof(RootMotion_CameraController, blockingLayers) == 0x6c, "RootMotion_CameraController.blockingLayers");
+static_assert(offsetof(RootMotion_CameraController, blockingSmoothTime) == 0x74, "RootMotion_CameraController.blockingSmoothTime");
+static_assert(offsetof(RootMotion_CameraController, blockingOriginOffset) == 0x78, "RootMotion_CameraController.blockingOriginOffset");
+static_assert(offsetof(RootMotion_CameraController, blockedOffset) == 0x7c, "RootMotion_CameraController.blockedOffset");
+static_assert(offsetof(RootMotion_CameraController, targetDistance) == 0x8c, "RootMotion_CameraController.targetDistance");
+static_assert(offsetof(RootMotion_CameraController, position) == 0x98, "RootMotion_CameraController.position");
+static_assert(offsetof(RootMotion_CameraController, rotation) == 0xa4, "RootMotion_CameraController.rotation");
+static_assert(offsetof(RootMotion_CameraController, smoothPosition) == 0xb4, "RootMotion_CameraController.smoothPosition");
+static_assert(offsetof(RootMotion_CameraController, cam) == 0xc0, "RootMotion_CameraController.cam");
+static_assert(offsetof(RootMotion_CameraController, fixedFrame) == 0xc8, "RootMotion_CameraController.fixedFrame");
+static_assert(offsetof(RootMotion_CameraController, fixedDeltaTime) == 0xcc, "RootMotion_CameraController.fixedDeltaTime");
+static_assert(offsetof(RootMotion_CameraController, r) == 0xd0, "RootMotion_CameraController.r");
+static_assert(offsetof(RootMotion_CameraController, lastUp) == 0xe0, "RootMotion_CameraController.lastUp");
+static_assert(offsetof(RootMotion_CameraController, blockedDistance) == 0xec, "RootMotion_CameraController.blockedDistance");
+static_assert(offsetof(RootMotion_CameraController, blockedDistanceV) == 0xf0, "RootMotion_CameraController.blockedDistanceV");
 
 }  // namespace pha::game

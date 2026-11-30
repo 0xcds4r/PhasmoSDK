@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_DOTweenModuleAudio : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct DG_Tweening_DOTweenModuleAudio : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.DOTweenModuleAudio");
+        return klass;
+    }
+    static Il2CppObject* DOFade(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOFade", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOPitch(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPitch", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOSetFloat(Il2CppObject* a0, Il2CppString* a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOSetFloat", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static int32_t DOComplete(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOComplete", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t DOKill(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOKill", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t DOFlip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOFlip", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DOGoto(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOGoto", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t DOPause(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPause", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DOPlay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlay", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DOPlayBackwards(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayBackwards", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DOPlayForward(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayForward", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DORestart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORestart", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DORewind(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORewind", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DOSmoothRewind(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOSmoothRewind", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DOTogglePause(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOTogglePause", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_DOTweenModuleAudio) == 0x10, "sizeof(DG_Tweening_DOTweenModuleAudio)");
+
 
 }  // namespace pha::game

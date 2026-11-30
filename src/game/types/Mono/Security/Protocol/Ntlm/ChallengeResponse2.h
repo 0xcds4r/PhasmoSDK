@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_Protocol_Ntlm_ChallengeResponse2 : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Security_Protocol_Ntlm_ChallengeResponse2 : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Protocol.Ntlm.ChallengeResponse2");
+        return klass;
+    }
+    static uint8_t Compute_LM(Il2CppString* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compute_LM", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static uint8_t Compute_NTLM_Password(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compute_NTLM_Password", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static uint8_t Compute_NTLM(Il2CppString* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compute_NTLM", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static void Compute_NTLMv2_Session(Il2CppString* a0, uint8_t a1, uint8_t a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compute_NTLMv2_Session", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static uint8_t Compute_NTLMv2(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compute_NTLMv2", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1, a2, a3);
+    }
+    static void Compute(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppString* a3, Il2CppString* a4, uint8_t a5, uint8_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compute", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static uint8_t GetResponse(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static uint8_t PrepareDESKey(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareDESKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static uint8_t PasswordToKey(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PasswordToKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Protocol_Ntlm_ChallengeResponse2) == 0x10, "sizeof(Mono_Security_Protocol_Ntlm_ChallengeResponse2)");
+
 
 }  // namespace pha::game

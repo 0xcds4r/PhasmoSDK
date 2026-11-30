@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_CompilerServices_RuntimeHelpers : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_RuntimeHelpers : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.RuntimeHelpers");
+        return klass;
+    }
+    static int32_t get_OffsetToStringData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OffsetToStringData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GetHashCode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* GetObjectValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool SufficientExecutionStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SufficientExecutionStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void EnsureSufficientExecutionStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureSufficientExecutionStack", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool TryEnsureSufficientExecutionStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryEnsureSufficientExecutionStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void PrepareConstrainedRegions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareConstrainedRegions", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_RuntimeHelpers) == 0x10, "sizeof(System_Runtime_CompilerServices_RuntimeHelpers)");
+
 
 }  // namespace pha::game

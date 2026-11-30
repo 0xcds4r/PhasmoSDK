@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,14 +29,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Collectable;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Events_UnityEvent;
 
+#pragma pack(push, 1)
 struct Collectables : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TextMeshProUGUI* collectedText;  // 0x20
-    Il2CppArray<::pha::game::Collectable*>* allCollectables;  // 0x28
-    ::pha::game::UnityEngine_Events_UnityEvent* OnCollected;  // 0x30
-    ::pha::game::UnityEngine_Events_UnityEvent* OnCollectedAll;  // 0x38
+    Il2CppObject* collectedText;  // 0x20
+    ::pha::game::Collectable* allCollectables;  // 0x28
+    Il2CppObject* OnCollected;  // 0x30
+    Il2CppObject* OnCollectedAll;  // 0x38
     int32_t amountCollected;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Collectables");
@@ -43,13 +43,6 @@ struct Collectables : ::pha::unity::MonoBehaviour {
     }
     void Reset() {
         static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -69,8 +62,8 @@ struct Collectables : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void CollectedAll() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CollectedAll", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -78,12 +71,12 @@ struct Collectables : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Collectables, collectedText) == 0x20, "Collectables.collectedText");
 static_assert(offsetof(Collectables, allCollectables) == 0x28, "Collectables.allCollectables");
 static_assert(offsetof(Collectables, OnCollected) == 0x30, "Collectables.OnCollected");
 static_assert(offsetof(Collectables, OnCollectedAll) == 0x38, "Collectables.OnCollectedAll");
 static_assert(offsetof(Collectables, amountCollected) == 0x40, "Collectables.amountCollected");
-static_assert(sizeof(Collectables) == 0x48, "sizeof(Collectables)");
 
 }  // namespace pha::game

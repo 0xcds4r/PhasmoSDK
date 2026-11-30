@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Data_Common_SchemaInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    ::pha::il2cpp::Il2CppString* typeName;  // 0x18
-    ::pha::game::System_Type* type;  // 0x20
+#pragma pack(push, 1)
+struct System_Data_Common_SchemaInfo {
+    Il2CppString* name;  // 0x0
+    Il2CppString* typeName;  // 0x8
+    Il2CppObject* type;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.SchemaInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_SchemaInfo) == 0x28, "sizeof(System_Data_Common_SchemaInfo)");
+static_assert(offsetof(System_Data_Common_SchemaInfo, name) == 0x0, "System_Data_Common_SchemaInfo.name");
+static_assert(offsetof(System_Data_Common_SchemaInfo, typeName) == 0x8, "System_Data_Common_SchemaInfo.typeName");
+static_assert(offsetof(System_Data_Common_SchemaInfo, type) == 0x10, "System_Data_Common_SchemaInfo.type");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,70 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_LookAtIK;
-
-struct alignas(8) RootMotion_FinalIK_InteractionLookAt : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::RootMotion_FinalIK_LookAtIK* ik;  // 0x10
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_InteractionLookAt : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* ik;  // 0x10
     float lerpSpeed;  // 0x18
     float weightSpeed;  // 0x1c
     bool isPaused;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::unity::Transform* lookAtTarget;  // 0x28
+    Il2CppObject* lookAtTarget;  // 0x28
     float stopLookTime;  // 0x30
     float weight;  // 0x34
     bool firstFBBIKSolve;  // 0x38
-    uint8_t _tail_0x39[0x7];
+    uint8_t _pad_0x39[0x3];
+    Il2CppObject* ikPosLocal;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.InteractionLookAt");
+        return klass;
+    }
+    void Look(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Look", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnFixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SolveSpine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveSpine", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SolveHead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveHead", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_InteractionLookAt) == 0x40, "sizeof(RootMotion_FinalIK_InteractionLookAt)");
+static_assert(offsetof(RootMotion_FinalIK_InteractionLookAt, ik) == 0x10, "RootMotion_FinalIK_InteractionLookAt.ik");
+static_assert(offsetof(RootMotion_FinalIK_InteractionLookAt, lerpSpeed) == 0x18, "RootMotion_FinalIK_InteractionLookAt.lerpSpeed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionLookAt, weightSpeed) == 0x1c, "RootMotion_FinalIK_InteractionLookAt.weightSpeed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionLookAt, isPaused) == 0x20, "RootMotion_FinalIK_InteractionLookAt.isPaused");
+static_assert(offsetof(RootMotion_FinalIK_InteractionLookAt, lookAtTarget) == 0x28, "RootMotion_FinalIK_InteractionLookAt.lookAtTarget");
+static_assert(offsetof(RootMotion_FinalIK_InteractionLookAt, stopLookTime) == 0x30, "RootMotion_FinalIK_InteractionLookAt.stopLookTime");
+static_assert(offsetof(RootMotion_FinalIK_InteractionLookAt, weight) == 0x34, "RootMotion_FinalIK_InteractionLookAt.weight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionLookAt, firstFBBIKSolve) == 0x38, "RootMotion_FinalIK_InteractionLookAt.firstFBBIKSolve");
+static_assert(offsetof(RootMotion_FinalIK_InteractionLookAt, ikPosLocal) == 0x3c, "RootMotion_FinalIK_InteractionLookAt.ikPosLocal");
 
 }  // namespace pha::game

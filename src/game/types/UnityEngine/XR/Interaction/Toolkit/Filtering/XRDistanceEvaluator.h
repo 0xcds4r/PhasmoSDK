@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_XRDistanceEvaluator : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Filtering_XRDistanceEvaluator : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator {
     float m_MaxDistance;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Filtering.XRDistanceEvaluator");
+        return klass;
+    }
+    float get_maxDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float CalculateNormalizedScore(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateNormalizedScore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRDistanceEvaluator) == 0x38, "sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRDistanceEvaluator)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRDistanceEvaluator, m_MaxDistance) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRDistanceEvaluator.m_MaxDistance");
 
 }  // namespace pha::game

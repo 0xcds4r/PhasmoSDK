@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,13 +33,99 @@ struct FileBasedPrefsSaveFileModel_FloatItem;
 struct FileBasedPrefsSaveFileModel_IntItem;
 struct FileBasedPrefsSaveFileModel_StringItem;
 
-struct alignas(8) FileBasedPrefsSaveFileModel : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::FileBasedPrefsSaveFileModel_StringItem*>* StringData;  // 0x10
-    Il2CppArray<::pha::game::FileBasedPrefsSaveFileModel_IntItem*>* IntData;  // 0x18
-    Il2CppArray<::pha::game::FileBasedPrefsSaveFileModel_FloatItem*>* FloatData;  // 0x20
-    Il2CppArray<::pha::game::FileBasedPrefsSaveFileModel_BoolItem*>* BoolData;  // 0x28
+#pragma pack(push, 1)
+struct FileBasedPrefsSaveFileModel : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::FileBasedPrefsSaveFileModel_StringItem* StringData;  // 0x10
+    ::pha::game::FileBasedPrefsSaveFileModel_IntItem* IntData;  // 0x18
+    ::pha::game::FileBasedPrefsSaveFileModel_FloatItem* FloatData;  // 0x20
+    ::pha::game::FileBasedPrefsSaveFileModel_BoolItem* BoolData;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("FileBasedPrefsSaveFileModel");
+        return klass;
+    }
+    Il2CppObject* GetValueFromKey(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueFromKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void UpdateOrAddData(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateOrAddData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetValueForNewKey(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueForNewKey", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetValueForExistingKey(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueForExistingKey", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool HasKeyFromObject(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasKeyFromObject", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void DeleteKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DeleteString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DeleteInt(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteInt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DeleteFloat(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteFloat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DeleteBool(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteBool", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool HasKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(FileBasedPrefsSaveFileModel) == 0x30, "sizeof(FileBasedPrefsSaveFileModel)");
+static_assert(offsetof(FileBasedPrefsSaveFileModel, StringData) == 0x10, "FileBasedPrefsSaveFileModel.StringData");
+static_assert(offsetof(FileBasedPrefsSaveFileModel, IntData) == 0x18, "FileBasedPrefsSaveFileModel.IntData");
+static_assert(offsetof(FileBasedPrefsSaveFileModel, FloatData) == 0x20, "FileBasedPrefsSaveFileModel.FloatData");
+static_assert(offsetof(FileBasedPrefsSaveFileModel, BoolData) == 0x28, "FileBasedPrefsSaveFileModel.BoolData");
 
 }  // namespace pha::game

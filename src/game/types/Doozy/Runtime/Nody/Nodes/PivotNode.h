@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityAction_PivotNode_Orientation_;
-
-struct alignas(8) Doozy_Runtime_Nody_Nodes_PivotNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
-    int32_t PivotOrientation;  // 0xb0
-    uint8_t _pad_0xb4[0x4];
-    ::pha::game::UnityEngine_Events_UnityAction_PivotNode_Orientation_* _onOrientationChanged_k__BackingField;  // 0xb8
+#pragma pack(push, 1)
+struct Doozy_Runtime_Nody_Nodes_PivotNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
+    uint8_t _pad_0x78[0x38];
+    Il2CppObject* PivotOrientation;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Nody.Nodes.PivotNode");
+        return klass;
+    }
+    void set_pivotOrientation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pivotOrientation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::PivotNode_u__d28__d36__d2a__d38__d29__d37__d1d__d1e__d2a_ get_pivotOrientation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pivotOrientation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PivotNode_u__d28__d36__d2a__d38__d29__d37__d1d__d1e__d2a_>(this);
+    }
+    void set_onOrientationChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onOrientationChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onOrientationChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onOrientationChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Nody_Nodes_PivotNode) == 0xc0, "sizeof(Doozy_Runtime_Nody_Nodes_PivotNode)");
+static_assert(offsetof(Doozy_Runtime_Nody_Nodes_PivotNode, PivotOrientation) == 0xb0, "Doozy_Runtime_Nody_Nodes_PivotNode.PivotOrientation");
 
 }  // namespace pha::game

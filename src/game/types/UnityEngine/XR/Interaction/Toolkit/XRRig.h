@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,149 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRRig : ::pha::game::Unity_XR_CoreUtils_XROrigin {
-    ::pha::unity::GameObject* m_CameraGameObject;  // 0x58
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_XRRig : ::pha::game::Unity_XR_CoreUtils_XROrigin {
+    Il2CppObject* m_CameraGameObject;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.XRRig");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_rig() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rig", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rig(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rig", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_cameraGameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cameraGameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_cameraGameObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cameraGameObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_cameraFloorOffsetObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cameraFloorOffsetObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_cameraFloorOffsetObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cameraFloorOffsetObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::XROrigin_TrackingOriginMode get_requestedTrackingOriginMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_requestedTrackingOriginMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XROrigin_TrackingOriginMode>(this);
+    }
+    void set_requestedTrackingOriginMode(::pha::game::XROrigin_TrackingOriginMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_requestedTrackingOriginMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_cameraYOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cameraYOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_cameraYOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cameraYOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_currentTrackingOriginMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentTrackingOriginMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rigInCameraSpacePos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rigInCameraSpacePos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_cameraInRigSpacePos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cameraInRigSpacePos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_cameraInRigSpaceHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cameraInRigSpaceHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool RotateAroundCameraUsingRigUp(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateAroundCameraUsingRigUp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool MatchRigUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchRigUp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool MatchRigUpCameraForward(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchRigUpCameraForward", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool MatchRigUpRigForward(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchRigUpRigForward", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRRig) == 0x60, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRRig)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRRig, m_CameraGameObject) == 0x58, "UnityEngine_XR_Interaction_Toolkit_XRRig.m_CameraGameObject");
 
 }  // namespace pha::game

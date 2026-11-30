@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_PhotonTransformViewScaleModel;
-
-struct alignas(8) Photon_Pun_PhotonTransformViewScaleControl : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Photon_Pun_PhotonTransformViewScaleModel* m_Model;  // 0x10
-    ::pha::unity::Vector3 m_NetworkScale;  // 0x18
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct Photon_Pun_PhotonTransformViewScaleControl : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Model;  // 0x10
+    Il2CppObject* m_NetworkScale;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.PhotonTransformViewScaleControl");
+        return klass;
+    }
+    Il2CppObject* GetNetworkScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNetworkScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScale", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnPhotonSerializeView(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPhotonSerializeView", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_PhotonTransformViewScaleControl) == 0x28, "sizeof(Photon_Pun_PhotonTransformViewScaleControl)");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewScaleControl, m_Model) == 0x10, "Photon_Pun_PhotonTransformViewScaleControl.m_Model");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewScaleControl, m_NetworkScale) == 0x18, "Photon_Pun_PhotonTransformViewScaleControl.m_NetworkScale");
 
 }  // namespace pha::game

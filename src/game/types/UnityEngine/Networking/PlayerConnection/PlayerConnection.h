@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,147 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_int_;
-struct UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents;
-
-struct alignas(8) UnityEngine_Networking_PlayerConnection_PlayerConnection : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents* m_PlayerEditorConnectionEvents;  // 0x18
-    ::pha::game::System_Collections_Generic_List_int_* m_connectedPlayers;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Networking_PlayerConnection_PlayerConnection : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* m_PlayerEditorConnectionEvents;  // 0x18
+    Il2CppObject* m_connectedPlayers;  // 0x20
     bool m_IsInitilized;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Networking.PlayerConnection.PlayerConnection");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_isConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isConnected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* CreateInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetConnectionNativeApi() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetConnectionNativeApi", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Register(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Unregister(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unregister", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RegisterConnection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterConnection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterDisconnection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDisconnection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterConnection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterConnection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterDisconnection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDisconnection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Send(Il2CppObject* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool TrySend(Il2CppObject* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySend", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool BlockUntilRecvMsg(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlockUntilRecvMsg", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void DisconnectAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisconnectAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void MessageCallbackInternal(Il2CppObject* a0, uint64_t a1, uint64_t a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MessageCallbackInternal", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void ConnectedCallbackInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectedCallbackInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DisconnectedCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisconnectedCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Networking_PlayerConnection_PlayerConnection) == 0x30, "sizeof(UnityEngine_Networking_PlayerConnection_PlayerConnection)");
+static_assert(offsetof(UnityEngine_Networking_PlayerConnection_PlayerConnection, m_PlayerEditorConnectionEvents) == 0x18, "UnityEngine_Networking_PlayerConnection_PlayerConnection.m_PlayerEditorConnectionEvents");
+static_assert(offsetof(UnityEngine_Networking_PlayerConnection_PlayerConnection, m_connectedPlayers) == 0x20, "UnityEngine_Networking_PlayerConnection_PlayerConnection.m_connectedPlayers");
+static_assert(offsetof(UnityEngine_Networking_PlayerConnection_PlayerConnection, m_IsInitilized) == 0x28, "UnityEngine_Networking_PlayerConnection_PlayerConnection.m_IsInitilized");
 
 }  // namespace pha::game

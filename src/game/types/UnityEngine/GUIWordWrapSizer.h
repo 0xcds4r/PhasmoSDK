@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_GUIContent;
-
-struct alignas(8) UnityEngine_GUIWordWrapSizer : ::pha::game::UnityEngine_GUILayoutEntry {
-    ::pha::game::UnityEngine_GUIContent* m_Content;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_GUIWordWrapSizer : ::pha::game::UnityEngine_GUILayoutEntry {
+    Il2CppObject* m_Content;  // 0x48
     float m_ForcedMinHeight;  // 0x50
     float m_ForcedMaxHeight;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GUIWordWrapSizer");
+        return klass;
+    }
+    void CalcWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcWidth", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalcHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcHeight", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GUIWordWrapSizer) == 0x58, "sizeof(UnityEngine_GUIWordWrapSizer)");
+static_assert(offsetof(UnityEngine_GUIWordWrapSizer, m_Content) == 0x48, "UnityEngine_GUIWordWrapSizer.m_Content");
+static_assert(offsetof(UnityEngine_GUIWordWrapSizer, m_ForcedMinHeight) == 0x50, "UnityEngine_GUIWordWrapSizer.m_ForcedMinHeight");
+static_assert(offsetof(UnityEngine_GUIWordWrapSizer, m_ForcedMaxHeight) == 0x54, "UnityEngine_GUIWordWrapSizer.m_ForcedMaxHeight");
 
 }  // namespace pha::game

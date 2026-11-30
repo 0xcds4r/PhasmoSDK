@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_NumericFieldDraggerUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_NumericFieldDraggerUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.NumericFieldDraggerUtility");
+        return klass;
+    }
+    static float Acceleration(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Acceleration", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float NiceDelta(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NiceDelta", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static double CalculateFloatDragSensitivity(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateFloatDragSensitivity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0);
+    }
+    static double CalculateFloatDragSensitivity(double a0, double a1, double a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateFloatDragSensitivity", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1, a2);
+    }
+    static int64_t CalculateIntDragSensitivity(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CalculateIntDragSensitivity", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static uint64_t CalculateIntDragSensitivity(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CalculateIntDragSensitivity", {"System.UInt64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static double CalculateIntDragSensitivity(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CalculateIntDragSensitivity", {"System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0);
+    }
+    static int64_t CalculateIntDragSensitivity(int64_t a0, int64_t a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateIntDragSensitivity", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_NumericFieldDraggerUtility) == 0x10, "sizeof(UnityEngine_NumericFieldDraggerUtility)");
+
 
 }  // namespace pha::game

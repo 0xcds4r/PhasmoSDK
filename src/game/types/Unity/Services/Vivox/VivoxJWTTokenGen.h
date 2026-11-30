@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Vivox_Mint_Apis_Default_DefaultApiClient;
-struct Unity_Services_Vivox_VivoxServiceInternal;
-
-struct alignas(8) Unity_Services_Vivox_VivoxJWTTokenGen : ::pha::game::Unity_Services_Vivox_VxTokenGen {
-    ::pha::game::Unity_Services_Vivox_VivoxServiceInternal* m_VivoxService;  // 0x10
-    ::pha::game::Unity_Services_Vivox_Mint_Apis_Default_DefaultApiClient* m_MintApiClient;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_VivoxJWTTokenGen : ::pha::game::Unity_Services_Vivox_VxTokenGen {
+    Il2CppObject* m_VivoxService;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.VivoxJWTTokenGen");
+        return klass;
+    }
+    Il2CppString* GetToken(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppString* a3, Il2CppString* a4, Il2CppString* a5, Il2CppString* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetToken", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    Il2CppObject* GetTokenAsync(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppString* a3, Il2CppString* a4, Il2CppString* a5, Il2CppString* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTokenAsync", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_VivoxJWTTokenGen) == 0x20, "sizeof(Unity_Services_Vivox_VivoxJWTTokenGen)");
+static_assert(offsetof(Unity_Services_Vivox_VivoxJWTTokenGen, m_VivoxService) == 0x10, "Unity_Services_Vivox_VivoxJWTTokenGen.m_VivoxService");
 
 }  // namespace pha::game

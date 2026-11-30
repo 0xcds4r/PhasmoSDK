@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,104 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-
-struct alignas(8) System_Net_Security_SslClientAuthenticationOptions : ::pha::il2cpp::Il2CppObject {
-    int32_t _encryptionPolicy;  // 0x10
-    int32_t _checkCertificateRevocation;  // 0x14
-    int32_t _enabledSslProtocols;  // 0x18
-    bool _allowRenegotiation;  // 0x1c
-    uint8_t _pad_0x1d[0x3];
-    ::pha::il2cpp::Il2CppString* _TargetHost_k__BackingField;  // 0x20
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateCollection* _ClientCertificates_k__BackingField;  // 0x28
+#pragma pack(push, 1)
+struct System_Net_Security_SslClientAuthenticationOptions : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _encryptionPolicy;  // 0x10
+    Il2CppObject* _checkCertificateRevocation() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    Il2CppObject* _enabledSslProtocols;  // 0x18
+    bool _allowRenegotiation() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Security.SslClientAuthenticationOptions");
+        return klass;
+    }
+    bool get_AllowRenegotiation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowRenegotiation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_LocalCertificateSelectionCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalCertificateSelectionCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LocalCertificateSelectionCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LocalCertificateSelectionCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RemoteCertificateValidationCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RemoteCertificateValidationCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_TargetHost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetHost", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_TargetHost(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TargetHost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ClientCertificates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClientCertificates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ClientCertificates(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ClientCertificates", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_CertificateRevocationCheckMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CertificateRevocationCheckMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_EncryptionPolicy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EncryptionPolicy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_EnabledSslProtocols() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnabledSslProtocols", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_EnabledSslProtocols(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnabledSslProtocols", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Security_SslClientAuthenticationOptions) == 0x30, "sizeof(System_Net_Security_SslClientAuthenticationOptions)");
+static_assert(offsetof(System_Net_Security_SslClientAuthenticationOptions, _encryptionPolicy) == 0x10, "System_Net_Security_SslClientAuthenticationOptions._encryptionPolicy");
+static_assert(offsetof(System_Net_Security_SslClientAuthenticationOptions, _enabledSslProtocols) == 0x18, "System_Net_Security_SslClientAuthenticationOptions._enabledSslProtocols");
 
 }  // namespace pha::game

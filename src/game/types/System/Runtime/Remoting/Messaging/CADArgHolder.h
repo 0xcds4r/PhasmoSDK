@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_Messaging_CADArgHolder : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_CADArgHolder : ::pha::il2cpp::Il2CppObject {
     int32_t index;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.CADArgHolder");
+        return klass;
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_CADArgHolder) == 0x18, "sizeof(System_Runtime_Remoting_Messaging_CADArgHolder)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_CADArgHolder, index) == 0x10, "System_Runtime_Remoting_Messaging_CADArgHolder.index");
 
 }  // namespace pha::game

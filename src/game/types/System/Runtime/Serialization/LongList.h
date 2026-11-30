@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_LongList : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<int64_t>* m_values;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_LongList : ::pha::il2cpp::Il2CppObject {
+    int64_t m_values;  // 0x10
     int32_t m_count;  // 0x18
     int32_t m_totalItems;  // 0x1c
     int32_t m_currentItem;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.LongList");
+        return klass;
+    }
+    void Add(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void StartEnumeration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartEnumeration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int64_t get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    bool RemoveElement(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void EnlargeArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnlargeArray", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_LongList) == 0x28, "sizeof(System_Runtime_Serialization_LongList)");
+static_assert(offsetof(System_Runtime_Serialization_LongList, m_values) == 0x10, "System_Runtime_Serialization_LongList.m_values");
+static_assert(offsetof(System_Runtime_Serialization_LongList, m_count) == 0x18, "System_Runtime_Serialization_LongList.m_count");
+static_assert(offsetof(System_Runtime_Serialization_LongList, m_totalItems) == 0x1c, "System_Runtime_Serialization_LongList.m_totalItems");
+static_assert(offsetof(System_Runtime_Serialization_LongList, m_currentItem) == 0x20, "System_Runtime_Serialization_LongList.m_currentItem");
 
 }  // namespace pha::game

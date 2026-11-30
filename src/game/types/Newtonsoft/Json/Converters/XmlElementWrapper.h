@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlElement;
-
-struct alignas(8) Newtonsoft_Json_Converters_XmlElementWrapper : ::pha::game::Newtonsoft_Json_Converters_XmlNodeWrapper {
-    ::pha::game::System_Xml_XmlElement* _element;  // 0x28
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_XmlElementWrapper : ::pha::game::Newtonsoft_Json_Converters_XmlNodeWrapper {
+    Il2CppObject* _element;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.XmlElementWrapper");
+        return klass;
+    }
+    void SetAttributeNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAttributeNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetPrefixOfNamespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrefixOfNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool get_IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Converters_XmlElementWrapper) == 0x30, "sizeof(Newtonsoft_Json_Converters_XmlElementWrapper)");
+static_assert(offsetof(Newtonsoft_Json_Converters_XmlElementWrapper, _element) == 0x28, "Newtonsoft_Json_Converters_XmlElementWrapper._element");
 
 }  // namespace pha::game

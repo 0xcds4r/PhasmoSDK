@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_UtilityScripts_TabViewManager_Tab;
-struct Photon_Pun_UtilityScripts_TabViewManager_TabChangeEvent;
-struct System_Collections_Generic_Dictionary_Toggle__TabViewManager_Tab_;
-struct UnityEngine_UI_ToggleGroup;
+struct TabViewManager_Tab;
+struct TabViewManager_TabChangeEvent;
 
-struct alignas(8) Photon_Pun_UtilityScripts_TabViewManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_ToggleGroup* ToggleGroup;  // 0x20
-    Il2CppArray<::pha::game::Photon_Pun_UtilityScripts_TabViewManager_Tab*>* Tabs;  // 0x28
-    ::pha::game::Photon_Pun_UtilityScripts_TabViewManager_TabChangeEvent* OnTabChanged;  // 0x30
-    ::pha::game::Photon_Pun_UtilityScripts_TabViewManager_Tab* CurrentTab;  // 0x38
-    ::pha::game::System_Collections_Generic_Dictionary_Toggle__TabViewManager_Tab_* Tab_lut;  // 0x40
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_TabViewManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ToggleGroup;  // 0x20
+    ::pha::game::TabViewManager_Tab* Tabs;  // 0x28
+    ::pha::game::TabViewManager_TabChangeEvent* OnTabChanged;  // 0x30
+    ::pha::game::TabViewManager_Tab* CurrentTab;  // 0x38
+    Il2CppObject* Tab_lut;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.TabViewManager");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SelectTab(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectTab", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTabSelected(::pha::game::TabViewManager_Tab* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTabSelected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_TabViewManager) == 0x48, "sizeof(Photon_Pun_UtilityScripts_TabViewManager)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_TabViewManager, ToggleGroup) == 0x20, "Photon_Pun_UtilityScripts_TabViewManager.ToggleGroup");
+static_assert(offsetof(Photon_Pun_UtilityScripts_TabViewManager, Tabs) == 0x28, "Photon_Pun_UtilityScripts_TabViewManager.Tabs");
+static_assert(offsetof(Photon_Pun_UtilityScripts_TabViewManager, OnTabChanged) == 0x30, "Photon_Pun_UtilityScripts_TabViewManager.OnTabChanged");
+static_assert(offsetof(Photon_Pun_UtilityScripts_TabViewManager, CurrentTab) == 0x38, "Photon_Pun_UtilityScripts_TabViewManager.CurrentTab");
+static_assert(offsetof(Photon_Pun_UtilityScripts_TabViewManager, Tab_lut) == 0x40, "Photon_Pun_UtilityScripts_TabViewManager.Tab_lut");
 
 }  // namespace pha::game

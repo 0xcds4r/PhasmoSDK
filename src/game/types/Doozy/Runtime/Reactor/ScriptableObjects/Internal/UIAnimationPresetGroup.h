@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_PresetCategory_;
-struct System_Collections_Generic_List_UIAnimationPreset_;
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup : ::pha::il2cpp::Il2CppObject {
-    int32_t GroupAnimationType;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Collections_Generic_List_UIAnimationPreset_* Presets;  // 0x18
-    ::pha::game::System_Collections_Generic_List_string_* CategoryNames;  // 0x20
-    ::pha::game::System_Collections_Generic_List_PresetCategory_* PresetCategories;  // 0x28
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* GroupAnimationType;  // 0x10
+    Il2CppObject* Presets;  // 0x18
+    Il2CppObject* CategoryNames;  // 0x20
+    Il2CppObject* PresetCategories;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.ScriptableObjects.Internal.UIAnimationPresetGroup");
+        return klass;
+    }
+    Il2CppObject* get_presets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_presets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppString* get_defaultCategoryName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultCategoryName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_defaultPresetName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultPresetName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    Il2CppObject* get_presetCategories() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_presetCategories", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_categoryNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_categoryNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup) == 0x30, "sizeof(Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup)");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup, GroupAnimationType) == 0x10, "Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup.GroupAnimationType");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup, Presets) == 0x18, "Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup.Presets");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup, CategoryNames) == 0x20, "Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup.CategoryNames");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup, PresetCategories) == 0x28, "Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup.PresetCategories");
 
 }  // namespace pha::game

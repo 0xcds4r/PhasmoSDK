@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,344 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ThrowHelper : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_ThrowHelper : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ThrowHelper");
+        return klass;
+    }
+    static void ThrowArgumentNullException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowArgumentNullException", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* CreateArgumentNullException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateArgumentNullException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void ThrowArrayTypeMismatchException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowArrayTypeMismatchException", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* CreateArrayTypeMismatchException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateArrayTypeMismatchException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ThrowArgumentException_DestinationTooShort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowArgumentException_DestinationTooShort", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* CreateArgumentException_DestinationTooShort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateArgumentException_DestinationTooShort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ThrowIndexOutOfRangeException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIndexOutOfRangeException", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* CreateIndexOutOfRangeException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateIndexOutOfRangeException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ThrowArgumentOutOfRangeException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowArgumentOutOfRangeException", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* CreateArgumentOutOfRangeException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateArgumentOutOfRangeException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ThrowArgumentOutOfRangeException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowArgumentOutOfRangeException", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* CreateArgumentOutOfRangeException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateArgumentOutOfRangeException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void ThrowObjectDisposedException_ArrayMemoryPoolBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowObjectDisposedException_ArrayMemoryPoolBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* CreateObjectDisposedException_ArrayMemoryPoolBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateObjectDisposedException_ArrayMemoryPoolBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ThrowNotSupportedException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowNotSupportedException", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* CreateThrowNotSupportedException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateThrowNotSupportedException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ThrowWrongKeyTypeArgumentException(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowWrongKeyTypeArgumentException", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ThrowWrongValueTypeArgumentException(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowWrongValueTypeArgumentException", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ThrowArgumentException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowArgumentException", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ThrowArgumentException(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowArgumentException", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ThrowArgumentOutOfRangeException(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowArgumentOutOfRangeException", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ThrowInvalidOperationException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowInvalidOperationException", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ThrowSerializationException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowSerializationException", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ThrowNotSupportedException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowNotSupportedException", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThrowInvalidOperationException_InvalidOperation_EnumOpCantHappen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowInvalidOperationException_InvalidOperation_EnumOpCantHappen", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThrowInvalidOperationException_InvalidOperation_EnumNotStarted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowInvalidOperationException_InvalidOperation_EnumNotStarted", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThrowInvalidOperationException_InvalidOperation_EnumEnded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowInvalidOperationException_InvalidOperation_EnumEnded", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThrowInvalidOperationException_InvalidOperation_NoValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowInvalidOperationException_InvalidOperation_NoValue", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThrowArgumentOutOfRange_IndexException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowArgumentOutOfRange_IndexException", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThrowIndexArgumentOutOfRange_NeedNonNegNumException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIndexArgumentOutOfRange_NeedNonNegNumException", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThrowArgumentException_Argument_InvalidArrayType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowArgumentException_Argument_InvalidArrayType", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* GetAddingDuplicateWithKeyArgumentException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAddingDuplicateWithKeyArgumentException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void ThrowAddingDuplicateWithKeyArgumentException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowAddingDuplicateWithKeyArgumentException", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetKeyNotFoundException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyNotFoundException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void ThrowKeyNotFoundException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowKeyNotFoundException", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ThrowInvalidTypeWithPointersNotSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowInvalidTypeWithPointersNotSupported", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ThrowInvalidOperationException_ConcurrentOperationsNotSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowInvalidOperationException_ConcurrentOperationsNotSupported", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* GetInvalidOperationException(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInvalidOperationException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void ThrowArraySegmentCtorValidationFailedExceptions(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowArraySegmentCtorValidationFailedExceptions", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* GetArraySegmentCtorValidationFailedException(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArraySegmentCtorValidationFailedException", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetArgumentException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArgumentException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetArgumentNullException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArgumentNullException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* GetArgumentName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArgumentName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void ThrowStartIndexArgumentOutOfRange_ArgumentOutOfRange_Index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowStartIndexArgumentOutOfRange_ArgumentOutOfRange_Index", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThrowCountArgumentOutOfRange_ArgumentOutOfRange_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowCountArgumentOutOfRange_ArgumentOutOfRange_Count", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppString* GetResourceName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResourceName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ThrowHelper) == 0x10, "sizeof(System_ThrowHelper)");
+
 
 }  // namespace pha::game

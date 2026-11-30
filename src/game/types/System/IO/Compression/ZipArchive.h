@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__ZipArchiveEntry_;
-struct System_Collections_Generic_List_ZipArchiveEntry_;
-struct System_Collections_ObjectModel_ReadOnlyCollection_ZipArchiveEntry_;
-struct System_IO_BinaryReader;
-struct System_IO_Compression_ZipArchiveEntry;
-struct System_IO_Stream;
-struct System_Text_Encoding;
+struct Stream;
 
-struct alignas(8) System_IO_Compression_ZipArchive : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_Stream* _archiveStream;  // 0x10
-    ::pha::game::System_IO_Compression_ZipArchiveEntry* _archiveStreamOwner;  // 0x18
-    ::pha::game::System_IO_BinaryReader* _archiveReader;  // 0x20
-    int32_t _mode;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Collections_Generic_List_ZipArchiveEntry_* _entries;  // 0x30
-    ::pha::game::System_Collections_ObjectModel_ReadOnlyCollection_ZipArchiveEntry_* _entriesCollection;  // 0x38
-    ::pha::game::System_Collections_Generic_Dictionary_string__ZipArchiveEntry_* _entriesDictionary;  // 0x40
+#pragma pack(push, 1)
+struct System_IO_Compression_ZipArchive : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::Stream* _archiveStream;  // 0x10
+    Il2CppObject* _archiveStreamOwner;  // 0x18
+    Il2CppObject* _archiveReader;  // 0x20
+    Il2CppObject* _mode;  // 0x28
+    Il2CppObject* _entries;  // 0x30
+    Il2CppObject* _entriesCollection;  // 0x38
+    Il2CppObject* _entriesDictionary;  // 0x40
     bool _readEntries;  // 0x48
     bool _leaveOpen;  // 0x49
     uint8_t _pad_0x4a[0x6];
@@ -52,11 +47,172 @@ struct alignas(8) System_IO_Compression_ZipArchive : ::pha::il2cpp::Il2CppObject
     uint8_t _pad_0x59[0x3];
     uint32_t _numberOfThisDisk;  // 0x5c
     int64_t _expectedNumberOfEntries;  // 0x60
-    ::pha::game::System_IO_Stream* _backingStream;  // 0x68
-    Il2CppArray<uint8_t>* _archiveComment;  // 0x70
-    ::pha::game::System_Text_Encoding* _entryNameEncoding;  // 0x78
+    ::pha::game::Stream* _backingStream;  // 0x68
+    uint8_t _archiveComment;  // 0x70
+    uint8_t _pad_0x71[0x7];
+    Il2CppObject* _entryNameEncoding;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.ZipArchive");
+        return klass;
+    }
+    Il2CppObject* get_Entries() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Entries", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Mode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Mode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_ArchiveReader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ArchiveReader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::Stream* get_ArchiveStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ArchiveStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    uint32_t get_NumberOfThisDisk() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NumberOfThisDisk", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    Il2CppObject* get_EntryNameEncoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EntryNameEncoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_EntryNameEncoding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EntryNameEncoding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddEntry(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddEntry", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReleaseArchiveStream(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseArchiveStream", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveEntry(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveEntry", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ThrowIfDisposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfDisposed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CloseStreams() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseStreams", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnsureCentralDirectoryRead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureCentralDirectoryRead", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Init(::pha::game::Stream* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ReadCentralDirectory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCentralDirectory", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadEndOfCentralDirectory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadEndOfCentralDirectory", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFile", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteArchiveEpilogue(int64_t a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteArchiveEpilogue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_ZipArchive) == 0x80, "sizeof(System_IO_Compression_ZipArchive)");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _archiveStream) == 0x10, "System_IO_Compression_ZipArchive._archiveStream");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _archiveStreamOwner) == 0x18, "System_IO_Compression_ZipArchive._archiveStreamOwner");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _archiveReader) == 0x20, "System_IO_Compression_ZipArchive._archiveReader");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _mode) == 0x28, "System_IO_Compression_ZipArchive._mode");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _entries) == 0x30, "System_IO_Compression_ZipArchive._entries");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _entriesCollection) == 0x38, "System_IO_Compression_ZipArchive._entriesCollection");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _entriesDictionary) == 0x40, "System_IO_Compression_ZipArchive._entriesDictionary");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _readEntries) == 0x48, "System_IO_Compression_ZipArchive._readEntries");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _leaveOpen) == 0x49, "System_IO_Compression_ZipArchive._leaveOpen");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _centralDirectoryStart) == 0x50, "System_IO_Compression_ZipArchive._centralDirectoryStart");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _isDisposed) == 0x58, "System_IO_Compression_ZipArchive._isDisposed");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _numberOfThisDisk) == 0x5c, "System_IO_Compression_ZipArchive._numberOfThisDisk");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _expectedNumberOfEntries) == 0x60, "System_IO_Compression_ZipArchive._expectedNumberOfEntries");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _backingStream) == 0x68, "System_IO_Compression_ZipArchive._backingStream");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _archiveComment) == 0x70, "System_IO_Compression_ZipArchive._archiveComment");
+static_assert(offsetof(System_IO_Compression_ZipArchive, _entryNameEncoding) == 0x78, "System_IO_Compression_ZipArchive._entryNameEncoding");
 
 }  // namespace pha::game

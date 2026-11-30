@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Timeline_RuntimeClipBase : ::pha::game::UnityEngine_Timeline_RuntimeElement {
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_RuntimeClipBase : ::pha::game::UnityEngine_Timeline_RuntimeElement {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.RuntimeClipBase");
+        return klass;
+    }
+    double get_start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    int64_t get_intervalStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intervalStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_intervalEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intervalEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_RuntimeClipBase) == 0x18, "sizeof(UnityEngine_Timeline_RuntimeClipBase)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_UnhandledExceptionEventArgs : ::pha::game::System_EventArgs {
+#pragma pack(push, 1)
+struct System_UnhandledExceptionEventArgs : ::pha::game::System_EventArgs {
     Il2CppObject* _exception;  // 0x10
     bool _isTerminating;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.UnhandledExceptionEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_ExceptionObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExceptionObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsTerminating() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsTerminating", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_UnhandledExceptionEventArgs) == 0x20, "sizeof(System_UnhandledExceptionEventArgs)");
+static_assert(offsetof(System_UnhandledExceptionEventArgs, _exception) == 0x10, "System_UnhandledExceptionEventArgs._exception");
+static_assert(offsetof(System_UnhandledExceptionEventArgs, _isTerminating) == 0x18, "System_UnhandledExceptionEventArgs._isTerminating");
 
 }  // namespace pha::game

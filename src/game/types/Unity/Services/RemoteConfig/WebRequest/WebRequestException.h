@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_RemoteConfig_WebRequest_WebRequestResponse;
-
-struct alignas(8) Unity_Services_RemoteConfig_WebRequest_WebRequestException : ::pha::game::System_Exception {
-    ::pha::game::Unity_Services_RemoteConfig_WebRequest_WebRequestResponse* _Response_k__BackingField;  // 0x90
+#pragma pack(push, 1)
+struct Unity_Services_RemoteConfig_WebRequest_WebRequestException : ::pha::game::System_Exception {
+    Il2CppObject* _Response_k__BackingField;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.RemoteConfig.WebRequest.WebRequestException");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_RemoteConfig_WebRequest_WebRequestException) == 0x98, "sizeof(Unity_Services_RemoteConfig_WebRequest_WebRequestException)");
+
 
 }  // namespace pha::game

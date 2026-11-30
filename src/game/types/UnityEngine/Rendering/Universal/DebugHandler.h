@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/RenderTargetIdentifier.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,26 +28,269 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_HDRDebugViewPass;
-struct UnityEngine_Rendering_Universal_UniversalRenderPipelineDebugDisplaySettings;
+struct DebugHandler_DebugFinalValidationPassData;
+struct DebugHandler_DebugSetupPassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_DebugHandler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Material* m_ReplacementMaterial;  // 0x10
-    ::pha::game::UnityEngine_Material* m_HDRDebugViewMaterial;  // 0x18
-    ::pha::game::UnityEngine_Rendering_Universal_HDRDebugViewPass* m_HDRDebugViewPass;  // 0x20
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_DebugScreenColorHandle;  // 0x28
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_DebugScreenDepthHandle;  // 0x30
-    bool m_HasDebugRenderTarget;  // 0x38
-    bool m_DebugRenderTargetSupportsStereo;  // 0x39
-    uint8_t _pad_0x3a[0x2];
-    ::pha::unity::Vector4 m_DebugRenderTargetPixelRect;  // 0x3c
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_Rendering_RenderTargetIdentifier m_DebugRenderTargetIdentifier;  // 0x50
-    ::pha::game::UnityEngine_Rendering_Universal_UniversalRenderPipelineDebugDisplaySettings* m_DebugDisplaySettings;  // 0x78
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DebugHandler : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::DebugHandler_DebugSetupPassData* s_DebugSetupPassData;  // 0x10
+    ::pha::game::DebugHandler_DebugFinalValidationPassData* s_DebugFinalValidationPassData;  // 0x18
+    Il2CppObject* m_ReplacementMaterial;  // 0x20
+    Il2CppObject* m_HDRDebugViewMaterial;  // 0x28
+    Il2CppObject* m_HDRDebugViewPass;  // 0x30
+    Il2CppObject* m_DebugScreenColorHandle;  // 0x38
+    Il2CppObject* m_DebugScreenDepthHandle;  // 0x40
+    Il2CppObject* m_RuntimeTextures;  // 0x48
+    bool m_HasDebugRenderTarget;  // 0x50
+    bool m_DebugRenderTargetSupportsStereo;  // 0x51
+    uint8_t _pad_0x52[0x2];
+    Il2CppObject* m_DebugRenderTargetPixelRect;  // 0x54
+    uint8_t _pad_0x5c[0x8];
+    Il2CppObject* m_DebugRenderTargetRangeRemap;  // 0x64
+    uint8_t _pad_0x6c[0xc];
+    Il2CppObject* m_DebugRenderTarget;  // 0x78
+    Il2CppObject* m_DebugFontTexture;  // 0x80
+    Il2CppObject* m_debugDisplayConstant;  // 0x88
+    Il2CppObject* m_DebugDisplaySettings;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DebugHandler");
+        return klass;
+    }
+    Il2CppObject* get_LightingSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LightingSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_MaterialSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaterialSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RenderingSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RenderingSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_AreAnySettingsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AreAnySettingsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsPostProcessingAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPostProcessingAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsLightingActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLightingActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsActiveModeUnsupportedForDeferred() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsActiveModeUnsupportedForDeferred", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool TryGetScreenClearColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetScreenClearColor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_ReplacementMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReplacementMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DebugDisplaySettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DebugDisplaySettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DebugScreenColorHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DebugScreenColorHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DebugScreenDepthHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DebugScreenDepthHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_hdrDebugViewPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hdrDebugViewPass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool HDRDebugViewIsActive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HDRDebugViewIsActive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool WriteToDebugScreenTexture(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteToDebugScreenTexture", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_IsScreenClearNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsScreenClearNeeded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsRenderPassSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRenderPassSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_stpDebugViewIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stpDebugViewIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsActiveForCamera(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActiveForCamera", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryGetFullscreenDebugMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFullscreenDebugMode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryGetFullscreenDebugMode(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFullscreenDebugMode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static void ConfigureColorDescriptorForDebugScreen(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureColorDescriptorForDebugScreen", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ConfigureDepthDescriptorForDebugScreen(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureDepthDescriptorForDebugScreen", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    void SetupShaderProperties(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupShaderProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetDebugRenderTarget(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDebugRenderTarget", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void ResetDebugRenderTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetDebugRenderTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::DebugHandler_DebugFinalValidationPassData* InitDebugFinalValidationPassData(::pha::game::DebugHandler_DebugFinalValidationPassData* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitDebugFinalValidationPassData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DebugHandler_DebugFinalValidationPassData*>(this, a0, a1, a2);
+    }
+    static void UpdateShaderGlobalPropertiesForFinalValidationPass(Il2CppObject* a0, ::pha::game::DebugHandler_DebugFinalValidationPassData* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateShaderGlobalPropertiesForFinalValidationPass", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    ::pha::game::DebugHandler_DebugSetupPassData* InitDebugSetupPassData(::pha::game::DebugHandler_DebugSetupPassData* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitDebugSetupPassData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DebugHandler_DebugSetupPassData*>(this, a0, a1);
+    }
+    void Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DebugHandler) == 0x80, "sizeof(UnityEngine_Rendering_Universal_DebugHandler)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, s_DebugSetupPassData) == 0x10, "UnityEngine_Rendering_Universal_DebugHandler.s_DebugSetupPassData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, s_DebugFinalValidationPassData) == 0x18, "UnityEngine_Rendering_Universal_DebugHandler.s_DebugFinalValidationPassData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_ReplacementMaterial) == 0x20, "UnityEngine_Rendering_Universal_DebugHandler.m_ReplacementMaterial");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_HDRDebugViewMaterial) == 0x28, "UnityEngine_Rendering_Universal_DebugHandler.m_HDRDebugViewMaterial");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_HDRDebugViewPass) == 0x30, "UnityEngine_Rendering_Universal_DebugHandler.m_HDRDebugViewPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_DebugScreenColorHandle) == 0x38, "UnityEngine_Rendering_Universal_DebugHandler.m_DebugScreenColorHandle");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_DebugScreenDepthHandle) == 0x40, "UnityEngine_Rendering_Universal_DebugHandler.m_DebugScreenDepthHandle");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_RuntimeTextures) == 0x48, "UnityEngine_Rendering_Universal_DebugHandler.m_RuntimeTextures");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_HasDebugRenderTarget) == 0x50, "UnityEngine_Rendering_Universal_DebugHandler.m_HasDebugRenderTarget");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_DebugRenderTargetSupportsStereo) == 0x51, "UnityEngine_Rendering_Universal_DebugHandler.m_DebugRenderTargetSupportsStereo");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_DebugRenderTargetPixelRect) == 0x54, "UnityEngine_Rendering_Universal_DebugHandler.m_DebugRenderTargetPixelRect");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_DebugRenderTargetRangeRemap) == 0x64, "UnityEngine_Rendering_Universal_DebugHandler.m_DebugRenderTargetRangeRemap");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_DebugRenderTarget) == 0x78, "UnityEngine_Rendering_Universal_DebugHandler.m_DebugRenderTarget");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_DebugFontTexture) == 0x80, "UnityEngine_Rendering_Universal_DebugHandler.m_DebugFontTexture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_debugDisplayConstant) == 0x88, "UnityEngine_Rendering_Universal_DebugHandler.m_debugDisplayConstant");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugHandler, m_DebugDisplaySettings) == 0x90, "UnityEngine_Rendering_Universal_DebugHandler.m_DebugDisplaySettings");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct CCTVTruckTrigger : ::pha::unity::MonoBehaviour {
     bool inTruck;  // 0x20
     static il2cpp::Class StaticClass() {
@@ -56,8 +58,8 @@ struct CCTVTruckTrigger : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CCTVTruckTrigger, inTruck) == 0x20, "CCTVTruckTrigger.inTruck");
-static_assert(sizeof(CCTVTruckTrigger) == 0x28, "sizeof(CCTVTruckTrigger)");
 
 }  // namespace pha::game

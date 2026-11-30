@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/CameraProperties.h"
-#include "game/types/UnityEngine/Rendering/LODParameters.h"
-#include "game/types/UnityEngine/Rendering/ScriptableCullingParameters/_m_CullingPlanes_e__FixedBuffer.h"
-#include "game/types/UnityEngine/Rendering/ScriptableCullingParameters/_m_LayerFarCullDistances_e__FixedBuffer.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,39 +28,182 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_ScriptableCullingParameters {
-    int32_t m_IsOrthographic;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::UnityEngine_Rendering_LODParameters m_LODParameters;  // 0x8
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_Rendering_ScriptableCullingParameters__m_CullingPlanes_e__FixedBuffer m_CullingPlanes;  // 0x28
-    uint8_t _pad_0x29[0x3];
-    int32_t m_CullingPlaneCount;  // 0x2c
-    uint32_t m_CullingMask;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    uint64_t m_SceneMask;  // 0x38
-    uint64_t m_ViewID;  // 0x40
-    ::pha::game::UnityEngine_Rendering_ScriptableCullingParameters__m_LayerFarCullDistances_e__FixedBuffer m_LayerFarCullDistances;  // 0x48
-    int32_t m_LayerCull;  // 0x4c
-    ::pha::unity::Matrix4x4 m_CullingMatrix;  // 0x50
-    ::pha::unity::Vector3 m_Origin;  // 0x90
-    float m_ShadowDistance;  // 0x9c
-    float m_ShadowNearPlaneOffset;  // 0xa0
-    int32_t m_CullingOptions;  // 0xa4
-    int32_t m_ReflectionProbeSortingCriteria;  // 0xa8
-    uint8_t _pad_0xac[0x4];
-    ::pha::game::UnityEngine_Rendering_CameraProperties m_CameraProperties;  // 0xb0
-    float m_AccurateOcclusionThreshold;  // 0x368
-    int32_t m_MaximumPortalCullingJobs;  // 0x36c
-    ::pha::unity::Matrix4x4 m_StereoViewMatrix;  // 0x370
-    ::pha::unity::Matrix4x4 m_StereoProjectionMatrix;  // 0x3b0
-    float m_StereoSeparationDistance;  // 0x3f0
-    int32_t m_maximumVisibleLights;  // 0x3f4
-    bool m_ConservativeEnclosingSphere;  // 0x3f8
-    uint8_t _pad_0x3f9[0x3];
-    int32_t m_NumIterationsEnclosingSphere;  // 0x3fc
+    Il2CppObject* m_LODParameters;  // 0x0
+    uint8_t _pad_0x8[0x14];
+    Il2CppObject* m_CullingPlanes;  // 0x1c
+    uint8_t _pad_0x24[0x98];
+    int32_t m_CullingPlaneCount;  // 0xbc
+    uint32_t m_CullingMask;  // 0xc0
+    uint8_t _pad_0xc4[0x4];
+    uint64_t m_SceneMask;  // 0xc8
+    uint64_t m_ViewID;  // 0xd0
+    Il2CppObject* m_LayerFarCullDistances;  // 0xd8
+    uint8_t _pad_0xe0[0x78];
+    int32_t m_LayerCull;  // 0x158
+    Il2CppObject* m_CullingMatrix;  // 0x15c
+    uint8_t _pad_0x164[0x38];
+    Il2CppObject* m_Origin;  // 0x19c
+    uint8_t _pad_0x1a4[0x4];
+    float m_ShadowDistance;  // 0x1a8
+    float m_ShadowNearPlaneOffset;  // 0x1ac
+    Il2CppObject* m_CullingOptions;  // 0x1b0
+    Il2CppObject* m_ReflectionProbeSortingCriteria() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1b4, sizeof(value)); return value; }
+    Il2CppObject* m_CameraProperties;  // 0x1b8
+    uint8_t _pad_0x1c0[0x3dc];
+    float m_AccurateOcclusionThreshold;  // 0x59c
+    int32_t m_MaximumPortalCullingJobs;  // 0x5a0
+    Il2CppObject* m_StereoViewMatrix;  // 0x5a4
+    uint8_t _pad_0x5ac[0x38];
+    Il2CppObject* m_StereoProjectionMatrix;  // 0x5e4
+    uint8_t _pad_0x5ec[0x38];
+    float m_StereoSeparationDistance;  // 0x624
+    int32_t m_maximumVisibleLights;  // 0x628
+    bool m_ConservativeEnclosingSphere;  // 0x62c
+    uint8_t _pad_0x62d[0x3];
+    int32_t m_NumIterationsEnclosingSphere;  // 0x630
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ScriptableCullingParameters");
+        return klass;
+    }
+    void set_maximumVisibleLights(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maximumVisibleLights", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_conservativeEnclosingSphere(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_conservativeEnclosingSphere", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_numIterationsEnclosingSphere(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_numIterationsEnclosingSphere", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_cullingPlaneCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cullingPlaneCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_shadowDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_cullingOptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cullingOptions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_cullingOptions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cullingOptions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_reflectionProbeSortingCriteria(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_reflectionProbeSortingCriteria", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_stereoViewMatrix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stereoViewMatrix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_stereoProjectionMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stereoProjectionMatrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_stereoProjectionMatrix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stereoProjectionMatrix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_stereoSeparationDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stereoSeparationDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetLayerCullingDistance(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLayerCullingDistance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppObject* GetCullingPlane(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCullingPlane", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x634[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ScriptableCullingParameters) == 0x400, "sizeof(UnityEngine_Rendering_ScriptableCullingParameters)");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_LODParameters) == 0x0, "UnityEngine_Rendering_ScriptableCullingParameters.m_LODParameters");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_CullingPlanes) == 0x1c, "UnityEngine_Rendering_ScriptableCullingParameters.m_CullingPlanes");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_CullingPlaneCount) == 0xbc, "UnityEngine_Rendering_ScriptableCullingParameters.m_CullingPlaneCount");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_CullingMask) == 0xc0, "UnityEngine_Rendering_ScriptableCullingParameters.m_CullingMask");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_SceneMask) == 0xc8, "UnityEngine_Rendering_ScriptableCullingParameters.m_SceneMask");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_ViewID) == 0xd0, "UnityEngine_Rendering_ScriptableCullingParameters.m_ViewID");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_LayerFarCullDistances) == 0xd8, "UnityEngine_Rendering_ScriptableCullingParameters.m_LayerFarCullDistances");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_LayerCull) == 0x158, "UnityEngine_Rendering_ScriptableCullingParameters.m_LayerCull");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_CullingMatrix) == 0x15c, "UnityEngine_Rendering_ScriptableCullingParameters.m_CullingMatrix");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_Origin) == 0x19c, "UnityEngine_Rendering_ScriptableCullingParameters.m_Origin");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_ShadowDistance) == 0x1a8, "UnityEngine_Rendering_ScriptableCullingParameters.m_ShadowDistance");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_ShadowNearPlaneOffset) == 0x1ac, "UnityEngine_Rendering_ScriptableCullingParameters.m_ShadowNearPlaneOffset");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_CullingOptions) == 0x1b0, "UnityEngine_Rendering_ScriptableCullingParameters.m_CullingOptions");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_CameraProperties) == 0x1b8, "UnityEngine_Rendering_ScriptableCullingParameters.m_CameraProperties");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_AccurateOcclusionThreshold) == 0x59c, "UnityEngine_Rendering_ScriptableCullingParameters.m_AccurateOcclusionThreshold");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_MaximumPortalCullingJobs) == 0x5a0, "UnityEngine_Rendering_ScriptableCullingParameters.m_MaximumPortalCullingJobs");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_StereoViewMatrix) == 0x5a4, "UnityEngine_Rendering_ScriptableCullingParameters.m_StereoViewMatrix");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_StereoProjectionMatrix) == 0x5e4, "UnityEngine_Rendering_ScriptableCullingParameters.m_StereoProjectionMatrix");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_StereoSeparationDistance) == 0x624, "UnityEngine_Rendering_ScriptableCullingParameters.m_StereoSeparationDistance");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_maximumVisibleLights) == 0x628, "UnityEngine_Rendering_ScriptableCullingParameters.m_maximumVisibleLights");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_ConservativeEnclosingSphere) == 0x62c, "UnityEngine_Rendering_ScriptableCullingParameters.m_ConservativeEnclosingSphere");
+static_assert(offsetof(UnityEngine_Rendering_ScriptableCullingParameters, m_NumIterationsEnclosingSphere) == 0x630, "UnityEngine_Rendering_ScriptableCullingParameters.m_NumIterationsEnclosingSphere");
 
 }  // namespace pha::game

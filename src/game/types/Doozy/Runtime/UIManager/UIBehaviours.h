@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Components_UISelectable;
-struct System_Collections_Generic_List_UIBehaviour_;
-
-struct alignas(8) Doozy_Runtime_UIManager_UIBehaviours : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_UIBehaviour_* Behaviours;  // 0x10
-    ::pha::unity::GameObject* SignalSource;  // 0x18
-    ::pha::game::Doozy_Runtime_UIManager_Components_UISelectable* Selectable;  // 0x20
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_UIBehaviours : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Behaviours;  // 0x10
+    Il2CppObject* SignalSource;  // 0x18
+    Il2CppObject* Selectable;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.UIBehaviours");
+        return klass;
+    }
+    Il2CppObject* get_selectable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_signalSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_signalSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_behaviours() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_behaviours", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_UIBehaviours) == 0x28, "sizeof(Doozy_Runtime_UIManager_UIBehaviours)");
+static_assert(offsetof(Doozy_Runtime_UIManager_UIBehaviours, Behaviours) == 0x10, "Doozy_Runtime_UIManager_UIBehaviours.Behaviours");
+static_assert(offsetof(Doozy_Runtime_UIManager_UIBehaviours, SignalSource) == 0x18, "Doozy_Runtime_UIManager_UIBehaviours.SignalSource");
+static_assert(offsetof(Doozy_Runtime_UIManager_UIBehaviours, Selectable) == 0x20, "Doozy_Runtime_UIManager_UIBehaviours.Selectable");
 
 }  // namespace pha::game

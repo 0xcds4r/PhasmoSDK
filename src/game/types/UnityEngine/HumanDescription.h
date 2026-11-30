@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_HumanBone;
-struct UnityEngine_SkeletonBone;
-
-struct alignas(8) UnityEngine_HumanDescription : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_HumanBone*>* human;  // 0x10
-    Il2CppArray<::pha::game::UnityEngine_SkeletonBone*>* skeleton;  // 0x18
-    float m_ArmTwist;  // 0x20
-    float m_ForeArmTwist;  // 0x24
-    float m_UpperLegTwist;  // 0x28
-    float m_LegTwist;  // 0x2c
-    float m_ArmStretch;  // 0x30
-    float m_LegStretch;  // 0x34
-    float m_FeetSpacing;  // 0x38
-    float m_GlobalScale;  // 0x3c
-    ::pha::il2cpp::Il2CppString* m_RootMotionBoneName;  // 0x40
-    bool m_HasTranslationDoF;  // 0x48
-    bool m_HasExtraRoot;  // 0x49
-    bool m_SkeletonHasParents;  // 0x4a
-    uint8_t _tail_0x4b[0x5];
+#pragma pack(push, 1)
+struct UnityEngine_HumanDescription {
+    Il2CppObject* human;  // 0x0
+    Il2CppObject* skeleton;  // 0x8
+    float m_ArmTwist;  // 0x10
+    float m_ForeArmTwist;  // 0x14
+    float m_UpperLegTwist;  // 0x18
+    float m_LegTwist;  // 0x1c
+    float m_ArmStretch;  // 0x20
+    float m_LegStretch;  // 0x24
+    float m_FeetSpacing;  // 0x28
+    float m_GlobalScale;  // 0x2c
+    Il2CppString* m_RootMotionBoneName;  // 0x30
+    bool m_HasTranslationDoF;  // 0x38
+    bool m_HasExtraRoot;  // 0x39
+    bool m_SkeletonHasParents;  // 0x3a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.HumanDescription");
+        return klass;
+    }
+    uint8_t _tail_0x3b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_HumanDescription) == 0x50, "sizeof(UnityEngine_HumanDescription)");
+static_assert(offsetof(UnityEngine_HumanDescription, human) == 0x0, "UnityEngine_HumanDescription.human");
+static_assert(offsetof(UnityEngine_HumanDescription, skeleton) == 0x8, "UnityEngine_HumanDescription.skeleton");
+static_assert(offsetof(UnityEngine_HumanDescription, m_ArmTwist) == 0x10, "UnityEngine_HumanDescription.m_ArmTwist");
+static_assert(offsetof(UnityEngine_HumanDescription, m_ForeArmTwist) == 0x14, "UnityEngine_HumanDescription.m_ForeArmTwist");
+static_assert(offsetof(UnityEngine_HumanDescription, m_UpperLegTwist) == 0x18, "UnityEngine_HumanDescription.m_UpperLegTwist");
+static_assert(offsetof(UnityEngine_HumanDescription, m_LegTwist) == 0x1c, "UnityEngine_HumanDescription.m_LegTwist");
+static_assert(offsetof(UnityEngine_HumanDescription, m_ArmStretch) == 0x20, "UnityEngine_HumanDescription.m_ArmStretch");
+static_assert(offsetof(UnityEngine_HumanDescription, m_LegStretch) == 0x24, "UnityEngine_HumanDescription.m_LegStretch");
+static_assert(offsetof(UnityEngine_HumanDescription, m_FeetSpacing) == 0x28, "UnityEngine_HumanDescription.m_FeetSpacing");
+static_assert(offsetof(UnityEngine_HumanDescription, m_GlobalScale) == 0x2c, "UnityEngine_HumanDescription.m_GlobalScale");
+static_assert(offsetof(UnityEngine_HumanDescription, m_RootMotionBoneName) == 0x30, "UnityEngine_HumanDescription.m_RootMotionBoneName");
+static_assert(offsetof(UnityEngine_HumanDescription, m_HasTranslationDoF) == 0x38, "UnityEngine_HumanDescription.m_HasTranslationDoF");
+static_assert(offsetof(UnityEngine_HumanDescription, m_HasExtraRoot) == 0x39, "UnityEngine_HumanDescription.m_HasExtraRoot");
+static_assert(offsetof(UnityEngine_HumanDescription, m_SkeletonHasParents) == 0x3a, "UnityEngine_HumanDescription.m_SkeletonHasParents");
 
 }  // namespace pha::game

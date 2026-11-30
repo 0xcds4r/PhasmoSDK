@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct EquipmentInfo;
 struct StoreItem_StoreItemFeature;
-struct UnityEngine_Sprite;
 
+#pragma pack(push, 1)
 struct StoreItem : ::pha::game::UnityEngine_ScriptableObject {
-    int32_t equipmentType;  // 0x18
-    int32_t tier;  // 0x1c
-    ::pha::il2cpp::Il2CppString* itemName;  // 0x20
-    ::pha::il2cpp::Il2CppString* descriptionID;  // 0x28
-    ::pha::il2cpp::Il2CppString* loreID;  // 0x30
+    Il2CppObject* equipmentType;  // 0x18
+    Il2CppObject* tier() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppString* itemName;  // 0x20
+    Il2CppString* descriptionID;  // 0x28
+    Il2CppString* loreID;  // 0x30
     int32_t cost;  // 0x38
     int32_t upgradeCost;  // 0x3c
     int32_t requiredLevel;  // 0x40
@@ -46,78 +46,16 @@ struct StoreItem : ::pha::game::UnityEngine_ScriptableObject {
     int32_t maxAmount;  // 0x48
     bool isConsumable;  // 0x4c
     uint8_t _pad_0x4d[0x3];
-    ::pha::game::UnityEngine_Sprite* icon;  // 0x50
-    ::pha::game::UnityEngine_Sprite* blueprintSprite;  // 0x58
-    ::pha::game::UnityEngine_Sprite* unlockSprite;  // 0x60
-    Il2CppArray<::pha::game::StoreItem_StoreItemFeature*>* features;  // 0x68
-    ::pha::game::EquipmentInfo* equipment;  // 0x70
-    int32_t m_amountOwned;  // 0x78
+    Il2CppObject* icon;  // 0x50
+    Il2CppObject* blueprintSprite;  // 0x58
+    Il2CppObject* unlockSprite;  // 0x60
+    ::pha::game::StoreItem_StoreItemFeature* features;  // 0x68
+    int32_t m_amountOwned;  // 0x70
+    uint8_t _pad_0x74[0x4];
+    Il2CppObject* field_78;  // 0x78
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("StoreItem");
         return klass;
-    }
-    void SetStatus(::pha::game::EquipmentInfo* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetStatus", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Unlock() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Unlock", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void BuyUpgrade() {
-        static const il2cpp::Method method = StaticClass().GetMethod("BuyUpgrade", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PrestigeReset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PrestigeReset", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool CanBuy(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanBuy", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    bool CanSell(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanSell", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    bool CanBuyUpgrade() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanBuyUpgrade", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool IsUnlocked() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsUnlocked", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool IsOwned() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsOwned", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
     }
     int32_t get_amountOwned() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_amountOwned", 0);
@@ -126,18 +64,17 @@ struct StoreItem : ::pha::game::UnityEngine_ScriptableObject {
         }
         return method.Invoke<int32_t>(this);
     }
-    void set_amountOwned(int32_t value) {
+    void set_amountOwned(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_amountOwned", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0x7c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(StoreItem, equipmentType) == 0x18, "StoreItem.equipmentType");
-static_assert(offsetof(StoreItem, tier) == 0x1c, "StoreItem.tier");
 static_assert(offsetof(StoreItem, itemName) == 0x20, "StoreItem.itemName");
 static_assert(offsetof(StoreItem, descriptionID) == 0x28, "StoreItem.descriptionID");
 static_assert(offsetof(StoreItem, loreID) == 0x30, "StoreItem.loreID");
@@ -151,8 +88,7 @@ static_assert(offsetof(StoreItem, icon) == 0x50, "StoreItem.icon");
 static_assert(offsetof(StoreItem, blueprintSprite) == 0x58, "StoreItem.blueprintSprite");
 static_assert(offsetof(StoreItem, unlockSprite) == 0x60, "StoreItem.unlockSprite");
 static_assert(offsetof(StoreItem, features) == 0x68, "StoreItem.features");
-static_assert(offsetof(StoreItem, equipment) == 0x70, "StoreItem.equipment");
-static_assert(offsetof(StoreItem, m_amountOwned) == 0x78, "StoreItem.m_amountOwned");
-static_assert(sizeof(StoreItem) == 0x80, "sizeof(StoreItem)");
+static_assert(offsetof(StoreItem, m_amountOwned) == 0x70, "StoreItem.m_amountOwned");
+static_assert(offsetof(StoreItem, field_78) == 0x78, "StoreItem.field_78");
 
 }  // namespace pha::game

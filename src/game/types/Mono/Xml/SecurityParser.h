@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Stack;
-struct System_Security_SecurityElement;
+struct SmallXmlParser_IAttrList;
 
-struct alignas(8) Mono_Xml_SecurityParser : ::pha::game::Mono_Xml_SmallXmlParser {
-    ::pha::game::System_Security_SecurityElement* root;  // 0x68
-    ::pha::game::System_Security_SecurityElement* current;  // 0x70
-    ::pha::game::System_Collections_Stack* stack;  // 0x78
+#pragma pack(push, 1)
+struct Mono_Xml_SecurityParser : ::pha::game::Mono_Xml_SmallXmlParser {
+    Il2CppObject* root;  // 0x68
+    Il2CppObject* current;  // 0x70
+    Il2CppObject* stack;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Xml.SecurityParser");
+        return klass;
+    }
+    void LoadXml(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadXml", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ToXml() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToXml", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnStartParsing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStartParsing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnProcessingInstruction(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnProcessingInstruction", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnIgnorableWhitespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnIgnorableWhitespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnStartElement(Il2CppString* a0, ::pha::game::SmallXmlParser_IAttrList* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStartElement", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnEndElement(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEndElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnChars(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnChars", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEndParsing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEndParsing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Xml_SecurityParser) == 0x80, "sizeof(Mono_Xml_SecurityParser)");
+static_assert(offsetof(Mono_Xml_SecurityParser, root) == 0x68, "Mono_Xml_SecurityParser.root");
+static_assert(offsetof(Mono_Xml_SecurityParser, current) == 0x70, "Mono_Xml_SecurityParser.current");
+static_assert(offsetof(Mono_Xml_SecurityParser, stack) == 0x78, "Mono_Xml_SecurityParser.stack");
 
 }  // namespace pha::game

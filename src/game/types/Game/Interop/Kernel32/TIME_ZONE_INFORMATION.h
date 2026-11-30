@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,8 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Game/Interop/Kernel32/SYSTEMTIME.h"
-#include "game/types/Game/Interop/Kernel32/TIME_ZONE_INFORMATION/_DaylightName_e__FixedBuffer.h"
-#include "game/types/Game/Interop/Kernel32/TIME_ZONE_INFORMATION/_StandardName_e__FixedBuffer.h"
 
 namespace pha::game {
 
@@ -31,20 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Interop_Kernel32_TIME_ZONE_INFORMATION {
     int32_t Bias;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::Interop_Kernel32_TIME_ZONE_INFORMATION__StandardName_e__FixedBuffer StandardName;  // 0x8
-    uint8_t _pad_0xa[0x6];
-    ::pha::game::Interop_Kernel32_SYSTEMTIME StandardDate;  // 0x10
-    int32_t StandardBias;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::Interop_Kernel32_TIME_ZONE_INFORMATION__DaylightName_e__FixedBuffer DaylightName;  // 0x28
-    uint8_t _pad_0x2a[0x6];
-    ::pha::game::Interop_Kernel32_SYSTEMTIME DaylightDate;  // 0x30
-    int32_t DaylightBias;  // 0x40
+    Il2CppObject* StandardName;  // 0x4
+    uint8_t _pad_0xc[0x38];
+    ::pha::game::Interop_Kernel32_SYSTEMTIME StandardDate;  // 0x44
+    int32_t StandardBias;  // 0x54
+    Il2CppObject* DaylightName;  // 0x58
+    uint8_t _pad_0x60[0x38];
+    ::pha::game::Interop_Kernel32_SYSTEMTIME DaylightDate;  // 0x98
+    int32_t DaylightBias;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.Kernel32.TIME_ZONE_INFORMATION");
+        return klass;
+    }
+    Il2CppString* GetStandardName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStandardName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetDaylightName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDaylightName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0xac[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_Kernel32_TIME_ZONE_INFORMATION) == 0x44, "sizeof(Interop_Kernel32_TIME_ZONE_INFORMATION)");
+static_assert(offsetof(Interop_Kernel32_TIME_ZONE_INFORMATION, Bias) == 0x0, "Interop_Kernel32_TIME_ZONE_INFORMATION.Bias");
+static_assert(offsetof(Interop_Kernel32_TIME_ZONE_INFORMATION, StandardName) == 0x4, "Interop_Kernel32_TIME_ZONE_INFORMATION.StandardName");
+static_assert(offsetof(Interop_Kernel32_TIME_ZONE_INFORMATION, StandardDate) == 0x44, "Interop_Kernel32_TIME_ZONE_INFORMATION.StandardDate");
+static_assert(offsetof(Interop_Kernel32_TIME_ZONE_INFORMATION, StandardBias) == 0x54, "Interop_Kernel32_TIME_ZONE_INFORMATION.StandardBias");
+static_assert(offsetof(Interop_Kernel32_TIME_ZONE_INFORMATION, DaylightName) == 0x58, "Interop_Kernel32_TIME_ZONE_INFORMATION.DaylightName");
+static_assert(offsetof(Interop_Kernel32_TIME_ZONE_INFORMATION, DaylightDate) == 0x98, "Interop_Kernel32_TIME_ZONE_INFORMATION.DaylightDate");
+static_assert(offsetof(Interop_Kernel32_TIME_ZONE_INFORMATION, DaylightBias) == 0xa8, "Interop_Kernel32_TIME_ZONE_INFORMATION.DaylightBias");
 
 }  // namespace pha::game

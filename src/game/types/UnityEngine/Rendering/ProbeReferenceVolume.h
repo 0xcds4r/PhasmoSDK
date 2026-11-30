@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/ProbeBrickPool/DataLocation.h"
-#include "game/types/UnityEngine/Rendering/ProbeReferenceVolume/InitInfo.h"
-#include "game/types/UnityEngine/Rendering/ProbeReferenceVolume/RefVolTransform.h"
-#include "game/types/UnityEngine/Rendering/ProbeVolumeBakingProcessSettings.h"
+#include "game/types/ProbeBrickPool/DataLocation.h"
+#include "game/types/ProbeReferenceVolume/RuntimeResources.h"
 
 namespace pha::game {
 
@@ -32,108 +31,1404 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_ProbeReferenceVolume_ExtraDataActionInput_;
-struct System_Collections_Generic_Dictionary_Bounds__ProbeBrickIndex_Brick___;
-struct System_Collections_Generic_Dictionary_int__ProbeReferenceVolume_CellInfo_;
-struct System_Collections_Generic_Dictionary_string__ProbeVolumeAsset_;
-struct System_Collections_Generic_List_ProbeBrickPool_BrickChunkAlloc_;
-struct System_Collections_Generic_List_ProbeVolumePerSceneData_;
-struct UnityEngine_GUIContent;
-struct UnityEngine_Material;
-struct UnityEngine_Mesh;
-struct UnityEngine_Rendering_DebugUI_EnumField;
-struct UnityEngine_Rendering_DebugUI_Widget;
-struct UnityEngine_Rendering_DynamicArray_ProbeReferenceVolume_BlendingCellInfo_;
-struct UnityEngine_Rendering_DynamicArray_ProbeReferenceVolume_CellInfo_;
-struct UnityEngine_Rendering_ObjectPool_ProbeReferenceVolume_BlendingCellInfo_;
-struct UnityEngine_Rendering_ObjectPool_ProbeReferenceVolume_CellInfo_;
-struct UnityEngine_Rendering_ProbeBrickBlendingPool;
-struct UnityEngine_Rendering_ProbeBrickIndex;
-struct UnityEngine_Rendering_ProbeBrickPool;
-struct UnityEngine_Rendering_ProbeCellIndices;
-struct UnityEngine_Rendering_ProbeVolumeDebug;
-struct UnityEngine_Rendering_ProbeVolumeSceneData;
+struct DebugUI_EnumField;
+struct DebugUI_Widget;
+struct ProbeReferenceVolume_Cell;
+struct ProbeReferenceVolume_CellData_PerScenarioData;
+struct ProbeReferenceVolume_CellInstancedDebugProbes;
+struct ProbeReferenceVolume_CellStreamingRequest;
+struct ProbeReferenceVolume_CellStreamingRequest_OnStreamingCompleteDelegate;
+struct ProbeReferenceVolume_CellStreamingScratchBuffer;
+struct ProbeReferenceVolume_CellStreamingScratchBufferLayout;
+struct ProbeReferenceVolume_IndirectionEntryInfo;
 
-struct alignas(8) UnityEngine_Rendering_ProbeReferenceVolume : ::pha::il2cpp::Il2CppObject {
-    bool m_IsInitialized;  // 0x10
-    bool m_SupportStreaming;  // 0x11
-    uint8_t _pad_0x12[0x6];
-    ::pha::game::UnityEngine_Rendering_ProbeReferenceVolume_RefVolTransform m_Transform;  // 0x18
-    int32_t m_MaxSubdivision;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_Rendering_ProbeBrickPool* m_Pool;  // 0x40
-    ::pha::game::UnityEngine_Rendering_ProbeBrickIndex* m_Index;  // 0x48
-    ::pha::game::UnityEngine_Rendering_ProbeCellIndices* m_CellIndices;  // 0x50
-    ::pha::game::UnityEngine_Rendering_ProbeBrickBlendingPool* m_BlendingPool;  // 0x58
-    ::pha::game::System_Collections_Generic_List_ProbeBrickPool_BrickChunkAlloc_* m_TmpSrcChunks;  // 0x60
-    Il2CppArray<float>* m_PositionOffsets;  // 0x68
-    ::pha::unity::Bounds m_CurrGlobalBounds;  // 0x70
-    ::pha::game::System_Collections_Generic_Dictionary_int__ProbeReferenceVolume_CellInfo_* cells;  // 0x88
-    ::pha::game::UnityEngine_Rendering_ObjectPool_ProbeReferenceVolume_CellInfo_* m_CellInfoPool;  // 0x90
-    ::pha::game::UnityEngine_Rendering_ObjectPool_ProbeReferenceVolume_BlendingCellInfo_* m_BlendingCellInfoPool;  // 0x98
-    ::pha::game::UnityEngine_Rendering_ProbeBrickPool_DataLocation m_TemporaryDataLocation;  // 0xa0
-    int32_t m_TemporaryDataLocationMemCost;  // 0xf0
-    int32_t m_CurrentProbeVolumeChunkSizeInBricks;  // 0xf4
-    ::pha::game::UnityEngine_Rendering_ProbeVolumeSceneData* sceneData;  // 0xf8
-    ::pha::unity::Vector3Int minLoadedCellPos;  // 0x100
-    ::pha::unity::Vector3Int maxLoadedCellPos;  // 0x10c
-    ::pha::game::System_Action_ProbeReferenceVolume_ExtraDataActionInput_* retrieveExtraDataAction;  // 0x118
-    ::pha::game::System_Action* checksDuringBakeAction;  // 0x120
-    bool m_BricksLoaded;  // 0x128
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ProbeReferenceVolume : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_EmptyIndexBuffer;  // 0x10
+    uint8_t _pad_0x18[0x10];
+    Il2CppObject* m_DebugMesh;  // 0x28
+    ::pha::game::DebugUI_Widget* m_DebugItems;  // 0x30
+    Il2CppObject* m_DebugMaterial;  // 0x38
+    Il2CppObject* m_DebugProbeSamplingMesh;  // 0x40
+    Il2CppObject* m_ProbeSamplingDebugMaterial;  // 0x48
+    Il2CppObject* m_ProbeSamplingDebugMaterial02;  // 0x50
+    Il2CppObject* m_DisplayNumbersTexture;  // 0x58
+    Il2CppObject* m_DebugOffsetMesh;  // 0x60
+    Il2CppObject* m_DebugOffsetMaterial;  // 0x68
+    Il2CppObject* m_DebugFragmentationMaterial;  // 0x70
+    Il2CppObject* m_DebugFrustumPlanes;  // 0x78
+    Il2CppObject* m_DebugScenarioNames;  // 0x80
+    int32_t m_DebugScenarioValues;  // 0x88
+    uint8_t _pad_0x8c[0x4];
+    Il2CppString* m_DebugActiveSceneGUID;  // 0x90
+    Il2CppString* m_DebugActiveScenario;  // 0x98
+    ::pha::game::DebugUI_EnumField* m_DebugScenarioField;  // 0xa0
+    Il2CppObject* realtimeSubdivisionInfo;  // 0xa8
+    bool m_MaxSubdivVisualizedIsMaxAvailable;  // 0xb0
+    bool m_LoadMaxCellsPerFrame;  // 0xb1
+    uint8_t _pad_0xb2[0x2];
+    int32_t m_NumberOfCellsLoadedPerFrame;  // 0xb4
+    int32_t m_NumberOfCellsBlendedPerFrame;  // 0xb8
+    float m_TurnoverRate;  // 0xbc
+    Il2CppObject* m_LoadedCells;  // 0xc0
+    Il2CppObject* m_ToBeLoadedCells;  // 0xc8
+    Il2CppObject* m_WorseLoadedCells;  // 0xd0
+    Il2CppObject* m_BestToBeLoadedCells;  // 0xd8
+    Il2CppObject* m_TempCellToLoadList;  // 0xe0
+    Il2CppObject* m_TempCellToUnloadList;  // 0xe8
+    Il2CppObject* m_LoadedBlendingCells;  // 0xf0
+    Il2CppObject* m_ToBeLoadedBlendingCells;  // 0xf8
+    Il2CppObject* m_TempBlendingCellToLoadList;  // 0x100
+    Il2CppObject* m_TempBlendingCellToUnloadList;  // 0x108
+    Il2CppObject* m_FrozenCameraPosition;  // 0x110
+    uint8_t _pad_0x118[0x4];
+    Il2CppObject* m_FrozenCameraDirection;  // 0x11c
+    uint8_t _pad_0x124[0x4];
+    bool m_IndexDefragmentationInProgress;  // 0x128
     uint8_t _pad_0x129[0x7];
-    ::pha::game::System_Collections_Generic_Dictionary_string__ProbeVolumeAsset_* m_PendingAssetsToBeLoaded;  // 0x130
-    ::pha::game::System_Collections_Generic_Dictionary_string__ProbeVolumeAsset_* m_PendingAssetsToBeUnloaded;  // 0x138
-    ::pha::game::System_Collections_Generic_Dictionary_string__ProbeVolumeAsset_* m_ActiveAssets;  // 0x140
-    bool m_NeedLoadAsset;  // 0x148
-    bool m_ProbeReferenceVolumeInit;  // 0x149
-    bool m_EnabledBySRP;  // 0x14a
-    uint8_t _pad_0x14b[0x5];
-    ::pha::game::UnityEngine_Rendering_ProbeReferenceVolume_InitInfo m_PendingInitInfo;  // 0x150
-    bool m_NeedsIndexRebuild;  // 0x168
-    bool m_HasChangedIndex;  // 0x169
-    uint8_t _pad_0x16a[0x2];
-    int32_t m_CBShaderID;  // 0x16c
-    int32_t m_NumberOfCellsLoadedPerFrame;  // 0x170
-    int32_t m_NumberOfCellsBlendedPerFrame;  // 0x174
-    float m_TurnoverRate;  // 0x178
-    int32_t m_MemoryBudget;  // 0x17c
-    int32_t m_BlendingMemoryBudget;  // 0x180
-    int32_t m_SHBands;  // 0x184
-    float m_ProbeVolumesWeight;  // 0x188
-    bool clearAssetsOnVolumeClear;  // 0x18c
-    uint8_t _pad_0x18d[0x3];
-    ::pha::game::System_Collections_Generic_List_ProbeVolumePerSceneData_* _perSceneDataList_k__BackingField;  // 0x190
-    ::pha::game::UnityEngine_Rendering_ProbeVolumeDebug* _probeVolumeDebug_k__BackingField;  // 0x198
-    Il2CppArray<::pha::unity::Color*>* _subdivisionDebugColors_k__BackingField;  // 0x1a0
-    Il2CppArray<::pha::game::UnityEngine_Rendering_DebugUI_Widget*>* m_DebugItems;  // 0x1a8
-    ::pha::game::UnityEngine_Mesh* m_DebugMesh;  // 0x1b0
-    ::pha::game::UnityEngine_Material* m_DebugMaterial;  // 0x1b8
-    ::pha::game::UnityEngine_Mesh* m_DebugOffsetMesh;  // 0x1c0
-    ::pha::game::UnityEngine_Material* m_DebugOffsetMaterial;  // 0x1c8
-    Il2CppArray<::pha::unity::Plane*>* m_DebugFrustumPlanes;  // 0x1d0
-    Il2CppArray<::pha::game::UnityEngine_GUIContent*>* m_DebugScenarioNames;  // 0x1d8
-    Il2CppArray<int32_t>* m_DebugScenarioValues;  // 0x1e0
-    ::pha::il2cpp::Il2CppString* m_DebugActiveSceneGUID;  // 0x1e8
-    ::pha::il2cpp::Il2CppString* m_DebugActiveScenario;  // 0x1f0
-    ::pha::game::UnityEngine_Rendering_DebugUI_EnumField* m_DebugScenarioField;  // 0x1f8
-    ::pha::game::UnityEngine_Rendering_ProbeVolumeBakingProcessSettings bakingProcessSettings;  // 0x200
-    ::pha::game::System_Collections_Generic_Dictionary_Bounds__ProbeBrickIndex_Brick___* realtimeSubdivisionInfo;  // 0x238
-    bool m_MaxSubdivVisualizedIsMaxAvailable;  // 0x240
-    uint8_t _pad_0x241[0x7];
-    ::pha::game::UnityEngine_Rendering_DynamicArray_ProbeReferenceVolume_CellInfo_* m_LoadedCells;  // 0x248
-    ::pha::game::UnityEngine_Rendering_DynamicArray_ProbeReferenceVolume_CellInfo_* m_ToBeLoadedCells;  // 0x250
-    ::pha::game::UnityEngine_Rendering_DynamicArray_ProbeReferenceVolume_CellInfo_* m_TempCellToLoadList;  // 0x258
-    ::pha::game::UnityEngine_Rendering_DynamicArray_ProbeReferenceVolume_CellInfo_* m_TempCellToUnloadList;  // 0x260
-    ::pha::game::UnityEngine_Rendering_DynamicArray_ProbeReferenceVolume_BlendingCellInfo_* m_LoadedBlendingCells;  // 0x268
-    ::pha::game::UnityEngine_Rendering_DynamicArray_ProbeReferenceVolume_BlendingCellInfo_* m_ToBeLoadedBlendingCells;  // 0x270
-    ::pha::game::UnityEngine_Rendering_DynamicArray_ProbeReferenceVolume_BlendingCellInfo_* m_TempBlendingCellToLoadList;  // 0x278
-    ::pha::game::UnityEngine_Rendering_DynamicArray_ProbeReferenceVolume_BlendingCellInfo_* m_TempBlendingCellToUnloadList;  // 0x280
-    ::pha::unity::Vector3 m_FrozenCameraPosition;  // 0x288
-    bool m_HasRemainingCellsToBlend;  // 0x294
-    uint8_t _tail_0x295[0x3];
+    Il2CppObject* m_DefragIndex;  // 0x130
+    Il2CppObject* m_DefragCellIndices;  // 0x138
+    Il2CppObject* m_IndexDefragCells;  // 0x140
+    Il2CppObject* m_TempIndexDefragCells;  // 0x148
+    float minStreamingScore;  // 0x150
+    float maxStreamingScore;  // 0x154
+    Il2CppObject* m_StreamingQueue;  // 0x158
+    Il2CppObject* m_ActiveStreamingRequests;  // 0x160
+    Il2CppObject* m_StreamingRequestsPool;  // 0x168
+    bool m_DiskStreamingUseCompute;  // 0x170
+    uint8_t _pad_0x171[0x7];
+    Il2CppObject* m_ScratchBufferPool;  // 0x178
+    ::pha::game::ProbeReferenceVolume_CellStreamingRequest_OnStreamingCompleteDelegate* m_OnStreamingComplete;  // 0x180
+    ::pha::game::ProbeReferenceVolume_CellStreamingRequest_OnStreamingCompleteDelegate* m_OnBlendingStreamingComplete;  // 0x188
+    bool m_IsInitialized;  // 0x190
+    bool m_SupportScenarios;  // 0x191
+    bool m_SupportScenarioBlending;  // 0x192
+    bool m_ForceNoDiskStreaming;  // 0x193
+    bool m_SupportDiskStreaming;  // 0x194
+    bool m_SupportGPUStreaming;  // 0x195
+    bool m_UseStreamingAssets;  // 0x196
+    uint8_t _pad_0x197[0x1];
+    float m_MinBrickSize;  // 0x198
+    int32_t m_MaxSubdivision;  // 0x19c
+    Il2CppObject* m_ProbeOffset;  // 0x1a0
+    uint8_t _pad_0x1a8[0x8];
+    Il2CppObject* m_Pool;  // 0x1b0
+    Il2CppObject* m_Index;  // 0x1b8
+    Il2CppObject* m_CellIndices;  // 0x1c0
+    Il2CppObject* m_BlendingPool;  // 0x1c8
+    Il2CppObject* m_TmpSrcChunks;  // 0x1d0
+    float m_PositionOffsets;  // 0x1d8
+    uint8_t _pad_0x1dc[0x4];
+    Il2CppObject* m_CurrGlobalBounds;  // 0x1e0
+    uint8_t _pad_0x1e8[0x10];
+    Il2CppObject* cells;  // 0x1f8
+    Il2CppObject* m_CellPool;  // 0x200
+    ::pha::game::ProbeBrickPool_DataLocation m_TemporaryDataLocation;  // 0x208
+    int32_t m_TemporaryDataLocationMemCost;  // 0x270
+    uint8_t _pad_0x274[0x4];
+    Il2CppObject* sceneData;  // 0x278
+    Il2CppObject* minLoadedCellPos;  // 0x280
+    uint8_t _pad_0x288[0x4];
+    Il2CppObject* maxLoadedCellPos;  // 0x28c
+    uint8_t _pad_0x294[0x4];
+    Il2CppObject* retrieveExtraDataAction;  // 0x298
+    Il2CppObject* checksDuringBakeAction;  // 0x2a0
+    Il2CppObject* m_PendingScenesToBeLoaded;  // 0x2a8
+    Il2CppObject* m_PendingScenesToBeUnloaded;  // 0x2b0
+    Il2CppObject* m_ActiveScenes;  // 0x2b8
+    Il2CppObject* m_CurrentBakingSetReference;  // 0x2c0
+    Il2CppObject* m_LazyBakingSetReference;  // 0x2c8
+    bool m_NeedLoadAsset;  // 0x2d0
+    bool m_ProbeReferenceVolumeInit;  // 0x2d1
+    bool m_EnabledBySRP;  // 0x2d2
+    bool m_VertexSampling;  // 0x2d3
+    bool m_NeedsIndexRebuild;  // 0x2d4
+    bool m_HasChangedIndex;  // 0x2d5
+    uint8_t _pad_0x2d6[0x2];
+    int32_t m_CBShaderID;  // 0x2d8
+    Il2CppObject* m_MemoryBudget;  // 0x2dc
+    Il2CppObject* m_BlendingMemoryBudget() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2e0, sizeof(value)); return value; }
+    Il2CppObject* m_SHBands;  // 0x2e4
+    bool clearAssetsOnVolumeClear() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2e8, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProbeReferenceVolume");
+        return klass;
+    }
+    void BindAPVRuntimeResources(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindAPVRuntimeResources", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool UpdateShaderVariablesProbeVolumes(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateShaderVariablesProbeVolumes", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* get_probeVolumeDebug() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_probeVolumeDebug", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_subdivisionDebugColors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_subdivisionDebugColors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_debugMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_debugMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RenderDebug(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderDebug", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RenderDebug(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderDebug", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool IsProbeSamplingDebugEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsProbeSamplingDebugEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool GetProbeSamplingDebugResources(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProbeSamplingDebugResources", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryCreateDebugRenderData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryCreateDebugRenderData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InitializeDebug() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeDebug", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CleanupDebug() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupDebug", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterDebug() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDebug", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterDebug(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDebug", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RenderFragmentationOverlay(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderFragmentationOverlay", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool ShouldCullCell(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ShouldCullCell", {"UnityEngine.Vector3", "UnityEngine.Transform", "UnityEngine.Plane"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    static void UpdateDebugFromSelection(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDebugFromSelection", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppObject* GetCellBounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCellBounds", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool ShouldCullCell(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ShouldCullCell", {"UnityEngine.Vector3", "UnityEngine.Vector4", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void DrawProbeDebug(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawProbeDebug", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ResetDebugViewToMaxSubdiv() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetDebugViewToMaxSubdiv", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearDebugData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearDebugData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::ProbeReferenceVolume_CellInstancedDebugProbes* CreateInstancedProbes(::pha::game::ProbeReferenceVolume_Cell* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInstancedProbes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ProbeReferenceVolume_CellInstancedDebugProbes*>(this, a0);
+    }
+    void OnClearLightingdata() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnClearLightingdata", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnableMaxCellStreaming(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableMaxCellStreaming", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetNumberOfCellsLoadedPerFrame(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNumberOfCellsLoadedPerFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_loadMaxCellsPerFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loadMaxCellsPerFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_loadMaxCellsPerFrame(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_loadMaxCellsPerFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_numberOfCellsLoadedPerFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numberOfCellsLoadedPerFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_numberOfCellsBlendedPerFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numberOfCellsBlendedPerFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_numberOfCellsBlendedPerFrame(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_numberOfCellsBlendedPerFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_turnoverRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_turnoverRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_turnoverRate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_turnoverRate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitStreaming() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitStreaming", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CleanupStreaming() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupStreaming", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScenarioBlendingChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScenarioBlendingChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void ComputeCellStreamingScore(::pha::game::ProbeReferenceVolume_Cell* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeCellStreamingScore", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void ComputeStreamingScore(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeStreamingScore", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ComputeBestToBeLoadedCells(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeBestToBeLoadedCells", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ComputeStreamingScoreAndWorseLoadedCells(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeStreamingScoreAndWorseLoadedCells", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ComputeBlendingScore(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeBlendingScore", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool TryLoadCell(::pha::game::ProbeReferenceVolume_Cell* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryLoadCell", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void UnloadBlendingCell(::pha::game::ProbeReferenceVolume_Cell* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadBlendingCell", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool TryLoadBlendingCell(::pha::game::ProbeReferenceVolume_Cell* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryLoadBlendingCell", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void ComputeMinMaxStreamingScore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeMinMaxStreamingScore", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateCellStreaming(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCellStreaming", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateCellStreaming(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCellStreaming", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    int32_t FindWorstBlendingCellToBeLoaded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindWorstBlendingCellToBeLoaded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static int32_t BlendingComparer(::pha::game::ProbeReferenceVolume_Cell* a0, ::pha::game::ProbeReferenceVolume_Cell* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlendingComparer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    void UpdateBlendingCellStreaming(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBlendingCellStreaming", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t DefragComparer(::pha::game::ProbeReferenceVolume_Cell* a0, ::pha::game::ProbeReferenceVolume_Cell* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefragComparer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    void StartIndexDefragmentation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartIndexDefragmentation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateIndexDefragmentation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIndexDefragmentation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnStreamingComplete(::pha::game::ProbeReferenceVolume_CellStreamingRequest* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStreamingComplete", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnBlendingStreamingComplete(::pha::game::ProbeReferenceVolume_CellStreamingRequest* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBlendingStreamingComplete", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PushDiskStreamingRequest(::pha::game::ProbeReferenceVolume_Cell* a0, Il2CppString* a1, int32_t a2, ::pha::game::ProbeReferenceVolume_CellStreamingRequest_OnStreamingCompleteDelegate* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushDiskStreamingRequest", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void CancelStreamingRequest(::pha::game::ProbeReferenceVolume_Cell* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelStreamingRequest", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CancelBlendingStreamingRequest(::pha::game::ProbeReferenceVolume_Cell* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelBlendingStreamingRequest", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ProcessDiskStreamingRequest(::pha::game::ProbeReferenceVolume_CellStreamingRequest* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessDiskStreamingRequest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void AllocateScratchBufferPoolIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateScratchBufferPoolIfNeeded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateActiveRequests(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateActiveRequests", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessNewRequests() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessNewRequests", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateDiskStreaming(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDiskStreaming", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool HasActiveStreamingRequest(::pha::game::ProbeReferenceVolume_Cell* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasActiveStreamingRequest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void LogStreaming(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogStreaming", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_globalBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_globalBounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_globalBounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_globalBounds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_m_CurrentBakingSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_m_CurrentBakingSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_m_CurrentBakingSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_m_CurrentBakingSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_m_LazyBakingSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_m_LazyBakingSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_m_LazyBakingSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_m_LazyBakingSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_enabledBySRP() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabledBySRP", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_vertexSampling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vertexSampling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasUnloadedCells() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasUnloadedCells", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_supportLightingScenarios() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportLightingScenarios", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_supportScenarioBlending() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportScenarioBlending", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_gpuStreamingEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gpuStreamingEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_diskStreamingEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_diskStreamingEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_probeOcclusion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_probeOcclusion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_skyOcclusion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_skyOcclusion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_skyOcclusionShadingDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_skyOcclusionShadingDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_useRenderingLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useRenderingLayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_shBands() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shBands", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_currentBakingSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentBakingSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_lightingScenario() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightingScenario", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_lightingScenario(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lightingScenario", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_otherScenario() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_otherScenario", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    float get_scenarioBlendingFactor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scenarioBlendingFactor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scenarioBlendingFactor(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scenarioBlendingFactor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppString* GetSceneGUID(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSceneGUID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void SetActiveScenario(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveScenario", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void BlendLightingScenario(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlendLightingScenario", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_memoryBudget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_memoryBudget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_perSceneDataList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_perSceneDataList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_perSceneDataList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_perSceneDataList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterPerSceneData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterPerSceneData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ScheduleBakingSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScheduleBakingSet", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ProcessScheduledBakingSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessScheduledBakingSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetActiveScene(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveScene", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetActiveBakingSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveBakingSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetBakingSetAsCurrent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBakingSetAsCurrent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterBakingSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterBakingSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnloadBakingSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadBakingSet", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterPerSceneData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterPerSceneData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryGetPerSceneData(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetPerSceneData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    float get_indexFragmentationRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_indexFragmentationRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Initialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetEnableStateFromSRP(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEnableStateFromSRP", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetVertexSamplingEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVertexSamplingEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ForceMemoryBudget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceMemoryBudget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ForceSHBand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceSHBand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ForceNoDiskStreaming(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceNoDiskStreaming", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetVideoMemoryCost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVideoMemoryCost", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void RemoveCell(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCell", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnloadCell(::pha::game::ProbeReferenceVolume_Cell* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadCell", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnloadBlendingCell(::pha::game::ProbeReferenceVolume_Cell* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadBlendingCell", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnloadAllCells() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadAllCells", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnloadAllBlendingCells() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadAllBlendingCells", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddCell(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCell", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool LoadCell(::pha::game::ProbeReferenceVolume_Cell* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadCell", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void LoadAllCells() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadAllCells", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ComputeCellGlobalInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeCellGlobalInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddPendingSceneLoading(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPendingSceneLoading", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddPendingSceneRemoval(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPendingSceneRemoval", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemovePendingScene(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePendingScene", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PerformPendingIndexChangeAndInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformPendingIndexChangeAndInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetSubdivisionDimensions(float a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSubdivisionDimensions", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool LoadCells(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadCells", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void PerformPendingLoading() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformPendingLoading", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PerformPendingDeletion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformPendingDeletion", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ComputeEntryMinMax(::pha::game::ProbeReferenceVolume_IndirectionEntryInfo* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeEntryMinMax", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static int32_t GetNumberOfBricksAtSubdiv(::pha::game::ProbeReferenceVolume_IndirectionEntryInfo* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNumberOfBricksAtSubdiv", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void PerformPendingOperations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformPendingOperations", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeGlobalIndirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeGlobalIndirection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitProbeReferenceVolume() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitProbeReferenceVolume", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::ProbeReferenceVolume_RuntimeResources GetRuntimeResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRuntimeResources", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ProbeReferenceVolume_RuntimeResources>(this);
+    }
+    void SetMaxSubdivision(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMaxSubdivision", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t CellSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CellSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    float BrickSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BrickSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float MinBrickSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MinBrickSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float MaxBrickSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaxBrickSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* ProbeOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProbeOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetMaxSubdivision() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxSubdivision", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetMaxSubdivision(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxSubdivision", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    float GetDistanceBetweenProbes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDistanceBetweenProbes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float MinDistanceBetweenProbes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MinDistanceBetweenProbes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t GetGlobalIndirectionEntryMaxSubdiv() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGlobalIndirectionEntryMaxSubdiv", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetEntrySubdivLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEntrySubdivLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float GetEntrySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEntrySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool DataHasBeenLoaded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DataHasBeenLoaded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetSourceLocations(int32_t a0, int32_t a1, ::pha::game::ProbeBrickPool_DataLocation* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSourceLocations", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void UpdateValidityTextureWithoutMask(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValidityTextureWithoutMask", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdatePool(Il2CppObject* a0, ::pha::game::ProbeReferenceVolume_CellData_PerScenarioData* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePool", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void UpdatePool(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::ProbeReferenceVolume_CellStreamingScratchBuffer* a2, ::pha::game::ProbeReferenceVolume_CellStreamingScratchBufferLayout* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePool", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void UpdateSharedData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSharedData", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    bool AddBlendingBricks(::pha::game::ProbeReferenceVolume_Cell* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBlendingBricks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ReservePoolChunks(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReservePoolChunks", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void ReleasePoolChunks(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleasePoolChunks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdatePoolAndIndex(::pha::game::ProbeReferenceVolume_Cell* a0, ::pha::game::ProbeReferenceVolume_CellStreamingScratchBuffer* a1, ::pha::game::ProbeReferenceVolume_CellStreamingScratchBufferLayout* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePoolAndIndex", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    bool AddBricks(::pha::game::ProbeReferenceVolume_Cell* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBricks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdateCellIndex(::pha::game::ProbeReferenceVolume_Cell* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCellIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReleaseBricks(::pha::game::ProbeReferenceVolume_Cell* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseBricks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateConstantBuffer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateConstantBuffer", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DeinitProbeReferenceVolume() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeinitProbeReferenceVolume", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CleanupLoadedData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupLoadedData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x2ec[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProbeReferenceVolume) == 0x298, "sizeof(UnityEngine_Rendering_ProbeReferenceVolume)");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_EmptyIndexBuffer) == 0x10, "UnityEngine_Rendering_ProbeReferenceVolume.m_EmptyIndexBuffer");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugMesh) == 0x28, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugMesh");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugItems) == 0x30, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugItems");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugMaterial) == 0x38, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugMaterial");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugProbeSamplingMesh) == 0x40, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugProbeSamplingMesh");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_ProbeSamplingDebugMaterial) == 0x48, "UnityEngine_Rendering_ProbeReferenceVolume.m_ProbeSamplingDebugMaterial");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_ProbeSamplingDebugMaterial02) == 0x50, "UnityEngine_Rendering_ProbeReferenceVolume.m_ProbeSamplingDebugMaterial02");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DisplayNumbersTexture) == 0x58, "UnityEngine_Rendering_ProbeReferenceVolume.m_DisplayNumbersTexture");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugOffsetMesh) == 0x60, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugOffsetMesh");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugOffsetMaterial) == 0x68, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugOffsetMaterial");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugFragmentationMaterial) == 0x70, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugFragmentationMaterial");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugFrustumPlanes) == 0x78, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugFrustumPlanes");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugScenarioNames) == 0x80, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugScenarioNames");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugScenarioValues) == 0x88, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugScenarioValues");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugActiveSceneGUID) == 0x90, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugActiveSceneGUID");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugActiveScenario) == 0x98, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugActiveScenario");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DebugScenarioField) == 0xa0, "UnityEngine_Rendering_ProbeReferenceVolume.m_DebugScenarioField");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, realtimeSubdivisionInfo) == 0xa8, "UnityEngine_Rendering_ProbeReferenceVolume.realtimeSubdivisionInfo");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_MaxSubdivVisualizedIsMaxAvailable) == 0xb0, "UnityEngine_Rendering_ProbeReferenceVolume.m_MaxSubdivVisualizedIsMaxAvailable");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_LoadMaxCellsPerFrame) == 0xb1, "UnityEngine_Rendering_ProbeReferenceVolume.m_LoadMaxCellsPerFrame");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_NumberOfCellsLoadedPerFrame) == 0xb4, "UnityEngine_Rendering_ProbeReferenceVolume.m_NumberOfCellsLoadedPerFrame");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_NumberOfCellsBlendedPerFrame) == 0xb8, "UnityEngine_Rendering_ProbeReferenceVolume.m_NumberOfCellsBlendedPerFrame");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_TurnoverRate) == 0xbc, "UnityEngine_Rendering_ProbeReferenceVolume.m_TurnoverRate");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_LoadedCells) == 0xc0, "UnityEngine_Rendering_ProbeReferenceVolume.m_LoadedCells");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_ToBeLoadedCells) == 0xc8, "UnityEngine_Rendering_ProbeReferenceVolume.m_ToBeLoadedCells");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_WorseLoadedCells) == 0xd0, "UnityEngine_Rendering_ProbeReferenceVolume.m_WorseLoadedCells");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_BestToBeLoadedCells) == 0xd8, "UnityEngine_Rendering_ProbeReferenceVolume.m_BestToBeLoadedCells");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_TempCellToLoadList) == 0xe0, "UnityEngine_Rendering_ProbeReferenceVolume.m_TempCellToLoadList");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_TempCellToUnloadList) == 0xe8, "UnityEngine_Rendering_ProbeReferenceVolume.m_TempCellToUnloadList");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_LoadedBlendingCells) == 0xf0, "UnityEngine_Rendering_ProbeReferenceVolume.m_LoadedBlendingCells");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_ToBeLoadedBlendingCells) == 0xf8, "UnityEngine_Rendering_ProbeReferenceVolume.m_ToBeLoadedBlendingCells");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_TempBlendingCellToLoadList) == 0x100, "UnityEngine_Rendering_ProbeReferenceVolume.m_TempBlendingCellToLoadList");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_TempBlendingCellToUnloadList) == 0x108, "UnityEngine_Rendering_ProbeReferenceVolume.m_TempBlendingCellToUnloadList");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_FrozenCameraPosition) == 0x110, "UnityEngine_Rendering_ProbeReferenceVolume.m_FrozenCameraPosition");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_FrozenCameraDirection) == 0x11c, "UnityEngine_Rendering_ProbeReferenceVolume.m_FrozenCameraDirection");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_IndexDefragmentationInProgress) == 0x128, "UnityEngine_Rendering_ProbeReferenceVolume.m_IndexDefragmentationInProgress");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DefragIndex) == 0x130, "UnityEngine_Rendering_ProbeReferenceVolume.m_DefragIndex");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DefragCellIndices) == 0x138, "UnityEngine_Rendering_ProbeReferenceVolume.m_DefragCellIndices");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_IndexDefragCells) == 0x140, "UnityEngine_Rendering_ProbeReferenceVolume.m_IndexDefragCells");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_TempIndexDefragCells) == 0x148, "UnityEngine_Rendering_ProbeReferenceVolume.m_TempIndexDefragCells");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, minStreamingScore) == 0x150, "UnityEngine_Rendering_ProbeReferenceVolume.minStreamingScore");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, maxStreamingScore) == 0x154, "UnityEngine_Rendering_ProbeReferenceVolume.maxStreamingScore");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_StreamingQueue) == 0x158, "UnityEngine_Rendering_ProbeReferenceVolume.m_StreamingQueue");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_ActiveStreamingRequests) == 0x160, "UnityEngine_Rendering_ProbeReferenceVolume.m_ActiveStreamingRequests");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_StreamingRequestsPool) == 0x168, "UnityEngine_Rendering_ProbeReferenceVolume.m_StreamingRequestsPool");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_DiskStreamingUseCompute) == 0x170, "UnityEngine_Rendering_ProbeReferenceVolume.m_DiskStreamingUseCompute");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_ScratchBufferPool) == 0x178, "UnityEngine_Rendering_ProbeReferenceVolume.m_ScratchBufferPool");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_OnStreamingComplete) == 0x180, "UnityEngine_Rendering_ProbeReferenceVolume.m_OnStreamingComplete");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_OnBlendingStreamingComplete) == 0x188, "UnityEngine_Rendering_ProbeReferenceVolume.m_OnBlendingStreamingComplete");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_IsInitialized) == 0x190, "UnityEngine_Rendering_ProbeReferenceVolume.m_IsInitialized");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_SupportScenarios) == 0x191, "UnityEngine_Rendering_ProbeReferenceVolume.m_SupportScenarios");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_SupportScenarioBlending) == 0x192, "UnityEngine_Rendering_ProbeReferenceVolume.m_SupportScenarioBlending");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_ForceNoDiskStreaming) == 0x193, "UnityEngine_Rendering_ProbeReferenceVolume.m_ForceNoDiskStreaming");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_SupportDiskStreaming) == 0x194, "UnityEngine_Rendering_ProbeReferenceVolume.m_SupportDiskStreaming");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_SupportGPUStreaming) == 0x195, "UnityEngine_Rendering_ProbeReferenceVolume.m_SupportGPUStreaming");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_UseStreamingAssets) == 0x196, "UnityEngine_Rendering_ProbeReferenceVolume.m_UseStreamingAssets");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_MinBrickSize) == 0x198, "UnityEngine_Rendering_ProbeReferenceVolume.m_MinBrickSize");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_MaxSubdivision) == 0x19c, "UnityEngine_Rendering_ProbeReferenceVolume.m_MaxSubdivision");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_ProbeOffset) == 0x1a0, "UnityEngine_Rendering_ProbeReferenceVolume.m_ProbeOffset");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_Pool) == 0x1b0, "UnityEngine_Rendering_ProbeReferenceVolume.m_Pool");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_Index) == 0x1b8, "UnityEngine_Rendering_ProbeReferenceVolume.m_Index");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_CellIndices) == 0x1c0, "UnityEngine_Rendering_ProbeReferenceVolume.m_CellIndices");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_BlendingPool) == 0x1c8, "UnityEngine_Rendering_ProbeReferenceVolume.m_BlendingPool");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_TmpSrcChunks) == 0x1d0, "UnityEngine_Rendering_ProbeReferenceVolume.m_TmpSrcChunks");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_PositionOffsets) == 0x1d8, "UnityEngine_Rendering_ProbeReferenceVolume.m_PositionOffsets");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_CurrGlobalBounds) == 0x1e0, "UnityEngine_Rendering_ProbeReferenceVolume.m_CurrGlobalBounds");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, cells) == 0x1f8, "UnityEngine_Rendering_ProbeReferenceVolume.cells");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_CellPool) == 0x200, "UnityEngine_Rendering_ProbeReferenceVolume.m_CellPool");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_TemporaryDataLocation) == 0x208, "UnityEngine_Rendering_ProbeReferenceVolume.m_TemporaryDataLocation");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_TemporaryDataLocationMemCost) == 0x270, "UnityEngine_Rendering_ProbeReferenceVolume.m_TemporaryDataLocationMemCost");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, sceneData) == 0x278, "UnityEngine_Rendering_ProbeReferenceVolume.sceneData");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, minLoadedCellPos) == 0x280, "UnityEngine_Rendering_ProbeReferenceVolume.minLoadedCellPos");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, maxLoadedCellPos) == 0x28c, "UnityEngine_Rendering_ProbeReferenceVolume.maxLoadedCellPos");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, retrieveExtraDataAction) == 0x298, "UnityEngine_Rendering_ProbeReferenceVolume.retrieveExtraDataAction");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, checksDuringBakeAction) == 0x2a0, "UnityEngine_Rendering_ProbeReferenceVolume.checksDuringBakeAction");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_PendingScenesToBeLoaded) == 0x2a8, "UnityEngine_Rendering_ProbeReferenceVolume.m_PendingScenesToBeLoaded");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_PendingScenesToBeUnloaded) == 0x2b0, "UnityEngine_Rendering_ProbeReferenceVolume.m_PendingScenesToBeUnloaded");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_ActiveScenes) == 0x2b8, "UnityEngine_Rendering_ProbeReferenceVolume.m_ActiveScenes");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_CurrentBakingSetReference) == 0x2c0, "UnityEngine_Rendering_ProbeReferenceVolume.m_CurrentBakingSetReference");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_LazyBakingSetReference) == 0x2c8, "UnityEngine_Rendering_ProbeReferenceVolume.m_LazyBakingSetReference");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_NeedLoadAsset) == 0x2d0, "UnityEngine_Rendering_ProbeReferenceVolume.m_NeedLoadAsset");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_ProbeReferenceVolumeInit) == 0x2d1, "UnityEngine_Rendering_ProbeReferenceVolume.m_ProbeReferenceVolumeInit");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_EnabledBySRP) == 0x2d2, "UnityEngine_Rendering_ProbeReferenceVolume.m_EnabledBySRP");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_VertexSampling) == 0x2d3, "UnityEngine_Rendering_ProbeReferenceVolume.m_VertexSampling");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_NeedsIndexRebuild) == 0x2d4, "UnityEngine_Rendering_ProbeReferenceVolume.m_NeedsIndexRebuild");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_HasChangedIndex) == 0x2d5, "UnityEngine_Rendering_ProbeReferenceVolume.m_HasChangedIndex");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_CBShaderID) == 0x2d8, "UnityEngine_Rendering_ProbeReferenceVolume.m_CBShaderID");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_MemoryBudget) == 0x2dc, "UnityEngine_Rendering_ProbeReferenceVolume.m_MemoryBudget");
+static_assert(offsetof(UnityEngine_Rendering_ProbeReferenceVolume, m_SHBands) == 0x2e4, "UnityEngine_Rendering_ProbeReferenceVolume.m_SHBands");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/HID/HIDDeviceDescriptor.h"
 #include "game/types/UnityEngine/InputSystem/Gamepad.h"
-#include "game/types/UnityEngine/InputSystem/HID/HID/HIDDeviceDescriptor.h"
 
 namespace pha::game {
 
@@ -30,21 +31,216 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-
-struct alignas(8) UnityEngine_InputSystem_DualShock_DualShockGamepad : ::pha::game::UnityEngine_InputSystem_Gamepad {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _touchpadButton_k__BackingField;  // 0x288
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _optionsButton_k__BackingField;  // 0x290
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _shareButton_k__BackingField;  // 0x298
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _L1_k__BackingField;  // 0x2a0
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _R1_k__BackingField;  // 0x2a8
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _L2_k__BackingField;  // 0x2b0
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _R2_k__BackingField;  // 0x2b8
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _L3_k__BackingField;  // 0x2c0
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _R3_k__BackingField;  // 0x2c8
-    ::pha::game::UnityEngine_InputSystem_HID_HID_HIDDeviceDescriptor _hidDescriptor_k__BackingField;  // 0x2d0
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_DualShock_DualShockGamepad : ::pha::game::UnityEngine_InputSystem_Gamepad {
+    Il2CppObject* _touchpadButton_k__BackingField;  // 0x210
+    Il2CppObject* _optionsButton_k__BackingField;  // 0x218
+    Il2CppObject* _shareButton_k__BackingField;  // 0x220
+    Il2CppObject* _L1_k__BackingField;  // 0x228
+    Il2CppObject* _R1_k__BackingField;  // 0x230
+    Il2CppObject* _L2_k__BackingField;  // 0x238
+    Il2CppObject* _R2_k__BackingField;  // 0x240
+    Il2CppObject* _L3_k__BackingField;  // 0x248
+    Il2CppObject* _R3_k__BackingField;  // 0x250
+    ::pha::game::HID_HIDDeviceDescriptor _hidDescriptor_k__BackingField;  // 0x258
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.DualShock.DualShockGamepad");
+        return klass;
+    }
+    Il2CppObject* get_touchpadButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchpadButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_touchpadButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_touchpadButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_optionsButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_optionsButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_optionsButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_optionsButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_shareButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shareButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_shareButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shareButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_L1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_L1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_L1(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_L1", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_R1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_R1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_R1(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_R1", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_L2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_L2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_L2(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_L2", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_R2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_R2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_R2(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_R2", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_L3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_L3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_L3(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_L3", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_R3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_R3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_R3(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_R3", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_current(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_current", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    ::pha::game::HID_HIDDeviceDescriptor get_hidDescriptor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hidDescriptor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::HID_HIDDeviceDescriptor>(this);
+    }
+    void set_hidDescriptor(::pha::game::HID_HIDDeviceDescriptor* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hidDescriptor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MakeCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeCurrent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRemoved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemoved", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLightBarColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLightBarColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_DualShock_DualShockGamepad) == 0x300, "sizeof(UnityEngine_InputSystem_DualShock_DualShockGamepad)");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_DualShockGamepad, _touchpadButton_k__BackingField) == 0x210, "UnityEngine_InputSystem_DualShock_DualShockGamepad.<touchpadButton>k__BackingField");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_DualShockGamepad, _optionsButton_k__BackingField) == 0x218, "UnityEngine_InputSystem_DualShock_DualShockGamepad.<optionsButton>k__BackingField");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_DualShockGamepad, _shareButton_k__BackingField) == 0x220, "UnityEngine_InputSystem_DualShock_DualShockGamepad.<shareButton>k__BackingField");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_DualShockGamepad, _L1_k__BackingField) == 0x228, "UnityEngine_InputSystem_DualShock_DualShockGamepad.<L1>k__BackingField");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_DualShockGamepad, _R1_k__BackingField) == 0x230, "UnityEngine_InputSystem_DualShock_DualShockGamepad.<R1>k__BackingField");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_DualShockGamepad, _L2_k__BackingField) == 0x238, "UnityEngine_InputSystem_DualShock_DualShockGamepad.<L2>k__BackingField");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_DualShockGamepad, _R2_k__BackingField) == 0x240, "UnityEngine_InputSystem_DualShock_DualShockGamepad.<R2>k__BackingField");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_DualShockGamepad, _L3_k__BackingField) == 0x248, "UnityEngine_InputSystem_DualShock_DualShockGamepad.<L3>k__BackingField");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_DualShockGamepad, _R3_k__BackingField) == 0x250, "UnityEngine_InputSystem_DualShock_DualShockGamepad.<R3>k__BackingField");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_DualShockGamepad, _hidDescriptor_k__BackingField) == 0x258, "UnityEngine_InputSystem_DualShock_DualShockGamepad.<hidDescriptor>k__BackingField");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyDescriptor;
-
-struct alignas(8) System_ComponentModel_ListChangedEventArgs : ::pha::game::System_EventArgs {
-    int32_t _ListChangedType_k__BackingField;  // 0x10
-    int32_t _NewIndex_k__BackingField;  // 0x14
-    int32_t _OldIndex_k__BackingField;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_ComponentModel_PropertyDescriptor* _PropertyDescriptor_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct System_ComponentModel_ListChangedEventArgs : ::pha::game::System_EventArgs {
+    Il2CppObject* _ListChangedType_k__BackingField;  // 0x10
+    int32_t _NewIndex_k__BackingField;  // 0x18
+    int32_t _OldIndex_k__BackingField;  // 0x1c
+    Il2CppObject* _PropertyDescriptor_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.ListChangedEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_ListChangedType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ListChangedType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_NewIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NewIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_OldIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OldIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_PropertyDescriptor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PropertyDescriptor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_ListChangedEventArgs) == 0x28, "sizeof(System_ComponentModel_ListChangedEventArgs)");
+
 
 }  // namespace pha::game

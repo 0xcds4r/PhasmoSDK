@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,126 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Keyframe : ::pha::il2cpp::Il2CppObject {
-    float m_Time;  // 0x10
-    float m_Value;  // 0x14
-    float m_InTangent;  // 0x18
-    float m_OutTangent;  // 0x1c
-    int32_t m_WeightedMode;  // 0x20
-    float m_InWeight;  // 0x24
-    float m_OutWeight;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Keyframe {
+    float m_Time;  // 0x0
+    float m_Value;  // 0x4
+    float m_InTangent;  // 0x8
+    float m_OutTangent;  // 0xc
+    int32_t m_WeightedMode;  // 0x10
+    float m_InWeight;  // 0x14
+    float m_OutWeight;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Keyframe");
+        return klass;
+    }
+    float get_time() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_time", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_time(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_time", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_value(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_inTangent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inTangent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_inTangent(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_inTangent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_outTangent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outTangent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_outTangent(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_outTangent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_inWeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inWeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_inWeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_inWeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_outWeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outWeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_outWeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_outWeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_weightedMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_weightedMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_weightedMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_weightedMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Keyframe) == 0x30, "sizeof(UnityEngine_Keyframe)");
+static_assert(offsetof(UnityEngine_Keyframe, m_Time) == 0x0, "UnityEngine_Keyframe.m_Time");
+static_assert(offsetof(UnityEngine_Keyframe, m_Value) == 0x4, "UnityEngine_Keyframe.m_Value");
+static_assert(offsetof(UnityEngine_Keyframe, m_InTangent) == 0x8, "UnityEngine_Keyframe.m_InTangent");
+static_assert(offsetof(UnityEngine_Keyframe, m_OutTangent) == 0xc, "UnityEngine_Keyframe.m_OutTangent");
+static_assert(offsetof(UnityEngine_Keyframe, m_WeightedMode) == 0x10, "UnityEngine_Keyframe.m_WeightedMode");
+static_assert(offsetof(UnityEngine_Keyframe, m_InWeight) == 0x14, "UnityEngine_Keyframe.m_InWeight");
+static_assert(offsetof(UnityEngine_Keyframe, m_OutWeight) == 0x18, "UnityEngine_Keyframe.m_OutWeight");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,6 +22,7 @@
 #include "unity/Types.h"
 
 #include "game/types/GameAnalyticsSDK/Net/Utilities/JSONNode.h"
+#include "game/types/JSONNode/Enumerator.h"
 
 namespace pha::game {
 
@@ -29,10 +31,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) GameAnalyticsSDK_Net_Utilities_JSONString : ::pha::game::GameAnalyticsSDK_Net_Utilities_JSONNode {
-    ::pha::il2cpp::Il2CppString* m_Data;  // 0x10
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Net_Utilities_JSONString : ::pha::game::GameAnalyticsSDK_Net_Utilities_JSONNode {
+    Il2CppString* m_Data;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Net.Utilities.JSONString");
+        return klass;
+    }
+    bool get_IsString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::JSONNode_Enumerator GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::JSONNode_Enumerator>(this);
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void WriteToStringBuilder(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteToStringBuilder", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SerializeBinary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeBinary", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Net_Utilities_JSONString) == 0x18, "sizeof(GameAnalyticsSDK_Net_Utilities_JSONString)");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_JSONString, m_Data) == 0x10, "GameAnalyticsSDK_Net_Utilities_JSONString.m_Data");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Micosmo_SensorToolkit_LocomotionStrafeSettings {
-    ::pha::unity::Transform* targetTransform;  // 0x0
-    ::pha::unity::Vector3 targetDirection;  // 0x8
-    uint8_t _tail_0x14[0x4];
+    Il2CppObject* targetTransform;  // 0x0
+    Il2CppObject* targetDirection;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.LocomotionStrafeSettings");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_LocomotionStrafeSettings) == 0x18, "sizeof(Micosmo_SensorToolkit_LocomotionStrafeSettings)");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionStrafeSettings, targetTransform) == 0x0, "Micosmo_SensorToolkit_LocomotionStrafeSettings.targetTransform");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionStrafeSettings, targetDirection) == 0x8, "Micosmo_SensorToolkit_LocomotionStrafeSettings.targetDirection");
 
 }  // namespace pha::game

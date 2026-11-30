@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_JsonSerializerSettings;
-struct System_Collections_Generic_IDictionary_string__string_;
-struct Unity_Services_Authentication_PlayerAccounts_INetworkConfiguration;
-
-struct alignas(8) Unity_Services_Authentication_PlayerAccounts_WebRequest : ::pha::il2cpp::Il2CppObject {
-    int32_t m_Verb;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::il2cpp::Il2CppString* m_Url;  // 0x18
-    ::pha::game::System_Collections_Generic_IDictionary_string__string_* m_Headers;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_Payload;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_PayloadContentType;  // 0x30
-    ::pha::game::Newtonsoft_Json_JsonSerializerSettings* m_JsonSerializerSettings;  // 0x38
-    ::pha::game::Unity_Services_Authentication_PlayerAccounts_INetworkConfiguration* _Configuration_k__BackingField;  // 0x40
-    int32_t _Retries_k__BackingField;  // 0x48
-    uint8_t _tail_0x4c[0x4];
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerAccounts_WebRequest : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Verb;  // 0x10
+    Il2CppString* m_Url;  // 0x18
+    Il2CppObject* m_Headers;  // 0x20
+    Il2CppString* m_Payload;  // 0x28
+    Il2CppString* m_PayloadContentType;  // 0x30
+    Il2CppObject* m_JsonSerializerSettings;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerAccounts.WebRequest");
+        return klass;
+    }
+    Il2CppObject* get_Configuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Configuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Retries() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Retries", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Retries(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Retries", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* SendAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SendAttemptAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAttemptAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Build() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Build", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RequestCompleted(Il2CppObject* a0, int64_t a1, bool a2, bool a3, Il2CppString* a4, Il2CppString* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestCompleted", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    bool RequestHasServerError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestHasServerError", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool RequestHasNetworkError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestHasNetworkError", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_WebRequest) == 0x50, "sizeof(Unity_Services_Authentication_PlayerAccounts_WebRequest)");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_WebRequest, m_Verb) == 0x10, "Unity_Services_Authentication_PlayerAccounts_WebRequest.m_Verb");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_WebRequest, m_Url) == 0x18, "Unity_Services_Authentication_PlayerAccounts_WebRequest.m_Url");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_WebRequest, m_Headers) == 0x20, "Unity_Services_Authentication_PlayerAccounts_WebRequest.m_Headers");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_WebRequest, m_Payload) == 0x28, "Unity_Services_Authentication_PlayerAccounts_WebRequest.m_Payload");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_WebRequest, m_PayloadContentType) == 0x30, "Unity_Services_Authentication_PlayerAccounts_WebRequest.m_PayloadContentType");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_WebRequest, m_JsonSerializerSettings) == 0x38, "Unity_Services_Authentication_PlayerAccounts_WebRequest.m_JsonSerializerSettings");
 
 }  // namespace pha::game

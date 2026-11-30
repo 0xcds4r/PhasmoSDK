@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudCode_ICloudCodeService;
-
-struct alignas(8) Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModuleBindings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_CloudCode_ICloudCodeService* k_Service;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModuleBindings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* k_Service;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.GeneratedBindings.SeasonalEventModuleBindings");
+        return klass;
+    }
+    Il2CppObject* AddSeasonalEventScore(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSeasonalEventScore", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AddEventScores(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddEventScores", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetLoginRewards() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLoginRewards", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ClaimEventReward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClaimEventReward", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetEventProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModuleBindings) == 0x18, "sizeof(Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModuleBindings)");
+static_assert(offsetof(Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModuleBindings, k_Service) == 0x10, "Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModuleBindings.k_Service");
 
 }  // namespace pha::game

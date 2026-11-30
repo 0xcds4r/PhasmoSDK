@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/GameSettingsUI.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -28,205 +31,69 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct AreYouSure;
-struct Player;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Button;
 
-struct GameVRManager : ::pha::unity::MonoBehaviour {
-    bool seatedValue;  // 0x20
-    bool sprintMode;  // 0x21
-    bool locomotionValue;  // 0x22
-    bool leftHandedValue;  // 0x23
-    bool turningValue;  // 0x24
-    uint8_t _pad_0x25[0x3];
-    int32_t turningAngleValue;  // 0x28
-    bool movementDirectionValue;  // 0x2c
-    bool grabTypeValue;  // 0x2d
-    bool SmoothCamValue;  // 0x2e
-    bool teleportGrabValue;  // 0x2f
-    int32_t turningSpeedValue;  // 0x30
-    bool doorGrabTypeValue;  // 0x34
-    bool toolPlacementValue;  // 0x35
-    uint8_t _pad_0x36[0x2];
-    int32_t beltOffsetValue;  // 0x38
-    bool foveatedRenderingValue;  // 0x3c
+#pragma pack(push, 1)
+struct GameVRManager : ::pha::game::GameSettingsUI {
+    bool field_38;  // 0x38
+    bool field_39;  // 0x39
+    bool field_3a;  // 0x3a
+    bool field_3b;  // 0x3b
+    bool field_3c;  // 0x3c
     uint8_t _pad_0x3d[0x3];
-    Il2CppArray<::pha::unity::GameObject*>* vrSettings;  // 0x40
-    ::pha::game::AreYouSure* areYouSure;  // 0x48
-    ::pha::game::TMPro_TextMeshProUGUI* turningAngleValueText;  // 0x50
-    ::pha::game::TMPro_TextMeshProUGUI* turningSpeedValueText;  // 0x58
-    ::pha::game::TMPro_TextMeshProUGUI* beltOffsetValueText;  // 0x60
-    ::pha::game::UnityEngine_UI_Button* seatedModeOn;  // 0x68
-    ::pha::game::UnityEngine_UI_Button* seatedModeOff;  // 0x70
-    ::pha::game::UnityEngine_UI_Button* sprintModeHold;  // 0x78
-    ::pha::game::UnityEngine_UI_Button* sprintModeToggle;  // 0x80
-    ::pha::game::UnityEngine_UI_Button* leftHandedOn;  // 0x88
-    ::pha::game::UnityEngine_UI_Button* leftHandedOff;  // 0x90
-    ::pha::game::UnityEngine_UI_Button* locomotionSmooth;  // 0x98
-    ::pha::game::UnityEngine_UI_Button* locomotionTeleport;  // 0xa0
-    ::pha::game::UnityEngine_UI_Button* turnSmooth;  // 0xa8
-    ::pha::game::UnityEngine_UI_Button* turnSnap;  // 0xb0
-    ::pha::game::UnityEngine_UI_Button* headDirection;  // 0xb8
-    ::pha::game::UnityEngine_UI_Button* controllerDirection;  // 0xc0
-    ::pha::game::UnityEngine_UI_Button* toggleGrab;  // 0xc8
-    ::pha::game::UnityEngine_UI_Button* holdGrab;  // 0xd0
-    ::pha::game::UnityEngine_UI_Button* recordCamOn;  // 0xd8
-    ::pha::game::UnityEngine_UI_Button* recordCamOff;  // 0xe0
-    ::pha::game::UnityEngine_UI_Button* teleportGrabOn;  // 0xe8
-    ::pha::game::UnityEngine_UI_Button* teleportGrabOff;  // 0xf0
-    ::pha::game::UnityEngine_UI_Button* toolPlacementBelt;  // 0xf8
-    ::pha::game::UnityEngine_UI_Button* toolPlacementShoulder;  // 0x100
-    ::pha::game::UnityEngine_UI_Button* calibrateButton;  // 0x108
-    ::pha::game::UnityEngine_UI_Button* doorToggleGrab;  // 0x110
-    ::pha::game::UnityEngine_UI_Button* doorHoldGrab;  // 0x118
-    ::pha::game::UnityEngine_UI_Button* foveatedRenderingOn;  // 0x120
-    ::pha::game::UnityEngine_UI_Button* foveatedRenderingOff;  // 0x128
-    ::pha::unity::GameObject* foveatedRenderingSettingContainer;  // 0x130
-    ::pha::game::UnityEngine_UI_Button* resetSaveButton;  // 0x138
-    ::pha::game::Player* player;  // 0x140
+    int32_t field_40;  // 0x40
+    bool field_44;  // 0x44
+    bool field_45;  // 0x45
+    bool field_46;  // 0x46
+    bool field_47;  // 0x47
+    int32_t field_48;  // 0x48
+    bool field_4c;  // 0x4c
+    bool field_4d;  // 0x4d
+    uint8_t _pad_0x4e[0x2];
+    int32_t field_50;  // 0x50
+    bool field_54;  // 0x54
+    bool field_55;  // 0x55
+    uint8_t _pad_0x56[0x2];
+    Il2CppObject* vrSettings;  // 0x58
+    Il2CppObject* psvrSettingsToDisable;  // 0x60
+    ::pha::game::AreYouSure* areYouSure;  // 0x68
+    Il2CppObject* turningAngleValueText;  // 0x70
+    Il2CppObject* turningSpeedValueText;  // 0x78
+    Il2CppObject* beltOffsetValueText;  // 0x80
+    Il2CppObject* increaseBeltOffset;  // 0x88
+    Il2CppObject* decreaseBeltOffset;  // 0x90
+    Il2CppObject* seatedModeOn;  // 0x98
+    Il2CppObject* seatedModeOff;  // 0xa0
+    Il2CppObject* sprintModeHold;  // 0xa8
+    Il2CppObject* sprintModeToggle;  // 0xb0
+    Il2CppObject* leftHandedOn;  // 0xb8
+    Il2CppObject* leftHandedOff;  // 0xc0
+    Il2CppObject* locomotionSmooth;  // 0xc8
+    Il2CppObject* locomotionTeleport;  // 0xd0
+    Il2CppObject* turnSmooth;  // 0xd8
+    Il2CppObject* turnSnap;  // 0xe0
+    Il2CppObject* headDirection;  // 0xe8
+    Il2CppObject* controllerDirection;  // 0xf0
+    Il2CppObject* toggleGrab;  // 0xf8
+    Il2CppObject* holdGrab;  // 0x100
+    Il2CppObject* recordCamOn;  // 0x108
+    Il2CppObject* recordCamOff;  // 0x110
+    Il2CppObject* teleportGrabOn;  // 0x118
+    Il2CppObject* teleportGrabOff;  // 0x120
+    Il2CppObject* toolPlacementBelt;  // 0x128
+    Il2CppObject* toolPlacementShoulder;  // 0x130
+    Il2CppObject* calibrateButton;  // 0x138
+    Il2CppObject* doorToggleGrab;  // 0x140
+    Il2CppObject* doorHoldGrab;  // 0x148
+    Il2CppObject* foveatedRenderingOn;  // 0x150
+    Il2CppObject* foveatedRenderingOff;  // 0x158
+    Il2CppObject* foveatedRenderingSettingContainer;  // 0x160
+    Il2CppObject* immersiveAnimationSettingsContainer;  // 0x168
+    Il2CppObject* resetSaveButton;  // 0x170
+    Il2CppObject* immersiveAnimationsOn;  // 0x178
+    Il2CppObject* immersiveAnimationsOff;  // 0x180
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GameVRManager");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InitUI() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitUI", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LoadValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateUIValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUIValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CalibratePlayerHeight() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CalibratePlayerHeight", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplySettings() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplySettings", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetSave() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetSave", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SeatedModeChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SeatedModeChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SprintModeChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SprintModeChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void LeftHandedChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LeftHandedChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void LocomotionChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LocomotionChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TurningChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurningChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void MovementDirectionChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MovementDirectionChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void GrabTypeChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabTypeChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SmoothCamChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SmoothCamChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TeleportGrabChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TeleportGrabChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ToolPlacementChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToolPlacementChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TurningAngleChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurningAngleChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void TurningSpeedChangeValue(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("TurningSpeedChangeValue", 1);
@@ -235,12 +102,26 @@ struct GameVRManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void BeltOffsetChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("BeltOffsetChangeValue", 1);
+    void ApplyButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TurningAngleChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurningAngleChangeValue", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void FoveatedRenderingValueChanged(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("FoveatedRenderingValueChanged", 1);
@@ -249,70 +130,97 @@ struct GameVRManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void DoorGrabTypeChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DoorGrabTypeChangeValue", 1);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BeltOffsetChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeltOffsetChangeValue", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppString* GetTurningAngleValueText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetTurningAngleValueText", 0);
+    void ApplySettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplySettings", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppString*>(this);
+        method.Invoke<void>(this);
+    }
+    void TeleportGrabChangeValue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TeleportGrabChangeValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(GameVRManager, seatedValue) == 0x20, "GameVRManager.seatedValue");
-static_assert(offsetof(GameVRManager, sprintMode) == 0x21, "GameVRManager.sprintMode");
-static_assert(offsetof(GameVRManager, locomotionValue) == 0x22, "GameVRManager.locomotionValue");
-static_assert(offsetof(GameVRManager, leftHandedValue) == 0x23, "GameVRManager.leftHandedValue");
-static_assert(offsetof(GameVRManager, turningValue) == 0x24, "GameVRManager.turningValue");
-static_assert(offsetof(GameVRManager, turningAngleValue) == 0x28, "GameVRManager.turningAngleValue");
-static_assert(offsetof(GameVRManager, movementDirectionValue) == 0x2c, "GameVRManager.movementDirectionValue");
-static_assert(offsetof(GameVRManager, grabTypeValue) == 0x2d, "GameVRManager.grabTypeValue");
-static_assert(offsetof(GameVRManager, SmoothCamValue) == 0x2e, "GameVRManager.SmoothCamValue");
-static_assert(offsetof(GameVRManager, teleportGrabValue) == 0x2f, "GameVRManager.teleportGrabValue");
-static_assert(offsetof(GameVRManager, turningSpeedValue) == 0x30, "GameVRManager.turningSpeedValue");
-static_assert(offsetof(GameVRManager, doorGrabTypeValue) == 0x34, "GameVRManager.doorGrabTypeValue");
-static_assert(offsetof(GameVRManager, toolPlacementValue) == 0x35, "GameVRManager.toolPlacementValue");
-static_assert(offsetof(GameVRManager, beltOffsetValue) == 0x38, "GameVRManager.beltOffsetValue");
-static_assert(offsetof(GameVRManager, foveatedRenderingValue) == 0x3c, "GameVRManager.foveatedRenderingValue");
-static_assert(offsetof(GameVRManager, vrSettings) == 0x40, "GameVRManager.vrSettings");
-static_assert(offsetof(GameVRManager, areYouSure) == 0x48, "GameVRManager.areYouSure");
-static_assert(offsetof(GameVRManager, turningAngleValueText) == 0x50, "GameVRManager.turningAngleValueText");
-static_assert(offsetof(GameVRManager, turningSpeedValueText) == 0x58, "GameVRManager.turningSpeedValueText");
-static_assert(offsetof(GameVRManager, beltOffsetValueText) == 0x60, "GameVRManager.beltOffsetValueText");
-static_assert(offsetof(GameVRManager, seatedModeOn) == 0x68, "GameVRManager.seatedModeOn");
-static_assert(offsetof(GameVRManager, seatedModeOff) == 0x70, "GameVRManager.seatedModeOff");
-static_assert(offsetof(GameVRManager, sprintModeHold) == 0x78, "GameVRManager.sprintModeHold");
-static_assert(offsetof(GameVRManager, sprintModeToggle) == 0x80, "GameVRManager.sprintModeToggle");
-static_assert(offsetof(GameVRManager, leftHandedOn) == 0x88, "GameVRManager.leftHandedOn");
-static_assert(offsetof(GameVRManager, leftHandedOff) == 0x90, "GameVRManager.leftHandedOff");
-static_assert(offsetof(GameVRManager, locomotionSmooth) == 0x98, "GameVRManager.locomotionSmooth");
-static_assert(offsetof(GameVRManager, locomotionTeleport) == 0xa0, "GameVRManager.locomotionTeleport");
-static_assert(offsetof(GameVRManager, turnSmooth) == 0xa8, "GameVRManager.turnSmooth");
-static_assert(offsetof(GameVRManager, turnSnap) == 0xb0, "GameVRManager.turnSnap");
-static_assert(offsetof(GameVRManager, headDirection) == 0xb8, "GameVRManager.headDirection");
-static_assert(offsetof(GameVRManager, controllerDirection) == 0xc0, "GameVRManager.controllerDirection");
-static_assert(offsetof(GameVRManager, toggleGrab) == 0xc8, "GameVRManager.toggleGrab");
-static_assert(offsetof(GameVRManager, holdGrab) == 0xd0, "GameVRManager.holdGrab");
-static_assert(offsetof(GameVRManager, recordCamOn) == 0xd8, "GameVRManager.recordCamOn");
-static_assert(offsetof(GameVRManager, recordCamOff) == 0xe0, "GameVRManager.recordCamOff");
-static_assert(offsetof(GameVRManager, teleportGrabOn) == 0xe8, "GameVRManager.teleportGrabOn");
-static_assert(offsetof(GameVRManager, teleportGrabOff) == 0xf0, "GameVRManager.teleportGrabOff");
-static_assert(offsetof(GameVRManager, toolPlacementBelt) == 0xf8, "GameVRManager.toolPlacementBelt");
-static_assert(offsetof(GameVRManager, toolPlacementShoulder) == 0x100, "GameVRManager.toolPlacementShoulder");
-static_assert(offsetof(GameVRManager, calibrateButton) == 0x108, "GameVRManager.calibrateButton");
-static_assert(offsetof(GameVRManager, doorToggleGrab) == 0x110, "GameVRManager.doorToggleGrab");
-static_assert(offsetof(GameVRManager, doorHoldGrab) == 0x118, "GameVRManager.doorHoldGrab");
-static_assert(offsetof(GameVRManager, foveatedRenderingOn) == 0x120, "GameVRManager.foveatedRenderingOn");
-static_assert(offsetof(GameVRManager, foveatedRenderingOff) == 0x128, "GameVRManager.foveatedRenderingOff");
-static_assert(offsetof(GameVRManager, foveatedRenderingSettingContainer) == 0x130, "GameVRManager.foveatedRenderingSettingContainer");
-static_assert(offsetof(GameVRManager, resetSaveButton) == 0x138, "GameVRManager.resetSaveButton");
-static_assert(offsetof(GameVRManager, player) == 0x140, "GameVRManager.player");
-static_assert(sizeof(GameVRManager) == 0x148, "sizeof(GameVRManager)");
+static_assert(offsetof(GameVRManager, field_38) == 0x38, "GameVRManager.field_38");
+static_assert(offsetof(GameVRManager, field_39) == 0x39, "GameVRManager.field_39");
+static_assert(offsetof(GameVRManager, field_3a) == 0x3a, "GameVRManager.field_3a");
+static_assert(offsetof(GameVRManager, field_3b) == 0x3b, "GameVRManager.field_3b");
+static_assert(offsetof(GameVRManager, field_3c) == 0x3c, "GameVRManager.field_3c");
+static_assert(offsetof(GameVRManager, field_40) == 0x40, "GameVRManager.field_40");
+static_assert(offsetof(GameVRManager, field_44) == 0x44, "GameVRManager.field_44");
+static_assert(offsetof(GameVRManager, field_45) == 0x45, "GameVRManager.field_45");
+static_assert(offsetof(GameVRManager, field_46) == 0x46, "GameVRManager.field_46");
+static_assert(offsetof(GameVRManager, field_47) == 0x47, "GameVRManager.field_47");
+static_assert(offsetof(GameVRManager, field_48) == 0x48, "GameVRManager.field_48");
+static_assert(offsetof(GameVRManager, field_4c) == 0x4c, "GameVRManager.field_4c");
+static_assert(offsetof(GameVRManager, field_4d) == 0x4d, "GameVRManager.field_4d");
+static_assert(offsetof(GameVRManager, field_50) == 0x50, "GameVRManager.field_50");
+static_assert(offsetof(GameVRManager, field_54) == 0x54, "GameVRManager.field_54");
+static_assert(offsetof(GameVRManager, field_55) == 0x55, "GameVRManager.field_55");
+static_assert(offsetof(GameVRManager, vrSettings) == 0x58, "GameVRManager.vrSettings");
+static_assert(offsetof(GameVRManager, psvrSettingsToDisable) == 0x60, "GameVRManager.psvrSettingsToDisable");
+static_assert(offsetof(GameVRManager, areYouSure) == 0x68, "GameVRManager.areYouSure");
+static_assert(offsetof(GameVRManager, turningAngleValueText) == 0x70, "GameVRManager.turningAngleValueText");
+static_assert(offsetof(GameVRManager, turningSpeedValueText) == 0x78, "GameVRManager.turningSpeedValueText");
+static_assert(offsetof(GameVRManager, beltOffsetValueText) == 0x80, "GameVRManager.beltOffsetValueText");
+static_assert(offsetof(GameVRManager, increaseBeltOffset) == 0x88, "GameVRManager.increaseBeltOffset");
+static_assert(offsetof(GameVRManager, decreaseBeltOffset) == 0x90, "GameVRManager.decreaseBeltOffset");
+static_assert(offsetof(GameVRManager, seatedModeOn) == 0x98, "GameVRManager.seatedModeOn");
+static_assert(offsetof(GameVRManager, seatedModeOff) == 0xa0, "GameVRManager.seatedModeOff");
+static_assert(offsetof(GameVRManager, sprintModeHold) == 0xa8, "GameVRManager.sprintModeHold");
+static_assert(offsetof(GameVRManager, sprintModeToggle) == 0xb0, "GameVRManager.sprintModeToggle");
+static_assert(offsetof(GameVRManager, leftHandedOn) == 0xb8, "GameVRManager.leftHandedOn");
+static_assert(offsetof(GameVRManager, leftHandedOff) == 0xc0, "GameVRManager.leftHandedOff");
+static_assert(offsetof(GameVRManager, locomotionSmooth) == 0xc8, "GameVRManager.locomotionSmooth");
+static_assert(offsetof(GameVRManager, locomotionTeleport) == 0xd0, "GameVRManager.locomotionTeleport");
+static_assert(offsetof(GameVRManager, turnSmooth) == 0xd8, "GameVRManager.turnSmooth");
+static_assert(offsetof(GameVRManager, turnSnap) == 0xe0, "GameVRManager.turnSnap");
+static_assert(offsetof(GameVRManager, headDirection) == 0xe8, "GameVRManager.headDirection");
+static_assert(offsetof(GameVRManager, controllerDirection) == 0xf0, "GameVRManager.controllerDirection");
+static_assert(offsetof(GameVRManager, toggleGrab) == 0xf8, "GameVRManager.toggleGrab");
+static_assert(offsetof(GameVRManager, holdGrab) == 0x100, "GameVRManager.holdGrab");
+static_assert(offsetof(GameVRManager, recordCamOn) == 0x108, "GameVRManager.recordCamOn");
+static_assert(offsetof(GameVRManager, recordCamOff) == 0x110, "GameVRManager.recordCamOff");
+static_assert(offsetof(GameVRManager, teleportGrabOn) == 0x118, "GameVRManager.teleportGrabOn");
+static_assert(offsetof(GameVRManager, teleportGrabOff) == 0x120, "GameVRManager.teleportGrabOff");
+static_assert(offsetof(GameVRManager, toolPlacementBelt) == 0x128, "GameVRManager.toolPlacementBelt");
+static_assert(offsetof(GameVRManager, toolPlacementShoulder) == 0x130, "GameVRManager.toolPlacementShoulder");
+static_assert(offsetof(GameVRManager, calibrateButton) == 0x138, "GameVRManager.calibrateButton");
+static_assert(offsetof(GameVRManager, doorToggleGrab) == 0x140, "GameVRManager.doorToggleGrab");
+static_assert(offsetof(GameVRManager, doorHoldGrab) == 0x148, "GameVRManager.doorHoldGrab");
+static_assert(offsetof(GameVRManager, foveatedRenderingOn) == 0x150, "GameVRManager.foveatedRenderingOn");
+static_assert(offsetof(GameVRManager, foveatedRenderingOff) == 0x158, "GameVRManager.foveatedRenderingOff");
+static_assert(offsetof(GameVRManager, foveatedRenderingSettingContainer) == 0x160, "GameVRManager.foveatedRenderingSettingContainer");
+static_assert(offsetof(GameVRManager, immersiveAnimationSettingsContainer) == 0x168, "GameVRManager.immersiveAnimationSettingsContainer");
+static_assert(offsetof(GameVRManager, resetSaveButton) == 0x170, "GameVRManager.resetSaveButton");
+static_assert(offsetof(GameVRManager, immersiveAnimationsOn) == 0x178, "GameVRManager.immersiveAnimationsOn");
+static_assert(offsetof(GameVRManager, immersiveAnimationsOff) == 0x180, "GameVRManager.immersiveAnimationsOff");
 
 }  // namespace pha::game

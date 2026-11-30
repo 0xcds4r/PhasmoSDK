@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Text;
+struct CountdownTimer_CountdownTimerHasExpired;
 
-struct alignas(8) Photon_Pun_UtilityScripts_CountdownTimer : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_CountdownTimer : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     float Countdown;  // 0x28
     bool isTimerRunning;  // 0x2c
     uint8_t _pad_0x2d[0x3];
     int32_t startTime;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_UI_Text* Text;  // 0x38
+    Il2CppObject* Text;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.CountdownTimer");
+        return klass;
+    }
+    static void add_OnCountdownTimerHasExpired(::pha::game::CountdownTimer_CountdownTimerHasExpired* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnCountdownTimerHasExpired", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_OnCountdownTimerHasExpired(::pha::game::CountdownTimer_CountdownTimerHasExpired* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnCountdownTimerHasExpired", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTimerRuns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTimerRuns", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTimerEnds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTimerEnds", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRoomPropertiesUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomPropertiesUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float TimeRemaining() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TimeRemaining", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    static bool TryGetStartTime(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetStartTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void SetStartTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStartTime", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_CountdownTimer) == 0x40, "sizeof(Photon_Pun_UtilityScripts_CountdownTimer)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CountdownTimer, Countdown) == 0x28, "Photon_Pun_UtilityScripts_CountdownTimer.Countdown");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CountdownTimer, isTimerRunning) == 0x2c, "Photon_Pun_UtilityScripts_CountdownTimer.isTimerRunning");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CountdownTimer, startTime) == 0x30, "Photon_Pun_UtilityScripts_CountdownTimer.startTime");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CountdownTimer, Text) == 0x38, "Photon_Pun_UtilityScripts_CountdownTimer.Text");
 
 }  // namespace pha::game

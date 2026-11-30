@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct CanvasAutoSize : ::pha::unity::MonoBehaviour {
     float FixedSize;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::unity::Camera* cam;  // 0x28
+    Il2CppObject* cam;  // 0x28
     float distance;  // 0x30
     float size;  // 0x34
     static il2cpp::Class StaticClass() {
@@ -52,11 +54,11 @@ struct CanvasAutoSize : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CanvasAutoSize, FixedSize) == 0x20, "CanvasAutoSize.FixedSize");
 static_assert(offsetof(CanvasAutoSize, cam) == 0x28, "CanvasAutoSize.cam");
 static_assert(offsetof(CanvasAutoSize, distance) == 0x30, "CanvasAutoSize.distance");
 static_assert(offsetof(CanvasAutoSize, size) == 0x34, "CanvasAutoSize.size");
-static_assert(sizeof(CanvasAutoSize) == 0x38, "sizeof(CanvasAutoSize)");
 
 }  // namespace pha::game

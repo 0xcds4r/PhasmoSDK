@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,26 +28,273 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TextMeshPro;
-struct UnityEngine_RectTransform;
-
-struct alignas(8) TMPro_TextContainer : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
+#pragma pack(push, 1)
+struct TMPro_TextContainer : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
     bool m_hasChanged;  // 0x20
     uint8_t _pad_0x21[0x3];
-    ::pha::unity::Vector2 m_pivot;  // 0x24
-    int32_t m_anchorPosition;  // 0x2c
-    ::pha::unity::Rect m_rect;  // 0x30
+    Il2CppObject* m_pivot;  // 0x24
+    Il2CppObject* m_anchorPosition;  // 0x2c
+    Il2CppObject* m_rect() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
+    uint8_t _pad_0x34[0xc];
     bool m_isDefaultWidth;  // 0x40
     bool m_isDefaultHeight;  // 0x41
     bool m_isAutoFitting;  // 0x42
     uint8_t _pad_0x43[0x5];
-    Il2CppArray<::pha::unity::Vector3*>* m_corners;  // 0x48
-    Il2CppArray<::pha::unity::Vector3*>* m_worldCorners;  // 0x50
-    ::pha::unity::Vector4 m_margins;  // 0x58
-    ::pha::game::UnityEngine_RectTransform* m_rectTransform;  // 0x68
-    ::pha::game::TMPro_TextMeshPro* m_textMeshPro;  // 0x70
+    Il2CppObject* m_corners;  // 0x48
+    Il2CppObject* m_worldCorners;  // 0x50
+    Il2CppObject* m_margins;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* m_rectTransform;  // 0x68
+    Il2CppObject* m_textMeshPro;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TextContainer");
+        return klass;
+    }
+    bool get_hasChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hasChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hasChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pivot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pivot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pivot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pivot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_anchorPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchorPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_anchorPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anchorPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_size() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_size", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_size(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_size", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_width() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_width", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_width(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_width", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_height() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_height", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_height(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_height", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isDefaultWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDefaultWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isDefaultHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDefaultHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isAutoFitting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isAutoFitting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isAutoFitting(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isAutoFitting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_corners() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_corners", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_worldCorners() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_worldCorners", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_margins() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_margins", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_margins(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_margins", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_textMeshPro() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textMeshPro", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnContainerChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnContainerChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRectTransformDimensionsChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRectTransformDimensionsChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateCorners() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCorners", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetPivot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPivot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetAnchorPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAnchorPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TextContainer) == 0x78, "sizeof(TMPro_TextContainer)");
+static_assert(offsetof(TMPro_TextContainer, m_hasChanged) == 0x20, "TMPro_TextContainer.m_hasChanged");
+static_assert(offsetof(TMPro_TextContainer, m_pivot) == 0x24, "TMPro_TextContainer.m_pivot");
+static_assert(offsetof(TMPro_TextContainer, m_anchorPosition) == 0x2c, "TMPro_TextContainer.m_anchorPosition");
+static_assert(offsetof(TMPro_TextContainer, m_isDefaultWidth) == 0x40, "TMPro_TextContainer.m_isDefaultWidth");
+static_assert(offsetof(TMPro_TextContainer, m_isDefaultHeight) == 0x41, "TMPro_TextContainer.m_isDefaultHeight");
+static_assert(offsetof(TMPro_TextContainer, m_isAutoFitting) == 0x42, "TMPro_TextContainer.m_isAutoFitting");
+static_assert(offsetof(TMPro_TextContainer, m_corners) == 0x48, "TMPro_TextContainer.m_corners");
+static_assert(offsetof(TMPro_TextContainer, m_worldCorners) == 0x50, "TMPro_TextContainer.m_worldCorners");
+static_assert(offsetof(TMPro_TextContainer, m_margins) == 0x58, "TMPro_TextContainer.m_margins");
+static_assert(offsetof(TMPro_TextContainer, m_rectTransform) == 0x68, "TMPro_TextContainer.m_rectTransform");
+static_assert(offsetof(TMPro_TextContainer, m_textMeshPro) == 0x70, "TMPro_TextContainer.m_textMeshPro");
 
 }  // namespace pha::game

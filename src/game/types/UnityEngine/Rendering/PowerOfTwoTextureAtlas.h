@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,159 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__Vector2Int_;
-
-struct alignas(8) UnityEngine_Rendering_PowerOfTwoTextureAtlas : ::pha::game::UnityEngine_Rendering_Texture2DAtlas {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_PowerOfTwoTextureAtlas : ::pha::game::UnityEngine_Rendering_Texture2DAtlas {
     int32_t m_MipPadding;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_Collections_Generic_Dictionary_int__Vector2Int_* m_RequestedTextures;  // 0x50
+    Il2CppObject* m_RequestedTextures;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.PowerOfTwoTextureAtlas");
+        return klass;
+    }
+    int32_t get_mipPadding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipPadding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetTexturePadding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTexturePadding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetPayloadScaleOffset(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPayloadScaleOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* GetPayloadScaleOffset(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPayloadScaleOffset", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void Blit2DTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, ::pha::game::PowerOfTwoTextureAtlas_BlitType a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit2DTexture", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void BlitTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlitTexture", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void BlitTextureMultiply(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlitTextureMultiply", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void BlitOctahedralTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlitOctahedralTexture", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void BlitOctahedralTextureMultiply(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlitOctahedralTextureMultiply", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void TextureSizeToPowerOfTwo(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TextureSizeToPowerOfTwo", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetPowerOfTwoTextureSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPowerOfTwoTextureSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool AllocateTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateTexture", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void ResetRequestedTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetRequestedTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ReserveSpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReserveSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ReserveSpace(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ReserveSpace", {"UnityEngine.Texture", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool ReserveSpace(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReserveSpace", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool ReserveSpace(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ReserveSpace", {"System.Int32", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool RelayoutEntries() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelayoutEntries", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static int64_t GetApproxCacheSizeInByte(int32_t a0, int32_t a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetApproxCacheSizeInByte", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1, a2, a3);
+    }
+    static int32_t GetMaxCacheSizeForWeightInByte(int32_t a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxCacheSizeForWeightInByte", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_PowerOfTwoTextureAtlas) == 0x58, "sizeof(UnityEngine_Rendering_PowerOfTwoTextureAtlas)");
+static_assert(offsetof(UnityEngine_Rendering_PowerOfTwoTextureAtlas, m_MipPadding) == 0x48, "UnityEngine_Rendering_PowerOfTwoTextureAtlas.m_MipPadding");
+static_assert(offsetof(UnityEngine_Rendering_PowerOfTwoTextureAtlas, m_RequestedTextures) == 0x50, "UnityEngine_Rendering_PowerOfTwoTextureAtlas.m_RequestedTextures");
 
 }  // namespace pha::game

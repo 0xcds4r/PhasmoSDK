@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Collections/Generic/Dictionary/Enumerator_object__object_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ExitGames_Client_Photon_DictionaryEntryEnumerator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_Enumerator_object__object_ enumerator;  // 0x10
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_DictionaryEntryEnumerator {
+    Il2CppObject* enumerator;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.DictionaryEntryEnumerator");
+        return klass;
+    }
+    Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_DictionaryEntryEnumerator) == 0x38, "sizeof(ExitGames_Client_Photon_DictionaryEntryEnumerator)");
+static_assert(offsetof(ExitGames_Client_Photon_DictionaryEntryEnumerator, enumerator) == 0x0, "ExitGames_Client_Photon_DictionaryEntryEnumerator.enumerator");
 
 }  // namespace pha::game

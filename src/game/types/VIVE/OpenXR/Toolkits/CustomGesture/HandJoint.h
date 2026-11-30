@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_Toolkits_CustomGesture_HandJoint : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_CustomGesture_HandJoint : ::pha::il2cpp::Il2CppObject {
     bool isValid;  // 0x10
     uint8_t _pad_0x11[0x3];
-    ::pha::unity::Vector3 position;  // 0x14
-    ::pha::unity::Quaternion rotation;  // 0x20
+    Il2CppObject* position;  // 0x14
+    uint8_t _pad_0x1c[0x4];
+    Il2CppObject* rotation;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.CustomGesture.HandJoint");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_CustomGesture_HandJoint) == 0x30, "sizeof(VIVE_OpenXR_Toolkits_CustomGesture_HandJoint)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_HandJoint, isValid) == 0x10, "VIVE_OpenXR_Toolkits_CustomGesture_HandJoint.isValid");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_HandJoint, position) == 0x14, "VIVE_OpenXR_Toolkits_CustomGesture_HandJoint.position");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_HandJoint, rotation) == 0x20, "VIVE_OpenXR_Toolkits_CustomGesture_HandJoint.rotation");
 
 }  // namespace pha::game

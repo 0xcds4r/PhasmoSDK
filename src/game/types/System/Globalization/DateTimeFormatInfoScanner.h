@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,124 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) System_Globalization_DateTimeFormatInfoScanner : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_string_* m_dateWords;  // 0x10
-    int32_t _ymdFlags;  // 0x18
+#pragma pack(push, 1)
+struct System_Globalization_DateTimeFormatInfoScanner : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_dateWords;  // 0x10
+    ::pha::game::DateTimeFormatInfoScanner_FoundDatePattern _ymdFlags;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.DateTimeFormatInfoScanner");
+        return klass;
+    }
+    static Il2CppObject* get_KnownWords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KnownWords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t SkipWhiteSpacesAndNonLetter(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipWhiteSpacesAndNonLetter", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    void AddDateWordOrPostfix(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDateWordOrPostfix", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t AddDateWords(Il2CppString* a0, int32_t a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDateWords", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    static int32_t ScanRepeatChar(Il2CppString* a0, char16_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanRepeatChar", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    void AddIgnorableSymbols(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddIgnorableSymbols", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ScanDateWord(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanDateWord", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetDateWordsOfDTFI(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDateWordsOfDTFI", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static Il2CppObject* GetFormatFlagGenitiveMonth(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormatFlagGenitiveMonth", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* GetFormatFlagUseSpaceInMonthNames(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormatFlagUseSpaceInMonthNames", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* GetFormatFlagUseSpaceInDayNames(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormatFlagUseSpaceInDayNames", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetFormatFlagUseHebrewCalendar(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormatFlagUseHebrewCalendar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool EqualStringArrays(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EqualStringArrays", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool ArrayElementsHaveSpace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ArrayElementsHaveSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool ArrayElementsBeginWithDigit(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ArrayElementsBeginWithDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_DateTimeFormatInfoScanner) == 0x20, "sizeof(System_Globalization_DateTimeFormatInfoScanner)");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfoScanner, m_dateWords) == 0x10, "System_Globalization_DateTimeFormatInfoScanner.m_dateWords");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfoScanner, _ymdFlags) == 0x18, "System_Globalization_DateTimeFormatInfoScanner._ymdFlags");
 
 }  // namespace pha::game

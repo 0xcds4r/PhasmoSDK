@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/StyleSheets/Syntax/ExpressionMultiplier.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,17 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_StyleSheets_Syntax_Expression : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier multiplier;  // 0x18
-    int32_t dataType;  // 0x24
-    int32_t combinator;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_UIElements_StyleSheets_Syntax_Expression*>* subExpressions;  // 0x30
-    ::pha::il2cpp::Il2CppString* keyword;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheets_Syntax_Expression : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* type;  // 0x10
+    Il2CppObject* multiplier() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* dataType;  // 0x20
+    Il2CppObject* combinator() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppObject* subExpressions;  // 0x28
+    Il2CppString* keyword;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.Syntax.Expression");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_Syntax_Expression) == 0x40, "sizeof(UnityEngine_UIElements_StyleSheets_Syntax_Expression)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_Expression, type) == 0x10, "UnityEngine_UIElements_StyleSheets_Syntax_Expression.type");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_Expression, dataType) == 0x20, "UnityEngine_UIElements_StyleSheets_Syntax_Expression.dataType");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_Expression, subExpressions) == 0x28, "UnityEngine_UIElements_StyleSheets_Syntax_Expression.subExpressions");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_Expression, keyword) == 0x30, "UnityEngine_UIElements_StyleSheets_Syntax_Expression.keyword");
 
 }  // namespace pha::game

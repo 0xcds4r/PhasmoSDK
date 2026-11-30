@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/UIR/BitmapAllocator32.h"
-#include "game/types/Unity/Collections/NativeArray_Transform3x4_.h"
-#include "game/types/Unity/Collections/NativeArray_Vector4_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,22 +28,247 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_UIR_BaseShaderInfoStorage;
-
-struct UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator {
-    ::pha::game::UnityEngine_UIElements_UIR_BaseShaderInfoStorage* m_Storage;  // 0x0
-    ::pha::game::UnityEngine_UIElements_UIR_BitmapAllocator32 m_TransformAllocator;  // 0x8
-    ::pha::game::UnityEngine_UIElements_UIR_BitmapAllocator32 m_ClipRectAllocator;  // 0x28
-    ::pha::game::UnityEngine_UIElements_UIR_BitmapAllocator32 m_OpacityAllocator;  // 0x48
-    ::pha::game::UnityEngine_UIElements_UIR_BitmapAllocator32 m_ColorAllocator;  // 0x68
-    ::pha::game::UnityEngine_UIElements_UIR_BitmapAllocator32 m_TextSettingsAllocator;  // 0x88
-    bool m_StorageReallyCreated;  // 0xa8
-    bool m_VertexTexturingEnabled;  // 0xa9
-    uint8_t _pad_0xaa[0x6];
-    ::pha::game::Unity_Collections_NativeArray_Transform3x4_ m_Transforms;  // 0xb0
-    ::pha::game::Unity_Collections_NativeArray_Vector4_ m_ClipRects;  // 0xc0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Storage;  // 0x10
+    Il2CppObject* m_TransformAllocator;  // 0x18
+    uint8_t _pad_0x20[0x18];
+    Il2CppObject* m_ClipRectAllocator;  // 0x38
+    uint8_t _pad_0x40[0x18];
+    Il2CppObject* m_OpacityAllocator;  // 0x58
+    uint8_t _pad_0x60[0x18];
+    Il2CppObject* m_ColorAllocator;  // 0x78
+    uint8_t _pad_0x80[0x18];
+    Il2CppObject* m_TextSettingsAllocator;  // 0x98
+    uint8_t _pad_0xa0[0x18];
+    bool m_StorageReallyCreated;  // 0xb8
+    uint8_t _pad_0xb9[0x3];
+    Il2CppObject* m_ColorSpace;  // 0xbc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.UIRVEShaderInfoAllocator");
+        return klass;
+    }
+    static int32_t get_pageWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pageWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_pageHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pageHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void AcquireDefaultShaderInfoTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcquireDefaultShaderInfoTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ReleaseDefaultShaderInfoTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseDefaultShaderInfoTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* AllocToTexelCoord(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocToTexelCoord", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool AtlasRectMatchesPage(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AtlasRectMatchesPage", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    Il2CppObject* get_atlas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ReallyCreateStorage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReallyCreateStorage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void IssuePendingStorageChanges() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePendingStorageChanges", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* AllocTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* AllocClipRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocClipRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* AllocOpacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocOpacity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* AllocColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* AllocTextCoreSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocTextCoreSettings", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetTransformValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTransformValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetClipRectValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetClipRectValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetOpacityValue(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOpacityValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetColorValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetColorValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetTextCoreSettingValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTextCoreSettingValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FreeTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FreeClipRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeClipRect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FreeOpacity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeOpacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FreeColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FreeTextCoreSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeTextCoreSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* TransformAllocToVertexData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransformAllocToVertexData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ClipRectAllocToVertexData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClipRectAllocToVertexData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* OpacityAllocToVertexData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpacityAllocToVertexData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ColorAllocToVertexData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColorAllocToVertexData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* TextCoreSettingsToVertexData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TextCoreSettingsToVertexData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t _tail_0xc4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator) == 0xd0, "sizeof(UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator, m_Storage) == 0x10, "UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator.m_Storage");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator, m_TransformAllocator) == 0x18, "UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator.m_TransformAllocator");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator, m_ClipRectAllocator) == 0x38, "UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator.m_ClipRectAllocator");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator, m_OpacityAllocator) == 0x58, "UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator.m_OpacityAllocator");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator, m_ColorAllocator) == 0x78, "UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator.m_ColorAllocator");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator, m_TextSettingsAllocator) == 0x98, "UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator.m_TextSettingsAllocator");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator, m_StorageReallyCreated) == 0xb8, "UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator.m_StorageReallyCreated");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator, m_ColorSpace) == 0xbc, "UnityEngine_UIElements_UIR_UIRVEShaderInfoAllocator.m_ColorSpace");
 
 }  // namespace pha::game

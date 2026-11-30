@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_TermInfoDriver;
-
-struct alignas(8) System_IO_CStreamReader : ::pha::game::System_IO_StreamReader {
-    ::pha::game::System_TermInfoDriver* driver;  // 0x60
+#pragma pack(push, 1)
+struct System_IO_CStreamReader : ::pha::game::System_IO_StreamReader {
+    Il2CppObject* driver;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.CStreamReader");
+        return klass;
+    }
+    int32_t Peek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Peek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Read() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Read(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    Il2CppString* ReadLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ReadToEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadToEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_CStreamReader) == 0x68, "sizeof(System_IO_CStreamReader)");
+static_assert(offsetof(System_IO_CStreamReader, driver) == 0x60, "System_IO_CStreamReader.driver");
 
 }  // namespace pha::game

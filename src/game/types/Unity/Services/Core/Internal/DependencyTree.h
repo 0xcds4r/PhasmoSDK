@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__IInitializablePackage_;
-struct System_Collections_Generic_Dictionary_int__IServiceComponent_;
-struct System_Collections_Generic_Dictionary_int__List_int__;
-struct System_Collections_Generic_Dictionary_int__int_;
-
-struct alignas(8) Unity_Services_Core_Internal_DependencyTree : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_int__IInitializablePackage_* PackageTypeHashToInstance;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_int__int_* ComponentTypeHashToPackageTypeHash;  // 0x18
-    ::pha::game::System_Collections_Generic_Dictionary_int__List_int__* PackageTypeHashToComponentTypeHashDependencies;  // 0x20
-    ::pha::game::System_Collections_Generic_Dictionary_int__IServiceComponent_* ComponentTypeHashToInstance;  // 0x28
+#pragma pack(push, 1)
+struct Unity_Services_Core_Internal_DependencyTree : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* PackageTypeHashToInstance;  // 0x10
+    Il2CppObject* ComponentTypeHashToPackageTypeHash;  // 0x18
+    Il2CppObject* PackageTypeHashToComponentTypeHashDependencies;  // 0x20
+    Il2CppObject* ComponentTypeHashToInstance;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Internal.DependencyTree");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Internal_DependencyTree) == 0x30, "sizeof(Unity_Services_Core_Internal_DependencyTree)");
+static_assert(offsetof(Unity_Services_Core_Internal_DependencyTree, PackageTypeHashToInstance) == 0x10, "Unity_Services_Core_Internal_DependencyTree.PackageTypeHashToInstance");
+static_assert(offsetof(Unity_Services_Core_Internal_DependencyTree, ComponentTypeHashToPackageTypeHash) == 0x18, "Unity_Services_Core_Internal_DependencyTree.ComponentTypeHashToPackageTypeHash");
+static_assert(offsetof(Unity_Services_Core_Internal_DependencyTree, PackageTypeHashToComponentTypeHashDependencies) == 0x20, "Unity_Services_Core_Internal_DependencyTree.PackageTypeHashToComponentTypeHashDependencies");
+static_assert(offsetof(Unity_Services_Core_Internal_DependencyTree, ComponentTypeHashToInstance) == 0x28, "Unity_Services_Core_Internal_DependencyTree.ComponentTypeHashToInstance");
 
 }  // namespace pha::game

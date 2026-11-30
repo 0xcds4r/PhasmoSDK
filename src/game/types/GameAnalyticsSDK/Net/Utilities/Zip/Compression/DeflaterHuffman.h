@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman_Tree;
-struct GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterPending;
+struct DeflaterHuffman_Tree;
 
-struct alignas(8) GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterPending* pending;  // 0x10
-    ::pha::game::GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman_Tree* literalTree;  // 0x18
-    ::pha::game::GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman_Tree* distTree;  // 0x20
-    ::pha::game::GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman_Tree* blTree;  // 0x28
-    Il2CppArray<int16_t>* d_buf;  // 0x30
-    Il2CppArray<uint8_t>* l_buf;  // 0x38
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* pending;  // 0x10
+    ::pha::game::DeflaterHuffman_Tree* literalTree;  // 0x18
+    ::pha::game::DeflaterHuffman_Tree* distTree;  // 0x20
+    ::pha::game::DeflaterHuffman_Tree* blTree;  // 0x28
+    int16_t d_buf;  // 0x30
+    uint8_t _pad_0x32[0x6];
+    uint8_t l_buf;  // 0x38
+    uint8_t _pad_0x39[0x7];
     int32_t last_lit;  // 0x40
     int32_t extra_bits;  // 0x44
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Net.Utilities.Zip.Compression.DeflaterHuffman");
+        return klass;
+    }
+    static int16_t BitReverse(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BitReverse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int16_t>(a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t Lcode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Lcode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t Dcode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dcode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void SendAllTrees(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAllTrees", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompressBlock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompressBlock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FlushStoredBlock(uint8_t a0, int32_t a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushStoredBlock", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void FlushBlock(uint8_t a0, int32_t a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushBlock", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool IsFull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool TallyLit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TallyLit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TallyDist(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TallyDist", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman) == 0x48, "sizeof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman)");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman, pending) == 0x10, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman.pending");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman, literalTree) == 0x18, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman.literalTree");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman, distTree) == 0x20, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman.distTree");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman, blTree) == 0x28, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman.blTree");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman, d_buf) == 0x30, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman.d_buf");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman, l_buf) == 0x38, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman.l_buf");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman, last_lit) == 0x40, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman.last_lit");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman, extra_bits) == 0x44, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterHuffman.extra_bits");
 
 }  // namespace pha::game

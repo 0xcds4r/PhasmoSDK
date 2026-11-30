@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,109 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_EventInfo_AddEventAdapter;
+struct EventInfo_AddEventAdapter;
 
-struct alignas(8) System_Reflection_EventInfo : ::pha::game::System_Reflection_MemberInfo {
-    ::pha::game::System_Reflection_EventInfo_AddEventAdapter* cached_add_event;  // 0x10
+#pragma pack(push, 1)
+struct System_Reflection_EventInfo : ::pha::game::System_Reflection_MemberInfo {
+    ::pha::game::EventInfo_AddEventAdapter* cached_add_event;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.EventInfo");
+        return klass;
+    }
+    Il2CppObject* get_MemberType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemberType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetAddMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAddMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetRemoveMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRemoveMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetAddMethod(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAddMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRemoveMethod(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRemoveMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRaiseMethod(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRaiseMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_EventHandlerType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EventHandlerType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* internal_from_handle_type(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internal_from_handle_type", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetEventFromHandle(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventFromHandle", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_EventInfo) == 0x18, "sizeof(System_Reflection_EventInfo)");
+static_assert(offsetof(System_Reflection_EventInfo, cached_add_event) == 0x10, "System_Reflection_EventInfo.cached_add_event");
 
 }  // namespace pha::game

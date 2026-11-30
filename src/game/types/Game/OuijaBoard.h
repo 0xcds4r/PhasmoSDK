@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,71 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
 struct Evidence;
-struct LevelRoom;
-struct Photon_Realtime_Player;
+struct Player;
+struct SoundRecorderRecordable;
 struct SpeechRecognitionController;
-struct System_Collections_Generic_List_Question_;
-struct System_Collections_Generic_List_Transform_;
-struct System_Collections_Generic_List_string_;
-struct UnityEngine_AudioClip;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_ParticleSystem;
 struct VoiceRecognitionUI;
 
+#pragma pack(push, 1)
 struct OuijaBoard : ::pha::game::CursedItem {
-    ::pha::game::System_Collections_Generic_List_Question_* questions;  // 0x178
-    ::pha::unity::Transform* marker;  // 0x180
-    ::pha::game::System_Collections_Generic_List_Transform_* letterPositions;  // 0x188
-    ::pha::game::System_Collections_Generic_List_string_* lettersList;  // 0x190
-    ::pha::unity::Renderer* rend;  // 0x198
-    ::pha::game::Evidence* evidence;  // 0x1a0
-    ::pha::unity::Color glowColor;  // 0x1a8
-    Il2CppArray<::pha::game::UnityEngine_MeshRenderer*>* brokenPieces;  // 0x1b8
-    ::pha::game::UnityEngine_ParticleSystem* breakParticles;  // 0x1c0
-    ::pha::game::UnityEngine_AudioClip* breakSound;  // 0x1c8
-    ::pha::game::UnityEngine_AudioClip* moveSound;  // 0x1d0
-    ::pha::game::DG_Tweening_Sequence* ouijaSequence;  // 0x1d8
-    ::pha::il2cpp::Il2CppString* purpose;  // 0x1e0
-    ::pha::il2cpp::Il2CppString* causeOfDeath;  // 0x1e8
-    ::pha::il2cpp::Il2CppString* feelings;  // 0x1f0
-    bool isHideAndSeek;  // 0x1f8
-    bool allowAnotherQuestion;  // 0x1f9
-    uint8_t _pad_0x1fa[0x6];
-    ::pha::game::VoiceRecognitionUI* pcVoiceRecognitionUI;  // 0x200
-    ::pha::game::VoiceRecognitionUI* vrVoiceRecognitionUI;  // 0x208
-    ::pha::game::VoiceRecognitionUI* voiceRecognitionUI;  // 0x210
-    ::pha::game::SpeechRecognitionController* speechRecognitionController;  // 0x218
-    bool isUsingTextVoiceLanguage;  // 0x220
-    bool inLocalUse;  // 0x221
+    Il2CppObject* field_3e0;  // 0x3e0
+    Il2CppObject* marker;  // 0x3e8
+    Il2CppObject* letterPositions;  // 0x3f0
+    Il2CppObject* lettersList;  // 0x3f8
+    Il2CppObject* rend;  // 0x400
+    ::pha::game::Evidence* photoEvidence;  // 0x408
+    ::pha::game::Evidence* videoEvidence;  // 0x410
+    ::pha::game::SoundRecorderRecordable* soundRecorderRecordable;  // 0x418
+    Il2CppObject* glowColor;  // 0x420
+    uint8_t _pad_0x428[0x8];
+    Il2CppObject* brokenPieces;  // 0x430
+    Il2CppObject* breakParticles;  // 0x438
+    Il2CppObject* breakSound;  // 0x440
+    Il2CppObject* moveSound;  // 0x448
+    Il2CppObject* ouijaSequence;  // 0x450
+    Il2CppString* purpose;  // 0x458
+    Il2CppString* causeOfDeath;  // 0x460
+    Il2CppString* feelings;  // 0x468
+    bool isHideAndSeek;  // 0x470
+    bool allowAnotherQuestion;  // 0x471
+    uint8_t _pad_0x472[0x6];
+    ::pha::game::VoiceRecognitionUI* pcVoiceRecognitionUI;  // 0x478
+    ::pha::game::VoiceRecognitionUI* vrVoiceRecognitionUI;  // 0x480
+    ::pha::game::VoiceRecognitionUI* voiceRecognitionUI;  // 0x488
+    ::pha::game::SpeechRecognitionController* speechRecognitionController;  // 0x490
+    bool field_498;  // 0x498
+    bool field_499;  // 0x499
+    bool field_49a;  // 0x49a
+    uint8_t _pad_0x49b[0x5];
+    Il2CppObject* field_4a0;  // 0x4a0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("OuijaBoard");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    void MarcoAnswer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarcoAnswer", 0);
         if (!method) {
             return;
         }
@@ -106,55 +86,6 @@ struct OuijaBoard : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this);
     }
-    void RoomChanged(Il2CppObject* a0, ::pha::game::LevelRoom* a1, ::pha::game::LevelRoom* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RoomChanged", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void CheckVoiceRecognitionUI() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckVoiceRecognitionUI", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnSpeechRecognitionChanged(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSpeechRecognitionChanged", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PhraseRecognised(::pha::game::Question_QuestionType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PhraseRecognised", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnPageChanged(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPageChanged", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnLocalPlayerDied() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLocalPlayerDied", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void GrabNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void InitNetworked(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
         if (!method) {
@@ -162,85 +93,15 @@ struct OuijaBoard : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetOuijaSpawnPointNetworked(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetOuijaSpawnPointNetworked", 5);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3, a4);
-    }
-    void SetGhostPurpose(int32_t a0, int32_t a1, int32_t a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetGhostPurpose", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void SetupKeywords() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupKeywords", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* CheckDistance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckDistance", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void OuijaBoardNetworkedUse(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OuijaBoardNetworkedUse", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Sound(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Sound", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnPhraseRecognized(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPhraseRecognized", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool TryBreakBoard() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryBreakBoard", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void ForceBreakBoard() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceBreakBoard", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -260,27 +121,6 @@ struct OuijaBoard : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this);
     }
-    void RoomAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RoomAnswer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void YesAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("YesAnswer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void NoAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("NoAnswer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void MaybeAnswer() {
         static const il2cpp::Method method = StaticClass().GetMethod("MaybeAnswer", 0);
         if (!method) {
@@ -288,26 +128,12 @@ struct OuijaBoard : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this);
     }
-    void AgeAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AgeAnswer", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void DeadAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DeadAnswer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SanityLevelAnswer(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SanityLevelAnswer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void SanitySpecificLevelAnswer(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SanitySpecificLevelAnswer", 1);
@@ -323,22 +149,8 @@ struct OuijaBoard : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this);
     }
-    void PurposeAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PurposeAnswer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void HideAndSeekAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HideAndSeekAnswer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DeathAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DeathAnswer", 0);
+    void DeadAnswer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeadAnswer", 0);
         if (!method) {
             return;
         }
@@ -351,8 +163,36 @@ struct OuijaBoard : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this);
     }
-    void MarcoAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MarcoAnswer", 0);
+    void SanityLevelAnswer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SanityLevelAnswer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AgeAnswer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AgeAnswer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OuijaBoardNetworkedUse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OuijaBoardNetworkedUse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndAnswer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndAnswer", 0);
         if (!method) {
             return;
         }
@@ -365,40 +205,68 @@ struct OuijaBoard : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this);
     }
-    void EndAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("EndAnswer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SanityAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SanityAnswer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void EveryoneAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("EveryoneAnswer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CloseAnswer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CloseAnswer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Answer(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Answer", 1);
+    void RoomAnswer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RoomAnswer", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void DeathAnswer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeathAnswer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void NoAnswer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NoAnswer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetOuijaSpawnPointNetworked(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOuijaSpawnPointNetworked", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PurposeAnswer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PurposeAnswer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPhraseRecognized(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPhraseRecognized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void YesAnswer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("YesAnswer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void PlayMessageSequence(Il2CppString* a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("PlayMessageSequence", 2);
@@ -407,26 +275,19 @@ struct OuijaBoard : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    Il2CppObject* GetLetterPosition(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetLetterPosition", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    ::pha::game::LevelRoom* GetCurrentRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentRoom", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::LevelRoom*>(this);
-    }
-    void OnControllerChange(::pha::game::Photon_Realtime_Player* a0, ::pha::game::Photon_Realtime_Player* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnControllerChange", 2);
+    void HideAndSeekAnswer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HideAndSeekAnswer", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
+    }
+    void SetupKeywords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupKeywords", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     bool IsVoiceRecognitionUIActive() {
         static const il2cpp::Method method = StaticClass().GetMethod("IsVoiceRecognitionUIActive", 0);
@@ -435,32 +296,49 @@ struct OuijaBoard : ::pha::game::CursedItem {
         }
         return method.Invoke<bool>(this);
     }
-    uint8_t _tail_0x222[0x6];
+    void OnControllerChange(::pha::game::Player* a0, ::pha::game::Player* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnControllerChange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(OuijaBoard, questions) == 0x178, "OuijaBoard.questions");
-static_assert(offsetof(OuijaBoard, marker) == 0x180, "OuijaBoard.marker");
-static_assert(offsetof(OuijaBoard, letterPositions) == 0x188, "OuijaBoard.letterPositions");
-static_assert(offsetof(OuijaBoard, lettersList) == 0x190, "OuijaBoard.lettersList");
-static_assert(offsetof(OuijaBoard, rend) == 0x198, "OuijaBoard.rend");
-static_assert(offsetof(OuijaBoard, evidence) == 0x1a0, "OuijaBoard.evidence");
-static_assert(offsetof(OuijaBoard, glowColor) == 0x1a8, "OuijaBoard.glowColor");
-static_assert(offsetof(OuijaBoard, brokenPieces) == 0x1b8, "OuijaBoard.brokenPieces");
-static_assert(offsetof(OuijaBoard, breakParticles) == 0x1c0, "OuijaBoard.breakParticles");
-static_assert(offsetof(OuijaBoard, breakSound) == 0x1c8, "OuijaBoard.breakSound");
-static_assert(offsetof(OuijaBoard, moveSound) == 0x1d0, "OuijaBoard.moveSound");
-static_assert(offsetof(OuijaBoard, ouijaSequence) == 0x1d8, "OuijaBoard.ouijaSequence");
-static_assert(offsetof(OuijaBoard, purpose) == 0x1e0, "OuijaBoard.purpose");
-static_assert(offsetof(OuijaBoard, causeOfDeath) == 0x1e8, "OuijaBoard.causeOfDeath");
-static_assert(offsetof(OuijaBoard, feelings) == 0x1f0, "OuijaBoard.feelings");
-static_assert(offsetof(OuijaBoard, isHideAndSeek) == 0x1f8, "OuijaBoard.isHideAndSeek");
-static_assert(offsetof(OuijaBoard, allowAnotherQuestion) == 0x1f9, "OuijaBoard.allowAnotherQuestion");
-static_assert(offsetof(OuijaBoard, pcVoiceRecognitionUI) == 0x200, "OuijaBoard.pcVoiceRecognitionUI");
-static_assert(offsetof(OuijaBoard, vrVoiceRecognitionUI) == 0x208, "OuijaBoard.vrVoiceRecognitionUI");
-static_assert(offsetof(OuijaBoard, voiceRecognitionUI) == 0x210, "OuijaBoard.voiceRecognitionUI");
-static_assert(offsetof(OuijaBoard, speechRecognitionController) == 0x218, "OuijaBoard.speechRecognitionController");
-static_assert(offsetof(OuijaBoard, isUsingTextVoiceLanguage) == 0x220, "OuijaBoard.isUsingTextVoiceLanguage");
-static_assert(offsetof(OuijaBoard, inLocalUse) == 0x221, "OuijaBoard.inLocalUse");
-static_assert(sizeof(OuijaBoard) == 0x228, "sizeof(OuijaBoard)");
+static_assert(offsetof(OuijaBoard, field_3e0) == 0x3e0, "OuijaBoard.field_3e0");
+static_assert(offsetof(OuijaBoard, marker) == 0x3e8, "OuijaBoard.marker");
+static_assert(offsetof(OuijaBoard, letterPositions) == 0x3f0, "OuijaBoard.letterPositions");
+static_assert(offsetof(OuijaBoard, lettersList) == 0x3f8, "OuijaBoard.lettersList");
+static_assert(offsetof(OuijaBoard, rend) == 0x400, "OuijaBoard.rend");
+static_assert(offsetof(OuijaBoard, photoEvidence) == 0x408, "OuijaBoard.photoEvidence");
+static_assert(offsetof(OuijaBoard, videoEvidence) == 0x410, "OuijaBoard.videoEvidence");
+static_assert(offsetof(OuijaBoard, soundRecorderRecordable) == 0x418, "OuijaBoard.soundRecorderRecordable");
+static_assert(offsetof(OuijaBoard, glowColor) == 0x420, "OuijaBoard.glowColor");
+static_assert(offsetof(OuijaBoard, brokenPieces) == 0x430, "OuijaBoard.brokenPieces");
+static_assert(offsetof(OuijaBoard, breakParticles) == 0x438, "OuijaBoard.breakParticles");
+static_assert(offsetof(OuijaBoard, breakSound) == 0x440, "OuijaBoard.breakSound");
+static_assert(offsetof(OuijaBoard, moveSound) == 0x448, "OuijaBoard.moveSound");
+static_assert(offsetof(OuijaBoard, ouijaSequence) == 0x450, "OuijaBoard.ouijaSequence");
+static_assert(offsetof(OuijaBoard, purpose) == 0x458, "OuijaBoard.purpose");
+static_assert(offsetof(OuijaBoard, causeOfDeath) == 0x460, "OuijaBoard.causeOfDeath");
+static_assert(offsetof(OuijaBoard, feelings) == 0x468, "OuijaBoard.feelings");
+static_assert(offsetof(OuijaBoard, isHideAndSeek) == 0x470, "OuijaBoard.isHideAndSeek");
+static_assert(offsetof(OuijaBoard, allowAnotherQuestion) == 0x471, "OuijaBoard.allowAnotherQuestion");
+static_assert(offsetof(OuijaBoard, pcVoiceRecognitionUI) == 0x478, "OuijaBoard.pcVoiceRecognitionUI");
+static_assert(offsetof(OuijaBoard, vrVoiceRecognitionUI) == 0x480, "OuijaBoard.vrVoiceRecognitionUI");
+static_assert(offsetof(OuijaBoard, voiceRecognitionUI) == 0x488, "OuijaBoard.voiceRecognitionUI");
+static_assert(offsetof(OuijaBoard, speechRecognitionController) == 0x490, "OuijaBoard.speechRecognitionController");
+static_assert(offsetof(OuijaBoard, field_498) == 0x498, "OuijaBoard.field_498");
+static_assert(offsetof(OuijaBoard, field_499) == 0x499, "OuijaBoard.field_499");
+static_assert(offsetof(OuijaBoard, field_49a) == 0x49a, "OuijaBoard.field_49a");
+static_assert(offsetof(OuijaBoard, field_4a0) == 0x4a0, "OuijaBoard.field_4a0");
 
 }  // namespace pha::game

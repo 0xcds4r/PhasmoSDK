@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Mono/Security/X509/X509Extension.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_X509_Extensions_BasicConstraintsExtension : ::pha::game::Mono_Security_X509_X509Extension {
+#pragma pack(push, 1)
+struct Mono_Security_X509_Extensions_BasicConstraintsExtension : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x18];
     bool cA;  // 0x28
     uint8_t _pad_0x29[0x3];
     int32_t pathLenConstraint;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.X509.Extensions.BasicConstraintsExtension");
+        return klass;
+    }
+    void Decode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Encode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_CertificateAuthority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CertificateAuthority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_X509_Extensions_BasicConstraintsExtension) == 0x30, "sizeof(Mono_Security_X509_Extensions_BasicConstraintsExtension)");
+static_assert(offsetof(Mono_Security_X509_Extensions_BasicConstraintsExtension, cA) == 0x28, "Mono_Security_X509_Extensions_BasicConstraintsExtension.cA");
+static_assert(offsetof(Mono_Security_X509_Extensions_BasicConstraintsExtension, pathLenConstraint) == 0x2c, "Mono_Security_X509_Extensions_BasicConstraintsExtension.pathLenConstraint");
 
 }  // namespace pha::game

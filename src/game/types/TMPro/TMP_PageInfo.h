@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_TMP_PageInfo : ::pha::il2cpp::Il2CppObject {
-    int32_t firstCharacterIndex;  // 0x10
-    int32_t lastCharacterIndex;  // 0x14
-    float ascender;  // 0x18
-    float baseLine;  // 0x1c
-    float descender;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct TMPro_TMP_PageInfo {
+    int32_t firstCharacterIndex;  // 0x0
+    int32_t lastCharacterIndex;  // 0x4
+    float ascender;  // 0x8
+    float baseLine;  // 0xc
+    float descender;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_PageInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_PageInfo) == 0x28, "sizeof(TMPro_TMP_PageInfo)");
+static_assert(offsetof(TMPro_TMP_PageInfo, firstCharacterIndex) == 0x0, "TMPro_TMP_PageInfo.firstCharacterIndex");
+static_assert(offsetof(TMPro_TMP_PageInfo, lastCharacterIndex) == 0x4, "TMPro_TMP_PageInfo.lastCharacterIndex");
+static_assert(offsetof(TMPro_TMP_PageInfo, ascender) == 0x8, "TMPro_TMP_PageInfo.ascender");
+static_assert(offsetof(TMPro_TMP_PageInfo, baseLine) == 0xc, "TMPro_TMP_PageInfo.baseLine");
+static_assert(offsetof(TMPro_TMP_PageInfo, descender) == 0x10, "TMPro_TMP_PageInfo.descender");
 
 }  // namespace pha::game

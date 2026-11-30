@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Profiling/ProfilerCategory.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,17 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Profiling_LowLevel_Unsafe_ProfilerRecorderDescription {
-    ::pha::game::Unity_Profiling_ProfilerCategory category;  // 0x0
-    uint16_t flags;  // 0x2
-    uint8_t dataType;  // 0x4
-    uint8_t unitType;  // 0x5
-    uint8_t _pad_0x6[0x2];
+    Il2CppObject* category;  // 0x0
+    Il2CppObject* flags() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2, sizeof(value)); return value; }
+    Il2CppObject* dataType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* unitType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5, sizeof(value)); return value; }
     int32_t reserved0;  // 0x8
     int32_t nameUtf8Len;  // 0xc
-    void* nameUtf8;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderDescription");
+        return klass;
+    }
+    Il2CppObject* get_Category() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Category", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Flags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Flags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_UnitType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnitType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Profiling_LowLevel_Unsafe_ProfilerRecorderDescription) == 0x18, "sizeof(Unity_Profiling_LowLevel_Unsafe_ProfilerRecorderDescription)");
+static_assert(offsetof(Unity_Profiling_LowLevel_Unsafe_ProfilerRecorderDescription, category) == 0x0, "Unity_Profiling_LowLevel_Unsafe_ProfilerRecorderDescription.category");
+static_assert(offsetof(Unity_Profiling_LowLevel_Unsafe_ProfilerRecorderDescription, reserved0) == 0x8, "Unity_Profiling_LowLevel_Unsafe_ProfilerRecorderDescription.reserved0");
+static_assert(offsetof(Unity_Profiling_LowLevel_Unsafe_ProfilerRecorderDescription, nameUtf8Len) == 0xc, "Unity_Profiling_LowLevel_Unsafe_ProfilerRecorderDescription.nameUtf8Len");
 
 }  // namespace pha::game

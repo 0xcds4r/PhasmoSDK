@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Text_DecoderReplacementFallback : ::pha::game::System_Text_DecoderFallback {
-    ::pha::il2cpp::Il2CppString* _strDefault;  // 0x10
+#pragma pack(push, 1)
+struct System_Text_DecoderReplacementFallback : ::pha::game::System_Text_DecoderFallback {
+    Il2CppString* _strDefault;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.DecoderReplacementFallback");
+        return klass;
+    }
+    Il2CppString* get_DefaultString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* CreateFallbackBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFallbackBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_MaxCharCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxCharCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_DecoderReplacementFallback) == 0x18, "sizeof(System_Text_DecoderReplacementFallback)");
+static_assert(offsetof(System_Text_DecoderReplacementFallback, _strDefault) == 0x10, "System_Text_DecoderReplacementFallback._strDefault");
 
 }  // namespace pha::game

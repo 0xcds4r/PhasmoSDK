@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/DragAndDropArgs.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_HandleDragAndDropArgs : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_DragAndDropArgs m_DragAndDropArgs;  // 0x10
-    ::pha::unity::Vector2 _position_k__BackingField;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_HandleDragAndDropArgs {
+    Il2CppObject* m_DragAndDropArgs;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.HandleDragAndDropArgs");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_HandleDragAndDropArgs) == 0x38, "sizeof(UnityEngine_UIElements_HandleDragAndDropArgs)");
+static_assert(offsetof(UnityEngine_UIElements_HandleDragAndDropArgs, m_DragAndDropArgs) == 0x0, "UnityEngine_UIElements_HandleDragAndDropArgs.m_DragAndDropArgs");
 
 }  // namespace pha::game

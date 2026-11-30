@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ContactFilter2D : ::pha::il2cpp::Il2CppObject {
-    bool useTriggers;  // 0x10
-    bool useLayerMask;  // 0x11
-    bool useDepth;  // 0x12
-    bool useOutsideDepth;  // 0x13
-    bool useNormalAngle;  // 0x14
-    bool useOutsideNormalAngle;  // 0x15
-    uint8_t _pad_0x16[0x2];
-    ::pha::unity::LayerMask layerMask;  // 0x18
-    float minDepth;  // 0x1c
-    float maxDepth;  // 0x20
-    float minNormalAngle;  // 0x24
-    float maxNormalAngle;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_ContactFilter2D {
+    bool useTriggers;  // 0x0
+    bool useLayerMask;  // 0x1
+    bool useDepth;  // 0x2
+    bool useOutsideDepth;  // 0x3
+    bool useNormalAngle;  // 0x4
+    bool useOutsideNormalAngle;  // 0x5
+    uint8_t _pad_0x6[0x2];
+    Il2CppObject* layerMask;  // 0x8
+    float minDepth() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    float maxDepth;  // 0x10
+    float minNormalAngle;  // 0x14
+    float maxNormalAngle;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ContactFilter2D");
+        return klass;
+    }
+    void CheckConsistency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckConsistency", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLayerMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetDepth(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDepth", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* CreateLegacyFilter(int32_t a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateLegacyFilter", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ContactFilter2D) == 0x30, "sizeof(UnityEngine_ContactFilter2D)");
+static_assert(offsetof(UnityEngine_ContactFilter2D, useTriggers) == 0x0, "UnityEngine_ContactFilter2D.useTriggers");
+static_assert(offsetof(UnityEngine_ContactFilter2D, useLayerMask) == 0x1, "UnityEngine_ContactFilter2D.useLayerMask");
+static_assert(offsetof(UnityEngine_ContactFilter2D, useDepth) == 0x2, "UnityEngine_ContactFilter2D.useDepth");
+static_assert(offsetof(UnityEngine_ContactFilter2D, useOutsideDepth) == 0x3, "UnityEngine_ContactFilter2D.useOutsideDepth");
+static_assert(offsetof(UnityEngine_ContactFilter2D, useNormalAngle) == 0x4, "UnityEngine_ContactFilter2D.useNormalAngle");
+static_assert(offsetof(UnityEngine_ContactFilter2D, useOutsideNormalAngle) == 0x5, "UnityEngine_ContactFilter2D.useOutsideNormalAngle");
+static_assert(offsetof(UnityEngine_ContactFilter2D, layerMask) == 0x8, "UnityEngine_ContactFilter2D.layerMask");
+static_assert(offsetof(UnityEngine_ContactFilter2D, maxDepth) == 0x10, "UnityEngine_ContactFilter2D.maxDepth");
+static_assert(offsetof(UnityEngine_ContactFilter2D, minNormalAngle) == 0x14, "UnityEngine_ContactFilter2D.minNormalAngle");
+static_assert(offsetof(UnityEngine_ContactFilter2D, maxNormalAngle) == 0x18, "UnityEngine_ContactFilter2D.maxNormalAngle");
 
 }  // namespace pha::game

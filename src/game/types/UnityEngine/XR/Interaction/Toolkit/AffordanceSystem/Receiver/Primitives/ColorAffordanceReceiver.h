@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/AffordanceSystem/Receiver/BaseAsyncAffordanceStateReceiver_Color_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Primitives_ColorAffordanceThemeDatumProperty;
-struct Unity_XR_CoreUtils_Bindings_Variables_BindableVariable_Color_;
-struct Unity_XR_CoreUtils_ColorUnityEvent;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_ColorAffordanceReceiver : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_BaseAsyncAffordanceStateReceiver_Color_ {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Primitives_ColorAffordanceThemeDatumProperty* m_AffordanceThemeDatum;  // 0x98
-    ::pha::game::Unity_XR_CoreUtils_ColorUnityEvent* m_ValueUpdated;  // 0xa0
-    ::pha::game::Unity_XR_CoreUtils_Bindings_Variables_BindableVariable_Color_* _affordanceValue_k__BackingField;  // 0xa8
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_ColorAffordanceReceiver : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x88];
+    Il2CppObject* m_AffordanceThemeDatum;  // 0x98
+    Il2CppObject* m_ValueUpdated;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.Receiver.Primitives.ColorAffordanceReceiver");
+        return klass;
+    }
+    Il2CppObject* get_affordanceThemeDatum() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_affordanceThemeDatum", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_affordanceThemeDatum(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_affordanceThemeDatum", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_valueUpdated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueUpdated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_valueUpdated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_valueUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_defaultAffordanceTheme() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultAffordanceTheme", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_affordanceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_affordanceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ScheduleTweenJob(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScheduleTweenJob", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GenerateNewAffordanceThemeInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateNewAffordanceThemeInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnAffordanceValueUpdated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAffordanceValueUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_ColorAffordanceReceiver) == 0xb0, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_ColorAffordanceReceiver)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_ColorAffordanceReceiver, m_AffordanceThemeDatum) == 0x98, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_ColorAffordanceReceiver.m_AffordanceThemeDatum");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_ColorAffordanceReceiver, m_ValueUpdated) == 0xa0, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_ColorAffordanceReceiver.m_ValueUpdated");
 
 }  // namespace pha::game

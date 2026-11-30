@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,101 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_CompiledIdentityConstraint;
-struct System_Xml_Schema_XmlSchemaObjectCollection;
-struct System_Xml_Schema_XmlSchemaXPath;
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaIdentityConstraint : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
-    ::pha::il2cpp::Il2CppString* name;  // 0x50
-    ::pha::game::System_Xml_Schema_XmlSchemaXPath* selector;  // 0x58
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectCollection* fields;  // 0x60
-    ::pha::game::System_Xml_XmlQualifiedName* qualifiedName;  // 0x68
-    ::pha::game::System_Xml_Schema_CompiledIdentityConstraint* compiledConstraint;  // 0x70
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaIdentityConstraint : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
+    Il2CppString* name;  // 0x50
+    Il2CppObject* selector;  // 0x58
+    Il2CppObject* fields;  // 0x60
+    Il2CppObject* qualifiedName;  // 0x68
+    Il2CppObject* compiledConstraint;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaIdentityConstraint");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Selector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Selector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Selector(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Selector", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Fields() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Fields", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_QualifiedName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QualifiedName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetQualifiedName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetQualifiedName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CompiledConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompiledConstraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CompiledConstraint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CompiledConstraint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_NameAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_NameAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NameAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaIdentityConstraint) == 0x78, "sizeof(System_Xml_Schema_XmlSchemaIdentityConstraint)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaIdentityConstraint, name) == 0x50, "System_Xml_Schema_XmlSchemaIdentityConstraint.name");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaIdentityConstraint, selector) == 0x58, "System_Xml_Schema_XmlSchemaIdentityConstraint.selector");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaIdentityConstraint, fields) == 0x60, "System_Xml_Schema_XmlSchemaIdentityConstraint.fields");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaIdentityConstraint, qualifiedName) == 0x68, "System_Xml_Schema_XmlSchemaIdentityConstraint.qualifiedName");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaIdentityConstraint, compiledConstraint) == 0x70, "System_Xml_Schema_XmlSchemaIdentityConstraint.compiledConstraint");
 
 }  // namespace pha::game

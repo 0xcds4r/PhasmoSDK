@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -34,107 +35,48 @@ struct InventoryManager;
 struct LoadoutEquipment;
 struct LoadoutEquipmentTier;
 struct LoadoutManager;
-struct Photon_Realtime_Player;
+struct Player;
+struct PlayerCustomizationScreenManager;
 struct SingleplayerProfile;
 struct StoreManager;
-struct TMPro_TMP_Text;
-struct UnityEngine_Canvas;
-struct UnityEngine_CanvasGroup;
-struct UnityEngine_Sprite;
 
+#pragma pack(push, 1)
 struct GhostOS : ::pha::unity::MonoBehaviour {
     ::pha::game::StoreManager* storeManager;  // 0x20
     ::pha::game::InventoryManager* inventoryManager;  // 0x28
     ::pha::game::LoadoutManager* loadoutManager;  // 0x30
-    ::pha::game::SingleplayerProfile* singleplayerProfile;  // 0x38
-    ::pha::game::TMPro_TMP_Text* levelText;  // 0x40
-    ::pha::game::TMPro_TMP_Text* playerMoneyText;  // 0x48
-    Il2CppArray<::pha::game::GhostOSPlayer*>* players;  // 0x50
-    ::pha::game::UnityEngine_Canvas* shopCanvas;  // 0x58
-    ::pha::game::UnityEngine_Canvas* equipmentManagerCanvas;  // 0x60
-    ::pha::game::UnityEngine_Canvas* quickLoadoutCanvas;  // 0x68
-    ::pha::game::UnityEngine_Canvas* screensaverCanvas;  // 0x70
-    ::pha::game::UnityEngine_CanvasGroup* shopGroup;  // 0x78
-    ::pha::game::UnityEngine_CanvasGroup* equipmentManagerGroup;  // 0x80
-    ::pha::game::UnityEngine_CanvasGroup* quickLoadoutGroup;  // 0x88
-    ::pha::game::UnityEngine_CanvasGroup* screensaverGroup;  // 0x90
-    ::pha::game::TMPro_TMP_Text* shopText;  // 0x98
-    ::pha::game::TMPro_TMP_Text* inventoryText;  // 0xa0
-    ::pha::game::TMPro_TMP_Text* loadoutText;  // 0xa8
-    ::pha::unity::GameObject* shopDown;  // 0xb0
-    ::pha::unity::GameObject* equipmentUp;  // 0xb8
-    ::pha::unity::GameObject* equipmentDown;  // 0xc0
-    ::pha::unity::GameObject* loadoutUp;  // 0xc8
-    Il2CppArray<::pha::game::UnityEngine_Sprite*>* tierSprites;  // 0xd0
+    ::pha::game::PlayerCustomizationScreenManager* field_38;  // 0x38
+    ::pha::game::SingleplayerProfile* singleplayerProfile;  // 0x40
+    Il2CppObject* levelText;  // 0x48
+    Il2CppObject* playerMoneyText;  // 0x50
+    ::pha::game::GhostOSPlayer* players;  // 0x58
+    Il2CppObject* shopCanvas;  // 0x60
+    Il2CppObject* equipmentManagerCanvas;  // 0x68
+    Il2CppObject* quickLoadoutCanvas;  // 0x70
+    Il2CppObject* screensaverCanvas;  // 0x78
+    Il2CppObject* customizationCanvas;  // 0x80
+    Il2CppObject* shopGroup;  // 0x88
+    Il2CppObject* equipmentManagerGroup;  // 0x90
+    Il2CppObject* quickLoadoutGroup;  // 0x98
+    Il2CppObject* screensaverGroup;  // 0xa0
+    Il2CppObject* customizationGroup;  // 0xa8
+    Il2CppObject* shopText;  // 0xb0
+    Il2CppObject* inventoryText;  // 0xb8
+    Il2CppObject* loadoutText;  // 0xc0
+    Il2CppObject* customizationText;  // 0xc8
+    Il2CppObject* shopDown;  // 0xd0
+    Il2CppObject* equipmentUp;  // 0xd8
+    Il2CppObject* equipmentDown;  // 0xe0
+    Il2CppObject* loadoutUp;  // 0xe8
+    Il2CppObject* loadoutDown;  // 0xf0
+    Il2CppObject* customizationUp;  // 0xf8
+    Il2CppObject* tierSprites;  // 0x100
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostOS");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Focus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Focus", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void UnFocus() {
         static const il2cpp::Method method = StaticClass().GetMethod("UnFocus", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OpenShop(::pha::game::InventoryEquipment* a0, ::pha::game::InventoryEquipmentTier* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("OpenShop", {"InventoryEquipment", "InventoryEquipmentTier"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OpenShop(::pha::game::LoadoutEquipment* a0, ::pha::game::LoadoutEquipmentTier* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("OpenShop", {"LoadoutEquipment", "LoadoutEquipmentTier"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OpenShop() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenShop", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OpenInventory() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenInventory", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OpenLoadout() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenLoadout", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateAllUpgradeStatus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAllUpgradeStatus", 0);
         if (!method) {
             return;
         }
@@ -147,19 +89,12 @@ struct GhostOS : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void UpdateMoneyUI() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMoneyUI", 0);
+    void OpenShop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenShop", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void UpdatePlayers(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayers", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void UpdatePlayerColor(Il2CppObject* a0, int32_t a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerColor", 2);
@@ -175,33 +110,12 @@ struct GhostOS : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void CheckTierUnlockAchievements() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckTierUnlockAchievements", 0);
+    void OnLeftRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    Il2CppObject* GetTierSprite(::pha::game::Tier a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetTierSprite", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void SetCanvasVisibleAnimated(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetCanvasVisibleAnimated", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    void SetPanelSelected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPanelSelected", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
     }
     void OnJoinedRoom() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
@@ -210,52 +124,149 @@ struct GhostOS : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnLeftRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
+    void OpenInventory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenInventory", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void PlayerJoinedRoom(::pha::game::Photon_Realtime_Player* a0) {
+    void OpenShop(::pha::game::LoadoutEquipment* a0, ::pha::game::LoadoutEquipmentTier* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("OpenShop", {"LoadoutEquipment", "LoadoutEquipmentTier"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateAllUpgradeStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAllUpgradeStatus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenShop(::pha::game::InventoryEquipment* a0, ::pha::game::InventoryEquipmentTier* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("OpenShop", {"InventoryEquipment", "InventoryEquipmentTier"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdatePlayers(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OpenLoadout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenLoadout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlayerJoinedRoom(::pha::game::Player* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("PlayerJoinedRoom", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void PlayerLeftRoom(::pha::game::Photon_Realtime_Player* a0) {
+    void UpdateMoneyUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMoneyUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlayerLeftRoom(::pha::game::Player* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("PlayerLeftRoom", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckTierUnlockAchievements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckTierUnlockAchievements", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetTierSprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTierSprite", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenCustomization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenCustomization", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Focus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Focus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostOS, storeManager) == 0x20, "GhostOS.storeManager");
 static_assert(offsetof(GhostOS, inventoryManager) == 0x28, "GhostOS.inventoryManager");
 static_assert(offsetof(GhostOS, loadoutManager) == 0x30, "GhostOS.loadoutManager");
-static_assert(offsetof(GhostOS, singleplayerProfile) == 0x38, "GhostOS.singleplayerProfile");
-static_assert(offsetof(GhostOS, levelText) == 0x40, "GhostOS.levelText");
-static_assert(offsetof(GhostOS, playerMoneyText) == 0x48, "GhostOS.playerMoneyText");
-static_assert(offsetof(GhostOS, players) == 0x50, "GhostOS.players");
-static_assert(offsetof(GhostOS, shopCanvas) == 0x58, "GhostOS.shopCanvas");
-static_assert(offsetof(GhostOS, equipmentManagerCanvas) == 0x60, "GhostOS.equipmentManagerCanvas");
-static_assert(offsetof(GhostOS, quickLoadoutCanvas) == 0x68, "GhostOS.quickLoadoutCanvas");
-static_assert(offsetof(GhostOS, screensaverCanvas) == 0x70, "GhostOS.screensaverCanvas");
-static_assert(offsetof(GhostOS, shopGroup) == 0x78, "GhostOS.shopGroup");
-static_assert(offsetof(GhostOS, equipmentManagerGroup) == 0x80, "GhostOS.equipmentManagerGroup");
-static_assert(offsetof(GhostOS, quickLoadoutGroup) == 0x88, "GhostOS.quickLoadoutGroup");
-static_assert(offsetof(GhostOS, screensaverGroup) == 0x90, "GhostOS.screensaverGroup");
-static_assert(offsetof(GhostOS, shopText) == 0x98, "GhostOS.shopText");
-static_assert(offsetof(GhostOS, inventoryText) == 0xa0, "GhostOS.inventoryText");
-static_assert(offsetof(GhostOS, loadoutText) == 0xa8, "GhostOS.loadoutText");
-static_assert(offsetof(GhostOS, shopDown) == 0xb0, "GhostOS.shopDown");
-static_assert(offsetof(GhostOS, equipmentUp) == 0xb8, "GhostOS.equipmentUp");
-static_assert(offsetof(GhostOS, equipmentDown) == 0xc0, "GhostOS.equipmentDown");
-static_assert(offsetof(GhostOS, loadoutUp) == 0xc8, "GhostOS.loadoutUp");
-static_assert(offsetof(GhostOS, tierSprites) == 0xd0, "GhostOS.tierSprites");
-static_assert(sizeof(GhostOS) == 0xd8, "sizeof(GhostOS)");
+static_assert(offsetof(GhostOS, field_38) == 0x38, "GhostOS.field_38");
+static_assert(offsetof(GhostOS, singleplayerProfile) == 0x40, "GhostOS.singleplayerProfile");
+static_assert(offsetof(GhostOS, levelText) == 0x48, "GhostOS.levelText");
+static_assert(offsetof(GhostOS, playerMoneyText) == 0x50, "GhostOS.playerMoneyText");
+static_assert(offsetof(GhostOS, players) == 0x58, "GhostOS.players");
+static_assert(offsetof(GhostOS, shopCanvas) == 0x60, "GhostOS.shopCanvas");
+static_assert(offsetof(GhostOS, equipmentManagerCanvas) == 0x68, "GhostOS.equipmentManagerCanvas");
+static_assert(offsetof(GhostOS, quickLoadoutCanvas) == 0x70, "GhostOS.quickLoadoutCanvas");
+static_assert(offsetof(GhostOS, screensaverCanvas) == 0x78, "GhostOS.screensaverCanvas");
+static_assert(offsetof(GhostOS, customizationCanvas) == 0x80, "GhostOS.customizationCanvas");
+static_assert(offsetof(GhostOS, shopGroup) == 0x88, "GhostOS.shopGroup");
+static_assert(offsetof(GhostOS, equipmentManagerGroup) == 0x90, "GhostOS.equipmentManagerGroup");
+static_assert(offsetof(GhostOS, quickLoadoutGroup) == 0x98, "GhostOS.quickLoadoutGroup");
+static_assert(offsetof(GhostOS, screensaverGroup) == 0xa0, "GhostOS.screensaverGroup");
+static_assert(offsetof(GhostOS, customizationGroup) == 0xa8, "GhostOS.customizationGroup");
+static_assert(offsetof(GhostOS, shopText) == 0xb0, "GhostOS.shopText");
+static_assert(offsetof(GhostOS, inventoryText) == 0xb8, "GhostOS.inventoryText");
+static_assert(offsetof(GhostOS, loadoutText) == 0xc0, "GhostOS.loadoutText");
+static_assert(offsetof(GhostOS, customizationText) == 0xc8, "GhostOS.customizationText");
+static_assert(offsetof(GhostOS, shopDown) == 0xd0, "GhostOS.shopDown");
+static_assert(offsetof(GhostOS, equipmentUp) == 0xd8, "GhostOS.equipmentUp");
+static_assert(offsetof(GhostOS, equipmentDown) == 0xe0, "GhostOS.equipmentDown");
+static_assert(offsetof(GhostOS, loadoutUp) == 0xe8, "GhostOS.loadoutUp");
+static_assert(offsetof(GhostOS, loadoutDown) == 0xf0, "GhostOS.loadoutDown");
+static_assert(offsetof(GhostOS, customizationUp) == 0xf8, "GhostOS.customizationUp");
+static_assert(offsetof(GhostOS, tierSprites) == 0x100, "GhostOS.tierSprites");
 
 }  // namespace pha::game

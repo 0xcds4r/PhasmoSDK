@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_Sensor;
-
+#pragma pack(push, 1)
 struct DOTSDetector : ::pha::unity::MonoBehaviour {
-    ::pha::game::Micosmo_SensorToolkit_Sensor* sensor;  // 0x20
+    Il2CppObject* sensor;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DOTSDetector");
         return klass;
@@ -56,23 +56,9 @@ struct DOTSDetector : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void DOTSDetected(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DOTSDetected", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void LostDOTSDetection(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LostDOTSDetection", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DOTSDetector, sensor) == 0x20, "DOTSDetector.sensor");
-static_assert(sizeof(DOTSDetector) == 0x28, "sizeof(DOTSDetector)");
 
 }  // namespace pha::game

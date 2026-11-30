@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/InteropServices/HandleRef.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Vivox_vx_evt_account_edit_message_t : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_InteropServices_HandleRef swigCPtr;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_vx_evt_account_edit_message_t : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* swigCPtr;  // 0x10
+    uint8_t _pad_0x18[0x8];
     bool swigCMemOwn;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.vx_evt_account_edit_message_t");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_account_handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_account_handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_message_id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_message_id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_new_message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_new_message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int64_t get_edit_time() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_edit_time", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppString* get_displayname() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayname", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_from_user() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_from_user", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_language() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_language", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_vx_evt_account_edit_message_t) == 0x28, "sizeof(Unity_Services_Vivox_vx_evt_account_edit_message_t)");
+static_assert(offsetof(Unity_Services_Vivox_vx_evt_account_edit_message_t, swigCPtr) == 0x10, "Unity_Services_Vivox_vx_evt_account_edit_message_t.swigCPtr");
+static_assert(offsetof(Unity_Services_Vivox_vx_evt_account_edit_message_t, swigCMemOwn) == 0x20, "Unity_Services_Vivox_vx_evt_account_edit_message_t.swigCMemOwn");
 
 }  // namespace pha::game

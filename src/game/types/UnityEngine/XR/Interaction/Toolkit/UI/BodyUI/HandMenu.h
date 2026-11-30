@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Coroutine;
-struct UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPresetDatumProperty;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_Primitives_QuaternionTweenableVariable;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_Primitives_Vector3TweenableVariable;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable;
-struct Unity_XR_CoreUtils_Bindings_BindingsGroup;
-struct Unity_XR_CoreUtils_Bindings_Variables_BindableVariable_bool_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* m_HandMenuUIGameObject;  // 0x20
-    int32_t m_MenuHandedness;  // 0x28
-    int32_t m_HandMenuUpDirection;  // 0x2c
-    ::pha::unity::Transform* m_LeftPalmAnchor;  // 0x30
-    ::pha::unity::Transform* m_RightPalmAnchor;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_HandMenuUIGameObject;  // 0x20
+    ::pha::game::HandMenu_MenuHandedness m_MenuHandedness;  // 0x28
+    ::pha::game::HandMenu_UpDirection m_HandMenuUpDirection;  // 0x2c
+    Il2CppObject* m_LeftPalmAnchor;  // 0x30
+    Il2CppObject* m_RightPalmAnchor;  // 0x38
     float m_MinFollowDistance;  // 0x40
     float m_MaxFollowDistance;  // 0x44
     float m_MinToMaxDelaySeconds;  // 0x48
@@ -48,35 +42,435 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu : ::pha:
     uint8_t _pad_0x4d[0x3];
     float m_MenuVisibleGazeAngleDivergenceThreshold;  // 0x50
     float m_MenuVisibilityDotThreshold;  // 0x54
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable* m_HandAnchorSmartFollow;  // 0x58
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_Primitives_QuaternionTweenableVariable* m_RotTweenFollow;  // 0x60
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_Primitives_Vector3TweenableVariable* m_MenuScaleTweenable;  // 0x68
-    ::pha::game::Unity_XR_CoreUtils_Bindings_BindingsGroup* m_BindingsGroup;  // 0x70
-    ::pha::unity::Transform* m_CameraTransform;  // 0x78
-    bool m_WasMenuHiddenLastFrame;  // 0x80
-    uint8_t _pad_0x81[0x3];
-    int32_t m_LastHandThatMetRequirements;  // 0x84
-    bool m_AnimateMenuHideAndReveal;  // 0x88
+    float m_MenuHideGazeAngleDivergenceThresholdBuffer;  // 0x58
+    float m_MenuHideGazeDivergenceDotThresholdBuffer;  // 0x5c
+    Il2CppObject* m_HandAnchorSmartFollow;  // 0x60
+    Il2CppObject* m_RotTweenFollow;  // 0x68
+    Il2CppObject* m_MenuScaleTweenable;  // 0x70
+    Il2CppObject* m_BindingsGroup;  // 0x78
+    Il2CppObject* m_CameraTransform;  // 0x80
+    bool m_WasMenuHiddenLastFrame;  // 0x88
     uint8_t _pad_0x89[0x3];
-    float m_RevealHideAnimationDuration;  // 0x8c
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPresetDatumProperty* m_HandTrackingFollowPreset;  // 0x90
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowPresetDatumProperty* m_ControllerFollowPreset;  // 0x98
-    int32_t m_CurrentInputMode;  // 0xa0
-    uint8_t _pad_0xa4[0x4];
-    ::pha::unity::Transform* m_LeftOffsetRoot;  // 0xa8
-    ::pha::unity::Transform* m_RightOffsetRoot;  // 0xb0
-    ::pha::game::UnityEngine_Coroutine* m_HideCoroutine;  // 0xb8
-    ::pha::game::UnityEngine_Coroutine* m_ShowCoroutine;  // 0xc0
-    ::pha::unity::Transform* m_LastValidCameraTransform;  // 0xc8
-    ::pha::unity::Transform* m_LastValidPalmAnchor;  // 0xd0
-    ::pha::unity::Transform* m_LastValidPalmAnchorOffset;  // 0xd8
-    ::pha::unity::Vector3 m_InitialMenuLocalScale;  // 0xe0
-    uint8_t _pad_0xec[0x4];
-    ::pha::game::Unity_XR_CoreUtils_Bindings_Variables_BindableVariable_bool_* m_MenuVisibleBindableVariable;  // 0xf0
-    float m_LastValidTrackingTime;  // 0xf8
-    uint8_t _tail_0xfc[0x4];
+    ::pha::game::HandMenu_MenuHandedness m_LastHandThatMetRequirements;  // 0x8c
+    bool m_AnimateMenuHideAndReveal;  // 0x90
+    uint8_t _pad_0x91[0x3];
+    float m_RevealHideAnimationDuration;  // 0x94
+    bool m_HideMenuOnSelect;  // 0x98
+    uint8_t _pad_0x99[0x7];
+    Il2CppObject* m_InteractionManager;  // 0xa0
+    Il2CppObject* m_HandTrackingFollowPreset;  // 0xa8
+    Il2CppObject* m_ControllerFollowPreset;  // 0xb0
+    ::pha::game::XRInputModalityManager_InputMode m_CurrentInputMode;  // 0xb8
+    uint8_t _pad_0xbc[0x4];
+    Il2CppObject* m_LeftOffsetRoot;  // 0xc0
+    Il2CppObject* m_RightOffsetRoot;  // 0xc8
+    Il2CppObject* m_HideCoroutine;  // 0xd0
+    Il2CppObject* m_ShowCoroutine;  // 0xd8
+    Il2CppObject* m_LastValidCameraTransform;  // 0xe0
+    Il2CppObject* m_LastValidPalmAnchor;  // 0xe8
+    Il2CppObject* m_LastValidPalmAnchorOffset;  // 0xf0
+    Il2CppObject* m_InitialMenuLocalScale;  // 0xf8
+    uint8_t _pad_0x100[0x8];
+    Il2CppObject* m_MenuVisibleBindableVariable;  // 0x108
+    float m_LastValidTrackingTime;  // 0x110
+    uint8_t _pad_0x114[0x4];
+    Il2CppObject* m_HandMenuUIGameObjectTransform;  // 0x118
+    bool m_ShowMenuLeftHand;  // 0x120
+    bool m_ShowMenuRightHand;  // 0x121
+    bool m_PreviousGazeAngleMet;  // 0x122
+    uint8_t _pad_0x123[0x1];
+    float m_GazeDivergenceDotThresholdWithHideBuffer;  // 0x124
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.BodyUI.HandMenu");
+        return klass;
+    }
+    Il2CppObject* get_handMenuUIGameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_handMenuUIGameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_handMenuUIGameObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_handMenuUIGameObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::HandMenu_MenuHandedness get_menuHandedness() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_menuHandedness", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::HandMenu_MenuHandedness>(this);
+    }
+    void set_menuHandedness(::pha::game::HandMenu_MenuHandedness a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_menuHandedness", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::HandMenu_UpDirection get_handMenuUpDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_handMenuUpDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::HandMenu_UpDirection>(this);
+    }
+    void set_handMenuUpDirection(::pha::game::HandMenu_UpDirection a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_handMenuUpDirection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_leftPalmAnchor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftPalmAnchor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftPalmAnchor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftPalmAnchor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightPalmAnchor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightPalmAnchor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightPalmAnchor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightPalmAnchor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_minFollowDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minFollowDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minFollowDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minFollowDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_maxFollowDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxFollowDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxFollowDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxFollowDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_minToMaxDelaySeconds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minToMaxDelaySeconds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minToMaxDelaySeconds(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minToMaxDelaySeconds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hideMenuWhenGazeDiverges() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hideMenuWhenGazeDiverges", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hideMenuWhenGazeDiverges(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hideMenuWhenGazeDiverges", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_menuVisibleGazeDivergenceThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_menuVisibleGazeDivergenceThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_menuVisibleGazeDivergenceThreshold(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_menuVisibleGazeDivergenceThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_menuHideGazeDivergenceThresholdBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_menuHideGazeDivergenceThresholdBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_menuHideGazeDivergenceThresholdBuffer(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_menuHideGazeDivergenceThresholdBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_animateMenuHideAndRevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animateMenuHideAndRevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_animateMenuHideAndRevel(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_animateMenuHideAndRevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_revealHideAnimationDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_revealHideAnimationDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_revealHideAnimationDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_revealHideAnimationDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hideMenuOnSelect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hideMenuOnSelect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hideMenuOnSelect(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hideMenuOnSelect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_interactionManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_interactionManager(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactionManager", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInputModeChanged(::pha::game::XRInputModalityManager_InputMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInputModeChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetCurrentPreset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentPreset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ShowMenu() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShowMenu", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnMenuShown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMenuShown", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HideMenu() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HideMenu", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnMenuHidden() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMenuHidden", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool TryGetTrackedAnchors(::pha::game::HandMenu_MenuHandedness a0, Il2CppObject* a1, ::pha::game::HandMenu_MenuHandedness a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetTrackedAnchors", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
+    bool TryGetInteractionManager(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInteractionManager", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void GetTransformAnchorsForHandedness(::pha::game::HandMenu_MenuHandedness a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTransformAnchorsForHandedness", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetReferenceUpDirection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReferenceUpDirection", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool PalmMeetsRequirements(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PalmMeetsRequirements", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    bool TryGetCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetCamera", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static float AngleToDot(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AngleToDot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu) == 0x100, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_HandMenuUIGameObject) == 0x20, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_HandMenuUIGameObject");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_MenuHandedness) == 0x28, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_MenuHandedness");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_HandMenuUpDirection) == 0x2c, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_HandMenuUpDirection");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_LeftPalmAnchor) == 0x30, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_LeftPalmAnchor");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_RightPalmAnchor) == 0x38, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_RightPalmAnchor");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_MinFollowDistance) == 0x40, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_MinFollowDistance");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_MaxFollowDistance) == 0x44, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_MaxFollowDistance");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_MinToMaxDelaySeconds) == 0x48, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_MinToMaxDelaySeconds");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_HideMenuWhenGazeDiverges) == 0x4c, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_HideMenuWhenGazeDiverges");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_MenuVisibleGazeAngleDivergenceThreshold) == 0x50, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_MenuVisibleGazeAngleDivergenceThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_MenuVisibilityDotThreshold) == 0x54, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_MenuVisibilityDotThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_MenuHideGazeAngleDivergenceThresholdBuffer) == 0x58, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_MenuHideGazeAngleDivergenceThresholdBuffer");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_MenuHideGazeDivergenceDotThresholdBuffer) == 0x5c, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_MenuHideGazeDivergenceDotThresholdBuffer");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_HandAnchorSmartFollow) == 0x60, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_HandAnchorSmartFollow");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_RotTweenFollow) == 0x68, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_RotTweenFollow");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_MenuScaleTweenable) == 0x70, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_MenuScaleTweenable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_BindingsGroup) == 0x78, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_BindingsGroup");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_CameraTransform) == 0x80, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_CameraTransform");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_WasMenuHiddenLastFrame) == 0x88, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_WasMenuHiddenLastFrame");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_LastHandThatMetRequirements) == 0x8c, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_LastHandThatMetRequirements");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_AnimateMenuHideAndReveal) == 0x90, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_AnimateMenuHideAndReveal");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_RevealHideAnimationDuration) == 0x94, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_RevealHideAnimationDuration");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_HideMenuOnSelect) == 0x98, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_HideMenuOnSelect");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_InteractionManager) == 0xa0, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_InteractionManager");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_HandTrackingFollowPreset) == 0xa8, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_HandTrackingFollowPreset");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_ControllerFollowPreset) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_ControllerFollowPreset");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_CurrentInputMode) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_CurrentInputMode");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_LeftOffsetRoot) == 0xc0, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_LeftOffsetRoot");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_RightOffsetRoot) == 0xc8, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_RightOffsetRoot");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_HideCoroutine) == 0xd0, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_HideCoroutine");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_ShowCoroutine) == 0xd8, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_ShowCoroutine");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_LastValidCameraTransform) == 0xe0, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_LastValidCameraTransform");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_LastValidPalmAnchor) == 0xe8, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_LastValidPalmAnchor");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_LastValidPalmAnchorOffset) == 0xf0, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_LastValidPalmAnchorOffset");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_InitialMenuLocalScale) == 0xf8, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_InitialMenuLocalScale");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_MenuVisibleBindableVariable) == 0x108, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_MenuVisibleBindableVariable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_LastValidTrackingTime) == 0x110, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_LastValidTrackingTime");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_HandMenuUIGameObjectTransform) == 0x118, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_HandMenuUIGameObjectTransform");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_ShowMenuLeftHand) == 0x120, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_ShowMenuLeftHand");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_ShowMenuRightHand) == 0x121, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_ShowMenuRightHand");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_PreviousGazeAngleMet) == 0x122, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_PreviousGazeAngleMet");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu, m_GazeDivergenceDotThresholdWithHideBuffer) == 0x124, "UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_HandMenu.m_GazeDivergenceDotThresholdWithHideBuffer");
 
 }  // namespace pha::game

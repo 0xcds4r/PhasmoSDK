@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,248 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) FileBasedPrefs : ::pha::il2cpp::Il2CppObject {
-};
+struct FileBasedPrefsSaveFileModel;
 
-static_assert(sizeof(FileBasedPrefs) == 0x10, "sizeof(FileBasedPrefs)");
+#pragma pack(push, 1)
+struct FileBasedPrefs : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("FileBasedPrefs");
+        return klass;
+    }
+    static void Quit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Quit", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void RunOnStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunOnStart", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SetString(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetString", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppString* GetString(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static void SetInt(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInt", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t GetInt(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void SetFloat(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFloat", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float GetFloat(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloat", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static void SetBool(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBool", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool GetBool(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBool", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool HasKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool HasKeyForString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasKeyForString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool HasKeyForInt(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasKeyForInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool HasKeyForFloat(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasKeyForFloat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool HasKeyForBool(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasKeyForBool", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void DeleteKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteKey", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DeleteString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteString", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DeleteInt(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteInt", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DeleteFloat(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteFloat", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DeleteBool(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteBool", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DeleteAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteAll", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void OverwriteLocalSaveFile(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverwriteLocalSaveFile", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::FileBasedPrefsSaveFileModel* GetSaveFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSaveFile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::FileBasedPrefsSaveFileModel*>();
+    }
+    static Il2CppString* GetSaveFilePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSaveFilePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* GetSaveFileAsJson() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSaveFileAsJson", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* GetDataFromSaveFile(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataFromSaveFile", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void AddDataToSaveFile(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDataToSaveFile", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SaveSaveFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveSaveFile", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void WriteToSaveFile(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteToSaveFile", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void CheckSaveFileExists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSaveFileExists", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool DoesSaveFileExist() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoesSaveFileExist", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void CreateNewSaveFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNewSaveFile", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppString* DataScrambler(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DataScrambler", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

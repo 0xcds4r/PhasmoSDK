@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ClickDetector_ButtonClickStatus_;
-
-struct alignas(8) UnityEngine_UIElements_ClickDetector : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_ClickDetector_ButtonClickStatus_* m_ClickStatus;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ClickDetector : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ClickStatus;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ClickDetector");
+        return klass;
+    }
+    static int32_t get_s_DoubleClickTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_s_DoubleClickTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_s_DoubleClickTime(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_s_DoubleClickTime", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void StartClickTracking(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartClickTracking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SendClickEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendClickEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CancelClickTracking(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelClickTracking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool ContainsPointer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsPointer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    void Cleanup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ClickDetector) == 0x18, "sizeof(UnityEngine_UIElements_ClickDetector)");
+static_assert(offsetof(UnityEngine_UIElements_ClickDetector, m_ClickStatus) == 0x10, "UnityEngine_UIElements_ClickDetector.m_ClickStatus");
 
 }  // namespace pha::game

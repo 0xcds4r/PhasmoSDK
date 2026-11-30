@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,61 +28,763 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_Calendar;
-struct System_Globalization_CalendarId;
-struct System_Globalization_CompareInfo;
-struct System_Globalization_CultureData;
-struct System_Globalization_CultureInfo;
-struct System_Globalization_DateTimeFormatInfo_TokenHashValue;
+struct DateTimeFormatInfo_TokenHashValue;
 
-struct alignas(8) System_Globalization_DateTimeFormatInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Globalization_CultureData* _cultureData;  // 0x10
-    ::pha::il2cpp::Il2CppString* _name;  // 0x18
-    ::pha::il2cpp::Il2CppString* _langName;  // 0x20
-    ::pha::game::System_Globalization_CompareInfo* _compareInfo;  // 0x28
-    ::pha::game::System_Globalization_CultureInfo* _cultureInfo;  // 0x30
-    ::pha::il2cpp::Il2CppString* amDesignator;  // 0x38
-    ::pha::il2cpp::Il2CppString* pmDesignator;  // 0x40
-    ::pha::il2cpp::Il2CppString* dateSeparator;  // 0x48
-    ::pha::il2cpp::Il2CppString* generalShortTimePattern;  // 0x50
-    ::pha::il2cpp::Il2CppString* generalLongTimePattern;  // 0x58
-    ::pha::il2cpp::Il2CppString* timeSeparator;  // 0x60
-    ::pha::il2cpp::Il2CppString* monthDayPattern;  // 0x68
-    ::pha::il2cpp::Il2CppString* dateTimeOffsetPattern;  // 0x70
-    ::pha::game::System_Globalization_Calendar* calendar;  // 0x78
+#pragma pack(push, 1)
+struct System_Globalization_DateTimeFormatInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _cultureData;  // 0x10
+    Il2CppString* _name;  // 0x18
+    Il2CppString* _langName;  // 0x20
+    Il2CppObject* _compareInfo;  // 0x28
+    Il2CppObject* _cultureInfo;  // 0x30
+    Il2CppString* amDesignator;  // 0x38
+    Il2CppString* pmDesignator;  // 0x40
+    Il2CppString* dateSeparator;  // 0x48
+    Il2CppString* generalShortTimePattern;  // 0x50
+    Il2CppString* generalLongTimePattern;  // 0x58
+    Il2CppString* timeSeparator;  // 0x60
+    Il2CppString* monthDayPattern;  // 0x68
+    Il2CppString* dateTimeOffsetPattern;  // 0x70
+    Il2CppObject* calendar;  // 0x78
     int32_t firstDayOfWeek;  // 0x80
     int32_t calendarWeekRule;  // 0x84
-    ::pha::il2cpp::Il2CppString* fullDateTimePattern;  // 0x88
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* abbreviatedDayNames;  // 0x90
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_superShortDayNames;  // 0x98
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* dayNames;  // 0xa0
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* abbreviatedMonthNames;  // 0xa8
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* monthNames;  // 0xb0
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* genitiveMonthNames;  // 0xb8
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_genitiveAbbreviatedMonthNames;  // 0xc0
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* leapYearMonthNames;  // 0xc8
-    ::pha::il2cpp::Il2CppString* longDatePattern;  // 0xd0
-    ::pha::il2cpp::Il2CppString* shortDatePattern;  // 0xd8
-    ::pha::il2cpp::Il2CppString* yearMonthPattern;  // 0xe0
-    ::pha::il2cpp::Il2CppString* longTimePattern;  // 0xe8
-    ::pha::il2cpp::Il2CppString* shortTimePattern;  // 0xf0
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* allYearMonthPatterns;  // 0xf8
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* allShortDatePatterns;  // 0x100
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* allLongDatePatterns;  // 0x108
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* allShortTimePatterns;  // 0x110
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* allLongTimePatterns;  // 0x118
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_eraNames;  // 0x120
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_abbrevEraNames;  // 0x128
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_abbrevEnglishEraNames;  // 0x130
-    Il2CppArray<::pha::game::System_Globalization_CalendarId*>* optionalCalendars;  // 0x138
+    Il2CppString* fullDateTimePattern;  // 0x88
+    Il2CppString* abbreviatedDayNames;  // 0x90
+    Il2CppString* m_superShortDayNames;  // 0x98
+    Il2CppString* dayNames;  // 0xa0
+    Il2CppString* abbreviatedMonthNames;  // 0xa8
+    Il2CppString* monthNames;  // 0xb0
+    Il2CppString* genitiveMonthNames;  // 0xb8
+    Il2CppString* m_genitiveAbbreviatedMonthNames;  // 0xc0
+    Il2CppString* leapYearMonthNames;  // 0xc8
+    Il2CppString* longDatePattern;  // 0xd0
+    Il2CppString* shortDatePattern;  // 0xd8
+    Il2CppString* yearMonthPattern;  // 0xe0
+    Il2CppString* longTimePattern;  // 0xe8
+    Il2CppString* shortTimePattern;  // 0xf0
+    Il2CppString* allYearMonthPatterns;  // 0xf8
+    Il2CppString* allShortDatePatterns;  // 0x100
+    Il2CppString* allLongDatePatterns;  // 0x108
+    Il2CppString* allShortTimePatterns;  // 0x110
+    Il2CppString* allLongTimePatterns;  // 0x118
+    Il2CppString* m_eraNames;  // 0x120
+    Il2CppString* m_abbrevEraNames;  // 0x128
+    Il2CppString* m_abbrevEnglishEraNames;  // 0x130
+    Il2CppObject* optionalCalendars;  // 0x138
     bool _isReadOnly;  // 0x140
     uint8_t _pad_0x141[0x3];
-    int32_t formatFlags;  // 0x144
-    ::pha::il2cpp::Il2CppString* _fullTimeSpanPositivePattern;  // 0x148
-    ::pha::il2cpp::Il2CppString* _fullTimeSpanNegativePattern;  // 0x150
-    Il2CppArray<::pha::game::System_Globalization_DateTimeFormatInfo_TokenHashValue*>* _dtfiTokenHash;  // 0x158
+    Il2CppObject* formatFlags;  // 0x144
+    Il2CppString* _fullTimeSpanPositivePattern() const { Il2CppString* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x148, sizeof(value)); return value; }
+    uint8_t _pad_0x14c[0x4];
+    Il2CppString* _fullTimeSpanNegativePattern;  // 0x150
+    ::pha::game::DateTimeFormatInfo_TokenHashValue* _dtfiTokenHash;  // 0x158
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.DateTimeFormatInfo");
+        return klass;
+    }
+    Il2CppString* get_CultureName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CultureName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Culture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Culture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_LanguageName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LanguageName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* internalGetAbbreviatedDayOfWeekNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetAbbreviatedDayOfWeekNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* internalGetAbbreviatedDayOfWeekNamesCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetAbbreviatedDayOfWeekNamesCore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* internalGetDayOfWeekNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetDayOfWeekNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* internalGetDayOfWeekNamesCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetDayOfWeekNamesCore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* internalGetAbbreviatedMonthNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetAbbreviatedMonthNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* internalGetAbbreviatedMonthNamesCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetAbbreviatedMonthNamesCore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* internalGetMonthNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetMonthNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* internalGetMonthNamesCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetMonthNamesCore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void InitializeOverridableProperties(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeOverridableProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* get_InvariantInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InvariantInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CurrentInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetInstance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* GetFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_AMDesignator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AMDesignator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Calendar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Calendar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Calendar(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Calendar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_OptionalCalendars() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OptionalCalendars", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_EraNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EraNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetEraName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEraName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* get_AbbreviatedEraNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AbbreviatedEraNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetAbbreviatedEraName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAbbreviatedEraName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* get_AbbreviatedEnglishEraNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AbbreviatedEnglishEraNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DateSeparator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DateSeparator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_FullDateTimePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FullDateTimePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_LongDatePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LongDatePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_LongTimePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LongTimePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_MonthDayPattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MonthDayPattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_PMDesignator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PMDesignator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_RFC1123Pattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RFC1123Pattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ShortDatePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShortDatePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ShortTimePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShortTimePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_SortableDateTimePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SortableDateTimePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_GeneralShortTimePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GeneralShortTimePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_GeneralLongTimePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GeneralLongTimePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DateTimeOffsetPattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DateTimeOffsetPattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_TimeSeparator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TimeSeparator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_UniversalSortableDateTimePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UniversalSortableDateTimePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_YearMonthPattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_YearMonthPattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_AbbreviatedDayNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AbbreviatedDayNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DayNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DayNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_AbbreviatedMonthNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AbbreviatedMonthNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_MonthNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MonthNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_HasSpacesInMonthNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasSpacesInMonthNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasSpacesInDayNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasSpacesInDayNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* internalGetMonthName(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetMonthName", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    Il2CppString* internalGetGenitiveMonthNames(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetGenitiveMonthNames", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* internalGetLeapYearMonthNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetLeapYearMonthNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetAbbreviatedDayName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAbbreviatedDayName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static Il2CppString* GetCombinedPatterns(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCombinedPatterns", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    Il2CppString* GetAllDateTimePatterns(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllDateTimePatterns", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetDayName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDayName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetAbbreviatedMonthName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAbbreviatedMonthName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetMonthName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMonthName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static Il2CppString* GetMergedPatterns(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMergedPatterns", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    Il2CppString* get_AllYearMonthPatterns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllYearMonthPatterns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_AllShortDatePatterns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllShortDatePatterns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_AllShortTimePatterns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllShortTimePatterns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_AllLongDatePatterns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllLongDatePatterns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_AllLongTimePatterns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllLongTimePatterns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_UnclonedYearMonthPatterns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnclonedYearMonthPatterns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_UnclonedShortDatePatterns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnclonedShortDatePatterns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_UnclonedLongDatePatterns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnclonedLongDatePatterns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_UnclonedShortTimePatterns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnclonedShortTimePatterns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_UnclonedLongTimePatterns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnclonedLongTimePatterns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* ReadOnly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadOnly", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_MonthGenitiveNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MonthGenitiveNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_FullTimeSpanPositivePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FullTimeSpanPositivePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_FullTimeSpanNegativePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FullTimeSpanNegativePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_CompareInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompareInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void ValidateStyles(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateStyles", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppObject* get_FormatFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FormatFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* InitializeFormatFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeFormatFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_HasForceTwoDigitYears() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasForceTwoDigitYears", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasYearMonthAdjustment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasYearMonthAdjustment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool YearMonthAdjustment(int32_t a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("YearMonthAdjustment", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    static Il2CppObject* GetJapaneseCalendarDTFI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJapaneseCalendarDTFI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetTaiwanCalendarDTFI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTaiwanCalendarDTFI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void ClearTokenHashTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearTokenHashTable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::DateTimeFormatInfo_TokenHashValue* CreateTokenHashTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTokenHashTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DateTimeFormatInfo_TokenHashValue*>(this);
+    }
+    void PopulateSpecialTokenHashTable(::pha::game::DateTimeFormatInfo_TokenHashValue* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateSpecialTokenHashTable", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static bool IsJapaneseCalendar(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsJapaneseCalendar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void AddMonthNames(::pha::game::DateTimeFormatInfo_TokenHashValue* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMonthNames", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static bool TryParseHebrewNumber(Il2CppObject* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseHebrewNumber", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool IsHebrewChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHebrewChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool IsAllowedJapaneseTokenFollowedByNonSpaceLetter(Il2CppString* a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAllowedJapaneseTokenFollowedByNonSpaceLetter", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Tokenize(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Tokenize", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void InsertAtCurrentHashNode(::pha::game::DateTimeFormatInfo_TokenHashValue* a0, Il2CppString* a1, char16_t a2, Il2CppObject* a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertAtCurrentHashNode", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void InsertHash(::pha::game::DateTimeFormatInfo_TokenHashValue* a0, Il2CppString* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertHash", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool CompareStringIgnoreCaseOptimized(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareStringIgnoreCaseOptimized", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_DateTimeFormatInfo) == 0x160, "sizeof(System_Globalization_DateTimeFormatInfo)");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, _cultureData) == 0x10, "System_Globalization_DateTimeFormatInfo._cultureData");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, _name) == 0x18, "System_Globalization_DateTimeFormatInfo._name");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, _langName) == 0x20, "System_Globalization_DateTimeFormatInfo._langName");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, _compareInfo) == 0x28, "System_Globalization_DateTimeFormatInfo._compareInfo");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, _cultureInfo) == 0x30, "System_Globalization_DateTimeFormatInfo._cultureInfo");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, amDesignator) == 0x38, "System_Globalization_DateTimeFormatInfo.amDesignator");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, pmDesignator) == 0x40, "System_Globalization_DateTimeFormatInfo.pmDesignator");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, dateSeparator) == 0x48, "System_Globalization_DateTimeFormatInfo.dateSeparator");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, generalShortTimePattern) == 0x50, "System_Globalization_DateTimeFormatInfo.generalShortTimePattern");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, generalLongTimePattern) == 0x58, "System_Globalization_DateTimeFormatInfo.generalLongTimePattern");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, timeSeparator) == 0x60, "System_Globalization_DateTimeFormatInfo.timeSeparator");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, monthDayPattern) == 0x68, "System_Globalization_DateTimeFormatInfo.monthDayPattern");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, dateTimeOffsetPattern) == 0x70, "System_Globalization_DateTimeFormatInfo.dateTimeOffsetPattern");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, calendar) == 0x78, "System_Globalization_DateTimeFormatInfo.calendar");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, firstDayOfWeek) == 0x80, "System_Globalization_DateTimeFormatInfo.firstDayOfWeek");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, calendarWeekRule) == 0x84, "System_Globalization_DateTimeFormatInfo.calendarWeekRule");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, fullDateTimePattern) == 0x88, "System_Globalization_DateTimeFormatInfo.fullDateTimePattern");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, abbreviatedDayNames) == 0x90, "System_Globalization_DateTimeFormatInfo.abbreviatedDayNames");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, m_superShortDayNames) == 0x98, "System_Globalization_DateTimeFormatInfo.m_superShortDayNames");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, dayNames) == 0xa0, "System_Globalization_DateTimeFormatInfo.dayNames");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, abbreviatedMonthNames) == 0xa8, "System_Globalization_DateTimeFormatInfo.abbreviatedMonthNames");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, monthNames) == 0xb0, "System_Globalization_DateTimeFormatInfo.monthNames");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, genitiveMonthNames) == 0xb8, "System_Globalization_DateTimeFormatInfo.genitiveMonthNames");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, m_genitiveAbbreviatedMonthNames) == 0xc0, "System_Globalization_DateTimeFormatInfo.m_genitiveAbbreviatedMonthNames");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, leapYearMonthNames) == 0xc8, "System_Globalization_DateTimeFormatInfo.leapYearMonthNames");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, longDatePattern) == 0xd0, "System_Globalization_DateTimeFormatInfo.longDatePattern");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, shortDatePattern) == 0xd8, "System_Globalization_DateTimeFormatInfo.shortDatePattern");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, yearMonthPattern) == 0xe0, "System_Globalization_DateTimeFormatInfo.yearMonthPattern");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, longTimePattern) == 0xe8, "System_Globalization_DateTimeFormatInfo.longTimePattern");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, shortTimePattern) == 0xf0, "System_Globalization_DateTimeFormatInfo.shortTimePattern");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, allYearMonthPatterns) == 0xf8, "System_Globalization_DateTimeFormatInfo.allYearMonthPatterns");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, allShortDatePatterns) == 0x100, "System_Globalization_DateTimeFormatInfo.allShortDatePatterns");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, allLongDatePatterns) == 0x108, "System_Globalization_DateTimeFormatInfo.allLongDatePatterns");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, allShortTimePatterns) == 0x110, "System_Globalization_DateTimeFormatInfo.allShortTimePatterns");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, allLongTimePatterns) == 0x118, "System_Globalization_DateTimeFormatInfo.allLongTimePatterns");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, m_eraNames) == 0x120, "System_Globalization_DateTimeFormatInfo.m_eraNames");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, m_abbrevEraNames) == 0x128, "System_Globalization_DateTimeFormatInfo.m_abbrevEraNames");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, m_abbrevEnglishEraNames) == 0x130, "System_Globalization_DateTimeFormatInfo.m_abbrevEnglishEraNames");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, optionalCalendars) == 0x138, "System_Globalization_DateTimeFormatInfo.optionalCalendars");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, _isReadOnly) == 0x140, "System_Globalization_DateTimeFormatInfo._isReadOnly");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, formatFlags) == 0x144, "System_Globalization_DateTimeFormatInfo.formatFlags");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, _fullTimeSpanNegativePattern) == 0x150, "System_Globalization_DateTimeFormatInfo._fullTimeSpanNegativePattern");
+static_assert(offsetof(System_Globalization_DateTimeFormatInfo, _dtfiTokenHash) == 0x158, "System_Globalization_DateTimeFormatInfo._dtfiTokenHash");
 
 }  // namespace pha::game

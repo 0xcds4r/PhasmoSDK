@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Diagnostics_TraceListener : ::pha::game::System_MarshalByRefObject {
+#pragma pack(push, 1)
+struct System_Diagnostics_TraceListener : ::pha::game::System_MarshalByRefObject {
     int32_t indentLevel;  // 0x18
     int32_t indentSize;  // 0x1c
     bool needIndent;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::il2cpp::Il2CppString* listenerName;  // 0x28
+    Il2CppString* listenerName;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Diagnostics.TraceListener");
+        return klass;
+    }
+    bool get_IsThreadSafe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsThreadSafe", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_IndentLevel(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IndentLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_IndentSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IndentSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_NeedIndent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NeedIndent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_NeedIndent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NeedIndent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteIndent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteIndent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteLine(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Diagnostics_TraceListener) == 0x30, "sizeof(System_Diagnostics_TraceListener)");
+static_assert(offsetof(System_Diagnostics_TraceListener, indentLevel) == 0x18, "System_Diagnostics_TraceListener.indentLevel");
+static_assert(offsetof(System_Diagnostics_TraceListener, indentSize) == 0x1c, "System_Diagnostics_TraceListener.indentSize");
+static_assert(offsetof(System_Diagnostics_TraceListener, needIndent) == 0x20, "System_Diagnostics_TraceListener.needIndent");
+static_assert(offsetof(System_Diagnostics_TraceListener, listenerName) == 0x28, "System_Diagnostics_TraceListener.listenerName");
 
 }  // namespace pha::game

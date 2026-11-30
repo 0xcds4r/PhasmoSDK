@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Reactor/Internal/DynamicReaction_Texture2D__int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Internal_ReactionCallback_Texture2D_;
-struct System_Collections_Generic_List_Texture2D_;
-
-struct alignas(8) Doozy_Runtime_Reactor_Reactions_Texture2DReaction : ::pha::game::Doozy_Runtime_Reactor_Internal_DynamicReaction_Texture2D__int_ {
-    ::pha::game::System_Collections_Generic_List_Texture2D_* _textures_k__BackingField;  // 0x130
-    ::pha::game::Doozy_Runtime_Reactor_Internal_ReactionCallback_Texture2D_* OnFrameChangedCallback;  // 0x138
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Reactions_Texture2DReaction : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x128];
+    Il2CppObject* OnFrameChangedCallback;  // 0x138
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Reactions.Texture2DReaction");
+        return klass;
+    }
+    int32_t get_currentFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_firstFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_lastFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_textures(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textures", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_textures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textures", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_numberOfFrames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numberOfFrames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Reactions_Texture2DReaction) == 0x140, "sizeof(Doozy_Runtime_Reactor_Reactions_Texture2DReaction)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_Texture2DReaction, OnFrameChangedCallback) == 0x138, "Doozy_Runtime_Reactor_Reactions_Texture2DReaction.OnFrameChangedCallback");
 
 }  // namespace pha::game

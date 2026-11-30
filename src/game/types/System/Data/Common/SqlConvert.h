@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,148 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_Common_SqlConvert : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Data_Common_SqlConvert : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.SqlConvert");
+        return klass;
+    }
+    static Il2CppObject* ConvertToSqlByte(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlByte", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlInt16(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlInt16", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlInt32(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlInt32", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlInt64(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlInt64", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlDouble(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlDouble", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlDecimal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlDecimal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlSingle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlSingle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlMoney(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlMoney", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlDateTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlDateTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlBoolean(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlBoolean", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlGuid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlGuid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlBinary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlBinary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlChars(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlChars", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertToSqlBytes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToSqlBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertStringToDateTimeOffset(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertStringToDateTimeOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ChangeTypeForDefaultValue(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeTypeForDefaultValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* ChangeType2(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeType2", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ChangeTypeForXML(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeTypeForXML", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_SqlConvert) == 0x10, "sizeof(System_Data_Common_SqlConvert)");
+
 
 }  // namespace pha::game

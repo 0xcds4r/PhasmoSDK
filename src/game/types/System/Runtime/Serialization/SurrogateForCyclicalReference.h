@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Serialization_ISerializationSurrogate;
-
-struct alignas(8) System_Runtime_Serialization_SurrogateForCyclicalReference : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_Serialization_ISerializationSurrogate* innerSurrogate;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_SurrogateForCyclicalReference : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* innerSurrogate;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.SurrogateForCyclicalReference");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* SetObjectData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetObjectData", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_SurrogateForCyclicalReference) == 0x18, "sizeof(System_Runtime_Serialization_SurrogateForCyclicalReference)");
+static_assert(offsetof(System_Runtime_Serialization_SurrogateForCyclicalReference, innerSurrogate) == 0x10, "System_Runtime_Serialization_SurrogateForCyclicalReference.innerSurrogate");
 
 }  // namespace pha::game

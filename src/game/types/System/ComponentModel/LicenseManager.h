@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,141 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_LicenseManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_ComponentModel_LicenseManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.LicenseManager");
+        return klass;
+    }
+    static Il2CppObject* get_CurrentContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_CurrentContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CurrentContext", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_UsageMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UsageMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void CacheProvider(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CacheProvider", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* CreateWithContext(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWithContext", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateWithContext(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWithContext", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static bool GetCachedNoLicenseProvider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedNoLicenseProvider", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetCachedProvider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedProvider", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetCachedProviderInstance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedProviderInstance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool IsLicensed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLicensed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValid(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void LockContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LockContext", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UnlockContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnlockContext", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool ValidateInternal(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateInternal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool ValidateInternalRecursive(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4, Il2CppString* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateInternalRecursive", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static void Validate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* Validate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_LicenseManager) == 0x10, "sizeof(System_ComponentModel_LicenseManager)");
+
 
 }  // namespace pha::game

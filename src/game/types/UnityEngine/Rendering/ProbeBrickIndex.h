@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,36 +28,201 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_BitArray;
-struct System_Collections_Generic_Dictionary_ProbeReferenceVolume_Cell__ProbeBrickIndex_BrickMeta_;
-struct System_Collections_Generic_Dictionary_Vector3Int__List_ProbeBrickIndex_VoxelMeta__;
-struct UnityEngine_ComputeBuffer;
-struct UnityEngine_Rendering_ObjectPool_List_ProbeBrickIndex_VoxelMeta__;
-struct UnityEngine_Rendering_ObjectPool_ProbeBrickIndex_BrickMeta_;
-struct UnityEngine_Rendering_ObjectPool_ProbeBrickIndex_VoxelMeta_;
+struct ProbeBrickIndex_IndirectionEntryUpdateInfo;
+struct ProbeReferenceVolume_CellIndexInfo;
+struct ProbeReferenceVolume_RuntimeResources;
 
-struct alignas(8) UnityEngine_Rendering_ProbeBrickIndex : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_BitArray* m_IndexChunks;  // 0x10
-    int32_t m_IndexInChunks;  // 0x18
-    int32_t m_NextFreeChunk;  // 0x1c
-    int32_t m_AvailableChunkCount;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_ComputeBuffer* m_PhysicalIndexBuffer;  // 0x28
-    Il2CppArray<int32_t>* m_PhysicalIndexBufferData;  // 0x30
-    int32_t _estimatedVMemCost_k__BackingField;  // 0x38
-    ::pha::unity::Vector3Int m_CenterRS;  // 0x3c
-    ::pha::game::System_Collections_Generic_Dictionary_Vector3Int__List_ProbeBrickIndex_VoxelMeta__* m_VoxelToBricks;  // 0x48
-    ::pha::game::System_Collections_Generic_Dictionary_ProbeReferenceVolume_Cell__ProbeBrickIndex_BrickMeta_* m_BricksToVoxels;  // 0x50
-    ::pha::game::UnityEngine_Rendering_ObjectPool_ProbeBrickIndex_BrickMeta_* m_BrickMetaPool;  // 0x58
-    ::pha::game::UnityEngine_Rendering_ObjectPool_List_ProbeBrickIndex_VoxelMeta__* m_VoxelMetaListPool;  // 0x60
-    ::pha::game::UnityEngine_Rendering_ObjectPool_ProbeBrickIndex_VoxelMeta_* m_VoxelMetaPool;  // 0x68
-    bool m_NeedUpdateIndexComputeBuffer;  // 0x70
-    uint8_t _pad_0x71[0x3];
-    int32_t m_UpdateMinIndex;  // 0x74
-    int32_t m_UpdateMaxIndex;  // 0x78
-    uint8_t _tail_0x7c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ProbeBrickIndex : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_IndexChunks;  // 0x10
+    Il2CppObject* m_IndexChunksCopyForChecks;  // 0x18
+    int32_t m_ChunksCount;  // 0x20
+    int32_t m_AvailableChunkCount;  // 0x24
+    Il2CppObject* m_PhysicalIndexBuffer;  // 0x28
+    Il2CppObject* m_PhysicalIndexBufferData;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* m_DebugFragmentationBuffer;  // 0x40
+    int32_t m_DebugFragmentationData;  // 0x48
+    uint8_t _pad_0x4c[0x4];
+    bool m_NeedUpdateIndexComputeBuffer;  // 0x50
+    uint8_t _pad_0x51[0x3];
+    int32_t m_UpdateMinIndex;  // 0x54
+    int32_t m_UpdateMaxIndex;  // 0x58
+    uint8_t _pad_0x5c[0x8];
+    Il2CppObject* m_CenterRS;  // 0x64
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProbeBrickIndex");
+        return klass;
+    }
+    int32_t get_estimatedVMemCost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_estimatedVMemCost", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_estimatedVMemCost(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_estimatedVMemCost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetDebugFragmentationBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDebugFragmentationBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_fragmentationRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fragmentationRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fragmentationRate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fragmentationRate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t SizeOfPhysicalIndexFromBudget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SizeOfPhysicalIndexFromBudget", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetRemainingChunkCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRemainingChunkCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void UploadIndexData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UploadIndexData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateDebugData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDebugData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GetRuntimeResources(::pha::game::ProbeReferenceVolume_RuntimeResources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRuntimeResources", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ComputeFragmentationRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeFragmentationRate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t MergeIndex(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetNumberOfChunks(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNumberOfChunks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool FindSlotsForEntries(::pha::game::ProbeBrickIndex_IndirectionEntryUpdateInfo* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSlotsForEntries", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ReserveChunks(::pha::game::ProbeBrickIndex_IndirectionEntryUpdateInfo* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReserveChunks", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool BrickOverlapEntry(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BrickOverlapEntry", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static int32_t LocationToIndex(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocationToIndex", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    void MarkBrickInPhysicalBuffer(::pha::game::ProbeBrickIndex_IndirectionEntryUpdateInfo* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkBrickInPhysicalBuffer", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void AddBricks(::pha::game::ProbeReferenceVolume_CellIndexInfo* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBricks", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void RemoveBricks(::pha::game::ProbeReferenceVolume_CellIndexInfo* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveBricks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x6c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProbeBrickIndex) == 0x80, "sizeof(UnityEngine_Rendering_ProbeBrickIndex)");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickIndex, m_IndexChunks) == 0x10, "UnityEngine_Rendering_ProbeBrickIndex.m_IndexChunks");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickIndex, m_IndexChunksCopyForChecks) == 0x18, "UnityEngine_Rendering_ProbeBrickIndex.m_IndexChunksCopyForChecks");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickIndex, m_ChunksCount) == 0x20, "UnityEngine_Rendering_ProbeBrickIndex.m_ChunksCount");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickIndex, m_AvailableChunkCount) == 0x24, "UnityEngine_Rendering_ProbeBrickIndex.m_AvailableChunkCount");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickIndex, m_PhysicalIndexBuffer) == 0x28, "UnityEngine_Rendering_ProbeBrickIndex.m_PhysicalIndexBuffer");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickIndex, m_PhysicalIndexBufferData) == 0x30, "UnityEngine_Rendering_ProbeBrickIndex.m_PhysicalIndexBufferData");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickIndex, m_DebugFragmentationBuffer) == 0x40, "UnityEngine_Rendering_ProbeBrickIndex.m_DebugFragmentationBuffer");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickIndex, m_DebugFragmentationData) == 0x48, "UnityEngine_Rendering_ProbeBrickIndex.m_DebugFragmentationData");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickIndex, m_NeedUpdateIndexComputeBuffer) == 0x50, "UnityEngine_Rendering_ProbeBrickIndex.m_NeedUpdateIndexComputeBuffer");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickIndex, m_UpdateMinIndex) == 0x54, "UnityEngine_Rendering_ProbeBrickIndex.m_UpdateMinIndex");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickIndex, m_UpdateMaxIndex) == 0x58, "UnityEngine_Rendering_ProbeBrickIndex.m_UpdateMaxIndex");
+static_assert(offsetof(UnityEngine_Rendering_ProbeBrickIndex, m_CenterRS) == 0x64, "UnityEngine_Rendering_ProbeBrickIndex.m_CenterRS");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,138 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_InputActionReference_;
-struct UnityEngine_InputSystem_InputActionReference;
-
-struct alignas(8) VIVE_OpenXR_Raycast_ControllerRaycastPointer : ::pha::game::VIVE_OpenXR_Raycast_RaycastPointer {
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* m_IsTracked;  // 0x180
-    ::pha::game::System_Collections_Generic_List_InputActionReference_* m_ActionsKeys;  // 0x188
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Raycast_ControllerRaycastPointer : ::pha::game::VIVE_OpenXR_Raycast_RaycastPointer {
+    uint8_t _pad_0x178[0x8];
+    Il2CppObject* m_IsTracked;  // 0x180
+    Il2CppObject* m_ActionsKeys;  // 0x188
     bool m_AlwaysEnable;  // 0x190
     bool down;  // 0x191
     bool hold;  // 0x192
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Raycast.ControllerRaycastPointer");
+        return klass;
+    }
+    void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_IsTracked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsTracked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_IsTracked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsTracked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ActionKeys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ActionKeys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ActionKeys(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ActionKeys", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool getBool(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getBool", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_AlwaysEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AlwaysEnable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AlwaysEnable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AlwaysEnable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationPause(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationPause", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsInteractable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInteractable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdateButtonStates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateButtonStates", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool OnDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool OnHold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x193[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Raycast_ControllerRaycastPointer) == 0x198, "sizeof(VIVE_OpenXR_Raycast_ControllerRaycastPointer)");
+static_assert(offsetof(VIVE_OpenXR_Raycast_ControllerRaycastPointer, m_IsTracked) == 0x180, "VIVE_OpenXR_Raycast_ControllerRaycastPointer.m_IsTracked");
+static_assert(offsetof(VIVE_OpenXR_Raycast_ControllerRaycastPointer, m_ActionsKeys) == 0x188, "VIVE_OpenXR_Raycast_ControllerRaycastPointer.m_ActionsKeys");
+static_assert(offsetof(VIVE_OpenXR_Raycast_ControllerRaycastPointer, m_AlwaysEnable) == 0x190, "VIVE_OpenXR_Raycast_ControllerRaycastPointer.m_AlwaysEnable");
+static_assert(offsetof(VIVE_OpenXR_Raycast_ControllerRaycastPointer, down) == 0x191, "VIVE_OpenXR_Raycast_ControllerRaycastPointer.down");
+static_assert(offsetof(VIVE_OpenXR_Raycast_ControllerRaycastPointer, hold) == 0x192, "VIVE_OpenXR_Raycast_ControllerRaycastPointer.hold");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/SHCoefficients.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_BatchRendererGroupGlobals : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector4 ProbesOcclusion;  // 0x10
-    ::pha::unity::Vector4 SpecCube0_HDR;  // 0x20
-    ::pha::unity::Vector4 SpecCube1_HDR;  // 0x30
-    ::pha::game::UnityEngine_Rendering_SHCoefficients SHCoefficients;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_BatchRendererGroupGlobals {
+    Il2CppObject* ProbesOcclusion;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* SpecCube0_HDR;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* SpecCube1_HDR;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* SHCoefficients;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BatchRendererGroupGlobals");
+        return klass;
+    }
+    static Il2CppObject* get_Default() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Default", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BatchRendererGroupGlobals) == 0xc0, "sizeof(UnityEngine_Rendering_BatchRendererGroupGlobals)");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererGroupGlobals, ProbesOcclusion) == 0x0, "UnityEngine_Rendering_BatchRendererGroupGlobals.ProbesOcclusion");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererGroupGlobals, SpecCube0_HDR) == 0x10, "UnityEngine_Rendering_BatchRendererGroupGlobals.SpecCube0_HDR");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererGroupGlobals, SpecCube1_HDR) == 0x20, "UnityEngine_Rendering_BatchRendererGroupGlobals.SpecCube1_HDR");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererGroupGlobals, SHCoefficients) == 0x30, "UnityEngine_Rendering_BatchRendererGroupGlobals.SHCoefficients");
 
 }  // namespace pha::game

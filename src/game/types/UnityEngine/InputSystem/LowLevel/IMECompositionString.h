@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/IMECompositionString/_buffer_e__FixedBuffer.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_LowLevel_IMECompositionString {
     int32_t size;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::UnityEngine_InputSystem_LowLevel_IMECompositionString__buffer_e__FixedBuffer buffer;  // 0x8
-    uint8_t _tail_0xa[0x2];
+    Il2CppObject* buffer;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.IMECompositionString");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    char16_t get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_IMECompositionString) == 0xc, "sizeof(UnityEngine_InputSystem_LowLevel_IMECompositionString)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_IMECompositionString, size) == 0x0, "UnityEngine_InputSystem_LowLevel_IMECompositionString.size");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_IMECompositionString, buffer) == 0x4, "UnityEngine_InputSystem_LowLevel_IMECompositionString.buffer");
 
 }  // namespace pha::game

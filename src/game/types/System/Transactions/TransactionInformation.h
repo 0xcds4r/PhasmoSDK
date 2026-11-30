@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Transactions_TransactionInformation : ::pha::il2cpp::Il2CppObject {
-    int32_t status;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct System_Transactions_TransactionInformation : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* status;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Transactions.TransactionInformation");
+        return klass;
+    }
+    Il2CppObject* get_Status() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Status", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Status(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Status", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Transactions_TransactionInformation) == 0x18, "sizeof(System_Transactions_TransactionInformation)");
+static_assert(offsetof(System_Transactions_TransactionInformation, status) == 0x10, "System_Transactions_TransactionInformation.status");
 
 }  // namespace pha::game

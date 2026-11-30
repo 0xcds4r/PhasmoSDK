@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,137 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_byte_;
-struct System_Text_StringBuilder;
-struct System_Uri;
-
-struct alignas(8) System_Net_HttpListenerRequestUriBuilder : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* rawUri;  // 0x10
-    ::pha::il2cpp::Il2CppString* cookedUriScheme;  // 0x18
-    ::pha::il2cpp::Il2CppString* cookedUriHost;  // 0x20
-    ::pha::il2cpp::Il2CppString* cookedUriPath;  // 0x28
-    ::pha::il2cpp::Il2CppString* cookedUriQuery;  // 0x30
-    ::pha::game::System_Text_StringBuilder* requestUriString;  // 0x38
-    ::pha::game::System_Collections_Generic_List_byte_* rawOctets;  // 0x40
-    ::pha::il2cpp::Il2CppString* rawPath;  // 0x48
-    ::pha::game::System_Uri* requestUri;  // 0x50
+#pragma pack(push, 1)
+struct System_Net_HttpListenerRequestUriBuilder : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* rawUri;  // 0x10
+    Il2CppString* cookedUriScheme;  // 0x18
+    Il2CppString* cookedUriHost;  // 0x20
+    Il2CppString* cookedUriPath;  // 0x28
+    Il2CppString* cookedUriQuery;  // 0x30
+    Il2CppObject* requestUriString;  // 0x38
+    Il2CppObject* rawOctets;  // 0x40
+    Il2CppString* rawPath;  // 0x48
+    Il2CppObject* requestUri;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.HttpListenerRequestUriBuilder");
+        return klass;
+    }
+    static Il2CppObject* GetRequestUri(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequestUri", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* Build() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Build", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void BuildRequestUriUsingCookedPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildRequestUriUsingCookedPath", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BuildRequestUriUsingRawPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildRequestUriUsingRawPath", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* GetEncoding(::pha::game::HttpListenerRequestUriBuilder_EncodingType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEncoding", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    ::pha::game::HttpListenerRequestUriBuilder_ParsingResult BuildRequestUriUsingRawPath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildRequestUriUsingRawPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::HttpListenerRequestUriBuilder_ParsingResult>(this, a0);
+    }
+    ::pha::game::HttpListenerRequestUriBuilder_ParsingResult ParseRawPath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseRawPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::HttpListenerRequestUriBuilder_ParsingResult>(this, a0);
+    }
+    bool AppendUnicodeCodePointValuePercentEncoded(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendUnicodeCodePointValuePercentEncoded", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool AddPercentEncodedOctetToRawOctetsList(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPercentEncodedOctetToRawOctetsList", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool EmptyDecodeAndAppendRawOctetsList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmptyDecodeAndAppendRawOctetsList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static void AppendOctetsPercentEncoded(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendOctetsPercentEncoded", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppString* GetOctetsAsString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOctetsAsString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* AddSlashToAsteriskOnlyPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSlashToAsteriskOnlyPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void LogWarning(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogWarning", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_HttpListenerRequestUriBuilder) == 0x58, "sizeof(System_Net_HttpListenerRequestUriBuilder)");
+static_assert(offsetof(System_Net_HttpListenerRequestUriBuilder, rawUri) == 0x10, "System_Net_HttpListenerRequestUriBuilder.rawUri");
+static_assert(offsetof(System_Net_HttpListenerRequestUriBuilder, cookedUriScheme) == 0x18, "System_Net_HttpListenerRequestUriBuilder.cookedUriScheme");
+static_assert(offsetof(System_Net_HttpListenerRequestUriBuilder, cookedUriHost) == 0x20, "System_Net_HttpListenerRequestUriBuilder.cookedUriHost");
+static_assert(offsetof(System_Net_HttpListenerRequestUriBuilder, cookedUriPath) == 0x28, "System_Net_HttpListenerRequestUriBuilder.cookedUriPath");
+static_assert(offsetof(System_Net_HttpListenerRequestUriBuilder, cookedUriQuery) == 0x30, "System_Net_HttpListenerRequestUriBuilder.cookedUriQuery");
+static_assert(offsetof(System_Net_HttpListenerRequestUriBuilder, requestUriString) == 0x38, "System_Net_HttpListenerRequestUriBuilder.requestUriString");
+static_assert(offsetof(System_Net_HttpListenerRequestUriBuilder, rawOctets) == 0x40, "System_Net_HttpListenerRequestUriBuilder.rawOctets");
+static_assert(offsetof(System_Net_HttpListenerRequestUriBuilder, rawPath) == 0x48, "System_Net_HttpListenerRequestUriBuilder.rawPath");
+static_assert(offsetof(System_Net_HttpListenerRequestUriBuilder, requestUri) == 0x50, "System_Net_HttpListenerRequestUriBuilder.requestUri");
 
 }  // namespace pha::game

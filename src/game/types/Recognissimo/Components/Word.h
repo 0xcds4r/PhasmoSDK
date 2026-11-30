@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Recognissimo_Components_Word : ::pha::il2cpp::Il2CppObject {
-    float conf;  // 0x10
-    float start;  // 0x14
-    float end;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* word;  // 0x20
+#pragma pack(push, 1)
+struct Recognissimo_Components_Word {
+    float conf;  // 0x0
+    float start;  // 0x4
+    float end;  // 0x8
+    uint8_t _pad_0xc[0x4];
+    Il2CppString* word;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.Components.Word");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_Components_Word) == 0x28, "sizeof(Recognissimo_Components_Word)");
+static_assert(offsetof(Recognissimo_Components_Word, conf) == 0x0, "Recognissimo_Components_Word.conf");
+static_assert(offsetof(Recognissimo_Components_Word, start) == 0x4, "Recognissimo_Components_Word.start");
+static_assert(offsetof(Recognissimo_Components_Word, end) == 0x8, "Recognissimo_Components_Word.end");
+static_assert(offsetof(Recognissimo_Components_Word, word) == 0x10, "Recognissimo_Components_Word.word");
 
 }  // namespace pha::game

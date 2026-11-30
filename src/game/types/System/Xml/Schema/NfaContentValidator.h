@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_BitSet;
-struct System_Xml_Schema_Positions;
-struct System_Xml_Schema_SymbolsDictionary;
-
-struct alignas(8) System_Xml_Schema_NfaContentValidator : ::pha::game::System_Xml_Schema_ContentValidator {
-    ::pha::game::System_Xml_Schema_BitSet* firstpos;  // 0x18
-    Il2CppArray<::pha::game::System_Xml_Schema_BitSet*>* followpos;  // 0x20
-    ::pha::game::System_Xml_Schema_SymbolsDictionary* symbols;  // 0x28
-    ::pha::game::System_Xml_Schema_Positions* positions;  // 0x30
+#pragma pack(push, 1)
+struct System_Xml_Schema_NfaContentValidator : ::pha::game::System_Xml_Schema_ContentValidator {
+    Il2CppObject* firstpos;  // 0x18
+    Il2CppObject* followpos;  // 0x20
+    Il2CppObject* symbols;  // 0x28
+    Il2CppObject* positions;  // 0x30
     int32_t endMarkerPos;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.NfaContentValidator");
+        return klass;
+    }
+    void InitValidation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitValidation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ValidateElement(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool CompleteValidation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteValidation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* ExpectedElements(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpectedElements", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ExpectedParticles(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpectedParticles", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_NfaContentValidator) == 0x40, "sizeof(System_Xml_Schema_NfaContentValidator)");
+static_assert(offsetof(System_Xml_Schema_NfaContentValidator, firstpos) == 0x18, "System_Xml_Schema_NfaContentValidator.firstpos");
+static_assert(offsetof(System_Xml_Schema_NfaContentValidator, followpos) == 0x20, "System_Xml_Schema_NfaContentValidator.followpos");
+static_assert(offsetof(System_Xml_Schema_NfaContentValidator, symbols) == 0x28, "System_Xml_Schema_NfaContentValidator.symbols");
+static_assert(offsetof(System_Xml_Schema_NfaContentValidator, positions) == 0x30, "System_Xml_Schema_NfaContentValidator.positions");
+static_assert(offsetof(System_Xml_Schema_NfaContentValidator, endMarkerPos) == 0x38, "System_Xml_Schema_NfaContentValidator.endMarkerPos");
 
 }  // namespace pha::game

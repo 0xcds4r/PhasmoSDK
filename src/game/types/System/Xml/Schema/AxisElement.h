@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_DoubleLinkAxis;
-
-struct alignas(8) System_Xml_Schema_AxisElement : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_Schema_DoubleLinkAxis* curNode;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Schema_AxisElement : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* curNode;  // 0x10
     int32_t rootDepth;  // 0x18
     int32_t curDepth;  // 0x1c
     bool isMatch;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.AxisElement");
+        return klass;
+    }
+    Il2CppObject* get_CurNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetDepth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDepth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveToParent(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToParent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool MoveToChild(Il2CppString* a0, Il2CppString* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToChild", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_AxisElement) == 0x28, "sizeof(System_Xml_Schema_AxisElement)");
+static_assert(offsetof(System_Xml_Schema_AxisElement, curNode) == 0x10, "System_Xml_Schema_AxisElement.curNode");
+static_assert(offsetof(System_Xml_Schema_AxisElement, rootDepth) == 0x18, "System_Xml_Schema_AxisElement.rootDepth");
+static_assert(offsetof(System_Xml_Schema_AxisElement, curDepth) == 0x1c, "System_Xml_Schema_AxisElement.curDepth");
+static_assert(offsetof(System_Xml_Schema_AxisElement, isMatch) == 0x20, "System_Xml_Schema_AxisElement.isMatch");
 
 }  // namespace pha::game

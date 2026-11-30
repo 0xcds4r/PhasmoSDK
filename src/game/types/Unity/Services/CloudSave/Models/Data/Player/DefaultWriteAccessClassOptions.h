@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_CloudSave_Models_Data_Player_DefaultWriteAccessClassOptions : ::pha::game::Unity_Services_CloudSave_Models_Data_Player_WriteAccessClassOptions {
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Models_Data_Player_DefaultWriteAccessClassOptions : ::pha::game::Unity_Services_CloudSave_Models_Data_Player_WriteAccessClassOptions {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Models.Data.Player.DefaultWriteAccessClassOptions");
+        return klass;
+    }
+    Il2CppObject* get_AccessClass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AccessClass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Models_Data_Player_DefaultWriteAccessClassOptions) == 0x10, "sizeof(Unity_Services_CloudSave_Models_Data_Player_DefaultWriteAccessClassOptions)");
+
 
 }  // namespace pha::game

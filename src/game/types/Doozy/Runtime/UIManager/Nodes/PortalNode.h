@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,32 +30,118 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Signals_SignalPayload;
-struct Doozy_Runtime_UIManager_Nodes_Listeners_StreamNodyListener;
-struct Doozy_Runtime_UIManager_Nodes_Listeners_UIButtonNodyListener;
-struct Doozy_Runtime_UIManager_Nodes_Listeners_UIToggleNodyListener;
-struct Doozy_Runtime_UIManager_Nodes_Listeners_UIViewNodyListener;
-struct Doozy_Runtime_UIManager_UIButtonId;
-struct Doozy_Runtime_UIManager_UIToggleId;
-struct Doozy_Runtime_UIManager_UIViewId;
+struct u__d24__d23__d37__d1c__d1d__d32__d3b__d28__d23_;
+struct u__d26__d39__d1c__d1e__d27__d1e__d1c__d37__d1d_;
+struct u__d2b__d21__d38__d2f__d34__d2e__d1d__d2f__d37_;
+struct u__d31__d33__d1c__d1d__d31__d23__d3b__d3a__d2c_;
 
-struct alignas(8) Doozy_Runtime_UIManager_Nodes_PortalNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_GlobalNode {
-    int32_t Trigger;  // 0xb0
-    uint8_t _pad_0xb4[0x4];
-    ::pha::game::Doozy_Runtime_Signals_SignalPayload* SignalPayload;  // 0xb8
-    ::pha::game::Doozy_Runtime_UIManager_UIButtonId* ButtonId;  // 0xc0
-    ::pha::game::Doozy_Runtime_UIManager_UIToggleId* ToggleId;  // 0xc8
-    int32_t CommandToggle;  // 0xd0
-    uint8_t _pad_0xd4[0x4];
-    ::pha::game::Doozy_Runtime_UIManager_UIViewId* ViewId;  // 0xd8
-    int32_t CommandShowHide;  // 0xe0
-    uint8_t _pad_0xe4[0x4];
-    ::pha::game::Doozy_Runtime_UIManager_Nodes_Listeners_StreamNodyListener* _streamListener_k__BackingField;  // 0xe8
-    ::pha::game::Doozy_Runtime_UIManager_Nodes_Listeners_UIButtonNodyListener* _uiButtonListener_k__BackingField;  // 0xf0
-    ::pha::game::Doozy_Runtime_UIManager_Nodes_Listeners_UIToggleNodyListener* _uiToggleListener_k__BackingField;  // 0xf8
-    ::pha::game::Doozy_Runtime_UIManager_Nodes_Listeners_UIViewNodyListener* _uiViewListener_k__BackingField;  // 0x100
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Nodes_PortalNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_GlobalNode {
+    uint8_t _pad_0x78[0x38];
+    Il2CppObject* Trigger;  // 0xb0
+    Il2CppObject* SignalPayload;  // 0xb8
+    Il2CppObject* ButtonId;  // 0xc0
+    Il2CppObject* ToggleId;  // 0xc8
+    Il2CppObject* CommandToggle;  // 0xd0
+    Il2CppObject* ViewId;  // 0xd8
+    Il2CppObject* CommandShowHide;  // 0xe0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Nodes.PortalNode");
+        return klass;
+    }
+    bool get_viewsCategory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_viewsCategory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_uiViewListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiViewListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d31__d33__d1c__d1d__d31__d23__d3b__d3a__d2c_* get_uiToggleListener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiToggleListener", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d31__d33__d1c__d1d__d31__d23__d3b__d3a__d2c_*>(this);
+    }
+    void set_streamListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_streamListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isBackButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isBackButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::u__d2b__d21__d38__d2f__d34__d2e__d1d__d2f__d37_* get_uiButtonListener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiButtonListener", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d2b__d21__d38__d2f__d34__d2e__d1d__d2f__d37_*>(this);
+    }
+    void set_uiToggleListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiToggleListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d26__d39__d1c__d1e__d27__d1e__d1c__d37__d1d_* get_streamListener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamListener", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d26__d39__d1c__d1e__d27__d1e__d1c__d37__d1d_*>(this);
+    }
+    bool get_showClearGraphHistoryInEditor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showClearGraphHistoryInEditor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_uiButtonListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiButtonListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_allViews() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allViews", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::u__d24__d23__d37__d1c__d1d__d32__d3b__d28__d23_* get_uiViewListener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiViewListener", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d24__d23__d37__d1c__d1d__d32__d3b__d28__d23_*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Nodes_PortalNode) == 0x108, "sizeof(Doozy_Runtime_UIManager_Nodes_PortalNode)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_PortalNode, Trigger) == 0xb0, "Doozy_Runtime_UIManager_Nodes_PortalNode.Trigger");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_PortalNode, SignalPayload) == 0xb8, "Doozy_Runtime_UIManager_Nodes_PortalNode.SignalPayload");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_PortalNode, ButtonId) == 0xc0, "Doozy_Runtime_UIManager_Nodes_PortalNode.ButtonId");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_PortalNode, ToggleId) == 0xc8, "Doozy_Runtime_UIManager_Nodes_PortalNode.ToggleId");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_PortalNode, CommandToggle) == 0xd0, "Doozy_Runtime_UIManager_Nodes_PortalNode.CommandToggle");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_PortalNode, ViewId) == 0xd8, "Doozy_Runtime_UIManager_Nodes_PortalNode.ViewId");
+static_assert(offsetof(Doozy_Runtime_UIManager_Nodes_PortalNode, CommandShowHide) == 0xe0, "Doozy_Runtime_UIManager_Nodes_PortalNode.CommandShowHide");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,188 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Event;
-struct UnityEngine_TextSelectingUtilities;
-struct UnityEngine_UIElements_TextElement;
-
-struct alignas(8) UnityEngine_UIElements_TextSelectingManipulator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_TextSelectingUtilities* m_SelectingUtilities;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TextSelectingManipulator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_SelectingUtilities;  // 0x10
     bool selectAllOnMouseUp;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::UnityEngine_UIElements_TextElement* m_TextElement;  // 0x20
-    ::pha::unity::Vector2 m_ClickStartPosition;  // 0x28
+    Il2CppObject* m_TextElement;  // 0x20
+    Il2CppObject* m_ClickStartPosition;  // 0x28
     bool m_Dragged;  // 0x30
     bool m_IsClicking;  // 0x31
     uint8_t _pad_0x32[0x2];
     int32_t m_ConsecutiveMouseDownCount;  // 0x34
     int64_t m_LastMouseDownTimeStamp;  // 0x38
-    ::pha::game::UnityEngine_Event* m_ImguiEvent;  // 0x40
+    Il2CppObject* m_ImguiEvent;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TextSelectingManipulator");
+        return klass;
+    }
+    bool get_isClicking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isClicking", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isClicking(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isClicking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_cursorIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_cursorIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_selectIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_selectIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRevealCursor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRevealCursor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSelectIndexChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectIndexChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCursorIndexChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCursorIndexChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool RevealCursor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RevealCursor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasSelection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasFocus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void HandleEventBubbleUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFocusEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocusEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBlurEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBlurEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnKeyDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnKeyDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerDownEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDownEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMoveEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMoveEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUpEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUpEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnValidateCommandEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidateCommandEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnExecuteCommandEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnExecuteCommandEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool MoveDistanceQualifiesForDrag(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveDistanceQualifiesForDrag", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TextSelectingManipulator) == 0x48, "sizeof(UnityEngine_UIElements_TextSelectingManipulator)");
+static_assert(offsetof(UnityEngine_UIElements_TextSelectingManipulator, m_SelectingUtilities) == 0x10, "UnityEngine_UIElements_TextSelectingManipulator.m_SelectingUtilities");
+static_assert(offsetof(UnityEngine_UIElements_TextSelectingManipulator, selectAllOnMouseUp) == 0x18, "UnityEngine_UIElements_TextSelectingManipulator.selectAllOnMouseUp");
+static_assert(offsetof(UnityEngine_UIElements_TextSelectingManipulator, m_TextElement) == 0x20, "UnityEngine_UIElements_TextSelectingManipulator.m_TextElement");
+static_assert(offsetof(UnityEngine_UIElements_TextSelectingManipulator, m_ClickStartPosition) == 0x28, "UnityEngine_UIElements_TextSelectingManipulator.m_ClickStartPosition");
+static_assert(offsetof(UnityEngine_UIElements_TextSelectingManipulator, m_Dragged) == 0x30, "UnityEngine_UIElements_TextSelectingManipulator.m_Dragged");
+static_assert(offsetof(UnityEngine_UIElements_TextSelectingManipulator, m_IsClicking) == 0x31, "UnityEngine_UIElements_TextSelectingManipulator.m_IsClicking");
+static_assert(offsetof(UnityEngine_UIElements_TextSelectingManipulator, m_ConsecutiveMouseDownCount) == 0x34, "UnityEngine_UIElements_TextSelectingManipulator.m_ConsecutiveMouseDownCount");
+static_assert(offsetof(UnityEngine_UIElements_TextSelectingManipulator, m_LastMouseDownTimeStamp) == 0x38, "UnityEngine_UIElements_TextSelectingManipulator.m_LastMouseDownTimeStamp");
+static_assert(offsetof(UnityEngine_UIElements_TextSelectingManipulator, m_ImguiEvent) == 0x40, "UnityEngine_UIElements_TextSelectingManipulator.m_ImguiEvent");
 
 }  // namespace pha::game

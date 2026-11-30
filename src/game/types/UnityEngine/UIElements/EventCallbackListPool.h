@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Stack_EventCallbackList_;
-
-struct alignas(8) UnityEngine_UIElements_EventCallbackListPool : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Stack_EventCallbackList_* m_Stack;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_EventCallbackListPool : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Stack;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.EventCallbackListPool");
+        return klass;
+    }
+    Il2CppObject* Get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Release(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_EventCallbackListPool) == 0x18, "sizeof(UnityEngine_UIElements_EventCallbackListPool)");
+static_assert(offsetof(UnityEngine_UIElements_EventCallbackListPool, m_Stack) == 0x10, "UnityEngine_UIElements_EventCallbackListPool.m_Stack");
 
 }  // namespace pha::game

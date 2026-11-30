@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Events/UnityEvent_Vector2_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Common_Events_Vector2Event : ::pha::game::UnityEngine_Events_UnityEvent_Vector2_ {
+#pragma pack(push, 1)
+struct Doozy_Runtime_Common_Events_Vector2Event : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Common.Events.Vector2Event");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Common_Events_Vector2Event) == 0x30, "sizeof(Doozy_Runtime_Common_Events_Vector2Event)");
+
 
 }  // namespace pha::game

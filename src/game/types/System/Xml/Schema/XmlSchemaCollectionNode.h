@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_SchemaInfo;
-struct System_Xml_Schema_XmlSchema;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaCollectionNode : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* namespaceUri;  // 0x10
-    ::pha::game::System_Xml_Schema_SchemaInfo* schemaInfo;  // 0x18
-    ::pha::game::System_Xml_Schema_XmlSchema* schema;  // 0x20
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaCollectionNode : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* namespaceUri;  // 0x10
+    Il2CppObject* schemaInfo;  // 0x18
+    Il2CppObject* schema;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaCollectionNode");
+        return klass;
+    }
+    void set_NamespaceURI(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NamespaceURI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SchemaInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SchemaInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SchemaInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Schema() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Schema", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Schema(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Schema", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaCollectionNode) == 0x28, "sizeof(System_Xml_Schema_XmlSchemaCollectionNode)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaCollectionNode, namespaceUri) == 0x10, "System_Xml_Schema_XmlSchemaCollectionNode.namespaceUri");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaCollectionNode, schemaInfo) == 0x18, "System_Xml_Schema_XmlSchemaCollectionNode.schemaInfo");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaCollectionNode, schema) == 0x20, "System_Xml_Schema_XmlSchemaCollectionNode.schema");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_X509Certificates_X500DistinguishedName : ::pha::game::System_Security_Cryptography_AsnEncodedData {
-    ::pha::il2cpp::Il2CppString* name;  // 0x20
-    Il2CppArray<uint8_t>* canonEncoding;  // 0x28
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X500DistinguishedName : ::pha::game::System_Security_Cryptography_AsnEncodedData {
+    Il2CppString* name;  // 0x20
+    uint8_t canonEncoding;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X500DistinguishedName");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* Decode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* Format(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Format", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static Il2CppString* GetSeparator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSeparator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void DecodeRawData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecodeRawData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppString* Canonize(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Canonize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool AreEqual(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AreEqual", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X500DistinguishedName) == 0x30, "sizeof(System_Security_Cryptography_X509Certificates_X500DistinguishedName)");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X500DistinguishedName, name) == 0x20, "System_Security_Cryptography_X509Certificates_X500DistinguishedName.name");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X500DistinguishedName, canonEncoding) == 0x28, "System_Security_Cryptography_X509Certificates_X500DistinguishedName.canonEncoding");
 
 }  // namespace pha::game

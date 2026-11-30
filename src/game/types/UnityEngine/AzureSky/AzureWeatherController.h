@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,38 +28,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_AzureOverrideProperty_;
-struct System_Collections_Generic_List_AzureWeatherProfile_;
-struct System_Reflection_FieldInfo;
-struct System_Reflection_PropertyInfo;
-struct UnityEngine_AzureSky_AzureOverrideObject;
-struct UnityEngine_AzureSky_AzureTimeController;
-struct UnityEngine_AzureSky_AzureWeatherProfile;
-struct UnityEngine_Material;
-
-struct alignas(8) UnityEngine_AzureSky_AzureWeatherController : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AzureSky_AzureTimeController* m_azureTimeController;  // 0x20
-    ::pha::game::System_Collections_Generic_List_AzureWeatherProfile_* m_defaultWeatherProfilesList;  // 0x28
-    ::pha::game::UnityEngine_AzureSky_AzureOverrideObject* overrideObject;  // 0x30
-    ::pha::game::System_Collections_Generic_List_AzureOverrideProperty_* m_overridePropertyList;  // 0x38
-    ::pha::game::UnityEngine_AzureSky_AzureWeatherProfile* m_defaultWeatherProfile;  // 0x40
-    ::pha::game::UnityEngine_AzureSky_AzureWeatherProfile* m_currentWeatherProfile;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureWeatherController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_azureTimeController;  // 0x20
+    Il2CppObject* m_defaultWeatherProfilesList;  // 0x28
+    Il2CppObject* overrideObject;  // 0x30
+    Il2CppObject* m_overridePropertyList;  // 0x38
+    Il2CppObject* m_defaultWeatherProfile;  // 0x40
+    Il2CppObject* m_currentWeatherProfile;  // 0x48
     float m_timeOfDay;  // 0x50
     float m_sunElevation;  // 0x54
     float m_moonElevation;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::il2cpp::Il2CppString* m_componentName;  // 0x60
-    ::pha::il2cpp::Il2CppString* m_propertyName;  // 0x68
+    Il2CppString* m_componentName;  // 0x60
+    Il2CppString* m_propertyName;  // 0x68
     float m_profileMultiplier;  // 0x70
     uint8_t _pad_0x74[0x4];
-    ::pha::game::System_Reflection_FieldInfo* m_targetField;  // 0x78
-    ::pha::game::System_Reflection_PropertyInfo* m_targetProperty;  // 0x80
-    ::pha::unity::Component* m_targetComponent;  // 0x88
-    ::pha::game::UnityEngine_Material* m_targetMaterial;  // 0x90
+    Il2CppObject* m_targetField;  // 0x78
+    Il2CppObject* m_targetProperty;  // 0x80
+    Il2CppObject* m_targetComponent;  // 0x88
+    Il2CppObject* m_targetMaterial;  // 0x90
     int32_t m_targetUniformID;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureWeatherController");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetNewWeatherProfile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNewWeatherProfile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetOverrideFloatOutput(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOverrideFloatOutput", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    Il2CppObject* GetOverrideColorOutput(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOverrideColorOutput", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void EvaluateWeatherProfiles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateWeatherProfiles", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EvaluateCurrentWeatherProfile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateCurrentWeatherProfile", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RefreshOverrideTargets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshOverrideTargets", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateOverridePropertyListSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateOverridePropertyListSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x9c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureWeatherController) == 0xa0, "sizeof(UnityEngine_AzureSky_AzureWeatherController)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_azureTimeController) == 0x20, "UnityEngine_AzureSky_AzureWeatherController.m_azureTimeController");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_defaultWeatherProfilesList) == 0x28, "UnityEngine_AzureSky_AzureWeatherController.m_defaultWeatherProfilesList");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, overrideObject) == 0x30, "UnityEngine_AzureSky_AzureWeatherController.overrideObject");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_overridePropertyList) == 0x38, "UnityEngine_AzureSky_AzureWeatherController.m_overridePropertyList");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_defaultWeatherProfile) == 0x40, "UnityEngine_AzureSky_AzureWeatherController.m_defaultWeatherProfile");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_currentWeatherProfile) == 0x48, "UnityEngine_AzureSky_AzureWeatherController.m_currentWeatherProfile");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_timeOfDay) == 0x50, "UnityEngine_AzureSky_AzureWeatherController.m_timeOfDay");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_sunElevation) == 0x54, "UnityEngine_AzureSky_AzureWeatherController.m_sunElevation");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_moonElevation) == 0x58, "UnityEngine_AzureSky_AzureWeatherController.m_moonElevation");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_componentName) == 0x60, "UnityEngine_AzureSky_AzureWeatherController.m_componentName");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_propertyName) == 0x68, "UnityEngine_AzureSky_AzureWeatherController.m_propertyName");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_profileMultiplier) == 0x70, "UnityEngine_AzureSky_AzureWeatherController.m_profileMultiplier");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_targetField) == 0x78, "UnityEngine_AzureSky_AzureWeatherController.m_targetField");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_targetProperty) == 0x80, "UnityEngine_AzureSky_AzureWeatherController.m_targetProperty");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_targetComponent) == 0x88, "UnityEngine_AzureSky_AzureWeatherController.m_targetComponent");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_targetMaterial) == 0x90, "UnityEngine_AzureSky_AzureWeatherController.m_targetMaterial");
+static_assert(offsetof(UnityEngine_AzureSky_AzureWeatherController, m_targetUniformID) == 0x98, "UnityEngine_AzureSky_AzureWeatherController.m_targetUniformID");
 
 }  // namespace pha::game

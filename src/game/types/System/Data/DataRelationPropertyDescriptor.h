@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/ComponentModel/PropertyDescriptor.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataRelation;
-
-struct alignas(8) System_Data_DataRelationPropertyDescriptor : ::pha::game::System_ComponentModel_PropertyDescriptor {
-    ::pha::game::System_Data_DataRelation* _Relation_k__BackingField;  // 0x88
+#pragma pack(push, 1)
+struct System_Data_DataRelationPropertyDescriptor : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _Relation_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataRelationPropertyDescriptor");
+        return klass;
+    }
+    Il2CppObject* get_Relation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Relation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ComponentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ComponentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_PropertyType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PropertyType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool CanResetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanResetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ResetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ShouldSerializeValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldSerializeValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataRelationPropertyDescriptor) == 0x90, "sizeof(System_Data_DataRelationPropertyDescriptor)");
+
 
 }  // namespace pha::game

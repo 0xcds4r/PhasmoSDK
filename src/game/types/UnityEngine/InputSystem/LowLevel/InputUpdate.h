@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/InputUpdate/SerializedState.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,9 +30,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_LowLevel_InputUpdate : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_InputUpdate : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.InputUpdate");
+        return klass;
+    }
+    static void OnBeforeUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void OnUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::InputUpdate_SerializedState Save() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Save", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::InputUpdate_SerializedState>();
+    }
+    static void Restore(::pha::game::InputUpdate_SerializedState* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Restore", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetUpdateTypeForPlayer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUpdateTypeForPlayer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool IsPlayerUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPlayerUpdate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_InputUpdate) == 0x10, "sizeof(UnityEngine_InputSystem_LowLevel_InputUpdate)");
+
 
 }  // namespace pha::game

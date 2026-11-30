@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Stack_ByteArraySlice_;
-
-struct alignas(8) ExitGames_Client_Photon_ByteArraySlicePool : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_ByteArraySlicePool : ::pha::il2cpp::Il2CppObject {
     int32_t minStackIndex;  // 0x10
     uint8_t _pad_0x14[0x4];
-    Il2CppArray<::pha::game::System_Collections_Generic_Stack_ByteArraySlice_*>* poolTiers;  // 0x18
+    Il2CppObject* poolTiers;  // 0x18
     int32_t allocationCounter;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.ByteArraySlicePool");
+        return klass;
+    }
+    int32_t get_MinStackIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MinStackIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_MinStackIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MinStackIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_AllocationCounter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllocationCounter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* Acquire(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Acquire", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* Acquire(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Acquire", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* PopOrCreate(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopOrCreate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool Release(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void ClearPools(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearPools", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_ByteArraySlicePool) == 0x28, "sizeof(ExitGames_Client_Photon_ByteArraySlicePool)");
+static_assert(offsetof(ExitGames_Client_Photon_ByteArraySlicePool, minStackIndex) == 0x10, "ExitGames_Client_Photon_ByteArraySlicePool.minStackIndex");
+static_assert(offsetof(ExitGames_Client_Photon_ByteArraySlicePool, poolTiers) == 0x18, "ExitGames_Client_Photon_ByteArraySlicePool.poolTiers");
+static_assert(offsetof(ExitGames_Client_Photon_ByteArraySlicePool, allocationCounter) == 0x20, "ExitGames_Client_Photon_ByteArraySlicePool.allocationCounter");
 
 }  // namespace pha::game

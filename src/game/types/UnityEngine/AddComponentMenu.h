@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AddComponentMenu : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* m_AddComponentMenu;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_AddComponentMenu : ::pha::game::System_Attribute {
+    Il2CppString* m_AddComponentMenu;  // 0x10
     int32_t m_Ordering;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AddComponentMenu");
+        return klass;
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AddComponentMenu) == 0x20, "sizeof(UnityEngine_AddComponentMenu)");
+static_assert(offsetof(UnityEngine_AddComponentMenu, m_AddComponentMenu) == 0x10, "UnityEngine_AddComponentMenu.m_AddComponentMenu");
+static_assert(offsetof(UnityEngine_AddComponentMenu, m_Ordering) == 0x18, "UnityEngine_AddComponentMenu.m_Ordering");
 
 }  // namespace pha::game

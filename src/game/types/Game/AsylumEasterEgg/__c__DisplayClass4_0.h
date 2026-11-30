@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct AsylumEasterEgg;
-
-struct alignas(8) AsylumEasterEgg___c__DisplayClass4_0 : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct AsylumEasterEgg___c__DisplayClass4_0 : ::pha::il2cpp::Il2CppObject {
     int32_t x;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::AsylumEasterEgg* __4__this;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("AsylumEasterEgg.__c__DisplayClass4_0");
+        return klass;
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(AsylumEasterEgg___c__DisplayClass4_0) == 0x20, "sizeof(AsylumEasterEgg___c__DisplayClass4_0)");
+static_assert(offsetof(AsylumEasterEgg___c__DisplayClass4_0, x) == 0x10, "AsylumEasterEgg___c__DisplayClass4_0.x");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/FilteringSettings.h"
 #include "game/types/UnityEngine/Rendering/Universal/ScriptableRenderPass.h"
 
 namespace pha::game {
@@ -30,20 +30,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_MotionVectorRenderPass_PassData;
+struct MotionVectorRenderPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_MotionVectorRenderPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_Color;  // 0xe0
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_Depth;  // 0xe8
-    ::pha::game::UnityEngine_Material* m_CameraMaterial;  // 0xf0
-    ::pha::game::UnityEngine_Material* m_ObjectMaterial;  // 0xf8
-    ::pha::game::UnityEngine_Rendering_FilteringSettings m_FilteringSettings;  // 0x100
-    uint8_t _pad_0x11c[0x4];
-    ::pha::game::UnityEngine_Rendering_Universal_MotionVectorRenderPass_PassData* m_PassData;  // 0x120
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_MotionVectorRenderPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_Color;  // 0xb8
+    Il2CppObject* m_Depth;  // 0xc0
+    Il2CppObject* m_CameraMaterial;  // 0xc8
+    Il2CppObject* m_FilteringSettings;  // 0xd0
+    uint8_t _pad_0xd8[0x18];
+    ::pha::game::MotionVectorRenderPass_PassData* m_PassData;  // 0xf0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.MotionVectorRenderPass");
+        return klass;
+    }
+    void Setup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Configure(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Configure", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void ExecutePass(Il2CppObject* a0, ::pha::game::MotionVectorRenderPass_PassData* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* GetDrawingSettings(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDrawingSettings", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void DrawCameraMotionVectors(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawCameraMotionVectors", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void DrawObjectMotionVectors(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawObjectMotionVectors", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void InitPassData(::pha::game::MotionVectorRenderPass_PassData* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitPassData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InitRendererLists(::pha::game::MotionVectorRenderPass_PassData* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitRendererLists", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    static void SetMotionVectorGlobalMatrices(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMotionVectorGlobalMatrices", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetRenderGraphMotionVectorGlobalMatrices(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderGraphMotionVectorGlobalMatrices", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_MotionVectorRenderPass) == 0x128, "sizeof(UnityEngine_Rendering_Universal_MotionVectorRenderPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorRenderPass, m_Color) == 0xb8, "UnityEngine_Rendering_Universal_MotionVectorRenderPass.m_Color");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorRenderPass, m_Depth) == 0xc0, "UnityEngine_Rendering_Universal_MotionVectorRenderPass.m_Depth");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorRenderPass, m_CameraMaterial) == 0xc8, "UnityEngine_Rendering_Universal_MotionVectorRenderPass.m_CameraMaterial");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorRenderPass, m_FilteringSettings) == 0xd0, "UnityEngine_Rendering_Universal_MotionVectorRenderPass.m_FilteringSettings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_MotionVectorRenderPass, m_PassData) == 0xf0, "UnityEngine_Rendering_Universal_MotionVectorRenderPass.m_PassData");
 
 }  // namespace pha::game

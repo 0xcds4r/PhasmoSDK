@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/NativeArray_Matrix4x4_.h"
-#include "game/types/Unity/Collections/NativeArray_Quaternion_.h"
-#include "game/types/Unity/Collections/NativeArray_Vector3_.h"
-#include "game/types/Unity/Collections/NativeArray_int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,15 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TransformDispatchData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Collections_NativeArray_int_ transformedID;  // 0x10
-    ::pha::game::Unity_Collections_NativeArray_int_ parentID;  // 0x20
-    ::pha::game::Unity_Collections_NativeArray_Matrix4x4_ localToWorldMatrices;  // 0x30
-    ::pha::game::Unity_Collections_NativeArray_Vector3_ positions;  // 0x40
-    ::pha::game::Unity_Collections_NativeArray_Quaternion_ rotations;  // 0x50
-    ::pha::game::Unity_Collections_NativeArray_Vector3_ scales;  // 0x60
+#pragma pack(push, 1)
+struct UnityEngine_TransformDispatchData {
+    Il2CppObject* transformedID;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* parentID;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* localToWorldMatrices;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* positions;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* rotations;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* scales;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TransformDispatchData");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TransformDispatchData) == 0x70, "sizeof(UnityEngine_TransformDispatchData)");
+static_assert(offsetof(UnityEngine_TransformDispatchData, transformedID) == 0x0, "UnityEngine_TransformDispatchData.transformedID");
+static_assert(offsetof(UnityEngine_TransformDispatchData, parentID) == 0x10, "UnityEngine_TransformDispatchData.parentID");
+static_assert(offsetof(UnityEngine_TransformDispatchData, localToWorldMatrices) == 0x20, "UnityEngine_TransformDispatchData.localToWorldMatrices");
+static_assert(offsetof(UnityEngine_TransformDispatchData, positions) == 0x30, "UnityEngine_TransformDispatchData.positions");
+static_assert(offsetof(UnityEngine_TransformDispatchData, rotations) == 0x40, "UnityEngine_TransformDispatchData.rotations");
+static_assert(offsetof(UnityEngine_TransformDispatchData, scales) == 0x50, "UnityEngine_TransformDispatchData.scales");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ES3Types_ES3PropertiesAttribute : ::pha::game::System_Attribute {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* members;  // 0x10
+#pragma pack(push, 1)
+struct ES3Types_ES3PropertiesAttribute : ::pha::game::System_Attribute {
+    Il2CppString* members;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Types.ES3PropertiesAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Types_ES3PropertiesAttribute) == 0x18, "sizeof(ES3Types_ES3PropertiesAttribute)");
+static_assert(offsetof(ES3Types_ES3PropertiesAttribute, members) == 0x10, "ES3Types_ES3PropertiesAttribute.members");
 
 }  // namespace pha::game

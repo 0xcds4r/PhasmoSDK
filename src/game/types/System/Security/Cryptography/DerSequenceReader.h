@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,224 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_DerSequenceReader : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* _data;  // 0x10
+#pragma pack(push, 1)
+struct System_Security_Cryptography_DerSequenceReader : ::pha::il2cpp::Il2CppObject {
+    uint8_t _data;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t _end;  // 0x18
     int32_t _position;  // 0x1c
-    int32_t _ContentLength_k__BackingField;  // 0x20
-    uint8_t _tail_0x24[0x4];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.DerSequenceReader");
+        return klass;
+    }
+    void set_ContentLength(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ContentLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t PeekTag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PeekTag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void SkipValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipValue", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t ReadNextEncodedValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadNextEncodedValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    bool ReadBoolean() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBoolean", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t ReadInteger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInteger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t ReadIntegerBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadIntegerBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t ReadBitString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBitString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t ReadOctetString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadOctetString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* ReadOidAsString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadOidAsString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ReadUtf8String() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUtf8String", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* ReadCollectionWithTag(::pha::game::DerSequenceReader_DerTag a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCollectionWithTag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadSequence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSequence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ReadPrintableString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadPrintableString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ReadIA5String() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadIA5String", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ReadT61String() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadT61String", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* ReadX509Date() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadX509Date", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadUtcTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUtcTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadGeneralizedTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadGeneralizedTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ReadBMPString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBMPString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppString* TrimTrailingNulls(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrimTrailingNulls", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    Il2CppObject* ReadTime(::pha::game::DerSequenceReader_DerTag a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTime", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    uint8_t ReadContentAsBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadContentAsBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void EatTag(::pha::game::DerSequenceReader_DerTag a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EatTag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void CheckTag(::pha::game::DerSequenceReader_DerTag a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckTag", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    int32_t EatLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EatLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static int32_t ScanContentLength(uint8_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanContentLength", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_DerSequenceReader) == 0x28, "sizeof(System_Security_Cryptography_DerSequenceReader)");
+static_assert(offsetof(System_Security_Cryptography_DerSequenceReader, _data) == 0x10, "System_Security_Cryptography_DerSequenceReader._data");
+static_assert(offsetof(System_Security_Cryptography_DerSequenceReader, _end) == 0x18, "System_Security_Cryptography_DerSequenceReader._end");
+static_assert(offsetof(System_Security_Cryptography_DerSequenceReader, _position) == 0x1c, "System_Security_Cryptography_DerSequenceReader._position");
 
 }  // namespace pha::game

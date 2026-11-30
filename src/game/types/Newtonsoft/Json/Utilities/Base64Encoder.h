@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_TextWriter;
-
-struct alignas(8) Newtonsoft_Json_Utilities_Base64Encoder : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<char16_t>* _charsLine;  // 0x10
-    ::pha::game::System_IO_TextWriter* _writer;  // 0x18
-    Il2CppArray<uint8_t>* _leftOverBytes;  // 0x20
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_Base64Encoder : ::pha::il2cpp::Il2CppObject {
+    char16_t _charsLine;  // 0x10
+    uint8_t _pad_0x12[0x6];
+    Il2CppObject* _writer;  // 0x18
+    uint8_t _leftOverBytes;  // 0x20
+    uint8_t _pad_0x21[0x7];
     int32_t _leftOverBytesCount;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.Base64Encoder");
+        return klass;
+    }
+    void ValidateEncode(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateEncode", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Encode(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encode", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void StoreLeftOverBytes(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreLeftOverBytes", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool FulfillFromLeftover(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FulfillFromLeftover", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteChars(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteChars", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_Base64Encoder) == 0x30, "sizeof(Newtonsoft_Json_Utilities_Base64Encoder)");
+static_assert(offsetof(Newtonsoft_Json_Utilities_Base64Encoder, _charsLine) == 0x10, "Newtonsoft_Json_Utilities_Base64Encoder._charsLine");
+static_assert(offsetof(Newtonsoft_Json_Utilities_Base64Encoder, _writer) == 0x18, "Newtonsoft_Json_Utilities_Base64Encoder._writer");
+static_assert(offsetof(Newtonsoft_Json_Utilities_Base64Encoder, _leftOverBytes) == 0x20, "Newtonsoft_Json_Utilities_Base64Encoder._leftOverBytes");
+static_assert(offsetof(Newtonsoft_Json_Utilities_Base64Encoder, _leftOverBytesCount) == 0x28, "Newtonsoft_Json_Utilities_Base64Encoder._leftOverBytesCount");
 
 }  // namespace pha::game

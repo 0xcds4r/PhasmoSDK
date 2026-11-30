@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Reactor/Animators/Internal_ReflectedValueAnimator.h"
+#include "game/types/Doozy/Runtime/Reactor/Animators/Internal/ReflectedValueAnimator.h"
 
 namespace pha::game {
 
@@ -29,14 +30,173 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Animations_Vector3Animation;
-struct Doozy_Runtime_Reactor_Reflection_ReflectedVector3;
-
-struct alignas(8) Doozy_Runtime_Reactor_Animators_Vector3Animator : ::pha::game::Doozy_Runtime_Reactor_Animators_Internal_ReflectedValueAnimator {
-    ::pha::game::Doozy_Runtime_Reactor_Reflection_ReflectedVector3* ValueTarget;  // 0x40
-    ::pha::game::Doozy_Runtime_Reactor_Animations_Vector3Animation* Animation;  // 0x48
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Animators_Vector3Animator : ::pha::game::Doozy_Runtime_Reactor_Animators_Internal_ReflectedValueAnimator {
+    uint8_t _pad_0x30[0x10];
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* Animation;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Animators.Vector3Animator");
+        return klass;
+    }
+    float GetTotalDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTotalDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Finish() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finish", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlayToProgress(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayToProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Rewind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rewind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_animation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void PlayFromToProgress(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayFromToProgress", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Reverse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reverse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetProgressAtOne() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProgressAtOne", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetProgressAtZero() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProgressAtZero", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Resume() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Resume", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetToStartValues(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetToStartValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetStartDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStartDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Pause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pause", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Play(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Play", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PlayFromProgress(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayFromProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetProgressAt(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProgressAt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void SetTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetTarget", {"System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Animators_Vector3Animator) == 0x50, "sizeof(Doozy_Runtime_Reactor_Animators_Vector3Animator)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animators_Vector3Animator, field_40) == 0x40, "Doozy_Runtime_Reactor_Animators_Vector3Animator.field_40");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animators_Vector3Animator, Animation) == 0x48, "Doozy_Runtime_Reactor_Animators_Vector3Animator.Animation");
 
 }  // namespace pha::game

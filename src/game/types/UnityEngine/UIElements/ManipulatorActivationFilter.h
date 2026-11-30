@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_ManipulatorActivationFilter {
-    int32_t _button_k__BackingField;  // 0x0
-    int32_t _modifiers_k__BackingField;  // 0x4
-    int32_t _clickCount_k__BackingField;  // 0x8
+    Il2CppObject* _button_k__BackingField;  // 0x0
+    Il2CppObject* _modifiers_k__BackingField;  // 0x8
+    int32_t _clickCount_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ManipulatorActivationFilter");
+        return klass;
+    }
+    Il2CppObject* get_button() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_button", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_button(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_button", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_modifiers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_modifiers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_modifiers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_modifiers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_clickCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clickCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Matches(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Matches", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasModifiers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasModifiers", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool MatchModifiers(bool a0, bool a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchModifiers", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ManipulatorActivationFilter) == 0xc, "sizeof(UnityEngine_UIElements_ManipulatorActivationFilter)");
+
 
 }  // namespace pha::game

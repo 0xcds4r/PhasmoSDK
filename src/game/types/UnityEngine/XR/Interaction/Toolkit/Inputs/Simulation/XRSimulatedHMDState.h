@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState {
-    ::pha::unity::Vector3 leftEyePosition;  // 0x0
-    ::pha::unity::Quaternion leftEyeRotation;  // 0xc
-    ::pha::unity::Vector3 rightEyePosition;  // 0x1c
-    ::pha::unity::Quaternion rightEyeRotation;  // 0x28
-    ::pha::unity::Vector3 centerEyePosition;  // 0x38
-    ::pha::unity::Quaternion centerEyeRotation;  // 0x44
+    Il2CppObject* leftEyePosition;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* leftEyeRotation;  // 0xc
+    uint8_t _pad_0x14[0x8];
+    Il2CppObject* rightEyePosition;  // 0x1c
+    uint8_t _pad_0x24[0x4];
+    Il2CppObject* rightEyeRotation;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* centerEyePosition;  // 0x38
+    uint8_t _pad_0x40[0x4];
+    Il2CppObject* centerEyeRotation;  // 0x44
+    uint8_t _pad_0x4c[0x8];
     int32_t trackingState;  // 0x54
     bool isTracked;  // 0x58
-    uint8_t _pad_0x59[0x3];
-    ::pha::unity::Vector3 devicePosition;  // 0x5c
-    ::pha::unity::Quaternion deviceRotation;  // 0x68
+    Il2CppObject* devicePosition;  // 0x59
+    uint8_t _pad_0x61[0x4];
+    Il2CppObject* deviceRotation;  // 0x65
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation.XRSimulatedHMDState");
+        return klass;
+    }
+    static Il2CppObject* get_formatId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_formatId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x6d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState) == 0x78, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState, leftEyePosition) == 0x0, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState.leftEyePosition");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState, leftEyeRotation) == 0xc, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState.leftEyeRotation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState, rightEyePosition) == 0x1c, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState.rightEyePosition");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState, rightEyeRotation) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState.rightEyeRotation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState, centerEyePosition) == 0x38, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState.centerEyePosition");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState, centerEyeRotation) == 0x44, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState.centerEyeRotation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState, trackingState) == 0x54, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState.trackingState");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState, isTracked) == 0x58, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState.isTracked");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState, devicePosition) == 0x59, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState.devicePosition");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState, deviceRotation) == 0x65, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMDState.deviceRotation");
 
 }  // namespace pha::game

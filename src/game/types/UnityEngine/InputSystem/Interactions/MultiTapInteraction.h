@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Interactions_MultiTapInteraction : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Interactions_MultiTapInteraction : ::pha::il2cpp::Il2CppObject {
     float tapTime;  // 0x10
     float tapDelay;  // 0x14
     int32_t tapCount;  // 0x18
     float pressPoint;  // 0x1c
-    int32_t m_CurrentTapPhase;  // 0x20
+    ::pha::game::MultiTapInteraction_TapPhase m_CurrentTapPhase;  // 0x20
     int32_t m_CurrentTapCount;  // 0x24
     double m_CurrentTapStartTime;  // 0x28
     double m_LastTapReleaseTime;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Interactions.MultiTapInteraction");
+        return klass;
+    }
+    float get_tapTimeOrDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tapTimeOrDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_tapDelayOrDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tapDelayOrDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_pressPointOrDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressPointOrDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_releasePointOrDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_releasePointOrDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Process(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Interactions_MultiTapInteraction) == 0x38, "sizeof(UnityEngine_InputSystem_Interactions_MultiTapInteraction)");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_MultiTapInteraction, tapTime) == 0x10, "UnityEngine_InputSystem_Interactions_MultiTapInteraction.tapTime");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_MultiTapInteraction, tapDelay) == 0x14, "UnityEngine_InputSystem_Interactions_MultiTapInteraction.tapDelay");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_MultiTapInteraction, tapCount) == 0x18, "UnityEngine_InputSystem_Interactions_MultiTapInteraction.tapCount");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_MultiTapInteraction, pressPoint) == 0x1c, "UnityEngine_InputSystem_Interactions_MultiTapInteraction.pressPoint");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_MultiTapInteraction, m_CurrentTapPhase) == 0x20, "UnityEngine_InputSystem_Interactions_MultiTapInteraction.m_CurrentTapPhase");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_MultiTapInteraction, m_CurrentTapCount) == 0x24, "UnityEngine_InputSystem_Interactions_MultiTapInteraction.m_CurrentTapCount");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_MultiTapInteraction, m_CurrentTapStartTime) == 0x28, "UnityEngine_InputSystem_Interactions_MultiTapInteraction.m_CurrentTapStartTime");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_MultiTapInteraction, m_LastTapReleaseTime) == 0x30, "UnityEngine_InputSystem_Interactions_MultiTapInteraction.m_LastTapReleaseTime");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Exception;
-
-struct alignas(8) System_ComponentModel_AsyncCompletedEventArgs : ::pha::game::System_EventArgs {
-    ::pha::game::System_Exception* error;  // 0x10
+#pragma pack(push, 1)
+struct System_ComponentModel_AsyncCompletedEventArgs : ::pha::game::System_EventArgs {
+    Il2CppObject* error;  // 0x10
     bool cancelled;  // 0x18
     uint8_t _pad_0x19[0x7];
     Il2CppObject* userState;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.AsyncCompletedEventArgs");
+        return klass;
+    }
+    bool get_Cancelled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Cancelled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Error() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Error", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_UserState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RaiseExceptionIfNecessary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseExceptionIfNecessary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_AsyncCompletedEventArgs) == 0x28, "sizeof(System_ComponentModel_AsyncCompletedEventArgs)");
+static_assert(offsetof(System_ComponentModel_AsyncCompletedEventArgs, error) == 0x10, "System_ComponentModel_AsyncCompletedEventArgs.error");
+static_assert(offsetof(System_ComponentModel_AsyncCompletedEventArgs, cancelled) == 0x18, "System_ComponentModel_AsyncCompletedEventArgs.cancelled");
+static_assert(offsetof(System_ComponentModel_AsyncCompletedEventArgs, userState) == 0x20, "System_ComponentModel_AsyncCompletedEventArgs.userState");
 
 }  // namespace pha::game

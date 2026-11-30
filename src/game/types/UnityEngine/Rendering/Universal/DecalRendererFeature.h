@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,62 +30,189 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_Universal_DBufferRenderPass;
-struct UnityEngine_Rendering_Universal_DBufferSettings;
-struct UnityEngine_Rendering_Universal_DecalCreateDrawCallSystem;
-struct UnityEngine_Rendering_Universal_DecalDrawDBufferSystem;
-struct UnityEngine_Rendering_Universal_DecalDrawErrorSystem;
-struct UnityEngine_Rendering_Universal_DecalDrawFowardEmissiveSystem;
-struct UnityEngine_Rendering_Universal_DecalDrawGBufferSystem;
-struct UnityEngine_Rendering_Universal_DecalDrawScreenSpaceSystem;
-struct UnityEngine_Rendering_Universal_DecalEntityManager;
-struct UnityEngine_Rendering_Universal_DecalForwardEmissivePass;
-struct UnityEngine_Rendering_Universal_DecalGBufferRenderPass;
-struct UnityEngine_Rendering_Universal_DecalPreviewPass;
-struct UnityEngine_Rendering_Universal_DecalScreenSpaceRenderPass;
-struct UnityEngine_Rendering_Universal_DecalScreenSpaceSettings;
-struct UnityEngine_Rendering_Universal_DecalSettings;
-struct UnityEngine_Rendering_Universal_DecalSkipCulledSystem;
-struct UnityEngine_Rendering_Universal_DecalUpdateCachedSystem;
-struct UnityEngine_Rendering_Universal_DecalUpdateCulledSystem;
-struct UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem;
-struct UnityEngine_Rendering_Universal_Internal_CopyDepthPass;
-struct UnityEngine_Rendering_Universal_Internal_DeferredLights;
-struct UnityEngine_Shader;
-
-struct alignas(8) UnityEngine_Rendering_Universal_DecalRendererFeature : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
-    ::pha::game::UnityEngine_Rendering_Universal_DecalSettings* m_Settings;  // 0x20
-    ::pha::game::UnityEngine_Shader* m_CopyDepthPS;  // 0x28
-    ::pha::game::UnityEngine_Shader* m_DBufferClear;  // 0x30
-    int32_t m_Technique;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_Rendering_Universal_DBufferSettings* m_DBufferSettings;  // 0x40
-    ::pha::game::UnityEngine_Rendering_Universal_DecalScreenSpaceSettings* m_ScreenSpaceSettings;  // 0x48
-    bool m_RecreateSystems;  // 0x50
-    uint8_t _pad_0x51[0x7];
-    ::pha::game::UnityEngine_Rendering_Universal_Internal_CopyDepthPass* m_CopyDepthPass;  // 0x58
-    ::pha::game::UnityEngine_Rendering_Universal_DecalPreviewPass* m_DecalPreviewPass;  // 0x60
-    ::pha::game::UnityEngine_Material* m_CopyDepthMaterial;  // 0x68
-    ::pha::game::UnityEngine_Rendering_Universal_DecalEntityManager* m_DecalEntityManager;  // 0x70
-    ::pha::game::UnityEngine_Rendering_Universal_DecalUpdateCachedSystem* m_DecalUpdateCachedSystem;  // 0x78
-    ::pha::game::UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem* m_DecalUpdateCullingGroupSystem;  // 0x80
-    ::pha::game::UnityEngine_Rendering_Universal_DecalUpdateCulledSystem* m_DecalUpdateCulledSystem;  // 0x88
-    ::pha::game::UnityEngine_Rendering_Universal_DecalCreateDrawCallSystem* m_DecalCreateDrawCallSystem;  // 0x90
-    ::pha::game::UnityEngine_Rendering_Universal_DecalDrawErrorSystem* m_DrawErrorSystem;  // 0x98
-    ::pha::game::UnityEngine_Rendering_Universal_DBufferRenderPass* m_DBufferRenderPass;  // 0xa0
-    ::pha::game::UnityEngine_Rendering_Universal_DecalForwardEmissivePass* m_ForwardEmissivePass;  // 0xa8
-    ::pha::game::UnityEngine_Rendering_Universal_DecalDrawDBufferSystem* m_DecalDrawDBufferSystem;  // 0xb0
-    ::pha::game::UnityEngine_Rendering_Universal_DecalDrawFowardEmissiveSystem* m_DecalDrawForwardEmissiveSystem;  // 0xb8
-    ::pha::game::UnityEngine_Material* m_DBufferClearMaterial;  // 0xc0
-    ::pha::game::UnityEngine_Rendering_Universal_DecalScreenSpaceRenderPass* m_ScreenSpaceDecalRenderPass;  // 0xc8
-    ::pha::game::UnityEngine_Rendering_Universal_DecalDrawScreenSpaceSystem* m_DecalDrawScreenSpaceSystem;  // 0xd0
-    ::pha::game::UnityEngine_Rendering_Universal_DecalSkipCulledSystem* m_DecalSkipCulledSystem;  // 0xd8
-    ::pha::game::UnityEngine_Rendering_Universal_DecalGBufferRenderPass* m_GBufferRenderPass;  // 0xe0
-    ::pha::game::UnityEngine_Rendering_Universal_DecalDrawGBufferSystem* m_DrawGBufferSystem;  // 0xe8
-    ::pha::game::UnityEngine_Rendering_Universal_Internal_DeferredLights* m_DeferredLights;  // 0xf0
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalRendererFeature : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
+    Il2CppObject* m_Settings;  // 0x20
+    Il2CppObject* m_Technique;  // 0x28
+    Il2CppObject* m_DBufferSettings;  // 0x30
+    Il2CppObject* m_ScreenSpaceSettings;  // 0x38
+    bool m_RecreateSystems;  // 0x40
+    uint8_t _pad_0x41[0x7];
+    Il2CppObject* m_DecalPreviewPass;  // 0x48
+    Il2CppObject* m_DecalEntityManager;  // 0x50
+    Il2CppObject* m_DecalUpdateCachedSystem;  // 0x58
+    Il2CppObject* m_DecalUpdateCullingGroupSystem;  // 0x60
+    Il2CppObject* m_DecalUpdateCulledSystem;  // 0x68
+    Il2CppObject* m_DecalCreateDrawCallSystem;  // 0x70
+    Il2CppObject* m_DrawErrorSystem;  // 0x78
+    Il2CppObject* m_CopyDepthPass;  // 0x80
+    Il2CppObject* m_DBufferRenderPass;  // 0x88
+    Il2CppObject* m_ForwardEmissivePass;  // 0x90
+    Il2CppObject* m_DecalDrawDBufferSystem;  // 0x98
+    Il2CppObject* m_DecalDrawForwardEmissiveSystem;  // 0xa0
+    Il2CppObject* m_DBufferClearMaterial;  // 0xa8
+    Il2CppObject* m_ScreenSpaceDecalRenderPass;  // 0xb0
+    Il2CppObject* m_DecalDrawScreenSpaceSystem;  // 0xb8
+    Il2CppObject* m_DecalSkipCulledSystem;  // 0xc0
+    Il2CppObject* m_GBufferRenderPass;  // 0xc8
+    Il2CppObject* m_DrawGBufferSystem;  // 0xd0
+    Il2CppObject* m_DeferredLights;  // 0xd8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalRendererFeature");
+        return klass;
+    }
+    static Il2CppObject* get_sharedDecalEntityManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sharedDecalEntityManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_intermediateRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intermediateRendering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_requiresDecalLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_requiresDecalLayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool get_isGLDevice() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isGLDevice", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    void Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool RequireRenderingLayers(bool a0, bool a1, ::pha::game::RenderingLayerUtils_Event a2, ::pha::game::RenderingLayerUtils_MaskSize a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequireRenderingLayers", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetDBufferSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDBufferSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetScreenSpaceSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScreenSpaceSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetTechnique(bool a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTechnique", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool IsAutomaticDBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAutomaticDBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool RecreateSystemsIfNeeded(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecreateSystemsIfNeeded", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void OnCameraPreCull(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraPreCull", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddRenderPasses(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRenderPasses", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool SupportsNativeRenderPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsNativeRenderPass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetupRenderPasses(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupRenderPasses", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChangeAdaptivePerformanceDrawDistances() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeAdaptivePerformanceDrawDistances", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalRendererFeature) == 0xf8, "sizeof(UnityEngine_Rendering_Universal_DecalRendererFeature)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_Settings) == 0x20, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_Settings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_Technique) == 0x28, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_Technique");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DBufferSettings) == 0x30, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DBufferSettings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_ScreenSpaceSettings) == 0x38, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_ScreenSpaceSettings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_RecreateSystems) == 0x40, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_RecreateSystems");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DecalPreviewPass) == 0x48, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DecalPreviewPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DecalEntityManager) == 0x50, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DecalEntityManager");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DecalUpdateCachedSystem) == 0x58, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DecalUpdateCachedSystem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DecalUpdateCullingGroupSystem) == 0x60, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DecalUpdateCullingGroupSystem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DecalUpdateCulledSystem) == 0x68, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DecalUpdateCulledSystem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DecalCreateDrawCallSystem) == 0x70, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DecalCreateDrawCallSystem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DrawErrorSystem) == 0x78, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DrawErrorSystem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_CopyDepthPass) == 0x80, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_CopyDepthPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DBufferRenderPass) == 0x88, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DBufferRenderPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_ForwardEmissivePass) == 0x90, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_ForwardEmissivePass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DecalDrawDBufferSystem) == 0x98, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DecalDrawDBufferSystem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DecalDrawForwardEmissiveSystem) == 0xa0, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DecalDrawForwardEmissiveSystem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DBufferClearMaterial) == 0xa8, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DBufferClearMaterial");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_ScreenSpaceDecalRenderPass) == 0xb0, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_ScreenSpaceDecalRenderPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DecalDrawScreenSpaceSystem) == 0xb8, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DecalDrawScreenSpaceSystem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DecalSkipCulledSystem) == 0xc0, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DecalSkipCulledSystem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_GBufferRenderPass) == 0xc8, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_GBufferRenderPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DrawGBufferSystem) == 0xd0, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DrawGBufferSystem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalRendererFeature, m_DeferredLights) == 0xd8, "UnityEngine_Rendering_Universal_DecalRendererFeature.m_DeferredLights");
 
 }  // namespace pha::game

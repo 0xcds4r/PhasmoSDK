@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_Encoding;
-
-struct alignas(8) System_Text_DecoderNLS : ::pha::game::System_Text_Decoder {
-    ::pha::game::System_Text_Encoding* _encoding;  // 0x20
+#pragma pack(push, 1)
+struct System_Text_DecoderNLS : ::pha::game::System_Text_Decoder {
+    Il2CppObject* _encoding;  // 0x20
     bool _mustFlush;  // 0x28
     bool _throwOnOverflow;  // 0x29
     uint8_t _pad_0x2a[0x2];
     int32_t _bytesUsed;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.DecoderNLS");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetCharCount(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetCharCount", {"System.Byte", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t GetCharCount(uint8_t a0, int32_t a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharCount", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    int32_t GetChars(uint8_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetChars", {"System.Byte", "System.Int32", "System.Int32", "System.Char", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t GetChars(uint8_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChars", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Convert(uint8_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4, int32_t a5, bool a6, int32_t a7, int32_t a8, bool a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 10);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    void Convert(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, bool a4, int32_t a5, int32_t a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    bool get_MustFlush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MustFlush", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ClearMustFlush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearMustFlush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_DecoderNLS) == 0x30, "sizeof(System_Text_DecoderNLS)");
+static_assert(offsetof(System_Text_DecoderNLS, _encoding) == 0x20, "System_Text_DecoderNLS._encoding");
+static_assert(offsetof(System_Text_DecoderNLS, _mustFlush) == 0x28, "System_Text_DecoderNLS._mustFlush");
+static_assert(offsetof(System_Text_DecoderNLS, _throwOnOverflow) == 0x29, "System_Text_DecoderNLS._throwOnOverflow");
+static_assert(offsetof(System_Text_DecoderNLS, _bytesUsed) == 0x2c, "System_Text_DecoderNLS._bytesUsed");
 
 }  // namespace pha::game

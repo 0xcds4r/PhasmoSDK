@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,145 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RectTransform;
-
-struct alignas(8) UnityEngine_UI_LayoutRebuilder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_RectTransform* m_ToRebuild;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UI_LayoutRebuilder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ToRebuild;  // 0x10
     int32_t m_CachedHashFromTransform;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.LayoutRebuilder");
+        return klass;
+    }
+    void Initialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ReapplyDrivenProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReapplyDrivenProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_transform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsDestroyed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDestroyed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void StripDisabledBehavioursFromList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StripDisabledBehavioursFromList", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ForceRebuildLayoutImmediate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceRebuildLayoutImmediate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Rebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PerformLayoutControl(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformLayoutControl", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PerformLayoutCalculation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformLayoutCalculation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void MarkLayoutForRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkLayoutForRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool ValidController(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidController", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void MarkLayoutRootForRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkLayoutRootForRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void LayoutComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayoutComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GraphicUpdateComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GraphicUpdateComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_LayoutRebuilder) == 0x20, "sizeof(UnityEngine_UI_LayoutRebuilder)");
+static_assert(offsetof(UnityEngine_UI_LayoutRebuilder, m_ToRebuild) == 0x10, "UnityEngine_UI_LayoutRebuilder.m_ToRebuild");
+static_assert(offsetof(UnityEngine_UI_LayoutRebuilder, m_CachedHashFromTransform) == 0x18, "UnityEngine_UI_LayoutRebuilder.m_CachedHashFromTransform");
 
 }  // namespace pha::game

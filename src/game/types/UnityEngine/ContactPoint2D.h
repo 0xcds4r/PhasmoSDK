@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ContactPoint2D : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector2 m_Point;  // 0x10
-    ::pha::unity::Vector2 m_Normal;  // 0x18
-    ::pha::unity::Vector2 m_RelativeVelocity;  // 0x20
-    float m_Separation;  // 0x28
-    float m_NormalImpulse;  // 0x2c
-    float m_TangentImpulse;  // 0x30
-    int32_t m_Collider;  // 0x34
-    int32_t m_OtherCollider;  // 0x38
-    int32_t m_Rigidbody;  // 0x3c
-    int32_t m_OtherRigidbody;  // 0x40
-    int32_t m_Enabled;  // 0x44
+#pragma pack(push, 1)
+struct UnityEngine_ContactPoint2D {
+    Il2CppObject* m_Point;  // 0x0
+    Il2CppObject* m_Normal;  // 0x8
+    Il2CppObject* m_RelativeVelocity;  // 0x10
+    float m_Friction;  // 0x18
+    float m_Bounciness;  // 0x1c
+    float m_Separation;  // 0x20
+    float m_NormalImpulse;  // 0x24
+    float m_TangentImpulse;  // 0x28
+    int32_t m_Collider;  // 0x2c
+    int32_t m_OtherCollider;  // 0x30
+    int32_t m_Rigidbody;  // 0x34
+    int32_t m_OtherRigidbody;  // 0x38
+    int32_t m_Enabled;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ContactPoint2D");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ContactPoint2D) == 0x48, "sizeof(UnityEngine_ContactPoint2D)");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_Point) == 0x0, "UnityEngine_ContactPoint2D.m_Point");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_Normal) == 0x8, "UnityEngine_ContactPoint2D.m_Normal");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_RelativeVelocity) == 0x10, "UnityEngine_ContactPoint2D.m_RelativeVelocity");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_Friction) == 0x18, "UnityEngine_ContactPoint2D.m_Friction");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_Bounciness) == 0x1c, "UnityEngine_ContactPoint2D.m_Bounciness");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_Separation) == 0x20, "UnityEngine_ContactPoint2D.m_Separation");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_NormalImpulse) == 0x24, "UnityEngine_ContactPoint2D.m_NormalImpulse");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_TangentImpulse) == 0x28, "UnityEngine_ContactPoint2D.m_TangentImpulse");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_Collider) == 0x2c, "UnityEngine_ContactPoint2D.m_Collider");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_OtherCollider) == 0x30, "UnityEngine_ContactPoint2D.m_OtherCollider");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_Rigidbody) == 0x34, "UnityEngine_ContactPoint2D.m_Rigidbody");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_OtherRigidbody) == 0x38, "UnityEngine_ContactPoint2D.m_OtherRigidbody");
+static_assert(offsetof(UnityEngine_ContactPoint2D, m_Enabled) == 0x3c, "UnityEngine_ContactPoint2D.m_Enabled");
 
 }  // namespace pha::game

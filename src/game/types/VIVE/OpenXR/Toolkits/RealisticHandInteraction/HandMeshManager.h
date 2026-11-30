@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,130 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractor;
-
-struct alignas(8) VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager : ::pha::unity::MonoBehaviour {
-    int32_t m_Handedness;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabInteractor* m_HandGrabber;  // 0x28
-    int32_t m_RootJointType;  // 0x30
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Handedness;  // 0x20
+    Il2CppObject* m_HandGrabber;  // 0x28
+    ::pha::game::HandMeshManager_RootType m_RootJointType;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::unity::Transform* m_HandRootJoint;  // 0x38
-    Il2CppArray<::pha::unity::Transform*>* m_HandJoints;  // 0x40
+    Il2CppObject* m_HandRootJoint;  // 0x38
+    Il2CppObject* m_HandJoints;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.HandMeshManager");
+        return klass;
+    }
+    void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WARNING(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ERROR(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_HandGrabber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HandGrabber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RootJointType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RootJointType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_HandRootJoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HandRootJoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_HandJoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HandJoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float OverFlex(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverFlex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    float FlexAngle(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlexAngle", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    Il2CppObject* GetJointPose(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJointPose", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool GetJointTransform(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJointTransform", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool SetJointsFromGrabGesture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetJointsFromGrabGesture", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager) == 0x48, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager, m_Handedness) == 0x20, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager.m_Handedness");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager, m_HandGrabber) == 0x28, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager.m_HandGrabber");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager, m_RootJointType) == 0x30, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager.m_RootJointType");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager, m_HandRootJoint) == 0x38, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager.m_HandRootJoint");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager, m_HandJoints) == 0x40, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager.m_HandJoints");
 
 }  // namespace pha::game

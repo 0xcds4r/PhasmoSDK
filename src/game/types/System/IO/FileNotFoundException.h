@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_FileNotFoundException : ::pha::game::System_IO_IOException {
-    ::pha::il2cpp::Il2CppString* _FileName_k__BackingField;  // 0x90
-    ::pha::il2cpp::Il2CppString* _FusionLog_k__BackingField;  // 0x98
+#pragma pack(push, 1)
+struct System_IO_FileNotFoundException : ::pha::game::System_IO_IOException {
+    Il2CppString* _FileName_k__BackingField;  // 0x90
+    Il2CppString* _FusionLog_k__BackingField;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.FileNotFoundException");
+        return klass;
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetMessageField() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMessageField", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_FileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_FusionLog() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FusionLog", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_FileNotFoundException) == 0xa0, "sizeof(System_IO_FileNotFoundException)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,230 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_KeySizes;
-
-struct alignas(8) System_Security_Cryptography_SymmetricAlgorithm : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_SymmetricAlgorithm : ::pha::il2cpp::Il2CppObject {
     int32_t BlockSizeValue;  // 0x10
     int32_t FeedbackSizeValue;  // 0x14
-    Il2CppArray<uint8_t>* IVValue;  // 0x18
-    Il2CppArray<uint8_t>* KeyValue;  // 0x20
-    Il2CppArray<::pha::game::System_Security_Cryptography_KeySizes*>* LegalBlockSizesValue;  // 0x28
-    Il2CppArray<::pha::game::System_Security_Cryptography_KeySizes*>* LegalKeySizesValue;  // 0x30
+    uint8_t IVValue;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    uint8_t KeyValue;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    Il2CppObject* LegalBlockSizesValue;  // 0x28
+    Il2CppObject* LegalKeySizesValue;  // 0x30
     int32_t KeySizeValue;  // 0x38
-    int32_t ModeValue;  // 0x3c
-    int32_t PaddingValue;  // 0x40
+    Il2CppObject* ModeValue;  // 0x3c
+    Il2CppObject* PaddingValue() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.SymmetricAlgorithm");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_BlockSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BlockSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_BlockSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BlockSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_FeedbackSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FeedbackSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_FeedbackSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FeedbackSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_IV() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IV", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_IV(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IV", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_Key(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Key", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_LegalBlockSizes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LegalBlockSizes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_LegalKeySizes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LegalKeySizes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_KeySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_KeySize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeySize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Mode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Mode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Mode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Mode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Padding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Padding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Padding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Padding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ValidKeySize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidKeySize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Create(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* CreateEncryptor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEncryptor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateEncryptor(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEncryptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateDecryptor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDecryptor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateDecryptor(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDecryptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void GenerateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateKey", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GenerateIV() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateIV", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_SymmetricAlgorithm) == 0x48, "sizeof(System_Security_Cryptography_SymmetricAlgorithm)");
+static_assert(offsetof(System_Security_Cryptography_SymmetricAlgorithm, BlockSizeValue) == 0x10, "System_Security_Cryptography_SymmetricAlgorithm.BlockSizeValue");
+static_assert(offsetof(System_Security_Cryptography_SymmetricAlgorithm, FeedbackSizeValue) == 0x14, "System_Security_Cryptography_SymmetricAlgorithm.FeedbackSizeValue");
+static_assert(offsetof(System_Security_Cryptography_SymmetricAlgorithm, IVValue) == 0x18, "System_Security_Cryptography_SymmetricAlgorithm.IVValue");
+static_assert(offsetof(System_Security_Cryptography_SymmetricAlgorithm, KeyValue) == 0x20, "System_Security_Cryptography_SymmetricAlgorithm.KeyValue");
+static_assert(offsetof(System_Security_Cryptography_SymmetricAlgorithm, LegalBlockSizesValue) == 0x28, "System_Security_Cryptography_SymmetricAlgorithm.LegalBlockSizesValue");
+static_assert(offsetof(System_Security_Cryptography_SymmetricAlgorithm, LegalKeySizesValue) == 0x30, "System_Security_Cryptography_SymmetricAlgorithm.LegalKeySizesValue");
+static_assert(offsetof(System_Security_Cryptography_SymmetricAlgorithm, KeySizeValue) == 0x38, "System_Security_Cryptography_SymmetricAlgorithm.KeySizeValue");
+static_assert(offsetof(System_Security_Cryptography_SymmetricAlgorithm, ModeValue) == 0x3c, "System_Security_Cryptography_SymmetricAlgorithm.ModeValue");
 
 }  // namespace pha::game

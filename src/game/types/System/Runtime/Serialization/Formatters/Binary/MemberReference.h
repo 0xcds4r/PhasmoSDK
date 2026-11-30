@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_MemberReference : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_MemberReference : ::pha::il2cpp::Il2CppObject {
     int32_t idRef;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.MemberReference");
+        return klass;
+    }
+    void Set(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Read(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dump() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dump", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_MemberReference) == 0x18, "sizeof(System_Runtime_Serialization_Formatters_Binary_MemberReference)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_MemberReference, idRef) == 0x10, "System_Runtime_Serialization_Formatters_Binary_MemberReference.idRef");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Targets_ReactorColorTarget;
-struct Doozy_Runtime_Signals_SignalStream;
-struct Doozy_Runtime_Signals_StreamId;
+struct u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_;
 
-struct alignas(8) Doozy_Runtime_UIManager_Visual_SignalToColorTarget : ::pha::game::Doozy_Runtime_Signals_BaseStreamListener {
-    ::pha::game::Doozy_Runtime_Signals_StreamId* StreamId;  // 0x30
-    ::pha::game::Doozy_Runtime_Reactor_Targets_ReactorColorTarget* ColorTarget;  // 0x38
-    ::pha::game::Doozy_Runtime_Signals_SignalStream* _stream_k__BackingField;  // 0x40
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Visual_SignalToColorTarget : ::pha::game::Doozy_Runtime_Signals_BaseStreamListener {
+    Il2CppObject* StreamId;  // 0x30
+    Il2CppObject* ColorTarget;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Visual.SignalToColorTarget");
+        return klass;
+    }
+    Il2CppObject* get_colorTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_streamId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void FindTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_* get_stream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_*>(this);
+    }
+    void SetColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_hasColorTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasColorTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Visual_SignalToColorTarget) == 0x48, "sizeof(Doozy_Runtime_UIManager_Visual_SignalToColorTarget)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Visual_SignalToColorTarget, StreamId) == 0x30, "Doozy_Runtime_UIManager_Visual_SignalToColorTarget.StreamId");
+static_assert(offsetof(Doozy_Runtime_UIManager_Visual_SignalToColorTarget, ColorTarget) == 0x38, "Doozy_Runtime_UIManager_Visual_SignalToColorTarget.ColorTarget");
+static_assert(offsetof(Doozy_Runtime_UIManager_Visual_SignalToColorTarget, field_40) == 0x40, "Doozy_Runtime_UIManager_Visual_SignalToColorTarget.field_40");
 
 }  // namespace pha::game

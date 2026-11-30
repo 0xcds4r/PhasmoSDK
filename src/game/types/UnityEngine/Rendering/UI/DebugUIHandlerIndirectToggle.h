@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_int__bool_;
-struct System_Func_int__bool_;
-struct UnityEngine_UI_Image;
-struct UnityEngine_UI_Text;
-struct UnityEngine_UI_Toggle;
-
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget {
-    ::pha::game::UnityEngine_UI_Text* nameLabel;  // 0x60
-    ::pha::game::UnityEngine_UI_Toggle* valueToggle;  // 0x68
-    ::pha::game::UnityEngine_UI_Image* checkmarkImage;  // 0x70
-    ::pha::game::System_Func_int__bool_* getter;  // 0x78
-    ::pha::game::System_Action_int__bool_* setter;  // 0x80
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget {
+    Il2CppObject* nameLabel;  // 0x60
+    Il2CppObject* valueToggle;  // 0x68
+    Il2CppObject* checkmarkImage;  // 0x70
+    Il2CppObject* getter;  // 0x78
+    Il2CppObject* setter;  // 0x80
     int32_t index;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerIndirectToggle");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnToggleValueChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnToggleValueChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool OnSelection(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void OnDeselection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeselection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAction", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateValueLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValueLabel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x8c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle) == 0x90, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle, nameLabel) == 0x60, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle.nameLabel");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle, valueToggle) == 0x68, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle.valueToggle");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle, checkmarkImage) == 0x70, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle.checkmarkImage");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle, getter) == 0x78, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle.getter");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle, setter) == 0x80, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle.setter");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle, index) == 0x88, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectToggle.index");
 
 }  // namespace pha::game

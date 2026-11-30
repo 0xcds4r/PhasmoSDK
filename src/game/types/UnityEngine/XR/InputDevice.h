@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_XR_InputDevice {
     uint64_t m_DeviceId;  // 0x0
     bool m_Initialized;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.InputDevice");
+        return klass;
+    }
+    uint64_t get_deviceId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this);
+    }
+    bool get_isValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_characteristics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_characteristics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsValidId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool SendHapticImpulse(uint32_t a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendHapticImpulse", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryGetHapticCapabilities(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetHapticCapabilities", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
     uint8_t _tail_0x9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_InputDevice) == 0x10, "sizeof(UnityEngine_XR_InputDevice)");
+static_assert(offsetof(UnityEngine_XR_InputDevice, m_DeviceId) == 0x0, "UnityEngine_XR_InputDevice.m_DeviceId");
+static_assert(offsetof(UnityEngine_XR_InputDevice, m_Initialized) == 0x8, "UnityEngine_XR_InputDevice.m_Initialized");
 
 }  // namespace pha::game

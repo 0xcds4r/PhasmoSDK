@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,24 @@ using il2cpp::Il2CppString;
 
 struct Player;
 
-struct alignas(8) TarotCards__RevivePlayer_d__19 : ::pha::il2cpp::Il2CppObject {
-    int32_t __1__state;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppObject* __2__current;  // 0x18
+#pragma pack(push, 1)
+struct TarotCards__RevivePlayer_d__19 : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
     ::pha::game::Player* player;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TarotCards._RevivePlayer_d__19");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TarotCards__RevivePlayer_d__19) == 0x28, "sizeof(TarotCards__RevivePlayer_d__19)");
+static_assert(offsetof(TarotCards__RevivePlayer_d__19, player) == 0x20, "TarotCards__RevivePlayer_d__19.player");
 
 }  // namespace pha::game

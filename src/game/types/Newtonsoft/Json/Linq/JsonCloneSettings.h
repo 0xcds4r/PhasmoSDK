@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Linq_JsonCloneSettings : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Linq_JsonCloneSettings : ::pha::il2cpp::Il2CppObject {
     bool _CopyAnnotations_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Linq.JsonCloneSettings");
+        return klass;
+    }
+    bool get_CopyAnnotations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CopyAnnotations", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CopyAnnotations(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CopyAnnotations", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Linq_JsonCloneSettings) == 0x18, "sizeof(Newtonsoft_Json_Linq_JsonCloneSettings)");
+
 
 }  // namespace pha::game

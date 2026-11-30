@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/EventArgs.h"
-#include "game/types/System/Memory_byte_.h"
 
 namespace pha::game {
 
@@ -30,36 +30,236 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IList_ArraySegment_byte__;
-struct System_EventHandler_SocketAsyncEventArgs_;
-struct System_Net_EndPoint;
-struct System_Net_Sockets_Socket;
-struct System_Net_Sockets_SocketAsyncResult;
-
-struct alignas(8) System_Net_Sockets_SocketAsyncEventArgs : ::pha::game::System_EventArgs {
+#pragma pack(push, 1)
+struct System_Net_Sockets_SocketAsyncEventArgs : ::pha::game::System_EventArgs {
     bool disposed;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t in_progress;  // 0x14
-    ::pha::game::System_Net_EndPoint* remote_ep;  // 0x18
-    ::pha::game::System_Net_Sockets_Socket* current_socket;  // 0x20
-    ::pha::game::System_Net_Sockets_SocketAsyncResult* socket_async_result;  // 0x28
-    ::pha::game::System_Net_Sockets_Socket* _AcceptSocket_k__BackingField;  // 0x30
-    int32_t _BytesTransferred_k__BackingField;  // 0x38
-    int32_t _LastOperation_k__BackingField;  // 0x3c
-    int32_t _SendPacketsSendSize_k__BackingField;  // 0x40
-    int32_t _SocketError_k__BackingField;  // 0x44
-    int32_t _SocketFlags_k__BackingField;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    Il2CppObject* _UserToken_k__BackingField;  // 0x50
-    ::pha::game::System_EventHandler_SocketAsyncEventArgs_* Completed;  // 0x58
-    ::pha::game::System_Memory_byte_ _buffer;  // 0x60
+    Il2CppObject* remote_ep;  // 0x18
+    Il2CppObject* current_socket;  // 0x20
+    Il2CppObject* socket_async_result;  // 0x28
+    uint8_t _pad_0x30[0x28];
+    Il2CppObject* Completed;  // 0x58
+    Il2CppObject* _buffer;  // 0x60
+    uint8_t _pad_0x68[0x8];
     int32_t _offset;  // 0x70
     int32_t _count;  // 0x74
     bool _bufferIsExplicitArray;  // 0x78
     uint8_t _pad_0x79[0x7];
-    ::pha::game::System_Collections_Generic_IList_ArraySegment_byte__* _bufferList;  // 0x80
+    Il2CppObject* _bufferList;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Sockets.SocketAsyncEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_AcceptSocket() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AcceptSocket", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AcceptSocket(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AcceptSocket", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_BytesTransferred() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BytesTransferred", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_BytesTransferred(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BytesTransferred", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_LastOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LastOperation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_RemoteEndPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RemoteEndPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_SendPacketsSendSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SendPacketsSendSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SocketError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SocketError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SocketError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SocketError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_SocketFlags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SocketFlags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_UserToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_UserToken(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UserToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_Completed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_Completed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_Completed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_Completed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetBytesTransferred(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBytesTransferred", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CurrentSocket() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentSocket", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetCurrentSocket(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentSocket", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLastOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLastOperation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Complete_internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Complete_internal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MemoryBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemoryBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Offset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Offset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_BufferList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BufferList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetBuffer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Sockets_SocketAsyncEventArgs) == 0x88, "sizeof(System_Net_Sockets_SocketAsyncEventArgs)");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncEventArgs, disposed) == 0x10, "System_Net_Sockets_SocketAsyncEventArgs.disposed");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncEventArgs, in_progress) == 0x14, "System_Net_Sockets_SocketAsyncEventArgs.in_progress");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncEventArgs, remote_ep) == 0x18, "System_Net_Sockets_SocketAsyncEventArgs.remote_ep");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncEventArgs, current_socket) == 0x20, "System_Net_Sockets_SocketAsyncEventArgs.current_socket");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncEventArgs, socket_async_result) == 0x28, "System_Net_Sockets_SocketAsyncEventArgs.socket_async_result");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncEventArgs, Completed) == 0x58, "System_Net_Sockets_SocketAsyncEventArgs.Completed");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncEventArgs, _buffer) == 0x60, "System_Net_Sockets_SocketAsyncEventArgs._buffer");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncEventArgs, _offset) == 0x70, "System_Net_Sockets_SocketAsyncEventArgs._offset");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncEventArgs, _count) == 0x74, "System_Net_Sockets_SocketAsyncEventArgs._count");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncEventArgs, _bufferIsExplicitArray) == 0x78, "System_Net_Sockets_SocketAsyncEventArgs._bufferIsExplicitArray");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncEventArgs, _bufferList) == 0x80, "System_Net_Sockets_SocketAsyncEventArgs._bufferList");
 
 }  // namespace pha::game

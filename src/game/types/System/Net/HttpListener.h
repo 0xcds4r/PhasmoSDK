@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,38 +28,205 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_Interface_MonoTlsProvider;
-struct Mono_Security_Interface_MonoTlsSettings;
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-struct System_Net_AuthenticationSchemeSelector;
-struct System_Net_HttpListenerPrefixCollection;
-struct System_Net_ServiceNameStore;
-struct System_Security_Authentication_ExtendedProtection_ExtendedProtectionPolicy;
-struct System_Security_Cryptography_X509Certificates_X509Certificate;
+struct Stream;
 
-struct alignas(8) System_Net_HttpListener : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Mono_Security_Interface_MonoTlsProvider* tlsProvider;  // 0x10
-    ::pha::game::Mono_Security_Interface_MonoTlsSettings* tlsSettings;  // 0x18
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate* certificate;  // 0x20
-    int32_t auth_schemes;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Net_HttpListenerPrefixCollection* prefixes;  // 0x30
-    ::pha::game::System_Net_AuthenticationSchemeSelector* auth_selector;  // 0x38
-    ::pha::il2cpp::Il2CppString* realm;  // 0x40
+#pragma pack(push, 1)
+struct System_Net_HttpListener : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* tlsProvider;  // 0x10
+    Il2CppObject* tlsSettings;  // 0x18
+    Il2CppObject* certificate;  // 0x20
+    Il2CppObject* auth_schemes;  // 0x28
+    Il2CppObject* prefixes;  // 0x30
+    Il2CppObject* auth_selector;  // 0x38
+    Il2CppString* realm;  // 0x40
     bool ignore_write_exceptions;  // 0x48
     bool listening;  // 0x49
     bool disposed;  // 0x4a
     uint8_t _pad_0x4b[0x5];
     Il2CppObject* _internalLock;  // 0x50
-    ::pha::game::System_Collections_Hashtable* registry;  // 0x58
-    ::pha::game::System_Collections_ArrayList* ctx_queue;  // 0x60
-    ::pha::game::System_Collections_ArrayList* wait_queue;  // 0x68
-    ::pha::game::System_Collections_Hashtable* connections;  // 0x70
-    ::pha::game::System_Net_ServiceNameStore* defaultServiceNames;  // 0x78
-    ::pha::game::System_Security_Authentication_ExtendedProtection_ExtendedProtectionPolicy* extendedProtectionPolicy;  // 0x80
+    Il2CppObject* registry;  // 0x58
+    Il2CppObject* ctx_queue;  // 0x60
+    Il2CppObject* wait_queue;  // 0x68
+    Il2CppObject* connections;  // 0x70
+    Il2CppObject* defaultServiceNames;  // 0x78
+    Il2CppObject* extendedProtectionPolicy;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.HttpListener");
+        return klass;
+    }
+    Il2CppObject* LoadCertificateAndKey(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadCertificateAndKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateSslStream(::pha::game::Stream* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSslStream", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* get_AuthenticationSchemes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AuthenticationSchemes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AuthenticationSchemeSelectorDelegate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AuthenticationSchemeSelectorDelegate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IgnoreWriteExceptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreWriteExceptions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsListening() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsListening", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Prefixes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefixes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Realm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Realm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Close(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Cleanup(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* BeginGetContext(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginGetContext", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* EndGetContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndGetContext", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SelectAuthenticationScheme(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectAuthenticationScheme", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetContextAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContextAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CheckDisposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDisposed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetContextFromQueue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContextFromQueue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RegisterContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterContext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterContext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddConnection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddConnection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveConnection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveConnection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_HttpListener) == 0x88, "sizeof(System_Net_HttpListener)");
+static_assert(offsetof(System_Net_HttpListener, tlsProvider) == 0x10, "System_Net_HttpListener.tlsProvider");
+static_assert(offsetof(System_Net_HttpListener, tlsSettings) == 0x18, "System_Net_HttpListener.tlsSettings");
+static_assert(offsetof(System_Net_HttpListener, certificate) == 0x20, "System_Net_HttpListener.certificate");
+static_assert(offsetof(System_Net_HttpListener, auth_schemes) == 0x28, "System_Net_HttpListener.auth_schemes");
+static_assert(offsetof(System_Net_HttpListener, prefixes) == 0x30, "System_Net_HttpListener.prefixes");
+static_assert(offsetof(System_Net_HttpListener, auth_selector) == 0x38, "System_Net_HttpListener.auth_selector");
+static_assert(offsetof(System_Net_HttpListener, realm) == 0x40, "System_Net_HttpListener.realm");
+static_assert(offsetof(System_Net_HttpListener, ignore_write_exceptions) == 0x48, "System_Net_HttpListener.ignore_write_exceptions");
+static_assert(offsetof(System_Net_HttpListener, listening) == 0x49, "System_Net_HttpListener.listening");
+static_assert(offsetof(System_Net_HttpListener, disposed) == 0x4a, "System_Net_HttpListener.disposed");
+static_assert(offsetof(System_Net_HttpListener, _internalLock) == 0x50, "System_Net_HttpListener._internalLock");
+static_assert(offsetof(System_Net_HttpListener, registry) == 0x58, "System_Net_HttpListener.registry");
+static_assert(offsetof(System_Net_HttpListener, ctx_queue) == 0x60, "System_Net_HttpListener.ctx_queue");
+static_assert(offsetof(System_Net_HttpListener, wait_queue) == 0x68, "System_Net_HttpListener.wait_queue");
+static_assert(offsetof(System_Net_HttpListener, connections) == 0x70, "System_Net_HttpListener.connections");
+static_assert(offsetof(System_Net_HttpListener, defaultServiceNames) == 0x78, "System_Net_HttpListener.defaultServiceNames");
+static_assert(offsetof(System_Net_HttpListener, extendedProtectionPolicy) == 0x80, "System_Net_HttpListener.extendedProtectionPolicy");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,121 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_EventSystems_PointerEventData;
-
-struct alignas(8) UnityEngine_EventSystems_TouchInputModule : ::pha::game::UnityEngine_EventSystems_PointerInputModule {
-    ::pha::unity::Vector2 m_LastMousePosition;  // 0x68
-    ::pha::unity::Vector2 m_MousePosition;  // 0x70
-    ::pha::game::UnityEngine_EventSystems_PointerEventData* m_InputPointerEvent;  // 0x78
+#pragma pack(push, 1)
+struct UnityEngine_EventSystems_TouchInputModule : ::pha::game::UnityEngine_EventSystems_PointerInputModule {
+    Il2CppObject* m_LastMousePosition;  // 0x68
+    Il2CppObject* m_MousePosition;  // 0x70
+    Il2CppObject* m_InputPointerEvent;  // 0x78
     bool m_ForceModuleActive;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.TouchInputModule");
+        return klass;
+    }
+    bool get_allowActivationOnStandalone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowActivationOnStandalone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_allowActivationOnStandalone(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowActivationOnStandalone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_forceModuleActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_forceModuleActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_forceModuleActive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_forceModuleActive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateModule", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsModuleSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsModuleSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ShouldActivateModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldActivateModule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool UseFakeInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseFakeInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Process() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FakeTouches() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FakeTouches", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessTouchEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTouchEvents", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessTouchPress(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTouchPress", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void DeactivateModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeactivateModule", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x81[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EventSystems_TouchInputModule) == 0x88, "sizeof(UnityEngine_EventSystems_TouchInputModule)");
+static_assert(offsetof(UnityEngine_EventSystems_TouchInputModule, m_LastMousePosition) == 0x68, "UnityEngine_EventSystems_TouchInputModule.m_LastMousePosition");
+static_assert(offsetof(UnityEngine_EventSystems_TouchInputModule, m_MousePosition) == 0x70, "UnityEngine_EventSystems_TouchInputModule.m_MousePosition");
+static_assert(offsetof(UnityEngine_EventSystems_TouchInputModule, m_InputPointerEvent) == 0x78, "UnityEngine_EventSystems_TouchInputModule.m_InputPointerEvent");
+static_assert(offsetof(UnityEngine_EventSystems_TouchInputModule, m_ForceModuleActive) == 0x80, "UnityEngine_EventSystems_TouchInputModule.m_ForceModuleActive");
 
 }  // namespace pha::game

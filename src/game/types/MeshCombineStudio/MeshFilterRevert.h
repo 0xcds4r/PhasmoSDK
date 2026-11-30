@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MeshCombineStudio_MeshFilterRevert : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* guid;  // 0x20
-    ::pha::il2cpp::Il2CppString* meshName;  // 0x28
+#pragma pack(push, 1)
+struct MeshCombineStudio_MeshFilterRevert : ::pha::unity::MonoBehaviour {
+    Il2CppString* guid;  // 0x20
+    Il2CppString* meshName;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.MeshFilterRevert");
+        return klass;
+    }
+    void RevertMeshFilter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RevertMeshFilter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool DestroyAndReferenceMeshFilter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyAndReferenceMeshFilter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_MeshFilterRevert) == 0x30, "sizeof(MeshCombineStudio_MeshFilterRevert)");
+static_assert(offsetof(MeshCombineStudio_MeshFilterRevert, guid) == 0x20, "MeshCombineStudio_MeshFilterRevert.guid");
+static_assert(offsetof(MeshCombineStudio_MeshFilterRevert, meshName) == 0x28, "MeshCombineStudio_MeshFilterRevert.meshName");
 
 }  // namespace pha::game

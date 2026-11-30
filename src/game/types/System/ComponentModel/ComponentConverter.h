@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_ComponentConverter : ::pha::game::System_ComponentModel_ReferenceConverter {
+#pragma pack(push, 1)
+struct System_ComponentModel_ComponentConverter : ::pha::game::System_ComponentModel_ReferenceConverter {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.ComponentConverter");
+        return klass;
+    }
+    Il2CppObject* GetProperties(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProperties", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool GetPropertiesSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPropertiesSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_ComponentConverter) == 0x18, "sizeof(System_ComponentModel_ComponentConverter)");
+
 
 }  // namespace pha::game

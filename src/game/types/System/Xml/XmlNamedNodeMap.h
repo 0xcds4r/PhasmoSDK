@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Xml/XmlNamedNodeMap/SmallXmlNodeList.h"
+#include "game/types/XmlNamedNodeMap/SmallXmlNodeList.h"
 
 namespace pha::game {
 
@@ -29,13 +30,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlNode;
-
-struct alignas(8) System_Xml_XmlNamedNodeMap : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlNode* parent;  // 0x10
-    ::pha::game::System_Xml_XmlNamedNodeMap_SmallXmlNodeList nodes;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_XmlNamedNodeMap : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* parent;  // 0x10
+    ::pha::game::XmlNamedNodeMap_SmallXmlNodeList nodes;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlNamedNodeMap");
+        return klass;
+    }
+    Il2CppObject* GetNamedItem(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNamedItem", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetNamedItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNamedItem", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t FindNodeOffset(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNodeOffset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t FindNodeOffset(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNodeOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* AddNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AddNodeForLoad(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNodeForLoad", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* RemoveNodeAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveNodeAt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReplaceNodeAt(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplaceNodeAt", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* InsertNodeAt(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertNodeAt", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlNamedNodeMap) == 0x20, "sizeof(System_Xml_XmlNamedNodeMap)");
+static_assert(offsetof(System_Xml_XmlNamedNodeMap, parent) == 0x10, "System_Xml_XmlNamedNodeMap.parent");
+static_assert(offsetof(System_Xml_XmlNamedNodeMap, nodes) == 0x18, "System_Xml_XmlNamedNodeMap.nodes");
 
 }  // namespace pha::game

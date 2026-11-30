@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,123 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimatorOverrideController_OnOverrideControllerDirtyCallback;
+struct AnimatorOverrideController_OnOverrideControllerDirtyCallback;
 
-struct alignas(8) UnityEngine_AnimatorOverrideController : ::pha::game::UnityEngine_RuntimeAnimatorController {
-    ::pha::game::UnityEngine_AnimatorOverrideController_OnOverrideControllerDirtyCallback* OnOverrideControllerDirty;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_AnimatorOverrideController : ::pha::game::UnityEngine_RuntimeAnimatorController {
+    ::pha::game::AnimatorOverrideController_OnOverrideControllerDirtyCallback* OnOverrideControllerDirty;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AnimatorOverrideController");
+        return klass;
+    }
+    static void Internal_Create(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Create", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void SetClip(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetClip", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SendNotification() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendNotification", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetOriginalClip(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOriginalClip", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetOverrideClip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOverrideClip", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_overridesCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overridesCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void GetOverrides(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOverrides", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyOverrides(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyOverrides", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void OnInvalidateOverrideController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInvalidateOverrideController", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Internal_Create_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Create_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetClip_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetClip_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SendNotification_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendNotification_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetOriginalClip_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOriginalClip_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetOverrideClip_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOverrideClip_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t get_overridesCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overridesCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AnimatorOverrideController) == 0x20, "sizeof(UnityEngine_AnimatorOverrideController)");
+static_assert(offsetof(UnityEngine_AnimatorOverrideController, OnOverrideControllerDirty) == 0x18, "UnityEngine_AnimatorOverrideController.OnOverrideControllerDirty");
 
 }  // namespace pha::game

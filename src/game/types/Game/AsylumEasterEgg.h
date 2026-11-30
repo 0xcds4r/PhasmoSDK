@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Candle;
-struct InteractEffects;
+struct InteractEffects2;
 struct SummoningCircle;
-struct UnityEngine_Animator;
 
+#pragma pack(push, 1)
 struct AsylumEasterEgg : ::pha::unity::MonoBehaviour {
     ::pha::game::SummoningCircle* summoningCircle;  // 0x20
-    ::pha::game::UnityEngine_Animator* crossAnim;  // 0x28
-    Il2CppArray<::pha::game::Candle*>* allCandles;  // 0x30
-    Il2CppArray<::pha::game::InteractEffects*>* crucifixAnims;  // 0x38
+    Il2CppObject* crossAnim;  // 0x28
+    ::pha::game::InteractEffects2* crucifixAnims;  // 0x30
+    Il2CppObject* evidenceObject;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AsylumEasterEgg");
         return klass;
@@ -48,26 +48,12 @@ struct AsylumEasterEgg : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void TurnCrucifix(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnCrucifix", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void StartEasterEgg() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartEasterEgg", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AsylumEasterEgg, summoningCircle) == 0x20, "AsylumEasterEgg.summoningCircle");
 static_assert(offsetof(AsylumEasterEgg, crossAnim) == 0x28, "AsylumEasterEgg.crossAnim");
-static_assert(offsetof(AsylumEasterEgg, allCandles) == 0x30, "AsylumEasterEgg.allCandles");
-static_assert(offsetof(AsylumEasterEgg, crucifixAnims) == 0x38, "AsylumEasterEgg.crucifixAnims");
-static_assert(sizeof(AsylumEasterEgg) == 0x40, "sizeof(AsylumEasterEgg)");
+static_assert(offsetof(AsylumEasterEgg, crucifixAnims) == 0x30, "AsylumEasterEgg.crucifixAnims");
+static_assert(offsetof(AsylumEasterEgg, evidenceObject) == 0x38, "AsylumEasterEgg.evidenceObject");
 
 }  // namespace pha::game

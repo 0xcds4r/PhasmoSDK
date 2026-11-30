@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_TypeInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* serverType;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* serverHierarchy;  // 0x18
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* interfacesImplemented;  // 0x20
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_TypeInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* serverType;  // 0x10
+    Il2CppString* serverHierarchy;  // 0x18
+    Il2CppString* interfacesImplemented;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.TypeInfo");
+        return klass;
+    }
+    Il2CppString* get_TypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool CanCastTo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanCastTo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_TypeInfo) == 0x28, "sizeof(System_Runtime_Remoting_TypeInfo)");
+static_assert(offsetof(System_Runtime_Remoting_TypeInfo, serverType) == 0x10, "System_Runtime_Remoting_TypeInfo.serverType");
+static_assert(offsetof(System_Runtime_Remoting_TypeInfo, serverHierarchy) == 0x18, "System_Runtime_Remoting_TypeInfo.serverHierarchy");
+static_assert(offsetof(System_Runtime_Remoting_TypeInfo, interfacesImplemented) == 0x20, "System_Runtime_Remoting_TypeInfo.interfacesImplemented");
 
 }  // namespace pha::game

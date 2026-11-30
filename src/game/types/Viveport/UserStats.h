@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,193 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Viveport_UserStats : ::pha::il2cpp::Il2CppObject {
-};
+struct Leaderboard;
+struct Locale;
 
-static_assert(sizeof(Viveport_UserStats) == 0x10, "sizeof(Viveport_UserStats)");
+#pragma pack(push, 1)
+struct Viveport_UserStats : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Viveport.UserStats");
+        return klass;
+    }
+    static void IsReadyIl2cppCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReadyIl2cppCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t IsReady(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReady", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void DownloadStatsIl2cppCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DownloadStatsIl2cppCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t DownloadStats(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DownloadStats", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetStat(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStat", {"System.String", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static float GetStat(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStat", {"System.String", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static void SetStat(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetStat", {"System.String", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetStat(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetStat", {"System.String", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void UploadStatsIl2cppCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UploadStatsIl2cppCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t UploadStats(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UploadStats", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool GetAchievement(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAchievement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t GetAchievementUnlockTime(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAchievementUnlockTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* GetAchievementIcon(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAchievementIcon", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetAchievementDisplayAttribute(Il2CppString* a0, ::pha::game::UserStats_AchievementDisplayAttribute a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAchievementDisplayAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* GetAchievementDisplayAttribute(Il2CppString* a0, ::pha::game::UserStats_AchievementDisplayAttribute a1, ::pha::game::Locale* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAchievementDisplayAttribute", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static int32_t SetAchievement(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAchievement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t ClearAchievement(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearAchievement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void DownloadLeaderboardScoresIl2cppCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DownloadLeaderboardScoresIl2cppCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t DownloadLeaderboardScores(Il2CppObject* a0, Il2CppString* a1, ::pha::game::UserStats_LeaderBoardRequestType a2, ::pha::game::UserStats_LeaderBoardTimeRange a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DownloadLeaderboardScores", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    static void UploadLeaderboardScoreIl2cppCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UploadLeaderboardScoreIl2cppCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t UploadLeaderboardScore(Il2CppObject* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UploadLeaderboardScore", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static ::pha::game::Leaderboard* GetLeaderboardScore(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeaderboardScore", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Leaderboard*>(a0);
+    }
+    static int32_t GetLeaderboardScoreCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeaderboardScoreCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static ::pha::game::UserStats_LeaderBoardSortMethod GetLeaderboardSortMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeaderboardSortMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UserStats_LeaderBoardSortMethod>();
+    }
+    static ::pha::game::UserStats_LeaderBoardDiaplayType GetLeaderboardDisplayType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeaderboardDisplayType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UserStats_LeaderBoardDiaplayType>();
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

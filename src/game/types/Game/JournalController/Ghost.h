@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,32 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct JournalController_Ghost {
-    int32_t type;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::il2cpp::Il2CppString* localisedName;  // 0x8
-    int32_t evidence1;  // 0x10
-    int32_t evidence2;  // 0x14
-    int32_t evidence3;  // 0x18
+#pragma pack(push, 1)
+struct JournalController_Ghost : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    bool open;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("JournalController.Ghost");
         return klass;
     }
-    bool HasEvidence(::pha::game::evidenceType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasEvidence", 1);
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<bool>(this, a0);
+        return method.Invoke<bool>(this);
     }
-    uint8_t _tail_0x1c[0x4];
+    uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(JournalController_Ghost, type) == 0x0, "JournalController_Ghost.type");
-static_assert(offsetof(JournalController_Ghost, localisedName) == 0x8, "JournalController_Ghost.localisedName");
-static_assert(offsetof(JournalController_Ghost, evidence1) == 0x10, "JournalController_Ghost.evidence1");
-static_assert(offsetof(JournalController_Ghost, evidence2) == 0x14, "JournalController_Ghost.evidence2");
-static_assert(offsetof(JournalController_Ghost, evidence3) == 0x18, "JournalController_Ghost.evidence3");
-static_assert(sizeof(JournalController_Ghost) == 0x20, "sizeof(JournalController_Ghost)");
+static_assert(offsetof(JournalController_Ghost, open) == 0x20, "JournalController_Ghost.open");
 
 }  // namespace pha::game

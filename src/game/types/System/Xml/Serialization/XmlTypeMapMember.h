@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,197 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_MemberInfo;
-struct System_Reflection_MethodInfo;
-struct System_Xml_Serialization_TypeData;
-
-struct alignas(8) System_Xml_Serialization_XmlTypeMapMember : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _name;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlTypeMapMember : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _name;  // 0x10
     int32_t _index;  // 0x18
     int32_t _globalIndex;  // 0x1c
     int32_t _specifiedGlobalIndex;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Xml_Serialization_TypeData* _typeData;  // 0x28
-    ::pha::game::System_Reflection_MemberInfo* _member;  // 0x30
-    ::pha::game::System_Reflection_MemberInfo* _specifiedMember;  // 0x38
-    ::pha::game::System_Reflection_MethodInfo* _shouldSerialize;  // 0x40
+    Il2CppObject* _typeData;  // 0x28
+    Il2CppObject* _member;  // 0x30
+    Il2CppObject* _specifiedMember;  // 0x38
+    Il2CppObject* _shouldSerialize;  // 0x40
     Il2CppObject* _defaultValue;  // 0x48
     int32_t _flags;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlTypeMapMember");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DefaultValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DefaultValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DefaultValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsReadOnly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReadOnly", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppObject* GetValue(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* GetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void SetValue(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValue", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void InitMember(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitMember", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_TypeData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_TypeData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TypeData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Index", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Index(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Index", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_GlobalIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GlobalIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_GlobalIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GlobalIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsOptionalValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOptionalValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsOptionalValueType(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsOptionalValueType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsReturnValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReturnValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsReturnValue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsReturnValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckOptionalValueType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckOptionalValueType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetValueSpecified(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueSpecified", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SetValueSpecified(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueSpecified", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlTypeMapMember) == 0x58, "sizeof(System_Xml_Serialization_XmlTypeMapMember)");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMember, _name) == 0x10, "System_Xml_Serialization_XmlTypeMapMember._name");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMember, _index) == 0x18, "System_Xml_Serialization_XmlTypeMapMember._index");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMember, _globalIndex) == 0x1c, "System_Xml_Serialization_XmlTypeMapMember._globalIndex");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMember, _specifiedGlobalIndex) == 0x20, "System_Xml_Serialization_XmlTypeMapMember._specifiedGlobalIndex");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMember, _typeData) == 0x28, "System_Xml_Serialization_XmlTypeMapMember._typeData");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMember, _member) == 0x30, "System_Xml_Serialization_XmlTypeMapMember._member");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMember, _specifiedMember) == 0x38, "System_Xml_Serialization_XmlTypeMapMember._specifiedMember");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMember, _shouldSerialize) == 0x40, "System_Xml_Serialization_XmlTypeMapMember._shouldSerialize");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMember, _defaultValue) == 0x48, "System_Xml_Serialization_XmlTypeMapMember._defaultValue");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMember, _flags) == 0x50, "System_Xml_Serialization_XmlTypeMapMember._flags");
 
 }  // namespace pha::game

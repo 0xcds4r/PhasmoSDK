@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityStandardAssets/Utility/WaypointCircuit/RoutePoint.h"
+#include "game/types/WaypointCircuit/u__d29__d37__d2a__d39__d3b__d2e__d1c__d22__d30_.h"
 
 namespace pha::game {
 
@@ -29,26 +30,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityStandardAssets_Utility_WaypointCircuit;
-
-struct alignas(8) UnityStandardAssets_Utility_WaypointProgressTracker : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityStandardAssets_Utility_WaypointCircuit* circuit;  // 0x20
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_WaypointProgressTracker : ::pha::unity::MonoBehaviour {
+    Il2CppObject* circuit;  // 0x20
     float lookAheadForTargetOffset;  // 0x28
     float lookAheadForTargetFactor;  // 0x2c
     float lookAheadForSpeedOffset;  // 0x30
     float lookAheadForSpeedFactor;  // 0x34
-    int32_t progressStyle;  // 0x38
-    float pointToPointThreshold;  // 0x3c
-    ::pha::game::UnityStandardAssets_Utility_WaypointCircuit_RoutePoint _targetPoint_k__BackingField;  // 0x40
-    ::pha::game::UnityStandardAssets_Utility_WaypointCircuit_RoutePoint _speedPoint_k__BackingField;  // 0x58
-    ::pha::game::UnityStandardAssets_Utility_WaypointCircuit_RoutePoint _progressPoint_k__BackingField;  // 0x70
-    ::pha::unity::Transform* target;  // 0x88
+    Il2CppObject* progressStyle;  // 0x38
+    float pointToPointThreshold() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    Il2CppObject* field_40;  // 0x40
+    uint8_t _pad_0x48[0x10];
+    Il2CppObject* field_58;  // 0x58
+    uint8_t _pad_0x60[0x10];
+    Il2CppObject* field_70;  // 0x70
+    uint8_t _pad_0x78[0x10];
+    Il2CppObject* target;  // 0x88
     float progressDistance;  // 0x90
     int32_t progressNum;  // 0x94
-    ::pha::unity::Vector3 lastPosition;  // 0x98
+    Il2CppObject* lastPosition;  // 0x98
+    uint8_t _pad_0xa0[0x4];
     float speed;  // 0xa4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.WaypointProgressTracker");
+        return klass;
+    }
+    void OnDrawGizmos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmos", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::WaypointCircuit_u__d29__d37__d2a__d39__d3b__d2e__d1c__d22__d30_ get_progressPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_progressPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::WaypointCircuit_u__d29__d37__d2a__d39__d3b__d2e__d1c__d22__d30_>(this);
+    }
+    ::pha::game::WaypointCircuit_u__d29__d37__d2a__d39__d3b__d2e__d1c__d22__d30_ get_speedPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_speedPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::WaypointCircuit_u__d29__d37__d2a__d39__d3b__d2e__d1c__d22__d30_>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::WaypointCircuit_u__d29__d37__d2a__d39__d3b__d2e__d1c__d22__d30_ get_targetPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::WaypointCircuit_u__d29__d37__d2a__d39__d3b__d2e__d1c__d22__d30_>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_WaypointProgressTracker) == 0xa8, "sizeof(UnityStandardAssets_Utility_WaypointProgressTracker)");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, circuit) == 0x20, "UnityStandardAssets_Utility_WaypointProgressTracker.circuit");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, lookAheadForTargetOffset) == 0x28, "UnityStandardAssets_Utility_WaypointProgressTracker.lookAheadForTargetOffset");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, lookAheadForTargetFactor) == 0x2c, "UnityStandardAssets_Utility_WaypointProgressTracker.lookAheadForTargetFactor");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, lookAheadForSpeedOffset) == 0x30, "UnityStandardAssets_Utility_WaypointProgressTracker.lookAheadForSpeedOffset");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, lookAheadForSpeedFactor) == 0x34, "UnityStandardAssets_Utility_WaypointProgressTracker.lookAheadForSpeedFactor");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, progressStyle) == 0x38, "UnityStandardAssets_Utility_WaypointProgressTracker.progressStyle");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, field_40) == 0x40, "UnityStandardAssets_Utility_WaypointProgressTracker.field_40");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, field_58) == 0x58, "UnityStandardAssets_Utility_WaypointProgressTracker.field_58");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, field_70) == 0x70, "UnityStandardAssets_Utility_WaypointProgressTracker.field_70");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, target) == 0x88, "UnityStandardAssets_Utility_WaypointProgressTracker.target");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, progressDistance) == 0x90, "UnityStandardAssets_Utility_WaypointProgressTracker.progressDistance");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, progressNum) == 0x94, "UnityStandardAssets_Utility_WaypointProgressTracker.progressNum");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, lastPosition) == 0x98, "UnityStandardAssets_Utility_WaypointProgressTracker.lastPosition");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointProgressTracker, speed) == 0xa4, "UnityStandardAssets_Utility_WaypointProgressTracker.speed");
 
 }  // namespace pha::game

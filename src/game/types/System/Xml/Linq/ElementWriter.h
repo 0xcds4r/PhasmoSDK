@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Xml/Linq/NamespaceResolver.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlWriter;
-
-struct alignas(8) System_Xml_Linq_ElementWriter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlWriter* _writer;  // 0x10
-    ::pha::game::System_Xml_Linq_NamespaceResolver _resolver;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_Linq_ElementWriter {
+    Il2CppObject* _writer;  // 0x0
+    Il2CppObject* _resolver;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.ElementWriter");
+        return klass;
+    }
+    void WriteElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetPrefixOfNamespace(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrefixOfNamespace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    void PushAncestors(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushAncestors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PushElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteEndElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteFullEndElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFullEndElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteStartElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_ElementWriter) == 0x30, "sizeof(System_Xml_Linq_ElementWriter)");
+static_assert(offsetof(System_Xml_Linq_ElementWriter, _writer) == 0x0, "System_Xml_Linq_ElementWriter._writer");
+static_assert(offsetof(System_Xml_Linq_ElementWriter, _resolver) == 0x8, "System_Xml_Linq_ElementWriter._resolver");
 
 }  // namespace pha::game

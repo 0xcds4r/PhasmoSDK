@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,94 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Btls_MonoBtlsX509Chain : ::pha::game::Mono_Btls_MonoBtlsObject {
-};
+struct MonoBtlsX509Chain_BoringX509ChainHandle;
 
-static_assert(sizeof(Mono_Btls_MonoBtlsX509Chain) == 0x20, "sizeof(Mono_Btls_MonoBtlsX509Chain)");
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsX509Chain : ::pha::game::Mono_Btls_MonoBtlsObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsX509Chain");
+        return klass;
+    }
+    ::pha::game::MonoBtlsX509Chain_BoringX509ChainHandle* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoBtlsX509Chain_BoringX509ChainHandle*>(this);
+    }
+    static Il2CppObject* mono_btls_x509_chain_new() {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_chain_new", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t mono_btls_x509_chain_get_count(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_chain_get_count", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* mono_btls_x509_chain_get_cert(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_chain_get_cert", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t mono_btls_x509_chain_add_cert(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_chain_add_cert", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static Il2CppObject* mono_btls_x509_chain_up_ref(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_chain_up_ref", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void mono_btls_x509_chain_free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_chain_free", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetCertificate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCertificate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void AddCertificate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCertificate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Copy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

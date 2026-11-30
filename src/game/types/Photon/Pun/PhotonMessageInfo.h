@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_PhotonView;
-struct Photon_Realtime_Player;
+struct Player;
 
+#pragma pack(push, 1)
 struct Photon_Pun_PhotonMessageInfo {
     int32_t timeInt;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::Photon_Realtime_Player* Sender;  // 0x8
-    ::pha::game::Photon_Pun_PhotonView* photonView;  // 0x10
+    ::pha::game::Player* Sender;  // 0x8
+    Il2CppObject* photonView;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.PhotonMessageInfo");
+        return klass;
+    }
+    double get_timestamp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timestamp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_SentServerTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SentServerTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    int32_t get_SentServerTimestamp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SentServerTimestamp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_PhotonMessageInfo) == 0x18, "sizeof(Photon_Pun_PhotonMessageInfo)");
+static_assert(offsetof(Photon_Pun_PhotonMessageInfo, timeInt) == 0x0, "Photon_Pun_PhotonMessageInfo.timeInt");
+static_assert(offsetof(Photon_Pun_PhotonMessageInfo, Sender) == 0x8, "Photon_Pun_PhotonMessageInfo.Sender");
+static_assert(offsetof(Photon_Pun_PhotonMessageInfo, photonView) == 0x10, "Photon_Pun_PhotonMessageInfo.photonView");
 
 }  // namespace pha::game

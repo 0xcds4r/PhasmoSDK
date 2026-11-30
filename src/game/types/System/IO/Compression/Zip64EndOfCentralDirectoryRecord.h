@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_Zip64EndOfCentralDirectoryRecord : ::pha::il2cpp::Il2CppObject {
-    uint64_t SizeOfThisRecord;  // 0x10
-    uint16_t VersionMadeBy;  // 0x18
-    uint16_t VersionNeededToExtract;  // 0x1a
-    uint32_t NumberOfThisDisk;  // 0x1c
-    uint32_t NumberOfDiskWithStartOfCD;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    uint64_t NumberOfEntriesOnThisDisk;  // 0x28
-    uint64_t NumberOfEntriesTotal;  // 0x30
-    uint64_t SizeOfCentralDirectory;  // 0x38
-    uint64_t OffsetOfCentralDirectory;  // 0x40
-};
+struct Stream;
 
-static_assert(sizeof(System_IO_Compression_Zip64EndOfCentralDirectoryRecord) == 0x48, "sizeof(System_IO_Compression_Zip64EndOfCentralDirectoryRecord)");
+#pragma pack(push, 1)
+struct System_IO_Compression_Zip64EndOfCentralDirectoryRecord {
+    uint64_t SizeOfThisRecord;  // 0x0
+    uint16_t VersionMadeBy;  // 0x8
+    uint16_t VersionNeededToExtract;  // 0xa
+    uint32_t NumberOfThisDisk;  // 0xc
+    uint32_t NumberOfDiskWithStartOfCD;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    uint64_t NumberOfEntriesOnThisDisk;  // 0x18
+    uint64_t NumberOfEntriesTotal;  // 0x20
+    uint64_t SizeOfCentralDirectory;  // 0x28
+    uint64_t OffsetOfCentralDirectory;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.Zip64EndOfCentralDirectoryRecord");
+        return klass;
+    }
+    static bool TryReadBlock(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadBlock", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void WriteBlock(::pha::game::Stream* a0, int64_t a1, int64_t a2, int64_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBlock", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(System_IO_Compression_Zip64EndOfCentralDirectoryRecord, SizeOfThisRecord) == 0x0, "System_IO_Compression_Zip64EndOfCentralDirectoryRecord.SizeOfThisRecord");
+static_assert(offsetof(System_IO_Compression_Zip64EndOfCentralDirectoryRecord, VersionMadeBy) == 0x8, "System_IO_Compression_Zip64EndOfCentralDirectoryRecord.VersionMadeBy");
+static_assert(offsetof(System_IO_Compression_Zip64EndOfCentralDirectoryRecord, VersionNeededToExtract) == 0xa, "System_IO_Compression_Zip64EndOfCentralDirectoryRecord.VersionNeededToExtract");
+static_assert(offsetof(System_IO_Compression_Zip64EndOfCentralDirectoryRecord, NumberOfThisDisk) == 0xc, "System_IO_Compression_Zip64EndOfCentralDirectoryRecord.NumberOfThisDisk");
+static_assert(offsetof(System_IO_Compression_Zip64EndOfCentralDirectoryRecord, NumberOfDiskWithStartOfCD) == 0x10, "System_IO_Compression_Zip64EndOfCentralDirectoryRecord.NumberOfDiskWithStartOfCD");
+static_assert(offsetof(System_IO_Compression_Zip64EndOfCentralDirectoryRecord, NumberOfEntriesOnThisDisk) == 0x18, "System_IO_Compression_Zip64EndOfCentralDirectoryRecord.NumberOfEntriesOnThisDisk");
+static_assert(offsetof(System_IO_Compression_Zip64EndOfCentralDirectoryRecord, NumberOfEntriesTotal) == 0x20, "System_IO_Compression_Zip64EndOfCentralDirectoryRecord.NumberOfEntriesTotal");
+static_assert(offsetof(System_IO_Compression_Zip64EndOfCentralDirectoryRecord, SizeOfCentralDirectory) == 0x28, "System_IO_Compression_Zip64EndOfCentralDirectoryRecord.SizeOfCentralDirectory");
+static_assert(offsetof(System_IO_Compression_Zip64EndOfCentralDirectoryRecord, OffsetOfCentralDirectory) == 0x30, "System_IO_Compression_Zip64EndOfCentralDirectoryRecord.OffsetOfCentralDirectory");
 
 }  // namespace pha::game

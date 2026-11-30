@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolverVR_Arm;
-struct RootMotion_FinalIK_IKSolverVR_Leg;
-struct RootMotion_FinalIK_IKSolverVR_Locomotion;
-struct RootMotion_FinalIK_IKSolverVR_Spine;
-struct RootMotion_FinalIK_IKSolverVR_VirtualBone;
-struct UnityEngine_Animator;
+struct IKSolverVR_Arm;
+struct IKSolverVR_Leg;
+struct IKSolverVR_Locomotion;
+struct IKSolverVR_Spine;
+struct IKSolverVR_VirtualBone;
+struct IKSolver_Point;
+struct VRIK_References;
 
-struct alignas(8) RootMotion_FinalIK_IKSolverVR : ::pha::game::RootMotion_FinalIK_IKSolver {
-    ::pha::game::UnityEngine_Animator* _animator_k__BackingField;  // 0x58
-    Il2CppArray<::pha::unity::Transform*>* solverTransforms;  // 0x60
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolverVR : ::pha::game::RootMotion_FinalIK_IKSolver {
+    uint8_t _pad_0x58[0x8];
+    Il2CppObject* solverTransforms;  // 0x60
     bool hasChest;  // 0x68
     bool hasNeck;  // 0x69
     bool hasShoulders;  // 0x6a
@@ -46,41 +49,289 @@ struct alignas(8) RootMotion_FinalIK_IKSolverVR : ::pha::game::RootMotion_FinalI
     bool hasLegs;  // 0x6c
     bool hasArms;  // 0x6d
     uint8_t _pad_0x6e[0x2];
-    Il2CppArray<::pha::unity::Vector3*>* readPositions;  // 0x70
-    Il2CppArray<::pha::unity::Quaternion*>* readRotations;  // 0x78
-    Il2CppArray<::pha::unity::Vector3*>* solvedPositions;  // 0x80
-    Il2CppArray<::pha::unity::Quaternion*>* solvedRotations;  // 0x88
-    Il2CppArray<::pha::unity::Quaternion*>* defaultLocalRotations;  // 0x90
-    Il2CppArray<::pha::unity::Vector3*>* defaultLocalPositions;  // 0x98
-    ::pha::unity::Vector3 rootV;  // 0xa0
-    ::pha::unity::Vector3 rootVelocity;  // 0xac
-    ::pha::unity::Vector3 bodyOffset;  // 0xb8
+    Il2CppObject* readPositions;  // 0x70
+    Il2CppObject* readRotations;  // 0x78
+    Il2CppObject* solvedPositions;  // 0x80
+    Il2CppObject* solvedRotations;  // 0x88
+    Il2CppObject* defaultLocalRotations;  // 0x90
+    Il2CppObject* defaultLocalPositions;  // 0x98
+    Il2CppObject* rootV;  // 0xa0
+    uint8_t _pad_0xa8[0x4];
+    Il2CppObject* rootVelocity;  // 0xac
+    uint8_t _pad_0xb4[0x4];
+    Il2CppObject* bodyOffset;  // 0xb8
+    uint8_t _pad_0xc0[0x4];
     int32_t supportLegIndex;  // 0xc4
     int32_t lastLOD;  // 0xc8
     float lastLocomotionWeight;  // 0xcc
     int32_t LOD;  // 0xd0
     float scale;  // 0xd4
     bool plantFeet;  // 0xd8
-    uint8_t _pad_0xd9[0x7];
-    ::pha::game::RootMotion_FinalIK_IKSolverVR_VirtualBone* _rootBone_k__BackingField;  // 0xe0
-    ::pha::game::RootMotion_FinalIK_IKSolverVR_Spine* spine;  // 0xe8
-    ::pha::game::RootMotion_FinalIK_IKSolverVR_Arm* leftArm;  // 0xf0
-    ::pha::game::RootMotion_FinalIK_IKSolverVR_Arm* rightArm;  // 0xf8
-    ::pha::game::RootMotion_FinalIK_IKSolverVR_Leg* leftLeg;  // 0x100
-    ::pha::game::RootMotion_FinalIK_IKSolverVR_Leg* rightLeg;  // 0x108
-    ::pha::game::RootMotion_FinalIK_IKSolverVR_Locomotion* locomotion;  // 0x110
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKSolverVR_Leg*>* legs;  // 0x118
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKSolverVR_Arm*>* arms;  // 0x120
-    ::pha::unity::Vector3 headPosition;  // 0x128
-    ::pha::unity::Vector3 headDeltaPosition;  // 0x134
-    ::pha::unity::Vector3 raycastOriginPelvis;  // 0x140
-    ::pha::unity::Vector3 lastOffset;  // 0x14c
-    ::pha::unity::Vector3 debugPos1;  // 0x158
-    ::pha::unity::Vector3 debugPos2;  // 0x164
-    ::pha::unity::Vector3 debugPos3;  // 0x170
-    ::pha::unity::Vector3 debugPos4;  // 0x17c
+    uint8_t _pad_0xd9[0xf];
+    ::pha::game::IKSolverVR_Spine* spine;  // 0xe8
+    ::pha::game::IKSolverVR_Arm* leftArm;  // 0xf0
+    ::pha::game::IKSolverVR_Arm* rightArm;  // 0xf8
+    ::pha::game::IKSolverVR_Leg* leftLeg;  // 0x100
+    ::pha::game::IKSolverVR_Leg* rightLeg;  // 0x108
+    ::pha::game::IKSolverVR_Locomotion* locomotion;  // 0x110
+    ::pha::game::IKSolverVR_Leg* legs;  // 0x118
+    ::pha::game::IKSolverVR_Arm* arms;  // 0x120
+    Il2CppObject* headPosition;  // 0x128
+    uint8_t _pad_0x130[0x4];
+    Il2CppObject* headDeltaPosition;  // 0x134
+    uint8_t _pad_0x13c[0x4];
+    Il2CppObject* raycastOriginPelvis;  // 0x140
+    uint8_t _pad_0x148[0x4];
+    Il2CppObject* lastOffset;  // 0x14c
+    uint8_t _pad_0x154[0x4];
+    Il2CppObject* debugPos1;  // 0x158
+    uint8_t _pad_0x160[0x4];
+    Il2CppObject* debugPos2;  // 0x164
+    uint8_t _pad_0x16c[0x4];
+    Il2CppObject* debugPos3;  // 0x170
+    uint8_t _pad_0x178[0x4];
+    Il2CppObject* debugPos4;  // 0x17c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolverVR");
+        return klass;
+    }
+    Il2CppObject* get_animator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_animator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_animator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetToReferences(::pha::game::VRIK_References* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToReferences", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GuessHandOrientations(::pha::game::VRIK_References* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GuessHandOrientations", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DefaultAnimationCurves() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefaultAnimationCurves", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddPositionOffset(::pha::game::IKSolverVR_PositionOffset a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPositionOffset", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddRotationOffset(::pha::game::IKSolverVR_RotationOffset a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddRotationOffset", {"IKSolverVR.RotationOffset", "UnityEngine.Vector3"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddPlatformMotion(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPlatformMotion", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::IKSolver_Point* GetPoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this);
+    }
+    ::pha::game::IKSolver_Point* GetPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this, a0);
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetNormal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNormal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* GetSineKeyframes(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSineKeyframes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void UpdateSolverTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSolverTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Read(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3, bool a4, bool a5, bool a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void Solve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Solve", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRotation(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    ::pha::game::IKSolverVR_VirtualBone* get_rootBone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootBone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolverVR_VirtualBone*>(this);
+    }
+    void set_rootBone(::pha::game::IKSolverVR_VirtualBone* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rootBone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetPelvisOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPelvisOffset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t _tail_0x184[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolverVR) == 0x188, "sizeof(RootMotion_FinalIK_IKSolverVR)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, solverTransforms) == 0x60, "RootMotion_FinalIK_IKSolverVR.solverTransforms");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, hasChest) == 0x68, "RootMotion_FinalIK_IKSolverVR.hasChest");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, hasNeck) == 0x69, "RootMotion_FinalIK_IKSolverVR.hasNeck");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, hasShoulders) == 0x6a, "RootMotion_FinalIK_IKSolverVR.hasShoulders");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, hasToes) == 0x6b, "RootMotion_FinalIK_IKSolverVR.hasToes");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, hasLegs) == 0x6c, "RootMotion_FinalIK_IKSolverVR.hasLegs");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, hasArms) == 0x6d, "RootMotion_FinalIK_IKSolverVR.hasArms");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, readPositions) == 0x70, "RootMotion_FinalIK_IKSolverVR.readPositions");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, readRotations) == 0x78, "RootMotion_FinalIK_IKSolverVR.readRotations");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, solvedPositions) == 0x80, "RootMotion_FinalIK_IKSolverVR.solvedPositions");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, solvedRotations) == 0x88, "RootMotion_FinalIK_IKSolverVR.solvedRotations");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, defaultLocalRotations) == 0x90, "RootMotion_FinalIK_IKSolverVR.defaultLocalRotations");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, defaultLocalPositions) == 0x98, "RootMotion_FinalIK_IKSolverVR.defaultLocalPositions");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, rootV) == 0xa0, "RootMotion_FinalIK_IKSolverVR.rootV");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, rootVelocity) == 0xac, "RootMotion_FinalIK_IKSolverVR.rootVelocity");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, bodyOffset) == 0xb8, "RootMotion_FinalIK_IKSolverVR.bodyOffset");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, supportLegIndex) == 0xc4, "RootMotion_FinalIK_IKSolverVR.supportLegIndex");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, lastLOD) == 0xc8, "RootMotion_FinalIK_IKSolverVR.lastLOD");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, lastLocomotionWeight) == 0xcc, "RootMotion_FinalIK_IKSolverVR.lastLocomotionWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, LOD) == 0xd0, "RootMotion_FinalIK_IKSolverVR.LOD");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, scale) == 0xd4, "RootMotion_FinalIK_IKSolverVR.scale");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, plantFeet) == 0xd8, "RootMotion_FinalIK_IKSolverVR.plantFeet");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, spine) == 0xe8, "RootMotion_FinalIK_IKSolverVR.spine");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, leftArm) == 0xf0, "RootMotion_FinalIK_IKSolverVR.leftArm");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, rightArm) == 0xf8, "RootMotion_FinalIK_IKSolverVR.rightArm");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, leftLeg) == 0x100, "RootMotion_FinalIK_IKSolverVR.leftLeg");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, rightLeg) == 0x108, "RootMotion_FinalIK_IKSolverVR.rightLeg");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, locomotion) == 0x110, "RootMotion_FinalIK_IKSolverVR.locomotion");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, legs) == 0x118, "RootMotion_FinalIK_IKSolverVR.legs");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, arms) == 0x120, "RootMotion_FinalIK_IKSolverVR.arms");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, headPosition) == 0x128, "RootMotion_FinalIK_IKSolverVR.headPosition");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, headDeltaPosition) == 0x134, "RootMotion_FinalIK_IKSolverVR.headDeltaPosition");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, raycastOriginPelvis) == 0x140, "RootMotion_FinalIK_IKSolverVR.raycastOriginPelvis");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, lastOffset) == 0x14c, "RootMotion_FinalIK_IKSolverVR.lastOffset");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, debugPos1) == 0x158, "RootMotion_FinalIK_IKSolverVR.debugPos1");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, debugPos2) == 0x164, "RootMotion_FinalIK_IKSolverVR.debugPos2");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, debugPos3) == 0x170, "RootMotion_FinalIK_IKSolverVR.debugPos3");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverVR, debugPos4) == 0x17c, "RootMotion_FinalIK_IKSolverVR.debugPos4");
 
 }  // namespace pha::game

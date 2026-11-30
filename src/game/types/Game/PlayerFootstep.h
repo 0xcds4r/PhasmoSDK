@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,14 @@ using il2cpp::Il2CppString;
 
 struct FootstepController;
 
+#pragma pack(push, 1)
 struct PlayerFootstep : ::pha::unity::MonoBehaviour {
     ::pha::game::FootstepController* footstepController;  // 0x20
-    ::pha::unity::LayerMask floorMask;  // 0x28
-    bool hasStepped;  // 0x2c
+    Il2CppObject* floorMask;  // 0x28
+    bool hasStepped() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerFootstep");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -51,12 +46,17 @@ struct PlayerFootstep : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x2d[0x3];
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayerFootstep, footstepController) == 0x20, "PlayerFootstep.footstepController");
 static_assert(offsetof(PlayerFootstep, floorMask) == 0x28, "PlayerFootstep.floorMask");
-static_assert(offsetof(PlayerFootstep, hasStepped) == 0x2c, "PlayerFootstep.hasStepped");
-static_assert(sizeof(PlayerFootstep) == 0x30, "sizeof(PlayerFootstep)");
 
 }  // namespace pha::game

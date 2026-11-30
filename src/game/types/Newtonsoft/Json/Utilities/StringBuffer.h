@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Newtonsoft_Json_Utilities_StringBuffer {
-    Il2CppArray<char16_t>* _buffer;  // 0x0
+    char16_t _buffer;  // 0x0
+    uint8_t _pad_0x2[0x6];
     int32_t _position;  // 0x8
-    uint8_t _tail_0xc[0x4];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.StringBuffer");
+        return klass;
+    }
+    int32_t get_Position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Position(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Append(Il2CppObject* a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Append", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Append(Il2CppObject* a0, char16_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Append", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Clear(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnsureSize(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureSize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    char16_t get_InternalBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_StringBuffer) == 0x10, "sizeof(Newtonsoft_Json_Utilities_StringBuffer)");
+static_assert(offsetof(Newtonsoft_Json_Utilities_StringBuffer, _buffer) == 0x0, "Newtonsoft_Json_Utilities_StringBuffer._buffer");
+static_assert(offsetof(Newtonsoft_Json_Utilities_StringBuffer, _position) == 0x8, "Newtonsoft_Json_Utilities_StringBuffer._position");
 
 }  // namespace pha::game

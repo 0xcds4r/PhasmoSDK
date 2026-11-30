@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Collections/Hashtable.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_WeakHashtable : ::pha::game::System_Collections_Hashtable {
+#pragma pack(push, 1)
+struct System_ComponentModel_WeakHashtable : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x40];
     int64_t _lastGlobalMem;  // 0x50
     int32_t _lastHashCount;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.WeakHashtable");
+        return klass;
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetWeak(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWeak", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ScavengeKeys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScavengeKeys", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_WeakHashtable) == 0x60, "sizeof(System_ComponentModel_WeakHashtable)");
+static_assert(offsetof(System_ComponentModel_WeakHashtable, _lastGlobalMem) == 0x50, "System_ComponentModel_WeakHashtable._lastGlobalMem");
+static_assert(offsetof(System_ComponentModel_WeakHashtable, _lastHashCount) == 0x58, "System_ComponentModel_WeakHashtable._lastHashCount");
 
 }  // namespace pha::game

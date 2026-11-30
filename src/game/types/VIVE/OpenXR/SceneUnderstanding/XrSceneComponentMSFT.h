@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/SceneUnderstanding/XrUuidMSFT.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_SceneUnderstanding_XrSceneComponentMSFT : ::pha::il2cpp::Il2CppObject {
-    int32_t componentType;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT componentId;  // 0x18
-    uint8_t _pad_0x29[0x7];
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT parentObjectId;  // 0x30
-    uint8_t _pad_0x41[0x7];
-    int64_t updateTime;  // 0x48
+#pragma pack(push, 1)
+struct VIVE_OpenXR_SceneUnderstanding_XrSceneComponentMSFT {
+    Il2CppObject* componentType;  // 0x0
+    Il2CppObject* componentId() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    uint8_t _pad_0x8[0xd];
+    Il2CppObject* parentObjectId;  // 0x15
+    uint8_t _pad_0x1d[0xb];
+    int64_t updateTime;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrSceneComponentMSFT");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentMSFT) == 0x50, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentMSFT)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentMSFT, componentType) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentMSFT.componentType");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentMSFT, parentObjectId) == 0x15, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentMSFT.parentObjectId");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentMSFT, updateTime) == 0x28, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentMSFT.updateTime");
 
 }  // namespace pha::game

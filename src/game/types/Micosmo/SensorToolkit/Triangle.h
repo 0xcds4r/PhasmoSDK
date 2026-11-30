@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_Triangle : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 P1;  // 0x10
-    ::pha::unity::Vector3 P2;  // 0x1c
-    ::pha::unity::Vector3 P3;  // 0x28
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_Triangle {
+    Il2CppObject* P1;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* P2;  // 0xc
+    uint8_t _pad_0x14[0x4];
+    Il2CppObject* P3;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.Triangle");
+        return klass;
+    }
+    Il2CppObject* get_N() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_N", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_Triangle) == 0x38, "sizeof(Micosmo_SensorToolkit_Triangle)");
+static_assert(offsetof(Micosmo_SensorToolkit_Triangle, P1) == 0x0, "Micosmo_SensorToolkit_Triangle.P1");
+static_assert(offsetof(Micosmo_SensorToolkit_Triangle, P2) == 0xc, "Micosmo_SensorToolkit_Triangle.P2");
+static_assert(offsetof(Micosmo_SensorToolkit_Triangle, P3) == 0x18, "Micosmo_SensorToolkit_Triangle.P3");
 
 }  // namespace pha::game

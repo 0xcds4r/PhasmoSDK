@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AzureSky_AzureCameraOrbit : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureCameraOrbit : ::pha::unity::MonoBehaviour {
     float m_mouseX;  // 0x20
     float m_mouseY;  // 0x24
-    ::pha::unity::Vector3 m_startRotation;  // 0x28
-    uint8_t _tail_0x34[0x4];
+    Il2CppObject* m_startRotation;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureCameraOrbit");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureCameraOrbit) == 0x38, "sizeof(UnityEngine_AzureSky_AzureCameraOrbit)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCameraOrbit, m_mouseX) == 0x20, "UnityEngine_AzureSky_AzureCameraOrbit.m_mouseX");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCameraOrbit, m_mouseY) == 0x24, "UnityEngine_AzureSky_AzureCameraOrbit.m_mouseY");
+static_assert(offsetof(UnityEngine_AzureSky_AzureCameraOrbit, m_startRotation) == 0x28, "UnityEngine_AzureSky_AzureCameraOrbit.m_startRotation");
 
 }  // namespace pha::game

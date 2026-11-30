@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,181 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_DragEventsProcessor : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_DragEventsProcessor : ::pha::il2cpp::Il2CppObject {
     bool m_IsRegistered;  // 0x10
     uint8_t _pad_0x11[0x3];
-    int32_t m_DragState;  // 0x14
-    ::pha::unity::Vector3 m_Start;  // 0x18
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Target;  // 0x28
+    ::pha::game::DragEventsProcessor_DragState m_DragState;  // 0x14
+    Il2CppObject* m_Start;  // 0x18
+    uint8_t _pad_0x20[0x4];
+    bool m_PendingPerformDrag;  // 0x24
+    uint8_t _pad_0x25[0x3];
+    Il2CppObject* m_Target;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.DragEventsProcessor");
+        return klass;
+    }
+    bool get_supportsDragEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsDragEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_useDragEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useDragEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_dragAndDrop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragAndDrop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isEditorContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEditorContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RegisterCallbacksFromTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCallbacksFromTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterCallbacksFromTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCallbacksFromTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterCallbacksFromTarget(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("UnregisterCallbacksFromTarget", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CanStartDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanStartDrag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* StartDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartDrag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void UpdateDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDrop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearDragAndDropUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearDragAndDropUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerDownEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDownEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerOutEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerOutEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUpEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUpEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerLeaveEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerLeaveEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerCancelEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerCancelEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerCapturedOut(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerCapturedOut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGeometryChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGeometryChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CancelDragAndDrop(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelDragAndDrop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMoveEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMoveEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetDropTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDropTarget", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_DragEventsProcessor) == 0x30, "sizeof(UnityEngine_UIElements_DragEventsProcessor)");
+static_assert(offsetof(UnityEngine_UIElements_DragEventsProcessor, m_IsRegistered) == 0x10, "UnityEngine_UIElements_DragEventsProcessor.m_IsRegistered");
+static_assert(offsetof(UnityEngine_UIElements_DragEventsProcessor, m_DragState) == 0x14, "UnityEngine_UIElements_DragEventsProcessor.m_DragState");
+static_assert(offsetof(UnityEngine_UIElements_DragEventsProcessor, m_Start) == 0x18, "UnityEngine_UIElements_DragEventsProcessor.m_Start");
+static_assert(offsetof(UnityEngine_UIElements_DragEventsProcessor, m_PendingPerformDrag) == 0x24, "UnityEngine_UIElements_DragEventsProcessor.m_PendingPerformDrag");
+static_assert(offsetof(UnityEngine_UIElements_DragEventsProcessor, m_Target) == 0x28, "UnityEngine_UIElements_DragEventsProcessor.m_Target");
 
 }  // namespace pha::game

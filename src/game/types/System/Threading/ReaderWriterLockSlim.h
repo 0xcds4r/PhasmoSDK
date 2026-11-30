@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_EventWaitHandle;
+struct ReaderWriterLockSlim_TimeoutTracker;
 
-struct alignas(8) System_Threading_ReaderWriterLockSlim : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Threading_ReaderWriterLockSlim : ::pha::il2cpp::Il2CppObject {
     bool fIsReentrant;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t myLock;  // 0x14
@@ -42,18 +44,368 @@ struct alignas(8) System_Threading_ReaderWriterLockSlim : ::pha::il2cpp::Il2CppO
     int32_t upgradeLockOwnerId;  // 0x2c
     int32_t writeLockOwnerId;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Threading_EventWaitHandle* writeEvent;  // 0x38
-    ::pha::game::System_Threading_EventWaitHandle* readEvent;  // 0x40
-    ::pha::game::System_Threading_EventWaitHandle* upgradeEvent;  // 0x48
-    ::pha::game::System_Threading_EventWaitHandle* waitUpgradeEvent;  // 0x50
+    Il2CppObject* writeEvent;  // 0x38
+    Il2CppObject* readEvent;  // 0x40
+    Il2CppObject* upgradeEvent;  // 0x48
+    Il2CppObject* waitUpgradeEvent;  // 0x50
     int64_t lockID;  // 0x58
     bool fUpgradeThreadHoldingRead;  // 0x60
     uint8_t _pad_0x61[0x3];
     uint32_t owners;  // 0x64
     bool fDisposed;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.ReaderWriterLockSlim");
+        return klass;
+    }
+    void InitializeThreadCounts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeThreadCounts", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool IsRWEntryEmpty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRWEntryEmpty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool IsRwHashEntryChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRwHashEntryChanged", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetThreadRWCount(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetThreadRWCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void EnterReadLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnterReadLock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool TryEnterReadLock(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryEnterReadLock", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryEnterReadLock(::pha::game::ReaderWriterLockSlim_TimeoutTracker* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryEnterReadLock", {"ReaderWriterLockSlim.TimeoutTracker"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryEnterReadLockCore(::pha::game::ReaderWriterLockSlim_TimeoutTracker* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryEnterReadLockCore", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void EnterWriteLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnterWriteLock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool TryEnterWriteLock(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryEnterWriteLock", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryEnterWriteLock(::pha::game::ReaderWriterLockSlim_TimeoutTracker* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryEnterWriteLock", {"ReaderWriterLockSlim.TimeoutTracker"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryEnterWriteLockCore(::pha::game::ReaderWriterLockSlim_TimeoutTracker* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryEnterWriteLockCore", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void EnterUpgradeableReadLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnterUpgradeableReadLock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool TryEnterUpgradeableReadLock(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryEnterUpgradeableReadLock", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryEnterUpgradeableReadLock(::pha::game::ReaderWriterLockSlim_TimeoutTracker* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryEnterUpgradeableReadLock", {"ReaderWriterLockSlim.TimeoutTracker"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryEnterUpgradeableReadLockCore(::pha::game::ReaderWriterLockSlim_TimeoutTracker* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryEnterUpgradeableReadLockCore", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ExitReadLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExitReadLock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExitWriteLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExitWriteLock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExitUpgradeableReadLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExitUpgradeableReadLock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LazyCreateEvent(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LazyCreateEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool WaitOnEvent(Il2CppObject* a0, uint32_t a1, ::pha::game::ReaderWriterLockSlim_TimeoutTracker* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitOnEvent", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void ExitAndWakeUpAppropriateWaiters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExitAndWakeUpAppropriateWaiters", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExitAndWakeUpAppropriateWaitersPreferringWriters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExitAndWakeUpAppropriateWaitersPreferringWriters", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExitAndWakeUpAppropriateReadWaiters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExitAndWakeUpAppropriateReadWaiters", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsWriterAcquired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWriterAcquired", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetWriterAcquired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWriterAcquired", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearWriterAcquired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearWriterAcquired", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetWritersWaiting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWritersWaiting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearWritersWaiting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearWritersWaiting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetUpgraderWaiting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpgraderWaiting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearUpgraderWaiting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearUpgraderWaiting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint32_t GetNumReaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNumReaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void EnterMyLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnterMyLock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnterMyLockSpin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnterMyLockSpin", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExitMyLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExitMyLock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void SpinWait(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpinWait", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsReadLockHeld() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadLockHeld", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsUpgradeableReadLockHeld() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUpgradeableReadLockHeld", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsWriteLockHeld() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsWriteLockHeld", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_RecursiveReadCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RecursiveReadCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_RecursiveUpgradeCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RecursiveUpgradeCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_RecursiveWriteCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RecursiveWriteCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_WaitingReadCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WaitingReadCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_WaitingUpgradeCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WaitingUpgradeCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_WaitingWriteCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WaitingWriteCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x69[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_ReaderWriterLockSlim) == 0x70, "sizeof(System_Threading_ReaderWriterLockSlim)");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, fIsReentrant) == 0x10, "System_Threading_ReaderWriterLockSlim.fIsReentrant");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, myLock) == 0x14, "System_Threading_ReaderWriterLockSlim.myLock");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, numWriteWaiters) == 0x18, "System_Threading_ReaderWriterLockSlim.numWriteWaiters");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, numReadWaiters) == 0x1c, "System_Threading_ReaderWriterLockSlim.numReadWaiters");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, numWriteUpgradeWaiters) == 0x20, "System_Threading_ReaderWriterLockSlim.numWriteUpgradeWaiters");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, numUpgradeWaiters) == 0x24, "System_Threading_ReaderWriterLockSlim.numUpgradeWaiters");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, fNoWaiters) == 0x28, "System_Threading_ReaderWriterLockSlim.fNoWaiters");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, upgradeLockOwnerId) == 0x2c, "System_Threading_ReaderWriterLockSlim.upgradeLockOwnerId");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, writeLockOwnerId) == 0x30, "System_Threading_ReaderWriterLockSlim.writeLockOwnerId");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, writeEvent) == 0x38, "System_Threading_ReaderWriterLockSlim.writeEvent");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, readEvent) == 0x40, "System_Threading_ReaderWriterLockSlim.readEvent");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, upgradeEvent) == 0x48, "System_Threading_ReaderWriterLockSlim.upgradeEvent");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, waitUpgradeEvent) == 0x50, "System_Threading_ReaderWriterLockSlim.waitUpgradeEvent");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, lockID) == 0x58, "System_Threading_ReaderWriterLockSlim.lockID");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, fUpgradeThreadHoldingRead) == 0x60, "System_Threading_ReaderWriterLockSlim.fUpgradeThreadHoldingRead");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, owners) == 0x64, "System_Threading_ReaderWriterLockSlim.owners");
+static_assert(offsetof(System_Threading_ReaderWriterLockSlim, fDisposed) == 0x68, "System_Threading_ReaderWriterLockSlim.fDisposed");
 
 }  // namespace pha::game

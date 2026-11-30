@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyDescriptorCollection;
-struct System_Data_Common_SchemaInfo;
-struct System_Data_ProviderBase_FieldNameLookup;
-
-struct alignas(8) System_Data_Common_DataRecordInternal : ::pha::game::System_Data_Common_DbDataRecord {
-    Il2CppArray<::pha::game::System_Data_Common_SchemaInfo*>* _schemaInfo;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _values;  // 0x18
-    ::pha::game::System_ComponentModel_PropertyDescriptorCollection* _propertyDescriptors;  // 0x20
-    ::pha::game::System_Data_ProviderBase_FieldNameLookup* _fieldNameLookup;  // 0x28
+#pragma pack(push, 1)
+struct System_Data_Common_DataRecordInternal : ::pha::game::System_Data_Common_DbDataRecord {
+    Il2CppObject* _schemaInfo;  // 0x10
+    Il2CppObject* _values;  // 0x18
+    Il2CppObject* _propertyDescriptors;  // 0x20
+    Il2CppObject* _fieldNameLookup;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.DataRecordInternal");
+        return klass;
+    }
+    int32_t get_FieldCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FieldCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppString* GetName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* GetDataTypeName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataTypeName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetFieldType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFieldType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_DataRecordInternal) == 0x30, "sizeof(System_Data_Common_DataRecordInternal)");
+static_assert(offsetof(System_Data_Common_DataRecordInternal, _schemaInfo) == 0x10, "System_Data_Common_DataRecordInternal._schemaInfo");
+static_assert(offsetof(System_Data_Common_DataRecordInternal, _values) == 0x18, "System_Data_Common_DataRecordInternal._values");
+static_assert(offsetof(System_Data_Common_DataRecordInternal, _propertyDescriptors) == 0x20, "System_Data_Common_DataRecordInternal._propertyDescriptors");
+static_assert(offsetof(System_Data_Common_DataRecordInternal, _fieldNameLookup) == 0x28, "System_Data_Common_DataRecordInternal._fieldNameLookup");
 
 }  // namespace pha::game

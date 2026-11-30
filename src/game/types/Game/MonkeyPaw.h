@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,119 +30,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
 struct LevelRoom;
-struct Photon_Realtime_Player;
 struct SpeechRecognitionController;
-struct System_Collections_Generic_List_Wish_;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Audio_AudioMixerSnapshot;
 struct VoiceRecognitionUI;
 
+#pragma pack(push, 1)
 struct MonkeyPaw : ::pha::game::CursedItem {
-    ::pha::game::UnityEngine_Animator* anim;  // 0x178
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* crunchClips;  // 0x180
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* twitchClips;  // 0x188
-    ::pha::unity::GameObject* tagObj;  // 0x190
-    ::pha::game::UnityEngine_Audio_AudioMixerSnapshot* muffleSnapshot;  // 0x198
-    ::pha::game::System_Collections_Generic_List_Wish_* wishes;  // 0x1a0
-    int32_t wishesLeft;  // 0x1a8
-    bool isUsingTextVoiceLanguage;  // 0x1ac
-    bool isTextInUse;  // 0x1ad
-    uint8_t _pad_0x1ae[0x2];
-    ::pha::game::VoiceRecognitionUI* pcVoiceRecognitionUI;  // 0x1b0
-    ::pha::game::VoiceRecognitionUI* vrVoiceRecognitionUI;  // 0x1b8
-    ::pha::game::VoiceRecognitionUI* voiceRecognitionUI;  // 0x1c0
-    ::pha::game::SpeechRecognitionController* speechRecognitionController;  // 0x1c8
-    bool isSeeGhostCursed;  // 0x1d0
-    bool isKnowledgeGhostCursed;  // 0x1d1
-    bool usedSeeGhost;  // 0x1d2
-    bool usedActivity;  // 0x1d3
-    bool usedSanity;  // 0x1d4
-    bool usedTrap;  // 0x1d5
-    bool usedRevive;  // 0x1d6
-    bool usedSafe;  // 0x1d7
-    bool usedLeave;  // 0x1d8
-    bool usedKnowledge;  // 0x1d9
-    bool usedWeather;  // 0x1da
-    uint8_t _pad_0x1db[0x5];
-    ::pha::game::LevelRoom* previousRoom;  // 0x1e0
-    ::pha::unity::GameObject* postProcessingObject;  // 0x1e8
-    ::pha::game::DG_Tweening_Sequence* seeGhostFadeSequence;  // 0x1f0
+    Il2CppObject* anim;  // 0x3e0
+    Il2CppObject* crunchClips;  // 0x3e8
+    Il2CppObject* twitchClips;  // 0x3f0
+    Il2CppObject* tagObj;  // 0x3f8
+    Il2CppObject* muffleSnapshot;  // 0x400
+    Il2CppObject* field_408;  // 0x408
+    int32_t wishesLeft;  // 0x410
+    bool isUsingTextVoiceLanguage;  // 0x414
+    bool isTextInUse;  // 0x415
+    uint8_t _pad_0x416[0x2];
+    ::pha::game::VoiceRecognitionUI* pcVoiceRecognitionUI;  // 0x418
+    ::pha::game::VoiceRecognitionUI* vrVoiceRecognitionUI;  // 0x420
+    ::pha::game::VoiceRecognitionUI* voiceRecognitionUI;  // 0x428
+    ::pha::game::SpeechRecognitionController* speechRecognitionController;  // 0x430
+    bool isSeeGhostCursed;  // 0x438
+    bool isKnowledgeGhostCursed;  // 0x439
+    bool usedSeeGhost;  // 0x43a
+    bool usedActivity;  // 0x43b
+    bool usedSanity;  // 0x43c
+    bool usedTrap;  // 0x43d
+    bool usedRevive;  // 0x43e
+    bool usedSafe;  // 0x43f
+    bool usedLeave;  // 0x440
+    bool usedKnowledge;  // 0x441
+    bool usedWeather;  // 0x442
+    uint8_t _pad_0x443[0x5];
+    ::pha::game::LevelRoom* previousRoom;  // 0x448
+    Il2CppObject* postProcessingObject;  // 0x450
+    Il2CppObject* seeGhostFadeSequence;  // 0x458
+    bool field_460;  // 0x460
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MonkeyPaw");
         return klass;
     }
-    void InitNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
+    void UnblockSafeSpot(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnblockSafeSpot", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PhraseRecognised(::pha::game::Wish_WishType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PhraseRecognised", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnLanguageChanged() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageChanged", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnSpeechRecognitionChanged(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSpeechRecognitionChanged", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnPageChanged(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPageChanged", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1);
     }
     void SetPawSpawnPointNetworked(Il2CppObject* a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetPawSpawnPointNetworked", 2);
@@ -150,15 +84,29 @@ struct MonkeyPaw : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void SetupKeywords() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupKeywords", 0);
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SetupWishes() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupWishes", 0);
+    Il2CppObject* MakeWishNetworked(int32_t a0, int32_t a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeWishNetworked", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
         if (!method) {
             return;
         }
@@ -171,19 +119,26 @@ struct MonkeyPaw : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this, a0);
     }
-    void MakeWish(::pha::game::Wish_WishType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MakeWish", 1);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* MakeWishNetworked(int32_t a0, int32_t a1, Il2CppString* a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MakeWishNetworked", 4);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
     }
     void Twitch() {
         static const il2cpp::Method method = StaticClass().GetMethod("Twitch", 0);
@@ -192,133 +147,37 @@ struct MonkeyPaw : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* SeeGhost(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SeeGhost", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void Activity() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Activity", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Sanity() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Sanity", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Trap(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Trap", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Revive(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Revive", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Safe(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Safe", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Leave(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Leave", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Knowledge(::pha::game::Photon_Realtime_Player* a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Knowledge", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void Weather(::pha::game::LevelValues_WeatherProfiles a0, ::pha::game::Photon_Realtime_Player* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Weather", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void UnblockSafeSpot(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnblockSafeSpot", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppObject* MonkeyPawEffects() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MonkeyPawEffects", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void OnPlayerChangedRoom(Il2CppObject* a0, ::pha::game::LevelRoom* a1, ::pha::game::LevelRoom* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerChangedRoom", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void OnPlayerDied(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerDied", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnHuntEnded() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnHuntEnded", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
+    uint8_t _tail_0x461[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(MonkeyPaw, anim) == 0x178, "MonkeyPaw.anim");
-static_assert(offsetof(MonkeyPaw, crunchClips) == 0x180, "MonkeyPaw.crunchClips");
-static_assert(offsetof(MonkeyPaw, twitchClips) == 0x188, "MonkeyPaw.twitchClips");
-static_assert(offsetof(MonkeyPaw, tagObj) == 0x190, "MonkeyPaw.tagObj");
-static_assert(offsetof(MonkeyPaw, muffleSnapshot) == 0x198, "MonkeyPaw.muffleSnapshot");
-static_assert(offsetof(MonkeyPaw, wishes) == 0x1a0, "MonkeyPaw.wishes");
-static_assert(offsetof(MonkeyPaw, wishesLeft) == 0x1a8, "MonkeyPaw.wishesLeft");
-static_assert(offsetof(MonkeyPaw, isUsingTextVoiceLanguage) == 0x1ac, "MonkeyPaw.isUsingTextVoiceLanguage");
-static_assert(offsetof(MonkeyPaw, isTextInUse) == 0x1ad, "MonkeyPaw.isTextInUse");
-static_assert(offsetof(MonkeyPaw, pcVoiceRecognitionUI) == 0x1b0, "MonkeyPaw.pcVoiceRecognitionUI");
-static_assert(offsetof(MonkeyPaw, vrVoiceRecognitionUI) == 0x1b8, "MonkeyPaw.vrVoiceRecognitionUI");
-static_assert(offsetof(MonkeyPaw, voiceRecognitionUI) == 0x1c0, "MonkeyPaw.voiceRecognitionUI");
-static_assert(offsetof(MonkeyPaw, speechRecognitionController) == 0x1c8, "MonkeyPaw.speechRecognitionController");
-static_assert(offsetof(MonkeyPaw, isSeeGhostCursed) == 0x1d0, "MonkeyPaw.isSeeGhostCursed");
-static_assert(offsetof(MonkeyPaw, isKnowledgeGhostCursed) == 0x1d1, "MonkeyPaw.isKnowledgeGhostCursed");
-static_assert(offsetof(MonkeyPaw, usedSeeGhost) == 0x1d2, "MonkeyPaw.usedSeeGhost");
-static_assert(offsetof(MonkeyPaw, usedActivity) == 0x1d3, "MonkeyPaw.usedActivity");
-static_assert(offsetof(MonkeyPaw, usedSanity) == 0x1d4, "MonkeyPaw.usedSanity");
-static_assert(offsetof(MonkeyPaw, usedTrap) == 0x1d5, "MonkeyPaw.usedTrap");
-static_assert(offsetof(MonkeyPaw, usedRevive) == 0x1d6, "MonkeyPaw.usedRevive");
-static_assert(offsetof(MonkeyPaw, usedSafe) == 0x1d7, "MonkeyPaw.usedSafe");
-static_assert(offsetof(MonkeyPaw, usedLeave) == 0x1d8, "MonkeyPaw.usedLeave");
-static_assert(offsetof(MonkeyPaw, usedKnowledge) == 0x1d9, "MonkeyPaw.usedKnowledge");
-static_assert(offsetof(MonkeyPaw, usedWeather) == 0x1da, "MonkeyPaw.usedWeather");
-static_assert(offsetof(MonkeyPaw, previousRoom) == 0x1e0, "MonkeyPaw.previousRoom");
-static_assert(offsetof(MonkeyPaw, postProcessingObject) == 0x1e8, "MonkeyPaw.postProcessingObject");
-static_assert(offsetof(MonkeyPaw, seeGhostFadeSequence) == 0x1f0, "MonkeyPaw.seeGhostFadeSequence");
-static_assert(sizeof(MonkeyPaw) == 0x1f8, "sizeof(MonkeyPaw)");
+static_assert(offsetof(MonkeyPaw, anim) == 0x3e0, "MonkeyPaw.anim");
+static_assert(offsetof(MonkeyPaw, crunchClips) == 0x3e8, "MonkeyPaw.crunchClips");
+static_assert(offsetof(MonkeyPaw, twitchClips) == 0x3f0, "MonkeyPaw.twitchClips");
+static_assert(offsetof(MonkeyPaw, tagObj) == 0x3f8, "MonkeyPaw.tagObj");
+static_assert(offsetof(MonkeyPaw, muffleSnapshot) == 0x400, "MonkeyPaw.muffleSnapshot");
+static_assert(offsetof(MonkeyPaw, field_408) == 0x408, "MonkeyPaw.field_408");
+static_assert(offsetof(MonkeyPaw, wishesLeft) == 0x410, "MonkeyPaw.wishesLeft");
+static_assert(offsetof(MonkeyPaw, isUsingTextVoiceLanguage) == 0x414, "MonkeyPaw.isUsingTextVoiceLanguage");
+static_assert(offsetof(MonkeyPaw, isTextInUse) == 0x415, "MonkeyPaw.isTextInUse");
+static_assert(offsetof(MonkeyPaw, pcVoiceRecognitionUI) == 0x418, "MonkeyPaw.pcVoiceRecognitionUI");
+static_assert(offsetof(MonkeyPaw, vrVoiceRecognitionUI) == 0x420, "MonkeyPaw.vrVoiceRecognitionUI");
+static_assert(offsetof(MonkeyPaw, voiceRecognitionUI) == 0x428, "MonkeyPaw.voiceRecognitionUI");
+static_assert(offsetof(MonkeyPaw, speechRecognitionController) == 0x430, "MonkeyPaw.speechRecognitionController");
+static_assert(offsetof(MonkeyPaw, isSeeGhostCursed) == 0x438, "MonkeyPaw.isSeeGhostCursed");
+static_assert(offsetof(MonkeyPaw, isKnowledgeGhostCursed) == 0x439, "MonkeyPaw.isKnowledgeGhostCursed");
+static_assert(offsetof(MonkeyPaw, usedSeeGhost) == 0x43a, "MonkeyPaw.usedSeeGhost");
+static_assert(offsetof(MonkeyPaw, usedActivity) == 0x43b, "MonkeyPaw.usedActivity");
+static_assert(offsetof(MonkeyPaw, usedSanity) == 0x43c, "MonkeyPaw.usedSanity");
+static_assert(offsetof(MonkeyPaw, usedTrap) == 0x43d, "MonkeyPaw.usedTrap");
+static_assert(offsetof(MonkeyPaw, usedRevive) == 0x43e, "MonkeyPaw.usedRevive");
+static_assert(offsetof(MonkeyPaw, usedSafe) == 0x43f, "MonkeyPaw.usedSafe");
+static_assert(offsetof(MonkeyPaw, usedLeave) == 0x440, "MonkeyPaw.usedLeave");
+static_assert(offsetof(MonkeyPaw, usedKnowledge) == 0x441, "MonkeyPaw.usedKnowledge");
+static_assert(offsetof(MonkeyPaw, usedWeather) == 0x442, "MonkeyPaw.usedWeather");
+static_assert(offsetof(MonkeyPaw, previousRoom) == 0x448, "MonkeyPaw.previousRoom");
+static_assert(offsetof(MonkeyPaw, postProcessingObject) == 0x450, "MonkeyPaw.postProcessingObject");
+static_assert(offsetof(MonkeyPaw, seeGhostFadeSequence) == 0x458, "MonkeyPaw.seeGhostFadeSequence");
+static_assert(offsetof(MonkeyPaw, field_460) == 0x460, "MonkeyPaw.field_460");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_DebugUpdater : ::pha::unity::MonoBehaviour {
-    int32_t m_Orientation;  // 0x20
-    bool m_RuntimeUiWasVisibleLastFrame;  // 0x24
-    uint8_t _tail_0x25[0x3];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_DebugUpdater : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Orientation;  // 0x20
+    bool m_RuntimeUiWasVisibleLastFrame() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.DebugUpdater");
+        return klass;
+    }
+    static void RuntimeInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RuntimeInit", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SetEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void EnableRuntime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableRuntime", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void DisableRuntime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableRuntime", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void HandleInternalEventSystemComponents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleInternalEventSystemComponents", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void EnsureExactlyOneEventSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureExactlyOneEventSystem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* DoAfterInputModuleUpdated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoAfterInputModuleUpdated", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CheckInputModuleExists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckInputModuleExists", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AssignDefaultActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignDefaultActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateDebugEventSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDebugEventSystem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DestroyDebugEventSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyDebugEventSystem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* RefreshRuntimeUINextFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshRuntimeUINextFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_DebugUpdater) == 0x28, "sizeof(UnityEngine_Rendering_DebugUpdater)");
+static_assert(offsetof(UnityEngine_Rendering_DebugUpdater, m_Orientation) == 0x20, "UnityEngine_Rendering_DebugUpdater.m_Orientation");
 
 }  // namespace pha::game

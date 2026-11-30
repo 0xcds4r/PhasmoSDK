@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,7 +28,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_EraInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Globalization_EraInfo : ::pha::il2cpp::Il2CppObject {
     int32_t era;  // 0x10
     uint8_t _pad_0x14[0x4];
     int64_t ticks;  // 0x18
@@ -35,11 +37,23 @@ struct alignas(8) System_Globalization_EraInfo : ::pha::il2cpp::Il2CppObject {
     int32_t minEraYear;  // 0x24
     int32_t maxEraYear;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::il2cpp::Il2CppString* eraName;  // 0x30
-    ::pha::il2cpp::Il2CppString* abbrevEraName;  // 0x38
-    ::pha::il2cpp::Il2CppString* englishEraName;  // 0x40
+    Il2CppString* eraName;  // 0x30
+    Il2CppString* abbrevEraName;  // 0x38
+    Il2CppString* englishEraName;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.EraInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_EraInfo) == 0x48, "sizeof(System_Globalization_EraInfo)");
+static_assert(offsetof(System_Globalization_EraInfo, era) == 0x10, "System_Globalization_EraInfo.era");
+static_assert(offsetof(System_Globalization_EraInfo, ticks) == 0x18, "System_Globalization_EraInfo.ticks");
+static_assert(offsetof(System_Globalization_EraInfo, yearOffset) == 0x20, "System_Globalization_EraInfo.yearOffset");
+static_assert(offsetof(System_Globalization_EraInfo, minEraYear) == 0x24, "System_Globalization_EraInfo.minEraYear");
+static_assert(offsetof(System_Globalization_EraInfo, maxEraYear) == 0x28, "System_Globalization_EraInfo.maxEraYear");
+static_assert(offsetof(System_Globalization_EraInfo, eraName) == 0x30, "System_Globalization_EraInfo.eraName");
+static_assert(offsetof(System_Globalization_EraInfo, abbrevEraName) == 0x38, "System_Globalization_EraInfo.abbrevEraName");
+static_assert(offsetof(System_Globalization_EraInfo, englishEraName) == 0x40, "System_Globalization_EraInfo.englishEraName");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Hashtable/bucket.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,25 +30,264 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable_bucket;
-struct System_Collections_ICollection;
-struct System_Collections_IEqualityComparer;
-
-struct alignas(8) System_Collections_Hashtable : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Collections_Hashtable_bucket*>* _buckets;  // 0x10
-    int32_t _count;  // 0x18
-    int32_t _occupancy;  // 0x1c
-    int32_t _loadsize;  // 0x20
-    float _loadFactor;  // 0x24
+#pragma pack(push, 1)
+struct System_Collections_Hashtable : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::Hashtable_bucket _buckets;  // 0x10
+    int32_t _count() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    int32_t _occupancy() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    int32_t _loadsize() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    float _loadFactor() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
     int32_t _version;  // 0x28
     bool _isWriterInProgress;  // 0x2c
     uint8_t _pad_0x2d[0x3];
-    ::pha::game::System_Collections_ICollection* _keys;  // 0x30
-    ::pha::game::System_Collections_ICollection* _values;  // 0x38
-    ::pha::game::System_Collections_IEqualityComparer* _keycomparer;  // 0x40
+    Il2CppObject* _keys;  // 0x30
+    Il2CppObject* _values;  // 0x38
+    Il2CppObject* _keycomparer;  // 0x40
     Il2CppObject* _syncRoot;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Collections.Hashtable");
+        return klass;
+    }
+    static Il2CppObject* get_SerializationInfoTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SerializationInfoTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    uint32_t InitHash(Il2CppObject* a0, int32_t a1, uint32_t a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitHash", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0, a1, a2, a3);
+    }
+    void Add(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ContainsKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CopyKeys(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyKeys", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CopyEntries(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyEntries", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CopyValues(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyValues", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Item(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void expand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("expand", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void rehash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("rehash", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateVersion", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void rehash(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("rehash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsFixedSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFixedSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsSynchronized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSynchronized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool KeyEquals(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeyEquals", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* get_Keys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Keys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Values() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Values", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Insert(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void putEntry(::pha::game::Hashtable_bucket* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("putEntry", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SyncRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SyncRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* Synchronized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Synchronized", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDeserialization(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialization", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Collections_Hashtable) == 0x50, "sizeof(System_Collections_Hashtable)");
+static_assert(offsetof(System_Collections_Hashtable, _buckets) == 0x10, "System_Collections_Hashtable._buckets");
+static_assert(offsetof(System_Collections_Hashtable, _version) == 0x28, "System_Collections_Hashtable._version");
+static_assert(offsetof(System_Collections_Hashtable, _isWriterInProgress) == 0x2c, "System_Collections_Hashtable._isWriterInProgress");
+static_assert(offsetof(System_Collections_Hashtable, _keys) == 0x30, "System_Collections_Hashtable._keys");
+static_assert(offsetof(System_Collections_Hashtable, _values) == 0x38, "System_Collections_Hashtable._values");
+static_assert(offsetof(System_Collections_Hashtable, _keycomparer) == 0x40, "System_Collections_Hashtable._keycomparer");
+static_assert(offsetof(System_Collections_Hashtable, _syncRoot) == 0x48, "System_Collections_Hashtable._syncRoot");
 
 }  // namespace pha::game

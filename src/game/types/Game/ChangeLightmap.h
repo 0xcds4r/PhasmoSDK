@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,21 +29,18 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ChangeLightmap_LightingScenarioData;
-struct ChangeLightmap_RendererInfo;
 
+#pragma pack(push, 1)
 struct ChangeLightmap : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* jsonFileName;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_resourceFolder;  // 0x28
-    ::pha::il2cpp::Il2CppString* absoluteName;  // 0x30
+    Il2CppString* jsonFileName;  // 0x20
+    Il2CppString* m_resourceFolder;  // 0x28
+    Il2CppString* absoluteName;  // 0x30
     ::pha::game::ChangeLightmap_LightingScenarioData* lightingScenariosData;  // 0x38
     bool loadOnAwake;  // 0x40
     bool verbose;  // 0x41
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChangeLightmap");
         return klass;
-    }
-    static ::pha::game::ChangeLightmap* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::ChangeLightmap*>("instance");
     }
     Il2CppString* GetResourcesDirectory(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("GetResourcesDirectory", 1);
@@ -51,19 +49,19 @@ struct ChangeLightmap : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppString*>(this, a0);
     }
-    bool CheckResourcesDirectoryExists(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckResourcesDirectoryExists", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void CreateResourcesDirectory(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateResourcesDirectory", 1);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
+    }
+    void GenerateLightmapInfoStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateLightmapInfoStore", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Load(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Load", 1);
@@ -79,69 +77,6 @@ struct ChangeLightmap : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void LoadLightProbes() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadLightProbes", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyRendererInfo(::pha::game::ChangeLightmap_RendererInfo* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyRendererInfo", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void WriteJsonFile(Il2CppString* a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("WriteJsonFile", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppString* GetJsonFile(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetJsonFile", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this, a0);
-    }
-    ::pha::game::ChangeLightmap_LightingScenarioData* LoadJsonData() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadJsonData", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::ChangeLightmap_LightingScenarioData*>(this);
-    }
-    void GenerateLightmapInfoStore() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GenerateLightmapInfoStore", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CopyTextureToResources(Il2CppString* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CopyTextureToResources", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void CopyTextureImporterProperties(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CopyTextureImporterProperties", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
     Il2CppString* get_resourceFolder() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_resourceFolder", 0);
         if (!method) {
@@ -149,8 +84,16 @@ struct ChangeLightmap : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppString*>(this);
     }
+    bool CheckResourcesDirectoryExists(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckResourcesDirectoryExists", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
     uint8_t _tail_0x42[0x6];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ChangeLightmap, jsonFileName) == 0x20, "ChangeLightmap.jsonFileName");
 static_assert(offsetof(ChangeLightmap, m_resourceFolder) == 0x28, "ChangeLightmap.m_resourceFolder");
@@ -158,6 +101,5 @@ static_assert(offsetof(ChangeLightmap, absoluteName) == 0x30, "ChangeLightmap.ab
 static_assert(offsetof(ChangeLightmap, lightingScenariosData) == 0x38, "ChangeLightmap.lightingScenariosData");
 static_assert(offsetof(ChangeLightmap, loadOnAwake) == 0x40, "ChangeLightmap.loadOnAwake");
 static_assert(offsetof(ChangeLightmap, verbose) == 0x41, "ChangeLightmap.verbose");
-static_assert(sizeof(ChangeLightmap) == 0x48, "sizeof(ChangeLightmap)");
 
 }  // namespace pha::game

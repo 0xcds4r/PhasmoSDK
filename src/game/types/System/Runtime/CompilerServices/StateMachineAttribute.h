@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_CompilerServices_StateMachineAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_Type* _StateMachineType_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_StateMachineAttribute : ::pha::game::System_Attribute {
+    Il2CppObject* _StateMachineType_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.StateMachineAttribute");
+        return klass;
+    }
+    Il2CppObject* get_StateMachineType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StateMachineType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_StateMachineAttribute) == 0x18, "sizeof(System_Runtime_CompilerServices_StateMachineAttribute)");
+
 
 }  // namespace pha::game

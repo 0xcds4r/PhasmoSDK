@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RectTransform;
-struct UnityEngine_Rendering_DebugUI_Panel;
-struct UnityEngine_Rendering_UI_DebugUIHandlerCanvas;
-struct UnityEngine_Rendering_UI_DebugUIHandlerWidget;
-struct UnityEngine_UI_ScrollRect;
-struct UnityEngine_UI_Text;
+struct DebugUI_Panel;
 
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerPanel : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Text* nameLabel;  // 0x20
-    ::pha::game::UnityEngine_UI_ScrollRect* scrollRect;  // 0x28
-    ::pha::game::UnityEngine_RectTransform* viewport;  // 0x30
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerCanvas* Canvas;  // 0x38
-    ::pha::game::UnityEngine_RectTransform* m_ScrollTransform;  // 0x40
-    ::pha::game::UnityEngine_RectTransform* m_ContentTransform;  // 0x48
-    ::pha::game::UnityEngine_RectTransform* m_MaskTransform;  // 0x50
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget* m_ScrollTarget;  // 0x58
-    ::pha::game::UnityEngine_Rendering_DebugUI_Panel* m_Panel;  // 0x60
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerPanel : ::pha::unity::MonoBehaviour {
+    Il2CppObject* nameLabel;  // 0x20
+    Il2CppObject* scrollRect;  // 0x28
+    Il2CppObject* viewport;  // 0x30
+    Il2CppObject* Canvas;  // 0x38
+    Il2CppObject* m_ScrollTransform;  // 0x40
+    Il2CppObject* m_ContentTransform;  // 0x48
+    Il2CppObject* m_MaskTransform;  // 0x50
+    Il2CppObject* m_ScrollTarget;  // 0x58
+    ::pha::game::DebugUI_Panel* m_Panel;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerPanel");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetPanel(::pha::game::DebugUI_Panel* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::DebugUI_Panel* GetPanel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPanel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DebugUI_Panel*>(this);
+    }
+    void SelectNextItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectNextItem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SelectPreviousItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectPreviousItem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnScrollbarClicked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnScrollbarClicked", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetScrollTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScrollTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateScroll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateScroll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetYPosInScroll(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetYPosInScroll", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppObject* GetFirstItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFirstItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ResetDebugManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetDebugManager", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerPanel) == 0x68, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerPanel)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPanel, nameLabel) == 0x20, "UnityEngine_Rendering_UI_DebugUIHandlerPanel.nameLabel");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPanel, scrollRect) == 0x28, "UnityEngine_Rendering_UI_DebugUIHandlerPanel.scrollRect");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPanel, viewport) == 0x30, "UnityEngine_Rendering_UI_DebugUIHandlerPanel.viewport");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPanel, Canvas) == 0x38, "UnityEngine_Rendering_UI_DebugUIHandlerPanel.Canvas");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPanel, m_ScrollTransform) == 0x40, "UnityEngine_Rendering_UI_DebugUIHandlerPanel.m_ScrollTransform");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPanel, m_ContentTransform) == 0x48, "UnityEngine_Rendering_UI_DebugUIHandlerPanel.m_ContentTransform");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPanel, m_MaskTransform) == 0x50, "UnityEngine_Rendering_UI_DebugUIHandlerPanel.m_MaskTransform");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPanel, m_ScrollTarget) == 0x58, "UnityEngine_Rendering_UI_DebugUIHandlerPanel.m_ScrollTarget");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPanel, m_Panel) == 0x60, "UnityEngine_Rendering_UI_DebugUIHandlerPanel.m_Panel");
 
 }  // namespace pha::game

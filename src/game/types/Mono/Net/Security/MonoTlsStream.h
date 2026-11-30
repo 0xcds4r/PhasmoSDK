@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,77 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Net_Security_MobileTlsProvider;
-struct Mono_Security_Interface_MonoTlsSettings;
-struct System_Net_HttpWebRequest;
-struct System_Net_Security_SslStream;
-struct System_Net_Sockets_NetworkStream;
-
-struct alignas(8) Mono_Net_Security_MonoTlsStream : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Mono_Net_Security_MobileTlsProvider* provider;  // 0x10
-    ::pha::game::System_Net_Sockets_NetworkStream* networkStream;  // 0x18
-    ::pha::game::System_Net_HttpWebRequest* request;  // 0x20
-    ::pha::game::Mono_Security_Interface_MonoTlsSettings* settings;  // 0x28
-    ::pha::game::System_Net_Security_SslStream* sslStream;  // 0x30
+#pragma pack(push, 1)
+struct Mono_Net_Security_MonoTlsStream : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* provider;  // 0x10
+    Il2CppObject* networkStream;  // 0x18
+    Il2CppObject* request;  // 0x20
+    Il2CppObject* settings;  // 0x28
+    Il2CppObject* sslStream;  // 0x30
     Il2CppObject* sslStreamLock;  // 0x38
-    int32_t status;  // 0x40
-    bool _CertificateValidationFailed_k__BackingField;  // 0x44
-    uint8_t _tail_0x45[0x3];
+    Il2CppObject* status;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Net.Security.MonoTlsStream");
+        return klass;
+    }
+    Il2CppObject* get_Request() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Request", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ExceptionStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExceptionStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_CertificateValidationFailed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CertificateValidationFailed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CertificateValidationFailed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CertificateValidationFailed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateStream(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateStream", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CloseSslStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseSslStream", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Net_Security_MonoTlsStream) == 0x48, "sizeof(Mono_Net_Security_MonoTlsStream)");
+static_assert(offsetof(Mono_Net_Security_MonoTlsStream, provider) == 0x10, "Mono_Net_Security_MonoTlsStream.provider");
+static_assert(offsetof(Mono_Net_Security_MonoTlsStream, networkStream) == 0x18, "Mono_Net_Security_MonoTlsStream.networkStream");
+static_assert(offsetof(Mono_Net_Security_MonoTlsStream, request) == 0x20, "Mono_Net_Security_MonoTlsStream.request");
+static_assert(offsetof(Mono_Net_Security_MonoTlsStream, settings) == 0x28, "Mono_Net_Security_MonoTlsStream.settings");
+static_assert(offsetof(Mono_Net_Security_MonoTlsStream, sslStream) == 0x30, "Mono_Net_Security_MonoTlsStream.sslStream");
+static_assert(offsetof(Mono_Net_Security_MonoTlsStream, sslStreamLock) == 0x38, "Mono_Net_Security_MonoTlsStream.sslStreamLock");
+static_assert(offsetof(Mono_Net_Security_MonoTlsStream, status) == 0x40, "Mono_Net_Security_MonoTlsStream.status");
 
 }  // namespace pha::game

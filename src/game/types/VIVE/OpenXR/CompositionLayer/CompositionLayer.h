@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,14 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/CompositionLayer/XrCompositionLayerColorScaleBiasKHR.h"
-#include "game/types/VIVE/OpenXR/CompositionLayer/XrCompositionLayerCylinderKHR.h"
-#include "game/types/VIVE/OpenXR/CompositionLayer/XrCompositionLayerQuad.h"
-#include "game/types/VIVE/OpenXR/XrExtent2Df.h"
-#include "game/types/VIVE/OpenXR/XrExtent2Di.h"
-#include "game/types/VIVE/OpenXR/XrOffset2Di.h"
-#include "game/types/VIVE/OpenXR/XrRect2Di.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -35,20 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_XRInputSubsystem_;
-struct UnityEngine_Material;
-struct UnityEngine_MeshFilter;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_Texture;
-struct VIVE_OpenXR_CompositionLayer_CompositionLayer_LayerTextures;
-struct VIVE_OpenXR_CompositionLayer_CompositionLayer_OnDestroyCompositionLayer;
-struct VIVE_OpenXR_CompositionLayer_ViveCompositionLayer;
+struct CompositionLayer_LayerTextures;
+struct CompositionLayer_OnDestroyCompositionLayer;
 
-struct alignas(8) VIVE_OpenXR_CompositionLayer_CompositionLayer : ::pha::unity::MonoBehaviour {
-    int32_t layerType;  // 0x20
+#pragma pack(push, 1)
+struct VIVE_OpenXR_CompositionLayer_CompositionLayer : ::pha::unity::MonoBehaviour {
+    ::pha::game::CompositionLayer_LayerType layerType;  // 0x20
     uint32_t compositionDepth;  // 0x24
-    int32_t layerShape;  // 0x28
-    int32_t layerVisibility;  // 0x2c
+    ::pha::game::CompositionLayer_LayerShape layerShape;  // 0x28
+    ::pha::game::CompositionLayer_Visibility layerVisibility;  // 0x2c
     float m_QuadWidth;  // 0x30
     float m_QuadHeight;  // 0x34
     float m_CylinderHeight;  // 0x38
@@ -59,27 +47,28 @@ struct alignas(8) VIVE_OpenXR_CompositionLayer_CompositionLayer : ::pha::unity::
     bool applyColorScaleBias;  // 0x49
     bool solidEffect;  // 0x4a
     uint8_t _pad_0x4b[0x1];
-    ::pha::unity::Color colorScale;  // 0x4c
-    ::pha::unity::Color colorBias;  // 0x5c
+    Il2CppObject* colorScale;  // 0x4c
+    uint8_t _pad_0x54[0x8];
+    Il2CppObject* colorBias;  // 0x5c
+    uint8_t _pad_0x64[0x8];
     bool isProtectedSurface;  // 0x6c
     uint8_t _pad_0x6d[0x3];
-    ::pha::game::UnityEngine_Texture* texture;  // 0x70
+    Il2CppObject* texture;  // 0x70
     uint32_t renderPriority;  // 0x78
-    bool _isRenderPriorityChanged_k__BackingField;  // 0x7c
-    uint8_t _pad_0x7d[0x3];
-    ::pha::unity::GameObject* trackingOrigin;  // 0x80
-    ::pha::unity::GameObject* generatedUnderlayMesh;  // 0x88
-    ::pha::game::UnityEngine_MeshRenderer* generatedUnderlayMeshRenderer;  // 0x90
-    ::pha::game::UnityEngine_MeshFilter* generatedUnderlayMeshFilter;  // 0x98
-    ::pha::unity::GameObject* generatedFallbackMesh;  // 0xa0
-    ::pha::game::UnityEngine_MeshRenderer* generatedFallbackMeshRenderer;  // 0xa8
-    ::pha::game::UnityEngine_MeshFilter* generatedFallbackMeshFilter;  // 0xb0
-    ::pha::game::VIVE_OpenXR_CompositionLayer_CompositionLayer_LayerTextures* layerTextures;  // 0xb8
-    ::pha::game::UnityEngine_Material* texture2DBlitMaterial;  // 0xc0
-    ::pha::unity::GameObject* compositionLayerPlaceholderPrefabGO;  // 0xc8
+    uint8_t _pad_0x7c[0x4];
+    Il2CppObject* trackingOrigin;  // 0x80
+    Il2CppObject* generatedUnderlayMesh;  // 0x88
+    Il2CppObject* generatedUnderlayMeshRenderer;  // 0x90
+    Il2CppObject* generatedUnderlayMeshFilter;  // 0x98
+    Il2CppObject* generatedFallbackMesh;  // 0xa0
+    Il2CppObject* generatedFallbackMeshRenderer;  // 0xa8
+    Il2CppObject* generatedFallbackMeshFilter;  // 0xb0
+    ::pha::game::CompositionLayer_LayerTextures* layerTextures;  // 0xb8
+    Il2CppObject* texture2DBlitMaterial;  // 0xc0
+    Il2CppObject* compositionLayerPlaceholderPrefabGO;  // 0xc8
     float angleOfArcLowerLimit;  // 0xd0
     float angleOfArcUpperLimit;  // 0xd4
-    int32_t previousLayerShape;  // 0xd8
+    ::pha::game::CompositionLayer_LayerShape previousLayerShape;  // 0xd8
     float previousQuadWidth;  // 0xdc
     float previousQuadHeight;  // 0xe0
     float previousCylinderHeight;  // 0xe4
@@ -87,7 +76,7 @@ struct alignas(8) VIVE_OpenXR_CompositionLayer_CompositionLayer : ::pha::unity::
     float previousCylinderRadius;  // 0xec
     float previousAngleOfArc;  // 0xf0
     uint8_t _pad_0xf4[0x4];
-    ::pha::game::UnityEngine_Texture* previousTexture;  // 0xf8
+    Il2CppObject* previousTexture;  // 0xf8
     bool previousIsDynamicLayer;  // 0x100
     uint8_t _pad_0x101[0x3];
     int32_t layerID;  // 0x104
@@ -101,24 +90,430 @@ struct alignas(8) VIVE_OpenXR_CompositionLayer_CompositionLayer : ::pha::unity::
     bool isAutoFallbackActive;  // 0x10f
     bool placeholderGenerated;  // 0x110
     uint8_t _pad_0x111[0x7];
-    ::pha::unity::Camera* hmd;  // 0x118
-    ::pha::game::VIVE_OpenXR_CompositionLayer_ViveCompositionLayer* compositionLayerFeature;  // 0x120
+    Il2CppObject* hmd;  // 0x118
+    Il2CppObject* compositionLayerFeature;  // 0x120
     bool textureAcquired;  // 0x128
     bool textureAcquiredOnce;  // 0x129
-    uint8_t _pad_0x12a[0x6];
-    ::pha::game::VIVE_OpenXR_XrOffset2Di offset;  // 0x130
-    ::pha::game::VIVE_OpenXR_XrExtent2Di extent;  // 0x138
-    ::pha::game::VIVE_OpenXR_XrRect2Di rect;  // 0x140
-    bool enabledColorScaleBiasInShader;  // 0x150
-    uint8_t _pad_0x151[0x7];
-    ::pha::game::VIVE_OpenXR_CompositionLayer_XrCompositionLayerColorScaleBiasKHR CompositionLayerParamsColorScaleBias;  // 0x158
-    ::pha::game::VIVE_OpenXR_CompositionLayer_CompositionLayer_OnDestroyCompositionLayer* OnDestroyCompositionLayerDelegate;  // 0x188
-    ::pha::game::System_Collections_Generic_List_XRInputSubsystem_* inputSubsystems;  // 0x190
-    ::pha::game::VIVE_OpenXR_CompositionLayer_XrCompositionLayerQuad CompositionLayerParamsQuad;  // 0x198
-    ::pha::game::VIVE_OpenXR_XrExtent2Df quadSize;  // 0x208
-    ::pha::game::VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR CompositionLayerParamsCylinder;  // 0x210
+    uint8_t _pad_0x12a[0x2];
+    Il2CppObject* offset;  // 0x12c
+    Il2CppObject* extent;  // 0x134
+    Il2CppObject* rect;  // 0x13c
+    uint8_t _pad_0x144[0x8];
+    bool enabledColorScaleBiasInShader;  // 0x14c
+    uint8_t _pad_0x14d[0x3];
+    Il2CppObject* CompositionLayerParamsColorScaleBias;  // 0x150
+    uint8_t _pad_0x158[0x28];
+    ::pha::game::CompositionLayer_OnDestroyCompositionLayer* OnDestroyCompositionLayerDelegate;  // 0x180
+    Il2CppObject* inputSubsystems;  // 0x188
+    Il2CppObject* CompositionLayerParamsQuad;  // 0x190
+    uint8_t _pad_0x198[0x68];
+    Il2CppObject* quadSize;  // 0x200
+    Il2CppObject* CompositionLayerParamsCylinder;  // 0x208
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.CompositionLayer.CompositionLayer");
+        return klass;
+    }
+    float get_quadWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_quadWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_quadHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_quadHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_cylinderHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cylinderHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_cylinderArcLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cylinderArcLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_cylinderRadius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cylinderRadius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_cylinderAngleOfArc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cylinderAngleOfArc", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    uint32_t GetRenderPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void SetRenderPriority(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderPriority", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isRenderPriorityChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRenderPriorityChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isRenderPriorityChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isRenderPriorityChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WARNING(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ERROR(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool CompositionLayerInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompositionLayerInit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool SetLayerTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayerTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void GetCompositionLayerPose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompositionLayerPose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SubmitCompositionLayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubmitCompositionLayer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_OnDestroyCompositionLayerDelegate(::pha::game::CompositionLayer_OnDestroyCompositionLayer* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnDestroyCompositionLayerDelegate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnDestroyCompositionLayerDelegate(::pha::game::CompositionLayer_OnDestroyCompositionLayer* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnDestroyCompositionLayerDelegate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DestroyCompositionLayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyCompositionLayer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* AssignCompositionLayerParamsQuad() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignCompositionLayerParamsQuad", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* AssignCompositionLayerParamsCylinder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignCompositionLayerParamsCylinder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ActivatePlaceholder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivatePlaceholder", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool RenderAsLayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderAsLayer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RenderInGame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderInGame", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TerminateLayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TerminateLayer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool TextureParamsChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TextureParamsChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool LayerDimensionsChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayerDimensionsChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool SetQuadLayerWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetQuadLayerWidth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool SetQuadLayerHeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetQuadLayerHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool SetCylinderLayerRadiusAndArcAngle(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCylinderLayerRadiusAndArcAngle", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool SetCylinderLayerRadiusAndArcLength(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCylinderLayerRadiusAndArcLength", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool SetCylinderLayerArcAngleAndArcLength(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCylinderLayerArcAngleAndArcLength", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool SetCylinderLayerHeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCylinderLayerHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ChangeBlitShadermode(::pha::game::CompositionLayer_BlitShaderMode a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeBlitShadermode", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBeforeRender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeRender", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AutoFallbackMeshGeneration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoFallbackMeshGeneration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AutoFallbackMeshUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoFallbackMeshUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool FallbackMeshIsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FallbackMeshIsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UnderlayMeshGeneration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnderlayMeshGeneration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnderlayMeshUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnderlayMeshUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetNormalizedLocalScale(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNormalizedLocalScale", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool UnderlayMeshIsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnderlayMeshIsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_CompositionLayer_CompositionLayer) == 0x280, "sizeof(VIVE_OpenXR_CompositionLayer_CompositionLayer)");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, layerType) == 0x20, "VIVE_OpenXR_CompositionLayer_CompositionLayer.layerType");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, compositionDepth) == 0x24, "VIVE_OpenXR_CompositionLayer_CompositionLayer.compositionDepth");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, layerShape) == 0x28, "VIVE_OpenXR_CompositionLayer_CompositionLayer.layerShape");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, layerVisibility) == 0x2c, "VIVE_OpenXR_CompositionLayer_CompositionLayer.layerVisibility");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, m_QuadWidth) == 0x30, "VIVE_OpenXR_CompositionLayer_CompositionLayer.m_QuadWidth");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, m_QuadHeight) == 0x34, "VIVE_OpenXR_CompositionLayer_CompositionLayer.m_QuadHeight");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, m_CylinderHeight) == 0x38, "VIVE_OpenXR_CompositionLayer_CompositionLayer.m_CylinderHeight");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, m_CylinderArcLength) == 0x3c, "VIVE_OpenXR_CompositionLayer_CompositionLayer.m_CylinderArcLength");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, m_CylinderRadius) == 0x40, "VIVE_OpenXR_CompositionLayer_CompositionLayer.m_CylinderRadius");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, m_CylinderAngleOfArc) == 0x44, "VIVE_OpenXR_CompositionLayer_CompositionLayer.m_CylinderAngleOfArc");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, isDynamicLayer) == 0x48, "VIVE_OpenXR_CompositionLayer_CompositionLayer.isDynamicLayer");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, applyColorScaleBias) == 0x49, "VIVE_OpenXR_CompositionLayer_CompositionLayer.applyColorScaleBias");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, solidEffect) == 0x4a, "VIVE_OpenXR_CompositionLayer_CompositionLayer.solidEffect");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, colorScale) == 0x4c, "VIVE_OpenXR_CompositionLayer_CompositionLayer.colorScale");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, colorBias) == 0x5c, "VIVE_OpenXR_CompositionLayer_CompositionLayer.colorBias");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, isProtectedSurface) == 0x6c, "VIVE_OpenXR_CompositionLayer_CompositionLayer.isProtectedSurface");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, texture) == 0x70, "VIVE_OpenXR_CompositionLayer_CompositionLayer.texture");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, renderPriority) == 0x78, "VIVE_OpenXR_CompositionLayer_CompositionLayer.renderPriority");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, trackingOrigin) == 0x80, "VIVE_OpenXR_CompositionLayer_CompositionLayer.trackingOrigin");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, generatedUnderlayMesh) == 0x88, "VIVE_OpenXR_CompositionLayer_CompositionLayer.generatedUnderlayMesh");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, generatedUnderlayMeshRenderer) == 0x90, "VIVE_OpenXR_CompositionLayer_CompositionLayer.generatedUnderlayMeshRenderer");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, generatedUnderlayMeshFilter) == 0x98, "VIVE_OpenXR_CompositionLayer_CompositionLayer.generatedUnderlayMeshFilter");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, generatedFallbackMesh) == 0xa0, "VIVE_OpenXR_CompositionLayer_CompositionLayer.generatedFallbackMesh");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, generatedFallbackMeshRenderer) == 0xa8, "VIVE_OpenXR_CompositionLayer_CompositionLayer.generatedFallbackMeshRenderer");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, generatedFallbackMeshFilter) == 0xb0, "VIVE_OpenXR_CompositionLayer_CompositionLayer.generatedFallbackMeshFilter");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, layerTextures) == 0xb8, "VIVE_OpenXR_CompositionLayer_CompositionLayer.layerTextures");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, texture2DBlitMaterial) == 0xc0, "VIVE_OpenXR_CompositionLayer_CompositionLayer.texture2DBlitMaterial");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, compositionLayerPlaceholderPrefabGO) == 0xc8, "VIVE_OpenXR_CompositionLayer_CompositionLayer.compositionLayerPlaceholderPrefabGO");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, angleOfArcLowerLimit) == 0xd0, "VIVE_OpenXR_CompositionLayer_CompositionLayer.angleOfArcLowerLimit");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, angleOfArcUpperLimit) == 0xd4, "VIVE_OpenXR_CompositionLayer_CompositionLayer.angleOfArcUpperLimit");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, previousLayerShape) == 0xd8, "VIVE_OpenXR_CompositionLayer_CompositionLayer.previousLayerShape");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, previousQuadWidth) == 0xdc, "VIVE_OpenXR_CompositionLayer_CompositionLayer.previousQuadWidth");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, previousQuadHeight) == 0xe0, "VIVE_OpenXR_CompositionLayer_CompositionLayer.previousQuadHeight");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, previousCylinderHeight) == 0xe4, "VIVE_OpenXR_CompositionLayer_CompositionLayer.previousCylinderHeight");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, previousCylinderArcLength) == 0xe8, "VIVE_OpenXR_CompositionLayer_CompositionLayer.previousCylinderArcLength");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, previousCylinderRadius) == 0xec, "VIVE_OpenXR_CompositionLayer_CompositionLayer.previousCylinderRadius");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, previousAngleOfArc) == 0xf0, "VIVE_OpenXR_CompositionLayer_CompositionLayer.previousAngleOfArc");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, previousTexture) == 0xf8, "VIVE_OpenXR_CompositionLayer_CompositionLayer.previousTexture");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, previousIsDynamicLayer) == 0x100, "VIVE_OpenXR_CompositionLayer_CompositionLayer.previousIsDynamicLayer");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, layerID) == 0x104, "VIVE_OpenXR_CompositionLayer_CompositionLayer.layerID");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, isHeadLock) == 0x108, "VIVE_OpenXR_CompositionLayer_CompositionLayer.isHeadLock");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, InitStatus) == 0x109, "VIVE_OpenXR_CompositionLayer_CompositionLayer.InitStatus");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, isInitializationComplete) == 0x10a, "VIVE_OpenXR_CompositionLayer_CompositionLayer.isInitializationComplete");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, reinitializationNeeded) == 0x10b, "VIVE_OpenXR_CompositionLayer_CompositionLayer.reinitializationNeeded");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, isOnBeforeRenderSubscribed) == 0x10c, "VIVE_OpenXR_CompositionLayer_CompositionLayer.isOnBeforeRenderSubscribed");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, isLayerReadyForSubmit) == 0x10d, "VIVE_OpenXR_CompositionLayer_CompositionLayer.isLayerReadyForSubmit");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, isLinear) == 0x10e, "VIVE_OpenXR_CompositionLayer_CompositionLayer.isLinear");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, isAutoFallbackActive) == 0x10f, "VIVE_OpenXR_CompositionLayer_CompositionLayer.isAutoFallbackActive");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, placeholderGenerated) == 0x110, "VIVE_OpenXR_CompositionLayer_CompositionLayer.placeholderGenerated");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, hmd) == 0x118, "VIVE_OpenXR_CompositionLayer_CompositionLayer.hmd");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, compositionLayerFeature) == 0x120, "VIVE_OpenXR_CompositionLayer_CompositionLayer.compositionLayerFeature");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, textureAcquired) == 0x128, "VIVE_OpenXR_CompositionLayer_CompositionLayer.textureAcquired");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, textureAcquiredOnce) == 0x129, "VIVE_OpenXR_CompositionLayer_CompositionLayer.textureAcquiredOnce");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, offset) == 0x12c, "VIVE_OpenXR_CompositionLayer_CompositionLayer.offset");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, extent) == 0x134, "VIVE_OpenXR_CompositionLayer_CompositionLayer.extent");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, rect) == 0x13c, "VIVE_OpenXR_CompositionLayer_CompositionLayer.rect");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, enabledColorScaleBiasInShader) == 0x14c, "VIVE_OpenXR_CompositionLayer_CompositionLayer.enabledColorScaleBiasInShader");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, CompositionLayerParamsColorScaleBias) == 0x150, "VIVE_OpenXR_CompositionLayer_CompositionLayer.CompositionLayerParamsColorScaleBias");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, OnDestroyCompositionLayerDelegate) == 0x180, "VIVE_OpenXR_CompositionLayer_CompositionLayer.OnDestroyCompositionLayerDelegate");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, inputSubsystems) == 0x188, "VIVE_OpenXR_CompositionLayer_CompositionLayer.inputSubsystems");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, CompositionLayerParamsQuad) == 0x190, "VIVE_OpenXR_CompositionLayer_CompositionLayer.CompositionLayerParamsQuad");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, quadSize) == 0x200, "VIVE_OpenXR_CompositionLayer_CompositionLayer.quadSize");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayer, CompositionLayerParamsCylinder) == 0x208, "VIVE_OpenXR_CompositionLayer_CompositionLayer.CompositionLayerParamsCylinder");
 
 }  // namespace pha::game

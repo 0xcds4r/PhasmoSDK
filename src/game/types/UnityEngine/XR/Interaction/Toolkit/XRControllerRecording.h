@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_XRControllerState_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRControllerRecording : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_XRControllerRecording : ::pha::game::UnityEngine_ScriptableObject {
     bool m_SelectActivatedInFirstFrame;  // 0x18
     bool m_ActivateActivatedInFirstFrame;  // 0x19
     bool m_FirstUIPressActivatedInFirstFrame;  // 0x1a
     uint8_t _pad_0x1b[0x5];
-    ::pha::game::System_Collections_Generic_List_XRControllerState_* m_Frames;  // 0x20
+    Il2CppObject* m_Frames;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.XRControllerRecording");
+        return klass;
+    }
+    Il2CppObject* get_frames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_frames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    double get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void SetFrameDependentData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFrameDependentData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddRecordingFrame(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRecordingFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddRecordingFrameNonAlloc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRecordingFrameNonAlloc", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitRecording() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitRecording", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SaveRecording() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveRecording", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddRecordingFrame(double a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRecordingFrame", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecording) == 0x28, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecording)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecording, m_SelectActivatedInFirstFrame) == 0x18, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecording.m_SelectActivatedInFirstFrame");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecording, m_ActivateActivatedInFirstFrame) == 0x19, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecording.m_ActivateActivatedInFirstFrame");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecording, m_FirstUIPressActivatedInFirstFrame) == 0x1a, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecording.m_FirstUIPressActivatedInFirstFrame");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecording, m_Frames) == 0x20, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecording.m_Frames");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Networking_UploadHandler : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Networking_UploadHandler : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Networking.UploadHandler");
+        return klass;
+    }
+    void ReleaseFromScripting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseFromScripting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_contentType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_contentType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetContentType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetContentType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalSetContentType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetContentType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void ReleaseFromScripting_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseFromScripting_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InternalSetContentType_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetContentType_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Networking_UploadHandler) == 0x18, "sizeof(UnityEngine_Networking_UploadHandler)");
+static_assert(offsetof(UnityEngine_Networking_UploadHandler, m_Ptr) == 0x10, "UnityEngine_Networking_UploadHandler.m_Ptr");
 
 }  // namespace pha::game

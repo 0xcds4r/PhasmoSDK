@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngineInternal/Input_NativeInputEvent.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_LowLevel_InputEvent {
-    ::pha::game::UnityEngineInternal_Input_NativeInputEvent m_Event;  // 0x0
+    Il2CppObject* m_Event;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.InputEvent");
+        return klass;
+    }
+    Il2CppObject* get_type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_type(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_type", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_sizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_sizeInBytes(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sizeInBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_eventId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_eventId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_eventId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_deviceId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_deviceId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_time() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_time", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_time(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_time", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_internalTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_internalTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_internalTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_internalTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_handled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_handled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_handled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_handled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool Equals(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_InputEvent) == 0x18, "sizeof(UnityEngine_InputSystem_LowLevel_InputEvent)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputEvent, m_Event) == 0x0, "UnityEngine_InputSystem_LowLevel_InputEvent.m_Event");
 
 }  // namespace pha::game

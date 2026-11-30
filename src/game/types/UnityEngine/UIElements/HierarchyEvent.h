@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_HierarchyEvent : ::pha::game::System_MulticastDelegate {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_HierarchyEvent : ::pha::game::System_MulticastDelegate {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.HierarchyEvent");
+        return klass;
+    }
+    void Invoke(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_HierarchyEvent) == 0x80, "sizeof(UnityEngine_UIElements_HierarchyEvent)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_CompareInfo;
-
-struct alignas(8) System_InvariantComparer : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Globalization_CompareInfo* m_compareInfo;  // 0x10
+#pragma pack(push, 1)
+struct System_InvariantComparer : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_compareInfo;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.InvariantComparer");
+        return klass;
+    }
+    int32_t Compare(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_InvariantComparer) == 0x18, "sizeof(System_InvariantComparer)");
+static_assert(offsetof(System_InvariantComparer, m_compareInfo) == 0x10, "System_InvariantComparer.m_compareInfo");
 
 }  // namespace pha::game

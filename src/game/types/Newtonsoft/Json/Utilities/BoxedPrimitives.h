@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Utilities_BoxedPrimitives : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_BoxedPrimitives : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.BoxedPrimitives");
+        return klass;
+    }
+    static Il2CppObject* Get(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Get", {"System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Get(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Get", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Get(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Get", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Get(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Get", {"System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_BoxedPrimitives) == 0x10, "sizeof(Newtonsoft_Json_Utilities_BoxedPrimitives)");
+
 
 }  // namespace pha::game

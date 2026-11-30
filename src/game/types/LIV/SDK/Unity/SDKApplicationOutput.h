@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) LIV_SDK_Unity_SDKApplicationOutput : ::pha::il2cpp::Il2CppObject {
-    uint64_t supportedFeatures;  // 0x10
-    ::pha::il2cpp::Il2CppString* engineName;  // 0x18
-    ::pha::il2cpp::Il2CppString* engineVersion;  // 0x20
-    ::pha::il2cpp::Il2CppString* applicationName;  // 0x28
-    ::pha::il2cpp::Il2CppString* applicationVersion;  // 0x30
-    ::pha::il2cpp::Il2CppString* xrDeviceName;  // 0x38
-    ::pha::il2cpp::Il2CppString* graphicsAPI;  // 0x40
-    ::pha::il2cpp::Il2CppString* sdkID;  // 0x48
-    ::pha::il2cpp::Il2CppString* sdkVersion;  // 0x50
+#pragma pack(push, 1)
+struct LIV_SDK_Unity_SDKApplicationOutput {
+    Il2CppObject* supportedFeatures;  // 0x0
+    Il2CppString* engineName;  // 0x8
+    Il2CppString* engineVersion;  // 0x10
+    Il2CppString* applicationName;  // 0x18
+    Il2CppString* applicationVersion;  // 0x20
+    Il2CppString* xrDeviceName;  // 0x28
+    Il2CppString* graphicsAPI;  // 0x30
+    Il2CppString* sdkID;  // 0x38
+    Il2CppString* sdkVersion;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKApplicationOutput");
+        return klass;
+    }
+    static Il2CppObject* get_empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKApplicationOutput) == 0x58, "sizeof(LIV_SDK_Unity_SDKApplicationOutput)");
+static_assert(offsetof(LIV_SDK_Unity_SDKApplicationOutput, supportedFeatures) == 0x0, "LIV_SDK_Unity_SDKApplicationOutput.supportedFeatures");
+static_assert(offsetof(LIV_SDK_Unity_SDKApplicationOutput, engineName) == 0x8, "LIV_SDK_Unity_SDKApplicationOutput.engineName");
+static_assert(offsetof(LIV_SDK_Unity_SDKApplicationOutput, engineVersion) == 0x10, "LIV_SDK_Unity_SDKApplicationOutput.engineVersion");
+static_assert(offsetof(LIV_SDK_Unity_SDKApplicationOutput, applicationName) == 0x18, "LIV_SDK_Unity_SDKApplicationOutput.applicationName");
+static_assert(offsetof(LIV_SDK_Unity_SDKApplicationOutput, applicationVersion) == 0x20, "LIV_SDK_Unity_SDKApplicationOutput.applicationVersion");
+static_assert(offsetof(LIV_SDK_Unity_SDKApplicationOutput, xrDeviceName) == 0x28, "LIV_SDK_Unity_SDKApplicationOutput.xrDeviceName");
+static_assert(offsetof(LIV_SDK_Unity_SDKApplicationOutput, graphicsAPI) == 0x30, "LIV_SDK_Unity_SDKApplicationOutput.graphicsAPI");
+static_assert(offsetof(LIV_SDK_Unity_SDKApplicationOutput, sdkID) == 0x38, "LIV_SDK_Unity_SDKApplicationOutput.sdkID");
+static_assert(offsetof(LIV_SDK_Unity_SDKApplicationOutput, sdkVersion) == 0x40, "LIV_SDK_Unity_SDKApplicationOutput.sdkVersion");
 
 }  // namespace pha::game

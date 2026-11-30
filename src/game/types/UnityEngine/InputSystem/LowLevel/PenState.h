@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_LowLevel_PenState : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector2 position;  // 0x10
-    ::pha::unity::Vector2 delta;  // 0x18
-    ::pha::unity::Vector2 tilt;  // 0x20
-    float pressure;  // 0x28
-    float twist;  // 0x2c
-    uint16_t buttons;  // 0x30
-    uint16_t displayIndex;  // 0x32
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_PenState {
+    Il2CppObject* position;  // 0x0
+    Il2CppObject* delta;  // 0x8
+    Il2CppObject* tilt;  // 0x10
+    float pressure;  // 0x18
+    float twist;  // 0x1c
+    uint16_t buttons;  // 0x20
+    uint16_t displayIndex;  // 0x22
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.PenState");
+        return klass;
+    }
+    static Il2CppObject* get_Format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* WithButton(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithButton", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_PenState) == 0x38, "sizeof(UnityEngine_InputSystem_LowLevel_PenState)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PenState, position) == 0x0, "UnityEngine_InputSystem_LowLevel_PenState.position");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PenState, delta) == 0x8, "UnityEngine_InputSystem_LowLevel_PenState.delta");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PenState, tilt) == 0x10, "UnityEngine_InputSystem_LowLevel_PenState.tilt");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PenState, pressure) == 0x18, "UnityEngine_InputSystem_LowLevel_PenState.pressure");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PenState, twist) == 0x1c, "UnityEngine_InputSystem_LowLevel_PenState.twist");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PenState, buttons) == 0x20, "UnityEngine_InputSystem_LowLevel_PenState.buttons");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_PenState, displayIndex) == 0x22, "UnityEngine_InputSystem_LowLevel_PenState.displayIndex");
 
 }  // namespace pha::game

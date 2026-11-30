@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ReflectionProbe;
-
-struct alignas(8) UnityEngine_AzureSky_AzureEnvironmentController : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_ReflectionProbe* reflectionProbe;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureEnvironmentController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* reflectionProbe;  // 0x20
     float environmentIntensity;  // 0x28
-    ::pha::unity::Color environmentAmbientColor;  // 0x2c
-    ::pha::unity::Color environmentEquatorColor;  // 0x3c
-    ::pha::unity::Color environmentGroundColor;  // 0x4c
-    uint8_t _tail_0x5c[0x4];
+    Il2CppObject* environmentAmbientColor;  // 0x2c
+    uint8_t _pad_0x34[0x8];
+    Il2CppObject* environmentEquatorColor;  // 0x3c
+    uint8_t _pad_0x44[0x8];
+    Il2CppObject* environmentGroundColor;  // 0x4c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureEnvironmentController");
+        return klass;
+    }
+    void UpdateRenderSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRenderSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateReflectionProbe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateReflectionProbe", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureEnvironmentController) == 0x60, "sizeof(UnityEngine_AzureSky_AzureEnvironmentController)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEnvironmentController, reflectionProbe) == 0x20, "UnityEngine_AzureSky_AzureEnvironmentController.reflectionProbe");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEnvironmentController, environmentIntensity) == 0x28, "UnityEngine_AzureSky_AzureEnvironmentController.environmentIntensity");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEnvironmentController, environmentAmbientColor) == 0x2c, "UnityEngine_AzureSky_AzureEnvironmentController.environmentAmbientColor");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEnvironmentController, environmentEquatorColor) == 0x3c, "UnityEngine_AzureSky_AzureEnvironmentController.environmentEquatorColor");
+static_assert(offsetof(UnityEngine_AzureSky_AzureEnvironmentController, environmentGroundColor) == 0x4c, "UnityEngine_AzureSky_AzureEnvironmentController.environmentGroundColor");
 
 }  // namespace pha::game

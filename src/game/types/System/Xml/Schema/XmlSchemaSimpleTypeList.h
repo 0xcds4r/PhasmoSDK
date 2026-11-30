@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaSimpleType;
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaSimpleTypeList : ::pha::game::System_Xml_Schema_XmlSchemaSimpleTypeContent {
-    ::pha::game::System_Xml_XmlQualifiedName* itemTypeName;  // 0x50
-    ::pha::game::System_Xml_Schema_XmlSchemaSimpleType* itemType;  // 0x58
-    ::pha::game::System_Xml_Schema_XmlSchemaSimpleType* baseItemType;  // 0x60
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaSimpleTypeList : ::pha::game::System_Xml_Schema_XmlSchemaSimpleTypeContent {
+    Il2CppObject* itemTypeName;  // 0x50
+    Il2CppObject* itemType;  // 0x58
+    Il2CppObject* baseItemType;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaSimpleTypeList");
+        return klass;
+    }
+    Il2CppObject* get_ItemTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ItemTypeName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ItemTypeName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ItemType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ItemType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ItemType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_BaseItemType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseItemType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_BaseItemType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BaseItemType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaSimpleTypeList) == 0x68, "sizeof(System_Xml_Schema_XmlSchemaSimpleTypeList)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSimpleTypeList, itemTypeName) == 0x50, "System_Xml_Schema_XmlSchemaSimpleTypeList.itemTypeName");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSimpleTypeList, itemType) == 0x58, "System_Xml_Schema_XmlSchemaSimpleTypeList.itemType");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSimpleTypeList, baseItemType) == 0x60, "System_Xml_Schema_XmlSchemaSimpleTypeList.baseItemType");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass_PassData;
+struct DrawScreenSpaceUIPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass_PassData* m_PassData;  // 0xe0
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_ColorTarget;  // 0xe8
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_DepthTarget;  // 0xf0
-    bool m_RenderOffscreen;  // 0xf8
-    uint8_t _tail_0xf9[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    ::pha::game::DrawScreenSpaceUIPass_PassData* m_PassData;  // 0xb8
+    Il2CppObject* m_ColorTarget;  // 0xc0
+    Il2CppObject* m_DepthTarget;  // 0xc8
+    bool m_RenderOffscreen;  // 0xd0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DrawScreenSpaceUIPass");
+        return klass;
+    }
+    static void ConfigureColorDescriptor(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureColorDescriptor", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ConfigureDepthDescriptor(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureDepthDescriptor", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Setup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnCameraSetup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RenderOffscreen(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderOffscreen", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void RenderOverlay(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderOverlay", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    uint8_t _tail_0xd1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass) == 0x100, "sizeof(UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass, m_PassData) == 0xb8, "UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass.m_PassData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass, m_ColorTarget) == 0xc0, "UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass.m_ColorTarget");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass, m_DepthTarget) == 0xc8, "UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass.m_DepthTarget");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass, m_RenderOffscreen) == 0xd0, "UnityEngine_Rendering_Universal_DrawScreenSpaceUIPass.m_RenderOffscreen");
 
 }  // namespace pha::game

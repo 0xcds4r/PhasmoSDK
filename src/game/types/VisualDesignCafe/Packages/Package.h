@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/ScriptableObject.h"
-#include "game/types/VisualDesignCafe/Packages/Version.h"
 
 namespace pha::game {
 
@@ -30,19 +30,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VisualDesignCafe_Packages_Package : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::il2cpp::Il2CppString* _displayName;  // 0x18
-    ::pha::il2cpp::Il2CppString* _description;  // 0x20
-    ::pha::game::VisualDesignCafe_Packages_Version _version;  // 0x28
+#pragma pack(push, 1)
+struct VisualDesignCafe_Packages_Package : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppString* _displayName;  // 0x18
+    Il2CppString* _description;  // 0x20
+    Il2CppObject* _version;  // 0x28
+    uint8_t _pad_0x30[0x10];
     bool _downloadInBackground;  // 0x40
     uint8_t _pad_0x41[0x3];
     int32_t _priority;  // 0x44
-    ::pha::il2cpp::Il2CppString* _documentationUrl;  // 0x48
-    ::pha::il2cpp::Il2CppString* _demoScene;  // 0x50
+    Il2CppString* _documentationUrl;  // 0x48
+    Il2CppString* _demoScene;  // 0x50
     bool _pingAsset;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Packages.Package");
+        return klass;
+    }
+    Il2CppString* get_DisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisplayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_DownloadInBackground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DownloadInBackground", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_Priority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Priority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_DocumentationUrl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DocumentationUrl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DemoScene() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DemoScene", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_Ping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Ping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Description() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Description", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x59[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Packages_Package) == 0x60, "sizeof(VisualDesignCafe_Packages_Package)");
+static_assert(offsetof(VisualDesignCafe_Packages_Package, _displayName) == 0x18, "VisualDesignCafe_Packages_Package._displayName");
+static_assert(offsetof(VisualDesignCafe_Packages_Package, _description) == 0x20, "VisualDesignCafe_Packages_Package._description");
+static_assert(offsetof(VisualDesignCafe_Packages_Package, _version) == 0x28, "VisualDesignCafe_Packages_Package._version");
+static_assert(offsetof(VisualDesignCafe_Packages_Package, _downloadInBackground) == 0x40, "VisualDesignCafe_Packages_Package._downloadInBackground");
+static_assert(offsetof(VisualDesignCafe_Packages_Package, _priority) == 0x44, "VisualDesignCafe_Packages_Package._priority");
+static_assert(offsetof(VisualDesignCafe_Packages_Package, _documentationUrl) == 0x48, "VisualDesignCafe_Packages_Package._documentationUrl");
+static_assert(offsetof(VisualDesignCafe_Packages_Package, _demoScene) == 0x50, "VisualDesignCafe_Packages_Package._demoScene");
+static_assert(offsetof(VisualDesignCafe_Packages_Package, _pingAsset) == 0x58, "VisualDesignCafe_Packages_Package._pingAsset");
 
 }  // namespace pha::game

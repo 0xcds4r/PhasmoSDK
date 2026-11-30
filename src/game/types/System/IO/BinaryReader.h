@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,230 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
-struct System_Text_Decoder;
+struct Stream;
 
-struct alignas(8) System_IO_BinaryReader : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_Stream* m_stream;  // 0x10
-    Il2CppArray<uint8_t>* m_buffer;  // 0x18
-    ::pha::game::System_Text_Decoder* m_decoder;  // 0x20
-    Il2CppArray<uint8_t>* m_charBytes;  // 0x28
-    Il2CppArray<char16_t>* m_singleChar;  // 0x30
-    Il2CppArray<char16_t>* m_charBuffer;  // 0x38
+#pragma pack(push, 1)
+struct System_IO_BinaryReader : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::Stream* m_stream;  // 0x10
+    uint8_t m_buffer;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    Il2CppObject* m_decoder;  // 0x20
+    uint8_t m_charBytes;  // 0x28
+    uint8_t _pad_0x29[0x7];
+    char16_t m_singleChar;  // 0x30
+    uint8_t _pad_0x32[0x6];
+    char16_t m_charBuffer;  // 0x38
+    uint8_t _pad_0x3a[0x6];
     int32_t m_maxCharsSize;  // 0x40
     bool m_2BytesPerChar;  // 0x44
     bool m_isMemoryStream;  // 0x45
     bool m_leaveOpen;  // 0x46
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.BinaryReader");
+        return klass;
+    }
+    ::pha::game::Stream* get_BaseStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t PeekChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PeekChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Read() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool ReadBoolean() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBoolean", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t ReadByte() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadByte", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    int8_t ReadSByte() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSByte", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int8_t>(this);
+    }
+    char16_t ReadChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    int16_t ReadInt16() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInt16", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int16_t>(this);
+    }
+    uint16_t ReadUInt16() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUInt16", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint16_t>(this);
+    }
+    int32_t ReadInt32() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInt32", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint32_t ReadUInt32() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUInt32", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    int64_t ReadInt64() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInt64", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    uint64_t ReadUInt64() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUInt64", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this);
+    }
+    float ReadSingle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSingle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    double ReadDouble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadDouble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    Il2CppObject* ReadDecimal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadDecimal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ReadString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t InternalReadChars(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalReadChars", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t InternalReadOneChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalReadOneChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    char16_t ReadChars(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadChars", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    int32_t Read(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    uint8_t ReadBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    void FillBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t Read7BitEncodedInt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read7BitEncodedInt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x47[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_BinaryReader) == 0x48, "sizeof(System_IO_BinaryReader)");
+static_assert(offsetof(System_IO_BinaryReader, m_stream) == 0x10, "System_IO_BinaryReader.m_stream");
+static_assert(offsetof(System_IO_BinaryReader, m_buffer) == 0x18, "System_IO_BinaryReader.m_buffer");
+static_assert(offsetof(System_IO_BinaryReader, m_decoder) == 0x20, "System_IO_BinaryReader.m_decoder");
+static_assert(offsetof(System_IO_BinaryReader, m_charBytes) == 0x28, "System_IO_BinaryReader.m_charBytes");
+static_assert(offsetof(System_IO_BinaryReader, m_singleChar) == 0x30, "System_IO_BinaryReader.m_singleChar");
+static_assert(offsetof(System_IO_BinaryReader, m_charBuffer) == 0x38, "System_IO_BinaryReader.m_charBuffer");
+static_assert(offsetof(System_IO_BinaryReader, m_maxCharsSize) == 0x40, "System_IO_BinaryReader.m_maxCharsSize");
+static_assert(offsetof(System_IO_BinaryReader, m_2BytesPerChar) == 0x44, "System_IO_BinaryReader.m_2BytesPerChar");
+static_assert(offsetof(System_IO_BinaryReader, m_isMemoryStream) == 0x45, "System_IO_BinaryReader.m_isMemoryStream");
+static_assert(offsetof(System_IO_BinaryReader, m_leaveOpen) == 0x46, "System_IO_BinaryReader.m_leaveOpen");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_InteriorNode : ::pha::game::System_Xml_Schema_SyntaxTreeNode {
-    ::pha::game::System_Xml_Schema_SyntaxTreeNode* leftChild;  // 0x10
-    ::pha::game::System_Xml_Schema_SyntaxTreeNode* rightChild;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_Schema_InteriorNode : ::pha::game::System_Xml_Schema_SyntaxTreeNode {
+    Il2CppObject* leftChild;  // 0x10
+    Il2CppObject* rightChild;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.InteriorNode");
+        return klass;
+    }
+    Il2CppObject* get_LeftChild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LeftChild", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LeftChild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LeftChild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RightChild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RightChild", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_RightChild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RightChild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExpandTreeNoRecursive(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandTreeNoRecursive", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ExpandTree(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandTree", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_InteriorNode) == 0x20, "sizeof(System_Xml_Schema_InteriorNode)");
+static_assert(offsetof(System_Xml_Schema_InteriorNode, leftChild) == 0x10, "System_Xml_Schema_InteriorNode.leftChild");
+static_assert(offsetof(System_Xml_Schema_InteriorNode, rightChild) == 0x18, "System_Xml_Schema_InteriorNode.rightChild");
 
 }  // namespace pha::game

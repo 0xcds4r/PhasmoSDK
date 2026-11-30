@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_Messaging_CADMethodCallMessage : ::pha::game::System_Runtime_Remoting_Messaging_CADMessageBase {
-    ::pha::il2cpp::Il2CppString* _uri;  // 0x38
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_CADMethodCallMessage : ::pha::game::System_Runtime_Remoting_Messaging_CADMessageBase {
+    Il2CppString* _uri;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.CADMethodCallMessage");
+        return klass;
+    }
+    Il2CppString* get_Uri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Uri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* GetArguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetArgs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArgs", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_PropertiesCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PropertiesCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_CADMethodCallMessage) == 0x40, "sizeof(System_Runtime_Remoting_Messaging_CADMethodCallMessage)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_CADMethodCallMessage, _uri) == 0x38, "System_Runtime_Remoting_Messaging_CADMethodCallMessage._uri");
 
 }  // namespace pha::game

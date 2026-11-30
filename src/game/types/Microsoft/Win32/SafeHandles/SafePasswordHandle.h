@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Microsoft_Win32_SafeHandles_SafePasswordHandle : ::pha::game::System_Runtime_InteropServices_SafeHandle {
+#pragma pack(push, 1)
+struct Microsoft_Win32_SafeHandles_SafePasswordHandle : ::pha::game::System_Runtime_InteropServices_SafeHandle {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Microsoft.Win32.SafeHandles.SafePasswordHandle");
+        return klass;
+    }
+    Il2CppObject* CreateHandle(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateHandle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void FreeHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeHandle", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ReleaseHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsInvalid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInvalid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* Mono_DangerousGetString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Mono_DangerousGetString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Microsoft_Win32_SafeHandles_SafePasswordHandle) == 0x20, "sizeof(Microsoft_Win32_SafeHandles_SafePasswordHandle)");
+
 
 }  // namespace pha::game

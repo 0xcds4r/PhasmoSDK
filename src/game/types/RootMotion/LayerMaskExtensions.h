@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_LayerMaskExtensions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct RootMotion_LayerMaskExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.LayerMaskExtensions");
+        return klass;
+    }
+    static bool Contains(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* Create(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Create", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Create(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Create", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* NamesToMask(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NamesToMask", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* LayerNumbersToMask(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayerNumbersToMask", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Inverse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Inverse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* AddToMask(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToMask", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* RemoveFromMask(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromMask", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppString* MaskToNames(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaskToNames", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t MaskToNumbers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaskToNumbers", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* MaskToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaskToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* MaskToString(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaskToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_LayerMaskExtensions) == 0x10, "sizeof(RootMotion_LayerMaskExtensions)");
+
 
 }  // namespace pha::game

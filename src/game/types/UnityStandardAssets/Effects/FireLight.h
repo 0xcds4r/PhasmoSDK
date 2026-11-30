@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Light;
-
-struct alignas(8) UnityStandardAssets_Effects_FireLight : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityStandardAssets_Effects_FireLight : ::pha::unity::MonoBehaviour {
     float m_Rnd;  // 0x20
     bool m_Burning;  // 0x24
     uint8_t _pad_0x25[0x3];
-    ::pha::game::UnityEngine_Light* m_Light;  // 0x28
+    Il2CppObject* m_Light;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Effects.FireLight");
+        return klass;
+    }
+    void Extinguish() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Extinguish", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Effects_FireLight) == 0x30, "sizeof(UnityStandardAssets_Effects_FireLight)");
+static_assert(offsetof(UnityStandardAssets_Effects_FireLight, m_Rnd) == 0x20, "UnityStandardAssets_Effects_FireLight.m_Rnd");
+static_assert(offsetof(UnityStandardAssets_Effects_FireLight, m_Burning) == 0x24, "UnityStandardAssets_Effects_FireLight.m_Burning");
+static_assert(offsetof(UnityStandardAssets_Effects_FireLight, m_Light) == 0x28, "UnityStandardAssets_Effects_FireLight.m_Light");
 
 }  // namespace pha::game

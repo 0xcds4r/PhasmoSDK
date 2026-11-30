@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,142 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_int_;
-struct System_Collections_Generic_List_TMP_Text_;
-
-struct alignas(8) TMPro_TMP_UpdateManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_HashSet_int_* m_LayoutQueueLookup;  // 0x10
-    ::pha::game::System_Collections_Generic_List_TMP_Text_* m_LayoutRebuildQueue;  // 0x18
-    ::pha::game::System_Collections_Generic_HashSet_int_* m_GraphicQueueLookup;  // 0x20
-    ::pha::game::System_Collections_Generic_List_TMP_Text_* m_GraphicRebuildQueue;  // 0x28
-    ::pha::game::System_Collections_Generic_HashSet_int_* m_InternalUpdateLookup;  // 0x30
-    ::pha::game::System_Collections_Generic_List_TMP_Text_* m_InternalUpdateQueue;  // 0x38
-    ::pha::game::System_Collections_Generic_HashSet_int_* m_CullingUpdateLookup;  // 0x40
-    ::pha::game::System_Collections_Generic_List_TMP_Text_* m_CullingUpdateQueue;  // 0x48
+#pragma pack(push, 1)
+struct TMPro_TMP_UpdateManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_LayoutQueueLookup;  // 0x10
+    Il2CppObject* m_LayoutRebuildQueue;  // 0x18
+    Il2CppObject* m_GraphicQueueLookup;  // 0x20
+    Il2CppObject* m_GraphicRebuildQueue;  // 0x28
+    Il2CppObject* m_InternalUpdateLookup;  // 0x30
+    Il2CppObject* m_InternalUpdateQueue;  // 0x38
+    Il2CppObject* m_CullingUpdateLookup;  // 0x40
+    Il2CppObject* m_CullingUpdateQueue;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_UpdateManager");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void RegisterTextObjectForUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterTextObjectForUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void InternalRegisterTextObjectForUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRegisterTextObjectForUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void RegisterTextElementForLayoutRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterTextElementForLayoutRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void InternalRegisterTextElementForLayoutRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRegisterTextElementForLayoutRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void RegisterTextElementForGraphicRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterTextElementForGraphicRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void InternalRegisterTextElementForGraphicRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRegisterTextElementForGraphicRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void RegisterTextElementForCullingUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterTextElementForCullingUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void InternalRegisterTextElementForCullingUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRegisterTextElementForCullingUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCameraPreCull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraPreCull", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoRebuilds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoRebuilds", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void UnRegisterTextObjectForUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnRegisterTextObjectForUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UnRegisterTextElementForRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnRegisterTextElementForRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void InternalUnRegisterTextElementForGraphicRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalUnRegisterTextElementForGraphicRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalUnRegisterTextElementForLayoutRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalUnRegisterTextElementForLayoutRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalUnRegisterTextObjectForUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalUnRegisterTextObjectForUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_UpdateManager) == 0x50, "sizeof(TMPro_TMP_UpdateManager)");
+static_assert(offsetof(TMPro_TMP_UpdateManager, m_LayoutQueueLookup) == 0x10, "TMPro_TMP_UpdateManager.m_LayoutQueueLookup");
+static_assert(offsetof(TMPro_TMP_UpdateManager, m_LayoutRebuildQueue) == 0x18, "TMPro_TMP_UpdateManager.m_LayoutRebuildQueue");
+static_assert(offsetof(TMPro_TMP_UpdateManager, m_GraphicQueueLookup) == 0x20, "TMPro_TMP_UpdateManager.m_GraphicQueueLookup");
+static_assert(offsetof(TMPro_TMP_UpdateManager, m_GraphicRebuildQueue) == 0x28, "TMPro_TMP_UpdateManager.m_GraphicRebuildQueue");
+static_assert(offsetof(TMPro_TMP_UpdateManager, m_InternalUpdateLookup) == 0x30, "TMPro_TMP_UpdateManager.m_InternalUpdateLookup");
+static_assert(offsetof(TMPro_TMP_UpdateManager, m_InternalUpdateQueue) == 0x38, "TMPro_TMP_UpdateManager.m_InternalUpdateQueue");
+static_assert(offsetof(TMPro_TMP_UpdateManager, m_CullingUpdateLookup) == 0x40, "TMPro_TMP_UpdateManager.m_CullingUpdateLookup");
+static_assert(offsetof(TMPro_TMP_UpdateManager, m_CullingUpdateQueue) == 0x48, "TMPro_TMP_UpdateManager.m_CullingUpdateQueue");
 
 }  // namespace pha::game

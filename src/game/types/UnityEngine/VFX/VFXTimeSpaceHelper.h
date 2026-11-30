@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_VFX_VFXTimeSpaceHelper : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VFXTimeSpaceHelper : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VFXTimeSpaceHelper");
+        return klass;
+    }
+    static Il2CppObject* GetEventNormalizedSpace(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventNormalizedSpace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CollectClipEvents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollectClipEvents", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetEventNormalizedSpace(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventNormalizedSpace", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetEventNormalizedSpace(Il2CppObject* a0, Il2CppObject* a1, double a2, double a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventNormalizedSpace", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static double GetTimeInSpace(Il2CppObject* a0, double a1, Il2CppObject* a2, double a3, double a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTimeInSpace", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VFXTimeSpaceHelper) == 0x10, "sizeof(UnityEngine_VFX_VFXTimeSpaceHelper)");
+
 
 }  // namespace pha::game

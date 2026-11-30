@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_PositionInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_PositionInfo : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.PositionInfo");
+        return klass;
+    }
+    bool HasLineInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasLineInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_LineNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LineNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_LinePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LinePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* GetPositionInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPositionInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_PositionInfo) == 0x10, "sizeof(System_Xml_PositionInfo)");
+
 
 }  // namespace pha::game

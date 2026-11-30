@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LoadingController : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* pcLoadingCanvas;  // 0x20
-    ::pha::unity::GameObject* pcLoadingFadeToBlack;  // 0x28
+    Il2CppObject* pcLoadingCanvas;  // 0x20
+    Il2CppObject* pcLoadingFadeToBlack;  // 0x28
     bool canLoadScene;  // 0x30
+    uint8_t _pad_0x31[0x3];
+    Il2CppObject* field_34;  // 0x34
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LoadingController");
         return klass;
     }
-    static ::pha::game::LoadingController* GetStatic_Instance() {
-        return StaticClass().GetStaticField<::pha::game::LoadingController*>("Instance");
+    Il2CppObject* PrepareLevelLoad(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareLevelLoad", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -52,26 +60,20 @@ struct LoadingController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1, a2, a3);
     }
-    Il2CppObject* LoadSceneAtEndOfFrame(bool a0, int32_t a1, Il2CppString* a2, bool a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadSceneAtEndOfFrame", 4);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+        method.Invoke<void>(this);
     }
-    Il2CppObject* PrepareLevelLoad(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PrepareLevelLoad", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    uint8_t _tail_0x31[0x7];
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LoadingController, pcLoadingCanvas) == 0x20, "LoadingController.pcLoadingCanvas");
 static_assert(offsetof(LoadingController, pcLoadingFadeToBlack) == 0x28, "LoadingController.pcLoadingFadeToBlack");
 static_assert(offsetof(LoadingController, canLoadScene) == 0x30, "LoadingController.canLoadScene");
-static_assert(sizeof(LoadingController) == 0x38, "sizeof(LoadingController)");
+static_assert(offsetof(LoadingController, field_34) == 0x34, "LoadingController.field_34");
 
 }  // namespace pha::game

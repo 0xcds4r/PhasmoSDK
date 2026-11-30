@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-
-struct alignas(8) GameAnalyticsSDK_Net_TimedBlock : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_DateTime deadline;  // 0x10
-    ::pha::game::System_Action* block;  // 0x18
-    ::pha::il2cpp::Il2CppString* blockName;  // 0x20
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Net_TimedBlock : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* deadline;  // 0x10
+    Il2CppObject* block;  // 0x18
+    Il2CppString* blockName;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Net.TimedBlock");
+        return klass;
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Net_TimedBlock) == 0x28, "sizeof(GameAnalyticsSDK_Net_TimedBlock)");
+static_assert(offsetof(GameAnalyticsSDK_Net_TimedBlock, deadline) == 0x10, "GameAnalyticsSDK_Net_TimedBlock.deadline");
+static_assert(offsetof(GameAnalyticsSDK_Net_TimedBlock, block) == 0x18, "GameAnalyticsSDK_Net_TimedBlock.block");
+static_assert(offsetof(GameAnalyticsSDK_Net_TimedBlock, blockName) == 0x20, "GameAnalyticsSDK_Net_TimedBlock.blockName");
 
 }  // namespace pha::game

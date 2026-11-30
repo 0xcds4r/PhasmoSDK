@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,207 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_TextCore_Text_LineInfo;
-struct UnityEngine_TextCore_Text_LinkInfo;
-struct UnityEngine_TextCore_Text_MeshInfo;
-struct UnityEngine_TextCore_Text_PageInfo;
-struct UnityEngine_TextCore_Text_TextElementInfo;
-struct UnityEngine_TextCore_Text_WordInfo;
-
-struct alignas(8) UnityEngine_TextCore_Text_TextInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_TextInfo : ::pha::il2cpp::Il2CppObject {
     int32_t characterCount;  // 0x10
     int32_t spriteCount;  // 0x14
     int32_t spaceCount;  // 0x18
     int32_t wordCount;  // 0x1c
     int32_t linkCount;  // 0x20
     int32_t lineCount;  // 0x24
-    int32_t pageCount;  // 0x28
-    int32_t materialCount;  // 0x2c
-    Il2CppArray<::pha::game::UnityEngine_TextCore_Text_TextElementInfo*>* textElementInfo;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_TextCore_Text_WordInfo*>* wordInfo;  // 0x38
-    Il2CppArray<::pha::game::UnityEngine_TextCore_Text_LinkInfo*>* linkInfo;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_TextCore_Text_LineInfo*>* lineInfo;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_TextCore_Text_PageInfo*>* pageInfo;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_TextCore_Text_MeshInfo*>* meshInfo;  // 0x58
-    bool isDirty;  // 0x60
-    bool hasMultipleColors;  // 0x61
-    uint8_t _tail_0x62[0x6];
+    int32_t materialCount;  // 0x28
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* textElementInfo;  // 0x30
+    Il2CppObject* wordInfo;  // 0x38
+    Il2CppObject* linkInfo;  // 0x40
+    Il2CppObject* lineInfo;  // 0x48
+    Il2CppObject* meshInfo;  // 0x50
+    double lastTimeInCache;  // 0x58
+    Il2CppObject* removedFromCache;  // 0x60
+    bool hasMultipleColors;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextInfo");
+        return klass;
+    }
+    void RemoveFromCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearMeshInfo(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearMeshInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearLineInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearLineInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetCursorPositionFromStringIndexUsingCharacterHeight(int32_t a0, Il2CppObject* a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCursorPositionFromStringIndexUsingCharacterHeight", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetCursorPositionFromStringIndexUsingLineHeight(int32_t a0, Il2CppObject* a1, float a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCursorPositionFromStringIndexUsingLineHeight", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t GetCursorIndexFromPosition(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCursorIndexFromPosition", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t LineDownCharacterPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LineDownCharacterPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t LineUpCharacterPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LineUpCharacterPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t FindNearestLine(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNearestLine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t FindNearestCharacterOnLine(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNearestCharacterOnLine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t FindIntersectingLink(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindIntersectingLink", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t GetCorrespondingStringIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCorrespondingStringIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetLineInfoFromCharacterIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLineInfoFromCharacterIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool PointIntersectRectangle(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PointIntersectRectangle", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static float DistanceToLine(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DistanceToLine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    int32_t GetLineNumber(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLineNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    float GetLineHeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLineHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetLineHeightFromCharacterIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLineHeightFromCharacterIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetCharacterHeightFromIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacterHeightFromIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppString* Substring(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Substring", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    int32_t IndexOf(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t LastIndexOf(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOf", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    uint8_t _tail_0x69[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextInfo) == 0x68, "sizeof(UnityEngine_TextCore_Text_TextInfo)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, characterCount) == 0x10, "UnityEngine_TextCore_Text_TextInfo.characterCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, spriteCount) == 0x14, "UnityEngine_TextCore_Text_TextInfo.spriteCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, spaceCount) == 0x18, "UnityEngine_TextCore_Text_TextInfo.spaceCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, wordCount) == 0x1c, "UnityEngine_TextCore_Text_TextInfo.wordCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, linkCount) == 0x20, "UnityEngine_TextCore_Text_TextInfo.linkCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, lineCount) == 0x24, "UnityEngine_TextCore_Text_TextInfo.lineCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, materialCount) == 0x28, "UnityEngine_TextCore_Text_TextInfo.materialCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, textElementInfo) == 0x30, "UnityEngine_TextCore_Text_TextInfo.textElementInfo");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, wordInfo) == 0x38, "UnityEngine_TextCore_Text_TextInfo.wordInfo");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, linkInfo) == 0x40, "UnityEngine_TextCore_Text_TextInfo.linkInfo");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, lineInfo) == 0x48, "UnityEngine_TextCore_Text_TextInfo.lineInfo");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, meshInfo) == 0x50, "UnityEngine_TextCore_Text_TextInfo.meshInfo");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, lastTimeInCache) == 0x58, "UnityEngine_TextCore_Text_TextInfo.lastTimeInCache");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, removedFromCache) == 0x60, "UnityEngine_TextCore_Text_TextInfo.removedFromCache");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextInfo, hasMultipleColors) == 0x68, "UnityEngine_TextCore_Text_TextInfo.hasMultipleColors");
 
 }  // namespace pha::game

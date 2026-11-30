@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ES3Internal_ES3PlayerPrefsStream : ::pha::game::System_IO_MemoryStream {
-    ::pha::il2cpp::Il2CppString* path;  // 0x50
+#pragma pack(push, 1)
+struct ES3Internal_ES3PlayerPrefsStream : ::pha::game::System_IO_MemoryStream {
+    Il2CppString* path;  // 0x50
     bool append;  // 0x58
     bool isWriteStream;  // 0x59
     bool isDisposed;  // 0x5a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.ES3PlayerPrefsStream");
+        return klass;
+    }
+    static uint8_t GetData(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x5b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Internal_ES3PlayerPrefsStream) == 0x60, "sizeof(ES3Internal_ES3PlayerPrefsStream)");
+static_assert(offsetof(ES3Internal_ES3PlayerPrefsStream, path) == 0x50, "ES3Internal_ES3PlayerPrefsStream.path");
+static_assert(offsetof(ES3Internal_ES3PlayerPrefsStream, append) == 0x58, "ES3Internal_ES3PlayerPrefsStream.append");
+static_assert(offsetof(ES3Internal_ES3PlayerPrefsStream, isWriteStream) == 0x59, "ES3Internal_ES3PlayerPrefsStream.isWriteStream");
+static_assert(offsetof(ES3Internal_ES3PlayerPrefsStream, isDisposed) == 0x5a, "ES3Internal_ES3PlayerPrefsStream.isDisposed");
 
 }  // namespace pha::game

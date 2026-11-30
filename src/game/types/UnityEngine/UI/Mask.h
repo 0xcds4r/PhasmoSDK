@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,19 +28,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_RectTransform;
-struct UnityEngine_UI_Graphic;
-
-struct alignas(8) UnityEngine_UI_Mask : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
-    ::pha::game::UnityEngine_RectTransform* m_RectTransform;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UI_Mask : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* m_RectTransform;  // 0x20
     bool m_ShowMaskGraphic;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::UnityEngine_UI_Graphic* m_Graphic;  // 0x30
-    ::pha::game::UnityEngine_Material* m_MaskMaterial;  // 0x38
-    ::pha::game::UnityEngine_Material* m_UnmaskMaterial;  // 0x40
+    Il2CppObject* m_Graphic;  // 0x30
+    Il2CppObject* m_MaskMaterial;  // 0x38
+    Il2CppObject* m_UnmaskMaterial;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.Mask");
+        return klass;
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_showMaskGraphic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showMaskGraphic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_showMaskGraphic(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_showMaskGraphic", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_graphic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool MaskEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaskEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnSiblingGraphicEnabledDisabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSiblingGraphicEnabledDisabled", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsRaycastLocationValid(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRaycastLocationValid", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetModifiedMaterial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetModifiedMaterial", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_Mask) == 0x48, "sizeof(UnityEngine_UI_Mask)");
+static_assert(offsetof(UnityEngine_UI_Mask, m_RectTransform) == 0x20, "UnityEngine_UI_Mask.m_RectTransform");
+static_assert(offsetof(UnityEngine_UI_Mask, m_ShowMaskGraphic) == 0x28, "UnityEngine_UI_Mask.m_ShowMaskGraphic");
+static_assert(offsetof(UnityEngine_UI_Mask, m_Graphic) == 0x30, "UnityEngine_UI_Mask.m_Graphic");
+static_assert(offsetof(UnityEngine_UI_Mask, m_MaskMaterial) == 0x38, "UnityEngine_UI_Mask.m_MaskMaterial");
+static_assert(offsetof(UnityEngine_UI_Mask, m_UnmaskMaterial) == 0x40, "UnityEngine_UI_Mask.m_UnmaskMaterial");
 
 }  // namespace pha::game

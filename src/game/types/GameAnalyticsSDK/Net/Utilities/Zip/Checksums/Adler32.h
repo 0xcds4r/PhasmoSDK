@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) GameAnalyticsSDK_Net_Utilities_Zip_Checksums_Adler32 : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Net_Utilities_Zip_Checksums_Adler32 : ::pha::il2cpp::Il2CppObject {
     uint32_t checksum;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Net.Utilities.Zip.Checksums.Adler32");
+        return klass;
+    }
+    int64_t get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Net_Utilities_Zip_Checksums_Adler32) == 0x18, "sizeof(GameAnalyticsSDK_Net_Utilities_Zip_Checksums_Adler32)");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Checksums_Adler32, checksum) == 0x10, "GameAnalyticsSDK_Net_Utilities_Zip_Checksums_Adler32.checksum");
 
 }  // namespace pha::game

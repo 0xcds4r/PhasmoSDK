@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityStandardAssets_Utility_ParticleSystemDestroyer : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_ParticleSystemDestroyer : ::pha::unity::MonoBehaviour {
     float minDuration;  // 0x20
     float maxDuration;  // 0x24
     float m_MaxLifetime;  // 0x28
     bool m_EarlyStop;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.ParticleSystemDestroyer");
+        return klass;
+    }
+    Il2CppObject* Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x2d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_ParticleSystemDestroyer) == 0x30, "sizeof(UnityStandardAssets_Utility_ParticleSystemDestroyer)");
+static_assert(offsetof(UnityStandardAssets_Utility_ParticleSystemDestroyer, minDuration) == 0x20, "UnityStandardAssets_Utility_ParticleSystemDestroyer.minDuration");
+static_assert(offsetof(UnityStandardAssets_Utility_ParticleSystemDestroyer, maxDuration) == 0x24, "UnityStandardAssets_Utility_ParticleSystemDestroyer.maxDuration");
+static_assert(offsetof(UnityStandardAssets_Utility_ParticleSystemDestroyer, m_MaxLifetime) == 0x28, "UnityStandardAssets_Utility_ParticleSystemDestroyer.m_MaxLifetime");
+static_assert(offsetof(UnityStandardAssets_Utility_ParticleSystemDestroyer, m_EarlyStop) == 0x2c, "UnityStandardAssets_Utility_ParticleSystemDestroyer.m_EarlyStop");
 
 }  // namespace pha::game

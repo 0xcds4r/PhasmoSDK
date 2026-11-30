@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,77 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_VisualElement_;
-struct UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal;
-
-struct alignas(8) UnityEngine_UIElements_VisualTreeStyleUpdater : ::pha::game::UnityEngine_UIElements_BaseVisualTreeUpdater {
-    ::pha::game::System_Collections_Generic_HashSet_VisualElement_* m_ApplyStyleUpdateList;  // 0x20
-    ::pha::game::System_Collections_Generic_HashSet_VisualElement_* m_TransitionPropertyUpdateList;  // 0x28
-    bool m_IsApplyingStyles;  // 0x30
-    uint8_t _pad_0x31[0x3];
-    uint32_t m_Version;  // 0x34
-    uint32_t m_LastVersion;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal* m_StyleContextHierarchyTraversal;  // 0x40
-    bool _disposed_k__BackingField;  // 0x48
-    uint8_t _tail_0x49[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_VisualTreeStyleUpdater : ::pha::game::UnityEngine_UIElements_BaseVisualTreeUpdater {
+    Il2CppObject* m_ApplyStyleUpdateList;  // 0x28
+    Il2CppObject* m_TransitionPropertyUpdateList;  // 0x30
+    bool m_IsApplyingStyles;  // 0x38
+    uint8_t _pad_0x39[0x3];
+    uint32_t m_Version;  // 0x3c
+    uint32_t m_LastVersion;  // 0x40
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* m_StyleContextHierarchyTraversal;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.VisualTreeStyleUpdater");
+        return klass;
+    }
+    Il2CppObject* get_profilerMarker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_profilerMarker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnVersionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVersionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyStyles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyles", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_VisualTreeStyleUpdater) == 0x50, "sizeof(UnityEngine_UIElements_VisualTreeStyleUpdater)");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdater, m_ApplyStyleUpdateList) == 0x28, "UnityEngine_UIElements_VisualTreeStyleUpdater.m_ApplyStyleUpdateList");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdater, m_TransitionPropertyUpdateList) == 0x30, "UnityEngine_UIElements_VisualTreeStyleUpdater.m_TransitionPropertyUpdateList");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdater, m_IsApplyingStyles) == 0x38, "UnityEngine_UIElements_VisualTreeStyleUpdater.m_IsApplyingStyles");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdater, m_Version) == 0x3c, "UnityEngine_UIElements_VisualTreeStyleUpdater.m_Version");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdater, m_LastVersion) == 0x40, "UnityEngine_UIElements_VisualTreeStyleUpdater.m_LastVersion");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdater, m_StyleContextHierarchyTraversal) == 0x48, "UnityEngine_UIElements_VisualTreeStyleUpdater.m_StyleContextHierarchyTraversal");
 
 }  // namespace pha::game

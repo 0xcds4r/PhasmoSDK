@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_Raycast_RaycastEventData : ::pha::game::UnityEngine_EventSystems_PointerEventData {
-    ::pha::unity::GameObject* m_Actor;  // 0x180
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Raycast_RaycastEventData : ::pha::game::UnityEngine_EventSystems_PointerEventData {
+    uint8_t _pad_0xf8[0x88];
+    Il2CppObject* m_Actor;  // 0x180
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Raycast.RaycastEventData");
+        return klass;
+    }
+    Il2CppObject* get_Actor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Actor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Raycast_RaycastEventData) == 0x188, "sizeof(VIVE_OpenXR_Raycast_RaycastEventData)");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastEventData, m_Actor) == 0x180, "VIVE_OpenXR_Raycast_RaycastEventData.m_Actor");
 
 }  // namespace pha::game

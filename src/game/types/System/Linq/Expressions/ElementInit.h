@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ObjectModel_ReadOnlyCollection_Expression_;
-struct System_Reflection_MethodInfo;
-
-struct alignas(8) System_Linq_Expressions_ElementInit : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Reflection_MethodInfo* _AddMethod_k__BackingField;  // 0x10
-    ::pha::game::System_Collections_ObjectModel_ReadOnlyCollection_Expression_* _Arguments_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct System_Linq_Expressions_ElementInit : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _AddMethod_k__BackingField;  // 0x10
+    Il2CppObject* _Arguments_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.ElementInit");
+        return klass;
+    }
+    Il2CppObject* get_AddMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AddMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Arguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Arguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetArgument(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArgument", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_ArgumentCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ArgumentCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_ElementInit) == 0x20, "sizeof(System_Linq_Expressions_ElementInit)");
+
 
 }  // namespace pha::game

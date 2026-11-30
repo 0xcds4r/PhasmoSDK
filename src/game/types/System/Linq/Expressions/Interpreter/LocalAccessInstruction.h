@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_Interpreter_LocalAccessInstruction : ::pha::game::System_Linq_Expressions_Interpreter_Instruction {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_LocalAccessInstruction : ::pha::game::System_Linq_Expressions_Interpreter_Instruction {
     int32_t _index;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.LocalAccessInstruction");
+        return klass;
+    }
+    Il2CppString* ToDebugString(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDebugString", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_LocalAccessInstruction) == 0x18, "sizeof(System_Linq_Expressions_Interpreter_LocalAccessInstruction)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LocalAccessInstruction, _index) == 0x10, "System_Linq_Expressions_Interpreter_LocalAccessInstruction._index");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,295 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_CoreUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_CoreUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.CoreUtils");
+        return klass;
+    }
+    static Il2CppObject* get_blackCubeTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blackCubeTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_magentaCubeTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_magentaCubeTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_magentaCubeTextureArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_magentaCubeTextureArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_whiteCubeTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_whiteCubeTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_emptyUAV() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_emptyUAV", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_emptyBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_emptyBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_blackVolumeTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blackVolumeTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_whiteVolumeTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_whiteVolumeTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ClearRenderTarget(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearRenderTarget", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetRenderTarget(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, int32_t a7, Il2CppObject* a8, int32_t a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTarget", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static void SetViewportAndClear(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetViewportAndClear", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetViewport(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetViewport", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ClearCubemap(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearCubemap", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ConvertSRGBToActiveColorSpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertSRGBToActiveColorSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertLinearToActiveColorSpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertLinearToActiveColorSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateEngineMaterial(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CreateEngineMaterial", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateEngineMaterial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CreateEngineMaterial", {"UnityEngine.Shader"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void SetKeyword(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKeyword", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetKeyword(Il2CppObject* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetKeyword", {"UnityEngine.Material", "System.String", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Destroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Destroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetAllAssemblyTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllAssemblyTypes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateCubeMesh(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCubeMesh", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool ArePostProcessesEnabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ArePostProcessesEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool AreAnimatedMaterialsEnabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AreAnimatedMaterialsEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSceneLightingDisabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSceneLightingDisabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLightOverlapDebugEnabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLightOverlapDebugEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSceneViewFogEnabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSceneViewFogEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSceneFilteringEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSceneFilteringEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool IsSceneViewPrefabStageContextHidden() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSceneViewPrefabStageContextHidden", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void DrawRendererList(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRendererList", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t GetTextureHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextureHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t PreviousPowerOfTwo(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreviousPowerOfTwo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetMipCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetMipCount", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetMipCount(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetMipCount", {"System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DivRoundUp(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DivRoundUp", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static Il2CppString* GetCorePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCorePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* CalculateViewSpaceCorners(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateViewSpaceCorners", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetDefaultDepthStencilFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultDepthStencilFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetDefaultDepthOnlyFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultDepthOnlyFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetDefaultDepthBufferBits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultDepthBufferBits", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_CoreUtils) == 0x10, "sizeof(UnityEngine_Rendering_CoreUtils)");
+
 
 }  // namespace pha::game

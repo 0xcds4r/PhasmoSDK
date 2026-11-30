@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_XR_XRDeviceDescriptor;
-
-struct alignas(8) UnityEngine_InputSystem_XR_XRLayoutBuilder : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* parentLayout;  // 0x10
-    ::pha::il2cpp::Il2CppString* interfaceName;  // 0x18
-    ::pha::game::UnityEngine_InputSystem_XR_XRDeviceDescriptor* descriptor;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XR_XRLayoutBuilder : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* parentLayout;  // 0x10
+    Il2CppString* interfaceName;  // 0x18
+    Il2CppObject* descriptor;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.XRLayoutBuilder");
+        return klass;
+    }
+    static uint32_t GetSizeOfFeature(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSizeOfFeature", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static Il2CppString* SanitizeString(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SanitizeString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* OnFindLayoutForDevice(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFindLayoutForDevice", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppString* ConvertPotentialAliasToName(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertPotentialAliasToName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    bool IsSubControl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSubControl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* GetParentControlName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentControlName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool IsPoseControl(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPoseControl", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* Build() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Build", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_XRLayoutBuilder) == 0x28, "sizeof(UnityEngine_InputSystem_XR_XRLayoutBuilder)");
+static_assert(offsetof(UnityEngine_InputSystem_XR_XRLayoutBuilder, parentLayout) == 0x10, "UnityEngine_InputSystem_XR_XRLayoutBuilder.parentLayout");
+static_assert(offsetof(UnityEngine_InputSystem_XR_XRLayoutBuilder, interfaceName) == 0x18, "UnityEngine_InputSystem_XR_XRLayoutBuilder.interfaceName");
+static_assert(offsetof(UnityEngine_InputSystem_XR_XRLayoutBuilder, descriptor) == 0x20, "UnityEngine_InputSystem_XR_XRLayoutBuilder.descriptor");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/CharacterThirdPerson/AnimState.h"
 #include "game/types/RootMotion/Demos/CharacterBase.h"
-#include "game/types/RootMotion/Demos/CharacterThirdPerson/AnimState.h"
 
 namespace pha::game {
 
@@ -30,16 +31,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_CameraController;
-struct RootMotion_Demos_CharacterAnimationBase;
-struct RootMotion_Demos_UserControlThirdPerson;
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_Demos_CharacterThirdPerson : ::pha::game::RootMotion_Demos_CharacterBase {
-    ::pha::game::RootMotion_Demos_CharacterAnimationBase* characterAnimation;  // 0x70
-    ::pha::game::RootMotion_Demos_UserControlThirdPerson* userControl;  // 0x78
-    ::pha::game::RootMotion_CameraController* cam;  // 0x80
-    int32_t moveMode;  // 0x88
+#pragma pack(push, 1)
+struct RootMotion_Demos_CharacterThirdPerson : ::pha::game::RootMotion_Demos_CharacterBase {
+    Il2CppObject* characterAnimation;  // 0x70
+    Il2CppObject* userControl;  // 0x78
+    Il2CppObject* cam;  // 0x80
+    ::pha::game::CharacterThirdPerson_MoveMode moveMode;  // 0x88
     bool smoothPhysics;  // 0x8c
     uint8_t _pad_0x8d[0x3];
     float smoothAccelerationTime;  // 0x90
@@ -61,49 +58,249 @@ struct alignas(8) RootMotion_Demos_CharacterThirdPerson : ::pha::game::RootMotio
     bool doubleJumpEnabled;  // 0xc8
     uint8_t _pad_0xc9[0x3];
     float doubleJumpPowerMlp;  // 0xcc
-    ::pha::unity::LayerMask wallRunLayers;  // 0xd0
-    float wallRunMaxLength;  // 0xd4
+    Il2CppObject* wallRunLayers;  // 0xd0
+    float wallRunMaxLength() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xd4, sizeof(value)); return value; }
     float wallRunMinMoveMag;  // 0xd8
     float wallRunMinVelocityY;  // 0xdc
     float wallRunRotationSpeed;  // 0xe0
     float wallRunMaxRotationAngle;  // 0xe4
     float wallRunWeightSpeed;  // 0xe8
     float crouchCapsuleScaleMlp;  // 0xec
-    bool _fullRootMotion_k__BackingField;  // 0xf0
-    bool _onGround_k__BackingField;  // 0xf1
-    uint8_t _pad_0xf2[0x6];
-    ::pha::game::RootMotion_Demos_CharacterThirdPerson_AnimState animState;  // 0xf8
-    ::pha::unity::Vector3 moveDirection;  // 0x110
-    uint8_t _pad_0x11c[0x4];
-    ::pha::game::UnityEngine_Animator* animator;  // 0x120
-    ::pha::unity::Vector3 normal;  // 0x128
-    ::pha::unity::Vector3 platformVelocity;  // 0x134
-    ::pha::unity::Vector3 platformAngularVelocity;  // 0x140
-    ::pha::unity::RaycastHit hit;  // 0x14c
-    float jumpLeg;  // 0x178
-    float jumpEndTime;  // 0x17c
-    float forwardMlp;  // 0x180
-    float groundDistance;  // 0x184
-    float lastAirTime;  // 0x188
-    float stickyForce;  // 0x18c
-    ::pha::unity::Vector3 wallNormal;  // 0x190
-    ::pha::unity::Vector3 moveDirectionVelocity;  // 0x19c
-    float wallRunWeight;  // 0x1a8
-    float lastWallRunWeight;  // 0x1ac
-    float fixedDeltaTime;  // 0x1b0
-    ::pha::unity::Vector3 fixedDeltaPosition;  // 0x1b4
-    ::pha::unity::Quaternion fixedDeltaRotation;  // 0x1c0
-    bool fixedFrame;  // 0x1d0
-    uint8_t _pad_0x1d1[0x3];
-    float wallRunEndTime;  // 0x1d4
-    ::pha::unity::Vector3 gravity;  // 0x1d8
-    ::pha::unity::Vector3 verticalVelocity;  // 0x1e4
-    float velocityY;  // 0x1f0
-    bool doubleJumped;  // 0x1f4
-    bool jumpReleased;  // 0x1f5
-    uint8_t _tail_0x1f6[0x2];
+    uint8_t _pad_0xf0[0x4];
+    ::pha::game::CharacterThirdPerson_AnimState animState;  // 0xf4
+    Il2CppObject* moveDirection;  // 0x10c
+    uint8_t _pad_0x114[0x4];
+    Il2CppObject* animator;  // 0x118
+    Il2CppObject* normal;  // 0x120
+    uint8_t _pad_0x128[0x4];
+    Il2CppObject* platformVelocity;  // 0x12c
+    uint8_t _pad_0x134[0x4];
+    Il2CppObject* platformAngularVelocity;  // 0x138
+    uint8_t _pad_0x140[0x4];
+    Il2CppObject* hit;  // 0x144
+    uint8_t _pad_0x14c[0x24];
+    float jumpLeg;  // 0x170
+    float jumpEndTime;  // 0x174
+    float forwardMlp;  // 0x178
+    float groundDistance;  // 0x17c
+    float lastAirTime;  // 0x180
+    float stickyForce;  // 0x184
+    Il2CppObject* wallNormal;  // 0x188
+    uint8_t _pad_0x190[0x4];
+    Il2CppObject* moveDirectionVelocity;  // 0x194
+    uint8_t _pad_0x19c[0x4];
+    float wallRunWeight;  // 0x1a0
+    float lastWallRunWeight;  // 0x1a4
+    float fixedDeltaTime;  // 0x1a8
+    Il2CppObject* fixedDeltaPosition;  // 0x1ac
+    uint8_t _pad_0x1b4[0x4];
+    Il2CppObject* fixedDeltaRotation;  // 0x1b8
+    uint8_t _pad_0x1c0[0x8];
+    bool fixedFrame;  // 0x1c8
+    uint8_t _pad_0x1c9[0x3];
+    float wallRunEndTime;  // 0x1cc
+    Il2CppObject* gravity;  // 0x1d0
+    uint8_t _pad_0x1d8[0x4];
+    Il2CppObject* verticalVelocity;  // 0x1dc
+    uint8_t _pad_0x1e4[0x4];
+    float velocityY;  // 0x1e8
+    bool doubleJumped;  // 0x1ec
+    bool jumpReleased;  // 0x1ed
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.CharacterThirdPerson");
+        return klass;
+    }
+    bool get_fullRootMotion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fullRootMotion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_fullRootMotion(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fullRootMotion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_onGround() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onGround", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_onGround(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onGround", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAnimatorMove() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAnimatorMove", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Move(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Move", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MoveFixed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveFixed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WallRun() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WallRun", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool CanWallRun() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanWallRun", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetMoveDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMoveDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Rotate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rotate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetForwardDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetForwardDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Jump() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Jump", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* JumpSmooth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("JumpSmooth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void GroundCheck() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GroundCheck", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x1ee[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_CharacterThirdPerson) == 0x1f8, "sizeof(RootMotion_Demos_CharacterThirdPerson)");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, characterAnimation) == 0x70, "RootMotion_Demos_CharacterThirdPerson.characterAnimation");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, userControl) == 0x78, "RootMotion_Demos_CharacterThirdPerson.userControl");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, cam) == 0x80, "RootMotion_Demos_CharacterThirdPerson.cam");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, moveMode) == 0x88, "RootMotion_Demos_CharacterThirdPerson.moveMode");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, smoothPhysics) == 0x8c, "RootMotion_Demos_CharacterThirdPerson.smoothPhysics");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, smoothAccelerationTime) == 0x90, "RootMotion_Demos_CharacterThirdPerson.smoothAccelerationTime");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, linearAccelerationSpeed) == 0x94, "RootMotion_Demos_CharacterThirdPerson.linearAccelerationSpeed");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, platformFriction) == 0x98, "RootMotion_Demos_CharacterThirdPerson.platformFriction");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, groundStickyEffect) == 0x9c, "RootMotion_Demos_CharacterThirdPerson.groundStickyEffect");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, maxVerticalVelocityOnGround) == 0xa0, "RootMotion_Demos_CharacterThirdPerson.maxVerticalVelocityOnGround");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, velocityToGroundTangentWeight) == 0xa4, "RootMotion_Demos_CharacterThirdPerson.velocityToGroundTangentWeight");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, lookInCameraDirection) == 0xa8, "RootMotion_Demos_CharacterThirdPerson.lookInCameraDirection");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, turnSpeed) == 0xac, "RootMotion_Demos_CharacterThirdPerson.turnSpeed");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, stationaryTurnSpeedMlp) == 0xb0, "RootMotion_Demos_CharacterThirdPerson.stationaryTurnSpeedMlp");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, smoothJump) == 0xb4, "RootMotion_Demos_CharacterThirdPerson.smoothJump");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, airSpeed) == 0xb8, "RootMotion_Demos_CharacterThirdPerson.airSpeed");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, airControl) == 0xbc, "RootMotion_Demos_CharacterThirdPerson.airControl");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, jumpPower) == 0xc0, "RootMotion_Demos_CharacterThirdPerson.jumpPower");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, jumpRepeatDelayTime) == 0xc4, "RootMotion_Demos_CharacterThirdPerson.jumpRepeatDelayTime");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, doubleJumpEnabled) == 0xc8, "RootMotion_Demos_CharacterThirdPerson.doubleJumpEnabled");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, doubleJumpPowerMlp) == 0xcc, "RootMotion_Demos_CharacterThirdPerson.doubleJumpPowerMlp");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, wallRunLayers) == 0xd0, "RootMotion_Demos_CharacterThirdPerson.wallRunLayers");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, wallRunMinMoveMag) == 0xd8, "RootMotion_Demos_CharacterThirdPerson.wallRunMinMoveMag");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, wallRunMinVelocityY) == 0xdc, "RootMotion_Demos_CharacterThirdPerson.wallRunMinVelocityY");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, wallRunRotationSpeed) == 0xe0, "RootMotion_Demos_CharacterThirdPerson.wallRunRotationSpeed");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, wallRunMaxRotationAngle) == 0xe4, "RootMotion_Demos_CharacterThirdPerson.wallRunMaxRotationAngle");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, wallRunWeightSpeed) == 0xe8, "RootMotion_Demos_CharacterThirdPerson.wallRunWeightSpeed");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, crouchCapsuleScaleMlp) == 0xec, "RootMotion_Demos_CharacterThirdPerson.crouchCapsuleScaleMlp");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, animState) == 0xf4, "RootMotion_Demos_CharacterThirdPerson.animState");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, moveDirection) == 0x10c, "RootMotion_Demos_CharacterThirdPerson.moveDirection");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, animator) == 0x118, "RootMotion_Demos_CharacterThirdPerson.animator");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, normal) == 0x120, "RootMotion_Demos_CharacterThirdPerson.normal");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, platformVelocity) == 0x12c, "RootMotion_Demos_CharacterThirdPerson.platformVelocity");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, platformAngularVelocity) == 0x138, "RootMotion_Demos_CharacterThirdPerson.platformAngularVelocity");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, hit) == 0x144, "RootMotion_Demos_CharacterThirdPerson.hit");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, jumpLeg) == 0x170, "RootMotion_Demos_CharacterThirdPerson.jumpLeg");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, jumpEndTime) == 0x174, "RootMotion_Demos_CharacterThirdPerson.jumpEndTime");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, forwardMlp) == 0x178, "RootMotion_Demos_CharacterThirdPerson.forwardMlp");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, groundDistance) == 0x17c, "RootMotion_Demos_CharacterThirdPerson.groundDistance");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, lastAirTime) == 0x180, "RootMotion_Demos_CharacterThirdPerson.lastAirTime");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, stickyForce) == 0x184, "RootMotion_Demos_CharacterThirdPerson.stickyForce");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, wallNormal) == 0x188, "RootMotion_Demos_CharacterThirdPerson.wallNormal");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, moveDirectionVelocity) == 0x194, "RootMotion_Demos_CharacterThirdPerson.moveDirectionVelocity");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, wallRunWeight) == 0x1a0, "RootMotion_Demos_CharacterThirdPerson.wallRunWeight");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, lastWallRunWeight) == 0x1a4, "RootMotion_Demos_CharacterThirdPerson.lastWallRunWeight");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, fixedDeltaTime) == 0x1a8, "RootMotion_Demos_CharacterThirdPerson.fixedDeltaTime");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, fixedDeltaPosition) == 0x1ac, "RootMotion_Demos_CharacterThirdPerson.fixedDeltaPosition");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, fixedDeltaRotation) == 0x1b8, "RootMotion_Demos_CharacterThirdPerson.fixedDeltaRotation");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, fixedFrame) == 0x1c8, "RootMotion_Demos_CharacterThirdPerson.fixedFrame");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, wallRunEndTime) == 0x1cc, "RootMotion_Demos_CharacterThirdPerson.wallRunEndTime");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, gravity) == 0x1d0, "RootMotion_Demos_CharacterThirdPerson.gravity");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, verticalVelocity) == 0x1dc, "RootMotion_Demos_CharacterThirdPerson.verticalVelocity");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, velocityY) == 0x1e8, "RootMotion_Demos_CharacterThirdPerson.velocityY");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, doubleJumped) == 0x1ec, "RootMotion_Demos_CharacterThirdPerson.doubleJumped");
+static_assert(offsetof(RootMotion_Demos_CharacterThirdPerson, jumpReleased) == 0x1ed, "RootMotion_Demos_CharacterThirdPerson.jumpReleased");
 
 }  // namespace pha::game

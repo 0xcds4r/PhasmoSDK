@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-
-struct alignas(8) UnityEngine_InputSystem_DualShock_DualShock3GamepadHID : ::pha::game::UnityEngine_InputSystem_DualShock_DualShockGamepad {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _leftTriggerButton_k__BackingField;  // 0x300
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _rightTriggerButton_k__BackingField;  // 0x308
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _playStationButton_k__BackingField;  // 0x310
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_DualShock_DualShock3GamepadHID : ::pha::game::UnityEngine_InputSystem_DualShock_DualShockGamepad {
+    Il2CppObject* _leftTriggerButton_k__BackingField;  // 0x2c0
+    Il2CppObject* _rightTriggerButton_k__BackingField;  // 0x2c8
+    Il2CppObject* _playStationButton_k__BackingField;  // 0x2d0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.DualShock.DualShock3GamepadHID");
+        return klass;
+    }
+    Il2CppObject* get_leftTriggerButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftTriggerButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftTriggerButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftTriggerButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightTriggerButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightTriggerButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightTriggerButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightTriggerButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_playStationButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playStationButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_playStationButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playStationButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_DualShock_DualShock3GamepadHID) == 0x318, "sizeof(UnityEngine_InputSystem_DualShock_DualShock3GamepadHID)");
+
 
 }  // namespace pha::game

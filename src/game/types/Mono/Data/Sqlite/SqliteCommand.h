@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,28 +30,269 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Data_Sqlite_SqliteConnection;
-struct Mono_Data_Sqlite_SqliteParameterCollection;
-struct Mono_Data_Sqlite_SqliteTransaction;
-struct System_Collections_Generic_List_SqliteStatement_;
-struct System_WeakReference;
-
-struct alignas(8) Mono_Data_Sqlite_SqliteCommand : ::pha::game::System_Data_Common_DbCommand {
-    ::pha::il2cpp::Il2CppString* _commandText;  // 0x28
-    ::pha::game::Mono_Data_Sqlite_SqliteConnection* _cnn;  // 0x30
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SqliteCommand : ::pha::game::System_Data_Common_DbCommand {
+    uint8_t _pad_0x10[0x18];
+    Il2CppString* _commandText;  // 0x28
+    Il2CppObject* _cnn;  // 0x30
     int64_t _version;  // 0x38
-    ::pha::game::System_WeakReference* _activeReader;  // 0x40
+    Il2CppObject* _activeReader;  // 0x40
     int32_t _commandTimeout;  // 0x48
     bool _designTimeVisible;  // 0x4c
     uint8_t _pad_0x4d[0x3];
-    int32_t _updateRowSource;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::game::Mono_Data_Sqlite_SqliteParameterCollection* _parameterCollection;  // 0x58
-    ::pha::game::System_Collections_Generic_List_SqliteStatement_* _statementList;  // 0x60
-    ::pha::il2cpp::Il2CppString* _remainingText;  // 0x68
-    ::pha::game::Mono_Data_Sqlite_SqliteTransaction* _transaction;  // 0x70
+    Il2CppObject* _updateRowSource;  // 0x50
+    Il2CppObject* _parameterCollection;  // 0x58
+    Il2CppObject* _statementList;  // 0x60
+    Il2CppString* _remainingText;  // 0x68
+    Il2CppObject* _transaction;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SqliteCommand");
+        return klass;
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearCommands() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearCommands", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* BuildNextCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildNextCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetStatement(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStatement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* get_CommandText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CommandText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_CommandText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CommandText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_CommandTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CommandTimeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_CommandTimeout(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CommandTimeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_CommandType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CommandType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateDbParameter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDbParameter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateParameter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateParameter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Connection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Connection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Connection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Connection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DbConnection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DbConnection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DbConnection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DbConnection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Parameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DbParameterCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DbParameterCollection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Transaction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Transaction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Transaction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Transaction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DbTransaction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DbTransaction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DbTransaction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DbTransaction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitializeForReader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeForReader", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ExecuteDbDataReader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteDbDataReader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ExecuteReader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteReader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ExecuteReader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteReader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ClearDataReader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearDataReader", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t ExecuteNonQuery() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteNonQuery", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Prepare() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Prepare", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_UpdatedRowSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UpdatedRowSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_UpdatedRowSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UpdatedRowSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_DesignTimeVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DesignTimeVisible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_DesignTimeVisible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DesignTimeVisible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SqliteCommand) == 0x78, "sizeof(Mono_Data_Sqlite_SqliteCommand)");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteCommand, _commandText) == 0x28, "Mono_Data_Sqlite_SqliteCommand._commandText");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteCommand, _cnn) == 0x30, "Mono_Data_Sqlite_SqliteCommand._cnn");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteCommand, _version) == 0x38, "Mono_Data_Sqlite_SqliteCommand._version");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteCommand, _activeReader) == 0x40, "Mono_Data_Sqlite_SqliteCommand._activeReader");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteCommand, _commandTimeout) == 0x48, "Mono_Data_Sqlite_SqliteCommand._commandTimeout");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteCommand, _designTimeVisible) == 0x4c, "Mono_Data_Sqlite_SqliteCommand._designTimeVisible");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteCommand, _updateRowSource) == 0x50, "Mono_Data_Sqlite_SqliteCommand._updateRowSource");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteCommand, _parameterCollection) == 0x58, "Mono_Data_Sqlite_SqliteCommand._parameterCollection");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteCommand, _statementList) == 0x60, "Mono_Data_Sqlite_SqliteCommand._statementList");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteCommand, _remainingText) == 0x68, "Mono_Data_Sqlite_SqliteCommand._remainingText");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteCommand, _transaction) == 0x70, "Mono_Data_Sqlite_SqliteCommand._transaction");
 
 }  // namespace pha::game

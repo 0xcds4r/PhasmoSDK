@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,295 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_XmlValueConverter : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlValueConverter : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlValueConverter");
+        return klass;
+    }
+    bool ToBoolean(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToBoolean", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ToBoolean(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToBoolean", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ToBoolean(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToBoolean", {"System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ToBoolean(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToBoolean", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ToBoolean(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToBoolean", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t ToInt32(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToInt32", {"System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t ToInt32(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToInt32", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t ToInt32(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToInt32", {"System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t ToInt32(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToInt32", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t ToInt32(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToInt32", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int64_t ToInt64(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToInt64", {"System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    int64_t ToInt64(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToInt64", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    int64_t ToInt64(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToInt64", {"System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    int64_t ToInt64(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToInt64", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    int64_t ToInt64(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToInt64", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    Il2CppObject* ToDecimal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDecimal", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToDecimal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDecimal", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    double ToDouble(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDouble", {"System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    double ToDouble(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDouble", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    double ToDouble(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDouble", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    double ToDouble(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDouble", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    double ToDouble(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDouble", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    float ToSingle(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToSingle", {"System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float ToSingle(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToSingle", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float ToSingle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToSingle", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppObject* ToDateTime(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDateTime", {"System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToDateTime(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDateTime", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToDateTime(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDateTime", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToDateTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDateTime", {"System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToDateTime(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDateTime", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToDateTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDateTime", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToDateTimeOffset(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDateTimeOffset", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToDateTimeOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDateTimeOffset", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ToString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlValueConverter) == 0x10, "sizeof(System_Xml_Schema_XmlValueConverter)");
+
 
 }  // namespace pha::game

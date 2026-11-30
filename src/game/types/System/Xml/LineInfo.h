@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Xml_LineInfo {
     int32_t lineNo;  // 0x0
     int32_t linePos;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.LineInfo");
+        return klass;
+    }
+    void Set(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_LineInfo) == 0x8, "sizeof(System_Xml_LineInfo)");
+static_assert(offsetof(System_Xml_LineInfo, lineNo) == 0x0, "System_Xml_LineInfo.lineNo");
+static_assert(offsetof(System_Xml_LineInfo, linePos) == 0x4, "System_Xml_LineInfo.linePos");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Signals_SignalReceiver;
-
-struct alignas(8) Doozy_Runtime_Signals_BaseStreamListener : ::pha::unity::MonoBehaviour {
-    ::pha::game::Doozy_Runtime_Signals_SignalReceiver* _receiver_k__BackingField;  // 0x20
-    bool _isConnected_k__BackingField;  // 0x28
+#pragma pack(push, 1)
+struct Doozy_Runtime_Signals_BaseStreamListener : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    bool field_28;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Signals.BaseStreamListener");
+        return klass;
+    }
+    Il2CppObject* get_receiver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_receiver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isConnected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Connect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Disconnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disconnect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Signals_BaseStreamListener) == 0x30, "sizeof(Doozy_Runtime_Signals_BaseStreamListener)");
+static_assert(offsetof(Doozy_Runtime_Signals_BaseStreamListener, field_20) == 0x20, "Doozy_Runtime_Signals_BaseStreamListener.field_20");
+static_assert(offsetof(Doozy_Runtime_Signals_BaseStreamListener, field_28) == 0x28, "Doozy_Runtime_Signals_BaseStreamListener.field_28");
 
 }  // namespace pha::game

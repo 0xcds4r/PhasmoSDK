@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/InputRemoting/RemoteSender.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,18 +30,166 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputManager;
-struct UnityEngine_InputSystem_InputRemoting_RemoteSender;
-struct UnityEngine_InputSystem_InputRemoting_Subscriber;
+struct InputRemoting_Message;
+struct InputRemoting_Subscriber;
 
-struct alignas(8) UnityEngine_InputSystem_InputRemoting : ::pha::il2cpp::Il2CppObject {
-    int32_t m_Flags;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputRemoting : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::InputRemoting_Flags m_Flags;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_InputSystem_InputManager* m_LocalManager;  // 0x18
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_InputRemoting_Subscriber*>* m_Subscribers;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_InputRemoting_RemoteSender*>* m_Senders;  // 0x28
+    Il2CppObject* m_LocalManager;  // 0x18
+    ::pha::game::InputRemoting_Subscriber* m_Subscribers;  // 0x20
+    ::pha::game::InputRemoting_RemoteSender m_Senders;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputRemoting");
+        return klass;
+    }
+    bool get_sending() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sending", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_sending(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sending", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartSending() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartSending", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopSending() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopSending", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Subscribe(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Subscribe", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SendInitialMessages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendInitialMessages", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendAllGeneratedLayouts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAllGeneratedLayouts", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendLayout(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendLayout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SendAllDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAllDevices", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SendEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SendDeviceChange(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendDeviceChange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SendLayoutChange(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendLayoutChange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Send(::pha::game::InputRemoting_Message* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t FindOrCreateSenderRecord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindOrCreateSenderRecord", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static Il2CppObject* BuildLayoutNamespace(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildLayoutNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    int32_t FindLocalDeviceId(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindLocalDeviceId", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* TryGetDeviceByRemoteId(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetDeviceByRemoteId", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* get_manager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_manager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RemoveRemoteDevices(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveRemoteDevices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputRemoting) == 0x30, "sizeof(UnityEngine_InputSystem_InputRemoting)");
+static_assert(offsetof(UnityEngine_InputSystem_InputRemoting, m_Flags) == 0x10, "UnityEngine_InputSystem_InputRemoting.m_Flags");
+static_assert(offsetof(UnityEngine_InputSystem_InputRemoting, m_LocalManager) == 0x18, "UnityEngine_InputSystem_InputRemoting.m_LocalManager");
+static_assert(offsetof(UnityEngine_InputSystem_InputRemoting, m_Subscribers) == 0x20, "UnityEngine_InputSystem_InputRemoting.m_Subscribers");
+static_assert(offsetof(UnityEngine_InputSystem_InputRemoting, m_Senders) == 0x28, "UnityEngine_InputSystem_InputRemoting.m_Senders");
 
 }  // namespace pha::game

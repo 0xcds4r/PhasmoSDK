@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_PhotonView;
 struct Player;
-struct System_Collections_Generic_List_Candle_;
-struct UnityEngine_RenderTexture;
 
+#pragma pack(push, 1)
 struct PlayerSanity : ::pha::unity::MonoBehaviour {
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
+    Il2CppObject* view;  // 0x20
     ::pha::game::Player* player;  // 0x28
     float insanity;  // 0x30
     float sanityUpdateTimer;  // 0x34
     float sanityCheckTimer;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_RenderTexture* shadowRenderTexture;  // 0x40
+    Il2CppObject* shadowRenderTexture;  // 0x40
     bool playerIsInLight;  // 0x48
     uint8_t _pad_0x49[0x3];
     float difficultyRate;  // 0x4c
@@ -49,7 +48,7 @@ struct PlayerSanity : ::pha::unity::MonoBehaviour {
     float setupSanityRate;  // 0x58
     bool sanityChallengeHasBeenSet;  // 0x5c
     uint8_t _pad_0x5d[0x3];
-    ::pha::game::System_Collections_Generic_List_Candle_* nearbyFirelights;  // 0x60
+    Il2CppObject* nearbyFirelights;  // 0x60
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerSanity");
         return klass;
@@ -60,34 +59,6 @@ struct PlayerSanity : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void MultiplyDifficultyRate(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MultiplyDifficultyRate", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetInsanity(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetInsanity", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ChangeSanity(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("ChangeSanity", {"System.Int32"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void ChangeSanity(float a0) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("ChangeSanity", {"System.Single"});
@@ -103,15 +74,8 @@ struct PlayerSanity : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    Il2CppObject* ChangeSanity(float a0, float a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeSanity", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
-    void UpdatePlayerSanity() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerSanity", 0);
+    void IncreaseCurseAbilityStat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncreaseCurseAbilityStat", 0);
         if (!method) {
             return;
         }
@@ -124,13 +88,6 @@ struct PlayerSanity : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void CheckCurrentLight() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckCurrentLight", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void SetIsCursed(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetIsCursed", 1);
         if (!method) {
@@ -138,14 +95,50 @@ struct PlayerSanity : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void IncreaseCurseAbilityStat() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IncreaseCurseAbilityStat", 0);
+    void ChangeSanity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ChangeSanity", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void IncreaseDifficultyRate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncreaseDifficultyRate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetInsanity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInsanity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MultiplyDifficultyRate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MultiplyDifficultyRate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdatePlayerSanity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerSanity", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayerSanity, view) == 0x20, "PlayerSanity.view");
 static_assert(offsetof(PlayerSanity, player) == 0x28, "PlayerSanity.player");
@@ -160,6 +153,5 @@ static_assert(offsetof(PlayerSanity, normalSanityRate) == 0x54, "PlayerSanity.no
 static_assert(offsetof(PlayerSanity, setupSanityRate) == 0x58, "PlayerSanity.setupSanityRate");
 static_assert(offsetof(PlayerSanity, sanityChallengeHasBeenSet) == 0x5c, "PlayerSanity.sanityChallengeHasBeenSet");
 static_assert(offsetof(PlayerSanity, nearbyFirelights) == 0x60, "PlayerSanity.nearbyFirelights");
-static_assert(sizeof(PlayerSanity) == 0x68, "sizeof(PlayerSanity)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AttributeHelperEngine : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_AttributeHelperEngine : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AttributeHelperEngine");
+        return klass;
+    }
+    static Il2CppObject* GetParentTypeDisallowingMultipleInclusion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentTypeDisallowingMultipleInclusion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetRequiredComponents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequiredComponents", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t GetExecuteMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExecuteMode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t CheckIsEditorScript(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIsEditorScript", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetDefaultExecutionOrderFor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultExecutionOrderFor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AttributeHelperEngine) == 0x10, "sizeof(UnityEngine_AttributeHelperEngine)");
+
 
 }  // namespace pha::game

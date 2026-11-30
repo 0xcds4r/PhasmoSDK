@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Realtime_FindFriendsOptions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Photon_Realtime_FindFriendsOptions : ::pha::il2cpp::Il2CppObject {
     bool CreatedOnGs;  // 0x10
     bool Visible;  // 0x11
     bool Open;  // 0x12
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.FindFriendsOptions");
+        return klass;
+    }
+    int32_t ToIntFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToIntFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x13[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_FindFriendsOptions) == 0x18, "sizeof(Photon_Realtime_FindFriendsOptions)");
+static_assert(offsetof(Photon_Realtime_FindFriendsOptions, CreatedOnGs) == 0x10, "Photon_Realtime_FindFriendsOptions.CreatedOnGs");
+static_assert(offsetof(Photon_Realtime_FindFriendsOptions, Visible) == 0x11, "Photon_Realtime_FindFriendsOptions.Visible");
+static_assert(offsetof(Photon_Realtime_FindFriendsOptions, Open) == 0x12, "Photon_Realtime_FindFriendsOptions.Open");
 
 }  // namespace pha::game

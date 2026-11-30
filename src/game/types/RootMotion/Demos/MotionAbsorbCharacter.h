@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/AnimatorStateInfo.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,24 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_MotionAbsorb;
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_Demos_MotionAbsorbCharacter : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Animator* animator;  // 0x20
-    ::pha::game::RootMotion_Demos_MotionAbsorb* motionAbsorb;  // 0x28
-    ::pha::unity::Transform* cube;  // 0x30
+#pragma pack(push, 1)
+struct RootMotion_Demos_MotionAbsorbCharacter : ::pha::unity::MonoBehaviour {
+    Il2CppObject* animator;  // 0x20
+    Il2CppObject* motionAbsorb;  // 0x28
+    Il2CppObject* cube;  // 0x30
     float cubeRandomPosition;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_AnimationCurve* motionAbsorbWeight;  // 0x40
-    ::pha::unity::Vector3 cubeDefaultPosition;  // 0x48
-    uint8_t _pad_0x54[0x4];
-    ::pha::game::UnityEngine_AnimatorStateInfo info;  // 0x58
-    uint8_t _pad_0x7c[0x4];
-    ::pha::unity::Rigidbody* cubeRigidbody;  // 0x80
+    Il2CppObject* motionAbsorbWeight;  // 0x40
+    Il2CppObject* cubeDefaultPosition;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    Il2CppObject* info;  // 0x54
+    uint8_t _pad_0x5c[0x1c];
+    Il2CppObject* cubeRigidbody;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.MotionAbsorbCharacter");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SwingStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwingStart", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_MotionAbsorbCharacter) == 0x88, "sizeof(RootMotion_Demos_MotionAbsorbCharacter)");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorbCharacter, animator) == 0x20, "RootMotion_Demos_MotionAbsorbCharacter.animator");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorbCharacter, motionAbsorb) == 0x28, "RootMotion_Demos_MotionAbsorbCharacter.motionAbsorb");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorbCharacter, cube) == 0x30, "RootMotion_Demos_MotionAbsorbCharacter.cube");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorbCharacter, cubeRandomPosition) == 0x38, "RootMotion_Demos_MotionAbsorbCharacter.cubeRandomPosition");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorbCharacter, motionAbsorbWeight) == 0x40, "RootMotion_Demos_MotionAbsorbCharacter.motionAbsorbWeight");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorbCharacter, cubeDefaultPosition) == 0x48, "RootMotion_Demos_MotionAbsorbCharacter.cubeDefaultPosition");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorbCharacter, info) == 0x54, "RootMotion_Demos_MotionAbsorbCharacter.info");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorbCharacter, cubeRigidbody) == 0x78, "RootMotion_Demos_MotionAbsorbCharacter.cubeRigidbody");
 
 }  // namespace pha::game

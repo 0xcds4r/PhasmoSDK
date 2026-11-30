@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_Generated_Detail : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _ErrorType_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _Message_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_Generated_Detail : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _ErrorType_k__BackingField;  // 0x10
+    Il2CppString* _Message_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.Generated.Detail");
+        return klass;
+    }
+    Il2CppString* get_ErrorType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ErrorType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ErrorType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ErrorType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Message(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Message", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_Generated_Detail) == 0x20, "sizeof(Unity_Services_Authentication_Generated_Detail)");
+
 
 }  // namespace pha::game

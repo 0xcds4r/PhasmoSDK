@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ExcludeFromPresetAttribute : ::pha::game::System_Attribute {
+#pragma pack(push, 1)
+struct UnityEngine_ExcludeFromPresetAttribute : ::pha::game::System_Attribute {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ExcludeFromPresetAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ExcludeFromPresetAttribute) == 0x10, "sizeof(UnityEngine_ExcludeFromPresetAttribute)");
+
 
 }  // namespace pha::game

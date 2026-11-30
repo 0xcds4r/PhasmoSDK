@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/ValueTuple_int__int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,142 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_Universal_BuddyAllocator {
-    void* m_Data;  // 0x0
-    ::pha::game::System_ValueTuple_int__int_ m_ActiveFreeMaskCounts;  // 0x8
-    ::pha::game::System_ValueTuple_int__int_ m_FreeMasksStorage;  // 0x10
-    ::pha::game::System_ValueTuple_int__int_ m_FreeMaskIndicesStorage;  // 0x18
-    int32_t m_Allocator;  // 0x20
-    uint8_t _tail_0x24[0x4];
+    uint8_t _pad_0x0[0x8];
+    Il2CppObject* m_ActiveFreeMaskCounts;  // 0x8
+    Il2CppObject* m_FreeMasksStorage;  // 0x10
+    Il2CppObject* m_FreeMaskIndicesStorage;  // 0x18
+    Il2CppObject* m_Allocator;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.BuddyAllocator");
+        return klass;
+    }
+    Il2CppObject* get_header() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_header", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_freeMaskCounts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_freeMaskCounts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_freeMasksStorage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_freeMasksStorage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* FreeMasks(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeMasks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_freeMaskIndicesStorage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_freeMaskIndicesStorage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* FreeMaskIndices(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeMaskIndices", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_levelCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_levelCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool TryAllocate(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAllocate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Free", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static int32_t LevelOffset(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LevelOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t LevelLength(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LevelLength", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t LevelOffset64(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LevelOffset64", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t LevelLength64(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LevelLength64", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t AlignForward(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlignForward", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t Pow2(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pow2", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t Pow2N(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pow2N", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_BuddyAllocator) == 0x28, "sizeof(UnityEngine_Rendering_Universal_BuddyAllocator)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_BuddyAllocator, m_ActiveFreeMaskCounts) == 0x8, "UnityEngine_Rendering_Universal_BuddyAllocator.m_ActiveFreeMaskCounts");
+static_assert(offsetof(UnityEngine_Rendering_Universal_BuddyAllocator, m_FreeMasksStorage) == 0x10, "UnityEngine_Rendering_Universal_BuddyAllocator.m_FreeMasksStorage");
+static_assert(offsetof(UnityEngine_Rendering_Universal_BuddyAllocator, m_FreeMaskIndicesStorage) == 0x18, "UnityEngine_Rendering_Universal_BuddyAllocator.m_FreeMaskIndicesStorage");
+static_assert(offsetof(UnityEngine_Rendering_Universal_BuddyAllocator, m_Allocator) == 0x20, "UnityEngine_Rendering_Universal_BuddyAllocator.m_Allocator");
 
 }  // namespace pha::game

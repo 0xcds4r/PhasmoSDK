@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityStandardAssets_Utility_LerpControlledBob : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_LerpControlledBob : ::pha::il2cpp::Il2CppObject {
     float BobDuration;  // 0x10
     float BobAmount;  // 0x14
     float m_Offset;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.LerpControlledBob");
+        return klass;
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_LerpControlledBob) == 0x20, "sizeof(UnityStandardAssets_Utility_LerpControlledBob)");
+static_assert(offsetof(UnityStandardAssets_Utility_LerpControlledBob, BobDuration) == 0x10, "UnityStandardAssets_Utility_LerpControlledBob.BobDuration");
+static_assert(offsetof(UnityStandardAssets_Utility_LerpControlledBob, BobAmount) == 0x14, "UnityStandardAssets_Utility_LerpControlledBob.BobAmount");
+static_assert(offsetof(UnityStandardAssets_Utility_LerpControlledBob, m_Offset) == 0x18, "UnityStandardAssets_Utility_LerpControlledBob.m_Offset");
 
 }  // namespace pha::game

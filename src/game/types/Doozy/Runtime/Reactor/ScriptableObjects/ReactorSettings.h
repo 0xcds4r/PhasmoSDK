@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Common/ScriptableObjects_SingletonRuntimeScriptableObject_ReactorSettings_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Reactor_ScriptableObjects_ReactorSettings : ::pha::game::Doozy_Runtime_Common_ScriptableObjects_SingletonRuntimeScriptableObject_ReactorSettings_ {
-    int32_t EditorFPS;  // 0x18
-    int32_t CustomEditorFPS;  // 0x1c
-    int32_t RuntimeFPS;  // 0x20
-    int32_t CustomRuntimeFPS;  // 0x24
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_ScriptableObjects_ReactorSettings : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* EditorFPS;  // 0x18
+    int32_t CustomEditorFPS() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppObject* RuntimeFPS;  // 0x20
+    int32_t CustomRuntimeFPS() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.ScriptableObjects.ReactorSettings");
+        return klass;
+    }
+    static int32_t get_editorFPS() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_editorFPS", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_runtimeFPS() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runtimeFPS", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_ScriptableObjects_ReactorSettings) == 0x28, "sizeof(Doozy_Runtime_Reactor_ScriptableObjects_ReactorSettings)");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_ReactorSettings, EditorFPS) == 0x18, "Doozy_Runtime_Reactor_ScriptableObjects_ReactorSettings.EditorFPS");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_ReactorSettings, RuntimeFPS) == 0x20, "Doozy_Runtime_Reactor_ScriptableObjects_ReactorSettings.RuntimeFPS");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,30 +30,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
-struct Micosmo_SensorToolkit_RangeSensor;
-struct Micosmo_SensorToolkit_Sensor;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Light;
-
+#pragma pack(push, 1)
 struct Glowstick : ::pha::game::Equipment {
-    ::pha::game::UnityEngine_Light* myLight;  // 0x170
-    ::pha::game::UnityEngine_Animator* anim;  // 0x178
-    ::pha::game::UnityEngine_AudioClip* shakeClip;  // 0x180
-    ::pha::game::Micosmo_SensorToolkit_RangeSensor* rangeSensor;  // 0x188
-    ::pha::game::Micosmo_SensorToolkit_Sensor* losSensor;  // 0x190
-    ::pha::unity::Renderer* rend;  // 0x198
-    ::pha::unity::Renderer* liquidRend;  // 0x1a0
-    ::pha::unity::Color glowColor;  // 0x1a8
-    ::pha::game::DG_Tweening_Sequence* glowSequence;  // 0x1b8
-    bool canShake;  // 0x1c0
+    Il2CppObject* myLight;  // 0x3d8
+    Il2CppObject* anim;  // 0x3e0
+    Il2CppObject* shakeClip;  // 0x3e8
+    Il2CppObject* rangeSensor;  // 0x3f0
+    Il2CppObject* losSensor;  // 0x3f8
+    Il2CppObject* rend;  // 0x400
+    Il2CppObject* liquidRend;  // 0x408
+    Il2CppObject* glowColor;  // 0x410
+    uint8_t _pad_0x418[0x8];
+    Il2CppObject* glowSequence;  // 0x420
+    bool canShake;  // 0x428
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Glowstick");
         return klass;
     }
+    void UseAnimationNetwork(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationNetwork", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool CanUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanUse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
         if (!method) {
             return;
         }
@@ -65,33 +89,19 @@ struct Glowstick : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    bool CanUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanUse", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    uint8_t _tail_0x1c1[0x7];
+    uint8_t _tail_0x429[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Glowstick, myLight) == 0x170, "Glowstick.myLight");
-static_assert(offsetof(Glowstick, anim) == 0x178, "Glowstick.anim");
-static_assert(offsetof(Glowstick, shakeClip) == 0x180, "Glowstick.shakeClip");
-static_assert(offsetof(Glowstick, rangeSensor) == 0x188, "Glowstick.rangeSensor");
-static_assert(offsetof(Glowstick, losSensor) == 0x190, "Glowstick.losSensor");
-static_assert(offsetof(Glowstick, rend) == 0x198, "Glowstick.rend");
-static_assert(offsetof(Glowstick, liquidRend) == 0x1a0, "Glowstick.liquidRend");
-static_assert(offsetof(Glowstick, glowColor) == 0x1a8, "Glowstick.glowColor");
-static_assert(offsetof(Glowstick, glowSequence) == 0x1b8, "Glowstick.glowSequence");
-static_assert(offsetof(Glowstick, canShake) == 0x1c0, "Glowstick.canShake");
-static_assert(sizeof(Glowstick) == 0x1c8, "sizeof(Glowstick)");
+static_assert(offsetof(Glowstick, myLight) == 0x3d8, "Glowstick.myLight");
+static_assert(offsetof(Glowstick, anim) == 0x3e0, "Glowstick.anim");
+static_assert(offsetof(Glowstick, shakeClip) == 0x3e8, "Glowstick.shakeClip");
+static_assert(offsetof(Glowstick, rangeSensor) == 0x3f0, "Glowstick.rangeSensor");
+static_assert(offsetof(Glowstick, losSensor) == 0x3f8, "Glowstick.losSensor");
+static_assert(offsetof(Glowstick, rend) == 0x400, "Glowstick.rend");
+static_assert(offsetof(Glowstick, liquidRend) == 0x408, "Glowstick.liquidRend");
+static_assert(offsetof(Glowstick, glowColor) == 0x410, "Glowstick.glowColor");
+static_assert(offsetof(Glowstick, glowSequence) == 0x420, "Glowstick.glowSequence");
+static_assert(offsetof(Glowstick, canShake) == 0x428, "Glowstick.canShake");
 
 }  // namespace pha::game

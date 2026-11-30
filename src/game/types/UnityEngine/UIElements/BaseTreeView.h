@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,203 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_int_;
-
-struct alignas(8) UnityEngine_UIElements_BaseTreeView : ::pha::game::UnityEngine_UIElements_BaseVerticalCollectionView {
-    bool m_AutoExpand;  // 0x4b8
-    uint8_t _pad_0x4b9[0x7];
-    ::pha::game::System_Collections_Generic_List_int_* m_ExpandedItemIds;  // 0x4c0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_BaseTreeView : ::pha::game::UnityEngine_UIElements_BaseVerticalCollectionView {
+    Il2CppObject* itemExpandedChanged;  // 0x5a0
+    bool m_AutoExpand;  // 0x5a8
+    uint8_t _pad_0x5a9[0x7];
+    Il2CppObject* m_ExpandedItemIds;  // 0x5b0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.BaseTreeView");
+        return klass;
+    }
+    Il2CppObject* get_itemsSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_itemsSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_itemsSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_itemsSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_viewController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_viewController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CreateVirtualizationController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateVirtualizationController", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetViewController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetViewController", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnItemIndexChanged(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnItemIndexChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnItemExpandedChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnItemExpandedChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateDragAndDropController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDragAndDropController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_autoExpand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoExpand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_autoExpand(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_autoExpand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_expandedItemIds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_expandedItemIds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_expandedItemIds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_expandedItemIds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_customIdent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_customIdent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_customIdent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_customIdent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCustomStyleResolved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomStyleResolved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnViewDataReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnViewDataReady", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool HandleItemNavigation(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleItemNavigation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void SetSelectionById(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetSelectionById", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetSelectionInternalById(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSelectionInternalById", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t GetItemIndex(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetItemIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    bool IsExpanded(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsExpanded", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CollapseItem(int32_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollapseItem", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ExpandItem(int32_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandItem", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool IsExpandedByIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsExpandedByIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CollapseItemByIndex(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollapseItemByIndex", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ExpandItemByIndex(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandItemByIndex", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_BaseTreeView) == 0x4c8, "sizeof(UnityEngine_UIElements_BaseTreeView)");
+static_assert(offsetof(UnityEngine_UIElements_BaseTreeView, itemExpandedChanged) == 0x5a0, "UnityEngine_UIElements_BaseTreeView.itemExpandedChanged");
+static_assert(offsetof(UnityEngine_UIElements_BaseTreeView, m_AutoExpand) == 0x5a8, "UnityEngine_UIElements_BaseTreeView.m_AutoExpand");
+static_assert(offsetof(UnityEngine_UIElements_BaseTreeView, m_ExpandedItemIds) == 0x5b0, "UnityEngine_UIElements_BaseTreeView.m_ExpandedItemIds");
 
 }  // namespace pha::game

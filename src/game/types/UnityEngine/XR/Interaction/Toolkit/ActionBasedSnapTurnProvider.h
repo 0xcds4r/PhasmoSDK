@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputActionProperty.h"
 #include "game/types/UnityEngine/XR/Interaction/Toolkit/SnapTurnProviderBase.h"
 
 namespace pha::game {
@@ -30,11 +30,75 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_ActionBasedSnapTurnProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase {
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_LeftHandSnapTurnAction;  // 0x68
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_RightHandSnapTurnAction;  // 0x80
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_ActionBasedSnapTurnProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase {
+    Il2CppObject* m_LeftHandSnapTurnAction;  // 0xb8
+    uint8_t _pad_0xc0[0x10];
+    Il2CppObject* m_RightHandSnapTurnAction;  // 0xd0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.ActionBasedSnapTurnProvider");
+        return klass;
+    }
+    Il2CppObject* get_leftHandSnapTurnAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftHandSnapTurnAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftHandSnapTurnAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftHandSnapTurnAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightHandSnapTurnAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightHandSnapTurnAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightHandSnapTurnAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightHandSnapTurnAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetInputActionProperty(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInputActionProperty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_ActionBasedSnapTurnProvider) == 0x98, "sizeof(UnityEngine_XR_Interaction_Toolkit_ActionBasedSnapTurnProvider)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedSnapTurnProvider, m_LeftHandSnapTurnAction) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_ActionBasedSnapTurnProvider.m_LeftHandSnapTurnAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedSnapTurnProvider, m_RightHandSnapTurnAction) == 0xd0, "UnityEngine_XR_Interaction_Toolkit_ActionBasedSnapTurnProvider.m_RightHandSnapTurnAction");
 
 }  // namespace pha::game

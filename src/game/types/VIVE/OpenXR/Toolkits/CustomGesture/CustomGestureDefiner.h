@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_CustomGesture_;
-struct VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager;
-
-struct alignas(8) VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureDefiner : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_CustomGesture_* DefinedGestures;  // 0x20
-    ::pha::game::VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager* HGM;  // 0x28
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureDefiner : ::pha::unity::MonoBehaviour {
+    Il2CppObject* DefinedGestures;  // 0x20
+    Il2CppObject* HGM;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.CustomGesture.CustomGestureDefiner");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool IsCurrentGestureTriiggered(Il2CppString* a0, ::pha::game::CGEnums_HandFlag a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCurrentGestureTriiggered", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureDefiner) == 0x30, "sizeof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureDefiner)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureDefiner, DefinedGestures) == 0x20, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureDefiner.DefinedGestures");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureDefiner, HGM) == 0x28, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureDefiner.HGM");
 
 }  // namespace pha::game

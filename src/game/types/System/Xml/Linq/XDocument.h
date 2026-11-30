@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Linq_XDeclaration;
-
-struct alignas(8) System_Xml_Linq_XDocument : ::pha::game::System_Xml_Linq_XContainer {
-    ::pha::game::System_Xml_Linq_XDeclaration* _declaration;  // 0x30
+#pragma pack(push, 1)
+struct System_Xml_Linq_XDocument : ::pha::game::System_Xml_Linq_XContainer {
+    Il2CppObject* _declaration;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.XDocument");
+        return klass;
+    }
+    Il2CppObject* get_Declaration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Declaration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Declaration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Declaration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Root() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Root", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void WriteTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddAttributeSkipNotify(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAttributeSkipNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CloneNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool IsWhitespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWhitespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void ValidateNode(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateNode", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ValidateDocument(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateDocument", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ValidateString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_XDocument) == 0x38, "sizeof(System_Xml_Linq_XDocument)");
+static_assert(offsetof(System_Xml_Linq_XDocument, _declaration) == 0x30, "System_Xml_Linq_XDocument._declaration");
 
 }  // namespace pha::game

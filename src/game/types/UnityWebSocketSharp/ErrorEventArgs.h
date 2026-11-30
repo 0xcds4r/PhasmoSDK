@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Exception;
-
-struct alignas(8) UnityWebSocketSharp_ErrorEventArgs : ::pha::game::System_EventArgs {
-    ::pha::game::System_Exception* _exception;  // 0x10
-    ::pha::il2cpp::Il2CppString* _message;  // 0x18
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_ErrorEventArgs : ::pha::game::System_EventArgs {
+    Il2CppObject* _exception;  // 0x10
+    Il2CppString* _message;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.ErrorEventArgs");
+        return klass;
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_ErrorEventArgs) == 0x20, "sizeof(UnityWebSocketSharp_ErrorEventArgs)");
+static_assert(offsetof(UnityWebSocketSharp_ErrorEventArgs, _exception) == 0x10, "UnityWebSocketSharp_ErrorEventArgs._exception");
+static_assert(offsetof(UnityWebSocketSharp_ErrorEventArgs, _message) == 0x18, "UnityWebSocketSharp_ErrorEventArgs._message");
 
 }  // namespace pha::game

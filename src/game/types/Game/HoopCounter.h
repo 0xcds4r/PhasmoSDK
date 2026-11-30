@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,21 +29,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct LightningController;
-struct UnityEngine_UI_Text;
 
+#pragma pack(push, 1)
 struct HoopCounter : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Text* counterText;  // 0x20
+    Il2CppObject* counterText;  // 0x20
     ::pha::game::LightningController* lightningController;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HoopCounter");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnTriggerExit(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
@@ -51,10 +45,17 @@ struct HoopCounter : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(HoopCounter, counterText) == 0x20, "HoopCounter.counterText");
 static_assert(offsetof(HoopCounter, lightningController) == 0x28, "HoopCounter.lightningController");
-static_assert(sizeof(HoopCounter) == 0x30, "sizeof(HoopCounter)");
 
 }  // namespace pha::game

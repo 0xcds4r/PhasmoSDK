@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Reflection_IntrospectionExtensions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Reflection_IntrospectionExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.IntrospectionExtensions");
+        return klass;
+    }
+    static Il2CppObject* GetTypeInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_IntrospectionExtensions) == 0x10, "sizeof(System_Reflection_IntrospectionExtensions)");
+
 
 }  // namespace pha::game

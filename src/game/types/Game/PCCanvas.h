@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct JournalController;
-struct Player;
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Image;
+struct LocalPCPlayer;
 
+#pragma pack(push, 1)
 struct PCCanvas : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Image* crosshair;  // 0x20
-    ::pha::game::UnityEngine_Sprite* normalSprite;  // 0x28
-    ::pha::game::UnityEngine_Sprite* interactSprite;  // 0x30
-    ::pha::game::UnityEngine_Sprite* lockSprite;  // 0x38
-    ::pha::game::UnityEngine_Sprite* lightSprite;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_Sprite*>* allSprites;  // 0x48
-    ::pha::game::Player* player;  // 0x50
-    ::pha::game::JournalController* journalController;  // 0x58
-    ::pha::unity::Color defaultColour;  // 0x60
-    ::pha::unity::Color activeColour;  // 0x70
-    ::pha::il2cpp::Il2CppString* currentControlScheme;  // 0x80
-    int32_t state;  // 0x88
+    Il2CppObject* crosshair;  // 0x20
+    Il2CppObject* normalSprite;  // 0x28
+    Il2CppObject* interactSprite;  // 0x30
+    Il2CppObject* lockSprite;  // 0x38
+    Il2CppObject* lightSprite;  // 0x40
+    Il2CppObject* allSprites;  // 0x48
+    ::pha::game::LocalPCPlayer* player;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* defaultColour;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    Il2CppObject* activeColour;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    Il2CppString* currentControlScheme;  // 0x80
+    ::pha::game::PCCanvas_State field_88;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCCanvas");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateCursorIcon() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCursorIcon", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -63,15 +78,22 @@ struct PCCanvas : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void UpdateCursorSize() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCursorSize", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void UpdateCursorIcon() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCursorIcon", 0);
+    void OnControlSchemeChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnControlSchemeChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateCursorSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCursorSize", 0);
         if (!method) {
             return;
         }
@@ -91,29 +113,9 @@ struct PCCanvas : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnControlSchemeChanged(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnControlSchemeChanged", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x8c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PCCanvas, crosshair) == 0x20, "PCCanvas.crosshair");
 static_assert(offsetof(PCCanvas, normalSprite) == 0x28, "PCCanvas.normalSprite");
@@ -122,11 +124,10 @@ static_assert(offsetof(PCCanvas, lockSprite) == 0x38, "PCCanvas.lockSprite");
 static_assert(offsetof(PCCanvas, lightSprite) == 0x40, "PCCanvas.lightSprite");
 static_assert(offsetof(PCCanvas, allSprites) == 0x48, "PCCanvas.allSprites");
 static_assert(offsetof(PCCanvas, player) == 0x50, "PCCanvas.player");
-static_assert(offsetof(PCCanvas, journalController) == 0x58, "PCCanvas.journalController");
+static_assert(offsetof(PCCanvas, field_58) == 0x58, "PCCanvas.field_58");
 static_assert(offsetof(PCCanvas, defaultColour) == 0x60, "PCCanvas.defaultColour");
 static_assert(offsetof(PCCanvas, activeColour) == 0x70, "PCCanvas.activeColour");
 static_assert(offsetof(PCCanvas, currentControlScheme) == 0x80, "PCCanvas.currentControlScheme");
-static_assert(offsetof(PCCanvas, state) == 0x88, "PCCanvas.state");
-static_assert(sizeof(PCCanvas) == 0x90, "sizeof(PCCanvas)");
+static_assert(offsetof(PCCanvas, field_88) == 0x88, "PCCanvas.field_88");
 
 }  // namespace pha::game

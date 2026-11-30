@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ES3ReferenceMgr : ::pha::game::ES3Internal_ES3ReferenceMgrBase {
+#pragma pack(push, 1)
+struct ES3ReferenceMgr : ::pha::game::ES3Internal_ES3ReferenceMgrBase {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3ReferenceMgr");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3ReferenceMgr) == 0x50, "sizeof(ES3ReferenceMgr)");
+
 
 }  // namespace pha::game

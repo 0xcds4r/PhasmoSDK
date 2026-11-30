@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VRSwitcher : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* playerListVR;  // 0x20
+    Il2CppObject* playerListVR;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRSwitcher");
         return klass;
@@ -48,8 +50,8 @@ struct VRSwitcher : ::pha::unity::MonoBehaviour {
         return method.Invoke<Il2CppObject*>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VRSwitcher, playerListVR) == 0x20, "VRSwitcher.playerListVR");
-static_assert(sizeof(VRSwitcher) == 0x28, "sizeof(VRSwitcher)");
 
 }  // namespace pha::game

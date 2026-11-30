@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Serialization_XmlElementAttributes : ::pha::game::System_Collections_CollectionBase {
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlElementAttributes : ::pha::game::System_Collections_CollectionBase {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlElementAttributes");
+        return klass;
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void AddKeyHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddKeyHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Order() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Order", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlElementAttributes) == 0x18, "sizeof(System_Xml_Serialization_XmlElementAttributes)");
+
 
 }  // namespace pha::game

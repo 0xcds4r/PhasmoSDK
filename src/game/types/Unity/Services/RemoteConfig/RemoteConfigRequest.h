@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Linq_JObject;
-
+#pragma pack(push, 1)
 struct Unity_Services_RemoteConfig_RemoteConfigRequest {
-    ::pha::il2cpp::Il2CppString* projectId;  // 0x0
-    ::pha::il2cpp::Il2CppString* userId;  // 0x8
+    Il2CppString* projectId;  // 0x0
+    Il2CppString* userId;  // 0x8
     bool isDebugBuild;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::il2cpp::Il2CppString* configType;  // 0x18
-    ::pha::il2cpp::Il2CppString* playerId;  // 0x20
-    ::pha::il2cpp::Il2CppString* analyticsUserId;  // 0x28
-    ::pha::il2cpp::Il2CppString* configAssignmentHash;  // 0x30
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* key;  // 0x38
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* type;  // 0x40
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* schemaId;  // 0x48
-    ::pha::il2cpp::Il2CppString* customUserId;  // 0x50
-    ::pha::il2cpp::Il2CppString* environmentId;  // 0x58
-    ::pha::il2cpp::Il2CppString* packageVersion;  // 0x60
-    ::pha::il2cpp::Il2CppString* originService;  // 0x68
-    ::pha::game::Newtonsoft_Json_Linq_JObject* attributionMetadata;  // 0x70
+    Il2CppString* configType;  // 0x18
+    Il2CppString* playerId;  // 0x20
+    Il2CppString* analyticsUserId;  // 0x28
+    Il2CppString* configAssignmentHash;  // 0x30
+    Il2CppString* key;  // 0x38
+    Il2CppString* type;  // 0x40
+    Il2CppString* schemaId;  // 0x48
+    Il2CppString* customUserId;  // 0x50
+    Il2CppString* environmentId;  // 0x58
+    Il2CppString* packageVersion;  // 0x60
+    Il2CppString* originService;  // 0x68
+    Il2CppObject* attributionMetadata;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.RemoteConfig.RemoteConfigRequest");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_RemoteConfig_RemoteConfigRequest) == 0x78, "sizeof(Unity_Services_RemoteConfig_RemoteConfigRequest)");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, projectId) == 0x0, "Unity_Services_RemoteConfig_RemoteConfigRequest.projectId");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, userId) == 0x8, "Unity_Services_RemoteConfig_RemoteConfigRequest.userId");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, isDebugBuild) == 0x10, "Unity_Services_RemoteConfig_RemoteConfigRequest.isDebugBuild");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, configType) == 0x18, "Unity_Services_RemoteConfig_RemoteConfigRequest.configType");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, playerId) == 0x20, "Unity_Services_RemoteConfig_RemoteConfigRequest.playerId");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, analyticsUserId) == 0x28, "Unity_Services_RemoteConfig_RemoteConfigRequest.analyticsUserId");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, configAssignmentHash) == 0x30, "Unity_Services_RemoteConfig_RemoteConfigRequest.configAssignmentHash");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, key) == 0x38, "Unity_Services_RemoteConfig_RemoteConfigRequest.key");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, type) == 0x40, "Unity_Services_RemoteConfig_RemoteConfigRequest.type");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, schemaId) == 0x48, "Unity_Services_RemoteConfig_RemoteConfigRequest.schemaId");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, customUserId) == 0x50, "Unity_Services_RemoteConfig_RemoteConfigRequest.customUserId");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, environmentId) == 0x58, "Unity_Services_RemoteConfig_RemoteConfigRequest.environmentId");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, packageVersion) == 0x60, "Unity_Services_RemoteConfig_RemoteConfigRequest.packageVersion");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, originService) == 0x68, "Unity_Services_RemoteConfig_RemoteConfigRequest.originService");
+static_assert(offsetof(Unity_Services_RemoteConfig_RemoteConfigRequest, attributionMetadata) == 0x70, "Unity_Services_RemoteConfig_RemoteConfigRequest.attributionMetadata");
 
 }  // namespace pha::game

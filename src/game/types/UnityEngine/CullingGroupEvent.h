@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_CullingGroupEvent : ::pha::il2cpp::Il2CppObject {
-    int32_t m_Index;  // 0x10
-    uint8_t m_PrevState;  // 0x14
-    uint8_t m_ThisState;  // 0x15
-    uint8_t _tail_0x16[0x2];
+#pragma pack(push, 1)
+struct UnityEngine_CullingGroupEvent {
+    int32_t m_Index;  // 0x0
+    uint8_t m_PrevState;  // 0x4
+    uint8_t m_ThisState;  // 0x5
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.CullingGroupEvent");
+        return klass;
+    }
+    uint8_t _tail_0x6[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_CullingGroupEvent) == 0x18, "sizeof(UnityEngine_CullingGroupEvent)");
+static_assert(offsetof(UnityEngine_CullingGroupEvent, m_Index) == 0x0, "UnityEngine_CullingGroupEvent.m_Index");
+static_assert(offsetof(UnityEngine_CullingGroupEvent, m_PrevState) == 0x4, "UnityEngine_CullingGroupEvent.m_PrevState");
+static_assert(offsetof(UnityEngine_CullingGroupEvent, m_ThisState) == 0x5, "UnityEngine_CullingGroupEvent.m_ThisState");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/InteractionState.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,20 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRControllerState : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_XRControllerState : ::pha::il2cpp::Il2CppObject {
     double time;  // 0x10
-    uint32_t inputTrackingState;  // 0x18
-    bool isTracked;  // 0x1c
-    uint8_t _pad_0x1d[0x3];
-    ::pha::unity::Vector3 position;  // 0x20
-    ::pha::unity::Quaternion rotation;  // 0x2c
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_InteractionState selectInteractionState;  // 0x40
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_InteractionState activateInteractionState;  // 0x48
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_InteractionState uiPressInteractionState;  // 0x50
-    ::pha::unity::Vector2 uiScrollValue;  // 0x58
+    Il2CppObject* inputTrackingState;  // 0x18
+    bool isTracked() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppObject* position;  // 0x20
+    uint8_t _pad_0x28[0x4];
+    Il2CppObject* rotation;  // 0x2c
+    uint8_t _pad_0x34[0x8];
+    Il2CppObject* selectInteractionState;  // 0x3c
+    Il2CppObject* activateInteractionState;  // 0x44
+    Il2CppObject* uiPressInteractionState;  // 0x4c
+    Il2CppObject* uiScrollValue;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.XRControllerState");
+        return klass;
+    }
+    void ResetFrameDependentStates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetFrameDependentStates", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_poseDataFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_poseDataFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_poseDataFlags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_poseDataFlags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetInputs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetInputs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRControllerState) == 0x60, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRControllerState)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerState, time) == 0x10, "UnityEngine_XR_Interaction_Toolkit_XRControllerState.time");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerState, inputTrackingState) == 0x18, "UnityEngine_XR_Interaction_Toolkit_XRControllerState.inputTrackingState");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerState, position) == 0x20, "UnityEngine_XR_Interaction_Toolkit_XRControllerState.position");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerState, rotation) == 0x2c, "UnityEngine_XR_Interaction_Toolkit_XRControllerState.rotation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerState, selectInteractionState) == 0x3c, "UnityEngine_XR_Interaction_Toolkit_XRControllerState.selectInteractionState");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerState, activateInteractionState) == 0x44, "UnityEngine_XR_Interaction_Toolkit_XRControllerState.activateInteractionState");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerState, uiPressInteractionState) == 0x4c, "UnityEngine_XR_Interaction_Toolkit_XRControllerState.uiPressInteractionState");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerState, uiScrollValue) == 0x54, "UnityEngine_XR_Interaction_Toolkit_XRControllerState.uiScrollValue");
 
 }  // namespace pha::game

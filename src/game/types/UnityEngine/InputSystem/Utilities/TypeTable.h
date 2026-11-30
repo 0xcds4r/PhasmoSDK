@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_InternedString__Type_;
-
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_Utilities_TypeTable {
-    ::pha::game::System_Collections_Generic_Dictionary_InternedString__Type_* table;  // 0x0
+    Il2CppObject* table;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Utilities.TypeTable");
+        return klass;
+    }
+    Il2CppObject* get_names() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_names", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_internedNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_internedNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* FindNameForType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNameForType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void AddTypeRegistration(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTypeRegistration", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* LookupTypeRegistration(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookupTypeRegistration", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Utilities_TypeTable) == 0x8, "sizeof(UnityEngine_InputSystem_Utilities_TypeTable)");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_TypeTable, table) == 0x0, "UnityEngine_InputSystem_Utilities_TypeTable.table");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_BaseVisualElementPanel_;
-struct UnityEngine_UIElements_BaseVisualElementPanel;
-
-struct alignas(8) UnityEngine_UIElements_BaseVisualTreeUpdater : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_BaseVisualElementPanel_* panelChanged;  // 0x10
-    ::pha::game::UnityEngine_UIElements_BaseVisualElementPanel* m_Panel;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_BaseVisualTreeUpdater : ::pha::il2cpp::Il2CppObject {
+    int64_t frameCount;  // 0x10
+    Il2CppObject* panelChanged;  // 0x18
+    Il2CppObject* m_Panel;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.BaseVisualTreeUpdater");
+        return klass;
+    }
+    void add_panelChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_panelChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_panelChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_panelChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_panel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_panel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_panel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_panel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_visualTree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visualTree", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_profilerMarker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_profilerMarker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnVersionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVersionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_BaseVisualTreeUpdater) == 0x20, "sizeof(UnityEngine_UIElements_BaseVisualTreeUpdater)");
+static_assert(offsetof(UnityEngine_UIElements_BaseVisualTreeUpdater, frameCount) == 0x10, "UnityEngine_UIElements_BaseVisualTreeUpdater.frameCount");
+static_assert(offsetof(UnityEngine_UIElements_BaseVisualTreeUpdater, panelChanged) == 0x18, "UnityEngine_UIElements_BaseVisualTreeUpdater.panelChanged");
+static_assert(offsetof(UnityEngine_UIElements_BaseVisualTreeUpdater, m_Panel) == 0x20, "UnityEngine_UIElements_BaseVisualTreeUpdater.m_Panel");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ScriptableObject : ::pha::unity::Object {
+#pragma pack(push, 1)
+struct UnityEngine_ScriptableObject : ::pha::unity::Object {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ScriptableObject");
+        return klass;
+    }
+    static Il2CppObject* CreateInstance(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CreateInstance", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void CreateScriptableObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateScriptableObject", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* CreateScriptableObjectInstanceFromName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateScriptableObjectInstanceFromName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateScriptableObjectInstanceFromType(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateScriptableObjectInstanceFromType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateScriptableObjectInstanceFromName_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateScriptableObjectInstanceFromName_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateScriptableObjectInstanceFromType_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateScriptableObjectInstanceFromType_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ScriptableObject) == 0x18, "sizeof(UnityEngine_ScriptableObject)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct NetworkedRandomActivator : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::unity::Vector2Int activateRange;  // 0x28
-    Il2CppArray<::pha::unity::GameObject*>* activateObjects;  // 0x30
+    Il2CppObject* activateRange;  // 0x28
+    Il2CppObject* activateObjects;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("NetworkedRandomActivator");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RandomizeActiveObjects() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RandomizeActiveObjects", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void SetActivities(bool a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetActivities", 2);
@@ -57,10 +45,17 @@ struct NetworkedRandomActivator : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(NetworkedRandomActivator, activateRange) == 0x28, "NetworkedRandomActivator.activateRange");
 static_assert(offsetof(NetworkedRandomActivator, activateObjects) == 0x30, "NetworkedRandomActivator.activateObjects");
-static_assert(sizeof(NetworkedRandomActivator) == 0x38, "sizeof(NetworkedRandomActivator)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_SortColumnDescription_;
-struct UnityEngine_UIElements_Column;
-
-struct alignas(8) UnityEngine_UIElements_SortColumnDescription : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_SortColumnDescription : ::pha::il2cpp::Il2CppObject {
     int32_t m_ColumnIndex;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::il2cpp::Il2CppString* m_ColumnName;  // 0x18
-    int32_t m_SortDirection;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_UIElements_Column* _column_k__BackingField;  // 0x28
-    ::pha::game::System_Action_SortColumnDescription_* changed;  // 0x30
+    Il2CppString* m_ColumnName;  // 0x18
+    Il2CppObject* m_SortDirection;  // 0x20
+    Il2CppObject* propertyChanged;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* changed;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.SortColumnDescription");
+        return klass;
+    }
+    void add_propertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_propertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_propertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_propertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_columnName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_columnName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_columnName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_columnName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_columnIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_columnIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_columnIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_columnIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_column() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_column", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_column(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_column", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_direction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_direction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_direction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_direction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_changed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_changed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_changed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_changed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NotifyPropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyPropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_SortColumnDescription) == 0x38, "sizeof(UnityEngine_UIElements_SortColumnDescription)");
+static_assert(offsetof(UnityEngine_UIElements_SortColumnDescription, m_ColumnIndex) == 0x10, "UnityEngine_UIElements_SortColumnDescription.m_ColumnIndex");
+static_assert(offsetof(UnityEngine_UIElements_SortColumnDescription, m_ColumnName) == 0x18, "UnityEngine_UIElements_SortColumnDescription.m_ColumnName");
+static_assert(offsetof(UnityEngine_UIElements_SortColumnDescription, m_SortDirection) == 0x20, "UnityEngine_UIElements_SortColumnDescription.m_SortDirection");
+static_assert(offsetof(UnityEngine_UIElements_SortColumnDescription, propertyChanged) == 0x28, "UnityEngine_UIElements_SortColumnDescription.propertyChanged");
+static_assert(offsetof(UnityEngine_UIElements_SortColumnDescription, changed) == 0x38, "UnityEngine_UIElements_SortColumnDescription.changed");
 
 }  // namespace pha::game

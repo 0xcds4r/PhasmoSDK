@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_UserStatsStored_t : ::pha::il2cpp::Il2CppObject {
-    uint64_t m_nGameID;  // 0x10
-    int32_t m_eResult;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct Steamworks_UserStatsStored_t {
+    uint64_t m_nGameID;  // 0x0
+    Il2CppObject* m_eResult;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.UserStatsStored_t");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_UserStatsStored_t) == 0x20, "sizeof(Steamworks_UserStatsStored_t)");
+static_assert(offsetof(Steamworks_UserStatsStored_t, m_nGameID) == 0x0, "Steamworks_UserStatsStored_t.m_nGameID");
+static_assert(offsetof(Steamworks_UserStatsStored_t, m_eResult) == 0x8, "Steamworks_UserStatsStored_t.m_eResult");
 
 }  // namespace pha::game

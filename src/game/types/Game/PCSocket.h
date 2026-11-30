@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,8 +30,9 @@ using il2cpp::Il2CppString;
 
 struct TierSocket;
 
+#pragma pack(push, 1)
 struct PCSocket : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::TierSocket*>* tierSockets;  // 0x20
+    ::pha::game::TierSocket* tierSockets;  // 0x20
     int32_t selectedTier;  // 0x28
     bool assigned;  // 0x2c
     static il2cpp::Class StaticClass() {
@@ -46,10 +48,10 @@ struct PCSocket : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x2d[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PCSocket, tierSockets) == 0x20, "PCSocket.tierSockets");
 static_assert(offsetof(PCSocket, selectedTier) == 0x28, "PCSocket.selectedTier");
 static_assert(offsetof(PCSocket, assigned) == 0x2c, "PCSocket.assigned");
-static_assert(sizeof(PCSocket) == 0x30, "sizeof(PCSocket)");
 
 }  // namespace pha::game

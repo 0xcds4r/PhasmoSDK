@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/IO/Stream.h"
+#include "game/types/Game/Stream.h"
 
 namespace pha::game {
 
@@ -29,29 +30,263 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_ICryptoTransform;
-struct System_Threading_SemaphoreSlim;
-
-struct alignas(8) System_Security_Cryptography_CryptoStream : ::pha::game::System_IO_Stream {
-    ::pha::game::System_IO_Stream* _stream;  // 0x28
-    ::pha::game::System_Security_Cryptography_ICryptoTransform* _transform;  // 0x30
-    int32_t _transformMode;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    Il2CppArray<uint8_t>* _inputBuffer;  // 0x40
-    int32_t _inputBufferIndex;  // 0x48
-    int32_t _inputBlockSize;  // 0x4c
-    Il2CppArray<uint8_t>* _outputBuffer;  // 0x50
+#pragma pack(push, 1)
+struct System_Security_Cryptography_CryptoStream : ::pha::game::Stream {
+    ::pha::game::Stream* _stream() const { ::pha::game::Stream* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    Il2CppObject* _transform() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
+    Il2CppObject* _transformMode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    uint8_t _inputBuffer() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    int32_t _inputBufferIndex() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x48, sizeof(value)); return value; }
+    int32_t _inputBlockSize() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
+    uint8_t _outputBuffer;  // 0x50
+    uint8_t _pad_0x51[0x7];
     int32_t _outputBufferIndex;  // 0x58
     int32_t _outputBlockSize;  // 0x5c
     bool _canRead;  // 0x60
     bool _canWrite;  // 0x61
     bool _finalBlockTransformed;  // 0x62
     uint8_t _pad_0x63[0x5];
-    ::pha::game::System_Threading_SemaphoreSlim* _lazyAsyncActiveSemaphore;  // 0x68
+    Il2CppObject* _lazyAsyncActiveSemaphore;  // 0x68
     bool _leaveOpen;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.CryptoStream");
+        return klass;
+    }
+    bool get_CanRead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanRead", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanSeek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanSeek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanWrite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanWrite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int64_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_Position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_Position(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasFlushedFinalBlock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasFlushedFinalBlock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void FlushFinalBlock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushFinalBlock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* FlushAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int64_t Seek(int64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Seek", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0, a1);
+    }
+    void SetLength(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ReadAsync(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* BeginRead(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRead", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t EndRead(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRead", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* ReadAsyncInternal(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsyncInternal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    int32_t ReadByte() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadByte", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void WriteByte(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteByte", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t Read(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    void CheckReadArguments(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckReadArguments", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadAsyncCore(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsyncCore", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* WriteAsync(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* BeginWrite(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginWrite", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void EndWrite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndWrite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* WriteAsyncInternal(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAsyncInternal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void Write(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CheckWriteArguments(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckWriteArguments", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* WriteAsyncCore(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAsyncCore", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitializeBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_AsyncActiveSemaphore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncActiveSemaphore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x71[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_CryptoStream) == 0x78, "sizeof(System_Security_Cryptography_CryptoStream)");
+static_assert(offsetof(System_Security_Cryptography_CryptoStream, _outputBuffer) == 0x50, "System_Security_Cryptography_CryptoStream._outputBuffer");
+static_assert(offsetof(System_Security_Cryptography_CryptoStream, _outputBufferIndex) == 0x58, "System_Security_Cryptography_CryptoStream._outputBufferIndex");
+static_assert(offsetof(System_Security_Cryptography_CryptoStream, _outputBlockSize) == 0x5c, "System_Security_Cryptography_CryptoStream._outputBlockSize");
+static_assert(offsetof(System_Security_Cryptography_CryptoStream, _canRead) == 0x60, "System_Security_Cryptography_CryptoStream._canRead");
+static_assert(offsetof(System_Security_Cryptography_CryptoStream, _canWrite) == 0x61, "System_Security_Cryptography_CryptoStream._canWrite");
+static_assert(offsetof(System_Security_Cryptography_CryptoStream, _finalBlockTransformed) == 0x62, "System_Security_Cryptography_CryptoStream._finalBlockTransformed");
+static_assert(offsetof(System_Security_Cryptography_CryptoStream, _lazyAsyncActiveSemaphore) == 0x68, "System_Security_Cryptography_CryptoStream._lazyAsyncActiveSemaphore");
+static_assert(offsetof(System_Security_Cryptography_CryptoStream, _leaveOpen) == 0x70, "System_Security_Cryptography_CryptoStream._leaveOpen");
 
 }  // namespace pha::game

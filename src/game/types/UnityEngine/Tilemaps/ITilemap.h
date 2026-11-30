@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/NativeArray_Vector3Int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Tilemaps_Tilemap;
-
-struct alignas(8) UnityEngine_Tilemaps_ITilemap : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Tilemaps_Tilemap* m_Tilemap;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Tilemaps_ITilemap : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Tilemap;  // 0x10
     bool m_AddToList;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t m_RefreshCount;  // 0x1c
-    ::pha::game::Unity_Collections_NativeArray_Vector3Int_ m_RefreshPos;  // 0x20
+    Il2CppObject* m_RefreshPos;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Tilemaps.ITilemap");
+        return klass;
+    }
+    void RefreshTile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshTile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* CreateInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void FindAllRefreshPositions(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindAllRefreshPositions", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void GetAllTileData(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllTileData", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Tilemaps_ITilemap) == 0x30, "sizeof(UnityEngine_Tilemaps_ITilemap)");
+static_assert(offsetof(UnityEngine_Tilemaps_ITilemap, m_Tilemap) == 0x10, "UnityEngine_Tilemaps_ITilemap.m_Tilemap");
+static_assert(offsetof(UnityEngine_Tilemaps_ITilemap, m_AddToList) == 0x18, "UnityEngine_Tilemaps_ITilemap.m_AddToList");
+static_assert(offsetof(UnityEngine_Tilemaps_ITilemap, m_RefreshCount) == 0x1c, "UnityEngine_Tilemaps_ITilemap.m_RefreshCount");
+static_assert(offsetof(UnityEngine_Tilemaps_ITilemap, m_RefreshPos) == 0x20, "UnityEngine_Tilemaps_ITilemap.m_RefreshPos");
 
 }  // namespace pha::game

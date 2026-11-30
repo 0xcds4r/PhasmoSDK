@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Serialization_XmlRootAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* dataType;  // 0x10
-    ::pha::il2cpp::Il2CppString* elementName;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlRootAttribute : ::pha::game::System_Attribute {
+    Il2CppString* dataType;  // 0x10
+    Il2CppString* elementName;  // 0x18
     bool isNullable;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::il2cpp::Il2CppString* ns;  // 0x28
+    Il2CppString* ns;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlRootAttribute");
+        return klass;
+    }
+    Il2CppString* get_DataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DataType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DataType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ElementName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElementName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ElementName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ElementName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsNullable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNullable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsNullable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsNullable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Namespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Namespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Namespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddKeyHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddKeyHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlRootAttribute) == 0x30, "sizeof(System_Xml_Serialization_XmlRootAttribute)");
+static_assert(offsetof(System_Xml_Serialization_XmlRootAttribute, dataType) == 0x10, "System_Xml_Serialization_XmlRootAttribute.dataType");
+static_assert(offsetof(System_Xml_Serialization_XmlRootAttribute, elementName) == 0x18, "System_Xml_Serialization_XmlRootAttribute.elementName");
+static_assert(offsetof(System_Xml_Serialization_XmlRootAttribute, isNullable) == 0x20, "System_Xml_Serialization_XmlRootAttribute.isNullable");
+static_assert(offsetof(System_Xml_Serialization_XmlRootAttribute, ns) == 0x28, "System_Xml_Serialization_XmlRootAttribute.ns");
 
 }  // namespace pha::game

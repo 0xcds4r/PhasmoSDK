@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/TimeSpan.h"
+#include "game/types/Game/FrameSkipFilter.h"
 
 namespace pha::game {
 
@@ -29,18 +30,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TextMeshProUGUI;
-
+#pragma pack(push, 1)
 struct StopWatch : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* prefix;  // 0x20
-    ::pha::game::TMPro_TextMeshProUGUI* clockText;  // 0x28
-    ::pha::game::System_TimeSpan timeSpan;  // 0x30
+    Il2CppString* prefix;  // 0x20
+    Il2CppObject* clockText;  // 0x28
+    bool field_30;  // 0x30
+    bool field_31;  // 0x31
+    bool field_32;  // 0x32
+    bool field_33;  // 0x33
+    bool useRealGameTime;  // 0x34
+    uint8_t _pad_0x35[0x3];
+    float field_38;  // 0x38
+    ::pha::game::FrameSkipFilter field_3c;  // 0x3c
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* timeSpan;  // 0x48
+    Il2CppObject* field_50;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("StopWatch");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -53,11 +63,33 @@ struct StopWatch : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    int32_t GetMilliseconds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMilliseconds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(StopWatch, prefix) == 0x20, "StopWatch.prefix");
 static_assert(offsetof(StopWatch, clockText) == 0x28, "StopWatch.clockText");
-static_assert(offsetof(StopWatch, timeSpan) == 0x30, "StopWatch.timeSpan");
-static_assert(sizeof(StopWatch) == 0x38, "sizeof(StopWatch)");
+static_assert(offsetof(StopWatch, field_30) == 0x30, "StopWatch.field_30");
+static_assert(offsetof(StopWatch, field_31) == 0x31, "StopWatch.field_31");
+static_assert(offsetof(StopWatch, field_32) == 0x32, "StopWatch.field_32");
+static_assert(offsetof(StopWatch, field_33) == 0x33, "StopWatch.field_33");
+static_assert(offsetof(StopWatch, useRealGameTime) == 0x34, "StopWatch.useRealGameTime");
+static_assert(offsetof(StopWatch, field_38) == 0x38, "StopWatch.field_38");
+static_assert(offsetof(StopWatch, field_3c) == 0x3c, "StopWatch.field_3c");
+static_assert(offsetof(StopWatch, timeSpan) == 0x48, "StopWatch.timeSpan");
+static_assert(offsetof(StopWatch, field_50) == 0x50, "StopWatch.field_50");
 
 }  // namespace pha::game

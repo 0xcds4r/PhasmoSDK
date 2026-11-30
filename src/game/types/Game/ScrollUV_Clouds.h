@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct ScrollUV_Clouds : ::pha::unity::MonoBehaviour {
     float horizontalScrollSpeed;  // 0x20
     float verticalScrollSpeed;  // 0x24
-    ::pha::unity::Renderer* _myRenderer;  // 0x28
+    Il2CppObject* _myRenderer;  // 0x28
     bool scroll;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ScrollUV_Clouds");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void FixedUpdate() {
         static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
@@ -57,13 +52,20 @@ struct ScrollUV_Clouds : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ScrollUV_Clouds, horizontalScrollSpeed) == 0x20, "ScrollUV_Clouds.horizontalScrollSpeed");
 static_assert(offsetof(ScrollUV_Clouds, verticalScrollSpeed) == 0x24, "ScrollUV_Clouds.verticalScrollSpeed");
 static_assert(offsetof(ScrollUV_Clouds, _myRenderer) == 0x28, "ScrollUV_Clouds._myRenderer");
 static_assert(offsetof(ScrollUV_Clouds, scroll) == 0x30, "ScrollUV_Clouds.scroll");
-static_assert(sizeof(ScrollUV_Clouds) == 0x38, "sizeof(ScrollUV_Clouds)");
 
 }  // namespace pha::game

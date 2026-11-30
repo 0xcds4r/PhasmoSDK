@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,7 +28,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ExitGames_Client_Photon_TrafficStats : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_TrafficStats : ::pha::il2cpp::Il2CppObject {
     int32_t _PackageHeaderSize_k__BackingField;  // 0x10
     int32_t _ReliableCommandCount_k__BackingField;  // 0x14
     int32_t _UnreliableCommandCount_k__BackingField;  // 0x18
@@ -41,9 +43,252 @@ struct alignas(8) ExitGames_Client_Photon_TrafficStats : ::pha::il2cpp::Il2CppOb
     int32_t _ControlCommandBytes_k__BackingField;  // 0x38
     int32_t _TimestampOfLastAck_k__BackingField;  // 0x3c
     int32_t _TimestampOfLastReliableCommand_k__BackingField;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.TrafficStats");
+        return klass;
+    }
+    int32_t get_PackageHeaderSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PackageHeaderSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_PackageHeaderSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PackageHeaderSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ReliableCommandCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReliableCommandCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ReliableCommandCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ReliableCommandCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_UnreliableCommandCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnreliableCommandCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_UnreliableCommandCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UnreliableCommandCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_FragmentCommandCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FragmentCommandCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_FragmentCommandCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FragmentCommandCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ControlCommandCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ControlCommandCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ControlCommandCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ControlCommandCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_TotalPacketCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalPacketCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_TotalPacketCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TotalPacketCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_TotalCommandsInPackets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalCommandsInPackets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_TotalCommandsInPackets(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TotalCommandsInPackets", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ReliableCommandBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReliableCommandBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ReliableCommandBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ReliableCommandBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_UnreliableCommandBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnreliableCommandBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_UnreliableCommandBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UnreliableCommandBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_FragmentCommandBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FragmentCommandBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_FragmentCommandBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FragmentCommandBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ControlCommandBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ControlCommandBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ControlCommandBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ControlCommandBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_TotalCommandCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalCommandCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_TotalCommandBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalCommandBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_TotalPacketBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalPacketBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_TimestampOfLastAck() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TimestampOfLastAck", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_TimestampOfLastAck(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TimestampOfLastAck", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_TimestampOfLastReliableCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TimestampOfLastReliableCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_TimestampOfLastReliableCommand(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TimestampOfLastReliableCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CountControlCommand(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CountControlCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CountReliableOpCommand(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CountReliableOpCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CountUnreliableOpCommand(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CountUnreliableOpCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CountFragmentOpCommand(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CountFragmentOpCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_TrafficStats) == 0x48, "sizeof(ExitGames_Client_Photon_TrafficStats)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Remoting_Activation_IActivator;
-
-struct alignas(8) System_Runtime_Remoting_Activation_ContextLevelActivator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_Remoting_Activation_IActivator* m_NextActivator;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Activation_ContextLevelActivator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_NextActivator;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Activation.ContextLevelActivator");
+        return klass;
+    }
+    Il2CppObject* get_NextActivator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NextActivator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Activate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Activate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Activation_ContextLevelActivator) == 0x18, "sizeof(System_Runtime_Remoting_Activation_ContextLevelActivator)");
+static_assert(offsetof(System_Runtime_Remoting_Activation_ContextLevelActivator, m_NextActivator) == 0x10, "System_Runtime_Remoting_Activation_ContextLevelActivator.m_NextActivator");
 
 }  // namespace pha::game

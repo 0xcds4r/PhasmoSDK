@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Mesh;
-struct UnityEngine_MeshCollider;
-
-struct alignas(8) Micosmo_SensorToolkit_FOVCollider : ::pha::unity::MonoBehaviour {
-    float Length;  // 0x20
-    float NearDistance;  // 0x24
-    float FOVAngle;  // 0x28
-    float ElevationAngle;  // 0x2c
-    int32_t Resolution;  // 0x30
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_FOVCollider : ::pha::unity::MonoBehaviour {
+    float field_20;  // 0x20
+    float field_24;  // 0x24
+    float field_28;  // 0x28
+    float field_2c;  // 0x2c
+    int32_t field_30;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_Mesh* mesh;  // 0x38
-    ::pha::game::UnityEngine_MeshCollider* mc;  // 0x40
-    Il2CppArray<::pha::unity::Vector3*>* pts;  // 0x48
-    Il2CppArray<int32_t>* triangles;  // 0x50
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    int32_t field_50;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.FOVCollider");
+        return klass;
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_FOVMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FOVMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CreateCollider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCollider", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_FOVCollider) == 0x58, "sizeof(Micosmo_SensorToolkit_FOVCollider)");
+static_assert(offsetof(Micosmo_SensorToolkit_FOVCollider, field_20) == 0x20, "Micosmo_SensorToolkit_FOVCollider.field_20");
+static_assert(offsetof(Micosmo_SensorToolkit_FOVCollider, field_24) == 0x24, "Micosmo_SensorToolkit_FOVCollider.field_24");
+static_assert(offsetof(Micosmo_SensorToolkit_FOVCollider, field_28) == 0x28, "Micosmo_SensorToolkit_FOVCollider.field_28");
+static_assert(offsetof(Micosmo_SensorToolkit_FOVCollider, field_2c) == 0x2c, "Micosmo_SensorToolkit_FOVCollider.field_2c");
+static_assert(offsetof(Micosmo_SensorToolkit_FOVCollider, field_30) == 0x30, "Micosmo_SensorToolkit_FOVCollider.field_30");
+static_assert(offsetof(Micosmo_SensorToolkit_FOVCollider, field_38) == 0x38, "Micosmo_SensorToolkit_FOVCollider.field_38");
+static_assert(offsetof(Micosmo_SensorToolkit_FOVCollider, field_40) == 0x40, "Micosmo_SensorToolkit_FOVCollider.field_40");
+static_assert(offsetof(Micosmo_SensorToolkit_FOVCollider, field_48) == 0x48, "Micosmo_SensorToolkit_FOVCollider.field_48");
+static_assert(offsetof(Micosmo_SensorToolkit_FOVCollider, field_50) == 0x50, "Micosmo_SensorToolkit_FOVCollider.field_50");
 
 }  // namespace pha::game

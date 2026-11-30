@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/FilteringSettings.h"
 #include "game/types/UnityEngine/Rendering/Universal/ScriptableRenderPass.h"
 
 namespace pha::game {
@@ -30,22 +30,169 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ShaderTagId_;
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_Internal_DepthNormalOnlyPass_PassData;
+struct DepthNormalOnlyPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_Internal_DepthNormalOnlyPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::System_Collections_Generic_List_ShaderTagId_* _shaderTagIds_k__BackingField;  // 0xe0
-    ::pha::game::UnityEngine_Rendering_RTHandle* _depthHandle_k__BackingField;  // 0xe8
-    ::pha::game::UnityEngine_Rendering_RTHandle* _normalHandle_k__BackingField;  // 0xf0
-    ::pha::game::UnityEngine_Rendering_RTHandle* _renderingLayersHandle_k__BackingField;  // 0xf8
-    bool _enableRenderingLayers_k__BackingField;  // 0x100
-    uint8_t _pad_0x101[0x7];
-    ::pha::game::UnityEngine_Rendering_FilteringSettings m_FilteringSettings;  // 0x108
-    uint8_t _pad_0x124[0x4];
-    ::pha::game::UnityEngine_Rendering_Universal_Internal_DepthNormalOnlyPass_PassData* m_PassData;  // 0x128
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Internal_DepthNormalOnlyPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x30];
+    Il2CppObject* m_FilteringSettings;  // 0xe0
+    uint8_t _pad_0xe8[0x18];
+    ::pha::game::DepthNormalOnlyPass_PassData* m_PassData;  // 0x100
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Internal.DepthNormalOnlyPass");
+        return klass;
+    }
+    Il2CppObject* get_shaderTagIds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shaderTagIds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_shaderTagIds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shaderTagIds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_depthHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_depthHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_depthHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_depthHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_normalHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_normalHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_normalHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_renderingLayersHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingLayersHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_renderingLayersHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderingLayersHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableRenderingLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableRenderingLayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableRenderingLayers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableRenderingLayers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::RenderingLayerUtils_MaskSize get_renderingLayersMaskSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingLayersMaskSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::RenderingLayerUtils_MaskSize>(this);
+    }
+    void set_renderingLayersMaskSize(::pha::game::RenderingLayerUtils_MaskSize a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderingLayersMaskSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetGraphicsFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Setup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Setup(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnCameraSetup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void ExecutePass(Il2CppObject* a0, ::pha::game::DepthNormalOnlyPass_PassData* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnCameraCleanup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraCleanup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* InitRendererListParams(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitRendererListParams", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, uint32_t a5, bool a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Internal_DepthNormalOnlyPass) == 0x130, "sizeof(UnityEngine_Rendering_Universal_Internal_DepthNormalOnlyPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DepthNormalOnlyPass, m_FilteringSettings) == 0xe0, "UnityEngine_Rendering_Universal_Internal_DepthNormalOnlyPass.m_FilteringSettings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DepthNormalOnlyPass, m_PassData) == 0x100, "UnityEngine_Rendering_Universal_Internal_DepthNormalOnlyPass.m_PassData");
 
 }  // namespace pha::game

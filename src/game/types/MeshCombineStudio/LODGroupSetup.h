@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_MeshCombiner;
-struct UnityEngine_LODGroup;
-
-struct alignas(8) MeshCombineStudio_LODGroupSetup : ::pha::unity::MonoBehaviour {
-    ::pha::game::MeshCombineStudio_MeshCombiner* meshCombiner;  // 0x20
-    ::pha::game::UnityEngine_LODGroup* lodGroup;  // 0x28
+#pragma pack(push, 1)
+struct MeshCombineStudio_LODGroupSetup : ::pha::unity::MonoBehaviour {
+    Il2CppObject* meshCombiner;  // 0x20
+    Il2CppObject* lodGroup;  // 0x28
     int32_t lodGroupParentIndex;  // 0x30
     int32_t lodCount;  // 0x34
-    Il2CppArray<::pha::game::UnityEngine_LODGroup*>* lodGroups;  // 0x38
+    Il2CppObject* lodGroups;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.LODGroupSetup");
+        return klass;
+    }
+    void AddLODGroupsToChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLODGroupsToChildren", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveLODGroupFromChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLODGroupFromChildren", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Init(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ApplySetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplySetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_LODGroupSetup) == 0x40, "sizeof(MeshCombineStudio_LODGroupSetup)");
+static_assert(offsetof(MeshCombineStudio_LODGroupSetup, meshCombiner) == 0x20, "MeshCombineStudio_LODGroupSetup.meshCombiner");
+static_assert(offsetof(MeshCombineStudio_LODGroupSetup, lodGroup) == 0x28, "MeshCombineStudio_LODGroupSetup.lodGroup");
+static_assert(offsetof(MeshCombineStudio_LODGroupSetup, lodGroupParentIndex) == 0x30, "MeshCombineStudio_LODGroupSetup.lodGroupParentIndex");
+static_assert(offsetof(MeshCombineStudio_LODGroupSetup, lodCount) == 0x34, "MeshCombineStudio_LODGroupSetup.lodCount");
+static_assert(offsetof(MeshCombineStudio_LODGroupSetup, lodGroups) == 0x38, "MeshCombineStudio_LODGroupSetup.lodGroups");
 
 }  // namespace pha::game

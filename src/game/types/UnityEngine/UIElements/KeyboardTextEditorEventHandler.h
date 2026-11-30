@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,84 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Event;
-
-struct alignas(8) UnityEngine_UIElements_KeyboardTextEditorEventHandler : ::pha::game::UnityEngine_UIElements_TextEditorEventHandler {
-    ::pha::game::UnityEngine_Event* m_ImguiEvent;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_KeyboardTextEditorEventHandler : ::pha::game::UnityEngine_UIElements_TextEditorEventHandler {
+    Il2CppObject* m_ImguiEvent;  // 0x20
     bool m_Changed;  // 0x28
-    uint8_t _tail_0x29[0x7];
+    bool m_ShouldInvokeUpdateValue;  // 0x29
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.KeyboardTextEditorEventHandler");
+        return klass;
+    }
+    void HandleEventBubbleUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFocus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnBlur(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBlur", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnIMEInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnIMEInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnKeyDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnKeyDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyTextIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyTextIfNeeded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateLabel(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLabel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnValidateCommandEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidateCommandEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnExecuteCommandEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnExecuteCommandEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x2a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_KeyboardTextEditorEventHandler) == 0x30, "sizeof(UnityEngine_UIElements_KeyboardTextEditorEventHandler)");
+static_assert(offsetof(UnityEngine_UIElements_KeyboardTextEditorEventHandler, m_ImguiEvent) == 0x20, "UnityEngine_UIElements_KeyboardTextEditorEventHandler.m_ImguiEvent");
+static_assert(offsetof(UnityEngine_UIElements_KeyboardTextEditorEventHandler, m_Changed) == 0x28, "UnityEngine_UIElements_KeyboardTextEditorEventHandler.m_Changed");
+static_assert(offsetof(UnityEngine_UIElements_KeyboardTextEditorEventHandler, m_ShouldInvokeUpdateValue) == 0x29, "UnityEngine_UIElements_KeyboardTextEditorEventHandler.m_ShouldInvokeUpdateValue");
 
 }  // namespace pha::game

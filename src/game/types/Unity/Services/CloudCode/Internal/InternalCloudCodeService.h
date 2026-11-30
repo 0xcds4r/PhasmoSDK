@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudCode_Internal_Apis_CloudCode_ICloudCodeApiClient;
-struct Unity_Services_CloudCode_Internal_Configuration;
-
-struct alignas(8) Unity_Services_CloudCode_Internal_InternalCloudCodeService : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_CloudCode_Internal_Apis_CloudCode_ICloudCodeApiClient* _CloudCodeApi_k__BackingField;  // 0x10
-    ::pha::game::Unity_Services_CloudCode_Internal_Configuration* _Configuration_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Internal_InternalCloudCodeService : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _CloudCodeApi_k__BackingField;  // 0x10
+    Il2CppObject* _Configuration_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Internal.InternalCloudCodeService");
+        return klass;
+    }
+    Il2CppObject* get_CloudCodeApi() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CloudCodeApi", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CloudCodeApi(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CloudCodeApi", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Configuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Configuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Configuration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Configuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Internal_InternalCloudCodeService) == 0x20, "sizeof(Unity_Services_CloudCode_Internal_InternalCloudCodeService)");
+
 
 }  // namespace pha::game

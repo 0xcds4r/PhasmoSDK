@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct MeshCombineStudio_CombineCondition {
     int32_t matInstanceId;  // 0x0
     int32_t lightmapIndex;  // 0x4
-    int32_t shadowCastingMode;  // 0x8
-    bool receiveShadows;  // 0xc
-    uint8_t _pad_0xd[0x3];
+    Il2CppObject* shadowCastingMode;  // 0x8
+    bool receiveShadows() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
     float lightmapScale;  // 0x10
-    int32_t lightProbeUsage;  // 0x14
-    int32_t reflectionProbeUsage;  // 0x18
+    Il2CppObject* lightProbeUsage;  // 0x14
+    Il2CppObject* reflectionProbeUsage() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
     uint8_t _pad_0x1c[0x4];
-    ::pha::unity::Transform* probeAnchor;  // 0x20
-    int32_t motionVectorGenerationMode;  // 0x28
-    int32_t layer;  // 0x2c
+    Il2CppObject* probeAnchor;  // 0x20
+    Il2CppObject* motionVectorGenerationMode;  // 0x28
+    int32_t layer() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
     int32_t rootInstanceId;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.CombineCondition");
+        return klass;
+    }
+    static Il2CppObject* get_Default() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Default", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_CombineCondition) == 0x38, "sizeof(MeshCombineStudio_CombineCondition)");
+static_assert(offsetof(MeshCombineStudio_CombineCondition, matInstanceId) == 0x0, "MeshCombineStudio_CombineCondition.matInstanceId");
+static_assert(offsetof(MeshCombineStudio_CombineCondition, lightmapIndex) == 0x4, "MeshCombineStudio_CombineCondition.lightmapIndex");
+static_assert(offsetof(MeshCombineStudio_CombineCondition, shadowCastingMode) == 0x8, "MeshCombineStudio_CombineCondition.shadowCastingMode");
+static_assert(offsetof(MeshCombineStudio_CombineCondition, lightmapScale) == 0x10, "MeshCombineStudio_CombineCondition.lightmapScale");
+static_assert(offsetof(MeshCombineStudio_CombineCondition, lightProbeUsage) == 0x14, "MeshCombineStudio_CombineCondition.lightProbeUsage");
+static_assert(offsetof(MeshCombineStudio_CombineCondition, probeAnchor) == 0x20, "MeshCombineStudio_CombineCondition.probeAnchor");
+static_assert(offsetof(MeshCombineStudio_CombineCondition, motionVectorGenerationMode) == 0x28, "MeshCombineStudio_CombineCondition.motionVectorGenerationMode");
+static_assert(offsetof(MeshCombineStudio_CombineCondition, rootInstanceId) == 0x30, "MeshCombineStudio_CombineCondition.rootInstanceId");
 
 }  // namespace pha::game

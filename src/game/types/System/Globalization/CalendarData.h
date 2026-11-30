@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,116 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_CalendarData : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* sNativeName;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saShortDates;  // 0x18
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saYearMonths;  // 0x20
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saLongDates;  // 0x28
-    ::pha::il2cpp::Il2CppString* sMonthDay;  // 0x30
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saEraNames;  // 0x38
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saAbbrevEraNames;  // 0x40
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saAbbrevEnglishEraNames;  // 0x48
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saDayNames;  // 0x50
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saAbbrevDayNames;  // 0x58
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saSuperShortDayNames;  // 0x60
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saMonthNames;  // 0x68
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saAbbrevMonthNames;  // 0x70
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saMonthGenitiveNames;  // 0x78
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saAbbrevMonthGenitiveNames;  // 0x80
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saLeapYearMonthNames;  // 0x88
+#pragma pack(push, 1)
+struct System_Globalization_CalendarData : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* sNativeName;  // 0x10
+    Il2CppString* saShortDates;  // 0x18
+    Il2CppString* saYearMonths;  // 0x20
+    Il2CppString* saLongDates;  // 0x28
+    Il2CppString* sMonthDay;  // 0x30
+    Il2CppString* saEraNames;  // 0x38
+    Il2CppString* saAbbrevEraNames;  // 0x40
+    Il2CppString* saAbbrevEnglishEraNames;  // 0x48
+    Il2CppString* saDayNames;  // 0x50
+    Il2CppString* saAbbrevDayNames;  // 0x58
+    Il2CppString* saSuperShortDayNames;  // 0x60
+    Il2CppString* saMonthNames;  // 0x68
+    Il2CppString* saAbbrevMonthNames;  // 0x70
+    Il2CppString* saMonthGenitiveNames;  // 0x78
+    Il2CppString* saAbbrevMonthGenitiveNames;  // 0x80
+    Il2CppString* saLeapYearMonthNames;  // 0x88
     int32_t iTwoDigitYearMax;  // 0x90
     int32_t iCurrentEra;  // 0x94
     bool bUseUserOverrides;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.CalendarData");
+        return klass;
+    }
+    void InitializeEraNames(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeEraNames", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppString* GetJapaneseEraNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJapaneseEraNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* GetJapaneseEnglishEraNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJapaneseEnglishEraNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    void InitializeAbbreviatedEraNames(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeAbbreviatedEraNames", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* GetCalendarData(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCalendarData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* CalendarIdToCultureName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalendarIdToCultureName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t nativeGetTwoDigitYearMax(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("nativeGetTwoDigitYearMax", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool nativeGetCalendarData(Il2CppObject* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("nativeGetCalendarData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    bool fill_calendar_data(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("fill_calendar_data", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
     uint8_t _tail_0x99[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_CalendarData) == 0xa0, "sizeof(System_Globalization_CalendarData)");
+static_assert(offsetof(System_Globalization_CalendarData, sNativeName) == 0x10, "System_Globalization_CalendarData.sNativeName");
+static_assert(offsetof(System_Globalization_CalendarData, saShortDates) == 0x18, "System_Globalization_CalendarData.saShortDates");
+static_assert(offsetof(System_Globalization_CalendarData, saYearMonths) == 0x20, "System_Globalization_CalendarData.saYearMonths");
+static_assert(offsetof(System_Globalization_CalendarData, saLongDates) == 0x28, "System_Globalization_CalendarData.saLongDates");
+static_assert(offsetof(System_Globalization_CalendarData, sMonthDay) == 0x30, "System_Globalization_CalendarData.sMonthDay");
+static_assert(offsetof(System_Globalization_CalendarData, saEraNames) == 0x38, "System_Globalization_CalendarData.saEraNames");
+static_assert(offsetof(System_Globalization_CalendarData, saAbbrevEraNames) == 0x40, "System_Globalization_CalendarData.saAbbrevEraNames");
+static_assert(offsetof(System_Globalization_CalendarData, saAbbrevEnglishEraNames) == 0x48, "System_Globalization_CalendarData.saAbbrevEnglishEraNames");
+static_assert(offsetof(System_Globalization_CalendarData, saDayNames) == 0x50, "System_Globalization_CalendarData.saDayNames");
+static_assert(offsetof(System_Globalization_CalendarData, saAbbrevDayNames) == 0x58, "System_Globalization_CalendarData.saAbbrevDayNames");
+static_assert(offsetof(System_Globalization_CalendarData, saSuperShortDayNames) == 0x60, "System_Globalization_CalendarData.saSuperShortDayNames");
+static_assert(offsetof(System_Globalization_CalendarData, saMonthNames) == 0x68, "System_Globalization_CalendarData.saMonthNames");
+static_assert(offsetof(System_Globalization_CalendarData, saAbbrevMonthNames) == 0x70, "System_Globalization_CalendarData.saAbbrevMonthNames");
+static_assert(offsetof(System_Globalization_CalendarData, saMonthGenitiveNames) == 0x78, "System_Globalization_CalendarData.saMonthGenitiveNames");
+static_assert(offsetof(System_Globalization_CalendarData, saAbbrevMonthGenitiveNames) == 0x80, "System_Globalization_CalendarData.saAbbrevMonthGenitiveNames");
+static_assert(offsetof(System_Globalization_CalendarData, saLeapYearMonthNames) == 0x88, "System_Globalization_CalendarData.saLeapYearMonthNames");
+static_assert(offsetof(System_Globalization_CalendarData, iTwoDigitYearMax) == 0x90, "System_Globalization_CalendarData.iTwoDigitYearMax");
+static_assert(offsetof(System_Globalization_CalendarData, iCurrentEra) == 0x94, "System_Globalization_CalendarData.iCurrentEra");
+static_assert(offsetof(System_Globalization_CalendarData, bUseUserOverrides) == 0x98, "System_Globalization_CalendarData.bUseUserOverrides");
 
 }  // namespace pha::game

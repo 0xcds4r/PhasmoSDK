@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_UtilityScripts_TeamExtensions : ::pha::il2cpp::Il2CppObject {
-};
+struct Player;
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_TeamExtensions) == 0x10, "sizeof(Photon_Pun_UtilityScripts_TeamExtensions)");
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_TeamExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.TeamExtensions");
+        return klass;
+    }
+    static ::pha::game::PunTeams_Team GetTeam(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTeam", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::PunTeams_Team>(a0);
+    }
+    static void SetTeam(::pha::game::Player* a0, ::pha::game::PunTeams_Team a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTeam", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

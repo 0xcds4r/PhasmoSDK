@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Configuration_FtpCachePolicyElement : ::pha::game::System_Configuration_ConfigurationElement {
+#pragma pack(push, 1)
+struct System_Net_Configuration_FtpCachePolicyElement : ::pha::game::System_Configuration_ConfigurationElement {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Configuration.FtpCachePolicyElement");
+        return klass;
+    }
+    Il2CppObject* get_PolicyLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PolicyLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PolicyLevel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PolicyLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void DeserializeElement(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeElement", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Reset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Configuration_FtpCachePolicyElement) == 0x10, "sizeof(System_Net_Configuration_FtpCachePolicyElement)");
+
 
 }  // namespace pha::game

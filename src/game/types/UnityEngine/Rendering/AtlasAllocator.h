@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_AtlasAllocator_AtlasNode;
-struct UnityEngine_Rendering_ObjectPool_AtlasAllocator_AtlasNode_;
+struct AtlasAllocator_AtlasNode;
 
-struct alignas(8) UnityEngine_Rendering_AtlasAllocator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_AtlasAllocator_AtlasNode* m_Root;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_AtlasAllocator : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::AtlasAllocator_AtlasNode* m_Root;  // 0x10
     int32_t m_Width;  // 0x18
     int32_t m_Height;  // 0x1c
     bool powerOfTwoPadding;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::UnityEngine_Rendering_ObjectPool_AtlasAllocator_AtlasNode_* m_NodePool;  // 0x28
+    Il2CppObject* m_NodePool;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.AtlasAllocator");
+        return klass;
+    }
+    bool Allocate(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Allocate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_AtlasAllocator) == 0x30, "sizeof(UnityEngine_Rendering_AtlasAllocator)");
+static_assert(offsetof(UnityEngine_Rendering_AtlasAllocator, m_Root) == 0x10, "UnityEngine_Rendering_AtlasAllocator.m_Root");
+static_assert(offsetof(UnityEngine_Rendering_AtlasAllocator, m_Width) == 0x18, "UnityEngine_Rendering_AtlasAllocator.m_Width");
+static_assert(offsetof(UnityEngine_Rendering_AtlasAllocator, m_Height) == 0x1c, "UnityEngine_Rendering_AtlasAllocator.m_Height");
+static_assert(offsetof(UnityEngine_Rendering_AtlasAllocator, powerOfTwoPadding) == 0x20, "UnityEngine_Rendering_AtlasAllocator.powerOfTwoPadding");
+static_assert(offsetof(UnityEngine_Rendering_AtlasAllocator, m_NodePool) == 0x28, "UnityEngine_Rendering_AtlasAllocator.m_NodePool");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-struct UnityEngine_Playables_PlayableBinding_CreateOutputMethod;
+struct PlayableBinding_CreateOutputMethod;
 
+#pragma pack(push, 1)
 struct UnityEngine_Playables_PlayableBinding {
-    ::pha::il2cpp::Il2CppString* m_StreamName;  // 0x0
-    ::pha::unity::Object* m_SourceObject;  // 0x8
-    ::pha::game::System_Type* m_SourceBindingType;  // 0x10
-    ::pha::game::UnityEngine_Playables_PlayableBinding_CreateOutputMethod* m_CreateOutputMethod;  // 0x18
+    Il2CppString* m_StreamName;  // 0x0
+    Il2CppObject* m_SourceObject;  // 0x8
+    Il2CppObject* m_SourceBindingType;  // 0x10
+    ::pha::game::PlayableBinding_CreateOutputMethod* m_CreateOutputMethod;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Playables.PlayableBinding");
+        return klass;
+    }
+    Il2CppObject* get_sourceObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sourceObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateOutput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateOutput", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* CreateInternal(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::PlayableBinding_CreateOutputMethod* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInternal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Playables_PlayableBinding) == 0x20, "sizeof(UnityEngine_Playables_PlayableBinding)");
+static_assert(offsetof(UnityEngine_Playables_PlayableBinding, m_StreamName) == 0x0, "UnityEngine_Playables_PlayableBinding.m_StreamName");
+static_assert(offsetof(UnityEngine_Playables_PlayableBinding, m_SourceObject) == 0x8, "UnityEngine_Playables_PlayableBinding.m_SourceObject");
+static_assert(offsetof(UnityEngine_Playables_PlayableBinding, m_SourceBindingType) == 0x10, "UnityEngine_Playables_PlayableBinding.m_SourceBindingType");
+static_assert(offsetof(UnityEngine_Playables_PlayableBinding, m_CreateOutputMethod) == 0x18, "UnityEngine_Playables_PlayableBinding.m_CreateOutputMethod");
 
 }  // namespace pha::game

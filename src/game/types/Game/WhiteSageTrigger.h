@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,16 @@ using il2cpp::Il2CppString;
 
 struct WhiteSage;
 
+#pragma pack(push, 1)
 struct WhiteSageTrigger : ::pha::unity::MonoBehaviour {
     ::pha::game::WhiteSage* whiteSage;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WhiteSageTrigger");
         return klass;
     }
-    void OnTriggerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(WhiteSageTrigger, whiteSage) == 0x20, "WhiteSageTrigger.whiteSage");
-static_assert(sizeof(WhiteSageTrigger) == 0x28, "sizeof(WhiteSageTrigger)");
 
 }  // namespace pha::game

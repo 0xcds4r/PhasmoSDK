@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/StylePropertyNameCollection/Enumerator.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_StylePropertyName_;
-
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_StylePropertyNameCollection {
-    ::pha::game::System_Collections_Generic_List_StylePropertyName_* propertiesList;  // 0x0
+    Il2CppObject* propertiesList;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StylePropertyNameCollection");
+        return klass;
+    }
+    ::pha::game::StylePropertyNameCollection_Enumerator GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StylePropertyNameCollection_Enumerator>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StylePropertyNameCollection) == 0x8, "sizeof(UnityEngine_UIElements_StylePropertyNameCollection)");
+static_assert(offsetof(UnityEngine_UIElements_StylePropertyNameCollection, propertiesList) == 0x0, "UnityEngine_UIElements_StylePropertyNameCollection.propertiesList");
 
 }  // namespace pha::game

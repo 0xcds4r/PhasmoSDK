@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_PanelSettings;
-
-struct alignas(8) UnityEngine_UIElements_RuntimePanel : ::pha::game::UnityEngine_UIElements_BaseRuntimePanel {
-    ::pha::game::UnityEngine_UIElements_PanelSettings* m_PanelSettings;  // 0x1e8
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_RuntimePanel : ::pha::game::UnityEngine_UIElements_BaseRuntimePanel {
+    Il2CppObject* m_PanelSettings;  // 0x200
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.RuntimePanel");
+        return klass;
+    }
+    Il2CppObject* get_panelSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_panelSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnElementFocus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnElementFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_RuntimePanel) == 0x1f0, "sizeof(UnityEngine_UIElements_RuntimePanel)");
+static_assert(offsetof(UnityEngine_UIElements_RuntimePanel, m_PanelSettings) == 0x200, "UnityEngine_UIElements_RuntimePanel.m_PanelSettings");
 
 }  // namespace pha::game

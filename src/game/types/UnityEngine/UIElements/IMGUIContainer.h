@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/IMGUIContainer/GUIGlobals.h"
+#include "game/types/IMGUIContainer/GUIGlobals.h"
 #include "game/types/UnityEngine/UIElements/VisualElement.h"
 
 namespace pha::game {
@@ -30,37 +31,319 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct UnityEngine_GUILayoutUtility_LayoutCache;
-struct UnityEngine_ObjectGUIState;
-struct UnityEngine_UIElements_FocusChangeDirection;
+struct GUILayoutUtility_LayoutCache;
 
-struct alignas(8) UnityEngine_UIElements_IMGUIContainer : ::pha::game::UnityEngine_UIElements_VisualElement {
-    ::pha::game::System_Action* m_OnGUIHandler;  // 0x3c8
-    ::pha::game::UnityEngine_ObjectGUIState* m_ObjectGUIState;  // 0x3d0
-    bool useOwnerObjectGUIState;  // 0x3d8
-    uint8_t _pad_0x3d9[0x3];
-    ::pha::unity::Rect _lastWorldClip_k__BackingField;  // 0x3dc
-    bool m_CullingEnabled;  // 0x3ec
-    bool m_IsFocusDelegated;  // 0x3ed
-    bool m_RefreshCachedLayout;  // 0x3ee
-    uint8_t _pad_0x3ef[0x1];
-    ::pha::game::UnityEngine_GUILayoutUtility_LayoutCache* m_Cache;  // 0x3f0
-    ::pha::unity::Rect m_CachedClippingRect;  // 0x3f8
-    ::pha::unity::Matrix4x4 m_CachedTransform;  // 0x408
-    int32_t _contextType_k__BackingField;  // 0x448
-    bool lostFocus;  // 0x44c
-    bool receivedFocus;  // 0x44d
-    uint8_t _pad_0x44e[0x2];
-    ::pha::game::UnityEngine_UIElements_FocusChangeDirection* focusChangeDirection;  // 0x450
-    bool hasFocusableControls;  // 0x458
-    uint8_t _pad_0x459[0x3];
-    int32_t newKeyboardFocusControlID;  // 0x45c
-    bool _focusOnlyIfHasFocusableControls_k__BackingField;  // 0x460
-    uint8_t _pad_0x461[0x7];
-    ::pha::game::UnityEngine_UIElements_IMGUIContainer_GUIGlobals m_GUIGlobals;  // 0x468
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_IMGUIContainer : ::pha::game::UnityEngine_UIElements_VisualElement {
+    Il2CppObject* m_OnGUIHandler;  // 0x4a8
+    Il2CppObject* m_ObjectGUIState;  // 0x4b0
+    bool useOwnerObjectGUIState;  // 0x4b8
+    uint8_t _pad_0x4b9[0x13];
+    bool m_CullingEnabled;  // 0x4cc
+    bool m_IsFocusDelegated;  // 0x4cd
+    bool m_RefreshCachedLayout;  // 0x4ce
+    uint8_t _pad_0x4cf[0x1];
+    ::pha::game::GUILayoutUtility_LayoutCache* m_Cache;  // 0x4d0
+    Il2CppObject* m_CachedClippingRect;  // 0x4d8
+    uint8_t _pad_0x4e0[0x8];
+    Il2CppObject* m_CachedTransform;  // 0x4e8
+    uint8_t _pad_0x4f0[0x38];
+    Il2CppObject* m_ContextType;  // 0x528
+    bool lostFocus() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x52c, sizeof(value)); return value; }
+    bool receivedFocus() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x52d, sizeof(value)); return value; }
+    Il2CppObject* focusChangeDirection;  // 0x530
+    bool hasFocusableControls;  // 0x538
+    uint8_t _pad_0x539[0x3];
+    int32_t newKeyboardFocusControlID;  // 0x53c
+    uint8_t _pad_0x540[0x4];
+    ::pha::game::IMGUIContainer_GUIGlobals m_GUIGlobals;  // 0x544
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.IMGUIContainer");
+        return klass;
+    }
+    Il2CppObject* get_onGUIHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onGUIHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onGUIHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onGUIHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_guiState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_guiState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lastWorldClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastWorldClip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lastWorldClip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lastWorldClip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_cullingEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cullingEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_cullingEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cullingEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::GUILayoutUtility_LayoutCache* get_cache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cache", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::GUILayoutUtility_LayoutCache*>(this);
+    }
+    float get_layoutMeasuredWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layoutMeasuredWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_layoutMeasuredHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layoutMeasuredHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_contextType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contextType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_contextType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_contextType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_focusOnlyIfHasFocusableControls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_focusOnlyIfHasFocusableControls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_canGrabFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canGrabFocus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnGenerateVisualContent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGenerateVisualContent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SaveGlobals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveGlobals", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RestoreGlobals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreGlobals", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoOnGUI(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4, Il2CppObject* a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoOnGUI", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void MarkDirtyLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkDirtyLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoIMGUIRepaint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoIMGUIRepaint", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool SendEventToIMGUI(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendEventToIMGUI", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool SendEventToIMGUIRaw(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendEventToIMGUIRaw", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool VerifyBounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyBounds", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsContainerCapturingTheMouse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsContainerCapturingTheMouse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsLocalEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLocalEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsEventInsideLocalWindow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEventInsideLocalWindow", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool IsDockAreaMouseUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDockAreaMouseUp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool HandleIMGUIEvent(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleIMGUIEvent", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool HandleIMGUIEvent(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleIMGUIEvent", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool HandleIMGUIEvent(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleIMGUIEvent", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    void HandleEventBubbleUpDisabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUpDisabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleEventBubbleUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetFoldoutDepthClass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFoldoutDepthClass", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* DoMeasure(float a0, ::pha::game::VisualElement_MeasureMode a1, float a2, ::pha::game::VisualElement_MeasureMode a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoMeasure", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetCurrentClipRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentClipRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void GetCurrentTransformAndClip(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentTransformAndClip", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x5c4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_IMGUIContainer) == 0x4e0, "sizeof(UnityEngine_UIElements_IMGUIContainer)");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, m_OnGUIHandler) == 0x4a8, "UnityEngine_UIElements_IMGUIContainer.m_OnGUIHandler");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, m_ObjectGUIState) == 0x4b0, "UnityEngine_UIElements_IMGUIContainer.m_ObjectGUIState");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, useOwnerObjectGUIState) == 0x4b8, "UnityEngine_UIElements_IMGUIContainer.useOwnerObjectGUIState");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, m_CullingEnabled) == 0x4cc, "UnityEngine_UIElements_IMGUIContainer.m_CullingEnabled");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, m_IsFocusDelegated) == 0x4cd, "UnityEngine_UIElements_IMGUIContainer.m_IsFocusDelegated");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, m_RefreshCachedLayout) == 0x4ce, "UnityEngine_UIElements_IMGUIContainer.m_RefreshCachedLayout");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, m_Cache) == 0x4d0, "UnityEngine_UIElements_IMGUIContainer.m_Cache");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, m_CachedClippingRect) == 0x4d8, "UnityEngine_UIElements_IMGUIContainer.m_CachedClippingRect");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, m_CachedTransform) == 0x4e8, "UnityEngine_UIElements_IMGUIContainer.m_CachedTransform");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, m_ContextType) == 0x528, "UnityEngine_UIElements_IMGUIContainer.m_ContextType");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, focusChangeDirection) == 0x530, "UnityEngine_UIElements_IMGUIContainer.focusChangeDirection");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, hasFocusableControls) == 0x538, "UnityEngine_UIElements_IMGUIContainer.hasFocusableControls");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, newKeyboardFocusControlID) == 0x53c, "UnityEngine_UIElements_IMGUIContainer.newKeyboardFocusControlID");
+static_assert(offsetof(UnityEngine_UIElements_IMGUIContainer, m_GUIGlobals) == 0x544, "UnityEngine_UIElements_IMGUIContainer.m_GUIGlobals");
 
 }  // namespace pha::game

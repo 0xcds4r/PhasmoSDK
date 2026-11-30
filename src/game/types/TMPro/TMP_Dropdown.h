@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,38 +30,420 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_TMP_Dropdown_DropdownItem_;
-struct TMPro_TMP_Dropdown_DropdownEvent;
-struct TMPro_TMP_Dropdown_OptionDataList;
-struct TMPro_TMP_Text;
-struct TMPro_TweenRunner_FloatTween_;
-struct UnityEngine_Coroutine;
-struct UnityEngine_RectTransform;
-struct UnityEngine_UI_Graphic;
-struct UnityEngine_UI_Image;
+struct TMP_Dropdown_DropdownEvent;
+struct TMP_Dropdown_DropdownItem;
+struct TMP_Dropdown_OptionData;
+struct TMP_Dropdown_OptionDataList;
 
-struct alignas(8) TMPro_TMP_Dropdown : ::pha::game::UnityEngine_UI_Selectable {
-    ::pha::game::UnityEngine_RectTransform* m_Template;  // 0x100
-    ::pha::game::TMPro_TMP_Text* m_CaptionText;  // 0x108
-    ::pha::game::UnityEngine_UI_Image* m_CaptionImage;  // 0x110
-    ::pha::game::UnityEngine_UI_Graphic* m_Placeholder;  // 0x118
-    ::pha::game::TMPro_TMP_Text* m_ItemText;  // 0x120
-    ::pha::game::UnityEngine_UI_Image* m_ItemImage;  // 0x128
+#pragma pack(push, 1)
+struct TMPro_TMP_Dropdown : ::pha::game::UnityEngine_UI_Selectable {
+    Il2CppObject* m_Template;  // 0x100
+    Il2CppObject* m_CaptionText;  // 0x108
+    Il2CppObject* m_CaptionImage;  // 0x110
+    Il2CppObject* m_Placeholder;  // 0x118
+    Il2CppObject* m_ItemText;  // 0x120
+    Il2CppObject* m_ItemImage;  // 0x128
     int32_t m_Value;  // 0x130
-    uint8_t _pad_0x134[0x4];
-    ::pha::game::TMPro_TMP_Dropdown_OptionDataList* m_Options;  // 0x138
-    ::pha::game::TMPro_TMP_Dropdown_DropdownEvent* m_OnValueChanged;  // 0x140
+    bool m_MultiSelect;  // 0x134
+    uint8_t _pad_0x135[0x3];
+    ::pha::game::TMP_Dropdown_OptionDataList* m_Options;  // 0x138
+    ::pha::game::TMP_Dropdown_DropdownEvent* m_OnValueChanged;  // 0x140
     float m_AlphaFadeSpeed;  // 0x148
     uint8_t _pad_0x14c[0x4];
-    ::pha::unity::GameObject* m_Dropdown;  // 0x150
-    ::pha::unity::GameObject* m_Blocker;  // 0x158
-    ::pha::game::System_Collections_Generic_List_TMP_Dropdown_DropdownItem_* m_Items;  // 0x160
-    ::pha::game::TMPro_TweenRunner_FloatTween_* m_AlphaTweenRunner;  // 0x168
+    Il2CppObject* m_Dropdown;  // 0x150
+    Il2CppObject* m_Blocker;  // 0x158
+    Il2CppObject* m_Items;  // 0x160
+    Il2CppObject* m_AlphaTweenRunner;  // 0x168
     bool validTemplate;  // 0x170
     uint8_t _pad_0x171[0x7];
-    ::pha::game::UnityEngine_Coroutine* m_Coroutine;  // 0x178
+    Il2CppObject* m_Coroutine;  // 0x178
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_Dropdown");
+        return klass;
+    }
+    Il2CppObject* get_template() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_template", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_template(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_template", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_captionText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_captionText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_captionText(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_captionText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_captionImage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_captionImage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_captionImage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_captionImage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_placeholder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_placeholder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_placeholder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_placeholder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_itemText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_itemText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_itemText(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_itemText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_itemImage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_itemImage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_itemImage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_itemImage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_options() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_options", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_options(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_options", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_Dropdown_DropdownEvent* get_onValueChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onValueChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_Dropdown_DropdownEvent*>(this);
+    }
+    void set_onValueChanged(::pha::game::TMP_Dropdown_DropdownEvent* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onValueChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_alphaFadeSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alphaFadeSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_alphaFadeSpeed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_alphaFadeSpeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_value(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValueWithoutNotify(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValue(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_IsExpanded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsExpanded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_MultiSelect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MultiSelect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_MultiSelect(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MultiSelect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RefreshShownValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshShownValue", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearOptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearOptions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupTemplate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupTemplate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCancel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCancel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Show() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Show", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool IsEverythingValue(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEverythingValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static int32_t EverythingValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EverythingValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    Il2CppObject* CreateBlocker(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateBlocker", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void DestroyBlocker(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyBlocker", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateDropdownList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDropdownList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void DestroyDropdownList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyDropdownList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_Dropdown_DropdownItem* CreateItem(::pha::game::TMP_Dropdown_DropdownItem* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateItem", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_Dropdown_DropdownItem*>(this, a0);
+    }
+    void DestroyItem(::pha::game::TMP_Dropdown_DropdownItem* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TMP_Dropdown_DropdownItem* AddItem(::pha::game::TMP_Dropdown_OptionData* a0, bool a1, ::pha::game::TMP_Dropdown_DropdownItem* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddItem", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TMP_Dropdown_DropdownItem*>(this, a0, a1, a2, a3);
+    }
+    void AlphaFadeList(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlphaFadeList", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AlphaFadeList(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlphaFadeList", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetAlpha(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAlpha", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Hide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hide", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* DelayedDestroyDropdownList(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DelayedDestroyDropdownList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ImmediateDestroyDropdownList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImmediateDestroyDropdownList", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSelectItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t FirstActiveFlagIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FirstActiveFlagIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_Dropdown) == 0x180, "sizeof(TMPro_TMP_Dropdown)");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_Template) == 0x100, "TMPro_TMP_Dropdown.m_Template");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_CaptionText) == 0x108, "TMPro_TMP_Dropdown.m_CaptionText");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_CaptionImage) == 0x110, "TMPro_TMP_Dropdown.m_CaptionImage");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_Placeholder) == 0x118, "TMPro_TMP_Dropdown.m_Placeholder");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_ItemText) == 0x120, "TMPro_TMP_Dropdown.m_ItemText");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_ItemImage) == 0x128, "TMPro_TMP_Dropdown.m_ItemImage");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_Value) == 0x130, "TMPro_TMP_Dropdown.m_Value");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_MultiSelect) == 0x134, "TMPro_TMP_Dropdown.m_MultiSelect");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_Options) == 0x138, "TMPro_TMP_Dropdown.m_Options");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_OnValueChanged) == 0x140, "TMPro_TMP_Dropdown.m_OnValueChanged");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_AlphaFadeSpeed) == 0x148, "TMPro_TMP_Dropdown.m_AlphaFadeSpeed");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_Dropdown) == 0x150, "TMPro_TMP_Dropdown.m_Dropdown");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_Blocker) == 0x158, "TMPro_TMP_Dropdown.m_Blocker");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_Items) == 0x160, "TMPro_TMP_Dropdown.m_Items");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_AlphaTweenRunner) == 0x168, "TMPro_TMP_Dropdown.m_AlphaTweenRunner");
+static_assert(offsetof(TMPro_TMP_Dropdown, validTemplate) == 0x170, "TMPro_TMP_Dropdown.validTemplate");
+static_assert(offsetof(TMPro_TMP_Dropdown, m_Coroutine) == 0x178, "TMPro_TMP_Dropdown.m_Coroutine");
 
 }  // namespace pha::game

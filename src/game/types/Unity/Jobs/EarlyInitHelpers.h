@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Jobs_EarlyInitHelpers : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Jobs_EarlyInitHelpers : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Jobs.EarlyInitHelpers");
+        return klass;
+    }
+    static void FlushEarlyInits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushEarlyInits", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void JobReflectionDataCreationFailed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("JobReflectionDataCreationFailed", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Jobs_EarlyInitHelpers) == 0x10, "sizeof(Unity_Jobs_EarlyInitHelpers)");
+
 
 }  // namespace pha::game

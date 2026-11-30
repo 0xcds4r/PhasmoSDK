@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_GarbageCollectMesh;
-struct UnityEngine_MeshFilter;
-struct UnityEngine_MeshRenderer;
-
-struct alignas(8) MeshCombineStudio_CachedComponents : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* go;  // 0x20
-    ::pha::unity::Transform* t;  // 0x28
-    ::pha::game::UnityEngine_MeshRenderer* mr;  // 0x30
-    ::pha::game::UnityEngine_MeshFilter* mf;  // 0x38
-    ::pha::game::MeshCombineStudio_GarbageCollectMesh* garbageCollectMesh;  // 0x40
+#pragma pack(push, 1)
+struct MeshCombineStudio_CachedComponents : ::pha::unity::MonoBehaviour {
+    Il2CppObject* go;  // 0x20
+    Il2CppObject* t;  // 0x28
+    Il2CppObject* mr;  // 0x30
+    Il2CppObject* mf;  // 0x38
+    Il2CppObject* garbageCollectMesh;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.CachedComponents");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_CachedComponents) == 0x48, "sizeof(MeshCombineStudio_CachedComponents)");
+static_assert(offsetof(MeshCombineStudio_CachedComponents, go) == 0x20, "MeshCombineStudio_CachedComponents.go");
+static_assert(offsetof(MeshCombineStudio_CachedComponents, t) == 0x28, "MeshCombineStudio_CachedComponents.t");
+static_assert(offsetof(MeshCombineStudio_CachedComponents, mr) == 0x30, "MeshCombineStudio_CachedComponents.mr");
+static_assert(offsetof(MeshCombineStudio_CachedComponents, mf) == 0x38, "MeshCombineStudio_CachedComponents.mf");
+static_assert(offsetof(MeshCombineStudio_CachedComponents, garbageCollectMesh) == 0x40, "MeshCombineStudio_CachedComponents.garbageCollectMesh");
 
 }  // namespace pha::game

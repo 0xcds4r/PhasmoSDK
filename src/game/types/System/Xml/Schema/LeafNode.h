@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_LeafNode : ::pha::game::System_Xml_Schema_SyntaxTreeNode {
+#pragma pack(push, 1)
+struct System_Xml_Schema_LeafNode : ::pha::game::System_Xml_Schema_SyntaxTreeNode {
     int32_t pos;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.LeafNode");
+        return klass;
+    }
+    int32_t get_Pos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Pos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Pos(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Pos", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExpandTree(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandTree", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ConstructPos(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstructPos", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool get_IsNullable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNullable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_LeafNode) == 0x18, "sizeof(System_Xml_Schema_LeafNode)");
+static_assert(offsetof(System_Xml_Schema_LeafNode, pos) == 0x10, "System_Xml_Schema_LeafNode.pos");
 
 }  // namespace pha::game

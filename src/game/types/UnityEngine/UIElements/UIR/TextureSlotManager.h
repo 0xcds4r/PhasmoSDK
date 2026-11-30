@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_TextureId;
-struct UnityEngine_UIElements_TextureRegistry;
-
-struct alignas(8) UnityEngine_UIElements_UIR_TextureSlotManager : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_UIElements_TextureId*>* m_Textures;  // 0x10
-    Il2CppArray<int32_t>* m_Tickets;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_TextureSlotManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Textures;  // 0x10
+    int32_t m_Tickets;  // 0x18
+    uint8_t _pad_0x1c[0x4];
     int32_t m_CurrentTicket;  // 0x20
     int32_t m_FirstUsedTicket;  // 0x24
-    Il2CppArray<::pha::unity::Vector4*>* m_GpuTextures;  // 0x28
-    int32_t _FreeSlots_k__BackingField;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_UIElements_TextureRegistry* textureRegistry;  // 0x38
+    Il2CppObject* m_GpuTextures;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* textureRegistry;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.TextureSlotManager");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartNewBatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartNewBatch", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t IndexOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void MarkUsed(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkUsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_FreeSlots() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FreeSlots", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_FreeSlots(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FreeSlots", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t FindOldestSlot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindOldestSlot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Bind(Il2CppObject* a0, float a1, float a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void SetGpuData(int32_t a0, Il2CppObject* a1, int32_t a2, int32_t a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGpuData", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_TextureSlotManager) == 0x40, "sizeof(UnityEngine_UIElements_UIR_TextureSlotManager)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextureSlotManager, m_Textures) == 0x10, "UnityEngine_UIElements_UIR_TextureSlotManager.m_Textures");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextureSlotManager, m_Tickets) == 0x18, "UnityEngine_UIElements_UIR_TextureSlotManager.m_Tickets");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextureSlotManager, m_CurrentTicket) == 0x20, "UnityEngine_UIElements_UIR_TextureSlotManager.m_CurrentTicket");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextureSlotManager, m_FirstUsedTicket) == 0x24, "UnityEngine_UIElements_UIR_TextureSlotManager.m_FirstUsedTicket");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextureSlotManager, m_GpuTextures) == 0x28, "UnityEngine_UIElements_UIR_TextureSlotManager.m_GpuTextures");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextureSlotManager, textureRegistry) == 0x38, "UnityEngine_UIElements_UIR_TextureSlotManager.textureRegistry");
 
 }  // namespace pha::game

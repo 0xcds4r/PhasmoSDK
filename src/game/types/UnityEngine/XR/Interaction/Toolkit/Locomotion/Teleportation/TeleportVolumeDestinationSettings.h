@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,115 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_ITeleportationVolumeAnchorFilter;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings : ::pha::il2cpp::Il2CppObject {
     bool m_EnableDestinationEvaluationDelay;  // 0x10
     uint8_t _pad_0x11[0x3];
     float m_DestinationEvaluationDelayTime;  // 0x14
     bool m_PollForDestinationChange;  // 0x18
     uint8_t _pad_0x19[0x3];
     float m_DestinationPollFrequency;  // 0x1c
-    ::pha::unity::Object* m_DestinationFilterObject;  // 0x20
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_ITeleportationVolumeAnchorFilter* m_DestinationEvaluationFilter;  // 0x28
+    Il2CppObject* m_DestinationFilterObject;  // 0x20
+    Il2CppObject* m_DestinationEvaluationFilter;  // 0x28
     bool m_AssignedFilter;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation.TeleportVolumeDestinationSettings");
+        return klass;
+    }
+    bool get_enableDestinationEvaluationDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableDestinationEvaluationDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableDestinationEvaluationDelay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableDestinationEvaluationDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_destinationEvaluationDelayTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destinationEvaluationDelayTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_destinationEvaluationDelayTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_destinationEvaluationDelayTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_pollForDestinationChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pollForDestinationChange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_pollForDestinationChange(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pollForDestinationChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_destinationPollFrequency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destinationPollFrequency", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_destinationPollFrequency(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_destinationPollFrequency", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_destinationFilterObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destinationFilterObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_destinationFilterObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_destinationFilterObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_destinationEvaluationFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destinationEvaluationFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_destinationEvaluationFilter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_destinationEvaluationFilter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings) == 0x38, "sizeof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings, m_EnableDestinationEvaluationDelay) == 0x10, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings.m_EnableDestinationEvaluationDelay");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings, m_DestinationEvaluationDelayTime) == 0x14, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings.m_DestinationEvaluationDelayTime");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings, m_PollForDestinationChange) == 0x18, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings.m_PollForDestinationChange");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings, m_DestinationPollFrequency) == 0x1c, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings.m_DestinationPollFrequency");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings, m_DestinationFilterObject) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings.m_DestinationFilterObject");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings, m_DestinationEvaluationFilter) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings.m_DestinationEvaluationFilter");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings, m_AssignedFilter) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings.m_AssignedFilter");
 
 }  // namespace pha::game

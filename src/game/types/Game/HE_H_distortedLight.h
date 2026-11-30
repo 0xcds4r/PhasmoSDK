@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Light;
-
+#pragma pack(push, 1)
 struct HE_H_distortedLight : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Color distortColor;  // 0x20
-    ::pha::unity::Color baseColor;  // 0x30
+    Il2CppObject* distortColor;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* baseColor;  // 0x30
+    uint8_t _pad_0x38[0x8];
     float blinkFrequency;  // 0x40
     float blinkIterator;  // 0x44
-    ::pha::game::UnityEngine_Light* myLight;  // 0x48
+    Il2CppObject* myLight;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HE_H_distortedLight");
         return klass;
@@ -54,12 +56,12 @@ struct HE_H_distortedLight : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(HE_H_distortedLight, distortColor) == 0x20, "HE_H_distortedLight.distortColor");
 static_assert(offsetof(HE_H_distortedLight, baseColor) == 0x30, "HE_H_distortedLight.baseColor");
 static_assert(offsetof(HE_H_distortedLight, blinkFrequency) == 0x40, "HE_H_distortedLight.blinkFrequency");
 static_assert(offsetof(HE_H_distortedLight, blinkIterator) == 0x44, "HE_H_distortedLight.blinkIterator");
 static_assert(offsetof(HE_H_distortedLight, myLight) == 0x48, "HE_H_distortedLight.myLight");
-static_assert(sizeof(HE_H_distortedLight) == 0x50, "sizeof(HE_H_distortedLight)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/ConstrainedExecution_CriticalFinalizerObject.h"
+#include "game/types/System/Runtime/ConstrainedExecution/CriticalFinalizerObject.h"
 
 namespace pha::game {
 
@@ -29,12 +30,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_InteropServices_CriticalHandle : ::pha::game::System_Runtime_ConstrainedExecution_CriticalFinalizerObject {
-    intptr_t handle;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_InteropServices_CriticalHandle : ::pha::game::System_Runtime_ConstrainedExecution_CriticalFinalizerObject {
+    Il2CppObject* handle;  // 0x10
     bool _isClosed;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.InteropServices.CriticalHandle");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void FireCustomerDebugProbe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FireCustomerDebugProbe", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void SetHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsClosed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsClosed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsInvalid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInvalid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ReleaseHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_InteropServices_CriticalHandle) == 0x20, "sizeof(System_Runtime_InteropServices_CriticalHandle)");
+static_assert(offsetof(System_Runtime_InteropServices_CriticalHandle, handle) == 0x10, "System_Runtime_InteropServices_CriticalHandle.handle");
+static_assert(offsetof(System_Runtime_InteropServices_CriticalHandle, _isClosed) == 0x18, "System_Runtime_InteropServices_CriticalHandle._isClosed");
 
 }  // namespace pha::game

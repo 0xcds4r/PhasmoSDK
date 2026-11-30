@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UILineInfo : ::pha::il2cpp::Il2CppObject {
-    int32_t startCharIdx;  // 0x10
-    int32_t height;  // 0x14
-    float topY;  // 0x18
-    float leading;  // 0x1c
+#pragma pack(push, 1)
+struct UnityEngine_UILineInfo {
+    int32_t startCharIdx;  // 0x0
+    int32_t height;  // 0x4
+    float topY;  // 0x8
+    float leading;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UILineInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UILineInfo) == 0x20, "sizeof(UnityEngine_UILineInfo)");
+static_assert(offsetof(UnityEngine_UILineInfo, startCharIdx) == 0x0, "UnityEngine_UILineInfo.startCharIdx");
+static_assert(offsetof(UnityEngine_UILineInfo, height) == 0x4, "UnityEngine_UILineInfo.height");
+static_assert(offsetof(UnityEngine_UILineInfo, topY) == 0x8, "UnityEngine_UILineInfo.topY");
+static_assert(offsetof(UnityEngine_UILineInfo, leading) == 0xc, "UnityEngine_UILineInfo.leading");
 
 }  // namespace pha::game

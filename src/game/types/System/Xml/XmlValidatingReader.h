@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,184 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlValidatingReaderImpl;
-
-struct alignas(8) System_Xml_XmlValidatingReader : ::pha::game::System_Xml_XmlReader {
-    ::pha::game::System_Xml_XmlValidatingReaderImpl* impl;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_XmlValidatingReader : ::pha::game::System_Xml_XmlReader {
+    Il2CppObject* impl;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlValidatingReader");
+        return klass;
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_LocalName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_NamespaceURI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamespaceURI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_Depth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Depth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_BaseURI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseURI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsEmptyElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEmptyElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_AttributeCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttributeCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* GetAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetAttribute", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetAttribute(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* GetAttribute(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetAttribute", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool MoveToAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool MoveToFirstAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToFirstAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool MoveToNextAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToNextAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool MoveToElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ReadAttributeValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAttributeValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Read() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_EOF() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EOF", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_ReadState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReadState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* LookupNamespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookupNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void ResolveEntity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveEntity", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_Namespaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespaces", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlValidatingReader) == 0x18, "sizeof(System_Xml_XmlValidatingReader)");
+static_assert(offsetof(System_Xml_XmlValidatingReader, impl) == 0x10, "System_Xml_XmlValidatingReader.impl");
 
 }  // namespace pha::game

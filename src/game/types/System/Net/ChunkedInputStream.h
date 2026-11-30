@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_HttpListenerContext;
-struct System_Net_MonoChunkParser;
-
-struct alignas(8) System_Net_ChunkedInputStream : ::pha::game::System_Net_RequestStream {
+#pragma pack(push, 1)
+struct System_Net_ChunkedInputStream : ::pha::game::System_Net_RequestStream {
     bool disposed;  // 0x50
     uint8_t _pad_0x51[0x7];
-    ::pha::game::System_Net_MonoChunkParser* decoder;  // 0x58
-    ::pha::game::System_Net_HttpListenerContext* context;  // 0x60
+    Il2CppObject* decoder;  // 0x58
+    Il2CppObject* context;  // 0x60
     bool no_more_data;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.ChunkedInputStream");
+        return klass;
+    }
+    int32_t Read(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    Il2CppObject* BeginRead(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRead", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void OnRead(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRead", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t EndRead(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRead", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x69[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_ChunkedInputStream) == 0x70, "sizeof(System_Net_ChunkedInputStream)");
+static_assert(offsetof(System_Net_ChunkedInputStream, disposed) == 0x50, "System_Net_ChunkedInputStream.disposed");
+static_assert(offsetof(System_Net_ChunkedInputStream, decoder) == 0x58, "System_Net_ChunkedInputStream.decoder");
+static_assert(offsetof(System_Net_ChunkedInputStream, context) == 0x60, "System_Net_ChunkedInputStream.context");
+static_assert(offsetof(System_Net_ChunkedInputStream, no_more_data) == 0x68, "System_Net_ChunkedInputStream.no_more_data");
 
 }  // namespace pha::game

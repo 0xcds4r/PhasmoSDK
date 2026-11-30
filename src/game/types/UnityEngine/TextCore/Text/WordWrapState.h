@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,19 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextCore/Text/Extents.h"
-#include "game/types/UnityEngine/TextCore/Text/FontStyleStack.h"
-#include "game/types/UnityEngine/TextCore/Text/HighlightState.h"
-#include "game/types/UnityEngine/TextCore/Text/LineInfo.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_Color32_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_HighlightState_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_MaterialReference_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_TextAlignment_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_TextColorGradient_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_TextFontWeight_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_float_.h"
-#include "game/types/UnityEngine/TextCore/Text/TextProcessingStack_int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -40,11 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_TextCore_Text_FontAsset;
-struct UnityEngine_TextCore_Text_SpriteAsset;
-struct UnityEngine_TextCore_Text_TextInfo;
-
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_Text_WordWrapState {
     int32_t previousWordBreak;  // 0x0
     int32_t totalCharacterCount;  // 0x4
@@ -69,53 +53,138 @@ struct UnityEngine_TextCore_Text_WordWrapState {
     float previousLineScale;  // 0x50
     float pageAscender;  // 0x54
     int32_t wordCount;  // 0x58
-    int32_t fontStyle;  // 0x5c
-    float fontScale;  // 0x60
+    Il2CppObject* fontStyle;  // 0x5c
+    float fontScale() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x60, sizeof(value)); return value; }
     float fontScaleMultiplier;  // 0x64
     int32_t italicAngle;  // 0x68
     float currentFontSize;  // 0x6c
     float baselineOffset;  // 0x70
     float lineOffset;  // 0x74
-    ::pha::game::UnityEngine_TextCore_Text_TextInfo* textInfo;  // 0x78
-    ::pha::game::UnityEngine_TextCore_Text_LineInfo lineInfo;  // 0x80
-    ::pha::unity::Color32 vertexColor;  // 0xe0
-    ::pha::unity::Color32 underlineColor;  // 0xe4
-    ::pha::unity::Color32 strikethroughColor;  // 0xe8
-    ::pha::unity::Color32 highlightColor;  // 0xec
-    ::pha::game::UnityEngine_TextCore_Text_HighlightState highlightState;  // 0xf0
-    ::pha::game::UnityEngine_TextCore_Text_FontStyleStack basicStyleStack;  // 0x108
-    uint8_t _pad_0x112[0x6];
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_int_ italicAngleStack;  // 0x118
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_Color32_ colorStack;  // 0x138
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_Color32_ underlineColorStack;  // 0x158
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_Color32_ strikethroughColorStack;  // 0x178
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_Color32_ highlightColorStack;  // 0x198
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_HighlightState_ highlightStateStack;  // 0x1b8
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_TextColorGradient_ colorGradientStack;  // 0x1f0
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_float_ sizeStack;  // 0x218
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_float_ indentStack;  // 0x238
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_TextFontWeight_ fontWeightStack;  // 0x258
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_int_ styleStack;  // 0x278
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_float_ baselineStack;  // 0x298
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_int_ actionStack;  // 0x2b8
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_MaterialReference_ materialReferenceStack;  // 0x2d8
-    ::pha::game::UnityEngine_TextCore_Text_TextProcessingStack_TextAlignment_ lineJustificationStack;  // 0x330
-    int32_t lastBaseGlyphIndex;  // 0x350
-    int32_t spriteAnimationId;  // 0x354
-    ::pha::game::UnityEngine_TextCore_Text_FontAsset* currentFontAsset;  // 0x358
-    ::pha::game::UnityEngine_TextCore_Text_SpriteAsset* currentSpriteAsset;  // 0x360
-    ::pha::game::UnityEngine_Material* currentMaterial;  // 0x368
-    int32_t currentMaterialIndex;  // 0x370
-    uint8_t _pad_0x374[0x4];
-    ::pha::game::UnityEngine_TextCore_Text_Extents meshExtents;  // 0x378
-    bool tagNoParsing;  // 0x388
-    bool isNonBreakingSpace;  // 0x389
-    bool isDrivenLineSpacing;  // 0x38a
-    uint8_t _pad_0x38b[0x1];
-    ::pha::unity::Vector3 fxScale;  // 0x38c
-    ::pha::unity::Quaternion fxRotation;  // 0x398
+    Il2CppObject* textInfo;  // 0x78
+    Il2CppObject* lineInfo;  // 0x80
+    uint8_t _pad_0x88[0x58];
+    Il2CppObject* vertexColor;  // 0xe0
+    Il2CppObject* underlineColor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xe4, sizeof(value)); return value; }
+    Il2CppObject* strikethroughColor;  // 0xe8
+    Il2CppObject* highlightColor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xec, sizeof(value)); return value; }
+    Il2CppObject* highlightState;  // 0xf0
+    uint8_t _pad_0xf8[0xc];
+    Il2CppObject* basicStyleStack;  // 0x104
+    uint8_t _pad_0x10c[0x4];
+    Il2CppObject* italicAngleStack;  // 0x110
+    uint8_t _pad_0x118[0x18];
+    Il2CppObject* colorStack;  // 0x130
+    uint8_t _pad_0x138[0x18];
+    Il2CppObject* underlineColorStack;  // 0x150
+    uint8_t _pad_0x158[0x18];
+    Il2CppObject* strikethroughColorStack;  // 0x170
+    uint8_t _pad_0x178[0x18];
+    Il2CppObject* highlightColorStack;  // 0x190
+    uint8_t _pad_0x198[0x18];
+    Il2CppObject* highlightStateStack;  // 0x1b0
+    uint8_t _pad_0x1b8[0x28];
+    Il2CppObject* colorGradientStack;  // 0x1e0
+    uint8_t _pad_0x1e8[0x20];
+    Il2CppObject* sizeStack;  // 0x208
+    uint8_t _pad_0x210[0x18];
+    Il2CppObject* indentStack;  // 0x228
+    uint8_t _pad_0x230[0x18];
+    Il2CppObject* fontWeightStack;  // 0x248
+    uint8_t _pad_0x250[0x18];
+    Il2CppObject* styleStack;  // 0x268
+    uint8_t _pad_0x270[0x18];
+    Il2CppObject* baselineStack;  // 0x288
+    uint8_t _pad_0x290[0x18];
+    Il2CppObject* actionStack;  // 0x2a8
+    uint8_t _pad_0x2b0[0x18];
+    Il2CppObject* materialReferenceStack;  // 0x2c8
+    uint8_t _pad_0x2d0[0x50];
+    Il2CppObject* lineJustificationStack;  // 0x320
+    uint8_t _pad_0x328[0x18];
+    int32_t lastBaseGlyphIndex;  // 0x340
+    int32_t spriteAnimationId;  // 0x344
+    Il2CppObject* currentFontAsset;  // 0x348
+    Il2CppObject* currentSpriteAsset;  // 0x350
+    Il2CppObject* currentMaterial;  // 0x358
+    int32_t currentMaterialIndex;  // 0x360
+    Il2CppObject* meshExtents;  // 0x364
+    uint8_t _pad_0x36c[0x8];
+    bool tagNoParsing;  // 0x374
+    bool isNonBreakingSpace;  // 0x375
+    bool isDrivenLineSpacing;  // 0x376
+    uint8_t _pad_0x377[0x1];
+    Il2CppObject* fxScale;  // 0x378
+    uint8_t _pad_0x380[0x4];
+    Il2CppObject* fxRotation;  // 0x384
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.WordWrapState");
+        return klass;
+    }
+    uint8_t _tail_0x38c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_WordWrapState) == 0x3a8, "sizeof(UnityEngine_TextCore_Text_WordWrapState)");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, previousWordBreak) == 0x0, "UnityEngine_TextCore_Text_WordWrapState.previousWordBreak");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, totalCharacterCount) == 0x4, "UnityEngine_TextCore_Text_WordWrapState.totalCharacterCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, visibleCharacterCount) == 0x8, "UnityEngine_TextCore_Text_WordWrapState.visibleCharacterCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, visibleSpaceCount) == 0xc, "UnityEngine_TextCore_Text_WordWrapState.visibleSpaceCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, visibleSpriteCount) == 0x10, "UnityEngine_TextCore_Text_WordWrapState.visibleSpriteCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, visibleLinkCount) == 0x14, "UnityEngine_TextCore_Text_WordWrapState.visibleLinkCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, firstCharacterIndex) == 0x18, "UnityEngine_TextCore_Text_WordWrapState.firstCharacterIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, firstVisibleCharacterIndex) == 0x1c, "UnityEngine_TextCore_Text_WordWrapState.firstVisibleCharacterIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, lastCharacterIndex) == 0x20, "UnityEngine_TextCore_Text_WordWrapState.lastCharacterIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, lastVisibleCharIndex) == 0x24, "UnityEngine_TextCore_Text_WordWrapState.lastVisibleCharIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, lineNumber) == 0x28, "UnityEngine_TextCore_Text_WordWrapState.lineNumber");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, maxCapHeight) == 0x2c, "UnityEngine_TextCore_Text_WordWrapState.maxCapHeight");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, maxAscender) == 0x30, "UnityEngine_TextCore_Text_WordWrapState.maxAscender");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, maxDescender) == 0x34, "UnityEngine_TextCore_Text_WordWrapState.maxDescender");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, maxLineAscender) == 0x38, "UnityEngine_TextCore_Text_WordWrapState.maxLineAscender");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, maxLineDescender) == 0x3c, "UnityEngine_TextCore_Text_WordWrapState.maxLineDescender");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, startOfLineAscender) == 0x40, "UnityEngine_TextCore_Text_WordWrapState.startOfLineAscender");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, xAdvance) == 0x44, "UnityEngine_TextCore_Text_WordWrapState.xAdvance");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, preferredWidth) == 0x48, "UnityEngine_TextCore_Text_WordWrapState.preferredWidth");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, preferredHeight) == 0x4c, "UnityEngine_TextCore_Text_WordWrapState.preferredHeight");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, previousLineScale) == 0x50, "UnityEngine_TextCore_Text_WordWrapState.previousLineScale");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, pageAscender) == 0x54, "UnityEngine_TextCore_Text_WordWrapState.pageAscender");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, wordCount) == 0x58, "UnityEngine_TextCore_Text_WordWrapState.wordCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, fontStyle) == 0x5c, "UnityEngine_TextCore_Text_WordWrapState.fontStyle");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, fontScaleMultiplier) == 0x64, "UnityEngine_TextCore_Text_WordWrapState.fontScaleMultiplier");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, italicAngle) == 0x68, "UnityEngine_TextCore_Text_WordWrapState.italicAngle");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, currentFontSize) == 0x6c, "UnityEngine_TextCore_Text_WordWrapState.currentFontSize");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, baselineOffset) == 0x70, "UnityEngine_TextCore_Text_WordWrapState.baselineOffset");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, lineOffset) == 0x74, "UnityEngine_TextCore_Text_WordWrapState.lineOffset");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, textInfo) == 0x78, "UnityEngine_TextCore_Text_WordWrapState.textInfo");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, lineInfo) == 0x80, "UnityEngine_TextCore_Text_WordWrapState.lineInfo");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, vertexColor) == 0xe0, "UnityEngine_TextCore_Text_WordWrapState.vertexColor");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, strikethroughColor) == 0xe8, "UnityEngine_TextCore_Text_WordWrapState.strikethroughColor");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, highlightState) == 0xf0, "UnityEngine_TextCore_Text_WordWrapState.highlightState");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, basicStyleStack) == 0x104, "UnityEngine_TextCore_Text_WordWrapState.basicStyleStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, italicAngleStack) == 0x110, "UnityEngine_TextCore_Text_WordWrapState.italicAngleStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, colorStack) == 0x130, "UnityEngine_TextCore_Text_WordWrapState.colorStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, underlineColorStack) == 0x150, "UnityEngine_TextCore_Text_WordWrapState.underlineColorStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, strikethroughColorStack) == 0x170, "UnityEngine_TextCore_Text_WordWrapState.strikethroughColorStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, highlightColorStack) == 0x190, "UnityEngine_TextCore_Text_WordWrapState.highlightColorStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, highlightStateStack) == 0x1b0, "UnityEngine_TextCore_Text_WordWrapState.highlightStateStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, colorGradientStack) == 0x1e0, "UnityEngine_TextCore_Text_WordWrapState.colorGradientStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, sizeStack) == 0x208, "UnityEngine_TextCore_Text_WordWrapState.sizeStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, indentStack) == 0x228, "UnityEngine_TextCore_Text_WordWrapState.indentStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, fontWeightStack) == 0x248, "UnityEngine_TextCore_Text_WordWrapState.fontWeightStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, styleStack) == 0x268, "UnityEngine_TextCore_Text_WordWrapState.styleStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, baselineStack) == 0x288, "UnityEngine_TextCore_Text_WordWrapState.baselineStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, actionStack) == 0x2a8, "UnityEngine_TextCore_Text_WordWrapState.actionStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, materialReferenceStack) == 0x2c8, "UnityEngine_TextCore_Text_WordWrapState.materialReferenceStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, lineJustificationStack) == 0x320, "UnityEngine_TextCore_Text_WordWrapState.lineJustificationStack");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, lastBaseGlyphIndex) == 0x340, "UnityEngine_TextCore_Text_WordWrapState.lastBaseGlyphIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, spriteAnimationId) == 0x344, "UnityEngine_TextCore_Text_WordWrapState.spriteAnimationId");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, currentFontAsset) == 0x348, "UnityEngine_TextCore_Text_WordWrapState.currentFontAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, currentSpriteAsset) == 0x350, "UnityEngine_TextCore_Text_WordWrapState.currentSpriteAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, currentMaterial) == 0x358, "UnityEngine_TextCore_Text_WordWrapState.currentMaterial");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, currentMaterialIndex) == 0x360, "UnityEngine_TextCore_Text_WordWrapState.currentMaterialIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, meshExtents) == 0x364, "UnityEngine_TextCore_Text_WordWrapState.meshExtents");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, tagNoParsing) == 0x374, "UnityEngine_TextCore_Text_WordWrapState.tagNoParsing");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, isNonBreakingSpace) == 0x375, "UnityEngine_TextCore_Text_WordWrapState.isNonBreakingSpace");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, isDrivenLineSpacing) == 0x376, "UnityEngine_TextCore_Text_WordWrapState.isDrivenLineSpacing");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, fxScale) == 0x378, "UnityEngine_TextCore_Text_WordWrapState.fxScale");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordWrapState, fxRotation) == 0x384, "UnityEngine_TextCore_Text_WordWrapState.fxRotation");
 
 }  // namespace pha::game

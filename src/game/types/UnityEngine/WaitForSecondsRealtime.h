@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_WaitForSecondsRealtime : ::pha::game::UnityEngine_CustomYieldInstruction {
-    float _waitTime_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_WaitForSecondsRealtime : ::pha::game::UnityEngine_CustomYieldInstruction {
+    uint8_t _pad_0x10[0x4];
     float m_WaitUntilTime;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.WaitForSecondsRealtime");
+        return klass;
+    }
+    float get_waitTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_waitTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_waitTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_waitTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_keepWaiting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_keepWaiting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_WaitForSecondsRealtime) == 0x18, "sizeof(UnityEngine_WaitForSecondsRealtime)");
+static_assert(offsetof(UnityEngine_WaitForSecondsRealtime, m_WaitUntilTime) == 0x14, "UnityEngine_WaitForSecondsRealtime.m_WaitUntilTime");
 
 }  // namespace pha::game

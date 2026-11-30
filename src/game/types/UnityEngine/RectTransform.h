@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,290 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_RectTransform : ::pha::unity::Transform {
-};
+struct RectTransform_ReapplyDrivenProperties;
 
-static_assert(sizeof(UnityEngine_RectTransform) == 0x18, "sizeof(UnityEngine_RectTransform)");
+#pragma pack(push, 1)
+struct UnityEngine_RectTransform : ::pha::unity::Transform {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.RectTransform");
+        return klass;
+    }
+    static void add_reapplyDrivenProperties(::pha::game::RectTransform_ReapplyDrivenProperties* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_reapplyDrivenProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_reapplyDrivenProperties(::pha::game::RectTransform_ReapplyDrivenProperties* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_reapplyDrivenProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_rect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_anchorMin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchorMin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_anchorMin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anchorMin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_anchorMax() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchorMax", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_anchorMax(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anchorMax", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_anchoredPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchoredPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_anchoredPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anchoredPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sizeDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sizeDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sizeDelta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sizeDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pivot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pivot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pivot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pivot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_anchoredPosition3D() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchoredPosition3D", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_anchoredPosition3D(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anchoredPosition3D", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_offsetMin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_offsetMin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_offsetMin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_offsetMin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_offsetMax() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_offsetMax", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_offsetMax(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_offsetMax", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_sendChildDimensionsChange(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sendChildDimensionsChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ForceUpdateRectTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceUpdateRectTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GetLocalCorners(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalCorners", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetWorldCorners(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWorldCorners", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetSizeWithCurrentAnchors(::pha::game::RectTransform_Axis a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSizeWithCurrentAnchors", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void SendReapplyDrivenProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendReapplyDrivenProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* GetParentSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void get_rect_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rect_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_anchorMin_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchorMin_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_anchorMin_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anchorMin_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_anchorMax_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchorMax_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_anchorMax_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anchorMax_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_anchoredPosition_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchoredPosition_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_anchoredPosition_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anchoredPosition_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_sizeDelta_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sizeDelta_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_sizeDelta_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sizeDelta_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_pivot_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pivot_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_pivot_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pivot_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_sendChildDimensionsChange_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sendChildDimensionsChange_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ForceUpdateRectTransforms_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceUpdateRectTransforms_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

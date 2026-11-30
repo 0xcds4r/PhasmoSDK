@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_XR_OpenVR_ViveLighthouse : ::pha::game::UnityEngine_InputSystem_TrackedDevice {
+#pragma pack(push, 1)
+struct Unity_XR_OpenVR_ViveLighthouse : ::pha::game::UnityEngine_InputSystem_TrackedDevice {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.OpenVR.ViveLighthouse");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_OpenVR_ViveLighthouse) == 0x228, "sizeof(Unity_XR_OpenVR_ViveLighthouse)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_KerningPair_;
-
-struct alignas(8) TMPro_KerningTable : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_KerningPair_* kerningPairs;  // 0x10
+#pragma pack(push, 1)
+struct TMPro_KerningTable : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* kerningPairs;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.KerningTable");
+        return klass;
+    }
+    void AddKerningPair() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddKerningPair", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t AddKerningPair(uint32_t a0, uint32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddKerningPair", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t AddGlyphPairAdjustmentRecord(uint32_t a0, Il2CppObject* a1, uint32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddGlyphPairAdjustmentRecord", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    void RemoveKerningPair(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveKerningPair", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveKerningPair(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveKerningPair", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SortKerningPairs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortKerningPairs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_KerningTable) == 0x18, "sizeof(TMPro_KerningTable)");
+static_assert(offsetof(TMPro_KerningTable, kerningPairs) == 0x10, "TMPro_KerningTable.kerningPairs");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture2D;
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXAudioSpectrumBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_CountProperty;  // 0x28
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_TextureProperty;  // 0x30
-    int32_t FFTWindow;  // 0x38
-    uint32_t Samples;  // 0x3c
-    int32_t Mode;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXAudioSpectrumBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
+    Il2CppObject* m_CountProperty;  // 0x28
+    Il2CppObject* m_TextureProperty;  // 0x30
+    Il2CppObject* FFTWindow;  // 0x38
+    uint32_t Samples() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    ::pha::game::VFXAudioSpectrumBinder_AudioSourceMode Mode;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::unity::AudioSource* AudioSource;  // 0x48
-    ::pha::game::UnityEngine_Texture2D* m_Texture;  // 0x50
-    Il2CppArray<float>* m_AudioCache;  // 0x58
-    Il2CppArray<::pha::unity::Color*>* m_ColorCache;  // 0x60
+    Il2CppObject* AudioSource;  // 0x48
+    Il2CppObject* m_Texture;  // 0x50
+    float m_AudioCache;  // 0x58
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* m_ColorCache;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXAudioSpectrumBinder");
+        return klass;
+    }
+    Il2CppString* get_CountProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CountProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_CountProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CountProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_TextureProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TextureProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_TextureProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TextureProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdateTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXAudioSpectrumBinder) == 0x68, "sizeof(UnityEngine_VFX_Utility_VFXAudioSpectrumBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXAudioSpectrumBinder, m_CountProperty) == 0x28, "UnityEngine_VFX_Utility_VFXAudioSpectrumBinder.m_CountProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXAudioSpectrumBinder, m_TextureProperty) == 0x30, "UnityEngine_VFX_Utility_VFXAudioSpectrumBinder.m_TextureProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXAudioSpectrumBinder, FFTWindow) == 0x38, "UnityEngine_VFX_Utility_VFXAudioSpectrumBinder.FFTWindow");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXAudioSpectrumBinder, Mode) == 0x40, "UnityEngine_VFX_Utility_VFXAudioSpectrumBinder.Mode");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXAudioSpectrumBinder, AudioSource) == 0x48, "UnityEngine_VFX_Utility_VFXAudioSpectrumBinder.AudioSource");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXAudioSpectrumBinder, m_Texture) == 0x50, "UnityEngine_VFX_Utility_VFXAudioSpectrumBinder.m_Texture");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXAudioSpectrumBinder, m_AudioCache) == 0x58, "UnityEngine_VFX_Utility_VFXAudioSpectrumBinder.m_AudioCache");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXAudioSpectrumBinder, m_ColorCache) == 0x60, "UnityEngine_VFX_Utility_VFXAudioSpectrumBinder.m_ColorCache");
 
 }  // namespace pha::game

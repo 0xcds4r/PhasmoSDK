@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/SeasonalTrophyUnlockStatus.h"
 #include "game/types/UnityEngine/ScriptableObject.h"
 
 namespace pha::game {
@@ -30,60 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct SeasonalTrophyUnlocks;
-
+#pragma pack(push, 1)
 struct TrophyUpgrades : ::pha::game::UnityEngine_ScriptableObject {
     bool useCloudTrophyUpgradeThresholds;  // 0x18
     uint8_t _pad_0x19[0x7];
-    Il2CppArray<int64_t>* trophyUpgradeThresholds;  // 0x20
-    Il2CppArray<::pha::game::SeasonalTrophyUnlocks*>* trophyUnlocks;  // 0x28
+    int64_t trophyUpgradeThresholds;  // 0x20
+    Il2CppString* trophyUnlocks;  // 0x28
     bool updatedTrophyThresholds;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrophyUpgrades");
         return klass;
     }
-    void CheckUpdateTrophyUpgradeThresholds() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckUpdateTrophyUpgradeThresholds", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    int32_t GetNumTrophyLevels() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetNumTrophyLevels", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this);
-    }
-    int32_t GetTrophyUpgradeLevel(int64_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetTrophyUpgradeLevel", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this, a0);
-    }
-    int64_t GetTrophyUpgadeLevelScoreClamped(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetTrophyUpgadeLevelScoreClamped", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int64_t>(this, a0);
-    }
-    ::pha::game::SeasonalTrophyUnlockStatus HasUnlockedSeasonalTrophy(::pha::game::SeasonalEventController_SeasonalEventType a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasUnlockedSeasonalTrophy", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::SeasonalTrophyUnlockStatus>(this, a0, a1);
-    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrophyUpgrades, useCloudTrophyUpgradeThresholds) == 0x18, "TrophyUpgrades.useCloudTrophyUpgradeThresholds");
 static_assert(offsetof(TrophyUpgrades, trophyUpgradeThresholds) == 0x20, "TrophyUpgrades.trophyUpgradeThresholds");
 static_assert(offsetof(TrophyUpgrades, trophyUnlocks) == 0x28, "TrophyUpgrades.trophyUnlocks");
 static_assert(offsetof(TrophyUpgrades, updatedTrophyThresholds) == 0x30, "TrophyUpgrades.updatedTrophyThresholds");
-static_assert(sizeof(TrophyUpgrades) == 0x38, "sizeof(TrophyUpgrades)");
 
 }  // namespace pha::game

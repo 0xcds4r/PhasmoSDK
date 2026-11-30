@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_LowLevel_MarkPositionAdjustment {
     float m_XPositionAdjustment;  // 0x0
     float m_YPositionAdjustment;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.LowLevel.MarkPositionAdjustment");
+        return klass;
+    }
+    float get_xPositionAdjustment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xPositionAdjustment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_xPositionAdjustment(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_xPositionAdjustment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_yPositionAdjustment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yPositionAdjustment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_yPositionAdjustment(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_yPositionAdjustment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_LowLevel_MarkPositionAdjustment) == 0x8, "sizeof(UnityEngine_TextCore_LowLevel_MarkPositionAdjustment)");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_MarkPositionAdjustment, m_XPositionAdjustment) == 0x0, "UnityEngine_TextCore_LowLevel_MarkPositionAdjustment.m_XPositionAdjustment");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_MarkPositionAdjustment, m_YPositionAdjustment) == 0x4, "UnityEngine_TextCore_LowLevel_MarkPositionAdjustment.m_YPositionAdjustment");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,150 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlLinkedNode;
-
-struct alignas(8) System_Xml_XmlEntity : ::pha::game::System_Xml_XmlNode {
-    ::pha::il2cpp::Il2CppString* publicId;  // 0x18
-    ::pha::il2cpp::Il2CppString* systemId;  // 0x20
-    ::pha::il2cpp::Il2CppString* notationName;  // 0x28
-    ::pha::il2cpp::Il2CppString* name;  // 0x30
-    ::pha::il2cpp::Il2CppString* unparsedReplacementStr;  // 0x38
-    ::pha::il2cpp::Il2CppString* baseURI;  // 0x40
-    ::pha::game::System_Xml_XmlLinkedNode* lastChild;  // 0x48
+#pragma pack(push, 1)
+struct System_Xml_XmlEntity : ::pha::game::System_Xml_XmlNode {
+    Il2CppString* publicId;  // 0x18
+    Il2CppString* systemId;  // 0x20
+    Il2CppString* notationName;  // 0x28
+    Il2CppString* name;  // 0x30
+    Il2CppString* unparsedReplacementStr;  // 0x38
+    Il2CppString* baseURI;  // 0x40
+    Il2CppObject* lastChild;  // 0x48
     bool childrenFoliating;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlEntity");
+        return klass;
+    }
+    Il2CppObject* CloneNode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_LocalName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_InnerText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InnerText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_InnerText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InnerText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_LastNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LastNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LastNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValidChildType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidChildType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_SystemId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SystemId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_InnerXml(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InnerXml", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteContentTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteContentTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_BaseURI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseURI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetBaseURI(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBaseURI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x51[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlEntity) == 0x58, "sizeof(System_Xml_XmlEntity)");
+static_assert(offsetof(System_Xml_XmlEntity, publicId) == 0x18, "System_Xml_XmlEntity.publicId");
+static_assert(offsetof(System_Xml_XmlEntity, systemId) == 0x20, "System_Xml_XmlEntity.systemId");
+static_assert(offsetof(System_Xml_XmlEntity, notationName) == 0x28, "System_Xml_XmlEntity.notationName");
+static_assert(offsetof(System_Xml_XmlEntity, name) == 0x30, "System_Xml_XmlEntity.name");
+static_assert(offsetof(System_Xml_XmlEntity, unparsedReplacementStr) == 0x38, "System_Xml_XmlEntity.unparsedReplacementStr");
+static_assert(offsetof(System_Xml_XmlEntity, baseURI) == 0x40, "System_Xml_XmlEntity.baseURI");
+static_assert(offsetof(System_Xml_XmlEntity, lastChild) == 0x48, "System_Xml_XmlEntity.lastChild");
+static_assert(offsetof(System_Xml_XmlEntity, childrenFoliating) == 0x50, "System_Xml_XmlEntity.childrenFoliating");
 
 }  // namespace pha::game

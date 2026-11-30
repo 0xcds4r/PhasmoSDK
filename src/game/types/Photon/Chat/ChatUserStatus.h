@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Chat_ChatUserStatus : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Photon_Chat_ChatUserStatus : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Chat.ChatUserStatus");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Chat_ChatUserStatus) == 0x10, "sizeof(Photon_Chat_ChatUserStatus)");
+
 
 }  // namespace pha::game

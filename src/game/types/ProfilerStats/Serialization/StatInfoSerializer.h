@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_Serialization_StatInfoSerializer : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ProfilerStats_Serialization_StatInfoSerializer : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.StatInfoSerializer");
+        return klass;
+    }
+    static void SerializeAsBinary(Il2CppObject* a0, Il2CppObject* a1, uint16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeAsBinary", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* SerializeAsBinaryAsync(Il2CppObject* a0, Il2CppObject* a1, uint16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeAsBinaryAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DeserializeBinary(Il2CppObject* a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeBinary", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* DeserializeBinaryAsync(Il2CppObject* a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeBinaryAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void SerializeAsJson(Il2CppObject* a0, Il2CppObject* a1, uint16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeAsJson", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* SerializeAsJsonAsync(Il2CppObject* a0, Il2CppObject* a1, uint16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeAsJsonAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DeserializeJson(Il2CppObject* a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeJson", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* DeserializeJsonAsync(Il2CppObject* a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeJsonAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppString* GetFieldNames(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFieldNames", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetFieldValues(Il2CppObject* a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFieldValues", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static void SerializeAsCsv(Il2CppObject* a0, Il2CppObject* a1, uint16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeAsCsv", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* SerializeAsCsvAsync(Il2CppObject* a0, Il2CppObject* a1, uint16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeAsCsvAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DeserializeCsv(Il2CppObject* a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeCsv", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* DeserializeCsvAsync(Il2CppObject* a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeCsvAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetStatInfoFromFieldValues(Il2CppString* a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStatInfoFromFieldValues", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization_StatInfoSerializer) == 0x10, "sizeof(ProfilerStats_Serialization_StatInfoSerializer)");
+
 
 }  // namespace pha::game

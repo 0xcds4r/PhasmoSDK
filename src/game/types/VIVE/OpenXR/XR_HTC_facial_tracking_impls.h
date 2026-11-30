@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_FacialTracking_ViveFacialTracking;
-
-struct alignas(8) VIVE_OpenXR_XR_HTC_facial_tracking_impls : ::pha::game::VIVE_OpenXR_XR_HTC_facial_tracking_defs {
-    ::pha::game::VIVE_OpenXR_FacialTracking_ViveFacialTracking* feature;  // 0x48
+#pragma pack(push, 1)
+struct VIVE_OpenXR_XR_HTC_facial_tracking_impls : ::pha::game::VIVE_OpenXR_XR_HTC_facial_tracking_defs {
+    Il2CppObject* feature;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XR_HTC_facial_tracking_impls");
+        return klass;
+    }
+    void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ASSERT_FEATURE() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ASSERT_FEATURE", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* xrCreateFacialTrackerHTC(Il2CppObject* a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("xrCreateFacialTrackerHTC", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* xrDestroyFacialTrackerHTC(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("xrDestroyFacialTrackerHTC", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* xrGetFacialExpressionsHTC(uint64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("xrGetFacialExpressionsHTC", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool GetExpressionWeightings(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExpressionWeightings", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XR_HTC_facial_tracking_impls) == 0x50, "sizeof(VIVE_OpenXR_XR_HTC_facial_tracking_impls)");
+static_assert(offsetof(VIVE_OpenXR_XR_HTC_facial_tracking_impls, feature) == 0x48, "VIVE_OpenXR_XR_HTC_facial_tracking_impls.feature");
 
 }  // namespace pha::game

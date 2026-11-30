@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,18 +32,12 @@ using il2cpp::Il2CppString;
 
 struct FirstPersonController;
 
+#pragma pack(push, 1)
 struct PCStamina : ::pha::game::PlayerStamina {
-    ::pha::game::FirstPersonController* firstPerson;  // 0x68
+    ::pha::game::FirstPersonController* firstPerson;  // 0x60
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCStamina");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -51,37 +46,16 @@ struct PCStamina : ::pha::game::PlayerStamina {
         }
         method.Invoke<void>(this);
     }
-    void StartDraining() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartDraining", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StopDraining() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopDraining", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PCStaminaDrained() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PCStaminaDrained", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PCStaminaRestored() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PCStaminaRestored", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(PCStamina, firstPerson) == 0x68, "PCStamina.firstPerson");
-static_assert(sizeof(PCStamina) == 0x70, "sizeof(PCStamina)");
+static_assert(offsetof(PCStamina, firstPerson) == 0x60, "PCStamina.firstPerson");
 
 }  // namespace pha::game

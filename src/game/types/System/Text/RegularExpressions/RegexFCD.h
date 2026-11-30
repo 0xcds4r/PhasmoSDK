@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Collections/Generic/ValueListBuilder_int_/_1.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,17 +28,131 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RegexFC_;
-
-struct alignas(8) System_Text_RegularExpressions_RegexFCD : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_RegexFC_* _fcStack;  // 0x10
-    ::pha::game::System_Collections_Generic_ValueListBuilder_int__1 _intStack;  // 0x18
-    bool _skipAllChildren;  // 0x38
-    bool _skipchild;  // 0x39
-    bool _failed;  // 0x3a
-    uint8_t _tail_0x3b[0x5];
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_RegexFCD {
+    Il2CppObject* _fcStack;  // 0x0
+    Il2CppObject* _intStack;  // 0x8
+    uint8_t _pad_0x10[0x18];
+    bool _skipAllChildren;  // 0x28
+    bool _skipchild;  // 0x29
+    bool _failed;  // 0x2a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexFCD");
+        return klass;
+    }
+    static Il2CppObject* FirstChars(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FirstChars", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Prefix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Prefix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t Anchors(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Anchors", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t AnchorFromType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AnchorFromType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void PushInt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushInt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IntIsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IntIsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t PopInt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopInt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void PushFC(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushFC", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool FCIsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FCIsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* PopFC() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopFC", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* TopFC() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TopFC", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* RegexFCFromRegexTree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegexFCFromRegexTree", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SkipChild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipChild", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalculateFC(int32_t a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateFC", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0x2b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexFCD) == 0x40, "sizeof(System_Text_RegularExpressions_RegexFCD)");
+static_assert(offsetof(System_Text_RegularExpressions_RegexFCD, _fcStack) == 0x0, "System_Text_RegularExpressions_RegexFCD._fcStack");
+static_assert(offsetof(System_Text_RegularExpressions_RegexFCD, _intStack) == 0x8, "System_Text_RegularExpressions_RegexFCD._intStack");
+static_assert(offsetof(System_Text_RegularExpressions_RegexFCD, _skipAllChildren) == 0x28, "System_Text_RegularExpressions_RegexFCD._skipAllChildren");
+static_assert(offsetof(System_Text_RegularExpressions_RegexFCD, _skipchild) == 0x29, "System_Text_RegularExpressions_RegexFCD._skipchild");
+static_assert(offsetof(System_Text_RegularExpressions_RegexFCD, _failed) == 0x2a, "System_Text_RegularExpressions_RegexFCD._failed");
 
 }  // namespace pha::game

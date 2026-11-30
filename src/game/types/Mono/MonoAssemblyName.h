@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Mono/MonoAssemblyName/_public_key_token_e__FixedBuffer.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_MonoAssemblyName : ::pha::il2cpp::Il2CppObject {
-    intptr_t name;  // 0x10
-    intptr_t culture;  // 0x18
-    intptr_t hash_value;  // 0x20
-    intptr_t public_key;  // 0x28
-    ::pha::game::Mono_MonoAssemblyName__public_key_token_e__FixedBuffer public_key_token;  // 0x30
-    uint8_t _pad_0x31[0x3];
+#pragma pack(push, 1)
+struct Mono_MonoAssemblyName {
+    Il2CppObject* name;  // 0x0
+    Il2CppObject* culture;  // 0x8
+    Il2CppObject* hash_value;  // 0x10
+    Il2CppObject* public_key;  // 0x18
+    Il2CppObject* public_key_token;  // 0x20
+    uint8_t _pad_0x28[0xc];
     uint32_t hash_alg;  // 0x34
     uint32_t hash_len;  // 0x38
     uint32_t flags;  // 0x3c
@@ -44,9 +44,26 @@ struct alignas(8) Mono_MonoAssemblyName : ::pha::il2cpp::Il2CppObject {
     uint16_t build;  // 0x44
     uint16_t revision;  // 0x46
     uint16_t arch;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.MonoAssemblyName");
+        return klass;
+    }
     uint8_t _tail_0x4a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_MonoAssemblyName) == 0x50, "sizeof(Mono_MonoAssemblyName)");
+static_assert(offsetof(Mono_MonoAssemblyName, name) == 0x0, "Mono_MonoAssemblyName.name");
+static_assert(offsetof(Mono_MonoAssemblyName, culture) == 0x8, "Mono_MonoAssemblyName.culture");
+static_assert(offsetof(Mono_MonoAssemblyName, hash_value) == 0x10, "Mono_MonoAssemblyName.hash_value");
+static_assert(offsetof(Mono_MonoAssemblyName, public_key) == 0x18, "Mono_MonoAssemblyName.public_key");
+static_assert(offsetof(Mono_MonoAssemblyName, public_key_token) == 0x20, "Mono_MonoAssemblyName.public_key_token");
+static_assert(offsetof(Mono_MonoAssemblyName, hash_alg) == 0x34, "Mono_MonoAssemblyName.hash_alg");
+static_assert(offsetof(Mono_MonoAssemblyName, hash_len) == 0x38, "Mono_MonoAssemblyName.hash_len");
+static_assert(offsetof(Mono_MonoAssemblyName, flags) == 0x3c, "Mono_MonoAssemblyName.flags");
+static_assert(offsetof(Mono_MonoAssemblyName, major) == 0x40, "Mono_MonoAssemblyName.major");
+static_assert(offsetof(Mono_MonoAssemblyName, minor) == 0x42, "Mono_MonoAssemblyName.minor");
+static_assert(offsetof(Mono_MonoAssemblyName, build) == 0x44, "Mono_MonoAssemblyName.build");
+static_assert(offsetof(Mono_MonoAssemblyName, revision) == 0x46, "Mono_MonoAssemblyName.revision");
+static_assert(offsetof(Mono_MonoAssemblyName, arch) == 0x48, "Mono_MonoAssemblyName.arch");
 
 }  // namespace pha::game

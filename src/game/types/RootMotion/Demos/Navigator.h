@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,121 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AI_NavMeshPath;
-
-struct alignas(8) RootMotion_Demos_Navigator : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct RootMotion_Demos_Navigator : ::pha::il2cpp::Il2CppObject {
     bool activeTargetSeeking;  // 0x10
     uint8_t _pad_0x11[0x3];
     float cornerRadius;  // 0x14
     float recalculateOnPathDistance;  // 0x18
     float maxSampleDistance;  // 0x1c
     float nextPathInterval;  // 0x20
-    ::pha::unity::Vector3 _normalizedDeltaPosition_k__BackingField;  // 0x24
-    int32_t _state_k__BackingField;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::unity::Transform* transform;  // 0x38
+    uint8_t _pad_0x24[0x14];
+    Il2CppObject* transform;  // 0x38
     int32_t cornerIndex;  // 0x40
     uint8_t _pad_0x44[0x4];
-    Il2CppArray<::pha::unity::Vector3*>* corners;  // 0x48
-    ::pha::game::UnityEngine_AI_NavMeshPath* path;  // 0x50
-    ::pha::unity::Vector3 lastTargetPosition;  // 0x58
+    Il2CppObject* corners;  // 0x48
+    Il2CppObject* path;  // 0x50
+    Il2CppObject* lastTargetPosition;  // 0x58
+    uint8_t _pad_0x60[0x4];
     bool initiated;  // 0x64
     uint8_t _pad_0x65[0x3];
     float nextPathTime;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.Navigator");
+        return klass;
+    }
+    Il2CppObject* get_normalizedDeltaPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalizedDeltaPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_normalizedDeltaPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_normalizedDeltaPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Navigator_State get_state() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_state", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Navigator_State>(this);
+    }
+    void set_state(::pha::game::Navigator_State a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_state", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Initiate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CalculatePath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculatePath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Find(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Find", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float HorDistance(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HorDistance", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    void Visualize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Visualize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x6c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_Navigator) == 0x70, "sizeof(RootMotion_Demos_Navigator)");
+static_assert(offsetof(RootMotion_Demos_Navigator, activeTargetSeeking) == 0x10, "RootMotion_Demos_Navigator.activeTargetSeeking");
+static_assert(offsetof(RootMotion_Demos_Navigator, cornerRadius) == 0x14, "RootMotion_Demos_Navigator.cornerRadius");
+static_assert(offsetof(RootMotion_Demos_Navigator, recalculateOnPathDistance) == 0x18, "RootMotion_Demos_Navigator.recalculateOnPathDistance");
+static_assert(offsetof(RootMotion_Demos_Navigator, maxSampleDistance) == 0x1c, "RootMotion_Demos_Navigator.maxSampleDistance");
+static_assert(offsetof(RootMotion_Demos_Navigator, nextPathInterval) == 0x20, "RootMotion_Demos_Navigator.nextPathInterval");
+static_assert(offsetof(RootMotion_Demos_Navigator, transform) == 0x38, "RootMotion_Demos_Navigator.transform");
+static_assert(offsetof(RootMotion_Demos_Navigator, cornerIndex) == 0x40, "RootMotion_Demos_Navigator.cornerIndex");
+static_assert(offsetof(RootMotion_Demos_Navigator, corners) == 0x48, "RootMotion_Demos_Navigator.corners");
+static_assert(offsetof(RootMotion_Demos_Navigator, path) == 0x50, "RootMotion_Demos_Navigator.path");
+static_assert(offsetof(RootMotion_Demos_Navigator, lastTargetPosition) == 0x58, "RootMotion_Demos_Navigator.lastTargetPosition");
+static_assert(offsetof(RootMotion_Demos_Navigator, initiated) == 0x64, "RootMotion_Demos_Navigator.initiated");
+static_assert(offsetof(RootMotion_Demos_Navigator, nextPathTime) == 0x68, "RootMotion_Demos_Navigator.nextPathTime");
 
 }  // namespace pha::game

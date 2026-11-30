@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,184 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_SceneManagement_Scene : ::pha::il2cpp::Il2CppObject {
-    int32_t m_Handle;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_SceneManagement_Scene {
+    int32_t m_Handle;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SceneManagement.Scene");
+        return klass;
+    }
+    static bool IsValidInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* GetPathInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPathInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetNameInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetGUIDInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGUIDInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool GetIsLoadedInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIsLoadedInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t GetBuildIndexInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBuildIndexInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetRootCountInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRootCountInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void GetRootGameObjectsInternal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRootGameObjectsInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    int32_t get_handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_guid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_guid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_path() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_path", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_isLoaded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isLoaded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_buildIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_buildIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_rootCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetRootGameObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRootGameObjects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void GetRootGameObjects(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRootGameObjects", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static void GetPathInternal_Injected(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPathInternal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetNameInternal_Injected(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameInternal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetGUIDInternal_Injected(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGUIDInternal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SceneManagement_Scene) == 0x18, "sizeof(UnityEngine_SceneManagement_Scene)");
+static_assert(offsetof(UnityEngine_SceneManagement_Scene, m_Handle) == 0x0, "UnityEngine_SceneManagement_Scene.m_Handle");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Scripting_PreserveAttribute.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_RuntimeInitializeOnLoadMethodAttribute : ::pha::game::UnityEngine_Scripting_PreserveAttribute {
-    int32_t m_LoadType;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_RuntimeInitializeOnLoadMethodAttribute : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_LoadType;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.RuntimeInitializeOnLoadMethodAttribute");
+        return klass;
+    }
+    void set_loadType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_loadType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_RuntimeInitializeOnLoadMethodAttribute) == 0x18, "sizeof(UnityEngine_RuntimeInitializeOnLoadMethodAttribute)");
+static_assert(offsetof(UnityEngine_RuntimeInitializeOnLoadMethodAttribute, m_LoadType) == 0x10, "UnityEngine_RuntimeInitializeOnLoadMethodAttribute.m_LoadType");
 
 }  // namespace pha::game

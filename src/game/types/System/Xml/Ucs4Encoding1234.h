@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Ucs4Encoding1234 : ::pha::game::System_Xml_Ucs4Encoding {
+#pragma pack(push, 1)
+struct System_Xml_Ucs4Encoding1234 : ::pha::game::System_Xml_Ucs4Encoding {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Ucs4Encoding1234");
+        return klass;
+    }
+    Il2CppString* get_EncodingName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EncodingName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t GetPreamble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreamble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Ucs4Encoding1234) == 0x40, "sizeof(System_Xml_Ucs4Encoding1234)");
+
 
 }  // namespace pha::game

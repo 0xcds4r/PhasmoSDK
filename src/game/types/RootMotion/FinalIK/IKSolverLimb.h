@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/IKSolverLimb/AxisDirection.h"
 #include "game/types/RootMotion/FinalIK/IKSolverTrigonometric.h"
 
 namespace pha::game {
@@ -29,29 +31,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolverLimb_AxisDirection;
-
-struct alignas(8) RootMotion_FinalIK_IKSolverLimb : ::pha::game::RootMotion_FinalIK_IKSolverTrigonometric {
-    int32_t goal;  // 0xa8
-    int32_t bendModifier;  // 0xac
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolverLimb : ::pha::game::RootMotion_FinalIK_IKSolverTrigonometric {
+    Il2CppObject* goal;  // 0xa8
+    ::pha::game::IKSolverLimb_BendModifier bendModifier() const { ::pha::game::IKSolverLimb_BendModifier value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xac, sizeof(value)); return value; }
     float maintainRotationWeight;  // 0xb0
     float bendModifierWeight;  // 0xb4
-    ::pha::unity::Transform* bendGoal;  // 0xb8
+    Il2CppObject* bendGoal;  // 0xb8
     bool maintainBendFor1Frame;  // 0xc0
     bool maintainRotationFor1Frame;  // 0xc1
     uint8_t _pad_0xc2[0x2];
-    ::pha::unity::Quaternion defaultRootRotation;  // 0xc4
-    ::pha::unity::Quaternion parentDefaultRotation;  // 0xd4
-    ::pha::unity::Quaternion bone3RotationBeforeSolve;  // 0xe4
-    ::pha::unity::Quaternion maintainRotation;  // 0xf4
-    ::pha::unity::Quaternion bone3DefaultRotation;  // 0x104
-    ::pha::unity::Vector3 _bendNormal;  // 0x114
-    ::pha::unity::Vector3 animationNormal;  // 0x120
-    uint8_t _pad_0x12c[0x4];
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKSolverLimb_AxisDirection*>* axisDirectionsLeft;  // 0x130
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKSolverLimb_AxisDirection*>* axisDirectionsRight;  // 0x138
+    Il2CppObject* defaultRootRotation;  // 0xc4
+    uint8_t _pad_0xcc[0x8];
+    Il2CppObject* parentDefaultRotation;  // 0xd4
+    uint8_t _pad_0xdc[0x8];
+    Il2CppObject* bone3RotationBeforeSolve;  // 0xe4
+    uint8_t _pad_0xec[0x8];
+    Il2CppObject* maintainRotation;  // 0xf4
+    uint8_t _pad_0xfc[0x8];
+    Il2CppObject* bone3DefaultRotation;  // 0x104
+    uint8_t _pad_0x10c[0x8];
+    Il2CppObject* _bendNormal;  // 0x114
+    uint8_t _pad_0x11c[0x4];
+    Il2CppObject* animationNormal;  // 0x120
+    uint8_t _pad_0x128[0x8];
+    ::pha::game::IKSolverLimb_AxisDirection axisDirectionsLeft;  // 0x130
+    ::pha::game::IKSolverLimb_AxisDirection axisDirectionsRight() const { ::pha::game::IKSolverLimb_AxisDirection value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x138, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolverLimb");
+        return klass;
+    }
+    void MaintainRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaintainRotation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MaintainBend() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaintainBend", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInitiateVirtual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiateVirtual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdateVirtual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdateVirtual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPostSolveVirtual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostSolveVirtual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::IKSolverLimb_AxisDirection get_axisDirections() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_axisDirections", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolverLimb_AxisDirection>(this);
+    }
+    void StoreAxisDirections(::pha::game::IKSolverLimb_AxisDirection* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreAxisDirections", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetModifiedBendNormal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetModifiedBendNormal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolverLimb) == 0x140, "sizeof(RootMotion_FinalIK_IKSolverLimb)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, goal) == 0xa8, "RootMotion_FinalIK_IKSolverLimb.goal");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, maintainRotationWeight) == 0xb0, "RootMotion_FinalIK_IKSolverLimb.maintainRotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, bendModifierWeight) == 0xb4, "RootMotion_FinalIK_IKSolverLimb.bendModifierWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, bendGoal) == 0xb8, "RootMotion_FinalIK_IKSolverLimb.bendGoal");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, maintainBendFor1Frame) == 0xc0, "RootMotion_FinalIK_IKSolverLimb.maintainBendFor1Frame");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, maintainRotationFor1Frame) == 0xc1, "RootMotion_FinalIK_IKSolverLimb.maintainRotationFor1Frame");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, defaultRootRotation) == 0xc4, "RootMotion_FinalIK_IKSolverLimb.defaultRootRotation");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, parentDefaultRotation) == 0xd4, "RootMotion_FinalIK_IKSolverLimb.parentDefaultRotation");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, bone3RotationBeforeSolve) == 0xe4, "RootMotion_FinalIK_IKSolverLimb.bone3RotationBeforeSolve");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, maintainRotation) == 0xf4, "RootMotion_FinalIK_IKSolverLimb.maintainRotation");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, bone3DefaultRotation) == 0x104, "RootMotion_FinalIK_IKSolverLimb.bone3DefaultRotation");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, _bendNormal) == 0x114, "RootMotion_FinalIK_IKSolverLimb._bendNormal");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, animationNormal) == 0x120, "RootMotion_FinalIK_IKSolverLimb.animationNormal");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLimb, axisDirectionsLeft) == 0x130, "RootMotion_FinalIK_IKSolverLimb.axisDirectionsLeft");
 
 }  // namespace pha::game

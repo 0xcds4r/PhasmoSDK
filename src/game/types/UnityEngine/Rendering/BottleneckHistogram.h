@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_BottleneckHistogram {
     float PresentLimited;  // 0x0
     float CPU;  // 0x4
     float GPU;  // 0x8
     float Balanced;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BottleneckHistogram");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BottleneckHistogram) == 0x10, "sizeof(UnityEngine_Rendering_BottleneckHistogram)");
+static_assert(offsetof(UnityEngine_Rendering_BottleneckHistogram, PresentLimited) == 0x0, "UnityEngine_Rendering_BottleneckHistogram.PresentLimited");
+static_assert(offsetof(UnityEngine_Rendering_BottleneckHistogram, CPU) == 0x4, "UnityEngine_Rendering_BottleneckHistogram.CPU");
+static_assert(offsetof(UnityEngine_Rendering_BottleneckHistogram, GPU) == 0x8, "UnityEngine_Rendering_BottleneckHistogram.GPU");
+static_assert(offsetof(UnityEngine_Rendering_BottleneckHistogram, Balanced) == 0xc, "UnityEngine_Rendering_BottleneckHistogram.Balanced");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct TMPro_TMP_Vertex {
-    ::pha::unity::Vector3 position;  // 0x0
-    ::pha::unity::Vector2 uv;  // 0xc
-    ::pha::unity::Vector2 uv2;  // 0x14
-    ::pha::unity::Vector2 uv4;  // 0x1c
-    ::pha::unity::Color32 color;  // 0x24
+    Il2CppObject* position;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* uv;  // 0xc
+    uint8_t _pad_0x14[0x8];
+    Il2CppObject* uv2;  // 0x1c
+    Il2CppObject* color;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_Vertex");
+        return klass;
+    }
+    static Il2CppObject* get_zero() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_zero", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_Vertex) == 0x28, "sizeof(TMPro_TMP_Vertex)");
+static_assert(offsetof(TMPro_TMP_Vertex, position) == 0x0, "TMPro_TMP_Vertex.position");
+static_assert(offsetof(TMPro_TMP_Vertex, uv) == 0xc, "TMPro_TMP_Vertex.uv");
+static_assert(offsetof(TMPro_TMP_Vertex, uv2) == 0x1c, "TMPro_TMP_Vertex.uv2");
+static_assert(offsetof(TMPro_TMP_Vertex, color) == 0x24, "TMPro_TMP_Vertex.color");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,154 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct UnityEngine_Coroutine;
-
-struct alignas(8) UnityEngine_XR_OpenXR_OpenXRRestarter : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Action* onAfterRestart;  // 0x20
-    ::pha::game::System_Action* onAfterShutdown;  // 0x28
-    ::pha::game::System_Action* onQuit;  // 0x30
-    ::pha::game::System_Action* onAfterCoroutine;  // 0x38
-    ::pha::game::System_Action* onAfterSuccessfulRestart;  // 0x40
-    ::pha::game::UnityEngine_Coroutine* m_Coroutine;  // 0x48
-    ::pha::unity::Object* m_PauseAndRestartCoroutineCountLock;  // 0x50
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_OpenXRRestarter : ::pha::unity::MonoBehaviour {
+    Il2CppObject* onAfterRestart;  // 0x20
+    Il2CppObject* onAfterShutdown;  // 0x28
+    Il2CppObject* onQuit;  // 0x30
+    Il2CppObject* onAfterCoroutine;  // 0x38
+    Il2CppObject* onAfterSuccessfulRestart;  // 0x40
+    Il2CppObject* m_Coroutine;  // 0x48
+    Il2CppObject* m_PauseAndRestartCoroutineCountLock;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.OpenXRRestarter");
+        return klass;
+    }
+    void ResetCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isRunning() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRunning", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static float get_TimeBetweenRestartAttempts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TimeBetweenRestartAttempts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void set_TimeBetweenRestartAttempts(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TimeBetweenRestartAttempts", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_PauseAndRestartAttempts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PauseAndRestartAttempts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_PauseAndRestartCoroutineCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PauseAndRestartCoroutineCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_DisableApplicationQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisableApplicationQuit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_DisableApplicationQuit(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DisableApplicationQuit", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Shutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Shutdown", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ShutdownAndRestart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShutdownAndRestart", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PauseAndShutdownAndRestart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PauseAndShutdownAndRestart", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PauseAndRetryInitialization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PauseAndRetryInitialization", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void IncrementPauseAndRestartCoroutineCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncrementPauseAndRestartCoroutineCount", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DecrementPauseAndRestartCoroutineCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecrementPauseAndRestartCoroutineCount", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* PauseAndShutdownAndRestartCoroutine(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PauseAndShutdownAndRestartCoroutine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* PauseAndRetryInitializationCoroutine(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PauseAndRetryInitializationCoroutine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* RestartCoroutine(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestartCoroutine", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_OpenXRRestarter) == 0x58, "sizeof(UnityEngine_XR_OpenXR_OpenXRRestarter)");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRRestarter, onAfterRestart) == 0x20, "UnityEngine_XR_OpenXR_OpenXRRestarter.onAfterRestart");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRRestarter, onAfterShutdown) == 0x28, "UnityEngine_XR_OpenXR_OpenXRRestarter.onAfterShutdown");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRRestarter, onQuit) == 0x30, "UnityEngine_XR_OpenXR_OpenXRRestarter.onQuit");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRRestarter, onAfterCoroutine) == 0x38, "UnityEngine_XR_OpenXR_OpenXRRestarter.onAfterCoroutine");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRRestarter, onAfterSuccessfulRestart) == 0x40, "UnityEngine_XR_OpenXR_OpenXRRestarter.onAfterSuccessfulRestart");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRRestarter, m_Coroutine) == 0x48, "UnityEngine_XR_OpenXR_OpenXRRestarter.m_Coroutine");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRRestarter, m_PauseAndRestartCoroutineCountLock) == 0x50, "UnityEngine_XR_OpenXR_OpenXRRestarter.m_PauseAndRestartCoroutineCountLock");
 
 }  // namespace pha::game

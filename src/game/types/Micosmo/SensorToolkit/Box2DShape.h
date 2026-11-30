@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Micosmo_SensorToolkit_Box2DShape {
-    ::pha::unity::Vector2 HalfExtents;  // 0x0
+    Il2CppObject* HalfExtents;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.Box2DShape");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_Box2DShape) == 0x8, "sizeof(Micosmo_SensorToolkit_Box2DShape)");
+static_assert(offsetof(Micosmo_SensorToolkit_Box2DShape, HalfExtents) == 0x0, "Micosmo_SensorToolkit_Box2DShape.HalfExtents");
 
 }  // namespace pha::game

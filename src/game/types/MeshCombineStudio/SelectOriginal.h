@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_MeshCombiner;
-struct UnityEngine_Material;
-struct UnityEngine_MeshRenderer;
-
-struct alignas(8) MeshCombineStudio_SelectOriginal : ::pha::unity::MonoBehaviour {
-    ::pha::game::MeshCombineStudio_MeshCombiner* meshCombiner;  // 0x20
-    ::pha::unity::Camera* mainCamera;  // 0x28
-    ::pha::game::UnityEngine_Material* matSelect;  // 0x30
-    ::pha::game::UnityEngine_Material* oldMat;  // 0x38
-    ::pha::unity::Vector3 oldPos;  // 0x40
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_MeshRenderer* oldMr;  // 0x50
+#pragma pack(push, 1)
+struct MeshCombineStudio_SelectOriginal : ::pha::unity::MonoBehaviour {
+    Il2CppObject* meshCombiner;  // 0x20
+    Il2CppObject* mainCamera;  // 0x28
+    Il2CppObject* matSelect;  // 0x30
+    Il2CppObject* oldMat;  // 0x38
+    Il2CppObject* oldPos;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* oldMr;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.SelectOriginal");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_SelectOriginal) == 0x58, "sizeof(MeshCombineStudio_SelectOriginal)");
+static_assert(offsetof(MeshCombineStudio_SelectOriginal, meshCombiner) == 0x20, "MeshCombineStudio_SelectOriginal.meshCombiner");
+static_assert(offsetof(MeshCombineStudio_SelectOriginal, mainCamera) == 0x28, "MeshCombineStudio_SelectOriginal.mainCamera");
+static_assert(offsetof(MeshCombineStudio_SelectOriginal, matSelect) == 0x30, "MeshCombineStudio_SelectOriginal.matSelect");
+static_assert(offsetof(MeshCombineStudio_SelectOriginal, oldMat) == 0x38, "MeshCombineStudio_SelectOriginal.oldMat");
+static_assert(offsetof(MeshCombineStudio_SelectOriginal, oldPos) == 0x40, "MeshCombineStudio_SelectOriginal.oldPos");
+static_assert(offsetof(MeshCombineStudio_SelectOriginal, oldMr) == 0x50, "MeshCombineStudio_SelectOriginal.oldMr");
 
 }  // namespace pha::game

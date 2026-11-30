@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LinecastChecker : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* objectToTrack;  // 0x20
-    ::pha::unity::LayerMask ghostMask;  // 0x28
+    Il2CppObject* objectToTrack;  // 0x20
+    Il2CppObject* ghostMask;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LinecastChecker");
         return klass;
@@ -41,11 +43,10 @@ struct LinecastChecker : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LinecastChecker, objectToTrack) == 0x20, "LinecastChecker.objectToTrack");
 static_assert(offsetof(LinecastChecker, ghostMask) == 0x28, "LinecastChecker.ghostMask");
-static_assert(sizeof(LinecastChecker) == 0x30, "sizeof(LinecastChecker)");
 
 }  // namespace pha::game

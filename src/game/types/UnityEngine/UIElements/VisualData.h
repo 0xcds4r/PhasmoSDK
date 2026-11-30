@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,12 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/Background.h"
-#include "game/types/UnityEngine/UIElements/BackgroundPosition.h"
-#include "game/types/UnityEngine/UIElements/BackgroundRepeat.h"
-#include "game/types/UnityEngine/UIElements/BackgroundSize.h"
-#include "game/types/UnityEngine/UIElements/Length.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -33,25 +28,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_VisualData : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Color backgroundColor;  // 0x10
-    ::pha::game::UnityEngine_UIElements_Background backgroundImage;  // 0x20
-    ::pha::game::UnityEngine_UIElements_BackgroundPosition backgroundPositionX;  // 0x40
-    ::pha::game::UnityEngine_UIElements_BackgroundPosition backgroundPositionY;  // 0x50
-    ::pha::game::UnityEngine_UIElements_BackgroundRepeat backgroundRepeat;  // 0x60
-    ::pha::game::UnityEngine_UIElements_BackgroundSize backgroundSize;  // 0x68
-    ::pha::unity::Color borderBottomColor;  // 0x80
-    ::pha::game::UnityEngine_UIElements_Length borderBottomLeftRadius;  // 0x90
-    ::pha::game::UnityEngine_UIElements_Length borderBottomRightRadius;  // 0x98
-    ::pha::unity::Color borderLeftColor;  // 0xa0
-    ::pha::unity::Color borderRightColor;  // 0xb0
-    ::pha::unity::Color borderTopColor;  // 0xc0
-    ::pha::game::UnityEngine_UIElements_Length borderTopLeftRadius;  // 0xd0
-    ::pha::game::UnityEngine_UIElements_Length borderTopRightRadius;  // 0xd8
-    float opacity;  // 0xe0
-    int32_t overflow;  // 0xe4
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_VisualData {
+    Il2CppObject* backgroundColor;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* backgroundImage;  // 0x10
+    uint8_t _pad_0x18[0x18];
+    Il2CppObject* backgroundPositionX;  // 0x30
+    uint8_t _pad_0x38[0x4];
+    Il2CppObject* backgroundPositionY;  // 0x3c
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* backgroundRepeat;  // 0x48
+    Il2CppObject* backgroundSize;  // 0x50
+    uint8_t _pad_0x58[0xc];
+    Il2CppObject* borderBottomColor;  // 0x64
+    uint8_t _pad_0x6c[0x8];
+    Il2CppObject* borderBottomLeftRadius;  // 0x74
+    Il2CppObject* borderBottomRightRadius;  // 0x7c
+    Il2CppObject* borderLeftColor;  // 0x84
+    uint8_t _pad_0x8c[0x8];
+    Il2CppObject* borderRightColor;  // 0x94
+    uint8_t _pad_0x9c[0x8];
+    Il2CppObject* borderTopColor;  // 0xa4
+    uint8_t _pad_0xac[0x8];
+    Il2CppObject* borderTopLeftRadius;  // 0xb4
+    Il2CppObject* borderTopRightRadius;  // 0xbc
+    float opacity;  // 0xc4
+    Il2CppObject* overflow;  // 0xc8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.VisualData");
+        return klass;
+    }
+    Il2CppObject* Copy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_VisualData) == 0xe8, "sizeof(UnityEngine_UIElements_VisualData)");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, backgroundColor) == 0x0, "UnityEngine_UIElements_VisualData.backgroundColor");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, backgroundImage) == 0x10, "UnityEngine_UIElements_VisualData.backgroundImage");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, backgroundPositionX) == 0x30, "UnityEngine_UIElements_VisualData.backgroundPositionX");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, backgroundPositionY) == 0x3c, "UnityEngine_UIElements_VisualData.backgroundPositionY");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, backgroundRepeat) == 0x48, "UnityEngine_UIElements_VisualData.backgroundRepeat");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, backgroundSize) == 0x50, "UnityEngine_UIElements_VisualData.backgroundSize");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, borderBottomColor) == 0x64, "UnityEngine_UIElements_VisualData.borderBottomColor");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, borderBottomLeftRadius) == 0x74, "UnityEngine_UIElements_VisualData.borderBottomLeftRadius");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, borderBottomRightRadius) == 0x7c, "UnityEngine_UIElements_VisualData.borderBottomRightRadius");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, borderLeftColor) == 0x84, "UnityEngine_UIElements_VisualData.borderLeftColor");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, borderRightColor) == 0x94, "UnityEngine_UIElements_VisualData.borderRightColor");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, borderTopColor) == 0xa4, "UnityEngine_UIElements_VisualData.borderTopColor");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, borderTopLeftRadius) == 0xb4, "UnityEngine_UIElements_VisualData.borderTopLeftRadius");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, borderTopRightRadius) == 0xbc, "UnityEngine_UIElements_VisualData.borderTopRightRadius");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, opacity) == 0xc4, "UnityEngine_UIElements_VisualData.opacity");
+static_assert(offsetof(UnityEngine_UIElements_VisualData, overflow) == 0xc8, "UnityEngine_UIElements_VisualData.overflow");
 
 }  // namespace pha::game

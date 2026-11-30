@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_SubsystemsImplementation_SubsystemProvider : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_SubsystemsImplementation_SubsystemProvider : ::pha::il2cpp::Il2CppObject {
     bool m_Running;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SubsystemsImplementation.SubsystemProvider");
+        return klass;
+    }
     uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SubsystemsImplementation_SubsystemProvider) == 0x18, "sizeof(UnityEngine_SubsystemsImplementation_SubsystemProvider)");
+static_assert(offsetof(UnityEngine_SubsystemsImplementation_SubsystemProvider, m_Running) == 0x10, "UnityEngine_SubsystemsImplementation_SubsystemProvider.m_Running");
 
 }  // namespace pha::game

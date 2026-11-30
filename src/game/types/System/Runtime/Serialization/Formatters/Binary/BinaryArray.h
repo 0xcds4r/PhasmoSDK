@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_BinaryArray : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_BinaryArray : ::pha::il2cpp::Il2CppObject {
     int32_t objectId;  // 0x10
     int32_t rank;  // 0x14
-    Il2CppArray<int32_t>* lengthA;  // 0x18
-    Il2CppArray<int32_t>* lowerBoundA;  // 0x20
-    int32_t binaryTypeEnum;  // 0x28
-    uint8_t _pad_0x2c[0x4];
+    int32_t lengthA;  // 0x18
+    uint8_t _pad_0x1c[0x4];
+    int32_t lowerBoundA;  // 0x20
+    uint8_t _pad_0x24[0x4];
+    Il2CppObject* binaryTypeEnum;  // 0x28
     Il2CppObject* typeInformation;  // 0x30
     int32_t assemId;  // 0x38
-    int32_t binaryHeaderEnum;  // 0x3c
-    int32_t binaryArrayTypeEnum;  // 0x40
+    Il2CppObject* binaryHeaderEnum;  // 0x3c
+    Il2CppObject* binaryArrayTypeEnum() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.BinaryArray");
+        return klass;
+    }
+    void Set(int32_t a0, int32_t a1, int32_t a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void Write(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Read(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_BinaryArray) == 0x48, "sizeof(System_Runtime_Serialization_Formatters_Binary_BinaryArray)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryArray, objectId) == 0x10, "System_Runtime_Serialization_Formatters_Binary_BinaryArray.objectId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryArray, rank) == 0x14, "System_Runtime_Serialization_Formatters_Binary_BinaryArray.rank");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryArray, lengthA) == 0x18, "System_Runtime_Serialization_Formatters_Binary_BinaryArray.lengthA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryArray, lowerBoundA) == 0x20, "System_Runtime_Serialization_Formatters_Binary_BinaryArray.lowerBoundA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryArray, binaryTypeEnum) == 0x28, "System_Runtime_Serialization_Formatters_Binary_BinaryArray.binaryTypeEnum");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryArray, typeInformation) == 0x30, "System_Runtime_Serialization_Formatters_Binary_BinaryArray.typeInformation");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryArray, assemId) == 0x38, "System_Runtime_Serialization_Formatters_Binary_BinaryArray.assemId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryArray, binaryHeaderEnum) == 0x3c, "System_Runtime_Serialization_Formatters_Binary_BinaryArray.binaryHeaderEnum");
 
 }  // namespace pha::game

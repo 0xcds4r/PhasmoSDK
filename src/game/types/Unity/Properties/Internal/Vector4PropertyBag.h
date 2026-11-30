@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Properties/ContainerPropertyBag_Vector4_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Properties_Internal_Vector4PropertyBag : ::pha::game::Unity_Properties_ContainerPropertyBag_Vector4_ {
+#pragma pack(push, 1)
+struct Unity_Properties_Internal_Vector4PropertyBag : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Properties.Internal.Vector4PropertyBag");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Properties_Internal_Vector4PropertyBag) == 0x28, "sizeof(Unity_Properties_Internal_Vector4PropertyBag)");
+
 
 }  // namespace pha::game

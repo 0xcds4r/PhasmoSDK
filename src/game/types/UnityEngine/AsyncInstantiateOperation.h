@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AsyncInstantiateOperation : ::pha::game::UnityEngine_AsyncOperation {
-    Il2CppArray<::pha::unity::Object*>* m_Result;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_AsyncInstantiateOperation : ::pha::game::UnityEngine_AsyncOperation {
+    Il2CppObject* m_Result;  // 0x20
+    Il2CppObject* m_CancellationToken;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AsyncInstantiateOperation");
+        return klass;
+    }
+    bool IsCancellationRequested() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCancellationRequested", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* CreateResultArray(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateResultArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AsyncInstantiateOperation) == 0x28, "sizeof(UnityEngine_AsyncInstantiateOperation)");
+static_assert(offsetof(UnityEngine_AsyncInstantiateOperation, m_Result) == 0x20, "UnityEngine_AsyncInstantiateOperation.m_Result");
+static_assert(offsetof(UnityEngine_AsyncInstantiateOperation, m_CancellationToken) == 0x28, "UnityEngine_AsyncInstantiateOperation.m_CancellationToken");
 
 }  // namespace pha::game

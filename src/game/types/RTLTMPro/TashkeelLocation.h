@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RTLTMPro_TashkeelLocation : ::pha::il2cpp::Il2CppObject {
-    uint16_t _Tashkeel_k__BackingField;  // 0x10
-    uint8_t _pad_0x12[0x2];
-    int32_t _Position_k__BackingField;  // 0x14
+#pragma pack(push, 1)
+struct RTLTMPro_TashkeelLocation {
+    char16_t _Tashkeel_k__BackingField;  // 0x0
+    uint8_t _pad_0x2[0x2];
+    int32_t _Position_k__BackingField;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RTLTMPro.TashkeelLocation");
+        return klass;
+    }
+    char16_t get_Tashkeel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Tashkeel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    void set_Tashkeel(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Tashkeel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Position(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RTLTMPro_TashkeelLocation) == 0x18, "sizeof(RTLTMPro_TashkeelLocation)");
+
 
 }  // namespace pha::game

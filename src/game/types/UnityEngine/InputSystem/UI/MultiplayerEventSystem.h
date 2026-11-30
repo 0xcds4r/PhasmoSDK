@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_UI_MultiplayerEventSystem : ::pha::game::UnityEngine_EventSystems_EventSystem {
-    ::pha::unity::GameObject* m_PlayerRoot;  // 0x60
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_UI_MultiplayerEventSystem : ::pha::game::UnityEngine_EventSystems_EventSystem {
+    Il2CppObject* m_PlayerRoot;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.UI.MultiplayerEventSystem");
+        return klass;
+    }
+    Il2CppObject* get_playerRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_playerRoot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playerRoot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializePlayerRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializePlayerRoot", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_UI_MultiplayerEventSystem) == 0x68, "sizeof(UnityEngine_InputSystem_UI_MultiplayerEventSystem)");
+static_assert(offsetof(UnityEngine_InputSystem_UI_MultiplayerEventSystem, m_PlayerRoot) == 0x60, "UnityEngine_InputSystem_UI_MultiplayerEventSystem.m_PlayerRoot");
 
 }  // namespace pha::game

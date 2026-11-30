@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudCode_ICloudCodeService;
-
-struct alignas(8) Unity_Services_CloudCode_GeneratedBindings_ModerationModuleBindings : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_CloudCode_ICloudCodeService* k_Service;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_GeneratedBindings_ModerationModuleBindings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* k_Service;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.GeneratedBindings.ModerationModuleBindings");
+        return klass;
+    }
+    Il2CppObject* SelfPlayerReport(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelfPlayerReport", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReportPlayer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReportPlayer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_GeneratedBindings_ModerationModuleBindings) == 0x18, "sizeof(Unity_Services_CloudCode_GeneratedBindings_ModerationModuleBindings)");
+static_assert(offsetof(Unity_Services_CloudCode_GeneratedBindings_ModerationModuleBindings, k_Service) == 0x10, "Unity_Services_CloudCode_GeneratedBindings_ModerationModuleBindings.k_Service");
 
 }  // namespace pha::game

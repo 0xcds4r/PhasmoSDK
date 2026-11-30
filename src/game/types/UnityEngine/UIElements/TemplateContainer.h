@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,61 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_VisualElement;
-struct UnityEngine_UIElements_VisualTreeAsset;
-
-struct alignas(8) UnityEngine_UIElements_TemplateContainer : ::pha::game::UnityEngine_UIElements_BindableElement {
-    ::pha::il2cpp::Il2CppString* _templateId_k__BackingField;  // 0x3d8
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_ContentContainer;  // 0x3e0
-    ::pha::game::UnityEngine_UIElements_VisualTreeAsset* m_TemplateSource;  // 0x3e8
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TemplateContainer : ::pha::game::UnityEngine_UIElements_BindableElement {
+    uint8_t _pad_0x4b8[0x8];
+    Il2CppObject* m_ContentContainer;  // 0x4c0
+    Il2CppObject* m_TemplateSource;  // 0x4c8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TemplateContainer");
+        return klass;
+    }
+    Il2CppString* get_templateId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_templateId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_templateId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_templateId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_templateSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_templateSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_templateSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_templateSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_contentContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetContentContainer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetContentContainer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TemplateContainer) == 0x3f0, "sizeof(UnityEngine_UIElements_TemplateContainer)");
+static_assert(offsetof(UnityEngine_UIElements_TemplateContainer, m_ContentContainer) == 0x4c0, "UnityEngine_UIElements_TemplateContainer.m_ContentContainer");
+static_assert(offsetof(UnityEngine_UIElements_TemplateContainer, m_TemplateSource) == 0x4c8, "UnityEngine_UIElements_TemplateContainer.m_TemplateSource");
 
 }  // namespace pha::game

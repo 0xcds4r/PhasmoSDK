@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/TextValueField_double_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_DoubleField : ::pha::game::UnityEngine_UIElements_TextValueField_double_ {
-};
+struct DoubleField_DoubleInput;
 
-static_assert(sizeof(UnityEngine_UIElements_DoubleField) == 0x468, "sizeof(UnityEngine_UIElements_DoubleField)");
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_DoubleField : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.DoubleField");
+        return klass;
+    }
+    ::pha::game::DoubleField_DoubleInput* get_doubleInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_doubleInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DoubleField_DoubleInput*>(this);
+    }
+    Il2CppString* ValueToString(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValueToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    double StringToValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    bool CanTryParse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanTryParse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ApplyInputDeviceDelta(Il2CppObject* a0, Il2CppObject* a1, double a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyInputDeviceDelta", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

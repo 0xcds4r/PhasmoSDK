@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,125 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_Column;
-struct UnityEngine_UIElements_ColumnLayout;
-struct UnityEngine_UIElements_Internal_MultiColumnCollectionHeader;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_Internal_ColumnResizer : ::pha::game::UnityEngine_UIElements_PointerManipulator {
-    ::pha::unity::Vector2 m_Start;  // 0x38
-    bool m_Active;  // 0x40
-    bool m_Resizing;  // 0x41
-    uint8_t _pad_0x42[0x6];
-    ::pha::game::UnityEngine_UIElements_Internal_MultiColumnCollectionHeader* m_Header;  // 0x48
-    ::pha::game::UnityEngine_UIElements_Column* m_Column;  // 0x50
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_PreviewElement;  // 0x58
-    ::pha::game::UnityEngine_UIElements_ColumnLayout* _columnLayout_k__BackingField;  // 0x60
-    bool _preview_k__BackingField;  // 0x68
-    uint8_t _tail_0x69[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Internal_ColumnResizer : ::pha::game::UnityEngine_UIElements_PointerManipulator {
+    Il2CppObject* m_Start;  // 0x28
+    bool m_Active;  // 0x30
+    bool m_Resizing;  // 0x31
+    uint8_t _pad_0x32[0x6];
+    Il2CppObject* m_Header;  // 0x38
+    Il2CppObject* m_Column;  // 0x40
+    Il2CppObject* m_PreviewElement;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Internal.ColumnResizer");
+        return klass;
+    }
+    Il2CppObject* get_columnLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_columnLayout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_columnLayout(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_columnLayout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_preview() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preview", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_preview(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_preview", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterCallbacksOnTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCallbacksOnTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterCallbacksFromTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterCallbacksFromTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnKeyDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnKeyDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BeginDragResize(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginDragResize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DragResize(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DragResize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdatePreviewPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePreviewPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndDragResize(float a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndDragResize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Internal_ColumnResizer) == 0x70, "sizeof(UnityEngine_UIElements_Internal_ColumnResizer)");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnResizer, m_Start) == 0x28, "UnityEngine_UIElements_Internal_ColumnResizer.m_Start");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnResizer, m_Active) == 0x30, "UnityEngine_UIElements_Internal_ColumnResizer.m_Active");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnResizer, m_Resizing) == 0x31, "UnityEngine_UIElements_Internal_ColumnResizer.m_Resizing");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnResizer, m_Header) == 0x38, "UnityEngine_UIElements_Internal_ColumnResizer.m_Header");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnResizer, m_Column) == 0x40, "UnityEngine_UIElements_Internal_ColumnResizer.m_Column");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnResizer, m_PreviewElement) == 0x48, "UnityEngine_UIElements_Internal_ColumnResizer.m_PreviewElement");
 
 }  // namespace pha::game

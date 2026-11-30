@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_MapStrengthByTagProcessor_Mapping_;
-
-struct alignas(8) Micosmo_SensorToolkit_MapStrengthByTagProcessor : ::pha::game::Micosmo_SensorToolkit_SignalProcessor {
-    int32_t Operation;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Collections_Generic_List_MapStrengthByTagProcessor_Mapping_* tags;  // 0x28
-    float DefaultValue;  // 0x30
-    float MinimumStrength;  // 0x34
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_MapStrengthByTagProcessor : ::pha::game::Micosmo_SensorToolkit_SignalProcessor {
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* tags;  // 0x28
+    float field_30;  // 0x30
+    float field_34;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.MapStrengthByTagProcessor");
+        return klass;
+    }
+    Il2CppObject* get_Tags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Tags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Process(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_MapStrengthByTagProcessor) == 0x38, "sizeof(Micosmo_SensorToolkit_MapStrengthByTagProcessor)");
+static_assert(offsetof(Micosmo_SensorToolkit_MapStrengthByTagProcessor, field_20) == 0x20, "Micosmo_SensorToolkit_MapStrengthByTagProcessor.field_20");
+static_assert(offsetof(Micosmo_SensorToolkit_MapStrengthByTagProcessor, tags) == 0x28, "Micosmo_SensorToolkit_MapStrengthByTagProcessor.tags");
+static_assert(offsetof(Micosmo_SensorToolkit_MapStrengthByTagProcessor, field_30) == 0x30, "Micosmo_SensorToolkit_MapStrengthByTagProcessor.field_30");
+static_assert(offsetof(Micosmo_SensorToolkit_MapStrengthByTagProcessor, field_34) == 0x34, "Micosmo_SensorToolkit_MapStrengthByTagProcessor.field_34");
 
 }  // namespace pha::game

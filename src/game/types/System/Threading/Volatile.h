@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_Volatile : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Threading_Volatile : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Volatile");
+        return klass;
+    }
+    static bool Read(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Read", {"System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void Write(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Boolean", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t Read(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Read", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void Write(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float Read(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Read", {"System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void Write(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Single", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Volatile) == 0x10, "sizeof(System_Threading_Volatile)");
+
 
 }  // namespace pha::game

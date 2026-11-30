@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,25 +29,19 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Noise;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct RandomAudioClip : ::pha::unity::MonoBehaviour {
-    ::pha::unity::AudioSource* audioSource;  // 0x20
-    ::pha::game::Noise* noise;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* soundClips;  // 0x30
-    bool playRandomOnEnable;  // 0x38
-    uint8_t _pad_0x39[0x3];
-    int32_t currentClipIndex;  // 0x3c
+    Il2CppObject* photonView;  // 0x20
+    Il2CppObject* audioSource;  // 0x28
+    ::pha::game::Noise* noise;  // 0x30
+    Il2CppObject* soundClips;  // 0x38
+    bool playRandomOnEnable;  // 0x40
+    uint8_t _pad_0x41[0x3];
+    int32_t currentClipIndex;  // 0x44
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RandomAudioClip");
         return klass;
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void PlayRandomClip() {
         static const il2cpp::Method method = StaticClass().GetMethod("PlayRandomClip", 0);
@@ -62,13 +57,35 @@ struct RandomAudioClip : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void PlayRandomClipNetworked(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayRandomClipNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PickAndPlayRandomClipNetworked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PickAndPlayRandomClipNetworked", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(RandomAudioClip, audioSource) == 0x20, "RandomAudioClip.audioSource");
-static_assert(offsetof(RandomAudioClip, noise) == 0x28, "RandomAudioClip.noise");
-static_assert(offsetof(RandomAudioClip, soundClips) == 0x30, "RandomAudioClip.soundClips");
-static_assert(offsetof(RandomAudioClip, playRandomOnEnable) == 0x38, "RandomAudioClip.playRandomOnEnable");
-static_assert(offsetof(RandomAudioClip, currentClipIndex) == 0x3c, "RandomAudioClip.currentClipIndex");
-static_assert(sizeof(RandomAudioClip) == 0x40, "sizeof(RandomAudioClip)");
+static_assert(offsetof(RandomAudioClip, photonView) == 0x20, "RandomAudioClip.photonView");
+static_assert(offsetof(RandomAudioClip, audioSource) == 0x28, "RandomAudioClip.audioSource");
+static_assert(offsetof(RandomAudioClip, noise) == 0x30, "RandomAudioClip.noise");
+static_assert(offsetof(RandomAudioClip, soundClips) == 0x38, "RandomAudioClip.soundClips");
+static_assert(offsetof(RandomAudioClip, playRandomOnEnable) == 0x40, "RandomAudioClip.playRandomOnEnable");
+static_assert(offsetof(RandomAudioClip, currentClipIndex) == 0x44, "RandomAudioClip.currentClipIndex");
 
 }  // namespace pha::game

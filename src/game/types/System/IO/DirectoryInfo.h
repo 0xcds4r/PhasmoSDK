@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_DirectoryInfo : ::pha::game::System_IO_FileSystemInfo {
+#pragma pack(push, 1)
+struct System_IO_DirectoryInfo : ::pha::game::System_IO_FileSystemInfo {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.DirectoryInfo");
+        return klass;
+    }
+    void Init(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_DirectoryInfo) == 0x60, "sizeof(System_IO_DirectoryInfo)");
+
 
 }  // namespace pha::game

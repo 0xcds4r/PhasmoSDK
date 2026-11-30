@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture2D;
-
-struct alignas(8) UnityEngine_LightmapData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Texture2D* m_Light;  // 0x10
-    ::pha::game::UnityEngine_Texture2D* m_Dir;  // 0x18
-    ::pha::game::UnityEngine_Texture2D* m_ShadowMask;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_LightmapData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Light;  // 0x10
+    Il2CppObject* m_Dir;  // 0x18
+    Il2CppObject* m_ShadowMask;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.LightmapData");
+        return klass;
+    }
+    Il2CppObject* get_lightmapColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightmapColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lightmapColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lightmapColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_lightmapDir() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightmapDir", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lightmapDir(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lightmapDir", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_shadowMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_shadowMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_LightmapData) == 0x28, "sizeof(UnityEngine_LightmapData)");
+static_assert(offsetof(UnityEngine_LightmapData, m_Light) == 0x10, "UnityEngine_LightmapData.m_Light");
+static_assert(offsetof(UnityEngine_LightmapData, m_Dir) == 0x18, "UnityEngine_LightmapData.m_Dir");
+static_assert(offsetof(UnityEngine_LightmapData, m_ShadowMask) == 0x20, "UnityEngine_LightmapData.m_ShadowMask");
 
 }  // namespace pha::game

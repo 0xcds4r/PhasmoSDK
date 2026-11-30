@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Internal_DefaultValueAttribute : ::pha::game::System_Attribute {
+#pragma pack(push, 1)
+struct UnityEngine_Internal_DefaultValueAttribute : ::pha::game::System_Attribute {
     Il2CppObject* DefaultValue;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Internal.DefaultValueAttribute");
+        return klass;
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Internal_DefaultValueAttribute) == 0x18, "sizeof(UnityEngine_Internal_DefaultValueAttribute)");
+static_assert(offsetof(UnityEngine_Internal_DefaultValueAttribute, DefaultValue) == 0x10, "UnityEngine_Internal_DefaultValueAttribute.DefaultValue");
 
 }  // namespace pha::game

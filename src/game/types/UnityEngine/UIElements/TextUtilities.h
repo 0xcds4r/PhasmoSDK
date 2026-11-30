@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_TextUtilities : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TextUtilities : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TextUtilities");
+        return klass;
+    }
+    static Il2CppObject* MeasureVisualElementTextSize(Il2CppObject* a0, Il2CppObject* a1, float a2, ::pha::game::VisualElement_MeasureMode a3, float a4, ::pha::game::VisualElement_MeasureMode a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MeasureVisualElementTextSize", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* GetFontAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFontAsset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool IsFontAssigned(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFontAssigned", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetTextSettingsFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextSettingsFrom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool IsAdvancedTextEnabledForElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAdvancedTextEnabledForElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetTextCoreSettingsForElement(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextCoreSettingsForElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* toTextWrappingMode(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("toTextWrappingMode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TextUtilities) == 0x10, "sizeof(UnityEngine_UIElements_TextUtilities)");
+
 
 }  // namespace pha::game

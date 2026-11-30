@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_ComponentModel_ToolboxItemAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_Type* _toolboxItemType;  // 0x10
-    ::pha::il2cpp::Il2CppString* _toolboxItemTypeName;  // 0x18
+#pragma pack(push, 1)
+struct System_ComponentModel_ToolboxItemAttribute : ::pha::game::System_Attribute {
+    Il2CppObject* _toolboxItemType;  // 0x10
+    Il2CppString* _toolboxItemTypeName;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.ToolboxItemAttribute");
+        return klass;
+    }
+    bool IsDefaultAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDefaultAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_ToolboxItemType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ToolboxItemType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_ToolboxItemTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ToolboxItemTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_ToolboxItemAttribute) == 0x20, "sizeof(System_ComponentModel_ToolboxItemAttribute)");
+static_assert(offsetof(System_ComponentModel_ToolboxItemAttribute, _toolboxItemType) == 0x10, "System_ComponentModel_ToolboxItemAttribute._toolboxItemType");
+static_assert(offsetof(System_ComponentModel_ToolboxItemAttribute, _toolboxItemTypeName) == 0x18, "System_ComponentModel_ToolboxItemAttribute._toolboxItemTypeName");
 
 }  // namespace pha::game

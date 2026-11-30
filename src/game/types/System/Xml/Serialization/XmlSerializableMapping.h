@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchema;
-struct System_Xml_Schema_XmlSchemaComplexType;
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_Serialization_XmlSerializableMapping : ::pha::game::System_Xml_Serialization_XmlTypeMapping {
-    ::pha::game::System_Xml_Schema_XmlSchema* _schema;  // 0x78
-    ::pha::game::System_Xml_Schema_XmlSchemaComplexType* _schemaType;  // 0x80
-    ::pha::game::System_Xml_XmlQualifiedName* _schemaTypeName;  // 0x88
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlSerializableMapping : ::pha::game::System_Xml_Serialization_XmlTypeMapping {
+    Il2CppObject* _schema;  // 0x78
+    Il2CppObject* _schemaType;  // 0x80
+    Il2CppObject* _schemaTypeName;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlSerializableMapping");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlSerializableMapping) == 0x90, "sizeof(System_Xml_Serialization_XmlSerializableMapping)");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializableMapping, _schema) == 0x78, "System_Xml_Serialization_XmlSerializableMapping._schema");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializableMapping, _schemaType) == 0x80, "System_Xml_Serialization_XmlSerializableMapping._schemaType");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializableMapping, _schemaTypeName) == 0x88, "System_Xml_Serialization_XmlSerializableMapping._schemaTypeName");
 
 }  // namespace pha::game

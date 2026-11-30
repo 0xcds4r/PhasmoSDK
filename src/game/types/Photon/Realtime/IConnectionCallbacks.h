@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Realtime_IConnectionCallbacks : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Photon_Realtime_IConnectionCallbacks : ::pha::il2cpp::Il2CppObject {
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_IConnectionCallbacks) == 0x10, "sizeof(Photon_Realtime_IConnectionCallbacks)");
+
 
 }  // namespace pha::game

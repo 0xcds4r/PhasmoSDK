@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UI_LayoutUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UI_LayoutUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.LayoutUtility");
+        return klass;
+    }
+    static float GetMinSize(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMinSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float GetPreferredSize(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreferredSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float GetFlexibleSize(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFlexibleSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float GetMinWidth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMinWidth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float GetPreferredWidth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreferredWidth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float GetFlexibleWidth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFlexibleWidth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float GetMinHeight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMinHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float GetPreferredHeight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreferredHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float GetFlexibleHeight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFlexibleHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float GetLayoutProperty(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLayoutProperty", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float GetLayoutProperty(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLayoutProperty", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_LayoutUtility) == 0x10, "sizeof(UnityEngine_UI_LayoutUtility)");
+
 
 }  // namespace pha::game

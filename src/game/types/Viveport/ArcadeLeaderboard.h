@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,87 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Viveport_ArcadeLeaderboard : ::pha::il2cpp::Il2CppObject {
-};
+struct Leaderboard;
 
-static_assert(sizeof(Viveport_ArcadeLeaderboard) == 0x10, "sizeof(Viveport_ArcadeLeaderboard)");
+#pragma pack(push, 1)
+struct Viveport_ArcadeLeaderboard : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Viveport.ArcadeLeaderboard");
+        return klass;
+    }
+    static void IsReadyIl2cppCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReadyIl2cppCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void IsReady(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReady", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DownloadLeaderboardScoresIl2cppCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DownloadLeaderboardScoresIl2cppCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DownloadLeaderboardScores(Il2CppObject* a0, Il2CppString* a1, ::pha::game::ArcadeLeaderboard_LeaderboardTimeRange a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DownloadLeaderboardScores", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void UploadLeaderboardScoreIl2cppCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UploadLeaderboardScoreIl2cppCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UploadLeaderboardScore(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UploadLeaderboardScore", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static ::pha::game::Leaderboard* GetLeaderboardScore(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeaderboardScore", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Leaderboard*>(a0);
+    }
+    static int32_t GetLeaderboardScoreCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeaderboardScoreCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GetLeaderboardUserRank() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeaderboardUserRank", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GetLeaderboardUserScore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeaderboardUserScore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

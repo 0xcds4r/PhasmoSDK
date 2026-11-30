@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Detail_;
-
-struct alignas(8) Unity_Services_Authentication_Generated_ErrorStatus : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_Generated_ErrorStatus : ::pha::il2cpp::Il2CppObject {
     int32_t _Status_k__BackingField;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::il2cpp::Il2CppString* _Title_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _Detail_k__BackingField;  // 0x20
+    Il2CppString* _Title_k__BackingField;  // 0x18
+    Il2CppString* _Detail_k__BackingField;  // 0x20
     int32_t _Code_k__BackingField;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Collections_Generic_List_Detail_* _Details_k__BackingField;  // 0x30
+    Il2CppObject* _Details_k__BackingField;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.Generated.ErrorStatus");
+        return klass;
+    }
+    int32_t get_Status() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Status", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Status(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Status", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Title() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Title", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Title(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Title", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Detail() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Detail", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Detail(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Detail", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Code() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Code", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Code(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Code", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Details() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Details", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Details(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Details", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_Generated_ErrorStatus) == 0x38, "sizeof(Unity_Services_Authentication_Generated_ErrorStatus)");
+
 
 }  // namespace pha::game

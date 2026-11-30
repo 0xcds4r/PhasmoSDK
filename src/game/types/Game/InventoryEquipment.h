@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,89 +32,19 @@ using il2cpp::Il2CppString;
 
 struct EquipmentTier;
 struct InventoryEquipmentTier;
-struct Loadout_LoadoutItem;
 struct ShopDisplay;
-struct UnityEngine_UI_Button;
 
+#pragma pack(push, 1)
 struct InventoryEquipment : ::pha::game::EquipmentInfo {
-    ::pha::game::UnityEngine_UI_Button* addButton;  // 0x68
-    ::pha::game::UnityEngine_UI_Button* removeButton;  // 0x70
+    Il2CppObject* addButton;  // 0x68
+    Il2CppObject* removeButton;  // 0x70
     ::pha::game::ShopDisplay* shopDisplay;  // 0x78
-    int32_t equippedTier;  // 0x80
-    int32_t receivedBufferedRPCs;  // 0x84
+    int32_t field_80;  // 0x80
+    int32_t field_84;  // 0x84
+    int32_t field_88;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InventoryEquipment");
         return klass;
-    }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnAmountOwnedChange(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnAmountOwnedChange", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Select(::pha::game::EquipmentTier* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Select", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UnSelect() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnSelect", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void EquipSelectedTier() {
-        static const il2cpp::Method method = StaticClass().GetMethod("EquipSelectedTier", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void EquipTier(::pha::game::EquipmentTier* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EquipTier", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SelectTier(::pha::game::InventoryEquipmentTier* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SelectTier", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* UpdatePlayerTier(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerTier", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
-    void UpdateTruck() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTruck", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateUpgradeStatus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUpgradeStatus", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     bool CanAddToLobby() {
         static const il2cpp::Method method = StaticClass().GetMethod("CanAddToLobby", 0);
@@ -129,85 +60,22 @@ struct InventoryEquipment : ::pha::game::EquipmentInfo {
         }
         return method.Invoke<bool>(this);
     }
-    void AddToLobby(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddToLobby", 1);
+    void PrestigeReset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrestigeReset", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    void AddLoadoutItemToLobby(::pha::game::Loadout_LoadoutItem* a0) {
+    void AddLoadoutItemToLobby(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AddLoadoutItemToLobby", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void AddingLoadoutItemToLobby(::pha::game::Loadout_LoadoutItem* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddingLoadoutItemToLobby", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* WaitForAllBufferedRPC() {
-        static const il2cpp::Method method = StaticClass().GetMethod("WaitForAllBufferedRPC", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void RemoveLoadoutItemFromLobby(::pha::game::Loadout_LoadoutItem* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLoadoutItemFromLobby", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* AddToLobbyNetworked(int32_t a0, int32_t a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddToLobbyNetworked", 3);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
-    }
-    void RemoveFromLobby(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromLobby", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RemoveCommittedItemsFromLobby(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCommittedItemsFromLobby", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ReturnCommittedItem() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ReturnCommittedItem", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetItem(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetItem", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SaveItem() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SaveItem", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PrestigeReset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PrestigeReset", 0);
+    void EquipSelectedTier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EquipSelectedTier", 0);
         if (!method) {
             return;
         }
@@ -227,13 +95,120 @@ struct InventoryEquipment : ::pha::game::EquipmentInfo {
         }
         return method.Invoke<::pha::game::InventoryEquipmentTier*>(this, a0);
     }
+    void RemoveCommittedItemsFromLobby(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCommittedItemsFromLobby", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetItem(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnSelect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnSelect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Select(::pha::game::EquipmentTier* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Select", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddToLobby(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToLobby", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveLoadoutItemFromLobby(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLoadoutItemFromLobby", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateTruck() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTruck", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* AddToLobbyNetworked(int32_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToLobbyNetworked", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void RemoveFromLobby(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromLobby", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* UpdatePlayerTier(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerTier", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SaveItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveItem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateUpgradeStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUpgradeStatus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReturnCommittedItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReturnCommittedItem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x8c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InventoryEquipment, addButton) == 0x68, "InventoryEquipment.addButton");
 static_assert(offsetof(InventoryEquipment, removeButton) == 0x70, "InventoryEquipment.removeButton");
 static_assert(offsetof(InventoryEquipment, shopDisplay) == 0x78, "InventoryEquipment.shopDisplay");
-static_assert(offsetof(InventoryEquipment, equippedTier) == 0x80, "InventoryEquipment.equippedTier");
-static_assert(offsetof(InventoryEquipment, receivedBufferedRPCs) == 0x84, "InventoryEquipment.receivedBufferedRPCs");
-static_assert(sizeof(InventoryEquipment) == 0x88, "sizeof(InventoryEquipment)");
+static_assert(offsetof(InventoryEquipment, field_80) == 0x80, "InventoryEquipment.field_80");
+static_assert(offsetof(InventoryEquipment, field_84) == 0x84, "InventoryEquipment.field_84");
+static_assert(offsetof(InventoryEquipment, field_88) == 0x88, "InventoryEquipment.field_88");
 
 }  // namespace pha::game

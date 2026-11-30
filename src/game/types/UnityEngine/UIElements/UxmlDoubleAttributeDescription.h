@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/TypedUxmlAttributeDescription_double_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UxmlDoubleAttributeDescription : ::pha::game::UnityEngine_UIElements_TypedUxmlAttributeDescription_double_ {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UxmlDoubleAttributeDescription : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UxmlDoubleAttributeDescription");
+        return klass;
+    }
+    double GetValueFromBag(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueFromBag", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0, a1);
+    }
+    static double ConvertValueToDouble(Il2CppString* a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertValueToDouble", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UxmlDoubleAttributeDescription) == 0x48, "sizeof(UnityEngine_UIElements_UxmlDoubleAttributeDescription)");
+
 
 }  // namespace pha::game

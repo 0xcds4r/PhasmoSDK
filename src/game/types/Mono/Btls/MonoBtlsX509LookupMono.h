@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Mono/Btls/MonoBtlsObject.h"
-#include "game/types/System/Runtime/InteropServices/GCHandle.h"
 
 namespace pha::game {
 
@@ -30,17 +30,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Btls_MonoBtlsX509Lookup;
-struct Mono_Btls_MonoBtlsX509LookupMono_BySubjectFunc;
+struct MonoBtlsX509LookupMono_BoringX509LookupMonoHandle;
+struct MonoBtlsX509LookupMono_BySubjectFunc;
 
-struct alignas(8) Mono_Btls_MonoBtlsX509LookupMono : ::pha::game::Mono_Btls_MonoBtlsObject {
-    ::pha::game::System_Runtime_InteropServices_GCHandle gch;  // 0x20
-    intptr_t instance;  // 0x28
-    ::pha::game::Mono_Btls_MonoBtlsX509LookupMono_BySubjectFunc* bySubjectFunc;  // 0x30
-    intptr_t bySubjectFuncPtr;  // 0x38
-    ::pha::game::Mono_Btls_MonoBtlsX509Lookup* lookup;  // 0x40
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsX509LookupMono : ::pha::game::Mono_Btls_MonoBtlsObject {
+    Il2CppObject* gch;  // 0x20
+    Il2CppObject* instance;  // 0x28
+    ::pha::game::MonoBtlsX509LookupMono_BySubjectFunc* bySubjectFunc;  // 0x30
+    Il2CppObject* bySubjectFuncPtr;  // 0x38
+    Il2CppObject* lookup;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsX509LookupMono");
+        return klass;
+    }
+    ::pha::game::MonoBtlsX509LookupMono_BoringX509LookupMonoHandle* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoBtlsX509LookupMono_BoringX509LookupMonoHandle*>(this);
+    }
+    static Il2CppObject* mono_btls_x509_lookup_mono_new() {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_lookup_mono_new", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void mono_btls_x509_lookup_mono_init(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_lookup_mono_init", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t mono_btls_x509_lookup_mono_free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_lookup_mono_free", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void Install(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Install", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddCertificate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCertificate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* OnGetBySubject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGetBySubject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static int32_t OnGetBySubject(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGetBySubject", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_MonoBtlsX509LookupMono) == 0x48, "sizeof(Mono_Btls_MonoBtlsX509LookupMono)");
+static_assert(offsetof(Mono_Btls_MonoBtlsX509LookupMono, gch) == 0x20, "Mono_Btls_MonoBtlsX509LookupMono.gch");
+static_assert(offsetof(Mono_Btls_MonoBtlsX509LookupMono, instance) == 0x28, "Mono_Btls_MonoBtlsX509LookupMono.instance");
+static_assert(offsetof(Mono_Btls_MonoBtlsX509LookupMono, bySubjectFunc) == 0x30, "Mono_Btls_MonoBtlsX509LookupMono.bySubjectFunc");
+static_assert(offsetof(Mono_Btls_MonoBtlsX509LookupMono, bySubjectFuncPtr) == 0x38, "Mono_Btls_MonoBtlsX509LookupMono.bySubjectFuncPtr");
+static_assert(offsetof(Mono_Btls_MonoBtlsX509LookupMono, lookup) == 0x40, "Mono_Btls_MonoBtlsX509LookupMono.lookup");
 
 }  // namespace pha::game

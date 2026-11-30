@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_CharEnumerator : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _str;  // 0x10
+#pragma pack(push, 1)
+struct System_CharEnumerator : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _str;  // 0x10
     int32_t _index;  // 0x18
-    uint16_t _currentElement;  // 0x1c
+    char16_t _currentElement;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.CharEnumerator");
+        return klass;
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    char16_t get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x1e[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_CharEnumerator) == 0x20, "sizeof(System_CharEnumerator)");
+static_assert(offsetof(System_CharEnumerator, _str) == 0x10, "System_CharEnumerator._str");
+static_assert(offsetof(System_CharEnumerator, _index) == 0x18, "System_CharEnumerator._index");
+static_assert(offsetof(System_CharEnumerator, _currentElement) == 0x1c, "System_CharEnumerator._currentElement");
 
 }  // namespace pha::game

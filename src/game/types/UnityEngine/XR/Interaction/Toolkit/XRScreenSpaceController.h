@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputActionProperty.h"
 #include "game/types/UnityEngine/XR/Interaction/Toolkit/XRBaseController.h"
 
 namespace pha::game {
@@ -30,32 +30,460 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseController {
-    bool m_EnableTouchscreenGestureInputController;  // 0xa8
-    uint8_t _pad_0xa9[0x7];
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_TapStartPositionAction;  // 0xb0
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_DragCurrentPositionAction;  // 0xc8
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_DragDeltaAction;  // 0xe0
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_PinchStartPositionAction;  // 0xf8
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_PinchGapAction;  // 0x110
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_PinchGapDeltaAction;  // 0x128
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_TwistStartPositionAction;  // 0x140
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_TwistDeltaRotationAction;  // 0x158
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_ScreenTouchCountAction;  // 0x170
-    ::pha::unity::Camera* m_ControllerCamera;  // 0x188
-    bool m_BlockInteractionsWithScreenSpaceUI;  // 0x190
-    bool m_UseRotationThreshold;  // 0x191
-    uint8_t _pad_0x192[0x2];
-    float m_RotationThreshold;  // 0x194
-    float _scaleDelta_k__BackingField;  // 0x198
-    bool m_HasCheckedDisabledTrackingInputReferenceActions;  // 0x19c
-    bool m_HasCheckedDisabledInputReferenceActions;  // 0x19d
-    uint8_t _pad_0x19e[0x2];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule* m_UIInputModule;  // 0x1a0
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseController {
+    bool m_EnableTouchscreenGestureInputController;  // 0xb0
+    uint8_t _pad_0xb1[0x7];
+    Il2CppObject* m_TapStartPositionAction;  // 0xb8
+    uint8_t _pad_0xc0[0x10];
+    Il2CppObject* m_DragCurrentPositionAction;  // 0xd0
+    uint8_t _pad_0xd8[0x10];
+    Il2CppObject* m_DragDeltaAction;  // 0xe8
+    uint8_t _pad_0xf0[0x10];
+    Il2CppObject* m_PinchStartPositionAction;  // 0x100
+    uint8_t _pad_0x108[0x10];
+    Il2CppObject* m_PinchGapAction;  // 0x118
+    uint8_t _pad_0x120[0x10];
+    Il2CppObject* m_PinchGapDeltaAction;  // 0x130
+    uint8_t _pad_0x138[0x10];
+    Il2CppObject* m_TwistStartPositionAction;  // 0x148
+    uint8_t _pad_0x150[0x10];
+    Il2CppObject* m_TwistDeltaRotationAction;  // 0x160
+    uint8_t _pad_0x168[0x10];
+    Il2CppObject* m_ScreenTouchCountAction;  // 0x178
+    uint8_t _pad_0x180[0x10];
+    Il2CppObject* m_ControllerCamera;  // 0x190
+    bool m_BlockInteractionsWithScreenSpaceUI;  // 0x198
+    bool m_UseRotationThreshold;  // 0x199
+    uint8_t _pad_0x19a[0x2];
+    float m_RotationThreshold;  // 0x19c
+    uint8_t _pad_0x1a0[0x4];
+    bool m_HasCheckedDisabledTrackingInputReferenceActions;  // 0x1a4
+    bool m_HasCheckedDisabledInputReferenceActions;  // 0x1a5
+    uint8_t _pad_0x1a6[0x2];
+    Il2CppObject* m_UIInputModule;  // 0x1a8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.XRScreenSpaceController");
+        return klass;
+    }
+    bool get_enableTouchscreenGestureInputController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableTouchscreenGestureInputController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableTouchscreenGestureInputController(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableTouchscreenGestureInputController", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_tapStartPositionAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tapStartPositionAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_tapStartPositionAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tapStartPositionAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_dragCurrentPositionAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragCurrentPositionAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dragCurrentPositionAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dragCurrentPositionAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_dragDeltaAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragDeltaAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dragDeltaAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dragDeltaAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pinchStartPositionAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pinchStartPositionAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pinchStartPositionAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pinchStartPositionAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pinchGapAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pinchGapAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pinchGapAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pinchGapAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pinchGapDeltaAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pinchGapDeltaAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pinchGapDeltaAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pinchGapDeltaAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_twistStartPositionAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_twistStartPositionAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_twistStartPositionAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_twistStartPositionAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_twistDeltaRotationAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_twistDeltaRotationAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_twistDeltaRotationAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_twistDeltaRotationAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_screenTouchCountAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screenTouchCountAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_screenTouchCountAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_screenTouchCountAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_controllerCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controllerCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_controllerCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_controllerCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_blockInteractionsWithScreenSpaceUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blockInteractionsWithScreenSpaceUI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_blockInteractionsWithScreenSpaceUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_blockInteractionsWithScreenSpaceUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useRotationThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useRotationThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useRotationThreshold(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useRotationThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_rotationThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotationThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_rotationThreshold(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotationThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_scaleDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scaleDelta(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pinchStartPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pinchStartPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pinchStartPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pinchStartPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pinchGapDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pinchGapDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pinchGapDelta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pinchGapDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_twistStartPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_twistStartPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_twistStartPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_twistStartPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_twistRotationDeltaAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_twistRotationDeltaAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_twistRotationDeltaAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_twistRotationDeltaAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_screenTouchCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screenTouchCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_screenTouchCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_screenTouchCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTrackingInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTrackingInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryGetCurrentPositionAction(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetCurrentPositionAction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryGetCurrentOneInputSelectAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetCurrentOneInputSelectAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryGetCurrentTwoInputSelectAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetCurrentTwoInputSelectAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool TryGetAbsoluteValue(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetAbsoluteValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool FindUIInputModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindUIInputModule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsPointerOverScreenSpaceCanvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPointerOverScreenSpaceCanvas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InitializeTouchscreenGestureController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeTouchscreenGestureController", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveTouchscreenGestureController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveTouchscreenGestureController", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnableAllDirectActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableAllDirectActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisableAllDirectActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableAllDirectActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetInputActionProperty(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInputActionProperty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static bool IsDisabledReferenceAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDisabledReferenceAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController) == 0x1a8, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_EnableTouchscreenGestureInputController) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_EnableTouchscreenGestureInputController");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_TapStartPositionAction) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_TapStartPositionAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_DragCurrentPositionAction) == 0xd0, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_DragCurrentPositionAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_DragDeltaAction) == 0xe8, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_DragDeltaAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_PinchStartPositionAction) == 0x100, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_PinchStartPositionAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_PinchGapAction) == 0x118, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_PinchGapAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_PinchGapDeltaAction) == 0x130, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_PinchGapDeltaAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_TwistStartPositionAction) == 0x148, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_TwistStartPositionAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_TwistDeltaRotationAction) == 0x160, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_TwistDeltaRotationAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_ScreenTouchCountAction) == 0x178, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_ScreenTouchCountAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_ControllerCamera) == 0x190, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_ControllerCamera");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_BlockInteractionsWithScreenSpaceUI) == 0x198, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_BlockInteractionsWithScreenSpaceUI");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_UseRotationThreshold) == 0x199, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_UseRotationThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_RotationThreshold) == 0x19c, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_RotationThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_HasCheckedDisabledTrackingInputReferenceActions) == 0x1a4, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_HasCheckedDisabledTrackingInputReferenceActions");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_HasCheckedDisabledInputReferenceActions) == 0x1a5, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_HasCheckedDisabledInputReferenceActions");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController, m_UIInputModule) == 0x1a8, "UnityEngine_XR_Interaction_Toolkit_XRScreenSpaceController.m_UIInputModule");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_CommandStream;
-struct System_Net_ResponseDescription;
-
-struct alignas(8) System_Net_ReceiveState : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_ResponseDescription* Resp;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_ReceiveState : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Resp;  // 0x10
     int32_t ValidThrough;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    Il2CppArray<uint8_t>* Buffer;  // 0x20
-    ::pha::game::System_Net_CommandStream* Connection;  // 0x28
+    uint8_t Buffer;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    Il2CppObject* Connection;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.ReceiveState");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_ReceiveState) == 0x30, "sizeof(System_Net_ReceiveState)");
+static_assert(offsetof(System_Net_ReceiveState, Resp) == 0x10, "System_Net_ReceiveState.Resp");
+static_assert(offsetof(System_Net_ReceiveState, ValidThrough) == 0x18, "System_Net_ReceiveState.ValidThrough");
+static_assert(offsetof(System_Net_ReceiveState, Buffer) == 0x20, "System_Net_ReceiveState.Buffer");
+static_assert(offsetof(System_Net_ReceiveState, Connection) == 0x28, "System_Net_ReceiveState.Connection");
 
 }  // namespace pha::game

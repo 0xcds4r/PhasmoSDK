@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,28 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Tween;
-struct Lavender_Progression_LevelSystemAnimation;
 struct Network_PlayerSpot;
 struct SignalSender;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_UI_Button;
 
+#pragma pack(push, 1)
 struct SingleplayerProfile : ::pha::game::ProfileCard {
-    ::pha::game::Lavender_Progression_LevelSystemAnimation* levelSystemAnimation;  // 0xe0
-    int32_t xpToAdd;  // 0xe8
-    int32_t totalXp;  // 0xec
-    int32_t fundsToAdd;  // 0xf0
-    int32_t funds;  // 0xf4
-    ::pha::game::UnityEngine_UI_Button* prestigeButton;  // 0xf8
-    ::pha::game::TMPro_TextMeshProUGUI* xpToAddText;  // 0x100
-    ::pha::game::SignalSender* prestigeSignal;  // 0x108
-    ::pha::game::UnityEngine_Events_UnityEvent* OnIdCardSet;  // 0x110
-    ::pha::game::DG_Tweening_Tween* fundsTween;  // 0x118
+    Il2CppObject* field_b8;  // 0xb8
+    int32_t xpToAdd;  // 0xc0
+    int32_t totalXp;  // 0xc4
+    int32_t fundsToAdd;  // 0xc8
+    int32_t funds;  // 0xcc
+    Il2CppObject* prestigeButton;  // 0xd0
+    Il2CppObject* xpToAddText;  // 0xd8
+    ::pha::game::SignalSender* prestigeSignal;  // 0xe0
+    Il2CppObject* OnIdCardSet;  // 0xe8
+    Il2CppObject* fundsTween;  // 0xf0
+    bool field_f8;  // 0xf8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SingleplayerProfile");
         return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
@@ -66,47 +78,12 @@ struct SingleplayerProfile : ::pha::game::ProfileCard {
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void SetThemeNetworked(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetThemeNetworked", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdatePlayerRoles() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerRoles", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AssignPlayer(::pha::game::Network_PlayerSpot* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AssignPlayer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1);
     }
     void AddXPAndFunds(int32_t a0, int32_t a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("AddXPAndFunds", 2);
@@ -122,54 +99,19 @@ struct SingleplayerProfile : ::pha::game::ProfileCard {
         }
         method.Invoke<void>(this);
     }
-    void ExperienceChanged(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ExperienceChanged", 2);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
     }
-    void LevelChanged(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LevelChanged", 2);
+    void ChangeCharacterNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeCharacterNetworked", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void PrestigeReady(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PrestigeReady", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void PrestigeChanged(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PrestigeChanged", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void ChangeCharacterNetworked(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeCharacterNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetPrestigeNetworked(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestigeNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetThemeNetworked(int32_t a0, bool a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetThemeNetworked", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
+        method.Invoke<void>(this, a0);
     }
     void SetRoleNetworked(int32_t a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetRoleNetworked", 2);
@@ -178,39 +120,34 @@ struct SingleplayerProfile : ::pha::game::ProfileCard {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void SetExperienceBarSize(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetExperienceBarSize", 1);
+    void AssignPlayer(::pha::game::Network_PlayerSpot* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignPlayer", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void SetExperienceToNextLevelText(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetExperienceToNextLevelText", 1);
+    void SetPrestigeNetworked(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestigeNetworked", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1);
     }
-    void SetRemainingExperienceToAddText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetRemainingExperienceToAddText", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
+    uint8_t _tail_0xf9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(SingleplayerProfile, levelSystemAnimation) == 0xe0, "SingleplayerProfile.levelSystemAnimation");
-static_assert(offsetof(SingleplayerProfile, xpToAdd) == 0xe8, "SingleplayerProfile.xpToAdd");
-static_assert(offsetof(SingleplayerProfile, totalXp) == 0xec, "SingleplayerProfile.totalXp");
-static_assert(offsetof(SingleplayerProfile, fundsToAdd) == 0xf0, "SingleplayerProfile.fundsToAdd");
-static_assert(offsetof(SingleplayerProfile, funds) == 0xf4, "SingleplayerProfile.funds");
-static_assert(offsetof(SingleplayerProfile, prestigeButton) == 0xf8, "SingleplayerProfile.prestigeButton");
-static_assert(offsetof(SingleplayerProfile, xpToAddText) == 0x100, "SingleplayerProfile.xpToAddText");
-static_assert(offsetof(SingleplayerProfile, prestigeSignal) == 0x108, "SingleplayerProfile.prestigeSignal");
-static_assert(offsetof(SingleplayerProfile, OnIdCardSet) == 0x110, "SingleplayerProfile.OnIdCardSet");
-static_assert(offsetof(SingleplayerProfile, fundsTween) == 0x118, "SingleplayerProfile.fundsTween");
-static_assert(sizeof(SingleplayerProfile) == 0x120, "sizeof(SingleplayerProfile)");
+static_assert(offsetof(SingleplayerProfile, field_b8) == 0xb8, "SingleplayerProfile.field_b8");
+static_assert(offsetof(SingleplayerProfile, xpToAdd) == 0xc0, "SingleplayerProfile.xpToAdd");
+static_assert(offsetof(SingleplayerProfile, totalXp) == 0xc4, "SingleplayerProfile.totalXp");
+static_assert(offsetof(SingleplayerProfile, fundsToAdd) == 0xc8, "SingleplayerProfile.fundsToAdd");
+static_assert(offsetof(SingleplayerProfile, funds) == 0xcc, "SingleplayerProfile.funds");
+static_assert(offsetof(SingleplayerProfile, prestigeButton) == 0xd0, "SingleplayerProfile.prestigeButton");
+static_assert(offsetof(SingleplayerProfile, xpToAddText) == 0xd8, "SingleplayerProfile.xpToAddText");
+static_assert(offsetof(SingleplayerProfile, prestigeSignal) == 0xe0, "SingleplayerProfile.prestigeSignal");
+static_assert(offsetof(SingleplayerProfile, OnIdCardSet) == 0xe8, "SingleplayerProfile.OnIdCardSet");
+static_assert(offsetof(SingleplayerProfile, fundsTween) == 0xf0, "SingleplayerProfile.fundsTween");
+static_assert(offsetof(SingleplayerProfile, field_f8) == 0xf8, "SingleplayerProfile.field_f8");
 
 }  // namespace pha::game

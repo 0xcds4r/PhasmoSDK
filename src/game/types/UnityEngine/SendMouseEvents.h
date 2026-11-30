@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_SendMouseEvents : ::pha::il2cpp::Il2CppObject {
-};
+struct SendMouseEvents_HitInfo;
 
-static_assert(sizeof(UnityEngine_SendMouseEvents) == 0x10, "sizeof(UnityEngine_SendMouseEvents)");
+#pragma pack(push, 1)
+struct UnityEngine_SendMouseEvents : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SendMouseEvents");
+        return klass;
+    }
+    static void UpdateMouse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMouse", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SetMouseMoved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMouseMoved", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void DoSendMouseEvents(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoSendMouseEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SendEvents(int32_t a0, ::pha::game::SendMouseEvents_HitInfo* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendEvents", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

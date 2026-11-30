@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-#include "game/types/System/TimeSpan.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,17 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Windows_Speech_SemanticMeaning;
-
-struct alignas(8) UnityEngine_Windows_Speech_PhraseRecognizedEventArgs : ::pha::il2cpp::Il2CppObject {
-    int32_t confidence;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppArray<::pha::game::UnityEngine_Windows_Speech_SemanticMeaning*>* semanticMeanings;  // 0x18
-    ::pha::il2cpp::Il2CppString* text;  // 0x20
-    ::pha::game::System_DateTime phraseStartTime;  // 0x28
-    ::pha::game::System_TimeSpan phraseDuration;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_Windows_Speech_PhraseRecognizedEventArgs {
+    Il2CppObject* confidence;  // 0x0
+    Il2CppObject* semanticMeanings;  // 0x8
+    Il2CppString* text;  // 0x10
+    Il2CppObject* phraseStartTime;  // 0x18
+    Il2CppObject* phraseDuration;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Windows.Speech.PhraseRecognizedEventArgs");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Windows_Speech_PhraseRecognizedEventArgs) == 0x38, "sizeof(UnityEngine_Windows_Speech_PhraseRecognizedEventArgs)");
+static_assert(offsetof(UnityEngine_Windows_Speech_PhraseRecognizedEventArgs, confidence) == 0x0, "UnityEngine_Windows_Speech_PhraseRecognizedEventArgs.confidence");
+static_assert(offsetof(UnityEngine_Windows_Speech_PhraseRecognizedEventArgs, semanticMeanings) == 0x8, "UnityEngine_Windows_Speech_PhraseRecognizedEventArgs.semanticMeanings");
+static_assert(offsetof(UnityEngine_Windows_Speech_PhraseRecognizedEventArgs, text) == 0x10, "UnityEngine_Windows_Speech_PhraseRecognizedEventArgs.text");
+static_assert(offsetof(UnityEngine_Windows_Speech_PhraseRecognizedEventArgs, phraseStartTime) == 0x18, "UnityEngine_Windows_Speech_PhraseRecognizedEventArgs.phraseStartTime");
+static_assert(offsetof(UnityEngine_Windows_Speech_PhraseRecognizedEventArgs, phraseDuration) == 0x20, "UnityEngine_Windows_Speech_PhraseRecognizedEventArgs.phraseDuration");
 
 }  // namespace pha::game

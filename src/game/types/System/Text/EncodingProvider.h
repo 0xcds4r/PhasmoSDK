@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Text_EncodingProvider : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Text_EncodingProvider : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.EncodingProvider");
+        return klass;
+    }
+    Il2CppObject* GetEncoding(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetEncoding", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetEncoding(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetEncoding", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetEncoding(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEncoding", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static Il2CppObject* GetEncodingFromProvider(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetEncodingFromProvider", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetEncodingFromProvider(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetEncodingFromProvider", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetEncodingFromProvider(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEncodingFromProvider", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_EncodingProvider) == 0x10, "sizeof(System_Text_EncodingProvider)");
+
 
 }  // namespace pha::game

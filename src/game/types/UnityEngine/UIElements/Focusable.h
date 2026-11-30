@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,143 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_Focusable : ::pha::game::UnityEngine_UIElements_CallbackEventHandler {
-    bool _focusable_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Focusable : ::pha::game::UnityEngine_UIElements_CallbackEventHandler {
+    bool m_Focusable;  // 0x20
     uint8_t _pad_0x21[0x3];
-    int32_t _tabIndex_k__BackingField;  // 0x24
+    int32_t m_TabIndex;  // 0x24
     bool m_DelegatesFocus;  // 0x28
     bool m_ExcludeFromFocusRing;  // 0x29
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Focusable");
+        return klass;
+    }
+    Il2CppObject* get_focusController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_focusController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_focusable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_focusable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_focusable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_focusable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_tabIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tabIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_tabIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tabIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_delegatesFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_delegatesFocus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_delegatesFocus(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_delegatesFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_excludeFromFocusRing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_excludeFromFocusRing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_excludeFromFocusRing(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_excludeFromFocusRing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isEligibleToReceiveFocusFromDisabledChild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEligibleToReceiveFocusFromDisabledChild", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isEligibleToReceiveFocusFromDisabledChild(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isEligibleToReceiveFocusFromDisabledChild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_canGrabFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canGrabFocus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Focus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Focus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Blur() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blur", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BlurImmediately() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlurImmediately", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetFocusDelegate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFocusDelegate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* GetFirstFocusableChild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFirstFocusableChild", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
     uint8_t _tail_0x2a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Focusable) == 0x30, "sizeof(UnityEngine_UIElements_Focusable)");
+static_assert(offsetof(UnityEngine_UIElements_Focusable, m_Focusable) == 0x20, "UnityEngine_UIElements_Focusable.m_Focusable");
+static_assert(offsetof(UnityEngine_UIElements_Focusable, m_TabIndex) == 0x24, "UnityEngine_UIElements_Focusable.m_TabIndex");
+static_assert(offsetof(UnityEngine_UIElements_Focusable, m_DelegatesFocus) == 0x28, "UnityEngine_UIElements_Focusable.m_DelegatesFocus");
+static_assert(offsetof(UnityEngine_UIElements_Focusable, m_ExcludeFromFocusRing) == 0x29, "UnityEngine_UIElements_Focusable.m_ExcludeFromFocusRing");
 
 }  // namespace pha::game

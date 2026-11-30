@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,95 +32,52 @@ using il2cpp::Il2CppString;
 
 struct Fingerprint;
 struct LevelRoom;
-struct Micosmo_SensorToolkit_Sensor;
 struct Noise;
 struct PhotonObjectInteract;
-struct System_Collections_Generic_List_LightSource_;
-struct System_Collections_Generic_List_LightSwitch_;
-struct System_Collections_Generic_List_ReflectionProbe_;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Material;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_WaitForSeconds;
 
+#pragma pack(push, 1)
 struct LightSwitch : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* clips;  // 0x28
-    ::pha::game::System_Collections_Generic_List_LightSource_* lights;  // 0x30
-    ::pha::game::System_Collections_Generic_List_ReflectionProbe_* probes;  // 0x38
-    bool isLamp;  // 0x40
-    bool isMotionActivated;  // 0x41
-    uint8_t _pad_0x42[0x6];
-    ::pha::game::Micosmo_SensorToolkit_Sensor* sensor;  // 0x48
-    ::pha::game::UnityEngine_WaitForSeconds* motionActivatedTurnOffDelay;  // 0x50
-    bool isFuseboxSwitch;  // 0x58
-    uint8_t _pad_0x59[0x7];
-    ::pha::unity::Transform* lever;  // 0x60
-    ::pha::unity::Vector3 offLeverRot;  // 0x68
-    ::pha::unity::Vector3 onLeverRot;  // 0x74
-    ::pha::game::PhotonObjectInteract* photonInteract;  // 0x80
-    ::pha::game::Noise* noise;  // 0x88
-    ::pha::game::UnityEngine_MeshRenderer* meshRend;  // 0x90
-    ::pha::game::UnityEngine_Material* offMaterial;  // 0x98
-    ::pha::game::UnityEngine_Material* onMaterial;  // 0xa0
-    ::pha::game::LightSwitch* linkedToSwitch;  // 0xa8
-    ::pha::game::System_Collections_Generic_List_LightSwitch_* LinkedSwitches;  // 0xb0
-    bool isLeverOn;  // 0xb8
-    bool isSwitchOn;  // 0xb9
-    bool canUseMareAbility;  // 0xba
-    bool fuseBlown;  // 0xbb
-    bool affectedByGhostEvents;  // 0xbc
-    uint8_t _pad_0xbd[0x3];
-    ::pha::game::LevelRoom* myRoom;  // 0xc0
-    ::pha::game::Fingerprint* fingerprint;  // 0xc8
-    bool ignoreForMare;  // 0xd0
+    Il2CppObject* clips;  // 0x28
+    Il2CppObject* clipsOn;  // 0x30
+    Il2CppObject* clipsOff;  // 0x38
+    Il2CppObject* lights;  // 0x40
+    Il2CppObject* probes;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    bool field_58;  // 0x58
+    bool isMotionActivated;  // 0x59
+    uint8_t _pad_0x5a[0x6];
+    Il2CppObject* sensor;  // 0x60
+    Il2CppObject* motionActivatedTurnOffDelay;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    bool isFuseboxSwitch;  // 0x78
+    uint8_t _pad_0x79[0x7];
+    Il2CppObject* lever;  // 0x80
+    Il2CppObject* offLeverRot;  // 0x88
+    uint8_t _pad_0x90[0x4];
+    Il2CppObject* onLeverRot;  // 0x94
+    uint8_t _pad_0x9c[0x4];
+    ::pha::game::PhotonObjectInteract* photonInteract;  // 0xa0
+    ::pha::game::Noise* noise;  // 0xa8
+    Il2CppObject* meshRend;  // 0xb0
+    Il2CppObject* offMaterial;  // 0xb8
+    Il2CppObject* onMaterial;  // 0xc0
+    ::pha::game::LightSwitch* linkedToSwitch;  // 0xc8
+    Il2CppObject* LinkedSwitches;  // 0xd0
+    bool isLeverOn;  // 0xd8
+    bool isSwitchOn;  // 0xd9
+    bool canUseMareAbility;  // 0xda
+    bool fuseBlown;  // 0xdb
+    bool affectedByGhostEvents;  // 0xdc
+    uint8_t _pad_0xdd[0x3];
+    ::pha::game::LevelRoom* myRoom;  // 0xe0
+    ::pha::game::Fingerprint* fingerprint;  // 0xe8
+    bool ignoreForMare;  // 0xf0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LightSwitch");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ObjectDetected(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ObjectDetected", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void LostObjectDetection(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LostObjectDetection", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void PlayerUseLightSwitch() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayerUseLightSwitch", 0);
         if (!method) {
             return;
         }
@@ -132,43 +90,8 @@ struct LightSwitch : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1, a2);
     }
-    void Use(bool a0, bool a1, bool a2, bool a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    Il2CppObject* MareTurnOff() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MareTurnOff", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void MareLightCooldown() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MareLightCooldown", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TurnOffEffects() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOffEffects", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TurnOnEffects() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOnEffects", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void FuseOff() {
-        static const il2cpp::Method method = StaticClass().GetMethod("FuseOff", 0);
+    void StopBlinking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopBlinking", 0);
         if (!method) {
             return;
         }
@@ -181,68 +104,26 @@ struct LightSwitch : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void ResetLights() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetLights", 0);
+    ::pha::game::LightSwitch* GetRandomLinkedSwitch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRandomLinkedSwitch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::LightSwitch*>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void TurnOff(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 1);
+    void set_IsSwitchOn(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsSwitchOn", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
-    }
-    void StartBlinking() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartBlinking", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StopBlinking() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopBlinking", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TurnOffNetworked(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOffNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ToggleLever() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleLever", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ToggleLever(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleLever", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ActivateRedLightEvent(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ActivateRedLightEvent", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RedLightEventNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RedLightEventNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
     }
     void ActivateLightFlickerEvent(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ActivateLightFlickerEvent", 1);
@@ -251,15 +132,15 @@ struct LightSwitch : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void LightFlickerEventNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LightFlickerEventNetworked", 2);
+    bool get_FuseBlown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FuseBlown", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, a0, a1);
+        return method.Invoke<bool>(this);
     }
-    void ActivateBlowUpEvent(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ActivateBlowUpEvent", 1);
+    void StartBlinking(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartBlinking", 1);
         if (!method) {
             return;
         }
@@ -272,75 +153,54 @@ struct LightSwitch : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void ResetLightsAfterFlicker() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetLightsAfterFlicker", 0);
+    void Use(bool a0, bool a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void LightFlickerEventNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LightFlickerEventNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RedLightEventNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RedLightEventNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_isInteractable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInteractable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* FlickerAfterTimer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("FlickerAfterTimer", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void FlickerNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FlickerNetworked", 1);
+    void ActivateRedLightEvent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateRedLightEvent", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* Flicker() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Flicker", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void ResetReflectionProbes() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetReflectionProbes", 0);
+    void FuseOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FuseOff", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    ::pha::game::LightSwitch* GetRandomLinkedSwitch() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetRandomLinkedSwitch", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::LightSwitch*>(this);
-    }
-    Il2CppObject* MotionTurnOff() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MotionTurnOff", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void OnValidate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool get_isOn() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_isOn", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool get_IsMaster() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMaster", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
     }
     bool get_IsSwitchOn() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_IsSwitchOn", 0);
@@ -349,56 +209,116 @@ struct LightSwitch : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<bool>(this);
     }
-    void set_IsSwitchOn(bool value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_IsSwitchOn", 1);
+    Il2CppObject* get_EmfPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EmfPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void TurnOffNetworked(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOffNetworked", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
-    bool get_FuseBlown() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_FuseBlown", 0);
+    void ResetReflectionProbes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetReflectionProbes", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::PCCanvas_State get_interactionState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PCCanvas_State>(this);
+    }
+    void TurnOff(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ActivateBlowUpEvent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateBlowUpEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isOn", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<bool>(this);
     }
-    void set_FuseBlown(bool value) {
+    void FlickerNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlickerNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_FuseBlown(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_FuseBlown", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0xd1[0x7];
+    uint8_t _tail_0xf1[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LightSwitch, clips) == 0x28, "LightSwitch.clips");
-static_assert(offsetof(LightSwitch, lights) == 0x30, "LightSwitch.lights");
-static_assert(offsetof(LightSwitch, probes) == 0x38, "LightSwitch.probes");
-static_assert(offsetof(LightSwitch, isLamp) == 0x40, "LightSwitch.isLamp");
-static_assert(offsetof(LightSwitch, isMotionActivated) == 0x41, "LightSwitch.isMotionActivated");
-static_assert(offsetof(LightSwitch, sensor) == 0x48, "LightSwitch.sensor");
-static_assert(offsetof(LightSwitch, motionActivatedTurnOffDelay) == 0x50, "LightSwitch.motionActivatedTurnOffDelay");
-static_assert(offsetof(LightSwitch, isFuseboxSwitch) == 0x58, "LightSwitch.isFuseboxSwitch");
-static_assert(offsetof(LightSwitch, lever) == 0x60, "LightSwitch.lever");
-static_assert(offsetof(LightSwitch, offLeverRot) == 0x68, "LightSwitch.offLeverRot");
-static_assert(offsetof(LightSwitch, onLeverRot) == 0x74, "LightSwitch.onLeverRot");
-static_assert(offsetof(LightSwitch, photonInteract) == 0x80, "LightSwitch.photonInteract");
-static_assert(offsetof(LightSwitch, noise) == 0x88, "LightSwitch.noise");
-static_assert(offsetof(LightSwitch, meshRend) == 0x90, "LightSwitch.meshRend");
-static_assert(offsetof(LightSwitch, offMaterial) == 0x98, "LightSwitch.offMaterial");
-static_assert(offsetof(LightSwitch, onMaterial) == 0xa0, "LightSwitch.onMaterial");
-static_assert(offsetof(LightSwitch, linkedToSwitch) == 0xa8, "LightSwitch.linkedToSwitch");
-static_assert(offsetof(LightSwitch, LinkedSwitches) == 0xb0, "LightSwitch.LinkedSwitches");
-static_assert(offsetof(LightSwitch, isLeverOn) == 0xb8, "LightSwitch.isLeverOn");
-static_assert(offsetof(LightSwitch, isSwitchOn) == 0xb9, "LightSwitch.isSwitchOn");
-static_assert(offsetof(LightSwitch, canUseMareAbility) == 0xba, "LightSwitch.canUseMareAbility");
-static_assert(offsetof(LightSwitch, fuseBlown) == 0xbb, "LightSwitch.fuseBlown");
-static_assert(offsetof(LightSwitch, affectedByGhostEvents) == 0xbc, "LightSwitch.affectedByGhostEvents");
-static_assert(offsetof(LightSwitch, myRoom) == 0xc0, "LightSwitch.myRoom");
-static_assert(offsetof(LightSwitch, fingerprint) == 0xc8, "LightSwitch.fingerprint");
-static_assert(offsetof(LightSwitch, ignoreForMare) == 0xd0, "LightSwitch.ignoreForMare");
-static_assert(sizeof(LightSwitch) == 0xd8, "sizeof(LightSwitch)");
+static_assert(offsetof(LightSwitch, clipsOn) == 0x30, "LightSwitch.clipsOn");
+static_assert(offsetof(LightSwitch, clipsOff) == 0x38, "LightSwitch.clipsOff");
+static_assert(offsetof(LightSwitch, lights) == 0x40, "LightSwitch.lights");
+static_assert(offsetof(LightSwitch, probes) == 0x48, "LightSwitch.probes");
+static_assert(offsetof(LightSwitch, field_50) == 0x50, "LightSwitch.field_50");
+static_assert(offsetof(LightSwitch, field_58) == 0x58, "LightSwitch.field_58");
+static_assert(offsetof(LightSwitch, isMotionActivated) == 0x59, "LightSwitch.isMotionActivated");
+static_assert(offsetof(LightSwitch, sensor) == 0x60, "LightSwitch.sensor");
+static_assert(offsetof(LightSwitch, motionActivatedTurnOffDelay) == 0x68, "LightSwitch.motionActivatedTurnOffDelay");
+static_assert(offsetof(LightSwitch, field_70) == 0x70, "LightSwitch.field_70");
+static_assert(offsetof(LightSwitch, isFuseboxSwitch) == 0x78, "LightSwitch.isFuseboxSwitch");
+static_assert(offsetof(LightSwitch, lever) == 0x80, "LightSwitch.lever");
+static_assert(offsetof(LightSwitch, offLeverRot) == 0x88, "LightSwitch.offLeverRot");
+static_assert(offsetof(LightSwitch, onLeverRot) == 0x94, "LightSwitch.onLeverRot");
+static_assert(offsetof(LightSwitch, photonInteract) == 0xa0, "LightSwitch.photonInteract");
+static_assert(offsetof(LightSwitch, noise) == 0xa8, "LightSwitch.noise");
+static_assert(offsetof(LightSwitch, meshRend) == 0xb0, "LightSwitch.meshRend");
+static_assert(offsetof(LightSwitch, offMaterial) == 0xb8, "LightSwitch.offMaterial");
+static_assert(offsetof(LightSwitch, onMaterial) == 0xc0, "LightSwitch.onMaterial");
+static_assert(offsetof(LightSwitch, linkedToSwitch) == 0xc8, "LightSwitch.linkedToSwitch");
+static_assert(offsetof(LightSwitch, LinkedSwitches) == 0xd0, "LightSwitch.LinkedSwitches");
+static_assert(offsetof(LightSwitch, isLeverOn) == 0xd8, "LightSwitch.isLeverOn");
+static_assert(offsetof(LightSwitch, isSwitchOn) == 0xd9, "LightSwitch.isSwitchOn");
+static_assert(offsetof(LightSwitch, canUseMareAbility) == 0xda, "LightSwitch.canUseMareAbility");
+static_assert(offsetof(LightSwitch, fuseBlown) == 0xdb, "LightSwitch.fuseBlown");
+static_assert(offsetof(LightSwitch, affectedByGhostEvents) == 0xdc, "LightSwitch.affectedByGhostEvents");
+static_assert(offsetof(LightSwitch, myRoom) == 0xe0, "LightSwitch.myRoom");
+static_assert(offsetof(LightSwitch, fingerprint) == 0xe8, "LightSwitch.fingerprint");
+static_assert(offsetof(LightSwitch, ignoreForMare) == 0xf0, "LightSwitch.ignoreForMare");
 
 }  // namespace pha::game

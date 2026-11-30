@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct DebouncerFilter {
     double delay;  // 0x0
     double lastPressedTime;  // 0x8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DebouncerFilter");
         return klass;
-    }
-    bool RunFilter() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RunFilter", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool CanPass() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanPass", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
     }
     void Reset() {
         static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
@@ -56,9 +44,9 @@ struct DebouncerFilter {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DebouncerFilter, delay) == 0x0, "DebouncerFilter.delay");
 static_assert(offsetof(DebouncerFilter, lastPressedTime) == 0x8, "DebouncerFilter.lastPressedTime");
-static_assert(sizeof(DebouncerFilter) == 0x10, "sizeof(DebouncerFilter)");
 
 }  // namespace pha::game

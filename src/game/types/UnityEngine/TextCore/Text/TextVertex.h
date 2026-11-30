@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_Text_TextVertex {
-    ::pha::unity::Vector3 position;  // 0x0
-    ::pha::unity::Vector4 uv;  // 0xc
-    ::pha::unity::Vector2 uv2;  // 0x1c
-    ::pha::unity::Color32 color;  // 0x24
+    Il2CppObject* position;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* uv;  // 0xc
+    uint8_t _pad_0x14[0x8];
+    Il2CppObject* uv2;  // 0x1c
+    Il2CppObject* color;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextVertex");
+        return klass;
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextVertex) == 0x28, "sizeof(UnityEngine_TextCore_Text_TextVertex)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextVertex, position) == 0x0, "UnityEngine_TextCore_Text_TextVertex.position");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextVertex, uv) == 0xc, "UnityEngine_TextCore_Text_TextVertex.uv");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextVertex, uv2) == 0x1c, "UnityEngine_TextCore_Text_TextVertex.uv2");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextVertex, color) == 0x24, "UnityEngine_TextCore_Text_TextVertex.color");
 
 }  // namespace pha::game

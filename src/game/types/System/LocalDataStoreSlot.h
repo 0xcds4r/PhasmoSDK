@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_LocalDataStoreMgr;
-
-struct alignas(8) System_LocalDataStoreSlot : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_LocalDataStoreMgr* m_mgr;  // 0x10
+#pragma pack(push, 1)
+struct System_LocalDataStoreSlot : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_mgr;  // 0x10
     int32_t m_slot;  // 0x18
     uint8_t _pad_0x1c[0x4];
     int64_t m_cookie;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.LocalDataStoreSlot");
+        return klass;
+    }
+    Il2CppObject* get_Manager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Manager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Slot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Slot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int64_t get_Cookie() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Cookie", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_LocalDataStoreSlot) == 0x28, "sizeof(System_LocalDataStoreSlot)");
+static_assert(offsetof(System_LocalDataStoreSlot, m_mgr) == 0x10, "System_LocalDataStoreSlot.m_mgr");
+static_assert(offsetof(System_LocalDataStoreSlot, m_slot) == 0x18, "System_LocalDataStoreSlot.m_slot");
+static_assert(offsetof(System_LocalDataStoreSlot, m_cookie) == 0x20, "System_LocalDataStoreSlot.m_cookie");
 
 }  // namespace pha::game

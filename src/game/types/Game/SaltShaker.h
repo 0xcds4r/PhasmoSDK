@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,70 +30,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioClip;
-struct UnityEngine_MeshRenderer;
+struct PCPlayer;
 
+#pragma pack(push, 1)
 struct SaltShaker : ::pha::game::Equipment {
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* saltClips;  // 0x170
-    ::pha::unity::Transform* saltHelperObject;  // 0x178
-    ::pha::game::UnityEngine_MeshRenderer* saltHelperVisual;  // 0x180
-    int32_t uses;  // 0x188
-    uint8_t _pad_0x18c[0x4];
-    ::pha::il2cpp::Il2CppString* poolName;  // 0x190
-    ::pha::unity::GameObject* lidObject;  // 0x198
-    Il2CppArray<::pha::unity::GameObject*>* visuals;  // 0x1a0
+    Il2CppObject* saltClips;  // 0x3d8
+    Il2CppObject* saltHelperObject;  // 0x3e0
+    Il2CppObject* saltHelperVisual;  // 0x3e8
+    int32_t uses;  // 0x3f0
+    uint8_t _pad_0x3f4[0x4];
+    Il2CppString* poolName;  // 0x3f8
+    Il2CppObject* visuals;  // 0x400
+    Il2CppObject* lidObject;  // 0x408
+    Il2CppObject* field_410;  // 0x410
+    uint8_t _pad_0x418[0x4];
+    Il2CppObject* field_41c;  // 0x41c
+    uint8_t _pad_0x424[0xc];
+    ::pha::game::PCPlayer* field_430;  // 0x430
+    Il2CppObject* field_438;  // 0x438
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SaltShaker");
         return klass;
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Place() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Place", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PlacingInWorld() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlacingInWorld", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     bool IsPlaceable() {
         static const il2cpp::Method method = StaticClass().GetMethod("IsPlaceable", 0);
@@ -101,29 +59,75 @@ struct SaltShaker : ::pha::game::Equipment {
         }
         return method.Invoke<bool>(this);
     }
-    void EnableSaltHelper(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnableSaltHelper", 1);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    void DisableSaltHelper() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisableSaltHelper", 0);
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseAnimationNetwork(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationNetwork", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateFillVisual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFillVisual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(SaltShaker, saltClips) == 0x170, "SaltShaker.saltClips");
-static_assert(offsetof(SaltShaker, saltHelperObject) == 0x178, "SaltShaker.saltHelperObject");
-static_assert(offsetof(SaltShaker, saltHelperVisual) == 0x180, "SaltShaker.saltHelperVisual");
-static_assert(offsetof(SaltShaker, uses) == 0x188, "SaltShaker.uses");
-static_assert(offsetof(SaltShaker, poolName) == 0x190, "SaltShaker.poolName");
-static_assert(offsetof(SaltShaker, lidObject) == 0x198, "SaltShaker.lidObject");
-static_assert(offsetof(SaltShaker, visuals) == 0x1a0, "SaltShaker.visuals");
-static_assert(sizeof(SaltShaker) == 0x1a8, "sizeof(SaltShaker)");
+static_assert(offsetof(SaltShaker, saltClips) == 0x3d8, "SaltShaker.saltClips");
+static_assert(offsetof(SaltShaker, saltHelperObject) == 0x3e0, "SaltShaker.saltHelperObject");
+static_assert(offsetof(SaltShaker, saltHelperVisual) == 0x3e8, "SaltShaker.saltHelperVisual");
+static_assert(offsetof(SaltShaker, uses) == 0x3f0, "SaltShaker.uses");
+static_assert(offsetof(SaltShaker, poolName) == 0x3f8, "SaltShaker.poolName");
+static_assert(offsetof(SaltShaker, visuals) == 0x400, "SaltShaker.visuals");
+static_assert(offsetof(SaltShaker, lidObject) == 0x408, "SaltShaker.lidObject");
+static_assert(offsetof(SaltShaker, field_410) == 0x410, "SaltShaker.field_410");
+static_assert(offsetof(SaltShaker, field_41c) == 0x41c, "SaltShaker.field_41c");
+static_assert(offsetof(SaltShaker, field_430) == 0x430, "SaltShaker.field_430");
+static_assert(offsetof(SaltShaker, field_438) == 0x438, "SaltShaker.field_438");
 
 }  // namespace pha::game

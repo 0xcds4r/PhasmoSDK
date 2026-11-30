@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis;
-
-struct alignas(8) UnityStandardAssets_CrossPlatformInput_Joystick : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityStandardAssets_CrossPlatformInput_Joystick : ::pha::unity::MonoBehaviour {
     int32_t MovementRange;  // 0x20
-    int32_t axesToUse;  // 0x24
-    ::pha::il2cpp::Il2CppString* horizontalAxisName;  // 0x28
-    ::pha::il2cpp::Il2CppString* verticalAxisName;  // 0x30
-    ::pha::unity::Vector3 m_StartPos;  // 0x38
+    Il2CppObject* field_24;  // 0x24
+    Il2CppString* horizontalAxisName() const { Il2CppString* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    uint8_t _pad_0x2c[0x4];
+    Il2CppString* verticalAxisName;  // 0x30
+    Il2CppObject* m_StartPos;  // 0x38
+    uint8_t _pad_0x40[0x4];
     bool m_UseX;  // 0x44
     bool m_UseY;  // 0x45
     uint8_t _pad_0x46[0x2];
-    ::pha::game::UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis* m_HorizontalVirtualAxis;  // 0x48
-    ::pha::game::UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis* m_VerticalVirtualAxis;  // 0x50
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.CrossPlatformInput.Joystick");
+        return klass;
+    }
+    void OnDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_CrossPlatformInput_Joystick) == 0x58, "sizeof(UnityStandardAssets_CrossPlatformInput_Joystick)");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_Joystick, MovementRange) == 0x20, "UnityStandardAssets_CrossPlatformInput_Joystick.MovementRange");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_Joystick, field_24) == 0x24, "UnityStandardAssets_CrossPlatformInput_Joystick.field_24");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_Joystick, verticalAxisName) == 0x30, "UnityStandardAssets_CrossPlatformInput_Joystick.verticalAxisName");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_Joystick, m_StartPos) == 0x38, "UnityStandardAssets_CrossPlatformInput_Joystick.m_StartPos");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_Joystick, m_UseX) == 0x44, "UnityStandardAssets_CrossPlatformInput_Joystick.m_UseX");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_Joystick, m_UseY) == 0x45, "UnityStandardAssets_CrossPlatformInput_Joystick.m_UseY");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_Joystick, field_48) == 0x48, "UnityStandardAssets_CrossPlatformInput_Joystick.field_48");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_Joystick, field_50) == 0x50, "UnityStandardAssets_CrossPlatformInput_Joystick.field_50");
 
 }  // namespace pha::game

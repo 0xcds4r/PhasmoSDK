@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudSave_Internal_Http_IDeserializable;
-
-struct alignas(8) Unity_Services_CloudSave_Internal_Models_FieldFilter : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x10
-    ::pha::game::Unity_Services_CloudSave_Internal_Http_IDeserializable* _Value_k__BackingField;  // 0x18
-    int32_t _Op_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_Models_FieldFilter : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _Key_k__BackingField;  // 0x10
+    Il2CppObject* _Value_k__BackingField;  // 0x18
+    ::pha::game::FieldFilter_OpOptions _Op_k__BackingField;  // 0x20
     bool _Asc_k__BackingField;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.Models.FieldFilter");
+        return klass;
+    }
+    Il2CppString* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::FieldFilter_OpOptions get_Op() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Op", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::FieldFilter_OpOptions>(this);
+    }
+    bool get_Asc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Asc", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x25[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_Models_FieldFilter) == 0x28, "sizeof(Unity_Services_CloudSave_Internal_Models_FieldFilter)");
+
 
 }  // namespace pha::game

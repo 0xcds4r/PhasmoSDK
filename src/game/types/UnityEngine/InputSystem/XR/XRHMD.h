@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_QuaternionControl;
-struct UnityEngine_InputSystem_Controls_Vector3Control;
-
-struct alignas(8) UnityEngine_InputSystem_XR_XRHMD : ::pha::game::UnityEngine_InputSystem_TrackedDevice {
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _leftEyePosition_k__BackingField;  // 0x228
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _leftEyeRotation_k__BackingField;  // 0x230
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _rightEyePosition_k__BackingField;  // 0x238
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _rightEyeRotation_k__BackingField;  // 0x240
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _centerEyePosition_k__BackingField;  // 0x248
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _centerEyeRotation_k__BackingField;  // 0x250
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XR_XRHMD : ::pha::game::UnityEngine_InputSystem_TrackedDevice {
+    Il2CppObject* _leftEyePosition_k__BackingField;  // 0x1b0
+    Il2CppObject* _leftEyeRotation_k__BackingField;  // 0x1b8
+    Il2CppObject* _rightEyePosition_k__BackingField;  // 0x1c0
+    Il2CppObject* _rightEyeRotation_k__BackingField;  // 0x1c8
+    Il2CppObject* _centerEyePosition_k__BackingField;  // 0x1d0
+    Il2CppObject* _centerEyeRotation_k__BackingField;  // 0x1d8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.XRHMD");
+        return klass;
+    }
+    Il2CppObject* get_leftEyePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftEyePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftEyePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftEyePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_leftEyeRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftEyeRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftEyeRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftEyeRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightEyePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightEyePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightEyePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightEyePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightEyeRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightEyeRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightEyeRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightEyeRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_centerEyePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_centerEyePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_centerEyePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_centerEyePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_centerEyeRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_centerEyeRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_centerEyeRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_centerEyeRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_XRHMD) == 0x258, "sizeof(UnityEngine_InputSystem_XR_XRHMD)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,251 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Serialization_JsonSerializerInternalReader;
-struct Newtonsoft_Json_Serialization_JsonSerializerInternalWriter;
-
-struct alignas(8) Newtonsoft_Json_Serialization_JsonSerializerProxy : ::pha::game::Newtonsoft_Json_JsonSerializer {
-    ::pha::game::Newtonsoft_Json_Serialization_JsonSerializerInternalReader* _serializerReader;  // 0xe8
-    ::pha::game::Newtonsoft_Json_Serialization_JsonSerializerInternalWriter* _serializerWriter;  // 0xf0
-    ::pha::game::Newtonsoft_Json_JsonSerializer* _serializer;  // 0xf8
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_JsonSerializerProxy : ::pha::game::Newtonsoft_Json_JsonSerializer {
+    Il2CppObject* _serializerReader;  // 0xe0
+    Il2CppObject* _serializerWriter;  // 0xe8
+    Il2CppObject* _serializer;  // 0xf0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.JsonSerializerProxy");
+        return klass;
+    }
+    void add_Error(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_Error", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_Error(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_Error", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ReferenceResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ReferenceResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_TraceWriter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TraceWriter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_TraceWriter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TraceWriter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_EqualityComparer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EqualityComparer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Converters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Converters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DefaultValueHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DefaultValueHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ContractResolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContractResolver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ContractResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ContractResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_MissingMemberHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MissingMemberHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_NullValueHandling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NullValueHandling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_NullValueHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NullValueHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ObjectCreationHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ObjectCreationHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ReferenceLoopHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ReferenceLoopHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_PreserveReferencesHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PreserveReferencesHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_TypeNameHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TypeNameHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MetadataPropertyHandling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MetadataPropertyHandling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MetadataPropertyHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MetadataPropertyHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_TypeNameAssemblyFormatHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TypeNameAssemblyFormatHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ConstructorHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ConstructorHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_SerializationBinder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SerializationBinder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Context() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Context", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Context(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Context", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Formatting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Formatting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Formatting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Formatting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MaxDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_CheckAdditionalContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CheckAdditionalContent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CheckAdditionalContent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CheckAdditionalContent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetInternalSerializer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInternalSerializer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* DeserializeInternal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void PopulateInternal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SerializeInternal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeInternal", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_JsonSerializerProxy) == 0x100, "sizeof(Newtonsoft_Json_Serialization_JsonSerializerProxy)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonSerializerProxy, _serializerReader) == 0xe0, "Newtonsoft_Json_Serialization_JsonSerializerProxy._serializerReader");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonSerializerProxy, _serializerWriter) == 0xe8, "Newtonsoft_Json_Serialization_JsonSerializerProxy._serializerWriter");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonSerializerProxy, _serializer) == 0xf0, "Newtonsoft_Json_Serialization_JsonSerializerProxy._serializer");
 
 }  // namespace pha::game

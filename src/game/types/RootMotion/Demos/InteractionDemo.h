@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_InteractionObject;
-struct RootMotion_FinalIK_InteractionSystem;
-
-struct alignas(8) RootMotion_Demos_InteractionDemo : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_InteractionSystem* interactionSystem;  // 0x20
-    bool _interrupt;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_Demos_InteractionDemo : ::pha::unity::MonoBehaviour {
+    Il2CppObject* interactionSystem;  // 0x20
+    bool interrupt;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::RootMotion_FinalIK_InteractionObject* ball;  // 0x30
-    ::pha::game::RootMotion_FinalIK_InteractionObject* benchMain;  // 0x38
-    ::pha::game::RootMotion_FinalIK_InteractionObject* benchHands;  // 0x40
-    ::pha::game::RootMotion_FinalIK_InteractionObject* button;  // 0x48
-    ::pha::game::RootMotion_FinalIK_InteractionObject* cigarette;  // 0x50
-    ::pha::game::RootMotion_FinalIK_InteractionObject* door;  // 0x58
+    Il2CppObject* ball;  // 0x30
+    Il2CppObject* benchMain;  // 0x38
+    Il2CppObject* benchHands;  // 0x40
+    Il2CppObject* button;  // 0x48
+    Il2CppObject* cigarette;  // 0x50
+    Il2CppObject* door;  // 0x58
     bool isSitting;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.InteractionDemo");
+        return klass;
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x61[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_InteractionDemo) == 0x68, "sizeof(RootMotion_Demos_InteractionDemo)");
+static_assert(offsetof(RootMotion_Demos_InteractionDemo, interactionSystem) == 0x20, "RootMotion_Demos_InteractionDemo.interactionSystem");
+static_assert(offsetof(RootMotion_Demos_InteractionDemo, interrupt) == 0x28, "RootMotion_Demos_InteractionDemo.interrupt");
+static_assert(offsetof(RootMotion_Demos_InteractionDemo, ball) == 0x30, "RootMotion_Demos_InteractionDemo.ball");
+static_assert(offsetof(RootMotion_Demos_InteractionDemo, benchMain) == 0x38, "RootMotion_Demos_InteractionDemo.benchMain");
+static_assert(offsetof(RootMotion_Demos_InteractionDemo, benchHands) == 0x40, "RootMotion_Demos_InteractionDemo.benchHands");
+static_assert(offsetof(RootMotion_Demos_InteractionDemo, button) == 0x48, "RootMotion_Demos_InteractionDemo.button");
+static_assert(offsetof(RootMotion_Demos_InteractionDemo, cigarette) == 0x50, "RootMotion_Demos_InteractionDemo.cigarette");
+static_assert(offsetof(RootMotion_Demos_InteractionDemo, door) == 0x58, "RootMotion_Demos_InteractionDemo.door");
+static_assert(offsetof(RootMotion_Demos_InteractionDemo, isSitting) == 0x60, "RootMotion_Demos_InteractionDemo.isSitting");
 
 }  // namespace pha::game

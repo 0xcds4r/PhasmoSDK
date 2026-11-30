@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/SqliteKeyReader/KeyInfo.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,16 +30,123 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Data_Sqlite_SqliteKeyReader_KeyInfo;
-struct Mono_Data_Sqlite_SqliteStatement;
-
-struct alignas(8) Mono_Data_Sqlite_SqliteKeyReader : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::Mono_Data_Sqlite_SqliteKeyReader_KeyInfo*>* _keyInfo;  // 0x10
-    ::pha::game::Mono_Data_Sqlite_SqliteStatement* _stmt;  // 0x18
-    bool _isValid;  // 0x20
-    uint8_t _tail_0x21[0x7];
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SqliteKeyReader : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::SqliteKeyReader_KeyInfo _keyInfo;  // 0x10
+    Il2CppObject* _stmt() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    bool _isValid() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SqliteKeyReader");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Sync(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sync", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Sync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sync", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetDataTypeName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataTypeName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetFieldType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFieldType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* GetName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool GetBoolean(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoolean", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetInt32(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt32", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int64_t GetInt64(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt64", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    Il2CppString* GetString(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsDBNull(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDBNull", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void AppendSchemaTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendSchemaTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SqliteKeyReader) == 0x28, "sizeof(Mono_Data_Sqlite_SqliteKeyReader)");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteKeyReader, _keyInfo) == 0x10, "Mono_Data_Sqlite_SqliteKeyReader._keyInfo");
 
 }  // namespace pha::game

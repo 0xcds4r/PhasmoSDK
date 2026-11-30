@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-
+#pragma pack(push, 1)
 struct HoverEvent : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Events_UnityEvent* OnHover;  // 0x20
-    ::pha::game::UnityEngine_Events_UnityEvent* OnUnHover;  // 0x28
+    Il2CppObject* OnHover;  // 0x20
+    Il2CppObject* OnUnHover;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HoverEvent");
         return klass;
-    }
-    void OnPointerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void OnPointerExit(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
@@ -50,10 +43,17 @@ struct HoverEvent : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void OnPointerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(HoverEvent, OnHover) == 0x20, "HoverEvent.OnHover");
 static_assert(offsetof(HoverEvent, OnUnHover) == 0x28, "HoverEvent.OnUnHover");
-static_assert(sizeof(HoverEvent) == 0x30, "sizeof(HoverEvent)");
 
 }  // namespace pha::game

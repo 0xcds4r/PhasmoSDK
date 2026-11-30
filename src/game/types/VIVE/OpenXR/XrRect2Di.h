@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrExtent2Di.h"
-#include "game/types/VIVE/OpenXR/XrOffset2Di.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_XrRect2Di {
-    ::pha::game::VIVE_OpenXR_XrOffset2Di offset;  // 0x0
-    ::pha::game::VIVE_OpenXR_XrExtent2Di extent;  // 0x8
+    Il2CppObject* offset;  // 0x0
+    Il2CppObject* extent;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XrRect2Di");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XrRect2Di) == 0x10, "sizeof(VIVE_OpenXR_XrRect2Di)");
+static_assert(offsetof(VIVE_OpenXR_XrRect2Di, offset) == 0x0, "VIVE_OpenXR_XrRect2Di.offset");
+static_assert(offsetof(VIVE_OpenXR_XrRect2Di, extent) == 0x8, "VIVE_OpenXR_XrRect2Di.extent");
 
 }  // namespace pha::game

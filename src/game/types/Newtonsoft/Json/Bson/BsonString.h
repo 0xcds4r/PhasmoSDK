@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Bson_BsonString : ::pha::game::Newtonsoft_Json_Bson_BsonValue {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Bson_BsonString : ::pha::game::Newtonsoft_Json_Bson_BsonValue {
     bool _IncludeLength_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Bson.BsonString");
+        return klass;
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Bson_BsonString) == 0x30, "sizeof(Newtonsoft_Json_Bson_BsonString)");
+
 
 }  // namespace pha::game

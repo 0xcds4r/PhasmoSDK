@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,43 +31,38 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Evidence;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
-struct UnityEngine_BoxCollider;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_Texture2D;
 
+#pragma pack(push, 1)
 struct GhostWriting : ::pha::game::Equipment {
-    ::pha::unity::Renderer* openBookRend;  // 0x170
-    ::pha::unity::Renderer* closedBookRend;  // 0x178
-    ::pha::game::UnityEngine_MeshRenderer* openBiroRend;  // 0x180
-    ::pha::game::UnityEngine_MeshRenderer* closedBiroRend;  // 0x188
-    Il2CppArray<::pha::game::UnityEngine_Texture2D*>* writingTextures;  // 0x190
-    ::pha::game::UnityEngine_BoxCollider* openBiroCollider;  // 0x198
-    ::pha::game::UnityEngine_BoxCollider* bookCollider;  // 0x1a0
-    ::pha::game::UnityEngine_AudioClip* biroClip;  // 0x1a8
-    ::pha::game::UnityEngine_AudioClip* closeBookClip;  // 0x1b0
-    ::pha::unity::Rigidbody* biroRigidbody;  // 0x1b8
-    ::pha::game::UnityEngine_Animator* anim;  // 0x1c0
-    ::pha::unity::Vector3 openColliderSize;  // 0x1c8
-    ::pha::unity::Vector3 closedColliderSize;  // 0x1d4
-    ::pha::unity::Vector3 openColliderCenter;  // 0x1e0
-    ::pha::unity::Vector3 closedColliderCenter;  // 0x1ec
-    ::pha::unity::Renderer* writingRend;  // 0x1f8
-    ::pha::game::Evidence* evidence;  // 0x200
-    float interactionRange;  // 0x208
-    bool hasUsed;  // 0x20c
-    bool isOpen;  // 0x20d
+    Il2CppObject* openBookParent;  // 0x3d8
+    Il2CppObject* closedBookParent;  // 0x3e0
+    Il2CppObject* openBiro;  // 0x3e8
+    Il2CppObject* closedBiro;  // 0x3f0
+    Il2CppObject* writingTextures;  // 0x3f8
+    Il2CppObject* openBiroCollider;  // 0x400
+    Il2CppObject* openBiroRigidbody;  // 0x408
+    Il2CppObject* bookCollider;  // 0x410
+    Il2CppObject* biroClip;  // 0x418
+    Il2CppObject* closeBookClip;  // 0x420
+    Il2CppObject* anim;  // 0x428
+    Il2CppObject* openColliderSize;  // 0x430
+    uint8_t _pad_0x438[0x4];
+    Il2CppObject* closedColliderSize;  // 0x43c
+    uint8_t _pad_0x444[0x4];
+    Il2CppObject* openColliderCenter;  // 0x448
+    uint8_t _pad_0x450[0x4];
+    Il2CppObject* closedColliderCenter;  // 0x454
+    uint8_t _pad_0x45c[0x4];
+    Il2CppObject* writingRend;  // 0x460
+    ::pha::game::Evidence* photoEvidence;  // 0x468
+    ::pha::game::Evidence* videoEvidence;  // 0x470
+    float interactionRange;  // 0x478
+    bool field_47c;  // 0x47c
+    bool field_47d;  // 0x47d
+    bool field_47e;  // 0x47e
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostWriting");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -75,26 +71,19 @@ struct GhostWriting : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void Throw() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Throw", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void GrabNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
+    void TryUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryUse", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
-    }
-    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
+        method.Invoke<void>(this);
     }
     void PlaceInSocketNetworked(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocketNetworked", 1);
@@ -110,19 +99,26 @@ struct GhostWriting : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void TryUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryUse", 0);
+    void WriteInBook(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteInBook", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
-    bool CanGhostUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanGhostUse", 0);
+    void GrabNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<bool>(this);
+        method.Invoke<void>(this, a0);
+    }
+    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
     }
     void OpenBook(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OpenBook", 1);
@@ -131,57 +127,31 @@ struct GhostWriting : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0);
     }
-    void WriteInBook(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("WriteInBook", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetWritingTexture(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetWritingTexture", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PlayPenScribble() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayPenScribble", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void EndScribbleSequence() {
-        static const il2cpp::Method method = StaticClass().GetMethod("EndScribbleSequence", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    uint8_t _tail_0x20e[0x2];
+    uint8_t _tail_0x47f[0x1];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(GhostWriting, openBookRend) == 0x170, "GhostWriting.openBookRend");
-static_assert(offsetof(GhostWriting, closedBookRend) == 0x178, "GhostWriting.closedBookRend");
-static_assert(offsetof(GhostWriting, openBiroRend) == 0x180, "GhostWriting.openBiroRend");
-static_assert(offsetof(GhostWriting, closedBiroRend) == 0x188, "GhostWriting.closedBiroRend");
-static_assert(offsetof(GhostWriting, writingTextures) == 0x190, "GhostWriting.writingTextures");
-static_assert(offsetof(GhostWriting, openBiroCollider) == 0x198, "GhostWriting.openBiroCollider");
-static_assert(offsetof(GhostWriting, bookCollider) == 0x1a0, "GhostWriting.bookCollider");
-static_assert(offsetof(GhostWriting, biroClip) == 0x1a8, "GhostWriting.biroClip");
-static_assert(offsetof(GhostWriting, closeBookClip) == 0x1b0, "GhostWriting.closeBookClip");
-static_assert(offsetof(GhostWriting, biroRigidbody) == 0x1b8, "GhostWriting.biroRigidbody");
-static_assert(offsetof(GhostWriting, anim) == 0x1c0, "GhostWriting.anim");
-static_assert(offsetof(GhostWriting, openColliderSize) == 0x1c8, "GhostWriting.openColliderSize");
-static_assert(offsetof(GhostWriting, closedColliderSize) == 0x1d4, "GhostWriting.closedColliderSize");
-static_assert(offsetof(GhostWriting, openColliderCenter) == 0x1e0, "GhostWriting.openColliderCenter");
-static_assert(offsetof(GhostWriting, closedColliderCenter) == 0x1ec, "GhostWriting.closedColliderCenter");
-static_assert(offsetof(GhostWriting, writingRend) == 0x1f8, "GhostWriting.writingRend");
-static_assert(offsetof(GhostWriting, evidence) == 0x200, "GhostWriting.evidence");
-static_assert(offsetof(GhostWriting, interactionRange) == 0x208, "GhostWriting.interactionRange");
-static_assert(offsetof(GhostWriting, hasUsed) == 0x20c, "GhostWriting.hasUsed");
-static_assert(offsetof(GhostWriting, isOpen) == 0x20d, "GhostWriting.isOpen");
-static_assert(sizeof(GhostWriting) == 0x210, "sizeof(GhostWriting)");
+static_assert(offsetof(GhostWriting, openBookParent) == 0x3d8, "GhostWriting.openBookParent");
+static_assert(offsetof(GhostWriting, closedBookParent) == 0x3e0, "GhostWriting.closedBookParent");
+static_assert(offsetof(GhostWriting, openBiro) == 0x3e8, "GhostWriting.openBiro");
+static_assert(offsetof(GhostWriting, closedBiro) == 0x3f0, "GhostWriting.closedBiro");
+static_assert(offsetof(GhostWriting, writingTextures) == 0x3f8, "GhostWriting.writingTextures");
+static_assert(offsetof(GhostWriting, openBiroCollider) == 0x400, "GhostWriting.openBiroCollider");
+static_assert(offsetof(GhostWriting, openBiroRigidbody) == 0x408, "GhostWriting.openBiroRigidbody");
+static_assert(offsetof(GhostWriting, bookCollider) == 0x410, "GhostWriting.bookCollider");
+static_assert(offsetof(GhostWriting, biroClip) == 0x418, "GhostWriting.biroClip");
+static_assert(offsetof(GhostWriting, closeBookClip) == 0x420, "GhostWriting.closeBookClip");
+static_assert(offsetof(GhostWriting, anim) == 0x428, "GhostWriting.anim");
+static_assert(offsetof(GhostWriting, openColliderSize) == 0x430, "GhostWriting.openColliderSize");
+static_assert(offsetof(GhostWriting, closedColliderSize) == 0x43c, "GhostWriting.closedColliderSize");
+static_assert(offsetof(GhostWriting, openColliderCenter) == 0x448, "GhostWriting.openColliderCenter");
+static_assert(offsetof(GhostWriting, closedColliderCenter) == 0x454, "GhostWriting.closedColliderCenter");
+static_assert(offsetof(GhostWriting, writingRend) == 0x460, "GhostWriting.writingRend");
+static_assert(offsetof(GhostWriting, photoEvidence) == 0x468, "GhostWriting.photoEvidence");
+static_assert(offsetof(GhostWriting, videoEvidence) == 0x470, "GhostWriting.videoEvidence");
+static_assert(offsetof(GhostWriting, interactionRange) == 0x478, "GhostWriting.interactionRange");
+static_assert(offsetof(GhostWriting, field_47c) == 0x47c, "GhostWriting.field_47c");
+static_assert(offsetof(GhostWriting, field_47d) == 0x47d, "GhostWriting.field_47d");
+static_assert(offsetof(GhostWriting, field_47e) == 0x47e, "GhostWriting.field_47e");
 
 }  // namespace pha::game

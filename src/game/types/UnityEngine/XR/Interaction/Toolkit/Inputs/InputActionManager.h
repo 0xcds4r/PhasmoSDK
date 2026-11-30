@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_InputActionAsset_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Inputs_InputActionManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_InputActionAsset_* m_ActionAssets;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Inputs_InputActionManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_ActionAssets;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.InputActionManager");
+        return klass;
+    }
+    Il2CppObject* get_actionAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_actionAssets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_actionAssets(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_actionAssets", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnableInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableInput", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisableInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableInput", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_InputActionManager) == 0x28, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_InputActionManager)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_InputActionManager, m_ActionAssets) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Inputs_InputActionManager.m_ActionAssets");
 
 }  // namespace pha::game

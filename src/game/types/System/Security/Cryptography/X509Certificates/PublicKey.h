@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_AsnEncodedData;
-struct System_Security_Cryptography_Oid;
-
-struct alignas(8) System_Security_Cryptography_X509Certificates_PublicKey : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Security_Cryptography_AsnEncodedData* _keyValue;  // 0x10
-    ::pha::game::System_Security_Cryptography_AsnEncodedData* _params;  // 0x18
-    ::pha::game::System_Security_Cryptography_Oid* _oid;  // 0x20
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_PublicKey : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _keyValue;  // 0x10
+    Il2CppObject* _params;  // 0x18
+    Il2CppObject* _oid;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.PublicKey");
+        return klass;
+    }
+    Il2CppObject* get_EncodedKeyValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EncodedKeyValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_EncodedParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EncodedParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Oid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Oid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static uint8_t GetUnsignedBigInteger(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnsignedBigInteger", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static Il2CppObject* DecodeDSA(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecodeDSA", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* DecodeRSA(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecodeRSA", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_PublicKey) == 0x28, "sizeof(System_Security_Cryptography_X509Certificates_PublicKey)");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_PublicKey, _keyValue) == 0x10, "System_Security_Cryptography_X509Certificates_PublicKey._keyValue");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_PublicKey, _params) == 0x18, "System_Security_Cryptography_X509Certificates_PublicKey._params");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_PublicKey, _oid) == 0x20, "System_Security_Cryptography_X509Certificates_PublicKey._oid");
 
 }  // namespace pha::game

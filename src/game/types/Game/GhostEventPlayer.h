@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,27 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct Evidence;
 struct Noise;
-struct Photon_Realtime_Player;
-struct UnityEngine_ParticleSystem;
+struct Player;
 
+#pragma pack(push, 1)
 struct GhostEventPlayer : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::unity::NavMeshAgent* agent;  // 0x28
+    Il2CppObject* agent;  // 0x28
     ::pha::game::Noise* noise;  // 0x30
-    ::pha::game::UnityEngine_ParticleSystem* particles;  // 0x38
+    Il2CppObject* particles;  // 0x38
+    ::pha::game::Evidence* photoEvidence;  // 0x40
+    ::pha::game::Player* field_48;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostEventPlayer");
         return klass;
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void PlaySound(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaySound", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void SpawnPlayer(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnPlayer", 2);
+    void PlaySoundNetworked(::pha::game::Player* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaySoundNetworked", 2);
         if (!method) {
             return;
         }
@@ -62,12 +66,19 @@ struct GhostEventPlayer : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void StopNetworked() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopNetworked", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
+    }
+    bool SpawnPlayer(::pha::game::Player* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpawnPlayer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
     }
     void StartNetworked(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("StartNetworked", 1);
@@ -76,25 +87,20 @@ struct GhostEventPlayer : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void PlaySound(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaySound", 1);
+    void StopNetworked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopNetworked", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
-    }
-    void PlaySoundNetworked(::pha::game::Photon_Realtime_Player* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaySoundNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostEventPlayer, agent) == 0x28, "GhostEventPlayer.agent");
 static_assert(offsetof(GhostEventPlayer, noise) == 0x30, "GhostEventPlayer.noise");
 static_assert(offsetof(GhostEventPlayer, particles) == 0x38, "GhostEventPlayer.particles");
-static_assert(sizeof(GhostEventPlayer) == 0x40, "sizeof(GhostEventPlayer)");
+static_assert(offsetof(GhostEventPlayer, photoEvidence) == 0x40, "GhostEventPlayer.photoEvidence");
+static_assert(offsetof(GhostEventPlayer, field_48) == 0x48, "GhostEventPlayer.field_48");
 
 }  // namespace pha::game

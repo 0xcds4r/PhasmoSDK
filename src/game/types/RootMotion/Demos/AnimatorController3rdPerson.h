@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_Demos_AnimatorController3rdPerson : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_Demos_AnimatorController3rdPerson : ::pha::unity::MonoBehaviour {
     float rotateSpeed;  // 0x20
     float blendSpeed;  // 0x24
     float maxAngle;  // 0x28
     float moveSpeed;  // 0x2c
     float rootMotionWeight;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_Animator* animator;  // 0x38
-    ::pha::unity::Vector3 moveBlend;  // 0x40
-    ::pha::unity::Vector3 moveInput;  // 0x4c
-    ::pha::unity::Vector3 velocity;  // 0x58
-    uint8_t _tail_0x64[0x4];
+    Il2CppObject* animator;  // 0x38
+    Il2CppObject* moveBlend;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* moveInput;  // 0x4c
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* velocity;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.AnimatorController3rdPerson");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAnimatorMove() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAnimatorMove", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Move(Il2CppObject* a0, bool a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Move", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_AnimatorController3rdPerson) == 0x68, "sizeof(RootMotion_Demos_AnimatorController3rdPerson)");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPerson, rotateSpeed) == 0x20, "RootMotion_Demos_AnimatorController3rdPerson.rotateSpeed");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPerson, blendSpeed) == 0x24, "RootMotion_Demos_AnimatorController3rdPerson.blendSpeed");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPerson, maxAngle) == 0x28, "RootMotion_Demos_AnimatorController3rdPerson.maxAngle");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPerson, moveSpeed) == 0x2c, "RootMotion_Demos_AnimatorController3rdPerson.moveSpeed");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPerson, rootMotionWeight) == 0x30, "RootMotion_Demos_AnimatorController3rdPerson.rootMotionWeight");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPerson, animator) == 0x38, "RootMotion_Demos_AnimatorController3rdPerson.animator");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPerson, moveBlend) == 0x40, "RootMotion_Demos_AnimatorController3rdPerson.moveBlend");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPerson, moveInput) == 0x4c, "RootMotion_Demos_AnimatorController3rdPerson.moveInput");
+static_assert(offsetof(RootMotion_Demos_AnimatorController3rdPerson, velocity) == 0x58, "RootMotion_Demos_AnimatorController3rdPerson.velocity");
 
 }  // namespace pha::game

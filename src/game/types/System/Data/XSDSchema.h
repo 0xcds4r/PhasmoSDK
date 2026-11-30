@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,37 +30,398 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Generic_Dictionary_DataTable__List_DataTable__;
-struct System_Collections_Hashtable;
-struct System_Data_DataSet;
-struct System_Xml_Schema_XmlSchemaElement;
-struct System_Xml_Schema_XmlSchemaObjectCollection;
-struct System_Xml_Schema_XmlSchemaSet;
+struct XSDSchema_NameType;
 
-struct alignas(8) System_Data_XSDSchema : ::pha::game::System_Data_XMLSchema {
-    ::pha::game::System_Xml_Schema_XmlSchemaSet* _schemaSet;  // 0x10
-    ::pha::game::System_Xml_Schema_XmlSchemaElement* _dsElement;  // 0x18
-    ::pha::game::System_Data_DataSet* __ds;  // 0x20
-    ::pha::il2cpp::Il2CppString* _schemaName;  // 0x28
-    ::pha::game::System_Collections_ArrayList* _columnExpressions;  // 0x30
-    ::pha::game::System_Collections_Hashtable* _constraintNodes;  // 0x38
-    ::pha::game::System_Collections_ArrayList* _refTables;  // 0x40
-    ::pha::game::System_Collections_ArrayList* _complexTypes;  // 0x48
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectCollection* _annotations;  // 0x50
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectCollection* _elements;  // 0x58
-    ::pha::game::System_Collections_Hashtable* _attributes;  // 0x60
-    ::pha::game::System_Collections_Hashtable* _elementsTable;  // 0x68
-    ::pha::game::System_Collections_Hashtable* _attributeGroups;  // 0x70
-    ::pha::game::System_Collections_Hashtable* _schemaTypes;  // 0x78
-    ::pha::game::System_Collections_Hashtable* _expressions;  // 0x80
-    ::pha::game::System_Collections_Generic_Dictionary_DataTable__List_DataTable__* _tableDictionary;  // 0x88
-    ::pha::game::System_Collections_Hashtable* _udSimpleTypes;  // 0x90
-    ::pha::game::System_Collections_Hashtable* _existingSimpleTypeMap;  // 0x98
+#pragma pack(push, 1)
+struct System_Data_XSDSchema : ::pha::game::System_Data_XMLSchema {
+    Il2CppObject* _schemaSet;  // 0x10
+    Il2CppObject* _dsElement;  // 0x18
+    Il2CppObject* _ds;  // 0x20
+    Il2CppString* _schemaName;  // 0x28
+    Il2CppObject* _columnExpressions;  // 0x30
+    Il2CppObject* _constraintNodes;  // 0x38
+    Il2CppObject* _refTables;  // 0x40
+    Il2CppObject* _complexTypes;  // 0x48
+    Il2CppObject* _annotations;  // 0x50
+    Il2CppObject* _elements;  // 0x58
+    Il2CppObject* _attributes;  // 0x60
+    Il2CppObject* _elementsTable;  // 0x68
+    Il2CppObject* _attributeGroups;  // 0x70
+    Il2CppObject* _schemaTypes;  // 0x78
+    Il2CppObject* _expressions;  // 0x80
+    Il2CppObject* _tableDictionary;  // 0x88
+    Il2CppObject* _udSimpleTypes;  // 0x90
+    Il2CppObject* _existingSimpleTypeMap;  // 0x98
     bool _fromInference;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.XSDSchema");
+        return klass;
+    }
+    bool get_FromInference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FromInference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_FromInference(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FromInference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CollectElementsAnnotations(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollectElementsAnnotations", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CollectElementsAnnotations(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollectElementsAnnotations", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppString* QualifiedName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QualifiedName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void SetProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void HandleColumnExpression(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleColumnExpression", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppString* GetMsdataAttribute(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMsdataAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    void HandleRefTableProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleRefTableProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void HandleRelation(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleRelation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool HasAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasAttributes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsDatasetParticle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDatasetParticle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t DatasetElementCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DatasetElementCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* FindDatasetElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindDatasetElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void HandleRelations(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleRelations", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetParticleItems(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParticleItems", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void HandleParticle(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleParticle", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void HandleAttributes(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleAttributes", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void HandleAttributeGroup(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleAttributeGroup", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void HandleComplexType(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleComplexType", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetParticle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParticle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* FindField(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindField", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* BuildKey(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool GetBooleanAttribute(Il2CppObject* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBooleanAttribute", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    Il2CppString* GetStringAttribute(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStringAttribute", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    static Il2CppObject* TranslateAcceptRejectRule(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TranslateAcceptRejectRule", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TranslateRule(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TranslateRule", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void HandleKeyref(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleKeyref", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleConstraint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleConstraint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* InstantiateSimpleTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantiateSimpleTable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* GetInstanceName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstanceName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* InstantiateTable(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantiateTable", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static Il2CppObject* XsdtoClr(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdtoClr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static ::pha::game::XSDSchema_NameType* FindNameType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNameType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::XSDSchema_NameType*>(a0);
+    }
+    Il2CppObject* ParseDataType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseDataType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool IsXsdType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsXsdType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* FindTypeNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTypeNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void HandleSimpleTypeSimpleContentColumn(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSimpleTypeSimpleContentColumn", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void HandleSimpleContentColumn(Il2CppString* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSimpleContentColumn", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void HandleAttributeColumn(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleAttributeColumn", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void HandleElementColumn(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleElementColumn", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void HandleDataSet(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleDataSet", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddTablesToList(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTablesToList", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* GetPrefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrefix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetNamespaceFromPrefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNamespaceFromPrefix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetTableNamespace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTableNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetTableName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTableName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool IsTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* HandleTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleTable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
     uint8_t _tail_0xa1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_XSDSchema) == 0xa8, "sizeof(System_Data_XSDSchema)");
+static_assert(offsetof(System_Data_XSDSchema, _schemaSet) == 0x10, "System_Data_XSDSchema._schemaSet");
+static_assert(offsetof(System_Data_XSDSchema, _dsElement) == 0x18, "System_Data_XSDSchema._dsElement");
+static_assert(offsetof(System_Data_XSDSchema, _ds) == 0x20, "System_Data_XSDSchema._ds");
+static_assert(offsetof(System_Data_XSDSchema, _schemaName) == 0x28, "System_Data_XSDSchema._schemaName");
+static_assert(offsetof(System_Data_XSDSchema, _columnExpressions) == 0x30, "System_Data_XSDSchema._columnExpressions");
+static_assert(offsetof(System_Data_XSDSchema, _constraintNodes) == 0x38, "System_Data_XSDSchema._constraintNodes");
+static_assert(offsetof(System_Data_XSDSchema, _refTables) == 0x40, "System_Data_XSDSchema._refTables");
+static_assert(offsetof(System_Data_XSDSchema, _complexTypes) == 0x48, "System_Data_XSDSchema._complexTypes");
+static_assert(offsetof(System_Data_XSDSchema, _annotations) == 0x50, "System_Data_XSDSchema._annotations");
+static_assert(offsetof(System_Data_XSDSchema, _elements) == 0x58, "System_Data_XSDSchema._elements");
+static_assert(offsetof(System_Data_XSDSchema, _attributes) == 0x60, "System_Data_XSDSchema._attributes");
+static_assert(offsetof(System_Data_XSDSchema, _elementsTable) == 0x68, "System_Data_XSDSchema._elementsTable");
+static_assert(offsetof(System_Data_XSDSchema, _attributeGroups) == 0x70, "System_Data_XSDSchema._attributeGroups");
+static_assert(offsetof(System_Data_XSDSchema, _schemaTypes) == 0x78, "System_Data_XSDSchema._schemaTypes");
+static_assert(offsetof(System_Data_XSDSchema, _expressions) == 0x80, "System_Data_XSDSchema._expressions");
+static_assert(offsetof(System_Data_XSDSchema, _tableDictionary) == 0x88, "System_Data_XSDSchema._tableDictionary");
+static_assert(offsetof(System_Data_XSDSchema, _udSimpleTypes) == 0x90, "System_Data_XSDSchema._udSimpleTypes");
+static_assert(offsetof(System_Data_XSDSchema, _existingSimpleTypeMap) == 0x98, "System_Data_XSDSchema._existingSimpleTypeMap");
+static_assert(offsetof(System_Data_XSDSchema, _fromInference) == 0xa0, "System_Data_XSDSchema._fromInference");
 
 }  // namespace pha::game

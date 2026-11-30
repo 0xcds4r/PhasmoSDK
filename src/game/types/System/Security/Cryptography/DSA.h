@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,143 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_DSA : ::pha::game::System_Security_Cryptography_AsymmetricAlgorithm {
-};
+struct Stream;
 
-static_assert(sizeof(System_Security_Cryptography_DSA) == 0x20, "sizeof(System_Security_Cryptography_DSA)");
+#pragma pack(push, 1)
+struct System_Security_Cryptography_DSA : ::pha::game::System_Security_Cryptography_AsymmetricAlgorithm {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.DSA");
+        return klass;
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Create(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Create", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    uint8_t CreateSignature(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSignature", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    bool VerifySignature(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("VerifySignature", {"System.Byte", "System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    uint8_t HashData(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashData", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2, a3);
+    }
+    uint8_t HashData(::pha::game::Stream* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
+    uint8_t SignData(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SignData", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2, a3);
+    }
+    bool VerifyData(uint8_t a0, int32_t a1, int32_t a2, uint8_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyData", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    void FromXmlString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromXmlString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToXmlString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToXmlString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* ExportParameters(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExportParameters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ImportParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* DerivedClassMustOverride() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DerivedClassMustOverride", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* HashAlgorithmNameNullOrEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashAlgorithmNameNullOrEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Create(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Create", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool TryCreateSignature(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryCreateSignature", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryHashData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryHashData", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool TrySignData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySignData", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

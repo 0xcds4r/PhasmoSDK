@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_Gradient;
-
-struct alignas(8) UnityEngine_AzureSky_AzureProfileProperty : ::pha::il2cpp::Il2CppObject {
-    int32_t outputType;  // 0x10
-    int32_t floatPropertyType;  // 0x14
-    int32_t colorPropertyType;  // 0x18
-    float slider;  // 0x1c
-    ::pha::game::UnityEngine_AnimationCurve* timelineBasedCurve;  // 0x20
-    ::pha::game::UnityEngine_AnimationCurve* sunElevationBasedCurve;  // 0x28
-    ::pha::game::UnityEngine_AnimationCurve* moonElevationBasedCurve;  // 0x30
-    ::pha::unity::Color colorField;  // 0x38
-    ::pha::game::UnityEngine_Gradient* timelineBasedGradient;  // 0x48
-    ::pha::game::UnityEngine_Gradient* sunElevationBasedGradient;  // 0x50
-    ::pha::game::UnityEngine_Gradient* moonElevationBasedGradient;  // 0x58
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureProfileProperty : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* outputType;  // 0x10
+    Il2CppObject* floatPropertyType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    Il2CppObject* colorPropertyType;  // 0x18
+    float slider() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppObject* timelineBasedCurve;  // 0x20
+    Il2CppObject* sunElevationBasedCurve;  // 0x28
+    Il2CppObject* moonElevationBasedCurve;  // 0x30
+    Il2CppObject* colorField;  // 0x38
+    uint8_t _pad_0x40[0x8];
+    Il2CppObject* timelineBasedGradient;  // 0x48
+    Il2CppObject* sunElevationBasedGradient;  // 0x50
+    Il2CppObject* moonElevationBasedGradient;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureProfileProperty");
+        return klass;
+    }
+    float GetFloatOutput(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloatOutput", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetColorOutput(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColorOutput", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureProfileProperty) == 0x60, "sizeof(UnityEngine_AzureSky_AzureProfileProperty)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureProfileProperty, outputType) == 0x10, "UnityEngine_AzureSky_AzureProfileProperty.outputType");
+static_assert(offsetof(UnityEngine_AzureSky_AzureProfileProperty, colorPropertyType) == 0x18, "UnityEngine_AzureSky_AzureProfileProperty.colorPropertyType");
+static_assert(offsetof(UnityEngine_AzureSky_AzureProfileProperty, timelineBasedCurve) == 0x20, "UnityEngine_AzureSky_AzureProfileProperty.timelineBasedCurve");
+static_assert(offsetof(UnityEngine_AzureSky_AzureProfileProperty, sunElevationBasedCurve) == 0x28, "UnityEngine_AzureSky_AzureProfileProperty.sunElevationBasedCurve");
+static_assert(offsetof(UnityEngine_AzureSky_AzureProfileProperty, moonElevationBasedCurve) == 0x30, "UnityEngine_AzureSky_AzureProfileProperty.moonElevationBasedCurve");
+static_assert(offsetof(UnityEngine_AzureSky_AzureProfileProperty, colorField) == 0x38, "UnityEngine_AzureSky_AzureProfileProperty.colorField");
+static_assert(offsetof(UnityEngine_AzureSky_AzureProfileProperty, timelineBasedGradient) == 0x48, "UnityEngine_AzureSky_AzureProfileProperty.timelineBasedGradient");
+static_assert(offsetof(UnityEngine_AzureSky_AzureProfileProperty, sunElevationBasedGradient) == 0x50, "UnityEngine_AzureSky_AzureProfileProperty.sunElevationBasedGradient");
+static_assert(offsetof(UnityEngine_AzureSky_AzureProfileProperty, moonElevationBasedGradient) == 0x58, "UnityEngine_AzureSky_AzureProfileProperty.moonElevationBasedGradient");
 
 }  // namespace pha::game

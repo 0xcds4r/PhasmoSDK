@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,19 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IDictionary_string__string_;
-struct Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig;
-struct Unity_Services_CloudCode_Internal_ErrorMitigation_StatusCodePolicyConfig;
-
-struct alignas(8) Unity_Services_CloudCode_Internal_Configuration : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* BasePath;  // 0x10
-    ::pha::game::System_Nullable_int_ RequestTimeout;  // 0x18
-    ::pha::game::System_Nullable_int_ NumberOfRetries;  // 0x20
-    ::pha::game::System_Collections_Generic_IDictionary_string__string_* Headers;  // 0x28
-    ::pha::game::Unity_Services_CloudCode_Internal_ErrorMitigation_StatusCodePolicyConfig* StatusCodePolicyConfiguration;  // 0x30
-    ::pha::game::Unity_Services_CloudCode_Internal_ErrorMitigation_RetryPolicyConfig* RetryPolicyConfiguration;  // 0x38
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Internal_Configuration : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* BasePath;  // 0x10
+    Il2CppObject* RequestTimeout;  // 0x18
+    Il2CppObject* NumberOfRetries;  // 0x20
+    Il2CppObject* Headers;  // 0x28
+    Il2CppObject* StatusCodePolicyConfiguration;  // 0x30
+    Il2CppObject* RetryPolicyConfiguration;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Internal.Configuration");
+        return klass;
+    }
+    static Il2CppObject* MergeConfigurations(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeConfigurations", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Internal_Configuration) == 0x40, "sizeof(Unity_Services_CloudCode_Internal_Configuration)");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_Configuration, BasePath) == 0x10, "Unity_Services_CloudCode_Internal_Configuration.BasePath");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_Configuration, RequestTimeout) == 0x18, "Unity_Services_CloudCode_Internal_Configuration.RequestTimeout");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_Configuration, NumberOfRetries) == 0x20, "Unity_Services_CloudCode_Internal_Configuration.NumberOfRetries");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_Configuration, Headers) == 0x28, "Unity_Services_CloudCode_Internal_Configuration.Headers");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_Configuration, StatusCodePolicyConfiguration) == 0x30, "Unity_Services_CloudCode_Internal_Configuration.StatusCodePolicyConfiguration");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_Configuration, RetryPolicyConfiguration) == 0x38, "Unity_Services_CloudCode_Internal_Configuration.RetryPolicyConfiguration");
 
 }  // namespace pha::game

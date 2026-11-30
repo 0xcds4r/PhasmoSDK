@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) DE_EnvironmentPreviewWizard : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::UnityEngine_Material*>* materials;  // 0x20
+#pragma pack(push, 1)
+struct DE_EnvironmentPreviewWizard : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DE_EnvironmentPreviewWizard");
+        return klass;
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LoadDefaultShaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadDefaultShaders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DE_EnvironmentPreviewWizard) == 0x28, "sizeof(DE_EnvironmentPreviewWizard)");
+static_assert(offsetof(DE_EnvironmentPreviewWizard, field_20) == 0x20, "DE_EnvironmentPreviewWizard.field_20");
 
 }  // namespace pha::game

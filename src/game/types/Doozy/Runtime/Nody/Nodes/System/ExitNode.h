@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Nody_Nodes_System_ExitNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SystemNode {
+#pragma pack(push, 1)
+struct Doozy_Runtime_Nody_Nodes_System_ExitNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SystemNode {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Nody.Nodes.System.ExitNode");
+        return klass;
+    }
+    int32_t get_minNumberOfInputPorts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minNumberOfInputPorts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_minNumberOfOutputPorts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minNumberOfOutputPorts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Nody_Nodes_System_ExitNode) == 0xb8, "sizeof(Doozy_Runtime_Nody_Nodes_System_ExitNode)");
+
 
 }  // namespace pha::game

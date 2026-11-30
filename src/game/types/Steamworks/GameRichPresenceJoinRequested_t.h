@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Steamworks/CSteamID.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_GameRichPresenceJoinRequested_t : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Steamworks_CSteamID m_steamIDFriend;  // 0x10
-    Il2CppArray<uint8_t>* m_rgchConnect_;  // 0x18
+#pragma pack(push, 1)
+struct Steamworks_GameRichPresenceJoinRequested_t {
+    Il2CppObject* m_steamIDFriend;  // 0x0
+    uint8_t m_rgchConnect_;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.GameRichPresenceJoinRequested_t");
+        return klass;
+    }
+    Il2CppString* get_m_rgchConnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_m_rgchConnect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_GameRichPresenceJoinRequested_t) == 0x20, "sizeof(Steamworks_GameRichPresenceJoinRequested_t)");
+static_assert(offsetof(Steamworks_GameRichPresenceJoinRequested_t, m_steamIDFriend) == 0x0, "Steamworks_GameRichPresenceJoinRequested_t.m_steamIDFriend");
+static_assert(offsetof(Steamworks_GameRichPresenceJoinRequested_t, m_rgchConnect_) == 0x8, "Steamworks_GameRichPresenceJoinRequested_t.m_rgchConnect_");
 
 }  // namespace pha::game

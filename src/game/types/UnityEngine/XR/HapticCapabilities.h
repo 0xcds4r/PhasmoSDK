@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_HapticCapabilities : ::pha::il2cpp::Il2CppObject {
-    uint32_t m_NumChannels;  // 0x10
-    bool m_SupportsImpulse;  // 0x14
-    bool m_SupportsBuffer;  // 0x15
-    uint8_t _pad_0x16[0x2];
-    uint32_t m_BufferFrequencyHz;  // 0x18
-    uint32_t m_BufferMaxSize;  // 0x1c
-    uint32_t m_BufferOptimalSize;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_HapticCapabilities {
+    uint32_t m_NumChannels;  // 0x0
+    bool m_SupportsImpulse;  // 0x4
+    bool m_SupportsBuffer;  // 0x5
+    uint8_t _pad_0x6[0x2];
+    uint32_t m_BufferFrequencyHz;  // 0x8
+    uint32_t m_BufferMaxSize;  // 0xc
+    uint32_t m_BufferOptimalSize;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.HapticCapabilities");
+        return klass;
+    }
+    uint32_t get_numChannels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numChannels", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    bool get_supportsImpulse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsImpulse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_supportsBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint32_t get_bufferFrequencyHz() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bufferFrequencyHz", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    uint32_t get_bufferMaxSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bufferMaxSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    uint32_t get_bufferOptimalSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bufferOptimalSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_HapticCapabilities) == 0x28, "sizeof(UnityEngine_XR_HapticCapabilities)");
+static_assert(offsetof(UnityEngine_XR_HapticCapabilities, m_NumChannels) == 0x0, "UnityEngine_XR_HapticCapabilities.m_NumChannels");
+static_assert(offsetof(UnityEngine_XR_HapticCapabilities, m_SupportsImpulse) == 0x4, "UnityEngine_XR_HapticCapabilities.m_SupportsImpulse");
+static_assert(offsetof(UnityEngine_XR_HapticCapabilities, m_SupportsBuffer) == 0x5, "UnityEngine_XR_HapticCapabilities.m_SupportsBuffer");
+static_assert(offsetof(UnityEngine_XR_HapticCapabilities, m_BufferFrequencyHz) == 0x8, "UnityEngine_XR_HapticCapabilities.m_BufferFrequencyHz");
+static_assert(offsetof(UnityEngine_XR_HapticCapabilities, m_BufferMaxSize) == 0xc, "UnityEngine_XR_HapticCapabilities.m_BufferMaxSize");
+static_assert(offsetof(UnityEngine_XR_HapticCapabilities, m_BufferOptimalSize) == 0x10, "UnityEngine_XR_HapticCapabilities.m_BufferOptimalSize");
 
 }  // namespace pha::game

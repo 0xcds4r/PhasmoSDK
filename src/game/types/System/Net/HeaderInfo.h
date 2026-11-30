@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_HeaderParser;
-
-struct alignas(8) System_Net_HeaderInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_HeaderInfo : ::pha::il2cpp::Il2CppObject {
     bool IsRequestRestricted;  // 0x10
     bool IsResponseRestricted;  // 0x11
     uint8_t _pad_0x12[0x6];
-    ::pha::game::System_Net_HeaderParser* Parser;  // 0x18
-    ::pha::il2cpp::Il2CppString* HeaderName;  // 0x20
+    Il2CppObject* Parser;  // 0x18
+    Il2CppString* HeaderName;  // 0x20
     bool AllowMultiValues;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.HeaderInfo");
+        return klass;
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_HeaderInfo) == 0x30, "sizeof(System_Net_HeaderInfo)");
+static_assert(offsetof(System_Net_HeaderInfo, IsRequestRestricted) == 0x10, "System_Net_HeaderInfo.IsRequestRestricted");
+static_assert(offsetof(System_Net_HeaderInfo, IsResponseRestricted) == 0x11, "System_Net_HeaderInfo.IsResponseRestricted");
+static_assert(offsetof(System_Net_HeaderInfo, Parser) == 0x18, "System_Net_HeaderInfo.Parser");
+static_assert(offsetof(System_Net_HeaderInfo, HeaderName) == 0x20, "System_Net_HeaderInfo.HeaderName");
+static_assert(offsetof(System_Net_HeaderInfo, AllowMultiValues) == 0x28, "System_Net_HeaderInfo.AllowMultiValues");
 
 }  // namespace pha::game

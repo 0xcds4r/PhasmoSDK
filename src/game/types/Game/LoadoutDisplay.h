@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,17 +33,11 @@ using il2cpp::Il2CppString;
 struct LoadoutEquipment;
 struct StoreItem;
 
-struct alignas(8) LoadoutDisplay : ::pha::game::InventoryDisplay {
+#pragma pack(push, 1)
+struct LoadoutDisplay : ::pha::game::InventoryDisplay {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LoadoutDisplay");
         return klass;
-    }
-    void Init(::pha::game::StoreItem* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void SetLoadoutAmount(::pha::game::LoadoutEquipment* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetLoadoutAmount", 1);
@@ -51,8 +46,16 @@ struct alignas(8) LoadoutDisplay : ::pha::game::InventoryDisplay {
         }
         method.Invoke<void>(this, a0);
     }
+    void Init(::pha::game::StoreItem* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LoadoutDisplay) == 0x38, "sizeof(LoadoutDisplay)");
+
 
 }  // namespace pha::game

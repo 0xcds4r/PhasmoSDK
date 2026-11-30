@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RenderTexture;
-struct UnityEngine_Sprite;
-struct UnityEngine_Texture2D;
-struct UnityEngine_UIElements_VectorImage;
-
-struct alignas(8) UnityEngine_UIElements_StyleSheets_ImageSource : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Texture2D* texture;  // 0x10
-    ::pha::game::UnityEngine_Sprite* sprite;  // 0x18
-    ::pha::game::UnityEngine_UIElements_VectorImage* vectorImage;  // 0x20
-    ::pha::game::UnityEngine_RenderTexture* renderTexture;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheets_ImageSource {
+    Il2CppObject* texture;  // 0x0
+    Il2CppObject* sprite;  // 0x8
+    Il2CppObject* vectorImage;  // 0x10
+    Il2CppObject* renderTexture;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.ImageSource");
+        return klass;
+    }
+    bool IsNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_ImageSource) == 0x30, "sizeof(UnityEngine_UIElements_StyleSheets_ImageSource)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_ImageSource, texture) == 0x0, "UnityEngine_UIElements_StyleSheets_ImageSource.texture");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_ImageSource, sprite) == 0x8, "UnityEngine_UIElements_StyleSheets_ImageSource.sprite");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_ImageSource, vectorImage) == 0x10, "UnityEngine_UIElements_StyleSheets_ImageSource.vectorImage");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_ImageSource, renderTexture) == 0x18, "UnityEngine_UIElements_StyleSheets_ImageSource.renderTexture");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_XR_Oculus_NativeMethods : ::pha::il2cpp::Il2CppObject {
-};
+struct NativeMethods_UnityVersion;
+struct NativeMethods_UserDefinedSettings;
 
-static_assert(sizeof(Unity_XR_Oculus_NativeMethods) == 0x10, "sizeof(Unity_XR_Oculus_NativeMethods)");
+#pragma pack(push, 1)
+struct Unity_XR_Oculus_NativeMethods : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.Oculus.NativeMethods");
+        return klass;
+    }
+    static bool LoadOVRPlugin(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadOVRPlugin", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void SetUserDefinedSettings(::pha::game::NativeMethods_UserDefinedSettings* a0, ::pha::game::NativeMethods_UnityVersion* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUserDefinedSettings", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool SetDeveloperModeStrict(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDeveloperModeStrict", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetHasInputFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHasInputFocus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool GetAppShouldQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAppShouldQuit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool GetEyeTrackedFoveatedRenderingSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEyeTrackedFoveatedRenderingSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void SetEyeTrackedFoveatedRenderingEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEyeTrackedFoveatedRenderingEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool GetShouldRestartSession() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShouldRestartSession", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

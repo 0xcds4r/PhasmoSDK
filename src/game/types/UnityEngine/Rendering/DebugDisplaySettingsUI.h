@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IEnumerable_IDebugDisplaySettingsPanelDisposable_;
-struct UnityEngine_Rendering_IDebugDisplaySettings;
-
-struct alignas(8) UnityEngine_Rendering_DebugDisplaySettingsUI : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_IEnumerable_IDebugDisplaySettingsPanelDisposable_* m_DisposablePanels;  // 0x10
-    ::pha::game::UnityEngine_Rendering_IDebugDisplaySettings* m_Settings;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_DebugDisplaySettingsUI : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_DisposablePanels;  // 0x10
+    Il2CppObject* m_Settings;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.DebugDisplaySettingsUI");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterDebug(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDebug", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterDebug() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDebug", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetReset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_DebugDisplaySettingsUI) == 0x20, "sizeof(UnityEngine_Rendering_DebugDisplaySettingsUI)");
+static_assert(offsetof(UnityEngine_Rendering_DebugDisplaySettingsUI, m_DisposablePanels) == 0x10, "UnityEngine_Rendering_DebugDisplaySettingsUI.m_DisposablePanels");
+static_assert(offsetof(UnityEngine_Rendering_DebugDisplaySettingsUI, m_Settings) == 0x18, "UnityEngine_Rendering_DebugDisplaySettingsUI.m_Settings");
 
 }  // namespace pha::game

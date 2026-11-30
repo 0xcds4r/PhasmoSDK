@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,34 +28,968 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_EndPoint;
-struct System_Net_Sockets_SafeSocketHandle;
-struct System_Net_Sockets_Socket_CachedEventArgs;
-struct System_Threading_SemaphoreSlim;
+struct Socket_CachedEventArgs;
+struct Socket_Int32TaskSocketAsyncEventArgs;
 
-struct alignas(8) System_Net_Sockets_Socket : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_Sockets_Socket_CachedEventArgs* _cachedTaskEventArgs;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_Sockets_Socket : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::Socket_CachedEventArgs* _cachedTaskEventArgs;  // 0x10
     bool is_closed;  // 0x18
     bool is_listening;  // 0x19
     uint8_t _pad_0x1a[0x2];
     int32_t linger_timeout;  // 0x1c
-    int32_t addressFamily;  // 0x20
-    int32_t socketType;  // 0x24
-    int32_t protocolType;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Net_Sockets_SafeSocketHandle* m_Handle;  // 0x30
-    ::pha::game::System_Net_EndPoint* seed_endpoint;  // 0x38
-    ::pha::game::System_Threading_SemaphoreSlim* ReadSem;  // 0x40
-    ::pha::game::System_Threading_SemaphoreSlim* WriteSem;  // 0x48
+    Il2CppObject* addressFamily;  // 0x20
+    Il2CppObject* socketType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppObject* protocolType;  // 0x28
+    Il2CppObject* m_Handle;  // 0x30
+    Il2CppObject* seed_endpoint;  // 0x38
+    Il2CppObject* ReadSem;  // 0x40
+    Il2CppObject* WriteSem;  // 0x48
     bool is_blocking;  // 0x50
     bool is_bound;  // 0x51
     bool is_connected;  // 0x52
     uint8_t _pad_0x53[0x1];
     int32_t m_IntCleanedUp;  // 0x54
     bool connect_in_progress;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Sockets.Socket");
+        return klass;
+    }
+    Il2CppObject* ConnectAsync(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ReceiveAsync(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* ReceiveAsyncApm(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveAsyncApm", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* SendAsyncForNetworkStream(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAsyncForNetworkStream", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* SendAsyncApm(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAsyncApm", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static void CompleteAccept(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteAccept", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CompleteSendReceive(Il2CppObject* a0, ::pha::game::Socket_Int32TaskSocketAsyncEventArgs* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteSendReceive", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* GetException(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetException", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void ReturnSocketAsyncEventArgs(::pha::game::Socket_Int32TaskSocketAsyncEventArgs* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReturnSocketAsyncEventArgs", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReturnSocketAsyncEventArgs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReturnSocketAsyncEventArgs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool get_OSSupportsIPv4() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OSSupportsIPv4", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_OSSupportsIPv6() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OSSupportsIPv6", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    Il2CppObject* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AddressFamily() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AddressFamily", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SocketType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SocketType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ProtocolType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProtocolType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ReceiveTimeout(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ReceiveTimeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_SendTimeout(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SendTimeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_DontFragment(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DontFragment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_DualMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DualMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_DualMode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DualMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsDualMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDualMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool CanTryAddressFamily(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanTryAddressFamily", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t Send(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t Send(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t Send(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    int32_t Receive(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Receive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t Receive(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Receive", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    void SetIPProtectionLevel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIPProtectionLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* BeginSend(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginSend", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    int32_t EndSend(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndSend", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* BeginReceive(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginReceive", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    int32_t EndReceive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndReceive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static Il2CppObject* get_InternalSyncObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalSyncObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_CleanedUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CleanedUp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void InitializeSockets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeSockets", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InternalShutdown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalShutdown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetSocketOption(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSocketOption", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SocketDefaults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SocketDefaults", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* Socket_icall(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Socket_icall", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    bool get_IsBound() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsBound", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_LocalEndPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalEndPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* LocalEndPoint_internal(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocalEndPoint_internal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* LocalEndPoint_icall(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocalEndPoint_icall", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    bool get_Blocking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Blocking", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Blocking(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Blocking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void Blocking_internal(Il2CppObject* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blocking_internal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Blocking_icall(Il2CppObject* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blocking_icall", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    bool get_Connected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Connected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_NoDelay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NoDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RemoteEndPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RemoteEndPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* RemoteEndPoint_internal(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoteEndPoint_internal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* RemoteEndPoint_icall(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoteEndPoint_icall", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    bool Poll(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Poll", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool Poll_internal(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Poll_internal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool Poll_icall(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Poll_icall", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    Il2CppObject* Accept() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Accept", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Accept(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Accept", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool AcceptAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcceptAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* BeginAccept(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginAccept", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* EndAccept(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndAccept", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* EndAccept(uint8_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndAccept", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static Il2CppObject* Accept_internal(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Accept_internal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* Accept_icall(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Accept_icall", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void Bind(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void Bind_internal(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind_internal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Bind_icall(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind_icall", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void Listen(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Listen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void Listen_internal(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Listen_internal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Listen_icall(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Listen_icall", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void Connect(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Connect", {"System.String", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Connect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* BeginConnect(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginConnect", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static bool BeginMConnect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginMConnect", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool BeginSConnect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginSConnect", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void EndConnect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndConnect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void Connect_internal(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect_internal", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Connect_icall(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect_icall", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    void Disconnect(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disconnect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndDisconnect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndDisconnect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void Disconnect_internal(Il2CppObject* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disconnect_internal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Disconnect_icall(Il2CppObject* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disconnect_icall", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    bool ReceiveAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* BeginReceive(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginReceive", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    int32_t EndReceive(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndReceive", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    static int32_t Receive_array_icall(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Receive_array_icall", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t Receive_icall(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Receive_icall", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    int32_t ReceiveFrom(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveFrom", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5);
+    }
+    int32_t EndReceiveFrom_internal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndReceiveFrom_internal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    static int32_t ReceiveFrom_internal(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveFrom_internal", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static int32_t ReceiveFrom_icall(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveFrom_icall", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    int32_t Send(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    bool SendAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* BeginSend(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginSend", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void BeginSendCallback(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginSendCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    int32_t EndSend(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndSend", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    static int32_t Send_array_icall(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send_array_icall", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t Send_icall(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send_icall", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    int32_t EndSendTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndSendTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetSocketOption(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSocketOption", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static void GetSocketOption_obj_internal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSocketOption_obj_internal", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void GetSocketOption_obj_icall(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSocketOption_obj_icall", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    void SetSocketOption(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSocketOption", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void SetSocketOption_internal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, uint8_t a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSocketOption_internal", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void SetSocketOption_icall(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, uint8_t a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSocketOption_icall", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    int32_t IOControl(int32_t a0, uint8_t a1, uint8_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IOControl", {"System.Int32", "System.Byte", "System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    static int32_t IOControl_internal(Il2CppObject* a0, int32_t a1, uint8_t a2, uint8_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IOControl_internal", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    static int32_t IOControl_icall(Il2CppObject* a0, int32_t a1, uint8_t a2, uint8_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IOControl_icall", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Close(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void Close_icall(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close_icall", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void Shutdown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Shutdown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void Shutdown_internal(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Shutdown_internal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Shutdown_icall(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Shutdown_icall", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Linger(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Linger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ThrowIfDisposedAndClosed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfDisposedAndClosed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ThrowIfBufferNull(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfBufferNull", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ThrowIfBufferOutOfRange(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfBufferOutOfRange", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ThrowIfUdp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfUdp", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ValidateEndIAsyncResult(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateEndIAsyncResult", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void QueueIOSelectorJob(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueIOSelectorJob", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void InitSocketAsyncEventArgs(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSocketAsyncEventArgs", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* SocketOperationToSocketAsyncOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SocketOperationToSocketAsyncOperation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* RemapIPEndPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemapIPEndPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void cancel_blocking_socket_operation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("cancel_blocking_socket_operation", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_FamilyHint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FamilyHint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool IsProtocolSupported_internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsProtocolSupported_internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsProtocolSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsProtocolSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
     uint8_t _tail_0x59[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Sockets_Socket) == 0x60, "sizeof(System_Net_Sockets_Socket)");
+static_assert(offsetof(System_Net_Sockets_Socket, _cachedTaskEventArgs) == 0x10, "System_Net_Sockets_Socket._cachedTaskEventArgs");
+static_assert(offsetof(System_Net_Sockets_Socket, is_closed) == 0x18, "System_Net_Sockets_Socket.is_closed");
+static_assert(offsetof(System_Net_Sockets_Socket, is_listening) == 0x19, "System_Net_Sockets_Socket.is_listening");
+static_assert(offsetof(System_Net_Sockets_Socket, linger_timeout) == 0x1c, "System_Net_Sockets_Socket.linger_timeout");
+static_assert(offsetof(System_Net_Sockets_Socket, addressFamily) == 0x20, "System_Net_Sockets_Socket.addressFamily");
+static_assert(offsetof(System_Net_Sockets_Socket, protocolType) == 0x28, "System_Net_Sockets_Socket.protocolType");
+static_assert(offsetof(System_Net_Sockets_Socket, m_Handle) == 0x30, "System_Net_Sockets_Socket.m_Handle");
+static_assert(offsetof(System_Net_Sockets_Socket, seed_endpoint) == 0x38, "System_Net_Sockets_Socket.seed_endpoint");
+static_assert(offsetof(System_Net_Sockets_Socket, ReadSem) == 0x40, "System_Net_Sockets_Socket.ReadSem");
+static_assert(offsetof(System_Net_Sockets_Socket, WriteSem) == 0x48, "System_Net_Sockets_Socket.WriteSem");
+static_assert(offsetof(System_Net_Sockets_Socket, is_blocking) == 0x50, "System_Net_Sockets_Socket.is_blocking");
+static_assert(offsetof(System_Net_Sockets_Socket, is_bound) == 0x51, "System_Net_Sockets_Socket.is_bound");
+static_assert(offsetof(System_Net_Sockets_Socket, is_connected) == 0x52, "System_Net_Sockets_Socket.is_connected");
+static_assert(offsetof(System_Net_Sockets_Socket, m_IntCleanedUp) == 0x54, "System_Net_Sockets_Socket.m_IntCleanedUp");
+static_assert(offsetof(System_Net_Sockets_Socket, connect_in_progress) == 0x58, "System_Net_Sockets_Socket.connect_in_progress");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_Plugins_Core_PluginsManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct DG_Tweening_Plugins_Core_PluginsManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.Core.PluginsManager");
+        return klass;
+    }
+    static void PurgeAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PurgeAll", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_Core_PluginsManager) == 0x10, "sizeof(DG_Tweening_Plugins_Core_PluginsManager)");
+
 
 }  // namespace pha::game

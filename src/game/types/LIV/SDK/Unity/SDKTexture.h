@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) LIV_SDK_Unity_SDKTexture : ::pha::il2cpp::Il2CppObject {
-    uint32_t id;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t texturePtr;  // 0x18
-    intptr_t SharedHandle;  // 0x20
-    uint32_t device;  // 0x28
-    int32_t dummy;  // 0x2c
-    uint32_t type;  // 0x30
-    uint32_t format;  // 0x34
-    uint32_t colorSpace;  // 0x38
-    int32_t width;  // 0x3c
-    int32_t height;  // 0x40
-    uint8_t _tail_0x44[0x4];
+#pragma pack(push, 1)
+struct LIV_SDK_Unity_SDKTexture {
+    Il2CppObject* id;  // 0x0
+    Il2CppObject* texturePtr;  // 0x8
+    Il2CppObject* SharedHandle;  // 0x10
+    Il2CppObject* device;  // 0x18
+    int32_t dummy() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppObject* type;  // 0x20
+    Il2CppObject* format() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppObject* colorSpace;  // 0x28
+    int32_t width() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    int32_t height;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKTexture");
+        return klass;
+    }
+    static Il2CppObject* get_empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKTexture) == 0x48, "sizeof(LIV_SDK_Unity_SDKTexture)");
+static_assert(offsetof(LIV_SDK_Unity_SDKTexture, id) == 0x0, "LIV_SDK_Unity_SDKTexture.id");
+static_assert(offsetof(LIV_SDK_Unity_SDKTexture, texturePtr) == 0x8, "LIV_SDK_Unity_SDKTexture.texturePtr");
+static_assert(offsetof(LIV_SDK_Unity_SDKTexture, SharedHandle) == 0x10, "LIV_SDK_Unity_SDKTexture.SharedHandle");
+static_assert(offsetof(LIV_SDK_Unity_SDKTexture, device) == 0x18, "LIV_SDK_Unity_SDKTexture.device");
+static_assert(offsetof(LIV_SDK_Unity_SDKTexture, type) == 0x20, "LIV_SDK_Unity_SDKTexture.type");
+static_assert(offsetof(LIV_SDK_Unity_SDKTexture, colorSpace) == 0x28, "LIV_SDK_Unity_SDKTexture.colorSpace");
+static_assert(offsetof(LIV_SDK_Unity_SDKTexture, height) == 0x30, "LIV_SDK_Unity_SDKTexture.height");
 
 }  // namespace pha::game

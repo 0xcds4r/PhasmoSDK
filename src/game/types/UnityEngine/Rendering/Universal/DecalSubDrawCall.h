@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_DecalSubDrawCall : ::pha::il2cpp::Il2CppObject {
-    int32_t start;  // 0x10
-    int32_t end;  // 0x14
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalSubDrawCall {
+    int32_t start;  // 0x0
+    int32_t end;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalSubDrawCall");
+        return klass;
+    }
+    int32_t get_count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalSubDrawCall) == 0x18, "sizeof(UnityEngine_Rendering_Universal_DecalSubDrawCall)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalSubDrawCall, start) == 0x0, "UnityEngine_Rendering_Universal_DecalSubDrawCall.start");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalSubDrawCall, end) == 0x4, "UnityEngine_Rendering_Universal_DecalSubDrawCall.end");
 
 }  // namespace pha::game

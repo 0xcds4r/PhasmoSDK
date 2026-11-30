@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,37 +28,178 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Baker_BakerDelegate;
-struct RootMotion_Baker_ClipSettings;
-struct UnityEngine_AnimationClip;
-struct UnityEngine_Animator;
-struct UnityEngine_Playables_PlayableDirector;
+struct Baker_BakerDelegate;
+struct Baker_ClipSettings;
 
-struct alignas(8) RootMotion_Baker : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_Baker : ::pha::unity::MonoBehaviour {
     int32_t frameRate;  // 0x20
     float keyReductionError;  // 0x24
-    int32_t mode;  // 0x28
+    ::pha::game::Baker_Mode mode;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_AnimationClip*>* animationClips;  // 0x30
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* animationStates;  // 0x38
-    ::pha::il2cpp::Il2CppString* saveToFolder;  // 0x40
-    ::pha::il2cpp::Il2CppString* appendName;  // 0x48
-    ::pha::il2cpp::Il2CppString* saveName;  // 0x50
-    bool _isBaking_k__BackingField;  // 0x58
-    uint8_t _pad_0x59[0x3];
-    float _bakingProgress_k__BackingField;  // 0x5c
-    ::pha::game::UnityEngine_Animator* animator;  // 0x60
-    ::pha::game::UnityEngine_Playables_PlayableDirector* director;  // 0x68
-    ::pha::game::RootMotion_Baker_BakerDelegate* OnStartClip;  // 0x70
-    ::pha::game::RootMotion_Baker_BakerDelegate* OnUpdateClip;  // 0x78
+    Il2CppObject* animationClips;  // 0x30
+    Il2CppString* animationStates;  // 0x38
+    Il2CppString* saveToFolder;  // 0x40
+    Il2CppString* appendName;  // 0x48
+    Il2CppString* saveName;  // 0x50
+    uint8_t _pad_0x58[0x8];
+    Il2CppObject* animator;  // 0x60
+    Il2CppObject* director;  // 0x68
+    ::pha::game::Baker_BakerDelegate* OnStartClip;  // 0x70
+    ::pha::game::Baker_BakerDelegate* OnUpdateClip;  // 0x78
     bool inheritClipSettings;  // 0x80
     uint8_t _pad_0x81[0x7];
-    ::pha::game::RootMotion_Baker_ClipSettings* clipSettings;  // 0x88
-    float _clipLength_k__BackingField;  // 0x90
+    ::pha::game::Baker_ClipSettings* clipSettings;  // 0x88
+    uint8_t _pad_0x90[0x4];
     bool addLoopFrame;  // 0x94
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Baker");
+        return klass;
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SupportGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ASThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ASThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isBaking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isBaking", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isBaking(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isBaking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_bakingProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bakingProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_bakingProgress(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bakingProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetCharacterRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacterRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnStartBaking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStartBaking", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSetLoopFrame(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSetLoopFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSetCurves(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSetCurves", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSetKeyframes(float a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSetKeyframes", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    float get_clipLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_clipLength(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clipLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BakeClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BakeClip", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartBaking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartBaking", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopBaking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopBaking", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x95[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Baker) == 0x98, "sizeof(RootMotion_Baker)");
+static_assert(offsetof(RootMotion_Baker, frameRate) == 0x20, "RootMotion_Baker.frameRate");
+static_assert(offsetof(RootMotion_Baker, keyReductionError) == 0x24, "RootMotion_Baker.keyReductionError");
+static_assert(offsetof(RootMotion_Baker, mode) == 0x28, "RootMotion_Baker.mode");
+static_assert(offsetof(RootMotion_Baker, animationClips) == 0x30, "RootMotion_Baker.animationClips");
+static_assert(offsetof(RootMotion_Baker, animationStates) == 0x38, "RootMotion_Baker.animationStates");
+static_assert(offsetof(RootMotion_Baker, saveToFolder) == 0x40, "RootMotion_Baker.saveToFolder");
+static_assert(offsetof(RootMotion_Baker, appendName) == 0x48, "RootMotion_Baker.appendName");
+static_assert(offsetof(RootMotion_Baker, saveName) == 0x50, "RootMotion_Baker.saveName");
+static_assert(offsetof(RootMotion_Baker, animator) == 0x60, "RootMotion_Baker.animator");
+static_assert(offsetof(RootMotion_Baker, director) == 0x68, "RootMotion_Baker.director");
+static_assert(offsetof(RootMotion_Baker, OnStartClip) == 0x70, "RootMotion_Baker.OnStartClip");
+static_assert(offsetof(RootMotion_Baker, OnUpdateClip) == 0x78, "RootMotion_Baker.OnUpdateClip");
+static_assert(offsetof(RootMotion_Baker, inheritClipSettings) == 0x80, "RootMotion_Baker.inheritClipSettings");
+static_assert(offsetof(RootMotion_Baker, clipSettings) == 0x88, "RootMotion_Baker.clipSettings");
+static_assert(offsetof(RootMotion_Baker, addLoopFrame) == 0x94, "RootMotion_Baker.addLoopFrame");
 
 }  // namespace pha::game

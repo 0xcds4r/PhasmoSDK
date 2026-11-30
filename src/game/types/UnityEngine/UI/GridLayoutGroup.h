@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,145 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UI_GridLayoutGroup : ::pha::game::UnityEngine_UI_LayoutGroup {
-    int32_t m_StartCorner;  // 0x60
-    int32_t m_StartAxis;  // 0x64
-    ::pha::unity::Vector2 m_CellSize;  // 0x68
-    ::pha::unity::Vector2 m_Spacing;  // 0x70
-    int32_t m_Constraint;  // 0x78
+#pragma pack(push, 1)
+struct UnityEngine_UI_GridLayoutGroup : ::pha::game::UnityEngine_UI_LayoutGroup {
+    ::pha::game::GridLayoutGroup_Corner m_StartCorner;  // 0x60
+    ::pha::game::GridLayoutGroup_Axis m_StartAxis;  // 0x64
+    Il2CppObject* m_CellSize;  // 0x68
+    Il2CppObject* m_Spacing;  // 0x70
+    ::pha::game::GridLayoutGroup_Constraint m_Constraint;  // 0x78
     int32_t m_ConstraintCount;  // 0x7c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.GridLayoutGroup");
+        return klass;
+    }
+    ::pha::game::GridLayoutGroup_Corner get_startCorner() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startCorner", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::GridLayoutGroup_Corner>(this);
+    }
+    void set_startCorner(::pha::game::GridLayoutGroup_Corner a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startCorner", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::GridLayoutGroup_Axis get_startAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::GridLayoutGroup_Axis>(this);
+    }
+    void set_startAxis(::pha::game::GridLayoutGroup_Axis a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startAxis", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_cellSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cellSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_cellSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cellSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_spacing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spacing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_spacing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spacing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::GridLayoutGroup_Constraint get_constraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_constraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::GridLayoutGroup_Constraint>(this);
+    }
+    void set_constraint(::pha::game::GridLayoutGroup_Constraint a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_constraint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_constraintCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_constraintCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_constraintCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_constraintCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CalculateLayoutInputHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputHorizontal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalculateLayoutInputVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputVertical", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLayoutHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutHorizontal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLayoutVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutVertical", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetCellsAlongAxis(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCellsAlongAxis", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_GridLayoutGroup) == 0x80, "sizeof(UnityEngine_UI_GridLayoutGroup)");
+static_assert(offsetof(UnityEngine_UI_GridLayoutGroup, m_StartCorner) == 0x60, "UnityEngine_UI_GridLayoutGroup.m_StartCorner");
+static_assert(offsetof(UnityEngine_UI_GridLayoutGroup, m_StartAxis) == 0x64, "UnityEngine_UI_GridLayoutGroup.m_StartAxis");
+static_assert(offsetof(UnityEngine_UI_GridLayoutGroup, m_CellSize) == 0x68, "UnityEngine_UI_GridLayoutGroup.m_CellSize");
+static_assert(offsetof(UnityEngine_UI_GridLayoutGroup, m_Spacing) == 0x70, "UnityEngine_UI_GridLayoutGroup.m_Spacing");
+static_assert(offsetof(UnityEngine_UI_GridLayoutGroup, m_Constraint) == 0x78, "UnityEngine_UI_GridLayoutGroup.m_Constraint");
+static_assert(offsetof(UnityEngine_UI_GridLayoutGroup, m_ConstraintCount) == 0x7c, "UnityEngine_UI_GridLayoutGroup.m_ConstraintCount");
 
 }  // namespace pha::game

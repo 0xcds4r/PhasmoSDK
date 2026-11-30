@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_InteropServices_OSPlatform : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _osPlatform;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_InteropServices_OSPlatform {
+    Il2CppString* _osPlatform;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.InteropServices.OSPlatform");
+        return klass;
+    }
+    static Il2CppObject* get_Linux() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Linux", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_OSX() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OSX", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Windows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Windows", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Create(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool Equals(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_InteropServices_OSPlatform) == 0x18, "sizeof(System_Runtime_InteropServices_OSPlatform)");
+static_assert(offsetof(System_Runtime_InteropServices_OSPlatform, _osPlatform) == 0x0, "System_Runtime_InteropServices_OSPlatform._osPlatform");
 
 }  // namespace pha::game

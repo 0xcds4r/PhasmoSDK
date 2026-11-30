@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_Converter : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_Converter : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.Converter");
+        return klass;
+    }
+    static Il2CppObject* ToCode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool IsWriteAsByteArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWriteAsByteArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t TypeLength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TypeLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* ToArrayType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToArrayType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void InitTypeA() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitTypeA", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void InitArrayTypeA() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitArrayTypeA", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* ToType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreatePrimitiveArray(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePrimitiveArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool IsPrimitiveArray(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPrimitiveArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void InitValueA() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitValueA", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppString* ToComType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToComType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void InitTypeCodeA() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitTypeCodeA", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* ToTypeCode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToTypeCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void InitCodeA() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitCodeA", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* ToPrimitiveTypeEnum(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToPrimitiveTypeEnum", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_Converter) == 0x10, "sizeof(System_Runtime_Serialization_Formatters_Binary_Converter)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_TimerThread : ::pha::il2cpp::Il2CppObject {
-};
+struct TimerThread_Queue;
 
-static_assert(sizeof(System_Net_TimerThread) == 0x10, "sizeof(System_Net_TimerThread)");
+#pragma pack(push, 1)
+struct System_Net_TimerThread : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.TimerThread");
+        return klass;
+    }
+    static ::pha::game::TimerThread_Queue* CreateQueue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateQueue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::TimerThread_Queue*>(a0);
+    }
+    static ::pha::game::TimerThread_Queue* GetOrCreateQueue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrCreateQueue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::TimerThread_Queue*>(a0);
+    }
+    static void Prod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Prod", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThreadProc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThreadProc", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void StopTimerThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopTimerThread", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool IsTickBetween(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTickBetween", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void OnDomainUnload(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDomainUnload", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

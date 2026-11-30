@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/IntegratedSubsystem/XRMeshSubsystemDescriptor_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_XRMeshSubsystem : ::pha::game::UnityEngine_IntegratedSubsystem_XRMeshSubsystemDescriptor_ {
+#pragma pack(push, 1)
+struct UnityEngine_XR_XRMeshSubsystem : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.XRMeshSubsystem");
+        return klass;
+    }
+    void InvokeMeshReadyDelegate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeMeshReadyDelegate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_XRMeshSubsystem) == 0x20, "sizeof(UnityEngine_XR_XRMeshSubsystem)");
+
 
 }  // namespace pha::game

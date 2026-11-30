@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/InputControlScheme/DeviceRequirement.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,14 +30,97 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputControlScheme_DeviceRequirement;
-
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_InputControlScheme {
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x0
-    ::pha::il2cpp::Il2CppString* m_BindingGroup;  // 0x8
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_InputControlScheme_DeviceRequirement*>* m_DeviceRequirements;  // 0x10
+    Il2CppString* m_Name;  // 0x0
+    Il2CppString* m_BindingGroup;  // 0x8
+    ::pha::game::InputControlScheme_DeviceRequirement m_DeviceRequirements;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputControlScheme");
+        return klass;
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_bindingGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindingGroup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_bindingGroup(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindingGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceRequirements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceRequirements", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetNameAndBindingGroup(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNameAndBindingGroup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool SupportsDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsDevice", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputControlScheme) == 0x18, "sizeof(UnityEngine_InputSystem_InputControlScheme)");
+static_assert(offsetof(UnityEngine_InputSystem_InputControlScheme, m_Name) == 0x0, "UnityEngine_InputSystem_InputControlScheme.m_Name");
+static_assert(offsetof(UnityEngine_InputSystem_InputControlScheme, m_BindingGroup) == 0x8, "UnityEngine_InputSystem_InputControlScheme.m_BindingGroup");
+static_assert(offsetof(UnityEngine_InputSystem_InputControlScheme, m_DeviceRequirements) == 0x10, "UnityEngine_InputSystem_InputControlScheme.m_DeviceRequirements");
 
 }  // namespace pha::game

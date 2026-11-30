@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Collections_AllocatorManager : ::pha::il2cpp::Il2CppObject {
-};
+struct AllocatorManager_AllocatorHandle;
+struct AllocatorManager_Block;
 
-static_assert(sizeof(Unity_Collections_AllocatorManager) == 0x10, "sizeof(Unity_Collections_AllocatorManager)");
+#pragma pack(push, 1)
+struct Unity_Collections_AllocatorManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.AllocatorManager");
+        return klass;
+    }
+    static void Free(::pha::game::AllocatorManager_AllocatorHandle* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Free", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CheckDelegate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDelegate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool UseDelegate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseDelegate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t allocate_block(::pha::game::AllocatorManager_Block* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("allocate_block", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void forward_mono_allocate_block(::pha::game::AllocatorManager_Block* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("forward_mono_allocate_block", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* LegacyOf(::pha::game::AllocatorManager_AllocatorHandle* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LegacyOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t TryLegacy(::pha::game::AllocatorManager_Block* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryLegacy", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t Try(::pha::game::AllocatorManager_Block* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Try", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool IsCustomAllocator(::pha::game::AllocatorManager_AllocatorHandle* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCustomAllocator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

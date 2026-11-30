@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaObjectCollection;
-struct System_Xml_XmlAttribute;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaAnnotation : ::pha::game::System_Xml_Schema_XmlSchemaObject {
-    ::pha::il2cpp::Il2CppString* id;  // 0x38
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectCollection* items;  // 0x40
-    Il2CppArray<::pha::game::System_Xml_XmlAttribute*>* moreAttributes;  // 0x48
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaAnnotation : ::pha::game::System_Xml_Schema_XmlSchemaObject {
+    Il2CppString* id;  // 0x38
+    Il2CppObject* items;  // 0x40
+    Il2CppObject* moreAttributes;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaAnnotation");
+        return klass;
+    }
+    Il2CppString* get_Id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Id(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Id", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Items() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Items", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_IdAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IdAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_IdAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IdAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetUnhandledAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUnhandledAttributes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaAnnotation) == 0x50, "sizeof(System_Xml_Schema_XmlSchemaAnnotation)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAnnotation, id) == 0x38, "System_Xml_Schema_XmlSchemaAnnotation.id");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAnnotation, items) == 0x40, "System_Xml_Schema_XmlSchemaAnnotation.items");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAnnotation, moreAttributes) == 0x48, "System_Xml_Schema_XmlSchemaAnnotation.moreAttributes");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/XR/XRController.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,17 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_AxisControl;
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_Vector3Control;
-
-struct alignas(8) UnityEngine_XR_WindowsMR_Input_HololensHand : ::pha::game::UnityEngine_InputSystem_XR_XRController {
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _deviceVelocity_k__BackingField;  // 0x228
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _airTap_k__BackingField;  // 0x230
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _sourceLossRisk_k__BackingField;  // 0x238
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _sourceLossMitigationDirection_k__BackingField;  // 0x240
+#pragma pack(push, 1)
+struct UnityEngine_XR_WindowsMR_Input_HololensHand : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _deviceVelocity_k__BackingField;  // 0x10
+    Il2CppObject* _airTap_k__BackingField;  // 0x18
+    Il2CppObject* _sourceLossRisk_k__BackingField;  // 0x20
+    Il2CppObject* _sourceLossMitigationDirection_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.WindowsMR.Input.HololensHand");
+        return klass;
+    }
+    Il2CppObject* get_deviceVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceVelocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceVelocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_airTap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_airTap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_airTap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_airTap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sourceLossRisk() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sourceLossRisk", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sourceLossRisk(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sourceLossRisk", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sourceLossMitigationDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sourceLossMitigationDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sourceLossMitigationDirection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sourceLossMitigationDirection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_WindowsMR_Input_HololensHand) == 0x248, "sizeof(UnityEngine_XR_WindowsMR_Input_HololensHand)");
+
 
 }  // namespace pha::game

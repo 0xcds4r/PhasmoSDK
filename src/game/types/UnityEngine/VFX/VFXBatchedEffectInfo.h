@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_VisualEffectAsset;
-
-struct alignas(8) UnityEngine_VFX_VFXBatchedEffectInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_VFX_VisualEffectAsset* vfxAsset;  // 0x10
-    uint32_t activeBatchCount;  // 0x18
-    uint32_t inactiveBatchCount;  // 0x1c
-    uint32_t activeInstanceCount;  // 0x20
-    uint32_t unbatchedInstanceCount;  // 0x24
-    uint32_t totalInstanceCapacity;  // 0x28
-    uint32_t maxInstancePerBatchCapacity;  // 0x2c
-    uint64_t totalGPUSizeInBytes;  // 0x30
-    uint64_t totalCPUSizeInBytes;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VFXBatchedEffectInfo {
+    Il2CppObject* vfxAsset;  // 0x0
+    uint32_t activeBatchCount;  // 0x8
+    uint32_t inactiveBatchCount;  // 0xc
+    uint32_t activeInstanceCount;  // 0x10
+    uint32_t unbatchedInstanceCount;  // 0x14
+    uint32_t totalInstanceCapacity;  // 0x18
+    uint32_t maxInstancePerBatchCapacity;  // 0x1c
+    uint64_t totalGPUSizeInBytes;  // 0x20
+    uint64_t totalCPUSizeInBytes;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VFXBatchedEffectInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VFXBatchedEffectInfo) == 0x40, "sizeof(UnityEngine_VFX_VFXBatchedEffectInfo)");
+static_assert(offsetof(UnityEngine_VFX_VFXBatchedEffectInfo, vfxAsset) == 0x0, "UnityEngine_VFX_VFXBatchedEffectInfo.vfxAsset");
+static_assert(offsetof(UnityEngine_VFX_VFXBatchedEffectInfo, activeBatchCount) == 0x8, "UnityEngine_VFX_VFXBatchedEffectInfo.activeBatchCount");
+static_assert(offsetof(UnityEngine_VFX_VFXBatchedEffectInfo, inactiveBatchCount) == 0xc, "UnityEngine_VFX_VFXBatchedEffectInfo.inactiveBatchCount");
+static_assert(offsetof(UnityEngine_VFX_VFXBatchedEffectInfo, activeInstanceCount) == 0x10, "UnityEngine_VFX_VFXBatchedEffectInfo.activeInstanceCount");
+static_assert(offsetof(UnityEngine_VFX_VFXBatchedEffectInfo, unbatchedInstanceCount) == 0x14, "UnityEngine_VFX_VFXBatchedEffectInfo.unbatchedInstanceCount");
+static_assert(offsetof(UnityEngine_VFX_VFXBatchedEffectInfo, totalInstanceCapacity) == 0x18, "UnityEngine_VFX_VFXBatchedEffectInfo.totalInstanceCapacity");
+static_assert(offsetof(UnityEngine_VFX_VFXBatchedEffectInfo, maxInstancePerBatchCapacity) == 0x1c, "UnityEngine_VFX_VFXBatchedEffectInfo.maxInstancePerBatchCapacity");
+static_assert(offsetof(UnityEngine_VFX_VFXBatchedEffectInfo, totalGPUSizeInBytes) == 0x20, "UnityEngine_VFX_VFXBatchedEffectInfo.totalGPUSizeInBytes");
+static_assert(offsetof(UnityEngine_VFX_VFXBatchedEffectInfo, totalCPUSizeInBytes) == 0x28, "UnityEngine_VFX_VFXBatchedEffectInfo.totalCPUSizeInBytes");
 
 }  // namespace pha::game

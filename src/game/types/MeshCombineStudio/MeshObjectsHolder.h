@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/MeshCombineStudio/CombineCondition.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,23 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_FastList_CachedGameObject_;
-struct MeshCombineStudio_FastList_MeshObject_;
-struct MeshCombineStudio_ObjectOctree_LODParent;
-struct UnityEngine_Material;
-
-struct alignas(8) MeshCombineStudio_MeshObjectsHolder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::MeshCombineStudio_FastList_MeshObject_* meshObjects;  // 0x10
-    ::pha::game::MeshCombineStudio_ObjectOctree_LODParent* lodParent;  // 0x18
-    ::pha::game::MeshCombineStudio_FastList_CachedGameObject_* newCachedGOs;  // 0x20
+#pragma pack(push, 1)
+struct MeshCombineStudio_MeshObjectsHolder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* meshObjects;  // 0x10
+    Il2CppObject* lodParent;  // 0x18
+    Il2CppObject* newCachedGOs;  // 0x20
     int32_t lodLevel;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_Material* mat;  // 0x30
+    Il2CppObject* mat;  // 0x30
     bool hasChanged;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::MeshCombineStudio_CombineCondition combineCondition;  // 0x40
+    Il2CppObject* combineCondition;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.MeshObjectsHolder");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_MeshObjectsHolder) == 0x78, "sizeof(MeshCombineStudio_MeshObjectsHolder)");
+static_assert(offsetof(MeshCombineStudio_MeshObjectsHolder, meshObjects) == 0x10, "MeshCombineStudio_MeshObjectsHolder.meshObjects");
+static_assert(offsetof(MeshCombineStudio_MeshObjectsHolder, lodParent) == 0x18, "MeshCombineStudio_MeshObjectsHolder.lodParent");
+static_assert(offsetof(MeshCombineStudio_MeshObjectsHolder, newCachedGOs) == 0x20, "MeshCombineStudio_MeshObjectsHolder.newCachedGOs");
+static_assert(offsetof(MeshCombineStudio_MeshObjectsHolder, lodLevel) == 0x28, "MeshCombineStudio_MeshObjectsHolder.lodLevel");
+static_assert(offsetof(MeshCombineStudio_MeshObjectsHolder, mat) == 0x30, "MeshCombineStudio_MeshObjectsHolder.mat");
+static_assert(offsetof(MeshCombineStudio_MeshObjectsHolder, hasChanged) == 0x38, "MeshCombineStudio_MeshObjectsHolder.hasChanged");
+static_assert(offsetof(MeshCombineStudio_MeshObjectsHolder, combineCondition) == 0x40, "MeshCombineStudio_MeshObjectsHolder.combineCondition");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_CaretInfo : ::pha::il2cpp::Il2CppObject {
-    int32_t index;  // 0x10
-    int32_t position;  // 0x14
+#pragma pack(push, 1)
+struct TMPro_CaretInfo {
+    int32_t index;  // 0x0
+    Il2CppObject* position;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.CaretInfo");
+        return klass;
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_CaretInfo) == 0x18, "sizeof(TMPro_CaretInfo)");
+static_assert(offsetof(TMPro_CaretInfo, index) == 0x0, "TMPro_CaretInfo.index");
+static_assert(offsetof(TMPro_CaretInfo, position) == 0x4, "TMPro_CaretInfo.position");
 
 }  // namespace pha::game

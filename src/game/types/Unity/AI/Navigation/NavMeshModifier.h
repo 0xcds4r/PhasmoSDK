@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,165 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_int_;
-
-struct alignas(8) Unity_AI_Navigation_NavMeshModifier : ::pha::unity::MonoBehaviour {
-    bool m_OverrideArea;  // 0x20
-    uint8_t _pad_0x21[0x3];
+#pragma pack(push, 1)
+struct Unity_AI_Navigation_NavMeshModifier : ::pha::unity::MonoBehaviour {
+    uint8_t m_SerializedVersion;  // 0x20
+    bool m_OverrideArea;  // 0x21
+    uint8_t _pad_0x22[0x2];
     int32_t m_Area;  // 0x24
     bool m_OverrideGenerateLinks;  // 0x28
     bool m_GenerateLinks;  // 0x29
     bool m_IgnoreFromBuild;  // 0x2a
     bool m_ApplyToChildren;  // 0x2b
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Collections_Generic_List_int_* m_AffectedAgents;  // 0x30
+    Il2CppObject* m_AffectedAgents;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.AI.Navigation.NavMeshModifier");
+        return klass;
+    }
+    bool get_overrideArea() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overrideArea", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_overrideArea(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideArea", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_area() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_area", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_area(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_area", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_overrideGenerateLinks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overrideGenerateLinks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_overrideGenerateLinks(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideGenerateLinks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_generateLinks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_generateLinks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_generateLinks(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_generateLinks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ignoreFromBuild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreFromBuild", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreFromBuild(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreFromBuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_applyToChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_applyToChildren", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_applyToChildren(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_applyToChildren", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_activeModifiers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeModifiers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ClearNavMeshModifiers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearNavMeshModifiers", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterModifier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterModifier", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterModifier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterModifier", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool AffectsAgentType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AffectsAgentType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_AI_Navigation_NavMeshModifier) == 0x38, "sizeof(Unity_AI_Navigation_NavMeshModifier)");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifier, m_SerializedVersion) == 0x20, "Unity_AI_Navigation_NavMeshModifier.m_SerializedVersion");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifier, m_OverrideArea) == 0x21, "Unity_AI_Navigation_NavMeshModifier.m_OverrideArea");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifier, m_Area) == 0x24, "Unity_AI_Navigation_NavMeshModifier.m_Area");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifier, m_OverrideGenerateLinks) == 0x28, "Unity_AI_Navigation_NavMeshModifier.m_OverrideGenerateLinks");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifier, m_GenerateLinks) == 0x29, "Unity_AI_Navigation_NavMeshModifier.m_GenerateLinks");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifier, m_IgnoreFromBuild) == 0x2a, "Unity_AI_Navigation_NavMeshModifier.m_IgnoreFromBuild");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifier, m_ApplyToChildren) == 0x2b, "Unity_AI_Navigation_NavMeshModifier.m_ApplyToChildren");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshModifier, m_AffectedAgents) == 0x30, "Unity_AI_Navigation_NavMeshModifier.m_AffectedAgents");
 
 }  // namespace pha::game

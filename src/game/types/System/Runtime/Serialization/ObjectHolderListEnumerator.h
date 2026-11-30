@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Serialization_ObjectHolderList;
-
-struct alignas(8) System_Runtime_Serialization_ObjectHolderListEnumerator : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_ObjectHolderListEnumerator : ::pha::il2cpp::Il2CppObject {
     bool m_isFixupEnumerator;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Runtime_Serialization_ObjectHolderList* m_list;  // 0x18
+    Il2CppObject* m_list;  // 0x18
     int32_t m_startingVersion;  // 0x20
     int32_t m_currPos;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.ObjectHolderListEnumerator");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_ObjectHolderListEnumerator) == 0x28, "sizeof(System_Runtime_Serialization_ObjectHolderListEnumerator)");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolderListEnumerator, m_isFixupEnumerator) == 0x10, "System_Runtime_Serialization_ObjectHolderListEnumerator.m_isFixupEnumerator");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolderListEnumerator, m_list) == 0x18, "System_Runtime_Serialization_ObjectHolderListEnumerator.m_list");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolderListEnumerator, m_startingVersion) == 0x20, "System_Runtime_Serialization_ObjectHolderListEnumerator.m_startingVersion");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolderListEnumerator, m_currPos) == 0x24, "System_Runtime_Serialization_ObjectHolderListEnumerator.m_currPos");
 
 }  // namespace pha::game

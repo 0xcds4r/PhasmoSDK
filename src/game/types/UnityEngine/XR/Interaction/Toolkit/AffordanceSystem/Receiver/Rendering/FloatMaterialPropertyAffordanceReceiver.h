@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialPropertyBlockHelper;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_FloatMaterialPropertyAffordanceReceiver : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_FloatAffordanceReceiver {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialPropertyBlockHelper* m_MaterialPropertyBlockHelper;  // 0xb0
-    ::pha::il2cpp::Il2CppString* m_FloatPropertyName;  // 0xb8
-    int32_t m_FloatProperty;  // 0xc0
-    uint8_t _tail_0xc4[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_FloatMaterialPropertyAffordanceReceiver : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_FloatAffordanceReceiver {
+    uint8_t _pad_0xa0[0x8];
+    Il2CppObject* m_MaterialPropertyBlockHelper;  // 0xa8
+    Il2CppString* m_FloatPropertyName;  // 0xb0
+    int32_t m_FloatProperty;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.Receiver.Rendering.FloatMaterialPropertyAffordanceReceiver");
+        return klass;
+    }
+    Il2CppObject* get_materialPropertyBlockHelper() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_materialPropertyBlockHelper", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_materialPropertyBlockHelper(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_materialPropertyBlockHelper", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_floatPropertyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_floatPropertyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_floatPropertyName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_floatPropertyName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAffordanceValueUpdated(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAffordanceValueUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetCurrentValueForCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentValueForCapture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    uint8_t _tail_0xbc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_FloatMaterialPropertyAffordanceReceiver) == 0xc8, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_FloatMaterialPropertyAffordanceReceiver)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_FloatMaterialPropertyAffordanceReceiver, m_MaterialPropertyBlockHelper) == 0xa8, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_FloatMaterialPropertyAffordanceReceiver.m_MaterialPropertyBlockHelper");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_FloatMaterialPropertyAffordanceReceiver, m_FloatPropertyName) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_FloatMaterialPropertyAffordanceReceiver.m_FloatPropertyName");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_FloatMaterialPropertyAffordanceReceiver, m_FloatProperty) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_FloatMaterialPropertyAffordanceReceiver.m_FloatProperty");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Serialization_UnreferencedObjectEventArgs : ::pha::game::System_EventArgs {
+#pragma pack(push, 1)
+struct System_Xml_Serialization_UnreferencedObjectEventArgs : ::pha::game::System_EventArgs {
     Il2CppObject* o;  // 0x10
-    ::pha::il2cpp::Il2CppString* id;  // 0x18
+    Il2CppString* id;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.UnreferencedObjectEventArgs");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_UnreferencedObjectEventArgs) == 0x20, "sizeof(System_Xml_Serialization_UnreferencedObjectEventArgs)");
+static_assert(offsetof(System_Xml_Serialization_UnreferencedObjectEventArgs, o) == 0x10, "System_Xml_Serialization_UnreferencedObjectEventArgs.o");
+static_assert(offsetof(System_Xml_Serialization_UnreferencedObjectEventArgs, id) == 0x18, "System_Xml_Serialization_UnreferencedObjectEventArgs.id");
 
 }  // namespace pha::game

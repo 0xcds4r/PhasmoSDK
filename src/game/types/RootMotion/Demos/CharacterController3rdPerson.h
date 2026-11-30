@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_CameraController;
-struct RootMotion_Demos_AnimatorController3rdPerson;
-
-struct alignas(8) RootMotion_Demos_CharacterController3rdPerson : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_CameraController* cam;  // 0x20
-    ::pha::game::RootMotion_Demos_AnimatorController3rdPerson* animatorController;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_Demos_CharacterController3rdPerson : ::pha::unity::MonoBehaviour {
+    Il2CppObject* cam;  // 0x20
+    Il2CppObject* animatorController;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.CharacterController3rdPerson");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* get_inputVector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputVector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_inputVectorRaw() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputVectorRaw", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_CharacterController3rdPerson) == 0x30, "sizeof(RootMotion_Demos_CharacterController3rdPerson)");
+static_assert(offsetof(RootMotion_Demos_CharacterController3rdPerson, cam) == 0x20, "RootMotion_Demos_CharacterController3rdPerson.cam");
+static_assert(offsetof(RootMotion_Demos_CharacterController3rdPerson, animatorController) == 0x28, "RootMotion_Demos_CharacterController3rdPerson.animatorController");
 
 }  // namespace pha::game

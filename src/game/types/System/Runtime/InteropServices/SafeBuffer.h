@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_InteropServices_SafeBuffer : ::pha::game::Microsoft_Win32_SafeHandles_SafeHandleZeroOrMinusOneIsInvalid {
-    uintptr_t _numBytes;  // 0x20
+#pragma pack(push, 1)
+struct System_Runtime_InteropServices_SafeBuffer : ::pha::game::Microsoft_Win32_SafeHandles_SafeHandleZeroOrMinusOneIsInvalid {
+    Il2CppObject* _numBytes;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.InteropServices.SafeBuffer");
+        return klass;
+    }
+    void AcquirePointer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcquirePointer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReleasePointer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleasePointer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* NotInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_InteropServices_SafeBuffer) == 0x28, "sizeof(System_Runtime_InteropServices_SafeBuffer)");
+static_assert(offsetof(System_Runtime_InteropServices_SafeBuffer, _numBytes) == 0x20, "System_Runtime_InteropServices_SafeBuffer._numBytes");
 
 }  // namespace pha::game

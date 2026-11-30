@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_AnimatorStateInfo {
     int32_t m_Name;  // 0x0
     int32_t m_Path;  // 0x4
@@ -37,8 +39,49 @@ struct UnityEngine_AnimatorStateInfo {
     float m_SpeedMultiplier;  // 0x18
     int32_t m_Tag;  // 0x1c
     int32_t m_Loop;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AnimatorStateInfo");
+        return klass;
+    }
+    bool IsName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t get_fullPathHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fullPathHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_normalizedTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalizedTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AnimatorStateInfo) == 0x24, "sizeof(UnityEngine_AnimatorStateInfo)");
+static_assert(offsetof(UnityEngine_AnimatorStateInfo, m_Name) == 0x0, "UnityEngine_AnimatorStateInfo.m_Name");
+static_assert(offsetof(UnityEngine_AnimatorStateInfo, m_Path) == 0x4, "UnityEngine_AnimatorStateInfo.m_Path");
+static_assert(offsetof(UnityEngine_AnimatorStateInfo, m_FullPath) == 0x8, "UnityEngine_AnimatorStateInfo.m_FullPath");
+static_assert(offsetof(UnityEngine_AnimatorStateInfo, m_NormalizedTime) == 0xc, "UnityEngine_AnimatorStateInfo.m_NormalizedTime");
+static_assert(offsetof(UnityEngine_AnimatorStateInfo, m_Length) == 0x10, "UnityEngine_AnimatorStateInfo.m_Length");
+static_assert(offsetof(UnityEngine_AnimatorStateInfo, m_Speed) == 0x14, "UnityEngine_AnimatorStateInfo.m_Speed");
+static_assert(offsetof(UnityEngine_AnimatorStateInfo, m_SpeedMultiplier) == 0x18, "UnityEngine_AnimatorStateInfo.m_SpeedMultiplier");
+static_assert(offsetof(UnityEngine_AnimatorStateInfo, m_Tag) == 0x1c, "UnityEngine_AnimatorStateInfo.m_Tag");
+static_assert(offsetof(UnityEngine_AnimatorStateInfo, m_Loop) == 0x20, "UnityEngine_AnimatorStateInfo.m_Loop");
 
 }  // namespace pha::game

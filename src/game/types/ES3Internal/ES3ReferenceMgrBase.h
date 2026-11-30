@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,216 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ES3Internal_ES3IdRefDictionary;
-struct ES3Internal_ES3RefIdDictionary;
-struct System_Collections_Generic_List_ES3Prefab_;
-struct System_Collections_Generic_List_Object_;
-
-struct alignas(8) ES3Internal_ES3ReferenceMgrBase : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct ES3Internal_ES3ReferenceMgrBase : ::pha::unity::MonoBehaviour {
     Il2CppObject* _lock;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Object_* excludeObjects;  // 0x28
+    Il2CppObject* excludeObjects;  // 0x28
     bool openPrefabs;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::System_Collections_Generic_List_ES3Prefab_* prefabs;  // 0x38
-    ::pha::game::ES3Internal_ES3IdRefDictionary* idRef;  // 0x40
-    ::pha::game::ES3Internal_ES3RefIdDictionary* _refId;  // 0x48
+    Il2CppObject* prefabs;  // 0x38
+    Il2CppObject* idRef;  // 0x40
+    Il2CppObject* _refId;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.ES3ReferenceMgrBase");
+        return klass;
+    }
+    static Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetManagerFromScene(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetManagerFromScene", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool get_IsInitialised() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInitialised", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_refId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_refId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_refId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_refId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_GlobalReferences() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GlobalReferences", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Merge(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Merge", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t Get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    Il2CppObject* Get(int64_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* Get(int64_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetPrefab(int64_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetPrefab", {"System.Int64", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int64_t Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    int64_t Add(Il2CppObject* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0, a1);
+    }
+    bool AddPrefab(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPrefab", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Remove", {"UnityEngine.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Remove(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Remove", {"System.Int64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveNullValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveNullValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveNullOrInvalidValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveNullOrInvalidValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Contains", {"UnityEngine.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Contains(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Contains", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ChangeId(int64_t a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeId", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static int64_t GetNewRefID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNewRefID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>();
+    }
+    static bool CanBeSaved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanBeSaved", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Internal_ES3ReferenceMgrBase) == 0x50, "sizeof(ES3Internal_ES3ReferenceMgrBase)");
+static_assert(offsetof(ES3Internal_ES3ReferenceMgrBase, _lock) == 0x20, "ES3Internal_ES3ReferenceMgrBase._lock");
+static_assert(offsetof(ES3Internal_ES3ReferenceMgrBase, excludeObjects) == 0x28, "ES3Internal_ES3ReferenceMgrBase.excludeObjects");
+static_assert(offsetof(ES3Internal_ES3ReferenceMgrBase, openPrefabs) == 0x30, "ES3Internal_ES3ReferenceMgrBase.openPrefabs");
+static_assert(offsetof(ES3Internal_ES3ReferenceMgrBase, prefabs) == 0x38, "ES3Internal_ES3ReferenceMgrBase.prefabs");
+static_assert(offsetof(ES3Internal_ES3ReferenceMgrBase, idRef) == 0x40, "ES3Internal_ES3ReferenceMgrBase.idRef");
+static_assert(offsetof(ES3Internal_ES3ReferenceMgrBase, _refId) == 0x48, "ES3Internal_ES3ReferenceMgrBase._refId");
 
 }  // namespace pha::game

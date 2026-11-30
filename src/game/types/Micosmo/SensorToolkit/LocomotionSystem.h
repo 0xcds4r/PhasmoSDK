@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Micosmo/SensorToolkit/LocomotionStrafeSettings.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,21 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_LocomotionSystem : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_LocomotionSystem : ::pha::il2cpp::Il2CppObject {
     float MaxForwardSpeed;  // 0x10
     float MaxStrafeSpeed;  // 0x14
     float MaxTurnSpeedDegrees;  // 0x18
     float MaxAccel;  // 0x1c
     float MaxAngularAccelDegrees;  // 0x20
     float MaxSpeedMultiplier;  // 0x24
-    ::pha::game::Micosmo_SensorToolkit_LocomotionStrafeSettings Strafing;  // 0x28
-    ::pha::unity::Vector3 kinematicVelocity;  // 0x40
-    ::pha::unity::Vector3 kinematicAngularVelocity;  // 0x4c
-    ::pha::unity::Vector2 kinematicVelocity2D;  // 0x58
+    Il2CppObject* Strafing;  // 0x28
+    uint8_t _pad_0x30[0x10];
+    Il2CppObject* kinematicVelocity;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* kinematicAngularVelocity;  // 0x4c
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* kinematicVelocity2D;  // 0x58
     float kinematicAngularVelocity2D;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.LocomotionSystem");
+        return klass;
+    }
+    bool get_constrainMotion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_constrainMotion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_attenMaxAccel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_attenMaxAccel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_attenMaxSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_attenMaxSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_attenMaxStrafeSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_attenMaxStrafeSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_attenMaxTurnSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_attenMaxTurnSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_attenMaxTurnAccel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_attenMaxTurnAccel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
     uint8_t _tail_0x64[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_LocomotionSystem) == 0x68, "sizeof(Micosmo_SensorToolkit_LocomotionSystem)");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionSystem, MaxForwardSpeed) == 0x10, "Micosmo_SensorToolkit_LocomotionSystem.MaxForwardSpeed");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionSystem, MaxStrafeSpeed) == 0x14, "Micosmo_SensorToolkit_LocomotionSystem.MaxStrafeSpeed");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionSystem, MaxTurnSpeedDegrees) == 0x18, "Micosmo_SensorToolkit_LocomotionSystem.MaxTurnSpeedDegrees");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionSystem, MaxAccel) == 0x1c, "Micosmo_SensorToolkit_LocomotionSystem.MaxAccel");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionSystem, MaxAngularAccelDegrees) == 0x20, "Micosmo_SensorToolkit_LocomotionSystem.MaxAngularAccelDegrees");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionSystem, MaxSpeedMultiplier) == 0x24, "Micosmo_SensorToolkit_LocomotionSystem.MaxSpeedMultiplier");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionSystem, Strafing) == 0x28, "Micosmo_SensorToolkit_LocomotionSystem.Strafing");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionSystem, kinematicVelocity) == 0x40, "Micosmo_SensorToolkit_LocomotionSystem.kinematicVelocity");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionSystem, kinematicAngularVelocity) == 0x4c, "Micosmo_SensorToolkit_LocomotionSystem.kinematicAngularVelocity");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionSystem, kinematicVelocity2D) == 0x58, "Micosmo_SensorToolkit_LocomotionSystem.kinematicVelocity2D");
+static_assert(offsetof(Micosmo_SensorToolkit_LocomotionSystem, kinematicAngularVelocity2D) == 0x60, "Micosmo_SensorToolkit_LocomotionSystem.kinematicAngularVelocity2D");
 
 }  // namespace pha::game

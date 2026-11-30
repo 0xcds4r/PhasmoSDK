@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_NumberFormatInfo : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<int32_t>* numberGroupSizes;  // 0x10
-    Il2CppArray<int32_t>* currencyGroupSizes;  // 0x18
-    Il2CppArray<int32_t>* percentGroupSizes;  // 0x20
-    ::pha::il2cpp::Il2CppString* positiveSign;  // 0x28
-    ::pha::il2cpp::Il2CppString* negativeSign;  // 0x30
-    ::pha::il2cpp::Il2CppString* numberDecimalSeparator;  // 0x38
-    ::pha::il2cpp::Il2CppString* numberGroupSeparator;  // 0x40
-    ::pha::il2cpp::Il2CppString* currencyGroupSeparator;  // 0x48
-    ::pha::il2cpp::Il2CppString* currencyDecimalSeparator;  // 0x50
-    ::pha::il2cpp::Il2CppString* currencySymbol;  // 0x58
-    ::pha::il2cpp::Il2CppString* ansiCurrencySymbol;  // 0x60
-    ::pha::il2cpp::Il2CppString* nanSymbol;  // 0x68
-    ::pha::il2cpp::Il2CppString* positiveInfinitySymbol;  // 0x70
-    ::pha::il2cpp::Il2CppString* negativeInfinitySymbol;  // 0x78
-    ::pha::il2cpp::Il2CppString* percentDecimalSeparator;  // 0x80
-    ::pha::il2cpp::Il2CppString* percentGroupSeparator;  // 0x88
-    ::pha::il2cpp::Il2CppString* percentSymbol;  // 0x90
-    ::pha::il2cpp::Il2CppString* perMilleSymbol;  // 0x98
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* nativeDigits;  // 0xa0
+#pragma pack(push, 1)
+struct System_Globalization_NumberFormatInfo : ::pha::il2cpp::Il2CppObject {
+    int32_t numberGroupSizes;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    int32_t currencyGroupSizes;  // 0x18
+    uint8_t _pad_0x1c[0x4];
+    int32_t percentGroupSizes;  // 0x20
+    uint8_t _pad_0x24[0x4];
+    Il2CppString* positiveSign;  // 0x28
+    Il2CppString* negativeSign;  // 0x30
+    Il2CppString* numberDecimalSeparator;  // 0x38
+    Il2CppString* numberGroupSeparator;  // 0x40
+    Il2CppString* currencyGroupSeparator;  // 0x48
+    Il2CppString* currencyDecimalSeparator;  // 0x50
+    Il2CppString* currencySymbol;  // 0x58
+    Il2CppString* ansiCurrencySymbol;  // 0x60
+    Il2CppString* nanSymbol;  // 0x68
+    Il2CppString* positiveInfinitySymbol;  // 0x70
+    Il2CppString* negativeInfinitySymbol;  // 0x78
+    Il2CppString* percentDecimalSeparator;  // 0x80
+    Il2CppString* percentGroupSeparator;  // 0x88
+    Il2CppString* percentSymbol;  // 0x90
+    Il2CppString* perMilleSymbol;  // 0x98
+    Il2CppString* nativeDigits;  // 0xa0
     int32_t m_dataItem;  // 0xa8
     int32_t numberDecimalDigits;  // 0xac
     int32_t currencyDecimalDigits;  // 0xb0
@@ -62,9 +67,320 @@ struct alignas(8) System_Globalization_NumberFormatInfo : ::pha::il2cpp::Il2CppO
     bool m_isInvariant;  // 0xd2
     bool validForParseAsNumber;  // 0xd3
     bool validForParseAsCurrency;  // 0xd4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.NumberFormatInfo");
+        return klass;
+    }
+    void OnSerializing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSerializing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeserializing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserializing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeserialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void VerifyWritable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyWritable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* get_InvariantInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InvariantInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetInstance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_CurrencyDecimalDigits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrencyDecimalDigits", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_CurrencyDecimalSeparator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrencyDecimalSeparator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_CurrencyGroupSizes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrencyGroupSizes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_NumberGroupSizes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NumberGroupSizes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_PercentGroupSizes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PercentGroupSizes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_CurrencyGroupSeparator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrencyGroupSeparator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_CurrencySymbol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrencySymbol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* get_CurrentInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* get_NaNSymbol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NaNSymbol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_NaNSymbol(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NaNSymbol", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_CurrencyNegativePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrencyNegativePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_NumberNegativePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NumberNegativePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_PercentPositivePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PercentPositivePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_PercentNegativePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PercentNegativePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_NegativeInfinitySymbol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NegativeInfinitySymbol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_NegativeSign() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NegativeSign", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_NumberDecimalDigits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NumberDecimalDigits", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_NumberDecimalSeparator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NumberDecimalSeparator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_NumberGroupSeparator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NumberGroupSeparator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_CurrencyPositivePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrencyPositivePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_PositiveInfinitySymbol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PositiveInfinitySymbol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_PositiveSign() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PositiveSign", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_PercentDecimalDigits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PercentDecimalDigits", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_PercentDecimalSeparator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PercentDecimalSeparator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_PercentGroupSeparator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PercentGroupSeparator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_PercentSymbol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PercentSymbol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_PerMilleSymbol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PerMilleSymbol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* ReadOnly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadOnly", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void ValidateParseStyleInteger(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateParseStyleInteger", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ValidateParseStyleFloatingPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateParseStyleFloatingPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
     uint8_t _tail_0xd5[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_NumberFormatInfo) == 0xd8, "sizeof(System_Globalization_NumberFormatInfo)");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, numberGroupSizes) == 0x10, "System_Globalization_NumberFormatInfo.numberGroupSizes");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, currencyGroupSizes) == 0x18, "System_Globalization_NumberFormatInfo.currencyGroupSizes");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, percentGroupSizes) == 0x20, "System_Globalization_NumberFormatInfo.percentGroupSizes");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, positiveSign) == 0x28, "System_Globalization_NumberFormatInfo.positiveSign");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, negativeSign) == 0x30, "System_Globalization_NumberFormatInfo.negativeSign");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, numberDecimalSeparator) == 0x38, "System_Globalization_NumberFormatInfo.numberDecimalSeparator");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, numberGroupSeparator) == 0x40, "System_Globalization_NumberFormatInfo.numberGroupSeparator");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, currencyGroupSeparator) == 0x48, "System_Globalization_NumberFormatInfo.currencyGroupSeparator");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, currencyDecimalSeparator) == 0x50, "System_Globalization_NumberFormatInfo.currencyDecimalSeparator");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, currencySymbol) == 0x58, "System_Globalization_NumberFormatInfo.currencySymbol");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, ansiCurrencySymbol) == 0x60, "System_Globalization_NumberFormatInfo.ansiCurrencySymbol");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, nanSymbol) == 0x68, "System_Globalization_NumberFormatInfo.nanSymbol");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, positiveInfinitySymbol) == 0x70, "System_Globalization_NumberFormatInfo.positiveInfinitySymbol");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, negativeInfinitySymbol) == 0x78, "System_Globalization_NumberFormatInfo.negativeInfinitySymbol");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, percentDecimalSeparator) == 0x80, "System_Globalization_NumberFormatInfo.percentDecimalSeparator");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, percentGroupSeparator) == 0x88, "System_Globalization_NumberFormatInfo.percentGroupSeparator");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, percentSymbol) == 0x90, "System_Globalization_NumberFormatInfo.percentSymbol");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, perMilleSymbol) == 0x98, "System_Globalization_NumberFormatInfo.perMilleSymbol");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, nativeDigits) == 0xa0, "System_Globalization_NumberFormatInfo.nativeDigits");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, m_dataItem) == 0xa8, "System_Globalization_NumberFormatInfo.m_dataItem");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, numberDecimalDigits) == 0xac, "System_Globalization_NumberFormatInfo.numberDecimalDigits");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, currencyDecimalDigits) == 0xb0, "System_Globalization_NumberFormatInfo.currencyDecimalDigits");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, currencyPositivePattern) == 0xb4, "System_Globalization_NumberFormatInfo.currencyPositivePattern");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, currencyNegativePattern) == 0xb8, "System_Globalization_NumberFormatInfo.currencyNegativePattern");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, numberNegativePattern) == 0xbc, "System_Globalization_NumberFormatInfo.numberNegativePattern");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, percentPositivePattern) == 0xc0, "System_Globalization_NumberFormatInfo.percentPositivePattern");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, percentNegativePattern) == 0xc4, "System_Globalization_NumberFormatInfo.percentNegativePattern");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, percentDecimalDigits) == 0xc8, "System_Globalization_NumberFormatInfo.percentDecimalDigits");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, digitSubstitution) == 0xcc, "System_Globalization_NumberFormatInfo.digitSubstitution");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, isReadOnly) == 0xd0, "System_Globalization_NumberFormatInfo.isReadOnly");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, m_useUserOverride) == 0xd1, "System_Globalization_NumberFormatInfo.m_useUserOverride");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, m_isInvariant) == 0xd2, "System_Globalization_NumberFormatInfo.m_isInvariant");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, validForParseAsNumber) == 0xd3, "System_Globalization_NumberFormatInfo.validForParseAsNumber");
+static_assert(offsetof(System_Globalization_NumberFormatInfo, validForParseAsCurrency) == 0xd4, "System_Globalization_NumberFormatInfo.validForParseAsCurrency");
 
 }  // namespace pha::game

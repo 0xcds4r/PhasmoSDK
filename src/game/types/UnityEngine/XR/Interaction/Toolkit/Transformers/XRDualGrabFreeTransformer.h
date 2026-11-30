@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Pose.h"
 #include "game/types/UnityEngine/XR/Interaction/Toolkit/Transformers/XRBaseGrabTransformer.h"
 
 namespace pha::game {
@@ -30,13 +30,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Transformers_XRDualGrabFreeTransformer : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Transformers_XRBaseGrabTransformer {
-    int32_t m_MultiSelectPosition;  // 0x20
-    int32_t m_MultiSelectRotation;  // 0x24
-    ::pha::game::UnityEngine_Pose _lastInteractorAttachPose_k__BackingField;  // 0x28
-    ::pha::unity::Vector3 m_LastUp;  // 0x44
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Transformers_XRDualGrabFreeTransformer : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Transformers_XRBaseGrabTransformer {
+    ::pha::game::XRDualGrabFreeTransformer_PoseContributor m_MultiSelectPosition;  // 0x20
+    ::pha::game::XRDualGrabFreeTransformer_PoseContributor m_MultiSelectRotation;  // 0x24
+    uint8_t _pad_0x28[0x1c];
+    Il2CppObject* m_LastUp;  // 0x44
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Transformers.XRDualGrabFreeTransformer");
+        return klass;
+    }
+    ::pha::game::XRDualGrabFreeTransformer_PoseContributor get_multiSelectPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiSelectPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRDualGrabFreeTransformer_PoseContributor>(this);
+    }
+    void set_multiSelectPosition(::pha::game::XRDualGrabFreeTransformer_PoseContributor a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_multiSelectPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::XRDualGrabFreeTransformer_PoseContributor get_multiSelectRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiSelectRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRDualGrabFreeTransformer_PoseContributor>(this);
+    }
+    void set_multiSelectRotation(::pha::game::XRDualGrabFreeTransformer_PoseContributor a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_multiSelectRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::XRBaseGrabTransformer_RegistrationMode get_registrationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_registrationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRBaseGrabTransformer_RegistrationMode>(this);
+    }
+    Il2CppObject* get_lastInteractorAttachPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastInteractorAttachPose", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lastInteractorAttachPose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lastInteractorAttachPose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGrabCountChanged(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGrabCountChanged", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Process(Il2CppObject* a0, ::pha::game::XRInteractionUpdateOrder_UpdatePhase a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void UpdateTarget(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTarget", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateTargetMulti(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTargetMulti", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRDualGrabFreeTransformer) == 0x50, "sizeof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRDualGrabFreeTransformer)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRDualGrabFreeTransformer, m_MultiSelectPosition) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRDualGrabFreeTransformer.m_MultiSelectPosition");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRDualGrabFreeTransformer, m_MultiSelectRotation) == 0x24, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRDualGrabFreeTransformer.m_MultiSelectRotation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRDualGrabFreeTransformer, m_LastUp) == 0x44, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRDualGrabFreeTransformer.m_LastUp");
 
 }  // namespace pha::game

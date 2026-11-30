@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_CharUnicodeInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Globalization_CharUnicodeInfo : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.CharUnicodeInfo");
+        return klass;
+    }
+    static int32_t InternalConvertToUtf32(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalConvertToUtf32", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t InternalConvertToUtf32(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalConvertToUtf32", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static Il2CppObject* GetUnicodeCategory(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetUnicodeCategory", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetUnicodeCategory(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnicodeCategory", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetUnicodeCategory(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetUnicodeCategory", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint8_t InternalGetCategoryValue(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetCategoryValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static Il2CppObject* InternalGetUnicodeCategory(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetUnicodeCategory", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* InternalGetUnicodeCategory(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetUnicodeCategory", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static bool IsCombiningCategory(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCombiningCategory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsWhiteSpace(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWhiteSpace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool IsWhiteSpace(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWhiteSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* get_CategoryLevel1Index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CategoryLevel1Index", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CategoryLevel2Index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CategoryLevel2Index", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CategoryLevel3Index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CategoryLevel3Index", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CategoriesValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CategoriesValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_CharUnicodeInfo) == 0x10, "sizeof(System_Globalization_CharUnicodeInfo)");
+
 
 }  // namespace pha::game

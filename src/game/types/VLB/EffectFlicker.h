@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/VLB/EffectAbstractBase.h"
-#include "game/types/VLB/MinMaxRangeFloat.h"
 
 namespace pha::game {
 
@@ -30,19 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VLB_EffectFlicker : ::pha::game::VLB_EffectAbstractBase {
+#pragma pack(push, 1)
+struct VLB_EffectFlicker : ::pha::game::VLB_EffectAbstractBase {
     float frequency;  // 0x50
     bool performPauses;  // 0x54
     uint8_t _pad_0x55[0x3];
-    ::pha::game::VLB_MinMaxRangeFloat flickeringDuration;  // 0x58
-    ::pha::game::VLB_MinMaxRangeFloat pauseDuration;  // 0x60
+    Il2CppObject* flickeringDuration;  // 0x58
+    Il2CppObject* pauseDuration;  // 0x60
     bool restoreIntensityOnPause;  // 0x68
-    uint8_t _pad_0x69[0x7];
-    ::pha::game::VLB_MinMaxRangeFloat intensityAmplitude;  // 0x70
-    float smoothing;  // 0x78
-    float m_CurrentAdditiveIntensity;  // 0x7c
+    uint8_t _pad_0x69[0x3];
+    Il2CppObject* intensityAmplitude;  // 0x6c
+    float smoothing;  // 0x74
+    float m_CurrentAdditiveIntensity;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.EffectFlicker");
+        return klass;
+    }
+    void InitFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x7c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_EffectFlicker) == 0x80, "sizeof(VLB_EffectFlicker)");
+static_assert(offsetof(VLB_EffectFlicker, frequency) == 0x50, "VLB_EffectFlicker.frequency");
+static_assert(offsetof(VLB_EffectFlicker, performPauses) == 0x54, "VLB_EffectFlicker.performPauses");
+static_assert(offsetof(VLB_EffectFlicker, flickeringDuration) == 0x58, "VLB_EffectFlicker.flickeringDuration");
+static_assert(offsetof(VLB_EffectFlicker, pauseDuration) == 0x60, "VLB_EffectFlicker.pauseDuration");
+static_assert(offsetof(VLB_EffectFlicker, restoreIntensityOnPause) == 0x68, "VLB_EffectFlicker.restoreIntensityOnPause");
+static_assert(offsetof(VLB_EffectFlicker, intensityAmplitude) == 0x6c, "VLB_EffectFlicker.intensityAmplitude");
+static_assert(offsetof(VLB_EffectFlicker, smoothing) == 0x74, "VLB_EffectFlicker.smoothing");
+static_assert(offsetof(VLB_EffectFlicker, m_CurrentAdditiveIntensity) == 0x78, "VLB_EffectFlicker.m_CurrentAdditiveIntensity");
 
 }  // namespace pha::game

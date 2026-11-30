@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,373 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__List_Volume__;
-struct System_Collections_Generic_Dictionary_int__bool_;
-struct System_Collections_Generic_List_Collider_;
-struct System_Collections_Generic_List_VolumeComponent_;
-struct System_Collections_Generic_List_Volume_;
-struct System_Type;
-struct UnityEngine_Rendering_VolumeStack;
-
-struct alignas(8) UnityEngine_Rendering_VolumeManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_VolumeStack* _stack_k__BackingField;  // 0x10
-    Il2CppArray<::pha::game::System_Type*>* _baseComponentTypeArray_k__BackingField;  // 0x18
-    ::pha::game::System_Collections_Generic_Dictionary_int__List_Volume__* m_SortedVolumes;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Volume_* m_Volumes;  // 0x28
-    ::pha::game::System_Collections_Generic_Dictionary_int__bool_* m_SortNeeded;  // 0x30
-    ::pha::game::System_Collections_Generic_List_VolumeComponent_* m_ComponentsDefaultState;  // 0x38
-    ::pha::game::System_Collections_Generic_List_Collider_* m_TempColliders;  // 0x40
-    ::pha::game::UnityEngine_Rendering_VolumeStack* m_DefaultStack;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_VolumeManager : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* m_BaseComponentTypeArray;  // 0x18
+    uint8_t _pad_0x20[0x18];
+    Il2CppObject* m_VolumeCollection;  // 0x38
+    Il2CppObject* m_ComponentsDefaultState;  // 0x40
+    Il2CppObject* m_ParametersDefaultState;  // 0x48
+    Il2CppObject* m_TempColliders;  // 0x50
+    Il2CppObject* m_DefaultStack;  // 0x58
+    Il2CppObject* m_CreatedVolumeStacks;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.VolumeManager");
+        return klass;
+    }
+    void Register(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Unregister(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unregister", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_stack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_stack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_baseComponentTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_baseComponentTypes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetVolumeComponentsForDisplay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVolumeComponentsForDisplay", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BuildVolumeComponentDisplayList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildVolumeComponentDisplayList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_baseComponentTypeArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_baseComponentTypeArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_baseComponentTypeArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_baseComponentTypeArray", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_globalDefaultProfile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_globalDefaultProfile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_globalDefaultProfile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_globalDefaultProfile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_qualityDefaultProfile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_qualityDefaultProfile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_qualityDefaultProfile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_qualityDefaultProfile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_customDefaultProfiles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_customDefaultProfiles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_customDefaultProfiles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_customDefaultProfiles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetVolumeComponentDefaultState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVolumeComponentDefaultState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool get_isInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isInitialized(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isInitialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Initialize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InitializeInternal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Deinitialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deinitialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetGlobalDefaultProfile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGlobalDefaultProfile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetQualityDefaultProfile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetQualityDefaultProfile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetCustomDefaultProfiles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomDefaultProfiles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnVolumeProfileChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVolumeProfileChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnVolumeComponentChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVolumeComponentChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateStackInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateStackInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ResetMainStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetMainStack", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DestroyStack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyStack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsSupportedByObsoleteVolumeComponentMenuForRenderPipeline(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSupportedByObsoleteVolumeComponentMenuForRenderPipeline", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void LoadBaseTypes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadBaseTypes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitializeVolumeComponents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeVolumeComponents", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EvaluateVolumeDefaultState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateVolumeDefaultState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Register(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Unregister(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unregister", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLayerDirty(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayerDirty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateVolumeLayer(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateVolumeLayer", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OverrideData(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverrideData", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ReplaceData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplaceData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckDefaultVolumeState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDefaultVolumeState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckStack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckStack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CheckUpdateRequired(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckUpdateRequired", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Update(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Update(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetVolumes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVolumes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GrabVolumes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabVolumes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool IsVolumeRenderedByCamera(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsVolumeRenderedByCamera", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_VolumeManager) == 0x50, "sizeof(UnityEngine_Rendering_VolumeManager)");
+static_assert(offsetof(UnityEngine_Rendering_VolumeManager, m_BaseComponentTypeArray) == 0x18, "UnityEngine_Rendering_VolumeManager.m_BaseComponentTypeArray");
+static_assert(offsetof(UnityEngine_Rendering_VolumeManager, m_VolumeCollection) == 0x38, "UnityEngine_Rendering_VolumeManager.m_VolumeCollection");
+static_assert(offsetof(UnityEngine_Rendering_VolumeManager, m_ComponentsDefaultState) == 0x40, "UnityEngine_Rendering_VolumeManager.m_ComponentsDefaultState");
+static_assert(offsetof(UnityEngine_Rendering_VolumeManager, m_ParametersDefaultState) == 0x48, "UnityEngine_Rendering_VolumeManager.m_ParametersDefaultState");
+static_assert(offsetof(UnityEngine_Rendering_VolumeManager, m_TempColliders) == 0x50, "UnityEngine_Rendering_VolumeManager.m_TempColliders");
+static_assert(offsetof(UnityEngine_Rendering_VolumeManager, m_DefaultStack) == 0x58, "UnityEngine_Rendering_VolumeManager.m_DefaultStack");
+static_assert(offsetof(UnityEngine_Rendering_VolumeManager, m_CreatedVolumeStacks) == 0x60, "UnityEngine_Rendering_VolumeManager.m_CreatedVolumeStacks");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_ExceptionServices_ExceptionDispatchInfo;
-
-struct alignas(8) System_LazyHelper : ::pha::il2cpp::Il2CppObject {
-    int32_t _State_k__BackingField;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Runtime_ExceptionServices_ExceptionDispatchInfo* _exceptionDispatch;  // 0x18
+#pragma pack(push, 1)
+struct System_LazyHelper : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* _exceptionDispatch;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.LazyHelper");
+        return klass;
+    }
+    Il2CppObject* get_State() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_State", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ThrowException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowException", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateViaDefaultConstructor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateViaDefaultConstructor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetModeFromIsThreadSafe(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetModeFromIsThreadSafe", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_LazyHelper) == 0x20, "sizeof(System_LazyHelper)");
+static_assert(offsetof(System_LazyHelper, _exceptionDispatch) == 0x18, "System_LazyHelper._exceptionDispatch");
 
 }  // namespace pha::game

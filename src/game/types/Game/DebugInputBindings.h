@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,31 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_string_;
-struct UnityEngine_GUIStyle;
-struct UnityEngine_InputSystem_InputActionAsset;
-
+#pragma pack(push, 1)
 struct DebugInputBindings : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_InputSystem_InputActionAsset* inputActionAsset;  // 0x20
-    ::pha::game::System_Collections_Generic_List_string_* _actionsStatus;  // 0x28
-    ::pha::game::UnityEngine_GUIStyle* _guiStyle;  // 0x30
+    Il2CppObject* inputActionAsset;  // 0x20
+    Il2CppObject* _actionsStatus;  // 0x28
+    Il2CppObject* _guiStyle;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DebugInputBindings");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateActionStatus(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateActionStatus", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void OnGUI() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
@@ -60,18 +44,25 @@ struct DebugInputBindings : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppString* GetActionStatus(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetActionStatus", 1);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppString*>(this, a0);
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DebugInputBindings, inputActionAsset) == 0x20, "DebugInputBindings.inputActionAsset");
 static_assert(offsetof(DebugInputBindings, _actionsStatus) == 0x28, "DebugInputBindings._actionsStatus");
 static_assert(offsetof(DebugInputBindings, _guiStyle) == 0x30, "DebugInputBindings._guiStyle");
-static_assert(sizeof(DebugInputBindings) == 0x38, "sizeof(DebugInputBindings)");
 
 }  // namespace pha::game

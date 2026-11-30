@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,105 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-
-struct alignas(8) System_Xml_Schema_SymbolsDictionary : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Schema_SymbolsDictionary : ::pha::il2cpp::Il2CppObject {
     int32_t last;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Collections_Hashtable* names;  // 0x18
-    ::pha::game::System_Collections_Hashtable* wildcards;  // 0x20
-    ::pha::game::System_Collections_ArrayList* particles;  // 0x28
+    Il2CppObject* names;  // 0x18
+    Il2CppObject* wildcards;  // 0x20
+    Il2CppObject* particles;  // 0x28
     Il2CppObject* particleLast;  // 0x30
     bool isUpaEnforced;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.SymbolsDictionary");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsUpaEnforced() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUpaEnforced", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsUpaEnforced(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsUpaEnforced", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t AddName(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void AddNamespaceList(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNamespaceList", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AddWildcard(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddWildcard", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetNamespaceListSymbols(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNamespaceListSymbols", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_Item(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool Exists(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Exists", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetParticle(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParticle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* NameOf(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NameOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
     uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_SymbolsDictionary) == 0x40, "sizeof(System_Xml_Schema_SymbolsDictionary)");
+static_assert(offsetof(System_Xml_Schema_SymbolsDictionary, last) == 0x10, "System_Xml_Schema_SymbolsDictionary.last");
+static_assert(offsetof(System_Xml_Schema_SymbolsDictionary, names) == 0x18, "System_Xml_Schema_SymbolsDictionary.names");
+static_assert(offsetof(System_Xml_Schema_SymbolsDictionary, wildcards) == 0x20, "System_Xml_Schema_SymbolsDictionary.wildcards");
+static_assert(offsetof(System_Xml_Schema_SymbolsDictionary, particles) == 0x28, "System_Xml_Schema_SymbolsDictionary.particles");
+static_assert(offsetof(System_Xml_Schema_SymbolsDictionary, particleLast) == 0x30, "System_Xml_Schema_SymbolsDictionary.particleLast");
+static_assert(offsetof(System_Xml_Schema_SymbolsDictionary, isUpaEnforced) == 0x38, "System_Xml_Schema_SymbolsDictionary.isUpaEnforced");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,535 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Application : ::pha::il2cpp::Il2CppObject {
-};
+struct Application_LogCallback;
 
-static_assert(sizeof(UnityEngine_Application) == 0x10, "sizeof(UnityEngine_Application)");
+#pragma pack(push, 1)
+struct UnityEngine_Application : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Application");
+        return klass;
+    }
+    static void Quit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Quit", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Quit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Quit", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool get_isPlaying() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPlaying", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_isFocused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isFocused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppString* get_buildGUID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_buildGUID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static bool get_runInBackground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runInBackground", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_runInBackground(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_runInBackground", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_isBatchMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isBatchMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppString* get_dataPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dataPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_streamingAssetsPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamingAssetsPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_persistentDataPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_persistentDataPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_unityVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static int32_t get_unityVersionVer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityVersionVer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_unityVersionMaj() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityVersionMaj", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppString* get_version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_installerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_installerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_identifier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_identifier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* get_installMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_installMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_sandboxType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sandboxType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppString* get_productName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_productName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_companyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_companyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_cloudProjectId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cloudProjectId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void OpenURL(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenURL", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_targetFrameRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetFrameRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_targetFrameRate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetFrameRate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetLogCallbackDefined(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLogCallbackDefined", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetStackTraceLogType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStackTraceLogType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void SetStackTraceLogType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStackTraceLogType", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_genuine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_genuine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_genuineCheckAvailable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_genuineCheckAvailable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* RequestUserAuthorization(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestUserAuthorization", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool HasUserAuthorization(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasUserAuthorization", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* get_platform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_platform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_isMobilePlatform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isMobilePlatform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_isConsolePlatform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isConsolePlatform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_systemLanguage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_systemLanguage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_internetReachability() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_internetReachability", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void CallLowMemory(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CallLowMemory", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool HasLogCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasLogCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void add_logMessageReceived(::pha::game::Application_LogCallback* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_logMessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_logMessageReceived(::pha::game::Application_LogCallback* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_logMessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void CallLogCallback(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CallLogCallback", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void add_onBeforeRender(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onBeforeRender", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onBeforeRender(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onBeforeRender", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_focusChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_focusChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_focusChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_focusChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_deepLinkActivated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_deepLinkActivated", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_deepLinkActivated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_deepLinkActivated", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_quitting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_quitting", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_quitting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_quitting", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool Internal_ApplicationWantsToQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_ApplicationWantsToQuit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void Internal_InitializeExitCancellationToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_InitializeExitCancellationToken", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Internal_RaiseExitCancellationToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RaiseExitCancellationToken", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Internal_ApplicationQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_ApplicationQuit", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Internal_ApplicationUnload() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_ApplicationUnload", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void InvokeOnBeforeRender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnBeforeRender", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void InvokeFocusChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeFocusChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InvokeDeepLinkActivated(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeDeepLinkActivated", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_loadedLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loadedLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void LoadLevel(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_isEditor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEditor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void get_buildGUID_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_buildGUID_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_dataPath_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dataPath_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_streamingAssetsPath_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamingAssetsPath_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_persistentDataPath_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_persistentDataPath_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_unityVersion_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityVersion_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_version_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_version_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_installerName_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_installerName_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_identifier_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_identifier_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_productName_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_productName_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_companyName_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_companyName_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_cloudProjectId_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cloudProjectId_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void OpenURL_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenURL_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* RequestUserAuthorization_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestUserAuthorization_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

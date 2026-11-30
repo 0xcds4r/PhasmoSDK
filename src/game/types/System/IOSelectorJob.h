@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IOAsyncCallback;
-struct System_IOAsyncResult;
-
-struct alignas(8) System_IOSelectorJob : ::pha::il2cpp::Il2CppObject {
-    int32_t operation;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_IOAsyncCallback* callback;  // 0x18
-    ::pha::game::System_IOAsyncResult* state;  // 0x20
+#pragma pack(push, 1)
+struct System_IOSelectorJob : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* operation;  // 0x10
+    Il2CppObject* callback;  // 0x18
+    Il2CppObject* state;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IOSelectorJob");
+        return klass;
+    }
+    void MarkDisposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkDisposed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IOSelectorJob) == 0x28, "sizeof(System_IOSelectorJob)");
+static_assert(offsetof(System_IOSelectorJob, operation) == 0x10, "System_IOSelectorJob.operation");
+static_assert(offsetof(System_IOSelectorJob, callback) == 0x18, "System_IOSelectorJob.callback");
+static_assert(offsetof(System_IOSelectorJob, state) == 0x20, "System_IOSelectorJob.state");
 
 }  // namespace pha::game

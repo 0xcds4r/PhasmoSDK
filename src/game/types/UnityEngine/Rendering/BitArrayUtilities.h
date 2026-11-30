@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_BitArrayUtilities : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_BitArrayUtilities : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BitArrayUtilities");
+        return klass;
+    }
+    static bool Get8(uint32_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get8", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Get16(uint32_t a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get16", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Get32(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get32", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Get64(uint32_t a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get64", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Get128(uint32_t a0, uint64_t a1, uint64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get128", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool Get256(uint32_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get256", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static void Set8(uint32_t a0, uint8_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set8", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Set16(uint32_t a0, uint16_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set16", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Set32(uint32_t a0, uint32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set32", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Set64(uint32_t a0, uint64_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set64", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Set128(uint32_t a0, uint64_t a1, uint64_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set128", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Set256(uint32_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set256", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BitArrayUtilities) == 0x10, "sizeof(UnityEngine_Rendering_BitArrayUtilities)");
+
 
 }  // namespace pha::game

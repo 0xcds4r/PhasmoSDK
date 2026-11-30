@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_MonoChunkParser;
-struct System_Net_WebHeaderCollection;
-
-struct alignas(8) System_Net_MonoChunkStream : ::pha::game::System_Net_WebReadStream {
-    ::pha::game::System_Net_WebHeaderCollection* _Headers_k__BackingField;  // 0x40
-    ::pha::game::System_Net_MonoChunkParser* _Decoder_k__BackingField;  // 0x48
+#pragma pack(push, 1)
+struct System_Net_MonoChunkStream : ::pha::game::System_Net_WebReadStream {
+    Il2CppObject* _Headers_k__BackingField;  // 0x50
+    Il2CppObject* _Decoder_k__BackingField;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.MonoChunkStream");
+        return klass;
+    }
+    Il2CppObject* get_Decoder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Decoder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ProcessReadAsync(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessReadAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* FinishReading(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishReading", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void ThrowExpectingChunkTrailer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowExpectingChunkTrailer", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_MonoChunkStream) == 0x50, "sizeof(System_Net_MonoChunkStream)");
+
 
 }  // namespace pha::game

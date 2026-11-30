@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Array;
-
-struct alignas(8) System_ComponentModel_ArraySubsetEnumerator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Array* array;  // 0x10
+#pragma pack(push, 1)
+struct System_ComponentModel_ArraySubsetEnumerator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* array;  // 0x10
     int32_t total;  // 0x18
     int32_t current;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.ArraySubsetEnumerator");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_ArraySubsetEnumerator) == 0x20, "sizeof(System_ComponentModel_ArraySubsetEnumerator)");
+static_assert(offsetof(System_ComponentModel_ArraySubsetEnumerator, array) == 0x10, "System_ComponentModel_ArraySubsetEnumerator.array");
+static_assert(offsetof(System_ComponentModel_ArraySubsetEnumerator, total) == 0x18, "System_ComponentModel_ArraySubsetEnumerator.total");
+static_assert(offsetof(System_ComponentModel_ArraySubsetEnumerator, current) == 0x1c, "System_ComponentModel_ArraySubsetEnumerator.current");
 
 }  // namespace pha::game

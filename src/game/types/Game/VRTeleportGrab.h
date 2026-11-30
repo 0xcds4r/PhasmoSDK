@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,13 +29,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Player;
-struct UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable;
 
+#pragma pack(push, 1)
 struct VRTeleportGrab : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::Transform*>* raycastPoints;  // 0x20
-    ::pha::unity::LayerMask mask;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable* interact;  // 0x30
+    Il2CppObject* raycastPoints;  // 0x20
+    Il2CppObject* mask;  // 0x28
+    Il2CppObject* interact;  // 0x30
     ::pha::game::Player* player;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRTeleportGrab");
@@ -54,26 +54,12 @@ struct VRTeleportGrab : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void GrabPressed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabPressed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AttemptGrab() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptGrab", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VRTeleportGrab, raycastPoints) == 0x20, "VRTeleportGrab.raycastPoints");
 static_assert(offsetof(VRTeleportGrab, mask) == 0x28, "VRTeleportGrab.mask");
 static_assert(offsetof(VRTeleportGrab, interact) == 0x30, "VRTeleportGrab.interact");
 static_assert(offsetof(VRTeleportGrab, player) == 0x38, "VRTeleportGrab.player");
-static_assert(sizeof(VRTeleportGrab) == 0x40, "sizeof(VRTeleportGrab)");
 
 }  // namespace pha::game

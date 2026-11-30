@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Runtime_CompilerServices_IAsyncStateMachine;
+struct AsyncMethodBuilderCore_MoveNextRunner;
 
+#pragma pack(push, 1)
 struct System_Runtime_CompilerServices_AsyncMethodBuilderCore {
-    ::pha::game::System_Runtime_CompilerServices_IAsyncStateMachine* m_stateMachine;  // 0x0
-    ::pha::game::System_Action* m_defaultContextAction;  // 0x8
+    Il2CppObject* m_stateMachine;  // 0x0
+    Il2CppObject* m_defaultContextAction;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.AsyncMethodBuilderCore");
+        return klass;
+    }
+    void SetStateMachine(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStateMachine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetCompletionAction(Il2CppObject* a0, ::pha::game::AsyncMethodBuilderCore_MoveNextRunner* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompletionAction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* OutputAsyncCausalityEvents(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutputAsyncCausalityEvents", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void PostBoxInitialization(Il2CppObject* a0, ::pha::game::AsyncMethodBuilderCore_MoveNextRunner* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostBoxInitialization", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void ThrowAsync(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowAsync", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* CreateContinuationWrapper(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateContinuationWrapper", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* TryGetContinuationTask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetContinuationTask", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_AsyncMethodBuilderCore) == 0x10, "sizeof(System_Runtime_CompilerServices_AsyncMethodBuilderCore)");
+static_assert(offsetof(System_Runtime_CompilerServices_AsyncMethodBuilderCore, m_stateMachine) == 0x0, "System_Runtime_CompilerServices_AsyncMethodBuilderCore.m_stateMachine");
+static_assert(offsetof(System_Runtime_CompilerServices_AsyncMethodBuilderCore, m_defaultContextAction) == 0x8, "System_Runtime_CompilerServices_AsyncMethodBuilderCore.m_defaultContextAction");
 
 }  // namespace pha::game

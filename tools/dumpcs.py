@@ -35,6 +35,7 @@ ENUM_VALUE_RE = re.compile(
     r"^\s*public\s+const\s+[^\s]+\s+(?P<name>[^\s=]+)\s*=\s*(?P<value>-?\d+)\s*;"
 )
 RVA_RE = re.compile(r"^// RVA: 0x[0-9A-Fa-f]+")
+SLOT_RE = re.compile(r"Slot: (\d+)")
 
 
 def is_obfuscated(name: str) -> bool:
@@ -56,6 +57,7 @@ class Method:
     return_type: str
     params: list[str]
     is_static: bool
+    slot: int | None = None
 
 
 @dataclass
@@ -124,6 +126,7 @@ def parse(path: str) -> dict[str, DumpType]:
     scope: list[tuple[str, int]] = []  # (flat type name, body depth)
     depth = 0
     pending_rva = False
+    pending_slot = None
     pending_formerly = None
 
     with open(path, "r", encoding="utf-8", errors="replace") as handle:
@@ -138,6 +141,8 @@ def parse(path: str) -> dict[str, DumpType]:
 
             if stripped.startswith("// RVA:"):
                 pending_rva = True
+                slot_match = SLOT_RE.search(stripped)
+                pending_slot = int(slot_match.group(1)) if slot_match else None
                 continue
             formerly = re.match(r'^\[FormerlySerializedAs\("([^"]+)"\)\]', stripped)
             if formerly:
@@ -183,9 +188,11 @@ def parse(path: str) -> dict[str, DumpType]:
                                 return_type=method_match.group("ret").strip(),
                                 params=split_params(method_match.group("params")),
                                 is_static="static" in method_match.group("mods"),
+                                slot=pending_slot,
                             )
                         )
                     pending_rva = False
+                    pending_slot = None
                 else:
                     field_match = FIELD_RE.match(line)
                     if field_match and field_match.group("offset"):

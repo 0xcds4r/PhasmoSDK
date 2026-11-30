@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/StartDragArgs.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IEnumerable_int_;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_SetupDragAndDropArgs : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_VisualElement* draggedElement;  // 0x10
-    ::pha::game::System_Collections_Generic_IEnumerable_int_* selectedIds;  // 0x18
-    ::pha::game::UnityEngine_UIElements_StartDragArgs startDragArgs;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_SetupDragAndDropArgs {
+    Il2CppObject* draggedElement;  // 0x0
+    Il2CppObject* selectedIds;  // 0x8
+    Il2CppObject* startDragArgs;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.SetupDragAndDropArgs");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_SetupDragAndDropArgs) == 0x40, "sizeof(UnityEngine_UIElements_SetupDragAndDropArgs)");
+static_assert(offsetof(UnityEngine_UIElements_SetupDragAndDropArgs, draggedElement) == 0x0, "UnityEngine_UIElements_SetupDragAndDropArgs.draggedElement");
+static_assert(offsetof(UnityEngine_UIElements_SetupDragAndDropArgs, selectedIds) == 0x8, "UnityEngine_UIElements_SetupDragAndDropArgs.selectedIds");
+static_assert(offsetof(UnityEngine_UIElements_SetupDragAndDropArgs, startDragArgs) == 0x10, "UnityEngine_UIElements_SetupDragAndDropArgs.startDragArgs");
 
 }  // namespace pha::game

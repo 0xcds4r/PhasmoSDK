@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Collections_IList;
-
-struct alignas(8) System_Runtime_Remoting_ProviderData : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Ref;  // 0x10
-    ::pha::il2cpp::Il2CppString* Type;  // 0x18
-    ::pha::il2cpp::Il2CppString* Id;  // 0x20
-    ::pha::game::System_Collections_Hashtable* CustomProperties;  // 0x28
-    ::pha::game::System_Collections_IList* CustomData;  // 0x30
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_ProviderData : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Ref;  // 0x10
+    Il2CppString* Type;  // 0x18
+    Il2CppString* Id;  // 0x20
+    Il2CppObject* CustomProperties;  // 0x28
+    Il2CppObject* CustomData;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.ProviderData");
+        return klass;
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_ProviderData) == 0x38, "sizeof(System_Runtime_Remoting_ProviderData)");
+static_assert(offsetof(System_Runtime_Remoting_ProviderData, Ref) == 0x10, "System_Runtime_Remoting_ProviderData.Ref");
+static_assert(offsetof(System_Runtime_Remoting_ProviderData, Type) == 0x18, "System_Runtime_Remoting_ProviderData.Type");
+static_assert(offsetof(System_Runtime_Remoting_ProviderData, Id) == 0x20, "System_Runtime_Remoting_ProviderData.Id");
+static_assert(offsetof(System_Runtime_Remoting_ProviderData, CustomProperties) == 0x28, "System_Runtime_Remoting_ProviderData.CustomProperties");
+static_assert(offsetof(System_Runtime_Remoting_ProviderData, CustomData) == 0x30, "System_Runtime_Remoting_ProviderData.CustomData");
 
 }  // namespace pha::game

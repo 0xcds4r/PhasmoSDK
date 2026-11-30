@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,125 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_StyleSheet_;
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) UnityEngine_UIElements_VisualElementAsset : ::pha::game::UnityEngine_UIElements_UxmlAsset {
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x30
-    int32_t m_RuleIndex;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::il2cpp::Il2CppString* m_Text;  // 0x40
-    int32_t m_PickingMode;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_Classes;  // 0x50
-    ::pha::game::System_Collections_Generic_List_string_* m_StylesheetPaths;  // 0x58
-    ::pha::game::System_Collections_Generic_List_StyleSheet_* m_Stylesheets;  // 0x60
-    bool m_SkipClone;  // 0x68
-    uint8_t _tail_0x69[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_VisualElementAsset : ::pha::game::UnityEngine_UIElements_UxmlAsset {
+    Il2CppString* m_Name;  // 0x48
+    int32_t m_RuleIndex;  // 0x50
+    uint8_t _pad_0x54[0x4];
+    Il2CppString* m_Text;  // 0x58
+    Il2CppObject* m_PickingMode;  // 0x60
+    Il2CppString* m_Classes;  // 0x68
+    Il2CppObject* m_StylesheetPaths;  // 0x70
+    Il2CppObject* m_Stylesheets;  // 0x78
+    Il2CppObject* m_SerializedData;  // 0x80
+    bool m_SkipClone;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.VisualElementAsset");
+        return klass;
+    }
+    int32_t get_ruleIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ruleIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_classes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_classes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_stylesheetPaths() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stylesheetPaths", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_hasStylesheetPaths() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasStylesheetPaths", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_stylesheets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stylesheets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_hasStylesheets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasStylesheets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_serializedData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_serializedData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_skipClone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_skipClone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnBeforeSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAfterDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool IdsPathMatchesAttributeOverrideIdsPath(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IdsPathMatchesAttributeOverrideIdsPath", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    Il2CppObject* Instantiate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Instantiate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x89[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_VisualElementAsset) == 0x70, "sizeof(UnityEngine_UIElements_VisualElementAsset)");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAsset, m_Name) == 0x48, "UnityEngine_UIElements_VisualElementAsset.m_Name");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAsset, m_RuleIndex) == 0x50, "UnityEngine_UIElements_VisualElementAsset.m_RuleIndex");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAsset, m_Text) == 0x58, "UnityEngine_UIElements_VisualElementAsset.m_Text");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAsset, m_PickingMode) == 0x60, "UnityEngine_UIElements_VisualElementAsset.m_PickingMode");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAsset, m_Classes) == 0x68, "UnityEngine_UIElements_VisualElementAsset.m_Classes");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAsset, m_StylesheetPaths) == 0x70, "UnityEngine_UIElements_VisualElementAsset.m_StylesheetPaths");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAsset, m_Stylesheets) == 0x78, "UnityEngine_UIElements_VisualElementAsset.m_Stylesheets");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAsset, m_SerializedData) == 0x80, "UnityEngine_UIElements_VisualElementAsset.m_SerializedData");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAsset, m_SkipClone) == 0x88, "UnityEngine_UIElements_VisualElementAsset.m_SkipClone");
 
 }  // namespace pha::game

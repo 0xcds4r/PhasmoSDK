@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaSubstitutionGroup : ::pha::game::System_Xml_Schema_XmlSchemaObject {
-    ::pha::game::System_Collections_ArrayList* membersList;  // 0x38
-    ::pha::game::System_Xml_XmlQualifiedName* examplar;  // 0x40
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaSubstitutionGroup : ::pha::game::System_Xml_Schema_XmlSchemaObject {
+    Il2CppObject* membersList;  // 0x38
+    Il2CppObject* examplar;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaSubstitutionGroup");
+        return klass;
+    }
+    Il2CppObject* get_Members() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Members", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Examplar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Examplar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Examplar(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Examplar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaSubstitutionGroup) == 0x48, "sizeof(System_Xml_Schema_XmlSchemaSubstitutionGroup)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSubstitutionGroup, membersList) == 0x38, "System_Xml_Schema_XmlSchemaSubstitutionGroup.membersList");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSubstitutionGroup, examplar) == 0x40, "System_Xml_Schema_XmlSchemaSubstitutionGroup.examplar");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FullBodyBipedIK;
-struct RootMotion_FinalIK_Poser;
-
-struct alignas(8) RootMotion_Demos_TwoHandedProp : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_Demos_TwoHandedProp : ::pha::unity::MonoBehaviour {
     float weight;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::unity::Transform* leftHandTarget;  // 0x28
-    ::pha::game::RootMotion_FinalIK_Poser* leftHandPoser;  // 0x30
+    Il2CppObject* leftHandTarget;  // 0x28
+    Il2CppObject* leftHandPoser;  // 0x30
     float leftHandWeight;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x40
-    ::pha::unity::Vector3 targetPosRelativeToRight;  // 0x48
-    ::pha::unity::Quaternion targetRotRelativeToRight;  // 0x54
-    uint8_t _tail_0x64[0x4];
+    Il2CppObject* ik;  // 0x40
+    Il2CppObject* targetPosRelativeToRight;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    Il2CppObject* targetRotRelativeToRight;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.TwoHandedProp");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AfterFBBIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AfterFBBIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_TwoHandedProp) == 0x68, "sizeof(RootMotion_Demos_TwoHandedProp)");
+static_assert(offsetof(RootMotion_Demos_TwoHandedProp, weight) == 0x20, "RootMotion_Demos_TwoHandedProp.weight");
+static_assert(offsetof(RootMotion_Demos_TwoHandedProp, leftHandTarget) == 0x28, "RootMotion_Demos_TwoHandedProp.leftHandTarget");
+static_assert(offsetof(RootMotion_Demos_TwoHandedProp, leftHandPoser) == 0x30, "RootMotion_Demos_TwoHandedProp.leftHandPoser");
+static_assert(offsetof(RootMotion_Demos_TwoHandedProp, leftHandWeight) == 0x38, "RootMotion_Demos_TwoHandedProp.leftHandWeight");
+static_assert(offsetof(RootMotion_Demos_TwoHandedProp, ik) == 0x40, "RootMotion_Demos_TwoHandedProp.ik");
+static_assert(offsetof(RootMotion_Demos_TwoHandedProp, targetPosRelativeToRight) == 0x48, "RootMotion_Demos_TwoHandedProp.targetPosRelativeToRight");
+static_assert(offsetof(RootMotion_Demos_TwoHandedProp, targetRotRelativeToRight) == 0x54, "RootMotion_Demos_TwoHandedProp.targetRotRelativeToRight");
 
 }  // namespace pha::game

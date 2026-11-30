@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_GUIContent;
-struct UnityEngine_GUIStyle;
-
-struct alignas(8) VisualDesignCafe_Nature_NotificationBox : ::pha::il2cpp::Il2CppObject {
-    bool _IsSceneView_k__BackingField;  // 0x10
-    uint8_t _pad_0x11[0x3];
-    float _MarginBottom_k__BackingField;  // 0x14
-    ::pha::game::UnityEngine_GUIContent* _title;  // 0x18
-    ::pha::game::UnityEngine_GUIContent* _text;  // 0x20
-    ::pha::game::UnityEngine_GUIContent* _buttonContent;  // 0x28
-    ::pha::il2cpp::Il2CppString* _buttonUrl;  // 0x30
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_NotificationBox : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* _title;  // 0x18
+    Il2CppObject* _text;  // 0x20
+    Il2CppObject* _buttonContent;  // 0x28
+    Il2CppString* _buttonUrl;  // 0x30
     bool _stylesLoaded;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::UnityEngine_GUIStyle* _backgroundStyle;  // 0x40
-    ::pha::game::UnityEngine_GUIStyle* _textStyle;  // 0x48
-    ::pha::game::UnityEngine_GUIStyle* _titleStyle;  // 0x50
-    ::pha::game::UnityEngine_GUIStyle* _buttonStyle;  // 0x58
+    Il2CppObject* _backgroundStyle;  // 0x40
+    Il2CppObject* _textStyle;  // 0x48
+    Il2CppObject* _titleStyle;  // 0x50
+    Il2CppObject* _buttonStyle;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.NotificationBox");
+        return klass;
+    }
+    bool get_IsSceneView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSceneView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsSceneView(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsSceneView", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_MarginBottom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MarginBottom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_MarginBottom(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MarginBottom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LoadStyles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadStyles", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Draw() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Draw", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_NotificationBox) == 0x60, "sizeof(VisualDesignCafe_Nature_NotificationBox)");
+static_assert(offsetof(VisualDesignCafe_Nature_NotificationBox, _title) == 0x18, "VisualDesignCafe_Nature_NotificationBox._title");
+static_assert(offsetof(VisualDesignCafe_Nature_NotificationBox, _text) == 0x20, "VisualDesignCafe_Nature_NotificationBox._text");
+static_assert(offsetof(VisualDesignCafe_Nature_NotificationBox, _buttonContent) == 0x28, "VisualDesignCafe_Nature_NotificationBox._buttonContent");
+static_assert(offsetof(VisualDesignCafe_Nature_NotificationBox, _buttonUrl) == 0x30, "VisualDesignCafe_Nature_NotificationBox._buttonUrl");
+static_assert(offsetof(VisualDesignCafe_Nature_NotificationBox, _stylesLoaded) == 0x38, "VisualDesignCafe_Nature_NotificationBox._stylesLoaded");
+static_assert(offsetof(VisualDesignCafe_Nature_NotificationBox, _backgroundStyle) == 0x40, "VisualDesignCafe_Nature_NotificationBox._backgroundStyle");
+static_assert(offsetof(VisualDesignCafe_Nature_NotificationBox, _textStyle) == 0x48, "VisualDesignCafe_Nature_NotificationBox._textStyle");
+static_assert(offsetof(VisualDesignCafe_Nature_NotificationBox, _titleStyle) == 0x50, "VisualDesignCafe_Nature_NotificationBox._titleStyle");
+static_assert(offsetof(VisualDesignCafe_Nature_NotificationBox, _buttonStyle) == 0x58, "VisualDesignCafe_Nature_NotificationBox._buttonStyle");
 
 }  // namespace pha::game

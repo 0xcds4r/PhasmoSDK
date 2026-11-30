@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Serialization_JsonPropertyCollection;
-struct Newtonsoft_Json_Utilities_ThreadSafeStore_string__CallSite_Func_CallSite__object__object___;
-struct Newtonsoft_Json_Utilities_ThreadSafeStore_string__CallSite_Func_CallSite__object__object__object___;
-struct System_Func_string__string_;
-
-struct alignas(8) Newtonsoft_Json_Serialization_JsonDynamicContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContainerContract {
-    ::pha::game::Newtonsoft_Json_Serialization_JsonPropertyCollection* _Properties_k__BackingField;  // 0xc0
-    ::pha::game::System_Func_string__string_* _PropertyNameResolver_k__BackingField;  // 0xc8
-    ::pha::game::Newtonsoft_Json_Utilities_ThreadSafeStore_string__CallSite_Func_CallSite__object__object___* _callSiteGetters;  // 0xd0
-    ::pha::game::Newtonsoft_Json_Utilities_ThreadSafeStore_string__CallSite_Func_CallSite__object__object__object___* _callSiteSetters;  // 0xd8
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_JsonDynamicContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContainerContract {
+    uint8_t _pad_0xa0[0x30];
+    Il2CppObject* _callSiteGetters;  // 0xd0
+    Il2CppObject* _callSiteSetters;  // 0xd8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.JsonDynamicContract");
+        return klass;
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_PropertyNameResolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PropertyNameResolver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PropertyNameResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PropertyNameResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* CreateCallSiteGetter(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCallSiteGetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateCallSiteSetter(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCallSiteSetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool TryGetMember(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetMember", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TrySetMember(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetMember", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_JsonDynamicContract) == 0xe0, "sizeof(Newtonsoft_Json_Serialization_JsonDynamicContract)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonDynamicContract, _callSiteGetters) == 0xd0, "Newtonsoft_Json_Serialization_JsonDynamicContract._callSiteGetters");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonDynamicContract, _callSiteSetters) == 0xd8, "Newtonsoft_Json_Serialization_JsonDynamicContract._callSiteSetters");
 
 }  // namespace pha::game

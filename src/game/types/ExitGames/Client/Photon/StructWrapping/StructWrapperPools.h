@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_Type__StructWrapperPool_;
-struct System_Collections_Generic_List_IDisposable_;
-
-struct alignas(8) ExitGames_Client_Photon_StructWrapping_StructWrapperPools : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_Type__StructWrapperPool_* pools;  // 0x10
-    ::pha::game::System_Collections_Generic_List_IDisposable_* used;  // 0x18
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_StructWrapping_StructWrapperPools : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* pools;  // 0x10
+    Il2CppObject* used;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.StructWrapping.StructWrapperPools");
+        return klass;
+    }
+    Il2CppObject* Acquire(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Acquire", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Acquire(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Acquire", {"System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_StructWrapping_StructWrapperPools) == 0x20, "sizeof(ExitGames_Client_Photon_StructWrapping_StructWrapperPools)");
+static_assert(offsetof(ExitGames_Client_Photon_StructWrapping_StructWrapperPools, pools) == 0x10, "ExitGames_Client_Photon_StructWrapping_StructWrapperPools.pools");
+static_assert(offsetof(ExitGames_Client_Photon_StructWrapping_StructWrapperPools, used) == 0x18, "ExitGames_Client_Photon_StructWrapping_StructWrapperPools.used");
 
 }  // namespace pha::game

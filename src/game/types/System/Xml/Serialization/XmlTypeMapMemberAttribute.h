@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Serialization_XmlTypeMapping;
-
-struct alignas(8) System_Xml_Serialization_XmlTypeMapMemberAttribute : ::pha::game::System_Xml_Serialization_XmlTypeMapMember {
-    ::pha::il2cpp::Il2CppString* _attributeName;  // 0x58
-    ::pha::il2cpp::Il2CppString* _namespace;  // 0x60
-    int32_t _form;  // 0x68
-    uint8_t _pad_0x6c[0x4];
-    ::pha::game::System_Xml_Serialization_XmlTypeMapping* _mappedType;  // 0x70
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlTypeMapMemberAttribute : ::pha::game::System_Xml_Serialization_XmlTypeMapMember {
+    Il2CppString* _attributeName;  // 0x58
+    Il2CppString* _namespace;  // 0x60
+    Il2CppObject* _form;  // 0x68
+    Il2CppObject* _mappedType;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlTypeMapMemberAttribute");
+        return klass;
+    }
+    Il2CppString* get_AttributeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttributeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_AttributeName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AttributeName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Namespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Namespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Namespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Form(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Form", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MappedType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MappedType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MappedType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MappedType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlTypeMapMemberAttribute) == 0x78, "sizeof(System_Xml_Serialization_XmlTypeMapMemberAttribute)");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMemberAttribute, _attributeName) == 0x58, "System_Xml_Serialization_XmlTypeMapMemberAttribute._attributeName");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMemberAttribute, _namespace) == 0x60, "System_Xml_Serialization_XmlTypeMapMemberAttribute._namespace");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMemberAttribute, _form) == 0x68, "System_Xml_Serialization_XmlTypeMapMemberAttribute._form");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMemberAttribute, _mappedType) == 0x70, "System_Xml_Serialization_XmlTypeMapMemberAttribute._mappedType");
 
 }  // namespace pha::game

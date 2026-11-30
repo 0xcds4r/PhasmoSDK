@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TextCore_LowLevel_FontReference : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* familyName;  // 0x10
-    ::pha::il2cpp::Il2CppString* styleName;  // 0x18
-    int32_t faceIndex;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::il2cpp::Il2CppString* filePath;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_LowLevel_FontReference {
+    Il2CppString* familyName;  // 0x0
+    Il2CppString* styleName;  // 0x8
+    int32_t faceIndex;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    Il2CppString* filePath;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.LowLevel.FontReference");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_LowLevel_FontReference) == 0x30, "sizeof(UnityEngine_TextCore_LowLevel_FontReference)");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_FontReference, familyName) == 0x0, "UnityEngine_TextCore_LowLevel_FontReference.familyName");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_FontReference, styleName) == 0x8, "UnityEngine_TextCore_LowLevel_FontReference.styleName");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_FontReference, faceIndex) == 0x10, "UnityEngine_TextCore_LowLevel_FontReference.faceIndex");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_FontReference, filePath) == 0x18, "UnityEngine_TextCore_LowLevel_FontReference.filePath");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_DigestHeaderParser : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* header;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_DigestHeaderParser : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* header;  // 0x10
     int32_t length;  // 0x18
     int32_t pos;  // 0x1c
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* values;  // 0x20
+    Il2CppString* values;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.DigestHeaderParser");
+        return klass;
+    }
+    Il2CppString* get_Realm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Realm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Opaque() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Opaque", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Nonce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Nonce", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Algorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Algorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_QOP() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QOP", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Parse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SkipWhitespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipWhitespace", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool GetKeywordAndValue(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeywordAndValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_DigestHeaderParser) == 0x28, "sizeof(System_Net_DigestHeaderParser)");
+static_assert(offsetof(System_Net_DigestHeaderParser, header) == 0x10, "System_Net_DigestHeaderParser.header");
+static_assert(offsetof(System_Net_DigestHeaderParser, length) == 0x18, "System_Net_DigestHeaderParser.length");
+static_assert(offsetof(System_Net_DigestHeaderParser, pos) == 0x1c, "System_Net_DigestHeaderParser.pos");
+static_assert(offsetof(System_Net_DigestHeaderParser, values) == 0x20, "System_Net_DigestHeaderParser.values");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_NameInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* NIFullName;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_NameInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* NIFullName;  // 0x10
     int64_t NIobjectId;  // 0x18
     int64_t NIassemId;  // 0x20
-    int32_t NIprimitiveTypeEnum;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Type* NItype;  // 0x30
+    Il2CppObject* NIprimitiveTypeEnum;  // 0x28
+    Il2CppObject* NItype;  // 0x30
     bool NIisSealed;  // 0x38
     bool NIisArray;  // 0x39
     bool NIisArrayItem;  // 0x3a
@@ -43,11 +42,54 @@ struct alignas(8) System_Runtime_Serialization_Formatters_Binary_NameInfo : ::ph
     bool NItransmitTypeOnMember;  // 0x3c
     bool NIisParentTypeOnObject;  // 0x3d
     uint8_t _pad_0x3e[0x2];
-    int32_t NIarrayEnum;  // 0x40
-    bool NIsealedStatusChecked;  // 0x44
-    uint8_t _tail_0x45[0x3];
+    Il2CppObject* NIarrayEnum;  // 0x40
+    bool NIsealedStatusChecked() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.NameInfo");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsSealed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSealed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_NIname() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NIname", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_NIname(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NIname", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_NameInfo) == 0x48, "sizeof(System_Runtime_Serialization_Formatters_Binary_NameInfo)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameInfo, NIFullName) == 0x10, "System_Runtime_Serialization_Formatters_Binary_NameInfo.NIFullName");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameInfo, NIobjectId) == 0x18, "System_Runtime_Serialization_Formatters_Binary_NameInfo.NIobjectId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameInfo, NIassemId) == 0x20, "System_Runtime_Serialization_Formatters_Binary_NameInfo.NIassemId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameInfo, NIprimitiveTypeEnum) == 0x28, "System_Runtime_Serialization_Formatters_Binary_NameInfo.NIprimitiveTypeEnum");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameInfo, NItype) == 0x30, "System_Runtime_Serialization_Formatters_Binary_NameInfo.NItype");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameInfo, NIisSealed) == 0x38, "System_Runtime_Serialization_Formatters_Binary_NameInfo.NIisSealed");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameInfo, NIisArray) == 0x39, "System_Runtime_Serialization_Formatters_Binary_NameInfo.NIisArray");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameInfo, NIisArrayItem) == 0x3a, "System_Runtime_Serialization_Formatters_Binary_NameInfo.NIisArrayItem");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameInfo, NItransmitTypeOnObject) == 0x3b, "System_Runtime_Serialization_Formatters_Binary_NameInfo.NItransmitTypeOnObject");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameInfo, NItransmitTypeOnMember) == 0x3c, "System_Runtime_Serialization_Formatters_Binary_NameInfo.NItransmitTypeOnMember");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameInfo, NIisParentTypeOnObject) == 0x3d, "System_Runtime_Serialization_Formatters_Binary_NameInfo.NIisParentTypeOnObject");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_NameInfo, NIarrayEnum) == 0x40, "System_Runtime_Serialization_Formatters_Binary_NameInfo.NIarrayEnum");
 
 }  // namespace pha::game

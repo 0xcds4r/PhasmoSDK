@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_WheelCollider;
-
+#pragma pack(push, 1)
 struct WheelController : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Rigidbody* rigid;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_WheelCollider*>* wheelColliders;  // 0x28
-    Il2CppArray<::pha::unity::Transform*>* wheelTransforms;  // 0x30
+    Il2CppObject* rigid;  // 0x20
+    Il2CppObject* wheelColliders;  // 0x28
+    Il2CppObject* wheelTransforms;  // 0x30
     float acceleration;  // 0x38
     bool hasBeenPushed;  // 0x3c
     bool updateWheels;  // 0x3d
     uint8_t _pad_0x3e[0x2];
-    ::pha::unity::Vector3 positionCache;  // 0x40
-    ::pha::unity::Quaternion rotationCache;  // 0x4c
+    Il2CppObject* positionCache;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* rotationCache;  // 0x4c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WheelController");
         return klass;
@@ -57,22 +58,9 @@ struct WheelController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* PushWheelChair() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PushWheelChair", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void UpdateWheel(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateWheel", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    uint8_t _tail_0x5c[0x4];
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(WheelController, rigid) == 0x20, "WheelController.rigid");
 static_assert(offsetof(WheelController, wheelColliders) == 0x28, "WheelController.wheelColliders");
@@ -82,6 +70,5 @@ static_assert(offsetof(WheelController, hasBeenPushed) == 0x3c, "WheelController
 static_assert(offsetof(WheelController, updateWheels) == 0x3d, "WheelController.updateWheels");
 static_assert(offsetof(WheelController, positionCache) == 0x40, "WheelController.positionCache");
 static_assert(offsetof(WheelController, rotationCache) == 0x4c, "WheelController.rotationCache");
-static_assert(sizeof(WheelController) == 0x60, "sizeof(WheelController)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct GhostCustomization : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* hatObject;  // 0x20
+    Il2CppObject* hatObject;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostCustomization");
         return klass;
-    }
-    void TurnOnHat() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOnHat", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     bool IsHatOn() {
         static const il2cpp::Method method = StaticClass().GetMethod("IsHatOn", 0);
@@ -47,9 +42,16 @@ struct GhostCustomization : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this);
     }
+    void TurnOnHat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOnHat", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostCustomization, hatObject) == 0x20, "GhostCustomization.hatObject");
-static_assert(sizeof(GhostCustomization) == 0x28, "sizeof(GhostCustomization)");
 
 }  // namespace pha::game

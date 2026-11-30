@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_OSSpecificSynchronizationContext : ::pha::game::System_Threading_SynchronizationContext {
+#pragma pack(push, 1)
+struct System_Threading_OSSpecificSynchronizationContext : ::pha::game::System_Threading_SynchronizationContext {
     Il2CppObject* m_OSSynchronizationContext;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.OSSpecificSynchronizationContext");
+        return klass;
+    }
+    static Il2CppObject* Get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* CreateCopy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCopy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Send(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Post(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Post", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void InvocationEntry(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvocationEntry", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetOSContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOSContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void PostInternal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostInternal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_OSSpecificSynchronizationContext) == 0x20, "sizeof(System_Threading_OSSpecificSynchronizationContext)");
+static_assert(offsetof(System_Threading_OSSpecificSynchronizationContext, m_OSSynchronizationContext) == 0x18, "System_Threading_OSSpecificSynchronizationContext.m_OSSynchronizationContext");
 
 }  // namespace pha::game

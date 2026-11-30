@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,326 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_UIDocument_;
-struct UnityEngine_UIElements_PanelSettings;
-struct UnityEngine_UIElements_UIDocumentList;
-struct UnityEngine_UIElements_VisualElement;
-struct UnityEngine_UIElements_VisualTreeAsset;
-
-struct alignas(8) UnityEngine_UIElements_UIDocument : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIDocument : ::pha::unity::MonoBehaviour {
     int32_t m_UIDocumentCreationIndex;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_UIElements_PanelSettings* m_PanelSettings;  // 0x28
-    ::pha::game::UnityEngine_UIElements_PanelSettings* m_PreviousPanelSettings;  // 0x30
-    ::pha::game::UnityEngine_UIElements_UIDocument* m_ParentUI;  // 0x38
-    ::pha::game::UnityEngine_UIElements_UIDocumentList* m_ChildrenContent;  // 0x40
-    ::pha::game::System_Collections_Generic_List_UIDocument_* m_ChildrenContentCopy;  // 0x48
-    ::pha::game::UnityEngine_UIElements_VisualTreeAsset* sourceAsset;  // 0x50
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_RootVisualElement;  // 0x58
-    int32_t m_FirstChildInsertIndex;  // 0x60
-    float m_SortingOrder;  // 0x64
+    Il2CppObject* m_PanelSettings;  // 0x28
+    Il2CppObject* m_PreviousPanelSettings;  // 0x30
+    Il2CppObject* m_ParentUI;  // 0x38
+    Il2CppObject* m_ChildrenContent;  // 0x40
+    Il2CppObject* m_ChildrenContentCopy;  // 0x48
+    Il2CppObject* sourceAsset;  // 0x50
+    Il2CppObject* m_RootVisualElement;  // 0x58
+    Il2CppObject* m_RuntimePanel;  // 0x60
+    int32_t m_FirstChildInsertIndex;  // 0x68
+    float m_SortingOrder;  // 0x6c
+    ::pha::game::UIDocument_WorldSpaceSizeMode m_WorldSpaceSizeMode;  // 0x70
+    float m_WorldSpaceWidth;  // 0x74
+    float m_WorldSpaceHeight;  // 0x78
+    bool m_RootHasWorldTransform;  // 0x7c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIDocument");
+        return klass;
+    }
+    Il2CppObject* get_panelSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_panelSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_panelSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_panelSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_parentUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parentUI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_parentUI(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parentUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_visualTreeAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visualTreeAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_visualTreeAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_visualTreeAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rootVisualElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootVisualElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_firstChildInserIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstChildInserIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    ::pha::game::UIDocument_WorldSpaceSizeMode get_worldSpaceSizeMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_worldSpaceSizeMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UIDocument_WorldSpaceSizeMode>(this);
+    }
+    float get_sortingOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_sortingOrder(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingOrder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplySortingOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplySortingOrder", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResolveRuntimePanel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveRuntimePanel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_runtimePanel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runtimePanel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateRenderer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRenderer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SanitizeRendererBounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SanitizeRendererBounds", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void AddOrRemoveRendererComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOrRemoveRendererComponent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateCutRenderChainFlag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCutRenderChainFlag", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTransform", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearTransform", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_pixelsPerUnit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pixelsPerUnit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void ComputeTransform(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeTransform", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void SetNoTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNoTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void SetupFromHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupFromHierarchy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* FindUIDocumentParent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindUIDocumentParent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddChildAndInsertContentToVisualTree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddChildAndInsertContentToVisualTree", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveChild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveChild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RecreateUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecreateUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupRootClassList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupRootClassList", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateWorldSpaceSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateWorldSpaceSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddRootVisualElementToTree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRootVisualElementToTree", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveFromHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromHierarchy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTransformChildrenChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTransformChildrenChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTransformParentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTransformParentChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReactToHierarchyChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReactToHierarchyChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x7d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIDocument) == 0x68, "sizeof(UnityEngine_UIElements_UIDocument)");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_UIDocumentCreationIndex) == 0x20, "UnityEngine_UIElements_UIDocument.m_UIDocumentCreationIndex");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_PanelSettings) == 0x28, "UnityEngine_UIElements_UIDocument.m_PanelSettings");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_PreviousPanelSettings) == 0x30, "UnityEngine_UIElements_UIDocument.m_PreviousPanelSettings");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_ParentUI) == 0x38, "UnityEngine_UIElements_UIDocument.m_ParentUI");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_ChildrenContent) == 0x40, "UnityEngine_UIElements_UIDocument.m_ChildrenContent");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_ChildrenContentCopy) == 0x48, "UnityEngine_UIElements_UIDocument.m_ChildrenContentCopy");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, sourceAsset) == 0x50, "UnityEngine_UIElements_UIDocument.sourceAsset");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_RootVisualElement) == 0x58, "UnityEngine_UIElements_UIDocument.m_RootVisualElement");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_RuntimePanel) == 0x60, "UnityEngine_UIElements_UIDocument.m_RuntimePanel");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_FirstChildInsertIndex) == 0x68, "UnityEngine_UIElements_UIDocument.m_FirstChildInsertIndex");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_SortingOrder) == 0x6c, "UnityEngine_UIElements_UIDocument.m_SortingOrder");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_WorldSpaceSizeMode) == 0x70, "UnityEngine_UIElements_UIDocument.m_WorldSpaceSizeMode");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_WorldSpaceWidth) == 0x74, "UnityEngine_UIElements_UIDocument.m_WorldSpaceWidth");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_WorldSpaceHeight) == 0x78, "UnityEngine_UIElements_UIDocument.m_WorldSpaceHeight");
+static_assert(offsetof(UnityEngine_UIElements_UIDocument, m_RootHasWorldTransform) == 0x7c, "UnityEngine_UIElements_UIDocument.m_RootHasWorldTransform");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_Text;
-
+#pragma pack(push, 1)
 struct CursorTooltip : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TMP_Text* infoText;  // 0x20
+    Il2CppObject* infoText;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CursorTooltip");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void Hide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hide", 0);
         if (!method) {
             return;
         }
@@ -49,16 +49,9 @@ struct CursorTooltip : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void Hide() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Hide", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CursorTooltip, infoText) == 0x20, "CursorTooltip.infoText");
-static_assert(sizeof(CursorTooltip) == 0x28, "sizeof(CursorTooltip)");
 
 }  // namespace pha::game

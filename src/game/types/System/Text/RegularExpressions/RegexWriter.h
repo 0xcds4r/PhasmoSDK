@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Collections/Generic/ValueListBuilder_int_/_1.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,20 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__int_;
-struct System_Collections_Generic_List_string_;
-struct System_Collections_Hashtable;
-
-struct alignas(8) System_Text_RegularExpressions_RegexWriter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_ValueListBuilder_int__1 _emitted;  // 0x10
-    ::pha::game::System_Collections_Generic_ValueListBuilder_int__1 _intStack;  // 0x30
-    ::pha::game::System_Collections_Generic_Dictionary_string__int_* _stringHash;  // 0x50
-    ::pha::game::System_Collections_Generic_List_string_* _stringTable;  // 0x58
-    ::pha::game::System_Collections_Hashtable* _caps;  // 0x60
-    int32_t _trackCount;  // 0x68
-    uint8_t _tail_0x6c[0x4];
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_RegexWriter {
+    Il2CppObject* _emitted;  // 0x0
+    uint8_t _pad_0x8[0x18];
+    Il2CppObject* _intStack;  // 0x20
+    uint8_t _pad_0x28[0x18];
+    Il2CppObject* _stringHash;  // 0x40
+    Il2CppObject* _stringTable;  // 0x48
+    Il2CppObject* _caps;  // 0x50
+    int32_t _trackCount;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexWriter");
+        return klass;
+    }
+    static Il2CppObject* Write(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* RegexCodeFromRegexTree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegexCodeFromRegexTree", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void PatchJump(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PatchJump", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Emit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Emit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Emit(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Emit", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Emit(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Emit", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    int32_t StringCode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t MapCapnum(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MapCapnum", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void EmitFragment(int32_t a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitFragment", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexWriter) == 0x70, "sizeof(System_Text_RegularExpressions_RegexWriter)");
+static_assert(offsetof(System_Text_RegularExpressions_RegexWriter, _emitted) == 0x0, "System_Text_RegularExpressions_RegexWriter._emitted");
+static_assert(offsetof(System_Text_RegularExpressions_RegexWriter, _intStack) == 0x20, "System_Text_RegularExpressions_RegexWriter._intStack");
+static_assert(offsetof(System_Text_RegularExpressions_RegexWriter, _stringHash) == 0x40, "System_Text_RegularExpressions_RegexWriter._stringHash");
+static_assert(offsetof(System_Text_RegularExpressions_RegexWriter, _stringTable) == 0x48, "System_Text_RegularExpressions_RegexWriter._stringTable");
+static_assert(offsetof(System_Text_RegularExpressions_RegexWriter, _caps) == 0x50, "System_Text_RegularExpressions_RegexWriter._caps");
+static_assert(offsetof(System_Text_RegularExpressions_RegexWriter, _trackCount) == 0x58, "System_Text_RegularExpressions_RegexWriter._trackCount");
 
 }  // namespace pha::game

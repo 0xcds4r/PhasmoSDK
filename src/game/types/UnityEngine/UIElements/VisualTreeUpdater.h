@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_BaseVisualElementPanel;
-struct UnityEngine_UIElements_VisualTreeUpdater_UpdaterArray;
+struct VisualTreeUpdater_UpdaterArray;
 
-struct alignas(8) UnityEngine_UIElements_VisualTreeUpdater : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_BaseVisualElementPanel* m_Panel;  // 0x10
-    ::pha::game::UnityEngine_UIElements_VisualTreeUpdater_UpdaterArray* m_UpdaterArray;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_VisualTreeUpdater : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Panel;  // 0x10
+    ::pha::game::VisualTreeUpdater_UpdaterArray* m_UpdaterArray;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.VisualTreeUpdater");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateVisualTreePhase(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateVisualTreePhase", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnVersionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVersionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetUpdater(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpdater", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetUpdater(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUpdater", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetDefaultUpdaters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaultUpdaters", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_VisualTreeUpdater) == 0x20, "sizeof(UnityEngine_UIElements_VisualTreeUpdater)");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeUpdater, m_Panel) == 0x10, "UnityEngine_UIElements_VisualTreeUpdater.m_Panel");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeUpdater, m_UpdaterArray) == 0x18, "UnityEngine_UIElements_VisualTreeUpdater.m_UpdaterArray");
 
 }  // namespace pha::game

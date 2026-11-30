@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_Interpreter_HybridReferenceDictionary_LabelTarget__LabelInfo_;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_LabelScopeInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Linq_Expressions_Interpreter_HybridReferenceDictionary_LabelTarget__LabelInfo_* _labels;  // 0x10
-    int32_t Kind;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Linq_Expressions_Interpreter_LabelScopeInfo* Parent;  // 0x20
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_LabelScopeInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _labels;  // 0x10
+    Il2CppObject* Kind;  // 0x18
+    Il2CppObject* Parent;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.LabelScopeInfo");
+        return klass;
+    }
+    bool get_CanJumpInto() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanJumpInto", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ContainsTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsTarget", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryGetLabelInfo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetLabelInfo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void AddLabelInfo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLabelInfo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_LabelScopeInfo) == 0x28, "sizeof(System_Linq_Expressions_Interpreter_LabelScopeInfo)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LabelScopeInfo, _labels) == 0x10, "System_Linq_Expressions_Interpreter_LabelScopeInfo._labels");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LabelScopeInfo, Kind) == 0x18, "System_Linq_Expressions_Interpreter_LabelScopeInfo.Kind");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LabelScopeInfo, Parent) == 0x20, "System_Linq_Expressions_Interpreter_LabelScopeInfo.Parent");
 
 }  // namespace pha::game

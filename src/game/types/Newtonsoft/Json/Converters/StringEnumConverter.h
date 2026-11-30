@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Serialization_NamingStrategy;
-
-struct alignas(8) Newtonsoft_Json_Converters_StringEnumConverter : ::pha::game::Newtonsoft_Json_JsonConverter {
-    ::pha::game::Newtonsoft_Json_Serialization_NamingStrategy* _NamingStrategy_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_StringEnumConverter : ::pha::game::Newtonsoft_Json_JsonConverter {
+    Il2CppObject* _NamingStrategy_k__BackingField;  // 0x10
     bool _AllowIntegerValues_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.StringEnumConverter");
+        return klass;
+    }
+    bool get_CamelCaseText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CamelCaseText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CamelCaseText(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CamelCaseText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_NamingStrategy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamingStrategy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_NamingStrategy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NamingStrategy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AllowIntegerValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowIntegerValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AllowIntegerValues(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AllowIntegerValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteJson(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteJson", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadJson(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadJson", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool CanConvert(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanConvert", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Converters_StringEnumConverter) == 0x20, "sizeof(Newtonsoft_Json_Converters_StringEnumConverter)");
+
 
 }  // namespace pha::game

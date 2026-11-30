@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Micosmo/SensorToolkit/DirectionalGrid.h"
-#include "game/types/Micosmo/SensorToolkit/RadialInterpolation.h"
-#include "game/types/Game/Unity_Collections_NativeArray_SteerDanger_DangerItem_.h"
+#include "game/types/Game/u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_.h"
 
 namespace pha::game {
 
@@ -31,23 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Sensor_;
-struct System_Collections_Generic_List_SignalProcessor_;
-struct System_Collections_Generic_List_SteerDanger_DangerItem_;
-
-struct alignas(8) Micosmo_SensorToolkit_SteerDanger : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_Sensor_* Sensors;  // 0x10
-    ::pha::game::System_Collections_Generic_List_SignalProcessor_* SignalProcessors;  // 0x18
-    int32_t MappingFunction;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::Micosmo_SensorToolkit_RadialInterpolation RadialInterpolation;  // 0x28
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::Micosmo_SensorToolkit_DirectionalGrid dangerMap;  // 0x38
-    ::pha::game::Unity_Collections_NativeArray_SteerDanger_DangerItem_ sharedDangerItems;  // 0x78
-    ::pha::game::Micosmo_SensorToolkit_DirectionalGrid sharedDangerMap;  // 0x88
-    ::pha::game::System_Collections_Generic_List_SteerDanger_DangerItem_* workList;  // 0xc8
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_SteerDanger : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Sensors;  // 0x10
+    Il2CppObject* SignalProcessors;  // 0x18
+    Il2CppObject* MappingFunction;  // 0x20
+    Il2CppObject* RadialInterpolation() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* dangerMap;  // 0x30
+    uint8_t _pad_0x38[0x38];
+    Il2CppObject* sharedDangerItems;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    Il2CppObject* sharedDangerMap;  // 0x80
+    uint8_t _pad_0x88[0x38];
+    Il2CppObject* workList;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.SteerDanger");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_ get_DangerMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DangerMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_SteerDanger) == 0xd0, "sizeof(Micosmo_SensorToolkit_SteerDanger)");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDanger, Sensors) == 0x10, "Micosmo_SensorToolkit_SteerDanger.Sensors");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDanger, SignalProcessors) == 0x18, "Micosmo_SensorToolkit_SteerDanger.SignalProcessors");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDanger, MappingFunction) == 0x20, "Micosmo_SensorToolkit_SteerDanger.MappingFunction");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDanger, dangerMap) == 0x30, "Micosmo_SensorToolkit_SteerDanger.dangerMap");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDanger, sharedDangerItems) == 0x70, "Micosmo_SensorToolkit_SteerDanger.sharedDangerItems");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDanger, sharedDangerMap) == 0x80, "Micosmo_SensorToolkit_SteerDanger.sharedDangerMap");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDanger, workList) == 0xc0, "Micosmo_SensorToolkit_SteerDanger.workList");
 
 }  // namespace pha::game

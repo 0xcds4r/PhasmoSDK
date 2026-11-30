@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct DG_Tweening_Plugins_Options_PathOptions {
-    int32_t mode;  // 0x0
-    int32_t orientType;  // 0x4
-    int32_t lockPositionAxis;  // 0x8
-    int32_t lockRotationAxis;  // 0xc
+    Il2CppObject* mode;  // 0x0
+    Il2CppObject* orientType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* lockPositionAxis;  // 0x8
+    Il2CppObject* lockRotationAxis() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
     bool isClosedPath;  // 0x10
     uint8_t _pad_0x11[0x3];
-    ::pha::unity::Vector3 lookAtPosition;  // 0x14
-    ::pha::unity::Transform* lookAtTransform;  // 0x20
+    Il2CppObject* lookAtPosition;  // 0x14
+    uint8_t _pad_0x1c[0x4];
+    Il2CppObject* lookAtTransform;  // 0x20
     float lookAhead;  // 0x28
     bool hasCustomForwardDirection;  // 0x2c
     uint8_t _pad_0x2d[0x3];
-    ::pha::unity::Quaternion forward;  // 0x30
+    Il2CppObject* forward;  // 0x30
+    uint8_t _pad_0x38[0x8];
     bool useLocalPosition;  // 0x40
     uint8_t _pad_0x41[0x7];
-    ::pha::unity::Transform* parent;  // 0x48
+    Il2CppObject* parent;  // 0x48
     bool isRigidbody;  // 0x50
     bool isRigidbody2D;  // 0x51
     bool stableZRotation;  // 0x52
     uint8_t _pad_0x53[0x1];
-    ::pha::unity::Quaternion startupRot;  // 0x54
+    Il2CppObject* startupRot;  // 0x54
+    uint8_t _pad_0x5c[0x8];
     float startupZRot;  // 0x64
     bool addedExtraStartWp;  // 0x68
     bool addedExtraEndWp;  // 0x69
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.Options.PathOptions");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x6a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_Options_PathOptions) == 0x70, "sizeof(DG_Tweening_Plugins_Options_PathOptions)");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, mode) == 0x0, "DG_Tweening_Plugins_Options_PathOptions.mode");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, lockPositionAxis) == 0x8, "DG_Tweening_Plugins_Options_PathOptions.lockPositionAxis");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, isClosedPath) == 0x10, "DG_Tweening_Plugins_Options_PathOptions.isClosedPath");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, lookAtPosition) == 0x14, "DG_Tweening_Plugins_Options_PathOptions.lookAtPosition");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, lookAtTransform) == 0x20, "DG_Tweening_Plugins_Options_PathOptions.lookAtTransform");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, lookAhead) == 0x28, "DG_Tweening_Plugins_Options_PathOptions.lookAhead");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, hasCustomForwardDirection) == 0x2c, "DG_Tweening_Plugins_Options_PathOptions.hasCustomForwardDirection");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, forward) == 0x30, "DG_Tweening_Plugins_Options_PathOptions.forward");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, useLocalPosition) == 0x40, "DG_Tweening_Plugins_Options_PathOptions.useLocalPosition");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, parent) == 0x48, "DG_Tweening_Plugins_Options_PathOptions.parent");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, isRigidbody) == 0x50, "DG_Tweening_Plugins_Options_PathOptions.isRigidbody");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, isRigidbody2D) == 0x51, "DG_Tweening_Plugins_Options_PathOptions.isRigidbody2D");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, stableZRotation) == 0x52, "DG_Tweening_Plugins_Options_PathOptions.stableZRotation");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, startupRot) == 0x54, "DG_Tweening_Plugins_Options_PathOptions.startupRot");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, startupZRot) == 0x64, "DG_Tweening_Plugins_Options_PathOptions.startupZRot");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, addedExtraStartWp) == 0x68, "DG_Tweening_Plugins_Options_PathOptions.addedExtraStartWp");
+static_assert(offsetof(DG_Tweening_Plugins_Options_PathOptions, addedExtraEndWp) == 0x69, "DG_Tweening_Plugins_Options_PathOptions.addedExtraEndWp");
 
 }  // namespace pha::game

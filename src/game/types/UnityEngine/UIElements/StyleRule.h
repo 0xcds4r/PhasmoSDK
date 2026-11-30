@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_StyleProperty;
-
-struct alignas(8) UnityEngine_UIElements_StyleRule : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_UIElements_StyleProperty*>* m_Properties;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleRule : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Properties;  // 0x10
     int32_t line;  // 0x18
     int32_t customPropertiesCount;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleRule");
+        return klass;
+    }
+    Il2CppObject* get_properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleRule) == 0x20, "sizeof(UnityEngine_UIElements_StyleRule)");
+static_assert(offsetof(UnityEngine_UIElements_StyleRule, m_Properties) == 0x10, "UnityEngine_UIElements_StyleRule.m_Properties");
+static_assert(offsetof(UnityEngine_UIElements_StyleRule, line) == 0x18, "UnityEngine_UIElements_StyleRule.line");
+static_assert(offsetof(UnityEngine_UIElements_StyleRule, customPropertiesCount) == 0x1c, "UnityEngine_UIElements_StyleRule.customPropertiesCount");
 
 }  // namespace pha::game

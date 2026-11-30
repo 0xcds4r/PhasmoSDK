@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/InputDevice.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,30 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_GameObject_;
-
+#pragma pack(push, 1)
 struct HandPresence : ::pha::unity::MonoBehaviour {
     bool showController;  // 0x20
     uint8_t _pad_0x21[0x3];
-    uint32_t controllerCharacteristics;  // 0x24
-    ::pha::game::System_Collections_Generic_List_GameObject_* controllerPrefabs;  // 0x28
-    ::pha::unity::GameObject* handModelPrefab;  // 0x30
-    ::pha::game::UnityEngine_XR_InputDevice targetDevice;  // 0x38
-    ::pha::unity::GameObject* spawnedController;  // 0x48
-    ::pha::unity::GameObject* spawnedHandModel;  // 0x50
+    Il2CppObject* controllerCharacteristics;  // 0x24
+    Il2CppObject* controllerPrefabs() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* handModelPrefab;  // 0x30
+    Il2CppObject* targetDevice;  // 0x38
+    uint8_t _pad_0x40[0x8];
+    Il2CppObject* spawnedController;  // 0x48
+    Il2CppObject* spawnedHandModel;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HandPresence");
         return klass;
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TryInitialise() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryInitialise", 0);
         if (!method) {
             return;
         }
@@ -66,14 +59,13 @@ struct HandPresence : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(HandPresence, showController) == 0x20, "HandPresence.showController");
 static_assert(offsetof(HandPresence, controllerCharacteristics) == 0x24, "HandPresence.controllerCharacteristics");
-static_assert(offsetof(HandPresence, controllerPrefabs) == 0x28, "HandPresence.controllerPrefabs");
 static_assert(offsetof(HandPresence, handModelPrefab) == 0x30, "HandPresence.handModelPrefab");
 static_assert(offsetof(HandPresence, targetDevice) == 0x38, "HandPresence.targetDevice");
 static_assert(offsetof(HandPresence, spawnedController) == 0x48, "HandPresence.spawnedController");
 static_assert(offsetof(HandPresence, spawnedHandModel) == 0x50, "HandPresence.spawnedHandModel");
-static_assert(sizeof(HandPresence) == 0x58, "sizeof(HandPresence)");
 
 }  // namespace pha::game

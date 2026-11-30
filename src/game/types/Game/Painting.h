@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Painting : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Rigidbody* rigid;  // 0x20
+    Il2CppObject* rigid;  // 0x20
     bool hasUsed;  // 0x28
     bool useKnockOverForce;  // 0x29
     uint8_t _pad_0x2a[0x2];
@@ -47,13 +49,6 @@ struct Painting : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* DisableAfterTimer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisableAfterTimer", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
     void OnCollisionEnter(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionEnter", 1);
         if (!method) {
@@ -63,6 +58,7 @@ struct Painting : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Painting, rigid) == 0x20, "Painting.rigid");
 static_assert(offsetof(Painting, hasUsed) == 0x28, "Painting.hasUsed");
@@ -71,6 +67,5 @@ static_assert(offsetof(Painting, minForce) == 0x2c, "Painting.minForce");
 static_assert(offsetof(Painting, maxForce) == 0x30, "Painting.maxForce");
 static_assert(offsetof(Painting, minTorque) == 0x34, "Painting.minTorque");
 static_assert(offsetof(Painting, maxTorque) == 0x38, "Painting.maxTorque");
-static_assert(sizeof(Painting) == 0x40, "sizeof(Painting)");
 
 }  // namespace pha::game

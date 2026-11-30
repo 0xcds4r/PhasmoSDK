@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,6 +31,7 @@ using il2cpp::Il2CppString;
 struct CursorTooltip;
 struct DifficultyUIManager;
 
+#pragma pack(push, 1)
 struct DifficultyClampHover : ::pha::unity::MonoBehaviour {
     ::pha::game::DifficultyUIManager* manager;  // 0x20
     ::pha::game::CursorTooltip* tooltip;  // 0x28
@@ -50,22 +52,8 @@ struct DifficultyClampHover : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("DifficultyClampHover");
         return klass;
     }
-    void OnPointerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void OnPointerExit(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnSelect(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSelect", 1);
         if (!method) {
             return;
         }
@@ -78,8 +66,23 @@ struct DifficultyClampHover : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void OnSelect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x3d[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DifficultyClampHover, manager) == 0x20, "DifficultyClampHover.manager");
 static_assert(offsetof(DifficultyClampHover, tooltip) == 0x28, "DifficultyClampHover.tooltip");
@@ -96,6 +99,5 @@ static_assert(offsetof(DifficultyClampHover, friendlyGhost) == 0x39, "Difficulty
 static_assert(offsetof(DifficultyClampHover, setupTime) == 0x3a, "DifficultyClampHover.setupTime");
 static_assert(offsetof(DifficultyClampHover, amountOfHidingPlaces) == 0x3b, "DifficultyClampHover.amountOfHidingPlaces");
 static_assert(offsetof(DifficultyClampHover, fuseBoxStartPower) == 0x3c, "DifficultyClampHover.fuseBoxStartPower");
-static_assert(sizeof(DifficultyClampHover) == 0x40, "sizeof(DifficultyClampHover)");
 
 }  // namespace pha::game

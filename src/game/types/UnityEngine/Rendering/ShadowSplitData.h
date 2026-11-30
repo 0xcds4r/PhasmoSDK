@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/ShadowSplitData/_m_CullingPlanes_e__FixedBuffer.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,17 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_ShadowSplitData {
     int32_t m_CullingPlaneCount;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::UnityEngine_Rendering_ShadowSplitData__m_CullingPlanes_e__FixedBuffer m_CullingPlanes;  // 0x8
-    uint8_t _pad_0x9[0x3];
-    ::pha::unity::Vector4 m_CullingSphere;  // 0xc
-    float m_ShadowCascadeBlendCullingFactor;  // 0x1c
-    float m_CullingNearPlane;  // 0x20
-    ::pha::unity::Matrix4x4 m_CullingMatrix;  // 0x24
+    Il2CppObject* m_CullingPlanes;  // 0x4
+    uint8_t _pad_0xc[0x98];
+    Il2CppObject* m_CullingSphere;  // 0xa4
+    uint8_t _pad_0xac[0x8];
+    float m_ShadowCascadeBlendCullingFactor;  // 0xb4
+    float m_CullingNearPlane;  // 0xb8
+    Il2CppObject* m_CullingMatrix;  // 0xbc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ShadowSplitData");
+        return klass;
+    }
+    int32_t get_cullingPlaneCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cullingPlaneCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_cullingSphere() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cullingSphere", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_shadowCascadeBlendCullingFactor(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowCascadeBlendCullingFactor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetCullingPlane(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCullingPlane", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0xc4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ShadowSplitData) == 0x64, "sizeof(UnityEngine_Rendering_ShadowSplitData)");
+static_assert(offsetof(UnityEngine_Rendering_ShadowSplitData, m_CullingPlaneCount) == 0x0, "UnityEngine_Rendering_ShadowSplitData.m_CullingPlaneCount");
+static_assert(offsetof(UnityEngine_Rendering_ShadowSplitData, m_CullingPlanes) == 0x4, "UnityEngine_Rendering_ShadowSplitData.m_CullingPlanes");
+static_assert(offsetof(UnityEngine_Rendering_ShadowSplitData, m_CullingSphere) == 0xa4, "UnityEngine_Rendering_ShadowSplitData.m_CullingSphere");
+static_assert(offsetof(UnityEngine_Rendering_ShadowSplitData, m_ShadowCascadeBlendCullingFactor) == 0xb4, "UnityEngine_Rendering_ShadowSplitData.m_ShadowCascadeBlendCullingFactor");
+static_assert(offsetof(UnityEngine_Rendering_ShadowSplitData, m_CullingNearPlane) == 0xb8, "UnityEngine_Rendering_ShadowSplitData.m_CullingNearPlane");
+static_assert(offsetof(UnityEngine_Rendering_ShadowSplitData, m_CullingMatrix) == 0xbc, "UnityEngine_Rendering_ShadowSplitData.m_CullingMatrix");
 
 }  // namespace pha::game

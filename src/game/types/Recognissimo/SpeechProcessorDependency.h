@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Recognissimo/SpeechProcessorDependency/InitializationState.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,26 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__Action_;
-struct System_Collections_Generic_Dictionary_int__Func_IEnumerator__;
-struct System_Collections_Generic_List_SpeechProcessorDependency_TaskData_;
-
+#pragma pack(push, 1)
 struct Recognissimo_SpeechProcessorDependency : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_Dictionary_int__Action_* _actions;  // 0x20
-    ::pha::game::System_Collections_Generic_Dictionary_int__Func_IEnumerator__* _coroutines;  // 0x28
-    ::pha::game::System_Collections_Generic_List_SpeechProcessorDependency_TaskData_* _tasks;  // 0x30
-    ::pha::game::Recognissimo_SpeechProcessorDependency_InitializationState _initializationState;  // 0x38
-    bool _isFirstRun;  // 0x48
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    uint8_t _pad_0x40[0x8];
+    bool field_48;  // 0x48
     uint8_t _pad_0x49[0x3];
-    int32_t _taskRegistrationIndex;  // 0x4c
+    int32_t field_4c;  // 0x4c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.SpeechProcessorDependency");
+        return klass;
+    }
+    Il2CppObject* Initialize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Recognissimo_SpeechProcessorDependency, _actions) == 0x20, "Recognissimo_SpeechProcessorDependency._actions");
-static_assert(offsetof(Recognissimo_SpeechProcessorDependency, _coroutines) == 0x28, "Recognissimo_SpeechProcessorDependency._coroutines");
-static_assert(offsetof(Recognissimo_SpeechProcessorDependency, _tasks) == 0x30, "Recognissimo_SpeechProcessorDependency._tasks");
-static_assert(offsetof(Recognissimo_SpeechProcessorDependency, _initializationState) == 0x38, "Recognissimo_SpeechProcessorDependency._initializationState");
-static_assert(offsetof(Recognissimo_SpeechProcessorDependency, _isFirstRun) == 0x48, "Recognissimo_SpeechProcessorDependency._isFirstRun");
-static_assert(offsetof(Recognissimo_SpeechProcessorDependency, _taskRegistrationIndex) == 0x4c, "Recognissimo_SpeechProcessorDependency._taskRegistrationIndex");
-static_assert(sizeof(Recognissimo_SpeechProcessorDependency) == 0x50, "sizeof(Recognissimo_SpeechProcessorDependency)");
+static_assert(offsetof(Recognissimo_SpeechProcessorDependency, field_20) == 0x20, "Recognissimo_SpeechProcessorDependency.field_20");
+static_assert(offsetof(Recognissimo_SpeechProcessorDependency, field_28) == 0x28, "Recognissimo_SpeechProcessorDependency.field_28");
+static_assert(offsetof(Recognissimo_SpeechProcessorDependency, field_30) == 0x30, "Recognissimo_SpeechProcessorDependency.field_30");
+static_assert(offsetof(Recognissimo_SpeechProcessorDependency, field_38) == 0x38, "Recognissimo_SpeechProcessorDependency.field_38");
+static_assert(offsetof(Recognissimo_SpeechProcessorDependency, field_48) == 0x48, "Recognissimo_SpeechProcessorDependency.field_48");
+static_assert(offsetof(Recognissimo_SpeechProcessorDependency, field_4c) == 0x4c, "Recognissimo_SpeechProcessorDependency.field_4c");
 
 }  // namespace pha::game

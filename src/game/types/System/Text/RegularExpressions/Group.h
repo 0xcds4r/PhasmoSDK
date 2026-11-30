@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_RegularExpressions_CaptureCollection;
-
-struct alignas(8) System_Text_RegularExpressions_Group : ::pha::game::System_Text_RegularExpressions_Capture {
-    Il2CppArray<int32_t>* _caps;  // 0x20
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_Group : ::pha::game::System_Text_RegularExpressions_Capture {
+    int32_t _caps;  // 0x20
+    uint8_t _pad_0x24[0x4];
     int32_t _capcount;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Text_RegularExpressions_CaptureCollection* _capcoll;  // 0x30
-    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x38
+    Il2CppObject* _capcoll;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.Group");
+        return klass;
+    }
+    bool get_Success() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Success", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Captures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Captures", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_Group) == 0x40, "sizeof(System_Text_RegularExpressions_Group)");
+static_assert(offsetof(System_Text_RegularExpressions_Group, _caps) == 0x20, "System_Text_RegularExpressions_Group._caps");
+static_assert(offsetof(System_Text_RegularExpressions_Group, _capcount) == 0x28, "System_Text_RegularExpressions_Group._capcount");
+static_assert(offsetof(System_Text_RegularExpressions_Group, _capcoll) == 0x30, "System_Text_RegularExpressions_Group._capcoll");
 
 }  // namespace pha::game

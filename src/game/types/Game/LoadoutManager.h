@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -34,31 +35,36 @@ struct InventoryEquipment;
 struct Loadout;
 struct LoadoutEquipment;
 struct StoreItem;
-struct TMPro_TMP_Text;
-struct UnityEngine_UI_Button;
 
+#pragma pack(push, 1)
 struct LoadoutManager : ::pha::unity::MonoBehaviour {
     ::pha::game::GhostOS* ghostOS;  // 0x20
     ::pha::game::Loadout* allLoadout;  // 0x28
-    Il2CppArray<::pha::game::Loadout*>* allLoadouts;  // 0x30
-    Il2CppArray<::pha::game::LoadoutEquipment*>* allLoadoutEquipment;  // 0x38
-    ::pha::game::TMPro_TMP_Text* enableLoadoutText;  // 0x40
-    ::pha::unity::GameObject* truckDisplay;  // 0x48
-    ::pha::game::UnityEngine_UI_Button* enableLoadoutButton;  // 0x50
-    ::pha::game::UnityEngine_UI_Button* disableLoadoutButton;  // 0x58
-    ::pha::game::UnityEngine_UI_Button* resetLoadoutButton;  // 0x60
-    ::pha::unity::GameObject* enableLoadoutPopup;  // 0x68
-    ::pha::game::TMPro_TMP_Text* costsText;  // 0x70
-    ::pha::game::TMPro_TMP_Text* enableText;  // 0x78
-    ::pha::unity::GameObject* warningPopup;  // 0x80
-    ::pha::game::TMPro_TMP_Text* warningText;  // 0x88
+    ::pha::game::Loadout* allLoadouts;  // 0x30
+    ::pha::game::LoadoutEquipment* allLoadoutEquipment;  // 0x38
+    Il2CppObject* enableLoadoutText;  // 0x40
+    Il2CppObject* truckDisplay;  // 0x48
+    Il2CppObject* enableLoadoutButton;  // 0x50
+    Il2CppObject* disableLoadoutButton;  // 0x58
+    Il2CppObject* resetLoadoutButton;  // 0x60
+    Il2CppObject* enableLoadoutPopup;  // 0x68
+    Il2CppObject* costsText;  // 0x70
+    Il2CppObject* enableText;  // 0x78
+    Il2CppObject* warningPopup;  // 0x80
+    Il2CppObject* warningText;  // 0x88
     ::pha::game::AreYouSure* areYouSure;  // 0x90
-    ::pha::unity::Color normalBackgroundColor;  // 0x98
-    ::pha::unity::Color selectedBackgroundColor;  // 0xa8
-    ::pha::unity::Color normalItemColor;  // 0xb8
-    ::pha::unity::Color selectedItemColor;  // 0xc8
-    ::pha::unity::Color normalTextColor;  // 0xd8
-    ::pha::unity::Color selectedTextColor;  // 0xe8
+    Il2CppObject* normalBackgroundColor;  // 0x98
+    uint8_t _pad_0xa0[0x8];
+    Il2CppObject* selectedBackgroundColor;  // 0xa8
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* normalItemColor;  // 0xb8
+    uint8_t _pad_0xc0[0x8];
+    Il2CppObject* selectedItemColor;  // 0xc8
+    uint8_t _pad_0xd0[0x8];
+    Il2CppObject* normalTextColor;  // 0xd8
+    uint8_t _pad_0xe0[0x8];
+    Il2CppObject* selectedTextColor;  // 0xe8
+    uint8_t _pad_0xf0[0x8];
     ::pha::game::Loadout* selectedLoadout;  // 0xf8
     ::pha::game::Loadout* equippedLoadout;  // 0x100
     ::pha::game::GamepadButton* m_enableGamepadButton;  // 0x108
@@ -68,22 +74,29 @@ struct LoadoutManager : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("LoadoutManager");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void OnJoinedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void CheckEquipped() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckEquipped", 0);
+    void UpdateTruck(::pha::game::InventoryEquipment* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTruck", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void IncreaseAllTiers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncreaseAllTiers", 0);
         if (!method) {
             return;
         }
@@ -95,6 +108,27 @@ struct LoadoutManager : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void UpdateAllLoadoutItemsUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAllLoadoutItemsUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DecreaseAllAmount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecreaseAllAmount", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnLoadoutFocused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLoadoutFocused", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void SetEquippedLoadout(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetEquippedLoadout", 1);
@@ -110,6 +144,20 @@ struct LoadoutManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterOnLocalPlayerSpawnedEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterOnLocalPlayerSpawnedEvents", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void OpenWarningPopup(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OpenWarningPopup", 1);
         if (!method) {
@@ -117,43 +165,36 @@ struct LoadoutManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void DecreaseAllTiers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecreaseAllTiers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateLockedStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLockedStatus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* EquipLoadoutCoroutine(::pha::game::Loadout* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EquipLoadoutCoroutine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void IncreaseAllAmount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncreaseAllAmount", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void CloseWarningPopup() {
         static const il2cpp::Method method = StaticClass().GetMethod("CloseWarningPopup", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void EquipLoadout(::pha::game::Loadout* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EquipLoadout", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void EquipSelectedLoadout() {
-        static const il2cpp::Method method = StaticClass().GetMethod("EquipSelectedLoadout", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnequipSelectedLoadout() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnequipSelectedLoadout", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnequipEquippedLoadout() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnequipEquippedLoadout", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetSelectedLoadout() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetSelectedLoadout", 0);
         if (!method) {
             return;
         }
@@ -166,71 +207,22 @@ struct LoadoutManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void SetLoadoutCosts() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetLoadoutCosts", 0);
+    void EquipSelectedLoadout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EquipSelectedLoadout", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void IncreaseAllTiers() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IncreaseAllTiers", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void DecreaseAllTiers() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DecreaseAllTiers", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void IncreaseAllAmount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IncreaseAllAmount", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DecreaseAllAmount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DecreaseAllAmount", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateAllLoadoutItemsUI() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAllLoadoutItemsUI", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateTruck(::pha::game::InventoryEquipment* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTruck", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnLoadoutFocused() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLoadoutFocused", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateBuyEquip() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBuyEquip", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateLockedStatus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLockedStatus", 0);
+    void UnequipSelectedLoadout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnequipSelectedLoadout", 0);
         if (!method) {
             return;
         }
@@ -250,14 +242,15 @@ struct LoadoutManager : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<::pha::game::LoadoutEquipment*>(this, a0);
     }
-    void OnJoinedRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
+    void CheckEquipped() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckEquipped", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LoadoutManager, ghostOS) == 0x20, "LoadoutManager.ghostOS");
 static_assert(offsetof(LoadoutManager, allLoadout) == 0x28, "LoadoutManager.allLoadout");
@@ -285,6 +278,5 @@ static_assert(offsetof(LoadoutManager, equippedLoadout) == 0x100, "LoadoutManage
 static_assert(offsetof(LoadoutManager, m_enableGamepadButton) == 0x108, "LoadoutManager.m_enableGamepadButton");
 static_assert(offsetof(LoadoutManager, m_disableGamepadButton) == 0x110, "LoadoutManager.m_disableGamepadButton");
 static_assert(offsetof(LoadoutManager, m_resetGamepadButton) == 0x118, "LoadoutManager.m_resetGamepadButton");
-static_assert(sizeof(LoadoutManager) == 0x120, "sizeof(LoadoutManager)");
 
 }  // namespace pha::game

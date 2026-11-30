@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_PunctualLightData : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 wsPos;  // 0x10
-    float radius;  // 0x1c
-    ::pha::unity::Vector4 color;  // 0x20
-    ::pha::unity::Vector4 attenuation;  // 0x30
-    ::pha::unity::Vector3 spotDirection;  // 0x40
-    int32_t flags;  // 0x4c
-    ::pha::unity::Vector4 occlusionProbeInfo;  // 0x50
-    uint32_t layerMask;  // 0x60
-    uint8_t _tail_0x64[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_PunctualLightData {
+    Il2CppObject* wsPos;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    float radius;  // 0xc
+    Il2CppObject* color;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* attenuation;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* spotDirection;  // 0x30
+    uint8_t _pad_0x38[0x4];
+    int32_t flags;  // 0x3c
+    Il2CppObject* occlusionProbeInfo;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    uint32_t layerMask;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.PunctualLightData");
+        return klass;
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_PunctualLightData) == 0x68, "sizeof(UnityEngine_Rendering_Universal_PunctualLightData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PunctualLightData, wsPos) == 0x0, "UnityEngine_Rendering_Universal_PunctualLightData.wsPos");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PunctualLightData, radius) == 0xc, "UnityEngine_Rendering_Universal_PunctualLightData.radius");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PunctualLightData, color) == 0x10, "UnityEngine_Rendering_Universal_PunctualLightData.color");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PunctualLightData, attenuation) == 0x20, "UnityEngine_Rendering_Universal_PunctualLightData.attenuation");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PunctualLightData, spotDirection) == 0x30, "UnityEngine_Rendering_Universal_PunctualLightData.spotDirection");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PunctualLightData, flags) == 0x3c, "UnityEngine_Rendering_Universal_PunctualLightData.flags");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PunctualLightData, occlusionProbeInfo) == 0x40, "UnityEngine_Rendering_Universal_PunctualLightData.occlusionProbeInfo");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PunctualLightData, layerMask) == 0x50, "UnityEngine_Rendering_Universal_PunctualLightData.layerMask");
 
 }  // namespace pha::game

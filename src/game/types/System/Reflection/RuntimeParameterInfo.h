@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_InteropServices_MarshalAsAttribute;
-
-struct alignas(8) System_Reflection_RuntimeParameterInfo : ::pha::game::System_Reflection_ParameterInfo {
-    ::pha::game::System_Runtime_InteropServices_MarshalAsAttribute* marshalAs;  // 0x40
+#pragma pack(push, 1)
+struct System_Reflection_RuntimeParameterInfo : ::pha::game::System_Reflection_ParameterInfo {
+    Il2CppObject* marshalAs;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.RuntimeParameterInfo");
+        return klass;
+    }
+    static void FormatParameters(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatParameters", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    Il2CppObject* get_DefaultValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetCustomAttributes(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomAttributes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetCustomAttributes(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomAttributes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetDefaultValueImpl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultValueImpl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsDefined(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDefined", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetPseudoCustomAttributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPseudoCustomAttributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetPseudoCustomAttributesData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPseudoCustomAttributesData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* New(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("New", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* New(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("New", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_RuntimeParameterInfo) == 0x48, "sizeof(System_Reflection_RuntimeParameterInfo)");
+static_assert(offsetof(System_Reflection_RuntimeParameterInfo, marshalAs) == 0x40, "System_Reflection_RuntimeParameterInfo.marshalAs");
 
 }  // namespace pha::game

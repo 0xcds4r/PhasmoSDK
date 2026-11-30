@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_BooleanSensor_ObservableOperationType;
-struct Micosmo_SensorToolkit_ObservableSensorList;
-struct System_Action;
-struct System_Collections_Generic_Dictionary_GameObject__int_;
-struct System_Collections_Generic_List_Signal_;
+struct BooleanSensor_ObservableOperationType;
 
-struct alignas(8) Micosmo_SensorToolkit_BooleanSensor : ::pha::game::Micosmo_SensorToolkit_Sensor {
-    ::pha::game::Micosmo_SensorToolkit_ObservableSensorList* InputSensors;  // 0xc0
-    ::pha::game::Micosmo_SensorToolkit_BooleanSensor_ObservableOperationType* operation;  // 0xc8
-    ::pha::game::System_Action* OnPulsed;  // 0xd0
-    ::pha::game::System_Collections_Generic_Dictionary_GameObject__int_* detectionCounts;  // 0xd8
-    ::pha::game::System_Collections_Generic_List_Signal_* workList;  // 0xe0
-    int32_t sensorCount;  // 0xe8
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_BooleanSensor : ::pha::game::Micosmo_SensorToolkit_Sensor {
+    Il2CppObject* field_c0;  // 0xc0
+    ::pha::game::BooleanSensor_ObservableOperationType* operation;  // 0xc8
+    Il2CppObject* field_d0;  // 0xd0
+    Il2CppObject* field_d8;  // 0xd8
+    Il2CppObject* field_e0;  // 0xe0
+    int32_t field_e8;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.BooleanSensor");
+        return klass;
+    }
+    ::pha::game::BooleanSensor_u__d22__d37__d2a__d2f__d34__d37__d2c__d22__d2c_ get_Operation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Operation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::BooleanSensor_u__d22__d37__d2a__d2f__d34__d37__d2c__d22__d2c_>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PulseAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PulseAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_Operation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Operation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0xec[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_BooleanSensor) == 0xf0, "sizeof(Micosmo_SensorToolkit_BooleanSensor)");
+static_assert(offsetof(Micosmo_SensorToolkit_BooleanSensor, field_c0) == 0xc0, "Micosmo_SensorToolkit_BooleanSensor.field_c0");
+static_assert(offsetof(Micosmo_SensorToolkit_BooleanSensor, operation) == 0xc8, "Micosmo_SensorToolkit_BooleanSensor.operation");
+static_assert(offsetof(Micosmo_SensorToolkit_BooleanSensor, field_d0) == 0xd0, "Micosmo_SensorToolkit_BooleanSensor.field_d0");
+static_assert(offsetof(Micosmo_SensorToolkit_BooleanSensor, field_d8) == 0xd8, "Micosmo_SensorToolkit_BooleanSensor.field_d8");
+static_assert(offsetof(Micosmo_SensorToolkit_BooleanSensor, field_e0) == 0xe0, "Micosmo_SensorToolkit_BooleanSensor.field_e0");
+static_assert(offsetof(Micosmo_SensorToolkit_BooleanSensor, field_e8) == 0xe8, "Micosmo_SensorToolkit_BooleanSensor.field_e8");
 
 }  // namespace pha::game

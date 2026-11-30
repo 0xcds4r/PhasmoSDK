@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/FilteringSettings.h"
-#include "game/types/UnityEngine/Rendering/RenderStateBlock.h"
 #include "game/types/UnityEngine/Rendering/Universal/ScriptableRenderPass.h"
 
 namespace pha::game {
@@ -31,27 +30,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ShaderTagId_;
-struct UnityEngine_Rendering_ProfilingSampler;
-struct UnityEngine_Rendering_Universal_Internal_DrawObjectsPass_PassData;
+struct DrawObjectsPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_Internal_DrawObjectsPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_Rendering_FilteringSettings m_FilteringSettings;  // 0xe0
-    uint8_t _pad_0xfc[0x4];
-    ::pha::game::UnityEngine_Rendering_RenderStateBlock m_RenderStateBlock;  // 0x100
-    uint8_t _pad_0x174[0x4];
-    ::pha::game::System_Collections_Generic_List_ShaderTagId_* m_ShaderTagIdList;  // 0x178
-    ::pha::il2cpp::Il2CppString* m_ProfilerTag;  // 0x180
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_ProfilingSampler;  // 0x188
-    bool m_IsOpaque;  // 0x190
-    bool m_IsActiveTargetBackBuffer;  // 0x191
-    bool m_ShouldTransparentsReceiveShadows;  // 0x192
-    uint8_t _pad_0x193[0x5];
-    ::pha::game::UnityEngine_Rendering_Universal_Internal_DrawObjectsPass_PassData* m_PassData;  // 0x198
-    bool m_UseDepthPriming;  // 0x1a0
-    uint8_t _tail_0x1a1[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Internal_DrawObjectsPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_FilteringSettings;  // 0xb8
+    uint8_t _pad_0xc0[0x18];
+    Il2CppObject* m_RenderStateBlock;  // 0xd8
+    uint8_t _pad_0xe0[0x68];
+    Il2CppObject* m_ShaderTagIdList;  // 0x148
+    bool m_IsOpaque;  // 0x150
+    bool m_IsActiveTargetBackBuffer;  // 0x151
+    bool m_ShouldTransparentsReceiveShadows;  // 0x152
+    uint8_t _pad_0x153[0x5];
+    ::pha::game::DrawObjectsPass_PassData* m_PassData;  // 0x158
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Internal.DrawObjectsPass");
+        return klass;
+    }
+    void Init(bool a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void ExecutePass(Il2CppObject* a0, ::pha::game::DrawObjectsPass_PassData* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    void InitPassData(Il2CppObject* a0, ::pha::game::DrawObjectsPass_PassData* a1, uint32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitPassData", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void InitRendererLists(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::DrawObjectsPass_PassData* a3, Il2CppObject* a4, Il2CppObject* a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitRendererLists", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, uint32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Internal_DrawObjectsPass) == 0x1a8, "sizeof(UnityEngine_Rendering_Universal_Internal_DrawObjectsPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DrawObjectsPass, m_FilteringSettings) == 0xb8, "UnityEngine_Rendering_Universal_Internal_DrawObjectsPass.m_FilteringSettings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DrawObjectsPass, m_RenderStateBlock) == 0xd8, "UnityEngine_Rendering_Universal_Internal_DrawObjectsPass.m_RenderStateBlock");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DrawObjectsPass, m_ShaderTagIdList) == 0x148, "UnityEngine_Rendering_Universal_Internal_DrawObjectsPass.m_ShaderTagIdList");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DrawObjectsPass, m_IsOpaque) == 0x150, "UnityEngine_Rendering_Universal_Internal_DrawObjectsPass.m_IsOpaque");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DrawObjectsPass, m_IsActiveTargetBackBuffer) == 0x151, "UnityEngine_Rendering_Universal_Internal_DrawObjectsPass.m_IsActiveTargetBackBuffer");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DrawObjectsPass, m_ShouldTransparentsReceiveShadows) == 0x152, "UnityEngine_Rendering_Universal_Internal_DrawObjectsPass.m_ShouldTransparentsReceiveShadows");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DrawObjectsPass, m_PassData) == 0x158, "UnityEngine_Rendering_Universal_Internal_DrawObjectsPass.m_PassData");
 
 }  // namespace pha::game

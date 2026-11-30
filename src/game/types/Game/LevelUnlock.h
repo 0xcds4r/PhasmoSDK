@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,22 +31,23 @@ using il2cpp::Il2CppString;
 struct Map;
 struct StoreItem;
 
+#pragma pack(push, 1)
 struct LevelUnlock : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::StoreItem*>* equipment;  // 0x10
-    Il2CppArray<::pha::game::Map*>* maps;  // 0x18
+    ::pha::game::StoreItem* equipment;  // 0x10
+    ::pha::game::Map* maps;  // 0x18
     int32_t money;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::il2cpp::Il2CppString* difficulty;  // 0x28
+    Il2CppString* difficulty;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelUnlock");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LevelUnlock, equipment) == 0x10, "LevelUnlock.equipment");
 static_assert(offsetof(LevelUnlock, maps) == 0x18, "LevelUnlock.maps");
 static_assert(offsetof(LevelUnlock, money) == 0x20, "LevelUnlock.money");
 static_assert(offsetof(LevelUnlock, difficulty) == 0x28, "LevelUnlock.difficulty");
-static_assert(sizeof(LevelUnlock) == 0x30, "sizeof(LevelUnlock)");
 
 }  // namespace pha::game

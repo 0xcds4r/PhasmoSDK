@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/VoiceRecognitionUI/VRUIButton.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VoiceRecognitionUIButton;
-
-struct alignas(8) VoiceRecognitionUIButton___c__DisplayClass3_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::VoiceRecognitionUIButton* __4__this;  // 0x10
-    ::pha::game::VoiceRecognitionUI_VRUIButton uiButton;  // 0x18
+#pragma pack(push, 1)
+struct VoiceRecognitionUIButton___c__DisplayClass3_0 : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* uiButton;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VoiceRecognitionUIButton.__c__DisplayClass3_0");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VoiceRecognitionUIButton___c__DisplayClass3_0) == 0x30, "sizeof(VoiceRecognitionUIButton___c__DisplayClass3_0)");
+static_assert(offsetof(VoiceRecognitionUIButton___c__DisplayClass3_0, uiButton) == 0x18, "VoiceRecognitionUIButton___c__DisplayClass3_0.uiButton");
 
 }  // namespace pha::game

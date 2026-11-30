@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputActionReference;
-struct UnityEngine_MeshRenderer;
 struct VRMovementSettings;
 
+#pragma pack(push, 1)
 struct VRStamina : ::pha::game::PlayerStamina {
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* sprintInput;  // 0x68
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* walkInput;  // 0x70
-    ::pha::game::VRMovementSettings* movement;  // 0x78
-    ::pha::game::UnityEngine_MeshRenderer* walkCircle;  // 0x80
-    ::pha::game::UnityEngine_MeshRenderer* sprintCircle;  // 0x88
-    bool _toggleSprint;  // 0x90
-    bool isSmooth;  // 0x91
-    bool m_IsSprinting;  // 0x92
-    bool sprintingDisabled;  // 0x93
+    Il2CppObject* leftHandSprintInput;  // 0x60
+    Il2CppObject* leftHandWalkInput;  // 0x68
+    Il2CppObject* rightHandSprintInput;  // 0x70
+    Il2CppObject* rightHandWalkInput;  // 0x78
+    ::pha::game::VRMovementSettings* movement;  // 0x80
+    Il2CppObject* walkCircle;  // 0x88
+    Il2CppObject* sprintCircle;  // 0x90
+    float field_98;  // 0x98
+    bool field_9c;  // 0x9c
+    uint8_t _pad_0x9d[0x3];
+    Il2CppObject* field_a0;  // 0xa0
+    Il2CppObject* field_a8;  // 0xa8
+    bool field_b0;  // 0xb0
+    bool field_b1;  // 0xb1
+    bool field_b2;  // 0xb2
+    bool field_b3;  // 0xb3
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRStamina");
         return klass;
+    }
+    void UpdatePlayerSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerSpeed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TurnOffSprintCircle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOffSprintCircle", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
@@ -54,8 +75,8 @@ struct VRStamina : ::pha::game::PlayerStamina {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
@@ -68,27 +89,6 @@ struct VRStamina : ::pha::game::PlayerStamina {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* GetInput() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetInput", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnTeleporting(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTeleporting", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void ToggleDeadSprinting() {
         static const il2cpp::Method method = StaticClass().GetMethod("ToggleDeadSprinting", 0);
         if (!method) {
@@ -96,40 +96,12 @@ struct VRStamina : ::pha::game::PlayerStamina {
         }
         method.Invoke<void>(this);
     }
-    void StartRunning(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartRunning", 1);
+    void set_toggleSprint(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toggleSprint", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
-    }
-    void StopRunning(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopRunning", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void VRStaminaDrained() {
-        static const il2cpp::Method method = StaticClass().GetMethod("VRStaminaDrained", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void VRStaminaRestored() {
-        static const il2cpp::Method method = StaticClass().GetMethod("VRStaminaRestored", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    float GetSpeed(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSpeed", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this, a0);
     }
     bool get_toggleSprint() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_toggleSprint", 0);
@@ -138,25 +110,38 @@ struct VRStamina : ::pha::game::PlayerStamina {
         }
         return method.Invoke<bool>(this);
     }
-    void set_toggleSprint(bool value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_toggleSprint", 1);
+    void TurnOnSprintCircle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOnSprintCircle", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this);
     }
-    uint8_t _tail_0x94[0x4];
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xb4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(VRStamina, sprintInput) == 0x68, "VRStamina.sprintInput");
-static_assert(offsetof(VRStamina, walkInput) == 0x70, "VRStamina.walkInput");
-static_assert(offsetof(VRStamina, movement) == 0x78, "VRStamina.movement");
-static_assert(offsetof(VRStamina, walkCircle) == 0x80, "VRStamina.walkCircle");
-static_assert(offsetof(VRStamina, sprintCircle) == 0x88, "VRStamina.sprintCircle");
-static_assert(offsetof(VRStamina, _toggleSprint) == 0x90, "VRStamina._toggleSprint");
-static_assert(offsetof(VRStamina, isSmooth) == 0x91, "VRStamina.isSmooth");
-static_assert(offsetof(VRStamina, m_IsSprinting) == 0x92, "VRStamina.m_IsSprinting");
-static_assert(offsetof(VRStamina, sprintingDisabled) == 0x93, "VRStamina.sprintingDisabled");
-static_assert(sizeof(VRStamina) == 0x98, "sizeof(VRStamina)");
+static_assert(offsetof(VRStamina, leftHandSprintInput) == 0x60, "VRStamina.leftHandSprintInput");
+static_assert(offsetof(VRStamina, leftHandWalkInput) == 0x68, "VRStamina.leftHandWalkInput");
+static_assert(offsetof(VRStamina, rightHandSprintInput) == 0x70, "VRStamina.rightHandSprintInput");
+static_assert(offsetof(VRStamina, rightHandWalkInput) == 0x78, "VRStamina.rightHandWalkInput");
+static_assert(offsetof(VRStamina, movement) == 0x80, "VRStamina.movement");
+static_assert(offsetof(VRStamina, walkCircle) == 0x88, "VRStamina.walkCircle");
+static_assert(offsetof(VRStamina, sprintCircle) == 0x90, "VRStamina.sprintCircle");
+static_assert(offsetof(VRStamina, field_98) == 0x98, "VRStamina.field_98");
+static_assert(offsetof(VRStamina, field_9c) == 0x9c, "VRStamina.field_9c");
+static_assert(offsetof(VRStamina, field_a0) == 0xa0, "VRStamina.field_a0");
+static_assert(offsetof(VRStamina, field_a8) == 0xa8, "VRStamina.field_a8");
+static_assert(offsetof(VRStamina, field_b0) == 0xb0, "VRStamina.field_b0");
+static_assert(offsetof(VRStamina, field_b1) == 0xb1, "VRStamina.field_b1");
+static_assert(offsetof(VRStamina, field_b2) == 0xb2, "VRStamina.field_b2");
+static_assert(offsetof(VRStamina, field_b3) == 0xb3, "VRStamina.field_b3");
 
 }  // namespace pha::game

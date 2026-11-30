@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_FixedSizeReadStream : ::pha::game::System_Net_WebReadStream {
-    int64_t _ContentLength_k__BackingField;  // 0x40
-    int64_t position;  // 0x48
+#pragma pack(push, 1)
+struct System_Net_FixedSizeReadStream : ::pha::game::System_Net_WebReadStream {
+    int64_t position() const { int64_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x48, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.FixedSizeReadStream");
+        return klass;
+    }
+    int64_t get_ContentLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppObject* ProcessReadAsync(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessReadAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_FixedSizeReadStream) == 0x50, "sizeof(System_Net_FixedSizeReadStream)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,36 +28,113 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_Material__int_;
-struct System_Collections_Generic_List_DecalCachedChunk_;
-struct System_Collections_Generic_List_DecalCulledChunk_;
-struct System_Collections_Generic_List_DecalDrawCallChunk_;
-struct System_Collections_Generic_List_DecalEntityChunk_;
-struct System_Collections_Generic_List_DecalEntityManager_CombinedChunks_;
-struct System_Collections_Generic_List_int_;
-struct UnityEngine_Material;
-struct UnityEngine_Mesh;
-struct UnityEngine_Rendering_ProfilingSampler;
-struct UnityEngine_Rendering_Universal_DecalEntityIndexer;
-
-struct alignas(8) UnityEngine_Rendering_Universal_DecalEntityManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_DecalEntityChunk_* entityChunks;  // 0x10
-    ::pha::game::System_Collections_Generic_List_DecalCachedChunk_* cachedChunks;  // 0x18
-    ::pha::game::System_Collections_Generic_List_DecalCulledChunk_* culledChunks;  // 0x20
-    ::pha::game::System_Collections_Generic_List_DecalDrawCallChunk_* drawCallChunks;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalEntityManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* entityChunks;  // 0x10
+    Il2CppObject* cachedChunks;  // 0x18
+    Il2CppObject* culledChunks;  // 0x20
+    Il2CppObject* drawCallChunks;  // 0x28
     int32_t chunkCount;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_AddDecalSampler;  // 0x38
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_ResizeChunks;  // 0x40
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_SortChunks;  // 0x48
-    ::pha::game::UnityEngine_Rendering_Universal_DecalEntityIndexer* m_DecalEntityIndexer;  // 0x50
-    ::pha::game::System_Collections_Generic_Dictionary_Material__int_* m_MaterialToChunkIndex;  // 0x58
-    ::pha::game::System_Collections_Generic_List_DecalEntityManager_CombinedChunks_* m_CombinedChunks;  // 0x60
-    ::pha::game::System_Collections_Generic_List_int_* m_CombinedChunkRemmap;  // 0x68
-    ::pha::game::UnityEngine_Material* m_ErrorMaterial;  // 0x70
-    ::pha::game::UnityEngine_Mesh* m_DecalProjectorMesh;  // 0x78
+    Il2CppObject* m_AddDecalSampler;  // 0x38
+    Il2CppObject* m_ResizeChunks;  // 0x40
+    Il2CppObject* m_SortChunks;  // 0x48
+    Il2CppObject* m_DecalEntityIndexer;  // 0x50
+    Il2CppObject* m_MaterialToChunkIndex;  // 0x58
+    Il2CppObject* m_CombinedChunks;  // 0x60
+    Il2CppObject* m_CombinedChunkRemmap;  // 0x68
+    Il2CppObject* m_ErrorMaterial;  // 0x70
+    Il2CppObject* m_DecalProjectorMesh;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalEntityManager");
+        return klass;
+    }
+    Il2CppObject* get_errorMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_errorMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_decalProjectorMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_decalProjectorMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* CreateDecalEntity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDecalEntity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t CreateChunkIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateChunkIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void UpdateAllDecalEntitiesData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAllDecalEntitiesData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateDecalEntityData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDecalEntityData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DestroyDecalEntity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyDecalEntity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalEntityManager) == 0x80, "sizeof(UnityEngine_Rendering_Universal_DecalEntityManager)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, entityChunks) == 0x10, "UnityEngine_Rendering_Universal_DecalEntityManager.entityChunks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, cachedChunks) == 0x18, "UnityEngine_Rendering_Universal_DecalEntityManager.cachedChunks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, culledChunks) == 0x20, "UnityEngine_Rendering_Universal_DecalEntityManager.culledChunks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, drawCallChunks) == 0x28, "UnityEngine_Rendering_Universal_DecalEntityManager.drawCallChunks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, chunkCount) == 0x30, "UnityEngine_Rendering_Universal_DecalEntityManager.chunkCount");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, m_AddDecalSampler) == 0x38, "UnityEngine_Rendering_Universal_DecalEntityManager.m_AddDecalSampler");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, m_ResizeChunks) == 0x40, "UnityEngine_Rendering_Universal_DecalEntityManager.m_ResizeChunks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, m_SortChunks) == 0x48, "UnityEngine_Rendering_Universal_DecalEntityManager.m_SortChunks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, m_DecalEntityIndexer) == 0x50, "UnityEngine_Rendering_Universal_DecalEntityManager.m_DecalEntityIndexer");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, m_MaterialToChunkIndex) == 0x58, "UnityEngine_Rendering_Universal_DecalEntityManager.m_MaterialToChunkIndex");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, m_CombinedChunks) == 0x60, "UnityEngine_Rendering_Universal_DecalEntityManager.m_CombinedChunks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, m_CombinedChunkRemmap) == 0x68, "UnityEngine_Rendering_Universal_DecalEntityManager.m_CombinedChunkRemmap");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, m_ErrorMaterial) == 0x70, "UnityEngine_Rendering_Universal_DecalEntityManager.m_ErrorMaterial");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityManager, m_DecalProjectorMesh) == 0x78, "UnityEngine_Rendering_Universal_DecalEntityManager.m_DecalProjectorMesh");
 
 }  // namespace pha::game

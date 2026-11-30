@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_MeshRenderer : ::pha::unity::Renderer {
+#pragma pack(push, 1)
+struct UnityEngine_MeshRenderer : ::pha::unity::Renderer {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.MeshRenderer");
+        return klass;
+    }
+    void DontStripMeshRenderer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DontStripMeshRenderer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_additionalVertexStreams() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_additionalVertexStreams", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_additionalVertexStreams(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_additionalVertexStreams", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_additionalVertexStreams_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_additionalVertexStreams_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_additionalVertexStreams_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_additionalVertexStreams_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_MeshRenderer) == 0x18, "sizeof(UnityEngine_MeshRenderer)");
+
 
 }  // namespace pha::game

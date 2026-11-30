@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Services/RemoteConfig/RemoteConfigRequest.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,25 +28,145 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_ConfigResponse_;
-struct System_Collections_Generic_Dictionary_string__RuntimeConfig_;
-struct System_Collections_Generic_List_Func_Dictionary_string__string___string__bool__;
-struct System_Collections_Generic_List_Func_RequestHeaderTuple__;
-struct Unity_Services_RemoteConfig_RuntimeConfig;
-struct Unity_Services_RemoteConfig_UnityAttributes;
-
-struct alignas(8) Unity_Services_RemoteConfig_ConfigManagerImpl : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_RemoteConfig_RuntimeConfig* _appConfig;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_string__RuntimeConfig_* configs;  // 0x18
-    ::pha::il2cpp::Il2CppString* _playerIdentityToken;  // 0x20
-    ::pha::game::Unity_Services_RemoteConfig_RemoteConfigRequest _remoteConfigRequest;  // 0x28
-    ::pha::game::Unity_Services_RemoteConfig_UnityAttributes* _unityAttributes;  // 0xa0
-    ::pha::game::System_Collections_Generic_List_Func_RequestHeaderTuple__* requestHeaderProviders;  // 0xa8
-    ::pha::game::System_Collections_Generic_List_Func_Dictionary_string__string___string__bool__* rawResponseValidators;  // 0xb0
-    ::pha::il2cpp::Il2CppString* cacheFile;  // 0xb8
-    ::pha::game::System_Action_ConfigResponse_* FetchCompleted;  // 0xc0
+#pragma pack(push, 1)
+struct Unity_Services_RemoteConfig_ConfigManagerImpl : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _appConfig;  // 0x10
+    Il2CppObject* configs;  // 0x18
+    Il2CppString* _playerIdentityToken;  // 0x20
+    Il2CppObject* _remoteConfigRequest;  // 0x28
+    uint8_t _pad_0x30[0x70];
+    Il2CppObject* _unityAttributes;  // 0xa0
+    Il2CppObject* requestHeaderProviders;  // 0xa8
+    Il2CppObject* rawResponseValidators;  // 0xb0
+    Il2CppString* cacheFile;  // 0xb8
+    Il2CppObject* FetchCompleted;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.RemoteConfig.ConfigManagerImpl");
+        return klass;
+    }
+    Il2CppObject* get_appConfig() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_appConfig", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_appConfig(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_appConfig", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_FetchCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_FetchCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_FetchCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_FetchCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ParseResponse(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseResponse", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void SetEnvironmentID(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEnvironmentID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPlayerIdentityToken(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerIdentityToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetUserID(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUserID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPlayerID(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAnalyticsUserID(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAnalyticsUserID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* FetchConfigsAsync(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FetchConfigsAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* FetchConfigsAsync(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FetchConfigsAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetConfig(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetConfig", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* PreparePayloadWithConfigType(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreparePayloadWithConfigType", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3);
+    }
+    void SaveCache(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveCache", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LoadFromCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFromCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_RemoteConfig_ConfigManagerImpl) == 0xc8, "sizeof(Unity_Services_RemoteConfig_ConfigManagerImpl)");
+static_assert(offsetof(Unity_Services_RemoteConfig_ConfigManagerImpl, _appConfig) == 0x10, "Unity_Services_RemoteConfig_ConfigManagerImpl._appConfig");
+static_assert(offsetof(Unity_Services_RemoteConfig_ConfigManagerImpl, configs) == 0x18, "Unity_Services_RemoteConfig_ConfigManagerImpl.configs");
+static_assert(offsetof(Unity_Services_RemoteConfig_ConfigManagerImpl, _playerIdentityToken) == 0x20, "Unity_Services_RemoteConfig_ConfigManagerImpl._playerIdentityToken");
+static_assert(offsetof(Unity_Services_RemoteConfig_ConfigManagerImpl, _remoteConfigRequest) == 0x28, "Unity_Services_RemoteConfig_ConfigManagerImpl._remoteConfigRequest");
+static_assert(offsetof(Unity_Services_RemoteConfig_ConfigManagerImpl, _unityAttributes) == 0xa0, "Unity_Services_RemoteConfig_ConfigManagerImpl._unityAttributes");
+static_assert(offsetof(Unity_Services_RemoteConfig_ConfigManagerImpl, requestHeaderProviders) == 0xa8, "Unity_Services_RemoteConfig_ConfigManagerImpl.requestHeaderProviders");
+static_assert(offsetof(Unity_Services_RemoteConfig_ConfigManagerImpl, rawResponseValidators) == 0xb0, "Unity_Services_RemoteConfig_ConfigManagerImpl.rawResponseValidators");
+static_assert(offsetof(Unity_Services_RemoteConfig_ConfigManagerImpl, cacheFile) == 0xb8, "Unity_Services_RemoteConfig_ConfigManagerImpl.cacheFile");
+static_assert(offsetof(Unity_Services_RemoteConfig_ConfigManagerImpl, FetchCompleted) == 0xc0, "Unity_Services_RemoteConfig_ConfigManagerImpl.FetchCompleted");
 
 }  // namespace pha::game

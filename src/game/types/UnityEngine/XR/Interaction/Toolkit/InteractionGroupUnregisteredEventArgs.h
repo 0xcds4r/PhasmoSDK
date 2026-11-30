@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_IXRInteractionGroup;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_InteractionGroupUnregisteredEventArgs : ::pha::game::UnityEngine_XR_Interaction_Toolkit_BaseRegistrationEventArgs {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractionGroup* _interactionGroupObject_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_InteractionGroupUnregisteredEventArgs : ::pha::game::UnityEngine_XR_Interaction_Toolkit_BaseRegistrationEventArgs {
+    Il2CppObject* _interactionGroupObject_k__BackingField;  // 0x18
+    bool _managerDestroyed_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.InteractionGroupUnregisteredEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_interactionGroupObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionGroupObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_interactionGroupObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactionGroupObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_managerDestroyed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_managerDestroyed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_managerDestroyed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_managerDestroyed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_InteractionGroupUnregisteredEventArgs) == 0x20, "sizeof(UnityEngine_XR_Interaction_Toolkit_InteractionGroupUnregisteredEventArgs)");
+
 
 }  // namespace pha::game

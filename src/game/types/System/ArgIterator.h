@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ArgIterator : ::pha::il2cpp::Il2CppObject {
-    intptr_t sig;  // 0x10
-    intptr_t args;  // 0x18
-    int32_t next_arg;  // 0x20
-    int32_t num_args;  // 0x24
+#pragma pack(push, 1)
+struct System_ArgIterator {
+    Il2CppObject* sig;  // 0x0
+    Il2CppObject* args;  // 0x8
+    int32_t next_arg;  // 0x10
+    int32_t num_args;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ArgIterator");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ArgIterator) == 0x28, "sizeof(System_ArgIterator)");
+static_assert(offsetof(System_ArgIterator, sig) == 0x0, "System_ArgIterator.sig");
+static_assert(offsetof(System_ArgIterator, args) == 0x8, "System_ArgIterator.args");
+static_assert(offsetof(System_ArgIterator, next_arg) == 0x10, "System_ArgIterator.next_arg");
+static_assert(offsetof(System_ArgIterator, num_args) == 0x14, "System_ArgIterator.num_args");
 
 }  // namespace pha::game

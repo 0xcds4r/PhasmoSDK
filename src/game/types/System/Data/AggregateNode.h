@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataColumn;
-struct System_Data_DataRelation;
-struct System_Data_DataTable;
-
-struct alignas(8) System_Data_AggregateNode : ::pha::game::System_Data_ExpressionNode {
-    int32_t _type;  // 0x18
-    int32_t _aggregate;  // 0x1c
+#pragma pack(push, 1)
+struct System_Data_AggregateNode : ::pha::game::System_Data_ExpressionNode {
+    Il2CppObject* _type;  // 0x18
+    Il2CppObject* _aggregate() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
     bool _local;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::il2cpp::Il2CppString* _relationName;  // 0x28
-    ::pha::il2cpp::Il2CppString* _columnName;  // 0x30
-    ::pha::game::System_Data_DataTable* _childTable;  // 0x38
-    ::pha::game::System_Data_DataColumn* _column;  // 0x40
-    ::pha::game::System_Data_DataRelation* _relation;  // 0x48
+    Il2CppString* _relationName;  // 0x28
+    Il2CppString* _columnName;  // 0x30
+    Il2CppObject* _childTable;  // 0x38
+    Il2CppObject* _column;  // 0x40
+    Il2CppObject* _relation;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.AggregateNode");
+        return klass;
+    }
+    Il2CppObject* Eval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Eval(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Eval(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsConstant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsConstant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTableConstant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTableConstant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasLocalAggregate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasLocalAggregate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasRemoteAggregate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasRemoteAggregate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool DependsOn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DependsOn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* Optimize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Optimize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_AggregateNode) == 0x50, "sizeof(System_Data_AggregateNode)");
+static_assert(offsetof(System_Data_AggregateNode, _type) == 0x18, "System_Data_AggregateNode._type");
+static_assert(offsetof(System_Data_AggregateNode, _local) == 0x20, "System_Data_AggregateNode._local");
+static_assert(offsetof(System_Data_AggregateNode, _relationName) == 0x28, "System_Data_AggregateNode._relationName");
+static_assert(offsetof(System_Data_AggregateNode, _columnName) == 0x30, "System_Data_AggregateNode._columnName");
+static_assert(offsetof(System_Data_AggregateNode, _childTable) == 0x38, "System_Data_AggregateNode._childTable");
+static_assert(offsetof(System_Data_AggregateNode, _column) == 0x40, "System_Data_AggregateNode._column");
+static_assert(offsetof(System_Data_AggregateNode, _relation) == 0x48, "System_Data_AggregateNode._relation");
 
 }  // namespace pha::game

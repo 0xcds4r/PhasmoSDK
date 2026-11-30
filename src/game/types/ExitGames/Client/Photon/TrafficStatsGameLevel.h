@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,32 +28,377 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Diagnostics_Stopwatch;
-
-struct alignas(8) ExitGames_Client_Photon_TrafficStatsGameLevel : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Diagnostics_Stopwatch* watch;  // 0x10
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_TrafficStatsGameLevel : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* watch;  // 0x10
     int32_t timeOfLastDispatchCall;  // 0x18
     int32_t timeOfLastSendCall;  // 0x1c
-    int32_t _OperationByteCount_k__BackingField;  // 0x20
-    int32_t _OperationCount_k__BackingField;  // 0x24
-    int32_t _ResultByteCount_k__BackingField;  // 0x28
-    int32_t _ResultCount_k__BackingField;  // 0x2c
-    int32_t _EventByteCount_k__BackingField;  // 0x30
-    int32_t _EventCount_k__BackingField;  // 0x34
-    int32_t _LongestOpResponseCallback_k__BackingField;  // 0x38
-    uint8_t _LongestOpResponseCallbackOpCode_k__BackingField;  // 0x3c
-    uint8_t _pad_0x3d[0x3];
-    int32_t _LongestEventCallback_k__BackingField;  // 0x40
-    int32_t _LongestMessageCallback_k__BackingField;  // 0x44
-    int32_t _LongestRawMessageCallback_k__BackingField;  // 0x48
-    uint8_t _LongestEventCallbackCode_k__BackingField;  // 0x4c
-    uint8_t _pad_0x4d[0x3];
-    int32_t _LongestDeltaBetweenDispatching_k__BackingField;  // 0x50
-    int32_t _LongestDeltaBetweenSending_k__BackingField;  // 0x54
-    int32_t _DispatchIncomingCommandsCalls_k__BackingField;  // 0x58
-    int32_t _SendOutgoingCommandsCalls_k__BackingField;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.TrafficStatsGameLevel");
+        return klass;
+    }
+    int32_t get_OperationByteCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OperationByteCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_OperationByteCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OperationByteCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_OperationCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OperationCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_OperationCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OperationCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ResultByteCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResultByteCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ResultByteCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ResultByteCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ResultCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResultCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ResultCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ResultCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_EventByteCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EventByteCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_EventByteCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EventByteCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_EventCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EventCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_EventCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EventCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LongestOpResponseCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LongestOpResponseCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LongestOpResponseCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LongestOpResponseCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_LongestOpResponseCallbackOpCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LongestOpResponseCallbackOpCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_LongestOpResponseCallbackOpCode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LongestOpResponseCallbackOpCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LongestEventCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LongestEventCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LongestEventCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LongestEventCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LongestMessageCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LongestMessageCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LongestMessageCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LongestMessageCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LongestRawMessageCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LongestRawMessageCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LongestRawMessageCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LongestRawMessageCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_LongestEventCallbackCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LongestEventCallbackCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_LongestEventCallbackCode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LongestEventCallbackCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LongestDeltaBetweenDispatching() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LongestDeltaBetweenDispatching", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LongestDeltaBetweenDispatching(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LongestDeltaBetweenDispatching", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LongestDeltaBetweenSending() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LongestDeltaBetweenSending", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LongestDeltaBetweenSending(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LongestDeltaBetweenSending", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_DispatchCalls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DispatchCalls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_DispatchIncomingCommandsCalls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DispatchIncomingCommandsCalls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_DispatchIncomingCommandsCalls(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DispatchIncomingCommandsCalls", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_SendOutgoingCommandsCalls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SendOutgoingCommandsCalls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_SendOutgoingCommandsCalls(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SendOutgoingCommandsCalls", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_TotalByteCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalByteCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_TotalMessageCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalMessageCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_TotalIncomingByteCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalIncomingByteCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_TotalIncomingMessageCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalIncomingMessageCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_TotalOutgoingByteCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalOutgoingByteCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_TotalOutgoingMessageCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalOutgoingMessageCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void CountOperation(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CountOperation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CountResult(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CountResult", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CountEvent(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CountEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TimeForResponseCallback(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TimeForResponseCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void TimeForEventCallback(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TimeForEventCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void TimeForMessageCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TimeForMessageCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TimeForRawMessageCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TimeForRawMessageCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DispatchIncomingCommandsCalled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DispatchIncomingCommandsCalled", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendOutgoingCommandsCalled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOutgoingCommandsCalled", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetMaximumCounters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetMaximumCounters", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToStringVitalStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToStringVitalStats", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_TrafficStatsGameLevel) == 0x60, "sizeof(ExitGames_Client_Photon_TrafficStatsGameLevel)");
+static_assert(offsetof(ExitGames_Client_Photon_TrafficStatsGameLevel, watch) == 0x10, "ExitGames_Client_Photon_TrafficStatsGameLevel.watch");
+static_assert(offsetof(ExitGames_Client_Photon_TrafficStatsGameLevel, timeOfLastDispatchCall) == 0x18, "ExitGames_Client_Photon_TrafficStatsGameLevel.timeOfLastDispatchCall");
+static_assert(offsetof(ExitGames_Client_Photon_TrafficStatsGameLevel, timeOfLastSendCall) == 0x1c, "ExitGames_Client_Photon_TrafficStatsGameLevel.timeOfLastSendCall");
 
 }  // namespace pha::game

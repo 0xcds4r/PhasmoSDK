@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_LowLevel_InputState : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_InputState : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.InputState");
+        return klass;
+    }
+    static Il2CppObject* get_currentUpdateType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentUpdateType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static uint32_t get_updateCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    static double get_currentTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>();
+    }
+    static void add_onChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Change(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Change", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool IsIntegerFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsIntegerFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void RemoveChangeMonitor(Il2CppObject* a0, Il2CppObject* a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveChangeMonitor", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void AddChangeMonitorTimeout(Il2CppObject* a0, Il2CppObject* a1, double a2, int64_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddChangeMonitorTimeout", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void RemoveChangeMonitorTimeout(Il2CppObject* a0, int64_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveChangeMonitorTimeout", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_InputState) == 0x10, "sizeof(UnityEngine_InputSystem_LowLevel_InputState)");
+
 
 }  // namespace pha::game

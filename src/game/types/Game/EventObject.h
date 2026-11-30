@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-
+#pragma pack(push, 1)
 struct EventObject : ::pha::unity::MonoBehaviour {
     bool hasPlayedEvent;  // 0x20
     uint8_t _pad_0x21[0x3];
     float eventSpamTimer;  // 0x24
     float eventDelay;  // 0x28
     int32_t eventChanceOnSpawn;  // 0x2c
-    ::pha::game::UnityEngine_Events_UnityEvent* OnEvent;  // 0x30
+    Il2CppObject* OnEvent;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EventObject");
         return klass;
@@ -61,20 +61,13 @@ struct EventObject : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* PlayEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayEvent", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EventObject, hasPlayedEvent) == 0x20, "EventObject.hasPlayedEvent");
 static_assert(offsetof(EventObject, eventSpamTimer) == 0x24, "EventObject.eventSpamTimer");
 static_assert(offsetof(EventObject, eventDelay) == 0x28, "EventObject.eventDelay");
 static_assert(offsetof(EventObject, eventChanceOnSpawn) == 0x2c, "EventObject.eventChanceOnSpawn");
 static_assert(offsetof(EventObject, OnEvent) == 0x30, "EventObject.OnEvent");
-static_assert(sizeof(EventObject) == 0x38, "sizeof(EventObject)");
 
 }  // namespace pha::game

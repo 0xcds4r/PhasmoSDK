@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,37 +28,566 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RegexOptions_;
-struct System_Collections_Generic_List_string_;
-struct System_Collections_Hashtable;
-struct System_Globalization_CultureInfo;
-struct System_Text_RegularExpressions_RegexNode;
-
-struct alignas(8) System_Text_RegularExpressions_RegexParser : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Text_RegularExpressions_RegexNode* _stack;  // 0x10
-    ::pha::game::System_Text_RegularExpressions_RegexNode* _group;  // 0x18
-    ::pha::game::System_Text_RegularExpressions_RegexNode* _alternation;  // 0x20
-    ::pha::game::System_Text_RegularExpressions_RegexNode* _concatenation;  // 0x28
-    ::pha::game::System_Text_RegularExpressions_RegexNode* _unit;  // 0x30
-    ::pha::il2cpp::Il2CppString* _pattern;  // 0x38
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_RegexParser : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _stack;  // 0x10
+    Il2CppObject* _group;  // 0x18
+    Il2CppObject* _alternation;  // 0x20
+    Il2CppObject* _concatenation;  // 0x28
+    Il2CppObject* _unit;  // 0x30
+    Il2CppString* _pattern;  // 0x38
     int32_t _currentPos;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::System_Globalization_CultureInfo* _culture;  // 0x48
+    Il2CppObject* _culture;  // 0x48
     int32_t _autocap;  // 0x50
     int32_t _capcount;  // 0x54
     int32_t _captop;  // 0x58
     int32_t _capsize;  // 0x5c
-    ::pha::game::System_Collections_Hashtable* _caps;  // 0x60
-    ::pha::game::System_Collections_Hashtable* _capnames;  // 0x68
-    Il2CppArray<int32_t>* _capnumlist;  // 0x70
-    ::pha::game::System_Collections_Generic_List_string_* _capnamelist;  // 0x78
-    int32_t _options;  // 0x80
-    uint8_t _pad_0x84[0x4];
-    ::pha::game::System_Collections_Generic_List_RegexOptions_* _optionsStack;  // 0x88
+    Il2CppObject* _caps;  // 0x60
+    Il2CppObject* _capnames;  // 0x68
+    int32_t _capnumlist;  // 0x70
+    uint8_t _pad_0x74[0x4];
+    Il2CppObject* _capnamelist;  // 0x78
+    Il2CppObject* _options;  // 0x80
+    Il2CppObject* _optionsStack;  // 0x88
     bool _ignoreNextParen;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexParser");
+        return klass;
+    }
+    static Il2CppObject* Parse(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ParseReplacement(Il2CppString* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseReplacement", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    void SetPattern(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPattern", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ScanRegex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanRegex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ScanReplacement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanReplacement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ScanCharClass(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanCharClass", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ScanGroupOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanGroupOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ScanBlank() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanBlank", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ScanBackslash(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanBackslash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ScanBasicBackslash(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanBasicBackslash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ScanDollar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanDollar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ScanCapname() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanCapname", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    char16_t ScanOctal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanOctal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    int32_t ScanDecimal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanDecimal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    char16_t ScanHex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanHex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    static int32_t HexDigit(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HexDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    char16_t ScanControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanControl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    bool IsOnlyTopOption(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOnlyTopOption", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ScanOptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanOptions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    char16_t ScanCharEscape() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanCharEscape", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    Il2CppString* ParseProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t TypeFromCode(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TypeFromCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static Il2CppObject* OptionFromCode(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OptionFromCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void CountCaptures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CountCaptures", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void NoteCaptureSlot(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NoteCaptureSlot", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void NoteCaptureName(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NoteCaptureName", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void NoteCaptures(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NoteCaptures", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AssignNameSlots() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignNameSlots", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t CaptureSlotFromName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CaptureSlotFromName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool IsCaptureSlot(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCaptureSlot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsCaptureName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCaptureName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool UseOptionN() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseOptionN", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool UseOptionI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseOptionI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool UseOptionM() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseOptionM", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool UseOptionS() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseOptionS", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool UseOptionX() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseOptionX", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool UseOptionE() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseOptionE", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool IsSpecial(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSpecial", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsStopperX(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsStopperX", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsQuantifier(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsQuantifier", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool IsTrueQuantifier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTrueQuantifier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool IsSpace(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void AddConcatenate(int32_t a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddConcatenate", {"System.Int32", "System.Int32", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void PushGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PopGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool EmptyStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmptyStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void StartGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddAlternate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAlternate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddConcatenate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddConcatenate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddConcatenate(bool a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddConcatenate", {"System.Boolean", "System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* Unit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddUnitOne(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUnitOne", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddUnitNotone(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUnitNotone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddUnitSet(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUnitSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddUnitNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUnitNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddUnitType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUnitType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PushOptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushOptions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PopOptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopOptions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool EmptyOptionsStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmptyOptionsStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void PopKeepOptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopKeepOptions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* MakeException(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t Textpos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Textpos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Textto(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Textto", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    char16_t RightCharMoveRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RightCharMoveRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    void MoveRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveRight", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MoveRight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveRight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveLeft", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    char16_t CharAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CharAt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    char16_t RightChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RightChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    char16_t RightChar(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RightChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    int32_t CharsRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CharsRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x91[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexParser) == 0x98, "sizeof(System_Text_RegularExpressions_RegexParser)");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _stack) == 0x10, "System_Text_RegularExpressions_RegexParser._stack");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _group) == 0x18, "System_Text_RegularExpressions_RegexParser._group");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _alternation) == 0x20, "System_Text_RegularExpressions_RegexParser._alternation");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _concatenation) == 0x28, "System_Text_RegularExpressions_RegexParser._concatenation");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _unit) == 0x30, "System_Text_RegularExpressions_RegexParser._unit");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _pattern) == 0x38, "System_Text_RegularExpressions_RegexParser._pattern");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _currentPos) == 0x40, "System_Text_RegularExpressions_RegexParser._currentPos");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _culture) == 0x48, "System_Text_RegularExpressions_RegexParser._culture");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _autocap) == 0x50, "System_Text_RegularExpressions_RegexParser._autocap");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _capcount) == 0x54, "System_Text_RegularExpressions_RegexParser._capcount");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _captop) == 0x58, "System_Text_RegularExpressions_RegexParser._captop");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _capsize) == 0x5c, "System_Text_RegularExpressions_RegexParser._capsize");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _caps) == 0x60, "System_Text_RegularExpressions_RegexParser._caps");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _capnames) == 0x68, "System_Text_RegularExpressions_RegexParser._capnames");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _capnumlist) == 0x70, "System_Text_RegularExpressions_RegexParser._capnumlist");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _capnamelist) == 0x78, "System_Text_RegularExpressions_RegexParser._capnamelist");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _options) == 0x80, "System_Text_RegularExpressions_RegexParser._options");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _optionsStack) == 0x88, "System_Text_RegularExpressions_RegexParser._optionsStack");
+static_assert(offsetof(System_Text_RegularExpressions_RegexParser, _ignoreNextParen) == 0x90, "System_Text_RegularExpressions_RegexParser._ignoreNextParen");
 
 }  // namespace pha::game

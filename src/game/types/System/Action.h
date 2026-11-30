@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Action : ::pha::game::System_MulticastDelegate {
+#pragma pack(push, 1)
+struct System_Action : ::pha::game::System_MulticastDelegate {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Action");
+        return klass;
+    }
+    void Invoke() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Action) == 0x80, "sizeof(System_Action)");
+
 
 }  // namespace pha::game

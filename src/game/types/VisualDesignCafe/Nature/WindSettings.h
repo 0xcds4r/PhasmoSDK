@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VisualDesignCafe_Nature_WindSettings {
-    ::pha::unity::Vector2 WindDirection;  // 0x0
+    Il2CppObject* WindDirection;  // 0x0
     float WindStrength;  // 0x8
     float WindSpeed;  // 0xc
     float Turbulence;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.WindSettings");
+        return klass;
+    }
+    static Il2CppObject* get_None() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_None", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Calm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Calm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Breeze() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Breeze", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_StrongBreeze() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StrongBreeze", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Storm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Storm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* FromWindZone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromWindZone", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RotationToDirection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotationToDirection", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Apply(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Apply() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyToWindZone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyToWindZone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_WindSettings) == 0x14, "sizeof(VisualDesignCafe_Nature_WindSettings)");
+static_assert(offsetof(VisualDesignCafe_Nature_WindSettings, WindDirection) == 0x0, "VisualDesignCafe_Nature_WindSettings.WindDirection");
+static_assert(offsetof(VisualDesignCafe_Nature_WindSettings, WindStrength) == 0x8, "VisualDesignCafe_Nature_WindSettings.WindStrength");
+static_assert(offsetof(VisualDesignCafe_Nature_WindSettings, WindSpeed) == 0xc, "VisualDesignCafe_Nature_WindSettings.WindSpeed");
+static_assert(offsetof(VisualDesignCafe_Nature_WindSettings, Turbulence) == 0x10, "VisualDesignCafe_Nature_WindSettings.Turbulence");
 
 }  // namespace pha::game

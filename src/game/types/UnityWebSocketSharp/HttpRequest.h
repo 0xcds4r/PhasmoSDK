@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityWebSocketSharp_HttpRequest : ::pha::game::UnityWebSocketSharp_HttpBase {
-    ::pha::il2cpp::Il2CppString* _method;  // 0x30
-    ::pha::il2cpp::Il2CppString* _target;  // 0x38
-};
+struct Stream;
 
-static_assert(sizeof(UnityWebSocketSharp_HttpRequest) == 0x40, "sizeof(UnityWebSocketSharp_HttpRequest)");
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_HttpRequest : ::pha::game::UnityWebSocketSharp_HttpBase {
+    Il2CppString* _method;  // 0x30
+    Il2CppString* _target;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.HttpRequest");
+        return klass;
+    }
+    Il2CppString* get_RequestLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequestLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_MessageHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MessageHeader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* CreateConnectRequest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateConnectRequest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateWebSocketHandshakeRequest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWebSocketHandshakeRequest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* GetResponse(::pha::game::Stream* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SetCookies(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCookies", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(UnityWebSocketSharp_HttpRequest, _method) == 0x30, "UnityWebSocketSharp_HttpRequest._method");
+static_assert(offsetof(UnityWebSocketSharp_HttpRequest, _target) == 0x38, "UnityWebSocketSharp_HttpRequest._target");
 
 }  // namespace pha::game

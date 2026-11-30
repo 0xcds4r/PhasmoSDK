@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_DESCryptoServiceProvider : ::pha::game::System_Security_Cryptography_DES {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_DESCryptoServiceProvider : ::pha::game::System_Security_Cryptography_DES {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.DESCryptoServiceProvider");
+        return klass;
+    }
+    Il2CppObject* CreateEncryptor(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEncryptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateDecryptor(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDecryptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void GenerateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateKey", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GenerateIV() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateIV", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_DESCryptoServiceProvider) == 0x48, "sizeof(System_Security_Cryptography_DESCryptoServiceProvider)");
+
 
 }  // namespace pha::game

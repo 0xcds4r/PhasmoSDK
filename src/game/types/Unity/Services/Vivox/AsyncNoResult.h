@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_AsyncCallback;
-struct System_Exception;
-struct System_Threading_EventWaitHandle;
-
-struct alignas(8) Unity_Services_Vivox_AsyncNoResult : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_EventWaitHandle* _waitHandle;  // 0x10
-    ::pha::game::System_Exception* _exception;  // 0x18
-    ::pha::game::System_AsyncCallback* _Callback_k__BackingField;  // 0x20
-    Il2CppObject* _AsyncState_k__BackingField;  // 0x28
-    bool _CompletedSynchronously_k__BackingField;  // 0x30
-    bool _IsCompleted_k__BackingField;  // 0x31
-    uint8_t _tail_0x32[0x6];
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_AsyncNoResult : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _waitHandle;  // 0x10
+    Il2CppObject* _exception;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.AsyncNoResult");
+        return klass;
+    }
+    Il2CppObject* get_Callback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Callback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Callback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Callback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_AsyncState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AsyncWaitHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncWaitHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CheckForError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForError", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_CompletedSynchronously() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompletedSynchronously", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CompletedSynchronously(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CompletedSynchronously", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsCompleted(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetComplete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetComplete", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_AsyncNoResult) == 0x38, "sizeof(Unity_Services_Vivox_AsyncNoResult)");
+static_assert(offsetof(Unity_Services_Vivox_AsyncNoResult, _waitHandle) == 0x10, "Unity_Services_Vivox_AsyncNoResult._waitHandle");
+static_assert(offsetof(Unity_Services_Vivox_AsyncNoResult, _exception) == 0x18, "Unity_Services_Vivox_AsyncNoResult._exception");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_IEnumerator;
-
-struct alignas(8) Micosmo_SensorToolkit_Extras_StupidSimpleFSM : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_IEnumerator* currentState;  // 0x20
-    ::pha::game::System_Collections_IEnumerator* prevState;  // 0x28
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_Extras_StupidSimpleFSM : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.Extras.StupidSimpleFSM");
+        return klass;
+    }
+    Il2CppString* get_CurrentStateName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentStateName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_PreviousStateName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PreviousStateName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SetFSMState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFSMState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_Extras_StupidSimpleFSM) == 0x30, "sizeof(Micosmo_SensorToolkit_Extras_StupidSimpleFSM)");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_StupidSimpleFSM, field_20) == 0x20, "Micosmo_SensorToolkit_Extras_StupidSimpleFSM.field_20");
+static_assert(offsetof(Micosmo_SensorToolkit_Extras_StupidSimpleFSM, field_28) == 0x28, "Micosmo_SensorToolkit_Extras_StupidSimpleFSM.field_28");
 
 }  // namespace pha::game

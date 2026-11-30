@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_BitConverterLE : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Security_BitConverterLE : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.BitConverterLE");
+        return klass;
+    }
+    static uint8_t GetUIntBytes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUIntBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static uint8_t GetULongBytes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetULongBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static uint8_t GetBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBytes", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static uint8_t GetBytes(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBytes", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static void UShortFromBytes(Il2CppObject* a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UShortFromBytes", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void UIntFromBytes(Il2CppObject* a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIntFromBytes", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t ToInt32(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToInt32", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static uint16_t ToUInt16(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUInt16", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint16_t>(a0, a1);
+    }
+    static uint32_t ToUInt32(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUInt32", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_BitConverterLE) == 0x10, "sizeof(Mono_Security_BitConverterLE)");
+
 
 }  // namespace pha::game

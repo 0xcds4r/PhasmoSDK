@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,118 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_ContextualMenuPopulateEvent__Column_;
-struct System_Collections_Generic_List_SortColumnDescription_;
-struct UnityEngine_UIElements_Columns;
-struct UnityEngine_UIElements_SortColumnDescriptions;
-
-struct alignas(8) UnityEngine_UIElements_MultiColumnTreeView : ::pha::game::UnityEngine_UIElements_BaseTreeView {
-    ::pha::game::UnityEngine_UIElements_Columns* m_Columns;  // 0x4c8
-    bool m_SortingEnabled;  // 0x4d0
-    uint8_t _pad_0x4d1[0x7];
-    ::pha::game::UnityEngine_UIElements_SortColumnDescriptions* m_SortColumnDescriptions;  // 0x4d8
-    ::pha::game::System_Collections_Generic_List_SortColumnDescription_* m_SortedColumns;  // 0x4e0
-    ::pha::game::System_Action* columnSortingChanged;  // 0x4e8
-    ::pha::game::System_Action_ContextualMenuPopulateEvent__Column_* headerContextMenuPopulateEvent;  // 0x4f0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_MultiColumnTreeView : ::pha::game::UnityEngine_UIElements_BaseTreeView {
+    uint8_t _pad_0x5b8[0x8];
+    Il2CppObject* m_Columns;  // 0x5c0
+    Il2CppObject* m_SortingMode;  // 0x5c8
+    Il2CppObject* m_SortColumnDescriptions;  // 0x5d0
+    Il2CppObject* m_SortedColumns;  // 0x5d8
+    Il2CppObject* columnSortingChanged;  // 0x5e0
+    Il2CppObject* headerContextMenuPopulateEvent;  // 0x5e8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.MultiColumnTreeView");
+        return klass;
+    }
+    Il2CppObject* get_viewController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_viewController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_columns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_columns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_columns(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_columns", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sortColumnDescriptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortColumnDescriptions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sortColumnDescriptions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortColumnDescriptions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sortingMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sortingMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateViewController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateViewController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetViewController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetViewController", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CreateVirtualizationController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateVirtualizationController", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RaiseColumnSortingChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseColumnSortingChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ColumnsChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnsChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RaiseHeaderContextMenuPopulate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseHeaderContextMenuPopulate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_MultiColumnTreeView) == 0x4f8, "sizeof(UnityEngine_UIElements_MultiColumnTreeView)");
+static_assert(offsetof(UnityEngine_UIElements_MultiColumnTreeView, m_Columns) == 0x5c0, "UnityEngine_UIElements_MultiColumnTreeView.m_Columns");
+static_assert(offsetof(UnityEngine_UIElements_MultiColumnTreeView, m_SortingMode) == 0x5c8, "UnityEngine_UIElements_MultiColumnTreeView.m_SortingMode");
+static_assert(offsetof(UnityEngine_UIElements_MultiColumnTreeView, m_SortColumnDescriptions) == 0x5d0, "UnityEngine_UIElements_MultiColumnTreeView.m_SortColumnDescriptions");
+static_assert(offsetof(UnityEngine_UIElements_MultiColumnTreeView, m_SortedColumns) == 0x5d8, "UnityEngine_UIElements_MultiColumnTreeView.m_SortedColumns");
+static_assert(offsetof(UnityEngine_UIElements_MultiColumnTreeView, columnSortingChanged) == 0x5e0, "UnityEngine_UIElements_MultiColumnTreeView.columnSortingChanged");
+static_assert(offsetof(UnityEngine_UIElements_MultiColumnTreeView, headerContextMenuPopulateEvent) == 0x5e8, "UnityEngine_UIElements_MultiColumnTreeView.headerContextMenuPopulateEvent");
 
 }  // namespace pha::game

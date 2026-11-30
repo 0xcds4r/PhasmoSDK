@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,210 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Targets_ReactorSpriteTarget;
-
-struct alignas(8) Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction : ::pha::game::Doozy_Runtime_Reactor_Reactions_SpriteReaction {
-    ::pha::game::Doozy_Runtime_Reactor_Targets_ReactorSpriteTarget* _spriteTarget_k__BackingField;  // 0x140
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction : ::pha::game::Doozy_Runtime_Reactor_Reactions_SpriteReaction {
+    uint8_t _pad_0x140[0x8];
     bool Enabled;  // 0x148
     uint8_t _pad_0x149[0x3];
     int32_t StartFrame;  // 0x14c
-    int32_t FromReferenceValue;  // 0x150
-    int32_t ToReferenceValue;  // 0x154
+    Il2CppObject* FromReferenceValue;  // 0x150
+    Il2CppObject* ToReferenceValue() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x154, sizeof(value)); return value; }
     int32_t FromCustomValue;  // 0x158
     int32_t ToCustomValue;  // 0x15c
     int32_t FromFrameOffset;  // 0x160
     int32_t ToFrameOffset;  // 0x164
     float FromCustomProgress;  // 0x168
     float ToCustomProgress;  // 0x16c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Reactions.SpriteTargetReaction");
+        return klass;
+    }
+    void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_currentSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_toCustomProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toCustomProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_fromCustomValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromCustomValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_startFrame(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_spriteTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spriteTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d31__d2f__d37__d2b__d39__d27__d33__d1e__d1e_ get_fromReferenceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromReferenceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d31__d2f__d37__d2b__d39__d27__d33__d1e__d1e_>(this);
+    }
+    int32_t get_toFrameOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toFrameOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_fromReferenceValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromReferenceValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_toCustomValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toCustomValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_spriteTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spriteTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_fromFrameOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromFrameOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_fromCustomProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromCustomProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_currentSprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentSprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_toCustomProgress(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toCustomProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fromFrameOffset(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromFrameOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_toReferenceValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toReferenceValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_startFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_fromCustomProgress(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromCustomProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_fromCustomValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromCustomValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_toFrameOffset(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toFrameOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_toCustomValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toCustomValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    ::pha::game::u__d31__d2f__d37__d2b__d39__d27__d33__d1e__d1e_ get_toReferenceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toReferenceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d31__d2f__d37__d2b__d39__d27__d33__d1e__d1e_>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction) == 0x170, "sizeof(Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction, Enabled) == 0x148, "Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction.Enabled");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction, StartFrame) == 0x14c, "Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction.StartFrame");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction, FromReferenceValue) == 0x150, "Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction.FromReferenceValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction, FromCustomValue) == 0x158, "Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction.FromCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction, ToCustomValue) == 0x15c, "Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction.ToCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction, FromFrameOffset) == 0x160, "Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction.FromFrameOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction, ToFrameOffset) == 0x164, "Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction.ToFrameOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction, FromCustomProgress) == 0x168, "Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction.FromCustomProgress");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction, ToCustomProgress) == 0x16c, "Doozy_Runtime_Reactor_Reactions_SpriteTargetReaction.ToCustomProgress");
 
 }  // namespace pha::game

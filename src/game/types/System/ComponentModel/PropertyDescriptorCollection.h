@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,174 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_IComparer;
-struct System_Collections_IDictionary;
-struct System_ComponentModel_PropertyDescriptor;
-
-struct alignas(8) System_ComponentModel_PropertyDescriptorCollection : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_IDictionary* _cachedFoundProperties;  // 0x10
+#pragma pack(push, 1)
+struct System_ComponentModel_PropertyDescriptorCollection : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _cachedFoundProperties;  // 0x10
     bool _cachedIgnoreCase;  // 0x18
     uint8_t _pad_0x19[0x7];
-    Il2CppArray<::pha::game::System_ComponentModel_PropertyDescriptor*>* _properties;  // 0x20
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _namedSort;  // 0x28
-    ::pha::game::System_Collections_IComparer* _comparer;  // 0x30
+    Il2CppObject* _properties;  // 0x20
+    Il2CppString* _namedSort;  // 0x28
+    Il2CppObject* _comparer;  // 0x30
     bool _propsOwned;  // 0x38
     bool _needSort;  // 0x39
     bool _readOnly;  // 0x3a
     uint8_t _pad_0x3b[0x5];
     Il2CppObject* _internalSyncObject;  // 0x40
-    int32_t _Count_k__BackingField;  // 0x48
-    uint8_t _tail_0x4c[0x4];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.PropertyDescriptorCollection");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Count(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Count", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EnsurePropsOwned() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsurePropsOwned", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnsureSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Find(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Find", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t IndexOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Insert(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Sort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Sort(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Sort", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Sort(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sort", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void InternalSort(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("InternalSort", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_PropertyDescriptorCollection) == 0x50, "sizeof(System_ComponentModel_PropertyDescriptorCollection)");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptorCollection, _cachedFoundProperties) == 0x10, "System_ComponentModel_PropertyDescriptorCollection._cachedFoundProperties");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptorCollection, _cachedIgnoreCase) == 0x18, "System_ComponentModel_PropertyDescriptorCollection._cachedIgnoreCase");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptorCollection, _properties) == 0x20, "System_ComponentModel_PropertyDescriptorCollection._properties");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptorCollection, _namedSort) == 0x28, "System_ComponentModel_PropertyDescriptorCollection._namedSort");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptorCollection, _comparer) == 0x30, "System_ComponentModel_PropertyDescriptorCollection._comparer");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptorCollection, _propsOwned) == 0x38, "System_ComponentModel_PropertyDescriptorCollection._propsOwned");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptorCollection, _needSort) == 0x39, "System_ComponentModel_PropertyDescriptorCollection._needSort");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptorCollection, _readOnly) == 0x3a, "System_ComponentModel_PropertyDescriptorCollection._readOnly");
+static_assert(offsetof(System_ComponentModel_PropertyDescriptorCollection, _internalSyncObject) == 0x40, "System_ComponentModel_PropertyDescriptorCollection._internalSyncObject");
 
 }  // namespace pha::game

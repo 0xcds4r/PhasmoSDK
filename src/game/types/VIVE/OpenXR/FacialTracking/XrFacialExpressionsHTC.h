@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrBool32.h"
-#include "game/types/VIVE/OpenXR/XrTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,18 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC {
-    int32_t type;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    intptr_t next;  // 0x8
-    ::pha::game::VIVE_OpenXR_XrBool32 isActive;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::VIVE_OpenXR_XrTime sampleTime;  // 0x18
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* next;  // 0x8
+    Il2CppObject* isActive;  // 0x10
+    Il2CppObject* sampleTime;  // 0x18
     uint32_t expressionCount;  // 0x20
     uint8_t _pad_0x24[0x4];
-    intptr_t expressionWeightings;  // 0x28
+    Il2CppObject* expressionWeightings;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.FacialTracking.XrFacialExpressionsHTC");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC) == 0x30, "sizeof(VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC)");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC, type) == 0x0, "VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC.type");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC, next) == 0x8, "VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC.next");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC, isActive) == 0x10, "VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC.isActive");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC, sampleTime) == 0x18, "VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC.sampleTime");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC, expressionCount) == 0x20, "VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC.expressionCount");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC, expressionWeightings) == 0x28, "VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC.expressionWeightings");
 
 }  // namespace pha::game

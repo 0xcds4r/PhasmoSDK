@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,42 +30,420 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-struct System_Xml_Serialization_XmlSerializer;
-struct System_Xml_XmlDocument;
-struct System_Xml_XmlQualifiedName;
-struct System_Xml_XmlReader;
+struct XmlSerializationReader_CollectionFixup;
+struct XmlSerializationReader_CollectionItemFixup;
+struct XmlSerializationReader_Fixup;
+struct XmlSerializationReader_WriteCallbackInfo;
 
-struct alignas(8) System_Xml_Serialization_XmlSerializationReader : ::pha::game::System_Xml_Serialization_XmlSerializationGeneratedCode {
-    ::pha::game::System_Xml_XmlDocument* document;  // 0x10
-    ::pha::game::System_Xml_XmlReader* reader;  // 0x18
-    ::pha::game::System_Collections_ArrayList* fixups;  // 0x20
-    ::pha::game::System_Collections_Hashtable* collFixups;  // 0x28
-    ::pha::game::System_Collections_ArrayList* collItemFixups;  // 0x30
-    ::pha::game::System_Collections_Hashtable* typesCallbacks;  // 0x38
-    ::pha::game::System_Collections_ArrayList* noIDTargets;  // 0x40
-    ::pha::game::System_Collections_Hashtable* targets;  // 0x48
-    ::pha::game::System_Collections_Hashtable* delayedListFixups;  // 0x50
-    ::pha::game::System_Xml_Serialization_XmlSerializer* eventSource;  // 0x58
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlSerializationReader : ::pha::game::System_Xml_Serialization_XmlSerializationGeneratedCode {
+    Il2CppObject* document;  // 0x10
+    Il2CppObject* reader;  // 0x18
+    Il2CppObject* fixups;  // 0x20
+    Il2CppObject* collFixups;  // 0x28
+    Il2CppObject* collItemFixups;  // 0x30
+    Il2CppObject* typesCallbacks;  // 0x38
+    Il2CppObject* noIDTargets;  // 0x40
+    Il2CppObject* targets;  // 0x48
+    Il2CppObject* delayedListFixups;  // 0x50
+    Il2CppObject* eventSource;  // 0x58
     int32_t delayedFixupId;  // 0x60
     uint8_t _pad_0x64[0x4];
-    ::pha::game::System_Collections_Hashtable* referencedObjects;  // 0x68
+    Il2CppObject* referencedObjects;  // 0x68
     int32_t readCount;  // 0x70
     int32_t whileIterationCount;  // 0x74
-    ::pha::il2cpp::Il2CppString* w3SchemaNS;  // 0x78
-    ::pha::il2cpp::Il2CppString* w3InstanceNS;  // 0x80
-    ::pha::il2cpp::Il2CppString* w3InstanceNS2000;  // 0x88
-    ::pha::il2cpp::Il2CppString* w3InstanceNS1999;  // 0x90
-    ::pha::il2cpp::Il2CppString* soapNS;  // 0x98
-    ::pha::il2cpp::Il2CppString* wsdlNS;  // 0xa0
-    ::pha::il2cpp::Il2CppString* nullX;  // 0xa8
-    ::pha::il2cpp::Il2CppString* nil;  // 0xb0
-    ::pha::il2cpp::Il2CppString* typeX;  // 0xb8
-    ::pha::il2cpp::Il2CppString* arrayType;  // 0xc0
-    ::pha::game::System_Xml_XmlQualifiedName* arrayQName;  // 0xc8
+    Il2CppString* w3SchemaNS;  // 0x78
+    Il2CppString* w3InstanceNS;  // 0x80
+    Il2CppString* w3InstanceNS2000;  // 0x88
+    Il2CppString* w3InstanceNS1999;  // 0x90
+    Il2CppString* soapNS;  // 0x98
+    Il2CppString* wsdlNS;  // 0xa0
+    Il2CppString* nullX;  // 0xa8
+    Il2CppString* nil;  // 0xb0
+    Il2CppString* typeX;  // 0xb8
+    Il2CppString* arrayType;  // 0xc0
+    Il2CppObject* arrayQName;  // 0xc8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlSerializationReader");
+        return klass;
+    }
+    void Initialize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* EnsureArrayList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureArrayList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* EnsureHashtable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureHashtable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Document() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Document", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Reader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Reader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddFixup(::pha::game::XmlSerializationReader_CollectionFixup* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddFixup", {"XmlSerializationReader.CollectionFixup"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddFixup(::pha::game::XmlSerializationReader_Fixup* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddFixup", {"XmlSerializationReader.Fixup"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddFixup(::pha::game::XmlSerializationReader_CollectionItemFixup* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddFixup", {"XmlSerializationReader.CollectionItemFixup"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddReadCallback(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddReadCallback", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void AddTarget(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTarget", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* CurrentTag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CurrentTag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* CreateReadOnlyCollectionException(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateReadOnlyCollectionException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateUnknownConstantException(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUnknownConstantException", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateUnknownNodeException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUnknownNodeException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateUnknownTypeException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUnknownTypeException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* EnsureArrayIndex(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureArrayIndex", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool GetNullAttr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNullAttr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetTarget(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTarget", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TargetReady(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TargetReady", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetXsiType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXsiType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void InitCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitIDs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitIDs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsXmlnsAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsXmlnsAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ParseWsdlArrayType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseWsdlArrayType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ReadElementQualifiedName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadElementQualifiedName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ReadEndElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadEndElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ReadNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* ReadNullableQualifiedName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadNullableQualifiedName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ReadNullableString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadNullableString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* ReadReferencedElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadReferencedElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::XmlSerializationReader_WriteCallbackInfo* GetCallbackInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCallbackInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XmlSerializationReader_WriteCallbackInfo*>(this, a0);
+    }
+    Il2CppObject* ReadReferencedElement(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadReferencedElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool ReadList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ReadReferencedElements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadReferencedElements", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadReferencingElement(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadReferencingElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadReferencingElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadReferencingElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadReferencingElement(Il2CppString* a0, Il2CppString* a1, bool a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadReferencingElement", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* ReadSerializable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSerializable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadTypedPrimitive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTypedPrimitive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadTypedPrimitive(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTypedPrimitive", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ReadXmlNode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadXmlNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadXmlDocument(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadXmlDocument", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ShrinkArray(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShrinkArray", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* ToXmlQualifiedName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToXmlQualifiedName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void UnknownAttribute(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnknownAttribute", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void UnknownElement(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnknownElement", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void UnknownNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnknownNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnknownNode(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnknownNode", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnUnknownNode(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUnknownNode", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void UnreferencedObject(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnreferencedObject", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlSerializationReader) == 0xd0, "sizeof(System_Xml_Serialization_XmlSerializationReader)");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, document) == 0x10, "System_Xml_Serialization_XmlSerializationReader.document");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, reader) == 0x18, "System_Xml_Serialization_XmlSerializationReader.reader");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, fixups) == 0x20, "System_Xml_Serialization_XmlSerializationReader.fixups");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, collFixups) == 0x28, "System_Xml_Serialization_XmlSerializationReader.collFixups");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, collItemFixups) == 0x30, "System_Xml_Serialization_XmlSerializationReader.collItemFixups");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, typesCallbacks) == 0x38, "System_Xml_Serialization_XmlSerializationReader.typesCallbacks");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, noIDTargets) == 0x40, "System_Xml_Serialization_XmlSerializationReader.noIDTargets");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, targets) == 0x48, "System_Xml_Serialization_XmlSerializationReader.targets");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, delayedListFixups) == 0x50, "System_Xml_Serialization_XmlSerializationReader.delayedListFixups");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, eventSource) == 0x58, "System_Xml_Serialization_XmlSerializationReader.eventSource");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, delayedFixupId) == 0x60, "System_Xml_Serialization_XmlSerializationReader.delayedFixupId");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, referencedObjects) == 0x68, "System_Xml_Serialization_XmlSerializationReader.referencedObjects");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, readCount) == 0x70, "System_Xml_Serialization_XmlSerializationReader.readCount");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, whileIterationCount) == 0x74, "System_Xml_Serialization_XmlSerializationReader.whileIterationCount");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, w3SchemaNS) == 0x78, "System_Xml_Serialization_XmlSerializationReader.w3SchemaNS");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, w3InstanceNS) == 0x80, "System_Xml_Serialization_XmlSerializationReader.w3InstanceNS");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, w3InstanceNS2000) == 0x88, "System_Xml_Serialization_XmlSerializationReader.w3InstanceNS2000");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, w3InstanceNS1999) == 0x90, "System_Xml_Serialization_XmlSerializationReader.w3InstanceNS1999");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, soapNS) == 0x98, "System_Xml_Serialization_XmlSerializationReader.soapNS");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, wsdlNS) == 0xa0, "System_Xml_Serialization_XmlSerializationReader.wsdlNS");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, nullX) == 0xa8, "System_Xml_Serialization_XmlSerializationReader.nullX");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, nil) == 0xb0, "System_Xml_Serialization_XmlSerializationReader.nil");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, typeX) == 0xb8, "System_Xml_Serialization_XmlSerializationReader.typeX");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, arrayType) == 0xc0, "System_Xml_Serialization_XmlSerializationReader.arrayType");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializationReader, arrayQName) == 0xc8, "System_Xml_Serialization_XmlSerializationReader.arrayQName");
 
 }  // namespace pha::game

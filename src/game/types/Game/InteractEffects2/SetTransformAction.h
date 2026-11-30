@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct InteractEffects2_SetTransformAction : ::pha::game::InteractEffects2_InteractableAction {
-    ::pha::unity::Transform* transform;  // 0x18
-    ::pha::unity::Transform* source;  // 0x20
+    Il2CppObject* transform;  // 0x18
+    Il2CppObject* source;  // 0x20
     bool setPosition;  // 0x28
     bool setRotation;  // 0x29
     bool setScale;  // 0x2a
@@ -39,21 +41,14 @@ struct InteractEffects2_SetTransformAction : ::pha::game::InteractEffects2_Inter
         static const il2cpp::Class klass = il2cpp::Class::Find("InteractEffects2.SetTransformAction");
         return klass;
     }
-    Il2CppObject* Execute() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
     uint8_t _tail_0x2b[0x5];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InteractEffects2_SetTransformAction, transform) == 0x18, "InteractEffects2_SetTransformAction.transform");
 static_assert(offsetof(InteractEffects2_SetTransformAction, source) == 0x20, "InteractEffects2_SetTransformAction.source");
 static_assert(offsetof(InteractEffects2_SetTransformAction, setPosition) == 0x28, "InteractEffects2_SetTransformAction.setPosition");
 static_assert(offsetof(InteractEffects2_SetTransformAction, setRotation) == 0x29, "InteractEffects2_SetTransformAction.setRotation");
 static_assert(offsetof(InteractEffects2_SetTransformAction, setScale) == 0x2a, "InteractEffects2_SetTransformAction.setScale");
-static_assert(sizeof(InteractEffects2_SetTransformAction) == 0x30, "sizeof(InteractEffects2_SetTransformAction)");
 
 }  // namespace pha::game

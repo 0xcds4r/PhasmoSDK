@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_X509Certificates_X509BasicConstraintsExtension : ::pha::game::System_Security_Cryptography_X509Certificates_X509Extension {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X509BasicConstraintsExtension : ::pha::game::System_Security_Cryptography_X509Certificates_X509Extension {
     bool _certificateAuthority;  // 0x28
     bool _hasPathLengthConstraint;  // 0x29
     uint8_t _pad_0x2a[0x2];
     int32_t _pathLengthConstraint;  // 0x2c
-    int32_t _status;  // 0x30
-    uint8_t _tail_0x34[0x4];
+    Il2CppObject* _status;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X509BasicConstraintsExtension");
+        return klass;
+    }
+    bool get_CertificateAuthority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CertificateAuthority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasPathLengthConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasPathLengthConstraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_PathLengthConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PathLengthConstraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Decode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t Encode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* ToString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509BasicConstraintsExtension) == 0x38, "sizeof(System_Security_Cryptography_X509Certificates_X509BasicConstraintsExtension)");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509BasicConstraintsExtension, _certificateAuthority) == 0x28, "System_Security_Cryptography_X509Certificates_X509BasicConstraintsExtension._certificateAuthority");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509BasicConstraintsExtension, _hasPathLengthConstraint) == 0x29, "System_Security_Cryptography_X509Certificates_X509BasicConstraintsExtension._hasPathLengthConstraint");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509BasicConstraintsExtension, _pathLengthConstraint) == 0x2c, "System_Security_Cryptography_X509Certificates_X509BasicConstraintsExtension._pathLengthConstraint");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509BasicConstraintsExtension, _status) == 0x30, "System_Security_Cryptography_X509Certificates_X509BasicConstraintsExtension._status");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Animations/AnimationPlayableOutput.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_AnimationOutputWeightProcessor_WeightInfo_;
-
-struct alignas(8) UnityEngine_Timeline_AnimationOutputWeightProcessor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Animations_AnimationPlayableOutput m_Output;  // 0x10
-    ::pha::game::System_Collections_Generic_List_AnimationOutputWeightProcessor_WeightInfo_* m_Mixers;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_AnimationOutputWeightProcessor : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Output;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* m_Mixers;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.AnimationOutputWeightProcessor");
+        return klass;
+    }
+    void FindMixers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindMixers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FindMixers(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindMixers", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Evaluate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Evaluate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_AnimationOutputWeightProcessor) == 0x28, "sizeof(UnityEngine_Timeline_AnimationOutputWeightProcessor)");
+static_assert(offsetof(UnityEngine_Timeline_AnimationOutputWeightProcessor, m_Output) == 0x10, "UnityEngine_Timeline_AnimationOutputWeightProcessor.m_Output");
+static_assert(offsetof(UnityEngine_Timeline_AnimationOutputWeightProcessor, m_Mixers) == 0x20, "UnityEngine_Timeline_AnimationOutputWeightProcessor.m_Mixers");
 
 }  // namespace pha::game

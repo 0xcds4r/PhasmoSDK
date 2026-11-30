@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/Door.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,15 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ClothDoor : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* clothDoor;  // 0x20
-    ::pha::unity::GameObject* staticDoor;  // 0x28
-    Il2CppArray<::pha::unity::Rigidbody*>* allJoints;  // 0x30
-    Il2CppArray<::pha::unity::Vector3*>* allJointsPos;  // 0x38
-    Il2CppArray<::pha::unity::Quaternion*>* allJointsRot;  // 0x40
+#pragma pack(push, 1)
+struct ClothDoor : ::pha::game::Door {
+    Il2CppObject* field_188;  // 0x188
+    Il2CppObject* field_190;  // 0x190
+    Il2CppObject* allJoints;  // 0x198
+    Il2CppObject* field_1a0;  // 0x1a0
+    float field_1a8;  // 0x1a8
+    uint8_t _pad_0x1ac[0x4];
+    Il2CppObject* allJointsPos;  // 0x1b0
+    Il2CppObject* allJointsRot;  // 0x1b8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ClothDoor");
         return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ToggleCloth(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleCloth", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LevelControllerOpenDoor(bool a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LevelControllerOpenDoor", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void NetworkedUngrabbedDoor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedUngrabbedDoor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -44,34 +79,50 @@ struct ClothDoor : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void InitJoints() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitJoints", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OpenDoor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenDoor", 0);
+    void OpenDoor(bool a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenDoor", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void UnGrabbedDoor(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbedDoor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NetworkedSyncCloseDoor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedSyncCloseDoor", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void CloseDoor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CloseDoor", 0);
+    void NetworkedGrabbedDoor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedGrabbedDoor", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(ClothDoor, clothDoor) == 0x20, "ClothDoor.clothDoor");
-static_assert(offsetof(ClothDoor, staticDoor) == 0x28, "ClothDoor.staticDoor");
-static_assert(offsetof(ClothDoor, allJoints) == 0x30, "ClothDoor.allJoints");
-static_assert(offsetof(ClothDoor, allJointsPos) == 0x38, "ClothDoor.allJointsPos");
-static_assert(offsetof(ClothDoor, allJointsRot) == 0x40, "ClothDoor.allJointsRot");
-static_assert(sizeof(ClothDoor) == 0x48, "sizeof(ClothDoor)");
+static_assert(offsetof(ClothDoor, field_188) == 0x188, "ClothDoor.field_188");
+static_assert(offsetof(ClothDoor, field_190) == 0x190, "ClothDoor.field_190");
+static_assert(offsetof(ClothDoor, allJoints) == 0x198, "ClothDoor.allJoints");
+static_assert(offsetof(ClothDoor, field_1a0) == 0x1a0, "ClothDoor.field_1a0");
+static_assert(offsetof(ClothDoor, field_1a8) == 0x1a8, "ClothDoor.field_1a8");
+static_assert(offsetof(ClothDoor, allJointsPos) == 0x1b0, "ClothDoor.allJointsPos");
+static_assert(offsetof(ClothDoor, allJointsRot) == 0x1b8, "ClothDoor.allJointsRot");
 
 }  // namespace pha::game

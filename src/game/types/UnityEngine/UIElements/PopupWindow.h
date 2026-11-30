@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_PopupWindow : ::pha::game::UnityEngine_UIElements_TextElement {
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_ContentContainer;  // 0x4a0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_PopupWindow : ::pha::game::UnityEngine_UIElements_TextElement {
+    Il2CppObject* m_ContentContainer;  // 0x5a8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.PopupWindow");
+        return klass;
+    }
+    Il2CppObject* get_contentContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_PopupWindow) == 0x4a8, "sizeof(UnityEngine_UIElements_PopupWindow)");
+static_assert(offsetof(UnityEngine_UIElements_PopupWindow, m_ContentContainer) == 0x5a8, "UnityEngine_UIElements_PopupWindow.m_ContentContainer");
 
 }  // namespace pha::game

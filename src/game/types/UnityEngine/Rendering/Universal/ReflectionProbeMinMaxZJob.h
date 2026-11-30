@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/Universal/Fixed2_float4x4_.h"
-#include "game/types/Unity/Collections/NativeArray_VisibleReflectionProbe_.h"
-#include "game/types/Unity/Collections/NativeArray_float2_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,12 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_ReflectionProbeMinMaxZJob : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_Universal_Fixed2_float4x4_ worldToViews;  // 0x10
-    ::pha::game::Unity_Collections_NativeArray_VisibleReflectionProbe_ reflectionProbes;  // 0x90
-    ::pha::game::Unity_Collections_NativeArray_float2_ minMaxZs;  // 0xa0
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ReflectionProbeMinMaxZJob {
+    Il2CppObject* worldToViews;  // 0x0
+    uint8_t _pad_0x8[0x78];
+    Il2CppObject* reflectionProbes;  // 0x80
+    uint8_t _pad_0x88[0x8];
+    Il2CppObject* minMaxZs;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ReflectionProbeMinMaxZJob");
+        return klass;
+    }
+    void Execute(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ReflectionProbeMinMaxZJob) == 0xb0, "sizeof(UnityEngine_Rendering_Universal_ReflectionProbeMinMaxZJob)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeMinMaxZJob, worldToViews) == 0x0, "UnityEngine_Rendering_Universal_ReflectionProbeMinMaxZJob.worldToViews");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeMinMaxZJob, reflectionProbes) == 0x80, "UnityEngine_Rendering_Universal_ReflectionProbeMinMaxZJob.reflectionProbes");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeMinMaxZJob, minMaxZs) == 0x90, "UnityEngine_Rendering_Universal_ReflectionProbeMinMaxZJob.minMaxZs");
 
 }  // namespace pha::game

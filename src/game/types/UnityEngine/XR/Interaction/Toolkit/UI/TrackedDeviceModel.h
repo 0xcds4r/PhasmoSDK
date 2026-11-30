@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EventSystems/RaycastResult.h"
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/UI/TrackedDeviceModel/ImplementationData.h"
+#include "game/types/TrackedDeviceModel/ImplementationData.h"
 
 namespace pha::game {
 
@@ -30,34 +30,350 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Vector3_;
-struct System_Func_Vector3_;
-
+#pragma pack(push, 1)
 struct UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel_ImplementationData m_ImplementationData;  // 0x0
-    int32_t _pointerId_k__BackingField;  // 0xa0
+    ::pha::game::TrackedDeviceModel_ImplementationData m_ImplementationData;  // 0x0
+    uint8_t _pad_0x50[0x54];
     bool m_SelectDown;  // 0xa4
-    uint8_t _pad_0xa5[0x3];
-    int32_t _selectDelta_k__BackingField;  // 0xa8
-    bool _changedThisFrame_k__BackingField;  // 0xac
-    uint8_t _pad_0xad[0x3];
-    ::pha::unity::Vector3 m_Position;  // 0xb0
-    uint8_t _pad_0xbc[0x4];
-    ::pha::game::System_Func_Vector3_* m_PositionProvider;  // 0xc0
-    ::pha::unity::Quaternion m_Orientation;  // 0xc8
-    ::pha::game::System_Collections_Generic_List_Vector3_* m_RaycastPoints;  // 0xd8
-    ::pha::game::UnityEngine_EventSystems_RaycastResult _currentRaycast_k__BackingField;  // 0xe0
-    int32_t _currentRaycastEndpointIndex_k__BackingField;  // 0x130
-    ::pha::unity::LayerMask m_RaycastLayerMask;  // 0x134
-    ::pha::unity::Vector2 m_ScrollDelta;  // 0x138
+    bool m_ClickOnDown;  // 0xa5
+    uint8_t _pad_0xa6[0xa];
+    Il2CppObject* m_Position;  // 0xb0
+    uint8_t _pad_0xb8[0x8];
+    Il2CppObject* m_PositionProvider;  // 0xc0
+    Il2CppObject* m_Orientation;  // 0xc8
+    uint8_t _pad_0xd0[0x8];
+    Il2CppObject* m_RaycastPoints;  // 0xd8
+    uint8_t _pad_0xe0[0x54];
+    Il2CppObject* m_RaycastLayerMask;  // 0x134
+    Il2CppObject* m_ScrollDelta() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x138, sizeof(value)); return value; }
+    uint8_t _pad_0x13c[0x4];
     float m_PokeDepth;  // 0x140
-    int32_t m_InteractionType;  // 0x144
-    ::pha::unity::GameObject* _selectableObject_k__BackingField;  // 0x148
-    bool _isScrollable_k__BackingField;  // 0x150
-    uint8_t _pad_0x151[0x3];
-    float m_MaxRaycastDistance;  // 0x154
+    Il2CppObject* m_InteractionType;  // 0x144
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.TrackedDeviceModel");
+        return klass;
+    }
+    ::pha::game::TrackedDeviceModel_ImplementationData get_implementationData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_implementationData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TrackedDeviceModel_ImplementationData>(this);
+    }
+    int32_t get_pointerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_select() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_select", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_select(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_select", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_clickOnDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clickOnDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_clickOnDown(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clickOnDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectDelta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_changedThisFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_changedThisFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_changedThisFrame(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_changedThisFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_positionProvider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_positionProvider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_positionProvider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_positionProvider", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_orientation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_orientation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_orientation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_orientation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_raycastPoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_raycastPoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_raycastPoints(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_raycastPoints", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_currentRaycast() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentRaycast", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_currentRaycast(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentRaycast", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_currentRaycastEndpointIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentRaycastEndpointIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_currentRaycastEndpointIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentRaycastEndpointIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_raycastLayerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_raycastLayerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_raycastLayerMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_raycastLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_scrollDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scrollDelta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_pokeDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pokeDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_pokeDepth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pokeDepth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_interactionType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_interactionType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactionType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_interactor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_interactor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdatePokeSelectState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePokeSelectState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_selectableObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectableObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectableObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectableObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isScrollable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isScrollable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isScrollable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isScrollable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_invalid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_invalid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Reset(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFrameFinished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFrameFinished", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CopyTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_maxRaycastDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxRaycastDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxRaycastDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxRaycastDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x14c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel) == 0x158, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel, m_ImplementationData) == 0x0, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel.m_ImplementationData");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel, m_SelectDown) == 0xa4, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel.m_SelectDown");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel, m_ClickOnDown) == 0xa5, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel.m_ClickOnDown");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel, m_Position) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel.m_Position");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel, m_PositionProvider) == 0xc0, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel.m_PositionProvider");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel, m_Orientation) == 0xc8, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel.m_Orientation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel, m_RaycastPoints) == 0xd8, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel.m_RaycastPoints");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel, m_RaycastLayerMask) == 0x134, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel.m_RaycastLayerMask");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel, m_PokeDepth) == 0x140, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel.m_PokeDepth");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel, m_InteractionType) == 0x144, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel.m_InteractionType");
 
 }  // namespace pha::game

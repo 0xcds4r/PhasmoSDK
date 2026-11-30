@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_CultureInfo;
-
-struct alignas(8) System_Resources_ResourceFallbackManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Globalization_CultureInfo* m_startingCulture;  // 0x10
-    ::pha::game::System_Globalization_CultureInfo* m_neutralResourcesCulture;  // 0x18
+#pragma pack(push, 1)
+struct System_Resources_ResourceFallbackManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_startingCulture;  // 0x10
+    Il2CppObject* m_neutralResourcesCulture;  // 0x18
     bool m_useParents;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Resources.ResourceFallbackManager");
+        return klass;
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Resources_ResourceFallbackManager) == 0x28, "sizeof(System_Resources_ResourceFallbackManager)");
+static_assert(offsetof(System_Resources_ResourceFallbackManager, m_startingCulture) == 0x10, "System_Resources_ResourceFallbackManager.m_startingCulture");
+static_assert(offsetof(System_Resources_ResourceFallbackManager, m_neutralResourcesCulture) == 0x18, "System_Resources_ResourceFallbackManager.m_neutralResourcesCulture");
+static_assert(offsetof(System_Resources_ResourceFallbackManager, m_useParents) == 0x20, "System_Resources_ResourceFallbackManager.m_useParents");
 
 }  // namespace pha::game

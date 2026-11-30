@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,32 +28,211 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataTable;
-struct System_Data_ExpressionNode;
-struct System_Data_OperatorInfo;
-
-struct alignas(8) System_Data_ExpressionParser : ::pha::il2cpp::Il2CppObject {
-    uint16_t _escape;  // 0x10
-    uint16_t _decimalSeparator;  // 0x12
-    uint16_t _listSeparator;  // 0x14
-    uint16_t _exponentL;  // 0x16
-    uint16_t _exponentU;  // 0x18
+#pragma pack(push, 1)
+struct System_Data_ExpressionParser : ::pha::il2cpp::Il2CppObject {
+    char16_t _escape;  // 0x10
+    char16_t _decimalSeparator;  // 0x12
+    char16_t _listSeparator;  // 0x14
+    char16_t _exponentL;  // 0x16
+    char16_t _exponentU;  // 0x18
     uint8_t _pad_0x1a[0x6];
-    Il2CppArray<char16_t>* _text;  // 0x20
+    char16_t _text;  // 0x20
+    uint8_t _pad_0x22[0x6];
     int32_t _pos;  // 0x28
     int32_t _start;  // 0x2c
-    int32_t _token;  // 0x30
-    int32_t _op;  // 0x34
-    Il2CppArray<::pha::game::System_Data_OperatorInfo*>* _ops;  // 0x38
+    Il2CppObject* _token;  // 0x30
+    int32_t _op() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    Il2CppObject* _ops;  // 0x38
     int32_t _topOperator;  // 0x40
     int32_t _topNode;  // 0x44
-    ::pha::game::System_Data_DataTable* _table;  // 0x48
-    Il2CppArray<::pha::game::System_Data_ExpressionNode*>* _nodeStack;  // 0x50
+    Il2CppObject* _table;  // 0x48
+    Il2CppObject* _nodeStack;  // 0x50
     int32_t _prevOperand;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::game::System_Data_ExpressionNode* _expression;  // 0x60
+    Il2CppObject* _expression;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.ExpressionParser");
+        return klass;
+    }
+    void LoadExpression(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartScan() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartScan", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Parse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ParseAggregateArgument(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseAggregateArgument", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* NodePop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NodePop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* NodePeek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NodePeek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void NodePush(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NodePush", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BuildExpression(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildExpression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckToken(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Scan() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Scan", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ScanNumeric() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanNumeric", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScanName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanName", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScanName(char16_t a0, char16_t a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanName", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ScanDate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanDate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScanBinaryConstant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanBinaryConstant", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScanReserved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanReserved", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScanString(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ScanToken(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ScanWhite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanWhite", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsWhiteSpace(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWhiteSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsAlphaNumeric(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAlphaNumeric", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsDigit(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsAlpha(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAlpha", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_ExpressionParser) == 0x68, "sizeof(System_Data_ExpressionParser)");
+static_assert(offsetof(System_Data_ExpressionParser, _escape) == 0x10, "System_Data_ExpressionParser._escape");
+static_assert(offsetof(System_Data_ExpressionParser, _decimalSeparator) == 0x12, "System_Data_ExpressionParser._decimalSeparator");
+static_assert(offsetof(System_Data_ExpressionParser, _listSeparator) == 0x14, "System_Data_ExpressionParser._listSeparator");
+static_assert(offsetof(System_Data_ExpressionParser, _exponentL) == 0x16, "System_Data_ExpressionParser._exponentL");
+static_assert(offsetof(System_Data_ExpressionParser, _exponentU) == 0x18, "System_Data_ExpressionParser._exponentU");
+static_assert(offsetof(System_Data_ExpressionParser, _text) == 0x20, "System_Data_ExpressionParser._text");
+static_assert(offsetof(System_Data_ExpressionParser, _pos) == 0x28, "System_Data_ExpressionParser._pos");
+static_assert(offsetof(System_Data_ExpressionParser, _start) == 0x2c, "System_Data_ExpressionParser._start");
+static_assert(offsetof(System_Data_ExpressionParser, _token) == 0x30, "System_Data_ExpressionParser._token");
+static_assert(offsetof(System_Data_ExpressionParser, _ops) == 0x38, "System_Data_ExpressionParser._ops");
+static_assert(offsetof(System_Data_ExpressionParser, _topOperator) == 0x40, "System_Data_ExpressionParser._topOperator");
+static_assert(offsetof(System_Data_ExpressionParser, _topNode) == 0x44, "System_Data_ExpressionParser._topNode");
+static_assert(offsetof(System_Data_ExpressionParser, _table) == 0x48, "System_Data_ExpressionParser._table");
+static_assert(offsetof(System_Data_ExpressionParser, _nodeStack) == 0x50, "System_Data_ExpressionParser._nodeStack");
+static_assert(offsetof(System_Data_ExpressionParser, _prevOperand) == 0x58, "System_Data_ExpressionParser._prevOperand");
+static_assert(offsetof(System_Data_ExpressionParser, _expression) == 0x60, "System_Data_ExpressionParser._expression");
 
 }  // namespace pha::game

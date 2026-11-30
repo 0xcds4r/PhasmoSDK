@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Random;
-struct System_Threading_ThreadPoolWorkQueue;
-struct System_Threading_ThreadPoolWorkQueue_WorkStealingQueue;
+struct ThreadPoolWorkQueue_WorkStealingQueue;
 
-struct alignas(8) System_Threading_ThreadPoolWorkQueueThreadLocals : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_ThreadPoolWorkQueue* workQueue;  // 0x10
-    ::pha::game::System_Threading_ThreadPoolWorkQueue_WorkStealingQueue* workStealingQueue;  // 0x18
-    ::pha::game::System_Random* random;  // 0x20
+#pragma pack(push, 1)
+struct System_Threading_ThreadPoolWorkQueueThreadLocals : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* workQueue;  // 0x10
+    ::pha::game::ThreadPoolWorkQueue_WorkStealingQueue* workStealingQueue;  // 0x18
+    Il2CppObject* random;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.ThreadPoolWorkQueueThreadLocals");
+        return klass;
+    }
+    void CleanUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanUp", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_ThreadPoolWorkQueueThreadLocals) == 0x28, "sizeof(System_Threading_ThreadPoolWorkQueueThreadLocals)");
+static_assert(offsetof(System_Threading_ThreadPoolWorkQueueThreadLocals, workQueue) == 0x10, "System_Threading_ThreadPoolWorkQueueThreadLocals.workQueue");
+static_assert(offsetof(System_Threading_ThreadPoolWorkQueueThreadLocals, workStealingQueue) == 0x18, "System_Threading_ThreadPoolWorkQueueThreadLocals.workStealingQueue");
+static_assert(offsetof(System_Threading_ThreadPoolWorkQueueThreadLocals, random) == 0x20, "System_Threading_ThreadPoolWorkQueueThreadLocals.random");
 
 }  // namespace pha::game

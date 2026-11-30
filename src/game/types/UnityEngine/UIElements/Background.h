@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,162 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RenderTexture;
-struct UnityEngine_Sprite;
-struct UnityEngine_Texture2D;
-struct UnityEngine_UIElements_VectorImage;
-
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_Background {
-    ::pha::game::UnityEngine_Texture2D* m_Texture;  // 0x0
-    ::pha::game::UnityEngine_Sprite* m_Sprite;  // 0x8
-    ::pha::game::UnityEngine_RenderTexture* m_RenderTexture;  // 0x10
-    ::pha::game::UnityEngine_UIElements_VectorImage* m_VectorImage;  // 0x18
+    Il2CppObject* m_Texture;  // 0x0
+    Il2CppObject* m_Sprite;  // 0x8
+    Il2CppObject* m_RenderTexture;  // 0x10
+    Il2CppObject* m_VectorImage;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Background");
+        return klass;
+    }
+    Il2CppObject* get_texture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_texture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_texture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_texture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_renderTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_renderTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderTexture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_vectorImage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vectorImage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_vectorImage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vectorImage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* FromTexture2D(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromTexture2D", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromRenderTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromRenderTexture", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromSprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromSprite", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromVectorImage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromVectorImage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Background) == 0x20, "sizeof(UnityEngine_UIElements_Background)");
+static_assert(offsetof(UnityEngine_UIElements_Background, m_Texture) == 0x0, "UnityEngine_UIElements_Background.m_Texture");
+static_assert(offsetof(UnityEngine_UIElements_Background, m_Sprite) == 0x8, "UnityEngine_UIElements_Background.m_Sprite");
+static_assert(offsetof(UnityEngine_UIElements_Background, m_RenderTexture) == 0x10, "UnityEngine_UIElements_Background.m_RenderTexture");
+static_assert(offsetof(UnityEngine_UIElements_Background, m_VectorImage) == 0x18, "UnityEngine_UIElements_Background.m_VectorImage");
 
 }  // namespace pha::game

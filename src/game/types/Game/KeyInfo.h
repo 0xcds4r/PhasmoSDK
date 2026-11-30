@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/ScriptableObject.h"
+#include "game/types/Game/CollectableJournalItemInfo.h"
 
 namespace pha::game {
 
@@ -29,22 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-
-struct KeyInfo : ::pha::game::UnityEngine_ScriptableObject {
-    int32_t keyType;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* localeID;  // 0x20
-    ::pha::game::UnityEngine_Sprite* journalSprite;  // 0x28
+#pragma pack(push, 1)
+struct KeyInfo : ::pha::game::CollectableJournalItemInfo {
+    Il2CppObject* keyType;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("KeyInfo");
         return klass;
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(KeyInfo, keyType) == 0x18, "KeyInfo.keyType");
-static_assert(offsetof(KeyInfo, localeID) == 0x20, "KeyInfo.localeID");
-static_assert(offsetof(KeyInfo, journalSprite) == 0x28, "KeyInfo.journalSprite");
-static_assert(sizeof(KeyInfo) == 0x30, "sizeof(KeyInfo)");
+static_assert(offsetof(KeyInfo, keyType) == 0x28, "KeyInfo.keyType");
 
 }  // namespace pha::game

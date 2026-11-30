@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Leaderboards_RateLimiter : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_RateLimiter : ::pha::il2cpp::Il2CppObject {
     float m_rateLimitUntilUnscaledTime;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.RateLimiter");
+        return klass;
+    }
+    bool get_RateLimited() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RateLimited", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_RetryAfter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RetryAfter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool IsRateLimitException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRateLimitException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ProcessRateLimit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessRateLimit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_RateLimiter) == 0x18, "sizeof(Unity_Services_Leaderboards_RateLimiter)");
+static_assert(offsetof(Unity_Services_Leaderboards_RateLimiter, m_rateLimitUntilUnscaledTime) == 0x10, "Unity_Services_Leaderboards_RateLimiter.m_rateLimitUntilUnscaledTime");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LIV_SDK_Unity_SDKResolution {
     int32_t width;  // 0x0
     int32_t height;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKResolution");
+        return klass;
+    }
+    static Il2CppObject* get_zero() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_zero", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKResolution) == 0x8, "sizeof(LIV_SDK_Unity_SDKResolution)");
+static_assert(offsetof(LIV_SDK_Unity_SDKResolution, width) == 0x0, "LIV_SDK_Unity_SDKResolution.width");
+static_assert(offsetof(LIV_SDK_Unity_SDKResolution, height) == 0x4, "LIV_SDK_Unity_SDKResolution.height");
 
 }  // namespace pha::game

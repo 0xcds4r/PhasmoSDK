@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_Clickable;
-
-struct alignas(8) UnityEngine_UIElements_Button : ::pha::game::UnityEngine_UIElements_TextElement {
-    ::pha::game::UnityEngine_UIElements_Clickable* m_Clickable;  // 0x4a0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Button : ::pha::game::UnityEngine_UIElements_TextElement {
+    Il2CppObject* m_Clickable;  // 0x5a8
+    Il2CppObject* m_TextElement;  // 0x5b0
+    Il2CppObject* m_ImageElement;  // 0x5b8
+    Il2CppObject* m_IconImage;  // 0x5c0
+    uint8_t _pad_0x5c8[0x18];
+    Il2CppString* m_Text;  // 0x5e0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Button");
+        return klass;
+    }
+    Il2CppObject* get_clickable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clickable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_clickable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clickable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_iconImage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_iconImage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_iconImage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_iconImage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnNavigationSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNavigationSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* DoMeasure(float a0, ::pha::game::VisualElement_MeasureMode a1, float a2, ::pha::game::VisualElement_MeasureMode a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoMeasure", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void UpdateButtonHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateButtonHierarchy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetButtonHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetButtonHierarchy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Button) == 0x4a8, "sizeof(UnityEngine_UIElements_Button)");
+static_assert(offsetof(UnityEngine_UIElements_Button, m_Clickable) == 0x5a8, "UnityEngine_UIElements_Button.m_Clickable");
+static_assert(offsetof(UnityEngine_UIElements_Button, m_TextElement) == 0x5b0, "UnityEngine_UIElements_Button.m_TextElement");
+static_assert(offsetof(UnityEngine_UIElements_Button, m_ImageElement) == 0x5b8, "UnityEngine_UIElements_Button.m_ImageElement");
+static_assert(offsetof(UnityEngine_UIElements_Button, m_IconImage) == 0x5c0, "UnityEngine_UIElements_Button.m_IconImage");
+static_assert(offsetof(UnityEngine_UIElements_Button, m_Text) == 0x5e0, "UnityEngine_UIElements_Button.m_Text");
 
 }  // namespace pha::game

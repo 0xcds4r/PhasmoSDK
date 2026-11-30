@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,249 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__ValueTuple_Vector4__Vector2Int__;
-struct System_Collections_Generic_Dictionary_int__int_;
-struct UnityEngine_Rendering_AtlasAllocator;
-struct UnityEngine_Rendering_RTHandle;
-
-struct alignas(8) UnityEngine_Rendering_Texture2DAtlas : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_AtlasTexture;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Texture2DAtlas : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_AtlasTexture;  // 0x10
     int32_t m_Width;  // 0x18
     int32_t m_Height;  // 0x1c
-    int32_t m_Format;  // 0x20
-    bool m_UseMipMaps;  // 0x24
-    bool m_IsAtlasTextureOwner;  // 0x25
-    uint8_t _pad_0x26[0x2];
-    ::pha::game::UnityEngine_Rendering_AtlasAllocator* m_AtlasAllocator;  // 0x28
-    ::pha::game::System_Collections_Generic_Dictionary_int__ValueTuple_Vector4__Vector2Int__* m_AllocationCache;  // 0x30
-    ::pha::game::System_Collections_Generic_Dictionary_int__int_* m_IsGPUTextureUpToDate;  // 0x38
-    ::pha::game::System_Collections_Generic_Dictionary_int__int_* m_TextureHashes;  // 0x40
+    Il2CppObject* m_Format;  // 0x20
+    bool m_UseMipMaps() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    bool m_IsAtlasTextureOwner() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x25, sizeof(value)); return value; }
+    Il2CppObject* m_AtlasAllocator;  // 0x28
+    Il2CppObject* m_AllocationCache;  // 0x30
+    Il2CppObject* m_IsGPUTextureUpToDate;  // 0x38
+    Il2CppObject* m_TextureHashes;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Texture2DAtlas");
+        return klass;
+    }
+    static int32_t get_maxMipLevelPadding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxMipLevelPadding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    Il2CppObject* get_AtlasTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AtlasTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetAllocator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetAllocator", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetTextureMipmapCount(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextureMipmapCount", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    bool Is2D(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Is2D", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsSingleChannelBlit(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSingleChannelBlit", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Blit2DTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, ::pha::game::Texture2DAtlas_BlitType a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit2DTexture", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void MarkGPUTextureValid(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkGPUTextureValid", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void MarkGPUTextureInvalid(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkGPUTextureInvalid", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BlitTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlitTexture", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void BlitOctahedralTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlitOctahedralTexture", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void BlitCubeTexture2D(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlitCubeTexture2D", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    bool AllocateTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateTexture", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
+    bool AllocateTextureWithoutBlit(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AllocateTextureWithoutBlit", {"UnityEngine.Texture", "System.Int32", "System.Int32", "UnityEngine.Vector4"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool AllocateTextureWithoutBlit(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AllocateTextureWithoutBlit", {"System.Int32", "System.Int32", "System.Int32", "UnityEngine.Vector4"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    int32_t GetTextureHash(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextureHash", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetTextureID(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextureID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetTextureID(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextureID", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    bool IsCached(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCached", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool IsCached(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsCached", {"UnityEngine.Vector4", "UnityEngine.Texture"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsCached(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsCached", {"UnityEngine.Vector4", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetCachedTextureSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedTextureSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool NeedsUpdate(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NeedsUpdate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool NeedsUpdate(int32_t a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("NeedsUpdate", {"System.Int32", "System.Int32", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool NeedsUpdate(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("NeedsUpdate", {"UnityEngine.Texture", "UnityEngine.Texture", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool AddTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTexture", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool UpdateTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTexture", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    bool UpdateTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTexture", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    bool EnsureTextureSlot(bool a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureTextureSlot", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Texture2DAtlas) == 0x48, "sizeof(UnityEngine_Rendering_Texture2DAtlas)");
+static_assert(offsetof(UnityEngine_Rendering_Texture2DAtlas, m_AtlasTexture) == 0x10, "UnityEngine_Rendering_Texture2DAtlas.m_AtlasTexture");
+static_assert(offsetof(UnityEngine_Rendering_Texture2DAtlas, m_Width) == 0x18, "UnityEngine_Rendering_Texture2DAtlas.m_Width");
+static_assert(offsetof(UnityEngine_Rendering_Texture2DAtlas, m_Height) == 0x1c, "UnityEngine_Rendering_Texture2DAtlas.m_Height");
+static_assert(offsetof(UnityEngine_Rendering_Texture2DAtlas, m_Format) == 0x20, "UnityEngine_Rendering_Texture2DAtlas.m_Format");
+static_assert(offsetof(UnityEngine_Rendering_Texture2DAtlas, m_AtlasAllocator) == 0x28, "UnityEngine_Rendering_Texture2DAtlas.m_AtlasAllocator");
+static_assert(offsetof(UnityEngine_Rendering_Texture2DAtlas, m_AllocationCache) == 0x30, "UnityEngine_Rendering_Texture2DAtlas.m_AllocationCache");
+static_assert(offsetof(UnityEngine_Rendering_Texture2DAtlas, m_IsGPUTextureUpToDate) == 0x38, "UnityEngine_Rendering_Texture2DAtlas.m_IsGPUTextureUpToDate");
+static_assert(offsetof(UnityEngine_Rendering_Texture2DAtlas, m_TextureHashes) == 0x40, "UnityEngine_Rendering_Texture2DAtlas.m_TextureHashes");
 
 }  // namespace pha::game

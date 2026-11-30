@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,142 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_ByteArraySlicePool;
-
-struct alignas(8) ExitGames_Client_Photon_IProtocol : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::ExitGames_Client_Photon_ByteArraySlicePool* ByteArraySlicePool;  // 0x10
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_IProtocol : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* ByteArraySlicePool;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.IProtocol");
+        return klass;
+    }
+    Il2CppString* get_ProtocolType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProtocolType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t get_VersionBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VersionBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void Serialize(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeShort(Il2CppObject* a0, int16_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeShort", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeString(Il2CppObject* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeString", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeEventData(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeEventData", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeOperationResponse(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeOperationResponse", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* Deserialize(Il2CppObject* a0, uint8_t a1, ::pha::game::IProtocol_DeserializationFlags a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deserialize", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    int16_t DeserializeShort(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeShort", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int16_t>(this, a0);
+    }
+    uint8_t DeserializeByte(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeByte", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    Il2CppObject* DeserializeEventData(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::IProtocol_DeserializationFlags a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeEventData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* DeserializeOperationRequest(Il2CppObject* a0, ::pha::game::IProtocol_DeserializationFlags a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeOperationRequest", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* DeserializeOperationResponse(Il2CppObject* a0, ::pha::game::IProtocol_DeserializationFlags a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeOperationResponse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* DeserializeDisconnectMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeDisconnectMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t Serialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    Il2CppObject* Deserialize(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Deserialize", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* DeserializeMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SerializeMessage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeMessage", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_IProtocol) == 0x18, "sizeof(ExitGames_Client_Photon_IProtocol)");
+static_assert(offsetof(ExitGames_Client_Photon_IProtocol, ByteArraySlicePool) == 0x10, "ExitGames_Client_Photon_IProtocol.ByteArraySlicePool");
 
 }  // namespace pha::game

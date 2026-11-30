@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,136 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Console : ::pha::il2cpp::Il2CppObject {
-};
+struct Stream;
 
-static_assert(sizeof(System_Console) == 0x10, "sizeof(System_Console)");
+#pragma pack(push, 1)
+struct System_Console : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Console");
+        return klass;
+    }
+    static void SetupStreams(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupStreams", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_Error() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Error", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Out() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Out", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static ::pha::game::Stream* Open(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Open", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Stream*>(a0, a1, a2);
+    }
+    static ::pha::game::Stream* OpenStandardError(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenStandardError", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Stream*>(a0);
+    }
+    static ::pha::game::Stream* OpenStandardInput(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenStandardInput", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Stream*>(a0);
+    }
+    static ::pha::game::Stream* OpenStandardOutput(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenStandardOutput", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Stream*>(a0);
+    }
+    static void SetError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetError", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetOut(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOut", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WriteLine(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteLine", {"System.Object"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WriteLine(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteLine", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WriteLine(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLine", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_InputEncoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InputEncoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_OutputEncoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OutputEncoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ReadKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ReadKey(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void DoConsoleCancelEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoConsoleCancelEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

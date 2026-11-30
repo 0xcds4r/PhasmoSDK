@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,155 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_TrackedDeviceRaycaster_RaycastHitData_;
-struct UnityEngine_Canvas;
-
-struct alignas(8) UnityEngine_InputSystem_UI_TrackedDeviceRaycaster : ::pha::game::UnityEngine_EventSystems_BaseRaycaster {
-    ::pha::game::System_Collections_Generic_List_TrackedDeviceRaycaster_RaycastHitData_* m_RaycastResultsCache;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_UI_TrackedDeviceRaycaster : ::pha::game::UnityEngine_EventSystems_BaseRaycaster {
+    Il2CppObject* m_RaycastResultsCache;  // 0x28
     bool m_IgnoreReversedGraphics;  // 0x30
     bool m_CheckFor2DOcclusion;  // 0x31
     bool m_CheckFor3DOcclusion;  // 0x32
     uint8_t _pad_0x33[0x1];
     float m_MaxDistance;  // 0x34
-    ::pha::unity::LayerMask m_BlockingMask;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_Canvas* m_Canvas;  // 0x40
+    Il2CppObject* m_BlockingMask;  // 0x38
+    Il2CppObject* m_Canvas;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.UI.TrackedDeviceRaycaster");
+        return klass;
+    }
+    Il2CppObject* get_eventCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_blockingMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blockingMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_blockingMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_blockingMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_checkFor3DOcclusion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_checkFor3DOcclusion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_checkFor3DOcclusion(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_checkFor3DOcclusion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_checkFor2DOcclusion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_checkFor2DOcclusion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_checkFor2DOcclusion(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_checkFor2DOcclusion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ignoreReversedGraphics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreReversedGraphics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreReversedGraphics(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreReversedGraphics", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_maxDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Raycast(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PerformRaycast(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformRaycast", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SortedRaycastGraphics(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortedRaycastGraphics", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static bool RayIntersectsRectTransform(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RayIntersectsRectTransform", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    Il2CppObject* get_canvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canvas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_UI_TrackedDeviceRaycaster) == 0x48, "sizeof(UnityEngine_InputSystem_UI_TrackedDeviceRaycaster)");
+static_assert(offsetof(UnityEngine_InputSystem_UI_TrackedDeviceRaycaster, m_RaycastResultsCache) == 0x28, "UnityEngine_InputSystem_UI_TrackedDeviceRaycaster.m_RaycastResultsCache");
+static_assert(offsetof(UnityEngine_InputSystem_UI_TrackedDeviceRaycaster, m_IgnoreReversedGraphics) == 0x30, "UnityEngine_InputSystem_UI_TrackedDeviceRaycaster.m_IgnoreReversedGraphics");
+static_assert(offsetof(UnityEngine_InputSystem_UI_TrackedDeviceRaycaster, m_CheckFor2DOcclusion) == 0x31, "UnityEngine_InputSystem_UI_TrackedDeviceRaycaster.m_CheckFor2DOcclusion");
+static_assert(offsetof(UnityEngine_InputSystem_UI_TrackedDeviceRaycaster, m_CheckFor3DOcclusion) == 0x32, "UnityEngine_InputSystem_UI_TrackedDeviceRaycaster.m_CheckFor3DOcclusion");
+static_assert(offsetof(UnityEngine_InputSystem_UI_TrackedDeviceRaycaster, m_MaxDistance) == 0x34, "UnityEngine_InputSystem_UI_TrackedDeviceRaycaster.m_MaxDistance");
+static_assert(offsetof(UnityEngine_InputSystem_UI_TrackedDeviceRaycaster, m_BlockingMask) == 0x38, "UnityEngine_InputSystem_UI_TrackedDeviceRaycaster.m_BlockingMask");
+static_assert(offsetof(UnityEngine_InputSystem_UI_TrackedDeviceRaycaster, m_Canvas) == 0x40, "UnityEngine_InputSystem_UI_TrackedDeviceRaycaster.m_Canvas");
 
 }  // namespace pha::game

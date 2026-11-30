@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,122 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataSet;
-struct System_Xml_XmlElement;
+struct XDRSchema_NameType;
 
-struct alignas(8) System_Data_XDRSchema : ::pha::game::System_Data_XMLSchema {
-    ::pha::il2cpp::Il2CppString* _schemaName;  // 0x10
-    ::pha::il2cpp::Il2CppString* _schemaUri;  // 0x18
-    ::pha::game::System_Xml_XmlElement* _schemaRoot;  // 0x20
-    ::pha::game::System_Data_DataSet* __ds;  // 0x28
+#pragma pack(push, 1)
+struct System_Data_XDRSchema : ::pha::game::System_Data_XMLSchema {
+    Il2CppString* _schemaName;  // 0x10
+    Il2CppString* _schemaUri;  // 0x18
+    Il2CppObject* _schemaRoot;  // 0x20
+    Il2CppObject* _ds;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.XDRSchema");
+        return klass;
+    }
+    void LoadSchema(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadSchema", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* FindTypeNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTypeNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsTextOnlyContent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTextOnlyContent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsXDRField(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsXDRField", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* HandleTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleTable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static ::pha::game::XDRSchema_NameType* FindNameType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNameType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::XDRSchema_NameType*>(a0);
+    }
+    Il2CppObject* ParseDataType(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseDataType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppString* GetInstanceName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstanceName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void HandleColumn(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleColumn", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetMinMax(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMinMax", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void GetMinMax(Il2CppObject* a0, bool a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMinMax", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void HandleTypeNode(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleTypeNode", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* InstantiateTable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantiateTable", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* InstantiateSimpleTable(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantiateSimpleTable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_XDRSchema) == 0x30, "sizeof(System_Data_XDRSchema)");
+static_assert(offsetof(System_Data_XDRSchema, _schemaName) == 0x10, "System_Data_XDRSchema._schemaName");
+static_assert(offsetof(System_Data_XDRSchema, _schemaUri) == 0x18, "System_Data_XDRSchema._schemaUri");
+static_assert(offsetof(System_Data_XDRSchema, _schemaRoot) == 0x20, "System_Data_XDRSchema._schemaRoot");
+static_assert(offsetof(System_Data_XDRSchema, _ds) == 0x28, "System_Data_XDRSchema._ds");
 
 }  // namespace pha::game

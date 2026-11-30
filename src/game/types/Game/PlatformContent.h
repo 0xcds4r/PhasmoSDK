@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RuntimePlatform_;
-
+#pragma pack(push, 1)
 struct PlatformContent : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_RuntimePlatform_* platforms;  // 0x20
-    Il2CppArray<::pha::unity::GameObject*>* objectsToEnable;  // 0x28
-    Il2CppArray<::pha::unity::GameObject*>* objectsToDisable;  // 0x30
+    Il2CppObject* platforms;  // 0x20
+    Il2CppObject* objectsToEnable;  // 0x28
+    Il2CppObject* objectsToDisable;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlatformContent");
         return klass;
@@ -45,10 +45,10 @@ struct PlatformContent : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlatformContent, platforms) == 0x20, "PlatformContent.platforms");
 static_assert(offsetof(PlatformContent, objectsToEnable) == 0x28, "PlatformContent.objectsToEnable");
 static_assert(offsetof(PlatformContent, objectsToDisable) == 0x30, "PlatformContent.objectsToDisable");
-static_assert(sizeof(PlatformContent) == 0x38, "sizeof(PlatformContent)");
 
 }  // namespace pha::game

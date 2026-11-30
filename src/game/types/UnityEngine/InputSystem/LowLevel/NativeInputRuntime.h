@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,270 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_InputUpdateType_;
-struct System_Action_bool_;
-struct System_Func_InputUpdateType__bool_;
-struct UnityEngine_InputSystem_LowLevel_InputUpdateDelegate;
-
-struct alignas(8) UnityEngine_InputSystem_LowLevel_NativeInputRuntime : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_NativeInputRuntime : ::pha::il2cpp::Il2CppObject {
     bool m_RunInBackground;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Action* m_ShutdownMethod;  // 0x18
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputUpdateDelegate* m_OnUpdate;  // 0x20
-    ::pha::game::System_Action_InputUpdateType_* m_OnBeforeUpdate;  // 0x28
-    ::pha::game::System_Func_InputUpdateType__bool_* m_OnShouldRunUpdate;  // 0x30
+    Il2CppObject* m_ShutdownMethod;  // 0x18
+    Il2CppObject* m_OnUpdate;  // 0x20
+    Il2CppObject* m_OnBeforeUpdate;  // 0x28
+    Il2CppObject* m_OnShouldRunUpdate;  // 0x30
     float m_PollingFrequency;  // 0x38
     bool m_DidCallOnShutdown;  // 0x3c
     uint8_t _pad_0x3d[0x3];
-    ::pha::game::System_Action_bool_* m_FocusChangedMethod;  // 0x40
+    Il2CppObject* m_FocusChangedMethod;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.NativeInputRuntime");
+        return klass;
+    }
+    int32_t AllocateDeviceId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateDeviceId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Update(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void QueueEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t DeviceCommand(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeviceCommand", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0, a1);
+    }
+    Il2CppObject* get_onUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onBeforeUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onBeforeUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onBeforeUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onBeforeUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onShouldRunUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onShouldRunUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onShouldRunUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onShouldRunUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onDeviceDiscovered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onDeviceDiscovered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onDeviceDiscovered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onDeviceDiscovered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onShutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onShutdown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onShutdown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onShutdown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onPlayerFocusChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onPlayerFocusChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onPlayerFocusChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onPlayerFocusChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isPlayerFocused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPlayerFocused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_pollingFrequency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pollingFrequency", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_pollingFrequency(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pollingFrequency", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_currentTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_currentTimeForFixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentTimeForFixedUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_currentTimeOffsetToRealtimeSinceStartup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentTimeOffsetToRealtimeSinceStartup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    float get_unscaledGameTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unscaledGameTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_runInBackground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runInBackground", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_runInBackground(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_runInBackground", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnShutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnShutdown", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool OnWantsToShutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWantsToShutdown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnFocusChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocusChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_screenSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screenSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_screenOrientation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screenOrientation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_normalizeScrollWheelDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalizeScrollWheelDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_normalizeScrollWheelDelta(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_normalizeScrollWheelDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_scrollWheelDeltaPerTick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollWheelDeltaPerTick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_isInBatchMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInBatchMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_NativeInputRuntime) == 0x48, "sizeof(UnityEngine_InputSystem_LowLevel_NativeInputRuntime)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_NativeInputRuntime, m_RunInBackground) == 0x10, "UnityEngine_InputSystem_LowLevel_NativeInputRuntime.m_RunInBackground");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_NativeInputRuntime, m_ShutdownMethod) == 0x18, "UnityEngine_InputSystem_LowLevel_NativeInputRuntime.m_ShutdownMethod");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_NativeInputRuntime, m_OnUpdate) == 0x20, "UnityEngine_InputSystem_LowLevel_NativeInputRuntime.m_OnUpdate");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_NativeInputRuntime, m_OnBeforeUpdate) == 0x28, "UnityEngine_InputSystem_LowLevel_NativeInputRuntime.m_OnBeforeUpdate");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_NativeInputRuntime, m_OnShouldRunUpdate) == 0x30, "UnityEngine_InputSystem_LowLevel_NativeInputRuntime.m_OnShouldRunUpdate");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_NativeInputRuntime, m_PollingFrequency) == 0x38, "UnityEngine_InputSystem_LowLevel_NativeInputRuntime.m_PollingFrequency");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_NativeInputRuntime, m_DidCallOnShutdown) == 0x3c, "UnityEngine_InputSystem_LowLevel_NativeInputRuntime.m_DidCallOnShutdown");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_NativeInputRuntime, m_FocusChangedMethod) == 0x40, "UnityEngine_InputSystem_LowLevel_NativeInputRuntime.m_FocusChangedMethod");
 
 }  // namespace pha::game

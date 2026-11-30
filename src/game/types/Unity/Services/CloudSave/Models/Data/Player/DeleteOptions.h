@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Services/CloudSave/Models/WriteLockOptions.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudSave_Models_IAccessClassOptions;
-
-struct alignas(8) Unity_Services_CloudSave_Models_Data_Player_DeleteOptions : ::pha::game::Unity_Services_CloudSave_Models_WriteLockOptions {
-    ::pha::game::Unity_Services_CloudSave_Models_IAccessClassOptions* _AccessClassOptions_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Models_Data_Player_DeleteOptions : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _AccessClassOptions_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Models.Data.Player.DeleteOptions");
+        return klass;
+    }
+    Il2CppObject* get_AccessClassOptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AccessClassOptions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Models_Data_Player_DeleteOptions) == 0x20, "sizeof(Unity_Services_CloudSave_Models_Data_Player_DeleteOptions)");
+
 
 }  // namespace pha::game

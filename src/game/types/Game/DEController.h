@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,88 +28,200 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Action_;
-struct System_Collections_Generic_List_GUIContent_;
-struct System_Collections_Generic_List_bool_;
-struct UnityEngine_WindZone;
-
-struct alignas(8) DEController : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_WindZone* windZone;  // 0x20
-    bool SynchWindZone;  // 0x28
-    bool SynchTheVegetationEngine;  // 0x29
-    bool SynchMicrosplat;  // 0x2a
+#pragma pack(push, 1)
+struct DEController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    bool field_28;  // 0x28
+    bool field_29;  // 0x29
+    bool field_2a;  // 0x2a
     uint8_t _pad_0x2b[0x1];
-    float WindStrength;  // 0x2c
-    float WindDirection;  // 0x30
-    int32_t FadeWindDistanceMode;  // 0x34
-    float FadeWindDistanceBias;  // 0x38
-    float WindPulse;  // 0x3c
-    float WindTurbulence;  // 0x40
-    float WindRandomness;  // 0x44
-    bool BillboardWindEnabled;  // 0x48
+    float field_2c;  // 0x2c
+    float field_30;  // 0x30
+    int32_t field_34;  // 0x34
+    float field_38;  // 0x38
+    float field_3c;  // 0x3c
+    float field_40;  // 0x40
+    float field_44;  // 0x44
+    bool field_48;  // 0x48
     uint8_t _pad_0x49[0x3];
-    float BillboardWindIntensity;  // 0x4c
-    bool FabricWindEnabled;  // 0x50
+    float field_4c;  // 0x4c
+    bool field_50;  // 0x50
     uint8_t _pad_0x51[0x3];
-    float FabricWindIntensity;  // 0x54
-    bool SnowEnabled;  // 0x58
+    float field_54;  // 0x54
+    bool field_58;  // 0x58
     uint8_t _pad_0x59[0x3];
-    float SnowIntensityTopDown;  // 0x5c
-    float SnowIntensityBottomUp;  // 0x60
-    bool SnowTerrainEnabled;  // 0x64
+    float field_5c;  // 0x5c
+    float field_60;  // 0x60
+    bool field_64;  // 0x64
     uint8_t _pad_0x65[0x3];
-    float SnowTerrainIntensity;  // 0x68
-    bool RainEnabled;  // 0x6c
+    float field_68;  // 0x68
+    bool field_6c;  // 0x6c
     uint8_t _pad_0x6d[0x3];
-    float RainIntensity;  // 0x70
-    bool WetnessEnabled;  // 0x74
+    float field_70;  // 0x70
+    bool field_74;  // 0x74
     uint8_t _pad_0x75[0x3];
-    float WetnessIntensity;  // 0x78
-    bool WetnessTerrainEnabled;  // 0x7c
+    float field_78;  // 0x78
+    bool field_7c;  // 0x7c
     uint8_t _pad_0x7d[0x3];
-    float WetnessTerraiIntensity;  // 0x80
-    bool EmissionEnabled;  // 0x84
+    float field_80;  // 0x80
+    bool field_84;  // 0x84
     uint8_t _pad_0x85[0x3];
-    float EmissionIntensity;  // 0x88
-    bool WindWaterEnabled;  // 0x8c
+    float field_88;  // 0x88
+    bool field_8c;  // 0x8c
     uint8_t _pad_0x8d[0x3];
-    float WindWaterIntensity;  // 0x90
+    float field_90;  // 0x90
     uint8_t _pad_0x94[0x4];
-    ::pha::game::System_Collections_Generic_List_bool_* foldouts;  // 0x98
-    ::pha::game::System_Collections_Generic_List_Action_* actions;  // 0xa0
-    ::pha::game::System_Collections_Generic_List_GUIContent_* guiContent;  // 0xa8
-    float windStrength;  // 0xb0
-    float windDirection;  // 0xb4
-    float windPulse;  // 0xb8
-    float windTurbulence;  // 0xbc
-    ::pha::il2cpp::Il2CppString* _WindStrength;  // 0xc0
-    ::pha::il2cpp::Il2CppString* _WindFadeDistanceMode;  // 0xc8
-    ::pha::il2cpp::Il2CppString* _WindFadeDistanceBias;  // 0xd0
-    ::pha::il2cpp::Il2CppString* _WindDirection;  // 0xd8
-    ::pha::il2cpp::Il2CppString* _WindPulse;  // 0xe0
-    ::pha::il2cpp::Il2CppString* _WindTurbulence;  // 0xe8
-    ::pha::il2cpp::Il2CppString* _RandomWind;  // 0xf0
-    ::pha::il2cpp::Il2CppString* _BillboardWindEnabled;  // 0xf8
-    ::pha::il2cpp::Il2CppString* _BillboardWindIntensity;  // 0x100
-    ::pha::il2cpp::Il2CppString* _FabricWindEnabled;  // 0x108
-    ::pha::il2cpp::Il2CppString* _FabricWindIntensity;  // 0x110
-    ::pha::il2cpp::Il2CppString* _SnowEnabled;  // 0x118
-    ::pha::il2cpp::Il2CppString* _SnowIntensityTopDown;  // 0x120
-    ::pha::il2cpp::Il2CppString* _SnowIntensityBottomUp;  // 0x128
-    ::pha::il2cpp::Il2CppString* _SnowTerrainEnabled;  // 0x130
-    ::pha::il2cpp::Il2CppString* _SnowTerrainIntensity;  // 0x138
-    ::pha::il2cpp::Il2CppString* _WetnessEnabled;  // 0x140
-    ::pha::il2cpp::Il2CppString* _WetnessIntensity;  // 0x148
-    ::pha::il2cpp::Il2CppString* _WetnessTerrainEnabled;  // 0x150
-    ::pha::il2cpp::Il2CppString* _WetnessTerraiIntensity;  // 0x158
-    ::pha::il2cpp::Il2CppString* _EmissionEnabled;  // 0x160
-    ::pha::il2cpp::Il2CppString* _EmissionIntensity;  // 0x168
-    ::pha::il2cpp::Il2CppString* _RainEnabled;  // 0x170
-    ::pha::il2cpp::Il2CppString* _RainIntensity;  // 0x178
-    ::pha::il2cpp::Il2CppString* _WindWaterEnabled;  // 0x180
-    ::pha::il2cpp::Il2CppString* _WindWaterIntensity;  // 0x188
+    Il2CppObject* field_98;  // 0x98
+    Il2CppObject* field_a0;  // 0xa0
+    Il2CppObject* field_a8;  // 0xa8
+    float field_b0;  // 0xb0
+    float field_b4;  // 0xb4
+    float field_b8;  // 0xb8
+    float field_bc;  // 0xbc
+    Il2CppString* field_c0;  // 0xc0
+    Il2CppString* field_c8;  // 0xc8
+    Il2CppString* field_d0;  // 0xd0
+    Il2CppString* field_d8;  // 0xd8
+    Il2CppString* field_e0;  // 0xe0
+    Il2CppString* field_e8;  // 0xe8
+    Il2CppString* field_f0;  // 0xf0
+    Il2CppString* field_f8;  // 0xf8
+    Il2CppString* field_100;  // 0x100
+    Il2CppString* field_108;  // 0x108
+    Il2CppString* field_110;  // 0x110
+    Il2CppString* field_118;  // 0x118
+    Il2CppString* field_120;  // 0x120
+    Il2CppString* field_128;  // 0x128
+    Il2CppString* field_130;  // 0x130
+    Il2CppString* field_138;  // 0x138
+    Il2CppString* field_140;  // 0x140
+    Il2CppString* field_148;  // 0x148
+    Il2CppString* field_150;  // 0x150
+    Il2CppString* field_158;  // 0x158
+    Il2CppString* field_160;  // 0x160
+    Il2CppString* field_168;  // 0x168
+    Il2CppString* field_170;  // 0x170
+    Il2CppString* field_178;  // 0x178
+    Il2CppString* field_180;  // 0x180
+    Il2CppString* field_188;  // 0x188
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DEController");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetUpdateValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpdateValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetShaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetShaders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DEController) == 0x190, "sizeof(DEController)");
+static_assert(offsetof(DEController, field_20) == 0x20, "DEController.field_20");
+static_assert(offsetof(DEController, field_28) == 0x28, "DEController.field_28");
+static_assert(offsetof(DEController, field_29) == 0x29, "DEController.field_29");
+static_assert(offsetof(DEController, field_2a) == 0x2a, "DEController.field_2a");
+static_assert(offsetof(DEController, field_2c) == 0x2c, "DEController.field_2c");
+static_assert(offsetof(DEController, field_30) == 0x30, "DEController.field_30");
+static_assert(offsetof(DEController, field_34) == 0x34, "DEController.field_34");
+static_assert(offsetof(DEController, field_38) == 0x38, "DEController.field_38");
+static_assert(offsetof(DEController, field_3c) == 0x3c, "DEController.field_3c");
+static_assert(offsetof(DEController, field_40) == 0x40, "DEController.field_40");
+static_assert(offsetof(DEController, field_44) == 0x44, "DEController.field_44");
+static_assert(offsetof(DEController, field_48) == 0x48, "DEController.field_48");
+static_assert(offsetof(DEController, field_4c) == 0x4c, "DEController.field_4c");
+static_assert(offsetof(DEController, field_50) == 0x50, "DEController.field_50");
+static_assert(offsetof(DEController, field_54) == 0x54, "DEController.field_54");
+static_assert(offsetof(DEController, field_58) == 0x58, "DEController.field_58");
+static_assert(offsetof(DEController, field_5c) == 0x5c, "DEController.field_5c");
+static_assert(offsetof(DEController, field_60) == 0x60, "DEController.field_60");
+static_assert(offsetof(DEController, field_64) == 0x64, "DEController.field_64");
+static_assert(offsetof(DEController, field_68) == 0x68, "DEController.field_68");
+static_assert(offsetof(DEController, field_6c) == 0x6c, "DEController.field_6c");
+static_assert(offsetof(DEController, field_70) == 0x70, "DEController.field_70");
+static_assert(offsetof(DEController, field_74) == 0x74, "DEController.field_74");
+static_assert(offsetof(DEController, field_78) == 0x78, "DEController.field_78");
+static_assert(offsetof(DEController, field_7c) == 0x7c, "DEController.field_7c");
+static_assert(offsetof(DEController, field_80) == 0x80, "DEController.field_80");
+static_assert(offsetof(DEController, field_84) == 0x84, "DEController.field_84");
+static_assert(offsetof(DEController, field_88) == 0x88, "DEController.field_88");
+static_assert(offsetof(DEController, field_8c) == 0x8c, "DEController.field_8c");
+static_assert(offsetof(DEController, field_90) == 0x90, "DEController.field_90");
+static_assert(offsetof(DEController, field_98) == 0x98, "DEController.field_98");
+static_assert(offsetof(DEController, field_a0) == 0xa0, "DEController.field_a0");
+static_assert(offsetof(DEController, field_a8) == 0xa8, "DEController.field_a8");
+static_assert(offsetof(DEController, field_b0) == 0xb0, "DEController.field_b0");
+static_assert(offsetof(DEController, field_b4) == 0xb4, "DEController.field_b4");
+static_assert(offsetof(DEController, field_b8) == 0xb8, "DEController.field_b8");
+static_assert(offsetof(DEController, field_bc) == 0xbc, "DEController.field_bc");
+static_assert(offsetof(DEController, field_c0) == 0xc0, "DEController.field_c0");
+static_assert(offsetof(DEController, field_c8) == 0xc8, "DEController.field_c8");
+static_assert(offsetof(DEController, field_d0) == 0xd0, "DEController.field_d0");
+static_assert(offsetof(DEController, field_d8) == 0xd8, "DEController.field_d8");
+static_assert(offsetof(DEController, field_e0) == 0xe0, "DEController.field_e0");
+static_assert(offsetof(DEController, field_e8) == 0xe8, "DEController.field_e8");
+static_assert(offsetof(DEController, field_f0) == 0xf0, "DEController.field_f0");
+static_assert(offsetof(DEController, field_f8) == 0xf8, "DEController.field_f8");
+static_assert(offsetof(DEController, field_100) == 0x100, "DEController.field_100");
+static_assert(offsetof(DEController, field_108) == 0x108, "DEController.field_108");
+static_assert(offsetof(DEController, field_110) == 0x110, "DEController.field_110");
+static_assert(offsetof(DEController, field_118) == 0x118, "DEController.field_118");
+static_assert(offsetof(DEController, field_120) == 0x120, "DEController.field_120");
+static_assert(offsetof(DEController, field_128) == 0x128, "DEController.field_128");
+static_assert(offsetof(DEController, field_130) == 0x130, "DEController.field_130");
+static_assert(offsetof(DEController, field_138) == 0x138, "DEController.field_138");
+static_assert(offsetof(DEController, field_140) == 0x140, "DEController.field_140");
+static_assert(offsetof(DEController, field_148) == 0x148, "DEController.field_148");
+static_assert(offsetof(DEController, field_150) == 0x150, "DEController.field_150");
+static_assert(offsetof(DEController, field_158) == 0x158, "DEController.field_158");
+static_assert(offsetof(DEController, field_160) == 0x160, "DEController.field_160");
+static_assert(offsetof(DEController, field_168) == 0x168, "DEController.field_168");
+static_assert(offsetof(DEController, field_170) == 0x170, "DEController.field_170");
+static_assert(offsetof(DEController, field_178) == 0x178, "DEController.field_178");
+static_assert(offsetof(DEController, field_180) == 0x180, "DEController.field_180");
+static_assert(offsetof(DEController, field_188) == 0x188, "DEController.field_188");
 
 }  // namespace pha::game

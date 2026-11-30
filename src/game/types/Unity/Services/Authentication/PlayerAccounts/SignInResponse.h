@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_PlayerAccounts_SignInResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* PassportId;  // 0x10
-    ::pha::il2cpp::Il2CppString* UserId;  // 0x18
-    ::pha::il2cpp::Il2CppString* AccessToken;  // 0x20
-    ::pha::il2cpp::Il2CppString* IdToken;  // 0x28
-    ::pha::il2cpp::Il2CppString* tokenType;  // 0x30
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerAccounts_SignInResponse : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* PassportId;  // 0x10
+    Il2CppString* UserId;  // 0x18
+    Il2CppString* AccessToken;  // 0x20
+    Il2CppString* IdToken;  // 0x28
+    Il2CppString* tokenType;  // 0x30
     int32_t ExpiresIn;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::il2cpp::Il2CppString* RefreshToken;  // 0x40
+    Il2CppString* RefreshToken;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerAccounts.SignInResponse");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_SignInResponse) == 0x48, "sizeof(Unity_Services_Authentication_PlayerAccounts_SignInResponse)");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_SignInResponse, PassportId) == 0x10, "Unity_Services_Authentication_PlayerAccounts_SignInResponse.PassportId");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_SignInResponse, UserId) == 0x18, "Unity_Services_Authentication_PlayerAccounts_SignInResponse.UserId");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_SignInResponse, AccessToken) == 0x20, "Unity_Services_Authentication_PlayerAccounts_SignInResponse.AccessToken");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_SignInResponse, IdToken) == 0x28, "Unity_Services_Authentication_PlayerAccounts_SignInResponse.IdToken");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_SignInResponse, tokenType) == 0x30, "Unity_Services_Authentication_PlayerAccounts_SignInResponse.tokenType");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_SignInResponse, ExpiresIn) == 0x38, "Unity_Services_Authentication_PlayerAccounts_SignInResponse.ExpiresIn");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_SignInResponse, RefreshToken) == 0x40, "Unity_Services_Authentication_PlayerAccounts_SignInResponse.RefreshToken");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataSet;
-struct System_Data_DataTable;
-
-struct alignas(8) System_Data_Merger : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataSet* _dataSet;  // 0x10
-    ::pha::game::System_Data_DataTable* _dataTable;  // 0x18
+#pragma pack(push, 1)
+struct System_Data_Merger : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _dataSet;  // 0x10
+    Il2CppObject* _dataTable;  // 0x18
     bool _preserveChanges;  // 0x20
     uint8_t _pad_0x21[0x3];
-    int32_t _missingSchemaAction;  // 0x24
-    bool _isStandAlonetable;  // 0x28
-    bool _IgnoreNSforTableLookup;  // 0x29
-    uint8_t _tail_0x2a[0x6];
+    Il2CppObject* _missingSchemaAction;  // 0x24
+    bool _isStandAlonetable() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    bool _IgnoreNSforTableLookup() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x29, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Merger");
+        return klass;
+    }
+    void MergeDataSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeDataSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MergeTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MergeTable(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeTable", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* MergeSchema(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeSchema", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void MergeTableData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeTableData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MergeRelation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeRelation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MergeExtendedProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeExtendedProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetSrcKey(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSrcKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Merger) == 0x30, "sizeof(System_Data_Merger)");
+static_assert(offsetof(System_Data_Merger, _dataSet) == 0x10, "System_Data_Merger._dataSet");
+static_assert(offsetof(System_Data_Merger, _dataTable) == 0x18, "System_Data_Merger._dataTable");
+static_assert(offsetof(System_Data_Merger, _preserveChanges) == 0x20, "System_Data_Merger._preserveChanges");
+static_assert(offsetof(System_Data_Merger, _missingSchemaAction) == 0x24, "System_Data_Merger._missingSchemaAction");
 
 }  // namespace pha::game

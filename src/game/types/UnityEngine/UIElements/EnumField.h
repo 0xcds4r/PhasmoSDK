@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EnumData.h"
-#include "game/types/UnityEngine/UIElements/BaseField/Enum_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,21 +28,134 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Func_IGenericMenu_;
-struct System_Type;
-struct UnityEngine_UIElements_TextElement;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_EnumField : ::pha::game::UnityEngine_UIElements_BaseField_Enum_ {
-    ::pha::game::System_Type* m_EnumType;  // 0x440
-    bool m_IncludeObsoleteValues;  // 0x448
-    uint8_t _pad_0x449[0x7];
-    ::pha::game::UnityEngine_UIElements_TextElement* m_TextElement;  // 0x450
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_ArrowElement;  // 0x458
-    ::pha::game::UnityEngine_EnumData m_EnumData;  // 0x460
-    ::pha::game::System_Func_IGenericMenu_* createMenuCallback;  // 0x4a0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_EnumField : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x528];
+    Il2CppObject* m_EnumType;  // 0x538
+    bool m_IncludeObsoleteValues;  // 0x540
+    uint8_t _pad_0x541[0x7];
+    Il2CppObject* m_TextElement;  // 0x548
+    Il2CppObject* m_ArrowElement;  // 0x550
+    Il2CppObject* m_EnumData;  // 0x558
+    uint8_t _pad_0x560[0x38];
+    Il2CppObject* createMenuCallback;  // 0x598
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.EnumField");
+        return klass;
+    }
+    bool get_includeObsoleteValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_includeObsoleteValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Initialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Init(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Init(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PopulateDataFromType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateDataFromType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValueWithoutNotify(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateValueLabel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValueLabel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerDownEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDownEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMoveEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMoveEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ContainsPointer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsPointer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnNavigationSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNavigationSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ShowMenu() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShowMenu", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ChangeValueFromMenu(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeValueFromMenu", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateMixedValueContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMixedValueContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_EnumField) == 0x4a8, "sizeof(UnityEngine_UIElements_EnumField)");
+static_assert(offsetof(UnityEngine_UIElements_EnumField, m_EnumType) == 0x538, "UnityEngine_UIElements_EnumField.m_EnumType");
+static_assert(offsetof(UnityEngine_UIElements_EnumField, m_IncludeObsoleteValues) == 0x540, "UnityEngine_UIElements_EnumField.m_IncludeObsoleteValues");
+static_assert(offsetof(UnityEngine_UIElements_EnumField, m_TextElement) == 0x548, "UnityEngine_UIElements_EnumField.m_TextElement");
+static_assert(offsetof(UnityEngine_UIElements_EnumField, m_ArrowElement) == 0x550, "UnityEngine_UIElements_EnumField.m_ArrowElement");
+static_assert(offsetof(UnityEngine_UIElements_EnumField, m_EnumData) == 0x558, "UnityEngine_UIElements_EnumField.m_EnumData");
+static_assert(offsetof(UnityEngine_UIElements_EnumField, createMenuCallback) == 0x598, "UnityEngine_UIElements_EnumField.createMenuCallback");
 
 }  // namespace pha::game

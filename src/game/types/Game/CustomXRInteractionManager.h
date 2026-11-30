@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,7 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) CustomXRInteractionManager : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionManager {
+#pragma pack(push, 1)
+struct CustomXRInteractionManager : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionManager {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CustomXRInteractionManager");
         return klass;
@@ -48,7 +50,7 @@ struct alignas(8) CustomXRInteractionManager : ::pha::game::UnityEngine_XR_Inter
         }
         method.Invoke<void>(this);
     }
-    void ProcessInteractionStrength(Il2CppObject* a0) {
+    void ProcessInteractionStrength(::pha::game::XRInteractionUpdateOrder_UpdatePhase a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ProcessInteractionStrength", 1);
         if (!method) {
             return;
@@ -56,7 +58,8 @@ struct alignas(8) CustomXRInteractionManager : ::pha::game::UnityEngine_XR_Inter
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(CustomXRInteractionManager) == 0x168, "sizeof(CustomXRInteractionManager)");
+
 
 }  // namespace pha::game

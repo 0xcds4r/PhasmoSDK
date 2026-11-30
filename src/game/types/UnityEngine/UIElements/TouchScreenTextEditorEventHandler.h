@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_IVisualElementScheduledItem;
-
-struct alignas(8) UnityEngine_UIElements_TouchScreenTextEditorEventHandler : ::pha::game::UnityEngine_UIElements_TextEditorEventHandler {
-    ::pha::game::UnityEngine_UIElements_IVisualElementScheduledItem* m_TouchKeyboardPoller;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TouchScreenTextEditorEventHandler : ::pha::game::UnityEngine_UIElements_TextEditorEventHandler {
+    Il2CppObject* m_TouchKeyboardPoller;  // 0x20
     bool m_TouchKeyboardAllowsInPlaceEditing;  // 0x28
     bool m_IsClicking;  // 0x29
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TouchScreenTextEditorEventHandler");
+        return klass;
+    }
+    static int64_t get_Frame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Frame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>();
+    }
+    static void set_Frame(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Frame", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_activeTouchScreenKeyboard(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activeTouchScreenKeyboard", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void PollTouchScreenKeyboard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PollTouchScreenKeyboard", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoPollTouchScreenKeyboard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoPollTouchScreenKeyboard", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateStringPositionFromKeyboard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateStringPositionFromKeyboard", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CloseTouchScreenKeyboard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseTouchScreenKeyboard", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTouchScreenKeyboard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTouchScreenKeyboard", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleEventBubbleUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerDownEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDownEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerUpEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUpEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFocusInEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocusInEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFocusOutEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocusOutEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x2a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TouchScreenTextEditorEventHandler) == 0x30, "sizeof(UnityEngine_UIElements_TouchScreenTextEditorEventHandler)");
+static_assert(offsetof(UnityEngine_UIElements_TouchScreenTextEditorEventHandler, m_TouchKeyboardPoller) == 0x20, "UnityEngine_UIElements_TouchScreenTextEditorEventHandler.m_TouchKeyboardPoller");
+static_assert(offsetof(UnityEngine_UIElements_TouchScreenTextEditorEventHandler, m_TouchKeyboardAllowsInPlaceEditing) == 0x28, "UnityEngine_UIElements_TouchScreenTextEditorEventHandler.m_TouchKeyboardAllowsInPlaceEditing");
+static_assert(offsetof(UnityEngine_UIElements_TouchScreenTextEditorEventHandler, m_IsClicking) == 0x29, "UnityEngine_UIElements_TouchScreenTextEditorEventHandler.m_IsClicking");
 
 }  // namespace pha::game

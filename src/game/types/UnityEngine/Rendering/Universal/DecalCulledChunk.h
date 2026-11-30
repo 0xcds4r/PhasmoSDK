@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/Rendering/Universal/DecalChunk.h"
-#include "game/types/Unity/Collections/NativeArray_int_.h"
 
 namespace pha::game {
 
@@ -30,21 +30,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_CullingGroup;
-
-struct alignas(8) UnityEngine_Rendering_Universal_DecalCulledChunk : ::pha::game::UnityEngine_Rendering_Universal_DecalChunk {
-    ::pha::unity::Vector3 cameraPosition;  // 0x28
-    uint8_t _pad_0x34[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalCulledChunk : ::pha::game::UnityEngine_Rendering_Universal_DecalChunk {
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* cameraPosition;  // 0x28
+    uint8_t _pad_0x30[0x8];
     uint64_t sceneCullingMask;  // 0x38
     int32_t cullingMask;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::UnityEngine_CullingGroup* cullingGroups;  // 0x48
-    Il2CppArray<int32_t>* visibleDecalIndexArray;  // 0x50
-    ::pha::game::Unity_Collections_NativeArray_int_ visibleDecalIndices;  // 0x58
+    Il2CppObject* cullingGroups;  // 0x48
+    int32_t visibleDecalIndexArray;  // 0x50
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* visibleDecalIndices;  // 0x58
+    uint8_t _pad_0x60[0x8];
     int32_t visibleDecalCount;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalCulledChunk");
+        return klass;
+    }
+    void RemoveAtSwapBack(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAtSwapBack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCapacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x6c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalCulledChunk) == 0x70, "sizeof(UnityEngine_Rendering_Universal_DecalCulledChunk)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCulledChunk, cameraPosition) == 0x28, "UnityEngine_Rendering_Universal_DecalCulledChunk.cameraPosition");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCulledChunk, sceneCullingMask) == 0x38, "UnityEngine_Rendering_Universal_DecalCulledChunk.sceneCullingMask");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCulledChunk, cullingMask) == 0x40, "UnityEngine_Rendering_Universal_DecalCulledChunk.cullingMask");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCulledChunk, cullingGroups) == 0x48, "UnityEngine_Rendering_Universal_DecalCulledChunk.cullingGroups");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCulledChunk, visibleDecalIndexArray) == 0x50, "UnityEngine_Rendering_Universal_DecalCulledChunk.visibleDecalIndexArray");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCulledChunk, visibleDecalIndices) == 0x58, "UnityEngine_Rendering_Universal_DecalCulledChunk.visibleDecalIndices");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCulledChunk, visibleDecalCount) == 0x68, "UnityEngine_Rendering_Universal_DecalCulledChunk.visibleDecalCount");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/u__d1e__d35__d3a__d29__d1e__d2d__d26__d34__d35_.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_Observable : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_Observable : ::pha::game::u__d1e__d35__d3a__d29__d1e__d2d__d26__d34__d35_ {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.Observable");
+        return klass;
+    }
+    Il2CppString* get_ValuePropName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValuePropName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_Observable) == 0x10, "sizeof(Micosmo_SensorToolkit_Observable)");
+
 
 }  // namespace pha::game

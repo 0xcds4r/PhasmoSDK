@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_WebSockets_ClientWebSocketOptions;
-struct System_Net_WebSockets_WebSocketHandle;
-
-struct alignas(8) System_Net_WebSockets_ClientWebSocket : ::pha::game::System_Net_WebSockets_WebSocket {
-    ::pha::game::System_Net_WebSockets_ClientWebSocketOptions* _options;  // 0x10
-    ::pha::game::System_Net_WebSockets_WebSocketHandle* _innerWebSocket;  // 0x18
+#pragma pack(push, 1)
+struct System_Net_WebSockets_ClientWebSocket : ::pha::game::System_Net_WebSockets_WebSocket {
+    Il2CppObject* _options;  // 0x10
+    Il2CppObject* _innerWebSocket;  // 0x18
     int32_t _state;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebSockets.ClientWebSocket");
+        return klass;
+    }
+    Il2CppObject* get_Options() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Options", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_CloseStatusDescription() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CloseStatusDescription", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_State() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_State", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ConnectAsync(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ConnectAsyncCore(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectAsyncCore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* SendAsync(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* ReceiveAsync(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CloseOutputAsync(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseOutputAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void Abort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ThrowIfNotConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfNotConnected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebSockets_ClientWebSocket) == 0x28, "sizeof(System_Net_WebSockets_ClientWebSocket)");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocket, _options) == 0x10, "System_Net_WebSockets_ClientWebSocket._options");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocket, _innerWebSocket) == 0x18, "System_Net_WebSockets_ClientWebSocket._innerWebSocket");
+static_assert(offsetof(System_Net_WebSockets_ClientWebSocket, _state) == 0x20, "System_Net_WebSockets_ClientWebSocket._state");
 
 }  // namespace pha::game

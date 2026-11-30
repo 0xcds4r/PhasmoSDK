@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Recognissimo_Components_AudioListenerSpeechSource : ::pha::game::Recognissimo_SpeechSource {
-    int32_t channel;  // 0x70
+#pragma pack(push, 1)
+struct Recognissimo_Components_AudioListenerSpeechSource : ::pha::game::Recognissimo_SpeechSource {
+    int32_t field_70;  // 0x70
     uint8_t _pad_0x74[0x4];
-    Il2CppArray<float>* _buffer;  // 0x78
-    bool _isProducing;  // 0x80
+    float field_78;  // 0x78
+    uint8_t _pad_0x7c[0x4];
+    bool field_80;  // 0x80
     uint8_t _pad_0x81[0x3];
-    int32_t _minSamples;  // 0x84
-    int32_t _samplesLeft;  // 0x88
+    int32_t field_84;  // 0x84
+    int32_t field_88;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.Components.AudioListenerSpeechSource");
+        return klass;
+    }
+    int32_t get_SampleRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SampleRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopProducing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopProducing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartProducing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartProducing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x8c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_Components_AudioListenerSpeechSource) == 0x90, "sizeof(Recognissimo_Components_AudioListenerSpeechSource)");
+static_assert(offsetof(Recognissimo_Components_AudioListenerSpeechSource, field_70) == 0x70, "Recognissimo_Components_AudioListenerSpeechSource.field_70");
+static_assert(offsetof(Recognissimo_Components_AudioListenerSpeechSource, field_78) == 0x78, "Recognissimo_Components_AudioListenerSpeechSource.field_78");
+static_assert(offsetof(Recognissimo_Components_AudioListenerSpeechSource, field_80) == 0x80, "Recognissimo_Components_AudioListenerSpeechSource.field_80");
+static_assert(offsetof(Recognissimo_Components_AudioListenerSpeechSource, field_84) == 0x84, "Recognissimo_Components_AudioListenerSpeechSource.field_84");
+static_assert(offsetof(Recognissimo_Components_AudioListenerSpeechSource, field_88) == 0x88, "Recognissimo_Components_AudioListenerSpeechSource.field_88");
 
 }  // namespace pha::game

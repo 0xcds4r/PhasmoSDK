@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityStandardAssets_Utility_TimedObjectDestructor : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_TimedObjectDestructor : ::pha::unity::MonoBehaviour {
     float m_TimeOut;  // 0x20
     bool m_DetachChildren;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.TimedObjectDestructor");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x25[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_TimedObjectDestructor) == 0x28, "sizeof(UnityStandardAssets_Utility_TimedObjectDestructor)");
+static_assert(offsetof(UnityStandardAssets_Utility_TimedObjectDestructor, m_TimeOut) == 0x20, "UnityStandardAssets_Utility_TimedObjectDestructor.m_TimeOut");
+static_assert(offsetof(UnityStandardAssets_Utility_TimedObjectDestructor, m_DetachChildren) == 0x24, "UnityStandardAssets_Utility_TimedObjectDestructor.m_DetachChildren");
 
 }  // namespace pha::game

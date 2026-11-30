@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,176 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_IDictionary;
-struct System_Reflection_MethodBase;
-struct System_Runtime_Remoting_Identity;
-struct System_Runtime_Remoting_Messaging_LogicalCallContext;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Remoting_Messaging_MethodCall : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _uri;  // 0x10
-    ::pha::il2cpp::Il2CppString* _typeName;  // 0x18
-    ::pha::il2cpp::Il2CppString* _methodName;  // 0x20
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _args;  // 0x28
-    Il2CppArray<::pha::game::System_Type*>* _methodSignature;  // 0x30
-    ::pha::game::System_Reflection_MethodBase* _methodBase;  // 0x38
-    ::pha::game::System_Runtime_Remoting_Messaging_LogicalCallContext* _callContext;  // 0x40
-    ::pha::game::System_Runtime_Remoting_Identity* _targetIdentity;  // 0x48
-    Il2CppArray<::pha::game::System_Type*>* _genericArguments;  // 0x50
-    ::pha::game::System_Collections_IDictionary* ExternalProperties;  // 0x58
-    ::pha::game::System_Collections_IDictionary* InternalProperties;  // 0x60
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_MethodCall : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _uri;  // 0x10
+    Il2CppString* _typeName;  // 0x18
+    Il2CppString* _methodName;  // 0x20
+    Il2CppObject* _args;  // 0x28
+    Il2CppObject* _methodSignature;  // 0x30
+    Il2CppObject* _methodBase;  // 0x38
+    Il2CppObject* _callContext;  // 0x40
+    Il2CppObject* _targetIdentity;  // 0x48
+    Il2CppObject* _genericArguments;  // 0x50
+    Il2CppObject* ExternalProperties;  // 0x58
+    Il2CppObject* InternalProperties;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.MethodCall");
+        return klass;
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitMethodProperty(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitMethodProperty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t get_ArgCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ArgCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Args() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Args", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_LogicalCallContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LogicalCallContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_MethodBase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MethodBase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_MethodName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MethodName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_MethodSignature() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MethodSignature", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void InitDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitDictionary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_TypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Uri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Uri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Uri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Uri", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetArg(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArg", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResolveMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveMethod", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CastTo(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CastTo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppString* GetTypeNameFromAssemblyQualifiedName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeNameFromAssemblyQualifiedName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    Il2CppObject* get_GenericArguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GenericArguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_MethodCall) == 0x68, "sizeof(System_Runtime_Remoting_Messaging_MethodCall)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MethodCall, _uri) == 0x10, "System_Runtime_Remoting_Messaging_MethodCall._uri");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MethodCall, _typeName) == 0x18, "System_Runtime_Remoting_Messaging_MethodCall._typeName");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MethodCall, _methodName) == 0x20, "System_Runtime_Remoting_Messaging_MethodCall._methodName");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MethodCall, _args) == 0x28, "System_Runtime_Remoting_Messaging_MethodCall._args");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MethodCall, _methodSignature) == 0x30, "System_Runtime_Remoting_Messaging_MethodCall._methodSignature");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MethodCall, _methodBase) == 0x38, "System_Runtime_Remoting_Messaging_MethodCall._methodBase");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MethodCall, _callContext) == 0x40, "System_Runtime_Remoting_Messaging_MethodCall._callContext");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MethodCall, _targetIdentity) == 0x48, "System_Runtime_Remoting_Messaging_MethodCall._targetIdentity");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MethodCall, _genericArguments) == 0x50, "System_Runtime_Remoting_Messaging_MethodCall._genericArguments");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MethodCall, ExternalProperties) == 0x58, "System_Runtime_Remoting_Messaging_MethodCall.ExternalProperties");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MethodCall, InternalProperties) == 0x60, "System_Runtime_Remoting_Messaging_MethodCall.InternalProperties");
 
 }  // namespace pha::game

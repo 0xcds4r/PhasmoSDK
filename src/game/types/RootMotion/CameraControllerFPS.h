@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_CameraControllerFPS : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_CameraControllerFPS : ::pha::unity::MonoBehaviour {
     float rotationSensitivity;  // 0x20
     float yMinLimit;  // 0x24
     float yMaxLimit;  // 0x28
     float x;  // 0x2c
     float y;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.CameraControllerFPS");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float ClampAngle(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClampAngle", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_CameraControllerFPS) == 0x38, "sizeof(RootMotion_CameraControllerFPS)");
+static_assert(offsetof(RootMotion_CameraControllerFPS, rotationSensitivity) == 0x20, "RootMotion_CameraControllerFPS.rotationSensitivity");
+static_assert(offsetof(RootMotion_CameraControllerFPS, yMinLimit) == 0x24, "RootMotion_CameraControllerFPS.yMinLimit");
+static_assert(offsetof(RootMotion_CameraControllerFPS, yMaxLimit) == 0x28, "RootMotion_CameraControllerFPS.yMaxLimit");
+static_assert(offsetof(RootMotion_CameraControllerFPS, x) == 0x2c, "RootMotion_CameraControllerFPS.x");
+static_assert(offsetof(RootMotion_CameraControllerFPS, y) == 0x30, "RootMotion_CameraControllerFPS.y");
 
 }  // namespace pha::game

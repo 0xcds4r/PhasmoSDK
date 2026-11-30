@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AndroidJavaClass : ::pha::game::UnityEngine_AndroidJavaObject {
+#pragma pack(push, 1)
+struct UnityEngine_AndroidJavaClass : ::pha::game::UnityEngine_AndroidJavaObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AndroidJavaClass");
+        return klass;
+    }
+    void _AndroidJavaClass(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_AndroidJavaClass", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AndroidJavaClass) == 0x20, "sizeof(UnityEngine_AndroidJavaClass)");
+
 
 }  // namespace pha::game

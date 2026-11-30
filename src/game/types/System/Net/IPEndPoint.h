@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,75 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_IPAddress;
-
-struct alignas(8) System_Net_IPEndPoint : ::pha::game::System_Net_EndPoint {
-    ::pha::game::System_Net_IPAddress* _address;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_IPEndPoint : ::pha::game::System_Net_EndPoint {
+    Il2CppObject* _address;  // 0x10
     int32_t _port;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.IPEndPoint");
+        return klass;
+    }
+    Il2CppObject* get_AddressFamily() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AddressFamily", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Address() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Address", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Port() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Port", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* Serialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_IPEndPoint) == 0x20, "sizeof(System_Net_IPEndPoint)");
+static_assert(offsetof(System_Net_IPEndPoint, _address) == 0x10, "System_Net_IPEndPoint._address");
+static_assert(offsetof(System_Net_IPEndPoint, _port) == 0x18, "System_Net_IPEndPoint._port");
 
 }  // namespace pha::game

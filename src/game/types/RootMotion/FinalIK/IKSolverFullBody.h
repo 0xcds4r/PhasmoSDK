@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,34 +30,163 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FBIKChain;
-struct RootMotion_FinalIK_IKEffector;
-struct RootMotion_FinalIK_IKMappingBone;
-struct RootMotion_FinalIK_IKMappingLimb;
-struct RootMotion_FinalIK_IKMappingSpine;
-struct RootMotion_FinalIK_IKSolver_IterationDelegate;
-struct RootMotion_FinalIK_IKSolver_UpdateDelegate;
+struct IKSolver_IterationDelegate;
+struct IKSolver_Node;
+struct IKSolver_Point;
+struct IKSolver_UpdateDelegate;
 
-struct alignas(8) RootMotion_FinalIK_IKSolverFullBody : ::pha::game::RootMotion_FinalIK_IKSolver {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolverFullBody : ::pha::game::RootMotion_FinalIK_IKSolver {
     int32_t iterations;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    Il2CppArray<::pha::game::RootMotion_FinalIK_FBIKChain*>* chain;  // 0x60
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKEffector*>* effectors;  // 0x68
-    ::pha::game::RootMotion_FinalIK_IKMappingSpine* spineMapping;  // 0x70
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKMappingBone*>* boneMappings;  // 0x78
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKMappingLimb*>* limbMappings;  // 0x80
+    Il2CppObject* chain;  // 0x60
+    Il2CppObject* effectors;  // 0x68
+    Il2CppObject* spineMapping;  // 0x70
+    Il2CppObject* boneMappings;  // 0x78
+    Il2CppObject* limbMappings;  // 0x80
     bool FABRIKPass;  // 0x88
     uint8_t _pad_0x89[0x7];
-    ::pha::game::RootMotion_FinalIK_IKSolver_UpdateDelegate* OnPreRead;  // 0x90
-    ::pha::game::RootMotion_FinalIK_IKSolver_UpdateDelegate* OnPreSolve;  // 0x98
-    ::pha::game::RootMotion_FinalIK_IKSolver_IterationDelegate* OnPreIteration;  // 0xa0
-    ::pha::game::RootMotion_FinalIK_IKSolver_IterationDelegate* OnPostIteration;  // 0xa8
-    ::pha::game::RootMotion_FinalIK_IKSolver_UpdateDelegate* OnPreBend;  // 0xb0
-    ::pha::game::RootMotion_FinalIK_IKSolver_UpdateDelegate* OnPostSolve;  // 0xb8
-    ::pha::game::RootMotion_FinalIK_IKSolver_UpdateDelegate* OnStoreDefaultLocalState;  // 0xc0
-    ::pha::game::RootMotion_FinalIK_IKSolver_UpdateDelegate* OnFixTransforms;  // 0xc8
+    ::pha::game::IKSolver_UpdateDelegate* OnPreRead;  // 0x90
+    ::pha::game::IKSolver_UpdateDelegate* OnPreSolve;  // 0x98
+    ::pha::game::IKSolver_IterationDelegate* OnPreIteration;  // 0xa0
+    ::pha::game::IKSolver_IterationDelegate* OnPostIteration;  // 0xa8
+    ::pha::game::IKSolver_UpdateDelegate* OnPreBend;  // 0xb0
+    ::pha::game::IKSolver_UpdateDelegate* OnPostSolve;  // 0xb8
+    ::pha::game::IKSolver_UpdateDelegate* OnStoreDefaultLocalState;  // 0xc0
+    ::pha::game::IKSolver_UpdateDelegate* OnFixTransforms;  // 0xc8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolverFullBody");
+        return klass;
+    }
+    Il2CppObject* GetEffector(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEffector", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetChain(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChain", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetChainIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChainIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    ::pha::game::IKSolver_Node* GetNode(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Node*>(this, a0, a1);
+    }
+    void GetChainAndNodeIndexes(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChainAndNodeIndexes", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    ::pha::game::IKSolver_Point* GetPoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this);
+    }
+    ::pha::game::IKSolver_Point* GetPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this, a0);
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadPose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Solve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Solve", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyBendConstraints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBendConstraints", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WritePose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolverFullBody) == 0xd0, "sizeof(RootMotion_FinalIK_IKSolverFullBody)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, iterations) == 0x58, "RootMotion_FinalIK_IKSolverFullBody.iterations");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, chain) == 0x60, "RootMotion_FinalIK_IKSolverFullBody.chain");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, effectors) == 0x68, "RootMotion_FinalIK_IKSolverFullBody.effectors");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, spineMapping) == 0x70, "RootMotion_FinalIK_IKSolverFullBody.spineMapping");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, boneMappings) == 0x78, "RootMotion_FinalIK_IKSolverFullBody.boneMappings");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, limbMappings) == 0x80, "RootMotion_FinalIK_IKSolverFullBody.limbMappings");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, FABRIKPass) == 0x88, "RootMotion_FinalIK_IKSolverFullBody.FABRIKPass");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, OnPreRead) == 0x90, "RootMotion_FinalIK_IKSolverFullBody.OnPreRead");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, OnPreSolve) == 0x98, "RootMotion_FinalIK_IKSolverFullBody.OnPreSolve");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, OnPreIteration) == 0xa0, "RootMotion_FinalIK_IKSolverFullBody.OnPreIteration");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, OnPostIteration) == 0xa8, "RootMotion_FinalIK_IKSolverFullBody.OnPostIteration");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, OnPreBend) == 0xb0, "RootMotion_FinalIK_IKSolverFullBody.OnPreBend");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, OnPostSolve) == 0xb8, "RootMotion_FinalIK_IKSolverFullBody.OnPostSolve");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, OnStoreDefaultLocalState) == 0xc0, "RootMotion_FinalIK_IKSolverFullBody.OnStoreDefaultLocalState");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFullBody, OnFixTransforms) == 0xc8, "RootMotion_FinalIK_IKSolverFullBody.OnFixTransforms");
 
 }  // namespace pha::game

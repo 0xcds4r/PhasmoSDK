@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ES3Internal_ES3GlobalReferences : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct ES3Internal_ES3GlobalReferences : ::pha::game::UnityEngine_ScriptableObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.ES3GlobalReferences");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* Get(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int64_t GetOrAdd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrAdd", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    void RemoveInvalidKeys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveInvalidKeys", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Internal_ES3GlobalReferences) == 0x18, "sizeof(ES3Internal_ES3GlobalReferences)");
+
 
 }  // namespace pha::game

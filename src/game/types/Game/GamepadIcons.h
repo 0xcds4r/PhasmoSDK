@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,40 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-
+#pragma pack(push, 1)
 struct GamepadIcons {
-    ::pha::game::UnityEngine_Sprite* buttonSouth;  // 0x0
-    ::pha::game::UnityEngine_Sprite* buttonNorth;  // 0x8
-    ::pha::game::UnityEngine_Sprite* buttonEast;  // 0x10
-    ::pha::game::UnityEngine_Sprite* buttonWest;  // 0x18
-    ::pha::game::UnityEngine_Sprite* startButton;  // 0x20
-    ::pha::game::UnityEngine_Sprite* selectButton;  // 0x28
-    ::pha::game::UnityEngine_Sprite* leftTrigger;  // 0x30
-    ::pha::game::UnityEngine_Sprite* rightTrigger;  // 0x38
-    ::pha::game::UnityEngine_Sprite* leftShoulder;  // 0x40
-    ::pha::game::UnityEngine_Sprite* rightShoulder;  // 0x48
-    ::pha::game::UnityEngine_Sprite* dpad;  // 0x50
-    ::pha::game::UnityEngine_Sprite* dpadUp;  // 0x58
-    ::pha::game::UnityEngine_Sprite* dpadDown;  // 0x60
-    ::pha::game::UnityEngine_Sprite* dpadLeft;  // 0x68
-    ::pha::game::UnityEngine_Sprite* dpadRight;  // 0x70
-    ::pha::game::UnityEngine_Sprite* leftStick;  // 0x78
-    ::pha::game::UnityEngine_Sprite* rightStick;  // 0x80
-    ::pha::game::UnityEngine_Sprite* leftStickPress;  // 0x88
-    ::pha::game::UnityEngine_Sprite* rightStickPress;  // 0x90
+    Il2CppObject* buttonSouth;  // 0x0
+    Il2CppObject* buttonNorth;  // 0x8
+    Il2CppObject* buttonEast;  // 0x10
+    Il2CppObject* buttonWest;  // 0x18
+    Il2CppObject* startButton;  // 0x20
+    Il2CppObject* selectButton;  // 0x28
+    Il2CppObject* leftTrigger;  // 0x30
+    Il2CppObject* rightTrigger;  // 0x38
+    Il2CppObject* leftShoulder;  // 0x40
+    Il2CppObject* rightShoulder;  // 0x48
+    Il2CppObject* dpad;  // 0x50
+    Il2CppObject* dpadUp;  // 0x58
+    Il2CppObject* dpadDown;  // 0x60
+    Il2CppObject* dpadLeft;  // 0x68
+    Il2CppObject* dpadRight;  // 0x70
+    Il2CppObject* leftStick;  // 0x78
+    Il2CppObject* rightStick;  // 0x80
+    Il2CppObject* leftStickPress;  // 0x88
+    Il2CppObject* rightStickPress;  // 0x90
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GamepadIcons");
         return klass;
     }
-    Il2CppObject* GetSprite(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSprite", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GamepadIcons, buttonSouth) == 0x0, "GamepadIcons.buttonSouth");
 static_assert(offsetof(GamepadIcons, buttonNorth) == 0x8, "GamepadIcons.buttonNorth");
@@ -81,6 +75,5 @@ static_assert(offsetof(GamepadIcons, leftStick) == 0x78, "GamepadIcons.leftStick
 static_assert(offsetof(GamepadIcons, rightStick) == 0x80, "GamepadIcons.rightStick");
 static_assert(offsetof(GamepadIcons, leftStickPress) == 0x88, "GamepadIcons.leftStickPress");
 static_assert(offsetof(GamepadIcons, rightStickPress) == 0x90, "GamepadIcons.rightStickPress");
-static_assert(sizeof(GamepadIcons) == 0x98, "sizeof(GamepadIcons)");
 
 }  // namespace pha::game

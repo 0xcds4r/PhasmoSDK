@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_GUISettings : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_GUISettings : ::pha::il2cpp::Il2CppObject {
     bool m_DoubleClickSelectsWord;  // 0x10
     bool m_TripleClickSelectsLine;  // 0x11
     uint8_t _pad_0x12[0x2];
-    ::pha::unity::Color m_CursorColor;  // 0x14
+    Il2CppObject* m_CursorColor;  // 0x14
+    uint8_t _pad_0x1c[0x8];
     float m_CursorFlashSpeed;  // 0x24
-    ::pha::unity::Color m_SelectionColor;  // 0x28
+    Il2CppObject* m_SelectionColor;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GUISettings");
+        return klass;
+    }
+    static float Internal_GetCursorFlashSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetCursorFlashSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    bool get_doubleClickSelectsWord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_doubleClickSelectsWord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_tripleClickSelectsLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tripleClickSelectsLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_cursorColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_cursorFlashSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorFlashSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_selectionColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectionColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GUISettings) == 0x38, "sizeof(UnityEngine_GUISettings)");
+static_assert(offsetof(UnityEngine_GUISettings, m_DoubleClickSelectsWord) == 0x10, "UnityEngine_GUISettings.m_DoubleClickSelectsWord");
+static_assert(offsetof(UnityEngine_GUISettings, m_TripleClickSelectsLine) == 0x11, "UnityEngine_GUISettings.m_TripleClickSelectsLine");
+static_assert(offsetof(UnityEngine_GUISettings, m_CursorColor) == 0x14, "UnityEngine_GUISettings.m_CursorColor");
+static_assert(offsetof(UnityEngine_GUISettings, m_CursorFlashSpeed) == 0x24, "UnityEngine_GUISettings.m_CursorFlashSpeed");
+static_assert(offsetof(UnityEngine_GUISettings, m_SelectionColor) == 0x28, "UnityEngine_GUISettings.m_SelectionColor");
 
 }  // namespace pha::game

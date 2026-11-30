@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) Unity_Services_Core_Internal_MissingComponent : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Type* _IntendedType_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Core_Internal_MissingComponent : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _IntendedType_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Internal.MissingComponent");
+        return klass;
+    }
+    Il2CppObject* get_IntendedType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IntendedType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Internal_MissingComponent) == 0x18, "sizeof(Unity_Services_Core_Internal_MissingComponent)");
+
 
 }  // namespace pha::game

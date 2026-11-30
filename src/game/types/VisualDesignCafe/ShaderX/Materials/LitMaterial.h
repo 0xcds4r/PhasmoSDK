@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,204 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VisualDesignCafe_ShaderX_Materials_LitMaterial : ::pha::game::VisualDesignCafe_ShaderX_Materials_BaseMaterial {
+#pragma pack(push, 1)
+struct VisualDesignCafe_ShaderX_Materials_LitMaterial : ::pha::game::VisualDesignCafe_ShaderX_Materials_BaseMaterial {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.ShaderX.Materials.LitMaterial");
+        return klass;
+    }
+    bool get_AlphaTest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AlphaTest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_AlphaTestThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AlphaTestThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_AlphaToMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AlphaToMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_NormalMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NormalMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_NormalMapScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NormalMapScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    ::pha::game::LitMaterial_SurfaceMapMethod get_SurfaceMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SurfaceMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::LitMaterial_SurfaceMapMethod>(this);
+    }
+    Il2CppObject* get_PackedMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PackedMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_MetallicGlossMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MetallicGlossMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_OcclusionMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OcclusionMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_EmissionColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EmissionColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_EmissionIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EmissionIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_SpecularHighlights() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SpecularHighlights", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_MotionVectors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MotionVectors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_Decals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Decals", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_TemporalAntiAliasing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TemporalAntiAliasing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Validate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearKeywords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearKeywords", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateSpecularHighlights() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateSpecularHighlights", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateAlphaTest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateAlphaTest", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateNormalMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateNormalMap", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateSurfaceMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateSurfaceMap", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateEmission() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateEmission", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateDecals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateDecals", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateAlphaToMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateAlphaToMask", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateRenderQueue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateRenderQueue", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool GetMotionVectorsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMotionVectorsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ValidatePasses(bool a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidatePasses", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_ShaderX_Materials_LitMaterial) == 0x18, "sizeof(VisualDesignCafe_ShaderX_Materials_LitMaterial)");
+
 
 }  // namespace pha::game

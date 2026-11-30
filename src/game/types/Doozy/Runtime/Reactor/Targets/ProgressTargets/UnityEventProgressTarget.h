@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Reactor/MetaProgressTarget_FloatEvent_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Reactor_Targets_ProgressTargets_UnityEventProgressTarget : ::pha::game::Doozy_Runtime_Reactor_MetaProgressTarget_FloatEvent_ {
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Targets_ProgressTargets_UnityEventProgressTarget : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x20];
     bool WholeNumbers;  // 0x30
     bool UseMultiplier;  // 0x31
     uint8_t _pad_0x32[0x2];
     float Multiplier;  // 0x34
-    float m_TargetValue;  // 0x38
+    float field_38;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Targets.ProgressTargets.UnityEventProgressTarget");
+        return klass;
+    }
+    void set_multiplier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_multiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useMultiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useMultiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_multiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void UpdateTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_useMultiplier(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useMultiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_wholeNumbers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wholeNumbers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_wholeNumbers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wholeNumbers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Targets_ProgressTargets_UnityEventProgressTarget) == 0x40, "sizeof(Doozy_Runtime_Reactor_Targets_ProgressTargets_UnityEventProgressTarget)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_UnityEventProgressTarget, WholeNumbers) == 0x30, "Doozy_Runtime_Reactor_Targets_ProgressTargets_UnityEventProgressTarget.WholeNumbers");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_UnityEventProgressTarget, UseMultiplier) == 0x31, "Doozy_Runtime_Reactor_Targets_ProgressTargets_UnityEventProgressTarget.UseMultiplier");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_UnityEventProgressTarget, Multiplier) == 0x34, "Doozy_Runtime_Reactor_Targets_ProgressTargets_UnityEventProgressTarget.Multiplier");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_UnityEventProgressTarget, field_38) == 0x38, "Doozy_Runtime_Reactor_Targets_ProgressTargets_UnityEventProgressTarget.field_38");
 
 }  // namespace pha::game

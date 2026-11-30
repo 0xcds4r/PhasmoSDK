@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,397 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_DebugDisplaySettingsRendering : ::pha::il2cpp::Il2CppObject {
-    int32_t m_WireframeMode;  // 0x10
-    bool m_Overdraw;  // 0x14
-    uint8_t _pad_0x15[0x3];
-    int32_t m_OverdrawMode;  // 0x18
-    int32_t _maxOverdrawCount_k__BackingField;  // 0x1c
-    int32_t _fullScreenDebugMode_k__BackingField;  // 0x20
-    int32_t _fullScreenDebugModeOutputSizeScreenPercent_k__BackingField;  // 0x24
-    int32_t _sceneOverrideMode_k__BackingField;  // 0x28
-    int32_t _mipInfoMode_k__BackingField;  // 0x2c
-    int32_t _postProcessingDebugMode_k__BackingField;  // 0x30
-    bool _enableMsaa_k__BackingField;  // 0x34
-    bool _enableHDR_k__BackingField;  // 0x35
-    uint8_t _pad_0x36[0x2];
-    int32_t _taaDebugMode_k__BackingField;  // 0x38
-    int32_t _validationMode_k__BackingField;  // 0x3c
-    int32_t _validationChannels_k__BackingField;  // 0x40
-    float _validationRangeMin_k__BackingField;  // 0x44
-    float _validationRangeMax_k__BackingField;  // 0x48
-    uint8_t _tail_0x4c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DebugDisplaySettingsRendering : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_WireframeMode;  // 0x10
+    bool m_Overdraw() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    Il2CppObject* m_OverdrawMode;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DebugDisplaySettingsRendering");
+        return klass;
+    }
+    Il2CppObject* get_wireframeMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wireframeMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_wireframeMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wireframeMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_overdraw() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overdraw", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_overdraw(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overdraw", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_overdrawMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overdrawMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_overdrawMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overdrawMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_maxOverdrawCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxOverdrawCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_maxOverdrawCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxOverdrawCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateDebugSceneOverrideMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDebugSceneOverrideMode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_fullScreenDebugMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fullScreenDebugMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fullScreenDebugMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fullScreenDebugMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_stpDebugViewIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stpDebugViewIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_stpDebugViewIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stpDebugViewIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_fullScreenDebugModeOutputSizeScreenPercent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fullScreenDebugModeOutputSizeScreenPercent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_fullScreenDebugModeOutputSizeScreenPercent(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fullScreenDebugModeOutputSizeScreenPercent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sceneOverrideMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sceneOverrideMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sceneOverrideMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sceneOverrideMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_mipInfoMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipInfoMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_mipInfoMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mipInfoMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_mipDebugStatusShowCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipDebugStatusShowCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_mipDebugStatusShowCode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mipDebugStatusShowCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_mipDebugStatusMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipDebugStatusMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_mipDebugStatusMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mipDebugStatusMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_mipDebugOpacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipDebugOpacity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_mipDebugOpacity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mipDebugOpacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_mipDebugRecentUpdateCooldown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipDebugRecentUpdateCooldown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_mipDebugRecentUpdateCooldown(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mipDebugRecentUpdateCooldown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_mipDebugMaterialTextureSlot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipDebugMaterialTextureSlot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_mipDebugMaterialTextureSlot(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mipDebugMaterialTextureSlot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_showInfoForAllSlots() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showInfoForAllSlots", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_showInfoForAllSlots(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_showInfoForAllSlots", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_canAggregateData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canAggregateData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_mipDebugTerrainTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipDebugTerrainTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_mipDebugTerrainTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mipDebugTerrainTexture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_postProcessingDebugMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_postProcessingDebugMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_postProcessingDebugMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_postProcessingDebugMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableMsaa() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableMsaa", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableMsaa(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableMsaa", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableHDR() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableHDR", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableHDR(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableHDR", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::DebugDisplaySettingsRendering_TaaDebugMode get_taaDebugMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_taaDebugMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DebugDisplaySettingsRendering_TaaDebugMode>(this);
+    }
+    void set_taaDebugMode(::pha::game::DebugDisplaySettingsRendering_TaaDebugMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_taaDebugMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_validationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_validationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_validationMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_validationMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_validationChannels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_validationChannels", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_validationChannels(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_validationChannels", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_validationRangeMin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_validationRangeMin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_validationRangeMin(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_validationRangeMin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_validationRangeMax() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_validationRangeMax", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_validationRangeMax(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_validationRangeMax", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AreAnySettingsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AreAnySettingsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsPostProcessingAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPostProcessingAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsLightingActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLightingActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool TryGetScreenClearColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetScreenClearColor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DebugDisplaySettingsRendering) == 0x50, "sizeof(UnityEngine_Rendering_Universal_DebugDisplaySettingsRendering)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugDisplaySettingsRendering, m_WireframeMode) == 0x10, "UnityEngine_Rendering_Universal_DebugDisplaySettingsRendering.m_WireframeMode");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugDisplaySettingsRendering, m_OverdrawMode) == 0x18, "UnityEngine_Rendering_Universal_DebugDisplaySettingsRendering.m_OverdrawMode");
 
 }  // namespace pha::game

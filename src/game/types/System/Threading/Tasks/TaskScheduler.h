@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,115 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_Tasks_TaskScheduler : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Threading_Tasks_TaskScheduler : ::pha::il2cpp::Il2CppObject {
     int32_t m_taskSchedulerId;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.TaskScheduler");
+        return klass;
+    }
+    void QueueTask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueTask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryExecuteTaskInline(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryExecuteTaskInline", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    int32_t get_MaximumConcurrencyLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaximumConcurrencyLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool TryRunInline(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryRunInline", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryDequeue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryDequeue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void NotifyWorkItemProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyWorkItemProgress", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_RequiresAtomicStartTransition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequiresAtomicStartTransition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* get_Default() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Default", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_InternalCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalCurrent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* FromCurrentSynchronizationContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromCurrentSynchronizationContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    int32_t get_Id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool TryExecuteTask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryExecuteTask", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static void PublishUnobservedTaskException(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PublishUnobservedTaskException", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_TaskScheduler) == 0x18, "sizeof(System_Threading_Tasks_TaskScheduler)");
+static_assert(offsetof(System_Threading_Tasks_TaskScheduler, m_taskSchedulerId) == 0x10, "System_Threading_Tasks_TaskScheduler.m_taskSchedulerId");
 
 }  // namespace pha::game

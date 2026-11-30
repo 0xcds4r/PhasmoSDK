@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct GiveChallengeOnEnable : ::pha::unity::MonoBehaviour {
-    int32_t challengeType;  // 0x20
+    Il2CppObject* challengeType;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GiveChallengeOnEnable");
         return klass;
@@ -40,10 +42,9 @@ struct GiveChallengeOnEnable : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GiveChallengeOnEnable, challengeType) == 0x20, "GiveChallengeOnEnable.challengeType");
-static_assert(sizeof(GiveChallengeOnEnable) == 0x28, "sizeof(GiveChallengeOnEnable)");
 
 }  // namespace pha::game

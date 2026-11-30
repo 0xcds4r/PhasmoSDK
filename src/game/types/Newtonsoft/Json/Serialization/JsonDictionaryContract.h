@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,31 +30,135 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Serialization_JsonContract;
-struct Newtonsoft_Json_Serialization_ObjectConstructor_object_;
-struct System_Func_object_;
-struct System_Func_string__string_;
-struct System_Reflection_ConstructorInfo;
-struct System_Type;
-
-struct alignas(8) Newtonsoft_Json_Serialization_JsonDictionaryContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContainerContract {
-    ::pha::game::System_Func_string__string_* _DictionaryKeyResolver_k__BackingField;  // 0xc0
-    ::pha::game::System_Type* _DictionaryKeyType_k__BackingField;  // 0xc8
-    ::pha::game::System_Type* _DictionaryValueType_k__BackingField;  // 0xd0
-    ::pha::game::Newtonsoft_Json_Serialization_JsonContract* _KeyContract_k__BackingField;  // 0xd8
-    ::pha::game::System_Type* _genericCollectionDefinitionType;  // 0xe0
-    ::pha::game::System_Type* _genericWrapperType;  // 0xe8
-    ::pha::game::Newtonsoft_Json_Serialization_ObjectConstructor_object_* _genericWrapperCreator;  // 0xf0
-    ::pha::game::System_Func_object_* _genericTemporaryDictionaryCreator;  // 0xf8
-    bool _ShouldCreateWrapper_k__BackingField;  // 0x100
-    uint8_t _pad_0x101[0x7];
-    ::pha::game::System_Reflection_ConstructorInfo* _parameterizedConstructor;  // 0x108
-    ::pha::game::Newtonsoft_Json_Serialization_ObjectConstructor_object_* _overrideCreator;  // 0x110
-    ::pha::game::Newtonsoft_Json_Serialization_ObjectConstructor_object_* _parameterizedCreator;  // 0x118
-    bool _HasParameterizedCreator_k__BackingField;  // 0x120
-    uint8_t _tail_0x121[0x7];
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_JsonDictionaryContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContainerContract {
+    uint8_t _pad_0xa0[0x40];
+    Il2CppObject* _genericCollectionDefinitionType;  // 0xe0
+    Il2CppObject* _genericWrapperType;  // 0xe8
+    Il2CppObject* _genericWrapperCreator;  // 0xf0
+    Il2CppObject* _genericTemporaryDictionaryCreator;  // 0xf8
+    uint8_t _pad_0x100[0x8];
+    Il2CppObject* _parameterizedConstructor;  // 0x108
+    Il2CppObject* _overrideCreator;  // 0x110
+    Il2CppObject* _parameterizedCreator;  // 0x118
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.JsonDictionaryContract");
+        return klass;
+    }
+    Il2CppObject* get_DictionaryKeyResolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DictionaryKeyResolver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DictionaryKeyResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DictionaryKeyResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DictionaryKeyType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DictionaryKeyType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DictionaryValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DictionaryValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_KeyContract() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyContract", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_KeyContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeyContract", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ShouldCreateWrapper() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShouldCreateWrapper", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_ParameterizedCreator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParameterizedCreator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_OverrideCreator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OverrideCreator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_OverrideCreator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OverrideCreator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasParameterizedCreator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasParameterizedCreator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_HasParameterizedCreator(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HasParameterizedCreator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasParameterizedCreatorInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasParameterizedCreatorInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* CreateWrapper(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWrapper", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateTemporaryDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTemporaryDictionary", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_JsonDictionaryContract) == 0x128, "sizeof(Newtonsoft_Json_Serialization_JsonDictionaryContract)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonDictionaryContract, _genericCollectionDefinitionType) == 0xe0, "Newtonsoft_Json_Serialization_JsonDictionaryContract._genericCollectionDefinitionType");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonDictionaryContract, _genericWrapperType) == 0xe8, "Newtonsoft_Json_Serialization_JsonDictionaryContract._genericWrapperType");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonDictionaryContract, _genericWrapperCreator) == 0xf0, "Newtonsoft_Json_Serialization_JsonDictionaryContract._genericWrapperCreator");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonDictionaryContract, _genericTemporaryDictionaryCreator) == 0xf8, "Newtonsoft_Json_Serialization_JsonDictionaryContract._genericTemporaryDictionaryCreator");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonDictionaryContract, _parameterizedConstructor) == 0x108, "Newtonsoft_Json_Serialization_JsonDictionaryContract._parameterizedConstructor");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonDictionaryContract, _overrideCreator) == 0x110, "Newtonsoft_Json_Serialization_JsonDictionaryContract._overrideCreator");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonDictionaryContract, _parameterizedCreator) == 0x118, "Newtonsoft_Json_Serialization_JsonDictionaryContract._parameterizedCreator");
 
 }  // namespace pha::game

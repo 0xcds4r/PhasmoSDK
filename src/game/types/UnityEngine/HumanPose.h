@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_HumanPose {
-    ::pha::unity::Vector3 bodyPosition;  // 0x0
-    ::pha::unity::Quaternion bodyRotation;  // 0xc
-    uint8_t _pad_0x1c[0x4];
-    Il2CppArray<float>* muscles;  // 0x20
+    Il2CppObject* bodyPosition;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* bodyRotation;  // 0xc
+    uint8_t _pad_0x14[0xc];
+    float muscles;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.HumanPose");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_HumanPose) == 0x28, "sizeof(UnityEngine_HumanPose)");
+static_assert(offsetof(UnityEngine_HumanPose, bodyPosition) == 0x0, "UnityEngine_HumanPose.bodyPosition");
+static_assert(offsetof(UnityEngine_HumanPose, bodyRotation) == 0xc, "UnityEngine_HumanPose.bodyRotation");
+static_assert(offsetof(UnityEngine_HumanPose, muscles) == 0x20, "UnityEngine_HumanPose.muscles");
 
 }  // namespace pha::game

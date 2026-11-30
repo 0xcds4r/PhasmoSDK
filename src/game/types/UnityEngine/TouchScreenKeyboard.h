@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,254 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TouchScreenKeyboard : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_TouchScreenKeyboard : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TouchScreenKeyboard");
+        return klass;
+    }
+    static void Internal_Destroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Destroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Destroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Destroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* TouchScreenKeyboard_InternalConstructorHelper(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TouchScreenKeyboard_InternalConstructorHelper", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static bool get_isSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_disableInPlaceEditing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disableInPlaceEditing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_isInPlaceEditingAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInPlaceEditingAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool IsInPlaceEditingAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInPlaceEditingAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* Open(Il2CppString* a0, Il2CppObject* a1, bool a2, bool a3, bool a4, bool a5, Il2CppString* a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Open", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static Il2CppObject* Open(Il2CppString* a0, Il2CppObject* a1, bool a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Open", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* Open(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Open", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void set_hideInput(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hideInput", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::TouchScreenKeyboard_InputFieldAppearance get_inputFieldAppearance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputFieldAppearance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::TouchScreenKeyboard_InputFieldAppearance>();
+    }
+    bool get_active() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_active", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_active(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_active", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TouchScreenKeyboard_Status get_status() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_status", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TouchScreenKeyboard_Status>(this);
+    }
+    void set_characterLimit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_characterLimit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_canGetSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canGetSelection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_canSetSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canSetSelection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_selection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void GetSelection(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSelection", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetSelection(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSelection", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* TouchScreenKeyboard_InternalConstructorHelper_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TouchScreenKeyboard_InternalConstructorHelper_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void get_text_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_text_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_active_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_active_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void set_active_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_active_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static ::pha::game::TouchScreenKeyboard_Status get_status_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_status_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::TouchScreenKeyboard_Status>(a0);
+    }
+    static void set_characterLimit_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_characterLimit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_canGetSelection_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canGetSelection_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool get_canSetSelection_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canSetSelection_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TouchScreenKeyboard) == 0x18, "sizeof(UnityEngine_TouchScreenKeyboard)");
+static_assert(offsetof(UnityEngine_TouchScreenKeyboard, m_Ptr) == 0x10, "UnityEngine_TouchScreenKeyboard.m_Ptr");
 
 }  // namespace pha::game

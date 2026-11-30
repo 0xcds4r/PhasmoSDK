@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_MemberInfo;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* fullTypeName;  // 0x10
-    ::pha::il2cpp::Il2CppString* assemblyString;  // 0x18
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* fullTypeName;  // 0x10
+    Il2CppString* assemblyString;  // 0x18
     bool hasTypeForwardedFrom;  // 0x20
     uint8_t _pad_0x21[0x7];
-    Il2CppArray<::pha::game::System_Reflection_MemberInfo*>* memberInfos;  // 0x28
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* memberNames;  // 0x30
-    Il2CppArray<::pha::game::System_Type*>* memberTypes;  // 0x38
+    Il2CppObject* memberInfos;  // 0x28
+    Il2CppString* memberNames;  // 0x30
+    Il2CppObject* memberTypes;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.SerObjectInfoCache");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache) == 0x40, "sizeof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache, fullTypeName) == 0x10, "System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache.fullTypeName");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache, assemblyString) == 0x18, "System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache.assemblyString");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache, hasTypeForwardedFrom) == 0x20, "System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache.hasTypeForwardedFrom");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache, memberInfos) == 0x28, "System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache.memberInfos");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache, memberNames) == 0x30, "System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache.memberNames");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache, memberTypes) == 0x38, "System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache.memberTypes");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Common_RandomInt : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Doozy_Runtime_Common_RandomInt : ::pha::il2cpp::Il2CppObject {
     int32_t MIN;  // 0x10
     int32_t MAX;  // 0x14
-    int32_t _currentValue_k__BackingField;  // 0x18
-    int32_t _previousValue_k__BackingField;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Common.RandomInt");
+        return klass;
+    }
+    int32_t get_random() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_random", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_currentValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_previousValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_previousValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_previousValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_max() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_max", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_randomValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_randomValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Reset(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t get_min() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_min", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_currentValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_max(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_max", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_min(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_min", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Common_RandomInt) == 0x20, "sizeof(Doozy_Runtime_Common_RandomInt)");
+static_assert(offsetof(Doozy_Runtime_Common_RandomInt, MIN) == 0x10, "Doozy_Runtime_Common_RandomInt.MIN");
+static_assert(offsetof(Doozy_Runtime_Common_RandomInt, MAX) == 0x14, "Doozy_Runtime_Common_RandomInt.MAX");
 
 }  // namespace pha::game

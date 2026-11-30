@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,476 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_TextCore_Text_TextGenerationSettings;
-struct UnityEngine_TextCore_Text_TextInfo;
-
-struct alignas(8) UnityEngine_TextCore_Text_TextHandle : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector2 m_PreferredSize;  // 0x10
-    ::pha::game::UnityEngine_TextCore_Text_TextInfo* m_TextInfo;  // 0x18
-    int32_t m_PreviousGenerationSettingsHash;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_TextCore_Text_TextGenerationSettings* textGenerationSettings;  // 0x28
-    bool isDirty;  // 0x30
-    uint8_t _tail_0x31[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_TextHandle : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* nativeSettings;  // 0x10
+    uint8_t _pad_0x18[0x60];
+    Il2CppObject* m_ScreenRect;  // 0x78
+    uint8_t _pad_0x80[0x8];
+    float m_LineHeightDefault;  // 0x88
+    bool m_IsPlaceholder;  // 0x8c
+    bool m_IsEllided;  // 0x8d
+    uint8_t _pad_0x8e[0x2];
+    Il2CppObject* textGenerationInfo;  // 0x90
+    uint8_t _pad_0x98[0xc];
+    int32_t m_PreviousGenerationSettingsHash;  // 0xa4
+    bool isDirty;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextHandle");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void InitThreadArrays() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitThreadArrays", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* get_settingsArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_settingsArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_generators() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_generators", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_textInfosCommon() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textInfosCommon", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_textInfoCommon() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textInfoCommon", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_generator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_generator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_preferredSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preferredSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_preferredSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_preferredSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_TextInfoNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TextInfoNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_TextInfoNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TextInfoNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsCachedPermanent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCachedPermanent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsCachedPermanent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsCachedPermanent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsCachedTemporary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCachedTemporary", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsCachedTemporary(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsCachedTemporary", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useAdvancedText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useAdvancedText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_characterCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_characterCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void AddTextInfoToPermanentCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTextInfoToPermanentCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddTextInfoToTemporaryCache(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTextInfoToTemporaryCache", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveTextInfoFromTemporaryCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveTextInfoFromTemporaryCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveTextInfoFromPermanentCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveTextInfoFromPermanentCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void UpdateCurrentFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCurrentFrame", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppObject* get_textInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsDirty(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDirty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_IsPlaceholder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPlaceholder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdatePreferredValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePreferredValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* UpdateWithHash(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateWithHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool PrepareFontAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareFontAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdatePreferredSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePreferredSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static float ConvertPixelUnitsToTextCoreRelativeUnits(float a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertPixelUnitsToTextCoreRelativeUnits", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float GetLineHeightDefault(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLineHeightDefault", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    Il2CppObject* GetCursorPositionFromStringIndexUsingCharacterHeight(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCursorPositionFromStringIndexUsingCharacterHeight", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetCursorPositionFromStringIndexUsingLineHeight(int32_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCursorPositionFromStringIndexUsingLineHeight", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetHighlightRectangles(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHighlightRectangles", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t GetCursorIndexFromPosition(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCursorIndexFromPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t LineDownCharacterPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LineDownCharacterPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t LineUpCharacterPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LineUpCharacterPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t FindIntersectingLink(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindIntersectingLink", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetCorrespondingStringIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCorrespondingStringIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetLineInfoFromCharacterIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLineInfoFromCharacterIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetLineNumber(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLineNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    float GetLineHeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLineHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetLineHeightFromCharacterIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLineHeightFromCharacterIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetCharacterHeightFromIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacterHeightFromIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppString* Substring(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Substring", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    int32_t PreviousCodePointIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreviousCodePointIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t NextCodePointIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextCodePointIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetStartOfNextWord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStartOfNextWord", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetEndOfPreviousWord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEndOfPreviousWord", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetFirstCharacterIndexOnLine(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFirstCharacterIndexOnLine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetLastCharacterIndexOnLine(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastCharacterIndexOnLine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t IndexOf(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t LastIndexOf(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOf", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void SelectCurrentWord(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectCurrentWord", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SelectCurrentParagraph(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectCurrentParagraph", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SelectToPreviousParagraph(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectToPreviousParagraph", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SelectToNextParagraph(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectToNextParagraph", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SelectToStartOfParagraph(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectToStartOfParagraph", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SelectToEndOfParagraph(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectToEndOfParagraph", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsAdvancedTextEnabledForElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAdvancedTextEnabledForElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0xa9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextHandle) == 0x38, "sizeof(UnityEngine_TextCore_Text_TextHandle)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextHandle, nativeSettings) == 0x10, "UnityEngine_TextCore_Text_TextHandle.nativeSettings");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextHandle, m_ScreenRect) == 0x78, "UnityEngine_TextCore_Text_TextHandle.m_ScreenRect");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextHandle, m_LineHeightDefault) == 0x88, "UnityEngine_TextCore_Text_TextHandle.m_LineHeightDefault");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextHandle, m_IsPlaceholder) == 0x8c, "UnityEngine_TextCore_Text_TextHandle.m_IsPlaceholder");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextHandle, m_IsEllided) == 0x8d, "UnityEngine_TextCore_Text_TextHandle.m_IsEllided");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextHandle, textGenerationInfo) == 0x90, "UnityEngine_TextCore_Text_TextHandle.textGenerationInfo");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextHandle, m_PreviousGenerationSettingsHash) == 0xa4, "UnityEngine_TextCore_Text_TextHandle.m_PreviousGenerationSettingsHash");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextHandle, isDirty) == 0xa8, "UnityEngine_TextCore_Text_TextHandle.isDirty");
 
 }  // namespace pha::game

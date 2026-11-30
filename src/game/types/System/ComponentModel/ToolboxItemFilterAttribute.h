@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_ToolboxItemFilterAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _typeId;  // 0x10
-    ::pha::il2cpp::Il2CppString* _FilterString_k__BackingField;  // 0x18
-    int32_t _FilterType_k__BackingField;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct System_ComponentModel_ToolboxItemFilterAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _typeId;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.ToolboxItemFilterAttribute");
+        return klass;
+    }
+    Il2CppString* get_FilterString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FilterString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_FilterType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FilterType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TypeId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Match(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Match", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_ToolboxItemFilterAttribute) == 0x28, "sizeof(System_ComponentModel_ToolboxItemFilterAttribute)");
+static_assert(offsetof(System_ComponentModel_ToolboxItemFilterAttribute, _typeId) == 0x10, "System_ComponentModel_ToolboxItemFilterAttribute._typeId");
 
 }  // namespace pha::game

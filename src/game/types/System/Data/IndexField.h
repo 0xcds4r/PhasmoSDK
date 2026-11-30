@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataColumn;
-
-struct alignas(8) System_Data_IndexField : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataColumn* Column;  // 0x10
-    bool IsDescending;  // 0x18
-    uint8_t _tail_0x19[0x7];
+#pragma pack(push, 1)
+struct System_Data_IndexField {
+    Il2CppObject* Column;  // 0x0
+    bool IsDescending;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.IndexField");
+        return klass;
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_IndexField) == 0x20, "sizeof(System_Data_IndexField)");
+static_assert(offsetof(System_Data_IndexField, Column) == 0x0, "System_Data_IndexField.Column");
+static_assert(offsetof(System_Data_IndexField, IsDescending) == 0x8, "System_Data_IndexField.IsDescending");
 
 }  // namespace pha::game

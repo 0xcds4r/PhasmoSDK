@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/FrameTimeSample.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,19 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_FrameTiming;
-struct UnityEngine_Rendering_BottleneckHistory;
-struct UnityEngine_Rendering_FrameTimeSampleHistory;
-
-struct alignas(8) UnityEngine_Rendering_DebugFrameTiming : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_FrameTimeSampleHistory* m_FrameHistory;  // 0x10
-    ::pha::game::UnityEngine_Rendering_BottleneckHistory* m_BottleneckHistory;  // 0x18
-    int32_t _bottleneckHistorySize_k__BackingField;  // 0x20
-    int32_t _sampleHistorySize_k__BackingField;  // 0x24
-    Il2CppArray<::pha::game::UnityEngine_FrameTiming*>* m_Timing;  // 0x28
-    ::pha::game::UnityEngine_Rendering_FrameTimeSample m_Sample;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_DebugFrameTiming : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_FrameHistory;  // 0x10
+    Il2CppObject* m_BottleneckHistory;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* m_Timing;  // 0x28
+    Il2CppObject* m_Sample;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.DebugFrameTiming");
+        return klass;
+    }
+    int32_t get_bottleneckHistorySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bottleneckHistorySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_bottleneckHistorySize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bottleneckHistorySize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_sampleHistorySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sampleHistorySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_sampleHistorySize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sampleHistorySize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateFrameTiming() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFrameTiming", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterDebugUI(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDebugUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_DebugFrameTiming) == 0x48, "sizeof(UnityEngine_Rendering_DebugFrameTiming)");
+static_assert(offsetof(UnityEngine_Rendering_DebugFrameTiming, m_FrameHistory) == 0x10, "UnityEngine_Rendering_DebugFrameTiming.m_FrameHistory");
+static_assert(offsetof(UnityEngine_Rendering_DebugFrameTiming, m_BottleneckHistory) == 0x18, "UnityEngine_Rendering_DebugFrameTiming.m_BottleneckHistory");
+static_assert(offsetof(UnityEngine_Rendering_DebugFrameTiming, m_Timing) == 0x28, "UnityEngine_Rendering_DebugFrameTiming.m_Timing");
+static_assert(offsetof(UnityEngine_Rendering_DebugFrameTiming, m_Sample) == 0x30, "UnityEngine_Rendering_DebugFrameTiming.m_Sample");
 
 }  // namespace pha::game

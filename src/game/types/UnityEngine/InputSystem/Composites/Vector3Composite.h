@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputBindingComposite_Vector3_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,17 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Composites_Vector3Composite : ::pha::game::UnityEngine_InputSystem_InputBindingComposite_Vector3_ {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Composites_Vector3Composite : ::pha::il2cpp::Il2CppObject {
     int32_t up;  // 0x10
     int32_t down;  // 0x14
     int32_t left;  // 0x18
     int32_t right;  // 0x1c
     int32_t forward;  // 0x20
     int32_t backward;  // 0x24
-    int32_t mode;  // 0x28
+    ::pha::game::Vector3Composite_Mode mode;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Composites.Vector3Composite");
+        return klass;
+    }
+    Il2CppObject* ReadValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    float EvaluateMagnitude(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateMagnitude", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Composites_Vector3Composite) == 0x30, "sizeof(UnityEngine_InputSystem_Composites_Vector3Composite)");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_Vector3Composite, up) == 0x10, "UnityEngine_InputSystem_Composites_Vector3Composite.up");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_Vector3Composite, down) == 0x14, "UnityEngine_InputSystem_Composites_Vector3Composite.down");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_Vector3Composite, left) == 0x18, "UnityEngine_InputSystem_Composites_Vector3Composite.left");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_Vector3Composite, right) == 0x1c, "UnityEngine_InputSystem_Composites_Vector3Composite.right");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_Vector3Composite, forward) == 0x20, "UnityEngine_InputSystem_Composites_Vector3Composite.forward");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_Vector3Composite, backward) == 0x24, "UnityEngine_InputSystem_Composites_Vector3Composite.backward");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_Vector3Composite, mode) == 0x28, "UnityEngine_InputSystem_Composites_Vector3Composite.mode");
 
 }  // namespace pha::game

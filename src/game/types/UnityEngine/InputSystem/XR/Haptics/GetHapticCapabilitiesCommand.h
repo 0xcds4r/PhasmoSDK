@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputDeviceCommand.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,18 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputDeviceCommand baseCommand;  // 0x10
-    uint32_t numChannels;  // 0x18
-    bool supportsImpulse;  // 0x1c
-    bool supportsBuffer;  // 0x1d
-    uint8_t _pad_0x1e[0x2];
-    uint32_t frequencyHz;  // 0x20
-    uint32_t maxBufferSize;  // 0x24
-    uint32_t optimalBufferSize;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand {
+    Il2CppObject* baseCommand;  // 0x0
+    uint32_t numChannels;  // 0x8
+    bool supportsImpulse;  // 0xc
+    bool supportsBuffer;  // 0xd
+    uint8_t _pad_0xe[0x2];
+    uint32_t frequencyHz;  // 0x10
+    uint32_t maxBufferSize;  // 0x14
+    uint32_t optimalBufferSize;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.Haptics.GetHapticCapabilitiesCommand");
+        return klass;
+    }
+    static Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_typeStatic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_typeStatic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_capabilities() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_capabilities", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand) == 0x30, "sizeof(UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand)");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand, baseCommand) == 0x0, "UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand.baseCommand");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand, numChannels) == 0x8, "UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand.numChannels");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand, supportsImpulse) == 0xc, "UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand.supportsImpulse");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand, supportsBuffer) == 0xd, "UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand.supportsBuffer");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand, frequencyHz) == 0x10, "UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand.frequencyHz");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand, maxBufferSize) == 0x14, "UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand.maxBufferSize");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand, optimalBufferSize) == 0x18, "UnityEngine_InputSystem_XR_Haptics_GetHapticCapabilitiesCommand.optimalBufferSize");
 
 }  // namespace pha::game

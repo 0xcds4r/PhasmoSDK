@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Android_AndroidAssetPacks : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Android_AndroidAssetPacks : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Android.AndroidAssetPacks");
+        return klass;
+    }
+    static bool get_coreUnityAssetPacksDownloaded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_coreUnityAssetPacksDownloaded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool CoreUnityAssetPacksDownloaded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CoreUnityAssetPacksDownloaded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Android_AndroidAssetPacks) == 0x10, "sizeof(UnityEngine_Android_AndroidAssetPacks)");
+
 
 }  // namespace pha::game

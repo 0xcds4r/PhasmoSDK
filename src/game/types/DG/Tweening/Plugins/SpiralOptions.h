@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct DG_Tweening_Plugins_SpiralOptions {
     float depth;  // 0x0
     float frequency;  // 0x4
     float speed;  // 0x8
-    int32_t mode;  // 0xc
-    bool snapping;  // 0x10
-    uint8_t _pad_0x11[0x3];
+    Il2CppObject* mode;  // 0xc
+    bool snapping() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x10, sizeof(value)); return value; }
     float unit;  // 0x14
-    ::pha::unity::Quaternion axisQ;  // 0x18
+    Il2CppObject* axisQ;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.SpiralOptions");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_SpiralOptions) == 0x28, "sizeof(DG_Tweening_Plugins_SpiralOptions)");
+static_assert(offsetof(DG_Tweening_Plugins_SpiralOptions, depth) == 0x0, "DG_Tweening_Plugins_SpiralOptions.depth");
+static_assert(offsetof(DG_Tweening_Plugins_SpiralOptions, frequency) == 0x4, "DG_Tweening_Plugins_SpiralOptions.frequency");
+static_assert(offsetof(DG_Tweening_Plugins_SpiralOptions, speed) == 0x8, "DG_Tweening_Plugins_SpiralOptions.speed");
+static_assert(offsetof(DG_Tweening_Plugins_SpiralOptions, mode) == 0xc, "DG_Tweening_Plugins_SpiralOptions.mode");
+static_assert(offsetof(DG_Tweening_Plugins_SpiralOptions, unit) == 0x14, "DG_Tweening_Plugins_SpiralOptions.unit");
+static_assert(offsetof(DG_Tweening_Plugins_SpiralOptions, axisQ) == 0x18, "DG_Tweening_Plugins_SpiralOptions.axisQ");
 
 }  // namespace pha::game

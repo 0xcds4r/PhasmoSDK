@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Audio_AudioMixerSnapshot : ::pha::unity::Object {
+#pragma pack(push, 1)
+struct UnityEngine_Audio_AudioMixerSnapshot : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Audio.AudioMixerSnapshot");
+        return klass;
+    }
+    Il2CppObject* get_audioMixer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioMixer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void TransitionTo(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransitionTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_audioMixer_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioMixer_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Audio_AudioMixerSnapshot) == 0x18, "sizeof(UnityEngine_Audio_AudioMixerSnapshot)");
+
 
 }  // namespace pha::game

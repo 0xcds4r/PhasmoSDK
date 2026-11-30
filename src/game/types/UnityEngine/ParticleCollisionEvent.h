@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ParticleCollisionEvent : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 m_Intersection;  // 0x10
-    ::pha::unity::Vector3 m_Normal;  // 0x1c
-    ::pha::unity::Vector3 m_Velocity;  // 0x28
-    int32_t m_ColliderInstanceID;  // 0x34
+#pragma pack(push, 1)
+struct UnityEngine_ParticleCollisionEvent {
+    Il2CppObject* m_Intersection;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* m_Normal;  // 0xc
+    uint8_t _pad_0x14[0x4];
+    Il2CppObject* m_Velocity;  // 0x18
+    uint8_t _pad_0x20[0x4];
+    int32_t m_ColliderInstanceID;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ParticleCollisionEvent");
+        return klass;
+    }
+    Il2CppObject* get_intersection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intersection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_velocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_velocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_colliderComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colliderComponent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* InstanceIDToColliderComponent(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstanceIDToColliderComponent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InstanceIDToColliderComponent_Injected(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstanceIDToColliderComponent_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ParticleCollisionEvent) == 0x38, "sizeof(UnityEngine_ParticleCollisionEvent)");
+static_assert(offsetof(UnityEngine_ParticleCollisionEvent, m_Intersection) == 0x0, "UnityEngine_ParticleCollisionEvent.m_Intersection");
+static_assert(offsetof(UnityEngine_ParticleCollisionEvent, m_Normal) == 0xc, "UnityEngine_ParticleCollisionEvent.m_Normal");
+static_assert(offsetof(UnityEngine_ParticleCollisionEvent, m_Velocity) == 0x18, "UnityEngine_ParticleCollisionEvent.m_Velocity");
+static_assert(offsetof(UnityEngine_ParticleCollisionEvent, m_ColliderInstanceID) == 0x24, "UnityEngine_ParticleCollisionEvent.m_ColliderInstanceID");
 
 }  // namespace pha::game

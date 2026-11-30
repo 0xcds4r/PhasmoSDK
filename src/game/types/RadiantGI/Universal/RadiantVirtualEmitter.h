@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,125 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) RadiantGI_Universal_RadiantVirtualEmitter : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Color color;  // 0x20
+#pragma pack(push, 1)
+struct RadiantGI_Universal_RadiantVirtualEmitter : ::pha::unity::MonoBehaviour {
+    Il2CppObject* color;  // 0x20
+    uint8_t _pad_0x28[0x8];
     bool addMaterialEmission;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::unity::Renderer* targetRenderer;  // 0x38
-    ::pha::game::UnityEngine_Material* material;  // 0x40
-    ::pha::il2cpp::Il2CppString* emissionPropertyName;  // 0x48
+    Il2CppObject* targetRenderer;  // 0x38
+    Il2CppObject* material;  // 0x40
+    Il2CppString* emissionPropertyName;  // 0x48
     int32_t materialIndex;  // 0x50
     float intensity;  // 0x54
     float range;  // 0x58
-    ::pha::unity::Vector3 boxCenter;  // 0x5c
-    ::pha::unity::Vector3 boxSize;  // 0x68
-    bool boundsInLocalSpace;  // 0x74
-    uint8_t _pad_0x75[0x3];
-    int32_t emissionNameId;  // 0x78
-    uint8_t _pad_0x7c[0x4];
-    ::pha::unity::Renderer* thisRenderer;  // 0x80
+    ::pha::game::RadiantVirtualEmitter_EmitterShape shape;  // 0x5c
+    Il2CppObject* shapeSize;  // 0x60
+    uint8_t _pad_0x68[0x4];
+    Il2CppObject* boxCenter;  // 0x6c
+    uint8_t _pad_0x74[0x4];
+    Il2CppObject* boxSize;  // 0x78
+    uint8_t _pad_0x80[0x4];
+    bool boundsInLocalSpace;  // 0x84
+    uint8_t _pad_0x85[0x3];
+    float fadeDistance;  // 0x88
+    int32_t renderingLayerMask;  // 0x8c
+    int32_t emissionNameId;  // 0x90
+    uint8_t _pad_0x94[0x4];
+    Il2CppObject* thisRenderer;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RadiantGI.Universal.RadiantVirtualEmitter");
+        return klass;
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetGIColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGIColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetGIColorAndRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGIColorAndRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetShapeBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShapeBounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetRangeBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRangeBounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetRotatedShapeWorldExtents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRotatedShapeWorldExtents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetBounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBounds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RadiantGI_Universal_RadiantVirtualEmitter) == 0x88, "sizeof(RadiantGI_Universal_RadiantVirtualEmitter)");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, color) == 0x20, "RadiantGI_Universal_RadiantVirtualEmitter.color");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, addMaterialEmission) == 0x30, "RadiantGI_Universal_RadiantVirtualEmitter.addMaterialEmission");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, targetRenderer) == 0x38, "RadiantGI_Universal_RadiantVirtualEmitter.targetRenderer");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, material) == 0x40, "RadiantGI_Universal_RadiantVirtualEmitter.material");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, emissionPropertyName) == 0x48, "RadiantGI_Universal_RadiantVirtualEmitter.emissionPropertyName");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, materialIndex) == 0x50, "RadiantGI_Universal_RadiantVirtualEmitter.materialIndex");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, intensity) == 0x54, "RadiantGI_Universal_RadiantVirtualEmitter.intensity");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, range) == 0x58, "RadiantGI_Universal_RadiantVirtualEmitter.range");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, shape) == 0x5c, "RadiantGI_Universal_RadiantVirtualEmitter.shape");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, shapeSize) == 0x60, "RadiantGI_Universal_RadiantVirtualEmitter.shapeSize");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, boxCenter) == 0x6c, "RadiantGI_Universal_RadiantVirtualEmitter.boxCenter");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, boxSize) == 0x78, "RadiantGI_Universal_RadiantVirtualEmitter.boxSize");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, boundsInLocalSpace) == 0x84, "RadiantGI_Universal_RadiantVirtualEmitter.boundsInLocalSpace");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, fadeDistance) == 0x88, "RadiantGI_Universal_RadiantVirtualEmitter.fadeDistance");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, renderingLayerMask) == 0x8c, "RadiantGI_Universal_RadiantVirtualEmitter.renderingLayerMask");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, emissionNameId) == 0x90, "RadiantGI_Universal_RadiantVirtualEmitter.emissionNameId");
+static_assert(offsetof(RadiantGI_Universal_RadiantVirtualEmitter, thisRenderer) == 0x98, "RadiantGI_Universal_RadiantVirtualEmitter.thisRenderer");
 
 }  // namespace pha::game

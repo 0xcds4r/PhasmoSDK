@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FBBIKHeadEffector_BendBone;
-struct RootMotion_FinalIK_FullBodyBipedIK;
-struct RootMotion_FinalIK_IKSolver_UpdateDelegate;
+struct FBBIKHeadEffector_BendBone;
+struct IKSolver_UpdateDelegate;
 
-struct alignas(8) RootMotion_FinalIK_FBBIKHeadEffector : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_FBBIKHeadEffector : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
     float positionWeight;  // 0x28
     float bodyWeight;  // 0x2c
     float thighWeight;  // 0x30
@@ -42,48 +43,200 @@ struct alignas(8) RootMotion_FinalIK_FBBIKHeadEffector : ::pha::unity::MonoBehav
     float bodyClampWeight;  // 0x3c
     float headClampWeight;  // 0x40
     float bendWeight;  // 0x44
-    Il2CppArray<::pha::game::RootMotion_FinalIK_FBBIKHeadEffector_BendBone*>* bendBones;  // 0x48
+    ::pha::game::FBBIKHeadEffector_BendBone* bendBones;  // 0x48
     float CCDWeight;  // 0x50
     float roll;  // 0x54
     float damper;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    Il2CppArray<::pha::unity::Transform*>* CCDBones;  // 0x60
+    Il2CppObject* CCDBones;  // 0x60
     float postStretchWeight;  // 0x68
     float maxStretch;  // 0x6c
     float stretchDamper;  // 0x70
     bool fixHead;  // 0x74
     uint8_t _pad_0x75[0x3];
-    Il2CppArray<::pha::unity::Transform*>* stretchBones;  // 0x78
-    ::pha::unity::Vector3 chestDirection;  // 0x80
+    Il2CppObject* stretchBones;  // 0x78
+    Il2CppObject* chestDirection;  // 0x80
+    uint8_t _pad_0x88[0x4];
     float chestDirectionWeight;  // 0x8c
-    Il2CppArray<::pha::unity::Transform*>* chestBones;  // 0x90
-    ::pha::game::RootMotion_FinalIK_IKSolver_UpdateDelegate* OnPostHeadEffectorFK;  // 0x98
-    ::pha::unity::Vector3 offset;  // 0xa0
-    ::pha::unity::Vector3 headToBody;  // 0xac
-    ::pha::unity::Vector3 shoulderCenterToHead;  // 0xb8
-    ::pha::unity::Vector3 headToLeftThigh;  // 0xc4
-    ::pha::unity::Vector3 headToRightThigh;  // 0xd0
-    ::pha::unity::Vector3 leftShoulderPos;  // 0xdc
-    ::pha::unity::Vector3 rightShoulderPos;  // 0xe8
+    Il2CppObject* chestBones;  // 0x90
+    ::pha::game::IKSolver_UpdateDelegate* OnPostHeadEffectorFK;  // 0x98
+    Il2CppObject* offset;  // 0xa0
+    uint8_t _pad_0xa8[0x4];
+    Il2CppObject* headToBody;  // 0xac
+    uint8_t _pad_0xb4[0x4];
+    Il2CppObject* shoulderCenterToHead;  // 0xb8
+    uint8_t _pad_0xc0[0x4];
+    Il2CppObject* headToLeftThigh;  // 0xc4
+    uint8_t _pad_0xcc[0x4];
+    Il2CppObject* headToRightThigh;  // 0xd0
+    uint8_t _pad_0xd8[0x4];
+    Il2CppObject* leftShoulderPos;  // 0xdc
+    uint8_t _pad_0xe4[0x4];
+    Il2CppObject* rightShoulderPos;  // 0xe8
+    uint8_t _pad_0xf0[0x4];
     float shoulderDist;  // 0xf4
     float leftShoulderDist;  // 0xf8
     float rightShoulderDist;  // 0xfc
-    ::pha::unity::Quaternion chestRotation;  // 0x100
-    ::pha::unity::Quaternion headRotationRelativeToRoot;  // 0x110
-    Il2CppArray<::pha::unity::Quaternion*>* ccdDefaultLocalRotations;  // 0x120
-    ::pha::unity::Vector3 headLocalPosition;  // 0x128
-    ::pha::unity::Quaternion headLocalRotation;  // 0x134
-    uint8_t _pad_0x144[0x4];
-    Il2CppArray<::pha::unity::Vector3*>* stretchLocalPositions;  // 0x148
-    Il2CppArray<::pha::unity::Quaternion*>* stretchLocalRotations;  // 0x150
-    Il2CppArray<::pha::unity::Vector3*>* chestLocalPositions;  // 0x158
-    Il2CppArray<::pha::unity::Quaternion*>* chestLocalRotations;  // 0x160
+    Il2CppObject* chestRotation;  // 0x100
+    uint8_t _pad_0x108[0x8];
+    Il2CppObject* headRotationRelativeToRoot;  // 0x110
+    uint8_t _pad_0x118[0x8];
+    Il2CppObject* ccdDefaultLocalRotations;  // 0x120
+    Il2CppObject* headLocalPosition;  // 0x128
+    uint8_t _pad_0x130[0x4];
+    Il2CppObject* headLocalRotation;  // 0x134
+    uint8_t _pad_0x13c[0xc];
+    Il2CppObject* stretchLocalPositions;  // 0x148
+    Il2CppObject* stretchLocalRotations;  // 0x150
+    Il2CppObject* chestLocalPositions;  // 0x158
+    Il2CppObject* chestLocalRotations;  // 0x160
     int32_t bendBonesCount;  // 0x168
     int32_t ccdBonesCount;  // 0x16c
     int32_t stretchBonesCount;  // 0x170
     int32_t chestBonesCount;  // 0x174
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.FBBIKHeadEffector");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnStoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPreRead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPreRead", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SpineBend() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpineBend", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CCDPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CCDPass", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Iterate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Iterate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPostUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ChestDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChestDirection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PostStretching() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostStretching", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LerpSolverPosition(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LerpSolverPosition", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Solve(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Solve", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_FBBIKHeadEffector) == 0x178, "sizeof(RootMotion_FinalIK_FBBIKHeadEffector)");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, ik) == 0x20, "RootMotion_FinalIK_FBBIKHeadEffector.ik");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, positionWeight) == 0x28, "RootMotion_FinalIK_FBBIKHeadEffector.positionWeight");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, bodyWeight) == 0x2c, "RootMotion_FinalIK_FBBIKHeadEffector.bodyWeight");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, thighWeight) == 0x30, "RootMotion_FinalIK_FBBIKHeadEffector.thighWeight");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, handsPullBody) == 0x34, "RootMotion_FinalIK_FBBIKHeadEffector.handsPullBody");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, rotationWeight) == 0x38, "RootMotion_FinalIK_FBBIKHeadEffector.rotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, bodyClampWeight) == 0x3c, "RootMotion_FinalIK_FBBIKHeadEffector.bodyClampWeight");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, headClampWeight) == 0x40, "RootMotion_FinalIK_FBBIKHeadEffector.headClampWeight");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, bendWeight) == 0x44, "RootMotion_FinalIK_FBBIKHeadEffector.bendWeight");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, bendBones) == 0x48, "RootMotion_FinalIK_FBBIKHeadEffector.bendBones");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, CCDWeight) == 0x50, "RootMotion_FinalIK_FBBIKHeadEffector.CCDWeight");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, roll) == 0x54, "RootMotion_FinalIK_FBBIKHeadEffector.roll");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, damper) == 0x58, "RootMotion_FinalIK_FBBIKHeadEffector.damper");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, CCDBones) == 0x60, "RootMotion_FinalIK_FBBIKHeadEffector.CCDBones");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, postStretchWeight) == 0x68, "RootMotion_FinalIK_FBBIKHeadEffector.postStretchWeight");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, maxStretch) == 0x6c, "RootMotion_FinalIK_FBBIKHeadEffector.maxStretch");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, stretchDamper) == 0x70, "RootMotion_FinalIK_FBBIKHeadEffector.stretchDamper");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, fixHead) == 0x74, "RootMotion_FinalIK_FBBIKHeadEffector.fixHead");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, stretchBones) == 0x78, "RootMotion_FinalIK_FBBIKHeadEffector.stretchBones");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, chestDirection) == 0x80, "RootMotion_FinalIK_FBBIKHeadEffector.chestDirection");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, chestDirectionWeight) == 0x8c, "RootMotion_FinalIK_FBBIKHeadEffector.chestDirectionWeight");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, chestBones) == 0x90, "RootMotion_FinalIK_FBBIKHeadEffector.chestBones");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, OnPostHeadEffectorFK) == 0x98, "RootMotion_FinalIK_FBBIKHeadEffector.OnPostHeadEffectorFK");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, offset) == 0xa0, "RootMotion_FinalIK_FBBIKHeadEffector.offset");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, headToBody) == 0xac, "RootMotion_FinalIK_FBBIKHeadEffector.headToBody");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, shoulderCenterToHead) == 0xb8, "RootMotion_FinalIK_FBBIKHeadEffector.shoulderCenterToHead");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, headToLeftThigh) == 0xc4, "RootMotion_FinalIK_FBBIKHeadEffector.headToLeftThigh");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, headToRightThigh) == 0xd0, "RootMotion_FinalIK_FBBIKHeadEffector.headToRightThigh");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, leftShoulderPos) == 0xdc, "RootMotion_FinalIK_FBBIKHeadEffector.leftShoulderPos");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, rightShoulderPos) == 0xe8, "RootMotion_FinalIK_FBBIKHeadEffector.rightShoulderPos");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, shoulderDist) == 0xf4, "RootMotion_FinalIK_FBBIKHeadEffector.shoulderDist");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, leftShoulderDist) == 0xf8, "RootMotion_FinalIK_FBBIKHeadEffector.leftShoulderDist");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, rightShoulderDist) == 0xfc, "RootMotion_FinalIK_FBBIKHeadEffector.rightShoulderDist");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, chestRotation) == 0x100, "RootMotion_FinalIK_FBBIKHeadEffector.chestRotation");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, headRotationRelativeToRoot) == 0x110, "RootMotion_FinalIK_FBBIKHeadEffector.headRotationRelativeToRoot");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, ccdDefaultLocalRotations) == 0x120, "RootMotion_FinalIK_FBBIKHeadEffector.ccdDefaultLocalRotations");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, headLocalPosition) == 0x128, "RootMotion_FinalIK_FBBIKHeadEffector.headLocalPosition");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, headLocalRotation) == 0x134, "RootMotion_FinalIK_FBBIKHeadEffector.headLocalRotation");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, stretchLocalPositions) == 0x148, "RootMotion_FinalIK_FBBIKHeadEffector.stretchLocalPositions");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, stretchLocalRotations) == 0x150, "RootMotion_FinalIK_FBBIKHeadEffector.stretchLocalRotations");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, chestLocalPositions) == 0x158, "RootMotion_FinalIK_FBBIKHeadEffector.chestLocalPositions");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, chestLocalRotations) == 0x160, "RootMotion_FinalIK_FBBIKHeadEffector.chestLocalRotations");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, bendBonesCount) == 0x168, "RootMotion_FinalIK_FBBIKHeadEffector.bendBonesCount");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, ccdBonesCount) == 0x16c, "RootMotion_FinalIK_FBBIKHeadEffector.ccdBonesCount");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, stretchBonesCount) == 0x170, "RootMotion_FinalIK_FBBIKHeadEffector.stretchBonesCount");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKHeadEffector, chestBonesCount) == 0x174, "RootMotion_FinalIK_FBBIKHeadEffector.chestBonesCount");
 
 }  // namespace pha::game

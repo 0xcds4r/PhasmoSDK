@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VLB_MinMaxRangeFloat {
     float m_MinValue;  // 0x0
     float m_MaxValue;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.MinMaxRangeFloat");
+        return klass;
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_minValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_randomValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_randomValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_maxValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_asVector2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_asVector2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_MinMaxRangeFloat) == 0x8, "sizeof(VLB_MinMaxRangeFloat)");
+static_assert(offsetof(VLB_MinMaxRangeFloat, m_MinValue) == 0x0, "VLB_MinMaxRangeFloat.m_MinValue");
+static_assert(offsetof(VLB_MinMaxRangeFloat, m_MaxValue) == 0x4, "VLB_MinMaxRangeFloat.m_MaxValue");
 
 }  // namespace pha::game

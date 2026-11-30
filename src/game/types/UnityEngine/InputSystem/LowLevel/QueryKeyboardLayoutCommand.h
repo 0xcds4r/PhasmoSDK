@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputDeviceCommand.h"
-#include "game/types/UnityEngine/InputSystem/LowLevel/QueryKeyboardLayoutCommand/_nameBuffer_e__FixedBuffer.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,12 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_LowLevel_QueryKeyboardLayoutCommand : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputDeviceCommand baseCommand;  // 0x10
-    ::pha::game::UnityEngine_InputSystem_LowLevel_QueryKeyboardLayoutCommand__nameBuffer_e__FixedBuffer nameBuffer;  // 0x18
-    uint8_t _tail_0x19[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_QueryKeyboardLayoutCommand {
+    Il2CppObject* baseCommand;  // 0x0
+    Il2CppObject* nameBuffer;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.QueryKeyboardLayoutCommand");
+        return klass;
+    }
+    static Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* ReadLayoutName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadLayoutName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void WriteLayoutName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLayoutName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_typeStatic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_typeStatic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_QueryKeyboardLayoutCommand) == 0x20, "sizeof(UnityEngine_InputSystem_LowLevel_QueryKeyboardLayoutCommand)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_QueryKeyboardLayoutCommand, baseCommand) == 0x0, "UnityEngine_InputSystem_LowLevel_QueryKeyboardLayoutCommand.baseCommand");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_QueryKeyboardLayoutCommand, nameBuffer) == 0x8, "UnityEngine_InputSystem_LowLevel_QueryKeyboardLayoutCommand.nameBuffer");
 
 }  // namespace pha::game

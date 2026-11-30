@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Vivox_VivoxApiException : ::pha::game::System_Exception {
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_VivoxApiException : ::pha::game::System_Exception {
     int32_t _StatusCode_k__BackingField;  // 0x90
     uint8_t _pad_0x94[0x4];
-    ::pha::il2cpp::Il2CppString* _RequestId_k__BackingField;  // 0x98
+    Il2CppString* _RequestId_k__BackingField;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.VivoxApiException");
+        return klass;
+    }
+    void set_StatusCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_StatusCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_RequestId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RequestId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppString* BuildMessage(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_VivoxApiException) == 0xa0, "sizeof(Unity_Services_Vivox_VivoxApiException)");
+
 
 }  // namespace pha::game

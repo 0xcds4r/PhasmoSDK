@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Mono/Security/Authenticode/AuthenticodeBase.h"
-#include "game/types/System/DateTime.h"
 
 namespace pha::game {
 
@@ -30,28 +30,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_ASN1_1;
-struct Mono_Security_X509_X509Certificate;
-struct Mono_Security_X509_X509CertificateCollection;
-struct Mono_Security_X509_X509Chain;
+struct PKCS7_SignedData;
+struct PKCS7_SignerInfo;
 
-struct alignas(8) Mono_Security_Authenticode_AuthenticodeDeformatter : ::pha::game::Mono_Security_Authenticode_AuthenticodeBase {
-    ::pha::il2cpp::Il2CppString* filename;  // 0x40
-    Il2CppArray<uint8_t>* rawdata;  // 0x48
-    Il2CppArray<uint8_t>* hash;  // 0x50
-    ::pha::game::Mono_Security_X509_X509CertificateCollection* coll;  // 0x58
-    ::pha::game::Mono_Security_ASN1_1* signedHash;  // 0x60
-    ::pha::game::System_DateTime timestamp;  // 0x68
-    ::pha::game::Mono_Security_X509_X509Certificate* signingCertificate;  // 0x70
+#pragma pack(push, 1)
+struct Mono_Security_Authenticode_AuthenticodeDeformatter : ::pha::game::Mono_Security_Authenticode_AuthenticodeBase {
+    Il2CppString* filename;  // 0x40
+    uint8_t rawdata;  // 0x48
+    uint8_t _pad_0x49[0x7];
+    uint8_t hash;  // 0x50
+    uint8_t _pad_0x51[0x7];
+    Il2CppObject* coll;  // 0x58
+    Il2CppObject* signedHash;  // 0x60
+    Il2CppObject* timestamp;  // 0x68
+    Il2CppObject* signingCertificate;  // 0x70
     int32_t reason;  // 0x78
     bool trustedRoot;  // 0x7c
     bool trustedTimestampRoot;  // 0x7d
     uint8_t _pad_0x7e[0x2];
-    Il2CppArray<uint8_t>* entry;  // 0x80
-    ::pha::game::Mono_Security_X509_X509Chain* signerChain;  // 0x88
-    ::pha::game::Mono_Security_X509_X509Chain* timestampChain;  // 0x90
+    uint8_t entry;  // 0x80
+    uint8_t _pad_0x81[0x7];
+    Il2CppObject* signerChain;  // 0x88
+    Il2CppObject* timestampChain;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Authenticode.AuthenticodeDeformatter");
+        return klass;
+    }
+    void set_RawData(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RawData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SigningCertificate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SigningCertificate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool CheckSignature() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSignature", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool CompareIssuerSerial(Il2CppString* a0, uint8_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareIssuerSerial", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool VerifySignature(::pha::game::PKCS7_SignedData* a0, uint8_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifySignature", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool VerifyCounterSignature(::pha::game::PKCS7_SignerInfo* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyCounterSignature", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Authenticode_AuthenticodeDeformatter) == 0x98, "sizeof(Mono_Security_Authenticode_AuthenticodeDeformatter)");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, filename) == 0x40, "Mono_Security_Authenticode_AuthenticodeDeformatter.filename");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, rawdata) == 0x48, "Mono_Security_Authenticode_AuthenticodeDeformatter.rawdata");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, hash) == 0x50, "Mono_Security_Authenticode_AuthenticodeDeformatter.hash");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, coll) == 0x58, "Mono_Security_Authenticode_AuthenticodeDeformatter.coll");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, signedHash) == 0x60, "Mono_Security_Authenticode_AuthenticodeDeformatter.signedHash");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, timestamp) == 0x68, "Mono_Security_Authenticode_AuthenticodeDeformatter.timestamp");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, signingCertificate) == 0x70, "Mono_Security_Authenticode_AuthenticodeDeformatter.signingCertificate");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, reason) == 0x78, "Mono_Security_Authenticode_AuthenticodeDeformatter.reason");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, trustedRoot) == 0x7c, "Mono_Security_Authenticode_AuthenticodeDeformatter.trustedRoot");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, trustedTimestampRoot) == 0x7d, "Mono_Security_Authenticode_AuthenticodeDeformatter.trustedTimestampRoot");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, entry) == 0x80, "Mono_Security_Authenticode_AuthenticodeDeformatter.entry");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, signerChain) == 0x88, "Mono_Security_Authenticode_AuthenticodeDeformatter.signerChain");
+static_assert(offsetof(Mono_Security_Authenticode_AuthenticodeDeformatter, timestampChain) == 0x90, "Mono_Security_Authenticode_AuthenticodeDeformatter.timestampChain");
 
 }  // namespace pha::game

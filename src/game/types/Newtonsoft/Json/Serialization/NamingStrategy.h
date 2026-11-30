@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Serialization_NamingStrategy : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_NamingStrategy : ::pha::il2cpp::Il2CppObject {
     bool _ProcessDictionaryKeys_k__BackingField;  // 0x10
     bool _ProcessExtensionDataNames_k__BackingField;  // 0x11
     bool _OverrideSpecifiedNames_k__BackingField;  // 0x12
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.NamingStrategy");
+        return klass;
+    }
+    bool get_ProcessDictionaryKeys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProcessDictionaryKeys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ProcessDictionaryKeys(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ProcessDictionaryKeys", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ProcessExtensionDataNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProcessExtensionDataNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ProcessExtensionDataNames(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ProcessExtensionDataNames", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_OverrideSpecifiedNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OverrideSpecifiedNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_OverrideSpecifiedNames(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OverrideSpecifiedNames", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetPropertyName(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPropertyName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* GetExtensionDataName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExtensionDataName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetDictionaryKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDictionaryKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ResolvePropertyName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolvePropertyName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
     uint8_t _tail_0x13[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_NamingStrategy) == 0x18, "sizeof(Newtonsoft_Json_Serialization_NamingStrategy)");
+
 
 }  // namespace pha::game

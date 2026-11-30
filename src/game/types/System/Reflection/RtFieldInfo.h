@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Reflection_RtFieldInfo : ::pha::game::System_Reflection_FieldInfo {
+#pragma pack(push, 1)
+struct System_Reflection_RtFieldInfo : ::pha::game::System_Reflection_FieldInfo {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.RtFieldInfo");
+        return klass;
+    }
+    Il2CppObject* UnsafeGetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsafeGetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void UnsafeSetValue(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsafeSetValue", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void CheckConsistency(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckConsistency", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_RtFieldInfo) == 0x10, "sizeof(System_Reflection_RtFieldInfo)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/RenderTextureDescriptor.h"
-#include "game/types/UnityEngine/Rendering/RenderTargetIdentifier.h"
-#include "game/types/UnityEngine/Rendering/ScriptableCullingParameters.h"
-#include "game/types/UnityEngine/XR/XRDisplaySubsystem/XRRenderPass.h"
+#include "game/types/XRDisplaySubsystem/XRRenderPass.h"
 
 namespace pha::game {
 
@@ -32,24 +30,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) UnityEngine_Experimental_Rendering_XRPassCreateInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_RenderTargetIdentifier renderTarget;  // 0x10
-    ::pha::game::UnityEngine_RenderTextureDescriptor renderTargetDesc;  // 0x38
-    uint8_t _pad_0x6c[0x4];
-    ::pha::game::UnityEngine_Rendering_ScriptableCullingParameters cullingParameters;  // 0x70
-    ::pha::game::UnityEngine_Material* occlusionMeshMaterial;  // 0x470
-    float occlusionMeshScale;  // 0x478
-    uint8_t _pad_0x47c[0x4];
-    intptr_t foveatedRenderingInfo;  // 0x480
-    int32_t multipassId;  // 0x488
-    int32_t cullingPassId;  // 0x48c
-    bool copyDepth;  // 0x490
-    uint8_t _pad_0x491[0x7];
-    ::pha::game::UnityEngine_XR_XRDisplaySubsystem_XRRenderPass xrSdkRenderPass;  // 0x498
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_Rendering_XRPassCreateInfo {
+    Il2CppObject* renderTarget;  // 0x0
+    uint8_t _pad_0x8[0x20];
+    Il2CppObject* renderTargetDesc;  // 0x28
+    uint8_t _pad_0x30[0x30];
+    Il2CppObject* motionVectorRenderTarget;  // 0x60
+    uint8_t _pad_0x68[0x20];
+    Il2CppObject* motionVectorRenderTargetDesc;  // 0x88
+    uint8_t _pad_0x90[0x30];
+    Il2CppObject* cullingParameters;  // 0xc0
+    uint8_t _pad_0xc8[0x630];
+    Il2CppObject* occlusionMeshMaterial;  // 0x6f8
+    float occlusionMeshScale;  // 0x700
+    uint8_t _pad_0x704[0x4];
+    Il2CppObject* foveatedRenderingInfo;  // 0x708
+    int32_t multipassId;  // 0x710
+    int32_t cullingPassId;  // 0x714
+    bool copyDepth;  // 0x718
+    bool hasMotionVectorPass;  // 0x719
+    bool spaceWarpRightHandedNDC;  // 0x71a
+    uint8_t _pad_0x71b[0x5];
+    ::pha::game::XRDisplaySubsystem_XRRenderPass xrSdkRenderPass;  // 0x720
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.Rendering.XRPassCreateInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_Rendering_XRPassCreateInfo) == 0x578, "sizeof(UnityEngine_Experimental_Rendering_XRPassCreateInfo)");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, renderTarget) == 0x0, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.renderTarget");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, renderTargetDesc) == 0x28, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.renderTargetDesc");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, motionVectorRenderTarget) == 0x60, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.motionVectorRenderTarget");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, motionVectorRenderTargetDesc) == 0x88, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.motionVectorRenderTargetDesc");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, cullingParameters) == 0xc0, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.cullingParameters");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, occlusionMeshMaterial) == 0x6f8, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.occlusionMeshMaterial");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, occlusionMeshScale) == 0x700, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.occlusionMeshScale");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, foveatedRenderingInfo) == 0x708, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.foveatedRenderingInfo");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, multipassId) == 0x710, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.multipassId");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, cullingPassId) == 0x714, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.cullingPassId");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, copyDepth) == 0x718, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.copyDepth");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, hasMotionVectorPass) == 0x719, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.hasMotionVectorPass");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, spaceWarpRightHandedNDC) == 0x71a, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.spaceWarpRightHandedNDC");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRPassCreateInfo, xrSdkRenderPass) == 0x720, "UnityEngine_Experimental_Rendering_XRPassCreateInfo.xrSdkRenderPass");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextGenerationSettings.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,26 +28,270 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_UICharInfo_;
-struct System_Collections_Generic_List_UILineInfo_;
-struct System_Collections_Generic_List_UIVertex_;
-
-struct alignas(8) UnityEngine_TextGenerator : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_LastString;  // 0x18
-    ::pha::game::UnityEngine_TextGenerationSettings m_LastSettings;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_TextGenerator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    Il2CppString* m_LastString;  // 0x18
+    Il2CppObject* m_LastSettings;  // 0x20
+    uint8_t _pad_0x28[0x58];
     bool m_HasGenerated;  // 0x80
     uint8_t _pad_0x81[0x3];
-    int32_t m_LastValid;  // 0x84
-    ::pha::game::System_Collections_Generic_List_UIVertex_* m_Verts;  // 0x88
-    ::pha::game::System_Collections_Generic_List_UICharInfo_* m_Characters;  // 0x90
-    ::pha::game::System_Collections_Generic_List_UILineInfo_* m_Lines;  // 0x98
+    Il2CppObject* m_LastValid;  // 0x84
+    Il2CppObject* m_Verts() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x88, sizeof(value)); return value; }
+    uint8_t _pad_0x8c[0x4];
+    Il2CppObject* m_Characters;  // 0x90
+    Il2CppObject* m_Lines;  // 0x98
     bool m_CachedVerts;  // 0xa0
     bool m_CachedCharacters;  // 0xa1
     bool m_CachedLines;  // 0xa2
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextGenerator");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_characterCountVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_characterCountVisible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* ValidatedSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidatedSettings", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Invalidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invalidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GetCharacters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetLines(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLines", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetVertices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetPreferredWidth(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreferredWidth", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    float GetPreferredHeight(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreferredHeight", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    bool PopulateWithErrors(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateWithErrors", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool Populate(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Populate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* PopulateWithError(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateWithError", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* PopulateAlways(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateAlways", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* get_verts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_characters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_characters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lines() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lines", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rectExtents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectExtents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_characterCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_characterCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_lineCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lineCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* Internal_Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void Internal_Destroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Destroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool Populate_Internal(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, float a4, float a5, Il2CppObject* a6, bool a7, bool a8, int32_t a9, int32_t a10, int32_t a11, int32_t a12, bool a13, Il2CppObject* a14, float a15, float a16, float a17, float a18, bool a19, bool a20, uint32_t a21) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Populate_Internal", 22);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21);
+    }
+    bool Populate_Internal(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, float a4, float a5, Il2CppObject* a6, bool a7, bool a8, int32_t a9, int32_t a10, Il2CppObject* a11, Il2CppObject* a12, bool a13, Il2CppObject* a14, Il2CppObject* a15, Il2CppObject* a16, bool a17, bool a18, Il2CppObject* a19) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Populate_Internal", 20);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19);
+    }
+    void GetVerticesInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVerticesInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetCharactersInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharactersInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetLinesInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLinesInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void get_rectExtents_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectExtents_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_characterCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_characterCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t get_lineCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lineCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool Populate_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, float a5, float a6, Il2CppObject* a7, bool a8, bool a9, int32_t a10, int32_t a11, int32_t a12, int32_t a13, bool a14, Il2CppObject* a15, float a16, float a17, float a18, float a19, bool a20, bool a21, uint32_t a22) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Populate_Internal_Injected", 23);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22);
+    }
+    static void GetVerticesInternal_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVerticesInternal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetCharactersInternal_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharactersInternal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetLinesInternal_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLinesInternal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
     uint8_t _tail_0xa3[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextGenerator) == 0xa8, "sizeof(UnityEngine_TextGenerator)");
+static_assert(offsetof(UnityEngine_TextGenerator, m_Ptr) == 0x10, "UnityEngine_TextGenerator.m_Ptr");
+static_assert(offsetof(UnityEngine_TextGenerator, m_LastString) == 0x18, "UnityEngine_TextGenerator.m_LastString");
+static_assert(offsetof(UnityEngine_TextGenerator, m_LastSettings) == 0x20, "UnityEngine_TextGenerator.m_LastSettings");
+static_assert(offsetof(UnityEngine_TextGenerator, m_HasGenerated) == 0x80, "UnityEngine_TextGenerator.m_HasGenerated");
+static_assert(offsetof(UnityEngine_TextGenerator, m_LastValid) == 0x84, "UnityEngine_TextGenerator.m_LastValid");
+static_assert(offsetof(UnityEngine_TextGenerator, m_Characters) == 0x90, "UnityEngine_TextGenerator.m_Characters");
+static_assert(offsetof(UnityEngine_TextGenerator, m_Lines) == 0x98, "UnityEngine_TextGenerator.m_Lines");
+static_assert(offsetof(UnityEngine_TextGenerator, m_CachedVerts) == 0xa0, "UnityEngine_TextGenerator.m_CachedVerts");
+static_assert(offsetof(UnityEngine_TextGenerator, m_CachedCharacters) == 0xa1, "UnityEngine_TextGenerator.m_CachedCharacters");
+static_assert(offsetof(UnityEngine_TextGenerator, m_CachedLines) == 0xa2, "UnityEngine_TextGenerator.m_CachedLines");
 
 }  // namespace pha::game

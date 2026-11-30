@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,40 +28,288 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Common_Events_FloatEvent;
-struct Doozy_Runtime_Mody_ModyEvent;
-struct System_Collections_Generic_List_Progressor_;
-struct UnityEngine_AsyncOperation;
+struct u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_;
 
-struct alignas(8) Doozy_Runtime_SceneManagement_SceneLoader : ::pha::unity::MonoBehaviour {
-    bool DebugMode;  // 0x20
+#pragma pack(push, 1)
+struct Doozy_Runtime_SceneManagement_SceneLoader : ::pha::unity::MonoBehaviour {
+    bool field_20;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnLoadScene;  // 0x28
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnSceneLoaded;  // 0x30
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnSceneActivated;  // 0x38
-    ::pha::game::Doozy_Runtime_Common_Events_FloatEvent* OnProgressChanged;  // 0x40
-    ::pha::game::UnityEngine_AsyncOperation* _currentAsyncOperation_k__BackingField;  // 0x48
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
     bool AllowSceneActivation;  // 0x50
     uint8_t _pad_0x51[0x3];
-    int32_t GetSceneBy;  // 0x54
-    int32_t LoadSceneMode;  // 0x58
+    Il2CppObject* field_54;  // 0x54
+    Il2CppObject* field_58() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x58, sizeof(value)); return value; }
     uint8_t _pad_0x5c[0x4];
-    ::pha::game::System_Collections_Generic_List_Progressor_* Progressors;  // 0x60
-    float SceneActivationDelay;  // 0x68
-    int32_t SceneBuildIndex;  // 0x6c
-    ::pha::il2cpp::Il2CppString* SceneName;  // 0x70
-    bool SelfDestructAfterSceneLoaded;  // 0x78
+    Il2CppObject* Progressors;  // 0x60
+    float field_68;  // 0x68
+    int32_t field_6c;  // 0x6c
+    Il2CppString* field_70;  // 0x70
+    bool field_78;  // 0x78
     uint8_t _pad_0x79[0x3];
-    int32_t m_CurrentState;  // 0x7c
-    bool m_LoadInProgress;  // 0x80
-    bool m_SceneLoadedAndReady;  // 0x81
-    bool m_ActivatingScene;  // 0x82
-    uint8_t _pad_0x83[0x1];
-    float m_SceneLoadedAndReadyTime;  // 0x84
-    float m_Progress;  // 0x88
+    Il2CppObject* field_7c;  // 0x7c
+    bool field_80() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x80, sizeof(value)); return value; }
+    bool field_81() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x81, sizeof(value)); return value; }
+    bool field_82() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x82, sizeof(value)); return value; }
+    float field_84;  // 0x84
+    float field_88;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.SceneManagement.SceneLoader");
+        return klass;
+    }
+    Il2CppObject* SetLoadSceneMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLoadSceneMode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* get_settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* SetLoadSceneBy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLoadSceneBy", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* GetLoader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLoader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    ::pha::game::SceneLoader_u__d23__d2f__d37__d25__d21__d35__d29__d36__d27_ get_currentState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::SceneLoader_u__d23__d2f__d37__d25__d21__d35__d29__d36__d27_>(this);
+    }
+    Il2CppObject* LoadSceneAsyncSingle(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LoadSceneAsyncSingle", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static ::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_* get_stream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_*>();
+    }
+    Il2CppObject* AddProgressor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddProgressor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_progressors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_progressors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_progress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_progress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* LoadSceneAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadSceneAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ActivateLoadedScene() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateLoadedScene", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_allowSceneActivation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowSceneActivation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* LoadScene() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadScene", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_currentAsyncOperation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentAsyncOperation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ClearProgressors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearProgressors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SetAllowSceneActivation(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAllowSceneActivation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ActivateLoadedScenes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateLoadedScenes", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    bool get_debug() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_debug", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* LoadSceneAsyncAdditive(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LoadSceneAsyncAdditive", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetSelfDestructAfterSceneLoaded(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSelfDestructAfterSceneLoaded", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* get_database() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_database", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* SetSceneName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSceneName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_allowSceneActivation(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowSceneActivation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* LoadSceneAsyncSingle(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LoadSceneAsyncSingle", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* LoadSceneAsyncAdditive(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LoadSceneAsyncAdditive", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetSceneActivationDelay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSceneActivationDelay", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetSceneBuildIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSceneBuildIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* RemoveProgressor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveProgressor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
     uint8_t _tail_0x8c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_SceneManagement_SceneLoader) == 0x90, "sizeof(Doozy_Runtime_SceneManagement_SceneLoader)");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_20) == 0x20, "Doozy_Runtime_SceneManagement_SceneLoader.field_20");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_28) == 0x28, "Doozy_Runtime_SceneManagement_SceneLoader.field_28");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_30) == 0x30, "Doozy_Runtime_SceneManagement_SceneLoader.field_30");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_38) == 0x38, "Doozy_Runtime_SceneManagement_SceneLoader.field_38");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_40) == 0x40, "Doozy_Runtime_SceneManagement_SceneLoader.field_40");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_48) == 0x48, "Doozy_Runtime_SceneManagement_SceneLoader.field_48");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, AllowSceneActivation) == 0x50, "Doozy_Runtime_SceneManagement_SceneLoader.AllowSceneActivation");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_54) == 0x54, "Doozy_Runtime_SceneManagement_SceneLoader.field_54");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, Progressors) == 0x60, "Doozy_Runtime_SceneManagement_SceneLoader.Progressors");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_68) == 0x68, "Doozy_Runtime_SceneManagement_SceneLoader.field_68");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_6c) == 0x6c, "Doozy_Runtime_SceneManagement_SceneLoader.field_6c");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_70) == 0x70, "Doozy_Runtime_SceneManagement_SceneLoader.field_70");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_78) == 0x78, "Doozy_Runtime_SceneManagement_SceneLoader.field_78");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_7c) == 0x7c, "Doozy_Runtime_SceneManagement_SceneLoader.field_7c");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_84) == 0x84, "Doozy_Runtime_SceneManagement_SceneLoader.field_84");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_SceneLoader, field_88) == 0x88, "Doozy_Runtime_SceneManagement_SceneLoader.field_88");
 
 }  // namespace pha::game

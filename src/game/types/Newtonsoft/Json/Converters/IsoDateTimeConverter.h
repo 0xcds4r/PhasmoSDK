@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_CultureInfo;
-
-struct alignas(8) Newtonsoft_Json_Converters_IsoDateTimeConverter : ::pha::game::Newtonsoft_Json_Converters_DateTimeConverterBase {
-    int32_t _dateTimeStyles;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::il2cpp::Il2CppString* _dateTimeFormat;  // 0x18
-    ::pha::game::System_Globalization_CultureInfo* _culture;  // 0x20
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_IsoDateTimeConverter : ::pha::game::Newtonsoft_Json_Converters_DateTimeConverterBase {
+    Il2CppObject* _dateTimeStyles;  // 0x10
+    Il2CppString* _dateTimeFormat;  // 0x18
+    Il2CppObject* _culture;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.IsoDateTimeConverter");
+        return klass;
+    }
+    Il2CppObject* get_DateTimeStyles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DateTimeStyles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DateTimeStyles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DateTimeStyles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_DateTimeFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DateTimeFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DateTimeFormat(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DateTimeFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Culture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Culture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Culture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Culture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteJson(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteJson", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadJson(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadJson", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Converters_IsoDateTimeConverter) == 0x28, "sizeof(Newtonsoft_Json_Converters_IsoDateTimeConverter)");
+static_assert(offsetof(Newtonsoft_Json_Converters_IsoDateTimeConverter, _dateTimeStyles) == 0x10, "Newtonsoft_Json_Converters_IsoDateTimeConverter._dateTimeStyles");
+static_assert(offsetof(Newtonsoft_Json_Converters_IsoDateTimeConverter, _dateTimeFormat) == 0x18, "Newtonsoft_Json_Converters_IsoDateTimeConverter._dateTimeFormat");
+static_assert(offsetof(Newtonsoft_Json_Converters_IsoDateTimeConverter, _culture) == 0x20, "Newtonsoft_Json_Converters_IsoDateTimeConverter._culture");
 
 }  // namespace pha::game

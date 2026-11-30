@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrVector2f.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_XrFoveationConfigurationHTC : ::pha::il2cpp::Il2CppObject {
-    int32_t level;  // 0x10
-    float clearFovDegree;  // 0x14
-    ::pha::game::VIVE_OpenXR_XrVector2f focalCenterOffset;  // 0x18
+#pragma pack(push, 1)
+struct VIVE_OpenXR_XrFoveationConfigurationHTC {
+    Il2CppObject* level;  // 0x0
+    float clearFovDegree() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* focalCenterOffset;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XrFoveationConfigurationHTC");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XrFoveationConfigurationHTC) == 0x20, "sizeof(VIVE_OpenXR_XrFoveationConfigurationHTC)");
+static_assert(offsetof(VIVE_OpenXR_XrFoveationConfigurationHTC, level) == 0x0, "VIVE_OpenXR_XrFoveationConfigurationHTC.level");
+static_assert(offsetof(VIVE_OpenXR_XrFoveationConfigurationHTC, focalCenterOffset) == 0x8, "VIVE_OpenXR_XrFoveationConfigurationHTC.focalCenterOffset");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,174 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Claim_;
-struct System_Collections_ObjectModel_Collection_IEnumerable_Claim__;
-
-struct alignas(8) System_Security_Claims_ClaimsIdentity : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* m_userSerializationData;  // 0x10
-    ::pha::game::System_Collections_Generic_List_Claim_* m_instanceClaims;  // 0x18
-    ::pha::game::System_Collections_ObjectModel_Collection_IEnumerable_Claim__* m_externalClaims;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_nameType;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_roleType;  // 0x30
-    ::pha::il2cpp::Il2CppString* m_version;  // 0x38
-    ::pha::game::System_Security_Claims_ClaimsIdentity* m_actor;  // 0x40
-    ::pha::il2cpp::Il2CppString* m_authenticationType;  // 0x48
+#pragma pack(push, 1)
+struct System_Security_Claims_ClaimsIdentity : ::pha::il2cpp::Il2CppObject {
+    uint8_t m_userSerializationData;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    Il2CppObject* m_instanceClaims;  // 0x18
+    Il2CppObject* m_externalClaims;  // 0x20
+    Il2CppString* m_nameType;  // 0x28
+    Il2CppString* m_roleType;  // 0x30
+    Il2CppString* m_version;  // 0x38
+    Il2CppObject* m_actor;  // 0x40
+    Il2CppString* m_authenticationType;  // 0x48
     Il2CppObject* m_bootstrapContext;  // 0x50
-    ::pha::il2cpp::Il2CppString* m_label;  // 0x58
-    ::pha::il2cpp::Il2CppString* m_serializedNameType;  // 0x60
-    ::pha::il2cpp::Il2CppString* m_serializedRoleType;  // 0x68
-    ::pha::il2cpp::Il2CppString* m_serializedClaims;  // 0x70
+    Il2CppString* m_label;  // 0x58
+    Il2CppString* m_serializedNameType;  // 0x60
+    Il2CppString* m_serializedRoleType;  // 0x68
+    Il2CppString* m_serializedClaims;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Claims.ClaimsIdentity");
+        return klass;
+    }
+    Il2CppString* get_AuthenticationType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AuthenticationType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Actor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Actor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Actor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Actor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Claims() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Claims", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_NameClaimType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameClaimType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddClaim(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddClaim", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SafeAddClaims(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SafeAddClaims", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SafeAddClaim(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SafeAddClaim", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* FindFirst(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindFirst", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnSerializingMethod(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSerializingMethod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeserializedMethod(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserializedMethod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeserializingMethod(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserializingMethod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DeserializeClaims(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeClaims", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* SerializeClaims() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeClaims", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool IsCircular(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCircular", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Deserialize(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deserialize", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Claims_ClaimsIdentity) == 0x78, "sizeof(System_Security_Claims_ClaimsIdentity)");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_userSerializationData) == 0x10, "System_Security_Claims_ClaimsIdentity.m_userSerializationData");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_instanceClaims) == 0x18, "System_Security_Claims_ClaimsIdentity.m_instanceClaims");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_externalClaims) == 0x20, "System_Security_Claims_ClaimsIdentity.m_externalClaims");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_nameType) == 0x28, "System_Security_Claims_ClaimsIdentity.m_nameType");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_roleType) == 0x30, "System_Security_Claims_ClaimsIdentity.m_roleType");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_version) == 0x38, "System_Security_Claims_ClaimsIdentity.m_version");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_actor) == 0x40, "System_Security_Claims_ClaimsIdentity.m_actor");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_authenticationType) == 0x48, "System_Security_Claims_ClaimsIdentity.m_authenticationType");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_bootstrapContext) == 0x50, "System_Security_Claims_ClaimsIdentity.m_bootstrapContext");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_label) == 0x58, "System_Security_Claims_ClaimsIdentity.m_label");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_serializedNameType) == 0x60, "System_Security_Claims_ClaimsIdentity.m_serializedNameType");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_serializedRoleType) == 0x68, "System_Security_Claims_ClaimsIdentity.m_serializedRoleType");
+static_assert(offsetof(System_Security_Claims_ClaimsIdentity, m_serializedClaims) == 0x70, "System_Security_Claims_ClaimsIdentity.m_serializedClaims");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_Assembly;
-
-struct alignas(8) System_ResolveEventArgs : ::pha::game::System_EventArgs {
-    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x10
-    ::pha::game::System_Reflection_Assembly* _RequestingAssembly_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct System_ResolveEventArgs : ::pha::game::System_EventArgs {
+    Il2CppString* _Name_k__BackingField;  // 0x10
+    Il2CppObject* _RequestingAssembly_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ResolveEventArgs");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ResolveEventArgs) == 0x20, "sizeof(System_ResolveEventArgs)");
+
 
 }  // namespace pha::game

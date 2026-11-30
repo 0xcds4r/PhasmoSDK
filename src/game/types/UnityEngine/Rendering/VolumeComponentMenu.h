@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_VolumeComponentMenu : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* menu;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_VolumeComponentMenu : ::pha::game::System_Attribute {
+    Il2CppString* menu;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.VolumeComponentMenu");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_VolumeComponentMenu) == 0x18, "sizeof(UnityEngine_Rendering_VolumeComponentMenu)");
+static_assert(offsetof(UnityEngine_Rendering_VolumeComponentMenu, menu) == 0x10, "UnityEngine_Rendering_VolumeComponentMenu.menu");
 
 }  // namespace pha::game

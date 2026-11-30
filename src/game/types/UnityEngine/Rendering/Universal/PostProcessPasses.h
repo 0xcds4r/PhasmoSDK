@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass;
-struct UnityEngine_Rendering_Universal_PostProcessData;
-struct UnityEngine_Rendering_Universal_PostProcessPass;
-
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_Universal_PostProcessPasses {
-    ::pha::game::UnityEngine_Rendering_Universal_Internal_ColorGradingLutPass* m_ColorGradingLutPass;  // 0x0
-    ::pha::game::UnityEngine_Rendering_Universal_PostProcessPass* m_PostProcessPass;  // 0x8
-    ::pha::game::UnityEngine_Rendering_Universal_PostProcessPass* m_FinalPostProcessPass;  // 0x10
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_AfterPostProcessColor;  // 0x18
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_ColorGradingLut;  // 0x20
-    ::pha::game::UnityEngine_Rendering_Universal_PostProcessData* m_RendererPostProcessData;  // 0x28
-    ::pha::game::UnityEngine_Rendering_Universal_PostProcessData* m_CurrentPostProcessData;  // 0x30
-    ::pha::game::UnityEngine_Material* m_BlitMaterial;  // 0x38
+    Il2CppObject* m_ColorGradingLutPass;  // 0x0
+    Il2CppObject* m_PostProcessPass;  // 0x8
+    Il2CppObject* m_FinalPostProcessPass;  // 0x10
+    Il2CppObject* m_AfterPostProcessColor;  // 0x18
+    Il2CppObject* m_ColorGradingLut;  // 0x20
+    Il2CppObject* m_RendererPostProcessData;  // 0x28
+    Il2CppObject* m_CurrentPostProcessData;  // 0x30
+    Il2CppObject* m_BlitMaterial;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.PostProcessPasses");
+        return klass;
+    }
+    Il2CppObject* get_colorGradingLutPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorGradingLutPass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_postProcessPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_postProcessPass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_finalPostProcessPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_finalPostProcessPass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_afterPostProcessColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_afterPostProcessColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_colorGradingLut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorGradingLut", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isCreated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCreated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Recreate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Recreate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReleaseRenderTargets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseRenderTargets", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_PostProcessPasses) == 0x40, "sizeof(UnityEngine_Rendering_Universal_PostProcessPasses)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPasses, m_ColorGradingLutPass) == 0x0, "UnityEngine_Rendering_Universal_PostProcessPasses.m_ColorGradingLutPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPasses, m_PostProcessPass) == 0x8, "UnityEngine_Rendering_Universal_PostProcessPasses.m_PostProcessPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPasses, m_FinalPostProcessPass) == 0x10, "UnityEngine_Rendering_Universal_PostProcessPasses.m_FinalPostProcessPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPasses, m_AfterPostProcessColor) == 0x18, "UnityEngine_Rendering_Universal_PostProcessPasses.m_AfterPostProcessColor");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPasses, m_ColorGradingLut) == 0x20, "UnityEngine_Rendering_Universal_PostProcessPasses.m_ColorGradingLut");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPasses, m_RendererPostProcessData) == 0x28, "UnityEngine_Rendering_Universal_PostProcessPasses.m_RendererPostProcessData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPasses, m_CurrentPostProcessData) == 0x30, "UnityEngine_Rendering_Universal_PostProcessPasses.m_CurrentPostProcessData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPasses, m_BlitMaterial) == 0x38, "UnityEngine_Rendering_Universal_PostProcessPasses.m_BlitMaterial");
 
 }  // namespace pha::game

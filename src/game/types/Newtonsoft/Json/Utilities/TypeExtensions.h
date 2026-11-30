@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Utilities_TypeExtensions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_TypeExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.TypeExtensions");
+        return klass;
+    }
+    static Il2CppObject* MemberType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemberType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool ContainsGenericParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsGenericParameters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsInterface(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInterface", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsGenericType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsGenericType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsGenericTypeDefinition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsGenericTypeDefinition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* BaseType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BaseType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Assembly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Assembly", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool IsEnum(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEnum", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsClass(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsClass", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSealed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSealed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsAbstract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAbstract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsVisible(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsVisible", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValueType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValueType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool AssignableToTypeName(Il2CppObject* a0, Il2CppString* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignableToTypeName", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool AssignableToTypeName(Il2CppObject* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignableToTypeName", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool ImplementInterface(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImplementInterface", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_TypeExtensions) == 0x10, "sizeof(Newtonsoft_Json_Utilities_TypeExtensions)");
+
 
 }  // namespace pha::game

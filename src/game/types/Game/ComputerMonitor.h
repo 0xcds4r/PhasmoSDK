@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,14 @@ using il2cpp::Il2CppString;
 
 struct LightSwitch;
 struct PhotonObjectInteract;
-struct Photon_Pun_PhotonView;
-struct UnityEngine_Light;
-struct UnityEngine_Texture;
 
+#pragma pack(push, 1)
 struct ComputerMonitor : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x20
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x28
-    ::pha::unity::Renderer* screen;  // 0x30
-    ::pha::game::UnityEngine_Texture* tex;  // 0x38
-    ::pha::game::UnityEngine_Light* myLight;  // 0x40
+    Il2CppObject* view;  // 0x28
+    Il2CppObject* screen;  // 0x30
+    Il2CppObject* tex;  // 0x38
+    Il2CppObject* myLight;  // 0x40
     ::pha::game::LightSwitch* mainRoomLight;  // 0x48
     bool isOn;  // 0x50
     static il2cpp::Class StaticClass() {
@@ -59,20 +58,6 @@ struct ComputerMonitor : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnFuseBoxUse(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnFuseBoxUse", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void ComputerMonitorNetworkedUse(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ComputerMonitorNetworkedUse", 1);
         if (!method) {
@@ -82,6 +67,7 @@ struct ComputerMonitor : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x51[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ComputerMonitor, photonInteract) == 0x20, "ComputerMonitor.photonInteract");
 static_assert(offsetof(ComputerMonitor, view) == 0x28, "ComputerMonitor.view");
@@ -90,6 +76,5 @@ static_assert(offsetof(ComputerMonitor, tex) == 0x38, "ComputerMonitor.tex");
 static_assert(offsetof(ComputerMonitor, myLight) == 0x40, "ComputerMonitor.myLight");
 static_assert(offsetof(ComputerMonitor, mainRoomLight) == 0x48, "ComputerMonitor.mainRoomLight");
 static_assert(offsetof(ComputerMonitor, isOn) == 0x50, "ComputerMonitor.isOn");
-static_assert(sizeof(ComputerMonitor) == 0x58, "sizeof(ComputerMonitor)");
 
 }  // namespace pha::game

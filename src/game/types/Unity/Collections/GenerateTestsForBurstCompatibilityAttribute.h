@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) Unity_Collections_GenerateTestsForBurstCompatibilityAttribute : ::pha::game::System_Attribute {
-    Il2CppArray<::pha::game::System_Type*>* _GenericTypeArguments_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Collections_GenerateTestsForBurstCompatibilityAttribute : ::pha::game::System_Attribute {
+    uint8_t _pad_0x10[0x8];
+    Il2CppString* RequiredUnityDefine;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.GenerateTestsForBurstCompatibilityAttribute");
+        return klass;
+    }
+    void set_GenericTypeArguments(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GenericTypeArguments", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_GenerateTestsForBurstCompatibilityAttribute) == 0x18, "sizeof(Unity_Collections_GenerateTestsForBurstCompatibilityAttribute)");
+static_assert(offsetof(Unity_Collections_GenerateTestsForBurstCompatibilityAttribute, RequiredUnityDefine) == 0x18, "Unity_Collections_GenerateTestsForBurstCompatibilityAttribute.RequiredUnityDefine");
 
 }  // namespace pha::game

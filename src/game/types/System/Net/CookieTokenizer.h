@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,148 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_CookieTokenizer : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_CookieTokenizer : ::pha::il2cpp::Il2CppObject {
     bool m_eofCookie;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t m_index;  // 0x14
     int32_t m_length;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* m_name;  // 0x20
+    Il2CppString* m_name;  // 0x20
     bool m_quoted;  // 0x28
     uint8_t _pad_0x29[0x3];
     int32_t m_start;  // 0x2c
-    int32_t m_token;  // 0x30
-    int32_t m_tokenLength;  // 0x34
-    ::pha::il2cpp::Il2CppString* m_tokenStream;  // 0x38
-    ::pha::il2cpp::Il2CppString* m_value;  // 0x40
+    Il2CppObject* m_token;  // 0x30
+    int32_t m_tokenLength() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    Il2CppString* m_tokenStream;  // 0x38
+    Il2CppString* m_value;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.CookieTokenizer");
+        return klass;
+    }
+    bool get_EndOfCookie() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EndOfCookie", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EndOfCookie(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EndOfCookie", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Eof() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Eof", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Quoted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Quoted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Quoted(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Quoted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Token() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Token", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Token(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Token", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Value(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* Extract() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Extract", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* FindNext(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNext", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Next(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Next", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* TokenFromName(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TokenFromName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_CookieTokenizer) == 0x48, "sizeof(System_Net_CookieTokenizer)");
+static_assert(offsetof(System_Net_CookieTokenizer, m_eofCookie) == 0x10, "System_Net_CookieTokenizer.m_eofCookie");
+static_assert(offsetof(System_Net_CookieTokenizer, m_index) == 0x14, "System_Net_CookieTokenizer.m_index");
+static_assert(offsetof(System_Net_CookieTokenizer, m_length) == 0x18, "System_Net_CookieTokenizer.m_length");
+static_assert(offsetof(System_Net_CookieTokenizer, m_name) == 0x20, "System_Net_CookieTokenizer.m_name");
+static_assert(offsetof(System_Net_CookieTokenizer, m_quoted) == 0x28, "System_Net_CookieTokenizer.m_quoted");
+static_assert(offsetof(System_Net_CookieTokenizer, m_start) == 0x2c, "System_Net_CookieTokenizer.m_start");
+static_assert(offsetof(System_Net_CookieTokenizer, m_token) == 0x30, "System_Net_CookieTokenizer.m_token");
+static_assert(offsetof(System_Net_CookieTokenizer, m_tokenStream) == 0x38, "System_Net_CookieTokenizer.m_tokenStream");
+static_assert(offsetof(System_Net_CookieTokenizer, m_value) == 0x40, "System_Net_CookieTokenizer.m_value");
 
 }  // namespace pha::game

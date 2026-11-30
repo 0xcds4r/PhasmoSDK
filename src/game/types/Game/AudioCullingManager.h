@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,43 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioListener;
-
+#pragma pack(push, 1)
 struct AudioCullingManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AudioListener* _audioListener;  // 0x20
+    Il2CppObject* _audioListener;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AudioCullingManager");
         return klass;
-    }
-    static Il2CppObject* GetStatic__audioSources() {
-        return StaticClass().GetStaticField<Il2CppObject*>("_audioSources");
-    }
-    static Il2CppObject* GetStatic__audioData() {
-        return StaticClass().GetStaticField<Il2CppObject*>("_audioData");
-    }
-    static ::pha::game::AudioCullingManager* GetStatic__instance() {
-        return StaticClass().GetStaticField<::pha::game::AudioCullingManager*>("_instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    static void Register(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Register", 1);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>(a0);
-    }
-    static void Deregister(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Deregister", 1);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>(a0);
     }
     static void Clear(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Clear", 1);
@@ -72,6 +42,13 @@ struct AudioCullingManager : ::pha::unity::MonoBehaviour {
         }
         method.InvokeStatic<void>(a0);
     }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
@@ -79,23 +56,30 @@ struct AudioCullingManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ToggleAudioSource(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleAudioSource", 1);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    Il2CppObject* get_AudioListener() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_AudioListener", 0);
+    static void Deregister(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deregister", 1);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.InvokeStatic<void>(a0);
+    }
+    static void Register(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AudioCullingManager, _audioListener) == 0x20, "AudioCullingManager._audioListener");
-static_assert(sizeof(AudioCullingManager) == 0x28, "sizeof(AudioCullingManager)");
 
 }  // namespace pha::game

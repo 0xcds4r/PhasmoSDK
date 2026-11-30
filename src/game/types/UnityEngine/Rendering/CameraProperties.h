@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/CameraProperties/_layerCullDistances_e__FixedBuffer.h"
-#include "game/types/UnityEngine/Rendering/CameraProperties/_m_CameraCullPlanes_e__FixedBuffer.h"
-#include "game/types/UnityEngine/Rendering/CameraProperties/_m_ShadowCullPlanes_e__FixedBuffer.h"
-#include "game/types/UnityEngine/Rendering/CoreCameraValues.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,45 +28,129 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_CameraProperties {
-    ::pha::unity::Rect screenRect;  // 0x0
-    ::pha::unity::Vector3 viewDir;  // 0x10
+    Il2CppObject* screenRect;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* viewDir;  // 0x10
+    uint8_t _pad_0x18[0x4];
     float projectionNear;  // 0x1c
     float projectionFar;  // 0x20
     float cameraNear;  // 0x24
     float cameraFar;  // 0x28
     float cameraAspect;  // 0x2c
-    ::pha::unity::Matrix4x4 cameraToWorld;  // 0x30
-    ::pha::unity::Matrix4x4 actualWorldToClip;  // 0x70
-    ::pha::unity::Matrix4x4 cameraClipToWorld;  // 0xb0
-    ::pha::unity::Matrix4x4 cameraWorldToClip;  // 0xf0
-    ::pha::unity::Matrix4x4 implicitProjection;  // 0x130
-    ::pha::unity::Matrix4x4 stereoWorldToClipLeft;  // 0x170
-    ::pha::unity::Matrix4x4 stereoWorldToClipRight;  // 0x1b0
-    ::pha::unity::Matrix4x4 worldToCamera;  // 0x1f0
-    ::pha::unity::Vector3 up;  // 0x230
-    ::pha::unity::Vector3 right;  // 0x23c
-    ::pha::unity::Vector3 transformDirection;  // 0x248
-    ::pha::unity::Vector3 cameraEuler;  // 0x254
-    ::pha::unity::Vector3 velocity;  // 0x260
+    Il2CppObject* cameraToWorld;  // 0x30
+    uint8_t _pad_0x38[0x38];
+    Il2CppObject* actualWorldToClip;  // 0x70
+    uint8_t _pad_0x78[0x38];
+    Il2CppObject* cameraClipToWorld;  // 0xb0
+    uint8_t _pad_0xb8[0x38];
+    Il2CppObject* cameraWorldToClip;  // 0xf0
+    uint8_t _pad_0xf8[0x38];
+    Il2CppObject* implicitProjection;  // 0x130
+    uint8_t _pad_0x138[0x38];
+    Il2CppObject* stereoWorldToClipLeft;  // 0x170
+    uint8_t _pad_0x178[0x38];
+    Il2CppObject* stereoWorldToClipRight;  // 0x1b0
+    uint8_t _pad_0x1b8[0x38];
+    Il2CppObject* worldToCamera;  // 0x1f0
+    uint8_t _pad_0x1f8[0x38];
+    Il2CppObject* up;  // 0x230
+    uint8_t _pad_0x238[0x4];
+    Il2CppObject* right;  // 0x23c
+    uint8_t _pad_0x244[0x4];
+    Il2CppObject* transformDirection;  // 0x248
+    uint8_t _pad_0x250[0x4];
+    Il2CppObject* cameraEuler;  // 0x254
+    uint8_t _pad_0x25c[0x4];
+    Il2CppObject* velocity;  // 0x260
+    uint8_t _pad_0x268[0x4];
     float farPlaneWorldSpaceLength;  // 0x26c
     uint32_t rendererCount;  // 0x270
-    uint8_t _pad_0x274[0x4];
-    ::pha::game::UnityEngine_Rendering_CameraProperties__m_ShadowCullPlanes_e__FixedBuffer m_ShadowCullPlanes;  // 0x278
-    uint8_t _pad_0x279[0x7];
-    ::pha::game::UnityEngine_Rendering_CameraProperties__m_CameraCullPlanes_e__FixedBuffer m_CameraCullPlanes;  // 0x280
-    uint8_t _pad_0x281[0x3];
-    float baseFarDistance;  // 0x284
-    ::pha::unity::Vector3 shadowCullCenter;  // 0x288
-    uint8_t _pad_0x294[0x4];
-    ::pha::game::UnityEngine_Rendering_CameraProperties__layerCullDistances_e__FixedBuffer layerCullDistances;  // 0x298
-    int32_t layerCullSpherical;  // 0x29c
-    ::pha::game::UnityEngine_Rendering_CoreCameraValues coreCameraValues;  // 0x2a0
-    uint32_t cameraType;  // 0x2ac
-    int32_t projectionIsOblique;  // 0x2b0
-    int32_t isImplicitProjectionMatrix;  // 0x2b4
+    Il2CppObject* m_ShadowCullPlanes;  // 0x274
+    uint8_t _pad_0x27c[0x58];
+    Il2CppObject* m_CameraCullPlanes;  // 0x2d4
+    uint8_t _pad_0x2dc[0x58];
+    float baseFarDistance;  // 0x334
+    Il2CppObject* shadowCullCenter;  // 0x338
+    uint8_t _pad_0x340[0x4];
+    Il2CppObject* layerCullDistances;  // 0x344
+    uint8_t _pad_0x34c[0x78];
+    int32_t layerCullSpherical;  // 0x3c4
+    Il2CppObject* coreCameraValues;  // 0x3c8
+    uint8_t _pad_0x3d0[0x4];
+    uint32_t cameraType;  // 0x3d4
+    int32_t projectionIsOblique;  // 0x3d8
+    int32_t isImplicitProjectionMatrix;  // 0x3dc
+    bool useInteractiveLightBakingData;  // 0x3e0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.CameraProperties");
+        return klass;
+    }
+    Il2CppObject* GetShadowCullingPlane(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShadowCullingPlane", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetCameraCullingPlane(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCameraCullingPlane", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x3e1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_CameraProperties) == 0x2b8, "sizeof(UnityEngine_Rendering_CameraProperties)");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, screenRect) == 0x0, "UnityEngine_Rendering_CameraProperties.screenRect");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, viewDir) == 0x10, "UnityEngine_Rendering_CameraProperties.viewDir");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, projectionNear) == 0x1c, "UnityEngine_Rendering_CameraProperties.projectionNear");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, projectionFar) == 0x20, "UnityEngine_Rendering_CameraProperties.projectionFar");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, cameraNear) == 0x24, "UnityEngine_Rendering_CameraProperties.cameraNear");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, cameraFar) == 0x28, "UnityEngine_Rendering_CameraProperties.cameraFar");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, cameraAspect) == 0x2c, "UnityEngine_Rendering_CameraProperties.cameraAspect");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, cameraToWorld) == 0x30, "UnityEngine_Rendering_CameraProperties.cameraToWorld");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, actualWorldToClip) == 0x70, "UnityEngine_Rendering_CameraProperties.actualWorldToClip");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, cameraClipToWorld) == 0xb0, "UnityEngine_Rendering_CameraProperties.cameraClipToWorld");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, cameraWorldToClip) == 0xf0, "UnityEngine_Rendering_CameraProperties.cameraWorldToClip");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, implicitProjection) == 0x130, "UnityEngine_Rendering_CameraProperties.implicitProjection");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, stereoWorldToClipLeft) == 0x170, "UnityEngine_Rendering_CameraProperties.stereoWorldToClipLeft");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, stereoWorldToClipRight) == 0x1b0, "UnityEngine_Rendering_CameraProperties.stereoWorldToClipRight");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, worldToCamera) == 0x1f0, "UnityEngine_Rendering_CameraProperties.worldToCamera");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, up) == 0x230, "UnityEngine_Rendering_CameraProperties.up");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, right) == 0x23c, "UnityEngine_Rendering_CameraProperties.right");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, transformDirection) == 0x248, "UnityEngine_Rendering_CameraProperties.transformDirection");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, cameraEuler) == 0x254, "UnityEngine_Rendering_CameraProperties.cameraEuler");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, velocity) == 0x260, "UnityEngine_Rendering_CameraProperties.velocity");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, farPlaneWorldSpaceLength) == 0x26c, "UnityEngine_Rendering_CameraProperties.farPlaneWorldSpaceLength");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, rendererCount) == 0x270, "UnityEngine_Rendering_CameraProperties.rendererCount");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, m_ShadowCullPlanes) == 0x274, "UnityEngine_Rendering_CameraProperties.m_ShadowCullPlanes");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, m_CameraCullPlanes) == 0x2d4, "UnityEngine_Rendering_CameraProperties.m_CameraCullPlanes");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, baseFarDistance) == 0x334, "UnityEngine_Rendering_CameraProperties.baseFarDistance");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, shadowCullCenter) == 0x338, "UnityEngine_Rendering_CameraProperties.shadowCullCenter");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, layerCullDistances) == 0x344, "UnityEngine_Rendering_CameraProperties.layerCullDistances");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, layerCullSpherical) == 0x3c4, "UnityEngine_Rendering_CameraProperties.layerCullSpherical");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, coreCameraValues) == 0x3c8, "UnityEngine_Rendering_CameraProperties.coreCameraValues");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, cameraType) == 0x3d4, "UnityEngine_Rendering_CameraProperties.cameraType");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, projectionIsOblique) == 0x3d8, "UnityEngine_Rendering_CameraProperties.projectionIsOblique");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, isImplicitProjectionMatrix) == 0x3dc, "UnityEngine_Rendering_CameraProperties.isImplicitProjectionMatrix");
+static_assert(offsetof(UnityEngine_Rendering_CameraProperties, useInteractiveLightBakingData) == 0x3e0, "UnityEngine_Rendering_CameraProperties.useInteractiveLightBakingData");
 
 }  // namespace pha::game

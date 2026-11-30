@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ColliderHit : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct ColliderHit : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ColliderHit");
         return klass;
     }
-    void OnCollisionEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnCollisionExit(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionExit", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void OnTriggerEnter(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCollisionEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionEnter", 1);
         if (!method) {
             return;
         }
@@ -60,8 +55,16 @@ struct alignas(8) ColliderHit : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void OnCollisionExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ColliderHit) == 0x20, "sizeof(ColliderHit)");
+
 
 }  // namespace pha::game

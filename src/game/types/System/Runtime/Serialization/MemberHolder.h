@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/Serialization/StreamingContext.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_Serialization_MemberHolder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Type* _memberType;  // 0x10
-    ::pha::game::System_Runtime_Serialization_StreamingContext _context;  // 0x18
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_MemberHolder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _memberType;  // 0x10
+    Il2CppObject* _context;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.MemberHolder");
+        return klass;
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_MemberHolder) == 0x28, "sizeof(System_Runtime_Serialization_MemberHolder)");
+static_assert(offsetof(System_Runtime_Serialization_MemberHolder, _memberType) == 0x10, "System_Runtime_Serialization_MemberHolder._memberType");
+static_assert(offsetof(System_Runtime_Serialization_MemberHolder, _context) == 0x18, "System_Runtime_Serialization_MemberHolder._context");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable/MonoSslPolicyErrors_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_Interface_ValidationResult : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Security_Interface_ValidationResult : ::pha::il2cpp::Il2CppObject {
     bool trusted;  // 0x10
     bool user_denied;  // 0x11
     uint8_t _pad_0x12[0x2];
     int32_t error_code;  // 0x14
-    ::pha::game::System_Nullable_MonoSslPolicyErrors_ policy_errors;  // 0x18
+    Il2CppObject* policy_errors;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Interface.ValidationResult");
+        return klass;
+    }
+    bool get_Trusted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Trusted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_UserDenied() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserDenied", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Interface_ValidationResult) == 0x20, "sizeof(Mono_Security_Interface_ValidationResult)");
+static_assert(offsetof(Mono_Security_Interface_ValidationResult, trusted) == 0x10, "Mono_Security_Interface_ValidationResult.trusted");
+static_assert(offsetof(Mono_Security_Interface_ValidationResult, user_denied) == 0x11, "Mono_Security_Interface_ValidationResult.user_denied");
+static_assert(offsetof(Mono_Security_Interface_ValidationResult, error_code) == 0x14, "Mono_Security_Interface_ValidationResult.error_code");
+static_assert(offsetof(Mono_Security_Interface_ValidationResult, policy_errors) == 0x18, "Mono_Security_Interface_ValidationResult.policy_errors");
 
 }  // namespace pha::game

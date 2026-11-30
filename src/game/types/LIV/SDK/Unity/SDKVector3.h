@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LIV_SDK_Unity_SDKVector3 {
     float x;  // 0x0
     float y;  // 0x4
     float z;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKVector3");
+        return klass;
+    }
+    static Il2CppObject* get_zero() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_zero", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_one() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_one", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_forward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_forward", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_up() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_up", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_right() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_right", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"UnityEngine.Vector3"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Addition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Addition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* op_Subtraction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Subtraction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKVector3) == 0xc, "sizeof(LIV_SDK_Unity_SDKVector3)");
+static_assert(offsetof(LIV_SDK_Unity_SDKVector3, x) == 0x0, "LIV_SDK_Unity_SDKVector3.x");
+static_assert(offsetof(LIV_SDK_Unity_SDKVector3, y) == 0x4, "LIV_SDK_Unity_SDKVector3.y");
+static_assert(offsetof(LIV_SDK_Unity_SDKVector3, z) == 0x8, "LIV_SDK_Unity_SDKVector3.z");
 
 }  // namespace pha::game

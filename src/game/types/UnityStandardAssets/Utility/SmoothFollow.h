@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityStandardAssets_Utility_SmoothFollow : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* target;  // 0x20
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_SmoothFollow : ::pha::unity::MonoBehaviour {
+    Il2CppObject* target;  // 0x20
     float distance;  // 0x28
     float height;  // 0x2c
     float rotationDamping;  // 0x30
     float heightDamping;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.SmoothFollow");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_SmoothFollow) == 0x38, "sizeof(UnityStandardAssets_Utility_SmoothFollow)");
+static_assert(offsetof(UnityStandardAssets_Utility_SmoothFollow, target) == 0x20, "UnityStandardAssets_Utility_SmoothFollow.target");
+static_assert(offsetof(UnityStandardAssets_Utility_SmoothFollow, distance) == 0x28, "UnityStandardAssets_Utility_SmoothFollow.distance");
+static_assert(offsetof(UnityStandardAssets_Utility_SmoothFollow, height) == 0x2c, "UnityStandardAssets_Utility_SmoothFollow.height");
+static_assert(offsetof(UnityStandardAssets_Utility_SmoothFollow, rotationDamping) == 0x30, "UnityStandardAssets_Utility_SmoothFollow.rotationDamping");
+static_assert(offsetof(UnityStandardAssets_Utility_SmoothFollow, heightDamping) == 0x34, "UnityStandardAssets_Utility_SmoothFollow.heightDamping");
 
 }  // namespace pha::game

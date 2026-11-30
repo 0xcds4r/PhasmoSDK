@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_BatchDrawCommand;
-struct UnityEngine_Rendering_BatchDrawRange;
-
-struct alignas(8) UnityEngine_Rendering_BatchCullingOutputDrawCommands : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_BatchDrawCommand* drawCommands;  // 0x10
-    void* visibleInstances;  // 0x18
-    ::pha::game::UnityEngine_Rendering_BatchDrawRange* drawRanges;  // 0x20
-    void* instanceSortingPositions;  // 0x28
-    void* drawCommandPickingInstanceIDs;  // 0x30
-    int32_t drawCommandCount;  // 0x38
-    int32_t visibleInstanceCount;  // 0x3c
-    int32_t drawRangeCount;  // 0x40
-    int32_t instanceSortingPositionFloatCount;  // 0x44
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_BatchCullingOutputDrawCommands {
+    uint8_t _pad_0x0[0x40];
+    int32_t drawCommandCount;  // 0x40
+    int32_t indirectDrawCommandCount;  // 0x44
+    int32_t proceduralDrawCommandCount;  // 0x48
+    int32_t proceduralIndirectDrawCommandCount;  // 0x4c
+    int32_t visibleInstanceCount;  // 0x50
+    int32_t drawRangeCount;  // 0x54
+    int32_t instanceSortingPositionFloatCount;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BatchCullingOutputDrawCommands");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BatchCullingOutputDrawCommands) == 0x48, "sizeof(UnityEngine_Rendering_BatchCullingOutputDrawCommands)");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingOutputDrawCommands, drawCommandCount) == 0x40, "UnityEngine_Rendering_BatchCullingOutputDrawCommands.drawCommandCount");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingOutputDrawCommands, indirectDrawCommandCount) == 0x44, "UnityEngine_Rendering_BatchCullingOutputDrawCommands.indirectDrawCommandCount");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingOutputDrawCommands, proceduralDrawCommandCount) == 0x48, "UnityEngine_Rendering_BatchCullingOutputDrawCommands.proceduralDrawCommandCount");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingOutputDrawCommands, proceduralIndirectDrawCommandCount) == 0x4c, "UnityEngine_Rendering_BatchCullingOutputDrawCommands.proceduralIndirectDrawCommandCount");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingOutputDrawCommands, visibleInstanceCount) == 0x50, "UnityEngine_Rendering_BatchCullingOutputDrawCommands.visibleInstanceCount");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingOutputDrawCommands, drawRangeCount) == 0x54, "UnityEngine_Rendering_BatchCullingOutputDrawCommands.drawRangeCount");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingOutputDrawCommands, instanceSortingPositionFloatCount) == 0x58, "UnityEngine_Rendering_BatchCullingOutputDrawCommands.instanceSortingPositionFloatCount");
 
 }  // namespace pha::game

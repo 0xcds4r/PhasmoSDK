@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_MeshCombiner;
-struct UnityEngine_GUIStyle;
-
-struct alignas(8) MeshCombineStudio_SwitchMeshCombineManager : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::MeshCombineStudio_MeshCombiner*>* meshCombiners;  // 0x20
-    Il2CppArray<::pha::unity::GameObject*>* gos;  // 0x28
-    ::pha::unity::Transform* t;  // 0x30
-    ::pha::game::UnityEngine_GUIStyle* style1;  // 0x38
-    ::pha::game::UnityEngine_GUIStyle* style2;  // 0x40
+#pragma pack(push, 1)
+struct MeshCombineStudio_SwitchMeshCombineManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* meshCombiners;  // 0x20
+    Il2CppObject* gos;  // 0x28
+    Il2CppObject* t;  // 0x30
+    Il2CppObject* style1;  // 0x38
+    Il2CppObject* style2;  // 0x40
     int32_t selectIndex;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.SwitchMeshCombineManager");
+        return klass;
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_SwitchMeshCombineManager) == 0x50, "sizeof(MeshCombineStudio_SwitchMeshCombineManager)");
+static_assert(offsetof(MeshCombineStudio_SwitchMeshCombineManager, meshCombiners) == 0x20, "MeshCombineStudio_SwitchMeshCombineManager.meshCombiners");
+static_assert(offsetof(MeshCombineStudio_SwitchMeshCombineManager, gos) == 0x28, "MeshCombineStudio_SwitchMeshCombineManager.gos");
+static_assert(offsetof(MeshCombineStudio_SwitchMeshCombineManager, t) == 0x30, "MeshCombineStudio_SwitchMeshCombineManager.t");
+static_assert(offsetof(MeshCombineStudio_SwitchMeshCombineManager, style1) == 0x38, "MeshCombineStudio_SwitchMeshCombineManager.style1");
+static_assert(offsetof(MeshCombineStudio_SwitchMeshCombineManager, style2) == 0x40, "MeshCombineStudio_SwitchMeshCombineManager.style2");
+static_assert(offsetof(MeshCombineStudio_SwitchMeshCombineManager, selectIndex) == 0x48, "MeshCombineStudio_SwitchMeshCombineManager.selectIndex");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlDocument;
-
-struct alignas(8) Newtonsoft_Json_Converters_XmlDocumentWrapper : ::pha::game::Newtonsoft_Json_Converters_XmlNodeWrapper {
-    ::pha::game::System_Xml_XmlDocument* _document;  // 0x28
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_XmlDocumentWrapper : ::pha::game::Newtonsoft_Json_Converters_XmlNodeWrapper {
+    Il2CppObject* _document;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.XmlDocumentWrapper");
+        return klass;
+    }
+    Il2CppObject* CreateComment(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateComment", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateTextNode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTextNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateCDataSection(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCDataSection", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateWhitespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWhitespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateSignificantWhitespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSignificantWhitespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateXmlDeclaration(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateXmlDeclaration", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* CreateXmlDocumentType(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateXmlDocumentType", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* CreateProcessingInstruction(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateProcessingInstruction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateElement(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateElement(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateAttribute(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateAttribute(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAttribute", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* get_DocumentElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DocumentElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Converters_XmlDocumentWrapper) == 0x30, "sizeof(Newtonsoft_Json_Converters_XmlDocumentWrapper)");
+static_assert(offsetof(Newtonsoft_Json_Converters_XmlDocumentWrapper, _document) == 0x28, "Newtonsoft_Json_Converters_XmlDocumentWrapper._document");
 
 }  // namespace pha::game

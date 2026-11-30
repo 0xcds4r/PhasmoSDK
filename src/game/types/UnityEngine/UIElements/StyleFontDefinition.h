@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/FontDefinition.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_StyleFontDefinition : ::pha::il2cpp::Il2CppObject {
-    int32_t m_Keyword;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_UIElements_FontDefinition m_Value;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleFontDefinition {
+    Il2CppObject* m_Keyword;  // 0x0
+    Il2CppObject* m_Value;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleFontDefinition");
+        return klass;
+    }
+    Il2CppObject* get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_value(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_keyword() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_keyword", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_keyword(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_keyword", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleFontDefinition) == 0x28, "sizeof(UnityEngine_UIElements_StyleFontDefinition)");
+static_assert(offsetof(UnityEngine_UIElements_StyleFontDefinition, m_Keyword) == 0x0, "UnityEngine_UIElements_StyleFontDefinition.m_Keyword");
+static_assert(offsetof(UnityEngine_UIElements_StyleFontDefinition, m_Value) == 0x8, "UnityEngine_UIElements_StyleFontDefinition.m_Value");
 
 }  // namespace pha::game

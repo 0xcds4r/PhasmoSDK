@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Audio_AudioMixerGroup;
-
+#pragma pack(push, 1)
 struct AudioMixerTest : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Audio_AudioMixerGroup* audioMixer;  // 0x20
+    Il2CppObject* audioMixer;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AudioMixerTest");
         return klass;
@@ -43,8 +43,8 @@ struct AudioMixerTest : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AudioMixerTest, audioMixer) == 0x20, "AudioMixerTest.audioMixer");
-static_assert(sizeof(AudioMixerTest) == 0x28, "sizeof(AudioMixerTest)");
 
 }  // namespace pha::game

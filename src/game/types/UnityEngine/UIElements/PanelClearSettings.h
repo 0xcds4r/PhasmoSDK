@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_PanelClearSettings {
     bool clearDepthStencil;  // 0x0
     bool clearColor;  // 0x1
     uint8_t _pad_0x2[0x2];
-    ::pha::unity::Color color;  // 0x4
+    Il2CppObject* color;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.PanelClearSettings");
+        return klass;
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_PanelClearSettings) == 0x14, "sizeof(UnityEngine_UIElements_PanelClearSettings)");
+static_assert(offsetof(UnityEngine_UIElements_PanelClearSettings, clearDepthStencil) == 0x0, "UnityEngine_UIElements_PanelClearSettings.clearDepthStencil");
+static_assert(offsetof(UnityEngine_UIElements_PanelClearSettings, clearColor) == 0x1, "UnityEngine_UIElements_PanelClearSettings.clearColor");
+static_assert(offsetof(UnityEngine_UIElements_PanelClearSettings, color) == 0x4, "UnityEngine_UIElements_PanelClearSettings.color");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Xml_XmlNamespaceManager;
-
-struct alignas(8) System_Xml_Schema_Asttree : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_ArrayList* _fAxisArray;  // 0x10
-    ::pha::il2cpp::Il2CppString* _xpathexpr;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_Schema_Asttree : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _fAxisArray;  // 0x10
+    Il2CppString* _xpathexpr;  // 0x18
     bool _isField;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_Xml_XmlNamespaceManager* _nsmgr;  // 0x28
+    Il2CppObject* _nsmgr;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.Asttree");
+        return klass;
+    }
+    Il2CppObject* get_SubtreeArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SubtreeArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool IsNameTest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNameTest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsDescendantOrSelf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDescendantOrSelf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSelf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSelf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void CompileXPath(Il2CppString* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileXPath", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetURN(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetURN", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_Asttree) == 0x30, "sizeof(System_Xml_Schema_Asttree)");
+static_assert(offsetof(System_Xml_Schema_Asttree, _fAxisArray) == 0x10, "System_Xml_Schema_Asttree._fAxisArray");
+static_assert(offsetof(System_Xml_Schema_Asttree, _xpathexpr) == 0x18, "System_Xml_Schema_Asttree._xpathexpr");
+static_assert(offsetof(System_Xml_Schema_Asttree, _isField) == 0x20, "System_Xml_Schema_Asttree._isField");
+static_assert(offsetof(System_Xml_Schema_Asttree, _nsmgr) == 0x28, "System_Xml_Schema_Asttree._nsmgr");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,368 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_ISimpleCollator;
-struct System_Globalization_SortVersion;
-
-struct alignas(8) System_Globalization_CompareInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_name;  // 0x10
-    ::pha::il2cpp::Il2CppString* _sortName;  // 0x18
-    ::pha::game::System_Globalization_SortVersion* m_SortVersion;  // 0x20
+#pragma pack(push, 1)
+struct System_Globalization_CompareInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_name;  // 0x10
+    Il2CppString* _sortName;  // 0x18
+    Il2CppObject* m_SortVersion;  // 0x20
     int32_t culture;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Globalization_ISimpleCollator* collator;  // 0x30
+    Il2CppObject* collator;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.CompareInfo");
+        return klass;
+    }
+    static int32_t InvariantIndexOf(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvariantIndexOf", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    static int32_t InvariantLastIndexOf(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvariantLastIndexOf", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    static int32_t InvariantFindString(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvariantFindString", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    static char16_t InvariantToUpper(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvariantToUpper", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    Il2CppObject* InvariantCreateSortKey(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvariantCreateSortKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* GetCompareInfo(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompareInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void OnDeserializing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserializing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeserialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeserialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialized", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSerializing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSerializing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t Compare(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t CompareOptionIgnoreCase(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareOptionIgnoreCase", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t Compare(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, int32_t a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    static int32_t CompareOrdinalIgnoreCase(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareOrdinalIgnoreCase", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t CompareOrdinalIgnoreCase(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareOrdinalIgnoreCase", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    bool IsPrefix(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPrefix", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    int32_t IndexOf(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t IndexOf(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t IndexOfOrdinal(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOfOrdinal", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t LastIndexOf(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOf", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t LastIndexOfOrdinal(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOfOrdinal", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* GetSortKey(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static int32_t GetIgnoreCaseHash(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIgnoreCaseHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    int32_t GetHashCodeOfString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCodeOfString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetHashCode(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool get_UseManagedCollation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseManagedCollation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    Il2CppObject* GetCollator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCollator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateSortKeyCore(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSortKeyCore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t internal_index_switch(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internal_index_switch", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5);
+    }
+    int32_t internal_compare_switch(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, int32_t a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internal_compare_switch", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    int32_t internal_compare_managed(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, int32_t a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internal_compare_managed", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    int32_t internal_index_managed(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internal_index_managed", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t internal_compare_icall(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internal_compare_icall", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    static int32_t internal_compare(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, int32_t a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internal_compare", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static int32_t internal_index_icall(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internal_index_icall", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t internal_index(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internal_index", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    void InitSort(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t CompareStringOrdinalIgnoreCase(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareStringOrdinalIgnoreCase", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t IndexOfOrdinalCore(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOfOrdinalCore", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    static int32_t LastIndexOfOrdinalCore(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOfOrdinalCore", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    int32_t LastIndexOfCore(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOfCore", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t IndexOfCore(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOfCore", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* CreateSortKey(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSortKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool StartsWith(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartsWith", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    int32_t GetHashCodeOfStringCore(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCodeOfStringCore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_CompareInfo) == 0x38, "sizeof(System_Globalization_CompareInfo)");
+static_assert(offsetof(System_Globalization_CompareInfo, m_name) == 0x10, "System_Globalization_CompareInfo.m_name");
+static_assert(offsetof(System_Globalization_CompareInfo, _sortName) == 0x18, "System_Globalization_CompareInfo._sortName");
+static_assert(offsetof(System_Globalization_CompareInfo, m_SortVersion) == 0x20, "System_Globalization_CompareInfo.m_SortVersion");
+static_assert(offsetof(System_Globalization_CompareInfo, culture) == 0x28, "System_Globalization_CompareInfo.culture");
+static_assert(offsetof(System_Globalization_CompareInfo, collator) == 0x30, "System_Globalization_CompareInfo.collator");
 
 }  // namespace pha::game

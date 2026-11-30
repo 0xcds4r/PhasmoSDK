@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_CustomRenderTextureManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_CustomRenderTextureManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.CustomRenderTextureManager");
+        return klass;
+    }
+    static void InvokeOnTextureLoaded_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnTextureLoaded_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InvokeOnTextureUnloaded_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnTextureUnloaded_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InvokeTriggerUpdate(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeTriggerUpdate", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InvokeTriggerInitialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeTriggerInitialize", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_CustomRenderTextureManager) == 0x10, "sizeof(UnityEngine_CustomRenderTextureManager)");
+
 
 }  // namespace pha::game

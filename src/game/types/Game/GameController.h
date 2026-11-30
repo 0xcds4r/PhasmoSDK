@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,81 +30,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_Hashtable;
-struct FuseBoxEvent;
-struct GhostRoomEvent;
 struct LevelController;
 struct MultiplayerController;
-struct PhotoEvent;
-struct PhotoRemoveEvent;
-struct Photon_Realtime_Player;
-struct PlayerEvent;
-struct Recognissimo_Components_SpeechRecognizer;
-struct RoomEvent;
+struct Player;
 struct SpeechRecognitionController;
-struct TruckEvent;
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_Material;
 
+#pragma pack(push, 1)
 struct GameController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
-    ::pha::game::UnityEngine_Events_UnityEvent* OnAllPlayersConnected;  // 0x28
-    ::pha::game::PlayerEvent* OnPlayerSpawned;  // 0x30
-    ::pha::game::UnityEngine_Events_UnityEvent* OnGhostSpawned;  // 0x38
-    ::pha::game::UnityEngine_Events_UnityEvent* OnHuntStarted;  // 0x40
-    ::pha::game::UnityEngine_Events_UnityEvent* OnHuntEnded;  // 0x48
-    ::pha::game::RoomEvent* OnPlayerChangedRoom;  // 0x50
-    ::pha::game::GhostRoomEvent* OnGhostChangedRoom;  // 0x58
-    ::pha::game::UnityEngine_Events_UnityEvent* OnLocalPlayerExitTruck;  // 0x60
-    ::pha::game::UnityEngine_Events_UnityEvent* OnLocalPlayerEnterTruck;  // 0x68
-    ::pha::game::PlayerEvent* OnPlayerDied;  // 0x70
-    ::pha::game::UnityEngine_Events_UnityEvent* OnLocalPlayerDied;  // 0x78
-    ::pha::game::FuseBoxEvent* OnFuseBoxUse;  // 0x80
-    ::pha::game::TruckEvent* OnPlayerEnteredOrExitTruck;  // 0x88
-    ::pha::game::PhotoEvent* OnPhotoTaken;  // 0x90
-    ::pha::game::PhotoEvent* OnPhotoRemoved;  // 0x98
-    ::pha::game::PhotoRemoveEvent* OnPhotoVote;  // 0xa0
-    float currentAverageSanity;  // 0xa8
-    uint8_t _pad_0xac[0x4];
-    ::pha::game::SpeechRecognitionController* speechRecognitionController;  // 0xb0
-    ::pha::game::LevelController* levelController;  // 0xb8
-    ::pha::game::MultiplayerController* multiplayerController;  // 0xc0
-    bool allPlayersAreConnected;  // 0xc8
-    uint8_t _pad_0xc9[0x3];
-    int32_t playerReadyCount;  // 0xcc
-    ::pha::game::UnityEngine_Material* handMaterial;  // 0xd0
-    bool hasDrawnHighPriestess;  // 0xd8
-    uint8_t _pad_0xd9[0x7];
-    ::pha::game::Recognissimo_Components_SpeechRecognizer* speechRecognizer;  // 0xe0
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* field_90;  // 0x90
+    Il2CppObject* field_98;  // 0x98
+    Il2CppObject* field_a0;  // 0xa0
+    Il2CppObject* field_a8;  // 0xa8
+    Il2CppObject* field_b0;  // 0xb0
+    Il2CppObject* field_b8;  // 0xb8
+    Il2CppObject* field_c0;  // 0xc0
+    Il2CppObject* field_c8;  // 0xc8
+    Il2CppObject* field_d0;  // 0xd0
+    Il2CppObject* field_d8;  // 0xd8
+    float currentAverageSanity;  // 0xe0
+    uint8_t _pad_0xe4[0x4];
+    ::pha::game::SpeechRecognitionController* speechRecognitionController;  // 0xe8
+    ::pha::game::LevelController* levelController;  // 0xf0
+    ::pha::game::MultiplayerController* multiplayerController;  // 0xf8
+    bool field_100;  // 0x100
+    bool field_101;  // 0x101
+    uint8_t _pad_0x102[0x2];
+    int32_t playerReadyCount;  // 0x104
+    Il2CppObject* handMaterial;  // 0x108
+    bool hasDrawnHighPriestess;  // 0x110
+    uint8_t _pad_0x111[0x7];
+    Il2CppObject* speechRecognizer;  // 0x118
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GameController");
         return klass;
     }
-    static ::pha::game::GameController* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::GameController*>("instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void ResetHuntEffects(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetHuntEffects", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnApplicationQuit() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationQuit", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+    void RPC_AllPlayersFinishedLoading() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RPC_AllPlayersFinishedLoading", 0);
         if (!method) {
             return;
         }
@@ -116,27 +98,6 @@ struct GameController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         return method.Invoke<float>(this);
     }
-    void PlayerDied(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayerDied", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* ExitLevelAfterDeadPlayerSpawns() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ExitLevelAfterDeadPlayerSpawns", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    bool AllPlayersAreDead() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AllPlayersAreDead", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
     int32_t AmountOfDeadPlayers() {
         static const il2cpp::Method method = StaticClass().GetMethod("AmountOfDeadPlayers", 0);
         if (!method) {
@@ -144,33 +105,26 @@ struct GameController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         return method.Invoke<int32_t>(this);
     }
-    void ResetHuntEffects() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetHuntEffects", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void StopXR() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopXR", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* CheckIfAllPlayersAreConnected() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfAllPlayersAreConnected", 0);
+    void NotifyAllPlayersFinishedLoading() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyAllPlayersFinishedLoading", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* ExitLevelAfterDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ExitLevelAfterDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
     }
     void Exit(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Exit", 1);
@@ -179,6 +133,34 @@ struct GameController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this, a0);
     }
+    void OnApplicationQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationQuit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlayerDied(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayerDied", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPlayerPropertiesUpdate(::pha::game::Player* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerPropertiesUpdate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void LoadBackToMenu() {
         static const il2cpp::Method method = StaticClass().GetMethod("LoadBackToMenu", 0);
         if (!method) {
@@ -186,68 +168,41 @@ struct GameController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* LoadAfterDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadAfterDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void PlayerLeftRoom(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayerLeftRoom", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnPlayerPropertiesUpdate(::pha::game::Photon_Realtime_Player* a0, ::pha::game::ExitGames_Client_Photon_Hashtable* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerPropertiesUpdate", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void MasterClientSwitched(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MasterClientSwitched", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* MasterClientSwitchedDelay(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MasterClientSwitchedDelay", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(GameController, OnAllPlayersConnected) == 0x28, "GameController.OnAllPlayersConnected");
-static_assert(offsetof(GameController, OnPlayerSpawned) == 0x30, "GameController.OnPlayerSpawned");
-static_assert(offsetof(GameController, OnGhostSpawned) == 0x38, "GameController.OnGhostSpawned");
-static_assert(offsetof(GameController, OnHuntStarted) == 0x40, "GameController.OnHuntStarted");
-static_assert(offsetof(GameController, OnHuntEnded) == 0x48, "GameController.OnHuntEnded");
-static_assert(offsetof(GameController, OnPlayerChangedRoom) == 0x50, "GameController.OnPlayerChangedRoom");
-static_assert(offsetof(GameController, OnGhostChangedRoom) == 0x58, "GameController.OnGhostChangedRoom");
-static_assert(offsetof(GameController, OnLocalPlayerExitTruck) == 0x60, "GameController.OnLocalPlayerExitTruck");
-static_assert(offsetof(GameController, OnLocalPlayerEnterTruck) == 0x68, "GameController.OnLocalPlayerEnterTruck");
-static_assert(offsetof(GameController, OnPlayerDied) == 0x70, "GameController.OnPlayerDied");
-static_assert(offsetof(GameController, OnLocalPlayerDied) == 0x78, "GameController.OnLocalPlayerDied");
-static_assert(offsetof(GameController, OnFuseBoxUse) == 0x80, "GameController.OnFuseBoxUse");
-static_assert(offsetof(GameController, OnPlayerEnteredOrExitTruck) == 0x88, "GameController.OnPlayerEnteredOrExitTruck");
-static_assert(offsetof(GameController, OnPhotoTaken) == 0x90, "GameController.OnPhotoTaken");
-static_assert(offsetof(GameController, OnPhotoRemoved) == 0x98, "GameController.OnPhotoRemoved");
-static_assert(offsetof(GameController, OnPhotoVote) == 0xa0, "GameController.OnPhotoVote");
-static_assert(offsetof(GameController, currentAverageSanity) == 0xa8, "GameController.currentAverageSanity");
-static_assert(offsetof(GameController, speechRecognitionController) == 0xb0, "GameController.speechRecognitionController");
-static_assert(offsetof(GameController, levelController) == 0xb8, "GameController.levelController");
-static_assert(offsetof(GameController, multiplayerController) == 0xc0, "GameController.multiplayerController");
-static_assert(offsetof(GameController, allPlayersAreConnected) == 0xc8, "GameController.allPlayersAreConnected");
-static_assert(offsetof(GameController, playerReadyCount) == 0xcc, "GameController.playerReadyCount");
-static_assert(offsetof(GameController, handMaterial) == 0xd0, "GameController.handMaterial");
-static_assert(offsetof(GameController, hasDrawnHighPriestess) == 0xd8, "GameController.hasDrawnHighPriestess");
-static_assert(offsetof(GameController, speechRecognizer) == 0xe0, "GameController.speechRecognizer");
-static_assert(sizeof(GameController) == 0xe8, "sizeof(GameController)");
+static_assert(offsetof(GameController, field_28) == 0x28, "GameController.field_28");
+static_assert(offsetof(GameController, field_30) == 0x30, "GameController.field_30");
+static_assert(offsetof(GameController, field_38) == 0x38, "GameController.field_38");
+static_assert(offsetof(GameController, field_40) == 0x40, "GameController.field_40");
+static_assert(offsetof(GameController, field_48) == 0x48, "GameController.field_48");
+static_assert(offsetof(GameController, field_50) == 0x50, "GameController.field_50");
+static_assert(offsetof(GameController, field_58) == 0x58, "GameController.field_58");
+static_assert(offsetof(GameController, field_60) == 0x60, "GameController.field_60");
+static_assert(offsetof(GameController, field_68) == 0x68, "GameController.field_68");
+static_assert(offsetof(GameController, field_70) == 0x70, "GameController.field_70");
+static_assert(offsetof(GameController, field_78) == 0x78, "GameController.field_78");
+static_assert(offsetof(GameController, field_80) == 0x80, "GameController.field_80");
+static_assert(offsetof(GameController, field_88) == 0x88, "GameController.field_88");
+static_assert(offsetof(GameController, field_90) == 0x90, "GameController.field_90");
+static_assert(offsetof(GameController, field_98) == 0x98, "GameController.field_98");
+static_assert(offsetof(GameController, field_a0) == 0xa0, "GameController.field_a0");
+static_assert(offsetof(GameController, field_a8) == 0xa8, "GameController.field_a8");
+static_assert(offsetof(GameController, field_b0) == 0xb0, "GameController.field_b0");
+static_assert(offsetof(GameController, field_b8) == 0xb8, "GameController.field_b8");
+static_assert(offsetof(GameController, field_c0) == 0xc0, "GameController.field_c0");
+static_assert(offsetof(GameController, field_c8) == 0xc8, "GameController.field_c8");
+static_assert(offsetof(GameController, field_d0) == 0xd0, "GameController.field_d0");
+static_assert(offsetof(GameController, field_d8) == 0xd8, "GameController.field_d8");
+static_assert(offsetof(GameController, currentAverageSanity) == 0xe0, "GameController.currentAverageSanity");
+static_assert(offsetof(GameController, speechRecognitionController) == 0xe8, "GameController.speechRecognitionController");
+static_assert(offsetof(GameController, levelController) == 0xf0, "GameController.levelController");
+static_assert(offsetof(GameController, multiplayerController) == 0xf8, "GameController.multiplayerController");
+static_assert(offsetof(GameController, field_100) == 0x100, "GameController.field_100");
+static_assert(offsetof(GameController, field_101) == 0x101, "GameController.field_101");
+static_assert(offsetof(GameController, playerReadyCount) == 0x104, "GameController.playerReadyCount");
+static_assert(offsetof(GameController, handMaterial) == 0x108, "GameController.handMaterial");
+static_assert(offsetof(GameController, hasDrawnHighPriestess) == 0x110, "GameController.hasDrawnHighPriestess");
+static_assert(offsetof(GameController, speechRecognizer) == 0x118, "GameController.speechRecognizer");
 
 }  // namespace pha::game

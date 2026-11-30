@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_WebFlags;
-
-struct alignas(8) Photon_Realtime_RaiseEventOptions : ::pha::il2cpp::Il2CppObject {
-    uint8_t CachingOption;  // 0x10
-    uint8_t InterestGroup;  // 0x11
-    uint8_t _pad_0x12[0x6];
-    Il2CppArray<int32_t>* TargetActors;  // 0x18
-    uint8_t Receivers;  // 0x20
-    uint8_t SequenceChannel;  // 0x21
-    uint8_t _pad_0x22[0x6];
-    ::pha::game::Photon_Realtime_WebFlags* Flags;  // 0x28
+#pragma pack(push, 1)
+struct Photon_Realtime_RaiseEventOptions : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* CachingOption;  // 0x10
+    uint8_t InterestGroup() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x11, sizeof(value)); return value; }
+    int32_t TargetActors;  // 0x18
+    uint8_t _pad_0x1c[0x4];
+    Il2CppObject* Receivers;  // 0x20
+    uint8_t SequenceChannel() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x21, sizeof(value)); return value; }
+    Il2CppObject* Flags;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.RaiseEventOptions");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_RaiseEventOptions) == 0x30, "sizeof(Photon_Realtime_RaiseEventOptions)");
+static_assert(offsetof(Photon_Realtime_RaiseEventOptions, CachingOption) == 0x10, "Photon_Realtime_RaiseEventOptions.CachingOption");
+static_assert(offsetof(Photon_Realtime_RaiseEventOptions, TargetActors) == 0x18, "Photon_Realtime_RaiseEventOptions.TargetActors");
+static_assert(offsetof(Photon_Realtime_RaiseEventOptions, Receivers) == 0x20, "Photon_Realtime_RaiseEventOptions.Receivers");
+static_assert(offsetof(Photon_Realtime_RaiseEventOptions, Flags) == 0x28, "Photon_Realtime_RaiseEventOptions.Flags");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,272 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_IContextProperty_;
-struct System_LocalDataStoreHolder;
-struct System_Runtime_Remoting_Contexts_ContextCallbackObject;
-struct System_Runtime_Remoting_Contexts_DynamicPropertyCollection;
-struct System_Runtime_Remoting_Messaging_IMessageSink;
-
-struct alignas(8) System_Runtime_Remoting_Contexts_Context : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Contexts_Context : ::pha::il2cpp::Il2CppObject {
     int32_t domain_id;  // 0x10
     int32_t context_id;  // 0x14
-    uintptr_t static_data;  // 0x18
-    uintptr_t data;  // 0x20
-    ::pha::game::System_Runtime_Remoting_Messaging_IMessageSink* server_context_sink_chain;  // 0x28
-    ::pha::game::System_Runtime_Remoting_Messaging_IMessageSink* client_context_sink_chain;  // 0x30
-    ::pha::game::System_Collections_Generic_List_IContextProperty_* context_properties;  // 0x38
-    ::pha::game::System_LocalDataStoreHolder* _localDataStore;  // 0x40
-    ::pha::game::System_Runtime_Remoting_Contexts_DynamicPropertyCollection* context_dynamic_properties;  // 0x48
-    ::pha::game::System_Runtime_Remoting_Contexts_ContextCallbackObject* callback_object;  // 0x50
+    Il2CppObject* static_data;  // 0x18
+    Il2CppObject* data;  // 0x20
+    Il2CppObject* server_context_sink_chain;  // 0x28
+    Il2CppObject* client_context_sink_chain;  // 0x30
+    Il2CppObject* context_properties;  // 0x38
+    Il2CppObject* _localDataStore;  // 0x40
+    Il2CppObject* context_dynamic_properties;  // 0x48
+    Il2CppObject* callback_object;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Contexts.Context");
+        return klass;
+    }
+    static void RegisterContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterContext", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ReleaseContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseContext", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* get_DefaultContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    int32_t get_ContextID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContextID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_ContextProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContextProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsDefaultContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDefaultContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_NeedsContextSink() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NeedsContextSink", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool RegisterDynamicProperty(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDynamicProperty", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool UnregisterDynamicProperty(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDynamicProperty", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppObject* GetDynamicPropertyCollection(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDynamicPropertyCollection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void NotifyGlobalDynamicSinks(bool a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyGlobalDynamicSinks", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static bool get_HasGlobalDynamicSinks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasGlobalDynamicSinks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    void NotifyDynamicSinks(bool a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyDynamicSinks", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool get_HasDynamicSinks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasDynamicSinks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasExitSinks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasExitSinks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProperty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetProperty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Freeze() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Freeze", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetServerContextSinkChain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetServerContextSinkChain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetClientContextSinkChain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClientContextSinkChain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateServerObjectSinkChain(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateServerObjectSinkChain", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateEnvoySink(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEnvoySink", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* SwitchToContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchToContext", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateNewContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNewContext", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void DoCallBack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoCallBack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MyLocalStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MyLocalStore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* AllocateDataSlot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateDataSlot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* AllocateNamedDataSlot(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateNamedDataSlot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void FreeNamedDataSlot(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeNamedDataSlot", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetNamedDataSlot(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNamedDataSlot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void SetData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetData", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Contexts_Context) == 0x58, "sizeof(System_Runtime_Remoting_Contexts_Context)");
+static_assert(offsetof(System_Runtime_Remoting_Contexts_Context, domain_id) == 0x10, "System_Runtime_Remoting_Contexts_Context.domain_id");
+static_assert(offsetof(System_Runtime_Remoting_Contexts_Context, context_id) == 0x14, "System_Runtime_Remoting_Contexts_Context.context_id");
+static_assert(offsetof(System_Runtime_Remoting_Contexts_Context, static_data) == 0x18, "System_Runtime_Remoting_Contexts_Context.static_data");
+static_assert(offsetof(System_Runtime_Remoting_Contexts_Context, data) == 0x20, "System_Runtime_Remoting_Contexts_Context.data");
+static_assert(offsetof(System_Runtime_Remoting_Contexts_Context, server_context_sink_chain) == 0x28, "System_Runtime_Remoting_Contexts_Context.server_context_sink_chain");
+static_assert(offsetof(System_Runtime_Remoting_Contexts_Context, client_context_sink_chain) == 0x30, "System_Runtime_Remoting_Contexts_Context.client_context_sink_chain");
+static_assert(offsetof(System_Runtime_Remoting_Contexts_Context, context_properties) == 0x38, "System_Runtime_Remoting_Contexts_Context.context_properties");
+static_assert(offsetof(System_Runtime_Remoting_Contexts_Context, _localDataStore) == 0x40, "System_Runtime_Remoting_Contexts_Context._localDataStore");
+static_assert(offsetof(System_Runtime_Remoting_Contexts_Context, context_dynamic_properties) == 0x48, "System_Runtime_Remoting_Contexts_Context.context_dynamic_properties");
+static_assert(offsetof(System_Runtime_Remoting_Contexts_Context, callback_object) == 0x50, "System_Runtime_Remoting_Contexts_Context.callback_object");
 
 }  // namespace pha::game

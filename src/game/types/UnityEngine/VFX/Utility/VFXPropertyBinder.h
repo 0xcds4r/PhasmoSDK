@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_VFXBinderBase_;
-struct UnityEngine_VFX_VisualEffect;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXPropertyBinder : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXPropertyBinder : ::pha::unity::MonoBehaviour {
     bool m_ExecuteInEditor;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_Collections_Generic_List_VFXBinderBase_* m_Bindings;  // 0x28
-    ::pha::game::UnityEngine_VFX_VisualEffect* m_VisualEffect;  // 0x30
+    Il2CppObject* m_Bindings;  // 0x28
+    Il2CppObject* m_VisualEffect;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXPropertyBinder");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void SafeDestroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SafeDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Reload() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reload", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearPropertyBinders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearPropertyBinders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearParameterBinders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearParameterBinders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemovePropertyBinder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePropertyBinder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveParameterBinder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveParameterBinder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXPropertyBinder) == 0x38, "sizeof(UnityEngine_VFX_Utility_VFXPropertyBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXPropertyBinder, m_ExecuteInEditor) == 0x20, "UnityEngine_VFX_Utility_VFXPropertyBinder.m_ExecuteInEditor");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXPropertyBinder, m_Bindings) == 0x28, "UnityEngine_VFX_Utility_VFXPropertyBinder.m_Bindings");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXPropertyBinder, m_VisualEffect) == 0x30, "UnityEngine_VFX_Utility_VFXPropertyBinder.m_VisualEffect");
 
 }  // namespace pha::game

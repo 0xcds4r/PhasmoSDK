@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudSave_Internal_Models_QueryIndexBody;
-
-struct alignas(8) Unity_Services_CloudSave_Internal_Data_QueryPrivateCustomDataRequest : ::pha::game::Unity_Services_CloudSave_Internal_Data_DataApiBaseRequest {
-    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x10
-    ::pha::game::Unity_Services_CloudSave_Internal_Models_QueryIndexBody* _QueryIndexBody_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* PathAndQueryParams;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_Data_QueryPrivateCustomDataRequest : ::pha::game::Unity_Services_CloudSave_Internal_Data_DataApiBaseRequest {
+    uint8_t _pad_0x10[0x10];
+    Il2CppString* PathAndQueryParams;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.Data.QueryPrivateCustomDataRequest");
+        return klass;
+    }
+    Il2CppString* get_ProjectId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProjectId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_QueryIndexBody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QueryIndexBody", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_Data_QueryPrivateCustomDataRequest) == 0x28, "sizeof(Unity_Services_CloudSave_Internal_Data_QueryPrivateCustomDataRequest)");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_Data_QueryPrivateCustomDataRequest, PathAndQueryParams) == 0x20, "Unity_Services_CloudSave_Internal_Data_QueryPrivateCustomDataRequest.PathAndQueryParams");
 
 }  // namespace pha::game

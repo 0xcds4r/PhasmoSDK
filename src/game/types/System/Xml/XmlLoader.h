@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,203 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlDocument;
-struct System_Xml_XmlReader;
-
-struct alignas(8) System_Xml_XmlLoader : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlDocument* doc;  // 0x10
-    ::pha::game::System_Xml_XmlReader* reader;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_XmlLoader : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* doc;  // 0x10
+    Il2CppObject* reader;  // 0x18
     bool preserveWhitespace;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlLoader");
+        return klass;
+    }
+    void Load(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Load", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void LoadDocSequence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadDocSequence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ReadCurrentNode(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCurrentNode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* LoadNode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* LoadAttributeNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadAttributeNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* LoadDefaultAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadDefaultAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void LoadAttributeValue(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadAttributeValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* LoadEntityReferenceNode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadEntityReferenceNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* LoadDeclarationNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadDeclarationNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* LoadDocumentTypeNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadDocumentTypeNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* LoadNodeDirect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadNodeDirect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* LoadAttributeNodeDirect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadAttributeNodeDirect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ParseDocumentType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseDocumentType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ParseDocumentType(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseDocumentType", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void LoadDocumentType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadDocumentType", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContext", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParsePartialContent(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParsePartialContent", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void LoadInnerXmlElement(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadInnerXmlElement", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LoadInnerXmlAttribute(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadInnerXmlAttribute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveDuplicateNamespace(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveDuplicateNamespace", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppString* EntitizeName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EntitizeName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void ExpandEntity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandEntity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExpandEntityReference(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandEntityReference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateInnerXmlReader(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInnerXmlReader", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    static void ParseXmlDeclarationValue(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseXmlDeclarationValue", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* UnexpectedNodeType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnexpectedNodeType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlLoader) == 0x28, "sizeof(System_Xml_XmlLoader)");
+static_assert(offsetof(System_Xml_XmlLoader, doc) == 0x10, "System_Xml_XmlLoader.doc");
+static_assert(offsetof(System_Xml_XmlLoader, reader) == 0x18, "System_Xml_XmlLoader.reader");
+static_assert(offsetof(System_Xml_XmlLoader, preserveWhitespace) == 0x20, "System_Xml_XmlLoader.preserveWhitespace");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct DG_Tweening_Plugins_CircleOptions {
     float endValueDegrees;  // 0x0
     bool relativeCenter;  // 0x4
     bool snapping;  // 0x5
     uint8_t _pad_0x6[0x2];
-    ::pha::unity::Vector2 center;  // 0x8
+    Il2CppObject* center;  // 0x8
     float radius;  // 0x10
     float startValueDegrees;  // 0x14
     bool initialized;  // 0x18
-    uint8_t _tail_0x19[0x3];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.CircleOptions");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Initialize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_CircleOptions) == 0x1c, "sizeof(DG_Tweening_Plugins_CircleOptions)");
+static_assert(offsetof(DG_Tweening_Plugins_CircleOptions, endValueDegrees) == 0x0, "DG_Tweening_Plugins_CircleOptions.endValueDegrees");
+static_assert(offsetof(DG_Tweening_Plugins_CircleOptions, relativeCenter) == 0x4, "DG_Tweening_Plugins_CircleOptions.relativeCenter");
+static_assert(offsetof(DG_Tweening_Plugins_CircleOptions, snapping) == 0x5, "DG_Tweening_Plugins_CircleOptions.snapping");
+static_assert(offsetof(DG_Tweening_Plugins_CircleOptions, center) == 0x8, "DG_Tweening_Plugins_CircleOptions.center");
+static_assert(offsetof(DG_Tweening_Plugins_CircleOptions, radius) == 0x10, "DG_Tweening_Plugins_CircleOptions.radius");
+static_assert(offsetof(DG_Tweening_Plugins_CircleOptions, startValueDegrees) == 0x14, "DG_Tweening_Plugins_CircleOptions.startValueDegrees");
+static_assert(offsetof(DG_Tweening_Plugins_CircleOptions, initialized) == 0x18, "DG_Tweening_Plugins_CircleOptions.initialized");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_MethodInfo;
-
-struct alignas(8) Unity_Properties_Internal_ReflectedPropertyBagProvider : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Reflection_MethodInfo* m_CreatePropertyMethod;  // 0x10
-    ::pha::game::System_Reflection_MethodInfo* m_CreatePropertyBagMethod;  // 0x18
-    ::pha::game::System_Reflection_MethodInfo* m_CreateIndexedCollectionPropertyBagMethod;  // 0x20
-    ::pha::game::System_Reflection_MethodInfo* m_CreateSetPropertyBagMethod;  // 0x28
-    ::pha::game::System_Reflection_MethodInfo* m_CreateKeyValueCollectionPropertyBagMethod;  // 0x30
-    ::pha::game::System_Reflection_MethodInfo* m_CreateKeyValuePairPropertyBagMethod;  // 0x38
-    ::pha::game::System_Reflection_MethodInfo* m_CreateArrayPropertyBagMethod;  // 0x40
-    ::pha::game::System_Reflection_MethodInfo* m_CreateListPropertyBagMethod;  // 0x48
-    ::pha::game::System_Reflection_MethodInfo* m_CreateHashSetPropertyBagMethod;  // 0x50
-    ::pha::game::System_Reflection_MethodInfo* m_CreateDictionaryPropertyBagMethod;  // 0x58
+#pragma pack(push, 1)
+struct Unity_Properties_Internal_ReflectedPropertyBagProvider : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_CreatePropertyMethod;  // 0x10
+    Il2CppObject* m_CreatePropertyBagMethod;  // 0x18
+    Il2CppObject* m_CreateIndexedCollectionPropertyBagMethod;  // 0x20
+    Il2CppObject* m_CreateSetPropertyBagMethod;  // 0x28
+    Il2CppObject* m_CreateKeyValueCollectionPropertyBagMethod;  // 0x30
+    Il2CppObject* m_CreateKeyValuePairPropertyBagMethod;  // 0x38
+    Il2CppObject* m_CreateArrayPropertyBagMethod;  // 0x40
+    Il2CppObject* m_CreateListPropertyBagMethod;  // 0x48
+    Il2CppObject* m_CreateHashSetPropertyBagMethod;  // 0x50
+    Il2CppObject* m_CreateDictionaryPropertyBagMethod;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Properties.Internal.ReflectedPropertyBagProvider");
+        return klass;
+    }
+    Il2CppObject* CreatePropertyBag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePropertyBag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* GetPropertyMembers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPropertyMembers", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool IsValidMember(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidMember", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValidPropertyType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidPropertyType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Properties_Internal_ReflectedPropertyBagProvider) == 0x60, "sizeof(Unity_Properties_Internal_ReflectedPropertyBagProvider)");
+static_assert(offsetof(Unity_Properties_Internal_ReflectedPropertyBagProvider, m_CreatePropertyMethod) == 0x10, "Unity_Properties_Internal_ReflectedPropertyBagProvider.m_CreatePropertyMethod");
+static_assert(offsetof(Unity_Properties_Internal_ReflectedPropertyBagProvider, m_CreatePropertyBagMethod) == 0x18, "Unity_Properties_Internal_ReflectedPropertyBagProvider.m_CreatePropertyBagMethod");
+static_assert(offsetof(Unity_Properties_Internal_ReflectedPropertyBagProvider, m_CreateIndexedCollectionPropertyBagMethod) == 0x20, "Unity_Properties_Internal_ReflectedPropertyBagProvider.m_CreateIndexedCollectionPropertyBagMethod");
+static_assert(offsetof(Unity_Properties_Internal_ReflectedPropertyBagProvider, m_CreateSetPropertyBagMethod) == 0x28, "Unity_Properties_Internal_ReflectedPropertyBagProvider.m_CreateSetPropertyBagMethod");
+static_assert(offsetof(Unity_Properties_Internal_ReflectedPropertyBagProvider, m_CreateKeyValueCollectionPropertyBagMethod) == 0x30, "Unity_Properties_Internal_ReflectedPropertyBagProvider.m_CreateKeyValueCollectionPropertyBagMethod");
+static_assert(offsetof(Unity_Properties_Internal_ReflectedPropertyBagProvider, m_CreateKeyValuePairPropertyBagMethod) == 0x38, "Unity_Properties_Internal_ReflectedPropertyBagProvider.m_CreateKeyValuePairPropertyBagMethod");
+static_assert(offsetof(Unity_Properties_Internal_ReflectedPropertyBagProvider, m_CreateArrayPropertyBagMethod) == 0x40, "Unity_Properties_Internal_ReflectedPropertyBagProvider.m_CreateArrayPropertyBagMethod");
+static_assert(offsetof(Unity_Properties_Internal_ReflectedPropertyBagProvider, m_CreateListPropertyBagMethod) == 0x48, "Unity_Properties_Internal_ReflectedPropertyBagProvider.m_CreateListPropertyBagMethod");
+static_assert(offsetof(Unity_Properties_Internal_ReflectedPropertyBagProvider, m_CreateHashSetPropertyBagMethod) == 0x50, "Unity_Properties_Internal_ReflectedPropertyBagProvider.m_CreateHashSetPropertyBagMethod");
+static_assert(offsetof(Unity_Properties_Internal_ReflectedPropertyBagProvider, m_CreateDictionaryPropertyBagMethod) == 0x58, "Unity_Properties_Internal_ReflectedPropertyBagProvider.m_CreateDictionaryPropertyBagMethod");
 
 }  // namespace pha::game

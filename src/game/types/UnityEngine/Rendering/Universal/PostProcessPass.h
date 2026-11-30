@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/RenderTextureDescriptor.h"
+#include "game/types/PostProcessPass/BloomMaterialParams.h"
 #include "game/types/UnityEngine/Rendering/Universal/ScriptableRenderPass.h"
 
 namespace pha::game {
@@ -30,80 +31,586 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_RenderTargetIdentifier;
-struct UnityEngine_Rendering_Universal_Bloom;
-struct UnityEngine_Rendering_Universal_ChromaticAberration;
-struct UnityEngine_Rendering_Universal_ColorAdjustments;
-struct UnityEngine_Rendering_Universal_ColorLookup;
-struct UnityEngine_Rendering_Universal_DepthOfField;
-struct UnityEngine_Rendering_Universal_FilmGrain;
-struct UnityEngine_Rendering_Universal_LensDistortion;
-struct UnityEngine_Rendering_Universal_MotionBlur;
-struct UnityEngine_Rendering_Universal_PaniniProjection;
-struct UnityEngine_Rendering_Universal_PostProcessData;
-struct UnityEngine_Rendering_Universal_PostProcessPass_MaterialLibrary;
-struct UnityEngine_Rendering_Universal_Tonemapping;
-struct UnityEngine_Rendering_Universal_Vignette;
+struct HDROutputUtils_HDRDisplayInformation;
+struct PostProcessPass_FinalBlitSettings;
+struct PostProcessPass_MaterialLibrary;
 
-struct alignas(8) UnityEngine_Rendering_Universal_PostProcessPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_RenderTextureDescriptor m_Descriptor;  // 0xe0
-    uint8_t _pad_0x114[0x4];
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_Source;  // 0x118
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_Destination;  // 0x120
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_Depth;  // 0x128
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_InternalLut;  // 0x130
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_MotionVectors;  // 0x138
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_FullCoCTexture;  // 0x140
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_HalfCoCTexture;  // 0x148
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_PingTexture;  // 0x150
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_PongTexture;  // 0x158
-    Il2CppArray<::pha::game::UnityEngine_Rendering_RTHandle*>* m_BloomMipDown;  // 0x160
-    Il2CppArray<::pha::game::UnityEngine_Rendering_RTHandle*>* m_BloomMipUp;  // 0x168
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_BlendTexture;  // 0x170
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_EdgeColorTexture;  // 0x178
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_EdgeStencilTexture;  // 0x180
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_TempTarget;  // 0x188
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_TempTarget2;  // 0x190
-    ::pha::game::UnityEngine_Rendering_Universal_PostProcessPass_MaterialLibrary* m_Materials;  // 0x198
-    ::pha::game::UnityEngine_Rendering_Universal_PostProcessData* m_Data;  // 0x1a0
-    ::pha::game::UnityEngine_Rendering_Universal_DepthOfField* m_DepthOfField;  // 0x1a8
-    ::pha::game::UnityEngine_Rendering_Universal_MotionBlur* m_MotionBlur;  // 0x1b0
-    ::pha::game::UnityEngine_Rendering_Universal_PaniniProjection* m_PaniniProjection;  // 0x1b8
-    ::pha::game::UnityEngine_Rendering_Universal_Bloom* m_Bloom;  // 0x1c0
-    ::pha::game::UnityEngine_Rendering_Universal_LensDistortion* m_LensDistortion;  // 0x1c8
-    ::pha::game::UnityEngine_Rendering_Universal_ChromaticAberration* m_ChromaticAberration;  // 0x1d0
-    ::pha::game::UnityEngine_Rendering_Universal_Vignette* m_Vignette;  // 0x1d8
-    ::pha::game::UnityEngine_Rendering_Universal_ColorLookup* m_ColorLookup;  // 0x1e0
-    ::pha::game::UnityEngine_Rendering_Universal_ColorAdjustments* m_ColorAdjustments;  // 0x1e8
-    ::pha::game::UnityEngine_Rendering_Universal_Tonemapping* m_Tonemapping;  // 0x1f0
-    ::pha::game::UnityEngine_Rendering_Universal_FilmGrain* m_FilmGrain;  // 0x1f8
-    int32_t m_DefaultHDRFormat;  // 0x200
-    bool m_UseRGBM;  // 0x204
-    uint8_t _pad_0x205[0x3];
-    int32_t m_SMAAEdgeFormat;  // 0x208
-    int32_t m_GaussianCoCFormat;  // 0x20c
-    int32_t m_DitheringTextureIndex;  // 0x210
-    uint8_t _pad_0x214[0x4];
-    Il2CppArray<::pha::game::UnityEngine_Rendering_RenderTargetIdentifier*>* m_MRT2;  // 0x218
-    Il2CppArray<::pha::unity::Vector4*>* m_BokehKernel;  // 0x220
-    int32_t m_BokehHash;  // 0x228
-    float m_BokehMaxRadius;  // 0x22c
-    float m_BokehRCPAspect;  // 0x230
-    bool m_IsFinalPass;  // 0x234
-    bool m_HasFinalPass;  // 0x235
-    bool m_EnableColorEncodingIfNeeded;  // 0x236
-    bool m_UseFastSRGBLinearConversion;  // 0x237
-    bool m_SupportDataDrivenLensFlare;  // 0x238
-    bool m_ResolveToScreen;  // 0x239
-    bool m_UseSwapBuffer;  // 0x23a
-    uint8_t _pad_0x23b[0x5];
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_ScalingSetupTarget;  // 0x240
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_UpscaledTarget;  // 0x248
-    ::pha::game::UnityEngine_Material* m_BlitMaterial;  // 0x250
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_PostProcessPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_Descriptor;  // 0xb8
+    uint8_t _pad_0xc0[0x30];
+    Il2CppObject* m_Source;  // 0xf0
+    Il2CppObject* m_Destination;  // 0xf8
+    Il2CppObject* m_Depth;  // 0x100
+    Il2CppObject* m_InternalLut;  // 0x108
+    Il2CppObject* m_MotionVectors;  // 0x110
+    Il2CppObject* m_FullCoCTexture;  // 0x118
+    Il2CppObject* m_HalfCoCTexture;  // 0x120
+    Il2CppObject* m_PingTexture;  // 0x128
+    Il2CppObject* m_PongTexture;  // 0x130
+    Il2CppObject* m_BloomMipDown;  // 0x138
+    Il2CppObject* m_BloomMipUp;  // 0x140
+    Il2CppObject* _BloomMipUp;  // 0x148
+    Il2CppObject* _BloomMipDown;  // 0x150
+    Il2CppObject* m_BlendTexture;  // 0x158
+    Il2CppObject* m_EdgeColorTexture;  // 0x160
+    Il2CppObject* m_EdgeStencilTexture;  // 0x168
+    Il2CppObject* m_TempTarget;  // 0x170
+    Il2CppObject* m_TempTarget2;  // 0x178
+    Il2CppObject* m_StreakTmpTexture;  // 0x180
+    Il2CppObject* m_StreakTmpTexture2;  // 0x188
+    Il2CppObject* m_ScreenSpaceLensFlareResult;  // 0x190
+    Il2CppObject* m_UserLut;  // 0x198
+    ::pha::game::PostProcessPass_MaterialLibrary* m_Materials;  // 0x1a0
+    Il2CppObject* m_Data;  // 0x1a8
+    Il2CppObject* m_DepthOfField;  // 0x1b0
+    Il2CppObject* m_MotionBlur;  // 0x1b8
+    Il2CppObject* m_LensFlareScreenSpace;  // 0x1c0
+    Il2CppObject* m_PaniniProjection;  // 0x1c8
+    Il2CppObject* m_Bloom;  // 0x1d0
+    Il2CppObject* m_LensDistortion;  // 0x1d8
+    Il2CppObject* m_ChromaticAberration;  // 0x1e0
+    Il2CppObject* m_Vignette;  // 0x1e8
+    Il2CppObject* m_ColorLookup;  // 0x1f0
+    Il2CppObject* m_ColorAdjustments;  // 0x1f8
+    Il2CppObject* m_Tonemapping;  // 0x200
+    Il2CppObject* m_FilmGrain;  // 0x208
+    Il2CppObject* m_DefaultColorFormat;  // 0x210
+    bool m_DefaultColorFormatIsAlpha() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x214, sizeof(value)); return value; }
+    Il2CppObject* m_SMAAEdgeFormat;  // 0x218
+    Il2CppObject* m_GaussianCoCFormat() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x21c, sizeof(value)); return value; }
+    int32_t m_DitheringTextureIndex;  // 0x220
+    uint8_t _pad_0x224[0x4];
+    Il2CppObject* m_MRT2;  // 0x228
+    Il2CppObject* m_BokehKernel;  // 0x230
+    int32_t m_BokehHash;  // 0x238
+    float m_BokehMaxRadius;  // 0x23c
+    float m_BokehRCPAspect;  // 0x240
+    bool m_IsFinalPass;  // 0x244
+    bool m_HasFinalPass;  // 0x245
+    bool m_EnableColorEncodingIfNeeded;  // 0x246
+    bool m_UseFastSRGBLinearConversion;  // 0x247
+    bool m_SupportScreenSpaceLensFlare;  // 0x248
+    bool m_SupportDataDrivenLensFlare;  // 0x249
+    bool m_ResolveToScreen;  // 0x24a
+    bool m_UseSwapBuffer;  // 0x24b
+    uint8_t _pad_0x24c[0x4];
+    Il2CppObject* m_ScalingSetupTarget;  // 0x250
+    Il2CppObject* m_UpscaledTarget;  // 0x258
+    Il2CppObject* m_BlitMaterial;  // 0x260
+    ::pha::game::PostProcessPass_BloomMaterialParams m_BloomParamsPrev;  // 0x268
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.PostProcessPass");
+        return klass;
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Setup(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, bool a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void SetupFinalPass(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupFinalPass", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnCameraSetup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool CanRunOnTile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanRunOnTile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsHDRFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHDRFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsAlphaFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAlphaFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetCompatibleDescriptor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompatibleDescriptor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetCompatibleDescriptor(int32_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompatibleDescriptor", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    static Il2CppObject* GetCompatibleDescriptor(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompatibleDescriptor", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    bool RequireSRGBConversionBlitToBackBuffer(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequireSRGBConversionBlitToBackBuffer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool RequireHDROutput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequireHDROutput", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Render(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DoSubpixelMorphologicalAntialiasing(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoSubpixelMorphologicalAntialiasing", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void DoDepthOfField(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoDepthOfField", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void DoGaussianDepthOfField(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoGaussianDepthOfField", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void PrepareBokehKernel(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareBokehKernel", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static float GetMaxBokehRadiusInPixels(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxBokehRadiusInPixels", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    void DoBokehDepthOfField(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoBokehDepthOfField", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    static float GetLensFlareLightAttenuation(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLensFlareLightAttenuation", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    void LensFlareDataDrivenComputeOcclusion(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LensFlareDataDrivenComputeOcclusion", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void LensFlareDataDriven(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LensFlareDataDriven", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void DoLensFlareScreenSpace(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoLensFlareScreenSpace", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    static void UpdateMotionBlurMatrices(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMotionBlurMatrices", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void DoMotionBlur(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoMotionBlur", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void DoPaniniProjection(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoPaniniProjection", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* CalcViewExtents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcViewExtents", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CalcCropExtents(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcCropExtents", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SetupBloom(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupBloom", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetupLensDistortion(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupLensDistortion", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetupChromaticAberration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupChromaticAberration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetupVignette(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupVignette", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetupColorGrading(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupColorGrading", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetupGrain(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupGrain", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetupDithering(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupDithering", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetupHDROutput(::pha::game::HDROutputUtils_HDRDisplayInformation* a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::HDROutputUtils_Operation a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupHDROutput", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void RenderFinalPass(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderFinalPass", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateCameraResolution(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCameraResolution", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void RenderStopNaN(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderStopNaN", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void RenderSMAA(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderSMAA", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void UberPostSetupBloomPass(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UberPostSetupBloomPass", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* CalcBloomResolution(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcBloomResolution", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t CalcBloomMipCount(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcBloomMipCount", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void RenderBloomTexture(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderBloomTexture", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void RenderDoF(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderDoF", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void RenderDoFGaussian(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderDoFGaussian", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void RenderDoFBokeh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderDoFBokeh", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void RenderPaniniProjection(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderPaniniProjection", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void RenderTemporalAA(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderTemporalAA", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void RenderSTP(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderSTP", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void RenderMotionBlur(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderMotionBlur", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void LensFlareDataDrivenComputeOcclusion(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LensFlareDataDrivenComputeOcclusion", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void RenderLensFlareDataDriven(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderLensFlareDataDriven", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* RenderLensFlareScreenSpace(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderLensFlareScreenSpace", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void ScaleViewportAndBlit(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScaleViewportAndBlit", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    void RenderFinalSetup(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, ::pha::game::PostProcessPass_FinalBlitSettings* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderFinalSetup", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void RenderFinalFSRScale(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderFinalFSRScale", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void RenderFinalBlit(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, ::pha::game::PostProcessPass_FinalBlitSettings* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderFinalBlit", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void RenderFinalPassRenderGraph(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderFinalPassRenderGraph", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* TryGetCachedUserLutTextureHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetCachedUserLutTextureHandle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void RenderUberPost(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, bool a8, bool a9, bool a10, bool a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderUberPost", 12);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    void RenderPostProcessingRenderGraph(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, bool a6, bool a7, bool a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderPostProcessingRenderGraph", 9);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_PostProcessPass) == 0x258, "sizeof(UnityEngine_Rendering_Universal_PostProcessPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_Descriptor) == 0xb8, "UnityEngine_Rendering_Universal_PostProcessPass.m_Descriptor");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_Source) == 0xf0, "UnityEngine_Rendering_Universal_PostProcessPass.m_Source");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_Destination) == 0xf8, "UnityEngine_Rendering_Universal_PostProcessPass.m_Destination");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_Depth) == 0x100, "UnityEngine_Rendering_Universal_PostProcessPass.m_Depth");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_InternalLut) == 0x108, "UnityEngine_Rendering_Universal_PostProcessPass.m_InternalLut");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_MotionVectors) == 0x110, "UnityEngine_Rendering_Universal_PostProcessPass.m_MotionVectors");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_FullCoCTexture) == 0x118, "UnityEngine_Rendering_Universal_PostProcessPass.m_FullCoCTexture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_HalfCoCTexture) == 0x120, "UnityEngine_Rendering_Universal_PostProcessPass.m_HalfCoCTexture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_PingTexture) == 0x128, "UnityEngine_Rendering_Universal_PostProcessPass.m_PingTexture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_PongTexture) == 0x130, "UnityEngine_Rendering_Universal_PostProcessPass.m_PongTexture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_BloomMipDown) == 0x138, "UnityEngine_Rendering_Universal_PostProcessPass.m_BloomMipDown");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_BloomMipUp) == 0x140, "UnityEngine_Rendering_Universal_PostProcessPass.m_BloomMipUp");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, _BloomMipUp) == 0x148, "UnityEngine_Rendering_Universal_PostProcessPass._BloomMipUp");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, _BloomMipDown) == 0x150, "UnityEngine_Rendering_Universal_PostProcessPass._BloomMipDown");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_BlendTexture) == 0x158, "UnityEngine_Rendering_Universal_PostProcessPass.m_BlendTexture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_EdgeColorTexture) == 0x160, "UnityEngine_Rendering_Universal_PostProcessPass.m_EdgeColorTexture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_EdgeStencilTexture) == 0x168, "UnityEngine_Rendering_Universal_PostProcessPass.m_EdgeStencilTexture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_TempTarget) == 0x170, "UnityEngine_Rendering_Universal_PostProcessPass.m_TempTarget");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_TempTarget2) == 0x178, "UnityEngine_Rendering_Universal_PostProcessPass.m_TempTarget2");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_StreakTmpTexture) == 0x180, "UnityEngine_Rendering_Universal_PostProcessPass.m_StreakTmpTexture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_StreakTmpTexture2) == 0x188, "UnityEngine_Rendering_Universal_PostProcessPass.m_StreakTmpTexture2");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_ScreenSpaceLensFlareResult) == 0x190, "UnityEngine_Rendering_Universal_PostProcessPass.m_ScreenSpaceLensFlareResult");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_UserLut) == 0x198, "UnityEngine_Rendering_Universal_PostProcessPass.m_UserLut");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_Materials) == 0x1a0, "UnityEngine_Rendering_Universal_PostProcessPass.m_Materials");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_Data) == 0x1a8, "UnityEngine_Rendering_Universal_PostProcessPass.m_Data");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_DepthOfField) == 0x1b0, "UnityEngine_Rendering_Universal_PostProcessPass.m_DepthOfField");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_MotionBlur) == 0x1b8, "UnityEngine_Rendering_Universal_PostProcessPass.m_MotionBlur");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_LensFlareScreenSpace) == 0x1c0, "UnityEngine_Rendering_Universal_PostProcessPass.m_LensFlareScreenSpace");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_PaniniProjection) == 0x1c8, "UnityEngine_Rendering_Universal_PostProcessPass.m_PaniniProjection");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_Bloom) == 0x1d0, "UnityEngine_Rendering_Universal_PostProcessPass.m_Bloom");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_LensDistortion) == 0x1d8, "UnityEngine_Rendering_Universal_PostProcessPass.m_LensDistortion");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_ChromaticAberration) == 0x1e0, "UnityEngine_Rendering_Universal_PostProcessPass.m_ChromaticAberration");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_Vignette) == 0x1e8, "UnityEngine_Rendering_Universal_PostProcessPass.m_Vignette");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_ColorLookup) == 0x1f0, "UnityEngine_Rendering_Universal_PostProcessPass.m_ColorLookup");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_ColorAdjustments) == 0x1f8, "UnityEngine_Rendering_Universal_PostProcessPass.m_ColorAdjustments");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_Tonemapping) == 0x200, "UnityEngine_Rendering_Universal_PostProcessPass.m_Tonemapping");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_FilmGrain) == 0x208, "UnityEngine_Rendering_Universal_PostProcessPass.m_FilmGrain");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_DefaultColorFormat) == 0x210, "UnityEngine_Rendering_Universal_PostProcessPass.m_DefaultColorFormat");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_SMAAEdgeFormat) == 0x218, "UnityEngine_Rendering_Universal_PostProcessPass.m_SMAAEdgeFormat");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_DitheringTextureIndex) == 0x220, "UnityEngine_Rendering_Universal_PostProcessPass.m_DitheringTextureIndex");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_MRT2) == 0x228, "UnityEngine_Rendering_Universal_PostProcessPass.m_MRT2");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_BokehKernel) == 0x230, "UnityEngine_Rendering_Universal_PostProcessPass.m_BokehKernel");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_BokehHash) == 0x238, "UnityEngine_Rendering_Universal_PostProcessPass.m_BokehHash");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_BokehMaxRadius) == 0x23c, "UnityEngine_Rendering_Universal_PostProcessPass.m_BokehMaxRadius");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_BokehRCPAspect) == 0x240, "UnityEngine_Rendering_Universal_PostProcessPass.m_BokehRCPAspect");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_IsFinalPass) == 0x244, "UnityEngine_Rendering_Universal_PostProcessPass.m_IsFinalPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_HasFinalPass) == 0x245, "UnityEngine_Rendering_Universal_PostProcessPass.m_HasFinalPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_EnableColorEncodingIfNeeded) == 0x246, "UnityEngine_Rendering_Universal_PostProcessPass.m_EnableColorEncodingIfNeeded");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_UseFastSRGBLinearConversion) == 0x247, "UnityEngine_Rendering_Universal_PostProcessPass.m_UseFastSRGBLinearConversion");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_SupportScreenSpaceLensFlare) == 0x248, "UnityEngine_Rendering_Universal_PostProcessPass.m_SupportScreenSpaceLensFlare");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_SupportDataDrivenLensFlare) == 0x249, "UnityEngine_Rendering_Universal_PostProcessPass.m_SupportDataDrivenLensFlare");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_ResolveToScreen) == 0x24a, "UnityEngine_Rendering_Universal_PostProcessPass.m_ResolveToScreen");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_UseSwapBuffer) == 0x24b, "UnityEngine_Rendering_Universal_PostProcessPass.m_UseSwapBuffer");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_ScalingSetupTarget) == 0x250, "UnityEngine_Rendering_Universal_PostProcessPass.m_ScalingSetupTarget");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_UpscaledTarget) == 0x258, "UnityEngine_Rendering_Universal_PostProcessPass.m_UpscaledTarget");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_BlitMaterial) == 0x260, "UnityEngine_Rendering_Universal_PostProcessPass.m_BlitMaterial");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessPass, m_BloomParamsPrev) == 0x268, "UnityEngine_Rendering_Universal_PostProcessPass.m_BloomParamsPrev");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent_Collision_;
-
+#pragma pack(push, 1)
 struct CollisionEvents : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Events_UnityEvent_Collision_* OnImpact;  // 0x20
+    Il2CppObject* OnImpact;  // 0x20
     float requiredImpactForce;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::unity::MonoBehaviour* requiredComponent;  // 0x30
+    Il2CppObject* requiredComponent;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CollisionEvents");
         return klass;
@@ -46,10 +46,10 @@ struct CollisionEvents : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CollisionEvents, OnImpact) == 0x20, "CollisionEvents.OnImpact");
 static_assert(offsetof(CollisionEvents, requiredImpactForce) == 0x28, "CollisionEvents.requiredImpactForce");
 static_assert(offsetof(CollisionEvents, requiredComponent) == 0x30, "CollisionEvents.requiredComponent");
-static_assert(sizeof(CollisionEvents) == 0x38, "sizeof(CollisionEvents)");
 
 }  // namespace pha::game

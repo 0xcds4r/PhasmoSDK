@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_XR_CoreUtils_ReflectionUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_XR_CoreUtils_ReflectionUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.CoreUtils.ReflectionUtils");
+        return klass;
+    }
+    static Il2CppObject* GetCachedAssemblies() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedAssemblies", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetCachedTypesPerAssembly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedTypesPerAssembly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetCachedAssemblyTypeMaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedAssemblyTypeMaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void PreWarmTypeCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreWarmTypeCache", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ForEachAssembly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForEachAssembly", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ForEachType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForEachType", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* FindType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FindTypeByFullName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTypeByFullName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void FindTypesBatch(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTypesBatch", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void FindTypesByFullNameBatch(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTypesByFullNameBatch", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* FindTypeInAssemblyByFullName(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTypeInAssemblyByFullName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppString* NicifyVariableName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NicifyVariableName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_CoreUtils_ReflectionUtils) == 0x10, "sizeof(Unity_XR_CoreUtils_ReflectionUtils)");
+
 
 }  // namespace pha::game

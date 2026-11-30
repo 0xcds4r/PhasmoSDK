@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Reactions_ColorTargetReaction;
-struct Doozy_Runtime_Reactor_Targets_ReactorColorTarget;
-
-struct alignas(8) Doozy_Runtime_Reactor_Animations_ColorAnimation : ::pha::game::Doozy_Runtime_Reactor_Animations_ReactorAnimation {
-    ::pha::game::Doozy_Runtime_Reactor_Targets_ReactorColorTarget* _colorTarget_k__BackingField;  // 0x38
-    ::pha::game::Doozy_Runtime_Reactor_Reactions_ColorTargetReaction* Animation;  // 0x40
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Animations_ColorAnimation : ::pha::game::Doozy_Runtime_Reactor_Animations_ReactorAnimation {
+    uint8_t _pad_0x28[0x18];
+    Il2CppObject* Animation;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Animations.ColorAnimation");
+        return klass;
+    }
+    Il2CppObject* get_colorTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_animation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_startColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_inStartDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inStartDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isIdle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isIdle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isPlaying() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPlaying", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_startColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_colorTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colorTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_inLoopDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inLoopDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isPaused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPaused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Animations_ColorAnimation) == 0x48, "sizeof(Doozy_Runtime_Reactor_Animations_ColorAnimation)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_ColorAnimation, Animation) == 0x40, "Doozy_Runtime_Reactor_Animations_ColorAnimation.Animation");
 
 }  // namespace pha::game

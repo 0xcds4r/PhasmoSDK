@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,318 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_RestrictionFacets;
-struct System_Xml_Schema_XmlSchemaType;
-struct System_Xml_Schema_XmlValueConverter;
-
-struct alignas(8) System_Xml_Schema_DatatypeImplementation : ::pha::game::System_Xml_Schema_XmlSchemaDatatype {
-    int32_t variety;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Xml_Schema_RestrictionFacets* restriction;  // 0x18
-    ::pha::game::System_Xml_Schema_DatatypeImplementation* baseType;  // 0x20
-    ::pha::game::System_Xml_Schema_XmlValueConverter* valueConverter;  // 0x28
-    ::pha::game::System_Xml_Schema_XmlSchemaType* parentSchemaType;  // 0x30
+#pragma pack(push, 1)
+struct System_Xml_Schema_DatatypeImplementation : ::pha::game::System_Xml_Schema_XmlSchemaDatatype {
+    Il2CppObject* variety;  // 0x10
+    Il2CppObject* restriction;  // 0x18
+    Il2CppObject* baseType;  // 0x20
+    Il2CppObject* valueConverter;  // 0x28
+    Il2CppObject* parentSchemaType;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.DatatypeImplementation");
+        return klass;
+    }
+    static Il2CppObject* get_AnySimpleType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AnySimpleType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_UntypedAtomicType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UntypedAtomicType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* FromXmlTokenizedType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromXmlTokenizedType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromXmlTokenizedTypeXsd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromXmlTokenizedTypeXsd", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromXdrName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromXdrName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromTypeName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromTypeName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* StartBuiltinType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartBuiltinType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void FinishBuiltinType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishBuiltinType", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CreateBuiltinTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateBuiltinTypes", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* GetSimpleTypeFromTypeCode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSimpleTypeFromTypeCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetSimpleTypeFromXsdType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSimpleTypeFromXsdType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetNormalizedStringTypeV1Compat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNormalizedStringTypeV1Compat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetTokenTypeV1Compat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTokenTypeV1Compat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetBuiltInTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBuiltInTypes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetPrimitiveTypeCode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrimitiveTypeCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* DeriveByRestriction(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeriveByRestriction", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* DeriveByList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeriveByList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* DeriveByList(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeriveByList", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* DeriveByUnion(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeriveByUnion", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void VerifySchemaValid(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifySchemaValid", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsDerivedFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDerivedFrom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsEqual(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEqual", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsComparable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsComparable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* CreateValueConverter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateValueConverter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_FacetsChecker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FacetsChecker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ValueConverter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueConverter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TokenizedType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TokenizedType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Variety() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Variety", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TypeCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Restriction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Restriction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_HasLexicalFacets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasLexicalFacets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasValueFacets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasValueFacets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Base() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Base", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ListValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ListValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ValidRestrictionFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValidRestrictionFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_BuiltInWhitespaceFacet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BuiltInWhitespaceFacet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ParseValue(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ParseValue(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseValue", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* TryParseValue(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseValue", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppString* GetTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t Compare(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_DatatypeImplementation) == 0x38, "sizeof(System_Xml_Schema_DatatypeImplementation)");
+static_assert(offsetof(System_Xml_Schema_DatatypeImplementation, variety) == 0x10, "System_Xml_Schema_DatatypeImplementation.variety");
+static_assert(offsetof(System_Xml_Schema_DatatypeImplementation, restriction) == 0x18, "System_Xml_Schema_DatatypeImplementation.restriction");
+static_assert(offsetof(System_Xml_Schema_DatatypeImplementation, baseType) == 0x20, "System_Xml_Schema_DatatypeImplementation.baseType");
+static_assert(offsetof(System_Xml_Schema_DatatypeImplementation, valueConverter) == 0x28, "System_Xml_Schema_DatatypeImplementation.valueConverter");
+static_assert(offsetof(System_Xml_Schema_DatatypeImplementation, parentSchemaType) == 0x30, "System_Xml_Schema_DatatypeImplementation.parentSchemaType");
 
 }  // namespace pha::game

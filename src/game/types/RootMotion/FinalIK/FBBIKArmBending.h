@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FullBodyBipedIK;
-
-struct alignas(8) RootMotion_FinalIK_FBBIKArmBending : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x20
-    ::pha::unity::Vector3 bendDirectionOffsetLeft;  // 0x28
-    ::pha::unity::Vector3 bendDirectionOffsetRight;  // 0x34
-    ::pha::unity::Vector3 characterSpaceBendOffsetLeft;  // 0x40
-    ::pha::unity::Vector3 characterSpaceBendOffsetRight;  // 0x4c
-    ::pha::unity::Quaternion leftHandTargetRotation;  // 0x58
-    ::pha::unity::Quaternion rightHandTargetRotation;  // 0x68
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_FBBIKArmBending : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
+    Il2CppObject* bendDirectionOffsetLeft;  // 0x28
+    uint8_t _pad_0x30[0x4];
+    Il2CppObject* bendDirectionOffsetRight;  // 0x34
+    uint8_t _pad_0x3c[0x4];
+    Il2CppObject* characterSpaceBendOffsetLeft;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* characterSpaceBendOffsetRight;  // 0x4c
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* leftHandTargetRotation;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* rightHandTargetRotation;  // 0x68
+    uint8_t _pad_0x70[0x8];
     bool initiated;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.FBBIKArmBending");
+        return klass;
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPostFBBIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostFBBIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x79[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_FBBIKArmBending) == 0x80, "sizeof(RootMotion_FinalIK_FBBIKArmBending)");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKArmBending, ik) == 0x20, "RootMotion_FinalIK_FBBIKArmBending.ik");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKArmBending, bendDirectionOffsetLeft) == 0x28, "RootMotion_FinalIK_FBBIKArmBending.bendDirectionOffsetLeft");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKArmBending, bendDirectionOffsetRight) == 0x34, "RootMotion_FinalIK_FBBIKArmBending.bendDirectionOffsetRight");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKArmBending, characterSpaceBendOffsetLeft) == 0x40, "RootMotion_FinalIK_FBBIKArmBending.characterSpaceBendOffsetLeft");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKArmBending, characterSpaceBendOffsetRight) == 0x4c, "RootMotion_FinalIK_FBBIKArmBending.characterSpaceBendOffsetRight");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKArmBending, leftHandTargetRotation) == 0x58, "RootMotion_FinalIK_FBBIKArmBending.leftHandTargetRotation");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKArmBending, rightHandTargetRotation) == 0x68, "RootMotion_FinalIK_FBBIKArmBending.rightHandTargetRotation");
+static_assert(offsetof(RootMotion_FinalIK_FBBIKArmBending, initiated) == 0x78, "RootMotion_FinalIK_FBBIKArmBending.initiated");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_ProgressorId;
-
-struct alignas(8) Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
-    int32_t GetSceneBy;  // 0xb0
-    int32_t LoadSceneMode;  // 0xb4
+#pragma pack(push, 1)
+struct Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
+    uint8_t _pad_0x78[0x38];
+    Il2CppObject* GetSceneBy;  // 0xb0
+    Il2CppObject* LoadSceneMode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xb4, sizeof(value)); return value; }
     bool AllowSceneActivation;  // 0xb8
     uint8_t _pad_0xb9[0x3];
     float SceneActivationDelay;  // 0xbc
     int32_t SceneBuildIndex;  // 0xc0
     uint8_t _pad_0xc4[0x4];
-    ::pha::il2cpp::Il2CppString* SceneName;  // 0xc8
+    Il2CppString* SceneName;  // 0xc8
     bool WaitForSceneToLoad;  // 0xd0
     bool ConnectProgressor;  // 0xd1
     uint8_t _pad_0xd2[0x6];
-    ::pha::game::Doozy_Runtime_Reactor_ProgressorId* ProgressorId;  // 0xd8
+    Il2CppObject* ProgressorId;  // 0xd8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.SceneManagement.Nodes.LoadSceneNode");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode) == 0xe0, "sizeof(Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode)");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode, GetSceneBy) == 0xb0, "Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode.GetSceneBy");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode, AllowSceneActivation) == 0xb8, "Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode.AllowSceneActivation");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode, SceneActivationDelay) == 0xbc, "Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode.SceneActivationDelay");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode, SceneBuildIndex) == 0xc0, "Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode.SceneBuildIndex");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode, SceneName) == 0xc8, "Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode.SceneName");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode, WaitForSceneToLoad) == 0xd0, "Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode.WaitForSceneToLoad");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode, ConnectProgressor) == 0xd1, "Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode.ConnectProgressor");
+static_assert(offsetof(Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode, ProgressorId) == 0xd8, "Doozy_Runtime_SceneManagement_Nodes_LoadSceneNode.ProgressorId");
 
 }  // namespace pha::game

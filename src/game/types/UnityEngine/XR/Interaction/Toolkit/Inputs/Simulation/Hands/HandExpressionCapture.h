@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Pose;
-struct UnityEngine_Sprite;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionCapture : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_Sprite* m_Icon;  // 0x18
-    Il2CppArray<::pha::game::UnityEngine_Pose*>* m_LeftCapturedPoses;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_Pose*>* m_RightCapturedPoses;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionCapture : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* m_Icon;  // 0x18
+    Il2CppObject* m_LeftCapturedPoses;  // 0x20
+    Il2CppObject* m_RightCapturedPoses;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation.Hands.HandExpressionCapture");
+        return klass;
+    }
+    Il2CppObject* get_icon() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_icon", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_icon(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_icon", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_leftHandCapturedPoses() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftHandCapturedPoses", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftHandCapturedPoses(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftHandCapturedPoses", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightHandCapturedPoses() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightHandCapturedPoses", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightHandCapturedPoses(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightHandCapturedPoses", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionCapture) == 0x30, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionCapture)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionCapture, m_Icon) == 0x18, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionCapture.m_Icon");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionCapture, m_LeftCapturedPoses) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionCapture.m_LeftCapturedPoses");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionCapture, m_RightCapturedPoses) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Hands_HandExpressionCapture.m_RightCapturedPoses");
 
 }  // namespace pha::game

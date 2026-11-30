@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,27 +28,255 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Canvas;
-
-struct alignas(8) UnityEngine_UI_CanvasScaler : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
-    int32_t m_UiScaleMode;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UI_CanvasScaler : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    ::pha::game::CanvasScaler_ScaleMode m_UiScaleMode;  // 0x20
     float m_ReferencePixelsPerUnit;  // 0x24
     float m_ScaleFactor;  // 0x28
-    ::pha::unity::Vector2 m_ReferenceResolution;  // 0x2c
-    int32_t m_ScreenMatchMode;  // 0x34
+    Il2CppObject* m_ReferenceResolution;  // 0x2c
+    ::pha::game::CanvasScaler_ScreenMatchMode m_ScreenMatchMode;  // 0x34
     float m_MatchWidthOrHeight;  // 0x38
-    int32_t m_PhysicalUnit;  // 0x3c
+    ::pha::game::CanvasScaler_Unit m_PhysicalUnit;  // 0x3c
     float m_FallbackScreenDPI;  // 0x40
     float m_DefaultSpriteDPI;  // 0x44
     float m_DynamicPixelsPerUnit;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_Canvas* m_Canvas;  // 0x50
+    Il2CppObject* m_Canvas;  // 0x50
     float m_PrevScaleFactor;  // 0x58
     float m_PrevReferencePixelsPerUnit;  // 0x5c
     bool m_PresetInfoIsWorld;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.CanvasScaler");
+        return klass;
+    }
+    ::pha::game::CanvasScaler_ScaleMode get_uiScaleMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiScaleMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CanvasScaler_ScaleMode>(this);
+    }
+    void set_uiScaleMode(::pha::game::CanvasScaler_ScaleMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiScaleMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_referencePixelsPerUnit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_referencePixelsPerUnit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_referencePixelsPerUnit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_referencePixelsPerUnit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_scaleFactor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleFactor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scaleFactor(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleFactor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_referenceResolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_referenceResolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_referenceResolution(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_referenceResolution", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::CanvasScaler_ScreenMatchMode get_screenMatchMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_screenMatchMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CanvasScaler_ScreenMatchMode>(this);
+    }
+    void set_screenMatchMode(::pha::game::CanvasScaler_ScreenMatchMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_screenMatchMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_matchWidthOrHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_matchWidthOrHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_matchWidthOrHeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_matchWidthOrHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::CanvasScaler_Unit get_physicalUnit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_physicalUnit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CanvasScaler_Unit>(this);
+    }
+    void set_physicalUnit(::pha::game::CanvasScaler_Unit a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_physicalUnit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fallbackScreenDPI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fallbackScreenDPI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fallbackScreenDPI(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fallbackScreenDPI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_defaultSpriteDPI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultSpriteDPI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_defaultSpriteDPI(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultSpriteDPI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_dynamicPixelsPerUnit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dynamicPixelsPerUnit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_dynamicPixelsPerUnit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dynamicPixelsPerUnit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Canvas_preWillRenderCanvases() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Canvas_preWillRenderCanvases", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Handle", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleWorldCanvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleWorldCanvas", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleConstantPixelSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleConstantPixelSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleScaleWithScreenSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleScaleWithScreenSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleConstantPhysicalSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleConstantPhysicalSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetScaleFactor(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScaleFactor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetReferencePixelsPerUnit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetReferencePixelsPerUnit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x61[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_CanvasScaler) == 0x68, "sizeof(UnityEngine_UI_CanvasScaler)");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_UiScaleMode) == 0x20, "UnityEngine_UI_CanvasScaler.m_UiScaleMode");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_ReferencePixelsPerUnit) == 0x24, "UnityEngine_UI_CanvasScaler.m_ReferencePixelsPerUnit");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_ScaleFactor) == 0x28, "UnityEngine_UI_CanvasScaler.m_ScaleFactor");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_ReferenceResolution) == 0x2c, "UnityEngine_UI_CanvasScaler.m_ReferenceResolution");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_ScreenMatchMode) == 0x34, "UnityEngine_UI_CanvasScaler.m_ScreenMatchMode");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_MatchWidthOrHeight) == 0x38, "UnityEngine_UI_CanvasScaler.m_MatchWidthOrHeight");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_PhysicalUnit) == 0x3c, "UnityEngine_UI_CanvasScaler.m_PhysicalUnit");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_FallbackScreenDPI) == 0x40, "UnityEngine_UI_CanvasScaler.m_FallbackScreenDPI");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_DefaultSpriteDPI) == 0x44, "UnityEngine_UI_CanvasScaler.m_DefaultSpriteDPI");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_DynamicPixelsPerUnit) == 0x48, "UnityEngine_UI_CanvasScaler.m_DynamicPixelsPerUnit");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_Canvas) == 0x50, "UnityEngine_UI_CanvasScaler.m_Canvas");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_PrevScaleFactor) == 0x58, "UnityEngine_UI_CanvasScaler.m_PrevScaleFactor");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_PrevReferencePixelsPerUnit) == 0x5c, "UnityEngine_UI_CanvasScaler.m_PrevReferencePixelsPerUnit");
+static_assert(offsetof(UnityEngine_UI_CanvasScaler, m_PresetInfoIsWorld) == 0x60, "UnityEngine_UI_CanvasScaler.m_PresetInfoIsWorld");
 
 }  // namespace pha::game

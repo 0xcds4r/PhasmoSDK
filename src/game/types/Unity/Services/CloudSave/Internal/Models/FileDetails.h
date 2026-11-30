@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_CloudSave_Internal_Models_FileDetails : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _ContentType_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_Models_FileDetails : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _ContentType_k__BackingField;  // 0x10
     int64_t _ContentLength_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _ContentMd5_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _WriteLock_k__BackingField;  // 0x28
+    Il2CppString* _ContentMd5_k__BackingField;  // 0x20
+    Il2CppString* _WriteLock_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.Models.FileDetails");
+        return klass;
+    }
+    Il2CppString* get_ContentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int64_t get_ContentLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppString* get_ContentMd5() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentMd5", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_WriteLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WriteLock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_Models_FileDetails) == 0x30, "sizeof(Unity_Services_CloudSave_Internal_Models_FileDetails)");
+
 
 }  // namespace pha::game

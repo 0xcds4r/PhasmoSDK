@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Text_EncoderFallbackException : ::pha::game::System_ArgumentException {
-    uint16_t _charUnknown;  // 0x98
-    uint16_t _charUnknownHigh;  // 0x9a
-    uint16_t _charUnknownLow;  // 0x9c
+#pragma pack(push, 1)
+struct System_Text_EncoderFallbackException : ::pha::game::System_ArgumentException {
+    char16_t _charUnknown;  // 0x98
+    char16_t _charUnknownHigh;  // 0x9a
+    char16_t _charUnknownLow;  // 0x9c
     uint8_t _pad_0x9e[0x2];
     int32_t _index;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.EncoderFallbackException");
+        return klass;
+    }
     uint8_t _tail_0xa4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_EncoderFallbackException) == 0xa8, "sizeof(System_Text_EncoderFallbackException)");
+static_assert(offsetof(System_Text_EncoderFallbackException, _charUnknown) == 0x98, "System_Text_EncoderFallbackException._charUnknown");
+static_assert(offsetof(System_Text_EncoderFallbackException, _charUnknownHigh) == 0x9a, "System_Text_EncoderFallbackException._charUnknownHigh");
+static_assert(offsetof(System_Text_EncoderFallbackException, _charUnknownLow) == 0x9c, "System_Text_EncoderFallbackException._charUnknownLow");
+static_assert(offsetof(System_Text_EncoderFallbackException, _index) == 0xa0, "System_Text_EncoderFallbackException._index");
 
 }  // namespace pha::game

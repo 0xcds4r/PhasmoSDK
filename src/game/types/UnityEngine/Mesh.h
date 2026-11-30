@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,1135 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Mesh : ::pha::unity::Object {
+#pragma pack(push, 1)
+struct UnityEngine_Mesh : ::pha::unity::Object {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Mesh");
+        return klass;
+    }
+    static void Internal_Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Create", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_indexFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_indexFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_indexFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_indexFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t GetIndexCountImpl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexCountImpl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    int32_t GetTrianglesImpl(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTrianglesImpl", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetIndicesImpl(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndicesImpl", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void SetIndicesImpl(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, int32_t a5, bool a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIndicesImpl", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void PrintErrorCantAccessChannel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrintErrorCantAccessChannel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool HasVertexAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasVertexAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetVertexAttributeFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertexAttributeFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetVertexAttributeStream(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertexAttributeStream", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetVertexAttributeOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertexAttributeOffset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void SetArrayForChannelImpl(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetArrayForChannelImpl", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    Il2CppObject* GetAllocArrayFromChannelImpl(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllocArrayFromChannelImpl", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void GetArrayFromChannelImpl(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArrayFromChannelImpl", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetVertexBufferImpl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertexBufferImpl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetIndexBufferImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexBufferImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::GraphicsBuffer_Target get_vertexBufferTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vertexBufferTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::GraphicsBuffer_Target>(this);
+    }
+    void set_vertexBufferTarget(::pha::game::GraphicsBuffer_Target a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vertexBufferTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::GraphicsBuffer_Target get_indexBufferTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_indexBufferTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::GraphicsBuffer_Target>(this);
+    }
+    void set_indexBufferTarget(::pha::game::GraphicsBuffer_Target a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_indexBufferTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_blendShapeCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendShapeCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void ClearBlendShapes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearBlendShapes", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetBlendShapeName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlendShapeName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    int32_t GetBlendShapeIndex(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlendShapeIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetBlendShapeFrameCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlendShapeFrameCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    float GetBlendShapeFrameWeight(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlendShapeFrameWeight", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    void GetBlendShapeFrameVertices(int32_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlendShapeFrameVertices", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void AddBlendShapeFrame(Il2CppString* a0, float a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBlendShapeFrame", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* GetBoneWeightsImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoneWeightsImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetBoneWeightsImpl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoneWeightsImpl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_bindposes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindposes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_bindposes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindposes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isReadable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isReadable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_canAccess() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canAccess", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_vertexCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vertexCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_subMeshCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_subMeshCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_subMeshCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_subMeshCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetSubMesh(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSubMesh", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_bounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_bounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bounds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearImpl(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearImpl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RecalculateBoundsImpl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecalculateBoundsImpl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RecalculateNormalsImpl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecalculateNormalsImpl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MarkDynamicImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkDynamicImpl", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UploadMeshDataImpl(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UploadMeshDataImpl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetTopologyImpl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTopologyImpl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CombineMeshesImpl(Il2CppObject* a0, bool a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineMeshesImpl", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static Il2CppObject* GetUVChannel(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUVChannel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t DefaultDimensionForChannel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefaultDimensionForChannel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void SetSizedArrayForChannel(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSizedArrayForChannel", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    Il2CppObject* get_vertices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vertices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_vertices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vertices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_normals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normals", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_normals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_normals", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_tangents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tangents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_tangents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tangents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uv() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uv", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uv(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uv", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uv2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uv2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uv2(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uv2", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uv3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uv3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uv3(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uv3", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uv4() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uv4", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uv4(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uv4", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_colors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_colors(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_colors32() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colors32", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_colors32(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colors32", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetVertices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVertices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetVertices(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVertices", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetVertices(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVertices", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetNormals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNormals", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetNormals(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNormals", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetNormals(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNormals", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetTangents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTangents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTangents(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTangents", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetTangents(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTangents", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetUvsImpl(int32_t a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUvsImpl", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void SetUVs(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetUVs", {"System.Int32", "UnityEngine.Vector4"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetUVs(int32_t a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetUVs", {"System.Int32", "UnityEngine.Vector4", "System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void GetUVs(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUVs", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetVertexBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertexBuffer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetIndexBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void PrintErrorCantAccessIndices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrintErrorCantAccessIndices", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool CheckCanAccessSubmesh(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCanAccessSubmesh", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool CheckCanAccessSubmeshTriangles(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCanAccessSubmeshTriangles", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool CheckCanAccessSubmeshIndices(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCanAccessSubmeshIndices", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t get_triangles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_triangles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_triangles(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_triangles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetTriangles(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTriangles", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetTriangles(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTriangles", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetIndices(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndices", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetIndices(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndices", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    uint32_t GetIndexCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    void CheckIndicesArrayRange(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIndicesArrayRange", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetTrianglesImpl(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, int32_t a4, int32_t a5, bool a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTrianglesImpl", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void SetTriangles(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetTriangles", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetTriangles(int32_t a0, int32_t a1, bool a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetTriangles", {"System.Int32", "System.Int32", "System.Boolean", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetTriangles(int32_t a0, int32_t a1, int32_t a2, int32_t a3, bool a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetTriangles", {"System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Boolean", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void SetIndices(int32_t a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIndices", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetIndices(int32_t a0, Il2CppObject* a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIndices", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* get_boneWeights() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_boneWeights", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_boneWeights(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_boneWeights", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RecalculateBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecalculateBounds", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RecalculateNormals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecalculateNormals", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RecalculateBounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecalculateBounds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RecalculateNormals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecalculateNormals", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MarkDynamic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkDynamic", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UploadMeshData(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UploadMeshData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetTopology(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTopology", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CombineMeshes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineMeshes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_indexFormat_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_indexFormat_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_indexFormat_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_indexFormat_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static uint32_t GetIndexCountImpl_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexCountImpl_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static void GetTrianglesImpl_Injected(Il2CppObject* a0, int32_t a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTrianglesImpl_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void GetIndicesImpl_Injected(Il2CppObject* a0, int32_t a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndicesImpl_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetIndicesImpl_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5, int32_t a6, bool a7, int32_t a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIndicesImpl_Injected", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void PrintErrorCantAccessChannel_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrintErrorCantAccessChannel_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool HasVertexAttribute_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasVertexAttribute_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* GetVertexAttributeFormat_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertexAttributeFormat_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t GetVertexAttributeStream_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertexAttributeStream_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t GetVertexAttributeOffset_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertexAttributeOffset_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void SetArrayForChannelImpl_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5, int32_t a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetArrayForChannelImpl_Injected", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static Il2CppObject* GetAllocArrayFromChannelImpl_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllocArrayFromChannelImpl_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void GetArrayFromChannelImpl_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArrayFromChannelImpl_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* GetVertexBufferImpl_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertexBufferImpl_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetIndexBufferImpl_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexBufferImpl_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static ::pha::game::GraphicsBuffer_Target get_vertexBufferTarget_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vertexBufferTarget_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::GraphicsBuffer_Target>(a0);
+    }
+    static void set_vertexBufferTarget_Injected(Il2CppObject* a0, ::pha::game::GraphicsBuffer_Target a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vertexBufferTarget_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static ::pha::game::GraphicsBuffer_Target get_indexBufferTarget_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_indexBufferTarget_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::GraphicsBuffer_Target>(a0);
+    }
+    static void set_indexBufferTarget_Injected(Il2CppObject* a0, ::pha::game::GraphicsBuffer_Target a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_indexBufferTarget_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_blendShapeCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendShapeCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void ClearBlendShapes_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearBlendShapes_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetBlendShapeName_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlendShapeName_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t GetBlendShapeIndex_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlendShapeIndex_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t GetBlendShapeFrameCount_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlendShapeFrameCount_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static float GetBlendShapeFrameWeight_Injected(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlendShapeFrameWeight_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static void GetBlendShapeFrameVertices_Injected(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlendShapeFrameVertices_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void AddBlendShapeFrame_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBlendShapeFrame_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void GetBoneWeightsImpl_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoneWeightsImpl_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetBoneWeightsImpl_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoneWeightsImpl_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_bindposes_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindposes_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_bindposes_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindposes_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_isReadable_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isReadable_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool get_canAccess_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canAccess_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t get_vertexCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vertexCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t get_subMeshCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_subMeshCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void set_subMeshCount_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_subMeshCount_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetSubMesh_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSubMesh_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void get_bounds_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bounds_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_bounds_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bounds_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ClearImpl_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearImpl_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RecalculateBoundsImpl_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecalculateBoundsImpl_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RecalculateNormalsImpl_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecalculateNormalsImpl_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void MarkDynamicImpl_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkDynamicImpl_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UploadMeshDataImpl_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UploadMeshDataImpl_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetTopologyImpl_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTopologyImpl_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void CombineMeshesImpl_Injected(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineMeshesImpl_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Mesh) == 0x18, "sizeof(UnityEngine_Mesh)");
+
 
 }  // namespace pha::game

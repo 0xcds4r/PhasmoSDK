@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_UnitySynchronizationContext_WorkRequest_;
-
-struct alignas(8) UnityEngine_UnitySynchronizationContext : ::pha::game::System_Threading_SynchronizationContext {
-    ::pha::game::System_Collections_Generic_List_UnitySynchronizationContext_WorkRequest_* m_AsyncWorkQueue;  // 0x18
-    ::pha::game::System_Collections_Generic_List_UnitySynchronizationContext_WorkRequest_* m_CurrentFrameWork;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UnitySynchronizationContext : ::pha::game::System_Threading_SynchronizationContext {
+    Il2CppObject* m_AsyncWorkQueue;  // 0x18
+    Il2CppObject* m_CurrentFrameWork;  // 0x20
     int32_t m_MainThreadID;  // 0x28
     int32_t m_TrackedCount;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UnitySynchronizationContext");
+        return klass;
+    }
+    int32_t get_MainThreadId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MainThreadId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Send(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OperationStarted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OperationStarted", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OperationCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OperationCompleted", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Post(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Post", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* CreateCopy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCopy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Exec() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Exec", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool HasPendingTasks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasPendingTasks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void InitializeSynchronizationContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeSynchronizationContext", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ExecuteTasks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteTasks", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool ExecutePendingTasks(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePendingTasks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UnitySynchronizationContext) == 0x30, "sizeof(UnityEngine_UnitySynchronizationContext)");
+static_assert(offsetof(UnityEngine_UnitySynchronizationContext, m_AsyncWorkQueue) == 0x18, "UnityEngine_UnitySynchronizationContext.m_AsyncWorkQueue");
+static_assert(offsetof(UnityEngine_UnitySynchronizationContext, m_CurrentFrameWork) == 0x20, "UnityEngine_UnitySynchronizationContext.m_CurrentFrameWork");
+static_assert(offsetof(UnityEngine_UnitySynchronizationContext, m_MainThreadID) == 0x28, "UnityEngine_UnitySynchronizationContext.m_MainThreadID");
+static_assert(offsetof(UnityEngine_UnitySynchronizationContext, m_TrackedCount) == 0x2c, "UnityEngine_UnitySynchronizationContext.m_TrackedCount");
 
 }  // namespace pha::game

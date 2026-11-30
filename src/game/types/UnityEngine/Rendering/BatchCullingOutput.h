@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/NativeArray_BatchCullingOutputDrawCommands_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_BatchCullingOutput : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Collections_NativeArray_BatchCullingOutputDrawCommands_ drawCommands;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_BatchCullingOutput {
+    Il2CppObject* drawCommands;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* customCullingResult;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BatchCullingOutput");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BatchCullingOutput) == 0x20, "sizeof(UnityEngine_Rendering_BatchCullingOutput)");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingOutput, drawCommands) == 0x0, "UnityEngine_Rendering_BatchCullingOutput.drawCommands");
+static_assert(offsetof(UnityEngine_Rendering_BatchCullingOutput, customCullingResult) == 0x10, "UnityEngine_Rendering_BatchCullingOutput.customCullingResult");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,141 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_RectInt {
     int32_t m_XMin;  // 0x0
     int32_t m_YMin;  // 0x4
     int32_t m_Width;  // 0x8
     int32_t m_Height;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.RectInt");
+        return klass;
+    }
+    int32_t get_x() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_x", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_x(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_x", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_y() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_y", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_y(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_y", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_width() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_width", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_width(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_width", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_height() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_height", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_height(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_height", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_xMin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xMin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_yMin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yMin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_xMax() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xMax", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_yMax() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yMax", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Overlaps(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Overlaps", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_RectInt) == 0x10, "sizeof(UnityEngine_RectInt)");
+static_assert(offsetof(UnityEngine_RectInt, m_XMin) == 0x0, "UnityEngine_RectInt.m_XMin");
+static_assert(offsetof(UnityEngine_RectInt, m_YMin) == 0x4, "UnityEngine_RectInt.m_YMin");
+static_assert(offsetof(UnityEngine_RectInt, m_Width) == 0x8, "UnityEngine_RectInt.m_Width");
+static_assert(offsetof(UnityEngine_RectInt, m_Height) == 0xc, "UnityEngine_RectInt.m_Height");
 
 }  // namespace pha::game

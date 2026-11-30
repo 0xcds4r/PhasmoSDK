@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/BaseField_Bounds_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_Vector3Field;
-
-struct alignas(8) UnityEngine_UIElements_BoundsField : ::pha::game::UnityEngine_UIElements_BaseField_Bounds_ {
-    ::pha::game::UnityEngine_UIElements_Vector3Field* m_CenterField;  // 0x450
-    ::pha::game::UnityEngine_UIElements_Vector3Field* m_ExtentsField;  // 0x458
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_BoundsField : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x538];
+    Il2CppObject* m_CenterField;  // 0x548
+    Il2CppObject* m_ExtentsField;  // 0x550
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.BoundsField");
+        return klass;
+    }
+    void SetValueWithoutNotify(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateMixedValueContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMixedValueContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_BoundsField) == 0x460, "sizeof(UnityEngine_UIElements_BoundsField)");
+static_assert(offsetof(UnityEngine_UIElements_BoundsField, m_CenterField) == 0x548, "UnityEngine_UIElements_BoundsField.m_CenterField");
+static_assert(offsetof(UnityEngine_UIElements_BoundsField, m_ExtentsField) == 0x550, "UnityEngine_UIElements_BoundsField.m_ExtentsField");
 
 }  // namespace pha::game

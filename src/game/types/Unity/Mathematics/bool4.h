@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Mathematics_bool4 : ::pha::il2cpp::Il2CppObject {
-    bool x;  // 0x10
-    bool y;  // 0x11
-    bool z;  // 0x12
-    bool w;  // 0x13
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct Unity_Mathematics_bool4 {
+    bool x;  // 0x0
+    bool y;  // 0x1
+    bool z;  // 0x2
+    bool w;  // 0x3
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Mathematics.bool4");
+        return klass;
+    }
+    static Il2CppObject* op_BitwiseOr(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_BitwiseOr", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Mathematics_bool4) == 0x18, "sizeof(Unity_Mathematics_bool4)");
+static_assert(offsetof(Unity_Mathematics_bool4, x) == 0x0, "Unity_Mathematics_bool4.x");
+static_assert(offsetof(Unity_Mathematics_bool4, y) == 0x1, "Unity_Mathematics_bool4.y");
+static_assert(offsetof(Unity_Mathematics_bool4, z) == 0x2, "Unity_Mathematics_bool4.z");
+static_assert(offsetof(Unity_Mathematics_bool4, w) == 0x3, "Unity_Mathematics_bool4.w");
 
 }  // namespace pha::game

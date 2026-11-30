@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_CompareInfo;
-
-struct alignas(8) System_Collections_CaseInsensitiveComparer : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Globalization_CompareInfo* _compareInfo;  // 0x10
+#pragma pack(push, 1)
+struct System_Collections_CaseInsensitiveComparer : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _compareInfo;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Collections.CaseInsensitiveComparer");
+        return klass;
+    }
+    static Il2CppObject* get_Default() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Default", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    int32_t Compare(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Collections_CaseInsensitiveComparer) == 0x18, "sizeof(System_Collections_CaseInsensitiveComparer)");
+static_assert(offsetof(System_Collections_CaseInsensitiveComparer, _compareInfo) == 0x10, "System_Collections_CaseInsensitiveComparer._compareInfo");
 
 }  // namespace pha::game

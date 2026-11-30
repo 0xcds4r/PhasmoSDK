@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_VRIK;
-
-struct alignas(8) RootMotion_FinalIK_VRIKLODController : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Renderer* LODRenderer;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_VRIKLODController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* LODRenderer;  // 0x20
     float LODDistance;  // 0x28
     bool allowCulled;  // 0x2c
     uint8_t _pad_0x2d[0x3];
-    ::pha::game::RootMotion_FinalIK_VRIK* ik;  // 0x30
+    Il2CppObject* ik;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.VRIKLODController");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetLODLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLODLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_VRIKLODController) == 0x38, "sizeof(RootMotion_FinalIK_VRIKLODController)");
+static_assert(offsetof(RootMotion_FinalIK_VRIKLODController, LODRenderer) == 0x20, "RootMotion_FinalIK_VRIKLODController.LODRenderer");
+static_assert(offsetof(RootMotion_FinalIK_VRIKLODController, LODDistance) == 0x28, "RootMotion_FinalIK_VRIKLODController.LODDistance");
+static_assert(offsetof(RootMotion_FinalIK_VRIKLODController, allowCulled) == 0x2c, "RootMotion_FinalIK_VRIKLODController.allowCulled");
+static_assert(offsetof(RootMotion_FinalIK_VRIKLODController, ik) == 0x30, "RootMotion_FinalIK_VRIKLODController.ik");
 
 }  // namespace pha::game

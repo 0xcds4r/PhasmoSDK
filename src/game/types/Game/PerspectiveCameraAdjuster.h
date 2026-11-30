@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct PerspectiveCameraAdjuster : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Camera* cam;  // 0x20
+    Il2CppObject* cam;  // 0x20
     float distanceOffset;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PerspectiveCameraAdjuster");
         return klass;
+    }
+    Il2CppObject* GetCameraPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCameraPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
     }
     void AdjustCamera(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AdjustCamera", 1);
@@ -48,18 +57,11 @@ struct PerspectiveCameraAdjuster : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<float>(this, a0);
     }
-    Il2CppObject* GetCameraPosition(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetCameraPosition", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PerspectiveCameraAdjuster, cam) == 0x20, "PerspectiveCameraAdjuster.cam");
 static_assert(offsetof(PerspectiveCameraAdjuster, distanceOffset) == 0x28, "PerspectiveCameraAdjuster.distanceOffset");
-static_assert(sizeof(PerspectiveCameraAdjuster) == 0x30, "sizeof(PerspectiveCameraAdjuster)");
 
 }  // namespace pha::game

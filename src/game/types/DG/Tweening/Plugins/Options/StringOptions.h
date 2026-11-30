@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct DG_Tweening_Plugins_Options_StringOptions {
     bool richTextEnabled;  // 0x0
     uint8_t _pad_0x1[0x3];
-    int32_t scrambleMode;  // 0x4
-    Il2CppArray<char16_t>* scrambledChars;  // 0x8
+    Il2CppObject* scrambleMode;  // 0x4
+    char16_t scrambledChars() const { char16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint8_t _pad_0xc[0x4];
     int32_t startValueStrippedLength;  // 0x10
     int32_t changeValueStrippedLength;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.Options.StringOptions");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_Options_StringOptions) == 0x18, "sizeof(DG_Tweening_Plugins_Options_StringOptions)");
+static_assert(offsetof(DG_Tweening_Plugins_Options_StringOptions, richTextEnabled) == 0x0, "DG_Tweening_Plugins_Options_StringOptions.richTextEnabled");
+static_assert(offsetof(DG_Tweening_Plugins_Options_StringOptions, scrambleMode) == 0x4, "DG_Tweening_Plugins_Options_StringOptions.scrambleMode");
+static_assert(offsetof(DG_Tweening_Plugins_Options_StringOptions, startValueStrippedLength) == 0x10, "DG_Tweening_Plugins_Options_StringOptions.startValueStrippedLength");
+static_assert(offsetof(DG_Tweening_Plugins_Options_StringOptions, changeValueStrippedLength) == 0x14, "DG_Tweening_Plugins_Options_StringOptions.changeValueStrippedLength");
 
 }  // namespace pha::game

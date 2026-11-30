@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/AllocatorManager/AllocatorHandle.h"
-#include "game/types/Unity/Collections/AllocatorManager/Block.h"
+#include "game/types/AllocatorManager/AllocatorHandle.h"
+#include "game/types/AllocatorManager/Block.h"
 
 namespace pha::game {
 
@@ -30,17 +31,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlockData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Collections_AllocatorManager_AllocatorHandle Allocator;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlockData {
+    ::pha::game::AllocatorManager_AllocatorHandle Allocator;  // 0x0
+    uint8_t _pad_0x4[0xc];
+    int32_t BlockCount;  // 0x10
     uint8_t _pad_0x14[0x4];
-    void* Blocks;  // 0x18
-    int32_t BlockCount;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::Unity_Collections_AllocatorManager_Block Ranges;  // 0x28
-    int32_t RangeCount;  // 0x50
-    uint8_t _tail_0x54[0x4];
+    ::pha::game::AllocatorManager_Block Ranges;  // 0x18
+    int32_t RangeCount;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.LowLevel.Unsafe.UnsafeStreamBlockData");
+        return klass;
+    }
+    void Free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Free", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlockData) == 0x58, "sizeof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlockData)");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlockData, Allocator) == 0x0, "Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlockData.Allocator");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlockData, BlockCount) == 0x10, "Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlockData.BlockCount");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlockData, Ranges) == 0x18, "Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlockData.Ranges");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlockData, RangeCount) == 0x38, "Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlockData.RangeCount");
 
 }  // namespace pha::game

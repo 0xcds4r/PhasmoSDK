@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/MouseEventBase_ContextualMenuPopulateEvent_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_ContextualMenuManager;
-struct UnityEngine_UIElements_DropdownMenu;
-struct UnityEngine_UIElements_EventBase;
-
-struct alignas(8) UnityEngine_UIElements_ContextualMenuPopulateEvent : ::pha::game::UnityEngine_UIElements_MouseEventBase_ContextualMenuPopulateEvent_ {
-    ::pha::game::UnityEngine_UIElements_DropdownMenu* _menu_k__BackingField;  // 0xc0
-    ::pha::game::UnityEngine_UIElements_EventBase* _triggerEvent_k__BackingField;  // 0xc8
-    ::pha::game::UnityEngine_UIElements_ContextualMenuManager* m_ContextualMenuManager;  // 0xd0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ContextualMenuPopulateEvent : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0xa0];
+    Il2CppObject* m_ContextualMenuManager;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ContextualMenuPopulateEvent");
+        return klass;
+    }
+    Il2CppObject* get_menu() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_menu", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_menu(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_menu", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_triggerEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_triggerEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_triggerEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_triggerEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetPooled(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPooled", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LocalInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocalInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PostDispatch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostDispatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ContextualMenuPopulateEvent) == 0xd8, "sizeof(UnityEngine_UIElements_ContextualMenuPopulateEvent)");
+static_assert(offsetof(UnityEngine_UIElements_ContextualMenuPopulateEvent, m_ContextualMenuManager) == 0xb0, "UnityEngine_UIElements_ContextualMenuPopulateEvent.m_ContextualMenuManager");
 
 }  // namespace pha::game

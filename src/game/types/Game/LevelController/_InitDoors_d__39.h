@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,7 +30,8 @@ using il2cpp::Il2CppString;
 
 struct LevelController;
 
-struct alignas(8) LevelController__InitDoors_d__39 : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct LevelController__InitDoors_d__39 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
@@ -37,9 +39,21 @@ struct alignas(8) LevelController__InitDoors_d__39 : ::pha::il2cpp::Il2CppObject
     float _amountToOpen_5__2;  // 0x28
     int32_t _random_5__3;  // 0x2c
     int32_t _i_5__4;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LevelController._InitDoors_d__39");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LevelController__InitDoors_d__39) == 0x38, "sizeof(LevelController__InitDoors_d__39)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_CachedLodGameObject;
-struct MeshCombineStudio_MeshCombiner;
-
-struct alignas(8) MeshCombineStudio_DisabledLodMeshRender : ::pha::unity::MonoBehaviour {
-    ::pha::game::MeshCombineStudio_MeshCombiner* meshCombiner;  // 0x20
-    ::pha::game::MeshCombineStudio_CachedLodGameObject* cachedLodGO;  // 0x28
+#pragma pack(push, 1)
+struct MeshCombineStudio_DisabledLodMeshRender : ::pha::unity::MonoBehaviour {
+    Il2CppObject* meshCombiner;  // 0x20
+    Il2CppObject* cachedLodGO;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.DisabledLodMeshRender");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_DisabledLodMeshRender) == 0x30, "sizeof(MeshCombineStudio_DisabledLodMeshRender)");
+static_assert(offsetof(MeshCombineStudio_DisabledLodMeshRender, meshCombiner) == 0x20, "MeshCombineStudio_DisabledLodMeshRender.meshCombiner");
+static_assert(offsetof(MeshCombineStudio_DisabledLodMeshRender, cachedLodGO) == 0x28, "MeshCombineStudio_DisabledLodMeshRender.cachedLodGO");
 
 }  // namespace pha::game

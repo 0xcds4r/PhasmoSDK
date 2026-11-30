@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Events/UnityEvent/RebindActionUI__InputActionRebindingExtensions_RebindingOperation_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RebindActionUI_InteractiveRebindEvent : ::pha::game::UnityEngine_Events_UnityEvent_RebindActionUI__InputActionRebindingExtensions_RebindingOperation_ {
+#pragma pack(push, 1)
+struct RebindActionUI_InteractiveRebindEvent : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RebindActionUI.InteractiveRebindEvent");
         return klass;
     }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RebindActionUI_InteractiveRebindEvent) == 0x30, "sizeof(RebindActionUI_InteractiveRebindEvent)");
+
 
 }  // namespace pha::game

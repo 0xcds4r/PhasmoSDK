@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,149 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Data_Sqlite_SqliteConvert : ::pha::il2cpp::Il2CppObject {
-    int32_t _datetimeFormat;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SqliteConvert : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _datetimeFormat;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SqliteConvert");
+        return klass;
+    }
+    static uint8_t ToUTF8(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToUTF8", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    Il2CppString* ToString(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    static Il2CppString* UTF8ToString(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UTF8ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    Il2CppObject* ToDateTime(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDateTime", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToDateTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToDateTime", {"System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    double ToJulianDay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToJulianDay", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    Il2CppString* ToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* ToDateTime(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDateTime", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppString* Split(Il2CppString* a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Split", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static bool ToBoolean(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToBoolean", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* SQLiteTypeToType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SQLiteTypeToType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TypeToDbType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TypeToDbType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t DbTypeToColumnSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DbTypeToColumnSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* DbTypeToNumericPrecision(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DbTypeToNumericPrecision", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DbTypeToNumericScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DbTypeToNumericScale", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* DbTypeToTypeName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DbTypeToTypeName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* DbTypeToType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DbTypeToType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TypeToAffinity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TypeToAffinity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TypeNameToDbType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TypeNameToDbType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SqliteConvert) == 0x18, "sizeof(Mono_Data_Sqlite_SqliteConvert)");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteConvert, _datetimeFormat) == 0x10, "Mono_Data_Sqlite_SqliteConvert._datetimeFormat");
 
 }  // namespace pha::game

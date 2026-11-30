@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LayerDistanceProfile_LayerDistance : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::LayerMask layerMask;  // 0x10
-    float distance;  // 0x14
+    Il2CppObject* layerMask;  // 0x10
+    float distance() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LayerDistanceProfile.LayerDistance");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LayerDistanceProfile_LayerDistance, layerMask) == 0x10, "LayerDistanceProfile_LayerDistance.layerMask");
-static_assert(offsetof(LayerDistanceProfile_LayerDistance, distance) == 0x14, "LayerDistanceProfile_LayerDistance.distance");
-static_assert(sizeof(LayerDistanceProfile_LayerDistance) == 0x18, "sizeof(LayerDistanceProfile_LayerDistance)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_HttpListener;
-
-struct alignas(8) System_Net_ListenerPrefix : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* original;  // 0x10
-    ::pha::il2cpp::Il2CppString* host;  // 0x18
+#pragma pack(push, 1)
+struct System_Net_ListenerPrefix : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* original;  // 0x10
+    Il2CppString* host;  // 0x18
     uint16_t port;  // 0x20
     uint8_t _pad_0x22[0x6];
-    ::pha::il2cpp::Il2CppString* path;  // 0x28
+    Il2CppString* path;  // 0x28
     bool secure;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::System_Net_HttpListener* Listener;  // 0x38
+    Il2CppObject* Listener;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.ListenerPrefix");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_Secure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Secure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Host() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Host", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_Port() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Port", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_Path() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Path", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void CheckUri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckUri", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_ListenerPrefix) == 0x40, "sizeof(System_Net_ListenerPrefix)");
+static_assert(offsetof(System_Net_ListenerPrefix, original) == 0x10, "System_Net_ListenerPrefix.original");
+static_assert(offsetof(System_Net_ListenerPrefix, host) == 0x18, "System_Net_ListenerPrefix.host");
+static_assert(offsetof(System_Net_ListenerPrefix, port) == 0x20, "System_Net_ListenerPrefix.port");
+static_assert(offsetof(System_Net_ListenerPrefix, path) == 0x28, "System_Net_ListenerPrefix.path");
+static_assert(offsetof(System_Net_ListenerPrefix, secure) == 0x30, "System_Net_ListenerPrefix.secure");
+static_assert(offsetof(System_Net_ListenerPrefix, Listener) == 0x38, "System_Net_ListenerPrefix.Listener");
 
 }  // namespace pha::game

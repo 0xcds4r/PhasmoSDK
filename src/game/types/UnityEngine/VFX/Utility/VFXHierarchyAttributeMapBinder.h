@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_VFXHierarchyAttributeMapBinder_Bone_;
-struct UnityEngine_Texture2D;
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_BoneCount;  // 0x28
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_PositionMap;  // 0x30
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_TargetPositionMap;  // 0x38
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_RadiusPositionMap;  // 0x40
-    ::pha::unity::Transform* HierarchyRoot;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
+    Il2CppObject* m_BoneCount;  // 0x28
+    Il2CppObject* m_PositionMap;  // 0x30
+    Il2CppObject* m_TargetPositionMap;  // 0x38
+    Il2CppObject* m_RadiusPositionMap;  // 0x40
+    Il2CppObject* HierarchyRoot;  // 0x48
     float DefaultRadius;  // 0x50
     uint32_t MaximumDepth;  // 0x54
-    int32_t Radius;  // 0x58
+    ::pha::game::VFXHierarchyAttributeMapBinder_RadiusMode Radius;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::game::UnityEngine_Texture2D* position;  // 0x60
-    ::pha::game::UnityEngine_Texture2D* targetPosition;  // 0x68
-    ::pha::game::UnityEngine_Texture2D* radius;  // 0x70
-    ::pha::game::System_Collections_Generic_List_VFXHierarchyAttributeMapBinder_Bone_* bones;  // 0x78
+    Il2CppObject* position;  // 0x60
+    Il2CppObject* targetPosition;  // 0x68
+    Il2CppObject* radius;  // 0x70
+    Il2CppObject* bones;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXHierarchyAttributeMapBinder");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateHierarchy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ChildrenOf(Il2CppObject* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChildrenOf", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void UpdateData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdateBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder) == 0x80, "sizeof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder, m_BoneCount) == 0x28, "UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder.m_BoneCount");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder, m_PositionMap) == 0x30, "UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder.m_PositionMap");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder, m_TargetPositionMap) == 0x38, "UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder.m_TargetPositionMap");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder, m_RadiusPositionMap) == 0x40, "UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder.m_RadiusPositionMap");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder, HierarchyRoot) == 0x48, "UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder.HierarchyRoot");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder, DefaultRadius) == 0x50, "UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder.DefaultRadius");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder, MaximumDepth) == 0x54, "UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder.MaximumDepth");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder, Radius) == 0x58, "UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder.Radius");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder, position) == 0x60, "UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder.position");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder, targetPosition) == 0x68, "UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder.targetPosition");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder, radius) == 0x70, "UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder.radius");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder, bones) == 0x78, "UnityEngine_VFX_Utility_VFXHierarchyAttributeMapBinder.bones");
 
 }  // namespace pha::game

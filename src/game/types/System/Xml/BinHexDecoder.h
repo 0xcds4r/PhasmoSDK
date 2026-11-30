@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_BinHexDecoder : ::pha::game::System_Xml_IncrementalReadDecoder {
-    Il2CppArray<uint8_t>* buffer;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_BinHexDecoder : ::pha::game::System_Xml_IncrementalReadDecoder {
+    uint8_t buffer;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t curIndex;  // 0x18
     int32_t endIndex;  // 0x1c
     bool hasHalfByteCached;  // 0x20
     uint8_t cachedHalfByte;  // 0x21
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.BinHexDecoder");
+        return klass;
+    }
+    bool get_IsFull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t Decode(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    static uint8_t Decode(char16_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static void Decode(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, uint8_t a5, int32_t a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
     uint8_t _tail_0x22[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_BinHexDecoder) == 0x28, "sizeof(System_Xml_BinHexDecoder)");
+static_assert(offsetof(System_Xml_BinHexDecoder, buffer) == 0x10, "System_Xml_BinHexDecoder.buffer");
+static_assert(offsetof(System_Xml_BinHexDecoder, curIndex) == 0x18, "System_Xml_BinHexDecoder.curIndex");
+static_assert(offsetof(System_Xml_BinHexDecoder, endIndex) == 0x1c, "System_Xml_BinHexDecoder.endIndex");
+static_assert(offsetof(System_Xml_BinHexDecoder, hasHalfByteCached) == 0x20, "System_Xml_BinHexDecoder.hasHalfByteCached");
+static_assert(offsetof(System_Xml_BinHexDecoder, cachedHalfByte) == 0x21, "System_Xml_BinHexDecoder.cachedHalfByte");
 
 }  // namespace pha::game

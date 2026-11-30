@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Toggle_;
-
-struct alignas(8) UnityEngine_UI_ToggleGroup : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_UI_ToggleGroup : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
     bool m_AllowSwitchOff;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_Collections_Generic_List_Toggle_* m_Toggles;  // 0x28
+    Il2CppObject* m_Toggles;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.ToggleGroup");
+        return klass;
+    }
+    bool get_allowSwitchOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowSwitchOff", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_allowSwitchOff(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowSwitchOff", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateToggleIsInGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateToggleIsInGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NotifyToggleOn(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyToggleOn", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UnregisterToggle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterToggle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterToggle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterToggle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnsureValidState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureValidState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool AnyTogglesOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AnyTogglesOn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* ActiveToggles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActiveToggles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetFirstActiveToggle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFirstActiveToggle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetAllTogglesOff(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAllTogglesOff", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_ToggleGroup) == 0x30, "sizeof(UnityEngine_UI_ToggleGroup)");
+static_assert(offsetof(UnityEngine_UI_ToggleGroup, m_AllowSwitchOff) == 0x20, "UnityEngine_UI_ToggleGroup.m_AllowSwitchOff");
+static_assert(offsetof(UnityEngine_UI_ToggleGroup, m_Toggles) == 0x28, "UnityEngine_UI_ToggleGroup.m_Toggles");
 
 }  // namespace pha::game

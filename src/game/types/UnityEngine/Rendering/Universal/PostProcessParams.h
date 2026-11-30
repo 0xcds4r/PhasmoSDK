@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) UnityEngine_Rendering_Universal_PostProcessParams : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Material* blitMaterial;  // 0x10
-    int32_t requestHDRFormat;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_PostProcessParams {
+    Il2CppObject* blitMaterial;  // 0x0
+    Il2CppObject* requestColorFormat;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.PostProcessParams");
+        return klass;
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_PostProcessParams) == 0x20, "sizeof(UnityEngine_Rendering_Universal_PostProcessParams)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessParams, blitMaterial) == 0x0, "UnityEngine_Rendering_Universal_PostProcessParams.blitMaterial");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessParams, requestColorFormat) == 0x8, "UnityEngine_Rendering_Universal_PostProcessParams.requestColorFormat");
 
 }  // namespace pha::game

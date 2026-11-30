@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,139 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_GUIStyle;
-
-struct alignas(8) UnityEngine_GUILayoutEntry : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_GUILayoutEntry : ::pha::il2cpp::Il2CppObject {
     float minWidth;  // 0x10
     float maxWidth;  // 0x14
     float minHeight;  // 0x18
     float maxHeight;  // 0x1c
-    ::pha::unity::Rect rect;  // 0x20
+    Il2CppObject* rect;  // 0x20
+    uint8_t _pad_0x28[0x8];
     int32_t stretchWidth;  // 0x30
     int32_t stretchHeight;  // 0x34
     bool consideredForMargin;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::UnityEngine_GUIStyle* m_Style;  // 0x40
+    Il2CppObject* m_Style;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GUILayoutEntry");
+        return klass;
+    }
+    Il2CppObject* get_style() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_style", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_style(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_style", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_marginLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_marginRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_marginTop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginTop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_marginBottom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginBottom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_marginHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginHorizontal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_marginVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginVertical", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void CalcWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcWidth", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalcHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcHeight", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetHorizontal(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHorizontal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetVertical(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVertical", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ApplyStyleSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyOptions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyOptions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GUILayoutEntry) == 0x48, "sizeof(UnityEngine_GUILayoutEntry)");
+static_assert(offsetof(UnityEngine_GUILayoutEntry, minWidth) == 0x10, "UnityEngine_GUILayoutEntry.minWidth");
+static_assert(offsetof(UnityEngine_GUILayoutEntry, maxWidth) == 0x14, "UnityEngine_GUILayoutEntry.maxWidth");
+static_assert(offsetof(UnityEngine_GUILayoutEntry, minHeight) == 0x18, "UnityEngine_GUILayoutEntry.minHeight");
+static_assert(offsetof(UnityEngine_GUILayoutEntry, maxHeight) == 0x1c, "UnityEngine_GUILayoutEntry.maxHeight");
+static_assert(offsetof(UnityEngine_GUILayoutEntry, rect) == 0x20, "UnityEngine_GUILayoutEntry.rect");
+static_assert(offsetof(UnityEngine_GUILayoutEntry, stretchWidth) == 0x30, "UnityEngine_GUILayoutEntry.stretchWidth");
+static_assert(offsetof(UnityEngine_GUILayoutEntry, stretchHeight) == 0x34, "UnityEngine_GUILayoutEntry.stretchHeight");
+static_assert(offsetof(UnityEngine_GUILayoutEntry, consideredForMargin) == 0x38, "UnityEngine_GUILayoutEntry.consideredForMargin");
+static_assert(offsetof(UnityEngine_GUILayoutEntry, m_Style) == 0x40, "UnityEngine_GUILayoutEntry.m_Style");
 
 }  // namespace pha::game

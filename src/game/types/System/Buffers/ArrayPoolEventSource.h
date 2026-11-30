@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/System_Diagnostics_Tracing_EventSource.h"
+#include "game/types/System/Diagnostics/Tracing/EventSource.h"
 
 namespace pha::game {
 
@@ -29,9 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Buffers_ArrayPoolEventSource : ::pha::game::System_Diagnostics_Tracing_EventSource {
+#pragma pack(push, 1)
+struct System_Buffers_ArrayPoolEventSource : ::pha::game::System_Diagnostics_Tracing_EventSource {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Buffers.ArrayPoolEventSource");
+        return klass;
+    }
+    void BufferRented(int32_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BufferRented", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void BufferAllocated(int32_t a0, int32_t a1, int32_t a2, int32_t a3, ::pha::game::ArrayPoolEventSource_BufferAllocatedReason a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BufferAllocated", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void BufferReturned(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BufferReturned", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void BufferTrimmed(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BufferTrimmed", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void BufferTrimPoll(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BufferTrimPoll", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Buffers_ArrayPoolEventSource) == 0x18, "sizeof(System_Buffers_ArrayPoolEventSource)");
+
 
 }  // namespace pha::game

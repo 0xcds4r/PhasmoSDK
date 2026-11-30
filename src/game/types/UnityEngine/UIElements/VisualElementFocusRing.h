@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_VisualElementFocusRing_FocusRingRecord_;
-struct UnityEngine_UIElements_VisualElement;
+struct VisualElementFocusRing_FocusRingRecord;
 
-struct alignas(8) UnityEngine_UIElements_VisualElementFocusRing : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_VisualElement* root;  // 0x10
-    int32_t _defaultFocusOrder_k__BackingField;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Collections_Generic_List_VisualElementFocusRing_FocusRingRecord_* m_FocusRing;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_VisualElementFocusRing : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* root;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* m_FocusRing;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.VisualElementFocusRing");
+        return klass;
+    }
+    Il2CppObject* get_focusController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_focusController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::VisualElementFocusRing_DefaultFocusOrder get_defaultFocusOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultFocusOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::VisualElementFocusRing_DefaultFocusOrder>(this);
+    }
+    void set_defaultFocusOrder(::pha::game::VisualElementFocusRing_DefaultFocusOrder a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultFocusOrder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t FocusRingAutoIndexSort(::pha::game::VisualElementFocusRing_FocusRingRecord* a0, ::pha::game::VisualElementFocusRing_FocusRingRecord* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FocusRingAutoIndexSort", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t FocusRingSort(::pha::game::VisualElementFocusRing_FocusRingRecord* a0, ::pha::game::VisualElementFocusRing_FocusRingRecord* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FocusRingSort", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void DoUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BuildRingForScopeRecursive(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildRingForScopeRecursive", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SortAndFlattenScopeLists(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortAndFlattenScopeLists", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetFocusableInternalIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFocusableInternalIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetFocusChangeDirection(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFocusChangeDirection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetNextFocusable(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextFocusable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* GetNextFocusableInTree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextFocusableInTree", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetPreviousFocusableInTree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreviousFocusableInTree", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_VisualElementFocusRing) == 0x28, "sizeof(UnityEngine_UIElements_VisualElementFocusRing)");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementFocusRing, root) == 0x10, "UnityEngine_UIElements_VisualElementFocusRing.root");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementFocusRing, m_FocusRing) == 0x20, "UnityEngine_UIElements_VisualElementFocusRing.m_FocusRing");
 
 }  // namespace pha::game

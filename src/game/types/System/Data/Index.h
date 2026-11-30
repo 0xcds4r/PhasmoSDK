@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,31 +28,442 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Comparison_DataRow_;
-struct System_Data_DataTable;
-struct System_Data_IndexField;
-struct System_Data_Index_IndexTree;
-struct System_Data_Listeners_DataViewListener_;
-struct System_WeakReference;
+struct Index_IndexTree;
 
-struct alignas(8) System_Data_Index : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataTable* _table;  // 0x10
-    Il2CppArray<::pha::game::System_Data_IndexField*>* _indexFields;  // 0x18
-    ::pha::game::System_Comparison_DataRow_* _comparison;  // 0x20
-    int32_t _recordStates;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_WeakReference* _rowFilter;  // 0x30
-    ::pha::game::System_Data_Index_IndexTree* _records;  // 0x38
+#pragma pack(push, 1)
+struct System_Data_Index : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _table;  // 0x10
+    Il2CppObject* _indexFields;  // 0x18
+    Il2CppObject* _comparison;  // 0x20
+    Il2CppObject* _recordStates;  // 0x28
+    Il2CppObject* _rowFilter;  // 0x30
+    ::pha::game::Index_IndexTree* _records;  // 0x38
     int32_t _recordCount;  // 0x40
     int32_t _refCount;  // 0x44
-    ::pha::game::System_Data_Listeners_DataViewListener_* _listeners;  // 0x48
+    Il2CppObject* _listeners;  // 0x48
     bool _suspendEvents;  // 0x50
     bool _isSharable;  // 0x51
     bool _hasRemoteAggregate;  // 0x52
     uint8_t _pad_0x53[0x1];
     int32_t _objectID;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Index");
+        return klass;
+    }
+    static Il2CppObject* GetAllFields(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllFields", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool Equal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool get_HasRemoteAggregate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasRemoteAggregate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_ObjectID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_RecordStates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RecordStates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RowFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RowFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetRecord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRecord", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool get_HasDuplicates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasDuplicates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_RecordCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RecordCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsSharable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSharable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool AcceptRecord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcceptRecord", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool AcceptRecord(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcceptRecord", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void ListChangedAdd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ListChangedAdd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ListChangedRemove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ListChangedRemove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_RefCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RefCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void AddRef() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRef", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t RemoveRef() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveRef", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void ApplyChangeAction(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyChangeAction", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool CheckUnique() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckUnique", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t CompareRecords(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareRecords", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t CompareDataRows(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareDataRows", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t CompareDuplicateRecords(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareDuplicateRecords", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t CompareRecordToKey(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareRecordToKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void DeleteRecordFromIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteRecordFromIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DeleteRecord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteRecord", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DeleteRecord(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteRecord", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetEnumerator(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetIndex(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* GetUniqueKeyValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUniqueKeyValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t FindNodeByKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNodeByKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t FindNodeByKeys(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNodeByKeys", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t FindNodeByKeyRecord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNodeByKeyRecord", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetRangeFromNode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRangeFromNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* FindRecords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("FindRecords", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void FireResetEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FireResetEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetChangeAction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChangeAction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    static int32_t GetReplaceAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReplaceAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    Il2CppObject* GetRow(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRow", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRows(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetRows", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void InitRecords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitRecords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t InsertRecordToIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertRecordToIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t InsertRecord(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertRecord", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    bool IsKeyInIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsKeyInIndex", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsKeyRecordInIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsKeyRecordInIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_DoListChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DoListChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnListChanged(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnListChanged", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnListChanged(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnListChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnListChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnListChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MaintainDataView(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaintainDataView", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RecordChanged(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RecordChanged(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RecordStateChanged(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordStateChanged", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void RecordStateChanged(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordStateChanged", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* get_Table() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Table", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void GetUniqueKeyValues(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUniqueKeyValues", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Index) == 0x58, "sizeof(System_Data_Index)");
+static_assert(offsetof(System_Data_Index, _table) == 0x10, "System_Data_Index._table");
+static_assert(offsetof(System_Data_Index, _indexFields) == 0x18, "System_Data_Index._indexFields");
+static_assert(offsetof(System_Data_Index, _comparison) == 0x20, "System_Data_Index._comparison");
+static_assert(offsetof(System_Data_Index, _recordStates) == 0x28, "System_Data_Index._recordStates");
+static_assert(offsetof(System_Data_Index, _rowFilter) == 0x30, "System_Data_Index._rowFilter");
+static_assert(offsetof(System_Data_Index, _records) == 0x38, "System_Data_Index._records");
+static_assert(offsetof(System_Data_Index, _recordCount) == 0x40, "System_Data_Index._recordCount");
+static_assert(offsetof(System_Data_Index, _refCount) == 0x44, "System_Data_Index._refCount");
+static_assert(offsetof(System_Data_Index, _listeners) == 0x48, "System_Data_Index._listeners");
+static_assert(offsetof(System_Data_Index, _suspendEvents) == 0x50, "System_Data_Index._suspendEvents");
+static_assert(offsetof(System_Data_Index, _isSharable) == 0x51, "System_Data_Index._isSharable");
+static_assert(offsetof(System_Data_Index, _hasRemoteAggregate) == 0x52, "System_Data_Index._hasRemoteAggregate");
+static_assert(offsetof(System_Data_Index, _objectID) == 0x54, "System_Data_Index._objectID");
 
 }  // namespace pha::game

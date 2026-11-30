@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/BurstString/tBigInt.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,9 +30,256 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Burst_BurstString : ::pha::il2cpp::Il2CppObject {
-};
+struct BurstString_FormatOptions;
+struct BurstString_NumberBuffer;
 
-static_assert(sizeof(Unity_Burst_BurstString) == 0x10, "sizeof(Unity_Burst_BurstString)");
+#pragma pack(push, 1)
+struct Unity_Burst_BurstString : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Burst.BurstString");
+        return klass;
+    }
+    static uint32_t LogBase2(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogBase2", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static int32_t BigInt_Compare(::pha::game::BurstString_tBigInt* a0, ::pha::game::BurstString_tBigInt* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigInt_Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void BigInt_Add(::pha::game::BurstString_tBigInt* a0, ::pha::game::BurstString_tBigInt* a1, ::pha::game::BurstString_tBigInt* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigInt_Add", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void BigInt_Add_internal(::pha::game::BurstString_tBigInt* a0, ::pha::game::BurstString_tBigInt* a1, ::pha::game::BurstString_tBigInt* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigInt_Add_internal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void BigInt_Multiply(::pha::game::BurstString_tBigInt* a0, ::pha::game::BurstString_tBigInt* a1, ::pha::game::BurstString_tBigInt* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("BigInt_Multiply", {"BurstString.tBigInt", "BurstString.tBigInt", "BurstString.tBigInt"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void BigInt_Multiply_internal(::pha::game::BurstString_tBigInt* a0, ::pha::game::BurstString_tBigInt* a1, ::pha::game::BurstString_tBigInt* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigInt_Multiply_internal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void BigInt_Multiply(::pha::game::BurstString_tBigInt* a0, ::pha::game::BurstString_tBigInt* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("BigInt_Multiply", {"BurstString.tBigInt", "BurstString.tBigInt", "System.UInt32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void BigInt_Multiply2(::pha::game::BurstString_tBigInt* a0, ::pha::game::BurstString_tBigInt* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigInt_Multiply2", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BigInt_Multiply2(::pha::game::BurstString_tBigInt* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigInt_Multiply2", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void BigInt_Multiply10(::pha::game::BurstString_tBigInt* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigInt_Multiply10", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::BurstString_tBigInt g_PowerOf10_Big(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("g_PowerOf10_Big", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::BurstString_tBigInt>(a0);
+    }
+    static void BigInt_Pow10(::pha::game::BurstString_tBigInt* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigInt_Pow10", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BigInt_MultiplyPow10(::pha::game::BurstString_tBigInt* a0, ::pha::game::BurstString_tBigInt* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigInt_MultiplyPow10", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void BigInt_Pow2(::pha::game::BurstString_tBigInt* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigInt_Pow2", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static uint32_t BigInt_DivideWithRemainder_MaxQuotient9(::pha::game::BurstString_tBigInt* a0, ::pha::game::BurstString_tBigInt* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigInt_DivideWithRemainder_MaxQuotient9", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static void BigInt_ShiftLeft(::pha::game::BurstString_tBigInt* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigInt_ShiftLeft", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static uint32_t Dragon4(uint64_t a0, int32_t a1, uint32_t a2, bool a3, ::pha::game::BurstString_CutoffMode a4, uint32_t a5, Il2CppObject* a6, uint32_t a7, int32_t a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dragon4", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void FormatInfinityNaN(Il2CppObject* a0, int32_t a1, int32_t a2, uint64_t a3, bool a4, ::pha::game::BurstString_FormatOptions* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatInfinityNaN", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void ConvertFloatToString(Il2CppObject* a0, int32_t a1, int32_t a2, float a3, ::pha::game::BurstString_FormatOptions* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertFloatToString", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void ConvertDoubleToString(Il2CppObject* a0, int32_t a1, int32_t a2, double a3, ::pha::game::BurstString_FormatOptions* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertDoubleToString", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void CopyFixedString(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFixedString", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Format(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Format", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void ConvertUnsignedIntegerToString(Il2CppObject* a0, int32_t a1, int32_t a2, uint64_t a3, ::pha::game::BurstString_FormatOptions* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertUnsignedIntegerToString", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static int32_t GetLengthIntegerToString(int64_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLengthIntegerToString", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void ConvertIntegerToString(Il2CppObject* a0, int32_t a1, int32_t a2, int64_t a3, ::pha::game::BurstString_FormatOptions* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertIntegerToString", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void FormatNumber(Il2CppObject* a0, int32_t a1, int32_t a2, ::pha::game::BurstString_NumberBuffer* a3, int32_t a4, ::pha::game::BurstString_FormatOptions* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatNumber", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void FormatDecimalOrHexadecimal(Il2CppObject* a0, int32_t a1, int32_t a2, ::pha::game::BurstString_NumberBuffer* a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatDecimalOrHexadecimal", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static uint8_t ValueToIntegerChar(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValueToIntegerChar", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static bool AlignRight(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlignRight", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool AlignLeft(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlignLeft", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static int32_t GetLengthForFormatGeneral(::pha::game::BurstString_NumberBuffer* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLengthForFormatGeneral", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void FormatGeneral(Il2CppObject* a0, int32_t a1, int32_t a2, ::pha::game::BurstString_NumberBuffer* a3, int32_t a4, uint8_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatGeneral", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void RoundNumber(::pha::game::BurstString_NumberBuffer* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RoundNumber", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool ShouldRoundUp(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldRoundUp", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

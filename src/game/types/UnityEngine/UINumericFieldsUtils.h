@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UINumericFieldsUtils : ::pha::il2cpp::Il2CppObject {
-};
+struct ExpressionEvaluator_Expression;
 
-static_assert(sizeof(UnityEngine_UINumericFieldsUtils) == 0x10, "sizeof(UnityEngine_UINumericFieldsUtils)");
+#pragma pack(push, 1)
+struct UnityEngine_UINumericFieldsUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UINumericFieldsUtils");
+        return klass;
+    }
+    static bool TryConvertStringToDouble(Il2CppString* a0, double a1, ::pha::game::ExpressionEvaluator_Expression* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryConvertStringToDouble", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryConvertStringToDouble(Il2CppString* a0, Il2CppString* a1, double a2, ::pha::game::ExpressionEvaluator_Expression* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryConvertStringToDouble", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool TryConvertStringToFloat(Il2CppString* a0, Il2CppString* a1, float a2, ::pha::game::ExpressionEvaluator_Expression* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryConvertStringToFloat", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool TryConvertStringToLong(Il2CppString* a0, int64_t a1, ::pha::game::ExpressionEvaluator_Expression* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryConvertStringToLong", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryConvertStringToLong(Il2CppString* a0, Il2CppString* a1, int64_t a2, ::pha::game::ExpressionEvaluator_Expression* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryConvertStringToLong", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool TryConvertStringToULong(Il2CppString* a0, uint64_t a1, ::pha::game::ExpressionEvaluator_Expression* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryConvertStringToULong", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryConvertStringToULong(Il2CppString* a0, Il2CppString* a1, uint64_t a2, ::pha::game::ExpressionEvaluator_Expression* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryConvertStringToULong", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool TryConvertStringToInt(Il2CppString* a0, Il2CppString* a1, int32_t a2, ::pha::game::ExpressionEvaluator_Expression* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryConvertStringToInt", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool TryConvertStringToUInt(Il2CppString* a0, Il2CppString* a1, uint32_t a2, ::pha::game::ExpressionEvaluator_Expression* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryConvertStringToUInt", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

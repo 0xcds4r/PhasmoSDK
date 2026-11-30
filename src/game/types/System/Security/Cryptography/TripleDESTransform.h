@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_DESTransform;
-
-struct alignas(8) System_Security_Cryptography_TripleDESTransform : ::pha::game::Mono_Security_Cryptography_SymmetricTransform {
-    ::pha::game::System_Security_Cryptography_DESTransform* E1;  // 0x58
-    ::pha::game::System_Security_Cryptography_DESTransform* D2;  // 0x60
-    ::pha::game::System_Security_Cryptography_DESTransform* E3;  // 0x68
-    ::pha::game::System_Security_Cryptography_DESTransform* D1;  // 0x70
-    ::pha::game::System_Security_Cryptography_DESTransform* E2;  // 0x78
-    ::pha::game::System_Security_Cryptography_DESTransform* D3;  // 0x80
+#pragma pack(push, 1)
+struct System_Security_Cryptography_TripleDESTransform : ::pha::game::Mono_Security_Cryptography_SymmetricTransform {
+    Il2CppObject* E1;  // 0x58
+    Il2CppObject* D2;  // 0x60
+    Il2CppObject* E3;  // 0x68
+    Il2CppObject* D1;  // 0x70
+    Il2CppObject* E2;  // 0x78
+    Il2CppObject* D3;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.TripleDESTransform");
+        return klass;
+    }
+    void ECB(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ECB", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static uint8_t GetStrongKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStrongKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_TripleDESTransform) == 0x88, "sizeof(System_Security_Cryptography_TripleDESTransform)");
+static_assert(offsetof(System_Security_Cryptography_TripleDESTransform, E1) == 0x58, "System_Security_Cryptography_TripleDESTransform.E1");
+static_assert(offsetof(System_Security_Cryptography_TripleDESTransform, D2) == 0x60, "System_Security_Cryptography_TripleDESTransform.D2");
+static_assert(offsetof(System_Security_Cryptography_TripleDESTransform, E3) == 0x68, "System_Security_Cryptography_TripleDESTransform.E3");
+static_assert(offsetof(System_Security_Cryptography_TripleDESTransform, D1) == 0x70, "System_Security_Cryptography_TripleDESTransform.D1");
+static_assert(offsetof(System_Security_Cryptography_TripleDESTransform, E2) == 0x78, "System_Security_Cryptography_TripleDESTransform.E2");
+static_assert(offsetof(System_Security_Cryptography_TripleDESTransform, D3) == 0x80, "System_Security_Cryptography_TripleDESTransform.D3");
 
 }  // namespace pha::game

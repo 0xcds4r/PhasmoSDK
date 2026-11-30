@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__TextStyle_;
-struct System_Collections_Generic_List_TextStyle_;
-
-struct alignas(8) UnityEngine_TextCore_Text_TextStyleSheet : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_Collections_Generic_List_TextStyle_* m_StyleList;  // 0x18
-    ::pha::game::System_Collections_Generic_Dictionary_int__TextStyle_* m_StyleLookupDictionary;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_TextStyleSheet : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* m_StyleList;  // 0x18
+    Il2CppObject* m_StyleLookupDictionary;  // 0x20
+    Il2CppObject* styleLookupLock;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextStyleSheet");
+        return klass;
+    }
+    Il2CppObject* get_styles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_styles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetStyle(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStyle", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetStyle(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStyle", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void RefreshStyles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshStyles", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LoadStyleDictionaryInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadStyleDictionaryInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextStyleSheet) == 0x28, "sizeof(UnityEngine_TextCore_Text_TextStyleSheet)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextStyleSheet, m_StyleList) == 0x18, "UnityEngine_TextCore_Text_TextStyleSheet.m_StyleList");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextStyleSheet, m_StyleLookupDictionary) == 0x20, "UnityEngine_TextCore_Text_TextStyleSheet.m_StyleLookupDictionary");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextStyleSheet, styleLookupLock) == 0x28, "UnityEngine_TextCore_Text_TextStyleSheet.styleLookupLock");
 
 }  // namespace pha::game

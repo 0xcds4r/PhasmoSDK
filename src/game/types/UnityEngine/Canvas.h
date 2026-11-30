@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,612 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Canvas : ::pha::unity::Behaviour {
-};
+struct Canvas_WillRenderCanvases;
 
-static_assert(sizeof(UnityEngine_Canvas) == 0x18, "sizeof(UnityEngine_Canvas)");
+#pragma pack(push, 1)
+struct UnityEngine_Canvas : ::pha::unity::Behaviour {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Canvas");
+        return klass;
+    }
+    static void add_preWillRenderCanvases(::pha::game::Canvas_WillRenderCanvases* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_preWillRenderCanvases", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_preWillRenderCanvases(::pha::game::Canvas_WillRenderCanvases* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_preWillRenderCanvases", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_willRenderCanvases(::pha::game::Canvas_WillRenderCanvases* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_willRenderCanvases", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_willRenderCanvases(::pha::game::Canvas_WillRenderCanvases* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_willRenderCanvases", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_renderMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_renderMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isRootCanvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRootCanvas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_pixelRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pixelRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_scaleFactor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleFactor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scaleFactor(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleFactor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_referencePixelsPerUnit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_referencePixelsPerUnit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_referencePixelsPerUnit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_referencePixelsPerUnit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_overridePixelPerfect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overridePixelPerfect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_overridePixelPerfect(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overridePixelPerfect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_pixelPerfect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pixelPerfect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_planeDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_planeDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_planeDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_planeDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_renderOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_overrideSorting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overrideSorting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_overrideSorting(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideSorting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_sortingOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_sortingOrder(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingOrder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_targetDisplay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetDisplay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_targetDisplay(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetDisplay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_sortingLayerID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingLayerID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_sortingLayerID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingLayerID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_additionalShaderChannels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_additionalShaderChannels", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_additionalShaderChannels(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_additionalShaderChannels", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_sortingLayerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingLayerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_sortingLayerName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingLayerName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rootCanvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootCanvas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_renderingDisplaySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingDisplaySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_externBeginRenderOverlays() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_externBeginRenderOverlays", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_externBeginRenderOverlays(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_externBeginRenderOverlays", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_externRenderOverlaysBefore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_externRenderOverlaysBefore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_externRenderOverlaysBefore(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_externRenderOverlaysBefore", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_externEndRenderOverlays() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_externEndRenderOverlays", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_externEndRenderOverlays(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_externEndRenderOverlays", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetExternalCanvasEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetExternalCanvasEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_worldCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_worldCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_worldCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_worldCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_normalizedSortingGridSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalizedSortingGridSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_normalizedSortingGridSize(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_normalizedSortingGridSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetDefaultCanvasMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultCanvasMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetETC1SupportedCanvasMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetETC1SupportedCanvasMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ForceUpdateCanvases() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceUpdateCanvases", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SendPreWillRenderCanvases() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendPreWillRenderCanvases", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SendWillRenderCanvases() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendWillRenderCanvases", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void BeginRenderExtraOverlays(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRenderExtraOverlays", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RenderExtraOverlaysBefore(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderExtraOverlaysBefore", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EndRenderExtraOverlays(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRenderExtraOverlays", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_renderMode_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderMode_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_renderMode_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderMode_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_isRootCanvas_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRootCanvas_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void get_pixelRect_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pixelRect_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_scaleFactor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleFactor_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_scaleFactor_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleFactor_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_referencePixelsPerUnit_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_referencePixelsPerUnit_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_referencePixelsPerUnit_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_referencePixelsPerUnit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_overridePixelPerfect_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overridePixelPerfect_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void set_overridePixelPerfect_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overridePixelPerfect_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_pixelPerfect_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pixelPerfect_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static float get_planeDistance_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_planeDistance_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_planeDistance_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_planeDistance_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_renderOrder_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderOrder_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool get_overrideSorting_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overrideSorting_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void set_overrideSorting_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideSorting_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_sortingOrder_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingOrder_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void set_sortingOrder_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingOrder_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_targetDisplay_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetDisplay_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void set_targetDisplay_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetDisplay_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_sortingLayerID_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingLayerID_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void set_sortingLayerID_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingLayerID_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_additionalShaderChannels_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_additionalShaderChannels_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_additionalShaderChannels_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_additionalShaderChannels_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_sortingLayerName_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingLayerName_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_sortingLayerName_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingLayerName_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_rootCanvas_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootCanvas_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void get_renderingDisplaySize_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingDisplaySize_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_worldCamera_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_worldCamera_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_worldCamera_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_worldCamera_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_normalizedSortingGridSize_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalizedSortingGridSize_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_normalizedSortingGridSize_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_normalizedSortingGridSize_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetDefaultCanvasMaterial_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultCanvasMaterial_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetETC1SupportedCanvasMaterial_Injected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetETC1SupportedCanvasMaterial_Injected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

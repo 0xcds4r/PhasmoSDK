@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,168 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Generic_List_IEnlistmentNotification_;
-struct System_Collections_Generic_List_ISinglePhaseNotification_;
-struct System_Exception;
-struct System_Transactions_IPromotableSinglePhaseNotification;
-struct System_Transactions_TransactionCompletedEventHandler;
-struct System_Transactions_TransactionInformation;
-struct System_Transactions_TransactionScope;
-
-struct alignas(8) System_Transactions_Transaction : ::pha::il2cpp::Il2CppObject {
-    int32_t level;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Transactions_TransactionInformation* info;  // 0x18
-    ::pha::game::System_Collections_ArrayList* dependents;  // 0x20
-    ::pha::game::System_Collections_Generic_List_IEnlistmentNotification_* volatiles;  // 0x28
-    ::pha::game::System_Collections_Generic_List_ISinglePhaseNotification_* durables;  // 0x30
-    ::pha::game::System_Transactions_IPromotableSinglePhaseNotification* pspe;  // 0x38
+#pragma pack(push, 1)
+struct System_Transactions_Transaction : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* level;  // 0x10
+    Il2CppObject* info;  // 0x18
+    Il2CppObject* dependents;  // 0x20
+    Il2CppObject* volatiles;  // 0x28
+    Il2CppObject* durables;  // 0x30
+    Il2CppObject* pspe;  // 0x38
     bool aborted;  // 0x40
     uint8_t _pad_0x41[0x7];
-    ::pha::game::System_Transactions_TransactionScope* scope;  // 0x48
-    ::pha::game::System_Exception* innerException;  // 0x50
-    ::pha::game::System_Transactions_TransactionCompletedEventHandler* TransactionCompletedInternal;  // 0x58
+    Il2CppObject* scope;  // 0x48
+    Il2CppObject* innerException;  // 0x50
+    Il2CppObject* TransactionCompletedInternal;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Transactions.Transaction");
+        return klass;
+    }
+    Il2CppObject* get_Volatiles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Volatiles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Durables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Durables", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CurrentInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_TransactionInformation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TransactionInformation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* EnlistVolatile(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnlistVolatile", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* EnlistVolatileInternal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnlistVolatileInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Rollback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rollback", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Rollback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rollback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Rollback(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rollback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void set_Aborted(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Aborted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Scope() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Scope", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void FireCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FireCompleted", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void EnsureIncompleteCurrentScope() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureIncompleteCurrentScope", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Transactions_Transaction) == 0x60, "sizeof(System_Transactions_Transaction)");
+static_assert(offsetof(System_Transactions_Transaction, level) == 0x10, "System_Transactions_Transaction.level");
+static_assert(offsetof(System_Transactions_Transaction, info) == 0x18, "System_Transactions_Transaction.info");
+static_assert(offsetof(System_Transactions_Transaction, dependents) == 0x20, "System_Transactions_Transaction.dependents");
+static_assert(offsetof(System_Transactions_Transaction, volatiles) == 0x28, "System_Transactions_Transaction.volatiles");
+static_assert(offsetof(System_Transactions_Transaction, durables) == 0x30, "System_Transactions_Transaction.durables");
+static_assert(offsetof(System_Transactions_Transaction, pspe) == 0x38, "System_Transactions_Transaction.pspe");
+static_assert(offsetof(System_Transactions_Transaction, aborted) == 0x40, "System_Transactions_Transaction.aborted");
+static_assert(offsetof(System_Transactions_Transaction, scope) == 0x48, "System_Transactions_Transaction.scope");
+static_assert(offsetof(System_Transactions_Transaction, innerException) == 0x50, "System_Transactions_Transaction.innerException");
+static_assert(offsetof(System_Transactions_Transaction, TransactionCompletedInternal) == 0x58, "System_Transactions_Transaction.TransactionCompletedInternal");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_OpenXR_NativeTypes_XrVector2f : ::pha::il2cpp::Il2CppObject {
-    float X;  // 0x10
-    float Y;  // 0x14
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_NativeTypes_XrVector2f {
+    float X;  // 0x0
+    float Y;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.NativeTypes.XrVector2f");
+        return klass;
+    }
+    Il2CppObject* AsVector2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsVector2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_NativeTypes_XrVector2f) == 0x18, "sizeof(UnityEngine_XR_OpenXR_NativeTypes_XrVector2f)");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrVector2f, X) == 0x0, "UnityEngine_XR_OpenXR_NativeTypes_XrVector2f.X");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrVector2f, Y) == 0x4, "UnityEngine_XR_OpenXR_NativeTypes_XrVector2f.Y");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,125 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Remoting_IChannelInfo;
-struct System_Runtime_Remoting_IEnvoyInfo;
-struct System_Runtime_Remoting_IRemotingTypeInfo;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Remoting_ObjRef : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_Remoting_IChannelInfo* channel_info;  // 0x10
-    ::pha::il2cpp::Il2CppString* uri;  // 0x18
-    ::pha::game::System_Runtime_Remoting_IRemotingTypeInfo* typeInfo;  // 0x20
-    ::pha::game::System_Runtime_Remoting_IEnvoyInfo* envoyInfo;  // 0x28
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_ObjRef : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* channel_info;  // 0x10
+    Il2CppString* uri;  // 0x18
+    Il2CppObject* typeInfo;  // 0x20
+    Il2CppObject* envoyInfo;  // 0x28
     int32_t flags;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Type* _serverType;  // 0x38
+    Il2CppObject* _serverType;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.ObjRef");
+        return klass;
+    }
+    Il2CppObject* DeserializeInTheCurrentDomain(int32_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeInTheCurrentDomain", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    uint8_t SerializeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    bool get_IsReferenceToWellKnow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReferenceToWellKnow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_ChannelInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChannelInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_EnvoyInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnvoyInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_EnvoyInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnvoyInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_TypeInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_TypeInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TypeInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_URI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_URI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_URI(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_URI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetRealObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRealObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void UpdateChannelInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateChannelInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_ServerType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServerType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_ObjRef) == 0x40, "sizeof(System_Runtime_Remoting_ObjRef)");
+static_assert(offsetof(System_Runtime_Remoting_ObjRef, channel_info) == 0x10, "System_Runtime_Remoting_ObjRef.channel_info");
+static_assert(offsetof(System_Runtime_Remoting_ObjRef, uri) == 0x18, "System_Runtime_Remoting_ObjRef.uri");
+static_assert(offsetof(System_Runtime_Remoting_ObjRef, typeInfo) == 0x20, "System_Runtime_Remoting_ObjRef.typeInfo");
+static_assert(offsetof(System_Runtime_Remoting_ObjRef, envoyInfo) == 0x28, "System_Runtime_Remoting_ObjRef.envoyInfo");
+static_assert(offsetof(System_Runtime_Remoting_ObjRef, flags) == 0x30, "System_Runtime_Remoting_ObjRef.flags");
+static_assert(offsetof(System_Runtime_Remoting_ObjRef, _serverType) == 0x38, "System_Runtime_Remoting_ObjRef._serverType");
 
 }  // namespace pha::game

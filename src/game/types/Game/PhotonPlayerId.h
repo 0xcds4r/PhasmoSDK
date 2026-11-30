@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct PhotonPlayerId {
-    ::pha::il2cpp::Il2CppString* _Id_k__BackingField;  // 0x0
-    int32_t _Platform_k__BackingField;  // 0x8
+    Il2CppString* _Id_k__BackingField;  // 0x0
+    Il2CppObject* _Platform_k__BackingField;  // 0x8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PhotonPlayerId");
         return klass;
     }
-    bool IsValid() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+    Il2CppString* get_Id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Id", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<bool>(this);
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static ::pha::game::PhotonPlayerId get_Invalid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Invalid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::PhotonPlayerId>();
+    }
+    ::pha::game::StoreSDKManager_u__d2f__d26__d21__d1f__d31__d1d__d2b__d30__d37_ get_Platform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Platform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StoreSDKManager_u__d2f__d26__d21__d1f__d31__d1d__d2b__d30__d37_>(this);
+    }
+    void set_Platform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Platform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Id(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Id", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     bool Equals(::pha::game::PhotonPlayerId* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
@@ -48,23 +78,9 @@ struct PhotonPlayerId {
         }
         return method.Invoke<bool>(this, a0);
     }
-    static Il2CppObject* Deserialize(uint8_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Deserialize", 1);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<Il2CppObject*>(a0);
-    }
-    static uint8_t Serialize(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 1);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<uint8_t>(a0);
-    }
-    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(PhotonPlayerId) == 0x10, "sizeof(PhotonPlayerId)");
+
 
 }  // namespace pha::game

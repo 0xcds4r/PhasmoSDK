@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,29 +30,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_VoodooDollPin_;
-struct UnityEngine_AudioClip;
-
+#pragma pack(push, 1)
 struct VoodooDoll : ::pha::game::CursedItem {
-    ::pha::game::UnityEngine_AudioClip* heartPinSound;  // 0x178
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* pinSounds;  // 0x180
-    ::pha::game::System_Collections_Generic_List_VoodooDollPin_* allPins;  // 0x188
-    Il2CppArray<::pha::unity::Rigidbody*>* allRigids;  // 0x190
-    Il2CppArray<::pha::unity::Collider*>* jointColliders;  // 0x198
-    int32_t huntCount;  // 0x1a0
+    Il2CppObject* heartPinSound;  // 0x3e0
+    Il2CppObject* pinSounds;  // 0x3e8
+    Il2CppObject* allPins;  // 0x3f0
+    Il2CppObject* allRigids;  // 0x3f8
+    Il2CppObject* jointColliders;  // 0x400
+    Il2CppObject* field_408;  // 0x408
+    int32_t huntCount;  // 0x410
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VoodooDoll");
         return klass;
     }
-    void InitNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ToggleVoodooPhysics() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleVoodooPhysics", 0);
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
         if (!method) {
             return;
         }
@@ -64,8 +57,50 @@ struct VoodooDoll : ::pha::game::CursedItem {
         }
         return method.Invoke<bool>(this);
     }
+    void PlayPinSound(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayPinSound", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartHunt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartHunt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void Use() {
         static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TriggerHunt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerHunt", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ToggleVoodooPhysics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleVoodooPhysics", 0);
         if (!method) {
             return;
         }
@@ -78,50 +113,16 @@ struct VoodooDoll : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PlayPinSound(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayPinSound", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TriggerHunt() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TriggerHunt", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StartHunt(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartHunt", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    uint8_t _tail_0x1a4[0x4];
+    uint8_t _tail_0x414[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(VoodooDoll, heartPinSound) == 0x178, "VoodooDoll.heartPinSound");
-static_assert(offsetof(VoodooDoll, pinSounds) == 0x180, "VoodooDoll.pinSounds");
-static_assert(offsetof(VoodooDoll, allPins) == 0x188, "VoodooDoll.allPins");
-static_assert(offsetof(VoodooDoll, allRigids) == 0x190, "VoodooDoll.allRigids");
-static_assert(offsetof(VoodooDoll, jointColliders) == 0x198, "VoodooDoll.jointColliders");
-static_assert(offsetof(VoodooDoll, huntCount) == 0x1a0, "VoodooDoll.huntCount");
-static_assert(sizeof(VoodooDoll) == 0x1a8, "sizeof(VoodooDoll)");
+static_assert(offsetof(VoodooDoll, heartPinSound) == 0x3e0, "VoodooDoll.heartPinSound");
+static_assert(offsetof(VoodooDoll, pinSounds) == 0x3e8, "VoodooDoll.pinSounds");
+static_assert(offsetof(VoodooDoll, allPins) == 0x3f0, "VoodooDoll.allPins");
+static_assert(offsetof(VoodooDoll, allRigids) == 0x3f8, "VoodooDoll.allRigids");
+static_assert(offsetof(VoodooDoll, jointColliders) == 0x400, "VoodooDoll.jointColliders");
+static_assert(offsetof(VoodooDoll, field_408) == 0x408, "VoodooDoll.field_408");
+static_assert(offsetof(VoodooDoll, huntCount) == 0x410, "VoodooDoll.huntCount");
 
 }  // namespace pha::game

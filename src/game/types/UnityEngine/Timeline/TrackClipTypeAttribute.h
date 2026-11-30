@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) UnityEngine_Timeline_TrackClipTypeAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_Type* inspectedType;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_TrackClipTypeAttribute : ::pha::game::System_Attribute {
+    Il2CppObject* inspectedType;  // 0x10
     bool allowAutoCreate;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.TrackClipTypeAttribute");
+        return klass;
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_TrackClipTypeAttribute) == 0x20, "sizeof(UnityEngine_Timeline_TrackClipTypeAttribute)");
+static_assert(offsetof(UnityEngine_Timeline_TrackClipTypeAttribute, inspectedType) == 0x10, "UnityEngine_Timeline_TrackClipTypeAttribute.inspectedType");
+static_assert(offsetof(UnityEngine_Timeline_TrackClipTypeAttribute, allowAutoCreate) == 0x18, "UnityEngine_Timeline_TrackClipTypeAttribute.allowAutoCreate");
 
 }  // namespace pha::game

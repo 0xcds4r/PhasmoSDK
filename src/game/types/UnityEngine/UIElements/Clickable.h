@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,228 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_EventBase_;
-struct UnityEngine_UIElements_IVisualElementScheduledItem;
-
-struct alignas(8) UnityEngine_UIElements_Clickable : ::pha::game::UnityEngine_UIElements_PointerManipulator {
-    ::pha::game::System_Action_EventBase_* clickedWithEventInfo;  // 0x38
-    ::pha::game::System_Action* clicked;  // 0x40
-    int64_t m_Delay;  // 0x48
-    int64_t m_Interval;  // 0x50
-    bool _active_k__BackingField;  // 0x58
-    uint8_t _pad_0x59[0x3];
-    ::pha::unity::Vector2 _lastMousePosition_k__BackingField;  // 0x5c
-    int32_t m_ActivePointerId;  // 0x64
-    bool m_AcceptClicksIfDisabled;  // 0x68
-    uint8_t _pad_0x69[0x7];
-    ::pha::game::UnityEngine_UIElements_IVisualElementScheduledItem* m_Repeater;  // 0x70
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Clickable : ::pha::game::UnityEngine_UIElements_PointerManipulator {
+    Il2CppObject* clickedWithEventInfo;  // 0x28
+    Il2CppObject* clicked;  // 0x30
+    int64_t m_Delay;  // 0x38
+    int64_t m_Interval;  // 0x40
+    uint8_t _pad_0x48[0xc];
+    int32_t m_ActivePointerId;  // 0x54
+    bool m_AcceptClicksIfDisabled;  // 0x58
+    uint8_t _pad_0x59[0x7];
+    Il2CppObject* m_Repeater;  // 0x60
+    Il2CppObject* m_PendingActivePseudoStateReset;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Clickable");
+        return klass;
+    }
+    void add_clickedWithEventInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_clickedWithEventInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_clickedWithEventInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_clickedWithEventInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_clicked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_clicked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_clicked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_clicked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_active() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_active", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_active(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_active", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_lastMousePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastMousePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lastMousePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lastMousePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_acceptClicksIfDisabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_acceptClicksIfDisabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_acceptClicksIfDisabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_acceptClicksIfDisabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_invokePolicy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_invokePolicy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnTimer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTimer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsRepeatable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRepeatable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RegisterCallbacksOnTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCallbacksOnTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterCallbacksFromTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterCallbacksFromTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerCancel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerCancel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerCaptureOut(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerCaptureOut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ContainsPointer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsPointer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Invoke(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SimulateSingleClick(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SimulateSingleClick", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ResetActivePseudoState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetActivePseudoState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessDownEvent(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessDownEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ProcessMoveEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMoveEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ProcessUpEvent(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessUpEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ProcessCancelEvent(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessCancelEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Clickable) == 0x78, "sizeof(UnityEngine_UIElements_Clickable)");
+static_assert(offsetof(UnityEngine_UIElements_Clickable, clickedWithEventInfo) == 0x28, "UnityEngine_UIElements_Clickable.clickedWithEventInfo");
+static_assert(offsetof(UnityEngine_UIElements_Clickable, clicked) == 0x30, "UnityEngine_UIElements_Clickable.clicked");
+static_assert(offsetof(UnityEngine_UIElements_Clickable, m_Delay) == 0x38, "UnityEngine_UIElements_Clickable.m_Delay");
+static_assert(offsetof(UnityEngine_UIElements_Clickable, m_Interval) == 0x40, "UnityEngine_UIElements_Clickable.m_Interval");
+static_assert(offsetof(UnityEngine_UIElements_Clickable, m_ActivePointerId) == 0x54, "UnityEngine_UIElements_Clickable.m_ActivePointerId");
+static_assert(offsetof(UnityEngine_UIElements_Clickable, m_AcceptClicksIfDisabled) == 0x58, "UnityEngine_UIElements_Clickable.m_AcceptClicksIfDisabled");
+static_assert(offsetof(UnityEngine_UIElements_Clickable, m_Repeater) == 0x60, "UnityEngine_UIElements_Clickable.m_Repeater");
+static_assert(offsetof(UnityEngine_UIElements_Clickable, m_PendingActivePseudoStateReset) == 0x68, "UnityEngine_UIElements_Clickable.m_PendingActivePseudoStateReset");
 
 }  // namespace pha::game

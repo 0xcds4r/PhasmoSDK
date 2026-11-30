@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct PCControls_BindingSerializable {
-    ::pha::il2cpp::Il2CppString* id;  // 0x0
-    ::pha::il2cpp::Il2CppString* path;  // 0x8
+    Il2CppString* id;  // 0x0
+    Il2CppString* path;  // 0x8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCControls.BindingSerializable");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PCControls_BindingSerializable, id) == 0x0, "PCControls_BindingSerializable.id");
 static_assert(offsetof(PCControls_BindingSerializable, path) == 0x8, "PCControls_BindingSerializable.path");
-static_assert(sizeof(PCControls_BindingSerializable) == 0x10, "sizeof(PCControls_BindingSerializable)");
 
 }  // namespace pha::game

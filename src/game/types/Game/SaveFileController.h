@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,69 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ISaveFileProvider;
-
+#pragma pack(push, 1)
 struct SaveFileController : ::pha::unity::MonoBehaviour {
-    bool isCreatingBackup;  // 0x20
-    uint8_t _pad_0x21[0x1];
-    bool HasFailedLoading;  // 0x22
+    bool field_20;  // 0x20
+    bool field_21;  // 0x21
+    bool field_22;  // 0x22
     uint8_t _pad_0x23[0x5];
-    ::pha::game::ISaveFileProvider* m_saveFileProvider;  // 0x28
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SaveFileController");
         return klass;
-    }
-    static ::pha::game::SaveFileController* GetStatic_m_instance() {
-        return StaticClass().GetStaticField<::pha::game::SaveFileController*>("m_instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Initialize() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* RepairSaveData() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RepairSaveData", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* HandleBackup(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HandleBackup", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    Il2CppObject* RepairPlayerPrefsData() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RepairPlayerPrefsData", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void ResetSave() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetSave", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CreateNewSaveFileAndData(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateNewSaveFileAndData", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     Il2CppObject* CreateBackup() {
         static const il2cpp::Method method = StaticClass().GetMethod("CreateBackup", 0);
@@ -98,34 +47,6 @@ struct SaveFileController : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    Il2CppObject* RevertToCloudBackup() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RevertToCloudBackup", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void CheckForUpgrades() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckForUpgrades", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* SaveCacheFile() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SaveCacheFile", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void SaveGameState() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SaveGameState", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void LoadGameState() {
         static const il2cpp::Method method = StaticClass().GetMethod("LoadGameState", 0);
         if (!method) {
@@ -133,19 +54,61 @@ struct SaveFileController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnGameStateLoadComplete(uint8_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnGameStateLoadComplete", 1);
+    void RequestSaveImageFile(uint8_t a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestSaveImageFile", 4);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1, a2, a3);
     }
-    void OnGameStateLoadFailed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnGameStateLoadFailed", 0);
+    void ResetSave() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetSave", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
+    }
+    Il2CppObject* RevertToCloudBackup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RevertToCloudBackup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsUsingUGSBackup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUsingUGSBackup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RequestLoadImageFile(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestLoadImageFile", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static ::pha::game::SaveFileController* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::SaveFileController*>();
     }
     void SaveGameSettings() {
         static const il2cpp::Method method = StaticClass().GetMethod("SaveGameSettings", 0);
@@ -161,25 +124,20 @@ struct SaveFileController : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this);
     }
-    bool get_IsUsingUGSBackup() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUsingUGSBackup", 0);
+    Il2CppObject* SaveCacheFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveCacheFile", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<bool>(this);
-    }
-    static ::pha::game::SaveFileController* get_Instance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<::pha::game::SaveFileController*>();
+        return method.Invoke<Il2CppObject*>(this);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(SaveFileController, isCreatingBackup) == 0x20, "SaveFileController.isCreatingBackup");
-static_assert(offsetof(SaveFileController, HasFailedLoading) == 0x22, "SaveFileController.HasFailedLoading");
-static_assert(offsetof(SaveFileController, m_saveFileProvider) == 0x28, "SaveFileController.m_saveFileProvider");
-static_assert(sizeof(SaveFileController) == 0x30, "sizeof(SaveFileController)");
+static_assert(offsetof(SaveFileController, field_20) == 0x20, "SaveFileController.field_20");
+static_assert(offsetof(SaveFileController, field_21) == 0x21, "SaveFileController.field_21");
+static_assert(offsetof(SaveFileController, field_22) == 0x22, "SaveFileController.field_22");
+static_assert(offsetof(SaveFileController, field_28) == 0x28, "SaveFileController.field_28");
+static_assert(offsetof(SaveFileController, field_30) == 0x30, "SaveFileController.field_30");
 
 }  // namespace pha::game

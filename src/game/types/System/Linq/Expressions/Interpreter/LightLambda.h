@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_Interpreter_Interpreter;
-struct System_Linq_Expressions_Interpreter_LightDelegateCreator;
-struct System_Runtime_CompilerServices_IStrongBox;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_LightLambda : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Runtime_CompilerServices_IStrongBox*>* _closure;  // 0x10
-    ::pha::game::System_Linq_Expressions_Interpreter_Interpreter* _interpreter;  // 0x18
-    ::pha::game::System_Linq_Expressions_Interpreter_LightDelegateCreator* _delegateCreator;  // 0x20
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_LightLambda : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _closure;  // 0x10
+    Il2CppObject* _interpreter;  // 0x18
+    Il2CppObject* _delegateCreator;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.LightLambda");
+        return klass;
+    }
+    void RunVoid0() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunVoid0", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* MakeRunVoid0(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeRunVoid0", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppString* get_DebugView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DebugView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* GetRunDelegateCtor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRunDelegateCtor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* MakeRunDelegateCtor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeRunDelegateCtor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* CreateCustomDelegate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCustomDelegate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* MakeDelegate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeDelegate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* MakeFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Run(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* RunVoid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunVoid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_LightLambda) == 0x28, "sizeof(System_Linq_Expressions_Interpreter_LightLambda)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LightLambda, _closure) == 0x10, "System_Linq_Expressions_Interpreter_LightLambda._closure");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LightLambda, _interpreter) == 0x18, "System_Linq_Expressions_Interpreter_LightLambda._interpreter");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LightLambda, _delegateCreator) == 0x20, "System_Linq_Expressions_Interpreter_LightLambda._delegateCreator");
 
 }  // namespace pha::game

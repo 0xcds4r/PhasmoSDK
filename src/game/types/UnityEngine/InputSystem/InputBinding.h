@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,345 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_InputBinding {
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x0
-    ::pha::il2cpp::Il2CppString* m_Id;  // 0x8
-    ::pha::il2cpp::Il2CppString* m_Path;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_Interactions;  // 0x18
-    ::pha::il2cpp::Il2CppString* m_Processors;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_Groups;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_Action;  // 0x30
-    int32_t m_Flags;  // 0x38
+    Il2CppString* m_Name;  // 0x0
+    Il2CppString* m_Id;  // 0x8
+    Il2CppString* m_Path;  // 0x10
+    Il2CppString* m_Interactions;  // 0x18
+    Il2CppString* m_Processors;  // 0x20
+    Il2CppString* m_Groups;  // 0x28
+    Il2CppString* m_Action;  // 0x30
+    ::pha::game::InputBinding_Flags m_Flags;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::il2cpp::Il2CppString* m_OverridePath;  // 0x40
-    ::pha::il2cpp::Il2CppString* m_OverrideInteractions;  // 0x48
-    ::pha::il2cpp::Il2CppString* m_OverrideProcessors;  // 0x50
+    Il2CppString* m_OverridePath;  // 0x40
+    Il2CppString* m_OverrideInteractions;  // 0x48
+    Il2CppString* m_OverrideProcessors;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputBinding");
+        return klass;
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_id(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_id", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_path() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_path", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_path(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_path", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_overridePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overridePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_overridePath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overridePath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_interactions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_interactions(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_overrideInteractions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overrideInteractions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_overrideInteractions(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideInteractions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_processors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_processors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_processors(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_processors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_overrideProcessors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overrideProcessors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_overrideProcessors(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideProcessors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_groups() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_groups", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_groups(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_groups", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_action() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_action", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_action(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_action", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isComposite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isComposite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isComposite(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isComposite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isPartOfComposite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPartOfComposite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isPartOfComposite(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isPartOfComposite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasOverrides() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasOverrides", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* GetNameOfComposite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameOfComposite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void GenerateId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateId", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveOverrides() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveOverrides", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* MaskByGroup(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaskByGroup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* MaskByGroups(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaskByGroups", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppString* get_effectivePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_effectivePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_effectiveInteractions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_effectiveInteractions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_effectiveProcessors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_effectiveProcessors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_isEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToDisplayString(::pha::game::InputBinding_DisplayStringOptions a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDisplayString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* ToDisplayString(Il2CppString* a0, Il2CppString* a1, ::pha::game::InputBinding_DisplayStringOptions a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDisplayString", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3);
+    }
+    bool TriggersAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggersAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Matches(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Matches", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Matches(Il2CppObject* a0, ::pha::game::InputBinding_MatchOptions a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Matches", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputBinding) == 0x58, "sizeof(UnityEngine_InputSystem_InputBinding)");
+static_assert(offsetof(UnityEngine_InputSystem_InputBinding, m_Name) == 0x0, "UnityEngine_InputSystem_InputBinding.m_Name");
+static_assert(offsetof(UnityEngine_InputSystem_InputBinding, m_Id) == 0x8, "UnityEngine_InputSystem_InputBinding.m_Id");
+static_assert(offsetof(UnityEngine_InputSystem_InputBinding, m_Path) == 0x10, "UnityEngine_InputSystem_InputBinding.m_Path");
+static_assert(offsetof(UnityEngine_InputSystem_InputBinding, m_Interactions) == 0x18, "UnityEngine_InputSystem_InputBinding.m_Interactions");
+static_assert(offsetof(UnityEngine_InputSystem_InputBinding, m_Processors) == 0x20, "UnityEngine_InputSystem_InputBinding.m_Processors");
+static_assert(offsetof(UnityEngine_InputSystem_InputBinding, m_Groups) == 0x28, "UnityEngine_InputSystem_InputBinding.m_Groups");
+static_assert(offsetof(UnityEngine_InputSystem_InputBinding, m_Action) == 0x30, "UnityEngine_InputSystem_InputBinding.m_Action");
+static_assert(offsetof(UnityEngine_InputSystem_InputBinding, m_Flags) == 0x38, "UnityEngine_InputSystem_InputBinding.m_Flags");
+static_assert(offsetof(UnityEngine_InputSystem_InputBinding, m_OverridePath) == 0x40, "UnityEngine_InputSystem_InputBinding.m_OverridePath");
+static_assert(offsetof(UnityEngine_InputSystem_InputBinding, m_OverrideInteractions) == 0x48, "UnityEngine_InputSystem_InputBinding.m_OverrideInteractions");
+static_assert(offsetof(UnityEngine_InputSystem_InputBinding, m_OverrideProcessors) == 0x50, "UnityEngine_InputSystem_InputBinding.m_OverrideProcessors");
 
 }  // namespace pha::game

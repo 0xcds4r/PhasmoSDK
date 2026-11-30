@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/CompositionLayer/XrCompositionLayerFlags.h"
-#include "game/types/VIVE/OpenXR/CompositionLayer/XrSwapchainSubImage.h"
-#include "game/types/VIVE/OpenXR/XrPosef.h"
-#include "game/types/VIVE/OpenXR/XrSpace.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,21 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR {
-    int32_t type;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    intptr_t next;  // 0x8
-    ::pha::game::VIVE_OpenXR_CompositionLayer_XrCompositionLayerFlags layerFlags;  // 0x10
-    ::pha::game::VIVE_OpenXR_XrSpace space;  // 0x18
-    int32_t eyeVisibility;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::VIVE_OpenXR_CompositionLayer_XrSwapchainSubImage subImage;  // 0x28
-    ::pha::game::VIVE_OpenXR_XrPosef pose;  // 0x48
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* next;  // 0x8
+    Il2CppObject* layerFlags;  // 0x10
+    Il2CppObject* space;  // 0x18
+    Il2CppObject* eyeVisibility;  // 0x20
+    Il2CppObject* subImage;  // 0x28
+    uint8_t _pad_0x30[0x18];
+    Il2CppObject* pose;  // 0x48
+    uint8_t _pad_0x50[0x14];
     float radius;  // 0x64
     float centralAngle;  // 0x68
     float aspectRatio;  // 0x6c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.CompositionLayer.XrCompositionLayerCylinderKHR");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR) == 0x70, "sizeof(VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR)");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR, type) == 0x0, "VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR.type");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR, next) == 0x8, "VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR.next");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR, layerFlags) == 0x10, "VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR.layerFlags");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR, space) == 0x18, "VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR.space");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR, eyeVisibility) == 0x20, "VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR.eyeVisibility");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR, subImage) == 0x28, "VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR.subImage");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR, pose) == 0x48, "VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR.pose");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR, radius) == 0x64, "VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR.radius");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR, centralAngle) == 0x68, "VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR.centralAngle");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR, aspectRatio) == 0x6c, "VIVE_OpenXR_CompositionLayer_XrCompositionLayerCylinderKHR.aspectRatio");
 
 }  // namespace pha::game

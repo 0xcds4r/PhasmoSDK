@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
+struct Stream;
 
-struct alignas(8) System_Net_ContentDecodeStream : ::pha::game::System_Net_WebReadStream {
-    ::pha::game::System_IO_Stream* _OriginalInnerStream_k__BackingField;  // 0x40
+#pragma pack(push, 1)
+struct System_Net_ContentDecodeStream : ::pha::game::System_Net_WebReadStream {
+    ::pha::game::Stream* _OriginalInnerStream_k__BackingField;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.ContentDecodeStream");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, ::pha::game::Stream* a1, ::pha::game::ContentDecodeStream_Mode a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    ::pha::game::Stream* get_OriginalInnerStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OriginalInnerStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    Il2CppObject* ProcessReadAsync(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessReadAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* FinishReading(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishReading", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_ContentDecodeStream) == 0x48, "sizeof(System_Net_ContentDecodeStream)");
+
 
 }  // namespace pha::game

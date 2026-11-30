@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,141 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_PathInternal : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IO_PathInternal : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.PathInternal");
+        return klass;
+    }
+    static bool IsValidDriveChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidDriveChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool EndsWithPeriodOrSpace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndsWithPeriodOrSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* EnsureExtendedPrefixIfNeeded(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureExtendedPrefixIfNeeded", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* EnsureExtendedPrefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureExtendedPrefix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool IsDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDevice", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsDeviceUNC(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDeviceUNC", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsExtended(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsExtended", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t GetRootLength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRootLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool IsDirectorySeparator(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDirectorySeparator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool EndsInDirectorySeparator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndsInDirectorySeparator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool StartsWithDirectorySeparator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartsWithDirectorySeparator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* EnsureTrailingSeparator(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureTrailingSeparator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* TrimEndingDirectorySeparator(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TrimEndingDirectorySeparator", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool IsRoot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRoot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* get_StringComparison() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StringComparison", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_IsCaseSensitive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCaseSensitive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool GetIsCaseSensitive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIsCaseSensitive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool IsPartiallyQualified(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPartiallyQualified", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_PathInternal) == 0x10, "sizeof(System_IO_PathInternal)");
+
 
 }  // namespace pha::game

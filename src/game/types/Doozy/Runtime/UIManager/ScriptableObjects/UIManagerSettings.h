@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Common/ScriptableObjects_SingletonRuntimeScriptableObject_UIManagerSettings_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_UIManager_ScriptableObjects_UIManagerSettings : ::pha::game::Doozy_Runtime_Common_ScriptableObjects_SingletonRuntimeScriptableObject_UIManagerSettings_ {
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_ScriptableObjects_UIManagerSettings : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
     bool DebugMode;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.ScriptableObjects.UIManagerSettings");
+        return klass;
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_ScriptableObjects_UIManagerSettings) == 0x20, "sizeof(Doozy_Runtime_UIManager_ScriptableObjects_UIManagerSettings)");
+static_assert(offsetof(Doozy_Runtime_UIManager_ScriptableObjects_UIManagerSettings, DebugMode) == 0x18, "Doozy_Runtime_UIManager_ScriptableObjects_UIManagerSettings.DebugMode");
 
 }  // namespace pha::game

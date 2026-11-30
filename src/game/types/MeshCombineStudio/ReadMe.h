@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MeshCombineStudio_ReadMe : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct MeshCombineStudio_ReadMe : ::pha::unity::MonoBehaviour {
     bool buttonEdit;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::il2cpp::Il2CppString* readme;  // 0x28
+    Il2CppString* readme;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.ReadMe");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_ReadMe) == 0x30, "sizeof(MeshCombineStudio_ReadMe)");
+static_assert(offsetof(MeshCombineStudio_ReadMe, buttonEdit) == 0x20, "MeshCombineStudio_ReadMe.buttonEdit");
+static_assert(offsetof(MeshCombineStudio_ReadMe, readme) == 0x28, "MeshCombineStudio_ReadMe.readme");
 
 }  // namespace pha::game

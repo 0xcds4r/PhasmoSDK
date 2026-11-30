@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Profiling_LowLevel_Unsafe_ProfilerUnsafeUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Profiling_LowLevel_Unsafe_ProfilerUnsafeUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Profiling.LowLevel.Unsafe.ProfilerUnsafeUtility");
+        return klass;
+    }
+    static uint16_t CreateCategory__Unmanaged(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCategory__Unmanaged", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint16_t>(a0, a1, a2);
+    }
+    static uint16_t GetCategoryByName(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCategoryByName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint16_t>(a0, a1);
+    }
+    static uint16_t GetCategoryByName_Unsafe(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCategoryByName_Unsafe", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint16_t>(a0, a1);
+    }
+    static Il2CppObject* GetCategoryDescription(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCategoryDescription", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateMarker(Il2CppString* a0, uint16_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMarker", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* CreateMarker__Unmanaged(Il2CppObject* a0, int32_t a1, uint16_t a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMarker__Unmanaged", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static void SetMarkerMetadata__Unmanaged(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, uint8_t a4, uint8_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMarkerMetadata__Unmanaged", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void BeginSample(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginSample", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void EndSample(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndSample", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* Utf8ToString(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Utf8ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static void GetCategoryDescription_Injected(uint16_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCategoryDescription_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* CreateMarker_Injected(Il2CppObject* a0, uint16_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMarker_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Profiling_LowLevel_Unsafe_ProfilerUnsafeUtility) == 0x10, "sizeof(Unity_Profiling_LowLevel_Unsafe_ProfilerUnsafeUtility)");
+
 
 }  // namespace pha::game

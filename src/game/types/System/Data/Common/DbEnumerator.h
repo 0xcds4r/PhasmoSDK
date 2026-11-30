@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyDescriptorCollection;
-struct System_Data_Common_DbDataRecord;
-struct System_Data_Common_SchemaInfo;
-struct System_Data_IDataReader;
-struct System_Data_ProviderBase_FieldNameLookup;
-
-struct alignas(8) System_Data_Common_DbEnumerator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_IDataReader* _reader;  // 0x10
-    ::pha::game::System_Data_Common_DbDataRecord* _current;  // 0x18
-    Il2CppArray<::pha::game::System_Data_Common_SchemaInfo*>* _schemaInfo;  // 0x20
-    ::pha::game::System_ComponentModel_PropertyDescriptorCollection* _descriptors;  // 0x28
-    ::pha::game::System_Data_ProviderBase_FieldNameLookup* _fieldNameLookup;  // 0x30
+#pragma pack(push, 1)
+struct System_Data_Common_DbEnumerator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _reader;  // 0x10
+    Il2CppObject* _current;  // 0x18
+    Il2CppObject* _schemaInfo;  // 0x20
+    Il2CppObject* _descriptors;  // 0x28
+    Il2CppObject* _fieldNameLookup;  // 0x30
     bool _closeReader;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.DbEnumerator");
+        return klass;
+    }
+    Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BuildSchemaInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSchemaInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_DbEnumerator) == 0x40, "sizeof(System_Data_Common_DbEnumerator)");
+static_assert(offsetof(System_Data_Common_DbEnumerator, _reader) == 0x10, "System_Data_Common_DbEnumerator._reader");
+static_assert(offsetof(System_Data_Common_DbEnumerator, _current) == 0x18, "System_Data_Common_DbEnumerator._current");
+static_assert(offsetof(System_Data_Common_DbEnumerator, _schemaInfo) == 0x20, "System_Data_Common_DbEnumerator._schemaInfo");
+static_assert(offsetof(System_Data_Common_DbEnumerator, _descriptors) == 0x28, "System_Data_Common_DbEnumerator._descriptors");
+static_assert(offsetof(System_Data_Common_DbEnumerator, _fieldNameLookup) == 0x30, "System_Data_Common_DbEnumerator._fieldNameLookup");
+static_assert(offsetof(System_Data_Common_DbEnumerator, _closeReader) == 0x38, "System_Data_Common_DbEnumerator._closeReader");
 
 }  // namespace pha::game

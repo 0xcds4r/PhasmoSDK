@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_MeshRenderer;
-
-struct alignas(8) MeshCombineStudio_LightmapSettings : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_MeshRenderer* mr;  // 0x20
+#pragma pack(push, 1)
+struct MeshCombineStudio_LightmapSettings : ::pha::unity::MonoBehaviour {
+    Il2CppObject* mr;  // 0x20
     int32_t lightmapIndex;  // 0x28
     bool setLightmapScaleOffset;  // 0x2c
     uint8_t _pad_0x2d[0x3];
-    ::pha::unity::Vector4 lightmapScaleOffset;  // 0x30
+    Il2CppObject* lightmapScaleOffset;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.LightmapSettings");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_LightmapSettings) == 0x40, "sizeof(MeshCombineStudio_LightmapSettings)");
+static_assert(offsetof(MeshCombineStudio_LightmapSettings, mr) == 0x20, "MeshCombineStudio_LightmapSettings.mr");
+static_assert(offsetof(MeshCombineStudio_LightmapSettings, lightmapIndex) == 0x28, "MeshCombineStudio_LightmapSettings.lightmapIndex");
+static_assert(offsetof(MeshCombineStudio_LightmapSettings, setLightmapScaleOffset) == 0x2c, "MeshCombineStudio_LightmapSettings.setLightmapScaleOffset");
+static_assert(offsetof(MeshCombineStudio_LightmapSettings, lightmapScaleOffset) == 0x30, "MeshCombineStudio_LightmapSettings.lightmapScaleOffset");
 
 }  // namespace pha::game

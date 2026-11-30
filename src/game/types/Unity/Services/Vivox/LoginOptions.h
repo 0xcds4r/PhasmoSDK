@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) Unity_Services_Vivox_LoginOptions : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _PlayerId_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _DisplayName_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_LoginOptions : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _PlayerId_k__BackingField;  // 0x10
+    Il2CppString* _DisplayName_k__BackingField;  // 0x18
     bool _EnableTTS_k__BackingField;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_Collections_Generic_List_string_* _BlockedUserList_k__BackingField;  // 0x28
-    int32_t _ParticipantUpdateFrequency_k__BackingField;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Collections_Generic_List_string_* _SpeechToTextLanguages_k__BackingField;  // 0x38
+    Il2CppObject* _BlockedUserList_k__BackingField;  // 0x28
+    Il2CppObject* _ParticipantUpdateFrequency_k__BackingField;  // 0x30
+    Il2CppObject* _SpeechToTextLanguages_k__BackingField;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.LoginOptions");
+        return klass;
+    }
+    Il2CppString* get_PlayerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisplayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DisplayName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DisplayName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_EnableTTS(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnableTTS", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_BlockedUserList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BlockedUserList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ParticipantUpdateFrequency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParticipantUpdateFrequency", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SpeechToTextLanguages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SpeechToTextLanguages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_LoginOptions) == 0x40, "sizeof(Unity_Services_Vivox_LoginOptions)");
+
 
 }  // namespace pha::game

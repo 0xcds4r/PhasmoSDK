@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,409 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager_InputDeviceMonitor;
-struct UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager_TrackedDeviceMonitor;
+struct XRInputModalityManager_InputDeviceMonitor;
+struct XRInputModalityManager_TrackedDeviceMonitor;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* m_LeftHand;  // 0x20
-    ::pha::unity::GameObject* m_RightHand;  // 0x28
-    ::pha::unity::GameObject* m_LeftController;  // 0x30
-    ::pha::unity::GameObject* m_RightController;  // 0x38
-    ::pha::game::UnityEngine_Events_UnityEvent* m_TrackedHandModeStarted;  // 0x40
-    ::pha::game::UnityEngine_Events_UnityEvent* m_TrackedHandModeEnded;  // 0x48
-    ::pha::game::UnityEngine_Events_UnityEvent* m_MotionControllerModeStarted;  // 0x50
-    ::pha::game::UnityEngine_Events_UnityEvent* m_MotionControllerModeEnded;  // 0x58
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager_TrackedDeviceMonitor* m_TrackedDeviceMonitor;  // 0x60
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager_InputDeviceMonitor* m_InputDeviceMonitor;  // 0x68
-    int32_t m_LeftInputMode;  // 0x70
-    int32_t m_RightInputMode;  // 0x74
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_LeftHand;  // 0x20
+    Il2CppObject* m_RightHand;  // 0x28
+    Il2CppObject* m_LeftController;  // 0x30
+    Il2CppObject* m_RightController;  // 0x38
+    Il2CppObject* m_TrackedHandModeStarted;  // 0x40
+    Il2CppObject* m_TrackedHandModeEnded;  // 0x48
+    Il2CppObject* m_MotionControllerModeStarted;  // 0x50
+    Il2CppObject* m_MotionControllerModeEnded;  // 0x58
+    ::pha::game::XRInputModalityManager_TrackedDeviceMonitor* m_TrackedDeviceMonitor;  // 0x60
+    ::pha::game::XRInputModalityManager_InputDeviceMonitor* m_InputDeviceMonitor;  // 0x68
+    ::pha::game::XRInputModalityManager_InputMode m_LeftInputMode;  // 0x70
+    ::pha::game::XRInputModalityManager_InputMode m_RightInputMode;  // 0x74
+    Il2CppObject* leftInputModeChanged;  // 0x78
+    Il2CppObject* rightInputModeChanged;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.XRInputModalityManager");
+        return klass;
+    }
+    Il2CppObject* get_leftHand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftHand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftHand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftHand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightHand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightHand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightHand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightHand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_leftController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftController", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightController", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackedHandModeStarted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackedHandModeStarted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackedHandModeStarted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackedHandModeStarted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackedHandModeEnded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackedHandModeEnded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackedHandModeEnded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackedHandModeEnded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_motionControllerModeStarted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_motionControllerModeStarted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_motionControllerModeStarted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_motionControllerModeStarted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_motionControllerModeEnded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_motionControllerModeEnded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_motionControllerModeEnded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_motionControllerModeEnded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_currentInputMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentInputMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    ::pha::game::XRInputModalityManager_InputMode get_leftInputMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftInputMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRInputModalityManager_InputMode>(this);
+    }
+    ::pha::game::XRInputModalityManager_InputMode get_rightInputMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightInputMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRInputModalityManager_InputMode>(this);
+    }
+    void add_leftInputModeChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_leftInputModeChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_leftInputModeChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_leftInputModeChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_rightInputModeChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_rightInputModeChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_rightInputModeChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_rightInputModeChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_activeModalityManagers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeModalityManagers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void add_activeModalityManagersChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_activeModalityManagersChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_activeModalityManagersChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_activeModalityManagersChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SubscribeHandSubsystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubscribeHandSubsystem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnsubscribeHandSubsystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsubscribeHandSubsystem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LogMissingHandSubsystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogMissingHandSubsystem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLeftMode(::pha::game::XRInputModalityManager_InputMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLeftMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetRightMode(::pha::game::XRInputModalityManager_InputMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRightMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnModeChanged(::pha::game::XRInputModalityManager_InputMode a0, ::pha::game::XRInputModalityManager_InputMode a1, ::pha::game::XRInputModalityManager_InputMode a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnModeChanged", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void SafeSetActive(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SafeSetActive", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    bool GetLeftHandIsTracked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLeftHandIsTracked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool GetRightHandIsTracked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRightHandIsTracked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdateLeftMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLeftMode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateRightMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRightMode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateLeftMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLeftMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateRightMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRightMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool TryGetControllerDevice(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetControllerDevice", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool ShouldIgnoreXRControllerType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldIgnoreXRControllerType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsHandInteractionXRControllerType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHandInteractionXRControllerType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void OnDeviceChange(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeviceChange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDeviceConnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeviceConnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeviceDisconnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeviceDisconnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeviceConfigChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeviceConfigChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void ResetStaticsOnLoad() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetStaticsOnLoad", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager) == 0x78, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, m_LeftHand) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.m_LeftHand");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, m_RightHand) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.m_RightHand");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, m_LeftController) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.m_LeftController");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, m_RightController) == 0x38, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.m_RightController");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, m_TrackedHandModeStarted) == 0x40, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.m_TrackedHandModeStarted");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, m_TrackedHandModeEnded) == 0x48, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.m_TrackedHandModeEnded");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, m_MotionControllerModeStarted) == 0x50, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.m_MotionControllerModeStarted");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, m_MotionControllerModeEnded) == 0x58, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.m_MotionControllerModeEnded");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, m_TrackedDeviceMonitor) == 0x60, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.m_TrackedDeviceMonitor");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, m_InputDeviceMonitor) == 0x68, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.m_InputDeviceMonitor");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, m_LeftInputMode) == 0x70, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.m_LeftInputMode");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, m_RightInputMode) == 0x74, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.m_RightInputMode");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, leftInputModeChanged) == 0x78, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.leftInputModeChanged");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager, rightInputModeChanged) == 0x80, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRInputModalityManager.rightInputModeChanged");
 
 }  // namespace pha::game

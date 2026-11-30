@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Unity_UnityTls : ::pha::il2cpp::Il2CppObject {
-};
+struct UnityTls_unitytls_interface_struct;
 
-static_assert(sizeof(Mono_Unity_UnityTls) == 0x10, "sizeof(Mono_Unity_UnityTls)");
+#pragma pack(push, 1)
+struct Mono_Unity_UnityTls : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Unity.UnityTls");
+        return klass;
+    }
+    static Il2CppObject* GetUnityTlsInterface() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnityTlsInterface", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_IsSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static ::pha::game::UnityTls_unitytls_interface_struct* get_NativeInterface() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NativeInterface", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityTls_unitytls_interface_struct*>();
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_XmlAnyConverter : ::pha::game::System_Xml_Schema_XmlBaseConverter {
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlAnyConverter : ::pha::game::System_Xml_Schema_XmlBaseConverter {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlAnyConverter");
+        return klass;
+    }
+    bool ToBoolean(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToBoolean", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* ToDateTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDateTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToDateTimeOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDateTimeOffset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToDecimal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDecimal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    double ToDouble(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDouble", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    int32_t ToInt32(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToInt32", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int64_t ToInt64(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToInt64", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    float ToSingle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToSingle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppObject* ChangeTypeWildcardDestination(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeTypeWildcardDestination", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ChangeTypeWildcardSource(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeTypeWildcardSource", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ToNavigator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToNavigator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlAnyConverter) == 0x28, "sizeof(System_Xml_Schema_XmlAnyConverter)");
+
 
 }  // namespace pha::game

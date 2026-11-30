@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_ZipGenericExtraField : ::pha::il2cpp::Il2CppObject {
-    uint16_t _tag;  // 0x10
-    uint16_t _size;  // 0x12
-    uint8_t _pad_0x14[0x4];
-    Il2CppArray<uint8_t>* _data;  // 0x18
-};
+struct Stream;
 
-static_assert(sizeof(System_IO_Compression_ZipGenericExtraField) == 0x20, "sizeof(System_IO_Compression_ZipGenericExtraField)");
+#pragma pack(push, 1)
+struct System_IO_Compression_ZipGenericExtraField {
+    uint16_t _tag;  // 0x0
+    uint16_t _size;  // 0x2
+    uint8_t _pad_0x4[0x4];
+    uint8_t _data;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.ZipGenericExtraField");
+        return klass;
+    }
+    uint16_t get_Tag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Tag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint16_t>(this);
+    }
+    uint16_t get_Size() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Size", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint16_t>(this);
+    }
+    uint8_t get_Data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void WriteBlock(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBlock", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool TryReadBlock(Il2CppObject* a0, int64_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadBlock", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppObject* ParseExtraField(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseExtraField", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t TotalSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TotalSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void WriteAllBlocks(Il2CppObject* a0, ::pha::game::Stream* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAllBlocks", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    uint8_t _tail_0x9[0x1];
+};
+#pragma pack(pop)
+
+static_assert(offsetof(System_IO_Compression_ZipGenericExtraField, _tag) == 0x0, "System_IO_Compression_ZipGenericExtraField._tag");
+static_assert(offsetof(System_IO_Compression_ZipGenericExtraField, _size) == 0x2, "System_IO_Compression_ZipGenericExtraField._size");
+static_assert(offsetof(System_IO_Compression_ZipGenericExtraField, _data) == 0x8, "System_IO_Compression_ZipGenericExtraField._data");
 
 }  // namespace pha::game

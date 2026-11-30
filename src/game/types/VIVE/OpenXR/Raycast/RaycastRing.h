@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,25 +30,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Mesh;
-struct UnityEngine_MeshFilter;
-struct UnityEngine_MeshRenderer;
-
-struct alignas(8) VIVE_OpenXR_Raycast_RaycastRing : ::pha::game::VIVE_OpenXR_Raycast_RaycastImpl {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Raycast_RaycastRing : ::pha::game::VIVE_OpenXR_Raycast_RaycastImpl {
     float m_PointerRingWidth;  // 0x120
     float m_PointerCircleRadius;  // 0x124
     float m_PointerDistance;  // 0x128
-    ::pha::unity::Vector3 ringOffset;  // 0x12c
-    ::pha::unity::Vector3 ringFrameOffset;  // 0x138
-    ::pha::unity::Vector3 ringWorldPosition;  // 0x144
-    ::pha::unity::Color m_PointerColor;  // 0x150
-    ::pha::unity::Color m_ProgressColor;  // 0x160
-    ::pha::game::UnityEngine_Mesh* m_Mesh;  // 0x170
-    ::pha::game::UnityEngine_Material* m_PointerMaterial;  // 0x178
-    ::pha::game::UnityEngine_Material* pointerMaterialInstance;  // 0x180
-    ::pha::game::UnityEngine_MeshFilter* m_MeshFilter;  // 0x188
-    ::pha::game::UnityEngine_MeshRenderer* m_MeshRenderer;  // 0x190
+    Il2CppObject* ringOffset;  // 0x12c
+    uint8_t _pad_0x134[0x4];
+    Il2CppObject* ringFrameOffset;  // 0x138
+    uint8_t _pad_0x140[0x4];
+    Il2CppObject* ringWorldPosition;  // 0x144
+    uint8_t _pad_0x14c[0x4];
+    Il2CppObject* m_PointerColor;  // 0x150
+    uint8_t _pad_0x158[0x8];
+    Il2CppObject* m_ProgressColor;  // 0x160
+    uint8_t _pad_0x168[0x8];
+    Il2CppObject* m_Mesh;  // 0x170
+    Il2CppObject* m_PointerMaterial;  // 0x178
+    Il2CppObject* pointerMaterialInstance;  // 0x180
+    Il2CppObject* m_MeshFilter;  // 0x188
+    Il2CppObject* m_MeshRenderer;  // 0x190
     int32_t m_PointerRenderQueue;  // 0x198
     int32_t m_PointerSortingOrder;  // 0x19c
     int32_t m_RingPercent;  // 0x1a0
@@ -55,12 +57,257 @@ struct alignas(8) VIVE_OpenXR_Raycast_RaycastRing : ::pha::game::VIVE_OpenXR_Ray
     bool mEnabled;  // 0x1a8
     uint8_t _pad_0x1a9[0x3];
     float m_GazeOnTime;  // 0x1ac
-    Il2CppArray<::pha::unity::Vector3*>* ringVert;  // 0x1b0
-    Il2CppArray<::pha::unity::Color*>* ringColor;  // 0x1b8
-    Il2CppArray<int32_t>* ringTriangle;  // 0x1c0
-    Il2CppArray<::pha::unity::Vector2*>* ringUv;  // 0x1c8
+    Il2CppObject* ringVert;  // 0x1b0
+    Il2CppObject* ringColor;  // 0x1b8
+    int32_t ringTriangle;  // 0x1c0
+    uint8_t _pad_0x1c4[0x4];
+    Il2CppObject* ringUv;  // 0x1c8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Raycast.RaycastRing");
+        return klass;
+    }
+    void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_PointerRingWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PointerRingWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_PointerRingWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PointerRingWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_PointerCircleRadius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PointerCircleRadius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_PointerCircleRadius(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PointerCircleRadius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_PointerDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PointerDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_PointerDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PointerDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_PointerColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PointerColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PointerColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PointerColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ProgressColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProgressColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ProgressColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ProgressColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_PointerMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PointerMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PointerMaterial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PointerMaterial", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_PointerRenderQueue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PointerRenderQueue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_PointerRenderQueue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PointerRenderQueue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_PointerSortingOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PointerSortingOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_PointerSortingOrder(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PointerSortingOrder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_RingPercent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RingPercent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_RingPercent(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RingPercent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_TimeToGaze() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TimeToGaze", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_TimeToGaze(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TimeToGaze", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ValidateParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateParameters", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsInteractable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInteractable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ActivatePointer(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivatePointer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdatePointerOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePointerOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateRingPercent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRingPercent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DrawRingRoll(float a0, float a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRingRoll", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetPointerPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPointerPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Raycast_RaycastRing) == 0x1d0, "sizeof(VIVE_OpenXR_Raycast_RaycastRing)");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_PointerRingWidth) == 0x120, "VIVE_OpenXR_Raycast_RaycastRing.m_PointerRingWidth");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_PointerCircleRadius) == 0x124, "VIVE_OpenXR_Raycast_RaycastRing.m_PointerCircleRadius");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_PointerDistance) == 0x128, "VIVE_OpenXR_Raycast_RaycastRing.m_PointerDistance");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, ringOffset) == 0x12c, "VIVE_OpenXR_Raycast_RaycastRing.ringOffset");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, ringFrameOffset) == 0x138, "VIVE_OpenXR_Raycast_RaycastRing.ringFrameOffset");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, ringWorldPosition) == 0x144, "VIVE_OpenXR_Raycast_RaycastRing.ringWorldPosition");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_PointerColor) == 0x150, "VIVE_OpenXR_Raycast_RaycastRing.m_PointerColor");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_ProgressColor) == 0x160, "VIVE_OpenXR_Raycast_RaycastRing.m_ProgressColor");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_Mesh) == 0x170, "VIVE_OpenXR_Raycast_RaycastRing.m_Mesh");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_PointerMaterial) == 0x178, "VIVE_OpenXR_Raycast_RaycastRing.m_PointerMaterial");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, pointerMaterialInstance) == 0x180, "VIVE_OpenXR_Raycast_RaycastRing.pointerMaterialInstance");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_MeshFilter) == 0x188, "VIVE_OpenXR_Raycast_RaycastRing.m_MeshFilter");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_MeshRenderer) == 0x190, "VIVE_OpenXR_Raycast_RaycastRing.m_MeshRenderer");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_PointerRenderQueue) == 0x198, "VIVE_OpenXR_Raycast_RaycastRing.m_PointerRenderQueue");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_PointerSortingOrder) == 0x19c, "VIVE_OpenXR_Raycast_RaycastRing.m_PointerSortingOrder");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_RingPercent) == 0x1a0, "VIVE_OpenXR_Raycast_RaycastRing.m_RingPercent");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_TimeToGaze) == 0x1a4, "VIVE_OpenXR_Raycast_RaycastRing.m_TimeToGaze");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, mEnabled) == 0x1a8, "VIVE_OpenXR_Raycast_RaycastRing.mEnabled");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, m_GazeOnTime) == 0x1ac, "VIVE_OpenXR_Raycast_RaycastRing.m_GazeOnTime");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, ringVert) == 0x1b0, "VIVE_OpenXR_Raycast_RaycastRing.ringVert");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, ringColor) == 0x1b8, "VIVE_OpenXR_Raycast_RaycastRing.ringColor");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, ringTriangle) == 0x1c0, "VIVE_OpenXR_Raycast_RaycastRing.ringTriangle");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastRing, ringUv) == 0x1c8, "VIVE_OpenXR_Raycast_RaycastRing.ringUv");
 
 }  // namespace pha::game

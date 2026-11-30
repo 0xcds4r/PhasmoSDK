@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,191 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Layouts_InputDeviceDescription {
-    ::pha::il2cpp::Il2CppString* m_InterfaceName;  // 0x0
-    ::pha::il2cpp::Il2CppString* m_DeviceClass;  // 0x8
-    ::pha::il2cpp::Il2CppString* m_Manufacturer;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_Product;  // 0x18
-    ::pha::il2cpp::Il2CppString* m_Serial;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_Version;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_Capabilities;  // 0x30
-};
+struct JsonParser_JsonString;
 
-static_assert(sizeof(UnityEngine_InputSystem_Layouts_InputDeviceDescription) == 0x38, "sizeof(UnityEngine_InputSystem_Layouts_InputDeviceDescription)");
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Layouts_InputDeviceDescription {
+    Il2CppString* m_InterfaceName;  // 0x0
+    Il2CppString* m_DeviceClass;  // 0x8
+    Il2CppString* m_Manufacturer;  // 0x10
+    Il2CppString* m_Product;  // 0x18
+    Il2CppString* m_Serial;  // 0x20
+    Il2CppString* m_Version;  // 0x28
+    Il2CppString* m_Capabilities;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Layouts.InputDeviceDescription");
+        return klass;
+    }
+    Il2CppString* get_interfaceName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interfaceName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_interfaceName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interfaceName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_deviceClass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceClass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_deviceClass(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceClass", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_manufacturer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_manufacturer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_manufacturer(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_manufacturer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_product() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_product", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_product(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_product", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_serial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_serial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_serial(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_serial", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_version(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_version", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_capabilities() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_capabilities", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_capabilities(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_capabilities", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    Il2CppString* ToJson() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToJson", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* FromJson(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromJson", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool ComparePropertyToDeviceDescriptor(Il2CppString* a0, ::pha::game::JsonParser_JsonString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComparePropertyToDeviceDescriptor", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputDeviceDescription, m_InterfaceName) == 0x0, "UnityEngine_InputSystem_Layouts_InputDeviceDescription.m_InterfaceName");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputDeviceDescription, m_DeviceClass) == 0x8, "UnityEngine_InputSystem_Layouts_InputDeviceDescription.m_DeviceClass");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputDeviceDescription, m_Manufacturer) == 0x10, "UnityEngine_InputSystem_Layouts_InputDeviceDescription.m_Manufacturer");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputDeviceDescription, m_Product) == 0x18, "UnityEngine_InputSystem_Layouts_InputDeviceDescription.m_Product");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputDeviceDescription, m_Serial) == 0x20, "UnityEngine_InputSystem_Layouts_InputDeviceDescription.m_Serial");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputDeviceDescription, m_Version) == 0x28, "UnityEngine_InputSystem_Layouts_InputDeviceDescription.m_Version");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputDeviceDescription, m_Capabilities) == 0x30, "UnityEngine_InputSystem_Layouts_InputDeviceDescription.m_Capabilities");
 
 }  // namespace pha::game

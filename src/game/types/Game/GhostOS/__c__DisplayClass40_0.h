@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Canvas;
-
-struct alignas(8) GhostOS___c__DisplayClass40_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Canvas* canvas;  // 0x10
+#pragma pack(push, 1)
+struct GhostOS___c__DisplayClass40_0 : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* canvas;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GhostOS.__c__DisplayClass40_0");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GhostOS___c__DisplayClass40_0) == 0x18, "sizeof(GhostOS___c__DisplayClass40_0)");
+static_assert(offsetof(GhostOS___c__DisplayClass40_0, canvas) == 0x10, "GhostOS___c__DisplayClass40_0.canvas");
 
 }  // namespace pha::game

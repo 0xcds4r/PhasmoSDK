@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/TMPro/HighlightState.h"
-#include "game/types/TMPro/TMP_Vertex.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,60 +28,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_FontAsset;
-struct TMPro_TMP_SpriteAsset;
-struct TMPro_TMP_TextElement;
-struct UnityEngine_Material;
-
+#pragma pack(push, 1)
 struct TMPro_TMP_CharacterInfo {
-    uint16_t character;  // 0x0
-    uint8_t _pad_0x2[0x2];
-    int32_t index;  // 0x4
-    int32_t stringLength;  // 0x8
-    int32_t elementType;  // 0xc
-    ::pha::game::TMPro_TMP_TextElement* textElement;  // 0x10
-    ::pha::game::TMPro_TMP_FontAsset* fontAsset;  // 0x18
-    ::pha::game::TMPro_TMP_SpriteAsset* spriteAsset;  // 0x20
-    int32_t spriteIndex;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_Material* material;  // 0x30
-    int32_t materialReferenceIndex;  // 0x38
-    bool isUsingAlternateTypeface;  // 0x3c
-    uint8_t _pad_0x3d[0x3];
-    float pointSize;  // 0x40
-    int32_t lineNumber;  // 0x44
-    int32_t pageNumber;  // 0x48
-    int32_t vertexIndex;  // 0x4c
-    ::pha::game::TMPro_TMP_Vertex vertex_BL;  // 0x50
-    ::pha::game::TMPro_TMP_Vertex vertex_TL;  // 0x78
-    ::pha::game::TMPro_TMP_Vertex vertex_TR;  // 0xa0
-    ::pha::game::TMPro_TMP_Vertex vertex_BR;  // 0xc8
-    ::pha::unity::Vector3 topLeft;  // 0xf0
-    ::pha::unity::Vector3 bottomLeft;  // 0xfc
-    ::pha::unity::Vector3 topRight;  // 0x108
-    ::pha::unity::Vector3 bottomRight;  // 0x114
-    float origin;  // 0x120
-    float xAdvance;  // 0x124
-    float ascender;  // 0x128
-    float baseLine;  // 0x12c
-    float descender;  // 0x130
-    float adjustedAscender;  // 0x134
-    float adjustedDescender;  // 0x138
-    float aspectRatio;  // 0x13c
-    float scale;  // 0x140
-    ::pha::unity::Color32 color;  // 0x144
-    ::pha::unity::Color32 underlineColor;  // 0x148
-    int32_t underlineVertexIndex;  // 0x14c
-    ::pha::unity::Color32 strikethroughColor;  // 0x150
-    int32_t strikethroughVertexIndex;  // 0x154
-    ::pha::unity::Color32 highlightColor;  // 0x158
-    uint8_t _pad_0x15c[0x4];
-    ::pha::game::TMPro_HighlightState highlightState;  // 0x160
-    int32_t style;  // 0x178
-    bool isVisible;  // 0x17c
-    uint8_t _tail_0x17d[0x3];
+    Il2CppObject* elementType;  // 0x0
+    char16_t character() const { char16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    int32_t index;  // 0x8
+    int32_t stringLength;  // 0xc
+    Il2CppObject* textElement;  // 0x10
+    Il2CppObject* alternativeGlyph;  // 0x18
+    Il2CppObject* fontAsset;  // 0x20
+    Il2CppObject* material;  // 0x28
+    int32_t materialReferenceIndex;  // 0x30
+    bool isUsingAlternateTypeface;  // 0x34
+    uint8_t _pad_0x35[0x3];
+    float pointSize;  // 0x38
+    int32_t lineNumber;  // 0x3c
+    int32_t pageNumber;  // 0x40
+    int32_t vertexIndex;  // 0x44
+    Il2CppObject* vertex_BL;  // 0x48
+    uint8_t _pad_0x50[0x20];
+    Il2CppObject* vertex_TL;  // 0x70
+    uint8_t _pad_0x78[0x20];
+    Il2CppObject* vertex_TR;  // 0x98
+    uint8_t _pad_0xa0[0x20];
+    Il2CppObject* vertex_BR;  // 0xc0
+    uint8_t _pad_0xc8[0x20];
+    Il2CppObject* topLeft;  // 0xe8
+    uint8_t _pad_0xf0[0x4];
+    Il2CppObject* bottomLeft;  // 0xf4
+    uint8_t _pad_0xfc[0x4];
+    Il2CppObject* topRight;  // 0x100
+    uint8_t _pad_0x108[0x4];
+    Il2CppObject* bottomRight;  // 0x10c
+    uint8_t _pad_0x114[0x4];
+    float origin;  // 0x118
+    float xAdvance;  // 0x11c
+    float ascender;  // 0x120
+    float baseLine;  // 0x124
+    float descender;  // 0x128
+    float adjustedAscender;  // 0x12c
+    float adjustedDescender;  // 0x130
+    float adjustedHorizontalAdvance;  // 0x134
+    float aspectRatio;  // 0x138
+    float scale;  // 0x13c
+    Il2CppObject* color;  // 0x140
+    Il2CppObject* underlineColor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x144, sizeof(value)); return value; }
+    int32_t underlineVertexIndex;  // 0x148
+    Il2CppObject* strikethroughColor;  // 0x14c
+    int32_t strikethroughVertexIndex() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x150, sizeof(value)); return value; }
+    Il2CppObject* highlightColor;  // 0x154
+    Il2CppObject* highlightState() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x158, sizeof(value)); return value; }
+    uint8_t _pad_0x15c[0x10];
+    Il2CppObject* style;  // 0x16c
+    bool isVisible() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x170, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_CharacterInfo");
+        return klass;
+    }
+    uint8_t _tail_0x174[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_CharacterInfo) == 0x180, "sizeof(TMPro_TMP_CharacterInfo)");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, elementType) == 0x0, "TMPro_TMP_CharacterInfo.elementType");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, index) == 0x8, "TMPro_TMP_CharacterInfo.index");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, stringLength) == 0xc, "TMPro_TMP_CharacterInfo.stringLength");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, textElement) == 0x10, "TMPro_TMP_CharacterInfo.textElement");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, alternativeGlyph) == 0x18, "TMPro_TMP_CharacterInfo.alternativeGlyph");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, fontAsset) == 0x20, "TMPro_TMP_CharacterInfo.fontAsset");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, material) == 0x28, "TMPro_TMP_CharacterInfo.material");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, materialReferenceIndex) == 0x30, "TMPro_TMP_CharacterInfo.materialReferenceIndex");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, isUsingAlternateTypeface) == 0x34, "TMPro_TMP_CharacterInfo.isUsingAlternateTypeface");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, pointSize) == 0x38, "TMPro_TMP_CharacterInfo.pointSize");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, lineNumber) == 0x3c, "TMPro_TMP_CharacterInfo.lineNumber");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, pageNumber) == 0x40, "TMPro_TMP_CharacterInfo.pageNumber");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, vertexIndex) == 0x44, "TMPro_TMP_CharacterInfo.vertexIndex");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, vertex_BL) == 0x48, "TMPro_TMP_CharacterInfo.vertex_BL");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, vertex_TL) == 0x70, "TMPro_TMP_CharacterInfo.vertex_TL");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, vertex_TR) == 0x98, "TMPro_TMP_CharacterInfo.vertex_TR");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, vertex_BR) == 0xc0, "TMPro_TMP_CharacterInfo.vertex_BR");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, topLeft) == 0xe8, "TMPro_TMP_CharacterInfo.topLeft");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, bottomLeft) == 0xf4, "TMPro_TMP_CharacterInfo.bottomLeft");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, topRight) == 0x100, "TMPro_TMP_CharacterInfo.topRight");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, bottomRight) == 0x10c, "TMPro_TMP_CharacterInfo.bottomRight");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, origin) == 0x118, "TMPro_TMP_CharacterInfo.origin");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, xAdvance) == 0x11c, "TMPro_TMP_CharacterInfo.xAdvance");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, ascender) == 0x120, "TMPro_TMP_CharacterInfo.ascender");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, baseLine) == 0x124, "TMPro_TMP_CharacterInfo.baseLine");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, descender) == 0x128, "TMPro_TMP_CharacterInfo.descender");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, adjustedAscender) == 0x12c, "TMPro_TMP_CharacterInfo.adjustedAscender");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, adjustedDescender) == 0x130, "TMPro_TMP_CharacterInfo.adjustedDescender");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, adjustedHorizontalAdvance) == 0x134, "TMPro_TMP_CharacterInfo.adjustedHorizontalAdvance");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, aspectRatio) == 0x138, "TMPro_TMP_CharacterInfo.aspectRatio");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, scale) == 0x13c, "TMPro_TMP_CharacterInfo.scale");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, color) == 0x140, "TMPro_TMP_CharacterInfo.color");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, underlineVertexIndex) == 0x148, "TMPro_TMP_CharacterInfo.underlineVertexIndex");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, strikethroughColor) == 0x14c, "TMPro_TMP_CharacterInfo.strikethroughColor");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, highlightColor) == 0x154, "TMPro_TMP_CharacterInfo.highlightColor");
+static_assert(offsetof(TMPro_TMP_CharacterInfo, style) == 0x16c, "TMPro_TMP_CharacterInfo.style");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,41 +28,536 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Chat_AuthenticationValues;
-struct Photon_Chat_ChatPeer;
-struct Photon_Chat_IChatClientListener;
-struct System_Collections_Generic_Dictionary_string__ChatChannel_;
-struct System_Collections_Generic_HashSet_string_;
-
-struct alignas(8) Photon_Chat_ChatClient : ::pha::il2cpp::Il2CppObject {
-    bool _EnableProtocolFallback_k__BackingField;  // 0x10
-    uint8_t _pad_0x11[0x7];
-    ::pha::il2cpp::Il2CppString* _NameServerAddress_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _FrontendAddress_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* chatRegion;  // 0x28
-    ::pha::il2cpp::Il2CppString* ProxyServerAddress;  // 0x30
-    int32_t _State_k__BackingField;  // 0x38
-    int32_t _DisconnectedCause_k__BackingField;  // 0x3c
-    ::pha::il2cpp::Il2CppString* _AppVersion_k__BackingField;  // 0x40
-    ::pha::il2cpp::Il2CppString* _AppId_k__BackingField;  // 0x48
-    ::pha::game::Photon_Chat_AuthenticationValues* _AuthValues_k__BackingField;  // 0x50
+#pragma pack(push, 1)
+struct Photon_Chat_ChatClient : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x18];
+    Il2CppString* chatRegion;  // 0x28
+    Il2CppString* ProxyServerAddress;  // 0x30
+    uint8_t _pad_0x38[0x20];
     int32_t MessageLimit;  // 0x58
     int32_t PrivateChatHistoryLength;  // 0x5c
-    ::pha::game::System_Collections_Generic_Dictionary_string__ChatChannel_* PublicChannels;  // 0x60
-    ::pha::game::System_Collections_Generic_Dictionary_string__ChatChannel_* PrivateChannels;  // 0x68
-    ::pha::game::System_Collections_Generic_HashSet_string_* PublicChannelsUnsubscribing;  // 0x70
-    ::pha::game::Photon_Chat_IChatClientListener* listener;  // 0x78
-    ::pha::game::Photon_Chat_ChatPeer* chatPeer;  // 0x80
+    Il2CppObject* PublicChannels;  // 0x60
+    Il2CppObject* PrivateChannels;  // 0x68
+    Il2CppObject* PublicChannelsUnsubscribing;  // 0x70
+    Il2CppObject* listener;  // 0x78
+    Il2CppObject* chatPeer;  // 0x80
     bool didAuthenticate;  // 0x88
-    uint8_t _pad_0x89[0x7];
-    ::pha::game::System_Nullable_int_ statusToSetWhenConnected;  // 0x90
+    uint8_t _pad_0x89[0x3];
+    Il2CppObject* statusToSetWhenConnected;  // 0x8c
+    uint8_t _pad_0x94[0x4];
     Il2CppObject* messageToSetWhenConnected;  // 0x98
     int32_t msDeltaForServiceCalls;  // 0xa0
     int32_t msTimestampOfLastServiceCall;  // 0xa4
-    bool _UseBackgroundWorkerForSending_k__BackingField;  // 0xa8
-    uint8_t _tail_0xa9[0x7];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Chat.ChatClient");
+        return klass;
+    }
+    bool get_EnableProtocolFallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnableProtocolFallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EnableProtocolFallback(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnableProtocolFallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_NameServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_NameServerAddress(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NameServerAddress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_FrontendAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FrontendAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_FrontendAddress(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FrontendAddress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ChatRegion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChatRegion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ChatRegion(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ChatRegion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_State() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_State", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_State(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_State", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DisconnectedCause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisconnectedCause", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DisconnectedCause(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DisconnectedCause", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CanChat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanChat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool CanChatInChannel(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanChatInChannel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_HasPeer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasPeer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_AppVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AppVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_AppVersion(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AppVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_AppId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AppId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_AppId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AppId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_AuthValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AuthValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AuthValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AuthValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_UserId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_UserId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UserId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_UseBackgroundWorkerForSending() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseBackgroundWorkerForSending", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UseBackgroundWorkerForSending(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseBackgroundWorkerForSending", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_TransportProtocol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TransportProtocol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_TransportProtocol(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TransportProtocol", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SocketImplementationConfig() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SocketImplementationConfig", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool ConnectUsingSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectUsingSettings", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Connect(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool ConnectAndSetStatus(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectAndSetStatus", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    void Service() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Service", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool SendOutgoingInBackground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOutgoingInBackground", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SendAcksOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAcksOnly", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Disconnect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disconnect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StopThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Subscribe(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Subscribe", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Subscribe(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Subscribe", {"System.String", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Unsubscribe(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unsubscribe", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool PublishMessage(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PublishMessage", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool PublishMessageUnreliable(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PublishMessageUnreliable", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool publishMessage(Il2CppString* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("publishMessage", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool SendPrivateMessage(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendPrivateMessage", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool SendPrivateMessage(Il2CppString* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendPrivateMessage", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool SendPrivateMessageUnreliable(Il2CppString* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendPrivateMessageUnreliable", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool sendPrivateMessage(Il2CppString* a0, Il2CppObject* a1, bool a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("sendPrivateMessage", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    bool SetOnlineStatus(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOnlineStatus", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool SetOnlineStatus(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOnlineStatus", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool SetOnlineStatus(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOnlineStatus", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool AddFriends(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFriends", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool RemoveFriends(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFriends", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* GetPrivateChannelNameByUser(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrivateChannelNameByUser", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool TryGetChannel(Il2CppString* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetChannel", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryGetChannel(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetChannel", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryGetPrivateChannelByUser(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetPrivateChannelByUser", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void set_DebugOut(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DebugOut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DebugOut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DebugOut", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void TryAuthenticateOnNameServer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAuthenticateOnNameServer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool SendChannelOperation(Il2CppString* a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendChannelOperation", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void HandlePrivateMessageEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandlePrivateMessageEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleChatMessagesEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleChatMessagesEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleSubscribeEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSubscribeEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleUnsubscribeEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleUnsubscribeEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleAuthResponse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleAuthResponse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleStatusUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleStatusUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ConnectToFrontEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectToFrontEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool AuthenticateOnFrontEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AuthenticateOnFrontEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void HandleUserUnsubscribedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleUserUnsubscribedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleUserSubscribedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleUserSubscribedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Subscribe(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Subscribe", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Chat_ChatClient) == 0xb0, "sizeof(Photon_Chat_ChatClient)");
+static_assert(offsetof(Photon_Chat_ChatClient, chatRegion) == 0x28, "Photon_Chat_ChatClient.chatRegion");
+static_assert(offsetof(Photon_Chat_ChatClient, ProxyServerAddress) == 0x30, "Photon_Chat_ChatClient.ProxyServerAddress");
+static_assert(offsetof(Photon_Chat_ChatClient, MessageLimit) == 0x58, "Photon_Chat_ChatClient.MessageLimit");
+static_assert(offsetof(Photon_Chat_ChatClient, PrivateChatHistoryLength) == 0x5c, "Photon_Chat_ChatClient.PrivateChatHistoryLength");
+static_assert(offsetof(Photon_Chat_ChatClient, PublicChannels) == 0x60, "Photon_Chat_ChatClient.PublicChannels");
+static_assert(offsetof(Photon_Chat_ChatClient, PrivateChannels) == 0x68, "Photon_Chat_ChatClient.PrivateChannels");
+static_assert(offsetof(Photon_Chat_ChatClient, PublicChannelsUnsubscribing) == 0x70, "Photon_Chat_ChatClient.PublicChannelsUnsubscribing");
+static_assert(offsetof(Photon_Chat_ChatClient, listener) == 0x78, "Photon_Chat_ChatClient.listener");
+static_assert(offsetof(Photon_Chat_ChatClient, chatPeer) == 0x80, "Photon_Chat_ChatClient.chatPeer");
+static_assert(offsetof(Photon_Chat_ChatClient, didAuthenticate) == 0x88, "Photon_Chat_ChatClient.didAuthenticate");
+static_assert(offsetof(Photon_Chat_ChatClient, statusToSetWhenConnected) == 0x8c, "Photon_Chat_ChatClient.statusToSetWhenConnected");
+static_assert(offsetof(Photon_Chat_ChatClient, messageToSetWhenConnected) == 0x98, "Photon_Chat_ChatClient.messageToSetWhenConnected");
+static_assert(offsetof(Photon_Chat_ChatClient, msDeltaForServiceCalls) == 0xa0, "Photon_Chat_ChatClient.msDeltaForServiceCalls");
+static_assert(offsetof(Photon_Chat_ChatClient, msTimestampOfLastServiceCall) == 0xa4, "Photon_Chat_ChatClient.msTimestampOfLastServiceCall");
 
 }  // namespace pha::game

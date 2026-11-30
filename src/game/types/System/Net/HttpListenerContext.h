@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_HttpConnection;
-struct System_Net_HttpListener;
-struct System_Net_HttpListenerRequest;
-struct System_Net_HttpListenerResponse;
-struct System_Security_Principal_IPrincipal;
-
-struct alignas(8) System_Net_HttpListenerContext : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_HttpListenerRequest* request;  // 0x10
-    ::pha::game::System_Net_HttpListenerResponse* response;  // 0x18
-    ::pha::game::System_Security_Principal_IPrincipal* user;  // 0x20
-    ::pha::game::System_Net_HttpConnection* cnc;  // 0x28
-    ::pha::il2cpp::Il2CppString* error;  // 0x30
+#pragma pack(push, 1)
+struct System_Net_HttpListenerContext : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* request;  // 0x10
+    Il2CppObject* response;  // 0x18
+    Il2CppObject* user;  // 0x20
+    Il2CppObject* cnc;  // 0x28
+    Il2CppString* error;  // 0x30
     int32_t err_status;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_Net_HttpListener* Listener;  // 0x40
+    Il2CppObject* Listener;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.HttpListenerContext");
+        return klass;
+    }
+    int32_t get_ErrorStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ErrorStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ErrorStatus(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ErrorStatus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ErrorMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ErrorMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ErrorMessage(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ErrorMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HaveError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HaveError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Connection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Connection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Request() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Request", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Response() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Response", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ParseAuthentication(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseAuthentication", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ParseBasicAuthentication(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseBasicAuthentication", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_HttpListenerContext) == 0x48, "sizeof(System_Net_HttpListenerContext)");
+static_assert(offsetof(System_Net_HttpListenerContext, request) == 0x10, "System_Net_HttpListenerContext.request");
+static_assert(offsetof(System_Net_HttpListenerContext, response) == 0x18, "System_Net_HttpListenerContext.response");
+static_assert(offsetof(System_Net_HttpListenerContext, user) == 0x20, "System_Net_HttpListenerContext.user");
+static_assert(offsetof(System_Net_HttpListenerContext, cnc) == 0x28, "System_Net_HttpListenerContext.cnc");
+static_assert(offsetof(System_Net_HttpListenerContext, error) == 0x30, "System_Net_HttpListenerContext.error");
+static_assert(offsetof(System_Net_HttpListenerContext, err_status) == 0x38, "System_Net_HttpListenerContext.err_status");
+static_assert(offsetof(System_Net_HttpListenerContext, Listener) == 0x40, "System_Net_HttpListenerContext.Listener");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_XR_CoreUtils_Capabilities_CustomCapabilityKeyAttribute : ::pha::game::System_Attribute {
+#pragma pack(push, 1)
+struct Unity_XR_CoreUtils_Capabilities_CustomCapabilityKeyAttribute : ::pha::game::System_Attribute {
     int32_t Order;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.CoreUtils.Capabilities.CustomCapabilityKeyAttribute");
+        return klass;
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_CoreUtils_Capabilities_CustomCapabilityKeyAttribute) == 0x18, "sizeof(Unity_XR_CoreUtils_Capabilities_CustomCapabilityKeyAttribute)");
+static_assert(offsetof(Unity_XR_CoreUtils_Capabilities_CustomCapabilityKeyAttribute, Order) == 0x10, "Unity_XR_CoreUtils_Capabilities_CustomCapabilityKeyAttribute.Order");
 
 }  // namespace pha::game

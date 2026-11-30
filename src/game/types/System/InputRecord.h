@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_InputRecord : ::pha::il2cpp::Il2CppObject {
-    int16_t EventType;  // 0x10
-    bool KeyDown;  // 0x12
-    uint8_t _pad_0x13[0x1];
-    int16_t RepeatCount;  // 0x14
-    int16_t VirtualKeyCode;  // 0x16
-    int16_t VirtualScanCode;  // 0x18
-    uint16_t Character;  // 0x1a
-    int32_t ControlKeyState;  // 0x1c
-    int32_t pad1;  // 0x20
-    bool pad2;  // 0x24
-    uint8_t _tail_0x25[0x3];
+#pragma pack(push, 1)
+struct System_InputRecord {
+    int16_t EventType;  // 0x0
+    bool KeyDown;  // 0x2
+    uint8_t _pad_0x3[0x1];
+    int16_t RepeatCount;  // 0x4
+    int16_t VirtualKeyCode;  // 0x6
+    int16_t VirtualScanCode;  // 0x8
+    char16_t Character;  // 0xa
+    int32_t ControlKeyState;  // 0xc
+    int32_t pad1;  // 0x10
+    bool pad2;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.InputRecord");
+        return klass;
+    }
+    uint8_t _tail_0x15[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_InputRecord) == 0x28, "sizeof(System_InputRecord)");
+static_assert(offsetof(System_InputRecord, EventType) == 0x0, "System_InputRecord.EventType");
+static_assert(offsetof(System_InputRecord, KeyDown) == 0x2, "System_InputRecord.KeyDown");
+static_assert(offsetof(System_InputRecord, RepeatCount) == 0x4, "System_InputRecord.RepeatCount");
+static_assert(offsetof(System_InputRecord, VirtualKeyCode) == 0x6, "System_InputRecord.VirtualKeyCode");
+static_assert(offsetof(System_InputRecord, VirtualScanCode) == 0x8, "System_InputRecord.VirtualScanCode");
+static_assert(offsetof(System_InputRecord, Character) == 0xa, "System_InputRecord.Character");
+static_assert(offsetof(System_InputRecord, ControlKeyState) == 0xc, "System_InputRecord.ControlKeyState");
+static_assert(offsetof(System_InputRecord, pad1) == 0x10, "System_InputRecord.pad1");
+static_assert(offsetof(System_InputRecord, pad2) == 0x14, "System_InputRecord.pad2");
 
 }  // namespace pha::game

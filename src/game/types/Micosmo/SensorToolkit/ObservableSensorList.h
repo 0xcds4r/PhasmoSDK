@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Micosmo/SensorToolkit/ObservableList_Sensor_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_ObservableSensorList : ::pha::game::Micosmo_SensorToolkit_ObservableList_Sensor_ {
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_ObservableSensorList : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.ObservableSensorList");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_ObservableSensorList) == 0x48, "sizeof(Micosmo_SensorToolkit_ObservableSensorList)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_Type__ISubsystem_;
-
-struct alignas(8) UnityEngine_XR_Management_XRLoaderHelper : ::pha::game::UnityEngine_XR_Management_XRLoader {
-    ::pha::game::System_Collections_Generic_Dictionary_Type__ISubsystem_* m_SubsystemInstanceMap;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_XR_Management_XRLoaderHelper : ::pha::game::UnityEngine_XR_Management_XRLoader {
+    Il2CppObject* m_SubsystemInstanceMap;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Management.XRLoaderHelper");
+        return klass;
+    }
+    bool Deinitialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deinitialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Management_XRLoaderHelper) == 0x20, "sizeof(UnityEngine_XR_Management_XRLoaderHelper)");
+static_assert(offsetof(UnityEngine_XR_Management_XRLoaderHelper, m_SubsystemInstanceMap) == 0x18, "UnityEngine_XR_Management_XRLoaderHelper.m_SubsystemInstanceMap");
 
 }  // namespace pha::game

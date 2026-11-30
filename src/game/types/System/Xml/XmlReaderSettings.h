@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,38 +28,398 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_ValidationEventHandler;
-struct System_Xml_Schema_XmlSchemaSet;
-struct System_Xml_XmlNameTable;
-struct System_Xml_XmlResolver;
+struct Stream;
 
-struct alignas(8) System_Xml_XmlReaderSettings : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_XmlReaderSettings : ::pha::il2cpp::Il2CppObject {
     bool useAsync;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x18
-    ::pha::game::System_Xml_XmlResolver* xmlResolver;  // 0x20
+    Il2CppObject* nameTable;  // 0x18
+    Il2CppObject* xmlResolver;  // 0x20
     int32_t lineNumberOffset;  // 0x28
     int32_t linePositionOffset;  // 0x2c
-    int32_t conformanceLevel;  // 0x30
-    bool checkCharacters;  // 0x34
-    uint8_t _pad_0x35[0x3];
+    Il2CppObject* conformanceLevel;  // 0x30
+    bool checkCharacters() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
     int64_t maxCharactersInDocument;  // 0x38
     int64_t maxCharactersFromEntities;  // 0x40
     bool ignoreWhitespace;  // 0x48
     bool ignorePIs;  // 0x49
     bool ignoreComments;  // 0x4a
     uint8_t _pad_0x4b[0x1];
-    int32_t dtdProcessing;  // 0x4c
-    int32_t validationType;  // 0x50
-    int32_t validationFlags;  // 0x54
-    ::pha::game::System_Xml_Schema_XmlSchemaSet* schemas;  // 0x58
-    ::pha::game::System_Xml_Schema_ValidationEventHandler* valEventHandler;  // 0x60
+    Il2CppObject* dtdProcessing;  // 0x4c
+    Il2CppObject* validationType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    Il2CppObject* validationFlags;  // 0x54
+    Il2CppObject* schemas() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x58, sizeof(value)); return value; }
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* valEventHandler;  // 0x60
     bool closeInput;  // 0x68
     bool isReadOnly;  // 0x69
-    bool _IsXmlResolverSet_k__BackingField;  // 0x6a
-    uint8_t _tail_0x6b[0x5];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlReaderSettings");
+        return klass;
+    }
+    bool get_Async() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Async", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Async(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Async", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_NameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_NameTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NameTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsXmlResolverSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsXmlResolverSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsXmlResolverSet(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsXmlResolverSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_XmlResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_XmlResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetXmlResolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXmlResolver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetXmlResolver_CheckConfig() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXmlResolver_CheckConfig", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_LineNumberOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LineNumberOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LineNumberOffset(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LineNumberOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LinePositionOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LinePositionOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LinePositionOffset(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LinePositionOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ConformanceLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConformanceLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ConformanceLevel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ConformanceLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CheckCharacters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CheckCharacters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CheckCharacters(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CheckCharacters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_MaxCharactersInDocument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxCharactersInDocument", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_MaxCharactersInDocument(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxCharactersInDocument", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_MaxCharactersFromEntities() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxCharactersFromEntities", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_MaxCharactersFromEntities(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxCharactersFromEntities", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IgnoreWhitespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreWhitespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IgnoreWhitespace(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IgnoreWhitespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IgnoreProcessingInstructions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreProcessingInstructions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IgnoreProcessingInstructions(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IgnoreProcessingInstructions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IgnoreComments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreComments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IgnoreComments(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IgnoreComments", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DtdProcessing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DtdProcessing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DtdProcessing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DtdProcessing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CloseInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CloseInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CloseInput(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CloseInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ValidationType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValidationType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ValidationType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ValidationType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ValidationFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValidationFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ValidationFlags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ValidationFlags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Schemas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Schemas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Schemas(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Schemas", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetEventHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateReader(::pha::game::Stream* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateReader", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* CreateReader(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateReader", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void set_ReadOnly(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ReadOnly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckReadOnly(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckReadOnly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Initialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* CreateDefaultResolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDefaultResolver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* AddValidation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddValidation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateDtdValidatingReader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDtdValidatingReader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool EnableLegacyXmlSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableLegacyXmlSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    uint8_t _tail_0x6a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlReaderSettings) == 0x70, "sizeof(System_Xml_XmlReaderSettings)");
+static_assert(offsetof(System_Xml_XmlReaderSettings, useAsync) == 0x10, "System_Xml_XmlReaderSettings.useAsync");
+static_assert(offsetof(System_Xml_XmlReaderSettings, nameTable) == 0x18, "System_Xml_XmlReaderSettings.nameTable");
+static_assert(offsetof(System_Xml_XmlReaderSettings, xmlResolver) == 0x20, "System_Xml_XmlReaderSettings.xmlResolver");
+static_assert(offsetof(System_Xml_XmlReaderSettings, lineNumberOffset) == 0x28, "System_Xml_XmlReaderSettings.lineNumberOffset");
+static_assert(offsetof(System_Xml_XmlReaderSettings, linePositionOffset) == 0x2c, "System_Xml_XmlReaderSettings.linePositionOffset");
+static_assert(offsetof(System_Xml_XmlReaderSettings, conformanceLevel) == 0x30, "System_Xml_XmlReaderSettings.conformanceLevel");
+static_assert(offsetof(System_Xml_XmlReaderSettings, maxCharactersInDocument) == 0x38, "System_Xml_XmlReaderSettings.maxCharactersInDocument");
+static_assert(offsetof(System_Xml_XmlReaderSettings, maxCharactersFromEntities) == 0x40, "System_Xml_XmlReaderSettings.maxCharactersFromEntities");
+static_assert(offsetof(System_Xml_XmlReaderSettings, ignoreWhitespace) == 0x48, "System_Xml_XmlReaderSettings.ignoreWhitespace");
+static_assert(offsetof(System_Xml_XmlReaderSettings, ignorePIs) == 0x49, "System_Xml_XmlReaderSettings.ignorePIs");
+static_assert(offsetof(System_Xml_XmlReaderSettings, ignoreComments) == 0x4a, "System_Xml_XmlReaderSettings.ignoreComments");
+static_assert(offsetof(System_Xml_XmlReaderSettings, dtdProcessing) == 0x4c, "System_Xml_XmlReaderSettings.dtdProcessing");
+static_assert(offsetof(System_Xml_XmlReaderSettings, validationFlags) == 0x54, "System_Xml_XmlReaderSettings.validationFlags");
+static_assert(offsetof(System_Xml_XmlReaderSettings, valEventHandler) == 0x60, "System_Xml_XmlReaderSettings.valEventHandler");
+static_assert(offsetof(System_Xml_XmlReaderSettings, closeInput) == 0x68, "System_Xml_XmlReaderSettings.closeInput");
+static_assert(offsetof(System_Xml_XmlReaderSettings, isReadOnly) == 0x69, "System_Xml_XmlReaderSettings.isReadOnly");
 
 }  // namespace pha::game

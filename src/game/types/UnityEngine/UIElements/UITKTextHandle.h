@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,273 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_TextElement;
-
-struct alignas(8) UnityEngine_UIElements_UITKTextHandle : ::pha::game::UnityEngine_TextCore_Text_TextHandle {
-    ::pha::unity::Vector2 _MeasuredSizes_k__BackingField;  // 0x38
-    ::pha::unity::Vector2 _RoundedSizes_k__BackingField;  // 0x40
-    ::pha::game::UnityEngine_UIElements_TextElement* m_TextElement;  // 0x48
-    bool isOverridingCursor;  // 0x50
-    uint8_t _pad_0x51[0x3];
-    int32_t currentLinkIDHash;  // 0x54
-    bool hasLinkTag;  // 0x58
-    bool hasATag;  // 0x59
-    uint8_t _tail_0x5a[0x6];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UITKTextHandle : ::pha::game::UnityEngine_TextCore_Text_TextHandle {
+    Il2CppObject* m_ATGTextEventHandler;  // 0xb0
+    Il2CppObject* m_Links;  // 0xb8
+    Il2CppObject* atgHyperlinkColor;  // 0xc0
+    uint8_t _pad_0xc8[0x28];
+    Il2CppObject* m_TextEventHandler;  // 0xf0
+    Il2CppObject* m_TextElement;  // 0xf8
+    bool wasAdvancedTextEnabledForElement;  // 0x100
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UITKTextHandle");
+        return klass;
+    }
+    Il2CppObject* get_Links() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Links", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ComputeNativeTextSize(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeNativeTextSize", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* UpdateNative(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateNative", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ProcessMeshInfos(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMeshInfos", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* hasLinkAndHyperlink() {
+        static const il2cpp::Method method = StaticClass().GetMethod("hasLinkAndHyperlink", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ATGFindIntersectingLink(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ATGFindIntersectingLink", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void UpdateATGTextEventHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateATGTextEventHandler", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ConvertUssToNativeTextGenerationSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertUssToNativeTextGenerationSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetICUAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetICUAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* GetICUAssetStaticFalback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetICUAssetStaticFalback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_textLib() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textLib", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void InitTextLib() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitTextLib", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_MeasuredSizes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MeasuredSizes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MeasuredSizes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MeasuredSizes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RoundedSizes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RoundedSizes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_RoundedSizes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RoundedSizes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ATGMeasuredSizes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ATGMeasuredSizes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ATGMeasuredSizes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ATGMeasuredSizes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ATGRoundedSizes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ATGRoundedSizes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ATGRoundedSizes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ATGRoundedSizes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ComputeTextSize(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeTextSize", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void ComputeSettingsAndUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeSettingsAndUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleATag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleATag", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleLinkTag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleLinkTag", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleLinkAndATagCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleLinkAndATagCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMesh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddTextInfoToPermanentCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTextInfoToPermanentCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetTextOverflowMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextOverflowMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool ConvertUssToTextGenerationSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertUssToTextGenerationSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool TextLibraryCanElide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TextLibraryCanElide", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float GetVertexPadding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertexPadding", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    bool IsAdvancedTextEnabledForElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAdvancedTextEnabledForElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ReleaseResourcesIfPossible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseResourcesIfPossible", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsPlaceholder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPlaceholder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsElided() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsElided", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x101[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UITKTextHandle) == 0x60, "sizeof(UnityEngine_UIElements_UITKTextHandle)");
+static_assert(offsetof(UnityEngine_UIElements_UITKTextHandle, m_ATGTextEventHandler) == 0xb0, "UnityEngine_UIElements_UITKTextHandle.m_ATGTextEventHandler");
+static_assert(offsetof(UnityEngine_UIElements_UITKTextHandle, m_Links) == 0xb8, "UnityEngine_UIElements_UITKTextHandle.m_Links");
+static_assert(offsetof(UnityEngine_UIElements_UITKTextHandle, atgHyperlinkColor) == 0xc0, "UnityEngine_UIElements_UITKTextHandle.atgHyperlinkColor");
+static_assert(offsetof(UnityEngine_UIElements_UITKTextHandle, m_TextEventHandler) == 0xf0, "UnityEngine_UIElements_UITKTextHandle.m_TextEventHandler");
+static_assert(offsetof(UnityEngine_UIElements_UITKTextHandle, m_TextElement) == 0xf8, "UnityEngine_UIElements_UITKTextHandle.m_TextElement");
+static_assert(offsetof(UnityEngine_UIElements_UITKTextHandle, wasAdvancedTextEnabledForElement) == 0x100, "UnityEngine_UIElements_UITKTextHandle.wasAdvancedTextEnabledForElement");
 
 }  // namespace pha::game

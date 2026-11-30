@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,35 +28,114 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_Rendering_LensFlareDataSRP;
-struct UnityEngine_Rendering_TextureCurve;
-
-struct alignas(8) UnityEngine_Rendering_LensFlareComponentSRP : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Rendering_LensFlareDataSRP* m_LensFlareData;  // 0x20
-    float intensity;  // 0x28
-    float maxAttenuationDistance;  // 0x2c
-    float maxAttenuationScale;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_AnimationCurve* distanceAttenuationCurve;  // 0x38
-    ::pha::game::UnityEngine_AnimationCurve* scaleByDistanceCurve;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_LensFlareComponentSRP : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_LensFlareData;  // 0x20
+    ::pha::game::LensFlareComponentSRP_Version version;  // 0x28
+    float intensity;  // 0x2c
+    float maxAttenuationDistance;  // 0x30
+    float maxAttenuationScale;  // 0x34
+    Il2CppObject* distanceAttenuationCurve;  // 0x38
+    Il2CppObject* scaleByDistanceCurve;  // 0x40
     bool attenuationByLightShape;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::UnityEngine_AnimationCurve* radialScreenAttenuationCurve;  // 0x50
+    Il2CppObject* radialScreenAttenuationCurve;  // 0x50
     bool useOcclusion;  // 0x58
-    uint8_t _pad_0x59[0x3];
+    bool useBackgroundCloudOcclusion;  // 0x59
+    bool environmentOcclusion;  // 0x5a
+    bool useWaterOcclusion;  // 0x5b
     float occlusionRadius;  // 0x5c
-    bool useBackgroundCloudOcclusion;  // 0x60
-    uint8_t _pad_0x61[0x3];
-    uint32_t sampleCount;  // 0x64
-    float occlusionOffset;  // 0x68
-    float scale;  // 0x6c
-    bool allowOffScreen;  // 0x70
-    bool volumetricCloudOcclusion;  // 0x71
-    uint8_t _pad_0x72[0x6];
-    ::pha::game::UnityEngine_Rendering_TextureCurve* occlusionRemapCurve;  // 0x78
+    uint32_t sampleCount;  // 0x60
+    float occlusionOffset;  // 0x64
+    float scale;  // 0x68
+    bool allowOffScreen;  // 0x6c
+    bool volumetricCloudOcclusion;  // 0x6d
+    uint8_t _pad_0x6e[0x2];
+    Il2CppObject* occlusionRemapCurve;  // 0x70
+    Il2CppObject* lightOverride;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.LensFlareComponentSRP");
+        return klass;
+    }
+    Il2CppObject* get_lensFlareData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lensFlareData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lensFlareData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lensFlareData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float celestialProjectedOcclusionRadius(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("celestialProjectedOcclusionRadius", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_LensFlareComponentSRP) == 0x80, "sizeof(UnityEngine_Rendering_LensFlareComponentSRP)");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, m_LensFlareData) == 0x20, "UnityEngine_Rendering_LensFlareComponentSRP.m_LensFlareData");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, version) == 0x28, "UnityEngine_Rendering_LensFlareComponentSRP.version");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, intensity) == 0x2c, "UnityEngine_Rendering_LensFlareComponentSRP.intensity");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, maxAttenuationDistance) == 0x30, "UnityEngine_Rendering_LensFlareComponentSRP.maxAttenuationDistance");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, maxAttenuationScale) == 0x34, "UnityEngine_Rendering_LensFlareComponentSRP.maxAttenuationScale");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, distanceAttenuationCurve) == 0x38, "UnityEngine_Rendering_LensFlareComponentSRP.distanceAttenuationCurve");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, scaleByDistanceCurve) == 0x40, "UnityEngine_Rendering_LensFlareComponentSRP.scaleByDistanceCurve");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, attenuationByLightShape) == 0x48, "UnityEngine_Rendering_LensFlareComponentSRP.attenuationByLightShape");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, radialScreenAttenuationCurve) == 0x50, "UnityEngine_Rendering_LensFlareComponentSRP.radialScreenAttenuationCurve");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, useOcclusion) == 0x58, "UnityEngine_Rendering_LensFlareComponentSRP.useOcclusion");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, useBackgroundCloudOcclusion) == 0x59, "UnityEngine_Rendering_LensFlareComponentSRP.useBackgroundCloudOcclusion");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, environmentOcclusion) == 0x5a, "UnityEngine_Rendering_LensFlareComponentSRP.environmentOcclusion");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, useWaterOcclusion) == 0x5b, "UnityEngine_Rendering_LensFlareComponentSRP.useWaterOcclusion");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, occlusionRadius) == 0x5c, "UnityEngine_Rendering_LensFlareComponentSRP.occlusionRadius");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, sampleCount) == 0x60, "UnityEngine_Rendering_LensFlareComponentSRP.sampleCount");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, occlusionOffset) == 0x64, "UnityEngine_Rendering_LensFlareComponentSRP.occlusionOffset");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, scale) == 0x68, "UnityEngine_Rendering_LensFlareComponentSRP.scale");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, allowOffScreen) == 0x6c, "UnityEngine_Rendering_LensFlareComponentSRP.allowOffScreen");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, volumetricCloudOcclusion) == 0x6d, "UnityEngine_Rendering_LensFlareComponentSRP.volumetricCloudOcclusion");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, occlusionRemapCurve) == 0x70, "UnityEngine_Rendering_LensFlareComponentSRP.occlusionRemapCurve");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareComponentSRP, lightOverride) == 0x78, "UnityEngine_Rendering_LensFlareComponentSRP.lightOverride");
 
 }  // namespace pha::game

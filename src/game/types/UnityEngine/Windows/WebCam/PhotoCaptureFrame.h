@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,121 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Windows_WebCam_PhotoCaptureFrame : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_NativePtr;  // 0x10
-    int32_t _dataLength_k__BackingField;  // 0x18
-    bool _hasLocationData_k__BackingField;  // 0x1c
-    uint8_t _pad_0x1d[0x3];
-    int32_t _pixelFormat_k__BackingField;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Windows_WebCam_PhotoCaptureFrame : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_NativePtr;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Windows.WebCam.PhotoCaptureFrame");
+        return klass;
+    }
+    int32_t get_dataLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dataLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_dataLength(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dataLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_hasLocationData(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hasLocationData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_pixelFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pixelFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetDataLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool GetHasLocationData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHasLocationData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetCapturePixelFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCapturePixelFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose_Internal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static int32_t GetDataLength_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataLength_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool GetHasLocationData_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHasLocationData_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetCapturePixelFormat_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCapturePixelFormat_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void Dispose_Internal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose_Internal_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Windows_WebCam_PhotoCaptureFrame) == 0x28, "sizeof(UnityEngine_Windows_WebCam_PhotoCaptureFrame)");
+static_assert(offsetof(UnityEngine_Windows_WebCam_PhotoCaptureFrame, m_NativePtr) == 0x10, "UnityEngine_Windows_WebCam_PhotoCaptureFrame.m_NativePtr");
 
 }  // namespace pha::game

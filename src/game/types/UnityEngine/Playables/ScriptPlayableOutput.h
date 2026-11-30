@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Playables/PlayableOutputHandle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Playables_ScriptPlayableOutput : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Playables_PlayableOutputHandle m_Handle;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Playables_ScriptPlayableOutput {
+    Il2CppObject* m_Handle;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Playables.ScriptPlayableOutput");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* get_Null() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Null", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* GetHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Playables_ScriptPlayableOutput) == 0x20, "sizeof(UnityEngine_Playables_ScriptPlayableOutput)");
+static_assert(offsetof(UnityEngine_Playables_ScriptPlayableOutput, m_Handle) == 0x0, "UnityEngine_Playables_ScriptPlayableOutput.m_Handle");
 
 }  // namespace pha::game

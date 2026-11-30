@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_NtDll_FILE_FULL_DIR_INFORMATION : ::pha::il2cpp::Il2CppObject {
-    uint32_t NextEntryOffset;  // 0x10
-    uint32_t FileIndex;  // 0x14
-    ::pha::game::Interop_LongFileTime CreationTime;  // 0x18
-    ::pha::game::Interop_LongFileTime LastAccessTime;  // 0x20
-    ::pha::game::Interop_LongFileTime LastWriteTime;  // 0x28
-    ::pha::game::Interop_LongFileTime ChangeTime;  // 0x30
-    int64_t EndOfFile;  // 0x38
-    int64_t AllocationSize;  // 0x40
-    int32_t FileAttributes;  // 0x48
-    uint32_t FileNameLength;  // 0x4c
-    uint32_t EaSize;  // 0x50
-    uint16_t _fileName;  // 0x54
-    uint8_t _tail_0x56[0x2];
+#pragma pack(push, 1)
+struct Interop_NtDll_FILE_FULL_DIR_INFORMATION {
+    uint32_t NextEntryOffset;  // 0x0
+    uint32_t FileIndex;  // 0x4
+    ::pha::game::Interop_LongFileTime CreationTime;  // 0x8
+    ::pha::game::Interop_LongFileTime LastAccessTime;  // 0x10
+    ::pha::game::Interop_LongFileTime LastWriteTime;  // 0x18
+    ::pha::game::Interop_LongFileTime ChangeTime;  // 0x20
+    int64_t EndOfFile;  // 0x28
+    int64_t AllocationSize;  // 0x30
+    Il2CppObject* FileAttributes;  // 0x38
+    uint32_t FileNameLength() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    uint32_t EaSize;  // 0x40
+    char16_t _fileName;  // 0x44
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.NtDll.FILE_FULL_DIR_INFORMATION");
+        return klass;
+    }
+    Il2CppObject* get_FileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x46[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_NtDll_FILE_FULL_DIR_INFORMATION) == 0x58, "sizeof(Interop_NtDll_FILE_FULL_DIR_INFORMATION)");
+static_assert(offsetof(Interop_NtDll_FILE_FULL_DIR_INFORMATION, NextEntryOffset) == 0x0, "Interop_NtDll_FILE_FULL_DIR_INFORMATION.NextEntryOffset");
+static_assert(offsetof(Interop_NtDll_FILE_FULL_DIR_INFORMATION, FileIndex) == 0x4, "Interop_NtDll_FILE_FULL_DIR_INFORMATION.FileIndex");
+static_assert(offsetof(Interop_NtDll_FILE_FULL_DIR_INFORMATION, CreationTime) == 0x8, "Interop_NtDll_FILE_FULL_DIR_INFORMATION.CreationTime");
+static_assert(offsetof(Interop_NtDll_FILE_FULL_DIR_INFORMATION, LastAccessTime) == 0x10, "Interop_NtDll_FILE_FULL_DIR_INFORMATION.LastAccessTime");
+static_assert(offsetof(Interop_NtDll_FILE_FULL_DIR_INFORMATION, LastWriteTime) == 0x18, "Interop_NtDll_FILE_FULL_DIR_INFORMATION.LastWriteTime");
+static_assert(offsetof(Interop_NtDll_FILE_FULL_DIR_INFORMATION, ChangeTime) == 0x20, "Interop_NtDll_FILE_FULL_DIR_INFORMATION.ChangeTime");
+static_assert(offsetof(Interop_NtDll_FILE_FULL_DIR_INFORMATION, EndOfFile) == 0x28, "Interop_NtDll_FILE_FULL_DIR_INFORMATION.EndOfFile");
+static_assert(offsetof(Interop_NtDll_FILE_FULL_DIR_INFORMATION, AllocationSize) == 0x30, "Interop_NtDll_FILE_FULL_DIR_INFORMATION.AllocationSize");
+static_assert(offsetof(Interop_NtDll_FILE_FULL_DIR_INFORMATION, FileAttributes) == 0x38, "Interop_NtDll_FILE_FULL_DIR_INFORMATION.FileAttributes");
+static_assert(offsetof(Interop_NtDll_FILE_FULL_DIR_INFORMATION, EaSize) == 0x40, "Interop_NtDll_FILE_FULL_DIR_INFORMATION.EaSize");
+static_assert(offsetof(Interop_NtDll_FILE_FULL_DIR_INFORMATION, _fileName) == 0x44, "Interop_NtDll_FILE_FULL_DIR_INFORMATION._fileName");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct ProfilerStats_Serialization_StatsDataPayload {
     int32_t State;  // 0x0
     uint8_t _pad_0x4[0x4];
     double DeltaTime;  // 0x8
     double TimeSinceStartup;  // 0x10
-    Il2CppArray<double>* Stats;  // 0x18
-    Il2CppArray<::pha::unity::Vector3*>* Transforms;  // 0x20
+    double Stats;  // 0x18
+    Il2CppObject* Transforms;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.StatsDataPayload");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization_StatsDataPayload) == 0x28, "sizeof(ProfilerStats_Serialization_StatsDataPayload)");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataPayload, State) == 0x0, "ProfilerStats_Serialization_StatsDataPayload.State");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataPayload, DeltaTime) == 0x8, "ProfilerStats_Serialization_StatsDataPayload.DeltaTime");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataPayload, TimeSinceStartup) == 0x10, "ProfilerStats_Serialization_StatsDataPayload.TimeSinceStartup");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataPayload, Stats) == 0x18, "ProfilerStats_Serialization_StatsDataPayload.Stats");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataPayload, Transforms) == 0x20, "ProfilerStats_Serialization_StatsDataPayload.Transforms");
 
 }  // namespace pha::game

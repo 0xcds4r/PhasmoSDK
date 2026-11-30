@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,35 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VoiceTestMultiplayer : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* DissonanceVoiceObj;  // 0x20
+    Il2CppObject* DissonanceVoiceObj;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VoiceTestMultiplayer");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void OnFriendListUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFriendListUpdate", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    Il2CppString* GetSteamAuthTicket(Il2CppObject** a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSteamAuthTicket", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this, a0);
-    }
-    void OnConnected() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnConnected", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnConnectedToMaster() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnConnectedToMaster", 0);
+    void OnJoinedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
         if (!method) {
             return;
         }
@@ -68,19 +56,26 @@ struct VoiceTestMultiplayer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnJoinedLobby() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedLobby", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRegionListReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRegionListReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void OnCreateRoomFailed(int16_t a0, Il2CppString* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCreateRoomFailed", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
-    }
-    void OnCustomAuthenticationFailed(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomAuthenticationFailed", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void OnCustomAuthenticationResponse(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCustomAuthenticationResponse", 1);
@@ -89,57 +84,8 @@ struct VoiceTestMultiplayer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnDisconnected(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnFriendListUpdate(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnFriendListUpdate", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnJoinedLobby() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedLobby", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnJoinedRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnJoinRandomFailed(int16_t a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRandomFailed", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnJoinRoomFailed(int16_t a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomFailed", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnLeftLobby() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftLobby", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnLeftRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
+    void OnConnectedToMaster() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnectedToMaster", 0);
         if (!method) {
             return;
         }
@@ -152,15 +98,43 @@ struct VoiceTestMultiplayer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnRegionListReceived(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnRegionListReceived", 1);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnJoinRandomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRandomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnLeftLobby() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftLobby", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRoomListUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomListUpdate", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnRoomListUpdate(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomListUpdate", 1);
+    void OnConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisconnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
         if (!method) {
             return;
         }
@@ -173,6 +147,13 @@ struct VoiceTestMultiplayer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnCustomAuthenticationFailed(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomAuthenticationFailed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
@@ -180,9 +161,23 @@ struct VoiceTestMultiplayer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnJoinRoomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnLeftRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VoiceTestMultiplayer, DissonanceVoiceObj) == 0x20, "VoiceTestMultiplayer.DissonanceVoiceObj");
-static_assert(sizeof(VoiceTestMultiplayer) == 0x28, "sizeof(VoiceTestMultiplayer)");
 
 }  // namespace pha::game

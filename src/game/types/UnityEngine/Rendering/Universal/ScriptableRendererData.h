@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,131 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ScriptableRendererFeature_;
-struct System_Collections_Generic_List_long_;
-struct UnityEngine_Rendering_Universal_ScriptableRendererData_DebugShaderResources;
+struct ScriptableRendererData_DebugShaderResources;
+struct ScriptableRendererData_ProbeVolumeResources;
 
-struct alignas(8) UnityEngine_Rendering_Universal_ScriptableRendererData : ::pha::game::UnityEngine_ScriptableObject {
-    bool _isInvalidated_k__BackingField;  // 0x18
-    uint8_t _pad_0x19[0x7];
-    ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererData_DebugShaderResources* debugShaders;  // 0x20
-    ::pha::game::System_Collections_Generic_List_ScriptableRendererFeature_* m_RendererFeatures;  // 0x28
-    ::pha::game::System_Collections_Generic_List_long_* m_RendererFeatureMap;  // 0x30
-    bool m_UseNativeRenderPass;  // 0x38
-    uint8_t _tail_0x39[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ScriptableRendererData : ::pha::game::UnityEngine_ScriptableObject {
+    ::pha::game::ScriptableRendererData_DebugShaderResources* debugShaders;  // 0x18
+    ::pha::game::ScriptableRendererData_ProbeVolumeResources* probeVolumeResources;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* m_RendererFeatures;  // 0x30
+    Il2CppObject* m_RendererFeatureMap;  // 0x38
+    bool m_UseNativeRenderPass;  // 0x40
+    bool m_StripShadowsOffVariants;  // 0x41
+    bool m_StripAdditionalLightOffVariants;  // 0x42
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ScriptableRendererData");
+        return klass;
+    }
+    bool get_isInvalidated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInvalidated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isInvalidated(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isInvalidated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_stripShadowsOffVariants() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stripShadowsOffVariants", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_stripShadowsOffVariants(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stripShadowsOffVariants", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_stripAdditionalLightOffVariants() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stripAdditionalLightOffVariants", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_stripAdditionalLightOffVariants(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stripAdditionalLightOffVariants", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rendererFeatures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rendererFeatures", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* InternalCreateRenderer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCreateRenderer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_useNativeRenderPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useNativeRenderPass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useNativeRenderPass(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useNativeRenderPass", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x43[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ScriptableRendererData) == 0x40, "sizeof(UnityEngine_Rendering_Universal_ScriptableRendererData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRendererData, debugShaders) == 0x18, "UnityEngine_Rendering_Universal_ScriptableRendererData.debugShaders");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRendererData, probeVolumeResources) == 0x20, "UnityEngine_Rendering_Universal_ScriptableRendererData.probeVolumeResources");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRendererData, m_RendererFeatures) == 0x30, "UnityEngine_Rendering_Universal_ScriptableRendererData.m_RendererFeatures");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRendererData, m_RendererFeatureMap) == 0x38, "UnityEngine_Rendering_Universal_ScriptableRendererData.m_RendererFeatureMap");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRendererData, m_UseNativeRenderPass) == 0x40, "UnityEngine_Rendering_Universal_ScriptableRendererData.m_UseNativeRenderPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRendererData, m_StripShadowsOffVariants) == 0x41, "UnityEngine_Rendering_Universal_ScriptableRendererData.m_StripShadowsOffVariants");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRendererData, m_StripAdditionalLightOffVariants) == 0x42, "UnityEngine_Rendering_Universal_ScriptableRendererData.m_StripAdditionalLightOffVariants");
 
 }  // namespace pha::game

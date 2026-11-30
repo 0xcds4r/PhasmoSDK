@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,178 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Reflection_ReflectedInt;
-
-struct alignas(8) Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction : ::pha::game::Doozy_Runtime_Reactor_Reactions_IntReaction {
-    ::pha::game::Doozy_Runtime_Reactor_Reflection_ReflectedInt* _valueTarget_k__BackingField;  // 0x130
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction : ::pha::game::Doozy_Runtime_Reactor_Reactions_IntReaction {
+    uint8_t _pad_0x10[0x128];
     bool Enabled;  // 0x138
     uint8_t _pad_0x139[0x3];
     int32_t StartValue;  // 0x13c
-    int32_t FromReferenceValue;  // 0x140
-    int32_t ToReferenceValue;  // 0x144
+    Il2CppObject* FromReferenceValue;  // 0x140
+    Il2CppObject* ToReferenceValue() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x144, sizeof(value)); return value; }
     int32_t FromCustomValue;  // 0x148
     int32_t ToCustomValue;  // 0x14c
     int32_t FromOffset;  // 0x150
     int32_t ToOffset;  // 0x154
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Reactions.ReflectedIntReaction");
+        return klass;
+    }
+    int32_t get_fromCustomValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromCustomValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    ::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_ get_fromReferenceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromReferenceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_>(this);
+    }
+    void set_startValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_currentReflectedValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentReflectedValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_valueTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_valueTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_toReferenceValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toReferenceValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_fromOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_toCustomValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toCustomValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_fromOffset(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_valueTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_toOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_startValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_fromCustomValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromCustomValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fromReferenceValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromReferenceValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_toOffset(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_ get_toReferenceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toReferenceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_>(this);
+    }
+    void set_toCustomValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toCustomValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_currentReflectedValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentReflectedValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction) == 0x158, "sizeof(Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction, Enabled) == 0x138, "Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction.Enabled");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction, StartValue) == 0x13c, "Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction.StartValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction, FromReferenceValue) == 0x140, "Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction.FromReferenceValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction, FromCustomValue) == 0x148, "Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction.FromCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction, ToCustomValue) == 0x14c, "Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction.ToCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction, FromOffset) == 0x150, "Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction.FromOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction, ToOffset) == 0x154, "Doozy_Runtime_Reactor_Reactions_ReflectedIntReaction.ToOffset");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,32 +28,274 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_SubscriptionState_;
-struct System_Action_TaskCompletionSource_bool__;
-struct System_Action_byte___;
-struct System_Action_string_;
-struct Unity_Services_Wire_Internal_IChannelTokenProvider;
-
-struct alignas(8) Unity_Services_Wire_Internal_Subscription : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_string_* MessageReceived;  // 0x10
-    ::pha::game::System_Action_byte___* BinaryMessageReceived;  // 0x18
-    ::pha::game::System_Action* KickReceived;  // 0x20
-    ::pha::game::System_Action_SubscriptionState_* NewStateReceived;  // 0x28
-    ::pha::game::System_Action_TaskCompletionSource_bool__* UnsubscribeReceived;  // 0x30
-    ::pha::game::System_Action_TaskCompletionSource_bool__* SubscribeReceived;  // 0x38
-    ::pha::game::System_Action_string_* ErrorReceived;  // 0x40
-    ::pha::game::System_Action* DisposeReceived;  // 0x48
-    ::pha::il2cpp::Il2CppString* Channel;  // 0x50
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Internal_Subscription : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* MessageReceived;  // 0x10
+    Il2CppObject* BinaryMessageReceived;  // 0x18
+    Il2CppObject* KickReceived;  // 0x20
+    Il2CppObject* NewStateReceived;  // 0x28
+    Il2CppObject* UnsubscribeReceived;  // 0x30
+    Il2CppObject* SubscribeReceived;  // 0x38
+    Il2CppObject* ErrorReceived;  // 0x40
+    Il2CppObject* DisposeReceived;  // 0x48
+    Il2CppString* Channel;  // 0x50
     uint64_t Offset;  // 0x58
-    ::pha::il2cpp::Il2CppString* Epoch;  // 0x60
-    int32_t m_State;  // 0x68
-    uint8_t _pad_0x6c[0x4];
-    ::pha::game::Unity_Services_Wire_Internal_IChannelTokenProvider* m_TokenProvider;  // 0x70
+    Il2CppString* Epoch;  // 0x60
+    Il2CppObject* m_State;  // 0x68
+    Il2CppObject* m_TokenProvider;  // 0x70
     bool m_Disposed;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Internal.Subscription");
+        return klass;
+    }
+    void add_MessageReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_MessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_MessageReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_MessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_BinaryMessageReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_BinaryMessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_BinaryMessageReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_BinaryMessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_KickReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_KickReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_KickReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_KickReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_NewStateReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_NewStateReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_NewStateReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_NewStateReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_UnsubscribeReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_UnsubscribeReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_UnsubscribeReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_UnsubscribeReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_SubscribeReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_SubscribeReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_SubscribeReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_SubscribeReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_ErrorReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_ErrorReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_ErrorReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_ErrorReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_DisposeReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_DisposeReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_DisposeReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_DisposeReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsConnected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SubscriptionState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SubscriptionState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SubscriptionState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SubscriptionState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ChannelDisplay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChannelDisplay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* RetrieveTokenAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RetrieveTokenAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ValidateTokenData(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateTokenData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ProcessPublication(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessPublication", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnUnsubscriptionComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUnsubscriptionComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnKickReceived() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnKickReceived", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnConnectivityChangeReceived(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnectivityChangeReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* SubscribeAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubscribeAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* UnsubscribeAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsubscribeAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnError(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x79[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Internal_Subscription) == 0x80, "sizeof(Unity_Services_Wire_Internal_Subscription)");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, MessageReceived) == 0x10, "Unity_Services_Wire_Internal_Subscription.MessageReceived");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, BinaryMessageReceived) == 0x18, "Unity_Services_Wire_Internal_Subscription.BinaryMessageReceived");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, KickReceived) == 0x20, "Unity_Services_Wire_Internal_Subscription.KickReceived");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, NewStateReceived) == 0x28, "Unity_Services_Wire_Internal_Subscription.NewStateReceived");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, UnsubscribeReceived) == 0x30, "Unity_Services_Wire_Internal_Subscription.UnsubscribeReceived");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, SubscribeReceived) == 0x38, "Unity_Services_Wire_Internal_Subscription.SubscribeReceived");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, ErrorReceived) == 0x40, "Unity_Services_Wire_Internal_Subscription.ErrorReceived");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, DisposeReceived) == 0x48, "Unity_Services_Wire_Internal_Subscription.DisposeReceived");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, Channel) == 0x50, "Unity_Services_Wire_Internal_Subscription.Channel");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, Offset) == 0x58, "Unity_Services_Wire_Internal_Subscription.Offset");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, Epoch) == 0x60, "Unity_Services_Wire_Internal_Subscription.Epoch");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, m_State) == 0x68, "Unity_Services_Wire_Internal_Subscription.m_State");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, m_TokenProvider) == 0x70, "Unity_Services_Wire_Internal_Subscription.m_TokenProvider");
+static_assert(offsetof(Unity_Services_Wire_Internal_Subscription, m_Disposed) == 0x78, "Unity_Services_Wire_Internal_Subscription.m_Disposed");
 
 }  // namespace pha::game

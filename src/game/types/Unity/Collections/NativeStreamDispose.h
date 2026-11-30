@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/LowLevel/Unsafe/UnsafeStream.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Collections_NativeStreamDispose {
-    ::pha::game::Unity_Collections_LowLevel_Unsafe_UnsafeStream m_StreamData;  // 0x0
+    Il2CppObject* m_StreamData;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.NativeStreamDispose");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_NativeStreamDispose) == 0x28, "sizeof(Unity_Collections_NativeStreamDispose)");
+static_assert(offsetof(Unity_Collections_NativeStreamDispose, m_StreamData) == 0x0, "Unity_Collections_NativeStreamDispose.m_StreamData");
 
 }  // namespace pha::game

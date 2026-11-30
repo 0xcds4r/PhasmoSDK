@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaContent;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaComplexContent : ::pha::game::System_Xml_Schema_XmlSchemaContentModel {
-    ::pha::game::System_Xml_Schema_XmlSchemaContent* content;  // 0x50
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaComplexContent : ::pha::game::System_Xml_Schema_XmlSchemaContentModel {
+    Il2CppObject* content;  // 0x50
     bool isMixed;  // 0x58
     bool hasMixedAttribute;  // 0x59
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaComplexContent");
+        return klass;
+    }
+    bool get_IsMixed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMixed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsMixed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsMixed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Content() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Content", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Content(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Content", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasMixedAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasMixedAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x5a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaComplexContent) == 0x60, "sizeof(System_Xml_Schema_XmlSchemaComplexContent)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexContent, content) == 0x50, "System_Xml_Schema_XmlSchemaComplexContent.content");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexContent, isMixed) == 0x58, "System_Xml_Schema_XmlSchemaComplexContent.isMixed");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexContent, hasMixedAttribute) == 0x59, "System_Xml_Schema_XmlSchemaComplexContent.hasMixedAttribute");
 
 }  // namespace pha::game

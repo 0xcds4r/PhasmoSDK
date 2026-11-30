@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_Kernel32_SECURITY_ATTRIBUTES : ::pha::il2cpp::Il2CppObject {
-    uint32_t nLength;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t lpSecurityDescriptor;  // 0x18
-    int32_t bInheritHandle;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct Interop_Kernel32_SECURITY_ATTRIBUTES {
+    uint32_t nLength;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    Il2CppObject* lpSecurityDescriptor;  // 0x8
+    ::pha::game::Interop_BOOL bInheritHandle;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.Kernel32.SECURITY_ATTRIBUTES");
+        return klass;
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_Kernel32_SECURITY_ATTRIBUTES) == 0x28, "sizeof(Interop_Kernel32_SECURITY_ATTRIBUTES)");
+static_assert(offsetof(Interop_Kernel32_SECURITY_ATTRIBUTES, nLength) == 0x0, "Interop_Kernel32_SECURITY_ATTRIBUTES.nLength");
+static_assert(offsetof(Interop_Kernel32_SECURITY_ATTRIBUTES, lpSecurityDescriptor) == 0x8, "Interop_Kernel32_SECURITY_ATTRIBUTES.lpSecurityDescriptor");
+static_assert(offsetof(Interop_Kernel32_SECURITY_ATTRIBUTES, bInheritHandle) == 0x10, "Interop_Kernel32_SECURITY_ATTRIBUTES.bInheritHandle");
 
 }  // namespace pha::game

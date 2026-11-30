@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/CompositionLayer/XrSwapchain.h"
-#include "game/types/VIVE/OpenXR/XrRect2Di.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_CompositionLayer_XrSwapchainSubImage {
-    ::pha::game::VIVE_OpenXR_CompositionLayer_XrSwapchain swapchain;  // 0x0
-    ::pha::game::VIVE_OpenXR_XrRect2Di imageRect;  // 0x8
+    Il2CppObject* swapchain;  // 0x0
+    Il2CppObject* imageRect;  // 0x8
+    uint8_t _pad_0x10[0x8];
     uint32_t imageArrayIndex;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.CompositionLayer.XrSwapchainSubImage");
+        return klass;
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_CompositionLayer_XrSwapchainSubImage) == 0x20, "sizeof(VIVE_OpenXR_CompositionLayer_XrSwapchainSubImage)");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrSwapchainSubImage, swapchain) == 0x0, "VIVE_OpenXR_CompositionLayer_XrSwapchainSubImage.swapchain");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrSwapchainSubImage, imageRect) == 0x8, "VIVE_OpenXR_CompositionLayer_XrSwapchainSubImage.imageRect");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_XrSwapchainSubImage, imageArrayIndex) == 0x18, "VIVE_OpenXR_CompositionLayer_XrSwapchainSubImage.imageArrayIndex");
 
 }  // namespace pha::game

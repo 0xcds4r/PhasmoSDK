@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VolumetricFogAndMist2_FogVoid : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct VolumetricFogAndMist2_FogVoid : ::pha::unity::MonoBehaviour {
     float roundness;  // 0x20
     float falloff;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VolumetricFogAndMist2.FogVoid");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VolumetricFogAndMist2_FogVoid) == 0x28, "sizeof(VolumetricFogAndMist2_FogVoid)");
+static_assert(offsetof(VolumetricFogAndMist2_FogVoid, roundness) == 0x20, "VolumetricFogAndMist2_FogVoid.roundness");
+static_assert(offsetof(VolumetricFogAndMist2_FogVoid, falloff) == 0x24, "VolumetricFogAndMist2_FogVoid.falloff");
 
 }  // namespace pha::game

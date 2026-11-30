@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/ActionBasedContinuousTurnProvider.h"
+#include "game/types/UnityEngine/XR/Interaction/Toolkit/Locomotion/Turning/ContinuousTurnProvider.h"
 
 namespace pha::game {
 
@@ -29,17 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ActionBasedContinuousPhysicsTurnProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_ActionBasedContinuousTurnProvider {
+#pragma pack(push, 1)
+struct ActionBasedContinuousPhysicsTurnProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_Turning_ContinuousTurnProvider {
+    Il2CppObject* playerRoot;  // 0xc0
+    Il2CppObject* playerCollider;  // 0xc8
+    Il2CppObject* field_d0;  // 0xd0
+    uint8_t _pad_0xd8[0x4];
+    bool field_dc;  // 0xdc
+    bool field_dd;  // 0xdd
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ActionBasedContinuousPhysicsTurnProvider");
         return klass;
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void FixedUpdate() {
         static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
@@ -48,8 +49,21 @@ struct alignas(8) ActionBasedContinuousPhysicsTurnProvider : ::pha::game::UnityE
         }
         method.Invoke<void>(this);
     }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xde[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ActionBasedContinuousPhysicsTurnProvider) == 0x80, "sizeof(ActionBasedContinuousPhysicsTurnProvider)");
+static_assert(offsetof(ActionBasedContinuousPhysicsTurnProvider, playerRoot) == 0xc0, "ActionBasedContinuousPhysicsTurnProvider.playerRoot");
+static_assert(offsetof(ActionBasedContinuousPhysicsTurnProvider, playerCollider) == 0xc8, "ActionBasedContinuousPhysicsTurnProvider.playerCollider");
+static_assert(offsetof(ActionBasedContinuousPhysicsTurnProvider, field_d0) == 0xd0, "ActionBasedContinuousPhysicsTurnProvider.field_d0");
+static_assert(offsetof(ActionBasedContinuousPhysicsTurnProvider, field_dc) == 0xdc, "ActionBasedContinuousPhysicsTurnProvider.field_dc");
+static_assert(offsetof(ActionBasedContinuousPhysicsTurnProvider, field_dd) == 0xdd, "ActionBasedContinuousPhysicsTurnProvider.field_dd");
 
 }  // namespace pha::game

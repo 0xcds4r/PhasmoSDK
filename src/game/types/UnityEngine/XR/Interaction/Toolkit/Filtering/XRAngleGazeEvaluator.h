@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_XRAngleGazeEvaluator : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator {
-    ::pha::unity::Transform* m_GazeTransform;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Filtering_XRAngleGazeEvaluator : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator {
+    Il2CppObject* m_GazeTransform;  // 0x30
     float m_MaxAngle;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Filtering.XRAngleGazeEvaluator");
+        return klass;
+    }
+    static Il2CppObject* GetXROriginCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXROriginCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_gazeTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gazeTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_gazeTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_gazeTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_maxAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxAngle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitializeGazeTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeGazeTransform", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float CalculateNormalizedScore(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateNormalizedScore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRAngleGazeEvaluator) == 0x40, "sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRAngleGazeEvaluator)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRAngleGazeEvaluator, m_GazeTransform) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRAngleGazeEvaluator.m_GazeTransform");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRAngleGazeEvaluator, m_MaxAngle) == 0x38, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRAngleGazeEvaluator.m_MaxAngle");
 
 }  // namespace pha::game

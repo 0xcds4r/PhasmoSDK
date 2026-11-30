@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_WebSockets_WebSocketException : ::pha::game::System_ComponentModel_Win32Exception {
-    int32_t _webSocketErrorCode;  // 0x98
-    uint8_t _tail_0x9c[0x4];
+#pragma pack(push, 1)
+struct System_Net_WebSockets_WebSocketException : ::pha::game::System_ComponentModel_Win32Exception {
+    Il2CppObject* _webSocketErrorCode;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebSockets.WebSocketException");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t get_ErrorCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ErrorCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppString* GetErrorMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetErrorMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void SetErrorCodeOnError(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetErrorCodeOnError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool Succeeded(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Succeeded", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebSockets_WebSocketException) == 0xa0, "sizeof(System_Net_WebSockets_WebSocketException)");
+static_assert(offsetof(System_Net_WebSockets_WebSocketException, _webSocketErrorCode) == 0x98, "System_Net_WebSockets_WebSocketException._webSocketErrorCode");
 
 }  // namespace pha::game

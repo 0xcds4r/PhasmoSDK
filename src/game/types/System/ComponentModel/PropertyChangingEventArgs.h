@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_PropertyChangingEventArgs : ::pha::game::System_EventArgs {
-    ::pha::il2cpp::Il2CppString* _propertyName;  // 0x10
+#pragma pack(push, 1)
+struct System_ComponentModel_PropertyChangingEventArgs : ::pha::game::System_EventArgs {
+    Il2CppString* _propertyName;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.PropertyChangingEventArgs");
+        return klass;
+    }
+    Il2CppString* get_PropertyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PropertyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_PropertyChangingEventArgs) == 0x18, "sizeof(System_ComponentModel_PropertyChangingEventArgs)");
+static_assert(offsetof(System_ComponentModel_PropertyChangingEventArgs, _propertyName) == 0x10, "System_ComponentModel_PropertyChangingEventArgs._propertyName");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Playables/PlayableOutput.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,19 +28,75 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Playables_FrameData : ::pha::il2cpp::Il2CppObject {
-    uint64_t m_FrameID;  // 0x10
-    double m_DeltaTime;  // 0x18
-    float m_Weight;  // 0x20
-    float m_EffectiveWeight;  // 0x24
-    double m_EffectiveParentDelay;  // 0x28
-    float m_EffectiveParentSpeed;  // 0x30
-    float m_EffectiveSpeed;  // 0x34
-    int32_t m_Flags;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_Playables_PlayableOutput m_Output;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Playables_FrameData {
+    uint64_t m_FrameID;  // 0x0
+    double m_DeltaTime;  // 0x8
+    float m_Weight;  // 0x10
+    float m_EffectiveWeight;  // 0x14
+    double m_EffectiveParentDelay;  // 0x18
+    float m_EffectiveParentSpeed;  // 0x20
+    float m_EffectiveSpeed;  // 0x24
+    ::pha::game::FrameData_Flags m_Flags;  // 0x28
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* m_Output;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Playables.FrameData");
+        return klass;
+    }
+    bool HasFlags(::pha::game::FrameData_Flags a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasFlags", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    float get_deltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_effectiveSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_effectiveSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    ::pha::game::FrameData_EvaluationType get_evaluationType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_evaluationType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::FrameData_EvaluationType>(this);
+    }
+    bool get_timeLooped() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timeLooped", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_output() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_output", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Playables_FrameData) == 0x50, "sizeof(UnityEngine_Playables_FrameData)");
+static_assert(offsetof(UnityEngine_Playables_FrameData, m_FrameID) == 0x0, "UnityEngine_Playables_FrameData.m_FrameID");
+static_assert(offsetof(UnityEngine_Playables_FrameData, m_DeltaTime) == 0x8, "UnityEngine_Playables_FrameData.m_DeltaTime");
+static_assert(offsetof(UnityEngine_Playables_FrameData, m_Weight) == 0x10, "UnityEngine_Playables_FrameData.m_Weight");
+static_assert(offsetof(UnityEngine_Playables_FrameData, m_EffectiveWeight) == 0x14, "UnityEngine_Playables_FrameData.m_EffectiveWeight");
+static_assert(offsetof(UnityEngine_Playables_FrameData, m_EffectiveParentDelay) == 0x18, "UnityEngine_Playables_FrameData.m_EffectiveParentDelay");
+static_assert(offsetof(UnityEngine_Playables_FrameData, m_EffectiveParentSpeed) == 0x20, "UnityEngine_Playables_FrameData.m_EffectiveParentSpeed");
+static_assert(offsetof(UnityEngine_Playables_FrameData, m_EffectiveSpeed) == 0x24, "UnityEngine_Playables_FrameData.m_EffectiveSpeed");
+static_assert(offsetof(UnityEngine_Playables_FrameData, m_Flags) == 0x28, "UnityEngine_Playables_FrameData.m_Flags");
+static_assert(offsetof(UnityEngine_Playables_FrameData, m_Output) == 0x30, "UnityEngine_Playables_FrameData.m_Output");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_CloudCode_Internal_Http_DeserializationSettings : ::pha::il2cpp::Il2CppObject {
-    int32_t MissingMemberHandling;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Internal_Http_DeserializationSettings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* MissingMemberHandling;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Internal.Http.DeserializationSettings");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Internal_Http_DeserializationSettings) == 0x18, "sizeof(Unity_Services_CloudCode_Internal_Http_DeserializationSettings)");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_Http_DeserializationSettings, MissingMemberHandling) == 0x10, "Unity_Services_CloudCode_Internal_Http_DeserializationSettings.MissingMemberHandling");
 
 }  // namespace pha::game

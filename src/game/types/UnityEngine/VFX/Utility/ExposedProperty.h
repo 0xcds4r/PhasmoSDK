@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_VFX_Utility_ExposedProperty : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_ExposedProperty : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_Name;  // 0x10
     int32_t m_Id;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.ExposedProperty");
+        return klass;
+    }
+    static Il2CppObject* op_Implicit(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* op_Explicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Explicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* op_Addition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Addition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_ExposedProperty) == 0x20, "sizeof(UnityEngine_VFX_Utility_ExposedProperty)");
+static_assert(offsetof(UnityEngine_VFX_Utility_ExposedProperty, m_Name) == 0x10, "UnityEngine_VFX_Utility_ExposedProperty.m_Name");
+static_assert(offsetof(UnityEngine_VFX_Utility_ExposedProperty, m_Id) == 0x18, "UnityEngine_VFX_Utility_ExposedProperty.m_Id");
 
 }  // namespace pha::game

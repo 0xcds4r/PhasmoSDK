@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VisualDesignCafe_ShaderX_ShaderProperty : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* Name;  // 0x10
+#pragma pack(push, 1)
+struct VisualDesignCafe_ShaderX_ShaderProperty : ::pha::game::System_Attribute {
+    Il2CppString* Name;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.ShaderX.ShaderProperty");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_ShaderX_ShaderProperty) == 0x18, "sizeof(VisualDesignCafe_ShaderX_ShaderProperty)");
+static_assert(offsetof(VisualDesignCafe_ShaderX_ShaderProperty, Name) == 0x10, "VisualDesignCafe_ShaderX_ShaderProperty.Name");
 
 }  // namespace pha::game

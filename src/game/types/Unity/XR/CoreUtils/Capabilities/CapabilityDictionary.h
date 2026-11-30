@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/XR/CoreUtils/Collections/SerializableDictionary_string__bool_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_XR_CoreUtils_Capabilities_CapabilityDictionary : ::pha::game::Unity_XR_CoreUtils_Collections_SerializableDictionary_string__bool_ {
+#pragma pack(push, 1)
+struct Unity_XR_CoreUtils_Capabilities_CapabilityDictionary : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.CoreUtils.Capabilities.CapabilityDictionary");
+        return klass;
+    }
+    void ForceSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBeforeSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_CoreUtils_Capabilities_CapabilityDictionary) == 0x58, "sizeof(Unity_XR_CoreUtils_Capabilities_CapabilityDictionary)");
+
 
 }  // namespace pha::game

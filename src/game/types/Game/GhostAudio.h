@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,53 +32,21 @@ using il2cpp::Il2CppString;
 
 struct GhostAI;
 struct Noise;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct GhostAudio : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::GhostAI* ghostAI;  // 0x28
-    ::pha::unity::AudioSource* musicBoxSource;  // 0x30
+    Il2CppObject* musicBoxSource;  // 0x30
     ::pha::game::Noise* sfxNoise;  // 0x38
-    ::pha::game::Noise* loopNoise;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* screamSoundClips;  // 0x48
-    ::pha::game::UnityEngine_AudioClip* huntSound;  // 0x50
+    ::pha::game::Noise* field_40;  // 0x40
+    float loopVolumePlayerVisible;  // 0x48
+    float loopVolumeDefault;  // 0x4c
+    Il2CppObject* screamSoundClips;  // 0x50
+    Il2CppObject* huntSound;  // 0x58
+    Il2CppObject* field_60;  // 0x60
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostAudio");
         return klass;
-    }
-    void SetHuntingSound(int32_t a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetHuntingSound", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetMusicBoxSound(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetMusicBoxSound", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PlaySound(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaySound", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void StopSound() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopSound", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StopSoundNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopSoundNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void PlaySoundNetworked(int32_t a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("PlaySoundNetworked", 2);
@@ -86,29 +55,15 @@ struct GhostAudio : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void TurnOnOrOffAppearSource(bool a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOnOrOffAppearSource", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void TurnOnOrOffAppearSourceSync(bool a0, bool a1, int32_t a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOnOrOffAppearSourceSync", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    void PlayOrStopAppearSource(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayOrStopAppearSource", 1);
+    void StopSoundNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopSoundNetworked", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void PlayOrStopAppearSourceSync(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayOrStopAppearSourceSync", 2);
+    void TurnOnOrOffAppearSource(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOnOrOffAppearSource", 2);
         if (!method) {
             return;
         }
@@ -121,14 +76,80 @@ struct GhostAudio : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1);
     }
+    void LocalSetRecorderGhostState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocalSetRecorderGhostState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PlayOrStopAppearSource(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayOrStopAppearSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TurnOnOrOffAppearSourceSync(bool a0, bool a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOnOrOffAppearSourceSync", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetHuntingSound(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHuntingSound", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void NetworkedSetRecorderGhostState(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedSetRecorderGhostState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PlayOrStopAppearSourceSync(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayOrStopAppearSourceSync", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PlaySound(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaySound", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMusicBoxSound(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMusicBoxSound", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StopSound() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopSound", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostAudio, ghostAI) == 0x28, "GhostAudio.ghostAI");
 static_assert(offsetof(GhostAudio, musicBoxSource) == 0x30, "GhostAudio.musicBoxSource");
 static_assert(offsetof(GhostAudio, sfxNoise) == 0x38, "GhostAudio.sfxNoise");
-static_assert(offsetof(GhostAudio, loopNoise) == 0x40, "GhostAudio.loopNoise");
-static_assert(offsetof(GhostAudio, screamSoundClips) == 0x48, "GhostAudio.screamSoundClips");
-static_assert(offsetof(GhostAudio, huntSound) == 0x50, "GhostAudio.huntSound");
-static_assert(sizeof(GhostAudio) == 0x58, "sizeof(GhostAudio)");
+static_assert(offsetof(GhostAudio, field_40) == 0x40, "GhostAudio.field_40");
+static_assert(offsetof(GhostAudio, loopVolumePlayerVisible) == 0x48, "GhostAudio.loopVolumePlayerVisible");
+static_assert(offsetof(GhostAudio, loopVolumeDefault) == 0x4c, "GhostAudio.loopVolumeDefault");
+static_assert(offsetof(GhostAudio, screamSoundClips) == 0x50, "GhostAudio.screamSoundClips");
+static_assert(offsetof(GhostAudio, huntSound) == 0x58, "GhostAudio.huntSound");
+static_assert(offsetof(GhostAudio, field_60) == 0x60, "GhostAudio.field_60");
 
 }  // namespace pha::game

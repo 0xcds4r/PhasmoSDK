@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Micosmo/SensorToolkit/PulseHandle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,29 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_BasePulsableSensor;
-struct Micosmo_SensorToolkit_ObservableFloat;
-struct Micosmo_SensorToolkit_PulseRoutine_ObservableMode;
-struct System_Func_IEnumerator__Coroutine_;
-struct UnityEngine_Coroutine;
-struct UnityEngine_WaitForFixedUpdate;
+struct PulseRoutine_ObservableMode;
 
-struct alignas(8) Micosmo_SensorToolkit_PulseRoutine : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Micosmo_SensorToolkit_PulseRoutine_ObservableMode* Mode;  // 0x10
-    int32_t UpdateFunction;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::Micosmo_SensorToolkit_ObservableFloat* Interval;  // 0x20
-    ::pha::game::Micosmo_SensorToolkit_BasePulsableSensor* pulsable;  // 0x28
-    ::pha::game::System_Func_IEnumerator__Coroutine_* startEachFrame;  // 0x30
-    ::pha::game::System_Func_IEnumerator__Coroutine_* startFixedInterval;  // 0x38
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_PulseRoutine : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::PulseRoutine_ObservableMode* Mode;  // 0x10
+    Il2CppObject* UpdateFunction;  // 0x18
+    Il2CppObject* Interval;  // 0x20
+    Il2CppObject* pulsable;  // 0x28
+    Il2CppObject* startEachFrame;  // 0x30
+    Il2CppObject* startFixedInterval;  // 0x38
     float steppedPulseDelay;  // 0x40
     float prevPulseTime;  // 0x44
-    ::pha::game::UnityEngine_Coroutine* pulseRoutine;  // 0x48
-    ::pha::game::Micosmo_SensorToolkit_PulseHandle pulseHandle;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::game::UnityEngine_WaitForFixedUpdate* waitForFixedUpdate;  // 0x58
+    Il2CppObject* pulseRoutine;  // 0x48
+    Il2CppObject* pulseHandle;  // 0x50
+    Il2CppObject* waitForFixedUpdate;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.PulseRoutine");
+        return klass;
+    }
+    float get_dt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_PulseRoutine) == 0x60, "sizeof(Micosmo_SensorToolkit_PulseRoutine)");
+static_assert(offsetof(Micosmo_SensorToolkit_PulseRoutine, Mode) == 0x10, "Micosmo_SensorToolkit_PulseRoutine.Mode");
+static_assert(offsetof(Micosmo_SensorToolkit_PulseRoutine, UpdateFunction) == 0x18, "Micosmo_SensorToolkit_PulseRoutine.UpdateFunction");
+static_assert(offsetof(Micosmo_SensorToolkit_PulseRoutine, Interval) == 0x20, "Micosmo_SensorToolkit_PulseRoutine.Interval");
+static_assert(offsetof(Micosmo_SensorToolkit_PulseRoutine, pulsable) == 0x28, "Micosmo_SensorToolkit_PulseRoutine.pulsable");
+static_assert(offsetof(Micosmo_SensorToolkit_PulseRoutine, startEachFrame) == 0x30, "Micosmo_SensorToolkit_PulseRoutine.startEachFrame");
+static_assert(offsetof(Micosmo_SensorToolkit_PulseRoutine, startFixedInterval) == 0x38, "Micosmo_SensorToolkit_PulseRoutine.startFixedInterval");
+static_assert(offsetof(Micosmo_SensorToolkit_PulseRoutine, steppedPulseDelay) == 0x40, "Micosmo_SensorToolkit_PulseRoutine.steppedPulseDelay");
+static_assert(offsetof(Micosmo_SensorToolkit_PulseRoutine, prevPulseTime) == 0x44, "Micosmo_SensorToolkit_PulseRoutine.prevPulseTime");
+static_assert(offsetof(Micosmo_SensorToolkit_PulseRoutine, pulseRoutine) == 0x48, "Micosmo_SensorToolkit_PulseRoutine.pulseRoutine");
+static_assert(offsetof(Micosmo_SensorToolkit_PulseRoutine, pulseHandle) == 0x50, "Micosmo_SensorToolkit_PulseRoutine.pulseHandle");
+static_assert(offsetof(Micosmo_SensorToolkit_PulseRoutine, waitForFixedUpdate) == 0x58, "Micosmo_SensorToolkit_PulseRoutine.waitForFixedUpdate");
 
 }  // namespace pha::game

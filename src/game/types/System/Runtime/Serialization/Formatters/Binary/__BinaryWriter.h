@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,49 +28,382 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_IO_BinaryWriter;
-struct System_IO_Stream;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryArray;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryAssembly;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryMethodCall;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryObject;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryObjectString;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryObjectWithMap;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryObjectWithMapTyped;
-struct System_Runtime_Serialization_Formatters_Binary_MemberPrimitiveTyped;
-struct System_Runtime_Serialization_Formatters_Binary_MemberPrimitiveUnTyped;
-struct System_Runtime_Serialization_Formatters_Binary_MemberReference;
-struct System_Runtime_Serialization_Formatters_Binary_ObjectNull;
-struct System_Runtime_Serialization_Formatters_Binary_ObjectWriter;
+struct Stream;
 
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary___BinaryWriter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_Stream* sout;  // 0x10
-    int32_t formatterTypeStyle;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Collections_Hashtable* objectMapTable;  // 0x20
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_ObjectWriter* objectWriter;  // 0x28
-    ::pha::game::System_IO_BinaryWriter* dataWriter;  // 0x30
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary___BinaryWriter : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::Stream* sout;  // 0x10
+    Il2CppObject* formatterTypeStyle;  // 0x18
+    Il2CppObject* objectMapTable;  // 0x20
+    Il2CppObject* objectWriter;  // 0x28
+    Il2CppObject* dataWriter;  // 0x30
     int32_t m_nestedObjectCount;  // 0x38
     int32_t nullCount;  // 0x3c
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryMethodCall* binaryMethodCall;  // 0x40
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn* binaryMethodReturn;  // 0x48
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryObject* binaryObject;  // 0x50
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryObjectWithMap* binaryObjectWithMap;  // 0x58
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryObjectWithMapTyped* binaryObjectWithMapTyped;  // 0x60
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryObjectString* binaryObjectString;  // 0x68
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryArray* binaryArray;  // 0x70
-    Il2CppArray<uint8_t>* byteBuffer;  // 0x78
+    Il2CppObject* binaryMethodCall;  // 0x40
+    Il2CppObject* binaryMethodReturn;  // 0x48
+    Il2CppObject* binaryObject;  // 0x50
+    Il2CppObject* binaryObjectWithMap;  // 0x58
+    Il2CppObject* binaryObjectWithMapTyped;  // 0x60
+    Il2CppObject* binaryObjectString;  // 0x68
+    Il2CppObject* binaryArray;  // 0x70
+    uint8_t byteBuffer;  // 0x78
+    uint8_t _pad_0x79[0x7];
     int32_t chunkSize;  // 0x80
     uint8_t _pad_0x84[0x4];
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_MemberPrimitiveUnTyped* memberPrimitiveUnTyped;  // 0x88
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_MemberPrimitiveTyped* memberPrimitiveTyped;  // 0x90
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_ObjectNull* objectNull;  // 0x98
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_MemberReference* memberReference;  // 0xa0
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryAssembly* binaryAssembly;  // 0xa8
+    Il2CppObject* memberPrimitiveUnTyped;  // 0x88
+    Il2CppObject* memberPrimitiveTyped;  // 0x90
+    Il2CppObject* objectNull;  // 0x98
+    Il2CppObject* memberReference;  // 0xa0
+    Il2CppObject* binaryAssembly;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.__BinaryWriter");
+        return klass;
+    }
+    void WriteBegin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBegin", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEnd", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteBoolean(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBoolean", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteByte(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteByte", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteBytes(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteBytes(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBytes", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteChar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteChars(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteChars", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteDecimal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDecimal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteSingle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSingle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteDouble(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDouble", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteInt16(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteInt16", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteInt32(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteInt32", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteInt64(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteInt64", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteSByte(int8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSByte", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteTimeSpan(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTimeSpan", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteDateTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDateTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteUInt16(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteUInt16", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteUInt32(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteUInt32", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteUInt64(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteUInt64", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteObjectEnd(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteObjectEnd", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteSerializationHeaderEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSerializationHeaderEnd", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteSerializationHeader(int32_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSerializationHeader", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteMethodCall() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteMethodCall", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteMethodReturn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteMethodReturn", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteObject(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppString* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteObject", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void WriteObjectString(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteObjectString", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteSingleArray(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSingleArray", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void WriteArrayAsBytes(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteArrayAsBytes", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteJaggedArray(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteJaggedArray", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void WriteRectangleArray(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRectangleArray", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void WriteObjectByteArray(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, int32_t a5, uint8_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteObjectByteArray", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void WriteMember(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteMember", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteNullMember(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNullMember", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteMemberObjectRef(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteMemberObjectRef", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteMemberNested(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteMemberNested", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteMemberString(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteMemberString", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteItem(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteItem", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteNullItem(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNullItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteDelayedNullItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDelayedNullItem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteItemEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteItemEnd", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InternalWriteItemNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalWriteItemNull", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteItemObjectRef(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteItemObjectRef", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteAssembly(Il2CppObject* a0, Il2CppString* a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAssembly", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter) == 0xb0, "sizeof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, sout) == 0x10, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.sout");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, formatterTypeStyle) == 0x18, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.formatterTypeStyle");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, objectMapTable) == 0x20, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.objectMapTable");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, objectWriter) == 0x28, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.objectWriter");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, dataWriter) == 0x30, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.dataWriter");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, m_nestedObjectCount) == 0x38, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.m_nestedObjectCount");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, nullCount) == 0x3c, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.nullCount");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, binaryMethodCall) == 0x40, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.binaryMethodCall");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, binaryMethodReturn) == 0x48, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.binaryMethodReturn");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, binaryObject) == 0x50, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.binaryObject");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, binaryObjectWithMap) == 0x58, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.binaryObjectWithMap");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, binaryObjectWithMapTyped) == 0x60, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.binaryObjectWithMapTyped");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, binaryObjectString) == 0x68, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.binaryObjectString");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, binaryArray) == 0x70, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.binaryArray");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, byteBuffer) == 0x78, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.byteBuffer");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, chunkSize) == 0x80, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.chunkSize");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, memberPrimitiveUnTyped) == 0x88, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.memberPrimitiveUnTyped");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, memberPrimitiveTyped) == 0x90, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.memberPrimitiveTyped");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, objectNull) == 0x98, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.objectNull");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, memberReference) == 0xa0, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.memberReference");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary___BinaryWriter, binaryAssembly) == 0xa8, "System_Runtime_Serialization_Formatters_Binary___BinaryWriter.binaryAssembly");
 
 }  // namespace pha::game

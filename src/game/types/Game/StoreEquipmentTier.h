@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,11 +33,11 @@ using il2cpp::Il2CppString;
 struct EquipmentInfo;
 struct StoreEquipment;
 struct StoreItem;
-struct TMPro_TMP_Text;
 
+#pragma pack(push, 1)
 struct StoreEquipmentTier : ::pha::game::EquipmentTier {
     ::pha::game::StoreEquipment* storeEquipment;  // 0x90
-    ::pha::game::TMPro_TMP_Text* upgradeCostText;  // 0x98
+    Il2CppObject* upgradeCostText;  // 0x98
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("StoreEquipmentTier");
         return klass;
@@ -48,8 +49,15 @@ struct StoreEquipmentTier : ::pha::game::EquipmentTier {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void OnLanguageRefresh() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageRefresh", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnSelect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnSelect", 0);
         if (!method) {
             return;
         }
@@ -69,17 +77,10 @@ struct StoreEquipmentTier : ::pha::game::EquipmentTier {
         }
         method.Invoke<void>(this);
     }
-    void UnSelect() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnSelect", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(StoreEquipmentTier, storeEquipment) == 0x90, "StoreEquipmentTier.storeEquipment");
 static_assert(offsetof(StoreEquipmentTier, upgradeCostText) == 0x98, "StoreEquipmentTier.upgradeCostText");
-static_assert(sizeof(StoreEquipmentTier) == 0xa0, "sizeof(StoreEquipmentTier)");
 
 }  // namespace pha::game

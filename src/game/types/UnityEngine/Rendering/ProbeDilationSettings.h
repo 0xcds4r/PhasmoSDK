@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_ProbeDilationSettings {
     bool enableDilation;  // 0x0
     uint8_t _pad_0x1[0x3];
@@ -34,9 +36,32 @@ struct UnityEngine_Rendering_ProbeDilationSettings {
     float dilationValidityThreshold;  // 0x8
     int32_t dilationIterations;  // 0xc
     bool squaredDistWeighting;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProbeDilationSettings");
+        return klass;
+    }
+    void SetDefaults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaults", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpgradeFromTo(::pha::game::ProbeVolumeBakingProcessSettings_SettingsVersion a0, ::pha::game::ProbeVolumeBakingProcessSettings_SettingsVersion a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpgradeFromTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     uint8_t _tail_0x11[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProbeDilationSettings) == 0x14, "sizeof(UnityEngine_Rendering_ProbeDilationSettings)");
+static_assert(offsetof(UnityEngine_Rendering_ProbeDilationSettings, enableDilation) == 0x0, "UnityEngine_Rendering_ProbeDilationSettings.enableDilation");
+static_assert(offsetof(UnityEngine_Rendering_ProbeDilationSettings, dilationDistance) == 0x4, "UnityEngine_Rendering_ProbeDilationSettings.dilationDistance");
+static_assert(offsetof(UnityEngine_Rendering_ProbeDilationSettings, dilationValidityThreshold) == 0x8, "UnityEngine_Rendering_ProbeDilationSettings.dilationValidityThreshold");
+static_assert(offsetof(UnityEngine_Rendering_ProbeDilationSettings, dilationIterations) == 0xc, "UnityEngine_Rendering_ProbeDilationSettings.dilationIterations");
+static_assert(offsetof(UnityEngine_Rendering_ProbeDilationSettings, squaredDistWeighting) == 0x10, "UnityEngine_Rendering_ProbeDilationSettings.squaredDistWeighting");
 
 }  // namespace pha::game

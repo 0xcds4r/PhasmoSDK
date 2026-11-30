@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/IntegratedSubsystem/XRInputSubsystemDescriptor_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,105 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_XRInputSubsystem_;
-struct System_Collections_Generic_List_ulong_;
-
-struct alignas(8) UnityEngine_XR_XRInputSubsystem : ::pha::game::UnityEngine_IntegratedSubsystem_XRInputSubsystemDescriptor_ {
-    ::pha::game::System_Action_XRInputSubsystem_* trackingOriginUpdated;  // 0x20
-    ::pha::game::System_Action_XRInputSubsystem_* boundaryChanged;  // 0x28
-    ::pha::game::System_Collections_Generic_List_ulong_* m_DeviceIdsCache;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_XR_XRInputSubsystem : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* trackingOriginUpdated;  // 0x20
+    Il2CppObject* boundaryChanged;  // 0x28
+    Il2CppObject* m_DeviceIdsCache;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.XRInputSubsystem");
+        return klass;
+    }
+    bool TryRecenter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryRecenter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool TrySetTrackingOriginMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetTrackingOriginMode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetTrackingOriginMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTrackingOriginMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetSupportedTrackingOriginModes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSupportedTrackingOriginModes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_trackingOriginUpdated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_trackingOriginUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_trackingOriginUpdated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_trackingOriginUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void InvokeTrackingOriginUpdatedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeTrackingOriginUpdatedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InvokeBoundaryChangedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeBoundaryChangedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool TryRecenter_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryRecenter_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool TrySetTrackingOriginMode_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetTrackingOriginMode_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* GetTrackingOriginMode_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTrackingOriginMode_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetSupportedTrackingOriginModes_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSupportedTrackingOriginModes_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_XRInputSubsystem) == 0x38, "sizeof(UnityEngine_XR_XRInputSubsystem)");
+static_assert(offsetof(UnityEngine_XR_XRInputSubsystem, trackingOriginUpdated) == 0x20, "UnityEngine_XR_XRInputSubsystem.trackingOriginUpdated");
+static_assert(offsetof(UnityEngine_XR_XRInputSubsystem, boundaryChanged) == 0x28, "UnityEngine_XR_XRInputSubsystem.boundaryChanged");
+static_assert(offsetof(UnityEngine_XR_XRInputSubsystem, m_DeviceIdsCache) == 0x30, "UnityEngine_XR_XRInputSubsystem.m_DeviceIdsCache");
 
 }  // namespace pha::game

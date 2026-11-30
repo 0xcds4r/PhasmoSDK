@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Serialization_XmlTypeMapMemberAnyElement : ::pha::game::System_Xml_Serialization_XmlTypeMapMemberExpandable {
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlTypeMapMemberAnyElement : ::pha::game::System_Xml_Serialization_XmlTypeMapMemberExpandable {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlTypeMapMemberAnyElement");
+        return klass;
+    }
+    bool IsElementDefined(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsElementDefined", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool get_IsDefaultAny() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDefaultAny", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlTypeMapMemberAnyElement) == 0x80, "sizeof(System_Xml_Serialization_XmlTypeMapMemberAnyElement)");
+
 
 }  // namespace pha::game

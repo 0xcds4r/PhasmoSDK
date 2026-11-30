@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/XmlNamespaceManager/NamespaceDeclaration.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,24 +30,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__int_;
-struct System_Xml_XmlNameTable;
-struct System_Xml_XmlNamespaceManager_NamespaceDeclaration;
-
-struct alignas(8) System_Xml_XmlNamespaceManager : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Xml_XmlNamespaceManager_NamespaceDeclaration*>* nsdecls;  // 0x10
-    int32_t lastDecl;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x20
+#pragma pack(push, 1)
+struct System_Xml_XmlNamespaceManager : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::XmlNamespaceManager_NamespaceDeclaration nsdecls;  // 0x10
+    int32_t lastDecl() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    Il2CppObject* nameTable() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
     int32_t scopeId;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Collections_Generic_Dictionary_string__int_* hashTable;  // 0x30
+    Il2CppObject* hashTable;  // 0x30
     bool useHashtable;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::il2cpp::Il2CppString* xml;  // 0x40
-    ::pha::il2cpp::Il2CppString* xmlNs;  // 0x48
+    Il2CppString* xml;  // 0x40
+    Il2CppString* xmlNs;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlNamespaceManager");
+        return klass;
+    }
+    Il2CppObject* get_NameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_DefaultNamespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultNamespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void PushScope() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushScope", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool PopScope() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopScope", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void AddNamespace(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNamespace", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveNamespace(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveNamespace", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetNamespacesInScope(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNamespacesInScope", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* LookupNamespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookupNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    int32_t LookupNamespaceDecl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookupNamespaceDecl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppString* LookupPrefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookupPrefix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlNamespaceManager) == 0x50, "sizeof(System_Xml_XmlNamespaceManager)");
+static_assert(offsetof(System_Xml_XmlNamespaceManager, nsdecls) == 0x10, "System_Xml_XmlNamespaceManager.nsdecls");
+static_assert(offsetof(System_Xml_XmlNamespaceManager, scopeId) == 0x28, "System_Xml_XmlNamespaceManager.scopeId");
+static_assert(offsetof(System_Xml_XmlNamespaceManager, hashTable) == 0x30, "System_Xml_XmlNamespaceManager.hashTable");
+static_assert(offsetof(System_Xml_XmlNamespaceManager, useHashtable) == 0x38, "System_Xml_XmlNamespaceManager.useHashtable");
+static_assert(offsetof(System_Xml_XmlNamespaceManager, xml) == 0x40, "System_Xml_XmlNamespaceManager.xml");
+static_assert(offsetof(System_Xml_XmlNamespaceManager, xmlNs) == 0x48, "System_Xml_XmlNamespaceManager.xmlNs");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Pose.h"
-#include "game/types/Game/VIVE_OpenXR_PlaneDetection_VivePlaneDetection/XrPlaneDetectorLocationEXT.h"
+#include "game/types/VivePlaneDetection/XrPlaneDetectorLocationEXT.h"
 
 namespace pha::game {
 
@@ -30,18 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation : ::pha::il2cpp::Il2CppObject {
     uint64_t planeId;  // 0x10
-    uint64_t locationFlags;  // 0x18
-    ::pha::game::UnityEngine_Pose pose;  // 0x20
-    ::pha::unity::Vector3 size;  // 0x3c
-    int32_t orientation;  // 0x48
-    int32_t semanticType;  // 0x4c
+    Il2CppObject* locationFlags;  // 0x18
+    Il2CppObject* pose;  // 0x20
+    uint8_t _pad_0x28[0x14];
+    Il2CppObject* size;  // 0x3c
+    uint8_t _pad_0x44[0x4];
+    ::pha::game::VivePlaneDetection_XrPlaneDetectorOrientationEXT orientation;  // 0x48
+    ::pha::game::VivePlaneDetection_XrPlaneDetectorSemanticTypeEXT semanticType;  // 0x4c
     uint32_t polygonBufferCount;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::VIVE_OpenXR_PlaneDetection_VivePlaneDetection_XrPlaneDetectorLocationEXT locationRaw;  // 0x58
+    ::pha::game::VivePlaneDetection_XrPlaneDetectorLocationEXT locationRaw;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.PlaneDetection.PlaneDetectorLocation");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation) == 0xb0, "sizeof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation, planeId) == 0x10, "VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation.planeId");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation, locationFlags) == 0x18, "VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation.locationFlags");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation, pose) == 0x20, "VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation.pose");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation, size) == 0x3c, "VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation.size");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation, orientation) == 0x48, "VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation.orientation");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation, semanticType) == 0x4c, "VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation.semanticType");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation, polygonBufferCount) == 0x50, "VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation.polygonBufferCount");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation, locationRaw) == 0x58, "VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetectorLocation.locationRaw");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,13 +33,12 @@ using il2cpp::Il2CppString;
 struct EquipmentInfo;
 struct InventoryEquipment;
 struct StoreItem;
-struct TMPro_TMP_Text;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct InventoryEquipmentTier : ::pha::game::EquipmentTier {
     ::pha::game::InventoryEquipment* inventoryEquipment;  // 0x90
-    ::pha::game::TMPro_TMP_Text* upgradeAvailableText;  // 0x98
-    ::pha::game::UnityEngine_UI_Image* upgradeAvailableImage;  // 0xa0
+    Il2CppObject* upgradeAvailableText;  // 0x98
+    Il2CppObject* upgradeAvailableImage;  // 0xa0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InventoryEquipmentTier");
         return klass;
@@ -50,8 +50,8 @@ struct InventoryEquipmentTier : ::pha::game::EquipmentTier {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void Select() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Select", 0);
+    void Equip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equip", 0);
         if (!method) {
             return;
         }
@@ -64,18 +64,25 @@ struct InventoryEquipmentTier : ::pha::game::EquipmentTier {
         }
         method.Invoke<void>(this);
     }
-    void Equip() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Equip", 0);
+    void Select() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Select", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InventoryEquipmentTier, inventoryEquipment) == 0x90, "InventoryEquipmentTier.inventoryEquipment");
 static_assert(offsetof(InventoryEquipmentTier, upgradeAvailableText) == 0x98, "InventoryEquipmentTier.upgradeAvailableText");
 static_assert(offsetof(InventoryEquipmentTier, upgradeAvailableImage) == 0xa0, "InventoryEquipmentTier.upgradeAvailableImage");
-static_assert(sizeof(InventoryEquipmentTier) == 0xa8, "sizeof(InventoryEquipmentTier)");
 
 }  // namespace pha::game

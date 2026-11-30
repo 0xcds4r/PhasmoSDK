@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_NativeClassAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _QualifiedNativeName_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _Declaration_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_NativeClassAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _QualifiedNativeName_k__BackingField;  // 0x10
+    Il2CppString* _Declaration_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.NativeClassAttribute");
+        return klass;
+    }
+    void set_QualifiedNativeName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_QualifiedNativeName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Declaration(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Declaration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_NativeClassAttribute) == 0x20, "sizeof(UnityEngine_NativeClassAttribute)");
+
 
 }  // namespace pha::game

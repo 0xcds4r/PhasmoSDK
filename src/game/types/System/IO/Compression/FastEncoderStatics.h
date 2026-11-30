@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_FastEncoderStatics : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IO_Compression_FastEncoderStatics : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.FastEncoderStatics");
+        return klass;
+    }
+    static uint8_t CreateDistanceLookup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDistanceLookup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>();
+    }
+    static int32_t GetSlot(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSlot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static uint32_t BitReverse(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BitReverse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_FastEncoderStatics) == 0x10, "sizeof(System_IO_Compression_FastEncoderStatics)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,15 +31,94 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_FileSystemInfo : ::pha::game::System_MarshalByRefObject {
+#pragma pack(push, 1)
+struct System_IO_FileSystemInfo : ::pha::game::System_MarshalByRefObject {
     ::pha::game::Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA _data;  // 0x18
-    int32_t _dataInitialized;  // 0x40
-    uint8_t _pad_0x44[0x4];
-    ::pha::il2cpp::Il2CppString* FullPath;  // 0x48
-    ::pha::il2cpp::Il2CppString* OriginalPath;  // 0x50
-    ::pha::il2cpp::Il2CppString* _name;  // 0x58
+    int32_t _dataInitialized;  // 0x3c
+    Il2CppString* FullPath;  // 0x40
+    Il2CppString* OriginalPath;  // 0x48
+    Il2CppString* _name;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.FileSystemInfo");
+        return klass;
+    }
+    Il2CppObject* get_Attributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Attributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_ExistsCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExistsCore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int64_t get_LengthCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LengthCore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void EnsureDataInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureDataInitialized", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Refresh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Refresh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_NormalizedPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NormalizedPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_Exists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Exists", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_FileSystemInfo) == 0x60, "sizeof(System_IO_FileSystemInfo)");
+static_assert(offsetof(System_IO_FileSystemInfo, _data) == 0x18, "System_IO_FileSystemInfo._data");
+static_assert(offsetof(System_IO_FileSystemInfo, _dataInitialized) == 0x3c, "System_IO_FileSystemInfo._dataInitialized");
+static_assert(offsetof(System_IO_FileSystemInfo, FullPath) == 0x40, "System_IO_FileSystemInfo.FullPath");
+static_assert(offsetof(System_IO_FileSystemInfo, OriginalPath) == 0x48, "System_IO_FileSystemInfo.OriginalPath");
+static_assert(offsetof(System_IO_FileSystemInfo, _name) == 0x50, "System_IO_FileSystemInfo._name");
 
 }  // namespace pha::game

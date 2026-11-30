@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_MethodInfo;
-struct System_Type;
-
+#pragma pack(push, 1)
 struct System_Reflection_MonoPropertyInfo {
-    ::pha::game::System_Type* parent;  // 0x0
-    ::pha::game::System_Type* declaring_type;  // 0x8
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    ::pha::game::System_Reflection_MethodInfo* get_method;  // 0x18
-    ::pha::game::System_Reflection_MethodInfo* set_method;  // 0x20
-    int32_t attrs;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+    Il2CppObject* parent;  // 0x0
+    Il2CppObject* declaring_type;  // 0x8
+    Il2CppString* name;  // 0x10
+    Il2CppObject* get_method;  // 0x18
+    Il2CppObject* set_method;  // 0x20
+    Il2CppObject* attrs;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.MonoPropertyInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_MonoPropertyInfo) == 0x30, "sizeof(System_Reflection_MonoPropertyInfo)");
+static_assert(offsetof(System_Reflection_MonoPropertyInfo, parent) == 0x0, "System_Reflection_MonoPropertyInfo.parent");
+static_assert(offsetof(System_Reflection_MonoPropertyInfo, declaring_type) == 0x8, "System_Reflection_MonoPropertyInfo.declaring_type");
+static_assert(offsetof(System_Reflection_MonoPropertyInfo, name) == 0x10, "System_Reflection_MonoPropertyInfo.name");
+static_assert(offsetof(System_Reflection_MonoPropertyInfo, get_method) == 0x18, "System_Reflection_MonoPropertyInfo.get_method");
+static_assert(offsetof(System_Reflection_MonoPropertyInfo, set_method) == 0x20, "System_Reflection_MonoPropertyInfo.set_method");
+static_assert(offsetof(System_Reflection_MonoPropertyInfo, attrs) == 0x28, "System_Reflection_MonoPropertyInfo.attrs");
 
 }  // namespace pha::game

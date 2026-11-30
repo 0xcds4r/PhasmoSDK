@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Task_;
-
-struct alignas(8) VIVE_OpenXR_CompositionLayer_PreAllocatedQueue : ::pha::game::VIVE_OpenXR_CompositionLayer_TaskPool {
-    ::pha::game::System_Collections_Generic_List_Task_* list;  // 0x20
+#pragma pack(push, 1)
+struct VIVE_OpenXR_CompositionLayer_PreAllocatedQueue : ::pha::game::VIVE_OpenXR_CompositionLayer_TaskPool {
+    Il2CppObject* list;  // 0x20
     int32_t queueBegin;  // 0x28
     int32_t queueEnd;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.CompositionLayer.PreAllocatedQueue");
+        return klass;
+    }
+    int32_t Next(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Next", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Enqueue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enqueue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Dequeue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dequeue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_CompositionLayer_PreAllocatedQueue) == 0x30, "sizeof(VIVE_OpenXR_CompositionLayer_PreAllocatedQueue)");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_PreAllocatedQueue, list) == 0x20, "VIVE_OpenXR_CompositionLayer_PreAllocatedQueue.list");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_PreAllocatedQueue, queueBegin) == 0x28, "VIVE_OpenXR_CompositionLayer_PreAllocatedQueue.queueBegin");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_PreAllocatedQueue, queueEnd) == 0x2c, "VIVE_OpenXR_CompositionLayer_PreAllocatedQueue.queueEnd");
 
 }  // namespace pha::game

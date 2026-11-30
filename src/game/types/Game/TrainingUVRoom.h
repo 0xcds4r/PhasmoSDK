@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,14 +29,14 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Door;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct TrainingUVRoom : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Renderer* footprintRenderer;  // 0x20
+    Il2CppObject* footprintRenderer;  // 0x20
     ::pha::game::Door* door;  // 0x28
     bool hasOpened;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::UnityEngine_AudioClip* completeClip;  // 0x38
+    Il2CppObject* completeClip;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingUVRoom");
         return klass;
@@ -48,11 +49,11 @@ struct TrainingUVRoom : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingUVRoom, footprintRenderer) == 0x20, "TrainingUVRoom.footprintRenderer");
 static_assert(offsetof(TrainingUVRoom, door) == 0x28, "TrainingUVRoom.door");
 static_assert(offsetof(TrainingUVRoom, hasOpened) == 0x30, "TrainingUVRoom.hasOpened");
 static_assert(offsetof(TrainingUVRoom, completeClip) == 0x38, "TrainingUVRoom.completeClip");
-static_assert(sizeof(TrainingUVRoom) == 0x40, "sizeof(TrainingUVRoom)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,20 @@ using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
 
+#pragma pack(push, 1)
 struct TruckMapSwitch : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x20
-    ::pha::unity::AudioSource* source;  // 0x28
-    bool up;  // 0x30
+    Il2CppObject* source;  // 0x28
+    Il2CppObject* spriteRenderer;  // 0x30
+    bool up;  // 0x38
+    bool changeColorWhenInvalid;  // 0x39
+    uint8_t _pad_0x3a[0x2];
+    Il2CppObject* fadedColor;  // 0x3c
+    uint8_t _pad_0x44[0xc];
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* field_68;  // 0x68
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TruckMapSwitch");
         return klass;
@@ -44,8 +55,8 @@ struct TruckMapSwitch : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -58,12 +69,24 @@ struct TruckMapSwitch : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x31[0x7];
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TruckMapSwitch, photonInteract) == 0x20, "TruckMapSwitch.photonInteract");
 static_assert(offsetof(TruckMapSwitch, source) == 0x28, "TruckMapSwitch.source");
-static_assert(offsetof(TruckMapSwitch, up) == 0x30, "TruckMapSwitch.up");
-static_assert(sizeof(TruckMapSwitch) == 0x38, "sizeof(TruckMapSwitch)");
+static_assert(offsetof(TruckMapSwitch, spriteRenderer) == 0x30, "TruckMapSwitch.spriteRenderer");
+static_assert(offsetof(TruckMapSwitch, up) == 0x38, "TruckMapSwitch.up");
+static_assert(offsetof(TruckMapSwitch, changeColorWhenInvalid) == 0x39, "TruckMapSwitch.changeColorWhenInvalid");
+static_assert(offsetof(TruckMapSwitch, fadedColor) == 0x3c, "TruckMapSwitch.fadedColor");
+static_assert(offsetof(TruckMapSwitch, field_50) == 0x50, "TruckMapSwitch.field_50");
+static_assert(offsetof(TruckMapSwitch, field_58) == 0x58, "TruckMapSwitch.field_58");
+static_assert(offsetof(TruckMapSwitch, field_68) == 0x68, "TruckMapSwitch.field_68");
 
 }  // namespace pha::game

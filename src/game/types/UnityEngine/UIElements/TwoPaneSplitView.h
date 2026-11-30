@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,27 +30,214 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_TwoPaneSplitViewResizer;
-
-struct alignas(8) UnityEngine_UIElements_TwoPaneSplitView : ::pha::game::UnityEngine_UIElements_VisualElement {
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_LeftPane;  // 0x3c8
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_RightPane;  // 0x3d0
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_FixedPane;  // 0x3d8
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_FlexedPane;  // 0x3e0
-    float m_FixedPaneDimension;  // 0x3e8
-    uint8_t _pad_0x3ec[0x4];
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_DragLine;  // 0x3f0
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_DragLineAnchor;  // 0x3f8
-    bool m_CollapseMode;  // 0x400
-    uint8_t _pad_0x401[0x7];
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Content;  // 0x408
-    int32_t m_Orientation;  // 0x410
-    int32_t m_FixedPaneIndex;  // 0x414
-    float m_FixedPaneInitialDimension;  // 0x418
-    uint8_t _pad_0x41c[0x4];
-    ::pha::game::UnityEngine_UIElements_TwoPaneSplitViewResizer* m_Resizer;  // 0x420
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TwoPaneSplitView : ::pha::game::UnityEngine_UIElements_VisualElement {
+    Il2CppObject* m_LeftPane;  // 0x4a8
+    Il2CppObject* m_RightPane;  // 0x4b0
+    Il2CppObject* m_FixedPane;  // 0x4b8
+    Il2CppObject* m_FlexedPane;  // 0x4c0
+    float m_FixedPaneDimension;  // 0x4c8
+    uint8_t _pad_0x4cc[0x4];
+    Il2CppObject* m_DragLine;  // 0x4d0
+    Il2CppObject* m_DragLineAnchor;  // 0x4d8
+    bool m_CollapseMode;  // 0x4e0
+    bool m_PendingCollapseToExecute;  // 0x4e1
+    uint8_t _pad_0x4e2[0x2];
+    int32_t m_CollapsedChildIndex;  // 0x4e4
+    Il2CppObject* m_Content;  // 0x4e8
+    Il2CppObject* m_Orientation;  // 0x4f0
+    int32_t m_FixedPaneIndex() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4f4, sizeof(value)); return value; }
+    float m_FixedPaneInitialDimension;  // 0x4f8
+    uint8_t _pad_0x4fc[0x4];
+    Il2CppObject* m_Resizer;  // 0x500
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TwoPaneSplitView");
+        return klass;
+    }
+    Il2CppObject* get_fixedPane() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedPane", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_flexedPane() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexedPane", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_dragLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_fixedPaneIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedPaneIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_fixedPaneIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fixedPaneIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fixedPaneInitialDimension() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedPaneInitialDimension", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fixedPaneInitialDimension(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fixedPaneInitialDimension", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_orientation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_orientation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_orientation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_orientation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fixedPaneDimension() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedPaneDimension", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fixedPaneDimension(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fixedPaneDimension", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetupSplitView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupSplitView", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CollapseChild(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollapseChild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Init(int32_t a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnPostDisplaySetup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostDisplaySetup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AdjustPanesBasedOnAnchor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdjustPanesBasedOnAnchor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void IdentifyLeftAndRightPane() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IdentifyLeftAndRightPane", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PostDisplaySetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostDisplaySetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSizeChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSizeChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateLayout(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLayout", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_contentContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnViewDataReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnViewDataReady", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDragLineOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDragLineOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetFixedPaneDimension(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFixedPaneDimension", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TwoPaneSplitView) == 0x428, "sizeof(UnityEngine_UIElements_TwoPaneSplitView)");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_LeftPane) == 0x4a8, "UnityEngine_UIElements_TwoPaneSplitView.m_LeftPane");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_RightPane) == 0x4b0, "UnityEngine_UIElements_TwoPaneSplitView.m_RightPane");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_FixedPane) == 0x4b8, "UnityEngine_UIElements_TwoPaneSplitView.m_FixedPane");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_FlexedPane) == 0x4c0, "UnityEngine_UIElements_TwoPaneSplitView.m_FlexedPane");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_FixedPaneDimension) == 0x4c8, "UnityEngine_UIElements_TwoPaneSplitView.m_FixedPaneDimension");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_DragLine) == 0x4d0, "UnityEngine_UIElements_TwoPaneSplitView.m_DragLine");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_DragLineAnchor) == 0x4d8, "UnityEngine_UIElements_TwoPaneSplitView.m_DragLineAnchor");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_CollapseMode) == 0x4e0, "UnityEngine_UIElements_TwoPaneSplitView.m_CollapseMode");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_PendingCollapseToExecute) == 0x4e1, "UnityEngine_UIElements_TwoPaneSplitView.m_PendingCollapseToExecute");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_CollapsedChildIndex) == 0x4e4, "UnityEngine_UIElements_TwoPaneSplitView.m_CollapsedChildIndex");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_Content) == 0x4e8, "UnityEngine_UIElements_TwoPaneSplitView.m_Content");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_Orientation) == 0x4f0, "UnityEngine_UIElements_TwoPaneSplitView.m_Orientation");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_FixedPaneInitialDimension) == 0x4f8, "UnityEngine_UIElements_TwoPaneSplitView.m_FixedPaneInitialDimension");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitView, m_Resizer) == 0x500, "UnityEngine_UIElements_TwoPaneSplitView.m_Resizer");
 
 }  // namespace pha::game

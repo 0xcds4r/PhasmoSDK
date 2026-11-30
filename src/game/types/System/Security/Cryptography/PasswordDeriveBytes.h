@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_HashAlgorithm;
-
-struct alignas(8) System_Security_Cryptography_PasswordDeriveBytes : ::pha::game::System_Security_Cryptography_DeriveBytes {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_PasswordDeriveBytes : ::pha::game::System_Security_Cryptography_DeriveBytes {
     int32_t _extraCount;  // 0x10
     int32_t _prefix;  // 0x14
     int32_t _iterations;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    Il2CppArray<uint8_t>* _baseValue;  // 0x20
-    Il2CppArray<uint8_t>* _extra;  // 0x28
-    Il2CppArray<uint8_t>* _salt;  // 0x30
-    ::pha::il2cpp::Il2CppString* _hashName;  // 0x38
-    Il2CppArray<uint8_t>* _password;  // 0x40
-    ::pha::game::System_Security_Cryptography_HashAlgorithm* _hash;  // 0x48
+    uint8_t _baseValue;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    uint8_t _extra;  // 0x28
+    uint8_t _pad_0x29[0x7];
+    uint8_t _salt;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    Il2CppString* _hashName;  // 0x38
+    uint8_t _password;  // 0x40
+    uint8_t _pad_0x41[0x7];
+    Il2CppObject* _hash;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.PasswordDeriveBytes");
+        return klass;
+    }
+    Il2CppString* get_HashName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HashName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_HashName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HashName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_IterationCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IterationCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_IterationCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IterationCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_Salt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Salt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_Salt(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Salt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t GetBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t CryptDeriveKey(Il2CppString* a0, Il2CppString* a1, int32_t a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CryptDeriveKey", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2, a3);
+    }
+    uint8_t ComputeBaseValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeBaseValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t ComputeBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    void HashPrefix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashPrefix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_PasswordDeriveBytes) == 0x50, "sizeof(System_Security_Cryptography_PasswordDeriveBytes)");
+static_assert(offsetof(System_Security_Cryptography_PasswordDeriveBytes, _extraCount) == 0x10, "System_Security_Cryptography_PasswordDeriveBytes._extraCount");
+static_assert(offsetof(System_Security_Cryptography_PasswordDeriveBytes, _prefix) == 0x14, "System_Security_Cryptography_PasswordDeriveBytes._prefix");
+static_assert(offsetof(System_Security_Cryptography_PasswordDeriveBytes, _iterations) == 0x18, "System_Security_Cryptography_PasswordDeriveBytes._iterations");
+static_assert(offsetof(System_Security_Cryptography_PasswordDeriveBytes, _baseValue) == 0x20, "System_Security_Cryptography_PasswordDeriveBytes._baseValue");
+static_assert(offsetof(System_Security_Cryptography_PasswordDeriveBytes, _extra) == 0x28, "System_Security_Cryptography_PasswordDeriveBytes._extra");
+static_assert(offsetof(System_Security_Cryptography_PasswordDeriveBytes, _salt) == 0x30, "System_Security_Cryptography_PasswordDeriveBytes._salt");
+static_assert(offsetof(System_Security_Cryptography_PasswordDeriveBytes, _hashName) == 0x38, "System_Security_Cryptography_PasswordDeriveBytes._hashName");
+static_assert(offsetof(System_Security_Cryptography_PasswordDeriveBytes, _password) == 0x40, "System_Security_Cryptography_PasswordDeriveBytes._password");
+static_assert(offsetof(System_Security_Cryptography_PasswordDeriveBytes, _hash) == 0x48, "System_Security_Cryptography_PasswordDeriveBytes._hash");
 
 }  // namespace pha::game

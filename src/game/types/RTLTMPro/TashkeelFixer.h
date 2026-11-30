@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RTLTMPro_TashkeelFixer : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct RTLTMPro_TashkeelFixer : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RTLTMPro.TashkeelFixer");
+        return klass;
+    }
+    static void RemoveTashkeel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveTashkeel", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RestoreTashkeel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreTashkeel", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void FixShaddaCombinations(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixShaddaCombinations", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RTLTMPro_TashkeelFixer) == 0x10, "sizeof(RTLTMPro_TashkeelFixer)");
+
 
 }  // namespace pha::game

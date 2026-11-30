@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_GlyphMetrics {
     float m_Width;  // 0x0
     float m_Height;  // 0x4
     float m_HorizontalBearingX;  // 0x8
     float m_HorizontalBearingY;  // 0xc
     float m_HorizontalAdvance;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.GlyphMetrics");
+        return klass;
+    }
+    float get_width() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_width", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_height() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_height", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_horizontalBearingX() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalBearingX", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_horizontalBearingY() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalBearingY", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_horizontalAdvance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalAdvance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_GlyphMetrics) == 0x14, "sizeof(UnityEngine_TextCore_GlyphMetrics)");
+static_assert(offsetof(UnityEngine_TextCore_GlyphMetrics, m_Width) == 0x0, "UnityEngine_TextCore_GlyphMetrics.m_Width");
+static_assert(offsetof(UnityEngine_TextCore_GlyphMetrics, m_Height) == 0x4, "UnityEngine_TextCore_GlyphMetrics.m_Height");
+static_assert(offsetof(UnityEngine_TextCore_GlyphMetrics, m_HorizontalBearingX) == 0x8, "UnityEngine_TextCore_GlyphMetrics.m_HorizontalBearingX");
+static_assert(offsetof(UnityEngine_TextCore_GlyphMetrics, m_HorizontalBearingY) == 0xc, "UnityEngine_TextCore_GlyphMetrics.m_HorizontalBearingY");
+static_assert(offsetof(UnityEngine_TextCore_GlyphMetrics, m_HorizontalAdvance) == 0x10, "UnityEngine_TextCore_GlyphMetrics.m_HorizontalAdvance");
 
 }  // namespace pha::game

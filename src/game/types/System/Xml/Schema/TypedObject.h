@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_TypedObject_DecimalStruct;
-struct System_Xml_Schema_XmlSchemaDatatype;
+struct TypedObject_DecimalStruct;
 
-struct alignas(8) System_Xml_Schema_TypedObject : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_Schema_TypedObject_DecimalStruct* dstruct;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Schema_TypedObject : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::TypedObject_DecimalStruct* dstruct;  // 0x10
     Il2CppObject* ovalue;  // 0x18
-    ::pha::il2cpp::Il2CppString* svalue;  // 0x20
-    ::pha::game::System_Xml_Schema_XmlSchemaDatatype* xsdtype;  // 0x28
+    Il2CppString* svalue;  // 0x20
+    Il2CppObject* xsdtype;  // 0x28
     int32_t dim;  // 0x30
     bool isList;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.TypedObject");
+        return klass;
+    }
+    int32_t get_Dim() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Dim", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsDecimal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDecimal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Dvalue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Dvalue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetDecimal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDecimal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ListDValueEquals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ListDValueEquals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
     uint8_t _tail_0x35[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_TypedObject) == 0x38, "sizeof(System_Xml_Schema_TypedObject)");
+static_assert(offsetof(System_Xml_Schema_TypedObject, dstruct) == 0x10, "System_Xml_Schema_TypedObject.dstruct");
+static_assert(offsetof(System_Xml_Schema_TypedObject, ovalue) == 0x18, "System_Xml_Schema_TypedObject.ovalue");
+static_assert(offsetof(System_Xml_Schema_TypedObject, svalue) == 0x20, "System_Xml_Schema_TypedObject.svalue");
+static_assert(offsetof(System_Xml_Schema_TypedObject, xsdtype) == 0x28, "System_Xml_Schema_TypedObject.xsdtype");
+static_assert(offsetof(System_Xml_Schema_TypedObject, dim) == 0x30, "System_Xml_Schema_TypedObject.dim");
+static_assert(offsetof(System_Xml_Schema_TypedObject, isList) == 0x34, "System_Xml_Schema_TypedObject.isList");
 
 }  // namespace pha::game

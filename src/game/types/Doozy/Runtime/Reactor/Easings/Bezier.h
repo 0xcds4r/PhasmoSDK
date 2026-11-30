@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/u__d22__d3a__d24__d31__d34__d2d__d21__d24__d2a_.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,13 +30,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Reactor_Easings_Bezier : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Easings_Bezier : ::pha::game::u__d22__d3a__d24__d31__d34__d2d__d21__d24__d2a_ {
     float Ax;  // 0x10
     float Ay;  // 0x14
     float Bx;  // 0x18
     float By;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Easings.Bezier");
+        return klass;
+    }
+    Il2CppObject* get_a() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_a", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_ay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_by() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_by", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_ax() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ax", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_b() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_b", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_bx() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bx", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Easings_Bezier) == 0x20, "sizeof(Doozy_Runtime_Reactor_Easings_Bezier)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Easings_Bezier, Ax) == 0x10, "Doozy_Runtime_Reactor_Easings_Bezier.Ax");
+static_assert(offsetof(Doozy_Runtime_Reactor_Easings_Bezier, Ay) == 0x14, "Doozy_Runtime_Reactor_Easings_Bezier.Ay");
+static_assert(offsetof(Doozy_Runtime_Reactor_Easings_Bezier, Bx) == 0x18, "Doozy_Runtime_Reactor_Easings_Bezier.Bx");
+static_assert(offsetof(Doozy_Runtime_Reactor_Easings_Bezier, By) == 0x1c, "Doozy_Runtime_Reactor_Easings_Bezier.By");
 
 }  // namespace pha::game

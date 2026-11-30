@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_Expression;
-
-struct alignas(8) System_Linq_Expressions_FullConditionalExpression : ::pha::game::System_Linq_Expressions_ConditionalExpression {
-    ::pha::game::System_Linq_Expressions_Expression* _false;  // 0x20
+#pragma pack(push, 1)
+struct System_Linq_Expressions_FullConditionalExpression : ::pha::game::System_Linq_Expressions_ConditionalExpression {
+    Il2CppObject* _false;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.FullConditionalExpression");
+        return klass;
+    }
+    Il2CppObject* GetFalse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFalse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_FullConditionalExpression) == 0x28, "sizeof(System_Linq_Expressions_FullConditionalExpression)");
+static_assert(offsetof(System_Linq_Expressions_FullConditionalExpression, _false) == 0x20, "System_Linq_Expressions_FullConditionalExpression._false");
 
 }  // namespace pha::game

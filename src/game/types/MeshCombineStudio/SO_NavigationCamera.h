@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,7 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MeshCombineStudio_SO_NavigationCamera : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct MeshCombineStudio_SO_NavigationCamera : ::pha::game::UnityEngine_ScriptableObject {
     float mouseSensitity;  // 0x18
     float speedUpLerpMulti;  // 0x1c
     float speedDownLerpMulti;  // 0x20
@@ -37,9 +39,20 @@ struct alignas(8) MeshCombineStudio_SO_NavigationCamera : ::pha::game::UnityEngi
     float speedNormal;  // 0x28
     float speedFast;  // 0x2c
     float mouseScrollWheelMulti;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.SO_NavigationCamera");
+        return klass;
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_SO_NavigationCamera) == 0x38, "sizeof(MeshCombineStudio_SO_NavigationCamera)");
+static_assert(offsetof(MeshCombineStudio_SO_NavigationCamera, mouseSensitity) == 0x18, "MeshCombineStudio_SO_NavigationCamera.mouseSensitity");
+static_assert(offsetof(MeshCombineStudio_SO_NavigationCamera, speedUpLerpMulti) == 0x1c, "MeshCombineStudio_SO_NavigationCamera.speedUpLerpMulti");
+static_assert(offsetof(MeshCombineStudio_SO_NavigationCamera, speedDownLerpMulti) == 0x20, "MeshCombineStudio_SO_NavigationCamera.speedDownLerpMulti");
+static_assert(offsetof(MeshCombineStudio_SO_NavigationCamera, speedSlow) == 0x24, "MeshCombineStudio_SO_NavigationCamera.speedSlow");
+static_assert(offsetof(MeshCombineStudio_SO_NavigationCamera, speedNormal) == 0x28, "MeshCombineStudio_SO_NavigationCamera.speedNormal");
+static_assert(offsetof(MeshCombineStudio_SO_NavigationCamera, speedFast) == 0x2c, "MeshCombineStudio_SO_NavigationCamera.speedFast");
+static_assert(offsetof(MeshCombineStudio_SO_NavigationCamera, mouseScrollWheelMulti) == 0x30, "MeshCombineStudio_SO_NavigationCamera.mouseScrollWheelMulti");
 
 }  // namespace pha::game

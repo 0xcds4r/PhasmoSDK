@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_Serialization_SerializationInfoEnumerator : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _members;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _data;  // 0x18
-    Il2CppArray<::pha::game::System_Type*>* _types;  // 0x20
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_SerializationInfoEnumerator : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _members;  // 0x10
+    Il2CppObject* _data;  // 0x18
+    Il2CppObject* _types;  // 0x20
     int32_t _numItems;  // 0x28
     int32_t _currItem;  // 0x2c
     bool _current;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.SerializationInfoEnumerator");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ObjectType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_SerializationInfoEnumerator) == 0x38, "sizeof(System_Runtime_Serialization_SerializationInfoEnumerator)");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfoEnumerator, _members) == 0x10, "System_Runtime_Serialization_SerializationInfoEnumerator._members");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfoEnumerator, _data) == 0x18, "System_Runtime_Serialization_SerializationInfoEnumerator._data");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfoEnumerator, _types) == 0x20, "System_Runtime_Serialization_SerializationInfoEnumerator._types");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfoEnumerator, _numItems) == 0x28, "System_Runtime_Serialization_SerializationInfoEnumerator._numItems");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfoEnumerator, _currItem) == 0x2c, "System_Runtime_Serialization_SerializationInfoEnumerator._currItem");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfoEnumerator, _current) == 0x30, "System_Runtime_Serialization_SerializationInfoEnumerator._current");
 
 }  // namespace pha::game

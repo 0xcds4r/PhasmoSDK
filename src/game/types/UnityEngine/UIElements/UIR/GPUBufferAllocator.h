@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_UIR_BestFitAllocator;
-
-struct alignas(8) UnityEngine_UIElements_UIR_GPUBufferAllocator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_UIR_BestFitAllocator* m_Low;  // 0x10
-    ::pha::game::UnityEngine_UIElements_UIR_BestFitAllocator* m_High;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_GPUBufferAllocator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Low;  // 0x10
+    Il2CppObject* m_High;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.GPUBufferAllocator");
+        return klass;
+    }
+    Il2CppObject* Allocate(uint32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Allocate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Free", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HighLowCollide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HighLowCollide", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_GPUBufferAllocator) == 0x20, "sizeof(UnityEngine_UIElements_UIR_GPUBufferAllocator)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GPUBufferAllocator, m_Low) == 0x10, "UnityEngine_UIElements_UIR_GPUBufferAllocator.m_Low");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GPUBufferAllocator, m_High) == 0x18, "UnityEngine_UIElements_UIR_GPUBufferAllocator.m_High");
 
 }  // namespace pha::game

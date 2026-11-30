@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_bool_.h"
 #include "game/types/System/Xml/Serialization/ObjectMap.h"
 
 namespace pha::game {
@@ -30,35 +30,187 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-struct System_Xml_Serialization_XmlTypeMapMember;
-struct System_Xml_Serialization_XmlTypeMapMemberAnyAttribute;
-struct System_Xml_Serialization_XmlTypeMapMemberAnyElement;
-struct System_Xml_Serialization_XmlTypeMapMemberAttribute;
-struct System_Xml_Serialization_XmlTypeMapMemberNamespaces;
-
-struct alignas(8) System_Xml_Serialization_ClassMap : ::pha::game::System_Xml_Serialization_ObjectMap {
-    ::pha::game::System_Collections_Hashtable* _elements;  // 0x10
-    ::pha::game::System_Collections_ArrayList* _elementMembers;  // 0x18
-    ::pha::game::System_Collections_Hashtable* _attributeMembers;  // 0x20
-    Il2CppArray<::pha::game::System_Xml_Serialization_XmlTypeMapMemberAttribute*>* _attributeMembersArray;  // 0x28
-    ::pha::game::System_Collections_ArrayList* _flatLists;  // 0x30
-    ::pha::game::System_Collections_ArrayList* _allMembers;  // 0x38
-    ::pha::game::System_Collections_ArrayList* _membersWithDefault;  // 0x40
-    ::pha::game::System_Collections_ArrayList* _listMembers;  // 0x48
-    ::pha::game::System_Xml_Serialization_XmlTypeMapMemberAnyElement* _defaultAnyElement;  // 0x50
-    ::pha::game::System_Xml_Serialization_XmlTypeMapMemberAnyAttribute* _defaultAnyAttribute;  // 0x58
-    ::pha::game::System_Xml_Serialization_XmlTypeMapMemberNamespaces* _namespaceDeclarations;  // 0x60
-    ::pha::game::System_Xml_Serialization_XmlTypeMapMember* _xmlTextCollector;  // 0x68
-    ::pha::game::System_Xml_Serialization_XmlTypeMapMember* _returnMember;  // 0x70
+#pragma pack(push, 1)
+struct System_Xml_Serialization_ClassMap : ::pha::game::System_Xml_Serialization_ObjectMap {
+    Il2CppObject* _elements;  // 0x10
+    Il2CppObject* _elementMembers;  // 0x18
+    Il2CppObject* _attributeMembers;  // 0x20
+    Il2CppObject* _attributeMembersArray;  // 0x28
+    Il2CppObject* _flatLists;  // 0x30
+    Il2CppObject* _allMembers;  // 0x38
+    Il2CppObject* _membersWithDefault;  // 0x40
+    Il2CppObject* _listMembers;  // 0x48
+    Il2CppObject* _defaultAnyElement;  // 0x50
+    Il2CppObject* _defaultAnyAttribute;  // 0x58
+    Il2CppObject* _namespaceDeclarations;  // 0x60
+    Il2CppObject* _xmlTextCollector;  // 0x68
+    Il2CppObject* _returnMember;  // 0x70
     bool _ignoreMemberNamespace;  // 0x78
     bool _canBeSimpleType;  // 0x79
-    uint8_t _pad_0x7a[0x6];
-    ::pha::game::System_Nullable_bool_ _isOrderDependentMap;  // 0x80
+    Il2CppObject* _isOrderDependentMap;  // 0x7a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.ClassMap");
+        return klass;
+    }
+    void AddMember(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMember", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterFlatList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterFlatList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetAttribute(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetElement(Il2CppString* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetElement(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppString* BuildKey(Il2CppString* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildKey", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    bool get_IsOrderDependentMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOrderDependentMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_DefaultAnyElementMember() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultAnyElementMember", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DefaultAnyAttributeMember() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultAnyAttributeMember", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NamespaceDeclarations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamespaceDeclarations", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AttributeMembers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttributeMembers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ElementMembers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElementMembers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AllMembers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllMembers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_FlatLists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FlatLists", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ListMembers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ListMembers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlTextCollector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlTextCollector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ReturnMember() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReturnMember", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SimpleContentBaseType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SimpleContentBaseType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetCanBeSimpleType(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCanBeSimpleType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasSimpleContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasSimpleContent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x82[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_ClassMap) == 0x88, "sizeof(System_Xml_Serialization_ClassMap)");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _elements) == 0x10, "System_Xml_Serialization_ClassMap._elements");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _elementMembers) == 0x18, "System_Xml_Serialization_ClassMap._elementMembers");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _attributeMembers) == 0x20, "System_Xml_Serialization_ClassMap._attributeMembers");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _attributeMembersArray) == 0x28, "System_Xml_Serialization_ClassMap._attributeMembersArray");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _flatLists) == 0x30, "System_Xml_Serialization_ClassMap._flatLists");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _allMembers) == 0x38, "System_Xml_Serialization_ClassMap._allMembers");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _membersWithDefault) == 0x40, "System_Xml_Serialization_ClassMap._membersWithDefault");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _listMembers) == 0x48, "System_Xml_Serialization_ClassMap._listMembers");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _defaultAnyElement) == 0x50, "System_Xml_Serialization_ClassMap._defaultAnyElement");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _defaultAnyAttribute) == 0x58, "System_Xml_Serialization_ClassMap._defaultAnyAttribute");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _namespaceDeclarations) == 0x60, "System_Xml_Serialization_ClassMap._namespaceDeclarations");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _xmlTextCollector) == 0x68, "System_Xml_Serialization_ClassMap._xmlTextCollector");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _returnMember) == 0x70, "System_Xml_Serialization_ClassMap._returnMember");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _ignoreMemberNamespace) == 0x78, "System_Xml_Serialization_ClassMap._ignoreMemberNamespace");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _canBeSimpleType) == 0x79, "System_Xml_Serialization_ClassMap._canBeSimpleType");
+static_assert(offsetof(System_Xml_Serialization_ClassMap, _isOrderDependentMap) == 0x7a, "System_Xml_Serialization_ClassMap._isOrderDependentMap");
 
 }  // namespace pha::game

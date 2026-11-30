@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Experimental/GlobalIllumination/LinearColor.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,25 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Experimental_GlobalIllumination_SpotLight : ::pha::il2cpp::Il2CppObject {
-    int32_t instanceID;  // 0x10
-    bool shadow;  // 0x14
-    uint8_t mode;  // 0x15
-    uint8_t _pad_0x16[0x2];
-    ::pha::unity::Vector3 position;  // 0x18
-    ::pha::unity::Quaternion orientation;  // 0x24
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_Experimental_GlobalIllumination_LinearColor color;  // 0x38
-    ::pha::game::UnityEngine_Experimental_GlobalIllumination_LinearColor indirectColor;  // 0x48
-    float range;  // 0x58
-    float sphereRadius;  // 0x5c
-    float coneAngle;  // 0x60
-    float innerConeAngle;  // 0x64
-    uint8_t falloff;  // 0x68
-    uint8_t angularFalloff;  // 0x69
-    uint8_t _tail_0x6a[0x6];
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_GlobalIllumination_SpotLight {
+    int32_t instanceID;  // 0x0
+    bool shadow;  // 0x4
+    Il2CppObject* mode;  // 0x5
+    Il2CppObject* position() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint8_t _pad_0xd[0x7];
+    Il2CppObject* orientation;  // 0x14
+    uint8_t _pad_0x1c[0x8];
+    Il2CppObject* color;  // 0x24
+    uint8_t _pad_0x2c[0x8];
+    Il2CppObject* indirectColor;  // 0x34
+    uint8_t _pad_0x3c[0x8];
+    float range;  // 0x44
+    float sphereRadius;  // 0x48
+    float coneAngle;  // 0x4c
+    float innerConeAngle;  // 0x50
+    Il2CppObject* falloff;  // 0x54
+    Il2CppObject* angularFalloff() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x55, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.GlobalIllumination.SpotLight");
+        return klass;
+    }
+    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_GlobalIllumination_SpotLight) == 0x70, "sizeof(UnityEngine_Experimental_GlobalIllumination_SpotLight)");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_SpotLight, instanceID) == 0x0, "UnityEngine_Experimental_GlobalIllumination_SpotLight.instanceID");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_SpotLight, shadow) == 0x4, "UnityEngine_Experimental_GlobalIllumination_SpotLight.shadow");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_SpotLight, mode) == 0x5, "UnityEngine_Experimental_GlobalIllumination_SpotLight.mode");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_SpotLight, orientation) == 0x14, "UnityEngine_Experimental_GlobalIllumination_SpotLight.orientation");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_SpotLight, color) == 0x24, "UnityEngine_Experimental_GlobalIllumination_SpotLight.color");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_SpotLight, indirectColor) == 0x34, "UnityEngine_Experimental_GlobalIllumination_SpotLight.indirectColor");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_SpotLight, range) == 0x44, "UnityEngine_Experimental_GlobalIllumination_SpotLight.range");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_SpotLight, sphereRadius) == 0x48, "UnityEngine_Experimental_GlobalIllumination_SpotLight.sphereRadius");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_SpotLight, coneAngle) == 0x4c, "UnityEngine_Experimental_GlobalIllumination_SpotLight.coneAngle");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_SpotLight, innerConeAngle) == 0x50, "UnityEngine_Experimental_GlobalIllumination_SpotLight.innerConeAngle");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_SpotLight, falloff) == 0x54, "UnityEngine_Experimental_GlobalIllumination_SpotLight.falloff");
 
 }  // namespace pha::game

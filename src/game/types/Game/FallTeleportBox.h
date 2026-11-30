@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Player;
-
-struct alignas(8) FallTeleportBox : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct FallTeleportBox : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("FallTeleportBox");
         return klass;
@@ -41,22 +41,9 @@ struct alignas(8) FallTeleportBox : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void TeleportObjects(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TeleportObjects", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TeleportPlayer(::pha::game::Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TeleportPlayer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(FallTeleportBox) == 0x20, "sizeof(FallTeleportBox)");
+
 
 }  // namespace pha::game

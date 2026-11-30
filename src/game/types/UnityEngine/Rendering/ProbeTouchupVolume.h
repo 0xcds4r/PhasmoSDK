@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/UnityEngine/Rendering/ProbeAdjustmentVolume.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,15 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_ProbeTouchupVolume : ::pha::unity::MonoBehaviour {
-    float intensityScale;  // 0x20
-    bool invalidateProbes;  // 0x24
-    bool overrideDilationThreshold;  // 0x25
-    uint8_t _pad_0x26[0x2];
-    float overriddenDilationThreshold;  // 0x28
-    ::pha::unity::Vector3 size;  // 0x2c
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ProbeTouchupVolume : ::pha::game::UnityEngine_Rendering_ProbeAdjustmentVolume {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProbeTouchupVolume");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProbeTouchupVolume) == 0x38, "sizeof(UnityEngine_Rendering_ProbeTouchupVolume)");
+
 
 }  // namespace pha::game

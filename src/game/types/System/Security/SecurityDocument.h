@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_SecurityDocument : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* m_data;  // 0x10
+#pragma pack(push, 1)
+struct System_Security_SecurityDocument : ::pha::il2cpp::Il2CppObject {
+    uint8_t m_data;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.SecurityDocument");
+        return klass;
+    }
+    void GuaranteeSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GuaranteeSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddString(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddString", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AppendString(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendString", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static int32_t EncodedStringSize(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EncodedStringSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    Il2CppString* GetString(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    void AddToken(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToken", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetRootElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRootElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetElement(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* InternalGetElement(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_SecurityDocument) == 0x18, "sizeof(System_Security_SecurityDocument)");
+static_assert(offsetof(System_Security_SecurityDocument, m_data) == 0x10, "System_Security_SecurityDocument.m_data");
 
 }  // namespace pha::game

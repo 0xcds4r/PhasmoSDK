@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Common/SingletonBehaviour_BackButton_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,188 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_UIManager_Input_BackButton : ::pha::game::Doozy_Runtime_Common_SingletonBehaviour_BackButton_ {
-    int32_t m_BackButtonDisableLevel;  // 0x20
+struct u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_;
+
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Input_BackButton : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    int32_t field_20;  // 0x20
     uint8_t _pad_0x24[0x4];
-    double m_LastTimeBackButtonWasExecuted;  // 0x28
-    bool _hasInput_k__BackingField;  // 0x30
-    bool _initialized_k__BackingField;  // 0x31
+    double field_28;  // 0x28
+    bool field_30;  // 0x30
+    bool field_31;  // 0x31
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Input.BackButton");
+        return klass;
+    }
+    static float get_cooldown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cooldown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    void CheckForInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForInput", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static ::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_* get_streamOnDisabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamOnDisabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_*>();
+    }
+    bool get_inCooldown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inCooldown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void Fire(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fire", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void Enable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enable", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    bool get_isEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void Fire() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fire", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool IsDisabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDisabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_inputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_isDisabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDisabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static ::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_* get_stream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_*>();
+    }
+    static bool IsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void EnableByForce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableByForce", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Disable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    bool get_canFire() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canFire", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static ::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_* get_streamOnEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamOnEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_*>();
+    }
     uint8_t _tail_0x32[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Input_BackButton) == 0x38, "sizeof(Doozy_Runtime_UIManager_Input_BackButton)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_BackButton, field_20) == 0x20, "Doozy_Runtime_UIManager_Input_BackButton.field_20");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_BackButton, field_28) == 0x28, "Doozy_Runtime_UIManager_Input_BackButton.field_28");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_BackButton, field_30) == 0x30, "Doozy_Runtime_UIManager_Input_BackButton.field_30");
+static_assert(offsetof(Doozy_Runtime_UIManager_Input_BackButton, field_31) == 0x31, "Doozy_Runtime_UIManager_Input_BackButton.field_31");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTimeOffset.h"
-#include "game/types/System/Nullable/CompressionLevel_.h"
-#include "game/types/System/Nullable_long_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,46 +28,313 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ZipGenericExtraField_;
-struct System_IO_Compression_ZipArchive;
-struct System_IO_MemoryStream;
-struct System_IO_Stream;
+struct Stream;
 
-struct alignas(8) System_IO_Compression_ZipArchiveEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_Compression_ZipArchive* _archive;  // 0x10
+#pragma pack(push, 1)
+struct System_IO_Compression_ZipArchiveEntry : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _archive;  // 0x10
     bool _originallyInArchive;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t _diskNumberStart;  // 0x1c
-    uint8_t _versionMadeByPlatform;  // 0x20
-    uint8_t _pad_0x21[0x1];
-    uint16_t _versionMadeBySpecification;  // 0x22
-    uint16_t _versionToExtract;  // 0x24
-    uint16_t _generalPurposeBitFlag;  // 0x26
-    uint16_t _storedCompressionMethod;  // 0x28
-    uint8_t _pad_0x2a[0x6];
-    ::pha::game::System_DateTimeOffset _lastModified;  // 0x30
+    Il2CppObject* _versionMadeByPlatform;  // 0x20
+    Il2CppObject* _versionMadeBySpecification() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x22, sizeof(value)); return value; }
+    Il2CppObject* _versionToExtract() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    ::pha::game::ZipArchiveEntry_BitFlagValues _generalPurposeBitFlag() const { ::pha::game::ZipArchiveEntry_BitFlagValues value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x26, sizeof(value)); return value; }
+    ::pha::game::ZipArchiveEntry_CompressionMethodValues _storedCompressionMethod;  // 0x28
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* _lastModified;  // 0x30
+    uint8_t _pad_0x38[0x8];
     int64_t _compressedSize;  // 0x40
     int64_t _uncompressedSize;  // 0x48
     int64_t _offsetOfLocalHeader;  // 0x50
-    ::pha::game::System_Nullable_long_ _storedOffsetOfCompressedData;  // 0x58
+    Il2CppObject* _storedOffsetOfCompressedData;  // 0x58
+    uint8_t _pad_0x60[0x8];
     uint32_t _crc32;  // 0x68
     uint8_t _pad_0x6c[0x4];
-    Il2CppArray<Il2CppArray<uint8_t>>* _compressedBytes;  // 0x70
-    ::pha::game::System_IO_MemoryStream* _storedUncompressedData;  // 0x78
+    uint8_t _compressedBytes;  // 0x70
+    uint8_t _pad_0x71[0x7];
+    Il2CppObject* _storedUncompressedData;  // 0x78
     bool _currentlyOpenForWrite;  // 0x80
     bool _everOpenedForWrite;  // 0x81
     uint8_t _pad_0x82[0x6];
-    ::pha::game::System_IO_Stream* _outstandingWriteStream;  // 0x88
+    ::pha::game::Stream* _outstandingWriteStream;  // 0x88
     uint32_t _externalFileAttr;  // 0x90
     uint8_t _pad_0x94[0x4];
-    ::pha::il2cpp::Il2CppString* _storedEntryName;  // 0x98
-    Il2CppArray<uint8_t>* _storedEntryNameBytes;  // 0xa0
-    ::pha::game::System_Collections_Generic_List_ZipGenericExtraField_* _cdUnknownExtraFields;  // 0xa8
-    ::pha::game::System_Collections_Generic_List_ZipGenericExtraField_* _lhUnknownExtraFields;  // 0xb0
-    Il2CppArray<uint8_t>* _fileComment;  // 0xb8
-    ::pha::game::System_Nullable_CompressionLevel_ _compressionLevel;  // 0xc0
+    Il2CppString* _storedEntryName;  // 0x98
+    uint8_t _storedEntryNameBytes;  // 0xa0
+    uint8_t _pad_0xa1[0x7];
+    Il2CppObject* _cdUnknownExtraFields;  // 0xa8
+    Il2CppObject* _lhUnknownExtraFields;  // 0xb0
+    uint8_t _fileComment;  // 0xb8
+    uint8_t _pad_0xb9[0x7];
+    Il2CppObject* _compressionLevel;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.ZipArchiveEntry");
+        return klass;
+    }
+    Il2CppString* get_FullName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FullName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_FullName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FullName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_LastWriteTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastWriteTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Delete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Delete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::Stream* Open() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Open", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int64_t get_OffsetOfCompressedData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OffsetOfCompressedData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppObject* get_UncompressedData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UncompressedData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::ZipArchiveEntry_CompressionMethodValues get_CompressionMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompressionMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ZipArchiveEntry_CompressionMethodValues>(this);
+    }
+    void set_CompressionMethod(::pha::game::ZipArchiveEntry_CompressionMethodValues a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CompressionMethod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* DecodeEntryName(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecodeEntryName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    uint8_t EncodeEntryName(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EncodeEntryName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
+    void WriteAndFinishLocalEntry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAndFinishLocalEntry", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteCentralDirectoryFileHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCentralDirectoryFileHeader", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool LoadLocalHeaderExtraFieldAndCompressedBytesIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadLocalHeaderExtraFieldAndCompressedBytesIfNeeded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ThrowIfNotOpenable(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfNotOpenable", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetDataCompressor(::pha::game::Stream* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataCompressor", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    ::pha::game::Stream* GetDataDecompressor(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataDecompressor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this, a0);
+    }
+    ::pha::game::Stream* OpenInReadMode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenInReadMode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this, a0);
+    }
+    ::pha::game::Stream* OpenInWriteMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenInWriteMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    ::pha::game::Stream* OpenInUpdateMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenInUpdateMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    bool IsOpenable(bool a0, bool a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOpenable", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool SizesTooLarge() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SizesTooLarge", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool WriteLocalFileHeader(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLocalFileHeader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void WriteLocalFileHeaderAndDataIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLocalFileHeaderAndDataIfNeeded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteCrcAndSizesInLocalHeader(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCrcAndSizesInLocalHeader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteDataDescriptor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDataDescriptor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnloadStreams() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadStreams", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CloseStreams() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseStreams", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void VersionToExtractAtLeast(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VersionToExtractAtLeast", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ThrowIfInvalidArchive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfInvalidArchive", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppString* GetFileName_Windows(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFileName_Windows", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetFileName_Unix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFileName_Unix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* ParseFileName(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseFileName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_ZipArchiveEntry) == 0xc8, "sizeof(System_IO_Compression_ZipArchiveEntry)");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _archive) == 0x10, "System_IO_Compression_ZipArchiveEntry._archive");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _originallyInArchive) == 0x18, "System_IO_Compression_ZipArchiveEntry._originallyInArchive");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _diskNumberStart) == 0x1c, "System_IO_Compression_ZipArchiveEntry._diskNumberStart");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _versionMadeByPlatform) == 0x20, "System_IO_Compression_ZipArchiveEntry._versionMadeByPlatform");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _storedCompressionMethod) == 0x28, "System_IO_Compression_ZipArchiveEntry._storedCompressionMethod");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _lastModified) == 0x30, "System_IO_Compression_ZipArchiveEntry._lastModified");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _compressedSize) == 0x40, "System_IO_Compression_ZipArchiveEntry._compressedSize");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _uncompressedSize) == 0x48, "System_IO_Compression_ZipArchiveEntry._uncompressedSize");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _offsetOfLocalHeader) == 0x50, "System_IO_Compression_ZipArchiveEntry._offsetOfLocalHeader");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _storedOffsetOfCompressedData) == 0x58, "System_IO_Compression_ZipArchiveEntry._storedOffsetOfCompressedData");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _crc32) == 0x68, "System_IO_Compression_ZipArchiveEntry._crc32");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _compressedBytes) == 0x70, "System_IO_Compression_ZipArchiveEntry._compressedBytes");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _storedUncompressedData) == 0x78, "System_IO_Compression_ZipArchiveEntry._storedUncompressedData");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _currentlyOpenForWrite) == 0x80, "System_IO_Compression_ZipArchiveEntry._currentlyOpenForWrite");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _everOpenedForWrite) == 0x81, "System_IO_Compression_ZipArchiveEntry._everOpenedForWrite");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _outstandingWriteStream) == 0x88, "System_IO_Compression_ZipArchiveEntry._outstandingWriteStream");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _externalFileAttr) == 0x90, "System_IO_Compression_ZipArchiveEntry._externalFileAttr");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _storedEntryName) == 0x98, "System_IO_Compression_ZipArchiveEntry._storedEntryName");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _storedEntryNameBytes) == 0xa0, "System_IO_Compression_ZipArchiveEntry._storedEntryNameBytes");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _cdUnknownExtraFields) == 0xa8, "System_IO_Compression_ZipArchiveEntry._cdUnknownExtraFields");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _lhUnknownExtraFields) == 0xb0, "System_IO_Compression_ZipArchiveEntry._lhUnknownExtraFields");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _fileComment) == 0xb8, "System_IO_Compression_ZipArchiveEntry._fileComment");
+static_assert(offsetof(System_IO_Compression_ZipArchiveEntry, _compressionLevel) == 0xc0, "System_IO_Compression_ZipArchiveEntry._compressionLevel");
 
 }  // namespace pha::game

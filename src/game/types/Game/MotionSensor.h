@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
+struct Evidence;
 struct LookAtTarget;
 struct MotionSensor_MotionSensorSensor;
 
+#pragma pack(push, 1)
 struct MotionSensor : ::pha::game::Equipment {
-    ::pha::unity::Renderer* sensorRenderer;  // 0x170
-    Il2CppArray<::pha::game::MotionSensor_MotionSensorSensor*>* sensors;  // 0x178
-    ::pha::game::LookAtTarget* lookAt;  // 0x180
-    ::pha::unity::Transform* mapIcon;  // 0x188
-    ::pha::unity::Quaternion iconStartLocalRotation;  // 0x190
-    ::pha::unity::Vector3 iconStartLocalScale;  // 0x1a0
-    ::pha::unity::Vector3 iconStartLocalPosition;  // 0x1ac
-    ::pha::game::DG_Tweening_Sequence* tier3Sequence;  // 0x1b8
-    int32_t tierTwoMode;  // 0x1c0
+    Il2CppObject* sensorRenderer;  // 0x3d8
+    ::pha::game::MotionSensor_MotionSensorSensor* sensors;  // 0x3e0
+    ::pha::game::Evidence* evidence;  // 0x3e8
+    Il2CppObject* sensorDoor;  // 0x3f0
+    bool field_3f8;  // 0x3f8
+    uint8_t _pad_0x3f9[0x7];
+    ::pha::game::LookAtTarget* lookAt;  // 0x400
+    Il2CppObject* mapIcon;  // 0x408
+    Il2CppObject* iconStartLocalRotation;  // 0x410
+    uint8_t _pad_0x418[0x8];
+    Il2CppObject* iconStartLocalScale;  // 0x420
+    uint8_t _pad_0x428[0x4];
+    Il2CppObject* iconStartLocalPosition;  // 0x42c
+    uint8_t _pad_0x434[0x4];
+    Il2CppObject* tier3Sequence;  // 0x438
+    int32_t tierTwoMode;  // 0x440
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MotionSensor");
         return klass;
+    }
+    void CompleteMotionSensorChallenge(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteMotionSensorChallenge", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnableVerticalMapIcon(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableVerticalMapIcon", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMapIconTransform(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMapIconTransform", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GrabNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -61,6 +105,13 @@ struct MotionSensor : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
+    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
@@ -68,123 +119,21 @@ struct MotionSensor : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void OnDetected(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDetected", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnLostDetection(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLostDetection", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void TurnAndFaceGhost(Il2CppObject* a0, ::pha::game::MotionSensor_MotionSensorSensor* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnAndFaceGhost", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void ScanRotate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ScanRotate", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetSensors() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetSensors", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CalculateLaserSize(::pha::game::MotionSensor_MotionSensorSensor* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLaserSize", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void TurnOn() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOn", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TurnOff() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetTierTwoMode(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetTierTwoMode", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void GrabNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    void CompleteMotionSensorChallenge(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CompleteMotionSensorChallenge", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* MapIconDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MapIconDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* MotionSensorIconDetection(::pha::game::MotionSensor_MotionSensorSensor* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MotionSensorIconDetection", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    uint8_t _tail_0x1c4[0x4];
+    uint8_t _tail_0x444[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(MotionSensor, sensorRenderer) == 0x170, "MotionSensor.sensorRenderer");
-static_assert(offsetof(MotionSensor, sensors) == 0x178, "MotionSensor.sensors");
-static_assert(offsetof(MotionSensor, lookAt) == 0x180, "MotionSensor.lookAt");
-static_assert(offsetof(MotionSensor, mapIcon) == 0x188, "MotionSensor.mapIcon");
-static_assert(offsetof(MotionSensor, iconStartLocalRotation) == 0x190, "MotionSensor.iconStartLocalRotation");
-static_assert(offsetof(MotionSensor, iconStartLocalScale) == 0x1a0, "MotionSensor.iconStartLocalScale");
-static_assert(offsetof(MotionSensor, iconStartLocalPosition) == 0x1ac, "MotionSensor.iconStartLocalPosition");
-static_assert(offsetof(MotionSensor, tier3Sequence) == 0x1b8, "MotionSensor.tier3Sequence");
-static_assert(offsetof(MotionSensor, tierTwoMode) == 0x1c0, "MotionSensor.tierTwoMode");
-static_assert(sizeof(MotionSensor) == 0x1c8, "sizeof(MotionSensor)");
+static_assert(offsetof(MotionSensor, sensorRenderer) == 0x3d8, "MotionSensor.sensorRenderer");
+static_assert(offsetof(MotionSensor, sensors) == 0x3e0, "MotionSensor.sensors");
+static_assert(offsetof(MotionSensor, evidence) == 0x3e8, "MotionSensor.evidence");
+static_assert(offsetof(MotionSensor, sensorDoor) == 0x3f0, "MotionSensor.sensorDoor");
+static_assert(offsetof(MotionSensor, field_3f8) == 0x3f8, "MotionSensor.field_3f8");
+static_assert(offsetof(MotionSensor, lookAt) == 0x400, "MotionSensor.lookAt");
+static_assert(offsetof(MotionSensor, mapIcon) == 0x408, "MotionSensor.mapIcon");
+static_assert(offsetof(MotionSensor, iconStartLocalRotation) == 0x410, "MotionSensor.iconStartLocalRotation");
+static_assert(offsetof(MotionSensor, iconStartLocalScale) == 0x420, "MotionSensor.iconStartLocalScale");
+static_assert(offsetof(MotionSensor, iconStartLocalPosition) == 0x42c, "MotionSensor.iconStartLocalPosition");
+static_assert(offsetof(MotionSensor, tier3Sequence) == 0x438, "MotionSensor.tier3Sequence");
+static_assert(offsetof(MotionSensor, tierTwoMode) == 0x440, "MotionSensor.tierTwoMode");
 
 }  // namespace pha::game

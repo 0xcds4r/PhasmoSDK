@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_Schema_SchemaEntity : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlQualifiedName* qname;  // 0x10
-    ::pha::il2cpp::Il2CppString* url;  // 0x18
-    ::pha::il2cpp::Il2CppString* pubid;  // 0x20
-    ::pha::il2cpp::Il2CppString* text;  // 0x28
-    ::pha::game::System_Xml_XmlQualifiedName* ndata;  // 0x30
+#pragma pack(push, 1)
+struct System_Xml_Schema_SchemaEntity : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* qname;  // 0x10
+    Il2CppString* url;  // 0x18
+    Il2CppString* pubid;  // 0x20
+    Il2CppString* text;  // 0x28
+    Il2CppObject* ndata;  // 0x30
     int32_t lineNumber;  // 0x38
     int32_t linePosition;  // 0x3c
     bool isParameter;  // 0x40
@@ -42,10 +42,195 @@ struct alignas(8) System_Xml_Schema_SchemaEntity : ::pha::il2cpp::Il2CppObject {
     bool parsingInProgress;  // 0x42
     bool isDeclaredInExternal;  // 0x43
     uint8_t _pad_0x44[0x4];
-    ::pha::il2cpp::Il2CppString* baseURI;  // 0x48
-    ::pha::il2cpp::Il2CppString* declaredURI;  // 0x50
+    Il2CppString* baseURI;  // 0x48
+    Il2CppString* declaredURI;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.SchemaEntity");
+        return klass;
+    }
+    static bool IsPredefinedEntity(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPredefinedEntity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Url() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Url", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Url(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Url", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Pubid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Pubid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Pubid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Pubid", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsExternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsExternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsExternal(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsExternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_DeclaredInExternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeclaredInExternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_DeclaredInExternal(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeclaredInExternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_NData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_NData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Line() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Line", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Line(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Line", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Pos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Pos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Pos(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Pos", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_BaseURI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseURI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_BaseURI(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BaseURI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ParsingInProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParsingInProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ParsingInProgress(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ParsingInProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_DeclaredURI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeclaredURI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DeclaredURI(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeclaredURI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_SchemaEntity) == 0x58, "sizeof(System_Xml_Schema_SchemaEntity)");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, qname) == 0x10, "System_Xml_Schema_SchemaEntity.qname");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, url) == 0x18, "System_Xml_Schema_SchemaEntity.url");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, pubid) == 0x20, "System_Xml_Schema_SchemaEntity.pubid");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, text) == 0x28, "System_Xml_Schema_SchemaEntity.text");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, ndata) == 0x30, "System_Xml_Schema_SchemaEntity.ndata");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, lineNumber) == 0x38, "System_Xml_Schema_SchemaEntity.lineNumber");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, linePosition) == 0x3c, "System_Xml_Schema_SchemaEntity.linePosition");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, isParameter) == 0x40, "System_Xml_Schema_SchemaEntity.isParameter");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, isExternal) == 0x41, "System_Xml_Schema_SchemaEntity.isExternal");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, parsingInProgress) == 0x42, "System_Xml_Schema_SchemaEntity.parsingInProgress");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, isDeclaredInExternal) == 0x43, "System_Xml_Schema_SchemaEntity.isDeclaredInExternal");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, baseURI) == 0x48, "System_Xml_Schema_SchemaEntity.baseURI");
+static_assert(offsetof(System_Xml_Schema_SchemaEntity, declaredURI) == 0x50, "System_Xml_Schema_SchemaEntity.declaredURI");
 
 }  // namespace pha::game

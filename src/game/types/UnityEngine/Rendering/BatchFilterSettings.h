@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_BatchFilterSettings {
     uint32_t renderingLayerMask;  // 0x0
-    uint8_t layer;  // 0x4
-    uint8_t m_motionMode;  // 0x5
-    uint8_t m_shadowMode;  // 0x6
-    uint8_t m_receiveShadows;  // 0x7
-    uint8_t m_staticShadowCaster;  // 0x8
-    uint8_t m_allDepthSorted;  // 0x9
-    uint8_t _tail_0xa[0x2];
+    int32_t rendererPriority;  // 0x4
+    uint64_t m_sceneCullingMask;  // 0x8
+    uint8_t layer;  // 0x10
+    uint8_t m_batchLayer;  // 0x11
+    uint8_t m_motionMode;  // 0x12
+    uint8_t m_shadowMode;  // 0x13
+    uint8_t m_receiveShadows;  // 0x14
+    uint8_t m_staticShadowCaster;  // 0x15
+    uint8_t m_allDepthSorted;  // 0x16
+    uint8_t m_isSceneCullingMaskSet;  // 0x17
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BatchFilterSettings");
+        return klass;
+    }
+    void set_batchLayer(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_batchLayer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_motionMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_motionMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_shadowCastingMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowCastingMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_receiveShadows(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_receiveShadows", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_staticShadowCaster(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_staticShadowCaster", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_allDepthSorted(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allDepthSorted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BatchFilterSettings) == 0xc, "sizeof(UnityEngine_Rendering_BatchFilterSettings)");
+static_assert(offsetof(UnityEngine_Rendering_BatchFilterSettings, renderingLayerMask) == 0x0, "UnityEngine_Rendering_BatchFilterSettings.renderingLayerMask");
+static_assert(offsetof(UnityEngine_Rendering_BatchFilterSettings, rendererPriority) == 0x4, "UnityEngine_Rendering_BatchFilterSettings.rendererPriority");
+static_assert(offsetof(UnityEngine_Rendering_BatchFilterSettings, m_sceneCullingMask) == 0x8, "UnityEngine_Rendering_BatchFilterSettings.m_sceneCullingMask");
+static_assert(offsetof(UnityEngine_Rendering_BatchFilterSettings, layer) == 0x10, "UnityEngine_Rendering_BatchFilterSettings.layer");
+static_assert(offsetof(UnityEngine_Rendering_BatchFilterSettings, m_batchLayer) == 0x11, "UnityEngine_Rendering_BatchFilterSettings.m_batchLayer");
+static_assert(offsetof(UnityEngine_Rendering_BatchFilterSettings, m_motionMode) == 0x12, "UnityEngine_Rendering_BatchFilterSettings.m_motionMode");
+static_assert(offsetof(UnityEngine_Rendering_BatchFilterSettings, m_shadowMode) == 0x13, "UnityEngine_Rendering_BatchFilterSettings.m_shadowMode");
+static_assert(offsetof(UnityEngine_Rendering_BatchFilterSettings, m_receiveShadows) == 0x14, "UnityEngine_Rendering_BatchFilterSettings.m_receiveShadows");
+static_assert(offsetof(UnityEngine_Rendering_BatchFilterSettings, m_staticShadowCaster) == 0x15, "UnityEngine_Rendering_BatchFilterSettings.m_staticShadowCaster");
+static_assert(offsetof(UnityEngine_Rendering_BatchFilterSettings, m_allDepthSorted) == 0x16, "UnityEngine_Rendering_BatchFilterSettings.m_allDepthSorted");
+static_assert(offsetof(UnityEngine_Rendering_BatchFilterSettings, m_isSceneCullingMaskSet) == 0x17, "UnityEngine_Rendering_BatchFilterSettings.m_isSceneCullingMaskSet");
 
 }  // namespace pha::game

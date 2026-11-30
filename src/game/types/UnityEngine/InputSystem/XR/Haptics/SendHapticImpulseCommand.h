@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputDeviceCommand.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_XR_Haptics_SendHapticImpulseCommand : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputDeviceCommand baseCommand;  // 0x10
-    int32_t channel;  // 0x18
-    float amplitude;  // 0x1c
-    float duration;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XR_Haptics_SendHapticImpulseCommand {
+    Il2CppObject* baseCommand;  // 0x0
+    int32_t channel;  // 0x8
+    float amplitude;  // 0xc
+    float duration;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.Haptics.SendHapticImpulseCommand");
+        return klass;
+    }
+    static Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_typeStatic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_typeStatic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Create(int32_t a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_Haptics_SendHapticImpulseCommand) == 0x28, "sizeof(UnityEngine_InputSystem_XR_Haptics_SendHapticImpulseCommand)");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Haptics_SendHapticImpulseCommand, baseCommand) == 0x0, "UnityEngine_InputSystem_XR_Haptics_SendHapticImpulseCommand.baseCommand");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Haptics_SendHapticImpulseCommand, channel) == 0x8, "UnityEngine_InputSystem_XR_Haptics_SendHapticImpulseCommand.channel");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Haptics_SendHapticImpulseCommand, amplitude) == 0xc, "UnityEngine_InputSystem_XR_Haptics_SendHapticImpulseCommand.amplitude");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Haptics_SendHapticImpulseCommand, duration) == 0x10, "UnityEngine_InputSystem_XR_Haptics_SendHapticImpulseCommand.duration");
 
 }  // namespace pha::game

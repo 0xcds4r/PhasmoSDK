@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ValueTuple_Camera__XRPass__;
-
-struct alignas(8) UnityEngine_Experimental_Rendering_XRLayout : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_ValueTuple_Camera__XRPass__* m_ActivePasses;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_Rendering_XRLayout : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ActivePasses;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.Rendering.XRLayout");
+        return klass;
+    }
+    void AddCamera(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCamera", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReconfigurePass(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReconfigurePass", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetActivePasses() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActivePasses", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddPass(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPass", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LogDebugInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogDebugInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_Rendering_XRLayout) == 0x18, "sizeof(UnityEngine_Experimental_Rendering_XRLayout)");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRLayout, m_ActivePasses) == 0x10, "UnityEngine_Experimental_Rendering_XRLayout.m_ActivePasses");
 
 }  // namespace pha::game

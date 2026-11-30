@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,25 +29,28 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ChallengeUI;
-struct TMPro_TextMeshProUGUI;
 
+#pragma pack(push, 1)
 struct ChallengesManager : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::ChallengeUI*>* allChallenges;  // 0x20
-    ::pha::game::TMPro_TextMeshProUGUI* resetTimerText;  // 0x28
-    int32_t challengePeriod;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    Il2CppArray<::pha::game::ChallengeType*>* challengeOverrides;  // 0x38
-    ::pha::il2cpp::Il2CppString* resetLocalisedValue;  // 0x40
-    ::pha::il2cpp::Il2CppString* daysLocalisedValue;  // 0x48
+    ::pha::game::ChallengeUI* allChallenges;  // 0x20
+    Il2CppObject* resetTimerText;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    ::pha::game::u__d22__d36__d2b__d2a__d26__d36__d3a__d36__d33_ field_38;  // 0x38
+    uint8_t _pad_0x3c[0x4];
+    Il2CppString* field_40;  // 0x40
+    Il2CppString* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    bool field_60;  // 0x60
+    uint8_t _pad_0x61[0x7];
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChallengesManager");
         return klass;
     }
-    static bool GetStatic_hasInitedController() {
-        return StaticClass().GetStaticField<bool>("hasInitedController");
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void UpdateChallengeValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateChallengeValues", 0);
         if (!method) {
             return;
         }
@@ -59,63 +63,40 @@ struct ChallengesManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* InitializeRoutine() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitializeRoutine", 0);
+    void set_ForceRefreshUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ForceRefreshUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_ForceRefreshUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ForceRefreshUI", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void RefreshLocalisation() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RefreshLocalisation", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateChallengeValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateChallengeValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateResetTimer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateResetTimer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    int32_t GetDayOfWeek(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetDayOfWeek", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this, a0);
-    }
-    Il2CppObject* UpdateChallengeValuesCoroutine() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateChallengeValuesCoroutine", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void WaitForSetup() {
-        static const il2cpp::Method method = StaticClass().GetMethod("WaitForSetup", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
+        return method.Invoke<bool>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ChallengesManager, allChallenges) == 0x20, "ChallengesManager.allChallenges");
 static_assert(offsetof(ChallengesManager, resetTimerText) == 0x28, "ChallengesManager.resetTimerText");
-static_assert(offsetof(ChallengesManager, challengePeriod) == 0x30, "ChallengesManager.challengePeriod");
-static_assert(offsetof(ChallengesManager, challengeOverrides) == 0x38, "ChallengesManager.challengeOverrides");
-static_assert(offsetof(ChallengesManager, resetLocalisedValue) == 0x40, "ChallengesManager.resetLocalisedValue");
-static_assert(offsetof(ChallengesManager, daysLocalisedValue) == 0x48, "ChallengesManager.daysLocalisedValue");
-static_assert(sizeof(ChallengesManager) == 0x50, "sizeof(ChallengesManager)");
+static_assert(offsetof(ChallengesManager, field_30) == 0x30, "ChallengesManager.field_30");
+static_assert(offsetof(ChallengesManager, field_38) == 0x38, "ChallengesManager.field_38");
+static_assert(offsetof(ChallengesManager, field_40) == 0x40, "ChallengesManager.field_40");
+static_assert(offsetof(ChallengesManager, field_48) == 0x48, "ChallengesManager.field_48");
+static_assert(offsetof(ChallengesManager, field_50) == 0x50, "ChallengesManager.field_50");
+static_assert(offsetof(ChallengesManager, field_58) == 0x58, "ChallengesManager.field_58");
+static_assert(offsetof(ChallengesManager, field_60) == 0x60, "ChallengesManager.field_60");
+static_assert(offsetof(ChallengesManager, field_68) == 0x68, "ChallengesManager.field_68");
+static_assert(offsetof(ChallengesManager, field_70) == 0x70, "ChallengesManager.field_70");
 
 }  // namespace pha::game

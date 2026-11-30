@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Globalization_Unicode_Contraction : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Globalization_Unicode_Contraction : ::pha::il2cpp::Il2CppObject {
     int32_t Index;  // 0x10
     uint8_t _pad_0x14[0x4];
-    Il2CppArray<char16_t>* Source;  // 0x18
-    ::pha::il2cpp::Il2CppString* Replacement;  // 0x20
-    Il2CppArray<uint8_t>* SortKey;  // 0x28
+    char16_t Source;  // 0x18
+    uint8_t _pad_0x1a[0x6];
+    Il2CppString* Replacement;  // 0x20
+    uint8_t SortKey;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Globalization.Unicode.Contraction");
+        return klass;
+    }
+    uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Globalization_Unicode_Contraction) == 0x30, "sizeof(Mono_Globalization_Unicode_Contraction)");
+static_assert(offsetof(Mono_Globalization_Unicode_Contraction, Index) == 0x10, "Mono_Globalization_Unicode_Contraction.Index");
+static_assert(offsetof(Mono_Globalization_Unicode_Contraction, Source) == 0x18, "Mono_Globalization_Unicode_Contraction.Source");
+static_assert(offsetof(Mono_Globalization_Unicode_Contraction, Replacement) == 0x20, "Mono_Globalization_Unicode_Contraction.Replacement");
+static_assert(offsetof(Mono_Globalization_Unicode_Contraction, SortKey) == 0x28, "Mono_Globalization_Unicode_Contraction.SortKey");
 
 }  // namespace pha::game

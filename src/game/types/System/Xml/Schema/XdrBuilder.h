@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,49 +30,647 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Xml_HWStack;
-struct System_Xml_PositionInfo;
-struct System_Xml_Schema_ParticleContentValidator;
-struct System_Xml_Schema_SchemaInfo;
-struct System_Xml_Schema_SchemaNames;
-struct System_Xml_Schema_ValidationEventHandler;
-struct System_Xml_Schema_XdrBuilder_AttributeContent;
-struct System_Xml_Schema_XdrBuilder_DeclBaseInfo;
-struct System_Xml_Schema_XdrBuilder_ElementContent;
-struct System_Xml_Schema_XdrBuilder_GroupContent;
-struct System_Xml_Schema_XdrBuilder_XdrEntry;
-struct System_Xml_XmlNameTable;
-struct System_Xml_XmlNamespaceManager;
-struct System_Xml_XmlReader;
-struct System_Xml_XmlResolver;
+struct XdrBuilder_AttributeContent;
+struct XdrBuilder_DeclBaseInfo;
+struct XdrBuilder_ElementContent;
+struct XdrBuilder_GroupContent;
+struct XdrBuilder_XdrEntry;
 
-struct alignas(8) System_Xml_Schema_XdrBuilder : ::pha::game::System_Xml_Schema_SchemaBuilder {
-    ::pha::game::System_Xml_Schema_SchemaInfo* _SchemaInfo;  // 0x10
-    ::pha::il2cpp::Il2CppString* _TargetNamespace;  // 0x18
-    ::pha::game::System_Xml_XmlReader* _reader;  // 0x20
-    ::pha::game::System_Xml_PositionInfo* positionInfo;  // 0x28
-    ::pha::game::System_Xml_Schema_ParticleContentValidator* _contentValidator;  // 0x30
-    ::pha::game::System_Xml_Schema_XdrBuilder_XdrEntry* _CurState;  // 0x38
-    ::pha::game::System_Xml_Schema_XdrBuilder_XdrEntry* _NextState;  // 0x40
-    ::pha::game::System_Xml_HWStack* _StateHistory;  // 0x48
-    ::pha::game::System_Xml_HWStack* _GroupStack;  // 0x50
-    ::pha::il2cpp::Il2CppString* _XdrName;  // 0x58
-    ::pha::il2cpp::Il2CppString* _XdrPrefix;  // 0x60
-    ::pha::game::System_Xml_Schema_XdrBuilder_ElementContent* _ElementDef;  // 0x68
-    ::pha::game::System_Xml_Schema_XdrBuilder_GroupContent* _GroupDef;  // 0x70
-    ::pha::game::System_Xml_Schema_XdrBuilder_AttributeContent* _AttributeDef;  // 0x78
-    ::pha::game::System_Xml_Schema_XdrBuilder_DeclBaseInfo* _UndefinedAttributeTypes;  // 0x80
-    ::pha::game::System_Xml_Schema_XdrBuilder_DeclBaseInfo* _BaseDecl;  // 0x88
-    ::pha::game::System_Xml_XmlNameTable* _NameTable;  // 0x90
-    ::pha::game::System_Xml_Schema_SchemaNames* _SchemaNames;  // 0x98
-    ::pha::game::System_Xml_XmlNamespaceManager* _CurNsMgr;  // 0xa0
-    ::pha::il2cpp::Il2CppString* _Text;  // 0xa8
-    ::pha::game::System_Xml_Schema_ValidationEventHandler* validationEventHandler;  // 0xb0
-    ::pha::game::System_Collections_Hashtable* _UndeclaredElements;  // 0xb8
-    ::pha::game::System_Xml_XmlResolver* xmlResolver;  // 0xc0
+#pragma pack(push, 1)
+struct System_Xml_Schema_XdrBuilder : ::pha::game::System_Xml_Schema_SchemaBuilder {
+    Il2CppObject* _SchemaInfo;  // 0x10
+    Il2CppString* _TargetNamespace;  // 0x18
+    Il2CppObject* _reader;  // 0x20
+    Il2CppObject* positionInfo;  // 0x28
+    Il2CppObject* _contentValidator;  // 0x30
+    ::pha::game::XdrBuilder_XdrEntry* _CurState;  // 0x38
+    ::pha::game::XdrBuilder_XdrEntry* _NextState;  // 0x40
+    Il2CppObject* _StateHistory;  // 0x48
+    Il2CppObject* _GroupStack;  // 0x50
+    Il2CppString* _XdrName;  // 0x58
+    Il2CppString* _XdrPrefix;  // 0x60
+    ::pha::game::XdrBuilder_ElementContent* _ElementDef;  // 0x68
+    ::pha::game::XdrBuilder_GroupContent* _GroupDef;  // 0x70
+    ::pha::game::XdrBuilder_AttributeContent* _AttributeDef;  // 0x78
+    ::pha::game::XdrBuilder_DeclBaseInfo* _UndefinedAttributeTypes;  // 0x80
+    ::pha::game::XdrBuilder_DeclBaseInfo* _BaseDecl;  // 0x88
+    Il2CppObject* _NameTable;  // 0x90
+    Il2CppObject* _SchemaNames;  // 0x98
+    Il2CppObject* _CurNsMgr;  // 0xa0
+    Il2CppString* _Text;  // 0xa8
+    Il2CppObject* validationEventHandler;  // 0xb0
+    Il2CppObject* _UndeclaredElements;  // 0xb8
+    Il2CppObject* xmlResolver;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XdrBuilder");
+        return klass;
+    }
+    bool ProcessElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void ProcessAttribute(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessAttribute", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void set_XmlResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_XmlResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool LoadSchema(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadSchema", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool IsXdrSchema(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsXdrSchema", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool IsContentParsed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsContentParsed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ProcessMarkup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMarkup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessCData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessCData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartChildren", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndChildren", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Push() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Push", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Pop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PushGroupInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushGroupInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PopGroupInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopGroupInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void XDR_InitRoot(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_InitRoot", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void XDR_BuildRoot_Name(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildRoot_Name", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildRoot_ID(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildRoot_ID", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BeginRoot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BeginRoot", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void XDR_EndRoot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_EndRoot", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void XDR_InitElementType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_InitElementType", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void XDR_BuildElementType_Name(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildElementType_Name", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildElementType_Content(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildElementType_Content", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildElementType_Model(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildElementType_Model", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildElementType_Order(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildElementType_Order", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildElementType_DtType(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildElementType_DtType", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildElementType_DtValues(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildElementType_DtValues", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildElementType_DtMaxLength(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildElementType_DtMaxLength", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildElementType_DtMinLength(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildElementType_DtMinLength", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BeginElementType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BeginElementType", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void XDR_EndElementType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_EndElementType", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void XDR_InitAttributeType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_InitAttributeType", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void XDR_BuildAttributeType_Name(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildAttributeType_Name", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildAttributeType_Required(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildAttributeType_Required", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildAttributeType_Default(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildAttributeType_Default", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildAttributeType_DtType(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildAttributeType_DtType", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildAttributeType_DtValues(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildAttributeType_DtValues", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildAttributeType_DtMaxLength(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildAttributeType_DtMaxLength", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildAttributeType_DtMinLength(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildAttributeType_DtMinLength", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BeginAttributeType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BeginAttributeType", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void XDR_EndAttributeType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_EndAttributeType", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void XDR_InitElement(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_InitElement", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void XDR_BuildElement_Type(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildElement_Type", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildElement_MinOccurs(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildElement_MinOccurs", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildElement_MaxOccurs(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildElement_MaxOccurs", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_EndElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_EndElement", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void XDR_InitAttribute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_InitAttribute", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void XDR_BuildAttribute_Type(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildAttribute_Type", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildAttribute_Required(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildAttribute_Required", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildAttribute_Default(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildAttribute_Default", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BeginAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BeginAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void XDR_EndAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_EndAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void XDR_InitGroup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_InitGroup", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void XDR_BuildGroup_Order(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildGroup_Order", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildGroup_MinOccurs(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildGroup_MinOccurs", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_BuildGroup_MaxOccurs(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_BuildGroup_MaxOccurs", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void XDR_EndGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_EndGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void XDR_InitElementDtType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_InitElementDtType", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void XDR_EndElementDtType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_EndElementDtType", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void XDR_InitAttributeDtType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_InitAttributeDtType", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void XDR_EndAttributeDtType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_EndAttributeDtType", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool GetNextState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsSkipableElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSkipableElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsSkipableAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSkipableAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetOrder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrder", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void AddOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOrder", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool IsYes(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsYes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static uint32_t ParseMinOccurs(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseMinOccurs", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static uint32_t ParseMaxOccurs(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseMaxOccurs", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static void HandleMinMax(Il2CppObject* a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleMinMax", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ParseDtMaxLength(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseDtMaxLength", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ParseDtMinLength(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseDtMinLength", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void CompareMinMaxLength(uint32_t a0, uint32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareMinMaxLength", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool ParseInteger(Il2CppString* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseInteger", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    void XDR_CheckAttributeDefault(::pha::game::XdrBuilder_DeclBaseInfo* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XDR_CheckAttributeDefault", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetAttributePresence(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAttributePresence", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t GetContent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool GetModel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetModel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* CheckDatatype(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDatatype", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CheckDefaultAttValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDefaultAttValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsGlobal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsGlobal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SendValidationEvent(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendValidationEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SendValidationEvent(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendValidationEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SendValidationEvent(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SendValidationEvent", {"System.String", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XdrBuilder) == 0xc8, "sizeof(System_Xml_Schema_XdrBuilder)");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _SchemaInfo) == 0x10, "System_Xml_Schema_XdrBuilder._SchemaInfo");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _TargetNamespace) == 0x18, "System_Xml_Schema_XdrBuilder._TargetNamespace");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _reader) == 0x20, "System_Xml_Schema_XdrBuilder._reader");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, positionInfo) == 0x28, "System_Xml_Schema_XdrBuilder.positionInfo");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _contentValidator) == 0x30, "System_Xml_Schema_XdrBuilder._contentValidator");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _CurState) == 0x38, "System_Xml_Schema_XdrBuilder._CurState");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _NextState) == 0x40, "System_Xml_Schema_XdrBuilder._NextState");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _StateHistory) == 0x48, "System_Xml_Schema_XdrBuilder._StateHistory");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _GroupStack) == 0x50, "System_Xml_Schema_XdrBuilder._GroupStack");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _XdrName) == 0x58, "System_Xml_Schema_XdrBuilder._XdrName");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _XdrPrefix) == 0x60, "System_Xml_Schema_XdrBuilder._XdrPrefix");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _ElementDef) == 0x68, "System_Xml_Schema_XdrBuilder._ElementDef");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _GroupDef) == 0x70, "System_Xml_Schema_XdrBuilder._GroupDef");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _AttributeDef) == 0x78, "System_Xml_Schema_XdrBuilder._AttributeDef");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _UndefinedAttributeTypes) == 0x80, "System_Xml_Schema_XdrBuilder._UndefinedAttributeTypes");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _BaseDecl) == 0x88, "System_Xml_Schema_XdrBuilder._BaseDecl");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _NameTable) == 0x90, "System_Xml_Schema_XdrBuilder._NameTable");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _SchemaNames) == 0x98, "System_Xml_Schema_XdrBuilder._SchemaNames");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _CurNsMgr) == 0xa0, "System_Xml_Schema_XdrBuilder._CurNsMgr");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _Text) == 0xa8, "System_Xml_Schema_XdrBuilder._Text");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, validationEventHandler) == 0xb0, "System_Xml_Schema_XdrBuilder.validationEventHandler");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, _UndeclaredElements) == 0xb8, "System_Xml_Schema_XdrBuilder._UndeclaredElements");
+static_assert(offsetof(System_Xml_Schema_XdrBuilder, xmlResolver) == 0xc0, "System_Xml_Schema_XdrBuilder.xmlResolver");
 
 }  // namespace pha::game

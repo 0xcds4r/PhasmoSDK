@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Delegate;
-struct System_Threading_ExecutionContext;
-
-struct alignas(8) System_Threading_ThreadHelper : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Delegate* _start;  // 0x10
+#pragma pack(push, 1)
+struct System_Threading_ThreadHelper : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _start;  // 0x10
     Il2CppObject* _startArg;  // 0x18
-    ::pha::game::System_Threading_ExecutionContext* _executionContext;  // 0x20
+    Il2CppObject* _executionContext;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.ThreadHelper");
+        return klass;
+    }
+    void SetExecutionContextHelper(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetExecutionContextHelper", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void ThreadStart_Context(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThreadStart_Context", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void ThreadStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThreadStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ThreadStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThreadStart", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_ThreadHelper) == 0x28, "sizeof(System_Threading_ThreadHelper)");
+static_assert(offsetof(System_Threading_ThreadHelper, _start) == 0x10, "System_Threading_ThreadHelper._start");
+static_assert(offsetof(System_Threading_ThreadHelper, _startArg) == 0x18, "System_Threading_ThreadHelper._startArg");
+static_assert(offsetof(System_Threading_ThreadHelper, _executionContext) == 0x20, "System_Threading_ThreadHelper._executionContext");
 
 }  // namespace pha::game

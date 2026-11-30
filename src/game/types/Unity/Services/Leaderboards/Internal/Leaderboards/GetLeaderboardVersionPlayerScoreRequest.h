@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_bool_.h"
 #include "game/types/Unity/Services/Leaderboards/Internal/Leaderboards/LeaderboardsApiBaseRequest.h"
 
 namespace pha::game {
@@ -30,16 +30,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionPlayerScoreRequest : ::pha::game::Unity_Services_Leaderboards_Internal_Leaderboards_LeaderboardsApiBaseRequest {
-    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _LeaderboardId_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _VersionId_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _PlayerId_k__BackingField;  // 0x28
-    ::pha::game::System_Nullable_bool_ _IncludeMetadata_k__BackingField;  // 0x30
-    uint8_t _pad_0x32[0x6];
-    ::pha::il2cpp::Il2CppString* PathAndQueryParams;  // 0x38
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionPlayerScoreRequest : ::pha::game::Unity_Services_Leaderboards_Internal_Leaderboards_LeaderboardsApiBaseRequest {
+    uint8_t _pad_0x10[0x28];
+    Il2CppString* PathAndQueryParams;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.Internal.Leaderboards.GetLeaderboardVersionPlayerScoreRequest");
+        return klass;
+    }
+    Il2CppString* get_ProjectId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProjectId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_LeaderboardId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LeaderboardId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_VersionId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VersionId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_PlayerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_IncludeMetadata() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IncludeMetadata", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionPlayerScoreRequest) == 0x40, "sizeof(Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionPlayerScoreRequest)");
+static_assert(offsetof(Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionPlayerScoreRequest, PathAndQueryParams) == 0x38, "Unity_Services_Leaderboards_Internal_Leaderboards_GetLeaderboardVersionPlayerScoreRequest.PathAndQueryParams");
 
 }  // namespace pha::game

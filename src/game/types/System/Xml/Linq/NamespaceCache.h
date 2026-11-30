@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Linq_XNamespace;
-
+#pragma pack(push, 1)
 struct System_Xml_Linq_NamespaceCache {
-    ::pha::game::System_Xml_Linq_XNamespace* _ns;  // 0x0
-    ::pha::il2cpp::Il2CppString* _namespaceName;  // 0x8
+    Il2CppObject* _ns;  // 0x0
+    Il2CppString* _namespaceName;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.NamespaceCache");
+        return klass;
+    }
+    Il2CppObject* Get(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_NamespaceCache) == 0x10, "sizeof(System_Xml_Linq_NamespaceCache)");
+static_assert(offsetof(System_Xml_Linq_NamespaceCache, _ns) == 0x0, "System_Xml_Linq_NamespaceCache._ns");
+static_assert(offsetof(System_Xml_Linq_NamespaceCache, _namespaceName) == 0x8, "System_Xml_Linq_NamespaceCache._namespaceName");
 
 }  // namespace pha::game

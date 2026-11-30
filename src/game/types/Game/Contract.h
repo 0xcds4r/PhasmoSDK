@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,98 +32,57 @@ using il2cpp::Il2CppString;
 
 struct LevelSelectionManager;
 struct Map;
-struct Photon_Realtime_Player;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct Contract : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::UnityEngine_UI_Button* voteButton;  // 0x28
-    ::pha::game::TMPro_TextMeshProUGUI* levelNameText;  // 0x30
-    ::pha::game::UnityEngine_UI_Image* eventStickerImage;  // 0x38
-    ::pha::game::UnityEngine_Sprite* easterSprite;  // 0x40
-    ::pha::game::UnityEngine_Sprite* halloweenSprite;  // 0x48
-    ::pha::game::UnityEngine_Sprite* holidaySprite;  // 0x50
-    Il2CppArray<::pha::unity::Transform*>* voteSpots;  // 0x58
-    ::pha::game::Map* info;  // 0x60
-    bool unlocked;  // 0x68
-    uint8_t _pad_0x69[0x3];
-    int32_t smallMapVariationsLength;  // 0x6c
-    ::pha::game::LevelSelectionManager* levelSelectionManager;  // 0x70
+    Il2CppObject* voteButton;  // 0x28
+    Il2CppObject* levelNameText;  // 0x30
+    Il2CppObject* playerVotes;  // 0x38
+    Il2CppObject* eventStickerImage;  // 0x40
+    Il2CppObject* easterSprite;  // 0x48
+    Il2CppObject* halloweenSprite;  // 0x50
+    Il2CppObject* holidaySprite;  // 0x58
+    Il2CppObject* alanWakeSprite;  // 0x60
+    ::pha::game::Map* info;  // 0x68
+    bool field_70;  // 0x70
+    uint8_t _pad_0x71[0x7];
+    Il2CppObject* lockedSprite;  // 0x78
+    bool field_80;  // 0x80
+    bool field_81;  // 0x81
+    uint8_t _pad_0x82[0x2];
+    int32_t smallMapVariationsLength;  // 0x84
+    ::pha::game::LevelSelectionManager* levelSelectionManager;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Contract");
         return klass;
     }
-    Il2CppObject* Init(::pha::game::LevelSelectionManager* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+    bool TryGetSeasonalEventMapSprite(::pha::game::SeasonalEventController_SeasonalEventType a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetSeasonalEventMapSprite", 2);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this, a0);
+        return method.Invoke<bool>(this, a0, a1);
     }
-    Il2CppObject* CheckSeasonalEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckSeasonalEvent", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void UnlockContract() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnlockContract", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LockContract() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LockContract", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Vote() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Vote", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* VoteNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("VoteNetworked", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    bool HasCard(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasCard", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void UnVote(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnVote", 1);
+    void ChangeSeasonalEventStatus(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeSeasonalEventStatus", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnPointerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
+    static int32_t ConvertMapSizeToInt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertMapSizeToInt", 1);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, a0);
+        return method.InvokeStatic<int32_t>(a0);
     }
-    void OnPointerExit(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
+    void Unvote() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unvote", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
     void OnDestroy() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
@@ -131,19 +91,121 @@ struct Contract : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
+    Il2CppObject* Init(::pha::game::LevelSelectionManager* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Vote() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Vote", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* UnVoteNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnVoteNetworked", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void LockContract() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LockContract", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetVoteTapeShownForPlayerID(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVoteTapeShownForPlayerID", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnPointerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ToggleVote() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleVote", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void NotifyOfSeasonalEventChange(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyOfSeasonalEventChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ToEveryone_NotifyOfSeasonalEventMapStatus_Rpc(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToEveryone_NotifyOfSeasonalEventMapStatus_Rpc", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* VoteNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VoteNetworked", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnPointerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnlockContract() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnlockContract", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool TryGetMapSizeFromInt(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetMapSizeFromInt", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Contract, voteButton) == 0x28, "Contract.voteButton");
 static_assert(offsetof(Contract, levelNameText) == 0x30, "Contract.levelNameText");
-static_assert(offsetof(Contract, eventStickerImage) == 0x38, "Contract.eventStickerImage");
-static_assert(offsetof(Contract, easterSprite) == 0x40, "Contract.easterSprite");
-static_assert(offsetof(Contract, halloweenSprite) == 0x48, "Contract.halloweenSprite");
-static_assert(offsetof(Contract, holidaySprite) == 0x50, "Contract.holidaySprite");
-static_assert(offsetof(Contract, voteSpots) == 0x58, "Contract.voteSpots");
-static_assert(offsetof(Contract, info) == 0x60, "Contract.info");
-static_assert(offsetof(Contract, unlocked) == 0x68, "Contract.unlocked");
-static_assert(offsetof(Contract, smallMapVariationsLength) == 0x6c, "Contract.smallMapVariationsLength");
-static_assert(offsetof(Contract, levelSelectionManager) == 0x70, "Contract.levelSelectionManager");
-static_assert(sizeof(Contract) == 0x78, "sizeof(Contract)");
+static_assert(offsetof(Contract, playerVotes) == 0x38, "Contract.playerVotes");
+static_assert(offsetof(Contract, eventStickerImage) == 0x40, "Contract.eventStickerImage");
+static_assert(offsetof(Contract, easterSprite) == 0x48, "Contract.easterSprite");
+static_assert(offsetof(Contract, halloweenSprite) == 0x50, "Contract.halloweenSprite");
+static_assert(offsetof(Contract, holidaySprite) == 0x58, "Contract.holidaySprite");
+static_assert(offsetof(Contract, alanWakeSprite) == 0x60, "Contract.alanWakeSprite");
+static_assert(offsetof(Contract, info) == 0x68, "Contract.info");
+static_assert(offsetof(Contract, field_70) == 0x70, "Contract.field_70");
+static_assert(offsetof(Contract, lockedSprite) == 0x78, "Contract.lockedSprite");
+static_assert(offsetof(Contract, field_80) == 0x80, "Contract.field_80");
+static_assert(offsetof(Contract, field_81) == 0x81, "Contract.field_81");
+static_assert(offsetof(Contract, smallMapVariationsLength) == 0x84, "Contract.smallMapVariationsLength");
+static_assert(offsetof(Contract, levelSelectionManager) == 0x88, "Contract.levelSelectionManager");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,160 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_IComparer;
-struct System_ComponentModel_EventDescriptor;
-
-struct alignas(8) System_ComponentModel_EventDescriptorCollection : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_ComponentModel_EventDescriptor*>* _events;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _namedSort;  // 0x18
-    ::pha::game::System_Collections_IComparer* _comparer;  // 0x20
+#pragma pack(push, 1)
+struct System_ComponentModel_EventDescriptorCollection : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _events;  // 0x10
+    Il2CppString* _namedSort;  // 0x18
+    Il2CppObject* _comparer;  // 0x20
     bool _eventsOwned;  // 0x28
     bool _needSort;  // 0x29
     bool _readOnly;  // 0x2a
-    uint8_t _pad_0x2b[0x1];
-    int32_t _Count_k__BackingField;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.EventDescriptorCollection");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Count(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Count", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void EnsureEventsOwned() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureEventsOwned", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnsureSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Find(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Find", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t IndexOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Insert(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Sort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Sort(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Sort", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Sort(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sort", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void InternalSort(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("InternalSort", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x2b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_EventDescriptorCollection) == 0x30, "sizeof(System_ComponentModel_EventDescriptorCollection)");
+static_assert(offsetof(System_ComponentModel_EventDescriptorCollection, _events) == 0x10, "System_ComponentModel_EventDescriptorCollection._events");
+static_assert(offsetof(System_ComponentModel_EventDescriptorCollection, _namedSort) == 0x18, "System_ComponentModel_EventDescriptorCollection._namedSort");
+static_assert(offsetof(System_ComponentModel_EventDescriptorCollection, _comparer) == 0x20, "System_ComponentModel_EventDescriptorCollection._comparer");
+static_assert(offsetof(System_ComponentModel_EventDescriptorCollection, _eventsOwned) == 0x28, "System_ComponentModel_EventDescriptorCollection._eventsOwned");
+static_assert(offsetof(System_ComponentModel_EventDescriptorCollection, _needSort) == 0x29, "System_ComponentModel_EventDescriptorCollection._needSort");
+static_assert(offsetof(System_ComponentModel_EventDescriptorCollection, _readOnly) == 0x2a, "System_ComponentModel_EventDescriptorCollection._readOnly");
 
 }  // namespace pha::game

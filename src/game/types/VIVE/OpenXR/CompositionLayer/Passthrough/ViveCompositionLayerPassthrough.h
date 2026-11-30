@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,10 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/XR/OpenXR/Features/OpenXRFeature.h"
-#include "game/types/VIVE/OpenXR/XrInstance.h"
-#include "game/types/VIVE/OpenXR/XrSession.h"
-#include "game/types/VIVE/OpenXR/XrSpace.h"
-#include "game/types/VIVE/OpenXR/XrSystemId.h"
 
 namespace pha::game {
 
@@ -33,41 +30,399 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__ViveCompositionLayerPassthrough_OnPassthroughSessionDestroyDelegate_;
-struct System_Collections_Generic_List_XRInputSubsystem_;
-struct System_Collections_Generic_List_int_;
-struct VIVE_OpenXR_OpenXRHelper_xrCreateReferenceSpaceDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrDestroySpaceDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrEnumerateReferenceSpacesDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrGetSystemPropertiesDelegate;
+struct OpenXRHelper_xrCreateReferenceSpaceDelegate;
+struct OpenXRHelper_xrDestroySpaceDelegate;
+struct OpenXRHelper_xrEnumerateReferenceSpacesDelegate;
+struct OpenXRHelper_xrGetInstanceProcAddrDelegate;
+struct OpenXRHelper_xrGetSystemPropertiesDelegate;
+struct ViveCompositionLayerPassthrough_OnPassthroughSessionDestroyDelegate;
 
-struct alignas(8) VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
-    ::pha::game::System_Collections_Generic_List_int_* passthroughIDList;  // 0x50
-    ::pha::game::System_Collections_Generic_List_XRInputSubsystem_* inputSubsystems;  // 0x58
-    bool m_HTCPassthroughExtensionEnabled;  // 0x60
-    bool m_XrInstanceCreated;  // 0x61
-    uint8_t _pad_0x62[0x6];
-    ::pha::game::VIVE_OpenXR_XrInstance m_XrInstance;  // 0x68
-    ::pha::game::VIVE_OpenXR_XrSystemId m_XrSystemId;  // 0x70
-    bool m_XrSessionCreated;  // 0x78
-    uint8_t _pad_0x79[0x7];
-    ::pha::game::VIVE_OpenXR_XrSession m_XrSession;  // 0x80
-    bool m_XrSessionEnding;  // 0x88
-    uint8_t _pad_0x89[0x7];
-    ::pha::game::VIVE_OpenXR_XrSpace m_WorldLockSpaceOriginOnHead;  // 0x90
-    ::pha::game::VIVE_OpenXR_XrSpace m_WorldLockSpaceOriginOnFloor;  // 0x98
-    ::pha::game::VIVE_OpenXR_XrSpace m_HeadLockSpace;  // 0xa0
-    ::pha::game::System_Collections_Generic_Dictionary_int__ViveCompositionLayerPassthrough_OnPassthroughSessionDestroyDelegate_* OnPassthroughSessionDestroyHandlerDictionary;  // 0xa8
-    int32_t m_XrSessionNewState;  // 0xb0
-    int32_t m_XrSessionOldState;  // 0xb4
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0xb8
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetSystemPropertiesDelegate* xrGetSystemProperties;  // 0xc0
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrEnumerateReferenceSpacesDelegate* xrEnumerateReferenceSpaces;  // 0xc8
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrCreateReferenceSpaceDelegate* xrCreateReferenceSpace;  // 0xd0
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrDestroySpaceDelegate* xrDestroySpace;  // 0xd8
+#pragma pack(push, 1)
+struct VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
+    Il2CppObject* passthroughIDList;  // 0x70
+    Il2CppObject* inputSubsystems;  // 0x78
+    bool m_HTCPassthroughExtensionEnabled;  // 0x80
+    bool m_XrInstanceCreated;  // 0x81
+    uint8_t _pad_0x82[0x6];
+    Il2CppObject* m_XrInstance;  // 0x88
+    Il2CppObject* m_XrSystemId;  // 0x90
+    bool m_XrSessionCreated;  // 0x98
+    uint8_t _pad_0x99[0x7];
+    Il2CppObject* m_XrSession;  // 0xa0
+    bool m_XrSessionEnding;  // 0xa8
+    uint8_t _pad_0xa9[0x7];
+    Il2CppObject* m_WorldLockSpaceOriginOnHead;  // 0xb0
+    Il2CppObject* m_WorldLockSpaceOriginOnFloor;  // 0xb8
+    Il2CppObject* m_HeadLockSpace;  // 0xc0
+    Il2CppObject* OnPassthroughSessionDestroyHandlerDictionary;  // 0xc8
+    Il2CppObject* m_XrSessionNewState;  // 0xd0
+    Il2CppObject* m_XrSessionOldState() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xd4, sizeof(value)); return value; }
+    ::pha::game::OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0xd8
+    ::pha::game::OpenXRHelper_xrGetSystemPropertiesDelegate* xrGetSystemProperties;  // 0xe0
+    ::pha::game::OpenXRHelper_xrEnumerateReferenceSpacesDelegate* xrEnumerateReferenceSpaces;  // 0xe8
+    ::pha::game::OpenXRHelper_xrCreateReferenceSpaceDelegate* xrCreateReferenceSpace;  // 0xf0
+    ::pha::game::OpenXRHelper_xrDestroySpaceDelegate* xrDestroySpace;  // 0xf8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.CompositionLayer.Passthrough.ViveCompositionLayerPassthrough");
+        return klass;
+    }
+    static void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WARNING(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ERROR(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_PassthroughIDList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PassthroughIDList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_HTCPassthroughExtensionEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HTCPassthroughExtensionEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_XrInstanceCreated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XrInstanceCreated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnInstanceDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSystemChange(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSystemChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_XrSessionCreated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XrSessionCreated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnSessionCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_XrSessionEnding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XrSessionEnding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_WorldLockSpaceOriginOnHead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WorldLockSpaceOriginOnHead", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_WorldLockSpaceOriginOnFloor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WorldLockSpaceOriginOnFloor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_HeadLockSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HeadLockSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnSessionBegin(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionBegin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionEnd(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionEnd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_XrSessionCurrentState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XrSessionCurrentState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnSessionStateChange(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionStateChange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetSystemProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSystemProperties", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* EnumerateReferenceSpaces(uint32_t a0, uint32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnumerateReferenceSpaces", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* CreateReferenceSpace(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateReferenceSpace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* DestroySpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroySpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool GetXrFunctionDelegates(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXrFunctionDelegates", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static int32_t VIVEOpenXR_HTCPassthrough_CreatePassthrough(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVEOpenXR_HTCPassthrough_CreatePassthrough", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    int32_t HTCPassthrough_CreatePassthrough(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::ViveCompositionLayerPassthrough_OnPassthroughSessionDestroyDelegate* a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HTCPassthrough_CreatePassthrough", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    static bool VIVEOpenXR_HTCPassthrough_SetAlpha(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVEOpenXR_HTCPassthrough_SetAlpha", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool HTCPassthrough_SetAlpha(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HTCPassthrough_SetAlpha", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool VIVEOpenXR_HTCPassthrough_SetLayerType(int32_t a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVEOpenXR_HTCPassthrough_SetLayerType", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    bool HTCPassthrough_SetLayerType(int32_t a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HTCPassthrough_SetLayerType", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    static bool VIVEOpenXR_HTCPassthrough_SetMesh(int32_t a0, uint32_t a1, Il2CppObject* a2, uint32_t a3, uint32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVEOpenXR_HTCPassthrough_SetMesh", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    bool HTCPassthrough_SetMesh(int32_t a0, uint32_t a1, Il2CppObject* a2, uint32_t a3, uint32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HTCPassthrough_SetMesh", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    static bool VIVEOpenXR_HTCPassthrough_SetMeshTransform(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVEOpenXR_HTCPassthrough_SetMeshTransform", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    bool HTCPassthrough_SetMeshTransform(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HTCPassthrough_SetMeshTransform", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    static bool VIVEOpenXR_HTCPassthrough_SetMeshTransformSpace(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVEOpenXR_HTCPassthrough_SetMeshTransformSpace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool HTCPassthrough_SetMeshTransformSpace(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HTCPassthrough_SetMeshTransformSpace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool VIVEOpenXR_HTCPassthrough_SetMeshTransformPosition(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVEOpenXR_HTCPassthrough_SetMeshTransformPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool HTCPassthrough_SetMeshTransformPosition(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HTCPassthrough_SetMeshTransformPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool VIVEOpenXR_HTCPassthrough_SetMeshTransformOrientation(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVEOpenXR_HTCPassthrough_SetMeshTransformOrientation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool HTCPassthrough_SetMeshTransformOrientation(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HTCPassthrough_SetMeshTransformOrientation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool VIVEOpenXR_HTCPassthrough_SetMeshTransformScale(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVEOpenXR_HTCPassthrough_SetMeshTransformScale", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool HTCPassthrough_SetMeshTransformScale(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HTCPassthrough_SetMeshTransformScale", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool VIVEOpenXR_HTCPassthrough_DestroyPassthrough(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVEOpenXR_HTCPassthrough_DestroyPassthrough", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool HTCPassthrough_DestroyPassthrough(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HTCPassthrough_DestroyPassthrough", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppObject* VIVEOpenXR_HTCPassthrough_GetFuncAddrs(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVEOpenXR_HTCPassthrough_GetFuncAddrs", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* HTCPassthrough_GetFuncAddrs(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HTCPassthrough_GetFuncAddrs", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetXrSpaceFromSpaceType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXrSpaceFromSpaceType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough) == 0xe0, "sizeof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough)");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, passthroughIDList) == 0x70, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.passthroughIDList");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, inputSubsystems) == 0x78, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.inputSubsystems");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, m_HTCPassthroughExtensionEnabled) == 0x80, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.m_HTCPassthroughExtensionEnabled");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, m_XrInstanceCreated) == 0x81, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.m_XrInstanceCreated");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, m_XrInstance) == 0x88, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.m_XrInstance");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, m_XrSystemId) == 0x90, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.m_XrSystemId");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, m_XrSessionCreated) == 0x98, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.m_XrSessionCreated");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, m_XrSession) == 0xa0, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.m_XrSession");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, m_XrSessionEnding) == 0xa8, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.m_XrSessionEnding");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, m_WorldLockSpaceOriginOnHead) == 0xb0, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.m_WorldLockSpaceOriginOnHead");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, m_WorldLockSpaceOriginOnFloor) == 0xb8, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.m_WorldLockSpaceOriginOnFloor");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, m_HeadLockSpace) == 0xc0, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.m_HeadLockSpace");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, OnPassthroughSessionDestroyHandlerDictionary) == 0xc8, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.OnPassthroughSessionDestroyHandlerDictionary");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, m_XrSessionNewState) == 0xd0, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.m_XrSessionNewState");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, XrGetInstanceProcAddr) == 0xd8, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.XrGetInstanceProcAddr");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, xrGetSystemProperties) == 0xe0, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.xrGetSystemProperties");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, xrEnumerateReferenceSpaces) == 0xe8, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.xrEnumerateReferenceSpaces");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, xrCreateReferenceSpace) == 0xf0, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.xrCreateReferenceSpace");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough, xrDestroySpace) == 0xf8, "VIVE_OpenXR_CompositionLayer_Passthrough_ViveCompositionLayerPassthrough.xrDestroySpace");
 
 }  // namespace pha::game

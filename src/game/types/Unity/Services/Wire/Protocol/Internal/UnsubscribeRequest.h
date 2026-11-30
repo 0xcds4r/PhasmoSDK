@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Wire_Protocol_Internal_UnsubscribeRequest : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* channel;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Protocol_Internal_UnsubscribeRequest : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* channel;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Protocol.Internal.UnsubscribeRequest");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Protocol_Internal_UnsubscribeRequest) == 0x18, "sizeof(Unity_Services_Wire_Protocol_Internal_UnsubscribeRequest)");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_UnsubscribeRequest, channel) == 0x10, "Unity_Services_Wire_Protocol_Internal_UnsubscribeRequest.channel");
 
 }  // namespace pha::game

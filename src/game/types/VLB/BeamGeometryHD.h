@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,115 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VLB_VolumetricCookieHD;
-struct VLB_VolumetricLightBeamHD;
-struct VLB_VolumetricShadowHD;
-
-struct alignas(8) VLB_BeamGeometryHD : ::pha::game::VLB_BeamGeometryAbstractBase {
-    ::pha::game::VLB_VolumetricLightBeamHD* m_Master;  // 0x80
-    ::pha::game::VLB_VolumetricCookieHD* m_Cookie;  // 0x88
-    ::pha::game::VLB_VolumetricShadowHD* m_Shadow;  // 0x90
-    ::pha::unity::Camera* m_CurrentCameraRenderingSRP;  // 0x98
-    int32_t m_DirtyProps;  // 0xa0
-    uint8_t _tail_0xa4[0x4];
+#pragma pack(push, 1)
+struct VLB_BeamGeometryHD : ::pha::game::VLB_BeamGeometryAbstractBase {
+    Il2CppObject* m_Master;  // 0x80
+    Il2CppObject* m_Cookie;  // 0x88
+    Il2CppObject* m_Shadow;  // 0x90
+    Il2CppObject* m_CurrentCameraRenderingSRP;  // 0x98
+    Il2CppObject* field_a0;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.BeamGeometryHD");
+        return klass;
+    }
+    void SetMaterialProp(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetMaterialProp", {"System.Int32", "UnityEngine.Matrix4x4"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RegenerateMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegenerateMesh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool get_isCustomRenderPipelineSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCustomRenderPipelineSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_sortingOrder(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingOrder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Initialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_visible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_visible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMaterialProp(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetMaterialProp", {"System.Int32", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void set_sortingLayerID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingLayerID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnWillRenderObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWillRenderObject", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetMaster() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaster", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetPropertyDirty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPropertyDirty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_BeamGeometryHD) == 0xa8, "sizeof(VLB_BeamGeometryHD)");
+static_assert(offsetof(VLB_BeamGeometryHD, m_Master) == 0x80, "VLB_BeamGeometryHD.m_Master");
+static_assert(offsetof(VLB_BeamGeometryHD, m_Cookie) == 0x88, "VLB_BeamGeometryHD.m_Cookie");
+static_assert(offsetof(VLB_BeamGeometryHD, m_Shadow) == 0x90, "VLB_BeamGeometryHD.m_Shadow");
+static_assert(offsetof(VLB_BeamGeometryHD, m_CurrentCameraRenderingSRP) == 0x98, "VLB_BeamGeometryHD.m_CurrentCameraRenderingSRP");
+static_assert(offsetof(VLB_BeamGeometryHD, field_a0) == 0xa0, "VLB_BeamGeometryHD.field_a0");
 
 }  // namespace pha::game

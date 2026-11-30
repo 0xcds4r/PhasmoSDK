@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,138 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_RotationLimit : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Vector3 axis;  // 0x20
-    ::pha::unity::Quaternion defaultLocalRotation;  // 0x2c
-    bool _defaultLocalRotationOverride_k__BackingField;  // 0x3c
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_RotationLimit : ::pha::unity::MonoBehaviour {
+    Il2CppObject* axis;  // 0x20
+    uint8_t _pad_0x28[0x4];
+    Il2CppObject* defaultLocalRotation;  // 0x2c
+    uint8_t _pad_0x34[0x9];
     bool initiated;  // 0x3d
     bool applicationQuit;  // 0x3e
     bool defaultLocalRotationSet;  // 0x3f
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.RotationLimit");
+        return klass;
+    }
+    void SetDefaultLocalRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaultLocalRotation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDefaultLocalRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaultLocalRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetLimitedLocalRotation(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLimitedLocalRotation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool Apply() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Disable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_secondaryAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondaryAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_crossAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_crossAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_defaultLocalRotationOverride() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultLocalRotationOverride", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_defaultLocalRotationOverride(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultLocalRotationOverride", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* LimitRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LimitRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LogWarning(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogWarning", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Limit1DOF(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Limit1DOF", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* LimitTwist(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LimitTwist", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static float GetOrthogonalAngle(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrthogonalAngle", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_RotationLimit) == 0x40, "sizeof(RootMotion_FinalIK_RotationLimit)");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimit, axis) == 0x20, "RootMotion_FinalIK_RotationLimit.axis");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimit, defaultLocalRotation) == 0x2c, "RootMotion_FinalIK_RotationLimit.defaultLocalRotation");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimit, initiated) == 0x3d, "RootMotion_FinalIK_RotationLimit.initiated");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimit, applicationQuit) == 0x3e, "RootMotion_FinalIK_RotationLimit.applicationQuit");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimit, defaultLocalRotationSet) == 0x3f, "RootMotion_FinalIK_RotationLimit.defaultLocalRotationSet");
 
 }  // namespace pha::game

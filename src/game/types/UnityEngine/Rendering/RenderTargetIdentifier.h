@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,84 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_RenderTargetIdentifier {
-    int32_t m_Type;  // 0x0
-    int32_t m_NameID;  // 0x4
+    Il2CppObject* m_Type;  // 0x0
+    int32_t m_NameID() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
     int32_t m_InstanceID;  // 0x8
     uint8_t _pad_0xc[0x4];
-    intptr_t m_BufferPointer;  // 0x10
+    Il2CppObject* m_BufferPointer;  // 0x10
     int32_t m_MipLevel;  // 0x18
-    int32_t m_CubeFace;  // 0x1c
-    int32_t m_DepthSlice;  // 0x20
+    Il2CppObject* m_CubeFace;  // 0x1c
+    int32_t m_DepthSlice() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.RenderTargetIdentifier");
+        return klass;
+    }
+    static Il2CppObject* op_Implicit(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"UnityEngine.Texture"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_RenderTargetIdentifier) == 0x28, "sizeof(UnityEngine_Rendering_RenderTargetIdentifier)");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetIdentifier, m_Type) == 0x0, "UnityEngine_Rendering_RenderTargetIdentifier.m_Type");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetIdentifier, m_InstanceID) == 0x8, "UnityEngine_Rendering_RenderTargetIdentifier.m_InstanceID");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetIdentifier, m_BufferPointer) == 0x10, "UnityEngine_Rendering_RenderTargetIdentifier.m_BufferPointer");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetIdentifier, m_MipLevel) == 0x18, "UnityEngine_Rendering_RenderTargetIdentifier.m_MipLevel");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetIdentifier, m_CubeFace) == 0x1c, "UnityEngine_Rendering_RenderTargetIdentifier.m_CubeFace");
 
 }  // namespace pha::game

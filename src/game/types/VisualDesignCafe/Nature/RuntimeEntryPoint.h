@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VisualDesignCafe_Nature_ShaderResources;
-
-struct alignas(8) VisualDesignCafe_Nature_RuntimeEntryPoint : ::pha::unity::MonoBehaviour {
-    ::pha::game::VisualDesignCafe_Nature_ShaderResources* _shaderResources;  // 0x20
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_RuntimeEntryPoint : ::pha::unity::MonoBehaviour {
+    Il2CppObject* _shaderResources;  // 0x20
     bool _isDestroyed;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.RuntimeEntryPoint");
+        return klass;
+    }
+    static Il2CppObject* get_EntryPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EntryPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_Resources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Resources", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void Load() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Load", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Unload() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unload", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* CreateEntryPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEntryPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* FindExistingEntryPointInScene() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindExistingEntryPointInScene", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void LoadResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadResources", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnloadResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadResources", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_RuntimeEntryPoint) == 0x30, "sizeof(VisualDesignCafe_Nature_RuntimeEntryPoint)");
+static_assert(offsetof(VisualDesignCafe_Nature_RuntimeEntryPoint, _shaderResources) == 0x20, "VisualDesignCafe_Nature_RuntimeEntryPoint._shaderResources");
+static_assert(offsetof(VisualDesignCafe_Nature_RuntimeEntryPoint, _isDestroyed) == 0x28, "VisualDesignCafe_Nature_RuntimeEntryPoint._isDestroyed");
 
 }  // namespace pha::game

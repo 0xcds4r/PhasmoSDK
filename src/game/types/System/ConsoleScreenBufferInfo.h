@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Coord.h"
-#include "game/types/System/SmallRect.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,17 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ConsoleScreenBufferInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Coord Size;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Coord CursorPosition;  // 0x18
-    int16_t Attribute;  // 0x1c
-    uint8_t _pad_0x1e[0x2];
-    ::pha::game::System_SmallRect Window;  // 0x20
-    ::pha::game::System_Coord MaxWindowSize;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct System_ConsoleScreenBufferInfo {
+    Il2CppObject* Size;  // 0x0
+    Il2CppObject* CursorPosition() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    int16_t Attribute;  // 0x8
+    Il2CppObject* Window;  // 0xa
+    Il2CppObject* MaxWindowSize;  // 0x12
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ConsoleScreenBufferInfo");
+        return klass;
+    }
+    uint8_t _tail_0x1a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ConsoleScreenBufferInfo) == 0x30, "sizeof(System_ConsoleScreenBufferInfo)");
+static_assert(offsetof(System_ConsoleScreenBufferInfo, Size) == 0x0, "System_ConsoleScreenBufferInfo.Size");
+static_assert(offsetof(System_ConsoleScreenBufferInfo, Attribute) == 0x8, "System_ConsoleScreenBufferInfo.Attribute");
+static_assert(offsetof(System_ConsoleScreenBufferInfo, Window) == 0xa, "System_ConsoleScreenBufferInfo.Window");
+static_assert(offsetof(System_ConsoleScreenBufferInfo, MaxWindowSize) == 0x12, "System_ConsoleScreenBufferInfo.MaxWindowSize");
 
 }  // namespace pha::game

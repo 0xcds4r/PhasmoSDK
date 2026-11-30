@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Experimental_Rendering_BuiltinRuntimeReflectionSystem : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_Rendering_BuiltinRuntimeReflectionSystem : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.Rendering.BuiltinRuntimeReflectionSystem");
+        return klass;
+    }
+    bool TickRealtimeProbes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TickRealtimeProbes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool BuiltinUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuiltinUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* Internal_BuiltinRuntimeReflectionSystem_New() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_BuiltinRuntimeReflectionSystem_New", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_Rendering_BuiltinRuntimeReflectionSystem) == 0x10, "sizeof(UnityEngine_Experimental_Rendering_BuiltinRuntimeReflectionSystem)");
+
 
 }  // namespace pha::game

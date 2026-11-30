@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ProfilerStats_DeltaTimeRecorder;
-struct ProfilerStats_IStatsRecorder;
-struct ProfilerStats_StatInfo;
-struct ProfilerStats_StateRecorder;
-struct ProfilerStats_TimeSinceStartupRecorder;
-struct ProfilerStats_TransformDataRecorder;
-
-struct alignas(8) ProfilerStats_Serialization_StatsSerializerValues : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::ProfilerStats_StateRecorder* stateRecorder;  // 0x10
-    ::pha::game::ProfilerStats_DeltaTimeRecorder* deltaTimeRecorder;  // 0x18
-    ::pha::game::ProfilerStats_TimeSinceStartupRecorder* timeSinceStartupRecorder;  // 0x20
-    Il2CppArray<::pha::game::ProfilerStats_TransformDataRecorder*>* transformRecorders;  // 0x28
-    Il2CppArray<::pha::game::ProfilerStats_IStatsRecorder*>* statsRecorders;  // 0x30
-    Il2CppArray<::pha::game::ProfilerStats_StatInfo*>* skippedStats;  // 0x38
+#pragma pack(push, 1)
+struct ProfilerStats_Serialization_StatsSerializerValues : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* stateRecorder;  // 0x10
+    Il2CppObject* deltaTimeRecorder;  // 0x18
+    Il2CppObject* timeSinceStartupRecorder;  // 0x20
+    Il2CppObject* transformRecorders;  // 0x28
+    Il2CppObject* statsRecorders;  // 0x30
+    Il2CppObject* skippedStats;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.StatsSerializerValues");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization_StatsSerializerValues) == 0x40, "sizeof(ProfilerStats_Serialization_StatsSerializerValues)");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerValues, stateRecorder) == 0x10, "ProfilerStats_Serialization_StatsSerializerValues.stateRecorder");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerValues, deltaTimeRecorder) == 0x18, "ProfilerStats_Serialization_StatsSerializerValues.deltaTimeRecorder");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerValues, timeSinceStartupRecorder) == 0x20, "ProfilerStats_Serialization_StatsSerializerValues.timeSinceStartupRecorder");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerValues, transformRecorders) == 0x28, "ProfilerStats_Serialization_StatsSerializerValues.transformRecorders");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerValues, statsRecorders) == 0x30, "ProfilerStats_Serialization_StatsSerializerValues.statsRecorders");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerValues, skippedStats) == 0x38, "ProfilerStats_Serialization_StatsSerializerValues.skippedStats");
 
 }  // namespace pha::game

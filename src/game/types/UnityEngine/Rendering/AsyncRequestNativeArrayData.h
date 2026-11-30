@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_AsyncRequestNativeArrayData : ::pha::il2cpp::Il2CppObject {
-    void* nativeArrayBuffer;  // 0x10
-    int64_t lengthInBytes;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_AsyncRequestNativeArrayData {
+    uint8_t _pad_0x0[0x8];
+    int64_t lengthInBytes;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.AsyncRequestNativeArrayData");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_AsyncRequestNativeArrayData) == 0x20, "sizeof(UnityEngine_Rendering_AsyncRequestNativeArrayData)");
+static_assert(offsetof(UnityEngine_Rendering_AsyncRequestNativeArrayData, lengthInBytes) == 0x8, "UnityEngine_Rendering_AsyncRequestNativeArrayData.lengthInBytes");
 
 }  // namespace pha::game

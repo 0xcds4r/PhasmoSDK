@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/Utilities/FourCC.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,171 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_LowLevel_InputStateBlock {
-    ::pha::game::UnityEngine_InputSystem_Utilities_FourCC _format_k__BackingField;  // 0x0
+    uint8_t _pad_0x0[0x4];
     uint32_t m_ByteOffset;  // 0x4
-    uint32_t _bitOffset_k__BackingField;  // 0x8
-    uint32_t _sizeInBits_k__BackingField;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.InputStateBlock");
+        return klass;
+    }
+    static int32_t GetSizeOfPrimitiveFormatInBits(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSizeOfPrimitiveFormatInBits", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* GetPrimitiveFormatFromType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrimitiveFormatFromType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_format(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_format", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_byteOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_byteOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_byteOffset(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_byteOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_bitOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bitOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_bitOffset(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bitOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_sizeInBits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sizeInBits", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_sizeInBits(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sizeInBits", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_alignedSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alignedSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    uint32_t get_effectiveByteOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_effectiveByteOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    uint32_t get_effectiveBitOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_effectiveBitOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    int32_t ReadInt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void WriteInt(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteInt", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    float ReadFloat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadFloat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void WriteFloat(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFloat", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* FloatToPrimitiveValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FloatToPrimitiveValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    double ReadDouble(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadDouble", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    void WriteDouble(Il2CppObject* a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDouble", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Write(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CopyToFrom(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyToFrom", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_InputStateBlock) == 0x10, "sizeof(UnityEngine_InputSystem_LowLevel_InputStateBlock)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateBlock, m_ByteOffset) == 0x4, "UnityEngine_InputSystem_LowLevel_InputStateBlock.m_ByteOffset");
 
 }  // namespace pha::game

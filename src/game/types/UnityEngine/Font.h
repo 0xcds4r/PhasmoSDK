@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,158 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Font_FontTextureRebuildCallback;
+struct Font_FontTextureRebuildCallback;
 
-struct alignas(8) UnityEngine_Font : ::pha::unity::Object {
-    ::pha::game::UnityEngine_Font_FontTextureRebuildCallback* m_FontTextureRebuildCallback;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Font : ::pha::unity::Object {
+    ::pha::game::Font_FontTextureRebuildCallback* m_FontTextureRebuildCallback;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Font");
+        return klass;
+    }
+    static void add_textureRebuilt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_textureRebuilt", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_textureRebuilt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_textureRebuilt", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_material() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_material", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_material(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_material", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_dynamic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dynamic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_fontSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static void InvokeTextureRebuilt_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeTextureRebuilt_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool HasCharacter(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("HasCharacter", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasCharacter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("HasCharacter", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppString* GetPathsToOSFonts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPathsToOSFonts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* GetOSFallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOSFallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void Internal_CreateFont(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CreateFont", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Internal_CreateFontFromPath(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CreateFontFromPath", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_material_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_material_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_material_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_material_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_dynamic_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dynamic_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t get_fontSize_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontSize_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool HasCharacter_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasCharacter_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void Internal_CreateFont_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CreateFont_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Internal_CreateFontFromPath_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CreateFontFromPath_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Font) == 0x20, "sizeof(UnityEngine_Font)");
+static_assert(offsetof(UnityEngine_Font, m_FontTextureRebuildCallback) == 0x18, "UnityEngine_Font.m_FontTextureRebuildCallback");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/ComponentModel/Component.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_Common_DataAdapter : ::pha::game::System_ComponentModel_Component {
-    int32_t _missingMappingAction;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct System_Data_Common_DataAdapter : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x18];
+    Il2CppObject* _missingMappingAction;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.DataAdapter");
+        return klass;
+    }
+    Il2CppObject* get_MissingMappingAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MissingMappingAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_DataAdapter) == 0x30, "sizeof(System_Data_Common_DataAdapter)");
+static_assert(offsetof(System_Data_Common_DataAdapter, _missingMappingAction) == 0x28, "System_Data_Common_DataAdapter._missingMappingAction");
 
 }  // namespace pha::game

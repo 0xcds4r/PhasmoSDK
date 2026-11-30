@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RadiantGI_Universal_RadiantRenderFeature_RadiantComparePass;
-struct RadiantGI_Universal_RadiantRenderFeature_RadiantOrganicLightPass;
-struct RadiantGI_Universal_RadiantRenderFeature_RadiantPass;
+struct RadiantRenderFeature_RadiantComparePass;
+struct RadiantRenderFeature_RadiantOrganicLightPass;
+struct RadiantRenderFeature_RadiantPass;
+struct RadiantRenderFeature_TransparentDepthRenderPass;
 
-struct alignas(8) RadiantGI_Universal_RadiantRenderFeature : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
-    int32_t renderPassEvent;  // 0x20
-    int32_t renderingPath;  // 0x24
-    bool ignorePostProcessingOption;  // 0x28
-    uint8_t _pad_0x29[0x7];
-    ::pha::game::RadiantGI_Universal_RadiantRenderFeature_RadiantPass* radiantPass;  // 0x30
-    ::pha::game::RadiantGI_Universal_RadiantRenderFeature_RadiantComparePass* comparePass;  // 0x38
-    ::pha::game::RadiantGI_Universal_RadiantRenderFeature_RadiantOrganicLightPass* organicLightPass;  // 0x40
+#pragma pack(push, 1)
+struct RadiantGI_Universal_RadiantRenderFeature : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
+    ::pha::game::RadiantRenderFeature_RenderingPath renderingPath;  // 0x20
+    bool ignorePostProcessingOption;  // 0x24
+    bool ignoreOverlayCameras;  // 0x25
+    uint8_t _pad_0x26[0x2];
+    Il2CppObject* camerasLayerMask;  // 0x28
+    bool useRenderingLayers() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    ::pha::game::RadiantRenderFeature_RadiantPass* radiantPass;  // 0x30
+    ::pha::game::RadiantRenderFeature_RadiantComparePass* comparePass;  // 0x38
+    ::pha::game::RadiantRenderFeature_RadiantOrganicLightPass* organicLightPass;  // 0x40
+    ::pha::game::RadiantRenderFeature_TransparentDepthRenderPass* transparentDepthPass;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RadiantGI.Universal.RadiantRenderFeature");
+        return klass;
+    }
+    static bool IsAmbientProbeValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAmbientProbeValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void ForceCleanupDestroyedCameras() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceCleanupDestroyedCameras", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* GetRenderingLayersTexture(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::RadiantRenderFeature_RenderingPath a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderingLayersTexture", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* get_fullscreenMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fullscreenMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool RequireRenderingLayers(bool a0, bool a1, ::pha::game::RenderingLayerUtils_Event a2, ::pha::game::RenderingLayerUtils_MaskSize a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequireRenderingLayers", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static int32_t GetRenderFrameId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderFrameId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    void AddRenderPasses(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRenderPasses", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void RegisterVirtualEmitter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterVirtualEmitter", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UnregisterVirtualEmitter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterVirtualEmitter", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterTransparentSupport(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterTransparentSupport", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UnregisterTransparentSupport(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterTransparentSupport", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RadiantGI_Universal_RadiantRenderFeature) == 0x48, "sizeof(RadiantGI_Universal_RadiantRenderFeature)");
+static_assert(offsetof(RadiantGI_Universal_RadiantRenderFeature, renderingPath) == 0x20, "RadiantGI_Universal_RadiantRenderFeature.renderingPath");
+static_assert(offsetof(RadiantGI_Universal_RadiantRenderFeature, ignorePostProcessingOption) == 0x24, "RadiantGI_Universal_RadiantRenderFeature.ignorePostProcessingOption");
+static_assert(offsetof(RadiantGI_Universal_RadiantRenderFeature, ignoreOverlayCameras) == 0x25, "RadiantGI_Universal_RadiantRenderFeature.ignoreOverlayCameras");
+static_assert(offsetof(RadiantGI_Universal_RadiantRenderFeature, camerasLayerMask) == 0x28, "RadiantGI_Universal_RadiantRenderFeature.camerasLayerMask");
+static_assert(offsetof(RadiantGI_Universal_RadiantRenderFeature, radiantPass) == 0x30, "RadiantGI_Universal_RadiantRenderFeature.radiantPass");
+static_assert(offsetof(RadiantGI_Universal_RadiantRenderFeature, comparePass) == 0x38, "RadiantGI_Universal_RadiantRenderFeature.comparePass");
+static_assert(offsetof(RadiantGI_Universal_RadiantRenderFeature, organicLightPass) == 0x40, "RadiantGI_Universal_RadiantRenderFeature.organicLightPass");
+static_assert(offsetof(RadiantGI_Universal_RadiantRenderFeature, transparentDepthPass) == 0x48, "RadiantGI_Universal_RadiantRenderFeature.transparentDepthPass");
 
 }  // namespace pha::game

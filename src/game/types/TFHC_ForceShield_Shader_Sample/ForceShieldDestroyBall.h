@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TFHC_ForceShield_Shader_Sample_ForceShieldDestroyBall : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct TFHC_ForceShield_Shader_Sample_ForceShieldDestroyBall : ::pha::unity::MonoBehaviour {
     float lifetime;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TFHC_ForceShield_Shader_Sample.ForceShieldDestroyBall");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TFHC_ForceShield_Shader_Sample_ForceShieldDestroyBall) == 0x28, "sizeof(TFHC_ForceShield_Shader_Sample_ForceShieldDestroyBall)");
+static_assert(offsetof(TFHC_ForceShield_Shader_Sample_ForceShieldDestroyBall, lifetime) == 0x20, "TFHC_ForceShield_Shader_Sample_ForceShieldDestroyBall.lifetime");
 
 }  // namespace pha::game

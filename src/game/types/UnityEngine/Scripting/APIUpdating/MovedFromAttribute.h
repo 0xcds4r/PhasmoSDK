@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/Attribute.h"
-#include "game/types/UnityEngine/Scripting/APIUpdating/MovedFromAttributeData.h"
 
 namespace pha::game {
 
@@ -30,10 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Scripting_APIUpdating_MovedFromAttribute : ::pha::game::System_Attribute {
-    ::pha::game::UnityEngine_Scripting_APIUpdating_MovedFromAttributeData data;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Scripting_APIUpdating_MovedFromAttribute : ::pha::game::System_Attribute {
+    Il2CppObject* data;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Scripting.APIUpdating.MovedFromAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Scripting_APIUpdating_MovedFromAttribute) == 0x30, "sizeof(UnityEngine_Scripting_APIUpdating_MovedFromAttribute)");
+static_assert(offsetof(UnityEngine_Scripting_APIUpdating_MovedFromAttribute, data) == 0x10, "UnityEngine_Scripting_APIUpdating_MovedFromAttribute.data");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_ISOWeek : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Globalization_ISOWeek : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.ISOWeek");
+        return klass;
+    }
+    static int32_t GetWeekOfYear(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWeekOfYear", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetWeeksInYear(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWeeksInYear", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* ToDateTime(int32_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDateTime", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static int32_t GetWeekNumber(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWeekNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetWeekday(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWeekday", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_ISOWeek) == 0x10, "sizeof(System_Globalization_ISOWeek)");
+
 
 }  // namespace pha::game

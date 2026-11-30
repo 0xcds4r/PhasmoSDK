@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputActionProperty.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,36 +28,300 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_InputAction_CallbackContext_;
-struct UnityEngine_Canvas;
-struct UnityEngine_InputSystem_Mouse;
-struct UnityEngine_RectTransform;
-struct UnityEngine_UI_Graphic;
+struct InputAction_CallbackContext;
 
-struct alignas(8) UnityEngine_InputSystem_UI_VirtualMouseInput : ::pha::unity::MonoBehaviour {
-    int32_t m_CursorMode;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_UI_VirtualMouseInput : ::pha::unity::MonoBehaviour {
+    ::pha::game::VirtualMouseInput_CursorMode m_CursorMode;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_UI_Graphic* m_CursorGraphic;  // 0x28
-    ::pha::game::UnityEngine_RectTransform* m_CursorTransform;  // 0x30
+    Il2CppObject* m_CursorGraphic;  // 0x28
+    Il2CppObject* m_CursorTransform;  // 0x30
     float m_CursorSpeed;  // 0x38
     float m_ScrollSpeed;  // 0x3c
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_StickAction;  // 0x40
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_LeftButtonAction;  // 0x58
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_MiddleButtonAction;  // 0x70
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_RightButtonAction;  // 0x88
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_ForwardButtonAction;  // 0xa0
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_BackButtonAction;  // 0xb8
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_ScrollWheelAction;  // 0xd0
-    ::pha::game::UnityEngine_Canvas* m_Canvas;  // 0xe8
-    ::pha::game::UnityEngine_InputSystem_Mouse* m_VirtualMouse;  // 0xf0
-    ::pha::game::UnityEngine_InputSystem_Mouse* m_SystemMouse;  // 0xf8
-    ::pha::game::System_Action* m_AfterInputUpdateDelegate;  // 0x100
-    ::pha::game::System_Action_InputAction_CallbackContext_* m_ButtonActionTriggeredDelegate;  // 0x108
+    Il2CppObject* m_StickAction;  // 0x40
+    uint8_t _pad_0x48[0x10];
+    Il2CppObject* m_LeftButtonAction;  // 0x58
+    uint8_t _pad_0x60[0x10];
+    Il2CppObject* m_MiddleButtonAction;  // 0x70
+    uint8_t _pad_0x78[0x10];
+    Il2CppObject* m_RightButtonAction;  // 0x88
+    uint8_t _pad_0x90[0x10];
+    Il2CppObject* m_ForwardButtonAction;  // 0xa0
+    uint8_t _pad_0xa8[0x10];
+    Il2CppObject* m_BackButtonAction;  // 0xb8
+    uint8_t _pad_0xc0[0x10];
+    Il2CppObject* m_ScrollWheelAction;  // 0xd0
+    uint8_t _pad_0xd8[0x10];
+    Il2CppObject* m_Canvas;  // 0xe8
+    Il2CppObject* m_VirtualMouse;  // 0xf0
+    Il2CppObject* m_SystemMouse;  // 0xf8
+    Il2CppObject* m_AfterInputUpdateDelegate;  // 0x100
+    Il2CppObject* m_ButtonActionTriggeredDelegate;  // 0x108
     double m_LastTime;  // 0x110
-    ::pha::unity::Vector2 m_LastStickValue;  // 0x118
+    Il2CppObject* m_LastStickValue;  // 0x118
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.UI.VirtualMouseInput");
+        return klass;
+    }
+    Il2CppObject* get_cursorTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_cursorTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_cursorSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_cursorSpeed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorSpeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::VirtualMouseInput_CursorMode get_cursorMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::VirtualMouseInput_CursorMode>(this);
+    }
+    void set_cursorMode(::pha::game::VirtualMouseInput_CursorMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_cursorGraphic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorGraphic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_cursorGraphic(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorGraphic", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_scrollSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scrollSpeed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollSpeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_virtualMouse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_virtualMouse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_stickAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stickAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_stickAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stickAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_leftButtonAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftButtonAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftButtonAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftButtonAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightButtonAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightButtonAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightButtonAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightButtonAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_middleButtonAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_middleButtonAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_middleButtonAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_middleButtonAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_forwardButtonAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_forwardButtonAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_forwardButtonAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_forwardButtonAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_backButtonAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backButtonAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_backButtonAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_backButtonAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_scrollWheelAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollWheelAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scrollWheelAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollWheelAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TryFindCanvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryFindCanvas", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TryEnableHardwareCursor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryEnableHardwareCursor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMotion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMotion", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnButtonActionTriggered(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnButtonActionTriggered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void SetActionCallback(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActionCallback", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetAction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAction", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void OnAfterInputUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterInputUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_UI_VirtualMouseInput) == 0x120, "sizeof(UnityEngine_InputSystem_UI_VirtualMouseInput)");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_CursorMode) == 0x20, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_CursorMode");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_CursorGraphic) == 0x28, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_CursorGraphic");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_CursorTransform) == 0x30, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_CursorTransform");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_CursorSpeed) == 0x38, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_CursorSpeed");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_ScrollSpeed) == 0x3c, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_ScrollSpeed");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_StickAction) == 0x40, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_StickAction");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_LeftButtonAction) == 0x58, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_LeftButtonAction");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_MiddleButtonAction) == 0x70, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_MiddleButtonAction");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_RightButtonAction) == 0x88, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_RightButtonAction");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_ForwardButtonAction) == 0xa0, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_ForwardButtonAction");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_BackButtonAction) == 0xb8, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_BackButtonAction");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_ScrollWheelAction) == 0xd0, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_ScrollWheelAction");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_Canvas) == 0xe8, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_Canvas");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_VirtualMouse) == 0xf0, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_VirtualMouse");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_SystemMouse) == 0xf8, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_SystemMouse");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_AfterInputUpdateDelegate) == 0x100, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_AfterInputUpdateDelegate");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_ButtonActionTriggeredDelegate) == 0x108, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_ButtonActionTriggeredDelegate");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_LastTime) == 0x110, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_LastTime");
+static_assert(offsetof(UnityEngine_InputSystem_UI_VirtualMouseInput, m_LastStickValue) == 0x118, "UnityEngine_InputSystem_UI_VirtualMouseInput.m_LastStickValue");
 
 }  // namespace pha::game

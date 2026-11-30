@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker : ::pha::il2cpp::Il2CppObject {
-    float m_DeltaTimeStart;  // 0x10
-    int32_t m_FrameOn;  // 0x14
-    Il2CppArray<::pha::unity::Vector3*>* m_VelocityPositionsCache;  // 0x18
-    Il2CppArray<::pha::unity::Vector3*>* m_VelocityNormalsCache;  // 0x20
-    ::pha::unity::Vector3 m_VelocityPositionsSum;  // 0x28
-    ::pha::unity::Vector3 m_VelocityNormalsSum;  // 0x34
-    ::pha::unity::Vector3 m_AttachPointVelocity;  // 0x40
-    ::pha::unity::Vector3 m_AttachPointAngularVelocity;  // 0x4c
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_PositionTimeBuffer;  // 0x10
+    Il2CppObject* m_CameraPositionTimeBuffer;  // 0x18
+    Il2CppObject* m_RotationTimeBuffer;  // 0x20
+    Il2CppObject* m_AttachPointVelocity;  // 0x28
+    uint8_t _pad_0x30[0x4];
+    Il2CppObject* m_AttachPointAngularVelocity;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Attachment.AttachPointVelocityTracker");
+        return klass;
+    }
+    void UpdateAttachPointVelocityData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAttachPointVelocityData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateAttachPointVelocityData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAttachPointVelocityData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CalculateAndUpdateAttachPointVelocity(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateAndUpdateAttachPointVelocity", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* CalculateVelocityWithWeightedLinearRegression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateVelocityWithWeightedLinearRegression", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CalculateAngularVelocityWithWeightedRegression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateAngularVelocityWithWeightedRegression", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void ResetVelocityTracking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetVelocityTracking", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetAttachPointVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttachPointVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetAttachPointAngularVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttachPointAngularVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker) == 0x58, "sizeof(UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker, m_PositionTimeBuffer) == 0x10, "UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker.m_PositionTimeBuffer");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker, m_CameraPositionTimeBuffer) == 0x18, "UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker.m_CameraPositionTimeBuffer");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker, m_RotationTimeBuffer) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker.m_RotationTimeBuffer");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker, m_AttachPointVelocity) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker.m_AttachPointVelocity");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker, m_AttachPointAngularVelocity) == 0x34, "UnityEngine_XR_Interaction_Toolkit_Attachment_AttachPointVelocityTracker.m_AttachPointAngularVelocity");
 
 }  // namespace pha::game

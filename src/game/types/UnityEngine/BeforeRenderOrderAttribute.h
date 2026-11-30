@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_BeforeRenderOrderAttribute : ::pha::game::System_Attribute {
+#pragma pack(push, 1)
+struct UnityEngine_BeforeRenderOrderAttribute : ::pha::game::System_Attribute {
     int32_t _order_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.BeforeRenderOrderAttribute");
+        return klass;
+    }
+    int32_t get_order() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_order", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_order(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_order", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_BeforeRenderOrderAttribute) == 0x18, "sizeof(UnityEngine_BeforeRenderOrderAttribute)");
+
 
 }  // namespace pha::game

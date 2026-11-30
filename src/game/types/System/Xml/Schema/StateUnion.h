@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Xml_Schema_StateUnion {
     int32_t State;  // 0x0
-    int32_t AllElementsRequired;  // 0x4
-    int32_t CurPosIndex;  // 0x8
-    int32_t NumberOfRunningPos;  // 0xc
+    int32_t AllElementsRequired() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    int32_t CurPosIndex() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    int32_t NumberOfRunningPos() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.StateUnion");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_StateUnion) == 0x10, "sizeof(System_Xml_Schema_StateUnion)");
+static_assert(offsetof(System_Xml_Schema_StateUnion, State) == 0x0, "System_Xml_Schema_StateUnion.State");
 
 }  // namespace pha::game

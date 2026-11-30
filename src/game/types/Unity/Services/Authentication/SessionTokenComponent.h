@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Authentication_IAuthenticationCache;
-
-struct alignas(8) Unity_Services_Authentication_SessionTokenComponent : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_SessionToken;  // 0x10
-    ::pha::game::Unity_Services_Authentication_IAuthenticationCache* m_Cache;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_SessionTokenComponent : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_SessionToken;  // 0x10
+    Il2CppObject* m_Cache;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.SessionTokenComponent");
+        return klass;
+    }
+    Il2CppString* get_SessionToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SessionToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_SessionToken(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SessionToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Migrate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Migrate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetSessionToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSessionToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetSessionToken(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSessionToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_SessionTokenComponent) == 0x20, "sizeof(Unity_Services_Authentication_SessionTokenComponent)");
+static_assert(offsetof(Unity_Services_Authentication_SessionTokenComponent, m_SessionToken) == 0x10, "Unity_Services_Authentication_SessionTokenComponent.m_SessionToken");
+static_assert(offsetof(Unity_Services_Authentication_SessionTokenComponent, m_Cache) == 0x18, "Unity_Services_Authentication_SessionTokenComponent.m_Cache");
 
 }  // namespace pha::game

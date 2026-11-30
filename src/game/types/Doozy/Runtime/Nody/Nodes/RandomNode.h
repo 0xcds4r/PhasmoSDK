@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_int_;
-
-struct alignas(8) Doozy_Runtime_Nody_Nodes_RandomNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
-    ::pha::game::System_Collections_Generic_List_int_* m_SelectChances;  // 0xb0
-    int32_t _maxChance_k__BackingField;  // 0xb8
-    uint8_t _tail_0xbc[0x4];
+#pragma pack(push, 1)
+struct Doozy_Runtime_Nody_Nodes_RandomNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
+    uint8_t _pad_0x78[0x38];
+    Il2CppObject* m_SelectChances;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Nody.Nodes.RandomNode");
+        return klass;
+    }
+    void set_maxChance(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxChance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_maxChance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxChance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_showClearGraphHistoryInEditor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showClearGraphHistoryInEditor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Nody_Nodes_RandomNode) == 0xc0, "sizeof(Doozy_Runtime_Nody_Nodes_RandomNode)");
+static_assert(offsetof(Doozy_Runtime_Nody_Nodes_RandomNode, m_SelectChances) == 0xb0, "Doozy_Runtime_Nody_Nodes_RandomNode.m_SelectChances");
 
 }  // namespace pha::game

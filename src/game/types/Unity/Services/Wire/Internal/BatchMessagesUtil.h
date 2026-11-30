@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Wire_Internal_BatchMessagesUtil : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Internal_BatchMessagesUtil : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Internal.BatchMessagesUtil");
+        return klass;
+    }
+    static Il2CppObject* SplitMessages(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SplitMessages", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* SplitMessages(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SplitMessages", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void FixJsonSplit(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixJsonSplit", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Internal_BatchMessagesUtil) == 0x10, "sizeof(Unity_Services_Wire_Internal_BatchMessagesUtil)");
+
 
 }  // namespace pha::game

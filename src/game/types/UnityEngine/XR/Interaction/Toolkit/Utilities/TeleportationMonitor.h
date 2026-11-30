@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_Pose_;
-struct System_Collections_Generic_Dictionary_LocomotionSystem__Pose_;
-struct System_Collections_Generic_Dictionary_TeleportationProvider__List_IXRInteractor__;
+struct TeleportationMonitor_PoseContainer;
+struct TeleportationMonitor_ProviderMonitor;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Utilities_TeleportationMonitor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_Pose_* teleported;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_TeleportationProvider__List_IXRInteractor__* m_TeleportInteractors;  // 0x18
-    ::pha::game::System_Collections_Generic_Dictionary_LocomotionSystem__Pose_* m_OriginPosesBeforeTeleport;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Utilities_TeleportationMonitor : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* teleported;  // 0x10
+    int32_t m_TeleportedFrame;  // 0x18
+    uint8_t _pad_0x1c[0x4];
+    ::pha::game::TeleportationMonitor_ProviderMonitor* m_Monitors;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Utilities.TeleportationMonitor");
+        return klass;
+    }
+    void add_teleported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_teleported", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_teleported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_teleported", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddInteractor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddInteractor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveInteractor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveInteractor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTeleportedAlways(::pha::game::TeleportationMonitor_PoseContainer* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTeleportedAlways", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTeleportedTurnAround(::pha::game::TeleportationMonitor_PoseContainer* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTeleportedTurnAround", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_TeleportationMonitor) == 0x28, "sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_TeleportationMonitor)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_TeleportationMonitor, teleported) == 0x10, "UnityEngine_XR_Interaction_Toolkit_Utilities_TeleportationMonitor.teleported");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_TeleportationMonitor, m_TeleportedFrame) == 0x18, "UnityEngine_XR_Interaction_Toolkit_Utilities_TeleportationMonitor.m_TeleportedFrame");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_TeleportationMonitor, m_Monitors) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Utilities_TeleportationMonitor.m_Monitors");
 
 }  // namespace pha::game

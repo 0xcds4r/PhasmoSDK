@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Concurrent_ConcurrentQueue_Action_;
-
+#pragma pack(push, 1)
 struct SDKMainThreadDispatcher : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Concurrent_ConcurrentQueue_Action_* actions;  // 0x20
-    ::pha::game::System_Collections_Concurrent_ConcurrentQueue_Action_* highPriorityActions;  // 0x28
+    Il2CppObject* actions;  // 0x20
+    Il2CppObject* highPriorityActions;  // 0x28
     int32_t unityThreadId;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SDKMainThreadDispatcher");
         return klass;
-    }
-    static ::pha::game::SDKMainThreadDispatcher* GetStatic_s_Instance() {
-        return StaticClass().GetStaticField<::pha::game::SDKMainThreadDispatcher*>("s_Instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -54,22 +44,15 @@ struct SDKMainThreadDispatcher : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    static ::pha::game::SDKMainThreadDispatcher* Instance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Instance", 0);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<::pha::game::SDKMainThreadDispatcher*>();
-    }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void ExecuteAllHighPriorityImmediate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteAllHighPriorityImmediate", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -82,12 +65,19 @@ struct SDKMainThreadDispatcher : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
+    static ::pha::game::SDKMainThreadDispatcher* Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::SDKMainThreadDispatcher*>();
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SDKMainThreadDispatcher, actions) == 0x20, "SDKMainThreadDispatcher.actions");
 static_assert(offsetof(SDKMainThreadDispatcher, highPriorityActions) == 0x28, "SDKMainThreadDispatcher.highPriorityActions");
 static_assert(offsetof(SDKMainThreadDispatcher, unityThreadId) == 0x30, "SDKMainThreadDispatcher.unityThreadId");
-static_assert(sizeof(SDKMainThreadDispatcher) == 0x38, "sizeof(SDKMainThreadDispatcher)");
 
 }  // namespace pha::game

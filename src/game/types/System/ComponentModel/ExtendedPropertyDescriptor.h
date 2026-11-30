@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_IExtenderProvider;
-struct System_ComponentModel_ReflectPropertyDescriptor;
-
-struct alignas(8) System_ComponentModel_ExtendedPropertyDescriptor : ::pha::game::System_ComponentModel_PropertyDescriptor {
-    ::pha::game::System_ComponentModel_ReflectPropertyDescriptor* _extenderInfo;  // 0x88
-    ::pha::game::System_ComponentModel_IExtenderProvider* _provider;  // 0x90
+#pragma pack(push, 1)
+struct System_ComponentModel_ExtendedPropertyDescriptor : ::pha::game::System_ComponentModel_PropertyDescriptor {
+    Il2CppObject* _extenderInfo;  // 0x88
+    Il2CppObject* _provider;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.ExtendedPropertyDescriptor");
+        return klass;
+    }
+    bool CanResetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanResetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_ComponentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ComponentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_PropertyType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PropertyType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_DisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisplayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ResetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ShouldSerializeValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldSerializeValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_ExtendedPropertyDescriptor) == 0x98, "sizeof(System_ComponentModel_ExtendedPropertyDescriptor)");
+static_assert(offsetof(System_ComponentModel_ExtendedPropertyDescriptor, _extenderInfo) == 0x88, "System_ComponentModel_ExtendedPropertyDescriptor._extenderInfo");
+static_assert(offsetof(System_ComponentModel_ExtendedPropertyDescriptor, _provider) == 0x90, "System_ComponentModel_ExtendedPropertyDescriptor._provider");
 
 }  // namespace pha::game

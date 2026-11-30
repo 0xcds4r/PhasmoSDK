@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_SafeStringMarshal : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* str;  // 0x10
-    intptr_t marshaled_string;  // 0x18
+#pragma pack(push, 1)
+struct Mono_SafeStringMarshal {
+    Il2CppString* str;  // 0x0
+    Il2CppObject* marshaled_string;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.SafeStringMarshal");
+        return klass;
+    }
+    static Il2CppObject* StringToUtf8_icall(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToUtf8_icall", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* StringToUtf8(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToUtf8", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void GFree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GFree", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_SafeStringMarshal) == 0x20, "sizeof(Mono_SafeStringMarshal)");
+static_assert(offsetof(Mono_SafeStringMarshal, str) == 0x0, "Mono_SafeStringMarshal.str");
+static_assert(offsetof(Mono_SafeStringMarshal, marshaled_string) == 0x8, "Mono_SafeStringMarshal.marshaled_string");
 
 }  // namespace pha::game

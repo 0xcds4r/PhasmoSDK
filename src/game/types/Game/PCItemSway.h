@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,38 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct JournalController;
+struct InputAction_CallbackContext;
+struct LocalPCPlayer;
 
+#pragma pack(push, 1)
 struct PCItemSway : ::pha::unity::MonoBehaviour {
     float horizontalLook;  // 0x20
     float verticalLook;  // 0x24
     float amount;  // 0x28
     float maxAmount;  // 0x2c
     float smooth;  // 0x30
-    ::pha::unity::Vector3 startPosition;  // 0x34
+    Il2CppObject* startPosition;  // 0x34
+    uint8_t _pad_0x3c[0x4];
     float factorX;  // 0x40
     float factorY;  // 0x44
-    ::pha::game::JournalController* journalController;  // 0x48
+    ::pha::game::LocalPCPlayer* localPCPlayer;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCItemSway");
         return klass;
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetPosition() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPosition", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetSway() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetSway", 0);
         if (!method) {
             return;
         }
@@ -71,7 +61,21 @@ struct PCItemSway : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Look(Il2CppObject* a0) {
+    void ResetSway() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetSway", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Look(::pha::game::InputAction_CallbackContext* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Look", 1);
         if (!method) {
             return;
@@ -79,6 +83,7 @@ struct PCItemSway : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PCItemSway, horizontalLook) == 0x20, "PCItemSway.horizontalLook");
 static_assert(offsetof(PCItemSway, verticalLook) == 0x24, "PCItemSway.verticalLook");
@@ -88,7 +93,6 @@ static_assert(offsetof(PCItemSway, smooth) == 0x30, "PCItemSway.smooth");
 static_assert(offsetof(PCItemSway, startPosition) == 0x34, "PCItemSway.startPosition");
 static_assert(offsetof(PCItemSway, factorX) == 0x40, "PCItemSway.factorX");
 static_assert(offsetof(PCItemSway, factorY) == 0x44, "PCItemSway.factorY");
-static_assert(offsetof(PCItemSway, journalController) == 0x48, "PCItemSway.journalController");
-static_assert(sizeof(PCItemSway) == 0x50, "sizeof(PCItemSway)");
+static_assert(offsetof(PCItemSway, localPCPlayer) == 0x48, "PCItemSway.localPCPlayer");
 
 }  // namespace pha::game

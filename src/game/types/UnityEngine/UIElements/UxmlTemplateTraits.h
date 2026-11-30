@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_UxmlStringAttributeDescription;
-
-struct alignas(8) UnityEngine_UIElements_UxmlTemplateTraits : ::pha::game::UnityEngine_UIElements_UxmlTraits {
-    ::pha::game::UnityEngine_UIElements_UxmlStringAttributeDescription* m_Name;  // 0x18
-    ::pha::game::UnityEngine_UIElements_UxmlStringAttributeDescription* m_Path;  // 0x20
-    ::pha::game::UnityEngine_UIElements_UxmlStringAttributeDescription* m_Src;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UxmlTemplateTraits : ::pha::game::UnityEngine_UIElements_UxmlTraits {
+    Il2CppObject* m_Name;  // 0x18
+    Il2CppObject* m_Path;  // 0x20
+    Il2CppObject* m_Src;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UxmlTemplateTraits");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UxmlTemplateTraits) == 0x30, "sizeof(UnityEngine_UIElements_UxmlTemplateTraits)");
+static_assert(offsetof(UnityEngine_UIElements_UxmlTemplateTraits, m_Name) == 0x18, "UnityEngine_UIElements_UxmlTemplateTraits.m_Name");
+static_assert(offsetof(UnityEngine_UIElements_UxmlTemplateTraits, m_Path) == 0x20, "UnityEngine_UIElements_UxmlTemplateTraits.m_Path");
+static_assert(offsetof(UnityEngine_UIElements_UxmlTemplateTraits, m_Src) == 0x28, "UnityEngine_UIElements_UxmlTemplateTraits.m_Src");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct DG_Tweening_Plugins_Options_QuaternionOptions {
-    int32_t rotateMode;  // 0x0
-    int32_t axisConstraint;  // 0x4
-    ::pha::unity::Vector3 up;  // 0x8
+    Il2CppObject* rotateMode;  // 0x0
+    Il2CppObject* axisConstraint() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* up;  // 0x8
+    uint8_t _pad_0x10[0x4];
     bool dynamicLookAt;  // 0x14
     uint8_t _pad_0x15[0x3];
-    ::pha::unity::Vector3 dynamicLookAtWorldPosition;  // 0x18
+    Il2CppObject* dynamicLookAtWorldPosition;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.Options.QuaternionOptions");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_Options_QuaternionOptions) == 0x24, "sizeof(DG_Tweening_Plugins_Options_QuaternionOptions)");
+static_assert(offsetof(DG_Tweening_Plugins_Options_QuaternionOptions, rotateMode) == 0x0, "DG_Tweening_Plugins_Options_QuaternionOptions.rotateMode");
+static_assert(offsetof(DG_Tweening_Plugins_Options_QuaternionOptions, up) == 0x8, "DG_Tweening_Plugins_Options_QuaternionOptions.up");
+static_assert(offsetof(DG_Tweening_Plugins_Options_QuaternionOptions, dynamicLookAt) == 0x14, "DG_Tweening_Plugins_Options_QuaternionOptions.dynamicLookAt");
+static_assert(offsetof(DG_Tweening_Plugins_Options_QuaternionOptions, dynamicLookAtWorldPosition) == 0x18, "DG_Tweening_Plugins_Options_QuaternionOptions.dynamicLookAtWorldPosition");
 
 }  // namespace pha::game

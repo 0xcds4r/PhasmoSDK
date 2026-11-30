@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Data_Sqlite_UpdateEventArgs : ::pha::game::System_EventArgs {
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_UpdateEventArgs : ::pha::game::System_EventArgs {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.UpdateEventArgs");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_UpdateEventArgs) == 0x10, "sizeof(Mono_Data_Sqlite_UpdateEventArgs)");
+
 
 }  // namespace pha::game

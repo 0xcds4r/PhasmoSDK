@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,337 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Graphics : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Graphics : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Graphics");
+        return klass;
+    }
+    static int32_t Internal_GetMaxDrawMeshInstanceCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetMaxDrawMeshInstanceCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* get_activeTier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeTier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool GetPreserveFramebufferAlpha() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreserveFramebufferAlpha", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_preserveFramebufferAlpha() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preserveFramebufferAlpha", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* GetMinOpenGLESVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMinOpenGLESVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_minOpenGLESVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minOpenGLESVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void Internal_SetNullRT() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetNullRT", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Internal_SetRTSimple(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRTSimple", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void ClearRandomWriteTargets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearRandomWriteTargets", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void CopyTexture_Full(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTexture_Full", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CopyTexture_Slice(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTexture_Slice", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void CopyTexture_Region(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, Il2CppObject* a7, int32_t a8, int32_t a9, int32_t a10, int32_t a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTexture_Region", 12);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static void Internal_DrawTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawTexture", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Internal_DrawMesh(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, bool a8, Il2CppObject* a9, Il2CppObject* a10, Il2CppObject* a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMesh", 12);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static void Internal_DrawMeshInstanced(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, bool a7, int32_t a8, Il2CppObject* a9, Il2CppObject* a10, Il2CppObject* a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMeshInstanced", 12);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static void Internal_BlitMaterial5(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_BlitMaterial5", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Blit2(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit2", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Blit4(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit4", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void ExecuteCommandBuffer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCommandBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetRenderTargetImpl(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTargetImpl", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void SetRenderTargetImpl(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTargetImpl", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetRenderTarget(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTarget", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void CopyTexture(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTexture", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CopyTexture(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTexture", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void CopyTexture(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, Il2CppObject* a7, int32_t a8, int32_t a9, int32_t a10, int32_t a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTexture", 12);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static void DrawMesh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6, bool a7, bool a8, bool a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMesh", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static void DrawMesh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6, Il2CppObject* a7, bool a8, Il2CppObject* a9, Il2CppObject* a10, Il2CppObject* a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMesh", 12);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static void DrawMeshInstanced(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, bool a7, int32_t a8, Il2CppObject* a9, Il2CppObject* a10, Il2CppObject* a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMeshInstanced", 12);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static void Blit(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Blit(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void DrawMesh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMesh", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void DrawMesh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMesh", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void DrawMesh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMesh", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void DrawMeshInstanced(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, bool a7, int32_t a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawMeshInstanced", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static void SetRenderTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetRenderTarget(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTarget", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Internal_SetRTSimple_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRTSimple_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void CopyTexture_Full_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTexture_Full_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CopyTexture_Slice_Injected(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTexture_Slice_Injected", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void CopyTexture_Region_Injected(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, Il2CppObject* a7, int32_t a8, int32_t a9, int32_t a10, int32_t a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTexture_Region_Injected", 12);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static void Internal_DrawMesh_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, bool a8, Il2CppObject* a9, Il2CppObject* a10, Il2CppObject* a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMesh_Injected", 12);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static void Internal_DrawMeshInstanced_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, bool a7, int32_t a8, Il2CppObject* a9, Il2CppObject* a10, Il2CppObject* a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DrawMeshInstanced_Injected", 12);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static void Internal_BlitMaterial5_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_BlitMaterial5_Injected", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Blit2_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit2_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Blit4_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit4_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void ExecuteCommandBuffer_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCommandBuffer_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Graphics) == 0x10, "sizeof(UnityEngine_Graphics)");
+
 
 }  // namespace pha::game

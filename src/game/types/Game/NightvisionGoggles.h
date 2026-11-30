@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Animator;
-struct UnityEngine_Light;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_Rendering_Universal_ColorAdjustments;
-struct UnityEngine_Rendering_VolumeProfile;
-
+#pragma pack(push, 1)
 struct NightvisionGoggles : ::pha::game::Equipment {
-    ::pha::game::UnityEngine_Animator* anim;  // 0x170
-    ::pha::game::UnityEngine_Light* nightVisionLight;  // 0x178
-    ::pha::game::UnityEngine_Rendering_VolumeProfile* nightVisionProfile;  // 0x180
-    Il2CppArray<::pha::game::UnityEngine_MeshRenderer*>* goggleRends;  // 0x188
-    ::pha::game::UnityEngine_Rendering_Universal_ColorAdjustments* colorGradingLayer;  // 0x190
-    float startIntensity;  // 0x198
-    float blinkTimer;  // 0x19c
+    Il2CppObject* anim;  // 0x3d8
+    Il2CppObject* nightVisionLight;  // 0x3e0
+    Il2CppObject* nightVisionProfile;  // 0x3e8
+    Il2CppObject* goggleRends;  // 0x3f0
+    Il2CppObject* colorGradingLayer;  // 0x3f8
+    float startIntensity;  // 0x400
+    float blinkTimer;  // 0x404
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("NightvisionGoggles");
         return klass;
+    }
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -61,57 +71,15 @@ struct NightvisionGoggles : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    bool CanUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanUse", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void UpdateIfNearGhost() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIfNearGhost", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetNightVision(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetNightVision", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TurnGoggles(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnGoggles", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Blink() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Blink", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(NightvisionGoggles, anim) == 0x170, "NightvisionGoggles.anim");
-static_assert(offsetof(NightvisionGoggles, nightVisionLight) == 0x178, "NightvisionGoggles.nightVisionLight");
-static_assert(offsetof(NightvisionGoggles, nightVisionProfile) == 0x180, "NightvisionGoggles.nightVisionProfile");
-static_assert(offsetof(NightvisionGoggles, goggleRends) == 0x188, "NightvisionGoggles.goggleRends");
-static_assert(offsetof(NightvisionGoggles, colorGradingLayer) == 0x190, "NightvisionGoggles.colorGradingLayer");
-static_assert(offsetof(NightvisionGoggles, startIntensity) == 0x198, "NightvisionGoggles.startIntensity");
-static_assert(offsetof(NightvisionGoggles, blinkTimer) == 0x19c, "NightvisionGoggles.blinkTimer");
-static_assert(sizeof(NightvisionGoggles) == 0x1a0, "sizeof(NightvisionGoggles)");
+static_assert(offsetof(NightvisionGoggles, anim) == 0x3d8, "NightvisionGoggles.anim");
+static_assert(offsetof(NightvisionGoggles, nightVisionLight) == 0x3e0, "NightvisionGoggles.nightVisionLight");
+static_assert(offsetof(NightvisionGoggles, nightVisionProfile) == 0x3e8, "NightvisionGoggles.nightVisionProfile");
+static_assert(offsetof(NightvisionGoggles, goggleRends) == 0x3f0, "NightvisionGoggles.goggleRends");
+static_assert(offsetof(NightvisionGoggles, colorGradingLayer) == 0x3f8, "NightvisionGoggles.colorGradingLayer");
+static_assert(offsetof(NightvisionGoggles, startIntensity) == 0x400, "NightvisionGoggles.startIntensity");
+static_assert(offsetof(NightvisionGoggles, blinkTimer) == 0x404, "NightvisionGoggles.blinkTimer");
 
 }  // namespace pha::game

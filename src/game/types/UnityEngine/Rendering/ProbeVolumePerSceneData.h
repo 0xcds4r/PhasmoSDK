@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__ProbeVolumePerSceneData_PerScenarioData_;
-struct System_Collections_Generic_List_ProbeVolumePerSceneData_SerializablePerScenarioDataItem_;
-struct UnityEngine_Rendering_ProbeVolumeAsset;
-struct UnityEngine_TextAsset;
-
-struct alignas(8) UnityEngine_Rendering_ProbeVolumePerSceneData : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Rendering_ProbeVolumeAsset* asset;  // 0x20
-    ::pha::game::UnityEngine_TextAsset* cellSharedDataAsset;  // 0x28
-    ::pha::game::UnityEngine_TextAsset* cellSupportDataAsset;  // 0x30
-    ::pha::game::System_Collections_Generic_List_ProbeVolumePerSceneData_SerializablePerScenarioDataItem_* serializedScenarios;  // 0x38
-    ::pha::game::System_Collections_Generic_Dictionary_string__ProbeVolumePerSceneData_PerScenarioData_* scenarios;  // 0x40
-    bool assetLoaded;  // 0x48
-    uint8_t _pad_0x49[0x7];
-    ::pha::il2cpp::Il2CppString* activeScenario;  // 0x50
-    ::pha::il2cpp::Il2CppString* otherScenario;  // 0x58
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ProbeVolumePerSceneData : ::pha::unity::MonoBehaviour {
+    Il2CppObject* serializedBakingSet;  // 0x20
+    Il2CppString* sceneGUID;  // 0x28
+    Il2CppObject* obsoleteAsset;  // 0x30
+    Il2CppObject* obsoleteCellSharedDataAsset;  // 0x38
+    Il2CppObject* obsoleteCellSupportDataAsset;  // 0x40
+    Il2CppObject* obsoleteSerializedScenarios;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProbeVolumePerSceneData");
+        return klass;
+    }
+    Il2CppObject* get_bakingSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bakingSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void QueueSceneLoading() {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueSceneLoading", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void QueueSceneRemoval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueSceneRemoval", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ResolveCellData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveCellData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProbeVolumePerSceneData) == 0x60, "sizeof(UnityEngine_Rendering_ProbeVolumePerSceneData)");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumePerSceneData, serializedBakingSet) == 0x20, "UnityEngine_Rendering_ProbeVolumePerSceneData.serializedBakingSet");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumePerSceneData, sceneGUID) == 0x28, "UnityEngine_Rendering_ProbeVolumePerSceneData.sceneGUID");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumePerSceneData, obsoleteAsset) == 0x30, "UnityEngine_Rendering_ProbeVolumePerSceneData.obsoleteAsset");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumePerSceneData, obsoleteCellSharedDataAsset) == 0x38, "UnityEngine_Rendering_ProbeVolumePerSceneData.obsoleteCellSharedDataAsset");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumePerSceneData, obsoleteCellSupportDataAsset) == 0x40, "UnityEngine_Rendering_ProbeVolumePerSceneData.obsoleteCellSupportDataAsset");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumePerSceneData, obsoleteSerializedScenarios) == 0x48, "UnityEngine_Rendering_ProbeVolumePerSceneData.obsoleteSerializedScenarios");
 
 }  // namespace pha::game

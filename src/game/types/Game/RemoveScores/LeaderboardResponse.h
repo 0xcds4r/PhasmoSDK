@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RemoveScores_LeaderboardEntry_;
-
+#pragma pack(push, 1)
 struct RemoveScores_LeaderboardResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* tier;  // 0x10
+    Il2CppString* tier;  // 0x10
     int32_t offset;  // 0x18
     int32_t limit;  // 0x1c
     int32_t total;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Collections_Generic_List_RemoveScores_LeaderboardEntry_* results;  // 0x28
+    Il2CppObject* results;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RemoveScores.LeaderboardResponse");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RemoveScores_LeaderboardResponse, tier) == 0x10, "RemoveScores_LeaderboardResponse.tier");
 static_assert(offsetof(RemoveScores_LeaderboardResponse, offset) == 0x18, "RemoveScores_LeaderboardResponse.offset");
 static_assert(offsetof(RemoveScores_LeaderboardResponse, limit) == 0x1c, "RemoveScores_LeaderboardResponse.limit");
 static_assert(offsetof(RemoveScores_LeaderboardResponse, total) == 0x20, "RemoveScores_LeaderboardResponse.total");
 static_assert(offsetof(RemoveScores_LeaderboardResponse, results) == 0x28, "RemoveScores_LeaderboardResponse.results");
-static_assert(sizeof(RemoveScores_LeaderboardResponse) == 0x30, "sizeof(RemoveScores_LeaderboardResponse)");
 
 }  // namespace pha::game

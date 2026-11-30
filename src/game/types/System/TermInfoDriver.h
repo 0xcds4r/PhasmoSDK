@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,61 +28,312 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ByteMatcher;
-struct System_Collections_Hashtable;
-struct System_IO_CStreamWriter;
-struct System_IO_StreamReader;
-struct System_TermInfoReader;
-
-struct alignas(8) System_TermInfoDriver : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_TermInfoReader* reader;  // 0x10
+#pragma pack(push, 1)
+struct System_TermInfoDriver : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* reader;  // 0x10
     int32_t cursorLeft;  // 0x18
     int32_t cursorTop;  // 0x1c
-    ::pha::il2cpp::Il2CppString* title;  // 0x20
-    ::pha::il2cpp::Il2CppString* titleFormat;  // 0x28
+    Il2CppString* title;  // 0x20
+    Il2CppString* titleFormat;  // 0x28
     bool cursorVisible;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::il2cpp::Il2CppString* csrVisible;  // 0x38
-    ::pha::il2cpp::Il2CppString* csrInvisible;  // 0x40
-    ::pha::il2cpp::Il2CppString* clear;  // 0x48
-    ::pha::il2cpp::Il2CppString* bell;  // 0x50
-    ::pha::il2cpp::Il2CppString* term;  // 0x58
-    ::pha::game::System_IO_StreamReader* stdin;  // 0x60
-    ::pha::game::System_IO_CStreamWriter* stdout;  // 0x68
+    Il2CppString* csrVisible;  // 0x38
+    Il2CppString* csrInvisible;  // 0x40
+    Il2CppString* clear;  // 0x48
+    Il2CppString* bell;  // 0x50
+    Il2CppString* term;  // 0x58
+    Il2CppObject* stdin;  // 0x60
+    Il2CppObject* stdout;  // 0x68
     int32_t windowWidth;  // 0x70
     int32_t windowHeight;  // 0x74
     int32_t bufferHeight;  // 0x78
     int32_t bufferWidth;  // 0x7c
-    Il2CppArray<char16_t>* buffer;  // 0x80
+    char16_t buffer;  // 0x80
+    uint8_t _pad_0x82[0x6];
     int32_t readpos;  // 0x88
     int32_t writepos;  // 0x8c
-    ::pha::il2cpp::Il2CppString* keypadXmit;  // 0x90
-    ::pha::il2cpp::Il2CppString* keypadLocal;  // 0x98
+    Il2CppString* keypadXmit;  // 0x90
+    Il2CppString* keypadLocal;  // 0x98
     bool inited;  // 0xa0
     uint8_t _pad_0xa1[0x7];
     Il2CppObject* initLock;  // 0xa8
     bool initKeys;  // 0xb0
     uint8_t _pad_0xb1[0x7];
-    ::pha::il2cpp::Il2CppString* origPair;  // 0xb8
-    ::pha::il2cpp::Il2CppString* origColors;  // 0xc0
-    ::pha::il2cpp::Il2CppString* cursorAddress;  // 0xc8
-    int32_t fgcolor;  // 0xd0
-    uint8_t _pad_0xd4[0x4];
-    ::pha::il2cpp::Il2CppString* setfgcolor;  // 0xd8
-    ::pha::il2cpp::Il2CppString* setbgcolor;  // 0xe0
+    Il2CppString* origPair;  // 0xb8
+    Il2CppString* origColors;  // 0xc0
+    Il2CppString* cursorAddress;  // 0xc8
+    Il2CppObject* fgcolor;  // 0xd0
+    Il2CppString* setfgcolor;  // 0xd8
+    Il2CppString* setbgcolor;  // 0xe0
     int32_t maxColors;  // 0xe8
     bool noGetPosition;  // 0xec
     uint8_t _pad_0xed[0x3];
-    ::pha::game::System_Collections_Hashtable* keymap;  // 0xf0
-    ::pha::game::System_ByteMatcher* rootmap;  // 0xf8
+    Il2CppObject* keymap;  // 0xf0
+    Il2CppObject* rootmap;  // 0xf8
     int32_t rl_startx;  // 0x100
     int32_t rl_starty;  // 0x104
-    Il2CppArray<uint8_t>* control_characters;  // 0x108
-    Il2CppArray<char16_t>* echobuf;  // 0x110
+    uint8_t control_characters;  // 0x108
+    uint8_t _pad_0x109[0x7];
+    char16_t echobuf;  // 0x110
+    uint8_t _pad_0x112[0x6];
     int32_t echon;  // 0x118
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.TermInfoDriver");
+        return klass;
+    }
+    static Il2CppString* TryTermInfoDir(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryTermInfoDir", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* SearchTerminfo(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SearchTerminfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void WriteConsole(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteConsole", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Initialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Initialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void IncrementX() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncrementX", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteSpecialKey(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteSpecialKey", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsSpecialKey(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsSpecialKey", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void GetCursorPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCursorPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckWindowDimensions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckWindowDimensions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_WindowHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WindowHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_WindowWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WindowWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void AddToBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AdjustBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdjustBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateKeyInfoFromInt(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateKeyInfoFromInt", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetKeyFromBuffer(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyFromBuffer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadKeyInternal(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadKeyInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool InputPending() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InputPending", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void QueueEcho(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueEcho", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Echo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Echo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EchoFlush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EchoFlush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t Read(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadKey(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ReadLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ReadToEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadToEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ReadUntilConditionInternal(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUntilConditionInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void SetCursorPosition(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCursorPosition", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CreateKeyMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateKeyMap", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitKeys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitKeys", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddStringMapping(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddStringMapping", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x11c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_TermInfoDriver) == 0x120, "sizeof(System_TermInfoDriver)");
+static_assert(offsetof(System_TermInfoDriver, reader) == 0x10, "System_TermInfoDriver.reader");
+static_assert(offsetof(System_TermInfoDriver, cursorLeft) == 0x18, "System_TermInfoDriver.cursorLeft");
+static_assert(offsetof(System_TermInfoDriver, cursorTop) == 0x1c, "System_TermInfoDriver.cursorTop");
+static_assert(offsetof(System_TermInfoDriver, title) == 0x20, "System_TermInfoDriver.title");
+static_assert(offsetof(System_TermInfoDriver, titleFormat) == 0x28, "System_TermInfoDriver.titleFormat");
+static_assert(offsetof(System_TermInfoDriver, cursorVisible) == 0x30, "System_TermInfoDriver.cursorVisible");
+static_assert(offsetof(System_TermInfoDriver, csrVisible) == 0x38, "System_TermInfoDriver.csrVisible");
+static_assert(offsetof(System_TermInfoDriver, csrInvisible) == 0x40, "System_TermInfoDriver.csrInvisible");
+static_assert(offsetof(System_TermInfoDriver, clear) == 0x48, "System_TermInfoDriver.clear");
+static_assert(offsetof(System_TermInfoDriver, bell) == 0x50, "System_TermInfoDriver.bell");
+static_assert(offsetof(System_TermInfoDriver, term) == 0x58, "System_TermInfoDriver.term");
+static_assert(offsetof(System_TermInfoDriver, stdin) == 0x60, "System_TermInfoDriver.stdin");
+static_assert(offsetof(System_TermInfoDriver, stdout) == 0x68, "System_TermInfoDriver.stdout");
+static_assert(offsetof(System_TermInfoDriver, windowWidth) == 0x70, "System_TermInfoDriver.windowWidth");
+static_assert(offsetof(System_TermInfoDriver, windowHeight) == 0x74, "System_TermInfoDriver.windowHeight");
+static_assert(offsetof(System_TermInfoDriver, bufferHeight) == 0x78, "System_TermInfoDriver.bufferHeight");
+static_assert(offsetof(System_TermInfoDriver, bufferWidth) == 0x7c, "System_TermInfoDriver.bufferWidth");
+static_assert(offsetof(System_TermInfoDriver, buffer) == 0x80, "System_TermInfoDriver.buffer");
+static_assert(offsetof(System_TermInfoDriver, readpos) == 0x88, "System_TermInfoDriver.readpos");
+static_assert(offsetof(System_TermInfoDriver, writepos) == 0x8c, "System_TermInfoDriver.writepos");
+static_assert(offsetof(System_TermInfoDriver, keypadXmit) == 0x90, "System_TermInfoDriver.keypadXmit");
+static_assert(offsetof(System_TermInfoDriver, keypadLocal) == 0x98, "System_TermInfoDriver.keypadLocal");
+static_assert(offsetof(System_TermInfoDriver, inited) == 0xa0, "System_TermInfoDriver.inited");
+static_assert(offsetof(System_TermInfoDriver, initLock) == 0xa8, "System_TermInfoDriver.initLock");
+static_assert(offsetof(System_TermInfoDriver, initKeys) == 0xb0, "System_TermInfoDriver.initKeys");
+static_assert(offsetof(System_TermInfoDriver, origPair) == 0xb8, "System_TermInfoDriver.origPair");
+static_assert(offsetof(System_TermInfoDriver, origColors) == 0xc0, "System_TermInfoDriver.origColors");
+static_assert(offsetof(System_TermInfoDriver, cursorAddress) == 0xc8, "System_TermInfoDriver.cursorAddress");
+static_assert(offsetof(System_TermInfoDriver, fgcolor) == 0xd0, "System_TermInfoDriver.fgcolor");
+static_assert(offsetof(System_TermInfoDriver, setfgcolor) == 0xd8, "System_TermInfoDriver.setfgcolor");
+static_assert(offsetof(System_TermInfoDriver, setbgcolor) == 0xe0, "System_TermInfoDriver.setbgcolor");
+static_assert(offsetof(System_TermInfoDriver, maxColors) == 0xe8, "System_TermInfoDriver.maxColors");
+static_assert(offsetof(System_TermInfoDriver, noGetPosition) == 0xec, "System_TermInfoDriver.noGetPosition");
+static_assert(offsetof(System_TermInfoDriver, keymap) == 0xf0, "System_TermInfoDriver.keymap");
+static_assert(offsetof(System_TermInfoDriver, rootmap) == 0xf8, "System_TermInfoDriver.rootmap");
+static_assert(offsetof(System_TermInfoDriver, rl_startx) == 0x100, "System_TermInfoDriver.rl_startx");
+static_assert(offsetof(System_TermInfoDriver, rl_starty) == 0x104, "System_TermInfoDriver.rl_starty");
+static_assert(offsetof(System_TermInfoDriver, control_characters) == 0x108, "System_TermInfoDriver.control_characters");
+static_assert(offsetof(System_TermInfoDriver, echobuf) == 0x110, "System_TermInfoDriver.echobuf");
+static_assert(offsetof(System_TermInfoDriver, echon) == 0x118, "System_TermInfoDriver.echon");
 
 }  // namespace pha::game

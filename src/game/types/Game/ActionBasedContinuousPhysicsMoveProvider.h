@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Game/ContinuousPhysicsMoveProviderBase.h"
-#include "game/types/UnityEngine/InputSystem/InputActionProperty.h"
 
 namespace pha::game {
 
@@ -30,26 +30,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct ActionBasedContinuousPhysicsMoveProvider : ::pha::game::ContinuousPhysicsMoveProviderBase {
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_LeftHandMoveAction;  // 0x78
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_RightHandMoveAction;  // 0x90
+    Il2CppObject* m_LeftHandMoveAction;  // 0xc8
+    uint8_t _pad_0xd0[0x10];
+    Il2CppObject* m_RightHandMoveAction;  // 0xe0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ActionBasedContinuousPhysicsMoveProvider");
         return klass;
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     Il2CppObject* ReadInput() {
         static const il2cpp::Method method = StaticClass().GetMethod("ReadInput", 0);
@@ -58,13 +46,6 @@ struct ActionBasedContinuousPhysicsMoveProvider : ::pha::game::ContinuousPhysics
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void SetInputActionProperty(Il2CppObject** a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetInputActionProperty", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
     Il2CppObject* get_leftHandMoveAction() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_leftHandMoveAction", 0);
         if (!method) {
@@ -72,12 +53,26 @@ struct ActionBasedContinuousPhysicsMoveProvider : ::pha::game::ContinuousPhysics
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_leftHandMoveAction(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_leftHandMoveAction", 1);
+    void set_rightHandMoveAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightHandMoveAction", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     Il2CppObject* get_rightHandMoveAction() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_rightHandMoveAction", 0);
@@ -86,17 +81,17 @@ struct ActionBasedContinuousPhysicsMoveProvider : ::pha::game::ContinuousPhysics
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_rightHandMoveAction(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_rightHandMoveAction", 1);
+    void set_leftHandMoveAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftHandMoveAction", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(ActionBasedContinuousPhysicsMoveProvider, m_LeftHandMoveAction) == 0x78, "ActionBasedContinuousPhysicsMoveProvider.m_LeftHandMoveAction");
-static_assert(offsetof(ActionBasedContinuousPhysicsMoveProvider, m_RightHandMoveAction) == 0x90, "ActionBasedContinuousPhysicsMoveProvider.m_RightHandMoveAction");
-static_assert(sizeof(ActionBasedContinuousPhysicsMoveProvider) == 0xa8, "sizeof(ActionBasedContinuousPhysicsMoveProvider)");
+static_assert(offsetof(ActionBasedContinuousPhysicsMoveProvider, m_LeftHandMoveAction) == 0xc8, "ActionBasedContinuousPhysicsMoveProvider.m_LeftHandMoveAction");
+static_assert(offsetof(ActionBasedContinuousPhysicsMoveProvider, m_RightHandMoveAction) == 0xe0, "ActionBasedContinuousPhysicsMoveProvider.m_RightHandMoveAction");
 
 }  // namespace pha::game

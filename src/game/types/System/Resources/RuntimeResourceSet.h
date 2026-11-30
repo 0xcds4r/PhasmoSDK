@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__ResourceLocator_;
-struct System_Resources_ResourceReader;
-
-struct alignas(8) System_Resources_RuntimeResourceSet : ::pha::game::System_Resources_ResourceSet {
-    ::pha::game::System_Collections_Generic_Dictionary_string__ResourceLocator_* _resCache;  // 0x28
-    ::pha::game::System_Resources_ResourceReader* _defaultReader;  // 0x30
-    ::pha::game::System_Collections_Generic_Dictionary_string__ResourceLocator_* _caseInsensitiveTable;  // 0x38
+#pragma pack(push, 1)
+struct System_Resources_RuntimeResourceSet : ::pha::game::System_Resources_ResourceSet {
+    Il2CppObject* _resCache;  // 0x28
+    Il2CppObject* _defaultReader;  // 0x30
+    Il2CppObject* _caseInsensitiveTable;  // 0x38
     bool _haveReadFromReader;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Resources.RuntimeResourceSet");
+        return klass;
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetEnumeratorHelper() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumeratorHelper", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* GetString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetString(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppObject* GetObject(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetObject(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObject", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetObject(Il2CppString* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObject", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ResolveResourceLocator(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveResourceLocator", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Resources_RuntimeResourceSet) == 0x48, "sizeof(System_Resources_RuntimeResourceSet)");
+static_assert(offsetof(System_Resources_RuntimeResourceSet, _resCache) == 0x28, "System_Resources_RuntimeResourceSet._resCache");
+static_assert(offsetof(System_Resources_RuntimeResourceSet, _defaultReader) == 0x30, "System_Resources_RuntimeResourceSet._defaultReader");
+static_assert(offsetof(System_Resources_RuntimeResourceSet, _caseInsensitiveTable) == 0x38, "System_Resources_RuntimeResourceSet._caseInsensitiveTable");
+static_assert(offsetof(System_Resources_RuntimeResourceSet, _haveReadFromReader) == 0x40, "System_Resources_RuntimeResourceSet._haveReadFromReader");
 
 }  // namespace pha::game

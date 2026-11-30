@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_BadImageFormatException : ::pha::game::System_SystemException {
-    ::pha::il2cpp::Il2CppString* _fileName;  // 0x90
-    ::pha::il2cpp::Il2CppString* _fusionLog;  // 0x98
+#pragma pack(push, 1)
+struct System_BadImageFormatException : ::pha::game::System_SystemException {
+    Il2CppString* _fileName;  // 0x90
+    Il2CppString* _fusionLog;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.BadImageFormatException");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetMessageField() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMessageField", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_BadImageFormatException) == 0xa0, "sizeof(System_BadImageFormatException)");
+static_assert(offsetof(System_BadImageFormatException, _fileName) == 0x90, "System_BadImageFormatException._fileName");
+static_assert(offsetof(System_BadImageFormatException, _fusionLog) == 0x98, "System_BadImageFormatException._fusionLog");
 
 }  // namespace pha::game

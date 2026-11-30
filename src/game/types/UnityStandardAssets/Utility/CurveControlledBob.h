@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-
-struct alignas(8) UnityStandardAssets_Utility_CurveControlledBob : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_CurveControlledBob : ::pha::il2cpp::Il2CppObject {
     float HorizontalBobRange;  // 0x10
     float VerticalBobRange;  // 0x14
-    ::pha::game::UnityEngine_AnimationCurve* Bobcurve;  // 0x18
+    Il2CppObject* Bobcurve;  // 0x18
     float VerticaltoHorizontalRatio;  // 0x20
     float m_CyclePositionX;  // 0x24
     float m_CyclePositionY;  // 0x28
     float m_BobBaseInterval;  // 0x2c
-    ::pha::unity::Vector3 m_OriginalCameraPosition;  // 0x30
+    Il2CppObject* m_OriginalCameraPosition;  // 0x30
+    uint8_t _pad_0x38[0x4];
     float m_Time;  // 0x3c
-    ::pha::unity::Transform* camTransform;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.CurveControlledBob");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_CurveControlledBob) == 0x48, "sizeof(UnityStandardAssets_Utility_CurveControlledBob)");
+static_assert(offsetof(UnityStandardAssets_Utility_CurveControlledBob, HorizontalBobRange) == 0x10, "UnityStandardAssets_Utility_CurveControlledBob.HorizontalBobRange");
+static_assert(offsetof(UnityStandardAssets_Utility_CurveControlledBob, VerticalBobRange) == 0x14, "UnityStandardAssets_Utility_CurveControlledBob.VerticalBobRange");
+static_assert(offsetof(UnityStandardAssets_Utility_CurveControlledBob, Bobcurve) == 0x18, "UnityStandardAssets_Utility_CurveControlledBob.Bobcurve");
+static_assert(offsetof(UnityStandardAssets_Utility_CurveControlledBob, VerticaltoHorizontalRatio) == 0x20, "UnityStandardAssets_Utility_CurveControlledBob.VerticaltoHorizontalRatio");
+static_assert(offsetof(UnityStandardAssets_Utility_CurveControlledBob, m_CyclePositionX) == 0x24, "UnityStandardAssets_Utility_CurveControlledBob.m_CyclePositionX");
+static_assert(offsetof(UnityStandardAssets_Utility_CurveControlledBob, m_CyclePositionY) == 0x28, "UnityStandardAssets_Utility_CurveControlledBob.m_CyclePositionY");
+static_assert(offsetof(UnityStandardAssets_Utility_CurveControlledBob, m_BobBaseInterval) == 0x2c, "UnityStandardAssets_Utility_CurveControlledBob.m_BobBaseInterval");
+static_assert(offsetof(UnityStandardAssets_Utility_CurveControlledBob, m_OriginalCameraPosition) == 0x30, "UnityStandardAssets_Utility_CurveControlledBob.m_OriginalCameraPosition");
+static_assert(offsetof(UnityStandardAssets_Utility_CurveControlledBob, m_Time) == 0x3c, "UnityStandardAssets_Utility_CurveControlledBob.m_Time");
 
 }  // namespace pha::game

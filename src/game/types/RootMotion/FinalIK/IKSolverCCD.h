@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolver_IterationDelegate;
+struct IKSolver_IterationDelegate;
 
-struct alignas(8) RootMotion_FinalIK_IKSolverCCD : ::pha::game::RootMotion_FinalIK_IKSolverHeuristic {
-    ::pha::game::RootMotion_FinalIK_IKSolver_IterationDelegate* OnPreIteration;  // 0x88
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolverCCD : ::pha::game::RootMotion_FinalIK_IKSolverHeuristic {
+    ::pha::game::IKSolver_IterationDelegate* OnPreIteration;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolverCCD");
+        return klass;
+    }
+    void FadeOutBoneWeights() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FadeOutBoneWeights", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Solve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Solve", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolverCCD) == 0x90, "sizeof(RootMotion_FinalIK_IKSolverCCD)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverCCD, OnPreIteration) == 0x88, "RootMotion_FinalIK_IKSolverCCD.OnPreIteration");
 
 }  // namespace pha::game

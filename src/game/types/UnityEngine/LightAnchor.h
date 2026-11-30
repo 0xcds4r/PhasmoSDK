@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/LightAnchor/Axes.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,16 +30,183 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_LightAnchor : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_LightAnchor : ::pha::unity::MonoBehaviour {
     float m_Distance;  // 0x20
-    int32_t m_FrameSpace;  // 0x24
-    ::pha::unity::Transform* m_AnchorPositionOverride;  // 0x28
-    ::pha::unity::Vector3 m_AnchorPositionOffset;  // 0x30
+    ::pha::game::LightAnchor_UpDirection m_FrameSpace;  // 0x24
+    Il2CppObject* m_AnchorPositionOverride;  // 0x28
+    Il2CppObject* m_AnchorPositionOffset;  // 0x30
+    uint8_t _pad_0x38[0x4];
     float m_Yaw;  // 0x3c
     float m_Pitch;  // 0x40
     float m_Roll;  // 0x44
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.LightAnchor");
+        return klass;
+    }
+    float get_yaw() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yaw", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_yaw(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_yaw", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_pitch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pitch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_pitch(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pitch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_roll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_roll", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_roll(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_roll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_distance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_distance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_distance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_distance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::LightAnchor_UpDirection get_frameSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_frameSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::LightAnchor_UpDirection>(this);
+    }
+    void set_frameSpace(::pha::game::LightAnchor_UpDirection a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_frameSpace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_anchorPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchorPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_anchorPositionOverride() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchorPositionOverride", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_anchorPositionOverride(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anchorPositionOverride", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_anchorPositionOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchorPositionOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_anchorPositionOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anchorPositionOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static float NormalizeAngleDegree(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NormalizeAngleDegree", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    void SynchronizeOnTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SynchronizeOnTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateTransform(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTransform", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    ::pha::game::LightAnchor_Axes GetWorldSpaceAxes(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWorldSpaceAxes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::LightAnchor_Axes>(this, a0, a1);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTransform(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTransform", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_LightAnchor) == 0x48, "sizeof(UnityEngine_LightAnchor)");
+static_assert(offsetof(UnityEngine_LightAnchor, m_Distance) == 0x20, "UnityEngine_LightAnchor.m_Distance");
+static_assert(offsetof(UnityEngine_LightAnchor, m_FrameSpace) == 0x24, "UnityEngine_LightAnchor.m_FrameSpace");
+static_assert(offsetof(UnityEngine_LightAnchor, m_AnchorPositionOverride) == 0x28, "UnityEngine_LightAnchor.m_AnchorPositionOverride");
+static_assert(offsetof(UnityEngine_LightAnchor, m_AnchorPositionOffset) == 0x30, "UnityEngine_LightAnchor.m_AnchorPositionOffset");
+static_assert(offsetof(UnityEngine_LightAnchor, m_Yaw) == 0x3c, "UnityEngine_LightAnchor.m_Yaw");
+static_assert(offsetof(UnityEngine_LightAnchor, m_Pitch) == 0x40, "UnityEngine_LightAnchor.m_Pitch");
+static_assert(offsetof(UnityEngine_LightAnchor, m_Roll) == 0x44, "UnityEngine_LightAnchor.m_Roll");
 
 }  // namespace pha::game

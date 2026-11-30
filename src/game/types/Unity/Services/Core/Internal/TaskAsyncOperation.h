@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_Tasks_Task;
-
-struct alignas(8) Unity_Services_Core_Internal_TaskAsyncOperation : ::pha::game::Unity_Services_Core_Internal_AsyncOperationBase {
-    ::pha::game::System_Threading_Tasks_Task* m_Task;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Core_Internal_TaskAsyncOperation : ::pha::game::Unity_Services_Core_Internal_AsyncOperationBase {
+    Il2CppObject* m_Task;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Internal.TaskAsyncOperation");
+        return klass;
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void SetScheduler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScheduler", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Internal_TaskAsyncOperation) == 0x18, "sizeof(Unity_Services_Core_Internal_TaskAsyncOperation)");
+static_assert(offsetof(Unity_Services_Core_Internal_TaskAsyncOperation, m_Task) == 0x10, "Unity_Services_Core_Internal_TaskAsyncOperation.m_Task");
 
 }  // namespace pha::game

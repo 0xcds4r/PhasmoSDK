@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,8 +30,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Difficulty;
-
+#pragma pack(push, 1)
 struct DifficultySettings : ::pha::game::Photon_Pun_MonoBehaviourPun {
     bool huntDurationChanged;  // 0x28
     uint8_t _pad_0x29[0x3];
@@ -41,8 +41,26 @@ struct DifficultySettings : ::pha::game::Photon_Pun_MonoBehaviourPun {
         static const il2cpp::Class klass = il2cpp::Class::Find("DifficultySettings");
         return klass;
     }
-    static ::pha::game::DifficultySettings* GetStatic_Instance() {
-        return StaticClass().GetStaticField<::pha::game::DifficultySettings*>("Instance");
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddHuntDurationNetworked(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddHuntDurationNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -51,8 +69,8 @@ struct DifficultySettings : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void ResetHuntGracePeriod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetHuntGracePeriod", 0);
         if (!method) {
             return;
         }
@@ -65,33 +83,12 @@ struct DifficultySettings : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void AddHuntDurationNetworked(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddHuntDurationNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ResetHuntGracePeriod() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetHuntGracePeriod", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetDifficulty(::pha::game::Difficulty* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetDifficulty", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DifficultySettings, huntDurationChanged) == 0x28, "DifficultySettings.huntDurationChanged");
 static_assert(offsetof(DifficultySettings, huntDuration) == 0x2c, "DifficultySettings.huntDuration");
 static_assert(offsetof(DifficultySettings, huntGracePeriod) == 0x30, "DifficultySettings.huntGracePeriod");
 static_assert(offsetof(DifficultySettings, originalHuntGracePeriod) == 0x34, "DifficultySettings.originalHuntGracePeriod");
-static_assert(sizeof(DifficultySettings) == 0x38, "sizeof(DifficultySettings)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_CompareInfo;
-
-struct alignas(8) System_Collections_Comparer : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Globalization_CompareInfo* _compareInfo;  // 0x10
+#pragma pack(push, 1)
+struct System_Collections_Comparer : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _compareInfo;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Collections.Comparer");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t Compare(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Collections_Comparer) == 0x18, "sizeof(System_Collections_Comparer)");
+static_assert(offsetof(System_Collections_Comparer, _compareInfo) == 0x10, "System_Collections_Comparer._compareInfo");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,291 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_Cache_RequestCacheBinding;
-struct System_Net_Cache_RequestCachePolicy;
-struct System_Net_Cache_RequestCacheProtocol;
+struct Stream;
 
-struct alignas(8) System_Net_WebRequest : ::pha::game::System_MarshalByRefObject {
-    int32_t m_AuthenticationLevel;  // 0x18
-    int32_t m_ImpersonationLevel;  // 0x1c
-    ::pha::game::System_Net_Cache_RequestCachePolicy* m_CachePolicy;  // 0x20
-    ::pha::game::System_Net_Cache_RequestCacheProtocol* m_CacheProtocol;  // 0x28
-    ::pha::game::System_Net_Cache_RequestCacheBinding* m_CacheBinding;  // 0x30
+#pragma pack(push, 1)
+struct System_Net_WebRequest : ::pha::game::System_MarshalByRefObject {
+    Il2CppObject* m_AuthenticationLevel;  // 0x18
+    Il2CppObject* m_ImpersonationLevel() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppObject* m_CachePolicy;  // 0x20
+    Il2CppObject* m_CacheProtocol;  // 0x28
+    Il2CppObject* m_CacheBinding;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebRequest");
+        return klass;
+    }
+    static Il2CppObject* get_InternalSyncObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalSyncObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Create(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Create", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* get_PrefixList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PrefixList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* PopulatePrefixList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulatePrefixList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* get_DefaultCachePolicy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultCachePolicy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void set_CachePolicy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CachePolicy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalSetCachePolicy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetCachePolicy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Method() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Method", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Method(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Method", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RequestUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequestUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ConnectionGroupName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ConnectionGroupName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Headers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Headers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int64_t get_ContentLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_ContentLength(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ContentLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ContentType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ContentType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Credentials() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Credentials", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Credentials(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Credentials", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_UseDefaultCredentials() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseDefaultCredentials", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Proxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Proxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Proxy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Proxy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_PreAuthenticate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PreAuthenticate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Timeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Timeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Timeout(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Timeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Stream* GetRequestStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequestStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    Il2CppObject* GetResponse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* BeginGetResponse(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginGetResponse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* EndGetResponse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndGetResponse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BeginGetRequestStream(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginGetRequestStream", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    ::pha::game::Stream* EndGetRequestStream(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndGetRequestStream", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this, a0);
+    }
+    Il2CppObject* GetRequestStreamAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequestStreamAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetResponseAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SafeCaptureIdenity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SafeCaptureIdenity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Abort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_CacheProtocol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CacheProtocol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CacheProtocol(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CacheProtocol", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_InternalDefaultWebProxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalDefaultWebProxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebRequest) == 0x38, "sizeof(System_Net_WebRequest)");
+static_assert(offsetof(System_Net_WebRequest, m_AuthenticationLevel) == 0x18, "System_Net_WebRequest.m_AuthenticationLevel");
+static_assert(offsetof(System_Net_WebRequest, m_CachePolicy) == 0x20, "System_Net_WebRequest.m_CachePolicy");
+static_assert(offsetof(System_Net_WebRequest, m_CacheProtocol) == 0x28, "System_Net_WebRequest.m_CacheProtocol");
+static_assert(offsetof(System_Net_WebRequest, m_CacheBinding) == 0x30, "System_Net_WebRequest.m_CacheBinding");
 
 }  // namespace pha::game

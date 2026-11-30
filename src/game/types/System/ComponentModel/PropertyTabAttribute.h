@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyTabScope;
-struct System_Type;
-
-struct alignas(8) System_ComponentModel_PropertyTabAttribute : ::pha::game::System_Attribute {
-    Il2CppArray<::pha::game::System_Type*>* _tabClasses;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _tabClassNames;  // 0x18
-    Il2CppArray<::pha::game::System_ComponentModel_PropertyTabScope*>* _TabScopes_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct System_ComponentModel_PropertyTabAttribute : ::pha::game::System_Attribute {
+    Il2CppObject* _tabClasses;  // 0x10
+    Il2CppString* _tabClassNames;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.PropertyTabAttribute");
+        return klass;
+    }
+    Il2CppObject* get_TabClasses() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TabClasses", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_TabClassNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TabClassNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_TabScopes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TabScopes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_TabScopes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TabScopes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void InitializeArrays(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeArrays", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_PropertyTabAttribute) == 0x28, "sizeof(System_ComponentModel_PropertyTabAttribute)");
+static_assert(offsetof(System_ComponentModel_PropertyTabAttribute, _tabClasses) == 0x10, "System_ComponentModel_PropertyTabAttribute._tabClasses");
+static_assert(offsetof(System_ComponentModel_PropertyTabAttribute, _tabClassNames) == 0x18, "System_ComponentModel_PropertyTabAttribute._tabClassNames");
 
 }  // namespace pha::game

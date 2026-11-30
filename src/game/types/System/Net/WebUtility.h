@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,113 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_WebUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_WebUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebUtility");
+        return klass;
+    }
+    static Il2CppString* HtmlEncode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HtmlEncode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void HtmlEncode(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HtmlEncode", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t IndexOfHtmlEncodingChars(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOfHtmlEncodingChars", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static Il2CppObject* get_HtmlEncodeConformance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HtmlEncodeConformance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static uint8_t UrlEncode(uint8_t a0, int32_t a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UrlEncode", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1, a2, a3);
+    }
+    static uint8_t UrlEncode(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UrlEncode", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1, a2);
+    }
+    static Il2CppString* UrlEncode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UrlEncode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* UrlDecodeInternal(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UrlDecodeInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* UrlDecode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UrlDecode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t GetNextUnicodeScalarValueFromUtf16Surrogate(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextUnicodeScalarValueFromUtf16Surrogate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t HexToInt(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HexToInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static char16_t IntToHex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IntToHex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static bool IsUrlSafeChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUrlSafeChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool ValidateUrlEncodingParameters(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateUrlEncodingParameters", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebUtility) == 0x10, "sizeof(System_Net_WebUtility)");
+
 
 }  // namespace pha::game

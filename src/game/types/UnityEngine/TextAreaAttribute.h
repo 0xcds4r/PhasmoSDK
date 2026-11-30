@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TextAreaAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    int32_t minLines;  // 0x10
-    int32_t maxLines;  // 0x14
+#pragma pack(push, 1)
+struct UnityEngine_TextAreaAttribute : ::pha::game::UnityEngine_PropertyAttribute {
+    int32_t minLines;  // 0x18
+    int32_t maxLines;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextAreaAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextAreaAttribute) == 0x18, "sizeof(UnityEngine_TextAreaAttribute)");
+static_assert(offsetof(UnityEngine_TextAreaAttribute, minLines) == 0x18, "UnityEngine_TextAreaAttribute.minLines");
+static_assert(offsetof(UnityEngine_TextAreaAttribute, maxLines) == 0x1c, "UnityEngine_TextAreaAttribute.maxLines");
 
 }  // namespace pha::game

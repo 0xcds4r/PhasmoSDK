@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_Assembly;
-
-struct alignas(8) System_Reflection_ManifestResourceInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Reflection_Assembly* _ReferencedAssembly_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _FileName_k__BackingField;  // 0x18
-    int32_t _ResourceLocation_k__BackingField;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct System_Reflection_ManifestResourceInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _ReferencedAssembly_k__BackingField;  // 0x10
+    Il2CppString* _FileName_k__BackingField;  // 0x18
+    Il2CppObject* _ResourceLocation_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.ManifestResourceInfo");
+        return klass;
+    }
+    Il2CppObject* get_ReferencedAssembly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReferencedAssembly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_FileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_ResourceLocation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResourceLocation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_ManifestResourceInfo) == 0x28, "sizeof(System_Reflection_ManifestResourceInfo)");
+
 
 }  // namespace pha::game

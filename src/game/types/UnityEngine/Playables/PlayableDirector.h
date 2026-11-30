@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_PlayableDirector_;
-
-struct alignas(8) UnityEngine_Playables_PlayableDirector : ::pha::unity::Behaviour {
-    ::pha::game::System_Action_PlayableDirector_* played;  // 0x18
-    ::pha::game::System_Action_PlayableDirector_* paused;  // 0x20
-    ::pha::game::System_Action_PlayableDirector_* stopped;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Playables_PlayableDirector : ::pha::unity::Behaviour {
+    Il2CppObject* played;  // 0x18
+    Il2CppObject* paused;  // 0x20
+    Il2CppObject* stopped;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Playables.PlayableDirector");
+        return klass;
+    }
+    Il2CppObject* get_extrapolationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_extrapolationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_playableAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playableAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Evaluate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Evaluate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetGenericBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericBinding", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetWrapMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWrapMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Internal_GetPlayableAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetPlayableAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SendOnPlayableDirectorPlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOnPlayableDirectorPlay", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendOnPlayableDirectorPause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOnPlayableDirectorPause", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendOnPlayableDirectorStop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOnPlayableDirectorStop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Evaluate_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Evaluate_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetGenericBinding_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericBinding_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetWrapMode_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWrapMode_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Internal_GetPlayableAsset_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetPlayableAsset_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Playables_PlayableDirector) == 0x30, "sizeof(UnityEngine_Playables_PlayableDirector)");
+static_assert(offsetof(UnityEngine_Playables_PlayableDirector, played) == 0x18, "UnityEngine_Playables_PlayableDirector.played");
+static_assert(offsetof(UnityEngine_Playables_PlayableDirector, paused) == 0x20, "UnityEngine_Playables_PlayableDirector.paused");
+static_assert(offsetof(UnityEngine_Playables_PlayableDirector, stopped) == 0x28, "UnityEngine_Playables_PlayableDirector.stopped");
 
 }  // namespace pha::game

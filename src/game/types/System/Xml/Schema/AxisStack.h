@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Xml_Schema_ActiveAxis;
-struct System_Xml_Schema_ForwardAxis;
-
-struct alignas(8) System_Xml_Schema_AxisStack : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_ArrayList* _stack;  // 0x10
-    ::pha::game::System_Xml_Schema_ForwardAxis* _subtree;  // 0x18
-    ::pha::game::System_Xml_Schema_ActiveAxis* _parent;  // 0x20
+#pragma pack(push, 1)
+struct System_Xml_Schema_AxisStack : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _stack;  // 0x10
+    Il2CppObject* _subtree;  // 0x18
+    Il2CppObject* _parent;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.AxisStack");
+        return klass;
+    }
+    Il2CppObject* get_Subtree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Subtree", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Push(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Push", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Pop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool Equal(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    void MoveToParent(Il2CppString* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToParent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool MoveToChild(Il2CppString* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToChild", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool MoveToAttribute(Il2CppString* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToAttribute", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_AxisStack) == 0x28, "sizeof(System_Xml_Schema_AxisStack)");
+static_assert(offsetof(System_Xml_Schema_AxisStack, _stack) == 0x10, "System_Xml_Schema_AxisStack._stack");
+static_assert(offsetof(System_Xml_Schema_AxisStack, _subtree) == 0x18, "System_Xml_Schema_AxisStack._subtree");
+static_assert(offsetof(System_Xml_Schema_AxisStack, _parent) == 0x20, "System_Xml_Schema_AxisStack._parent");
 
 }  // namespace pha::game

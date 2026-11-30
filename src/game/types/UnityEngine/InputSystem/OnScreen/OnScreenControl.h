@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputEventPtr.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputControl;
-
-struct alignas(8) UnityEngine_InputSystem_OnScreen_OnScreenControl : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_InputSystem_InputControl* m_Control;  // 0x20
-    ::pha::game::UnityEngine_InputSystem_OnScreen_OnScreenControl* m_NextControlOnDevice;  // 0x28
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputEventPtr m_InputEventPtr;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_OnScreen_OnScreenControl : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Control;  // 0x20
+    Il2CppObject* m_NextControlOnDevice;  // 0x28
+    Il2CppObject* m_InputEventPtr;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.OnScreen.OnScreenControl");
+        return klass;
+    }
+    Il2CppString* get_controlPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controlPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_controlPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_controlPath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_control() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_control", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_controlPathInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controlPathInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_controlPathInternal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_controlPathInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetupInputControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupInputControl", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SentDefaultValueToControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SentDefaultValueToControl", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetWarningMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWarningMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_OnScreen_OnScreenControl) == 0x38, "sizeof(UnityEngine_InputSystem_OnScreen_OnScreenControl)");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenControl, m_Control) == 0x20, "UnityEngine_InputSystem_OnScreen_OnScreenControl.m_Control");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenControl, m_NextControlOnDevice) == 0x28, "UnityEngine_InputSystem_OnScreen_OnScreenControl.m_NextControlOnDevice");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenControl, m_InputEventPtr) == 0x30, "UnityEngine_InputSystem_OnScreen_OnScreenControl.m_InputEventPtr");
 
 }  // namespace pha::game

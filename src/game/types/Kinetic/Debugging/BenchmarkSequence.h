@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Kinetic_Debugging_BenchmarkTask;
-struct System_Collections_Generic_List_BenchmarkTask_;
-
-struct alignas(8) Kinetic_Debugging_BenchmarkSequence : ::pha::game::Kinetic_Debugging_BenchmarkRunnable {
-    ::pha::game::System_Collections_Generic_List_BenchmarkTask_* tasks;  // 0x18
-    ::pha::game::Kinetic_Debugging_BenchmarkTask* _currentTask;  // 0x20
+#pragma pack(push, 1)
+struct Kinetic_Debugging_BenchmarkSequence : ::pha::game::Kinetic_Debugging_BenchmarkRunnable {
+    Il2CppObject* tasks;  // 0x18
+    Il2CppObject* _currentTask;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Kinetic.Debugging.BenchmarkSequence");
+        return klass;
+    }
+    Il2CppObject* Run() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Kinetic_Debugging_BenchmarkSequence) == 0x28, "sizeof(Kinetic_Debugging_BenchmarkSequence)");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkSequence, tasks) == 0x18, "Kinetic_Debugging_BenchmarkSequence.tasks");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkSequence, _currentTask) == 0x20, "Kinetic_Debugging_BenchmarkSequence._currentTask");
 
 }  // namespace pha::game

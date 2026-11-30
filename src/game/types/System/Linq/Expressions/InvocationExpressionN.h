@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IReadOnlyList_Expression_;
-
-struct alignas(8) System_Linq_Expressions_InvocationExpressionN : ::pha::game::System_Linq_Expressions_InvocationExpression {
-    ::pha::game::System_Collections_Generic_IReadOnlyList_Expression_* _arguments;  // 0x20
+#pragma pack(push, 1)
+struct System_Linq_Expressions_InvocationExpressionN : ::pha::game::System_Linq_Expressions_InvocationExpression {
+    Il2CppObject* _arguments;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.InvocationExpressionN");
+        return klass;
+    }
+    Il2CppObject* GetArgument(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArgument", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_ArgumentCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ArgumentCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* Rewrite(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rewrite", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_InvocationExpressionN) == 0x28, "sizeof(System_Linq_Expressions_InvocationExpressionN)");
+static_assert(offsetof(System_Linq_Expressions_InvocationExpressionN, _arguments) == 0x20, "System_Linq_Expressions_InvocationExpressionN._arguments");
 
 }  // namespace pha::game

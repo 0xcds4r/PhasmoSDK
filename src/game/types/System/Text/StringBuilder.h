@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,376 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Text_StringBuilder : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<char16_t>* m_ChunkChars;  // 0x10
-    ::pha::game::System_Text_StringBuilder* m_ChunkPrevious;  // 0x18
+#pragma pack(push, 1)
+struct System_Text_StringBuilder : ::pha::il2cpp::Il2CppObject {
+    char16_t m_ChunkChars;  // 0x10
+    uint8_t _pad_0x12[0x6];
+    Il2CppObject* m_ChunkPrevious;  // 0x18
     int32_t m_ChunkLength;  // 0x20
     int32_t m_ChunkOffset;  // 0x24
     int32_t m_MaxCapacity;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.StringBuilder");
+        return klass;
+    }
+    int32_t get_Capacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Capacity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Capacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Capacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_MaxCapacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxCapacity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppObject* Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Length(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Length", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    char16_t get_Chars(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Chars", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    void set_Chars(int32_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Chars", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Append(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Char", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Append(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Char", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* Append(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void AppendHelper(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendHelper", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Append(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.String", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* AppendCore(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendCore", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* AppendLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* AppendLine(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendLine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CopyTo(int32_t a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* Remove(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Append(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Append(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Append(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Append(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Append(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Append(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Append(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.UInt64"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Append(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Insert(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Insert", {"System.Int32", "System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Insert(int32_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Insert", {"System.Int32", "System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* AppendFormat(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AppendFormat", {"System.String", "System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* AppendFormat(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AppendFormat", {"System.String", "System.Object", "System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* AppendFormat(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendFormat", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* AppendFormat(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendFormat", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    static void FormatError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatError", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppObject* AppendFormatHelper(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendFormatHelper", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* Replace(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Replace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Replace(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Replace", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void Insert(int32_t a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ReplaceAllInChunk(int32_t a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplaceAllInChunk", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    bool StartsWith(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartsWith", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void ReplaceInPlaceAtChunk(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplaceInPlaceAtChunk", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static void ThreadSafeCopy(Il2CppObject* a0, char16_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThreadSafeCopy", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void ThreadSafeCopy(char16_t a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThreadSafeCopy", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* FindChunkForIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindChunkForIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_RemainingCurrentChunk() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RemainingCurrentChunk", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Next(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Next", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ExpandByABlock(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandByABlock", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MakeRoom(int32_t a0, int32_t a1, Il2CppObject* a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeRoom", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Remove(int32_t a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_StringBuilder) == 0x30, "sizeof(System_Text_StringBuilder)");
+static_assert(offsetof(System_Text_StringBuilder, m_ChunkChars) == 0x10, "System_Text_StringBuilder.m_ChunkChars");
+static_assert(offsetof(System_Text_StringBuilder, m_ChunkPrevious) == 0x18, "System_Text_StringBuilder.m_ChunkPrevious");
+static_assert(offsetof(System_Text_StringBuilder, m_ChunkLength) == 0x20, "System_Text_StringBuilder.m_ChunkLength");
+static_assert(offsetof(System_Text_StringBuilder, m_ChunkOffset) == 0x24, "System_Text_StringBuilder.m_ChunkOffset");
+static_assert(offsetof(System_Text_StringBuilder, m_MaxCapacity) == 0x28, "System_Text_StringBuilder.m_MaxCapacity");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Serialization_TypeData;
-struct System_Xml_Serialization_XmlTypeMapElementInfoList;
-
-struct alignas(8) System_Xml_Serialization_XmlTypeMapMemberElement : ::pha::game::System_Xml_Serialization_XmlTypeMapMember {
-    ::pha::game::System_Xml_Serialization_XmlTypeMapElementInfoList* _elementInfo;  // 0x58
-    ::pha::il2cpp::Il2CppString* _choiceMember;  // 0x60
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlTypeMapMemberElement : ::pha::game::System_Xml_Serialization_XmlTypeMapMember {
+    Il2CppObject* _elementInfo;  // 0x58
+    Il2CppString* _choiceMember;  // 0x60
     bool _isTextCollector;  // 0x68
     uint8_t _pad_0x69[0x7];
-    ::pha::game::System_Xml_Serialization_TypeData* _choiceTypeData;  // 0x70
+    Il2CppObject* _choiceTypeData;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlTypeMapMemberElement");
+        return klass;
+    }
+    Il2CppObject* get_ElementInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElementInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ElementInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ElementInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ChoiceMember() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChoiceMember", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ChoiceMember(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ChoiceMember", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ChoiceTypeData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChoiceTypeData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ChoiceTypeData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ChoiceTypeData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* FindElement(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SetChoice(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChoice", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_IsXmlTextCollector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsXmlTextCollector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsXmlTextCollector(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsXmlTextCollector", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlTypeMapMemberElement) == 0x78, "sizeof(System_Xml_Serialization_XmlTypeMapMemberElement)");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMemberElement, _elementInfo) == 0x58, "System_Xml_Serialization_XmlTypeMapMemberElement._elementInfo");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMemberElement, _choiceMember) == 0x60, "System_Xml_Serialization_XmlTypeMapMemberElement._choiceMember");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMemberElement, _isTextCollector) == 0x68, "System_Xml_Serialization_XmlTypeMapMemberElement._isTextCollector");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMemberElement, _choiceTypeData) == 0x70, "System_Xml_Serialization_XmlTypeMapMemberElement._choiceTypeData");
 
 }  // namespace pha::game

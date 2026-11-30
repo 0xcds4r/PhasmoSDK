@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,165 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Reflection_RuntimeEventInfo : ::pha::game::System_Reflection_EventInfo {
-    intptr_t _klass;  // 0x18
-    intptr_t handle;  // 0x20
+#pragma pack(push, 1)
+struct System_Reflection_RuntimeEventInfo : ::pha::game::System_Reflection_EventInfo {
+    Il2CppObject* klass;  // 0x18
+    Il2CppObject* handle;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.RuntimeEventInfo");
+        return klass;
+    }
+    static void get_event_info(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_event_info", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetEventInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* get_Module() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Module", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_BindingFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BindingFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetDeclaringTypeInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeclaringTypeInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ReflectedTypeInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReflectedTypeInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetRuntimeModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRuntimeModule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetBindingFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBindingFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetAddMethod(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAddMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRaiseMethod(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRaiseMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRemoveMethod(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRemoveMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_DeclaringType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeclaringType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ReflectedType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReflectedType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool IsDefined(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDefined", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetCustomAttributes(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomAttributes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetCustomAttributes(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomAttributes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t get_MetadataToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MetadataToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static int32_t get_metadata_token(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_metadata_token", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_RuntimeEventInfo) == 0x28, "sizeof(System_Reflection_RuntimeEventInfo)");
+static_assert(offsetof(System_Reflection_RuntimeEventInfo, klass) == 0x18, "System_Reflection_RuntimeEventInfo.klass");
+static_assert(offsetof(System_Reflection_RuntimeEventInfo, handle) == 0x20, "System_Reflection_RuntimeEventInfo.handle");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_KerningPairKey : ::pha::il2cpp::Il2CppObject {
-    uint32_t ascii_Left;  // 0x10
-    uint32_t ascii_Right;  // 0x14
-    uint32_t key;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct TMPro_KerningPairKey {
+    uint32_t ascii_Left;  // 0x0
+    uint32_t ascii_Right;  // 0x4
+    uint32_t key;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.KerningPairKey");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_KerningPairKey) == 0x20, "sizeof(TMPro_KerningPairKey)");
+static_assert(offsetof(TMPro_KerningPairKey, ascii_Left) == 0x0, "TMPro_KerningPairKey.ascii_Left");
+static_assert(offsetof(TMPro_KerningPairKey, ascii_Right) == 0x4, "TMPro_KerningPairKey.ascii_Right");
+static_assert(offsetof(TMPro_KerningPairKey, key) == 0x8, "TMPro_KerningPairKey.key");
 
 }  // namespace pha::game

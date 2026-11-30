@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Serialization_XmlTypeMapMemberExpandable : ::pha::game::System_Xml_Serialization_XmlTypeMapMemberElement {
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlTypeMapMemberExpandable : ::pha::game::System_Xml_Serialization_XmlTypeMapMemberElement {
     int32_t _flatArrayIndex;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlTypeMapMemberExpandable");
+        return klass;
+    }
+    int32_t get_FlatArrayIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FlatArrayIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_FlatArrayIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FlatArrayIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x7c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlTypeMapMemberExpandable) == 0x80, "sizeof(System_Xml_Serialization_XmlTypeMapMemberExpandable)");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapMemberExpandable, _flatArrayIndex) == 0x78, "System_Xml_Serialization_XmlTypeMapMemberExpandable._flatArrayIndex");
 
 }  // namespace pha::game

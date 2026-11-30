@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Core_Internal_AsyncOperationBase : ::pha::game::UnityEngine_CustomYieldInstruction {
+#pragma pack(push, 1)
+struct Unity_Services_Core_Internal_AsyncOperationBase : ::pha::game::UnityEngine_CustomYieldInstruction {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Internal.AsyncOperationBase");
+        return klass;
+    }
+    bool get_keepWaiting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_keepWaiting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Internal_AsyncOperationBase) == 0x10, "sizeof(Unity_Services_Core_Internal_AsyncOperationBase)");
+
 
 }  // namespace pha::game

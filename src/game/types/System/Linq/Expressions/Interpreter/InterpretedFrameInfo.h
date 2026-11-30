@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_Interpreter_DebugInfo;
-
+#pragma pack(push, 1)
 struct System_Linq_Expressions_Interpreter_InterpretedFrameInfo {
-    ::pha::il2cpp::Il2CppString* _methodName;  // 0x0
-    ::pha::game::System_Linq_Expressions_Interpreter_DebugInfo* _debugInfo;  // 0x8
+    Il2CppString* _methodName;  // 0x0
+    Il2CppObject* _debugInfo;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.InterpretedFrameInfo");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_InterpretedFrameInfo) == 0x10, "sizeof(System_Linq_Expressions_Interpreter_InterpretedFrameInfo)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InterpretedFrameInfo, _methodName) == 0x0, "System_Linq_Expressions_Interpreter_InterpretedFrameInfo._methodName");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InterpretedFrameInfo, _debugInfo) == 0x8, "System_Linq_Expressions_Interpreter_InterpretedFrameInfo._debugInfo");
 
 }  // namespace pha::game

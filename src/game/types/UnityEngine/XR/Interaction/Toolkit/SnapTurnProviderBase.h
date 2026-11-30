@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/LocomotionProvider.h"
+#include "game/types/UnityEngine/XR/Interaction/Toolkit/Locomotion/LocomotionProvider.h"
 
 namespace pha::game {
 
@@ -29,19 +30,139 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase : ::pha::game::UnityEngine_XR_Interaction_Toolkit_LocomotionProvider {
-    float m_TurnAmount;  // 0x48
-    float m_DebounceTime;  // 0x4c
-    bool m_EnableTurnLeftRight;  // 0x50
-    bool m_EnableTurnAround;  // 0x51
-    uint8_t _pad_0x52[0x2];
-    float m_DelayTime;  // 0x54
-    float m_CurrentTurnAmount;  // 0x58
-    float m_TimeStarted;  // 0x5c
-    float m_DelayStartTime;  // 0x60
-    uint8_t _tail_0x64[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_LocomotionProvider {
+    float m_TurnAmount;  // 0x98
+    float m_DebounceTime;  // 0x9c
+    bool m_EnableTurnLeftRight;  // 0xa0
+    bool m_EnableTurnAround;  // 0xa1
+    uint8_t _pad_0xa2[0x2];
+    float m_DelayTime;  // 0xa4
+    float m_CurrentTurnAmount;  // 0xa8
+    float m_TimeStarted;  // 0xac
+    float m_DelayStartTime;  // 0xb0
+    bool m_TurnAroundActivated;  // 0xb4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.SnapTurnProviderBase");
+        return klass;
+    }
+    float get_turnAmount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_turnAmount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_turnAmount(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_turnAmount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_debounceTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_debounceTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_debounceTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_debounceTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableTurnLeftRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableTurnLeftRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableTurnLeftRight(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableTurnLeftRight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableTurnAround() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableTurnAround", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableTurnAround(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableTurnAround", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_delayTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_delayTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_delayTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_delayTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float GetTurnAmount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTurnAmount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void StartTurn(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartTurn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0xb5[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase) == 0x68, "sizeof(UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase, m_TurnAmount) == 0x98, "UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase.m_TurnAmount");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase, m_DebounceTime) == 0x9c, "UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase.m_DebounceTime");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase, m_EnableTurnLeftRight) == 0xa0, "UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase.m_EnableTurnLeftRight");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase, m_EnableTurnAround) == 0xa1, "UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase.m_EnableTurnAround");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase, m_DelayTime) == 0xa4, "UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase.m_DelayTime");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase, m_CurrentTurnAmount) == 0xa8, "UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase.m_CurrentTurnAmount");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase, m_TimeStarted) == 0xac, "UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase.m_TimeStarted");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase, m_DelayStartTime) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase.m_DelayStartTime");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase, m_TurnAroundActivated) == 0xb4, "UnityEngine_XR_Interaction_Toolkit_SnapTurnProviderBase.m_TurnAroundActivated");
 
 }  // namespace pha::game

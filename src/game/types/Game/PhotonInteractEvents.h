@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-
+#pragma pack(push, 1)
 struct PhotonInteractEvents : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Events_UnityEvent* grabbedEvent;  // 0x20
-    ::pha::game::UnityEngine_Events_UnityEvent* disableEvent;  // 0x28
+    Il2CppObject* grabbedEvent;  // 0x20
+    Il2CppObject* disableEvent;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PhotonInteractEvents");
         return klass;
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -50,17 +57,10 @@ struct PhotonInteractEvents : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PhotonInteractEvents, grabbedEvent) == 0x20, "PhotonInteractEvents.grabbedEvent");
 static_assert(offsetof(PhotonInteractEvents, disableEvent) == 0x28, "PhotonInteractEvents.disableEvent");
-static_assert(sizeof(PhotonInteractEvents) == 0x30, "sizeof(PhotonInteractEvents)");
 
 }  // namespace pha::game

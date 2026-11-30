@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,162 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyChangedEventHandler;
-struct Unity_Services_Vivox_AudioDevice;
-struct Unity_Services_Vivox_ReadWriteDictionary_string__IAudioDevice__AudioDevice_;
-struct Unity_Services_Vivox_VxClient;
-
-struct alignas(8) Unity_Services_Vivox_AudioOutputDevices : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* DefaultSystemDevice;  // 0x10
-    ::pha::il2cpp::Il2CppString* DefaultCommunicationDevice;  // 0x18
-    ::pha::game::Unity_Services_Vivox_AudioDevice* _defaultSystemDevice;  // 0x20
-    ::pha::game::Unity_Services_Vivox_AudioDevice* _defaultCommunicationDevice;  // 0x28
-    ::pha::game::Unity_Services_Vivox_AudioDevice* _currentSystemDevice;  // 0x30
-    ::pha::game::Unity_Services_Vivox_AudioDevice* _currentCommunicationDevice;  // 0x38
-    ::pha::game::Unity_Services_Vivox_AudioDevice* _activeDevice;  // 0x40
-    ::pha::game::Unity_Services_Vivox_AudioDevice* _effectiveDevice;  // 0x48
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_AudioOutputDevices : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* DefaultSystemDevice;  // 0x10
+    Il2CppString* DefaultCommunicationDevice;  // 0x18
+    Il2CppObject* _defaultSystemDevice;  // 0x20
+    Il2CppObject* _defaultCommunicationDevice;  // 0x28
+    Il2CppObject* _currentSystemDevice;  // 0x30
+    Il2CppObject* _currentCommunicationDevice;  // 0x38
+    Il2CppObject* _activeDevice;  // 0x40
+    Il2CppObject* _effectiveDevice;  // 0x48
     int32_t _volumeAdjustment;  // 0x50
     bool _muted;  // 0x54
     uint8_t _pad_0x55[0x3];
     double _deviceEnergy;  // 0x58
-    ::pha::game::Unity_Services_Vivox_VxClient* _client;  // 0x60
-    ::pha::game::Unity_Services_Vivox_ReadWriteDictionary_string__IAudioDevice__AudioDevice_* _devices;  // 0x68
-    ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0x70
+    Il2CppObject* _client;  // 0x60
+    Il2CppObject* _devices;  // 0x68
+    Il2CppObject* PropertyChanged;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.AudioOutputDevices");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_EffectiveDevice() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EffectiveDevice", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AvailableDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AvailableDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* BeginSetActiveDevice(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginSetActiveDevice", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void EndSetActiveDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndSetActiveDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Muted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Muted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* BeginRefresh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRefresh", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void EndRefresh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRefresh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEventMessageReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEventMessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleDeviceHotSwap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleDeviceHotSwap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleDeviceAudioProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleDeviceAudioProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SetActiveDeviceAsync(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveDeviceAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* RefreshDevicesAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshDevicesAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Mute(bool a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Mute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_AudioOutputDevices) == 0x78, "sizeof(Unity_Services_Vivox_AudioOutputDevices)");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, DefaultSystemDevice) == 0x10, "Unity_Services_Vivox_AudioOutputDevices.DefaultSystemDevice");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, DefaultCommunicationDevice) == 0x18, "Unity_Services_Vivox_AudioOutputDevices.DefaultCommunicationDevice");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, _defaultSystemDevice) == 0x20, "Unity_Services_Vivox_AudioOutputDevices._defaultSystemDevice");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, _defaultCommunicationDevice) == 0x28, "Unity_Services_Vivox_AudioOutputDevices._defaultCommunicationDevice");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, _currentSystemDevice) == 0x30, "Unity_Services_Vivox_AudioOutputDevices._currentSystemDevice");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, _currentCommunicationDevice) == 0x38, "Unity_Services_Vivox_AudioOutputDevices._currentCommunicationDevice");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, _activeDevice) == 0x40, "Unity_Services_Vivox_AudioOutputDevices._activeDevice");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, _effectiveDevice) == 0x48, "Unity_Services_Vivox_AudioOutputDevices._effectiveDevice");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, _volumeAdjustment) == 0x50, "Unity_Services_Vivox_AudioOutputDevices._volumeAdjustment");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, _muted) == 0x54, "Unity_Services_Vivox_AudioOutputDevices._muted");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, _deviceEnergy) == 0x58, "Unity_Services_Vivox_AudioOutputDevices._deviceEnergy");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, _client) == 0x60, "Unity_Services_Vivox_AudioOutputDevices._client");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, _devices) == 0x68, "Unity_Services_Vivox_AudioOutputDevices._devices");
+static_assert(offsetof(Unity_Services_Vivox_AudioOutputDevices, PropertyChanged) == 0x70, "Unity_Services_Vivox_AudioOutputDevices.PropertyChanged");
 
 }  // namespace pha::game

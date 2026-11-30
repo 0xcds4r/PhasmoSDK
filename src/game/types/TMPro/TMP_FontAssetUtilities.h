@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_TMP_FontAssetUtilities : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct TMPro_TMP_FontAssetUtilities : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_FontAssetUtilities");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetCharacterFromFontAsset(uint32_t a0, Il2CppObject* a1, bool a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacterFromFontAsset", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* GetCharacterFromFontAsset_Internal(uint32_t a0, Il2CppObject* a1, bool a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacterFromFontAsset_Internal", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* SearchFallbacksForCharacter(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SearchFallbacksForCharacter", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* GetCharacterFromFontAssets(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4, Il2CppObject* a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacterFromFontAssets", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* GetTextElementFromTextAssets(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4, Il2CppObject* a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextElementFromTextAssets", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* GetSpriteCharacterFromSpriteAsset(uint32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpriteCharacterFromSpriteAsset", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetSpriteCharacterFromSpriteAsset_Internal(uint32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpriteCharacterFromSpriteAsset_Internal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static uint32_t GetCodePoint(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetCodePoint", {"System.String", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static uint32_t GetCodePoint(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetCodePoint", {"System.UInt32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_FontAssetUtilities) == 0x10, "sizeof(TMPro_TMP_FontAssetUtilities)");
+
 
 }  // namespace pha::game

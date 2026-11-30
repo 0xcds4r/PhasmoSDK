@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Steamworks/CSteamID.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_UserStatsReceived_t : ::pha::il2cpp::Il2CppObject {
-    uint64_t m_nGameID;  // 0x10
-    int32_t m_eResult;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::Steamworks_CSteamID m_steamIDUser;  // 0x20
+#pragma pack(push, 1)
+struct Steamworks_UserStatsReceived_t {
+    uint64_t m_nGameID;  // 0x0
+    Il2CppObject* m_eResult;  // 0x8
+    Il2CppObject* m_steamIDUser() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.UserStatsReceived_t");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_UserStatsReceived_t) == 0x28, "sizeof(Steamworks_UserStatsReceived_t)");
+static_assert(offsetof(Steamworks_UserStatsReceived_t, m_nGameID) == 0x0, "Steamworks_UserStatsReceived_t.m_nGameID");
+static_assert(offsetof(Steamworks_UserStatsReceived_t, m_eResult) == 0x8, "Steamworks_UserStatsReceived_t.m_eResult");
 
 }  // namespace pha::game

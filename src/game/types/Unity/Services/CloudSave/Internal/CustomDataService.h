@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudSave_Internal_IApiErrorHandler;
-struct Unity_Services_CloudSave_Internal_ICustomDataApiClient;
-
-struct alignas(8) Unity_Services_CloudSave_Internal_CustomDataService : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_CloudSave_Internal_ICustomDataApiClient* m_DataApiClient;  // 0x10
-    ::pha::game::Unity_Services_CloudSave_Internal_IApiErrorHandler* m_ErrorHandler;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_CustomDataService : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_DataApiClient;  // 0x10
+    Il2CppObject* m_ErrorHandler;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.CustomDataService");
+        return klass;
+    }
+    Il2CppObject* LoadAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* LoadWithErrorHandlingAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadWithErrorHandlingAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_CustomDataService) == 0x20, "sizeof(Unity_Services_CloudSave_Internal_CustomDataService)");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_CustomDataService, m_DataApiClient) == 0x10, "Unity_Services_CloudSave_Internal_CustomDataService.m_DataApiClient");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_CustomDataService, m_ErrorHandler) == 0x18, "Unity_Services_CloudSave_Internal_CustomDataService.m_ErrorHandler");
 
 }  // namespace pha::game

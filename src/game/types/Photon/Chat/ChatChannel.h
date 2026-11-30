@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,151 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_object__object_;
-struct System_Collections_Generic_Dictionary_string__Dictionary_object__object__;
-struct System_Collections_Generic_HashSet_string_;
-struct System_Collections_Generic_List_object_;
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) Photon_Chat_ChatChannel : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Name;  // 0x10
-    ::pha::game::System_Collections_Generic_List_string_* Senders;  // 0x18
-    ::pha::game::System_Collections_Generic_List_object_* Messages;  // 0x20
+#pragma pack(push, 1)
+struct Photon_Chat_ChatChannel : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Name;  // 0x10
+    Il2CppObject* Senders;  // 0x18
+    Il2CppObject* Messages;  // 0x20
     int32_t MessageLimit;  // 0x28
     int32_t ChannelID;  // 0x2c
-    bool _IsPrivate_k__BackingField;  // 0x30
-    uint8_t _pad_0x31[0x3];
-    int32_t _LastMsgId_k__BackingField;  // 0x34
-    ::pha::game::System_Collections_Generic_Dictionary_object__object_* properties;  // 0x38
-    bool _PublishSubscribers_k__BackingField;  // 0x40
-    uint8_t _pad_0x41[0x3];
-    int32_t _MaxSubscribers_k__BackingField;  // 0x44
-    ::pha::game::System_Collections_Generic_HashSet_string_* Subscribers;  // 0x48
-    ::pha::game::System_Collections_Generic_Dictionary_string__Dictionary_object__object__* usersProperties;  // 0x50
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* properties;  // 0x38
+    uint8_t _pad_0x40[0x8];
+    Il2CppObject* Subscribers;  // 0x48
+    Il2CppObject* usersProperties;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Chat.ChatChannel");
+        return klass;
+    }
+    bool get_IsPrivate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPrivate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsPrivate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsPrivate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_MessageCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MessageCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_LastMsgId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastMsgId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LastMsgId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LastMsgId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_PublishSubscribers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublishSubscribers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_PublishSubscribers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PublishSubscribers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_MaxSubscribers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxSubscribers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_MaxSubscribers(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxSubscribers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Add(Il2CppString* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.String", "System.Object", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void TruncateMessages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TruncateMessages", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearMessages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearMessages", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToStringMessages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToStringMessages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void ReadChannelProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadChannelProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool AddSubscribers(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSubscribers", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool AddSubscriber(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSubscriber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool RemoveSubscriber(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveSubscriber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Chat_ChatChannel) == 0x58, "sizeof(Photon_Chat_ChatChannel)");
+static_assert(offsetof(Photon_Chat_ChatChannel, Name) == 0x10, "Photon_Chat_ChatChannel.Name");
+static_assert(offsetof(Photon_Chat_ChatChannel, Senders) == 0x18, "Photon_Chat_ChatChannel.Senders");
+static_assert(offsetof(Photon_Chat_ChatChannel, Messages) == 0x20, "Photon_Chat_ChatChannel.Messages");
+static_assert(offsetof(Photon_Chat_ChatChannel, MessageLimit) == 0x28, "Photon_Chat_ChatChannel.MessageLimit");
+static_assert(offsetof(Photon_Chat_ChatChannel, ChannelID) == 0x2c, "Photon_Chat_ChatChannel.ChannelID");
+static_assert(offsetof(Photon_Chat_ChatChannel, properties) == 0x38, "Photon_Chat_ChatChannel.properties");
+static_assert(offsetof(Photon_Chat_ChatChannel, Subscribers) == 0x48, "Photon_Chat_ChatChannel.Subscribers");
+static_assert(offsetof(Photon_Chat_ChatChannel, usersProperties) == 0x50, "Photon_Chat_ChatChannel.usersProperties");
 
 }  // namespace pha::game

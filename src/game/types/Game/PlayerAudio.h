@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,58 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MicrophoneHandler;
-struct PCVoice;
 struct Player;
-struct UnityEngine_Audio_AudioMixer;
-struct UnityEngine_Audio_AudioMixerSnapshot;
-struct Unity_Services_Vivox_VivoxParticipant;
-struct VRVoice;
+struct PlayerCharacterAnimations;
+struct PlayerVoice;
 struct VoiceOcclusion;
 struct VoiceVolume;
 struct WalkieTalkie;
 
+#pragma pack(push, 1)
 struct PlayerAudio : ::pha::unity::MonoBehaviour {
     ::pha::game::Player* player;  // 0x20
-    ::pha::game::WalkieTalkie* walkieTalkie;  // 0x28
-    ::pha::game::VoiceVolume* voiceVolume;  // 0x30
-    ::pha::unity::AudioSource* keysAudioSource;  // 0x38
-    ::pha::unity::AudioSource* deathAudioSource;  // 0x40
-    ::pha::unity::AudioSource* chokingAudioSource;  // 0x48
-    ::pha::unity::AudioSource* heartBeatAudioSource;  // 0x50
-    ::pha::unity::AudioSource* sanityPillsAudioSource;  // 0x58
-    ::pha::unity::AudioSource* outOfBreathSource;  // 0x60
-    ::pha::game::VoiceOcclusion* voiceOcclusion;  // 0x68
-    ::pha::game::UnityEngine_Audio_AudioMixer* masterAudio;  // 0x70
-    ::pha::game::Unity_Services_Vivox_VivoxParticipant* localParticipant;  // 0x78
-    ::pha::game::Unity_Services_Vivox_VivoxParticipant* globalParticipant;  // 0x80
-    float highestVolume;  // 0x88
-    float volumeTimer;  // 0x8c
-    ::pha::game::VRVoice* vrVoice;  // 0x90
-    ::pha::game::PCVoice* pcVoice;  // 0x98
-    bool isTalkingForVoiceRecognition;  // 0xa0
+    ::pha::game::PlayerCharacterAnimations* playerCharacterAnimations;  // 0x28
+    ::pha::game::WalkieTalkie* walkieTalkie;  // 0x30
+    ::pha::game::VoiceVolume* voiceVolume;  // 0x38
+    Il2CppObject* keysAudioSource;  // 0x40
+    Il2CppObject* deathAudioSource;  // 0x48
+    Il2CppObject* chokingAudioSource;  // 0x50
+    Il2CppObject* heartBeatAudioSource;  // 0x58
+    Il2CppObject* sanityPillsAudioSource;  // 0x60
+    Il2CppObject* outOfBreathSource;  // 0x68
+    ::pha::game::VoiceOcclusion* voiceOcclusion;  // 0x70
+    Il2CppObject* masterAudio;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* field_88;  // 0x88
+    float field_90;  // 0x90
+    float field_94;  // 0x94
+    ::pha::game::PlayerVoice* field_98;  // 0x98
+    bool field_a0;  // 0xa0
     uint8_t _pad_0xa1[0x7];
-    ::pha::il2cpp::Il2CppString* unityPlayerID;  // 0xa8
-    ::pha::game::UnityEngine_Audio_AudioMixerSnapshot* currentPlayerSnapshot;  // 0xb0
-    ::pha::game::MicrophoneHandler* microphoneHandler;  // 0xb8
-    bool isUsingMicrophoneHandler;  // 0xc0
+    Il2CppString* unityPlayerID;  // 0xa8
+    Il2CppObject* currentPlayerSnapshot;  // 0xb0
+    Il2CppObject* field_b8;  // 0xb8
+    bool field_c0;  // 0xc0
+    uint8_t _pad_0xc1[0x3];
+    float field_c4;  // 0xc4
+    Il2CppObject* TransitionToCrouchClip;  // 0xc8
+    Il2CppObject* TransitionToStandingClip;  // 0xd0
+    Il2CppObject* TransitionToRunClip;  // 0xd8
+    Il2CppObject* TransitionToWalkClip;  // 0xe0
+    Il2CppObject* HangedManDeathClips;  // 0xe8
+    Il2CppObject* SnappedNeckDeathClips;  // 0xf0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerAudio");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void PlayAnimationAudio(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayAnimationAudio", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+    void SetVolume(float a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVolume", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -87,34 +93,6 @@ struct PlayerAudio : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Update3DPosition() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update3DPosition", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    float GetPlayerVoiceAmplitude() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerVoiceAmplitude", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    bool IsTalkingLoudly(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsTalkingLoudly", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    bool IsSpeaking() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsSpeaking", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
     void ResetAudioSnapshot() {
         static const il2cpp::Method method = StaticClass().GetMethod("ResetAudioSnapshot", 0);
         if (!method) {
@@ -122,8 +100,15 @@ struct PlayerAudio : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ApplyAudioSetting() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyAudioSetting", 0);
+    void set_CurrentPlayerSnapshot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CurrentPlayerSnapshot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -136,54 +121,12 @@ struct PlayerAudio : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void ApplyMicrophone() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyMicrophone", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void ToggleMuteAllChannels(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleMuteAllChannels", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ToggleMute(bool a0, ::pha::game::VivoxChannelType a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleMute", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppObject* ToggleMutedelay(bool a0, ::pha::game::VivoxChannelType a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleMutedelay", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
-    void SetupLocalParticipant(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupLocalParticipant", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetVolume(float a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetVolume", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppObject* GetPlayerVoiceAudioSource() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerVoiceAudioSource", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
     }
     void SetupGlobalParticipant(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetupGlobalParticipant", 1);
@@ -192,12 +135,54 @@ struct PlayerAudio : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    Il2CppObject* GetPlayerVoiceAudioSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerVoiceAudioSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float GetPlayerVoiceAmplitude() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerVoiceAmplitude", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void ToggleMuteAllChannels(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleMuteAllChannels", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsSpeaking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSpeaking", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     void RemoveParticipant(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("RemoveParticipant", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void ToggleMute(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleMute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsTalkingLoudly(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTalkingLoudly", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
     }
     Il2CppObject* get_CurrentPlayerSnapshot() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentPlayerSnapshot", 0);
@@ -206,38 +191,44 @@ struct PlayerAudio : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_CurrentPlayerSnapshot(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_CurrentPlayerSnapshot", 1);
+    void SetupLocalParticipant(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupLocalParticipant", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0xc1[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayerAudio, player) == 0x20, "PlayerAudio.player");
-static_assert(offsetof(PlayerAudio, walkieTalkie) == 0x28, "PlayerAudio.walkieTalkie");
-static_assert(offsetof(PlayerAudio, voiceVolume) == 0x30, "PlayerAudio.voiceVolume");
-static_assert(offsetof(PlayerAudio, keysAudioSource) == 0x38, "PlayerAudio.keysAudioSource");
-static_assert(offsetof(PlayerAudio, deathAudioSource) == 0x40, "PlayerAudio.deathAudioSource");
-static_assert(offsetof(PlayerAudio, chokingAudioSource) == 0x48, "PlayerAudio.chokingAudioSource");
-static_assert(offsetof(PlayerAudio, heartBeatAudioSource) == 0x50, "PlayerAudio.heartBeatAudioSource");
-static_assert(offsetof(PlayerAudio, sanityPillsAudioSource) == 0x58, "PlayerAudio.sanityPillsAudioSource");
-static_assert(offsetof(PlayerAudio, outOfBreathSource) == 0x60, "PlayerAudio.outOfBreathSource");
-static_assert(offsetof(PlayerAudio, voiceOcclusion) == 0x68, "PlayerAudio.voiceOcclusion");
-static_assert(offsetof(PlayerAudio, masterAudio) == 0x70, "PlayerAudio.masterAudio");
-static_assert(offsetof(PlayerAudio, localParticipant) == 0x78, "PlayerAudio.localParticipant");
-static_assert(offsetof(PlayerAudio, globalParticipant) == 0x80, "PlayerAudio.globalParticipant");
-static_assert(offsetof(PlayerAudio, highestVolume) == 0x88, "PlayerAudio.highestVolume");
-static_assert(offsetof(PlayerAudio, volumeTimer) == 0x8c, "PlayerAudio.volumeTimer");
-static_assert(offsetof(PlayerAudio, vrVoice) == 0x90, "PlayerAudio.vrVoice");
-static_assert(offsetof(PlayerAudio, pcVoice) == 0x98, "PlayerAudio.pcVoice");
-static_assert(offsetof(PlayerAudio, isTalkingForVoiceRecognition) == 0xa0, "PlayerAudio.isTalkingForVoiceRecognition");
+static_assert(offsetof(PlayerAudio, playerCharacterAnimations) == 0x28, "PlayerAudio.playerCharacterAnimations");
+static_assert(offsetof(PlayerAudio, walkieTalkie) == 0x30, "PlayerAudio.walkieTalkie");
+static_assert(offsetof(PlayerAudio, voiceVolume) == 0x38, "PlayerAudio.voiceVolume");
+static_assert(offsetof(PlayerAudio, keysAudioSource) == 0x40, "PlayerAudio.keysAudioSource");
+static_assert(offsetof(PlayerAudio, deathAudioSource) == 0x48, "PlayerAudio.deathAudioSource");
+static_assert(offsetof(PlayerAudio, chokingAudioSource) == 0x50, "PlayerAudio.chokingAudioSource");
+static_assert(offsetof(PlayerAudio, heartBeatAudioSource) == 0x58, "PlayerAudio.heartBeatAudioSource");
+static_assert(offsetof(PlayerAudio, sanityPillsAudioSource) == 0x60, "PlayerAudio.sanityPillsAudioSource");
+static_assert(offsetof(PlayerAudio, outOfBreathSource) == 0x68, "PlayerAudio.outOfBreathSource");
+static_assert(offsetof(PlayerAudio, voiceOcclusion) == 0x70, "PlayerAudio.voiceOcclusion");
+static_assert(offsetof(PlayerAudio, masterAudio) == 0x78, "PlayerAudio.masterAudio");
+static_assert(offsetof(PlayerAudio, field_80) == 0x80, "PlayerAudio.field_80");
+static_assert(offsetof(PlayerAudio, field_88) == 0x88, "PlayerAudio.field_88");
+static_assert(offsetof(PlayerAudio, field_90) == 0x90, "PlayerAudio.field_90");
+static_assert(offsetof(PlayerAudio, field_94) == 0x94, "PlayerAudio.field_94");
+static_assert(offsetof(PlayerAudio, field_98) == 0x98, "PlayerAudio.field_98");
+static_assert(offsetof(PlayerAudio, field_a0) == 0xa0, "PlayerAudio.field_a0");
 static_assert(offsetof(PlayerAudio, unityPlayerID) == 0xa8, "PlayerAudio.unityPlayerID");
 static_assert(offsetof(PlayerAudio, currentPlayerSnapshot) == 0xb0, "PlayerAudio.currentPlayerSnapshot");
-static_assert(offsetof(PlayerAudio, microphoneHandler) == 0xb8, "PlayerAudio.microphoneHandler");
-static_assert(offsetof(PlayerAudio, isUsingMicrophoneHandler) == 0xc0, "PlayerAudio.isUsingMicrophoneHandler");
-static_assert(sizeof(PlayerAudio) == 0xc8, "sizeof(PlayerAudio)");
+static_assert(offsetof(PlayerAudio, field_b8) == 0xb8, "PlayerAudio.field_b8");
+static_assert(offsetof(PlayerAudio, field_c0) == 0xc0, "PlayerAudio.field_c0");
+static_assert(offsetof(PlayerAudio, field_c4) == 0xc4, "PlayerAudio.field_c4");
+static_assert(offsetof(PlayerAudio, TransitionToCrouchClip) == 0xc8, "PlayerAudio.TransitionToCrouchClip");
+static_assert(offsetof(PlayerAudio, TransitionToStandingClip) == 0xd0, "PlayerAudio.TransitionToStandingClip");
+static_assert(offsetof(PlayerAudio, TransitionToRunClip) == 0xd8, "PlayerAudio.TransitionToRunClip");
+static_assert(offsetof(PlayerAudio, TransitionToWalkClip) == 0xe0, "PlayerAudio.TransitionToWalkClip");
+static_assert(offsetof(PlayerAudio, HangedManDeathClips) == 0xe8, "PlayerAudio.HangedManDeathClips");
+static_assert(offsetof(PlayerAudio, SnappedNeckDeathClips) == 0xf0, "PlayerAudio.SnappedNeckDeathClips");
 
 }  // namespace pha::game

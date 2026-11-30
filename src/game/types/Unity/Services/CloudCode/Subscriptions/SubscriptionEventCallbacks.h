@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,129 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_EventConnectionState_;
-struct System_Action_IMessageReceivedEvent_;
-struct System_Action_byte___;
-struct System_Action_string_;
-
-struct alignas(8) Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_IMessageReceivedEvent_* MessageReceived;  // 0x10
-    ::pha::game::System_Action_byte___* MessageBytesReceived;  // 0x18
-    ::pha::game::System_Action_EventConnectionState_* ConnectionStateChanged;  // 0x20
-    ::pha::game::System_Action* Kicked;  // 0x28
-    ::pha::game::System_Action_string_* Error;  // 0x30
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* MessageReceived;  // 0x10
+    Il2CppObject* MessageBytesReceived;  // 0x18
+    Il2CppObject* ConnectionStateChanged;  // 0x20
+    Il2CppObject* Kicked;  // 0x28
+    Il2CppObject* Error;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Subscriptions.SubscriptionEventCallbacks");
+        return klass;
+    }
+    void add_MessageReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_MessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_MessageReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_MessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_MessageBytesReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_MessageBytesReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_MessageBytesReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_MessageBytesReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_ConnectionStateChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_ConnectionStateChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_ConnectionStateChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_ConnectionStateChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_Kicked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_Kicked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_Kicked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_Kicked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_Error(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_Error", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_Error(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_Error", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeMessageReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeMessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeMessageBytesReceived(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeMessageBytesReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeEventConnectionStateChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeEventConnectionStateChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeEventKicked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeEventKicked", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InvokeEventError(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeEventError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks) == 0x38, "sizeof(Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks)");
+static_assert(offsetof(Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks, MessageReceived) == 0x10, "Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks.MessageReceived");
+static_assert(offsetof(Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks, MessageBytesReceived) == 0x18, "Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks.MessageBytesReceived");
+static_assert(offsetof(Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks, ConnectionStateChanged) == 0x20, "Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks.ConnectionStateChanged");
+static_assert(offsetof(Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks, Kicked) == 0x28, "Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks.Kicked");
+static_assert(offsetof(Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks, Error) == 0x30, "Unity_Services_CloudCode_Subscriptions_SubscriptionEventCallbacks.Error");
 
 }  // namespace pha::game

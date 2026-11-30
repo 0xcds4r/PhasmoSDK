@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_EncoderNLS;
-
-struct alignas(8) System_Text_EncoderFallbackBuffer : ::pha::il2cpp::Il2CppObject {
-    void* charStart;  // 0x10
-    void* charEnd;  // 0x18
-    ::pha::game::System_Text_EncoderNLS* encoder;  // 0x20
+#pragma pack(push, 1)
+struct System_Text_EncoderFallbackBuffer : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* encoder;  // 0x20
     bool setEncoder;  // 0x28
     bool bUsedEncoder;  // 0x29
     bool bFallingBack;  // 0x2a
     uint8_t _pad_0x2b[0x1];
     int32_t iRecursionCount;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.EncoderFallbackBuffer");
+        return klass;
+    }
+    bool Fallback(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fallback", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Fallback(char16_t a0, char16_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fallback", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    char16_t GetNextChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    bool MovePrevious() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MovePrevious", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_Remaining() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Remaining", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InternalReset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalReset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InternalInitialize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalInitialize", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    char16_t InternalGetNextChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetNextChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    bool InternalFallback(char16_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalFallback", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void ThrowLastCharRecursive(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowLastCharRecursive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_EncoderFallbackBuffer) == 0x30, "sizeof(System_Text_EncoderFallbackBuffer)");
+static_assert(offsetof(System_Text_EncoderFallbackBuffer, encoder) == 0x20, "System_Text_EncoderFallbackBuffer.encoder");
+static_assert(offsetof(System_Text_EncoderFallbackBuffer, setEncoder) == 0x28, "System_Text_EncoderFallbackBuffer.setEncoder");
+static_assert(offsetof(System_Text_EncoderFallbackBuffer, bUsedEncoder) == 0x29, "System_Text_EncoderFallbackBuffer.bUsedEncoder");
+static_assert(offsetof(System_Text_EncoderFallbackBuffer, bFallingBack) == 0x2a, "System_Text_EncoderFallbackBuffer.bFallingBack");
+static_assert(offsetof(System_Text_EncoderFallbackBuffer, iRecursionCount) == 0x2c, "System_Text_EncoderFallbackBuffer.iRecursionCount");
 
 }  // namespace pha::game

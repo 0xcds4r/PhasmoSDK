@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_Interpreter_Instruction : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_Instruction : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.Instruction");
+        return klass;
+    }
+    int32_t get_ConsumedStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConsumedStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ProducedStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProducedStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ConsumedContinuations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConsumedContinuations", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ProducedContinuations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProducedContinuations", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_StackBalance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StackBalance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ContinuationsBalance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContinuationsBalance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Run(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppString* get_InstructionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InstructionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToDebugString(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDebugString", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3);
+    }
+    static void NullCheck(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NullCheck", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_Instruction) == 0x10, "sizeof(System_Linq_Expressions_Interpreter_Instruction)");
+
 
 }  // namespace pha::game

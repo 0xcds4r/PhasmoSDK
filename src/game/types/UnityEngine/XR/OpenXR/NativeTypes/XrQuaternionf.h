@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_XR_OpenXR_NativeTypes_XrQuaternionf {
     float X;  // 0x0
     float Y;  // 0x4
     float Z;  // 0x8
     float W;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.NativeTypes.XrQuaternionf");
+        return klass;
+    }
+    static Il2CppObject* FromSessionSpaceCoordinates(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromSessionSpaceCoordinates", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* FromSessionSpaceCoordinates(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromSessionSpaceCoordinates", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* AsQuaternion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsQuaternion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ToSessionSpaceQuaternion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToSessionSpaceQuaternion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_NativeTypes_XrQuaternionf) == 0x10, "sizeof(UnityEngine_XR_OpenXR_NativeTypes_XrQuaternionf)");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrQuaternionf, X) == 0x0, "UnityEngine_XR_OpenXR_NativeTypes_XrQuaternionf.X");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrQuaternionf, Y) == 0x4, "UnityEngine_XR_OpenXR_NativeTypes_XrQuaternionf.Y");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrQuaternionf, Z) == 0x8, "UnityEngine_XR_OpenXR_NativeTypes_XrQuaternionf.Z");
+static_assert(offsetof(UnityEngine_XR_OpenXR_NativeTypes_XrQuaternionf, W) == 0xc, "UnityEngine_XR_OpenXR_NativeTypes_XrQuaternionf.W");
 
 }  // namespace pha::game

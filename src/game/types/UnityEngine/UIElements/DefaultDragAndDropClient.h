@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IEnumerable_Object_;
-struct System_Collections_Hashtable;
-struct UnityEngine_UIElements_Label;
-
-struct alignas(8) UnityEngine_UIElements_DefaultDragAndDropClient : ::pha::game::UnityEngine_UIElements_DragAndDropData {
-    ::pha::game::System_Collections_Hashtable* m_GenericData;  // 0x10
-    ::pha::game::UnityEngine_UIElements_Label* m_DraggedInfoLabel;  // 0x18
-    int32_t m_VisualMode;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Collections_Generic_IEnumerable_Object_* m_UnityObjectReferences;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_DefaultDragAndDropClient : ::pha::game::UnityEngine_UIElements_DragAndDropData {
+    Il2CppObject* m_GenericData;  // 0x18
+    Il2CppObject* m_DraggedInfoLabel;  // 0x20
+    Il2CppObject* m_VisualMode;  // 0x28
+    Il2CppObject* m_UnityObjectReferences;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.DefaultDragAndDropClient");
+        return klass;
+    }
+    Il2CppObject* get_source() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_source", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetGenericData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void StartDrag(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartDrag", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AcceptDrag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcceptDrag", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetVisualMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVisualMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DragCleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DragCleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_DefaultDragAndDropClient) == 0x30, "sizeof(UnityEngine_UIElements_DefaultDragAndDropClient)");
+static_assert(offsetof(UnityEngine_UIElements_DefaultDragAndDropClient, m_GenericData) == 0x18, "UnityEngine_UIElements_DefaultDragAndDropClient.m_GenericData");
+static_assert(offsetof(UnityEngine_UIElements_DefaultDragAndDropClient, m_DraggedInfoLabel) == 0x20, "UnityEngine_UIElements_DefaultDragAndDropClient.m_DraggedInfoLabel");
+static_assert(offsetof(UnityEngine_UIElements_DefaultDragAndDropClient, m_VisualMode) == 0x28, "UnityEngine_UIElements_DefaultDragAndDropClient.m_VisualMode");
+static_assert(offsetof(UnityEngine_UIElements_DefaultDragAndDropClient, m_UnityObjectReferences) == 0x30, "UnityEngine_UIElements_DefaultDragAndDropClient.m_UnityObjectReferences");
 
 }  // namespace pha::game

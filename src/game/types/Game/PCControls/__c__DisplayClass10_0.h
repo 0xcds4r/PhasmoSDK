@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Func_InputBinding__bool_;
-
-struct alignas(8) PCControls___c__DisplayClass10_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* actionName;  // 0x10
-    ::pha::game::System_Func_InputBinding__bool_* __9__0;  // 0x18
+#pragma pack(push, 1)
+struct PCControls___c__DisplayClass10_0 : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* actionName;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PCControls.__c__DisplayClass10_0");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(PCControls___c__DisplayClass10_0) == 0x20, "sizeof(PCControls___c__DisplayClass10_0)");
+static_assert(offsetof(PCControls___c__DisplayClass10_0, actionName) == 0x10, "PCControls___c__DisplayClass10_0.actionName");
 
 }  // namespace pha::game

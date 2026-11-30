@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Playables/Playable.h"
 #include "game/types/UnityEngine/Timeline/RuntimeElement.h"
 
 namespace pha::game {
@@ -30,10 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Timeline_InfiniteRuntimeClip : ::pha::game::UnityEngine_Timeline_RuntimeElement {
-    ::pha::game::UnityEngine_Playables_Playable m_Playable;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_InfiniteRuntimeClip : ::pha::game::UnityEngine_Timeline_RuntimeElement {
+    Il2CppObject* m_Playable;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.InfiniteRuntimeClip");
+        return klass;
+    }
+    int64_t get_intervalStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intervalStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_intervalEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intervalEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_enable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EvaluateAt(double a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateAt", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DisableAt(double a0, double a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableAt", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_InfiniteRuntimeClip) == 0x28, "sizeof(UnityEngine_Timeline_InfiniteRuntimeClip)");
+static_assert(offsetof(UnityEngine_Timeline_InfiniteRuntimeClip, m_Playable) == 0x18, "UnityEngine_Timeline_InfiniteRuntimeClip.m_Playable");
 
 }  // namespace pha::game

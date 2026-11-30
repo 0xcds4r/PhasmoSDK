@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,54 +28,205 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_MemoryStream;
-struct System_IO_Stream;
-struct System_Net_EndPointListener;
-struct System_Net_HttpListener;
-struct System_Net_HttpListenerContext;
-struct System_Net_IPEndPoint;
-struct System_Net_ListenerPrefix;
-struct System_Net_RequestStream;
-struct System_Net_ResponseStream;
-struct System_Net_Security_SslStream;
-struct System_Net_Sockets_Socket;
-struct System_Security_Cryptography_X509Certificates_X509Certificate;
-struct System_Security_Cryptography_X509Certificates_X509Certificate2;
-struct System_Text_StringBuilder;
-struct System_Threading_Timer;
+struct Stream;
 
-struct alignas(8) System_Net_HttpConnection : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_Sockets_Socket* sock;  // 0x10
-    ::pha::game::System_IO_Stream* stream;  // 0x18
-    ::pha::game::System_Net_EndPointListener* epl;  // 0x20
-    ::pha::game::System_IO_MemoryStream* ms;  // 0x28
-    Il2CppArray<uint8_t>* buffer;  // 0x30
-    ::pha::game::System_Net_HttpListenerContext* context;  // 0x38
-    ::pha::game::System_Text_StringBuilder* current_line;  // 0x40
-    ::pha::game::System_Net_ListenerPrefix* prefix;  // 0x48
-    ::pha::game::System_Net_RequestStream* i_stream;  // 0x50
-    ::pha::game::System_Net_ResponseStream* o_stream;  // 0x58
+#pragma pack(push, 1)
+struct System_Net_HttpConnection : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* sock;  // 0x10
+    ::pha::game::Stream* stream;  // 0x18
+    Il2CppObject* epl;  // 0x20
+    Il2CppObject* ms;  // 0x28
+    uint8_t buffer;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    Il2CppObject* context;  // 0x38
+    Il2CppObject* current_line;  // 0x40
+    Il2CppObject* prefix;  // 0x48
+    Il2CppObject* i_stream;  // 0x50
+    Il2CppObject* o_stream;  // 0x58
     bool chunked;  // 0x60
     uint8_t _pad_0x61[0x3];
     int32_t reuses;  // 0x64
     bool context_bound;  // 0x68
     bool secure;  // 0x69
     uint8_t _pad_0x6a[0x6];
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate* cert;  // 0x70
+    Il2CppObject* cert;  // 0x70
     int32_t s_timeout;  // 0x78
     uint8_t _pad_0x7c[0x4];
-    ::pha::game::System_Threading_Timer* timer;  // 0x80
-    ::pha::game::System_Net_IPEndPoint* local_ep;  // 0x88
-    ::pha::game::System_Net_HttpListener* last_listener;  // 0x90
-    Il2CppArray<int32_t>* client_cert_errors;  // 0x98
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2* client_cert;  // 0xa0
-    ::pha::game::System_Net_Security_SslStream* ssl_stream;  // 0xa8
-    int32_t input_state;  // 0xb0
-    int32_t line_state;  // 0xb4
+    Il2CppObject* timer;  // 0x80
+    Il2CppObject* local_ep;  // 0x88
+    Il2CppObject* last_listener;  // 0x90
+    int32_t client_cert_errors;  // 0x98
+    uint8_t _pad_0x9c[0x4];
+    Il2CppObject* client_cert;  // 0xa0
+    Il2CppObject* ssl_stream;  // 0xa8
+    ::pha::game::HttpConnection_InputState input_state;  // 0xb0
+    ::pha::game::HttpConnection_LineState line_state;  // 0xb4
     int32_t position;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.HttpConnection");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_Reuses() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Reuses", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_LocalEndPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalEndPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsSecure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSecure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Prefix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Prefix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTimeout(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTimeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BeginReadRequest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginReadRequest", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetRequestStream(bool a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequestStream", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetResponseStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void OnRead(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRead", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void OnReadInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnReadInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveConnection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveConnection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ProcessInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessInput", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* ReadLine(uint8_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadLine", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3);
+    }
+    void SendError(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendError", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SendError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendError", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Unbind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unbind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CloseSocket() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseSocket", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Close(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0xbc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_HttpConnection) == 0xc0, "sizeof(System_Net_HttpConnection)");
+static_assert(offsetof(System_Net_HttpConnection, sock) == 0x10, "System_Net_HttpConnection.sock");
+static_assert(offsetof(System_Net_HttpConnection, stream) == 0x18, "System_Net_HttpConnection.stream");
+static_assert(offsetof(System_Net_HttpConnection, epl) == 0x20, "System_Net_HttpConnection.epl");
+static_assert(offsetof(System_Net_HttpConnection, ms) == 0x28, "System_Net_HttpConnection.ms");
+static_assert(offsetof(System_Net_HttpConnection, buffer) == 0x30, "System_Net_HttpConnection.buffer");
+static_assert(offsetof(System_Net_HttpConnection, context) == 0x38, "System_Net_HttpConnection.context");
+static_assert(offsetof(System_Net_HttpConnection, current_line) == 0x40, "System_Net_HttpConnection.current_line");
+static_assert(offsetof(System_Net_HttpConnection, prefix) == 0x48, "System_Net_HttpConnection.prefix");
+static_assert(offsetof(System_Net_HttpConnection, i_stream) == 0x50, "System_Net_HttpConnection.i_stream");
+static_assert(offsetof(System_Net_HttpConnection, o_stream) == 0x58, "System_Net_HttpConnection.o_stream");
+static_assert(offsetof(System_Net_HttpConnection, chunked) == 0x60, "System_Net_HttpConnection.chunked");
+static_assert(offsetof(System_Net_HttpConnection, reuses) == 0x64, "System_Net_HttpConnection.reuses");
+static_assert(offsetof(System_Net_HttpConnection, context_bound) == 0x68, "System_Net_HttpConnection.context_bound");
+static_assert(offsetof(System_Net_HttpConnection, secure) == 0x69, "System_Net_HttpConnection.secure");
+static_assert(offsetof(System_Net_HttpConnection, cert) == 0x70, "System_Net_HttpConnection.cert");
+static_assert(offsetof(System_Net_HttpConnection, s_timeout) == 0x78, "System_Net_HttpConnection.s_timeout");
+static_assert(offsetof(System_Net_HttpConnection, timer) == 0x80, "System_Net_HttpConnection.timer");
+static_assert(offsetof(System_Net_HttpConnection, local_ep) == 0x88, "System_Net_HttpConnection.local_ep");
+static_assert(offsetof(System_Net_HttpConnection, last_listener) == 0x90, "System_Net_HttpConnection.last_listener");
+static_assert(offsetof(System_Net_HttpConnection, client_cert_errors) == 0x98, "System_Net_HttpConnection.client_cert_errors");
+static_assert(offsetof(System_Net_HttpConnection, client_cert) == 0xa0, "System_Net_HttpConnection.client_cert");
+static_assert(offsetof(System_Net_HttpConnection, ssl_stream) == 0xa8, "System_Net_HttpConnection.ssl_stream");
+static_assert(offsetof(System_Net_HttpConnection, input_state) == 0xb0, "System_Net_HttpConnection.input_state");
+static_assert(offsetof(System_Net_HttpConnection, line_state) == 0xb4, "System_Net_HttpConnection.line_state");
+static_assert(offsetof(System_Net_HttpConnection, position) == 0xb8, "System_Net_HttpConnection.position");
 
 }  // namespace pha::game

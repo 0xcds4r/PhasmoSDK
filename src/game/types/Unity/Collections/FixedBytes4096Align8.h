@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/FixedBytes16Align8.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,265 +28,781 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Collections_FixedBytes4096Align8 {
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0000;  // 0x0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0016;  // 0x10
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0032;  // 0x20
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0048;  // 0x30
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0064;  // 0x40
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0080;  // 0x50
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0096;  // 0x60
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0112;  // 0x70
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0128;  // 0x80
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0144;  // 0x90
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0160;  // 0xa0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0176;  // 0xb0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0192;  // 0xc0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0208;  // 0xd0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0224;  // 0xe0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0240;  // 0xf0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0256;  // 0x100
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0272;  // 0x110
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0288;  // 0x120
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0304;  // 0x130
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0320;  // 0x140
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0336;  // 0x150
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0352;  // 0x160
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0368;  // 0x170
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0384;  // 0x180
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0400;  // 0x190
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0416;  // 0x1a0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0432;  // 0x1b0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0448;  // 0x1c0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0464;  // 0x1d0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0480;  // 0x1e0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0496;  // 0x1f0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0512;  // 0x200
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0528;  // 0x210
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0544;  // 0x220
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0560;  // 0x230
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0576;  // 0x240
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0592;  // 0x250
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0608;  // 0x260
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0624;  // 0x270
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0640;  // 0x280
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0656;  // 0x290
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0672;  // 0x2a0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0688;  // 0x2b0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0704;  // 0x2c0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0720;  // 0x2d0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0736;  // 0x2e0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0752;  // 0x2f0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0768;  // 0x300
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0784;  // 0x310
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0800;  // 0x320
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0816;  // 0x330
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0832;  // 0x340
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0848;  // 0x350
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0864;  // 0x360
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0880;  // 0x370
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0896;  // 0x380
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0912;  // 0x390
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0928;  // 0x3a0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0944;  // 0x3b0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0960;  // 0x3c0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0976;  // 0x3d0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0992;  // 0x3e0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1008;  // 0x3f0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1024;  // 0x400
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1040;  // 0x410
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1056;  // 0x420
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1072;  // 0x430
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1088;  // 0x440
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1104;  // 0x450
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1120;  // 0x460
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1136;  // 0x470
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1152;  // 0x480
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1168;  // 0x490
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1184;  // 0x4a0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1200;  // 0x4b0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1216;  // 0x4c0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1232;  // 0x4d0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1248;  // 0x4e0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1264;  // 0x4f0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1280;  // 0x500
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1296;  // 0x510
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1312;  // 0x520
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1328;  // 0x530
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1344;  // 0x540
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1360;  // 0x550
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1376;  // 0x560
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1392;  // 0x570
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1408;  // 0x580
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1424;  // 0x590
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1440;  // 0x5a0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1456;  // 0x5b0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1472;  // 0x5c0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1488;  // 0x5d0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1504;  // 0x5e0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1520;  // 0x5f0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1536;  // 0x600
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1552;  // 0x610
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1568;  // 0x620
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1584;  // 0x630
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1600;  // 0x640
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1616;  // 0x650
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1632;  // 0x660
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1648;  // 0x670
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1664;  // 0x680
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1680;  // 0x690
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1696;  // 0x6a0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1712;  // 0x6b0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1728;  // 0x6c0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1744;  // 0x6d0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1760;  // 0x6e0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1776;  // 0x6f0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1792;  // 0x700
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1808;  // 0x710
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1824;  // 0x720
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1840;  // 0x730
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1856;  // 0x740
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1872;  // 0x750
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1888;  // 0x760
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1904;  // 0x770
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1920;  // 0x780
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1936;  // 0x790
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1952;  // 0x7a0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1968;  // 0x7b0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset1984;  // 0x7c0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2000;  // 0x7d0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2016;  // 0x7e0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2032;  // 0x7f0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2048;  // 0x800
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2064;  // 0x810
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2080;  // 0x820
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2096;  // 0x830
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2112;  // 0x840
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2128;  // 0x850
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2144;  // 0x860
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2160;  // 0x870
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2176;  // 0x880
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2192;  // 0x890
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2208;  // 0x8a0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2224;  // 0x8b0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2240;  // 0x8c0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2256;  // 0x8d0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2272;  // 0x8e0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2288;  // 0x8f0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2304;  // 0x900
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2320;  // 0x910
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2336;  // 0x920
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2352;  // 0x930
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2368;  // 0x940
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2384;  // 0x950
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2400;  // 0x960
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2416;  // 0x970
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2432;  // 0x980
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2448;  // 0x990
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2464;  // 0x9a0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2480;  // 0x9b0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2496;  // 0x9c0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2512;  // 0x9d0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2528;  // 0x9e0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2544;  // 0x9f0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2560;  // 0xa00
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2576;  // 0xa10
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2592;  // 0xa20
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2608;  // 0xa30
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2624;  // 0xa40
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2640;  // 0xa50
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2656;  // 0xa60
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2672;  // 0xa70
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2688;  // 0xa80
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2704;  // 0xa90
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2720;  // 0xaa0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2736;  // 0xab0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2752;  // 0xac0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2768;  // 0xad0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2784;  // 0xae0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2800;  // 0xaf0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2816;  // 0xb00
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2832;  // 0xb10
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2848;  // 0xb20
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2864;  // 0xb30
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2880;  // 0xb40
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2896;  // 0xb50
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2912;  // 0xb60
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2928;  // 0xb70
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2944;  // 0xb80
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2960;  // 0xb90
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2976;  // 0xba0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset2992;  // 0xbb0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3008;  // 0xbc0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3024;  // 0xbd0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3040;  // 0xbe0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3056;  // 0xbf0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3072;  // 0xc00
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3088;  // 0xc10
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3104;  // 0xc20
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3120;  // 0xc30
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3136;  // 0xc40
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3152;  // 0xc50
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3168;  // 0xc60
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3184;  // 0xc70
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3200;  // 0xc80
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3216;  // 0xc90
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3232;  // 0xca0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3248;  // 0xcb0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3264;  // 0xcc0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3280;  // 0xcd0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3296;  // 0xce0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3312;  // 0xcf0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3328;  // 0xd00
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3344;  // 0xd10
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3360;  // 0xd20
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3376;  // 0xd30
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3392;  // 0xd40
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3408;  // 0xd50
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3424;  // 0xd60
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3440;  // 0xd70
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3456;  // 0xd80
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3472;  // 0xd90
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3488;  // 0xda0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3504;  // 0xdb0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3520;  // 0xdc0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3536;  // 0xdd0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3552;  // 0xde0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3568;  // 0xdf0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3584;  // 0xe00
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3600;  // 0xe10
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3616;  // 0xe20
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3632;  // 0xe30
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3648;  // 0xe40
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3664;  // 0xe50
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3680;  // 0xe60
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3696;  // 0xe70
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3712;  // 0xe80
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3728;  // 0xe90
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3744;  // 0xea0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3760;  // 0xeb0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3776;  // 0xec0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3792;  // 0xed0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3808;  // 0xee0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3824;  // 0xef0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3840;  // 0xf00
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3856;  // 0xf10
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3872;  // 0xf20
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3888;  // 0xf30
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3904;  // 0xf40
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3920;  // 0xf50
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3936;  // 0xf60
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3952;  // 0xf70
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3968;  // 0xf80
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset3984;  // 0xf90
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset4000;  // 0xfa0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset4016;  // 0xfb0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset4032;  // 0xfc0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset4048;  // 0xfd0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset4064;  // 0xfe0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset4080;  // 0xff0
+    Il2CppObject* offset0000;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* offset0016;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* offset0032;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* offset0048;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* offset0064;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* offset0080;  // 0x50
+    uint8_t _pad_0x58[0x8];
+    Il2CppObject* offset0096;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    Il2CppObject* offset0112;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    Il2CppObject* offset0128;  // 0x80
+    uint8_t _pad_0x88[0x8];
+    Il2CppObject* offset0144;  // 0x90
+    uint8_t _pad_0x98[0x8];
+    Il2CppObject* offset0160;  // 0xa0
+    uint8_t _pad_0xa8[0x8];
+    Il2CppObject* offset0176;  // 0xb0
+    uint8_t _pad_0xb8[0x8];
+    Il2CppObject* offset0192;  // 0xc0
+    uint8_t _pad_0xc8[0x8];
+    Il2CppObject* offset0208;  // 0xd0
+    uint8_t _pad_0xd8[0x8];
+    Il2CppObject* offset0224;  // 0xe0
+    uint8_t _pad_0xe8[0x8];
+    Il2CppObject* offset0240;  // 0xf0
+    uint8_t _pad_0xf8[0x8];
+    Il2CppObject* offset0256;  // 0x100
+    uint8_t _pad_0x108[0x8];
+    Il2CppObject* offset0272;  // 0x110
+    uint8_t _pad_0x118[0x8];
+    Il2CppObject* offset0288;  // 0x120
+    uint8_t _pad_0x128[0x8];
+    Il2CppObject* offset0304;  // 0x130
+    uint8_t _pad_0x138[0x8];
+    Il2CppObject* offset0320;  // 0x140
+    uint8_t _pad_0x148[0x8];
+    Il2CppObject* offset0336;  // 0x150
+    uint8_t _pad_0x158[0x8];
+    Il2CppObject* offset0352;  // 0x160
+    uint8_t _pad_0x168[0x8];
+    Il2CppObject* offset0368;  // 0x170
+    uint8_t _pad_0x178[0x8];
+    Il2CppObject* offset0384;  // 0x180
+    uint8_t _pad_0x188[0x8];
+    Il2CppObject* offset0400;  // 0x190
+    uint8_t _pad_0x198[0x8];
+    Il2CppObject* offset0416;  // 0x1a0
+    uint8_t _pad_0x1a8[0x8];
+    Il2CppObject* offset0432;  // 0x1b0
+    uint8_t _pad_0x1b8[0x8];
+    Il2CppObject* offset0448;  // 0x1c0
+    uint8_t _pad_0x1c8[0x8];
+    Il2CppObject* offset0464;  // 0x1d0
+    uint8_t _pad_0x1d8[0x8];
+    Il2CppObject* offset0480;  // 0x1e0
+    uint8_t _pad_0x1e8[0x8];
+    Il2CppObject* offset0496;  // 0x1f0
+    uint8_t _pad_0x1f8[0x8];
+    Il2CppObject* offset0512;  // 0x200
+    uint8_t _pad_0x208[0x8];
+    Il2CppObject* offset0528;  // 0x210
+    uint8_t _pad_0x218[0x8];
+    Il2CppObject* offset0544;  // 0x220
+    uint8_t _pad_0x228[0x8];
+    Il2CppObject* offset0560;  // 0x230
+    uint8_t _pad_0x238[0x8];
+    Il2CppObject* offset0576;  // 0x240
+    uint8_t _pad_0x248[0x8];
+    Il2CppObject* offset0592;  // 0x250
+    uint8_t _pad_0x258[0x8];
+    Il2CppObject* offset0608;  // 0x260
+    uint8_t _pad_0x268[0x8];
+    Il2CppObject* offset0624;  // 0x270
+    uint8_t _pad_0x278[0x8];
+    Il2CppObject* offset0640;  // 0x280
+    uint8_t _pad_0x288[0x8];
+    Il2CppObject* offset0656;  // 0x290
+    uint8_t _pad_0x298[0x8];
+    Il2CppObject* offset0672;  // 0x2a0
+    uint8_t _pad_0x2a8[0x8];
+    Il2CppObject* offset0688;  // 0x2b0
+    uint8_t _pad_0x2b8[0x8];
+    Il2CppObject* offset0704;  // 0x2c0
+    uint8_t _pad_0x2c8[0x8];
+    Il2CppObject* offset0720;  // 0x2d0
+    uint8_t _pad_0x2d8[0x8];
+    Il2CppObject* offset0736;  // 0x2e0
+    uint8_t _pad_0x2e8[0x8];
+    Il2CppObject* offset0752;  // 0x2f0
+    uint8_t _pad_0x2f8[0x8];
+    Il2CppObject* offset0768;  // 0x300
+    uint8_t _pad_0x308[0x8];
+    Il2CppObject* offset0784;  // 0x310
+    uint8_t _pad_0x318[0x8];
+    Il2CppObject* offset0800;  // 0x320
+    uint8_t _pad_0x328[0x8];
+    Il2CppObject* offset0816;  // 0x330
+    uint8_t _pad_0x338[0x8];
+    Il2CppObject* offset0832;  // 0x340
+    uint8_t _pad_0x348[0x8];
+    Il2CppObject* offset0848;  // 0x350
+    uint8_t _pad_0x358[0x8];
+    Il2CppObject* offset0864;  // 0x360
+    uint8_t _pad_0x368[0x8];
+    Il2CppObject* offset0880;  // 0x370
+    uint8_t _pad_0x378[0x8];
+    Il2CppObject* offset0896;  // 0x380
+    uint8_t _pad_0x388[0x8];
+    Il2CppObject* offset0912;  // 0x390
+    uint8_t _pad_0x398[0x8];
+    Il2CppObject* offset0928;  // 0x3a0
+    uint8_t _pad_0x3a8[0x8];
+    Il2CppObject* offset0944;  // 0x3b0
+    uint8_t _pad_0x3b8[0x8];
+    Il2CppObject* offset0960;  // 0x3c0
+    uint8_t _pad_0x3c8[0x8];
+    Il2CppObject* offset0976;  // 0x3d0
+    uint8_t _pad_0x3d8[0x8];
+    Il2CppObject* offset0992;  // 0x3e0
+    uint8_t _pad_0x3e8[0x8];
+    Il2CppObject* offset1008;  // 0x3f0
+    uint8_t _pad_0x3f8[0x8];
+    Il2CppObject* offset1024;  // 0x400
+    uint8_t _pad_0x408[0x8];
+    Il2CppObject* offset1040;  // 0x410
+    uint8_t _pad_0x418[0x8];
+    Il2CppObject* offset1056;  // 0x420
+    uint8_t _pad_0x428[0x8];
+    Il2CppObject* offset1072;  // 0x430
+    uint8_t _pad_0x438[0x8];
+    Il2CppObject* offset1088;  // 0x440
+    uint8_t _pad_0x448[0x8];
+    Il2CppObject* offset1104;  // 0x450
+    uint8_t _pad_0x458[0x8];
+    Il2CppObject* offset1120;  // 0x460
+    uint8_t _pad_0x468[0x8];
+    Il2CppObject* offset1136;  // 0x470
+    uint8_t _pad_0x478[0x8];
+    Il2CppObject* offset1152;  // 0x480
+    uint8_t _pad_0x488[0x8];
+    Il2CppObject* offset1168;  // 0x490
+    uint8_t _pad_0x498[0x8];
+    Il2CppObject* offset1184;  // 0x4a0
+    uint8_t _pad_0x4a8[0x8];
+    Il2CppObject* offset1200;  // 0x4b0
+    uint8_t _pad_0x4b8[0x8];
+    Il2CppObject* offset1216;  // 0x4c0
+    uint8_t _pad_0x4c8[0x8];
+    Il2CppObject* offset1232;  // 0x4d0
+    uint8_t _pad_0x4d8[0x8];
+    Il2CppObject* offset1248;  // 0x4e0
+    uint8_t _pad_0x4e8[0x8];
+    Il2CppObject* offset1264;  // 0x4f0
+    uint8_t _pad_0x4f8[0x8];
+    Il2CppObject* offset1280;  // 0x500
+    uint8_t _pad_0x508[0x8];
+    Il2CppObject* offset1296;  // 0x510
+    uint8_t _pad_0x518[0x8];
+    Il2CppObject* offset1312;  // 0x520
+    uint8_t _pad_0x528[0x8];
+    Il2CppObject* offset1328;  // 0x530
+    uint8_t _pad_0x538[0x8];
+    Il2CppObject* offset1344;  // 0x540
+    uint8_t _pad_0x548[0x8];
+    Il2CppObject* offset1360;  // 0x550
+    uint8_t _pad_0x558[0x8];
+    Il2CppObject* offset1376;  // 0x560
+    uint8_t _pad_0x568[0x8];
+    Il2CppObject* offset1392;  // 0x570
+    uint8_t _pad_0x578[0x8];
+    Il2CppObject* offset1408;  // 0x580
+    uint8_t _pad_0x588[0x8];
+    Il2CppObject* offset1424;  // 0x590
+    uint8_t _pad_0x598[0x8];
+    Il2CppObject* offset1440;  // 0x5a0
+    uint8_t _pad_0x5a8[0x8];
+    Il2CppObject* offset1456;  // 0x5b0
+    uint8_t _pad_0x5b8[0x8];
+    Il2CppObject* offset1472;  // 0x5c0
+    uint8_t _pad_0x5c8[0x8];
+    Il2CppObject* offset1488;  // 0x5d0
+    uint8_t _pad_0x5d8[0x8];
+    Il2CppObject* offset1504;  // 0x5e0
+    uint8_t _pad_0x5e8[0x8];
+    Il2CppObject* offset1520;  // 0x5f0
+    uint8_t _pad_0x5f8[0x8];
+    Il2CppObject* offset1536;  // 0x600
+    uint8_t _pad_0x608[0x8];
+    Il2CppObject* offset1552;  // 0x610
+    uint8_t _pad_0x618[0x8];
+    Il2CppObject* offset1568;  // 0x620
+    uint8_t _pad_0x628[0x8];
+    Il2CppObject* offset1584;  // 0x630
+    uint8_t _pad_0x638[0x8];
+    Il2CppObject* offset1600;  // 0x640
+    uint8_t _pad_0x648[0x8];
+    Il2CppObject* offset1616;  // 0x650
+    uint8_t _pad_0x658[0x8];
+    Il2CppObject* offset1632;  // 0x660
+    uint8_t _pad_0x668[0x8];
+    Il2CppObject* offset1648;  // 0x670
+    uint8_t _pad_0x678[0x8];
+    Il2CppObject* offset1664;  // 0x680
+    uint8_t _pad_0x688[0x8];
+    Il2CppObject* offset1680;  // 0x690
+    uint8_t _pad_0x698[0x8];
+    Il2CppObject* offset1696;  // 0x6a0
+    uint8_t _pad_0x6a8[0x8];
+    Il2CppObject* offset1712;  // 0x6b0
+    uint8_t _pad_0x6b8[0x8];
+    Il2CppObject* offset1728;  // 0x6c0
+    uint8_t _pad_0x6c8[0x8];
+    Il2CppObject* offset1744;  // 0x6d0
+    uint8_t _pad_0x6d8[0x8];
+    Il2CppObject* offset1760;  // 0x6e0
+    uint8_t _pad_0x6e8[0x8];
+    Il2CppObject* offset1776;  // 0x6f0
+    uint8_t _pad_0x6f8[0x8];
+    Il2CppObject* offset1792;  // 0x700
+    uint8_t _pad_0x708[0x8];
+    Il2CppObject* offset1808;  // 0x710
+    uint8_t _pad_0x718[0x8];
+    Il2CppObject* offset1824;  // 0x720
+    uint8_t _pad_0x728[0x8];
+    Il2CppObject* offset1840;  // 0x730
+    uint8_t _pad_0x738[0x8];
+    Il2CppObject* offset1856;  // 0x740
+    uint8_t _pad_0x748[0x8];
+    Il2CppObject* offset1872;  // 0x750
+    uint8_t _pad_0x758[0x8];
+    Il2CppObject* offset1888;  // 0x760
+    uint8_t _pad_0x768[0x8];
+    Il2CppObject* offset1904;  // 0x770
+    uint8_t _pad_0x778[0x8];
+    Il2CppObject* offset1920;  // 0x780
+    uint8_t _pad_0x788[0x8];
+    Il2CppObject* offset1936;  // 0x790
+    uint8_t _pad_0x798[0x8];
+    Il2CppObject* offset1952;  // 0x7a0
+    uint8_t _pad_0x7a8[0x8];
+    Il2CppObject* offset1968;  // 0x7b0
+    uint8_t _pad_0x7b8[0x8];
+    Il2CppObject* offset1984;  // 0x7c0
+    uint8_t _pad_0x7c8[0x8];
+    Il2CppObject* offset2000;  // 0x7d0
+    uint8_t _pad_0x7d8[0x8];
+    Il2CppObject* offset2016;  // 0x7e0
+    uint8_t _pad_0x7e8[0x8];
+    Il2CppObject* offset2032;  // 0x7f0
+    uint8_t _pad_0x7f8[0x8];
+    Il2CppObject* offset2048;  // 0x800
+    uint8_t _pad_0x808[0x8];
+    Il2CppObject* offset2064;  // 0x810
+    uint8_t _pad_0x818[0x8];
+    Il2CppObject* offset2080;  // 0x820
+    uint8_t _pad_0x828[0x8];
+    Il2CppObject* offset2096;  // 0x830
+    uint8_t _pad_0x838[0x8];
+    Il2CppObject* offset2112;  // 0x840
+    uint8_t _pad_0x848[0x8];
+    Il2CppObject* offset2128;  // 0x850
+    uint8_t _pad_0x858[0x8];
+    Il2CppObject* offset2144;  // 0x860
+    uint8_t _pad_0x868[0x8];
+    Il2CppObject* offset2160;  // 0x870
+    uint8_t _pad_0x878[0x8];
+    Il2CppObject* offset2176;  // 0x880
+    uint8_t _pad_0x888[0x8];
+    Il2CppObject* offset2192;  // 0x890
+    uint8_t _pad_0x898[0x8];
+    Il2CppObject* offset2208;  // 0x8a0
+    uint8_t _pad_0x8a8[0x8];
+    Il2CppObject* offset2224;  // 0x8b0
+    uint8_t _pad_0x8b8[0x8];
+    Il2CppObject* offset2240;  // 0x8c0
+    uint8_t _pad_0x8c8[0x8];
+    Il2CppObject* offset2256;  // 0x8d0
+    uint8_t _pad_0x8d8[0x8];
+    Il2CppObject* offset2272;  // 0x8e0
+    uint8_t _pad_0x8e8[0x8];
+    Il2CppObject* offset2288;  // 0x8f0
+    uint8_t _pad_0x8f8[0x8];
+    Il2CppObject* offset2304;  // 0x900
+    uint8_t _pad_0x908[0x8];
+    Il2CppObject* offset2320;  // 0x910
+    uint8_t _pad_0x918[0x8];
+    Il2CppObject* offset2336;  // 0x920
+    uint8_t _pad_0x928[0x8];
+    Il2CppObject* offset2352;  // 0x930
+    uint8_t _pad_0x938[0x8];
+    Il2CppObject* offset2368;  // 0x940
+    uint8_t _pad_0x948[0x8];
+    Il2CppObject* offset2384;  // 0x950
+    uint8_t _pad_0x958[0x8];
+    Il2CppObject* offset2400;  // 0x960
+    uint8_t _pad_0x968[0x8];
+    Il2CppObject* offset2416;  // 0x970
+    uint8_t _pad_0x978[0x8];
+    Il2CppObject* offset2432;  // 0x980
+    uint8_t _pad_0x988[0x8];
+    Il2CppObject* offset2448;  // 0x990
+    uint8_t _pad_0x998[0x8];
+    Il2CppObject* offset2464;  // 0x9a0
+    uint8_t _pad_0x9a8[0x8];
+    Il2CppObject* offset2480;  // 0x9b0
+    uint8_t _pad_0x9b8[0x8];
+    Il2CppObject* offset2496;  // 0x9c0
+    uint8_t _pad_0x9c8[0x8];
+    Il2CppObject* offset2512;  // 0x9d0
+    uint8_t _pad_0x9d8[0x8];
+    Il2CppObject* offset2528;  // 0x9e0
+    uint8_t _pad_0x9e8[0x8];
+    Il2CppObject* offset2544;  // 0x9f0
+    uint8_t _pad_0x9f8[0x8];
+    Il2CppObject* offset2560;  // 0xa00
+    uint8_t _pad_0xa08[0x8];
+    Il2CppObject* offset2576;  // 0xa10
+    uint8_t _pad_0xa18[0x8];
+    Il2CppObject* offset2592;  // 0xa20
+    uint8_t _pad_0xa28[0x8];
+    Il2CppObject* offset2608;  // 0xa30
+    uint8_t _pad_0xa38[0x8];
+    Il2CppObject* offset2624;  // 0xa40
+    uint8_t _pad_0xa48[0x8];
+    Il2CppObject* offset2640;  // 0xa50
+    uint8_t _pad_0xa58[0x8];
+    Il2CppObject* offset2656;  // 0xa60
+    uint8_t _pad_0xa68[0x8];
+    Il2CppObject* offset2672;  // 0xa70
+    uint8_t _pad_0xa78[0x8];
+    Il2CppObject* offset2688;  // 0xa80
+    uint8_t _pad_0xa88[0x8];
+    Il2CppObject* offset2704;  // 0xa90
+    uint8_t _pad_0xa98[0x8];
+    Il2CppObject* offset2720;  // 0xaa0
+    uint8_t _pad_0xaa8[0x8];
+    Il2CppObject* offset2736;  // 0xab0
+    uint8_t _pad_0xab8[0x8];
+    Il2CppObject* offset2752;  // 0xac0
+    uint8_t _pad_0xac8[0x8];
+    Il2CppObject* offset2768;  // 0xad0
+    uint8_t _pad_0xad8[0x8];
+    Il2CppObject* offset2784;  // 0xae0
+    uint8_t _pad_0xae8[0x8];
+    Il2CppObject* offset2800;  // 0xaf0
+    uint8_t _pad_0xaf8[0x8];
+    Il2CppObject* offset2816;  // 0xb00
+    uint8_t _pad_0xb08[0x8];
+    Il2CppObject* offset2832;  // 0xb10
+    uint8_t _pad_0xb18[0x8];
+    Il2CppObject* offset2848;  // 0xb20
+    uint8_t _pad_0xb28[0x8];
+    Il2CppObject* offset2864;  // 0xb30
+    uint8_t _pad_0xb38[0x8];
+    Il2CppObject* offset2880;  // 0xb40
+    uint8_t _pad_0xb48[0x8];
+    Il2CppObject* offset2896;  // 0xb50
+    uint8_t _pad_0xb58[0x8];
+    Il2CppObject* offset2912;  // 0xb60
+    uint8_t _pad_0xb68[0x8];
+    Il2CppObject* offset2928;  // 0xb70
+    uint8_t _pad_0xb78[0x8];
+    Il2CppObject* offset2944;  // 0xb80
+    uint8_t _pad_0xb88[0x8];
+    Il2CppObject* offset2960;  // 0xb90
+    uint8_t _pad_0xb98[0x8];
+    Il2CppObject* offset2976;  // 0xba0
+    uint8_t _pad_0xba8[0x8];
+    Il2CppObject* offset2992;  // 0xbb0
+    uint8_t _pad_0xbb8[0x8];
+    Il2CppObject* offset3008;  // 0xbc0
+    uint8_t _pad_0xbc8[0x8];
+    Il2CppObject* offset3024;  // 0xbd0
+    uint8_t _pad_0xbd8[0x8];
+    Il2CppObject* offset3040;  // 0xbe0
+    uint8_t _pad_0xbe8[0x8];
+    Il2CppObject* offset3056;  // 0xbf0
+    uint8_t _pad_0xbf8[0x8];
+    Il2CppObject* offset3072;  // 0xc00
+    uint8_t _pad_0xc08[0x8];
+    Il2CppObject* offset3088;  // 0xc10
+    uint8_t _pad_0xc18[0x8];
+    Il2CppObject* offset3104;  // 0xc20
+    uint8_t _pad_0xc28[0x8];
+    Il2CppObject* offset3120;  // 0xc30
+    uint8_t _pad_0xc38[0x8];
+    Il2CppObject* offset3136;  // 0xc40
+    uint8_t _pad_0xc48[0x8];
+    Il2CppObject* offset3152;  // 0xc50
+    uint8_t _pad_0xc58[0x8];
+    Il2CppObject* offset3168;  // 0xc60
+    uint8_t _pad_0xc68[0x8];
+    Il2CppObject* offset3184;  // 0xc70
+    uint8_t _pad_0xc78[0x8];
+    Il2CppObject* offset3200;  // 0xc80
+    uint8_t _pad_0xc88[0x8];
+    Il2CppObject* offset3216;  // 0xc90
+    uint8_t _pad_0xc98[0x8];
+    Il2CppObject* offset3232;  // 0xca0
+    uint8_t _pad_0xca8[0x8];
+    Il2CppObject* offset3248;  // 0xcb0
+    uint8_t _pad_0xcb8[0x8];
+    Il2CppObject* offset3264;  // 0xcc0
+    uint8_t _pad_0xcc8[0x8];
+    Il2CppObject* offset3280;  // 0xcd0
+    uint8_t _pad_0xcd8[0x8];
+    Il2CppObject* offset3296;  // 0xce0
+    uint8_t _pad_0xce8[0x8];
+    Il2CppObject* offset3312;  // 0xcf0
+    uint8_t _pad_0xcf8[0x8];
+    Il2CppObject* offset3328;  // 0xd00
+    uint8_t _pad_0xd08[0x8];
+    Il2CppObject* offset3344;  // 0xd10
+    uint8_t _pad_0xd18[0x8];
+    Il2CppObject* offset3360;  // 0xd20
+    uint8_t _pad_0xd28[0x8];
+    Il2CppObject* offset3376;  // 0xd30
+    uint8_t _pad_0xd38[0x8];
+    Il2CppObject* offset3392;  // 0xd40
+    uint8_t _pad_0xd48[0x8];
+    Il2CppObject* offset3408;  // 0xd50
+    uint8_t _pad_0xd58[0x8];
+    Il2CppObject* offset3424;  // 0xd60
+    uint8_t _pad_0xd68[0x8];
+    Il2CppObject* offset3440;  // 0xd70
+    uint8_t _pad_0xd78[0x8];
+    Il2CppObject* offset3456;  // 0xd80
+    uint8_t _pad_0xd88[0x8];
+    Il2CppObject* offset3472;  // 0xd90
+    uint8_t _pad_0xd98[0x8];
+    Il2CppObject* offset3488;  // 0xda0
+    uint8_t _pad_0xda8[0x8];
+    Il2CppObject* offset3504;  // 0xdb0
+    uint8_t _pad_0xdb8[0x8];
+    Il2CppObject* offset3520;  // 0xdc0
+    uint8_t _pad_0xdc8[0x8];
+    Il2CppObject* offset3536;  // 0xdd0
+    uint8_t _pad_0xdd8[0x8];
+    Il2CppObject* offset3552;  // 0xde0
+    uint8_t _pad_0xde8[0x8];
+    Il2CppObject* offset3568;  // 0xdf0
+    uint8_t _pad_0xdf8[0x8];
+    Il2CppObject* offset3584;  // 0xe00
+    uint8_t _pad_0xe08[0x8];
+    Il2CppObject* offset3600;  // 0xe10
+    uint8_t _pad_0xe18[0x8];
+    Il2CppObject* offset3616;  // 0xe20
+    uint8_t _pad_0xe28[0x8];
+    Il2CppObject* offset3632;  // 0xe30
+    uint8_t _pad_0xe38[0x8];
+    Il2CppObject* offset3648;  // 0xe40
+    uint8_t _pad_0xe48[0x8];
+    Il2CppObject* offset3664;  // 0xe50
+    uint8_t _pad_0xe58[0x8];
+    Il2CppObject* offset3680;  // 0xe60
+    uint8_t _pad_0xe68[0x8];
+    Il2CppObject* offset3696;  // 0xe70
+    uint8_t _pad_0xe78[0x8];
+    Il2CppObject* offset3712;  // 0xe80
+    uint8_t _pad_0xe88[0x8];
+    Il2CppObject* offset3728;  // 0xe90
+    uint8_t _pad_0xe98[0x8];
+    Il2CppObject* offset3744;  // 0xea0
+    uint8_t _pad_0xea8[0x8];
+    Il2CppObject* offset3760;  // 0xeb0
+    uint8_t _pad_0xeb8[0x8];
+    Il2CppObject* offset3776;  // 0xec0
+    uint8_t _pad_0xec8[0x8];
+    Il2CppObject* offset3792;  // 0xed0
+    uint8_t _pad_0xed8[0x8];
+    Il2CppObject* offset3808;  // 0xee0
+    uint8_t _pad_0xee8[0x8];
+    Il2CppObject* offset3824;  // 0xef0
+    uint8_t _pad_0xef8[0x8];
+    Il2CppObject* offset3840;  // 0xf00
+    uint8_t _pad_0xf08[0x8];
+    Il2CppObject* offset3856;  // 0xf10
+    uint8_t _pad_0xf18[0x8];
+    Il2CppObject* offset3872;  // 0xf20
+    uint8_t _pad_0xf28[0x8];
+    Il2CppObject* offset3888;  // 0xf30
+    uint8_t _pad_0xf38[0x8];
+    Il2CppObject* offset3904;  // 0xf40
+    uint8_t _pad_0xf48[0x8];
+    Il2CppObject* offset3920;  // 0xf50
+    uint8_t _pad_0xf58[0x8];
+    Il2CppObject* offset3936;  // 0xf60
+    uint8_t _pad_0xf68[0x8];
+    Il2CppObject* offset3952;  // 0xf70
+    uint8_t _pad_0xf78[0x8];
+    Il2CppObject* offset3968;  // 0xf80
+    uint8_t _pad_0xf88[0x8];
+    Il2CppObject* offset3984;  // 0xf90
+    uint8_t _pad_0xf98[0x8];
+    Il2CppObject* offset4000;  // 0xfa0
+    uint8_t _pad_0xfa8[0x8];
+    Il2CppObject* offset4016;  // 0xfb0
+    uint8_t _pad_0xfb8[0x8];
+    Il2CppObject* offset4032;  // 0xfc0
+    uint8_t _pad_0xfc8[0x8];
+    Il2CppObject* offset4048;  // 0xfd0
+    uint8_t _pad_0xfd8[0x8];
+    Il2CppObject* offset4064;  // 0xfe0
+    uint8_t _pad_0xfe8[0x8];
+    Il2CppObject* offset4080;  // 0xff0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.FixedBytes4096Align8");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_FixedBytes4096Align8) == 0x1000, "sizeof(Unity_Collections_FixedBytes4096Align8)");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0000) == 0x0, "Unity_Collections_FixedBytes4096Align8.offset0000");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0016) == 0x10, "Unity_Collections_FixedBytes4096Align8.offset0016");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0032) == 0x20, "Unity_Collections_FixedBytes4096Align8.offset0032");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0048) == 0x30, "Unity_Collections_FixedBytes4096Align8.offset0048");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0064) == 0x40, "Unity_Collections_FixedBytes4096Align8.offset0064");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0080) == 0x50, "Unity_Collections_FixedBytes4096Align8.offset0080");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0096) == 0x60, "Unity_Collections_FixedBytes4096Align8.offset0096");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0112) == 0x70, "Unity_Collections_FixedBytes4096Align8.offset0112");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0128) == 0x80, "Unity_Collections_FixedBytes4096Align8.offset0128");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0144) == 0x90, "Unity_Collections_FixedBytes4096Align8.offset0144");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0160) == 0xa0, "Unity_Collections_FixedBytes4096Align8.offset0160");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0176) == 0xb0, "Unity_Collections_FixedBytes4096Align8.offset0176");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0192) == 0xc0, "Unity_Collections_FixedBytes4096Align8.offset0192");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0208) == 0xd0, "Unity_Collections_FixedBytes4096Align8.offset0208");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0224) == 0xe0, "Unity_Collections_FixedBytes4096Align8.offset0224");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0240) == 0xf0, "Unity_Collections_FixedBytes4096Align8.offset0240");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0256) == 0x100, "Unity_Collections_FixedBytes4096Align8.offset0256");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0272) == 0x110, "Unity_Collections_FixedBytes4096Align8.offset0272");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0288) == 0x120, "Unity_Collections_FixedBytes4096Align8.offset0288");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0304) == 0x130, "Unity_Collections_FixedBytes4096Align8.offset0304");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0320) == 0x140, "Unity_Collections_FixedBytes4096Align8.offset0320");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0336) == 0x150, "Unity_Collections_FixedBytes4096Align8.offset0336");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0352) == 0x160, "Unity_Collections_FixedBytes4096Align8.offset0352");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0368) == 0x170, "Unity_Collections_FixedBytes4096Align8.offset0368");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0384) == 0x180, "Unity_Collections_FixedBytes4096Align8.offset0384");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0400) == 0x190, "Unity_Collections_FixedBytes4096Align8.offset0400");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0416) == 0x1a0, "Unity_Collections_FixedBytes4096Align8.offset0416");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0432) == 0x1b0, "Unity_Collections_FixedBytes4096Align8.offset0432");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0448) == 0x1c0, "Unity_Collections_FixedBytes4096Align8.offset0448");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0464) == 0x1d0, "Unity_Collections_FixedBytes4096Align8.offset0464");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0480) == 0x1e0, "Unity_Collections_FixedBytes4096Align8.offset0480");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0496) == 0x1f0, "Unity_Collections_FixedBytes4096Align8.offset0496");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0512) == 0x200, "Unity_Collections_FixedBytes4096Align8.offset0512");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0528) == 0x210, "Unity_Collections_FixedBytes4096Align8.offset0528");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0544) == 0x220, "Unity_Collections_FixedBytes4096Align8.offset0544");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0560) == 0x230, "Unity_Collections_FixedBytes4096Align8.offset0560");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0576) == 0x240, "Unity_Collections_FixedBytes4096Align8.offset0576");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0592) == 0x250, "Unity_Collections_FixedBytes4096Align8.offset0592");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0608) == 0x260, "Unity_Collections_FixedBytes4096Align8.offset0608");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0624) == 0x270, "Unity_Collections_FixedBytes4096Align8.offset0624");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0640) == 0x280, "Unity_Collections_FixedBytes4096Align8.offset0640");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0656) == 0x290, "Unity_Collections_FixedBytes4096Align8.offset0656");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0672) == 0x2a0, "Unity_Collections_FixedBytes4096Align8.offset0672");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0688) == 0x2b0, "Unity_Collections_FixedBytes4096Align8.offset0688");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0704) == 0x2c0, "Unity_Collections_FixedBytes4096Align8.offset0704");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0720) == 0x2d0, "Unity_Collections_FixedBytes4096Align8.offset0720");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0736) == 0x2e0, "Unity_Collections_FixedBytes4096Align8.offset0736");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0752) == 0x2f0, "Unity_Collections_FixedBytes4096Align8.offset0752");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0768) == 0x300, "Unity_Collections_FixedBytes4096Align8.offset0768");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0784) == 0x310, "Unity_Collections_FixedBytes4096Align8.offset0784");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0800) == 0x320, "Unity_Collections_FixedBytes4096Align8.offset0800");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0816) == 0x330, "Unity_Collections_FixedBytes4096Align8.offset0816");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0832) == 0x340, "Unity_Collections_FixedBytes4096Align8.offset0832");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0848) == 0x350, "Unity_Collections_FixedBytes4096Align8.offset0848");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0864) == 0x360, "Unity_Collections_FixedBytes4096Align8.offset0864");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0880) == 0x370, "Unity_Collections_FixedBytes4096Align8.offset0880");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0896) == 0x380, "Unity_Collections_FixedBytes4096Align8.offset0896");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0912) == 0x390, "Unity_Collections_FixedBytes4096Align8.offset0912");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0928) == 0x3a0, "Unity_Collections_FixedBytes4096Align8.offset0928");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0944) == 0x3b0, "Unity_Collections_FixedBytes4096Align8.offset0944");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0960) == 0x3c0, "Unity_Collections_FixedBytes4096Align8.offset0960");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0976) == 0x3d0, "Unity_Collections_FixedBytes4096Align8.offset0976");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset0992) == 0x3e0, "Unity_Collections_FixedBytes4096Align8.offset0992");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1008) == 0x3f0, "Unity_Collections_FixedBytes4096Align8.offset1008");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1024) == 0x400, "Unity_Collections_FixedBytes4096Align8.offset1024");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1040) == 0x410, "Unity_Collections_FixedBytes4096Align8.offset1040");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1056) == 0x420, "Unity_Collections_FixedBytes4096Align8.offset1056");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1072) == 0x430, "Unity_Collections_FixedBytes4096Align8.offset1072");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1088) == 0x440, "Unity_Collections_FixedBytes4096Align8.offset1088");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1104) == 0x450, "Unity_Collections_FixedBytes4096Align8.offset1104");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1120) == 0x460, "Unity_Collections_FixedBytes4096Align8.offset1120");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1136) == 0x470, "Unity_Collections_FixedBytes4096Align8.offset1136");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1152) == 0x480, "Unity_Collections_FixedBytes4096Align8.offset1152");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1168) == 0x490, "Unity_Collections_FixedBytes4096Align8.offset1168");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1184) == 0x4a0, "Unity_Collections_FixedBytes4096Align8.offset1184");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1200) == 0x4b0, "Unity_Collections_FixedBytes4096Align8.offset1200");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1216) == 0x4c0, "Unity_Collections_FixedBytes4096Align8.offset1216");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1232) == 0x4d0, "Unity_Collections_FixedBytes4096Align8.offset1232");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1248) == 0x4e0, "Unity_Collections_FixedBytes4096Align8.offset1248");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1264) == 0x4f0, "Unity_Collections_FixedBytes4096Align8.offset1264");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1280) == 0x500, "Unity_Collections_FixedBytes4096Align8.offset1280");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1296) == 0x510, "Unity_Collections_FixedBytes4096Align8.offset1296");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1312) == 0x520, "Unity_Collections_FixedBytes4096Align8.offset1312");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1328) == 0x530, "Unity_Collections_FixedBytes4096Align8.offset1328");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1344) == 0x540, "Unity_Collections_FixedBytes4096Align8.offset1344");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1360) == 0x550, "Unity_Collections_FixedBytes4096Align8.offset1360");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1376) == 0x560, "Unity_Collections_FixedBytes4096Align8.offset1376");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1392) == 0x570, "Unity_Collections_FixedBytes4096Align8.offset1392");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1408) == 0x580, "Unity_Collections_FixedBytes4096Align8.offset1408");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1424) == 0x590, "Unity_Collections_FixedBytes4096Align8.offset1424");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1440) == 0x5a0, "Unity_Collections_FixedBytes4096Align8.offset1440");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1456) == 0x5b0, "Unity_Collections_FixedBytes4096Align8.offset1456");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1472) == 0x5c0, "Unity_Collections_FixedBytes4096Align8.offset1472");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1488) == 0x5d0, "Unity_Collections_FixedBytes4096Align8.offset1488");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1504) == 0x5e0, "Unity_Collections_FixedBytes4096Align8.offset1504");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1520) == 0x5f0, "Unity_Collections_FixedBytes4096Align8.offset1520");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1536) == 0x600, "Unity_Collections_FixedBytes4096Align8.offset1536");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1552) == 0x610, "Unity_Collections_FixedBytes4096Align8.offset1552");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1568) == 0x620, "Unity_Collections_FixedBytes4096Align8.offset1568");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1584) == 0x630, "Unity_Collections_FixedBytes4096Align8.offset1584");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1600) == 0x640, "Unity_Collections_FixedBytes4096Align8.offset1600");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1616) == 0x650, "Unity_Collections_FixedBytes4096Align8.offset1616");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1632) == 0x660, "Unity_Collections_FixedBytes4096Align8.offset1632");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1648) == 0x670, "Unity_Collections_FixedBytes4096Align8.offset1648");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1664) == 0x680, "Unity_Collections_FixedBytes4096Align8.offset1664");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1680) == 0x690, "Unity_Collections_FixedBytes4096Align8.offset1680");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1696) == 0x6a0, "Unity_Collections_FixedBytes4096Align8.offset1696");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1712) == 0x6b0, "Unity_Collections_FixedBytes4096Align8.offset1712");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1728) == 0x6c0, "Unity_Collections_FixedBytes4096Align8.offset1728");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1744) == 0x6d0, "Unity_Collections_FixedBytes4096Align8.offset1744");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1760) == 0x6e0, "Unity_Collections_FixedBytes4096Align8.offset1760");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1776) == 0x6f0, "Unity_Collections_FixedBytes4096Align8.offset1776");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1792) == 0x700, "Unity_Collections_FixedBytes4096Align8.offset1792");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1808) == 0x710, "Unity_Collections_FixedBytes4096Align8.offset1808");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1824) == 0x720, "Unity_Collections_FixedBytes4096Align8.offset1824");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1840) == 0x730, "Unity_Collections_FixedBytes4096Align8.offset1840");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1856) == 0x740, "Unity_Collections_FixedBytes4096Align8.offset1856");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1872) == 0x750, "Unity_Collections_FixedBytes4096Align8.offset1872");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1888) == 0x760, "Unity_Collections_FixedBytes4096Align8.offset1888");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1904) == 0x770, "Unity_Collections_FixedBytes4096Align8.offset1904");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1920) == 0x780, "Unity_Collections_FixedBytes4096Align8.offset1920");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1936) == 0x790, "Unity_Collections_FixedBytes4096Align8.offset1936");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1952) == 0x7a0, "Unity_Collections_FixedBytes4096Align8.offset1952");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1968) == 0x7b0, "Unity_Collections_FixedBytes4096Align8.offset1968");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset1984) == 0x7c0, "Unity_Collections_FixedBytes4096Align8.offset1984");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2000) == 0x7d0, "Unity_Collections_FixedBytes4096Align8.offset2000");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2016) == 0x7e0, "Unity_Collections_FixedBytes4096Align8.offset2016");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2032) == 0x7f0, "Unity_Collections_FixedBytes4096Align8.offset2032");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2048) == 0x800, "Unity_Collections_FixedBytes4096Align8.offset2048");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2064) == 0x810, "Unity_Collections_FixedBytes4096Align8.offset2064");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2080) == 0x820, "Unity_Collections_FixedBytes4096Align8.offset2080");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2096) == 0x830, "Unity_Collections_FixedBytes4096Align8.offset2096");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2112) == 0x840, "Unity_Collections_FixedBytes4096Align8.offset2112");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2128) == 0x850, "Unity_Collections_FixedBytes4096Align8.offset2128");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2144) == 0x860, "Unity_Collections_FixedBytes4096Align8.offset2144");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2160) == 0x870, "Unity_Collections_FixedBytes4096Align8.offset2160");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2176) == 0x880, "Unity_Collections_FixedBytes4096Align8.offset2176");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2192) == 0x890, "Unity_Collections_FixedBytes4096Align8.offset2192");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2208) == 0x8a0, "Unity_Collections_FixedBytes4096Align8.offset2208");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2224) == 0x8b0, "Unity_Collections_FixedBytes4096Align8.offset2224");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2240) == 0x8c0, "Unity_Collections_FixedBytes4096Align8.offset2240");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2256) == 0x8d0, "Unity_Collections_FixedBytes4096Align8.offset2256");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2272) == 0x8e0, "Unity_Collections_FixedBytes4096Align8.offset2272");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2288) == 0x8f0, "Unity_Collections_FixedBytes4096Align8.offset2288");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2304) == 0x900, "Unity_Collections_FixedBytes4096Align8.offset2304");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2320) == 0x910, "Unity_Collections_FixedBytes4096Align8.offset2320");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2336) == 0x920, "Unity_Collections_FixedBytes4096Align8.offset2336");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2352) == 0x930, "Unity_Collections_FixedBytes4096Align8.offset2352");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2368) == 0x940, "Unity_Collections_FixedBytes4096Align8.offset2368");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2384) == 0x950, "Unity_Collections_FixedBytes4096Align8.offset2384");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2400) == 0x960, "Unity_Collections_FixedBytes4096Align8.offset2400");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2416) == 0x970, "Unity_Collections_FixedBytes4096Align8.offset2416");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2432) == 0x980, "Unity_Collections_FixedBytes4096Align8.offset2432");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2448) == 0x990, "Unity_Collections_FixedBytes4096Align8.offset2448");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2464) == 0x9a0, "Unity_Collections_FixedBytes4096Align8.offset2464");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2480) == 0x9b0, "Unity_Collections_FixedBytes4096Align8.offset2480");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2496) == 0x9c0, "Unity_Collections_FixedBytes4096Align8.offset2496");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2512) == 0x9d0, "Unity_Collections_FixedBytes4096Align8.offset2512");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2528) == 0x9e0, "Unity_Collections_FixedBytes4096Align8.offset2528");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2544) == 0x9f0, "Unity_Collections_FixedBytes4096Align8.offset2544");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2560) == 0xa00, "Unity_Collections_FixedBytes4096Align8.offset2560");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2576) == 0xa10, "Unity_Collections_FixedBytes4096Align8.offset2576");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2592) == 0xa20, "Unity_Collections_FixedBytes4096Align8.offset2592");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2608) == 0xa30, "Unity_Collections_FixedBytes4096Align8.offset2608");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2624) == 0xa40, "Unity_Collections_FixedBytes4096Align8.offset2624");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2640) == 0xa50, "Unity_Collections_FixedBytes4096Align8.offset2640");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2656) == 0xa60, "Unity_Collections_FixedBytes4096Align8.offset2656");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2672) == 0xa70, "Unity_Collections_FixedBytes4096Align8.offset2672");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2688) == 0xa80, "Unity_Collections_FixedBytes4096Align8.offset2688");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2704) == 0xa90, "Unity_Collections_FixedBytes4096Align8.offset2704");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2720) == 0xaa0, "Unity_Collections_FixedBytes4096Align8.offset2720");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2736) == 0xab0, "Unity_Collections_FixedBytes4096Align8.offset2736");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2752) == 0xac0, "Unity_Collections_FixedBytes4096Align8.offset2752");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2768) == 0xad0, "Unity_Collections_FixedBytes4096Align8.offset2768");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2784) == 0xae0, "Unity_Collections_FixedBytes4096Align8.offset2784");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2800) == 0xaf0, "Unity_Collections_FixedBytes4096Align8.offset2800");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2816) == 0xb00, "Unity_Collections_FixedBytes4096Align8.offset2816");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2832) == 0xb10, "Unity_Collections_FixedBytes4096Align8.offset2832");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2848) == 0xb20, "Unity_Collections_FixedBytes4096Align8.offset2848");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2864) == 0xb30, "Unity_Collections_FixedBytes4096Align8.offset2864");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2880) == 0xb40, "Unity_Collections_FixedBytes4096Align8.offset2880");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2896) == 0xb50, "Unity_Collections_FixedBytes4096Align8.offset2896");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2912) == 0xb60, "Unity_Collections_FixedBytes4096Align8.offset2912");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2928) == 0xb70, "Unity_Collections_FixedBytes4096Align8.offset2928");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2944) == 0xb80, "Unity_Collections_FixedBytes4096Align8.offset2944");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2960) == 0xb90, "Unity_Collections_FixedBytes4096Align8.offset2960");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2976) == 0xba0, "Unity_Collections_FixedBytes4096Align8.offset2976");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset2992) == 0xbb0, "Unity_Collections_FixedBytes4096Align8.offset2992");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3008) == 0xbc0, "Unity_Collections_FixedBytes4096Align8.offset3008");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3024) == 0xbd0, "Unity_Collections_FixedBytes4096Align8.offset3024");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3040) == 0xbe0, "Unity_Collections_FixedBytes4096Align8.offset3040");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3056) == 0xbf0, "Unity_Collections_FixedBytes4096Align8.offset3056");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3072) == 0xc00, "Unity_Collections_FixedBytes4096Align8.offset3072");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3088) == 0xc10, "Unity_Collections_FixedBytes4096Align8.offset3088");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3104) == 0xc20, "Unity_Collections_FixedBytes4096Align8.offset3104");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3120) == 0xc30, "Unity_Collections_FixedBytes4096Align8.offset3120");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3136) == 0xc40, "Unity_Collections_FixedBytes4096Align8.offset3136");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3152) == 0xc50, "Unity_Collections_FixedBytes4096Align8.offset3152");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3168) == 0xc60, "Unity_Collections_FixedBytes4096Align8.offset3168");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3184) == 0xc70, "Unity_Collections_FixedBytes4096Align8.offset3184");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3200) == 0xc80, "Unity_Collections_FixedBytes4096Align8.offset3200");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3216) == 0xc90, "Unity_Collections_FixedBytes4096Align8.offset3216");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3232) == 0xca0, "Unity_Collections_FixedBytes4096Align8.offset3232");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3248) == 0xcb0, "Unity_Collections_FixedBytes4096Align8.offset3248");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3264) == 0xcc0, "Unity_Collections_FixedBytes4096Align8.offset3264");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3280) == 0xcd0, "Unity_Collections_FixedBytes4096Align8.offset3280");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3296) == 0xce0, "Unity_Collections_FixedBytes4096Align8.offset3296");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3312) == 0xcf0, "Unity_Collections_FixedBytes4096Align8.offset3312");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3328) == 0xd00, "Unity_Collections_FixedBytes4096Align8.offset3328");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3344) == 0xd10, "Unity_Collections_FixedBytes4096Align8.offset3344");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3360) == 0xd20, "Unity_Collections_FixedBytes4096Align8.offset3360");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3376) == 0xd30, "Unity_Collections_FixedBytes4096Align8.offset3376");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3392) == 0xd40, "Unity_Collections_FixedBytes4096Align8.offset3392");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3408) == 0xd50, "Unity_Collections_FixedBytes4096Align8.offset3408");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3424) == 0xd60, "Unity_Collections_FixedBytes4096Align8.offset3424");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3440) == 0xd70, "Unity_Collections_FixedBytes4096Align8.offset3440");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3456) == 0xd80, "Unity_Collections_FixedBytes4096Align8.offset3456");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3472) == 0xd90, "Unity_Collections_FixedBytes4096Align8.offset3472");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3488) == 0xda0, "Unity_Collections_FixedBytes4096Align8.offset3488");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3504) == 0xdb0, "Unity_Collections_FixedBytes4096Align8.offset3504");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3520) == 0xdc0, "Unity_Collections_FixedBytes4096Align8.offset3520");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3536) == 0xdd0, "Unity_Collections_FixedBytes4096Align8.offset3536");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3552) == 0xde0, "Unity_Collections_FixedBytes4096Align8.offset3552");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3568) == 0xdf0, "Unity_Collections_FixedBytes4096Align8.offset3568");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3584) == 0xe00, "Unity_Collections_FixedBytes4096Align8.offset3584");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3600) == 0xe10, "Unity_Collections_FixedBytes4096Align8.offset3600");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3616) == 0xe20, "Unity_Collections_FixedBytes4096Align8.offset3616");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3632) == 0xe30, "Unity_Collections_FixedBytes4096Align8.offset3632");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3648) == 0xe40, "Unity_Collections_FixedBytes4096Align8.offset3648");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3664) == 0xe50, "Unity_Collections_FixedBytes4096Align8.offset3664");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3680) == 0xe60, "Unity_Collections_FixedBytes4096Align8.offset3680");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3696) == 0xe70, "Unity_Collections_FixedBytes4096Align8.offset3696");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3712) == 0xe80, "Unity_Collections_FixedBytes4096Align8.offset3712");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3728) == 0xe90, "Unity_Collections_FixedBytes4096Align8.offset3728");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3744) == 0xea0, "Unity_Collections_FixedBytes4096Align8.offset3744");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3760) == 0xeb0, "Unity_Collections_FixedBytes4096Align8.offset3760");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3776) == 0xec0, "Unity_Collections_FixedBytes4096Align8.offset3776");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3792) == 0xed0, "Unity_Collections_FixedBytes4096Align8.offset3792");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3808) == 0xee0, "Unity_Collections_FixedBytes4096Align8.offset3808");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3824) == 0xef0, "Unity_Collections_FixedBytes4096Align8.offset3824");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3840) == 0xf00, "Unity_Collections_FixedBytes4096Align8.offset3840");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3856) == 0xf10, "Unity_Collections_FixedBytes4096Align8.offset3856");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3872) == 0xf20, "Unity_Collections_FixedBytes4096Align8.offset3872");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3888) == 0xf30, "Unity_Collections_FixedBytes4096Align8.offset3888");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3904) == 0xf40, "Unity_Collections_FixedBytes4096Align8.offset3904");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3920) == 0xf50, "Unity_Collections_FixedBytes4096Align8.offset3920");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3936) == 0xf60, "Unity_Collections_FixedBytes4096Align8.offset3936");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3952) == 0xf70, "Unity_Collections_FixedBytes4096Align8.offset3952");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3968) == 0xf80, "Unity_Collections_FixedBytes4096Align8.offset3968");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset3984) == 0xf90, "Unity_Collections_FixedBytes4096Align8.offset3984");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset4000) == 0xfa0, "Unity_Collections_FixedBytes4096Align8.offset4000");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset4016) == 0xfb0, "Unity_Collections_FixedBytes4096Align8.offset4016");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset4032) == 0xfc0, "Unity_Collections_FixedBytes4096Align8.offset4032");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset4048) == 0xfd0, "Unity_Collections_FixedBytes4096Align8.offset4048");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset4064) == 0xfe0, "Unity_Collections_FixedBytes4096Align8.offset4064");
+static_assert(offsetof(Unity_Collections_FixedBytes4096Align8, offset4080) == 0xff0, "Unity_Collections_FixedBytes4096Align8.offset4080");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_AzureCustomProperty_;
-
-struct alignas(8) UnityEngine_AzureSky_AzureOverrideObject : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_Collections_Generic_List_AzureCustomProperty_* customPropertyList;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureOverrideObject : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* customPropertyList;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureOverrideObject");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureOverrideObject) == 0x20, "sizeof(UnityEngine_AzureSky_AzureOverrideObject)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureOverrideObject, customPropertyList) == 0x18, "UnityEngine_AzureSky_AzureOverrideObject.customPropertyList");
 
 }  // namespace pha::game

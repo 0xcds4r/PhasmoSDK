@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Resources/ResourceManager.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Globalization_CultureInfo;
-
-struct alignas(8) System_ComponentModel_ComponentResourceManager : ::pha::game::System_Resources_ResourceManager {
-    ::pha::game::System_Collections_Hashtable* _resourceSets;  // 0x88
-    ::pha::game::System_Globalization_CultureInfo* _neutralResourcesCulture;  // 0x90
+#pragma pack(push, 1)
+struct System_ComponentModel_ComponentResourceManager : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x78];
+    Il2CppObject* _resourceSets;  // 0x88
+    Il2CppObject* _neutralResourcesCulture;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.ComponentResourceManager");
+        return klass;
+    }
+    Il2CppObject* get_NeutralResourcesCulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NeutralResourcesCulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ApplyResources(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyResources", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ApplyResources(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyResources", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* FillResources(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillResources", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_ComponentResourceManager) == 0x98, "sizeof(System_ComponentModel_ComponentResourceManager)");
+static_assert(offsetof(System_ComponentModel_ComponentResourceManager, _resourceSets) == 0x88, "System_ComponentModel_ComponentResourceManager._resourceSets");
+static_assert(offsetof(System_ComponentModel_ComponentResourceManager, _neutralResourcesCulture) == 0x90, "System_ComponentModel_ComponentResourceManager._neutralResourcesCulture");
 
 }  // namespace pha::game

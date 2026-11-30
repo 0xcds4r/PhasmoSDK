@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_BitmapAllocator32_Page_;
-struct System_Collections_Generic_List_uint_;
-
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_UIR_BitmapAllocator32 {
     int32_t m_PageHeight;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_Collections_Generic_List_BitmapAllocator32_Page_* m_Pages;  // 0x8
-    ::pha::game::System_Collections_Generic_List_uint_* m_AllocMap;  // 0x10
+    Il2CppObject* m_Pages;  // 0x8
+    Il2CppObject* m_AllocMap;  // 0x10
     int32_t m_EntryWidth;  // 0x18
     int32_t m_EntryHeight;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.BitmapAllocator32");
+        return klass;
+    }
+    void Construct(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Construct", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ForceFirstAlloc(uint16_t a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceFirstAlloc", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Allocate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Allocate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Free", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_entryWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_entryWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_entryHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_entryHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void GetAllocPageAtlasLocation(int32_t a0, uint16_t a1, uint16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllocPageAtlasLocation", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static uint8_t CountTrailingZeroes(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CountTrailingZeroes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_BitmapAllocator32) == 0x20, "sizeof(UnityEngine_UIElements_UIR_BitmapAllocator32)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_BitmapAllocator32, m_PageHeight) == 0x0, "UnityEngine_UIElements_UIR_BitmapAllocator32.m_PageHeight");
+static_assert(offsetof(UnityEngine_UIElements_UIR_BitmapAllocator32, m_Pages) == 0x8, "UnityEngine_UIElements_UIR_BitmapAllocator32.m_Pages");
+static_assert(offsetof(UnityEngine_UIElements_UIR_BitmapAllocator32, m_AllocMap) == 0x10, "UnityEngine_UIElements_UIR_BitmapAllocator32.m_AllocMap");
+static_assert(offsetof(UnityEngine_UIElements_UIR_BitmapAllocator32, m_EntryWidth) == 0x18, "UnityEngine_UIElements_UIR_BitmapAllocator32.m_EntryWidth");
+static_assert(offsetof(UnityEngine_UIElements_UIR_BitmapAllocator32, m_EntryHeight) == 0x1c, "UnityEngine_UIElements_UIR_BitmapAllocator32.m_EntryHeight");
 
 }  // namespace pha::game

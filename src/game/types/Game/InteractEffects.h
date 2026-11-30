@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,65 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_DOTweenAnimation;
+struct DOTweenAnimation;
 struct Fingerprint;
 struct Noise;
 struct PhotonObjectInteract;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_ParticleSystem;
 
+#pragma pack(push, 1)
 struct InteractEffects : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x20
-    Il2CppArray<::pha::unity::GameObject*>* objectsToToggle;  // 0x28
+    Il2CppObject* objectsToToggle;  // 0x28
     ::pha::game::Noise* toggleNoise;  // 0x30
     ::pha::game::Noise* loopNoise;  // 0x38
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* interactSounds;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* uninteractSounds;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* loopClips;  // 0x50
-    ::pha::game::UnityEngine_ParticleSystem* particles;  // 0x58
-    ::pha::game::UnityEngine_Animator* anim;  // 0x60
-    uint8_t _pad_0x68[0x8];
-    Il2CppArray<::pha::game::DG_Tweening_DOTweenAnimation*>* tweenSequence;  // 0x70
-    ::pha::game::Fingerprint* fingerprintToSpawn;  // 0x78
-    ::pha::game::UnityEngine_Events_UnityEvent* OnUse;  // 0x80
-    ::pha::game::UnityEngine_Events_UnityEvent* OnGhostUse;  // 0x88
-    bool isOn;  // 0x90
-    bool canTurnOff;  // 0x91
-    bool requiresPower;  // 0x92
-    bool centeredEmf;  // 0x93
-    float delayTimer;  // 0x94
-    bool canUse;  // 0x98
-    uint8_t _pad_0x99[0x3];
-    int32_t eMFType;  // 0x9c
-    int32_t emfInteraction;  // 0xa0
-    uint8_t _pad_0xa4[0x4];
-    ::pha::unity::Transform* emfSpawnOverride;  // 0xa8
+    int32_t field_40;  // 0x40
+    int32_t field_44;  // 0x44
+    int32_t field_48;  // 0x48
+    uint8_t _pad_0x4c[0x4];
+    Il2CppObject* interactSounds;  // 0x50
+    Il2CppObject* uninteractSounds;  // 0x58
+    Il2CppObject* loopClips;  // 0x60
+    Il2CppObject* particles;  // 0x68
+    Il2CppObject* anim;  // 0x70
+    ::pha::game::DOTweenAnimation* tween;  // 0x78
+    ::pha::game::DOTweenAnimation* tweenSequence;  // 0x80
+    ::pha::game::Fingerprint* fingerprintToSpawn;  // 0x88
+    Il2CppObject* OnUse;  // 0x90
+    Il2CppObject* OnGhostUse;  // 0x98
+    bool field_a0;  // 0xa0
+    bool canTurnOff;  // 0xa1
+    bool requiresPower;  // 0xa2
+    bool centeredEmf;  // 0xa3
+    float delayTimer;  // 0xa4
+    bool field_a8;  // 0xa8
+    uint8_t _pad_0xa9[0x3];
+    float field_ac;  // 0xac
+    ::pha::game::EMF_Type field_b0;  // 0xb0
+    Il2CppObject* field_b4;  // 0xb4
+    Il2CppObject* emfSpawnOverride() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xb8, sizeof(value)); return value; }
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InteractEffects");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ToggleItems(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleItems", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ToggleItemsNetworked(bool a0, bool a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleItemsNetworked", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
     }
     void ChangeMixer(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ChangeMixer", 1);
@@ -94,44 +75,63 @@ struct InteractEffects : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* GhostUseDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GhostUseDelay", 0);
+    bool get_IsOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOn", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this);
+        return method.Invoke<bool>(this);
     }
-    void OnFuseBoxUse(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnFuseBoxUse", 1);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ToggleItemsNetworked(bool a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleItemsNetworked", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ToggleItems(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleItems", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
+    uint8_t _tail_0xbc[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InteractEffects, photonInteract) == 0x20, "InteractEffects.photonInteract");
 static_assert(offsetof(InteractEffects, objectsToToggle) == 0x28, "InteractEffects.objectsToToggle");
 static_assert(offsetof(InteractEffects, toggleNoise) == 0x30, "InteractEffects.toggleNoise");
 static_assert(offsetof(InteractEffects, loopNoise) == 0x38, "InteractEffects.loopNoise");
-static_assert(offsetof(InteractEffects, interactSounds) == 0x40, "InteractEffects.interactSounds");
-static_assert(offsetof(InteractEffects, uninteractSounds) == 0x48, "InteractEffects.uninteractSounds");
-static_assert(offsetof(InteractEffects, loopClips) == 0x50, "InteractEffects.loopClips");
-static_assert(offsetof(InteractEffects, particles) == 0x58, "InteractEffects.particles");
-static_assert(offsetof(InteractEffects, anim) == 0x60, "InteractEffects.anim");
-static_assert(offsetof(InteractEffects, tweenSequence) == 0x70, "InteractEffects.tweenSequence");
-static_assert(offsetof(InteractEffects, fingerprintToSpawn) == 0x78, "InteractEffects.fingerprintToSpawn");
-static_assert(offsetof(InteractEffects, OnUse) == 0x80, "InteractEffects.OnUse");
-static_assert(offsetof(InteractEffects, OnGhostUse) == 0x88, "InteractEffects.OnGhostUse");
-static_assert(offsetof(InteractEffects, isOn) == 0x90, "InteractEffects.isOn");
-static_assert(offsetof(InteractEffects, canTurnOff) == 0x91, "InteractEffects.canTurnOff");
-static_assert(offsetof(InteractEffects, requiresPower) == 0x92, "InteractEffects.requiresPower");
-static_assert(offsetof(InteractEffects, centeredEmf) == 0x93, "InteractEffects.centeredEmf");
-static_assert(offsetof(InteractEffects, delayTimer) == 0x94, "InteractEffects.delayTimer");
-static_assert(offsetof(InteractEffects, canUse) == 0x98, "InteractEffects.canUse");
-static_assert(offsetof(InteractEffects, eMFType) == 0x9c, "InteractEffects.eMFType");
-static_assert(offsetof(InteractEffects, emfInteraction) == 0xa0, "InteractEffects.emfInteraction");
-static_assert(offsetof(InteractEffects, emfSpawnOverride) == 0xa8, "InteractEffects.emfSpawnOverride");
-static_assert(sizeof(InteractEffects) == 0xb0, "sizeof(InteractEffects)");
+static_assert(offsetof(InteractEffects, field_40) == 0x40, "InteractEffects.field_40");
+static_assert(offsetof(InteractEffects, field_44) == 0x44, "InteractEffects.field_44");
+static_assert(offsetof(InteractEffects, field_48) == 0x48, "InteractEffects.field_48");
+static_assert(offsetof(InteractEffects, interactSounds) == 0x50, "InteractEffects.interactSounds");
+static_assert(offsetof(InteractEffects, uninteractSounds) == 0x58, "InteractEffects.uninteractSounds");
+static_assert(offsetof(InteractEffects, loopClips) == 0x60, "InteractEffects.loopClips");
+static_assert(offsetof(InteractEffects, particles) == 0x68, "InteractEffects.particles");
+static_assert(offsetof(InteractEffects, anim) == 0x70, "InteractEffects.anim");
+static_assert(offsetof(InteractEffects, tween) == 0x78, "InteractEffects.tween");
+static_assert(offsetof(InteractEffects, tweenSequence) == 0x80, "InteractEffects.tweenSequence");
+static_assert(offsetof(InteractEffects, fingerprintToSpawn) == 0x88, "InteractEffects.fingerprintToSpawn");
+static_assert(offsetof(InteractEffects, OnUse) == 0x90, "InteractEffects.OnUse");
+static_assert(offsetof(InteractEffects, OnGhostUse) == 0x98, "InteractEffects.OnGhostUse");
+static_assert(offsetof(InteractEffects, field_a0) == 0xa0, "InteractEffects.field_a0");
+static_assert(offsetof(InteractEffects, canTurnOff) == 0xa1, "InteractEffects.canTurnOff");
+static_assert(offsetof(InteractEffects, requiresPower) == 0xa2, "InteractEffects.requiresPower");
+static_assert(offsetof(InteractEffects, centeredEmf) == 0xa3, "InteractEffects.centeredEmf");
+static_assert(offsetof(InteractEffects, delayTimer) == 0xa4, "InteractEffects.delayTimer");
+static_assert(offsetof(InteractEffects, field_a8) == 0xa8, "InteractEffects.field_a8");
+static_assert(offsetof(InteractEffects, field_ac) == 0xac, "InteractEffects.field_ac");
+static_assert(offsetof(InteractEffects, field_b0) == 0xb0, "InteractEffects.field_b0");
+static_assert(offsetof(InteractEffects, field_b4) == 0xb4, "InteractEffects.field_b4");
 
 }  // namespace pha::game

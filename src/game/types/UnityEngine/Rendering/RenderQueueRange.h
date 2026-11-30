@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_RenderQueueRange {
     int32_t m_LowerBound;  // 0x0
     int32_t m_UpperBound;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.RenderQueueRange");
+        return klass;
+    }
+    static Il2CppObject* get_all() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_all", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_opaque() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_opaque", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_transparent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transparent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    int32_t get_lowerBound() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lowerBound", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_upperBound() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_upperBound", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_RenderQueueRange) == 0x8, "sizeof(UnityEngine_Rendering_RenderQueueRange)");
+static_assert(offsetof(UnityEngine_Rendering_RenderQueueRange, m_LowerBound) == 0x0, "UnityEngine_Rendering_RenderQueueRange.m_LowerBound");
+static_assert(offsetof(UnityEngine_Rendering_RenderQueueRange, m_UpperBound) == 0x4, "UnityEngine_Rendering_RenderQueueRange.m_UpperBound");
 
 }  // namespace pha::game

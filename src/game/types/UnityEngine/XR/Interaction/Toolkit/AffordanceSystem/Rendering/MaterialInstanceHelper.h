@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialInstanceHelper : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase {
-    ::pha::game::UnityEngine_Material* m_MaterialInstance;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialInstanceHelper : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase {
+    Il2CppObject* m_MaterialInstance;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.Rendering.MaterialInstanceHelper");
+        return klass;
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool TryGetMaterialInstance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetMaterialInstance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialInstanceHelper) == 0x38, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialInstanceHelper)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialInstanceHelper, m_MaterialInstance) == 0x30, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialInstanceHelper.m_MaterialInstance");
 
 }  // namespace pha::game

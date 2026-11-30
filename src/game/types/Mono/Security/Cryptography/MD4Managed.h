@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_Cryptography_MD4Managed : ::pha::game::Mono_Security_Cryptography_MD4 {
-    Il2CppArray<uint32_t>* state;  // 0x28
-    Il2CppArray<uint8_t>* buffer;  // 0x30
-    Il2CppArray<uint32_t>* count;  // 0x38
-    Il2CppArray<uint32_t>* x;  // 0x40
-    Il2CppArray<uint8_t>* digest;  // 0x48
+#pragma pack(push, 1)
+struct Mono_Security_Cryptography_MD4Managed : ::pha::game::Mono_Security_Cryptography_MD4 {
+    uint32_t state;  // 0x28
+    uint8_t _pad_0x2c[0x4];
+    uint8_t buffer;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    uint32_t count;  // 0x38
+    uint8_t _pad_0x3c[0x4];
+    uint32_t x;  // 0x40
+    uint8_t _pad_0x44[0x4];
+    uint8_t digest;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Cryptography.MD4Managed");
+        return klass;
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HashCore(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashCore", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t HashFinal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashFinal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t Padding(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Padding", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint32_t F(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("F", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0, a1, a2);
+    }
+    uint32_t G(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("G", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0, a1, a2);
+    }
+    uint32_t H(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("H", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0, a1, a2);
+    }
+    uint32_t ROL(uint32_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ROL", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0, a1);
+    }
+    void FF(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint8_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FF", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void GG(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint8_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GG", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void HH(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint8_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HH", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Encode(uint8_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encode", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Decode(uint32_t a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void MD4Transform(uint32_t a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MD4Transform", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Cryptography_MD4Managed) == 0x50, "sizeof(Mono_Security_Cryptography_MD4Managed)");
+static_assert(offsetof(Mono_Security_Cryptography_MD4Managed, state) == 0x28, "Mono_Security_Cryptography_MD4Managed.state");
+static_assert(offsetof(Mono_Security_Cryptography_MD4Managed, buffer) == 0x30, "Mono_Security_Cryptography_MD4Managed.buffer");
+static_assert(offsetof(Mono_Security_Cryptography_MD4Managed, count) == 0x38, "Mono_Security_Cryptography_MD4Managed.count");
+static_assert(offsetof(Mono_Security_Cryptography_MD4Managed, x) == 0x40, "Mono_Security_Cryptography_MD4Managed.x");
+static_assert(offsetof(Mono_Security_Cryptography_MD4Managed, digest) == 0x48, "Mono_Security_Cryptography_MD4Managed.digest");
 
 }  // namespace pha::game

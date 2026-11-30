@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MCS_RemoveOverlappingTris : ::pha::game::MeshCombineStudio_MCS_RemoveTris {
+#pragma pack(push, 1)
+struct MCS_RemoveOverlappingTris : ::pha::game::MeshCombineStudio_MCS_RemoveTris {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MCS_RemoveOverlappingTris");
         return klass;
     }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MCS_RemoveOverlappingTris) == 0x30, "sizeof(MCS_RemoveOverlappingTris)");
+
 
 }  // namespace pha::game

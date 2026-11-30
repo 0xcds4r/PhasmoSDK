@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Data/DataKey.h"
 #include "game/types/System/Data/DataView.h"
-#include "game/types/System/Nullable_DataKey_.h"
 
 namespace pha::game {
 
@@ -31,15 +30,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataRowView;
-
-struct alignas(8) System_Data_RelatedView : ::pha::game::System_Data_DataView {
-    ::pha::game::System_Nullable_DataKey_ _parentKey;  // 0xd0
-    ::pha::game::System_Data_DataKey _childKey;  // 0xe0
-    ::pha::game::System_Data_DataRowView* _parentRowView;  // 0xe8
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _filterValues;  // 0xf0
+#pragma pack(push, 1)
+struct System_Data_RelatedView : ::pha::game::System_Data_DataView {
+    Il2CppObject* _parentKey;  // 0xd0
+    uint8_t _pad_0xd8[0x8];
+    Il2CppObject* _childKey;  // 0xe0
+    Il2CppObject* _parentRowView;  // 0xe8
+    Il2CppObject* _filterValues;  // 0xf0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.RelatedView");
+        return klass;
+    }
+    Il2CppObject* GetParentValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Invoke(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* AddNew() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNew", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetIndex(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIndex", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_RelatedView) == 0xf8, "sizeof(System_Data_RelatedView)");
+static_assert(offsetof(System_Data_RelatedView, _parentKey) == 0xd0, "System_Data_RelatedView._parentKey");
+static_assert(offsetof(System_Data_RelatedView, _childKey) == 0xe0, "System_Data_RelatedView._childKey");
+static_assert(offsetof(System_Data_RelatedView, _parentRowView) == 0xe8, "System_Data_RelatedView._parentRowView");
+static_assert(offsetof(System_Data_RelatedView, _filterValues) == 0xf0, "System_Data_RelatedView._filterValues");
 
 }  // namespace pha::game

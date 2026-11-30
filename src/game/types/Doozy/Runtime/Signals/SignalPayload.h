@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,191 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Signals_StreamId;
-
-struct alignas(8) Doozy_Runtime_Signals_SignalPayload : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Doozy_Runtime_Signals_StreamId* StreamId;  // 0x10
-    int32_t SignalValueType;  // 0x18
-    int32_t IntegerValue;  // 0x1c
+#pragma pack(push, 1)
+struct Doozy_Runtime_Signals_SignalPayload : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* StreamId;  // 0x10
+    Il2CppObject* SignalValueType;  // 0x18
+    int32_t IntegerValue() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
     bool BooleanValue;  // 0x20
     uint8_t _pad_0x21[0x3];
     float FloatValue;  // 0x24
-    ::pha::il2cpp::Il2CppString* StringValue;  // 0x28
-    ::pha::unity::Color ColorValue;  // 0x30
-    ::pha::unity::Vector2 Vector2Value;  // 0x40
-    ::pha::unity::Vector3 Vector3Value;  // 0x48
-    ::pha::unity::Vector4 Vector4Value;  // 0x54
-    uint8_t _tail_0x64[0x4];
+    Il2CppString* StringValue;  // 0x28
+    Il2CppObject* ColorValue;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* Vector2Value;  // 0x40
+    Il2CppObject* Vector3Value;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    Il2CppObject* Vector4Value;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Signals.SignalPayload");
+        return klass;
+    }
+    Il2CppObject* get_colorValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_booleanValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_booleanValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_integerValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_integerValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_floatValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_floatValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_signalValueType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_signalValueType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_stringValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stringValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_stringValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stringValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_vector3Value(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vector3Value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_floatValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_floatValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_vector3Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vector3Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_streamId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_streamId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_vector2Value(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vector2Value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::SignalPayload_u__d1f__d24__d2c__d3a__d38__d2d__d30__d33__d37_ get_signalValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_signalValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::SignalPayload_u__d1f__d24__d2c__d3a__d38__d2d__d30__d33__d37_>(this);
+    }
+    Il2CppObject* get_streamId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_vector4Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vector4Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_vector2Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vector2Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_colorValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colorValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_integerValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_integerValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_booleanValue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_booleanValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_vector4Value(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vector4Value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Signals_SignalPayload) == 0x68, "sizeof(Doozy_Runtime_Signals_SignalPayload)");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalPayload, StreamId) == 0x10, "Doozy_Runtime_Signals_SignalPayload.StreamId");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalPayload, SignalValueType) == 0x18, "Doozy_Runtime_Signals_SignalPayload.SignalValueType");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalPayload, BooleanValue) == 0x20, "Doozy_Runtime_Signals_SignalPayload.BooleanValue");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalPayload, FloatValue) == 0x24, "Doozy_Runtime_Signals_SignalPayload.FloatValue");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalPayload, StringValue) == 0x28, "Doozy_Runtime_Signals_SignalPayload.StringValue");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalPayload, ColorValue) == 0x30, "Doozy_Runtime_Signals_SignalPayload.ColorValue");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalPayload, Vector2Value) == 0x40, "Doozy_Runtime_Signals_SignalPayload.Vector2Value");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalPayload, Vector3Value) == 0x48, "Doozy_Runtime_Signals_SignalPayload.Vector3Value");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalPayload, Vector4Value) == 0x54, "Doozy_Runtime_Signals_SignalPayload.Vector4Value");
 
 }  // namespace pha::game

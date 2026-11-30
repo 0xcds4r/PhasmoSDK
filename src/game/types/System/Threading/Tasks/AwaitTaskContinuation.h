@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,88 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Threading_ExecutionContext;
-
-struct alignas(8) System_Threading_Tasks_AwaitTaskContinuation : ::pha::game::System_Threading_Tasks_TaskContinuation {
-    ::pha::game::System_Threading_ExecutionContext* m_capturedContext;  // 0x10
-    ::pha::game::System_Action* m_action;  // 0x18
+#pragma pack(push, 1)
+struct System_Threading_Tasks_AwaitTaskContinuation : ::pha::game::System_Threading_Tasks_TaskContinuation {
+    Il2CppObject* m_capturedContext;  // 0x10
+    Il2CppObject* m_action;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.AwaitTaskContinuation");
+        return klass;
+    }
+    Il2CppObject* CreateTask(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTask", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void Run(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static bool get_IsValidLocationForInlining() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsValidLocationForInlining", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void InvokeAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeAction", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetInvokeActionCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInvokeActionCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void RunCallback(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunCallback", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void RunOrScheduleAction(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunOrScheduleAction", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void UnsafeScheduleAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsafeScheduleAction", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ThrowAsyncIfNecessary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowAsyncIfNecessary", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void MarkAborted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkAborted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_AwaitTaskContinuation) == 0x20, "sizeof(System_Threading_Tasks_AwaitTaskContinuation)");
+static_assert(offsetof(System_Threading_Tasks_AwaitTaskContinuation, m_capturedContext) == 0x10, "System_Threading_Tasks_AwaitTaskContinuation.m_capturedContext");
+static_assert(offsetof(System_Threading_Tasks_AwaitTaskContinuation, m_action) == 0x18, "System_Threading_Tasks_AwaitTaskContinuation.m_action");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputDevice.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_Vector2Control;
-
-struct alignas(8) Unity_XR_Oculus_Input_OculusRemote : ::pha::game::UnityEngine_InputSystem_InputDevice {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _back_k__BackingField;  // 0x208
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _start_k__BackingField;  // 0x210
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control* _touchpad_k__BackingField;  // 0x218
+#pragma pack(push, 1)
+struct Unity_XR_Oculus_Input_OculusRemote : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _back_k__BackingField;  // 0x10
+    Il2CppObject* _start_k__BackingField;  // 0x18
+    Il2CppObject* _touchpad_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.Oculus.Input.OculusRemote");
+        return klass;
+    }
+    Il2CppObject* get_back() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_back", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_back(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_back", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_start(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_start", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_touchpad() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchpad", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_touchpad(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_touchpad", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_Oculus_Input_OculusRemote) == 0x220, "sizeof(Unity_XR_Oculus_Input_OculusRemote)");
+
 
 }  // namespace pha::game

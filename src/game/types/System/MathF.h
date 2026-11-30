@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_MathF : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_MathF : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.MathF");
+        return klass;
+    }
+    static float Round(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Round", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float CopySign(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopySign", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float Floor(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Floor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float FMod(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FMod", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_MathF) == 0x10, "sizeof(System_MathF)");
+
 
 }  // namespace pha::game

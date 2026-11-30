@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Services_Vivox_Presence {
-    int32_t Status;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::il2cpp::Il2CppString* Message;  // 0x8
+    Il2CppObject* Status;  // 0x0
+    Il2CppString* Message;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.Presence");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_Presence) == 0x10, "sizeof(Unity_Services_Vivox_Presence)");
+static_assert(offsetof(Unity_Services_Vivox_Presence, Status) == 0x0, "Unity_Services_Vivox_Presence.Status");
+static_assert(offsetof(Unity_Services_Vivox_Presence, Message) == 0x8, "Unity_Services_Vivox_Presence.Message");
 
 }  // namespace pha::game

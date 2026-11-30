@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ProfilerStats_Serialization_StatsDataHeader;
-
-struct alignas(8) ProfilerStats_ProfilerStatsDataInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ProfilerStats_ProfilerStatsDataInfo : ::pha::il2cpp::Il2CppObject {
     bool enabled;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::il2cpp::Il2CppString* name;  // 0x18
-    ::pha::il2cpp::Il2CppString* directory;  // 0x20
-    ::pha::il2cpp::Il2CppString* filePath;  // 0x28
-    ::pha::game::ProfilerStats_Serialization_StatsDataHeader* header;  // 0x30
+    Il2CppString* name;  // 0x18
+    Il2CppString* directory;  // 0x20
+    Il2CppString* filePath;  // 0x28
+    Il2CppObject* header;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.ProfilerStatsDataInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_ProfilerStatsDataInfo) == 0x38, "sizeof(ProfilerStats_ProfilerStatsDataInfo)");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataInfo, enabled) == 0x10, "ProfilerStats_ProfilerStatsDataInfo.enabled");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataInfo, name) == 0x18, "ProfilerStats_ProfilerStatsDataInfo.name");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataInfo, directory) == 0x20, "ProfilerStats_ProfilerStatsDataInfo.directory");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataInfo, filePath) == 0x28, "ProfilerStats_ProfilerStatsDataInfo.filePath");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataInfo, header) == 0x30, "ProfilerStats_ProfilerStatsDataInfo.header");
 
 }  // namespace pha::game

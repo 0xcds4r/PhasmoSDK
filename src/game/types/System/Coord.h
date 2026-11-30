@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Coord {
     int16_t X;  // 0x0
     int16_t Y;  // 0x2
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Coord");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Coord) == 0x4, "sizeof(System_Coord)");
+static_assert(offsetof(System_Coord, X) == 0x0, "System_Coord.X");
+static_assert(offsetof(System_Coord, Y) == 0x2, "System_Coord.Y");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Utilities_MethodCall_object__object_;
-
-struct alignas(8) Newtonsoft_Json_Utilities_FSharpFunction : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_FSharpFunction : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* _instance;  // 0x10
-    ::pha::game::Newtonsoft_Json_Utilities_MethodCall_object__object_* _invoker;  // 0x18
+    Il2CppObject* _invoker;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.FSharpFunction");
+        return klass;
+    }
+    Il2CppObject* Invoke(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_FSharpFunction) == 0x20, "sizeof(Newtonsoft_Json_Utilities_FSharpFunction)");
+static_assert(offsetof(Newtonsoft_Json_Utilities_FSharpFunction, _instance) == 0x10, "Newtonsoft_Json_Utilities_FSharpFunction._instance");
+static_assert(offsetof(Newtonsoft_Json_Utilities_FSharpFunction, _invoker) == 0x18, "Newtonsoft_Json_Utilities_FSharpFunction._invoker");
 
 }  // namespace pha::game

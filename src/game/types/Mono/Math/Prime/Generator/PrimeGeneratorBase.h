@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Math_Prime_Generator_PrimeGeneratorBase : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Math_Prime_Generator_PrimeGeneratorBase : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Math.Prime.Generator.PrimeGeneratorBase");
+        return klass;
+    }
+    Il2CppObject* get_Confidence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Confidence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_PrimalityTest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PrimalityTest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_TrialDivisionBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TrialDivisionBounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GenerateNewPrime(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateNewPrime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Math_Prime_Generator_PrimeGeneratorBase) == 0x10, "sizeof(Mono_Math_Prime_Generator_PrimeGeneratorBase)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_NotificationResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Id;  // 0x10
-    ::pha::il2cpp::Il2CppString* CaseId;  // 0x18
-    ::pha::il2cpp::Il2CppString* Message;  // 0x20
-    ::pha::il2cpp::Il2CppString* PlayerId;  // 0x28
-    ::pha::il2cpp::Il2CppString* ProjectId;  // 0x30
-    ::pha::il2cpp::Il2CppString* Type;  // 0x38
-    ::pha::il2cpp::Il2CppString* CreatedAt;  // 0x40
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_NotificationResponse : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Id;  // 0x10
+    Il2CppString* CaseId;  // 0x18
+    Il2CppString* Message;  // 0x20
+    Il2CppString* PlayerId;  // 0x28
+    Il2CppString* ProjectId;  // 0x30
+    Il2CppString* Type;  // 0x38
+    Il2CppString* CreatedAt;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.NotificationResponse");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_NotificationResponse) == 0x48, "sizeof(Unity_Services_Authentication_NotificationResponse)");
+static_assert(offsetof(Unity_Services_Authentication_NotificationResponse, Id) == 0x10, "Unity_Services_Authentication_NotificationResponse.Id");
+static_assert(offsetof(Unity_Services_Authentication_NotificationResponse, CaseId) == 0x18, "Unity_Services_Authentication_NotificationResponse.CaseId");
+static_assert(offsetof(Unity_Services_Authentication_NotificationResponse, Message) == 0x20, "Unity_Services_Authentication_NotificationResponse.Message");
+static_assert(offsetof(Unity_Services_Authentication_NotificationResponse, PlayerId) == 0x28, "Unity_Services_Authentication_NotificationResponse.PlayerId");
+static_assert(offsetof(Unity_Services_Authentication_NotificationResponse, ProjectId) == 0x30, "Unity_Services_Authentication_NotificationResponse.ProjectId");
+static_assert(offsetof(Unity_Services_Authentication_NotificationResponse, Type) == 0x38, "Unity_Services_Authentication_NotificationResponse.Type");
+static_assert(offsetof(Unity_Services_Authentication_NotificationResponse, CreatedAt) == 0x40, "Unity_Services_Authentication_NotificationResponse.CreatedAt");
 
 }  // namespace pha::game

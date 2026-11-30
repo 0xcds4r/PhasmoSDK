@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Timeline_RuntimeElement : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_RuntimeElement : ::pha::il2cpp::Il2CppObject {
     int32_t _intervalBit_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.RuntimeElement");
+        return klass;
+    }
+    int64_t get_intervalStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intervalStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_intervalEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intervalEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int32_t get_intervalBit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intervalBit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_intervalBit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_intervalBit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_enable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EvaluateAt(double a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateAt", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DisableAt(double a0, double a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableAt", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_RuntimeElement) == 0x18, "sizeof(UnityEngine_Timeline_RuntimeElement)");
+static_assert(offsetof(UnityEngine_Timeline_RuntimeElement, _intervalBit_k__BackingField) == 0x10, "UnityEngine_Timeline_RuntimeElement.<intervalBit>k__BackingField");
 
 }  // namespace pha::game

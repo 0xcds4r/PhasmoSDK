@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
-struct Micosmo_SensorToolkit_LOSSensor;
-struct Micosmo_SensorToolkit_RangeSensor;
 struct Player;
 
+#pragma pack(push, 1)
 struct PlayerSensors : ::pha::unity::MonoBehaviour {
     ::pha::game::Player* player;  // 0x20
-    ::pha::game::Micosmo_SensorToolkit_LOSSensor* ghostSensor;  // 0x28
-    ::pha::game::Micosmo_SensorToolkit_RangeSensor* ghostRangeSensor;  // 0x30
-    ::pha::unity::GameObject* detectedObject;  // 0x38
-    ::pha::game::DG_Tweening_Sequence* fadeSequence;  // 0x40
+    Il2CppObject* ghostSensor;  // 0x28
+    Il2CppObject* ghostRangeSensor;  // 0x30
+    Il2CppObject* detectedObject;  // 0x38
+    Il2CppObject* fadeSequence;  // 0x40
+    float field_48;  // 0x48
+    float field_4c;  // 0x4c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerSensors");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -56,8 +57,15 @@ struct PlayerSensors : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    bool get_ghostIsNearby() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ghostIsNearby", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
@@ -70,34 +78,15 @@ struct PlayerSensors : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnGhostDetectedNearby(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnGhostDetectedNearby", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnGhostLostDetection(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnGhostLostDetection", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    bool get_ghostIsNearby() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_ghostIsNearby", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayerSensors, player) == 0x20, "PlayerSensors.player");
 static_assert(offsetof(PlayerSensors, ghostSensor) == 0x28, "PlayerSensors.ghostSensor");
 static_assert(offsetof(PlayerSensors, ghostRangeSensor) == 0x30, "PlayerSensors.ghostRangeSensor");
 static_assert(offsetof(PlayerSensors, detectedObject) == 0x38, "PlayerSensors.detectedObject");
 static_assert(offsetof(PlayerSensors, fadeSequence) == 0x40, "PlayerSensors.fadeSequence");
-static_assert(sizeof(PlayerSensors) == 0x48, "sizeof(PlayerSensors)");
+static_assert(offsetof(PlayerSensors, field_48) == 0x48, "PlayerSensors.field_48");
+static_assert(offsetof(PlayerSensors, field_4c) == 0x4c, "PlayerSensors.field_4c");
 
 }  // namespace pha::game

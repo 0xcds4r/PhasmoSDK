@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,39 +28,187 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__ResourceSet_;
-struct System_Collections_Hashtable;
-struct System_Globalization_CultureInfo;
-struct System_Reflection_Assembly;
-struct System_Reflection_RuntimeAssembly;
-struct System_Resources_IResourceGroveler;
-struct System_Resources_ResourceManager_CultureNameResourceSetPair;
-struct System_Type;
-struct System_Version;
+struct ResourceManager_CultureNameResourceSetPair;
 
-struct alignas(8) System_Resources_ResourceManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* BaseNameField;  // 0x10
-    ::pha::game::System_Collections_Hashtable* ResourceSets;  // 0x18
-    ::pha::game::System_Collections_Generic_Dictionary_string__ResourceSet_* _resourceSets;  // 0x20
-    ::pha::il2cpp::Il2CppString* moduleDir;  // 0x28
-    ::pha::game::System_Reflection_Assembly* MainAssembly;  // 0x30
-    ::pha::game::System_Type* _locationInfo;  // 0x38
-    ::pha::game::System_Type* _userResourceSet;  // 0x40
-    ::pha::game::System_Globalization_CultureInfo* _neutralResourcesCulture;  // 0x48
-    ::pha::game::System_Resources_ResourceManager_CultureNameResourceSetPair* _lastUsedResourceCache;  // 0x50
+#pragma pack(push, 1)
+struct System_Resources_ResourceManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* BaseNameField;  // 0x10
+    Il2CppObject* ResourceSets;  // 0x18
+    Il2CppObject* _resourceSets;  // 0x20
+    Il2CppString* moduleDir;  // 0x28
+    Il2CppObject* MainAssembly;  // 0x30
+    Il2CppObject* _locationInfo;  // 0x38
+    Il2CppObject* _userResourceSet;  // 0x40
+    Il2CppObject* _neutralResourcesCulture;  // 0x48
+    ::pha::game::ResourceManager_CultureNameResourceSetPair* _lastUsedResourceCache;  // 0x50
     bool _ignoreCase;  // 0x58
     bool UseManifest;  // 0x59
     bool UseSatelliteAssem;  // 0x5a
     uint8_t _pad_0x5b[0x1];
-    int32_t _fallbackLoc;  // 0x5c
-    ::pha::game::System_Version* _satelliteContractVersion;  // 0x60
+    Il2CppObject* _fallbackLoc;  // 0x5c
+    Il2CppObject* _satelliteContractVersion() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x60, sizeof(value)); return value; }
+    uint8_t _pad_0x64[0x4];
     bool _lookedForSatelliteContractVersion;  // 0x68
     uint8_t _pad_0x69[0x7];
-    ::pha::game::System_Reflection_Assembly* _callingAssembly;  // 0x70
-    ::pha::game::System_Reflection_RuntimeAssembly* m_callingAssembly;  // 0x78
-    ::pha::game::System_Resources_IResourceGroveler* resourceGroveler;  // 0x80
+    Il2CppObject* _callingAssembly;  // 0x70
+    Il2CppObject* m_callingAssembly;  // 0x78
+    Il2CppObject* resourceGroveler;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Resources.ResourceManager");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDeserializing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserializing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeserialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSerializing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSerializing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CommonAssemblyInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CommonAssemblyInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_BaseName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IgnoreCase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreCase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_FallbackLocation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FallbackLocation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* GetResourceFileName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResourceFileName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetFirstResourceSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFirstResourceSet", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetResourceSet(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResourceSet", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* InternalGetResourceSet(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetResourceSet", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* InternalGetResourceSet(Il2CppObject* a0, bool a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetResourceSet", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    static void AddResourceSet(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddResourceSet", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* GetSatelliteContractVersion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSatelliteContractVersion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetNeutralResourcesLanguage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNeutralResourcesLanguage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool CompareNames(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareNames", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    void SetAppXConfiguration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAppXConfiguration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Resources_ResourceManager) == 0x88, "sizeof(System_Resources_ResourceManager)");
+static_assert(offsetof(System_Resources_ResourceManager, BaseNameField) == 0x10, "System_Resources_ResourceManager.BaseNameField");
+static_assert(offsetof(System_Resources_ResourceManager, ResourceSets) == 0x18, "System_Resources_ResourceManager.ResourceSets");
+static_assert(offsetof(System_Resources_ResourceManager, _resourceSets) == 0x20, "System_Resources_ResourceManager._resourceSets");
+static_assert(offsetof(System_Resources_ResourceManager, moduleDir) == 0x28, "System_Resources_ResourceManager.moduleDir");
+static_assert(offsetof(System_Resources_ResourceManager, MainAssembly) == 0x30, "System_Resources_ResourceManager.MainAssembly");
+static_assert(offsetof(System_Resources_ResourceManager, _locationInfo) == 0x38, "System_Resources_ResourceManager._locationInfo");
+static_assert(offsetof(System_Resources_ResourceManager, _userResourceSet) == 0x40, "System_Resources_ResourceManager._userResourceSet");
+static_assert(offsetof(System_Resources_ResourceManager, _neutralResourcesCulture) == 0x48, "System_Resources_ResourceManager._neutralResourcesCulture");
+static_assert(offsetof(System_Resources_ResourceManager, _lastUsedResourceCache) == 0x50, "System_Resources_ResourceManager._lastUsedResourceCache");
+static_assert(offsetof(System_Resources_ResourceManager, _ignoreCase) == 0x58, "System_Resources_ResourceManager._ignoreCase");
+static_assert(offsetof(System_Resources_ResourceManager, UseManifest) == 0x59, "System_Resources_ResourceManager.UseManifest");
+static_assert(offsetof(System_Resources_ResourceManager, UseSatelliteAssem) == 0x5a, "System_Resources_ResourceManager.UseSatelliteAssem");
+static_assert(offsetof(System_Resources_ResourceManager, _fallbackLoc) == 0x5c, "System_Resources_ResourceManager._fallbackLoc");
+static_assert(offsetof(System_Resources_ResourceManager, _lookedForSatelliteContractVersion) == 0x68, "System_Resources_ResourceManager._lookedForSatelliteContractVersion");
+static_assert(offsetof(System_Resources_ResourceManager, _callingAssembly) == 0x70, "System_Resources_ResourceManager._callingAssembly");
+static_assert(offsetof(System_Resources_ResourceManager, m_callingAssembly) == 0x78, "System_Resources_ResourceManager.m_callingAssembly");
+static_assert(offsetof(System_Resources_ResourceManager, resourceGroveler) == 0x80, "System_Resources_ResourceManager.resourceGroveler");
 
 }  // namespace pha::game

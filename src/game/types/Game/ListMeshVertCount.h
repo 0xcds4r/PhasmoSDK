@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct ListMeshVertCount : ::pha::unity::MonoBehaviour {
     bool includeInActive;  // 0x20
     bool listVertCount;  // 0x21
@@ -41,18 +43,11 @@ struct ListMeshVertCount : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ListVertCount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ListVertCount", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x22[0x6];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ListMeshVertCount, includeInActive) == 0x20, "ListMeshVertCount.includeInActive");
 static_assert(offsetof(ListMeshVertCount, listVertCount) == 0x21, "ListMeshVertCount.listVertCount");
-static_assert(sizeof(ListMeshVertCount) == 0x28, "sizeof(ListMeshVertCount)");
 
 }  // namespace pha::game

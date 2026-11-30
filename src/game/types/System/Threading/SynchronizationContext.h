@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_SynchronizationContext : ::pha::il2cpp::Il2CppObject {
-    int32_t _props;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct System_Threading_SynchronizationContext : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _props;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.SynchronizationContext");
+        return klass;
+    }
+    bool IsWaitNotificationRequired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWaitNotificationRequired", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Send(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Post(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Post", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OperationStarted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OperationStarted", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OperationCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OperationCompleted", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t Wait(Il2CppObject* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Wait", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    static int32_t WaitHelper(Il2CppObject* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitHelper", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void SetSynchronizationContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSynchronizationContext", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CurrentNoFlow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentNoFlow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetThreadLocalContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetThreadLocalContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* CreateCopy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCopy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_CurrentExplicit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentExplicit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_SynchronizationContext) == 0x18, "sizeof(System_Threading_SynchronizationContext)");
+static_assert(offsetof(System_Threading_SynchronizationContext, _props) == 0x10, "System_Threading_SynchronizationContext._props");
 
 }  // namespace pha::game

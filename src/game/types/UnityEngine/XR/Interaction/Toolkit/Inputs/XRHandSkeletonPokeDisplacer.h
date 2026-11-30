@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,109 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_IPokeStateDataProvider;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Object* m_PokeInteractorObject;  // 0x20
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_IPokeStateDataProvider* m_PokeInteractor;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_PokeInteractorObject;  // 0x20
+    Il2CppObject* m_PokeInteractor;  // 0x28
     float m_PokeStrengthSnapThreshold;  // 0x30
     float m_SmoothingAmount;  // 0x34
     float m_FixedOffset;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.XRHandSkeletonPokeDisplacer");
+        return klass;
+    }
+    Il2CppObject* get_pokeInteractor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pokeInteractor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pokeInteractor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pokeInteractor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_pokeStrengthSnapThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pokeStrengthSnapThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_pokeStrengthSnapThreshold(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pokeStrengthSnapThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_smoothingAmount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_smoothingAmount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_smoothingAmount(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_smoothingAmount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fixedOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fixedOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fixedOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer) == 0x40, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer, m_PokeInteractorObject) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer.m_PokeInteractorObject");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer, m_PokeInteractor) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer.m_PokeInteractor");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer, m_PokeStrengthSnapThreshold) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer.m_PokeStrengthSnapThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer, m_SmoothingAmount) == 0x34, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer.m_SmoothingAmount");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer, m_FixedOffset) == 0x38, "UnityEngine_XR_Interaction_Toolkit_Inputs_XRHandSkeletonPokeDisplacer.m_FixedOffset");
 
 }  // namespace pha::game

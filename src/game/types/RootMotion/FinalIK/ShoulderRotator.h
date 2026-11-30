@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FullBodyBipedIK;
+struct IKMapping_BoneMap;
 
-struct alignas(8) RootMotion_FinalIK_ShoulderRotator : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_ShoulderRotator : ::pha::unity::MonoBehaviour {
     float weight;  // 0x20
     float offset;  // 0x24
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x28
+    Il2CppObject* ik;  // 0x28
     bool skip;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.ShoulderRotator");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RotateShoulders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateShoulders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RotateShoulder(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateShoulder", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    ::pha::game::IKMapping_BoneMap* GetParentBoneMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentBoneMap", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKMapping_BoneMap*>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_ShoulderRotator) == 0x38, "sizeof(RootMotion_FinalIK_ShoulderRotator)");
+static_assert(offsetof(RootMotion_FinalIK_ShoulderRotator, weight) == 0x20, "RootMotion_FinalIK_ShoulderRotator.weight");
+static_assert(offsetof(RootMotion_FinalIK_ShoulderRotator, offset) == 0x24, "RootMotion_FinalIK_ShoulderRotator.offset");
+static_assert(offsetof(RootMotion_FinalIK_ShoulderRotator, ik) == 0x28, "RootMotion_FinalIK_ShoulderRotator.ik");
+static_assert(offsetof(RootMotion_FinalIK_ShoulderRotator, skip) == 0x30, "RootMotion_FinalIK_ShoulderRotator.skip");
 
 }  // namespace pha::game

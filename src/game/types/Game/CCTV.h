@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/CCTV/HighContrastIndicatorsMode.h"
+#include "game/types/Game/CCTV/VisualRecordingIndicators.h"
 #include "game/types/Game/Equipment.h"
 
 namespace pha::game {
@@ -30,198 +33,108 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct CCTVController;
-struct DG_Tweening_Sequence;
 struct GameController;
 struct LevelArea;
 struct LevelRoom;
-struct Player;
-struct UnityEngine_Light;
-struct UnityEngine_ParticleSystem;
-struct UnityEngine_Rendering_Volume;
-struct UnityEngine_Rendering_VolumeProfile;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct CCTV : ::pha::game::Equipment {
-    ::pha::game::CCTVController* cctvController;  // 0x170
-    ::pha::game::GameController* gameController;  // 0x178
-    ::pha::unity::Camera* cam;  // 0x180
-    ::pha::game::UnityEngine_Light* myLight;  // 0x188
-    bool activeOnMonitor;  // 0x190
-    uint8_t _pad_0x191[0x7];
-    Il2CppArray<::pha::unity::Renderer*>* rends;  // 0x198
-    int32_t cameraType;  // 0x1a0
-    uint8_t _pad_0x1a4[0x4];
-    ::pha::game::UnityEngine_Rendering_Volume* postProcessingVolume;  // 0x1a8
-    ::pha::game::UnityEngine_Rendering_VolumeProfile* normalProfile;  // 0x1b0
-    ::pha::game::UnityEngine_Rendering_VolumeProfile* nightVisionProfile;  // 0x1b8
-    bool isGlobalNightVisionOn;  // 0x1c0
-    bool isLocalNightVisionOn;  // 0x1c1
-    uint8_t _pad_0x1c2[0x6];
-    ::pha::unity::Transform* screenHinge;  // 0x1c8
-    ::pha::unity::GameObject* screen;  // 0x1d0
-    ::pha::game::UnityEngine_ParticleSystem* redBlink;  // 0x1d8
-    ::pha::game::UnityEngine_UI_Image* mapIcon;  // 0x1e0
-    ::pha::game::UnityEngine_UI_Image* coneIcon;  // 0x1e8
-    int32_t floorType;  // 0x1f0
-    bool useKeyIsPressed;  // 0x1f4
-    uint8_t _pad_0x1f5[0x3];
-    ::pha::game::DG_Tweening_Sequence* redLightBlink;  // 0x1f8
-    ::pha::unity::Vector3 originalScreenRotation;  // 0x200
-    bool cameraOn;  // 0x20c
-    bool screenOpen;  // 0x20d
-    uint8_t _pad_0x20e[0x2];
-    ::pha::game::LevelArea* levelArea;  // 0x210
-    ::pha::game::LevelRoom* currentRoom;  // 0x218
+    ::pha::game::CCTVController* cctvController;  // 0x3d8
+    ::pha::game::GameController* gameController;  // 0x3e0
+    Il2CppObject* cam;  // 0x3e8
+    Il2CppObject* myLight;  // 0x3f0
+    Il2CppObject* losSensor;  // 0x3f8
+    Il2CppObject* rangeSensor;  // 0x400
+    bool field_408;  // 0x408
+    uint8_t _pad_0x409[0x7];
+    Il2CppObject* rends;  // 0x410
+    ::pha::game::CCTV_CameraType field_418;  // 0x418
+    uint8_t _pad_0x41c[0x4];
+    Il2CppObject* postProcessingVolume;  // 0x420
+    Il2CppObject* normalProfile;  // 0x428
+    Il2CppObject* nightVisionProfile;  // 0x430
+    bool field_438;  // 0x438
+    bool field_439;  // 0x439
+    uint8_t _pad_0x43a[0x6];
+    Il2CppObject* screenHinge;  // 0x440
+    Il2CppObject* screen;  // 0x448
+    Il2CppObject* recordingIndicator;  // 0x450
+    Il2CppObject* canRecordIndicator;  // 0x458
+    Il2CppObject* recordedIndicator;  // 0x460
+    float canRecordIndicatorDuplicateFadeAlpha;  // 0x468
+    uint8_t _pad_0x46c[0x4];
+    Il2CppObject* redBlink;  // 0x470
+    Il2CppObject* recordingFill;  // 0x478
+    Il2CppObject* startRecordingClip;  // 0x480
+    Il2CppObject* recordSuccessClip;  // 0x488
+    Il2CppObject* nightVisionOnClip;  // 0x490
+    Il2CppObject* nightVisionOffClip;  // 0x498
+    Il2CppObject* evidenceTextBackground;  // 0x4a0
+    Il2CppObject* evidenceText;  // 0x4a8
+    Il2CppObject* timeText;  // 0x4b0
+    ::pha::game::CCTV_HighContrastIndicatorsMode highContrastMode;  // 0x4b8
+    Il2CppObject* field_4e8;  // 0x4e8
+    Il2CppObject* field_4f0;  // 0x4f0
+    ::pha::game::LevelRoom_Type floorType;  // 0x4f8
+    bool field_4fc;  // 0x4fc
+    uint8_t _pad_0x4fd[0x3];
+    Il2CppObject* field_500;  // 0x500
+    Il2CppObject* field_508;  // 0x508
+    Il2CppObject* field_510;  // 0x510
+    Il2CppObject* originalScreenRotation;  // 0x518
+    uint8_t _pad_0x520[0x4];
+    bool field_524;  // 0x524
+    bool field_525;  // 0x525
+    uint8_t _pad_0x526[0x2];
+    ::pha::game::LevelArea* levelArea;  // 0x528
+    ::pha::game::LevelRoom* currentRoom;  // 0x530
+    bool field_538;  // 0x538
+    bool field_539;  // 0x539
+    bool field_53a;  // 0x53a
+    uint8_t _pad_0x53b[0x5];
+    Il2CppObject* field_540;  // 0x540
+    float field_548;  // 0x548
+    int32_t field_54c;  // 0x54c
+    Il2CppObject* field_550;  // 0x550
+    Il2CppObject* field_554() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x554, sizeof(value)); return value; }
+    bool field_558;  // 0x558
+    uint8_t _pad_0x559[0x7];
+    ::pha::game::CCTV_VisualRecordingIndicators field_560;  // 0x560
+    bool field_590;  // 0x590
+    uint8_t _pad_0x591[0x7];
+    Il2CppString* field_598;  // 0x598
+    bool field_5a0;  // 0x5a0
+    uint8_t _pad_0x5a1[0x3];
+    float placedLOSDistance;  // 0x5a4
+    float placedRangeSensorZScale;  // 0x5a8
+    float placedRangeSensorZPos;  // 0x5ac
+    float screenOpenDelay;  // 0x5b0
+    uint8_t _pad_0x5b4[0x4];
+    Il2CppObject* staticFeedMat;  // 0x5b8
+    Il2CppString* shaderEmissionColourKeyword;  // 0x5c0
+    Il2CppObject* defaultEmissionColor;  // 0x5c8
+    uint8_t _pad_0x5d0[0x8];
+    Il2CppObject* nvEmissionColor;  // 0x5d8
+    uint8_t _pad_0x5e0[0x8];
+    Il2CppObject* field_5e8;  // 0x5e8
+    Il2CppObject* field_5f0;  // 0x5f0
+    Il2CppObject* field_5f8;  // 0x5f8
+    Il2CppObject* field_600;  // 0x600
+    bool field_608;  // 0x608
+    uint8_t _pad_0x609[0x3];
+    int32_t field_60c;  // 0x60c
+    float openDuration;  // 0x610
+    float screenCloseDelay;  // 0x614
+    float closeDuration;  // 0x618
+    float field_61c;  // 0x61c
+    float field_620;  // 0x620
+    float field_624;  // 0x624
+    bool field_628;  // 0x628
+    uint8_t _pad_0x629[0x7];
+    Il2CppObject* field_630;  // 0x630
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CCTV");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetupChecks() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupChecks", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetupCCTV() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupCCTV", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetupVideo() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupVideo", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CheckNightVision(::pha::game::Player* a0, ::pha::game::LevelRoom* a1, ::pha::game::LevelRoom* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckNightVision", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void CheckNightVision() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckNightVision", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CheckNightvision(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckNightvision", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OpenScreen(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenScreen", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CloseScreen(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CloseScreen", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ToggleCamera(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleCamera", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CheckNightVisionEffects() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckNightVisionEffects", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ForceClose() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceClose", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void NetworkSwitchCameraState(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("NetworkSwitchCameraState", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TurnBlink(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnBlink", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TurnLocalNightVisionOn() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnLocalNightVisionOn", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TurnLocalNightVisionOff() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnLocalNightVisionOff", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void UseNetworked(bool a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
@@ -237,8 +150,190 @@ struct CCTV : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
+    bool CanSeeEvidence(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanSeeEvidence", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SetVisualRecordingIndicators(::pha::game::CCTV_VisualRecordingIndicators* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVisualRecordingIndicators", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetCanRecordIndicatorAlpha(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCanRecordIndicatorAlpha", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    void CheckIfGrabbedOutsideTruck() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfGrabbedOutsideTruck", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScreen(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScreen", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void StopRecordingSynced() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopRecordingSynced", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ToggleCamera(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartRecording() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartRecording", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsRecording() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRecording", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void DetermineCurrentRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetermineCurrentRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* AddVideoToJournal(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, bool a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddVideoToJournal", 8);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    int32_t DecreaseZoomLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecreaseZoomLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void CheckNightVisionEffects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckNightVisionEffects", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void TurnOff() {
         static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetSensorToDefaultValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSensorToDefaultValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartRecordingSynced() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartRecordingSynced", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void NetworkSwitchCameraState(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkSwitchCameraState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StopRecording() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopRecording", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void DetachFromTripodForThrowNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetachFromTripodForThrowNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HoldUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoldUse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetZoomLevel(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetZoomLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnLanguageChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageChanged", 0);
         if (!method) {
             return;
         }
@@ -251,12 +346,40 @@ struct CCTV : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 4);
+    void HoldUseUnpress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoldUseUnpress", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1, a2, a3);
+        method.Invoke<void>(this);
+    }
+    void RestoreVisualRecordingIndicators(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreVisualRecordingIndicators", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetRecording(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRecording", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::LevelRoom* get_CurrentRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentRoom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::LevelRoom*>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void PlaceOnTripodNetworked(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("PlaceOnTripodNetworked", 1);
@@ -265,40 +388,175 @@ struct CCTV : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0);
     }
-    void CheckIfGrabbedOutsideTruck() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfGrabbedOutsideTruck", 0);
+    void PlaceInSocketAttached(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocketAttached", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TurnLocalNightVisionOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnLocalNightVisionOff", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t IncreaseZoomLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncreaseZoomLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void TurnBlink(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnBlink", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetRecordingIndicators(Il2CppObject* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRecordingIndicators", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void TurnLocalNightVisionOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnLocalNightVisionOn", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlaceInSocketNetworked(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocketNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetZoomLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetZoomLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetSensorToPlacedValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSensorToPlacedValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CloseScreen(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseScreen", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(CCTV, cctvController) == 0x170, "CCTV.cctvController");
-static_assert(offsetof(CCTV, gameController) == 0x178, "CCTV.gameController");
-static_assert(offsetof(CCTV, cam) == 0x180, "CCTV.cam");
-static_assert(offsetof(CCTV, myLight) == 0x188, "CCTV.myLight");
-static_assert(offsetof(CCTV, activeOnMonitor) == 0x190, "CCTV.activeOnMonitor");
-static_assert(offsetof(CCTV, rends) == 0x198, "CCTV.rends");
-static_assert(offsetof(CCTV, cameraType) == 0x1a0, "CCTV.cameraType");
-static_assert(offsetof(CCTV, postProcessingVolume) == 0x1a8, "CCTV.postProcessingVolume");
-static_assert(offsetof(CCTV, normalProfile) == 0x1b0, "CCTV.normalProfile");
-static_assert(offsetof(CCTV, nightVisionProfile) == 0x1b8, "CCTV.nightVisionProfile");
-static_assert(offsetof(CCTV, isGlobalNightVisionOn) == 0x1c0, "CCTV.isGlobalNightVisionOn");
-static_assert(offsetof(CCTV, isLocalNightVisionOn) == 0x1c1, "CCTV.isLocalNightVisionOn");
-static_assert(offsetof(CCTV, screenHinge) == 0x1c8, "CCTV.screenHinge");
-static_assert(offsetof(CCTV, screen) == 0x1d0, "CCTV.screen");
-static_assert(offsetof(CCTV, redBlink) == 0x1d8, "CCTV.redBlink");
-static_assert(offsetof(CCTV, mapIcon) == 0x1e0, "CCTV.mapIcon");
-static_assert(offsetof(CCTV, coneIcon) == 0x1e8, "CCTV.coneIcon");
-static_assert(offsetof(CCTV, floorType) == 0x1f0, "CCTV.floorType");
-static_assert(offsetof(CCTV, useKeyIsPressed) == 0x1f4, "CCTV.useKeyIsPressed");
-static_assert(offsetof(CCTV, redLightBlink) == 0x1f8, "CCTV.redLightBlink");
-static_assert(offsetof(CCTV, originalScreenRotation) == 0x200, "CCTV.originalScreenRotation");
-static_assert(offsetof(CCTV, cameraOn) == 0x20c, "CCTV.cameraOn");
-static_assert(offsetof(CCTV, screenOpen) == 0x20d, "CCTV.screenOpen");
-static_assert(offsetof(CCTV, levelArea) == 0x210, "CCTV.levelArea");
-static_assert(offsetof(CCTV, currentRoom) == 0x218, "CCTV.currentRoom");
-static_assert(sizeof(CCTV) == 0x220, "sizeof(CCTV)");
+static_assert(offsetof(CCTV, cctvController) == 0x3d8, "CCTV.cctvController");
+static_assert(offsetof(CCTV, gameController) == 0x3e0, "CCTV.gameController");
+static_assert(offsetof(CCTV, cam) == 0x3e8, "CCTV.cam");
+static_assert(offsetof(CCTV, myLight) == 0x3f0, "CCTV.myLight");
+static_assert(offsetof(CCTV, losSensor) == 0x3f8, "CCTV.losSensor");
+static_assert(offsetof(CCTV, rangeSensor) == 0x400, "CCTV.rangeSensor");
+static_assert(offsetof(CCTV, field_408) == 0x408, "CCTV.field_408");
+static_assert(offsetof(CCTV, rends) == 0x410, "CCTV.rends");
+static_assert(offsetof(CCTV, field_418) == 0x418, "CCTV.field_418");
+static_assert(offsetof(CCTV, postProcessingVolume) == 0x420, "CCTV.postProcessingVolume");
+static_assert(offsetof(CCTV, normalProfile) == 0x428, "CCTV.normalProfile");
+static_assert(offsetof(CCTV, nightVisionProfile) == 0x430, "CCTV.nightVisionProfile");
+static_assert(offsetof(CCTV, field_438) == 0x438, "CCTV.field_438");
+static_assert(offsetof(CCTV, field_439) == 0x439, "CCTV.field_439");
+static_assert(offsetof(CCTV, screenHinge) == 0x440, "CCTV.screenHinge");
+static_assert(offsetof(CCTV, screen) == 0x448, "CCTV.screen");
+static_assert(offsetof(CCTV, recordingIndicator) == 0x450, "CCTV.recordingIndicator");
+static_assert(offsetof(CCTV, canRecordIndicator) == 0x458, "CCTV.canRecordIndicator");
+static_assert(offsetof(CCTV, recordedIndicator) == 0x460, "CCTV.recordedIndicator");
+static_assert(offsetof(CCTV, canRecordIndicatorDuplicateFadeAlpha) == 0x468, "CCTV.canRecordIndicatorDuplicateFadeAlpha");
+static_assert(offsetof(CCTV, redBlink) == 0x470, "CCTV.redBlink");
+static_assert(offsetof(CCTV, recordingFill) == 0x478, "CCTV.recordingFill");
+static_assert(offsetof(CCTV, startRecordingClip) == 0x480, "CCTV.startRecordingClip");
+static_assert(offsetof(CCTV, recordSuccessClip) == 0x488, "CCTV.recordSuccessClip");
+static_assert(offsetof(CCTV, nightVisionOnClip) == 0x490, "CCTV.nightVisionOnClip");
+static_assert(offsetof(CCTV, nightVisionOffClip) == 0x498, "CCTV.nightVisionOffClip");
+static_assert(offsetof(CCTV, evidenceTextBackground) == 0x4a0, "CCTV.evidenceTextBackground");
+static_assert(offsetof(CCTV, evidenceText) == 0x4a8, "CCTV.evidenceText");
+static_assert(offsetof(CCTV, timeText) == 0x4b0, "CCTV.timeText");
+static_assert(offsetof(CCTV, highContrastMode) == 0x4b8, "CCTV.highContrastMode");
+static_assert(offsetof(CCTV, field_4e8) == 0x4e8, "CCTV.field_4e8");
+static_assert(offsetof(CCTV, field_4f0) == 0x4f0, "CCTV.field_4f0");
+static_assert(offsetof(CCTV, floorType) == 0x4f8, "CCTV.floorType");
+static_assert(offsetof(CCTV, field_4fc) == 0x4fc, "CCTV.field_4fc");
+static_assert(offsetof(CCTV, field_500) == 0x500, "CCTV.field_500");
+static_assert(offsetof(CCTV, field_508) == 0x508, "CCTV.field_508");
+static_assert(offsetof(CCTV, field_510) == 0x510, "CCTV.field_510");
+static_assert(offsetof(CCTV, originalScreenRotation) == 0x518, "CCTV.originalScreenRotation");
+static_assert(offsetof(CCTV, field_524) == 0x524, "CCTV.field_524");
+static_assert(offsetof(CCTV, field_525) == 0x525, "CCTV.field_525");
+static_assert(offsetof(CCTV, levelArea) == 0x528, "CCTV.levelArea");
+static_assert(offsetof(CCTV, currentRoom) == 0x530, "CCTV.currentRoom");
+static_assert(offsetof(CCTV, field_538) == 0x538, "CCTV.field_538");
+static_assert(offsetof(CCTV, field_539) == 0x539, "CCTV.field_539");
+static_assert(offsetof(CCTV, field_53a) == 0x53a, "CCTV.field_53a");
+static_assert(offsetof(CCTV, field_540) == 0x540, "CCTV.field_540");
+static_assert(offsetof(CCTV, field_548) == 0x548, "CCTV.field_548");
+static_assert(offsetof(CCTV, field_54c) == 0x54c, "CCTV.field_54c");
+static_assert(offsetof(CCTV, field_550) == 0x550, "CCTV.field_550");
+static_assert(offsetof(CCTV, field_558) == 0x558, "CCTV.field_558");
+static_assert(offsetof(CCTV, field_560) == 0x560, "CCTV.field_560");
+static_assert(offsetof(CCTV, field_590) == 0x590, "CCTV.field_590");
+static_assert(offsetof(CCTV, field_598) == 0x598, "CCTV.field_598");
+static_assert(offsetof(CCTV, field_5a0) == 0x5a0, "CCTV.field_5a0");
+static_assert(offsetof(CCTV, placedLOSDistance) == 0x5a4, "CCTV.placedLOSDistance");
+static_assert(offsetof(CCTV, placedRangeSensorZScale) == 0x5a8, "CCTV.placedRangeSensorZScale");
+static_assert(offsetof(CCTV, placedRangeSensorZPos) == 0x5ac, "CCTV.placedRangeSensorZPos");
+static_assert(offsetof(CCTV, screenOpenDelay) == 0x5b0, "CCTV.screenOpenDelay");
+static_assert(offsetof(CCTV, staticFeedMat) == 0x5b8, "CCTV.staticFeedMat");
+static_assert(offsetof(CCTV, shaderEmissionColourKeyword) == 0x5c0, "CCTV.shaderEmissionColourKeyword");
+static_assert(offsetof(CCTV, defaultEmissionColor) == 0x5c8, "CCTV.defaultEmissionColor");
+static_assert(offsetof(CCTV, nvEmissionColor) == 0x5d8, "CCTV.nvEmissionColor");
+static_assert(offsetof(CCTV, field_5e8) == 0x5e8, "CCTV.field_5e8");
+static_assert(offsetof(CCTV, field_5f0) == 0x5f0, "CCTV.field_5f0");
+static_assert(offsetof(CCTV, field_5f8) == 0x5f8, "CCTV.field_5f8");
+static_assert(offsetof(CCTV, field_600) == 0x600, "CCTV.field_600");
+static_assert(offsetof(CCTV, field_608) == 0x608, "CCTV.field_608");
+static_assert(offsetof(CCTV, field_60c) == 0x60c, "CCTV.field_60c");
+static_assert(offsetof(CCTV, openDuration) == 0x610, "CCTV.openDuration");
+static_assert(offsetof(CCTV, screenCloseDelay) == 0x614, "CCTV.screenCloseDelay");
+static_assert(offsetof(CCTV, closeDuration) == 0x618, "CCTV.closeDuration");
+static_assert(offsetof(CCTV, field_61c) == 0x61c, "CCTV.field_61c");
+static_assert(offsetof(CCTV, field_620) == 0x620, "CCTV.field_620");
+static_assert(offsetof(CCTV, field_624) == 0x624, "CCTV.field_624");
+static_assert(offsetof(CCTV, field_628) == 0x628, "CCTV.field_628");
+static_assert(offsetof(CCTV, field_630) == 0x630, "CCTV.field_630");
 
 }  // namespace pha::game

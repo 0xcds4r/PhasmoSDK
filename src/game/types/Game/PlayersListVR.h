@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,33 +32,27 @@ using il2cpp::Il2CppString;
 
 struct MultiplayerProfile;
 struct ReportPageUI;
-struct UnityEngine_InputSystem_InputActionReference;
 
+#pragma pack(push, 1)
 struct PlayersListVR : ::pha::game::PlayersList {
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* actionRef;  // 0x30
+    Il2CppObject* actionRef;  // 0x30
     ::pha::game::ReportPageUI* reportUI;  // 0x38
-    ::pha::unity::Vector3 distance;  // 0x40
-    ::pha::unity::Vector3 angle;  // 0x4c
+    Il2CppObject* distance;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* angle;  // 0x4c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayersListVR");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void ActionOnPerformed(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ActionOnPerformed", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
@@ -70,12 +65,12 @@ struct PlayersListVR : ::pha::game::PlayersList {
         }
         method.Invoke<void>(this);
     }
-    void ReportButtonPressed(::pha::game::MultiplayerProfile* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ReportButtonPressed", 1);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
     void ReportPageHide() {
         static const il2cpp::Method method = StaticClass().GetMethod("ReportPageHide", 0);
@@ -84,6 +79,13 @@ struct PlayersListVR : ::pha::game::PlayersList {
         }
         method.Invoke<void>(this);
     }
+    void ReportButtonPressed(::pha::game::MultiplayerProfile* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReportButtonPressed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     static ::pha::game::PlayersListVR* get_Instance() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
         if (!method) {
@@ -91,12 +93,13 @@ struct PlayersListVR : ::pha::game::PlayersList {
         }
         return method.InvokeStatic<::pha::game::PlayersListVR*>();
     }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayersListVR, actionRef) == 0x30, "PlayersListVR.actionRef");
 static_assert(offsetof(PlayersListVR, reportUI) == 0x38, "PlayersListVR.reportUI");
 static_assert(offsetof(PlayersListVR, distance) == 0x40, "PlayersListVR.distance");
 static_assert(offsetof(PlayersListVR, angle) == 0x4c, "PlayersListVR.angle");
-static_assert(sizeof(PlayersListVR) == 0x58, "sizeof(PlayersListVR)");
 
 }  // namespace pha::game

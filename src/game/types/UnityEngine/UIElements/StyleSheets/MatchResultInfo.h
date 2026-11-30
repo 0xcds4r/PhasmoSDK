@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_StyleSheets_MatchResultInfo : ::pha::il2cpp::Il2CppObject {
-    bool success;  // 0x10
-    uint8_t _pad_0x11[0x3];
-    int32_t triggerPseudoMask;  // 0x14
-    int32_t dependencyPseudoMask;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheets_MatchResultInfo {
+    bool success;  // 0x0
+    uint8_t _pad_0x1[0x3];
+    Il2CppObject* triggerPseudoMask;  // 0x4
+    Il2CppObject* dependencyPseudoMask() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.MatchResultInfo");
+        return klass;
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_MatchResultInfo) == 0x20, "sizeof(UnityEngine_UIElements_StyleSheets_MatchResultInfo)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_MatchResultInfo, success) == 0x0, "UnityEngine_UIElements_StyleSheets_MatchResultInfo.success");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_MatchResultInfo, triggerPseudoMask) == 0x4, "UnityEngine_UIElements_StyleSheets_MatchResultInfo.triggerPseudoMask");
 
 }  // namespace pha::game

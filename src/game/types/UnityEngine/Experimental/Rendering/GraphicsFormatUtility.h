@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,253 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Experimental_Rendering_GraphicsFormatUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_Rendering_GraphicsFormatUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.Rendering.GraphicsFormatUtility");
+        return klass;
+    }
+    static Il2CppObject* GetFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetGraphicsFormat_Native_TextureFormat(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsFormat_Native_TextureFormat", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetGraphicsFormat_Native_RenderTextureFormat(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsFormat_Native_RenderTextureFormat", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetDepthStencilFormatFromBitsLegacy_Native(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDepthStencilFormatFromBitsLegacy_Native", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetDepthStencilFormat(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDepthStencilFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t GetDepthBits(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDepthBits", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* GetDepthStencilFormat(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDepthStencilFormat", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool IsSRGBFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSRGBFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetSRGBFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSRGBFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetLinearFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLinearFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetRenderTextureFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderTextureFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint32_t GetAlphaComponentCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAlphaComponentCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t GetComponentCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetComponentCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static Il2CppString* GetFormatString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormatString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool IsCompressedFormat_Native_TextureFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCompressedFormat_Native_TextureFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsCompressedFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCompressedFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool CanDecompressFormat(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanDecompressFormat", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool CanDecompressFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanDecompressFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsAlphaOnlyFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAlphaOnlyFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool HasAlphaChannel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasAlphaChannel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsDepthFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDepthFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsStencilFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsStencilFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsDepthStencilFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDepthStencilFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsFloatFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFloatFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsHalfFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHalfFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPVRTCFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPVRTCFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsCrunchFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCrunchFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetSwizzleR(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSwizzleR", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetSwizzleG(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSwizzleG", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetSwizzleB(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSwizzleB", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetSwizzleA(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSwizzleA", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint32_t GetBlockSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBlockSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static Il2CppObject* GetFormat_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormat_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void GetFormatString_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormatString_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_Rendering_GraphicsFormatUtility) == 0x10, "sizeof(UnityEngine_Experimental_Rendering_GraphicsFormatUtility)");
+
 
 }  // namespace pha::game

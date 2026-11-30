@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,29 +29,44 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Contract;
+struct ES3Settings;
 struct Map;
-struct System_Collections_Generic_List_Contract_;
-struct TMPro_TextMeshProUGUI;
 
+#pragma pack(push, 1)
 struct LevelSelectionManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TextMeshProUGUI* totalRoomsText;  // 0x20
-    ::pha::game::TMPro_TextMeshProUGUI* totalFloorsText;  // 0x28
-    Il2CppArray<::pha::game::Contract*>* contracts;  // 0x30
-    ::pha::game::Contract* votedContract;  // 0x38
-    ::pha::game::System_Collections_Generic_List_Contract_* mostVotedMaps;  // 0x40
+    Il2CppObject* totalRoomsText;  // 0x20
+    Il2CppObject* totalFloorsText;  // 0x28
+    ::pha::game::Contract* contracts;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    ::pha::game::Contract* votedContract;  // 0x40
+    Il2CppObject* seasonalEventToggleContainer;  // 0x48
+    Il2CppObject* seasonalEventToggleIcon;  // 0x50
+    Il2CppObject* seasonalEventToggleOn;  // 0x58
+    Il2CppObject* selectSmallMapsButton;  // 0x60
+    Il2CppObject* selectMediumMapsButton;  // 0x68
+    Il2CppObject* selectLargeMapsButton;  // 0x70
+    Il2CppObject* selectAllMapsButton;  // 0x78
+    ::pha::game::ES3Settings* field_80;  // 0x80
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelSelectionManager");
         return klass;
     }
-    Il2CppObject* Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void VoteMap(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VoteMap", 1);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this, a0);
     }
     void OnDestroy() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SelectMediumMaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectMediumMaps", 0);
         if (!method) {
             return;
         }
@@ -63,6 +79,48 @@ struct LevelSelectionManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void ContractUnHovered(::pha::game::Contract* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContractUnHovered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetVotesForGameStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetVotesForGameStart", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ContractHovered(::pha::game::Contract* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContractHovered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SelectLargeMaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectLargeMaps", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SelectSmallMaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectSmallMaps", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void UnlockMap(::pha::game::Map* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("UnlockMap", 1);
         if (!method) {
@@ -70,15 +128,29 @@ struct LevelSelectionManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void VoteRandom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("VoteRandom", 0);
+    bool GetMapByUniqueMapId(int32_t a0, ::pha::game::Map* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMapByUniqueMapId", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void SelectAllMaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectAllMaps", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void VoteMap(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("VoteMap", 1);
+    void EnableSeasonalMaps(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableSeasonalMaps", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void VotesChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VotesChanged", 1);
         if (!method) {
             return;
         }
@@ -91,48 +163,21 @@ struct LevelSelectionManager : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<::pha::game::Map*>(this, a0);
     }
-    void ContractHovered(::pha::game::Contract* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ContractHovered", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ContractUnHovered() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ContractUnHovered", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void VotesChanged(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("VotesChanged", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool CalculateMostVotedMap(Il2CppObject** a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CalculateMostVotedMap", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void ResetVotes() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetVotes", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LevelSelectionManager, totalRoomsText) == 0x20, "LevelSelectionManager.totalRoomsText");
 static_assert(offsetof(LevelSelectionManager, totalFloorsText) == 0x28, "LevelSelectionManager.totalFloorsText");
 static_assert(offsetof(LevelSelectionManager, contracts) == 0x30, "LevelSelectionManager.contracts");
-static_assert(offsetof(LevelSelectionManager, votedContract) == 0x38, "LevelSelectionManager.votedContract");
-static_assert(offsetof(LevelSelectionManager, mostVotedMaps) == 0x40, "LevelSelectionManager.mostVotedMaps");
-static_assert(sizeof(LevelSelectionManager) == 0x48, "sizeof(LevelSelectionManager)");
+static_assert(offsetof(LevelSelectionManager, field_38) == 0x38, "LevelSelectionManager.field_38");
+static_assert(offsetof(LevelSelectionManager, votedContract) == 0x40, "LevelSelectionManager.votedContract");
+static_assert(offsetof(LevelSelectionManager, seasonalEventToggleContainer) == 0x48, "LevelSelectionManager.seasonalEventToggleContainer");
+static_assert(offsetof(LevelSelectionManager, seasonalEventToggleIcon) == 0x50, "LevelSelectionManager.seasonalEventToggleIcon");
+static_assert(offsetof(LevelSelectionManager, seasonalEventToggleOn) == 0x58, "LevelSelectionManager.seasonalEventToggleOn");
+static_assert(offsetof(LevelSelectionManager, selectSmallMapsButton) == 0x60, "LevelSelectionManager.selectSmallMapsButton");
+static_assert(offsetof(LevelSelectionManager, selectMediumMapsButton) == 0x68, "LevelSelectionManager.selectMediumMapsButton");
+static_assert(offsetof(LevelSelectionManager, selectLargeMapsButton) == 0x70, "LevelSelectionManager.selectLargeMapsButton");
+static_assert(offsetof(LevelSelectionManager, selectAllMapsButton) == 0x78, "LevelSelectionManager.selectAllMapsButton");
+static_assert(offsetof(LevelSelectionManager, field_80) == 0x80, "LevelSelectionManager.field_80");
 
 }  // namespace pha::game

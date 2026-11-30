@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-#include "game/types/System/TimeSpan.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,12 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_DaylightTimeStruct : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_DateTime Start;  // 0x10
-    ::pha::game::System_DateTime End;  // 0x18
-    ::pha::game::System_TimeSpan Delta;  // 0x20
+#pragma pack(push, 1)
+struct System_Globalization_DaylightTimeStruct {
+    Il2CppObject* Start;  // 0x0
+    Il2CppObject* End;  // 0x8
+    Il2CppObject* Delta;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.DaylightTimeStruct");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_DaylightTimeStruct) == 0x28, "sizeof(System_Globalization_DaylightTimeStruct)");
+static_assert(offsetof(System_Globalization_DaylightTimeStruct, Start) == 0x0, "System_Globalization_DaylightTimeStruct.Start");
+static_assert(offsetof(System_Globalization_DaylightTimeStruct, End) == 0x8, "System_Globalization_DaylightTimeStruct.End");
+static_assert(offsetof(System_Globalization_DaylightTimeStruct, Delta) == 0x10, "System_Globalization_DaylightTimeStruct.Delta");
 
 }  // namespace pha::game

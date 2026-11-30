@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Func_IXRHoverInteractor__IXRHoverInteractable__bool_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_XRHoverFilterDelegate : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Func_IXRHoverInteractor__IXRHoverInteractable__bool_* _delegateToProcess_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Filtering_XRHoverFilterDelegate : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _delegateToProcess_k__BackingField;  // 0x10
     bool _canProcess_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Filtering.XRHoverFilterDelegate");
+        return klass;
+    }
+    Il2CppObject* get_delegateToProcess() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_delegateToProcess", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_delegateToProcess(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_delegateToProcess", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_canProcess() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canProcess", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_canProcess(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_canProcess", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Process(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRHoverFilterDelegate) == 0x20, "sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRHoverFilterDelegate)");
+
 
 }  // namespace pha::game

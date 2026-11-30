@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,39 +28,441 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_bool_;
-struct System_Collections_Generic_List_DebugUI_Panel_;
-struct System_Collections_ObjectModel_ReadOnlyCollection_DebugUI_Panel_;
-struct UnityEngine_InputSystem_InputActionMap;
-struct UnityEngine_Rendering_DebugActionDesc;
-struct UnityEngine_Rendering_DebugActionState;
-struct UnityEngine_Rendering_DebugManager_UIState;
-struct UnityEngine_Rendering_UI_DebugUIHandlerCanvas;
-struct UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas;
+struct DebugManager_UIState;
+struct DebugUI_IContainer;
+struct DebugUI_Panel;
+struct DebugUI_Widget;
 
-struct alignas(8) UnityEngine_Rendering_DebugManager : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_Rendering_DebugActionDesc*>* m_DebugActions;  // 0x10
-    Il2CppArray<::pha::game::UnityEngine_Rendering_DebugActionState*>* m_DebugActionStates;  // 0x18
-    ::pha::game::UnityEngine_InputSystem_InputActionMap* debugActionMap;  // 0x20
-    ::pha::game::System_Collections_ObjectModel_ReadOnlyCollection_DebugUI_Panel_* m_ReadOnlyPanels;  // 0x28
-    ::pha::game::System_Collections_Generic_List_DebugUI_Panel_* m_Panels;  // 0x30
-    ::pha::game::System_Action_bool_* onDisplayRuntimeUIChanged;  // 0x38
-    ::pha::game::System_Action* onSetDirty;  // 0x40
-    ::pha::game::System_Action* resetData;  // 0x48
-    bool refreshEditorRequested;  // 0x50
-    uint8_t _pad_0x51[0x7];
-    ::pha::game::System_Nullable_int_ m_RequestedPanelIndex;  // 0x58
-    ::pha::unity::GameObject* m_Root;  // 0x60
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerCanvas* m_RootUICanvas;  // 0x68
-    ::pha::unity::GameObject* m_PersistentRoot;  // 0x70
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas* m_RootUIPersistentCanvas;  // 0x78
-    ::pha::game::UnityEngine_Rendering_DebugManager_UIState* editorUIState;  // 0x80
-    bool m_EnableRuntimeUI;  // 0x88
-    uint8_t _pad_0x89[0x7];
-    ::pha::game::UnityEngine_Rendering_DebugManager_UIState* runtimeUIState;  // 0x90
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_DebugManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_DebugActions;  // 0x10
+    Il2CppObject* m_DebugActionStates;  // 0x18
+    Il2CppObject* debugActionMap;  // 0x20
+    ::pha::game::DebugManager_UIState* editorUIState;  // 0x28
+    bool m_EnableRuntimeUI;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    ::pha::game::DebugManager_UIState* runtimeUIState;  // 0x38
+    Il2CppObject* m_ReadOnlyPanels;  // 0x40
+    Il2CppObject* m_Panels;  // 0x48
+    Il2CppObject* onDisplayRuntimeUIChanged;  // 0x50
+    Il2CppObject* onSetDirty;  // 0x58
+    Il2CppObject* resetData;  // 0x60
+    bool refreshEditorRequested;  // 0x68
+    uint8_t _pad_0x69[0x3];
+    Il2CppObject* m_RequestedPanelIndex;  // 0x6c
+    uint8_t _pad_0x74[0x4];
+    Il2CppObject* m_Root;  // 0x78
+    Il2CppObject* m_RootUICanvas;  // 0x80
+    Il2CppObject* m_PersistentRoot;  // 0x88
+    Il2CppObject* m_RootUIPersistentCanvas;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.DebugManager");
+        return klass;
+    }
+    void RegisterActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnableInputActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableInputActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddAction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAction", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SampleAction(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SampleAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateAction(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    bool GetActionToggleDebugMenuWithTouch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActionToggleDebugMenuWithTouch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool GetActionReleaseScrollTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActionReleaseScrollTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RegisterInputs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterInputs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void add_windowStateChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_windowStateChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_windowStateChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_windowStateChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool get_displayEditorUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayEditorUI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_displayEditorUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayEditorUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableRuntimeUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableRuntimeUI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableRuntimeUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableRuntimeUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_displayRuntimeUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayRuntimeUI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_displayRuntimeUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayRuntimeUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_displayPersistentRuntimeUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayPersistentRuntimeUI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_displayPersistentRuntimeUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayPersistentRuntimeUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void UpdateReadOnlyCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateReadOnlyCollection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_panels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_panels", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_onDisplayRuntimeUIChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onDisplayRuntimeUIChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onDisplayRuntimeUIChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onDisplayRuntimeUIChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_onSetDirty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onSetDirty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onSetDirty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onSetDirty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_resetData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_resetData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_resetData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_resetData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isAnyDebugUIActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isAnyDebugUIActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RefreshEditor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshEditor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReDrawOnScreenDebug() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReDrawOnScreenDebug", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void RegisterRootCanvas(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterRootCanvas", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChangeSelection(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeSelection", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetScrollTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScrollTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnsurePersistentCanvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsurePersistentCanvas", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TogglePersistent(::pha::game::DebugUI_Widget* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TogglePersistent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnPanelDirty(::pha::game::DebugUI_Panel* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPanelDirty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t PanelIndex(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PanelIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppString* PanelDiplayName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PanelDiplayName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void RequestEditorWindowPanelIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestEditorWindowPanelIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetRequestedEditorWindowPanelIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequestedEditorWindowPanelIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::DebugUI_Panel* GetPanel(Il2CppString* a0, bool a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPanel", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DebugUI_Panel*>(this, a0, a1, a2, a3);
+    }
+    int32_t FindPanelIndex(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindPanelIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void RemovePanel(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RemovePanel", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemovePanel(::pha::game::DebugUI_Panel* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RemovePanel", {"DebugUI.Panel"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::DebugUI_Widget* GetItems(::pha::game::DebugUI_Flags a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetItems", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DebugUI_Widget*>(this, a0);
+    }
+    ::pha::game::DebugUI_Widget* GetItemsFromContainer(::pha::game::DebugUI_Flags a0, ::pha::game::DebugUI_IContainer* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetItemsFromContainer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DebugUI_Widget*>(this, a0, a1);
+    }
+    ::pha::game::DebugUI_Widget* GetItem(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetItem", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DebugUI_Widget*>(this, a0);
+    }
+    ::pha::game::DebugUI_Widget* GetItem(Il2CppString* a0, ::pha::game::DebugUI_IContainer* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetItem", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DebugUI_Widget*>(this, a0, a1);
+    }
+    void ToggleEditorUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleEditorUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_DebugManager) == 0x98, "sizeof(UnityEngine_Rendering_DebugManager)");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, m_DebugActions) == 0x10, "UnityEngine_Rendering_DebugManager.m_DebugActions");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, m_DebugActionStates) == 0x18, "UnityEngine_Rendering_DebugManager.m_DebugActionStates");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, debugActionMap) == 0x20, "UnityEngine_Rendering_DebugManager.debugActionMap");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, editorUIState) == 0x28, "UnityEngine_Rendering_DebugManager.editorUIState");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, m_EnableRuntimeUI) == 0x30, "UnityEngine_Rendering_DebugManager.m_EnableRuntimeUI");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, runtimeUIState) == 0x38, "UnityEngine_Rendering_DebugManager.runtimeUIState");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, m_ReadOnlyPanels) == 0x40, "UnityEngine_Rendering_DebugManager.m_ReadOnlyPanels");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, m_Panels) == 0x48, "UnityEngine_Rendering_DebugManager.m_Panels");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, onDisplayRuntimeUIChanged) == 0x50, "UnityEngine_Rendering_DebugManager.onDisplayRuntimeUIChanged");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, onSetDirty) == 0x58, "UnityEngine_Rendering_DebugManager.onSetDirty");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, resetData) == 0x60, "UnityEngine_Rendering_DebugManager.resetData");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, refreshEditorRequested) == 0x68, "UnityEngine_Rendering_DebugManager.refreshEditorRequested");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, m_RequestedPanelIndex) == 0x6c, "UnityEngine_Rendering_DebugManager.m_RequestedPanelIndex");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, m_Root) == 0x78, "UnityEngine_Rendering_DebugManager.m_Root");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, m_RootUICanvas) == 0x80, "UnityEngine_Rendering_DebugManager.m_RootUICanvas");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, m_PersistentRoot) == 0x88, "UnityEngine_Rendering_DebugManager.m_PersistentRoot");
+static_assert(offsetof(UnityEngine_Rendering_DebugManager, m_RootUIPersistentCanvas) == 0x90, "UnityEngine_Rendering_DebugManager.m_RootUIPersistentCanvas");
 
 }  // namespace pha::game

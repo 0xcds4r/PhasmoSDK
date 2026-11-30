@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputActionProperty.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,162 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_InputAction_CallbackContext_;
-struct UnityEngine_Canvas;
-struct UnityEngine_InputSystem_Mouse;
-struct UnityEngine_RectTransform;
-struct UnityEngine_UI_Graphic;
-
+#pragma pack(push, 1)
 struct VirtualMouse : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Graphic* m_CursorGraphic;  // 0x20
-    ::pha::game::UnityEngine_RectTransform* m_CursorTransform;  // 0x28
-    ::pha::game::UnityEngine_Canvas* m_Canvas;  // 0x30
-    ::pha::game::UnityEngine_RectTransform* canvasRectTransform;  // 0x38
-    float m_CursorSpeed;  // 0x40
-    float m_ScrollSpeed;  // 0x44
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_StickAction;  // 0x48
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_LeftButtonAction;  // 0x60
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_ScrollWheelAction;  // 0x78
-    ::pha::game::UnityEngine_InputSystem_Mouse* m_VirtualMouse;  // 0x90
-    ::pha::game::UnityEngine_InputSystem_Mouse* m_CurrentMouse;  // 0x98
-    ::pha::game::System_Action* m_AfterInputUpdateDelegate;  // 0xa0
-    ::pha::game::System_Action_InputAction_CallbackContext_* m_ButtonActionTriggeredDelegate;  // 0xa8
-    double m_LastTime;  // 0xb0
-    ::pha::unity::Vector2 m_LastStickValue;  // 0xb8
-    bool deviceAdded;  // 0xc0
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* m_CursorParent;  // 0x28
+    Il2CppObject* m_CursorCentreGraphic;  // 0x30
+    Il2CppObject* m_CursorTransform;  // 0x38
+    Il2CppObject* m_Canvas;  // 0x40
+    Il2CppObject* canvasRectTransform;  // 0x48
+    bool useCursorColorSetting;  // 0x50
+    uint8_t _pad_0x51[0x3];
+    float m_CursorSpeed;  // 0x54
+    float m_ScrollSpeed;  // 0x58
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* m_StickAction;  // 0x60
+    uint8_t _pad_0x68[0x10];
+    Il2CppObject* m_LeftButtonAction;  // 0x78
+    uint8_t _pad_0x80[0x10];
+    Il2CppObject* m_ScrollWheelAction;  // 0x90
+    uint8_t _pad_0x98[0x10];
+    Il2CppObject* field_a8;  // 0xa8
+    Il2CppObject* field_b0;  // 0xb0
+    Il2CppObject* m_AfterInputUpdateDelegate;  // 0xb8
+    Il2CppObject* m_ButtonActionTriggeredDelegate;  // 0xc0
+    double m_LastTime;  // 0xc8
+    Il2CppObject* m_LastStickValue;  // 0xd0
+    bool field_d8;  // 0xd8
+    bool field_d9;  // 0xd9
+    uint8_t _pad_0xda[0x2];
+    Il2CppObject* field_dc;  // 0xdc
+    uint8_t _pad_0xe4[0xc];
+    Il2CppObject* field_f0;  // 0xf0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VirtualMouse");
         return klass;
-    }
-    static Il2CppObject* GetStatic_mousePosition() {
-        return StaticClass().GetStaticField<Il2CppObject*>("mousePosition");
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateMotion() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMotion", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* ClampToScreen(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ClampToScreen", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    Il2CppObject* ClampToCanvas(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ClampToCanvas", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void SetVirtualCursor(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetVirtualCursor", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnButtonActionTriggered(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnButtonActionTriggered", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    static void SetActionCallback(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetActionCallback", 3);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>(a0, a1, a2);
-    }
-    static void SetAction(Il2CppObject** a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetAction", 2);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>(a0, a1);
-    }
-    void OnAfterInputUpdate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterInputUpdate", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* get_cursorTransform() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorTransform", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void set_cursorTransform(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorTransform", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    Il2CppObject* get_cursorGraphic() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorGraphic", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void set_cursorGraphic(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorGraphic", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    float get_cursorSpeed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorSpeed", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_cursorSpeed(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorSpeed", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    float get_scrollSpeed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollSpeed", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_scrollSpeed(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollSpeed", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
     }
     Il2CppObject* get_virtualMouse() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_virtualMouse", 0);
@@ -193,6 +70,48 @@ struct VirtualMouse : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
+    Il2CppObject* get_scrollWheelAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollWheelAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_cursorSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_cursorEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetVirtualCursor(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVirtualCursor", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     Il2CppObject* get_stickAction() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_stickAction", 0);
         if (!method) {
@@ -200,12 +119,54 @@ struct VirtualMouse : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_stickAction(Il2CppObject* value) {
+    void SetMousePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMousePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_cursorSpeed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorSpeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetMouseDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMouseDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_stickAction(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_stickAction", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
+    }
+    void set_scrollSpeed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollSpeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMouseVisible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMouseVisible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     Il2CppObject* get_leftButtonAction() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_leftButtonAction", 0);
@@ -214,46 +175,79 @@ struct VirtualMouse : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_leftButtonAction(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_leftButtonAction", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    Il2CppObject* get_scrollWheelAction() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollWheelAction", 0);
+    Il2CppObject* get_cursorTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorTransform", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_scrollWheelAction(Il2CppObject* value) {
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateCursorColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCursorColor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_scrollWheelAction(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_scrollWheelAction", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0xc1[0x7];
+    float get_scrollSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_leftButtonAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftButtonAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_cursorTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(VirtualMouse, m_CursorGraphic) == 0x20, "VirtualMouse.m_CursorGraphic");
-static_assert(offsetof(VirtualMouse, m_CursorTransform) == 0x28, "VirtualMouse.m_CursorTransform");
-static_assert(offsetof(VirtualMouse, m_Canvas) == 0x30, "VirtualMouse.m_Canvas");
-static_assert(offsetof(VirtualMouse, canvasRectTransform) == 0x38, "VirtualMouse.canvasRectTransform");
-static_assert(offsetof(VirtualMouse, m_CursorSpeed) == 0x40, "VirtualMouse.m_CursorSpeed");
-static_assert(offsetof(VirtualMouse, m_ScrollSpeed) == 0x44, "VirtualMouse.m_ScrollSpeed");
-static_assert(offsetof(VirtualMouse, m_StickAction) == 0x48, "VirtualMouse.m_StickAction");
-static_assert(offsetof(VirtualMouse, m_LeftButtonAction) == 0x60, "VirtualMouse.m_LeftButtonAction");
-static_assert(offsetof(VirtualMouse, m_ScrollWheelAction) == 0x78, "VirtualMouse.m_ScrollWheelAction");
-static_assert(offsetof(VirtualMouse, m_VirtualMouse) == 0x90, "VirtualMouse.m_VirtualMouse");
-static_assert(offsetof(VirtualMouse, m_CurrentMouse) == 0x98, "VirtualMouse.m_CurrentMouse");
-static_assert(offsetof(VirtualMouse, m_AfterInputUpdateDelegate) == 0xa0, "VirtualMouse.m_AfterInputUpdateDelegate");
-static_assert(offsetof(VirtualMouse, m_ButtonActionTriggeredDelegate) == 0xa8, "VirtualMouse.m_ButtonActionTriggeredDelegate");
-static_assert(offsetof(VirtualMouse, m_LastTime) == 0xb0, "VirtualMouse.m_LastTime");
-static_assert(offsetof(VirtualMouse, m_LastStickValue) == 0xb8, "VirtualMouse.m_LastStickValue");
-static_assert(offsetof(VirtualMouse, deviceAdded) == 0xc0, "VirtualMouse.deviceAdded");
-static_assert(sizeof(VirtualMouse) == 0xc8, "sizeof(VirtualMouse)");
+static_assert(offsetof(VirtualMouse, field_20) == 0x20, "VirtualMouse.field_20");
+static_assert(offsetof(VirtualMouse, m_CursorParent) == 0x28, "VirtualMouse.m_CursorParent");
+static_assert(offsetof(VirtualMouse, m_CursorCentreGraphic) == 0x30, "VirtualMouse.m_CursorCentreGraphic");
+static_assert(offsetof(VirtualMouse, m_CursorTransform) == 0x38, "VirtualMouse.m_CursorTransform");
+static_assert(offsetof(VirtualMouse, m_Canvas) == 0x40, "VirtualMouse.m_Canvas");
+static_assert(offsetof(VirtualMouse, canvasRectTransform) == 0x48, "VirtualMouse.canvasRectTransform");
+static_assert(offsetof(VirtualMouse, useCursorColorSetting) == 0x50, "VirtualMouse.useCursorColorSetting");
+static_assert(offsetof(VirtualMouse, m_CursorSpeed) == 0x54, "VirtualMouse.m_CursorSpeed");
+static_assert(offsetof(VirtualMouse, m_ScrollSpeed) == 0x58, "VirtualMouse.m_ScrollSpeed");
+static_assert(offsetof(VirtualMouse, m_StickAction) == 0x60, "VirtualMouse.m_StickAction");
+static_assert(offsetof(VirtualMouse, m_LeftButtonAction) == 0x78, "VirtualMouse.m_LeftButtonAction");
+static_assert(offsetof(VirtualMouse, m_ScrollWheelAction) == 0x90, "VirtualMouse.m_ScrollWheelAction");
+static_assert(offsetof(VirtualMouse, field_a8) == 0xa8, "VirtualMouse.field_a8");
+static_assert(offsetof(VirtualMouse, field_b0) == 0xb0, "VirtualMouse.field_b0");
+static_assert(offsetof(VirtualMouse, m_AfterInputUpdateDelegate) == 0xb8, "VirtualMouse.m_AfterInputUpdateDelegate");
+static_assert(offsetof(VirtualMouse, m_ButtonActionTriggeredDelegate) == 0xc0, "VirtualMouse.m_ButtonActionTriggeredDelegate");
+static_assert(offsetof(VirtualMouse, m_LastTime) == 0xc8, "VirtualMouse.m_LastTime");
+static_assert(offsetof(VirtualMouse, m_LastStickValue) == 0xd0, "VirtualMouse.m_LastStickValue");
+static_assert(offsetof(VirtualMouse, field_d8) == 0xd8, "VirtualMouse.field_d8");
+static_assert(offsetof(VirtualMouse, field_d9) == 0xd9, "VirtualMouse.field_d9");
+static_assert(offsetof(VirtualMouse, field_dc) == 0xdc, "VirtualMouse.field_dc");
+static_assert(offsetof(VirtualMouse, field_f0) == 0xf0, "VirtualMouse.field_f0");
 
 }  // namespace pha::game

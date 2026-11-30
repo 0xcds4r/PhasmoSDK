@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,32 +28,133 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolverLimb;
-
-struct alignas(8) RootMotion_FinalIK_Finger : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_Finger : ::pha::il2cpp::Il2CppObject {
     float weight;  // 0x10
     float rotationWeight;  // 0x14
-    int32_t rotationDOF;  // 0x18
+    ::pha::game::Finger_DOF rotationDOF;  // 0x18
     bool fixBone1Twist;  // 0x1c
     uint8_t _pad_0x1d[0x3];
-    ::pha::unity::Transform* bone1;  // 0x20
-    ::pha::unity::Transform* bone2;  // 0x28
-    ::pha::unity::Transform* bone3;  // 0x30
-    ::pha::unity::Transform* tip;  // 0x38
-    ::pha::unity::Transform* target;  // 0x40
-    bool _initiated_k__BackingField;  // 0x48
-    uint8_t _pad_0x49[0x7];
-    ::pha::game::RootMotion_FinalIK_IKSolverLimb* solver;  // 0x50
-    ::pha::unity::Quaternion bone3RelativeToTarget;  // 0x58
-    ::pha::unity::Vector3 bone3DefaultLocalPosition;  // 0x68
-    ::pha::unity::Quaternion bone3DefaultLocalRotation;  // 0x74
-    ::pha::unity::Vector3 bone1Axis;  // 0x84
-    ::pha::unity::Vector3 tipAxis;  // 0x90
-    ::pha::unity::Vector3 bone1TwistAxis;  // 0x9c
-    ::pha::unity::Vector3 defaultBendNormal;  // 0xa8
-    uint8_t _tail_0xb4[0x4];
+    Il2CppObject* bone1;  // 0x20
+    Il2CppObject* bone2;  // 0x28
+    Il2CppObject* bone3;  // 0x30
+    Il2CppObject* tip;  // 0x38
+    Il2CppObject* target;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* solver;  // 0x50
+    Il2CppObject* bone3RelativeToTarget;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* bone3DefaultLocalPosition;  // 0x68
+    uint8_t _pad_0x70[0x4];
+    Il2CppObject* bone3DefaultLocalRotation;  // 0x74
+    uint8_t _pad_0x7c[0x8];
+    Il2CppObject* bone1Axis;  // 0x84
+    uint8_t _pad_0x8c[0x4];
+    Il2CppObject* tipAxis;  // 0x90
+    uint8_t _pad_0x98[0x4];
+    Il2CppObject* bone1TwistAxis;  // 0x9c
+    uint8_t _pad_0xa4[0x4];
+    Il2CppObject* defaultBendNormal;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.Finger");
+        return klass;
+    }
+    bool get_initiated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_initiated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_initiated(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_initiated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_IKPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IKPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_IKPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IKPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_IKRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IKRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_IKRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IKRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Initiate(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_Finger) == 0xb8, "sizeof(RootMotion_FinalIK_Finger)");
+static_assert(offsetof(RootMotion_FinalIK_Finger, weight) == 0x10, "RootMotion_FinalIK_Finger.weight");
+static_assert(offsetof(RootMotion_FinalIK_Finger, rotationWeight) == 0x14, "RootMotion_FinalIK_Finger.rotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_Finger, rotationDOF) == 0x18, "RootMotion_FinalIK_Finger.rotationDOF");
+static_assert(offsetof(RootMotion_FinalIK_Finger, fixBone1Twist) == 0x1c, "RootMotion_FinalIK_Finger.fixBone1Twist");
+static_assert(offsetof(RootMotion_FinalIK_Finger, bone1) == 0x20, "RootMotion_FinalIK_Finger.bone1");
+static_assert(offsetof(RootMotion_FinalIK_Finger, bone2) == 0x28, "RootMotion_FinalIK_Finger.bone2");
+static_assert(offsetof(RootMotion_FinalIK_Finger, bone3) == 0x30, "RootMotion_FinalIK_Finger.bone3");
+static_assert(offsetof(RootMotion_FinalIK_Finger, tip) == 0x38, "RootMotion_FinalIK_Finger.tip");
+static_assert(offsetof(RootMotion_FinalIK_Finger, target) == 0x40, "RootMotion_FinalIK_Finger.target");
+static_assert(offsetof(RootMotion_FinalIK_Finger, solver) == 0x50, "RootMotion_FinalIK_Finger.solver");
+static_assert(offsetof(RootMotion_FinalIK_Finger, bone3RelativeToTarget) == 0x58, "RootMotion_FinalIK_Finger.bone3RelativeToTarget");
+static_assert(offsetof(RootMotion_FinalIK_Finger, bone3DefaultLocalPosition) == 0x68, "RootMotion_FinalIK_Finger.bone3DefaultLocalPosition");
+static_assert(offsetof(RootMotion_FinalIK_Finger, bone3DefaultLocalRotation) == 0x74, "RootMotion_FinalIK_Finger.bone3DefaultLocalRotation");
+static_assert(offsetof(RootMotion_FinalIK_Finger, bone1Axis) == 0x84, "RootMotion_FinalIK_Finger.bone1Axis");
+static_assert(offsetof(RootMotion_FinalIK_Finger, tipAxis) == 0x90, "RootMotion_FinalIK_Finger.tipAxis");
+static_assert(offsetof(RootMotion_FinalIK_Finger, bone1TwistAxis) == 0x9c, "RootMotion_FinalIK_Finger.bone1TwistAxis");
+static_assert(offsetof(RootMotion_FinalIK_Finger, defaultBendNormal) == 0xa8, "RootMotion_FinalIK_Finger.defaultBendNormal");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,131 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Profiling_CustomSampler;
-struct UnityEngine_Profiling_Recorder;
-
-struct alignas(8) UnityEngine_Rendering_ProfilingSampler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Profiling_CustomSampler* _sampler_k__BackingField;  // 0x10
-    ::pha::game::UnityEngine_Profiling_CustomSampler* _inlineSampler_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x20
-    ::pha::game::UnityEngine_Profiling_Recorder* m_Recorder;  // 0x28
-    ::pha::game::UnityEngine_Profiling_Recorder* m_InlineRecorder;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ProfilingSampler : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x18];
+    Il2CppObject* m_Recorder;  // 0x28
+    Il2CppObject* m_InlineRecorder;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProfilingSampler");
+        return klass;
+    }
+    void Begin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Begin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void End(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("End", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_sampler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sampler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sampler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sampler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_inlineSampler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inlineSampler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_inlineSampler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_inlineSampler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_enableRecording(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableRecording", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_gpuElapsedTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gpuElapsedTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_gpuSampleCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gpuSampleCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_cpuElapsedTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cpuElapsedTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_cpuSampleCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cpuSampleCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_inlineCpuElapsedTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inlineCpuElapsedTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_inlineCpuSampleCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inlineCpuSampleCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProfilingSampler) == 0x38, "sizeof(UnityEngine_Rendering_ProfilingSampler)");
+static_assert(offsetof(UnityEngine_Rendering_ProfilingSampler, m_Recorder) == 0x28, "UnityEngine_Rendering_ProfilingSampler.m_Recorder");
+static_assert(offsetof(UnityEngine_Rendering_ProfilingSampler, m_InlineRecorder) == 0x30, "UnityEngine_Rendering_ProfilingSampler.m_InlineRecorder");
 
 }  // namespace pha::game

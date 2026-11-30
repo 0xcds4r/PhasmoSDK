@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,164 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaAttribute;
-
-struct alignas(8) System_Xml_Schema_SchemaAttDef : ::pha::game::System_Xml_Schema_SchemaDeclBase {
-    ::pha::il2cpp::Il2CppString* defExpanded;  // 0x60
+#pragma pack(push, 1)
+struct System_Xml_Schema_SchemaAttDef : ::pha::game::System_Xml_Schema_SchemaDeclBase {
+    Il2CppString* defExpanded;  // 0x60
     int32_t lineNum;  // 0x68
     int32_t linePos;  // 0x6c
     int32_t valueLineNum;  // 0x70
     int32_t valueLinePos;  // 0x74
-    int32_t reserved;  // 0x78
+    ::pha::game::SchemaAttDef_Reserve reserved;  // 0x78
     bool defaultValueChecked;  // 0x7c
     uint8_t _pad_0x7d[0x3];
-    ::pha::game::System_Xml_Schema_XmlSchemaAttribute* schemaAttribute;  // 0x80
+    Il2CppObject* schemaAttribute;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.SchemaAttDef");
+        return klass;
+    }
+    int32_t get_LinePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LinePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LinePosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LinePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LineNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LineNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LineNumber(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LineNumber", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ValueLinePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueLinePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ValueLinePosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ValueLinePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ValueLineNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueLineNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ValueLineNumber(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ValueLineNumber", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_DefaultValueExpanded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultValueExpanded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DefaultValueExpanded(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DefaultValueExpanded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_TokenizedType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TokenizedType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_TokenizedType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TokenizedType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::SchemaAttDef_Reserve get_Reserved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Reserved", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::SchemaAttDef_Reserve>(this);
+    }
+    void set_Reserved(::pha::game::SchemaAttDef_Reserve a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Reserved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_DefaultValueChecked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultValueChecked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SchemaAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SchemaAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SchemaAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckXmlSpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckXmlSpace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_SchemaAttDef) == 0x88, "sizeof(System_Xml_Schema_SchemaAttDef)");
+static_assert(offsetof(System_Xml_Schema_SchemaAttDef, defExpanded) == 0x60, "System_Xml_Schema_SchemaAttDef.defExpanded");
+static_assert(offsetof(System_Xml_Schema_SchemaAttDef, lineNum) == 0x68, "System_Xml_Schema_SchemaAttDef.lineNum");
+static_assert(offsetof(System_Xml_Schema_SchemaAttDef, linePos) == 0x6c, "System_Xml_Schema_SchemaAttDef.linePos");
+static_assert(offsetof(System_Xml_Schema_SchemaAttDef, valueLineNum) == 0x70, "System_Xml_Schema_SchemaAttDef.valueLineNum");
+static_assert(offsetof(System_Xml_Schema_SchemaAttDef, valueLinePos) == 0x74, "System_Xml_Schema_SchemaAttDef.valueLinePos");
+static_assert(offsetof(System_Xml_Schema_SchemaAttDef, reserved) == 0x78, "System_Xml_Schema_SchemaAttDef.reserved");
+static_assert(offsetof(System_Xml_Schema_SchemaAttDef, defaultValueChecked) == 0x7c, "System_Xml_Schema_SchemaAttDef.defaultValueChecked");
+static_assert(offsetof(System_Xml_Schema_SchemaAttDef, schemaAttribute) == 0x80, "System_Xml_Schema_SchemaAttDef.schemaAttribute");
 
 }  // namespace pha::game

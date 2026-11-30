@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,25 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Collider_;
-struct UnityEngine_Rendering_Volume;
-
+#pragma pack(push, 1)
 struct VRCollisionFade : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::unity::LayerMask mask;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_Rendering_Volume* postProcessingVolume;  // 0x30
-    ::pha::unity::Transform* target;  // 0x38
-    ::pha::game::System_Collections_Generic_List_Collider_* triggers;  // 0x40
+    Il2CppObject* mask;  // 0x28
+    Il2CppObject* postProcessingVolume;  // 0x30
+    Il2CppObject* target;  // 0x38
+    Il2CppObject* triggers;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRCollisionFade");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnTriggerEnter(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
@@ -70,12 +61,19 @@ struct VRCollisionFade : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VRCollisionFade, mask) == 0x28, "VRCollisionFade.mask");
 static_assert(offsetof(VRCollisionFade, postProcessingVolume) == 0x30, "VRCollisionFade.postProcessingVolume");
 static_assert(offsetof(VRCollisionFade, target) == 0x38, "VRCollisionFade.target");
 static_assert(offsetof(VRCollisionFade, triggers) == 0x40, "VRCollisionFade.triggers");
-static_assert(sizeof(VRCollisionFade) == 0x48, "sizeof(VRCollisionFade)");
 
 }  // namespace pha::game

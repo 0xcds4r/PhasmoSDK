@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,121 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_HableCurve_Segment;
-struct UnityEngine_Rendering_HableCurve_Uniforms;
+struct HableCurve_DirectParams;
+struct HableCurve_Segment;
+struct HableCurve_Uniforms;
 
-struct alignas(8) UnityEngine_Rendering_HableCurve : ::pha::il2cpp::Il2CppObject {
-    float _whitePoint_k__BackingField;  // 0x10
-    float _inverseWhitePoint_k__BackingField;  // 0x14
-    float _x0_k__BackingField;  // 0x18
-    float _x1_k__BackingField;  // 0x1c
-    Il2CppArray<::pha::game::UnityEngine_Rendering_HableCurve_Segment*>* segments;  // 0x20
-    ::pha::game::UnityEngine_Rendering_HableCurve_Uniforms* uniforms;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_HableCurve : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    ::pha::game::HableCurve_Segment* segments;  // 0x20
+    ::pha::game::HableCurve_Uniforms* uniforms;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.HableCurve");
+        return klass;
+    }
+    float get_whitePoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_whitePoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_whitePoint(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_whitePoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_inverseWhitePoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inverseWhitePoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_inverseWhitePoint(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_inverseWhitePoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_x0() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_x0", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_x0(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_x0", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_x1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_x1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_x1(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_x1", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float Eval(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void Init(float a0, float a1, float a2, float a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void InitSegments(::pha::game::HableCurve_DirectParams* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSegments", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SolveAB(float a0, float a1, float a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveAB", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void AsSlopeIntercept(float a0, float a1, float a2, float a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsSlopeIntercept", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    float EvalDerivativeLinearGamma(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvalDerivativeLinearGamma", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_HableCurve) == 0x30, "sizeof(UnityEngine_Rendering_HableCurve)");
+static_assert(offsetof(UnityEngine_Rendering_HableCurve, segments) == 0x20, "UnityEngine_Rendering_HableCurve.segments");
+static_assert(offsetof(UnityEngine_Rendering_HableCurve, uniforms) == 0x28, "UnityEngine_Rendering_HableCurve.uniforms");
 
 }  // namespace pha::game

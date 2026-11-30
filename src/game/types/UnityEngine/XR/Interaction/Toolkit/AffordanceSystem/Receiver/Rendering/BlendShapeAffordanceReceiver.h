@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_SkinnedMeshRenderer;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_BlendShapeAffordanceReceiver : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_FloatAffordanceReceiver {
-    ::pha::game::UnityEngine_SkinnedMeshRenderer* m_SkinnedMeshRenderer;  // 0xb0
-    int32_t m_BlendShapeIndex;  // 0xb8
-    uint8_t _tail_0xbc[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_BlendShapeAffordanceReceiver : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Primitives_FloatAffordanceReceiver {
+    uint8_t _pad_0xa0[0x8];
+    Il2CppObject* m_SkinnedMeshRenderer;  // 0xa8
+    int32_t m_BlendShapeIndex;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.Receiver.Rendering.BlendShapeAffordanceReceiver");
+        return klass;
+    }
+    Il2CppObject* get_skinnedMeshRenderer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_skinnedMeshRenderer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_skinnedMeshRenderer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_skinnedMeshRenderer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_blendShapeIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendShapeIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_blendShapeIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_blendShapeIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAffordanceValueUpdated(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAffordanceValueUpdated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetCurrentValueForCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentValueForCapture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    uint8_t _tail_0xb4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_BlendShapeAffordanceReceiver) == 0xc0, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_BlendShapeAffordanceReceiver)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_BlendShapeAffordanceReceiver, m_SkinnedMeshRenderer) == 0xa8, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_BlendShapeAffordanceReceiver.m_SkinnedMeshRenderer");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_BlendShapeAffordanceReceiver, m_BlendShapeIndex) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Rendering_BlendShapeAffordanceReceiver.m_BlendShapeIndex");
 
 }  // namespace pha::game

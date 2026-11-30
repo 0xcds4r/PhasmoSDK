@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/DeadPlayer/DeathTypeBoneLock.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,59 +30,150 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_Player;
-struct UnityEngine_Animator;
+struct Evidence;
+struct Player;
+struct PlayerCosmetics;
+struct RagdollBone;
 
+#pragma pack(push, 1)
 struct DeadPlayer : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::GameObject*>* characterModels;  // 0x20
-    ::pha::unity::AudioSource* source;  // 0x28
-    Il2CppArray<::pha::unity::Collider*>* ragdollColliders;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_Animator*>* ragdollAnims;  // 0x38
+    ::pha::game::RagdollBone* field_20;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* deadPlayerRagdollObject;  // 0x30
+    Il2CppObject* source;  // 0x38
+    Il2CppObject* animator;  // 0x40
+    ::pha::game::PlayerCosmetics* cosmetics;  // 0x48
+    Il2CppObject* playerViewRenderers;  // 0x50
+    Il2CppObject* smrs;  // 0x58
+    ::pha::game::RagdollBone* ragdollBones;  // 0x60
+    Il2CppObject* rigBones;  // 0x68
+    ::pha::game::DeadPlayer_DeathTypeBoneLock deathTypeBoneLocks;  // 0x70
+    Il2CppObject* reviveClips() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x78, sizeof(value)); return value; }
+    Il2CppObject* evidencePosition;  // 0x80
+    ::pha::game::Evidence* field_88;  // 0x88
+    ::pha::game::Evidence* field_90;  // 0x90
+    float field_98;  // 0x98
+    float field_9c;  // 0x9c
+    Il2CppObject* field_a0;  // 0xa0
+    bool field_a4() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa4, sizeof(value)); return value; }
+    Il2CppObject* field_a8;  // 0xa8
+    Il2CppObject* field_b0;  // 0xb0
+    bool field_b8;  // 0xb8
+    uint8_t _pad_0xb9[0x7];
+    ::pha::game::Player* field_c0;  // 0xc0
+    Il2CppObject* field_c8;  // 0xc8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DeadPlayer");
         return klass;
     }
-    void Spawn(int32_t a0, ::pha::game::Photon_Realtime_Player* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Spawn", 2);
+    void DespawnBody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DespawnBody", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
     }
-    void SpawnBody(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnBody", 1);
+    void PlayReviveAudioClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayReviveAudioClip", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    void DespawnBody(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DespawnBody", 1);
+    void PlayReviveAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayReviveAnimation", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    Il2CppObject* EnableRagdoll() {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnableRagdoll", 0);
+    Il2CppObject* get_ragdollBodyTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ragdollBodyTransform", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void PlaySound(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaySound", 1);
+    float GetReviveAnimationLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReviveAnimationLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Spawn(::pha::game::Player* a0, ::pha::game::Player* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Spawn", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void SetStartingPose(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStartingPose", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
+    void SetPhotoEvidence(::pha::game::Evidence* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPhotoEvidence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetVideoEvidence(::pha::game::Evidence* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVideoEvidence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnablePlayerViewRenderers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnablePlayerViewRenderers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishReviveAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishReviveAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(DeadPlayer, characterModels) == 0x20, "DeadPlayer.characterModels");
-static_assert(offsetof(DeadPlayer, source) == 0x28, "DeadPlayer.source");
-static_assert(offsetof(DeadPlayer, ragdollColliders) == 0x30, "DeadPlayer.ragdollColliders");
-static_assert(offsetof(DeadPlayer, ragdollAnims) == 0x38, "DeadPlayer.ragdollAnims");
-static_assert(sizeof(DeadPlayer) == 0x40, "sizeof(DeadPlayer)");
+static_assert(offsetof(DeadPlayer, field_20) == 0x20, "DeadPlayer.field_20");
+static_assert(offsetof(DeadPlayer, field_28) == 0x28, "DeadPlayer.field_28");
+static_assert(offsetof(DeadPlayer, deadPlayerRagdollObject) == 0x30, "DeadPlayer.deadPlayerRagdollObject");
+static_assert(offsetof(DeadPlayer, source) == 0x38, "DeadPlayer.source");
+static_assert(offsetof(DeadPlayer, animator) == 0x40, "DeadPlayer.animator");
+static_assert(offsetof(DeadPlayer, cosmetics) == 0x48, "DeadPlayer.cosmetics");
+static_assert(offsetof(DeadPlayer, playerViewRenderers) == 0x50, "DeadPlayer.playerViewRenderers");
+static_assert(offsetof(DeadPlayer, smrs) == 0x58, "DeadPlayer.smrs");
+static_assert(offsetof(DeadPlayer, ragdollBones) == 0x60, "DeadPlayer.ragdollBones");
+static_assert(offsetof(DeadPlayer, rigBones) == 0x68, "DeadPlayer.rigBones");
+static_assert(offsetof(DeadPlayer, deathTypeBoneLocks) == 0x70, "DeadPlayer.deathTypeBoneLocks");
+static_assert(offsetof(DeadPlayer, evidencePosition) == 0x80, "DeadPlayer.evidencePosition");
+static_assert(offsetof(DeadPlayer, field_88) == 0x88, "DeadPlayer.field_88");
+static_assert(offsetof(DeadPlayer, field_90) == 0x90, "DeadPlayer.field_90");
+static_assert(offsetof(DeadPlayer, field_98) == 0x98, "DeadPlayer.field_98");
+static_assert(offsetof(DeadPlayer, field_9c) == 0x9c, "DeadPlayer.field_9c");
+static_assert(offsetof(DeadPlayer, field_a0) == 0xa0, "DeadPlayer.field_a0");
+static_assert(offsetof(DeadPlayer, field_a8) == 0xa8, "DeadPlayer.field_a8");
+static_assert(offsetof(DeadPlayer, field_b0) == 0xb0, "DeadPlayer.field_b0");
+static_assert(offsetof(DeadPlayer, field_b8) == 0xb8, "DeadPlayer.field_b8");
+static_assert(offsetof(DeadPlayer, field_c0) == 0xc0, "DeadPlayer.field_c0");
+static_assert(offsetof(DeadPlayer, field_c8) == 0xc8, "DeadPlayer.field_c8");
 
 }  // namespace pha::game

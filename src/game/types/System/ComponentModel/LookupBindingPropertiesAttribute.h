@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,61 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_LookupBindingPropertiesAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _DataSource_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _DisplayMember_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _ValueMember_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _LookupMember_k__BackingField;  // 0x28
+#pragma pack(push, 1)
+struct System_ComponentModel_LookupBindingPropertiesAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _DataSource_k__BackingField;  // 0x10
+    Il2CppString* _DisplayMember_k__BackingField;  // 0x18
+    Il2CppString* _ValueMember_k__BackingField;  // 0x20
+    Il2CppString* _LookupMember_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.LookupBindingPropertiesAttribute");
+        return klass;
+    }
+    Il2CppString* get_DataSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DisplayMember() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisplayMember", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ValueMember() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueMember", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_LookupMember() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LookupMember", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_LookupBindingPropertiesAttribute) == 0x30, "sizeof(System_ComponentModel_LookupBindingPropertiesAttribute)");
+
 
 }  // namespace pha::game

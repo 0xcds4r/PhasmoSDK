@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Diagnostics_StackFrame;
-
-struct alignas(8) System_Diagnostics_StackTrace : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Diagnostics_StackFrame*>* frames;  // 0x10
-    Il2CppArray<::pha::game::System_Diagnostics_StackTrace*>* captured_traces;  // 0x18
+#pragma pack(push, 1)
+struct System_Diagnostics_StackTrace : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* frames;  // 0x10
+    Il2CppObject* captured_traces;  // 0x18
     bool debug_info;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Diagnostics.StackTrace");
+        return klass;
+    }
+    void init_frames(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("init_frames", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* get_trace(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trace", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    int32_t get_FrameCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FrameCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetFrame(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFrame", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppString* GetAotId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAotId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    bool AddFrames(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFrames", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void GetFullNameForStackTrace(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFullNameForStackTrace", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    static void ConvertAsyncStateMachineMethod(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertAsyncStateMachineMethod", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(::pha::game::StackTrace_TraceFormat a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Diagnostics_StackTrace) == 0x28, "sizeof(System_Diagnostics_StackTrace)");
+static_assert(offsetof(System_Diagnostics_StackTrace, frames) == 0x10, "System_Diagnostics_StackTrace.frames");
+static_assert(offsetof(System_Diagnostics_StackTrace, captured_traces) == 0x18, "System_Diagnostics_StackTrace.captured_traces");
+static_assert(offsetof(System_Diagnostics_StackTrace, debug_info) == 0x20, "System_Diagnostics_StackTrace.debug_info");
 
 }  // namespace pha::game

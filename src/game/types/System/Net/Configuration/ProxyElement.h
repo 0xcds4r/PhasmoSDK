@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Configuration_ProxyElement : ::pha::game::System_Configuration_ConfigurationElement {
+#pragma pack(push, 1)
+struct System_Net_Configuration_ProxyElement : ::pha::game::System_Configuration_ConfigurationElement {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Configuration.ProxyElement");
+        return klass;
+    }
+    ::pha::game::ProxyElement_AutoDetectValues get_AutoDetect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AutoDetect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ProxyElement_AutoDetectValues>(this);
+    }
+    void set_AutoDetect(::pha::game::ProxyElement_AutoDetectValues a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AutoDetect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::ProxyElement_BypassOnLocalValues get_BypassOnLocal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BypassOnLocal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ProxyElement_BypassOnLocalValues>(this);
+    }
+    void set_BypassOnLocal(::pha::game::ProxyElement_BypassOnLocalValues a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BypassOnLocal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ProxyAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProxyAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ProxyAddress(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ProxyAddress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ScriptLocation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ScriptLocation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ScriptLocation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ScriptLocation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::ProxyElement_UseSystemDefaultValues get_UseSystemDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseSystemDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ProxyElement_UseSystemDefaultValues>(this);
+    }
+    void set_UseSystemDefault(::pha::game::ProxyElement_UseSystemDefaultValues a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseSystemDefault", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Configuration_ProxyElement) == 0x10, "sizeof(System_Net_Configuration_ProxyElement)");
+
 
 }  // namespace pha::game

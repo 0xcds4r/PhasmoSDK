@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_InputBinding_.h"
-#include "game/types/UnityEngine/InputSystem/InputActionMap/DeviceArray.h"
+#include "game/types/InputActionMap/DeviceArray.h"
+#include "game/types/InputActionRebindingExtensions/ParameterOverride.h"
 #include "game/types/UnityEngine/ScriptableObject.h"
 
 namespace pha::game {
@@ -31,24 +32,249 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputActionMap;
-struct UnityEngine_InputSystem_InputActionRebindingExtensions_ParameterOverride;
-struct UnityEngine_InputSystem_InputActionState;
-struct UnityEngine_InputSystem_InputControlScheme;
-
-struct alignas(8) UnityEngine_InputSystem_InputActionAsset : ::pha::game::UnityEngine_ScriptableObject {
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_InputActionMap*>* m_ActionMaps;  // 0x18
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_InputControlScheme*>* m_ControlSchemes;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputActionAsset : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* m_ActionMaps;  // 0x18
+    Il2CppObject* m_ControlSchemes;  // 0x20
     bool m_IsProjectWide;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::UnityEngine_InputSystem_InputActionState* m_SharedStateForAllMaps;  // 0x30
-    ::pha::game::System_Nullable_InputBinding_ m_BindingMask;  // 0x38
+    Il2CppObject* m_SharedStateForAllMaps;  // 0x30
+    Il2CppObject* m_BindingMask;  // 0x38
+    uint8_t _pad_0x40[0x58];
     int32_t m_ParameterOverridesCount;  // 0x98
     uint8_t _pad_0x9c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_InputActionRebindingExtensions_ParameterOverride*>* m_ParameterOverrides;  // 0xa0
-    ::pha::game::UnityEngine_InputSystem_InputActionMap_DeviceArray m_Devices;  // 0xa8
+    ::pha::game::InputActionRebindingExtensions_ParameterOverride m_ParameterOverrides;  // 0xa0
+    ::pha::game::InputActionMap_DeviceArray m_Devices() const { ::pha::game::InputActionMap_DeviceArray value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa8, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputActionAsset");
+        return klass;
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_actionMaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_actionMaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_controlSchemes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controlSchemes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_bindings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_bindingMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindingMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_bindingMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindingMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_devices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_devices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_devices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_devices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ToJson() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToJson", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void LoadFromJson(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFromJson", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* FromJson(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromJson", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* FindAction(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindAction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t FindBinding(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindBinding", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* FindActionMap(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindActionMap", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* FindActionMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindActionMap", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* FindAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t FindControlSchemeIndex(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindControlSchemeIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* FindControlScheme(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindControlScheme", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsUsableWithDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUsableWithDevice", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Enable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Disable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void MarkAsDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkAsDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnWantToChangeSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWantToChangeSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSetupChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSetupChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReResolveIfNecessary(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReResolveIfNecessary", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResolveBindingsIfNecessary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveBindingsIfNecessary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputActionAsset) == 0xb8, "sizeof(UnityEngine_InputSystem_InputActionAsset)");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionAsset, m_ActionMaps) == 0x18, "UnityEngine_InputSystem_InputActionAsset.m_ActionMaps");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionAsset, m_ControlSchemes) == 0x20, "UnityEngine_InputSystem_InputActionAsset.m_ControlSchemes");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionAsset, m_IsProjectWide) == 0x28, "UnityEngine_InputSystem_InputActionAsset.m_IsProjectWide");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionAsset, m_SharedStateForAllMaps) == 0x30, "UnityEngine_InputSystem_InputActionAsset.m_SharedStateForAllMaps");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionAsset, m_BindingMask) == 0x38, "UnityEngine_InputSystem_InputActionAsset.m_BindingMask");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionAsset, m_ParameterOverridesCount) == 0x98, "UnityEngine_InputSystem_InputActionAsset.m_ParameterOverridesCount");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionAsset, m_ParameterOverrides) == 0xa0, "UnityEngine_InputSystem_InputActionAsset.m_ParameterOverrides");
 
 }  // namespace pha::game

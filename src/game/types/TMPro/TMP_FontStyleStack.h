@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct TMPro_TMP_FontStyleStack {
     uint8_t bold;  // 0x0
     uint8_t italic;  // 0x1
@@ -38,8 +40,43 @@ struct TMPro_TMP_FontStyleStack {
     uint8_t uppercase;  // 0x7
     uint8_t lowercase;  // 0x8
     uint8_t smallcaps;  // 0x9
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_FontStyleStack");
+        return klass;
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_FontStyleStack) == 0xa, "sizeof(TMPro_TMP_FontStyleStack)");
+static_assert(offsetof(TMPro_TMP_FontStyleStack, bold) == 0x0, "TMPro_TMP_FontStyleStack.bold");
+static_assert(offsetof(TMPro_TMP_FontStyleStack, italic) == 0x1, "TMPro_TMP_FontStyleStack.italic");
+static_assert(offsetof(TMPro_TMP_FontStyleStack, underline) == 0x2, "TMPro_TMP_FontStyleStack.underline");
+static_assert(offsetof(TMPro_TMP_FontStyleStack, strikethrough) == 0x3, "TMPro_TMP_FontStyleStack.strikethrough");
+static_assert(offsetof(TMPro_TMP_FontStyleStack, highlight) == 0x4, "TMPro_TMP_FontStyleStack.highlight");
+static_assert(offsetof(TMPro_TMP_FontStyleStack, superscript) == 0x5, "TMPro_TMP_FontStyleStack.superscript");
+static_assert(offsetof(TMPro_TMP_FontStyleStack, subscript) == 0x6, "TMPro_TMP_FontStyleStack.subscript");
+static_assert(offsetof(TMPro_TMP_FontStyleStack, uppercase) == 0x7, "TMPro_TMP_FontStyleStack.uppercase");
+static_assert(offsetof(TMPro_TMP_FontStyleStack, lowercase) == 0x8, "TMPro_TMP_FontStyleStack.lowercase");
+static_assert(offsetof(TMPro_TMP_FontStyleStack, smallcaps) == 0x9, "TMPro_TMP_FontStyleStack.smallcaps");
 
 }  // namespace pha::game

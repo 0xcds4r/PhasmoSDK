@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct LocalPCPlayer;
+struct PhotonObjectInteract;
+
+#pragma pack(push, 1)
 struct MouseLook : ::pha::il2cpp::Il2CppObject {
     float XSensitivity;  // 0x10
     float YSensitivity;  // 0x14
@@ -34,65 +39,71 @@ struct MouseLook : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x19[0x3];
     float MinimumX;  // 0x1c
     float MaximumX;  // 0x20
-    bool smooth;  // 0x24
-    uint8_t _pad_0x25[0x3];
-    float smoothTime;  // 0x28
-    bool lockCursor;  // 0x2c
+    Il2CppObject* neckRotateRange;  // 0x24
+    bool smooth;  // 0x2c
     uint8_t _pad_0x2d[0x3];
-    ::pha::unity::Quaternion m_CharacterTargetRot;  // 0x30
-    ::pha::unity::Quaternion m_CameraTargetRot;  // 0x40
-    bool m_cursorIsLocked;  // 0x50
+    float smoothTime;  // 0x30
+    bool lockCursor;  // 0x34
+    uint8_t _pad_0x35[0x3];
+    Il2CppObject* sensor;  // 0x38
+    Il2CppObject* rangeSensor;  // 0x40
+    ::pha::game::LocalPCPlayer* player;  // 0x48
+    bool autoAimEnabled;  // 0x50
     uint8_t _pad_0x51[0x3];
-    float horizontalLook;  // 0x54
-    float verticalLook;  // 0x58
+    float autoAimStrength;  // 0x54
+    Il2CppObject* m_CharacterTargetRot;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* m_CameraTargetRot;  // 0x68
+    uint8_t _pad_0x70[0x8];
+    float autoAimRange;  // 0x78
+    float lookInputThreshold;  // 0x7c
+    float velocityThreshold;  // 0x80
+    uint8_t _pad_0x84[0x4];
+    Il2CppObject* playerCamera;  // 0x88
+    ::pha::game::PhotonObjectInteract* closestDetectedInteractable;  // 0x90
+    float distanceToCenter;  // 0x98
+    bool m_cursorIsLocked;  // 0x9c
+    uint8_t _pad_0x9d[0x3];
+    Il2CppObject* detectedObjects;  // 0xa0
+    bool clampCameraYAxis;  // 0xa8
+    uint8_t _pad_0xa9[0x3];
+    float yAxis;  // 0xac
+    float horizontalLook;  // 0xb0
+    float verticalLook;  // 0xb4
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MouseLook");
         return klass;
     }
-    void Init(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void LookRotation(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LookRotation", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void ApplyRotation(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyRotation", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppObject* ClampRotationAroundXAxis(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ClampRotationAroundXAxis", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(MouseLook, XSensitivity) == 0x10, "MouseLook.XSensitivity");
 static_assert(offsetof(MouseLook, YSensitivity) == 0x14, "MouseLook.YSensitivity");
 static_assert(offsetof(MouseLook, clampVerticalRotation) == 0x18, "MouseLook.clampVerticalRotation");
 static_assert(offsetof(MouseLook, MinimumX) == 0x1c, "MouseLook.MinimumX");
 static_assert(offsetof(MouseLook, MaximumX) == 0x20, "MouseLook.MaximumX");
-static_assert(offsetof(MouseLook, smooth) == 0x24, "MouseLook.smooth");
-static_assert(offsetof(MouseLook, smoothTime) == 0x28, "MouseLook.smoothTime");
-static_assert(offsetof(MouseLook, lockCursor) == 0x2c, "MouseLook.lockCursor");
-static_assert(offsetof(MouseLook, m_CharacterTargetRot) == 0x30, "MouseLook.m_CharacterTargetRot");
-static_assert(offsetof(MouseLook, m_CameraTargetRot) == 0x40, "MouseLook.m_CameraTargetRot");
-static_assert(offsetof(MouseLook, m_cursorIsLocked) == 0x50, "MouseLook.m_cursorIsLocked");
-static_assert(offsetof(MouseLook, horizontalLook) == 0x54, "MouseLook.horizontalLook");
-static_assert(offsetof(MouseLook, verticalLook) == 0x58, "MouseLook.verticalLook");
-static_assert(sizeof(MouseLook) == 0x60, "sizeof(MouseLook)");
+static_assert(offsetof(MouseLook, neckRotateRange) == 0x24, "MouseLook.neckRotateRange");
+static_assert(offsetof(MouseLook, smooth) == 0x2c, "MouseLook.smooth");
+static_assert(offsetof(MouseLook, smoothTime) == 0x30, "MouseLook.smoothTime");
+static_assert(offsetof(MouseLook, lockCursor) == 0x34, "MouseLook.lockCursor");
+static_assert(offsetof(MouseLook, sensor) == 0x38, "MouseLook.sensor");
+static_assert(offsetof(MouseLook, rangeSensor) == 0x40, "MouseLook.rangeSensor");
+static_assert(offsetof(MouseLook, player) == 0x48, "MouseLook.player");
+static_assert(offsetof(MouseLook, autoAimEnabled) == 0x50, "MouseLook.autoAimEnabled");
+static_assert(offsetof(MouseLook, autoAimStrength) == 0x54, "MouseLook.autoAimStrength");
+static_assert(offsetof(MouseLook, m_CharacterTargetRot) == 0x58, "MouseLook.m_CharacterTargetRot");
+static_assert(offsetof(MouseLook, m_CameraTargetRot) == 0x68, "MouseLook.m_CameraTargetRot");
+static_assert(offsetof(MouseLook, autoAimRange) == 0x78, "MouseLook.autoAimRange");
+static_assert(offsetof(MouseLook, lookInputThreshold) == 0x7c, "MouseLook.lookInputThreshold");
+static_assert(offsetof(MouseLook, velocityThreshold) == 0x80, "MouseLook.velocityThreshold");
+static_assert(offsetof(MouseLook, playerCamera) == 0x88, "MouseLook.playerCamera");
+static_assert(offsetof(MouseLook, closestDetectedInteractable) == 0x90, "MouseLook.closestDetectedInteractable");
+static_assert(offsetof(MouseLook, distanceToCenter) == 0x98, "MouseLook.distanceToCenter");
+static_assert(offsetof(MouseLook, m_cursorIsLocked) == 0x9c, "MouseLook.m_cursorIsLocked");
+static_assert(offsetof(MouseLook, detectedObjects) == 0xa0, "MouseLook.detectedObjects");
+static_assert(offsetof(MouseLook, clampCameraYAxis) == 0xa8, "MouseLook.clampCameraYAxis");
+static_assert(offsetof(MouseLook, yAxis) == 0xac, "MouseLook.yAxis");
+static_assert(offsetof(MouseLook, horizontalLook) == 0xb0, "MouseLook.horizontalLook");
+static_assert(offsetof(MouseLook, verticalLook) == 0xb4, "MouseLook.verticalLook");
 
 }  // namespace pha::game

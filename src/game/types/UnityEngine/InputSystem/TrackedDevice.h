@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_IntegerControl;
-struct UnityEngine_InputSystem_Controls_QuaternionControl;
-struct UnityEngine_InputSystem_Controls_Vector3Control;
-
-struct alignas(8) UnityEngine_InputSystem_TrackedDevice : ::pha::game::UnityEngine_InputSystem_InputDevice {
-    ::pha::game::UnityEngine_InputSystem_Controls_IntegerControl* _trackingState_k__BackingField;  // 0x208
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _isTracked_k__BackingField;  // 0x210
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _devicePosition_k__BackingField;  // 0x218
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _deviceRotation_k__BackingField;  // 0x220
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_TrackedDevice : ::pha::game::UnityEngine_InputSystem_InputDevice {
+    Il2CppObject* _trackingState_k__BackingField;  // 0x190
+    Il2CppObject* _isTracked_k__BackingField;  // 0x198
+    Il2CppObject* _devicePosition_k__BackingField;  // 0x1a0
+    Il2CppObject* _deviceRotation_k__BackingField;  // 0x1a8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.TrackedDevice");
+        return klass;
+    }
+    Il2CppObject* get_trackingState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackingState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackingState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackingState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_isTracked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTracked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_isTracked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTracked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_devicePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_devicePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_devicePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_devicePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_TrackedDevice) == 0x228, "sizeof(UnityEngine_InputSystem_TrackedDevice)");
+
 
 }  // namespace pha::game

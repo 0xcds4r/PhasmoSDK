@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_SHCoefficients {
-    ::pha::unity::Vector4 SHAr;  // 0x0
-    ::pha::unity::Vector4 SHAg;  // 0x10
-    ::pha::unity::Vector4 SHAb;  // 0x20
-    ::pha::unity::Vector4 SHBr;  // 0x30
-    ::pha::unity::Vector4 SHBg;  // 0x40
-    ::pha::unity::Vector4 SHBb;  // 0x50
-    ::pha::unity::Vector4 SHC;  // 0x60
-    ::pha::unity::Vector4 ProbesOcclusion;  // 0x70
+    Il2CppObject* SHAr;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* SHAg;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* SHAb;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* SHBr;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* SHBg;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* SHBb;  // 0x50
+    uint8_t _pad_0x58[0x8];
+    Il2CppObject* SHC;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    Il2CppObject* ProbesOcclusion;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.SHCoefficients");
+        return klass;
+    }
+    static Il2CppObject* GetSHA(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSHA", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetSHB(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSHB", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetSHC(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSHC", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_SHCoefficients) == 0x80, "sizeof(UnityEngine_Rendering_SHCoefficients)");
+static_assert(offsetof(UnityEngine_Rendering_SHCoefficients, SHAr) == 0x0, "UnityEngine_Rendering_SHCoefficients.SHAr");
+static_assert(offsetof(UnityEngine_Rendering_SHCoefficients, SHAg) == 0x10, "UnityEngine_Rendering_SHCoefficients.SHAg");
+static_assert(offsetof(UnityEngine_Rendering_SHCoefficients, SHAb) == 0x20, "UnityEngine_Rendering_SHCoefficients.SHAb");
+static_assert(offsetof(UnityEngine_Rendering_SHCoefficients, SHBr) == 0x30, "UnityEngine_Rendering_SHCoefficients.SHBr");
+static_assert(offsetof(UnityEngine_Rendering_SHCoefficients, SHBg) == 0x40, "UnityEngine_Rendering_SHCoefficients.SHBg");
+static_assert(offsetof(UnityEngine_Rendering_SHCoefficients, SHBb) == 0x50, "UnityEngine_Rendering_SHCoefficients.SHBb");
+static_assert(offsetof(UnityEngine_Rendering_SHCoefficients, SHC) == 0x60, "UnityEngine_Rendering_SHCoefficients.SHC");
+static_assert(offsetof(UnityEngine_Rendering_SHCoefficients, ProbesOcclusion) == 0x70, "UnityEngine_Rendering_SHCoefficients.ProbesOcclusion");
 
 }  // namespace pha::game

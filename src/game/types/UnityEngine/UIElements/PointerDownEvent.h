@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/PointerEventBase_PointerDownEvent_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_PointerDownEvent : ::pha::game::UnityEngine_UIElements_PointerEventBase_PointerDownEvent_ {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_PointerDownEvent : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.PointerDownEvent");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LocalInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocalInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PreDispatch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreDispatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PostDispatch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostDispatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_PointerDownEvent) == 0x110, "sizeof(UnityEngine_UIElements_PointerDownEvent)");
+
 
 }  // namespace pha::game

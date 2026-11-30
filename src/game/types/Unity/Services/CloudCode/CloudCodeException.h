@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_CloudCode_CloudCodeException : ::pha::game::Unity_Services_Core_RequestFailedException {
-    ::pha::il2cpp::Il2CppString* m_GivenMessage;  // 0x98
-    int32_t _Reason_k__BackingField;  // 0xa0
-    uint8_t _pad_0xa4[0x4];
-    ::pha::il2cpp::Il2CppString* m_Message;  // 0xa8
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_CloudCodeException : ::pha::game::Unity_Services_Core_RequestFailedException {
+    Il2CppString* m_GivenMessage;  // 0x98
+    uint8_t _pad_0xa0[0x8];
+    Il2CppString* m_Message;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.CloudCodeException");
+        return klass;
+    }
+    Il2CppObject* get_Reason() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Reason", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Reason(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Reason", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static void AppendInvocationErrorExceptionDetails(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendInvocationErrorExceptionDetails", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void AppendValidationHttpExceptionDetails(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendValidationHttpExceptionDetails", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void AppendBasicHttpExceptionDetails(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendBasicHttpExceptionDetails", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_CloudCodeException) == 0xb0, "sizeof(Unity_Services_CloudCode_CloudCodeException)");
+static_assert(offsetof(Unity_Services_CloudCode_CloudCodeException, m_GivenMessage) == 0x98, "Unity_Services_CloudCode_CloudCodeException.m_GivenMessage");
+static_assert(offsetof(Unity_Services_CloudCode_CloudCodeException, m_Message) == 0xa8, "Unity_Services_CloudCode_CloudCodeException.m_Message");
 
 }  // namespace pha::game

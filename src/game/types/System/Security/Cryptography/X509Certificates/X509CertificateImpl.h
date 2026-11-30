@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,176 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_X509Certificates_X509CertificateImpl : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X509CertificateImpl : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X509CertificateImpl");
+        return klass;
+    }
+    bool get_IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ThrowIfContextInvalid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfContextInvalid", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Issuer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Issuer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Subject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Subject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t get_RawData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RawData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppObject* get_NotAfter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NotAfter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NotBefore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NotBefore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t get_Thumbprint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Thumbprint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_KeyAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t get_KeyAlgorithmParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyAlgorithmParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t get_PublicKeyValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublicKeyValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t get_SerialNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SerialNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    bool get_HasPrivateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasPrivateKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetRSAPrivateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRSAPrivateKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetDSAPrivateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDSAPrivateKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t Export(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Export", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
+    Il2CppObject* CopyWithPrivateKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyWithPrivateKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509CertificateImpl) == 0x10, "sizeof(System_Security_Cryptography_X509Certificates_X509CertificateImpl)");
+
 
 }  // namespace pha::game

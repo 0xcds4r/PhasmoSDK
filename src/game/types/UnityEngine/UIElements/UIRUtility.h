@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UIRUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIRUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIRUtility");
+        return klass;
+    }
+    static bool ShapeWindingIsClockwise(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShapeWindingIsClockwise", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void GetVerticesTransformInfo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVerticesTransformInfo", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ComputeTransformMatrix(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeTransformMatrix", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool IsRoundRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRoundRect", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsVectorImageBackground(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsVectorImageBackground", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void Destroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Destroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t GetPrevPow2(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrevPow2", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetNextPow2(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextPow2", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetNextPow2Exp(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextPow2Exp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetThreadIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetThreadIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIRUtility) == 0x10, "sizeof(UnityEngine_UIElements_UIRUtility)");
+
 
 }  // namespace pha::game

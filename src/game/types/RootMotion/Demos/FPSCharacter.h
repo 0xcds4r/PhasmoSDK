@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_FPSAiming;
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_Demos_FPSCharacter : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_Demos_FPSCharacter : ::pha::unity::MonoBehaviour {
     float walkSpeed;  // 0x20
     float sVel;  // 0x24
-    ::pha::game::UnityEngine_Animator* animator;  // 0x28
-    ::pha::game::RootMotion_Demos_FPSAiming* FPSAiming;  // 0x30
+    Il2CppObject* animator;  // 0x28
+    Il2CppObject* FPSAiming;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.FPSCharacter");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_FPSCharacter) == 0x38, "sizeof(RootMotion_Demos_FPSCharacter)");
+static_assert(offsetof(RootMotion_Demos_FPSCharacter, walkSpeed) == 0x20, "RootMotion_Demos_FPSCharacter.walkSpeed");
+static_assert(offsetof(RootMotion_Demos_FPSCharacter, sVel) == 0x24, "RootMotion_Demos_FPSCharacter.sVel");
+static_assert(offsetof(RootMotion_Demos_FPSCharacter, animator) == 0x28, "RootMotion_Demos_FPSCharacter.animator");
+static_assert(offsetof(RootMotion_Demos_FPSCharacter, FPSAiming) == 0x30, "RootMotion_Demos_FPSCharacter.FPSAiming");
 
 }  // namespace pha::game

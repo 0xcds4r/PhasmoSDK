@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Authentication_Internal_IAccessToken;
-struct Unity_Services_Authentication_Internal_IPlayerId;
-struct Unity_Services_CloudCode_Internal_Apis_CloudCode_ICloudCodeApiClient;
-struct Unity_Services_Core_Configuration_Internal_ICloudProjectId;
-struct Unity_Services_Wire_Internal_IWire;
-
-struct alignas(8) Unity_Services_CloudCode_CloudCodeInternal : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_CloudCode_Internal_Apis_CloudCode_ICloudCodeApiClient* m_ApiClient;  // 0x10
-    ::pha::game::Unity_Services_Core_Configuration_Internal_ICloudProjectId* m_CloudProjectId;  // 0x18
-    ::pha::game::Unity_Services_Authentication_Internal_IPlayerId* m_PlayerId;  // 0x20
-    ::pha::game::Unity_Services_Authentication_Internal_IAccessToken* m_AccessToken;  // 0x28
-    ::pha::game::Unity_Services_Wire_Internal_IWire* m_Wire;  // 0x30
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_CloudCodeInternal : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ApiClient;  // 0x10
+    Il2CppObject* m_CloudProjectId;  // 0x18
+    Il2CppObject* m_PlayerId;  // 0x20
+    Il2CppObject* m_AccessToken;  // 0x28
+    Il2CppObject* m_Wire;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.CloudCodeInternal");
+        return klass;
+    }
+    Il2CppObject* CallEndpointAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CallEndpointAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CallModuleEndpointAsync(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CallModuleEndpointAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* SubscribeToPlayerMessagesAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubscribeToPlayerMessagesAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SubscribeToProjectMessagesAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubscribeToProjectMessagesAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SubscribeAsync(Il2CppObject* a0, ::pha::game::TokenProvider_TokenProviderMode a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubscribeAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetRunScriptResponse(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRunScriptResponse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetRunModuleScriptResponse(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRunModuleScriptResponse", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* BuildException(bool a0, int64_t a1, int32_t a2, Il2CppString* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildException", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void ValidateRequiredDependencies() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateRequiredDependencies", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetErrorReason(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetErrorReason", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetResponseAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetModuleResponseAsync(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetModuleResponseAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_CloudCodeInternal) == 0x38, "sizeof(Unity_Services_CloudCode_CloudCodeInternal)");
+static_assert(offsetof(Unity_Services_CloudCode_CloudCodeInternal, m_ApiClient) == 0x10, "Unity_Services_CloudCode_CloudCodeInternal.m_ApiClient");
+static_assert(offsetof(Unity_Services_CloudCode_CloudCodeInternal, m_CloudProjectId) == 0x18, "Unity_Services_CloudCode_CloudCodeInternal.m_CloudProjectId");
+static_assert(offsetof(Unity_Services_CloudCode_CloudCodeInternal, m_PlayerId) == 0x20, "Unity_Services_CloudCode_CloudCodeInternal.m_PlayerId");
+static_assert(offsetof(Unity_Services_CloudCode_CloudCodeInternal, m_AccessToken) == 0x28, "Unity_Services_CloudCode_CloudCodeInternal.m_AccessToken");
+static_assert(offsetof(Unity_Services_CloudCode_CloudCodeInternal, m_Wire) == 0x30, "Unity_Services_CloudCode_CloudCodeInternal.m_Wire");
 
 }  // namespace pha::game

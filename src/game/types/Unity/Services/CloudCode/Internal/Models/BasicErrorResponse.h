@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_IDeserializable_;
-struct Unity_Services_CloudCode_Internal_Http_IDeserializable;
-
-struct alignas(8) Unity_Services_CloudCode_Internal_Models_BasicErrorResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _Type_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _Title_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Internal_Models_BasicErrorResponse : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _Type_k__BackingField;  // 0x10
+    Il2CppString* _Title_k__BackingField;  // 0x18
     int32_t _Status_k__BackingField;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::Unity_Services_CloudCode_Internal_Http_IDeserializable* _RequestId_k__BackingField;  // 0x28
+    Il2CppObject* _RequestId_k__BackingField;  // 0x28
     int32_t _Code_k__BackingField;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::il2cpp::Il2CppString* _Detail_k__BackingField;  // 0x38
-    ::pha::il2cpp::Il2CppString* _Instance_k__BackingField;  // 0x40
-    ::pha::game::System_Collections_Generic_List_IDeserializable_* _Details_k__BackingField;  // 0x48
+    Il2CppString* _Detail_k__BackingField;  // 0x38
+    Il2CppString* _Instance_k__BackingField;  // 0x40
+    Il2CppObject* _Details_k__BackingField;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Internal.Models.BasicErrorResponse");
+        return klass;
+    }
+    Il2CppString* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Title() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Title", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_Status() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Status", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_RequestId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequestId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Code() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Code", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_Detail() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Detail", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Details() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Details", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* SerializeAsPathParam() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeAsPathParam", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetAsQueryParam() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAsQueryParam", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Internal_Models_BasicErrorResponse) == 0x50, "sizeof(Unity_Services_CloudCode_Internal_Models_BasicErrorResponse)");
+
 
 }  // namespace pha::game

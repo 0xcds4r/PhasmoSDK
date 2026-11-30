@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,161 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Graphic;
-struct UnityEngine_UI_ToggleGroup;
-struct UnityEngine_UI_Toggle_ToggleEvent;
+struct Toggle_ToggleEvent;
 
-struct alignas(8) UnityEngine_UI_Toggle : ::pha::game::UnityEngine_UI_Selectable {
-    int32_t toggleTransition;  // 0x100
+#pragma pack(push, 1)
+struct UnityEngine_UI_Toggle : ::pha::game::UnityEngine_UI_Selectable {
+    ::pha::game::Toggle_ToggleTransition toggleTransition;  // 0x100
     uint8_t _pad_0x104[0x4];
-    ::pha::game::UnityEngine_UI_Graphic* graphic;  // 0x108
-    ::pha::game::UnityEngine_UI_ToggleGroup* m_Group;  // 0x110
-    ::pha::game::UnityEngine_UI_Toggle_ToggleEvent* onValueChanged;  // 0x118
+    Il2CppObject* graphic;  // 0x108
+    Il2CppObject* m_Group;  // 0x110
+    ::pha::game::Toggle_ToggleEvent* onValueChanged;  // 0x118
     bool m_IsOn;  // 0x120
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.Toggle");
+        return klass;
+    }
+    Il2CppObject* get_group() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_group", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_group(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_group", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Rebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LayoutComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayoutComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GraphicUpdateComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GraphicUpdateComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetToggleGroup(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToggleGroup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_isOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isOn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isOn(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isOn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetIsOnWithoutNotify(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIsOnWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Set(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PlayEffect(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayEffect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InternalToggle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalToggle", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x121[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_Toggle) == 0x128, "sizeof(UnityEngine_UI_Toggle)");
+static_assert(offsetof(UnityEngine_UI_Toggle, toggleTransition) == 0x100, "UnityEngine_UI_Toggle.toggleTransition");
+static_assert(offsetof(UnityEngine_UI_Toggle, graphic) == 0x108, "UnityEngine_UI_Toggle.graphic");
+static_assert(offsetof(UnityEngine_UI_Toggle, m_Group) == 0x110, "UnityEngine_UI_Toggle.m_Group");
+static_assert(offsetof(UnityEngine_UI_Toggle, onValueChanged) == 0x118, "UnityEngine_UI_Toggle.onValueChanged");
+static_assert(offsetof(UnityEngine_UI_Toggle, m_IsOn) == 0x120, "UnityEngine_UI_Toggle.m_IsOn");
 
 }  // namespace pha::game

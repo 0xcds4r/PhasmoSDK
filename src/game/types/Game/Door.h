@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,83 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ClothDoor;
 struct Fingerprint;
 struct Noise;
 struct PhotonObjectInteract;
-struct Photon_Pun_PhotonView;
-struct Photon_Realtime_Player;
-struct System_Collections_Generic_HashSet_GameObject_;
-struct UnityEngine_AudioClip;
-struct UnityEngine_BoxCollider;
-struct UnityEngine_ConfigurableJoint;
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_OcclusionPortal;
-struct UnityEngine_Rendering_Volume;
+struct Player;
+struct Prop;
 
+#pragma pack(push, 1)
 struct Door : ::pha::unity::MonoBehaviour {
-    bool locked;  // 0x20
-    bool closed;  // 0x21
-    bool hasBeenGrabbedByPlayer;  // 0x22
+    bool field_20;  // 0x20
+    bool field_21;  // 0x21
+    bool field_22;  // 0x22
     uint8_t _pad_0x23[0x5];
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* doorLockClips;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* doorUnlockClips;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* doorClosedClips;  // 0x38
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* doorOpenClips;  // 0x40
-    float closedVolume;  // 0x48
-    float unlockVolume;  // 0x4c
-    ::pha::unity::AudioSource* loopSource;  // 0x50
-    ::pha::game::UnityEngine_OcclusionPortal* occlusionPortal;  // 0x58
-    ::pha::game::UnityEngine_Rendering_Volume* deadPostProcessVolume;  // 0x60
-    bool hasBeenUnlocked;  // 0x68
-    bool canBeGrabbed;  // 0x69
-    bool canBeOpenedByGhostInHunts;  // 0x6a
-    uint8_t _pad_0x6b[0x5];
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x70
-    ::pha::unity::Rigidbody* body;  // 0x78
-    ::pha::game::PhotonObjectInteract* photonInteract;  // 0x80
-    ::pha::game::Fingerprint* fingerprint;  // 0x88
-    ::pha::unity::Collider* col;  // 0x90
-    float closedYRot;  // 0x98
-    uint8_t _pad_0x9c[0x4];
-    ::pha::game::Noise* noise;  // 0xa0
-    ::pha::game::UnityEngine_ConfigurableJoint* hinge;  // 0xa8
-    Il2CppArray<::pha::unity::Renderer*>* rends;  // 0xb0
-    bool isDoorRotationBackwards;  // 0xb8
-    uint8_t _pad_0xb9[0x3];
-    int32_t doorType;  // 0xbc
-    int32_t doorMaterialType;  // 0xc0
-    int32_t slideAxis;  // 0xc4
-    bool slideForwards;  // 0xc8
+    Il2CppObject* doorLockClips;  // 0x28
+    Il2CppObject* doorUnlockClips;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    float closedVolume;  // 0x60
+    float unlockVolume;  // 0x64
+    Il2CppObject* loopSource;  // 0x68
+    Il2CppObject* occlusionPortal;  // 0x70
+    Il2CppObject* deadPostProcessVolume;  // 0x78
+    bool field_80;  // 0x80
+    bool field_81;  // 0x81
+    bool field_82;  // 0x82
+    bool field_83;  // 0x83
+    uint8_t _pad_0x84[0x4];
+    Il2CppObject* view;  // 0x88
+    Il2CppObject* field_90;  // 0x90
+    ::pha::game::PhotonObjectInteract* photonInteract;  // 0x98
+    ::pha::game::Fingerprint* fingerprint;  // 0xa0
+    Il2CppObject* col;  // 0xa8
+    float closedYRot;  // 0xb0
+    uint8_t _pad_0xb4[0x4];
+    ::pha::game::Noise* noise;  // 0xb8
+    Il2CppObject* rends;  // 0xc0
+    bool useForceInsteadOfAnimations;  // 0xc8
     uint8_t _pad_0xc9[0x3];
-    ::pha::unity::Vector3 startLocalPosition;  // 0xcc
-    ::pha::unity::Vector3 startWorldPosition;  // 0xd8
-    ::pha::unity::Vector3 forwardDirection;  // 0xe4
-    ::pha::game::Door* otherDoor;  // 0xf0
-    ::pha::game::Door* doubleDoor;  // 0xf8
-    int32_t type;  // 0x100
-    uint8_t _pad_0x104[0x4];
-    ::pha::game::UnityEngine_BoxCollider* huntCollider;  // 0x108
-    ::pha::game::ClothDoor* clothDoor;  // 0x110
-    ::pha::unity::Transform* clothAnchor;  // 0x118
-    float maxDistanceFromAnchor;  // 0x120
+    Il2CppObject* field_cc;  // 0xcc
+    ::pha::game::Door* field_d0() const { ::pha::game::Door* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xd0, sizeof(value)); return value; }
+    uint8_t _pad_0xd4[0x4];
+    Il2CppObject* field_d8;  // 0xd8
+    uint8_t _pad_0xe0[0x4];
+    Il2CppObject* field_e4;  // 0xe4
+    uint8_t _pad_0xec[0x4];
+    Il2CppObject* forwardDirection;  // 0xf0
+    uint8_t _pad_0xf8[0x8];
+    ::pha::game::Door* field_100;  // 0x100
+    Il2CppObject* field_108;  // 0x108
+    Il2CppObject* huntCollider;  // 0x110
+    Il2CppObject* collideWithColliders;  // 0x118
+    float closeDoorDistance;  // 0x120
     uint8_t _pad_0x124[0x4];
-    Il2CppArray<::pha::unity::Collider*>* collideWithColliders;  // 0x128
-    float closeDoorDistance;  // 0x130
-    uint8_t _pad_0x134[0x4];
-    ::pha::game::UnityEngine_Events_UnityEvent* OnDoorOpened;  // 0x138
-    ::pha::game::UnityEngine_Events_UnityEvent* OnDoorClosed;  // 0x140
-    bool isLockedForTime;  // 0x148
+    Il2CppObject* playerContacts;  // 0x128
+    bool field_130;  // 0x130
+    bool field_131;  // 0x131
+    uint8_t _pad_0x132[0x6];
+    Il2CppObject* field_138;  // 0x138
+    Il2CppObject* field_140;  // 0x140
+    bool field_148;  // 0x148
     uint8_t _pad_0x149[0x3];
     float loopSoundVelocityThreshold;  // 0x14c
-    float loopVolumeMultiplier;  // 0x150
-    uint8_t _pad_0x154[0x4];
-    ::pha::game::System_Collections_Generic_HashSet_GameObject_* playerContacts;  // 0x158
-    float _speed;  // 0x160
-    float _angularSpeed;  // 0x164
+    float loopSoundVolumeMultiplier;  // 0x150
+    Il2CppObject* field_154;  // 0x154
+    float checkRadius() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x158, sizeof(value)); return value; }
+    bool useGravityForDoorMovement;  // 0x15c
+    bool field_15d;  // 0x15d
+    uint8_t _pad_0x15e[0x2];
+    Il2CppObject* field_160;  // 0x160
+    float field_168;  // 0x168
+    float field_16c;  // 0x16c
+    Il2CppObject* field_170;  // 0x170
+    uint8_t _pad_0x178[0x4];
+    float field_17c;  // 0x17c
+    Il2CppObject* field_180;  // 0x180
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Door");
         return klass;
+    }
+    void Convert(::pha::game::Door* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -119,8 +130,15 @@ struct Door : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -133,19 +151,12 @@ struct Door : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnLateFixedUpdate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLateFixedUpdate", 0);
+    void OnCollideWithProp(::pha::game::Prop* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollideWithProp", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
-    }
-    void ProcessPlayerContacts() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ProcessPlayerContacts", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void ForceToggleHuntCollider(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ForceToggleHuntCollider", 1);
@@ -175,6 +186,13 @@ struct Door : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    bool CheckPlayersNearDoor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckPlayersNearDoor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     void AttemptToUnlockDoor() {
         static const il2cpp::Method method = StaticClass().GetMethod("AttemptToUnlockDoor", 0);
         if (!method) {
@@ -203,26 +221,12 @@ struct Door : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* ChangeViewSyncDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeViewSyncDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* DisableDoorAfterTimer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisableDoorAfterTimer", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void UnlockDoor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnlockDoor", 0);
+    void UnlockDoor(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnlockDoor", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void LockDoor(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("LockDoor", 1);
@@ -265,13 +269,6 @@ struct Door : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void ToggleCloth(bool a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleCloth", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
     }
     void LockDoorForTime(float a0, bool a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("LockDoorForTime", 2);
@@ -329,19 +326,19 @@ struct Door : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this, a0);
     }
+    void SetDoorAndOcclusionOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDoorAndOcclusionOpen", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void CheckOcclusionPortal() {
         static const il2cpp::Method method = StaticClass().GetMethod("CheckOcclusionPortal", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    Il2CppObject* CheckPortalDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckPortalDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
     }
     void HuntingCloseDoor() {
         static const il2cpp::Method method = StaticClass().GetMethod("HuntingCloseDoor", 0);
@@ -357,15 +354,15 @@ struct Door : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* CloseAndLockDoor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CloseAndLockDoor", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
     void GhostOpenDoorEvent(bool a0, bool a1, float a2) {
         static const il2cpp::Method method = StaticClass().GetMethod("GhostOpenDoorEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OpenDoor(float a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("OpenDoor", {"System.Single", "System.Boolean", "System.Boolean"});
         if (!method) {
             return;
         }
@@ -385,57 +382,106 @@ struct Door : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* ForceDoor(float a0, bool a1, bool a2, bool a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceDoor", 4);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
-    }
-    Il2CppObject* ForceOpenDoorCoroutine(float a0, bool a1, bool a2, bool a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceOpenDoorCoroutine", 4);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
-    }
-    Il2CppObject* MoveDoor(float a0, bool a1, bool a2, bool a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MoveDoor", 4);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
-    }
-    void OpenDoor(float a0, bool a1, bool a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenDoor", 3);
+    void GhostForceDoor(bool a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GhostForceDoor", 3);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1, a2);
     }
-    void DisableHandPrints() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisableHandPrints", 0);
+    bool get_CanGhostMoveDoor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanGhostMoveDoor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanGhostMoveDoorFully() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanGhostMoveDoorFully", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool TryGhostMoveDoorFully(bool a0, bool a1, bool a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGhostMoveDoorFully", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    void GhostOpenDoorAnimated(Il2CppObject* a0, bool a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GhostOpenDoorAnimated", 4);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1, a2, a3);
     }
-    void OnControllerChange(::pha::game::Photon_Realtime_Player* a0, ::pha::game::Photon_Realtime_Player* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnControllerChange", 2);
+    void GhostOpenDoorAnimated(Il2CppObject* a0, float a1, bool a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GhostOpenDoorAnimated", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* ForceDoor(float a0, bool a1, bool a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceDoor", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void OpenDoor(bool a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("OpenDoor", {"System.Boolean", "System.Single", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void LevelControllerOpenDoor(bool a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LevelControllerOpenDoor", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void UpdateAudioMixers() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAudioMixers", 0);
+    Il2CppObject* MoveDoorAnimated(Il2CppObject* a0, bool a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveDoorAnimated", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* MoveDoorAnimated(Il2CppObject* a0, bool a1, bool a2, float a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveDoorAnimated", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void CreateDoorSlamNoise(::pha::game::Door* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDoorSlamNoise", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PlayDoorNoise(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayDoorNoise", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void DisableHandPrints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableHandPrints", 0);
         if (!method) {
             return;
         }
@@ -448,57 +494,125 @@ struct Door : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnControllerChange(::pha::game::Player* a0, ::pha::game::Player* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnControllerChange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CreateDoorRattlingNoise(::pha::game::Door* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDoorRattlingNoise", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CreateSlowDoorOpenNoise(::pha::game::Door* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSlowDoorOpenNoise", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CreateDoorNoise(::pha::game::Door* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDoorNoise", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PlaySlowDoorOpenNoise(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaySlowDoorOpenNoise", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PlayDoorRattlingNoise(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayDoorRattlingNoise", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PlayDoorSlamNoise(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayDoorSlamNoise", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsFullyOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFullyOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetDeadLocalPlayerDoorOverlap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDeadLocalPlayerDoorOverlap", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Door, locked) == 0x20, "Door.locked");
-static_assert(offsetof(Door, closed) == 0x21, "Door.closed");
-static_assert(offsetof(Door, hasBeenGrabbedByPlayer) == 0x22, "Door.hasBeenGrabbedByPlayer");
+static_assert(offsetof(Door, field_20) == 0x20, "Door.field_20");
+static_assert(offsetof(Door, field_21) == 0x21, "Door.field_21");
+static_assert(offsetof(Door, field_22) == 0x22, "Door.field_22");
 static_assert(offsetof(Door, doorLockClips) == 0x28, "Door.doorLockClips");
 static_assert(offsetof(Door, doorUnlockClips) == 0x30, "Door.doorUnlockClips");
-static_assert(offsetof(Door, doorClosedClips) == 0x38, "Door.doorClosedClips");
-static_assert(offsetof(Door, doorOpenClips) == 0x40, "Door.doorOpenClips");
-static_assert(offsetof(Door, closedVolume) == 0x48, "Door.closedVolume");
-static_assert(offsetof(Door, unlockVolume) == 0x4c, "Door.unlockVolume");
-static_assert(offsetof(Door, loopSource) == 0x50, "Door.loopSource");
-static_assert(offsetof(Door, occlusionPortal) == 0x58, "Door.occlusionPortal");
-static_assert(offsetof(Door, deadPostProcessVolume) == 0x60, "Door.deadPostProcessVolume");
-static_assert(offsetof(Door, hasBeenUnlocked) == 0x68, "Door.hasBeenUnlocked");
-static_assert(offsetof(Door, canBeGrabbed) == 0x69, "Door.canBeGrabbed");
-static_assert(offsetof(Door, canBeOpenedByGhostInHunts) == 0x6a, "Door.canBeOpenedByGhostInHunts");
-static_assert(offsetof(Door, view) == 0x70, "Door.view");
-static_assert(offsetof(Door, body) == 0x78, "Door.body");
-static_assert(offsetof(Door, photonInteract) == 0x80, "Door.photonInteract");
-static_assert(offsetof(Door, fingerprint) == 0x88, "Door.fingerprint");
-static_assert(offsetof(Door, col) == 0x90, "Door.col");
-static_assert(offsetof(Door, closedYRot) == 0x98, "Door.closedYRot");
-static_assert(offsetof(Door, noise) == 0xa0, "Door.noise");
-static_assert(offsetof(Door, hinge) == 0xa8, "Door.hinge");
-static_assert(offsetof(Door, rends) == 0xb0, "Door.rends");
-static_assert(offsetof(Door, isDoorRotationBackwards) == 0xb8, "Door.isDoorRotationBackwards");
-static_assert(offsetof(Door, doorType) == 0xbc, "Door.doorType");
-static_assert(offsetof(Door, doorMaterialType) == 0xc0, "Door.doorMaterialType");
-static_assert(offsetof(Door, slideAxis) == 0xc4, "Door.slideAxis");
-static_assert(offsetof(Door, slideForwards) == 0xc8, "Door.slideForwards");
-static_assert(offsetof(Door, startLocalPosition) == 0xcc, "Door.startLocalPosition");
-static_assert(offsetof(Door, startWorldPosition) == 0xd8, "Door.startWorldPosition");
-static_assert(offsetof(Door, forwardDirection) == 0xe4, "Door.forwardDirection");
-static_assert(offsetof(Door, otherDoor) == 0xf0, "Door.otherDoor");
-static_assert(offsetof(Door, doubleDoor) == 0xf8, "Door.doubleDoor");
-static_assert(offsetof(Door, type) == 0x100, "Door.type");
-static_assert(offsetof(Door, huntCollider) == 0x108, "Door.huntCollider");
-static_assert(offsetof(Door, clothDoor) == 0x110, "Door.clothDoor");
-static_assert(offsetof(Door, clothAnchor) == 0x118, "Door.clothAnchor");
-static_assert(offsetof(Door, maxDistanceFromAnchor) == 0x120, "Door.maxDistanceFromAnchor");
-static_assert(offsetof(Door, collideWithColliders) == 0x128, "Door.collideWithColliders");
-static_assert(offsetof(Door, closeDoorDistance) == 0x130, "Door.closeDoorDistance");
-static_assert(offsetof(Door, OnDoorOpened) == 0x138, "Door.OnDoorOpened");
-static_assert(offsetof(Door, OnDoorClosed) == 0x140, "Door.OnDoorClosed");
-static_assert(offsetof(Door, isLockedForTime) == 0x148, "Door.isLockedForTime");
+static_assert(offsetof(Door, field_38) == 0x38, "Door.field_38");
+static_assert(offsetof(Door, field_40) == 0x40, "Door.field_40");
+static_assert(offsetof(Door, field_48) == 0x48, "Door.field_48");
+static_assert(offsetof(Door, field_50) == 0x50, "Door.field_50");
+static_assert(offsetof(Door, field_58) == 0x58, "Door.field_58");
+static_assert(offsetof(Door, closedVolume) == 0x60, "Door.closedVolume");
+static_assert(offsetof(Door, unlockVolume) == 0x64, "Door.unlockVolume");
+static_assert(offsetof(Door, loopSource) == 0x68, "Door.loopSource");
+static_assert(offsetof(Door, occlusionPortal) == 0x70, "Door.occlusionPortal");
+static_assert(offsetof(Door, deadPostProcessVolume) == 0x78, "Door.deadPostProcessVolume");
+static_assert(offsetof(Door, field_80) == 0x80, "Door.field_80");
+static_assert(offsetof(Door, field_81) == 0x81, "Door.field_81");
+static_assert(offsetof(Door, field_82) == 0x82, "Door.field_82");
+static_assert(offsetof(Door, field_83) == 0x83, "Door.field_83");
+static_assert(offsetof(Door, view) == 0x88, "Door.view");
+static_assert(offsetof(Door, field_90) == 0x90, "Door.field_90");
+static_assert(offsetof(Door, photonInteract) == 0x98, "Door.photonInteract");
+static_assert(offsetof(Door, fingerprint) == 0xa0, "Door.fingerprint");
+static_assert(offsetof(Door, col) == 0xa8, "Door.col");
+static_assert(offsetof(Door, closedYRot) == 0xb0, "Door.closedYRot");
+static_assert(offsetof(Door, noise) == 0xb8, "Door.noise");
+static_assert(offsetof(Door, rends) == 0xc0, "Door.rends");
+static_assert(offsetof(Door, useForceInsteadOfAnimations) == 0xc8, "Door.useForceInsteadOfAnimations");
+static_assert(offsetof(Door, field_cc) == 0xcc, "Door.field_cc");
+static_assert(offsetof(Door, field_d8) == 0xd8, "Door.field_d8");
+static_assert(offsetof(Door, field_e4) == 0xe4, "Door.field_e4");
+static_assert(offsetof(Door, forwardDirection) == 0xf0, "Door.forwardDirection");
+static_assert(offsetof(Door, field_100) == 0x100, "Door.field_100");
+static_assert(offsetof(Door, field_108) == 0x108, "Door.field_108");
+static_assert(offsetof(Door, huntCollider) == 0x110, "Door.huntCollider");
+static_assert(offsetof(Door, collideWithColliders) == 0x118, "Door.collideWithColliders");
+static_assert(offsetof(Door, closeDoorDistance) == 0x120, "Door.closeDoorDistance");
+static_assert(offsetof(Door, playerContacts) == 0x128, "Door.playerContacts");
+static_assert(offsetof(Door, field_130) == 0x130, "Door.field_130");
+static_assert(offsetof(Door, field_131) == 0x131, "Door.field_131");
+static_assert(offsetof(Door, field_138) == 0x138, "Door.field_138");
+static_assert(offsetof(Door, field_140) == 0x140, "Door.field_140");
+static_assert(offsetof(Door, field_148) == 0x148, "Door.field_148");
 static_assert(offsetof(Door, loopSoundVelocityThreshold) == 0x14c, "Door.loopSoundVelocityThreshold");
-static_assert(offsetof(Door, loopVolumeMultiplier) == 0x150, "Door.loopVolumeMultiplier");
-static_assert(offsetof(Door, playerContacts) == 0x158, "Door.playerContacts");
-static_assert(offsetof(Door, _speed) == 0x160, "Door._speed");
-static_assert(offsetof(Door, _angularSpeed) == 0x164, "Door._angularSpeed");
-static_assert(sizeof(Door) == 0x168, "sizeof(Door)");
+static_assert(offsetof(Door, loopSoundVolumeMultiplier) == 0x150, "Door.loopSoundVolumeMultiplier");
+static_assert(offsetof(Door, field_154) == 0x154, "Door.field_154");
+static_assert(offsetof(Door, useGravityForDoorMovement) == 0x15c, "Door.useGravityForDoorMovement");
+static_assert(offsetof(Door, field_15d) == 0x15d, "Door.field_15d");
+static_assert(offsetof(Door, field_160) == 0x160, "Door.field_160");
+static_assert(offsetof(Door, field_168) == 0x168, "Door.field_168");
+static_assert(offsetof(Door, field_16c) == 0x16c, "Door.field_16c");
+static_assert(offsetof(Door, field_170) == 0x170, "Door.field_170");
+static_assert(offsetof(Door, field_17c) == 0x17c, "Door.field_17c");
+static_assert(offsetof(Door, field_180) == 0x180, "Door.field_180");
 
 }  // namespace pha::game

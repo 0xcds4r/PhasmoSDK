@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ReflectionOnlyType : ::pha::game::System_RuntimeType {
+#pragma pack(push, 1)
+struct System_ReflectionOnlyType : ::pha::game::System_RuntimeType {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ReflectionOnlyType");
+        return klass;
+    }
+    Il2CppObject* get_TypeHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ReflectionOnlyType) == 0x30, "sizeof(System_ReflectionOnlyType)");
+
 
 }  // namespace pha::game

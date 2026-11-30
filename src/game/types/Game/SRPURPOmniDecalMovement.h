@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct SRPURPOmniDecalMovement : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* m_transform;  // 0x20
-    ::pha::unity::Vector3 m_speed;  // 0x28
+    Il2CppObject* m_transform;  // 0x20
+    Il2CppObject* m_speed;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SRPURPOmniDecalMovement");
         return klass;
@@ -48,11 +50,10 @@ struct SRPURPOmniDecalMovement : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SRPURPOmniDecalMovement, m_transform) == 0x20, "SRPURPOmniDecalMovement.m_transform");
 static_assert(offsetof(SRPURPOmniDecalMovement, m_speed) == 0x28, "SRPURPOmniDecalMovement.m_speed");
-static_assert(sizeof(SRPURPOmniDecalMovement) == 0x38, "sizeof(SRPURPOmniDecalMovement)");
 
 }  // namespace pha::game

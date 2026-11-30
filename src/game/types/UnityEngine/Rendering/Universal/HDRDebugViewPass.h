@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_HDRDebugViewPass_PassData;
+struct HDRDebugViewPass_PassDataCIExy;
+struct HDRDebugViewPass_PassDataDebugView;
 
-struct alignas(8) UnityEngine_Rendering_Universal_HDRDebugViewPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_Rendering_Universal_HDRDebugViewPass_PassData* m_PassData;  // 0xe0
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_CIExyTarget;  // 0xe8
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_PassthroughRT;  // 0xf0
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_CameraTargetHandle;  // 0xf8
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_HDRDebugViewPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    ::pha::game::HDRDebugViewPass_PassDataCIExy* m_PassDataCIExy;  // 0xb8
+    ::pha::game::HDRDebugViewPass_PassDataDebugView* m_PassDataDebugView;  // 0xc0
+    Il2CppObject* m_CIExyTarget;  // 0xc8
+    Il2CppObject* m_PassthroughRT;  // 0xd0
+    Il2CppObject* m_material;  // 0xd8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.HDRDebugViewPass");
+        return klass;
+    }
+    static void ConfigureDescriptorForCIEPrepass(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureDescriptorForCIEPrepass", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetLuminanceParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLuminanceParameters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void ExecuteCIExyPrepass(Il2CppObject* a0, ::pha::game::HDRDebugViewPass_PassDataCIExy* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCIExyPrepass", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void ExecuteHDRDebugViewFinalPass(Il2CppObject* a0, ::pha::game::HDRDebugViewPass_PassDataDebugView* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteHDRDebugViewFinalPass", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Setup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ExecutePass(Il2CppObject* a0, ::pha::game::HDRDebugViewPass_PassDataCIExy* a1, ::pha::game::HDRDebugViewPass_PassDataDebugView* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void RenderHDRDebug(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderHDRDebug", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_HDRDebugViewPass) == 0x100, "sizeof(UnityEngine_Rendering_Universal_HDRDebugViewPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_HDRDebugViewPass, m_PassDataCIExy) == 0xb8, "UnityEngine_Rendering_Universal_HDRDebugViewPass.m_PassDataCIExy");
+static_assert(offsetof(UnityEngine_Rendering_Universal_HDRDebugViewPass, m_PassDataDebugView) == 0xc0, "UnityEngine_Rendering_Universal_HDRDebugViewPass.m_PassDataDebugView");
+static_assert(offsetof(UnityEngine_Rendering_Universal_HDRDebugViewPass, m_CIExyTarget) == 0xc8, "UnityEngine_Rendering_Universal_HDRDebugViewPass.m_CIExyTarget");
+static_assert(offsetof(UnityEngine_Rendering_Universal_HDRDebugViewPass, m_PassthroughRT) == 0xd0, "UnityEngine_Rendering_Universal_HDRDebugViewPass.m_PassthroughRT");
+static_assert(offsetof(UnityEngine_Rendering_Universal_HDRDebugViewPass, m_material) == 0xd8, "UnityEngine_Rendering_Universal_HDRDebugViewPass.m_material");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_BoneWeight {
     float m_Weight0;  // 0x0
     float m_Weight1;  // 0x4
@@ -36,8 +38,146 @@ struct UnityEngine_BoneWeight {
     int32_t m_BoneIndex1;  // 0x14
     int32_t m_BoneIndex2;  // 0x18
     int32_t m_BoneIndex3;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.BoneWeight");
+        return klass;
+    }
+    float get_weight0() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_weight0", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_weight0(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_weight0", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_weight1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_weight1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_weight1(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_weight1", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_weight2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_weight2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_weight2(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_weight2", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_weight3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_weight3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_weight3(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_weight3", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_boneIndex0() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_boneIndex0", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_boneIndex0(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_boneIndex0", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_boneIndex1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_boneIndex1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_boneIndex1(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_boneIndex1", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_boneIndex2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_boneIndex2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_boneIndex2(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_boneIndex2", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_boneIndex3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_boneIndex3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_boneIndex3(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_boneIndex3", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_BoneWeight) == 0x20, "sizeof(UnityEngine_BoneWeight)");
+static_assert(offsetof(UnityEngine_BoneWeight, m_Weight0) == 0x0, "UnityEngine_BoneWeight.m_Weight0");
+static_assert(offsetof(UnityEngine_BoneWeight, m_Weight1) == 0x4, "UnityEngine_BoneWeight.m_Weight1");
+static_assert(offsetof(UnityEngine_BoneWeight, m_Weight2) == 0x8, "UnityEngine_BoneWeight.m_Weight2");
+static_assert(offsetof(UnityEngine_BoneWeight, m_Weight3) == 0xc, "UnityEngine_BoneWeight.m_Weight3");
+static_assert(offsetof(UnityEngine_BoneWeight, m_BoneIndex0) == 0x10, "UnityEngine_BoneWeight.m_BoneIndex0");
+static_assert(offsetof(UnityEngine_BoneWeight, m_BoneIndex1) == 0x14, "UnityEngine_BoneWeight.m_BoneIndex1");
+static_assert(offsetof(UnityEngine_BoneWeight, m_BoneIndex2) == 0x18, "UnityEngine_BoneWeight.m_BoneIndex2");
+static_assert(offsetof(UnityEngine_BoneWeight, m_BoneIndex3) == 0x1c, "UnityEngine_BoneWeight.m_BoneIndex3");
 
 }  // namespace pha::game

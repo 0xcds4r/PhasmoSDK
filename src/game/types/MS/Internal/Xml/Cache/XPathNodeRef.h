@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MS_Internal_Xml_Cache_XPathNode;
-
+#pragma pack(push, 1)
 struct MS_Internal_Xml_Cache_XPathNodeRef {
-    Il2CppArray<::pha::game::MS_Internal_Xml_Cache_XPathNode*>* _page;  // 0x0
+    Il2CppObject* _page;  // 0x0
     int32_t _idx;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MS.Internal.Xml.Cache.XPathNodeRef");
+        return klass;
+    }
+    Il2CppObject* get_Page() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Page", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Index", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MS_Internal_Xml_Cache_XPathNodeRef) == 0x10, "sizeof(MS_Internal_Xml_Cache_XPathNodeRef)");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathNodeRef, _page) == 0x0, "MS_Internal_Xml_Cache_XPathNodeRef._page");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathNodeRef, _idx) == 0x8, "MS_Internal_Xml_Cache_XPathNodeRef._idx");
 
 }  // namespace pha::game

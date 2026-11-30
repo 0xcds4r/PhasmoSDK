@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,31 +30,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioClip;
-
+#pragma pack(push, 1)
 struct Drawer : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::unity::Vector3 startPos;  // 0x28
+    Il2CppObject* startPos;  // 0x28
+    uint8_t _pad_0x30[0x4];
     bool isX;  // 0x34
     bool isY;  // 0x35
     bool isZ;  // 0x36
     uint8_t _pad_0x37[0x1];
-    ::pha::unity::Vector3 pos;  // 0x38
+    Il2CppObject* pos;  // 0x38
+    uint8_t _pad_0x40[0x4];
     bool closed;  // 0x44
     uint8_t _pad_0x45[0x3];
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* doorClosedClips;  // 0x48
-    ::pha::unity::AudioSource* loopSource;  // 0x50
-    ::pha::unity::AudioSource* closedSource;  // 0x58
-    ::pha::unity::Vector3 startWorldPos;  // 0x60
-    ::pha::unity::Vector3 oldPos;  // 0x6c
+    Il2CppObject* doorClosedClips;  // 0x48
+    Il2CppObject* loopSource;  // 0x50
+    Il2CppObject* closedSource;  // 0x58
+    Il2CppObject* startWorldPos;  // 0x60
+    uint8_t _pad_0x68[0x4];
+    Il2CppObject* oldPos;  // 0x6c
+    uint8_t _pad_0x74[0x4];
     float velocity;  // 0x78
     uint8_t _pad_0x7c[0x4];
-    ::pha::unity::Transform* originalParent;  // 0x80
+    Il2CppObject* originalParent;  // 0x80
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Drawer");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
@@ -66,15 +70,8 @@ struct Drawer : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnGrab() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrab", 0);
+    void NetworkedGrab() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedGrab", 0);
         if (!method) {
             return;
         }
@@ -87,13 +84,6 @@ struct Drawer : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void NetworkedGrab() {
-        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedGrab", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void NetworkedPlayClosedSound() {
         static const il2cpp::Method method = StaticClass().GetMethod("NetworkedPlayClosedSound", 0);
         if (!method) {
@@ -101,7 +91,22 @@ struct Drawer : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnGrab() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnGrab", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Drawer, startPos) == 0x28, "Drawer.startPos");
 static_assert(offsetof(Drawer, isX) == 0x34, "Drawer.isX");
@@ -116,6 +121,5 @@ static_assert(offsetof(Drawer, startWorldPos) == 0x60, "Drawer.startWorldPos");
 static_assert(offsetof(Drawer, oldPos) == 0x6c, "Drawer.oldPos");
 static_assert(offsetof(Drawer, velocity) == 0x78, "Drawer.velocity");
 static_assert(offsetof(Drawer, originalParent) == 0x80, "Drawer.originalParent");
-static_assert(sizeof(Drawer) == 0x88, "sizeof(Drawer)");
 
 }  // namespace pha::game

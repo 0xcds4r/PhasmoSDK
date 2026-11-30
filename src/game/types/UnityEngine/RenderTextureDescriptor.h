@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,322 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_RenderTextureDescriptor {
-    int32_t _width_k__BackingField;  // 0x0
-    int32_t _height_k__BackingField;  // 0x4
-    int32_t _msaaSamples_k__BackingField;  // 0x8
-    int32_t _volumeDepth_k__BackingField;  // 0xc
-    int32_t _mipCount_k__BackingField;  // 0x10
-    int32_t _graphicsFormat;  // 0x14
-    int32_t _stencilFormat_k__BackingField;  // 0x18
-    int32_t _depthStencilFormat_k__BackingField;  // 0x1c
-    int32_t _dimension_k__BackingField;  // 0x20
-    int32_t _shadowSamplingMode_k__BackingField;  // 0x24
-    int32_t _vrUsage_k__BackingField;  // 0x28
-    int32_t _flags;  // 0x2c
-    int32_t _memoryless_k__BackingField;  // 0x30
+    uint8_t _pad_0x0[0x14];
+    Il2CppObject* _graphicsFormat;  // 0x14
+    uint8_t _pad_0x1c[0x10];
+    Il2CppObject* _flags;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.RenderTextureDescriptor");
+        return klass;
+    }
+    int32_t get_width() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_width", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_width(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_width", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_height() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_height", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_height(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_height", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_msaaSamples() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_msaaSamples", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_msaaSamples(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_msaaSamples", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_volumeDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_volumeDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_volumeDepth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_volumeDepth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_mipCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_mipCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mipCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_graphicsFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_graphicsFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_graphicsFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_stencilFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stencilFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_depthStencilFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_depthStencilFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_depthStencilFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_depthStencilFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_colorFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_colorFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colorFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_sRGB() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sRGB", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_sRGB(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sRGB", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_depthBufferBits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_depthBufferBits", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_depthBufferBits(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_depthBufferBits", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_dimension() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dimension", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dimension(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dimension", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_shadowSamplingMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowSamplingMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_shadowSamplingMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowSamplingMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_vrUsage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vrUsage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_vrUsage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vrUsage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_memoryless() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_memoryless", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_memoryless(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_memoryless", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetOrClearRenderTextureCreationFlag(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOrClearRenderTextureCreationFlag", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_useMipMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useMipMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useMipMap(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useMipMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_autoGenerateMips() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoGenerateMips", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_autoGenerateMips(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_autoGenerateMips", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableRandomWrite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableRandomWrite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableRandomWrite(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableRandomWrite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_bindMS() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindMS", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_bindMS(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindMS", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_createdFromScript(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_createdFromScript", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useDynamicScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useDynamicScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useDynamicScale(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useDynamicScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useDynamicScaleExplicit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useDynamicScaleExplicit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useDynamicScaleExplicit(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useDynamicScaleExplicit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_RenderTextureDescriptor) == 0x34, "sizeof(UnityEngine_RenderTextureDescriptor)");
+static_assert(offsetof(UnityEngine_RenderTextureDescriptor, _graphicsFormat) == 0x14, "UnityEngine_RenderTextureDescriptor._graphicsFormat");
+static_assert(offsetof(UnityEngine_RenderTextureDescriptor, _flags) == 0x2c, "UnityEngine_RenderTextureDescriptor._flags");
 
 }  // namespace pha::game

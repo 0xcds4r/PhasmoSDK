@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,126 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup;
-
-struct alignas(8) Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup* ShowPresets;  // 0x18
-    ::pha::game::Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup* HidePresets;  // 0x20
-    ::pha::game::Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup* LoopPresets;  // 0x28
-    ::pha::game::Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup* ButtonPresets;  // 0x30
-    ::pha::game::Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup* StatePresets;  // 0x38
-    ::pha::game::Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup* ResetPresets;  // 0x40
-    ::pha::game::Doozy_Runtime_Reactor_ScriptableObjects_Internal_UIAnimationPresetGroup* CustomPresets;  // 0x48
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* ShowPresets;  // 0x18
+    Il2CppObject* HidePresets;  // 0x20
+    Il2CppObject* LoopPresets;  // 0x28
+    Il2CppObject* ButtonPresets;  // 0x30
+    Il2CppObject* StatePresets;  // 0x38
+    Il2CppObject* ResetPresets;  // 0x40
+    Il2CppObject* CustomPresets;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.ScriptableObjects.UIAnimationPresetDatabase");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppString* get_fileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_assetFilePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_assetFilePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    Il2CppObject* get_customPresets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_customPresets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppString* get_defaultPresetName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultPresetName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    Il2CppObject* get_showPresets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showPresets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_buttonPresets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_buttonPresets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_resetPresets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_resetPresets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppString* get_assetFileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_assetFileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    Il2CppObject* get_statePresets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_statePresets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppString* get_defaultCategoryName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultCategoryName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    Il2CppObject* get_hidePresets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hidePresets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppString* get_assetFolderPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_assetFolderPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    Il2CppObject* get_loopPresets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loopPresets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase) == 0x50, "sizeof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase)");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase, ShowPresets) == 0x18, "Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase.ShowPresets");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase, HidePresets) == 0x20, "Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase.HidePresets");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase, LoopPresets) == 0x28, "Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase.LoopPresets");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase, ButtonPresets) == 0x30, "Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase.ButtonPresets");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase, StatePresets) == 0x38, "Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase.StatePresets");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase, ResetPresets) == 0x40, "Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase.ResetPresets");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase, CustomPresets) == 0x48, "Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPresetDatabase.CustomPresets");
 
 }  // namespace pha::game

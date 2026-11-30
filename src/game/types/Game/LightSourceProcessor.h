@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,32 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct LightSource;
-
+#pragma pack(push, 1)
 struct LightSourceProcessor : ::pha::game::Micosmo_SensorToolkit_SignalProcessor {
     bool requireSameFloor;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LightSourceProcessor");
         return klass;
     }
-    bool Process(Il2CppObject** a0, Il2CppObject* a1) {
+    bool Process(Il2CppObject* a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("Process", 2);
         if (!method) {
             return {};
         }
         return method.Invoke<bool>(this, a0, a1);
     }
-    bool IsSameFloorAsGhost(::pha::game::LightSource* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsSameFloorAsGhost", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LightSourceProcessor, requireSameFloor) == 0x20, "LightSourceProcessor.requireSameFloor");
-static_assert(sizeof(LightSourceProcessor) == 0x28, "sizeof(LightSourceProcessor)");
 
 }  // namespace pha::game

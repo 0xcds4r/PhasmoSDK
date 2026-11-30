@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrExtent2Df.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_SceneUnderstanding_XrScenePlaneMSFT : ::pha::il2cpp::Il2CppObject {
-    int32_t alignment;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::VIVE_OpenXR_XrExtent2Df size;  // 0x18
-    uint64_t meshBufferId;  // 0x20
-    uint32_t supportsIndicesUint16;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct VIVE_OpenXR_SceneUnderstanding_XrScenePlaneMSFT {
+    Il2CppObject* alignment;  // 0x0
+    Il2CppObject* size() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    uint8_t _pad_0x8[0x8];
+    uint64_t meshBufferId;  // 0x10
+    uint32_t supportsIndicesUint16;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrScenePlaneMSFT");
+        return klass;
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrScenePlaneMSFT) == 0x30, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrScenePlaneMSFT)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrScenePlaneMSFT, alignment) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrScenePlaneMSFT.alignment");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrScenePlaneMSFT, meshBufferId) == 0x10, "VIVE_OpenXR_SceneUnderstanding_XrScenePlaneMSFT.meshBufferId");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrScenePlaneMSFT, supportsIndicesUint16) == 0x18, "VIVE_OpenXR_SceneUnderstanding_XrScenePlaneMSFT.supportsIndicesUint16");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/StyleSheet/ImportStruct.h"
 #include "game/types/UnityEngine/ScriptableObject.h"
 
 namespace pha::game {
@@ -29,37 +31,327 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__StyleComplexSelector_;
-struct System_Collections_Generic_List_StyleSheet_;
-struct UnityEngine_UIElements_StyleComplexSelector;
-struct UnityEngine_UIElements_StyleRule;
-struct UnityEngine_UIElements_StyleSheet_ImportStruct;
-struct UnityEngine_UIElements_StyleSheets_Dimension;
-struct UnityEngine_UIElements_StyleSheets_ScalableImage;
-
-struct alignas(8) UnityEngine_UIElements_StyleSheet : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheet : ::pha::game::UnityEngine_ScriptableObject {
     bool m_ImportedWithErrors;  // 0x18
     bool m_ImportedWithWarnings;  // 0x19
     uint8_t _pad_0x1a[0x6];
-    Il2CppArray<::pha::game::UnityEngine_UIElements_StyleRule*>* m_Rules;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_UIElements_StyleComplexSelector*>* m_ComplexSelectors;  // 0x28
-    Il2CppArray<float>* floats;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_UIElements_StyleSheets_Dimension*>* dimensions;  // 0x38
-    Il2CppArray<::pha::unity::Color*>* colors;  // 0x40
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* strings;  // 0x48
-    Il2CppArray<::pha::unity::Object*>* assets;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_UIElements_StyleSheet_ImportStruct*>* imports;  // 0x58
-    ::pha::game::System_Collections_Generic_List_StyleSheet_* m_FlattenedImportedStyleSheets;  // 0x60
+    Il2CppObject* m_Rules;  // 0x20
+    Il2CppObject* m_ComplexSelectors;  // 0x28
+    float floats;  // 0x30
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* dimensions;  // 0x38
+    Il2CppObject* colors;  // 0x40
+    Il2CppString* strings;  // 0x48
+    Il2CppObject* assets;  // 0x50
+    ::pha::game::StyleSheet_ImportStruct imports;  // 0x58
+    Il2CppObject* m_FlattenedImportedStyleSheets() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x60, sizeof(value)); return value; }
     int32_t m_ContentHash;  // 0x68
     uint8_t _pad_0x6c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_UIElements_StyleSheets_ScalableImage*>* scalableImages;  // 0x70
-    ::pha::game::System_Collections_Generic_Dictionary_string__StyleComplexSelector_* orderedNameSelectors;  // 0x78
-    ::pha::game::System_Collections_Generic_Dictionary_string__StyleComplexSelector_* orderedTypeSelectors;  // 0x80
-    ::pha::game::System_Collections_Generic_Dictionary_string__StyleComplexSelector_* orderedClassSelectors;  // 0x88
-    bool m_IsDefaultStyleSheet;  // 0x90
-    uint8_t _tail_0x91[0x7];
+    Il2CppObject* scalableImages;  // 0x70
+    Il2CppObject* tables;  // 0x78
+    int32_t nonEmptyTablesMask;  // 0x80
+    uint8_t _pad_0x84[0x4];
+    Il2CppObject* firstRootSelector;  // 0x88
+    Il2CppObject* firstWildCardSelector;  // 0x90
+    bool m_IsDefaultStyleSheet;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheet");
+        return klass;
+    }
+    bool get_importedWithErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_importedWithErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_importedWithErrors(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_importedWithErrors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_importedWithWarnings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_importedWithWarnings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_importedWithWarnings(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_importedWithWarnings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rules", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rules(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rules", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_complexSelectors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_complexSelectors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_complexSelectors(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_complexSelectors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_flattenedRecursiveImports() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flattenedRecursiveImports", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_contentHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_contentHash(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_contentHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isDefaultStyleSheet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDefaultStyleSheet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isDefaultStyleSheet(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isDefaultStyleSheet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FlattenImportedStyleSheetsRecursive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlattenImportedStyleSheetsRecursive", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FlattenImportedStyleSheetsRecursive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlattenImportedStyleSheetsRecursive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetupReferences() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupReferences", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadKeyword(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadKeyword", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    float ReadFloat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadFloat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    bool TryReadFloat(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadFloat", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* ReadDimension(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadDimension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TryReadDimension(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadDimension", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* ReadColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadColor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TryReadColor(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadColor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* ReadString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool TryReadString(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* ReadEnum(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadEnum", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool TryReadEnum(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadEnum", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* ReadVariable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadVariable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool TryReadVariable(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadVariable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* ReadResourcePath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadResourcePath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool TryReadResourcePath(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadResourcePath", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* ReadAssetReference(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAssetReference", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ReadMissingAssetReferenceUrl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadMissingAssetReferenceUrl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool TryReadAssetReference(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadAssetReference", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* ReadFunction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadFunction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ReadFunctionName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadFunctionName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* ReadScalableImage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadScalableImage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool CustomStartsWith(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CustomStartsWith", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    uint8_t _tail_0x99[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheet) == 0x98, "sizeof(UnityEngine_UIElements_StyleSheet)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, m_ImportedWithErrors) == 0x18, "UnityEngine_UIElements_StyleSheet.m_ImportedWithErrors");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, m_ImportedWithWarnings) == 0x19, "UnityEngine_UIElements_StyleSheet.m_ImportedWithWarnings");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, m_Rules) == 0x20, "UnityEngine_UIElements_StyleSheet.m_Rules");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, m_ComplexSelectors) == 0x28, "UnityEngine_UIElements_StyleSheet.m_ComplexSelectors");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, floats) == 0x30, "UnityEngine_UIElements_StyleSheet.floats");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, dimensions) == 0x38, "UnityEngine_UIElements_StyleSheet.dimensions");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, colors) == 0x40, "UnityEngine_UIElements_StyleSheet.colors");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, strings) == 0x48, "UnityEngine_UIElements_StyleSheet.strings");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, assets) == 0x50, "UnityEngine_UIElements_StyleSheet.assets");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, imports) == 0x58, "UnityEngine_UIElements_StyleSheet.imports");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, m_ContentHash) == 0x68, "UnityEngine_UIElements_StyleSheet.m_ContentHash");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, scalableImages) == 0x70, "UnityEngine_UIElements_StyleSheet.scalableImages");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, tables) == 0x78, "UnityEngine_UIElements_StyleSheet.tables");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, nonEmptyTablesMask) == 0x80, "UnityEngine_UIElements_StyleSheet.nonEmptyTablesMask");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, firstRootSelector) == 0x88, "UnityEngine_UIElements_StyleSheet.firstRootSelector");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, firstWildCardSelector) == 0x90, "UnityEngine_UIElements_StyleSheet.firstWildCardSelector");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheet, m_IsDefaultStyleSheet) == 0x98, "UnityEngine_UIElements_StyleSheet.m_IsDefaultStyleSheet");
 
 }  // namespace pha::game

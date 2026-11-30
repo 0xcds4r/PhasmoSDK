@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_Messaging_CallContextRemotingData : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _logicalCallID;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_CallContextRemotingData : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _logicalCallID;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.CallContextRemotingData");
+        return klass;
+    }
+    Il2CppString* get_LogicalCallID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LogicalCallID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_LogicalCallID(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LogicalCallID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_CallContextRemotingData) == 0x18, "sizeof(System_Runtime_Remoting_Messaging_CallContextRemotingData)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_CallContextRemotingData, _logicalCallID) == 0x10, "System_Runtime_Remoting_Messaging_CallContextRemotingData._logicalCallID");
 
 }  // namespace pha::game

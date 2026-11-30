@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,422 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Mathf : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Mathf {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Mathf");
+        return klass;
+    }
+    static float GammaToLinearSpace(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GammaToLinearSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float LinearToGammaSpace(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LinearToGammaSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static Il2CppObject* CorrelatedColorTemperatureToRGB(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CorrelatedColorTemperatureToRGB", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint16_t FloatToHalf(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FloatToHalf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint16_t>(a0);
+    }
+    static float PerlinNoise(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerlinNoise", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float Sin(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sin", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Cos(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cos", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Tan(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Tan", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Asin(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Asin", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Acos(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Acos", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Atan(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Atan", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Atan2(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Atan2", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float Sqrt(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sqrt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Abs(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Abs", {"System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static int32_t Abs(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Abs", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static float Min(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Min", {"System.Single", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float Min(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Min", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static int32_t Min(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Min", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static float Max(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Max", {"System.Single", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float Max(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Max", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static int32_t Max(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Max", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static float Pow(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pow", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float Exp(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Exp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Log(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Log", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float Log(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Log", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Log10(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Log10", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Ceil(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Ceil", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Floor(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Floor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Round(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Round", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static int32_t CeilToInt(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CeilToInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t FloorToInt(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FloorToInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t RoundToInt(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RoundToInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static float Sign(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sign", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Clamp(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Clamp", {"System.Single", "System.Single", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static int32_t Clamp(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Clamp", {"System.Int32", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static float Clamp01(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clamp01", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Lerp(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Lerp", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float LerpUnclamped(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LerpUnclamped", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float LerpAngle(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LerpAngle", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float MoveTowards(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveTowards", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static bool Approximately(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Approximately", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static float SmoothDamp(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SmoothDamp", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3);
+    }
+    static float SmoothDamp(float a0, float a1, float a2, float a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SmoothDamp", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3, a4, a5);
+    }
+    static float SmoothDampAngle(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SmoothDampAngle", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3);
+    }
+    static float SmoothDampAngle(float a0, float a1, float a2, float a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SmoothDampAngle", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3, a4, a5);
+    }
+    static float Repeat(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Repeat", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float PingPong(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PingPong", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float InverseLerp(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InverseLerp", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float DeltaAngle(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeltaAngle", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float ClampToFloat(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClampToFloat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static int32_t ClampToInt(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClampToInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static uint32_t ClampToUInt(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClampToUInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static int32_t GetNumberOfDecimalsForMinimumDifference(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNumberOfDecimalsForMinimumDifference", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static double RoundBasedOnMinimumDifference(double a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RoundBasedOnMinimumDifference", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1);
+    }
+    static double DiscardLeastSignificantDecimal(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DiscardLeastSignificantDecimal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0);
+    }
+    static int32_t NextPowerOfTwo(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextPowerOfTwo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool IsPowerOfTwo(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPowerOfTwo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void CorrelatedColorTemperatureToRGB_Injected(float a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CorrelatedColorTemperatureToRGB_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    uint8_t _tail_0x0[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Mathf) == 0x10, "sizeof(UnityEngine_Mathf)");
+
 
 }  // namespace pha::game

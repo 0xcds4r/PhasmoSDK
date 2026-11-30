@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,118 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-
-struct alignas(8) UnityEngine_Tilemaps_Tile : ::pha::game::UnityEngine_Tilemaps_TileBase {
-    ::pha::game::UnityEngine_Sprite* m_Sprite;  // 0x18
-    ::pha::unity::Color m_Color;  // 0x20
-    ::pha::unity::Matrix4x4 m_Transform;  // 0x30
-    ::pha::unity::GameObject* m_InstancedGameObject;  // 0x70
-    int32_t m_Flags;  // 0x78
-    int32_t m_ColliderType;  // 0x7c
+#pragma pack(push, 1)
+struct UnityEngine_Tilemaps_Tile : ::pha::game::UnityEngine_Tilemaps_TileBase {
+    Il2CppObject* m_Sprite;  // 0x18
+    Il2CppObject* m_Color;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* m_Transform;  // 0x30
+    uint8_t _pad_0x38[0x38];
+    Il2CppObject* m_InstancedGameObject;  // 0x70
+    Il2CppObject* m_Flags;  // 0x78
+    ::pha::game::Tile_ColliderType m_ColliderType() const { ::pha::game::Tile_ColliderType value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x7c, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Tilemaps.Tile");
+        return klass;
+    }
+    Il2CppObject* get_sprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_color() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_color", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_color(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_color", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_transform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_transform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_transform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_gameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_gameObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_gameObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_flags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_flags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_flags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Tile_ColliderType get_colliderType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colliderType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Tile_ColliderType>(this);
+    }
+    void set_colliderType(::pha::game::Tile_ColliderType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colliderType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetTileData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTileData", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Tilemaps_Tile) == 0x80, "sizeof(UnityEngine_Tilemaps_Tile)");
+static_assert(offsetof(UnityEngine_Tilemaps_Tile, m_Sprite) == 0x18, "UnityEngine_Tilemaps_Tile.m_Sprite");
+static_assert(offsetof(UnityEngine_Tilemaps_Tile, m_Color) == 0x20, "UnityEngine_Tilemaps_Tile.m_Color");
+static_assert(offsetof(UnityEngine_Tilemaps_Tile, m_Transform) == 0x30, "UnityEngine_Tilemaps_Tile.m_Transform");
+static_assert(offsetof(UnityEngine_Tilemaps_Tile, m_InstancedGameObject) == 0x70, "UnityEngine_Tilemaps_Tile.m_InstancedGameObject");
+static_assert(offsetof(UnityEngine_Tilemaps_Tile, m_Flags) == 0x78, "UnityEngine_Tilemaps_Tile.m_Flags");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/BaseField_Vector2_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,24 +28,306 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_ClampedDragger_float_;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_MinMaxSlider : ::pha::game::UnityEngine_UIElements_BaseField_Vector2_ {
-    ::pha::game::UnityEngine_UIElements_VisualElement* _dragElement_k__BackingField;  // 0x440
-    ::pha::game::UnityEngine_UIElements_VisualElement* _dragMinThumb_k__BackingField;  // 0x448
-    ::pha::game::UnityEngine_UIElements_VisualElement* _dragMaxThumb_k__BackingField;  // 0x450
-    ::pha::game::UnityEngine_UIElements_ClampedDragger_float_* _clampedDragger_k__BackingField;  // 0x458
-    ::pha::unity::Vector2 m_DragElementStartPos;  // 0x460
-    ::pha::unity::Vector2 m_ValueStartPos;  // 0x468
-    ::pha::unity::Rect m_DragMinThumbRect;  // 0x470
-    ::pha::unity::Rect m_DragMaxThumbRect;  // 0x480
-    int32_t m_DragState;  // 0x490
-    float m_MinLimit;  // 0x494
-    float m_MaxLimit;  // 0x498
-    uint8_t _tail_0x49c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_MinMaxSlider : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x548];
+    Il2CppObject* m_DragElementStartPos;  // 0x558
+    Il2CppObject* m_ValueStartPos;  // 0x560
+    ::pha::game::MinMaxSlider_DragState m_DragState;  // 0x568
+    float m_MinLimit;  // 0x56c
+    float m_MaxLimit;  // 0x570
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.MinMaxSlider");
+        return klass;
+    }
+    Il2CppObject* get_dragElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dragElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dragElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_dragMinThumb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragMinThumb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dragMinThumb(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dragMinThumb", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_dragMaxThumb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragMaxThumb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dragMaxThumb(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dragMaxThumb", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_clampedDragger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clampedDragger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_clampedDragger(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clampedDragger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_minValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_maxValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_value(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValueWithoutNotify(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_range() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_range", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_lowLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lowLimit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_lowLimit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lowLimit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_highLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highLimit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_highLimit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_highLimit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ClampValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClampValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void UpdateDragElementPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDragElementPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateDragElementPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDragElementPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float SliderLerpUnclamped(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SliderLerpUnclamped", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    float SliderNormalizeValue(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SliderNormalizeValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    float ComputeValueFromPosition(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeValueFromPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void HandleEventBubbleUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::MinMaxSlider_DragState GetNavigationState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNavigationState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MinMaxSlider_DragState>(this);
+    }
+    void SetNavigationState(::pha::game::MinMaxSlider_DragState a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNavigationState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFocusIn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocusIn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnBlur(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBlur", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnNavigationSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNavigationSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnNavigationMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNavigationMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ComputeValueFromKey(bool a0, bool a1, ::pha::game::MinMaxSlider_DragState a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeValueFromKey", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetSliderValueFromDrag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSliderValueFromDrag", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetSliderValueFromClick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSliderValueFromClick", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ComputeValueFromDraggingThumb(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeValueFromDraggingThumb", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateMixedValueContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMixedValueContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterEditingCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterEditingCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterEditingCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterEditingCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x574[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_MinMaxSlider) == 0x4a0, "sizeof(UnityEngine_UIElements_MinMaxSlider)");
+static_assert(offsetof(UnityEngine_UIElements_MinMaxSlider, m_DragElementStartPos) == 0x558, "UnityEngine_UIElements_MinMaxSlider.m_DragElementStartPos");
+static_assert(offsetof(UnityEngine_UIElements_MinMaxSlider, m_ValueStartPos) == 0x560, "UnityEngine_UIElements_MinMaxSlider.m_ValueStartPos");
+static_assert(offsetof(UnityEngine_UIElements_MinMaxSlider, m_DragState) == 0x568, "UnityEngine_UIElements_MinMaxSlider.m_DragState");
+static_assert(offsetof(UnityEngine_UIElements_MinMaxSlider, m_MinLimit) == 0x56c, "UnityEngine_UIElements_MinMaxSlider.m_MinLimit");
+static_assert(offsetof(UnityEngine_UIElements_MinMaxSlider, m_MaxLimit) == 0x570, "UnityEngine_UIElements_MinMaxSlider.m_MaxLimit");
 
 }  // namespace pha::game

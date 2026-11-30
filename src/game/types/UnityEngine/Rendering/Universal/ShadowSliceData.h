@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/ShadowSplitData.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,18 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_ShadowSliceData : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Matrix4x4 viewMatrix;  // 0x10
-    ::pha::unity::Matrix4x4 projectionMatrix;  // 0x50
-    ::pha::unity::Matrix4x4 shadowTransform;  // 0x90
-    int32_t offsetX;  // 0xd0
-    int32_t offsetY;  // 0xd4
-    int32_t resolution;  // 0xd8
-    uint8_t _pad_0xdc[0x4];
-    ::pha::game::UnityEngine_Rendering_ShadowSplitData splitData;  // 0xe0
-    uint8_t _tail_0x144[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ShadowSliceData {
+    Il2CppObject* viewMatrix;  // 0x0
+    uint8_t _pad_0x8[0x38];
+    Il2CppObject* projectionMatrix;  // 0x40
+    uint8_t _pad_0x48[0x38];
+    Il2CppObject* shadowTransform;  // 0x80
+    uint8_t _pad_0x88[0x38];
+    int32_t offsetX;  // 0xc0
+    int32_t offsetY;  // 0xc4
+    int32_t resolution;  // 0xc8
+    Il2CppObject* splitData;  // 0xcc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ShadowSliceData");
+        return klass;
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xd4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ShadowSliceData) == 0x148, "sizeof(UnityEngine_Rendering_Universal_ShadowSliceData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowSliceData, viewMatrix) == 0x0, "UnityEngine_Rendering_Universal_ShadowSliceData.viewMatrix");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowSliceData, projectionMatrix) == 0x40, "UnityEngine_Rendering_Universal_ShadowSliceData.projectionMatrix");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowSliceData, shadowTransform) == 0x80, "UnityEngine_Rendering_Universal_ShadowSliceData.shadowTransform");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowSliceData, offsetX) == 0xc0, "UnityEngine_Rendering_Universal_ShadowSliceData.offsetX");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowSliceData, offsetY) == 0xc4, "UnityEngine_Rendering_Universal_ShadowSliceData.offsetY");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowSliceData, resolution) == 0xc8, "UnityEngine_Rendering_Universal_ShadowSliceData.resolution");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowSliceData, splitData) == 0xcc, "UnityEngine_Rendering_Universal_ShadowSliceData.splitData");
 
 }  // namespace pha::game

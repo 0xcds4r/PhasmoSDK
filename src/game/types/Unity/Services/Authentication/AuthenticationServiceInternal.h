@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_long_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,57 +28,429 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_AuthenticationState__AuthenticationState_;
-struct System_Action_RequestFailedException_;
-struct System_Collections_Generic_List_Notification_;
-struct Unity_Services_Authentication_AccessTokenComponent;
-struct Unity_Services_Authentication_EnvironmentIdComponent;
-struct Unity_Services_Authentication_Generated_IPlayerNamesApi;
-struct Unity_Services_Authentication_IAuthenticationCache;
-struct Unity_Services_Authentication_IAuthenticationExceptionHandler;
-struct Unity_Services_Authentication_IAuthenticationMetrics;
-struct Unity_Services_Authentication_IAuthenticationNetworkClient;
-struct Unity_Services_Authentication_IAuthenticationSettings;
-struct Unity_Services_Authentication_IJwtDecoder;
-struct Unity_Services_Authentication_IProfile;
-struct Unity_Services_Authentication_PlayerIdComponent;
-struct Unity_Services_Authentication_PlayerInfo;
-struct Unity_Services_Authentication_PlayerNameComponent;
-struct Unity_Services_Authentication_SessionTokenComponent;
-struct Unity_Services_Core_Environments_Internal_IEnvironments;
-struct Unity_Services_Core_Scheduler_Internal_IActionScheduler;
-
-struct alignas(8) Unity_Services_Authentication_AuthenticationServiceInternal : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_RequestFailedException_* SignInFailed;  // 0x10
-    ::pha::game::System_Action* SignedIn;  // 0x18
-    ::pha::game::System_Action* SignedOut;  // 0x20
-    ::pha::game::System_Action* Expired;  // 0x28
-    ::pha::game::Unity_Services_Authentication_PlayerInfo* _PlayerInfo_k__BackingField;  // 0x30
-    ::pha::il2cpp::Il2CppString* _LastNotificationDate_k__BackingField;  // 0x38
-    ::pha::game::System_Nullable_long_ _ExpirationActionId_k__BackingField;  // 0x40
-    ::pha::game::System_Nullable_long_ _RefreshActionId_k__BackingField;  // 0x50
-    ::pha::game::Unity_Services_Authentication_AccessTokenComponent* _AccessTokenComponent_k__BackingField;  // 0x60
-    ::pha::game::Unity_Services_Authentication_EnvironmentIdComponent* _EnvironmentIdComponent_k__BackingField;  // 0x68
-    ::pha::game::Unity_Services_Authentication_PlayerIdComponent* _PlayerIdComponent_k__BackingField;  // 0x70
-    ::pha::game::Unity_Services_Authentication_PlayerNameComponent* _PlayerNameComponent_k__BackingField;  // 0x78
-    ::pha::game::Unity_Services_Authentication_SessionTokenComponent* _SessionTokenComponent_k__BackingField;  // 0x80
-    ::pha::game::Unity_Services_Core_Environments_Internal_IEnvironments* _EnvironmentComponent_k__BackingField;  // 0x88
-    int32_t _State_k__BackingField;  // 0x90
-    uint8_t _pad_0x94[0x4];
-    ::pha::game::Unity_Services_Authentication_IAuthenticationSettings* _Settings_k__BackingField;  // 0x98
-    ::pha::game::Unity_Services_Authentication_IAuthenticationNetworkClient* _NetworkClient_k__BackingField;  // 0xa0
-    ::pha::game::Unity_Services_Authentication_Generated_IPlayerNamesApi* _PlayerNamesApi_k__BackingField;  // 0xa8
-    ::pha::game::Unity_Services_Authentication_IAuthenticationExceptionHandler* _ExceptionHandler_k__BackingField;  // 0xb0
-    ::pha::game::Unity_Services_Authentication_IProfile* m_Profile;  // 0xb8
-    ::pha::game::Unity_Services_Authentication_IJwtDecoder* m_JwtDecoder;  // 0xc0
-    ::pha::game::Unity_Services_Authentication_IAuthenticationCache* m_Cache;  // 0xc8
-    ::pha::game::Unity_Services_Core_Scheduler_Internal_IActionScheduler* m_Scheduler;  // 0xd0
-    ::pha::game::Unity_Services_Authentication_IAuthenticationMetrics* m_Metrics;  // 0xd8
-    ::pha::game::System_Action_AuthenticationState__AuthenticationState_* StateChanged;  // 0xe0
-    ::pha::game::System_Collections_Generic_List_Notification_* m_Notifications;  // 0xe8
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_AuthenticationServiceInternal : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Notifications;  // 0x10
+    Il2CppObject* SignInFailed;  // 0x18
+    Il2CppObject* SignedIn;  // 0x20
+    Il2CppObject* SignedOut;  // 0x28
+    Il2CppObject* Expired;  // 0x30
+    uint8_t _pad_0x38[0x88];
+    Il2CppObject* m_Profile;  // 0xc0
+    Il2CppObject* m_JwtDecoder;  // 0xc8
+    Il2CppObject* m_Cache;  // 0xd0
+    Il2CppObject* m_Scheduler;  // 0xd8
+    Il2CppObject* m_Metrics;  // 0xe0
+    Il2CppObject* StateChanged;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.AuthenticationServiceInternal");
+        return klass;
+    }
+    Il2CppObject* SignInWithSteamAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SignInWithSteamAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* LinkWithSteamAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LinkWithSteamAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* SignInWithExternalTokenAsync(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SignInWithExternalTokenAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* LinkWithExternalTokenAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LinkWithExternalTokenAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetNotificationsAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNotificationsAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* UpdatePlayerNameAsync(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerNameAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void add_SignedOut(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_SignedOut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_SignedOut(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_SignedOut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_Expired(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_Expired", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_Expired(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_Expired", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsSignedIn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSignedIn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsAuthorized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAuthorized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_SessionTokenExists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SessionTokenExists", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_PlayerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_PlayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PlayerInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PlayerInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_LastNotificationDate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastNotificationDate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_LastNotificationDate(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LastNotificationDate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ExpirationActionId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExpirationActionId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ExpirationActionId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ExpirationActionId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RefreshActionId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RefreshActionId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_RefreshActionId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RefreshActionId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_AccessTokenComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AccessTokenComponent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_EnvironmentIdComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnvironmentIdComponent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_PlayerIdComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerIdComponent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_PlayerNameComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerNameComponent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SessionTokenComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SessionTokenComponent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_State() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_State", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_State(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_State", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NetworkClient() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NetworkClient", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_NetworkClient(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NetworkClient", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_PlayerNamesApi() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerNamesApi", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PlayerNamesApi(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PlayerNamesApi", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ExceptionHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExceptionHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ExceptionHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ExceptionHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPlayerIdChanged(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerIdChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* SignInAnonymouslyAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SignInAnonymouslyAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SignOut(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SignOut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* RefreshAccessTokenAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshAccessTokenAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* HandleSignInRequestAsync(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSignInRequestAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* HandleSignInRefreshRequestAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSignInRefreshRequestAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* StartRefreshAsync(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartRefreshAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CompleteSignIn(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteSignIn", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompleteSignIn(Il2CppString* a0, Il2CppString* a1, bool a2, Il2CppObject* a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteSignIn", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void ScheduleRefresh(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScheduleRefresh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ScheduleExpiration(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScheduleExpiration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteScheduledRefresh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteScheduledRefresh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteScheduledExpiration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteScheduledExpiration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CancelScheduledRefresh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelScheduledRefresh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CancelScheduledExpiration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelScheduledExpiration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Expire() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Expire", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MigrateCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MigrateCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ChangeState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleStateChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleStateChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SendSignInFailedEvent(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendSignInFailedEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_AuthenticationServiceInternal) == 0xf0, "sizeof(Unity_Services_Authentication_AuthenticationServiceInternal)");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationServiceInternal, m_Notifications) == 0x10, "Unity_Services_Authentication_AuthenticationServiceInternal.m_Notifications");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationServiceInternal, SignInFailed) == 0x18, "Unity_Services_Authentication_AuthenticationServiceInternal.SignInFailed");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationServiceInternal, SignedIn) == 0x20, "Unity_Services_Authentication_AuthenticationServiceInternal.SignedIn");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationServiceInternal, SignedOut) == 0x28, "Unity_Services_Authentication_AuthenticationServiceInternal.SignedOut");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationServiceInternal, Expired) == 0x30, "Unity_Services_Authentication_AuthenticationServiceInternal.Expired");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationServiceInternal, m_Profile) == 0xc0, "Unity_Services_Authentication_AuthenticationServiceInternal.m_Profile");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationServiceInternal, m_JwtDecoder) == 0xc8, "Unity_Services_Authentication_AuthenticationServiceInternal.m_JwtDecoder");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationServiceInternal, m_Cache) == 0xd0, "Unity_Services_Authentication_AuthenticationServiceInternal.m_Cache");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationServiceInternal, m_Scheduler) == 0xd8, "Unity_Services_Authentication_AuthenticationServiceInternal.m_Scheduler");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationServiceInternal, m_Metrics) == 0xe0, "Unity_Services_Authentication_AuthenticationServiceInternal.m_Metrics");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationServiceInternal, StateChanged) == 0xe8, "Unity_Services_Authentication_AuthenticationServiceInternal.StateChanged");
 
 }  // namespace pha::game

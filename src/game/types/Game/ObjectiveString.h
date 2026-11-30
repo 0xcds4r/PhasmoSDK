@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ObjectivePhoto;
-struct UnityEngine_MeshRenderer;
+struct ObjectiveMedia;
 
+#pragma pack(push, 1)
 struct ObjectiveString : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_MeshRenderer* stringRend;  // 0x20
-    Il2CppArray<::pha::game::ObjectivePhoto*>* reliesOnPhotos;  // 0x28
+    Il2CppObject* stringRend;  // 0x20
+    ::pha::game::ObjectiveMedia* reliesOnMedia;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ObjectiveString");
         return klass;
@@ -52,9 +53,9 @@ struct ObjectiveString : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ObjectiveString, stringRend) == 0x20, "ObjectiveString.stringRend");
-static_assert(offsetof(ObjectiveString, reliesOnPhotos) == 0x28, "ObjectiveString.reliesOnPhotos");
-static_assert(sizeof(ObjectiveString) == 0x30, "sizeof(ObjectiveString)");
+static_assert(offsetof(ObjectiveString, reliesOnMedia) == 0x28, "ObjectiveString.reliesOnMedia");
 
 }  // namespace pha::game

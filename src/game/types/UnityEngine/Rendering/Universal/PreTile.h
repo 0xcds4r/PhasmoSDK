@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Mathematics/float4.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_PreTile : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Mathematics_float4 planeLeft;  // 0x10
-    ::pha::game::Unity_Mathematics_float4 planeRight;  // 0x20
-    ::pha::game::Unity_Mathematics_float4 planeBottom;  // 0x30
-    ::pha::game::Unity_Mathematics_float4 planeTop;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_PreTile {
+    Il2CppObject* planeLeft;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* planeRight;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* planeBottom;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* planeTop;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.PreTile");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_PreTile) == 0x50, "sizeof(UnityEngine_Rendering_Universal_PreTile)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PreTile, planeLeft) == 0x0, "UnityEngine_Rendering_Universal_PreTile.planeLeft");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PreTile, planeRight) == 0x10, "UnityEngine_Rendering_Universal_PreTile.planeRight");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PreTile, planeBottom) == 0x20, "UnityEngine_Rendering_Universal_PreTile.planeBottom");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PreTile, planeTop) == 0x30, "UnityEngine_Rendering_Universal_PreTile.planeTop");
 
 }  // namespace pha::game

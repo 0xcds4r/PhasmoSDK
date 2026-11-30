@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Common/ScriptableObjects_SingletonRuntimeScriptableObject_UIManagerInputSettings_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_UIManager_ScriptableObjects_UIManagerInputSettings : ::pha::game::Doozy_Runtime_Common_ScriptableObjects_SingletonRuntimeScriptableObject_UIManagerInputSettings_ {
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_ScriptableObjects_UIManagerInputSettings : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
     int32_t DefaultPlayerIndex;  // 0x18
     bool MultiplayerMode;  // 0x1c
     uint8_t _pad_0x1d[0x3];
     float BackButtonCooldown;  // 0x20
     bool SubmitTriggersPointerClick;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.ScriptableObjects.UIManagerInputSettings");
+        return klass;
+    }
+    bool get_submitTriggersPointerClick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_submitTriggersPointerClick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_defaultPlayerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultPlayerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_backButtonCooldown(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_backButtonCooldown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_multiplayerMode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_multiplayerMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_backButtonCooldown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backButtonCooldown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_submitTriggersPointerClick(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_submitTriggersPointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x25[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_ScriptableObjects_UIManagerInputSettings) == 0x28, "sizeof(Doozy_Runtime_UIManager_ScriptableObjects_UIManagerInputSettings)");
+static_assert(offsetof(Doozy_Runtime_UIManager_ScriptableObjects_UIManagerInputSettings, DefaultPlayerIndex) == 0x18, "Doozy_Runtime_UIManager_ScriptableObjects_UIManagerInputSettings.DefaultPlayerIndex");
+static_assert(offsetof(Doozy_Runtime_UIManager_ScriptableObjects_UIManagerInputSettings, MultiplayerMode) == 0x1c, "Doozy_Runtime_UIManager_ScriptableObjects_UIManagerInputSettings.MultiplayerMode");
+static_assert(offsetof(Doozy_Runtime_UIManager_ScriptableObjects_UIManagerInputSettings, BackButtonCooldown) == 0x20, "Doozy_Runtime_UIManager_ScriptableObjects_UIManagerInputSettings.BackButtonCooldown");
+static_assert(offsetof(Doozy_Runtime_UIManager_ScriptableObjects_UIManagerInputSettings, SubmitTriggersPointerClick) == 0x24, "Doozy_Runtime_UIManager_ScriptableObjects_UIManagerInputSettings.SubmitTriggersPointerClick");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_UIR_Page_DataSet_Vertex_;
-struct UnityEngine_UIElements_UIR_Page_DataSet_ushort_;
-
-struct alignas(8) UnityEngine_UIElements_UIR_Page : ::pha::il2cpp::Il2CppObject {
-    bool _disposed_k__BackingField;  // 0x10
-    uint8_t _pad_0x11[0x7];
-    ::pha::game::UnityEngine_UIElements_UIR_Page_DataSet_Vertex_* vertices;  // 0x18
-    ::pha::game::UnityEngine_UIElements_UIR_Page_DataSet_ushort_* indices;  // 0x20
-    ::pha::game::UnityEngine_UIElements_UIR_Page* next;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_Page : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* vertices;  // 0x18
+    Il2CppObject* indices;  // 0x20
+    Il2CppObject* next;  // 0x28
     int32_t framesEmpty;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.Page");
+        return klass;
+    }
+    bool get_disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_Page) == 0x38, "sizeof(UnityEngine_UIElements_UIR_Page)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Page, vertices) == 0x18, "UnityEngine_UIElements_UIR_Page.vertices");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Page, indices) == 0x20, "UnityEngine_UIElements_UIR_Page.indices");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Page, next) == 0x28, "UnityEngine_UIElements_UIR_Page.next");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Page, framesEmpty) == 0x30, "UnityEngine_UIElements_UIR_Page.framesEmpty");
 
 }  // namespace pha::game

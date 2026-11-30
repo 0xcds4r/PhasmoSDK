@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,8 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Newtonsoft/Json/JsonReader.h"
-#include "game/types/Newtonsoft/Json/Utilities/StringBuffer.h"
-#include "game/types/Newtonsoft/Json/Utilities/StringReference.h"
 
 namespace pha::game {
 
@@ -31,27 +30,574 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_IArrayPool_char_;
-struct Newtonsoft_Json_JsonNameTable;
-struct System_IO_TextReader;
-
-struct alignas(8) Newtonsoft_Json_JsonTextReader : ::pha::game::Newtonsoft_Json_JsonReader {
-    bool _safeAsync;  // 0x80
-    uint8_t _pad_0x81[0x7];
-    ::pha::game::System_IO_TextReader* _reader;  // 0x88
-    Il2CppArray<char16_t>* _chars;  // 0x90
-    int32_t _charsUsed;  // 0x98
-    int32_t _charPos;  // 0x9c
-    int32_t _lineStartPos;  // 0xa0
-    int32_t _lineNumber;  // 0xa4
-    bool _isEndOfFile;  // 0xa8
-    uint8_t _pad_0xa9[0x7];
-    ::pha::game::Newtonsoft_Json_Utilities_StringBuffer _stringBuffer;  // 0xb0
-    ::pha::game::Newtonsoft_Json_Utilities_StringReference _stringReference;  // 0xc0
-    ::pha::game::Newtonsoft_Json_IArrayPool_char_* _arrayPool;  // 0xd0
-    ::pha::game::Newtonsoft_Json_JsonNameTable* _PropertyNameTable_k__BackingField;  // 0xd8
+#pragma pack(push, 1)
+struct Newtonsoft_Json_JsonTextReader : ::pha::game::Newtonsoft_Json_JsonReader {
+    uint8_t _pad_0x70[0x8];
+    bool _safeAsync;  // 0x78
+    uint8_t _pad_0x79[0x7];
+    Il2CppObject* _reader;  // 0x80
+    char16_t _chars;  // 0x88
+    uint8_t _pad_0x8a[0x6];
+    int32_t _charsUsed;  // 0x90
+    int32_t _charPos;  // 0x94
+    int32_t _lineStartPos;  // 0x98
+    int32_t _lineNumber;  // 0x9c
+    bool _isEndOfFile;  // 0xa0
+    uint8_t _pad_0xa1[0x7];
+    Il2CppObject* _stringBuffer;  // 0xa8
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* _stringReference;  // 0xb8
+    uint8_t _pad_0xc0[0x8];
+    Il2CppObject* _arrayPool;  // 0xc8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.JsonTextReader");
+        return klass;
+    }
+    Il2CppObject* get_PropertyNameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PropertyNameTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PropertyNameTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PropertyNameTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnsureBufferNotEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureBufferNotEmpty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetNewLine(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNewLine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnNewLine(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNewLine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ParseString(char16_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseString", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ParseReadString(char16_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseReadString", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void BlockCopyChars(char16_t a0, int32_t a1, char16_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlockCopyChars", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    void ShiftBufferIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShiftBufferIfNeeded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t ReadData(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void PrepareBufferForReadData(bool a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareBufferForReadData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t ReadData(bool a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    bool EnsureChars(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureChars", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool ReadChars(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadChars", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Read() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* ReadAsInt32() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsInt32", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadAsDateTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsDateTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ReadAsString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t ReadAsBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppObject* ReadStringValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadStringValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* FinishReadQuotedStringValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishReadQuotedStringValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateUnexpectedCharacterException(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUnexpectedCharacterException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadAsBoolean() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsBoolean", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ProcessValueComma() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessValueComma", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadNumberValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadNumberValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* FinishReadQuotedNumber(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishReadQuotedNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadAsDateTimeOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsDateTimeOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadAsDecimal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsDecimal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadAsDouble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsDouble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void HandleNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleNull", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadFinished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadFinished", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ReadNullChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadNullChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void EnsureBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadStringIntoBuffer(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadStringIntoBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishReadStringIntoBuffer(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishReadStringIntoBuffer", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteCharToBuffer(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCharToBuffer", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    char16_t ConvertUnicode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertUnicode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    char16_t ParseUnicode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseUnicode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    void ReadNumberIntoBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadNumberIntoBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ReadNumberCharIntoBuffer(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadNumberCharIntoBuffer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void ClearRecentString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearRecentString", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ParsePostValue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParsePostValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ParseObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ParseProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ValidIdentifierChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidIdentifierChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ParseUnquotedProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseUnquotedProperty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ReadUnquotedPropertyReportIfDone(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUnquotedPropertyReportIfDone", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool ParseValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ProcessLineFeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessLineFeed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessCarriageReturn(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessCarriageReturn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EatWhitespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EatWhitespace", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseConstructor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseConstructor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseNumber(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNumber", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ParseReadNumber(Il2CppObject* a0, char16_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseReadNumber", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* ThrowReaderError(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowReaderError", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* BigIntegerParse(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BigIntegerParse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void ParseComment(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseComment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndComment(bool a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndComment", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool MatchValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool MatchValue(bool a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool MatchValueWithTrailingSeparator(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchValueWithTrailingSeparator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsSeparator(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSeparator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ParseTrue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseTrue", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNull", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseUndefined() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseUndefined", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseFalse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseFalse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ParseNumberNegativeInfinity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNumberNegativeInfinity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseNumberNegativeInfinity(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNumberNegativeInfinity", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ParseNumberPositiveInfinity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNumberPositiveInfinity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseNumberPositiveInfinity(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNumberPositiveInfinity", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ParseNumberNaN(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNumberNaN", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseNumberNaN(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNumberNaN", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool HasLineInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasLineInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_LineNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LineNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_LinePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LinePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_JsonTextReader) == 0xe0, "sizeof(Newtonsoft_Json_JsonTextReader)");
+static_assert(offsetof(Newtonsoft_Json_JsonTextReader, _safeAsync) == 0x78, "Newtonsoft_Json_JsonTextReader._safeAsync");
+static_assert(offsetof(Newtonsoft_Json_JsonTextReader, _reader) == 0x80, "Newtonsoft_Json_JsonTextReader._reader");
+static_assert(offsetof(Newtonsoft_Json_JsonTextReader, _chars) == 0x88, "Newtonsoft_Json_JsonTextReader._chars");
+static_assert(offsetof(Newtonsoft_Json_JsonTextReader, _charsUsed) == 0x90, "Newtonsoft_Json_JsonTextReader._charsUsed");
+static_assert(offsetof(Newtonsoft_Json_JsonTextReader, _charPos) == 0x94, "Newtonsoft_Json_JsonTextReader._charPos");
+static_assert(offsetof(Newtonsoft_Json_JsonTextReader, _lineStartPos) == 0x98, "Newtonsoft_Json_JsonTextReader._lineStartPos");
+static_assert(offsetof(Newtonsoft_Json_JsonTextReader, _lineNumber) == 0x9c, "Newtonsoft_Json_JsonTextReader._lineNumber");
+static_assert(offsetof(Newtonsoft_Json_JsonTextReader, _isEndOfFile) == 0xa0, "Newtonsoft_Json_JsonTextReader._isEndOfFile");
+static_assert(offsetof(Newtonsoft_Json_JsonTextReader, _stringBuffer) == 0xa8, "Newtonsoft_Json_JsonTextReader._stringBuffer");
+static_assert(offsetof(Newtonsoft_Json_JsonTextReader, _stringReference) == 0xb8, "Newtonsoft_Json_JsonTextReader._stringReference");
+static_assert(offsetof(Newtonsoft_Json_JsonTextReader, _arrayPool) == 0xc8, "Newtonsoft_Json_JsonTextReader._arrayPool");
 
 }  // namespace pha::game

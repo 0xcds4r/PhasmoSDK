@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,84 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_SHA1Internal : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint32_t>* _H;  // 0x10
+#pragma pack(push, 1)
+struct System_Security_Cryptography_SHA1Internal : ::pha::il2cpp::Il2CppObject {
+    uint32_t _H;  // 0x10
+    uint8_t _pad_0x14[0x4];
     uint64_t count;  // 0x18
-    Il2CppArray<uint8_t>* _ProcessingBuffer;  // 0x20
+    uint8_t _ProcessingBuffer;  // 0x20
+    uint8_t _pad_0x21[0x7];
     int32_t _ProcessingBufferCount;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<uint32_t>* buff;  // 0x30
+    uint32_t buff;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.SHA1Internal");
+        return klass;
+    }
+    void HashCore(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashCore", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t HashFinal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashFinal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessBlock(uint8_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessBlock", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void InitialiseBuff(uint32_t a0, uint8_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitialiseBuff", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void FillBuff(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillBuff", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void ProcessFinalBlock(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessFinalBlock", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AddLength(uint64_t a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLength", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_SHA1Internal) == 0x38, "sizeof(System_Security_Cryptography_SHA1Internal)");
+static_assert(offsetof(System_Security_Cryptography_SHA1Internal, _H) == 0x10, "System_Security_Cryptography_SHA1Internal._H");
+static_assert(offsetof(System_Security_Cryptography_SHA1Internal, count) == 0x18, "System_Security_Cryptography_SHA1Internal.count");
+static_assert(offsetof(System_Security_Cryptography_SHA1Internal, _ProcessingBuffer) == 0x20, "System_Security_Cryptography_SHA1Internal._ProcessingBuffer");
+static_assert(offsetof(System_Security_Cryptography_SHA1Internal, _ProcessingBufferCount) == 0x28, "System_Security_Cryptography_SHA1Internal._ProcessingBufferCount");
+static_assert(offsetof(System_Security_Cryptography_SHA1Internal, buff) == 0x30, "System_Security_Cryptography_SHA1Internal.buff");
 
 }  // namespace pha::game

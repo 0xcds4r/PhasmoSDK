@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_Tasks_Task;
-
+#pragma pack(push, 1)
 struct System_Threading_Tasks_ForceAsyncAwaiter {
-    ::pha::game::System_Threading_Tasks_Task* _task;  // 0x0
+    Il2CppObject* _task;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.ForceAsyncAwaiter");
+        return klass;
+    }
+    Il2CppObject* GetAwaiter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAwaiter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void GetResult() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResult", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnsafeOnCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsafeOnCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_ForceAsyncAwaiter) == 0x8, "sizeof(System_Threading_Tasks_ForceAsyncAwaiter)");
+static_assert(offsetof(System_Threading_Tasks_ForceAsyncAwaiter, _task) == 0x0, "System_Threading_Tasks_ForceAsyncAwaiter._task");
 
 }  // namespace pha::game

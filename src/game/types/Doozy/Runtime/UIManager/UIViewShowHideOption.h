@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_UIViewId;
-
-struct alignas(8) Doozy_Runtime_UIManager_UIViewShowHideOption : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Doozy_Runtime_UIManager_UIViewId* Id;  // 0x10
-    int32_t Mode;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_UIViewShowHideOption : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Id;  // 0x10
+    Il2CppObject* Mode;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.UIViewShowHideOption");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_UIViewShowHideOption) == 0x20, "sizeof(Doozy_Runtime_UIManager_UIViewShowHideOption)");
+static_assert(offsetof(Doozy_Runtime_UIManager_UIViewShowHideOption, Id) == 0x10, "Doozy_Runtime_UIManager_UIViewShowHideOption.Id");
+static_assert(offsetof(Doozy_Runtime_UIManager_UIViewShowHideOption, Mode) == 0x18, "Doozy_Runtime_UIManager_UIViewShowHideOption.Mode");
 
 }  // namespace pha::game

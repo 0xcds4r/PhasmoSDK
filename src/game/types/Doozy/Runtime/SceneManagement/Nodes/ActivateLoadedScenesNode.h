@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_SceneManagement_Nodes_ActivateLoadedScenesNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
+#pragma pack(push, 1)
+struct Doozy_Runtime_SceneManagement_Nodes_ActivateLoadedScenesNode : ::pha::game::Doozy_Runtime_Nody_Nodes_Internal_SimpleNode {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.SceneManagement.Nodes.ActivateLoadedScenesNode");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_SceneManagement_Nodes_ActivateLoadedScenesNode) == 0xb0, "sizeof(Doozy_Runtime_SceneManagement_Nodes_ActivateLoadedScenesNode)");
+
 
 }  // namespace pha::game

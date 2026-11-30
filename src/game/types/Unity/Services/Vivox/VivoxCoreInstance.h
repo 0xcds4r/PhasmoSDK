@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Vivox_VivoxCoreInstance : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_VivoxCoreInstance : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.VivoxCoreInstance");
+        return klass;
+    }
+    static bool get_vx_initialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vx_initialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppString* vx_get_error_string(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_get_error_string", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vxunity_unregister_tap(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vxunity_unregister_tap", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t vxunity_register_for_participant_audio(uint32_t a0, Il2CppString* a1, Il2CppString* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vxunity_register_for_participant_audio", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t vxunity_get_participant_audio_for_id(int32_t a0, float a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vxunity_get_participant_audio_for_id", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    static void send_all_logs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("send_all_logs", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppString* vx_debug_generate_token(Il2CppString* a0, int32_t a1, Il2CppString* a2, uint64_t a3, Il2CppString* a4, Il2CppString* a5, Il2CppString* a6, Il2CppString* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_debug_generate_token", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static Il2CppObject* vx_get_message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_get_message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool IsAudioEchoCancellationEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAudioEchoCancellationEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t IssueRequest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssueRequest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t Initialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t Uninitialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Uninitialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* get_device(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_device", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* vx_tts_shutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_tts_shutdown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t vx_set_vivox_aec_enabled(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_set_vivox_aec_enabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* vx_get_tts_status_string(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_get_tts_status_string", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_VivoxCoreInstance) == 0x10, "sizeof(Unity_Services_Vivox_VivoxCoreInstance)");
+
 
 }  // namespace pha::game

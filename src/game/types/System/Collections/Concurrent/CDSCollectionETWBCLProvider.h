@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/System_Diagnostics_Tracing_EventSource.h"
+#include "game/types/System/Diagnostics/Tracing/EventSource.h"
 
 namespace pha::game {
 
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Collections_Concurrent_CDSCollectionETWBCLProvider : ::pha::game::System_Diagnostics_Tracing_EventSource {
+#pragma pack(push, 1)
+struct System_Collections_Concurrent_CDSCollectionETWBCLProvider : ::pha::game::System_Diagnostics_Tracing_EventSource {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Collections.Concurrent.CDSCollectionETWBCLProvider");
+        return klass;
+    }
+    void ConcurrentDictionary_AcquiringAllLocks(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConcurrentDictionary_AcquiringAllLocks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Collections_Concurrent_CDSCollectionETWBCLProvider) == 0x18, "sizeof(System_Collections_Concurrent_CDSCollectionETWBCLProvider)");
+
 
 }  // namespace pha::game

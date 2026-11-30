@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,30 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
 struct Evidence;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_Texture2D;
+struct MediaValues;
 
+#pragma pack(push, 1)
 struct Fingerprint : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::Evidence* evidence;  // 0x28
-    ::pha::game::UnityEngine_MeshRenderer* fingerprintRenderer;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_Texture2D*>* normalFingerprintTextures;  // 0x38
-    Il2CppArray<::pha::game::UnityEngine_Texture2D*>* smallFingerprintTextures;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_Texture2D*>* multiSmallFingerprintTextures;  // 0x48
-    int32_t fingerprintType;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::game::DG_Tweening_Sequence* disablePrints;  // 0x58
+    ::pha::game::MediaValues* fingerPrintMediaValues;  // 0x30
+    ::pha::game::MediaValues* obakeFingerprintMediaValues;  // 0x38
+    Il2CppObject* fingerprintRenderer;  // 0x40
+    Il2CppObject* normalFingerprintTextures;  // 0x48
+    Il2CppObject* smallFingerprintTextures;  // 0x50
+    Il2CppObject* multiSmallFingerprintTextures;  // 0x58
+    Il2CppObject* normalObakeFingerprintTexture;  // 0x60
+    Il2CppObject* smallObakeFingerprintTexture;  // 0x68
+    Il2CppObject* multiSmallObakeFingerprintTexture;  // 0x70
+    Il2CppObject* fingerprintType;  // 0x78
+    Il2CppObject* disablePrints;  // 0x80
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Fingerprint");
         return klass;
     }
-    bool IsVisible() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsVisible", 0);
+    void AttemptToSpawnFingerprints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttemptToSpawnFingerprints", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<bool>(this);
+        method.Invoke<void>(this);
     }
     void ObakePower() {
         static const il2cpp::Method method = StaticClass().GetMethod("ObakePower", 0);
@@ -61,8 +65,8 @@ struct Fingerprint : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void AttemptToSpawnFingerprints() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptToSpawnFingerprints", 0);
+    void DisableFingerprints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableFingerprints", 0);
         if (!method) {
             return;
         }
@@ -75,22 +79,27 @@ struct Fingerprint : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void DisableFingerprints() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisableFingerprints", 0);
+    bool IsVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsVisible", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.Invoke<bool>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Fingerprint, evidence) == 0x28, "Fingerprint.evidence");
-static_assert(offsetof(Fingerprint, fingerprintRenderer) == 0x30, "Fingerprint.fingerprintRenderer");
-static_assert(offsetof(Fingerprint, normalFingerprintTextures) == 0x38, "Fingerprint.normalFingerprintTextures");
-static_assert(offsetof(Fingerprint, smallFingerprintTextures) == 0x40, "Fingerprint.smallFingerprintTextures");
-static_assert(offsetof(Fingerprint, multiSmallFingerprintTextures) == 0x48, "Fingerprint.multiSmallFingerprintTextures");
-static_assert(offsetof(Fingerprint, fingerprintType) == 0x50, "Fingerprint.fingerprintType");
-static_assert(offsetof(Fingerprint, disablePrints) == 0x58, "Fingerprint.disablePrints");
-static_assert(sizeof(Fingerprint) == 0x60, "sizeof(Fingerprint)");
+static_assert(offsetof(Fingerprint, fingerPrintMediaValues) == 0x30, "Fingerprint.fingerPrintMediaValues");
+static_assert(offsetof(Fingerprint, obakeFingerprintMediaValues) == 0x38, "Fingerprint.obakeFingerprintMediaValues");
+static_assert(offsetof(Fingerprint, fingerprintRenderer) == 0x40, "Fingerprint.fingerprintRenderer");
+static_assert(offsetof(Fingerprint, normalFingerprintTextures) == 0x48, "Fingerprint.normalFingerprintTextures");
+static_assert(offsetof(Fingerprint, smallFingerprintTextures) == 0x50, "Fingerprint.smallFingerprintTextures");
+static_assert(offsetof(Fingerprint, multiSmallFingerprintTextures) == 0x58, "Fingerprint.multiSmallFingerprintTextures");
+static_assert(offsetof(Fingerprint, normalObakeFingerprintTexture) == 0x60, "Fingerprint.normalObakeFingerprintTexture");
+static_assert(offsetof(Fingerprint, smallObakeFingerprintTexture) == 0x68, "Fingerprint.smallObakeFingerprintTexture");
+static_assert(offsetof(Fingerprint, multiSmallObakeFingerprintTexture) == 0x70, "Fingerprint.multiSmallObakeFingerprintTexture");
+static_assert(offsetof(Fingerprint, fingerprintType) == 0x78, "Fingerprint.fingerprintType");
+static_assert(offsetof(Fingerprint, disablePrints) == 0x80, "Fingerprint.disablePrints");
 
 }  // namespace pha::game

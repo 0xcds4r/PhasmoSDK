@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,7 +28,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_Core_DOTweenComponent : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct DG_Tweening_Core_DOTweenComponent : ::pha::unity::MonoBehaviour {
     int32_t inspectorUpdater;  // 0x20
     float _unscaledTime;  // 0x24
     float _unscaledDeltaTime;  // 0x28
@@ -36,9 +38,146 @@ struct alignas(8) DG_Tweening_Core_DOTweenComponent : ::pha::unity::MonoBehaviou
     float _pausedTime;  // 0x30
     bool _isQuitting;  // 0x34
     bool _duplicateToDestroy;  // 0x35
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Core.DOTweenComponent");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmos", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationPause(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationPause", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnApplicationQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationQuit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SetCapacity(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCapacity", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* WaitForCompletion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForCompletion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* WaitForRewind(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForRewind", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* WaitForKill(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForKill", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* WaitForElapsedLoops(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForElapsedLoops", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* WaitForPosition(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* WaitForStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForStart", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void DestroyInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyInstance", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
     uint8_t _tail_0x36[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Core_DOTweenComponent) == 0x38, "sizeof(DG_Tweening_Core_DOTweenComponent)");
+static_assert(offsetof(DG_Tweening_Core_DOTweenComponent, inspectorUpdater) == 0x20, "DG_Tweening_Core_DOTweenComponent.inspectorUpdater");
+static_assert(offsetof(DG_Tweening_Core_DOTweenComponent, _unscaledTime) == 0x24, "DG_Tweening_Core_DOTweenComponent._unscaledTime");
+static_assert(offsetof(DG_Tweening_Core_DOTweenComponent, _unscaledDeltaTime) == 0x28, "DG_Tweening_Core_DOTweenComponent._unscaledDeltaTime");
+static_assert(offsetof(DG_Tweening_Core_DOTweenComponent, _paused) == 0x2c, "DG_Tweening_Core_DOTweenComponent._paused");
+static_assert(offsetof(DG_Tweening_Core_DOTweenComponent, _pausedTime) == 0x30, "DG_Tweening_Core_DOTweenComponent._pausedTime");
+static_assert(offsetof(DG_Tweening_Core_DOTweenComponent, _isQuitting) == 0x34, "DG_Tweening_Core_DOTweenComponent._isQuitting");
+static_assert(offsetof(DG_Tweening_Core_DOTweenComponent, _duplicateToDestroy) == 0x35, "DG_Tweening_Core_DOTweenComponent._duplicateToDestroy");
 
 }  // namespace pha::game

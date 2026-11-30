@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_Tasks_IndexRange;
-
-struct alignas(8) System_Threading_Tasks_RangeWorker : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Threading_Tasks_IndexRange*>* _indexRanges;  // 0x10
-    int32_t _nCurrentIndexRange;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    int64_t _nStep;  // 0x20
-    int64_t _nIncrementValue;  // 0x28
-    int64_t _nMaxIncrementValue;  // 0x30
-    bool _use32BitCurrentIndex;  // 0x38
-    uint8_t _tail_0x39[0x7];
+#pragma pack(push, 1)
+struct System_Threading_Tasks_RangeWorker {
+    Il2CppObject* _indexRanges;  // 0x0
+    int32_t _nCurrentIndexRange;  // 0x8
+    uint8_t _pad_0xc[0x4];
+    int64_t _nStep;  // 0x10
+    int64_t _nIncrementValue;  // 0x18
+    int64_t _nMaxIncrementValue;  // 0x20
+    bool _use32BitCurrentIndex;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.RangeWorker");
+        return klass;
+    }
+    bool get_IsInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool FindNewWork(int64_t a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNewWork", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool FindNewWork32(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNewWork32", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_RangeWorker) == 0x40, "sizeof(System_Threading_Tasks_RangeWorker)");
+static_assert(offsetof(System_Threading_Tasks_RangeWorker, _indexRanges) == 0x0, "System_Threading_Tasks_RangeWorker._indexRanges");
+static_assert(offsetof(System_Threading_Tasks_RangeWorker, _nCurrentIndexRange) == 0x8, "System_Threading_Tasks_RangeWorker._nCurrentIndexRange");
+static_assert(offsetof(System_Threading_Tasks_RangeWorker, _nStep) == 0x10, "System_Threading_Tasks_RangeWorker._nStep");
+static_assert(offsetof(System_Threading_Tasks_RangeWorker, _nIncrementValue) == 0x18, "System_Threading_Tasks_RangeWorker._nIncrementValue");
+static_assert(offsetof(System_Threading_Tasks_RangeWorker, _nMaxIncrementValue) == 0x20, "System_Threading_Tasks_RangeWorker._nMaxIncrementValue");
+static_assert(offsetof(System_Threading_Tasks_RangeWorker, _use32BitCurrentIndex) == 0x28, "System_Threading_Tasks_RangeWorker._use32BitCurrentIndex");
 
 }  // namespace pha::game

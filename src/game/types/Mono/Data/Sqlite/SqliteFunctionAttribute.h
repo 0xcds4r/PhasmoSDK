@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) Mono_Data_Sqlite_SqliteFunctionAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _name;  // 0x10
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SqliteFunctionAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _name;  // 0x10
     int32_t _arguments;  // 0x18
-    int32_t _functionType;  // 0x1c
-    ::pha::game::System_Type* _instanceType;  // 0x20
+    Il2CppObject* _functionType;  // 0x1c
+    Il2CppObject* _instanceType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SqliteFunctionAttribute");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_Arguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Arguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_FuncType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FuncType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SqliteFunctionAttribute) == 0x28, "sizeof(Mono_Data_Sqlite_SqliteFunctionAttribute)");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteFunctionAttribute, _name) == 0x10, "Mono_Data_Sqlite_SqliteFunctionAttribute._name");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteFunctionAttribute, _arguments) == 0x18, "Mono_Data_Sqlite_SqliteFunctionAttribute._arguments");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteFunctionAttribute, _functionType) == 0x1c, "Mono_Data_Sqlite_SqliteFunctionAttribute._functionType");
 
 }  // namespace pha::game

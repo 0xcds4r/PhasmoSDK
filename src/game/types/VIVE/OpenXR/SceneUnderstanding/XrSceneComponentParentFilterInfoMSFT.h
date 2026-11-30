@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/SceneUnderstanding/XrUuidMSFT.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_SceneUnderstanding_XrSceneComponentParentFilterInfoMSFT : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t next;  // 0x18
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT parentObjectId;  // 0x20
-    uint8_t _tail_0x31[0x7];
+#pragma pack(push, 1)
+struct VIVE_OpenXR_SceneUnderstanding_XrSceneComponentParentFilterInfoMSFT {
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* next;  // 0x8
+    Il2CppObject* parentObjectId;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrSceneComponentParentFilterInfoMSFT");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentParentFilterInfoMSFT) == 0x38, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentParentFilterInfoMSFT)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentParentFilterInfoMSFT, type) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentParentFilterInfoMSFT.type");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentParentFilterInfoMSFT, next) == 0x8, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentParentFilterInfoMSFT.next");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentParentFilterInfoMSFT, parentObjectId) == 0x10, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentParentFilterInfoMSFT.parentObjectId");
 
 }  // namespace pha::game

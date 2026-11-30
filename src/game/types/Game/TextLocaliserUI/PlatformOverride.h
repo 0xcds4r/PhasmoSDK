@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct TextLocaliserUI_PlatformOverride {
-    int32_t platform;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::il2cpp::Il2CppString* key;  // 0x8
+    Il2CppObject* platform;  // 0x0
+    Il2CppString* key;  // 0x8
     int32_t spriteIndex;  // 0x10
+    Il2CppObject* vrModeFilter;  // 0x14
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TextLocaliserUI.PlatformOverride");
         return klass;
     }
-    uint8_t _tail_0x14[0x4];
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TextLocaliserUI_PlatformOverride, platform) == 0x0, "TextLocaliserUI_PlatformOverride.platform");
 static_assert(offsetof(TextLocaliserUI_PlatformOverride, key) == 0x8, "TextLocaliserUI_PlatformOverride.key");
 static_assert(offsetof(TextLocaliserUI_PlatformOverride, spriteIndex) == 0x10, "TextLocaliserUI_PlatformOverride.spriteIndex");
-static_assert(sizeof(TextLocaliserUI_PlatformOverride) == 0x18, "sizeof(TextLocaliserUI_PlatformOverride)");
+static_assert(offsetof(TextLocaliserUI_PlatformOverride, vrModeFilter) == 0x14, "TextLocaliserUI_PlatformOverride.vrModeFilter");
 
 }  // namespace pha::game

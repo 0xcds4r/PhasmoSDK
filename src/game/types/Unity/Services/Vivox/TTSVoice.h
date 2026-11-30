@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyChangedEventHandler;
-
-struct alignas(8) Unity_Services_Vivox_TTSVoice : ::pha::il2cpp::Il2CppObject {
-    uint32_t _Key_k__BackingField;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_TTSVoice : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* PropertyChanged;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.TTSVoice");
+        return klass;
+    }
+    uint32_t get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void add_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_TTSVoice) == 0x20, "sizeof(Unity_Services_Vivox_TTSVoice)");
+static_assert(offsetof(Unity_Services_Vivox_TTSVoice, PropertyChanged) == 0x18, "Unity_Services_Vivox_TTSVoice.PropertyChanged");
 
 }  // namespace pha::game

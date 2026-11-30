@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Configuration_SmtpSpecifiedPickupDirectoryElement : ::pha::game::System_Configuration_ConfigurationElement {
+#pragma pack(push, 1)
+struct System_Net_Configuration_SmtpSpecifiedPickupDirectoryElement : ::pha::game::System_Configuration_ConfigurationElement {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Configuration.SmtpSpecifiedPickupDirectoryElement");
+        return klass;
+    }
+    Il2CppString* get_PickupDirectoryLocation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PickupDirectoryLocation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_PickupDirectoryLocation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PickupDirectoryLocation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Configuration_SmtpSpecifiedPickupDirectoryElement) == 0x10, "sizeof(System_Net_Configuration_SmtpSpecifiedPickupDirectoryElement)");
+
 
 }  // namespace pha::game

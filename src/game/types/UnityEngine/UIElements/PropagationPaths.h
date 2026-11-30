@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_VisualElement_;
-
-struct alignas(8) UnityEngine_UIElements_PropagationPaths : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_VisualElement_* trickleDownPath;  // 0x10
-    ::pha::game::System_Collections_Generic_List_VisualElement_* targetElements;  // 0x18
-    ::pha::game::System_Collections_Generic_List_VisualElement_* bubbleUpPath;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_PropagationPaths : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* trickleDownPath;  // 0x10
+    Il2CppObject* bubbleUpPath;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.PropagationPaths");
+        return klass;
+    }
+    static Il2CppObject* Build(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Build", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_PropagationPaths) == 0x28, "sizeof(UnityEngine_UIElements_PropagationPaths)");
+static_assert(offsetof(UnityEngine_UIElements_PropagationPaths, trickleDownPath) == 0x10, "UnityEngine_UIElements_PropagationPaths.trickleDownPath");
+static_assert(offsetof(UnityEngine_UIElements_PropagationPaths, bubbleUpPath) == 0x18, "UnityEngine_UIElements_PropagationPaths.bubbleUpPath");
 
 }  // namespace pha::game

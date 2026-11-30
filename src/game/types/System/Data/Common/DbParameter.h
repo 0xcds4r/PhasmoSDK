@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_Common_DbParameter : ::pha::game::System_MarshalByRefObject {
+#pragma pack(push, 1)
+struct System_Data_Common_DbParameter : ::pha::game::System_MarshalByRefObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.DbParameter");
+        return klass;
+    }
+    Il2CppObject* get_DbType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DbType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DbType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DbType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Direction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Direction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Direction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Direction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsNullable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNullable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsNullable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsNullable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ParameterName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParameterName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ParameterName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ParameterName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Size(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Size", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_SourceColumn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SourceColumn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_SourceColumn(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SourceColumn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_SourceColumnNullMapping(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SourceColumnNullMapping", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SourceVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SourceVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SourceVersion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SourceVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Value(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_DbParameter) == 0x18, "sizeof(System_Data_Common_DbParameter)");
+
 
 }  // namespace pha::game

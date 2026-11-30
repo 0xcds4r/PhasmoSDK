@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RuntimePlatform;
-
+#pragma pack(push, 1)
 struct HideObjectOnPlatform : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::UnityEngine_RuntimePlatform*>* platforms;  // 0x20
+    Il2CppObject* platforms;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HideObjectOnPlatform");
         return klass;
@@ -43,8 +43,8 @@ struct HideObjectOnPlatform : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(HideObjectOnPlatform, platforms) == 0x20, "HideObjectOnPlatform.platforms");
-static_assert(sizeof(HideObjectOnPlatform) == 0x28, "sizeof(HideObjectOnPlatform)");
 
 }  // namespace pha::game

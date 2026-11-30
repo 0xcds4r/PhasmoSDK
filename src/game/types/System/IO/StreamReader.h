@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
-struct System_Text_Decoder;
-struct System_Text_Encoding;
-struct System_Threading_Tasks_Task;
+struct Stream;
 
-struct alignas(8) System_IO_StreamReader : ::pha::game::System_IO_TextReader {
-    ::pha::game::System_IO_Stream* _stream;  // 0x18
-    ::pha::game::System_Text_Encoding* _encoding;  // 0x20
-    ::pha::game::System_Text_Decoder* _decoder;  // 0x28
-    Il2CppArray<uint8_t>* _byteBuffer;  // 0x30
-    Il2CppArray<char16_t>* _charBuffer;  // 0x38
+#pragma pack(push, 1)
+struct System_IO_StreamReader : ::pha::game::System_IO_TextReader {
+    ::pha::game::Stream* _stream;  // 0x18
+    Il2CppObject* _encoding;  // 0x20
+    Il2CppObject* _decoder;  // 0x28
+    uint8_t _byteBuffer;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    char16_t _charBuffer;  // 0x38
+    uint8_t _pad_0x3a[0x6];
     int32_t _charPos;  // 0x40
     int32_t _charLen;  // 0x44
     int32_t _byteLen;  // 0x48
@@ -49,9 +50,238 @@ struct alignas(8) System_IO_StreamReader : ::pha::game::System_IO_TextReader {
     bool _checkPreamble;  // 0x55
     bool _isBlocked;  // 0x56
     bool _closable;  // 0x57
-    ::pha::game::System_Threading_Tasks_Task* _asyncReadTask;  // 0x58
+    Il2CppObject* _asyncReadTask;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.StreamReader");
+        return klass;
+    }
+    void CheckAsyncTaskInProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckAsyncTaskInProgress", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ThrowAsyncIOInProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowAsyncIOInProgress", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void Init(::pha::game::Stream* a0, Il2CppObject* a1, bool a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Init(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CurrentEncoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentEncoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::Stream* get_BaseStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    bool get_LeaveOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LeaveOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_EndOfStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EndOfStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t Peek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Peek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Read() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Read(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t Read(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t ReadSpan(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSpan", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppString* ReadToEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadToEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t ReadBlock(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBlock", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    void CompressBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompressBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DetectEncoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetectEncoding", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsPreamble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPreamble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t ReadBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t ReadBuffer(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBuffer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppString* ReadLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* ReadLineAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadLineAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadLineAsyncInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadLineAsyncInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReadAsync(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadAsync(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ReadAsyncInternal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsyncInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ReadBufferAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBufferAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool DataAvailable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DataAvailable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_StreamReader) == 0x60, "sizeof(System_IO_StreamReader)");
+static_assert(offsetof(System_IO_StreamReader, _stream) == 0x18, "System_IO_StreamReader._stream");
+static_assert(offsetof(System_IO_StreamReader, _encoding) == 0x20, "System_IO_StreamReader._encoding");
+static_assert(offsetof(System_IO_StreamReader, _decoder) == 0x28, "System_IO_StreamReader._decoder");
+static_assert(offsetof(System_IO_StreamReader, _byteBuffer) == 0x30, "System_IO_StreamReader._byteBuffer");
+static_assert(offsetof(System_IO_StreamReader, _charBuffer) == 0x38, "System_IO_StreamReader._charBuffer");
+static_assert(offsetof(System_IO_StreamReader, _charPos) == 0x40, "System_IO_StreamReader._charPos");
+static_assert(offsetof(System_IO_StreamReader, _charLen) == 0x44, "System_IO_StreamReader._charLen");
+static_assert(offsetof(System_IO_StreamReader, _byteLen) == 0x48, "System_IO_StreamReader._byteLen");
+static_assert(offsetof(System_IO_StreamReader, _bytePos) == 0x4c, "System_IO_StreamReader._bytePos");
+static_assert(offsetof(System_IO_StreamReader, _maxCharsPerBuffer) == 0x50, "System_IO_StreamReader._maxCharsPerBuffer");
+static_assert(offsetof(System_IO_StreamReader, _detectEncoding) == 0x54, "System_IO_StreamReader._detectEncoding");
+static_assert(offsetof(System_IO_StreamReader, _checkPreamble) == 0x55, "System_IO_StreamReader._checkPreamble");
+static_assert(offsetof(System_IO_StreamReader, _isBlocked) == 0x56, "System_IO_StreamReader._isBlocked");
+static_assert(offsetof(System_IO_StreamReader, _closable) == 0x57, "System_IO_StreamReader._closable");
+static_assert(offsetof(System_IO_StreamReader, _asyncReadTask) == 0x58, "System_IO_StreamReader._asyncReadTask");
 
 }  // namespace pha::game

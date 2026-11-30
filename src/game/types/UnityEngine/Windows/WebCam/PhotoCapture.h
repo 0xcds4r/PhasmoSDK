@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/PhotoCapture/PhotoCaptureResult.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,10 +30,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Windows_WebCam_PhotoCapture : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_NativePtr;  // 0x10
-};
+struct PhotoCapture_OnCaptureResourceCreatedCallback;
+struct PhotoCapture_OnCapturedToDiskCallback;
+struct PhotoCapture_OnCapturedToMemoryCallback;
+struct PhotoCapture_OnPhotoModeStartedCallback;
+struct PhotoCapture_OnPhotoModeStoppedCallback;
 
-static_assert(sizeof(UnityEngine_Windows_WebCam_PhotoCapture) == 0x18, "sizeof(UnityEngine_Windows_WebCam_PhotoCapture)");
+#pragma pack(push, 1)
+struct UnityEngine_Windows_WebCam_PhotoCapture : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_NativePtr;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Windows.WebCam.PhotoCapture");
+        return klass;
+    }
+    static ::pha::game::PhotoCapture_PhotoCaptureResult MakeCaptureResult(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeCaptureResult", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::PhotoCapture_PhotoCaptureResult>(a0);
+    }
+    static void InvokeOnCreatedResourceDelegate(::pha::game::PhotoCapture_OnCaptureResourceCreatedCallback* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnCreatedResourceDelegate", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InvokeOnPhotoModeStartedDelegate(::pha::game::PhotoCapture_OnPhotoModeStartedCallback* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnPhotoModeStartedDelegate", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InvokeOnPhotoModeStoppedDelegate(::pha::game::PhotoCapture_OnPhotoModeStoppedCallback* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnPhotoModeStoppedDelegate", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InvokeOnCapturedPhotoToDiskDelegate(::pha::game::PhotoCapture_OnCapturedToDiskCallback* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnCapturedPhotoToDiskDelegate", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InvokeOnCapturedPhotoToMemoryDelegate(::pha::game::PhotoCapture_OnCapturedToMemoryCallback* a0, int64_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnCapturedPhotoToMemoryDelegate", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose_Internal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisposeThreaded_Internal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeThreaded_Internal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Dispose_Internal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose_Internal_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DisposeThreaded_Internal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeThreaded_Internal_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(UnityEngine_Windows_WebCam_PhotoCapture, m_NativePtr) == 0x10, "UnityEngine_Windows_WebCam_PhotoCapture.m_NativePtr");
 
 }  // namespace pha::game

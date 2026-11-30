@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_ShaderKeyword : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x10
-    uint32_t m_Index;  // 0x18
-    bool m_IsLocal;  // 0x1c
-    bool m_IsCompute;  // 0x1d
-    bool m_IsValid;  // 0x1e
-    uint8_t _tail_0x1f[0x1];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ShaderKeyword {
+    Il2CppString* m_Name;  // 0x0
+    uint32_t m_Index;  // 0x8
+    bool m_IsLocal;  // 0xc
+    bool m_IsCompute;  // 0xd
+    bool m_IsValid;  // 0xe
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ShaderKeyword");
+        return klass;
+    }
+    static uint32_t GetGlobalKeywordCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGlobalKeywordCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    static uint32_t GetGlobalKeywordIndex(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGlobalKeywordIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static void CreateGlobalKeyword(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGlobalKeyword", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static uint32_t GetGlobalKeywordIndex_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGlobalKeywordIndex_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static void CreateGlobalKeyword_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGlobalKeyword_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    uint8_t _tail_0xf[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ShaderKeyword) == 0x20, "sizeof(UnityEngine_Rendering_ShaderKeyword)");
+static_assert(offsetof(UnityEngine_Rendering_ShaderKeyword, m_Name) == 0x0, "UnityEngine_Rendering_ShaderKeyword.m_Name");
+static_assert(offsetof(UnityEngine_Rendering_ShaderKeyword, m_Index) == 0x8, "UnityEngine_Rendering_ShaderKeyword.m_Index");
+static_assert(offsetof(UnityEngine_Rendering_ShaderKeyword, m_IsLocal) == 0xc, "UnityEngine_Rendering_ShaderKeyword.m_IsLocal");
+static_assert(offsetof(UnityEngine_Rendering_ShaderKeyword, m_IsCompute) == 0xd, "UnityEngine_Rendering_ShaderKeyword.m_IsCompute");
+static_assert(offsetof(UnityEngine_Rendering_ShaderKeyword, m_IsValid) == 0xe, "UnityEngine_Rendering_ShaderKeyword.m_IsValid");
 
 }  // namespace pha::game

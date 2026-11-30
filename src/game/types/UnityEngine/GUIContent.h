@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,115 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct UnityEngine_Texture;
-
-struct alignas(8) UnityEngine_GUIContent : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_Text;  // 0x10
-    ::pha::game::UnityEngine_Texture* m_Image;  // 0x18
-    ::pha::il2cpp::Il2CppString* m_Tooltip;  // 0x20
-    ::pha::game::System_Action* OnTextChanged;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_GUIContent : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_Text;  // 0x10
+    Il2CppObject* m_Image;  // 0x18
+    Il2CppString* m_Tooltip;  // 0x20
+    Il2CppString* m_TextWithWhitespace;  // 0x28
+    Il2CppObject* OnTextChanged;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GUIContent");
+        return klass;
+    }
+    void add_OnTextChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnTextChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnTextChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnTextChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_textWithWhitespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textWithWhitespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_textWithWhitespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textWithWhitespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTextWithoutNotify(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTextWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_image(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_image", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_tooltip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tooltip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_tooltip(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tooltip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Temp(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Temp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void ClearStaticCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearStaticCache", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GUIContent) == 0x30, "sizeof(UnityEngine_GUIContent)");
+static_assert(offsetof(UnityEngine_GUIContent, m_Text) == 0x10, "UnityEngine_GUIContent.m_Text");
+static_assert(offsetof(UnityEngine_GUIContent, m_Image) == 0x18, "UnityEngine_GUIContent.m_Image");
+static_assert(offsetof(UnityEngine_GUIContent, m_Tooltip) == 0x20, "UnityEngine_GUIContent.m_Tooltip");
+static_assert(offsetof(UnityEngine_GUIContent, m_TextWithWhitespace) == 0x28, "UnityEngine_GUIContent.m_TextWithWhitespace");
+static_assert(offsetof(UnityEngine_GUIContent, OnTextChanged) == 0x30, "UnityEngine_GUIContent.OnTextChanged");
 
 }  // namespace pha::game

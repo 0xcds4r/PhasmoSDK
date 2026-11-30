@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Game/GamepadIcons.h"
-#include "game/types/UnityEngine/UI/Navigation.h"
 
 namespace pha::game {
 
@@ -32,55 +32,38 @@ using il2cpp::Il2CppString;
 
 struct CameraFocusUI;
 struct JournalController;
-struct UnityEngine_CanvasGroup;
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_InputSystem_InputActionReference;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct GamepadButton : ::pha::unity::MonoBehaviour {
     ::pha::game::CameraFocusUI* requiredFocusedCameraFocusUI;  // 0x20
     ::pha::game::JournalController* journalController;  // 0x28
-    ::pha::game::UnityEngine_CanvasGroup* canvasGroup;  // 0x30
+    Il2CppObject* canvasGroup;  // 0x30
     bool checkIfCanvasActive;  // 0x38
     bool keepButtonSelected;  // 0x39
     uint8_t _pad_0x3a[0x6];
-    ::pha::game::UnityEngine_Events_UnityEvent* OnButtonClicked;  // 0x40
-    ::pha::game::UnityEngine_Events_UnityEvent* OnKeyboardSwitch;  // 0x48
-    ::pha::game::UnityEngine_Events_UnityEvent* OnGamepadSwitch;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_UI_Button*>* buttonsToClick;  // 0x58
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* action;  // 0x60
-    ::pha::game::GamepadIcons xboxIcon;  // 0x68
-    ::pha::game::GamepadIcons psIcon;  // 0x100
-    ::pha::game::UnityEngine_UI_Image* controllerIconImage;  // 0x198
-    ::pha::game::UnityEngine_UI_Navigation noneNavigation;  // 0x1a0
+    Il2CppObject* OnButtonClicked;  // 0x40
+    Il2CppObject* OnKeyboardSwitch;  // 0x48
+    Il2CppObject* OnGamepadSwitch;  // 0x50
+    Il2CppObject* buttonsToClick;  // 0x58
+    Il2CppObject* action;  // 0x60
+    ::pha::game::GamepadIcons field_68;  // 0x68
+    ::pha::game::GamepadIcons field_100;  // 0x100
+    ::pha::game::GamepadIcons field_198;  // 0x198
+    Il2CppObject* controllerIconImage;  // 0x230
+    bool flashOnPress;  // 0x238
+    uint8_t _pad_0x239[0x3];
+    Il2CppObject* pressedColor;  // 0x23c
+    uint8_t _pad_0x244[0xc];
+    Il2CppObject* noneNavigation;  // 0x250
+    uint8_t _pad_0x258[0x20];
+    Il2CppObject* field_278;  // 0x278
+    Il2CppObject* field_280;  // 0x280
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GamepadButton");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void EnableButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnableButton", 0);
         if (!method) {
             return;
         }
@@ -93,13 +76,6 @@ struct GamepadButton : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void CheckInputDevice(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckInputDevice", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void CheckInputDevice(bool a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("CheckInputDevice", 2);
         if (!method) {
@@ -107,42 +83,36 @@ struct GamepadButton : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    bool CanShowButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanShowButton", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void UpdateIcon() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIcon", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void HandleButtonClick(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HandleButtonClick", 1);
+    void CheckInputDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckInputDevice", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    bool IsButtonActive() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsButtonActive", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<bool>(this);
+        method.Invoke<void>(this);
     }
-    Il2CppString* get_controlPath() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_controlPath", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppString*>(this);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GamepadButton, requiredFocusedCameraFocusUI) == 0x20, "GamepadButton.requiredFocusedCameraFocusUI");
 static_assert(offsetof(GamepadButton, journalController) == 0x28, "GamepadButton.journalController");
@@ -154,10 +124,14 @@ static_assert(offsetof(GamepadButton, OnKeyboardSwitch) == 0x48, "GamepadButton.
 static_assert(offsetof(GamepadButton, OnGamepadSwitch) == 0x50, "GamepadButton.OnGamepadSwitch");
 static_assert(offsetof(GamepadButton, buttonsToClick) == 0x58, "GamepadButton.buttonsToClick");
 static_assert(offsetof(GamepadButton, action) == 0x60, "GamepadButton.action");
-static_assert(offsetof(GamepadButton, xboxIcon) == 0x68, "GamepadButton.xboxIcon");
-static_assert(offsetof(GamepadButton, psIcon) == 0x100, "GamepadButton.psIcon");
-static_assert(offsetof(GamepadButton, controllerIconImage) == 0x198, "GamepadButton.controllerIconImage");
-static_assert(offsetof(GamepadButton, noneNavigation) == 0x1a0, "GamepadButton.noneNavigation");
-static_assert(sizeof(GamepadButton) == 0x1c8, "sizeof(GamepadButton)");
+static_assert(offsetof(GamepadButton, field_68) == 0x68, "GamepadButton.field_68");
+static_assert(offsetof(GamepadButton, field_100) == 0x100, "GamepadButton.field_100");
+static_assert(offsetof(GamepadButton, field_198) == 0x198, "GamepadButton.field_198");
+static_assert(offsetof(GamepadButton, controllerIconImage) == 0x230, "GamepadButton.controllerIconImage");
+static_assert(offsetof(GamepadButton, flashOnPress) == 0x238, "GamepadButton.flashOnPress");
+static_assert(offsetof(GamepadButton, pressedColor) == 0x23c, "GamepadButton.pressedColor");
+static_assert(offsetof(GamepadButton, noneNavigation) == 0x250, "GamepadButton.noneNavigation");
+static_assert(offsetof(GamepadButton, field_278) == 0x278, "GamepadButton.field_278");
+static_assert(offsetof(GamepadButton, field_280) == 0x280, "GamepadButton.field_280");
 
 }  // namespace pha::game

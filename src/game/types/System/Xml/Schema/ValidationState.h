@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Xml/Schema/StateUnion.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,35 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RangePositionInfo_;
-struct System_Xml_Schema_BitSet;
-struct System_Xml_Schema_ConstraintStruct;
-struct System_Xml_Schema_SchemaElementDecl;
-
-struct alignas(8) System_Xml_Schema_ValidationState : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Schema_ValidationState : ::pha::il2cpp::Il2CppObject {
     bool IsNill;  // 0x10
     bool IsDefault;  // 0x11
     bool NeedValidateChildren;  // 0x12
     bool CheckRequiredAttribute;  // 0x13
     bool ValidationSkipped;  // 0x14
     uint8_t _pad_0x15[0x3];
-    int32_t ProcessContents;  // 0x18
-    int32_t Validity;  // 0x1c
-    ::pha::game::System_Xml_Schema_SchemaElementDecl* ElementDecl;  // 0x20
-    ::pha::game::System_Xml_Schema_SchemaElementDecl* ElementDeclBeforeXsi;  // 0x28
-    ::pha::il2cpp::Il2CppString* LocalName;  // 0x30
-    ::pha::il2cpp::Il2CppString* Namespace;  // 0x38
-    Il2CppArray<::pha::game::System_Xml_Schema_ConstraintStruct*>* Constr;  // 0x40
-    ::pha::game::System_Xml_Schema_StateUnion CurrentState;  // 0x48
-    bool HasMatched;  // 0x58
-    uint8_t _pad_0x59[0x7];
-    Il2CppArray<::pha::game::System_Xml_Schema_BitSet*>* CurPos;  // 0x60
-    ::pha::game::System_Xml_Schema_BitSet* AllElementsSet;  // 0x68
-    ::pha::game::System_Collections_Generic_List_RangePositionInfo_* RunningPositions;  // 0x70
-    bool TooComplex;  // 0x78
-    uint8_t _tail_0x79[0x7];
+    Il2CppObject* ProcessContents;  // 0x18
+    Il2CppObject* Validity() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppObject* ElementDecl;  // 0x20
+    Il2CppObject* ElementDeclBeforeXsi;  // 0x28
+    Il2CppString* LocalName;  // 0x30
+    Il2CppString* Namespace;  // 0x38
+    Il2CppObject* Constr;  // 0x40
+    Il2CppObject* CurrentState;  // 0x48
+    bool HasMatched() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
+    Il2CppObject* CurPos;  // 0x50
+    Il2CppObject* AllElementsSet;  // 0x58
+    Il2CppObject* RunningPositions;  // 0x60
+    bool TooComplex;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.ValidationState");
+        return klass;
+    }
+    uint8_t _tail_0x69[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_ValidationState) == 0x80, "sizeof(System_Xml_Schema_ValidationState)");
+static_assert(offsetof(System_Xml_Schema_ValidationState, IsNill) == 0x10, "System_Xml_Schema_ValidationState.IsNill");
+static_assert(offsetof(System_Xml_Schema_ValidationState, IsDefault) == 0x11, "System_Xml_Schema_ValidationState.IsDefault");
+static_assert(offsetof(System_Xml_Schema_ValidationState, NeedValidateChildren) == 0x12, "System_Xml_Schema_ValidationState.NeedValidateChildren");
+static_assert(offsetof(System_Xml_Schema_ValidationState, CheckRequiredAttribute) == 0x13, "System_Xml_Schema_ValidationState.CheckRequiredAttribute");
+static_assert(offsetof(System_Xml_Schema_ValidationState, ValidationSkipped) == 0x14, "System_Xml_Schema_ValidationState.ValidationSkipped");
+static_assert(offsetof(System_Xml_Schema_ValidationState, ProcessContents) == 0x18, "System_Xml_Schema_ValidationState.ProcessContents");
+static_assert(offsetof(System_Xml_Schema_ValidationState, ElementDecl) == 0x20, "System_Xml_Schema_ValidationState.ElementDecl");
+static_assert(offsetof(System_Xml_Schema_ValidationState, ElementDeclBeforeXsi) == 0x28, "System_Xml_Schema_ValidationState.ElementDeclBeforeXsi");
+static_assert(offsetof(System_Xml_Schema_ValidationState, LocalName) == 0x30, "System_Xml_Schema_ValidationState.LocalName");
+static_assert(offsetof(System_Xml_Schema_ValidationState, Namespace) == 0x38, "System_Xml_Schema_ValidationState.Namespace");
+static_assert(offsetof(System_Xml_Schema_ValidationState, Constr) == 0x40, "System_Xml_Schema_ValidationState.Constr");
+static_assert(offsetof(System_Xml_Schema_ValidationState, CurrentState) == 0x48, "System_Xml_Schema_ValidationState.CurrentState");
+static_assert(offsetof(System_Xml_Schema_ValidationState, CurPos) == 0x50, "System_Xml_Schema_ValidationState.CurPos");
+static_assert(offsetof(System_Xml_Schema_ValidationState, AllElementsSet) == 0x58, "System_Xml_Schema_ValidationState.AllElementsSet");
+static_assert(offsetof(System_Xml_Schema_ValidationState, RunningPositions) == 0x60, "System_Xml_Schema_ValidationState.RunningPositions");
+static_assert(offsetof(System_Xml_Schema_ValidationState, TooComplex) == 0x68, "System_Xml_Schema_ValidationState.TooComplex");
 
 }  // namespace pha::game

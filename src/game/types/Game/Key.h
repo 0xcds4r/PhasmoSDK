@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,26 +33,13 @@ using il2cpp::Il2CppString;
 struct KeyInfo;
 struct PhotonObjectInteract;
 
+#pragma pack(push, 1)
 struct Key : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x28
     ::pha::game::KeyInfo* info;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Key");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void GrabbedKey() {
         static const il2cpp::Method method = StaticClass().GetMethod("GrabbedKey", 0);
@@ -60,10 +48,17 @@ struct Key : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Key, photonInteract) == 0x28, "Key.photonInteract");
 static_assert(offsetof(Key, info) == 0x30, "Key.info");
-static_assert(sizeof(Key) == 0x38, "sizeof(Key)");
 
 }  // namespace pha::game

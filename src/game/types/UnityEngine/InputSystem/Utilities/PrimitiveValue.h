@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,392 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_Utilities_PrimitiveValue {
-    int32_t m_Type;  // 0x0
-    bool m_BoolValue;  // 0x4
-    uint8_t _pad_0x5[0x1];
-    uint16_t m_CharValue;  // 0x6
-    uint8_t m_ByteValue;  // 0x8
-    int8_t m_SByteValue;  // 0x9
-    int16_t m_ShortValue;  // 0xa
-    uint16_t m_UShortValue;  // 0xc
-    uint8_t _pad_0xe[0x2];
-    int32_t m_IntValue;  // 0x10
-    uint32_t m_UIntValue;  // 0x14
-    int64_t m_LongValue;  // 0x18
-    uint64_t m_ULongValue;  // 0x20
-    float m_FloatValue;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    double m_DoubleValue;  // 0x30
+    Il2CppObject* m_Type;  // 0x0
+    bool m_BoolValue() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    char16_t m_CharValue() const { char16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    uint8_t m_ByteValue() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    int8_t m_SByteValue() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    int16_t m_ShortValue() const { int16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    uint16_t m_UShortValue() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    int32_t m_IntValue() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    uint32_t m_UIntValue() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    int64_t m_LongValue() const { int64_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    uint64_t m_ULongValue() const { uint64_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    float m_FloatValue() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    double m_DoubleValue() const { double value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Utilities.PrimitiveValue");
+        return klass;
+    }
+    Il2CppObject* get_type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* ConvertTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* FromString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* GetTypeCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool ToBoolean(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToBoolean", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    uint8_t ToByte(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToByte", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    char16_t ToChar(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    Il2CppObject* ToDateTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDateTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToDecimal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDecimal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    double ToDouble(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDouble", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    int16_t ToInt16(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToInt16", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int16_t>(this, a0);
+    }
+    int32_t ToInt32(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToInt32", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int64_t ToInt64(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToInt64", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    int8_t ToSByte(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToSByte", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int8_t>(this, a0);
+    }
+    float ToSingle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToSingle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppString* ToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* ToType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    uint16_t ToUInt16(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUInt16", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint16_t>(this, a0);
+    }
+    uint32_t ToUInt32(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUInt32", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    uint64_t ToUInt64(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUInt64", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this, a0);
+    }
+    Il2CppObject* ToObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* FromObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(int8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.SByte"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Int16"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.UInt16"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.UInt64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromBoolean(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromBoolean", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromByte(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromByte", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromSByte(int8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromSByte", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromInt16(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromInt16", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromUInt16(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromUInt16", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromInt32(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromInt32", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromUInt32(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromUInt32", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromInt64(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromInt64", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromUInt64(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromUInt64", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromSingle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromSingle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromDouble(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromDouble", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Utilities_PrimitiveValue) == 0x38, "sizeof(UnityEngine_InputSystem_Utilities_PrimitiveValue)");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_PrimitiveValue, m_Type) == 0x0, "UnityEngine_InputSystem_Utilities_PrimitiveValue.m_Type");
 
 }  // namespace pha::game

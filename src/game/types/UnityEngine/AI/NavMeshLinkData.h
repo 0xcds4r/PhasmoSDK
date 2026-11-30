@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AI_NavMeshLinkData : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 m_StartPosition;  // 0x10
-    ::pha::unity::Vector3 m_EndPosition;  // 0x1c
-    float m_CostModifier;  // 0x28
-    int32_t m_Bidirectional;  // 0x2c
-    float m_Width;  // 0x30
-    int32_t m_Area;  // 0x34
-    int32_t m_AgentTypeID;  // 0x38
-    uint8_t _tail_0x3c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_AI_NavMeshLinkData {
+    Il2CppObject* m_StartPosition;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* m_EndPosition;  // 0xc
+    uint8_t _pad_0x14[0x4];
+    float m_CostModifier;  // 0x18
+    int32_t m_Bidirectional;  // 0x1c
+    float m_Width;  // 0x20
+    int32_t m_Area;  // 0x24
+    int32_t m_AgentTypeID;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AI.NavMeshLinkData");
+        return klass;
+    }
+    void set_startPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_endPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_endPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_costModifier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_costModifier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_bidirectional(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bidirectional", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_width(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_width", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_area(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_area", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_agentTypeID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_agentTypeID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AI_NavMeshLinkData) == 0x40, "sizeof(UnityEngine_AI_NavMeshLinkData)");
+static_assert(offsetof(UnityEngine_AI_NavMeshLinkData, m_StartPosition) == 0x0, "UnityEngine_AI_NavMeshLinkData.m_StartPosition");
+static_assert(offsetof(UnityEngine_AI_NavMeshLinkData, m_EndPosition) == 0xc, "UnityEngine_AI_NavMeshLinkData.m_EndPosition");
+static_assert(offsetof(UnityEngine_AI_NavMeshLinkData, m_CostModifier) == 0x18, "UnityEngine_AI_NavMeshLinkData.m_CostModifier");
+static_assert(offsetof(UnityEngine_AI_NavMeshLinkData, m_Bidirectional) == 0x1c, "UnityEngine_AI_NavMeshLinkData.m_Bidirectional");
+static_assert(offsetof(UnityEngine_AI_NavMeshLinkData, m_Width) == 0x20, "UnityEngine_AI_NavMeshLinkData.m_Width");
+static_assert(offsetof(UnityEngine_AI_NavMeshLinkData, m_Area) == 0x24, "UnityEngine_AI_NavMeshLinkData.m_Area");
+static_assert(offsetof(UnityEngine_AI_NavMeshLinkData, m_AgentTypeID) == 0x28, "UnityEngine_AI_NavMeshLinkData.m_AgentTypeID");
 
 }  // namespace pha::game

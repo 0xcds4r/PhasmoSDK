@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct PhotosManager : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::Renderer*>* photoRends;  // 0x20
+    Il2CppObject* photoRends;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PhotosManager");
         return klass;
@@ -40,9 +44,18 @@ struct PhotosManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PhotosManager, photoRends) == 0x20, "PhotosManager.photoRends");
-static_assert(sizeof(PhotosManager) == 0x28, "sizeof(PhotosManager)");
+static_assert(offsetof(PhotosManager, field_28) == 0x28, "PhotosManager.field_28");
+static_assert(offsetof(PhotosManager, field_30) == 0x30, "PhotosManager.field_30");
 
 }  // namespace pha::game

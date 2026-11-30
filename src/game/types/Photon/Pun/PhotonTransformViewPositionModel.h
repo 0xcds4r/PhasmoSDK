@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_PhotonTransformViewPositionModel : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Photon_Pun_PhotonTransformViewPositionModel : ::pha::il2cpp::Il2CppObject {
     bool SynchronizeEnabled;  // 0x10
     bool TeleportEnabled;  // 0x11
     uint8_t _pad_0x12[0x2];
     float TeleportIfDistanceGreaterThan;  // 0x14
-    int32_t InterpolateOption;  // 0x18
+    ::pha::game::PhotonTransformViewPositionModel_InterpolateOptions InterpolateOption;  // 0x18
     float InterpolateMoveTowardsSpeed;  // 0x1c
     float InterpolateLerpSpeed;  // 0x20
-    int32_t ExtrapolateOption;  // 0x24
+    ::pha::game::PhotonTransformViewPositionModel_ExtrapolateOptions ExtrapolateOption;  // 0x24
     float ExtrapolateSpeed;  // 0x28
     bool ExtrapolateIncludingRoundTripTime;  // 0x2c
     uint8_t _pad_0x2d[0x3];
     int32_t ExtrapolateNumberOfStoredPositions;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.PhotonTransformViewPositionModel");
+        return klass;
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_PhotonTransformViewPositionModel) == 0x38, "sizeof(Photon_Pun_PhotonTransformViewPositionModel)");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewPositionModel, SynchronizeEnabled) == 0x10, "Photon_Pun_PhotonTransformViewPositionModel.SynchronizeEnabled");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewPositionModel, TeleportEnabled) == 0x11, "Photon_Pun_PhotonTransformViewPositionModel.TeleportEnabled");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewPositionModel, TeleportIfDistanceGreaterThan) == 0x14, "Photon_Pun_PhotonTransformViewPositionModel.TeleportIfDistanceGreaterThan");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewPositionModel, InterpolateOption) == 0x18, "Photon_Pun_PhotonTransformViewPositionModel.InterpolateOption");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewPositionModel, InterpolateMoveTowardsSpeed) == 0x1c, "Photon_Pun_PhotonTransformViewPositionModel.InterpolateMoveTowardsSpeed");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewPositionModel, InterpolateLerpSpeed) == 0x20, "Photon_Pun_PhotonTransformViewPositionModel.InterpolateLerpSpeed");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewPositionModel, ExtrapolateOption) == 0x24, "Photon_Pun_PhotonTransformViewPositionModel.ExtrapolateOption");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewPositionModel, ExtrapolateSpeed) == 0x28, "Photon_Pun_PhotonTransformViewPositionModel.ExtrapolateSpeed");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewPositionModel, ExtrapolateIncludingRoundTripTime) == 0x2c, "Photon_Pun_PhotonTransformViewPositionModel.ExtrapolateIncludingRoundTripTime");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewPositionModel, ExtrapolateNumberOfStoredPositions) == 0x30, "Photon_Pun_PhotonTransformViewPositionModel.ExtrapolateNumberOfStoredPositions");
 
 }  // namespace pha::game

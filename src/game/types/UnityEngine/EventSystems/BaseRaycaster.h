@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_EventSystems_BaseRaycaster : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
-    ::pha::game::UnityEngine_EventSystems_BaseRaycaster* m_RootRaycaster;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_EventSystems_BaseRaycaster : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
+    Il2CppObject* m_RootRaycaster;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.BaseRaycaster");
+        return klass;
+    }
+    void Raycast(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_eventCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_priority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_priority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_sortOrderPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortOrderPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_renderOrderPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderOrderPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_rootRaycaster() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootRaycaster", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCanvasHierarchyChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCanvasHierarchyChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTransformParentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTransformParentChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EventSystems_BaseRaycaster) == 0x28, "sizeof(UnityEngine_EventSystems_BaseRaycaster)");
+static_assert(offsetof(UnityEngine_EventSystems_BaseRaycaster, m_RootRaycaster) == 0x20, "UnityEngine_EventSystems_BaseRaycaster.m_RootRaycaster");
 
 }  // namespace pha::game

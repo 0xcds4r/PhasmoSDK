@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,133 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_Region;
-struct System_Action_RegionHandler_;
-struct System_Collections_Generic_List_RegionPinger_;
-struct System_Collections_Generic_List_Region_;
-
-struct alignas(8) Photon_Realtime_RegionHandler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_Region_* _EnabledRegions_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* availableRegionCodes;  // 0x18
-    ::pha::game::Photon_Realtime_Region* bestRegionCache;  // 0x20
-    ::pha::game::System_Collections_Generic_List_RegionPinger_* pingerList;  // 0x28
-    ::pha::game::System_Action_RegionHandler_* onCompleteCall;  // 0x30
+#pragma pack(push, 1)
+struct Photon_Realtime_RegionHandler : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppString* availableRegionCodes;  // 0x18
+    Il2CppObject* bestRegionCache;  // 0x20
+    Il2CppObject* pingerList;  // 0x28
+    Il2CppObject* onCompleteCall;  // 0x30
     int32_t previousPing;  // 0x38
-    bool _IsPinging_k__BackingField;  // 0x3c
-    uint8_t _pad_0x3d[0x3];
-    ::pha::il2cpp::Il2CppString* previousSummaryProvided;  // 0x40
-    bool _Aborted_k__BackingField;  // 0x48
-    uint8_t _tail_0x49[0x7];
+    uint8_t _pad_0x3c[0x4];
+    Il2CppString* previousSummaryProvided;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.RegionHandler");
+        return klass;
+    }
+    Il2CppObject* get_EnabledRegions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnabledRegions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_EnabledRegions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnabledRegions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_BestRegion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BestRegion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_SummaryToCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SummaryToCache", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetResults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResults", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetRegions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRegions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsPinging() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPinging", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsPinging(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsPinging", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Aborted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Aborted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Aborted(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Aborted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool PingMinimumOfRegions(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PingMinimumOfRegions", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Abort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPreferredRegionPinged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPreferredRegionPinged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool PingEnabledRegions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PingEnabledRegions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnRegionDone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRegionDone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_RegionHandler) == 0x50, "sizeof(Photon_Realtime_RegionHandler)");
+static_assert(offsetof(Photon_Realtime_RegionHandler, availableRegionCodes) == 0x18, "Photon_Realtime_RegionHandler.availableRegionCodes");
+static_assert(offsetof(Photon_Realtime_RegionHandler, bestRegionCache) == 0x20, "Photon_Realtime_RegionHandler.bestRegionCache");
+static_assert(offsetof(Photon_Realtime_RegionHandler, pingerList) == 0x28, "Photon_Realtime_RegionHandler.pingerList");
+static_assert(offsetof(Photon_Realtime_RegionHandler, onCompleteCall) == 0x30, "Photon_Realtime_RegionHandler.onCompleteCall");
+static_assert(offsetof(Photon_Realtime_RegionHandler, previousPing) == 0x38, "Photon_Realtime_RegionHandler.previousPing");
+static_assert(offsetof(Photon_Realtime_RegionHandler, previousSummaryProvided) == 0x40, "Photon_Realtime_RegionHandler.previousSummaryProvided");
 
 }  // namespace pha::game

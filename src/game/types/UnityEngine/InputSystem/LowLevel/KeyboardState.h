@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/KeyboardState/_keys_e__FixedBuffer.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_LowLevel_KeyboardState : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_KeyboardState__keys_e__FixedBuffer keys;  // 0x10
-    uint8_t _tail_0x11[0x7];
-};
+struct Key;
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_KeyboardState) == 0x18, "sizeof(UnityEngine_InputSystem_LowLevel_KeyboardState)");
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_KeyboardState {
+    Il2CppObject* keys;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.KeyboardState");
+        return klass;
+    }
+    static Il2CppObject* get_Format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Set(::pha::game::Key* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Press(::pha::game::Key* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Press", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Release(::pha::game::Key* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_KeyboardState, keys) == 0x0, "UnityEngine_InputSystem_LowLevel_KeyboardState.keys");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/XR/OpenXR/Features/OpenXRInteractionFeature.h"
-#include "game/types/VIVE/OpenXR/XrInstance.h"
 
 namespace pha::game {
 
@@ -30,15 +30,70 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_StringBuilder;
-
-struct alignas(8) VIVE_OpenXR_Hand_ViveHandInteraction : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
-    ::pha::game::System_Text_StringBuilder* m_sb;  // 0x50
-    bool m_XrInstanceCreated;  // 0x58
-    uint8_t _pad_0x59[0x7];
-    ::pha::game::VIVE_OpenXR_XrInstance m_XrInstance;  // 0x60
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Hand_ViveHandInteraction : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
+    Il2CppObject* m_sb;  // 0x70
+    bool m_XrInstanceCreated;  // 0x78
+    uint8_t _pad_0x79[0x7];
+    Il2CppObject* m_XrInstance;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Hand.ViveHandInteraction");
+        return klass;
+    }
+    Il2CppObject* get_sb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void DEBUG(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WARNING(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void RegisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterActionMapsWithRuntime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterActionMapsWithRuntime", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Hand_ViveHandInteraction) == 0x68, "sizeof(VIVE_OpenXR_Hand_ViveHandInteraction)");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandInteraction, m_sb) == 0x70, "VIVE_OpenXR_Hand_ViveHandInteraction.m_sb");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandInteraction, m_XrInstanceCreated) == 0x78, "VIVE_OpenXR_Hand_ViveHandInteraction.m_XrInstanceCreated");
+static_assert(offsetof(VIVE_OpenXR_Hand_ViveHandInteraction, m_XrInstance) == 0x80, "VIVE_OpenXR_Hand_ViveHandInteraction.m_XrInstance");
 
 }  // namespace pha::game

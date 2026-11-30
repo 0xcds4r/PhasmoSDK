@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_LODParameters {
     int32_t m_IsOrthographic;  // 0x0
-    ::pha::unity::Vector3 m_CameraPosition;  // 0x4
+    Il2CppObject* m_CameraPosition;  // 0x4
+    uint8_t _pad_0xc[0x4];
     float m_FieldOfView;  // 0x10
     float m_OrthoSize;  // 0x14
     int32_t m_CameraPixelHeight;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.LODParameters");
+        return klass;
+    }
+    bool get_isOrthographic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isOrthographic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_cameraPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cameraPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_fieldOfView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fieldOfView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_orthoSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_orthoSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_LODParameters) == 0x1c, "sizeof(UnityEngine_Rendering_LODParameters)");
+static_assert(offsetof(UnityEngine_Rendering_LODParameters, m_IsOrthographic) == 0x0, "UnityEngine_Rendering_LODParameters.m_IsOrthographic");
+static_assert(offsetof(UnityEngine_Rendering_LODParameters, m_CameraPosition) == 0x4, "UnityEngine_Rendering_LODParameters.m_CameraPosition");
+static_assert(offsetof(UnityEngine_Rendering_LODParameters, m_FieldOfView) == 0x10, "UnityEngine_Rendering_LODParameters.m_FieldOfView");
+static_assert(offsetof(UnityEngine_Rendering_LODParameters, m_OrthoSize) == 0x14, "UnityEngine_Rendering_LODParameters.m_OrthoSize");
+static_assert(offsetof(UnityEngine_Rendering_LODParameters, m_CameraPixelHeight) == 0x18, "UnityEngine_Rendering_LODParameters.m_CameraPixelHeight");
 
 }  // namespace pha::game

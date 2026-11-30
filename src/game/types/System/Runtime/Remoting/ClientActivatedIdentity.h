@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_MarshalByRefObject;
-
-struct alignas(8) System_Runtime_Remoting_ClientActivatedIdentity : ::pha::game::System_Runtime_Remoting_ServerIdentity {
-    ::pha::game::System_MarshalByRefObject* _targetThis;  // 0x70
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_ClientActivatedIdentity : ::pha::game::System_Runtime_Remoting_ServerIdentity {
+    Il2CppObject* _targetThis;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.ClientActivatedIdentity");
+        return klass;
+    }
+    Il2CppObject* GetServerObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetServerObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetClientProxy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetClientProxy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnLifetimeExpired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLifetimeExpired", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SyncObjectProcessMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncObjectProcessMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AsyncObjectProcessMessage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncObjectProcessMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_ClientActivatedIdentity) == 0x78, "sizeof(System_Runtime_Remoting_ClientActivatedIdentity)");
+static_assert(offsetof(System_Runtime_Remoting_ClientActivatedIdentity, _targetThis) == 0x70, "System_Runtime_Remoting_ClientActivatedIdentity._targetThis");
 
 }  // namespace pha::game

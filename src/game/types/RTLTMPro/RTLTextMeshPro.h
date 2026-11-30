@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,126 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RTLTMPro_FastStringBuilder;
-
-struct alignas(8) RTLTMPro_RTLTextMeshPro : ::pha::game::TMPro_TextMeshProUGUI {
-    bool preserveNumbers;  // 0x7b8
-    bool farsi;  // 0x7b9
-    uint8_t _pad_0x7ba[0x6];
-    ::pha::il2cpp::Il2CppString* originalText;  // 0x7c0
-    bool fixTags;  // 0x7c8
-    bool forceFix;  // 0x7c9
-    uint8_t _pad_0x7ca[0x6];
-    ::pha::game::RTLTMPro_FastStringBuilder* finalText;  // 0x7d0
+#pragma pack(push, 1)
+struct RTLTMPro_RTLTextMeshPro : ::pha::game::TMPro_TextMeshProUGUI {
+    bool preserveNumbers;  // 0x7d0
+    bool farsi;  // 0x7d1
+    uint8_t _pad_0x7d2[0x6];
+    Il2CppString* originalText;  // 0x7d8
+    bool fixTags;  // 0x7e0
+    bool forceFix;  // 0x7e1
+    uint8_t _pad_0x7e2[0x6];
+    Il2CppObject* finalText;  // 0x7e8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RTLTMPro.RTLTextMeshPro");
+        return klass;
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_OriginalText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OriginalText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_PreserveNumbers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PreserveNumbers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_PreserveNumbers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PreserveNumbers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Farsi() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Farsi", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Farsi(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Farsi", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_FixTags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FixTags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_FixTags(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FixTags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ForceFix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ForceFix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ForceFix(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ForceFix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateText", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetFixedText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFixedText", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RTLTMPro_RTLTextMeshPro) == 0x7d8, "sizeof(RTLTMPro_RTLTextMeshPro)");
+static_assert(offsetof(RTLTMPro_RTLTextMeshPro, preserveNumbers) == 0x7d0, "RTLTMPro_RTLTextMeshPro.preserveNumbers");
+static_assert(offsetof(RTLTMPro_RTLTextMeshPro, farsi) == 0x7d1, "RTLTMPro_RTLTextMeshPro.farsi");
+static_assert(offsetof(RTLTMPro_RTLTextMeshPro, originalText) == 0x7d8, "RTLTMPro_RTLTextMeshPro.originalText");
+static_assert(offsetof(RTLTMPro_RTLTextMeshPro, fixTags) == 0x7e0, "RTLTMPro_RTLTextMeshPro.fixTags");
+static_assert(offsetof(RTLTMPro_RTLTextMeshPro, forceFix) == 0x7e1, "RTLTMPro_RTLTextMeshPro.forceFix");
+static_assert(offsetof(RTLTMPro_RTLTextMeshPro, finalText) == 0x7e8, "RTLTMPro_RTLTextMeshPro.finalText");
 
 }  // namespace pha::game

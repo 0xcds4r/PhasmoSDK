@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,46 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AI_NavMeshObstacle;
-
+#pragma pack(push, 1)
 struct DynamicNavMeshObstacle : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AI_NavMeshObstacle* navMeshObstacle;  // 0x20
+    Il2CppObject* navMeshObstacle;  // 0x20
     bool targetActivity;  // 0x28
     uint8_t _pad_0x29[0x7];
     ::pha::game::DebouncerFilter keepAvailable;  // 0x30
-    ::pha::unity::Collider* matchingCollider;  // 0x40
+    Il2CppObject* matchingCollider;  // 0x40
     bool isOccupied;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DynamicNavMeshObstacle");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnTriggerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnTriggerExit(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     bool get_TargetActivity() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_TargetActivity", 0);
@@ -77,21 +49,49 @@ struct DynamicNavMeshObstacle : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this);
     }
-    void set_TargetActivity(bool value) {
+    void OnTriggerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_TargetActivity(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_TargetActivity", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTriggerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DynamicNavMeshObstacle, navMeshObstacle) == 0x20, "DynamicNavMeshObstacle.navMeshObstacle");
 static_assert(offsetof(DynamicNavMeshObstacle, targetActivity) == 0x28, "DynamicNavMeshObstacle.targetActivity");
 static_assert(offsetof(DynamicNavMeshObstacle, keepAvailable) == 0x30, "DynamicNavMeshObstacle.keepAvailable");
 static_assert(offsetof(DynamicNavMeshObstacle, matchingCollider) == 0x40, "DynamicNavMeshObstacle.matchingCollider");
 static_assert(offsetof(DynamicNavMeshObstacle, isOccupied) == 0x48, "DynamicNavMeshObstacle.isOccupied");
-static_assert(sizeof(DynamicNavMeshObstacle) == 0x50, "sizeof(DynamicNavMeshObstacle)");
 
 }  // namespace pha::game

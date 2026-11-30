@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_UtilityScripts_PhotonTeam : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Name;  // 0x10
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_PhotonTeam : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Name;  // 0x10
     uint8_t Code;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.PhotonTeam");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_PhotonTeam) == 0x20, "sizeof(Photon_Pun_UtilityScripts_PhotonTeam)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonTeam, Name) == 0x10, "Photon_Pun_UtilityScripts_PhotonTeam.Name");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonTeam, Code) == 0x18, "Photon_Pun_UtilityScripts_PhotonTeam.Code");
 
 }  // namespace pha::game

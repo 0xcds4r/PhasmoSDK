@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Core_UnityServicesBuilder : ::pha::il2cpp::Il2CppObject {
-};
+struct UnityServicesBuilder_CreationDelegate;
 
-static_assert(sizeof(Unity_Services_Core_UnityServicesBuilder) == 0x10, "sizeof(Unity_Services_Core_UnityServicesBuilder)");
+#pragma pack(push, 1)
+struct Unity_Services_Core_UnityServicesBuilder : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.UnityServicesBuilder");
+        return klass;
+    }
+    static void set_InstanceCreationDelegate(::pha::game::UnityServicesBuilder_CreationDelegate* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InstanceCreationDelegate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

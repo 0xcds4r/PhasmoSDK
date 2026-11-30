@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Util_Tokenizer_ITokenReader;
-struct System_Security_Util_Tokenizer_StringMaker;
+struct Tokenizer_ITokenReader;
+struct Tokenizer_StringMaker;
 
-struct alignas(8) System_Security_Util_Tokenizer : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Security_Util_Tokenizer : ::pha::il2cpp::Il2CppObject {
     int32_t LineNo;  // 0x10
     int32_t _inProcessingTag;  // 0x14
-    Il2CppArray<uint8_t>* _inBytes;  // 0x18
-    Il2CppArray<char16_t>* _inChars;  // 0x20
-    ::pha::il2cpp::Il2CppString* _inString;  // 0x28
+    uint8_t _inBytes;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    char16_t _inChars;  // 0x20
+    uint8_t _pad_0x22[0x6];
+    Il2CppString* _inString;  // 0x28
     int32_t _inIndex;  // 0x30
     int32_t _inSize;  // 0x34
     int32_t _inSavedCharacter;  // 0x38
-    int32_t _inTokenSource;  // 0x3c
-    ::pha::game::System_Security_Util_Tokenizer_ITokenReader* _inTokenReader;  // 0x40
-    ::pha::game::System_Security_Util_Tokenizer_StringMaker* _maker;  // 0x48
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _searchStrings;  // 0x50
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _replaceStrings;  // 0x58
+    ::pha::game::Tokenizer_TokenSource _inTokenSource;  // 0x3c
+    ::pha::game::Tokenizer_ITokenReader* _inTokenReader;  // 0x40
+    ::pha::game::Tokenizer_StringMaker* _maker;  // 0x48
+    Il2CppString* _searchStrings;  // 0x50
+    Il2CppString* _replaceStrings;  // 0x58
     int32_t _inNestedIndex;  // 0x60
     int32_t _inNestedSize;  // 0x64
-    ::pha::il2cpp::Il2CppString* _inNestedString;  // 0x68
+    Il2CppString* _inNestedString;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Util.Tokenizer");
+        return klass;
+    }
+    void BasicInitialization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BasicInitialization", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Recycle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Recycle", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ChangeFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetTokens(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTokens", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppString* GetStringToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStringToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Util_Tokenizer) == 0x70, "sizeof(System_Security_Util_Tokenizer)");
+static_assert(offsetof(System_Security_Util_Tokenizer, LineNo) == 0x10, "System_Security_Util_Tokenizer.LineNo");
+static_assert(offsetof(System_Security_Util_Tokenizer, _inProcessingTag) == 0x14, "System_Security_Util_Tokenizer._inProcessingTag");
+static_assert(offsetof(System_Security_Util_Tokenizer, _inBytes) == 0x18, "System_Security_Util_Tokenizer._inBytes");
+static_assert(offsetof(System_Security_Util_Tokenizer, _inChars) == 0x20, "System_Security_Util_Tokenizer._inChars");
+static_assert(offsetof(System_Security_Util_Tokenizer, _inString) == 0x28, "System_Security_Util_Tokenizer._inString");
+static_assert(offsetof(System_Security_Util_Tokenizer, _inIndex) == 0x30, "System_Security_Util_Tokenizer._inIndex");
+static_assert(offsetof(System_Security_Util_Tokenizer, _inSize) == 0x34, "System_Security_Util_Tokenizer._inSize");
+static_assert(offsetof(System_Security_Util_Tokenizer, _inSavedCharacter) == 0x38, "System_Security_Util_Tokenizer._inSavedCharacter");
+static_assert(offsetof(System_Security_Util_Tokenizer, _inTokenSource) == 0x3c, "System_Security_Util_Tokenizer._inTokenSource");
+static_assert(offsetof(System_Security_Util_Tokenizer, _inTokenReader) == 0x40, "System_Security_Util_Tokenizer._inTokenReader");
+static_assert(offsetof(System_Security_Util_Tokenizer, _maker) == 0x48, "System_Security_Util_Tokenizer._maker");
+static_assert(offsetof(System_Security_Util_Tokenizer, _searchStrings) == 0x50, "System_Security_Util_Tokenizer._searchStrings");
+static_assert(offsetof(System_Security_Util_Tokenizer, _replaceStrings) == 0x58, "System_Security_Util_Tokenizer._replaceStrings");
+static_assert(offsetof(System_Security_Util_Tokenizer, _inNestedIndex) == 0x60, "System_Security_Util_Tokenizer._inNestedIndex");
+static_assert(offsetof(System_Security_Util_Tokenizer, _inNestedSize) == 0x64, "System_Security_Util_Tokenizer._inNestedSize");
+static_assert(offsetof(System_Security_Util_Tokenizer, _inNestedString) == 0x68, "System_Security_Util_Tokenizer._inNestedString");
 
 }  // namespace pha::game

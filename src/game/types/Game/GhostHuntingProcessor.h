@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct GhostHuntingProcessor : ::pha::game::Micosmo_SensorToolkit_SignalProcessor {
     bool ghostHuntingRequirement;  // 0x20
+    bool allowRaijuSkip;  // 0x21
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostHuntingProcessor");
         return klass;
     }
-    bool Process(Il2CppObject** a0, Il2CppObject* a1) {
+    bool Process(Il2CppObject* a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("Process", 2);
         if (!method) {
             return {};
         }
         return method.Invoke<bool>(this, a0, a1);
     }
-    uint8_t _tail_0x21[0x7];
+    uint8_t _tail_0x22[0x6];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostHuntingProcessor, ghostHuntingRequirement) == 0x20, "GhostHuntingProcessor.ghostHuntingRequirement");
-static_assert(sizeof(GhostHuntingProcessor) == 0x28, "sizeof(GhostHuntingProcessor)");
+static_assert(offsetof(GhostHuntingProcessor, allowRaijuSkip) == 0x21, "GhostHuntingProcessor.allowRaijuSkip");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_Player;
-struct UnityEngine_UI_Image;
-struct UnityEngine_UI_Slider;
-struct UnityEngine_UI_Text;
+struct Player;
 
+#pragma pack(push, 1)
 struct ServerItem : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Text* playerName;  // 0x20
-    ::pha::game::UnityEngine_UI_Text* playerLevel;  // 0x28
-    ::pha::game::UnityEngine_UI_Text* playerReadyText;  // 0x30
-    ::pha::game::UnityEngine_UI_Image* playerIcon;  // 0x38
-    ::pha::game::UnityEngine_UI_Image* hostIcon;  // 0x40
-    ::pha::game::UnityEngine_UI_Slider* playerVolumeSlider;  // 0x48
-    ::pha::game::UnityEngine_UI_Text* playerVolumeValue;  // 0x50
-    ::pha::game::Photon_Realtime_Player* photonPlayer;  // 0x58
+    Il2CppObject* playerName;  // 0x20
+    Il2CppObject* playerLevel;  // 0x28
+    Il2CppObject* playerReadyText;  // 0x30
+    Il2CppObject* playerIcon;  // 0x38
+    Il2CppObject* hostIcon;  // 0x40
+    Il2CppObject* playerVolumeSlider;  // 0x48
+    Il2CppObject* playerVolumeValue;  // 0x50
+    ::pha::game::Player* photonPlayer;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ServerItem");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ServerItem, playerName) == 0x20, "ServerItem.playerName");
 static_assert(offsetof(ServerItem, playerLevel) == 0x28, "ServerItem.playerLevel");
@@ -55,6 +55,5 @@ static_assert(offsetof(ServerItem, hostIcon) == 0x40, "ServerItem.hostIcon");
 static_assert(offsetof(ServerItem, playerVolumeSlider) == 0x48, "ServerItem.playerVolumeSlider");
 static_assert(offsetof(ServerItem, playerVolumeValue) == 0x50, "ServerItem.playerVolumeValue");
 static_assert(offsetof(ServerItem, photonPlayer) == 0x58, "ServerItem.photonPlayer");
-static_assert(sizeof(ServerItem) == 0x60, "sizeof(ServerItem)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/ConstrainedExecution_CriticalFinalizerObject.h"
+#include "game/types/System/Runtime/ConstrainedExecution/CriticalFinalizerObject.h"
 
 namespace pha::game {
 
@@ -29,18 +30,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Threading_LockQueue;
-
-struct alignas(8) System_Threading_ReaderWriterLock : ::pha::game::System_Runtime_ConstrainedExecution_CriticalFinalizerObject {
+#pragma pack(push, 1)
+struct System_Threading_ReaderWriterLock : ::pha::game::System_Runtime_ConstrainedExecution_CriticalFinalizerObject {
     int32_t seq_num;  // 0x10
     int32_t state;  // 0x14
     int32_t readers;  // 0x18
     int32_t writer_lock_owner;  // 0x1c
-    ::pha::game::System_Threading_LockQueue* writer_queue;  // 0x20
-    ::pha::game::System_Collections_Hashtable* reader_locks;  // 0x28
+    Il2CppObject* writer_queue;  // 0x20
+    Il2CppObject* reader_locks;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.ReaderWriterLock");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AcquireWriterLock(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcquireWriterLock", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AcquireWriterLock(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcquireWriterLock", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReleaseWriterLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseWriterLock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReleaseWriterLock(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseWriterLock", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool HasWriterLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasWriterLock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_ReaderWriterLock) == 0x30, "sizeof(System_Threading_ReaderWriterLock)");
+static_assert(offsetof(System_Threading_ReaderWriterLock, seq_num) == 0x10, "System_Threading_ReaderWriterLock.seq_num");
+static_assert(offsetof(System_Threading_ReaderWriterLock, state) == 0x14, "System_Threading_ReaderWriterLock.state");
+static_assert(offsetof(System_Threading_ReaderWriterLock, readers) == 0x18, "System_Threading_ReaderWriterLock.readers");
+static_assert(offsetof(System_Threading_ReaderWriterLock, writer_lock_owner) == 0x1c, "System_Threading_ReaderWriterLock.writer_lock_owner");
+static_assert(offsetof(System_Threading_ReaderWriterLock, writer_queue) == 0x20, "System_Threading_ReaderWriterLock.writer_queue");
+static_assert(offsetof(System_Threading_ReaderWriterLock, reader_locks) == 0x28, "System_Threading_ReaderWriterLock.reader_locks");
 
 }  // namespace pha::game

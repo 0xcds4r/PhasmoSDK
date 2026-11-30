@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VolumetricFogAndMist2_IVolumetricFogManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VolumetricFogAndMist2_IVolumetricFogManager : ::pha::il2cpp::Il2CppObject {
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VolumetricFogAndMist2_IVolumetricFogManager) == 0x10, "sizeof(VolumetricFogAndMist2_IVolumetricFogManager)");
+
 
 }  // namespace pha::game

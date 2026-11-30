@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_RC2CryptoServiceProvider : ::pha::game::System_Security_Cryptography_RC2 {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RC2CryptoServiceProvider : ::pha::game::System_Security_Cryptography_RC2 {
     bool m_use40bitSalt;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RC2CryptoServiceProvider");
+        return klass;
+    }
+    int32_t get_EffectiveKeySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EffectiveKeySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_EffectiveKeySize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EffectiveKeySize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_UseSalt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseSalt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UseSalt(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseSalt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateEncryptor(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEncryptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateDecryptor(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDecryptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void GenerateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateKey", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GenerateIV() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateIV", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x51[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RC2CryptoServiceProvider) == 0x58, "sizeof(System_Security_Cryptography_RC2CryptoServiceProvider)");
+static_assert(offsetof(System_Security_Cryptography_RC2CryptoServiceProvider, m_use40bitSalt) == 0x50, "System_Security_Cryptography_RC2CryptoServiceProvider.m_use40bitSalt");
 
 }  // namespace pha::game

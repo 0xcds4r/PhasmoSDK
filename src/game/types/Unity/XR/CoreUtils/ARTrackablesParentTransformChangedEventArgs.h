@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_XR_CoreUtils_XROrigin;
-
-struct alignas(8) Unity_XR_CoreUtils_ARTrackablesParentTransformChangedEventArgs : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_XR_CoreUtils_XROrigin* _Origin_k__BackingField;  // 0x10
-    ::pha::unity::Transform* _TrackablesParent_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Unity_XR_CoreUtils_ARTrackablesParentTransformChangedEventArgs {
+    Il2CppObject* _Origin_k__BackingField;  // 0x0
+    Il2CppObject* _TrackablesParent_k__BackingField;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.CoreUtils.ARTrackablesParentTransformChangedEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_Origin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Origin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TrackablesParent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TrackablesParent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_CoreUtils_ARTrackablesParentTransformChangedEventArgs) == 0x20, "sizeof(Unity_XR_CoreUtils_ARTrackablesParentTransformChangedEventArgs)");
+
 
 }  // namespace pha::game

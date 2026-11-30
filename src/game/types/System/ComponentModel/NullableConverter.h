@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,125 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
+struct TypeConverter_StandardValuesCollection;
 
-struct alignas(8) System_ComponentModel_NullableConverter : ::pha::game::System_ComponentModel_TypeConverter {
-    ::pha::game::System_Type* _NullableType_k__BackingField;  // 0x10
-    ::pha::game::System_Type* _UnderlyingType_k__BackingField;  // 0x18
-    ::pha::game::System_ComponentModel_TypeConverter* _UnderlyingTypeConverter_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct System_ComponentModel_NullableConverter : ::pha::game::System_ComponentModel_TypeConverter {
+    Il2CppObject* _NullableType_k__BackingField;  // 0x10
+    Il2CppObject* _UnderlyingType_k__BackingField;  // 0x18
+    Il2CppObject* _UnderlyingTypeConverter_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.NullableConverter");
+        return klass;
+    }
+    bool CanConvertFrom(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanConvertFrom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* ConvertFrom(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertFrom", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool CanConvertTo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanConvertTo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* ConvertTo(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertTo", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* CreateInstance(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInstance", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool GetCreateInstanceSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCreateInstanceSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetProperties(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProperties", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool GetPropertiesSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPropertiesSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    ::pha::game::TypeConverter_StandardValuesCollection* GetStandardValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStandardValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TypeConverter_StandardValuesCollection*>(this, a0);
+    }
+    bool GetStandardValuesExclusive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStandardValuesExclusive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool GetStandardValuesSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStandardValuesSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsValid(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* get_NullableType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NullableType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_UnderlyingType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnderlyingType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_UnderlyingTypeConverter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnderlyingTypeConverter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_NullableConverter) == 0x28, "sizeof(System_ComponentModel_NullableConverter)");
+
 
 }  // namespace pha::game

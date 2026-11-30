@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,88 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_VisibleLight {
-    int32_t m_LightType;  // 0x0
-    ::pha::unity::Color m_FinalColor;  // 0x4
-    ::pha::unity::Rect m_ScreenRect;  // 0x14
-    ::pha::unity::Matrix4x4 m_LocalToWorldMatrix;  // 0x24
+    Il2CppObject* m_LightType;  // 0x0
+    Il2CppObject* m_FinalColor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    uint8_t _pad_0x8[0xc];
+    Il2CppObject* m_ScreenRect;  // 0x14
+    uint8_t _pad_0x1c[0x8];
+    Il2CppObject* m_LocalToWorldMatrix;  // 0x24
+    uint8_t _pad_0x2c[0x38];
     float m_Range;  // 0x64
     float m_SpotAngle;  // 0x68
     int32_t m_InstanceId;  // 0x6c
-    int32_t m_Flags;  // 0x70
+    Il2CppObject* m_Flags;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.VisibleLight");
+        return klass;
+    }
+    Il2CppObject* get_light() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_light", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lightType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_finalColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_finalColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_localToWorldMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_localToWorldMatrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_range() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_range", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_spotAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spotAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_VisibleLight) == 0x74, "sizeof(UnityEngine_Rendering_VisibleLight)");
+static_assert(offsetof(UnityEngine_Rendering_VisibleLight, m_LightType) == 0x0, "UnityEngine_Rendering_VisibleLight.m_LightType");
+static_assert(offsetof(UnityEngine_Rendering_VisibleLight, m_ScreenRect) == 0x14, "UnityEngine_Rendering_VisibleLight.m_ScreenRect");
+static_assert(offsetof(UnityEngine_Rendering_VisibleLight, m_LocalToWorldMatrix) == 0x24, "UnityEngine_Rendering_VisibleLight.m_LocalToWorldMatrix");
+static_assert(offsetof(UnityEngine_Rendering_VisibleLight, m_Range) == 0x64, "UnityEngine_Rendering_VisibleLight.m_Range");
+static_assert(offsetof(UnityEngine_Rendering_VisibleLight, m_SpotAngle) == 0x68, "UnityEngine_Rendering_VisibleLight.m_SpotAngle");
+static_assert(offsetof(UnityEngine_Rendering_VisibleLight, m_InstanceId) == 0x6c, "UnityEngine_Rendering_VisibleLight.m_InstanceId");
+static_assert(offsetof(UnityEngine_Rendering_VisibleLight, m_Flags) == 0x70, "UnityEngine_Rendering_VisibleLight.m_Flags");
 
 }  // namespace pha::game

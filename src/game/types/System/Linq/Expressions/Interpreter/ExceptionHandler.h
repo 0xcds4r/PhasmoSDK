@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_Interpreter_ExceptionFilter;
-struct System_Type;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_ExceptionHandler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Type* _exceptionType;  // 0x10
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_ExceptionHandler : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _exceptionType;  // 0x10
     int32_t LabelIndex;  // 0x18
     int32_t HandlerStartIndex;  // 0x1c
     int32_t HandlerEndIndex;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Linq_Expressions_Interpreter_ExceptionFilter* Filter;  // 0x28
+    Il2CppObject* Filter;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.ExceptionHandler");
+        return klass;
+    }
+    bool Matches(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Matches", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_ExceptionHandler) == 0x30, "sizeof(System_Linq_Expressions_Interpreter_ExceptionHandler)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_ExceptionHandler, _exceptionType) == 0x10, "System_Linq_Expressions_Interpreter_ExceptionHandler._exceptionType");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_ExceptionHandler, LabelIndex) == 0x18, "System_Linq_Expressions_Interpreter_ExceptionHandler.LabelIndex");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_ExceptionHandler, HandlerStartIndex) == 0x1c, "System_Linq_Expressions_Interpreter_ExceptionHandler.HandlerStartIndex");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_ExceptionHandler, HandlerEndIndex) == 0x20, "System_Linq_Expressions_Interpreter_ExceptionHandler.HandlerEndIndex");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_ExceptionHandler, Filter) == 0x28, "System_Linq_Expressions_Interpreter_ExceptionHandler.Filter");
 
 }  // namespace pha::game

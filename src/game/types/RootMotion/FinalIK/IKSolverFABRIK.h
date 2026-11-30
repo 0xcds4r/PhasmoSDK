@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,191 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolver_IterationDelegate;
+struct IKSolver_IterationDelegate;
 
-struct alignas(8) RootMotion_FinalIK_IKSolverFABRIK : ::pha::game::RootMotion_FinalIK_IKSolverHeuristic {
-    ::pha::game::RootMotion_FinalIK_IKSolver_IterationDelegate* OnPreIteration;  // 0x88
-    Il2CppArray<bool>* limitedBones;  // 0x90
-    Il2CppArray<::pha::unity::Vector3*>* solverLocalPositions;  // 0x98
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolverFABRIK : ::pha::game::RootMotion_FinalIK_IKSolverHeuristic {
+    ::pha::game::IKSolver_IterationDelegate* OnPreIteration;  // 0x88
+    bool limitedBones;  // 0x90
+    uint8_t _pad_0x91[0x7];
+    Il2CppObject* solverLocalPositions;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolverFABRIK");
+        return klass;
+    }
+    void SolveForward(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveForward", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SolveBackward(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveBackward", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetIKPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_boneLengthCanBeZero() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_boneLengthCanBeZero", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* SolveJoint(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveJoint", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void OnPreSolve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPreSolve", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPostSolve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostSolve", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Solve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Solve", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ForwardReach(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForwardReach", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SolverMove(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolverMove", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SolverRotate(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolverRotate", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SolverRotateChildren(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolverRotateChildren", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SolverMoveChildrenAroundPoint(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolverMoveChildrenAroundPoint", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetParentSolverRotation(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentSolverRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetParentSolverPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentSolverPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetLimitedRotation(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLimitedRotation", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void LimitForward(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LimitForward", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void BackwardReach(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BackwardReach", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BackwardReachUnlimited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BackwardReachUnlimited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BackwardReachLimited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BackwardReachLimited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MapToSolverPositions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MapToSolverPositions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MapToSolverPositionsLimited() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MapToSolverPositionsLimited", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolverFABRIK) == 0xa0, "sizeof(RootMotion_FinalIK_IKSolverFABRIK)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFABRIK, OnPreIteration) == 0x88, "RootMotion_FinalIK_IKSolverFABRIK.OnPreIteration");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFABRIK, limitedBones) == 0x90, "RootMotion_FinalIK_IKSolverFABRIK.limitedBones");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFABRIK, solverLocalPositions) == 0x98, "RootMotion_FinalIK_IKSolverFABRIK.solverLocalPositions");
 
 }  // namespace pha::game

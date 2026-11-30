@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Core_Configuration_Internal_ICloudProjectId;
-struct Unity_Services_Leaderboards_IAuthentication;
-struct Unity_Services_Leaderboards_Internal_Apis_Leaderboards_IInternalLeaderboardsApiClient;
-
-struct alignas(8) Unity_Services_Leaderboards_Internal_LeaderboardsApiClientInternal : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Core_Configuration_Internal_ICloudProjectId* m_CloudProjectId;  // 0x10
-    ::pha::game::Unity_Services_Leaderboards_Internal_Apis_Leaderboards_IInternalLeaderboardsApiClient* m_LeaderboardsApiClient;  // 0x18
-    ::pha::game::Unity_Services_Leaderboards_IAuthentication* m_Authentication;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_Internal_LeaderboardsApiClientInternal : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_CloudProjectId;  // 0x10
+    Il2CppObject* m_LeaderboardsApiClient;  // 0x18
+    Il2CppObject* m_Authentication;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.Internal.LeaderboardsApiClientInternal");
+        return klass;
+    }
+    Il2CppObject* GetPlayerScoreAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerScoreAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetScoresAsync(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScoresAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void ValidateRequiredDependencies() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateRequiredDependencies", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_Internal_LeaderboardsApiClientInternal) == 0x28, "sizeof(Unity_Services_Leaderboards_Internal_LeaderboardsApiClientInternal)");
+static_assert(offsetof(Unity_Services_Leaderboards_Internal_LeaderboardsApiClientInternal, m_CloudProjectId) == 0x10, "Unity_Services_Leaderboards_Internal_LeaderboardsApiClientInternal.m_CloudProjectId");
+static_assert(offsetof(Unity_Services_Leaderboards_Internal_LeaderboardsApiClientInternal, m_LeaderboardsApiClient) == 0x18, "Unity_Services_Leaderboards_Internal_LeaderboardsApiClientInternal.m_LeaderboardsApiClient");
+static_assert(offsetof(Unity_Services_Leaderboards_Internal_LeaderboardsApiClientInternal, m_Authentication) == 0x20, "Unity_Services_Leaderboards_Internal_LeaderboardsApiClientInternal.m_Authentication");
 
 }  // namespace pha::game

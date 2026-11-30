@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Events_UnityEvent : ::pha::game::UnityEngine_Events_UnityEventBase {
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* m_InvokeArray;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Events_UnityEvent : ::pha::game::UnityEngine_Events_UnityEventBase {
+    Il2CppObject* m_InvokeArray;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Events.UnityEvent");
+        return klass;
+    }
+    void AddListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* FindMethod_Impl(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindMethod_Impl", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetDelegate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDelegate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* GetDelegate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDelegate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Invoke() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Events_UnityEvent) == 0x30, "sizeof(UnityEngine_Events_UnityEvent)");
+static_assert(offsetof(UnityEngine_Events_UnityEvent, m_InvokeArray) == 0x28, "UnityEngine_Events_UnityEvent.m_InvokeArray");
 
 }  // namespace pha::game

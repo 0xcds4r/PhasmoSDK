@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_DecalDrawFowardEmissiveSystem : ::pha::game::UnityEngine_Rendering_Universal_DecalDrawSystem {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalDrawFowardEmissiveSystem : ::pha::game::UnityEngine_Rendering_Universal_DecalDrawSystem {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalDrawFowardEmissiveSystem");
+        return klass;
+    }
+    int32_t GetPassIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPassIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalDrawFowardEmissiveSystem) == 0x40, "sizeof(UnityEngine_Rendering_Universal_DecalDrawFowardEmissiveSystem)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct LevelRoom;
-struct Player;
-
+#pragma pack(push, 1)
 struct CursedItem : ::pha::game::Equipment {
-    bool inUse;  // 0x170
-    bool hasBroken;  // 0x171
-    bool hasInitialised;  // 0x172
+    bool inUse;  // 0x3d8
+    bool hasBroken;  // 0x3d9
+    bool hasInitialised;  // 0x3da
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CursedItem");
         return klass;
-    }
-    void InitNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     bool CanUse() {
         static const il2cpp::Method method = StaticClass().GetMethod("CanUse", 0);
@@ -61,12 +53,12 @@ struct CursedItem : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+    void UseNetworked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
     }
     void BreakItem() {
         static const il2cpp::Method method = StaticClass().GetMethod("BreakItem", 0);
@@ -82,19 +74,33 @@ struct CursedItem : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0);
     }
-    void RoomChanged(::pha::game::Player* a0, ::pha::game::LevelRoom* a1, ::pha::game::LevelRoom* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RoomChanged", 3);
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1, a2);
+        method.Invoke<void>(this, a0, a1);
     }
-    uint8_t _tail_0x173[0x5];
+    void OnInventorySwitch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwitch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x3db[0x5];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(CursedItem, inUse) == 0x170, "CursedItem.inUse");
-static_assert(offsetof(CursedItem, hasBroken) == 0x171, "CursedItem.hasBroken");
-static_assert(offsetof(CursedItem, hasInitialised) == 0x172, "CursedItem.hasInitialised");
-static_assert(sizeof(CursedItem) == 0x178, "sizeof(CursedItem)");
+static_assert(offsetof(CursedItem, inUse) == 0x3d8, "CursedItem.inUse");
+static_assert(offsetof(CursedItem, hasBroken) == 0x3d9, "CursedItem.hasBroken");
+static_assert(offsetof(CursedItem, hasInitialised) == 0x3da, "CursedItem.hasInitialised");
 
 }  // namespace pha::game

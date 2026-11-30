@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,33 +30,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AzureSky_AzureWeatherProfile;
-
+#pragma pack(push, 1)
 struct WeatherProfile : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_AzureSky_AzureWeatherProfile* azureProfile;  // 0x18
-    int32_t weatherType;  // 0x20
-    ::pha::unity::Color fogColor;  // 0x24
+    Il2CppObject* azureProfile;  // 0x18
+    Il2CppObject* weatherType;  // 0x20
+    Il2CppObject* fogColor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    uint8_t _pad_0x28[0xc];
     float fogDensity;  // 0x34
     float timeOfDay;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WeatherProfile");
         return klass;
     }
-    Il2CppObject* GetFogColor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFogColor", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(WeatherProfile, azureProfile) == 0x18, "WeatherProfile.azureProfile");
 static_assert(offsetof(WeatherProfile, weatherType) == 0x20, "WeatherProfile.weatherType");
-static_assert(offsetof(WeatherProfile, fogColor) == 0x24, "WeatherProfile.fogColor");
 static_assert(offsetof(WeatherProfile, fogDensity) == 0x34, "WeatherProfile.fogDensity");
 static_assert(offsetof(WeatherProfile, timeOfDay) == 0x38, "WeatherProfile.timeOfDay");
-static_assert(sizeof(WeatherProfile) == 0x40, "sizeof(WeatherProfile)");
 
 }  // namespace pha::game

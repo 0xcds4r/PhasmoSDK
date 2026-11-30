@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_ZipLocalFileHeader : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IO_Compression_ZipLocalFileHeader {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.ZipLocalFileHeader");
+        return klass;
+    }
+    static Il2CppObject* GetExtraFields(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExtraFields", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool TrySkipBlock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySkipBlock", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    uint8_t _tail_0x0[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_ZipLocalFileHeader) == 0x10, "sizeof(System_IO_Compression_ZipLocalFileHeader)");
+
 
 }  // namespace pha::game

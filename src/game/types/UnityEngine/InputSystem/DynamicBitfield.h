@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/Utilities/InlinedArray_ulong_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_DynamicBitfield {
-    ::pha::game::UnityEngine_InputSystem_Utilities_InlinedArray_ulong_ array;  // 0x0
+    Il2CppObject* array;  // 0x0
+    uint8_t _pad_0x8[0x10];
     int32_t length;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.DynamicBitfield");
+        return klass;
+    }
+    void SetLength(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetBit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TestBit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TestBit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ClearBit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearBit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool AnyBitIsSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AnyBitIsSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static int32_t BitCountToULongCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BitCountToULongCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_DynamicBitfield) == 0x20, "sizeof(UnityEngine_InputSystem_DynamicBitfield)");
+static_assert(offsetof(UnityEngine_InputSystem_DynamicBitfield, array) == 0x0, "UnityEngine_InputSystem_DynamicBitfield.array");
+static_assert(offsetof(UnityEngine_InputSystem_DynamicBitfield, length) == 0x18, "UnityEngine_InputSystem_DynamicBitfield.length");
 
 }  // namespace pha::game

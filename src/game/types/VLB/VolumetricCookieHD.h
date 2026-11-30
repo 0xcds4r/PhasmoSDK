@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,178 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture;
-struct VLB_VolumetricLightBeamHD;
-
-struct alignas(8) VLB_VolumetricCookieHD : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct VLB_VolumetricCookieHD : ::pha::unity::MonoBehaviour {
     float m_Contribution;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_Texture* m_CookieTexture;  // 0x28
-    int32_t m_Channel;  // 0x30
-    bool m_Negative;  // 0x34
-    uint8_t _pad_0x35[0x3];
-    ::pha::unity::Vector2 m_Translation;  // 0x38
+    Il2CppObject* m_CookieTexture;  // 0x28
+    Il2CppObject* m_Channel;  // 0x30
+    bool m_Negative() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    Il2CppObject* m_Translation;  // 0x38
     float m_Rotation;  // 0x40
-    ::pha::unity::Vector2 m_Scale;  // 0x44
+    Il2CppObject* m_Scale;  // 0x44
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::VLB_VolumetricLightBeamHD* m_Master;  // 0x50
+    Il2CppObject* m_Master;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.VolumetricCookieHD");
+        return klass;
+    }
+    bool get_negative() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_negative", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_rotation(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_contribution(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_contribution", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_translation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_translation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_translation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_translation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ApplyMaterialProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyMaterialProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::CookieChannel get_channel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_channel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CookieChannel>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_cookieTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cookieTexture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_negative(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_negative", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_cookieTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cookieTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_rotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_scale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_contribution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contribution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_channel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_channel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_VolumetricCookieHD) == 0x58, "sizeof(VLB_VolumetricCookieHD)");
+static_assert(offsetof(VLB_VolumetricCookieHD, m_Contribution) == 0x20, "VLB_VolumetricCookieHD.m_Contribution");
+static_assert(offsetof(VLB_VolumetricCookieHD, m_CookieTexture) == 0x28, "VLB_VolumetricCookieHD.m_CookieTexture");
+static_assert(offsetof(VLB_VolumetricCookieHD, m_Channel) == 0x30, "VLB_VolumetricCookieHD.m_Channel");
+static_assert(offsetof(VLB_VolumetricCookieHD, m_Translation) == 0x38, "VLB_VolumetricCookieHD.m_Translation");
+static_assert(offsetof(VLB_VolumetricCookieHD, m_Rotation) == 0x40, "VLB_VolumetricCookieHD.m_Rotation");
+static_assert(offsetof(VLB_VolumetricCookieHD, m_Scale) == 0x44, "VLB_VolumetricCookieHD.m_Scale");
+static_assert(offsetof(VLB_VolumetricCookieHD, m_Master) == 0x50, "VLB_VolumetricCookieHD.m_Master");
 
 }  // namespace pha::game

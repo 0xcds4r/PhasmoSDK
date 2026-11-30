@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityStandardAssets_Utility_PlatformSpecificContent : ::pha::unity::MonoBehaviour {
-    int32_t m_BuildTargetGroup;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    Il2CppArray<::pha::unity::GameObject*>* m_Content;  // 0x28
-    Il2CppArray<::pha::unity::MonoBehaviour*>* m_MonoBehaviours;  // 0x30
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_PlatformSpecificContent : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_BuildTargetGroup;  // 0x20
+    Il2CppObject* m_Content;  // 0x28
+    Il2CppObject* m_MonoBehaviours;  // 0x30
     bool m_ChildrenOfThisObject;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.PlatformSpecificContent");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_PlatformSpecificContent) == 0x40, "sizeof(UnityStandardAssets_Utility_PlatformSpecificContent)");
+static_assert(offsetof(UnityStandardAssets_Utility_PlatformSpecificContent, m_BuildTargetGroup) == 0x20, "UnityStandardAssets_Utility_PlatformSpecificContent.m_BuildTargetGroup");
+static_assert(offsetof(UnityStandardAssets_Utility_PlatformSpecificContent, m_Content) == 0x28, "UnityStandardAssets_Utility_PlatformSpecificContent.m_Content");
+static_assert(offsetof(UnityStandardAssets_Utility_PlatformSpecificContent, m_MonoBehaviours) == 0x30, "UnityStandardAssets_Utility_PlatformSpecificContent.m_MonoBehaviours");
+static_assert(offsetof(UnityStandardAssets_Utility_PlatformSpecificContent, m_ChildrenOfThisObject) == 0x38, "UnityStandardAssets_Utility_PlatformSpecificContent.m_ChildrenOfThisObject");
 
 }  // namespace pha::game

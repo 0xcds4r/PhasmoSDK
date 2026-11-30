@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaAnnotation;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaInclude : ::pha::game::System_Xml_Schema_XmlSchemaExternal {
-    ::pha::game::System_Xml_Schema_XmlSchemaAnnotation* annotation;  // 0x68
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaInclude : ::pha::game::System_Xml_Schema_XmlSchemaExternal {
+    Il2CppObject* annotation;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaInclude");
+        return klass;
+    }
+    void AddAnnotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAnnotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaInclude) == 0x70, "sizeof(System_Xml_Schema_XmlSchemaInclude)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInclude, annotation) == 0x68, "System_Xml_Schema_XmlSchemaInclude.annotation");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FullBodyBipedIK;
-
-struct alignas(8) RootMotion_Demos_CharacterAnimationThirdPersonIK : ::pha::game::RootMotion_Demos_CharacterAnimationThirdPerson {
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0xa0
+#pragma pack(push, 1)
+struct RootMotion_Demos_CharacterAnimationThirdPersonIK : ::pha::game::RootMotion_Demos_CharacterAnimationThirdPerson {
+    Il2CppObject* ik;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.CharacterAnimationThirdPersonIK");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RotateEffector(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateEffector", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_CharacterAnimationThirdPersonIK) == 0xa8, "sizeof(RootMotion_Demos_CharacterAnimationThirdPersonIK)");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationThirdPersonIK, ik) == 0xa0, "RootMotion_Demos_CharacterAnimationThirdPersonIK.ik");
 
 }  // namespace pha::game

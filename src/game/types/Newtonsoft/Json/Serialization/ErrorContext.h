@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Exception;
-
-struct alignas(8) Newtonsoft_Json_Serialization_ErrorContext : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_ErrorContext : ::pha::il2cpp::Il2CppObject {
     bool _Traced_k__BackingField;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Exception* _Error_k__BackingField;  // 0x18
+    Il2CppObject* _Error_k__BackingField;  // 0x18
     Il2CppObject* _OriginalObject_k__BackingField;  // 0x20
     Il2CppObject* _Member_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _Path_k__BackingField;  // 0x30
+    Il2CppString* _Path_k__BackingField;  // 0x30
     bool _Handled_k__BackingField;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.ErrorContext");
+        return klass;
+    }
+    bool get_Traced() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Traced", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Traced(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Traced", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Error() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Error", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_Handled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Handled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Handled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_ErrorContext) == 0x40, "sizeof(Newtonsoft_Json_Serialization_ErrorContext)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaAnyAttribute;
-struct System_Xml_Schema_XmlSchemaObjectCollection;
-struct System_Xml_Schema_XmlSchemaParticle;
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaComplexContentExtension : ::pha::game::System_Xml_Schema_XmlSchemaContent {
-    ::pha::game::System_Xml_Schema_XmlSchemaParticle* particle;  // 0x50
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectCollection* attributes;  // 0x58
-    ::pha::game::System_Xml_Schema_XmlSchemaAnyAttribute* anyAttribute;  // 0x60
-    ::pha::game::System_Xml_XmlQualifiedName* baseTypeName;  // 0x68
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaComplexContentExtension : ::pha::game::System_Xml_Schema_XmlSchemaContent {
+    Il2CppObject* particle;  // 0x50
+    Il2CppObject* attributes;  // 0x58
+    Il2CppObject* anyAttribute;  // 0x60
+    Il2CppObject* baseTypeName;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaComplexContentExtension");
+        return klass;
+    }
+    Il2CppObject* get_BaseTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_BaseTypeName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BaseTypeName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Particle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Particle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Particle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Particle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Attributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Attributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AnyAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AnyAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AnyAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AnyAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAttributes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaComplexContentExtension) == 0x70, "sizeof(System_Xml_Schema_XmlSchemaComplexContentExtension)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexContentExtension, particle) == 0x50, "System_Xml_Schema_XmlSchemaComplexContentExtension.particle");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexContentExtension, attributes) == 0x58, "System_Xml_Schema_XmlSchemaComplexContentExtension.attributes");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexContentExtension, anyAttribute) == 0x60, "System_Xml_Schema_XmlSchemaComplexContentExtension.anyAttribute");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexContentExtension, baseTypeName) == 0x68, "System_Xml_Schema_XmlSchemaComplexContentExtension.baseTypeName");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/InteropServices/GCHandle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_WeakReference : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_WeakReference : ::pha::il2cpp::Il2CppObject {
     bool isLongReference;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Runtime_InteropServices_GCHandle gcHandle;  // 0x18
+    Il2CppObject* gcHandle;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.WeakReference");
+        return klass;
+    }
+    void AllocateHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsAlive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAlive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Target() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Target", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Target(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Target", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_TrackResurrection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TrackResurrection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_WeakReference) == 0x20, "sizeof(System_WeakReference)");
+static_assert(offsetof(System_WeakReference, isLongReference) == 0x10, "System_WeakReference.isLongReference");
+static_assert(offsetof(System_WeakReference, gcHandle) == 0x18, "System_WeakReference.gcHandle");
 
 }  // namespace pha::game

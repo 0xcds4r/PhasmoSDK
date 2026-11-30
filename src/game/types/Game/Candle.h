@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,50 +30,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct CandleEvent;
 struct Candle_CandleObject;
 struct FireSource;
-struct Micosmo_SensorToolkit_Sensor;
-struct UnityEngine_Animator;
-struct UnityEngine_BoxCollider;
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_ParticleSystem;
+struct Player;
 
+#pragma pack(push, 1)
 struct Candle : ::pha::game::Equipment {
-    Il2CppArray<::pha::game::Candle_CandleObject*>* candleObjects;  // 0x170
-    ::pha::game::Micosmo_SensorToolkit_Sensor* sensor;  // 0x178
-    ::pha::unity::GameObject* flameLight;  // 0x180
-    ::pha::game::UnityEngine_BoxCollider* boxCollider;  // 0x188
-    ::pha::game::UnityEngine_Animator* anim;  // 0x190
-    ::pha::game::UnityEngine_ParticleSystem* igniteParticles;  // 0x198
-    ::pha::unity::GameObject* truckObject;  // 0x1a0
-    ::pha::unity::GameObject* heldObject;  // 0x1a8
-    ::pha::unity::GameObject* worldObject;  // 0x1b0
-    ::pha::unity::Transform* truckIgniteSpot;  // 0x1b8
-    ::pha::unity::Transform* heldIgniteSpot;  // 0x1c0
-    ::pha::unity::Transform* worldIgniteSpot;  // 0x1c8
-    ::pha::unity::Color candleEmissionColor;  // 0x1d0
-    float lighterDurationDrain;  // 0x1e0
-    float candleDuration;  // 0x1e4
-    bool litAtStart;  // 0x1e8
-    bool canLight;  // 0x1e9
-    bool canBeLitByGhost;  // 0x1ea
-    uint8_t _pad_0x1eb[0x1];
-    float maxDuration;  // 0x1ec
-    ::pha::game::UnityEngine_Events_UnityEvent* OnLit;  // 0x1f0
-    ::pha::game::UnityEngine_Events_UnityEvent* OnExtinguished;  // 0x1f8
-    ::pha::game::CandleEvent* OnPlayerLit;  // 0x200
-    ::pha::unity::LayerMask mask;  // 0x208
+    ::pha::game::Candle_CandleObject* candleObjects;  // 0x3d8
+    Il2CppObject* sensor;  // 0x3e0
+    Il2CppObject* flameLight;  // 0x3e8
+    Il2CppObject* boxCollider;  // 0x3f0
+    Il2CppObject* anim;  // 0x3f8
+    Il2CppObject* igniteParticles;  // 0x400
+    Il2CppObject* truckObject;  // 0x408
+    Il2CppObject* heldObject;  // 0x410
+    Il2CppObject* worldObject;  // 0x418
+    Il2CppObject* truckIgniteSpot;  // 0x420
+    Il2CppObject* heldIgniteSpot;  // 0x428
+    Il2CppObject* worldIgniteSpot;  // 0x430
+    Il2CppObject* handleRigidbody;  // 0x438
+    Il2CppObject* lanterBodyRigidbody;  // 0x440
+    float transitionEnteringUseRotation;  // 0x448
+    float transitionExitingUseRotation;  // 0x44c
+    float OnGrabXRotation;  // 0x450
+    float OnEquipXRotation;  // 0x454
+    Il2CppObject* candleEmissionColor;  // 0x458
+    uint8_t _pad_0x460[0x8];
+    float lighterDurationDrain;  // 0x468
+    float candleDuration;  // 0x46c
+    bool litAtStart;  // 0x470
+    bool field_471;  // 0x471
+    bool field_472;  // 0x472
+    uint8_t _pad_0x473[0x1];
+    float field_474;  // 0x474
+    Il2CppObject* field_478;  // 0x478
+    Il2CppObject* field_480;  // 0x480
+    Il2CppObject* field_488;  // 0x488
+    ::pha::game::Player* field_490;  // 0x490
+    ::pha::game::Equipment* field_498;  // 0x498
+    Il2CppObject* field_4a0;  // 0x4a0
+    uint8_t _pad_0x4a8[0x8];
+    Il2CppObject* field_4b0;  // 0x4b0
+    uint8_t _pad_0x4b8[0x10];
+    Il2CppObject* field_4c8;  // 0x4c8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Candle");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void GrabNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -81,36 +91,15 @@ struct Candle : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    void OnInventorySwitch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwitch", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void SetupChecks() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupChecks", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SecondaryUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUse", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -123,57 +112,71 @@ struct Candle : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
+    void OnDropNetworked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDropNetworked", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void PlaceInSocketNetworked(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocketNetworked", 1);
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndOfAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndOfAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEquipAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEquipAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnHoldEquipment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoldEquipment", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SecondaryUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LightCandle(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LightCandle", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void LightCandle() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LightCandle", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PutDown(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PutDown", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Extinguish() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Extinguish", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* VelocityCheck() {
-        static const il2cpp::Method method = StaticClass().GetMethod("VelocityCheck", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void PlayerDetected(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayerDetected", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void LostPlayerDetection(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LostPlayerDetection", 2);
+    void UseAnimationNetwork(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationNetwork", 2);
         if (!method) {
             return;
         }
@@ -186,32 +189,97 @@ struct Candle : ::pha::game::Equipment {
         }
         return method.Invoke<::pha::game::FireSource*>(this);
     }
-    uint8_t _tail_0x20c[0x4];
+    void FreezeLantern(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreezeLantern", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnsureFlameObjectsState(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureFlameObjectsState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PutDown(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PutDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void VFXAnimationEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VFXAnimationEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Extinguish() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Extinguish", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlaceInSocketNetworked(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocketNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Candle, candleObjects) == 0x170, "Candle.candleObjects");
-static_assert(offsetof(Candle, sensor) == 0x178, "Candle.sensor");
-static_assert(offsetof(Candle, flameLight) == 0x180, "Candle.flameLight");
-static_assert(offsetof(Candle, boxCollider) == 0x188, "Candle.boxCollider");
-static_assert(offsetof(Candle, anim) == 0x190, "Candle.anim");
-static_assert(offsetof(Candle, igniteParticles) == 0x198, "Candle.igniteParticles");
-static_assert(offsetof(Candle, truckObject) == 0x1a0, "Candle.truckObject");
-static_assert(offsetof(Candle, heldObject) == 0x1a8, "Candle.heldObject");
-static_assert(offsetof(Candle, worldObject) == 0x1b0, "Candle.worldObject");
-static_assert(offsetof(Candle, truckIgniteSpot) == 0x1b8, "Candle.truckIgniteSpot");
-static_assert(offsetof(Candle, heldIgniteSpot) == 0x1c0, "Candle.heldIgniteSpot");
-static_assert(offsetof(Candle, worldIgniteSpot) == 0x1c8, "Candle.worldIgniteSpot");
-static_assert(offsetof(Candle, candleEmissionColor) == 0x1d0, "Candle.candleEmissionColor");
-static_assert(offsetof(Candle, lighterDurationDrain) == 0x1e0, "Candle.lighterDurationDrain");
-static_assert(offsetof(Candle, candleDuration) == 0x1e4, "Candle.candleDuration");
-static_assert(offsetof(Candle, litAtStart) == 0x1e8, "Candle.litAtStart");
-static_assert(offsetof(Candle, canLight) == 0x1e9, "Candle.canLight");
-static_assert(offsetof(Candle, canBeLitByGhost) == 0x1ea, "Candle.canBeLitByGhost");
-static_assert(offsetof(Candle, maxDuration) == 0x1ec, "Candle.maxDuration");
-static_assert(offsetof(Candle, OnLit) == 0x1f0, "Candle.OnLit");
-static_assert(offsetof(Candle, OnExtinguished) == 0x1f8, "Candle.OnExtinguished");
-static_assert(offsetof(Candle, OnPlayerLit) == 0x200, "Candle.OnPlayerLit");
-static_assert(offsetof(Candle, mask) == 0x208, "Candle.mask");
-static_assert(sizeof(Candle) == 0x210, "sizeof(Candle)");
+static_assert(offsetof(Candle, candleObjects) == 0x3d8, "Candle.candleObjects");
+static_assert(offsetof(Candle, sensor) == 0x3e0, "Candle.sensor");
+static_assert(offsetof(Candle, flameLight) == 0x3e8, "Candle.flameLight");
+static_assert(offsetof(Candle, boxCollider) == 0x3f0, "Candle.boxCollider");
+static_assert(offsetof(Candle, anim) == 0x3f8, "Candle.anim");
+static_assert(offsetof(Candle, igniteParticles) == 0x400, "Candle.igniteParticles");
+static_assert(offsetof(Candle, truckObject) == 0x408, "Candle.truckObject");
+static_assert(offsetof(Candle, heldObject) == 0x410, "Candle.heldObject");
+static_assert(offsetof(Candle, worldObject) == 0x418, "Candle.worldObject");
+static_assert(offsetof(Candle, truckIgniteSpot) == 0x420, "Candle.truckIgniteSpot");
+static_assert(offsetof(Candle, heldIgniteSpot) == 0x428, "Candle.heldIgniteSpot");
+static_assert(offsetof(Candle, worldIgniteSpot) == 0x430, "Candle.worldIgniteSpot");
+static_assert(offsetof(Candle, handleRigidbody) == 0x438, "Candle.handleRigidbody");
+static_assert(offsetof(Candle, lanterBodyRigidbody) == 0x440, "Candle.lanterBodyRigidbody");
+static_assert(offsetof(Candle, transitionEnteringUseRotation) == 0x448, "Candle.transitionEnteringUseRotation");
+static_assert(offsetof(Candle, transitionExitingUseRotation) == 0x44c, "Candle.transitionExitingUseRotation");
+static_assert(offsetof(Candle, OnGrabXRotation) == 0x450, "Candle.OnGrabXRotation");
+static_assert(offsetof(Candle, OnEquipXRotation) == 0x454, "Candle.OnEquipXRotation");
+static_assert(offsetof(Candle, candleEmissionColor) == 0x458, "Candle.candleEmissionColor");
+static_assert(offsetof(Candle, lighterDurationDrain) == 0x468, "Candle.lighterDurationDrain");
+static_assert(offsetof(Candle, candleDuration) == 0x46c, "Candle.candleDuration");
+static_assert(offsetof(Candle, litAtStart) == 0x470, "Candle.litAtStart");
+static_assert(offsetof(Candle, field_471) == 0x471, "Candle.field_471");
+static_assert(offsetof(Candle, field_472) == 0x472, "Candle.field_472");
+static_assert(offsetof(Candle, field_474) == 0x474, "Candle.field_474");
+static_assert(offsetof(Candle, field_478) == 0x478, "Candle.field_478");
+static_assert(offsetof(Candle, field_480) == 0x480, "Candle.field_480");
+static_assert(offsetof(Candle, field_488) == 0x488, "Candle.field_488");
+static_assert(offsetof(Candle, field_490) == 0x490, "Candle.field_490");
+static_assert(offsetof(Candle, field_498) == 0x498, "Candle.field_498");
+static_assert(offsetof(Candle, field_4a0) == 0x4a0, "Candle.field_4a0");
+static_assert(offsetof(Candle, field_4b0) == 0x4b0, "Candle.field_4b0");
+static_assert(offsetof(Candle, field_4c8) == 0x4c8, "Candle.field_4c8");
 
 }  // namespace pha::game

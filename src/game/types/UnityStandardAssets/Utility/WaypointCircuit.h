@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/WaypointCircuit/u__d29__d37__d2a__d39__d3b__d2e__d1c__d22__d30_.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,29 +30,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityStandardAssets_Utility_WaypointCircuit_WaypointList;
+struct WaypointCircuit_WaypointList;
 
-struct alignas(8) UnityStandardAssets_Utility_WaypointCircuit : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityStandardAssets_Utility_WaypointCircuit_WaypointList* waypointList;  // 0x20
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_WaypointCircuit : ::pha::unity::MonoBehaviour {
+    ::pha::game::WaypointCircuit_WaypointList* waypointList;  // 0x20
     bool smoothRoute;  // 0x28
     uint8_t _pad_0x29[0x3];
     int32_t numPoints;  // 0x2c
-    Il2CppArray<::pha::unity::Vector3*>* points;  // 0x30
-    Il2CppArray<float>* distances;  // 0x38
-    float editorVisualisationSubsteps;  // 0x40
-    float _Length_k__BackingField;  // 0x44
-    int32_t p0n;  // 0x48
-    int32_t p1n;  // 0x4c
-    int32_t p2n;  // 0x50
-    int32_t p3n;  // 0x54
-    float i;  // 0x58
-    ::pha::unity::Vector3 P0;  // 0x5c
-    ::pha::unity::Vector3 P1;  // 0x68
-    ::pha::unity::Vector3 P2;  // 0x74
-    ::pha::unity::Vector3 P3;  // 0x80
-    uint8_t _tail_0x8c[0x4];
+    Il2CppObject* points;  // 0x30
+    float distances;  // 0x38
+    uint8_t _pad_0x3c[0x4];
+    float field_40;  // 0x40
+    float field_44;  // 0x44
+    int32_t field_48;  // 0x48
+    int32_t field_4c;  // 0x4c
+    int32_t field_50;  // 0x50
+    int32_t field_54;  // 0x54
+    float field_58;  // 0x58
+    Il2CppObject* field_5c;  // 0x5c
+    uint8_t _pad_0x64[0x4];
+    Il2CppObject* field_68;  // 0x68
+    uint8_t _pad_0x70[0x4];
+    Il2CppObject* field_74;  // 0x74
+    uint8_t _pad_0x7c[0x4];
+    Il2CppObject* field_80;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.WaypointCircuit");
+        return klass;
+    }
+    ::pha::game::WaypointCircuit_u__d29__d37__d2a__d39__d3b__d2e__d1c__d22__d30_ GetRoutePoint(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRoutePoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::WaypointCircuit_u__d29__d37__d2a__d39__d3b__d2e__d1c__d22__d30_>(this, a0);
+    }
+    float get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Waypoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Waypoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetRoutePosition(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRoutePosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmos", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_WaypointCircuit) == 0x90, "sizeof(UnityStandardAssets_Utility_WaypointCircuit)");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, waypointList) == 0x20, "UnityStandardAssets_Utility_WaypointCircuit.waypointList");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, smoothRoute) == 0x28, "UnityStandardAssets_Utility_WaypointCircuit.smoothRoute");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, numPoints) == 0x2c, "UnityStandardAssets_Utility_WaypointCircuit.numPoints");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, points) == 0x30, "UnityStandardAssets_Utility_WaypointCircuit.points");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, distances) == 0x38, "UnityStandardAssets_Utility_WaypointCircuit.distances");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, field_40) == 0x40, "UnityStandardAssets_Utility_WaypointCircuit.field_40");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, field_44) == 0x44, "UnityStandardAssets_Utility_WaypointCircuit.field_44");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, field_48) == 0x48, "UnityStandardAssets_Utility_WaypointCircuit.field_48");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, field_4c) == 0x4c, "UnityStandardAssets_Utility_WaypointCircuit.field_4c");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, field_50) == 0x50, "UnityStandardAssets_Utility_WaypointCircuit.field_50");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, field_54) == 0x54, "UnityStandardAssets_Utility_WaypointCircuit.field_54");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, field_58) == 0x58, "UnityStandardAssets_Utility_WaypointCircuit.field_58");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, field_5c) == 0x5c, "UnityStandardAssets_Utility_WaypointCircuit.field_5c");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, field_68) == 0x68, "UnityStandardAssets_Utility_WaypointCircuit.field_68");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, field_74) == 0x74, "UnityStandardAssets_Utility_WaypointCircuit.field_74");
+static_assert(offsetof(UnityStandardAssets_Utility_WaypointCircuit, field_80) == 0x80, "UnityStandardAssets_Utility_WaypointCircuit.field_80");
 
 }  // namespace pha::game

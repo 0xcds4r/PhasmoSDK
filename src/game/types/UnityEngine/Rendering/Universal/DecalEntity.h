@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_Universal_DecalEntity {
     int32_t index;  // 0x0
     int32_t version;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalEntity");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalEntity) == 0x8, "sizeof(UnityEngine_Rendering_Universal_DecalEntity)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntity, index) == 0x0, "UnityEngine_Rendering_Universal_DecalEntity.index");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntity, version) == 0x4, "UnityEngine_Rendering_Universal_DecalEntity.version");
 
 }  // namespace pha::game

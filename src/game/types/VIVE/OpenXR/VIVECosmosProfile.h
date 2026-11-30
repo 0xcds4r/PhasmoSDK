@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_VIVECosmosProfile : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_VIVECosmosProfile : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.VIVECosmosProfile");
+        return klass;
+    }
+    void RegisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterActionMapsWithRuntime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterActionMapsWithRuntime", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_VIVECosmosProfile) == 0x50, "sizeof(VIVE_OpenXR_VIVECosmosProfile)");
+
 
 }  // namespace pha::game

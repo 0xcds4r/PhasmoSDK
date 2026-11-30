@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,11 +32,11 @@ using il2cpp::Il2CppString;
 
 struct LevelValues_GameEquipmentLoadout;
 
+#pragma pack(push, 1)
 struct Difficulty : ::pha::game::UnityEngine_ScriptableObject {
-    int32_t difficulty;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* nameKey;  // 0x20
-    ::pha::il2cpp::Il2CppString* descriptionKey;  // 0x28
+    Il2CppObject* difficulty;  // 0x18
+    Il2CppString* nameKey;  // 0x20
+    Il2CppString* descriptionKey;  // 0x28
     int32_t requiredLevel;  // 0x30
     int32_t sanityPillRestorationAmount;  // 0x34
     int32_t startingSanity;  // 0x38
@@ -46,44 +47,50 @@ struct Difficulty : ::pha::game::UnityEngine_ScriptableObject {
     uint8_t _pad_0x46[0x2];
     float playerSpeed;  // 0x48
     int32_t evidenceGiven;  // 0x4c
-    int32_t changingFavouriteRoom;  // 0x50
-    int32_t interactionAmount;  // 0x54
-    int32_t eventFrequency;  // 0x58
-    int32_t huntDuration;  // 0x5c
+    ::pha::game::Difficulty_ValueType changingFavouriteRoom;  // 0x50
+    ::pha::game::Difficulty_ValueType interactionAmount;  // 0x54
+    ::pha::game::Difficulty_ValueType eventFrequency;  // 0x58
+    ::pha::game::Difficulty_ValueType huntDuration;  // 0x5c
     int32_t gracePeriod;  // 0x60
     float fingerprintChance;  // 0x64
     int32_t fingerprintDuration;  // 0x68
     bool friendlyGhost;  // 0x6c
     uint8_t _pad_0x6d[0x3];
-    int32_t killsExtendHuntDuration;  // 0x70
-    int32_t roamingFrequency;  // 0x74
+    ::pha::game::Difficulty_ValueType killsExtendHuntDuration;  // 0x70
+    ::pha::game::Difficulty_ValueType roamingFrequency;  // 0x74
     float ghostSpeed;  // 0x78
-    int32_t setupTime;  // 0x7c
-    int32_t selectedWeather;  // 0x80
-    int32_t amountOfDoorsOpen;  // 0x84
-    int32_t amountOfHidingPlaces;  // 0x88
-    bool sanityMonitor;  // 0x8c
-    bool activityMonitor;  // 0x8d
-    bool fuseBoxVisibleOnMap;  // 0x8e
-    uint8_t _pad_0x8f[0x1];
-    int32_t fuseBoxStartPower;  // 0x90
-    int32_t cursedPossessionsQuantity;  // 0x94
-    Il2CppArray<::pha::game::CursedItemType*>* chosenCursedItems;  // 0x98
-    float overrideMultiplier;  // 0xa0
-    int32_t actualWeather;  // 0xa4
-    Il2CppArray<::pha::game::CursedItemType*>* actualCursedItems;  // 0xa8
-    Il2CppArray<::pha::game::LevelValues_GameEquipmentLoadout*>* itemTiers;  // 0xb0
-    ::pha::il2cpp::Il2CppString* mapName;  // 0xb8
+    Il2CppObject* ghostTypeOverride;  // 0x7c
+    int32_t setupTime() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x80, sizeof(value)); return value; }
+    ::pha::game::Difficulty_WeatherValueType selectedWeather;  // 0x84
+    ::pha::game::Difficulty_ValueType amountOfDoorsOpen;  // 0x88
+    ::pha::game::Difficulty_ValueType amountOfHidingPlaces;  // 0x8c
+    bool sanityMonitor;  // 0x90
+    bool activityMonitor;  // 0x91
+    bool fuseBoxVisibleOnMap;  // 0x92
+    uint8_t _pad_0x93[0x1];
+    ::pha::game::Difficulty_FuseBoxValueType fuseBoxStartPower;  // 0x94
+    int32_t cursedPossessionsQuantity;  // 0x98
+    uint8_t _pad_0x9c[0x4];
+    ::pha::game::u__d3b__d35__d30__d26__d38__d1f__d2d__d2e__d1e_ chosenCursedItems;  // 0xa0
+    uint8_t _pad_0xa4[0x4];
+    float overrideMultiplier;  // 0xa8
+    ::pha::game::Difficulty_WeatherValueType actualWeather;  // 0xac
+    ::pha::game::u__d3b__d35__d30__d26__d38__d1f__d2d__d2e__d1e_ actualCursedItems;  // 0xb0
+    uint8_t _pad_0xb4[0x4];
+    ::pha::game::LevelValues_GameEquipmentLoadout* itemTiers;  // 0xb8
+    Il2CppString* mapName;  // 0xc0
+    Il2CppString* nameLocalisedOverrides;  // 0xc8
+    Il2CppString* descriptionLocalisedOverrides;  // 0xd0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Difficulty");
         return klass;
     }
-    void Init(::pha::game::LevelDifficulty a0, Il2CppString* a1, Il2CppString* a2, int32_t a3, int32_t a4, float a5, int32_t a6, bool a7, bool a8, float a9, int32_t a10, ::pha::game::Difficulty_ValueType a11, ::pha::game::Difficulty_ValueType a12, ::pha::game::Difficulty_ValueType a13, ::pha::game::Difficulty_ValueType a14, int32_t a15, float a16, int32_t a17, bool a18, ::pha::game::Difficulty_ValueType a19, ::pha::game::Difficulty_ValueType a20, float a21, int32_t a22, ::pha::game::Difficulty_WeatherValueType a23, ::pha::game::Difficulty_ValueType a24, ::pha::game::Difficulty_ValueType a25, bool a26, bool a27, bool a28, ::pha::game::Difficulty_FuseBoxValueType a29, int32_t a30, ::pha::game::CursedItemType a31, float a32, int32_t a33) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 34);
+    void Init(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, int32_t a3, int32_t a4, float a5, int32_t a6, bool a7, bool a8, float a9, int32_t a10, ::pha::game::Difficulty_ValueType a11, ::pha::game::Difficulty_ValueType a12, ::pha::game::Difficulty_ValueType a13, ::pha::game::Difficulty_ValueType a14, int32_t a15, float a16, int32_t a17, bool a18, ::pha::game::Difficulty_ValueType a19, ::pha::game::Difficulty_ValueType a20, float a21, Il2CppObject* a22, int32_t a23, ::pha::game::Difficulty_WeatherValueType a24, ::pha::game::Difficulty_ValueType a25, ::pha::game::Difficulty_ValueType a26, bool a27, bool a28, bool a29, ::pha::game::Difficulty_FuseBoxValueType a30, int32_t a31, Il2CppObject* a32, float a33, int32_t a34, Il2CppString* a35, Il2CppString* a36) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 37);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25, a26, a27, a28, a29, a30, a31, a32, a33);
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25, a26, a27, a28, a29, a30, a31, a32, a33, a34, a35, a36);
     }
     ::pha::game::Difficulty* Clone(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Clone", 1);
@@ -141,7 +148,22 @@ struct Difficulty : ::pha::game::UnityEngine_ScriptableObject {
         }
         return method.Invoke<bool>(this);
     }
+    Il2CppString* GetName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetDescription() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDescription", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Difficulty, difficulty) == 0x18, "Difficulty.difficulty");
 static_assert(offsetof(Difficulty, nameKey) == 0x20, "Difficulty.nameKey");
@@ -166,21 +188,22 @@ static_assert(offsetof(Difficulty, friendlyGhost) == 0x6c, "Difficulty.friendlyG
 static_assert(offsetof(Difficulty, killsExtendHuntDuration) == 0x70, "Difficulty.killsExtendHuntDuration");
 static_assert(offsetof(Difficulty, roamingFrequency) == 0x74, "Difficulty.roamingFrequency");
 static_assert(offsetof(Difficulty, ghostSpeed) == 0x78, "Difficulty.ghostSpeed");
-static_assert(offsetof(Difficulty, setupTime) == 0x7c, "Difficulty.setupTime");
-static_assert(offsetof(Difficulty, selectedWeather) == 0x80, "Difficulty.selectedWeather");
-static_assert(offsetof(Difficulty, amountOfDoorsOpen) == 0x84, "Difficulty.amountOfDoorsOpen");
-static_assert(offsetof(Difficulty, amountOfHidingPlaces) == 0x88, "Difficulty.amountOfHidingPlaces");
-static_assert(offsetof(Difficulty, sanityMonitor) == 0x8c, "Difficulty.sanityMonitor");
-static_assert(offsetof(Difficulty, activityMonitor) == 0x8d, "Difficulty.activityMonitor");
-static_assert(offsetof(Difficulty, fuseBoxVisibleOnMap) == 0x8e, "Difficulty.fuseBoxVisibleOnMap");
-static_assert(offsetof(Difficulty, fuseBoxStartPower) == 0x90, "Difficulty.fuseBoxStartPower");
-static_assert(offsetof(Difficulty, cursedPossessionsQuantity) == 0x94, "Difficulty.cursedPossessionsQuantity");
-static_assert(offsetof(Difficulty, chosenCursedItems) == 0x98, "Difficulty.chosenCursedItems");
-static_assert(offsetof(Difficulty, overrideMultiplier) == 0xa0, "Difficulty.overrideMultiplier");
-static_assert(offsetof(Difficulty, actualWeather) == 0xa4, "Difficulty.actualWeather");
-static_assert(offsetof(Difficulty, actualCursedItems) == 0xa8, "Difficulty.actualCursedItems");
-static_assert(offsetof(Difficulty, itemTiers) == 0xb0, "Difficulty.itemTiers");
-static_assert(offsetof(Difficulty, mapName) == 0xb8, "Difficulty.mapName");
-static_assert(sizeof(Difficulty) == 0xc0, "sizeof(Difficulty)");
+static_assert(offsetof(Difficulty, ghostTypeOverride) == 0x7c, "Difficulty.ghostTypeOverride");
+static_assert(offsetof(Difficulty, selectedWeather) == 0x84, "Difficulty.selectedWeather");
+static_assert(offsetof(Difficulty, amountOfDoorsOpen) == 0x88, "Difficulty.amountOfDoorsOpen");
+static_assert(offsetof(Difficulty, amountOfHidingPlaces) == 0x8c, "Difficulty.amountOfHidingPlaces");
+static_assert(offsetof(Difficulty, sanityMonitor) == 0x90, "Difficulty.sanityMonitor");
+static_assert(offsetof(Difficulty, activityMonitor) == 0x91, "Difficulty.activityMonitor");
+static_assert(offsetof(Difficulty, fuseBoxVisibleOnMap) == 0x92, "Difficulty.fuseBoxVisibleOnMap");
+static_assert(offsetof(Difficulty, fuseBoxStartPower) == 0x94, "Difficulty.fuseBoxStartPower");
+static_assert(offsetof(Difficulty, cursedPossessionsQuantity) == 0x98, "Difficulty.cursedPossessionsQuantity");
+static_assert(offsetof(Difficulty, chosenCursedItems) == 0xa0, "Difficulty.chosenCursedItems");
+static_assert(offsetof(Difficulty, overrideMultiplier) == 0xa8, "Difficulty.overrideMultiplier");
+static_assert(offsetof(Difficulty, actualWeather) == 0xac, "Difficulty.actualWeather");
+static_assert(offsetof(Difficulty, actualCursedItems) == 0xb0, "Difficulty.actualCursedItems");
+static_assert(offsetof(Difficulty, itemTiers) == 0xb8, "Difficulty.itemTiers");
+static_assert(offsetof(Difficulty, mapName) == 0xc0, "Difficulty.mapName");
+static_assert(offsetof(Difficulty, nameLocalisedOverrides) == 0xc8, "Difficulty.nameLocalisedOverrides");
+static_assert(offsetof(Difficulty, descriptionLocalisedOverrides) == 0xd0, "Difficulty.descriptionLocalisedOverrides");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,22 +29,34 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct LobbyManager;
-struct Photon_Realtime_RoomInfo;
-struct RoomInfoWithDetails;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct ServerListItem : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Button* joinServerButton;  // 0x20
-    ::pha::game::TMPro_TextMeshProUGUI* serverName;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_UI_Image*>* serverPopulation;  // 0x30
-    ::pha::game::UnityEngine_UI_Image* customDifficultyIcon;  // 0x38
-    ::pha::game::LobbyManager* lobbyManager;  // 0x40
-    ::pha::game::Photon_Realtime_RoomInfo* myRoomInfo;  // 0x48
+    Il2CppObject* joinServerButton;  // 0x20
+    Il2CppObject* serverName;  // 0x28
+    Il2CppObject* serverDifficulty;  // 0x30
+    Il2CppObject* serverPopulation;  // 0x38
+    Il2CppObject* customDifficultyIcon;  // 0x40
+    Il2CppObject* mapImage;  // 0x48
+    Il2CppObject* mapName;  // 0x50
+    Il2CppObject* defaultMapImage;  // 0x58
+    Il2CppObject* smallRandomMapImage;  // 0x60
+    Il2CppObject* mediumRandomMapImage;  // 0x68
+    Il2CppObject* largeRandomMapImage;  // 0x70
+    Il2CppObject* alanWakePuzzleProgressObject;  // 0x78
+    Il2CppObject* alanWakePuzzleProgressText;  // 0x80
+    ::pha::game::LobbyManager* lobbyManager;  // 0x88
+    Il2CppObject* myRoomInfo;  // 0x90
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ServerListItem");
         return klass;
+    }
+    void SetUI(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -52,35 +65,23 @@ struct ServerListItem : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void SetUI(::pha::game::RoomInfoWithDetails* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetUI", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TryJoinServer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryJoinServer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool IsCustomDifficulty() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsCustomDifficulty", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ServerListItem, joinServerButton) == 0x20, "ServerListItem.joinServerButton");
 static_assert(offsetof(ServerListItem, serverName) == 0x28, "ServerListItem.serverName");
-static_assert(offsetof(ServerListItem, serverPopulation) == 0x30, "ServerListItem.serverPopulation");
-static_assert(offsetof(ServerListItem, customDifficultyIcon) == 0x38, "ServerListItem.customDifficultyIcon");
-static_assert(offsetof(ServerListItem, lobbyManager) == 0x40, "ServerListItem.lobbyManager");
-static_assert(offsetof(ServerListItem, myRoomInfo) == 0x48, "ServerListItem.myRoomInfo");
-static_assert(sizeof(ServerListItem) == 0x50, "sizeof(ServerListItem)");
+static_assert(offsetof(ServerListItem, serverDifficulty) == 0x30, "ServerListItem.serverDifficulty");
+static_assert(offsetof(ServerListItem, serverPopulation) == 0x38, "ServerListItem.serverPopulation");
+static_assert(offsetof(ServerListItem, customDifficultyIcon) == 0x40, "ServerListItem.customDifficultyIcon");
+static_assert(offsetof(ServerListItem, mapImage) == 0x48, "ServerListItem.mapImage");
+static_assert(offsetof(ServerListItem, mapName) == 0x50, "ServerListItem.mapName");
+static_assert(offsetof(ServerListItem, defaultMapImage) == 0x58, "ServerListItem.defaultMapImage");
+static_assert(offsetof(ServerListItem, smallRandomMapImage) == 0x60, "ServerListItem.smallRandomMapImage");
+static_assert(offsetof(ServerListItem, mediumRandomMapImage) == 0x68, "ServerListItem.mediumRandomMapImage");
+static_assert(offsetof(ServerListItem, largeRandomMapImage) == 0x70, "ServerListItem.largeRandomMapImage");
+static_assert(offsetof(ServerListItem, alanWakePuzzleProgressObject) == 0x78, "ServerListItem.alanWakePuzzleProgressObject");
+static_assert(offsetof(ServerListItem, alanWakePuzzleProgressText) == 0x80, "ServerListItem.alanWakePuzzleProgressText");
+static_assert(offsetof(ServerListItem, lobbyManager) == 0x88, "ServerListItem.lobbyManager");
+static_assert(offsetof(ServerListItem, myRoomInfo) == 0x90, "ServerListItem.myRoomInfo");
 
 }  // namespace pha::game

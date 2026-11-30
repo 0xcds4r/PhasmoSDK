@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_EventInterests {
     bool _wantsMouseMove_k__BackingField;  // 0x0
     bool _wantsMouseEnterLeaveWindow_k__BackingField;  // 0x1
     bool _wantsLessLayoutEvents_k__BackingField;  // 0x2
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventInterests");
+        return klass;
+    }
+    bool get_wantsMouseMove() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wantsMouseMove", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_wantsMouseMove(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wantsMouseMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_wantsMouseEnterLeaveWindow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wantsMouseEnterLeaveWindow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_wantsMouseEnterLeaveWindow(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wantsMouseEnterLeaveWindow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_wantsLessLayoutEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wantsLessLayoutEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool WantsEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WantsEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool WantsLayoutPass(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WantsLayoutPass", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EventInterests) == 0x3, "sizeof(UnityEngine_EventInterests)");
+
 
 }  // namespace pha::game

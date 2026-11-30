@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_Tasks_ContinuationTaskFromTask : ::pha::game::System_Threading_Tasks_Task {
-    ::pha::game::System_Threading_Tasks_Task* m_antecedent;  // 0x50
+#pragma pack(push, 1)
+struct System_Threading_Tasks_ContinuationTaskFromTask : ::pha::game::System_Threading_Tasks_Task {
+    Il2CppObject* m_antecedent;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.ContinuationTaskFromTask");
+        return klass;
+    }
+    void InnerInvoke() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InnerInvoke", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_ContinuationTaskFromTask) == 0x58, "sizeof(System_Threading_Tasks_ContinuationTaskFromTask)");
+static_assert(offsetof(System_Threading_Tasks_ContinuationTaskFromTask, m_antecedent) == 0x50, "System_Threading_Tasks_ContinuationTaskFromTask.m_antecedent");
 
 }  // namespace pha::game

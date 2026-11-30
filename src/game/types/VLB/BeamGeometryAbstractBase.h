@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Mesh;
-struct UnityEngine_MeshFilter;
-struct UnityEngine_MeshRenderer;
-
-struct alignas(8) VLB_BeamGeometryAbstractBase : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_MeshRenderer* _meshRenderer_k__BackingField;  // 0x20
-    ::pha::game::UnityEngine_MeshFilter* _meshFilter_k__BackingField;  // 0x28
-    ::pha::game::UnityEngine_Mesh* _coneMesh_k__BackingField;  // 0x30
-    ::pha::unity::Matrix4x4 m_ColorGradientMatrix;  // 0x38
-    ::pha::game::UnityEngine_Material* m_CustomMaterial;  // 0x78
+#pragma pack(push, 1)
+struct VLB_BeamGeometryAbstractBase : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* m_ColorGradientMatrix;  // 0x38
+    uint8_t _pad_0x40[0x38];
+    Il2CppObject* m_CustomMaterial;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.BeamGeometryAbstractBase");
+        return klass;
+    }
+    Il2CppObject* get_meshRenderer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_meshRenderer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_meshFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_meshFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_coneMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_coneMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void DestroyBeamGeometryGameObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyBeamGeometryGameObject", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_BeamGeometryAbstractBase) == 0x80, "sizeof(VLB_BeamGeometryAbstractBase)");
+static_assert(offsetof(VLB_BeamGeometryAbstractBase, field_20) == 0x20, "VLB_BeamGeometryAbstractBase.field_20");
+static_assert(offsetof(VLB_BeamGeometryAbstractBase, field_28) == 0x28, "VLB_BeamGeometryAbstractBase.field_28");
+static_assert(offsetof(VLB_BeamGeometryAbstractBase, field_30) == 0x30, "VLB_BeamGeometryAbstractBase.field_30");
+static_assert(offsetof(VLB_BeamGeometryAbstractBase, m_ColorGradientMatrix) == 0x38, "VLB_BeamGeometryAbstractBase.m_ColorGradientMatrix");
+static_assert(offsetof(VLB_BeamGeometryAbstractBase, m_CustomMaterial) == 0x78, "VLB_BeamGeometryAbstractBase.m_CustomMaterial");
 
 }  // namespace pha::game

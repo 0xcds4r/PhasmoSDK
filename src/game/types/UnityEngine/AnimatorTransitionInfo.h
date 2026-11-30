@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AnimatorTransitionInfo : ::pha::il2cpp::Il2CppObject {
-    int32_t m_FullPath;  // 0x10
-    int32_t m_UserName;  // 0x14
-    int32_t m_Name;  // 0x18
-    bool m_HasFixedDuration;  // 0x1c
-    uint8_t _pad_0x1d[0x3];
-    float m_Duration;  // 0x20
-    float m_NormalizedTime;  // 0x24
-    bool m_AnyState;  // 0x28
-    uint8_t _pad_0x29[0x3];
-    int32_t m_TransitionType;  // 0x2c
+#pragma pack(push, 1)
+struct UnityEngine_AnimatorTransitionInfo {
+    int32_t m_FullPath;  // 0x0
+    int32_t m_UserName;  // 0x4
+    int32_t m_Name;  // 0x8
+    bool m_HasFixedDuration;  // 0xc
+    uint8_t _pad_0xd[0x3];
+    float m_Duration;  // 0x10
+    float m_NormalizedTime;  // 0x14
+    bool m_AnyState;  // 0x18
+    uint8_t _pad_0x19[0x3];
+    int32_t m_TransitionType;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AnimatorTransitionInfo");
+        return klass;
+    }
+    bool IsUserName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUserName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AnimatorTransitionInfo) == 0x30, "sizeof(UnityEngine_AnimatorTransitionInfo)");
+static_assert(offsetof(UnityEngine_AnimatorTransitionInfo, m_FullPath) == 0x0, "UnityEngine_AnimatorTransitionInfo.m_FullPath");
+static_assert(offsetof(UnityEngine_AnimatorTransitionInfo, m_UserName) == 0x4, "UnityEngine_AnimatorTransitionInfo.m_UserName");
+static_assert(offsetof(UnityEngine_AnimatorTransitionInfo, m_Name) == 0x8, "UnityEngine_AnimatorTransitionInfo.m_Name");
+static_assert(offsetof(UnityEngine_AnimatorTransitionInfo, m_HasFixedDuration) == 0xc, "UnityEngine_AnimatorTransitionInfo.m_HasFixedDuration");
+static_assert(offsetof(UnityEngine_AnimatorTransitionInfo, m_Duration) == 0x10, "UnityEngine_AnimatorTransitionInfo.m_Duration");
+static_assert(offsetof(UnityEngine_AnimatorTransitionInfo, m_NormalizedTime) == 0x14, "UnityEngine_AnimatorTransitionInfo.m_NormalizedTime");
+static_assert(offsetof(UnityEngine_AnimatorTransitionInfo, m_AnyState) == 0x18, "UnityEngine_AnimatorTransitionInfo.m_AnyState");
+static_assert(offsetof(UnityEngine_AnimatorTransitionInfo, m_TransitionType) == 0x1c, "UnityEngine_AnimatorTransitionInfo.m_TransitionType");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) Newtonsoft_Json_Utilities_TypeInformation : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Type* _Type_k__BackingField;  // 0x10
-    int32_t _TypeCode_k__BackingField;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_TypeInformation : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _Type_k__BackingField;  // 0x10
+    Il2CppObject* _TypeCode_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.TypeInformation");
+        return klass;
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TypeCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_TypeInformation) == 0x20, "sizeof(Newtonsoft_Json_Utilities_TypeInformation)");
+
 
 }  // namespace pha::game

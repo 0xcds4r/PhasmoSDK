@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,43 +30,226 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__ulong_;
-struct System_Collections_Generic_List_AdditionalLightsShadowCasterPass_ShadowResolutionRequest_;
-struct System_Collections_Generic_List_RectInt_;
-struct System_Collections_Generic_List_int_;
-struct UnityEngine_Rendering_ProfilingSampler;
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass_ShadowResolutionRequest;
-struct UnityEngine_Rendering_Universal_ShadowSliceData;
+struct AdditionalLightsShadowCasterPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    bool m_UseStructuredBuffer;  // 0xe0
-    uint8_t _pad_0xe1[0x3];
-    int32_t m_AdditionalLightsShadowmapID;  // 0xe4
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_AdditionalLightsShadowmapHandle;  // 0xe8
-    bool m_CreateEmptyShadowmap;  // 0xf0
-    uint8_t _pad_0xf1[0x7];
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_EmptyAdditionalLightShadowmapTexture;  // 0xf8
-    float m_MaxShadowDistanceSq;  // 0x100
-    float m_CascadeBorder;  // 0x104
-    Il2CppArray<::pha::game::UnityEngine_Rendering_Universal_ShadowSliceData*>* m_AdditionalLightsShadowSlices;  // 0x108
-    Il2CppArray<int32_t>* m_VisibleLightIndexToAdditionalLightIndex;  // 0x110
-    Il2CppArray<int32_t>* m_AdditionalLightIndexToVisibleLightIndex;  // 0x118
-    ::pha::game::System_Collections_Generic_List_int_* m_ShadowSliceToAdditionalLightIndex;  // 0x120
-    ::pha::game::System_Collections_Generic_List_int_* m_GlobalShadowSliceIndexToPerLightShadowSliceIndex;  // 0x128
-    Il2CppArray<::pha::unity::Vector4*>* m_AdditionalLightIndexToShadowParams;  // 0x130
-    Il2CppArray<::pha::unity::Matrix4x4*>* m_AdditionalLightShadowSliceIndexTo_WorldShadowMatrix;  // 0x138
-    ::pha::game::System_Collections_Generic_List_AdditionalLightsShadowCasterPass_ShadowResolutionRequest_* m_ShadowResolutionRequests;  // 0x140
-    Il2CppArray<float>* m_VisibleLightIndexToCameraSquareDistance;  // 0x148
-    Il2CppArray<::pha::game::UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass_ShadowResolutionRequest*>* m_SortedShadowResolutionRequests;  // 0x150
-    Il2CppArray<int32_t>* m_VisibleLightIndexToSortedShadowResolutionRequestsFirstSliceIndex;  // 0x158
-    ::pha::game::System_Collections_Generic_List_RectInt_* m_UnusedAtlasSquareAreas;  // 0x160
-    int32_t renderTargetWidth;  // 0x168
-    int32_t renderTargetHeight;  // 0x16c
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_ProfilingSetupSampler;  // 0x170
-    ::pha::game::System_Collections_Generic_Dictionary_int__ulong_* m_ShadowRequestsHashes;  // 0x178
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_AdditionalLightsShadowmapHandle;  // 0xb8
+    int32_t renderTargetWidth;  // 0xc0
+    int32_t renderTargetHeight;  // 0xc4
+    bool m_CreateEmptyShadowmap;  // 0xc8
+    bool m_SetKeywordForEmptyShadowmap;  // 0xc9
+    bool m_EmptyShadowmapNeedsClear;  // 0xca
+    bool m_IssuedMessageAboutShadowSlicesTooMany;  // 0xcb
+    bool m_IssuedMessageAboutShadowMapsRescale;  // 0xcc
+    bool m_IssuedMessageAboutShadowMapsTooBig;  // 0xcd
+    bool m_IssuedMessageAboutRemovedShadowSlices;  // 0xce
+    bool m_UseStructuredBuffer;  // 0xcf
+    float m_MaxShadowDistanceSq;  // 0xd0
+    float m_CascadeBorder;  // 0xd4
+    ::pha::game::AdditionalLightsShadowCasterPass_PassData* m_PassData;  // 0xd8
+    Il2CppObject* m_EmptyAdditionalLightShadowmapTexture;  // 0xe0
+    bool m_VisibleLightIndexToIsCastingShadows;  // 0xe8
+    uint8_t _pad_0xe9[0x7];
+    int16_t m_VisibleLightIndexToAdditionalLightIndex;  // 0xf0
+    uint8_t _pad_0xf2[0x6];
+    int16_t m_AdditionalLightIndexToVisibleLightIndex;  // 0xf8
+    uint8_t _pad_0xfa[0x6];
+    Il2CppObject* m_AdditionalLightIndexToShadowParams;  // 0x100
+    Il2CppObject* m_AdditionalLightShadowSliceIndexTo_WorldShadowMatrix;  // 0x108
+    Il2CppObject* m_AdditionalLightsShadowSlices;  // 0x110
+    Il2CppObject* m_GlobalShadowSliceIndexToPerLightShadowSliceIndex;  // 0x118
+    Il2CppObject* m_ShadowSliceToAdditionalLightIndex;  // 0x120
+    Il2CppObject* m_ShadowRequestsHashes;  // 0x128
+    Il2CppObject* m_ProfilingSetupSampler;  // 0x130
+    Il2CppObject* m_AdditionalLightShadowDescriptor;  // 0x138
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Internal.AdditionalLightsShadowCasterPass");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static float CalcGuardAngle(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcGuardAngle", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float GetPointLightShadowFrustumFovBiasInDegrees(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPointLightShadowFrustumFovBiasInDegrees", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    uint64_t ResolutionLog2ForHash(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolutionLog2ForHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this, a0);
+    }
+    uint64_t ComputeShadowRequestHash(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeShadowRequestHash", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this, a0, a1);
+    }
+    float GetLightTypeIdentifierForShadowParams(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLightTypeIdentifierForShadowParams", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    bool UsesBakedShadows(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UsesBakedShadows", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Setup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Setup(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void UpdateTextureDescriptorIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTextureDescriptorIfNeeded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool AnyAdditionalLightHasMixedShadows(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AnyAdditionalLightHasMixedShadows", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool SetupForEmptyRendering(bool a0, bool a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupForEmptyRendering", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void Configure(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Configure", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t GetShadowLightIndexFromLightIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShadowLightIndexFromLightIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void SetShadowParamsForEmptyShadowmap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetShadowParamsForEmptyShadowmap", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void RenderAdditionalShadowmapAtlas(Il2CppObject* a0, ::pha::game::AdditionalLightsShadowCasterPass_PassData* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderAdditionalShadowmapAtlas", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetupAdditionalLightsShadowReceiverConstants(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupAdditionalLightsShadowReceiverConstants", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void InitPassData(::pha::game::AdditionalLightsShadowCasterPass_PassData* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitPassData", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void InitRendererLists(Il2CppObject* a0, ::pha::game::AdditionalLightsShadowCasterPass_PassData* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitRendererLists", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* Render(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass) == 0x180, "sizeof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_AdditionalLightsShadowmapHandle) == 0xb8, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_AdditionalLightsShadowmapHandle");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, renderTargetWidth) == 0xc0, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.renderTargetWidth");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, renderTargetHeight) == 0xc4, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.renderTargetHeight");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_CreateEmptyShadowmap) == 0xc8, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_CreateEmptyShadowmap");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_SetKeywordForEmptyShadowmap) == 0xc9, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_SetKeywordForEmptyShadowmap");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_EmptyShadowmapNeedsClear) == 0xca, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_EmptyShadowmapNeedsClear");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_IssuedMessageAboutShadowSlicesTooMany) == 0xcb, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_IssuedMessageAboutShadowSlicesTooMany");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_IssuedMessageAboutShadowMapsRescale) == 0xcc, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_IssuedMessageAboutShadowMapsRescale");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_IssuedMessageAboutShadowMapsTooBig) == 0xcd, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_IssuedMessageAboutShadowMapsTooBig");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_IssuedMessageAboutRemovedShadowSlices) == 0xce, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_IssuedMessageAboutRemovedShadowSlices");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_UseStructuredBuffer) == 0xcf, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_UseStructuredBuffer");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_MaxShadowDistanceSq) == 0xd0, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_MaxShadowDistanceSq");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_CascadeBorder) == 0xd4, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_CascadeBorder");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_PassData) == 0xd8, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_PassData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_EmptyAdditionalLightShadowmapTexture) == 0xe0, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_EmptyAdditionalLightShadowmapTexture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_VisibleLightIndexToIsCastingShadows) == 0xe8, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_VisibleLightIndexToIsCastingShadows");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_VisibleLightIndexToAdditionalLightIndex) == 0xf0, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_VisibleLightIndexToAdditionalLightIndex");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_AdditionalLightIndexToVisibleLightIndex) == 0xf8, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_AdditionalLightIndexToVisibleLightIndex");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_AdditionalLightIndexToShadowParams) == 0x100, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_AdditionalLightIndexToShadowParams");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_AdditionalLightShadowSliceIndexTo_WorldShadowMatrix) == 0x108, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_AdditionalLightShadowSliceIndexTo_WorldShadowMatrix");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_AdditionalLightsShadowSlices) == 0x110, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_AdditionalLightsShadowSlices");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_GlobalShadowSliceIndexToPerLightShadowSliceIndex) == 0x118, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_GlobalShadowSliceIndexToPerLightShadowSliceIndex");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_ShadowSliceToAdditionalLightIndex) == 0x120, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_ShadowSliceToAdditionalLightIndex");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_ShadowRequestsHashes) == 0x128, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_ShadowRequestsHashes");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_ProfilingSetupSampler) == 0x130, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_ProfilingSetupSampler");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass, m_AdditionalLightShadowDescriptor) == 0x138, "UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass.m_AdditionalLightShadowDescriptor");
 
 }  // namespace pha::game

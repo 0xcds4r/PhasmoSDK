@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_InteropServices_ComCompatibleVersionAttribute : ::pha::game::System_Attribute {
+#pragma pack(push, 1)
+struct System_Runtime_InteropServices_ComCompatibleVersionAttribute : ::pha::game::System_Attribute {
     int32_t _major;  // 0x10
     int32_t _minor;  // 0x14
     int32_t _build;  // 0x18
     int32_t _revision;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.InteropServices.ComCompatibleVersionAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_InteropServices_ComCompatibleVersionAttribute) == 0x20, "sizeof(System_Runtime_InteropServices_ComCompatibleVersionAttribute)");
+static_assert(offsetof(System_Runtime_InteropServices_ComCompatibleVersionAttribute, _major) == 0x10, "System_Runtime_InteropServices_ComCompatibleVersionAttribute._major");
+static_assert(offsetof(System_Runtime_InteropServices_ComCompatibleVersionAttribute, _minor) == 0x14, "System_Runtime_InteropServices_ComCompatibleVersionAttribute._minor");
+static_assert(offsetof(System_Runtime_InteropServices_ComCompatibleVersionAttribute, _build) == 0x18, "System_Runtime_InteropServices_ComCompatibleVersionAttribute._build");
+static_assert(offsetof(System_Runtime_InteropServices_ComCompatibleVersionAttribute, _revision) == 0x1c, "System_Runtime_InteropServices_ComCompatibleVersionAttribute._revision");
 
 }  // namespace pha::game

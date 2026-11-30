@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_SortingLayerRange {
     int16_t m_LowerBound;  // 0x0
     int16_t m_UpperBound;  // 0x2
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.SortingLayerRange");
+        return klass;
+    }
+    static Il2CppObject* get_all() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_all", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_SortingLayerRange) == 0x4, "sizeof(UnityEngine_Rendering_SortingLayerRange)");
+static_assert(offsetof(UnityEngine_Rendering_SortingLayerRange, m_LowerBound) == 0x0, "UnityEngine_Rendering_SortingLayerRange.m_LowerBound");
+static_assert(offsetof(UnityEngine_Rendering_SortingLayerRange, m_UpperBound) == 0x2, "UnityEngine_Rendering_SortingLayerRange.m_UpperBound");
 
 }  // namespace pha::game

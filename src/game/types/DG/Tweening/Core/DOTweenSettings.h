@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,47 +30,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Core_DOTweenSettings_ModulesSetup;
-struct DG_Tweening_Core_DOTweenSettings_SafeModeOptions;
+struct DOTweenSettings_ModulesSetup;
+struct DOTweenSettings_SafeModeOptions;
 
-struct alignas(8) DG_Tweening_Core_DOTweenSettings : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct DG_Tweening_Core_DOTweenSettings : ::pha::game::UnityEngine_ScriptableObject {
     bool useSafeMode;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::DG_Tweening_Core_DOTweenSettings_SafeModeOptions* safeModeOptions;  // 0x20
+    ::pha::game::DOTweenSettings_SafeModeOptions* safeModeOptions;  // 0x20
     float timeScale;  // 0x28
     float unscaledTimeScale;  // 0x2c
     bool useSmoothDeltaTime;  // 0x30
     uint8_t _pad_0x31[0x3];
     float maxSmoothUnscaledTime;  // 0x34
-    int32_t rewindCallbackMode;  // 0x38
-    bool showUnityEditorReport;  // 0x3c
-    uint8_t _pad_0x3d[0x3];
-    int32_t logBehaviour;  // 0x40
-    bool drawGizmos;  // 0x44
-    bool defaultRecyclable;  // 0x45
-    uint8_t _pad_0x46[0x2];
-    int32_t defaultAutoPlay;  // 0x48
-    int32_t defaultUpdateType;  // 0x4c
+    Il2CppObject* rewindCallbackMode;  // 0x38
+    bool showUnityEditorReport() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    Il2CppObject* logBehaviour;  // 0x40
+    bool drawGizmos() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    bool defaultRecyclable() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x45, sizeof(value)); return value; }
+    Il2CppObject* defaultAutoPlay;  // 0x48
+    Il2CppObject* defaultUpdateType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
     bool defaultTimeScaleIndependent;  // 0x50
     uint8_t _pad_0x51[0x3];
-    int32_t defaultEaseType;  // 0x54
-    float defaultEaseOvershootOrAmplitude;  // 0x58
+    Il2CppObject* defaultEaseType;  // 0x54
+    float defaultEaseOvershootOrAmplitude() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x58, sizeof(value)); return value; }
     float defaultEasePeriod;  // 0x5c
     bool defaultAutoKill;  // 0x60
     uint8_t _pad_0x61[0x3];
-    int32_t defaultLoopType;  // 0x64
-    bool debugMode;  // 0x68
-    bool debugStoreTargetId;  // 0x69
-    bool showPreviewPanel;  // 0x6a
-    uint8_t _pad_0x6b[0x1];
-    int32_t storeSettingsLocation;  // 0x6c
-    ::pha::game::DG_Tweening_Core_DOTweenSettings_ModulesSetup* modules;  // 0x70
+    Il2CppObject* defaultLoopType;  // 0x64
+    bool debugMode() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x68, sizeof(value)); return value; }
+    bool debugStoreTargetId() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x69, sizeof(value)); return value; }
+    bool showPreviewPanel() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x6a, sizeof(value)); return value; }
+    ::pha::game::DOTweenSettings_SettingsLocation storeSettingsLocation;  // 0x6c
+    ::pha::game::DOTweenSettings_ModulesSetup* modules;  // 0x70
     bool createASMDEF;  // 0x78
     bool showPlayingTweens;  // 0x79
     bool showPausedTweens;  // 0x7a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Core.DOTweenSettings");
+        return klass;
+    }
     uint8_t _tail_0x7b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Core_DOTweenSettings) == 0x80, "sizeof(DG_Tweening_Core_DOTweenSettings)");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, useSafeMode) == 0x18, "DG_Tweening_Core_DOTweenSettings.useSafeMode");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, safeModeOptions) == 0x20, "DG_Tweening_Core_DOTweenSettings.safeModeOptions");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, timeScale) == 0x28, "DG_Tweening_Core_DOTweenSettings.timeScale");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, unscaledTimeScale) == 0x2c, "DG_Tweening_Core_DOTweenSettings.unscaledTimeScale");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, useSmoothDeltaTime) == 0x30, "DG_Tweening_Core_DOTweenSettings.useSmoothDeltaTime");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, maxSmoothUnscaledTime) == 0x34, "DG_Tweening_Core_DOTweenSettings.maxSmoothUnscaledTime");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, rewindCallbackMode) == 0x38, "DG_Tweening_Core_DOTweenSettings.rewindCallbackMode");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, logBehaviour) == 0x40, "DG_Tweening_Core_DOTweenSettings.logBehaviour");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, defaultAutoPlay) == 0x48, "DG_Tweening_Core_DOTweenSettings.defaultAutoPlay");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, defaultTimeScaleIndependent) == 0x50, "DG_Tweening_Core_DOTweenSettings.defaultTimeScaleIndependent");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, defaultEaseType) == 0x54, "DG_Tweening_Core_DOTweenSettings.defaultEaseType");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, defaultEasePeriod) == 0x5c, "DG_Tweening_Core_DOTweenSettings.defaultEasePeriod");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, defaultAutoKill) == 0x60, "DG_Tweening_Core_DOTweenSettings.defaultAutoKill");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, defaultLoopType) == 0x64, "DG_Tweening_Core_DOTweenSettings.defaultLoopType");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, storeSettingsLocation) == 0x6c, "DG_Tweening_Core_DOTweenSettings.storeSettingsLocation");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, modules) == 0x70, "DG_Tweening_Core_DOTweenSettings.modules");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, createASMDEF) == 0x78, "DG_Tweening_Core_DOTweenSettings.createASMDEF");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, showPlayingTweens) == 0x79, "DG_Tweening_Core_DOTweenSettings.showPlayingTweens");
+static_assert(offsetof(DG_Tweening_Core_DOTweenSettings, showPausedTweens) == 0x7a, "DG_Tweening_Core_DOTweenSettings.showPausedTweens");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputBindingComposite_float_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Composites_AxisComposite : ::pha::game::UnityEngine_InputSystem_InputBindingComposite_float_ {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Composites_AxisComposite : ::pha::il2cpp::Il2CppObject {
     int32_t negative;  // 0x10
     int32_t positive;  // 0x14
     float minValue;  // 0x18
     float maxValue;  // 0x1c
-    int32_t whichSideWins;  // 0x20
+    ::pha::game::AxisComposite_WhichSideWins whichSideWins;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Composites.AxisComposite");
+        return klass;
+    }
+    float get_midPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_midPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float ReadValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float EvaluateMagnitude(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateMagnitude", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Composites_AxisComposite) == 0x28, "sizeof(UnityEngine_InputSystem_Composites_AxisComposite)");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_AxisComposite, negative) == 0x10, "UnityEngine_InputSystem_Composites_AxisComposite.negative");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_AxisComposite, positive) == 0x14, "UnityEngine_InputSystem_Composites_AxisComposite.positive");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_AxisComposite, minValue) == 0x18, "UnityEngine_InputSystem_Composites_AxisComposite.minValue");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_AxisComposite, maxValue) == 0x1c, "UnityEngine_InputSystem_Composites_AxisComposite.maxValue");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_AxisComposite, whichSideWins) == 0x20, "UnityEngine_InputSystem_Composites_AxisComposite.whichSideWins");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Concurrent_ConcurrentDictionary_uint__TaskCompletionSource_Reply__;
-struct Unity_Services_Core_Scheduler_Internal_IActionScheduler;
-struct Unity_Services_Wire_Internal_Configuration;
-
-struct alignas(8) Unity_Services_Wire_Internal_CommandManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Concurrent_ConcurrentDictionary_uint__TaskCompletionSource_Reply__* m_Commands;  // 0x10
-    ::pha::game::Unity_Services_Wire_Internal_Configuration* Config;  // 0x18
-    ::pha::game::Unity_Services_Core_Scheduler_Internal_IActionScheduler* m_ActionScheduler;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Internal_CommandManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Commands;  // 0x10
+    Il2CppObject* Config;  // 0x18
+    Il2CppObject* m_ActionScheduler;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Internal.CommandManager");
+        return klass;
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterCommand(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* WaitForCommandAsync(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForCommandAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnDisconnect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCommandReplyReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCommandReplyReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CentrifugeErrorToException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CentrifugeErrorToException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Internal_CommandManager) == 0x28, "sizeof(Unity_Services_Wire_Internal_CommandManager)");
+static_assert(offsetof(Unity_Services_Wire_Internal_CommandManager, m_Commands) == 0x10, "Unity_Services_Wire_Internal_CommandManager.m_Commands");
+static_assert(offsetof(Unity_Services_Wire_Internal_CommandManager, Config) == 0x18, "Unity_Services_Wire_Internal_CommandManager.Config");
+static_assert(offsetof(Unity_Services_Wire_Internal_CommandManager, m_ActionScheduler) == 0x20, "Unity_Services_Wire_Internal_CommandManager.m_ActionScheduler");
 
 }  // namespace pha::game

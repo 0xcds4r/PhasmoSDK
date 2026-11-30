@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudSave_Internal_Apis_Data_IDataApiClient;
-struct Unity_Services_CloudSave_Internal_IAuthentication;
-struct Unity_Services_Core_Configuration_Internal_ICloudProjectId;
-
-struct alignas(8) Unity_Services_CloudSave_Internal_CustomDataApiClient : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Core_Configuration_Internal_ICloudProjectId* m_CloudProjectId;  // 0x10
-    ::pha::game::Unity_Services_CloudSave_Internal_Apis_Data_IDataApiClient* m_DataClient;  // 0x18
-    ::pha::game::Unity_Services_CloudSave_Internal_IAuthentication* m_Authentication;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_CustomDataApiClient : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_CloudProjectId;  // 0x10
+    Il2CppObject* m_DataClient;  // 0x18
+    Il2CppObject* m_Authentication;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.CustomDataApiClient");
+        return klass;
+    }
+    Il2CppObject* LoadAsync(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void ValidateRequiredDependencies() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateRequiredDependencies", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_CustomDataApiClient) == 0x28, "sizeof(Unity_Services_CloudSave_Internal_CustomDataApiClient)");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_CustomDataApiClient, m_CloudProjectId) == 0x10, "Unity_Services_CloudSave_Internal_CustomDataApiClient.m_CloudProjectId");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_CustomDataApiClient, m_DataClient) == 0x18, "Unity_Services_CloudSave_Internal_CustomDataApiClient.m_DataClient");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_CustomDataApiClient, m_Authentication) == 0x20, "Unity_Services_CloudSave_Internal_CustomDataApiClient.m_Authentication");
 
 }  // namespace pha::game

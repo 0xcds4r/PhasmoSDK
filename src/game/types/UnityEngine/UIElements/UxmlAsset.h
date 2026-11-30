@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) UnityEngine_UIElements_UxmlAsset : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_FullTypeName;  // 0x10
-    int32_t m_Id;  // 0x18
-    int32_t m_OrderInDocument;  // 0x1c
-    int32_t m_ParentId;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Collections_Generic_List_string_* m_Properties;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UxmlAsset : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_FullTypeName;  // 0x10
+    Il2CppObject* m_XmlNamespace;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    int32_t m_Id;  // 0x28
+    int32_t m_OrderInDocument;  // 0x2c
+    int32_t m_ParentId;  // 0x30
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* m_NamespaceDefinitions;  // 0x38
+    Il2CppObject* m_Properties;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UxmlAsset");
+        return klass;
+    }
+    Il2CppString* get_fullTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fullTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_id(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_id", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_orderInDocument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_orderInDocument", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_parentId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parentId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_parentId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parentId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryGetAttributeValue(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetAttributeValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void SetAttribute(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAttribute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetOrAddProperty(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOrAddProperty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UxmlAsset) == 0x30, "sizeof(UnityEngine_UIElements_UxmlAsset)");
+static_assert(offsetof(UnityEngine_UIElements_UxmlAsset, m_FullTypeName) == 0x10, "UnityEngine_UIElements_UxmlAsset.m_FullTypeName");
+static_assert(offsetof(UnityEngine_UIElements_UxmlAsset, m_XmlNamespace) == 0x18, "UnityEngine_UIElements_UxmlAsset.m_XmlNamespace");
+static_assert(offsetof(UnityEngine_UIElements_UxmlAsset, m_Id) == 0x28, "UnityEngine_UIElements_UxmlAsset.m_Id");
+static_assert(offsetof(UnityEngine_UIElements_UxmlAsset, m_OrderInDocument) == 0x2c, "UnityEngine_UIElements_UxmlAsset.m_OrderInDocument");
+static_assert(offsetof(UnityEngine_UIElements_UxmlAsset, m_ParentId) == 0x30, "UnityEngine_UIElements_UxmlAsset.m_ParentId");
+static_assert(offsetof(UnityEngine_UIElements_UxmlAsset, m_NamespaceDefinitions) == 0x38, "UnityEngine_UIElements_UxmlAsset.m_NamespaceDefinitions");
+static_assert(offsetof(UnityEngine_UIElements_UxmlAsset, m_Properties) == 0x40, "UnityEngine_UIElements_UxmlAsset.m_Properties");
 
 }  // namespace pha::game

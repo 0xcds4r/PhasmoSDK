@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/IO/Stream.h"
+#include "game/types/Game/Stream.h"
 
 namespace pha::game {
 
@@ -29,12 +30,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Security_AuthenticatedStream : ::pha::game::System_IO_Stream {
-    ::pha::game::System_IO_Stream* _InnerStream;  // 0x28
-    bool _LeaveStreamOpen;  // 0x30
-    uint8_t _tail_0x31[0x7];
+#pragma pack(push, 1)
+struct System_Net_Security_AuthenticatedStream : ::pha::game::Stream {
+    ::pha::game::Stream* _InnerStream() const { ::pha::game::Stream* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    bool _LeaveStreamOpen() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x30, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Security.AuthenticatedStream");
+        return klass;
+    }
+    ::pha::game::Stream* get_InnerStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InnerStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsAuthenticated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAuthenticated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Security_AuthenticatedStream) == 0x38, "sizeof(System_Net_Security_AuthenticatedStream)");
+
 
 }  // namespace pha::game

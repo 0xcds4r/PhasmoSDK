@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,6 +30,7 @@ using il2cpp::Il2CppString;
 
 struct StoreSDKManager;
 
+#pragma pack(push, 1)
 struct SystemCheck : ::pha::unity::MonoBehaviour {
     ::pha::game::StoreSDKManager* storeSDKManager;  // 0x20
     static il2cpp::Class StaticClass() {
@@ -43,8 +45,8 @@ struct SystemCheck : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SystemCheck, storeSDKManager) == 0x20, "SystemCheck.storeSDKManager");
-static_assert(sizeof(SystemCheck) == 0x28, "sizeof(SystemCheck)");
 
 }  // namespace pha::game

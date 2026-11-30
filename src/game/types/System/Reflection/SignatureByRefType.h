@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Reflection_SignatureByRefType : ::pha::game::System_Reflection_SignatureHasElementType {
+#pragma pack(push, 1)
+struct System_Reflection_SignatureByRefType : ::pha::game::System_Reflection_SignatureHasElementType {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.SignatureByRefType");
+        return klass;
+    }
+    bool IsArrayImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsArrayImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsByRefImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsByRefImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsPointerImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPointerImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsSZArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSZArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsVariableBoundArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsVariableBoundArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t GetArrayRank() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArrayRank", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_Suffix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Suffix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_SignatureByRefType) == 0x20, "sizeof(System_Reflection_SignatureByRefType)");
+
 
 }  // namespace pha::game

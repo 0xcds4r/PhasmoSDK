@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_PlayerAccounts_PlayerAccountsErrorResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Error;  // 0x10
-    ::pha::il2cpp::Il2CppString* Description;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerAccounts_PlayerAccountsErrorResponse : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Error;  // 0x10
+    Il2CppString* Description;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerAccounts.PlayerAccountsErrorResponse");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_PlayerAccountsErrorResponse) == 0x20, "sizeof(Unity_Services_Authentication_PlayerAccounts_PlayerAccountsErrorResponse)");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_PlayerAccountsErrorResponse, Error) == 0x10, "Unity_Services_Authentication_PlayerAccounts_PlayerAccountsErrorResponse.Error");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_PlayerAccountsErrorResponse, Description) == 0x18, "Unity_Services_Authentication_PlayerAccounts_PlayerAccountsErrorResponse.Description");
 
 }  // namespace pha::game

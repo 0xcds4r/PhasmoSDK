@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,107 +29,43 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct AreYouSure;
+struct CameraFocusUI;
 struct Difficulty;
+struct ErrorManager;
 struct LobbyController;
 struct Map;
-struct MenuInteractionState;
 
+#pragma pack(push, 1)
 struct ConnectToServer : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* connectingTextObj;  // 0x20
-    Il2CppArray<::pha::unity::GameObject*>* disableConnecting;  // 0x28
-    ::pha::unity::GameObject* quitButton;  // 0x30
-    ::pha::unity::GameObject* goOnlineButton;  // 0x38
-    ::pha::game::Map* trainingMap;  // 0x40
-    ::pha::game::AreYouSure* areYouSure;  // 0x48
-    ::pha::game::LobbyController* lobbyController;  // 0x50
-    ::pha::game::Difficulty* trainingDifficulty;  // 0x58
-    ::pha::game::MenuInteractionState* menuInteractions;  // 0x60
+    ::pha::game::CameraFocusUI* field_20;  // 0x20
+    Il2CppObject* connectingTextObj;  // 0x28
+    Il2CppObject* disableConnecting;  // 0x30
+    Il2CppObject* quitButton;  // 0x38
+    Il2CppObject* goOnlineButton;  // 0x40
+    ::pha::game::Map* trainingMap;  // 0x48
+    ::pha::game::AreYouSure* areYouSure;  // 0x50
+    ::pha::game::LobbyController* lobbyController;  // 0x58
+    ::pha::game::ErrorManager* field_60;  // 0x60
+    ::pha::game::Difficulty* trainingDifficulty;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    bool field_88;  // 0x88
+    bool field_89;  // 0x89
+    bool field_8a;  // 0x8a
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ConnectToServer");
         return klass;
     }
-    static ::pha::game::ConnectToServer* GetStatic__instance() {
-        return StaticClass().GetStaticField<::pha::game::ConnectToServer*>("_instance");
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void TurnMenuObjects(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnMenuObjects", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SavePlayerPositions() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SavePlayerPositions", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SingleplayerButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SingleplayerButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void MultiplayerButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MultiplayerButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TrainingButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TrainingButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OpenOptions() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenOptions", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void QuitButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("QuitButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void GoOnlineButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GoOnlineButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ProceedToMultiplayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ProceedToMultiplayer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StartTraining() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartTraining", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -141,54 +78,89 @@ struct ConnectToServer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void TurnMenuObjects(::pha::game::MenuInteractionState_InstigatorType a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnMenuObjects", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void JoinedLobby() {
-        static const il2cpp::Method method = StaticClass().GetMethod("JoinedLobby", 0);
+    void QuitButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("QuitButton", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* WaitForVivoxConnection() {
-        static const il2cpp::Method method = StaticClass().GetMethod("WaitForVivoxConnection", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void CreatedTrainingRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreatedTrainingRoom", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* LoadTrainingRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadTrainingRoom", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void Disconnected() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Disconnected", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    ::pha::game::MenuInteractionState* get_MenuInteractions() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_MenuInteractions", 0);
+    void StartTraining() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartTraining", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<::pha::game::MenuInteractionState*>(this);
+        method.Invoke<void>(this);
+    }
+    void CheckInitialShow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckInitialShow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnableMenuDecor(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableMenuDecor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HideError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HideError", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenOptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenOptions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TrainingButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrainingButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMenuDecorEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMenuDecorEnabled", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     static ::pha::game::ConnectToServer* get_Instance() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
@@ -197,17 +169,53 @@ struct ConnectToServer : ::pha::unity::MonoBehaviour {
         }
         return method.InvokeStatic<::pha::game::ConnectToServer*>();
     }
+    void SingleplayerButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SingleplayerButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GoOnlineButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GoOnlineButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MultiplayerButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MultiplayerButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ShowError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShowError", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x8b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(ConnectToServer, connectingTextObj) == 0x20, "ConnectToServer.connectingTextObj");
-static_assert(offsetof(ConnectToServer, disableConnecting) == 0x28, "ConnectToServer.disableConnecting");
-static_assert(offsetof(ConnectToServer, quitButton) == 0x30, "ConnectToServer.quitButton");
-static_assert(offsetof(ConnectToServer, goOnlineButton) == 0x38, "ConnectToServer.goOnlineButton");
-static_assert(offsetof(ConnectToServer, trainingMap) == 0x40, "ConnectToServer.trainingMap");
-static_assert(offsetof(ConnectToServer, areYouSure) == 0x48, "ConnectToServer.areYouSure");
-static_assert(offsetof(ConnectToServer, lobbyController) == 0x50, "ConnectToServer.lobbyController");
-static_assert(offsetof(ConnectToServer, trainingDifficulty) == 0x58, "ConnectToServer.trainingDifficulty");
-static_assert(offsetof(ConnectToServer, menuInteractions) == 0x60, "ConnectToServer.menuInteractions");
-static_assert(sizeof(ConnectToServer) == 0x68, "sizeof(ConnectToServer)");
+static_assert(offsetof(ConnectToServer, field_20) == 0x20, "ConnectToServer.field_20");
+static_assert(offsetof(ConnectToServer, connectingTextObj) == 0x28, "ConnectToServer.connectingTextObj");
+static_assert(offsetof(ConnectToServer, disableConnecting) == 0x30, "ConnectToServer.disableConnecting");
+static_assert(offsetof(ConnectToServer, quitButton) == 0x38, "ConnectToServer.quitButton");
+static_assert(offsetof(ConnectToServer, goOnlineButton) == 0x40, "ConnectToServer.goOnlineButton");
+static_assert(offsetof(ConnectToServer, trainingMap) == 0x48, "ConnectToServer.trainingMap");
+static_assert(offsetof(ConnectToServer, areYouSure) == 0x50, "ConnectToServer.areYouSure");
+static_assert(offsetof(ConnectToServer, lobbyController) == 0x58, "ConnectToServer.lobbyController");
+static_assert(offsetof(ConnectToServer, field_60) == 0x60, "ConnectToServer.field_60");
+static_assert(offsetof(ConnectToServer, trainingDifficulty) == 0x68, "ConnectToServer.trainingDifficulty");
+static_assert(offsetof(ConnectToServer, field_70) == 0x70, "ConnectToServer.field_70");
+static_assert(offsetof(ConnectToServer, field_78) == 0x78, "ConnectToServer.field_78");
+static_assert(offsetof(ConnectToServer, field_80) == 0x80, "ConnectToServer.field_80");
+static_assert(offsetof(ConnectToServer, field_88) == 0x88, "ConnectToServer.field_88");
+static_assert(offsetof(ConnectToServer, field_89) == 0x89, "ConnectToServer.field_89");
+static_assert(offsetof(ConnectToServer, field_8a) == 0x8a, "ConnectToServer.field_8a");
 
 }  // namespace pha::game

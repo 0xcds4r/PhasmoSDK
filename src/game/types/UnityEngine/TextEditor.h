@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,42 +28,320 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_GUIContent;
-struct UnityEngine_GUIStyle;
-struct UnityEngine_TouchScreenKeyboard;
-
-struct alignas(8) UnityEngine_TextEditor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_TouchScreenKeyboard* keyboardOnScreen;  // 0x10
-    int32_t controlID;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_GUIStyle* style;  // 0x20
-    bool multiline;  // 0x28
-    bool hasHorizontalCursorPos;  // 0x29
-    bool isPasswordField;  // 0x2a
-    bool m_HasFocus;  // 0x2b
-    ::pha::unity::Vector2 scrollOffset;  // 0x2c
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_GUIContent* m_Content;  // 0x38
-    ::pha::unity::Rect m_Position;  // 0x40
-    int32_t m_CursorIndex;  // 0x50
-    int32_t m_SelectIndex;  // 0x54
-    bool m_RevealCursor;  // 0x58
-    uint8_t _pad_0x59[0x3];
-    ::pha::unity::Vector2 graphicalCursorPos;  // 0x5c
-    ::pha::unity::Vector2 graphicalSelectCursorPos;  // 0x64
-    bool m_MouseDragSelectsWholeWords;  // 0x6c
-    uint8_t _pad_0x6d[0x3];
-    int32_t m_DblClickInitPos;  // 0x70
-    uint8_t m_DblClickSnap;  // 0x74
-    bool m_bJustSelected;  // 0x75
-    uint8_t _pad_0x76[0x2];
-    int32_t m_iAltCursorPos;  // 0x78
-    uint8_t _pad_0x7c[0x4];
-    ::pha::il2cpp::Il2CppString* oldText;  // 0x80
-    int32_t oldPos;  // 0x88
-    int32_t oldSelectPos;  // 0x8c
+#pragma pack(push, 1)
+struct UnityEngine_TextEditor : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Content;  // 0x10
+    Il2CppObject* m_TextSelecting;  // 0x18
+    Il2CppObject* m_TextEditing;  // 0x20
+    Il2CppObject* m_TextHandle;  // 0x28
+    Il2CppObject* keyboardOnScreen;  // 0x30
+    int32_t controlID;  // 0x38
+    uint8_t _pad_0x3c[0x4];
+    Il2CppObject* style;  // 0x40
+    bool hasHorizontalCursorPos;  // 0x48
+    bool isPasswordField;  // 0x49
+    uint8_t _pad_0x4a[0x2];
+    Il2CppObject* scrollOffset;  // 0x4c
+    bool focus;  // 0x54
+    uint8_t _pad_0x55[0x3];
+    Il2CppString* m_TextWithWhitespace;  // 0x58
+    uint8_t _pad_0x60[0x10];
+    Il2CppObject* graphicalCursorPos;  // 0x70
+    Il2CppObject* lastCursorPos;  // 0x78
+    Il2CppObject* previousContentSize;  // 0x80
+    Il2CppString* oldText;  // 0x88
+    int32_t oldPos;  // 0x90
+    int32_t oldSelectPos;  // 0x94
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextEditor");
+        return klass;
+    }
+    void set_isMultiline(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isMultiline", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_showCursor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showCursor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_m_HasFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_m_HasFocus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_m_HasFocus(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_m_HasFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_textWithWhitespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textWithWhitespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_textWithWhitespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textWithWhitespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_cursorIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_selectIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void OnTextChangedHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTextChangedHandle", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnContentTextChangedHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnContentTextChangedHandle", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnLostFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLostFocus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool HandleKeyEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleKeyEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ReplaceSelection(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplaceSelection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Insert(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveCursorToPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveCursorToPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveCursorToPosition_Internal(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveCursorToPosition_Internal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SelectToPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectToPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetLocalCursorPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalCursorPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void MouseDragSelectsWholeWords(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MouseDragSelectsWholeWords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DblClickSnap(::pha::game::TextEditor_DblClickSnapping a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DblClickSnap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SelectCurrentWord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectCurrentWord", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SelectCurrentParagraph() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectCurrentParagraph", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateScrollOffsetIfNeeded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateScrollOffsetIfNeeded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateTextHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTextHandle", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateScrollOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateScrollOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DrawCursor(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawCursor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SaveBackup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveBackup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Copy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Paste() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Paste", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void DetectFocusChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetectFocusChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDetectFocusChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDetectFocusChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCursorIndexChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCursorIndexChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSelectIndexChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectIndexChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextEditor) == 0x90, "sizeof(UnityEngine_TextEditor)");
+static_assert(offsetof(UnityEngine_TextEditor, m_Content) == 0x10, "UnityEngine_TextEditor.m_Content");
+static_assert(offsetof(UnityEngine_TextEditor, m_TextSelecting) == 0x18, "UnityEngine_TextEditor.m_TextSelecting");
+static_assert(offsetof(UnityEngine_TextEditor, m_TextEditing) == 0x20, "UnityEngine_TextEditor.m_TextEditing");
+static_assert(offsetof(UnityEngine_TextEditor, m_TextHandle) == 0x28, "UnityEngine_TextEditor.m_TextHandle");
+static_assert(offsetof(UnityEngine_TextEditor, keyboardOnScreen) == 0x30, "UnityEngine_TextEditor.keyboardOnScreen");
+static_assert(offsetof(UnityEngine_TextEditor, controlID) == 0x38, "UnityEngine_TextEditor.controlID");
+static_assert(offsetof(UnityEngine_TextEditor, style) == 0x40, "UnityEngine_TextEditor.style");
+static_assert(offsetof(UnityEngine_TextEditor, hasHorizontalCursorPos) == 0x48, "UnityEngine_TextEditor.hasHorizontalCursorPos");
+static_assert(offsetof(UnityEngine_TextEditor, isPasswordField) == 0x49, "UnityEngine_TextEditor.isPasswordField");
+static_assert(offsetof(UnityEngine_TextEditor, scrollOffset) == 0x4c, "UnityEngine_TextEditor.scrollOffset");
+static_assert(offsetof(UnityEngine_TextEditor, focus) == 0x54, "UnityEngine_TextEditor.focus");
+static_assert(offsetof(UnityEngine_TextEditor, m_TextWithWhitespace) == 0x58, "UnityEngine_TextEditor.m_TextWithWhitespace");
+static_assert(offsetof(UnityEngine_TextEditor, graphicalCursorPos) == 0x70, "UnityEngine_TextEditor.graphicalCursorPos");
+static_assert(offsetof(UnityEngine_TextEditor, lastCursorPos) == 0x78, "UnityEngine_TextEditor.lastCursorPos");
+static_assert(offsetof(UnityEngine_TextEditor, previousContentSize) == 0x80, "UnityEngine_TextEditor.previousContentSize");
+static_assert(offsetof(UnityEngine_TextEditor, oldText) == 0x88, "UnityEngine_TextEditor.oldText");
+static_assert(offsetof(UnityEngine_TextEditor, oldPos) == 0x90, "UnityEngine_TextEditor.oldPos");
+static_assert(offsetof(UnityEngine_TextEditor, oldSelectPos) == 0x94, "UnityEngine_TextEditor.oldSelectPos");
 
 }  // namespace pha::game

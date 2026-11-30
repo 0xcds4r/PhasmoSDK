@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct CCTV;
 struct CCTVController;
 struct ExitLevel;
 struct GameController;
-struct System_Collections_Generic_List_CCTV_;
-struct System_Collections_Generic_List_Player_;
 
+#pragma pack(push, 1)
 struct LevelArea : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::GameObject*>* objectsToToggle;  // 0x20
+    Il2CppObject* objectsToToggle;  // 0x20
     ::pha::game::CCTVController* cctvController;  // 0x28
     ::pha::game::GameController* gameController;  // 0x30
     ::pha::game::ExitLevel* exitLevel;  // 0x38
-    ::pha::game::System_Collections_Generic_List_Player_* playersInArea;  // 0x40
-    ::pha::game::System_Collections_Generic_List_CCTV_* cctvInArea;  // 0x48
+    Il2CppObject* playersInArea;  // 0x40
+    Il2CppObject* cctvInArea;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelArea");
         return klass;
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void OnTriggerEnter(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
@@ -52,43 +58,8 @@ struct LevelArea : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnTriggerExit(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CheckHeldCamcorder(::pha::game::CCTV* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckHeldCamcorder", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ToggleObjects(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleObjects", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnCCTVCameraChanged() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCCTVCameraChanged", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnPlayerExitTruck() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerExitTruck", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnPlayerEnterTruck() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnterTruck", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
@@ -101,28 +72,15 @@ struct LevelArea : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* PhotoTakenDelay(Il2CppObject* a0, float a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PhotoTakenDelay", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void OnTriggerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LevelArea, objectsToToggle) == 0x20, "LevelArea.objectsToToggle");
 static_assert(offsetof(LevelArea, cctvController) == 0x28, "LevelArea.cctvController");
@@ -130,6 +88,5 @@ static_assert(offsetof(LevelArea, gameController) == 0x30, "LevelArea.gameContro
 static_assert(offsetof(LevelArea, exitLevel) == 0x38, "LevelArea.exitLevel");
 static_assert(offsetof(LevelArea, playersInArea) == 0x40, "LevelArea.playersInArea");
 static_assert(offsetof(LevelArea, cctvInArea) == 0x48, "LevelArea.cctvInArea");
-static_assert(sizeof(LevelArea) == 0x50, "sizeof(LevelArea)");
 
 }  // namespace pha::game

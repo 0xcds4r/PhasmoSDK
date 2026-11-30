@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,6 +22,7 @@
 #include "unity/Types.h"
 
 #include "game/types/System/Globalization/Calendar.h"
+#include "game/types/UmAlQuraCalendar/DateMapping.h"
 
 namespace pha::game {
 
@@ -29,9 +31,211 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_UmAlQuraCalendar : ::pha::game::System_Globalization_Calendar {
+#pragma pack(push, 1)
+struct System_Globalization_UmAlQuraCalendar : ::pha::game::System_Globalization_Calendar {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.UmAlQuraCalendar");
+        return klass;
+    }
+    static ::pha::game::UmAlQuraCalendar_DateMapping InitDateMapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitDateMapping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UmAlQuraCalendar_DateMapping>();
+    }
+    Il2CppObject* get_MinSupportedDateTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MinSupportedDateTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_MaxSupportedDateTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxSupportedDateTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_BaseCalendarID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseCalendarID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static void ConvertHijriToGregorian(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertHijriToGregorian", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static int64_t GetAbsoluteDateUmAlQura(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAbsoluteDateUmAlQura", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1, a2);
+    }
+    static void CheckTicksRange(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckTicksRange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void CheckEraRange(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckEraRange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void CheckYearRange(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckYearRange", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CheckYearMonthRange(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckYearMonthRange", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ConvertGregorianToHijri(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertGregorianToHijri", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    int32_t GetDatePart(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDatePart", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetDayOfMonth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDayOfMonth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetDayOfWeek(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDayOfWeek", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetDaysInMonth(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDaysInMonth", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    static int32_t RealGetDaysInYear(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RealGetDaysInYear", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    int32_t GetDaysInYear(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDaysInYear", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetEra(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEra", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t get_Eras() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Eras", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetMonth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMonth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetMonthsInYear(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMonthsInYear", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetYear(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetYear", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool IsLeapYear(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLeapYear", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* ToDateTime(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDateTime", 8);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    int32_t get_TwoDigitYearMax() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TwoDigitYearMax", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_TwoDigitYearMax(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TwoDigitYearMax", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t ToFourDigitYear(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToFourDigitYear", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_UmAlQuraCalendar) == 0x20, "sizeof(System_Globalization_UmAlQuraCalendar)");
+
 
 }  // namespace pha::game

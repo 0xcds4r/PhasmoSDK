@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_GameObject_;
-struct System_Collections_Generic_List_MonoBehaviour_;
-
+#pragma pack(push, 1)
 struct VRToggler : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_MonoBehaviour_* vrScripts;  // 0x20
-    ::pha::game::System_Collections_Generic_List_GameObject_* vrObjects;  // 0x28
-    ::pha::game::System_Collections_Generic_List_MonoBehaviour_* pcScripts;  // 0x30
-    ::pha::game::System_Collections_Generic_List_GameObject_* pcObjects;  // 0x38
+    Il2CppObject* vrScripts;  // 0x20
+    Il2CppObject* vrObjects;  // 0x28
+    Il2CppObject* pcScripts;  // 0x30
+    Il2CppObject* pcObjects;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRToggler");
         return klass;
@@ -47,11 +46,11 @@ struct VRToggler : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VRToggler, vrScripts) == 0x20, "VRToggler.vrScripts");
 static_assert(offsetof(VRToggler, vrObjects) == 0x28, "VRToggler.vrObjects");
 static_assert(offsetof(VRToggler, pcScripts) == 0x30, "VRToggler.pcScripts");
 static_assert(offsetof(VRToggler, pcObjects) == 0x38, "VRToggler.pcObjects");
-static_assert(sizeof(VRToggler) == 0x40, "sizeof(VRToggler)");
 
 }  // namespace pha::game

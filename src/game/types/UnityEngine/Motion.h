@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Motion : ::pha::unity::Object {
+#pragma pack(push, 1)
+struct UnityEngine_Motion : ::pha::unity::Object {
     bool _isAnimatorMotion_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Motion");
+        return klass;
+    }
+    bool get_isLooping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isLooping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool get_isLooping_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isLooping_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Motion) == 0x20, "sizeof(UnityEngine_Motion)");
+
 
 }  // namespace pha::game

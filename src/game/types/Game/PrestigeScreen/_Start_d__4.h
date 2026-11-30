@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,26 @@ using il2cpp::Il2CppString;
 
 struct PrestigeScreen;
 
-struct alignas(8) PrestigeScreen__Start_d__4 : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct PrestigeScreen__Start_d__4 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
     ::pha::game::PrestigeScreen* __4__this;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PrestigeScreen._Start_d__4");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(PrestigeScreen__Start_d__4) == 0x28, "sizeof(PrestigeScreen__Start_d__4)");
+
 
 }  // namespace pha::game

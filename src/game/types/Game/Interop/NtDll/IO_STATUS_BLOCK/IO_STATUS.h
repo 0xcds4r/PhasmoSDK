@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Interop_NtDll_IO_STATUS_BLOCK_IO_STATUS {
     uint32_t Status;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    intptr_t Pointer;  // 0x8
+    Il2CppObject* Pointer() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.NtDll.IO_STATUS_BLOCK.IO_STATUS");
+        return klass;
+    }
+    uint8_t _tail_0x4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_NtDll_IO_STATUS_BLOCK_IO_STATUS) == 0x10, "sizeof(Interop_NtDll_IO_STATUS_BLOCK_IO_STATUS)");
+static_assert(offsetof(Interop_NtDll_IO_STATUS_BLOCK_IO_STATUS, Status) == 0x0, "Interop_NtDll_IO_STATUS_BLOCK_IO_STATUS.Status");
 
 }  // namespace pha::game

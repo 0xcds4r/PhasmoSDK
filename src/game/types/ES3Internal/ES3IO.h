@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,143 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ES3Internal_ES3IO : ::pha::il2cpp::Il2CppObject {
-};
+struct ES3Settings;
 
-static_assert(sizeof(ES3Internal_ES3IO) == 0x10, "sizeof(ES3Internal_ES3IO)");
+#pragma pack(push, 1)
+struct ES3Internal_ES3IO : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.ES3IO");
+        return klass;
+    }
+    static Il2CppObject* GetTimestamp(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTimestamp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* GetExtension(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void DeleteFile(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteFile", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool FileExists(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FileExists", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void MoveFile(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveFile", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CopyFile(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFile", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void MoveDirectory(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveDirectory", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CreateDirectory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDirectory", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool DirectoryExists(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DirectoryExists", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* GetDirectoryPath(Il2CppString* a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDirectoryPath", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static bool UsesForwardSlash(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UsesForwardSlash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* CombinePathAndFilename(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombinePathAndFilename", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* GetDirectories(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDirectories", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static void DeleteDirectory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteDirectory", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* GetFiles(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFiles", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static uint8_t ReadAllBytes(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAllBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static void WriteAllBytes(Il2CppString* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAllBytes", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CommitBackup(::pha::game::ES3Settings* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CommitBackup", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

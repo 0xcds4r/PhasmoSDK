@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/CompilerServices/AsyncTaskMethodBuilder.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_CompilerServices_AsyncValueTaskMethodBuilder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_CompilerServices_AsyncTaskMethodBuilder _methodBuilder;  // 0x10
-    bool _haveResult;  // 0x28
-    bool _useBuilder;  // 0x29
-    uint8_t _tail_0x2a[0x6];
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_AsyncValueTaskMethodBuilder {
+    Il2CppObject* _methodBuilder;  // 0x0
+    uint8_t _pad_0x8[0x10];
+    bool _haveResult;  // 0x18
+    bool _useBuilder;  // 0x19
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder");
+        return klass;
+    }
+    uint8_t _tail_0x1a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_AsyncValueTaskMethodBuilder) == 0x30, "sizeof(System_Runtime_CompilerServices_AsyncValueTaskMethodBuilder)");
+static_assert(offsetof(System_Runtime_CompilerServices_AsyncValueTaskMethodBuilder, _methodBuilder) == 0x0, "System_Runtime_CompilerServices_AsyncValueTaskMethodBuilder._methodBuilder");
+static_assert(offsetof(System_Runtime_CompilerServices_AsyncValueTaskMethodBuilder, _haveResult) == 0x18, "System_Runtime_CompilerServices_AsyncValueTaskMethodBuilder._haveResult");
+static_assert(offsetof(System_Runtime_CompilerServices_AsyncValueTaskMethodBuilder, _useBuilder) == 0x19, "System_Runtime_CompilerServices_AsyncValueTaskMethodBuilder._useBuilder");
 
 }  // namespace pha::game

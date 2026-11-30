@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/DualShock/LowLevel/DualShockHIDOutputReport/_unknown1_e__FixedBuffer.h"
-#include "game/types/UnityEngine/InputSystem/DualShock/LowLevel/DualShockHIDOutputReport/_unknown2_e__FixedBuffer.h"
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputDeviceCommand.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,22 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputDeviceCommand baseCommand;  // 0x10
-    uint8_t reportId;  // 0x18
-    uint8_t flags;  // 0x19
-    uint8_t _pad_0x1a[0x6];
-    ::pha::game::UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport__unknown1_e__FixedBuffer unknown1;  // 0x20
-    uint8_t highFrequencyMotorSpeed;  // 0x21
-    uint8_t lowFrequencyMotorSpeed;  // 0x22
-    uint8_t redColor;  // 0x23
-    uint8_t greenColor;  // 0x24
-    uint8_t blueColor;  // 0x25
-    uint8_t _pad_0x26[0x2];
-    ::pha::game::UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport__unknown2_e__FixedBuffer unknown2;  // 0x28
-    uint8_t _tail_0x29[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport {
+    Il2CppObject* baseCommand;  // 0x0
+    uint8_t reportId;  // 0x8
+    uint8_t flags;  // 0x9
+    Il2CppObject* unknown1;  // 0xa
+    uint8_t highFrequencyMotorSpeed() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    uint8_t lowFrequencyMotorSpeed() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xd, sizeof(value)); return value; }
+    uint8_t redColor() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xe, sizeof(value)); return value; }
+    uint8_t greenColor() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xf, sizeof(value)); return value; }
+    uint8_t blueColor() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x10, sizeof(value)); return value; }
+    Il2CppObject* unknown2() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x11, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.DualShock.LowLevel.DualShockHIDOutputReport");
+        return klass;
+    }
+    static Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_typeStatic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_typeStatic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetMotorSpeeds(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMotorSpeeds", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Create(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    uint8_t _tail_0x12[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport) == 0x30, "sizeof(UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport)");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport, baseCommand) == 0x0, "UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport.baseCommand");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport, reportId) == 0x8, "UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport.reportId");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport, flags) == 0x9, "UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport.flags");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport, unknown1) == 0xa, "UnityEngine_InputSystem_DualShock_LowLevel_DualShockHIDOutputReport.unknown1");
 
 }  // namespace pha::game

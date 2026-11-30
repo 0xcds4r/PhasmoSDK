@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,163 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_CharacterJoint : ::pha::game::UnityEngine_Joint {
+#pragma pack(push, 1)
+struct UnityEngine_CharacterJoint : ::pha::game::UnityEngine_Joint {
+    Il2CppObject* targetRotation;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* targetAngularVelocity;  // 0x28
+    uint8_t _pad_0x30[0x4];
+    Il2CppObject* rotationDrive;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.CharacterJoint");
+        return klass;
+    }
+    Il2CppObject* get_swingAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_swingAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_swingAxis(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_swingAxis", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_lowTwistLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lowTwistLimit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lowTwistLimit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lowTwistLimit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_highTwistLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highTwistLimit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_highTwistLimit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_highTwistLimit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_swing1Limit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_swing1Limit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_swing1Limit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_swing1Limit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_swing2Limit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_swing2Limit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_swing2Limit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_swing2Limit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void get_swingAxis_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_swingAxis_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_swingAxis_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_swingAxis_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_lowTwistLimit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lowTwistLimit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_lowTwistLimit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lowTwistLimit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_highTwistLimit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highTwistLimit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_highTwistLimit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_highTwistLimit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_swing1Limit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_swing1Limit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_swing1Limit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_swing1Limit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_swing2Limit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_swing2Limit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_swing2Limit_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_swing2Limit_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_CharacterJoint) == 0x18, "sizeof(UnityEngine_CharacterJoint)");
+static_assert(offsetof(UnityEngine_CharacterJoint, targetRotation) == 0x18, "UnityEngine_CharacterJoint.targetRotation");
+static_assert(offsetof(UnityEngine_CharacterJoint, targetAngularVelocity) == 0x28, "UnityEngine_CharacterJoint.targetAngularVelocity");
+static_assert(offsetof(UnityEngine_CharacterJoint, rotationDrive) == 0x34, "UnityEngine_CharacterJoint.rotationDrive");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,25 +30,170 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputActionReference;
-
-struct alignas(8) VIVE_OpenXR_Raycast_HandRaycastPointer : ::pha::game::VIVE_OpenXR_Raycast_RaycastPointer {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Raycast_HandRaycastPointer : ::pha::game::VIVE_OpenXR_Raycast_RaycastPointer {
+    uint8_t _pad_0x178[0x8];
     bool IsLeft;  // 0x180
     bool m_UsePose;  // 0x181
     uint8_t _pad_0x182[0x6];
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* m_AimPose;  // 0x188
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* m_PinchStrength;  // 0x190
+    Il2CppObject* m_AimPose;  // 0x188
+    Il2CppObject* m_PinchStrength;  // 0x190
     float m_PinchThreshold;  // 0x198
     bool m_AlwaysEnable;  // 0x19c
     bool validPose;  // 0x19d
     uint8_t _pad_0x19e[0x2];
-    uint32_t trackingStatus;  // 0x1a0
-    bool eligibleForClick;  // 0x1a4
-    uint8_t _pad_0x1a5[0x3];
+    Il2CppObject* trackingStatus;  // 0x1a0
+    bool eligibleForClick() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1a4, sizeof(value)); return value; }
     float strength;  // 0x1a8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Raycast.HandRaycastPointer");
+        return klass;
+    }
+    bool get_UsePose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UsePose", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UsePose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UsePose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_AimPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AimPose", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AimPose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AimPose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool getAimTracked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getAimTracked", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* getAimTrackingState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getAimTrackingState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* getAimPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getAimPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* getAimRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getAimRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_PinchStrength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PinchStrength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PinchStrength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PinchStrength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float getStrength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getStrength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float get_PinchThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PinchThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_PinchThreshold(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PinchThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AlwaysEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AlwaysEnable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AlwaysEnable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AlwaysEnable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsInteractable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInteractable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool OnDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool OnHold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x1ac[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Raycast_HandRaycastPointer) == 0x1b0, "sizeof(VIVE_OpenXR_Raycast_HandRaycastPointer)");
+static_assert(offsetof(VIVE_OpenXR_Raycast_HandRaycastPointer, IsLeft) == 0x180, "VIVE_OpenXR_Raycast_HandRaycastPointer.IsLeft");
+static_assert(offsetof(VIVE_OpenXR_Raycast_HandRaycastPointer, m_UsePose) == 0x181, "VIVE_OpenXR_Raycast_HandRaycastPointer.m_UsePose");
+static_assert(offsetof(VIVE_OpenXR_Raycast_HandRaycastPointer, m_AimPose) == 0x188, "VIVE_OpenXR_Raycast_HandRaycastPointer.m_AimPose");
+static_assert(offsetof(VIVE_OpenXR_Raycast_HandRaycastPointer, m_PinchStrength) == 0x190, "VIVE_OpenXR_Raycast_HandRaycastPointer.m_PinchStrength");
+static_assert(offsetof(VIVE_OpenXR_Raycast_HandRaycastPointer, m_PinchThreshold) == 0x198, "VIVE_OpenXR_Raycast_HandRaycastPointer.m_PinchThreshold");
+static_assert(offsetof(VIVE_OpenXR_Raycast_HandRaycastPointer, m_AlwaysEnable) == 0x19c, "VIVE_OpenXR_Raycast_HandRaycastPointer.m_AlwaysEnable");
+static_assert(offsetof(VIVE_OpenXR_Raycast_HandRaycastPointer, validPose) == 0x19d, "VIVE_OpenXR_Raycast_HandRaycastPointer.validPose");
+static_assert(offsetof(VIVE_OpenXR_Raycast_HandRaycastPointer, trackingStatus) == 0x1a0, "VIVE_OpenXR_Raycast_HandRaycastPointer.trackingStatus");
+static_assert(offsetof(VIVE_OpenXR_Raycast_HandRaycastPointer, strength) == 0x1a8, "VIVE_OpenXR_Raycast_HandRaycastPointer.strength");
 
 }  // namespace pha::game

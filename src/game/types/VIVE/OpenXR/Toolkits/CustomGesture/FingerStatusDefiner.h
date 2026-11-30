@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner : ::pha::il2cpp::Il2CppObject {
     float StraightDistalLowBound;  // 0x10
     float StraightIntermediateLowBound;  // 0x14
     float StraightProximalLowBound;  // 0x18
     float BendingDistalLowBound;  // 0x1c
     float BendingIntermediateLowBound;  // 0x20
     float BendingProximalLowBound;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.CustomGesture.FingerStatusDefiner");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner) == 0x28, "sizeof(VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner, StraightDistalLowBound) == 0x10, "VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner.StraightDistalLowBound");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner, StraightIntermediateLowBound) == 0x14, "VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner.StraightIntermediateLowBound");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner, StraightProximalLowBound) == 0x18, "VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner.StraightProximalLowBound");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner, BendingDistalLowBound) == 0x1c, "VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner.BendingDistalLowBound");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner, BendingIntermediateLowBound) == 0x20, "VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner.BendingIntermediateLowBound");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner, BendingProximalLowBound) == 0x24, "VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner.BendingProximalLowBound");
 
 }  // namespace pha::game

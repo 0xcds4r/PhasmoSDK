@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_UNICODE_STRING : ::pha::il2cpp::Il2CppObject {
-    uint16_t Length;  // 0x10
-    uint16_t MaximumLength;  // 0x12
-    uint8_t _pad_0x14[0x4];
-    intptr_t Buffer;  // 0x18
+#pragma pack(push, 1)
+struct Interop_UNICODE_STRING {
+    uint16_t Length;  // 0x0
+    uint16_t MaximumLength;  // 0x2
+    uint8_t _pad_0x4[0x4];
+    Il2CppObject* Buffer;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.UNICODE_STRING");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_UNICODE_STRING) == 0x20, "sizeof(Interop_UNICODE_STRING)");
+static_assert(offsetof(Interop_UNICODE_STRING, Length) == 0x0, "Interop_UNICODE_STRING.Length");
+static_assert(offsetof(Interop_UNICODE_STRING, MaximumLength) == 0x2, "Interop_UNICODE_STRING.MaximumLength");
+static_assert(offsetof(Interop_UNICODE_STRING, Buffer) == 0x8, "Interop_UNICODE_STRING.Buffer");
 
 }  // namespace pha::game

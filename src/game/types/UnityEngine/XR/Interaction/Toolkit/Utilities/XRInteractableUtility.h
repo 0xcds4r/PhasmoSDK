@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Utilities_XRInteractableUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Utilities_XRInteractableUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Utilities.XRInteractableUtility");
+        return klass;
+    }
+    static bool get_allowTriggerColliders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowTriggerColliders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_allowTriggerColliders(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowTriggerColliders", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool TryGetClosestCollider(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetClosestCollider", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetClosestPointOnCollider(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetClosestPointOnCollider", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void ResetStaticsOnLoad() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetStaticsOnLoad", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_XRInteractableUtility) == 0x10, "sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_XRInteractableUtility)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,18 +32,118 @@ using il2cpp::Il2CppString;
 
 struct FireSource;
 
+#pragma pack(push, 1)
 struct Lighter : ::pha::game::Equipment {
-    ::pha::game::FireSource* fire;  // 0x170
-    ::pha::unity::Renderer* liquidRend;  // 0x178
-    float duration;  // 0x180
-    float maxDuration;  // 0x184
-    ::pha::unity::LayerMask mask;  // 0x188
+    ::pha::game::FireSource* fire;  // 0x3d8
+    Il2CppObject* liquidRend;  // 0x3e0
+    Il2CppObject* igniterAnimator;  // 0x3e8
+    Il2CppObject* field_3f0;  // 0x3f0
+    float field_3f8;  // 0x3f8
+    float field_3fc;  // 0x3fc
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Lighter");
         return klass;
     }
+    void SecondaryUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TurnOff(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void VFXAnimationEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VFXAnimationEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BlowOutFire() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlowOutFire", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDuration(float a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDuration", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UseForWhiteSageAnimationNetworked(float a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseForWhiteSageAnimationNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseForWhiteSageAnimation(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseForWhiteSageAnimation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SyncDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInventorySwitch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwitch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
         if (!method) {
             return;
         }
@@ -62,56 +163,14 @@ struct Lighter : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SecondaryUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUse", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetDuration(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetDuration", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SyncDuration(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncDuration", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    uint8_t _tail_0x18c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Lighter, fire) == 0x170, "Lighter.fire");
-static_assert(offsetof(Lighter, liquidRend) == 0x178, "Lighter.liquidRend");
-static_assert(offsetof(Lighter, duration) == 0x180, "Lighter.duration");
-static_assert(offsetof(Lighter, maxDuration) == 0x184, "Lighter.maxDuration");
-static_assert(offsetof(Lighter, mask) == 0x188, "Lighter.mask");
-static_assert(sizeof(Lighter) == 0x190, "sizeof(Lighter)");
+static_assert(offsetof(Lighter, fire) == 0x3d8, "Lighter.fire");
+static_assert(offsetof(Lighter, liquidRend) == 0x3e0, "Lighter.liquidRend");
+static_assert(offsetof(Lighter, igniterAnimator) == 0x3e8, "Lighter.igniterAnimator");
+static_assert(offsetof(Lighter, field_3f0) == 0x3f0, "Lighter.field_3f0");
+static_assert(offsetof(Lighter, field_3f8) == 0x3f8, "Lighter.field_3f8");
+static_assert(offsetof(Lighter, field_3fc) == 0x3fc, "Lighter.field_3fc");
 
 }  // namespace pha::game

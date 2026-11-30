@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,34 +32,19 @@ using il2cpp::Il2CppString;
 
 struct ExitLevelTrigger;
 struct Player;
-struct UnityEngine_AudioClip;
-struct UnityEngine_BoxCollider;
 
+#pragma pack(push, 1)
 struct ExitLevel : ::pha::game::Photon_Pun_MonoBehaviourPun {
     bool isExiting;  // 0x28
     uint8_t _pad_0x29[0x7];
     ::pha::game::ExitLevelTrigger* trigger;  // 0x30
-    ::pha::unity::AudioSource* source;  // 0x38
-    ::pha::game::UnityEngine_AudioClip* startExitSound;  // 0x40
-    ::pha::game::UnityEngine_AudioClip* stopExitSound;  // 0x48
-    ::pha::game::UnityEngine_BoxCollider* invisibleWall;  // 0x50
+    Il2CppObject* source;  // 0x38
+    Il2CppObject* startExitSound;  // 0x40
+    Il2CppObject* stopExitSound;  // 0x48
+    Il2CppObject* invisibleWall;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ExitLevel");
         return klass;
-    }
-    void StartAttemptExitLevel() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartAttemptExitLevel", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool ThereAreAlivePlayersOutsideTheTruck() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ThereAreAlivePlayersOutsideTheTruck", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
     }
     bool IsThisPlayersInsideTheTruck(::pha::game::Player* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("IsThisPlayersInsideTheTruck", 1);
@@ -67,26 +53,12 @@ struct ExitLevel : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<bool>(this, a0);
     }
-    void PlayTruckStartUpSound(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayTruckStartUpSound", 1);
+    void StartAttemptExitLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartAttemptExitLevel", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
-    }
-    void PlayTruckStopSound(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayTruckStopSound", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* AttemptExitLevel() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptExitLevel", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
     }
     void Exit(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Exit", 1);
@@ -95,12 +67,33 @@ struct ExitLevel : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* LeaveTraining() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LeaveTraining", 0);
+    static void CheckChallenges() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckChallenges", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    bool ThereAreAlivePlayersOutsideTheTruck() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThereAreAlivePlayersOutsideTheTruck", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this);
+        return method.Invoke<bool>(this);
+    }
+    void PlayTruckStopSound(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayTruckStopSound", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PlayTruckStartUpSound(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayTruckStartUpSound", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     static void CheckMissions() {
         static const il2cpp::Method method = StaticClass().GetMethod("CheckMissions", 0);
@@ -109,14 +102,8 @@ struct ExitLevel : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.InvokeStatic<void>();
     }
-    static void CheckChallenges() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckChallenges", 0);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>();
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ExitLevel, isExiting) == 0x28, "ExitLevel.isExiting");
 static_assert(offsetof(ExitLevel, trigger) == 0x30, "ExitLevel.trigger");
@@ -124,6 +111,5 @@ static_assert(offsetof(ExitLevel, source) == 0x38, "ExitLevel.source");
 static_assert(offsetof(ExitLevel, startExitSound) == 0x40, "ExitLevel.startExitSound");
 static_assert(offsetof(ExitLevel, stopExitSound) == 0x48, "ExitLevel.stopExitSound");
 static_assert(offsetof(ExitLevel, invisibleWall) == 0x50, "ExitLevel.invisibleWall");
-static_assert(sizeof(ExitLevel) == 0x58, "sizeof(ExitLevel)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,155 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_Interlocked : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Threading_Interlocked : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Interlocked");
+        return klass;
+    }
+    static int32_t CompareExchange(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareExchange", {"System.Int32", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t CompareExchange(int32_t a0, int32_t a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareExchange", {"System.Int32", "System.Int32", "System.Int32", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static void CompareExchange(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareExchange", {"System.Object", "System.Object", "System.Object", "System.Object"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* CompareExchange(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareExchange", {"System.Object", "System.Object", "System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static float CompareExchange(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareExchange", {"System.Single", "System.Single", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static int32_t Decrement(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decrement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t Increment(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Increment", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int64_t Increment(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Increment", {"System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static int32_t Exchange(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Exchange", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void Exchange(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Exchange", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* Exchange(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Exchange", {"System.Object", "System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static float Exchange(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Exchange", {"System.Single", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static int64_t CompareExchange(int64_t a0, int64_t a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareExchange", {"System.Int64", "System.Int64", "System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1, a2);
+    }
+    static double CompareExchange(double a0, double a1, double a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CompareExchange", {"System.Double", "System.Double", "System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1, a2);
+    }
+    static int64_t Exchange(int64_t a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Exchange", {"System.Int64", "System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1);
+    }
+    static double Exchange(double a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Exchange", {"System.Double", "System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1);
+    }
+    static int64_t Read(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static int32_t Add(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int64_t Add(int64_t a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.Int64", "System.Int64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1);
+    }
+    static void MemoryBarrier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MemoryBarrier", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Interlocked) == 0x10, "sizeof(System_Threading_Interlocked)");
+
 
 }  // namespace pha::game

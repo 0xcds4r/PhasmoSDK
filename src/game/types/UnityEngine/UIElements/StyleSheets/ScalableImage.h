@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture2D;
-
-struct alignas(8) UnityEngine_UIElements_StyleSheets_ScalableImage : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Texture2D* normalImage;  // 0x10
-    ::pha::game::UnityEngine_Texture2D* highResolutionImage;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheets_ScalableImage {
+    Il2CppObject* normalImage;  // 0x0
+    Il2CppObject* highResolutionImage;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.ScalableImage");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_ScalableImage) == 0x20, "sizeof(UnityEngine_UIElements_StyleSheets_ScalableImage)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_ScalableImage, normalImage) == 0x0, "UnityEngine_UIElements_StyleSheets_ScalableImage.normalImage");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_ScalableImage, highResolutionImage) == 0x8, "UnityEngine_UIElements_StyleSheets_ScalableImage.highResolutionImage");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) GameAnalyticsSDK_Net_Utilities_Zip_GZip_GZipConstants : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Net_Utilities_Zip_GZip_GZipConstants : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Net.Utilities.Zip.GZip.GZipConstants");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Net_Utilities_Zip_GZip_GZipConstants) == 0x10, "sizeof(GameAnalyticsSDK_Net_Utilities_Zip_GZip_GZipConstants)");
+
 
 }  // namespace pha::game

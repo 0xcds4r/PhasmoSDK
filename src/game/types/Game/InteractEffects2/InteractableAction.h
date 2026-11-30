@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct PhotonObjectInteract;
-
+#pragma pack(push, 1)
 struct InteractEffects2_InteractableAction : ::pha::il2cpp::Il2CppObject {
     bool ghostAction;  // 0x10
     bool playerAction;  // 0x11
+    bool fuseboxAction;  // 0x12
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InteractEffects2.InteractableAction");
         return klass;
-    }
-    Il2CppObject* Execute(::pha::game::PhotonObjectInteract* a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
-    Il2CppObject* Execute() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
     }
     bool ExecuteCheck(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCheck", 1);
@@ -57,11 +44,12 @@ struct InteractEffects2_InteractableAction : ::pha::il2cpp::Il2CppObject {
         }
         return method.Invoke<bool>(this, a0);
     }
-    uint8_t _tail_0x12[0x6];
+    uint8_t _tail_0x13[0x5];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InteractEffects2_InteractableAction, ghostAction) == 0x10, "InteractEffects2_InteractableAction.ghostAction");
 static_assert(offsetof(InteractEffects2_InteractableAction, playerAction) == 0x11, "InteractEffects2_InteractableAction.playerAction");
-static_assert(sizeof(InteractEffects2_InteractableAction) == 0x18, "sizeof(InteractEffects2_InteractableAction)");
+static_assert(offsetof(InteractEffects2_InteractableAction, fuseboxAction) == 0x12, "InteractEffects2_InteractableAction.fuseboxAction");
 
 }  // namespace pha::game

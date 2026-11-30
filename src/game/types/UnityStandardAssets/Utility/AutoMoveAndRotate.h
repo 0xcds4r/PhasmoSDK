@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityStandardAssets_Utility_AutoMoveAndRotate_Vector3andSpace;
+struct AutoMoveAndRotate_Vector3andSpace;
 
-struct alignas(8) UnityStandardAssets_Utility_AutoMoveAndRotate : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityStandardAssets_Utility_AutoMoveAndRotate_Vector3andSpace* moveUnitsPerSecond;  // 0x20
-    ::pha::game::UnityStandardAssets_Utility_AutoMoveAndRotate_Vector3andSpace* rotateDegreesPerSecond;  // 0x28
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_AutoMoveAndRotate : ::pha::unity::MonoBehaviour {
+    ::pha::game::AutoMoveAndRotate_Vector3andSpace* moveUnitsPerSecond;  // 0x20
+    ::pha::game::AutoMoveAndRotate_Vector3andSpace* rotateDegreesPerSecond;  // 0x28
     bool ignoreTimescale;  // 0x30
     uint8_t _pad_0x31[0x3];
     float m_LastRealTime;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.AutoMoveAndRotate");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_AutoMoveAndRotate) == 0x38, "sizeof(UnityStandardAssets_Utility_AutoMoveAndRotate)");
+static_assert(offsetof(UnityStandardAssets_Utility_AutoMoveAndRotate, moveUnitsPerSecond) == 0x20, "UnityStandardAssets_Utility_AutoMoveAndRotate.moveUnitsPerSecond");
+static_assert(offsetof(UnityStandardAssets_Utility_AutoMoveAndRotate, rotateDegreesPerSecond) == 0x28, "UnityStandardAssets_Utility_AutoMoveAndRotate.rotateDegreesPerSecond");
+static_assert(offsetof(UnityStandardAssets_Utility_AutoMoveAndRotate, ignoreTimescale) == 0x30, "UnityStandardAssets_Utility_AutoMoveAndRotate.ignoreTimescale");
+static_assert(offsetof(UnityStandardAssets_Utility_AutoMoveAndRotate, m_LastRealTime) == 0x34, "UnityStandardAssets_Utility_AutoMoveAndRotate.m_LastRealTime");
 
 }  // namespace pha::game

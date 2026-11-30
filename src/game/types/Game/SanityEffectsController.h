@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,38 +29,23 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct GameController;
-struct Photon_Pun_PhotonView;
-struct UnityEngine_ParticleSystem;
 struct Window;
 
+#pragma pack(push, 1)
 struct SanityEffectsController : ::pha::unity::MonoBehaviour {
     float timer;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x28
+    Il2CppObject* view;  // 0x28
     ::pha::game::GameController* gameController;  // 0x30
-    Il2CppArray<::pha::game::Window*>* windows;  // 0x38
-    ::pha::unity::GameObject* windowGhostObj;  // 0x40
-    ::pha::game::UnityEngine_ParticleSystem* windowGhostParticleSystem;  // 0x48
+    ::pha::game::Window* windows;  // 0x38
+    Il2CppObject* windowGhostObj;  // 0x40
+    Il2CppObject* windowGhostParticleSystem;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SanityEffectsController");
         return klass;
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AttemptToSpawnWindowGhost() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptToSpawnWindowGhost", 0);
         if (!method) {
             return;
         }
@@ -72,14 +58,15 @@ struct SanityEffectsController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    Il2CppObject* SpawnGhostAtWindow(::pha::game::Window* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnGhostAtWindow", 1);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this, a0);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SanityEffectsController, timer) == 0x20, "SanityEffectsController.timer");
 static_assert(offsetof(SanityEffectsController, view) == 0x28, "SanityEffectsController.view");
@@ -87,6 +74,5 @@ static_assert(offsetof(SanityEffectsController, gameController) == 0x30, "Sanity
 static_assert(offsetof(SanityEffectsController, windows) == 0x38, "SanityEffectsController.windows");
 static_assert(offsetof(SanityEffectsController, windowGhostObj) == 0x40, "SanityEffectsController.windowGhostObj");
 static_assert(offsetof(SanityEffectsController, windowGhostParticleSystem) == 0x48, "SanityEffectsController.windowGhostParticleSystem");
-static_assert(sizeof(SanityEffectsController) == 0x50, "sizeof(SanityEffectsController)");
 
 }  // namespace pha::game

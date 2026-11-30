@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,137 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_Common_DbSchemaTable;
-struct System_Data_DataRow;
-
-struct alignas(8) System_Data_Common_DbSchemaRow : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_Common_DbSchemaTable* _schemaTable;  // 0x10
-    ::pha::game::System_Data_DataRow* _dataRow;  // 0x18
+#pragma pack(push, 1)
+struct System_Data_Common_DbSchemaRow : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _schemaTable;  // 0x10
+    Il2CppObject* _dataRow;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.DbSchemaRow");
+        return klass;
+    }
+    static Il2CppObject* GetSortedSchemaRows(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortedSchemaRows", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* get_DataRow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataRow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_ColumnName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ColumnName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_BaseColumnName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseColumnName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_BaseServerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseServerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_BaseCatalogName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseCatalogName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_BaseSchemaName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseSchemaName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_BaseTableName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseTableName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsAutoIncrement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAutoIncrement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsUnique() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUnique", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsRowVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRowVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsExpression() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsExpression", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsHidden() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsHidden", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsLong() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLong", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_AllowDBNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowDBNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_DbSchemaRow) == 0x20, "sizeof(System_Data_Common_DbSchemaRow)");
+static_assert(offsetof(System_Data_Common_DbSchemaRow, _schemaTable) == 0x10, "System_Data_Common_DbSchemaRow._schemaTable");
+static_assert(offsetof(System_Data_Common_DbSchemaRow, _dataRow) == 0x18, "System_Data_Common_DbSchemaRow._dataRow");
 
 }  // namespace pha::game

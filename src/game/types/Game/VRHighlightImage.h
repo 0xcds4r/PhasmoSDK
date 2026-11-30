@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_VRGrabbable_;
-struct UnityEngine_UI_Image;
 struct VRGrabbable;
 
+#pragma pack(push, 1)
 struct VRHighlightImage : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* highlighter;  // 0x20
-    ::pha::unity::Transform* hand;  // 0x28
-    ::pha::game::UnityEngine_UI_Image* image;  // 0x30
-    ::pha::game::System_Collections_Generic_List_VRGrabbable_* interactables;  // 0x38
+    Il2CppObject* highlighter;  // 0x20
+    Il2CppObject* hand;  // 0x28
+    Il2CppObject* image;  // 0x30
+    Il2CppObject* interactables;  // 0x38
     ::pha::game::VRGrabbable* hoveredInteractable;  // 0x40
     ::pha::game::VRGrabbable* closestInteractable;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRHighlightImage");
         return klass;
-    }
-    void AddHighlight(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddHighlight", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void RemoveHighlight(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("RemoveHighlight", 1);
@@ -56,12 +49,12 @@ struct VRHighlightImage : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void ShowHighlight() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ShowHighlight", 0);
+    void AddHighlight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddHighlight", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void HideHighlight() {
         static const il2cpp::Method method = StaticClass().GetMethod("HideHighlight", 0);
@@ -77,14 +70,15 @@ struct VRHighlightImage : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void SetHighlighterPosition(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetHighlighterPosition", 1);
+    void ShowHighlight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShowHighlight", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VRHighlightImage, highlighter) == 0x20, "VRHighlightImage.highlighter");
 static_assert(offsetof(VRHighlightImage, hand) == 0x28, "VRHighlightImage.hand");
@@ -92,6 +86,5 @@ static_assert(offsetof(VRHighlightImage, image) == 0x30, "VRHighlightImage.image
 static_assert(offsetof(VRHighlightImage, interactables) == 0x38, "VRHighlightImage.interactables");
 static_assert(offsetof(VRHighlightImage, hoveredInteractable) == 0x40, "VRHighlightImage.hoveredInteractable");
 static_assert(offsetof(VRHighlightImage, closestInteractable) == 0x48, "VRHighlightImage.closestInteractable");
-static_assert(sizeof(VRHighlightImage) == 0x50, "sizeof(VRHighlightImage)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_CompilerServices_InternalsVisibleToAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _assemblyName;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_InternalsVisibleToAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _assemblyName;  // 0x10
     bool _allInternalsVisible;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.InternalsVisibleToAttribute");
+        return klass;
+    }
+    void set_AllInternalsVisible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AllInternalsVisible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_InternalsVisibleToAttribute) == 0x20, "sizeof(System_Runtime_CompilerServices_InternalsVisibleToAttribute)");
+static_assert(offsetof(System_Runtime_CompilerServices_InternalsVisibleToAttribute, _assemblyName) == 0x10, "System_Runtime_CompilerServices_InternalsVisibleToAttribute._assemblyName");
+static_assert(offsetof(System_Runtime_CompilerServices_InternalsVisibleToAttribute, _allInternalsVisible) == 0x18, "System_Runtime_CompilerServices_InternalsVisibleToAttribute._allInternalsVisible");
 
 }  // namespace pha::game

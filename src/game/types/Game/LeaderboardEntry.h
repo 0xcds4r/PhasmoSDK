@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,57 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_Text;
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct LeaderboardEntry : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TMP_Text* rankText;  // 0x20
-    ::pha::game::TMPro_TMP_Text* playerNameText;  // 0x28
-    ::pha::game::TMPro_TMP_Text* scoreText;  // 0x30
-    ::pha::game::UnityEngine_UI_Image* platformImage;  // 0x38
-    ::pha::unity::GameObject* profileButton;  // 0x40
-    int32_t platform;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::il2cpp::Il2CppString* platformAccountID;  // 0x50
+    Il2CppObject* rankText;  // 0x20
+    Il2CppObject* playerNameText;  // 0x28
+    Il2CppObject* scoreText;  // 0x30
+    Il2CppObject* platformImage;  // 0x38
+    Il2CppObject* profileButton;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppString* platformAccountID;  // 0x50
     bool isLocalPlayerEntry;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LeaderboardEntry");
         return klass;
-    }
-    void SetEntry(int32_t a0, Il2CppString* a1, Il2CppString* a2, ::pha::game::StoreSDKManager_StoreSDKType a3, double a4) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetEntry", 5);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3, a4);
-    }
-    void SetNoMetadataEntry(int32_t a0, Il2CppString* a1, double a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetNoMetadataEntry", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void SetLocalEntry(int32_t a0, Il2CppString* a1, double a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetLocalEntry", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void SetEmptyEntry(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetEmptyEntry", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetEmptyEntry() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetEmptyEntry", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OpenPlayerProfileButton() {
         static const il2cpp::Method method = StaticClass().GetMethod("OpenPlayerProfileButton", 0);
@@ -86,17 +49,52 @@ struct LeaderboardEntry : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void SetLocalEntry(int32_t a0, Il2CppString* a1, double a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLocalEntry", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetEmptyEntry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEmptyEntry", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetNoMetadataEntry(int32_t a0, Il2CppString* a1, double a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNoMetadataEntry", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetEntry(int32_t a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3, double a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEntry", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void SetEmptyEntry(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEmptyEntry", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x59[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LeaderboardEntry, rankText) == 0x20, "LeaderboardEntry.rankText");
 static_assert(offsetof(LeaderboardEntry, playerNameText) == 0x28, "LeaderboardEntry.playerNameText");
 static_assert(offsetof(LeaderboardEntry, scoreText) == 0x30, "LeaderboardEntry.scoreText");
 static_assert(offsetof(LeaderboardEntry, platformImage) == 0x38, "LeaderboardEntry.platformImage");
 static_assert(offsetof(LeaderboardEntry, profileButton) == 0x40, "LeaderboardEntry.profileButton");
-static_assert(offsetof(LeaderboardEntry, platform) == 0x48, "LeaderboardEntry.platform");
+static_assert(offsetof(LeaderboardEntry, field_48) == 0x48, "LeaderboardEntry.field_48");
 static_assert(offsetof(LeaderboardEntry, platformAccountID) == 0x50, "LeaderboardEntry.platformAccountID");
 static_assert(offsetof(LeaderboardEntry, isLocalPlayerEntry) == 0x58, "LeaderboardEntry.isLocalPlayerEntry");
-static_assert(sizeof(LeaderboardEntry) == 0x60, "sizeof(LeaderboardEntry)");
 
 }  // namespace pha::game

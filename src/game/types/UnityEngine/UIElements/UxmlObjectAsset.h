@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UxmlObjectAsset : ::pha::game::UnityEngine_UIElements_UxmlAsset {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UxmlObjectAsset : ::pha::game::UnityEngine_UIElements_UxmlAsset {
+    bool m_IsField;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UxmlObjectAsset");
+        return klass;
+    }
+    bool get_isField() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isField", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UxmlObjectAsset) == 0x30, "sizeof(UnityEngine_UIElements_UxmlObjectAsset)");
+static_assert(offsetof(UnityEngine_UIElements_UxmlObjectAsset, m_IsField) == 0x48, "UnityEngine_UIElements_UxmlObjectAsset.m_IsField");
 
 }  // namespace pha::game

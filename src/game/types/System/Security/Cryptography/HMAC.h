@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,137 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_HashAlgorithm;
-
-struct alignas(8) System_Security_Cryptography_HMAC : ::pha::game::System_Security_Cryptography_KeyedHashAlgorithm {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_HMAC : ::pha::game::System_Security_Cryptography_KeyedHashAlgorithm {
     int32_t blockSizeValue;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::il2cpp::Il2CppString* m_hashName;  // 0x38
-    ::pha::game::System_Security_Cryptography_HashAlgorithm* m_hash1;  // 0x40
-    ::pha::game::System_Security_Cryptography_HashAlgorithm* m_hash2;  // 0x48
-    Il2CppArray<uint8_t>* m_inner;  // 0x50
-    Il2CppArray<uint8_t>* m_outer;  // 0x58
+    Il2CppString* m_hashName;  // 0x38
+    Il2CppObject* m_hash1;  // 0x40
+    Il2CppObject* m_hash2;  // 0x48
+    uint8_t m_inner;  // 0x50
+    uint8_t _pad_0x51[0x7];
+    uint8_t m_outer;  // 0x58
+    uint8_t _pad_0x59[0x7];
     bool m_hashing;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.HMAC");
+        return klass;
+    }
+    int32_t get_BlockSizeValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BlockSizeValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_BlockSizeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BlockSizeValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateIOPadBuffers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIOPadBuffers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeKey(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_Key(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Key", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_HashName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HashName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_HashName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HashName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Create(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HashCore(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashCore", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t HashFinal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashFinal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetHashAlgorithmWithFipsFallback(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashAlgorithmWithFipsFallback", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
     uint8_t _tail_0x61[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_HMAC) == 0x68, "sizeof(System_Security_Cryptography_HMAC)");
+static_assert(offsetof(System_Security_Cryptography_HMAC, blockSizeValue) == 0x30, "System_Security_Cryptography_HMAC.blockSizeValue");
+static_assert(offsetof(System_Security_Cryptography_HMAC, m_hashName) == 0x38, "System_Security_Cryptography_HMAC.m_hashName");
+static_assert(offsetof(System_Security_Cryptography_HMAC, m_hash1) == 0x40, "System_Security_Cryptography_HMAC.m_hash1");
+static_assert(offsetof(System_Security_Cryptography_HMAC, m_hash2) == 0x48, "System_Security_Cryptography_HMAC.m_hash2");
+static_assert(offsetof(System_Security_Cryptography_HMAC, m_inner) == 0x50, "System_Security_Cryptography_HMAC.m_inner");
+static_assert(offsetof(System_Security_Cryptography_HMAC, m_outer) == 0x58, "System_Security_Cryptography_HMAC.m_outer");
+static_assert(offsetof(System_Security_Cryptography_HMAC, m_hashing) == 0x60, "System_Security_Cryptography_HMAC.m_hashing");
 
 }  // namespace pha::game

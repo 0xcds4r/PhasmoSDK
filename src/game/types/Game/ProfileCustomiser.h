@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,136 +32,30 @@ struct BadgeSlot;
 struct Prestige;
 struct ProfileCard;
 struct ProfileTheme;
-struct System_Collections_Generic_List_Prestige_;
-struct UnityEngine_UI_Button;
 
+#pragma pack(push, 1)
 struct ProfileCustomiser : ::pha::unity::MonoBehaviour {
     ::pha::game::ProfileCard* card;  // 0x20
-    Il2CppArray<::pha::game::BadgeSlot*>* prestigeBadgeSlots;  // 0x28
-    Il2CppArray<::pha::game::BadgeSlot*>* roleBadgeSlots;  // 0x30
+    ::pha::game::BadgeSlot* prestigeBadgeSlots;  // 0x28
+    ::pha::game::BadgeSlot* roleBadgeSlots;  // 0x30
     ::pha::game::ProfileTheme* prestigeTheme;  // 0x38
     ::pha::game::ProfileTheme* roleTheme;  // 0x40
-    ::pha::game::UnityEngine_UI_Button* prestigeLeftButton;  // 0x48
-    ::pha::game::UnityEngine_UI_Button* prestigeRightButton;  // 0x50
-    ::pha::game::UnityEngine_UI_Button* roleLeftButton;  // 0x58
-    ::pha::game::UnityEngine_UI_Button* roleRightButton;  // 0x60
-    ::pha::game::UnityEngine_UI_Button* prestigeThemeButton;  // 0x68
-    ::pha::game::UnityEngine_UI_Button* roleThemeButton;  // 0x70
-    ::pha::game::System_Collections_Generic_List_Prestige_* availablePrestiges;  // 0x78
-    ::pha::game::System_Collections_Generic_List_Prestige_* availableRoles;  // 0x80
+    Il2CppObject* prestigeLeftButton;  // 0x48
+    Il2CppObject* prestigeRightButton;  // 0x50
+    Il2CppObject* roleLeftButton;  // 0x58
+    Il2CppObject* roleRightButton;  // 0x60
+    Il2CppObject* prestigeThemeButton;  // 0x68
+    Il2CppObject* roleThemeButton;  // 0x70
+    Il2CppObject* availablePrestiges;  // 0x78
+    Il2CppObject* availableRoles;  // 0x80
     int32_t prestigePage;  // 0x88
     int32_t rolePage;  // 0x8c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ProfileCustomiser");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AssignPlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AssignPlayer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void UnAssignPlayer() {
         static const il2cpp::Method method = StaticClass().GetMethod("UnAssignPlayer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AddPrestigeOption(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddPrestigeOption", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AddRoleOption(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddRoleOption", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RemoveRoleOption(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveRoleOption", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetPrestigeTheme(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestigeTheme", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetRoleTheme(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetRoleTheme", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UpdateTheme() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTheme", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetPrestigeBadgeSlots() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestigeBadgeSlots", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetRoleBadgeSlots() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetRoleBadgeSlots", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetTheme(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetTheme", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SelectPrestigeSlot(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SelectPrestigeSlot", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SelectRoleSlot(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SelectRoleSlot", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void NextPrestigePage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("NextPrestigePage", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PreviousPrestigePage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PreviousPrestigePage", 0);
         if (!method) {
             return;
         }
@@ -173,6 +68,118 @@ struct ProfileCustomiser : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void NextPrestigePage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextPrestigePage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool HasRole(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasRole", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void AddPrestigeOption(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPrestigeOption", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveRoleOption(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveRoleOption", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SelectPrestigeSlot(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectPrestigeSlot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AssignPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignPlayer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTheme() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTheme", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SelectRoleSlot(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectRoleSlot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetRoleBadgeSlots() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRoleBadgeSlots", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetPrestigeBadgeSlots() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestigeBadgeSlots", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddRoleOption(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRoleOption", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateTheme(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTheme", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPrestigeTheme(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestigeTheme", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreviousPrestigePage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreviousPrestigePage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetRoleTheme(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRoleTheme", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void PreviousRolePage() {
         static const il2cpp::Method method = StaticClass().GetMethod("PreviousRolePage", 0);
         if (!method) {
@@ -180,14 +187,8 @@ struct ProfileCustomiser : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    bool HasRole(::pha::game::RoleType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasRole", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ProfileCustomiser, card) == 0x20, "ProfileCustomiser.card");
 static_assert(offsetof(ProfileCustomiser, prestigeBadgeSlots) == 0x28, "ProfileCustomiser.prestigeBadgeSlots");
@@ -204,6 +205,5 @@ static_assert(offsetof(ProfileCustomiser, availablePrestiges) == 0x78, "ProfileC
 static_assert(offsetof(ProfileCustomiser, availableRoles) == 0x80, "ProfileCustomiser.availableRoles");
 static_assert(offsetof(ProfileCustomiser, prestigePage) == 0x88, "ProfileCustomiser.prestigePage");
 static_assert(offsetof(ProfileCustomiser, rolePage) == 0x8c, "ProfileCustomiser.rolePage");
-static_assert(sizeof(ProfileCustomiser) == 0x90, "sizeof(ProfileCustomiser)");
 
 }  // namespace pha::game

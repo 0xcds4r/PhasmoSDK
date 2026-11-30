@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,25 +30,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Btls_MonoBtlsX509Chain;
-struct Mono_Btls_MonoBtlsX509StoreCtx;
-struct System_Collections_Generic_List_X509ChainStatus_;
-struct System_Security_Cryptography_X509Certificates_X509Certificate2;
-struct System_Security_Cryptography_X509Certificates_X509Certificate2Collection;
-struct System_Security_Cryptography_X509Certificates_X509ChainElementCollection;
-struct System_Security_Cryptography_X509Certificates_X509ChainPolicy;
-
-struct alignas(8) Mono_Btls_X509ChainImplBtls : ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainImpl {
-    ::pha::game::Mono_Btls_MonoBtlsX509StoreCtx* storeCtx;  // 0x10
-    ::pha::game::Mono_Btls_MonoBtlsX509Chain* chain;  // 0x18
-    ::pha::game::Mono_Btls_MonoBtlsX509Chain* untrustedChain;  // 0x20
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainElementCollection* elements;  // 0x28
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2Collection* untrusted;  // 0x30
-    Il2CppArray<::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2*>* certificates;  // 0x38
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainPolicy* policy;  // 0x40
-    ::pha::game::System_Collections_Generic_List_X509ChainStatus_* chainStatusList;  // 0x48
+#pragma pack(push, 1)
+struct Mono_Btls_X509ChainImplBtls : ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainImpl {
+    Il2CppObject* storeCtx;  // 0x10
+    Il2CppObject* chain;  // 0x18
+    Il2CppObject* untrustedChain;  // 0x20
+    Il2CppObject* elements;  // 0x28
+    Il2CppObject* untrusted;  // 0x30
+    Il2CppObject* certificates;  // 0x38
+    Il2CppObject* policy;  // 0x40
+    Il2CppObject* chainStatusList;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.X509ChainImplBtls");
+        return klass;
+    }
+    bool get_IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_StoreCtx() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StoreCtx", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChainElements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainElements", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChainPolicy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainPolicy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChainStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddStatus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddStatus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Build(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Build", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_X509ChainImplBtls) == 0x50, "sizeof(Mono_Btls_X509ChainImplBtls)");
+static_assert(offsetof(Mono_Btls_X509ChainImplBtls, storeCtx) == 0x10, "Mono_Btls_X509ChainImplBtls.storeCtx");
+static_assert(offsetof(Mono_Btls_X509ChainImplBtls, chain) == 0x18, "Mono_Btls_X509ChainImplBtls.chain");
+static_assert(offsetof(Mono_Btls_X509ChainImplBtls, untrustedChain) == 0x20, "Mono_Btls_X509ChainImplBtls.untrustedChain");
+static_assert(offsetof(Mono_Btls_X509ChainImplBtls, elements) == 0x28, "Mono_Btls_X509ChainImplBtls.elements");
+static_assert(offsetof(Mono_Btls_X509ChainImplBtls, untrusted) == 0x30, "Mono_Btls_X509ChainImplBtls.untrusted");
+static_assert(offsetof(Mono_Btls_X509ChainImplBtls, certificates) == 0x38, "Mono_Btls_X509ChainImplBtls.certificates");
+static_assert(offsetof(Mono_Btls_X509ChainImplBtls, policy) == 0x40, "Mono_Btls_X509ChainImplBtls.policy");
+static_assert(offsetof(Mono_Btls_X509ChainImplBtls, chainStatusList) == 0x48, "Mono_Btls_X509ChainImplBtls.chainStatusList");
 
 }  // namespace pha::game

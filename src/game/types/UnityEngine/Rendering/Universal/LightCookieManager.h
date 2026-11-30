@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/Universal/LightCookieManager/Settings.h"
+#include "game/types/LightCookieManager/Settings.h"
 
 namespace pha::game {
 
@@ -29,24 +30,197 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_Texture2DAtlas;
-struct UnityEngine_Rendering_Universal_LightCookieManager_LightCookieShaderData;
-struct UnityEngine_Rendering_Universal_LightCookieManager_WorkMemory;
+struct LightCookieManager_LightCookieMapping;
+struct LightCookieManager_LightCookieShaderData;
+struct LightCookieManager_WorkMemory;
 
-struct alignas(8) UnityEngine_Rendering_Universal_LightCookieManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_Texture2DAtlas* m_AdditionalLightsCookieAtlas;  // 0x10
-    ::pha::game::UnityEngine_Rendering_Universal_LightCookieManager_LightCookieShaderData* m_AdditionalLightsCookieShaderData;  // 0x18
-    ::pha::game::UnityEngine_Rendering_Universal_LightCookieManager_Settings m_Settings;  // 0x20
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_Rendering_Universal_LightCookieManager_WorkMemory* m_WorkMem;  // 0x40
-    Il2CppArray<int32_t>* m_VisibleLightIndexToShaderDataIndex;  // 0x48
-    int32_t m_CookieSizeDivisor;  // 0x50
-    uint32_t m_PrevCookieRequestPixelCount;  // 0x54
-    int32_t m_PrevWarnFrame;  // 0x58
-    bool _IsKeywordLightCookieEnabled_k__BackingField;  // 0x5c
-    uint8_t _tail_0x5d[0x3];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_LightCookieManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_AdditionalLightsCookieAtlas;  // 0x10
+    ::pha::game::LightCookieManager_LightCookieShaderData* m_AdditionalLightsCookieShaderData;  // 0x18
+    ::pha::game::LightCookieManager_Settings m_Settings;  // 0x20
+    ::pha::game::LightCookieManager_WorkMemory* m_WorkMem;  // 0x38
+    int32_t m_VisibleLightIndexToShaderDataIndex;  // 0x40
+    uint8_t _pad_0x44[0x4];
+    int32_t m_CookieSizeDivisor;  // 0x48
+    uint32_t m_PrevCookieRequestPixelCount;  // 0x4c
+    int32_t m_PrevWarnFrame;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.LightCookieManager");
+        return klass;
+    }
+    bool get_IsKeywordLightCookieEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsKeywordLightCookieEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsKeywordLightCookieEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsKeywordLightCookieEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_AdditionalLightsCookieAtlasTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AdditionalLightsCookieAtlasTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void InitAdditionalLights(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitAdditionalLights", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool isInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("isInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetLightCookieShaderDataIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLightCookieShaderDataIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Setup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool SetupMainLight(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupMainLight", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    ::pha::game::LightCookieManager_LightCookieShaderFormat GetLightCookieShaderFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLightCookieShaderFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::LightCookieManager_LightCookieShaderFormat>(this, a0);
+    }
+    void GetLightUVScaleOffset(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLightUVScaleOffset", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool SetupAdditionalLights(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupAdditionalLights", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    int32_t FilterAndValidateAdditionalLights(Il2CppObject* a0, ::pha::game::LightCookieManager_LightCookieMapping* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FilterAndValidateAdditionalLights", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t UpdateAdditionalLightsAtlas(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAdditionalLightsAtlas", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t FetchUVRects(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FetchUVRects", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    uint32_t ComputeCookieRequestPixelCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeCookieRequestPixelCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    int32_t ApproximateCookieSizeDivisor(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApproximateCookieSizeDivisor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* Fetch2D(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fetch2D", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* FetchCube(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FetchCube", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    int32_t ComputeOctahedralCookieSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeOctahedralCookieSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void AdjustUVRect(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdjustUVRect", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ShrinkUVRect(Il2CppObject* a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShrinkUVRect", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void UploadAdditionalLights(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UploadAdditionalLights", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_LightCookieManager) == 0x60, "sizeof(UnityEngine_Rendering_Universal_LightCookieManager)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_LightCookieManager, m_AdditionalLightsCookieAtlas) == 0x10, "UnityEngine_Rendering_Universal_LightCookieManager.m_AdditionalLightsCookieAtlas");
+static_assert(offsetof(UnityEngine_Rendering_Universal_LightCookieManager, m_AdditionalLightsCookieShaderData) == 0x18, "UnityEngine_Rendering_Universal_LightCookieManager.m_AdditionalLightsCookieShaderData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_LightCookieManager, m_Settings) == 0x20, "UnityEngine_Rendering_Universal_LightCookieManager.m_Settings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_LightCookieManager, m_WorkMem) == 0x38, "UnityEngine_Rendering_Universal_LightCookieManager.m_WorkMem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_LightCookieManager, m_VisibleLightIndexToShaderDataIndex) == 0x40, "UnityEngine_Rendering_Universal_LightCookieManager.m_VisibleLightIndexToShaderDataIndex");
+static_assert(offsetof(UnityEngine_Rendering_Universal_LightCookieManager, m_CookieSizeDivisor) == 0x48, "UnityEngine_Rendering_Universal_LightCookieManager.m_CookieSizeDivisor");
+static_assert(offsetof(UnityEngine_Rendering_Universal_LightCookieManager, m_PrevCookieRequestPixelCount) == 0x4c, "UnityEngine_Rendering_Universal_LightCookieManager.m_PrevCookieRequestPixelCount");
+static_assert(offsetof(UnityEngine_Rendering_Universal_LightCookieManager, m_PrevWarnFrame) == 0x50, "UnityEngine_Rendering_Universal_LightCookieManager.m_PrevWarnFrame");
 
 }  // namespace pha::game

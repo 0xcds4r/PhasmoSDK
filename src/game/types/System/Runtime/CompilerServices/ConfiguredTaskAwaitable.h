@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/CompilerServices/ConfiguredTaskAwaitable/ConfiguredTaskAwaiter.h"
+#include "game/types/ConfiguredTaskAwaitable/ConfiguredTaskAwaiter.h"
 
 namespace pha::game {
 
@@ -29,10 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_CompilerServices_ConfiguredTaskAwaitable : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_CompilerServices_ConfiguredTaskAwaitable_ConfiguredTaskAwaiter m_configuredTaskAwaiter;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_ConfiguredTaskAwaitable {
+    ::pha::game::ConfiguredTaskAwaitable_ConfiguredTaskAwaiter m_configuredTaskAwaiter;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.ConfiguredTaskAwaitable");
+        return klass;
+    }
+    ::pha::game::ConfiguredTaskAwaitable_ConfiguredTaskAwaiter GetAwaiter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAwaiter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ConfiguredTaskAwaitable_ConfiguredTaskAwaiter>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_ConfiguredTaskAwaitable) == 0x20, "sizeof(System_Runtime_CompilerServices_ConfiguredTaskAwaitable)");
+static_assert(offsetof(System_Runtime_CompilerServices_ConfiguredTaskAwaitable, m_configuredTaskAwaiter) == 0x0, "System_Runtime_CompilerServices_ConfiguredTaskAwaitable.m_configuredTaskAwaiter");
 
 }  // namespace pha::game

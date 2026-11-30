@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Resources_ResourceManager_ResourceManagerMediator;
+struct ResourceManager_ResourceManagerMediator;
+struct Stream;
 
-struct alignas(8) System_Resources_ManifestBasedResourceGroveler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Resources_ResourceManager_ResourceManagerMediator* _mediator;  // 0x10
+#pragma pack(push, 1)
+struct System_Resources_ManifestBasedResourceGroveler : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::ResourceManager_ResourceManagerMediator* _mediator;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Resources.ManifestBasedResourceGroveler");
+        return klass;
+    }
+    Il2CppObject* GrovelForResourceSet(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrovelForResourceSet", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* UltimateFallbackFixup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UltimateFallbackFixup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* GetNeutralResourcesLanguage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNeutralResourcesLanguage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* CreateResourceSet(::pha::game::Stream* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateResourceSet", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    ::pha::game::Stream* GetManifestResourceStream(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetManifestResourceStream", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this, a0, a1, a2);
+    }
+    ::pha::game::Stream* CaseInsensitiveManifestResourceStreamLookup(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CaseInsensitiveManifestResourceStreamLookup", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this, a0, a1);
+    }
+    Il2CppObject* GetSatelliteAssembly(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSatelliteAssembly", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool CanUseDefaultResourceClasses(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanUseDefaultResourceClasses", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* GetSatelliteAssemblyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSatelliteAssemblyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void HandleSatelliteMissing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSatelliteMissing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleResourceStreamMissing(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleResourceStreamMissing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool GetNeutralResourcesLanguageAttribute(Il2CppObject* a0, Il2CppString* a1, int16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNeutralResourcesLanguageAttribute", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Resources_ManifestBasedResourceGroveler) == 0x18, "sizeof(System_Resources_ManifestBasedResourceGroveler)");
+static_assert(offsetof(System_Resources_ManifestBasedResourceGroveler, _mediator) == 0x10, "System_Resources_ManifestBasedResourceGroveler._mediator");
 
 }  // namespace pha::game

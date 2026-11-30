@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ParamsArray : ::pha::il2cpp::Il2CppObject {
-    Il2CppObject* _arg0;  // 0x10
-    Il2CppObject* _arg1;  // 0x18
-    Il2CppObject* _arg2;  // 0x20
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _args;  // 0x28
+#pragma pack(push, 1)
+struct System_ParamsArray {
+    Il2CppObject* _arg0;  // 0x0
+    Il2CppObject* _arg1;  // 0x8
+    Il2CppObject* _arg2;  // 0x10
+    Il2CppObject* _args;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ParamsArray");
+        return klass;
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetAtSlow(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAtSlow", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ParamsArray) == 0x30, "sizeof(System_ParamsArray)");
+static_assert(offsetof(System_ParamsArray, _arg0) == 0x0, "System_ParamsArray._arg0");
+static_assert(offsetof(System_ParamsArray, _arg1) == 0x8, "System_ParamsArray._arg1");
+static_assert(offsetof(System_ParamsArray, _arg2) == 0x10, "System_ParamsArray._arg2");
+static_assert(offsetof(System_ParamsArray, _args) == 0x18, "System_ParamsArray._args");
 
 }  // namespace pha::game

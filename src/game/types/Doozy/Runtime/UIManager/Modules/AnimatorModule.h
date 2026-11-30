@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,28 +30,149 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Mody_Actions_FloatModyAction;
-struct Doozy_Runtime_Mody_Actions_SimpleModyAction;
-struct System_Collections_Generic_List_ReactorAnimator_;
-
-struct alignas(8) Doozy_Runtime_UIManager_Modules_AnimatorModule : ::pha::game::Doozy_Runtime_Mody_ModyModule {
-    ::pha::game::System_Collections_Generic_List_ReactorAnimator_* Animators;  // 0x38
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* PlayForward;  // 0x40
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* PlayReverse;  // 0x48
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Stop;  // 0x50
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Finish;  // 0x58
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Reverse;  // 0x60
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Rewind;  // 0x68
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Pause;  // 0x70
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Resume;  // 0x78
-    ::pha::game::Doozy_Runtime_Mody_Actions_FloatModyAction* SetProgressAt;  // 0x80
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* SetProgressAtZero;  // 0x88
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* SetProgressAtOne;  // 0x90
-    ::pha::game::Doozy_Runtime_Mody_Actions_FloatModyAction* PlayToProgress;  // 0x98
-    ::pha::game::Doozy_Runtime_Mody_Actions_FloatModyAction* PlayFromProgress;  // 0xa0
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* UpdateValues;  // 0xa8
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Modules_AnimatorModule : ::pha::game::Doozy_Runtime_Mody_ModyModule {
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* field_90;  // 0x90
+    Il2CppObject* field_98;  // 0x98
+    Il2CppObject* field_a0;  // 0xa0
+    Il2CppObject* field_a8;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Modules.AnimatorModule");
+        return klass;
+    }
+    void ExecuteRewind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteRewind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecutePlayFromProgress(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePlayFromProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecutePlayReverse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePlayReverse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteSetProgressAtOne() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteSetProgressAtOne", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteSetProgressAt(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteSetProgressAt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteResume() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteResume", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteReverse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteReverse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteStop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteStop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteSetProgressAtZero() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteSetProgressAtZero", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecutePlayForward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePlayForward", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CleanAnimatorsList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanAnimatorsList", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteFinish() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteFinish", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecutePause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePause", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteUpdateValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteUpdateValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecutePlayToProgress(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePlayToProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Modules_AnimatorModule) == 0xb0, "sizeof(Doozy_Runtime_UIManager_Modules_AnimatorModule)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_38) == 0x38, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_38");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_40) == 0x40, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_40");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_48) == 0x48, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_48");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_50) == 0x50, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_50");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_58) == 0x58, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_58");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_60) == 0x60, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_60");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_68) == 0x68, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_68");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_70) == 0x70, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_70");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_78) == 0x78, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_78");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_80) == 0x80, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_80");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_88) == 0x88, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_88");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_90) == 0x90, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_90");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_98) == 0x98, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_98");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_a0) == 0xa0, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_a0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AnimatorModule, field_a8) == 0xa8, "Doozy_Runtime_UIManager_Modules_AnimatorModule.field_a8");
 
 }  // namespace pha::game

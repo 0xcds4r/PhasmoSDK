@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,113 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_SpanHelpers : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_SpanHelpers : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.SpanHelpers");
+        return klass;
+    }
+    static int32_t IndexOf(uint8_t a0, int32_t a1, uint8_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t IndexOfAny(uint8_t a0, int32_t a1, uint8_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOfAny", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t IndexOf(uint8_t a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IndexOf", {"System.Byte", "System.Byte", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static bool SequenceEqual(uint8_t a0, uint8_t a1, uint64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SequenceEqual", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static int32_t SequenceCompareTo(char16_t a0, int32_t a1, char16_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SequenceCompareTo", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t IndexOf(char16_t a0, char16_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IndexOf", {"System.Char", "System.Char", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t LastIndexOf(char16_t a0, char16_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOf", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t LocateFirstFoundChar(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LocateFirstFoundChar", {"System.UInt64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t LocateLastFoundChar(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LocateLastFoundChar", {"System.UInt64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool EndsWithCultureHelper(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndsWithCultureHelper", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool EndsWithCultureIgnoreCaseHelper(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndsWithCultureIgnoreCaseHelper", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool EndsWithOrdinalIgnoreCaseHelper(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndsWithOrdinalIgnoreCaseHelper", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void ClearWithoutReferences(uint8_t a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearWithoutReferences", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ClearWithReferences(Il2CppObject* a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearWithReferences", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_SpanHelpers) == 0x10, "sizeof(System_SpanHelpers)");
+
 
 }  // namespace pha::game

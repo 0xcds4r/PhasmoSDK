@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_CLSCompliantAttribute : ::pha::game::System_Attribute {
+#pragma pack(push, 1)
+struct System_CLSCompliantAttribute : ::pha::game::System_Attribute {
     bool _compliant;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.CLSCompliantAttribute");
+        return klass;
+    }
     uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_CLSCompliantAttribute) == 0x18, "sizeof(System_CLSCompliantAttribute)");
+static_assert(offsetof(System_CLSCompliantAttribute, _compliant) == 0x10, "System_CLSCompliantAttribute._compliant");
 
 }  // namespace pha::game

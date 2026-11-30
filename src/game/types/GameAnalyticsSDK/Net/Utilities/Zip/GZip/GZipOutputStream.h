@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/GameAnalyticsSDK_Net_Utilities_Zip_Compression_Streams_DeflaterOutputStream.h"
+#include "game/types/GameAnalyticsSDK/Net/Utilities/Zip/Compression/Streams/DeflaterOutputStream.h"
 
 namespace pha::game {
 
@@ -29,12 +30,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct GameAnalyticsSDK_Net_Utilities_Zip_Checksums_Crc32;
-
-struct alignas(8) GameAnalyticsSDK_Net_Utilities_Zip_GZip_GZipOutputStream : ::pha::game::GameAnalyticsSDK_Net_Utilities_Zip_Compression_Streams_DeflaterOutputStream {
-    ::pha::game::GameAnalyticsSDK_Net_Utilities_Zip_Checksums_Crc32* crc;  // 0x50
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Net_Utilities_Zip_GZip_GZipOutputStream : ::pha::game::GameAnalyticsSDK_Net_Utilities_Zip_Compression_Streams_DeflaterOutputStream {
+    Il2CppObject* crc;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Net.Utilities.Zip.GZip.GZipOutputStream");
+        return klass;
+    }
+    void WriteHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteHeader", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Write(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finish() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finish", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Net_Utilities_Zip_GZip_GZipOutputStream) == 0x58, "sizeof(GameAnalyticsSDK_Net_Utilities_Zip_GZip_GZipOutputStream)");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_GZip_GZipOutputStream, crc) == 0x50, "GameAnalyticsSDK_Net_Utilities_Zip_GZip_GZipOutputStream.crc");
 
 }  // namespace pha::game

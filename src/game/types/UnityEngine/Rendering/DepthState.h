@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_DepthState {
     uint8_t m_WriteEnabled;  // 0x0
     int8_t m_CompareFunction;  // 0x1
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.DepthState");
+        return klass;
+    }
+    static Il2CppObject* get_defaultValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_compareFunction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compareFunction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_DepthState) == 0x2, "sizeof(UnityEngine_Rendering_DepthState)");
+static_assert(offsetof(UnityEngine_Rendering_DepthState, m_WriteEnabled) == 0x0, "UnityEngine_Rendering_DepthState.m_WriteEnabled");
+static_assert(offsetof(UnityEngine_Rendering_DepthState, m_CompareFunction) == 0x1, "UnityEngine_Rendering_DepthState.m_CompareFunction");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Controls_DiscreteButtonControl : ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl {
-    int32_t minValue;  // 0x1c0
-    int32_t maxValue;  // 0x1c4
-    int32_t wrapAtValue;  // 0x1c8
-    int32_t nullValue;  // 0x1cc
-    int32_t writeMode;  // 0x1d0
-    uint8_t _tail_0x1d4[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Controls_DiscreteButtonControl : ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl {
+    int32_t minValue;  // 0x148
+    int32_t maxValue;  // 0x14c
+    int32_t wrapAtValue;  // 0x150
+    int32_t nullValue;  // 0x154
+    ::pha::game::DiscreteButtonControl_WriteMode writeMode;  // 0x158
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Controls.DiscreteButtonControl");
+        return klass;
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float ReadUnprocessedValueFromState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUnprocessedValueFromState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void WriteValueIntoState(float a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValueIntoState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t _tail_0x15c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Controls_DiscreteButtonControl) == 0x1d8, "sizeof(UnityEngine_InputSystem_Controls_DiscreteButtonControl)");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_DiscreteButtonControl, minValue) == 0x148, "UnityEngine_InputSystem_Controls_DiscreteButtonControl.minValue");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_DiscreteButtonControl, maxValue) == 0x14c, "UnityEngine_InputSystem_Controls_DiscreteButtonControl.maxValue");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_DiscreteButtonControl, wrapAtValue) == 0x150, "UnityEngine_InputSystem_Controls_DiscreteButtonControl.wrapAtValue");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_DiscreteButtonControl, nullValue) == 0x154, "UnityEngine_InputSystem_Controls_DiscreteButtonControl.nullValue");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_DiscreteButtonControl, writeMode) == 0x158, "UnityEngine_InputSystem_Controls_DiscreteButtonControl.writeMode");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,38 +30,356 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Nody_FlowController;
-struct Doozy_Runtime_Nody_FlowNode;
-struct Doozy_Runtime_Nody_FlowPort;
-struct Doozy_Runtime_Nody_GraphStateEvent;
-struct System_Collections_Generic_HashSet_FlowNode_;
-struct System_Collections_Generic_HashSet_FlowPort_;
-struct System_Collections_Generic_List_FlowNode_;
-struct System_Collections_Generic_Stack_FlowGraph_GraphHistory_;
-
-struct alignas(8) Doozy_Runtime_Nody_FlowGraph : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::unity::Vector3 EditorPosition;  // 0x18
-    ::pha::unity::Vector3 EditorScale;  // 0x24
-    ::pha::il2cpp::Il2CppString* Id;  // 0x30
-    ::pha::il2cpp::Il2CppString* GraphName;  // 0x38
-    ::pha::il2cpp::Il2CppString* GraphDescription;  // 0x40
+#pragma pack(push, 1)
+struct Doozy_Runtime_Nody_FlowGraph : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* EditorPosition;  // 0x18
+    uint8_t _pad_0x20[0x4];
+    Il2CppObject* EditorScale;  // 0x24
+    uint8_t _pad_0x2c[0x4];
+    Il2CppString* Id;  // 0x30
+    Il2CppString* GraphName;  // 0x38
+    Il2CppString* GraphDescription;  // 0x40
     bool IsSubGraph;  // 0x48
     uint8_t _pad_0x49[0x3];
-    int32_t GraphState;  // 0x4c
-    ::pha::game::Doozy_Runtime_Nody_GraphStateEvent* OnStateChanged;  // 0x50
-    ::pha::game::System_Collections_Generic_List_FlowNode_* Nodes;  // 0x58
-    ::pha::game::Doozy_Runtime_Nody_FlowNode* RootNode;  // 0x60
-    ::pha::game::Doozy_Runtime_Nody_FlowNode* ActiveNode;  // 0x68
-    ::pha::game::Doozy_Runtime_Nody_FlowNode* _previousActiveNode_k__BackingField;  // 0x70
-    ::pha::game::Doozy_Runtime_Nody_FlowPort* _previousActivePort_k__BackingField;  // 0x78
-    ::pha::game::Doozy_Runtime_Nody_FlowGraph* _activeSubGraph_k__BackingField;  // 0x80
-    ::pha::game::Doozy_Runtime_Nody_FlowGraph* _parentGraph_k__BackingField;  // 0x88
-    ::pha::game::Doozy_Runtime_Nody_FlowController* _controller_k__BackingField;  // 0x90
-    ::pha::game::System_Collections_Generic_Stack_FlowGraph_GraphHistory_* _history_k__BackingField;  // 0x98
-    ::pha::game::System_Collections_Generic_HashSet_FlowNode_* _tempNodesSet_k__BackingField;  // 0xa0
-    ::pha::game::System_Collections_Generic_HashSet_FlowPort_* _tempPortsSet_k__BackingField;  // 0xa8
+    Il2CppObject* GraphState;  // 0x4c
+    Il2CppObject* OnStateChanged() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* Nodes;  // 0x58
+    Il2CppObject* RootNode;  // 0x60
+    Il2CppObject* ActiveNode;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* field_90;  // 0x90
+    Il2CppObject* field_98;  // 0x98
+    Il2CppObject* field_a0;  // 0xa0
+    Il2CppObject* field_a8;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Nody.FlowGraph");
+        return klass;
+    }
+    Il2CppObject* get_activeSubGraph() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeSubGraph", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_inputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_activeNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_controller() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controller", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_graphName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_editorPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_editorPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_graphName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_graphName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_previousActivePort(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_previousActivePort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ports() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ports", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_nodes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_nodes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_tempNodesSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tempNodesSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isSubGraph() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSubGraph", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_nodes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nodes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_tempPortsSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tempPortsSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_tempNodesSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tempNodesSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_graphDescription() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphDescription", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static int32_t get_defaultPlayerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultPlayerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    Il2CppObject* get_previousActivePort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousActivePort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_editorScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_editorScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    void set_graphDescription(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_graphDescription", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rootNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_isSubGraph(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isSubGraph", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_globalNodes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_globalNodes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_previousActiveNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_previousActiveNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_editorPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_editorPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_history(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_history", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_history() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_history", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_graphState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_graphState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_inputPorts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputPorts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_previousActiveNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousActiveNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rootNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rootNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_activeSubGraph(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activeSubGraph", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_editorScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_editorScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_parentGraph(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parentGraph", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_outputPorts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outputPorts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_id(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_id", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_parentGraph() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parentGraph", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::u__d20__d29__d2b__d26__d2e__d24__d23__d20__d2f_ get_graphState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d20__d29__d2b__d26__d2e__d24__d23__d20__d2f_>(this);
+    }
+    Il2CppObject* get_tempPortsSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tempPortsSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_activeNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activeNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_controller(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_controller", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Nody_FlowGraph) == 0xb0, "sizeof(Doozy_Runtime_Nody_FlowGraph)");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, EditorPosition) == 0x18, "Doozy_Runtime_Nody_FlowGraph.EditorPosition");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, EditorScale) == 0x24, "Doozy_Runtime_Nody_FlowGraph.EditorScale");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, Id) == 0x30, "Doozy_Runtime_Nody_FlowGraph.Id");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, GraphName) == 0x38, "Doozy_Runtime_Nody_FlowGraph.GraphName");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, GraphDescription) == 0x40, "Doozy_Runtime_Nody_FlowGraph.GraphDescription");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, IsSubGraph) == 0x48, "Doozy_Runtime_Nody_FlowGraph.IsSubGraph");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, GraphState) == 0x4c, "Doozy_Runtime_Nody_FlowGraph.GraphState");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, Nodes) == 0x58, "Doozy_Runtime_Nody_FlowGraph.Nodes");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, RootNode) == 0x60, "Doozy_Runtime_Nody_FlowGraph.RootNode");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, ActiveNode) == 0x68, "Doozy_Runtime_Nody_FlowGraph.ActiveNode");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, field_70) == 0x70, "Doozy_Runtime_Nody_FlowGraph.field_70");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, field_78) == 0x78, "Doozy_Runtime_Nody_FlowGraph.field_78");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, field_80) == 0x80, "Doozy_Runtime_Nody_FlowGraph.field_80");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, field_88) == 0x88, "Doozy_Runtime_Nody_FlowGraph.field_88");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, field_90) == 0x90, "Doozy_Runtime_Nody_FlowGraph.field_90");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, field_98) == 0x98, "Doozy_Runtime_Nody_FlowGraph.field_98");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, field_a0) == 0xa0, "Doozy_Runtime_Nody_FlowGraph.field_a0");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowGraph, field_a8) == 0xa8, "Doozy_Runtime_Nody_FlowGraph.field_a8");
 
 }  // namespace pha::game

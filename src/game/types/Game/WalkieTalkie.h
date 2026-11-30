@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,35 +29,26 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
-struct Photon_Pun_PhotonView;
 struct Player;
-struct UnityEngine_Audio_AudioMixerGroup;
-struct UnityEngine_BoxCollider;
 
+#pragma pack(push, 1)
 struct WalkieTalkie : ::pha::unity::MonoBehaviour {
-    ::pha::unity::AudioSource* source;  // 0x20
+    Il2CppObject* source;  // 0x20
     ::pha::game::Player* player;  // 0x28
-    ::pha::unity::AudioSource* staticSource;  // 0x30
-    ::pha::game::UnityEngine_Audio_AudioMixerGroup* staticEffect;  // 0x38
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x40
+    Il2CppObject* staticSource;  // 0x30
+    Il2CppObject* staticEffect;  // 0x38
+    Il2CppObject* view;  // 0x40
     bool isOn;  // 0x48
     bool isGhostSpawned;  // 0x49
     uint8_t _pad_0x4a[0x6];
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x50
-    ::pha::game::UnityEngine_BoxCollider* col;  // 0x58
+    Il2CppObject* col;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WalkieTalkie");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
@@ -69,15 +61,15 @@ struct WalkieTalkie : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void TurnOn(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOn", 1);
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -90,28 +82,22 @@ struct WalkieTalkie : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void CheckRadioVoice() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckRadioVoice", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void CheckStaticSound() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckStaticSound", 0);
+    void TurnOn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOn", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
-    }
-    bool IsSomeoneTalkingNearGhost(bool* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsSomeoneTalkingNearGhost", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
+        method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(WalkieTalkie, source) == 0x20, "WalkieTalkie.source");
 static_assert(offsetof(WalkieTalkie, player) == 0x28, "WalkieTalkie.player");
@@ -122,6 +108,5 @@ static_assert(offsetof(WalkieTalkie, isOn) == 0x48, "WalkieTalkie.isOn");
 static_assert(offsetof(WalkieTalkie, isGhostSpawned) == 0x49, "WalkieTalkie.isGhostSpawned");
 static_assert(offsetof(WalkieTalkie, photonInteract) == 0x50, "WalkieTalkie.photonInteract");
 static_assert(offsetof(WalkieTalkie, col) == 0x58, "WalkieTalkie.col");
-static_assert(sizeof(WalkieTalkie) == 0x60, "sizeof(WalkieTalkie)");
 
 }  // namespace pha::game

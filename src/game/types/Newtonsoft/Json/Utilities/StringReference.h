@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Newtonsoft_Json_Utilities_StringReference {
-    Il2CppArray<char16_t>* _chars;  // 0x0
+    char16_t _chars;  // 0x0
+    uint8_t _pad_0x2[0x6];
     int32_t _startIndex;  // 0x8
     int32_t _length;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.StringReference");
+        return klass;
+    }
+    char16_t get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    char16_t get_Chars() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Chars", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    int32_t get_StartIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StartIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_StringReference) == 0x10, "sizeof(Newtonsoft_Json_Utilities_StringReference)");
+static_assert(offsetof(Newtonsoft_Json_Utilities_StringReference, _chars) == 0x0, "Newtonsoft_Json_Utilities_StringReference._chars");
+static_assert(offsetof(Newtonsoft_Json_Utilities_StringReference, _startIndex) == 0x8, "Newtonsoft_Json_Utilities_StringReference._startIndex");
+static_assert(offsetof(Newtonsoft_Json_Utilities_StringReference, _length) == 0xc, "Newtonsoft_Json_Utilities_StringReference._length");
 
 }  // namespace pha::game

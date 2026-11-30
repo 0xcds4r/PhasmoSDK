@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,246 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_BinXmlDateTime : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_BinXmlDateTime : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.BinXmlDateTime");
+        return klass;
+    }
+    static void Write2Dig(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write2Dig", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Write4DigNeg(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write4DigNeg", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Write3Dec(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write3Dec", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void WriteDate(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDate", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void WriteTime(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTime", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void WriteTimeFullPrecision(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTimeFullPrecision", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void WriteTimeZone(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTimeZone", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void WriteTimeZone(Il2CppObject* a0, bool a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTimeZone", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void BreakDownXsdDateTime(int64_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BreakDownXsdDateTime", 8);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void BreakDownXsdDate(int64_t a0, int32_t a1, int32_t a2, int32_t a3, bool a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BreakDownXsdDate", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void BreakDownXsdTime(int64_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BreakDownXsdTime", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppString* XsdDateTimeToString(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdDateTimeToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* XsdDateToString(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdDateToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* XsdTimeToString(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdTimeToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* SqlDateTimeToString(int32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SqlDateTimeToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppObject* SqlDateTimeToDateTime(int32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SqlDateTimeToDateTime", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppString* SqlSmallDateTimeToString(int16_t a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SqlSmallDateTimeToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppObject* SqlSmallDateTimeToDateTime(int16_t a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SqlSmallDateTimeToDateTime", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* XsdKatmaiDateToDateTime(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdKatmaiDateToDateTime", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* XsdKatmaiDateTimeToDateTime(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdKatmaiDateTimeToDateTime", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* XsdKatmaiTimeToDateTime(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdKatmaiTimeToDateTime", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* XsdKatmaiDateOffsetToDateTimeOffset(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdKatmaiDateOffsetToDateTimeOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* XsdKatmaiDateTimeOffsetToDateTimeOffset(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdKatmaiDateTimeOffsetToDateTimeOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* XsdKatmaiTimeOffsetToDateTimeOffset(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdKatmaiTimeOffsetToDateTimeOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppString* XsdKatmaiDateToString(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdKatmaiDateToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* XsdKatmaiDateTimeToString(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdKatmaiDateTimeToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* XsdKatmaiTimeToString(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdKatmaiTimeToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* XsdKatmaiDateOffsetToString(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdKatmaiDateOffsetToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* XsdKatmaiDateTimeOffsetToString(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdKatmaiDateTimeOffsetToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* XsdKatmaiTimeOffsetToString(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XsdKatmaiTimeOffsetToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static int64_t GetKatmaiDateTicks(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKatmaiDateTicks", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1);
+    }
+    static int64_t GetKatmaiTimeTicks(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKatmaiTimeTicks", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1);
+    }
+    static int64_t GetKatmaiTimeZoneTicks(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKatmaiTimeZoneTicks", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_BinXmlDateTime) == 0x10, "sizeof(System_Xml_BinXmlDateTime)");
+
 
 }  // namespace pha::game

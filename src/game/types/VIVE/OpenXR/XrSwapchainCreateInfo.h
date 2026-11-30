@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrSwapchainCreateFlags.h"
-#include "game/types/VIVE/OpenXR/XrSwapchainUsageFlags.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,21 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_XrSwapchainCreateInfo : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t next;  // 0x18
-    ::pha::game::VIVE_OpenXR_XrSwapchainCreateFlags createFlags;  // 0x20
-    ::pha::game::VIVE_OpenXR_XrSwapchainUsageFlags usageFlags;  // 0x28
-    uint64_t format;  // 0x30
-    uint32_t sampleCount;  // 0x38
-    uint32_t width;  // 0x3c
-    uint32_t height;  // 0x40
-    uint32_t faceCount;  // 0x44
-    uint32_t arraySize;  // 0x48
-    uint32_t mipCount;  // 0x4c
+#pragma pack(push, 1)
+struct VIVE_OpenXR_XrSwapchainCreateInfo {
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* next;  // 0x8
+    Il2CppObject* createFlags;  // 0x10
+    Il2CppObject* usageFlags;  // 0x18
+    uint64_t format;  // 0x20
+    uint32_t sampleCount;  // 0x28
+    uint32_t width;  // 0x2c
+    uint32_t height;  // 0x30
+    uint32_t faceCount;  // 0x34
+    uint32_t arraySize;  // 0x38
+    uint32_t mipCount;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XrSwapchainCreateInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XrSwapchainCreateInfo) == 0x50, "sizeof(VIVE_OpenXR_XrSwapchainCreateInfo)");
+static_assert(offsetof(VIVE_OpenXR_XrSwapchainCreateInfo, type) == 0x0, "VIVE_OpenXR_XrSwapchainCreateInfo.type");
+static_assert(offsetof(VIVE_OpenXR_XrSwapchainCreateInfo, next) == 0x8, "VIVE_OpenXR_XrSwapchainCreateInfo.next");
+static_assert(offsetof(VIVE_OpenXR_XrSwapchainCreateInfo, createFlags) == 0x10, "VIVE_OpenXR_XrSwapchainCreateInfo.createFlags");
+static_assert(offsetof(VIVE_OpenXR_XrSwapchainCreateInfo, usageFlags) == 0x18, "VIVE_OpenXR_XrSwapchainCreateInfo.usageFlags");
+static_assert(offsetof(VIVE_OpenXR_XrSwapchainCreateInfo, format) == 0x20, "VIVE_OpenXR_XrSwapchainCreateInfo.format");
+static_assert(offsetof(VIVE_OpenXR_XrSwapchainCreateInfo, sampleCount) == 0x28, "VIVE_OpenXR_XrSwapchainCreateInfo.sampleCount");
+static_assert(offsetof(VIVE_OpenXR_XrSwapchainCreateInfo, width) == 0x2c, "VIVE_OpenXR_XrSwapchainCreateInfo.width");
+static_assert(offsetof(VIVE_OpenXR_XrSwapchainCreateInfo, height) == 0x30, "VIVE_OpenXR_XrSwapchainCreateInfo.height");
+static_assert(offsetof(VIVE_OpenXR_XrSwapchainCreateInfo, faceCount) == 0x34, "VIVE_OpenXR_XrSwapchainCreateInfo.faceCount");
+static_assert(offsetof(VIVE_OpenXR_XrSwapchainCreateInfo, arraySize) == 0x38, "VIVE_OpenXR_XrSwapchainCreateInfo.arraySize");
+static_assert(offsetof(VIVE_OpenXR_XrSwapchainCreateInfo, mipCount) == 0x3c, "VIVE_OpenXR_XrSwapchainCreateInfo.mipCount");
 
 }  // namespace pha::game

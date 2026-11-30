@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,271 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__int_;
-struct System_Runtime_Serialization_IFormatterConverter;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Serialization_SerializationInfo : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_members;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* m_data;  // 0x18
-    Il2CppArray<::pha::game::System_Type*>* m_types;  // 0x20
-    ::pha::game::System_Collections_Generic_Dictionary_string__int_* m_nameToIndex;  // 0x28
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_SerializationInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_members;  // 0x10
+    Il2CppObject* m_data;  // 0x18
+    Il2CppObject* m_types;  // 0x20
+    Il2CppObject* m_nameToIndex;  // 0x28
     int32_t m_currMember;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Runtime_Serialization_IFormatterConverter* m_converter;  // 0x38
-    ::pha::il2cpp::Il2CppString* m_fullTypeName;  // 0x40
-    ::pha::il2cpp::Il2CppString* m_assemName;  // 0x48
-    ::pha::game::System_Type* objectType;  // 0x50
+    Il2CppObject* m_converter;  // 0x38
+    Il2CppString* m_fullTypeName;  // 0x40
+    Il2CppString* m_assemName;  // 0x48
+    Il2CppObject* objectType;  // 0x50
     bool isFullTypeNameSetExplicit;  // 0x58
     bool isAssemblyNameSetExplicit;  // 0x59
     bool requireSameTokenInPartialTrust;  // 0x5a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.SerializationInfo");
+        return klass;
+    }
+    Il2CppString* get_FullTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FullTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_AssemblyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AssemblyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool Compare(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void DemandForUnsafeAssemblyNameAssignments(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DemandForUnsafeAssemblyNameAssignments", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool IsAssemblyNameAssignmentSafe(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAssemblyNameAssignmentSafe", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    int32_t get_MemberCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemberCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_ObjectType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsFullTypeNameSetExplicit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFullTypeNameSetExplicit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsAssemblyNameSetExplicit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAssemblyNameSetExplicit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ExpandArrays() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandArrays", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddValue(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddValue", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AddValue(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddValue", {"System.String", "System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddValue(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddValue", {"System.String", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddValue(Il2CppString* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddValue", {"System.String", "System.Byte"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddValue(Il2CppString* a0, int16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddValue", {"System.String", "System.Int16"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddValue(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddValue", {"System.String", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddValue(Il2CppString* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddValue", {"System.String", "System.Int64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddValue(Il2CppString* a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddValue", {"System.String", "System.UInt64"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddValue(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddValue", {"System.String", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddValueInternal(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddValueInternal", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void UpdateValue(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValue", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    int32_t FindElement(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetElement(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetElementNoThrow(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetElementNoThrow", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetValue(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetValueNoThrow(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueNoThrow", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool GetBoolean(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoolean", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetInt32(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt32", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int64_t GetInt64(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt64", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    float GetSingle(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSingle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppString* GetString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
     uint8_t _tail_0x5b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_SerializationInfo) == 0x60, "sizeof(System_Runtime_Serialization_SerializationInfo)");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfo, m_members) == 0x10, "System_Runtime_Serialization_SerializationInfo.m_members");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfo, m_data) == 0x18, "System_Runtime_Serialization_SerializationInfo.m_data");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfo, m_types) == 0x20, "System_Runtime_Serialization_SerializationInfo.m_types");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfo, m_nameToIndex) == 0x28, "System_Runtime_Serialization_SerializationInfo.m_nameToIndex");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfo, m_currMember) == 0x30, "System_Runtime_Serialization_SerializationInfo.m_currMember");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfo, m_converter) == 0x38, "System_Runtime_Serialization_SerializationInfo.m_converter");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfo, m_fullTypeName) == 0x40, "System_Runtime_Serialization_SerializationInfo.m_fullTypeName");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfo, m_assemName) == 0x48, "System_Runtime_Serialization_SerializationInfo.m_assemName");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfo, objectType) == 0x50, "System_Runtime_Serialization_SerializationInfo.objectType");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfo, isFullTypeNameSetExplicit) == 0x58, "System_Runtime_Serialization_SerializationInfo.isFullTypeNameSetExplicit");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfo, isAssemblyNameSetExplicit) == 0x59, "System_Runtime_Serialization_SerializationInfo.isAssemblyNameSetExplicit");
+static_assert(offsetof(System_Runtime_Serialization_SerializationInfo, requireSameTokenInPartialTrust) == 0x5a, "System_Runtime_Serialization_SerializationInfo.requireSameTokenInPartialTrust");
 
 }  // namespace pha::game

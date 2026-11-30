@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/Hashes.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,23 +28,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_StyleRule;
-struct UnityEngine_UIElements_StyleSelector;
-
-struct alignas(8) UnityEngine_UIElements_StyleComplexSelector : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_Hashes ancestorHashes;  // 0x10
-    int32_t m_Specificity;  // 0x14
-    ::pha::game::UnityEngine_UIElements_StyleRule* _rule_k__BackingField;  // 0x18
-    bool m_isSimple;  // 0x20
-    uint8_t _pad_0x21[0x7];
-    Il2CppArray<::pha::game::UnityEngine_UIElements_StyleSelector*>* m_Selectors;  // 0x28
-    int32_t ruleIndex;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_UIElements_StyleComplexSelector* nextInTable;  // 0x38
-    int32_t orderInStyleSheet;  // 0x40
-    uint8_t _tail_0x44[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleComplexSelector : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* ancestorHashes;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    int32_t m_Specificity;  // 0x20
+    uint8_t _pad_0x24[0xc];
+    bool m_isSimple;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    Il2CppObject* m_Selectors;  // 0x38
+    int32_t ruleIndex;  // 0x40
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* nextInTable;  // 0x48
+    int32_t orderInStyleSheet;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleComplexSelector");
+        return klass;
+    }
+    int32_t get_specificity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_specificity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_rule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rule(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rule", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isSimple() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSimple", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_selectors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectors(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnBeforeSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAfterDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CachePseudoStateMasks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CachePseudoStateMasks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static int32_t StyleSelectorPartCompare(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StyleSelectorPartCompare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    void CalculateHashes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateHashes", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleComplexSelector) == 0x48, "sizeof(UnityEngine_UIElements_StyleComplexSelector)");
+static_assert(offsetof(UnityEngine_UIElements_StyleComplexSelector, ancestorHashes) == 0x10, "UnityEngine_UIElements_StyleComplexSelector.ancestorHashes");
+static_assert(offsetof(UnityEngine_UIElements_StyleComplexSelector, m_Specificity) == 0x20, "UnityEngine_UIElements_StyleComplexSelector.m_Specificity");
+static_assert(offsetof(UnityEngine_UIElements_StyleComplexSelector, m_isSimple) == 0x30, "UnityEngine_UIElements_StyleComplexSelector.m_isSimple");
+static_assert(offsetof(UnityEngine_UIElements_StyleComplexSelector, m_Selectors) == 0x38, "UnityEngine_UIElements_StyleComplexSelector.m_Selectors");
+static_assert(offsetof(UnityEngine_UIElements_StyleComplexSelector, ruleIndex) == 0x40, "UnityEngine_UIElements_StyleComplexSelector.ruleIndex");
+static_assert(offsetof(UnityEngine_UIElements_StyleComplexSelector, nextInTable) == 0x48, "UnityEngine_UIElements_StyleComplexSelector.nextInTable");
+static_assert(offsetof(UnityEngine_UIElements_StyleComplexSelector, orderInStyleSheet) == 0x50, "UnityEngine_UIElements_StyleComplexSelector.orderInStyleSheet");
 
 }  // namespace pha::game

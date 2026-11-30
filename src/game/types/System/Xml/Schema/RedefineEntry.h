@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchema;
-struct System_Xml_Schema_XmlSchemaRedefine;
-
-struct alignas(8) System_Xml_Schema_RedefineEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_Schema_XmlSchemaRedefine* redefine;  // 0x10
-    ::pha::game::System_Xml_Schema_XmlSchema* schemaToUpdate;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_Schema_RedefineEntry : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* redefine;  // 0x10
+    Il2CppObject* schemaToUpdate;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.RedefineEntry");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_RedefineEntry) == 0x20, "sizeof(System_Xml_Schema_RedefineEntry)");
+static_assert(offsetof(System_Xml_Schema_RedefineEntry, redefine) == 0x10, "System_Xml_Schema_RedefineEntry.redefine");
+static_assert(offsetof(System_Xml_Schema_RedefineEntry, schemaToUpdate) == 0x18, "System_Xml_Schema_RedefineEntry.schemaToUpdate");
 
 }  // namespace pha::game

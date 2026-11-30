@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,156 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Dynamic_BindingRestrictions;
-struct System_Linq_Expressions_Expression;
-
-struct alignas(8) System_Dynamic_DynamicMetaObject : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Dynamic_DynamicMetaObject : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* _value;  // 0x10
-    ::pha::game::System_Linq_Expressions_Expression* _Expression_k__BackingField;  // 0x18
-    ::pha::game::System_Dynamic_BindingRestrictions* _Restrictions_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Dynamic.DynamicMetaObject");
+        return klass;
+    }
+    Il2CppObject* get_Expression() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Expression", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Restrictions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Restrictions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_HasValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_RuntimeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RuntimeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_LimitType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LimitType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* BindConvert(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindConvert", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BindGetMember(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindGetMember", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BindSetMember(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindSetMember", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* BindDeleteMember(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindDeleteMember", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BindGetIndex(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindGetIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* BindSetIndex(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindSetIndex", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* BindDeleteIndex(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindDeleteIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* BindInvokeMember(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindInvokeMember", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* BindInvoke(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindInvoke", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* BindCreateInstance(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindCreateInstance", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* BindUnaryOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindUnaryOperation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BindBinaryOperation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindBinaryOperation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetDynamicMemberNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDynamicMemberNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Dynamic_DynamicMetaObject) == 0x28, "sizeof(System_Dynamic_DynamicMetaObject)");
+static_assert(offsetof(System_Dynamic_DynamicMetaObject, _value) == 0x10, "System_Dynamic_DynamicMetaObject._value");
 
 }  // namespace pha::game

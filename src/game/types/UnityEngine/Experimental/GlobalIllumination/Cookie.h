@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Experimental_GlobalIllumination_Cookie : ::pha::il2cpp::Il2CppObject {
-    int32_t instanceID;  // 0x10
-    float scale;  // 0x14
-    ::pha::unity::Vector2 sizes;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_GlobalIllumination_Cookie {
+    int32_t instanceID;  // 0x0
+    float scale;  // 0x4
+    Il2CppObject* sizes;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.GlobalIllumination.Cookie");
+        return klass;
+    }
+    static Il2CppObject* Defaults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Defaults", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_GlobalIllumination_Cookie) == 0x20, "sizeof(UnityEngine_Experimental_GlobalIllumination_Cookie)");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_Cookie, instanceID) == 0x0, "UnityEngine_Experimental_GlobalIllumination_Cookie.instanceID");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_Cookie, scale) == 0x4, "UnityEngine_Experimental_GlobalIllumination_Cookie.scale");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_Cookie, sizes) == 0x8, "UnityEngine_Experimental_GlobalIllumination_Cookie.sizes");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_Kernel32_REG_TZI_FORMAT : ::pha::il2cpp::Il2CppObject {
-    int32_t Bias;  // 0x10
-    int32_t StandardBias;  // 0x14
-    int32_t DaylightBias;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::Interop_Kernel32_SYSTEMTIME StandardDate;  // 0x20
-    ::pha::game::Interop_Kernel32_SYSTEMTIME DaylightDate;  // 0x30
+#pragma pack(push, 1)
+struct Interop_Kernel32_REG_TZI_FORMAT {
+    int32_t Bias;  // 0x0
+    int32_t StandardBias;  // 0x4
+    int32_t DaylightBias;  // 0x8
+    ::pha::game::Interop_Kernel32_SYSTEMTIME StandardDate;  // 0xc
+    ::pha::game::Interop_Kernel32_SYSTEMTIME DaylightDate;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.Kernel32.REG_TZI_FORMAT");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_Kernel32_REG_TZI_FORMAT) == 0x40, "sizeof(Interop_Kernel32_REG_TZI_FORMAT)");
+static_assert(offsetof(Interop_Kernel32_REG_TZI_FORMAT, Bias) == 0x0, "Interop_Kernel32_REG_TZI_FORMAT.Bias");
+static_assert(offsetof(Interop_Kernel32_REG_TZI_FORMAT, StandardBias) == 0x4, "Interop_Kernel32_REG_TZI_FORMAT.StandardBias");
+static_assert(offsetof(Interop_Kernel32_REG_TZI_FORMAT, DaylightBias) == 0x8, "Interop_Kernel32_REG_TZI_FORMAT.DaylightBias");
+static_assert(offsetof(Interop_Kernel32_REG_TZI_FORMAT, StandardDate) == 0xc, "Interop_Kernel32_REG_TZI_FORMAT.StandardDate");
+static_assert(offsetof(Interop_Kernel32_REG_TZI_FORMAT, DaylightDate) == 0x1c, "Interop_Kernel32_REG_TZI_FORMAT.DaylightDate");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/FixedBytes16Align8.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,41 +28,109 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Collections_FixedBytes512Align8 {
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0000;  // 0x0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0016;  // 0x10
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0032;  // 0x20
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0048;  // 0x30
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0064;  // 0x40
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0080;  // 0x50
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0096;  // 0x60
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0112;  // 0x70
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0128;  // 0x80
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0144;  // 0x90
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0160;  // 0xa0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0176;  // 0xb0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0192;  // 0xc0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0208;  // 0xd0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0224;  // 0xe0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0240;  // 0xf0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0256;  // 0x100
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0272;  // 0x110
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0288;  // 0x120
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0304;  // 0x130
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0320;  // 0x140
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0336;  // 0x150
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0352;  // 0x160
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0368;  // 0x170
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0384;  // 0x180
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0400;  // 0x190
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0416;  // 0x1a0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0432;  // 0x1b0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0448;  // 0x1c0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0464;  // 0x1d0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0480;  // 0x1e0
-    ::pha::game::Unity_Collections_FixedBytes16Align8 offset0496;  // 0x1f0
+    Il2CppObject* offset0000;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* offset0016;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* offset0032;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* offset0048;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* offset0064;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* offset0080;  // 0x50
+    uint8_t _pad_0x58[0x8];
+    Il2CppObject* offset0096;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    Il2CppObject* offset0112;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    Il2CppObject* offset0128;  // 0x80
+    uint8_t _pad_0x88[0x8];
+    Il2CppObject* offset0144;  // 0x90
+    uint8_t _pad_0x98[0x8];
+    Il2CppObject* offset0160;  // 0xa0
+    uint8_t _pad_0xa8[0x8];
+    Il2CppObject* offset0176;  // 0xb0
+    uint8_t _pad_0xb8[0x8];
+    Il2CppObject* offset0192;  // 0xc0
+    uint8_t _pad_0xc8[0x8];
+    Il2CppObject* offset0208;  // 0xd0
+    uint8_t _pad_0xd8[0x8];
+    Il2CppObject* offset0224;  // 0xe0
+    uint8_t _pad_0xe8[0x8];
+    Il2CppObject* offset0240;  // 0xf0
+    uint8_t _pad_0xf8[0x8];
+    Il2CppObject* offset0256;  // 0x100
+    uint8_t _pad_0x108[0x8];
+    Il2CppObject* offset0272;  // 0x110
+    uint8_t _pad_0x118[0x8];
+    Il2CppObject* offset0288;  // 0x120
+    uint8_t _pad_0x128[0x8];
+    Il2CppObject* offset0304;  // 0x130
+    uint8_t _pad_0x138[0x8];
+    Il2CppObject* offset0320;  // 0x140
+    uint8_t _pad_0x148[0x8];
+    Il2CppObject* offset0336;  // 0x150
+    uint8_t _pad_0x158[0x8];
+    Il2CppObject* offset0352;  // 0x160
+    uint8_t _pad_0x168[0x8];
+    Il2CppObject* offset0368;  // 0x170
+    uint8_t _pad_0x178[0x8];
+    Il2CppObject* offset0384;  // 0x180
+    uint8_t _pad_0x188[0x8];
+    Il2CppObject* offset0400;  // 0x190
+    uint8_t _pad_0x198[0x8];
+    Il2CppObject* offset0416;  // 0x1a0
+    uint8_t _pad_0x1a8[0x8];
+    Il2CppObject* offset0432;  // 0x1b0
+    uint8_t _pad_0x1b8[0x8];
+    Il2CppObject* offset0448;  // 0x1c0
+    uint8_t _pad_0x1c8[0x8];
+    Il2CppObject* offset0464;  // 0x1d0
+    uint8_t _pad_0x1d8[0x8];
+    Il2CppObject* offset0480;  // 0x1e0
+    uint8_t _pad_0x1e8[0x8];
+    Il2CppObject* offset0496;  // 0x1f0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.FixedBytes512Align8");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_FixedBytes512Align8) == 0x200, "sizeof(Unity_Collections_FixedBytes512Align8)");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0000) == 0x0, "Unity_Collections_FixedBytes512Align8.offset0000");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0016) == 0x10, "Unity_Collections_FixedBytes512Align8.offset0016");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0032) == 0x20, "Unity_Collections_FixedBytes512Align8.offset0032");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0048) == 0x30, "Unity_Collections_FixedBytes512Align8.offset0048");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0064) == 0x40, "Unity_Collections_FixedBytes512Align8.offset0064");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0080) == 0x50, "Unity_Collections_FixedBytes512Align8.offset0080");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0096) == 0x60, "Unity_Collections_FixedBytes512Align8.offset0096");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0112) == 0x70, "Unity_Collections_FixedBytes512Align8.offset0112");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0128) == 0x80, "Unity_Collections_FixedBytes512Align8.offset0128");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0144) == 0x90, "Unity_Collections_FixedBytes512Align8.offset0144");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0160) == 0xa0, "Unity_Collections_FixedBytes512Align8.offset0160");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0176) == 0xb0, "Unity_Collections_FixedBytes512Align8.offset0176");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0192) == 0xc0, "Unity_Collections_FixedBytes512Align8.offset0192");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0208) == 0xd0, "Unity_Collections_FixedBytes512Align8.offset0208");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0224) == 0xe0, "Unity_Collections_FixedBytes512Align8.offset0224");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0240) == 0xf0, "Unity_Collections_FixedBytes512Align8.offset0240");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0256) == 0x100, "Unity_Collections_FixedBytes512Align8.offset0256");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0272) == 0x110, "Unity_Collections_FixedBytes512Align8.offset0272");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0288) == 0x120, "Unity_Collections_FixedBytes512Align8.offset0288");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0304) == 0x130, "Unity_Collections_FixedBytes512Align8.offset0304");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0320) == 0x140, "Unity_Collections_FixedBytes512Align8.offset0320");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0336) == 0x150, "Unity_Collections_FixedBytes512Align8.offset0336");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0352) == 0x160, "Unity_Collections_FixedBytes512Align8.offset0352");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0368) == 0x170, "Unity_Collections_FixedBytes512Align8.offset0368");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0384) == 0x180, "Unity_Collections_FixedBytes512Align8.offset0384");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0400) == 0x190, "Unity_Collections_FixedBytes512Align8.offset0400");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0416) == 0x1a0, "Unity_Collections_FixedBytes512Align8.offset0416");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0432) == 0x1b0, "Unity_Collections_FixedBytes512Align8.offset0432");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0448) == 0x1c0, "Unity_Collections_FixedBytes512Align8.offset0448");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0464) == 0x1d0, "Unity_Collections_FixedBytes512Align8.offset0464");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0480) == 0x1e0, "Unity_Collections_FixedBytes512Align8.offset0480");
+static_assert(offsetof(Unity_Collections_FixedBytes512Align8, offset0496) == 0x1f0, "Unity_Collections_FixedBytes512Align8.offset0496");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,36 +29,40 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct LobbyController;
-struct Photon_Realtime_RoomOptions;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Toggle;
 
+#pragma pack(push, 1)
 struct CreateLobby : ::pha::unity::MonoBehaviour {
     ::pha::game::LobbyController* lobby;  // 0x20
-    ::pha::game::UnityEngine_UI_Toggle* privateToggle;  // 0x28
-    ::pha::game::UnityEngine_UI_Toggle* twoPlayers;  // 0x30
-    ::pha::game::UnityEngine_UI_Toggle* threePlayers;  // 0x38
-    ::pha::game::UnityEngine_UI_Toggle* fourPlayers;  // 0x40
-    ::pha::game::TMPro_TextMeshProUGUI* languageText;  // 0x48
-    ::pha::game::UnityEngine_UI_Button* languageLeftButton;  // 0x50
-    ::pha::game::UnityEngine_UI_Button* languageRightButton;  // 0x58
-    int32_t languageValue;  // 0x60
-    uint8_t _pad_0x64[0x4];
-    ::pha::game::Photon_Realtime_RoomOptions* roomOptions;  // 0x68
+    Il2CppObject* privateToggle;  // 0x28
+    Il2CppObject* twoPlayers;  // 0x30
+    Il2CppObject* threePlayers;  // 0x38
+    Il2CppObject* fourPlayers;  // 0x40
+    Il2CppObject* hardwareVrContainer;  // 0x48
+    Il2CppObject* hardwareMicrophoneContainer;  // 0x50
+    Il2CppObject* hardwareVrRequired;  // 0x58
+    Il2CppObject* hardwareMicrophoneRequired;  // 0x60
+    Il2CppObject* playstyleCasual;  // 0x68
+    Il2CppObject* playstyleHardCore;  // 0x70
+    Il2CppObject* playstyleRoleplay;  // 0x78
+    Il2CppObject* languageText;  // 0x80
+    Il2CppObject* languageLeftButton;  // 0x88
+    Il2CppObject* languageRightButton;  // 0x90
+    int32_t languageValue;  // 0x98
+    uint8_t _pad_0x9c[0x4];
+    Il2CppObject* roomOptions;  // 0xa0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CreateLobby");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
@@ -70,53 +75,25 @@ struct CreateLobby : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void SetPrivate(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPrivate", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetMaxPlayers(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetMaxPlayers", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void LanguageChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LanguageChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppString* GetLanguageText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetLanguageText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetAbbText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetAbbText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CreateLobby, lobby) == 0x20, "CreateLobby.lobby");
 static_assert(offsetof(CreateLobby, privateToggle) == 0x28, "CreateLobby.privateToggle");
 static_assert(offsetof(CreateLobby, twoPlayers) == 0x30, "CreateLobby.twoPlayers");
 static_assert(offsetof(CreateLobby, threePlayers) == 0x38, "CreateLobby.threePlayers");
 static_assert(offsetof(CreateLobby, fourPlayers) == 0x40, "CreateLobby.fourPlayers");
-static_assert(offsetof(CreateLobby, languageText) == 0x48, "CreateLobby.languageText");
-static_assert(offsetof(CreateLobby, languageLeftButton) == 0x50, "CreateLobby.languageLeftButton");
-static_assert(offsetof(CreateLobby, languageRightButton) == 0x58, "CreateLobby.languageRightButton");
-static_assert(offsetof(CreateLobby, languageValue) == 0x60, "CreateLobby.languageValue");
-static_assert(offsetof(CreateLobby, roomOptions) == 0x68, "CreateLobby.roomOptions");
-static_assert(sizeof(CreateLobby) == 0x70, "sizeof(CreateLobby)");
+static_assert(offsetof(CreateLobby, hardwareVrContainer) == 0x48, "CreateLobby.hardwareVrContainer");
+static_assert(offsetof(CreateLobby, hardwareMicrophoneContainer) == 0x50, "CreateLobby.hardwareMicrophoneContainer");
+static_assert(offsetof(CreateLobby, hardwareVrRequired) == 0x58, "CreateLobby.hardwareVrRequired");
+static_assert(offsetof(CreateLobby, hardwareMicrophoneRequired) == 0x60, "CreateLobby.hardwareMicrophoneRequired");
+static_assert(offsetof(CreateLobby, playstyleCasual) == 0x68, "CreateLobby.playstyleCasual");
+static_assert(offsetof(CreateLobby, playstyleHardCore) == 0x70, "CreateLobby.playstyleHardCore");
+static_assert(offsetof(CreateLobby, playstyleRoleplay) == 0x78, "CreateLobby.playstyleRoleplay");
+static_assert(offsetof(CreateLobby, languageText) == 0x80, "CreateLobby.languageText");
+static_assert(offsetof(CreateLobby, languageLeftButton) == 0x88, "CreateLobby.languageLeftButton");
+static_assert(offsetof(CreateLobby, languageRightButton) == 0x90, "CreateLobby.languageRightButton");
+static_assert(offsetof(CreateLobby, languageValue) == 0x98, "CreateLobby.languageValue");
+static_assert(offsetof(CreateLobby, roomOptions) == 0xa0, "CreateLobby.roomOptions");
 
 }  // namespace pha::game

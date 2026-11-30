@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,63 +28,546 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Mody_ModyEvent;
-struct Doozy_Runtime_UIManager_Events_VisibilityStateEvent;
-struct Doozy_Runtime_UIManager_Input_MultiplayerInfo;
-struct System_Collections_Generic_HashSet_Reaction_;
-struct System_Collections_Generic_List_Progressor_;
-struct UnityEngine_Canvas;
-struct UnityEngine_CanvasGroup;
-struct UnityEngine_Coroutine;
-struct UnityEngine_Events_UnityAction_ShowHideExecute_;
-struct UnityEngine_RectTransform;
-struct UnityEngine_UI_GraphicRaycaster;
-
-struct alignas(8) Doozy_Runtime_UIManager_Containers_UIContainer : ::pha::unity::MonoBehaviour {
-    ::pha::game::Doozy_Runtime_UIManager_Input_MultiplayerInfo* MultiplayerInfo;  // 0x20
-    ::pha::game::UnityEngine_Canvas* m_Canvas;  // 0x28
-    ::pha::game::UnityEngine_CanvasGroup* m_CanvasGroup;  // 0x30
-    bool _hasCanvasGroup_k__BackingField;  // 0x38
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Containers_UIContainer : ::pha::unity::MonoBehaviour {
+    Il2CppObject* MultiplayerInfo;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    bool field_38;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::UnityEngine_UI_GraphicRaycaster* m_GraphicRaycaster;  // 0x40
-    ::pha::game::UnityEngine_RectTransform* m_RectTransform;  // 0x48
-    int32_t OnStartBehaviour;  // 0x50
-    int32_t m_LastFrameVisibilityStateChanged;  // 0x54
-    int32_t m_VisibilityState;  // 0x58
-    uint8_t _pad_0x5c[0x4];
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnShowCallback;  // 0x60
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnVisibleCallback;  // 0x68
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnHideCallback;  // 0x70
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnHiddenCallback;  // 0x78
-    ::pha::game::Doozy_Runtime_UIManager_Events_VisibilityStateEvent* OnVisibilityChangedCallback;  // 0x80
-    ::pha::game::System_Collections_Generic_List_Progressor_* ShowProgressors;  // 0x88
-    ::pha::game::System_Collections_Generic_List_Progressor_* HideProgressors;  // 0x90
-    ::pha::game::System_Collections_Generic_List_Progressor_* ShowHideProgressors;  // 0x98
-    ::pha::game::UnityEngine_Events_UnityAction_ShowHideExecute_* _showHideExecute_k__BackingField;  // 0xa0
-    bool _executedFirstCommand_k__BackingField;  // 0xa8
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    int32_t field_54() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x54, sizeof(value)); return value; }
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* ShowProgressors;  // 0x88
+    Il2CppObject* HideProgressors;  // 0x90
+    Il2CppObject* ShowHideProgressors;  // 0x98
+    Il2CppObject* field_a0;  // 0xa0
+    bool field_a8;  // 0xa8
     uint8_t _pad_0xa9[0x3];
-    int32_t _previouslyExecutedCommand_k__BackingField;  // 0xac
-    ::pha::unity::Vector3 CustomStartPosition;  // 0xb0
-    bool UseCustomStartPosition;  // 0xbc
-    bool AutoHideAfterShow;  // 0xbd
+    Il2CppObject* field_ac;  // 0xac
+    Il2CppObject* field_b0() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xb0, sizeof(value)); return value; }
+    uint8_t _pad_0xb4[0x8];
+    bool field_bc;  // 0xbc
+    bool field_bd;  // 0xbd
     uint8_t _pad_0xbe[0x2];
-    float AutoHideAfterShowDelay;  // 0xc0
-    bool DisableGameObjectWhenHidden;  // 0xc4
-    bool DisableCanvasWhenHidden;  // 0xc5
-    bool DisableGraphicRaycasterWhenHidden;  // 0xc6
-    bool ClearSelectedOnShow;  // 0xc7
-    bool ClearSelectedOnHide;  // 0xc8
-    bool AutoSelectAfterShow;  // 0xc9
+    float field_c0;  // 0xc0
+    bool field_c4;  // 0xc4
+    bool field_c5;  // 0xc5
+    bool field_c6;  // 0xc6
+    bool field_c7;  // 0xc7
+    bool field_c8;  // 0xc8
+    bool field_c9;  // 0xc9
     uint8_t _pad_0xca[0x6];
-    ::pha::unity::GameObject* AutoSelectTarget;  // 0xd0
-    ::pha::game::System_Collections_Generic_HashSet_Reaction_* m_ShowReactions;  // 0xd8
-    ::pha::game::System_Collections_Generic_HashSet_Reaction_* m_HideReactions;  // 0xe0
-    ::pha::game::UnityEngine_Coroutine* m_AutoHideCoroutine;  // 0xe8
-    ::pha::game::UnityEngine_Coroutine* m_CoroutineIsShowing;  // 0xf0
-    ::pha::game::UnityEngine_Coroutine* m_CoroutineIsHiding;  // 0xf8
-    ::pha::game::UnityEngine_Coroutine* m_DisableGameObjectWithDelayCoroutine;  // 0x100
+    Il2CppObject* field_d0;  // 0xd0
+    Il2CppObject* field_d8;  // 0xd8
+    Il2CppObject* field_e0;  // 0xe0
+    Il2CppObject* field_e8;  // 0xe8
+    Il2CppObject* field_f0;  // 0xf0
+    Il2CppObject* field_f8;  // 0xf8
+    Il2CppObject* field_100;  // 0x100
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Containers.UIContainer");
+        return klass;
+    }
+    bool get_hasOnHiddenCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasOnHiddenCallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_showHideExecute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_showHideExecute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Toggle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Toggle", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_totalDurationForShow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalDurationForShow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    ::pha::game::u__d20__d3a__d26__d37__d21__d1e__d37__d2b__d22_ get_visibilityState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visibilityState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d20__d3a__d26__d37__d21__d1e__d37__d2b__d22_>(this);
+    }
+    bool IsDestroyed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDestroyed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Show(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Show", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d1c__d1e__d30__d28__d36__d30__d2a__d33__d30_ get_previouslyExecutedCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previouslyExecutedCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1c__d1e__d30__d28__d36__d30__d2a__d33__d30_>(this);
+    }
+    void SetMultiplayerInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMultiplayerInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasOnShowCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasOnShowCallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_showHideProgressors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showHideProgressors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_canvasGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canvasGroup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_hasOnVisibleCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasOnVisibleCallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasCallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_graphicRaycaster() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicRaycaster", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_showHideExecute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showHideExecute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void LayoutComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayoutComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Hide(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hide", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasMultiplayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasMultiplayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasCanvasGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasCanvasGroup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Show() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Show", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_hasOnHideCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasOnHideCallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* get_inputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void InstantShow(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantShow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InstantShow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantShow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_executedFirstCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_executedFirstCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isHidden() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isHidden", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InstantToggle(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantToggle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasHideProgressors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasHideProgressors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    bool get_hasShowHideProgressors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasShowHideProgressors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InstantToggle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantToggle", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_anyShowProgressorIsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anyShowProgressorIsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_hideProgressors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hideProgressors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void InstantHide(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantHide", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_anyShowAnimationIsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anyShowAnimationIsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_anyHideProgressorIsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anyHideProgressorIsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Rebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_multiplayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_hasShowProgressors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasShowProgressors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_totalDurationForHide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalDurationForHide", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_anyProgressorIsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anyProgressorIsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_inTransition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inTransition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isHiding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isHiding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_canvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canvas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isVisible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InstantHide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantHide", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isShowing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isShowing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Hide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hide", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_anyAnimationIsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anyAnimationIsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_showProgressors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showProgressors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_hasOnVisibilityChangedCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasOnVisibilityChangedCallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasProgressors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasProgressors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_playerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_anyShowHideProgressorIsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anyShowHideProgressorIsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void GraphicUpdateComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GraphicUpdateComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetCustomStartPosition(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomStartPosition", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Toggle(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Toggle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_anyHideAnimationIsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anyHideAnimationIsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Containers_UIContainer) == 0x108, "sizeof(Doozy_Runtime_UIManager_Containers_UIContainer)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, MultiplayerInfo) == 0x20, "Doozy_Runtime_UIManager_Containers_UIContainer.MultiplayerInfo");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_28) == 0x28, "Doozy_Runtime_UIManager_Containers_UIContainer.field_28");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_30) == 0x30, "Doozy_Runtime_UIManager_Containers_UIContainer.field_30");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_38) == 0x38, "Doozy_Runtime_UIManager_Containers_UIContainer.field_38");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_40) == 0x40, "Doozy_Runtime_UIManager_Containers_UIContainer.field_40");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_48) == 0x48, "Doozy_Runtime_UIManager_Containers_UIContainer.field_48");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_50) == 0x50, "Doozy_Runtime_UIManager_Containers_UIContainer.field_50");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_58) == 0x58, "Doozy_Runtime_UIManager_Containers_UIContainer.field_58");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_60) == 0x60, "Doozy_Runtime_UIManager_Containers_UIContainer.field_60");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_68) == 0x68, "Doozy_Runtime_UIManager_Containers_UIContainer.field_68");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_70) == 0x70, "Doozy_Runtime_UIManager_Containers_UIContainer.field_70");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_78) == 0x78, "Doozy_Runtime_UIManager_Containers_UIContainer.field_78");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_80) == 0x80, "Doozy_Runtime_UIManager_Containers_UIContainer.field_80");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, ShowProgressors) == 0x88, "Doozy_Runtime_UIManager_Containers_UIContainer.ShowProgressors");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, HideProgressors) == 0x90, "Doozy_Runtime_UIManager_Containers_UIContainer.HideProgressors");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, ShowHideProgressors) == 0x98, "Doozy_Runtime_UIManager_Containers_UIContainer.ShowHideProgressors");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_a0) == 0xa0, "Doozy_Runtime_UIManager_Containers_UIContainer.field_a0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_a8) == 0xa8, "Doozy_Runtime_UIManager_Containers_UIContainer.field_a8");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_ac) == 0xac, "Doozy_Runtime_UIManager_Containers_UIContainer.field_ac");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_bc) == 0xbc, "Doozy_Runtime_UIManager_Containers_UIContainer.field_bc");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_bd) == 0xbd, "Doozy_Runtime_UIManager_Containers_UIContainer.field_bd");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_c0) == 0xc0, "Doozy_Runtime_UIManager_Containers_UIContainer.field_c0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_c4) == 0xc4, "Doozy_Runtime_UIManager_Containers_UIContainer.field_c4");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_c5) == 0xc5, "Doozy_Runtime_UIManager_Containers_UIContainer.field_c5");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_c6) == 0xc6, "Doozy_Runtime_UIManager_Containers_UIContainer.field_c6");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_c7) == 0xc7, "Doozy_Runtime_UIManager_Containers_UIContainer.field_c7");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_c8) == 0xc8, "Doozy_Runtime_UIManager_Containers_UIContainer.field_c8");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_c9) == 0xc9, "Doozy_Runtime_UIManager_Containers_UIContainer.field_c9");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_d0) == 0xd0, "Doozy_Runtime_UIManager_Containers_UIContainer.field_d0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_d8) == 0xd8, "Doozy_Runtime_UIManager_Containers_UIContainer.field_d8");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_e0) == 0xe0, "Doozy_Runtime_UIManager_Containers_UIContainer.field_e0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_e8) == 0xe8, "Doozy_Runtime_UIManager_Containers_UIContainer.field_e8");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_f0) == 0xf0, "Doozy_Runtime_UIManager_Containers_UIContainer.field_f0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_f8) == 0xf8, "Doozy_Runtime_UIManager_Containers_UIContainer.field_f8");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIContainer, field_100) == 0x100, "Doozy_Runtime_UIManager_Containers_UIContainer.field_100");
 
 }  // namespace pha::game

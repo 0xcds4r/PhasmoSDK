@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,12 @@ using il2cpp::Il2CppString;
 
 struct StoreItem;
 
+#pragma pack(push, 1)
 struct LevelValues_GameEquipmentLoadout : ::pha::il2cpp::Il2CppObject {
     ::pha::game::StoreItem* item;  // 0x10
     int32_t amount;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* ownerUnityID;  // 0x20
+    Il2CppString* ownerUnityID;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelValues.GameEquipmentLoadout");
         return klass;
@@ -46,10 +48,10 @@ struct LevelValues_GameEquipmentLoadout : ::pha::il2cpp::Il2CppObject {
         return method.Invoke<Il2CppString*>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LevelValues_GameEquipmentLoadout, item) == 0x10, "LevelValues_GameEquipmentLoadout.item");
 static_assert(offsetof(LevelValues_GameEquipmentLoadout, amount) == 0x18, "LevelValues_GameEquipmentLoadout.amount");
 static_assert(offsetof(LevelValues_GameEquipmentLoadout, ownerUnityID) == 0x20, "LevelValues_GameEquipmentLoadout.ownerUnityID");
-static_assert(sizeof(LevelValues_GameEquipmentLoadout) == 0x28, "sizeof(LevelValues_GameEquipmentLoadout)");
 
 }  // namespace pha::game

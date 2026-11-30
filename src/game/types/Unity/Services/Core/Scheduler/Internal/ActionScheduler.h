@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/LowLevel/PlayerLoopSystem.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,21 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_long__ScheduledInvocation_;
-struct System_Collections_Generic_List_ScheduledInvocation_;
-struct Unity_Services_Core_Scheduler_Internal_ITimeProvider;
-struct Unity_Services_Core_Scheduler_Internal_MinimumBinaryHeap_ScheduledInvocation_;
-
-struct alignas(8) Unity_Services_Core_Scheduler_Internal_ActionScheduler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_LowLevel_PlayerLoopSystem SchedulerLoopSystem;  // 0x10
-    ::pha::game::Unity_Services_Core_Scheduler_Internal_ITimeProvider* m_TimeProvider;  // 0x38
+#pragma pack(push, 1)
+struct Unity_Services_Core_Scheduler_Internal_ActionScheduler : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* SchedulerLoopSystem;  // 0x10
+    uint8_t _pad_0x18[0x20];
+    Il2CppObject* m_TimeProvider;  // 0x38
     Il2CppObject* m_Lock;  // 0x40
-    ::pha::game::Unity_Services_Core_Scheduler_Internal_MinimumBinaryHeap_ScheduledInvocation_* m_ScheduledActions;  // 0x48
-    ::pha::game::System_Collections_Generic_Dictionary_long__ScheduledInvocation_* m_IdScheduledInvocationMap;  // 0x50
-    ::pha::game::System_Collections_Generic_List_ScheduledInvocation_* m_ExpiredActions;  // 0x58
+    Il2CppObject* m_ScheduledActions;  // 0x48
+    Il2CppObject* m_IdScheduledInvocationMap;  // 0x50
+    Il2CppObject* m_ExpiredActions;  // 0x58
     int64_t m_NextId;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Scheduler.Internal.ActionScheduler");
+        return klass;
+    }
+    int64_t ScheduleAction(Il2CppObject* a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScheduleAction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0, a1);
+    }
+    void CancelAction(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteExpiredActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteExpiredActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void UpdateCurrentPlayerLoopWith(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCurrentPlayerLoopWith", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void JoinPlayerLoopSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("JoinPlayerLoopSystem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Scheduler_Internal_ActionScheduler) == 0x68, "sizeof(Unity_Services_Core_Scheduler_Internal_ActionScheduler)");
+static_assert(offsetof(Unity_Services_Core_Scheduler_Internal_ActionScheduler, SchedulerLoopSystem) == 0x10, "Unity_Services_Core_Scheduler_Internal_ActionScheduler.SchedulerLoopSystem");
+static_assert(offsetof(Unity_Services_Core_Scheduler_Internal_ActionScheduler, m_TimeProvider) == 0x38, "Unity_Services_Core_Scheduler_Internal_ActionScheduler.m_TimeProvider");
+static_assert(offsetof(Unity_Services_Core_Scheduler_Internal_ActionScheduler, m_Lock) == 0x40, "Unity_Services_Core_Scheduler_Internal_ActionScheduler.m_Lock");
+static_assert(offsetof(Unity_Services_Core_Scheduler_Internal_ActionScheduler, m_ScheduledActions) == 0x48, "Unity_Services_Core_Scheduler_Internal_ActionScheduler.m_ScheduledActions");
+static_assert(offsetof(Unity_Services_Core_Scheduler_Internal_ActionScheduler, m_IdScheduledInvocationMap) == 0x50, "Unity_Services_Core_Scheduler_Internal_ActionScheduler.m_IdScheduledInvocationMap");
+static_assert(offsetof(Unity_Services_Core_Scheduler_Internal_ActionScheduler, m_ExpiredActions) == 0x58, "Unity_Services_Core_Scheduler_Internal_ActionScheduler.m_ExpiredActions");
+static_assert(offsetof(Unity_Services_Core_Scheduler_Internal_ActionScheduler, m_NextId) == 0x60, "Unity_Services_Core_Scheduler_Internal_ActionScheduler.m_NextId");
 
 }  // namespace pha::game

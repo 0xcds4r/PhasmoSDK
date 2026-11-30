@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_NamespaceList;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaAny : ::pha::game::System_Xml_Schema_XmlSchemaParticle {
-    ::pha::il2cpp::Il2CppString* ns;  // 0x88
-    int32_t processContents;  // 0x90
-    uint8_t _pad_0x94[0x4];
-    ::pha::game::System_Xml_Schema_NamespaceList* namespaceList;  // 0x98
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaAny : ::pha::game::System_Xml_Schema_XmlSchemaParticle {
+    Il2CppString* ns;  // 0x78
+    Il2CppObject* processContents;  // 0x80
+    Il2CppObject* namespaceList;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaAny");
+        return klass;
+    }
+    Il2CppString* get_Namespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Namespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Namespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ProcessContents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ProcessContents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_NamespaceList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamespaceList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_ResolvedNamespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResolvedNamespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_ProcessContentsCorrect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProcessContentsCorrect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_NameString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void BuildNamespaceList(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildNamespaceList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BuildNamespaceListV1Compat(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildNamespaceListV1Compat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Allows(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Allows", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaAny) == 0xa0, "sizeof(System_Xml_Schema_XmlSchemaAny)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAny, ns) == 0x78, "System_Xml_Schema_XmlSchemaAny.ns");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAny, processContents) == 0x80, "System_Xml_Schema_XmlSchemaAny.processContents");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAny, namespaceList) == 0x88, "System_Xml_Schema_XmlSchemaAny.namespaceList");
 
 }  // namespace pha::game

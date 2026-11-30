@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MS_Internal_Xml_Cache_XPathNode;
-
-struct alignas(8) MS_Internal_Xml_Cache_XPathNodePageInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct MS_Internal_Xml_Cache_XPathNodePageInfo : ::pha::il2cpp::Il2CppObject {
     int32_t _pageNum;  // 0x10
     int32_t _nodeCount;  // 0x14
-    Il2CppArray<::pha::game::MS_Internal_Xml_Cache_XPathNode*>* _pageNext;  // 0x18
+    Il2CppObject* _pageNext;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MS.Internal.Xml.Cache.XPathNodePageInfo");
+        return klass;
+    }
+    int32_t get_PageNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PageNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_NodeCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_NextPage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NextPage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MS_Internal_Xml_Cache_XPathNodePageInfo) == 0x20, "sizeof(MS_Internal_Xml_Cache_XPathNodePageInfo)");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathNodePageInfo, _pageNum) == 0x10, "MS_Internal_Xml_Cache_XPathNodePageInfo._pageNum");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathNodePageInfo, _nodeCount) == 0x14, "MS_Internal_Xml_Cache_XPathNodePageInfo._nodeCount");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathNodePageInfo, _pageNext) == 0x18, "MS_Internal_Xml_Cache_XPathNodePageInfo._pageNext");
 
 }  // namespace pha::game

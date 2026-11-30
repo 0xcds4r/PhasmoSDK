@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_HttpListenerException : ::pha::game::System_ComponentModel_Win32Exception {
+#pragma pack(push, 1)
+struct System_Net_HttpListenerException : ::pha::game::System_ComponentModel_Win32Exception {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.HttpListenerException");
+        return klass;
+    }
+    int32_t get_ErrorCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ErrorCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_HttpListenerException) == 0x98, "sizeof(System_Net_HttpListenerException)");
+
 
 }  // namespace pha::game

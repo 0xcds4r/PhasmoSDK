@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__GameObject_;
-
-struct alignas(8) Photon_Pun_DefaultPool : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_string__GameObject_* ResourceCache;  // 0x10
+#pragma pack(push, 1)
+struct Photon_Pun_DefaultPool : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* ResourceCache;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.DefaultPool");
+        return klass;
+    }
+    Il2CppObject* Instantiate(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Instantiate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void Destroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Destroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_DefaultPool) == 0x18, "sizeof(Photon_Pun_DefaultPool)");
+static_assert(offsetof(Photon_Pun_DefaultPool, ResourceCache) == 0x10, "Photon_Pun_DefaultPool.ResourceCache");
 
 }  // namespace pha::game

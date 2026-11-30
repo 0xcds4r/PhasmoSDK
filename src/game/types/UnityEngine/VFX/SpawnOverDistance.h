@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_VFX_SpawnOverDistance : ::pha::game::UnityEngine_VFX_VFXSpawnerCallbacks {
-    ::pha::unity::Vector3 m_OldPosition;  // 0x18
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_VFX_SpawnOverDistance : ::pha::game::UnityEngine_VFX_VFXSpawnerCallbacks {
+    Il2CppObject* m_OldPosition;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.SpawnOverDistance");
+        return klass;
+    }
+    void OnPlay(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlay", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnUpdate(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnStop(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStop", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_SpawnOverDistance) == 0x28, "sizeof(UnityEngine_VFX_SpawnOverDistance)");
+static_assert(offsetof(UnityEngine_VFX_SpawnOverDistance, m_OldPosition) == 0x18, "UnityEngine_VFX_SpawnOverDistance.m_OldPosition");
 
 }  // namespace pha::game

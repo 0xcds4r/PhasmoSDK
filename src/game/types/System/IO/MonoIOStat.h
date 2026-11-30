@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_MonoIOStat : ::pha::il2cpp::Il2CppObject {
-    int32_t fileAttributes;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    int64_t Length;  // 0x18
-    int64_t CreationTime;  // 0x20
-    int64_t LastAccessTime;  // 0x28
-    int64_t LastWriteTime;  // 0x30
+#pragma pack(push, 1)
+struct System_IO_MonoIOStat {
+    Il2CppObject* fileAttributes;  // 0x0
+    int64_t Length;  // 0x8
+    int64_t CreationTime;  // 0x10
+    int64_t LastAccessTime;  // 0x18
+    int64_t LastWriteTime;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.MonoIOStat");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_MonoIOStat) == 0x38, "sizeof(System_IO_MonoIOStat)");
+static_assert(offsetof(System_IO_MonoIOStat, fileAttributes) == 0x0, "System_IO_MonoIOStat.fileAttributes");
+static_assert(offsetof(System_IO_MonoIOStat, Length) == 0x8, "System_IO_MonoIOStat.Length");
+static_assert(offsetof(System_IO_MonoIOStat, CreationTime) == 0x10, "System_IO_MonoIOStat.CreationTime");
+static_assert(offsetof(System_IO_MonoIOStat, LastAccessTime) == 0x18, "System_IO_MonoIOStat.LastAccessTime");
+static_assert(offsetof(System_IO_MonoIOStat, LastWriteTime) == 0x20, "System_IO_MonoIOStat.LastWriteTime");
 
 }  // namespace pha::game

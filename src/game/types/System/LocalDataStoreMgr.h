@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__LocalDataStoreSlot_;
-struct System_Collections_Generic_List_LocalDataStore_;
-
-struct alignas(8) System_LocalDataStoreMgr : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<bool>* m_SlotInfoTable;  // 0x10
+#pragma pack(push, 1)
+struct System_LocalDataStoreMgr : ::pha::il2cpp::Il2CppObject {
+    bool m_SlotInfoTable;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t m_FirstAvailableSlot;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Collections_Generic_List_LocalDataStore_* m_ManagedLocalDataStores;  // 0x20
-    ::pha::game::System_Collections_Generic_Dictionary_string__LocalDataStoreSlot_* m_KeyToSlotMap;  // 0x28
+    Il2CppObject* m_ManagedLocalDataStores;  // 0x20
+    Il2CppObject* m_KeyToSlotMap;  // 0x28
     int64_t m_CookieGenerator;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.LocalDataStoreMgr");
+        return klass;
+    }
+    Il2CppObject* CreateLocalDataStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateLocalDataStore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void DeleteLocalDataStore(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteLocalDataStore", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* AllocateDataSlot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateDataSlot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* AllocateNamedDataSlot(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateNamedDataSlot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetNamedDataSlot(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNamedDataSlot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void FreeNamedDataSlot(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeNamedDataSlot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FreeDataSlot(int32_t a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeDataSlot", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ValidateSlot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateSlot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetSlotTableLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSlotTableLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_LocalDataStoreMgr) == 0x38, "sizeof(System_LocalDataStoreMgr)");
+static_assert(offsetof(System_LocalDataStoreMgr, m_SlotInfoTable) == 0x10, "System_LocalDataStoreMgr.m_SlotInfoTable");
+static_assert(offsetof(System_LocalDataStoreMgr, m_FirstAvailableSlot) == 0x18, "System_LocalDataStoreMgr.m_FirstAvailableSlot");
+static_assert(offsetof(System_LocalDataStoreMgr, m_ManagedLocalDataStores) == 0x20, "System_LocalDataStoreMgr.m_ManagedLocalDataStores");
+static_assert(offsetof(System_LocalDataStoreMgr, m_KeyToSlotMap) == 0x28, "System_LocalDataStoreMgr.m_KeyToSlotMap");
+static_assert(offsetof(System_LocalDataStoreMgr, m_CookieGenerator) == 0x30, "System_LocalDataStoreMgr.m_CookieGenerator");
 
 }  // namespace pha::game

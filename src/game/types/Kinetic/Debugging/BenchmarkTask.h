@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-
-struct alignas(8) Kinetic_Debugging_BenchmarkTask : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    ::pha::game::UnityEngine_Events_UnityEvent* benchmarkTask;  // 0x18
-    int32_t endCondition;  // 0x20
-    float delay;  // 0x24
-    Il2CppArray<int32_t>* expectedSceneIndices;  // 0x28
+#pragma pack(push, 1)
+struct Kinetic_Debugging_BenchmarkTask : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* name;  // 0x10
+    Il2CppObject* benchmarkTask;  // 0x18
+    Il2CppObject* endCondition;  // 0x20
+    float delay() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    int32_t expectedSceneIndices;  // 0x28
+    uint8_t _pad_0x2c[0x4];
     bool sceneLoaded;  // 0x30
     bool taskComplete;  // 0x31
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Kinetic.Debugging.BenchmarkTask");
+        return klass;
+    }
     uint8_t _tail_0x32[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Kinetic_Debugging_BenchmarkTask) == 0x38, "sizeof(Kinetic_Debugging_BenchmarkTask)");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkTask, name) == 0x10, "Kinetic_Debugging_BenchmarkTask.name");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkTask, benchmarkTask) == 0x18, "Kinetic_Debugging_BenchmarkTask.benchmarkTask");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkTask, endCondition) == 0x20, "Kinetic_Debugging_BenchmarkTask.endCondition");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkTask, expectedSceneIndices) == 0x28, "Kinetic_Debugging_BenchmarkTask.expectedSceneIndices");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkTask, sceneLoaded) == 0x30, "Kinetic_Debugging_BenchmarkTask.sceneLoaded");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkTask, taskComplete) == 0x31, "Kinetic_Debugging_BenchmarkTask.taskComplete");
 
 }  // namespace pha::game

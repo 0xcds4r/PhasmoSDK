@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,10 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Newtonsoft/Json/Serialization/JsonContainerContract.h"
-#include "game/types/System/Nullable/MissingMemberHandling_.h"
-#include "game/types/System/Nullable/NullValueHandling_.h"
-#include "game/types/System/Nullable/Required_.h"
-#include "game/types/System/Nullable_bool_.h"
 
 namespace pha::game {
 
@@ -33,33 +30,188 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Serialization_ExtensionDataGetter;
-struct Newtonsoft_Json_Serialization_ExtensionDataSetter;
-struct Newtonsoft_Json_Serialization_JsonPropertyCollection;
-struct Newtonsoft_Json_Serialization_ObjectConstructor_object_;
-struct System_Func_string__string_;
-struct System_Type;
-
-struct alignas(8) Newtonsoft_Json_Serialization_JsonObjectContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContainerContract {
-    int32_t _MemberSerialization_k__BackingField;  // 0xc0
-    uint8_t _pad_0xc4[0x4];
-    ::pha::game::System_Nullable_MissingMemberHandling_ _MissingMemberHandling_k__BackingField;  // 0xc8
-    ::pha::game::System_Nullable_Required_ _ItemRequired_k__BackingField;  // 0xd0
-    ::pha::game::System_Nullable_NullValueHandling_ _ItemNullValueHandling_k__BackingField;  // 0xd8
-    ::pha::game::Newtonsoft_Json_Serialization_JsonPropertyCollection* _Properties_k__BackingField;  // 0xe0
-    ::pha::game::Newtonsoft_Json_Serialization_ExtensionDataSetter* _ExtensionDataSetter_k__BackingField;  // 0xe8
-    ::pha::game::Newtonsoft_Json_Serialization_ExtensionDataGetter* _ExtensionDataGetter_k__BackingField;  // 0xf0
-    ::pha::game::System_Func_string__string_* _ExtensionDataNameResolver_k__BackingField;  // 0xf8
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_JsonObjectContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContainerContract {
+    uint8_t _pad_0xa0[0x60];
     bool ExtensionDataIsJToken;  // 0x100
-    uint8_t _pad_0x101[0x7];
-    ::pha::game::System_Nullable_bool_ _hasRequiredOrDefaultValueProperties;  // 0x108
-    uint8_t _pad_0x10a[0x6];
-    ::pha::game::Newtonsoft_Json_Serialization_ObjectConstructor_object_* _overrideCreator;  // 0x110
-    ::pha::game::Newtonsoft_Json_Serialization_ObjectConstructor_object_* _parameterizedCreator;  // 0x118
-    ::pha::game::Newtonsoft_Json_Serialization_JsonPropertyCollection* _creatorParameters;  // 0x120
-    ::pha::game::System_Type* _extensionDataValueType;  // 0x128
+    Il2CppObject* _hasRequiredOrDefaultValueProperties;  // 0x101
+    Il2CppObject* _overrideCreator() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x108, sizeof(value)); return value; }
+    uint8_t _pad_0x109[0x7];
+    Il2CppObject* _parameterizedCreator;  // 0x110
+    Il2CppObject* _creatorParameters;  // 0x118
+    Il2CppObject* _extensionDataValueType;  // 0x120
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.JsonObjectContract");
+        return klass;
+    }
+    Il2CppObject* get_MemberSerialization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemberSerialization", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MemberSerialization(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MemberSerialization", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MissingMemberHandling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MissingMemberHandling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MissingMemberHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MissingMemberHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ItemRequired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemRequired", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ItemRequired(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ItemRequired", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ItemNullValueHandling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemNullValueHandling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ItemNullValueHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ItemNullValueHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_CreatorParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CreatorParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_OverrideCreator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OverrideCreator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_OverrideCreator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OverrideCreator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ParameterizedCreator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParameterizedCreator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ParameterizedCreator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ParameterizedCreator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ExtensionDataSetter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExtensionDataSetter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ExtensionDataSetter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ExtensionDataSetter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ExtensionDataGetter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExtensionDataGetter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ExtensionDataGetter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ExtensionDataGetter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ExtensionDataValueType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ExtensionDataValueType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ExtensionDataNameResolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExtensionDataNameResolver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ExtensionDataNameResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ExtensionDataNameResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasRequiredOrDefaultValueProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasRequiredOrDefaultValueProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetUninitializedObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUninitializedObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_JsonObjectContract) == 0x130, "sizeof(Newtonsoft_Json_Serialization_JsonObjectContract)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonObjectContract, ExtensionDataIsJToken) == 0x100, "Newtonsoft_Json_Serialization_JsonObjectContract.ExtensionDataIsJToken");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonObjectContract, _hasRequiredOrDefaultValueProperties) == 0x101, "Newtonsoft_Json_Serialization_JsonObjectContract._hasRequiredOrDefaultValueProperties");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonObjectContract, _parameterizedCreator) == 0x110, "Newtonsoft_Json_Serialization_JsonObjectContract._parameterizedCreator");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonObjectContract, _creatorParameters) == 0x118, "Newtonsoft_Json_Serialization_JsonObjectContract._creatorParameters");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonObjectContract, _extensionDataValueType) == 0x120, "Newtonsoft_Json_Serialization_JsonObjectContract._extensionDataValueType");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,267 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AI_NavMesh : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_AI_NavMesh : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AI.NavMesh");
+        return klass;
+    }
+    static void ClearPreUpdateListeners() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearPreUpdateListeners", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Internal_CallOnNavMeshPreUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CallOnNavMeshPreUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool Raycast(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool CalculatePath(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculatePath", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool CalculatePathInternal(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculatePathInternal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool FindClosestEdge(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindClosestEdge", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool SamplePosition(Il2CppObject* a0, Il2CppObject* a1, float a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SamplePosition", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* AddNavMeshData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNavMeshData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* AddNavMeshData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNavMeshData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void RemoveNavMeshData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveNavMeshData", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool IsValidNavMeshDataHandle(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidNavMeshDataHandle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValidLinkHandle(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidLinkHandle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool InternalSetOwner(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetOwner", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool InternalSetLinkOwner(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetLinkOwner", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static int32_t AddNavMeshDataInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNavMeshDataInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t AddNavMeshDataTransformedInternal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNavMeshDataTransformedInternal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void RemoveNavMeshDataInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveNavMeshDataInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* AddLink(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLink", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void RemoveLink(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLink", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetLinkActive(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLinkActive", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool IsLinkOccupied(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLinkOccupied", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLinkValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLinkValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void SetLinkOwner(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLinkOwner", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t AddLinkInternal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLinkInternal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void RemoveLinkInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLinkInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool IsOffMeshConnectionOccupied(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOffMeshConnectionOccupied", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void SetOffMeshConnectionActive(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOffMeshConnectionActive", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetSettingsByID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSettingsByID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool Raycast_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool CalculatePathInternal_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculatePathInternal_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool FindClosestEdge_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindClosestEdge_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool SamplePosition_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SamplePosition_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static int32_t AddNavMeshDataInternal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNavMeshDataInternal_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t AddNavMeshDataTransformedInternal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNavMeshDataTransformedInternal_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t AddLinkInternal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLinkInternal_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void GetSettingsByID_Injected(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSettingsByID_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AI_NavMesh) == 0x10, "sizeof(UnityEngine_AI_NavMesh)");
+
 
 }  // namespace pha::game

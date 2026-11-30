@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_ObjectIDGenerator : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_ObjectIDGenerator : ::pha::il2cpp::Il2CppObject {
     int32_t m_currentCount;  // 0x10
     int32_t m_currentSize;  // 0x14
-    Il2CppArray<int64_t>* m_ids;  // 0x18
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* m_objs;  // 0x20
+    int64_t m_ids;  // 0x18
+    Il2CppObject* m_objs;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.ObjectIDGenerator");
+        return klass;
+    }
+    int32_t FindElement(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int64_t GetId(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetId", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0, a1);
+    }
+    int64_t HasId(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasId", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0, a1);
+    }
+    void Rehash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rehash", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_ObjectIDGenerator) == 0x28, "sizeof(System_Runtime_Serialization_ObjectIDGenerator)");
+static_assert(offsetof(System_Runtime_Serialization_ObjectIDGenerator, m_currentCount) == 0x10, "System_Runtime_Serialization_ObjectIDGenerator.m_currentCount");
+static_assert(offsetof(System_Runtime_Serialization_ObjectIDGenerator, m_currentSize) == 0x14, "System_Runtime_Serialization_ObjectIDGenerator.m_currentSize");
+static_assert(offsetof(System_Runtime_Serialization_ObjectIDGenerator, m_ids) == 0x18, "System_Runtime_Serialization_ObjectIDGenerator.m_ids");
+static_assert(offsetof(System_Runtime_Serialization_ObjectIDGenerator, m_objs) == 0x20, "System_Runtime_Serialization_ObjectIDGenerator.m_objs");
 
 }  // namespace pha::game

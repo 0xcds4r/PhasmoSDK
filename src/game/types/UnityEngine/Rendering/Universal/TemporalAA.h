@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_TemporalAA : ::pha::il2cpp::Il2CppObject {
-};
+struct TemporalAA_JitterFunc;
+struct TemporalAA_Settings;
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_TemporalAA) == 0x10, "sizeof(UnityEngine_Rendering_Universal_TemporalAA)");
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_TemporalAA : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.TemporalAA");
+        return klass;
+    }
+    static int32_t CalculateTaaFrameIndex(::pha::game::TemporalAA_Settings* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateTaaFrameIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* CalculateJitterMatrix(Il2CppObject* a0, ::pha::game::TemporalAA_JitterFunc* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateJitterMatrix", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void CalculateJitter(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateJitter", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static float CalculateFilterWeights(::pha::game::TemporalAA_Settings* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateFilterWeights", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static Il2CppObject* TemporalAADescFromCameraDesc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TemporalAADescFromCameraDesc", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* ValidateAndWarn(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateAndWarn", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static void ExecutePass(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

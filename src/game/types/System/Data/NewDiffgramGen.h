@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,104 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-struct System_Data_DataSet;
-struct System_Data_DataTable;
-struct System_Xml_XmlDocument;
-struct System_Xml_XmlWriter;
-
-struct alignas(8) System_Data_NewDiffgramGen : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlDocument* _doc;  // 0x10
-    ::pha::game::System_Data_DataSet* __ds;  // 0x18
-    ::pha::game::System_Data_DataTable* _dt;  // 0x20
-    ::pha::game::System_Xml_XmlWriter* _xmlw;  // 0x28
+#pragma pack(push, 1)
+struct System_Data_NewDiffgramGen : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _doc;  // 0x10
+    Il2CppObject* _ds;  // 0x18
+    Il2CppObject* _dt;  // 0x20
+    Il2CppObject* _xmlw;  // 0x28
     bool _fBefore;  // 0x30
     bool _fErrors;  // 0x31
     uint8_t _pad_0x32[0x6];
-    ::pha::game::System_Collections_Hashtable* _rowsOrder;  // 0x38
-    ::pha::game::System_Collections_ArrayList* _tables;  // 0x40
+    Il2CppObject* _rowsOrder;  // 0x38
+    Il2CppObject* _tables;  // 0x40
     bool _writeHierarchy;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.NewDiffgramGen");
+        return klass;
+    }
+    void CreateTableHierarchy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTableHierarchy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DoAssignments(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoAssignments", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool EmptyData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmptyData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Save(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Save", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Save(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Save", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GenerateTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GenerateTableErrors(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateTableErrors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GenerateRow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateRow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GenerateColumn(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateColumn", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static Il2CppString* QualifiedName(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QualifiedName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
     uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_NewDiffgramGen) == 0x50, "sizeof(System_Data_NewDiffgramGen)");
+static_assert(offsetof(System_Data_NewDiffgramGen, _doc) == 0x10, "System_Data_NewDiffgramGen._doc");
+static_assert(offsetof(System_Data_NewDiffgramGen, _ds) == 0x18, "System_Data_NewDiffgramGen._ds");
+static_assert(offsetof(System_Data_NewDiffgramGen, _dt) == 0x20, "System_Data_NewDiffgramGen._dt");
+static_assert(offsetof(System_Data_NewDiffgramGen, _xmlw) == 0x28, "System_Data_NewDiffgramGen._xmlw");
+static_assert(offsetof(System_Data_NewDiffgramGen, _fBefore) == 0x30, "System_Data_NewDiffgramGen._fBefore");
+static_assert(offsetof(System_Data_NewDiffgramGen, _fErrors) == 0x31, "System_Data_NewDiffgramGen._fErrors");
+static_assert(offsetof(System_Data_NewDiffgramGen, _rowsOrder) == 0x38, "System_Data_NewDiffgramGen._rowsOrder");
+static_assert(offsetof(System_Data_NewDiffgramGen, _tables) == 0x40, "System_Data_NewDiffgramGen._tables");
+static_assert(offsetof(System_Data_NewDiffgramGen, _writeHierarchy) == 0x48, "System_Data_NewDiffgramGen._writeHierarchy");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,36 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioClip;
-
+#pragma pack(push, 1)
 struct MenuAudio : ::pha::unity::MonoBehaviour {
-    ::pha::unity::AudioSource* source;  // 0x20
-    ::pha::game::UnityEngine_AudioClip* firstSessionClip;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* welcomeBackClips;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* lobbyNoPlayersClips;  // 0x38
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* lobbyFoundPlayersClips;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* prestigeReadyClips;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* prestigeClips;  // 0x50
+    Il2CppObject* source;  // 0x20
+    Il2CppObject* firstSessionClip;  // 0x28
+    Il2CppObject* welcomeBackClips;  // 0x30
+    Il2CppObject* lobbyNoPlayersClips;  // 0x38
+    Il2CppObject* lobbyFoundPlayersClips;  // 0x40
+    Il2CppObject* prestigeReadyClips;  // 0x48
+    Il2CppObject* prestigeClips;  // 0x50
+    Il2CppObject* field_58;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MenuAudio");
         return klass;
     }
-    static ::pha::game::MenuAudio* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::MenuAudio*>("instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void PrestigeReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrestigeReady", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    Il2CppObject* Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
     }
     void MuteSound() {
         static const il2cpp::Method method = StaticClass().GetMethod("MuteSound", 0);
@@ -65,15 +56,8 @@ struct MenuAudio : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void LobbyScreen(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LobbyScreen", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PrestigeReady() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PrestigeReady", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
@@ -86,7 +70,36 @@ struct MenuAudio : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LobbyScreen(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LobbyScreen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(MenuAudio, source) == 0x20, "MenuAudio.source");
 static_assert(offsetof(MenuAudio, firstSessionClip) == 0x28, "MenuAudio.firstSessionClip");
@@ -95,6 +108,6 @@ static_assert(offsetof(MenuAudio, lobbyNoPlayersClips) == 0x38, "MenuAudio.lobby
 static_assert(offsetof(MenuAudio, lobbyFoundPlayersClips) == 0x40, "MenuAudio.lobbyFoundPlayersClips");
 static_assert(offsetof(MenuAudio, prestigeReadyClips) == 0x48, "MenuAudio.prestigeReadyClips");
 static_assert(offsetof(MenuAudio, prestigeClips) == 0x50, "MenuAudio.prestigeClips");
-static_assert(sizeof(MenuAudio) == 0x58, "sizeof(MenuAudio)");
+static_assert(offsetof(MenuAudio, field_58) == 0x58, "MenuAudio.field_58");
 
 }  // namespace pha::game

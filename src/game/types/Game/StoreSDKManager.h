@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/PlatformPlayerId.h"
-#include "game/types/System/DateTime.h"
+#include "game/types/Game/u__d1d__d2d__d38__d28__d22__d34__d2b__d1d__d37_.h"
+#include "game/types/Game/u__d35__d22__d29__d2f__d31__d23__d28__d2f__d28_.h"
 
 namespace pha::game {
 
@@ -30,49 +31,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct IFeatureGating;
-struct IPlatform;
-struct IStoreAuth;
-struct IStoreAuth_OnlineAuthenticationResult;
-struct OnlineFeaturePermissionCache;
-struct ReportSystem_ReportPlayerId;
-struct StoreSDKManager_BanInfo;
-struct StoreSDKManager_OnAuthenticationRefreshCompleted;
-struct StoreSDKManager_OnOnlineSignInCompleted;
-struct StoreSDKManager_PlatformInvite;
-struct System_Collections_Generic_List_StoreSDKManager_PlayerCommsRestrictionState_;
-struct UnityEngine_Sprite;
+struct u__d33__d32__d35__d37__d32__d36__d26__d39__d2a_;
+struct u__d35__d30__d1c__d3a__d33__d2a__d23__d35__d2c_;
+struct u__d3a__d29__d2b__d31__d25__d34__d2b__d32__d2e_;
 
+#pragma pack(push, 1)
 struct StoreSDKManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::IPlatform* platform;  // 0x20
-    ::pha::game::IStoreAuth* activeStoreAuth;  // 0x28
-    uint8_t _pad_0x30[0x10];
-    int32_t storeSDKType;  // 0x40
-    int32_t storeBranchType;  // 0x44
-    int32_t storeBranchEditorOverride;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_Sprite* pcImage;  // 0x50
-    ::pha::game::UnityEngine_Sprite* gamepadImage;  // 0x58
-    ::pha::game::UnityEngine_Sprite* playstationImage;  // 0x60
-    ::pha::game::UnityEngine_Sprite* xboxImage;  // 0x68
-    ::pha::game::UnityEngine_Sprite* steamImage;  // 0x70
-    uint8_t _pad_0x78[0x1];
-    bool isRunningOnlineSignIn;  // 0x79
-    bool isRunningExpiryReauthentication;  // 0x7a
-    bool isInOnlineMode;  // 0x7b
-    uint8_t _pad_0x7c[0x4];
-    ::pha::game::System_Collections_Generic_List_StoreSDKManager_PlayerCommsRestrictionState_* playerCommsRestritionCache;  // 0x80
-    ::pha::game::StoreSDKManager_BanInfo* lastBanResult;  // 0x88
-    ::pha::game::System_DateTime lastBanCheck;  // 0x90
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_44() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    Il2CppObject* field_48;  // 0x48
+    bool field_4c() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
+    bool field_4d() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4d, sizeof(value)); return value; }
+    Il2CppObject* pcImage;  // 0x50
+    Il2CppObject* gamepadImage;  // 0x58
+    Il2CppObject* playstationImage;  // 0x60
+    Il2CppObject* xboxImage;  // 0x68
+    Il2CppObject* switch2Image;  // 0x70
+    Il2CppObject* steamImage;  // 0x78
+    bool field_80;  // 0x80
+    bool field_81;  // 0x81
+    bool field_82;  // 0x82
+    bool field_83;  // 0x83
+    uint8_t _pad_0x84[0x4];
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* field_90;  // 0x90
+    Il2CppObject* field_98;  // 0x98
+    Il2CppObject* field_a0;  // 0xa0
+    Il2CppObject* field_a8;  // 0xa8
+    Il2CppObject* lastBanCheck;  // 0xb0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("StoreSDKManager");
         return klass;
     }
-    static ::pha::game::StoreSDKManager* GetStatic_m_instance() {
-        return StaticClass().GetStaticField<::pha::game::StoreSDKManager*>("m_instance");
+    void IsStringOffensiveBatch(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsStringOffensiveBatch", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
-    static Il2CppObject* GetStatic_OnUserBlockListChanged() {
-        return StaticClass().GetStaticField<Il2CppObject*>("OnUserBlockListChanged");
+    Il2CppObject* FetchInviteMetadataForJoin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FetchInviteMetadataForJoin", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -81,6 +88,48 @@ struct StoreSDKManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OpenGameInvitesOverlay(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenGameInvitesOverlay", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OpenPlayerPage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenPlayerPage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetNetworkServerVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNetworkServerVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void PerformConsoleOnlineSignInAndAuthentication(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformConsoleOnlineSignInAndAuthentication", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TryRefreshAuthentication(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryRefreshAuthentication", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool HasPlatformPlayersInRoom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasPlatformPlayersInRoom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
     void Initialize() {
         static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
         if (!method) {
@@ -88,26 +137,54 @@ struct StoreSDKManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* Authenticate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Authenticate", 0);
+    Il2CppObject* SetPlayerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerName", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    bool IsPlayerBlocked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPlayerBlocked", 1);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.Invoke<bool>(this, a0);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void IsStringOffensive(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsStringOffensive", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ForceCrash(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceCrash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool HasPlayerCommsStateCached(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasPlayerCommsStateCached", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasInitialisedPlatformWithoutFatalErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasInitialisedPlatformWithoutFatalErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetUserBanInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUserBanInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
     }
     Il2CppObject* Connect(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Connect", 1);
@@ -116,12 +193,40 @@ struct StoreSDKManager : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this, a0);
     }
-    Il2CppObject* FetchInviteMetadataForJoin(::pha::game::StoreSDKManager_PlatformInvite* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FetchInviteMetadataForJoin", 1);
+    bool RequiresSpecificUnityMicrophoneUsage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequiresSpecificUnityMicrophoneUsage", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this, a0);
+        return method.Invoke<bool>(this);
+    }
+    static ::pha::game::StoreSDKManager* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::StoreSDKManager*>();
+    }
+    Il2CppString* GetServerVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetServerVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SignOut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SignOut", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d3a__d29__d2b__d31__d25__d34__d2b__d32__d2e_* get_OnlineFeaturePermissions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OnlineFeaturePermissions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d3a__d29__d2b__d31__d25__d34__d2b__d32__d2e_*>(this);
     }
     void OnInviteJoinFailedCleanup() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnInviteJoinFailedCleanup", 0);
@@ -130,6 +235,41 @@ struct StoreSDKManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    bool HasInitialisedPlatform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasInitialisedPlatform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetPlatformImage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlatformImage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetMultiplayerActivity(Il2CppString* a0, bool a1, bool a2, uint32_t a3, uint32_t a4, bool a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMultiplayerActivity", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    bool IsConsoleOnlineSignedIn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsConsoleOnlineSignedIn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CachePlayerCommsStateAsync(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CachePlayerCommsStateAsync", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     void ChangeRegion(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ChangeRegion", 1);
         if (!method) {
@@ -137,19 +277,131 @@ struct StoreSDKManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* GetAccountId() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetAccountId", 0);
+    bool get_IsKickingToSignInSplash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsKickingToSignInSplash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::u__d33__d32__d35__d37__d32__d36__d26__d39__d2a_* get_Platform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Platform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d33__d32__d35__d37__d32__d36__d26__d39__d2a_*>(this);
+    }
+    void SetInOnlineMode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInOnlineMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TravelToSignInSplash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TravelToSignInSplash", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetGenericImage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericImage", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    ::pha::game::PlatformPlayerId GetPlatformPlayerID() {
+    bool RequiresSignInForAuth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequiresSignInForAuth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void DisconnectAndSwitchToOfflineMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisconnectAndSwitchToOfflineMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d35__d22__d29__d2f__d31__d23__d28__d2f__d28_ GetPlatformPlayerID() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetPlatformPlayerID", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<::pha::game::PlatformPlayerId>(this);
+        return method.Invoke<::pha::game::u__d35__d22__d29__d2f__d31__d23__d28__d2f__d28_>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearMultiplayerActivity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearMultiplayerActivity", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationQuit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetPCImage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPCImage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_CanShowYouAreOfflineMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanShowYouAreOfflineMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* UnityMicrophonePrimaryName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnityMicrophonePrimaryName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetStoreBranchType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStoreBranchType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsPlayerMuted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPlayerMuted", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d35__d30__d1c__d3a__d33__d2a__d23__d35__d2c_* get_FeatureGating() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FeatureGating", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d35__d30__d1c__d3a__d33__d2a__d23__d35__d2c_*>(this);
     }
     bool IsInOnlineMode() {
         static const il2cpp::Method method = StaticClass().GetMethod("IsInOnlineMode", 0);
@@ -165,306 +417,12 @@ struct StoreSDKManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1, a2, a3, a4);
     }
-    bool HasPlatformPlayersInRoom(::pha::game::StoreSDKManager_StoreSDKType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasPlatformPlayersInRoom", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void SetInOnlineMode(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetInOnlineMode", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SignOut() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SignOut", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool HasInitialisedPlatform() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasInitialisedPlatform", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool HasInitialisedPlatformWithoutFatalErrors() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasInitialisedPlatformWithoutFatalErrors", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool RequiresSignInForAuth() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RequiresSignInForAuth", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool HasReceivedInitialAuthResponse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasReceivedInitialAuthResponse", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool IsConsoleOnlineSignedIn() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsConsoleOnlineSignedIn", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool RequiresSpecificUnityMicrophoneUsage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RequiresSpecificUnityMicrophoneUsage", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    Il2CppString* UnityMicrophonePrimaryName() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnityMicrophonePrimaryName", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void PerformConsoleOnlineSignInAndAuthentication(::pha::game::StoreSDKManager_OnOnlineSignInCompleted* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PerformConsoleOnlineSignInAndAuthentication", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* RunConsoleOnlineSignInAndAuthenticationProcess(::pha::game::StoreSDKManager_OnOnlineSignInCompleted* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RunConsoleOnlineSignInAndAuthenticationProcess", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void TryRefreshAuthentication(::pha::game::StoreSDKManager_OnAuthenticationRefreshCompleted* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryRefreshAuthentication", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* RunTryRefreshAuthenticationProcess(::pha::game::StoreSDKManager_OnAuthenticationRefreshCompleted* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RunTryRefreshAuthenticationProcess", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    Il2CppObject* SetPlayerName() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerName", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    bool SendGameInvite(Il2CppString* a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SendGameInvite", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0, a1);
-    }
-    void SetMultiplayerActivity(Il2CppString* a0, bool a1, bool a2, uint32_t a3, uint32_t a4, bool a5, ::pha::game::StoreSDKManager_MultiplayerActivityType a6) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetMultiplayerActivity", 7);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
-    }
-    void ClearMultiplayerActivity() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ClearMultiplayerActivity", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void HandlePlatformFriendJoinInviteAccepted(::pha::game::StoreSDKManager_PlatformInvite* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HandlePlatformFriendJoinInviteAccepted", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool IsPlayerBlocked(::pha::game::PlatformPlayerId* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsPlayerBlocked", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void OpenPlayerPage(::pha::game::PlatformPlayerId* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenPlayerPage", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool HasPlayerCommsStateCached(::pha::game::PlatformPlayerId* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasPlayerCommsStateCached", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void CachePlayerCommsStateAsync(::pha::game::PlatformPlayerId* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CachePlayerCommsStateAsync", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void ClearCachedPlayerCommsState(::pha::game::PlatformPlayerId* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ClearCachedPlayerCommsState", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void ClearCachedPlayerCommsStates() {
         static const il2cpp::Method method = StaticClass().GetMethod("ClearCachedPlayerCommsStates", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    bool IsPlayerMuted(::pha::game::PlatformPlayerId* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsPlayerMuted", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    Il2CppString* GetServerVersion() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetServerVersion", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetNetworkServerVersion() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetNetworkServerVersion", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppObject* GetUserBanInfo(::pha::game::ReportSystem_ReportPlayerId* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetUserBanInfo", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
-    void SetStoreBranchType(::pha::game::StoreSDKManager_StoreBranchType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetStoreBranchType", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* GetPlatformImage(::pha::game::StoreSDKManager_StoreSDKType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPlatformImage", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    Il2CppObject* GetPCImage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPCImage", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* GetGenericImage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericImage", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    ::pha::game::StoreSDKManager_StoreSDKType GetSDKType() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSDKType", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::StoreSDKManager_StoreSDKType>(this);
-    }
-    void TravelToSignInSplash() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TravelToSignInSplash", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DisconnectAndSwitchToOfflineMode(::pha::game::IStoreAuth_OnlineAuthenticationResult* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisconnectAndSwitchToOfflineMode", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* TravelToSignInSplashDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TravelToSignInSplashDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void ForceCrash(uint32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceCrash", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    ::pha::game::IFeatureGating* get_FeatureGating() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_FeatureGating", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::IFeatureGating*>(this);
-    }
-    ::pha::game::OnlineFeaturePermissionCache* get_OnlineFeaturePermissions() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_OnlineFeaturePermissions", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::OnlineFeaturePermissionCache*>(this);
-    }
-    static ::pha::game::StoreSDKManager* get_instance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<::pha::game::StoreSDKManager*>();
-    }
-    bool get_IsKickingToSignInSplash() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_IsKickingToSignInSplash", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool get_CanShowYouAreOfflineMessage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_CanShowYouAreOfflineMessage", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
     }
     bool get_IsAuthenticationComplete() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_IsAuthenticationComplete", 0);
@@ -473,24 +431,72 @@ struct StoreSDKManager : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this);
     }
+    void HandlePlatformFriendJoinInviteAccepted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandlePlatformFriendJoinInviteAccepted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool SendGameInvite(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendGameInvite", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    ::pha::game::u__d1d__d2d__d38__d28__d22__d34__d2b__d1d__d37_ GetAccountId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAccountId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d2d__d38__d28__d22__d34__d2b__d1d__d37_>(this);
+    }
+    void ClearCachedPlayerCommsState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearCachedPlayerCommsState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool HasReceivedInitialAuthResponse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasReceivedInitialAuthResponse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool get_IsInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(StoreSDKManager, platform) == 0x20, "StoreSDKManager.platform");
-static_assert(offsetof(StoreSDKManager, activeStoreAuth) == 0x28, "StoreSDKManager.activeStoreAuth");
-static_assert(offsetof(StoreSDKManager, storeSDKType) == 0x40, "StoreSDKManager.storeSDKType");
-static_assert(offsetof(StoreSDKManager, storeBranchType) == 0x44, "StoreSDKManager.storeBranchType");
-static_assert(offsetof(StoreSDKManager, storeBranchEditorOverride) == 0x48, "StoreSDKManager.storeBranchEditorOverride");
+static_assert(offsetof(StoreSDKManager, field_20) == 0x20, "StoreSDKManager.field_20");
+static_assert(offsetof(StoreSDKManager, field_28) == 0x28, "StoreSDKManager.field_28");
+static_assert(offsetof(StoreSDKManager, field_30) == 0x30, "StoreSDKManager.field_30");
+static_assert(offsetof(StoreSDKManager, field_38) == 0x38, "StoreSDKManager.field_38");
+static_assert(offsetof(StoreSDKManager, field_40) == 0x40, "StoreSDKManager.field_40");
+static_assert(offsetof(StoreSDKManager, field_48) == 0x48, "StoreSDKManager.field_48");
 static_assert(offsetof(StoreSDKManager, pcImage) == 0x50, "StoreSDKManager.pcImage");
 static_assert(offsetof(StoreSDKManager, gamepadImage) == 0x58, "StoreSDKManager.gamepadImage");
 static_assert(offsetof(StoreSDKManager, playstationImage) == 0x60, "StoreSDKManager.playstationImage");
 static_assert(offsetof(StoreSDKManager, xboxImage) == 0x68, "StoreSDKManager.xboxImage");
-static_assert(offsetof(StoreSDKManager, steamImage) == 0x70, "StoreSDKManager.steamImage");
-static_assert(offsetof(StoreSDKManager, isRunningOnlineSignIn) == 0x79, "StoreSDKManager.isRunningOnlineSignIn");
-static_assert(offsetof(StoreSDKManager, isRunningExpiryReauthentication) == 0x7a, "StoreSDKManager.isRunningExpiryReauthentication");
-static_assert(offsetof(StoreSDKManager, isInOnlineMode) == 0x7b, "StoreSDKManager.isInOnlineMode");
-static_assert(offsetof(StoreSDKManager, playerCommsRestritionCache) == 0x80, "StoreSDKManager.playerCommsRestritionCache");
-static_assert(offsetof(StoreSDKManager, lastBanResult) == 0x88, "StoreSDKManager.lastBanResult");
-static_assert(offsetof(StoreSDKManager, lastBanCheck) == 0x90, "StoreSDKManager.lastBanCheck");
-static_assert(sizeof(StoreSDKManager) == 0x98, "sizeof(StoreSDKManager)");
+static_assert(offsetof(StoreSDKManager, switch2Image) == 0x70, "StoreSDKManager.switch2Image");
+static_assert(offsetof(StoreSDKManager, steamImage) == 0x78, "StoreSDKManager.steamImage");
+static_assert(offsetof(StoreSDKManager, field_80) == 0x80, "StoreSDKManager.field_80");
+static_assert(offsetof(StoreSDKManager, field_81) == 0x81, "StoreSDKManager.field_81");
+static_assert(offsetof(StoreSDKManager, field_82) == 0x82, "StoreSDKManager.field_82");
+static_assert(offsetof(StoreSDKManager, field_83) == 0x83, "StoreSDKManager.field_83");
+static_assert(offsetof(StoreSDKManager, field_88) == 0x88, "StoreSDKManager.field_88");
+static_assert(offsetof(StoreSDKManager, field_90) == 0x90, "StoreSDKManager.field_90");
+static_assert(offsetof(StoreSDKManager, field_98) == 0x98, "StoreSDKManager.field_98");
+static_assert(offsetof(StoreSDKManager, field_a0) == 0xa0, "StoreSDKManager.field_a0");
+static_assert(offsetof(StoreSDKManager, field_a8) == 0xa8, "StoreSDKManager.field_a8");
+static_assert(offsetof(StoreSDKManager, lastBanCheck) == 0xb0, "StoreSDKManager.lastBanCheck");
 
 }  // namespace pha::game

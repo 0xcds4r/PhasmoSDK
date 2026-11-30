@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_ShaderDebugPrintInput : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector2 _pos_k__BackingField;  // 0x10
-    bool _leftDown_k__BackingField;  // 0x18
-    bool _rightDown_k__BackingField;  // 0x19
-    bool _middleDown_k__BackingField;  // 0x1a
-    uint8_t _tail_0x1b[0x5];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ShaderDebugPrintInput {
+    Il2CppObject* _pos_k__BackingField;  // 0x0
+    bool _leftDown_k__BackingField;  // 0x8
+    bool _rightDown_k__BackingField;  // 0x9
+    bool _middleDown_k__BackingField;  // 0xa
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ShaderDebugPrintInput");
+        return klass;
+    }
+    Il2CppObject* get_pos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pos(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pos", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_leftDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_leftDown(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_rightDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_rightDown(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_middleDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_middleDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_middleDown(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_middleDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* String() {
+        static const il2cpp::Method method = StaticClass().GetMethod("String", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0xb[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ShaderDebugPrintInput) == 0x20, "sizeof(UnityEngine_Rendering_ShaderDebugPrintInput)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Func_float__float_;
-
-struct alignas(8) UnityEngine_UIElements_ComputedTransitionProperty : ::pha::il2cpp::Il2CppObject {
-    int32_t id;  // 0x10
-    int32_t durationMs;  // 0x14
-    int32_t delayMs;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Func_float__float_* easingCurve;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ComputedTransitionProperty {
+    Il2CppObject* id;  // 0x0
+    int32_t durationMs() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    int32_t delayMs;  // 0x8
+    uint8_t _pad_0xc[0x4];
+    Il2CppObject* easingCurve;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ComputedTransitionProperty");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ComputedTransitionProperty) == 0x28, "sizeof(UnityEngine_UIElements_ComputedTransitionProperty)");
+static_assert(offsetof(UnityEngine_UIElements_ComputedTransitionProperty, id) == 0x0, "UnityEngine_UIElements_ComputedTransitionProperty.id");
+static_assert(offsetof(UnityEngine_UIElements_ComputedTransitionProperty, delayMs) == 0x8, "UnityEngine_UIElements_ComputedTransitionProperty.delayMs");
+static_assert(offsetof(UnityEngine_UIElements_ComputedTransitionProperty, easingCurve) == 0x10, "UnityEngine_UIElements_ComputedTransitionProperty.easingCurve");
 
 }  // namespace pha::game

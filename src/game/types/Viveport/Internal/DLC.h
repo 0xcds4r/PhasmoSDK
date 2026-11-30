@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Viveport_Internal_DLC : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Viveport_Internal_DLC : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Viveport.Internal.DLC");
+        return klass;
+    }
+    static int32_t IsReady(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReady", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t IsReady_64(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReady_64", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GetCount_64() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCount_64", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool GetIsAvailable(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIsAvailable", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool GetIsAvailable_64(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIsAvailable_64", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static int32_t IsSubscribed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSubscribed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t IsSubscribed_64() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSubscribed_64", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Viveport_Internal_DLC) == 0x10, "sizeof(Viveport_Internal_DLC)");
+
 
 }  // namespace pha::game

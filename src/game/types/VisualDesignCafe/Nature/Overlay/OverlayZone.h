@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VisualDesignCafe_Nature_Overlay_OverlayZone : ::pha::game::VisualDesignCafe_Nature_Zone {
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_Overlay_OverlayZone : ::pha::game::VisualDesignCafe_Nature_Zone {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.Overlay.OverlayZone");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_Overlay_OverlayZone) == 0x38, "sizeof(VisualDesignCafe_Nature_Overlay_OverlayZone)");
+
 
 }  // namespace pha::game

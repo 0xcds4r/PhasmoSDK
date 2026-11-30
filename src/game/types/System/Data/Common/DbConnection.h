@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/ComponentModel/Component.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_Common_DbConnection : ::pha::game::System_ComponentModel_Component {
+#pragma pack(push, 1)
+struct System_Data_Common_DbConnection : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.DbConnection");
+        return klass;
+    }
+    Il2CppString* get_ConnectionString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConnectionString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ConnectionString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ConnectionString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_State() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_State", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* BeginDbTransaction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginDbTransaction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateDbCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDbCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void EnlistTransaction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnlistTransaction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetSchema(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSchema", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetSchema(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSchema", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Open() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Open", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_DbConnection) == 0x28, "sizeof(System_Data_Common_DbConnection)");
+
 
 }  // namespace pha::game

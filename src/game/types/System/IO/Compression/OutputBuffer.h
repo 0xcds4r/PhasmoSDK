@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/OutputBuffer/BufferState.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,14 +30,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_OutputBuffer : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* _byteBuffer;  // 0x10
+#pragma pack(push, 1)
+struct System_IO_Compression_OutputBuffer : ::pha::il2cpp::Il2CppObject {
+    uint8_t _byteBuffer;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t _pos;  // 0x18
     uint32_t _bitBuf;  // 0x1c
     int32_t _bitCount;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.OutputBuffer");
+        return klass;
+    }
+    void UpdateBuffer(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_BytesWritten() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BytesWritten", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_FreeBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FreeBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void WriteUInt16(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteUInt16", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteBits(int32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBits", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FlushBits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushBits", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteBytes(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBytes", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteBytesUnaligned(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBytesUnaligned", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteByteUnaligned(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteByteUnaligned", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_BitsInBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BitsInBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    ::pha::game::OutputBuffer_BufferState DumpState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DumpState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::OutputBuffer_BufferState>(this);
+    }
+    void RestoreState(::pha::game::OutputBuffer_BufferState* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_OutputBuffer) == 0x28, "sizeof(System_IO_Compression_OutputBuffer)");
+static_assert(offsetof(System_IO_Compression_OutputBuffer, _byteBuffer) == 0x10, "System_IO_Compression_OutputBuffer._byteBuffer");
+static_assert(offsetof(System_IO_Compression_OutputBuffer, _pos) == 0x18, "System_IO_Compression_OutputBuffer._pos");
+static_assert(offsetof(System_IO_Compression_OutputBuffer, _bitBuf) == 0x1c, "System_IO_Compression_OutputBuffer._bitBuf");
+static_assert(offsetof(System_IO_Compression_OutputBuffer, _bitCount) == 0x20, "System_IO_Compression_OutputBuffer._bitCount");
 
 }  // namespace pha::game

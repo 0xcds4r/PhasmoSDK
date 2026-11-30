@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LIV_SDK_Unity_SDKMatrix4x4 {
     float m00;  // 0x0
     float m01;  // 0x4
@@ -44,8 +46,84 @@ struct LIV_SDK_Unity_SDKMatrix4x4 {
     float m31;  // 0x34
     float m32;  // 0x38
     float m33;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKMatrix4x4");
+        return klass;
+    }
+    static Il2CppObject* get_identity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_identity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"UnityEngine.Matrix4x4"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Perspective(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Perspective", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* Translate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Translate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Rotate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rotate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Scale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Scale", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TRS(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TRS", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKMatrix4x4) == 0x40, "sizeof(LIV_SDK_Unity_SDKMatrix4x4)");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m00) == 0x0, "LIV_SDK_Unity_SDKMatrix4x4.m00");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m01) == 0x4, "LIV_SDK_Unity_SDKMatrix4x4.m01");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m02) == 0x8, "LIV_SDK_Unity_SDKMatrix4x4.m02");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m03) == 0xc, "LIV_SDK_Unity_SDKMatrix4x4.m03");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m10) == 0x10, "LIV_SDK_Unity_SDKMatrix4x4.m10");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m11) == 0x14, "LIV_SDK_Unity_SDKMatrix4x4.m11");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m12) == 0x18, "LIV_SDK_Unity_SDKMatrix4x4.m12");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m13) == 0x1c, "LIV_SDK_Unity_SDKMatrix4x4.m13");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m20) == 0x20, "LIV_SDK_Unity_SDKMatrix4x4.m20");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m21) == 0x24, "LIV_SDK_Unity_SDKMatrix4x4.m21");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m22) == 0x28, "LIV_SDK_Unity_SDKMatrix4x4.m22");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m23) == 0x2c, "LIV_SDK_Unity_SDKMatrix4x4.m23");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m30) == 0x30, "LIV_SDK_Unity_SDKMatrix4x4.m30");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m31) == 0x34, "LIV_SDK_Unity_SDKMatrix4x4.m31");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m32) == 0x38, "LIV_SDK_Unity_SDKMatrix4x4.m32");
+static_assert(offsetof(LIV_SDK_Unity_SDKMatrix4x4, m33) == 0x3c, "LIV_SDK_Unity_SDKMatrix4x4.m33");
 
 }  // namespace pha::game

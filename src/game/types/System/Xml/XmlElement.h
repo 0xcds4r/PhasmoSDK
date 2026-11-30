@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,314 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlAttributeCollection;
-struct System_Xml_XmlName;
-
-struct alignas(8) System_Xml_XmlElement : ::pha::game::System_Xml_XmlLinkedNode {
-    ::pha::game::System_Xml_XmlName* name;  // 0x20
-    ::pha::game::System_Xml_XmlAttributeCollection* attributes;  // 0x28
-    ::pha::game::System_Xml_XmlLinkedNode* lastChild;  // 0x30
+#pragma pack(push, 1)
+struct System_Xml_XmlElement : ::pha::game::System_Xml_XmlLinkedNode {
+    Il2CppObject* name;  // 0x20
+    Il2CppObject* attributes;  // 0x28
+    Il2CppObject* lastChild;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlElement");
+        return klass;
+    }
+    Il2CppObject* get_XmlName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_XmlName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_XmlName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CloneNode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_LocalName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_NamespaceURI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamespaceURI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Prefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Prefix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ParentNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_OwnerDocument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OwnerDocument", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* AppendChildForLoad(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendChildForLoad", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool get_IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsEmpty(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsEmpty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_LastNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LastNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LastNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValidChildType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidChildType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_Attributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Attributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_HasAttributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasAttributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* GetAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void SetAttribute(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAttribute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetAttributeNode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttributeNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetAttributeNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAttributeNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* GetAttribute(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* SetAttribute(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAttribute", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetAttributeNode(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttributeNode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* SetAttributeNode(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAttributeNode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool HasAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void WriteTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void WriteElementTo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteElementTo", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void WriteStartElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteContentTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteContentTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveAllAttributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAllAttributes", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveAllChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAllChildren", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_SchemaInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_InnerXml(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InnerXml", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_InnerText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InnerText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_InnerText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InnerText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_NextSibling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NextSibling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetParent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlElement) == 0x38, "sizeof(System_Xml_XmlElement)");
+static_assert(offsetof(System_Xml_XmlElement, name) == 0x20, "System_Xml_XmlElement.name");
+static_assert(offsetof(System_Xml_XmlElement, attributes) == 0x28, "System_Xml_XmlElement.attributes");
+static_assert(offsetof(System_Xml_XmlElement, lastChild) == 0x30, "System_Xml_XmlElement.lastChild");
 
 }  // namespace pha::game

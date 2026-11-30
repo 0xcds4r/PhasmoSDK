@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/UxmlFactory_VisualElement__UxmlTemplateTraits_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UxmlTemplateFactory : ::pha::game::UnityEngine_UIElements_UxmlFactory_VisualElement__UxmlTemplateTraits_ {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UxmlTemplateFactory : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UxmlTemplateFactory");
+        return klass;
+    }
+    Il2CppString* get_uxmlName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uxmlName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_uxmlQualifiedName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uxmlQualifiedName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* Create(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UxmlTemplateFactory) == 0x18, "sizeof(UnityEngine_UIElements_UxmlTemplateFactory)");
+
 
 }  // namespace pha::game

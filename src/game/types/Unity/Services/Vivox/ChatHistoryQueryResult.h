@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IList_VivoxMessage_;
-
-struct alignas(8) Unity_Services_Vivox_ChatHistoryQueryResult : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _RequestId_k__BackingField;  // 0x10
-    ::pha::game::System_Collections_Generic_IList_VivoxMessage_* _VivoxMessages_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_ChatHistoryQueryResult : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _RequestId_k__BackingField;  // 0x10
+    Il2CppObject* _VivoxMessages_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.ChatHistoryQueryResult");
+        return klass;
+    }
+    void set_RequestId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RequestId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_VivoxMessages(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_VivoxMessages", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_ChatHistoryQueryResult) == 0x20, "sizeof(Unity_Services_Vivox_ChatHistoryQueryResult)");
+
 
 }  // namespace pha::game

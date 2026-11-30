@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,77 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_Feature_SpaceWrapper_DelegateXrDestroySpace;
-struct VIVE_OpenXR_Feature_SpaceWrapper_DelegateXrLocateSpace;
-struct VIVE_OpenXR_OpenXRHelper_xrCreateReferenceSpaceDelegate;
+struct OpenXRHelper_xrCreateReferenceSpaceDelegate;
+struct OpenXRHelper_xrGetInstanceProcAddrDelegate;
+struct SpaceWrapper_DelegateXrDestroySpace;
+struct SpaceWrapper_DelegateXrLocateSpace;
 
-struct alignas(8) VIVE_OpenXR_Feature_SpaceWrapper : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Feature_SpaceWrapper : ::pha::il2cpp::Il2CppObject {
     bool isInited;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrCreateReferenceSpaceDelegate* XrCreateReferenceSpace;  // 0x18
-    ::pha::game::VIVE_OpenXR_Feature_SpaceWrapper_DelegateXrLocateSpace* XrLocateSpace;  // 0x20
-    ::pha::game::VIVE_OpenXR_Feature_SpaceWrapper_DelegateXrDestroySpace* XrDestroySpace;  // 0x28
+    ::pha::game::OpenXRHelper_xrCreateReferenceSpaceDelegate* XrCreateReferenceSpace;  // 0x18
+    ::pha::game::SpaceWrapper_DelegateXrLocateSpace* XrLocateSpace;  // 0x20
+    ::pha::game::SpaceWrapper_DelegateXrDestroySpace* XrDestroySpace;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Feature.SpaceWrapper");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool OnInstanceCreate(Il2CppObject* a0, ::pha::game::OpenXRHelper_xrGetInstanceProcAddrDelegate* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void OnInstanceDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateReferenceSpace(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateReferenceSpace", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* CreateReferenceSpace(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateReferenceSpace", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* LocateSpace(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocateSpace", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* DestroySpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroySpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Feature_SpaceWrapper) == 0x30, "sizeof(VIVE_OpenXR_Feature_SpaceWrapper)");
+static_assert(offsetof(VIVE_OpenXR_Feature_SpaceWrapper, isInited) == 0x10, "VIVE_OpenXR_Feature_SpaceWrapper.isInited");
+static_assert(offsetof(VIVE_OpenXR_Feature_SpaceWrapper, XrCreateReferenceSpace) == 0x18, "VIVE_OpenXR_Feature_SpaceWrapper.XrCreateReferenceSpace");
+static_assert(offsetof(VIVE_OpenXR_Feature_SpaceWrapper, XrLocateSpace) == 0x20, "VIVE_OpenXR_Feature_SpaceWrapper.XrLocateSpace");
+static_assert(offsetof(VIVE_OpenXR_Feature_SpaceWrapper, XrDestroySpace) == 0x28, "VIVE_OpenXR_Feature_SpaceWrapper.XrDestroySpace");
 
 }  // namespace pha::game

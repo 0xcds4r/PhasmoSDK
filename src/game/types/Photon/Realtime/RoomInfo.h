@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_Hashtable;
-
-struct alignas(8) Photon_Realtime_RoomInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Photon_Realtime_RoomInfo : ::pha::il2cpp::Il2CppObject {
     bool RemovedFromList;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::ExitGames_Client_Photon_Hashtable* customProperties;  // 0x18
+    Il2CppObject* customProperties;  // 0x18
     uint8_t maxPlayers;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t emptyRoomTtl;  // 0x24
     int32_t playerTtl;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* expectedUsers;  // 0x30
+    Il2CppString* expectedUsers;  // 0x30
     bool isOpen;  // 0x38
     bool isVisible;  // 0x39
     bool autoCleanUp;  // 0x3a
     uint8_t _pad_0x3b[0x5];
-    ::pha::il2cpp::Il2CppString* name;  // 0x40
+    Il2CppString* name;  // 0x40
     int32_t masterClientId;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* propertiesListedInLobby;  // 0x50
-    int32_t _PlayerCount_k__BackingField;  // 0x58
-    uint8_t _tail_0x5c[0x4];
+    Il2CppString* propertiesListedInLobby;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.RoomInfo");
+        return klass;
+    }
+    Il2CppObject* get_CustomProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CustomProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_PlayerCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_PlayerCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PlayerCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_MaxPlayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxPlayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    bool get_IsOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsVisible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToStringFull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToStringFull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void InternalCacheProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCacheProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_RoomInfo) == 0x60, "sizeof(Photon_Realtime_RoomInfo)");
+static_assert(offsetof(Photon_Realtime_RoomInfo, RemovedFromList) == 0x10, "Photon_Realtime_RoomInfo.RemovedFromList");
+static_assert(offsetof(Photon_Realtime_RoomInfo, customProperties) == 0x18, "Photon_Realtime_RoomInfo.customProperties");
+static_assert(offsetof(Photon_Realtime_RoomInfo, maxPlayers) == 0x20, "Photon_Realtime_RoomInfo.maxPlayers");
+static_assert(offsetof(Photon_Realtime_RoomInfo, emptyRoomTtl) == 0x24, "Photon_Realtime_RoomInfo.emptyRoomTtl");
+static_assert(offsetof(Photon_Realtime_RoomInfo, playerTtl) == 0x28, "Photon_Realtime_RoomInfo.playerTtl");
+static_assert(offsetof(Photon_Realtime_RoomInfo, expectedUsers) == 0x30, "Photon_Realtime_RoomInfo.expectedUsers");
+static_assert(offsetof(Photon_Realtime_RoomInfo, isOpen) == 0x38, "Photon_Realtime_RoomInfo.isOpen");
+static_assert(offsetof(Photon_Realtime_RoomInfo, isVisible) == 0x39, "Photon_Realtime_RoomInfo.isVisible");
+static_assert(offsetof(Photon_Realtime_RoomInfo, autoCleanUp) == 0x3a, "Photon_Realtime_RoomInfo.autoCleanUp");
+static_assert(offsetof(Photon_Realtime_RoomInfo, name) == 0x40, "Photon_Realtime_RoomInfo.name");
+static_assert(offsetof(Photon_Realtime_RoomInfo, masterClientId) == 0x48, "Photon_Realtime_RoomInfo.masterClientId");
+static_assert(offsetof(Photon_Realtime_RoomInfo, propertiesListedInLobby) == 0x50, "Photon_Realtime_RoomInfo.propertiesListedInLobby");
 
 }  // namespace pha::game

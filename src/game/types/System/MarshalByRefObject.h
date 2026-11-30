@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_MarshalByRefObject : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_MarshalByRefObject : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* _identity;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.MarshalByRefObject");
+        return klass;
+    }
+    Il2CppObject* get_ObjectIdentity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectIdentity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ObjectIdentity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ObjectIdentity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateObjRef(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateObjRef", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* InitializeLifetimeService() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeLifetimeService", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_MarshalByRefObject) == 0x18, "sizeof(System_MarshalByRefObject)");
+static_assert(offsetof(System_MarshalByRefObject, _identity) == 0x10, "System_MarshalByRefObject._identity");
 
 }  // namespace pha::game

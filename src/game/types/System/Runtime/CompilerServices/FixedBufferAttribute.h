@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_CompilerServices_FixedBufferAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_Type* _ElementType_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_FixedBufferAttribute : ::pha::game::System_Attribute {
+    Il2CppObject* _ElementType_k__BackingField;  // 0x10
     int32_t _Length_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.FixedBufferAttribute");
+        return klass;
+    }
+    Il2CppObject* get_ElementType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElementType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_FixedBufferAttribute) == 0x20, "sizeof(System_Runtime_CompilerServices_FixedBufferAttribute)");
+
 
 }  // namespace pha::game

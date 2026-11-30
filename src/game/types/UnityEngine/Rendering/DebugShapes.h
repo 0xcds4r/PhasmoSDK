@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Mesh;
-
-struct alignas(8) UnityEngine_Rendering_DebugShapes : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Mesh* m_sphereMesh;  // 0x10
-    ::pha::game::UnityEngine_Mesh* m_boxMesh;  // 0x18
-    ::pha::game::UnityEngine_Mesh* m_coneMesh;  // 0x20
-    ::pha::game::UnityEngine_Mesh* m_pyramidMesh;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_DebugShapes : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_sphereMesh;  // 0x10
+    Il2CppObject* m_boxMesh;  // 0x18
+    Il2CppObject* m_coneMesh;  // 0x20
+    Il2CppObject* m_pyramidMesh;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.DebugShapes");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void BuildSphere(Il2CppObject* a0, float a1, uint32_t a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSphere", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void BuildBox(Il2CppObject* a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildBox", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void BuildCone(Il2CppObject* a0, float a1, float a2, float a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildCone", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void BuildPyramid(Il2CppObject* a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildPyramid", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void BuildShapes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildShapes", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RebuildResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RebuildResources", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* RequestSphereMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestSphereMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* BuildCustomSphereMesh(float a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildCustomSphereMesh", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* RequestBoxMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestBoxMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* RequestConeMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestConeMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* RequestPyramidMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestPyramidMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_DebugShapes) == 0x30, "sizeof(UnityEngine_Rendering_DebugShapes)");
+static_assert(offsetof(UnityEngine_Rendering_DebugShapes, m_sphereMesh) == 0x10, "UnityEngine_Rendering_DebugShapes.m_sphereMesh");
+static_assert(offsetof(UnityEngine_Rendering_DebugShapes, m_boxMesh) == 0x18, "UnityEngine_Rendering_DebugShapes.m_boxMesh");
+static_assert(offsetof(UnityEngine_Rendering_DebugShapes, m_coneMesh) == 0x20, "UnityEngine_Rendering_DebugShapes.m_coneMesh");
+static_assert(offsetof(UnityEngine_Rendering_DebugShapes, m_pyramidMesh) == 0x28, "UnityEngine_Rendering_DebugShapes.m_pyramidMesh");
 
 }  // namespace pha::game

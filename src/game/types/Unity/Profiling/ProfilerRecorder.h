@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,205 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Profiling_ProfilerRecorder {
     uint64_t handle;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Profiling.ProfilerRecorder");
+        return klass;
+    }
+    static Il2CppObject* StartNew(Il2CppObject* a0, Il2CppString* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartNew", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    bool get_Valid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Valid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int64_t get_CurrentValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_LastValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsRunning() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRunning", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetSample(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSample", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void Control(Il2CppObject* a0, ::pha::game::ProfilerRecorder_ControlOptions a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Control", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int64_t GetCurrentValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static int64_t GetLastValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static int32_t GetCount(Il2CppObject* a0, ::pha::game::ProfilerRecorder_CountOptions a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCount", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static bool GetValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetRunning(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRunning", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetSampleInternal(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSampleInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckInitializedAndThrow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckInitializedAndThrow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Create_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Control_Injected(Il2CppObject* a0, ::pha::game::ProfilerRecorder_ControlOptions a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Control_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int64_t GetCurrentValue_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentValue_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static int64_t GetLastValue_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastValue_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static int32_t GetCount_Injected(Il2CppObject* a0, ::pha::game::ProfilerRecorder_CountOptions a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCount_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static bool GetValid_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValid_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetRunning_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRunning_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void GetSampleInternal_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSampleInternal_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Profiling_ProfilerRecorder) == 0x8, "sizeof(Unity_Profiling_ProfilerRecorder)");
+static_assert(offsetof(Unity_Profiling_ProfilerRecorder, handle) == 0x0, "Unity_Profiling_ProfilerRecorder.handle");
 
 }  // namespace pha::game

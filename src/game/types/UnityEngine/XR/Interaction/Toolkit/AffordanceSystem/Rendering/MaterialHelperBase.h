@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Renderer* m_Renderer;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Renderer;  // 0x20
     int32_t m_MaterialIndex;  // 0x28
-    bool _isInitialized_k__BackingField;  // 0x2c
-    uint8_t _tail_0x2d[0x3];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.Rendering.MaterialHelperBase");
+        return klass;
+    }
+    Il2CppObject* get_rendererTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rendererTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rendererTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rendererTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_materialIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_materialIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_materialIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_materialIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isInitialized(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isInitialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetSharedMaterialForTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSharedMaterialForTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase) == 0x30, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase, m_Renderer) == 0x20, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase.m_Renderer");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase, m_MaterialIndex) == 0x28, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase.m_MaterialIndex");
 
 }  // namespace pha::game

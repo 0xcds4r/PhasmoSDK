@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_Zip64EndOfCentralDirectoryLocator : ::pha::il2cpp::Il2CppObject {
-    uint32_t NumberOfDiskWithZip64EOCD;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    uint64_t OffsetOfZip64EOCD;  // 0x18
-    uint32_t TotalNumberOfDisks;  // 0x20
-    uint8_t _tail_0x24[0x4];
-};
+struct Stream;
 
-static_assert(sizeof(System_IO_Compression_Zip64EndOfCentralDirectoryLocator) == 0x28, "sizeof(System_IO_Compression_Zip64EndOfCentralDirectoryLocator)");
+#pragma pack(push, 1)
+struct System_IO_Compression_Zip64EndOfCentralDirectoryLocator {
+    uint32_t NumberOfDiskWithZip64EOCD;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    uint64_t OffsetOfZip64EOCD;  // 0x8
+    uint32_t TotalNumberOfDisks;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.Zip64EndOfCentralDirectoryLocator");
+        return klass;
+    }
+    static bool TryReadBlock(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadBlock", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void WriteBlock(::pha::game::Stream* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBlock", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    uint8_t _tail_0x14[0x4];
+};
+#pragma pack(pop)
+
+static_assert(offsetof(System_IO_Compression_Zip64EndOfCentralDirectoryLocator, NumberOfDiskWithZip64EOCD) == 0x0, "System_IO_Compression_Zip64EndOfCentralDirectoryLocator.NumberOfDiskWithZip64EOCD");
+static_assert(offsetof(System_IO_Compression_Zip64EndOfCentralDirectoryLocator, OffsetOfZip64EOCD) == 0x8, "System_IO_Compression_Zip64EndOfCentralDirectoryLocator.OffsetOfZip64EOCD");
+static_assert(offsetof(System_IO_Compression_Zip64EndOfCentralDirectoryLocator, TotalNumberOfDisks) == 0x10, "System_IO_Compression_Zip64EndOfCentralDirectoryLocator.TotalNumberOfDisks");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_SynchronizationContext;
-
-struct alignas(8) System_Threading_Tasks_SynchronizationContextAwaitTaskContinuation : ::pha::game::System_Threading_Tasks_AwaitTaskContinuation {
-    ::pha::game::System_Threading_SynchronizationContext* m_syncContext;  // 0x20
+#pragma pack(push, 1)
+struct System_Threading_Tasks_SynchronizationContextAwaitTaskContinuation : ::pha::game::System_Threading_Tasks_AwaitTaskContinuation {
+    Il2CppObject* m_syncContext;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation");
+        return klass;
+    }
+    void Run(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void PostAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostAction", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetPostActionCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPostActionCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_SynchronizationContextAwaitTaskContinuation) == 0x28, "sizeof(System_Threading_Tasks_SynchronizationContextAwaitTaskContinuation)");
+static_assert(offsetof(System_Threading_Tasks_SynchronizationContextAwaitTaskContinuation, m_syncContext) == 0x20, "System_Threading_Tasks_SynchronizationContextAwaitTaskContinuation.m_syncContext");
 
 }  // namespace pha::game

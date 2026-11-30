@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_XrSystemGraphicsProperties {
     uint32_t maxSwapchainImageHeight;  // 0x0
     uint32_t maxSwapchainImageWidth;  // 0x4
     uint32_t maxLayerCount;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XrSystemGraphicsProperties");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XrSystemGraphicsProperties) == 0xc, "sizeof(VIVE_OpenXR_XrSystemGraphicsProperties)");
+static_assert(offsetof(VIVE_OpenXR_XrSystemGraphicsProperties, maxSwapchainImageHeight) == 0x0, "VIVE_OpenXR_XrSystemGraphicsProperties.maxSwapchainImageHeight");
+static_assert(offsetof(VIVE_OpenXR_XrSystemGraphicsProperties, maxSwapchainImageWidth) == 0x4, "VIVE_OpenXR_XrSystemGraphicsProperties.maxSwapchainImageWidth");
+static_assert(offsetof(VIVE_OpenXR_XrSystemGraphicsProperties, maxLayerCount) == 0x8, "VIVE_OpenXR_XrSystemGraphicsProperties.maxLayerCount");
 
 }  // namespace pha::game

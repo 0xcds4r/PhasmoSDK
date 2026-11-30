@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Serialization_EnumMap_EnumMapMember;
+struct EnumMap_EnumMapMember;
 
-struct alignas(8) System_Xml_Serialization_EnumMap : ::pha::game::System_Xml_Serialization_ObjectMap {
-    Il2CppArray<::pha::game::System_Xml_Serialization_EnumMap_EnumMapMember*>* _members;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Serialization_EnumMap : ::pha::game::System_Xml_Serialization_ObjectMap {
+    ::pha::game::EnumMap_EnumMapMember* _members;  // 0x10
     bool _isFlags;  // 0x18
     uint8_t _pad_0x19[0x7];
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _enumNames;  // 0x20
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _xmlNames;  // 0x28
-    Il2CppArray<int64_t>* _values;  // 0x30
+    Il2CppString* _enumNames;  // 0x20
+    Il2CppString* _xmlNames;  // 0x28
+    int64_t _values;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.EnumMap");
+        return klass;
+    }
+    bool get_IsFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_EnumNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnumNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_XmlNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int64_t get_Values() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Values", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppString* GetXmlName(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXmlName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* GetEnumName(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_EnumMap) == 0x38, "sizeof(System_Xml_Serialization_EnumMap)");
+static_assert(offsetof(System_Xml_Serialization_EnumMap, _members) == 0x10, "System_Xml_Serialization_EnumMap._members");
+static_assert(offsetof(System_Xml_Serialization_EnumMap, _isFlags) == 0x18, "System_Xml_Serialization_EnumMap._isFlags");
+static_assert(offsetof(System_Xml_Serialization_EnumMap, _enumNames) == 0x20, "System_Xml_Serialization_EnumMap._enumNames");
+static_assert(offsetof(System_Xml_Serialization_EnumMap, _xmlNames) == 0x28, "System_Xml_Serialization_EnumMap._xmlNames");
+static_assert(offsetof(System_Xml_Serialization_EnumMap, _values) == 0x30, "System_Xml_Serialization_EnumMap._values");
 
 }  // namespace pha::game

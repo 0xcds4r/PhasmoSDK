@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* returnValue;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* args;  // 0x18
+    Il2CppObject* args;  // 0x18
     Il2CppObject* callContext;  // 0x20
-    Il2CppArray<::pha::game::System_Type*>* argTypes;  // 0x28
+    Il2CppObject* argTypes;  // 0x28
     bool bArgsPrimitive;  // 0x30
     uint8_t _pad_0x31[0x3];
-    int32_t messageEnum;  // 0x34
-    ::pha::game::System_Type* returnType;  // 0x38
+    Il2CppObject* messageEnum;  // 0x34
+    Il2CppObject* returnType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.BinaryMethodReturn");
+        return klass;
+    }
+    void Write(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dump() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dump", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn) == 0x40, "sizeof(System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn, returnValue) == 0x10, "System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn.returnValue");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn, args) == 0x18, "System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn.args");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn, callContext) == 0x20, "System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn.callContext");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn, argTypes) == 0x28, "System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn.argTypes");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn, bArgsPrimitive) == 0x30, "System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn.bArgsPrimitive");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn, messageEnum) == 0x34, "System_Runtime_Serialization_Formatters_Binary_BinaryMethodReturn.messageEnum");
 
 }  // namespace pha::game

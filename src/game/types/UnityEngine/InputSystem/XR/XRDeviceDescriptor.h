@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_XRFeatureDescriptor_;
-
-struct alignas(8) UnityEngine_InputSystem_XR_XRDeviceDescriptor : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* deviceName;  // 0x10
-    ::pha::il2cpp::Il2CppString* manufacturer;  // 0x18
-    ::pha::il2cpp::Il2CppString* serialNumber;  // 0x20
-    uint32_t characteristics;  // 0x28
-    int32_t deviceId;  // 0x2c
-    ::pha::game::System_Collections_Generic_List_XRFeatureDescriptor_* inputFeatures;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XR_XRDeviceDescriptor : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* deviceName;  // 0x10
+    Il2CppString* manufacturer;  // 0x18
+    Il2CppString* serialNumber;  // 0x20
+    Il2CppObject* characteristics;  // 0x28
+    int32_t deviceId() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    Il2CppObject* inputFeatures;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.XRDeviceDescriptor");
+        return klass;
+    }
+    Il2CppString* ToJson() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToJson", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* FromJson(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromJson", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_XRDeviceDescriptor) == 0x38, "sizeof(UnityEngine_InputSystem_XR_XRDeviceDescriptor)");
+static_assert(offsetof(UnityEngine_InputSystem_XR_XRDeviceDescriptor, deviceName) == 0x10, "UnityEngine_InputSystem_XR_XRDeviceDescriptor.deviceName");
+static_assert(offsetof(UnityEngine_InputSystem_XR_XRDeviceDescriptor, manufacturer) == 0x18, "UnityEngine_InputSystem_XR_XRDeviceDescriptor.manufacturer");
+static_assert(offsetof(UnityEngine_InputSystem_XR_XRDeviceDescriptor, serialNumber) == 0x20, "UnityEngine_InputSystem_XR_XRDeviceDescriptor.serialNumber");
+static_assert(offsetof(UnityEngine_InputSystem_XR_XRDeviceDescriptor, characteristics) == 0x28, "UnityEngine_InputSystem_XR_XRDeviceDescriptor.characteristics");
+static_assert(offsetof(UnityEngine_InputSystem_XR_XRDeviceDescriptor, inputFeatures) == 0x30, "UnityEngine_InputSystem_XR_XRDeviceDescriptor.inputFeatures");
 
 }  // namespace pha::game

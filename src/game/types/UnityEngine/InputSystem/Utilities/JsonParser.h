@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,146 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Utilities_JsonParser : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_Text;  // 0x10
-    int32_t m_Length;  // 0x18
-    int32_t m_Position;  // 0x1c
-    bool m_MatchAnyElementInArray;  // 0x20
-    bool m_DryRun;  // 0x21
-    uint8_t _tail_0x22[0x6];
-};
+struct JsonParser_JsonValue;
 
-static_assert(sizeof(UnityEngine_InputSystem_Utilities_JsonParser) == 0x28, "sizeof(UnityEngine_InputSystem_Utilities_JsonParser)");
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Utilities_JsonParser {
+    Il2CppString* m_Text;  // 0x0
+    int32_t m_Length;  // 0x8
+    int32_t m_Position;  // 0xc
+    bool m_MatchAnyElementInArray;  // 0x10
+    bool m_DryRun;  // 0x11
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Utilities.JsonParser");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool NavigateToProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NavigateToProperty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool CurrentPropertyHasValueEqualTo(::pha::game::JsonParser_JsonValue* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CurrentPropertyHasValueEqualTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ParseToken(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseToken", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ParseValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ParseValue(::pha::game::JsonParser_JsonValue* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ParseStringValue(::pha::game::JsonParser_JsonValue* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseStringValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ParseArrayValue(::pha::game::JsonParser_JsonValue* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseArrayValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ParseObjectValue(::pha::game::JsonParser_JsonValue* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseObjectValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ParseNumber(::pha::game::JsonParser_JsonValue* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ParseBooleanValue(::pha::game::JsonParser_JsonValue* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseBooleanValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ParseNullValue(::pha::game::JsonParser_JsonValue* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNullValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool SkipToValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipToValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool SkipString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SkipWhitespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipWhitespace", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isAtEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isAtEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x12[0x6];
+};
+#pragma pack(pop)
+
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_JsonParser, m_Text) == 0x0, "UnityEngine_InputSystem_Utilities_JsonParser.m_Text");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_JsonParser, m_Length) == 0x8, "UnityEngine_InputSystem_Utilities_JsonParser.m_Length");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_JsonParser, m_Position) == 0xc, "UnityEngine_InputSystem_Utilities_JsonParser.m_Position");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_JsonParser, m_MatchAnyElementInArray) == 0x10, "UnityEngine_InputSystem_Utilities_JsonParser.m_MatchAnyElementInArray");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_JsonParser, m_DryRun) == 0x11, "UnityEngine_InputSystem_Utilities_JsonParser.m_DryRun");
 
 }  // namespace pha::game

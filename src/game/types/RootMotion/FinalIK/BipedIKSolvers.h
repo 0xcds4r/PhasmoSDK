@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_Constraints;
-struct RootMotion_FinalIK_IKSolver;
-struct RootMotion_FinalIK_IKSolverAim;
-struct RootMotion_FinalIK_IKSolverFABRIK;
-struct RootMotion_FinalIK_IKSolverLimb;
-struct RootMotion_FinalIK_IKSolverLookAt;
-
-struct alignas(8) RootMotion_FinalIK_BipedIKSolvers : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::RootMotion_FinalIK_IKSolverLimb* leftFoot;  // 0x10
-    ::pha::game::RootMotion_FinalIK_IKSolverLimb* rightFoot;  // 0x18
-    ::pha::game::RootMotion_FinalIK_IKSolverLimb* leftHand;  // 0x20
-    ::pha::game::RootMotion_FinalIK_IKSolverLimb* rightHand;  // 0x28
-    ::pha::game::RootMotion_FinalIK_IKSolverFABRIK* spine;  // 0x30
-    ::pha::game::RootMotion_FinalIK_IKSolverLookAt* lookAt;  // 0x38
-    ::pha::game::RootMotion_FinalIK_IKSolverAim* aim;  // 0x40
-    ::pha::game::RootMotion_FinalIK_Constraints* pelvis;  // 0x48
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKSolverLimb*>* _limbs;  // 0x50
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKSolver*>* _ikSolvers;  // 0x58
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_BipedIKSolvers : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* leftFoot;  // 0x10
+    Il2CppObject* rightFoot;  // 0x18
+    Il2CppObject* leftHand;  // 0x20
+    Il2CppObject* rightHand;  // 0x28
+    Il2CppObject* spine;  // 0x30
+    Il2CppObject* lookAt;  // 0x38
+    Il2CppObject* aim;  // 0x40
+    Il2CppObject* pelvis;  // 0x48
+    Il2CppObject* _limbs;  // 0x50
+    Il2CppObject* _ikSolvers;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.BipedIKSolvers");
+        return klass;
+    }
+    Il2CppObject* get_limbs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_limbs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ikSolvers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ikSolvers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AssignReferences(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignReferences", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_BipedIKSolvers) == 0x60, "sizeof(RootMotion_FinalIK_BipedIKSolvers)");
+static_assert(offsetof(RootMotion_FinalIK_BipedIKSolvers, leftFoot) == 0x10, "RootMotion_FinalIK_BipedIKSolvers.leftFoot");
+static_assert(offsetof(RootMotion_FinalIK_BipedIKSolvers, rightFoot) == 0x18, "RootMotion_FinalIK_BipedIKSolvers.rightFoot");
+static_assert(offsetof(RootMotion_FinalIK_BipedIKSolvers, leftHand) == 0x20, "RootMotion_FinalIK_BipedIKSolvers.leftHand");
+static_assert(offsetof(RootMotion_FinalIK_BipedIKSolvers, rightHand) == 0x28, "RootMotion_FinalIK_BipedIKSolvers.rightHand");
+static_assert(offsetof(RootMotion_FinalIK_BipedIKSolvers, spine) == 0x30, "RootMotion_FinalIK_BipedIKSolvers.spine");
+static_assert(offsetof(RootMotion_FinalIK_BipedIKSolvers, lookAt) == 0x38, "RootMotion_FinalIK_BipedIKSolvers.lookAt");
+static_assert(offsetof(RootMotion_FinalIK_BipedIKSolvers, aim) == 0x40, "RootMotion_FinalIK_BipedIKSolvers.aim");
+static_assert(offsetof(RootMotion_FinalIK_BipedIKSolvers, pelvis) == 0x48, "RootMotion_FinalIK_BipedIKSolvers.pelvis");
+static_assert(offsetof(RootMotion_FinalIK_BipedIKSolvers, _limbs) == 0x50, "RootMotion_FinalIK_BipedIKSolvers._limbs");
+static_assert(offsetof(RootMotion_FinalIK_BipedIKSolvers, _ikSolvers) == 0x58, "RootMotion_FinalIK_BipedIKSolvers._ikSolvers");
 
 }  // namespace pha::game

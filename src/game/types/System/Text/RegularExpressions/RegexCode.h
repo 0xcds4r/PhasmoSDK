@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_RegexPrefix_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,24 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Text_RegularExpressions_RegexBoyerMoore;
-
-struct alignas(8) System_Text_RegularExpressions_RegexCode : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<int32_t>* Codes;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* Strings;  // 0x18
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_RegexCode : ::pha::il2cpp::Il2CppObject {
+    int32_t Codes;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    Il2CppString* Strings;  // 0x18
     int32_t TrackCount;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Collections_Hashtable* Caps;  // 0x28
+    Il2CppObject* Caps;  // 0x28
     int32_t CapSize;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Nullable_RegexPrefix_ FCPrefix;  // 0x38
-    ::pha::game::System_Text_RegularExpressions_RegexBoyerMoore* BMPrefix;  // 0x50
+    Il2CppObject* FCPrefix;  // 0x38
+    uint8_t _pad_0x40[0x10];
+    Il2CppObject* BMPrefix;  // 0x50
     int32_t Anchors;  // 0x58
     bool RightToLeft;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexCode");
+        return klass;
+    }
+    static bool OpcodeBacktracks(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpcodeBacktracks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
     uint8_t _tail_0x5d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexCode) == 0x60, "sizeof(System_Text_RegularExpressions_RegexCode)");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCode, Codes) == 0x10, "System_Text_RegularExpressions_RegexCode.Codes");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCode, Strings) == 0x18, "System_Text_RegularExpressions_RegexCode.Strings");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCode, TrackCount) == 0x20, "System_Text_RegularExpressions_RegexCode.TrackCount");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCode, Caps) == 0x28, "System_Text_RegularExpressions_RegexCode.Caps");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCode, CapSize) == 0x30, "System_Text_RegularExpressions_RegexCode.CapSize");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCode, FCPrefix) == 0x38, "System_Text_RegularExpressions_RegexCode.FCPrefix");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCode, BMPrefix) == 0x50, "System_Text_RegularExpressions_RegexCode.BMPrefix");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCode, Anchors) == 0x58, "System_Text_RegularExpressions_RegexCode.Anchors");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCode, RightToLeft) == 0x5c, "System_Text_RegularExpressions_RegexCode.RightToLeft");
 
 }  // namespace pha::game

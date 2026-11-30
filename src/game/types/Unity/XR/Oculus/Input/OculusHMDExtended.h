@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_Vector2Control;
-
-struct alignas(8) Unity_XR_Oculus_Input_OculusHMDExtended : ::pha::game::Unity_XR_Oculus_Input_OculusHMD {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _back_k__BackingField;  // 0x310
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control* _touchpad_k__BackingField;  // 0x318
+#pragma pack(push, 1)
+struct Unity_XR_Oculus_Input_OculusHMDExtended : ::pha::game::Unity_XR_Oculus_Input_OculusHMD {
+    Il2CppObject* _back_k__BackingField;  // 0x298
+    Il2CppObject* _touchpad_k__BackingField;  // 0x2a0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.Oculus.Input.OculusHMDExtended");
+        return klass;
+    }
+    Il2CppObject* get_back() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_back", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_back(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_back", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_touchpad() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchpad", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_touchpad(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_touchpad", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_Oculus_Input_OculusHMDExtended) == 0x320, "sizeof(Unity_XR_Oculus_Input_OculusHMDExtended)");
+
 
 }  // namespace pha::game

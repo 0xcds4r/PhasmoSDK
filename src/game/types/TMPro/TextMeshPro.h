@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,36 +30,580 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_TMP_TextInfo_;
-struct TMPro_TMP_SubMesh;
-struct UnityEngine_MeshFilter;
+struct TMP_Text_TextProcessingElement;
 
-struct alignas(8) TMPro_TextMeshPro : ::pha::game::TMPro_TMP_Text {
-    int32_t _SortingLayer;  // 0x6e0
-    int32_t _SortingLayerID;  // 0x6e4
-    int32_t _SortingOrder;  // 0x6e8
-    uint8_t _pad_0x6ec[0x4];
-    ::pha::game::System_Action_TMP_TextInfo_* OnPreRenderText;  // 0x6f0
-    bool m_currentAutoSizeMode;  // 0x6f8
-    bool m_hasFontAssetChanged;  // 0x6f9
-    uint8_t _pad_0x6fa[0x2];
-    float m_previousLossyScaleY;  // 0x6fc
-    ::pha::unity::Renderer* m_renderer;  // 0x700
-    ::pha::game::UnityEngine_MeshFilter* m_meshFilter;  // 0x708
-    bool m_isFirstAllocation;  // 0x710
-    uint8_t _pad_0x711[0x3];
-    int32_t m_max_characters;  // 0x714
-    int32_t m_max_numberOfLines;  // 0x718
-    uint8_t _pad_0x71c[0x4];
-    Il2CppArray<::pha::game::TMPro_TMP_SubMesh*>* m_subTextObjects;  // 0x720
-    int32_t m_maskType;  // 0x728
-    ::pha::unity::Matrix4x4 m_EnvMapMatrix;  // 0x72c
-    uint8_t _pad_0x76c[0x4];
-    Il2CppArray<::pha::unity::Vector3*>* m_RectTransformCorners;  // 0x770
-    bool m_isRegisteredForEvents;  // 0x778
-    uint8_t _tail_0x779[0x7];
+#pragma pack(push, 1)
+struct TMPro_TextMeshPro : ::pha::game::TMPro_TMP_Text {
+    int32_t _SortingLayer;  // 0x6f0
+    int32_t _SortingLayerID;  // 0x6f4
+    int32_t _SortingOrder;  // 0x6f8
+    uint8_t _pad_0x6fc[0x4];
+    Il2CppObject* OnPreRenderText;  // 0x700
+    bool m_hasFontAssetChanged;  // 0x708
+    uint8_t _pad_0x709[0x3];
+    float m_previousLossyScaleY;  // 0x70c
+    Il2CppObject* m_renderer;  // 0x710
+    Il2CppObject* m_meshFilter;  // 0x718
+    bool m_isFirstAllocation;  // 0x720
+    uint8_t _pad_0x721[0x3];
+    int32_t m_max_characters;  // 0x724
+    int32_t m_max_numberOfLines;  // 0x728
+    uint8_t _pad_0x72c[0x4];
+    Il2CppObject* m_subTextObjects;  // 0x730
+    Il2CppObject* m_maskType;  // 0x738
+    Il2CppObject* m_EnvMapMatrix() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x73c, sizeof(value)); return value; }
+    uint8_t _pad_0x740[0x40];
+    Il2CppObject* m_RectTransformCorners;  // 0x780
+    bool m_isRegisteredForEvents;  // 0x788
+    uint8_t _pad_0x789[0x7];
+    Il2CppObject* materialIndexPairs;  // 0x790
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TextMeshPro");
+        return klass;
+    }
+    int32_t get_sortingLayerID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingLayerID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_sortingLayerID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingLayerID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_sortingOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortingOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_sortingOrder(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortingOrder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_autoSizeTextContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoSizeTextContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_autoSizeTextContainer(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_autoSizeTextContainer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_textContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_transform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_renderer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_meshFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_meshFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_maskType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maskType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_maskType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maskType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMask(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMask", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetMask(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMask", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetVerticesDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVerticesDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLayoutDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetMaterialDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMaterialDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetAllDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAllDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Rebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMaterial", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMeshPadding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMeshPadding", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ForceMeshUpdate(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceMeshUpdate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetTextInfo(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ClearMesh(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearMesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OnPreRenderText(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnPreRenderText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnPreRenderText(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnPreRenderText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateGeometry(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGeometry", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateVertexData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateVertexData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateVertexData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateVertexData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateFontAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFontAsset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalculateLayoutInputHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputHorizontal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalculateLayoutInputVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputVertical", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LoadFontAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFontAsset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateEnvMapProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateEnvMapProperty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateEnvMapMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateEnvMapMatrix", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMaskCoordinates(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMaskCoordinates", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMaskCoordinates(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMaskCoordinates", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void EnableMasking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableMasking", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisableMasking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableMasking", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMask", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetMaterial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaterial", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetMaterials(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaterials", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetSharedMaterial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSharedMaterial", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetSharedMaterials() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSharedMaterials", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetSharedMaterials(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSharedMaterials", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetOutlineThickness(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOutlineThickness", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetFaceColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFaceColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetOutlineColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOutlineColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CreateMaterialInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMaterialInstance", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetShaderDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetShaderDepth", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetCulling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCulling", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetPerspectiveCorrection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPerspectiveCorrection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t SetArraySizes(::pha::game::TMP_Text_TextProcessingElement* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetArraySizes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void ComputeMarginSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeMarginSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTransformParentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTransformParentChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRectTransformDimensionsChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRectTransformDimensionsChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InternalUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPreRenderObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPreRenderObject", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GenerateTextMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateTextMesh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetTextContainerLocalCorners() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextContainerLocalCorners", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetMeshFilters(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMeshFilters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetActiveSubMeshes(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveSubMeshes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetActiveSubTextObjectRenderers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveSubTextObjectRenderers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DestroySubMeshObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroySubMeshObjects", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSubMeshSortingLayerID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSubMeshSortingLayerID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateSubMeshSortingOrder(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSubMeshSortingOrder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetCompoundBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompoundBounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateSDFScale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSDFScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TextMeshPro) == 0x780, "sizeof(TMPro_TextMeshPro)");
+static_assert(offsetof(TMPro_TextMeshPro, _SortingLayer) == 0x6f0, "TMPro_TextMeshPro._SortingLayer");
+static_assert(offsetof(TMPro_TextMeshPro, _SortingLayerID) == 0x6f4, "TMPro_TextMeshPro._SortingLayerID");
+static_assert(offsetof(TMPro_TextMeshPro, _SortingOrder) == 0x6f8, "TMPro_TextMeshPro._SortingOrder");
+static_assert(offsetof(TMPro_TextMeshPro, OnPreRenderText) == 0x700, "TMPro_TextMeshPro.OnPreRenderText");
+static_assert(offsetof(TMPro_TextMeshPro, m_hasFontAssetChanged) == 0x708, "TMPro_TextMeshPro.m_hasFontAssetChanged");
+static_assert(offsetof(TMPro_TextMeshPro, m_previousLossyScaleY) == 0x70c, "TMPro_TextMeshPro.m_previousLossyScaleY");
+static_assert(offsetof(TMPro_TextMeshPro, m_renderer) == 0x710, "TMPro_TextMeshPro.m_renderer");
+static_assert(offsetof(TMPro_TextMeshPro, m_meshFilter) == 0x718, "TMPro_TextMeshPro.m_meshFilter");
+static_assert(offsetof(TMPro_TextMeshPro, m_isFirstAllocation) == 0x720, "TMPro_TextMeshPro.m_isFirstAllocation");
+static_assert(offsetof(TMPro_TextMeshPro, m_max_characters) == 0x724, "TMPro_TextMeshPro.m_max_characters");
+static_assert(offsetof(TMPro_TextMeshPro, m_max_numberOfLines) == 0x728, "TMPro_TextMeshPro.m_max_numberOfLines");
+static_assert(offsetof(TMPro_TextMeshPro, m_subTextObjects) == 0x730, "TMPro_TextMeshPro.m_subTextObjects");
+static_assert(offsetof(TMPro_TextMeshPro, m_maskType) == 0x738, "TMPro_TextMeshPro.m_maskType");
+static_assert(offsetof(TMPro_TextMeshPro, m_RectTransformCorners) == 0x780, "TMPro_TextMeshPro.m_RectTransformCorners");
+static_assert(offsetof(TMPro_TextMeshPro, m_isRegisteredForEvents) == 0x788, "TMPro_TextMeshPro.m_isRegisteredForEvents");
+static_assert(offsetof(TMPro_TextMeshPro, materialIndexPairs) == 0x790, "TMPro_TextMeshPro.materialIndexPairs");
 
 }  // namespace pha::game

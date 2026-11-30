@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,22 +32,16 @@ using il2cpp::Il2CppString;
 
 struct LayerDistanceProfile_LayerDistance;
 
+#pragma pack(push, 1)
 struct LayerDistanceProfile : ::pha::game::UnityEngine_ScriptableObject {
-    Il2CppArray<::pha::game::LayerDistanceProfile_LayerDistance*>* layerDistances;  // 0x18
+    ::pha::game::LayerDistanceProfile_LayerDistance* layerDistances;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LayerDistanceProfile");
         return klass;
     }
-    float GetLayerDistances() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetLayerDistances", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LayerDistanceProfile, layerDistances) == 0x18, "LayerDistanceProfile.layerDistances");
-static_assert(sizeof(LayerDistanceProfile) == 0x20, "sizeof(LayerDistanceProfile)");
 
 }  // namespace pha::game

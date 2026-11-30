@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,192 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_HDROutputSettings : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_HDROutputSettings : ::pha::il2cpp::Il2CppObject {
     int32_t m_DisplayIndex;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.HDROutputSettings");
+        return klass;
+    }
+    static Il2CppObject* get_main() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_main", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_active() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_active", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_available() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_available", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_automaticHDRTonemapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_automaticHDRTonemapping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_automaticHDRTonemapping(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_automaticHDRTonemapping", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_displayColorGamut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayColorGamut", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_graphicsFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_paperWhiteNits() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_paperWhiteNits", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_maxFullFrameToneMapLuminance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxFullFrameToneMapLuminance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_maxToneMapLuminance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxToneMapLuminance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_minToneMapLuminance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minToneMapLuminance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_HDRModeChangeRequested() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HDRModeChangeRequested", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RequestHDRModeChange(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestHDRModeChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool GetActive(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetAvailable(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAvailable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool GetAutomaticHDRTonemapping(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAutomaticHDRTonemapping", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void SetAutomaticHDRTonemapping(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAutomaticHDRTonemapping", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetDisplayColorGamut(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDisplayColorGamut", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetGraphicsFormat(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static float GetPaperWhiteNits(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPaperWhiteNits", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static int32_t GetMaxFullFrameToneMapLuminance(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxFullFrameToneMapLuminance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetMaxToneMapLuminance(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxToneMapLuminance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetMinToneMapLuminance(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMinToneMapLuminance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool GetHDRModeChangeRequested(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHDRModeChangeRequested", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void RequestHDRModeChangeInternal(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestHDRModeChangeInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_HDROutputSettings) == 0x18, "sizeof(UnityEngine_HDROutputSettings)");
+static_assert(offsetof(UnityEngine_HDROutputSettings, m_DisplayIndex) == 0x10, "UnityEngine_HDROutputSettings.m_DisplayIndex");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/GhostController/ThayeAge.h"
-#include "game/types/Game/GhostTraits.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,187 +30,48 @@ using il2cpp::Il2CppString;
 
 struct GameController;
 struct GhostAI;
+struct GhostCollection;
 struct GhostEventPlayer;
 struct LevelController;
 struct LevelRoom;
-struct Photon_Pun_PhotonView;
-struct Photon_Realtime_Player;
+struct Player;
 struct SetupPhaseController;
-struct UnityEngine_Material;
 
+#pragma pack(push, 1)
 struct GhostController : ::pha::unity::MonoBehaviour {
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
-    ::pha::game::GhostTraits ghostTraits;  // 0x28
+    Il2CppObject* view;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    uint8_t _pad_0x30[0x38];
     bool createdGhost;  // 0x68
     uint8_t _pad_0x69[0x7];
     ::pha::game::GhostEventPlayer* ghostEventPlayer;  // 0x70
     ::pha::game::LevelController* levelController;  // 0x78
     ::pha::game::GameController* gameController;  // 0x80
     ::pha::game::SetupPhaseController* setupPhaseController;  // 0x88
-    ::pha::game::GhostAI* ghost;  // 0x90
-    ::pha::game::UnityEngine_Material* camoMaterial;  // 0x98
-    ::pha::game::UnityEngine_Material* dotsMaterial;  // 0xa0
-    int32_t ghostID;  // 0xa8
-    bool canChangeGhostState;  // 0xac
-    uint8_t _pad_0xad[0x3];
-    float ghostTypeStateChangeTimer;  // 0xb0
-    ::pha::game::GhostController_ThayeAge thayeAgeStats;  // 0xb4
+    ::pha::game::GhostCollection* allGhostsCollection;  // 0x90
+    ::pha::game::GhostAI* ghost;  // 0x98
+    Il2CppObject* field_a0;  // 0xa0
+    Il2CppObject* field_a8;  // 0xa8
+    int32_t ghostID;  // 0xb0
+    bool field_b4;  // 0xb4
+    uint8_t _pad_0xb5[0x3];
+    float ghostTypeStateChangeTimer;  // 0xb8
+    Il2CppObject* field_bc;  // 0xbc
+    uint8_t _pad_0xc4[0x4];
+    Il2CppObject* field_c8;  // 0xc8
+    Il2CppObject* field_d0;  // 0xd0
+    uint8_t _pad_0xd8[0xc];
+    Il2CppObject* field_e4;  // 0xe4
+    Il2CppObject* field_e8() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xe8, sizeof(value)); return value; }
+    bool field_ec;  // 0xec
+    uint8_t _pad_0xed[0x3];
+    Il2CppObject* field_f0;  // 0xf0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostController");
         return klass;
     }
-    static ::pha::game::GhostController* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::GhostController*>("instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AttemptGhostTypeStateChange() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptGhostTypeStateChange", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetThayeDefaultAge() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetThayeDefaultAge", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ThayeAgeChangeNetworked(int32_t a0, int32_t a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ThayeAgeChangeNetworked", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void SpawnGhost() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnGhost", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CreateGhost() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateGhost", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CreateGhost(bool a0, int32_t a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateGhost", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void PopulateGhostEvidence() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PopulateGhostEvidence", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* GetFullEvidence(::pha::game::GhostTraits_Type a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFullEvidence", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void ChangeFavouriteRoomTo(::pha::game::LevelRoom* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeFavouriteRoomTo", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetGhostRoom(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetGhostRoom", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnPlayerEnteredRoom(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoom", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnPlayerLeftRoom(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerLeftRoom", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnRoomPropertiesUpdate(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomPropertiesUpdate", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnPlayerPropertiesUpdate(::pha::game::Photon_Realtime_Player* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerPropertiesUpdate", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnMasterClientSwitched(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnMasterClientSwitched", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnFriendListUpdate(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnFriendListUpdate", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnCreatedRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCreatedRoom", 0);
         if (!method) {
             return;
         }
@@ -225,12 +84,82 @@ struct GhostController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void OnJoinedRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
+    void OnJoinRandomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRandomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnPlayerPropertiesUpdate(::pha::game::Player* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerPropertiesUpdate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnPlayerEnteredRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SwitchGalluStateOnItemUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchGalluStateOnItemUse", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AttemptGhostTypeStateChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttemptGhostTypeStateChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetGhostRoom(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGhostRoom", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ThayeAgeChangeNetworked(int32_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThayeAgeChangeNetworked", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnPlayerLeftRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerLeftRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void OnJoinRoomFailed(int16_t a0, Il2CppString* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomFailed", 2);
@@ -239,12 +168,40 @@ struct GhostController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void OnJoinRandomFailed(int16_t a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRandomFailed", 2);
+    void WarpGhostToFavouriteRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WarpGhostToFavouriteRoom", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SwitchGalluStateOnItemUseAfterDelay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchGalluStateOnItemUseAfterDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateGhost(bool a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGhost", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
     }
     void OnLeftRoom() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
@@ -253,22 +210,77 @@ struct GhostController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnFriendListUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFriendListUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRoomPropertiesUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomPropertiesUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChangeFavouriteRoomTo(::pha::game::LevelRoom* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeFavouriteRoomTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnMasterClientSwitched(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMasterClientSwitched", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnJoinedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetFullEvidence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFullEvidence", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnCreatedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCreatedRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostController, view) == 0x20, "GhostController.view");
-static_assert(offsetof(GhostController, ghostTraits) == 0x28, "GhostController.ghostTraits");
+static_assert(offsetof(GhostController, field_28) == 0x28, "GhostController.field_28");
 static_assert(offsetof(GhostController, createdGhost) == 0x68, "GhostController.createdGhost");
 static_assert(offsetof(GhostController, ghostEventPlayer) == 0x70, "GhostController.ghostEventPlayer");
 static_assert(offsetof(GhostController, levelController) == 0x78, "GhostController.levelController");
 static_assert(offsetof(GhostController, gameController) == 0x80, "GhostController.gameController");
 static_assert(offsetof(GhostController, setupPhaseController) == 0x88, "GhostController.setupPhaseController");
-static_assert(offsetof(GhostController, ghost) == 0x90, "GhostController.ghost");
-static_assert(offsetof(GhostController, camoMaterial) == 0x98, "GhostController.camoMaterial");
-static_assert(offsetof(GhostController, dotsMaterial) == 0xa0, "GhostController.dotsMaterial");
-static_assert(offsetof(GhostController, ghostID) == 0xa8, "GhostController.ghostID");
-static_assert(offsetof(GhostController, canChangeGhostState) == 0xac, "GhostController.canChangeGhostState");
-static_assert(offsetof(GhostController, ghostTypeStateChangeTimer) == 0xb0, "GhostController.ghostTypeStateChangeTimer");
-static_assert(offsetof(GhostController, thayeAgeStats) == 0xb4, "GhostController.thayeAgeStats");
-static_assert(sizeof(GhostController) == 0xc8, "sizeof(GhostController)");
+static_assert(offsetof(GhostController, allGhostsCollection) == 0x90, "GhostController.allGhostsCollection");
+static_assert(offsetof(GhostController, ghost) == 0x98, "GhostController.ghost");
+static_assert(offsetof(GhostController, field_a0) == 0xa0, "GhostController.field_a0");
+static_assert(offsetof(GhostController, field_a8) == 0xa8, "GhostController.field_a8");
+static_assert(offsetof(GhostController, ghostID) == 0xb0, "GhostController.ghostID");
+static_assert(offsetof(GhostController, field_b4) == 0xb4, "GhostController.field_b4");
+static_assert(offsetof(GhostController, ghostTypeStateChangeTimer) == 0xb8, "GhostController.ghostTypeStateChangeTimer");
+static_assert(offsetof(GhostController, field_bc) == 0xbc, "GhostController.field_bc");
+static_assert(offsetof(GhostController, field_c8) == 0xc8, "GhostController.field_c8");
+static_assert(offsetof(GhostController, field_d0) == 0xd0, "GhostController.field_d0");
+static_assert(offsetof(GhostController, field_e4) == 0xe4, "GhostController.field_e4");
+static_assert(offsetof(GhostController, field_ec) == 0xec, "GhostController.field_ec");
+static_assert(offsetof(GhostController, field_f0) == 0xf0, "GhostController.field_f0");
 
 }  // namespace pha::game

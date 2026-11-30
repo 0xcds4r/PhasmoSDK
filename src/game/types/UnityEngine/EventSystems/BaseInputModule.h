@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,190 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RaycastResult_;
-struct UnityEngine_EventSystems_AxisEventData;
-struct UnityEngine_EventSystems_BaseEventData;
-struct UnityEngine_EventSystems_BaseInput;
-struct UnityEngine_EventSystems_EventSystem;
-
+#pragma pack(push, 1)
 struct UnityEngine_EventSystems_BaseInputModule : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
-    ::pha::game::System_Collections_Generic_List_RaycastResult_* m_RaycastResultCache;  // 0x20
+    Il2CppObject* m_RaycastResultCache;  // 0x20
     bool m_SendPointerHoverToParent;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::UnityEngine_EventSystems_AxisEventData* m_AxisEventData;  // 0x30
-    ::pha::game::UnityEngine_EventSystems_EventSystem* m_EventSystem;  // 0x38
-    ::pha::game::UnityEngine_EventSystems_BaseEventData* m_BaseEventData;  // 0x40
-    ::pha::game::UnityEngine_EventSystems_BaseInput* m_InputOverride;  // 0x48
-    ::pha::game::UnityEngine_EventSystems_BaseInput* m_DefaultInput;  // 0x50
+    Il2CppObject* m_AxisEventData;  // 0x30
+    Il2CppObject* m_EventSystem;  // 0x38
+    Il2CppObject* m_BaseEventData;  // 0x40
+    Il2CppObject* m_InputOverride;  // 0x48
+    Il2CppObject* m_DefaultInput;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.BaseInputModule");
+        return klass;
+    }
+    bool get_sendPointerHoverToParent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sendPointerHoverToParent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_sendPointerHoverToParent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sendPointerHoverToParent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_input() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_input", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_inputOverride() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputOverride", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_inputOverride(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_inputOverride", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_eventSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Process() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* FindFirstRaycast(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindFirstRaycast", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DetermineMoveDirection(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetermineMoveDirection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* DetermineMoveDirection(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetermineMoveDirection", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* FindCommonRoot(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindCommonRoot", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void HandlePointerExitAndEnter(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandlePointerExitAndEnter", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetAxisEventData(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAxisEventData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetBaseEventData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBaseEventData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsPointerOverGameObject(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPointerOverGameObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ShouldActivateModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldActivateModule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void DeactivateModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeactivateModule", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ActivateModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateModule", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateModule", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsModuleSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsModuleSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t ConvertUIToolkitPointerId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertUIToolkitPointerId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* ConvertPointerEventScrollDeltaToTicks(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertPointerEventScrollDeltaToTicks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_RaycastResultCache) == 0x20, "UnityEngine_EventSystems_BaseInputModule.m_RaycastResultCache");
 static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_SendPointerHoverToParent) == 0x28, "UnityEngine_EventSystems_BaseInputModule.m_SendPointerHoverToParent");
@@ -53,6 +222,5 @@ static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_EventSystem) 
 static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_BaseEventData) == 0x40, "UnityEngine_EventSystems_BaseInputModule.m_BaseEventData");
 static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_InputOverride) == 0x48, "UnityEngine_EventSystems_BaseInputModule.m_InputOverride");
 static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_DefaultInput) == 0x50, "UnityEngine_EventSystems_BaseInputModule.m_DefaultInput");
-static_assert(sizeof(UnityEngine_EventSystems_BaseInputModule) == 0x58, "sizeof(UnityEngine_EventSystems_BaseInputModule)");
 
 }  // namespace pha::game

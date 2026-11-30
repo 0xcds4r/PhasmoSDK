@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,141 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__VisualElement_;
-struct System_Collections_Generic_List_TemplateAsset_AttributeOverride_;
-struct UnityEngine_UIElements_VisualElement;
-struct UnityEngine_UIElements_VisualTreeAsset;
-
-struct alignas(8) UnityEngine_UIElements_CreationContext : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_VisualElement* _target_k__BackingField;  // 0x10
-    ::pha::game::UnityEngine_UIElements_VisualTreeAsset* _visualTreeAsset_k__BackingField;  // 0x18
-    ::pha::game::System_Collections_Generic_Dictionary_string__VisualElement_* _slotInsertionPoints_k__BackingField;  // 0x20
-    ::pha::game::System_Collections_Generic_List_TemplateAsset_AttributeOverride_* _attributeOverrides_k__BackingField;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_CreationContext {
+    Il2CppObject* _target_k__BackingField;  // 0x0
+    Il2CppObject* _veaIdsPath_k__BackingField;  // 0x8
+    Il2CppObject* _visualTreeAsset_k__BackingField;  // 0x10
+    Il2CppObject* _slotInsertionPoints_k__BackingField;  // 0x18
+    Il2CppObject* _attributeOverrides_k__BackingField;  // 0x20
+    Il2CppObject* _serializedDataOverrides_k__BackingField;  // 0x28
+    Il2CppObject* _namesPath_k__BackingField;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.CreationContext");
+        return klass;
+    }
+    Il2CppObject* get_target() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_target", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_target(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_target", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_veaIdsPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_veaIdsPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_veaIdsPath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_veaIdsPath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_visualTreeAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visualTreeAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_visualTreeAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_visualTreeAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_slotInsertionPoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_slotInsertionPoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_slotInsertionPoints(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_slotInsertionPoints", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_attributeOverrides() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_attributeOverrides", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_attributeOverrides(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_attributeOverrides", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_serializedDataOverrides() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_serializedDataOverrides", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_serializedDataOverrides(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_serializedDataOverrides", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_namesPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_namesPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_namesPath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_namesPath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasOverrides() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasOverrides", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_CreationContext) == 0x30, "sizeof(UnityEngine_UIElements_CreationContext)");
+
 
 }  // namespace pha::game

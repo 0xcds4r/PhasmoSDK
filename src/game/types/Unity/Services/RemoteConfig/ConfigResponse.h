@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Linq_JObject;
-struct System_Collections_Generic_Dictionary_string__string_;
-
+#pragma pack(push, 1)
 struct Unity_Services_RemoteConfig_ConfigResponse {
-    int32_t requestOrigin;  // 0x0
-    int32_t status;  // 0x4
-    ::pha::game::Newtonsoft_Json_Linq_JObject* body;  // 0x8
-    ::pha::game::System_Collections_Generic_Dictionary_string__string_* headers;  // 0x10
+    Il2CppObject* requestOrigin;  // 0x0
+    Il2CppObject* status() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* body;  // 0x8
+    Il2CppObject* headers;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.RemoteConfig.ConfigResponse");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_RemoteConfig_ConfigResponse) == 0x18, "sizeof(Unity_Services_RemoteConfig_ConfigResponse)");
+static_assert(offsetof(Unity_Services_RemoteConfig_ConfigResponse, requestOrigin) == 0x0, "Unity_Services_RemoteConfig_ConfigResponse.requestOrigin");
+static_assert(offsetof(Unity_Services_RemoteConfig_ConfigResponse, body) == 0x8, "Unity_Services_RemoteConfig_ConfigResponse.body");
+static_assert(offsetof(Unity_Services_RemoteConfig_ConfigResponse, headers) == 0x10, "Unity_Services_RemoteConfig_ConfigResponse.headers");
 
 }  // namespace pha::game

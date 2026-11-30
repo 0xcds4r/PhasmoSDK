@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Serialization_SerializationInfo;
-
-struct alignas(8) System_Security_Principal_WindowsIdentity : ::pha::game::System_Security_Claims_ClaimsIdentity {
-    intptr_t _token;  // 0x78
-    ::pha::il2cpp::Il2CppString* _type;  // 0x80
-    int32_t _account;  // 0x88
-    bool _authenticated;  // 0x8c
-    uint8_t _pad_0x8d[0x3];
-    ::pha::il2cpp::Il2CppString* _name;  // 0x90
-    ::pha::game::System_Runtime_Serialization_SerializationInfo* _info;  // 0x98
+#pragma pack(push, 1)
+struct System_Security_Principal_WindowsIdentity : ::pha::game::System_Security_Claims_ClaimsIdentity {
+    Il2CppObject* _token;  // 0x78
+    Il2CppString* _type;  // 0x80
+    Il2CppObject* _account;  // 0x88
+    bool _authenticated() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8c, sizeof(value)); return value; }
+    Il2CppString* _name;  // 0x90
+    Il2CppObject* _info;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Principal.WindowsIdentity");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* GetCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* Impersonate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Impersonate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_AuthenticationType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AuthenticationType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* CloneAsBase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneAsBase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetTokenInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTokenInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetToken(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetCurrentToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppString* GetTokenName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTokenName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Principal_WindowsIdentity) == 0xa0, "sizeof(System_Security_Principal_WindowsIdentity)");
+static_assert(offsetof(System_Security_Principal_WindowsIdentity, _token) == 0x78, "System_Security_Principal_WindowsIdentity._token");
+static_assert(offsetof(System_Security_Principal_WindowsIdentity, _type) == 0x80, "System_Security_Principal_WindowsIdentity._type");
+static_assert(offsetof(System_Security_Principal_WindowsIdentity, _account) == 0x88, "System_Security_Principal_WindowsIdentity._account");
+static_assert(offsetof(System_Security_Principal_WindowsIdentity, _name) == 0x90, "System_Security_Principal_WindowsIdentity._name");
+static_assert(offsetof(System_Security_Principal_WindowsIdentity, _info) == 0x98, "System_Security_Principal_WindowsIdentity._info");
 
 }  // namespace pha::game

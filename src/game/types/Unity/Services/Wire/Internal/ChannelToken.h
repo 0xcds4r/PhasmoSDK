@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Services_Wire_Internal_ChannelToken {
-    ::pha::il2cpp::Il2CppString* ChannelName;  // 0x0
-    ::pha::il2cpp::Il2CppString* Token;  // 0x8
+    Il2CppString* ChannelName;  // 0x0
+    Il2CppString* Token;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Internal.ChannelToken");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Internal_ChannelToken) == 0x10, "sizeof(Unity_Services_Wire_Internal_ChannelToken)");
+static_assert(offsetof(Unity_Services_Wire_Internal_ChannelToken, ChannelName) == 0x0, "Unity_Services_Wire_Internal_ChannelToken.ChannelName");
+static_assert(offsetof(Unity_Services_Wire_Internal_ChannelToken, Token) == 0x8, "Unity_Services_Wire_Internal_ChannelToken.Token");
 
 }  // namespace pha::game

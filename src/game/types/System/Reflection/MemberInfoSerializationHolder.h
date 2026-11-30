@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_RuntimeType;
-struct System_Runtime_Serialization_SerializationInfo;
-
-struct alignas(8) System_Reflection_MemberInfoSerializationHolder : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_memberName;  // 0x10
-    ::pha::game::System_RuntimeType* m_reflectedType;  // 0x18
-    ::pha::il2cpp::Il2CppString* m_signature;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_signature2;  // 0x28
-    int32_t m_memberType;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Runtime_Serialization_SerializationInfo* m_info;  // 0x38
+#pragma pack(push, 1)
+struct System_Reflection_MemberInfoSerializationHolder : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_memberName;  // 0x10
+    Il2CppObject* m_reflectedType;  // 0x18
+    Il2CppString* m_signature;  // 0x20
+    Il2CppString* m_signature2;  // 0x28
+    Il2CppObject* m_memberType;  // 0x30
+    Il2CppObject* m_info;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.MemberInfoSerializationHolder");
+        return klass;
+    }
+    static void GetSerializationInfo(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppString* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSerializationInfo", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void GetSerializationInfo(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppString* a3, Il2CppString* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSerializationInfo", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetRealObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRealObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_MemberInfoSerializationHolder) == 0x40, "sizeof(System_Reflection_MemberInfoSerializationHolder)");
+static_assert(offsetof(System_Reflection_MemberInfoSerializationHolder, m_memberName) == 0x10, "System_Reflection_MemberInfoSerializationHolder.m_memberName");
+static_assert(offsetof(System_Reflection_MemberInfoSerializationHolder, m_reflectedType) == 0x18, "System_Reflection_MemberInfoSerializationHolder.m_reflectedType");
+static_assert(offsetof(System_Reflection_MemberInfoSerializationHolder, m_signature) == 0x20, "System_Reflection_MemberInfoSerializationHolder.m_signature");
+static_assert(offsetof(System_Reflection_MemberInfoSerializationHolder, m_signature2) == 0x28, "System_Reflection_MemberInfoSerializationHolder.m_signature2");
+static_assert(offsetof(System_Reflection_MemberInfoSerializationHolder, m_memberType) == 0x30, "System_Reflection_MemberInfoSerializationHolder.m_memberType");
+static_assert(offsetof(System_Reflection_MemberInfoSerializationHolder, m_info) == 0x38, "System_Reflection_MemberInfoSerializationHolder.m_info");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/AllocatorManager/AllocatorHandle.h"
+#include "game/types/AllocatorManager/AllocatorHandle.h"
 
 namespace pha::game {
 
@@ -29,14 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Collections_LowLevel_Unsafe_UntypedUnsafeList {
-    void* Ptr;  // 0x0
+    uint8_t _pad_0x0[0x8];
     int32_t m_length;  // 0x8
     int32_t m_capacity;  // 0xc
-    ::pha::game::Unity_Collections_AllocatorManager_AllocatorHandle Allocator;  // 0x10
+    ::pha::game::AllocatorManager_AllocatorHandle Allocator;  // 0x10
     int32_t padding;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.LowLevel.Unsafe.UntypedUnsafeList");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_LowLevel_Unsafe_UntypedUnsafeList) == 0x18, "sizeof(Unity_Collections_LowLevel_Unsafe_UntypedUnsafeList)");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UntypedUnsafeList, m_length) == 0x8, "Unity_Collections_LowLevel_Unsafe_UntypedUnsafeList.m_length");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UntypedUnsafeList, m_capacity) == 0xc, "Unity_Collections_LowLevel_Unsafe_UntypedUnsafeList.m_capacity");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UntypedUnsafeList, Allocator) == 0x10, "Unity_Collections_LowLevel_Unsafe_UntypedUnsafeList.Allocator");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UntypedUnsafeList, padding) == 0x14, "Unity_Collections_LowLevel_Unsafe_UntypedUnsafeList.padding");
 
 }  // namespace pha::game

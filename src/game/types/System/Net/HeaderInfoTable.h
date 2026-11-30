@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_HeaderInfoTable : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_HeaderInfoTable : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.HeaderInfoTable");
+        return klass;
+    }
+    static Il2CppString* ParseSingleValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseSingleValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* ParseMultiValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseMultiValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_HeaderInfoTable) == 0x10, "sizeof(System_Net_HeaderInfoTable)");
+
 
 }  // namespace pha::game

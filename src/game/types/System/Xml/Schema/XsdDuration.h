@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,147 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_XsdDuration : ::pha::il2cpp::Il2CppObject {
-    int32_t years;  // 0x10
-    int32_t months;  // 0x14
-    int32_t days;  // 0x18
-    int32_t hours;  // 0x1c
-    int32_t minutes;  // 0x20
-    int32_t seconds;  // 0x24
-    uint32_t nanoseconds;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct System_Xml_Schema_XsdDuration {
+    int32_t years;  // 0x0
+    int32_t months;  // 0x4
+    int32_t days;  // 0x8
+    int32_t hours;  // 0xc
+    int32_t minutes;  // 0x10
+    int32_t seconds;  // 0x14
+    uint32_t nanoseconds;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XsdDuration");
+        return klass;
+    }
+    bool get_IsNegative() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNegative", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_Years() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Years", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Months() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Months", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Days() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Days", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Hours() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Hours", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Minutes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Minutes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Seconds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Seconds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Nanoseconds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Nanoseconds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* ToTimeSpan() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToTimeSpan", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ToTimeSpan(::pha::game::XsdDuration_DurationType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToTimeSpan", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* TryToTimeSpan(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryToTimeSpan", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* TryToTimeSpan(::pha::game::XsdDuration_DurationType a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryToTimeSpan", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(::pha::game::XsdDuration_DurationType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static Il2CppObject* TryParse(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* TryParse(Il2CppString* a0, ::pha::game::XsdDuration_DurationType a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParse", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppString* TryParseDigits(Il2CppString* a0, int32_t a1, bool a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseDigits", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XsdDuration) == 0x30, "sizeof(System_Xml_Schema_XsdDuration)");
+static_assert(offsetof(System_Xml_Schema_XsdDuration, years) == 0x0, "System_Xml_Schema_XsdDuration.years");
+static_assert(offsetof(System_Xml_Schema_XsdDuration, months) == 0x4, "System_Xml_Schema_XsdDuration.months");
+static_assert(offsetof(System_Xml_Schema_XsdDuration, days) == 0x8, "System_Xml_Schema_XsdDuration.days");
+static_assert(offsetof(System_Xml_Schema_XsdDuration, hours) == 0xc, "System_Xml_Schema_XsdDuration.hours");
+static_assert(offsetof(System_Xml_Schema_XsdDuration, minutes) == 0x10, "System_Xml_Schema_XsdDuration.minutes");
+static_assert(offsetof(System_Xml_Schema_XsdDuration, seconds) == 0x14, "System_Xml_Schema_XsdDuration.seconds");
+static_assert(offsetof(System_Xml_Schema_XsdDuration, nanoseconds) == 0x18, "System_Xml_Schema_XsdDuration.nanoseconds");
 
 }  // namespace pha::game

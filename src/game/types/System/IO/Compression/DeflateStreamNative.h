@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/InteropServices/GCHandle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,22 +28,146 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Exception;
-struct System_IO_Compression_DeflateStreamNative_SafeDeflateStreamHandle;
-struct System_IO_Compression_DeflateStreamNative_UnmanagedReadOrWrite;
-struct System_IO_Stream;
+struct DeflateStreamNative_SafeDeflateStreamHandle;
+struct DeflateStreamNative_UnmanagedReadOrWrite;
+struct Stream;
 
-struct alignas(8) System_IO_Compression_DeflateStreamNative : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_Compression_DeflateStreamNative_UnmanagedReadOrWrite* feeder;  // 0x10
-    ::pha::game::System_IO_Stream* base_stream;  // 0x18
-    ::pha::game::System_IO_Compression_DeflateStreamNative_SafeDeflateStreamHandle* z_stream;  // 0x20
-    ::pha::game::System_Runtime_InteropServices_GCHandle data;  // 0x28
+#pragma pack(push, 1)
+struct System_IO_Compression_DeflateStreamNative : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::DeflateStreamNative_UnmanagedReadOrWrite* feeder;  // 0x10
+    ::pha::game::Stream* base_stream;  // 0x18
+    ::pha::game::DeflateStreamNative_SafeDeflateStreamHandle* z_stream;  // 0x20
+    Il2CppObject* data;  // 0x28
     bool disposed;  // 0x30
     uint8_t _pad_0x31[0x7];
-    Il2CppArray<uint8_t>* io_buffer;  // 0x38
-    ::pha::game::System_Exception* last_error;  // 0x40
+    uint8_t io_buffer;  // 0x38
+    uint8_t _pad_0x39[0x7];
+    Il2CppObject* last_error;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.DeflateStreamNative");
+        return klass;
+    }
+    static Il2CppObject* Create(::pha::game::Stream* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t ReadZStream(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadZStream", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void WriteZStream(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteZStream", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static int32_t UnmanagedRead(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnmanagedRead", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    int32_t UnmanagedRead(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnmanagedRead", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    static int32_t UnmanagedWrite(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnmanagedWrite", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    int32_t UnmanagedWrite(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnmanagedWrite", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void CheckResult(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckResult", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static ::pha::game::DeflateStreamNative_SafeDeflateStreamHandle* CreateZStream(Il2CppObject* a0, bool a1, ::pha::game::DeflateStreamNative_UnmanagedReadOrWrite* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateZStream", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::DeflateStreamNative_SafeDeflateStreamHandle*>(a0, a1, a2, a3);
+    }
+    static int32_t CloseZStream(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseZStream", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t Flush(::pha::game::DeflateStreamNative_SafeDeflateStreamHandle* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t ReadZStream(::pha::game::DeflateStreamNative_SafeDeflateStreamHandle* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadZStream", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t WriteZStream(::pha::game::DeflateStreamNative_SafeDeflateStreamHandle* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteZStream", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_DeflateStreamNative) == 0x48, "sizeof(System_IO_Compression_DeflateStreamNative)");
+static_assert(offsetof(System_IO_Compression_DeflateStreamNative, feeder) == 0x10, "System_IO_Compression_DeflateStreamNative.feeder");
+static_assert(offsetof(System_IO_Compression_DeflateStreamNative, base_stream) == 0x18, "System_IO_Compression_DeflateStreamNative.base_stream");
+static_assert(offsetof(System_IO_Compression_DeflateStreamNative, z_stream) == 0x20, "System_IO_Compression_DeflateStreamNative.z_stream");
+static_assert(offsetof(System_IO_Compression_DeflateStreamNative, data) == 0x28, "System_IO_Compression_DeflateStreamNative.data");
+static_assert(offsetof(System_IO_Compression_DeflateStreamNative, disposed) == 0x30, "System_IO_Compression_DeflateStreamNative.disposed");
+static_assert(offsetof(System_IO_Compression_DeflateStreamNative, io_buffer) == 0x38, "System_IO_Compression_DeflateStreamNative.io_buffer");
+static_assert(offsetof(System_IO_Compression_DeflateStreamNative, last_error) == 0x40, "System_IO_Compression_DeflateStreamNative.last_error");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Controls_ButtonControl : ::pha::game::UnityEngine_InputSystem_Controls_AxisControl {
-    bool m_NeedsToCheckFramePress;  // 0x1a8
-    uint8_t _pad_0x1a9[0x3];
-    uint32_t m_UpdateCountLastPressed;  // 0x1ac
-    uint32_t m_UpdateCountLastReleased;  // 0x1b0
-    bool m_LastUpdateWasPress;  // 0x1b4
-    bool _needsToCheckFramePress_k__BackingField;  // 0x1b5
-    uint8_t _pad_0x1b6[0x2];
-    float pressPoint;  // 0x1b8
-    uint8_t _tail_0x1bc[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Controls_ButtonControl : ::pha::game::UnityEngine_InputSystem_Controls_AxisControl {
+    bool m_NeedsToCheckFramePress;  // 0x130
+    uint8_t _pad_0x131[0x3];
+    uint32_t m_UpdateCountLastPressed;  // 0x134
+    uint32_t m_UpdateCountLastReleased;  // 0x138
+    bool m_LastUpdateWasPress;  // 0x13c
+    uint8_t _pad_0x13d[0x3];
+    float pressPoint;  // 0x140
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Controls.ButtonControl");
+        return klass;
+    }
+    bool get_needsToCheckFramePress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_needsToCheckFramePress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_needsToCheckFramePress(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_needsToCheckFramePress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_pressPointOrDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressPointOrDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool IsValueConsideredPressed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValueConsideredPressed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_isPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void BeginTestingForFramePresses(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginTestingForFramePresses", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_wasPressedThisFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wasPressedThisFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_wasReleasedThisFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wasReleasedThisFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdateWasPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateWasPressed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x144[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Controls_ButtonControl) == 0x1c0, "sizeof(UnityEngine_InputSystem_Controls_ButtonControl)");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_ButtonControl, m_NeedsToCheckFramePress) == 0x130, "UnityEngine_InputSystem_Controls_ButtonControl.m_NeedsToCheckFramePress");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_ButtonControl, m_UpdateCountLastPressed) == 0x134, "UnityEngine_InputSystem_Controls_ButtonControl.m_UpdateCountLastPressed");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_ButtonControl, m_UpdateCountLastReleased) == 0x138, "UnityEngine_InputSystem_Controls_ButtonControl.m_UpdateCountLastReleased");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_ButtonControl, m_LastUpdateWasPress) == 0x13c, "UnityEngine_InputSystem_Controls_ButtonControl.m_LastUpdateWasPress");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_ButtonControl, pressPoint) == 0x140, "UnityEngine_InputSystem_Controls_ButtonControl.pressPoint");
 
 }  // namespace pha::game

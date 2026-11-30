@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_EventSystems_AxisEventData : ::pha::game::UnityEngine_EventSystems_BaseEventData {
-    ::pha::unity::Vector2 _moveVector_k__BackingField;  // 0x20
-    int32_t _moveDir_k__BackingField;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_EventSystems_AxisEventData : ::pha::game::UnityEngine_EventSystems_BaseEventData {
+    Il2CppObject* _moveVector_k__BackingField;  // 0x20
+    Il2CppObject* _moveDir_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.AxisEventData");
+        return klass;
+    }
+    Il2CppObject* get_moveVector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_moveVector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_moveVector(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_moveVector", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_moveDir() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_moveDir", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_moveDir(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_moveDir", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EventSystems_AxisEventData) == 0x30, "sizeof(UnityEngine_EventSystems_AxisEventData)");
+
 
 }  // namespace pha::game

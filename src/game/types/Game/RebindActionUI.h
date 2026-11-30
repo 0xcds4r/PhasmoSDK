@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,128 +28,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct ControlsManager;
+struct InputActionRebindingExtensions_RebindingOperation;
 struct RebindActionUI_InteractiveRebindEvent;
 struct RebindActionUI_UpdateBindingUIEvent;
-struct TMPro_TMP_Text;
-struct UnityEngine_InputSystem_InputActionRebindingExtensions_RebindingOperation;
-struct UnityEngine_InputSystem_InputActionReference;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct RebindActionUI : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* excludedPaths;  // 0x20
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* m_Action;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_BindingId;  // 0x30
-    int32_t m_DisplayStringOptions;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::TMPro_TMP_Text* m_ActionLabel;  // 0x40
-    ::pha::game::TMPro_TMP_Text* m_BindingText;  // 0x48
-    ::pha::game::UnityEngine_UI_Image* m_BindingIcon;  // 0x50
-    ::pha::unity::GameObject* m_RebindOverlay;  // 0x58
-    ::pha::game::TMPro_TMP_Text* m_RebindText;  // 0x60
-    ::pha::game::RebindActionUI_UpdateBindingUIEvent* m_UpdateBindingUIEvent;  // 0x68
-    ::pha::game::RebindActionUI_InteractiveRebindEvent* m_RebindStartEvent;  // 0x70
-    ::pha::game::RebindActionUI_InteractiveRebindEvent* m_RebindStopEvent;  // 0x78
-    ::pha::game::UnityEngine_InputSystem_InputActionRebindingExtensions_RebindingOperation* m_RebindOperation;  // 0x80
+    Il2CppString* excludedPaths;  // 0x20
+    ::pha::game::ControlsManager* controlsManager;  // 0x28
+    Il2CppObject* m_Action;  // 0x30
+    Il2CppString* m_BindingId;  // 0x38
+    ::pha::game::InputBinding_DisplayStringOptions m_DisplayStringOptions;  // 0x40
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* m_ActionLabel;  // 0x48
+    Il2CppObject* m_BindingText;  // 0x50
+    Il2CppObject* m_BindingIcon;  // 0x58
+    Il2CppObject* m_RebindOverlay;  // 0x60
+    Il2CppObject* m_RebindText;  // 0x68
+    ::pha::game::RebindActionUI_UpdateBindingUIEvent* m_UpdateBindingUIEvent;  // 0x70
+    ::pha::game::RebindActionUI_InteractiveRebindEvent* m_RebindStartEvent;  // 0x78
+    ::pha::game::RebindActionUI_InteractiveRebindEvent* m_RebindStopEvent;  // 0x80
+    ::pha::game::InputActionRebindingExtensions_RebindingOperation* m_RebindOperation;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RebindActionUI");
         return klass;
     }
-    static Il2CppObject* GetStatic_s_RebindActionUIs() {
-        return StaticClass().GetStaticField<Il2CppObject*>("s_RebindActionUIs");
-    }
-    bool ResolveActionAndBinding(Il2CppObject** a0, int32_t* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResolveActionAndBinding", 2);
+    ::pha::game::RebindActionUI_UpdateBindingUIEvent* get_updateBindingUIEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateBindingUIEvent", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<bool>(this, a0, a1);
+        return method.Invoke<::pha::game::RebindActionUI_UpdateBindingUIEvent*>(this);
     }
-    void UpdateBindingDisplay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBindingDisplay", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetDualShockTerminology(Il2CppString* a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetDualShockTerminology", 2);
+    Il2CppObject* get_actionLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_actionLabel", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppString*>(this, a0, a1);
+        return method.Invoke<Il2CppObject*>(this);
     }
-    Il2CppString* GetXControllerTerminology(Il2CppString* a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetXControllerTerminology", 2);
+    Il2CppObject* get_rebindOverlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rebindOverlay", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppString*>(this, a0, a1);
+        return method.Invoke<Il2CppObject*>(this);
     }
-    Il2CppString* GetHumanReadableInteraction(Il2CppObject* a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetHumanReadableInteraction", 2);
+    Il2CppString* get_bindingId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindingId", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppString*>(this, a0, a1);
+        return method.Invoke<Il2CppString*>(this);
     }
     void ResetToDefault() {
         static const il2cpp::Method method = StaticClass().GetMethod("ResetToDefault", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StartInteractiveRebind() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartInteractiveRebind", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* EnablePerformBindingButton(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnablePerformBindingButton", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void PerformInteractiveRebind(Il2CppObject* a0, int32_t a1, bool a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PerformInteractiveRebind", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void UpdateBindingIdFromOverride() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBindingIdFromOverride", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    static void OnActionChange(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnActionChange", 2);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>(a0, a1);
-    }
-    void UpdateActionLabel() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateActionLabel", 0);
         if (!method) {
             return;
         }
@@ -161,71 +96,64 @@ struct RebindActionUI : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_actionReference(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_actionReference", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    Il2CppString* get_bindingId() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_bindingId", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void set_bindingId(Il2CppString* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_bindingId", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    Il2CppObject* get_displayStringOptions() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_displayStringOptions", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void set_displayStringOptions(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_displayStringOptions", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    Il2CppObject* get_actionLabel() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_actionLabel", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void set_actionLabel(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_actionLabel", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    Il2CppObject* get_bindingText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_bindingText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void set_bindingText(Il2CppObject* value) {
+    void set_bindingText(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_bindingText", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputActionRebindingExtensions_RebindingOperation* get_ongoingRebind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ongoingRebind", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputActionRebindingExtensions_RebindingOperation*>(this);
+    }
+    void set_actionLabel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_actionLabel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_rebindOverlay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rebindOverlay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     Il2CppObject* get_bindingIcon() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_bindingIcon", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_bindingId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindingId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ResolveActionAndBinding(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveActionAndBinding", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void UpdateBindingIdFromControllerOverride() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBindingIdFromControllerOverride", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_bindingText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindingText", 0);
         if (!method) {
             return {};
         }
@@ -238,40 +166,26 @@ struct RebindActionUI : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_rebindPrompt(Il2CppObject* value) {
+    void set_rebindPrompt(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_rebindPrompt", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
-    Il2CppObject* get_rebindOverlay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_rebindOverlay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void set_rebindOverlay(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_rebindOverlay", 1);
+    void set_displayStringOptions(::pha::game::InputBinding_DisplayStringOptions a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayStringOptions", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
-    ::pha::game::RebindActionUI_UpdateBindingUIEvent* get_updateBindingUIEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_updateBindingUIEvent", 0);
+    void UpdateBindingDisplay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBindingDisplay", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<::pha::game::RebindActionUI_UpdateBindingUIEvent*>(this);
-    }
-    ::pha::game::RebindActionUI_InteractiveRebindEvent* get_startRebindEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_startRebindEvent", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::RebindActionUI_InteractiveRebindEvent*>(this);
+        method.Invoke<void>(this);
     }
     ::pha::game::RebindActionUI_InteractiveRebindEvent* get_stopRebindEvent() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_stopRebindEvent", 0);
@@ -280,28 +194,64 @@ struct RebindActionUI : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<::pha::game::RebindActionUI_InteractiveRebindEvent*>(this);
     }
-    Il2CppObject* get_ongoingRebind() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_ongoingRebind", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartInteractiveRebind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartInteractiveRebind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_actionReference(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_actionReference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::RebindActionUI_InteractiveRebindEvent* get_startRebindEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startRebindEvent", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this);
+        return method.Invoke<::pha::game::RebindActionUI_InteractiveRebindEvent*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::InputBinding_DisplayStringOptions get_displayStringOptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayStringOptions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputBinding_DisplayStringOptions>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RebindActionUI, excludedPaths) == 0x20, "RebindActionUI.excludedPaths");
-static_assert(offsetof(RebindActionUI, m_Action) == 0x28, "RebindActionUI.m_Action");
-static_assert(offsetof(RebindActionUI, m_BindingId) == 0x30, "RebindActionUI.m_BindingId");
-static_assert(offsetof(RebindActionUI, m_DisplayStringOptions) == 0x38, "RebindActionUI.m_DisplayStringOptions");
-static_assert(offsetof(RebindActionUI, m_ActionLabel) == 0x40, "RebindActionUI.m_ActionLabel");
-static_assert(offsetof(RebindActionUI, m_BindingText) == 0x48, "RebindActionUI.m_BindingText");
-static_assert(offsetof(RebindActionUI, m_BindingIcon) == 0x50, "RebindActionUI.m_BindingIcon");
-static_assert(offsetof(RebindActionUI, m_RebindOverlay) == 0x58, "RebindActionUI.m_RebindOverlay");
-static_assert(offsetof(RebindActionUI, m_RebindText) == 0x60, "RebindActionUI.m_RebindText");
-static_assert(offsetof(RebindActionUI, m_UpdateBindingUIEvent) == 0x68, "RebindActionUI.m_UpdateBindingUIEvent");
-static_assert(offsetof(RebindActionUI, m_RebindStartEvent) == 0x70, "RebindActionUI.m_RebindStartEvent");
-static_assert(offsetof(RebindActionUI, m_RebindStopEvent) == 0x78, "RebindActionUI.m_RebindStopEvent");
-static_assert(offsetof(RebindActionUI, m_RebindOperation) == 0x80, "RebindActionUI.m_RebindOperation");
-static_assert(sizeof(RebindActionUI) == 0x88, "sizeof(RebindActionUI)");
+static_assert(offsetof(RebindActionUI, controlsManager) == 0x28, "RebindActionUI.controlsManager");
+static_assert(offsetof(RebindActionUI, m_Action) == 0x30, "RebindActionUI.m_Action");
+static_assert(offsetof(RebindActionUI, m_BindingId) == 0x38, "RebindActionUI.m_BindingId");
+static_assert(offsetof(RebindActionUI, m_DisplayStringOptions) == 0x40, "RebindActionUI.m_DisplayStringOptions");
+static_assert(offsetof(RebindActionUI, m_ActionLabel) == 0x48, "RebindActionUI.m_ActionLabel");
+static_assert(offsetof(RebindActionUI, m_BindingText) == 0x50, "RebindActionUI.m_BindingText");
+static_assert(offsetof(RebindActionUI, m_BindingIcon) == 0x58, "RebindActionUI.m_BindingIcon");
+static_assert(offsetof(RebindActionUI, m_RebindOverlay) == 0x60, "RebindActionUI.m_RebindOverlay");
+static_assert(offsetof(RebindActionUI, m_RebindText) == 0x68, "RebindActionUI.m_RebindText");
+static_assert(offsetof(RebindActionUI, m_UpdateBindingUIEvent) == 0x70, "RebindActionUI.m_UpdateBindingUIEvent");
+static_assert(offsetof(RebindActionUI, m_RebindStartEvent) == 0x78, "RebindActionUI.m_RebindStartEvent");
+static_assert(offsetof(RebindActionUI, m_RebindStopEvent) == 0x80, "RebindActionUI.m_RebindStopEvent");
+static_assert(offsetof(RebindActionUI, m_RebindOperation) == 0x88, "RebindActionUI.m_RebindOperation");
 
 }  // namespace pha::game

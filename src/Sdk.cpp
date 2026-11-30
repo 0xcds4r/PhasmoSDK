@@ -66,18 +66,17 @@ bool Sdk::Validate() {
             return false;
         }
     }
-    // Names of fields the generated layout relies on. A build that obfuscates
-    // member names (or renames things) keeps the classes but not the fields, so
-    // this catches a layout that would otherwise be silently misread.
-    static constexpr std::array<std::pair<const char*, const char*>, 4> kRequiredFields = {{
-        {"Player", "isDead"},
-        {"Player", "movementSpeed"},
-        {"GhostAI", "currentState"},
-        {"LevelRoom", "roomName"},
+    // Methods the generated wrappers call. A build that obfuscates names keeps
+    // the classes but not the members, so this catches a layout that would
+    // otherwise be silently misread.
+    static constexpr std::array<std::pair<const char*, const char*>, 3> kRequiredMethods = {{
+        {"Player", "Awake"},
+        {"GhostAI", "ForceFlash"},
+        {"LevelRoom", "AreRoomLightsOn"},
     }};
-    for (const auto& [class_name, field_name] : kRequiredFields) {
+    for (const auto& [class_name, method_name] : kRequiredMethods) {
         il2cpp::Class klass = il2cpp::Class::Find(class_name);
-        if (!klass || klass.GetField(field_name) == nullptr) {
+        if (!klass || !klass.GetMethod(method_name, -1)) {
             return false;
         }
     }
@@ -96,10 +95,10 @@ Sdk::Version Sdk::GetVersion() {
 }
 
 const char* Sdk::ExpectedUnityVersion() {
-    // Recovered from the analyzed GameAssembly.dll (the only "20xx.y.z(...)"
-    // string embedded in the binary). A different value means the game ships a
-    // different Unity runtime, so the managed layout may have moved.
-    return "2022.3.40f1";
+    // Recovered from the analyzed game files (UnityPlayer.dll and
+    // globalgamemanagers). A different value means the game ships a different
+    // Unity runtime, so the managed layout may have moved.
+    return "6000.0.71f1";
 }
 
 bool Sdk::CheckVersion(std::string_view expected_game_version) {

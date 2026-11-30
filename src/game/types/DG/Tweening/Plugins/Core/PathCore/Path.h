@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/DG/Tweening/Plugins/Options/PathOptions.h"
-#include "game/types/System/Nullable_Vector3_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,40 +28,167 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Plugins_Core_PathCore_ABSPathDecoder;
-struct DG_Tweening_Plugins_Core_PathCore_ControlPoint;
-
-struct alignas(8) DG_Tweening_Plugins_Core_PathCore_Path : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<float>* wpLengths;  // 0x10
-    Il2CppArray<::pha::unity::Vector3*>* wps;  // 0x18
-    int32_t type;  // 0x20
-    int32_t subdivisionsXSegment;  // 0x24
+#pragma pack(push, 1)
+struct DG_Tweening_Plugins_Core_PathCore_Path : ::pha::il2cpp::Il2CppObject {
+    float wpLengths;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    Il2CppObject* wps;  // 0x18
+    Il2CppObject* type;  // 0x20
+    int32_t subdivisionsXSegment() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
     int32_t subdivisions;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::game::DG_Tweening_Plugins_Core_PathCore_ControlPoint*>* controlPoints;  // 0x30
+    Il2CppObject* controlPoints;  // 0x30
     float length;  // 0x38
     bool isFinalized;  // 0x3c
     uint8_t _pad_0x3d[0x3];
-    Il2CppArray<float>* timesTable;  // 0x40
-    Il2CppArray<float>* lengthsTable;  // 0x48
+    float timesTable;  // 0x40
+    uint8_t _pad_0x44[0x4];
+    float lengthsTable;  // 0x48
+    uint8_t _pad_0x4c[0x4];
     int32_t linearWPIndex;  // 0x50
     bool addedExtraStartWp;  // 0x54
     bool addedExtraEndWp;  // 0x55
     uint8_t _pad_0x56[0x2];
-    ::pha::game::DG_Tweening_Plugins_Options_PathOptions plugOptions;  // 0x58
-    ::pha::game::DG_Tweening_Plugins_Core_PathCore_Path* _incrementalClone;  // 0xc8
+    Il2CppObject* plugOptions;  // 0x58
+    uint8_t _pad_0x60[0x68];
+    Il2CppObject* _incrementalClone;  // 0xc8
     int32_t _incrementalIndex;  // 0xd0
     uint8_t _pad_0xd4[0x4];
-    ::pha::game::DG_Tweening_Plugins_Core_PathCore_ABSPathDecoder* _decoder;  // 0xd8
+    Il2CppObject* _decoder;  // 0xd8
     bool _changed;  // 0xe0
     uint8_t _pad_0xe1[0x7];
-    Il2CppArray<::pha::unity::Vector3*>* nonLinearDrawWps;  // 0xe8
-    ::pha::unity::Vector3 targetPosition;  // 0xf0
-    uint8_t _pad_0xfc[0x4];
-    ::pha::game::System_Nullable_Vector3_ lookAtPosition;  // 0x100
-    ::pha::unity::Color gizmoColor;  // 0x110
+    Il2CppObject* nonLinearDrawWps;  // 0xe8
+    Il2CppObject* targetPosition;  // 0xf0
+    uint8_t _pad_0xf8[0x4];
+    Il2CppObject* lookAtPosition;  // 0xfc
+    uint8_t _pad_0x104[0x8];
+    Il2CppObject* gizmoColor;  // 0x10c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.Core.PathCore.Path");
+        return klass;
+    }
+    int32_t get_minInputWaypoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minInputWaypoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void FinalizePath(bool a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinalizePath", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetPoint(float a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoint", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    float ConvertToConstantPathPerc(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToConstantPathPerc", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    int32_t GetWaypointIndexFromPerc(float a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWaypointIndexFromPerc", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    static Il2CppObject* GetDrawPoints(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDrawPoints", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void RefreshNonLinearDrawWps(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshNonLinearDrawWps", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Destroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Destroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CloneIncremental(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneIncremental", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void AssignWaypoints(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignWaypoints", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AssignDecoder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignDecoder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Draw() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Draw", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Draw(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Draw", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* ConvertToDrawPoint(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToDrawPoint", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    uint8_t _tail_0x114[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_Core_PathCore_Path) == 0x120, "sizeof(DG_Tweening_Plugins_Core_PathCore_Path)");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, wpLengths) == 0x10, "DG_Tweening_Plugins_Core_PathCore_Path.wpLengths");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, wps) == 0x18, "DG_Tweening_Plugins_Core_PathCore_Path.wps");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, type) == 0x20, "DG_Tweening_Plugins_Core_PathCore_Path.type");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, subdivisions) == 0x28, "DG_Tweening_Plugins_Core_PathCore_Path.subdivisions");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, controlPoints) == 0x30, "DG_Tweening_Plugins_Core_PathCore_Path.controlPoints");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, length) == 0x38, "DG_Tweening_Plugins_Core_PathCore_Path.length");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, isFinalized) == 0x3c, "DG_Tweening_Plugins_Core_PathCore_Path.isFinalized");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, timesTable) == 0x40, "DG_Tweening_Plugins_Core_PathCore_Path.timesTable");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, lengthsTable) == 0x48, "DG_Tweening_Plugins_Core_PathCore_Path.lengthsTable");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, linearWPIndex) == 0x50, "DG_Tweening_Plugins_Core_PathCore_Path.linearWPIndex");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, addedExtraStartWp) == 0x54, "DG_Tweening_Plugins_Core_PathCore_Path.addedExtraStartWp");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, addedExtraEndWp) == 0x55, "DG_Tweening_Plugins_Core_PathCore_Path.addedExtraEndWp");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, plugOptions) == 0x58, "DG_Tweening_Plugins_Core_PathCore_Path.plugOptions");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, _incrementalClone) == 0xc8, "DG_Tweening_Plugins_Core_PathCore_Path._incrementalClone");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, _incrementalIndex) == 0xd0, "DG_Tweening_Plugins_Core_PathCore_Path._incrementalIndex");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, _decoder) == 0xd8, "DG_Tweening_Plugins_Core_PathCore_Path._decoder");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, _changed) == 0xe0, "DG_Tweening_Plugins_Core_PathCore_Path._changed");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, nonLinearDrawWps) == 0xe8, "DG_Tweening_Plugins_Core_PathCore_Path.nonLinearDrawWps");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, targetPosition) == 0xf0, "DG_Tweening_Plugins_Core_PathCore_Path.targetPosition");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, lookAtPosition) == 0xfc, "DG_Tweening_Plugins_Core_PathCore_Path.lookAtPosition");
+static_assert(offsetof(DG_Tweening_Plugins_Core_PathCore_Path, gizmoColor) == 0x10c, "DG_Tweening_Plugins_Core_PathCore_Path.gizmoColor");
 
 }  // namespace pha::game

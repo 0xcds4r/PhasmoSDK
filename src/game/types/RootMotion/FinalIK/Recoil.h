@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,41 +30,153 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_AimIK;
-struct RootMotion_FinalIK_Recoil_RecoilOffset;
-struct UnityEngine_AnimationCurve;
+struct Recoil_RecoilOffset;
 
-struct alignas(8) RootMotion_FinalIK_Recoil : ::pha::game::RootMotion_FinalIK_OffsetModifier {
-    ::pha::game::RootMotion_FinalIK_AimIK* aimIK;  // 0x38
-    ::pha::game::RootMotion_FinalIK_AimIK* headIK;  // 0x40
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_Recoil : ::pha::game::RootMotion_FinalIK_OffsetModifier {
+    Il2CppObject* aimIK;  // 0x38
+    Il2CppObject* headIK;  // 0x40
     bool aimIKSolvedLast;  // 0x48
     uint8_t _pad_0x49[0x3];
-    int32_t handedness;  // 0x4c
+    ::pha::game::Recoil_Handedness handedness;  // 0x4c
     bool twoHanded;  // 0x50
     uint8_t _pad_0x51[0x7];
-    ::pha::game::UnityEngine_AnimationCurve* recoilWeight;  // 0x58
+    Il2CppObject* recoilWeight;  // 0x58
     float magnitudeRandom;  // 0x60
-    ::pha::unity::Vector3 rotationRandom;  // 0x64
-    ::pha::unity::Vector3 handRotationOffset;  // 0x70
+    Il2CppObject* rotationRandom;  // 0x64
+    uint8_t _pad_0x6c[0x4];
+    Il2CppObject* handRotationOffset;  // 0x70
+    uint8_t _pad_0x78[0x4];
     float blendTime;  // 0x7c
-    Il2CppArray<::pha::game::RootMotion_FinalIK_Recoil_RecoilOffset*>* offsets;  // 0x80
-    ::pha::unity::Quaternion rotationOffset;  // 0x88
+    ::pha::game::Recoil_RecoilOffset* offsets;  // 0x80
+    Il2CppObject* rotationOffset;  // 0x88
+    uint8_t _pad_0x90[0x8];
     float magnitudeMlp;  // 0x98
     float endTime;  // 0x9c
-    ::pha::unity::Quaternion handRotation;  // 0xa0
-    ::pha::unity::Quaternion secondaryHandRelativeRotation;  // 0xb0
-    ::pha::unity::Quaternion randomRotation;  // 0xc0
+    Il2CppObject* handRotation;  // 0xa0
+    uint8_t _pad_0xa8[0x8];
+    Il2CppObject* secondaryHandRelativeRotation;  // 0xb0
+    uint8_t _pad_0xb8[0x8];
+    Il2CppObject* randomRotation;  // 0xc0
+    uint8_t _pad_0xc8[0x8];
     float length;  // 0xd0
     bool initiated;  // 0xd4
     uint8_t _pad_0xd5[0x3];
     float blendWeight;  // 0xd8
     float w;  // 0xdc
-    ::pha::unity::Quaternion primaryHandRotation;  // 0xe0
+    Il2CppObject* primaryHandRotation;  // 0xe0
+    uint8_t _pad_0xe8[0x8];
     bool handRotationsSet;  // 0xf0
     uint8_t _pad_0xf1[0x3];
-    ::pha::unity::Vector3 aimIKAxis;  // 0xf4
+    Il2CppObject* aimIKAxis;  // 0xf4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.Recoil");
+        return klass;
+    }
+    bool get_isFinished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isFinished", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetHandRotations(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHandRotations", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Fire(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fire", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnModifyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnModifyOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AfterFBBIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AfterFBBIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AfterAimIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AfterAimIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_primaryHandEffector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_primaryHandEffector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_secondaryHandEffector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondaryHandEffector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_primaryHand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_primaryHand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_secondaryHand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondaryHand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xfc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_Recoil) == 0x100, "sizeof(RootMotion_FinalIK_Recoil)");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, aimIK) == 0x38, "RootMotion_FinalIK_Recoil.aimIK");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, headIK) == 0x40, "RootMotion_FinalIK_Recoil.headIK");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, aimIKSolvedLast) == 0x48, "RootMotion_FinalIK_Recoil.aimIKSolvedLast");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, handedness) == 0x4c, "RootMotion_FinalIK_Recoil.handedness");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, twoHanded) == 0x50, "RootMotion_FinalIK_Recoil.twoHanded");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, recoilWeight) == 0x58, "RootMotion_FinalIK_Recoil.recoilWeight");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, magnitudeRandom) == 0x60, "RootMotion_FinalIK_Recoil.magnitudeRandom");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, rotationRandom) == 0x64, "RootMotion_FinalIK_Recoil.rotationRandom");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, handRotationOffset) == 0x70, "RootMotion_FinalIK_Recoil.handRotationOffset");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, blendTime) == 0x7c, "RootMotion_FinalIK_Recoil.blendTime");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, offsets) == 0x80, "RootMotion_FinalIK_Recoil.offsets");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, rotationOffset) == 0x88, "RootMotion_FinalIK_Recoil.rotationOffset");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, magnitudeMlp) == 0x98, "RootMotion_FinalIK_Recoil.magnitudeMlp");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, endTime) == 0x9c, "RootMotion_FinalIK_Recoil.endTime");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, handRotation) == 0xa0, "RootMotion_FinalIK_Recoil.handRotation");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, secondaryHandRelativeRotation) == 0xb0, "RootMotion_FinalIK_Recoil.secondaryHandRelativeRotation");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, randomRotation) == 0xc0, "RootMotion_FinalIK_Recoil.randomRotation");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, length) == 0xd0, "RootMotion_FinalIK_Recoil.length");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, initiated) == 0xd4, "RootMotion_FinalIK_Recoil.initiated");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, blendWeight) == 0xd8, "RootMotion_FinalIK_Recoil.blendWeight");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, w) == 0xdc, "RootMotion_FinalIK_Recoil.w");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, primaryHandRotation) == 0xe0, "RootMotion_FinalIK_Recoil.primaryHandRotation");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, handRotationsSet) == 0xf0, "RootMotion_FinalIK_Recoil.handRotationsSet");
+static_assert(offsetof(RootMotion_FinalIK_Recoil, aimIKAxis) == 0xf4, "RootMotion_FinalIK_Recoil.aimIKAxis");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,118 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_Sensor;
-struct UnityEngine_Light;
-
+#pragma pack(push, 1)
 struct Torch : ::pha::game::Equipment {
-    ::pha::game::UnityEngine_Light* myLight;  // 0x170
-    int32_t lightType;  // 0x178
-    uint8_t _pad_0x17c[0x4];
-    Il2CppArray<::pha::unity::Renderer*>* glowRends;  // 0x180
-    ::pha::game::Micosmo_SensorToolkit_Sensor* uvSensor;  // 0x188
-    ::pha::unity::Transform* vrBeltAttach;  // 0x190
-    ::pha::unity::Transform* originalVRAttach;  // 0x198
-    float startIntensity;  // 0x1a0
-    float blinkTimer;  // 0x1a4
-    bool hasReset;  // 0x1a8
+    Il2CppObject* myLight;  // 0x3d8
+    ::pha::game::Torch_LightType field_3e0;  // 0x3e0
+    uint8_t _pad_0x3e4[0x4];
+    Il2CppObject* glowRends;  // 0x3e8
+    Il2CppObject* uvSensor;  // 0x3f0
+    Il2CppObject* vrBeltAttach;  // 0x3f8
+    Il2CppObject* vrLocalBeltAttachRight;  // 0x400
+    Il2CppObject* vrBeltHelperPosRight;  // 0x408
+    uint8_t _pad_0x410[0x4];
+    Il2CppObject* vrBeltHelperRotRight;  // 0x414
+    uint8_t _pad_0x41c[0x4];
+    Il2CppObject* vrLocalBeltAttachLeft;  // 0x420
+    Il2CppObject* vrBeltHelperRotLeft;  // 0x428
+    uint8_t _pad_0x430[0x4];
+    Il2CppObject* vrBeltHelperPosLeft;  // 0x434
+    uint8_t _pad_0x43c[0x4];
+    Il2CppObject* field_440;  // 0x440
+    float field_448;  // 0x448
+    float field_44c;  // 0x44c
+    bool hasReset;  // 0x450
+    uint8_t _pad_0x451[0x7];
+    Il2CppObject* field_458;  // 0x458
+    Il2CppObject* field_460;  // 0x460
+    uint8_t _pad_0x468[0x4];
+    Il2CppObject* field_46c;  // 0x46c
+    uint8_t _pad_0x474[0xc];
+    Il2CppObject* field_480;  // 0x480
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Torch");
         return klass;
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetBeltAttachPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBeltAttachPoint", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetNoneAttachPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNoneAttachPoint", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInventorySwitch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwitch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseAnimationFunctionalityPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationFunctionalityPressed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SyncShoulderTarget(int32_t a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncShoulderTarget", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void UnsetBeltAttachPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsetBeltAttachPoint", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetShoulderTarget(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetShoulderTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LocalSetAttachPoint(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocalSetAttachPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
         if (!method) {
             return;
         }
@@ -61,13 +154,6 @@ struct Torch : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void UseNetworked(bool a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
         if (!method) {
@@ -75,53 +161,34 @@ struct Torch : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void SetBeltAttachPoint() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetBeltAttachPoint", 0);
+    void ShoulderMounted(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShoulderMounted", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void UnsetBeltAttachPoint() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnsetBeltAttachPoint", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetBlink() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetBlink", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ToggleBulbEmission() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleBulbEmission", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Blink() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Blink", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    uint8_t _tail_0x1a9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Torch, myLight) == 0x170, "Torch.myLight");
-static_assert(offsetof(Torch, lightType) == 0x178, "Torch.lightType");
-static_assert(offsetof(Torch, glowRends) == 0x180, "Torch.glowRends");
-static_assert(offsetof(Torch, uvSensor) == 0x188, "Torch.uvSensor");
-static_assert(offsetof(Torch, vrBeltAttach) == 0x190, "Torch.vrBeltAttach");
-static_assert(offsetof(Torch, originalVRAttach) == 0x198, "Torch.originalVRAttach");
-static_assert(offsetof(Torch, startIntensity) == 0x1a0, "Torch.startIntensity");
-static_assert(offsetof(Torch, blinkTimer) == 0x1a4, "Torch.blinkTimer");
-static_assert(offsetof(Torch, hasReset) == 0x1a8, "Torch.hasReset");
-static_assert(sizeof(Torch) == 0x1b0, "sizeof(Torch)");
+static_assert(offsetof(Torch, myLight) == 0x3d8, "Torch.myLight");
+static_assert(offsetof(Torch, field_3e0) == 0x3e0, "Torch.field_3e0");
+static_assert(offsetof(Torch, glowRends) == 0x3e8, "Torch.glowRends");
+static_assert(offsetof(Torch, uvSensor) == 0x3f0, "Torch.uvSensor");
+static_assert(offsetof(Torch, vrBeltAttach) == 0x3f8, "Torch.vrBeltAttach");
+static_assert(offsetof(Torch, vrLocalBeltAttachRight) == 0x400, "Torch.vrLocalBeltAttachRight");
+static_assert(offsetof(Torch, vrBeltHelperPosRight) == 0x408, "Torch.vrBeltHelperPosRight");
+static_assert(offsetof(Torch, vrBeltHelperRotRight) == 0x414, "Torch.vrBeltHelperRotRight");
+static_assert(offsetof(Torch, vrLocalBeltAttachLeft) == 0x420, "Torch.vrLocalBeltAttachLeft");
+static_assert(offsetof(Torch, vrBeltHelperRotLeft) == 0x428, "Torch.vrBeltHelperRotLeft");
+static_assert(offsetof(Torch, vrBeltHelperPosLeft) == 0x434, "Torch.vrBeltHelperPosLeft");
+static_assert(offsetof(Torch, field_440) == 0x440, "Torch.field_440");
+static_assert(offsetof(Torch, field_448) == 0x448, "Torch.field_448");
+static_assert(offsetof(Torch, field_44c) == 0x44c, "Torch.field_44c");
+static_assert(offsetof(Torch, hasReset) == 0x450, "Torch.hasReset");
+static_assert(offsetof(Torch, field_458) == 0x458, "Torch.field_458");
+static_assert(offsetof(Torch, field_460) == 0x460, "Torch.field_460");
+static_assert(offsetof(Torch, field_46c) == 0x46c, "Torch.field_46c");
+static_assert(offsetof(Torch, field_480) == 0x480, "Torch.field_480");
 
 }  // namespace pha::game

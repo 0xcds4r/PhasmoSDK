@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-
+#pragma pack(push, 1)
 struct Micosmo_SensorToolkit_ScalingFunction {
-    int32_t Mode;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::UnityEngine_AnimationCurve* Curve;  // 0x8
+    Il2CppObject* Mode;  // 0x0
+    Il2CppObject* Curve;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.ScalingFunction");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_ScalingFunction) == 0x10, "sizeof(Micosmo_SensorToolkit_ScalingFunction)");
+static_assert(offsetof(Micosmo_SensorToolkit_ScalingFunction, Mode) == 0x0, "Micosmo_SensorToolkit_ScalingFunction.Mode");
+static_assert(offsetof(Micosmo_SensorToolkit_ScalingFunction, Curve) == 0x8, "Micosmo_SensorToolkit_ScalingFunction.Curve");
 
 }  // namespace pha::game

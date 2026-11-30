@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Globalization_Unicode_Level2Map : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Globalization_Unicode_Level2Map : ::pha::il2cpp::Il2CppObject {
     uint8_t Source;  // 0x10
     uint8_t Replace;  // 0x11
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Globalization.Unicode.Level2Map");
+        return klass;
+    }
     uint8_t _tail_0x12[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Globalization_Unicode_Level2Map) == 0x18, "sizeof(Mono_Globalization_Unicode_Level2Map)");
+static_assert(offsetof(Mono_Globalization_Unicode_Level2Map, Source) == 0x10, "Mono_Globalization_Unicode_Level2Map.Source");
+static_assert(offsetof(Mono_Globalization_Unicode_Level2Map, Replace) == 0x11, "Mono_Globalization_Unicode_Level2Map.Replace");
 
 }  // namespace pha::game

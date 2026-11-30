@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Terrain;
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXTerrainBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_Property;  // 0x28
-    ::pha::game::UnityEngine_Terrain* Terrain;  // 0x30
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* Terrain_Bounds_center;  // 0x38
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* Terrain_Bounds_size;  // 0x40
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* Terrain_HeightMap;  // 0x48
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* Terrain_Height;  // 0x50
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXTerrainBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
+    Il2CppObject* m_Property;  // 0x28
+    Il2CppObject* Terrain;  // 0x30
+    Il2CppObject* Terrain_Bounds_center;  // 0x38
+    Il2CppObject* Terrain_Bounds_size;  // 0x40
+    Il2CppObject* Terrain_HeightMap;  // 0x48
+    Il2CppObject* Terrain_Height;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXTerrainBinder");
+        return klass;
+    }
+    Il2CppString* get_Property() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Property", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Property(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Property", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSubProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSubProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdateBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXTerrainBinder) == 0x58, "sizeof(UnityEngine_VFX_Utility_VFXTerrainBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXTerrainBinder, m_Property) == 0x28, "UnityEngine_VFX_Utility_VFXTerrainBinder.m_Property");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXTerrainBinder, Terrain) == 0x30, "UnityEngine_VFX_Utility_VFXTerrainBinder.Terrain");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXTerrainBinder, Terrain_Bounds_center) == 0x38, "UnityEngine_VFX_Utility_VFXTerrainBinder.Terrain_Bounds_center");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXTerrainBinder, Terrain_Bounds_size) == 0x40, "UnityEngine_VFX_Utility_VFXTerrainBinder.Terrain_Bounds_size");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXTerrainBinder, Terrain_HeightMap) == 0x48, "UnityEngine_VFX_Utility_VFXTerrainBinder.Terrain_HeightMap");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXTerrainBinder, Terrain_Height) == 0x50, "UnityEngine_VFX_Utility_VFXTerrainBinder.Terrain_Height");
 
 }  // namespace pha::game

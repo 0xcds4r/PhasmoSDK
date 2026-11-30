@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Collider_;
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXTriggerEventBinder : ::pha::game::UnityEngine_VFX_Utility_VFXEventBinderBase {
-    ::pha::game::System_Collections_Generic_List_Collider_* colliders;  // 0x38
-    int32_t activation;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXTriggerEventBinder : ::pha::game::UnityEngine_VFX_Utility_VFXEventBinderBase {
+    Il2CppObject* colliders;  // 0x38
+    ::pha::game::VFXTriggerEventBinder_Activation activation;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* positionParameter;  // 0x48
+    Il2CppObject* positionParameter;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXTriggerEventBinder");
+        return klass;
+    }
+    void SetEventAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEventAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTriggerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTriggerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTriggerStay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerStay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXTriggerEventBinder) == 0x50, "sizeof(UnityEngine_VFX_Utility_VFXTriggerEventBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXTriggerEventBinder, colliders) == 0x38, "UnityEngine_VFX_Utility_VFXTriggerEventBinder.colliders");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXTriggerEventBinder, activation) == 0x40, "UnityEngine_VFX_Utility_VFXTriggerEventBinder.activation");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXTriggerEventBinder, positionParameter) == 0x48, "UnityEngine_VFX_Utility_VFXTriggerEventBinder.positionParameter");
 
 }  // namespace pha::game

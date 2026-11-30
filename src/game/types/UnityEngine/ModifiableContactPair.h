@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ModifiableContactPair : ::pha::il2cpp::Il2CppObject {
-    intptr_t actor;  // 0x10
-    intptr_t otherActor;  // 0x18
-    intptr_t shape;  // 0x20
-    intptr_t otherShape;  // 0x28
-    ::pha::unity::Quaternion rotation;  // 0x30
-    ::pha::unity::Vector3 position;  // 0x40
-    ::pha::unity::Quaternion otherRotation;  // 0x4c
-    ::pha::unity::Vector3 otherPosition;  // 0x5c
-    int32_t numContacts;  // 0x68
-    uint8_t _pad_0x6c[0x4];
-    intptr_t contacts;  // 0x70
+#pragma pack(push, 1)
+struct UnityEngine_ModifiableContactPair {
+    Il2CppObject* actor;  // 0x0
+    Il2CppObject* otherActor;  // 0x8
+    Il2CppObject* shape;  // 0x10
+    Il2CppObject* otherShape;  // 0x18
+    Il2CppObject* rotation;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* position;  // 0x30
+    uint8_t _pad_0x38[0x4];
+    Il2CppObject* otherRotation;  // 0x3c
+    uint8_t _pad_0x44[0x8];
+    Il2CppObject* otherPosition;  // 0x4c
+    uint8_t _pad_0x54[0x4];
+    int32_t numContacts;  // 0x58
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* contacts;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ModifiableContactPair");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ModifiableContactPair) == 0x78, "sizeof(UnityEngine_ModifiableContactPair)");
+static_assert(offsetof(UnityEngine_ModifiableContactPair, actor) == 0x0, "UnityEngine_ModifiableContactPair.actor");
+static_assert(offsetof(UnityEngine_ModifiableContactPair, otherActor) == 0x8, "UnityEngine_ModifiableContactPair.otherActor");
+static_assert(offsetof(UnityEngine_ModifiableContactPair, shape) == 0x10, "UnityEngine_ModifiableContactPair.shape");
+static_assert(offsetof(UnityEngine_ModifiableContactPair, otherShape) == 0x18, "UnityEngine_ModifiableContactPair.otherShape");
+static_assert(offsetof(UnityEngine_ModifiableContactPair, rotation) == 0x20, "UnityEngine_ModifiableContactPair.rotation");
+static_assert(offsetof(UnityEngine_ModifiableContactPair, position) == 0x30, "UnityEngine_ModifiableContactPair.position");
+static_assert(offsetof(UnityEngine_ModifiableContactPair, otherRotation) == 0x3c, "UnityEngine_ModifiableContactPair.otherRotation");
+static_assert(offsetof(UnityEngine_ModifiableContactPair, otherPosition) == 0x4c, "UnityEngine_ModifiableContactPair.otherPosition");
+static_assert(offsetof(UnityEngine_ModifiableContactPair, numContacts) == 0x58, "UnityEngine_ModifiableContactPair.numContacts");
+static_assert(offsetof(UnityEngine_ModifiableContactPair, contacts) == 0x60, "UnityEngine_ModifiableContactPair.contacts");
 
 }  // namespace pha::game

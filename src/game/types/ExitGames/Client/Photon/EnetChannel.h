@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_NonAllocDictionary_int__NCommand_;
-struct System_Collections_Generic_HashSet_int_;
-struct System_Collections_Generic_Queue_NCommand_;
-
-struct alignas(8) ExitGames_Client_Photon_EnetChannel : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_EnetChannel : ::pha::il2cpp::Il2CppObject {
     uint8_t ChannelNumber;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::ExitGames_Client_Photon_NonAllocDictionary_int__NCommand_* incomingReliableCommandsList;  // 0x18
-    ::pha::game::ExitGames_Client_Photon_NonAllocDictionary_int__NCommand_* incomingUnreliableCommandsList;  // 0x20
-    ::pha::game::System_Collections_Generic_Queue_NCommand_* incomingUnsequencedCommandsList;  // 0x28
-    ::pha::game::ExitGames_Client_Photon_NonAllocDictionary_int__NCommand_* incomingUnsequencedFragments;  // 0x30
-    ::pha::game::System_Collections_Generic_Queue_NCommand_* outgoingReliableCommandsList;  // 0x38
-    ::pha::game::System_Collections_Generic_Queue_NCommand_* outgoingUnreliableCommandsList;  // 0x40
+    Il2CppObject* incomingReliableCommandsList;  // 0x18
+    Il2CppObject* incomingUnreliableCommandsList;  // 0x20
+    Il2CppObject* incomingUnsequencedCommandsList;  // 0x28
+    Il2CppObject* incomingUnsequencedFragments;  // 0x30
+    Il2CppObject* outgoingReliableCommandsList;  // 0x38
+    Il2CppObject* outgoingUnreliableCommandsList;  // 0x40
     int32_t incomingReliableSequenceNumber;  // 0x48
     int32_t incomingUnreliableSequenceNumber;  // 0x4c
     int32_t outgoingReliableSequenceNumber;  // 0x50
     int32_t outgoingUnreliableSequenceNumber;  // 0x54
     int32_t outgoingReliableUnsequencedNumber;  // 0x58
     int32_t reliableUnsequencedNumbersCompletelyReceived;  // 0x5c
-    ::pha::game::System_Collections_Generic_HashSet_int_* reliableUnsequencedNumbersReceived;  // 0x60
+    Il2CppObject* reliableUnsequencedNumbersReceived;  // 0x60
     int32_t highestReceivedAck;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.EnetChannel");
+        return klass;
+    }
+    bool ContainsUnreliableSequenceNumber(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsUnreliableSequenceNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* FetchUnreliableSequenceNumber(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FetchUnreliableSequenceNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool ContainsReliableSequenceNumber(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsReliableSequenceNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* FetchReliableSequenceNumber(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FetchReliableSequenceNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TryGetFragment(int32_t a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetFragment", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void RemoveFragment(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFragment", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void clearAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("clearAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool QueueIncomingReliableUnsequenced(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueIncomingReliableUnsequenced", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
     uint8_t _tail_0x6c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_EnetChannel) == 0x70, "sizeof(ExitGames_Client_Photon_EnetChannel)");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, ChannelNumber) == 0x10, "ExitGames_Client_Photon_EnetChannel.ChannelNumber");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, incomingReliableCommandsList) == 0x18, "ExitGames_Client_Photon_EnetChannel.incomingReliableCommandsList");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, incomingUnreliableCommandsList) == 0x20, "ExitGames_Client_Photon_EnetChannel.incomingUnreliableCommandsList");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, incomingUnsequencedCommandsList) == 0x28, "ExitGames_Client_Photon_EnetChannel.incomingUnsequencedCommandsList");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, incomingUnsequencedFragments) == 0x30, "ExitGames_Client_Photon_EnetChannel.incomingUnsequencedFragments");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, outgoingReliableCommandsList) == 0x38, "ExitGames_Client_Photon_EnetChannel.outgoingReliableCommandsList");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, outgoingUnreliableCommandsList) == 0x40, "ExitGames_Client_Photon_EnetChannel.outgoingUnreliableCommandsList");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, incomingReliableSequenceNumber) == 0x48, "ExitGames_Client_Photon_EnetChannel.incomingReliableSequenceNumber");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, incomingUnreliableSequenceNumber) == 0x4c, "ExitGames_Client_Photon_EnetChannel.incomingUnreliableSequenceNumber");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, outgoingReliableSequenceNumber) == 0x50, "ExitGames_Client_Photon_EnetChannel.outgoingReliableSequenceNumber");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, outgoingUnreliableSequenceNumber) == 0x54, "ExitGames_Client_Photon_EnetChannel.outgoingUnreliableSequenceNumber");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, outgoingReliableUnsequencedNumber) == 0x58, "ExitGames_Client_Photon_EnetChannel.outgoingReliableUnsequencedNumber");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, reliableUnsequencedNumbersCompletelyReceived) == 0x5c, "ExitGames_Client_Photon_EnetChannel.reliableUnsequencedNumbersCompletelyReceived");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, reliableUnsequencedNumbersReceived) == 0x60, "ExitGames_Client_Photon_EnetChannel.reliableUnsequencedNumbersReceived");
+static_assert(offsetof(ExitGames_Client_Photon_EnetChannel, highestReceivedAck) == 0x68, "ExitGames_Client_Photon_EnetChannel.highestReceivedAck");
 
 }  // namespace pha::game

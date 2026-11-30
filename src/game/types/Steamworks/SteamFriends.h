@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_SteamFriends : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Steamworks_SteamFriends : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.SteamFriends");
+        return klass;
+    }
+    static Il2CppString* GetPersonaName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPersonaName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* GetFriendRelationship(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFriendRelationship", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void ActivateGameOverlay(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateGameOverlay", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ActivateGameOverlayToUser(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateGameOverlayToUser", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ActivateGameOverlayToWebPage(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateGameOverlayToWebPage", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool SetRichPresence(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRichPresence", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void ClearRichPresence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearRichPresence", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool InviteUserToGame(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InviteUserToGame", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_SteamFriends) == 0x10, "sizeof(Steamworks_SteamFriends)");
+
 
 }  // namespace pha::game

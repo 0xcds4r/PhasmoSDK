@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MeshCombineStudio_ObjectSpawner : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::GameObject*>* objects;  // 0x20
-    ::pha::unity::Vector3 spawnArea;  // 0x28
+#pragma pack(push, 1)
+struct MeshCombineStudio_ObjectSpawner : ::pha::unity::MonoBehaviour {
+    Il2CppObject* objects;  // 0x20
+    Il2CppObject* spawnArea;  // 0x28
+    uint8_t _pad_0x30[0x4];
     float density;  // 0x34
-    ::pha::unity::Vector2 scaleRange;  // 0x38
-    ::pha::unity::Vector3 rotationRange;  // 0x40
-    ::pha::unity::Vector2 heightRange;  // 0x4c
+    Il2CppObject* scaleRange;  // 0x38
+    Il2CppObject* rotationRange;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* heightRange;  // 0x4c
     float scaleMulti;  // 0x54
     float metersBetweenSpawning;  // 0x58
     bool spawnInRuntime;  // 0x5c
     bool spawn;  // 0x5d
     bool deleteChildren;  // 0x5e
     uint8_t _pad_0x5f[0x1];
-    ::pha::unity::Transform* t;  // 0x60
+    Il2CppObject* t;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.ObjectSpawner");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Spawn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Spawn", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DeleteChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteChildren", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_ObjectSpawner) == 0x68, "sizeof(MeshCombineStudio_ObjectSpawner)");
+static_assert(offsetof(MeshCombineStudio_ObjectSpawner, objects) == 0x20, "MeshCombineStudio_ObjectSpawner.objects");
+static_assert(offsetof(MeshCombineStudio_ObjectSpawner, spawnArea) == 0x28, "MeshCombineStudio_ObjectSpawner.spawnArea");
+static_assert(offsetof(MeshCombineStudio_ObjectSpawner, density) == 0x34, "MeshCombineStudio_ObjectSpawner.density");
+static_assert(offsetof(MeshCombineStudio_ObjectSpawner, scaleRange) == 0x38, "MeshCombineStudio_ObjectSpawner.scaleRange");
+static_assert(offsetof(MeshCombineStudio_ObjectSpawner, rotationRange) == 0x40, "MeshCombineStudio_ObjectSpawner.rotationRange");
+static_assert(offsetof(MeshCombineStudio_ObjectSpawner, heightRange) == 0x4c, "MeshCombineStudio_ObjectSpawner.heightRange");
+static_assert(offsetof(MeshCombineStudio_ObjectSpawner, scaleMulti) == 0x54, "MeshCombineStudio_ObjectSpawner.scaleMulti");
+static_assert(offsetof(MeshCombineStudio_ObjectSpawner, metersBetweenSpawning) == 0x58, "MeshCombineStudio_ObjectSpawner.metersBetweenSpawning");
+static_assert(offsetof(MeshCombineStudio_ObjectSpawner, spawnInRuntime) == 0x5c, "MeshCombineStudio_ObjectSpawner.spawnInRuntime");
+static_assert(offsetof(MeshCombineStudio_ObjectSpawner, spawn) == 0x5d, "MeshCombineStudio_ObjectSpawner.spawn");
+static_assert(offsetof(MeshCombineStudio_ObjectSpawner, deleteChildren) == 0x5e, "MeshCombineStudio_ObjectSpawner.deleteChildren");
+static_assert(offsetof(MeshCombineStudio_ObjectSpawner, t) == 0x60, "MeshCombineStudio_ObjectSpawner.t");
 
 }  // namespace pha::game

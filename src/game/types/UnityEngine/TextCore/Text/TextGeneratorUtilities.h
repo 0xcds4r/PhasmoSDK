@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,295 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TextCore_Text_TextGeneratorUtilities : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_TextGeneratorUtilities : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextGeneratorUtilities");
+        return klass;
+    }
+    static bool Approximately(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Approximately", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* HexCharsToColor(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HexCharsToColor", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static uint32_t HexToInt(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HexToInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static float ConvertToFloat(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToFloat", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float ConvertToFloat(char16_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToFloat", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3);
+    }
+    static void InsertOpeningTextStyle(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertOpeningTextStyle", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void InsertClosingTextStyle(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertClosingTextStyle", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void ReplaceClosingStyleTag(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplaceClosingStyleTag", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void InsertOpeningStyleTag(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertOpeningStyleTag", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void InsertClosingStyleTag(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertClosingStyleTag", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void InsertTextStyleInTextProcessingArray(Il2CppObject* a0, int32_t a1, uint32_t a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertTextStyleInTextProcessingArray", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* GetStyle(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyle", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t GetStyleHashCode(uint32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStyleHashCode", {"System.UInt32", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static uint32_t GetUTF16(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetUTF16", {"System.UInt32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static uint32_t GetUTF32(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetUTF32", {"System.UInt32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static void FillCharacterVertexBuffers(int32_t a0, bool a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillCharacterVertexBuffers", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void FillSpriteVertexBuffers(int32_t a0, bool a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillSpriteVertexBuffers", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void AdjustLineOffset(int32_t a0, int32_t a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdjustLineOffset", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void ResizeLineExtents(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResizeLineExtents", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* LegacyStyleToNewStyle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LegacyStyleToNewStyle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* LegacyAlignmentToNewAlignment(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LegacyAlignmentToNewAlignment", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetHorizontalAlignment(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHorizontalAlignment", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetVerticalAlignment(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVerticalAlignment", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint32_t ConvertToUTF32(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToUTF32", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static int32_t GetMarkupTagHashCode(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetMarkupTagHashCode", {"System.UInt32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static char16_t ToUpperASCIIFast(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToUpperASCIIFast", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static uint32_t ToUpperASCIIFast(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToUpperASCIIFast", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static char16_t ToUpperFast(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUpperFast", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static int32_t GetAttributeParameters(char16_t a0, int32_t a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttributeParameters", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static bool IsBitmapRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBitmapRendering", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsBaseGlyph(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBaseGlyph", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* MinAlpha(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MinAlpha", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GammaToLinear(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GammaToLinear", {"UnityEngine.Color32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint8_t GammaToLinear(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GammaToLinear", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static bool IsValidUTF16(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidUTF16", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool IsValidUTF32(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidUTF32", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool IsEmoji(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmoji", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsEmojiPresentationForm(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmojiPresentationForm", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsHangul(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHangul", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsCJK(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCJK", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextGeneratorUtilities) == 0x10, "sizeof(UnityEngine_TextCore_Text_TextGeneratorUtilities)");
+
 
 }  // namespace pha::game

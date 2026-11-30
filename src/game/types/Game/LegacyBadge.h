@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct CosmeticItemDB;
+struct LegacyCosmeticData;
 struct Network_PlayerSpot;
-struct Player;
-struct UnityEngine_Rendering_Universal_DecalProjector;
-struct UnityEngine_Texture2D;
 
+#pragma pack(push, 1)
 struct LegacyBadge : ::pha::unity::MonoBehaviour {
-    ::pha::game::Player* player;  // 0x20
-    ::pha::game::UnityEngine_Rendering_Universal_DecalProjector* decal;  // 0x28
-    ::pha::unity::Renderer* anyRend;  // 0x30
-    Il2CppArray<::pha::unity::Color*>* allColors;  // 0x38
-    Il2CppArray<::pha::game::UnityEngine_Texture2D*>* allBackgrounds;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_Texture2D*>* allAccents;  // 0x48
-    bool loadLocalBadgeFromCloud;  // 0x50
+    ::pha::game::CosmeticItemDB* cosmeticItemDB;  // 0x20
+    Il2CppObject* decal;  // 0x28
+    Il2CppObject* anyRend;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LegacyBadge");
         return klass;
     }
-    Il2CppObject* Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
+    }
+    void SetAccent(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAccent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetBackground(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBackground", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void LoadLocalUIBadge() {
         static const il2cpp::Method method = StaticClass().GetMethod("LoadLocalUIBadge", 0);
@@ -58,8 +71,29 @@ struct LegacyBadge : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void SetColor(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void LoadBadge(::pha::game::Network_PlayerSpot* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("LoadBadge", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLegacyData(::pha::game::LegacyCosmeticData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLegacyData", 1);
         if (!method) {
             return;
         }
@@ -72,58 +106,13 @@ struct LegacyBadge : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetColor(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetColor", {"System.Int32"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetColor(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetColor", {"UnityEngine.Color"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetBackground(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetBackground", {"System.Int32"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetBackground(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetBackground", {"UnityEngine.Texture2D"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetAccent(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetAccent", {"System.Int32"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetAccent(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetAccent", {"UnityEngine.Texture2D"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    uint8_t _tail_0x51[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(LegacyBadge, player) == 0x20, "LegacyBadge.player");
+static_assert(offsetof(LegacyBadge, cosmeticItemDB) == 0x20, "LegacyBadge.cosmeticItemDB");
 static_assert(offsetof(LegacyBadge, decal) == 0x28, "LegacyBadge.decal");
 static_assert(offsetof(LegacyBadge, anyRend) == 0x30, "LegacyBadge.anyRend");
-static_assert(offsetof(LegacyBadge, allColors) == 0x38, "LegacyBadge.allColors");
-static_assert(offsetof(LegacyBadge, allBackgrounds) == 0x40, "LegacyBadge.allBackgrounds");
-static_assert(offsetof(LegacyBadge, allAccents) == 0x48, "LegacyBadge.allAccents");
-static_assert(offsetof(LegacyBadge, loadLocalBadgeFromCloud) == 0x50, "LegacyBadge.loadLocalBadgeFromCloud");
-static_assert(sizeof(LegacyBadge) == 0x58, "sizeof(LegacyBadge)");
+static_assert(offsetof(LegacyBadge, field_38) == 0x38, "LegacyBadge.field_38");
+static_assert(offsetof(LegacyBadge, field_40) == 0x40, "LegacyBadge.field_40");
 
 }  // namespace pha::game

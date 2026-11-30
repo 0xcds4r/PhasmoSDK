@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_XrColor4f {
     float r;  // 0x0
     float g;  // 0x4
     float b;  // 0x8
     float a;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XrColor4f");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XrColor4f) == 0x10, "sizeof(VIVE_OpenXR_XrColor4f)");
+static_assert(offsetof(VIVE_OpenXR_XrColor4f, r) == 0x0, "VIVE_OpenXR_XrColor4f.r");
+static_assert(offsetof(VIVE_OpenXR_XrColor4f, g) == 0x4, "VIVE_OpenXR_XrColor4f.g");
+static_assert(offsetof(VIVE_OpenXR_XrColor4f, b) == 0x8, "VIVE_OpenXR_XrColor4f.b");
+static_assert(offsetof(VIVE_OpenXR_XrColor4f, a) == 0xc, "VIVE_OpenXR_XrColor4f.a");
 
 }  // namespace pha::game

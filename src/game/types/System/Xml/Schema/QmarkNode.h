@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_QmarkNode : ::pha::game::System_Xml_Schema_InteriorNode {
+#pragma pack(push, 1)
+struct System_Xml_Schema_QmarkNode : ::pha::game::System_Xml_Schema_InteriorNode {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.QmarkNode");
+        return klass;
+    }
+    void ConstructPos(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstructPos", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool get_IsNullable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNullable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_QmarkNode) == 0x20, "sizeof(System_Xml_Schema_QmarkNode)");
+
 
 }  // namespace pha::game

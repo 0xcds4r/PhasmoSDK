@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_IEnumerator;
-struct System_Data_Constraint;
-
-struct alignas(8) System_Data_ConstraintEnumerator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_IEnumerator* _tables;  // 0x10
-    ::pha::game::System_Collections_IEnumerator* _constraints;  // 0x18
-    ::pha::game::System_Data_Constraint* _currentObject;  // 0x20
+#pragma pack(push, 1)
+struct System_Data_ConstraintEnumerator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _tables;  // 0x10
+    Il2CppObject* _constraints;  // 0x18
+    Il2CppObject* _currentObject;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.ConstraintEnumerator");
+        return klass;
+    }
+    bool GetNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetConstraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsValidCandidate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidCandidate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_CurrentObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_ConstraintEnumerator) == 0x28, "sizeof(System_Data_ConstraintEnumerator)");
+static_assert(offsetof(System_Data_ConstraintEnumerator, _tables) == 0x10, "System_Data_ConstraintEnumerator._tables");
+static_assert(offsetof(System_Data_ConstraintEnumerator, _constraints) == 0x18, "System_Data_ConstraintEnumerator._constraints");
+static_assert(offsetof(System_Data_ConstraintEnumerator, _currentObject) == 0x20, "System_Data_ConstraintEnumerator._currentObject");
 
 }  // namespace pha::game

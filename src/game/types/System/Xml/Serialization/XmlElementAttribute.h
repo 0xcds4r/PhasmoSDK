@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Xml_Serialization_XmlElementAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* dataType;  // 0x10
-    ::pha::il2cpp::Il2CppString* elementName;  // 0x18
-    int32_t form;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::il2cpp::Il2CppString* ns;  // 0x28
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlElementAttribute : ::pha::game::System_Attribute {
+    Il2CppString* dataType;  // 0x10
+    Il2CppString* elementName;  // 0x18
+    Il2CppObject* form;  // 0x20
+    Il2CppString* ns;  // 0x28
     bool isNullable;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::System_Type* type;  // 0x38
+    Il2CppObject* type;  // 0x38
     int32_t order;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlElementAttribute");
+        return klass;
+    }
+    Il2CppString* get_DataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DataType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DataType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ElementName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElementName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Form() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Form", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Namespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsNullable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNullable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_Order() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Order", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddKeyHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddKeyHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlElementAttribute) == 0x48, "sizeof(System_Xml_Serialization_XmlElementAttribute)");
+static_assert(offsetof(System_Xml_Serialization_XmlElementAttribute, dataType) == 0x10, "System_Xml_Serialization_XmlElementAttribute.dataType");
+static_assert(offsetof(System_Xml_Serialization_XmlElementAttribute, elementName) == 0x18, "System_Xml_Serialization_XmlElementAttribute.elementName");
+static_assert(offsetof(System_Xml_Serialization_XmlElementAttribute, form) == 0x20, "System_Xml_Serialization_XmlElementAttribute.form");
+static_assert(offsetof(System_Xml_Serialization_XmlElementAttribute, ns) == 0x28, "System_Xml_Serialization_XmlElementAttribute.ns");
+static_assert(offsetof(System_Xml_Serialization_XmlElementAttribute, isNullable) == 0x30, "System_Xml_Serialization_XmlElementAttribute.isNullable");
+static_assert(offsetof(System_Xml_Serialization_XmlElementAttribute, type) == 0x38, "System_Xml_Serialization_XmlElementAttribute.type");
+static_assert(offsetof(System_Xml_Serialization_XmlElementAttribute, order) == 0x40, "System_Xml_Serialization_XmlElementAttribute.order");
 
 }  // namespace pha::game

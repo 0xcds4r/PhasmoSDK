@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AndroidJavaRunnable;
-
-struct alignas(8) UnityEngine_AndroidJavaRunnableProxy : ::pha::game::UnityEngine_AndroidJavaProxy {
-    ::pha::game::UnityEngine_AndroidJavaRunnable* mRunnable;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_AndroidJavaRunnableProxy : ::pha::game::UnityEngine_AndroidJavaProxy {
+    Il2CppObject* mRunnable;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AndroidJavaRunnableProxy");
+        return klass;
+    }
+    void run() {
+        static const il2cpp::Method method = StaticClass().GetMethod("run", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Invoke(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AndroidJavaRunnableProxy) == 0x28, "sizeof(UnityEngine_AndroidJavaRunnableProxy)");
+static_assert(offsetof(UnityEngine_AndroidJavaRunnableProxy, mRunnable) == 0x20, "UnityEngine_AndroidJavaRunnableProxy.mRunnable");
 
 }  // namespace pha::game

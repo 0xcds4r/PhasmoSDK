@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_Tasks_IndexRange;
-
-struct alignas(8) System_Threading_Tasks_RangeManager : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Threading_Tasks_IndexRange*>* _indexRanges;  // 0x10
+#pragma pack(push, 1)
+struct System_Threading_Tasks_RangeManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _indexRanges;  // 0x10
     bool _use32BitCurrentIndex;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t _nCurrentIndexRangeToAssign;  // 0x1c
     int64_t _nStep;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.RangeManager");
+        return klass;
+    }
+    Il2CppObject* RegisterNewWorker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterNewWorker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_RangeManager) == 0x28, "sizeof(System_Threading_Tasks_RangeManager)");
+static_assert(offsetof(System_Threading_Tasks_RangeManager, _indexRanges) == 0x10, "System_Threading_Tasks_RangeManager._indexRanges");
+static_assert(offsetof(System_Threading_Tasks_RangeManager, _use32BitCurrentIndex) == 0x18, "System_Threading_Tasks_RangeManager._use32BitCurrentIndex");
+static_assert(offsetof(System_Threading_Tasks_RangeManager, _nCurrentIndexRangeToAssign) == 0x1c, "System_Threading_Tasks_RangeManager._nCurrentIndexRangeToAssign");
+static_assert(offsetof(System_Threading_Tasks_RangeManager, _nStep) == 0x20, "System_Threading_Tasks_RangeManager._nStep");
 
 }  // namespace pha::game

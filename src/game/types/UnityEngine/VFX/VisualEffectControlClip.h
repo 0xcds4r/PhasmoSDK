@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,7 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/Playables/PlayableAsset.h"
-#include "game/types/UnityEngine/VFX/VisualEffectControlClip/PrewarmClipSettings.h"
+#include "game/types/VisualEffectControlClip/PrewarmClipSettings.h"
 
 namespace pha::game {
 
@@ -30,22 +31,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_VisualEffectControlClip_ClipEvent_;
-struct System_Collections_Generic_List_VisualEffectPlayableSerializedEvent_;
-
-struct alignas(8) UnityEngine_VFX_VisualEffectControlClip : ::pha::game::UnityEngine_Playables_PlayableAsset {
-    double _clipStart_k__BackingField;  // 0x18
-    double _clipEnd_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VisualEffectControlClip : ::pha::game::UnityEngine_Playables_PlayableAsset {
+    uint8_t _pad_0x18[0x10];
     bool scrubbing;  // 0x28
     uint8_t _pad_0x29[0x3];
     uint32_t startSeed;  // 0x2c
-    int32_t reinit;  // 0x30
+    ::pha::game::VisualEffectControlClip_ReinitMode reinit;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_VFX_VisualEffectControlClip_PrewarmClipSettings prewarm;  // 0x38
-    ::pha::game::System_Collections_Generic_List_VisualEffectControlClip_ClipEvent_* clipEvents;  // 0x50
-    ::pha::game::System_Collections_Generic_List_VisualEffectPlayableSerializedEvent_* singleEvents;  // 0x58
+    ::pha::game::VisualEffectControlClip_PrewarmClipSettings prewarm;  // 0x38
+    Il2CppObject* clipEvents;  // 0x50
+    Il2CppObject* singleEvents;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VisualEffectControlClip");
+        return klass;
+    }
+    Il2CppObject* get_clipCaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipCaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    double get_clipStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_clipStart(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clipStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_clipEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_clipEnd(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clipEnd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreatePlayable(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePlayable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VisualEffectControlClip) == 0x60, "sizeof(UnityEngine_VFX_VisualEffectControlClip)");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlClip, scrubbing) == 0x28, "UnityEngine_VFX_VisualEffectControlClip.scrubbing");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlClip, startSeed) == 0x2c, "UnityEngine_VFX_VisualEffectControlClip.startSeed");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlClip, reinit) == 0x30, "UnityEngine_VFX_VisualEffectControlClip.reinit");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlClip, prewarm) == 0x38, "UnityEngine_VFX_VisualEffectControlClip.prewarm");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlClip, clipEvents) == 0x50, "UnityEngine_VFX_VisualEffectControlClip.clipEvents");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlClip, singleEvents) == 0x58, "UnityEngine_VFX_VisualEffectControlClip.singleEvents");
 
 }  // namespace pha::game

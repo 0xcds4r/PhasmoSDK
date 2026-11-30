@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-
-struct alignas(8) System_Xml_Schema_NamespaceList : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Schema_NamespaceList : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::NamespaceList_ListType type;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Collections_Hashtable* set;  // 0x18
-    ::pha::il2cpp::Il2CppString* targetNamespace;  // 0x20
+    Il2CppObject* set;  // 0x18
+    Il2CppString* targetNamespace;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.NamespaceList");
+        return klass;
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::NamespaceList_ListType get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::NamespaceList_ListType>(this);
+    }
+    Il2CppString* get_Excluded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Excluded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Enumerate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Enumerate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Allows(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Allows", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool IsSubset(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSubset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* Union(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Union", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    Il2CppObject* CompareSetToOther(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareSetToOther", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* Intersection(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Intersection", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void RemoveNamespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveNamespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_NamespaceList) == 0x28, "sizeof(System_Xml_Schema_NamespaceList)");
+static_assert(offsetof(System_Xml_Schema_NamespaceList, type) == 0x10, "System_Xml_Schema_NamespaceList.type");
+static_assert(offsetof(System_Xml_Schema_NamespaceList, set) == 0x18, "System_Xml_Schema_NamespaceList.set");
+static_assert(offsetof(System_Xml_Schema_NamespaceList, targetNamespace) == 0x20, "System_Xml_Schema_NamespaceList.targetNamespace");
 
 }  // namespace pha::game

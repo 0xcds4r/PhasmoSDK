@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_bool_;
-
-struct alignas(8) UnityEngine_RemoteConfigSettings : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
-    ::pha::game::System_Action_bool_* Updated;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_RemoteConfigSettings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    Il2CppObject* Updated;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.RemoteConfigSettings");
+        return klass;
+    }
+    static void RemoteConfigSettingsUpdated(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoteConfigSettingsUpdated", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_RemoteConfigSettings) == 0x20, "sizeof(UnityEngine_RemoteConfigSettings)");
+static_assert(offsetof(UnityEngine_RemoteConfigSettings, m_Ptr) == 0x10, "UnityEngine_RemoteConfigSettings.m_Ptr");
+static_assert(offsetof(UnityEngine_RemoteConfigSettings, Updated) == 0x18, "UnityEngine_RemoteConfigSettings.Updated");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_PlayerAccounts_Logger : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerAccounts_Logger : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerAccounts.Logger");
+        return klass;
+    }
+    static void Log(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Log", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void LogWarning(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogWarning", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void LogError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogError", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void LogException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogException", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void LogAssertion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogAssertion", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void LogVerbose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogVerbose", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_Logger) == 0x10, "sizeof(Unity_Services_Authentication_PlayerAccounts_Logger)");
+
 
 }  // namespace pha::game

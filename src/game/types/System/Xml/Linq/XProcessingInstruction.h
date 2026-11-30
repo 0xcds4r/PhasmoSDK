@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Linq_XProcessingInstruction : ::pha::game::System_Xml_Linq_XNode {
-    ::pha::il2cpp::Il2CppString* target;  // 0x28
-    ::pha::il2cpp::Il2CppString* data;  // 0x30
+#pragma pack(push, 1)
+struct System_Xml_Linq_XProcessingInstruction : ::pha::game::System_Xml_Linq_XNode {
+    Il2CppString* target;  // 0x28
+    Il2CppString* data;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.XProcessingInstruction");
+        return klass;
+    }
+    Il2CppString* get_Data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Target() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Target", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void WriteTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CloneNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void ValidateName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateName", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_XProcessingInstruction) == 0x38, "sizeof(System_Xml_Linq_XProcessingInstruction)");
+static_assert(offsetof(System_Xml_Linq_XProcessingInstruction, target) == 0x28, "System_Xml_Linq_XProcessingInstruction.target");
+static_assert(offsetof(System_Xml_Linq_XProcessingInstruction, data) == 0x30, "System_Xml_Linq_XProcessingInstruction.data");
 
 }  // namespace pha::game

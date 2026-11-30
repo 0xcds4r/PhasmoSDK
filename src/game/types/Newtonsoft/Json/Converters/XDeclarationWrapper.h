@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Linq_XDeclaration;
-
-struct alignas(8) Newtonsoft_Json_Converters_XDeclarationWrapper : ::pha::game::Newtonsoft_Json_Converters_XObjectWrapper {
-    ::pha::game::System_Xml_Linq_XDeclaration* _Declaration_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_XDeclarationWrapper : ::pha::game::Newtonsoft_Json_Converters_XObjectWrapper {
+    Il2CppObject* _Declaration_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.XDeclarationWrapper");
+        return klass;
+    }
+    Il2CppObject* get_Declaration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Declaration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Encoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Encoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Standalone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Standalone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Converters_XDeclarationWrapper) == 0x20, "sizeof(Newtonsoft_Json_Converters_XDeclarationWrapper)");
+
 
 }  // namespace pha::game

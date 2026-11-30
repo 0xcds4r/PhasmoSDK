@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMD : ::pha::game::UnityEngine_InputSystem_XR_XRHMD {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMD : ::pha::game::UnityEngine_InputSystem_XR_XRHMD {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation.XRSimulatedHMD");
+        return klass;
+    }
+    int64_t ExecuteCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCommand", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMD) == 0x258, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedHMD)");
+
 
 }  // namespace pha::game

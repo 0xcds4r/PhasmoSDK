@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Assertions_AssertionException : ::pha::game::System_Exception {
-    ::pha::il2cpp::Il2CppString* m_UserMessage;  // 0x90
+#pragma pack(push, 1)
+struct UnityEngine_Assertions_AssertionException : ::pha::game::System_Exception {
+    Il2CppString* m_UserMessage;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Assertions.AssertionException");
+        return klass;
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Assertions_AssertionException) == 0x98, "sizeof(UnityEngine_Assertions_AssertionException)");
+static_assert(offsetof(UnityEngine_Assertions_AssertionException, m_UserMessage) == 0x90, "UnityEngine_Assertions_AssertionException.m_UserMessage");
 
 }  // namespace pha::game

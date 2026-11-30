@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__string_;
-struct System_Security_Claims_ClaimsIdentity;
-
-struct alignas(8) System_Security_Claims_Claim : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_issuer;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_originalIssuer;  // 0x18
-    ::pha::il2cpp::Il2CppString* m_type;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_value;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_valueType;  // 0x30
-    Il2CppArray<uint8_t>* m_userSerializationData;  // 0x38
-    ::pha::game::System_Collections_Generic_Dictionary_string__string_* m_properties;  // 0x40
+#pragma pack(push, 1)
+struct System_Security_Claims_Claim : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_issuer;  // 0x10
+    Il2CppString* m_originalIssuer;  // 0x18
+    Il2CppString* m_type;  // 0x20
+    Il2CppString* m_value;  // 0x28
+    Il2CppString* m_valueType;  // 0x30
+    uint8_t m_userSerializationData;  // 0x38
+    uint8_t _pad_0x39[0x7];
+    Il2CppObject* m_properties;  // 0x40
     Il2CppObject* m_propertyLock;  // 0x48
-    ::pha::game::System_Security_Claims_ClaimsIdentity* m_subject;  // 0x50
+    Il2CppObject* m_subject;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Claims.Claim");
+        return klass;
+    }
+    void OnDeserializedMethod(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserializedMethod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Subject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Subject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Subject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Subject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* Clone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Claims_Claim) == 0x58, "sizeof(System_Security_Claims_Claim)");
+static_assert(offsetof(System_Security_Claims_Claim, m_issuer) == 0x10, "System_Security_Claims_Claim.m_issuer");
+static_assert(offsetof(System_Security_Claims_Claim, m_originalIssuer) == 0x18, "System_Security_Claims_Claim.m_originalIssuer");
+static_assert(offsetof(System_Security_Claims_Claim, m_type) == 0x20, "System_Security_Claims_Claim.m_type");
+static_assert(offsetof(System_Security_Claims_Claim, m_value) == 0x28, "System_Security_Claims_Claim.m_value");
+static_assert(offsetof(System_Security_Claims_Claim, m_valueType) == 0x30, "System_Security_Claims_Claim.m_valueType");
+static_assert(offsetof(System_Security_Claims_Claim, m_userSerializationData) == 0x38, "System_Security_Claims_Claim.m_userSerializationData");
+static_assert(offsetof(System_Security_Claims_Claim, m_properties) == 0x40, "System_Security_Claims_Claim.m_properties");
+static_assert(offsetof(System_Security_Claims_Claim, m_propertyLock) == 0x48, "System_Security_Claims_Claim.m_propertyLock");
+static_assert(offsetof(System_Security_Claims_Claim, m_subject) == 0x50, "System_Security_Claims_Claim.m_subject");
 
 }  // namespace pha::game

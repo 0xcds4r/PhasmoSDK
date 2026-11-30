@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,203 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-struct UnityEngine_Texture;
-struct UnityEngine_UIElements_VectorImage;
-
-struct alignas(8) UnityEngine_UIElements_Image : ::pha::game::UnityEngine_UIElements_VisualElement {
-    int32_t m_ScaleMode;  // 0x3c8
-    uint8_t _pad_0x3cc[0x4];
-    ::pha::game::UnityEngine_Texture* m_Image;  // 0x3d0
-    ::pha::game::UnityEngine_Sprite* m_Sprite;  // 0x3d8
-    ::pha::game::UnityEngine_UIElements_VectorImage* m_VectorImage;  // 0x3e0
-    ::pha::unity::Rect m_UV;  // 0x3e8
-    ::pha::unity::Color m_TintColor;  // 0x3f8
-    bool m_ImageIsInline;  // 0x408
-    bool m_ScaleModeIsInline;  // 0x409
-    bool m_TintColorIsInline;  // 0x40a
-    uint8_t _tail_0x40b[0x5];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Image : ::pha::game::UnityEngine_UIElements_VisualElement {
+    Il2CppObject* m_ScaleMode;  // 0x4a8
+    Il2CppObject* m_Image;  // 0x4b0
+    Il2CppObject* m_Sprite;  // 0x4b8
+    Il2CppObject* m_VectorImage;  // 0x4c0
+    Il2CppObject* m_UV;  // 0x4c8
+    uint8_t _pad_0x4d0[0x8];
+    Il2CppObject* m_TintColor;  // 0x4d8
+    uint8_t _pad_0x4e0[0x8];
+    bool m_ImageIsInline;  // 0x4e8
+    bool m_ScaleModeIsInline;  // 0x4e9
+    bool m_TintColorIsInline;  // 0x4ea
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Image");
+        return klass;
+    }
+    Il2CppObject* get_image() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_image", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_image(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_image", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_vectorImage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vectorImage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_vectorImage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vectorImage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sourceRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sourceRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sourceRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sourceRect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uv() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uv", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uv(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uv", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_scaleMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scaleMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_tintColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tintColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_tintColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tintColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetTextureDisplaySize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetTextureDisplaySize", {"UnityEngine.Texture"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* DoMeasure(float a0, ::pha::game::VisualElement_MeasureMode a1, float a2, ::pha::game::VisualElement_MeasureMode a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoMeasure", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void OnGenerateVisualContent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGenerateVisualContent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCustomStyleResolved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomStyleResolved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadCustomProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCustomProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearProperty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetScaleMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScaleMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTintColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTintColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CalculateUV(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateUV", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetSourceRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSourceRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x4eb[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Image) == 0x410, "sizeof(UnityEngine_UIElements_Image)");
+static_assert(offsetof(UnityEngine_UIElements_Image, m_ScaleMode) == 0x4a8, "UnityEngine_UIElements_Image.m_ScaleMode");
+static_assert(offsetof(UnityEngine_UIElements_Image, m_Image) == 0x4b0, "UnityEngine_UIElements_Image.m_Image");
+static_assert(offsetof(UnityEngine_UIElements_Image, m_Sprite) == 0x4b8, "UnityEngine_UIElements_Image.m_Sprite");
+static_assert(offsetof(UnityEngine_UIElements_Image, m_VectorImage) == 0x4c0, "UnityEngine_UIElements_Image.m_VectorImage");
+static_assert(offsetof(UnityEngine_UIElements_Image, m_UV) == 0x4c8, "UnityEngine_UIElements_Image.m_UV");
+static_assert(offsetof(UnityEngine_UIElements_Image, m_TintColor) == 0x4d8, "UnityEngine_UIElements_Image.m_TintColor");
+static_assert(offsetof(UnityEngine_UIElements_Image, m_ImageIsInline) == 0x4e8, "UnityEngine_UIElements_Image.m_ImageIsInline");
+static_assert(offsetof(UnityEngine_UIElements_Image, m_ScaleModeIsInline) == 0x4e9, "UnityEngine_UIElements_Image.m_ScaleModeIsInline");
+static_assert(offsetof(UnityEngine_UIElements_Image, m_TintColorIsInline) == 0x4ea, "UnityEngine_UIElements_Image.m_TintColorIsInline");
 
 }  // namespace pha::game

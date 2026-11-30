@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport : ::pha::il2cpp::Il2CppObject {
-    uint8_t leftStickX;  // 0x10
-    uint8_t leftStickY;  // 0x11
-    uint8_t rightStickX;  // 0x12
-    uint8_t rightStickY;  // 0x13
-    uint8_t leftTrigger;  // 0x14
-    uint8_t rightTrigger;  // 0x15
-    uint8_t buttons0;  // 0x16
-    uint8_t buttons1;  // 0x17
-    uint8_t buttons2;  // 0x18
-    uint8_t _tail_0x19[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport {
+    uint8_t leftStickX;  // 0x0
+    uint8_t leftStickY;  // 0x1
+    uint8_t rightStickX;  // 0x2
+    uint8_t rightStickY;  // 0x3
+    uint8_t leftTrigger;  // 0x4
+    uint8_t rightTrigger;  // 0x5
+    uint8_t buttons0;  // 0x6
+    uint8_t buttons1;  // 0x7
+    uint8_t buttons2;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.DualShock.LowLevel.DualSenseHIDInputReport");
+        return klass;
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport) == 0x20, "sizeof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport)");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport, leftStickX) == 0x0, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport.leftStickX");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport, leftStickY) == 0x1, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport.leftStickY");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport, rightStickX) == 0x2, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport.rightStickX");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport, rightStickY) == 0x3, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport.rightStickY");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport, leftTrigger) == 0x4, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport.leftTrigger");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport, rightTrigger) == 0x5, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport.rightTrigger");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport, buttons0) == 0x6, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport.buttons0");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport, buttons1) == 0x7, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport.buttons1");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport, buttons2) == 0x8, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDInputReport.buttons2");
 
 }  // namespace pha::game

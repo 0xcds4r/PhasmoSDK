@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,545 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Comparison_Camera_;
-struct UnityEngine_Rendering_DebugDisplaySettingsUI;
-struct UnityEngine_Rendering_Universal_UniversalRenderPipelineAsset;
-struct UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings;
+struct HDROutputUtils_HDRDisplayInformation;
+struct TemporalAA_Settings;
 
-struct alignas(8) UnityEngine_Rendering_Universal_UniversalRenderPipeline : ::pha::game::UnityEngine_Rendering_RenderPipeline {
-    ::pha::game::UnityEngine_Rendering_DebugDisplaySettingsUI* m_DebugDisplaySettingsUI;  // 0x18
-    ::pha::game::UnityEngine_Rendering_Universal_UniversalRenderPipelineGlobalSettings* m_GlobalSettings;  // 0x20
-    ::pha::game::UnityEngine_Rendering_Universal_UniversalRenderPipelineAsset* pipelineAsset;  // 0x28
-    bool enableHDROnce;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_UniversalRenderPipeline : ::pha::game::UnityEngine_Rendering_RenderPipeline {
+    Il2CppObject* m_DebugDisplaySettingsUI;  // 0x18
+    Il2CppObject* m_GlobalSettings;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    bool apvIsEnabled;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::System_Comparison_Camera_* cameraComparison;  // 0x38
+    Il2CppObject* pipelineAsset;  // 0x38
+    bool enableHDROutputOnce;  // 0x40
+    bool warnedRuntimeSwitchHDROutputToSDROutput;  // 0x41
+    uint8_t _pad_0x42[0x6];
+    Il2CppObject* cameraComparison;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.UniversalRenderPipeline");
+        return klass;
+    }
+    static float get_maxShadowBias() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxShadowBias", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static float get_minRenderScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minRenderScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static float get_maxRenderScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxRenderScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static int32_t get_maxNumIterationsEnclosingSphere() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxNumIterationsEnclosingSphere", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_maxPerObjectLights() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxPerObjectLights", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_maxVisibleAdditionalLights() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxVisibleAdditionalLights", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_lightsPerTile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightsPerTile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_maxZBinWords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxZBinWords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_maxTileWords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxTileWords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_maxVisibleReflectionProbes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxVisibleReflectionProbes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    Il2CppObject* get_runtimeTextures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runtimeTextures", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_runtimeTextures(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_runtimeTextures", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_defaultSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool get_canOptimizeScreenMSAASamples() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canOptimizeScreenMSAASamples", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_canOptimizeScreenMSAASamples(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_canOptimizeScreenMSAASamples", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_startFrameScreenMSAASamples() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startFrameScreenMSAASamples", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_startFrameScreenMSAASamples(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startFrameScreenMSAASamples", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DisposeAdditionalCameraData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeAdditionalCameraData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void RenderSingleCameraInternal(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderSingleCameraInternal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void RenderSingleCameraInternal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderSingleCameraInternal", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static bool TryGetCullingParameters(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetCullingParameters", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void CreateShadowAtlasAndCullShadowCasters(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateShadowAtlasAndCullShadowCasters", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void RenderCameraStack(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderCameraStack", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void UpdateCameraData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCameraData", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void UpdateVolumeFramework(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateVolumeFramework", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool CheckPostProcessForDepth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckPostProcessForDepth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool CheckPostProcessForDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckPostProcessForDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void SetSupportedRenderingFeatures(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSupportedRenderingFeatures", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetRenderer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateCameraData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCameraData", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void InitializeStackedCameraData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeStackedCameraData", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void InitializeAdditionalCameraData(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeAdditionalCameraData", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* CreateRenderingData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRenderingData", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* CreateShadowData(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateShadowData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetMainLightCascadeSplit(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMainLightCascadeSplit", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void InitializeMainLightShadowResolution(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeMainLightShadowResolution", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* CreatePostProcessingData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePostProcessingData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateUniversalResourceData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUniversalResourceData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateLightData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateLightData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void ApplyTaaRenderingDebugOverrides(::pha::game::TemporalAA_Settings* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyTaaRenderingDebugOverrides", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UpdateTemporalAAData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTemporalAAData", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void UpdateTemporalAATargets(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTemporalAATargets", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UpdateCameraStereoMatrices(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCameraStereoMatrices", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetPerObjectLightFlags(int32_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPerObjectLightFlags", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static int32_t GetMainLightIndex(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMainLightIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    void SetupPerFrameShaderConstants() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupPerFrameShaderConstants", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void SetupPerCameraShaderConstants(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupPerCameraShaderConstants", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void CheckAndApplyDebugSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckAndApplyDebugSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* ResolveUpscalingFilterSelection(Il2CppObject* a0, float a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveUpscalingFilterSelection", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static bool HDROutputForMainDisplayIsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HDROutputForMainDisplayIsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool HDROutputForAnyDisplayIsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HDROutputForAnyDisplayIsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    void SetHDRState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHDRState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void GetHDROutputLuminanceParameters(::pha::game::HDROutputUtils_HDRDisplayInformation* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHDROutputLuminanceParameters", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void GetHDROutputGradingParameters(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHDROutputGradingParameters", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* BuildAdditionalLightsShadowAtlasLayout(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAdditionalLightsShadowAtlasLayout", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void AdjustUIOverlayOwnership(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdjustUIOverlayOwnership", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetupScreenMSAASamplesState(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupScreenMSAASamplesState", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool IsGameCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsGameCamera", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* get_asset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_asset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void SortCameras(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortCameras", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetLastBaseCameraIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastBaseCameraIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static Il2CppObject* MakeRenderTextureGraphicsFormat(bool a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeRenderTextureGraphicsFormat", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* MakeUnormRenderTextureGraphicsFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeUnormRenderTextureGraphicsFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateRenderTextureDescriptor(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3, int32_t a4, bool a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRenderTextureDescriptor", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void GetLightAttenuationAndSpotDirection(Il2CppObject* a0, float a1, Il2CppObject* a2, float a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLightAttenuationAndSpotDirection", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void GetPunctualLightDistanceAttenuation(float a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPunctualLightDistanceAttenuation", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetSpotAngleAttenuation(float a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpotAngleAttenuation", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void GetSpotDirection(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpotDirection", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitializeLightConstants_Common(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeLightConstants_Common", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void RecordRenderGraph(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordRenderGraph", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void RecordAndExecuteRenderGraph(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppString* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordAndExecuteRenderGraph", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_UniversalRenderPipeline) == 0x40, "sizeof(UnityEngine_Rendering_Universal_UniversalRenderPipeline)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipeline, m_DebugDisplaySettingsUI) == 0x18, "UnityEngine_Rendering_Universal_UniversalRenderPipeline.m_DebugDisplaySettingsUI");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipeline, m_GlobalSettings) == 0x20, "UnityEngine_Rendering_Universal_UniversalRenderPipeline.m_GlobalSettings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipeline, apvIsEnabled) == 0x30, "UnityEngine_Rendering_Universal_UniversalRenderPipeline.apvIsEnabled");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipeline, pipelineAsset) == 0x38, "UnityEngine_Rendering_Universal_UniversalRenderPipeline.pipelineAsset");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipeline, enableHDROutputOnce) == 0x40, "UnityEngine_Rendering_Universal_UniversalRenderPipeline.enableHDROutputOnce");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipeline, warnedRuntimeSwitchHDROutputToSDROutput) == 0x41, "UnityEngine_Rendering_Universal_UniversalRenderPipeline.warnedRuntimeSwitchHDROutputToSDROutput");
+static_assert(offsetof(UnityEngine_Rendering_Universal_UniversalRenderPipeline, cameraComparison) == 0x48, "UnityEngine_Rendering_Universal_UniversalRenderPipeline.cameraComparison");
 
 }  // namespace pha::game

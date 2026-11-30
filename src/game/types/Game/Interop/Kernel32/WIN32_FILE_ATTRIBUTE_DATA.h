@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct Interop_Kernel32_WIN32_FIND_DATA;
+
+#pragma pack(push, 1)
 struct Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA {
     int32_t dwFileAttributes;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::Interop_Kernel32_FILE_TIME ftCreationTime;  // 0x8
-    ::pha::game::Interop_Kernel32_FILE_TIME ftLastAccessTime;  // 0x10
-    ::pha::game::Interop_Kernel32_FILE_TIME ftLastWriteTime;  // 0x18
-    uint32_t nFileSizeHigh;  // 0x20
-    uint32_t nFileSizeLow;  // 0x24
+    ::pha::game::Interop_Kernel32_FILE_TIME ftCreationTime;  // 0x4
+    ::pha::game::Interop_Kernel32_FILE_TIME ftLastAccessTime;  // 0xc
+    ::pha::game::Interop_Kernel32_FILE_TIME ftLastWriteTime;  // 0x14
+    uint32_t nFileSizeHigh;  // 0x1c
+    uint32_t nFileSizeLow;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.Kernel32.WIN32_FILE_ATTRIBUTE_DATA");
+        return klass;
+    }
+    void PopulateFrom(::pha::game::Interop_Kernel32_WIN32_FIND_DATA* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA) == 0x28, "sizeof(Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA)");
+static_assert(offsetof(Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA, dwFileAttributes) == 0x0, "Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA.dwFileAttributes");
+static_assert(offsetof(Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA, ftCreationTime) == 0x4, "Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA.ftCreationTime");
+static_assert(offsetof(Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA, ftLastAccessTime) == 0xc, "Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA.ftLastAccessTime");
+static_assert(offsetof(Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA, ftLastWriteTime) == 0x14, "Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA.ftLastWriteTime");
+static_assert(offsetof(Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA, nFileSizeHigh) == 0x1c, "Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA.nFileSizeHigh");
+static_assert(offsetof(Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA, nFileSizeLow) == 0x20, "Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA.nFileSizeLow");
 
 }  // namespace pha::game

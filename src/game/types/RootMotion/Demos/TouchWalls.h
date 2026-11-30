@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_TouchWalls_EffectorLink;
-struct RootMotion_FinalIK_InteractionSystem;
+struct TouchWalls_EffectorLink;
 
-struct alignas(8) RootMotion_Demos_TouchWalls : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_InteractionSystem* interactionSystem;  // 0x20
-    Il2CppArray<::pha::game::RootMotion_Demos_TouchWalls_EffectorLink*>* effectorLinks;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_Demos_TouchWalls : ::pha::unity::MonoBehaviour {
+    Il2CppObject* interactionSystem;  // 0x20
+    ::pha::game::TouchWalls_EffectorLink* effectorLinks;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.TouchWalls");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_TouchWalls) == 0x30, "sizeof(RootMotion_Demos_TouchWalls)");
+static_assert(offsetof(RootMotion_Demos_TouchWalls, interactionSystem) == 0x20, "RootMotion_Demos_TouchWalls.interactionSystem");
+static_assert(offsetof(RootMotion_Demos_TouchWalls, effectorLinks) == 0x28, "RootMotion_Demos_TouchWalls.effectorLinks");
 
 }  // namespace pha::game

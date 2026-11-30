@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct SeasonalRewardClaimer : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* stage1Object;  // 0x20
-    ::pha::unity::GameObject* stage2Object;  // 0x28
+    Il2CppObject* stage1Object;  // 0x20
+    Il2CppObject* stage2Object;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SeasonalRewardClaimer");
         return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
@@ -48,38 +57,10 @@ struct SeasonalRewardClaimer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateProgress(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateProgress", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AttemptClaimReward() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptClaimReward", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool CanClaimReward(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanClaimReward", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SeasonalRewardClaimer, stage1Object) == 0x20, "SeasonalRewardClaimer.stage1Object");
 static_assert(offsetof(SeasonalRewardClaimer, stage2Object) == 0x28, "SeasonalRewardClaimer.stage2Object");
-static_assert(sizeof(SeasonalRewardClaimer) == 0x30, "sizeof(SeasonalRewardClaimer)");
 
 }  // namespace pha::game

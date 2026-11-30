@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MS_Internal_Xml_XPath_Variable : ::pha::game::MS_Internal_Xml_XPath_AstNode {
-    ::pha::il2cpp::Il2CppString* _localname;  // 0x10
-    ::pha::il2cpp::Il2CppString* _prefix;  // 0x18
+#pragma pack(push, 1)
+struct MS_Internal_Xml_XPath_Variable : ::pha::game::MS_Internal_Xml_XPath_AstNode {
+    Il2CppString* _localname;  // 0x10
+    Il2CppString* _prefix;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MS.Internal.Xml.XPath.Variable");
+        return klass;
+    }
+    ::pha::game::AstNode_AstType get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::AstNode_AstType>(this);
+    }
+    Il2CppObject* get_ReturnType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReturnType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MS_Internal_Xml_XPath_Variable) == 0x20, "sizeof(MS_Internal_Xml_XPath_Variable)");
+static_assert(offsetof(MS_Internal_Xml_XPath_Variable, _localname) == 0x10, "MS_Internal_Xml_XPath_Variable._localname");
+static_assert(offsetof(MS_Internal_Xml_XPath_Variable, _prefix) == 0x18, "MS_Internal_Xml_XPath_Variable._prefix");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,205 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_BaseVisualElementPanel;
-struct UnityEngine_UIElements_UIR_RenderChain;
-
-struct alignas(8) UnityEngine_UIElements_UIRRepaintUpdater : ::pha::game::UnityEngine_UIElements_BaseVisualTreeUpdater {
-    ::pha::game::UnityEngine_UIElements_BaseVisualElementPanel* attachedPanel;  // 0x20
-    ::pha::game::UnityEngine_UIElements_UIR_RenderChain* renderChain;  // 0x28
-    bool _drawStats_k__BackingField;  // 0x30
-    bool _breakBatches_k__BackingField;  // 0x31
-    bool _disposed_k__BackingField;  // 0x32
-    uint8_t _tail_0x33[0x5];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIRRepaintUpdater : ::pha::game::UnityEngine_UIElements_BaseVisualTreeUpdater {
+    Il2CppObject* attachedPanel;  // 0x28
+    Il2CppObject* renderChain;  // 0x30
+    bool m_ForceGammaRendering;  // 0x38
+    uint8_t _pad_0x39[0x3];
+    uint32_t m_VertexBudget;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIRRepaintUpdater");
+        return klass;
+    }
+    Il2CppObject* get_profilerMarker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_profilerMarker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_forceGammaRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_forceGammaRendering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_forceGammaRendering(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_forceGammaRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_vertexBudget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vertexBudget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_vertexBudget(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vertexBudget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_drawStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_drawStats", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_breakBatches() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_breakBatches", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnVersionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVersionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Render() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateRenderChain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRenderChain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void OnGraphicsResourcesRecreate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGraphicsResourcesRecreate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void OnPanelChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPanelChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AttachToPanel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttachToPanel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DetachFromPanel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetachFromPanel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitRenderChain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitRenderChain", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DestroyRenderChain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyRenderChain", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPanelIsFlatChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPanelIsFlatChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPanelAtlasChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPanelAtlasChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPanelDrawsInCamerasChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPanelDrawsInCamerasChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPanelHierarchyChanged(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPanelHierarchyChanged", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ResetAllElementsDataRecursive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetAllElementsDataRecursive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIRRepaintUpdater) == 0x38, "sizeof(UnityEngine_UIElements_UIRRepaintUpdater)");
+static_assert(offsetof(UnityEngine_UIElements_UIRRepaintUpdater, attachedPanel) == 0x28, "UnityEngine_UIElements_UIRRepaintUpdater.attachedPanel");
+static_assert(offsetof(UnityEngine_UIElements_UIRRepaintUpdater, renderChain) == 0x30, "UnityEngine_UIElements_UIRRepaintUpdater.renderChain");
+static_assert(offsetof(UnityEngine_UIElements_UIRRepaintUpdater, m_ForceGammaRendering) == 0x38, "UnityEngine_UIElements_UIRRepaintUpdater.m_ForceGammaRendering");
+static_assert(offsetof(UnityEngine_UIElements_UIRRepaintUpdater, m_VertexBudget) == 0x3c, "UnityEngine_UIElements_UIRRepaintUpdater.m_VertexBudget");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,8 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/XR/OpenXR/Features/OpenXRInteractionFeature.h"
-#include "game/types/VIVE/OpenXR/XrInstance.h"
-#include "game/types/VIVE/OpenXR/XrPathsForInteractionProfileEnumerateInfoHTC.h"
 
 namespace pha::game {
 
@@ -31,23 +30,155 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__string_;
-struct VIVE_OpenXR_OpenXRHelper_xrEnumerateInstanceExtensionPropertiesDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate;
+struct OpenXRHelper_xrEnumerateInstanceExtensionPropertiesDelegate;
+struct OpenXRHelper_xrGetInstanceProcAddrDelegate;
 
-struct alignas(8) VIVE_OpenXR_Tracker_ViveXRTracker : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* s_UltimateTrackerProduct;  // 0x50
-    ::pha::game::System_Collections_Generic_Dictionary_string__string_* m_UltimateTrackerActionMap;  // 0x58
-    ::pha::game::System_Collections_Generic_Dictionary_string__string_* m_UltimateTrackerPathMap;  // 0x60
-    ::pha::game::System_Collections_Generic_Dictionary_string__string_* m_UltimateTrackerSerialMap;  // 0x68
-    bool m_XrInstanceCreated;  // 0x70
-    uint8_t _pad_0x71[0x7];
-    ::pha::game::VIVE_OpenXR_XrInstance m_XrInstance;  // 0x78
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0x80
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrEnumerateInstanceExtensionPropertiesDelegate* xrEnumerateInstanceExtensionProperties;  // 0x88
-    ::pha::game::VIVE_OpenXR_XrPathsForInteractionProfileEnumerateInfoHTC enumerateInfo;  // 0x90
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Tracker_ViveXRTracker : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
+    Il2CppString* s_UltimateTrackerProduct;  // 0x70
+    Il2CppObject* m_UltimateTrackerActionMap;  // 0x78
+    Il2CppObject* m_UltimateTrackerPathMap;  // 0x80
+    Il2CppObject* m_UltimateTrackerSerialMap;  // 0x88
+    bool m_XrInstanceCreated;  // 0x90
+    uint8_t _pad_0x91[0x7];
+    Il2CppObject* m_XrInstance;  // 0x98
+    ::pha::game::OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0xa0
+    ::pha::game::OpenXRHelper_xrEnumerateInstanceExtensionPropertiesDelegate* xrEnumerateInstanceExtensionProperties;  // 0xa8
+    Il2CppObject* enumerateInfo;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Tracker.ViveXRTracker");
+        return klass;
+    }
+    static Il2CppObject* get_sb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void DEBUG(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WARNING(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ERROR(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool IsUltimateTracker(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUltimateTracker", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnInstanceDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool GetXrFunctionDelegates(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXrFunctionDelegates", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void RegisterActionMap(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterActionMap", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void RegisterActionMapsWithRuntime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterActionMapsWithRuntime", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool EnumeratePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnumeratePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ConvertUserPathToSerialNumber(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertUserPathToSerialNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static Il2CppObject* GetInputSourceName(Il2CppObject* a0, ::pha::game::ViveXRTracker_InputSourceType a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInputSourceName", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Tracker_ViveXRTracker) == 0xb0, "sizeof(VIVE_OpenXR_Tracker_ViveXRTracker)");
+static_assert(offsetof(VIVE_OpenXR_Tracker_ViveXRTracker, s_UltimateTrackerProduct) == 0x70, "VIVE_OpenXR_Tracker_ViveXRTracker.s_UltimateTrackerProduct");
+static_assert(offsetof(VIVE_OpenXR_Tracker_ViveXRTracker, m_UltimateTrackerActionMap) == 0x78, "VIVE_OpenXR_Tracker_ViveXRTracker.m_UltimateTrackerActionMap");
+static_assert(offsetof(VIVE_OpenXR_Tracker_ViveXRTracker, m_UltimateTrackerPathMap) == 0x80, "VIVE_OpenXR_Tracker_ViveXRTracker.m_UltimateTrackerPathMap");
+static_assert(offsetof(VIVE_OpenXR_Tracker_ViveXRTracker, m_UltimateTrackerSerialMap) == 0x88, "VIVE_OpenXR_Tracker_ViveXRTracker.m_UltimateTrackerSerialMap");
+static_assert(offsetof(VIVE_OpenXR_Tracker_ViveXRTracker, m_XrInstanceCreated) == 0x90, "VIVE_OpenXR_Tracker_ViveXRTracker.m_XrInstanceCreated");
+static_assert(offsetof(VIVE_OpenXR_Tracker_ViveXRTracker, m_XrInstance) == 0x98, "VIVE_OpenXR_Tracker_ViveXRTracker.m_XrInstance");
+static_assert(offsetof(VIVE_OpenXR_Tracker_ViveXRTracker, XrGetInstanceProcAddr) == 0xa0, "VIVE_OpenXR_Tracker_ViveXRTracker.XrGetInstanceProcAddr");
+static_assert(offsetof(VIVE_OpenXR_Tracker_ViveXRTracker, xrEnumerateInstanceExtensionProperties) == 0xa8, "VIVE_OpenXR_Tracker_ViveXRTracker.xrEnumerateInstanceExtensionProperties");
+static_assert(offsetof(VIVE_OpenXR_Tracker_ViveXRTracker, enumerateInfo) == 0xb0, "VIVE_OpenXR_Tracker_ViveXRTracker.enumerateInfo");
 
 }  // namespace pha::game

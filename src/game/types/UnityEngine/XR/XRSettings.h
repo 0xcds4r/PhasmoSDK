@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_XRSettings : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_XRSettings : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.XRSettings");
+        return klass;
+    }
+    static bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_isDeviceActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDeviceActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t get_eyeTextureWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eyeTextureWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_eyeTextureHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eyeTextureHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* get_eyeTextureDesc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eyeTextureDesc", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static float get_occlusionMaskScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_occlusionMaskScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void set_occlusionMaskScale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_occlusionMaskScale", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* get_loadedDeviceName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loadedDeviceName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_supportedDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportedDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static ::pha::game::XRSettings_StereoRenderingMode get_stereoRenderingMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stereoRenderingMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::XRSettings_StereoRenderingMode>();
+    }
+    static void get_eyeTextureDesc_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eyeTextureDesc_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void get_loadedDeviceName_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loadedDeviceName_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_XRSettings) == 0x10, "sizeof(UnityEngine_XR_XRSettings)");
+
 
 }  // namespace pha::game

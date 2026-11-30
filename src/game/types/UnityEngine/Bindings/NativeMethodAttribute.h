@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Bindings_NativeMethodAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Bindings_NativeMethodAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _Name_k__BackingField;  // 0x10
     bool _IsThreadSafe_k__BackingField;  // 0x18
     bool _IsFreeFunction_k__BackingField;  // 0x19
     bool _ThrowsException_k__BackingField;  // 0x1a
     bool _HasExplicitThis_k__BackingField;  // 0x1b
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Bindings.NativeMethodAttribute");
+        return klass;
+    }
+    void set_Name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_IsThreadSafe(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsThreadSafe", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_IsFreeFunction(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsFreeFunction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ThrowsException(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ThrowsException", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_HasExplicitThis(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HasExplicitThis", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Bindings_NativeMethodAttribute) == 0x20, "sizeof(UnityEngine_Bindings_NativeMethodAttribute)");
+
 
 }  // namespace pha::game

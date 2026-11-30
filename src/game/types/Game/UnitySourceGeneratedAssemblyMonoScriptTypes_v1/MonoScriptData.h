@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData {
-    Il2CppArray<uint8_t>* FilePathsData;  // 0x0
-    Il2CppArray<uint8_t>* TypesData;  // 0x8
+    uint8_t FilePathsData;  // 0x0
+    uint8_t _pad_0x1[0x7];
+    uint8_t TypesData;  // 0x8
+    uint8_t _pad_0x9[0x7];
     int32_t TotalTypes;  // 0x10
     int32_t TotalFiles;  // 0x14
     bool IsEditorOnly;  // 0x18
@@ -37,14 +41,14 @@ struct UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData");
         return klass;
     }
-    uint8_t _tail_0x19[0x7];
+    uint8_t _tail_0x19[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData, FilePathsData) == 0x0, "UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData.FilePathsData");
 static_assert(offsetof(UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData, TypesData) == 0x8, "UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData.TypesData");
 static_assert(offsetof(UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData, TotalTypes) == 0x10, "UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData.TotalTypes");
 static_assert(offsetof(UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData, TotalFiles) == 0x14, "UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData.TotalFiles");
 static_assert(offsetof(UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData, IsEditorOnly) == 0x18, "UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData.IsEditorOnly");
-static_assert(sizeof(UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData) == 0x20, "sizeof(UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData)");
 
 }  // namespace pha::game

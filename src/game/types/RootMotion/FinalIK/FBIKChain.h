@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,39 +28,193 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FBIKChain_ChildConstraint;
-struct RootMotion_FinalIK_IKConstraintBend;
-struct RootMotion_FinalIK_IKSolver_Node;
-struct RootMotion_FinalIK_IKSolver_Point;
+struct FBIKChain_ChildConstraint;
+struct IKSolver_Node;
+struct IKSolver_Point;
 
-struct alignas(8) RootMotion_FinalIK_FBIKChain : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_FBIKChain : ::pha::il2cpp::Il2CppObject {
     float pin;  // 0x10
     float pull;  // 0x14
     float push;  // 0x18
     float pushParent;  // 0x1c
     float reach;  // 0x20
-    int32_t reachSmoothing;  // 0x24
-    int32_t pushSmoothing;  // 0x28
+    ::pha::game::FBIKChain_Smoothing reachSmoothing;  // 0x24
+    ::pha::game::FBIKChain_Smoothing pushSmoothing;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKSolver_Node*>* nodes;  // 0x30
-    Il2CppArray<int32_t>* children;  // 0x38
-    Il2CppArray<::pha::game::RootMotion_FinalIK_FBIKChain_ChildConstraint*>* childConstraints;  // 0x40
-    ::pha::game::RootMotion_FinalIK_IKConstraintBend* bendConstraint;  // 0x48
+    ::pha::game::IKSolver_Node* nodes;  // 0x30
+    int32_t children;  // 0x38
+    uint8_t _pad_0x3c[0x4];
+    ::pha::game::FBIKChain_ChildConstraint* childConstraints;  // 0x40
+    Il2CppObject* bendConstraint;  // 0x48
     float rootLength;  // 0x50
     bool initiated;  // 0x54
     uint8_t _pad_0x55[0x3];
     float length;  // 0x58
     float distance;  // 0x5c
-    ::pha::game::RootMotion_FinalIK_IKSolver_Point* p;  // 0x60
+    ::pha::game::IKSolver_Point* p;  // 0x60
     float reachForce;  // 0x68
     float pullParentSum;  // 0x6c
-    Il2CppArray<float>* crossFades;  // 0x70
+    float crossFades;  // 0x70
+    uint8_t _pad_0x74[0x4];
     float sqrMag1;  // 0x78
     float sqrMag2;  // 0x7c
     float sqrMagDif;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.FBIKChain");
+        return klass;
+    }
+    void SetNodes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNodes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetNodeIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNodeIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Initiate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadPose(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadPose", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CalculateBoneLengths(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateBoneLengths", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reach(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reach", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Push(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Push", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SolveTrigonometric(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveTrigonometric", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Stage1(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stage1", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Stage2(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stage2", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SolveConstraintSystems(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveConstraintSystems", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* SolveFABRIKJoint(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveFABRIKJoint", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetDirToBendPoint(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDirToBendPoint", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void SolveChildConstraints(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveChildConstraints", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SolveLinearConstraint(::pha::game::IKSolver_Node* a0, ::pha::game::IKSolver_Node* a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveLinearConstraint", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void ForwardReach(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForwardReach", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BackwardReach(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BackwardReach", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x84[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_FBIKChain) == 0x88, "sizeof(RootMotion_FinalIK_FBIKChain)");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, pin) == 0x10, "RootMotion_FinalIK_FBIKChain.pin");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, pull) == 0x14, "RootMotion_FinalIK_FBIKChain.pull");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, push) == 0x18, "RootMotion_FinalIK_FBIKChain.push");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, pushParent) == 0x1c, "RootMotion_FinalIK_FBIKChain.pushParent");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, reach) == 0x20, "RootMotion_FinalIK_FBIKChain.reach");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, reachSmoothing) == 0x24, "RootMotion_FinalIK_FBIKChain.reachSmoothing");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, pushSmoothing) == 0x28, "RootMotion_FinalIK_FBIKChain.pushSmoothing");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, nodes) == 0x30, "RootMotion_FinalIK_FBIKChain.nodes");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, children) == 0x38, "RootMotion_FinalIK_FBIKChain.children");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, childConstraints) == 0x40, "RootMotion_FinalIK_FBIKChain.childConstraints");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, bendConstraint) == 0x48, "RootMotion_FinalIK_FBIKChain.bendConstraint");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, rootLength) == 0x50, "RootMotion_FinalIK_FBIKChain.rootLength");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, initiated) == 0x54, "RootMotion_FinalIK_FBIKChain.initiated");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, length) == 0x58, "RootMotion_FinalIK_FBIKChain.length");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, distance) == 0x5c, "RootMotion_FinalIK_FBIKChain.distance");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, p) == 0x60, "RootMotion_FinalIK_FBIKChain.p");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, reachForce) == 0x68, "RootMotion_FinalIK_FBIKChain.reachForce");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, pullParentSum) == 0x6c, "RootMotion_FinalIK_FBIKChain.pullParentSum");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, crossFades) == 0x70, "RootMotion_FinalIK_FBIKChain.crossFades");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, sqrMag1) == 0x78, "RootMotion_FinalIK_FBIKChain.sqrMag1");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, sqrMag2) == 0x7c, "RootMotion_FinalIK_FBIKChain.sqrMag2");
+static_assert(offsetof(RootMotion_FinalIK_FBIKChain, sqrMagDif) == 0x80, "RootMotion_FinalIK_FBIKChain.sqrMagDif");
 
 }  // namespace pha::game

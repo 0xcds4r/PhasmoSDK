@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AI_NavMeshBuildMarkup : ::pha::il2cpp::Il2CppObject {
-    int32_t m_OverrideArea;  // 0x10
-    int32_t m_Area;  // 0x14
-    int32_t m_InheritIgnoreFromBuild;  // 0x18
-    int32_t m_IgnoreFromBuild;  // 0x1c
-    int32_t m_OverrideGenerateLinks;  // 0x20
-    int32_t m_GenerateLinks;  // 0x24
-    int32_t m_InstanceID;  // 0x28
-    int32_t m_IgnoreChildren;  // 0x2c
+#pragma pack(push, 1)
+struct UnityEngine_AI_NavMeshBuildMarkup {
+    int32_t m_OverrideArea;  // 0x0
+    int32_t m_Area;  // 0x4
+    int32_t m_InheritIgnoreFromBuild;  // 0x8
+    int32_t m_IgnoreFromBuild;  // 0xc
+    int32_t m_OverrideGenerateLinks;  // 0x10
+    int32_t m_GenerateLinks;  // 0x14
+    int32_t m_InstanceID;  // 0x18
+    int32_t m_IgnoreChildren;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AI.NavMeshBuildMarkup");
+        return klass;
+    }
+    void set_overrideArea(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideArea", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_area(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_area", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ignoreFromBuild(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreFromBuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_overrideGenerateLinks(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideGenerateLinks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_generateLinks(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_generateLinks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_applyToChildren(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_applyToChildren", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_root(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_root", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AI_NavMeshBuildMarkup) == 0x30, "sizeof(UnityEngine_AI_NavMeshBuildMarkup)");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildMarkup, m_OverrideArea) == 0x0, "UnityEngine_AI_NavMeshBuildMarkup.m_OverrideArea");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildMarkup, m_Area) == 0x4, "UnityEngine_AI_NavMeshBuildMarkup.m_Area");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildMarkup, m_InheritIgnoreFromBuild) == 0x8, "UnityEngine_AI_NavMeshBuildMarkup.m_InheritIgnoreFromBuild");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildMarkup, m_IgnoreFromBuild) == 0xc, "UnityEngine_AI_NavMeshBuildMarkup.m_IgnoreFromBuild");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildMarkup, m_OverrideGenerateLinks) == 0x10, "UnityEngine_AI_NavMeshBuildMarkup.m_OverrideGenerateLinks");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildMarkup, m_GenerateLinks) == 0x14, "UnityEngine_AI_NavMeshBuildMarkup.m_GenerateLinks");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildMarkup, m_InstanceID) == 0x18, "UnityEngine_AI_NavMeshBuildMarkup.m_InstanceID");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildMarkup, m_IgnoreChildren) == 0x1c, "UnityEngine_AI_NavMeshBuildMarkup.m_IgnoreChildren");
 
 }  // namespace pha::game

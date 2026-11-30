@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/DrivenRectTransformTracker.h"
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,16 +28,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RectTransform;
-
-struct alignas(8) UnityEngine_UI_ContentSizeFitter : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
-    int32_t m_HorizontalFit;  // 0x20
-    int32_t m_VerticalFit;  // 0x24
-    ::pha::game::UnityEngine_RectTransform* m_Rect;  // 0x28
-    ::pha::game::UnityEngine_DrivenRectTransformTracker m_Tracker;  // 0x30
-    uint8_t _tail_0x31[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_UI_ContentSizeFitter : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    ::pha::game::ContentSizeFitter_FitMode m_HorizontalFit;  // 0x20
+    ::pha::game::ContentSizeFitter_FitMode m_VerticalFit;  // 0x24
+    Il2CppObject* m_Rect;  // 0x28
+    Il2CppObject* m_Tracker;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.ContentSizeFitter");
+        return klass;
+    }
+    ::pha::game::ContentSizeFitter_FitMode get_horizontalFit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalFit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ContentSizeFitter_FitMode>(this);
+    }
+    void set_horizontalFit(::pha::game::ContentSizeFitter_FitMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalFit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::ContentSizeFitter_FitMode get_verticalFit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalFit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ContentSizeFitter_FitMode>(this);
+    }
+    void set_verticalFit(::pha::game::ContentSizeFitter_FitMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalFit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRectTransformDimensionsChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRectTransformDimensionsChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleSelfFittingAlongAxis(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSelfFittingAlongAxis", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLayoutHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutHorizontal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLayoutVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutVertical", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_ContentSizeFitter) == 0x38, "sizeof(UnityEngine_UI_ContentSizeFitter)");
+static_assert(offsetof(UnityEngine_UI_ContentSizeFitter, m_HorizontalFit) == 0x20, "UnityEngine_UI_ContentSizeFitter.m_HorizontalFit");
+static_assert(offsetof(UnityEngine_UI_ContentSizeFitter, m_VerticalFit) == 0x24, "UnityEngine_UI_ContentSizeFitter.m_VerticalFit");
+static_assert(offsetof(UnityEngine_UI_ContentSizeFitter, m_Rect) == 0x28, "UnityEngine_UI_ContentSizeFitter.m_Rect");
+static_assert(offsetof(UnityEngine_UI_ContentSizeFitter, m_Tracker) == 0x30, "UnityEngine_UI_ContentSizeFitter.m_Tracker");
 
 }  // namespace pha::game

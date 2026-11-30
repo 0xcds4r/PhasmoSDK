@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_KeyboardNavigationOperation__EventBase_;
-
-struct alignas(8) UnityEngine_UIElements_KeyboardNavigationManipulator : ::pha::game::UnityEngine_UIElements_Manipulator {
-    ::pha::game::System_Action_KeyboardNavigationOperation__EventBase_* m_Action;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_KeyboardNavigationManipulator : ::pha::game::UnityEngine_UIElements_Manipulator {
+    Il2CppObject* m_Action;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.KeyboardNavigationManipulator");
+        return klass;
+    }
+    void RegisterCallbacksOnTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCallbacksOnTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterCallbacksFromTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterCallbacksFromTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnKeyDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnKeyDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnNavigationCancel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNavigationCancel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnNavigationSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNavigationSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnNavigationMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNavigationMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Invoke(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_KeyboardNavigationManipulator) == 0x20, "sizeof(UnityEngine_UIElements_KeyboardNavigationManipulator)");
+static_assert(offsetof(UnityEngine_UIElements_KeyboardNavigationManipulator, m_Action) == 0x18, "UnityEngine_UIElements_KeyboardNavigationManipulator.m_Action");
 
 }  // namespace pha::game

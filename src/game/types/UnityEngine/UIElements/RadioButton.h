@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_RadioButton : ::pha::game::UnityEngine_UIElements_BaseBoolField {
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_CheckmarkBackground;  // 0x460
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_RadioButton : ::pha::game::UnityEngine_UIElements_BaseBoolField {
+    Il2CppObject* m_CheckmarkBackground;  // 0x560
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.RadioButton");
+        return klass;
+    }
+    bool get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_value(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnOptionAttachToPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnOptionAttachToPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnOptionDetachFromPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnOptionDetachFromPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitLabel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ToggleValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleValue", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetValueWithoutNotify(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateCheckmark() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCheckmark", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMixedValueContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMixedValueContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_RadioButton) == 0x468, "sizeof(UnityEngine_UIElements_RadioButton)");
+static_assert(offsetof(UnityEngine_UIElements_RadioButton, m_CheckmarkBackground) == 0x560, "UnityEngine_UIElements_RadioButton.m_CheckmarkBackground");
 
 }  // namespace pha::game

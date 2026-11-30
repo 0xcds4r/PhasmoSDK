@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/Doozy_Runtime_UIManager_Layouts_Internal_UILayoutGroup.h"
+#include "game/types/Doozy/Runtime/UIManager/Layouts/Internal/UILayoutGroup.h"
 
 namespace pha::game {
 
@@ -29,9 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RectTransform_;
-
-struct alignas(8) Doozy_Runtime_UIManager_Layouts_UIRadialLayout : ::pha::game::Doozy_Runtime_UIManager_Layouts_Internal_UILayoutGroup {
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Layouts_UIRadialLayout : ::pha::game::Doozy_Runtime_UIManager_Layouts_Internal_UILayoutGroup {
     bool AutoRebuild;  // 0x60
     uint8_t _pad_0x61[0x3];
     float ChildHeight;  // 0x64
@@ -55,11 +55,315 @@ struct alignas(8) Doozy_Runtime_UIManager_Layouts_UIRadialLayout : ::pha::game::
     float Spacing;  // 0x94
     float StartAngle;  // 0x98
     uint8_t _pad_0x9c[0x4];
-    ::pha::game::System_Collections_Generic_List_RectTransform_* m_ChildList;  // 0xa0
-    bool _runUpdateAnimatorsStartPosition_k__BackingField;  // 0xa8
+    Il2CppObject* field_a0;  // 0xa0
+    bool field_a8;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Layouts.UIRadialLayout");
+        return klass;
+    }
+    float get_startAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_radiusControlsHeight(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_radiusControlsHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_childHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_childHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_radius(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_radius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CalculateLayoutInputVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputVertical", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_controlChildHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controlChildHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_clockwise(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clockwise", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_maxAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_minAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void SetLayoutVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutVertical", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_childRotation(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_childRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_spacing(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spacing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_radiusHeightFactor(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_radiusHeightFactor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_spacing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spacing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_controlChildHeight(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_controlChildHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_radiusControlsWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radiusControlsWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_childHeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_childHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_maxAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxAngle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_childWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_childWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_rotateChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotateChildren", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_radiusWidthFactor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radiusWidthFactor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_radiusHeightFactor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radiusHeightFactor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_radiusWidthFactor(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_radiusWidthFactor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_controlChildWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controlChildWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_radius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_autoRebuild(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_autoRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_radiusControlsWidth(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_radiusControlsWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_childRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_childRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void CalculateRadial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateRadial", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_rotateChildren(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotateChildren", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_radiusControlsHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radiusControlsHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_clockwise() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clockwise", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CalculateLayoutInputHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputHorizontal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_childWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_childWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLayoutHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutHorizontal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_minAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minAngle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_startAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startAngle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_autoRebuild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoRebuild", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_controlChildWidth(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_controlChildWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0xa9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout) == 0xb0, "sizeof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, AutoRebuild) == 0x60, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.AutoRebuild");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, ChildHeight) == 0x64, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.ChildHeight");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, ChildRotation) == 0x68, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.ChildRotation");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, ChildWidth) == 0x6c, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.ChildWidth");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, Clockwise) == 0x70, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.Clockwise");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, ControlChildHeight) == 0x71, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.ControlChildHeight");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, ControlChildWidth) == 0x72, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.ControlChildWidth");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, MaxAngle) == 0x74, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.MaxAngle");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, MaxRadius) == 0x78, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.MaxRadius");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, MinAngle) == 0x7c, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.MinAngle");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, Radius) == 0x80, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.Radius");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, RadiusControlsHeight) == 0x84, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.RadiusControlsHeight");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, RadiusControlsWidth) == 0x85, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.RadiusControlsWidth");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, RadiusHeightFactor) == 0x88, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.RadiusHeightFactor");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, RadiusWidthFactor) == 0x8c, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.RadiusWidthFactor");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, RotateChildren) == 0x90, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.RotateChildren");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, Spacing) == 0x94, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.Spacing");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, StartAngle) == 0x98, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.StartAngle");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, field_a0) == 0xa0, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.field_a0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Layouts_UIRadialLayout, field_a8) == 0xa8, "Doozy_Runtime_UIManager_Layouts_UIRadialLayout.field_a8");
 
 }  // namespace pha::game

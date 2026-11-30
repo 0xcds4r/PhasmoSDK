@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Leaderboards_Exceptions_LeaderboardsException : ::pha::game::Unity_Services_Core_RequestFailedException {
-    int32_t _Reason_k__BackingField;  // 0x98
-    uint8_t _tail_0x9c[0x4];
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_Exceptions_LeaderboardsException : ::pha::game::Unity_Services_Core_RequestFailedException {
+    Il2CppObject* _Reason_k__BackingField;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.Exceptions.LeaderboardsException");
+        return klass;
+    }
+    Il2CppObject* get_Reason() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Reason", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Reason(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Reason", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_Exceptions_LeaderboardsException) == 0xa0, "sizeof(Unity_Services_Leaderboards_Exceptions_LeaderboardsException)");
+
 
 }  // namespace pha::game

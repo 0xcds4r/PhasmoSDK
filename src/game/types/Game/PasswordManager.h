@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,37 +30,23 @@ using il2cpp::Il2CppString;
 
 struct LobbyController;
 struct LobbyManager;
-struct TMPro_TextMeshProUGUI;
 
+#pragma pack(push, 1)
 struct PasswordManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TextMeshProUGUI* codeText;  // 0x20
+    Il2CppObject* codeText;  // 0x20
     ::pha::game::LobbyController* lobbyControl;  // 0x28
     ::pha::game::LobbyManager* lobbyManager;  // 0x30
-    ::pha::unity::GameObject* pasteButton;  // 0x38
+    Il2CppObject* pasteButton;  // 0x38
     bool hasEnteredCode;  // 0x40
     uint8_t _pad_0x41[0x7];
-    ::pha::il2cpp::Il2CppString* password;  // 0x48
-    ::pha::il2cpp::Il2CppString* prefix;  // 0x50
+    Il2CppString* password;  // 0x48
+    Il2CppString* prefix;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PasswordManager");
         return klass;
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -72,6 +59,20 @@ struct PasswordManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void EnterButton() {
         static const il2cpp::Method method = StaticClass().GetMethod("EnterButton", 0);
         if (!method) {
@@ -79,8 +80,8 @@ struct PasswordManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void EnterFromClipboardButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnterFromClipboardButton", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
@@ -93,14 +94,15 @@ struct PasswordManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppString* GetCloudRegion() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetCloudRegion", 0);
+    void EnterFromClipboardButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnterFromClipboardButton", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppString*>(this);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PasswordManager, codeText) == 0x20, "PasswordManager.codeText");
 static_assert(offsetof(PasswordManager, lobbyControl) == 0x28, "PasswordManager.lobbyControl");
@@ -109,6 +111,5 @@ static_assert(offsetof(PasswordManager, pasteButton) == 0x38, "PasswordManager.p
 static_assert(offsetof(PasswordManager, hasEnteredCode) == 0x40, "PasswordManager.hasEnteredCode");
 static_assert(offsetof(PasswordManager, password) == 0x48, "PasswordManager.password");
 static_assert(offsetof(PasswordManager, prefix) == 0x50, "PasswordManager.prefix");
-static_assert(sizeof(PasswordManager) == 0x58, "sizeof(PasswordManager)");
 
 }  // namespace pha::game

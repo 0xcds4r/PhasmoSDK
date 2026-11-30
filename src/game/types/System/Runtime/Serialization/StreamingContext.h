@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Runtime_Serialization_StreamingContext {
     Il2CppObject* m_additionalContext;  // 0x0
-    int32_t m_state;  // 0x8
-    uint8_t _tail_0xc[0x4];
+    Il2CppObject* m_state;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.StreamingContext");
+        return klass;
+    }
+    Il2CppObject* get_Context() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Context", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_State() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_State", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_StreamingContext) == 0x10, "sizeof(System_Runtime_Serialization_StreamingContext)");
+static_assert(offsetof(System_Runtime_Serialization_StreamingContext, m_additionalContext) == 0x0, "System_Runtime_Serialization_StreamingContext.m_additionalContext");
+static_assert(offsetof(System_Runtime_Serialization_StreamingContext, m_state) == 0x8, "System_Runtime_Serialization_StreamingContext.m_state");
 
 }  // namespace pha::game

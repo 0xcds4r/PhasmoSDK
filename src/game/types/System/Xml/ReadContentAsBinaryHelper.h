@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlReader;
-
-struct alignas(8) System_Xml_ReadContentAsBinaryHelper : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlReader* reader;  // 0x10
-    int32_t state;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_ReadContentAsBinaryHelper : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* reader;  // 0x10
+    ::pha::game::ReadContentAsBinaryHelper_State state;  // 0x18
     int32_t valueOffset;  // 0x1c
     bool isEnd;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.ReadContentAsBinaryHelper");
+        return klass;
+    }
+    void Finish() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finish", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool MoveToNextContentNode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToNextContentNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_ReadContentAsBinaryHelper) == 0x28, "sizeof(System_Xml_ReadContentAsBinaryHelper)");
+static_assert(offsetof(System_Xml_ReadContentAsBinaryHelper, reader) == 0x10, "System_Xml_ReadContentAsBinaryHelper.reader");
+static_assert(offsetof(System_Xml_ReadContentAsBinaryHelper, state) == 0x18, "System_Xml_ReadContentAsBinaryHelper.state");
+static_assert(offsetof(System_Xml_ReadContentAsBinaryHelper, valueOffset) == 0x1c, "System_Xml_ReadContentAsBinaryHelper.valueOffset");
+static_assert(offsetof(System_Xml_ReadContentAsBinaryHelper, isEnd) == 0x20, "System_Xml_ReadContentAsBinaryHelper.isEnd");
 
 }  // namespace pha::game

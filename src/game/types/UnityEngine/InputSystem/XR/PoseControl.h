@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputControl_PoseState_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,20 +28,133 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_IntegerControl;
-struct UnityEngine_InputSystem_Controls_QuaternionControl;
-struct UnityEngine_InputSystem_Controls_Vector3Control;
-
-struct alignas(8) UnityEngine_InputSystem_XR_PoseControl : ::pha::game::UnityEngine_InputSystem_InputControl_PoseState_ {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _isTracked_k__BackingField;  // 0x1f0
-    ::pha::game::UnityEngine_InputSystem_Controls_IntegerControl* _trackingState_k__BackingField;  // 0x1f8
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _position_k__BackingField;  // 0x200
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _rotation_k__BackingField;  // 0x208
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _velocity_k__BackingField;  // 0x210
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _angularVelocity_k__BackingField;  // 0x218
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XR_PoseControl : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _isTracked_k__BackingField;  // 0x10
+    Il2CppObject* _trackingState_k__BackingField;  // 0x18
+    Il2CppObject* _position_k__BackingField;  // 0x20
+    Il2CppObject* _rotation_k__BackingField;  // 0x28
+    Il2CppObject* _velocity_k__BackingField;  // 0x30
+    Il2CppObject* _angularVelocity_k__BackingField;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.PoseControl");
+        return klass;
+    }
+    Il2CppObject* get_isTracked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTracked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_isTracked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTracked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackingState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackingState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackingState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackingState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_velocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_velocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_velocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_velocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_angularVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_angularVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_angularVelocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_angularVelocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadUnprocessedValueFromState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUnprocessedValueFromState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void WriteValueIntoState(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValueIntoState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* CalculateOptimizedControlDataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateOptimizedControlDataType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_PoseControl) == 0x220, "sizeof(UnityEngine_InputSystem_XR_PoseControl)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,140 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Linq_XHashtable_XName_;
-
-struct alignas(8) System_Xml_Linq_XNamespace : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _namespaceName;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Linq_XNamespace : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _namespaceName;  // 0x10
     int32_t _hashCode;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Xml_Linq_XHashtable_XName_* _names;  // 0x20
+    Il2CppObject* _names;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.XNamespace");
+        return klass;
+    }
+    Il2CppString* get_NamespaceName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamespaceName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* get_None() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_None", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Xml() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Xml", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Xmlns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Xmlns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Get(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* op_Implicit(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    Il2CppObject* GetName(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetName", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static Il2CppObject* Get(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppString* ExtractLocalName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtractLocalName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* ExtractNamespace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtractNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* EnsureNamespace(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureNamespace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_XNamespace) == 0x28, "sizeof(System_Xml_Linq_XNamespace)");
+static_assert(offsetof(System_Xml_Linq_XNamespace, _namespaceName) == 0x10, "System_Xml_Linq_XNamespace._namespaceName");
+static_assert(offsetof(System_Xml_Linq_XNamespace, _hashCode) == 0x18, "System_Xml_Linq_XNamespace._hashCode");
+static_assert(offsetof(System_Xml_Linq_XNamespace, _names) == 0x20, "System_Xml_Linq_XNamespace._names");
 
 }  // namespace pha::game

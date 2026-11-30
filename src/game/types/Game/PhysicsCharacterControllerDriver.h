@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,36 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct LocalVRPlayer;
 struct PhysicsCharacterController;
-struct UnityEngine_XR_Interaction_Toolkit_LocomotionProvider;
-struct Unity_XR_CoreUtils_XROrigin;
 
+#pragma pack(push, 1)
 struct PhysicsCharacterControllerDriver : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_LocomotionProvider* m_LocomotionProvider;  // 0x20
-    float m_MinHeight;  // 0x28
-    float m_MaxHeight;  // 0x2c
-    ::pha::game::Unity_XR_CoreUtils_XROrigin* m_XROrigin;  // 0x30
-    ::pha::game::PhysicsCharacterController* m_CharacterController;  // 0x38
+    Il2CppObject* _xrOrigin;  // 0x20
+    ::pha::game::PhysicsCharacterController* _characterController;  // 0x28
+    float minHeight;  // 0x30
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* playerCollider;  // 0x38
+    ::pha::game::LocalVRPlayer* localVRPlayer;  // 0x40
+    Il2CppObject* field_48;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PhysicsCharacterControllerDriver");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
         if (!method) {
             return;
         }
@@ -69,111 +58,14 @@ struct PhysicsCharacterControllerDriver : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void UpdateCharacterController() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCharacterController", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Subscribe(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Subscribe", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Unsubscribe(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Unsubscribe", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetupCharacterController() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupCharacterController", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnBeginLocomotion(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnBeginLocomotion", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnEndLocomotion(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEndLocomotion", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* get_locomotionProvider() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_locomotionProvider", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void set_locomotionProvider(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_locomotionProvider", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    float get_minHeight() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_minHeight", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_minHeight(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_minHeight", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    float get_maxHeight() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_maxHeight", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_maxHeight(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_maxHeight", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    Il2CppObject* get_xrOrigin() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_xrOrigin", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    ::pha::game::PhysicsCharacterController* get_characterController() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_characterController", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::PhysicsCharacterController*>(this);
-    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(PhysicsCharacterControllerDriver, m_LocomotionProvider) == 0x20, "PhysicsCharacterControllerDriver.m_LocomotionProvider");
-static_assert(offsetof(PhysicsCharacterControllerDriver, m_MinHeight) == 0x28, "PhysicsCharacterControllerDriver.m_MinHeight");
-static_assert(offsetof(PhysicsCharacterControllerDriver, m_MaxHeight) == 0x2c, "PhysicsCharacterControllerDriver.m_MaxHeight");
-static_assert(offsetof(PhysicsCharacterControllerDriver, m_XROrigin) == 0x30, "PhysicsCharacterControllerDriver.m_XROrigin");
-static_assert(offsetof(PhysicsCharacterControllerDriver, m_CharacterController) == 0x38, "PhysicsCharacterControllerDriver.m_CharacterController");
-static_assert(sizeof(PhysicsCharacterControllerDriver) == 0x40, "sizeof(PhysicsCharacterControllerDriver)");
+static_assert(offsetof(PhysicsCharacterControllerDriver, _xrOrigin) == 0x20, "PhysicsCharacterControllerDriver._xrOrigin");
+static_assert(offsetof(PhysicsCharacterControllerDriver, _characterController) == 0x28, "PhysicsCharacterControllerDriver._characterController");
+static_assert(offsetof(PhysicsCharacterControllerDriver, minHeight) == 0x30, "PhysicsCharacterControllerDriver.minHeight");
+static_assert(offsetof(PhysicsCharacterControllerDriver, playerCollider) == 0x38, "PhysicsCharacterControllerDriver.playerCollider");
+static_assert(offsetof(PhysicsCharacterControllerDriver, localVRPlayer) == 0x40, "PhysicsCharacterControllerDriver.localVRPlayer");
+static_assert(offsetof(PhysicsCharacterControllerDriver, field_48) == 0x48, "PhysicsCharacterControllerDriver.field_48");
 
 }  // namespace pha::game

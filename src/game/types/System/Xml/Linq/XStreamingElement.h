@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Linq_XName;
-
-struct alignas(8) System_Xml_Linq_XStreamingElement : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_Linq_XName* name;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Linq_XStreamingElement : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* name;  // 0x10
     Il2CppObject* content;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.XStreamingElement");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_XStreamingElement) == 0x20, "sizeof(System_Xml_Linq_XStreamingElement)");
+static_assert(offsetof(System_Xml_Linq_XStreamingElement, name) == 0x10, "System_Xml_Linq_XStreamingElement.name");
+static_assert(offsetof(System_Xml_Linq_XStreamingElement, content) == 0x18, "System_Xml_Linq_XStreamingElement.content");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputProcessor_float_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Processors_NormalizeProcessor : ::pha::game::UnityEngine_InputSystem_InputProcessor_float_ {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Processors_NormalizeProcessor : ::pha::il2cpp::Il2CppObject {
     float min;  // 0x10
     float max;  // 0x14
     float zero;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Processors.NormalizeProcessor");
+        return klass;
+    }
+    float Process(float a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    static float Normalize(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Normalize", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3);
+    }
+    static float Denormalize(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Denormalize", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Processors_NormalizeProcessor) == 0x20, "sizeof(UnityEngine_InputSystem_Processors_NormalizeProcessor)");
+static_assert(offsetof(UnityEngine_InputSystem_Processors_NormalizeProcessor, min) == 0x10, "UnityEngine_InputSystem_Processors_NormalizeProcessor.min");
+static_assert(offsetof(UnityEngine_InputSystem_Processors_NormalizeProcessor, max) == 0x14, "UnityEngine_InputSystem_Processors_NormalizeProcessor.max");
+static_assert(offsetof(UnityEngine_InputSystem_Processors_NormalizeProcessor, zero) == 0x18, "UnityEngine_InputSystem_Processors_NormalizeProcessor.zero");
 
 }  // namespace pha::game

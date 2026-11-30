@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Xml/XmlCharType.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,46 +28,148 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_PositionInfo;
-struct System_Xml_Schema_SchemaBuilder;
-struct System_Xml_Schema_SchemaInfo;
-struct System_Xml_Schema_SchemaNames;
-struct System_Xml_Schema_ValidationEventHandler;
-struct System_Xml_Schema_XmlSchema;
-struct System_Xml_XmlDocument;
-struct System_Xml_XmlNameTable;
-struct System_Xml_XmlNamespaceManager;
-struct System_Xml_XmlNode;
-struct System_Xml_XmlReader;
-struct System_Xml_XmlResolver;
-
-struct alignas(8) System_Xml_Schema_Parser : ::pha::il2cpp::Il2CppObject {
-    int32_t schemaType;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x18
-    ::pha::game::System_Xml_Schema_SchemaNames* schemaNames;  // 0x20
-    ::pha::game::System_Xml_Schema_ValidationEventHandler* eventHandler;  // 0x28
-    ::pha::game::System_Xml_XmlNamespaceManager* namespaceManager;  // 0x30
-    ::pha::game::System_Xml_XmlReader* reader;  // 0x38
-    ::pha::game::System_Xml_PositionInfo* positionInfo;  // 0x40
+#pragma pack(push, 1)
+struct System_Xml_Schema_Parser : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* schemaType;  // 0x10
+    Il2CppObject* nameTable;  // 0x18
+    Il2CppObject* schemaNames;  // 0x20
+    Il2CppObject* eventHandler;  // 0x28
+    Il2CppObject* namespaceManager;  // 0x30
+    Il2CppObject* reader;  // 0x38
+    Il2CppObject* positionInfo;  // 0x40
     bool isProcessNamespaces;  // 0x48
     uint8_t _pad_0x49[0x3];
     int32_t schemaXmlDepth;  // 0x4c
     int32_t markupDepth;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_Xml_Schema_SchemaBuilder* builder;  // 0x58
-    ::pha::game::System_Xml_Schema_XmlSchema* schema;  // 0x60
-    ::pha::game::System_Xml_Schema_SchemaInfo* xdrSchema;  // 0x68
-    ::pha::game::System_Xml_XmlResolver* xmlResolver;  // 0x70
-    ::pha::game::System_Xml_XmlDocument* dummyDocument;  // 0x78
+    Il2CppObject* builder;  // 0x58
+    Il2CppObject* schema;  // 0x60
+    Il2CppObject* xdrSchema;  // 0x68
+    Il2CppObject* xmlResolver;  // 0x70
+    Il2CppObject* dummyDocument;  // 0x78
     bool processMarkup;  // 0x80
     uint8_t _pad_0x81[0x7];
-    ::pha::game::System_Xml_XmlNode* parentNode;  // 0x88
-    ::pha::game::System_Xml_XmlNamespaceManager* annotationNSManager;  // 0x90
-    ::pha::il2cpp::Il2CppString* xmlns;  // 0x98
-    ::pha::game::System_Xml_XmlCharType xmlCharType;  // 0xa0
+    Il2CppObject* parentNode;  // 0x88
+    Il2CppObject* annotationNSManager;  // 0x90
+    Il2CppString* xmlns;  // 0x98
+    Il2CppObject* xmlCharType;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.Parser");
+        return klass;
+    }
+    Il2CppObject* Parse(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void StartParsing(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartParsing", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool CheckSchemaRoot(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSchemaRoot", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* FinishParsing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishParsing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlSchema() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlSchema", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_XmlResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_XmlResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_XdrSchema() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XdrSchema", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool ParseReaderNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseReaderNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ProcessAppInfoDocMarkup(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessAppInfoDocMarkup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* LoadElementNode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadElementNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateXmlNsAttribute(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateXmlNsAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* LoadAttributeNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadAttributeNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* LoadEntityReferenceInAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadEntityReferenceInAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_Parser) == 0xa8, "sizeof(System_Xml_Schema_Parser)");
+static_assert(offsetof(System_Xml_Schema_Parser, schemaType) == 0x10, "System_Xml_Schema_Parser.schemaType");
+static_assert(offsetof(System_Xml_Schema_Parser, nameTable) == 0x18, "System_Xml_Schema_Parser.nameTable");
+static_assert(offsetof(System_Xml_Schema_Parser, schemaNames) == 0x20, "System_Xml_Schema_Parser.schemaNames");
+static_assert(offsetof(System_Xml_Schema_Parser, eventHandler) == 0x28, "System_Xml_Schema_Parser.eventHandler");
+static_assert(offsetof(System_Xml_Schema_Parser, namespaceManager) == 0x30, "System_Xml_Schema_Parser.namespaceManager");
+static_assert(offsetof(System_Xml_Schema_Parser, reader) == 0x38, "System_Xml_Schema_Parser.reader");
+static_assert(offsetof(System_Xml_Schema_Parser, positionInfo) == 0x40, "System_Xml_Schema_Parser.positionInfo");
+static_assert(offsetof(System_Xml_Schema_Parser, isProcessNamespaces) == 0x48, "System_Xml_Schema_Parser.isProcessNamespaces");
+static_assert(offsetof(System_Xml_Schema_Parser, schemaXmlDepth) == 0x4c, "System_Xml_Schema_Parser.schemaXmlDepth");
+static_assert(offsetof(System_Xml_Schema_Parser, markupDepth) == 0x50, "System_Xml_Schema_Parser.markupDepth");
+static_assert(offsetof(System_Xml_Schema_Parser, builder) == 0x58, "System_Xml_Schema_Parser.builder");
+static_assert(offsetof(System_Xml_Schema_Parser, schema) == 0x60, "System_Xml_Schema_Parser.schema");
+static_assert(offsetof(System_Xml_Schema_Parser, xdrSchema) == 0x68, "System_Xml_Schema_Parser.xdrSchema");
+static_assert(offsetof(System_Xml_Schema_Parser, xmlResolver) == 0x70, "System_Xml_Schema_Parser.xmlResolver");
+static_assert(offsetof(System_Xml_Schema_Parser, dummyDocument) == 0x78, "System_Xml_Schema_Parser.dummyDocument");
+static_assert(offsetof(System_Xml_Schema_Parser, processMarkup) == 0x80, "System_Xml_Schema_Parser.processMarkup");
+static_assert(offsetof(System_Xml_Schema_Parser, parentNode) == 0x88, "System_Xml_Schema_Parser.parentNode");
+static_assert(offsetof(System_Xml_Schema_Parser, annotationNSManager) == 0x90, "System_Xml_Schema_Parser.annotationNSManager");
+static_assert(offsetof(System_Xml_Schema_Parser, xmlns) == 0x98, "System_Xml_Schema_Parser.xmlns");
+static_assert(offsetof(System_Xml_Schema_Parser, xmlCharType) == 0xa0, "System_Xml_Schema_Parser.xmlCharType");
 
 }  // namespace pha::game

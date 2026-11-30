@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_ProfilingSampler;
-struct UnityEngine_Rendering_Universal_DecalEntityManager;
-
-struct alignas(8) UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<float>* m_BoundingDistance;  // 0x10
-    ::pha::unity::Camera* m_Camera;  // 0x18
-    ::pha::game::UnityEngine_Rendering_Universal_DecalEntityManager* m_EntityManager;  // 0x20
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_Sampler;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem : ::pha::il2cpp::Il2CppObject {
+    float m_BoundingDistance;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    Il2CppObject* m_Camera;  // 0x18
+    Il2CppObject* m_EntityManager;  // 0x20
+    Il2CppObject* m_Sampler;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalUpdateCullingGroupSystem");
+        return klass;
+    }
+    float get_boundingDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_boundingDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_boundingDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_boundingDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Execute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static uint64_t GetSceneCullingMaskFromCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSceneCullingMaskFromCamera", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem) == 0x30, "sizeof(UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem, m_BoundingDistance) == 0x10, "UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem.m_BoundingDistance");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem, m_Camera) == 0x18, "UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem.m_Camera");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem, m_EntityManager) == 0x20, "UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem.m_EntityManager");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem, m_Sampler) == 0x28, "UnityEngine_Rendering_Universal_DecalUpdateCullingGroupSystem.m_Sampler");
 
 }  // namespace pha::game

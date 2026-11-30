@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/InputAction/CallbackContext.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,15 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct PCPropGrab;
-
-struct alignas(8) PCPropGrab__SwapTimer_d__45 : ::pha::il2cpp::Il2CppObject {
-    int32_t __1__state;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppObject* __2__current;  // 0x18
-    ::pha::game::PCPropGrab* __4__this;  // 0x20
+#pragma pack(push, 1)
+struct PCPropGrab__SwapTimer_d__45 {
+    ::pha::game::InputAction_CallbackContext context;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PCPropGrab._SwapTimer_d__45");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(PCPropGrab__SwapTimer_d__45) == 0x28, "sizeof(PCPropGrab__SwapTimer_d__45)");
+static_assert(offsetof(PCPropGrab__SwapTimer_d__45, context) == 0x0, "PCPropGrab__SwapTimer_d__45.context");
 
 }  // namespace pha::game

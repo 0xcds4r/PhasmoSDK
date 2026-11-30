@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,26 +31,20 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Equipment;
-struct UnityEngine_Events_UnityEvent;
 struct VRSocket;
 
+#pragma pack(push, 1)
 struct TierSocket : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::VRSocket* vrSocket;  // 0x28
-    ::pha::unity::Transform* attachTransform;  // 0x30
+    Il2CppObject* attachTransform;  // 0x30
     int32_t tier;  // 0x38
     uint8_t _pad_0x3c[0x4];
     ::pha::game::Equipment* equipment;  // 0x40
-    ::pha::game::UnityEngine_Events_UnityEvent* OnEquipmentPlaced;  // 0x48
+    Il2CppObject* OnEquipmentPlaced;  // 0x48
+    bool field_50;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TierSocket");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void AssignEquipment(::pha::game::Equipment* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AssignEquipment", 1);
@@ -65,12 +60,12 @@ struct TierSocket : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void OnHoverEntered(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverEntered", 1);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
     void OnHoverExited(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnHoverExited", 1);
@@ -79,13 +74,29 @@ struct TierSocket : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnHoverEntered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x51[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TierSocket, vrSocket) == 0x28, "TierSocket.vrSocket");
 static_assert(offsetof(TierSocket, attachTransform) == 0x30, "TierSocket.attachTransform");
 static_assert(offsetof(TierSocket, tier) == 0x38, "TierSocket.tier");
 static_assert(offsetof(TierSocket, equipment) == 0x40, "TierSocket.equipment");
 static_assert(offsetof(TierSocket, OnEquipmentPlaced) == 0x48, "TierSocket.OnEquipmentPlaced");
-static_assert(sizeof(TierSocket) == 0x50, "sizeof(TierSocket)");
+static_assert(offsetof(TierSocket, field_50) == 0x50, "TierSocket.field_50");
 
 }  // namespace pha::game

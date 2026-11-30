@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_OpenXR_Features_FoveatedRenderingFeature : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_Features_FoveatedRenderingFeature : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
+    bool enableSubsampledLayout;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.Features.FoveatedRenderingFeature");
+        return klass;
+    }
+    static bool get_isSubsampledLayoutEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSubsampledLayoutEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_isSubsampledLayoutEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isSubsampledLayoutEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool TrySetSubsampledLayoutEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetSubsampledLayoutEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* HookGetInstanceProcAddr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HookGetInstanceProcAddr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* Internal_Unity_intercept_xrGetInstanceProcAddr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Unity_intercept_xrGetInstanceProcAddr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void Internal_Unity_SetUseFoveatedRenderingLegacyMode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Unity_SetUseFoveatedRenderingLegacyMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool Internal_Unity_GetUseFoveatedRenderingLegacyMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Unity_GetUseFoveatedRenderingLegacyMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* Internal_Unity_MetaSetSubsampledLayout(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Unity_MetaSetSubsampledLayout", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    uint8_t _tail_0x71[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_Features_FoveatedRenderingFeature) == 0x50, "sizeof(UnityEngine_XR_OpenXR_Features_FoveatedRenderingFeature)");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_FoveatedRenderingFeature, enableSubsampledLayout) == 0x70, "UnityEngine_XR_OpenXR_Features_FoveatedRenderingFeature.enableSubsampledLayout");
 
 }  // namespace pha::game

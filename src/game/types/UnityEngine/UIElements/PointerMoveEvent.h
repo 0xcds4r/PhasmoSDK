@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/PointerEventBase_PointerMoveEvent_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_PointerMoveEvent : ::pha::game::UnityEngine_UIElements_PointerEventBase_PointerMoveEvent_ {
-    bool _isHandledByDraggable_k__BackingField;  // 0x110
-    uint8_t _tail_0x111[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_PointerMoveEvent : ::pha::il2cpp::Il2CppObject {
+    bool _isHandledByDraggable_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.PointerMoveEvent");
+        return klass;
+    }
+    bool get_isHandledByDraggable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isHandledByDraggable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isHandledByDraggable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isHandledByDraggable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isPointerDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPointerDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isPointerUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPointerUp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LocalInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocalInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PreDispatch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreDispatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PostDispatch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostDispatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_PointerMoveEvent) == 0x118, "sizeof(UnityEngine_UIElements_PointerMoveEvent)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VLB/MinMaxRangeFloat.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,37 +28,139 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Gradient;
-struct UnityEngine_Material;
-struct UnityEngine_ParticleSystem;
-struct UnityEngine_ParticleSystemRenderer;
-struct VLB_VolumetricLightBeamAbstractBase;
-
-struct alignas(8) VLB_VolumetricDustParticles : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct VLB_VolumetricDustParticles : ::pha::unity::MonoBehaviour {
     float alpha;  // 0x20
     float size;  // 0x24
-    int32_t direction;  // 0x28
-    ::pha::unity::Vector3 velocity;  // 0x2c
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* velocity() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    uint8_t _pad_0x30[0x8];
     float speed;  // 0x38
     float density;  // 0x3c
-    ::pha::game::VLB_MinMaxRangeFloat spawnDistanceRange;  // 0x40
-    float spawnMinDistance;  // 0x48
-    float spawnMaxDistance;  // 0x4c
-    bool cullingEnabled;  // 0x50
+    Il2CppObject* spawnDistanceRange;  // 0x40
+    float field_48;  // 0x48
+    float field_4c;  // 0x4c
+    bool field_50;  // 0x50
     uint8_t _pad_0x51[0x3];
-    float cullingMaxDistance;  // 0x54
-    bool _isCulled_k__BackingField;  // 0x58
+    float field_54;  // 0x54
+    bool field_58;  // 0x58
     uint8_t _pad_0x59[0x3];
     float m_AlphaAdditionalRuntime;  // 0x5c
-    ::pha::game::UnityEngine_ParticleSystem* m_Particles;  // 0x60
-    ::pha::game::UnityEngine_ParticleSystemRenderer* m_Renderer;  // 0x68
-    ::pha::game::UnityEngine_Material* m_Material;  // 0x70
-    ::pha::game::UnityEngine_Gradient* m_GradientCached;  // 0x78
+    Il2CppObject* m_Particles;  // 0x60
+    Il2CppObject* m_Renderer;  // 0x68
+    Il2CppObject* m_Material;  // 0x70
+    Il2CppObject* m_GradientCached;  // 0x78
     bool m_RuntimePropertiesDirty;  // 0x80
     uint8_t _pad_0x81[0x7];
-    ::pha::game::VLB_VolumetricLightBeamAbstractBase* m_Master;  // 0x88
+    Il2CppObject* m_Master;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.VolumetricDustParticles");
+        return klass;
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isCulled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCulled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_particlesMaxCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_particlesMaxCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_particlesAreInstantiated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_particlesAreInstantiated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* FindRenderer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindRenderer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_alphaAdditionalRuntime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_alphaAdditionalRuntime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_particlesCurrentCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_particlesCurrentCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_alphaAdditionalRuntime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alphaAdditionalRuntime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_VolumetricDustParticles) == 0x90, "sizeof(VLB_VolumetricDustParticles)");
+static_assert(offsetof(VLB_VolumetricDustParticles, alpha) == 0x20, "VLB_VolumetricDustParticles.alpha");
+static_assert(offsetof(VLB_VolumetricDustParticles, size) == 0x24, "VLB_VolumetricDustParticles.size");
+static_assert(offsetof(VLB_VolumetricDustParticles, field_28) == 0x28, "VLB_VolumetricDustParticles.field_28");
+static_assert(offsetof(VLB_VolumetricDustParticles, speed) == 0x38, "VLB_VolumetricDustParticles.speed");
+static_assert(offsetof(VLB_VolumetricDustParticles, density) == 0x3c, "VLB_VolumetricDustParticles.density");
+static_assert(offsetof(VLB_VolumetricDustParticles, spawnDistanceRange) == 0x40, "VLB_VolumetricDustParticles.spawnDistanceRange");
+static_assert(offsetof(VLB_VolumetricDustParticles, field_48) == 0x48, "VLB_VolumetricDustParticles.field_48");
+static_assert(offsetof(VLB_VolumetricDustParticles, field_4c) == 0x4c, "VLB_VolumetricDustParticles.field_4c");
+static_assert(offsetof(VLB_VolumetricDustParticles, field_50) == 0x50, "VLB_VolumetricDustParticles.field_50");
+static_assert(offsetof(VLB_VolumetricDustParticles, field_54) == 0x54, "VLB_VolumetricDustParticles.field_54");
+static_assert(offsetof(VLB_VolumetricDustParticles, field_58) == 0x58, "VLB_VolumetricDustParticles.field_58");
+static_assert(offsetof(VLB_VolumetricDustParticles, m_AlphaAdditionalRuntime) == 0x5c, "VLB_VolumetricDustParticles.m_AlphaAdditionalRuntime");
+static_assert(offsetof(VLB_VolumetricDustParticles, m_Particles) == 0x60, "VLB_VolumetricDustParticles.m_Particles");
+static_assert(offsetof(VLB_VolumetricDustParticles, m_Renderer) == 0x68, "VLB_VolumetricDustParticles.m_Renderer");
+static_assert(offsetof(VLB_VolumetricDustParticles, m_Material) == 0x70, "VLB_VolumetricDustParticles.m_Material");
+static_assert(offsetof(VLB_VolumetricDustParticles, m_GradientCached) == 0x78, "VLB_VolumetricDustParticles.m_GradientCached");
+static_assert(offsetof(VLB_VolumetricDustParticles, m_RuntimePropertiesDirty) == 0x80, "VLB_VolumetricDustParticles.m_RuntimePropertiesDirty");
+static_assert(offsetof(VLB_VolumetricDustParticles, m_Master) == 0x88, "VLB_VolumetricDustParticles.m_Master");
 
 }  // namespace pha::game

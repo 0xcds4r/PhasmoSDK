@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,32 +28,310 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Serialization_FixupHolderList;
-struct System_Runtime_Serialization_ISerializationSurrogate;
-struct System_Runtime_Serialization_LongList;
-struct System_Runtime_Serialization_SerializationInfo;
-struct System_Runtime_Serialization_TypeLoadExceptionHolder;
-struct System_Runtime_Serialization_ValueTypeFixupInfo;
-
-struct alignas(8) System_Runtime_Serialization_ObjectHolder : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_ObjectHolder : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* m_object;  // 0x10
     int64_t m_id;  // 0x18
     int32_t m_missingElementsRemaining;  // 0x20
     int32_t m_missingDecendents;  // 0x24
-    ::pha::game::System_Runtime_Serialization_SerializationInfo* m_serInfo;  // 0x28
-    ::pha::game::System_Runtime_Serialization_ISerializationSurrogate* m_surrogate;  // 0x30
-    ::pha::game::System_Runtime_Serialization_FixupHolderList* m_missingElements;  // 0x38
-    ::pha::game::System_Runtime_Serialization_LongList* m_dependentObjects;  // 0x40
-    ::pha::game::System_Runtime_Serialization_ObjectHolder* m_next;  // 0x48
+    Il2CppObject* m_serInfo;  // 0x28
+    Il2CppObject* m_surrogate;  // 0x30
+    Il2CppObject* m_missingElements;  // 0x38
+    Il2CppObject* m_dependentObjects;  // 0x40
+    Il2CppObject* m_next;  // 0x48
     int32_t m_flags;  // 0x50
     bool m_markForFixupWhenAvailable;  // 0x54
     uint8_t _pad_0x55[0x3];
-    ::pha::game::System_Runtime_Serialization_ValueTypeFixupInfo* m_valueFixup;  // 0x58
-    ::pha::game::System_Runtime_Serialization_TypeLoadExceptionHolder* m_typeLoad;  // 0x60
+    Il2CppObject* m_valueFixup;  // 0x58
+    Il2CppObject* m_typeLoad;  // 0x60
     bool m_reachable;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.ObjectHolder");
+        return klass;
+    }
+    void IncrementDescendentFixups(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncrementDescendentFixups", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DecrementFixupsRemaining(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecrementFixupsRemaining", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveDependency(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveDependency", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddFixup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFixup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateDescendentDependencyChain(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDescendentDependencyChain", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddDependency(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDependency", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateData(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int64_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateData", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void MarkForCompletionWhenAvailable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkForCompletionWhenAvailable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFlags", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsIncompleteObjectReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsIncompleteObjectReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsIncompleteObjectReference(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsIncompleteObjectReference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_RequiresDelayedFixup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequiresDelayedFixup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_RequiresValueTypeFixup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequiresValueTypeFixup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_ValueTypeFixupPerformed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueTypeFixupPerformed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ValueTypeFixupPerformed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ValueTypeFixupPerformed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasISerializable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasISerializable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasSurrogate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasSurrogate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanSurrogatedObjectValueChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanSurrogatedObjectValueChange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanObjectValueChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanObjectValueChange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_DirectlyDependentObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DirectlyDependentObjects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_TotalDependentObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalDependentObjects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_Reachable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Reachable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Reachable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Reachable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_TypeLoadExceptionReachable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeLoadExceptionReachable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_TypeLoadException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeLoadException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_TypeLoadException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TypeLoadException", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ObjectValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetObjectValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetObjectValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_SerializationInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SerializationInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SerializationInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SerializationInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Surrogate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Surrogate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DependentObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DependentObjects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DependentObjects(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DependentObjects", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_RequiresSerInfoFixup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequiresSerInfoFixup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_RequiresSerInfoFixup(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RequiresSerInfoFixup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ValueFixup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueFixup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_CompletelyFixed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompletelyFixed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int64_t get_ContainerID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContainerID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
     uint8_t _tail_0x69[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_ObjectHolder) == 0x70, "sizeof(System_Runtime_Serialization_ObjectHolder)");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_object) == 0x10, "System_Runtime_Serialization_ObjectHolder.m_object");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_id) == 0x18, "System_Runtime_Serialization_ObjectHolder.m_id");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_missingElementsRemaining) == 0x20, "System_Runtime_Serialization_ObjectHolder.m_missingElementsRemaining");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_missingDecendents) == 0x24, "System_Runtime_Serialization_ObjectHolder.m_missingDecendents");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_serInfo) == 0x28, "System_Runtime_Serialization_ObjectHolder.m_serInfo");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_surrogate) == 0x30, "System_Runtime_Serialization_ObjectHolder.m_surrogate");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_missingElements) == 0x38, "System_Runtime_Serialization_ObjectHolder.m_missingElements");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_dependentObjects) == 0x40, "System_Runtime_Serialization_ObjectHolder.m_dependentObjects");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_next) == 0x48, "System_Runtime_Serialization_ObjectHolder.m_next");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_flags) == 0x50, "System_Runtime_Serialization_ObjectHolder.m_flags");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_markForFixupWhenAvailable) == 0x54, "System_Runtime_Serialization_ObjectHolder.m_markForFixupWhenAvailable");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_valueFixup) == 0x58, "System_Runtime_Serialization_ObjectHolder.m_valueFixup");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_typeLoad) == 0x60, "System_Runtime_Serialization_ObjectHolder.m_typeLoad");
+static_assert(offsetof(System_Runtime_Serialization_ObjectHolder, m_reachable) == 0x68, "System_Runtime_Serialization_ObjectHolder.m_reachable");
 
 }  // namespace pha::game

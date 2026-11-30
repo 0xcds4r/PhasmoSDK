@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Linq_XDocumentType : ::pha::game::System_Xml_Linq_XNode {
-    ::pha::il2cpp::Il2CppString* _name;  // 0x28
-    ::pha::il2cpp::Il2CppString* _publicId;  // 0x30
-    ::pha::il2cpp::Il2CppString* _systemId;  // 0x38
-    ::pha::il2cpp::Il2CppString* _internalSubset;  // 0x40
+#pragma pack(push, 1)
+struct System_Xml_Linq_XDocumentType : ::pha::game::System_Xml_Linq_XNode {
+    Il2CppString* _name;  // 0x28
+    Il2CppString* _publicId;  // 0x30
+    Il2CppString* _systemId;  // 0x38
+    Il2CppString* _internalSubset;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.XDocumentType");
+        return klass;
+    }
+    Il2CppString* get_InternalSubset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalSubset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_PublicId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublicId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_SystemId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SystemId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void WriteTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CloneNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_XDocumentType) == 0x48, "sizeof(System_Xml_Linq_XDocumentType)");
+static_assert(offsetof(System_Xml_Linq_XDocumentType, _name) == 0x28, "System_Xml_Linq_XDocumentType._name");
+static_assert(offsetof(System_Xml_Linq_XDocumentType, _publicId) == 0x30, "System_Xml_Linq_XDocumentType._publicId");
+static_assert(offsetof(System_Xml_Linq_XDocumentType, _systemId) == 0x38, "System_Xml_Linq_XDocumentType._systemId");
+static_assert(offsetof(System_Xml_Linq_XDocumentType, _internalSubset) == 0x40, "System_Xml_Linq_XDocumentType._internalSubset");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Xml/XmlCharType.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,21 +28,141 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MS_Internal_Xml_XPath_XPathScanner : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _xpathExpr;  // 0x10
+#pragma pack(push, 1)
+struct MS_Internal_Xml_XPath_XPathScanner : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _xpathExpr;  // 0x10
     int32_t _xpathExprIndex;  // 0x18
-    int32_t _kind;  // 0x1c
-    uint16_t _currentChar;  // 0x20
+    ::pha::game::XPathScanner_LexKind _kind;  // 0x1c
+    char16_t _currentChar;  // 0x20
     uint8_t _pad_0x22[0x6];
-    ::pha::il2cpp::Il2CppString* _name;  // 0x28
-    ::pha::il2cpp::Il2CppString* _prefix;  // 0x30
-    ::pha::il2cpp::Il2CppString* _stringValue;  // 0x38
+    Il2CppString* _name;  // 0x28
+    Il2CppString* _prefix;  // 0x30
+    Il2CppString* _stringValue;  // 0x38
     double _numberValue;  // 0x40
     bool _canBeFunction;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::System_Xml_XmlCharType _xmlCharType;  // 0x50
+    Il2CppObject* _xmlCharType;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MS.Internal.Xml.XPath.XPathScanner");
+        return klass;
+    }
+    Il2CppString* get_SourceText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SourceText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    char16_t get_CurrentChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    bool NextChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::XPathScanner_LexKind get_Kind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Kind", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XPathScanner_LexKind>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_StringValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StringValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    double get_NumberValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NumberValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    bool get_CanBeFunction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanBeFunction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SkipSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipSpace", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool NextLex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextLex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    double ScanNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double ScanFraction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanFraction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    Il2CppString* ScanString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ScanName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MS_Internal_Xml_XPath_XPathScanner) == 0x58, "sizeof(MS_Internal_Xml_XPath_XPathScanner)");
+static_assert(offsetof(MS_Internal_Xml_XPath_XPathScanner, _xpathExpr) == 0x10, "MS_Internal_Xml_XPath_XPathScanner._xpathExpr");
+static_assert(offsetof(MS_Internal_Xml_XPath_XPathScanner, _xpathExprIndex) == 0x18, "MS_Internal_Xml_XPath_XPathScanner._xpathExprIndex");
+static_assert(offsetof(MS_Internal_Xml_XPath_XPathScanner, _kind) == 0x1c, "MS_Internal_Xml_XPath_XPathScanner._kind");
+static_assert(offsetof(MS_Internal_Xml_XPath_XPathScanner, _currentChar) == 0x20, "MS_Internal_Xml_XPath_XPathScanner._currentChar");
+static_assert(offsetof(MS_Internal_Xml_XPath_XPathScanner, _name) == 0x28, "MS_Internal_Xml_XPath_XPathScanner._name");
+static_assert(offsetof(MS_Internal_Xml_XPath_XPathScanner, _prefix) == 0x30, "MS_Internal_Xml_XPath_XPathScanner._prefix");
+static_assert(offsetof(MS_Internal_Xml_XPath_XPathScanner, _stringValue) == 0x38, "MS_Internal_Xml_XPath_XPathScanner._stringValue");
+static_assert(offsetof(MS_Internal_Xml_XPath_XPathScanner, _numberValue) == 0x40, "MS_Internal_Xml_XPath_XPathScanner._numberValue");
+static_assert(offsetof(MS_Internal_Xml_XPath_XPathScanner, _canBeFunction) == 0x48, "MS_Internal_Xml_XPath_XPathScanner._canBeFunction");
+static_assert(offsetof(MS_Internal_Xml_XPath_XPathScanner, _xmlCharType) == 0x50, "MS_Internal_Xml_XPath_XPathScanner._xmlCharType");
 
 }  // namespace pha::game

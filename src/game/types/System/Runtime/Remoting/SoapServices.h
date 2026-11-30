@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_SoapServices : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_SoapServices : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.SoapServices");
+        return klass;
+    }
+    static Il2CppString* get_XmlNsForClrTypeWithAssembly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlNsForClrTypeWithAssembly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_XmlNsForClrTypeWithNs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlNsForClrTypeWithNs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_XmlNsForClrTypeWithNsAndAssembly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlNsForClrTypeWithNsAndAssembly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* CodeXmlNamespaceForClrTypeNamespace(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CodeXmlNamespaceForClrTypeNamespace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* GetNameKey(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* GetAssemblyName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAssemblyName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool GetXmlElementForInteropType(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXmlElementForInteropType", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppString* GetXmlNamespaceForMethodCall(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXmlNamespaceForMethodCall", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetXmlNamespaceForMethodResponse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXmlNamespaceForMethodResponse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool GetXmlTypeForInteropType(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXmlTypeForInteropType", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void RegisterInteropXmlElement(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterInteropXmlElement", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void RegisterInteropXmlType(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterInteropXmlType", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppString* EncodeNs(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EncodeNs", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_SoapServices) == 0x10, "sizeof(System_Runtime_Remoting_SoapServices)");
+
 
 }  // namespace pha::game

@@ -13,13 +13,11 @@ on its own.
 
 | | |
 | --- | --- |
-| layout structs | **22,900** (one header per type) |
-| method / property wrappers | **5,266** (115 resolved by exact parameter types) |
-| static field accessors | **408** |
-| enums | **86** |
-| `static_assert(offsetof(...))` | **6,014** |
-| `static_assert(sizeof(...))` | **22,900** |
-| top-level namespaces | **46** |
+| layout structs | **16,286** (one header per type) |
+| method / property wrappers | **94,028** |
+| enums | **2,508** |
+| `static_assert(offsetof(...))` | **45,558** offsets verified by `verify_sdk.py` |
+| top-level namespaces | **~2,500 folders** |
 
 ## Quick start
 

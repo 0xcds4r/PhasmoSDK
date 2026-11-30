@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_ClampedFloatParameter;
-struct UnityEngine_Rendering_ColorParameter;
-struct UnityEngine_Rendering_FloatParameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_ColorAdjustments : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_FloatParameter* postExposure;  // 0x38
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* contrast;  // 0x40
-    ::pha::game::UnityEngine_Rendering_ColorParameter* colorFilter;  // 0x48
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* hueShift;  // 0x50
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* saturation;  // 0x58
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ColorAdjustments : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* postExposure;  // 0x38
+    Il2CppObject* contrast;  // 0x40
+    Il2CppObject* colorFilter;  // 0x48
+    Il2CppObject* hueShift;  // 0x50
+    Il2CppObject* saturation;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ColorAdjustments");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ColorAdjustments) == 0x60, "sizeof(UnityEngine_Rendering_Universal_ColorAdjustments)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorAdjustments, postExposure) == 0x38, "UnityEngine_Rendering_Universal_ColorAdjustments.postExposure");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorAdjustments, contrast) == 0x40, "UnityEngine_Rendering_Universal_ColorAdjustments.contrast");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorAdjustments, colorFilter) == 0x48, "UnityEngine_Rendering_Universal_ColorAdjustments.colorFilter");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorAdjustments, hueShift) == 0x50, "UnityEngine_Rendering_Universal_ColorAdjustments.hueShift");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorAdjustments, saturation) == 0x58, "UnityEngine_Rendering_Universal_ColorAdjustments.saturation");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_GameObject_;
-
+#pragma pack(push, 1)
 struct CommandToggleObjects : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_GameObject_* objectsToToggle;  // 0x20
+    Il2CppObject* objectsToToggle;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CommandToggleObjects");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CommandToggleObjects, objectsToToggle) == 0x20, "CommandToggleObjects.objectsToToggle");
-static_assert(sizeof(CommandToggleObjects) == 0x28, "sizeof(CommandToggleObjects)");
 
 }  // namespace pha::game

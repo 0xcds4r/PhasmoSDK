@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_ProbeVolumeShadingParameters : ::pha::il2cpp::Il2CppObject {
-    float normalBias;  // 0x10
-    float viewBias;  // 0x14
-    bool scaleBiasByMinDistanceBetweenProbes;  // 0x18
-    uint8_t _pad_0x19[0x3];
-    float samplingNoise;  // 0x1c
-    float weight;  // 0x20
-    int32_t leakReductionMode;  // 0x24
-    float occlusionWeightContribution;  // 0x28
-    float minValidNormalWeight;  // 0x2c
-    int32_t frameIndexForNoise;  // 0x30
-    float reflNormalizationLowerClamp;  // 0x34
-    float reflNormalizationUpperClamp;  // 0x38
-    uint8_t _tail_0x3c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ProbeVolumeShadingParameters {
+    float normalBias;  // 0x0
+    float viewBias;  // 0x4
+    bool scaleBiasByMinDistanceBetweenProbes;  // 0x8
+    uint8_t _pad_0x9[0x3];
+    float samplingNoise;  // 0xc
+    float weight;  // 0x10
+    Il2CppObject* leakReductionMode;  // 0x14
+    int32_t frameIndexForNoise() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    float reflNormalizationLowerClamp;  // 0x1c
+    float reflNormalizationUpperClamp;  // 0x20
+    float skyOcclusionIntensity;  // 0x24
+    bool skyOcclusionShadingDirection;  // 0x28
+    uint8_t _pad_0x29[0x3];
+    int32_t regionCount;  // 0x2c
+    Il2CppObject* regionLayerMasks;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* worldOffset;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProbeVolumeShadingParameters");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProbeVolumeShadingParameters) == 0x40, "sizeof(UnityEngine_Rendering_ProbeVolumeShadingParameters)");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, normalBias) == 0x0, "UnityEngine_Rendering_ProbeVolumeShadingParameters.normalBias");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, viewBias) == 0x4, "UnityEngine_Rendering_ProbeVolumeShadingParameters.viewBias");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, scaleBiasByMinDistanceBetweenProbes) == 0x8, "UnityEngine_Rendering_ProbeVolumeShadingParameters.scaleBiasByMinDistanceBetweenProbes");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, samplingNoise) == 0xc, "UnityEngine_Rendering_ProbeVolumeShadingParameters.samplingNoise");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, weight) == 0x10, "UnityEngine_Rendering_ProbeVolumeShadingParameters.weight");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, leakReductionMode) == 0x14, "UnityEngine_Rendering_ProbeVolumeShadingParameters.leakReductionMode");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, reflNormalizationLowerClamp) == 0x1c, "UnityEngine_Rendering_ProbeVolumeShadingParameters.reflNormalizationLowerClamp");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, reflNormalizationUpperClamp) == 0x20, "UnityEngine_Rendering_ProbeVolumeShadingParameters.reflNormalizationUpperClamp");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, skyOcclusionIntensity) == 0x24, "UnityEngine_Rendering_ProbeVolumeShadingParameters.skyOcclusionIntensity");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, skyOcclusionShadingDirection) == 0x28, "UnityEngine_Rendering_ProbeVolumeShadingParameters.skyOcclusionShadingDirection");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, regionCount) == 0x2c, "UnityEngine_Rendering_ProbeVolumeShadingParameters.regionCount");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, regionLayerMasks) == 0x30, "UnityEngine_Rendering_ProbeVolumeShadingParameters.regionLayerMasks");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeShadingParameters, worldOffset) == 0x40, "UnityEngine_Rendering_ProbeVolumeShadingParameters.worldOffset");
 
 }  // namespace pha::game

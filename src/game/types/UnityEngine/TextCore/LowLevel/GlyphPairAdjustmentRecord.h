@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextCore/LowLevel/GlyphAdjustmentRecord.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_LowLevel_GlyphPairAdjustmentRecord {
-    ::pha::game::UnityEngine_TextCore_LowLevel_GlyphAdjustmentRecord m_FirstAdjustmentRecord;  // 0x0
-    ::pha::game::UnityEngine_TextCore_LowLevel_GlyphAdjustmentRecord m_SecondAdjustmentRecord;  // 0x18
-    int32_t m_FeatureLookupFlags;  // 0x30
+    Il2CppObject* m_FirstAdjustmentRecord;  // 0x0
+    uint8_t _pad_0x8[0xc];
+    Il2CppObject* m_SecondAdjustmentRecord;  // 0x14
+    uint8_t _pad_0x1c[0xc];
+    Il2CppObject* m_FeatureLookupFlags;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord");
+        return klass;
+    }
+    Il2CppObject* get_firstAdjustmentRecord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstAdjustmentRecord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_firstAdjustmentRecord(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_firstAdjustmentRecord", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_secondAdjustmentRecord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondAdjustmentRecord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_featureLookupFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_featureLookupFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_LowLevel_GlyphPairAdjustmentRecord) == 0x34, "sizeof(UnityEngine_TextCore_LowLevel_GlyphPairAdjustmentRecord)");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphPairAdjustmentRecord, m_FirstAdjustmentRecord) == 0x0, "UnityEngine_TextCore_LowLevel_GlyphPairAdjustmentRecord.m_FirstAdjustmentRecord");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphPairAdjustmentRecord, m_SecondAdjustmentRecord) == 0x14, "UnityEngine_TextCore_LowLevel_GlyphPairAdjustmentRecord.m_SecondAdjustmentRecord");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphPairAdjustmentRecord, m_FeatureLookupFlags) == 0x28, "UnityEngine_TextCore_LowLevel_GlyphPairAdjustmentRecord.m_FeatureLookupFlags");
 
 }  // namespace pha::game

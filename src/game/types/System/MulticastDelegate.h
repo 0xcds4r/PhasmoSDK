@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_MulticastDelegate : ::pha::game::System_Delegate {
-    Il2CppArray<::pha::game::System_Delegate*>* delegates;  // 0x78
+#pragma pack(push, 1)
+struct System_MulticastDelegate : ::pha::game::System_Delegate {
+    Il2CppObject* delegates;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.MulticastDelegate");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetMethodImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetInvocationList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInvocationList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CombineImpl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineImpl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t LastIndexOf(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOf", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* RemoveImpl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveImpl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_MulticastDelegate) == 0x80, "sizeof(System_MulticastDelegate)");
+static_assert(offsetof(System_MulticastDelegate, delegates) == 0x78, "System_MulticastDelegate.delegates");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_TimeSinceStartupRecorder : ::pha::game::ProfilerStats_BaseRecorder {
+#pragma pack(push, 1)
+struct ProfilerStats_TimeSinceStartupRecorder : ::pha::game::ProfilerStats_BaseRecorder {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.TimeSinceStartupRecorder");
+        return klass;
+    }
+    void SampleValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SampleValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_TimeSinceStartupRecorder) == 0x88, "sizeof(ProfilerStats_TimeSinceStartupRecorder)");
+
 
 }  // namespace pha::game

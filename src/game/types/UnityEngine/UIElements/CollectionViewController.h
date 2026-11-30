@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,218 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_int__int_;
-struct System_Collections_IList;
-struct UnityEngine_UIElements_BaseVerticalCollectionView;
-
-struct alignas(8) UnityEngine_UIElements_CollectionViewController : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_BaseVerticalCollectionView* m_View;  // 0x10
-    ::pha::game::System_Collections_IList* m_ItemsSource;  // 0x18
-    ::pha::game::System_Action* itemsSourceChanged;  // 0x20
-    ::pha::game::System_Action_int__int_* itemIndexChanged;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_CollectionViewController : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_View;  // 0x10
+    Il2CppObject* m_ItemsSource;  // 0x18
+    Il2CppObject* itemsSourceChanged;  // 0x20
+    Il2CppObject* itemIndexChanged;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.CollectionViewController");
+        return klass;
+    }
+    void add_itemsSourceChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_itemsSourceChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_itemsSourceChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_itemsSourceChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_itemIndexChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_itemIndexChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_itemIndexChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_itemIndexChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_itemsSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_itemsSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_itemsSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_itemsSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetHierarchyViewModelWithoutNotify(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHierarchyViewModelWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_view() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_view", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetView(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetView", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PrepareView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareView", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetItemsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetItemsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetItemsMinCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetItemsMinCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetIndexForId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexForId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetIdForIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIdForIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetItemForIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetItemForIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void InvokeMakeItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeMakeItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetBindingContext(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBindingContext", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InvokeBindItem(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeBindItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InvokeUnbindItem(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeUnbindItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InvokeDestroyItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeDestroyItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreRefresh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreRefresh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* MakeItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void BindItem(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UnbindItem(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnbindItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DestroyItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RaiseItemsSourceChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseItemsSourceChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RaiseItemIndexChanged(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseItemIndexChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_CollectionViewController) == 0x30, "sizeof(UnityEngine_UIElements_CollectionViewController)");
+static_assert(offsetof(UnityEngine_UIElements_CollectionViewController, m_View) == 0x10, "UnityEngine_UIElements_CollectionViewController.m_View");
+static_assert(offsetof(UnityEngine_UIElements_CollectionViewController, m_ItemsSource) == 0x18, "UnityEngine_UIElements_CollectionViewController.m_ItemsSource");
+static_assert(offsetof(UnityEngine_UIElements_CollectionViewController, itemsSourceChanged) == 0x20, "UnityEngine_UIElements_CollectionViewController.itemsSourceChanged");
+static_assert(offsetof(UnityEngine_UIElements_CollectionViewController, itemIndexChanged) == 0x28, "UnityEngine_UIElements_CollectionViewController.itemIndexChanged");
 
 }  // namespace pha::game

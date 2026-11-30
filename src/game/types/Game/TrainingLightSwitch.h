@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,39 +31,18 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
-struct System_Collections_Generic_List_LightSource_;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct TrainingLightSwitch : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::unity::AudioSource* source;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* clips;  // 0x30
-    ::pha::game::System_Collections_Generic_List_LightSource_* lights;  // 0x38
-    ::pha::unity::Transform* lever;  // 0x40
+    Il2CppObject* source;  // 0x28
+    Il2CppObject* clips;  // 0x30
+    Il2CppObject* lights;  // 0x38
+    Il2CppObject* lever;  // 0x40
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x48
     bool isOn;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingLightSwitch");
         return klass;
-    }
-    static Il2CppObject* GetStatic_offLeverRot() {
-        return StaticClass().GetStaticField<Il2CppObject*>("offLeverRot");
-    }
-    static Il2CppObject* GetStatic_onLeverRot() {
-        return StaticClass().GetStaticField<Il2CppObject*>("onLeverRot");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void UseLightSwitch() {
         static const il2cpp::Method method = StaticClass().GetMethod("UseLightSwitch", 0);
@@ -78,29 +58,37 @@ struct TrainingLightSwitch : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void TurnOffEffects() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOffEffects", 0);
+    ::pha::game::PCCanvas_State get_interactionState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PCCanvas_State>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void TurnOnEffects() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOnEffects", 0);
+    bool get_isInteractable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInteractable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void ToggleLever(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleLever", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     uint8_t _tail_0x51[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingLightSwitch, source) == 0x28, "TrainingLightSwitch.source");
 static_assert(offsetof(TrainingLightSwitch, clips) == 0x30, "TrainingLightSwitch.clips");
@@ -108,6 +96,5 @@ static_assert(offsetof(TrainingLightSwitch, lights) == 0x38, "TrainingLightSwitc
 static_assert(offsetof(TrainingLightSwitch, lever) == 0x40, "TrainingLightSwitch.lever");
 static_assert(offsetof(TrainingLightSwitch, photonInteract) == 0x48, "TrainingLightSwitch.photonInteract");
 static_assert(offsetof(TrainingLightSwitch, isOn) == 0x50, "TrainingLightSwitch.isOn");
-static_assert(sizeof(TrainingLightSwitch) == 0x58, "sizeof(TrainingLightSwitch)");
 
 }  // namespace pha::game

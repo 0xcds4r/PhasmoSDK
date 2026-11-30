@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,125 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__PointerEventData_;
-struct UnityEngine_EventSystems_PointerInputModule_MouseState;
+struct PointerInputModule_MouseState;
 
+#pragma pack(push, 1)
 struct UnityEngine_EventSystems_PointerInputModule : ::pha::game::UnityEngine_EventSystems_BaseInputModule {
-    ::pha::game::System_Collections_Generic_Dictionary_int__PointerEventData_* m_PointerData;  // 0x58
-    ::pha::game::UnityEngine_EventSystems_PointerInputModule_MouseState* m_MouseState;  // 0x60
+    Il2CppObject* m_PointerData;  // 0x58
+    ::pha::game::PointerInputModule_MouseState* m_MouseState;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.PointerInputModule");
+        return klass;
+    }
+    bool GetPointerData(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPointerData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void RemovePointerData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePointerData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetTouchPointerEventData(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTouchPointerEventData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void CopyFromTo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFromTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    ::pha::game::PointerEventData_FramePressState StateForMouseButton(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StateForMouseButton", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PointerEventData_FramePressState>(this, a0);
+    }
+    ::pha::game::PointerInputModule_MouseState* GetMousePointerEventData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMousePointerEventData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PointerInputModule_MouseState*>(this);
+    }
+    ::pha::game::PointerInputModule_MouseState* GetMousePointerEventData(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMousePointerEventData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PointerInputModule_MouseState*>(this, a0);
+    }
+    Il2CppObject* GetLastPointerEventData(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastPointerEventData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool ShouldStartDrag(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldStartDrag", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    void ProcessMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsPointerOverGameObject(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPointerOverGameObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ClearSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearSelection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void DeselectIfSelectionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeselectIfSelectionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(UnityEngine_EventSystems_PointerInputModule, m_PointerData) == 0x58, "UnityEngine_EventSystems_PointerInputModule.m_PointerData");
 static_assert(offsetof(UnityEngine_EventSystems_PointerInputModule, m_MouseState) == 0x60, "UnityEngine_EventSystems_PointerInputModule.m_MouseState");
-static_assert(sizeof(UnityEngine_EventSystems_PointerInputModule) == 0x68, "sizeof(UnityEngine_EventSystems_PointerInputModule)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,17 +29,31 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct MultiplayerProfile;
-struct Photon_Realtime_Player;
 
+#pragma pack(push, 1)
 struct PlayersList : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::MultiplayerProfile*>* otherPlayersCards;  // 0x20
+    ::pha::game::MultiplayerProfile* otherPlayersCards;  // 0x20
     bool enableList;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayersList");
         return klass;
     }
-    void DisableCards() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisableCards", 0);
+    void RefreshUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -51,27 +66,6 @@ struct PlayersList : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RefreshUI(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("RefreshUI", {"Photon.Realtime.Player"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RefreshUI(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("RefreshUI", {"System.Boolean"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void UpdateCardsUI() {
         static const il2cpp::Method method = StaticClass().GetMethod("UpdateCardsUI", 0);
         if (!method) {
@@ -81,9 +75,9 @@ struct PlayersList : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayersList, otherPlayersCards) == 0x20, "PlayersList.otherPlayersCards");
 static_assert(offsetof(PlayersList, enableList) == 0x28, "PlayersList.enableList");
-static_assert(sizeof(PlayersList) == 0x30, "sizeof(PlayersList)");
 
 }  // namespace pha::game

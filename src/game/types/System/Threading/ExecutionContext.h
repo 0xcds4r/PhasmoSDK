@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,253 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_IAsyncLocal__object_;
-struct System_Collections_Generic_List_IAsyncLocal_;
-struct System_Runtime_Remoting_Messaging_IllogicalCallContext;
-struct System_Runtime_Remoting_Messaging_LogicalCallContext;
-struct System_Threading_SynchronizationContext;
-
-struct alignas(8) System_Threading_ExecutionContext : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_SynchronizationContext* _syncContext;  // 0x10
-    ::pha::game::System_Threading_SynchronizationContext* _syncContextNoFlow;  // 0x18
-    ::pha::game::System_Runtime_Remoting_Messaging_LogicalCallContext* _logicalCallContext;  // 0x20
-    ::pha::game::System_Runtime_Remoting_Messaging_IllogicalCallContext* _illogicalCallContext;  // 0x28
-    int32_t _flags;  // 0x30
+#pragma pack(push, 1)
+struct System_Threading_ExecutionContext : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _syncContext;  // 0x10
+    Il2CppObject* _syncContextNoFlow;  // 0x18
+    Il2CppObject* _logicalCallContext;  // 0x20
+    Il2CppObject* _illogicalCallContext;  // 0x28
+    ::pha::game::ExecutionContext_Flags _flags;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Collections_Generic_Dictionary_IAsyncLocal__object_* _localValues;  // 0x38
-    ::pha::game::System_Collections_Generic_List_IAsyncLocal_* _localChangeNotifications;  // 0x40
+    Il2CppObject* _localValues;  // 0x38
+    Il2CppObject* _localChangeNotifications;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.ExecutionContext");
+        return klass;
+    }
+    bool get_isNewCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isNewCapture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isNewCapture(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isNewCapture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isFlowSuppressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isFlowSuppressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isFlowSuppressed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isFlowSuppressed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsPreAllocatedDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPreAllocatedDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void OnAsyncLocalContextChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAsyncLocalContextChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppObject* get_LogicalCallContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LogicalCallContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LogicalCallContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LogicalCallContext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_IllogicalCallContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IllogicalCallContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_IllogicalCallContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IllogicalCallContext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SynchronizationContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SynchronizationContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SynchronizationContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SynchronizationContext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SynchronizationContextNoFlow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SynchronizationContextNoFlow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SynchronizationContextNoFlow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SynchronizationContextNoFlow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Run(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Run(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void RunInternal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunInternal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void RunInternal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunInternal", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void EstablishCopyOnWriteScope(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EstablishCopyOnWriteScope", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void EstablishCopyOnWriteScope(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EstablishCopyOnWriteScope", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* SetExecutionContext(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetExecutionContext", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* CreateCopy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCopy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateMutableCopy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMutableCopy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* SuppressFlow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SuppressFlow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void RestoreFlow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreFlow", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool IsFlowSuppressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFlowSuppressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* Capture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Capture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* FastCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FastCapture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Capture(Il2CppObject* a0, ::pha::game::ExecutionContext_CaptureOptions a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Capture", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsDefaultFTContext(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDefaultFTContext", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_ExecutionContext) == 0x48, "sizeof(System_Threading_ExecutionContext)");
+static_assert(offsetof(System_Threading_ExecutionContext, _syncContext) == 0x10, "System_Threading_ExecutionContext._syncContext");
+static_assert(offsetof(System_Threading_ExecutionContext, _syncContextNoFlow) == 0x18, "System_Threading_ExecutionContext._syncContextNoFlow");
+static_assert(offsetof(System_Threading_ExecutionContext, _logicalCallContext) == 0x20, "System_Threading_ExecutionContext._logicalCallContext");
+static_assert(offsetof(System_Threading_ExecutionContext, _illogicalCallContext) == 0x28, "System_Threading_ExecutionContext._illogicalCallContext");
+static_assert(offsetof(System_Threading_ExecutionContext, _flags) == 0x30, "System_Threading_ExecutionContext._flags");
+static_assert(offsetof(System_Threading_ExecutionContext, _localValues) == 0x38, "System_Threading_ExecutionContext._localValues");
+static_assert(offsetof(System_Threading_ExecutionContext, _localChangeNotifications) == 0x40, "System_Threading_ExecutionContext._localChangeNotifications");
 
 }  // namespace pha::game

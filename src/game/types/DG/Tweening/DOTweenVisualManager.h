@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Core_ABSAnimationComponent;
-
-struct alignas(8) DG_Tweening_DOTweenVisualManager : ::pha::unity::MonoBehaviour {
-    int32_t preset;  // 0x20
-    int32_t onEnableBehaviour;  // 0x24
-    int32_t onDisableBehaviour;  // 0x28
-    bool _requiresRestartFromSpawnPoint;  // 0x2c
-    uint8_t _pad_0x2d[0x3];
-    ::pha::game::DG_Tweening_Core_ABSAnimationComponent* _animComponent;  // 0x30
+#pragma pack(push, 1)
+struct DG_Tweening_DOTweenVisualManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* preset;  // 0x20
+    Il2CppObject* onEnableBehaviour() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppObject* onDisableBehaviour;  // 0x28
+    bool _requiresRestartFromSpawnPoint() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    Il2CppObject* _animComponent;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.DOTweenVisualManager");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_DOTweenVisualManager) == 0x38, "sizeof(DG_Tweening_DOTweenVisualManager)");
+static_assert(offsetof(DG_Tweening_DOTweenVisualManager, preset) == 0x20, "DG_Tweening_DOTweenVisualManager.preset");
+static_assert(offsetof(DG_Tweening_DOTweenVisualManager, onDisableBehaviour) == 0x28, "DG_Tweening_DOTweenVisualManager.onDisableBehaviour");
+static_assert(offsetof(DG_Tweening_DOTweenVisualManager, _animComponent) == 0x30, "DG_Tweening_DOTweenVisualManager._animComponent");
 
 }  // namespace pha::game

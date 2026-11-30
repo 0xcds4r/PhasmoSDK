@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_LambdaExpression;
-
-struct alignas(8) System_Linq_Expressions_CoalesceConversionBinaryExpression : ::pha::game::System_Linq_Expressions_BinaryExpression {
-    ::pha::game::System_Linq_Expressions_LambdaExpression* _conversion;  // 0x20
+#pragma pack(push, 1)
+struct System_Linq_Expressions_CoalesceConversionBinaryExpression : ::pha::game::System_Linq_Expressions_BinaryExpression {
+    Il2CppObject* _conversion;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.CoalesceConversionBinaryExpression");
+        return klass;
+    }
+    Il2CppObject* GetConversion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetConversion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_CoalesceConversionBinaryExpression) == 0x28, "sizeof(System_Linq_Expressions_CoalesceConversionBinaryExpression)");
+static_assert(offsetof(System_Linq_Expressions_CoalesceConversionBinaryExpression, _conversion) == 0x20, "System_Linq_Expressions_CoalesceConversionBinaryExpression._conversion");
 
 }  // namespace pha::game

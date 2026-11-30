@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,185 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdDatumProperty;
-struct UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic;
-struct UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable;
-struct Unity_XR_CoreUtils_Bindings_BindingsGroup;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable* m_Interactable;  // 0x20
-    ::pha::unity::Collider* m_PokeCollider;  // 0x28
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdDatumProperty* m_PokeConfiguration;  // 0x30
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic* m_PokeLogic;  // 0x38
-    ::pha::game::Unity_XR_CoreUtils_Bindings_BindingsGroup* m_BindingsGroup;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Interactable;  // 0x20
+    Il2CppObject* m_PokeCollider;  // 0x28
+    Il2CppObject* m_PokeConfiguration;  // 0x30
+    Il2CppObject* m_PokeLogic;  // 0x38
+    Il2CppObject* m_SubscribedInteractable;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Filtering.XRPokeFilter");
+        return klass;
+    }
+    Il2CppObject* get_pokeInteractable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pokeInteractable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pokeInteractable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pokeInteractable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pokeCollider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pokeCollider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pokeCollider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pokeCollider", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pokeConfiguration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pokeConfiguration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pokeConfiguration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pokeConfiguration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pokeStateData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pokeStateData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_canProcess() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canProcess", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Process(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    float Process(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    void OnHoverEntered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnHoverExited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* FindPokeInteractable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindPokeInteractable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* FindPokeCollider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindPokeCollider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Setup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Subscribe(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Subscribe", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Unsubscribe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unsubscribe", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter) == 0x48, "sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter, m_Interactable) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter.m_Interactable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter, m_PokeCollider) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter.m_PokeCollider");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter, m_PokeConfiguration) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter.m_PokeConfiguration");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter, m_PokeLogic) == 0x38, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter.m_PokeLogic");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter, m_SubscribedInteractable) == 0x40, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter.m_SubscribedInteractable");
 
 }  // namespace pha::game

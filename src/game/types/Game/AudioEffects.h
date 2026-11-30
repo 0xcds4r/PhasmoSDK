@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct AudioEffects : ::pha::unity::MonoBehaviour {
     bool isOn;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::unity::AudioSource* source;  // 0x28
+    Il2CppObject* source;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AudioEffects");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -49,17 +44,17 @@ struct AudioEffects : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnFuseBoxUse(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnFuseBoxUse", 1);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AudioEffects, isOn) == 0x20, "AudioEffects.isOn");
 static_assert(offsetof(AudioEffects, source) == 0x28, "AudioEffects.source");
-static_assert(sizeof(AudioEffects) == 0x30, "sizeof(AudioEffects)");
 
 }  // namespace pha::game

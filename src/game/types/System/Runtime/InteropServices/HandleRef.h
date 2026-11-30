@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Runtime_InteropServices_HandleRef {
     Il2CppObject* _wrapper;  // 0x0
-    intptr_t _handle;  // 0x8
+    Il2CppObject* _handle;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.InteropServices.HandleRef");
+        return klass;
+    }
+    Il2CppObject* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_InteropServices_HandleRef) == 0x10, "sizeof(System_Runtime_InteropServices_HandleRef)");
+static_assert(offsetof(System_Runtime_InteropServices_HandleRef, _wrapper) == 0x0, "System_Runtime_InteropServices_HandleRef._wrapper");
+static_assert(offsetof(System_Runtime_InteropServices_HandleRef, _handle) == 0x8, "System_Runtime_InteropServices_HandleRef._handle");
 
 }  // namespace pha::game

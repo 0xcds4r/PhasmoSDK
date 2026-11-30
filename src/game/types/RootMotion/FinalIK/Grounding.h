@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_Grounding_Leg;
-struct RootMotion_FinalIK_Grounding_OnCapsuleCastDelegate;
-struct RootMotion_FinalIK_Grounding_OnRaycastDelegate;
-struct RootMotion_FinalIK_Grounding_OnSphereCastDelegate;
-struct RootMotion_FinalIK_Grounding_Pelvis;
+struct Grounding_Leg;
+struct Grounding_OnCapsuleCastDelegate;
+struct Grounding_OnRaycastDelegate;
+struct Grounding_OnSphereCastDelegate;
+struct Grounding_Pelvis;
 
-struct alignas(8) RootMotion_FinalIK_Grounding : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::LayerMask layers;  // 0x10
-    float maxStep;  // 0x14
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_Grounding : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* layers;  // 0x10
+    float maxStep() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
     float heightOffset;  // 0x18
     float footSpeed;  // 0x1c
     float footRadius;  // 0x20
@@ -53,21 +55,201 @@ struct alignas(8) RootMotion_FinalIK_Grounding : ::pha::il2cpp::Il2CppObject {
     float rootSphereCastRadius;  // 0x4c
     bool overstepFallsDown;  // 0x50
     uint8_t _pad_0x51[0x3];
-    int32_t quality;  // 0x54
-    Il2CppArray<::pha::game::RootMotion_FinalIK_Grounding_Leg*>* _legs_k__BackingField;  // 0x58
-    ::pha::game::RootMotion_FinalIK_Grounding_Pelvis* _pelvis_k__BackingField;  // 0x60
-    bool _isGrounded_k__BackingField;  // 0x68
-    uint8_t _pad_0x69[0x7];
-    ::pha::unity::Transform* _root_k__BackingField;  // 0x70
-    ::pha::unity::RaycastHit _rootHit_k__BackingField;  // 0x78
-    uint8_t _pad_0xa4[0x4];
-    ::pha::game::RootMotion_FinalIK_Grounding_OnRaycastDelegate* Raycast;  // 0xa8
-    ::pha::game::RootMotion_FinalIK_Grounding_OnCapsuleCastDelegate* CapsuleCast;  // 0xb0
-    ::pha::game::RootMotion_FinalIK_Grounding_OnSphereCastDelegate* SphereCast;  // 0xb8
+    ::pha::game::Grounding_Quality quality;  // 0x54
+    uint8_t _pad_0x58[0x50];
+    ::pha::game::Grounding_OnRaycastDelegate* Raycast;  // 0xa8
+    ::pha::game::Grounding_OnCapsuleCastDelegate* CapsuleCast;  // 0xb0
+    ::pha::game::Grounding_OnSphereCastDelegate* SphereCast;  // 0xb8
     bool initiated;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.Grounding");
+        return klass;
+    }
+    ::pha::game::Grounding_Leg* get_legs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_legs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Grounding_Leg*>(this);
+    }
+    void set_legs(::pha::game::Grounding_Leg* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_legs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Grounding_Pelvis* get_pelvis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pelvis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Grounding_Pelvis*>(this);
+    }
+    void set_pelvis(::pha::game::Grounding_Pelvis* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pelvis", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isGrounded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isGrounded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isGrounded(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isGrounded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_root() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_root", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_root(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_root", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rootHit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootHit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rootHit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rootHit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_rootGrounded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootGrounded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetRootHit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRootHit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Initiate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetLegsPlaneNormal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLegsPlaneNormal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LogWarning(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogWarning", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_up() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_up", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float GetVerticalOffset(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVerticalOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    Il2CppObject* Flatten(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flatten", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool get_useRootRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useRootRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetFootCenterOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFootCenterOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0xc1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_Grounding) == 0xc8, "sizeof(RootMotion_FinalIK_Grounding)");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, layers) == 0x10, "RootMotion_FinalIK_Grounding.layers");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, heightOffset) == 0x18, "RootMotion_FinalIK_Grounding.heightOffset");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, footSpeed) == 0x1c, "RootMotion_FinalIK_Grounding.footSpeed");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, footRadius) == 0x20, "RootMotion_FinalIK_Grounding.footRadius");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, footCenterOffset) == 0x24, "RootMotion_FinalIK_Grounding.footCenterOffset");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, prediction) == 0x28, "RootMotion_FinalIK_Grounding.prediction");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, footRotationWeight) == 0x2c, "RootMotion_FinalIK_Grounding.footRotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, footRotationSpeed) == 0x30, "RootMotion_FinalIK_Grounding.footRotationSpeed");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, maxFootRotationAngle) == 0x34, "RootMotion_FinalIK_Grounding.maxFootRotationAngle");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, rotateSolver) == 0x38, "RootMotion_FinalIK_Grounding.rotateSolver");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, pelvisSpeed) == 0x3c, "RootMotion_FinalIK_Grounding.pelvisSpeed");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, pelvisDamper) == 0x40, "RootMotion_FinalIK_Grounding.pelvisDamper");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, lowerPelvisWeight) == 0x44, "RootMotion_FinalIK_Grounding.lowerPelvisWeight");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, liftPelvisWeight) == 0x48, "RootMotion_FinalIK_Grounding.liftPelvisWeight");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, rootSphereCastRadius) == 0x4c, "RootMotion_FinalIK_Grounding.rootSphereCastRadius");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, overstepFallsDown) == 0x50, "RootMotion_FinalIK_Grounding.overstepFallsDown");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, quality) == 0x54, "RootMotion_FinalIK_Grounding.quality");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, Raycast) == 0xa8, "RootMotion_FinalIK_Grounding.Raycast");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, CapsuleCast) == 0xb0, "RootMotion_FinalIK_Grounding.CapsuleCast");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, SphereCast) == 0xb8, "RootMotion_FinalIK_Grounding.SphereCast");
+static_assert(offsetof(RootMotion_FinalIK_Grounding, initiated) == 0xc0, "RootMotion_FinalIK_Grounding.initiated");
 
 }  // namespace pha::game

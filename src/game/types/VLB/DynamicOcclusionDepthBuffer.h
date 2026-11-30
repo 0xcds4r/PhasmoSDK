@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VLB_DynamicOcclusionDepthBuffer : ::pha::game::VLB_DynamicOcclusionAbstractBase {
-    ::pha::unity::LayerMask layerMask;  // 0x70
-    bool useOcclusionCulling;  // 0x74
-    uint8_t _pad_0x75[0x3];
+#pragma pack(push, 1)
+struct VLB_DynamicOcclusionDepthBuffer : ::pha::game::VLB_DynamicOcclusionAbstractBase {
+    Il2CppObject* layerMask;  // 0x70
+    bool useOcclusionCulling() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x74, sizeof(value)); return value; }
     int32_t depthMapResolution;  // 0x78
     float fadeDistanceToSurface;  // 0x7c
-    ::pha::unity::Camera* m_DepthCamera;  // 0x80
+    Il2CppObject* m_DepthCamera;  // 0x80
     bool m_NeedToUpdateOcclusionNextFrame;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.DynamicOcclusionDepthBuffer");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetShaderKeyword() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShaderKeyword", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool HasLayerMaskIssues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasLayerMaskIssues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x89[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_DynamicOcclusionDepthBuffer) == 0x90, "sizeof(VLB_DynamicOcclusionDepthBuffer)");
+static_assert(offsetof(VLB_DynamicOcclusionDepthBuffer, layerMask) == 0x70, "VLB_DynamicOcclusionDepthBuffer.layerMask");
+static_assert(offsetof(VLB_DynamicOcclusionDepthBuffer, depthMapResolution) == 0x78, "VLB_DynamicOcclusionDepthBuffer.depthMapResolution");
+static_assert(offsetof(VLB_DynamicOcclusionDepthBuffer, fadeDistanceToSurface) == 0x7c, "VLB_DynamicOcclusionDepthBuffer.fadeDistanceToSurface");
+static_assert(offsetof(VLB_DynamicOcclusionDepthBuffer, m_DepthCamera) == 0x80, "VLB_DynamicOcclusionDepthBuffer.m_DepthCamera");
+static_assert(offsetof(VLB_DynamicOcclusionDepthBuffer, m_NeedToUpdateOcclusionNextFrame) == 0x88, "VLB_DynamicOcclusionDepthBuffer.m_NeedToUpdateOcclusionNextFrame");
 
 }  // namespace pha::game

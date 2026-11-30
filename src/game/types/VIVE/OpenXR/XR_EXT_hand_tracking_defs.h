@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/Hand/XrHandJointLocationsEXT.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_bool__XrHandJointLocationEXT___;
-struct System_Collections_Generic_List_XrHandJointLocationEXT_;
-
-struct alignas(8) VIVE_OpenXR_XR_EXT_hand_tracking_defs : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::VIVE_OpenXR_Hand_XrHandJointLocationsEXT m_JointLocations;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_bool__XrHandJointLocationEXT___* s_JointLocation;  // 0x30
-    ::pha::game::System_Collections_Generic_List_XrHandJointLocationEXT_* l_HandJointLocation;  // 0x38
+#pragma pack(push, 1)
+struct VIVE_OpenXR_XR_EXT_hand_tracking_defs : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_JointLocations;  // 0x10
+    uint8_t _pad_0x18[0x18];
+    Il2CppObject* s_JointLocation;  // 0x30
+    Il2CppObject* l_HandJointLocation;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XR_EXT_hand_tracking_defs");
+        return klass;
+    }
+    Il2CppObject* xrCreateHandTrackerEXT(Il2CppObject* a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("xrCreateHandTrackerEXT", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* xrDestroyHandTrackerEXT(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("xrDestroyHandTrackerEXT", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void InitializeHandJointLocations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeHandJointLocations", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* xrLocateHandJointsEXT(uint64_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("xrLocateHandJointsEXT", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool GetJointLocations(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJointLocations", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XR_EXT_hand_tracking_defs) == 0x40, "sizeof(VIVE_OpenXR_XR_EXT_hand_tracking_defs)");
+static_assert(offsetof(VIVE_OpenXR_XR_EXT_hand_tracking_defs, m_JointLocations) == 0x10, "VIVE_OpenXR_XR_EXT_hand_tracking_defs.m_JointLocations");
+static_assert(offsetof(VIVE_OpenXR_XR_EXT_hand_tracking_defs, s_JointLocation) == 0x30, "VIVE_OpenXR_XR_EXT_hand_tracking_defs.s_JointLocation");
+static_assert(offsetof(VIVE_OpenXR_XR_EXT_hand_tracking_defs, l_HandJointLocation) == 0x38, "VIVE_OpenXR_XR_EXT_hand_tracking_defs.l_HandJointLocation");
 
 }  // namespace pha::game

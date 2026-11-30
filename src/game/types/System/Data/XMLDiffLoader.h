@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Data_DataSet;
-struct System_Data_DataTable;
-
-struct alignas(8) System_Data_XMLDiffLoader : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_ArrayList* _tables;  // 0x10
-    ::pha::game::System_Data_DataSet* _dataSet;  // 0x18
-    ::pha::game::System_Data_DataTable* _dataTable;  // 0x20
+#pragma pack(push, 1)
+struct System_Data_XMLDiffLoader : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _tables;  // 0x10
+    Il2CppObject* _dataSet;  // 0x18
+    Il2CppObject* _dataTable;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.XMLDiffLoader");
+        return klass;
+    }
+    void CreateTablesHierarchy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTablesHierarchy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetTable(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t ReadOldRowData(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadOldRowData", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    void SkipWhitespaces(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipWhitespaces", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_XMLDiffLoader) == 0x28, "sizeof(System_Data_XMLDiffLoader)");
+static_assert(offsetof(System_Data_XMLDiffLoader, _tables) == 0x10, "System_Data_XMLDiffLoader._tables");
+static_assert(offsetof(System_Data_XMLDiffLoader, _dataSet) == 0x18, "System_Data_XMLDiffLoader._dataSet");
+static_assert(offsetof(System_Data_XMLDiffLoader, _dataTable) == 0x20, "System_Data_XMLDiffLoader._dataTable");
 
 }  // namespace pha::game

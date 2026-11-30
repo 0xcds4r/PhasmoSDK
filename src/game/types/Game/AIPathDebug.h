@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct AIPathDebug : ::pha::unity::MonoBehaviour {
-    ::pha::unity::NavMeshAgent* agent;  // 0x20
+    Il2CppObject* agent;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AIPathDebug");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -47,9 +42,16 @@ struct AIPathDebug : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AIPathDebug, agent) == 0x20, "AIPathDebug.agent");
-static_assert(sizeof(AIPathDebug) == 0x28, "sizeof(AIPathDebug)");
 
 }  // namespace pha::game

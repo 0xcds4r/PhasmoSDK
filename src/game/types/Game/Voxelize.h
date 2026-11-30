@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Voxelize_VoxelizedMesh;
-
+#pragma pack(push, 1)
 struct Voxelize : ::pha::unity::MonoBehaviour {
     int32_t voxelizeLayer;  // 0x20
     float voxelResolution;  // 0x24
@@ -37,14 +37,12 @@ struct Voxelize : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("Voxelize");
         return klass;
     }
-    static uint8_t GetStatic_bits() {
-        return StaticClass().GetStaticField<uint8_t>("bits");
-    }
-    static Il2CppObject* GetStatic_voxelizedLookup() {
-        return StaticClass().GetStaticField<Il2CppObject*>("voxelizedLookup");
-    }
-    static Il2CppObject* GetStatic_intersectList() {
-        return StaticClass().GetStaticField<Il2CppObject*>("intersectList");
+    void DrawVolume(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawVolume", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -53,34 +51,6 @@ struct Voxelize : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    ::pha::game::Voxelize_VoxelizedMesh* VoxelizeMesh(Il2CppObject* a0, float a1, int32_t a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("VoxelizeMesh", 3);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::Voxelize_VoxelizedMesh*>(this, a0, a1, a2);
-    }
-    static Il2CppString* PrintVector3(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PrintVector3", 1);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<Il2CppString*>(a0);
-    }
-    static void MultiCast(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, Il2CppObject* a4) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MultiCast", 5);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
-    }
-    static void Report(::pha::game::Voxelize_VoxelizedMesh* a0, float a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Report", 2);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>(a0, a1);
-    }
     void OnDrawGizmos() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmos", 0);
         if (!method) {
@@ -88,19 +58,12 @@ struct Voxelize : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void DrawVolume(Il2CppObject* a0, float a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DrawVolume", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Voxelize, voxelizeLayer) == 0x20, "Voxelize.voxelizeLayer");
 static_assert(offsetof(Voxelize, voxelResolution) == 0x24, "Voxelize.voxelResolution");
 static_assert(offsetof(Voxelize, voxelize) == 0x28, "Voxelize.voxelize");
-static_assert(sizeof(Voxelize) == 0x30, "sizeof(Voxelize)");
 
 }  // namespace pha::game

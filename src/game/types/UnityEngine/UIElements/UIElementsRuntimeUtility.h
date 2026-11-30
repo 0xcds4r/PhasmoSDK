@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,262 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UIElementsRuntimeUtility : ::pha::il2cpp::Il2CppObject {
-};
+struct UIElementsRuntimeUtility_CreateRuntimePanelDelegate;
 
-static_assert(sizeof(UnityEngine_UIElements_UIElementsRuntimeUtility) == 0x10, "sizeof(UnityEngine_UIElements_UIElementsRuntimeUtility)");
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIElementsRuntimeUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIElementsRuntimeUtility");
+        return klass;
+    }
+    static void add_onCreatePanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onCreatePanel", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onCreatePanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onCreatePanel", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* CreateEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FindOrCreateRuntimePanel(Il2CppObject* a0, ::pha::game::UIElementsRuntimeUtility_CreateRuntimePanelDelegate* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindOrCreateRuntimePanel", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void DisposeRuntimePanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeRuntimePanel", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterCachedPanelInternal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCachedPanelInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RemoveCachedPanelInternal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCachedPanelInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RenderOffscreenPanels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderOffscreenPanels", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void RepaintPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RepaintPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RenderPanel(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderPanel", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BeginRenderOverlays(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRenderOverlays", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RenderOverlaysBeforePriority(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderOverlaysBeforePriority", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EndRenderOverlays(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRenderOverlays", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RepaintPanels(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RepaintPanels", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_activeEventSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeEventSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_activeEventSystem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activeEventSystem", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_useDefaultEventSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useDefaultEventSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void RegisterEventSystem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterEventSystem", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UnregisterEventSystem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterEventSystem", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_defaultEventSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultEventSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void UpdatePanels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePanels", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void MarkPotentiallyEmpty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkPotentiallyEmpty", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RemoveUnusedPanels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveUnusedPanels", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void RegisterPlayerloopCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterPlayerloopCallback", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void UnregisterPlayerloopCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterPlayerloopCallback", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SetPanelOrderingDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPanelOrderingDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* GetSortedPlayerPanels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortedPlayerPanels", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void SortPanels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortPanels", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* MultiDisplayBottomLeftToPanelPosition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MultiDisplayBottomLeftToPanelPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* MultiDisplayToLocalScreenPosition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MultiDisplayToLocalScreenPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ScreenBottomLeftToPanelPosition(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScreenBottomLeftToPanelPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ScreenBottomLeftToPanelDelta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScreenBottomLeftToPanelDelta", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FlipY(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlipY", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* FlipDeltaY(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlipDeltaY", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static float GetRuntimeDisplayHeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRuntimeDisplayHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

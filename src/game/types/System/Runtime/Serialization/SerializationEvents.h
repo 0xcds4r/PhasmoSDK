@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_MethodInfo_;
-
-struct alignas(8) System_Runtime_Serialization_SerializationEvents : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_MethodInfo_* _onSerializingMethods;  // 0x10
-    ::pha::game::System_Collections_Generic_List_MethodInfo_* _onSerializedMethods;  // 0x18
-    ::pha::game::System_Collections_Generic_List_MethodInfo_* _onDeserializingMethods;  // 0x20
-    ::pha::game::System_Collections_Generic_List_MethodInfo_* _onDeserializedMethods;  // 0x28
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_SerializationEvents : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _onSerializingMethods;  // 0x10
+    Il2CppObject* _onSerializedMethods;  // 0x18
+    Il2CppObject* _onDeserializingMethods;  // 0x20
+    Il2CppObject* _onDeserializedMethods;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.SerializationEvents");
+        return klass;
+    }
+    Il2CppObject* GetMethodsWithAttribute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodsWithAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool get_HasOnSerializingEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasOnSerializingEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InvokeOnSerializing(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnSerializing", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InvokeOnDeserializing(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnDeserializing", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InvokeOnDeserialized(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnDeserialized", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* AddOnSerialized(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOnSerialized", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* AddOnDeserialized(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOnDeserialized", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static void InvokeOnDelegate(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnDelegate", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* AddOnDelegate(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOnDelegate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_SerializationEvents) == 0x30, "sizeof(System_Runtime_Serialization_SerializationEvents)");
+static_assert(offsetof(System_Runtime_Serialization_SerializationEvents, _onSerializingMethods) == 0x10, "System_Runtime_Serialization_SerializationEvents._onSerializingMethods");
+static_assert(offsetof(System_Runtime_Serialization_SerializationEvents, _onSerializedMethods) == 0x18, "System_Runtime_Serialization_SerializationEvents._onSerializedMethods");
+static_assert(offsetof(System_Runtime_Serialization_SerializationEvents, _onDeserializingMethods) == 0x20, "System_Runtime_Serialization_SerializationEvents._onDeserializingMethods");
+static_assert(offsetof(System_Runtime_Serialization_SerializationEvents, _onDeserializedMethods) == 0x28, "System_Runtime_Serialization_SerializationEvents._onDeserializedMethods");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Windows_Speech_DictationRecognizer_DictationCompletedDelegate;
-struct UnityEngine_Windows_Speech_DictationRecognizer_DictationErrorHandler;
-struct UnityEngine_Windows_Speech_DictationRecognizer_DictationHypothesisDelegate;
-struct UnityEngine_Windows_Speech_DictationRecognizer_DictationResultDelegate;
+struct DictationRecognizer_DictationCompletedDelegate;
+struct DictationRecognizer_DictationErrorHandler;
+struct DictationRecognizer_DictationHypothesisDelegate;
+struct DictationRecognizer_DictationResultDelegate;
 
-struct alignas(8) UnityEngine_Windows_Speech_DictationRecognizer : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Recognizer;  // 0x10
-    ::pha::game::UnityEngine_Windows_Speech_DictationRecognizer_DictationHypothesisDelegate* DictationHypothesis;  // 0x18
-    ::pha::game::UnityEngine_Windows_Speech_DictationRecognizer_DictationResultDelegate* DictationResult;  // 0x20
-    ::pha::game::UnityEngine_Windows_Speech_DictationRecognizer_DictationCompletedDelegate* DictationComplete;  // 0x28
-    ::pha::game::UnityEngine_Windows_Speech_DictationRecognizer_DictationErrorHandler* DictationError;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_Windows_Speech_DictationRecognizer : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Recognizer;  // 0x10
+    ::pha::game::DictationRecognizer_DictationHypothesisDelegate* DictationHypothesis;  // 0x18
+    ::pha::game::DictationRecognizer_DictationResultDelegate* DictationResult;  // 0x20
+    ::pha::game::DictationRecognizer_DictationCompletedDelegate* DictationComplete;  // 0x28
+    ::pha::game::DictationRecognizer_DictationErrorHandler* DictationError;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Windows.Speech.DictationRecognizer");
+        return klass;
+    }
+    void DictationRecognizer_InvokeHypothesisGeneratedEvent(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DictationRecognizer_InvokeHypothesisGeneratedEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DictationRecognizer_InvokeResultGeneratedEvent(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DictationRecognizer_InvokeResultGeneratedEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void DictationRecognizer_InvokeCompletedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DictationRecognizer_InvokeCompletedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DictationRecognizer_InvokeErrorEvent(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DictationRecognizer_InvokeErrorEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Windows_Speech_DictationRecognizer) == 0x38, "sizeof(UnityEngine_Windows_Speech_DictationRecognizer)");
+static_assert(offsetof(UnityEngine_Windows_Speech_DictationRecognizer, m_Recognizer) == 0x10, "UnityEngine_Windows_Speech_DictationRecognizer.m_Recognizer");
+static_assert(offsetof(UnityEngine_Windows_Speech_DictationRecognizer, DictationHypothesis) == 0x18, "UnityEngine_Windows_Speech_DictationRecognizer.DictationHypothesis");
+static_assert(offsetof(UnityEngine_Windows_Speech_DictationRecognizer, DictationResult) == 0x20, "UnityEngine_Windows_Speech_DictationRecognizer.DictationResult");
+static_assert(offsetof(UnityEngine_Windows_Speech_DictationRecognizer, DictationComplete) == 0x28, "UnityEngine_Windows_Speech_DictationRecognizer.DictationComplete");
+static_assert(offsetof(UnityEngine_Windows_Speech_DictationRecognizer, DictationError) == 0x30, "UnityEngine_Windows_Speech_DictationRecognizer.DictationError");
 
 }  // namespace pha::game

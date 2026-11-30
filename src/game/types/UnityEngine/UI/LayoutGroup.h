@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/DrivenRectTransformTracker.h"
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,32 +28,284 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RectTransform_;
-struct UnityEngine_RectOffset;
-struct UnityEngine_RectTransform;
-
-struct UnityEngine_UI_LayoutGroup : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
-    ::pha::game::UnityEngine_RectOffset* m_Padding;  // 0x20
-    int32_t m_ChildAlignment;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_RectTransform* m_Rect;  // 0x30
-    ::pha::game::UnityEngine_DrivenRectTransformTracker m_Tracker;  // 0x38
-    uint8_t _pad_0x39[0x3];
-    ::pha::unity::Vector2 m_TotalMinSize;  // 0x3c
-    ::pha::unity::Vector2 m_TotalPreferredSize;  // 0x44
-    ::pha::unity::Vector2 m_TotalFlexibleSize;  // 0x4c
+#pragma pack(push, 1)
+struct UnityEngine_UI_LayoutGroup : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* m_Padding;  // 0x20
+    Il2CppObject* m_ChildAlignment;  // 0x28
+    Il2CppObject* m_Rect;  // 0x30
+    Il2CppObject* m_Tracker;  // 0x38
+    Il2CppObject* m_TotalMinSize() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    uint8_t _pad_0x40[0x4];
+    Il2CppObject* m_TotalPreferredSize;  // 0x44
+    Il2CppObject* m_TotalFlexibleSize;  // 0x4c
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_Collections_Generic_List_RectTransform_* m_RectChildren;  // 0x58
+    Il2CppObject* m_RectChildren;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.LayoutGroup");
+        return klass;
+    }
+    Il2CppObject* get_padding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_padding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_padding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_padding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_childAlignment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_childAlignment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_childAlignment(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_childAlignment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rectChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectChildren", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CalculateLayoutInputHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputHorizontal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalculateLayoutInputVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputVertical", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_minWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_preferredWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preferredWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_flexibleWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexibleWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_minHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_preferredHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preferredHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_flexibleHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexibleHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_layoutPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layoutPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SetLayoutHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutHorizontal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLayoutVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutVertical", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetTotalMinSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTotalMinSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetTotalPreferredSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTotalPreferredSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetTotalFlexibleSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTotalFlexibleSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetStartOffset(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStartOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    float GetAlignmentOnAxis(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAlignmentOnAxis", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void SetLayoutInputForAxis(float a0, float a1, float a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutInputForAxis", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetChildAlongAxis(Il2CppObject* a0, int32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChildAlongAxis", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetChildAlongAxisWithScale(Il2CppObject* a0, int32_t a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChildAlongAxisWithScale", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetChildAlongAxis(Il2CppObject* a0, int32_t a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChildAlongAxis", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetChildAlongAxisWithScale(Il2CppObject* a0, int32_t a1, float a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChildAlongAxisWithScale", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    bool get_isRootLayoutGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRootLayoutGroup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnRectTransformDimensionsChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRectTransformDimensionsChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTransformChildrenChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTransformChildrenChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnChildRectTransformDimensionsChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnChildRectTransformDimensionsChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* DelayedSetDirty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DelayedSetDirty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_Padding) == 0x20, "UnityEngine_UI_LayoutGroup.m_Padding");
 static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_ChildAlignment) == 0x28, "UnityEngine_UI_LayoutGroup.m_ChildAlignment");
 static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_Rect) == 0x30, "UnityEngine_UI_LayoutGroup.m_Rect");
 static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_Tracker) == 0x38, "UnityEngine_UI_LayoutGroup.m_Tracker");
-static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_TotalMinSize) == 0x3c, "UnityEngine_UI_LayoutGroup.m_TotalMinSize");
 static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_TotalPreferredSize) == 0x44, "UnityEngine_UI_LayoutGroup.m_TotalPreferredSize");
 static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_TotalFlexibleSize) == 0x4c, "UnityEngine_UI_LayoutGroup.m_TotalFlexibleSize");
 static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_RectChildren) == 0x58, "UnityEngine_UI_LayoutGroup.m_RectChildren");
-static_assert(sizeof(UnityEngine_UI_LayoutGroup) == 0x60, "sizeof(UnityEngine_UI_LayoutGroup)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Signals_SignalReceiver;
-struct Doozy_Runtime_UIManager_Components_UISelectable;
-
-struct alignas(8) Doozy_Runtime_UIManager_UIBehaviour : ::pha::game::Doozy_Runtime_Mody_ModyEvent {
-    int32_t BehaviourName;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::Doozy_Runtime_Signals_SignalReceiver* Receiver;  // 0x30
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_UIBehaviour : ::pha::game::Doozy_Runtime_Mody_ModyEvent {
+    Il2CppObject* BehaviourName;  // 0x28
+    Il2CppObject* Receiver;  // 0x30
     float Cooldown;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::Doozy_Runtime_UIManager_Components_UISelectable* Selectable;  // 0x40
+    Il2CppObject* Selectable;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.UIBehaviour");
+        return klass;
+    }
+    ::pha::game::UIBehaviour_u__d20__d38__d2e__d21__d22__d2b__d31__d2b__d29_ get_behaviourName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_behaviourName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UIBehaviour_u__d20__d38__d2e__d21__d22__d2b__d31__d2b__d29_>(this);
+    }
+    Il2CppObject* get_receiver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_receiver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_selectable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_cooldown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cooldown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_UIBehaviour) == 0x48, "sizeof(Doozy_Runtime_UIManager_UIBehaviour)");
+static_assert(offsetof(Doozy_Runtime_UIManager_UIBehaviour, BehaviourName) == 0x28, "Doozy_Runtime_UIManager_UIBehaviour.BehaviourName");
+static_assert(offsetof(Doozy_Runtime_UIManager_UIBehaviour, Receiver) == 0x30, "Doozy_Runtime_UIManager_UIBehaviour.Receiver");
+static_assert(offsetof(Doozy_Runtime_UIManager_UIBehaviour, Cooldown) == 0x38, "Doozy_Runtime_UIManager_UIBehaviour.Cooldown");
+static_assert(offsetof(Doozy_Runtime_UIManager_UIBehaviour, Selectable) == 0x40, "Doozy_Runtime_UIManager_UIBehaviour.Selectable");
 
 }  // namespace pha::game

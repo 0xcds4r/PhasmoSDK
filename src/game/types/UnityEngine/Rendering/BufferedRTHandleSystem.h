@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,133 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__RTHandle___;
-struct UnityEngine_Rendering_RTHandleSystem;
-
-struct alignas(8) UnityEngine_Rendering_BufferedRTHandleSystem : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_int__RTHandle___* m_RTHandles;  // 0x10
-    ::pha::game::UnityEngine_Rendering_RTHandleSystem* m_RTHandleSystem;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_BufferedRTHandleSystem : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_RTHandles;  // 0x10
+    Il2CppObject* m_RTHandleSystem;  // 0x18
     bool m_DisposedValue;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BufferedRTHandleSystem");
+        return klass;
+    }
+    int32_t get_maxWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_maxHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_rtHandleProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rtHandleProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetFrameRT(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFrameRT", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void ClearBuffers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearBuffers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AllocBuffer(int32_t a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocBuffer", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AllocBuffer(int32_t a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5, int32_t a6, float a7, Il2CppString* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocBuffer", 9);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    void ReleaseBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SwapAndSetReferenceSize(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwapAndSetReferenceSize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ResetReferenceSize(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetReferenceSize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t GetNumFramesAllocated(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNumFramesAllocated", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* CalculateRatioAgainstMaxSize(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateRatioAgainstMaxSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Swap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Swap", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReleaseAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BufferedRTHandleSystem) == 0x28, "sizeof(UnityEngine_Rendering_BufferedRTHandleSystem)");
+static_assert(offsetof(UnityEngine_Rendering_BufferedRTHandleSystem, m_RTHandles) == 0x10, "UnityEngine_Rendering_BufferedRTHandleSystem.m_RTHandles");
+static_assert(offsetof(UnityEngine_Rendering_BufferedRTHandleSystem, m_RTHandleSystem) == 0x18, "UnityEngine_Rendering_BufferedRTHandleSystem.m_RTHandleSystem");
+static_assert(offsetof(UnityEngine_Rendering_BufferedRTHandleSystem, m_DisposedValue) == 0x20, "UnityEngine_Rendering_BufferedRTHandleSystem.m_DisposedValue");
 
 }  // namespace pha::game

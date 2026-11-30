@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Diagnostics_DefaultTraceListener : ::pha::game::System_Diagnostics_TraceListener {
-    ::pha::il2cpp::Il2CppString* logFileName;  // 0x30
+#pragma pack(push, 1)
+struct System_Diagnostics_DefaultTraceListener : ::pha::game::System_Diagnostics_TraceListener {
+    Il2CppString* logFileName;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Diagnostics.DefaultTraceListener");
+        return klass;
+    }
+    static Il2CppString* GetPrefix(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrefix", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    Il2CppString* get_LogFileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LogFileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static void WriteWindowsDebugString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteWindowsDebugString", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void WriteDebugString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDebugString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteMonoTrace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteMonoTrace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WritePrefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePrefix", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteImpl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteImpl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteLogFile(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLogFile", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Write(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteLine(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Diagnostics_DefaultTraceListener) == 0x38, "sizeof(System_Diagnostics_DefaultTraceListener)");
+static_assert(offsetof(System_Diagnostics_DefaultTraceListener, logFileName) == 0x30, "System_Diagnostics_DefaultTraceListener.logFileName");
 
 }  // namespace pha::game

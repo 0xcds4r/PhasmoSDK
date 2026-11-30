@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-
-struct alignas(8) UnityEngine_UI_Image : ::pha::game::UnityEngine_UI_MaskableGraphic {
-    ::pha::game::UnityEngine_Sprite* m_Sprite;  // 0xe0
-    ::pha::game::UnityEngine_Sprite* m_OverrideSprite;  // 0xe8
-    int32_t m_Type;  // 0xf0
+#pragma pack(push, 1)
+struct UnityEngine_UI_Image : ::pha::game::UnityEngine_UI_MaskableGraphic {
+    Il2CppObject* m_Sprite;  // 0xe0
+    Il2CppObject* m_OverrideSprite;  // 0xe8
+    ::pha::game::Image_Type m_Type;  // 0xf0
     bool m_PreserveAspect;  // 0xf4
     bool m_FillCenter;  // 0xf5
     uint8_t _pad_0xf6[0x2];
-    int32_t m_FillMethod;  // 0xf8
+    ::pha::game::Image_FillMethod m_FillMethod;  // 0xf8
     float m_FillAmount;  // 0xfc
     bool m_FillClockwise;  // 0x100
     uint8_t _pad_0x101[0x3];
@@ -49,8 +49,523 @@ struct alignas(8) UnityEngine_UI_Image : ::pha::game::UnityEngine_UI_MaskableGra
     uint8_t _pad_0x10e[0x2];
     float m_PixelsPerUnitMultiplier;  // 0x110
     float m_CachedReferencePixelsPerUnit;  // 0x114
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.Image");
+        return klass;
+    }
+    Il2CppObject* get_sprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DisableSpriteOptimizations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableSpriteOptimizations", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_overrideSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overrideSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_overrideSprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideSprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_activeSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::Image_Type get_type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Image_Type>(this);
+    }
+    void set_type(::pha::game::Image_Type a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_type", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_preserveAspect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preserveAspect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_preserveAspect(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_preserveAspect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_fillCenter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fillCenter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_fillCenter(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fillCenter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Image_FillMethod get_fillMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fillMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Image_FillMethod>(this);
+    }
+    void set_fillMethod(::pha::game::Image_FillMethod a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fillMethod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fillAmount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fillAmount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fillAmount(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fillAmount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_fillClockwise() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fillClockwise", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_fillClockwise(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fillClockwise", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_fillOrigin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fillOrigin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_fillOrigin(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fillOrigin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_eventAlphaThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventAlphaThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_eventAlphaThreshold(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_eventAlphaThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_alphaHitTestMinimumThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alphaHitTestMinimumThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_alphaHitTestMinimumThreshold(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_alphaHitTestMinimumThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useSpriteMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useSpriteMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useSpriteMesh(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useSpriteMesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_defaultETC1GraphicMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultETC1GraphicMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_mainTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_hasBorder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasBorder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_pixelsPerUnitMultiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pixelsPerUnitMultiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_pixelsPerUnitMultiplier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pixelsPerUnitMultiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_pixelsPerUnit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pixelsPerUnit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_multipliedPixelsPerUnit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multipliedPixelsPerUnit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_material() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_material", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_material(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_material", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnBeforeSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAfterDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PreserveSpriteAspectRatio(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreserveSpriteAspectRatio", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetDrawingDimensions(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDrawingDimensions", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetNativeSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNativeSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPopulateMesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPopulateMesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TrackSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrackSprite", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMaterial", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCanvasHierarchyChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCanvasHierarchyChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GenerateSimpleSprite(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateSimpleSprite", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GenerateSprite(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateSprite", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GenerateSlicedSprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateSlicedSprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GenerateTiledSprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateTiledSprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void AddQuad(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddQuad", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void AddQuad(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddQuad", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* GetAdjustedBorders(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAdjustedBorders", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void GenerateFilledSprite(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateFilledSprite", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static bool RadialCut(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RadialCut", {"UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single", "System.Boolean", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static void RadialCut(Il2CppObject* a0, float a1, float a2, bool a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RadialCut", {"UnityEngine.Vector3", "System.Single", "System.Single", "System.Boolean", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    void CalculateLayoutInputHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputHorizontal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalculateLayoutInputVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateLayoutInputVertical", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_minWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_preferredWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preferredWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_flexibleWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexibleWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_minHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_preferredHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preferredHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_flexibleHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexibleHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    int32_t get_layoutPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layoutPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool IsRaycastLocationValid(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRaycastLocationValid", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* MapCoordinate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MapCoordinate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static void RebuildImage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RebuildImage", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void TrackImage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrackImage", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UnTrackImage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnTrackImage", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_Image) == 0x118, "sizeof(UnityEngine_UI_Image)");
+static_assert(offsetof(UnityEngine_UI_Image, m_Sprite) == 0xe0, "UnityEngine_UI_Image.m_Sprite");
+static_assert(offsetof(UnityEngine_UI_Image, m_OverrideSprite) == 0xe8, "UnityEngine_UI_Image.m_OverrideSprite");
+static_assert(offsetof(UnityEngine_UI_Image, m_Type) == 0xf0, "UnityEngine_UI_Image.m_Type");
+static_assert(offsetof(UnityEngine_UI_Image, m_PreserveAspect) == 0xf4, "UnityEngine_UI_Image.m_PreserveAspect");
+static_assert(offsetof(UnityEngine_UI_Image, m_FillCenter) == 0xf5, "UnityEngine_UI_Image.m_FillCenter");
+static_assert(offsetof(UnityEngine_UI_Image, m_FillMethod) == 0xf8, "UnityEngine_UI_Image.m_FillMethod");
+static_assert(offsetof(UnityEngine_UI_Image, m_FillAmount) == 0xfc, "UnityEngine_UI_Image.m_FillAmount");
+static_assert(offsetof(UnityEngine_UI_Image, m_FillClockwise) == 0x100, "UnityEngine_UI_Image.m_FillClockwise");
+static_assert(offsetof(UnityEngine_UI_Image, m_FillOrigin) == 0x104, "UnityEngine_UI_Image.m_FillOrigin");
+static_assert(offsetof(UnityEngine_UI_Image, m_AlphaHitTestMinimumThreshold) == 0x108, "UnityEngine_UI_Image.m_AlphaHitTestMinimumThreshold");
+static_assert(offsetof(UnityEngine_UI_Image, m_Tracked) == 0x10c, "UnityEngine_UI_Image.m_Tracked");
+static_assert(offsetof(UnityEngine_UI_Image, m_UseSpriteMesh) == 0x10d, "UnityEngine_UI_Image.m_UseSpriteMesh");
+static_assert(offsetof(UnityEngine_UI_Image, m_PixelsPerUnitMultiplier) == 0x110, "UnityEngine_UI_Image.m_PixelsPerUnitMultiplier");
+static_assert(offsetof(UnityEngine_UI_Image, m_CachedReferencePixelsPerUnit) == 0x114, "UnityEngine_UI_Image.m_CachedReferencePixelsPerUnit");
 
 }  // namespace pha::game

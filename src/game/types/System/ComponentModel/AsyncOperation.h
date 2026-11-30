@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_SynchronizationContext;
-
-struct alignas(8) System_ComponentModel_AsyncOperation : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_SynchronizationContext* _syncContext;  // 0x10
+#pragma pack(push, 1)
+struct System_ComponentModel_AsyncOperation : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _syncContext;  // 0x10
     Il2CppObject* _userSuppliedState;  // 0x18
     bool _alreadyCompleted;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.AsyncOperation");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_UserSuppliedState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserSuppliedState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SynchronizationContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SynchronizationContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Post(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Post", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PostOperationCompleted(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostOperationCompleted", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OperationCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OperationCompleted", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PostCore(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostCore", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OperationCompletedCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OperationCompletedCore", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void VerifyNotCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyNotCompleted", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void VerifyDelegateNotNull(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyDelegateNotNull", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* CreateOperation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateOperation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_AsyncOperation) == 0x28, "sizeof(System_ComponentModel_AsyncOperation)");
+static_assert(offsetof(System_ComponentModel_AsyncOperation, _syncContext) == 0x10, "System_ComponentModel_AsyncOperation._syncContext");
+static_assert(offsetof(System_ComponentModel_AsyncOperation, _userSuppliedState) == 0x18, "System_ComponentModel_AsyncOperation._userSuppliedState");
+static_assert(offsetof(System_ComponentModel_AsyncOperation, _alreadyCompleted) == 0x20, "System_ComponentModel_AsyncOperation._alreadyCompleted");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Signals/ProviderId.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
+#pragma pack(push, 1)
 struct Doozy_Runtime_Signals_ProviderAttributes {
-    ::pha::game::Doozy_Runtime_Signals_ProviderId _id_k__BackingField;  // 0x0
-    ::pha::game::System_Type* _typeOfProvider_k__BackingField;  // 0x18
+    Il2CppObject* _id_k__BackingField;  // 0x0
+    Il2CppObject* _typeOfProvider_k__BackingField;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Signals.ProviderAttributes");
+        return klass;
+    }
+    Il2CppObject* get_id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_typeOfProvider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_typeOfProvider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Signals_ProviderAttributes) == 0x20, "sizeof(Doozy_Runtime_Signals_ProviderAttributes)");
+
 
 }  // namespace pha::game

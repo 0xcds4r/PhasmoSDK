@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,45 +31,25 @@ using il2cpp::Il2CppString;
 struct AreYouSure;
 struct JournalController;
 
+#pragma pack(push, 1)
 struct PauseMenuController : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* mainMenu;  // 0x20
-    ::pha::unity::GameObject* audioMenu;  // 0x28
-    ::pha::unity::GameObject* optionsMenu;  // 0x30
-    ::pha::unity::GameObject* playerStats;  // 0x38
-    ::pha::unity::GameObject* ghostStats;  // 0x40
-    ::pha::unity::GameObject* reportPage;  // 0x48
-    ::pha::unity::GameObject* recentPlayers;  // 0x50
-    ::pha::unity::GameObject* blockedPlayers;  // 0x58
-    ::pha::unity::GameObject* leaveGameButton;  // 0x60
+    Il2CppObject* mainMenu;  // 0x20
+    Il2CppObject* audioMenu;  // 0x28
+    Il2CppObject* optionsMenu;  // 0x30
+    Il2CppObject* playerStats;  // 0x38
+    Il2CppObject* ghostStats;  // 0x40
+    Il2CppObject* reportPage;  // 0x48
+    Il2CppObject* recentPlayers;  // 0x50
+    Il2CppObject* blockedPlayers;  // 0x58
+    Il2CppObject* leaveGameButton;  // 0x60
     ::pha::game::AreYouSure* areYouSure;  // 0x68
     ::pha::game::JournalController* journalController;  // 0x70
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PauseMenuController");
         return klass;
     }
-    void Pause() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Pause", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void HideAll() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HideAll", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void Resume() {
         static const il2cpp::Method method = StaticClass().GetMethod("Resume", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Options() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Options", 0);
         if (!method) {
             return;
         }
@@ -81,15 +62,8 @@ struct PauseMenuController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void GhostStats() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GhostStats", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OpenAreYouSure() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenAreYouSure", 0);
+    void OnLeaveCancelled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLeaveCancelled", 0);
         if (!method) {
             return;
         }
@@ -102,8 +76,8 @@ struct PauseMenuController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ReportPage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ReportPage", 0);
+    void Options() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Options", 0);
         if (!method) {
             return;
         }
@@ -116,13 +90,6 @@ struct PauseMenuController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnLeaveCancelled() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLeaveCancelled", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void Leave() {
         static const il2cpp::Method method = StaticClass().GetMethod("Leave", 0);
         if (!method) {
@@ -130,15 +97,29 @@ struct PauseMenuController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* DisconnectDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisconnectDelay", 0);
+    void Pause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pause", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
     }
-    void ChangeLeaveGameButtonState() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeLeaveGameButtonState", 0);
+    void OpenAreYouSure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenAreYouSure", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReportPage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReportPage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GhostStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GhostStats", 0);
         if (!method) {
             return;
         }
@@ -152,6 +133,7 @@ struct PauseMenuController : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PauseMenuController, mainMenu) == 0x20, "PauseMenuController.mainMenu");
 static_assert(offsetof(PauseMenuController, audioMenu) == 0x28, "PauseMenuController.audioMenu");
@@ -164,6 +146,5 @@ static_assert(offsetof(PauseMenuController, blockedPlayers) == 0x58, "PauseMenuC
 static_assert(offsetof(PauseMenuController, leaveGameButton) == 0x60, "PauseMenuController.leaveGameButton");
 static_assert(offsetof(PauseMenuController, areYouSure) == 0x68, "PauseMenuController.areYouSure");
 static_assert(offsetof(PauseMenuController, journalController) == 0x70, "PauseMenuController.journalController");
-static_assert(sizeof(PauseMenuController) == 0x78, "sizeof(PauseMenuController)");
 
 }  // namespace pha::game

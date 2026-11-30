@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_RenderingLayerUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_RenderingLayerUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.RenderingLayerUtils");
+        return klass;
+    }
+    static void CombineRendererEvents(bool a0, int32_t a1, ::pha::game::RenderingLayerUtils_Event a2, ::pha::game::RenderingLayerUtils_Event a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineRendererEvents", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static bool RequireRenderingLayers(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, ::pha::game::RenderingLayerUtils_Event a3, ::pha::game::RenderingLayerUtils_MaskSize a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequireRenderingLayers", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool RequireRenderingLayers(Il2CppObject* a0, ::pha::game::RenderingMode a1, bool a2, int32_t a3, ::pha::game::RenderingLayerUtils_Event a4, ::pha::game::RenderingLayerUtils_MaskSize a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequireRenderingLayers", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* GetFormat(::pha::game::RenderingLayerUtils_MaskSize a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint32_t ToValidRenderingLayers(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToValidRenderingLayers", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static ::pha::game::RenderingLayerUtils_MaskSize GetMaskSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaskSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::RenderingLayerUtils_MaskSize>(a0);
+    }
+    static int32_t GetBits(::pha::game::RenderingLayerUtils_MaskSize a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBits", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static ::pha::game::RenderingLayerUtils_Event Combine(::pha::game::RenderingLayerUtils_Event a0, ::pha::game::RenderingLayerUtils_Event a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Combine", {"RenderingLayerUtils.Event", "RenderingLayerUtils.Event"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::RenderingLayerUtils_Event>(a0, a1);
+    }
+    static ::pha::game::RenderingLayerUtils_MaskSize Combine(::pha::game::RenderingLayerUtils_MaskSize a0, ::pha::game::RenderingLayerUtils_MaskSize a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Combine", {"RenderingLayerUtils.MaskSize", "RenderingLayerUtils.MaskSize"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::RenderingLayerUtils_MaskSize>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_RenderingLayerUtils) == 0x10, "sizeof(UnityEngine_Rendering_Universal_RenderingLayerUtils)");
+
 
 }  // namespace pha::game

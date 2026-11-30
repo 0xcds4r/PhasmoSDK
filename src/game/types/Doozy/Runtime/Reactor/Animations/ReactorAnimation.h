@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,125 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-
-struct alignas(8) Doozy_Runtime_Reactor_Animations_ReactorAnimation : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Events_UnityEvent* OnPlayCallback;  // 0x10
-    ::pha::game::UnityEngine_Events_UnityEvent* OnStopCallback;  // 0x18
-    ::pha::game::UnityEngine_Events_UnityEvent* OnFinishCallback;  // 0x20
-    int32_t _startedReactionsCount_k__BackingField;  // 0x28
-    int32_t _stoppedReactionsCount_k__BackingField;  // 0x2c
-    int32_t _finishedReactionsCount_k__BackingField;  // 0x30
-    bool _onPlayInvoked_k__BackingField;  // 0x34
-    uint8_t _tail_0x35[0x3];
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Animations_ReactorAnimation : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* OnPlayCallback;  // 0x10
+    Il2CppObject* OnStopCallback;  // 0x18
+    Il2CppObject* OnFinishCallback;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Animations.ReactorAnimation");
+        return klass;
+    }
+    bool get_isEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isIdle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isIdle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isPaused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPaused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isPlaying() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPlaying", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_inStartDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inStartDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_inLoopDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inLoopDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_startedReactionsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startedReactionsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_startedReactionsCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startedReactionsCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_stoppedReactionsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stoppedReactionsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_stoppedReactionsCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stoppedReactionsCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_finishedReactionsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_finishedReactionsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_finishedReactionsCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_finishedReactionsCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_onPlayInvoked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onPlayInvoked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_onPlayInvoked(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onPlayInvoked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Animations_ReactorAnimation) == 0x38, "sizeof(Doozy_Runtime_Reactor_Animations_ReactorAnimation)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_ReactorAnimation, OnPlayCallback) == 0x10, "Doozy_Runtime_Reactor_Animations_ReactorAnimation.OnPlayCallback");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_ReactorAnimation, OnStopCallback) == 0x18, "Doozy_Runtime_Reactor_Animations_ReactorAnimation.OnStopCallback");
+static_assert(offsetof(Doozy_Runtime_Reactor_Animations_ReactorAnimation, OnFinishCallback) == 0x20, "Doozy_Runtime_Reactor_Animations_ReactorAnimation.OnFinishCallback");
 
 }  // namespace pha::game

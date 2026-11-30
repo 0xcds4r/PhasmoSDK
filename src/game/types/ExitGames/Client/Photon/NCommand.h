@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_NCommandPool;
-struct ExitGames_Client_Photon_StreamBuffer;
-
-struct alignas(8) ExitGames_Client_Photon_NCommand : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_NCommand : ::pha::il2cpp::Il2CppObject {
     uint8_t commandFlags;  // 0x10
     uint8_t commandType;  // 0x11
     uint8_t commandChannelID;  // 0x12
@@ -54,10 +53,127 @@ struct alignas(8) ExitGames_Client_Photon_NCommand : ::pha::il2cpp::Il2CppObject
     int32_t ackReceivedReliableSequenceNumber;  // 0x4c
     int32_t ackReceivedSentTime;  // 0x50
     int32_t Size;  // 0x54
-    ::pha::game::ExitGames_Client_Photon_StreamBuffer* Payload;  // 0x58
-    ::pha::game::ExitGames_Client_Photon_NCommandPool* returnPool;  // 0x60
+    Il2CppObject* Payload;  // 0x58
+    Il2CppObject* returnPool;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.NCommand");
+        return klass;
+    }
+    int32_t get_SizeOfPayload() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SizeOfPayload", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsFlaggedUnsequenced() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFlaggedUnsequenced", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsFlaggedReliable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFlaggedReliable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void CreateAck(uint8_t a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAck", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    void Initialize(Il2CppObject* a0, uint8_t a1, Il2CppObject* a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Initialize(Il2CppObject* a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SerializeHeader(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeHeader", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t Serialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void FreePayload() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreePayload", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_NCommand) == 0x68, "sizeof(ExitGames_Client_Photon_NCommand)");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, commandFlags) == 0x10, "ExitGames_Client_Photon_NCommand.commandFlags");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, commandType) == 0x11, "ExitGames_Client_Photon_NCommand.commandType");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, commandChannelID) == 0x12, "ExitGames_Client_Photon_NCommand.commandChannelID");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, reliableSequenceNumber) == 0x14, "ExitGames_Client_Photon_NCommand.reliableSequenceNumber");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, unreliableSequenceNumber) == 0x18, "ExitGames_Client_Photon_NCommand.unreliableSequenceNumber");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, unsequencedGroupNumber) == 0x1c, "ExitGames_Client_Photon_NCommand.unsequencedGroupNumber");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, reservedByte) == 0x20, "ExitGames_Client_Photon_NCommand.reservedByte");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, startSequenceNumber) == 0x24, "ExitGames_Client_Photon_NCommand.startSequenceNumber");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, fragmentCount) == 0x28, "ExitGames_Client_Photon_NCommand.fragmentCount");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, fragmentNumber) == 0x2c, "ExitGames_Client_Photon_NCommand.fragmentNumber");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, totalLength) == 0x30, "ExitGames_Client_Photon_NCommand.totalLength");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, fragmentOffset) == 0x34, "ExitGames_Client_Photon_NCommand.fragmentOffset");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, fragmentsRemaining) == 0x38, "ExitGames_Client_Photon_NCommand.fragmentsRemaining");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, commandSentTime) == 0x3c, "ExitGames_Client_Photon_NCommand.commandSentTime");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, commandSentCount) == 0x40, "ExitGames_Client_Photon_NCommand.commandSentCount");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, roundTripTimeout) == 0x44, "ExitGames_Client_Photon_NCommand.roundTripTimeout");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, timeoutTime) == 0x48, "ExitGames_Client_Photon_NCommand.timeoutTime");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, ackReceivedReliableSequenceNumber) == 0x4c, "ExitGames_Client_Photon_NCommand.ackReceivedReliableSequenceNumber");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, ackReceivedSentTime) == 0x50, "ExitGames_Client_Photon_NCommand.ackReceivedSentTime");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, Size) == 0x54, "ExitGames_Client_Photon_NCommand.Size");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, Payload) == 0x58, "ExitGames_Client_Photon_NCommand.Payload");
+static_assert(offsetof(ExitGames_Client_Photon_NCommand, returnPool) == 0x60, "ExitGames_Client_Photon_NCommand.returnPool");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_CellTreeNode_;
-
-struct alignas(8) Photon_Pun_UtilityScripts_CellTreeNode : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_CellTreeNode : ::pha::il2cpp::Il2CppObject {
     uint8_t Id;  // 0x10
     uint8_t _pad_0x11[0x3];
-    ::pha::unity::Vector3 Center;  // 0x14
-    ::pha::unity::Vector3 Size;  // 0x20
-    ::pha::unity::Vector3 TopLeft;  // 0x2c
-    ::pha::unity::Vector3 BottomRight;  // 0x38
-    uint8_t NodeType;  // 0x44
-    uint8_t _pad_0x45[0x3];
-    ::pha::game::Photon_Pun_UtilityScripts_CellTreeNode* Parent;  // 0x48
-    ::pha::game::System_Collections_Generic_List_CellTreeNode_* Childs;  // 0x50
+    Il2CppObject* Center;  // 0x14
+    uint8_t _pad_0x1c[0x4];
+    Il2CppObject* Size;  // 0x20
+    uint8_t _pad_0x28[0x4];
+    Il2CppObject* TopLeft;  // 0x2c
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* BottomRight;  // 0x38
+    uint8_t _pad_0x40[0x4];
+    ::pha::game::CellTreeNode_ENodeType NodeType;  // 0x44
+    Il2CppObject* Parent;  // 0x48
+    Il2CppObject* Childs;  // 0x50
     float maxDistance;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.CellTreeNode");
+        return klass;
+    }
+    void AddChild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddChild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Draw() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Draw", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GetActiveCells(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActiveCells", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool IsPointInsideCell(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPointInsideCell", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsPointNearCell(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPointNearCell", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
     uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_CellTreeNode) == 0x60, "sizeof(Photon_Pun_UtilityScripts_CellTreeNode)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CellTreeNode, Id) == 0x10, "Photon_Pun_UtilityScripts_CellTreeNode.Id");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CellTreeNode, Center) == 0x14, "Photon_Pun_UtilityScripts_CellTreeNode.Center");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CellTreeNode, Size) == 0x20, "Photon_Pun_UtilityScripts_CellTreeNode.Size");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CellTreeNode, TopLeft) == 0x2c, "Photon_Pun_UtilityScripts_CellTreeNode.TopLeft");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CellTreeNode, BottomRight) == 0x38, "Photon_Pun_UtilityScripts_CellTreeNode.BottomRight");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CellTreeNode, NodeType) == 0x44, "Photon_Pun_UtilityScripts_CellTreeNode.NodeType");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CellTreeNode, Parent) == 0x48, "Photon_Pun_UtilityScripts_CellTreeNode.Parent");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CellTreeNode, Childs) == 0x50, "Photon_Pun_UtilityScripts_CellTreeNode.Childs");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CellTreeNode, maxDistance) == 0x58, "Photon_Pun_UtilityScripts_CellTreeNode.maxDistance");
 
 }  // namespace pha::game

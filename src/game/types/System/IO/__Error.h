@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO___Error : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IO___Error : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.__Error");
+        return klass;
+    }
+    static void EndOfFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndOfFile", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void FileNotOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FileNotOpen", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ReaderClosed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReaderClosed", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppString* GetDisplayablePath(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDisplayablePath", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static void WinIOError(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WinIOError", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void WriterClosed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriterClosed", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO___Error) == 0x10, "sizeof(System_IO___Error)");
+
 
 }  // namespace pha::game

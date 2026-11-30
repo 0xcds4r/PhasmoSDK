@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/LocomotionProvider.h"
+#include "game/types/UnityEngine/XR/Interaction/Toolkit/Locomotion/LocomotionProvider.h"
 
 namespace pha::game {
 
@@ -29,12 +30,61 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_ContinuousTurnProviderBase : ::pha::game::UnityEngine_XR_Interaction_Toolkit_LocomotionProvider {
-    float m_TurnSpeed;  // 0x48
-    bool m_IsTurningXROrigin;  // 0x4c
-    uint8_t _tail_0x4d[0x3];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_ContinuousTurnProviderBase : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_LocomotionProvider {
+    float m_TurnSpeed;  // 0x98
+    bool m_IsTurningXROrigin;  // 0x9c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.ContinuousTurnProviderBase");
+        return klass;
+    }
+    float get_turnSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_turnSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_turnSpeed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_turnSpeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float GetTurnAmount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTurnAmount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void TurnRig(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnRig", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x9d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_ContinuousTurnProviderBase) == 0x50, "sizeof(UnityEngine_XR_Interaction_Toolkit_ContinuousTurnProviderBase)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ContinuousTurnProviderBase, m_TurnSpeed) == 0x98, "UnityEngine_XR_Interaction_Toolkit_ContinuousTurnProviderBase.m_TurnSpeed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ContinuousTurnProviderBase, m_IsTurningXROrigin) == 0x9c, "UnityEngine_XR_Interaction_Toolkit_ContinuousTurnProviderBase.m_IsTurningXROrigin");
 
 }  // namespace pha::game

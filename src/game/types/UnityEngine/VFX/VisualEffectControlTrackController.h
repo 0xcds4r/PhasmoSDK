@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/VisualEffectControlTrackController/Chunk.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,22 +30,115 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_int_;
-struct UnityEngine_VFX_VisualEffect;
-struct UnityEngine_VFX_VisualEffectControlTrackController_Chunk;
-
-struct alignas(8) UnityEngine_VFX_VisualEffectControlTrackController : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VisualEffectControlTrackController : ::pha::il2cpp::Il2CppObject {
     int32_t m_LastChunk;  // 0x10
     int32_t m_LastEvent;  // 0x14
     double m_LastPlayableTime;  // 0x18
-    ::pha::game::System_Collections_Generic_List_int_* m_EventListIndexCache;  // 0x20
-    ::pha::game::UnityEngine_VFX_VisualEffect* m_Target;  // 0x28
+    Il2CppObject* m_EventListIndexCache;  // 0x20
+    Il2CppObject* m_Target;  // 0x28
     bool m_BackupReseedOnPlay;  // 0x30
     uint8_t _pad_0x31[0x3];
     uint32_t m_BackupStartSeed;  // 0x34
-    Il2CppArray<::pha::game::UnityEngine_VFX_VisualEffectControlTrackController_Chunk*>* m_Chunks;  // 0x38
+    ::pha::game::VisualEffectControlTrackController_Chunk m_Chunks;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VisualEffectControlTrackController");
+        return klass;
+    }
+    void OnEnterChunk(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnterChunk", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnLeaveChunk(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLeaveChunk", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsTimeInChunk(double a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTimeInChunk", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Update(double a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ProcessNoScrubbingEvents(::pha::game::VisualEffectControlTrackController_Chunk* a0, double a1, double a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessNoScrubbingEvents", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ProcessEvent(int32_t a0, ::pha::game::VisualEffectControlTrackController_Chunk* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void GetEventsIndex(::pha::game::VisualEffectControlTrackController_Chunk* a0, double a1, double a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventsIndex", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* ComputeAttribute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ComputeRuntimeEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeRuntimeEvent", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void RestoreVFXState(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreVFXState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Init(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VisualEffectControlTrackController) == 0x40, "sizeof(UnityEngine_VFX_VisualEffectControlTrackController)");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrackController, m_LastChunk) == 0x10, "UnityEngine_VFX_VisualEffectControlTrackController.m_LastChunk");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrackController, m_LastEvent) == 0x14, "UnityEngine_VFX_VisualEffectControlTrackController.m_LastEvent");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrackController, m_LastPlayableTime) == 0x18, "UnityEngine_VFX_VisualEffectControlTrackController.m_LastPlayableTime");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrackController, m_EventListIndexCache) == 0x20, "UnityEngine_VFX_VisualEffectControlTrackController.m_EventListIndexCache");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrackController, m_Target) == 0x28, "UnityEngine_VFX_VisualEffectControlTrackController.m_Target");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrackController, m_BackupReseedOnPlay) == 0x30, "UnityEngine_VFX_VisualEffectControlTrackController.m_BackupReseedOnPlay");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrackController, m_BackupStartSeed) == 0x34, "UnityEngine_VFX_VisualEffectControlTrackController.m_BackupStartSeed");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrackController, m_Chunks) == 0x38, "UnityEngine_VFX_VisualEffectControlTrackController.m_Chunks");
 
 }  // namespace pha::game

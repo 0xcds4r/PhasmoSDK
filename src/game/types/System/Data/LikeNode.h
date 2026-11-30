@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_LikeNode : ::pha::game::System_Data_BinaryNode {
+#pragma pack(push, 1)
+struct System_Data_LikeNode : ::pha::game::System_Data_BinaryNode {
     int32_t _kind;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::il2cpp::Il2CppString* _pattern;  // 0x38
+    Il2CppString* _pattern;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.LikeNode");
+        return klass;
+    }
+    Il2CppObject* Eval(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppString* AnalyzePattern(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AnalyzePattern", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_LikeNode) == 0x40, "sizeof(System_Data_LikeNode)");
+static_assert(offsetof(System_Data_LikeNode, _kind) == 0x30, "System_Data_LikeNode._kind");
+static_assert(offsetof(System_Data_LikeNode, _pattern) == 0x38, "System_Data_LikeNode._pattern");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,547 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_ShortcutExtensions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct DG_Tweening_ShortcutExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.ShortcutExtensions");
+        return klass;
+    }
+    static Il2CppObject* DOAspect(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOAspect", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOColor(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOColor", {"UnityEngine.Camera", "UnityEngine.Color", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOFarClipPlane(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOFarClipPlane", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOFieldOfView(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOFieldOfView", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DONearClipPlane(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DONearClipPlane", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOOrthoSize(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOOrthoSize", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOPixelRect(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPixelRect", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DORect(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORect", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOIntensity(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOIntensity", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOShadowStrength(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOShadowStrength", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOColor(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOColor", {"UnityEngine.Material", "UnityEngine.Color", "System.String", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOColor(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOColor", {"UnityEngine.Material", "UnityEngine.Color", "System.Int32", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOFade(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOFade", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOFade(Il2CppObject* a0, float a1, Il2CppString* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOFade", {"UnityEngine.Material", "System.Single", "System.String", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOFade(Il2CppObject* a0, float a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOFade", {"UnityEngine.Material", "System.Single", "System.Int32", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOFloat(Il2CppObject* a0, float a1, Il2CppString* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOFloat", {"UnityEngine.Material", "System.Single", "System.String", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOFloat(Il2CppObject* a0, float a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOFloat", {"UnityEngine.Material", "System.Single", "System.Int32", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOOffset(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOOffset", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOOffset(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOOffset", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOTiling(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOTiling", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOTiling(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOTiling", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOVector(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOVector", {"UnityEngine.Material", "UnityEngine.Vector4", "System.String", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOVector(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOVector", {"UnityEngine.Material", "UnityEngine.Vector4", "System.Int32", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOResize(Il2CppObject* a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOResize", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOTime(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOTime", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOMove(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOMove", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOMoveX(Il2CppObject* a0, float a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOMoveX", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOMoveY(Il2CppObject* a0, float a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOMoveY", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOMoveZ(Il2CppObject* a0, float a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOMoveZ", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOLocalMove(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOLocalMove", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOLocalMoveX(Il2CppObject* a0, float a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOLocalMoveX", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOLocalMoveY(Il2CppObject* a0, float a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOLocalMoveY", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOLocalMoveZ(Il2CppObject* a0, float a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOLocalMoveZ", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DORotate(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORotate", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DORotateQuaternion(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORotateQuaternion", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOLocalRotate(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOLocalRotate", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOLocalRotateQuaternion(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOLocalRotateQuaternion", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOScale(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOScale", {"UnityEngine.Transform", "UnityEngine.Vector3", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOScale(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOScale", {"UnityEngine.Transform", "System.Single", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOScaleX(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOScaleX", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOScaleY(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOScaleY", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOScaleZ(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOScaleZ", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOLookAt(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOLookAt", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* DODynamicLookAt(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DODynamicLookAt", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* LookAt(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookAt", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* DOPunchPosition(Il2CppObject* a0, Il2CppObject* a1, float a2, int32_t a3, float a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPunchPosition", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* DOPunchScale(Il2CppObject* a0, Il2CppObject* a1, float a2, int32_t a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPunchScale", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* DOPunchRotation(Il2CppObject* a0, Il2CppObject* a1, float a2, int32_t a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPunchRotation", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* DOJump(Il2CppObject* a0, Il2CppObject* a1, float a2, int32_t a3, float a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOJump", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* DOLocalJump(Il2CppObject* a0, Il2CppObject* a1, float a2, int32_t a3, float a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOLocalJump", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* DOPath(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPath", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* DOLocalPath(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOLocalPath", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* DOPath(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPath", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOLocalPath(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOLocalPath", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOTimeScale(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOTimeScale", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOBlendableColor(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOBlendableColor", {"UnityEngine.Material", "UnityEngine.Color", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOBlendableColor(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOBlendableColor", {"UnityEngine.Material", "UnityEngine.Color", "System.String", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOBlendableColor(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOBlendableColor", {"UnityEngine.Material", "UnityEngine.Color", "System.Int32", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOBlendableMoveBy(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOBlendableMoveBy", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOBlendableLocalMoveBy(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOBlendableLocalMoveBy", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOBlendableRotateBy(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOBlendableRotateBy", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOBlendableLocalRotateBy(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOBlendableLocalRotateBy", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOBlendablePunchRotation(Il2CppObject* a0, Il2CppObject* a1, float a2, int32_t a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOBlendablePunchRotation", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* DOBlendableScaleBy(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOBlendableScaleBy", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static int32_t DOComplete(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOComplete", {"UnityEngine.Component", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t DOKill(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOKill", {"UnityEngine.Component", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t DOFlip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOFlip", {"UnityEngine.Component"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DOGoto(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOGoto", {"UnityEngine.Component", "System.Single", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t DOPause(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOPause", {"UnityEngine.Component"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DOPlay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOPlay", {"UnityEngine.Component"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DOPlayBackwards(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOPlayBackwards", {"UnityEngine.Component"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DOPlayForward(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOPlayForward", {"UnityEngine.Component"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DORestart(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DORestart", {"UnityEngine.Component", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t DORewind(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DORewind", {"UnityEngine.Component", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t DOSmoothRewind(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOSmoothRewind", {"UnityEngine.Component"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t DOTogglePause(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOTogglePause", {"UnityEngine.Component"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_ShortcutExtensions) == 0x10, "sizeof(DG_Tweening_ShortcutExtensions)");
+
 
 }  // namespace pha::game

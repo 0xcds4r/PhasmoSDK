@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,256 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_WaitForSecondsRealtime;
-struct Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor;
-
-struct alignas(8) Unity_Services_Vivox_AudioTaps_VivoxAudioTap : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_AudioTaps_VivoxAudioTap : ::pha::unity::MonoBehaviour {
     bool m_registered;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t m_tapId;  // 0x24
     bool m_RetryIsActive;  // 0x28
     bool m_isEnabled;  // 0x29
     uint8_t _pad_0x2a[0x6];
-    ::pha::game::Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor* m_AudioProcessor;  // 0x30
-    ::pha::game::UnityEngine_WaitForSecondsRealtime* m_cachedWaitForSecondRealtime;  // 0x38
+    Il2CppObject* m_AudioProcessor;  // 0x30
+    Il2CppObject* m_cachedWaitForSecondRealtime;  // 0x38
     bool m_AutoAcquireChannel;  // 0x40
     bool m_LastAutoAcquireChannel;  // 0x41
     uint8_t _pad_0x42[0x6];
-    ::pha::il2cpp::Il2CppString* m_ChannelUri;  // 0x48
-    ::pha::il2cpp::Il2CppString* m_ChannelName;  // 0x50
-    ::pha::il2cpp::Il2CppString* m_LastChannelName;  // 0x58
-    int32_t _ChannelCount_k__BackingField;  // 0x60
-    uint8_t _tail_0x64[0x4];
+    Il2CppString* m_ChannelUri;  // 0x48
+    Il2CppString* m_ChannelName;  // 0x50
+    Il2CppString* m_LastChannelName;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.AudioTaps.VivoxAudioTap");
+        return klass;
+    }
+    int32_t get_TapId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TapId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_AutoAcquireChannel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AutoAcquireChannel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AutoAcquireChannel(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AutoAcquireChannel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ChannelName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChannelName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ChannelName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ChannelName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsRunning() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRunning", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_ChannelCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChannelCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ChannelCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ChannelCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t RegisterTap(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterTap", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppString* get_Identifier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Identifier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t DoAudioFilterRead(int32_t a0, float a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoAudioFilterRead", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    bool IsReadyForFilterCalls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReadyForFilterCalls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnChannelLeft(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnChannelLeft", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CurrentChannelMatch(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CurrentChannelMatch", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnChannelJoined(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnChannelJoined", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TryEnsureTapRegistration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryEnsureTapRegistration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RedoTapRegistration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RedoTapRegistration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterTapCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterTapCore", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckVivoxService() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckVivoxService", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateStatus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LogAndSetStatus(::pha::game::VivoxAudioTap_StatusLevel a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogAndSetStatus", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* GetChannelNameFromUri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChannelNameFromUri", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void UnregisterTap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterTap", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ProcessAudio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessAudio", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ActivateRetry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateRetry", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CancelRetry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelRetry", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap) == 0x68, "sizeof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap)");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap, m_registered) == 0x20, "Unity_Services_Vivox_AudioTaps_VivoxAudioTap.m_registered");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap, m_tapId) == 0x24, "Unity_Services_Vivox_AudioTaps_VivoxAudioTap.m_tapId");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap, m_RetryIsActive) == 0x28, "Unity_Services_Vivox_AudioTaps_VivoxAudioTap.m_RetryIsActive");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap, m_isEnabled) == 0x29, "Unity_Services_Vivox_AudioTaps_VivoxAudioTap.m_isEnabled");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap, m_AudioProcessor) == 0x30, "Unity_Services_Vivox_AudioTaps_VivoxAudioTap.m_AudioProcessor");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap, m_cachedWaitForSecondRealtime) == 0x38, "Unity_Services_Vivox_AudioTaps_VivoxAudioTap.m_cachedWaitForSecondRealtime");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap, m_AutoAcquireChannel) == 0x40, "Unity_Services_Vivox_AudioTaps_VivoxAudioTap.m_AutoAcquireChannel");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap, m_LastAutoAcquireChannel) == 0x41, "Unity_Services_Vivox_AudioTaps_VivoxAudioTap.m_LastAutoAcquireChannel");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap, m_ChannelUri) == 0x48, "Unity_Services_Vivox_AudioTaps_VivoxAudioTap.m_ChannelUri");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap, m_ChannelName) == 0x50, "Unity_Services_Vivox_AudioTaps_VivoxAudioTap.m_ChannelName");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioTap, m_LastChannelName) == 0x58, "Unity_Services_Vivox_AudioTaps_VivoxAudioTap.m_LastChannelName");
 
 }  // namespace pha::game

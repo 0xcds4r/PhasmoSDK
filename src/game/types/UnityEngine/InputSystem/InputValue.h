@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/System_Nullable_InputAction_CallbackContext_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_InputValue : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Nullable_InputAction_CallbackContext_ m_Context;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputValue : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Context;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputValue");
+        return klass;
+    }
+    Il2CppObject* Get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputValue) == 0x28, "sizeof(UnityEngine_InputSystem_InputValue)");
+static_assert(offsetof(UnityEngine_InputSystem_InputValue, m_Context) == 0x10, "UnityEngine_InputSystem_InputValue.m_Context");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,34 +30,352 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_AssemblyLoadEventHandler;
-struct System_Collections_Generic_List_string_;
-struct System_EventHandler;
-struct System_EventHandler_FirstChanceExceptionEventArgs_;
-struct System_ResolveEventHandler;
-struct System_UnhandledExceptionEventHandler;
+struct Evidence;
 
-struct alignas(8) System_AppDomain : ::pha::game::System_MarshalByRefObject {
-    intptr_t _mono_app_domain;  // 0x18
+#pragma pack(push, 1)
+struct System_AppDomain : ::pha::game::System_MarshalByRefObject {
+    Il2CppObject* _mono_app_domain;  // 0x18
     Il2CppObject* _evidence;  // 0x20
     Il2CppObject* _granted;  // 0x28
     int32_t _principalPolicy;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_AssemblyLoadEventHandler* AssemblyLoad;  // 0x38
-    ::pha::game::System_ResolveEventHandler* AssemblyResolve;  // 0x40
-    ::pha::game::System_EventHandler* DomainUnload;  // 0x48
-    ::pha::game::System_EventHandler* ProcessExit;  // 0x50
-    ::pha::game::System_ResolveEventHandler* ResourceResolve;  // 0x58
-    ::pha::game::System_ResolveEventHandler* TypeResolve;  // 0x60
-    ::pha::game::System_UnhandledExceptionEventHandler* UnhandledException;  // 0x68
-    ::pha::game::System_EventHandler_FirstChanceExceptionEventArgs_* FirstChanceException;  // 0x70
+    Il2CppObject* AssemblyLoad;  // 0x38
+    Il2CppObject* AssemblyResolve;  // 0x40
+    Il2CppObject* DomainUnload;  // 0x48
+    Il2CppObject* ProcessExit;  // 0x50
+    Il2CppObject* ResourceResolve;  // 0x58
+    Il2CppObject* TypeResolve;  // 0x60
+    Il2CppObject* UnhandledException;  // 0x68
+    Il2CppObject* FirstChanceException;  // 0x70
     Il2CppObject* _domain_manager;  // 0x78
-    ::pha::game::System_ResolveEventHandler* ReflectionOnlyAssemblyResolve;  // 0x80
+    Il2CppObject* ReflectionOnlyAssemblyResolve;  // 0x80
     Il2CppObject* _activation;  // 0x88
     Il2CppObject* _applicationIdentity;  // 0x90
-    ::pha::game::System_Collections_Generic_List_string_* compatibility_switch;  // 0x98
+    Il2CppObject* compatibility_switch;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.AppDomain");
+        return klass;
+    }
+    static bool IsAppXModel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAppXModel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    Il2CppObject* getSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("getSetup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SetupInformationNoCopy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SetupInformationNoCopy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_BaseDirectory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseDirectory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* getFriendlyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("getFriendlyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_FriendlyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FriendlyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* getCurDomain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("getCurDomain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CurrentDomain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentDomain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* GetAssemblies(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAssemblies", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetAssemblies() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAssemblies", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* InitializeLifetimeService() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeLifetimeService", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* LoadAssembly(Il2CppString* a0, ::pha::game::Evidence* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadAssembly", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* LoadSatellite(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadSatellite", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* Load(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Load", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Load(Il2CppString* a0, ::pha::game::Evidence* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Load", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    static Il2CppObject* InternalSetDomainByID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetDomainByID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InternalSetDomain(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetDomain", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void InternalPushDomainRefByID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalPushDomainRefByID", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InternalPopDomainRef() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalPopDomainRef", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* InternalSetContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetContext", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InternalGetContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* InternalGetDefaultContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetDefaultContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppString* InternalGetProcessGuid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetProcessGuid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* InvokeInDomainByID(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeInDomainByID", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppString* GetProcessGuid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProcessGuid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static bool InternalIsFinalizingForUnload(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalIsFinalizingForUnload", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool IsFinalizingForUnload() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFinalizingForUnload", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t getDomainID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("getDomainID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void DoAssemblyLoad(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoAssemblyLoad", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* DoAssemblyResolve(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoAssemblyResolve", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* DoTypeResolve(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoTypeResolve", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* DoResourceResolve(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoResourceResolve", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void DoDomainUnload() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoDomainUnload", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t GetMarshalledDomainObjRef() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMarshalledDomainObjRef", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void ProcessMessageInDomain(uint8_t a0, Il2CppObject* a1, uint8_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMessageInDomain", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void add_DomainUnload(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_DomainUnload", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_DomainUnload(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_DomainUnload", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_UnhandledException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_UnhandledException", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_UnhandledException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_UnhandledException", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsHomogenous() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsHomogenous", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsFullyTrusted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFullyTrusted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_AppDomain) == 0xa0, "sizeof(System_AppDomain)");
+static_assert(offsetof(System_AppDomain, _mono_app_domain) == 0x18, "System_AppDomain._mono_app_domain");
+static_assert(offsetof(System_AppDomain, _evidence) == 0x20, "System_AppDomain._evidence");
+static_assert(offsetof(System_AppDomain, _granted) == 0x28, "System_AppDomain._granted");
+static_assert(offsetof(System_AppDomain, _principalPolicy) == 0x30, "System_AppDomain._principalPolicy");
+static_assert(offsetof(System_AppDomain, AssemblyLoad) == 0x38, "System_AppDomain.AssemblyLoad");
+static_assert(offsetof(System_AppDomain, AssemblyResolve) == 0x40, "System_AppDomain.AssemblyResolve");
+static_assert(offsetof(System_AppDomain, DomainUnload) == 0x48, "System_AppDomain.DomainUnload");
+static_assert(offsetof(System_AppDomain, ProcessExit) == 0x50, "System_AppDomain.ProcessExit");
+static_assert(offsetof(System_AppDomain, ResourceResolve) == 0x58, "System_AppDomain.ResourceResolve");
+static_assert(offsetof(System_AppDomain, TypeResolve) == 0x60, "System_AppDomain.TypeResolve");
+static_assert(offsetof(System_AppDomain, UnhandledException) == 0x68, "System_AppDomain.UnhandledException");
+static_assert(offsetof(System_AppDomain, FirstChanceException) == 0x70, "System_AppDomain.FirstChanceException");
+static_assert(offsetof(System_AppDomain, _domain_manager) == 0x78, "System_AppDomain._domain_manager");
+static_assert(offsetof(System_AppDomain, ReflectionOnlyAssemblyResolve) == 0x80, "System_AppDomain.ReflectionOnlyAssemblyResolve");
+static_assert(offsetof(System_AppDomain, _activation) == 0x88, "System_AppDomain._activation");
+static_assert(offsetof(System_AppDomain, _applicationIdentity) == 0x90, "System_AppDomain._applicationIdentity");
+static_assert(offsetof(System_AppDomain, compatibility_switch) == 0x98, "System_AppDomain.compatibility_switch");
 
 }  // namespace pha::game

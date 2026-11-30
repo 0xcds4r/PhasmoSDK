@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaObjectCollection;
-struct System_Xml_Schema_XmlSchemaObjectTable;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaRedefine : ::pha::game::System_Xml_Schema_XmlSchemaExternal {
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectCollection* items;  // 0x68
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* attributeGroups;  // 0x70
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* types;  // 0x78
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* groups;  // 0x80
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaRedefine : ::pha::game::System_Xml_Schema_XmlSchemaExternal {
+    Il2CppObject* items;  // 0x68
+    Il2CppObject* attributeGroups;  // 0x70
+    Il2CppObject* types;  // 0x78
+    Il2CppObject* groups;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaRedefine");
+        return klass;
+    }
+    Il2CppObject* get_Items() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Items", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AttributeGroups() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttributeGroups", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SchemaTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaTypes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Groups() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Groups", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddAnnotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAnnotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaRedefine) == 0x88, "sizeof(System_Xml_Schema_XmlSchemaRedefine)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaRedefine, items) == 0x68, "System_Xml_Schema_XmlSchemaRedefine.items");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaRedefine, attributeGroups) == 0x70, "System_Xml_Schema_XmlSchemaRedefine.attributeGroups");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaRedefine, types) == 0x78, "System_Xml_Schema_XmlSchemaRedefine.types");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaRedefine, groups) == 0x80, "System_Xml_Schema_XmlSchemaRedefine.groups");
 
 }  // namespace pha::game

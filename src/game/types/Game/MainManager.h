@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,50 +31,61 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct CameraFocusController;
+struct DifficultyUIManager;
 struct EULAController;
 struct ErrorManager;
 struct GhostOS;
 struct LevelSelectionManager;
-struct MainManager_DifficultyEvent;
+struct PlayerCustomizationScreenManager;
 struct ServerManager;
 struct SignalSender;
-struct System_Collections_Generic_List_Transform_;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_CanvasGroup;
-struct UnityEngine_Material;
 
+#pragma pack(push, 1)
 struct MainManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     ::pha::game::CameraFocusController* sceneCamera;  // 0x28
-    ::pha::game::UnityEngine_CanvasGroup* mainUICanvasGroup;  // 0x30
-    ::pha::game::System_Collections_Generic_List_Transform_* spawns;  // 0x38
-    ::pha::unity::Transform* psvr2EulaSpawn;  // 0x40
+    Il2CppObject* mainUICanvasGroup;  // 0x30
+    Il2CppObject* spawns;  // 0x38
+    Il2CppObject* psvr2EulaSpawn;  // 0x40
     bool ranOnce;  // 0x48
     uint8_t _pad_0x49[0x7];
     ::pha::game::ServerManager* serverManager;  // 0x50
     ::pha::game::LevelSelectionManager* levelSelection;  // 0x58
-    ::pha::game::GhostOS* ghostOS;  // 0x60
-    ::pha::game::ErrorManager* errorManager;  // 0x68
-    ::pha::game::TMPro_TextMeshProUGUI* serverVersionText;  // 0x70
-    ::pha::game::TMPro_TextMeshProUGUI* unityGamingServicesIDText;  // 0x78
-    ::pha::game::EULAController* eulaController;  // 0x80
-    ::pha::game::UnityEngine_Material* handMaterial;  // 0x88
-    ::pha::unity::GameObject* quitButton;  // 0x90
-    ::pha::game::SignalSender* eulaSignal;  // 0x98
-    ::pha::game::SignalSender* firstLoadSignal;  // 0xa0
-    ::pha::game::SignalSender* serverSignal;  // 0xa8
-    ::pha::game::SignalSender* lobbySignal;  // 0xb0
-    ::pha::game::SignalSender* finishGameSignal;  // 0xb8
-    ::pha::game::SignalSender* finishTrainingSignal;  // 0xc0
-    ::pha::game::SignalSender* loadMapSignal;  // 0xc8
-    ::pha::game::SignalSender* legacyBadgeSignal;  // 0xd0
-    ::pha::game::SignalSender* psvr2ControlUISignal;  // 0xd8
-    ::pha::game::MainManager_DifficultyEvent* OnDifficultyChanged;  // 0xe0
+    ::pha::game::DifficultyUIManager* field_60;  // 0x60
+    ::pha::game::GhostOS* ghostOS;  // 0x68
+    ::pha::game::ErrorManager* errorManager;  // 0x70
+    ::pha::game::PlayerCustomizationScreenManager* field_78;  // 0x78
+    Il2CppObject* serverVersionText;  // 0x80
+    Il2CppObject* unityGamingServicesIDText;  // 0x88
+    ::pha::game::EULAController* eulaController;  // 0x90
+    Il2CppObject* handMaterial;  // 0x98
+    Il2CppObject* quitButton;  // 0xa0
+    ::pha::game::SignalSender* field_a8;  // 0xa8
+    ::pha::game::SignalSender* field_b0;  // 0xb0
+    ::pha::game::SignalSender* field_b8;  // 0xb8
+    ::pha::game::SignalSender* field_c0;  // 0xc0
+    ::pha::game::SignalSender* field_c8;  // 0xc8
+    ::pha::game::SignalSender* field_d0;  // 0xd0
+    ::pha::game::SignalSender* field_d8;  // 0xd8
+    ::pha::game::SignalSender* field_e0;  // 0xe0
+    ::pha::game::SignalSender* field_e8;  // 0xe8
+    Il2CppObject* field_f0;  // 0xf0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MainManager");
         return klass;
     }
-    static ::pha::game::MainManager* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::MainManager*>("instance");
+    void TurnMenuObjects(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnMenuObjects", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RefreshPlatformMenuOptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshPlatformMenuOptions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -82,15 +94,8 @@ struct MainManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void RegisterOnLocalPlayerSpawnedEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterOnLocalPlayerSpawnedEvents", 0);
         if (!method) {
             return;
         }
@@ -103,89 +108,19 @@ struct MainManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void LanguageNextSignal() {
         static const il2cpp::Method method = StaticClass().GetMethod("LanguageNextSignal", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void OnApplicationQuit() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationQuit", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DisableAllButtonNavigation() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisableAllButtonNavigation", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LobbyReady() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LobbyReady", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LoadRewardScreens() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadRewardScreens", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetSettings() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetSettings", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* SetServerVersionText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetServerVersionText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void LanguageChanged() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LanguageChanged", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StopXR() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopXR", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnLocalPlayer(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnLocalPlayer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RefreshPlatformMenuOptions() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RefreshPlatformMenuOptions", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TurnMenuObjects(::pha::game::MenuInteractionState_InstigatorType a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnMenuObjects", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
     }
     void OnLeftRoom() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
@@ -194,6 +129,13 @@ struct MainManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
+    Il2CppObject* Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     bool get_HasAcceptedEULA() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_HasAcceptedEULA", 0);
         if (!method) {
@@ -201,7 +143,29 @@ struct MainManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         return method.Invoke<bool>(this);
     }
+    void SpawnLocalPlayer(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpawnLocalPlayer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnApplicationQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationQuit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(MainManager, sceneCamera) == 0x28, "MainManager.sceneCamera");
 static_assert(offsetof(MainManager, mainUICanvasGroup) == 0x30, "MainManager.mainUICanvasGroup");
@@ -210,23 +174,24 @@ static_assert(offsetof(MainManager, psvr2EulaSpawn) == 0x40, "MainManager.psvr2E
 static_assert(offsetof(MainManager, ranOnce) == 0x48, "MainManager.ranOnce");
 static_assert(offsetof(MainManager, serverManager) == 0x50, "MainManager.serverManager");
 static_assert(offsetof(MainManager, levelSelection) == 0x58, "MainManager.levelSelection");
-static_assert(offsetof(MainManager, ghostOS) == 0x60, "MainManager.ghostOS");
-static_assert(offsetof(MainManager, errorManager) == 0x68, "MainManager.errorManager");
-static_assert(offsetof(MainManager, serverVersionText) == 0x70, "MainManager.serverVersionText");
-static_assert(offsetof(MainManager, unityGamingServicesIDText) == 0x78, "MainManager.unityGamingServicesIDText");
-static_assert(offsetof(MainManager, eulaController) == 0x80, "MainManager.eulaController");
-static_assert(offsetof(MainManager, handMaterial) == 0x88, "MainManager.handMaterial");
-static_assert(offsetof(MainManager, quitButton) == 0x90, "MainManager.quitButton");
-static_assert(offsetof(MainManager, eulaSignal) == 0x98, "MainManager.eulaSignal");
-static_assert(offsetof(MainManager, firstLoadSignal) == 0xa0, "MainManager.firstLoadSignal");
-static_assert(offsetof(MainManager, serverSignal) == 0xa8, "MainManager.serverSignal");
-static_assert(offsetof(MainManager, lobbySignal) == 0xb0, "MainManager.lobbySignal");
-static_assert(offsetof(MainManager, finishGameSignal) == 0xb8, "MainManager.finishGameSignal");
-static_assert(offsetof(MainManager, finishTrainingSignal) == 0xc0, "MainManager.finishTrainingSignal");
-static_assert(offsetof(MainManager, loadMapSignal) == 0xc8, "MainManager.loadMapSignal");
-static_assert(offsetof(MainManager, legacyBadgeSignal) == 0xd0, "MainManager.legacyBadgeSignal");
-static_assert(offsetof(MainManager, psvr2ControlUISignal) == 0xd8, "MainManager.psvr2ControlUISignal");
-static_assert(offsetof(MainManager, OnDifficultyChanged) == 0xe0, "MainManager.OnDifficultyChanged");
-static_assert(sizeof(MainManager) == 0xe8, "sizeof(MainManager)");
+static_assert(offsetof(MainManager, field_60) == 0x60, "MainManager.field_60");
+static_assert(offsetof(MainManager, ghostOS) == 0x68, "MainManager.ghostOS");
+static_assert(offsetof(MainManager, errorManager) == 0x70, "MainManager.errorManager");
+static_assert(offsetof(MainManager, field_78) == 0x78, "MainManager.field_78");
+static_assert(offsetof(MainManager, serverVersionText) == 0x80, "MainManager.serverVersionText");
+static_assert(offsetof(MainManager, unityGamingServicesIDText) == 0x88, "MainManager.unityGamingServicesIDText");
+static_assert(offsetof(MainManager, eulaController) == 0x90, "MainManager.eulaController");
+static_assert(offsetof(MainManager, handMaterial) == 0x98, "MainManager.handMaterial");
+static_assert(offsetof(MainManager, quitButton) == 0xa0, "MainManager.quitButton");
+static_assert(offsetof(MainManager, field_a8) == 0xa8, "MainManager.field_a8");
+static_assert(offsetof(MainManager, field_b0) == 0xb0, "MainManager.field_b0");
+static_assert(offsetof(MainManager, field_b8) == 0xb8, "MainManager.field_b8");
+static_assert(offsetof(MainManager, field_c0) == 0xc0, "MainManager.field_c0");
+static_assert(offsetof(MainManager, field_c8) == 0xc8, "MainManager.field_c8");
+static_assert(offsetof(MainManager, field_d0) == 0xd0, "MainManager.field_d0");
+static_assert(offsetof(MainManager, field_d8) == 0xd8, "MainManager.field_d8");
+static_assert(offsetof(MainManager, field_e0) == 0xe0, "MainManager.field_e0");
+static_assert(offsetof(MainManager, field_e8) == 0xe8, "MainManager.field_e8");
+static_assert(offsetof(MainManager, field_f0) == 0xf0, "MainManager.field_f0");
 
 }  // namespace pha::game

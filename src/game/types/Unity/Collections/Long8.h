@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Collections_Long8 {
     int64_t f0;  // 0x0
     int64_t f1;  // 0x8
@@ -36,8 +38,20 @@ struct Unity_Collections_Long8 {
     int64_t f5;  // 0x28
     int64_t f6;  // 0x30
     int64_t f7;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.Long8");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_Long8) == 0x40, "sizeof(Unity_Collections_Long8)");
+static_assert(offsetof(Unity_Collections_Long8, f0) == 0x0, "Unity_Collections_Long8.f0");
+static_assert(offsetof(Unity_Collections_Long8, f1) == 0x8, "Unity_Collections_Long8.f1");
+static_assert(offsetof(Unity_Collections_Long8, f2) == 0x10, "Unity_Collections_Long8.f2");
+static_assert(offsetof(Unity_Collections_Long8, f3) == 0x18, "Unity_Collections_Long8.f3");
+static_assert(offsetof(Unity_Collections_Long8, f4) == 0x20, "Unity_Collections_Long8.f4");
+static_assert(offsetof(Unity_Collections_Long8, f5) == 0x28, "Unity_Collections_Long8.f5");
+static_assert(offsetof(Unity_Collections_Long8, f6) == 0x30, "Unity_Collections_Long8.f6");
+static_assert(offsetof(Unity_Collections_Long8, f7) == 0x38, "Unity_Collections_Long8.f7");
 
 }  // namespace pha::game

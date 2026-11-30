@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,155 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Globalization_Unicode_MSCompatUnicodeTable : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Globalization_Unicode_MSCompatUnicodeTable : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Globalization.Unicode.MSCompatUnicodeTable");
+        return klass;
+    }
+    static Il2CppObject* GetTailoringInfo(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTailoringInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void BuildTailoringTables(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildTailoringTables", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetCJKReferences(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCJKReferences", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static uint8_t Category(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Category", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static uint8_t Level1(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Level1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static uint8_t Level2(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Level2", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static uint8_t Level3(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Level3", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static bool IsIgnorable(int32_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsIgnorable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool IsIgnorableNonSpacing(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsIgnorableNonSpacing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t ToKanaTypeInsensitive(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToKanaTypeInsensitive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t ToWidthCompat(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToWidthCompat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool HasSpecialWeight(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasSpecialWeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsHalfWidthKana(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHalfWidthKana", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsHiragana(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHiragana", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsJapaneseSmallLetter(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsJapaneseSmallLetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool get_IsReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReady", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* GetResource(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResource", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint32_t UInt32FromBytePtr(Il2CppObject* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UInt32FromBytePtr", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static void FillCJK(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillCJK", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void FillCJKCore(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillCJKCore", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Globalization_Unicode_MSCompatUnicodeTable) == 0x10, "sizeof(Mono_Globalization_Unicode_MSCompatUnicodeTable)");
+
 
 }  // namespace pha::game

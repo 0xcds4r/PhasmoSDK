@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,46 +31,27 @@ using il2cpp::Il2CppString;
 struct Noise;
 struct SoundSensor;
 struct SoundSensorMute;
-struct System_Collections_Generic_List_SoundSensor_;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct SoundSensorData : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_SoundSensor_* Sensors;  // 0x20
-    Il2CppArray<::pha::unity::AudioSource*>* tvSources;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_UI_Image*>* sensorBars;  // 0x30
-    Il2CppArray<::pha::game::TMPro_TextMeshProUGUI*>* sensorTexts;  // 0x38
-    Il2CppArray<::pha::game::TMPro_TextMeshProUGUI*>* sensorValueTexts;  // 0x40
-    Il2CppArray<::pha::game::SoundSensorMute*>* sensorMutes;  // 0x48
-    Il2CppArray<::pha::game::Noise*>* tvNoises;  // 0x50
+    Il2CppObject* Sensors;  // 0x20
+    Il2CppObject* tvSources;  // 0x28
+    Il2CppObject* sensorBars;  // 0x30
+    Il2CppObject* sensorTexts;  // 0x38
+    Il2CppObject* sensorValueTexts;  // 0x40
+    ::pha::game::SoundSensorMute* sensorMutes;  // 0x48
+    ::pha::game::Noise* tvNoises;  // 0x50
     float huntTimer;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SoundSensorData");
         return klass;
     }
-    static ::pha::game::SoundSensorData* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::SoundSensorData*>("instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void PlayNoise(::pha::game::Noise* a0, ::pha::game::SoundSensor* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayNoise", 3);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1, a2);
     }
     void AssignSensor(::pha::game::SoundSensor* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AssignSensor", 1);
@@ -78,15 +60,22 @@ struct SoundSensorData : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void AddSensor(::pha::game::SoundSensor* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddSensor", 1);
+    void StopNoise(::pha::game::Noise* a0, ::pha::game::SoundSensor* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopNoise", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1);
     }
-    void RemoveSensor(::pha::game::SoundSensor* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveSensor", 1);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MuteSensor(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MuteSensor", 1);
         if (!method) {
             return;
         }
@@ -99,12 +88,19 @@ struct SoundSensorData : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void MuteSensor(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MuteSensor", 1);
+    void AddSensor(::pha::game::SoundSensor* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSensor", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void UnmuteSensor(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("UnmuteSensor", 1);
@@ -120,36 +116,44 @@ struct SoundSensorData : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void PlayNoise(::pha::game::Noise* a0, ::pha::game::SoundSensor* a1, bool a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayNoise", 3);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1, a2);
+        method.Invoke<void>(this);
     }
-    void StopNoise(::pha::game::Noise* a0, ::pha::game::SoundSensor* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopNoise", 2);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendMapPing(::pha::game::Noise* a0, ::pha::game::SoundSensor* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendMapPing", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void Mute(::pha::game::SoundSensor* a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Mute", 2);
+    void RemoveSensor(::pha::game::SoundSensor* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveSensor", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this, a0);
     }
-    bool IsNoiseDetectedOnAnotherSensor(::pha::game::Noise* a0, ::pha::game::SoundSensor* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsNoiseDetectedOnAnotherSensor", 2);
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<bool>(this, a0, a1);
+        method.Invoke<void>(this);
     }
     uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SoundSensorData, Sensors) == 0x20, "SoundSensorData.Sensors");
 static_assert(offsetof(SoundSensorData, tvSources) == 0x28, "SoundSensorData.tvSources");
@@ -159,6 +163,5 @@ static_assert(offsetof(SoundSensorData, sensorValueTexts) == 0x40, "SoundSensorD
 static_assert(offsetof(SoundSensorData, sensorMutes) == 0x48, "SoundSensorData.sensorMutes");
 static_assert(offsetof(SoundSensorData, tvNoises) == 0x50, "SoundSensorData.tvNoises");
 static_assert(offsetof(SoundSensorData, huntTimer) == 0x58, "SoundSensorData.huntTimer");
-static_assert(sizeof(SoundSensorData) == 0x60, "sizeof(SoundSensorData)");
 
 }  // namespace pha::game

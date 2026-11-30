@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Light;
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXLightBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_ColorProperty;  // 0x28
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_BrightnessProperty;  // 0x30
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_RadiusProperty;  // 0x38
-    ::pha::game::UnityEngine_Light* Target;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXLightBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
+    Il2CppObject* m_ColorProperty;  // 0x28
+    Il2CppObject* m_BrightnessProperty;  // 0x30
+    Il2CppObject* m_RadiusProperty;  // 0x38
+    Il2CppObject* Target;  // 0x40
     bool BindColor;  // 0x48
     bool BindBrightness;  // 0x49
     bool BindRadius;  // 0x4a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXLightBinder");
+        return klass;
+    }
+    Il2CppString* get_ColorProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ColorProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ColorProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ColorProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_BrightnessProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BrightnessProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_BrightnessProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BrightnessProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_RadiusProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RadiusProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_RadiusProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RadiusProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdateBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x4b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXLightBinder) == 0x50, "sizeof(UnityEngine_VFX_Utility_VFXLightBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXLightBinder, m_ColorProperty) == 0x28, "UnityEngine_VFX_Utility_VFXLightBinder.m_ColorProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXLightBinder, m_BrightnessProperty) == 0x30, "UnityEngine_VFX_Utility_VFXLightBinder.m_BrightnessProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXLightBinder, m_RadiusProperty) == 0x38, "UnityEngine_VFX_Utility_VFXLightBinder.m_RadiusProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXLightBinder, Target) == 0x40, "UnityEngine_VFX_Utility_VFXLightBinder.Target");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXLightBinder, BindColor) == 0x48, "UnityEngine_VFX_Utility_VFXLightBinder.BindColor");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXLightBinder, BindBrightness) == 0x49, "UnityEngine_VFX_Utility_VFXLightBinder.BindBrightness");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXLightBinder, BindRadius) == 0x4a, "UnityEngine_VFX_Utility_VFXLightBinder.BindRadius");
 
 }  // namespace pha::game

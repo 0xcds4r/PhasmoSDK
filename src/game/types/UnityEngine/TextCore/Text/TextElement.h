@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_TextCore_Glyph;
-struct UnityEngine_TextCore_Text_TextAsset;
-
-struct alignas(8) UnityEngine_TextCore_Text_TextElement : ::pha::il2cpp::Il2CppObject {
-    uint8_t m_ElementType;  // 0x10
-    uint8_t _pad_0x11[0x3];
-    uint32_t m_Unicode;  // 0x14
-    ::pha::game::UnityEngine_TextCore_Text_TextAsset* m_TextAsset;  // 0x18
-    ::pha::game::UnityEngine_TextCore_Glyph* m_Glyph;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_TextElement : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ElementType;  // 0x10
+    uint32_t m_Unicode() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    Il2CppObject* m_TextAsset;  // 0x18
+    Il2CppObject* m_Glyph;  // 0x20
     uint32_t m_GlyphIndex;  // 0x28
     float m_Scale;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextElement");
+        return klass;
+    }
+    Il2CppObject* get_elementType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_elementType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint32_t get_unicode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unicode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_unicode(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_unicode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_textAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_textAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_glyph() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_glyph", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_glyph(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_glyph", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_glyphIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_glyphIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_glyphIndex(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_glyphIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_scale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextElement) == 0x30, "sizeof(UnityEngine_TextCore_Text_TextElement)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElement, m_ElementType) == 0x10, "UnityEngine_TextCore_Text_TextElement.m_ElementType");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElement, m_TextAsset) == 0x18, "UnityEngine_TextCore_Text_TextElement.m_TextAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElement, m_Glyph) == 0x20, "UnityEngine_TextCore_Text_TextElement.m_Glyph");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElement, m_GlyphIndex) == 0x28, "UnityEngine_TextCore_Text_TextElement.m_GlyphIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElement, m_Scale) == 0x2c, "UnityEngine_TextCore_Text_TextElement.m_Scale");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,172 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataSet;
-struct System_Data_PropertyCollection;
-
-struct alignas(8) System_Data_Constraint : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _schemaName;  // 0x10
+#pragma pack(push, 1)
+struct System_Data_Constraint : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _schemaName;  // 0x10
     bool _inCollection;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_Data_DataSet* _dataSet;  // 0x20
-    ::pha::il2cpp::Il2CppString* _name;  // 0x28
-    ::pha::game::System_Data_PropertyCollection* _extendedProperties;  // 0x30
+    Il2CppObject* _dataSet;  // 0x20
+    Il2CppString* _name;  // 0x28
+    Il2CppObject* _extendedProperties;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Constraint");
+        return klass;
+    }
+    Il2CppString* get_ConstraintName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConstraintName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ConstraintName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ConstraintName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_SchemaName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_SchemaName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SchemaName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_InCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InCollection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_InCollection(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InCollection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Table() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Table", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ExtendedProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExtendedProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool ContainsColumn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsColumn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool CanEnableConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanEnableConstraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* Clone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Clone(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void CheckConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckConstraint", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckCanAddToCollection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCanAddToCollection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CanBeRemovedFromCollection(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanBeRemovedFromCollection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void CheckConstraint(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckConstraint", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CheckState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckStateForProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckStateForProperty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get__DataSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__DataSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsConstraintViolated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsConstraintViolated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Constraint) == 0x38, "sizeof(System_Data_Constraint)");
+static_assert(offsetof(System_Data_Constraint, _schemaName) == 0x10, "System_Data_Constraint._schemaName");
+static_assert(offsetof(System_Data_Constraint, _inCollection) == 0x18, "System_Data_Constraint._inCollection");
+static_assert(offsetof(System_Data_Constraint, _dataSet) == 0x20, "System_Data_Constraint._dataSet");
+static_assert(offsetof(System_Data_Constraint, _name) == 0x28, "System_Data_Constraint._name");
+static_assert(offsetof(System_Data_Constraint, _extendedProperties) == 0x30, "System_Data_Constraint._extendedProperties");
 
 }  // namespace pha::game

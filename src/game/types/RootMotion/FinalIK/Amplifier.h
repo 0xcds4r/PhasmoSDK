@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_Amplifier_Body;
+struct Amplifier_Body;
 
-struct alignas(8) RootMotion_FinalIK_Amplifier : ::pha::game::RootMotion_FinalIK_OffsetModifier {
-    Il2CppArray<::pha::game::RootMotion_FinalIK_Amplifier_Body*>* bodies;  // 0x38
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_Amplifier : ::pha::game::RootMotion_FinalIK_OffsetModifier {
+    ::pha::game::Amplifier_Body* bodies;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.Amplifier");
+        return klass;
+    }
+    void OnModifyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnModifyOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_Amplifier) == 0x40, "sizeof(RootMotion_FinalIK_Amplifier)");
+static_assert(offsetof(RootMotion_FinalIK_Amplifier, bodies) == 0x38, "RootMotion_FinalIK_Amplifier.bodies");
 
 }  // namespace pha::game

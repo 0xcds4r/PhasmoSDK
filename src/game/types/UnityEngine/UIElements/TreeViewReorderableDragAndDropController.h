@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct UnityEngine_UIElements_BaseTreeView;
-struct UnityEngine_UIElements_IVisualElementScheduledItem;
-struct UnityEngine_UIElements_TreeViewReorderableDragAndDropController_DropData;
+struct TreeViewReorderableDragAndDropController_DropData;
 
-struct alignas(8) UnityEngine_UIElements_TreeViewReorderableDragAndDropController : ::pha::game::UnityEngine_UIElements_BaseReorderableDragAndDropController {
-    ::pha::game::UnityEngine_UIElements_TreeViewReorderableDragAndDropController_DropData* m_DropData;  // 0x28
-    ::pha::game::UnityEngine_UIElements_BaseTreeView* m_TreeView;  // 0x30
-    ::pha::game::UnityEngine_UIElements_IVisualElementScheduledItem* m_ExpandDropItemScheduledItem;  // 0x38
-    ::pha::game::System_Action* m_ExpandDropItemCallback;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TreeViewReorderableDragAndDropController : ::pha::game::UnityEngine_UIElements_BaseReorderableDragAndDropController {
+    uint8_t _pad_0x20[0x8];
+    ::pha::game::TreeViewReorderableDragAndDropController_DropData* m_DropData;  // 0x28
+    Il2CppObject* m_TreeView;  // 0x30
+    Il2CppObject* m_ExpandDropItemScheduledItem;  // 0x38
+    Il2CppObject* m_ExpandDropItemCallback;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TreeViewReorderableDragAndDropController");
+        return klass;
+    }
+    int32_t CompareId(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareId", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* SetupDragAndDrop(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupDragAndDrop", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* HandleDragAndDrop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleDragAndDrop", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool CanDrop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanDrop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnDrop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DragCleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DragCleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RestoreExpanded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreExpanded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleAutoExpand(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleAutoExpand", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DelayExpandDropItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DelayExpandDropItem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExpandDropItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandDropItem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TreeViewReorderableDragAndDropController) == 0x48, "sizeof(UnityEngine_UIElements_TreeViewReorderableDragAndDropController)");
+static_assert(offsetof(UnityEngine_UIElements_TreeViewReorderableDragAndDropController, m_DropData) == 0x28, "UnityEngine_UIElements_TreeViewReorderableDragAndDropController.m_DropData");
+static_assert(offsetof(UnityEngine_UIElements_TreeViewReorderableDragAndDropController, m_TreeView) == 0x30, "UnityEngine_UIElements_TreeViewReorderableDragAndDropController.m_TreeView");
+static_assert(offsetof(UnityEngine_UIElements_TreeViewReorderableDragAndDropController, m_ExpandDropItemScheduledItem) == 0x38, "UnityEngine_UIElements_TreeViewReorderableDragAndDropController.m_ExpandDropItemScheduledItem");
+static_assert(offsetof(UnityEngine_UIElements_TreeViewReorderableDragAndDropController, m_ExpandDropItemCallback) == 0x40, "UnityEngine_UIElements_TreeViewReorderableDragAndDropController.m_ExpandDropItemCallback");
 
 }  // namespace pha::game

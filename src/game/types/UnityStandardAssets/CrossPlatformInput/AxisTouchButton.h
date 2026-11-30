@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis;
-
-struct alignas(8) UnityStandardAssets_CrossPlatformInput_AxisTouchButton : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* axisName;  // 0x20
+#pragma pack(push, 1)
+struct UnityStandardAssets_CrossPlatformInput_AxisTouchButton : ::pha::unity::MonoBehaviour {
+    Il2CppString* axisName;  // 0x20
     float axisValue;  // 0x28
     float responseSpeed;  // 0x2c
     float returnToCentreSpeed;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityStandardAssets_CrossPlatformInput_AxisTouchButton* m_PairedWith;  // 0x38
-    ::pha::game::UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis* m_Axis;  // 0x40
+    Il2CppObject* m_PairedWith;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.CrossPlatformInput.AxisTouchButton");
+        return klass;
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_CrossPlatformInput_AxisTouchButton) == 0x48, "sizeof(UnityStandardAssets_CrossPlatformInput_AxisTouchButton)");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_AxisTouchButton, axisName) == 0x20, "UnityStandardAssets_CrossPlatformInput_AxisTouchButton.axisName");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_AxisTouchButton, axisValue) == 0x28, "UnityStandardAssets_CrossPlatformInput_AxisTouchButton.axisValue");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_AxisTouchButton, responseSpeed) == 0x2c, "UnityStandardAssets_CrossPlatformInput_AxisTouchButton.responseSpeed");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_AxisTouchButton, returnToCentreSpeed) == 0x30, "UnityStandardAssets_CrossPlatformInput_AxisTouchButton.returnToCentreSpeed");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_AxisTouchButton, m_PairedWith) == 0x38, "UnityStandardAssets_CrossPlatformInput_AxisTouchButton.m_PairedWith");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_AxisTouchButton, field_40) == 0x40, "UnityStandardAssets_CrossPlatformInput_AxisTouchButton.field_40");
 
 }  // namespace pha::game

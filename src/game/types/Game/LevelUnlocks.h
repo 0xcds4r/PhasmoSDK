@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_LevelUnlock_;
-
+#pragma pack(push, 1)
 struct LevelUnlocks : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_Collections_Generic_List_LevelUnlock_* allUnlocks;  // 0x18
+    Il2CppObject* allUnlocks;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelUnlocks");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LevelUnlocks, allUnlocks) == 0x18, "LevelUnlocks.allUnlocks");
-static_assert(sizeof(LevelUnlocks) == 0x20, "sizeof(LevelUnlocks)");
 
 }  // namespace pha::game

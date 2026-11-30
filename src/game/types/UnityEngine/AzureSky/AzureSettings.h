@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AzureSky_AzureSettings : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureSettings : ::pha::il2cpp::Il2CppObject {
     float floatValue;  // 0x10
-    ::pha::unity::Color colorValue;  // 0x14
-    uint8_t _tail_0x24[0x4];
+    Il2CppObject* colorValue;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureSettings");
+        return klass;
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureSettings) == 0x28, "sizeof(UnityEngine_AzureSky_AzureSettings)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSettings, floatValue) == 0x10, "UnityEngine_AzureSky_AzureSettings.floatValue");
+static_assert(offsetof(UnityEngine_AzureSky_AzureSettings, colorValue) == 0x14, "UnityEngine_AzureSky_AzureSettings.colorValue");
 
 }  // namespace pha::game

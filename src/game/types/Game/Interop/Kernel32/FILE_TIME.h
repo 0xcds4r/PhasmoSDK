@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Interop_Kernel32_FILE_TIME {
     uint32_t dwLowDateTime;  // 0x0
     uint32_t dwHighDateTime;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.Kernel32.FILE_TIME");
+        return klass;
+    }
+    int64_t ToTicks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToTicks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppObject* ToDateTimeOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDateTimeOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_Kernel32_FILE_TIME) == 0x8, "sizeof(Interop_Kernel32_FILE_TIME)");
+static_assert(offsetof(Interop_Kernel32_FILE_TIME, dwLowDateTime) == 0x0, "Interop_Kernel32_FILE_TIME.dwLowDateTime");
+static_assert(offsetof(Interop_Kernel32_FILE_TIME, dwHighDateTime) == 0x4, "Interop_Kernel32_FILE_TIME.dwHighDateTime");
 
 }  // namespace pha::game

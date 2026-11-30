@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Word_;
-
-struct alignas(8) Recognissimo_Components_PartialResult : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_Word_* result;  // 0x10
-    ::pha::il2cpp::Il2CppString* partial;  // 0x18
+#pragma pack(push, 1)
+struct Recognissimo_Components_PartialResult {
+    Il2CppObject* result;  // 0x0
+    Il2CppString* partial;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.Components.PartialResult");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_Components_PartialResult) == 0x20, "sizeof(Recognissimo_Components_PartialResult)");
+static_assert(offsetof(Recognissimo_Components_PartialResult, result) == 0x0, "Recognissimo_Components_PartialResult.result");
+static_assert(offsetof(Recognissimo_Components_PartialResult, partial) == 0x8, "Recognissimo_Components_PartialResult.partial");
 
 }  // namespace pha::game

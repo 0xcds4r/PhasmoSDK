@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_Remoting_ActivatedClientTypeEntry : ::pha::game::System_Runtime_Remoting_TypeEntry {
-    ::pha::il2cpp::Il2CppString* applicationUrl;  // 0x20
-    ::pha::game::System_Type* obj_type;  // 0x28
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_ActivatedClientTypeEntry : ::pha::game::System_Runtime_Remoting_TypeEntry {
+    Il2CppString* applicationUrl;  // 0x20
+    Il2CppObject* obj_type;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.ActivatedClientTypeEntry");
+        return klass;
+    }
+    Il2CppString* get_ApplicationUrl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ApplicationUrl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_ContextAttributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContextAttributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ObjectType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_ActivatedClientTypeEntry) == 0x30, "sizeof(System_Runtime_Remoting_ActivatedClientTypeEntry)");
+static_assert(offsetof(System_Runtime_Remoting_ActivatedClientTypeEntry, applicationUrl) == 0x20, "System_Runtime_Remoting_ActivatedClientTypeEntry.applicationUrl");
+static_assert(offsetof(System_Runtime_Remoting_ActivatedClientTypeEntry, obj_type) == 0x28, "System_Runtime_Remoting_ActivatedClientTypeEntry.obj_type");
 
 }  // namespace pha::game

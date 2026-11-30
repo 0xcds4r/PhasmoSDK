@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,6 +22,7 @@
 #include "unity/Types.h"
 
 #include "game/types/GameAnalyticsSDK/Net/Utilities/JSONNode.h"
+#include "game/types/JSONNode/Enumerator.h"
 
 namespace pha::game {
 
@@ -29,14 +31,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__JSONNode_;
-
-struct alignas(8) GameAnalyticsSDK_Net_Utilities_JSONObject : ::pha::game::GameAnalyticsSDK_Net_Utilities_JSONNode {
-    ::pha::game::System_Collections_Generic_Dictionary_string__JSONNode_* m_Dict;  // 0x10
-    bool _inline_;  // 0x18
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Net_Utilities_JSONObject : ::pha::game::GameAnalyticsSDK_Net_Utilities_JSONNode {
+    Il2CppObject* m_Dict;  // 0x10
+    bool inline_;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Net.Utilities.JSONObject");
+        return klass;
+    }
+    ::pha::game::JSONNode_Enumerator GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::JSONNode_Enumerator>(this);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Add(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Remove(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Children() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Children", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void WriteToStringBuilder(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteToStringBuilder", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SerializeBinary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeBinary", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Net_Utilities_JSONObject) == 0x20, "sizeof(GameAnalyticsSDK_Net_Utilities_JSONObject)");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_JSONObject, m_Dict) == 0x10, "GameAnalyticsSDK_Net_Utilities_JSONObject.m_Dict");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_JSONObject, inline_) == 0x18, "GameAnalyticsSDK_Net_Utilities_JSONObject.inline");
 
 }  // namespace pha::game

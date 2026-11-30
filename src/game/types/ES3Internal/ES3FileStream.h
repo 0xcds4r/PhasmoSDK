@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ES3Internal_ES3FileStream : ::pha::game::System_IO_FileStream {
+#pragma pack(push, 1)
+struct ES3Internal_ES3FileStream : ::pha::game::System_IO_FileStream {
     bool isDisposed;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.ES3FileStream");
+        return klass;
+    }
+    static Il2CppString* GetPath(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPath", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppObject* GetFileMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFileMode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetFileAccess(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFileAccess", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x71[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Internal_ES3FileStream) == 0x78, "sizeof(ES3Internal_ES3FileStream)");
+static_assert(offsetof(ES3Internal_ES3FileStream, isDisposed) == 0x70, "ES3Internal_ES3FileStream.isDisposed");
 
 }  // namespace pha::game

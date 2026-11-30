@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Doozy/Runtime/UIManager/Components/UISelectable.h"
-#include "game/types/UnityEngine/DrivenRectTransformTracker.h"
 
 namespace pha::game {
 
@@ -30,34 +30,365 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Common_Events_FloatEvent;
-struct Doozy_Runtime_UIManager_UISliderId;
-struct UnityEngine_RectTransform;
-struct UnityEngine_UI_Image;
+struct u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_;
 
-struct alignas(8) Doozy_Runtime_UIManager_Components_UISlider : ::pha::game::Doozy_Runtime_UIManager_Components_UISelectable {
-    ::pha::game::Doozy_Runtime_UIManager_UISliderId* Id;  // 0x190
-    ::pha::game::Doozy_Runtime_Common_Events_FloatEvent* OnValueChangedCallback;  // 0x198
-    ::pha::game::UnityEngine_RectTransform* FillRect;  // 0x1a0
-    ::pha::game::UnityEngine_RectTransform* HandleRect;  // 0x1a8
-    int32_t Direction;  // 0x1b0
-    float MinValue;  // 0x1b4
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Components_UISlider : ::pha::game::Doozy_Runtime_UIManager_Components_UISelectable {
+    Il2CppObject* field_190;  // 0x190
+    Il2CppObject* field_198;  // 0x198
+    Il2CppObject* FillRect;  // 0x1a0
+    Il2CppObject* HandleRect;  // 0x1a8
+    Il2CppObject* Direction;  // 0x1b0
+    float MinValue() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1b4, sizeof(value)); return value; }
     float MaxValue;  // 0x1b8
     bool WholeNumbers;  // 0x1bc
     uint8_t _pad_0x1bd[0x3];
     float Value;  // 0x1c0
     uint8_t _pad_0x1c4[0x4];
-    ::pha::game::UnityEngine_UI_Image* m_FillImage;  // 0x1c8
-    ::pha::unity::Transform* m_FillTransform;  // 0x1d0
-    ::pha::game::UnityEngine_RectTransform* m_FillContainerRect;  // 0x1d8
-    ::pha::unity::Transform* m_HandleTransform;  // 0x1e0
-    ::pha::game::UnityEngine_RectTransform* m_HandleContainerRect;  // 0x1e8
-    ::pha::unity::Vector2 m_Offset;  // 0x1f0
-    ::pha::game::UnityEngine_DrivenRectTransformTracker m_Tracker;  // 0x1f8
-    bool m_DelayedUpdateVisuals;  // 0x1f9
-    uint8_t _tail_0x1fa[0x6];
+    Il2CppObject* field_1c8;  // 0x1c8
+    Il2CppObject* field_1d0;  // 0x1d0
+    Il2CppObject* field_1d8;  // 0x1d8
+    Il2CppObject* field_1e0;  // 0x1e0
+    Il2CppObject* field_1e8;  // 0x1e8
+    Il2CppObject* field_1f0;  // 0x1f0
+    Il2CppObject* field_1f8;  // 0x1f8
+    bool field_1f9() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1f9, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Components.UISlider");
+        return klass;
+    }
+    static Il2CppObject* GetAvailableSliders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAvailableSliders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void set_value(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_maxValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetSelectedSlider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSelectedSlider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* FindSelectableOnLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSelectableOnLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_minValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    static Il2CppObject* get_availableSliders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_availableSliders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_fillRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fillRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetValueWithoutNotify(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_minValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInitializePotentialDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitializePotentialDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRectTransformDimensionsChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRectTransformDimensionsChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateVisuals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateVisuals", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* FindSelectableOnRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSelectableOnRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* GetAllSlidersInCategory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllSlidersInCategory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void set_fillRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fillRect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool SelectSlider(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectSlider", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* get_database() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_database", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSelected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_normalizedValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalizedValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    ::pha::game::UISelectable_u__d2b__d26__d34__d29__d31__d1c__d36__d1d__d20_ get_selectableType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectableType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UISelectable_u__d2b__d26__d34__d29__d31__d1c__d36__d1d__d20_>(this);
+    }
+    static ::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_* get_stream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_*>();
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d2a__d1e__d36__d2a__d38__d35__d1c__d2b__d1c_ get_direction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_direction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d2a__d1e__d36__d2a__d38__d35__d1c__d2b__d1c_>(this);
+    }
+    void SetDirection(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirection", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_wholeNumbers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wholeNumbers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_handleRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_handleRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_wholeNumbers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wholeNumbers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetSliders(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSliders", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    float get_maxValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_normalizedValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_normalizedValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_handleRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_handleRect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_direction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_direction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* FindSelectableOnUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSelectableOnUp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Rebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* FindSelectableOnDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSelectableOnDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Components_UISlider) == 0x200, "sizeof(Doozy_Runtime_UIManager_Components_UISlider)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, field_190) == 0x190, "Doozy_Runtime_UIManager_Components_UISlider.field_190");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, field_198) == 0x198, "Doozy_Runtime_UIManager_Components_UISlider.field_198");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, FillRect) == 0x1a0, "Doozy_Runtime_UIManager_Components_UISlider.FillRect");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, HandleRect) == 0x1a8, "Doozy_Runtime_UIManager_Components_UISlider.HandleRect");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, Direction) == 0x1b0, "Doozy_Runtime_UIManager_Components_UISlider.Direction");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, MaxValue) == 0x1b8, "Doozy_Runtime_UIManager_Components_UISlider.MaxValue");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, WholeNumbers) == 0x1bc, "Doozy_Runtime_UIManager_Components_UISlider.WholeNumbers");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, Value) == 0x1c0, "Doozy_Runtime_UIManager_Components_UISlider.Value");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, field_1c8) == 0x1c8, "Doozy_Runtime_UIManager_Components_UISlider.field_1c8");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, field_1d0) == 0x1d0, "Doozy_Runtime_UIManager_Components_UISlider.field_1d0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, field_1d8) == 0x1d8, "Doozy_Runtime_UIManager_Components_UISlider.field_1d8");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, field_1e0) == 0x1e0, "Doozy_Runtime_UIManager_Components_UISlider.field_1e0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, field_1e8) == 0x1e8, "Doozy_Runtime_UIManager_Components_UISlider.field_1e8");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, field_1f0) == 0x1f0, "Doozy_Runtime_UIManager_Components_UISlider.field_1f0");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UISlider, field_1f8) == 0x1f8, "Doozy_Runtime_UIManager_Components_UISlider.field_1f8");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FullBodyBipedIK;
+struct OffsetModifier_OffsetLimits;
 
-struct alignas(8) RootMotion_FinalIK_OffsetModifier : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_OffsetModifier : ::pha::unity::MonoBehaviour {
     float weight;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x28
+    Il2CppObject* ik;  // 0x28
     float lastTime;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.OffsetModifier");
+        return klass;
+    }
+    float get_deltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void OnModifyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnModifyOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Initiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ModifyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ModifyOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyLimits(::pha::game::OffsetModifier_OffsetLimits* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyLimits", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_OffsetModifier) == 0x38, "sizeof(RootMotion_FinalIK_OffsetModifier)");
+static_assert(offsetof(RootMotion_FinalIK_OffsetModifier, weight) == 0x20, "RootMotion_FinalIK_OffsetModifier.weight");
+static_assert(offsetof(RootMotion_FinalIK_OffsetModifier, ik) == 0x28, "RootMotion_FinalIK_OffsetModifier.ik");
+static_assert(offsetof(RootMotion_FinalIK_OffsetModifier, lastTime) == 0x30, "RootMotion_FinalIK_OffsetModifier.lastTime");
 
 }  // namespace pha::game

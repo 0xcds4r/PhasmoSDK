@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_GameObject_;
-struct System_Collections_Generic_List_Sensor_;
-
-struct alignas(8) Micosmo_SensorToolkit_SteerAvoid : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_Sensor_* Sensors;  // 0x10
-    ::pha::game::System_Collections_Generic_List_GameObject_* ignoreList;  // 0x18
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_SteerAvoid : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Sensors;  // 0x10
+    Il2CppObject* ignoreList;  // 0x18
     float DesiredDistance;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.SteerAvoid");
+        return klass;
+    }
+    Il2CppObject* get_IgnoreList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_SteerAvoid) == 0x28, "sizeof(Micosmo_SensorToolkit_SteerAvoid)");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerAvoid, Sensors) == 0x10, "Micosmo_SensorToolkit_SteerAvoid.Sensors");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerAvoid, ignoreList) == 0x18, "Micosmo_SensorToolkit_SteerAvoid.ignoreList");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerAvoid, DesiredDistance) == 0x20, "Micosmo_SensorToolkit_SteerAvoid.DesiredDistance");
 
 }  // namespace pha::game

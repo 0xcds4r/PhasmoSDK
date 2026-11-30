@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_TwistSolver : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Transform* transform;  // 0x10
-    ::pha::unity::Transform* parent;  // 0x18
-    Il2CppArray<::pha::unity::Transform*>* children;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_TwistSolver : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* transform;  // 0x10
+    Il2CppObject* parent;  // 0x18
+    Il2CppObject* children;  // 0x20
     float weight;  // 0x28
     float parentChildCrossfade;  // 0x2c
     float twistAngleOffset;  // 0x30
-    ::pha::unity::Vector3 twistAxis;  // 0x34
-    ::pha::unity::Vector3 axis;  // 0x40
-    ::pha::unity::Vector3 axisRelativeToParentDefault;  // 0x4c
-    ::pha::unity::Vector3 axisRelativeToChildDefault;  // 0x58
-    uint8_t _pad_0x64[0x4];
-    Il2CppArray<::pha::unity::Quaternion*>* childRotations;  // 0x68
+    Il2CppObject* twistAxis;  // 0x34
+    uint8_t _pad_0x3c[0x4];
+    Il2CppObject* axis;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* axisRelativeToParentDefault;  // 0x4c
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* axisRelativeToChildDefault;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* childRotations;  // 0x68
     bool inititated;  // 0x70
     uint8_t _pad_0x71[0x3];
-    ::pha::unity::Quaternion defaultLocalRotation;  // 0x74
-    uint8_t _pad_0x84[0x4];
-    Il2CppArray<::pha::unity::Quaternion*>* defaultChildLocalRotations;  // 0x88
+    Il2CppObject* defaultLocalRotation;  // 0x74
+    uint8_t _pad_0x7c[0xc];
+    Il2CppObject* defaultChildLocalRotations;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.TwistSolver");
+        return klass;
+    }
+    void Initiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Relax() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Relax", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_TwistSolver) == 0x90, "sizeof(RootMotion_FinalIK_TwistSolver)");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, transform) == 0x10, "RootMotion_FinalIK_TwistSolver.transform");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, parent) == 0x18, "RootMotion_FinalIK_TwistSolver.parent");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, children) == 0x20, "RootMotion_FinalIK_TwistSolver.children");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, weight) == 0x28, "RootMotion_FinalIK_TwistSolver.weight");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, parentChildCrossfade) == 0x2c, "RootMotion_FinalIK_TwistSolver.parentChildCrossfade");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, twistAngleOffset) == 0x30, "RootMotion_FinalIK_TwistSolver.twistAngleOffset");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, twistAxis) == 0x34, "RootMotion_FinalIK_TwistSolver.twistAxis");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, axis) == 0x40, "RootMotion_FinalIK_TwistSolver.axis");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, axisRelativeToParentDefault) == 0x4c, "RootMotion_FinalIK_TwistSolver.axisRelativeToParentDefault");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, axisRelativeToChildDefault) == 0x58, "RootMotion_FinalIK_TwistSolver.axisRelativeToChildDefault");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, childRotations) == 0x68, "RootMotion_FinalIK_TwistSolver.childRotations");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, inititated) == 0x70, "RootMotion_FinalIK_TwistSolver.inititated");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, defaultLocalRotation) == 0x74, "RootMotion_FinalIK_TwistSolver.defaultLocalRotation");
+static_assert(offsetof(RootMotion_FinalIK_TwistSolver, defaultChildLocalRotations) == 0x88, "RootMotion_FinalIK_TwistSolver.defaultChildLocalRotations");
 
 }  // namespace pha::game

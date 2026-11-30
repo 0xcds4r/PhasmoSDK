@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,166 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Xml_Serialization_TypeData;
-
-struct alignas(8) System_Xml_Serialization_XmlTypeMapping : ::pha::game::System_Xml_Serialization_XmlMapping {
-    ::pha::il2cpp::Il2CppString* xmlType;  // 0x48
-    ::pha::il2cpp::Il2CppString* xmlTypeNamespace;  // 0x50
-    ::pha::game::System_Xml_Serialization_TypeData* type;  // 0x58
-    ::pha::game::System_Xml_Serialization_XmlTypeMapping* baseMap;  // 0x60
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlTypeMapping : ::pha::game::System_Xml_Serialization_XmlMapping {
+    Il2CppString* xmlType;  // 0x48
+    Il2CppString* xmlTypeNamespace;  // 0x50
+    Il2CppObject* type;  // 0x58
+    Il2CppObject* baseMap;  // 0x60
     bool multiReferenceType;  // 0x68
     bool includeInSchema;  // 0x69
     bool isNullable;  // 0x6a
     bool isAny;  // 0x6b
     uint8_t _pad_0x6c[0x4];
-    ::pha::game::System_Collections_ArrayList* _derivedTypes;  // 0x70
+    Il2CppObject* _derivedTypes;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlTypeMapping");
+        return klass;
+    }
+    Il2CppString* get_TypeFullName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeFullName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_TypeData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_XmlType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_XmlType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_XmlType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_XmlTypeNamespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlTypeNamespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_XmlTypeNamespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_XmlTypeNamespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasXmlTypeNamespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasXmlTypeNamespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_DerivedTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DerivedTypes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_MultiReferenceType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MultiReferenceType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_BaseMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_BaseMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BaseMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_IncludeInSchema(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IncludeInSchema", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsNullable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNullable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsNullable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsNullable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsAny() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAny", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsAny(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsAny", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetRealTypeMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRealTypeMap", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRealElementMap(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRealElementMap", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void UpdateRoot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRoot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlTypeMapping) == 0x78, "sizeof(System_Xml_Serialization_XmlTypeMapping)");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapping, xmlType) == 0x48, "System_Xml_Serialization_XmlTypeMapping.xmlType");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapping, xmlTypeNamespace) == 0x50, "System_Xml_Serialization_XmlTypeMapping.xmlTypeNamespace");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapping, type) == 0x58, "System_Xml_Serialization_XmlTypeMapping.type");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapping, baseMap) == 0x60, "System_Xml_Serialization_XmlTypeMapping.baseMap");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapping, multiReferenceType) == 0x68, "System_Xml_Serialization_XmlTypeMapping.multiReferenceType");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapping, includeInSchema) == 0x69, "System_Xml_Serialization_XmlTypeMapping.includeInSchema");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapping, isNullable) == 0x6a, "System_Xml_Serialization_XmlTypeMapping.isNullable");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapping, isAny) == 0x6b, "System_Xml_Serialization_XmlTypeMapping.isAny");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapping, _derivedTypes) == 0x70, "System_Xml_Serialization_XmlTypeMapping._derivedTypes");
 
 }  // namespace pha::game

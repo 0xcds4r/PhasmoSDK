@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,172 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_MethodInfo;
-struct System_Type;
-struct System_Xml_Schema_XmlSchemaPatternFacet;
-
-struct alignas(8) System_Xml_Serialization_TypeData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Type* type;  // 0x10
-    ::pha::il2cpp::Il2CppString* elementName;  // 0x18
-    int32_t sType;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Type* listItemType;  // 0x28
-    ::pha::il2cpp::Il2CppString* typeName;  // 0x30
-    ::pha::il2cpp::Il2CppString* fullTypeName;  // 0x38
-    ::pha::game::System_Xml_Serialization_TypeData* listItemTypeData;  // 0x40
-    ::pha::game::System_Xml_Serialization_TypeData* mappedType;  // 0x48
-    ::pha::game::System_Xml_Schema_XmlSchemaPatternFacet* facet;  // 0x50
-    ::pha::game::System_Reflection_MethodInfo* typeConvertor;  // 0x58
+#pragma pack(push, 1)
+struct System_Xml_Serialization_TypeData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* type;  // 0x10
+    Il2CppString* elementName;  // 0x18
+    Il2CppObject* sType;  // 0x20
+    Il2CppObject* listItemType;  // 0x28
+    Il2CppString* typeName;  // 0x30
+    Il2CppString* fullTypeName;  // 0x38
+    Il2CppObject* listItemTypeData;  // 0x40
+    Il2CppObject* mappedType;  // 0x48
+    Il2CppObject* facet;  // 0x50
+    Il2CppObject* typeConvertor;  // 0x58
     bool hasPublicConstructor;  // 0x60
     bool nullableOverride;  // 0x61
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.TypeData");
+        return klass;
+    }
+    void LookupTypeConvertor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookupTypeConvertor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ConvertForAssignment(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertForAssignment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_TypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_XmlType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_FullTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FullTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_SchemaType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsListType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsListType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsComplexType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsComplexType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsNullable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNullable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsNullable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsNullable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ListItemTypeData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ListItemTypeData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ListItemType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ListItemType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsXsdType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsXsdType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HasPublicConstructor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasPublicConstructor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* GetIndexerProperty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexerProperty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateMissingAddMethodException(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMissingAddMethodException", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetGenericListItemType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericListItemType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
     uint8_t _tail_0x62[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_TypeData) == 0x68, "sizeof(System_Xml_Serialization_TypeData)");
+static_assert(offsetof(System_Xml_Serialization_TypeData, type) == 0x10, "System_Xml_Serialization_TypeData.type");
+static_assert(offsetof(System_Xml_Serialization_TypeData, elementName) == 0x18, "System_Xml_Serialization_TypeData.elementName");
+static_assert(offsetof(System_Xml_Serialization_TypeData, sType) == 0x20, "System_Xml_Serialization_TypeData.sType");
+static_assert(offsetof(System_Xml_Serialization_TypeData, listItemType) == 0x28, "System_Xml_Serialization_TypeData.listItemType");
+static_assert(offsetof(System_Xml_Serialization_TypeData, typeName) == 0x30, "System_Xml_Serialization_TypeData.typeName");
+static_assert(offsetof(System_Xml_Serialization_TypeData, fullTypeName) == 0x38, "System_Xml_Serialization_TypeData.fullTypeName");
+static_assert(offsetof(System_Xml_Serialization_TypeData, listItemTypeData) == 0x40, "System_Xml_Serialization_TypeData.listItemTypeData");
+static_assert(offsetof(System_Xml_Serialization_TypeData, mappedType) == 0x48, "System_Xml_Serialization_TypeData.mappedType");
+static_assert(offsetof(System_Xml_Serialization_TypeData, facet) == 0x50, "System_Xml_Serialization_TypeData.facet");
+static_assert(offsetof(System_Xml_Serialization_TypeData, typeConvertor) == 0x58, "System_Xml_Serialization_TypeData.typeConvertor");
+static_assert(offsetof(System_Xml_Serialization_TypeData, hasPublicConstructor) == 0x60, "System_Xml_Serialization_TypeData.hasPublicConstructor");
+static_assert(offsetof(System_Xml_Serialization_TypeData, nullableOverride) == 0x61, "System_Xml_Serialization_TypeData.nullableOverride");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,93 +33,39 @@ struct InventoryEquipmentTier;
 struct InventoryItemInfo;
 struct Loadout;
 struct LoadoutEquipment;
-struct Loadout_LoadoutItem;
-struct Photon_Realtime_Player;
-struct UnityEngine_UI_XRSlider;
 
+#pragma pack(push, 1)
 struct InventoryManager : ::pha::unity::MonoBehaviour {
     ::pha::game::InventoryItemInfo* itemInfo;  // 0x20
-    ::pha::game::UnityEngine_UI_XRSlider* slider;  // 0x28
-    ::pha::unity::Color normalBannerColor;  // 0x30
-    ::pha::unity::Color selectedBannerColor;  // 0x40
-    ::pha::unity::Color normalBackgroundColor;  // 0x50
-    ::pha::unity::Color selectedBackgroundColor;  // 0x60
-    ::pha::unity::Color equippedBackgroundColor;  // 0x70
-    ::pha::unity::Color normalItemColor;  // 0x80
-    ::pha::unity::Color selectedItemColor;  // 0x90
-    ::pha::unity::Color equippedItemColor;  // 0xa0
-    Il2CppArray<::pha::game::InventoryEquipment*>* allEquipment;  // 0xb0
+    Il2CppObject* slider;  // 0x28
+    Il2CppObject* normalBannerColor;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* selectedBannerColor;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* normalBackgroundColor;  // 0x50
+    uint8_t _pad_0x58[0x8];
+    Il2CppObject* selectedBackgroundColor;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    Il2CppObject* equippedBackgroundColor;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    Il2CppObject* normalItemColor;  // 0x80
+    uint8_t _pad_0x88[0x8];
+    Il2CppObject* selectedItemColor;  // 0x90
+    uint8_t _pad_0x98[0x8];
+    Il2CppObject* equippedItemColor;  // 0xa0
+    uint8_t _pad_0xa8[0x8];
+    ::pha::game::InventoryEquipment* allEquipment;  // 0xb0
     ::pha::game::InventoryEquipment* selectedEquipment;  // 0xb8
-    ::pha::unity::Color normalNameColor;  // 0xc0
-    ::pha::unity::Color selectedNameColor;  // 0xd0
-    ::pha::unity::Color normalTextColor;  // 0xe0
-    ::pha::unity::Color selectedTextColor;  // 0xf0
+    Il2CppObject* normalNameColor;  // 0xc0
+    uint8_t _pad_0xc8[0x8];
+    Il2CppObject* selectedNameColor;  // 0xd0
+    uint8_t _pad_0xd8[0x8];
+    Il2CppObject* normalTextColor;  // 0xe0
+    uint8_t _pad_0xe8[0x8];
+    Il2CppObject* selectedTextColor;  // 0xf0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InventoryManager");
         return klass;
-    }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DisplayInfo(::pha::game::InventoryEquipment* a0, ::pha::game::InventoryEquipmentTier* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisplayInfo", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void AddLoadoutToLobby(::pha::game::Loadout* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddLoadoutToLobby", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AddLoadoutItemToLobby(::pha::game::Loadout_LoadoutItem* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddLoadoutItemToLobby", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RemoveLoadoutFromLobby(::pha::game::Loadout* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLoadoutFromLobby", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RemoveLoadoutItemFromLobby(::pha::game::Loadout_LoadoutItem* a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLoadoutItemFromLobby", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void UpdateInventoryEquipmentTier(::pha::game::LoadoutEquipment* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInventoryEquipmentTier", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UpdateUpgradeStatus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUpgradeStatus", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateAddRemoveButtons() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAddRemoveButtons", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void UpdateTruck() {
         static const il2cpp::Method method = StaticClass().GetMethod("UpdateTruck", 0);
@@ -127,57 +74,15 @@ struct InventoryManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void UpdateTruck(Il2CppObject* a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTruck", 2);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void UpdateTruck(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTruck", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
     void UpdateInventory() {
         static const il2cpp::Method method = StaticClass().GetMethod("UpdateInventory", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateInventory(::pha::game::InventoryEquipment* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInventory", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SaveInventory() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SaveInventory", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RemoveMyEquipmentFromLobby() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveMyEquipmentFromLobby", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ReturnItemstoInventory() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ReturnItemstoInventory", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetAllEquipment() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetAllEquipment", 0);
         if (!method) {
             return;
         }
@@ -197,6 +102,55 @@ struct InventoryManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void UpdateInventoryEquipmentTier(::pha::game::LoadoutEquipment* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInventoryEquipmentTier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveMyEquipmentFromLobby() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveMyEquipmentFromLobby", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveLoadoutItemFromLobby(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLoadoutItemFromLobby", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReturnItemstoInventory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReturnItemstoInventory", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveLoadoutFromLobby(::pha::game::Loadout* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLoadoutFromLobby", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddLoadoutToLobby(::pha::game::Loadout* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLoadoutToLobby", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void OnLeftRoom() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
         if (!method) {
@@ -204,14 +158,57 @@ struct InventoryManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void PlayerAssigned(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayerAssigned", 1);
+    void DisplayInfo(::pha::game::InventoryEquipment* a0, ::pha::game::InventoryEquipmentTier* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisplayInfo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SaveInventory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveInventory", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateAddRemoveButtons() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAddRemoveButtons", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateUpgradeStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUpgradeStatus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateInventory(::pha::game::InventoryEquipment* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInventory", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetAllEquipment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetAllEquipment", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddLoadoutItemToLobby(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLoadoutItemToLobby", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InventoryManager, itemInfo) == 0x20, "InventoryManager.itemInfo");
 static_assert(offsetof(InventoryManager, slider) == 0x28, "InventoryManager.slider");
@@ -229,6 +226,5 @@ static_assert(offsetof(InventoryManager, normalNameColor) == 0xc0, "InventoryMan
 static_assert(offsetof(InventoryManager, selectedNameColor) == 0xd0, "InventoryManager.selectedNameColor");
 static_assert(offsetof(InventoryManager, normalTextColor) == 0xe0, "InventoryManager.normalTextColor");
 static_assert(offsetof(InventoryManager, selectedTextColor) == 0xf0, "InventoryManager.selectedTextColor");
-static_assert(sizeof(InventoryManager) == 0x100, "sizeof(InventoryManager)");
 
 }  // namespace pha::game

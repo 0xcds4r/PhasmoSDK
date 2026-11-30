@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_MeshCombiner;
-struct UnityEngine_LODGroup;
-
-struct alignas(8) MeshCombineStudio_DisabledLODGroup : ::pha::unity::MonoBehaviour {
-    ::pha::game::MeshCombineStudio_MeshCombiner* meshCombiner;  // 0x20
-    ::pha::game::UnityEngine_LODGroup* lodGroup;  // 0x28
+#pragma pack(push, 1)
+struct MeshCombineStudio_DisabledLODGroup : ::pha::unity::MonoBehaviour {
+    Il2CppObject* meshCombiner;  // 0x20
+    Il2CppObject* lodGroup;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.DisabledLODGroup");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_DisabledLODGroup) == 0x30, "sizeof(MeshCombineStudio_DisabledLODGroup)");
+static_assert(offsetof(MeshCombineStudio_DisabledLODGroup, meshCombiner) == 0x20, "MeshCombineStudio_DisabledLODGroup.meshCombiner");
+static_assert(offsetof(MeshCombineStudio_DisabledLODGroup, lodGroup) == 0x28, "MeshCombineStudio_DisabledLODGroup.lodGroup");
 
 }  // namespace pha::game

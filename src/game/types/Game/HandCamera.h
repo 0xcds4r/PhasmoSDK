@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,44 +31,47 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct CCTVController;
-struct DG_Tweening_Sequence;
-struct Micosmo_SensorToolkit_Sensor;
-struct PhotoValues;
-struct System_Collections_Generic_List_KeyValuePair_Evidence__float__;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Light;
 
+#pragma pack(push, 1)
 struct HandCamera : ::pha::game::Equipment {
-    ::pha::game::CCTVController* cctvController;  // 0x170
-    ::pha::unity::Camera* cam;  // 0x178
-    ::pha::game::UnityEngine_Light* flashLight;  // 0x180
-    ::pha::game::Micosmo_SensorToolkit_Sensor* cameraSensor;  // 0x188
-    ::pha::game::PhotoValues* ghostPhotoValue;  // 0x190
-    ::pha::unity::Transform* flipHinge;  // 0x198
-    ::pha::game::UnityEngine_AudioClip* flipUpClip;  // 0x1a0
-    ::pha::unity::Renderer* screen;  // 0x1a8
-    ::pha::unity::Renderer* animatedScreen;  // 0x1b0
-    ::pha::unity::Vector3 viewPos;  // 0x1b8
-    uint8_t _pad_0x1c4[0x4];
-    ::pha::game::DG_Tweening_Sequence* screenshotSequence;  // 0x1c8
-    ::pha::game::System_Collections_Generic_List_KeyValuePair_Evidence__float__* pointsSortedList;  // 0x1d0
+    ::pha::game::CCTVController* cctvController;  // 0x3d8
+    Il2CppObject* cam;  // 0x3e0
+    Il2CppObject* flashLight;  // 0x3e8
+    Il2CppObject* cameraSensor;  // 0x3f0
+    float minimumStrengthToShowIndicators;  // 0x3f8
+    Il2CppObject* evidenceDetectedEmissionColor;  // 0x3fc
+    uint8_t _pad_0x404[0x8];
+    Il2CppObject* duplicateEvidenceEmissionColor;  // 0x40c
+    uint8_t _pad_0x414[0x8];
+    Il2CppObject* noEvidenceEmissionColor;  // 0x41c
+    uint8_t _pad_0x424[0xc];
+    Il2CppObject* flipHinge;  // 0x430
+    Il2CppObject* flipHingeRenderer;  // 0x438
+    Il2CppObject* flipUpClip;  // 0x440
+    Il2CppObject* polaroid;  // 0x448
+    Il2CppObject* screen;  // 0x450
+    Il2CppObject* animatedScreen;  // 0x458
+    bool field_460;  // 0x460
+    uint8_t _pad_0x461[0x3];
+    Il2CppObject* viewPos;  // 0x464
+    uint8_t _pad_0x46c[0x4];
+    Il2CppObject* evidenceIndicator;  // 0x470
+    Il2CppObject* evidenceText;  // 0x478
+    float duplicateEvidenceIndicatorAlpha;  // 0x480
+    uint8_t _pad_0x484[0x4];
+    Il2CppString* field_488;  // 0x488
+    Il2CppObject* field_490;  // 0x490
+    Il2CppObject* field_494() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x494, sizeof(value)); return value; }
+    Il2CppObject* screenshotSequence;  // 0x498
+    Il2CppObject* pointsSortedList;  // 0x4a0
+    bool field_4a8;  // 0x4a8
+    uint8_t _pad_0x4a9[0x7];
+    Il2CppObject* field_4b0;  // 0x4b0
+    Il2CppObject* field_4b8;  // 0x4b8
+    Il2CppObject* field_4c0;  // 0x4c0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HandCamera");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -76,68 +80,40 @@ struct HandCamera : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    Il2CppObject* AddPhotoToJournal(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPhotoToJournal", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    bool CanUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanUse", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppObject* Flash() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Flash", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void ProcessPhoto() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ProcessPhoto", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* AddPhotoToJournal(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddPhotoToJournal", 4);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
-    }
-    void ToggleCamera(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleCamera", 1);
+    void OnInventorySwitch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwitch", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void AnimateTakenPicture() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AnimateTakenPicture", 0);
+    void UseAnimationNetwork(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationNetwork", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
     void GrabNetworked(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
@@ -146,8 +122,8 @@ struct HandCamera : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0);
     }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -160,20 +136,84 @@ struct HandCamera : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
+    void VFXAnimationEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VFXAnimationEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndOfAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndOfAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ToggleCamera(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(HandCamera, cctvController) == 0x170, "HandCamera.cctvController");
-static_assert(offsetof(HandCamera, cam) == 0x178, "HandCamera.cam");
-static_assert(offsetof(HandCamera, flashLight) == 0x180, "HandCamera.flashLight");
-static_assert(offsetof(HandCamera, cameraSensor) == 0x188, "HandCamera.cameraSensor");
-static_assert(offsetof(HandCamera, ghostPhotoValue) == 0x190, "HandCamera.ghostPhotoValue");
-static_assert(offsetof(HandCamera, flipHinge) == 0x198, "HandCamera.flipHinge");
-static_assert(offsetof(HandCamera, flipUpClip) == 0x1a0, "HandCamera.flipUpClip");
-static_assert(offsetof(HandCamera, screen) == 0x1a8, "HandCamera.screen");
-static_assert(offsetof(HandCamera, animatedScreen) == 0x1b0, "HandCamera.animatedScreen");
-static_assert(offsetof(HandCamera, viewPos) == 0x1b8, "HandCamera.viewPos");
-static_assert(offsetof(HandCamera, screenshotSequence) == 0x1c8, "HandCamera.screenshotSequence");
-static_assert(offsetof(HandCamera, pointsSortedList) == 0x1d0, "HandCamera.pointsSortedList");
-static_assert(sizeof(HandCamera) == 0x1d8, "sizeof(HandCamera)");
+static_assert(offsetof(HandCamera, cctvController) == 0x3d8, "HandCamera.cctvController");
+static_assert(offsetof(HandCamera, cam) == 0x3e0, "HandCamera.cam");
+static_assert(offsetof(HandCamera, flashLight) == 0x3e8, "HandCamera.flashLight");
+static_assert(offsetof(HandCamera, cameraSensor) == 0x3f0, "HandCamera.cameraSensor");
+static_assert(offsetof(HandCamera, minimumStrengthToShowIndicators) == 0x3f8, "HandCamera.minimumStrengthToShowIndicators");
+static_assert(offsetof(HandCamera, evidenceDetectedEmissionColor) == 0x3fc, "HandCamera.evidenceDetectedEmissionColor");
+static_assert(offsetof(HandCamera, duplicateEvidenceEmissionColor) == 0x40c, "HandCamera.duplicateEvidenceEmissionColor");
+static_assert(offsetof(HandCamera, noEvidenceEmissionColor) == 0x41c, "HandCamera.noEvidenceEmissionColor");
+static_assert(offsetof(HandCamera, flipHinge) == 0x430, "HandCamera.flipHinge");
+static_assert(offsetof(HandCamera, flipHingeRenderer) == 0x438, "HandCamera.flipHingeRenderer");
+static_assert(offsetof(HandCamera, flipUpClip) == 0x440, "HandCamera.flipUpClip");
+static_assert(offsetof(HandCamera, polaroid) == 0x448, "HandCamera.polaroid");
+static_assert(offsetof(HandCamera, screen) == 0x450, "HandCamera.screen");
+static_assert(offsetof(HandCamera, animatedScreen) == 0x458, "HandCamera.animatedScreen");
+static_assert(offsetof(HandCamera, field_460) == 0x460, "HandCamera.field_460");
+static_assert(offsetof(HandCamera, viewPos) == 0x464, "HandCamera.viewPos");
+static_assert(offsetof(HandCamera, evidenceIndicator) == 0x470, "HandCamera.evidenceIndicator");
+static_assert(offsetof(HandCamera, evidenceText) == 0x478, "HandCamera.evidenceText");
+static_assert(offsetof(HandCamera, duplicateEvidenceIndicatorAlpha) == 0x480, "HandCamera.duplicateEvidenceIndicatorAlpha");
+static_assert(offsetof(HandCamera, field_488) == 0x488, "HandCamera.field_488");
+static_assert(offsetof(HandCamera, field_490) == 0x490, "HandCamera.field_490");
+static_assert(offsetof(HandCamera, screenshotSequence) == 0x498, "HandCamera.screenshotSequence");
+static_assert(offsetof(HandCamera, pointsSortedList) == 0x4a0, "HandCamera.pointsSortedList");
+static_assert(offsetof(HandCamera, field_4a8) == 0x4a8, "HandCamera.field_4a8");
+static_assert(offsetof(HandCamera, field_4b0) == 0x4b0, "HandCamera.field_4b0");
+static_assert(offsetof(HandCamera, field_4b8) == 0x4b8, "HandCamera.field_4b8");
+static_assert(offsetof(HandCamera, field_4c0) == 0x4c0, "HandCamera.field_4c0");
 
 }  // namespace pha::game

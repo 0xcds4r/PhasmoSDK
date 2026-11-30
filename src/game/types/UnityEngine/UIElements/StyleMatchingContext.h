@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_VisualElement__MatchResultInfo_;
-struct System_Collections_Generic_List_StyleSheet_;
-struct UnityEngine_UIElements_AncestorFilter;
-struct UnityEngine_UIElements_StyleVariableContext;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_StyleMatchingContext : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_StyleSheet_* m_StyleSheetStack;  // 0x10
-    ::pha::game::UnityEngine_UIElements_StyleVariableContext* variableContext;  // 0x18
-    ::pha::game::UnityEngine_UIElements_VisualElement* currentElement;  // 0x20
-    ::pha::game::System_Action_VisualElement__MatchResultInfo_* processResult;  // 0x28
-    ::pha::game::UnityEngine_UIElements_AncestorFilter* ancestorFilter;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleMatchingContext : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_StyleSheetStack;  // 0x10
+    Il2CppObject* variableContext;  // 0x18
+    Il2CppObject* currentElement;  // 0x20
+    Il2CppObject* processResult;  // 0x28
+    Il2CppObject* ancestorFilter;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleMatchingContext");
+        return klass;
+    }
+    int32_t get_styleSheetCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_styleSheetCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void AddStyleSheet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddStyleSheet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveStyleSheetRange(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveStyleSheetRange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetStyleSheetAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleSheetAt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleMatchingContext) == 0x38, "sizeof(UnityEngine_UIElements_StyleMatchingContext)");
+static_assert(offsetof(UnityEngine_UIElements_StyleMatchingContext, m_StyleSheetStack) == 0x10, "UnityEngine_UIElements_StyleMatchingContext.m_StyleSheetStack");
+static_assert(offsetof(UnityEngine_UIElements_StyleMatchingContext, variableContext) == 0x18, "UnityEngine_UIElements_StyleMatchingContext.variableContext");
+static_assert(offsetof(UnityEngine_UIElements_StyleMatchingContext, currentElement) == 0x20, "UnityEngine_UIElements_StyleMatchingContext.currentElement");
+static_assert(offsetof(UnityEngine_UIElements_StyleMatchingContext, processResult) == 0x28, "UnityEngine_UIElements_StyleMatchingContext.processResult");
+static_assert(offsetof(UnityEngine_UIElements_StyleMatchingContext, ancestorFilter) == 0x30, "UnityEngine_UIElements_StyleMatchingContext.ancestorFilter");
 
 }  // namespace pha::game

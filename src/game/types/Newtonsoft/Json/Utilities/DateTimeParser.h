@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Utilities_DateTimeParser : ::pha::il2cpp::Il2CppObject {
-    int32_t Year;  // 0x10
-    int32_t Month;  // 0x14
-    int32_t Day;  // 0x18
-    int32_t Hour;  // 0x1c
-    int32_t Minute;  // 0x20
-    int32_t Second;  // 0x24
-    int32_t Fraction;  // 0x28
-    int32_t ZoneHour;  // 0x2c
-    int32_t ZoneMinute;  // 0x30
-    int32_t Zone;  // 0x34
-    Il2CppArray<char16_t>* _text;  // 0x38
-    int32_t _end;  // 0x40
-    uint8_t _tail_0x44[0x4];
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_DateTimeParser {
+    int32_t Year;  // 0x0
+    int32_t Month;  // 0x4
+    int32_t Day;  // 0x8
+    int32_t Hour;  // 0xc
+    int32_t Minute;  // 0x10
+    int32_t Second;  // 0x14
+    int32_t Fraction;  // 0x18
+    int32_t ZoneHour;  // 0x1c
+    int32_t ZoneMinute;  // 0x20
+    Il2CppObject* Zone;  // 0x24
+    char16_t _text() const { char16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    uint8_t _pad_0x2c[0x4];
+    int32_t _end;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.DateTimeParser");
+        return klass;
+    }
+    bool Parse(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool ParseDate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseDate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ParseTimeAndZoneAndWhitespace(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseTimeAndZoneAndWhitespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ParseTime(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ParseZone(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseZone", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Parse4Digit(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse4Digit", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Parse2Digit(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse2Digit", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool ParseChar(int32_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseChar", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_DateTimeParser) == 0x48, "sizeof(Newtonsoft_Json_Utilities_DateTimeParser)");
+static_assert(offsetof(Newtonsoft_Json_Utilities_DateTimeParser, Year) == 0x0, "Newtonsoft_Json_Utilities_DateTimeParser.Year");
+static_assert(offsetof(Newtonsoft_Json_Utilities_DateTimeParser, Month) == 0x4, "Newtonsoft_Json_Utilities_DateTimeParser.Month");
+static_assert(offsetof(Newtonsoft_Json_Utilities_DateTimeParser, Day) == 0x8, "Newtonsoft_Json_Utilities_DateTimeParser.Day");
+static_assert(offsetof(Newtonsoft_Json_Utilities_DateTimeParser, Hour) == 0xc, "Newtonsoft_Json_Utilities_DateTimeParser.Hour");
+static_assert(offsetof(Newtonsoft_Json_Utilities_DateTimeParser, Minute) == 0x10, "Newtonsoft_Json_Utilities_DateTimeParser.Minute");
+static_assert(offsetof(Newtonsoft_Json_Utilities_DateTimeParser, Second) == 0x14, "Newtonsoft_Json_Utilities_DateTimeParser.Second");
+static_assert(offsetof(Newtonsoft_Json_Utilities_DateTimeParser, Fraction) == 0x18, "Newtonsoft_Json_Utilities_DateTimeParser.Fraction");
+static_assert(offsetof(Newtonsoft_Json_Utilities_DateTimeParser, ZoneHour) == 0x1c, "Newtonsoft_Json_Utilities_DateTimeParser.ZoneHour");
+static_assert(offsetof(Newtonsoft_Json_Utilities_DateTimeParser, ZoneMinute) == 0x20, "Newtonsoft_Json_Utilities_DateTimeParser.ZoneMinute");
+static_assert(offsetof(Newtonsoft_Json_Utilities_DateTimeParser, Zone) == 0x24, "Newtonsoft_Json_Utilities_DateTimeParser.Zone");
+static_assert(offsetof(Newtonsoft_Json_Utilities_DateTimeParser, _end) == 0x30, "Newtonsoft_Json_Utilities_DateTimeParser._end");
 
 }  // namespace pha::game

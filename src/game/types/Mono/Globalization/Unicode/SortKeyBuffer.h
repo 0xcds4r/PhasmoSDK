@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Globalization_Unicode_SortKeyBuffer : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* l1b;  // 0x10
-    Il2CppArray<uint8_t>* l2b;  // 0x18
-    Il2CppArray<uint8_t>* l3b;  // 0x20
-    Il2CppArray<uint8_t>* l4sb;  // 0x28
-    Il2CppArray<uint8_t>* l4tb;  // 0x30
-    Il2CppArray<uint8_t>* l4kb;  // 0x38
-    Il2CppArray<uint8_t>* l4wb;  // 0x40
-    Il2CppArray<uint8_t>* l5b;  // 0x48
-    ::pha::il2cpp::Il2CppString* source;  // 0x50
+#pragma pack(push, 1)
+struct Mono_Globalization_Unicode_SortKeyBuffer : ::pha::il2cpp::Il2CppObject {
+    uint8_t l1b;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    uint8_t l2b;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    uint8_t l3b;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    uint8_t l4sb;  // 0x28
+    uint8_t _pad_0x29[0x7];
+    uint8_t l4tb;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    uint8_t l4kb;  // 0x38
+    uint8_t _pad_0x39[0x7];
+    uint8_t l4wb;  // 0x40
+    uint8_t _pad_0x41[0x7];
+    uint8_t l5b;  // 0x48
+    uint8_t _pad_0x49[0x7];
+    Il2CppString* source;  // 0x50
     int32_t l1;  // 0x58
     int32_t l2;  // 0x5c
     int32_t l3;  // 0x60
@@ -46,13 +56,106 @@ struct alignas(8) Mono_Globalization_Unicode_SortKeyBuffer : ::pha::il2cpp::Il2C
     int32_t l4w;  // 0x70
     int32_t l5;  // 0x74
     int32_t lcid;  // 0x78
-    int32_t options;  // 0x7c
-    bool processLevel2;  // 0x80
-    bool frenchSort;  // 0x81
-    bool frenchSorted;  // 0x82
-    uint8_t _tail_0x83[0x5];
+    Il2CppObject* options;  // 0x7c
+    bool processLevel2() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x80, sizeof(value)); return value; }
+    bool frenchSort() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x81, sizeof(value)); return value; }
+    bool frenchSorted() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x82, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Globalization.Unicode.SortKeyBuffer");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Initialize(Il2CppObject* a0, int32_t a1, Il2CppString* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void AppendCJKExtension(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendCJKExtension", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AppendKana(uint8_t a0, uint8_t a1, uint8_t a2, uint8_t a3, bool a4, uint8_t a5, bool a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendKana", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void AppendNormal(uint8_t a0, uint8_t a1, uint8_t a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendNormal", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void AppendLevel5(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendLevel5", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AppendBufferPrimitive(uint8_t a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendBufferPrimitive", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetResultAndReset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResultAndReset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetOptimizedLength(uint8_t a0, int32_t a1, uint8_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOptimizedLength", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetResult() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResult", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x84[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Globalization_Unicode_SortKeyBuffer) == 0x88, "sizeof(Mono_Globalization_Unicode_SortKeyBuffer)");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l1b) == 0x10, "Mono_Globalization_Unicode_SortKeyBuffer.l1b");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l2b) == 0x18, "Mono_Globalization_Unicode_SortKeyBuffer.l2b");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l3b) == 0x20, "Mono_Globalization_Unicode_SortKeyBuffer.l3b");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l4sb) == 0x28, "Mono_Globalization_Unicode_SortKeyBuffer.l4sb");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l4tb) == 0x30, "Mono_Globalization_Unicode_SortKeyBuffer.l4tb");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l4kb) == 0x38, "Mono_Globalization_Unicode_SortKeyBuffer.l4kb");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l4wb) == 0x40, "Mono_Globalization_Unicode_SortKeyBuffer.l4wb");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l5b) == 0x48, "Mono_Globalization_Unicode_SortKeyBuffer.l5b");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, source) == 0x50, "Mono_Globalization_Unicode_SortKeyBuffer.source");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l1) == 0x58, "Mono_Globalization_Unicode_SortKeyBuffer.l1");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l2) == 0x5c, "Mono_Globalization_Unicode_SortKeyBuffer.l2");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l3) == 0x60, "Mono_Globalization_Unicode_SortKeyBuffer.l3");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l4s) == 0x64, "Mono_Globalization_Unicode_SortKeyBuffer.l4s");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l4t) == 0x68, "Mono_Globalization_Unicode_SortKeyBuffer.l4t");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l4k) == 0x6c, "Mono_Globalization_Unicode_SortKeyBuffer.l4k");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l4w) == 0x70, "Mono_Globalization_Unicode_SortKeyBuffer.l4w");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, l5) == 0x74, "Mono_Globalization_Unicode_SortKeyBuffer.l5");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, lcid) == 0x78, "Mono_Globalization_Unicode_SortKeyBuffer.lcid");
+static_assert(offsetof(Mono_Globalization_Unicode_SortKeyBuffer, options) == 0x7c, "Mono_Globalization_Unicode_SortKeyBuffer.options");
 
 }  // namespace pha::game

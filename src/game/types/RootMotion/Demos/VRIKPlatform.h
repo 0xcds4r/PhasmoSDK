@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_VRIK;
-
-struct alignas(8) RootMotion_Demos_VRIKPlatform : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_VRIK* ik;  // 0x20
-    ::pha::unity::Vector3 lastPosition;  // 0x28
-    ::pha::unity::Quaternion lastRotation;  // 0x34
-    uint8_t _tail_0x44[0x4];
+#pragma pack(push, 1)
+struct RootMotion_Demos_VRIKPlatform : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
+    Il2CppObject* lastPosition;  // 0x28
+    uint8_t _pad_0x30[0x4];
+    Il2CppObject* lastRotation;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.VRIKPlatform");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_VRIKPlatform) == 0x48, "sizeof(RootMotion_Demos_VRIKPlatform)");
+static_assert(offsetof(RootMotion_Demos_VRIKPlatform, ik) == 0x20, "RootMotion_Demos_VRIKPlatform.ik");
+static_assert(offsetof(RootMotion_Demos_VRIKPlatform, lastPosition) == 0x28, "RootMotion_Demos_VRIKPlatform.lastPosition");
+static_assert(offsetof(RootMotion_Demos_VRIKPlatform, lastRotation) == 0x34, "RootMotion_Demos_VRIKPlatform.lastRotation");
 
 }  // namespace pha::game

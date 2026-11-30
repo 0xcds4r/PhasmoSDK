@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Xml_Schema_Asttree;
-
-struct alignas(8) System_Xml_Schema_ActiveAxis : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Schema_ActiveAxis : ::pha::il2cpp::Il2CppObject {
     int32_t _currentDepth;  // 0x10
     bool _isActive;  // 0x14
     uint8_t _pad_0x15[0x3];
-    ::pha::game::System_Xml_Schema_Asttree* _axisTree;  // 0x18
-    ::pha::game::System_Collections_ArrayList* _axisStack;  // 0x20
+    Il2CppObject* _axisTree;  // 0x18
+    Il2CppObject* _axisStack;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.ActiveAxis");
+        return klass;
+    }
+    int32_t get_CurrentDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Reactivate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reactivate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool MoveToStartElement(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToStartElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool EndElement(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndElement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool MoveToAttribute(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_ActiveAxis) == 0x28, "sizeof(System_Xml_Schema_ActiveAxis)");
+static_assert(offsetof(System_Xml_Schema_ActiveAxis, _currentDepth) == 0x10, "System_Xml_Schema_ActiveAxis._currentDepth");
+static_assert(offsetof(System_Xml_Schema_ActiveAxis, _isActive) == 0x14, "System_Xml_Schema_ActiveAxis._isActive");
+static_assert(offsetof(System_Xml_Schema_ActiveAxis, _axisTree) == 0x18, "System_Xml_Schema_ActiveAxis._axisTree");
+static_assert(offsetof(System_Xml_Schema_ActiveAxis, _axisStack) == 0x20, "System_Xml_Schema_ActiveAxis._axisStack");
 
 }  // namespace pha::game

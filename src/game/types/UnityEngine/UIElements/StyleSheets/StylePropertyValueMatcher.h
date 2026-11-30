@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_StylePropertyValue_;
-
-struct alignas(8) UnityEngine_UIElements_StyleSheets_StylePropertyValueMatcher : ::pha::game::UnityEngine_UIElements_StyleSheets_BaseStyleMatcher {
-    ::pha::game::System_Collections_Generic_List_StylePropertyValue_* m_Values;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheets_StylePropertyValueMatcher : ::pha::game::UnityEngine_UIElements_StyleSheets_BaseStyleMatcher {
+    Il2CppObject* m_Values;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.StylePropertyValueMatcher");
+        return klass;
+    }
+    Il2CppObject* get_current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_valueCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_isCurrentVariable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCurrentVariable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isCurrentComma() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCurrentComma", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* Match(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Match", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool MatchKeyword(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchKeyword", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool MatchNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool MatchInteger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchInteger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool MatchLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool MatchPercentage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchPercentage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool MatchColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool MatchResource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchResource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool MatchUrl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchUrl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool MatchTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool MatchCustomIdent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchCustomIdent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool MatchAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_StylePropertyValueMatcher) == 0x28, "sizeof(UnityEngine_UIElements_StyleSheets_StylePropertyValueMatcher)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StylePropertyValueMatcher, m_Values) == 0x20, "UnityEngine_UIElements_StyleSheets_StylePropertyValueMatcher.m_Values");
 
 }  // namespace pha::game

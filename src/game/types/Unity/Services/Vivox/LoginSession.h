@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,61 +28,479 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Concurrent_ConcurrentDictionary_string__IList_VivoxMessage__;
-struct System_Collections_Concurrent_ConcurrentDictionary_string__TaskCompletionSource_IChatHistoryQueryResult__;
-struct System_Collections_Generic_List_ChannelId_;
-struct System_ComponentModel_PropertyChangedEventHandler;
-struct System_EventHandler_VivoxMessage_;
-struct System_Threading_Tasks_TaskCompletionSource_bool_;
-struct Unity_Services_Vivox_AccountId;
-struct Unity_Services_Vivox_ArchiveQueryResult;
-struct Unity_Services_Vivox_ChannelId;
-struct Unity_Services_Vivox_Client;
-struct Unity_Services_Vivox_DirectedMessageResult;
-struct Unity_Services_Vivox_ITextToSpeech;
-struct Unity_Services_Vivox_ReadWriteDictionary_AccountId__IPresenceSubscription__PresenceSubscription_;
-struct Unity_Services_Vivox_ReadWriteDictionary_ChannelId__IChannelSession__ChannelSession_;
-struct Unity_Services_Vivox_ReadWriteHashSet_AccountId_;
-struct Unity_Services_Vivox_ReadWriteQueue_AccountId_;
-struct Unity_Services_Vivox_ReadWriteQueue_IAccountArchiveMessage_;
-struct Unity_Services_Vivox_ReadWriteQueue_IDirectedTextMessage_;
-struct Unity_Services_Vivox_ReadWriteQueue_IFailedDirectedTextMessage_;
-
-struct alignas(8) Unity_Services_Vivox_LoginSession : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _accountHandle;  // 0x10
-    ::pha::il2cpp::Il2CppString* _groupHandle;  // 0x18
-    ::pha::game::Unity_Services_Vivox_Client* _client;  // 0x20
-    int32_t _state;  // 0x28
-    int32_t _transmissionType;  // 0x2c
-    bool _isInjectingAudio;  // 0x30
-    uint8_t _pad_0x31[0x7];
-    ::pha::game::Unity_Services_Vivox_ReadWriteDictionary_ChannelId__IChannelSession__ChannelSession_* _channelSessions;  // 0x38
-    ::pha::game::Unity_Services_Vivox_ChannelId* _transmittingChannel;  // 0x40
-    ::pha::game::System_Collections_Generic_List_ChannelId_* _channelsToDelete;  // 0x48
-    ::pha::game::Unity_Services_Vivox_ReadWriteHashSet_AccountId_* _blockedSubscriptions;  // 0x50
-    ::pha::game::Unity_Services_Vivox_ReadWriteHashSet_AccountId_* _allowedSubscriptions;  // 0x58
-    ::pha::game::Unity_Services_Vivox_ReadWriteDictionary_AccountId__IPresenceSubscription__PresenceSubscription_* _presenceSubscriptions;  // 0x60
-    ::pha::game::System_Collections_Concurrent_ConcurrentDictionary_string__IList_VivoxMessage__* _internalChatHistoryResults;  // 0x68
-    ::pha::game::System_Collections_Concurrent_ConcurrentDictionary_string__TaskCompletionSource_IChatHistoryQueryResult__* _chatHistoryTaskResults;  // 0x70
-    ::pha::game::System_Threading_Tasks_TaskCompletionSource_bool_* _loginSessionConnectTaskCompletionSource;  // 0x78
-    ::pha::game::Unity_Services_Vivox_ReadWriteQueue_IDirectedTextMessage_* _directedMessages;  // 0x80
-    ::pha::game::Unity_Services_Vivox_ReadWriteQueue_IFailedDirectedTextMessage_* _failedDirectedMessages;  // 0x88
-    ::pha::game::Unity_Services_Vivox_ReadWriteQueue_IAccountArchiveMessage_* _accountArchive;  // 0x90
-    ::pha::game::Unity_Services_Vivox_DirectedMessageResult* _directedMessageResult;  // 0x98
-    ::pha::game::Unity_Services_Vivox_ArchiveQueryResult* _accountArchiveResult;  // 0xa0
-    int32_t _connectionRecoveryState;  // 0xa8
-    uint8_t _pad_0xac[0x4];
-    ::pha::game::Unity_Services_Vivox_ReadWriteHashSet_AccountId_* _crossMutedCommunications;  // 0xb0
-    ::pha::game::Unity_Services_Vivox_ReadWriteQueue_AccountId_* _incomingSubscriptionRequests;  // 0xb8
-    int32_t _participantPropertyFrequency;  // 0xc0
-    uint8_t _pad_0xc4[0x4];
-    ::pha::game::Unity_Services_Vivox_ITextToSpeech* _ttsSubSystem;  // 0xc8
-    ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0xd0
-    ::pha::game::Unity_Services_Vivox_AccountId* _Key_k__BackingField;  // 0xd8
-    ::pha::game::System_EventHandler_VivoxMessage_* DirectedMessageEdited;  // 0xe0
-    ::pha::game::System_EventHandler_VivoxMessage_* DirectedMessageDeleted;  // 0xe8
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_LoginSession : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _parentVivoxServiceInstance;  // 0x10
+    Il2CppString* _accountHandle;  // 0x18
+    Il2CppString* _groupHandle;  // 0x20
+    Il2CppObject* _client;  // 0x28
+    Il2CppObject* _state;  // 0x30
+    Il2CppObject* _transmissionType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    bool _isInjectingAudio;  // 0x38
+    uint8_t _pad_0x39[0x7];
+    Il2CppObject* _channelSessions;  // 0x40
+    Il2CppObject* _transmittingChannel;  // 0x48
+    Il2CppObject* _channelsToDelete;  // 0x50
+    Il2CppObject* _blockedSubscriptions;  // 0x58
+    Il2CppObject* _allowedSubscriptions;  // 0x60
+    Il2CppObject* _presenceSubscriptions;  // 0x68
+    Il2CppObject* _internalChatHistoryResults;  // 0x70
+    Il2CppObject* _chatHistoryTaskResults;  // 0x78
+    Il2CppObject* _loginSessionConnectTaskCompletionSource;  // 0x80
+    Il2CppObject* _directedMessages;  // 0x88
+    Il2CppObject* _failedDirectedMessages;  // 0x90
+    Il2CppObject* _accountArchive;  // 0x98
+    Il2CppObject* _directedMessageResult;  // 0xa0
+    Il2CppObject* _accountArchiveResult;  // 0xa8
+    Il2CppObject* _connectionRecoveryState;  // 0xb0
+    Il2CppObject* _crossMutedCommunications;  // 0xb8
+    Il2CppObject* _incomingSubscriptionRequests;  // 0xc0
+    Il2CppObject* _participantPropertyFrequency;  // 0xc8
+    Il2CppObject* _ttsSubSystem;  // 0xd0
+    Il2CppObject* PropertyChanged;  // 0xd8
+    uint8_t _pad_0xe0[0x8];
+    Il2CppObject* DirectedMessageEdited;  // 0xe8
+    Il2CppObject* DirectedMessageDeleted;  // 0xf0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.LoginSession");
+        return klass;
+    }
+    void add_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Instance_EventMessageReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Instance_EventMessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleAccountEditMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleAccountEditMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleAccountDeleteMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleAccountDeleteMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleMediaComplete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleMediaComplete", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleBuddyPresenceEvt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleBuddyPresenceEvt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleUserToUserMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleUserToUserMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleAccountLoginStateChangeEvt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleAccountLoginStateChangeEvt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleSubscription(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSubscription", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleAccountArchiveMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleAccountArchiveMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleAccountArchiveQueryEnd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleAccountArchiveQueryEnd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleAccountSendMessageFailed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleAccountSendMessageFailed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleDisconnectRecovery(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleDisconnectRecovery", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_AccountHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AccountHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_LoginSessionId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LoginSessionId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RecoveryState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RecoveryState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TTS() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TTS", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ParticipantPropertyFrequency(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ParticipantPropertyFrequency", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ChannelSessions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChannelSessions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_State() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_State", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_State(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_State", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_IsInjectingAudio(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsInjectingAudio", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DirectedMessages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DirectedMessages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_DirectedMessageEdited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_DirectedMessageEdited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_DirectedMessageEdited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_DirectedMessageEdited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_DirectedMessageDeleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_DirectedMessageDeleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_DirectedMessageDeleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_DirectedMessageDeleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* LoginAsync(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppString* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoginAsync", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* BeginLogin(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginLogin", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* BeginLogin(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, bool a6, bool a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginLogin", 9);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    void EndLogin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndLogin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Login(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Login", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* LogoutAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogoutAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetChannelSession(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChannelSession", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* DeleteChannelSessionAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteChannelSessionAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BlockPlayerAsync(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlockPlayerAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* SetCrossMutedCommunications(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCrossMutedCommunications", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void SendCrossMuteOperationRequest(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendCrossMuteOperationRequest", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* WaitDeleteChannelSessionAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitDeleteChannelSessionAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CheckConnectionAsync(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckConnectionAsync", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AssertLoggedIn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssertLoggedIn", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AssertLoggedOut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssertLoggedOut", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearTransmittingChannel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearTransmittingChannel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearAllCurrentTextQueries() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearAllCurrentTextQueries", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetTransmissionMode(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTransmissionMode", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* SetTransmissionModeAsync(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTransmissionModeAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SetTransmission() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTransmission", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SetTransmissionAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTransmissionAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SetTransmittingAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTransmittingAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetNoSessionTransmittingAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNoSessionTransmittingAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SetAllSessionsTransmittingAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAllSessionsTransmittingAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetTransmitting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTransmitting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetNoSessionTransmitting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNoSessionTransmitting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetAllSessionsTransmitting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAllSessionsTransmitting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SetAutoVADAsync(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAutoVADAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_LoginSession) == 0xf0, "sizeof(Unity_Services_Vivox_LoginSession)");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _parentVivoxServiceInstance) == 0x10, "Unity_Services_Vivox_LoginSession._parentVivoxServiceInstance");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _accountHandle) == 0x18, "Unity_Services_Vivox_LoginSession._accountHandle");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _groupHandle) == 0x20, "Unity_Services_Vivox_LoginSession._groupHandle");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _client) == 0x28, "Unity_Services_Vivox_LoginSession._client");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _state) == 0x30, "Unity_Services_Vivox_LoginSession._state");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _isInjectingAudio) == 0x38, "Unity_Services_Vivox_LoginSession._isInjectingAudio");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _channelSessions) == 0x40, "Unity_Services_Vivox_LoginSession._channelSessions");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _transmittingChannel) == 0x48, "Unity_Services_Vivox_LoginSession._transmittingChannel");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _channelsToDelete) == 0x50, "Unity_Services_Vivox_LoginSession._channelsToDelete");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _blockedSubscriptions) == 0x58, "Unity_Services_Vivox_LoginSession._blockedSubscriptions");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _allowedSubscriptions) == 0x60, "Unity_Services_Vivox_LoginSession._allowedSubscriptions");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _presenceSubscriptions) == 0x68, "Unity_Services_Vivox_LoginSession._presenceSubscriptions");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _internalChatHistoryResults) == 0x70, "Unity_Services_Vivox_LoginSession._internalChatHistoryResults");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _chatHistoryTaskResults) == 0x78, "Unity_Services_Vivox_LoginSession._chatHistoryTaskResults");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _loginSessionConnectTaskCompletionSource) == 0x80, "Unity_Services_Vivox_LoginSession._loginSessionConnectTaskCompletionSource");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _directedMessages) == 0x88, "Unity_Services_Vivox_LoginSession._directedMessages");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _failedDirectedMessages) == 0x90, "Unity_Services_Vivox_LoginSession._failedDirectedMessages");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _accountArchive) == 0x98, "Unity_Services_Vivox_LoginSession._accountArchive");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _directedMessageResult) == 0xa0, "Unity_Services_Vivox_LoginSession._directedMessageResult");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _accountArchiveResult) == 0xa8, "Unity_Services_Vivox_LoginSession._accountArchiveResult");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _connectionRecoveryState) == 0xb0, "Unity_Services_Vivox_LoginSession._connectionRecoveryState");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _crossMutedCommunications) == 0xb8, "Unity_Services_Vivox_LoginSession._crossMutedCommunications");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _incomingSubscriptionRequests) == 0xc0, "Unity_Services_Vivox_LoginSession._incomingSubscriptionRequests");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _participantPropertyFrequency) == 0xc8, "Unity_Services_Vivox_LoginSession._participantPropertyFrequency");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, _ttsSubSystem) == 0xd0, "Unity_Services_Vivox_LoginSession._ttsSubSystem");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, PropertyChanged) == 0xd8, "Unity_Services_Vivox_LoginSession.PropertyChanged");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, DirectedMessageEdited) == 0xe8, "Unity_Services_Vivox_LoginSession.DirectedMessageEdited");
+static_assert(offsetof(Unity_Services_Vivox_LoginSession, DirectedMessageDeleted) == 0xf0, "Unity_Services_Vivox_LoginSession.DirectedMessageDeleted");
 
 }  // namespace pha::game

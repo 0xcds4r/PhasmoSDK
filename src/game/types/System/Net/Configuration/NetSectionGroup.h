@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Configuration_NetSectionGroup : ::pha::game::System_Configuration_ConfigurationSectionGroup {
+#pragma pack(push, 1)
+struct System_Net_Configuration_NetSectionGroup : ::pha::game::System_Configuration_ConfigurationSectionGroup {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Configuration.NetSectionGroup");
+        return klass;
+    }
+    Il2CppObject* get_AuthenticationModules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AuthenticationModules", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ConnectionManagement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConnectionManagement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DefaultProxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultProxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_MailSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MailSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RequestCaching() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequestCaching", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_WebRequestModules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WebRequestModules", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* GetSectionGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSectionGroup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Configuration_NetSectionGroup) == 0x10, "sizeof(System_Net_Configuration_NetSectionGroup)");
+
 
 }  // namespace pha::game

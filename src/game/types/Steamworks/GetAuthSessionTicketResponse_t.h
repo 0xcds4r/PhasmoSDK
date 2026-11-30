@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Steamworks/HAuthTicket.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_GetAuthSessionTicketResponse_t : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Steamworks_HAuthTicket m_hAuthTicket;  // 0x10
-    int32_t m_eResult;  // 0x14
+#pragma pack(push, 1)
+struct Steamworks_GetAuthSessionTicketResponse_t {
+    Il2CppObject* m_hAuthTicket;  // 0x0
+    Il2CppObject* m_eResult() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.GetAuthSessionTicketResponse_t");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_GetAuthSessionTicketResponse_t) == 0x18, "sizeof(Steamworks_GetAuthSessionTicketResponse_t)");
+static_assert(offsetof(Steamworks_GetAuthSessionTicketResponse_t, m_hAuthTicket) == 0x0, "Steamworks_GetAuthSessionTicketResponse_t.m_hAuthTicket");
 
 }  // namespace pha::game

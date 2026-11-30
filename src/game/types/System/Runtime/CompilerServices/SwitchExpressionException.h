@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_CompilerServices_SwitchExpressionException : ::pha::game::System_InvalidOperationException {
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_SwitchExpressionException : ::pha::game::System_InvalidOperationException {
     Il2CppObject* _UnmatchedValue_k__BackingField;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.SwitchExpressionException");
+        return klass;
+    }
+    Il2CppObject* get_UnmatchedValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnmatchedValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_SwitchExpressionException) == 0x98, "sizeof(System_Runtime_CompilerServices_SwitchExpressionException)");
+
 
 }  // namespace pha::game

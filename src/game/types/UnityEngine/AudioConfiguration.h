@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_AudioConfiguration {
-    int32_t speakerMode;  // 0x0
-    int32_t dspBufferSize;  // 0x4
+    Il2CppObject* speakerMode;  // 0x0
+    int32_t dspBufferSize() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
     int32_t sampleRate;  // 0x8
     int32_t numRealVoices;  // 0xc
     int32_t numVirtualVoices;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AudioConfiguration");
+        return klass;
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AudioConfiguration) == 0x14, "sizeof(UnityEngine_AudioConfiguration)");
+static_assert(offsetof(UnityEngine_AudioConfiguration, speakerMode) == 0x0, "UnityEngine_AudioConfiguration.speakerMode");
+static_assert(offsetof(UnityEngine_AudioConfiguration, sampleRate) == 0x8, "UnityEngine_AudioConfiguration.sampleRate");
+static_assert(offsetof(UnityEngine_AudioConfiguration, numRealVoices) == 0xc, "UnityEngine_AudioConfiguration.numRealVoices");
+static_assert(offsetof(UnityEngine_AudioConfiguration, numVirtualVoices) == 0x10, "UnityEngine_AudioConfiguration.numVirtualVoices");
 
 }  // namespace pha::game

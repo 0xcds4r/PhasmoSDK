@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AudioSettings : ::pha::il2cpp::Il2CppObject {
-};
+struct AudioSettings_AudioConfigurationChangeHandler;
 
-static_assert(sizeof(UnityEngine_AudioSettings) == 0x10, "sizeof(UnityEngine_AudioSettings)");
+#pragma pack(push, 1)
+struct UnityEngine_AudioSettings : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AudioSettings");
+        return klass;
+    }
+    static bool SetConfiguration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetConfiguration", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t GetSampleRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSampleRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static double get_dspTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dspTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>();
+    }
+    static int32_t get_outputSampleRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outputSampleRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* GetConfiguration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetConfiguration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool Reset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void add_OnAudioConfigurationChanged(::pha::game::AudioSettings_AudioConfigurationChangeHandler* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnAudioConfigurationChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_OnAudioConfigurationChanged(::pha::game::AudioSettings_AudioConfigurationChangeHandler* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnAudioConfigurationChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InvokeOnAudioConfigurationChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnAudioConfigurationChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InvokeOnAudioSystemShuttingDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnAudioSystemShuttingDown", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void InvokeOnAudioSystemStartedUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnAudioSystemStartedUp", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool SetConfiguration_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetConfiguration_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void GetConfiguration_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetConfiguration_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

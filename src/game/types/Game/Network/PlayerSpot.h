@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,125 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Contract;
-struct Photon_Realtime_Player;
-struct PlayerEquipment;
-struct StoreItem;
-struct System_Action;
-struct System_Collections_Generic_List_PlayerEquipment_;
+struct Player;
+struct PlayerOutfit;
 
+#pragma pack(push, 1)
 struct Network_PlayerSpot : ::pha::il2cpp::Il2CppObject {
     bool playerReady;  // 0x10
-    uint8_t _pad_0x11[0x3];
-    int32_t _playerCharacterIndex;  // 0x14
-    ::pha::game::Photon_Realtime_Player* photonPlayer;  // 0x18
-    ::pha::il2cpp::Il2CppString* unityPlayerID;  // 0x20
+    uint8_t _pad_0x11[0x7];
+    ::pha::game::Player* photonPlayer;  // 0x18
+    Il2CppString* unityPlayerID;  // 0x20
     int32_t experience;  // 0x28
     int32_t level;  // 0x2c
     int32_t prestige;  // 0x30
-    uint8_t _pad_0x34[0xc];
+    uint8_t _pad_0x34[0x4];
+    ::pha::game::Player* player;  // 0x38
     float playerVolume;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::il2cpp::Il2CppString* accountName;  // 0x48
-    bool isKicked;  // 0x50
-    bool isHacker;  // 0x51
-    bool isBlocked;  // 0x52
-    uint8_t _pad_0x53[0x5];
-    Il2CppArray<::pha::game::RoleType*>* roleBadges;  // 0x58
-    int32_t role;  // 0x60
-    int32_t prestigeIndex;  // 0x64
-    bool prestigeTheme;  // 0x68
-    uint8_t _pad_0x69[0x7];
-    ::pha::game::Contract* votedContract;  // 0x70
-    int32_t platformType;  // 0x78
-    bool hasReceivedPlayerInformation;  // 0x7c
-    bool playerIsBlocked;  // 0x7d
-    uint8_t _pad_0x7e[0x2];
-    int32_t legacyLevel;  // 0x80
-    int32_t legacyAccent;  // 0x84
-    int32_t legacyBackground;  // 0x88
-    int32_t legacyColour;  // 0x8c
-    ::pha::game::System_Collections_Generic_List_PlayerEquipment_* playerEquipment;  // 0x90
+    Il2CppString* accountName;  // 0x48
+    bool isOffensiveName;  // 0x50
+    bool isKicked;  // 0x51
+    bool isHacker;  // 0x52
+    bool isBlocked;  // 0x53
+    uint8_t _pad_0x54[0x4];
+    ::pha::game::u__d1e__d24__d2d__d1c__d38__d36__d2f__d1c__d35_ roleBadges;  // 0x58
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* role;  // 0x60
+    int32_t prestigeIndex() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x64, sizeof(value)); return value; }
+    int32_t themeIndex;  // 0x68
+    Il2CppObject* platformType;  // 0x6c
+    bool hasReceivedPlayerInformation() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x70, sizeof(value)); return value; }
+    bool playerIsBlocked() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x71, sizeof(value)); return value; }
+    int32_t legacyLevel;  // 0x74
+    int32_t legacyAccent;  // 0x78
+    int32_t legacyBackground;  // 0x7c
+    int32_t legacyColour;  // 0x80
+    uint8_t _pad_0x84[0x4];
+    ::pha::game::PlayerOutfit* playerCosmetics;  // 0x88
+    Il2CppObject* playerEquipment;  // 0x90
     bool hasBroughtItems;  // 0x98
     uint8_t _pad_0x99[0x3];
     int32_t totalEquipmentCost;  // 0x9c
-    ::pha::game::System_Action* onBlockMuteStateChanged;  // 0xa0
+    Il2CppObject* onBlockMuteStateChanged;  // 0xa0
+    Il2CppObject* votedContracts;  // 0xa8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Network.PlayerSpot");
         return klass;
     }
-    ::pha::game::PlayerEquipment* GetPlayerEquipment(::pha::game::StoreItem* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerEquipment", 1);
+    Il2CppObject* get_VotedContracts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VotedContracts", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<::pha::game::PlayerEquipment*>(this, a0);
+        return method.Invoke<Il2CppObject*>(this);
     }
-    void SetTotalEquipmentCost() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetTotalEquipmentCost", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetHasBroughtItems() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetHasBroughtItems", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RefreshCharacterModel() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RefreshCharacterModel", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    int32_t get_playerCharacterIndex() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_playerCharacterIndex", 0);
+    Il2CppString* get_DisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisplayName", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<int32_t>(this);
-    }
-    void set_playerCharacterIndex(int32_t value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_playerCharacterIndex", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
+        return method.Invoke<Il2CppString*>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Network_PlayerSpot, playerReady) == 0x10, "Network_PlayerSpot.playerReady");
-static_assert(offsetof(Network_PlayerSpot, _playerCharacterIndex) == 0x14, "Network_PlayerSpot._playerCharacterIndex");
 static_assert(offsetof(Network_PlayerSpot, photonPlayer) == 0x18, "Network_PlayerSpot.photonPlayer");
 static_assert(offsetof(Network_PlayerSpot, unityPlayerID) == 0x20, "Network_PlayerSpot.unityPlayerID");
 static_assert(offsetof(Network_PlayerSpot, experience) == 0x28, "Network_PlayerSpot.experience");
 static_assert(offsetof(Network_PlayerSpot, level) == 0x2c, "Network_PlayerSpot.level");
 static_assert(offsetof(Network_PlayerSpot, prestige) == 0x30, "Network_PlayerSpot.prestige");
+static_assert(offsetof(Network_PlayerSpot, player) == 0x38, "Network_PlayerSpot.player");
 static_assert(offsetof(Network_PlayerSpot, playerVolume) == 0x40, "Network_PlayerSpot.playerVolume");
 static_assert(offsetof(Network_PlayerSpot, accountName) == 0x48, "Network_PlayerSpot.accountName");
-static_assert(offsetof(Network_PlayerSpot, isKicked) == 0x50, "Network_PlayerSpot.isKicked");
-static_assert(offsetof(Network_PlayerSpot, isHacker) == 0x51, "Network_PlayerSpot.isHacker");
-static_assert(offsetof(Network_PlayerSpot, isBlocked) == 0x52, "Network_PlayerSpot.isBlocked");
+static_assert(offsetof(Network_PlayerSpot, isOffensiveName) == 0x50, "Network_PlayerSpot.isOffensiveName");
+static_assert(offsetof(Network_PlayerSpot, isKicked) == 0x51, "Network_PlayerSpot.isKicked");
+static_assert(offsetof(Network_PlayerSpot, isHacker) == 0x52, "Network_PlayerSpot.isHacker");
+static_assert(offsetof(Network_PlayerSpot, isBlocked) == 0x53, "Network_PlayerSpot.isBlocked");
 static_assert(offsetof(Network_PlayerSpot, roleBadges) == 0x58, "Network_PlayerSpot.roleBadges");
 static_assert(offsetof(Network_PlayerSpot, role) == 0x60, "Network_PlayerSpot.role");
-static_assert(offsetof(Network_PlayerSpot, prestigeIndex) == 0x64, "Network_PlayerSpot.prestigeIndex");
-static_assert(offsetof(Network_PlayerSpot, prestigeTheme) == 0x68, "Network_PlayerSpot.prestigeTheme");
-static_assert(offsetof(Network_PlayerSpot, votedContract) == 0x70, "Network_PlayerSpot.votedContract");
-static_assert(offsetof(Network_PlayerSpot, platformType) == 0x78, "Network_PlayerSpot.platformType");
-static_assert(offsetof(Network_PlayerSpot, hasReceivedPlayerInformation) == 0x7c, "Network_PlayerSpot.hasReceivedPlayerInformation");
-static_assert(offsetof(Network_PlayerSpot, playerIsBlocked) == 0x7d, "Network_PlayerSpot.playerIsBlocked");
-static_assert(offsetof(Network_PlayerSpot, legacyLevel) == 0x80, "Network_PlayerSpot.legacyLevel");
-static_assert(offsetof(Network_PlayerSpot, legacyAccent) == 0x84, "Network_PlayerSpot.legacyAccent");
-static_assert(offsetof(Network_PlayerSpot, legacyBackground) == 0x88, "Network_PlayerSpot.legacyBackground");
-static_assert(offsetof(Network_PlayerSpot, legacyColour) == 0x8c, "Network_PlayerSpot.legacyColour");
+static_assert(offsetof(Network_PlayerSpot, themeIndex) == 0x68, "Network_PlayerSpot.themeIndex");
+static_assert(offsetof(Network_PlayerSpot, platformType) == 0x6c, "Network_PlayerSpot.platformType");
+static_assert(offsetof(Network_PlayerSpot, legacyLevel) == 0x74, "Network_PlayerSpot.legacyLevel");
+static_assert(offsetof(Network_PlayerSpot, legacyAccent) == 0x78, "Network_PlayerSpot.legacyAccent");
+static_assert(offsetof(Network_PlayerSpot, legacyBackground) == 0x7c, "Network_PlayerSpot.legacyBackground");
+static_assert(offsetof(Network_PlayerSpot, legacyColour) == 0x80, "Network_PlayerSpot.legacyColour");
+static_assert(offsetof(Network_PlayerSpot, playerCosmetics) == 0x88, "Network_PlayerSpot.playerCosmetics");
 static_assert(offsetof(Network_PlayerSpot, playerEquipment) == 0x90, "Network_PlayerSpot.playerEquipment");
 static_assert(offsetof(Network_PlayerSpot, hasBroughtItems) == 0x98, "Network_PlayerSpot.hasBroughtItems");
 static_assert(offsetof(Network_PlayerSpot, totalEquipmentCost) == 0x9c, "Network_PlayerSpot.totalEquipmentCost");
 static_assert(offsetof(Network_PlayerSpot, onBlockMuteStateChanged) == 0xa0, "Network_PlayerSpot.onBlockMuteStateChanged");
-static_assert(sizeof(Network_PlayerSpot) == 0xa8, "sizeof(Network_PlayerSpot)");
+static_assert(offsetof(Network_PlayerSpot, votedContracts) == 0xa8, "Network_PlayerSpot.votedContracts");
 
 }  // namespace pha::game

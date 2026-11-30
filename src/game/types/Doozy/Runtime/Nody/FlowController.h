@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,198 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Nody_FlowGraph;
-struct Doozy_Runtime_UIManager_Input_MultiplayerInfo;
-struct UnityEngine_Events_UnityEvent;
-
-struct alignas(8) Doozy_Runtime_Nody_FlowController : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct Doozy_Runtime_Nody_FlowController : ::pha::unity::MonoBehaviour {
     bool DontDestroyOnSceneChange;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::Doozy_Runtime_Nody_FlowGraph* Flow;  // 0x28
-    int32_t FlowType;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_Events_UnityEvent* OnStart;  // 0x38
-    ::pha::game::UnityEngine_Events_UnityEvent* OnStop;  // 0x40
-    ::pha::game::Doozy_Runtime_UIManager_Input_MultiplayerInfo* MultiplayerInfo;  // 0x48
-    bool _initialized_k__BackingField;  // 0x50
+    Il2CppObject* Flow;  // 0x28
+    Il2CppObject* FlowType;  // 0x30
+    Il2CppObject* OnStart;  // 0x38
+    Il2CppObject* OnStop;  // 0x40
+    Il2CppObject* MultiplayerInfo;  // 0x48
+    bool field_50;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Nody.FlowController");
+        return klass;
+    }
+    void SetActiveNode(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveNode", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetMultiplayerInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMultiplayerInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d2d__d3b__d2e__d21__d1f__d20__d23__d34__d27_ get_flowType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flowType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d2d__d3b__d2e__d21__d1f__d20__d23__d34__d27_>(this);
+    }
+    Il2CppObject* get_onStop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onStop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_initialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_initialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_playerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetFlowGraph(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFlowGraph", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetActiveNodeById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveNodeById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_multiplayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dontDestroyOnSceneChange(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dontDestroyOnSceneChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    Il2CppObject* Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_dontDestroyOnSceneChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dontDestroyOnSceneChange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_flow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetActiveNodeByName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveNodeByName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_inputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_onStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_hasMultiplayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasMultiplayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x51[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Nody_FlowController) == 0x58, "sizeof(Doozy_Runtime_Nody_FlowController)");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowController, DontDestroyOnSceneChange) == 0x20, "Doozy_Runtime_Nody_FlowController.DontDestroyOnSceneChange");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowController, Flow) == 0x28, "Doozy_Runtime_Nody_FlowController.Flow");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowController, FlowType) == 0x30, "Doozy_Runtime_Nody_FlowController.FlowType");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowController, OnStart) == 0x38, "Doozy_Runtime_Nody_FlowController.OnStart");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowController, OnStop) == 0x40, "Doozy_Runtime_Nody_FlowController.OnStop");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowController, MultiplayerInfo) == 0x48, "Doozy_Runtime_Nody_FlowController.MultiplayerInfo");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowController, field_50) == 0x50, "Doozy_Runtime_Nody_FlowController.field_50");
 
 }  // namespace pha::game

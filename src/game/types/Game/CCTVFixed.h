@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Light;
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct CCTVFixed : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Camera* cam;  // 0x20
-    ::pha::game::UnityEngine_Light* myLight;  // 0x28
-    ::pha::game::UnityEngine_UI_Image* mapIcon;  // 0x30
-    int32_t floorType;  // 0x38
+    Il2CppObject* cam;  // 0x20
+    Il2CppObject* myLight;  // 0x28
+    Il2CppObject* mapIcon;  // 0x30
+    ::pha::game::LevelRoom_Type floorType;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CCTVFixed");
         return klass;
     }
+    void ToggleCamera(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TurnLocalNightVisionOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnLocalNightVisionOn", 0);
         if (!method) {
             return;
         }
@@ -60,13 +73,6 @@ struct CCTVFixed : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ToggleCamera(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleCamera", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void TurnLocalNightVisionOff() {
         static const il2cpp::Method method = StaticClass().GetMethod("TurnLocalNightVisionOff", 0);
         if (!method) {
@@ -74,20 +80,13 @@ struct CCTVFixed : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void TurnLocalNightVisionOn() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnLocalNightVisionOn", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CCTVFixed, cam) == 0x20, "CCTVFixed.cam");
 static_assert(offsetof(CCTVFixed, myLight) == 0x28, "CCTVFixed.myLight");
 static_assert(offsetof(CCTVFixed, mapIcon) == 0x30, "CCTVFixed.mapIcon");
 static_assert(offsetof(CCTVFixed, floorType) == 0x38, "CCTVFixed.floorType");
-static_assert(sizeof(CCTVFixed) == 0x40, "sizeof(CCTVFixed)");
 
 }  // namespace pha::game

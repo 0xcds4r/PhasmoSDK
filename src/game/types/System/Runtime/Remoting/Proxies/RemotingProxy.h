@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Remoting_Messaging_ConstructionCall;
-struct System_Runtime_Remoting_Messaging_IMessageSink;
-
-struct alignas(8) System_Runtime_Remoting_Proxies_RemotingProxy : ::pha::game::System_Runtime_Remoting_Proxies_RealProxy {
-    ::pha::game::System_Runtime_Remoting_Messaging_IMessageSink* _sink;  // 0x50
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Proxies_RemotingProxy : ::pha::game::System_Runtime_Remoting_Proxies_RealProxy {
+    Il2CppObject* _sink;  // 0x50
     bool _hasEnvoySink;  // 0x58
     uint8_t _pad_0x59[0x7];
-    ::pha::game::System_Runtime_Remoting_Messaging_ConstructionCall* _ctorCall;  // 0x60
+    Il2CppObject* _ctorCall;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Proxies.RemotingProxy");
+        return klass;
+    }
+    Il2CppObject* Invoke(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void AttachIdentity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttachIdentity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ActivateRemoteObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateRemoteObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* get_TypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool CanCastTo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanCastTo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Proxies_RemotingProxy) == 0x68, "sizeof(System_Runtime_Remoting_Proxies_RemotingProxy)");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_RemotingProxy, _sink) == 0x50, "System_Runtime_Remoting_Proxies_RemotingProxy._sink");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_RemotingProxy, _hasEnvoySink) == 0x58, "System_Runtime_Remoting_Proxies_RemotingProxy._hasEnvoySink");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_RemotingProxy, _ctorCall) == 0x60, "System_Runtime_Remoting_Proxies_RemotingProxy._ctorCall");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/CodePointIndexer/TableRange.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,16 +30,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Globalization_Unicode_CodePointIndexer_TableRange;
-
-struct alignas(8) Mono_Globalization_Unicode_CodePointIndexer : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::Mono_Globalization_Unicode_CodePointIndexer_TableRange*>* ranges;  // 0x10
-    int32_t TotalCount;  // 0x18
-    int32_t defaultIndex;  // 0x1c
-    int32_t defaultCP;  // 0x20
+#pragma pack(push, 1)
+struct Mono_Globalization_Unicode_CodePointIndexer : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::CodePointIndexer_TableRange ranges;  // 0x10
+    int32_t TotalCount() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    int32_t defaultIndex() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    int32_t defaultCP() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Globalization.Unicode.CodePointIndexer");
+        return klass;
+    }
+    int32_t ToIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Globalization_Unicode_CodePointIndexer) == 0x28, "sizeof(Mono_Globalization_Unicode_CodePointIndexer)");
+static_assert(offsetof(Mono_Globalization_Unicode_CodePointIndexer, ranges) == 0x10, "Mono_Globalization_Unicode_CodePointIndexer.ranges");
 
 }  // namespace pha::game

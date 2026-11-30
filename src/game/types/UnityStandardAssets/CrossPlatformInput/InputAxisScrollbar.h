@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityStandardAssets_CrossPlatformInput_InputAxisScrollbar : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* axis;  // 0x20
+#pragma pack(push, 1)
+struct UnityStandardAssets_CrossPlatformInput_InputAxisScrollbar : ::pha::unity::MonoBehaviour {
+    Il2CppString* axis;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.CrossPlatformInput.InputAxisScrollbar");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleInput(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_CrossPlatformInput_InputAxisScrollbar) == 0x28, "sizeof(UnityStandardAssets_CrossPlatformInput_InputAxisScrollbar)");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_InputAxisScrollbar, axis) == 0x20, "UnityStandardAssets_CrossPlatformInput_InputAxisScrollbar.axis");
 
 }  // namespace pha::game

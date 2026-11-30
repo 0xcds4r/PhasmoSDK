@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_DoubleLinkAxis : ::pha::game::MS_Internal_Xml_XPath_Axis {
-    ::pha::game::MS_Internal_Xml_XPath_Axis* next;  // 0x40
+#pragma pack(push, 1)
+struct System_Xml_Schema_DoubleLinkAxis : ::pha::game::MS_Internal_Xml_XPath_Axis {
+    Il2CppObject* next;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.DoubleLinkAxis");
+        return klass;
+    }
+    Il2CppObject* get_Next() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Next", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Next(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Next", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* ConvertTree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertTree", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_DoubleLinkAxis) == 0x48, "sizeof(System_Xml_Schema_DoubleLinkAxis)");
+static_assert(offsetof(System_Xml_Schema_DoubleLinkAxis, next) == 0x40, "System_Xml_Schema_DoubleLinkAxis.next");
 
 }  // namespace pha::game

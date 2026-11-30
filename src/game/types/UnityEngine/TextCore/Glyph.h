@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextCore/GlyphMetrics.h"
-#include "game/types/UnityEngine/TextCore/GlyphRect.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,18 +28,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TextCore_Glyph : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Glyph : ::pha::il2cpp::Il2CppObject {
     uint32_t m_Index;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_TextCore_GlyphMetrics m_Metrics;  // 0x18
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_TextCore_GlyphRect m_GlyphRect;  // 0x30
-    float m_Scale;  // 0x40
-    int32_t m_AtlasIndex;  // 0x44
-    int32_t m_ClassDefinitionType;  // 0x48
-    uint8_t _tail_0x4c[0x4];
+    Il2CppObject* m_Metrics;  // 0x14
+    uint8_t _pad_0x1c[0xc];
+    Il2CppObject* m_GlyphRect;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    float m_Scale;  // 0x38
+    int32_t m_AtlasIndex;  // 0x3c
+    Il2CppObject* m_ClassDefinitionType;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Glyph");
+        return klass;
+    }
+    uint32_t get_index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_index", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_index(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_index", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_metrics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_metrics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_metrics(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_metrics", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_glyphRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_glyphRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_glyphRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_glyphRect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_scale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_atlasIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlasIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_atlasIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_atlasIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Glyph) == 0x50, "sizeof(UnityEngine_TextCore_Glyph)");
+static_assert(offsetof(UnityEngine_TextCore_Glyph, m_Index) == 0x10, "UnityEngine_TextCore_Glyph.m_Index");
+static_assert(offsetof(UnityEngine_TextCore_Glyph, m_Metrics) == 0x14, "UnityEngine_TextCore_Glyph.m_Metrics");
+static_assert(offsetof(UnityEngine_TextCore_Glyph, m_GlyphRect) == 0x28, "UnityEngine_TextCore_Glyph.m_GlyphRect");
+static_assert(offsetof(UnityEngine_TextCore_Glyph, m_Scale) == 0x38, "UnityEngine_TextCore_Glyph.m_Scale");
+static_assert(offsetof(UnityEngine_TextCore_Glyph, m_AtlasIndex) == 0x3c, "UnityEngine_TextCore_Glyph.m_AtlasIndex");
+static_assert(offsetof(UnityEngine_TextCore_Glyph, m_ClassDefinitionType) == 0x40, "UnityEngine_TextCore_Glyph.m_ClassDefinitionType");
 
 }  // namespace pha::game

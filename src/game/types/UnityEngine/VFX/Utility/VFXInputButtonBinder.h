@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXInputButtonBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_ButtonProperty;  // 0x28
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_ButtonSmoothProperty;  // 0x30
-    ::pha::il2cpp::Il2CppString* ButtonName;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXInputButtonBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
+    Il2CppObject* m_ButtonProperty;  // 0x28
+    Il2CppObject* m_ButtonSmoothProperty;  // 0x30
+    Il2CppString* ButtonName;  // 0x38
     float SmoothSpeed;  // 0x40
     bool UseButtonSmooth;  // 0x44
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXInputButtonBinder");
+        return klass;
+    }
+    Il2CppString* get_ButtonProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ButtonProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ButtonProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ButtonProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ButtonSmoothProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ButtonSmoothProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ButtonSmoothProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ButtonSmoothProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x45[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXInputButtonBinder) == 0x48, "sizeof(UnityEngine_VFX_Utility_VFXInputButtonBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputButtonBinder, m_ButtonProperty) == 0x28, "UnityEngine_VFX_Utility_VFXInputButtonBinder.m_ButtonProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputButtonBinder, m_ButtonSmoothProperty) == 0x30, "UnityEngine_VFX_Utility_VFXInputButtonBinder.m_ButtonSmoothProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputButtonBinder, ButtonName) == 0x38, "UnityEngine_VFX_Utility_VFXInputButtonBinder.ButtonName");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputButtonBinder, SmoothSpeed) == 0x40, "UnityEngine_VFX_Utility_VFXInputButtonBinder.SmoothSpeed");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputButtonBinder, UseButtonSmooth) == 0x44, "UnityEngine_VFX_Utility_VFXInputButtonBinder.UseButtonSmooth");
 
 }  // namespace pha::game

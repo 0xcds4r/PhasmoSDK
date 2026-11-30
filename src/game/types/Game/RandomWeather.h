@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,81 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct LevelRoom;
-struct Player;
+struct RandomWeather_HorizonBlackoutMapOverride;
 struct RandomWeather_WeatherEvent;
-struct UnityEngine_AzureSky_AzureEffectsController;
-struct UnityEngine_AzureSky_AzureEnvironmentController;
-struct UnityEngine_AzureSky_AzureSkyRenderController;
-struct UnityEngine_AzureSky_AzureTimeController;
-struct UnityEngine_AzureSky_AzureWeatherController;
-struct UnityEngine_Light;
-struct UnityEngine_Rendering_Volume;
-struct UnityEngine_Rendering_VolumeProfile;
-struct UnityEngine_VFX_VisualEffect;
 struct WeatherProfile;
 
+#pragma pack(push, 1)
 struct RandomWeather : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AzureSky_AzureWeatherController* weather;  // 0x20
-    ::pha::game::UnityEngine_AzureSky_AzureEnvironmentController* environment;  // 0x28
-    ::pha::game::UnityEngine_AzureSky_AzureTimeController* time;  // 0x30
-    ::pha::game::UnityEngine_AzureSky_AzureEffectsController* effects;  // 0x38
-    ::pha::game::UnityEngine_AzureSky_AzureSkyRenderController* sky;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_VFX_VisualEffect*>* weatherParticles;  // 0x48
-    ::pha::game::UnityEngine_Rendering_VolumeProfile* cameraNightVisionPostProcess;  // 0x50
-    ::pha::game::UnityEngine_Rendering_Volume* transitionPP;  // 0x58
-    ::pha::unity::AudioSource* transitionAudio;  // 0x60
-    ::pha::game::UnityEngine_Light* directionalLight;  // 0x68
-    Il2CppArray<::pha::game::WeatherProfile*>* allWeatherProfiles;  // 0x70
+    Il2CppObject* weather;  // 0x20
+    Il2CppObject* environment;  // 0x28
+    Il2CppObject* time;  // 0x30
+    Il2CppObject* effects;  // 0x38
+    Il2CppObject* sky;  // 0x40
+    Il2CppObject* weatherParticles;  // 0x48
+    Il2CppObject* cameraNightVisionPostProcess;  // 0x50
+    Il2CppObject* transitionPP;  // 0x58
+    Il2CppObject* transitionAudio;  // 0x60
+    Il2CppObject* directionalLight;  // 0x68
+    ::pha::game::WeatherProfile* allWeatherProfiles;  // 0x70
     ::pha::game::WeatherProfile* deadWeatherProfile;  // 0x78
     ::pha::game::WeatherProfile* currentWeatherProfile;  // 0x80
     bool disableWeatherParticlesInBasement;  // 0x88
-    uint8_t _pad_0x89[0x7];
-    ::pha::game::RandomWeather_WeatherEvent* OnWeatherChanging;  // 0x90
+    bool useInteriorThunderLightFix;  // 0x89
+    uint8_t _pad_0x8a[0x2];
+    float thunderLightIntensityOverrideThreshold;  // 0x8c
+    bool useThunderLightForEnvironmentAmbient;  // 0x90
+    uint8_t _pad_0x91[0x3];
+    float field_94;  // 0x94
+    bool horizonBlackout;  // 0x98
+    uint8_t _pad_0x99[0x3];
+    float horizonBlackoutOffset;  // 0x9c
+    ::pha::game::RandomWeather_HorizonBlackoutMapOverride* horizonBlackoutMapOverrides;  // 0xa0
+    ::pha::game::RandomWeather_WeatherEvent* OnWeatherChanging;  // 0xa8
+    int32_t field_b0;  // 0xb0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RandomWeather");
         return klass;
     }
-    static ::pha::game::RandomWeather* GetStatic_Instance() {
-        return StaticClass().GetStaticField<::pha::game::RandomWeather*>("Instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetSkyLight() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetSkyLight", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetDeadProfile() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetDeadProfile", 0);
+    void PlayLightningEffect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayLightningEffect", 0);
         if (!method) {
             return;
         }
@@ -114,40 +78,82 @@ struct RandomWeather : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void PlayLightningEffect() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayLightningEffect", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SetWeatherProfile(::pha::game::LevelValues_WeatherProfiles a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetWeatherProfile", {"LevelValues.WeatherProfiles"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TransitionWeatherProfile(::pha::game::LevelValues_WeatherProfiles a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("TransitionWeatherProfile", {"LevelValues.WeatherProfiles", "System.Boolean"});
+    void TransitionWeatherProfile(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransitionWeatherProfile", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void TransitionWeatherProfile(::pha::game::WeatherProfile* a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("TransitionWeatherProfile", {"WeatherProfile", "System.Boolean"});
+    float get_ThunderLightIntensityOverrideThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ThunderLightIntensityOverrideThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void SetSunRotation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSunRotation", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void SetWeatherProfile(::pha::game::WeatherProfile* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetWeatherProfile", {"WeatherProfile"});
+    bool get_UseInteriorThunderLightFix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseInteriorThunderLightFix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_UseThunderLightForEnvironmentAmbient() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseThunderLightForEnvironmentAmbient", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetWeatherProfile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWeatherProfile", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDeadProfile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDeadProfile", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void SetCurrentWeatherProfile() {
         static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentWeatherProfile", 0);
@@ -156,28 +162,51 @@ struct RandomWeather : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    bool WeatherWithParticles() {
-        static const il2cpp::Method method = StaticClass().GetMethod("WeatherWithParticles", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDirectionalLightRotation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirectionalLightRotation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetMoonRotation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMoonRotation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_DirectionalLight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DirectionalLight", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<bool>(this);
+        return method.Invoke<Il2CppObject*>(this);
     }
-    void PlayerChangedRoom(::pha::game::Player* a0, ::pha::game::LevelRoom* a1, ::pha::game::LevelRoom* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayerChangedRoom", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void WeatherChangedTo(::pha::game::WeatherProfile* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("WeatherChangedTo", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
+    uint8_t _tail_0xb4[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RandomWeather, weather) == 0x20, "RandomWeather.weather");
 static_assert(offsetof(RandomWeather, environment) == 0x28, "RandomWeather.environment");
@@ -193,7 +222,14 @@ static_assert(offsetof(RandomWeather, allWeatherProfiles) == 0x70, "RandomWeathe
 static_assert(offsetof(RandomWeather, deadWeatherProfile) == 0x78, "RandomWeather.deadWeatherProfile");
 static_assert(offsetof(RandomWeather, currentWeatherProfile) == 0x80, "RandomWeather.currentWeatherProfile");
 static_assert(offsetof(RandomWeather, disableWeatherParticlesInBasement) == 0x88, "RandomWeather.disableWeatherParticlesInBasement");
-static_assert(offsetof(RandomWeather, OnWeatherChanging) == 0x90, "RandomWeather.OnWeatherChanging");
-static_assert(sizeof(RandomWeather) == 0x98, "sizeof(RandomWeather)");
+static_assert(offsetof(RandomWeather, useInteriorThunderLightFix) == 0x89, "RandomWeather.useInteriorThunderLightFix");
+static_assert(offsetof(RandomWeather, thunderLightIntensityOverrideThreshold) == 0x8c, "RandomWeather.thunderLightIntensityOverrideThreshold");
+static_assert(offsetof(RandomWeather, useThunderLightForEnvironmentAmbient) == 0x90, "RandomWeather.useThunderLightForEnvironmentAmbient");
+static_assert(offsetof(RandomWeather, field_94) == 0x94, "RandomWeather.field_94");
+static_assert(offsetof(RandomWeather, horizonBlackout) == 0x98, "RandomWeather.horizonBlackout");
+static_assert(offsetof(RandomWeather, horizonBlackoutOffset) == 0x9c, "RandomWeather.horizonBlackoutOffset");
+static_assert(offsetof(RandomWeather, horizonBlackoutMapOverrides) == 0xa0, "RandomWeather.horizonBlackoutMapOverrides");
+static_assert(offsetof(RandomWeather, OnWeatherChanging) == 0xa8, "RandomWeather.OnWeatherChanging");
+static_assert(offsetof(RandomWeather, field_b0) == 0xb0, "RandomWeather.field_b0");
 
 }  // namespace pha::game

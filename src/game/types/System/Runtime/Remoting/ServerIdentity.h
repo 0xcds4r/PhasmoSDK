@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,101 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_MarshalByRefObject;
-struct System_Runtime_Remoting_Contexts_Context;
-struct System_Runtime_Remoting_Lifetime_Lease;
-struct System_Runtime_Remoting_Messaging_IMessageSink;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Remoting_ServerIdentity : ::pha::game::System_Runtime_Remoting_Identity {
-    ::pha::game::System_Type* _objectType;  // 0x48
-    ::pha::game::System_MarshalByRefObject* _serverObject;  // 0x50
-    ::pha::game::System_Runtime_Remoting_Messaging_IMessageSink* _serverSink;  // 0x58
-    ::pha::game::System_Runtime_Remoting_Contexts_Context* _context;  // 0x60
-    ::pha::game::System_Runtime_Remoting_Lifetime_Lease* _lease;  // 0x68
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_ServerIdentity : ::pha::game::System_Runtime_Remoting_Identity {
+    Il2CppObject* _objectType;  // 0x48
+    Il2CppObject* _serverObject;  // 0x50
+    Il2CppObject* _serverSink;  // 0x58
+    Il2CppObject* _context;  // 0x60
+    Il2CppObject* _lease;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.ServerIdentity");
+        return klass;
+    }
+    Il2CppObject* get_ObjectType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void StartTrackingLifetime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartTrackingLifetime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnLifetimeExpired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLifetimeExpired", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateObjRef(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateObjRef", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void AttachServerObject(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttachServerObject", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Lease() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Lease", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Context() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Context", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Context(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Context", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* SyncObjectProcessMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncObjectProcessMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AsyncObjectProcessMessage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncObjectProcessMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void DisposeServerObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeServerObject", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_ServerIdentity) == 0x70, "sizeof(System_Runtime_Remoting_ServerIdentity)");
+static_assert(offsetof(System_Runtime_Remoting_ServerIdentity, _objectType) == 0x48, "System_Runtime_Remoting_ServerIdentity._objectType");
+static_assert(offsetof(System_Runtime_Remoting_ServerIdentity, _serverObject) == 0x50, "System_Runtime_Remoting_ServerIdentity._serverObject");
+static_assert(offsetof(System_Runtime_Remoting_ServerIdentity, _serverSink) == 0x58, "System_Runtime_Remoting_ServerIdentity._serverSink");
+static_assert(offsetof(System_Runtime_Remoting_ServerIdentity, _context) == 0x60, "System_Runtime_Remoting_ServerIdentity._context");
+static_assert(offsetof(System_Runtime_Remoting_ServerIdentity, _lease) == 0x68, "System_Runtime_Remoting_ServerIdentity._lease");
 
 }  // namespace pha::game

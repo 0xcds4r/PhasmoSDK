@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrPath.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_XrPathsForInteractionProfileEnumerateInfoHTC {
-    int32_t type;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    intptr_t next;  // 0x8
-    ::pha::game::VIVE_OpenXR_XrPath interactionProfile;  // 0x10
-    ::pha::game::VIVE_OpenXR_XrPath userPath;  // 0x18
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* next;  // 0x8
+    Il2CppObject* interactionProfile;  // 0x10
+    Il2CppObject* userPath;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XrPathsForInteractionProfileEnumerateInfoHTC");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XrPathsForInteractionProfileEnumerateInfoHTC) == 0x20, "sizeof(VIVE_OpenXR_XrPathsForInteractionProfileEnumerateInfoHTC)");
+static_assert(offsetof(VIVE_OpenXR_XrPathsForInteractionProfileEnumerateInfoHTC, type) == 0x0, "VIVE_OpenXR_XrPathsForInteractionProfileEnumerateInfoHTC.type");
+static_assert(offsetof(VIVE_OpenXR_XrPathsForInteractionProfileEnumerateInfoHTC, next) == 0x8, "VIVE_OpenXR_XrPathsForInteractionProfileEnumerateInfoHTC.next");
+static_assert(offsetof(VIVE_OpenXR_XrPathsForInteractionProfileEnumerateInfoHTC, interactionProfile) == 0x10, "VIVE_OpenXR_XrPathsForInteractionProfileEnumerateInfoHTC.interactionProfile");
+static_assert(offsetof(VIVE_OpenXR_XrPathsForInteractionProfileEnumerateInfoHTC, userPath) == 0x18, "VIVE_OpenXR_XrPathsForInteractionProfileEnumerateInfoHTC.userPath");
 
 }  // namespace pha::game

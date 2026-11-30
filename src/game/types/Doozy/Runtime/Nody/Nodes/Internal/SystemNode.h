@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Nody_Nodes_Internal_SystemNode : ::pha::game::Doozy_Runtime_Nody_FlowNode {
-    int32_t SystemNodeType;  // 0xb0
-    uint8_t _tail_0xb4[0x4];
+#pragma pack(push, 1)
+struct Doozy_Runtime_Nody_Nodes_Internal_SystemNode : ::pha::game::Doozy_Runtime_Nody_FlowNode {
+    uint8_t _pad_0x78[0x38];
+    Il2CppObject* SystemNodeType;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Nody.Nodes.Internal.SystemNode");
+        return klass;
+    }
+    ::pha::game::u__d21__d1f__d39__d35__d29__d3b__d3a__d1f__d1d_ get_systemNodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_systemNodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d21__d1f__d39__d35__d29__d3b__d3a__d1f__d1d_>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Nody_Nodes_Internal_SystemNode) == 0xb8, "sizeof(Doozy_Runtime_Nody_Nodes_Internal_SystemNode)");
+static_assert(offsetof(Doozy_Runtime_Nody_Nodes_Internal_SystemNode, SystemNodeType) == 0xb0, "Doozy_Runtime_Nody_Nodes_Internal_SystemNode.SystemNodeType");
 
 }  // namespace pha::game

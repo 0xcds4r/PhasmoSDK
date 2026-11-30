@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Xml_Schema_BitSet;
-
-struct alignas(8) System_Xml_Schema_AllElementsContentValidator : ::pha::game::System_Xml_Schema_ContentValidator {
-    ::pha::game::System_Collections_Hashtable* elements;  // 0x18
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* particles;  // 0x20
-    ::pha::game::System_Xml_Schema_BitSet* isRequired;  // 0x28
+#pragma pack(push, 1)
+struct System_Xml_Schema_AllElementsContentValidator : ::pha::game::System_Xml_Schema_ContentValidator {
+    Il2CppObject* elements;  // 0x18
+    Il2CppObject* particles;  // 0x20
+    Il2CppObject* isRequired;  // 0x28
     int32_t countRequired;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.AllElementsContentValidator");
+        return klass;
+    }
+    bool AddElement(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool get_IsEmptiable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEmptiable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InitValidation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitValidation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ValidateElement(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool CompleteValidation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteValidation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* ExpectedElements(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpectedElements", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ExpectedParticles(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpectedParticles", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_AllElementsContentValidator) == 0x38, "sizeof(System_Xml_Schema_AllElementsContentValidator)");
+static_assert(offsetof(System_Xml_Schema_AllElementsContentValidator, elements) == 0x18, "System_Xml_Schema_AllElementsContentValidator.elements");
+static_assert(offsetof(System_Xml_Schema_AllElementsContentValidator, particles) == 0x20, "System_Xml_Schema_AllElementsContentValidator.particles");
+static_assert(offsetof(System_Xml_Schema_AllElementsContentValidator, isRequired) == 0x28, "System_Xml_Schema_AllElementsContentValidator.isRequired");
+static_assert(offsetof(System_Xml_Schema_AllElementsContentValidator, countRequired) == 0x30, "System_Xml_Schema_AllElementsContentValidator.countRequired");
 
 }  // namespace pha::game

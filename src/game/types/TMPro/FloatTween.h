@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,118 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_FloatTween_FloatTweenCallback;
+struct FloatTween_FloatTweenCallback;
 
-struct alignas(8) TMPro_FloatTween : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::TMPro_FloatTween_FloatTweenCallback* m_Target;  // 0x10
-    float m_StartValue;  // 0x18
-    float m_TargetValue;  // 0x1c
-    float m_Duration;  // 0x20
-    bool m_IgnoreTimeScale;  // 0x24
-    uint8_t _tail_0x25[0x3];
+#pragma pack(push, 1)
+struct TMPro_FloatTween {
+    ::pha::game::FloatTween_FloatTweenCallback* m_Target;  // 0x0
+    float m_StartValue;  // 0x8
+    float m_TargetValue;  // 0xc
+    float m_Duration;  // 0x10
+    bool m_IgnoreTimeScale;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.FloatTween");
+        return klass;
+    }
+    float get_startValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_startValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_targetValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_targetValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_duration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_duration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ignoreTimeScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreTimeScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreTimeScale(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreTimeScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TweenValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TweenValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddOnChangedCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOnChangedCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetIgnoreTimescale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIgnoreTimescale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float GetDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool ValidTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x15[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_FloatTween) == 0x28, "sizeof(TMPro_FloatTween)");
+static_assert(offsetof(TMPro_FloatTween, m_Target) == 0x0, "TMPro_FloatTween.m_Target");
+static_assert(offsetof(TMPro_FloatTween, m_StartValue) == 0x8, "TMPro_FloatTween.m_StartValue");
+static_assert(offsetof(TMPro_FloatTween, m_TargetValue) == 0xc, "TMPro_FloatTween.m_TargetValue");
+static_assert(offsetof(TMPro_FloatTween, m_Duration) == 0x10, "TMPro_FloatTween.m_Duration");
+static_assert(offsetof(TMPro_FloatTween, m_IgnoreTimeScale) == 0x14, "TMPro_FloatTween.m_IgnoreTimeScale");
 
 }  // namespace pha::game

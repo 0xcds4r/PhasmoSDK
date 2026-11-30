@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,77 +30,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_Sensor;
-struct UnityEngine_Animator;
-struct UnityEngine_BoxCollider;
-struct UnityEngine_ParticleSystem;
-
+#pragma pack(push, 1)
 struct WhiteSage : ::pha::game::Equipment {
-    ::pha::game::UnityEngine_ParticleSystem* smoke;  // 0x170
-    ::pha::game::Micosmo_SensorToolkit_Sensor* sensor;  // 0x178
-    ::pha::game::UnityEngine_Animator* anim;  // 0x180
-    ::pha::game::UnityEngine_BoxCollider* boxCollider;  // 0x188
-    ::pha::unity::GameObject* truckObject;  // 0x190
-    ::pha::unity::GameObject* heldObject;  // 0x198
-    ::pha::unity::GameObject* worldObject;  // 0x1a0
-    ::pha::unity::Transform* truckSmokeSpot;  // 0x1a8
-    ::pha::unity::Transform* heldSmokeSpot;  // 0x1b0
-    ::pha::unity::Transform* worldSmokeSpot;  // 0x1b8
-    float lighterDurationDrain;  // 0x1c0
-    float huntEffectDuration;  // 0x1c4
-    bool hasBeenUsed;  // 0x1c8
+    Il2CppObject* smoke;  // 0x3d8
+    Il2CppObject* sensor;  // 0x3e0
+    Il2CppObject* anim;  // 0x3e8
+    Il2CppObject* boxCollider;  // 0x3f0
+    Il2CppObject* truckObject;  // 0x3f8
+    Il2CppObject* heldObject;  // 0x400
+    Il2CppObject* worldObject;  // 0x408
+    Il2CppObject* truckSmokeSpot;  // 0x410
+    Il2CppObject* heldSmokeSpot;  // 0x418
+    Il2CppObject* worldSmokeSpot;  // 0x420
+    float lighterDurationDrain;  // 0x428
+    float huntEffectDuration;  // 0x42c
+    bool hasBeenUsed;  // 0x430
+    uint8_t _pad_0x431[0x7];
+    ::pha::game::Equipment* field_438;  // 0x438
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WhiteSage");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void GrabNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
     }
     void PlaceInSocketNetworked(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocketNetworked", 1);
@@ -107,6 +57,27 @@ struct WhiteSage : ::pha::game::Equipment {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void VFXAnimationEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VFXAnimationEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Extinguish() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Extinguish", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void TryLight(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("TryLight", 1);
@@ -122,8 +93,57 @@ struct WhiteSage : ::pha::game::Equipment {
         }
         return method.Invoke<bool>(this);
     }
-    void LightSmudgeStick() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LightSmudgeStick", 0);
+    void UseAnimationFunctionalityPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationFunctionalityPressed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PutDownSenser(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PutDownSenser", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndOfAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndOfAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GrabNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
@@ -136,71 +156,36 @@ struct WhiteSage : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void Extinguish() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Extinguish", 0);
+    void InstantExtinguish() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantExtinguish", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void PutDownSenser(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PutDownSenser", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CheckForHuntingGhost(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckForHuntingGhost", 2);
+    void UseAnimationNetwork(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationNetwork", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void CheckForActivityBoost(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckForActivityBoost", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void CheckToPreventHunts(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckToPreventHunts", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void CheckToLockYurei(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckToLockYurei", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetHuntEffectDuration() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetHuntEffectDuration", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    uint8_t _tail_0x1c9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(WhiteSage, smoke) == 0x170, "WhiteSage.smoke");
-static_assert(offsetof(WhiteSage, sensor) == 0x178, "WhiteSage.sensor");
-static_assert(offsetof(WhiteSage, anim) == 0x180, "WhiteSage.anim");
-static_assert(offsetof(WhiteSage, boxCollider) == 0x188, "WhiteSage.boxCollider");
-static_assert(offsetof(WhiteSage, truckObject) == 0x190, "WhiteSage.truckObject");
-static_assert(offsetof(WhiteSage, heldObject) == 0x198, "WhiteSage.heldObject");
-static_assert(offsetof(WhiteSage, worldObject) == 0x1a0, "WhiteSage.worldObject");
-static_assert(offsetof(WhiteSage, truckSmokeSpot) == 0x1a8, "WhiteSage.truckSmokeSpot");
-static_assert(offsetof(WhiteSage, heldSmokeSpot) == 0x1b0, "WhiteSage.heldSmokeSpot");
-static_assert(offsetof(WhiteSage, worldSmokeSpot) == 0x1b8, "WhiteSage.worldSmokeSpot");
-static_assert(offsetof(WhiteSage, lighterDurationDrain) == 0x1c0, "WhiteSage.lighterDurationDrain");
-static_assert(offsetof(WhiteSage, huntEffectDuration) == 0x1c4, "WhiteSage.huntEffectDuration");
-static_assert(offsetof(WhiteSage, hasBeenUsed) == 0x1c8, "WhiteSage.hasBeenUsed");
-static_assert(sizeof(WhiteSage) == 0x1d0, "sizeof(WhiteSage)");
+static_assert(offsetof(WhiteSage, smoke) == 0x3d8, "WhiteSage.smoke");
+static_assert(offsetof(WhiteSage, sensor) == 0x3e0, "WhiteSage.sensor");
+static_assert(offsetof(WhiteSage, anim) == 0x3e8, "WhiteSage.anim");
+static_assert(offsetof(WhiteSage, boxCollider) == 0x3f0, "WhiteSage.boxCollider");
+static_assert(offsetof(WhiteSage, truckObject) == 0x3f8, "WhiteSage.truckObject");
+static_assert(offsetof(WhiteSage, heldObject) == 0x400, "WhiteSage.heldObject");
+static_assert(offsetof(WhiteSage, worldObject) == 0x408, "WhiteSage.worldObject");
+static_assert(offsetof(WhiteSage, truckSmokeSpot) == 0x410, "WhiteSage.truckSmokeSpot");
+static_assert(offsetof(WhiteSage, heldSmokeSpot) == 0x418, "WhiteSage.heldSmokeSpot");
+static_assert(offsetof(WhiteSage, worldSmokeSpot) == 0x420, "WhiteSage.worldSmokeSpot");
+static_assert(offsetof(WhiteSage, lighterDurationDrain) == 0x428, "WhiteSage.lighterDurationDrain");
+static_assert(offsetof(WhiteSage, huntEffectDuration) == 0x42c, "WhiteSage.huntEffectDuration");
+static_assert(offsetof(WhiteSage, hasBeenUsed) == 0x430, "WhiteSage.hasBeenUsed");
+static_assert(offsetof(WhiteSage, field_438) == 0x438, "WhiteSage.field_438");
 
 }  // namespace pha::game

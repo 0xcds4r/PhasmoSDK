@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_RemoteConfig_UnityAttributes : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* osVersion;  // 0x10
-    ::pha::il2cpp::Il2CppString* appVersion;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_RemoteConfig_UnityAttributes : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* osVersion;  // 0x10
+    Il2CppString* appVersion;  // 0x18
     bool rootedJailbroken;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::il2cpp::Il2CppString* model;  // 0x28
-    ::pha::il2cpp::Il2CppString* cpu;  // 0x30
+    Il2CppString* model;  // 0x28
+    Il2CppString* cpu;  // 0x30
     int32_t cpuCount;  // 0x38
     int32_t cpuFrequency;  // 0x3c
     int32_t ram;  // 0x40
     int32_t vram;  // 0x44
-    ::pha::il2cpp::Il2CppString* screen;  // 0x48
+    Il2CppString* screen;  // 0x48
     int32_t dpi;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::il2cpp::Il2CppString* language;  // 0x58
-    ::pha::il2cpp::Il2CppString* appName;  // 0x60
-    ::pha::il2cpp::Il2CppString* appInstallMode;  // 0x68
-    ::pha::il2cpp::Il2CppString* appInstallStore;  // 0x70
+    Il2CppString* language;  // 0x58
+    Il2CppString* appName;  // 0x60
+    Il2CppString* appInstallMode;  // 0x68
+    Il2CppString* appInstallStore;  // 0x70
     int32_t graphicsDeviceId;  // 0x78
     int32_t graphicsDeviceVendorId;  // 0x7c
-    ::pha::il2cpp::Il2CppString* graphicsName;  // 0x80
-    ::pha::il2cpp::Il2CppString* graphicsDeviceVendor;  // 0x88
-    ::pha::il2cpp::Il2CppString* graphicsVersion;  // 0x90
+    Il2CppString* graphicsName;  // 0x80
+    Il2CppString* graphicsDeviceVendor;  // 0x88
+    Il2CppString* graphicsVersion;  // 0x90
     int32_t graphicsShader;  // 0x98
     int32_t maxTextureSize;  // 0x9c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.RemoteConfig.UnityAttributes");
+        return klass;
+    }
+    Il2CppString* GetDeviceModel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceModel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetISOCodeFromLangStruct(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetISOCodeFromLangStruct", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_RemoteConfig_UnityAttributes) == 0xa0, "sizeof(Unity_Services_RemoteConfig_UnityAttributes)");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, osVersion) == 0x10, "Unity_Services_RemoteConfig_UnityAttributes.osVersion");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, appVersion) == 0x18, "Unity_Services_RemoteConfig_UnityAttributes.appVersion");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, rootedJailbroken) == 0x20, "Unity_Services_RemoteConfig_UnityAttributes.rootedJailbroken");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, model) == 0x28, "Unity_Services_RemoteConfig_UnityAttributes.model");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, cpu) == 0x30, "Unity_Services_RemoteConfig_UnityAttributes.cpu");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, cpuCount) == 0x38, "Unity_Services_RemoteConfig_UnityAttributes.cpuCount");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, cpuFrequency) == 0x3c, "Unity_Services_RemoteConfig_UnityAttributes.cpuFrequency");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, ram) == 0x40, "Unity_Services_RemoteConfig_UnityAttributes.ram");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, vram) == 0x44, "Unity_Services_RemoteConfig_UnityAttributes.vram");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, screen) == 0x48, "Unity_Services_RemoteConfig_UnityAttributes.screen");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, dpi) == 0x50, "Unity_Services_RemoteConfig_UnityAttributes.dpi");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, language) == 0x58, "Unity_Services_RemoteConfig_UnityAttributes.language");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, appName) == 0x60, "Unity_Services_RemoteConfig_UnityAttributes.appName");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, appInstallMode) == 0x68, "Unity_Services_RemoteConfig_UnityAttributes.appInstallMode");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, appInstallStore) == 0x70, "Unity_Services_RemoteConfig_UnityAttributes.appInstallStore");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, graphicsDeviceId) == 0x78, "Unity_Services_RemoteConfig_UnityAttributes.graphicsDeviceId");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, graphicsDeviceVendorId) == 0x7c, "Unity_Services_RemoteConfig_UnityAttributes.graphicsDeviceVendorId");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, graphicsName) == 0x80, "Unity_Services_RemoteConfig_UnityAttributes.graphicsName");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, graphicsDeviceVendor) == 0x88, "Unity_Services_RemoteConfig_UnityAttributes.graphicsDeviceVendor");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, graphicsVersion) == 0x90, "Unity_Services_RemoteConfig_UnityAttributes.graphicsVersion");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, graphicsShader) == 0x98, "Unity_Services_RemoteConfig_UnityAttributes.graphicsShader");
+static_assert(offsetof(Unity_Services_RemoteConfig_UnityAttributes, maxTextureSize) == 0x9c, "Unity_Services_RemoteConfig_UnityAttributes.maxTextureSize");
 
 }  // namespace pha::game

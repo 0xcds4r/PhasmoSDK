@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ComputeShader;
-struct UnityEngine_Mesh;
-struct UnityEngine_Rendering_ProbeVolumeSceneData;
-struct UnityEngine_Shader;
-
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_ProbeVolumeSystemParameters {
-    int32_t memoryBudget;  // 0x0
-    int32_t blendingMemoryBudget;  // 0x4
-    ::pha::game::UnityEngine_Mesh* probeDebugMesh;  // 0x8
-    ::pha::game::UnityEngine_Shader* probeDebugShader;  // 0x10
-    ::pha::game::UnityEngine_Mesh* offsetDebugMesh;  // 0x18
-    ::pha::game::UnityEngine_Shader* offsetDebugShader;  // 0x20
-    ::pha::game::UnityEngine_ComputeShader* scenarioBlendingShader;  // 0x28
-    ::pha::game::UnityEngine_Rendering_ProbeVolumeSceneData* sceneData;  // 0x30
-    int32_t shBands;  // 0x38
-    bool supportsRuntimeDebug;  // 0x3c
-    bool supportStreaming;  // 0x3d
-    uint8_t _tail_0x3e[0x2];
+    Il2CppObject* memoryBudget;  // 0x0
+    Il2CppObject* blendingMemoryBudget() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* shBands;  // 0x8
+    bool supportScenarios() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    bool supportScenarioBlending() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xd, sizeof(value)); return value; }
+    bool supportGPUStreaming() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xe, sizeof(value)); return value; }
+    bool supportDiskStreaming() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xf, sizeof(value)); return value; }
+    Il2CppObject* probeDebugShader;  // 0x10
+    Il2CppObject* probeSamplingDebugShader;  // 0x18
+    Il2CppObject* probeSamplingDebugTexture;  // 0x20
+    Il2CppObject* probeSamplingDebugMesh;  // 0x28
+    Il2CppObject* offsetDebugShader;  // 0x30
+    Il2CppObject* fragmentationDebugShader;  // 0x38
+    Il2CppObject* scenarioBlendingShader;  // 0x40
+    Il2CppObject* streamingUploadShader;  // 0x48
+    Il2CppObject* sceneData;  // 0x50
+    bool supportsRuntimeDebug;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProbeVolumeSystemParameters");
+        return klass;
+    }
+    uint8_t _tail_0x59[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProbeVolumeSystemParameters) == 0x40, "sizeof(UnityEngine_Rendering_ProbeVolumeSystemParameters)");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSystemParameters, memoryBudget) == 0x0, "UnityEngine_Rendering_ProbeVolumeSystemParameters.memoryBudget");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSystemParameters, shBands) == 0x8, "UnityEngine_Rendering_ProbeVolumeSystemParameters.shBands");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSystemParameters, probeDebugShader) == 0x10, "UnityEngine_Rendering_ProbeVolumeSystemParameters.probeDebugShader");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSystemParameters, probeSamplingDebugShader) == 0x18, "UnityEngine_Rendering_ProbeVolumeSystemParameters.probeSamplingDebugShader");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSystemParameters, probeSamplingDebugTexture) == 0x20, "UnityEngine_Rendering_ProbeVolumeSystemParameters.probeSamplingDebugTexture");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSystemParameters, probeSamplingDebugMesh) == 0x28, "UnityEngine_Rendering_ProbeVolumeSystemParameters.probeSamplingDebugMesh");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSystemParameters, offsetDebugShader) == 0x30, "UnityEngine_Rendering_ProbeVolumeSystemParameters.offsetDebugShader");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSystemParameters, fragmentationDebugShader) == 0x38, "UnityEngine_Rendering_ProbeVolumeSystemParameters.fragmentationDebugShader");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSystemParameters, scenarioBlendingShader) == 0x40, "UnityEngine_Rendering_ProbeVolumeSystemParameters.scenarioBlendingShader");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSystemParameters, streamingUploadShader) == 0x48, "UnityEngine_Rendering_ProbeVolumeSystemParameters.streamingUploadShader");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSystemParameters, sceneData) == 0x50, "UnityEngine_Rendering_ProbeVolumeSystemParameters.sceneData");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolumeSystemParameters, supportsRuntimeDebug) == 0x58, "UnityEngine_Rendering_ProbeVolumeSystemParameters.supportsRuntimeDebug");
 
 }  // namespace pha::game

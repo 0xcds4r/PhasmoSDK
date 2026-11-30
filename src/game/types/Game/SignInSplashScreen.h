@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,51 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_Text;
 struct VirtualMouse;
 
+#pragma pack(push, 1)
 struct SignInSplashScreen : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::GameObject*>* objectsToHide;  // 0x20
-    ::pha::unity::GameObject* youAreOfflineMessage;  // 0x28
-    ::pha::unity::GameObject* offlineModeAreYouSure;  // 0x30
-    ::pha::unity::GameObject* loadingScreen;  // 0x38
-    ::pha::game::TMPro_TMP_Text* loadingIndicator;  // 0x40
-    ::pha::game::TMPro_TMP_Text* errorMessageText;  // 0x48
+    Il2CppObject* objectsToHide;  // 0x20
+    Il2CppObject* youAreOfflineMessage;  // 0x28
+    Il2CppObject* offlineModeAreYouSure;  // 0x30
+    Il2CppObject* loadingScreen;  // 0x38
+    Il2CppObject* loadingIndicator;  // 0x40
+    Il2CppObject* errorMessageText;  // 0x48
     ::pha::game::VirtualMouse* gamepadCursor;  // 0x50
-    bool offlineMessageDismissed;  // 0x58
-    bool offlineAreYouSureDismissed;  // 0x59
-    bool offlineModePermitted;  // 0x5a
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* alanWakeSplash;  // 0x60
+    Il2CppObject* fadeRenderer;  // 0x68
+    bool field_70;  // 0x70
+    bool field_71;  // 0x71
+    bool field_72;  // 0x72
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SignInSplashScreen");
         return klass;
     }
-    void EnableMessagingMode(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnableMessagingMode", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void OnOfflineAreYouSure_NextClick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnOfflineAreYouSure_NextClick", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    Il2CppObject* SignInAndLoadScene() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SignInAndLoadScene", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* RunPostSignInChecks(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RunPostSignInChecks", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
     }
     void OnOfflineMessage_NextClick() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnOfflineMessage_NextClick", 0);
@@ -80,8 +63,22 @@ struct SignInSplashScreen : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnOfflineAreYouSure_NextClick() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnOfflineAreYouSure_NextClick", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -94,8 +91,9 @@ struct SignInSplashScreen : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x5b[0x5];
+    uint8_t _tail_0x73[0x5];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SignInSplashScreen, objectsToHide) == 0x20, "SignInSplashScreen.objectsToHide");
 static_assert(offsetof(SignInSplashScreen, youAreOfflineMessage) == 0x28, "SignInSplashScreen.youAreOfflineMessage");
@@ -104,9 +102,11 @@ static_assert(offsetof(SignInSplashScreen, loadingScreen) == 0x38, "SignInSplash
 static_assert(offsetof(SignInSplashScreen, loadingIndicator) == 0x40, "SignInSplashScreen.loadingIndicator");
 static_assert(offsetof(SignInSplashScreen, errorMessageText) == 0x48, "SignInSplashScreen.errorMessageText");
 static_assert(offsetof(SignInSplashScreen, gamepadCursor) == 0x50, "SignInSplashScreen.gamepadCursor");
-static_assert(offsetof(SignInSplashScreen, offlineMessageDismissed) == 0x58, "SignInSplashScreen.offlineMessageDismissed");
-static_assert(offsetof(SignInSplashScreen, offlineAreYouSureDismissed) == 0x59, "SignInSplashScreen.offlineAreYouSureDismissed");
-static_assert(offsetof(SignInSplashScreen, offlineModePermitted) == 0x5a, "SignInSplashScreen.offlineModePermitted");
-static_assert(sizeof(SignInSplashScreen) == 0x60, "sizeof(SignInSplashScreen)");
+static_assert(offsetof(SignInSplashScreen, field_58) == 0x58, "SignInSplashScreen.field_58");
+static_assert(offsetof(SignInSplashScreen, alanWakeSplash) == 0x60, "SignInSplashScreen.alanWakeSplash");
+static_assert(offsetof(SignInSplashScreen, fadeRenderer) == 0x68, "SignInSplashScreen.fadeRenderer");
+static_assert(offsetof(SignInSplashScreen, field_70) == 0x70, "SignInSplashScreen.field_70");
+static_assert(offsetof(SignInSplashScreen, field_71) == 0x71, "SignInSplashScreen.field_71");
+static_assert(offsetof(SignInSplashScreen, field_72) == 0x72, "SignInSplashScreen.field_72");
 
 }  // namespace pha::game

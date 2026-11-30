@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,154 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_XsdDateTime : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_DateTime dt;  // 0x10
-    uint32_t extra;  // 0x18
-    uint8_t _tail_0x1c[0x4];
-};
+struct XsdDateTime_Parser;
 
-static_assert(sizeof(System_Xml_Schema_XsdDateTime) == 0x20, "sizeof(System_Xml_Schema_XsdDateTime)");
+#pragma pack(push, 1)
+struct System_Xml_Schema_XsdDateTime {
+    Il2CppObject* dt;  // 0x0
+    uint32_t extra;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XsdDateTime");
+        return klass;
+    }
+    void InitiateXsdDateTime(::pha::game::XsdDateTime_Parser* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateXsdDateTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool TryParse(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParse", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    ::pha::game::XsdDateTime_DateTimeTypeCode get_InternalTypeCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalTypeCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XsdDateTime_DateTimeTypeCode>(this);
+    }
+    ::pha::game::XsdDateTime_XsdDateTimeKind get_InternalKind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalKind", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XsdDateTime_XsdDateTimeKind>(this);
+    }
+    int32_t get_Year() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Year", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Month() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Month", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Day() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Day", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Hour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Hour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Minute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Minute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Second() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Second", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Fraction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Fraction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ZoneHour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ZoneHour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ZoneMinute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ZoneMinute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void PrintDate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrintDate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PrintTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrintTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PrintZone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrintZone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void IntToCharArray(char16_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IntToCharArray", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void ShortToCharArray(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShortToCharArray", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0xc[0x4];
+};
+#pragma pack(pop)
+
+static_assert(offsetof(System_Xml_Schema_XsdDateTime, dt) == 0x0, "System_Xml_Schema_XsdDateTime.dt");
+static_assert(offsetof(System_Xml_Schema_XsdDateTime, extra) == 0x8, "System_Xml_Schema_XsdDateTime.extra");
 
 }  // namespace pha::game

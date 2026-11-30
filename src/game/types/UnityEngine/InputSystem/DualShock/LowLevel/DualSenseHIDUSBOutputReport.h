@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/DualShock/LowLevel/DualSenseHIDOutputReportPayload.h"
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputDeviceCommand.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,14 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDUSBOutputReport : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputDeviceCommand baseCommand;  // 0x10
-    uint8_t reportId;  // 0x18
-    uint8_t _pad_0x19[0x7];
-    ::pha::game::UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload payload;  // 0x20
-    uint8_t _tail_0x27[0x1];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDUSBOutputReport {
+    Il2CppObject* baseCommand;  // 0x0
+    uint8_t reportId;  // 0x8
+    Il2CppObject* payload;  // 0x9
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.DualShock.LowLevel.DualSenseHIDUSBOutputReport");
+        return klass;
+    }
+    static Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_typeStatic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_typeStatic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDUSBOutputReport) == 0x28, "sizeof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDUSBOutputReport)");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDUSBOutputReport, baseCommand) == 0x0, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDUSBOutputReport.baseCommand");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDUSBOutputReport, reportId) == 0x8, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDUSBOutputReport.reportId");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDUSBOutputReport, payload) == 0x9, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDUSBOutputReport.payload");
 
 }  // namespace pha::game

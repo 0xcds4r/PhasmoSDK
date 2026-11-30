@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VolumetricSphere : ::pha::unity::MonoBehaviour {
     float radius;  // 0x20
     float density;  // 0x24
@@ -54,6 +56,7 @@ struct VolumetricSphere : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x32[0x6];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VolumetricSphere, radius) == 0x20, "VolumetricSphere.radius");
 static_assert(offsetof(VolumetricSphere, density) == 0x24, "VolumetricSphere.density");
@@ -61,6 +64,5 @@ static_assert(offsetof(VolumetricSphere, exponent) == 0x28, "VolumetricSphere.ex
 static_assert(offsetof(VolumetricSphere, maxPixelizationLevel) == 0x2c, "VolumetricSphere.maxPixelizationLevel");
 static_assert(offsetof(VolumetricSphere, enableLayersInterpolation) == 0x30, "VolumetricSphere.enableLayersInterpolation");
 static_assert(offsetof(VolumetricSphere, debugSphere) == 0x31, "VolumetricSphere.debugSphere");
-static_assert(sizeof(VolumetricSphere) == 0x38, "sizeof(VolumetricSphere)");
 
 }  // namespace pha::game

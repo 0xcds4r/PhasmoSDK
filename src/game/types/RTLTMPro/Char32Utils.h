@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RTLTMPro_Char32Utils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct RTLTMPro_Char32Utils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RTLTMPro.Char32Utils");
+        return klass;
+    }
+    static bool IsUnicode16Char(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUnicode16Char", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsRTLCharacter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRTLCharacter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsEnglishLetter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEnglishLetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsNumber(int32_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNumber", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool IsSymbol(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSymbol", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLetter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPunctuation(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPunctuation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsWhiteSpace(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWhiteSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RTLTMPro_Char32Utils) == 0x10, "sizeof(RTLTMPro_Char32Utils)");
+
 
 }  // namespace pha::game

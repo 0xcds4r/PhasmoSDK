@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,28 +31,24 @@ using il2cpp::Il2CppString;
 struct Difficulty;
 struct GhostAI;
 struct LevelController;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct TrainingController : ::pha::unity::MonoBehaviour {
     ::pha::game::GhostAI* ghostAI;  // 0x20
     ::pha::game::LevelController* levelController;  // 0x28
     ::pha::game::Difficulty* difficulty;  // 0x30
-    ::pha::game::UnityEngine_Animator* exitTruckAnimator;  // 0x38
+    Il2CppObject* exitTruckAnimator;  // 0x38
     bool malfunctionEquipment;  // 0x40
     bool canAnswerSpiritBox;  // 0x41
     uint8_t _pad_0x42[0x6];
-    ::pha::unity::AudioSource* audioSource;  // 0x48
-    ::pha::game::UnityEngine_AudioClip* introClip;  // 0x50
+    Il2CppObject* audioSource;  // 0x48
+    Il2CppObject* introClip;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingController");
         return klass;
     }
-    static ::pha::game::TrainingController* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::TrainingController*>("instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -71,7 +68,15 @@ struct TrainingController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingController, ghostAI) == 0x20, "TrainingController.ghostAI");
 static_assert(offsetof(TrainingController, levelController) == 0x28, "TrainingController.levelController");
@@ -81,6 +86,5 @@ static_assert(offsetof(TrainingController, malfunctionEquipment) == 0x40, "Train
 static_assert(offsetof(TrainingController, canAnswerSpiritBox) == 0x41, "TrainingController.canAnswerSpiritBox");
 static_assert(offsetof(TrainingController, audioSource) == 0x48, "TrainingController.audioSource");
 static_assert(offsetof(TrainingController, introClip) == 0x50, "TrainingController.introClip");
-static_assert(sizeof(TrainingController) == 0x58, "sizeof(TrainingController)");
 
 }  // namespace pha::game

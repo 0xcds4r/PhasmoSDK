@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_CursorManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_CursorManager : ::pha::il2cpp::Il2CppObject {
     bool _isCursorOverriden_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.CursorManager");
+        return klass;
+    }
+    bool get_isCursorOverriden() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCursorOverriden", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isCursorOverriden(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isCursorOverriden", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetCursor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCursor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetCursor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetCursor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_CursorManager) == 0x18, "sizeof(UnityEngine_UIElements_CursorManager)");
+
 
 }  // namespace pha::game

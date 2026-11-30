@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-
-struct alignas(8) System_Runtime_Remoting_ChannelData : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Ref;  // 0x10
-    ::pha::il2cpp::Il2CppString* Type;  // 0x18
-    ::pha::il2cpp::Il2CppString* Id;  // 0x20
-    ::pha::il2cpp::Il2CppString* DelayLoadAsClientChannel;  // 0x28
-    ::pha::game::System_Collections_ArrayList* _serverProviders;  // 0x30
-    ::pha::game::System_Collections_ArrayList* _clientProviders;  // 0x38
-    ::pha::game::System_Collections_Hashtable* _customProperties;  // 0x40
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_ChannelData : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Ref;  // 0x10
+    Il2CppString* Type;  // 0x18
+    Il2CppString* Id;  // 0x20
+    Il2CppString* DelayLoadAsClientChannel;  // 0x28
+    Il2CppObject* _serverProviders;  // 0x30
+    Il2CppObject* _clientProviders;  // 0x38
+    Il2CppObject* _customProperties;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.ChannelData");
+        return klass;
+    }
+    Il2CppObject* get_ServerProviders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServerProviders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ClientProviders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClientProviders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_CustomProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CustomProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_ChannelData) == 0x48, "sizeof(System_Runtime_Remoting_ChannelData)");
+static_assert(offsetof(System_Runtime_Remoting_ChannelData, Ref) == 0x10, "System_Runtime_Remoting_ChannelData.Ref");
+static_assert(offsetof(System_Runtime_Remoting_ChannelData, Type) == 0x18, "System_Runtime_Remoting_ChannelData.Type");
+static_assert(offsetof(System_Runtime_Remoting_ChannelData, Id) == 0x20, "System_Runtime_Remoting_ChannelData.Id");
+static_assert(offsetof(System_Runtime_Remoting_ChannelData, DelayLoadAsClientChannel) == 0x28, "System_Runtime_Remoting_ChannelData.DelayLoadAsClientChannel");
+static_assert(offsetof(System_Runtime_Remoting_ChannelData, _serverProviders) == 0x30, "System_Runtime_Remoting_ChannelData._serverProviders");
+static_assert(offsetof(System_Runtime_Remoting_ChannelData, _clientProviders) == 0x38, "System_Runtime_Remoting_ChannelData._clientProviders");
+static_assert(offsetof(System_Runtime_Remoting_ChannelData, _customProperties) == 0x40, "System_Runtime_Remoting_ChannelData._customProperties");
 
 }  // namespace pha::game

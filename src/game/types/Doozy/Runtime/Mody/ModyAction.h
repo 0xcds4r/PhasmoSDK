@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Signals/MultiSignalsReceiver_SignalReceiver_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,40 +28,245 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Mody_ModyEvent;
-struct Doozy_Runtime_Mody_ModyModule;
-struct System_Type;
-struct UnityEngine_Coroutine;
-struct UnityEngine_Events_UnityAction_ModyAction_TriggeredActionState_;
-
-struct alignas(8) Doozy_Runtime_Mody_ModyAction : ::pha::game::Doozy_Runtime_Signals_MultiSignalsReceiver_SignalReceiver_ {
-    ::pha::unity::MonoBehaviour* ActionBehaviourReference;  // 0x18
-    ::pha::il2cpp::Il2CppString* ActionName;  // 0x20
-    int32_t ActionCurrentState;  // 0x28
-    bool ActionEnabled;  // 0x2c
-    uint8_t _pad_0x2d[0x3];
+#pragma pack(push, 1)
+struct Doozy_Runtime_Mody_ModyAction : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* ActionBehaviourReference;  // 0x18
+    Il2CppString* ActionName;  // 0x20
+    Il2CppObject* ActionCurrentState;  // 0x28
+    bool ActionEnabled() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
     float ActionStartDelay;  // 0x30
     float ActionDuration;  // 0x34
     float ActionCooldown;  // 0x38
-    int32_t ActionTimescale;  // 0x3c
-    bool ActionOnStartStopOtherActions;  // 0x40
-    uint8_t _pad_0x41[0x7];
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnStartEvents;  // 0x48
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* OnFinishEvents;  // 0x50
-    ::pha::game::UnityEngine_Coroutine* m_RunCoroutine;  // 0x58
-    ::pha::game::UnityEngine_Coroutine* m_CooldownCoroutine;  // 0x60
-    ::pha::game::UnityEngine_Events_UnityAction_ModyAction_TriggeredActionState_* _onStateChanged_k__BackingField;  // 0x68
+    Il2CppObject* ActionTimescale;  // 0x3c
+    bool ActionOnStartStopOtherActions() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* OnStartEvents;  // 0x48
+    Il2CppObject* OnFinishEvents;  // 0x50
+    Il2CppObject* m_RunCoroutine;  // 0x58
+    Il2CppObject* m_CooldownCoroutine;  // 0x60
+    uint8_t _pad_0x68[0x8];
     bool m_BehaviourIsModule;  // 0x70
     uint8_t _pad_0x71[0x7];
-    ::pha::game::Doozy_Runtime_Mody_ModyModule* m_Module;  // 0x78
+    Il2CppObject* m_Module;  // 0x78
     bool HasValue;  // 0x80
     uint8_t _pad_0x81[0x7];
-    ::pha::game::System_Type* ValueType;  // 0x88
+    Il2CppObject* ValueType;  // 0x88
     bool IgnoreSignalValue;  // 0x90
     bool ReactToAnySignal;  // 0x91
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Mody.ModyAction");
+        return klass;
+    }
+    Il2CppObject* get_actionBehaviourReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_actionBehaviourReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_actionBehaviourReference(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_actionBehaviourReference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_actionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_actionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    ::pha::game::u__d2f__d38__d23__d1e__d34__d35__d34__d2f__d32_ get_currentState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d2f__d38__d23__d1e__d34__d35__d34__d2f__d32_>(this);
+    }
+    void set_currentState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isIdle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isIdle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_inStartDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inStartDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isRunning() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRunning", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_inCooldown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inCooldown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_startDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_startDelay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_duration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_duration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_totalDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_cooldown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cooldown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_cooldown(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cooldown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isTimescaleIndependent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTimescaleIndependent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isTimescaleIndependent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTimescaleIndependent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_onStartStopOtherActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onStartStopOtherActions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_onStartStopOtherActions(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onStartStopOtherActions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onStartEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onStartEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_onFinishEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onFinishEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_onStateChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onStateChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onStateChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onStateChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x92[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Mody_ModyAction) == 0x98, "sizeof(Doozy_Runtime_Mody_ModyAction)");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, ActionBehaviourReference) == 0x18, "Doozy_Runtime_Mody_ModyAction.ActionBehaviourReference");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, ActionName) == 0x20, "Doozy_Runtime_Mody_ModyAction.ActionName");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, ActionCurrentState) == 0x28, "Doozy_Runtime_Mody_ModyAction.ActionCurrentState");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, ActionStartDelay) == 0x30, "Doozy_Runtime_Mody_ModyAction.ActionStartDelay");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, ActionDuration) == 0x34, "Doozy_Runtime_Mody_ModyAction.ActionDuration");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, ActionCooldown) == 0x38, "Doozy_Runtime_Mody_ModyAction.ActionCooldown");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, ActionTimescale) == 0x3c, "Doozy_Runtime_Mody_ModyAction.ActionTimescale");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, OnStartEvents) == 0x48, "Doozy_Runtime_Mody_ModyAction.OnStartEvents");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, OnFinishEvents) == 0x50, "Doozy_Runtime_Mody_ModyAction.OnFinishEvents");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, m_RunCoroutine) == 0x58, "Doozy_Runtime_Mody_ModyAction.m_RunCoroutine");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, m_CooldownCoroutine) == 0x60, "Doozy_Runtime_Mody_ModyAction.m_CooldownCoroutine");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, m_BehaviourIsModule) == 0x70, "Doozy_Runtime_Mody_ModyAction.m_BehaviourIsModule");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, m_Module) == 0x78, "Doozy_Runtime_Mody_ModyAction.m_Module");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, HasValue) == 0x80, "Doozy_Runtime_Mody_ModyAction.HasValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, ValueType) == 0x88, "Doozy_Runtime_Mody_ModyAction.ValueType");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, IgnoreSignalValue) == 0x90, "Doozy_Runtime_Mody_ModyAction.IgnoreSignalValue");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyAction, ReactToAnySignal) == 0x91, "Doozy_Runtime_Mody_ModyAction.ReactToAnySignal");
 
 }  // namespace pha::game

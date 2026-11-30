@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Wobble : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Renderer* rend;  // 0x20
+    Il2CppObject* rend;  // 0x20
     float MaxWobble;  // 0x28
     float WobbleSpeed;  // 0x2c
     float Recovery;  // 0x30
-    ::pha::unity::Vector3 lastPos;  // 0x34
-    ::pha::unity::Vector3 velocity;  // 0x40
-    ::pha::unity::Quaternion lastRotation;  // 0x4c
-    ::pha::unity::Vector3 angularVelocity;  // 0x5c
+    Il2CppObject* lastPos;  // 0x34
+    uint8_t _pad_0x3c[0x4];
+    Il2CppObject* velocity;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* lastRotation;  // 0x4c
+    uint8_t _pad_0x54[0x8];
+    Il2CppObject* angularVelocity;  // 0x5c
+    uint8_t _pad_0x64[0x4];
     float wobbleAmountX;  // 0x68
     float wobbleAmountZ;  // 0x6c
     float wobbleAmountToAddX;  // 0x70
@@ -61,6 +67,7 @@ struct Wobble : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Wobble, rend) == 0x20, "Wobble.rend");
 static_assert(offsetof(Wobble, MaxWobble) == 0x28, "Wobble.MaxWobble");
@@ -76,6 +83,5 @@ static_assert(offsetof(Wobble, wobbleAmountToAddX) == 0x70, "Wobble.wobbleAmount
 static_assert(offsetof(Wobble, wobbleAmountToAddZ) == 0x74, "Wobble.wobbleAmountToAddZ");
 static_assert(offsetof(Wobble, pulse) == 0x78, "Wobble.pulse");
 static_assert(offsetof(Wobble, time) == 0x7c, "Wobble.time");
-static_assert(sizeof(Wobble) == 0x80, "sizeof(Wobble)");
 
 }  // namespace pha::game

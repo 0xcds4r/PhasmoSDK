@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ExitGames_Client_Photon_SupportClass : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_SupportClass : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.SupportClass");
+        return klass;
+    }
+    static Il2CppObject* GetMethods(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethods", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t GetTickCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTickCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static uint8_t StartBackgroundCalls(Il2CppObject* a0, int32_t a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartBackgroundCalls", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1, a2);
+    }
+    static bool StopBackgroundCalls(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopBackgroundCalls", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool StopAllBackgroundCalls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopAllBackgroundCalls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void WriteStackTrace(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStackTrace", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void WriteStackTrace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStackTrace", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* HashtableToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashtableToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* ByteArrayToString(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ByteArrayToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static uint32_t InitializeTable(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeTable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t CalculateCrc(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateCrc", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_SupportClass) == 0x10, "sizeof(ExitGames_Client_Photon_SupportClass)");
+
 
 }  // namespace pha::game

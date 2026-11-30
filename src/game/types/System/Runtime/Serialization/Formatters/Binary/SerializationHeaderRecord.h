@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord : ::pha::il2cpp::Il2CppObject {
     int32_t binaryFormatterMajorVersion;  // 0x10
     int32_t binaryFormatterMinorVersion;  // 0x14
-    int32_t binaryHeaderEnum;  // 0x18
-    int32_t topId;  // 0x1c
+    Il2CppObject* binaryHeaderEnum;  // 0x18
+    int32_t topId() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
     int32_t headerId;  // 0x20
     int32_t majorVersion;  // 0x24
     int32_t minorVersion;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.SerializationHeaderRecord");
+        return klass;
+    }
+    void Write(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t GetInt32(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt32", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    void Read(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dump() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dump", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord) == 0x30, "sizeof(System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord, binaryFormatterMajorVersion) == 0x10, "System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord.binaryFormatterMajorVersion");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord, binaryFormatterMinorVersion) == 0x14, "System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord.binaryFormatterMinorVersion");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord, binaryHeaderEnum) == 0x18, "System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord.binaryHeaderEnum");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord, headerId) == 0x20, "System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord.headerId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord, majorVersion) == 0x24, "System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord.majorVersion");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord, minorVersion) == 0x28, "System_Runtime_Serialization_Formatters_Binary_SerializationHeaderRecord.minorVersion");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/Utilities/FourCC.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_LowLevel_InputDeviceCommand {
-    ::pha::game::UnityEngine_InputSystem_Utilities_FourCC type;  // 0x0
-    int32_t sizeInBytes;  // 0x4
+    Il2CppObject* type;  // 0x0
+    int32_t sizeInBytes() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.InputDeviceCommand");
+        return klass;
+    }
+    int32_t get_payloadSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_payloadSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* AllocateNative(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateNative", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* get_typeStatic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_typeStatic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_InputDeviceCommand) == 0x8, "sizeof(UnityEngine_InputSystem_LowLevel_InputDeviceCommand)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputDeviceCommand, type) == 0x0, "UnityEngine_InputSystem_LowLevel_InputDeviceCommand.type");
 
 }  // namespace pha::game

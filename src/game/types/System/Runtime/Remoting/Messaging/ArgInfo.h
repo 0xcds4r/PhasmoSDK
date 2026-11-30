@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_MethodBase;
-
-struct alignas(8) System_Runtime_Remoting_Messaging_ArgInfo : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<int32_t>* _paramMap;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_ArgInfo : ::pha::il2cpp::Il2CppObject {
+    int32_t _paramMap;  // 0x10
+    uint8_t _pad_0x14[0x4];
     int32_t _inoutArgCount;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Reflection_MethodBase* _method;  // 0x20
+    Il2CppObject* _method;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.ArgInfo");
+        return klass;
+    }
+    Il2CppObject* GetInOutArgs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInOutArgs", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_ArgInfo) == 0x28, "sizeof(System_Runtime_Remoting_Messaging_ArgInfo)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_ArgInfo, _paramMap) == 0x10, "System_Runtime_Remoting_Messaging_ArgInfo._paramMap");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_ArgInfo, _inoutArgCount) == 0x18, "System_Runtime_Remoting_Messaging_ArgInfo._inoutArgCount");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_ArgInfo, _method) == 0x20, "System_Runtime_Remoting_Messaging_ArgInfo._method");
 
 }  // namespace pha::game

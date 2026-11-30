@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Uri;
-struct System_Xml_Schema_XmlSchema;
-struct System_Xml_XmlAttribute;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaExternal : ::pha::game::System_Xml_Schema_XmlSchemaObject {
-    ::pha::il2cpp::Il2CppString* location;  // 0x38
-    ::pha::game::System_Uri* baseUri;  // 0x40
-    ::pha::game::System_Xml_Schema_XmlSchema* schema;  // 0x48
-    ::pha::il2cpp::Il2CppString* id;  // 0x50
-    Il2CppArray<::pha::game::System_Xml_XmlAttribute*>* moreAttributes;  // 0x58
-    int32_t compositor;  // 0x60
-    uint8_t _tail_0x64[0x4];
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaExternal : ::pha::game::System_Xml_Schema_XmlSchemaObject {
+    Il2CppString* location;  // 0x38
+    Il2CppObject* baseUri;  // 0x40
+    Il2CppObject* schema;  // 0x48
+    Il2CppString* id;  // 0x50
+    Il2CppObject* moreAttributes;  // 0x58
+    Il2CppObject* compositor;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaExternal");
+        return klass;
+    }
+    Il2CppString* get_SchemaLocation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaLocation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_SchemaLocation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SchemaLocation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Schema() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Schema", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Schema(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Schema", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Id(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Id", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_BaseUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_BaseUri(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BaseUri", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_IdAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IdAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_IdAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IdAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetUnhandledAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUnhandledAttributes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Compositor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Compositor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Compositor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Compositor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaExternal) == 0x68, "sizeof(System_Xml_Schema_XmlSchemaExternal)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaExternal, location) == 0x38, "System_Xml_Schema_XmlSchemaExternal.location");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaExternal, baseUri) == 0x40, "System_Xml_Schema_XmlSchemaExternal.baseUri");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaExternal, schema) == 0x48, "System_Xml_Schema_XmlSchemaExternal.schema");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaExternal, id) == 0x50, "System_Xml_Schema_XmlSchemaExternal.id");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaExternal, moreAttributes) == 0x58, "System_Xml_Schema_XmlSchemaExternal.moreAttributes");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaExternal, compositor) == 0x60, "System_Xml_Schema_XmlSchemaExternal.compositor");
 
 }  // namespace pha::game

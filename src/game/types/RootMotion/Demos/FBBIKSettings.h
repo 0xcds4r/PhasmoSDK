@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_FBBIKSettings_Limb;
-struct RootMotion_FinalIK_FullBodyBipedIK;
+struct FBBIKSettings_Limb;
 
-struct alignas(8) RootMotion_Demos_FBBIKSettings : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_Demos_FBBIKSettings : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
     bool disableAfterStart;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::RootMotion_Demos_FBBIKSettings_Limb* leftArm;  // 0x30
-    ::pha::game::RootMotion_Demos_FBBIKSettings_Limb* rightArm;  // 0x38
-    ::pha::game::RootMotion_Demos_FBBIKSettings_Limb* leftLeg;  // 0x40
-    ::pha::game::RootMotion_Demos_FBBIKSettings_Limb* rightLeg;  // 0x48
+    ::pha::game::FBBIKSettings_Limb* leftArm;  // 0x30
+    ::pha::game::FBBIKSettings_Limb* rightArm;  // 0x38
+    ::pha::game::FBBIKSettings_Limb* leftLeg;  // 0x40
+    ::pha::game::FBBIKSettings_Limb* rightLeg;  // 0x48
     float rootPin;  // 0x50
     bool bodyEffectChildNodes;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.FBBIKSettings");
+        return klass;
+    }
+    void UpdateSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x55[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_FBBIKSettings) == 0x58, "sizeof(RootMotion_Demos_FBBIKSettings)");
+static_assert(offsetof(RootMotion_Demos_FBBIKSettings, ik) == 0x20, "RootMotion_Demos_FBBIKSettings.ik");
+static_assert(offsetof(RootMotion_Demos_FBBIKSettings, disableAfterStart) == 0x28, "RootMotion_Demos_FBBIKSettings.disableAfterStart");
+static_assert(offsetof(RootMotion_Demos_FBBIKSettings, leftArm) == 0x30, "RootMotion_Demos_FBBIKSettings.leftArm");
+static_assert(offsetof(RootMotion_Demos_FBBIKSettings, rightArm) == 0x38, "RootMotion_Demos_FBBIKSettings.rightArm");
+static_assert(offsetof(RootMotion_Demos_FBBIKSettings, leftLeg) == 0x40, "RootMotion_Demos_FBBIKSettings.leftLeg");
+static_assert(offsetof(RootMotion_Demos_FBBIKSettings, rightLeg) == 0x48, "RootMotion_Demos_FBBIKSettings.rightLeg");
+static_assert(offsetof(RootMotion_Demos_FBBIKSettings, rootPin) == 0x50, "RootMotion_Demos_FBBIKSettings.rootPin");
+static_assert(offsetof(RootMotion_Demos_FBBIKSettings, bodyEffectChildNodes) == 0x54, "RootMotion_Demos_FBBIKSettings.bodyEffectChildNodes");
 
 }  // namespace pha::game

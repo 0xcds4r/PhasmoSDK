@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,243 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_IComparer;
-struct System_Collections_SortedList_KeyList;
-struct System_Collections_SortedList_ValueList;
+struct SortedList_KeyList;
+struct SortedList_ValueList;
 
-struct alignas(8) System_Collections_SortedList : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* keys;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* values;  // 0x18
+#pragma pack(push, 1)
+struct System_Collections_SortedList : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* keys;  // 0x10
+    Il2CppObject* values;  // 0x18
     int32_t _size;  // 0x20
     int32_t version;  // 0x24
-    ::pha::game::System_Collections_IComparer* comparer;  // 0x28
-    ::pha::game::System_Collections_SortedList_KeyList* keyList;  // 0x30
-    ::pha::game::System_Collections_SortedList_ValueList* valueList;  // 0x38
+    Il2CppObject* comparer;  // 0x28
+    ::pha::game::SortedList_KeyList* keyList;  // 0x30
+    ::pha::game::SortedList_ValueList* valueList;  // 0x38
     Il2CppObject* _syncRoot;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Collections.SortedList");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Add(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void set_Capacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Capacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Keys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Keys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Values() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Values", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsFixedSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFixedSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsSynchronized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSynchronized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SyncRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SyncRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ContainsKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ContainsValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EnsureCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureCapacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetByIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetByIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetKey(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetKeyList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetValueList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Item(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t IndexOfKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOfKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t IndexOfValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOfValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Insert(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void RemoveAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Synchronized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Synchronized", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Collections_SortedList) == 0x48, "sizeof(System_Collections_SortedList)");
+static_assert(offsetof(System_Collections_SortedList, keys) == 0x10, "System_Collections_SortedList.keys");
+static_assert(offsetof(System_Collections_SortedList, values) == 0x18, "System_Collections_SortedList.values");
+static_assert(offsetof(System_Collections_SortedList, _size) == 0x20, "System_Collections_SortedList._size");
+static_assert(offsetof(System_Collections_SortedList, version) == 0x24, "System_Collections_SortedList.version");
+static_assert(offsetof(System_Collections_SortedList, comparer) == 0x28, "System_Collections_SortedList.comparer");
+static_assert(offsetof(System_Collections_SortedList, keyList) == 0x30, "System_Collections_SortedList.keyList");
+static_assert(offsetof(System_Collections_SortedList, valueList) == 0x38, "System_Collections_SortedList.valueList");
+static_assert(offsetof(System_Collections_SortedList, _syncRoot) == 0x40, "System_Collections_SortedList._syncRoot");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityStandardAssets_Utility_AutoMobileShaderSwitch_ReplacementList;
+struct AutoMobileShaderSwitch_ReplacementList;
 
-struct alignas(8) UnityStandardAssets_Utility_AutoMobileShaderSwitch : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityStandardAssets_Utility_AutoMobileShaderSwitch_ReplacementList* m_ReplacementList;  // 0x20
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_AutoMobileShaderSwitch : ::pha::unity::MonoBehaviour {
+    ::pha::game::AutoMobileShaderSwitch_ReplacementList* m_ReplacementList;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.AutoMobileShaderSwitch");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_AutoMobileShaderSwitch) == 0x28, "sizeof(UnityStandardAssets_Utility_AutoMobileShaderSwitch)");
+static_assert(offsetof(UnityStandardAssets_Utility_AutoMobileShaderSwitch, m_ReplacementList) == 0x20, "UnityStandardAssets_Utility_AutoMobileShaderSwitch.m_ReplacementList");
 
 }  // namespace pha::game

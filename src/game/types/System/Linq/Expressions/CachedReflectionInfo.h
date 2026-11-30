@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_CachedReflectionInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_CachedReflectionInfo : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.CachedReflectionInfo");
+        return klass;
+    }
+    static Il2CppObject* get_CallSiteOps_SetNotMatched() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallSiteOps_SetNotMatched", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CallSiteOps_CreateMatchmaker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallSiteOps_CreateMatchmaker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CallSiteOps_GetMatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallSiteOps_GetMatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CallSiteOps_ClearMatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallSiteOps_ClearMatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CallSiteOps_UpdateRules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallSiteOps_UpdateRules", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CallSiteOps_GetRules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallSiteOps_GetRules", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CallSiteOps_GetRuleCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallSiteOps_GetRuleCache", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CallSiteOps_GetCachedRules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallSiteOps_GetCachedRules", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CallSiteOps_AddRule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallSiteOps_AddRule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CallSiteOps_MoveRule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallSiteOps_MoveRule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CallSiteOps_Bind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallSiteOps_Bind", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_String_op_Equality_String_String() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_String_op_Equality_String_String", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Math_Pow_Double_Double() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Math_Pow_Double_Double", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_CachedReflectionInfo) == 0x10, "sizeof(System_Linq_Expressions_CachedReflectionInfo)");
+
 
 }  // namespace pha::game

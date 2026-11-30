@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_AstNode_;
-
-struct alignas(8) MS_Internal_Xml_XPath_Function : ::pha::game::MS_Internal_Xml_XPath_AstNode {
-    int32_t _functionType;  // 0x10
+#pragma pack(push, 1)
+struct MS_Internal_Xml_XPath_Function : ::pha::game::MS_Internal_Xml_XPath_AstNode {
+    ::pha::game::Function_FunctionType _functionType;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Collections_Generic_List_AstNode_* _argumentList;  // 0x18
-    ::pha::il2cpp::Il2CppString* _name;  // 0x20
-    ::pha::il2cpp::Il2CppString* _prefix;  // 0x28
+    Il2CppObject* _argumentList;  // 0x18
+    Il2CppString* _name;  // 0x20
+    Il2CppString* _prefix;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MS.Internal.Xml.XPath.Function");
+        return klass;
+    }
+    ::pha::game::AstNode_AstType get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::AstNode_AstType>(this);
+    }
+    Il2CppObject* get_ReturnType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReturnType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MS_Internal_Xml_XPath_Function) == 0x30, "sizeof(MS_Internal_Xml_XPath_Function)");
+static_assert(offsetof(MS_Internal_Xml_XPath_Function, _functionType) == 0x10, "MS_Internal_Xml_XPath_Function._functionType");
+static_assert(offsetof(MS_Internal_Xml_XPath_Function, _argumentList) == 0x18, "MS_Internal_Xml_XPath_Function._argumentList");
+static_assert(offsetof(MS_Internal_Xml_XPath_Function, _name) == 0x20, "MS_Internal_Xml_XPath_Function._name");
+static_assert(offsetof(MS_Internal_Xml_XPath_Function, _prefix) == 0x28, "MS_Internal_Xml_XPath_Function._prefix");
 
 }  // namespace pha::game

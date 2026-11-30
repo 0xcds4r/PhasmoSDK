@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Wire_Protocol_Internal_ConnectResult;
-struct Unity_Services_Wire_Protocol_Internal_Error;
-struct Unity_Services_Wire_Protocol_Internal_Push;
-struct Unity_Services_Wire_Protocol_Internal_SubscribeResult;
-
-struct alignas(8) Unity_Services_Wire_Protocol_Internal_Reply : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Protocol_Internal_Reply : ::pha::il2cpp::Il2CppObject {
     uint32_t id;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::Unity_Services_Wire_Protocol_Internal_Error* error;  // 0x18
-    ::pha::game::Unity_Services_Wire_Protocol_Internal_ConnectResult* connect;  // 0x20
-    ::pha::game::Unity_Services_Wire_Protocol_Internal_SubscribeResult* subscribe;  // 0x28
-    ::pha::game::Unity_Services_Wire_Protocol_Internal_Push* push;  // 0x30
-    ::pha::il2cpp::Il2CppString* originalString;  // 0x38
+    Il2CppObject* error;  // 0x18
+    Il2CppObject* connect;  // 0x20
+    Il2CppObject* subscribe;  // 0x28
+    Il2CppObject* push;  // 0x30
+    Il2CppString* originalString;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Protocol.Internal.Reply");
+        return klass;
+    }
+    static Il2CppObject* FromJson(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromJson", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool HasError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Protocol_Internal_Reply) == 0x40, "sizeof(Unity_Services_Wire_Protocol_Internal_Reply)");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_Reply, id) == 0x10, "Unity_Services_Wire_Protocol_Internal_Reply.id");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_Reply, error) == 0x18, "Unity_Services_Wire_Protocol_Internal_Reply.error");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_Reply, connect) == 0x20, "Unity_Services_Wire_Protocol_Internal_Reply.connect");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_Reply, subscribe) == 0x28, "Unity_Services_Wire_Protocol_Internal_Reply.subscribe");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_Reply, push) == 0x30, "Unity_Services_Wire_Protocol_Internal_Reply.push");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_Reply, originalString) == 0x38, "Unity_Services_Wire_Protocol_Internal_Reply.originalString");
 
 }  // namespace pha::game

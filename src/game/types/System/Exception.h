@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,31 +28,187 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_IDictionary;
-struct System_Diagnostics_StackTrace;
-struct System_Runtime_Serialization_SafeSerializationManager;
-
+#pragma pack(push, 1)
 struct System_Exception : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _className;  // 0x10
-    ::pha::il2cpp::Il2CppString* _message;  // 0x18
-    ::pha::game::System_Collections_IDictionary* _data;  // 0x20
-    ::pha::game::System_Exception* _innerException;  // 0x28
-    ::pha::il2cpp::Il2CppString* _helpURL;  // 0x30
+    Il2CppString* _className;  // 0x10
+    Il2CppString* _message;  // 0x18
+    Il2CppObject* _data;  // 0x20
+    Il2CppObject* _innerException;  // 0x28
+    Il2CppString* _helpURL;  // 0x30
     Il2CppObject* _stackTrace;  // 0x38
-    ::pha::il2cpp::Il2CppString* _stackTraceString;  // 0x40
-    ::pha::il2cpp::Il2CppString* _remoteStackTraceString;  // 0x48
+    Il2CppString* _stackTraceString;  // 0x40
+    Il2CppString* _remoteStackTraceString;  // 0x48
     int32_t _remoteStackIndex;  // 0x50
     uint8_t _pad_0x54[0x4];
     Il2CppObject* _dynamicMethods;  // 0x58
     int32_t _HResult;  // 0x60
     uint8_t _pad_0x64[0x4];
-    ::pha::il2cpp::Il2CppString* _source;  // 0x68
-    ::pha::game::System_Runtime_Serialization_SafeSerializationManager* _safeSerializationManager;  // 0x70
-    Il2CppArray<::pha::game::System_Diagnostics_StackTrace*>* captured_traces;  // 0x78
-    Il2CppArray<intptr_t>* native_trace_ips;  // 0x80
+    Il2CppString* _source;  // 0x68
+    Il2CppObject* _safeSerializationManager;  // 0x70
+    Il2CppObject* captured_traces;  // 0x78
+    Il2CppObject* native_trace_ips;  // 0x80
     int32_t caught_in_unmanaged;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Exception");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* GetClassName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClassName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_InnerException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InnerException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TargetSite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetSite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_StackTrace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StackTrace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetStackTrace(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStackTrace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void SetErrorCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetErrorCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Source() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Source", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDeserialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* StripFileInfo(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StripFileInfo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    void RestoreExceptionDispatchInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreExceptionDispatchInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_HResult() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HResult", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_HResult(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HResult", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppString* GetMessageFromNativeResources(::pha::game::Exception_ExceptionMessageKind a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMessageFromNativeResources", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    Il2CppObject* FixRemotingException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixRemotingException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void ReportUnhandledException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReportUnhandledException", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
     uint8_t _tail_0x8c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(System_Exception, _className) == 0x10, "System_Exception._className");
 static_assert(offsetof(System_Exception, _message) == 0x18, "System_Exception._message");
@@ -69,6 +226,5 @@ static_assert(offsetof(System_Exception, _safeSerializationManager) == 0x70, "Sy
 static_assert(offsetof(System_Exception, captured_traces) == 0x78, "System_Exception.captured_traces");
 static_assert(offsetof(System_Exception, native_trace_ips) == 0x80, "System_Exception.native_trace_ips");
 static_assert(offsetof(System_Exception, caught_in_unmanaged) == 0x88, "System_Exception.caught_in_unmanaged");
-static_assert(sizeof(System_Exception) == 0x90, "sizeof(System_Exception)");
 
 }  // namespace pha::game

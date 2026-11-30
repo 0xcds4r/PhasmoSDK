@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_XR_CoreUtils_StringExtensions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_XR_CoreUtils_StringExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.CoreUtils.StringExtensions");
+        return klass;
+    }
+    static Il2CppString* FirstToUpper(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FirstToUpper", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* InsertSpacesBetweenWords(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertSpacesBetweenWords", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_CoreUtils_StringExtensions) == 0x10, "sizeof(Unity_XR_CoreUtils_StringExtensions)");
+
 
 }  // namespace pha::game

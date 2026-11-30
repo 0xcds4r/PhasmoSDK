@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityAction;
-
-struct alignas(8) UnityEngine_Events_InvokableCall : ::pha::game::UnityEngine_Events_BaseInvokableCall {
-    ::pha::game::UnityEngine_Events_UnityAction* Delegate;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Events_InvokableCall : ::pha::game::UnityEngine_Events_BaseInvokableCall {
+    Il2CppObject* Delegate;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Events.InvokableCall");
+        return klass;
+    }
+    void add_Delegate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_Delegate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_Delegate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_Delegate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Invoke(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Invoke() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Find(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Find", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Events_InvokableCall) == 0x18, "sizeof(UnityEngine_Events_InvokableCall)");
+static_assert(offsetof(UnityEngine_Events_InvokableCall, Delegate) == 0x10, "UnityEngine_Events_InvokableCall.Delegate");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/TMPro/Extents.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,30 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct TMPro_TMP_LineInfo {
     int32_t controlCharacterCount;  // 0x0
     int32_t characterCount;  // 0x4
     int32_t visibleCharacterCount;  // 0x8
     int32_t spaceCount;  // 0xc
-    int32_t wordCount;  // 0x10
-    int32_t firstCharacterIndex;  // 0x14
-    int32_t firstVisibleCharacterIndex;  // 0x18
-    int32_t lastCharacterIndex;  // 0x1c
-    int32_t lastVisibleCharacterIndex;  // 0x20
-    float length;  // 0x24
-    float lineHeight;  // 0x28
-    float ascender;  // 0x2c
-    float baseline;  // 0x30
-    float descender;  // 0x34
-    float maxAdvance;  // 0x38
-    float width;  // 0x3c
-    float marginLeft;  // 0x40
-    float marginRight;  // 0x44
-    int32_t alignment;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::TMPro_Extents lineExtents;  // 0x50
+    int32_t visibleSpaceCount;  // 0x10
+    int32_t wordCount;  // 0x14
+    int32_t firstCharacterIndex;  // 0x18
+    int32_t firstVisibleCharacterIndex;  // 0x1c
+    int32_t lastCharacterIndex;  // 0x20
+    int32_t lastVisibleCharacterIndex;  // 0x24
+    float length;  // 0x28
+    float lineHeight;  // 0x2c
+    float ascender;  // 0x30
+    float baseline;  // 0x34
+    float descender;  // 0x38
+    float maxAdvance;  // 0x3c
+    float width;  // 0x40
+    float marginLeft;  // 0x44
+    float marginRight;  // 0x48
+    Il2CppObject* alignment;  // 0x4c
+    Il2CppObject* lineExtents() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_LineInfo");
+        return klass;
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_LineInfo) == 0x60, "sizeof(TMPro_TMP_LineInfo)");
+static_assert(offsetof(TMPro_TMP_LineInfo, controlCharacterCount) == 0x0, "TMPro_TMP_LineInfo.controlCharacterCount");
+static_assert(offsetof(TMPro_TMP_LineInfo, characterCount) == 0x4, "TMPro_TMP_LineInfo.characterCount");
+static_assert(offsetof(TMPro_TMP_LineInfo, visibleCharacterCount) == 0x8, "TMPro_TMP_LineInfo.visibleCharacterCount");
+static_assert(offsetof(TMPro_TMP_LineInfo, spaceCount) == 0xc, "TMPro_TMP_LineInfo.spaceCount");
+static_assert(offsetof(TMPro_TMP_LineInfo, visibleSpaceCount) == 0x10, "TMPro_TMP_LineInfo.visibleSpaceCount");
+static_assert(offsetof(TMPro_TMP_LineInfo, wordCount) == 0x14, "TMPro_TMP_LineInfo.wordCount");
+static_assert(offsetof(TMPro_TMP_LineInfo, firstCharacterIndex) == 0x18, "TMPro_TMP_LineInfo.firstCharacterIndex");
+static_assert(offsetof(TMPro_TMP_LineInfo, firstVisibleCharacterIndex) == 0x1c, "TMPro_TMP_LineInfo.firstVisibleCharacterIndex");
+static_assert(offsetof(TMPro_TMP_LineInfo, lastCharacterIndex) == 0x20, "TMPro_TMP_LineInfo.lastCharacterIndex");
+static_assert(offsetof(TMPro_TMP_LineInfo, lastVisibleCharacterIndex) == 0x24, "TMPro_TMP_LineInfo.lastVisibleCharacterIndex");
+static_assert(offsetof(TMPro_TMP_LineInfo, length) == 0x28, "TMPro_TMP_LineInfo.length");
+static_assert(offsetof(TMPro_TMP_LineInfo, lineHeight) == 0x2c, "TMPro_TMP_LineInfo.lineHeight");
+static_assert(offsetof(TMPro_TMP_LineInfo, ascender) == 0x30, "TMPro_TMP_LineInfo.ascender");
+static_assert(offsetof(TMPro_TMP_LineInfo, baseline) == 0x34, "TMPro_TMP_LineInfo.baseline");
+static_assert(offsetof(TMPro_TMP_LineInfo, descender) == 0x38, "TMPro_TMP_LineInfo.descender");
+static_assert(offsetof(TMPro_TMP_LineInfo, maxAdvance) == 0x3c, "TMPro_TMP_LineInfo.maxAdvance");
+static_assert(offsetof(TMPro_TMP_LineInfo, width) == 0x40, "TMPro_TMP_LineInfo.width");
+static_assert(offsetof(TMPro_TMP_LineInfo, marginLeft) == 0x44, "TMPro_TMP_LineInfo.marginLeft");
+static_assert(offsetof(TMPro_TMP_LineInfo, marginRight) == 0x48, "TMPro_TMP_LineInfo.marginRight");
+static_assert(offsetof(TMPro_TMP_LineInfo, alignment) == 0x4c, "TMPro_TMP_LineInfo.alignment");
 
 }  // namespace pha::game

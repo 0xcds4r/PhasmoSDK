@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,84 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Net_Security_MobileTlsProvider;
-struct Mono_Net_Security_MonoTlsStream;
-struct Mono_Security_Interface_MonoTlsSettings;
-struct System_Net_HttpWebRequest;
-struct System_Net_Security_LocalCertSelectionCallback;
-struct System_Net_ServerCertValidationCallback;
-struct System_WeakReference_SslStream_;
-
-struct alignas(8) Mono_Net_Security_ChainValidationHelper : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_WeakReference_SslStream_* owner;  // 0x10
-    ::pha::game::Mono_Security_Interface_MonoTlsSettings* settings;  // 0x18
-    ::pha::game::Mono_Net_Security_MobileTlsProvider* provider;  // 0x20
-    ::pha::game::System_Net_ServerCertValidationCallback* certValidationCallback;  // 0x28
-    ::pha::game::System_Net_Security_LocalCertSelectionCallback* certSelectionCallback;  // 0x30
-    ::pha::game::Mono_Net_Security_MonoTlsStream* tlsStream;  // 0x38
-    ::pha::game::System_Net_HttpWebRequest* request;  // 0x40
+#pragma pack(push, 1)
+struct Mono_Net_Security_ChainValidationHelper : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* owner;  // 0x10
+    Il2CppObject* settings;  // 0x18
+    Il2CppObject* provider;  // 0x20
+    Il2CppObject* certValidationCallback;  // 0x28
+    Il2CppObject* certSelectionCallback;  // 0x30
+    Il2CppObject* tlsStream;  // 0x38
+    Il2CppObject* request;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Net.Security.ChainValidationHelper");
+        return klass;
+    }
+    static Il2CppObject* GetInternalValidator(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInternalValidator", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetValidationCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValidationCallback", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DefaultSelectionCallback(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefaultSelectionCallback", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    Il2CppObject* get_Settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool SelectClientCertificate(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectClientCertificate", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* ValidateCertificate(Il2CppString* a0, bool a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateCertificate", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool InvokeCallback(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeCallback", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Net_Security_ChainValidationHelper) == 0x48, "sizeof(Mono_Net_Security_ChainValidationHelper)");
+static_assert(offsetof(Mono_Net_Security_ChainValidationHelper, owner) == 0x10, "Mono_Net_Security_ChainValidationHelper.owner");
+static_assert(offsetof(Mono_Net_Security_ChainValidationHelper, settings) == 0x18, "Mono_Net_Security_ChainValidationHelper.settings");
+static_assert(offsetof(Mono_Net_Security_ChainValidationHelper, provider) == 0x20, "Mono_Net_Security_ChainValidationHelper.provider");
+static_assert(offsetof(Mono_Net_Security_ChainValidationHelper, certValidationCallback) == 0x28, "Mono_Net_Security_ChainValidationHelper.certValidationCallback");
+static_assert(offsetof(Mono_Net_Security_ChainValidationHelper, certSelectionCallback) == 0x30, "Mono_Net_Security_ChainValidationHelper.certSelectionCallback");
+static_assert(offsetof(Mono_Net_Security_ChainValidationHelper, tlsStream) == 0x38, "Mono_Net_Security_ChainValidationHelper.tlsStream");
+static_assert(offsetof(Mono_Net_Security_ChainValidationHelper, request) == 0x40, "Mono_Net_Security_ChainValidationHelper.request");
 
 }  // namespace pha::game

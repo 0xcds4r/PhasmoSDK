@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,77 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_float_;
-struct System_Func_float_;
-struct UnityEngine_UI_Text;
-
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget {
-    ::pha::game::UnityEngine_UI_Text* nameLabel;  // 0x60
-    ::pha::game::UnityEngine_UI_Text* valueLabel;  // 0x68
-    ::pha::game::System_Func_float_* getter;  // 0x70
-    ::pha::game::System_Action_float_* setter;  // 0x78
-    ::pha::game::System_Func_float_* incStepGetter;  // 0x80
-    ::pha::game::System_Func_float_* incStepMultGetter;  // 0x88
-    ::pha::game::System_Func_float_* decimalsGetter;  // 0x90
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget {
+    Il2CppObject* nameLabel;  // 0x60
+    Il2CppObject* valueLabel;  // 0x68
+    Il2CppObject* getter;  // 0x70
+    Il2CppObject* setter;  // 0x78
+    Il2CppObject* incStepGetter;  // 0x80
+    Il2CppObject* incStepMultGetter;  // 0x88
+    Il2CppObject* decimalsGetter;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerIndirectFloatField");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool OnSelection(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void OnDeselection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeselection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnIncrement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnIncrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDecrement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDecrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChangeValue(bool a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateValueLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValueLabel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField) == 0x98, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField, nameLabel) == 0x60, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField.nameLabel");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField, valueLabel) == 0x68, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField.valueLabel");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField, getter) == 0x70, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField.getter");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField, setter) == 0x78, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField.setter");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField, incStepGetter) == 0x80, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField.incStepGetter");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField, incStepMultGetter) == 0x88, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField.incStepMultGetter");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField, decimalsGetter) == 0x90, "UnityEngine_Rendering_UI_DebugUIHandlerIndirectFloatField.decimalsGetter");
 
 }  // namespace pha::game

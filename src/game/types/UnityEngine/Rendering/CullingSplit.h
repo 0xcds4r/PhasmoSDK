@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_CullingSplit : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 sphereCenter;  // 0x10
-    float sphereRadius;  // 0x1c
-    int32_t cullingPlaneOffset;  // 0x20
-    int32_t cullingPlaneCount;  // 0x24
-    float cascadeBlendCullingFactor;  // 0x28
-    float nearPlane;  // 0x2c
-    ::pha::unity::Matrix4x4 cullingMatrix;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_CullingSplit {
+    Il2CppObject* sphereCenter;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    float sphereRadius;  // 0xc
+    int32_t cullingPlaneOffset;  // 0x10
+    int32_t cullingPlaneCount;  // 0x14
+    float cascadeBlendCullingFactor;  // 0x18
+    float nearPlane;  // 0x1c
+    Il2CppObject* cullingMatrix;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.CullingSplit");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_CullingSplit) == 0x70, "sizeof(UnityEngine_Rendering_CullingSplit)");
+static_assert(offsetof(UnityEngine_Rendering_CullingSplit, sphereCenter) == 0x0, "UnityEngine_Rendering_CullingSplit.sphereCenter");
+static_assert(offsetof(UnityEngine_Rendering_CullingSplit, sphereRadius) == 0xc, "UnityEngine_Rendering_CullingSplit.sphereRadius");
+static_assert(offsetof(UnityEngine_Rendering_CullingSplit, cullingPlaneOffset) == 0x10, "UnityEngine_Rendering_CullingSplit.cullingPlaneOffset");
+static_assert(offsetof(UnityEngine_Rendering_CullingSplit, cullingPlaneCount) == 0x14, "UnityEngine_Rendering_CullingSplit.cullingPlaneCount");
+static_assert(offsetof(UnityEngine_Rendering_CullingSplit, cascadeBlendCullingFactor) == 0x18, "UnityEngine_Rendering_CullingSplit.cascadeBlendCullingFactor");
+static_assert(offsetof(UnityEngine_Rendering_CullingSplit, nearPlane) == 0x1c, "UnityEngine_Rendering_CullingSplit.nearPlane");
+static_assert(offsetof(UnityEngine_Rendering_CullingSplit, cullingMatrix) == 0x20, "UnityEngine_Rendering_CullingSplit.cullingMatrix");
 
 }  // namespace pha::game

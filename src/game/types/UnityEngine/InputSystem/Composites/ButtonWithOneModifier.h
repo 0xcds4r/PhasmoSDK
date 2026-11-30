@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputBindingComposite_float_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Composites_ButtonWithOneModifier : ::pha::game::UnityEngine_InputSystem_InputBindingComposite_float_ {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Composites_ButtonWithOneModifier : ::pha::il2cpp::Il2CppObject {
     int32_t modifier;  // 0x10
     int32_t button;  // 0x14
     bool overrideModifiersNeedToBePressedFirst;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Composites.ButtonWithOneModifier");
+        return klass;
+    }
+    float ReadValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    bool ModifierIsPressed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ModifierIsPressed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    float EvaluateMagnitude(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateMagnitude", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void FinishSetup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Composites_ButtonWithOneModifier) == 0x20, "sizeof(UnityEngine_InputSystem_Composites_ButtonWithOneModifier)");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_ButtonWithOneModifier, modifier) == 0x10, "UnityEngine_InputSystem_Composites_ButtonWithOneModifier.modifier");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_ButtonWithOneModifier, button) == 0x14, "UnityEngine_InputSystem_Composites_ButtonWithOneModifier.button");
+static_assert(offsetof(UnityEngine_InputSystem_Composites_ButtonWithOneModifier, overrideModifiersNeedToBePressedFirst) == 0x18, "UnityEngine_InputSystem_Composites_ButtonWithOneModifier.overrideModifiersNeedToBePressedFirst");
 
 }  // namespace pha::game

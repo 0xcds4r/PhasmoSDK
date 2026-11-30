@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,78 +32,25 @@ using il2cpp::Il2CppString;
 
 struct LevelRoom;
 struct Player;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Light;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_ParticleSystem;
 
+#pragma pack(push, 1)
 struct HauntedMirror : ::pha::game::CursedItem {
-    ::pha::unity::Camera* mirrorCamera;  // 0x178
-    ::pha::game::UnityEngine_Light* mirrorCamLight;  // 0x180
-    ::pha::game::UnityEngine_MeshRenderer* mirrorMeshRend;  // 0x188
-    ::pha::game::UnityEngine_MeshRenderer* frameMeshRend;  // 0x190
-    ::pha::game::UnityEngine_Animator* anim;  // 0x198
-    ::pha::game::UnityEngine_ParticleSystem* smashParticles;  // 0x1a0
-    ::pha::game::UnityEngine_AudioClip* smashSound;  // 0x1a8
-    bool drainSanity;  // 0x1b0
-    uint8_t _pad_0x1b1[0x3];
-    float sanityDrained;  // 0x1b4
+    Il2CppObject* mirrorCamera;  // 0x3e0
+    Il2CppObject* mirrorCamLight;  // 0x3e8
+    Il2CppObject* mirrorMeshRend;  // 0x3f0
+    Il2CppObject* frameMeshRend;  // 0x3f8
+    Il2CppObject* anim;  // 0x400
+    Il2CppObject* smashParticles;  // 0x408
+    Il2CppObject* smashSound;  // 0x410
+    bool drainSanity;  // 0x418
+    uint8_t _pad_0x419[0x3];
+    float sanityDrained;  // 0x41c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HauntedMirror");
         return klass;
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InitNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void GrabbedNetworked() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabbedNetworked", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnGrabbedNetworked() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbedNetworked", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
@@ -115,12 +63,26 @@ struct HauntedMirror : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this);
     }
-    void ForceStopMirror() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceStopMirror", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void UnGrabbedNetworked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbedNetworked", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseAnimationNetwork(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationNetwork", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
     void RoomChanged(::pha::game::Player* a0, ::pha::game::LevelRoom* a1, ::pha::game::LevelRoom* a2) {
         static const il2cpp::Method method = StaticClass().GetMethod("RoomChanged", 3);
@@ -129,17 +91,59 @@ struct HauntedMirror : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this, a0, a1, a2);
     }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GrabbedNetworked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabbedNetworked", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(HauntedMirror, mirrorCamera) == 0x178, "HauntedMirror.mirrorCamera");
-static_assert(offsetof(HauntedMirror, mirrorCamLight) == 0x180, "HauntedMirror.mirrorCamLight");
-static_assert(offsetof(HauntedMirror, mirrorMeshRend) == 0x188, "HauntedMirror.mirrorMeshRend");
-static_assert(offsetof(HauntedMirror, frameMeshRend) == 0x190, "HauntedMirror.frameMeshRend");
-static_assert(offsetof(HauntedMirror, anim) == 0x198, "HauntedMirror.anim");
-static_assert(offsetof(HauntedMirror, smashParticles) == 0x1a0, "HauntedMirror.smashParticles");
-static_assert(offsetof(HauntedMirror, smashSound) == 0x1a8, "HauntedMirror.smashSound");
-static_assert(offsetof(HauntedMirror, drainSanity) == 0x1b0, "HauntedMirror.drainSanity");
-static_assert(offsetof(HauntedMirror, sanityDrained) == 0x1b4, "HauntedMirror.sanityDrained");
-static_assert(sizeof(HauntedMirror) == 0x1b8, "sizeof(HauntedMirror)");
+static_assert(offsetof(HauntedMirror, mirrorCamera) == 0x3e0, "HauntedMirror.mirrorCamera");
+static_assert(offsetof(HauntedMirror, mirrorCamLight) == 0x3e8, "HauntedMirror.mirrorCamLight");
+static_assert(offsetof(HauntedMirror, mirrorMeshRend) == 0x3f0, "HauntedMirror.mirrorMeshRend");
+static_assert(offsetof(HauntedMirror, frameMeshRend) == 0x3f8, "HauntedMirror.frameMeshRend");
+static_assert(offsetof(HauntedMirror, anim) == 0x400, "HauntedMirror.anim");
+static_assert(offsetof(HauntedMirror, smashParticles) == 0x408, "HauntedMirror.smashParticles");
+static_assert(offsetof(HauntedMirror, smashSound) == 0x410, "HauntedMirror.smashSound");
+static_assert(offsetof(HauntedMirror, drainSanity) == 0x418, "HauntedMirror.drainSanity");
+static_assert(offsetof(HauntedMirror, sanityDrained) == 0x41c, "HauntedMirror.sanityDrained");
 
 }  // namespace pha::game

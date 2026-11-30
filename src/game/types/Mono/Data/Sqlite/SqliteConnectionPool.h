@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Data_Sqlite_SqliteConnectionPool : ::pha::il2cpp::Il2CppObject {
-};
+struct SqliteConnectionPool_Pool;
 
-static_assert(sizeof(Mono_Data_Sqlite_SqliteConnectionPool) == 0x10, "sizeof(Mono_Data_Sqlite_SqliteConnectionPool)");
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SqliteConnectionPool : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SqliteConnectionPool");
+        return klass;
+    }
+    static Il2CppObject* Remove(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void Add(Il2CppString* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ResizePool(::pha::game::SqliteConnectionPool_Pool* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResizePool", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

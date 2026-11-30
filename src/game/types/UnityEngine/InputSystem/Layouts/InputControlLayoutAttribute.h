@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/Attribute.h"
-#include "game/types/System/Nullable_bool_.h"
 
 namespace pha::game {
 
@@ -30,26 +30,173 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) UnityEngine_InputSystem_Layouts_InputControlLayoutAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_Type* _stateType_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _stateFormat_k__BackingField;  // 0x18
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _commonUsages_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _variants_k__BackingField;  // 0x28
-    bool _isNoisy_k__BackingField;  // 0x30
-    uint8_t _pad_0x31[0x7];
-    ::pha::game::System_Nullable_bool_ canRunInBackgroundInternal;  // 0x38
-    uint8_t _pad_0x3a[0x6];
-    ::pha::game::System_Nullable_bool_ updateBeforeRenderInternal;  // 0x40
-    bool _isGenericTypeOfDevice_k__BackingField;  // 0x42
-    uint8_t _pad_0x43[0x5];
-    ::pha::il2cpp::Il2CppString* _displayName_k__BackingField;  // 0x48
-    ::pha::il2cpp::Il2CppString* _description_k__BackingField;  // 0x50
-    bool _hideInUI_k__BackingField;  // 0x58
-    uint8_t _tail_0x59[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Layouts_InputControlLayoutAttribute : ::pha::game::System_Attribute {
+    uint8_t _pad_0x10[0x21];
+    Il2CppObject* canRunInBackgroundInternal;  // 0x31
+    Il2CppObject* updateBeforeRenderInternal() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x33, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Layouts.InputControlLayoutAttribute");
+        return klass;
+    }
+    Il2CppObject* get_stateType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_stateType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stateType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_stateFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_stateFormat(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stateFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_commonUsages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_commonUsages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_commonUsages(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_commonUsages", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_variants() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_variants", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_variants(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_variants", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isNoisy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isNoisy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isNoisy(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isNoisy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_canRunInBackground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canRunInBackground", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_canRunInBackground(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_canRunInBackground", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_updateBeforeRender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateBeforeRender", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_updateBeforeRender(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_updateBeforeRender", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isGenericTypeOfDevice() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isGenericTypeOfDevice", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isGenericTypeOfDevice(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isGenericTypeOfDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_displayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_displayName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_description() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_description", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_description(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_description", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hideInUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hideInUI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hideInUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hideInUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Layouts_InputControlLayoutAttribute) == 0x60, "sizeof(UnityEngine_InputSystem_Layouts_InputControlLayoutAttribute)");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputControlLayoutAttribute, canRunInBackgroundInternal) == 0x31, "UnityEngine_InputSystem_Layouts_InputControlLayoutAttribute.canRunInBackgroundInternal");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_AttributeUsageAttribute : ::pha::game::System_Attribute {
-    int32_t _attributeTarget;  // 0x10
-    bool _allowMultiple;  // 0x14
-    bool _inherited;  // 0x15
-    uint8_t _tail_0x16[0x2];
+#pragma pack(push, 1)
+struct System_AttributeUsageAttribute : ::pha::game::System_Attribute {
+    Il2CppObject* _attributeTarget;  // 0x10
+    bool _allowMultiple() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    bool _inherited() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x15, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.AttributeUsageAttribute");
+        return klass;
+    }
+    bool get_AllowMultiple() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowMultiple", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AllowMultiple(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AllowMultiple", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Inherited() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Inherited", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Inherited(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Inherited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_AttributeUsageAttribute) == 0x18, "sizeof(System_AttributeUsageAttribute)");
+static_assert(offsetof(System_AttributeUsageAttribute, _attributeTarget) == 0x10, "System_AttributeUsageAttribute._attributeTarget");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_DynamicAtlasCustomFilter;
-
-struct alignas(8) UnityEngine_UIElements_DynamicAtlasSettings : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_DynamicAtlasSettings : ::pha::il2cpp::Il2CppObject {
     int32_t m_MinAtlasSize;  // 0x10
     int32_t m_MaxAtlasSize;  // 0x14
     int32_t m_MaxSubTextureSize;  // 0x18
-    int32_t m_ActiveFilters;  // 0x1c
-    ::pha::game::UnityEngine_UIElements_DynamicAtlasCustomFilter* m_CustomFilter;  // 0x20
+    Il2CppObject* m_ActiveFilters;  // 0x1c
+    Il2CppObject* m_CustomFilter() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.DynamicAtlasSettings");
+        return klass;
+    }
+    int32_t get_minAtlasSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minAtlasSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_minAtlasSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minAtlasSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_maxAtlasSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxAtlasSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_maxAtlasSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxAtlasSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_maxSubTextureSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxSubTextureSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_maxSubTextureSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxSubTextureSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_activeFilters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeFilters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_activeFilters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activeFilters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_defaultFilters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultFilters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_customFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_customFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_customFilter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_customFilter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_defaults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaults", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_DynamicAtlasSettings) == 0x28, "sizeof(UnityEngine_UIElements_DynamicAtlasSettings)");
+static_assert(offsetof(UnityEngine_UIElements_DynamicAtlasSettings, m_MinAtlasSize) == 0x10, "UnityEngine_UIElements_DynamicAtlasSettings.m_MinAtlasSize");
+static_assert(offsetof(UnityEngine_UIElements_DynamicAtlasSettings, m_MaxAtlasSize) == 0x14, "UnityEngine_UIElements_DynamicAtlasSettings.m_MaxAtlasSize");
+static_assert(offsetof(UnityEngine_UIElements_DynamicAtlasSettings, m_MaxSubTextureSize) == 0x18, "UnityEngine_UIElements_DynamicAtlasSettings.m_MaxSubTextureSize");
+static_assert(offsetof(UnityEngine_UIElements_DynamicAtlasSettings, m_ActiveFilters) == 0x1c, "UnityEngine_UIElements_DynamicAtlasSettings.m_ActiveFilters");
 
 }  // namespace pha::game

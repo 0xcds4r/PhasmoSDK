@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,226 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_WebHeaderCollection : ::pha::game::System_Collections_Specialized_NameValueCollection {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_CommonHeaders;  // 0x60
+#pragma pack(push, 1)
+struct System_Net_WebHeaderCollection : ::pha::game::System_Collections_Specialized_NameValueCollection {
+    Il2CppString* m_CommonHeaders;  // 0x60
     int32_t m_NumCommonHeaders;  // 0x68
     uint8_t _pad_0x6c[0x4];
-    ::pha::game::System_Collections_Specialized_NameValueCollection* m_InnerCollection;  // 0x70
-    uint16_t m_Type;  // 0x78
-    uint8_t _tail_0x7a[0x6];
+    Il2CppObject* m_InnerCollection;  // 0x70
+    Il2CppObject* m_Type;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebHeaderCollection");
+        return klass;
+    }
+    void NormalizeCommonHeaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NormalizeCommonHeaders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_InnerCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InnerCollection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool AllowMultiValues(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllowMultiValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool get_AllowHttpRequestHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowHttpRequestHeader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Item(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void set_Item(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddInternal(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ChangeInternal(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveInternal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppString* CheckBadChars(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckBadChars", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static bool ContainsNonAsciiChars(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsNonAsciiChars", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void ThrowOnRestrictedHeader(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowOnRestrictedHeader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Add(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Add(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Set(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetInternal(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Remove(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Remove", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetValues(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetValues", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppString* GetAsString(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAsString", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    void OnDeserialization(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialization", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* Get(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Get", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* Get(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Get", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetValues(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetValues", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetKey(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* get_AllKeys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllKeys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebHeaderCollection) == 0x80, "sizeof(System_Net_WebHeaderCollection)");
+static_assert(offsetof(System_Net_WebHeaderCollection, m_CommonHeaders) == 0x60, "System_Net_WebHeaderCollection.m_CommonHeaders");
+static_assert(offsetof(System_Net_WebHeaderCollection, m_NumCommonHeaders) == 0x68, "System_Net_WebHeaderCollection.m_NumCommonHeaders");
+static_assert(offsetof(System_Net_WebHeaderCollection, m_InnerCollection) == 0x70, "System_Net_WebHeaderCollection.m_InnerCollection");
+static_assert(offsetof(System_Net_WebHeaderCollection, m_Type) == 0x78, "System_Net_WebHeaderCollection.m_Type");
 
 }  // namespace pha::game

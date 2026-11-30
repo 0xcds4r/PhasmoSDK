@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaObjectCollection;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaChoice : ::pha::game::System_Xml_Schema_XmlSchemaGroupBase {
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectCollection* items;  // 0x88
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaChoice : ::pha::game::System_Xml_Schema_XmlSchemaGroupBase {
+    Il2CppObject* items;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaChoice");
+        return klass;
+    }
+    Il2CppObject* get_Items() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Items", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetItems(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetItems", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaChoice) == 0x90, "sizeof(System_Xml_Schema_XmlSchemaChoice)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaChoice, items) == 0x78, "System_Xml_Schema_XmlSchemaChoice.items");
 
 }  // namespace pha::game

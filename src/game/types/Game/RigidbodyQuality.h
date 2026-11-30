@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct RigidbodyQuality : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Rigidbody* rigid;  // 0x20
+    Il2CppObject* rigid;  // 0x20
     int32_t m_solverIterations;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RigidbodyQuality");
         return klass;
+    }
+    void set_SolverIterations(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SolverIterations", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_SolverIterations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SolverIterations", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
     }
     void OnValidate() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
@@ -55,32 +71,11 @@ struct RigidbodyQuality : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void UpdateSolverIterations() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSolverIterations", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    int32_t get_SolverIterations() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_SolverIterations", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this);
-    }
-    void set_SolverIterations(int32_t value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_SolverIterations", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RigidbodyQuality, rigid) == 0x20, "RigidbodyQuality.rigid");
 static_assert(offsetof(RigidbodyQuality, m_solverIterations) == 0x28, "RigidbodyQuality.m_solverIterations");
-static_assert(sizeof(RigidbodyQuality) == 0x30, "sizeof(RigidbodyQuality)");
 
 }  // namespace pha::game

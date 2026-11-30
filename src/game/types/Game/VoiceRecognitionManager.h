@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,31 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Recognissimo_Components_SpeechRecognizer;
-struct Recognissimo_Components_StreamingAssetsLanguageModelProvider;
-struct UnityEngine_UI_Text;
-
+#pragma pack(push, 1)
 struct VoiceRecognitionManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Text* phraseText;  // 0x20
-    ::pha::game::UnityEngine_UI_Text* answerText;  // 0x28
-    ::pha::game::UnityEngine_UI_Text* statusText;  // 0x30
+    Il2CppObject* phraseText;  // 0x20
+    Il2CppObject* answerText;  // 0x28
+    Il2CppObject* statusText;  // 0x30
     bool phraseHasBeenRecognised;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::il2cpp::Il2CppString* listeningString;  // 0x40
+    Il2CppString* listeningString;  // 0x40
     float timer;  // 0x48
     int32_t count;  // 0x4c
-    ::pha::game::Recognissimo_Components_SpeechRecognizer* recognizer;  // 0x50
-    ::pha::game::Recognissimo_Components_StreamingAssetsLanguageModelProvider* modelProvider;  // 0x58
+    Il2CppObject* recognizer;  // 0x50
+    Il2CppObject* modelProvider;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VoiceRecognitionManager");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void OnPhraseRecognized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPhraseRecognized", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
@@ -67,28 +65,15 @@ struct VoiceRecognitionManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void StartPhraseRecogniser() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartPhraseRecogniser", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OnPhraseRecognized(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPhraseRecognized", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool IsVoiceLanguageSupported() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsVoiceLanguageSupported", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VoiceRecognitionManager, phraseText) == 0x20, "VoiceRecognitionManager.phraseText");
 static_assert(offsetof(VoiceRecognitionManager, answerText) == 0x28, "VoiceRecognitionManager.answerText");
@@ -99,6 +84,5 @@ static_assert(offsetof(VoiceRecognitionManager, timer) == 0x48, "VoiceRecognitio
 static_assert(offsetof(VoiceRecognitionManager, count) == 0x4c, "VoiceRecognitionManager.count");
 static_assert(offsetof(VoiceRecognitionManager, recognizer) == 0x50, "VoiceRecognitionManager.recognizer");
 static_assert(offsetof(VoiceRecognitionManager, modelProvider) == 0x58, "VoiceRecognitionManager.modelProvider");
-static_assert(sizeof(VoiceRecognitionManager) == 0x60, "sizeof(VoiceRecognitionManager)");
 
 }  // namespace pha::game

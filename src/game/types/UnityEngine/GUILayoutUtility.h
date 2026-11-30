@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,213 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_GUILayoutUtility : ::pha::il2cpp::Il2CppObject {
-};
+struct GUILayoutUtility_LayoutCache;
 
-static_assert(sizeof(UnityEngine_GUILayoutUtility) == 0x10, "sizeof(UnityEngine_GUILayoutUtility)");
+#pragma pack(push, 1)
+struct UnityEngine_GUILayoutUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GUILayoutUtility");
+        return klass;
+    }
+    static Il2CppObject* Internal_GetWindowRect(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetWindowRect", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void Internal_MoveWindow(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_MoveWindow", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_unbalancedgroupscount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unbalancedgroupscount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_unbalancedgroupscount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_unbalancedgroupscount", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::GUILayoutUtility_LayoutCache* GetLayoutCache(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLayoutCache", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::GUILayoutUtility_LayoutCache*>(a0, a1);
+    }
+    static ::pha::game::GUILayoutUtility_LayoutCache* SelectIDList(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectIDList", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::GUILayoutUtility_LayoutCache*>(a0, a1);
+    }
+    static void RemoveSelectedIdList(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveSelectedIdList", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Begin(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Begin", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void BeginContainer(::pha::game::GUILayoutUtility_LayoutCache* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginContainer", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void BeginWindow(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginWindow", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Layout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Layout", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void LayoutFromEditorWindow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayoutFromEditorWindow", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void LayoutFromContainer(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayoutFromContainer", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void LayoutFreeGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayoutFreeGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void LayoutSingleGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayoutSingleGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* CreateGUILayoutGroupInstanceOfType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGUILayoutGroupInstanceOfType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* BeginLayoutGroup(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginLayoutGroup", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void EndLayoutGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndLayoutGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* BeginLayoutArea(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginLayoutArea", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void EndLayoutArea() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndLayoutArea", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* GetRect(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRect", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DoGetRect(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoGetRect", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetRect(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRect", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetRect(float a0, float a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRect", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DoGetRect(float a0, float a1, float a2, float a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoGetRect", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* get_spaceStyle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spaceStyle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void Internal_GetWindowRect_Injected(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetWindowRect_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Internal_MoveWindow_Injected(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_MoveWindow_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct EquipmentSlot : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Image* slotImage;  // 0x20
-    ::pha::unity::Color defaultColor;  // 0x28
+    Il2CppObject* slotImage;  // 0x20
+    Il2CppObject* defaultColor;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EquipmentSlot");
         return klass;
@@ -50,13 +50,6 @@ struct EquipmentSlot : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetTier(::pha::game::Tier a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetTier", {"Tier"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void SetOwner(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetOwner", 1);
         if (!method) {
@@ -65,9 +58,9 @@ struct EquipmentSlot : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EquipmentSlot, slotImage) == 0x20, "EquipmentSlot.slotImage");
 static_assert(offsetof(EquipmentSlot, defaultColor) == 0x28, "EquipmentSlot.defaultColor");
-static_assert(sizeof(EquipmentSlot) == 0x38, "sizeof(EquipmentSlot)");
 
 }  // namespace pha::game

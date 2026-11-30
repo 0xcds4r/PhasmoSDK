@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/InteropServices/GCHandle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Buffers_IPinnable;
-
-struct alignas(8) System_Buffers_MemoryHandle : ::pha::il2cpp::Il2CppObject {
-    void* _pointer;  // 0x10
-    ::pha::game::System_Runtime_InteropServices_GCHandle _handle;  // 0x18
-    ::pha::game::System_Buffers_IPinnable* _pinnable;  // 0x20
+#pragma pack(push, 1)
+struct System_Buffers_MemoryHandle {
+    uint8_t _pad_0x0[0x8];
+    Il2CppObject* _handle;  // 0x8
+    Il2CppObject* _pinnable;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Buffers.MemoryHandle");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Buffers_MemoryHandle) == 0x28, "sizeof(System_Buffers_MemoryHandle)");
+static_assert(offsetof(System_Buffers_MemoryHandle, _handle) == 0x8, "System_Buffers_MemoryHandle._handle");
+static_assert(offsetof(System_Buffers_MemoryHandle, _pinnable) == 0x10, "System_Buffers_MemoryHandle._pinnable");
 
 }  // namespace pha::game

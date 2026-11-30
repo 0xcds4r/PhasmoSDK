@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,13 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/XR/OpenXR/Features/OpenXRFeature.h"
-#include "game/types/VIVE/OpenXR/FacialTracking/XrFacialExpressionsHTC.h"
-#include "game/types/VIVE/OpenXR/FacialTracking/XrFacialTrackerHTC.h"
-#include "game/types/VIVE/OpenXR/FacialTracking/XrSystemFacialTrackingPropertiesHTC.h"
-#include "game/types/VIVE/OpenXR/XrInstance.h"
-#include "game/types/VIVE/OpenXR/XrSession.h"
-#include "game/types/VIVE/OpenXR/XrSystemId.h"
-#include "game/types/VIVE/OpenXR/XrSystemProperties.h"
 
 namespace pha::game {
 
@@ -36,44 +30,200 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_FacialTracking_ViveFacialTrackingHelper_xrCreateFacialTrackerHTCDelegate;
-struct VIVE_OpenXR_FacialTracking_ViveFacialTrackingHelper_xrDestroyFacialTrackerHTCDelegate;
-struct VIVE_OpenXR_FacialTracking_ViveFacialTrackingHelper_xrGetFacialExpressionsHTCDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrDestroySpaceDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate;
-struct VIVE_OpenXR_OpenXRHelper_xrGetSystemPropertiesDelegate;
+struct OpenXRHelper_xrDestroySpaceDelegate;
+struct OpenXRHelper_xrGetInstanceProcAddrDelegate;
+struct OpenXRHelper_xrGetSystemPropertiesDelegate;
+struct ViveFacialTrackingHelper_xrCreateFacialTrackerHTCDelegate;
+struct ViveFacialTrackingHelper_xrDestroyFacialTrackerHTCDelegate;
+struct ViveFacialTrackingHelper_xrGetFacialExpressionsHTCDelegate;
 
-struct alignas(8) VIVE_OpenXR_FacialTracking_ViveFacialTracking : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
-    bool m_XrInstanceCreated;  // 0x50
-    uint8_t _pad_0x51[0x7];
-    ::pha::game::VIVE_OpenXR_XrInstance m_XrInstance;  // 0x58
-    ::pha::game::VIVE_OpenXR_XrSystemId m_XrSystemId;  // 0x60
-    bool m_XrSessionCreated;  // 0x68
-    uint8_t _pad_0x69[0x7];
-    ::pha::game::VIVE_OpenXR_XrSession m_XrSession;  // 0x70
-    bool hasEyeTracker;  // 0x78
-    bool hasLipTracker;  // 0x79
-    uint8_t _pad_0x7a[0x6];
-    ::pha::game::VIVE_OpenXR_FacialTracking_XrFacialTrackerHTC m_EyeTracker;  // 0x80
-    ::pha::game::VIVE_OpenXR_FacialTracking_XrFacialTrackerHTC m_LipTracker;  // 0x88
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0x90
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetSystemPropertiesDelegate* xrGetSystemProperties;  // 0x98
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrDestroySpaceDelegate* xrDestroySpace;  // 0xa0
-    ::pha::game::VIVE_OpenXR_FacialTracking_ViveFacialTrackingHelper_xrCreateFacialTrackerHTCDelegate* xrCreateFacialTrackerHTC;  // 0xa8
-    ::pha::game::VIVE_OpenXR_FacialTracking_ViveFacialTrackingHelper_xrDestroyFacialTrackerHTCDelegate* xrDestroyFacialTrackerHTC;  // 0xb0
-    ::pha::game::VIVE_OpenXR_FacialTracking_ViveFacialTrackingHelper_xrGetFacialExpressionsHTCDelegate* xrGetFacialExpressionsHTC;  // 0xb8
-    ::pha::game::VIVE_OpenXR_FacialTracking_XrSystemFacialTrackingPropertiesHTC facialTrackingSystemProperties;  // 0xc0
-    ::pha::game::VIVE_OpenXR_XrSystemProperties systemProperties;  // 0xe0
-    int32_t eyeUpdateFrame;  // 0x120
-    int32_t lipUpdateFrame;  // 0x124
-    Il2CppArray<float>* defExpressionData;  // 0x128
-    Il2CppArray<float>* s_EyeExpressionData;  // 0x130
-    Il2CppArray<float>* s_LipExpressionData;  // 0x138
-    ::pha::game::VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC facialExpressionsDef;  // 0x140
-    ::pha::game::VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC m_FacialExpressionsEye;  // 0x170
-    ::pha::game::VIVE_OpenXR_FacialTracking_XrFacialExpressionsHTC m_FacialExpressionsLip;  // 0x1a0
+#pragma pack(push, 1)
+struct VIVE_OpenXR_FacialTracking_ViveFacialTracking : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
+    bool m_XrInstanceCreated;  // 0x70
+    uint8_t _pad_0x71[0x7];
+    Il2CppObject* m_XrInstance;  // 0x78
+    Il2CppObject* m_XrSystemId;  // 0x80
+    bool m_XrSessionCreated;  // 0x88
+    uint8_t _pad_0x89[0x7];
+    Il2CppObject* m_XrSession;  // 0x90
+    bool hasEyeTracker;  // 0x98
+    bool hasLipTracker;  // 0x99
+    uint8_t _pad_0x9a[0x6];
+    Il2CppObject* m_EyeTracker;  // 0xa0
+    Il2CppObject* m_LipTracker;  // 0xa8
+    ::pha::game::OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0xb0
+    ::pha::game::OpenXRHelper_xrGetSystemPropertiesDelegate* xrGetSystemProperties;  // 0xb8
+    ::pha::game::OpenXRHelper_xrDestroySpaceDelegate* xrDestroySpace;  // 0xc0
+    ::pha::game::ViveFacialTrackingHelper_xrCreateFacialTrackerHTCDelegate* xrCreateFacialTrackerHTC;  // 0xc8
+    ::pha::game::ViveFacialTrackingHelper_xrDestroyFacialTrackerHTCDelegate* xrDestroyFacialTrackerHTC;  // 0xd0
+    ::pha::game::ViveFacialTrackingHelper_xrGetFacialExpressionsHTCDelegate* xrGetFacialExpressionsHTC;  // 0xd8
+    Il2CppObject* facialTrackingSystemProperties;  // 0xe0
+    uint8_t _pad_0xe8[0x10];
+    Il2CppObject* systemProperties;  // 0xf8
+    uint8_t _pad_0x100[0x38];
+    int32_t eyeUpdateFrame;  // 0x138
+    int32_t lipUpdateFrame;  // 0x13c
+    float defExpressionData;  // 0x140
+    uint8_t _pad_0x144[0x4];
+    float s_EyeExpressionData;  // 0x148
+    uint8_t _pad_0x14c[0x4];
+    float s_LipExpressionData;  // 0x150
+    uint8_t _pad_0x154[0x4];
+    Il2CppObject* facialExpressionsDef;  // 0x158
+    uint8_t _pad_0x160[0x28];
+    Il2CppObject* m_FacialExpressionsEye;  // 0x188
+    uint8_t _pad_0x190[0x28];
+    Il2CppObject* m_FacialExpressionsLip;  // 0x1b8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.FacialTracking.ViveFacialTracking");
+        return klass;
+    }
+    void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WARNING(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ERROR(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnInstanceDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSystemChange(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSystemChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetSystemProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSystemProperties", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* DestroySpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroySpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateFacialTrackerHTC(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFacialTrackerHTC", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* DestroyFacialTrackerHTC(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyFacialTrackerHTC", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetFacialExpressionsHTC(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFacialExpressionsHTC", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool GetXrFunctionDelegates(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXrFunctionDelegates", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsFacialTrackingSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFacialTrackingSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* CreateFacialTracker(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFacialTracker", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool CreateFacialTracker(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFacialTracker", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_FacialTracking_ViveFacialTracking) == 0x1d0, "sizeof(VIVE_OpenXR_FacialTracking_ViveFacialTracking)");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, m_XrInstanceCreated) == 0x70, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.m_XrInstanceCreated");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, m_XrInstance) == 0x78, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.m_XrInstance");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, m_XrSystemId) == 0x80, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.m_XrSystemId");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, m_XrSessionCreated) == 0x88, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.m_XrSessionCreated");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, m_XrSession) == 0x90, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.m_XrSession");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, hasEyeTracker) == 0x98, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.hasEyeTracker");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, hasLipTracker) == 0x99, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.hasLipTracker");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, m_EyeTracker) == 0xa0, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.m_EyeTracker");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, m_LipTracker) == 0xa8, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.m_LipTracker");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, XrGetInstanceProcAddr) == 0xb0, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.XrGetInstanceProcAddr");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, xrGetSystemProperties) == 0xb8, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.xrGetSystemProperties");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, xrDestroySpace) == 0xc0, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.xrDestroySpace");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, xrCreateFacialTrackerHTC) == 0xc8, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.xrCreateFacialTrackerHTC");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, xrDestroyFacialTrackerHTC) == 0xd0, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.xrDestroyFacialTrackerHTC");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, xrGetFacialExpressionsHTC) == 0xd8, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.xrGetFacialExpressionsHTC");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, facialTrackingSystemProperties) == 0xe0, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.facialTrackingSystemProperties");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, systemProperties) == 0xf8, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.systemProperties");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, eyeUpdateFrame) == 0x138, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.eyeUpdateFrame");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, lipUpdateFrame) == 0x13c, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.lipUpdateFrame");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, defExpressionData) == 0x140, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.defExpressionData");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, s_EyeExpressionData) == 0x148, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.s_EyeExpressionData");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, s_LipExpressionData) == 0x150, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.s_LipExpressionData");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, facialExpressionsDef) == 0x158, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.facialExpressionsDef");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, m_FacialExpressionsEye) == 0x188, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.m_FacialExpressionsEye");
+static_assert(offsetof(VIVE_OpenXR_FacialTracking_ViveFacialTracking, m_FacialExpressionsLip) == 0x1b8, "VIVE_OpenXR_FacialTracking_ViveFacialTracking.m_FacialExpressionsLip");
 
 }  // namespace pha::game

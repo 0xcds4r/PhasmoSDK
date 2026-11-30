@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_InternalEncoderBestFitFallback;
-
-struct alignas(8) System_Text_InternalEncoderBestFitFallbackBuffer : ::pha::game::System_Text_EncoderFallbackBuffer {
-    uint16_t _cBestFit;  // 0x30
+#pragma pack(push, 1)
+struct System_Text_InternalEncoderBestFitFallbackBuffer : ::pha::game::System_Text_EncoderFallbackBuffer {
+    char16_t _cBestFit;  // 0x30
     uint8_t _pad_0x32[0x6];
-    ::pha::game::System_Text_InternalEncoderBestFitFallback* _oFallback;  // 0x38
+    Il2CppObject* _oFallback;  // 0x38
     int32_t _iCount;  // 0x40
     int32_t _iSize;  // 0x44
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.InternalEncoderBestFitFallbackBuffer");
+        return klass;
+    }
+    static Il2CppObject* get_InternalSyncObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalSyncObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool Fallback(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fallback", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Fallback(char16_t a0, char16_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fallback", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    char16_t GetNextChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    bool MovePrevious() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MovePrevious", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_Remaining() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Remaining", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    char16_t TryBestFit(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryBestFit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_InternalEncoderBestFitFallbackBuffer) == 0x48, "sizeof(System_Text_InternalEncoderBestFitFallbackBuffer)");
+static_assert(offsetof(System_Text_InternalEncoderBestFitFallbackBuffer, _cBestFit) == 0x30, "System_Text_InternalEncoderBestFitFallbackBuffer._cBestFit");
+static_assert(offsetof(System_Text_InternalEncoderBestFitFallbackBuffer, _oFallback) == 0x38, "System_Text_InternalEncoderBestFitFallbackBuffer._oFallback");
+static_assert(offsetof(System_Text_InternalEncoderBestFitFallbackBuffer, _iCount) == 0x40, "System_Text_InternalEncoderBestFitFallbackBuffer._iCount");
+static_assert(offsetof(System_Text_InternalEncoderBestFitFallbackBuffer, _iSize) == 0x44, "System_Text_InternalEncoderBestFitFallbackBuffer._iSize");
 
 }  // namespace pha::game

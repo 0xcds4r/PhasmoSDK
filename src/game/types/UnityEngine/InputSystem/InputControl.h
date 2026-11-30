@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputStateBlock.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/FourCC.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/InternedString.h"
-#include "game/types/UnityEngine/InputSystem/Utilities/PrimitiveValue.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,37 +28,511 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputDevice;
-
-struct alignas(8) UnityEngine_InputSystem_InputControl : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputStateBlock m_StateBlock;  // 0x10
-    ::pha::game::UnityEngine_InputSystem_Utilities_InternedString m_Name;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_Path;  // 0x30
-    ::pha::il2cpp::Il2CppString* m_DisplayName;  // 0x38
-    ::pha::il2cpp::Il2CppString* m_DisplayNameFromLayout;  // 0x40
-    ::pha::il2cpp::Il2CppString* m_ShortDisplayName;  // 0x48
-    ::pha::il2cpp::Il2CppString* m_ShortDisplayNameFromLayout;  // 0x50
-    ::pha::game::UnityEngine_InputSystem_Utilities_InternedString m_Layout;  // 0x58
-    ::pha::game::UnityEngine_InputSystem_Utilities_InternedString m_Variants;  // 0x68
-    ::pha::game::UnityEngine_InputSystem_InputDevice* m_Device;  // 0x78
-    ::pha::game::UnityEngine_InputSystem_InputControl* m_Parent;  // 0x80
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputControl : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_StateBlock;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* m_Name;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppString* m_Path;  // 0x30
+    Il2CppString* m_DisplayName;  // 0x38
+    Il2CppString* m_DisplayNameFromLayout;  // 0x40
+    Il2CppString* m_ShortDisplayName;  // 0x48
+    Il2CppString* m_ShortDisplayNameFromLayout;  // 0x50
+    Il2CppObject* m_Layout;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* m_Variants;  // 0x68
+    uint8_t _pad_0x70[0x8];
+    Il2CppObject* m_Device;  // 0x78
+    Il2CppObject* m_Parent;  // 0x80
     int32_t m_UsageCount;  // 0x88
     int32_t m_UsageStartIndex;  // 0x8c
     int32_t m_AliasCount;  // 0x90
     int32_t m_AliasStartIndex;  // 0x94
     int32_t m_ChildCount;  // 0x98
     int32_t m_ChildStartIndex;  // 0x9c
-    int32_t m_ControlFlags;  // 0xa0
+    ::pha::game::InputControl_ControlFlags m_ControlFlags;  // 0xa0
     bool m_CachedValueIsStale;  // 0xa4
     bool m_UnprocessedCachedValueIsStale;  // 0xa5
     uint8_t _pad_0xa6[0x2];
-    ::pha::game::UnityEngine_InputSystem_Utilities_PrimitiveValue m_DefaultState;  // 0xa8
-    ::pha::game::UnityEngine_InputSystem_Utilities_PrimitiveValue m_MinValue;  // 0xe0
-    ::pha::game::UnityEngine_InputSystem_Utilities_PrimitiveValue m_MaxValue;  // 0x118
-    ::pha::game::UnityEngine_InputSystem_Utilities_FourCC m_OptimizedControlDataType;  // 0x150
-    uint8_t _tail_0x154[0x4];
+    Il2CppObject* m_DefaultState;  // 0xa8
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_MinValue;  // 0xb8
+    uint8_t _pad_0xc0[0x8];
+    Il2CppObject* m_MaxValue;  // 0xc8
+    uint8_t _pad_0xd0[0x8];
+    Il2CppObject* m_OptimizedControlDataType;  // 0xd8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputControl");
+        return klass;
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_displayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_displayName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_shortDisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shortDisplayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_shortDisplayName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shortDisplayName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_path() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_path", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_layout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_variants() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_variants", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_device() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_device", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_parent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_children() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_children", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_usages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_usages", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_aliases() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_aliases", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_stateBlock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateBlock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_noisy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_noisy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_noisy(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_noisy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_synthetic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_synthetic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_synthetic(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_synthetic", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_valueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_valueSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_magnitude() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_magnitude", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* DebuggerDisplay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DebuggerDisplay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    float EvaluateMagnitude() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateMagnitude", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float EvaluateMagnitude(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateMagnitude", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppObject* ReadValueFromBufferAsObject(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValueFromBufferAsObject", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ReadValueFromStateAsObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValueFromStateAsObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ReadValueFromStateIntoBuffer(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValueFromStateIntoBuffer", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteValueFromBufferIntoState(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValueFromBufferIntoState", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteValueFromObjectIntoState(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValueFromObjectIntoState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool CompareValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* TryGetChildControl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetChildControl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetChildControl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildControl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RefreshConfigurationIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshConfigurationIfNeeded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RefreshConfiguration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshConfiguration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint32_t get_stateOffsetRelativeToDeviceRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateOffsetRelativeToDeviceRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    Il2CppObject* get_optimizedControlDataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_optimizedControlDataType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CalculateOptimizedControlDataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateOptimizedControlDataType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ApplyParameterChanges() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyParameterChanges", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetOptimizedControlDataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOptimizedControlDataType", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetOptimizedControlDataTypeRecursively() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOptimizedControlDataTypeRecursively", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnsureOptimizationTypeHasNotChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureOptimizationTypeHasNotChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isSetupFinished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSetupFinished", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isSetupFinished(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isSetupFinished", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isButton(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isConfigUpToDate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isConfigUpToDate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isConfigUpToDate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isConfigUpToDate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_dontReset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dontReset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_dontReset(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dontReset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_usesStateFromOtherControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_usesStateFromOtherControl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_usesStateFromOtherControl(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_usesStateFromOtherControl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasDefaultState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasDefaultState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CallFinishSetupRecursive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CallFinishSetupRecursive", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* MakeChildPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeChildPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void BakeOffsetIntoStateBlockRecursive(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BakeOffsetIntoStateBlockRecursive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetDeviceIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool IsValueConsideredPressed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValueConsideredPressed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void AddProcessor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddProcessor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MarkAsStale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkAsStale", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MarkAsStaleRecursively() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkAsStaleRecursively", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputControl) == 0x158, "sizeof(UnityEngine_InputSystem_InputControl)");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_StateBlock) == 0x10, "UnityEngine_InputSystem_InputControl.m_StateBlock");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_Name) == 0x20, "UnityEngine_InputSystem_InputControl.m_Name");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_Path) == 0x30, "UnityEngine_InputSystem_InputControl.m_Path");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_DisplayName) == 0x38, "UnityEngine_InputSystem_InputControl.m_DisplayName");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_DisplayNameFromLayout) == 0x40, "UnityEngine_InputSystem_InputControl.m_DisplayNameFromLayout");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_ShortDisplayName) == 0x48, "UnityEngine_InputSystem_InputControl.m_ShortDisplayName");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_ShortDisplayNameFromLayout) == 0x50, "UnityEngine_InputSystem_InputControl.m_ShortDisplayNameFromLayout");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_Layout) == 0x58, "UnityEngine_InputSystem_InputControl.m_Layout");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_Variants) == 0x68, "UnityEngine_InputSystem_InputControl.m_Variants");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_Device) == 0x78, "UnityEngine_InputSystem_InputControl.m_Device");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_Parent) == 0x80, "UnityEngine_InputSystem_InputControl.m_Parent");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_UsageCount) == 0x88, "UnityEngine_InputSystem_InputControl.m_UsageCount");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_UsageStartIndex) == 0x8c, "UnityEngine_InputSystem_InputControl.m_UsageStartIndex");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_AliasCount) == 0x90, "UnityEngine_InputSystem_InputControl.m_AliasCount");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_AliasStartIndex) == 0x94, "UnityEngine_InputSystem_InputControl.m_AliasStartIndex");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_ChildCount) == 0x98, "UnityEngine_InputSystem_InputControl.m_ChildCount");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_ChildStartIndex) == 0x9c, "UnityEngine_InputSystem_InputControl.m_ChildStartIndex");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_ControlFlags) == 0xa0, "UnityEngine_InputSystem_InputControl.m_ControlFlags");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_CachedValueIsStale) == 0xa4, "UnityEngine_InputSystem_InputControl.m_CachedValueIsStale");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_UnprocessedCachedValueIsStale) == 0xa5, "UnityEngine_InputSystem_InputControl.m_UnprocessedCachedValueIsStale");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_DefaultState) == 0xa8, "UnityEngine_InputSystem_InputControl.m_DefaultState");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_MinValue) == 0xb8, "UnityEngine_InputSystem_InputControl.m_MinValue");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_MaxValue) == 0xc8, "UnityEngine_InputSystem_InputControl.m_MaxValue");
+static_assert(offsetof(UnityEngine_InputSystem_InputControl, m_OptimizedControlDataType) == 0xd8, "UnityEngine_InputSystem_InputControl.m_OptimizedControlDataType");
 
 }  // namespace pha::game

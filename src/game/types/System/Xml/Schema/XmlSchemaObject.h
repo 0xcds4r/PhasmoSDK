@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,181 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Serialization_XmlSerializerNamespaces;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaObject : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaObject : ::pha::il2cpp::Il2CppObject {
     int32_t lineNum;  // 0x10
     int32_t linePos;  // 0x14
-    ::pha::il2cpp::Il2CppString* sourceUri;  // 0x18
-    ::pha::game::System_Xml_Serialization_XmlSerializerNamespaces* namespaces;  // 0x20
-    ::pha::game::System_Xml_Schema_XmlSchemaObject* parent;  // 0x28
+    Il2CppString* sourceUri;  // 0x18
+    Il2CppObject* namespaces;  // 0x20
+    Il2CppObject* parent;  // 0x28
     bool isProcessing;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaObject");
+        return klass;
+    }
+    int32_t get_LineNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LineNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LineNumber(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LineNumber", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LinePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LinePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LinePosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LinePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_SourceUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SourceUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_SourceUri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SourceUri", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Parent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Parent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Parent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Namespaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespaces", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Namespaces(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Namespaces", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnAdd(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAdd", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnRemove(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemove", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnClear(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnClear", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_IdAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IdAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_IdAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IdAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetUnhandledAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUnhandledAttributes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddAnnotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAnnotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_NameAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_NameAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NameAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsProcessing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsProcessing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsProcessing(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsProcessing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaObject) == 0x38, "sizeof(System_Xml_Schema_XmlSchemaObject)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaObject, lineNum) == 0x10, "System_Xml_Schema_XmlSchemaObject.lineNum");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaObject, linePos) == 0x14, "System_Xml_Schema_XmlSchemaObject.linePos");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaObject, sourceUri) == 0x18, "System_Xml_Schema_XmlSchemaObject.sourceUri");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaObject, namespaces) == 0x20, "System_Xml_Schema_XmlSchemaObject.namespaces");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaObject, parent) == 0x28, "System_Xml_Schema_XmlSchemaObject.parent");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaObject, isProcessing) == 0x30, "System_Xml_Schema_XmlSchemaObject.isProcessing");
 
 }  // namespace pha::game

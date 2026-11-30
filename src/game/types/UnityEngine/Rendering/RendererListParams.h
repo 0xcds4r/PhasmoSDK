@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,13 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_NativeArray_RenderStateBlock__.h"
-#include "game/types/System/Nullable_NativeArray_ShaderTagId__.h"
-#include "game/types/UnityEngine/Rendering/CullingResults.h"
-#include "game/types/UnityEngine/Rendering/DrawingSettings.h"
-#include "game/types/UnityEngine/Rendering/FilteringSettings.h"
-#include "game/types/UnityEngine/Rendering/ShaderTagId.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -34,18 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_RendererListParams : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_CullingResults cullingResults;  // 0x10
-    ::pha::game::UnityEngine_Rendering_DrawingSettings drawSettings;  // 0x20
-    ::pha::game::UnityEngine_Rendering_FilteringSettings filteringSettings;  // 0xa8
-    uint8_t _pad_0xc4[0x4];
-    ::pha::game::UnityEngine_Rendering_ShaderTagId tagName;  // 0xc8
-    bool isPassTagName;  // 0xcc
-    uint8_t _pad_0xcd[0x3];
-    ::pha::game::System_Nullable_NativeArray_ShaderTagId__ tagValues;  // 0xd0
-    ::pha::game::System_Nullable_NativeArray_RenderStateBlock__ stateBlocks;  // 0xe8
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_RendererListParams {
+    Il2CppObject* cullingResults;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* drawSettings;  // 0x10
+    uint8_t _pad_0x18[0xbc];
+    Il2CppObject* filteringSettings;  // 0xd4
+    uint8_t _pad_0xdc[0x18];
+    Il2CppObject* tagName;  // 0xf4
+    bool isPassTagName() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xf8, sizeof(value)); return value; }
+    uint8_t _pad_0xfc[0x4];
+    Il2CppObject* tagValues;  // 0x100
+    uint8_t _pad_0x108[0x10];
+    Il2CppObject* stateBlocks;  // 0x118
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.RendererListParams");
+        return klass;
+    }
+    int32_t get_numStateBlocks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numStateBlocks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_stateBlocksPtr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateBlocksPtr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_tagsValuePtr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tagsValuePtr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Validate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_RendererListParams) == 0x100, "sizeof(UnityEngine_Rendering_RendererListParams)");
+static_assert(offsetof(UnityEngine_Rendering_RendererListParams, cullingResults) == 0x0, "UnityEngine_Rendering_RendererListParams.cullingResults");
+static_assert(offsetof(UnityEngine_Rendering_RendererListParams, drawSettings) == 0x10, "UnityEngine_Rendering_RendererListParams.drawSettings");
+static_assert(offsetof(UnityEngine_Rendering_RendererListParams, filteringSettings) == 0xd4, "UnityEngine_Rendering_RendererListParams.filteringSettings");
+static_assert(offsetof(UnityEngine_Rendering_RendererListParams, tagName) == 0xf4, "UnityEngine_Rendering_RendererListParams.tagName");
+static_assert(offsetof(UnityEngine_Rendering_RendererListParams, tagValues) == 0x100, "UnityEngine_Rendering_RendererListParams.tagValues");
+static_assert(offsetof(UnityEngine_Rendering_RendererListParams, stateBlocks) == 0x118, "UnityEngine_Rendering_RendererListParams.stateBlocks");
 
 }  // namespace pha::game

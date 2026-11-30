@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_UtilityScripts_PhotonStatsGui : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_PhotonStatsGui : ::pha::unity::MonoBehaviour {
     bool statsWindowOn;  // 0x20
     bool statsOn;  // 0x21
     bool healthStatsVisible;  // 0x22
     bool trafficStatsOn;  // 0x23
     bool buttonsOn;  // 0x24
     uint8_t _pad_0x25[0x3];
-    ::pha::unity::Rect statsRect;  // 0x28
+    Il2CppObject* statsRect;  // 0x28
+    uint8_t _pad_0x30[0x8];
     int32_t WindowId;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.PhotonStatsGui");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TrafficStatsWindow(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrafficStatsWindow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_PhotonStatsGui) == 0x40, "sizeof(Photon_Pun_UtilityScripts_PhotonStatsGui)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonStatsGui, statsWindowOn) == 0x20, "Photon_Pun_UtilityScripts_PhotonStatsGui.statsWindowOn");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonStatsGui, statsOn) == 0x21, "Photon_Pun_UtilityScripts_PhotonStatsGui.statsOn");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonStatsGui, healthStatsVisible) == 0x22, "Photon_Pun_UtilityScripts_PhotonStatsGui.healthStatsVisible");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonStatsGui, trafficStatsOn) == 0x23, "Photon_Pun_UtilityScripts_PhotonStatsGui.trafficStatsOn");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonStatsGui, buttonsOn) == 0x24, "Photon_Pun_UtilityScripts_PhotonStatsGui.buttonsOn");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonStatsGui, statsRect) == 0x28, "Photon_Pun_UtilityScripts_PhotonStatsGui.statsRect");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonStatsGui, WindowId) == 0x38, "Photon_Pun_UtilityScripts_PhotonStatsGui.WindowId");
 
 }  // namespace pha::game

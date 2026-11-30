@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_PhotonPeer;
-
-struct alignas(8) Photon_Pun_UtilityScripts_PhotonLagSimulationGui : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Rect WindowRect;  // 0x20
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_PhotonLagSimulationGui : ::pha::unity::MonoBehaviour {
+    Il2CppObject* WindowRect;  // 0x20
+    uint8_t _pad_0x28[0x8];
     int32_t WindowId;  // 0x30
     bool Visible;  // 0x34
-    uint8_t _pad_0x35[0x3];
-    ::pha::game::ExitGames_Client_Photon_PhotonPeer* _Peer_k__BackingField;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.PhotonLagSimulationGui");
+        return klass;
+    }
+    Il2CppObject* get_Peer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Peer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Peer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Peer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void NetSimHasNoPeerWindow(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetSimHasNoPeerWindow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NetSimWindow(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetSimWindow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x35[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_PhotonLagSimulationGui) == 0x40, "sizeof(Photon_Pun_UtilityScripts_PhotonLagSimulationGui)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonLagSimulationGui, WindowRect) == 0x20, "Photon_Pun_UtilityScripts_PhotonLagSimulationGui.WindowRect");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonLagSimulationGui, WindowId) == 0x30, "Photon_Pun_UtilityScripts_PhotonLagSimulationGui.WindowId");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonLagSimulationGui, Visible) == 0x34, "Photon_Pun_UtilityScripts_PhotonLagSimulationGui.Visible");
 
 }  // namespace pha::game

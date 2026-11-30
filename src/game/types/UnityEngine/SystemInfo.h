@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,722 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_SystemInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_SystemInfo : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SystemInfo");
+        return klass;
+    }
+    static Il2CppObject* get_batteryStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_batteryStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppString* get_operatingSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_operatingSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* get_operatingSystemFamily() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_operatingSystemFamily", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppString* get_processorType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_processorType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static int32_t get_processorFrequency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_processorFrequency", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_processorCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_processorCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_systemMemorySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_systemMemorySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppString* get_deviceModel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceModel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* get_deviceType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t get_graphicsMemorySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsMemorySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppString* get_graphicsDeviceName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsDeviceName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_graphicsDeviceVendor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsDeviceVendor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static int32_t get_graphicsDeviceID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsDeviceID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_graphicsDeviceVendorID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsDeviceVendorID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* get_graphicsDeviceType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsDeviceType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_graphicsUVStartsAtTop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsUVStartsAtTop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppString* get_graphicsDeviceVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsDeviceVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static int32_t get_graphicsShaderLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsShaderLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* get_foveatedRenderingCaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_foveatedRenderingCaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_hasHiddenSurfaceRemovalOnGPU() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasHiddenSurfaceRemovalOnGPU", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_supportsShadows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsShadows", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_copyTextureSupport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_copyTextureSupport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_supportsComputeShaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsComputeShaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_supportsRenderTargetArrayIndexFromVertexShader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsRenderTargetArrayIndexFromVertexShader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_supportsInstancing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsInstancing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t get_supportedRenderTargetCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportedRenderTargetCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_supportsMultisampledTextures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsMultisampledTextures", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool get_supportsMultisampledBackBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsMultisampledBackBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_supportsMultisampleAutoResolve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsMultisampleAutoResolve", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_usesReversedZBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_usesReversedZBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t get_maxTiledPixelStorageSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxTiledPixelStorageSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool IsValidEnumValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidEnumValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool SupportsRenderTextureFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsRenderTextureFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool SupportsTextureFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsTextureFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t get_maxTextureSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxTextureSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_maxRenderTextureSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxRenderTextureSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool get_supportsGraphicsFence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsGraphicsFence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int64_t get_maxGraphicsBufferSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxGraphicsBufferSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>();
+    }
+    static bool get_usesLoadStoreActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_usesLoadStoreActions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_hdrDisplaySupportFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hdrDisplaySupportFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_supportsMultiview() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsMultiview", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_supportsStoreAndResolveAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsStoreAndResolveAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_supportsMultisampleResolveDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsMultisampleResolveDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_supportsMultisampleResolveStencil() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsMultisampleResolveStencil", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_supportsIndirectArgumentsBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsIndirectArgumentsBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* GetBatteryStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBatteryStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppString* GetOperatingSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOperatingSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* GetOperatingSystemFamily() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOperatingSystemFamily", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppString* GetProcessorType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProcessorType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static int32_t GetProcessorFrequencyMHz() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProcessorFrequencyMHz", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GetProcessorCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProcessorCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GetPhysicalMemoryMB() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPhysicalMemoryMB", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppString* GetDeviceModel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceModel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* GetDeviceType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t GetGraphicsMemorySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsMemorySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppString* GetGraphicsDeviceName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsDeviceName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* GetGraphicsDeviceVendor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsDeviceVendor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static int32_t GetGraphicsDeviceID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsDeviceID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GetGraphicsDeviceVendorID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsDeviceVendorID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* GetGraphicsDeviceType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsDeviceType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool GetGraphicsUVStartsAtTop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsUVStartsAtTop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppString* GetGraphicsDeviceVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsDeviceVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static int32_t GetGraphicsShaderLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsShaderLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* GetFoveatedRenderingCaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFoveatedRenderingCaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool HasHiddenSurfaceRemovalOnGPU() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasHiddenSurfaceRemovalOnGPU", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool SupportsShadows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsShadows", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* GetCopyTextureSupport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCopyTextureSupport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool SupportsComputeShaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsComputeShaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool SupportsRenderTargetArrayIndexFromVertexShader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsRenderTargetArrayIndexFromVertexShader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool SupportsInstancing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsInstancing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t SupportedRenderTargetCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportedRenderTargetCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t SupportsMultisampledTextures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsMultisampledTextures", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool SupportsMultisampledBackBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsMultisampledBackBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool SupportsMultisampleAutoResolve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsMultisampleAutoResolve", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool UsesReversedZBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UsesReversedZBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool HasRenderTextureNative(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasRenderTextureNative", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool SupportsTextureFormatNative(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsTextureFormatNative", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t GetMaxTextureSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxTextureSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GetMaxRenderTextureSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxRenderTextureSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool SupportsGPUFence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsGPUFence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int64_t MaxGraphicsBufferSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaxGraphicsBufferSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>();
+    }
+    static bool IsFormatSupported(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFormatSupported", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* GetCompatibleFormat(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompatibleFormat", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetGraphicsFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t GetRenderTextureSupportedMSAASampleCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderTextureSupportedMSAASampleCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetTiledRenderTargetStorageSize(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTiledRenderTargetStorageSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static bool UsesLoadStoreActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UsesLoadStoreActions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* GetHDRDisplaySupportFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHDRDisplaySupportFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool SupportsMultiview() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsMultiview", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool SupportsStoreAndResolveAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsStoreAndResolveAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool SupportsMultisampleResolveDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsMultisampleResolveDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool SupportsMultisampleResolveStencil() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsMultisampleResolveStencil", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool SupportsIndirectArgumentsBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsIndirectArgumentsBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t MaxTiledPixelStorageSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaxTiledPixelStorageSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void GetOperatingSystem_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOperatingSystem_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetProcessorType_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProcessorType_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetDeviceModel_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceModel_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetGraphicsDeviceName_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsDeviceName_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetGraphicsDeviceVendor_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsDeviceVendor_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetGraphicsDeviceVersion_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsDeviceVersion_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t GetRenderTextureSupportedMSAASampleCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderTextureSupportedMSAASampleCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SystemInfo) == 0x10, "sizeof(UnityEngine_SystemInfo)");
+
 
 }  // namespace pha::game

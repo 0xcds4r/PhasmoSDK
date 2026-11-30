@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/RuntimeTypeHandle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_TypedReference : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_RuntimeTypeHandle type;  // 0x10
-    intptr_t Value;  // 0x18
-    intptr_t Type;  // 0x20
+#pragma pack(push, 1)
+struct System_TypedReference {
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* Value;  // 0x8
+    Il2CppObject* Type;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.TypedReference");
+        return klass;
+    }
+    static Il2CppObject* MakeTypedReference(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeTypedReference", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void InternalMakeTypedReference(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalMakeTypedReference", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_IsNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void SetTypedReference(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTypedReference", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_TypedReference) == 0x28, "sizeof(System_TypedReference)");
+static_assert(offsetof(System_TypedReference, type) == 0x0, "System_TypedReference.type");
+static_assert(offsetof(System_TypedReference, Value) == 0x8, "System_TypedReference.Value");
+static_assert(offsetof(System_TypedReference, Type) == 0x10, "System_TypedReference.Type");
 
 }  // namespace pha::game

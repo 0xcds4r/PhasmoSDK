@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Transform_;
-struct UnityEngine_Mesh;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_Terrain;
-
-struct alignas(8) MeshCombineStudio_RemoveGeometryBelowTerrain : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct MeshCombineStudio_RemoveGeometryBelowTerrain : ::pha::unity::MonoBehaviour {
     int32_t totalTriangles;  // 0x20
     int32_t removeTriangles;  // 0x24
     int32_t skippedObjects;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Collections_Generic_List_Transform_* terrains;  // 0x30
-    ::pha::game::System_Collections_Generic_List_Transform_* meshTerrains;  // 0x38
-    Il2CppArray<::pha::unity::Bounds*>* terrainBounds;  // 0x40
-    Il2CppArray<::pha::unity::Bounds*>* meshBounds;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_Terrain*>* terrainComponents;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_Terrain*>* terrainArray;  // 0x58
-    Il2CppArray<::pha::unity::Bounds*>* terrainBoundsArray;  // 0x60
-    Il2CppArray<::pha::game::UnityEngine_MeshRenderer*>* mrs;  // 0x68
-    Il2CppArray<::pha::game::UnityEngine_Mesh*>* meshTerrainComponents;  // 0x70
-    Il2CppArray<::pha::game::UnityEngine_Mesh*>* meshArray;  // 0x78
+    Il2CppObject* terrains;  // 0x30
+    Il2CppObject* meshTerrains;  // 0x38
+    Il2CppObject* terrainBounds;  // 0x40
+    Il2CppObject* meshBounds;  // 0x48
+    Il2CppObject* terrainComponents;  // 0x50
+    Il2CppObject* terrainArray;  // 0x58
+    Il2CppObject* terrainBoundsArray;  // 0x60
+    Il2CppObject* mrs;  // 0x68
+    Il2CppObject* meshTerrainComponents;  // 0x70
+    Il2CppObject* meshArray;  // 0x78
     bool runOnStart;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.RemoveGeometryBelowTerrain");
+        return klass;
+    }
+    void MakeIntersectLists(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeIntersectLists", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetTerrainComponents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTerrainComponents", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t InterectMesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InterectMesh", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void RemoveTriangles(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveTriangles", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    float GetTerrainHeight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTerrainHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void RemoveMesh(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveMesh", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t InterectTerrain(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InterectTerrain", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void GetMeshRenderersAndComponents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMeshRenderersAndComponents", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateTerrainBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTerrainBounds", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsMeshUnderTerrain(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMeshUnderTerrain", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
     uint8_t _tail_0x81[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_RemoveGeometryBelowTerrain) == 0x88, "sizeof(MeshCombineStudio_RemoveGeometryBelowTerrain)");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, totalTriangles) == 0x20, "MeshCombineStudio_RemoveGeometryBelowTerrain.totalTriangles");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, removeTriangles) == 0x24, "MeshCombineStudio_RemoveGeometryBelowTerrain.removeTriangles");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, skippedObjects) == 0x28, "MeshCombineStudio_RemoveGeometryBelowTerrain.skippedObjects");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, terrains) == 0x30, "MeshCombineStudio_RemoveGeometryBelowTerrain.terrains");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, meshTerrains) == 0x38, "MeshCombineStudio_RemoveGeometryBelowTerrain.meshTerrains");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, terrainBounds) == 0x40, "MeshCombineStudio_RemoveGeometryBelowTerrain.terrainBounds");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, meshBounds) == 0x48, "MeshCombineStudio_RemoveGeometryBelowTerrain.meshBounds");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, terrainComponents) == 0x50, "MeshCombineStudio_RemoveGeometryBelowTerrain.terrainComponents");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, terrainArray) == 0x58, "MeshCombineStudio_RemoveGeometryBelowTerrain.terrainArray");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, terrainBoundsArray) == 0x60, "MeshCombineStudio_RemoveGeometryBelowTerrain.terrainBoundsArray");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, mrs) == 0x68, "MeshCombineStudio_RemoveGeometryBelowTerrain.mrs");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, meshTerrainComponents) == 0x70, "MeshCombineStudio_RemoveGeometryBelowTerrain.meshTerrainComponents");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, meshArray) == 0x78, "MeshCombineStudio_RemoveGeometryBelowTerrain.meshArray");
+static_assert(offsetof(MeshCombineStudio_RemoveGeometryBelowTerrain, runOnStart) == 0x80, "MeshCombineStudio_RemoveGeometryBelowTerrain.runOnStart");
 
 }  // namespace pha::game

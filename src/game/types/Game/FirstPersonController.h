@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct InputAction_CallbackContext;
 struct MouseLook;
 struct PhysicsCharacterController;
-struct UnityEngine_Events_UnityEvent;
-struct UnityStandardAssets_Utility_CurveControlledBob;
-struct UnityStandardAssets_Utility_FOVKick;
 
+#pragma pack(push, 1)
 struct FirstPersonController : ::pha::unity::MonoBehaviour {
     bool canMove;  // 0x20
     bool canTurn;  // 0x21
@@ -47,35 +47,35 @@ struct FirstPersonController : ::pha::unity::MonoBehaviour {
     ::pha::game::MouseLook* m_MouseLook;  // 0x38
     bool m_UseFovKick;  // 0x40
     uint8_t _pad_0x41[0x7];
-    ::pha::game::UnityStandardAssets_Utility_FOVKick* m_FovKick;  // 0x48
+    Il2CppObject* m_FovKick;  // 0x48
     bool m_UseHeadBob;  // 0x50
     bool _toggleSprint;  // 0x51
     uint8_t _pad_0x52[0x6];
-    ::pha::game::UnityStandardAssets_Utility_CurveControlledBob* m_HeadBob;  // 0x58
+    Il2CppObject* m_HeadBob;  // 0x58
     float m_StepInterval;  // 0x60
     uint8_t _pad_0x64[0x4];
-    ::pha::unity::Camera* m_Camera;  // 0x68
-    ::pha::unity::Vector2 m_Input;  // 0x70
-    ::pha::unity::Vector3 m_MoveDir;  // 0x78
-    uint8_t _pad_0x84[0x4];
+    Il2CppObject* m_Camera;  // 0x68
+    Il2CppObject* m_Input;  // 0x70
+    Il2CppObject* m_MoveDir;  // 0x78
+    uint8_t _pad_0x80[0x8];
     ::pha::game::PhysicsCharacterController* m_CharacterController;  // 0x88
-    bool m_Crouching;  // 0x90
-    uint8_t _pad_0x91[0x3];
+    bool field_90;  // 0x90
+    bool field_91;  // 0x91
+    uint8_t _pad_0x92[0x2];
     float currentSpeed;  // 0x94
-    ::pha::unity::Vector3 desiredMove;  // 0x98
-    ::pha::unity::RaycastHit hitInfo;  // 0xa4
-    ::pha::game::UnityEngine_Events_UnityEvent* OnStartSprint;  // 0xd0
-    ::pha::game::UnityEngine_Events_UnityEvent* OnStartWalk;  // 0xd8
+    Il2CppObject* desiredMove;  // 0x98
+    uint8_t _pad_0xa0[0x4];
+    Il2CppObject* hitInfo;  // 0xa4
+    uint8_t _pad_0xac[0x24];
+    Il2CppObject* field_d0;  // 0xd0
+    Il2CppObject* field_d8;  // 0xd8
+    Il2CppObject* field_e0;  // 0xe0
+    Il2CppObject* field_e8;  // 0xe8
+    uint8_t _pad_0xf0[0x4];
+    bool field_f4;  // 0xf4
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("FirstPersonController");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -84,6 +84,48 @@ struct FirstPersonController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    Il2CppObject* get_InterpolatedPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InterpolatedPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetView(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetView", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Move(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Move", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_m_ToggleSprint(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_m_ToggleSprint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Look(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Look", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void LateUpdate() {
         static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
         if (!method) {
@@ -91,71 +133,8 @@ struct FirstPersonController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void UpdateCameraPosition(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCameraPosition", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void MovePlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MovePlayer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CalculateFOVKick() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CalculateFOVKick", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SprintFOV(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SprintFOV", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RotateView() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RotateView", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Move(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Move", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnRun(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnRun", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Look(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Look", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void ResetRigidbody() {
         static const il2cpp::Method method = StaticClass().GetMethod("ResetRigidbody", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -168,14 +147,58 @@ struct FirstPersonController : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this);
     }
-    void set_m_ToggleSprint(bool value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_m_ToggleSprint", 1);
+    void EnableMovement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableMovement", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
+    Il2CppObject* get_DesiredCameraLocalPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DesiredCameraLocalPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnRun(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRun", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_DesiredCameraLocalPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DesiredCameraLocalPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ResetHeadBob() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetHeadBob", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xf5[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(FirstPersonController, canMove) == 0x20, "FirstPersonController.canMove");
 static_assert(offsetof(FirstPersonController, canTurn) == 0x21, "FirstPersonController.canTurn");
@@ -196,12 +219,15 @@ static_assert(offsetof(FirstPersonController, m_Camera) == 0x68, "FirstPersonCon
 static_assert(offsetof(FirstPersonController, m_Input) == 0x70, "FirstPersonController.m_Input");
 static_assert(offsetof(FirstPersonController, m_MoveDir) == 0x78, "FirstPersonController.m_MoveDir");
 static_assert(offsetof(FirstPersonController, m_CharacterController) == 0x88, "FirstPersonController.m_CharacterController");
-static_assert(offsetof(FirstPersonController, m_Crouching) == 0x90, "FirstPersonController.m_Crouching");
+static_assert(offsetof(FirstPersonController, field_90) == 0x90, "FirstPersonController.field_90");
+static_assert(offsetof(FirstPersonController, field_91) == 0x91, "FirstPersonController.field_91");
 static_assert(offsetof(FirstPersonController, currentSpeed) == 0x94, "FirstPersonController.currentSpeed");
 static_assert(offsetof(FirstPersonController, desiredMove) == 0x98, "FirstPersonController.desiredMove");
 static_assert(offsetof(FirstPersonController, hitInfo) == 0xa4, "FirstPersonController.hitInfo");
-static_assert(offsetof(FirstPersonController, OnStartSprint) == 0xd0, "FirstPersonController.OnStartSprint");
-static_assert(offsetof(FirstPersonController, OnStartWalk) == 0xd8, "FirstPersonController.OnStartWalk");
-static_assert(sizeof(FirstPersonController) == 0xe0, "sizeof(FirstPersonController)");
+static_assert(offsetof(FirstPersonController, field_d0) == 0xd0, "FirstPersonController.field_d0");
+static_assert(offsetof(FirstPersonController, field_d8) == 0xd8, "FirstPersonController.field_d8");
+static_assert(offsetof(FirstPersonController, field_e0) == 0xe0, "FirstPersonController.field_e0");
+static_assert(offsetof(FirstPersonController, field_e8) == 0xe8, "FirstPersonController.field_e8");
+static_assert(offsetof(FirstPersonController, field_f4) == 0xf4, "FirstPersonController.field_f4");
 
 }  // namespace pha::game

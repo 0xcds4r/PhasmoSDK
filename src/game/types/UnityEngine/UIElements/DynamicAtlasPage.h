@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/TextureId.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,27 +28,139 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RenderTexture;
-struct UnityEngine_UIElements_UIR_Allocator2D;
-struct UnityEngine_UIElements_UIR_TextureBlitter;
+struct Allocator2D_Alloc2D;
 
-struct alignas(8) UnityEngine_UIElements_DynamicAtlasPage : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_TextureId _textureId_k__BackingField;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_RenderTexture* _atlas_k__BackingField;  // 0x18
-    int32_t _format_k__BackingField;  // 0x20
-    int32_t _filterMode_k__BackingField;  // 0x24
-    ::pha::unity::Vector2Int _minSize_k__BackingField;  // 0x28
-    ::pha::unity::Vector2Int _maxSize_k__BackingField;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_DynamicAtlasPage : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x28];
     int32_t m_1Padding;  // 0x38
     int32_t m_2Padding;  // 0x3c
-    ::pha::game::UnityEngine_UIElements_UIR_Allocator2D* m_Allocator;  // 0x40
-    ::pha::game::UnityEngine_UIElements_UIR_TextureBlitter* m_Blitter;  // 0x48
-    ::pha::unity::Vector2Int m_CurrentSize;  // 0x50
-    bool _disposed_k__BackingField;  // 0x58
-    uint8_t _tail_0x59[0x7];
+    Il2CppObject* m_Allocator;  // 0x40
+    Il2CppObject* m_Blitter;  // 0x48
+    Il2CppObject* m_CurrentSize;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.DynamicAtlasPage");
+        return klass;
+    }
+    Il2CppObject* get_textureId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textureId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_textureId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textureId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_atlas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_atlas(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_atlas", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_filterMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_filterMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryAdd(Il2CppObject* a0, ::pha::game::Allocator2D_Alloc2D* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAdd", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void Update(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Remove(::pha::game::Allocator2D_Alloc2D* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Commit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Commit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateAtlasTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAtlasTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateAtlasTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAtlasTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_DynamicAtlasPage) == 0x60, "sizeof(UnityEngine_UIElements_DynamicAtlasPage)");
+static_assert(offsetof(UnityEngine_UIElements_DynamicAtlasPage, m_1Padding) == 0x38, "UnityEngine_UIElements_DynamicAtlasPage.m_1Padding");
+static_assert(offsetof(UnityEngine_UIElements_DynamicAtlasPage, m_2Padding) == 0x3c, "UnityEngine_UIElements_DynamicAtlasPage.m_2Padding");
+static_assert(offsetof(UnityEngine_UIElements_DynamicAtlasPage, m_Allocator) == 0x40, "UnityEngine_UIElements_DynamicAtlasPage.m_Allocator");
+static_assert(offsetof(UnityEngine_UIElements_DynamicAtlasPage, m_Blitter) == 0x48, "UnityEngine_UIElements_DynamicAtlasPage.m_Blitter");
+static_assert(offsetof(UnityEngine_UIElements_DynamicAtlasPage, m_CurrentSize) == 0x50, "UnityEngine_UIElements_DynamicAtlasPage.m_CurrentSize");
 
 }  // namespace pha::game

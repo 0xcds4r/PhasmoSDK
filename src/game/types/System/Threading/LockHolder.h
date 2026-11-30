@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_Lock;
-
-struct alignas(8) System_Threading_LockHolder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_Lock* _lock;  // 0x10
+#pragma pack(push, 1)
+struct System_Threading_LockHolder {
+    Il2CppObject* _lock;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.LockHolder");
+        return klass;
+    }
+    static Il2CppObject* Hold(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hold", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_LockHolder) == 0x18, "sizeof(System_Threading_LockHolder)");
+static_assert(offsetof(System_Threading_LockHolder, _lock) == 0x0, "System_Threading_LockHolder._lock");
 
 }  // namespace pha::game

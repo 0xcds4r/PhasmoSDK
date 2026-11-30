@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/SceneUnderstanding/XrSystemPassThroughCameraInfoHTC.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,19 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t next;  // 0x18
-    uint32_t supportsPassThrough;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC leftCameraInfo;  // 0x28
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC rightCameraInfo;  // 0x48
-    int32_t deviceType;  // 0x64
-    int64_t format;  // 0x68
+#pragma pack(push, 1)
+struct VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC {
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* next;  // 0x8
+    uint32_t supportsPassThrough;  // 0x10
+    Il2CppObject* leftCameraInfo;  // 0x14
+    uint8_t _pad_0x1c[0x14];
+    Il2CppObject* rightCameraInfo;  // 0x30
+    uint8_t _pad_0x38[0x14];
+    int32_t deviceType;  // 0x4c
+    int64_t format;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrSystemPassThroughPropertiesHTC");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC) == 0x70, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC, type) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC.type");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC, next) == 0x8, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC.next");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC, supportsPassThrough) == 0x10, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC.supportsPassThrough");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC, leftCameraInfo) == 0x14, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC.leftCameraInfo");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC, rightCameraInfo) == 0x30, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC.rightCameraInfo");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC, deviceType) == 0x4c, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC.deviceType");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC, format) == 0x50, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughPropertiesHTC.format");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlNode;
-
-struct alignas(8) System_Xml_XmlNodeChangedEventArgs : ::pha::game::System_EventArgs {
-    int32_t action;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Xml_XmlNode* node;  // 0x18
-    ::pha::game::System_Xml_XmlNode* oldParent;  // 0x20
-    ::pha::game::System_Xml_XmlNode* newParent;  // 0x28
-    ::pha::il2cpp::Il2CppString* oldValue;  // 0x30
-    ::pha::il2cpp::Il2CppString* newValue;  // 0x38
+#pragma pack(push, 1)
+struct System_Xml_XmlNodeChangedEventArgs : ::pha::game::System_EventArgs {
+    Il2CppObject* action;  // 0x10
+    Il2CppObject* node;  // 0x18
+    Il2CppObject* oldParent;  // 0x20
+    Il2CppObject* newParent;  // 0x28
+    Il2CppString* oldValue;  // 0x30
+    Il2CppString* newValue;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlNodeChangedEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_Action() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Action", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlNodeChangedEventArgs) == 0x40, "sizeof(System_Xml_XmlNodeChangedEventArgs)");
+static_assert(offsetof(System_Xml_XmlNodeChangedEventArgs, action) == 0x10, "System_Xml_XmlNodeChangedEventArgs.action");
+static_assert(offsetof(System_Xml_XmlNodeChangedEventArgs, node) == 0x18, "System_Xml_XmlNodeChangedEventArgs.node");
+static_assert(offsetof(System_Xml_XmlNodeChangedEventArgs, oldParent) == 0x20, "System_Xml_XmlNodeChangedEventArgs.oldParent");
+static_assert(offsetof(System_Xml_XmlNodeChangedEventArgs, newParent) == 0x28, "System_Xml_XmlNodeChangedEventArgs.newParent");
+static_assert(offsetof(System_Xml_XmlNodeChangedEventArgs, oldValue) == 0x30, "System_Xml_XmlNodeChangedEventArgs.oldValue");
+static_assert(offsetof(System_Xml_XmlNodeChangedEventArgs, newValue) == 0x38, "System_Xml_XmlNodeChangedEventArgs.newValue");
 
 }  // namespace pha::game

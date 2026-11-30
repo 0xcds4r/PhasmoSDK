@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,110 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_CspParameters;
-
-struct alignas(8) System_Security_Cryptography_CspKeyContainerInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Security_Cryptography_CspParameters* _params;  // 0x10
+#pragma pack(push, 1)
+struct System_Security_Cryptography_CspKeyContainerInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _params;  // 0x10
     bool _random;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.CspKeyContainerInfo");
+        return klass;
+    }
+    bool get_Accessible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Accessible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_CryptoKeySecurity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CryptoKeySecurity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_Exportable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Exportable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_HardwareDevice() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HardwareDevice", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_KeyContainerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyContainerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_KeyNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_MachineKeyStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MachineKeyStore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_Protected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Protected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_ProviderName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProviderName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_ProviderType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProviderType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_RandomlyGenerated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RandomlyGenerated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_Removable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Removable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_UniqueKeyContainerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UniqueKeyContainerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_CspKeyContainerInfo) == 0x20, "sizeof(System_Security_Cryptography_CspKeyContainerInfo)");
+static_assert(offsetof(System_Security_Cryptography_CspKeyContainerInfo, _params) == 0x10, "System_Security_Cryptography_CspKeyContainerInfo._params");
+static_assert(offsetof(System_Security_Cryptography_CspKeyContainerInfo, _random) == 0x18, "System_Security_Cryptography_CspKeyContainerInfo._random");
 
 }  // namespace pha::game

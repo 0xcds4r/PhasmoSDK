@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Shader;
-struct VolumetricFogAndMist2_VolumetricFogRenderFeature_BlurRenderPass;
-struct VolumetricFogAndMist2_VolumetricFogRenderFeature_VolumetricFogRenderPass;
+struct VolumetricFogRenderFeature_BlurRenderPass;
+struct VolumetricFogRenderFeature_VolumetricFogRenderPass;
 
-struct alignas(8) VolumetricFogAndMist2_VolumetricFogRenderFeature : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
-    ::pha::game::UnityEngine_Shader* shader;  // 0x20
-    ::pha::game::VolumetricFogAndMist2_VolumetricFogRenderFeature_VolumetricFogRenderPass* fogRenderPass;  // 0x28
-    ::pha::game::VolumetricFogAndMist2_VolumetricFogRenderFeature_BlurRenderPass* blurRenderPass;  // 0x30
-    int32_t renderPassEvent;  // 0x38
-    ::pha::unity::LayerMask cameraLayerMask;  // 0x3c
-    bool ignoreReflectionProbes;  // 0x40
-    uint8_t _tail_0x41[0x7];
+#pragma pack(push, 1)
+struct VolumetricFogAndMist2_VolumetricFogRenderFeature : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
+    Il2CppObject* blurShader;  // 0x20
+    ::pha::game::VolumetricFogRenderFeature_VolumetricFogRenderPass* fogRenderPass;  // 0x28
+    ::pha::game::VolumetricFogRenderFeature_VolumetricFogRenderPass* fogRenderBackTranspPass;  // 0x30
+    ::pha::game::VolumetricFogRenderFeature_BlurRenderPass* blurRenderPass;  // 0x38
+    ::pha::game::VolumetricFogRenderFeature_BlurRenderPass* blurRenderBackTranspPass;  // 0x40
+    Il2CppObject* renderPassEvent;  // 0x48
+    int32_t renderPassEventOrder() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
+    Il2CppObject* fogLayerMask;  // 0x50
+    Il2CppObject* cameraLayerMask() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x54, sizeof(value)); return value; }
+    bool ignoreReflectionProbes;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VolumetricFogAndMist2.VolumetricFogRenderFeature");
+        return klass;
+    }
+    static int32_t GetScaledSize(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScaledSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void EnsureFogVolumeRenderingLayerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureFogVolumeRenderingLayerMask", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddRenderPasses(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRenderPasses", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t _tail_0x59[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VolumetricFogAndMist2_VolumetricFogRenderFeature) == 0x48, "sizeof(VolumetricFogAndMist2_VolumetricFogRenderFeature)");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogRenderFeature, blurShader) == 0x20, "VolumetricFogAndMist2_VolumetricFogRenderFeature.blurShader");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogRenderFeature, fogRenderPass) == 0x28, "VolumetricFogAndMist2_VolumetricFogRenderFeature.fogRenderPass");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogRenderFeature, fogRenderBackTranspPass) == 0x30, "VolumetricFogAndMist2_VolumetricFogRenderFeature.fogRenderBackTranspPass");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogRenderFeature, blurRenderPass) == 0x38, "VolumetricFogAndMist2_VolumetricFogRenderFeature.blurRenderPass");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogRenderFeature, blurRenderBackTranspPass) == 0x40, "VolumetricFogAndMist2_VolumetricFogRenderFeature.blurRenderBackTranspPass");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogRenderFeature, renderPassEvent) == 0x48, "VolumetricFogAndMist2_VolumetricFogRenderFeature.renderPassEvent");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogRenderFeature, fogLayerMask) == 0x50, "VolumetricFogAndMist2_VolumetricFogRenderFeature.fogLayerMask");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogRenderFeature, ignoreReflectionProbes) == 0x58, "VolumetricFogAndMist2_VolumetricFogRenderFeature.ignoreReflectionProbes");
 
 }  // namespace pha::game

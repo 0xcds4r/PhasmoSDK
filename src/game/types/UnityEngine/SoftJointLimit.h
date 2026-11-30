@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_SoftJointLimit : ::pha::il2cpp::Il2CppObject {
-    float m_Limit;  // 0x10
-    float m_Bounciness;  // 0x14
-    float m_ContactDistance;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_SoftJointLimit {
+    float m_Limit;  // 0x0
+    float m_Bounciness;  // 0x4
+    float m_ContactDistance;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SoftJointLimit");
+        return klass;
+    }
+    float get_limit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_limit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_limit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_limit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_contactDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contactDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_contactDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_contactDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SoftJointLimit) == 0x20, "sizeof(UnityEngine_SoftJointLimit)");
+static_assert(offsetof(UnityEngine_SoftJointLimit, m_Limit) == 0x0, "UnityEngine_SoftJointLimit.m_Limit");
+static_assert(offsetof(UnityEngine_SoftJointLimit, m_Bounciness) == 0x4, "UnityEngine_SoftJointLimit.m_Bounciness");
+static_assert(offsetof(UnityEngine_SoftJointLimit, m_ContactDistance) == 0x8, "UnityEngine_SoftJointLimit.m_ContactDistance");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/VLB/DynamicOcclusionAbstractBase.h"
-#include "game/types/VLB/DynamicOcclusionRaycasting/HitResult.h"
 
 namespace pha::game {
 
@@ -30,24 +30,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VLB_DynamicOcclusionRaycasting : ::pha::game::VLB_DynamicOcclusionAbstractBase {
-    int32_t dimensions;  // 0x70
-    ::pha::unity::LayerMask layerMask;  // 0x74
+#pragma pack(push, 1)
+struct VLB_DynamicOcclusionRaycasting : ::pha::game::VLB_DynamicOcclusionAbstractBase {
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* layerMask() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x74, sizeof(value)); return value; }
     bool considerTriggers;  // 0x78
     uint8_t _pad_0x79[0x3];
-    float minOccluderArea;  // 0x7c
-    float minSurfaceRatio;  // 0x80
-    float maxSurfaceDot;  // 0x84
-    int32_t planeAlignment;  // 0x88
-    float planeOffset;  // 0x8c
-    float fadeDistanceToSurface;  // 0x90
+    float field_7c;  // 0x7c
+    float field_80;  // 0x80
+    float field_84;  // 0x84
+    Il2CppObject* field_88;  // 0x88
+    float field_8c() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8c, sizeof(value)); return value; }
+    float fadeDistanceToPlane;  // 0x90
     uint8_t _pad_0x94[0x4];
-    ::pha::game::VLB_DynamicOcclusionRaycasting_HitResult m_CurrentHit;  // 0x98
-    float m_RangeMultiplier;  // 0xc8
-    ::pha::unity::Plane _planeEquationWS_k__BackingField;  // 0xcc
+    Il2CppObject* field_98;  // 0x98
+    uint8_t _pad_0xa0[0x28];
+    float field_c8;  // 0xc8
+    Il2CppObject* field_cc;  // 0xcc
+    uint8_t _pad_0xd4[0x8];
     uint32_t m_PrevNonSubHitDirectionId;  // 0xdc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.DynamicOcclusionRaycasting");
+        return klass;
+    }
+    Il2CppObject* get_planeEquationWS() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_planeEquationWS", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_fadeDistanceToPlane() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fadeDistanceToPlane", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppString* GetShaderKeyword() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShaderKeyword", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_fadeDistanceToPlane(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fadeDistanceToPlane", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsColliderHiddenByDynamicOccluder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsColliderHiddenByDynamicOccluder", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_DynamicOcclusionRaycasting) == 0xe0, "sizeof(VLB_DynamicOcclusionRaycasting)");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_70) == 0x70, "VLB_DynamicOcclusionRaycasting.field_70");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, considerTriggers) == 0x78, "VLB_DynamicOcclusionRaycasting.considerTriggers");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_7c) == 0x7c, "VLB_DynamicOcclusionRaycasting.field_7c");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_80) == 0x80, "VLB_DynamicOcclusionRaycasting.field_80");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_84) == 0x84, "VLB_DynamicOcclusionRaycasting.field_84");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_88) == 0x88, "VLB_DynamicOcclusionRaycasting.field_88");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, fadeDistanceToPlane) == 0x90, "VLB_DynamicOcclusionRaycasting.fadeDistanceToPlane");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_98) == 0x98, "VLB_DynamicOcclusionRaycasting.field_98");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_c8) == 0xc8, "VLB_DynamicOcclusionRaycasting.field_c8");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_cc) == 0xcc, "VLB_DynamicOcclusionRaycasting.field_cc");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, m_PrevNonSubHitDirectionId) == 0xdc, "VLB_DynamicOcclusionRaycasting.m_PrevNonSubHitDirectionId");
 
 }  // namespace pha::game

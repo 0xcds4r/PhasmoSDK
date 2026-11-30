@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DeadPlayer;
+struct Network_PlayerSpot;
 
-struct alignas(8) DeadPlayer__EnableRagdoll_d__7 : ::pha::il2cpp::Il2CppObject {
-    int32_t __1__state;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppObject* __2__current;  // 0x18
-    ::pha::game::DeadPlayer* __4__this;  // 0x20
+#pragma pack(push, 1)
+struct DeadPlayer__EnableRagdoll_d__7 : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    ::pha::game::Network_PlayerSpot* p;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DeadPlayer._EnableRagdoll_d__7");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DeadPlayer__EnableRagdoll_d__7) == 0x28, "sizeof(DeadPlayer__EnableRagdoll_d__7)");
+static_assert(offsetof(DeadPlayer__EnableRagdoll_d__7, p) == 0x18, "DeadPlayer__EnableRagdoll_d__7.p");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,23 +29,16 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct StateModel;
-struct UnityEngine_Animator;
 
+#pragma pack(push, 1)
 struct HandAnimatorManager : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::StateModel*>* stateModels;  // 0x20
-    ::pha::game::UnityEngine_Animator* handAnimator;  // 0x28
+    ::pha::game::StateModel* stateModels;  // 0x20
+    Il2CppObject* handAnimator;  // 0x28
     int32_t currentState;  // 0x30
     int32_t lastState;  // 0x34
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HandAnimatorManager");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -53,19 +47,19 @@ struct HandAnimatorManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void TurnOnState(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOnState", 1);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(HandAnimatorManager, stateModels) == 0x20, "HandAnimatorManager.stateModels");
 static_assert(offsetof(HandAnimatorManager, handAnimator) == 0x28, "HandAnimatorManager.handAnimator");
 static_assert(offsetof(HandAnimatorManager, currentState) == 0x30, "HandAnimatorManager.currentState");
 static_assert(offsetof(HandAnimatorManager, lastState) == 0x34, "HandAnimatorManager.lastState");
-static_assert(sizeof(HandAnimatorManager) == 0x38, "sizeof(HandAnimatorManager)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-
-struct alignas(8) RootMotion_BakerTransform : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Transform* transform;  // 0x10
-    ::pha::game::UnityEngine_AnimationCurve* posX;  // 0x18
-    ::pha::game::UnityEngine_AnimationCurve* posY;  // 0x20
-    ::pha::game::UnityEngine_AnimationCurve* posZ;  // 0x28
-    ::pha::game::UnityEngine_AnimationCurve* rotX;  // 0x30
-    ::pha::game::UnityEngine_AnimationCurve* rotY;  // 0x38
-    ::pha::game::UnityEngine_AnimationCurve* rotZ;  // 0x40
-    ::pha::game::UnityEngine_AnimationCurve* rotW;  // 0x48
-    ::pha::il2cpp::Il2CppString* relativePath;  // 0x50
+#pragma pack(push, 1)
+struct RootMotion_BakerTransform : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* transform;  // 0x10
+    Il2CppObject* posX;  // 0x18
+    Il2CppObject* posY;  // 0x20
+    Il2CppObject* posZ;  // 0x28
+    Il2CppObject* rotX;  // 0x30
+    Il2CppObject* rotY;  // 0x38
+    Il2CppObject* rotZ;  // 0x40
+    Il2CppObject* rotW;  // 0x48
+    Il2CppString* relativePath;  // 0x50
     bool recordPosition;  // 0x58
     uint8_t _pad_0x59[0x3];
-    ::pha::unity::Vector3 relativePosition;  // 0x5c
+    Il2CppObject* relativePosition;  // 0x5c
+    uint8_t _pad_0x64[0x4];
     bool isRootNode;  // 0x68
     uint8_t _pad_0x69[0x3];
-    ::pha::unity::Quaternion relativeRotation;  // 0x6c
-    uint8_t _tail_0x7c[0x4];
+    Il2CppObject* relativeRotation;  // 0x6c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.BakerTransform");
+        return klass;
+    }
+    void SetRelativeSpace(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRelativeSpace", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetCurves(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurves", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddRootMotionCurves(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRootMotionCurves", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReduceKeyframes(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReduceKeyframes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetKeyframes(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKeyframes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddLoopFrame(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLoopFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x74[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_BakerTransform) == 0x80, "sizeof(RootMotion_BakerTransform)");
+static_assert(offsetof(RootMotion_BakerTransform, transform) == 0x10, "RootMotion_BakerTransform.transform");
+static_assert(offsetof(RootMotion_BakerTransform, posX) == 0x18, "RootMotion_BakerTransform.posX");
+static_assert(offsetof(RootMotion_BakerTransform, posY) == 0x20, "RootMotion_BakerTransform.posY");
+static_assert(offsetof(RootMotion_BakerTransform, posZ) == 0x28, "RootMotion_BakerTransform.posZ");
+static_assert(offsetof(RootMotion_BakerTransform, rotX) == 0x30, "RootMotion_BakerTransform.rotX");
+static_assert(offsetof(RootMotion_BakerTransform, rotY) == 0x38, "RootMotion_BakerTransform.rotY");
+static_assert(offsetof(RootMotion_BakerTransform, rotZ) == 0x40, "RootMotion_BakerTransform.rotZ");
+static_assert(offsetof(RootMotion_BakerTransform, rotW) == 0x48, "RootMotion_BakerTransform.rotW");
+static_assert(offsetof(RootMotion_BakerTransform, relativePath) == 0x50, "RootMotion_BakerTransform.relativePath");
+static_assert(offsetof(RootMotion_BakerTransform, recordPosition) == 0x58, "RootMotion_BakerTransform.recordPosition");
+static_assert(offsetof(RootMotion_BakerTransform, relativePosition) == 0x5c, "RootMotion_BakerTransform.relativePosition");
+static_assert(offsetof(RootMotion_BakerTransform, isRootNode) == 0x68, "RootMotion_BakerTransform.isRootNode");
+static_assert(offsetof(RootMotion_BakerTransform, relativeRotation) == 0x6c, "RootMotion_BakerTransform.relativeRotation");
 
 }  // namespace pha::game

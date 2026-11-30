@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityStandardAssets_Effects_ExplosionFireAndDebris : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::Transform*>* debrisPrefabs;  // 0x20
-    ::pha::unity::Transform* firePrefab;  // 0x28
+#pragma pack(push, 1)
+struct UnityStandardAssets_Effects_ExplosionFireAndDebris : ::pha::unity::MonoBehaviour {
+    Il2CppObject* debrisPrefabs;  // 0x20
+    Il2CppObject* firePrefab;  // 0x28
     int32_t numDebrisPieces;  // 0x30
     int32_t numFires;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Effects.ExplosionFireAndDebris");
+        return klass;
+    }
+    Il2CppObject* Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Effects_ExplosionFireAndDebris) == 0x38, "sizeof(UnityStandardAssets_Effects_ExplosionFireAndDebris)");
+static_assert(offsetof(UnityStandardAssets_Effects_ExplosionFireAndDebris, debrisPrefabs) == 0x20, "UnityStandardAssets_Effects_ExplosionFireAndDebris.debrisPrefabs");
+static_assert(offsetof(UnityStandardAssets_Effects_ExplosionFireAndDebris, firePrefab) == 0x28, "UnityStandardAssets_Effects_ExplosionFireAndDebris.firePrefab");
+static_assert(offsetof(UnityStandardAssets_Effects_ExplosionFireAndDebris, numDebrisPieces) == 0x30, "UnityStandardAssets_Effects_ExplosionFireAndDebris.numDebrisPieces");
+static_assert(offsetof(UnityStandardAssets_Effects_ExplosionFireAndDebris, numFires) == 0x34, "UnityStandardAssets_Effects_ExplosionFireAndDebris.numFires");
 
 }  // namespace pha::game

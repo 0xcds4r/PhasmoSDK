@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/DataError/ColumnError.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,15 +30,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataError_ColumnError;
-
-struct alignas(8) System_Data_DataError : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _rowError;  // 0x10
+#pragma pack(push, 1)
+struct System_Data_DataError : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _rowError;  // 0x10
     int32_t _count;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    Il2CppArray<::pha::game::System_Data_DataError_ColumnError*>* _errorList;  // 0x20
+    ::pha::game::DataError_ColumnError _errorList;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataError");
+        return klass;
+    }
+    Il2CppString* get_Text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetColumnError(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetColumnError", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* GetColumnError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColumnError", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void Clear(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetColumnsInError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColumnsInError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t IndexOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataError) == 0x28, "sizeof(System_Data_DataError)");
+static_assert(offsetof(System_Data_DataError, _rowError) == 0x10, "System_Data_DataError._rowError");
+static_assert(offsetof(System_Data_DataError, _count) == 0x18, "System_Data_DataError._count");
+static_assert(offsetof(System_Data_DataError, _errorList) == 0x20, "System_Data_DataError._errorList");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,36 +32,38 @@ using il2cpp::Il2CppString;
 
 struct JournalController;
 struct Network_PlayerSpot;
-struct Photon_Realtime_Player;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
-struct UnityEngine_UI_Toggle;
-struct UnityEngine_UI_XRSlider;
 struct UpdatePlayerColor;
 
+#pragma pack(push, 1)
 struct MultiplayerProfile : ::pha::game::ProfileCard {
-    ::pha::unity::GameObject* hostIcon;  // 0xe0
-    ::pha::unity::GameObject* readyObject;  // 0xe8
-    ::pha::game::UnityEngine_UI_XRSlider* volumeSlider;  // 0xf0
-    ::pha::game::TMPro_TextMeshProUGUI* volumeValue;  // 0xf8
-    ::pha::game::UnityEngine_UI_Button* kickPlayerButton;  // 0x100
-    ::pha::game::UnityEngine_UI_Button* reportPlayerButton;  // 0x108
-    ::pha::game::UnityEngine_UI_Button* blockPlayerButton;  // 0x110
-    ::pha::game::UnityEngine_UI_Button* profilePlayerButton;  // 0x118
-    ::pha::game::UnityEngine_UI_Image* blockPlayerImage;  // 0x120
-    ::pha::game::UnityEngine_UI_Image* reportWarningImage;  // 0x128
-    ::pha::game::UnityEngine_UI_Button* changeCharacterButton;  // 0x130
-    ::pha::game::UnityEngine_UI_Toggle* mutePlayerToggle;  // 0x138
-    ::pha::unity::GameObject* speakerIcon;  // 0x140
-    ::pha::game::UpdatePlayerColor* playerColor;  // 0x148
-    ::pha::game::JournalController* journal;  // 0x150
-    ::pha::game::UnityEngine_UI_Image* platformImage;  // 0x158
-    ::pha::unity::GameObject* platformImageObject;  // 0x160
-    bool waitForInfoProcess;  // 0x168
+    Il2CppObject* hostIcon;  // 0xb8
+    Il2CppObject* readyObject;  // 0xc0
+    Il2CppObject* volumeSlider;  // 0xc8
+    Il2CppObject* volumeValue;  // 0xd0
+    Il2CppObject* kickPlayerButton;  // 0xd8
+    Il2CppObject* reportPlayerButton;  // 0xe0
+    Il2CppObject* blockPlayerButton;  // 0xe8
+    Il2CppObject* profilePlayerButton;  // 0xf0
+    Il2CppObject* blockPlayerImage;  // 0xf8
+    Il2CppObject* reportWarningImage;  // 0x100
+    Il2CppObject* mutePlayerToggle;  // 0x108
+    Il2CppObject* speakerIcon;  // 0x110
+    ::pha::game::UpdatePlayerColor* playerColor;  // 0x118
+    ::pha::game::JournalController* journal;  // 0x120
+    Il2CppObject* platformImage;  // 0x128
+    Il2CppObject* platformImageObject;  // 0x130
+    float field_138;  // 0x138
+    bool waitForInfoProcess;  // 0x13c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MultiplayerProfile");
         return klass;
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
@@ -69,8 +72,71 @@ struct MultiplayerProfile : ::pha::game::ProfileCard {
         }
         method.Invoke<void>(this);
     }
+    void ChangeCharacterNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeCharacterNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OpenPlayerPage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenPlayerPage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetRoleNetworked(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRoleNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnSliderValueChanged(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSliderValueChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPrestigeNetworked(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestigeNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AssignPlayer(::pha::game::Network_PlayerSpot* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignPlayer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetThemeNetworked(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetThemeNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
@@ -83,47 +149,12 @@ struct MultiplayerProfile : ::pha::game::ProfileCard {
         }
         method.Invoke<void>(this);
     }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+    void UnassignPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnassignPlayer", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PlayerSpawned(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayerSpawned", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetInitialGamePlayerVolumeDelay(::pha::game::Network_PlayerSpot* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetInitialGamePlayerVolumeDelay", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnMutePlayerToggled(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnMutePlayerToggled", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnSliderValueChanged(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSliderValueChanged", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void SetReady(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetReady", 1);
@@ -132,125 +163,27 @@ struct MultiplayerProfile : ::pha::game::ProfileCard {
         }
         method.Invoke<void>(this, a0);
     }
-    void UpdateUI(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUI", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UpdateVolumeUI(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateVolumeUI", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AssignPlayer(::pha::game::Network_PlayerSpot* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AssignPlayer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UpdateUIReportButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUIReportButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateUIBlockedPlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUIBlockedPlayer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnassignPlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnassignPlayer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ChangeCharacterNetworked(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeCharacterNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetPrestigeNetworked(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestigeNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetThemeNetworked(int32_t a0, bool a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetThemeNetworked", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void SetRoleNetworked(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetRoleNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppObject* WaitForPlayerInformation() {
-        static const il2cpp::Method method = StaticClass().GetMethod("WaitForPlayerInformation", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void OnBlockButtonPressed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnBlockButtonPressed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnKickPlayerPressed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnKickPlayerPressed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OpenPlayerPage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenPlayerPage", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    uint8_t _tail_0x169[0x7];
+    uint8_t _tail_0x13d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(MultiplayerProfile, hostIcon) == 0xe0, "MultiplayerProfile.hostIcon");
-static_assert(offsetof(MultiplayerProfile, readyObject) == 0xe8, "MultiplayerProfile.readyObject");
-static_assert(offsetof(MultiplayerProfile, volumeSlider) == 0xf0, "MultiplayerProfile.volumeSlider");
-static_assert(offsetof(MultiplayerProfile, volumeValue) == 0xf8, "MultiplayerProfile.volumeValue");
-static_assert(offsetof(MultiplayerProfile, kickPlayerButton) == 0x100, "MultiplayerProfile.kickPlayerButton");
-static_assert(offsetof(MultiplayerProfile, reportPlayerButton) == 0x108, "MultiplayerProfile.reportPlayerButton");
-static_assert(offsetof(MultiplayerProfile, blockPlayerButton) == 0x110, "MultiplayerProfile.blockPlayerButton");
-static_assert(offsetof(MultiplayerProfile, profilePlayerButton) == 0x118, "MultiplayerProfile.profilePlayerButton");
-static_assert(offsetof(MultiplayerProfile, blockPlayerImage) == 0x120, "MultiplayerProfile.blockPlayerImage");
-static_assert(offsetof(MultiplayerProfile, reportWarningImage) == 0x128, "MultiplayerProfile.reportWarningImage");
-static_assert(offsetof(MultiplayerProfile, changeCharacterButton) == 0x130, "MultiplayerProfile.changeCharacterButton");
-static_assert(offsetof(MultiplayerProfile, mutePlayerToggle) == 0x138, "MultiplayerProfile.mutePlayerToggle");
-static_assert(offsetof(MultiplayerProfile, speakerIcon) == 0x140, "MultiplayerProfile.speakerIcon");
-static_assert(offsetof(MultiplayerProfile, playerColor) == 0x148, "MultiplayerProfile.playerColor");
-static_assert(offsetof(MultiplayerProfile, journal) == 0x150, "MultiplayerProfile.journal");
-static_assert(offsetof(MultiplayerProfile, platformImage) == 0x158, "MultiplayerProfile.platformImage");
-static_assert(offsetof(MultiplayerProfile, platformImageObject) == 0x160, "MultiplayerProfile.platformImageObject");
-static_assert(offsetof(MultiplayerProfile, waitForInfoProcess) == 0x168, "MultiplayerProfile.waitForInfoProcess");
-static_assert(sizeof(MultiplayerProfile) == 0x170, "sizeof(MultiplayerProfile)");
+static_assert(offsetof(MultiplayerProfile, hostIcon) == 0xb8, "MultiplayerProfile.hostIcon");
+static_assert(offsetof(MultiplayerProfile, readyObject) == 0xc0, "MultiplayerProfile.readyObject");
+static_assert(offsetof(MultiplayerProfile, volumeSlider) == 0xc8, "MultiplayerProfile.volumeSlider");
+static_assert(offsetof(MultiplayerProfile, volumeValue) == 0xd0, "MultiplayerProfile.volumeValue");
+static_assert(offsetof(MultiplayerProfile, kickPlayerButton) == 0xd8, "MultiplayerProfile.kickPlayerButton");
+static_assert(offsetof(MultiplayerProfile, reportPlayerButton) == 0xe0, "MultiplayerProfile.reportPlayerButton");
+static_assert(offsetof(MultiplayerProfile, blockPlayerButton) == 0xe8, "MultiplayerProfile.blockPlayerButton");
+static_assert(offsetof(MultiplayerProfile, profilePlayerButton) == 0xf0, "MultiplayerProfile.profilePlayerButton");
+static_assert(offsetof(MultiplayerProfile, blockPlayerImage) == 0xf8, "MultiplayerProfile.blockPlayerImage");
+static_assert(offsetof(MultiplayerProfile, reportWarningImage) == 0x100, "MultiplayerProfile.reportWarningImage");
+static_assert(offsetof(MultiplayerProfile, mutePlayerToggle) == 0x108, "MultiplayerProfile.mutePlayerToggle");
+static_assert(offsetof(MultiplayerProfile, speakerIcon) == 0x110, "MultiplayerProfile.speakerIcon");
+static_assert(offsetof(MultiplayerProfile, playerColor) == 0x118, "MultiplayerProfile.playerColor");
+static_assert(offsetof(MultiplayerProfile, journal) == 0x120, "MultiplayerProfile.journal");
+static_assert(offsetof(MultiplayerProfile, platformImage) == 0x128, "MultiplayerProfile.platformImage");
+static_assert(offsetof(MultiplayerProfile, platformImageObject) == 0x130, "MultiplayerProfile.platformImageObject");
+static_assert(offsetof(MultiplayerProfile, field_138) == 0x138, "MultiplayerProfile.field_138");
+static_assert(offsetof(MultiplayerProfile, waitForInfoProcess) == 0x13c, "MultiplayerProfile.waitForInfoProcess");
 
 }  // namespace pha::game

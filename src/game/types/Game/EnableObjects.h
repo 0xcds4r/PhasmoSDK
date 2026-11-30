@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_PhotonView;
-
+#pragma pack(push, 1)
 struct EnableObjects : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::GameObject*>* objectsToEnable;  // 0x20
+    Il2CppObject* objectsToEnable;  // 0x20
     bool randomised;  // 0x28
     bool syncInMultiplayer;  // 0x29
-    uint8_t _pad_0x2a[0x6];
-    ::pha::game::Photon_Pun_PhotonView* photonView;  // 0x30
-    float minObjectsToEnable;  // 0x38
-    float maxObjectsToEnable;  // 0x3c
+    bool disableOnStart;  // 0x2a
+    uint8_t _pad_0x2b[0x5];
+    Il2CppObject* photonView;  // 0x30
+    float field_38;  // 0x38
+    float field_3c;  // 0x3c
+    bool field_40;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EnableObjects");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void EnableSelection() {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnableSelection", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void SyncObjects(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SyncObjects", 1);
@@ -62,14 +50,38 @@ struct EnableObjects : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void EnableSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableSelection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EnableObjects, objectsToEnable) == 0x20, "EnableObjects.objectsToEnable");
 static_assert(offsetof(EnableObjects, randomised) == 0x28, "EnableObjects.randomised");
 static_assert(offsetof(EnableObjects, syncInMultiplayer) == 0x29, "EnableObjects.syncInMultiplayer");
+static_assert(offsetof(EnableObjects, disableOnStart) == 0x2a, "EnableObjects.disableOnStart");
 static_assert(offsetof(EnableObjects, photonView) == 0x30, "EnableObjects.photonView");
-static_assert(offsetof(EnableObjects, minObjectsToEnable) == 0x38, "EnableObjects.minObjectsToEnable");
-static_assert(offsetof(EnableObjects, maxObjectsToEnable) == 0x3c, "EnableObjects.maxObjectsToEnable");
-static_assert(sizeof(EnableObjects) == 0x40, "sizeof(EnableObjects)");
+static_assert(offsetof(EnableObjects, field_38) == 0x38, "EnableObjects.field_38");
+static_assert(offsetof(EnableObjects, field_3c) == 0x3c, "EnableObjects.field_3c");
+static_assert(offsetof(EnableObjects, field_40) == 0x40, "EnableObjects.field_40");
 
 }  // namespace pha::game

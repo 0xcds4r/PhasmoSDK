@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/UI/TouchModel/ImplementationData.h"
+#include "game/types/TouchModel/ImplementationData.h"
 
 namespace pha::game {
 
@@ -29,17 +30,126 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_XR_Interaction_Toolkit_UI_TouchModel {
-    int32_t _pointerId_k__BackingField;  // 0x0
-    int32_t _selectDelta_k__BackingField;  // 0x4
-    bool _changedThisFrame_k__BackingField;  // 0x8
-    uint8_t _pad_0x9[0x3];
-    ::pha::unity::Vector2 _deltaPosition_k__BackingField;  // 0xc
-    int32_t m_SelectPhase;  // 0x14
-    ::pha::unity::Vector2 m_Position;  // 0x18
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_TouchModel_ImplementationData m_ImplementationData;  // 0x20
+    uint8_t _pad_0x0[0x14];
+    Il2CppObject* m_SelectPhase;  // 0x14
+    Il2CppObject* m_Position() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    uint8_t _pad_0x1c[0x4];
+    ::pha::game::TouchModel_ImplementationData m_ImplementationData;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.TouchModel");
+        return klass;
+    }
+    int32_t get_pointerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_selectPhase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectPhase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectPhase(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectPhase", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectDelta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_changedThisFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_changedThisFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_changedThisFrame(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_changedThisFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deltaPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deltaPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deltaPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFrameFinished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFrameFinished", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CopyTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_TouchModel) == 0xa8, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_TouchModel)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TouchModel, m_SelectPhase) == 0x14, "UnityEngine_XR_Interaction_Toolkit_UI_TouchModel.m_SelectPhase");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TouchModel, m_ImplementationData) == 0x20, "UnityEngine_XR_Interaction_Toolkit_UI_TouchModel.m_ImplementationData");
 
 }  // namespace pha::game

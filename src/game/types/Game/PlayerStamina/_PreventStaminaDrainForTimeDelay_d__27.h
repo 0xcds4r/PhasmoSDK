@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct PlayerStamina;
-
-struct alignas(8) PlayerStamina__PreventStaminaDrainForTimeDelay_d__27 : ::pha::il2cpp::Il2CppObject {
-    int32_t __1__state;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppObject* __2__current;  // 0x18
-    ::pha::game::PlayerStamina* __4__this;  // 0x20
+#pragma pack(push, 1)
+struct PlayerStamina__PreventStaminaDrainForTimeDelay_d__27 : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x18];
     float time;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PlayerStamina._PreventStaminaDrainForTimeDelay_d__27");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(PlayerStamina__PreventStaminaDrainForTimeDelay_d__27) == 0x30, "sizeof(PlayerStamina__PreventStaminaDrainForTimeDelay_d__27)");
+static_assert(offsetof(PlayerStamina__PreventStaminaDrainForTimeDelay_d__27, time) == 0x28, "PlayerStamina__PreventStaminaDrainForTimeDelay_d__27.time");
 
 }  // namespace pha::game

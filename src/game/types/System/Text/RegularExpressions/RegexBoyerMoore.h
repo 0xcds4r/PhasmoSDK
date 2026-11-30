@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_CultureInfo;
-
-struct alignas(8) System_Text_RegularExpressions_RegexBoyerMoore : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<int32_t>* Positive;  // 0x10
-    Il2CppArray<int32_t>* NegativeASCII;  // 0x18
-    Il2CppArray<Il2CppArray<int32_t>>* NegativeUnicode;  // 0x20
-    ::pha::il2cpp::Il2CppString* Pattern;  // 0x28
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_RegexBoyerMoore : ::pha::il2cpp::Il2CppObject {
+    int32_t Positive;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    int32_t NegativeASCII;  // 0x18
+    uint8_t _pad_0x1c[0x4];
+    int32_t NegativeUnicode;  // 0x20
+    uint8_t _pad_0x24[0x4];
+    Il2CppString* Pattern;  // 0x28
     int32_t LowASCII;  // 0x30
     int32_t HighASCII;  // 0x34
     bool RightToLeft;  // 0x38
     bool CaseInsensitive;  // 0x39
     uint8_t _pad_0x3a[0x6];
-    ::pha::game::System_Globalization_CultureInfo* _culture;  // 0x40
+    Il2CppObject* _culture;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexBoyerMoore");
+        return klass;
+    }
+    bool MatchPattern(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchPattern", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsMatch(Il2CppString* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMatch", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    int32_t Scan(Il2CppString* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Scan", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexBoyerMoore) == 0x48, "sizeof(System_Text_RegularExpressions_RegexBoyerMoore)");
+static_assert(offsetof(System_Text_RegularExpressions_RegexBoyerMoore, Positive) == 0x10, "System_Text_RegularExpressions_RegexBoyerMoore.Positive");
+static_assert(offsetof(System_Text_RegularExpressions_RegexBoyerMoore, NegativeASCII) == 0x18, "System_Text_RegularExpressions_RegexBoyerMoore.NegativeASCII");
+static_assert(offsetof(System_Text_RegularExpressions_RegexBoyerMoore, NegativeUnicode) == 0x20, "System_Text_RegularExpressions_RegexBoyerMoore.NegativeUnicode");
+static_assert(offsetof(System_Text_RegularExpressions_RegexBoyerMoore, Pattern) == 0x28, "System_Text_RegularExpressions_RegexBoyerMoore.Pattern");
+static_assert(offsetof(System_Text_RegularExpressions_RegexBoyerMoore, LowASCII) == 0x30, "System_Text_RegularExpressions_RegexBoyerMoore.LowASCII");
+static_assert(offsetof(System_Text_RegularExpressions_RegexBoyerMoore, HighASCII) == 0x34, "System_Text_RegularExpressions_RegexBoyerMoore.HighASCII");
+static_assert(offsetof(System_Text_RegularExpressions_RegexBoyerMoore, RightToLeft) == 0x38, "System_Text_RegularExpressions_RegexBoyerMoore.RightToLeft");
+static_assert(offsetof(System_Text_RegularExpressions_RegexBoyerMoore, CaseInsensitive) == 0x39, "System_Text_RegularExpressions_RegexBoyerMoore.CaseInsensitive");
+static_assert(offsetof(System_Text_RegularExpressions_RegexBoyerMoore, _culture) == 0x40, "System_Text_RegularExpressions_RegexBoyerMoore._culture");
 
 }  // namespace pha::game

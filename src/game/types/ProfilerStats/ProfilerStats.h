@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Profiling/ProfilerMarker.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,58 +28,205 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ProfilerStats_DeltaTimeRecorder;
-struct ProfilerStats_Display_StatsDisplay;
-struct ProfilerStats_ProfilerStatsSettings;
-struct ProfilerStats_ProfilerStats_SerializationStartedCallback;
-struct ProfilerStats_ProfilerStats_SerializationStoppedCallback;
-struct ProfilerStats_ProfilerStats_StateChangedCallback;
-struct ProfilerStats_Serialization_IStatsSerializer;
-struct ProfilerStats_StateRecorder;
-struct ProfilerStats_TimeSinceStartupRecorder;
-struct ProfilerStats_TransformData;
-struct System_Collections_Generic_List_IRecorder_;
-struct System_Collections_Generic_List_IStatsRecorder_;
-struct System_Collections_Generic_List_StatInfo_;
-struct System_Collections_Generic_List_TransformDataRecorder_;
-struct System_Collections_IEnumerator;
-struct UnityEngine_WaitForSeconds;
+struct ProfilerStats_SerializationStartedCallback;
+struct ProfilerStats_SerializationStoppedCallback;
+struct ProfilerStats_StateChangedCallback;
 
-struct alignas(8) ProfilerStats_ProfilerStats : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::ProfilerStats_TransformData*>* objectTransforms;  // 0x20
-    ::pha::game::ProfilerStats_ProfilerStatsSettings* profilerStatsSettings;  // 0x28
+#pragma pack(push, 1)
+struct ProfilerStats_ProfilerStats : ::pha::unity::MonoBehaviour {
+    Il2CppObject* objectTransforms;  // 0x20
+    Il2CppObject* profilerStatsSettings;  // 0x28
     bool _needFrameTimingManager;  // 0x30
     bool _recordersInitialized;  // 0x31
     uint8_t _pad_0x32[0x6];
-    ::pha::game::ProfilerStats_StateRecorder* _stateRecorder;  // 0x38
-    ::pha::game::ProfilerStats_TimeSinceStartupRecorder* _timeSinceStartupRecorder;  // 0x40
-    ::pha::game::ProfilerStats_DeltaTimeRecorder* _deltaTimeRecorder;  // 0x48
-    ::pha::game::System_Collections_Generic_List_TransformDataRecorder_* _transformRecorders;  // 0x50
-    ::pha::game::System_Collections_Generic_List_IStatsRecorder_* _statsRecorders;  // 0x58
-    ::pha::game::System_Collections_Generic_List_StatInfo_* _skippedStats;  // 0x60
-    ::pha::game::System_Collections_Generic_List_IRecorder_* _activeRecorders;  // 0x68
+    Il2CppObject* _stateRecorder;  // 0x38
+    Il2CppObject* _timeSinceStartupRecorder;  // 0x40
+    Il2CppObject* _deltaTimeRecorder;  // 0x48
+    Il2CppObject* _transformRecorders;  // 0x50
+    Il2CppObject* _statsRecorders;  // 0x58
+    Il2CppObject* _skippedStats;  // 0x60
+    Il2CppObject* _activeRecorders;  // 0x68
     int32_t _frameCaptureCounter;  // 0x70
     int32_t _frameBufferCounter;  // 0x74
-    ::pha::game::ProfilerStats_Display_StatsDisplay* _statsDisplay;  // 0x78
+    Il2CppObject* _statsDisplay;  // 0x78
     bool _isDisplaying;  // 0x80
     uint8_t _pad_0x81[0x7];
-    ::pha::game::ProfilerStats_Serialization_IStatsSerializer* _statsSerializer;  // 0x88
+    Il2CppObject* _statsSerializer;  // 0x88
     bool _isSerializing;  // 0x90
     uint8_t _pad_0x91[0x7];
-    ::pha::game::System_Collections_IEnumerator* _serializationTimerCoroutine;  // 0x98
-    ::pha::game::UnityEngine_WaitForSeconds* _serializationTimer;  // 0xa0
-    ::pha::game::ProfilerStats_ProfilerStats_SerializationStartedCallback* OnSerializationStarted;  // 0xa8
-    ::pha::game::ProfilerStats_ProfilerStats_SerializationStoppedCallback* OnSerializationStopped;  // 0xb0
-    ::pha::game::ProfilerStats_ProfilerStats_StateChangedCallback* OnStateChanged;  // 0xb8
-    ::pha::game::Unity_Profiling_ProfilerMarker _capturePerfMarker;  // 0xc0
-    ::pha::game::Unity_Profiling_ProfilerMarker _screenUpdatePerfMarker;  // 0xc8
-    ::pha::game::Unity_Profiling_ProfilerMarker _serializationPerfMarker;  // 0xd0
-    ::pha::game::Unity_Profiling_ProfilerMarker _initialisationPerfMarker;  // 0xd8
-    ::pha::game::Unity_Profiling_ProfilerMarker _reflectionPerfMarker;  // 0xe0
+    Il2CppObject* _serializationTimerCoroutine;  // 0x98
+    Il2CppObject* _serializationTimer;  // 0xa0
+    ::pha::game::ProfilerStats_SerializationStartedCallback* OnSerializationStarted;  // 0xa8
+    ::pha::game::ProfilerStats_SerializationStoppedCallback* OnSerializationStopped;  // 0xb0
+    ::pha::game::ProfilerStats_StateChangedCallback* OnStateChanged;  // 0xb8
+    Il2CppObject* _capturePerfMarker;  // 0xc0
+    Il2CppObject* _screenUpdatePerfMarker;  // 0xc8
+    Il2CppObject* _serializationPerfMarker;  // 0xd0
+    Il2CppObject* _initialisationPerfMarker;  // 0xd8
+    Il2CppObject* _reflectionPerfMarker;  // 0xe0
     int32_t _pendingState;  // 0xe8
     int32_t _pendingStateFrame;  // 0xec
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.ProfilerStats");
+        return klass;
+    }
+    Il2CppString* get_OutputPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OutputPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartSerializing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartSerializing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopSerializing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopSerializing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartTimedSerialization(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartTimedSerialization", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StopTimedSerialization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopTimedSerialization", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SerializationTimer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializationTimer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckForPendingStateChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForPendingStateChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeRecorders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeRecorders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetRecorders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetRecorders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeStateRecorder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeStateRecorder", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool SetState(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool SetStateForOneFrame(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStateForOneFrame", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void InitializeFrameTimesRecorder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeFrameTimesRecorder", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeTransformRecorders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeTransformRecorders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeProfilerStatsRecorders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeProfilerStatsRecorders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_ProfilerStats) == 0xf0, "sizeof(ProfilerStats_ProfilerStats)");
+static_assert(offsetof(ProfilerStats_ProfilerStats, objectTransforms) == 0x20, "ProfilerStats_ProfilerStats.objectTransforms");
+static_assert(offsetof(ProfilerStats_ProfilerStats, profilerStatsSettings) == 0x28, "ProfilerStats_ProfilerStats.profilerStatsSettings");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _needFrameTimingManager) == 0x30, "ProfilerStats_ProfilerStats._needFrameTimingManager");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _recordersInitialized) == 0x31, "ProfilerStats_ProfilerStats._recordersInitialized");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _stateRecorder) == 0x38, "ProfilerStats_ProfilerStats._stateRecorder");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _timeSinceStartupRecorder) == 0x40, "ProfilerStats_ProfilerStats._timeSinceStartupRecorder");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _deltaTimeRecorder) == 0x48, "ProfilerStats_ProfilerStats._deltaTimeRecorder");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _transformRecorders) == 0x50, "ProfilerStats_ProfilerStats._transformRecorders");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _statsRecorders) == 0x58, "ProfilerStats_ProfilerStats._statsRecorders");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _skippedStats) == 0x60, "ProfilerStats_ProfilerStats._skippedStats");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _activeRecorders) == 0x68, "ProfilerStats_ProfilerStats._activeRecorders");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _frameCaptureCounter) == 0x70, "ProfilerStats_ProfilerStats._frameCaptureCounter");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _frameBufferCounter) == 0x74, "ProfilerStats_ProfilerStats._frameBufferCounter");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _statsDisplay) == 0x78, "ProfilerStats_ProfilerStats._statsDisplay");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _isDisplaying) == 0x80, "ProfilerStats_ProfilerStats._isDisplaying");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _statsSerializer) == 0x88, "ProfilerStats_ProfilerStats._statsSerializer");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _isSerializing) == 0x90, "ProfilerStats_ProfilerStats._isSerializing");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _serializationTimerCoroutine) == 0x98, "ProfilerStats_ProfilerStats._serializationTimerCoroutine");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _serializationTimer) == 0xa0, "ProfilerStats_ProfilerStats._serializationTimer");
+static_assert(offsetof(ProfilerStats_ProfilerStats, OnSerializationStarted) == 0xa8, "ProfilerStats_ProfilerStats.OnSerializationStarted");
+static_assert(offsetof(ProfilerStats_ProfilerStats, OnSerializationStopped) == 0xb0, "ProfilerStats_ProfilerStats.OnSerializationStopped");
+static_assert(offsetof(ProfilerStats_ProfilerStats, OnStateChanged) == 0xb8, "ProfilerStats_ProfilerStats.OnStateChanged");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _capturePerfMarker) == 0xc0, "ProfilerStats_ProfilerStats._capturePerfMarker");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _screenUpdatePerfMarker) == 0xc8, "ProfilerStats_ProfilerStats._screenUpdatePerfMarker");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _serializationPerfMarker) == 0xd0, "ProfilerStats_ProfilerStats._serializationPerfMarker");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _initialisationPerfMarker) == 0xd8, "ProfilerStats_ProfilerStats._initialisationPerfMarker");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _reflectionPerfMarker) == 0xe0, "ProfilerStats_ProfilerStats._reflectionPerfMarker");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _pendingState) == 0xe8, "ProfilerStats_ProfilerStats._pendingState");
+static_assert(offsetof(ProfilerStats_ProfilerStats, _pendingStateFrame) == 0xec, "ProfilerStats_ProfilerStats._pendingStateFrame");
 
 }  // namespace pha::game

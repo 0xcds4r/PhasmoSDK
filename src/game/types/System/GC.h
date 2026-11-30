@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,148 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_GC : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_GC : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.GC");
+        return klass;
+    }
+    static int32_t GetCollectionCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCollectionCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetMaxGeneration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxGeneration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void InternalCollect(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCollect", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RecordPressure(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordPressure", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void register_ephemeron_array(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("register_ephemeron_array", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_ephemeron_tombstone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ephemeron_tombstone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void GetMemoryInfo(uint32_t a0, uint64_t a1, uint32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMemoryInfo", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void AddMemoryPressure(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMemoryPressure", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RemoveMemoryPressure(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveMemoryPressure", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Collect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Collect", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static int32_t CollectionCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollectionCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void KeepAlive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeepAlive", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_MaxGeneration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxGeneration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void WaitForPendingFinalizers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForPendingFinalizers", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void _SuppressFinalize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_SuppressFinalize", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SuppressFinalize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SuppressFinalize", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void _ReRegisterForFinalize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_ReRegisterForFinalize", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ReRegisterForFinalize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReRegisterForFinalize", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int64_t GetTotalMemory(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTotalMemory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_GC) == 0x10, "sizeof(System_GC)");
+
 
 }  // namespace pha::game

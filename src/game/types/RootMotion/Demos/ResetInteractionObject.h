@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_Demos_ResetInteractionObject : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_Demos_ResetInteractionObject : ::pha::unity::MonoBehaviour {
     float resetDelay;  // 0x20
-    ::pha::unity::Vector3 defaultPosition;  // 0x24
-    ::pha::unity::Quaternion defaultRotation;  // 0x30
-    ::pha::unity::Transform* defaultParent;  // 0x40
-    ::pha::unity::Rigidbody* r;  // 0x48
+    Il2CppObject* defaultPosition;  // 0x24
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* defaultRotation;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* defaultParent;  // 0x40
+    Il2CppObject* r;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.ResetInteractionObject");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPickUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPickUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ResetObject(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_ResetInteractionObject) == 0x50, "sizeof(RootMotion_Demos_ResetInteractionObject)");
+static_assert(offsetof(RootMotion_Demos_ResetInteractionObject, resetDelay) == 0x20, "RootMotion_Demos_ResetInteractionObject.resetDelay");
+static_assert(offsetof(RootMotion_Demos_ResetInteractionObject, defaultPosition) == 0x24, "RootMotion_Demos_ResetInteractionObject.defaultPosition");
+static_assert(offsetof(RootMotion_Demos_ResetInteractionObject, defaultRotation) == 0x30, "RootMotion_Demos_ResetInteractionObject.defaultRotation");
+static_assert(offsetof(RootMotion_Demos_ResetInteractionObject, defaultParent) == 0x40, "RootMotion_Demos_ResetInteractionObject.defaultParent");
+static_assert(offsetof(RootMotion_Demos_ResetInteractionObject, r) == 0x48, "RootMotion_Demos_ResetInteractionObject.r");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) Unity_Services_CloudSave_Internal_Data_GetPrivateCustomItemsRequest : ::pha::game::Unity_Services_CloudSave_Internal_Data_DataApiBaseRequest {
-    ::pha::il2cpp::Il2CppString* _ProjectId_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _CustomId_k__BackingField;  // 0x18
-    ::pha::game::System_Collections_Generic_List_string_* _Keys_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _After_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* PathAndQueryParams;  // 0x30
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_Data_GetPrivateCustomItemsRequest : ::pha::game::Unity_Services_CloudSave_Internal_Data_DataApiBaseRequest {
+    uint8_t _pad_0x10[0x20];
+    Il2CppString* PathAndQueryParams;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.Data.GetPrivateCustomItemsRequest");
+        return klass;
+    }
+    Il2CppString* get_ProjectId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProjectId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_CustomId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CustomId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Keys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Keys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_After() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_After", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_Data_GetPrivateCustomItemsRequest) == 0x38, "sizeof(Unity_Services_CloudSave_Internal_Data_GetPrivateCustomItemsRequest)");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_Data_GetPrivateCustomItemsRequest, PathAndQueryParams) == 0x30, "Unity_Services_CloudSave_Internal_Data_GetPrivateCustomItemsRequest.PathAndQueryParams");
 
 }  // namespace pha::game

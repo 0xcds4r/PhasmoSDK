@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_RenderBuffer : ::pha::il2cpp::Il2CppObject {
-    int32_t m_RenderTextureInstanceID;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t m_BufferPtr;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_RenderBuffer {
+    int32_t m_RenderTextureInstanceID;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    Il2CppObject* m_BufferPtr;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.RenderBuffer");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_RenderBuffer) == 0x20, "sizeof(UnityEngine_RenderBuffer)");
+static_assert(offsetof(UnityEngine_RenderBuffer, m_RenderTextureInstanceID) == 0x0, "UnityEngine_RenderBuffer.m_RenderTextureInstanceID");
+static_assert(offsetof(UnityEngine_RenderBuffer, m_BufferPtr) == 0x8, "UnityEngine_RenderBuffer.m_BufferPtr");
 
 }  // namespace pha::game

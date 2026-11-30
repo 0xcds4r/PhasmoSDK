@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_SecureString : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Security_SecureString : ::pha::il2cpp::Il2CppObject {
     int32_t length;  // 0x10
     bool disposed;  // 0x14
     uint8_t _pad_0x15[0x3];
-    Il2CppArray<uint8_t>* data;  // 0x18
+    uint8_t data;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.SecureString");
+        return klass;
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Encrypt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encrypt", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Decrypt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decrypt", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Alloc(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Alloc", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t GetBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_SecureString) == 0x20, "sizeof(System_Security_SecureString)");
+static_assert(offsetof(System_Security_SecureString, length) == 0x10, "System_Security_SecureString.length");
+static_assert(offsetof(System_Security_SecureString, disposed) == 0x14, "System_Security_SecureString.disposed");
+static_assert(offsetof(System_Security_SecureString, data) == 0x18, "System_Security_SecureString.data");
 
 }  // namespace pha::game

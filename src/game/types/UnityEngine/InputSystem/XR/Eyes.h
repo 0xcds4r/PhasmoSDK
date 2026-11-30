@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,132 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_XR_Eyes {
-    ::pha::unity::Vector3 m_LeftEyePosition;  // 0x0
-    ::pha::unity::Quaternion m_LeftEyeRotation;  // 0xc
-    ::pha::unity::Vector3 m_RightEyePosition;  // 0x1c
-    ::pha::unity::Quaternion m_RightEyeRotation;  // 0x28
-    ::pha::unity::Vector3 m_FixationPoint;  // 0x38
+    Il2CppObject* m_LeftEyePosition;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* m_LeftEyeRotation;  // 0xc
+    uint8_t _pad_0x14[0x8];
+    Il2CppObject* m_RightEyePosition;  // 0x1c
+    uint8_t _pad_0x24[0x4];
+    Il2CppObject* m_RightEyeRotation;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* m_FixationPoint;  // 0x38
+    uint8_t _pad_0x40[0x4];
     float m_LeftEyeOpenAmount;  // 0x44
     float m_RightEyeOpenAmount;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.Eyes");
+        return klass;
+    }
+    Il2CppObject* get_leftEyePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftEyePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftEyePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftEyePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_leftEyeRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftEyeRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftEyeRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftEyeRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightEyePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightEyePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightEyePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightEyePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightEyeRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightEyeRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightEyeRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightEyeRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fixationPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixationPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fixationPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fixationPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_leftEyeOpenAmount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftEyeOpenAmount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_leftEyeOpenAmount(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftEyeOpenAmount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_rightEyeOpenAmount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightEyeOpenAmount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_rightEyeOpenAmount(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightEyeOpenAmount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_Eyes) == 0x4c, "sizeof(UnityEngine_InputSystem_XR_Eyes)");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Eyes, m_LeftEyePosition) == 0x0, "UnityEngine_InputSystem_XR_Eyes.m_LeftEyePosition");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Eyes, m_LeftEyeRotation) == 0xc, "UnityEngine_InputSystem_XR_Eyes.m_LeftEyeRotation");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Eyes, m_RightEyePosition) == 0x1c, "UnityEngine_InputSystem_XR_Eyes.m_RightEyePosition");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Eyes, m_RightEyeRotation) == 0x28, "UnityEngine_InputSystem_XR_Eyes.m_RightEyeRotation");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Eyes, m_FixationPoint) == 0x38, "UnityEngine_InputSystem_XR_Eyes.m_FixationPoint");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Eyes, m_LeftEyeOpenAmount) == 0x44, "UnityEngine_InputSystem_XR_Eyes.m_LeftEyeOpenAmount");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Eyes, m_RightEyeOpenAmount) == 0x48, "UnityEngine_InputSystem_XR_Eyes.m_RightEyeOpenAmount");
 
 }  // namespace pha::game

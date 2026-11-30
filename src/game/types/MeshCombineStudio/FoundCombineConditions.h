@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_CombineCondition_;
-
-struct alignas(8) MeshCombineStudio_FoundCombineConditions : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_HashSet_CombineCondition_* combineConditions;  // 0x10
+#pragma pack(push, 1)
+struct MeshCombineStudio_FoundCombineConditions : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* combineConditions;  // 0x10
     int32_t combineConditionsCount;  // 0x18
     int32_t matCount;  // 0x1c
     int32_t lightmapIndexCount;  // 0x20
@@ -44,9 +44,27 @@ struct alignas(8) MeshCombineStudio_FoundCombineConditions : ::pha::il2cpp::Il2C
     int32_t motionVectorGenerationModeCount;  // 0x40
     int32_t layerCount;  // 0x44
     int32_t staticEditorFlagsCount;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.FoundCombineConditions");
+        return klass;
+    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_FoundCombineConditions) == 0x50, "sizeof(MeshCombineStudio_FoundCombineConditions)");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, combineConditions) == 0x10, "MeshCombineStudio_FoundCombineConditions.combineConditions");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, combineConditionsCount) == 0x18, "MeshCombineStudio_FoundCombineConditions.combineConditionsCount");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, matCount) == 0x1c, "MeshCombineStudio_FoundCombineConditions.matCount");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, lightmapIndexCount) == 0x20, "MeshCombineStudio_FoundCombineConditions.lightmapIndexCount");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, shadowCastingCount) == 0x24, "MeshCombineStudio_FoundCombineConditions.shadowCastingCount");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, receiveShadowsCount) == 0x28, "MeshCombineStudio_FoundCombineConditions.receiveShadowsCount");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, lightmapScale) == 0x2c, "MeshCombineStudio_FoundCombineConditions.lightmapScale");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, receiveGICount) == 0x30, "MeshCombineStudio_FoundCombineConditions.receiveGICount");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, lightProbeUsageCount) == 0x34, "MeshCombineStudio_FoundCombineConditions.lightProbeUsageCount");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, reflectionProbeUsageCount) == 0x38, "MeshCombineStudio_FoundCombineConditions.reflectionProbeUsageCount");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, probeAnchorCount) == 0x3c, "MeshCombineStudio_FoundCombineConditions.probeAnchorCount");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, motionVectorGenerationModeCount) == 0x40, "MeshCombineStudio_FoundCombineConditions.motionVectorGenerationModeCount");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, layerCount) == 0x44, "MeshCombineStudio_FoundCombineConditions.layerCount");
+static_assert(offsetof(MeshCombineStudio_FoundCombineConditions, staticEditorFlagsCount) == 0x48, "MeshCombineStudio_FoundCombineConditions.staticEditorFlagsCount");
 
 }  // namespace pha::game

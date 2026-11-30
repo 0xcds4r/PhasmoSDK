@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_Assembly_ResolveEventHolder;
+struct Assembly_ResolveEventHolder;
+struct Stream;
 
-struct alignas(8) System_Reflection_RuntimeAssembly : ::pha::game::System_Reflection_Assembly {
-    intptr_t _mono_assembly;  // 0x10
+#pragma pack(push, 1)
+struct System_Reflection_RuntimeAssembly : ::pha::game::System_Reflection_Assembly {
+    Il2CppObject* _mono_assembly;  // 0x10
     Il2CppObject* _evidence;  // 0x18
-    ::pha::game::System_Reflection_Assembly_ResolveEventHolder* resolve_event_holder;  // 0x20
+    ::pha::game::Assembly_ResolveEventHolder* resolve_event_holder;  // 0x20
     Il2CppObject* _minimum;  // 0x28
     Il2CppObject* _optional;  // 0x30
     Il2CppObject* _refuse;  // 0x38
@@ -42,9 +45,233 @@ struct alignas(8) System_Reflection_RuntimeAssembly : ::pha::game::System_Reflec
     Il2CppObject* _denied;  // 0x48
     bool fromByteArray;  // 0x50
     uint8_t _pad_0x51[0x7];
-    ::pha::il2cpp::Il2CppString* assemblyName;  // 0x58
+    Il2CppString* assemblyName;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.RuntimeAssembly");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetName(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetType(Il2CppString* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetType", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetModule(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetModule", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetReferencedAssemblies() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReferencedAssemblies", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetModules(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetModules", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static uint8_t GetAotId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAotId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>();
+    }
+    static Il2CppString* get_code_base(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_code_base", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    Il2CppString* get_location() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_location", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppString* get_fullname(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fullname", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool GetAotIdInternal(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAotIdInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool get_ReflectionOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReflectionOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppString* GetCodeBase(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCodeBase", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    Il2CppString* get_CodeBase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CodeBase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_EscapedCodeBase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EscapedCodeBase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_FullName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FullName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_MonoAssembly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MonoAssembly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Location() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Location", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool GetManifestResourceInfoInternal(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetManifestResourceInfoInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetManifestResourceInfo(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetManifestResourceInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* GetManifestResourceNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetManifestResourceNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetManifestResourceInternal(Il2CppString* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetManifestResourceInternal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    ::pha::game::Stream* GetManifestResourceStream(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetManifestResourceStream", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this, a0);
+    }
+    bool IsDefined(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDefined", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetCustomAttributes(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomAttributes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetCustomAttributes(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomAttributes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetModulesInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetModulesInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_RuntimeAssembly) == 0x60, "sizeof(System_Reflection_RuntimeAssembly)");
+static_assert(offsetof(System_Reflection_RuntimeAssembly, _mono_assembly) == 0x10, "System_Reflection_RuntimeAssembly._mono_assembly");
+static_assert(offsetof(System_Reflection_RuntimeAssembly, _evidence) == 0x18, "System_Reflection_RuntimeAssembly._evidence");
+static_assert(offsetof(System_Reflection_RuntimeAssembly, resolve_event_holder) == 0x20, "System_Reflection_RuntimeAssembly.resolve_event_holder");
+static_assert(offsetof(System_Reflection_RuntimeAssembly, _minimum) == 0x28, "System_Reflection_RuntimeAssembly._minimum");
+static_assert(offsetof(System_Reflection_RuntimeAssembly, _optional) == 0x30, "System_Reflection_RuntimeAssembly._optional");
+static_assert(offsetof(System_Reflection_RuntimeAssembly, _refuse) == 0x38, "System_Reflection_RuntimeAssembly._refuse");
+static_assert(offsetof(System_Reflection_RuntimeAssembly, _granted) == 0x40, "System_Reflection_RuntimeAssembly._granted");
+static_assert(offsetof(System_Reflection_RuntimeAssembly, _denied) == 0x48, "System_Reflection_RuntimeAssembly._denied");
+static_assert(offsetof(System_Reflection_RuntimeAssembly, fromByteArray) == 0x50, "System_Reflection_RuntimeAssembly.fromByteArray");
+static_assert(offsetof(System_Reflection_RuntimeAssembly, assemblyName) == 0x58, "System_Reflection_RuntimeAssembly.assemblyName");
 
 }  // namespace pha::game

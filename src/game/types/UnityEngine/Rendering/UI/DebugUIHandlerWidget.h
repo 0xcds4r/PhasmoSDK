@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,136 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_DebugUI_Widget;
+struct DebugUI_Widget;
 
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerWidget : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Color colorDefault;  // 0x20
-    ::pha::unity::Color colorSelected;  // 0x30
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget* _parentUIHandler_k__BackingField;  // 0x40
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget* _previousUIHandler_k__BackingField;  // 0x48
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget* _nextUIHandler_k__BackingField;  // 0x50
-    ::pha::game::UnityEngine_Rendering_DebugUI_Widget* m_Widget;  // 0x58
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerWidget : ::pha::unity::MonoBehaviour {
+    Il2CppObject* colorDefault;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* colorSelected;  // 0x30
+    uint8_t _pad_0x38[0x20];
+    ::pha::game::DebugUI_Widget* m_Widget;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerWidget");
+        return klass;
+    }
+    Il2CppObject* get_parentUIHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parentUIHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_parentUIHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parentUIHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_previousUIHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousUIHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_previousUIHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_previousUIHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_nextUIHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nextUIHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_nextUIHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_nextUIHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetWidget(::pha::game::DebugUI_Widget* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWidget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::DebugUI_Widget* GetWidget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWidget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DebugUI_Widget*>(this);
+    }
+    bool OnSelection(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void OnDeselection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeselection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAction", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnIncrement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnIncrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDecrement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDecrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Previous() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Previous", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Next() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Next", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerWidget) == 0x60, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerWidget)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerWidget, colorDefault) == 0x20, "UnityEngine_Rendering_UI_DebugUIHandlerWidget.colorDefault");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerWidget, colorSelected) == 0x30, "UnityEngine_Rendering_UI_DebugUIHandlerWidget.colorSelected");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerWidget, m_Widget) == 0x58, "UnityEngine_Rendering_UI_DebugUIHandlerWidget.m_Widget");
 
 }  // namespace pha::game

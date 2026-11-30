@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,36 +28,155 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Serialization_XmlAnyAttributeAttribute;
-struct System_Xml_Serialization_XmlAnyElementAttributes;
-struct System_Xml_Serialization_XmlArrayAttribute;
-struct System_Xml_Serialization_XmlArrayItemAttributes;
-struct System_Xml_Serialization_XmlAttributeAttribute;
-struct System_Xml_Serialization_XmlChoiceIdentifierAttribute;
-struct System_Xml_Serialization_XmlElementAttributes;
-struct System_Xml_Serialization_XmlEnumAttribute;
-struct System_Xml_Serialization_XmlRootAttribute;
-struct System_Xml_Serialization_XmlTextAttribute;
-struct System_Xml_Serialization_XmlTypeAttribute;
-
-struct alignas(8) System_Xml_Serialization_XmlAttributes : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_Serialization_XmlAnyAttributeAttribute* xmlAnyAttribute;  // 0x10
-    ::pha::game::System_Xml_Serialization_XmlAnyElementAttributes* xmlAnyElements;  // 0x18
-    ::pha::game::System_Xml_Serialization_XmlArrayAttribute* xmlArray;  // 0x20
-    ::pha::game::System_Xml_Serialization_XmlArrayItemAttributes* xmlArrayItems;  // 0x28
-    ::pha::game::System_Xml_Serialization_XmlAttributeAttribute* xmlAttribute;  // 0x30
-    ::pha::game::System_Xml_Serialization_XmlChoiceIdentifierAttribute* xmlChoiceIdentifier;  // 0x38
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlAttributes : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* xmlAnyAttribute;  // 0x10
+    Il2CppObject* xmlAnyElements;  // 0x18
+    Il2CppObject* xmlArray;  // 0x20
+    Il2CppObject* xmlArrayItems;  // 0x28
+    Il2CppObject* xmlAttribute;  // 0x30
+    Il2CppObject* xmlChoiceIdentifier;  // 0x38
     Il2CppObject* xmlDefaultValue;  // 0x40
-    ::pha::game::System_Xml_Serialization_XmlElementAttributes* xmlElements;  // 0x48
-    ::pha::game::System_Xml_Serialization_XmlEnumAttribute* xmlEnum;  // 0x50
+    Il2CppObject* xmlElements;  // 0x48
+    Il2CppObject* xmlEnum;  // 0x50
     bool xmlIgnore;  // 0x58
     bool xmlns;  // 0x59
     uint8_t _pad_0x5a[0x6];
-    ::pha::game::System_Xml_Serialization_XmlRootAttribute* xmlRoot;  // 0x60
-    ::pha::game::System_Xml_Serialization_XmlTextAttribute* xmlText;  // 0x68
-    ::pha::game::System_Xml_Serialization_XmlTypeAttribute* xmlType;  // 0x70
+    Il2CppObject* xmlRoot;  // 0x60
+    Il2CppObject* xmlText;  // 0x68
+    Il2CppObject* xmlType;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlAttributes");
+        return klass;
+    }
+    Il2CppObject* get_XmlAnyAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlAnyAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlAnyElements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlAnyElements", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlArrayItems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlArrayItems", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlChoiceIdentifier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlChoiceIdentifier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlDefaultValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlDefaultValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlElements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlElements", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_XmlIgnore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlIgnore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_Xmlns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Xmlns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_XmlRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddKeyHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddKeyHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Order() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Order", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_SortableOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SortableOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlAttributes) == 0x78, "sizeof(System_Xml_Serialization_XmlAttributes)");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlAnyAttribute) == 0x10, "System_Xml_Serialization_XmlAttributes.xmlAnyAttribute");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlAnyElements) == 0x18, "System_Xml_Serialization_XmlAttributes.xmlAnyElements");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlArray) == 0x20, "System_Xml_Serialization_XmlAttributes.xmlArray");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlArrayItems) == 0x28, "System_Xml_Serialization_XmlAttributes.xmlArrayItems");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlAttribute) == 0x30, "System_Xml_Serialization_XmlAttributes.xmlAttribute");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlChoiceIdentifier) == 0x38, "System_Xml_Serialization_XmlAttributes.xmlChoiceIdentifier");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlDefaultValue) == 0x40, "System_Xml_Serialization_XmlAttributes.xmlDefaultValue");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlElements) == 0x48, "System_Xml_Serialization_XmlAttributes.xmlElements");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlEnum) == 0x50, "System_Xml_Serialization_XmlAttributes.xmlEnum");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlIgnore) == 0x58, "System_Xml_Serialization_XmlAttributes.xmlIgnore");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlns) == 0x59, "System_Xml_Serialization_XmlAttributes.xmlns");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlRoot) == 0x60, "System_Xml_Serialization_XmlAttributes.xmlRoot");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlText) == 0x68, "System_Xml_Serialization_XmlAttributes.xmlText");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributes, xmlType) == 0x70, "System_Xml_Serialization_XmlAttributes.xmlType");
 
 }  // namespace pha::game

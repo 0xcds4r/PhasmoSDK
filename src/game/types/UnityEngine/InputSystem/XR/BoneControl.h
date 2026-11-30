@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputControl_Bone_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_IntegerControl;
-struct UnityEngine_InputSystem_Controls_QuaternionControl;
-struct UnityEngine_InputSystem_Controls_Vector3Control;
-
-struct alignas(8) UnityEngine_InputSystem_XR_BoneControl : ::pha::game::UnityEngine_InputSystem_InputControl_Bone_ {
-    ::pha::game::UnityEngine_InputSystem_Controls_IntegerControl* _parentBoneIndex_k__BackingField;  // 0x1b8
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _position_k__BackingField;  // 0x1c0
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _rotation_k__BackingField;  // 0x1c8
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XR_BoneControl : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _parentBoneIndex_k__BackingField;  // 0x10
+    Il2CppObject* _position_k__BackingField;  // 0x18
+    Il2CppObject* _rotation_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.BoneControl");
+        return klass;
+    }
+    Il2CppObject* get_parentBoneIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parentBoneIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_parentBoneIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parentBoneIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ReadUnprocessedValueFromState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUnprocessedValueFromState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void WriteValueIntoState(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValueIntoState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_BoneControl) == 0x1d0, "sizeof(UnityEngine_InputSystem_XR_BoneControl)");
+
 
 }  // namespace pha::game

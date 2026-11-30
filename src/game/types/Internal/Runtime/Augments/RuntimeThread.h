@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_Thread;
-
-struct alignas(8) Internal_Runtime_Augments_RuntimeThread : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_Thread* thread;  // 0x10
+#pragma pack(push, 1)
+struct Internal_Runtime_Augments_RuntimeThread : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* thread;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Internal.Runtime.Augments.RuntimeThread");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void set_IsBackground(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsBackground", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void Sleep(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sleep", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool Yield() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Yield", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool SpinWait(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpinWait", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t GetCurrentProcessorId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentProcessorId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Internal_Runtime_Augments_RuntimeThread) == 0x18, "sizeof(Internal_Runtime_Augments_RuntimeThread)");
+static_assert(offsetof(Internal_Runtime_Augments_RuntimeThread, thread) == 0x10, "Internal_Runtime_Augments_RuntimeThread.thread");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,183 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_DeltaControl;
-struct UnityEngine_InputSystem_Controls_IntegerControl;
-
-struct alignas(8) UnityEngine_InputSystem_Mouse : ::pha::game::UnityEngine_InputSystem_Pointer {
-    ::pha::game::UnityEngine_InputSystem_Controls_DeltaControl* _scroll_k__BackingField;  // 0x238
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _leftButton_k__BackingField;  // 0x240
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _middleButton_k__BackingField;  // 0x248
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _rightButton_k__BackingField;  // 0x250
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _backButton_k__BackingField;  // 0x258
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _forwardButton_k__BackingField;  // 0x260
-    ::pha::game::UnityEngine_InputSystem_Controls_IntegerControl* _clickCount_k__BackingField;  // 0x268
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Mouse : ::pha::game::UnityEngine_InputSystem_Pointer {
+    Il2CppObject* _scroll_k__BackingField;  // 0x1c0
+    Il2CppObject* _leftButton_k__BackingField;  // 0x1c8
+    Il2CppObject* _middleButton_k__BackingField;  // 0x1d0
+    Il2CppObject* _rightButton_k__BackingField;  // 0x1d8
+    Il2CppObject* _backButton_k__BackingField;  // 0x1e0
+    Il2CppObject* _forwardButton_k__BackingField;  // 0x1e8
+    Il2CppObject* _clickCount_k__BackingField;  // 0x1f0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Mouse");
+        return klass;
+    }
+    Il2CppObject* get_scroll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scroll", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scroll(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scroll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_leftButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_middleButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_middleButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_middleButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_middleButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_backButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_backButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_backButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_forwardButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_forwardButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_forwardButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_forwardButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_clickCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clickCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_clickCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clickCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_current(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_current", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void MakeCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeCurrent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAdded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAdded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRemoved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemoved", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WarpCursorPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WarpCursorPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnNextUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNextUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnStateEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStateEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Mouse) == 0x270, "sizeof(UnityEngine_InputSystem_Mouse)");
+
 
 }  // namespace pha::game

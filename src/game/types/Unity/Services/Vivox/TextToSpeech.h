@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,87 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ITTSVoice_;
-struct System_ComponentModel_PropertyChangedEventHandler;
-struct Unity_Services_Vivox_Client;
-struct Unity_Services_Vivox_TTSMessageQueue;
-struct Unity_Services_Vivox_TTSVoice;
-
-struct alignas(8) Unity_Services_Vivox_TextToSpeech : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Vivox_Client* _client;  // 0x10
-    ::pha::game::System_Collections_Generic_List_ITTSVoice_* _ttsAvailableVoices;  // 0x18
-    ::pha::game::Unity_Services_Vivox_TTSVoice* _ttsCurrentVoice;  // 0x20
-    ::pha::game::Unity_Services_Vivox_TTSMessageQueue* _ttsMessages;  // 0x28
-    ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0x30
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_TextToSpeech : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _client;  // 0x10
+    Il2CppObject* _ttsAvailableVoices;  // 0x18
+    Il2CppObject* _ttsCurrentVoice;  // 0x20
+    Il2CppObject* _ttsMessages;  // 0x28
+    Il2CppObject* PropertyChanged;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.TextToSpeech");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InstanceOnEventMessageReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstanceOnEventMessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleTTSInjectionStarted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleTTSInjectionStarted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleTTSInjectionEnded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleTTSInjectionEnded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleTTSInjectionFailed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleTTSInjectionFailed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetTTSMessageFromEvt(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTTSMessageFromEvt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CleanupTTS() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupTTS", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_TextToSpeech) == 0x38, "sizeof(Unity_Services_Vivox_TextToSpeech)");
+static_assert(offsetof(Unity_Services_Vivox_TextToSpeech, _client) == 0x10, "Unity_Services_Vivox_TextToSpeech._client");
+static_assert(offsetof(Unity_Services_Vivox_TextToSpeech, _ttsAvailableVoices) == 0x18, "Unity_Services_Vivox_TextToSpeech._ttsAvailableVoices");
+static_assert(offsetof(Unity_Services_Vivox_TextToSpeech, _ttsCurrentVoice) == 0x20, "Unity_Services_Vivox_TextToSpeech._ttsCurrentVoice");
+static_assert(offsetof(Unity_Services_Vivox_TextToSpeech, _ttsMessages) == 0x28, "Unity_Services_Vivox_TextToSpeech._ttsMessages");
+static_assert(offsetof(Unity_Services_Vivox_TextToSpeech, PropertyChanged) == 0x30, "Unity_Services_Vivox_TextToSpeech.PropertyChanged");
 
 }  // namespace pha::game

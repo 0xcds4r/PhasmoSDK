@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_ObservableBool;
-struct Micosmo_SensorToolkit_TriggerSensor2D_Safety;
-struct System_Action;
-struct System_Collections_Generic_Dictionary_Collider2D__int_;
+struct TriggerSensor2D_Safety;
 
-struct alignas(8) Micosmo_SensorToolkit_TriggerSensor2D : ::pha::game::Micosmo_SensorToolkit_BaseAreaSensor {
-    ::pha::game::Micosmo_SensorToolkit_ObservableBool* runInSafeMode;  // 0xf0
-    ::pha::game::System_Action* OnPulsed;  // 0xf8
-    ::pha::game::System_Action* OnCleared;  // 0x100
-    ::pha::game::System_Collections_Generic_Dictionary_Collider2D__int_* colliderCount;  // 0x108
-    ::pha::game::Micosmo_SensorToolkit_TriggerSensor2D_Safety* safety;  // 0x110
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_TriggerSensor2D : ::pha::game::Micosmo_SensorToolkit_BaseAreaSensor {
+    Il2CppObject* runInSafeMode;  // 0xf0
+    Il2CppObject* field_f8;  // 0xf8
+    Il2CppObject* field_100;  // 0x100
+    Il2CppObject* field_108;  // 0x108
+    ::pha::game::TriggerSensor2D_Safety* field_110;  // 0x110
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.TriggerSensor2D");
+        return klass;
+    }
+    bool get_RunInSafeMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RunInSafeMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTriggerEnter2D(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter2D", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTriggerExit2D(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit2D", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_RunInSafeMode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RunInSafeMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PulseAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PulseAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_TriggerSensor2D) == 0x118, "sizeof(Micosmo_SensorToolkit_TriggerSensor2D)");
+static_assert(offsetof(Micosmo_SensorToolkit_TriggerSensor2D, runInSafeMode) == 0xf0, "Micosmo_SensorToolkit_TriggerSensor2D.runInSafeMode");
+static_assert(offsetof(Micosmo_SensorToolkit_TriggerSensor2D, field_f8) == 0xf8, "Micosmo_SensorToolkit_TriggerSensor2D.field_f8");
+static_assert(offsetof(Micosmo_SensorToolkit_TriggerSensor2D, field_100) == 0x100, "Micosmo_SensorToolkit_TriggerSensor2D.field_100");
+static_assert(offsetof(Micosmo_SensorToolkit_TriggerSensor2D, field_108) == 0x108, "Micosmo_SensorToolkit_TriggerSensor2D.field_108");
+static_assert(offsetof(Micosmo_SensorToolkit_TriggerSensor2D, field_110) == 0x110, "Micosmo_SensorToolkit_TriggerSensor2D.field_110");
 
 }  // namespace pha::game

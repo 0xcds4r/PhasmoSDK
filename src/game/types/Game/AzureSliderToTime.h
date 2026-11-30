@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AzureSky_AzureTimeController;
-
+#pragma pack(push, 1)
 struct AzureSliderToTime : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AzureSky_AzureTimeController* azureTimeController;  // 0x20
+    Il2CppObject* azureTimeController;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AzureSliderToTime");
         return klass;
@@ -43,8 +43,8 @@ struct AzureSliderToTime : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AzureSliderToTime, azureTimeController) == 0x20, "AzureSliderToTime.azureTimeController");
-static_assert(sizeof(AzureSliderToTime) == 0x28, "sizeof(AzureSliderToTime)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_HitReactionVRIK;
-
-struct alignas(8) RootMotion_Demos_HitReactionVRIKTrigger : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_HitReactionVRIK* hitReaction;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_Demos_HitReactionVRIKTrigger : ::pha::unity::MonoBehaviour {
+    Il2CppObject* hitReaction;  // 0x20
     float hitForce;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::il2cpp::Il2CppString* colliderName;  // 0x30
+    Il2CppString* colliderName;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.HitReactionVRIKTrigger");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_HitReactionVRIKTrigger) == 0x38, "sizeof(RootMotion_Demos_HitReactionVRIKTrigger)");
+static_assert(offsetof(RootMotion_Demos_HitReactionVRIKTrigger, hitReaction) == 0x20, "RootMotion_Demos_HitReactionVRIKTrigger.hitReaction");
+static_assert(offsetof(RootMotion_Demos_HitReactionVRIKTrigger, hitForce) == 0x28, "RootMotion_Demos_HitReactionVRIKTrigger.hitForce");
+static_assert(offsetof(RootMotion_Demos_HitReactionVRIKTrigger, colliderName) == 0x30, "RootMotion_Demos_HitReactionVRIKTrigger.colliderName");
 
 }  // namespace pha::game

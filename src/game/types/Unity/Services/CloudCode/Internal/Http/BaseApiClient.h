@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudCode_Internal_Http_IHttpClient;
-
-struct alignas(8) Unity_Services_CloudCode_Internal_Http_BaseApiClient : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_CloudCode_Internal_Http_IHttpClient* HttpClient;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Internal_Http_BaseApiClient : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* HttpClient;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Internal.Http.BaseApiClient");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Internal_Http_BaseApiClient) == 0x18, "sizeof(Unity_Services_CloudCode_Internal_Http_BaseApiClient)");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_Http_BaseApiClient, HttpClient) == 0x10, "Unity_Services_CloudCode_Internal_Http_BaseApiClient.HttpClient");
 
 }  // namespace pha::game

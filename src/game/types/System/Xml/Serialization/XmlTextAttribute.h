@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Xml_Serialization_XmlTextAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* dataType;  // 0x10
-    ::pha::game::System_Type* type;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlTextAttribute : ::pha::game::System_Attribute {
+    Il2CppString* dataType;  // 0x10
+    Il2CppObject* type;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlTextAttribute");
+        return klass;
+    }
+    Il2CppString* get_DataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddKeyHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddKeyHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlTextAttribute) == 0x20, "sizeof(System_Xml_Serialization_XmlTextAttribute)");
+static_assert(offsetof(System_Xml_Serialization_XmlTextAttribute, dataType) == 0x10, "System_Xml_Serialization_XmlTextAttribute.dataType");
+static_assert(offsetof(System_Xml_Serialization_XmlTextAttribute, type) == 0x18, "System_Xml_Serialization_XmlTextAttribute.type");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_SynchronizationContext;
-
-struct alignas(8) System_Threading_Tasks_SynchronizationContextTaskScheduler : ::pha::game::System_Threading_Tasks_TaskScheduler {
-    ::pha::game::System_Threading_SynchronizationContext* m_synchronizationContext;  // 0x18
+#pragma pack(push, 1)
+struct System_Threading_Tasks_SynchronizationContextTaskScheduler : ::pha::game::System_Threading_Tasks_TaskScheduler {
+    Il2CppObject* m_synchronizationContext;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.SynchronizationContextTaskScheduler");
+        return klass;
+    }
+    void QueueTask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueTask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryExecuteTaskInline(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryExecuteTaskInline", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    int32_t get_MaximumConcurrencyLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaximumConcurrencyLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_SynchronizationContextTaskScheduler) == 0x20, "sizeof(System_Threading_Tasks_SynchronizationContextTaskScheduler)");
+static_assert(offsetof(System_Threading_Tasks_SynchronizationContextTaskScheduler, m_synchronizationContext) == 0x18, "System_Threading_Tasks_SynchronizationContextTaskScheduler.m_synchronizationContext");
 
 }  // namespace pha::game

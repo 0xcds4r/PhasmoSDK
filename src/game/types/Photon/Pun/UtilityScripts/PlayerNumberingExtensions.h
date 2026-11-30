@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_UtilityScripts_PlayerNumberingExtensions : ::pha::il2cpp::Il2CppObject {
-};
+struct Player;
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_PlayerNumberingExtensions) == 0x10, "sizeof(Photon_Pun_UtilityScripts_PlayerNumberingExtensions)");
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_PlayerNumberingExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.PlayerNumberingExtensions");
+        return klass;
+    }
+    static int32_t GetPlayerNumber(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void SetPlayerNumber(::pha::game::Player* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerNumber", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_Color_.h"
-#include "game/types/System/Nullable_float_.h"
 #include "game/types/UnityEngine/InputSystem/DualShock/DualShockGamepad.h"
 
 namespace pha::game {
@@ -31,19 +30,133 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-
-struct alignas(8) UnityEngine_InputSystem_DualShock_DualSenseGamepadHID : ::pha::game::UnityEngine_InputSystem_DualShock_DualShockGamepad {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _leftTriggerButton_k__BackingField;  // 0x300
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _rightTriggerButton_k__BackingField;  // 0x308
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _playStationButton_k__BackingField;  // 0x310
-    ::pha::game::System_Nullable_float_ m_LowFrequencyMotorSpeed;  // 0x318
-    ::pha::game::System_Nullable_float_ m_HighFrequenceyMotorSpeed;  // 0x320
-    ::pha::game::System_Nullable_Color_ m_LightBarColor;  // 0x328
-    uint8_t outputSequenceId;  // 0x33c
-    uint8_t _tail_0x33d[0x3];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_DualShock_DualSenseGamepadHID : ::pha::game::UnityEngine_InputSystem_DualShock_DualShockGamepad {
+    Il2CppObject* m_LowFrequencyMotorSpeed() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2a0, sizeof(value)); return value; }
+    Il2CppObject* m_HighFrequenceyMotorSpeed() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2a8, sizeof(value)); return value; }
+    Il2CppObject* m_LightBarColor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2b0, sizeof(value)); return value; }
+    uint8_t _pad_0x2c0[0x4];
+    uint8_t outputSequenceId;  // 0x2c4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.DualShock.DualSenseGamepadHID");
+        return klass;
+    }
+    Il2CppObject* get_leftTriggerButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftTriggerButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_leftTriggerButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_leftTriggerButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rightTriggerButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightTriggerButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rightTriggerButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rightTriggerButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_playStationButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playStationButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_playStationButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playStationButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PauseHaptics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PauseHaptics", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetHaptics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetHaptics", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResumeHaptics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResumeHaptics", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLightBarColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLightBarColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMotorSpeeds(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMotorSpeeds", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool SetMotorSpeedsAndLightBarColor(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMotorSpeedsAndLightBarColor", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void OnNextUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNextUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnStateEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStateEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetStateOffsetForEvent(Il2CppObject* a0, Il2CppObject* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStateOffsetForEvent", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0x2c5[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_DualShock_DualSenseGamepadHID) == 0x340, "sizeof(UnityEngine_InputSystem_DualShock_DualSenseGamepadHID)");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_DualSenseGamepadHID, outputSequenceId) == 0x2c4, "UnityEngine_InputSystem_DualShock_DualSenseGamepadHID.outputSequenceId");
 
 }  // namespace pha::game

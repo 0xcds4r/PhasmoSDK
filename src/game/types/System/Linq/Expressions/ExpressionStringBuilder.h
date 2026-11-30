@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,228 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_object__int_;
-struct System_Text_StringBuilder;
-
-struct alignas(8) System_Linq_Expressions_ExpressionStringBuilder : ::pha::game::System_Linq_Expressions_ExpressionVisitor {
-    ::pha::game::System_Text_StringBuilder* _out;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_object__int_* _ids;  // 0x18
+#pragma pack(push, 1)
+struct System_Linq_Expressions_ExpressionStringBuilder : ::pha::game::System_Linq_Expressions_ExpressionVisitor {
+    Il2CppObject* _out;  // 0x10
+    Il2CppObject* _ids;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.ExpressionStringBuilder");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t GetLabelId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLabelId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetParamId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParamId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Out(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Out", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Out(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Out", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppString* ExpressionToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpressionToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* CatchBlockToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CatchBlockToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    Il2CppObject* VisitBinary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitBinary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitParameter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitParameter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitConditional(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitConditional", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitConstant(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitConstant", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OutMember(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutMember", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* VisitMember(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitMember", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitInvocation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitInvocation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitMethodCall(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitMethodCall", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitNewArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitNewArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitTypeBinary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitTypeBinary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitUnary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitUnary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitBlock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitBlock", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitDefault(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitDefault", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitLabel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitLabel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitGoto(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitGoto", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitLoop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitLoop", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitCatchBlock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitCatchBlock", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitTry(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitTry", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitExtension(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void DumpLabel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DumpLabel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool IsBool(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBool", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_ExpressionStringBuilder) == 0x20, "sizeof(System_Linq_Expressions_ExpressionStringBuilder)");
+static_assert(offsetof(System_Linq_Expressions_ExpressionStringBuilder, _out) == 0x10, "System_Linq_Expressions_ExpressionStringBuilder._out");
+static_assert(offsetof(System_Linq_Expressions_ExpressionStringBuilder, _ids) == 0x18, "System_Linq_Expressions_ExpressionStringBuilder._ids");
 
 }  // namespace pha::game

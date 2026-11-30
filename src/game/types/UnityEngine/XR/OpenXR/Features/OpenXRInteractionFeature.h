@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,101 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
-};
+struct OpenXRInteractionFeature_ActionMapConfig;
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature) == 0x50, "sizeof(UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature)");
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.Features.OpenXRInteractionFeature");
+        return klass;
+    }
+    bool get_IsAdditive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAdditive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RegisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterActionMapsWithRuntime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterActionMapsWithRuntime", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    ::pha::game::OpenXRInteractionFeature_InteractionProfileType GetInteractionProfileType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInteractionProfileType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::OpenXRInteractionFeature_InteractionProfileType>(this);
+    }
+    Il2CppString* GetDeviceLayoutName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceLayoutName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void CreateActionMaps(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateActionMaps", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddActionMap(::pha::game::OpenXRInteractionFeature_ActionMapConfig* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddActionMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddAdditiveActions(Il2CppObject* a0, ::pha::game::OpenXRInteractionFeature_ActionMapConfig* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAdditiveActions", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnEnabledChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnabledChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void RegisterLayouts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterLayouts", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

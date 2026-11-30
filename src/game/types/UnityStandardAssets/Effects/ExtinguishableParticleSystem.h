@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ParticleSystem;
-
-struct alignas(8) UnityStandardAssets_Effects_ExtinguishableParticleSystem : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityStandardAssets_Effects_ExtinguishableParticleSystem : ::pha::unity::MonoBehaviour {
     float multiplier;  // 0x20
     uint8_t _pad_0x24[0x4];
-    Il2CppArray<::pha::game::UnityEngine_ParticleSystem*>* m_Systems;  // 0x28
+    Il2CppObject* m_Systems;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Effects.ExtinguishableParticleSystem");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Extinguish() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Extinguish", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Effects_ExtinguishableParticleSystem) == 0x30, "sizeof(UnityStandardAssets_Effects_ExtinguishableParticleSystem)");
+static_assert(offsetof(UnityStandardAssets_Effects_ExtinguishableParticleSystem, multiplier) == 0x20, "UnityStandardAssets_Effects_ExtinguishableParticleSystem.multiplier");
+static_assert(offsetof(UnityStandardAssets_Effects_ExtinguishableParticleSystem, m_Systems) == 0x28, "UnityStandardAssets_Effects_ExtinguishableParticleSystem.m_Systems");
 
 }  // namespace pha::game

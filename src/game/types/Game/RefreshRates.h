@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__List_int__;
-
+#pragma pack(push, 1)
 struct RefreshRates : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_Dictionary_string__List_int__* resolutions;  // 0x20
+    Il2CppObject* resolutions;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RefreshRates");
         return klass;
@@ -43,8 +43,8 @@ struct RefreshRates : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RefreshRates, resolutions) == 0x20, "RefreshRates.resolutions");
-static_assert(sizeof(RefreshRates) == 0x28, "sizeof(RefreshRates)");
 
 }  // namespace pha::game

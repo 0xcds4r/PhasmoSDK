@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_Tasks_ParallelLoopStateFlags : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Threading_Tasks_ParallelLoopStateFlags : ::pha::il2cpp::Il2CppObject {
     int32_t _loopStateFlags;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.ParallelLoopStateFlags");
+        return klass;
+    }
+    int32_t get_LoopStateFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LoopStateFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool AtomicLoopStateUpdate(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AtomicLoopStateUpdate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool AtomicLoopStateUpdate(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AtomicLoopStateUpdate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void SetExceptional() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetExceptional", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Cancel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cancel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_ParallelLoopStateFlags) == 0x18, "sizeof(System_Threading_Tasks_ParallelLoopStateFlags)");
+static_assert(offsetof(System_Threading_Tasks_ParallelLoopStateFlags, _loopStateFlags) == 0x10, "System_Threading_Tasks_ParallelLoopStateFlags._loopStateFlags");
 
 }  // namespace pha::game

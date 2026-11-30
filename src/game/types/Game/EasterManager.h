@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,11 +31,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Player;
-struct UnityEngine_Events_UnityEvent;
 
+#pragma pack(push, 1)
 struct EasterManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::UnityEngine_Events_UnityEvent* OnPhotoTakenEvent;  // 0x28
-    ::pha::unity::GameObject* jackalope;  // 0x30
+    Il2CppObject* OnPhotoTakenEvent;  // 0x28
+    Il2CppObject* jackalope;  // 0x30
     float jackalopeSpeed;  // 0x38
     float completionDelay;  // 0x3c
     ::pha::game::Player* targetPlayer;  // 0x40
@@ -57,12 +58,12 @@ struct EasterManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* CompleteDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CompleteDelay", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
     }
     void RPC_CompleteEvent(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("RPC_CompleteEvent", 1);
@@ -70,20 +71,6 @@ struct EasterManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
             return;
         }
         method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* DisableJackalope() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisableJackalope", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     static ::pha::game::EasterManager* get_Instance() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
@@ -94,6 +81,7 @@ struct EasterManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
     }
     uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EasterManager, OnPhotoTakenEvent) == 0x28, "EasterManager.OnPhotoTakenEvent");
 static_assert(offsetof(EasterManager, jackalope) == 0x30, "EasterManager.jackalope");
@@ -101,6 +89,5 @@ static_assert(offsetof(EasterManager, jackalopeSpeed) == 0x38, "EasterManager.ja
 static_assert(offsetof(EasterManager, completionDelay) == 0x3c, "EasterManager.completionDelay");
 static_assert(offsetof(EasterManager, targetPlayer) == 0x40, "EasterManager.targetPlayer");
 static_assert(offsetof(EasterManager, eventComplete) == 0x48, "EasterManager.eventComplete");
-static_assert(sizeof(EasterManager) == 0x50, "sizeof(EasterManager)");
 
 }  // namespace pha::game

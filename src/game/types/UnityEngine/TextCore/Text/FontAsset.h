@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextCore/FaceInfo.h"
-#include "game/types/UnityEngine/TextCore/Text/FontAssetCreationEditorSettings.h"
 #include "game/types/UnityEngine/TextCore/Text/TextAsset.h"
 
 namespace pha::game {
@@ -31,69 +30,1273 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_uint__Character_;
-struct System_Collections_Generic_Dictionary_uint__Glyph_;
-struct System_Collections_Generic_HashSet_uint_;
-struct System_Collections_Generic_List_Character_;
-struct System_Collections_Generic_List_FontAsset_;
-struct System_Collections_Generic_List_GlyphRect_;
-struct System_Collections_Generic_List_Glyph_;
-struct System_Collections_Generic_List_uint_;
-struct UnityEngine_Font;
-struct UnityEngine_TextCore_Text_FontFeatureTable;
-struct UnityEngine_TextCore_Text_FontWeightPair;
-struct UnityEngine_Texture2D;
-
-struct alignas(8) UnityEngine_TextCore_Text_FontAsset : ::pha::game::UnityEngine_TextCore_Text_TextAsset {
-    ::pha::il2cpp::Il2CppString* m_SourceFontFileGUID;  // 0x38
-    ::pha::game::UnityEngine_TextCore_Text_FontAssetCreationEditorSettings m_fontAssetCreationEditorSettings;  // 0x40
-    ::pha::game::UnityEngine_Font* m_SourceFontFile;  // 0x98
-    ::pha::il2cpp::Il2CppString* m_SourceFontFilePath;  // 0xa0
-    int32_t m_AtlasPopulationMode;  // 0xa8
-    bool InternalDynamicOS;  // 0xac
-    uint8_t _pad_0xad[0x3];
-    ::pha::game::UnityEngine_TextCore_FaceInfo m_FaceInfo;  // 0xb0
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_FontAsset : ::pha::game::UnityEngine_TextCore_Text_TextAsset {
+    Il2CppString* m_SourceFontFileGUID;  // 0x38
+    Il2CppObject* m_fontAssetCreationEditorSettings;  // 0x40
+    uint8_t _pad_0x48[0x50];
+    Il2CppObject* m_SourceFontFile;  // 0x98
+    Il2CppString* m_SourceFontFilePath;  // 0xa0
+    Il2CppObject* m_AtlasPopulationMode;  // 0xa8
+    bool InternalDynamicOS() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xac, sizeof(value)); return value; }
+    bool IsEditorFont() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xad, sizeof(value)); return value; }
+    Il2CppObject* m_FaceInfo;  // 0xb0
+    uint8_t _pad_0xb8[0x58];
     int32_t m_FamilyNameHashCode;  // 0x110
     int32_t m_StyleNameHashCode;  // 0x114
-    ::pha::game::System_Collections_Generic_List_Glyph_* m_GlyphTable;  // 0x118
-    ::pha::game::System_Collections_Generic_Dictionary_uint__Glyph_* m_GlyphLookupDictionary;  // 0x120
-    ::pha::game::System_Collections_Generic_List_Character_* m_CharacterTable;  // 0x128
-    ::pha::game::System_Collections_Generic_Dictionary_uint__Character_* m_CharacterLookupDictionary;  // 0x130
-    ::pha::game::UnityEngine_Texture2D* m_AtlasTexture;  // 0x138
-    Il2CppArray<::pha::game::UnityEngine_Texture2D*>* m_AtlasTextures;  // 0x140
+    Il2CppObject* m_GlyphTable;  // 0x118
+    Il2CppObject* m_GlyphLookupDictionary;  // 0x120
+    Il2CppObject* m_CharacterTable;  // 0x128
+    Il2CppObject* m_CharacterLookupDictionary;  // 0x130
+    Il2CppObject* m_AtlasTexture;  // 0x138
+    Il2CppObject* m_AtlasTextures;  // 0x140
     int32_t m_AtlasTextureIndex;  // 0x148
     bool m_IsMultiAtlasTexturesEnabled;  // 0x14c
-    bool m_ClearDynamicDataOnBuild;  // 0x14d
-    uint8_t _pad_0x14e[0x2];
+    bool m_GetFontFeatures;  // 0x14d
+    bool m_ClearDynamicDataOnBuild;  // 0x14e
+    uint8_t _pad_0x14f[0x1];
     int32_t m_AtlasWidth;  // 0x150
     int32_t m_AtlasHeight;  // 0x154
     int32_t m_AtlasPadding;  // 0x158
-    int32_t m_AtlasRenderMode;  // 0x15c
-    ::pha::game::System_Collections_Generic_List_GlyphRect_* m_UsedGlyphRects;  // 0x160
-    ::pha::game::System_Collections_Generic_List_GlyphRect_* m_FreeGlyphRects;  // 0x168
-    ::pha::game::UnityEngine_TextCore_Text_FontFeatureTable* m_FontFeatureTable;  // 0x170
-    ::pha::game::System_Collections_Generic_List_FontAsset_* m_FallbackFontAssetTable;  // 0x178
-    Il2CppArray<::pha::game::UnityEngine_TextCore_Text_FontWeightPair*>* m_FontWeightTable;  // 0x180
-    float m_RegularStyleWeight;  // 0x188
-    float m_RegularStyleSpacing;  // 0x18c
-    float m_BoldStyleWeight;  // 0x190
-    float m_BoldStyleSpacing;  // 0x194
-    uint8_t m_ItalicStyleSlant;  // 0x198
-    uint8_t m_TabMultiple;  // 0x199
-    bool IsFontAssetLookupTablesDirty;  // 0x19a
-    uint8_t _pad_0x19b[0x5];
-    ::pha::game::System_Collections_Generic_List_Glyph_* m_GlyphsToRender;  // 0x1a0
-    ::pha::game::System_Collections_Generic_List_Glyph_* m_GlyphsRendered;  // 0x1a8
-    ::pha::game::System_Collections_Generic_List_uint_* m_GlyphIndexList;  // 0x1b0
-    ::pha::game::System_Collections_Generic_List_uint_* m_GlyphIndexListNewlyAdded;  // 0x1b8
-    ::pha::game::System_Collections_Generic_List_uint_* m_GlyphsToAdd;  // 0x1c0
-    ::pha::game::System_Collections_Generic_HashSet_uint_* m_GlyphsToAddLookup;  // 0x1c8
-    ::pha::game::System_Collections_Generic_List_Character_* m_CharactersToAdd;  // 0x1d0
-    ::pha::game::System_Collections_Generic_HashSet_uint_* m_CharactersToAddLookup;  // 0x1d8
-    ::pha::game::System_Collections_Generic_List_uint_* s_MissingCharacterList;  // 0x1e0
-    ::pha::game::System_Collections_Generic_HashSet_uint_* m_MissingUnicodesFromFontFile;  // 0x1e8
+    Il2CppObject* m_AtlasRenderMode;  // 0x15c
+    Il2CppObject* m_UsedGlyphRects() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x160, sizeof(value)); return value; }
+    uint8_t _pad_0x164[0x4];
+    Il2CppObject* m_FreeGlyphRects;  // 0x168
+    Il2CppObject* m_FontFeatureTable;  // 0x170
+    bool m_ShouldReimportFontFeatures;  // 0x178
+    uint8_t _pad_0x179[0x7];
+    Il2CppObject* m_FallbackFontAssetTable;  // 0x180
+    Il2CppObject* m_FontWeightTable;  // 0x188
+    float m_RegularStyleWeight;  // 0x190
+    float m_RegularStyleSpacing;  // 0x194
+    float m_BoldStyleWeight;  // 0x198
+    float m_BoldStyleSpacing;  // 0x19c
+    uint8_t m_ItalicStyleSlant;  // 0x1a0
+    uint8_t m_TabMultiple;  // 0x1a1
+    bool IsFontAssetLookupTablesDirty;  // 0x1a2
+    uint8_t _pad_0x1a3[0x5];
+    Il2CppObject* m_NativeFontAsset;  // 0x1a8
+    Il2CppObject* m_GlyphsToRender;  // 0x1b0
+    Il2CppObject* m_GlyphsRendered;  // 0x1b8
+    Il2CppObject* m_GlyphIndexList;  // 0x1c0
+    Il2CppObject* m_GlyphIndexListNewlyAdded;  // 0x1c8
+    Il2CppObject* m_GlyphsToAdd;  // 0x1d0
+    Il2CppObject* m_GlyphsToAddLookup;  // 0x1d8
+    Il2CppObject* m_CharactersToAdd;  // 0x1e0
+    Il2CppObject* m_CharactersToAddLookup;  // 0x1e8
+    Il2CppObject* s_MissingCharacterList;  // 0x1f0
+    Il2CppObject* m_MissingUnicodesFromFontFile;  // 0x1f8
+    Il2CppObject* m_VariantGlyphIndexes;  // 0x200
+    bool m_IsClone;  // 0x208
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.FontAsset");
+        return klass;
+    }
+    Il2CppObject* get_fontAssetCreationEditorSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontAssetCreationEditorSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fontAssetCreationEditorSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fontAssetCreationEditorSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sourceFontFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sourceFontFile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sourceFontFile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sourceFontFile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_atlasPopulationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlasPopulationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_atlasPopulationMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_atlasPopulationMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_faceInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_faceInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_faceInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_faceInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_familyNameHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_familyNameHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_familyNameHashCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_familyNameHashCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_styleNameHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_styleNameHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_styleNameHashCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_styleNameHashCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_glyphTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_glyphTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_glyphTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_glyphTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_glyphLookupTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_glyphLookupTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_characterTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_characterTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_characterTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_characterTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_characterLookupTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_characterLookupTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_atlasTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlasTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_atlasTextures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlasTextures", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_atlasTextures(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_atlasTextures", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_atlasTextureCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlasTextureCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_isMultiAtlasTexturesEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isMultiAtlasTexturesEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isMultiAtlasTexturesEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isMultiAtlasTexturesEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_getFontFeatures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_getFontFeatures", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_getFontFeatures(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_getFontFeatures", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_clearDynamicDataOnBuild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clearDynamicDataOnBuild", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_clearDynamicDataOnBuild(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clearDynamicDataOnBuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_atlasWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlasWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_atlasWidth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_atlasWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_atlasHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlasHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_atlasHeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_atlasHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_atlasPadding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlasPadding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_atlasPadding(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_atlasPadding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_atlasRenderMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlasRenderMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_atlasRenderMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_atlasRenderMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsBitmap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBitmap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_usedGlyphRects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_usedGlyphRects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_usedGlyphRects(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_usedGlyphRects", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_freeGlyphRects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_freeGlyphRects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_freeGlyphRects(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_freeGlyphRects", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fontFeatureTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontFeatureTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fontFeatureTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fontFeatureTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fallbackFontAssetTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fallbackFontAssetTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fallbackFontAssetTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fallbackFontAssetTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fontWeightTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontWeightTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fontWeightTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fontWeightTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_regularStyleWeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_regularStyleWeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_regularStyleWeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_regularStyleWeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_regularStyleSpacing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_regularStyleSpacing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_regularStyleSpacing(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_regularStyleSpacing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_boldStyleWeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_boldStyleWeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_boldStyleWeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_boldStyleWeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_boldStyleSpacing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_boldStyleSpacing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_boldStyleSpacing(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_boldStyleSpacing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_italicStyleSlant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_italicStyleSlant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_italicStyleSlant(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_italicStyleSlant", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_tabMultiple() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tabMultiple", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_tabMultiple(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tabMultiple", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* CreateFontAsset(Il2CppString* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFontAsset", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateFontAssetInternal(Il2CppString* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFontAssetInternal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateFontAsset(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFontAsset", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* CreateFontAssetOSFallbackList(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFontAssetOSFallbackList", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateFontAssetWithOSFallbackList(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFontAssetWithOSFallbackList", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateFontAssetFromFamilyName(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFontAssetFromFamilyName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateFontAsset(Il2CppString* a0, int32_t a1, int32_t a2, int32_t a3, Il2CppObject* a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFontAsset", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* CreateFontAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFontAsset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateFontAsset(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, int32_t a4, int32_t a5, Il2CppObject* a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFontAsset", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static Il2CppObject* CreateFontAssetInstance(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppObject* a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFontAssetInstance", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* GetFontAssetByID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFontAssetByID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void RegisterCallbackInstance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCallbackInstance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadFontAssetDefinition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadFontAssetDefinition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeDictionaryLookupTables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeDictionaryLookupTables", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeGlyphLookupDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeGlyphLookupDictionary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeCharacterLookupDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeCharacterLookupDictionary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearFallbackCharacterTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearFallbackCharacterTable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeLigatureSubstitutionLookupDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeLigatureSubstitutionLookupDictionary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeGlyphPairAdjustmentRecordsLookupDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeGlyphPairAdjustmentRecordsLookupDictionary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeMarkToBaseAdjustmentRecordsLookupDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeMarkToBaseAdjustmentRecordsLookupDictionary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeMarkToMarkAdjustmentRecordsLookupDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeMarkToMarkAdjustmentRecordsLookupDictionary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddSynthesizedCharactersAndFaceMetrics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSynthesizedCharactersAndFaceMetrics", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddSynthesizedCharacter(uint32_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSynthesizedCharacter", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AddCharacterToLookupCache(uint32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCharacterToLookupCache", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddCharacterToLookupCache(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCharacterToLookupCache", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool GetCharacterInLookupCache(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacterInLookupCache", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void RemoveCharacterInLookupCache(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCharacterInLookupCache", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool ContainsCharacterInLookupCache(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsCharacterInLookupCache", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    uint32_t CreateCompositeKey(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCompositeKey", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0, a1, a2);
+    }
+    Il2CppObject* LoadFontFace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFontFace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SortCharacterTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortCharacterTable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SortGlyphTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortGlyphTable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SortFontFeatureTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortFontFeatureTable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SortAllTables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortAllTables", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool HasCharacter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasCharacter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasCharacter(char16_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("HasCharacter", {"System.Char", "System.Boolean", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool HasCharacter(uint32_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("HasCharacter", {"System.UInt32", "System.Boolean", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool HasCharacterWithStyle_Internal(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasCharacterWithStyle_Internal", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    bool HasCharacter_Internal(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasCharacter_Internal", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    bool HasCharacters(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasCharacters", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool HasCharacters(Il2CppString* a0, uint32_t a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasCharacters", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool HasCharacters(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasCharacters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppString* GetCharacters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t GetCharactersArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharactersArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    uint32_t GetGlyphIndex(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGlyphIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    uint32_t GetGlyphIndex(uint32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGlyphIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0, a1);
+    }
+    uint32_t GetGlyphVariantIndex(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGlyphVariantIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0, a1);
+    }
+    void UpdateFontAssetData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFontAssetData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearFontAssetData(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearFontAssetData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearCharacterAndGlyphTablesInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearCharacterAndGlyphTablesInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearCharacterAndGlyphTables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearCharacterAndGlyphTables", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearFontFeaturesTables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearFontFeaturesTables", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearAtlasTextures(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearAtlasTextures", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DestroyAtlasTextures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyAtlasTextures", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void RegisterFontAssetForFontFeatureUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterFontAssetForFontFeatureUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterFontAssetForKerningUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterFontAssetForKerningUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UpdateFontFeaturesForFontAssetsInQueue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFontFeaturesForFontAssetsInQueue", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void RegisterAtlasTextureForApply(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterAtlasTextureForApply", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UpdateAtlasTexturesInQueue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAtlasTexturesInQueue", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void UpdateFontAssetsInUpdateQueue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFontAssetsInUpdateQueue", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    bool TryAddCharacters(uint32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryAddCharacters", {"System.UInt32", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryAddCharacters(uint32_t a0, uint32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryAddCharacters", {"System.UInt32", "System.UInt32", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryAddCharacters(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryAddCharacters", {"System.String", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryAddCharacters(Il2CppString* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryAddCharacters", {"System.String", "System.String", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryAddGlyphVariantIndexInternal(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddGlyphVariantIndexInternal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryGetGlyphVariantIndexInternal(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetGlyphVariantIndexInternal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryAddGlyphInternal(uint32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddGlyphInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryAddCharacterInternal(uint32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddCharacterInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryAddCharacterInternal(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddCharacterInternal", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    bool TryAddGlyphToAtlas(uint32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddGlyphToAtlas", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryAddGlyphToTexture(uint32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddGlyphToTexture", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryAddGlyphsToNewAtlasTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddGlyphsToNewAtlasTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetupNewAtlasTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupNewAtlasTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateCharacterAndAddToCache(uint32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCharacterAndAddToCache", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void UpdateFontFeaturesForNewlyAddedGlyphs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFontFeaturesForNewlyAddedGlyphs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateGlyphAdjustmentRecordsForNewGlyphs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGlyphAdjustmentRecordsForNewGlyphs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateGPOSFontFeaturesForNewlyAddedGlyphs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGPOSFontFeaturesForNewlyAddedGlyphs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ImportFontFeatures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportFontFeatures", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateGSUBFontFeaturesForNewGlyphIndex(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGSUBFontFeaturesForNewGlyphIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateLigatureSubstitutionRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLigatureSubstitutionRecords", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddLigatureSubstitutionRecords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLigatureSubstitutionRecords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateGlyphAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGlyphAdjustmentRecords", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddPairAdjustmentRecords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPairAdjustmentRecords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateDiacriticalMarkAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDiacriticalMarkAdjustmentRecords", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddMarkToBaseAdjustmentRecords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMarkToBaseAdjustmentRecords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddMarkToMarkAdjustmentRecords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMarkToMarkAdjustmentRecords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_nativeFontAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nativeFontAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void EnsureNativeFontAssetIsCreated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureNativeFontAssetIsCreated", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateFallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateWeightFallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateWeightFallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateFaceInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFaceInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetFallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool HasRecursion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasRecursion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasRecursionInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasRecursionInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetWeightFallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWeightFallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void CreateHbFaceIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateHbFaceIfNeeded", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void UpdateFallbacks(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFallbacks", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void UpdateWeightFallbacks(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateWeightFallbacks", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void UpdateFaceInfo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFaceInfo", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Destroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Destroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UpdateFallbacks_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFallbacks_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void UpdateWeightFallbacks_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateWeightFallbacks_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* Create_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create_Injected", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void UpdateFaceInfo_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFaceInfo_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    uint8_t _tail_0x209[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_FontAsset) == 0x1f0, "sizeof(UnityEngine_TextCore_Text_FontAsset)");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_SourceFontFileGUID) == 0x38, "UnityEngine_TextCore_Text_FontAsset.m_SourceFontFileGUID");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_fontAssetCreationEditorSettings) == 0x40, "UnityEngine_TextCore_Text_FontAsset.m_fontAssetCreationEditorSettings");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_SourceFontFile) == 0x98, "UnityEngine_TextCore_Text_FontAsset.m_SourceFontFile");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_SourceFontFilePath) == 0xa0, "UnityEngine_TextCore_Text_FontAsset.m_SourceFontFilePath");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_AtlasPopulationMode) == 0xa8, "UnityEngine_TextCore_Text_FontAsset.m_AtlasPopulationMode");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_FaceInfo) == 0xb0, "UnityEngine_TextCore_Text_FontAsset.m_FaceInfo");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_FamilyNameHashCode) == 0x110, "UnityEngine_TextCore_Text_FontAsset.m_FamilyNameHashCode");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_StyleNameHashCode) == 0x114, "UnityEngine_TextCore_Text_FontAsset.m_StyleNameHashCode");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_GlyphTable) == 0x118, "UnityEngine_TextCore_Text_FontAsset.m_GlyphTable");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_GlyphLookupDictionary) == 0x120, "UnityEngine_TextCore_Text_FontAsset.m_GlyphLookupDictionary");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_CharacterTable) == 0x128, "UnityEngine_TextCore_Text_FontAsset.m_CharacterTable");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_CharacterLookupDictionary) == 0x130, "UnityEngine_TextCore_Text_FontAsset.m_CharacterLookupDictionary");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_AtlasTexture) == 0x138, "UnityEngine_TextCore_Text_FontAsset.m_AtlasTexture");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_AtlasTextures) == 0x140, "UnityEngine_TextCore_Text_FontAsset.m_AtlasTextures");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_AtlasTextureIndex) == 0x148, "UnityEngine_TextCore_Text_FontAsset.m_AtlasTextureIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_IsMultiAtlasTexturesEnabled) == 0x14c, "UnityEngine_TextCore_Text_FontAsset.m_IsMultiAtlasTexturesEnabled");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_GetFontFeatures) == 0x14d, "UnityEngine_TextCore_Text_FontAsset.m_GetFontFeatures");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_ClearDynamicDataOnBuild) == 0x14e, "UnityEngine_TextCore_Text_FontAsset.m_ClearDynamicDataOnBuild");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_AtlasWidth) == 0x150, "UnityEngine_TextCore_Text_FontAsset.m_AtlasWidth");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_AtlasHeight) == 0x154, "UnityEngine_TextCore_Text_FontAsset.m_AtlasHeight");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_AtlasPadding) == 0x158, "UnityEngine_TextCore_Text_FontAsset.m_AtlasPadding");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_AtlasRenderMode) == 0x15c, "UnityEngine_TextCore_Text_FontAsset.m_AtlasRenderMode");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_FreeGlyphRects) == 0x168, "UnityEngine_TextCore_Text_FontAsset.m_FreeGlyphRects");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_FontFeatureTable) == 0x170, "UnityEngine_TextCore_Text_FontAsset.m_FontFeatureTable");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_ShouldReimportFontFeatures) == 0x178, "UnityEngine_TextCore_Text_FontAsset.m_ShouldReimportFontFeatures");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_FallbackFontAssetTable) == 0x180, "UnityEngine_TextCore_Text_FontAsset.m_FallbackFontAssetTable");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_FontWeightTable) == 0x188, "UnityEngine_TextCore_Text_FontAsset.m_FontWeightTable");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_RegularStyleWeight) == 0x190, "UnityEngine_TextCore_Text_FontAsset.m_RegularStyleWeight");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_RegularStyleSpacing) == 0x194, "UnityEngine_TextCore_Text_FontAsset.m_RegularStyleSpacing");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_BoldStyleWeight) == 0x198, "UnityEngine_TextCore_Text_FontAsset.m_BoldStyleWeight");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_BoldStyleSpacing) == 0x19c, "UnityEngine_TextCore_Text_FontAsset.m_BoldStyleSpacing");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_ItalicStyleSlant) == 0x1a0, "UnityEngine_TextCore_Text_FontAsset.m_ItalicStyleSlant");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_TabMultiple) == 0x1a1, "UnityEngine_TextCore_Text_FontAsset.m_TabMultiple");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, IsFontAssetLookupTablesDirty) == 0x1a2, "UnityEngine_TextCore_Text_FontAsset.IsFontAssetLookupTablesDirty");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_NativeFontAsset) == 0x1a8, "UnityEngine_TextCore_Text_FontAsset.m_NativeFontAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_GlyphsToRender) == 0x1b0, "UnityEngine_TextCore_Text_FontAsset.m_GlyphsToRender");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_GlyphsRendered) == 0x1b8, "UnityEngine_TextCore_Text_FontAsset.m_GlyphsRendered");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_GlyphIndexList) == 0x1c0, "UnityEngine_TextCore_Text_FontAsset.m_GlyphIndexList");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_GlyphIndexListNewlyAdded) == 0x1c8, "UnityEngine_TextCore_Text_FontAsset.m_GlyphIndexListNewlyAdded");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_GlyphsToAdd) == 0x1d0, "UnityEngine_TextCore_Text_FontAsset.m_GlyphsToAdd");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_GlyphsToAddLookup) == 0x1d8, "UnityEngine_TextCore_Text_FontAsset.m_GlyphsToAddLookup");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_CharactersToAdd) == 0x1e0, "UnityEngine_TextCore_Text_FontAsset.m_CharactersToAdd");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_CharactersToAddLookup) == 0x1e8, "UnityEngine_TextCore_Text_FontAsset.m_CharactersToAddLookup");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, s_MissingCharacterList) == 0x1f0, "UnityEngine_TextCore_Text_FontAsset.s_MissingCharacterList");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_MissingUnicodesFromFontFile) == 0x1f8, "UnityEngine_TextCore_Text_FontAsset.m_MissingUnicodesFromFontFile");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_VariantGlyphIndexes) == 0x200, "UnityEngine_TextCore_Text_FontAsset.m_VariantGlyphIndexes");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAsset, m_IsClone) == 0x208, "UnityEngine_TextCore_Text_FontAsset.m_IsClone");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,163 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Networking_DownloadHandler : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Networking_DownloadHandler : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Networking.DownloadHandler");
+        return klass;
+    }
+    void ReleaseFromScripting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseFromScripting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t get_data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetNativeData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNativeData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t GetData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* GetText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetTextEncoder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextEncoder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* GetContentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool ReceiveData(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void ReceiveContentLengthHeader(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveContentLengthHeader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReceiveContentLength(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveContentLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompleteContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    static uint8_t InternalGetByteArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetByteArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static Il2CppObject* InternalGetNativeArray(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetNativeArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void DisposeNativeArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeNativeArray", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void CreateNativeArrayForNativeData(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNativeArrayForNativeData", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ReleaseFromScripting_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseFromScripting_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetContentType_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContentType_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Networking_DownloadHandler) == 0x18, "sizeof(UnityEngine_Networking_DownloadHandler)");
+static_assert(offsetof(UnityEngine_Networking_DownloadHandler, m_Ptr) == 0x10, "UnityEngine_Networking_DownloadHandler.m_Ptr");
 
 }  // namespace pha::game

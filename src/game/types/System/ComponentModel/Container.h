@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_ComponentCollection;
-struct System_ComponentModel_ContainerFilterService;
-struct System_ComponentModel_ISite;
-
-struct alignas(8) System_ComponentModel_Container : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_ComponentModel_ISite*>* sites;  // 0x10
+#pragma pack(push, 1)
+struct System_ComponentModel_Container : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* sites;  // 0x10
     int32_t siteCount;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_ComponentModel_ComponentCollection* components;  // 0x20
-    ::pha::game::System_ComponentModel_ContainerFilterService* filter;  // 0x28
+    Il2CppObject* components;  // 0x20
+    Il2CppObject* filter;  // 0x28
     bool checkedFilter;  // 0x30
     uint8_t _pad_0x31[0x7];
     Il2CppObject* syncObj;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.Container");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Add(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* CreateSite(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSite", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetService(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetService", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Components() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Components", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Remove(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveWithoutUnsiting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveWithoutUnsiting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ValidateName(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateName", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_Container) == 0x40, "sizeof(System_ComponentModel_Container)");
+static_assert(offsetof(System_ComponentModel_Container, sites) == 0x10, "System_ComponentModel_Container.sites");
+static_assert(offsetof(System_ComponentModel_Container, siteCount) == 0x18, "System_ComponentModel_Container.siteCount");
+static_assert(offsetof(System_ComponentModel_Container, components) == 0x20, "System_ComponentModel_Container.components");
+static_assert(offsetof(System_ComponentModel_Container, filter) == 0x28, "System_ComponentModel_Container.filter");
+static_assert(offsetof(System_ComponentModel_Container, checkedFilter) == 0x30, "System_ComponentModel_Container.checkedFilter");
+static_assert(offsetof(System_ComponentModel_Container, syncObj) == 0x38, "System_ComponentModel_Container.syncObj");
 
 }  // namespace pha::game

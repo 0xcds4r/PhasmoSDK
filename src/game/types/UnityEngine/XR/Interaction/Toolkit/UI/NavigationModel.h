@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/UI/NavigationModel/ImplementationData.h"
+#include "game/types/NavigationModel/ImplementationData.h"
 
 namespace pha::game {
 
@@ -29,16 +30,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_XR_Interaction_Toolkit_UI_NavigationModel {
-    ::pha::unity::Vector2 _move_k__BackingField;  // 0x0
-    int32_t _submitButtonDelta_k__BackingField;  // 0x8
-    int32_t _cancelButtonDelta_k__BackingField;  // 0xc
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_NavigationModel_ImplementationData _implementationData_k__BackingField;  // 0x10
+    uint8_t _pad_0x0[0x1c];
     bool m_SubmitButtonDown;  // 0x1c
     bool m_CancelButtonDown;  // 0x1d
-    uint8_t _tail_0x1e[0x2];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.NavigationModel");
+        return klass;
+    }
+    Il2CppObject* get_move() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_move", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_move(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_move", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_submitButtonDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_submitButtonDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_submitButtonDown(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_submitButtonDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_submitButtonDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_submitButtonDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_submitButtonDelta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_submitButtonDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_cancelButtonDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cancelButtonDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_cancelButtonDown(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cancelButtonDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_cancelButtonDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cancelButtonDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_cancelButtonDelta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cancelButtonDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::NavigationModel_ImplementationData get_implementationData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_implementationData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::NavigationModel_ImplementationData>(this);
+    }
+    void set_implementationData(::pha::game::NavigationModel_ImplementationData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_implementationData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFrameFinished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFrameFinished", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_NavigationModel) == 0x20, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_NavigationModel)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_NavigationModel, m_SubmitButtonDown) == 0x1c, "UnityEngine_XR_Interaction_Toolkit_UI_NavigationModel.m_SubmitButtonDown");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_NavigationModel, m_CancelButtonDown) == 0x1d, "UnityEngine_XR_Interaction_Toolkit_UI_NavigationModel.m_CancelButtonDown");
 
 }  // namespace pha::game

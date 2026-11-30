@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,40 +28,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_GameObject_;
-struct UnityEngine_Canvas;
-struct UnityEngine_RectTransform;
-struct UnityEngine_RenderTexture;
-struct UnityEngine_UI_Graphic;
-struct VIVE_OpenXR_CompositionLayer_CompositionLayer;
-
-struct alignas(8) VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Canvas* sourceCanvas;  // 0x20
-    ::pha::game::UnityEngine_RectTransform* sourceCanvasRectTransform;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_UI_Graphic*>* graphicComponents;  // 0x30
-    ::pha::unity::Camera* canvasRenderCamera;  // 0x38
-    ::pha::game::UnityEngine_RenderTexture* canvasRenderTexture;  // 0x40
-    ::pha::unity::GameObject* canvasCompositionLayerGO;  // 0x48
-    ::pha::game::VIVE_OpenXR_CompositionLayer_CompositionLayer* canvasCompositionLayer;  // 0x50
+#pragma pack(push, 1)
+struct VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas : ::pha::unity::MonoBehaviour {
+    Il2CppObject* sourceCanvas;  // 0x20
+    Il2CppObject* sourceCanvasRectTransform;  // 0x28
+    Il2CppObject* graphicComponents;  // 0x30
+    Il2CppObject* canvasRenderCamera;  // 0x38
+    Il2CppObject* canvasRenderTexture;  // 0x40
+    Il2CppObject* canvasCompositionLayerGO;  // 0x48
+    Il2CppObject* canvasCompositionLayer;  // 0x50
     uint32_t maxRenderTextureSize;  // 0x58
-    int32_t layerType;  // 0x5c
-    int32_t layerVisibility;  // 0x60
-    ::pha::unity::Color cameraBGColor;  // 0x64
-    uint8_t _pad_0x74[0x4];
-    ::pha::game::System_Collections_Generic_List_GameObject_* backgroundGO;  // 0x78
+    ::pha::game::CompositionLayer_LayerType layerType;  // 0x5c
+    ::pha::game::CompositionLayer_Visibility layerVisibility;  // 0x60
+    Il2CppObject* cameraBGColor;  // 0x64
+    uint8_t _pad_0x6c[0xc];
+    Il2CppObject* backgroundGO;  // 0x78
     bool enableAlphaBlendingCorrection;  // 0x80
     uint8_t _pad_0x81[0x3];
     uint32_t compositionDepth;  // 0x84
     uint32_t renderPriority;  // 0x88
     uint8_t _pad_0x8c[0x4];
-    ::pha::unity::GameObject* trackingOrigin;  // 0x90
-    int32_t previousLayerType;  // 0x98
-    int32_t previousLayerVisibility;  // 0x9c
+    Il2CppObject* trackingOrigin;  // 0x90
+    ::pha::game::CompositionLayer_LayerType previousLayerType;  // 0x98
+    ::pha::game::CompositionLayer_Visibility previousLayerVisibility;  // 0x9c
     uint32_t previousCompositionDepth;  // 0xa0
     uint8_t _pad_0xa4[0x4];
-    ::pha::unity::GameObject* previousTrackingOrigin;  // 0xa8
+    Il2CppObject* previousTrackingOrigin;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.CompositionLayer.CompositionLayerUICanvas");
+        return klass;
+    }
+    uint32_t GetRenderPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void SetRenderPriority(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderPriority", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReplaceUIMaterials() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplaceUIMaterials", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateUIElementBlendMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUIElementBlendMode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetUIShaderBlendMode(Il2CppObject* a0, ::pha::game::CompositionLayerUICanvas_UIShaderBlendMode a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUIShaderBlendMode", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas) == 0xb0, "sizeof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas)");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, sourceCanvas) == 0x20, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.sourceCanvas");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, sourceCanvasRectTransform) == 0x28, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.sourceCanvasRectTransform");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, graphicComponents) == 0x30, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.graphicComponents");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, canvasRenderCamera) == 0x38, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.canvasRenderCamera");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, canvasRenderTexture) == 0x40, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.canvasRenderTexture");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, canvasCompositionLayerGO) == 0x48, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.canvasCompositionLayerGO");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, canvasCompositionLayer) == 0x50, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.canvasCompositionLayer");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, maxRenderTextureSize) == 0x58, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.maxRenderTextureSize");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, layerType) == 0x5c, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.layerType");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, layerVisibility) == 0x60, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.layerVisibility");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, cameraBGColor) == 0x64, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.cameraBGColor");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, backgroundGO) == 0x78, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.backgroundGO");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, enableAlphaBlendingCorrection) == 0x80, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.enableAlphaBlendingCorrection");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, compositionDepth) == 0x84, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.compositionDepth");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, renderPriority) == 0x88, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.renderPriority");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, trackingOrigin) == 0x90, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.trackingOrigin");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, previousLayerType) == 0x98, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.previousLayerType");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, previousLayerVisibility) == 0x9c, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.previousLayerVisibility");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, previousCompositionDepth) == 0xa0, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.previousCompositionDepth");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas, previousTrackingOrigin) == 0xa8, "VIVE_OpenXR_CompositionLayer_CompositionLayerUICanvas.previousTrackingOrigin");
 
 }  // namespace pha::game

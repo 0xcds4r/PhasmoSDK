@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_EventAttribute : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* id;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_VFX_EventAttribute : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* id;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.EventAttribute");
+        return klass;
+    }
+    bool ApplyToVFX(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyToVFX", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_EventAttribute) == 0x18, "sizeof(UnityEngine_VFX_EventAttribute)");
+static_assert(offsetof(UnityEngine_VFX_EventAttribute, id) == 0x10, "UnityEngine_VFX_EventAttribute.id");
 
 }  // namespace pha::game

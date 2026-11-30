@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_DeserializeMethod;
-struct ExitGames_Client_Photon_DeserializeStreamMethod;
-struct ExitGames_Client_Photon_SerializeMethod;
-struct ExitGames_Client_Photon_SerializeStreamMethod;
-struct System_Type;
-
-struct alignas(8) ExitGames_Client_Photon_CustomType : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_CustomType : ::pha::il2cpp::Il2CppObject {
     uint8_t Code;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Type* Type;  // 0x18
-    ::pha::game::ExitGames_Client_Photon_SerializeMethod* SerializeFunction;  // 0x20
-    ::pha::game::ExitGames_Client_Photon_DeserializeMethod* DeserializeFunction;  // 0x28
-    ::pha::game::ExitGames_Client_Photon_SerializeStreamMethod* SerializeStreamFunction;  // 0x30
-    ::pha::game::ExitGames_Client_Photon_DeserializeStreamMethod* DeserializeStreamFunction;  // 0x38
+    Il2CppObject* Type;  // 0x18
+    Il2CppObject* SerializeFunction;  // 0x20
+    Il2CppObject* DeserializeFunction;  // 0x28
+    Il2CppObject* SerializeStreamFunction;  // 0x30
+    Il2CppObject* DeserializeStreamFunction;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.CustomType");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_CustomType) == 0x40, "sizeof(ExitGames_Client_Photon_CustomType)");
+static_assert(offsetof(ExitGames_Client_Photon_CustomType, Code) == 0x10, "ExitGames_Client_Photon_CustomType.Code");
+static_assert(offsetof(ExitGames_Client_Photon_CustomType, Type) == 0x18, "ExitGames_Client_Photon_CustomType.Type");
+static_assert(offsetof(ExitGames_Client_Photon_CustomType, SerializeFunction) == 0x20, "ExitGames_Client_Photon_CustomType.SerializeFunction");
+static_assert(offsetof(ExitGames_Client_Photon_CustomType, DeserializeFunction) == 0x28, "ExitGames_Client_Photon_CustomType.DeserializeFunction");
+static_assert(offsetof(ExitGames_Client_Photon_CustomType, SerializeStreamFunction) == 0x30, "ExitGames_Client_Photon_CustomType.SerializeStreamFunction");
+static_assert(offsetof(ExitGames_Client_Photon_CustomType, DeserializeStreamFunction) == 0x38, "ExitGames_Client_Photon_CustomType.DeserializeStreamFunction");
 
 }  // namespace pha::game

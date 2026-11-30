@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/InteropServices/GCHandle.h"
-#include "game/types/UnityEngine/UIElements/BackgroundPosition.h"
-#include "game/types/UnityEngine/UIElements/BackgroundRepeat.h"
-#include "game/types/UnityEngine/UIElements/Length.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,18 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_StyleSheets_StyleValue : ::pha::il2cpp::Il2CppObject {
-    int32_t id;  // 0x10
-    int32_t keyword;  // 0x14
-    float number;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_UIElements_Length length;  // 0x20
-    ::pha::unity::Color color;  // 0x28
-    ::pha::game::System_Runtime_InteropServices_GCHandle resource;  // 0x38
-    ::pha::game::UnityEngine_UIElements_BackgroundPosition position;  // 0x40
-    ::pha::game::UnityEngine_UIElements_BackgroundRepeat repeat;  // 0x50
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheets_StyleValue {
+    Il2CppObject* id;  // 0x0
+    Il2CppObject* keyword() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    float number;  // 0x8
+    Il2CppObject* length() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    Il2CppObject* color() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    Il2CppObject* resource() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    Il2CppObject* position() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    Il2CppObject* repeat() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.StyleValue");
+        return klass;
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_StyleValue) == 0x58, "sizeof(UnityEngine_UIElements_StyleSheets_StyleValue)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StyleValue, id) == 0x0, "UnityEngine_UIElements_StyleSheets_StyleValue.id");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StyleValue, number) == 0x8, "UnityEngine_UIElements_StyleSheets_StyleValue.number");
 
 }  // namespace pha::game

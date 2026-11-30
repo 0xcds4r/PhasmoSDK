@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,71 +32,46 @@ using il2cpp::Il2CppString;
 
 struct DOTSSignal;
 struct EventItem;
-struct Photon_Realtime_Player;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct Jackalope : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::DOTSSignal* jackalopeDotsSignal;  // 0x28
-    ::pha::unity::AudioSource* audioSource;  // 0x30
+    Il2CppObject* audioSource;  // 0x30
     ::pha::game::EventItem* eventItem;  // 0x38
     int32_t attackChance;  // 0x40
     int32_t runAwayChance;  // 0x44
     int32_t attackSanityChange;  // 0x48
     int32_t runAwaySanityChange;  // 0x4c
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* attackClip;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runAwayClip;  // 0x58
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* triggerHuntClip;  // 0x60
-    ::pha::il2cpp::Il2CppString* attackAnimTrigger;  // 0x68
-    ::pha::il2cpp::Il2CppString* runAwayAnimTrigger;  // 0x70
-    ::pha::il2cpp::Il2CppString* huntAnimTrigger;  // 0x78
+    Il2CppObject* attackClip;  // 0x50
+    Il2CppObject* runAwayClip;  // 0x58
+    Il2CppObject* triggerHuntClip;  // 0x60
+    Il2CppString* attackAnimTrigger;  // 0x68
+    Il2CppString* runAwayAnimTrigger;  // 0x70
+    Il2CppString* huntAnimTrigger;  // 0x78
     float jackalopeAttackSpeed;  // 0x80
     float jackalopeRunAwaySpeed;  // 0x84
     float completionDelay;  // 0x88
     float runAwayDirectionAvoidTargetAngle;  // 0x8c
-    float runAwayGhostSpeedModifier;  // 0x90
-    float disappearJackalopeAttackTime;  // 0x94
-    float disappearJackalopeRunAwayTime;  // 0x98
-    float disappearJackalopeTriggerHuntTime;  // 0x9c
-    float jackalopeDetectionTime;  // 0xa0
-    bool dropHeldItemsOnAttack;  // 0xa4
-    uint8_t _pad_0xa5[0x3];
-    float forwardAxisCorrection;  // 0xa8
-    bool updateTransforms;  // 0xac
-    bool eventComplete;  // 0xad
-    uint8_t _pad_0xae[0x2];
-    float jackalopeDetectionTimeAccum;  // 0xb0
-    float jackalopeSpeed;  // 0xb4
+    float runAwayGhostSpeedReductionValue;  // 0x90
+    float minimumGhostSpeed;  // 0x94
+    float maximumGhostSpeed;  // 0x98
+    float disappearJackalopeAttackTime;  // 0x9c
+    float disappearJackalopeRunAwayTime;  // 0xa0
+    float disappearJackalopeTriggerHuntTime;  // 0xa4
+    float jackalopeDetectionTime;  // 0xa8
+    bool dropHeldItemsOnAttack;  // 0xac
+    uint8_t _pad_0xad[0x3];
+    float forwardAxisCorrection;  // 0xb0
+    uint8_t _pad_0xb4[0x4];
+    Il2CppObject* field_b8;  // 0xb8
+    bool field_c0;  // 0xc0
+    bool field_c1;  // 0xc1
+    uint8_t _pad_0xc2[0x2];
+    float field_c4;  // 0xc4
+    float field_c8;  // 0xc8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Jackalope");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DetectedJackalopeEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DetectedJackalopeEvent", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* CompleteDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CompleteDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
     }
     void CompleteEvent(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("CompleteEvent", 1);
@@ -104,15 +80,29 @@ struct Jackalope : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void DecideAction(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DecideAction", 1);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Attack(int32_t a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("Attack", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void TriggerHunt(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerHunt", 2);
         if (!method) {
             return;
         }
@@ -125,49 +115,23 @@ struct Jackalope : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1, a2);
     }
-    void TriggerHunt(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TriggerHunt", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppObject* FaceAwayFromPlayer(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FaceAwayFromPlayer", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void PlaySoundCue(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaySoundCue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* DisableJackalope(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisableJackalope", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void SaveCompleteState() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SaveCompleteState", 0);
+    void DetectedJackalopeEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetectedJackalopeEvent", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
+    uint8_t _tail_0xcc[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Jackalope, jackalopeDotsSignal) == 0x28, "Jackalope.jackalopeDotsSignal");
 static_assert(offsetof(Jackalope, audioSource) == 0x30, "Jackalope.audioSource");
@@ -186,17 +150,19 @@ static_assert(offsetof(Jackalope, jackalopeAttackSpeed) == 0x80, "Jackalope.jack
 static_assert(offsetof(Jackalope, jackalopeRunAwaySpeed) == 0x84, "Jackalope.jackalopeRunAwaySpeed");
 static_assert(offsetof(Jackalope, completionDelay) == 0x88, "Jackalope.completionDelay");
 static_assert(offsetof(Jackalope, runAwayDirectionAvoidTargetAngle) == 0x8c, "Jackalope.runAwayDirectionAvoidTargetAngle");
-static_assert(offsetof(Jackalope, runAwayGhostSpeedModifier) == 0x90, "Jackalope.runAwayGhostSpeedModifier");
-static_assert(offsetof(Jackalope, disappearJackalopeAttackTime) == 0x94, "Jackalope.disappearJackalopeAttackTime");
-static_assert(offsetof(Jackalope, disappearJackalopeRunAwayTime) == 0x98, "Jackalope.disappearJackalopeRunAwayTime");
-static_assert(offsetof(Jackalope, disappearJackalopeTriggerHuntTime) == 0x9c, "Jackalope.disappearJackalopeTriggerHuntTime");
-static_assert(offsetof(Jackalope, jackalopeDetectionTime) == 0xa0, "Jackalope.jackalopeDetectionTime");
-static_assert(offsetof(Jackalope, dropHeldItemsOnAttack) == 0xa4, "Jackalope.dropHeldItemsOnAttack");
-static_assert(offsetof(Jackalope, forwardAxisCorrection) == 0xa8, "Jackalope.forwardAxisCorrection");
-static_assert(offsetof(Jackalope, updateTransforms) == 0xac, "Jackalope.updateTransforms");
-static_assert(offsetof(Jackalope, eventComplete) == 0xad, "Jackalope.eventComplete");
-static_assert(offsetof(Jackalope, jackalopeDetectionTimeAccum) == 0xb0, "Jackalope.jackalopeDetectionTimeAccum");
-static_assert(offsetof(Jackalope, jackalopeSpeed) == 0xb4, "Jackalope.jackalopeSpeed");
-static_assert(sizeof(Jackalope) == 0xb8, "sizeof(Jackalope)");
+static_assert(offsetof(Jackalope, runAwayGhostSpeedReductionValue) == 0x90, "Jackalope.runAwayGhostSpeedReductionValue");
+static_assert(offsetof(Jackalope, minimumGhostSpeed) == 0x94, "Jackalope.minimumGhostSpeed");
+static_assert(offsetof(Jackalope, maximumGhostSpeed) == 0x98, "Jackalope.maximumGhostSpeed");
+static_assert(offsetof(Jackalope, disappearJackalopeAttackTime) == 0x9c, "Jackalope.disappearJackalopeAttackTime");
+static_assert(offsetof(Jackalope, disappearJackalopeRunAwayTime) == 0xa0, "Jackalope.disappearJackalopeRunAwayTime");
+static_assert(offsetof(Jackalope, disappearJackalopeTriggerHuntTime) == 0xa4, "Jackalope.disappearJackalopeTriggerHuntTime");
+static_assert(offsetof(Jackalope, jackalopeDetectionTime) == 0xa8, "Jackalope.jackalopeDetectionTime");
+static_assert(offsetof(Jackalope, dropHeldItemsOnAttack) == 0xac, "Jackalope.dropHeldItemsOnAttack");
+static_assert(offsetof(Jackalope, forwardAxisCorrection) == 0xb0, "Jackalope.forwardAxisCorrection");
+static_assert(offsetof(Jackalope, field_b8) == 0xb8, "Jackalope.field_b8");
+static_assert(offsetof(Jackalope, field_c0) == 0xc0, "Jackalope.field_c0");
+static_assert(offsetof(Jackalope, field_c1) == 0xc1, "Jackalope.field_c1");
+static_assert(offsetof(Jackalope, field_c4) == 0xc4, "Jackalope.field_c4");
+static_assert(offsetof(Jackalope, field_c8) == 0xc8, "Jackalope.field_c8");
 
 }  // namespace pha::game

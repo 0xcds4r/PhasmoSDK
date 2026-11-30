@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_KnownHttpVerb : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Name;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_KnownHttpVerb : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Name;  // 0x10
     bool RequireContentBody;  // 0x18
     bool ContentBodyNotAllowed;  // 0x19
     bool ConnectRequest;  // 0x1a
     bool ExpectNoContentResponse;  // 0x1b
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.KnownHttpVerb");
+        return klass;
+    }
+    static Il2CppObject* Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_KnownHttpVerb) == 0x20, "sizeof(System_Net_KnownHttpVerb)");
+static_assert(offsetof(System_Net_KnownHttpVerb, Name) == 0x10, "System_Net_KnownHttpVerb.Name");
+static_assert(offsetof(System_Net_KnownHttpVerb, RequireContentBody) == 0x18, "System_Net_KnownHttpVerb.RequireContentBody");
+static_assert(offsetof(System_Net_KnownHttpVerb, ContentBodyNotAllowed) == 0x19, "System_Net_KnownHttpVerb.ContentBodyNotAllowed");
+static_assert(offsetof(System_Net_KnownHttpVerb, ConnectRequest) == 0x1a, "System_Net_KnownHttpVerb.ConnectRequest");
+static_assert(offsetof(System_Net_KnownHttpVerb, ExpectNoContentResponse) == 0x1b, "System_Net_KnownHttpVerb.ExpectNoContentResponse");
 
 }  // namespace pha::game

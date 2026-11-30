@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VisualDesignCafe_Nature_Zone : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 _DeltaPosition_k__BackingField;  // 0x10
-    ::pha::unity::Vector3 _size;  // 0x1c
-    ::pha::unity::Vector3 _position;  // 0x28
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_Zone : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0xc];
+    Il2CppObject* _size;  // 0x1c
+    uint8_t _pad_0x24[0x4];
+    Il2CppObject* _position;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.Zone");
+        return klass;
+    }
+    Il2CppObject* get_Bounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Bounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Size() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Size", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Size(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Size", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DeltaPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeltaPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DeltaPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeltaPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_Zone) == 0x38, "sizeof(VisualDesignCafe_Nature_Zone)");
+static_assert(offsetof(VisualDesignCafe_Nature_Zone, _size) == 0x1c, "VisualDesignCafe_Nature_Zone._size");
+static_assert(offsetof(VisualDesignCafe_Nature_Zone, _position) == 0x28, "VisualDesignCafe_Nature_Zone._position");
 
 }  // namespace pha::game

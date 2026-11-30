@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,27 +29,53 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Network_PlayerSpot;
-struct Photon_Realtime_Player;
-struct PlayerAudio;
-struct System_Collections_Generic_List_VivoxParticipant_;
-struct System_Collections_Generic_List_string_;
 
+#pragma pack(push, 1)
 struct VivoxVoiceManager : ::pha::unity::MonoBehaviour {
     bool isInitialised;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::il2cpp::Il2CppString* localChannelName;  // 0x28
-    ::pha::il2cpp::Il2CppString* globalChannelName;  // 0x30
-    ::pha::game::System_Collections_Generic_List_string_* blockedPlayers;  // 0x38
-    ::pha::game::System_Collections_Generic_List_VivoxParticipant_* allParticipants;  // 0x40
+    Il2CppString* localChannelName;  // 0x28
+    Il2CppString* globalChannelName;  // 0x30
+    Il2CppObject* blockedPlayers;  // 0x38
+    Il2CppObject* allParticipants;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VivoxVoiceManager");
         return klass;
     }
-    static Il2CppObject* GetStatic_m_Lock() {
-        return StaticClass().GetStaticField<Il2CppObject*>("m_Lock");
+    Il2CppObject* GetParticipantFromUnityID(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParticipantFromUnityID", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
     }
-    static ::pha::game::VivoxVoiceManager* GetStatic_m_Instance() {
-        return StaticClass().GetStaticField<::pha::game::VivoxVoiceManager*>("m_Instance");
+    void SetAudioDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAudioDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void VivoxLogout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VivoxLogout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static ::pha::game::VivoxVoiceManager* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::VivoxVoiceManager*>();
+    }
+    void ConnectToChannels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectToChannels", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -56,34 +83,6 @@ struct VivoxVoiceManager : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetOutputDeviceToNone() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetOutputDeviceToNone", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnParticipantAdded(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnParticipantAdded", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnParticipantAddedWithCachedCommsState(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnParticipantAddedWithCachedCommsState", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void SetBlockVivoxCommunication(Il2CppString* a0, bool a1) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("SetBlockVivoxCommunication", {"System.String", "System.Boolean"});
@@ -99,90 +98,20 @@ struct VivoxVoiceManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void OnParticipantRemoved(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnParticipantRemoved", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnChannelJoined(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnChannelJoined", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void VivoxLogout() {
-        static const il2cpp::Method method = StaticClass().GetMethod("VivoxLogout", 0);
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void SetAudioDevice(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetAudioDevice", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* GetParticipantFromUnityID(Il2CppString* a0, ::pha::game::VivoxChannelType a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetParticipantFromUnityID", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
-    ::pha::game::VivoxChannelType GetParticipantChannelType(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetParticipantChannelType", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::VivoxChannelType>(this, a0);
-    }
-    void ConnectToChannels() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ConnectToChannels", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool TryGetPlayerAudioFromParticipant(Il2CppObject* a0, ::pha::game::PlayerAudio** a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryGetPlayerAudioFromParticipant", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0, a1);
-    }
-    void AttemptRejoinChannel(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptRejoinChannel", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PlayerLeftRoom(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayerLeftRoom", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    static ::pha::game::VivoxVoiceManager* get_Instance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<::pha::game::VivoxVoiceManager*>();
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VivoxVoiceManager, isInitialised) == 0x20, "VivoxVoiceManager.isInitialised");
 static_assert(offsetof(VivoxVoiceManager, localChannelName) == 0x28, "VivoxVoiceManager.localChannelName");
 static_assert(offsetof(VivoxVoiceManager, globalChannelName) == 0x30, "VivoxVoiceManager.globalChannelName");
 static_assert(offsetof(VivoxVoiceManager, blockedPlayers) == 0x38, "VivoxVoiceManager.blockedPlayers");
 static_assert(offsetof(VivoxVoiceManager, allParticipants) == 0x40, "VivoxVoiceManager.allParticipants");
-static_assert(sizeof(VivoxVoiceManager) == 0x48, "sizeof(VivoxVoiceManager)");
 
 }  // namespace pha::game

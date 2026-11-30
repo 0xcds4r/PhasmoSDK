@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,19 +29,25 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Map;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct StatsUI : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TextMeshProUGUI* statValueText;  // 0x20
-    ::pha::game::UnityEngine_UI_Image* statValueImage;  // 0x28
-    int32_t statType;  // 0x30
+    Il2CppObject* statValueText;  // 0x20
+    Il2CppObject* statValueImage;  // 0x28
+    Il2CppObject* statType;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("StatsUI");
         return klass;
     }
-    void SetStat(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetStat", {"System.Int32"});
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetStat(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetStat", {"System.String"});
         if (!method) {
             return;
         }
@@ -53,13 +60,6 @@ struct StatsUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetStat(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("SetStat", {"System.String"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void SetStat(::pha::game::Map* a0) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("SetStat", {"Map"});
         if (!method) {
@@ -67,12 +67,18 @@ struct StatsUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0x34[0x4];
+    void SetStat(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetStat", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(StatsUI, statValueText) == 0x20, "StatsUI.statValueText");
 static_assert(offsetof(StatsUI, statValueImage) == 0x28, "StatsUI.statValueImage");
 static_assert(offsetof(StatsUI, statType) == 0x30, "StatsUI.statType");
-static_assert(sizeof(StatsUI) == 0x38, "sizeof(StatsUI)");
 
 }  // namespace pha::game

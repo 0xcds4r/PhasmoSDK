@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,136 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_CoroutineTween_ColorTween_ColorTweenCallback;
+struct ColorTween_ColorTweenCallback;
 
-struct alignas(8) UnityEngine_UI_CoroutineTween_ColorTween : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UI_CoroutineTween_ColorTween_ColorTweenCallback* m_Target;  // 0x10
-    ::pha::unity::Color m_StartColor;  // 0x18
-    ::pha::unity::Color m_TargetColor;  // 0x28
-    int32_t m_TweenMode;  // 0x38
-    float m_Duration;  // 0x3c
-    bool m_IgnoreTimeScale;  // 0x40
-    uint8_t _tail_0x41[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_UI_CoroutineTween_ColorTween {
+    ::pha::game::ColorTween_ColorTweenCallback* m_Target;  // 0x0
+    Il2CppObject* m_StartColor;  // 0x8
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* m_TargetColor;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    ::pha::game::ColorTween_ColorTweenMode m_TweenMode;  // 0x28
+    float m_Duration;  // 0x2c
+    bool m_IgnoreTimeScale;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.CoroutineTween.ColorTween");
+        return klass;
+    }
+    Il2CppObject* get_startColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_startColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_targetColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_targetColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::ColorTween_ColorTweenMode get_tweenMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tweenMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ColorTween_ColorTweenMode>(this);
+    }
+    void set_tweenMode(::pha::game::ColorTween_ColorTweenMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tweenMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_duration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_duration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ignoreTimeScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreTimeScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreTimeScale(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreTimeScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TweenValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TweenValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddOnChangedCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOnChangedCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetIgnoreTimescale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIgnoreTimescale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float GetDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool ValidTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_CoroutineTween_ColorTween) == 0x48, "sizeof(UnityEngine_UI_CoroutineTween_ColorTween)");
+static_assert(offsetof(UnityEngine_UI_CoroutineTween_ColorTween, m_Target) == 0x0, "UnityEngine_UI_CoroutineTween_ColorTween.m_Target");
+static_assert(offsetof(UnityEngine_UI_CoroutineTween_ColorTween, m_StartColor) == 0x8, "UnityEngine_UI_CoroutineTween_ColorTween.m_StartColor");
+static_assert(offsetof(UnityEngine_UI_CoroutineTween_ColorTween, m_TargetColor) == 0x18, "UnityEngine_UI_CoroutineTween_ColorTween.m_TargetColor");
+static_assert(offsetof(UnityEngine_UI_CoroutineTween_ColorTween, m_TweenMode) == 0x28, "UnityEngine_UI_CoroutineTween_ColorTween.m_TweenMode");
+static_assert(offsetof(UnityEngine_UI_CoroutineTween_ColorTween, m_Duration) == 0x2c, "UnityEngine_UI_CoroutineTween_ColorTween.m_Duration");
+static_assert(offsetof(UnityEngine_UI_CoroutineTween_ColorTween, m_IgnoreTimeScale) == 0x30, "UnityEngine_UI_CoroutineTween_ColorTween.m_IgnoreTimeScale");
 
 }  // namespace pha::game

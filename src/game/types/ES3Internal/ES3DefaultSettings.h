@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,19 @@ using il2cpp::Il2CppString;
 
 struct ES3SerializableSettings;
 
-struct alignas(8) ES3Internal_ES3DefaultSettings : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct ES3Internal_ES3DefaultSettings : ::pha::unity::MonoBehaviour {
     ::pha::game::ES3SerializableSettings* settings;  // 0x20
     bool autoUpdateReferences;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.ES3DefaultSettings");
+        return klass;
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Internal_ES3DefaultSettings) == 0x30, "sizeof(ES3Internal_ES3DefaultSettings)");
+static_assert(offsetof(ES3Internal_ES3DefaultSettings, settings) == 0x20, "ES3Internal_ES3DefaultSettings.settings");
+static_assert(offsetof(ES3Internal_ES3DefaultSettings, autoUpdateReferences) == 0x28, "ES3Internal_ES3DefaultSettings.autoUpdateReferences");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-
-struct alignas(8) UnityEngine_InputSystem_Controls_StickControl : ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _up_k__BackingField;  // 0x198
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _down_k__BackingField;  // 0x1a0
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _left_k__BackingField;  // 0x1a8
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _right_k__BackingField;  // 0x1b0
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Controls_StickControl : ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control {
+    Il2CppObject* _up_k__BackingField;  // 0x20
+    Il2CppObject* _down_k__BackingField;  // 0x28
+    Il2CppObject* _left_k__BackingField;  // 0x30
+    Il2CppObject* _right_k__BackingField;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Controls.StickControl");
+        return klass;
+    }
+    Il2CppObject* get_up() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_up", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_up(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_up", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_down() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_down", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_down(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_down", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_left() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_left", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_left(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_left", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_right() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_right", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_right(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_right", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Controls_StickControl) == 0x1b8, "sizeof(UnityEngine_InputSystem_Controls_StickControl)");
+
 
 }  // namespace pha::game

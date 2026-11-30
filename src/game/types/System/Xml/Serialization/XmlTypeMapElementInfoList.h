@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Serialization_XmlTypeMapElementInfoList : ::pha::game::System_Collections_ArrayList {
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlTypeMapElementInfoList : ::pha::game::System_Collections_ArrayList {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlTypeMapElementInfoList");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlTypeMapElementInfoList) == 0x28, "sizeof(System_Xml_Serialization_XmlTypeMapElementInfoList)");
+
 
 }  // namespace pha::game

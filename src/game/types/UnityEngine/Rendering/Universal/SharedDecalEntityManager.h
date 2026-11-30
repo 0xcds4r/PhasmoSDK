@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,75 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_Universal_DecalEntityManager;
-
-struct alignas(8) UnityEngine_Rendering_Universal_SharedDecalEntityManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_Universal_DecalEntityManager* m_DecalEntityManager;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_SharedDecalEntityManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_DecalEntityManager;  // 0x10
     int32_t m_ReferenceCounter;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.SharedDecalEntityManager");
+        return klass;
+    }
+    Il2CppObject* Get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Release(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDecalAdd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDecalAdd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDecalRemove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDecalRemove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDecalPropertyChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDecalPropertyChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnAllDecalPropertyChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAllDecalPropertyChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDecalMaterialChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDecalMaterialChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_SharedDecalEntityManager) == 0x20, "sizeof(UnityEngine_Rendering_Universal_SharedDecalEntityManager)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_SharedDecalEntityManager, m_DecalEntityManager) == 0x10, "UnityEngine_Rendering_Universal_SharedDecalEntityManager.m_DecalEntityManager");
+static_assert(offsetof(UnityEngine_Rendering_Universal_SharedDecalEntityManager, m_ReferenceCounter) == 0x18, "UnityEngine_Rendering_Universal_SharedDecalEntityManager.m_ReferenceCounter");
 
 }  // namespace pha::game

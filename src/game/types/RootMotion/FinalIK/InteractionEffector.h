@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKEffector;
-struct RootMotion_FinalIK_InteractionObject;
-struct RootMotion_FinalIK_InteractionSystem;
-struct RootMotion_FinalIK_InteractionTarget;
-struct RootMotion_FinalIK_Poser;
-struct System_Collections_Generic_List_bool_;
-
-struct alignas(8) RootMotion_FinalIK_InteractionEffector : ::pha::il2cpp::Il2CppObject {
-    int32_t _effectorType_k__BackingField;  // 0x10
-    bool _isPaused_k__BackingField;  // 0x14
-    uint8_t _pad_0x15[0x3];
-    ::pha::game::RootMotion_FinalIK_InteractionObject* _interactionObject_k__BackingField;  // 0x18
-    ::pha::game::RootMotion_FinalIK_Poser* poser;  // 0x20
-    ::pha::game::RootMotion_FinalIK_IKEffector* effector;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_InteractionEffector : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* poser;  // 0x20
+    Il2CppObject* effector;  // 0x28
     float timer;  // 0x30
     float length;  // 0x34
     float weight;  // 0x38
@@ -52,31 +44,263 @@ struct alignas(8) RootMotion_FinalIK_InteractionEffector : ::pha::il2cpp::Il2Cpp
     float defaultPush;  // 0x50
     float defaultPushParent;  // 0x54
     float defaultBendGoalWeight;  // 0x58
-    float resetTimer;  // 0x5c
-    bool positionWeightUsed;  // 0x60
-    bool rotationWeightUsed;  // 0x61
-    bool pullUsed;  // 0x62
-    bool reachUsed;  // 0x63
-    bool pushUsed;  // 0x64
-    bool pushParentUsed;  // 0x65
-    bool bendGoalWeightUsed;  // 0x66
-    bool pickedUp;  // 0x67
-    bool defaults;  // 0x68
-    bool pickUpOnPostFBBIK;  // 0x69
-    uint8_t _pad_0x6a[0x2];
-    ::pha::unity::Vector3 pickUpPosition;  // 0x6c
-    ::pha::unity::Vector3 pausePositionRelative;  // 0x78
-    ::pha::unity::Quaternion pickUpRotation;  // 0x84
-    ::pha::unity::Quaternion pauseRotationRelative;  // 0x94
-    uint8_t _pad_0xa4[0x4];
-    ::pha::game::RootMotion_FinalIK_InteractionTarget* interactionTarget;  // 0xa8
-    ::pha::unity::Transform* target;  // 0xb0
-    ::pha::game::System_Collections_Generic_List_bool_* triggered;  // 0xb8
-    ::pha::game::RootMotion_FinalIK_InteractionSystem* interactionSystem;  // 0xc0
-    bool started;  // 0xc8
-    uint8_t _tail_0xc9[0x7];
+    float defaultPoserWeight;  // 0x5c
+    float resetTimer;  // 0x60
+    float prevPositionWeight;  // 0x64
+    float prevRotationWeight;  // 0x68
+    float prevRotateBoneWeight;  // 0x6c
+    float prevPull;  // 0x70
+    float prevReach;  // 0x74
+    float prevPush;  // 0x78
+    float prevPushParent;  // 0x7c
+    float prevBendGoalWeight;  // 0x80
+    float prevPoserWeight;  // 0x84
+    float switchTimer;  // 0x88
+    bool positionWeightUsed;  // 0x8c
+    bool rotationWeightUsed;  // 0x8d
+    bool pullUsed;  // 0x8e
+    bool reachUsed;  // 0x8f
+    bool pushUsed;  // 0x90
+    bool pushParentUsed;  // 0x91
+    bool bendGoalWeightUsed;  // 0x92
+    bool poserUsed;  // 0x93
+    bool prevPositionWeightUsed;  // 0x94
+    bool prevRotationWeightUsed;  // 0x95
+    bool prevRotateBoneWeightUsed;  // 0x96
+    bool prevPullUsed;  // 0x97
+    bool prevReachUsed;  // 0x98
+    bool prevPushUsed;  // 0x99
+    bool prevPushParentUsed;  // 0x9a
+    bool prevBendGoalWeightUsed;  // 0x9b
+    bool prevPoserUsed;  // 0x9c
+    bool pickedUp;  // 0x9d
+    bool defaults;  // 0x9e
+    bool pickUpOnPostFBBIK;  // 0x9f
+    Il2CppObject* pickUpPosition;  // 0xa0
+    uint8_t _pad_0xa8[0x4];
+    Il2CppObject* pausePositionRelative;  // 0xac
+    uint8_t _pad_0xb4[0x4];
+    Il2CppObject* prevTargetPosition;  // 0xb8
+    uint8_t _pad_0xc0[0x4];
+    Il2CppObject* pickUpRotation;  // 0xc4
+    uint8_t _pad_0xcc[0x8];
+    Il2CppObject* pauseRotationRelative;  // 0xd4
+    uint8_t _pad_0xdc[0x8];
+    Il2CppObject* prevTargetRotation;  // 0xe4
+    uint8_t _pad_0xec[0x8];
+    Il2CppObject* prevRotateBoneValue;  // 0xf4
+    uint8_t _pad_0xfc[0xc];
+    Il2CppObject* interactionTarget;  // 0x108
+    Il2CppObject* target;  // 0x110
+    Il2CppObject* triggered;  // 0x118
+    Il2CppObject* interactionSystem;  // 0x120
+    bool started;  // 0x128
+    bool isSwitching;  // 0x129
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.InteractionEffector");
+        return klass;
+    }
+    Il2CppObject* get_effectorType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_effectorType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_effectorType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_effectorType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isPaused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPaused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isPaused(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isPaused", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_interactionObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_interactionObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactionObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_inInteraction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inInteraction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Initiate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StoreDefaults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaults", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StorePrevious(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StorePrevious", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Switch(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Switch", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool ResetToDefaults(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetToDefaults", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Pause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pause", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Resume() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Resume", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Update(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    float get_progress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_progress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void TriggerUntriggeredEvents(bool a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerUntriggeredEvents", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void PickUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PickUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnPostFBBIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostFBBIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x12a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_InteractionEffector) == 0xd0, "sizeof(RootMotion_FinalIK_InteractionEffector)");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, poser) == 0x20, "RootMotion_FinalIK_InteractionEffector.poser");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, effector) == 0x28, "RootMotion_FinalIK_InteractionEffector.effector");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, timer) == 0x30, "RootMotion_FinalIK_InteractionEffector.timer");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, length) == 0x34, "RootMotion_FinalIK_InteractionEffector.length");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, weight) == 0x38, "RootMotion_FinalIK_InteractionEffector.weight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, fadeInSpeed) == 0x3c, "RootMotion_FinalIK_InteractionEffector.fadeInSpeed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, defaultPositionWeight) == 0x40, "RootMotion_FinalIK_InteractionEffector.defaultPositionWeight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, defaultRotationWeight) == 0x44, "RootMotion_FinalIK_InteractionEffector.defaultRotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, defaultPull) == 0x48, "RootMotion_FinalIK_InteractionEffector.defaultPull");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, defaultReach) == 0x4c, "RootMotion_FinalIK_InteractionEffector.defaultReach");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, defaultPush) == 0x50, "RootMotion_FinalIK_InteractionEffector.defaultPush");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, defaultPushParent) == 0x54, "RootMotion_FinalIK_InteractionEffector.defaultPushParent");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, defaultBendGoalWeight) == 0x58, "RootMotion_FinalIK_InteractionEffector.defaultBendGoalWeight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, defaultPoserWeight) == 0x5c, "RootMotion_FinalIK_InteractionEffector.defaultPoserWeight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, resetTimer) == 0x60, "RootMotion_FinalIK_InteractionEffector.resetTimer");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevPositionWeight) == 0x64, "RootMotion_FinalIK_InteractionEffector.prevPositionWeight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevRotationWeight) == 0x68, "RootMotion_FinalIK_InteractionEffector.prevRotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevRotateBoneWeight) == 0x6c, "RootMotion_FinalIK_InteractionEffector.prevRotateBoneWeight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevPull) == 0x70, "RootMotion_FinalIK_InteractionEffector.prevPull");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevReach) == 0x74, "RootMotion_FinalIK_InteractionEffector.prevReach");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevPush) == 0x78, "RootMotion_FinalIK_InteractionEffector.prevPush");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevPushParent) == 0x7c, "RootMotion_FinalIK_InteractionEffector.prevPushParent");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevBendGoalWeight) == 0x80, "RootMotion_FinalIK_InteractionEffector.prevBendGoalWeight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevPoserWeight) == 0x84, "RootMotion_FinalIK_InteractionEffector.prevPoserWeight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, switchTimer) == 0x88, "RootMotion_FinalIK_InteractionEffector.switchTimer");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, positionWeightUsed) == 0x8c, "RootMotion_FinalIK_InteractionEffector.positionWeightUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, rotationWeightUsed) == 0x8d, "RootMotion_FinalIK_InteractionEffector.rotationWeightUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, pullUsed) == 0x8e, "RootMotion_FinalIK_InteractionEffector.pullUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, reachUsed) == 0x8f, "RootMotion_FinalIK_InteractionEffector.reachUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, pushUsed) == 0x90, "RootMotion_FinalIK_InteractionEffector.pushUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, pushParentUsed) == 0x91, "RootMotion_FinalIK_InteractionEffector.pushParentUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, bendGoalWeightUsed) == 0x92, "RootMotion_FinalIK_InteractionEffector.bendGoalWeightUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, poserUsed) == 0x93, "RootMotion_FinalIK_InteractionEffector.poserUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevPositionWeightUsed) == 0x94, "RootMotion_FinalIK_InteractionEffector.prevPositionWeightUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevRotationWeightUsed) == 0x95, "RootMotion_FinalIK_InteractionEffector.prevRotationWeightUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevRotateBoneWeightUsed) == 0x96, "RootMotion_FinalIK_InteractionEffector.prevRotateBoneWeightUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevPullUsed) == 0x97, "RootMotion_FinalIK_InteractionEffector.prevPullUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevReachUsed) == 0x98, "RootMotion_FinalIK_InteractionEffector.prevReachUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevPushUsed) == 0x99, "RootMotion_FinalIK_InteractionEffector.prevPushUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevPushParentUsed) == 0x9a, "RootMotion_FinalIK_InteractionEffector.prevPushParentUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevBendGoalWeightUsed) == 0x9b, "RootMotion_FinalIK_InteractionEffector.prevBendGoalWeightUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevPoserUsed) == 0x9c, "RootMotion_FinalIK_InteractionEffector.prevPoserUsed");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, pickedUp) == 0x9d, "RootMotion_FinalIK_InteractionEffector.pickedUp");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, defaults) == 0x9e, "RootMotion_FinalIK_InteractionEffector.defaults");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, pickUpOnPostFBBIK) == 0x9f, "RootMotion_FinalIK_InteractionEffector.pickUpOnPostFBBIK");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, pickUpPosition) == 0xa0, "RootMotion_FinalIK_InteractionEffector.pickUpPosition");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, pausePositionRelative) == 0xac, "RootMotion_FinalIK_InteractionEffector.pausePositionRelative");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevTargetPosition) == 0xb8, "RootMotion_FinalIK_InteractionEffector.prevTargetPosition");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, pickUpRotation) == 0xc4, "RootMotion_FinalIK_InteractionEffector.pickUpRotation");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, pauseRotationRelative) == 0xd4, "RootMotion_FinalIK_InteractionEffector.pauseRotationRelative");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevTargetRotation) == 0xe4, "RootMotion_FinalIK_InteractionEffector.prevTargetRotation");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, prevRotateBoneValue) == 0xf4, "RootMotion_FinalIK_InteractionEffector.prevRotateBoneValue");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, interactionTarget) == 0x108, "RootMotion_FinalIK_InteractionEffector.interactionTarget");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, target) == 0x110, "RootMotion_FinalIK_InteractionEffector.target");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, triggered) == 0x118, "RootMotion_FinalIK_InteractionEffector.triggered");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, interactionSystem) == 0x120, "RootMotion_FinalIK_InteractionEffector.interactionSystem");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, started) == 0x128, "RootMotion_FinalIK_InteractionEffector.started");
+static_assert(offsetof(RootMotion_FinalIK_InteractionEffector, isSwitching) == 0x129, "RootMotion_FinalIK_InteractionEffector.isSwitching");
 
 }  // namespace pha::game

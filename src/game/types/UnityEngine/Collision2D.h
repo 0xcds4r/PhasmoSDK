@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ContactPoint2D;
-
-struct alignas(8) UnityEngine_Collision2D : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Collision2D : ::pha::il2cpp::Il2CppObject {
     int32_t m_Collider;  // 0x10
     int32_t m_OtherCollider;  // 0x14
     int32_t m_Rigidbody;  // 0x18
     int32_t m_OtherRigidbody;  // 0x1c
-    ::pha::unity::Vector2 m_RelativeVelocity;  // 0x20
+    Il2CppObject* m_RelativeVelocity;  // 0x20
     int32_t m_Enabled;  // 0x28
     int32_t m_ContactCount;  // 0x2c
-    Il2CppArray<::pha::game::UnityEngine_ContactPoint2D*>* m_ReusedContacts;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_ContactPoint2D*>* m_LegacyContacts;  // 0x38
+    Il2CppObject* m_ReusedContacts;  // 0x30
+    Il2CppObject* m_LegacyContacts;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Collision2D");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Collision2D) == 0x40, "sizeof(UnityEngine_Collision2D)");
+static_assert(offsetof(UnityEngine_Collision2D, m_Collider) == 0x10, "UnityEngine_Collision2D.m_Collider");
+static_assert(offsetof(UnityEngine_Collision2D, m_OtherCollider) == 0x14, "UnityEngine_Collision2D.m_OtherCollider");
+static_assert(offsetof(UnityEngine_Collision2D, m_Rigidbody) == 0x18, "UnityEngine_Collision2D.m_Rigidbody");
+static_assert(offsetof(UnityEngine_Collision2D, m_OtherRigidbody) == 0x1c, "UnityEngine_Collision2D.m_OtherRigidbody");
+static_assert(offsetof(UnityEngine_Collision2D, m_RelativeVelocity) == 0x20, "UnityEngine_Collision2D.m_RelativeVelocity");
+static_assert(offsetof(UnityEngine_Collision2D, m_Enabled) == 0x28, "UnityEngine_Collision2D.m_Enabled");
+static_assert(offsetof(UnityEngine_Collision2D, m_ContactCount) == 0x2c, "UnityEngine_Collision2D.m_ContactCount");
+static_assert(offsetof(UnityEngine_Collision2D, m_ReusedContacts) == 0x30, "UnityEngine_Collision2D.m_ReusedContacts");
+static_assert(offsetof(UnityEngine_Collision2D, m_LegacyContacts) == 0x38, "UnityEngine_Collision2D.m_LegacyContacts");
 
 }  // namespace pha::game

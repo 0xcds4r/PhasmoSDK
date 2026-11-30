@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,94 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ProfilerStats_TransformData;
-
-struct alignas(8) ProfilerStats_TransformDataRecorder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::ProfilerStats_TransformData* _transformData;  // 0x10
+#pragma pack(push, 1)
+struct ProfilerStats_TransformDataRecorder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _transformData;  // 0x10
     int32_t _recordValuesCount;  // 0x18
     int32_t _valuesBufferCapacity;  // 0x1c
-    Il2CppArray<::pha::unity::Vector3*>* _lastValue;  // 0x20
-    Il2CppArray<::pha::unity::Vector3*>* _valuesBuffer;  // 0x28
+    Il2CppObject* _lastValue;  // 0x20
+    Il2CppObject* _valuesBuffer;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.TransformDataRecorder");
+        return klass;
+    }
+    Il2CppObject* get_transformData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transformData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_ValuesCountPerSample() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValuesCountPerSample", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Values() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Values", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SampleValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SampleValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateValuesBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValuesBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalculateValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OverrideStatInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverrideStatInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetStatInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStatInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_TransformDataRecorder) == 0x30, "sizeof(ProfilerStats_TransformDataRecorder)");
+static_assert(offsetof(ProfilerStats_TransformDataRecorder, _transformData) == 0x10, "ProfilerStats_TransformDataRecorder._transformData");
+static_assert(offsetof(ProfilerStats_TransformDataRecorder, _recordValuesCount) == 0x18, "ProfilerStats_TransformDataRecorder._recordValuesCount");
+static_assert(offsetof(ProfilerStats_TransformDataRecorder, _valuesBufferCapacity) == 0x1c, "ProfilerStats_TransformDataRecorder._valuesBufferCapacity");
+static_assert(offsetof(ProfilerStats_TransformDataRecorder, _lastValue) == 0x20, "ProfilerStats_TransformDataRecorder._lastValue");
+static_assert(offsetof(ProfilerStats_TransformDataRecorder, _valuesBuffer) == 0x28, "ProfilerStats_TransformDataRecorder._valuesBuffer");
 
 }  // namespace pha::game

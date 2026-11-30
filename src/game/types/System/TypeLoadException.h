@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_TypeLoadException : ::pha::game::System_SystemException {
-    ::pha::il2cpp::Il2CppString* ClassName;  // 0x90
-    ::pha::il2cpp::Il2CppString* AssemblyName;  // 0x98
-    ::pha::il2cpp::Il2CppString* MessageArg;  // 0xa0
+#pragma pack(push, 1)
+struct System_TypeLoadException : ::pha::game::System_SystemException {
+    Il2CppString* ClassName;  // 0x90
+    Il2CppString* AssemblyName;  // 0x98
+    Il2CppString* MessageArg;  // 0xa0
     int32_t ResourceId;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.TypeLoadException");
+        return klass;
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetMessageField() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMessageField", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     uint8_t _tail_0xac[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_TypeLoadException) == 0xb0, "sizeof(System_TypeLoadException)");
+static_assert(offsetof(System_TypeLoadException, ClassName) == 0x90, "System_TypeLoadException.ClassName");
+static_assert(offsetof(System_TypeLoadException, AssemblyName) == 0x98, "System_TypeLoadException.AssemblyName");
+static_assert(offsetof(System_TypeLoadException, MessageArg) == 0xa0, "System_TypeLoadException.MessageArg");
+static_assert(offsetof(System_TypeLoadException, ResourceId) == 0xa8, "System_TypeLoadException.ResourceId");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,19 +28,266 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Event;
-struct UnityEngine_UIElements_BaseRuntimePanel;
-struct UnityEngine_UIElements_PanelEventHandler_PointerEvent;
+struct PanelEventHandler_PointerEvent;
 
-struct alignas(8) UnityEngine_UIElements_PanelEventHandler : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
-    ::pha::game::UnityEngine_UIElements_BaseRuntimePanel* m_Panel;  // 0x20
-    ::pha::game::UnityEngine_UIElements_PanelEventHandler_PointerEvent* m_PointerEvent;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_PanelEventHandler : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* m_Panel;  // 0x20
+    ::pha::game::PanelEventHandler_PointerEvent* m_PointerEvent;  // 0x28
     float m_LastClickTime;  // 0x30
     bool m_Selecting;  // 0x34
     uint8_t _pad_0x35[0x3];
-    ::pha::game::UnityEngine_Event* m_Event;  // 0x38
+    Il2CppObject* m_Event;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.PanelEventHandler");
+        return klass;
+    }
+    Il2CppObject* get_panel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_panel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_panel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_panel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectableGameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectableGameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_eventSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isCurrentFocusedPanel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCurrentFocusedPanel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_currentFocusedElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentFocusedElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPanelDestroyed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPanelDestroyed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnElementFocus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnElementFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnElementBlur(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnElementBlur", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSelect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeselect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeselect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCancel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCancel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnScroll(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnScroll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessImguiEvents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessImguiEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessKeyboardEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessKeyboardEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ProcessTabEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTabEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SendTabEvent(Il2CppObject* a0, ::pha::game::NavigationMoveEvent_Direction a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendTabEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SendKeyUpEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendKeyUpEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SendKeyDownEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendKeyDownEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ReadPointerData(::pha::game::PanelEventHandler_PointerEvent* a0, Il2CppObject* a1, ::pha::game::PanelEventHandler_PointerEventType a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadPointerData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_PanelEventHandler) == 0x40, "sizeof(UnityEngine_UIElements_PanelEventHandler)");
+static_assert(offsetof(UnityEngine_UIElements_PanelEventHandler, m_Panel) == 0x20, "UnityEngine_UIElements_PanelEventHandler.m_Panel");
+static_assert(offsetof(UnityEngine_UIElements_PanelEventHandler, m_PointerEvent) == 0x28, "UnityEngine_UIElements_PanelEventHandler.m_PointerEvent");
+static_assert(offsetof(UnityEngine_UIElements_PanelEventHandler, m_LastClickTime) == 0x30, "UnityEngine_UIElements_PanelEventHandler.m_LastClickTime");
+static_assert(offsetof(UnityEngine_UIElements_PanelEventHandler, m_Selecting) == 0x34, "UnityEngine_UIElements_PanelEventHandler.m_Selecting");
+static_assert(offsetof(UnityEngine_UIElements_PanelEventHandler, m_Event) == 0x38, "UnityEngine_UIElements_PanelEventHandler.m_Event");
 
 }  // namespace pha::game

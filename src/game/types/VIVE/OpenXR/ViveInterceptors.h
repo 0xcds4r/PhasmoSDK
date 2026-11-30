@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/ViveInterceptors/XrFrameState.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,11 +30,61 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_ViveInterceptors : ::pha::il2cpp::Il2CppObject {
+struct ViveInterceptors_XrFrameWaitInfo;
+
+#pragma pack(push, 1)
+struct VIVE_OpenXR_ViveInterceptors : ::pha::il2cpp::Il2CppObject {
     bool isInited;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.ViveInterceptors");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* XrGetInstanceProcAddrInterceptor(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrGetInstanceProcAddrInterceptor", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    Il2CppObject* HookGetInstanceProcAddr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HookGetInstanceProcAddr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* XrWaitFrameInterceptor(Il2CppObject* a0, ::pha::game::ViveInterceptors_XrFrameWaitInfo* a1, ::pha::game::ViveInterceptors_XrFrameState* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrWaitFrameInterceptor", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    ::pha::game::ViveInterceptors_XrFrameState GetCurrentFrameState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentFrameState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ViveInterceptors_XrFrameState>(this);
+    }
+    Il2CppObject* GetPredictTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPredictTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_ViveInterceptors) == 0x18, "sizeof(VIVE_OpenXR_ViveInterceptors)");
+static_assert(offsetof(VIVE_OpenXR_ViveInterceptors, isInited) == 0x10, "VIVE_OpenXR_ViveInterceptors.isInited");
 
 }  // namespace pha::game

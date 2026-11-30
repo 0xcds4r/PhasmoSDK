@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Tween_;
-struct UnityEngine_AnimationCurve;
+struct DOTweenAnimation;
 
-struct alignas(8) DG_Tweening_DOTweenAnimation : ::pha::game::DG_Tweening_Core_ABSAnimationComponent {
+#pragma pack(push, 1)
+struct DG_Tweening_DOTweenAnimation : ::pha::game::DG_Tweening_Core_ABSAnimationComponent {
     bool targetIsSelf;  // 0x70
     uint8_t _pad_0x71[0x7];
-    ::pha::unity::GameObject* targetGO;  // 0x78
+    Il2CppObject* targetGO;  // 0x78
     bool tweenTargetIsTargetGO;  // 0x80
     uint8_t _pad_0x81[0x3];
     float delay;  // 0x84
     float duration;  // 0x88
-    int32_t easeType;  // 0x8c
-    ::pha::game::UnityEngine_AnimationCurve* easeCurve;  // 0x90
-    int32_t loopType;  // 0x98
-    int32_t loops;  // 0x9c
-    ::pha::il2cpp::Il2CppString* id;  // 0xa0
+    Il2CppObject* easeType;  // 0x8c
+    Il2CppObject* easeCurve() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x90, sizeof(value)); return value; }
+    uint8_t _pad_0x94[0x4];
+    Il2CppObject* loopType;  // 0x98
+    int32_t loops() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x9c, sizeof(value)); return value; }
+    Il2CppString* id;  // 0xa0
     bool isRelative;  // 0xa8
     bool isFrom;  // 0xa9
     bool isIndependentUpdate;  // 0xaa
@@ -53,35 +55,402 @@ struct alignas(8) DG_Tweening_DOTweenAnimation : ::pha::game::DG_Tweening_Core_A
     bool isActive;  // 0xad
     bool isValid;  // 0xae
     uint8_t _pad_0xaf[0x1];
-    ::pha::unity::Component* target;  // 0xb0
-    int32_t animationType;  // 0xb8
-    int32_t targetType;  // 0xbc
-    int32_t forcedTargetType;  // 0xc0
+    Il2CppObject* target;  // 0xb0
+    ::pha::game::DOTweenAnimation_AnimationType animationType;  // 0xb8
+    ::pha::game::DOTweenAnimation_TargetType targetType;  // 0xbc
+    ::pha::game::DOTweenAnimation_TargetType forcedTargetType;  // 0xc0
     bool autoPlay;  // 0xc4
     bool useTargetAsV3;  // 0xc5
     uint8_t _pad_0xc6[0x2];
     float endValueFloat;  // 0xc8
-    ::pha::unity::Vector3 endValueV3;  // 0xcc
-    ::pha::unity::Vector2 endValueV2;  // 0xd8
-    ::pha::unity::Color endValueColor;  // 0xe0
-    ::pha::il2cpp::Il2CppString* endValueString;  // 0xf0
-    ::pha::unity::Rect endValueRect;  // 0xf8
-    ::pha::unity::Transform* endValueTransform;  // 0x108
+    Il2CppObject* endValueV3;  // 0xcc
+    uint8_t _pad_0xd4[0x4];
+    Il2CppObject* endValueV2;  // 0xd8
+    Il2CppObject* endValueColor;  // 0xe0
+    uint8_t _pad_0xe8[0x8];
+    Il2CppString* endValueString;  // 0xf0
+    Il2CppObject* endValueRect;  // 0xf8
+    uint8_t _pad_0x100[0x8];
+    Il2CppObject* endValueTransform;  // 0x108
     bool optionalBool0;  // 0x110
     bool optionalBool1;  // 0x111
     uint8_t _pad_0x112[0x2];
     float optionalFloat0;  // 0x114
     int32_t optionalInt0;  // 0x118
-    int32_t optionalRotationMode;  // 0x11c
-    int32_t optionalScrambleMode;  // 0x120
-    int32_t optionalShakeRandomnessMode;  // 0x124
-    ::pha::il2cpp::Il2CppString* optionalString;  // 0x128
+    Il2CppObject* optionalRotationMode;  // 0x11c
+    Il2CppObject* optionalScrambleMode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x120, sizeof(value)); return value; }
+    Il2CppObject* optionalShakeRandomnessMode;  // 0x124
+    Il2CppString* optionalString() const { Il2CppString* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x128, sizeof(value)); return value; }
+    uint8_t _pad_0x12c[0x4];
     bool _tweenAutoGenerationCalled;  // 0x130
     uint8_t _pad_0x131[0x3];
     int32_t _playCount;  // 0x134
-    ::pha::game::System_Collections_Generic_List_Tween_* _tmpTweens;  // 0x138
+    Il2CppObject* _tmpTweens;  // 0x138
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.DOTweenAnimation");
+        return klass;
+    }
+    static void add_OnReset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnReset", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_OnReset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnReset", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Dispatch_OnReset(::pha::game::DOTweenAnimation* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispatch_OnReset", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RewindThenRecreateTween() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RewindThenRecreateTween", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RewindThenRecreateTweenAndPlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RewindThenRecreateTweenAndPlay", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RecreateTween() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecreateTween", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RecreateTweenAndPlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecreateTweenAndPlay", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateTween(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTween", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetTweens() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTweens", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetAnimationTarget(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAnimationTarget", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DOPlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlay", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DOPlayBackwards() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayBackwards", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DOPlayForward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayForward", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DOPause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPause", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DOTogglePause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOTogglePause", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DORewind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORewind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DORestart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORestart", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DORestart(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORestart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DOGotoAndPause(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOGotoAndPause", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOGotoAndPlay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOGotoAndPlay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOGoto(float a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOGoto", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DOKill() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOKill", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DOPlayById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOPlayAllById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayAllById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOPauseAllById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPauseAllById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOPlayBackwardsById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayBackwardsById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOPlayBackwardsAllById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayBackwardsAllById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOPlayForwardById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayForwardById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOPlayForwardAllById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayForwardAllById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOPlayNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayNext", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DORewindAndPlayNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORewindAndPlayNext", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DORewindAllById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORewindAllById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DORestartById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORestartById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DORestartAllById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORestartAllById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOKillById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOKillById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOKillAllById(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOKillAllById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static ::pha::game::DOTweenAnimation_TargetType TypeToDOTargetType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TypeToDOTargetType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::DOTweenAnimation_TargetType>(a0);
+    }
+    Il2CppObject* CreateEditorPreview() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEditorPreview", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetTweenGO() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTweenGO", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetTweenTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTweenTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ReEvaluateRelativeTween() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReEvaluateRelativeTween", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_DOTweenAnimation) == 0x140, "sizeof(DG_Tweening_DOTweenAnimation)");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, targetIsSelf) == 0x70, "DG_Tweening_DOTweenAnimation.targetIsSelf");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, targetGO) == 0x78, "DG_Tweening_DOTweenAnimation.targetGO");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, tweenTargetIsTargetGO) == 0x80, "DG_Tweening_DOTweenAnimation.tweenTargetIsTargetGO");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, delay) == 0x84, "DG_Tweening_DOTweenAnimation.delay");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, duration) == 0x88, "DG_Tweening_DOTweenAnimation.duration");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, easeType) == 0x8c, "DG_Tweening_DOTweenAnimation.easeType");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, loopType) == 0x98, "DG_Tweening_DOTweenAnimation.loopType");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, id) == 0xa0, "DG_Tweening_DOTweenAnimation.id");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, isRelative) == 0xa8, "DG_Tweening_DOTweenAnimation.isRelative");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, isFrom) == 0xa9, "DG_Tweening_DOTweenAnimation.isFrom");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, isIndependentUpdate) == 0xaa, "DG_Tweening_DOTweenAnimation.isIndependentUpdate");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, autoKill) == 0xab, "DG_Tweening_DOTweenAnimation.autoKill");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, autoGenerate) == 0xac, "DG_Tweening_DOTweenAnimation.autoGenerate");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, isActive) == 0xad, "DG_Tweening_DOTweenAnimation.isActive");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, isValid) == 0xae, "DG_Tweening_DOTweenAnimation.isValid");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, target) == 0xb0, "DG_Tweening_DOTweenAnimation.target");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, animationType) == 0xb8, "DG_Tweening_DOTweenAnimation.animationType");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, targetType) == 0xbc, "DG_Tweening_DOTweenAnimation.targetType");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, forcedTargetType) == 0xc0, "DG_Tweening_DOTweenAnimation.forcedTargetType");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, autoPlay) == 0xc4, "DG_Tweening_DOTweenAnimation.autoPlay");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, useTargetAsV3) == 0xc5, "DG_Tweening_DOTweenAnimation.useTargetAsV3");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, endValueFloat) == 0xc8, "DG_Tweening_DOTweenAnimation.endValueFloat");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, endValueV3) == 0xcc, "DG_Tweening_DOTweenAnimation.endValueV3");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, endValueV2) == 0xd8, "DG_Tweening_DOTweenAnimation.endValueV2");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, endValueColor) == 0xe0, "DG_Tweening_DOTweenAnimation.endValueColor");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, endValueString) == 0xf0, "DG_Tweening_DOTweenAnimation.endValueString");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, endValueRect) == 0xf8, "DG_Tweening_DOTweenAnimation.endValueRect");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, endValueTransform) == 0x108, "DG_Tweening_DOTweenAnimation.endValueTransform");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, optionalBool0) == 0x110, "DG_Tweening_DOTweenAnimation.optionalBool0");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, optionalBool1) == 0x111, "DG_Tweening_DOTweenAnimation.optionalBool1");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, optionalFloat0) == 0x114, "DG_Tweening_DOTweenAnimation.optionalFloat0");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, optionalInt0) == 0x118, "DG_Tweening_DOTweenAnimation.optionalInt0");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, optionalRotationMode) == 0x11c, "DG_Tweening_DOTweenAnimation.optionalRotationMode");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, optionalShakeRandomnessMode) == 0x124, "DG_Tweening_DOTweenAnimation.optionalShakeRandomnessMode");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, _tweenAutoGenerationCalled) == 0x130, "DG_Tweening_DOTweenAnimation._tweenAutoGenerationCalled");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, _playCount) == 0x134, "DG_Tweening_DOTweenAnimation._playCount");
+static_assert(offsetof(DG_Tweening_DOTweenAnimation, _tmpTweens) == 0x138, "DG_Tweening_DOTweenAnimation._tmpTweens");
 
 }  // namespace pha::game

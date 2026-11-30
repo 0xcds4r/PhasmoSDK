@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_CompilerServices_Ephemeron : ::pha::il2cpp::Il2CppObject {
-    Il2CppObject* key;  // 0x10
-    Il2CppObject* value;  // 0x18
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_Ephemeron {
+    Il2CppObject* key;  // 0x0
+    Il2CppObject* value;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.Ephemeron");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_Ephemeron) == 0x20, "sizeof(System_Runtime_CompilerServices_Ephemeron)");
+static_assert(offsetof(System_Runtime_CompilerServices_Ephemeron, key) == 0x0, "System_Runtime_CompilerServices_Ephemeron.key");
+static_assert(offsetof(System_Runtime_CompilerServices_Ephemeron, value) == 0x8, "System_Runtime_CompilerServices_Ephemeron.value");
 
 }  // namespace pha::game

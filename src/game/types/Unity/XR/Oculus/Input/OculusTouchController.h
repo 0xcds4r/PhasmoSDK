@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,37 +30,337 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_AxisControl;
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_IntegerControl;
-struct UnityEngine_InputSystem_Controls_QuaternionControl;
-struct UnityEngine_InputSystem_Controls_Vector2Control;
-struct UnityEngine_InputSystem_Controls_Vector3Control;
-
-struct alignas(8) Unity_XR_Oculus_Input_OculusTouchController : ::pha::game::UnityEngine_InputSystem_XR_XRControllerWithRumble {
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control* _thumbstick_k__BackingField;  // 0x228
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _trigger_k__BackingField;  // 0x230
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _grip_k__BackingField;  // 0x238
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _primaryButton_k__BackingField;  // 0x240
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _secondaryButton_k__BackingField;  // 0x248
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _gripPressed_k__BackingField;  // 0x250
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _start_k__BackingField;  // 0x258
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _thumbstickClicked_k__BackingField;  // 0x260
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _primaryTouched_k__BackingField;  // 0x268
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _secondaryTouched_k__BackingField;  // 0x270
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _triggerTouched_k__BackingField;  // 0x278
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _triggerPressed_k__BackingField;  // 0x280
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _thumbstickTouched_k__BackingField;  // 0x288
-    ::pha::game::UnityEngine_InputSystem_Controls_IntegerControl* _trackingState_k__BackingField;  // 0x290
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _isTracked_k__BackingField;  // 0x298
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _devicePosition_k__BackingField;  // 0x2a0
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _deviceRotation_k__BackingField;  // 0x2a8
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _deviceVelocity_k__BackingField;  // 0x2b0
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _deviceAngularVelocity_k__BackingField;  // 0x2b8
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _deviceAcceleration_k__BackingField;  // 0x2c0
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _deviceAngularAcceleration_k__BackingField;  // 0x2c8
+#pragma pack(push, 1)
+struct Unity_XR_Oculus_Input_OculusTouchController : ::pha::game::UnityEngine_InputSystem_XR_XRControllerWithRumble {
+    Il2CppObject* _thumbstick_k__BackingField;  // 0x1b0
+    Il2CppObject* _trigger_k__BackingField;  // 0x1b8
+    Il2CppObject* _grip_k__BackingField;  // 0x1c0
+    Il2CppObject* _primaryButton_k__BackingField;  // 0x1c8
+    Il2CppObject* _secondaryButton_k__BackingField;  // 0x1d0
+    Il2CppObject* _gripPressed_k__BackingField;  // 0x1d8
+    Il2CppObject* _start_k__BackingField;  // 0x1e0
+    Il2CppObject* _thumbstickClicked_k__BackingField;  // 0x1e8
+    Il2CppObject* _primaryTouched_k__BackingField;  // 0x1f0
+    Il2CppObject* _secondaryTouched_k__BackingField;  // 0x1f8
+    Il2CppObject* _triggerTouched_k__BackingField;  // 0x200
+    Il2CppObject* _triggerPressed_k__BackingField;  // 0x208
+    Il2CppObject* _thumbstickTouched_k__BackingField;  // 0x210
+    Il2CppObject* _trackingState_k__BackingField;  // 0x218
+    Il2CppObject* _isTracked_k__BackingField;  // 0x220
+    Il2CppObject* _devicePosition_k__BackingField;  // 0x228
+    Il2CppObject* _deviceRotation_k__BackingField;  // 0x230
+    Il2CppObject* _deviceVelocity_k__BackingField;  // 0x238
+    Il2CppObject* _deviceAngularVelocity_k__BackingField;  // 0x240
+    Il2CppObject* _deviceAcceleration_k__BackingField;  // 0x248
+    Il2CppObject* _deviceAngularAcceleration_k__BackingField;  // 0x250
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.Oculus.Input.OculusTouchController");
+        return klass;
+    }
+    Il2CppObject* get_thumbstick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_thumbstick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_thumbstick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_thumbstick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trigger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trigger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trigger(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trigger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_grip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_grip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_grip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_grip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_primaryButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_primaryButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_primaryButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_primaryButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_secondaryButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondaryButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_secondaryButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_secondaryButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_gripPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gripPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_gripPressed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_gripPressed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_start(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_start", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_thumbstickClicked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_thumbstickClicked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_thumbstickClicked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_thumbstickClicked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_primaryTouched() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_primaryTouched", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_primaryTouched(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_primaryTouched", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_secondaryTouched() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondaryTouched", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_secondaryTouched(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_secondaryTouched", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_triggerTouched() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_triggerTouched", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_triggerTouched(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_triggerTouched", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_triggerPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_triggerPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_triggerPressed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_triggerPressed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_thumbstickTouched() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_thumbstickTouched", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_thumbstickTouched(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_thumbstickTouched", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackingState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackingState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackingState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackingState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_isTracked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTracked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_isTracked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTracked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_devicePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_devicePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_devicePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_devicePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceVelocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceVelocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceAngularVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceAngularVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceAngularVelocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceAngularVelocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceAcceleration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceAcceleration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceAcceleration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceAcceleration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceAngularAcceleration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceAngularAcceleration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceAngularAcceleration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceAngularAcceleration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_Oculus_Input_OculusTouchController) == 0x2d0, "sizeof(Unity_XR_Oculus_Input_OculusTouchController)");
+
 
 }  // namespace pha::game

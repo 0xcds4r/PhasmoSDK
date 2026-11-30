@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_Channels_ChannelServices : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Channels_ChannelServices : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Channels.ChannelServices");
+        return klass;
+    }
+    static Il2CppObject* get_CrossContextChannel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CrossContextChannel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateClientChannelSinkChain(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClientChannelSinkChain", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateClientChannelSinkChain(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClientChannelSinkChain", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void RegisterChannel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterChannel", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterChannel(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterChannel", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RegisterChannelConfig(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterChannelConfig", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* CreateProvider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateProvider", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* SyncDispatchMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncDispatchMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CheckIncomingMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIncomingMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CheckReturnMessage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckReturnMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool IsLocalCall(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLocalCall", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetCurrentChannelInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentChannelInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Channels_ChannelServices) == 0x10, "sizeof(System_Runtime_Remoting_Channels_ChannelServices)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,142 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-
-struct alignas(8) RootMotion_BakerHumanoidQT : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Transform* transform;  // 0x10
-    ::pha::il2cpp::Il2CppString* Qx;  // 0x18
-    ::pha::il2cpp::Il2CppString* Qy;  // 0x20
-    ::pha::il2cpp::Il2CppString* Qz;  // 0x28
-    ::pha::il2cpp::Il2CppString* Qw;  // 0x30
-    ::pha::il2cpp::Il2CppString* Tx;  // 0x38
-    ::pha::il2cpp::Il2CppString* Ty;  // 0x40
-    ::pha::il2cpp::Il2CppString* Tz;  // 0x48
-    ::pha::game::UnityEngine_AnimationCurve* rotX;  // 0x50
-    ::pha::game::UnityEngine_AnimationCurve* rotY;  // 0x58
-    ::pha::game::UnityEngine_AnimationCurve* rotZ;  // 0x60
-    ::pha::game::UnityEngine_AnimationCurve* rotW;  // 0x68
-    ::pha::game::UnityEngine_AnimationCurve* posX;  // 0x70
-    ::pha::game::UnityEngine_AnimationCurve* posY;  // 0x78
-    ::pha::game::UnityEngine_AnimationCurve* posZ;  // 0x80
-    int32_t goal;  // 0x88
-    ::pha::unity::Quaternion lastQ;  // 0x8c
+#pragma pack(push, 1)
+struct RootMotion_BakerHumanoidQT : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* transform;  // 0x10
+    Il2CppString* Qx;  // 0x18
+    Il2CppString* Qy;  // 0x20
+    Il2CppString* Qz;  // 0x28
+    Il2CppString* Qw;  // 0x30
+    Il2CppString* Tx;  // 0x38
+    Il2CppString* Ty;  // 0x40
+    Il2CppString* Tz;  // 0x48
+    Il2CppObject* rotX;  // 0x50
+    Il2CppObject* rotY;  // 0x58
+    Il2CppObject* rotZ;  // 0x60
+    Il2CppObject* rotW;  // 0x68
+    Il2CppObject* posX;  // 0x70
+    Il2CppObject* posY;  // 0x78
+    Il2CppObject* posZ;  // 0x80
+    Il2CppObject* goal;  // 0x88
+    Il2CppObject* lastQ() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8c, sizeof(value)); return value; }
+    uint8_t _pad_0x90[0xc];
     bool lastQSet;  // 0x9c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.BakerHumanoidQT");
+        return klass;
+    }
+    Il2CppObject* EvaluateRotation(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* EvaluatePosition(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluatePosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Evaluate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Evaluate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void GetCurvesFromClip(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurvesFromClip", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetIKKeyframes(float a0, Il2CppObject* a1, Il2CppObject* a2, float a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKKeyframes", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void SetKeyframes(float a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKeyframes", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void MoveLastKeyframes(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveLastKeyframes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLoopFrame(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLoopFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetRootLoopFrame(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRootLoopFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveLastKeyframe(float a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveLastKeyframe", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void MultiplyLength(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MultiplyLength", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetCurves(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurves", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x9d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_BakerHumanoidQT) == 0xa0, "sizeof(RootMotion_BakerHumanoidQT)");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, transform) == 0x10, "RootMotion_BakerHumanoidQT.transform");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, Qx) == 0x18, "RootMotion_BakerHumanoidQT.Qx");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, Qy) == 0x20, "RootMotion_BakerHumanoidQT.Qy");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, Qz) == 0x28, "RootMotion_BakerHumanoidQT.Qz");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, Qw) == 0x30, "RootMotion_BakerHumanoidQT.Qw");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, Tx) == 0x38, "RootMotion_BakerHumanoidQT.Tx");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, Ty) == 0x40, "RootMotion_BakerHumanoidQT.Ty");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, Tz) == 0x48, "RootMotion_BakerHumanoidQT.Tz");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, rotX) == 0x50, "RootMotion_BakerHumanoidQT.rotX");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, rotY) == 0x58, "RootMotion_BakerHumanoidQT.rotY");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, rotZ) == 0x60, "RootMotion_BakerHumanoidQT.rotZ");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, rotW) == 0x68, "RootMotion_BakerHumanoidQT.rotW");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, posX) == 0x70, "RootMotion_BakerHumanoidQT.posX");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, posY) == 0x78, "RootMotion_BakerHumanoidQT.posY");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, posZ) == 0x80, "RootMotion_BakerHumanoidQT.posZ");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, goal) == 0x88, "RootMotion_BakerHumanoidQT.goal");
+static_assert(offsetof(RootMotion_BakerHumanoidQT, lastQSet) == 0x9c, "RootMotion_BakerHumanoidQT.lastQSet");
 
 }  // namespace pha::game

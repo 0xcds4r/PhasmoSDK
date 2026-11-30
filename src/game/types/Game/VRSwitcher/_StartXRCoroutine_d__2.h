@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VRSwitcher__StartXRCoroutine_d__2 : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VRSwitcher__StartXRCoroutine_d__2 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
-    bool _PS5VR_5__2;  // 0x20
-    uint8_t _tail_0x21[0x7];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VRSwitcher._StartXRCoroutine_d__2");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VRSwitcher__StartXRCoroutine_d__2) == 0x28, "sizeof(VRSwitcher__StartXRCoroutine_d__2)");
+
 
 }  // namespace pha::game

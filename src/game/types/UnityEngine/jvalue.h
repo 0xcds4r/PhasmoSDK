@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_jvalue : ::pha::il2cpp::Il2CppObject {
-    bool z;  // 0x10
-    int8_t b;  // 0x11
-    uint16_t c;  // 0x12
-    int16_t s;  // 0x14
-    uint8_t _pad_0x16[0x2];
-    int32_t i;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    int64_t j;  // 0x20
-    float f;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    double d;  // 0x30
-    intptr_t l;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_jvalue {
+    bool z;  // 0x0
+    int8_t b() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    char16_t c() const { char16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    int16_t s() const { int16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    int32_t i() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    int64_t j() const { int64_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    float f() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    double d() const { double value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    Il2CppObject* l() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.jvalue");
+        return klass;
+    }
+    uint8_t _tail_0x1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_jvalue) == 0x40, "sizeof(UnityEngine_jvalue)");
+static_assert(offsetof(UnityEngine_jvalue, z) == 0x0, "UnityEngine_jvalue.z");
 
 }  // namespace pha::game

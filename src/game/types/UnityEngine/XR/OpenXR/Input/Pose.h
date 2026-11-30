@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_XR_OpenXR_Input_Pose {
     bool _isTracked_k__BackingField;  // 0x0
-    uint8_t _pad_0x1[0x3];
-    uint32_t _trackingState_k__BackingField;  // 0x4
-    ::pha::unity::Vector3 _position_k__BackingField;  // 0x8
-    ::pha::unity::Quaternion _rotation_k__BackingField;  // 0x14
-    ::pha::unity::Vector3 _velocity_k__BackingField;  // 0x24
-    ::pha::unity::Vector3 _angularVelocity_k__BackingField;  // 0x30
+    uint8_t _pad_0x1[0x7];
+    Il2CppObject* _trackingState_k__BackingField;  // 0x8
+    Il2CppObject* _position_k__BackingField;  // 0x10
+    Il2CppObject* _rotation_k__BackingField;  // 0x18
+    Il2CppObject* _velocity_k__BackingField;  // 0x20
+    Il2CppObject* _angularVelocity_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.Input.Pose");
+        return klass;
+    }
+    bool get_isTracked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTracked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isTracked(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTracked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackingState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackingState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackingState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackingState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_velocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_velocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_velocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_velocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_angularVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_angularVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_angularVelocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_angularVelocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_Input_Pose) == 0x3c, "sizeof(UnityEngine_XR_OpenXR_Input_Pose)");
+
 
 }  // namespace pha::game

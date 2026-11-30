@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Remoting_Contexts_DynamicPropertyCollection;
-struct System_Runtime_Remoting_Messaging_IMessageSink;
-struct System_Runtime_Remoting_ObjRef;
-
-struct alignas(8) System_Runtime_Remoting_Identity : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _objectUri;  // 0x10
-    ::pha::game::System_Runtime_Remoting_Messaging_IMessageSink* _channelSink;  // 0x18
-    ::pha::game::System_Runtime_Remoting_Messaging_IMessageSink* _envoySink;  // 0x20
-    ::pha::game::System_Runtime_Remoting_Contexts_DynamicPropertyCollection* _clientDynamicProperties;  // 0x28
-    ::pha::game::System_Runtime_Remoting_Contexts_DynamicPropertyCollection* _serverDynamicProperties;  // 0x30
-    ::pha::game::System_Runtime_Remoting_ObjRef* _objRef;  // 0x38
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Identity : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _objectUri;  // 0x10
+    Il2CppObject* _channelSink;  // 0x18
+    Il2CppObject* _envoySink;  // 0x20
+    Il2CppObject* _clientDynamicProperties;  // 0x28
+    Il2CppObject* _serverDynamicProperties;  // 0x30
+    Il2CppObject* _objRef;  // 0x38
     bool _disposed;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Identity");
+        return klass;
+    }
+    Il2CppObject* CreateObjRef(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateObjRef", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_ChannelSink() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChannelSink", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ChannelSink(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ChannelSink", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_EnvoySink() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnvoySink", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_ObjectUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ObjectUri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ObjectUri", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsConnected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_Disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Disposed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ClientDynamicProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClientDynamicProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_HasServerDynamicSinks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasServerDynamicSinks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void NotifyClientDynamicSinks(bool a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyClientDynamicSinks", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void NotifyServerDynamicSinks(bool a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyServerDynamicSinks", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Identity) == 0x48, "sizeof(System_Runtime_Remoting_Identity)");
+static_assert(offsetof(System_Runtime_Remoting_Identity, _objectUri) == 0x10, "System_Runtime_Remoting_Identity._objectUri");
+static_assert(offsetof(System_Runtime_Remoting_Identity, _channelSink) == 0x18, "System_Runtime_Remoting_Identity._channelSink");
+static_assert(offsetof(System_Runtime_Remoting_Identity, _envoySink) == 0x20, "System_Runtime_Remoting_Identity._envoySink");
+static_assert(offsetof(System_Runtime_Remoting_Identity, _clientDynamicProperties) == 0x28, "System_Runtime_Remoting_Identity._clientDynamicProperties");
+static_assert(offsetof(System_Runtime_Remoting_Identity, _serverDynamicProperties) == 0x30, "System_Runtime_Remoting_Identity._serverDynamicProperties");
+static_assert(offsetof(System_Runtime_Remoting_Identity, _objRef) == 0x38, "System_Runtime_Remoting_Identity._objRef");
+static_assert(offsetof(System_Runtime_Remoting_Identity, _disposed) == 0x40, "System_Runtime_Remoting_Identity._disposed");
 
 }  // namespace pha::game

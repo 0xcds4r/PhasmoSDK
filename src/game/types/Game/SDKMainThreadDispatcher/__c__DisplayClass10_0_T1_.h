@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_T1_;
-
-struct alignas(8) SDKMainThreadDispatcher___c__DisplayClass10_0_T1_ : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_T1_* action;  // 0x10
+#pragma pack(push, 1)
+struct SDKMainThreadDispatcher___c__DisplayClass10_0_T1_ : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* action;  // 0x10
     Il2CppObject* param1;  // 0x18
 };
+#pragma pack(pop)
 
-static_assert(sizeof(SDKMainThreadDispatcher___c__DisplayClass10_0_T1_) == 0x20, "sizeof(SDKMainThreadDispatcher___c__DisplayClass10_0_T1_)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,19 +29,26 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Player;
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_Universal_DecalProjector;
 
+#pragma pack(push, 1)
 struct PrestigeBadge : ::pha::unity::MonoBehaviour {
     ::pha::game::Player* player;  // 0x20
-    ::pha::game::UnityEngine_Rendering_Universal_DecalProjector* decal;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_Material*>* allPrestigeMaterials;  // 0x30
+    Il2CppObject* decal;  // 0x28
+    Il2CppObject* allPrestigeMaterials;  // 0x30
+    Il2CppObject* field_38;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PrestigeBadge");
         return klass;
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -54,10 +62,11 @@ struct PrestigeBadge : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PrestigeBadge, player) == 0x20, "PrestigeBadge.player");
 static_assert(offsetof(PrestigeBadge, decal) == 0x28, "PrestigeBadge.decal");
 static_assert(offsetof(PrestigeBadge, allPrestigeMaterials) == 0x30, "PrestigeBadge.allPrestigeMaterials");
-static_assert(sizeof(PrestigeBadge) == 0x38, "sizeof(PrestigeBadge)");
+static_assert(offsetof(PrestigeBadge, field_38) == 0x38, "PrestigeBadge.field_38");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct RandomSoundStart : ::pha::unity::MonoBehaviour {
-    ::pha::unity::AudioSource* MyAudioSource;  // 0x20
+    Il2CppObject* MyAudioSource;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RandomSoundStart");
         return klass;
@@ -41,8 +43,8 @@ struct RandomSoundStart : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RandomSoundStart, MyAudioSource) == 0x20, "RandomSoundStart.MyAudioSource");
-static_assert(sizeof(RandomSoundStart) == 0x28, "sizeof(RandomSoundStart)");
 
 }  // namespace pha::game

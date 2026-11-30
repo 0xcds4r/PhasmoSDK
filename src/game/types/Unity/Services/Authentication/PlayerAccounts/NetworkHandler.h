@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_JsonSerializerSettings;
-struct Unity_Services_Authentication_PlayerAccounts_INetworkConfiguration;
-
-struct alignas(8) Unity_Services_Authentication_PlayerAccounts_NetworkHandler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Authentication_PlayerAccounts_INetworkConfiguration* _Configuration_k__BackingField;  // 0x10
-    ::pha::game::Newtonsoft_Json_JsonSerializerSettings* m_JsonSerializerSettings;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerAccounts_NetworkHandler : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* m_JsonSerializerSettings;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerAccounts.NetworkHandler");
+        return klass;
+    }
+    Il2CppObject* get_Configuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Configuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* DeleteAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_NetworkHandler) == 0x20, "sizeof(Unity_Services_Authentication_PlayerAccounts_NetworkHandler)");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_NetworkHandler, m_JsonSerializerSettings) == 0x18, "Unity_Services_Authentication_PlayerAccounts_NetworkHandler.m_JsonSerializerSettings");
 
 }  // namespace pha::game

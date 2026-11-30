@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,75 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_DataMemberAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_DataMemberAttribute : ::pha::game::System_Attribute {
+    Il2CppString* name;  // 0x10
     bool isNameSetExplicitly;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t order;  // 0x1c
     bool isRequired;  // 0x20
     bool emitDefaultValue;  // 0x21
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.DataMemberAttribute");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Order() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Order", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsRequired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRequired", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsRequired(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsRequired", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_EmitDefaultValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EmitDefaultValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EmitDefaultValue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EmitDefaultValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x22[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_DataMemberAttribute) == 0x28, "sizeof(System_Runtime_Serialization_DataMemberAttribute)");
+static_assert(offsetof(System_Runtime_Serialization_DataMemberAttribute, name) == 0x10, "System_Runtime_Serialization_DataMemberAttribute.name");
+static_assert(offsetof(System_Runtime_Serialization_DataMemberAttribute, isNameSetExplicitly) == 0x18, "System_Runtime_Serialization_DataMemberAttribute.isNameSetExplicitly");
+static_assert(offsetof(System_Runtime_Serialization_DataMemberAttribute, order) == 0x1c, "System_Runtime_Serialization_DataMemberAttribute.order");
+static_assert(offsetof(System_Runtime_Serialization_DataMemberAttribute, isRequired) == 0x20, "System_Runtime_Serialization_DataMemberAttribute.isRequired");
+static_assert(offsetof(System_Runtime_Serialization_DataMemberAttribute, emitDefaultValue) == 0x21, "System_Runtime_Serialization_DataMemberAttribute.emitDefaultValue");
 
 }  // namespace pha::game

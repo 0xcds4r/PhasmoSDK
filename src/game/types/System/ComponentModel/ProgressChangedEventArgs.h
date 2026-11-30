@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_ProgressChangedEventArgs : ::pha::game::System_EventArgs {
+#pragma pack(push, 1)
+struct System_ComponentModel_ProgressChangedEventArgs : ::pha::game::System_EventArgs {
     int32_t progressPercentage;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* userState;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.ProgressChangedEventArgs");
+        return klass;
+    }
+    int32_t get_ProgressPercentage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProgressPercentage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_UserState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_ProgressChangedEventArgs) == 0x20, "sizeof(System_ComponentModel_ProgressChangedEventArgs)");
+static_assert(offsetof(System_ComponentModel_ProgressChangedEventArgs, progressPercentage) == 0x10, "System_ComponentModel_ProgressChangedEventArgs.progressPercentage");
+static_assert(offsetof(System_ComponentModel_ProgressChangedEventArgs, userState) == 0x18, "System_ComponentModel_ProgressChangedEventArgs.userState");
 
 }  // namespace pha::game

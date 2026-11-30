@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,43 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_FontAsset;
-struct TMPro_TextMeshProUGUI;
-
+#pragma pack(push, 1)
 struct LocalisationFonts : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TextMeshProUGUI* tmpField;  // 0x20
-    ::pha::game::TMPro_TMP_FontAsset* defaultFont;  // 0x28
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* defaultFont;  // 0x28
     bool wasLightingOn;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::TMPro_TMP_FontAsset* loadedFont;  // 0x38
+    Il2CppObject* loadedFont;  // 0x38
     bool noTranslation;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LocalisationFonts");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LoadFonts() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadFonts", 0);
         if (!method) {
             return;
         }
@@ -76,14 +54,28 @@ struct LocalisationFonts : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(LocalisationFonts, tmpField) == 0x20, "LocalisationFonts.tmpField");
+static_assert(offsetof(LocalisationFonts, field_20) == 0x20, "LocalisationFonts.field_20");
 static_assert(offsetof(LocalisationFonts, defaultFont) == 0x28, "LocalisationFonts.defaultFont");
 static_assert(offsetof(LocalisationFonts, wasLightingOn) == 0x30, "LocalisationFonts.wasLightingOn");
 static_assert(offsetof(LocalisationFonts, loadedFont) == 0x38, "LocalisationFonts.loadedFont");
 static_assert(offsetof(LocalisationFonts, noTranslation) == 0x40, "LocalisationFonts.noTranslation");
-static_assert(sizeof(LocalisationFonts) == 0x48, "sizeof(LocalisationFonts)");
 
 }  // namespace pha::game

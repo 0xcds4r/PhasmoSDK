@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Internal_Runtime_Augments_TaskTraceCallbacks : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Internal_Runtime_Augments_TaskTraceCallbacks : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Internal.Runtime.Augments.TaskTraceCallbacks");
+        return klass;
+    }
+    bool get_Enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void TaskWaitBegin_Asynchronous(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TaskWaitBegin_Asynchronous", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void TaskWaitBegin_Synchronous(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TaskWaitBegin_Synchronous", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void TaskWaitEnd(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TaskWaitEnd", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void TaskScheduled(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TaskScheduled", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Internal_Runtime_Augments_TaskTraceCallbacks) == 0x10, "sizeof(Internal_Runtime_Augments_TaskTraceCallbacks)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Remoting_Messaging_CADArgHolder;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Remoting_Messaging_CADMethodReturnMessage : ::pha::game::System_Runtime_Remoting_Messaging_CADMessageBase {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_CADMethodReturnMessage : ::pha::game::System_Runtime_Remoting_Messaging_CADMessageBase {
     Il2CppObject* _returnValue;  // 0x38
-    ::pha::game::System_Runtime_Remoting_Messaging_CADArgHolder* _exception;  // 0x40
-    Il2CppArray<::pha::game::System_Type*>* _sig;  // 0x48
+    Il2CppObject* _exception;  // 0x40
+    Il2CppObject* _sig;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.CADMethodReturnMessage");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* GetArguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetArgs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArgs", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetReturnValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReturnValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_PropertiesCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PropertiesCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_CADMethodReturnMessage) == 0x50, "sizeof(System_Runtime_Remoting_Messaging_CADMethodReturnMessage)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_CADMethodReturnMessage, _returnValue) == 0x38, "System_Runtime_Remoting_Messaging_CADMethodReturnMessage._returnValue");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_CADMethodReturnMessage, _exception) == 0x40, "System_Runtime_Remoting_Messaging_CADMethodReturnMessage._exception");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_CADMethodReturnMessage, _sig) == 0x48, "System_Runtime_Remoting_Messaging_CADMethodReturnMessage._sig");
 
 }  // namespace pha::game

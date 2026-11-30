@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/Universal/DecalEntity.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,26 +28,416 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
+struct DecalProjector_DecalProjectorAction;
 
-struct alignas(8) UnityEngine_Rendering_Universal_DecalProjector : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Rendering_Universal_DecalEntity _decalEntity_k__BackingField;  // 0x20
-    ::pha::game::UnityEngine_Material* m_Material;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalProjector : ::pha::unity::MonoBehaviour {
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* m_Material;  // 0x28
     float m_DrawDistance;  // 0x30
     float m_FadeScale;  // 0x34
     float m_StartAngleFade;  // 0x38
     float m_EndAngleFade;  // 0x3c
-    ::pha::unity::Vector2 m_UVScale;  // 0x40
-    ::pha::unity::Vector2 m_UVBias;  // 0x48
+    Il2CppObject* m_UVScale;  // 0x40
+    Il2CppObject* m_UVBias;  // 0x48
     uint32_t m_DecalLayerMask;  // 0x50
-    int32_t m_ScaleMode;  // 0x54
-    ::pha::unity::Vector3 m_Offset;  // 0x58
-    ::pha::unity::Vector3 m_Size;  // 0x64
+    Il2CppObject* m_ScaleMode;  // 0x54
+    Il2CppObject* m_Offset() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x58, sizeof(value)); return value; }
+    uint8_t _pad_0x5c[0x8];
+    Il2CppObject* m_Size;  // 0x64
+    uint8_t _pad_0x6c[0x4];
     float m_FadeFactor;  // 0x70
     uint8_t _pad_0x74[0x4];
-    ::pha::game::UnityEngine_Material* m_OldMaterial;  // 0x78
+    Il2CppObject* m_OldMaterial;  // 0x78
+    float m_OldDrawDistance;  // 0x80
+    float m_OldFadeScale;  // 0x84
+    float m_OldStartAngleFade;  // 0x88
+    float m_OldEndAngleFade;  // 0x8c
+    Il2CppObject* m_OldUVScale;  // 0x90
+    Il2CppObject* m_OldUVBias;  // 0x98
+    Il2CppObject* m_OldScaleMode;  // 0xa0
+    Il2CppObject* m_OldOffset() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa4, sizeof(value)); return value; }
+    uint8_t _pad_0xa8[0x8];
+    Il2CppObject* m_OldSize;  // 0xb0
+    uint8_t _pad_0xb8[0x4];
+    float m_OldFadeFactor;  // 0xbc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalProjector");
+        return klass;
+    }
+    static void add_onDecalAdd(::pha::game::DecalProjector_DecalProjectorAction* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onDecalAdd", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onDecalAdd(::pha::game::DecalProjector_DecalProjectorAction* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onDecalAdd", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onDecalRemove(::pha::game::DecalProjector_DecalProjectorAction* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onDecalRemove", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onDecalRemove(::pha::game::DecalProjector_DecalProjectorAction* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onDecalRemove", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onDecalPropertyChange(::pha::game::DecalProjector_DecalProjectorAction* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onDecalPropertyChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onDecalPropertyChange(::pha::game::DecalProjector_DecalProjectorAction* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onDecalPropertyChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onAllDecalPropertyChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onAllDecalPropertyChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onAllDecalPropertyChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onAllDecalPropertyChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onDecalMaterialChange(::pha::game::DecalProjector_DecalProjectorAction* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onDecalMaterialChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onDecalMaterialChange(::pha::game::DecalProjector_DecalProjectorAction* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onDecalMaterialChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_defaultMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_defaultMaterial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultMaterial", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_isSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    Il2CppObject* get_decalEntity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_decalEntity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_decalEntity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_decalEntity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_material() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_material", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_material(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_material", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_drawDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_drawDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_drawDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_drawDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fadeScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fadeScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fadeScale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fadeScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_startAngleFade() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startAngleFade", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_startAngleFade(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startAngleFade", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_endAngleFade() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_endAngleFade", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_endAngleFade(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_endAngleFade", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uvScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uvScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uvScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uvScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uvBias() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uvBias", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uvBias(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uvBias", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_renderingLayerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingLayerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_renderingLayerMask(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderingLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_scaleMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scaleMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pivot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pivot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pivot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pivot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_size() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_size", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_size(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_size", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fadeFactor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fadeFactor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fadeFactor(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fadeFactor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_effectiveScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_effectiveScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_decalSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_decalSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_decalOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_decalOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_uvScaleBias() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uvScaleBias", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void InitMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitMaterial", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void UpdateAllDecalProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAllDecalProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalProjector) == 0x80, "sizeof(UnityEngine_Rendering_Universal_DecalProjector)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_Material) == 0x28, "UnityEngine_Rendering_Universal_DecalProjector.m_Material");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_DrawDistance) == 0x30, "UnityEngine_Rendering_Universal_DecalProjector.m_DrawDistance");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_FadeScale) == 0x34, "UnityEngine_Rendering_Universal_DecalProjector.m_FadeScale");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_StartAngleFade) == 0x38, "UnityEngine_Rendering_Universal_DecalProjector.m_StartAngleFade");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_EndAngleFade) == 0x3c, "UnityEngine_Rendering_Universal_DecalProjector.m_EndAngleFade");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_UVScale) == 0x40, "UnityEngine_Rendering_Universal_DecalProjector.m_UVScale");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_UVBias) == 0x48, "UnityEngine_Rendering_Universal_DecalProjector.m_UVBias");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_DecalLayerMask) == 0x50, "UnityEngine_Rendering_Universal_DecalProjector.m_DecalLayerMask");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_ScaleMode) == 0x54, "UnityEngine_Rendering_Universal_DecalProjector.m_ScaleMode");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_Size) == 0x64, "UnityEngine_Rendering_Universal_DecalProjector.m_Size");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_FadeFactor) == 0x70, "UnityEngine_Rendering_Universal_DecalProjector.m_FadeFactor");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_OldMaterial) == 0x78, "UnityEngine_Rendering_Universal_DecalProjector.m_OldMaterial");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_OldDrawDistance) == 0x80, "UnityEngine_Rendering_Universal_DecalProjector.m_OldDrawDistance");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_OldFadeScale) == 0x84, "UnityEngine_Rendering_Universal_DecalProjector.m_OldFadeScale");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_OldStartAngleFade) == 0x88, "UnityEngine_Rendering_Universal_DecalProjector.m_OldStartAngleFade");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_OldEndAngleFade) == 0x8c, "UnityEngine_Rendering_Universal_DecalProjector.m_OldEndAngleFade");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_OldUVScale) == 0x90, "UnityEngine_Rendering_Universal_DecalProjector.m_OldUVScale");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_OldUVBias) == 0x98, "UnityEngine_Rendering_Universal_DecalProjector.m_OldUVBias");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_OldScaleMode) == 0xa0, "UnityEngine_Rendering_Universal_DecalProjector.m_OldScaleMode");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_OldSize) == 0xb0, "UnityEngine_Rendering_Universal_DecalProjector.m_OldSize");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalProjector, m_OldFadeFactor) == 0xbc, "UnityEngine_Rendering_Universal_DecalProjector.m_OldFadeFactor");
 
 }  // namespace pha::game

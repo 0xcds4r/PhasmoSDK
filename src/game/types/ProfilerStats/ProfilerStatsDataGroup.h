@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ProfilerStatsDataInfo_;
-struct System_Collections_Generic_List_ProfilerStatsData_;
-
-struct alignas(8) ProfilerStats_ProfilerStatsDataGroup : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    ::pha::il2cpp::Il2CppString* directory;  // 0x18
-    ::pha::il2cpp::Il2CppString* platform;  // 0x20
-    ::pha::il2cpp::Il2CppString* productName;  // 0x28
-    ::pha::il2cpp::Il2CppString* buildGUID;  // 0x30
+#pragma pack(push, 1)
+struct ProfilerStats_ProfilerStatsDataGroup : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* name;  // 0x10
+    Il2CppString* directory;  // 0x18
+    Il2CppString* platform;  // 0x20
+    Il2CppString* productName;  // 0x28
+    Il2CppString* buildGUID;  // 0x30
     bool enabled;  // 0x38
     bool folded;  // 0x39
     uint8_t _pad_0x3a[0x6];
-    ::pha::game::System_Collections_Generic_List_ProfilerStatsDataInfo_* profilerStatsDataInfos;  // 0x40
-    ::pha::game::System_Collections_Generic_List_ProfilerStatsData_* loadedProfilerStatsDatas;  // 0x48
+    Il2CppObject* profilerStatsDataInfos;  // 0x40
+    Il2CppObject* loadedProfilerStatsDatas;  // 0x48
     int32_t loadedSessionsCount;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.ProfilerStatsDataGroup");
+        return klass;
+    }
+    bool get_isLoaded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isLoaded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_ProfilerStatsDataGroup) == 0x58, "sizeof(ProfilerStats_ProfilerStatsDataGroup)");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataGroup, name) == 0x10, "ProfilerStats_ProfilerStatsDataGroup.name");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataGroup, directory) == 0x18, "ProfilerStats_ProfilerStatsDataGroup.directory");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataGroup, platform) == 0x20, "ProfilerStats_ProfilerStatsDataGroup.platform");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataGroup, productName) == 0x28, "ProfilerStats_ProfilerStatsDataGroup.productName");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataGroup, buildGUID) == 0x30, "ProfilerStats_ProfilerStatsDataGroup.buildGUID");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataGroup, enabled) == 0x38, "ProfilerStats_ProfilerStatsDataGroup.enabled");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataGroup, folded) == 0x39, "ProfilerStats_ProfilerStatsDataGroup.folded");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataGroup, profilerStatsDataInfos) == 0x40, "ProfilerStats_ProfilerStatsDataGroup.profilerStatsDataInfos");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataGroup, loadedProfilerStatsDatas) == 0x48, "ProfilerStats_ProfilerStatsDataGroup.loadedProfilerStatsDatas");
+static_assert(offsetof(ProfilerStats_ProfilerStatsDataGroup, loadedSessionsCount) == 0x50, "ProfilerStats_ProfilerStatsDataGroup.loadedSessionsCount");
 
 }  // namespace pha::game

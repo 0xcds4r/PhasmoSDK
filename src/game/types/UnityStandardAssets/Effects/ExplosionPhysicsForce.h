@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityStandardAssets_Effects_ExplosionPhysicsForce : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityStandardAssets_Effects_ExplosionPhysicsForce : ::pha::unity::MonoBehaviour {
     float explosionForce;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Effects.ExplosionPhysicsForce");
+        return klass;
+    }
+    Il2CppObject* Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Effects_ExplosionPhysicsForce) == 0x28, "sizeof(UnityStandardAssets_Effects_ExplosionPhysicsForce)");
+static_assert(offsetof(UnityStandardAssets_Effects_ExplosionPhysicsForce, explosionForce) == 0x20, "UnityStandardAssets_Effects_ExplosionPhysicsForce.explosionForce");
 
 }  // namespace pha::game

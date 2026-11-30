@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,35 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_EventData;
-struct ExitGames_Client_Photon_IPhotonSocket;
-struct ExitGames_Client_Photon_IProtocol;
-struct ExitGames_Client_Photon_NCommand;
-struct ExitGames_Client_Photon_NetworkSimulationSet;
-struct ExitGames_Client_Photon_PhotonPeer;
-struct Photon_SocketServer_Security_ICryptoProvider;
-struct System_Collections_Generic_LinkedList_SimulationItem_;
-struct System_Collections_Generic_Queue_PeerBase_MyAction_;
-struct System_Diagnostics_Stopwatch;
-struct System_Random;
+struct PeerBase_MyAction;
 
-struct alignas(8) ExitGames_Client_Photon_PeerBase : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::ExitGames_Client_Photon_PhotonPeer* photonPeer;  // 0x10
-    ::pha::game::ExitGames_Client_Photon_IProtocol* SerializationProtocol;  // 0x18
-    uint8_t usedTransportProtocol;  // 0x20
-    uint8_t _pad_0x21[0x7];
-    ::pha::game::ExitGames_Client_Photon_IPhotonSocket* PhotonSocket;  // 0x28
-    ::pha::il2cpp::Il2CppString* _ServerAddress_k__BackingField;  // 0x30
-    ::pha::il2cpp::Il2CppString* _ProxyServerAddress_k__BackingField;  // 0x38
-    uint8_t peerConnectionState;  // 0x40
-    uint8_t _pad_0x41[0x3];
-    int32_t ByteCountLastOperation;  // 0x44
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_PeerBase : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* photonPeer;  // 0x10
+    Il2CppObject* SerializationProtocol;  // 0x18
+    Il2CppObject* usedTransportProtocol;  // 0x20
+    Il2CppObject* PhotonSocket;  // 0x28
+    uint8_t _pad_0x30[0x10];
+    Il2CppObject* peerConnectionState;  // 0x40
+    int32_t ByteCountLastOperation() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
     int32_t ByteCountCurrentDispatch;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::ExitGames_Client_Photon_NCommand* CommandInCurrentDispatch;  // 0x50
+    Il2CppObject* CommandInCurrentDispatch;  // 0x50
     int32_t packetLossByCrc;  // 0x58
     int32_t packetLossByChallenge;  // 0x5c
-    ::pha::game::System_Collections_Generic_Queue_PeerBase_MyAction_* ActionQueue;  // 0x60
+    Il2CppObject* ActionQueue;  // 0x60
     int16_t peerID;  // 0x68
     uint8_t _pad_0x6a[0x2];
     int32_t serverTimeOffset;  // 0x6c
@@ -72,9 +61,9 @@ struct alignas(8) ExitGames_Client_Photon_PeerBase : ::pha::il2cpp::Il2CppObject
     int64_t bytesIn;  // 0x98
     Il2CppObject* PhotonToken;  // 0xa0
     Il2CppObject* CustomInitData;  // 0xa8
-    ::pha::il2cpp::Il2CppString* AppId;  // 0xb0
-    ::pha::game::ExitGames_Client_Photon_EventData* reusableEventData;  // 0xb8
-    ::pha::game::System_Diagnostics_Stopwatch* watch;  // 0xc0
+    Il2CppString* AppId;  // 0xb0
+    Il2CppObject* reusableEventData;  // 0xb8
+    Il2CppObject* watch;  // 0xc0
     int32_t timeoutInt;  // 0xc8
     int32_t timeLastAckReceive;  // 0xcc
     int32_t longestSentCall;  // 0xd0
@@ -85,16 +74,447 @@ struct alignas(8) ExitGames_Client_Photon_PeerBase : ::pha::il2cpp::Il2CppObject
     uint8_t _pad_0xde[0x2];
     int32_t outgoingCommandsInStream;  // 0xe0
     uint8_t _pad_0xe4[0x4];
-    Il2CppArray<uint8_t>* messageHeader;  // 0xe8
-    ::pha::game::Photon_SocketServer_Security_ICryptoProvider* CryptoProvider;  // 0xf0
-    ::pha::game::System_Random* lagRandomizer;  // 0xf8
-    ::pha::game::System_Collections_Generic_LinkedList_SimulationItem_* NetSimListOutgoing;  // 0x100
-    ::pha::game::System_Collections_Generic_LinkedList_SimulationItem_* NetSimListIncoming;  // 0x108
-    ::pha::game::ExitGames_Client_Photon_NetworkSimulationSet* networkSimulationSettings;  // 0x110
+    uint8_t messageHeader;  // 0xe8
+    uint8_t _pad_0xe9[0x7];
+    Il2CppObject* CryptoProvider;  // 0xf0
+    Il2CppObject* lagRandomizer;  // 0xf8
+    Il2CppObject* NetSimListOutgoing;  // 0x100
+    Il2CppObject* NetSimListIncoming;  // 0x108
+    Il2CppObject* networkSimulationSettings;  // 0x110
     int32_t TrafficPackageHeaderSize;  // 0x118
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.PeerBase");
+        return klass;
+    }
+    Il2CppString* get_ServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ServerAddress(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ServerAddress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ProxyServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProxyServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ProxyServerAddress(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ProxyServerAddress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Listener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Listener", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_debugOut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_debugOut", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_DisconnectTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisconnectTimeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_timePingInterval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timePingInterval", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t get_ChannelCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChannelCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    int64_t get_BytesOut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BytesOut", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_BytesIn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BytesIn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int32_t get_QueuedIncomingCommandsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QueuedIncomingCommandsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_QueuedOutgoingCommandsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QueuedOutgoingCommandsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_SentReliableCommandsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SentReliableCommandsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_PeerID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PeerID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_timeInt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timeInt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static int32_t get_outgoingStreamBufferSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outgoingStreamBufferSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    int32_t get_mtu() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mtu", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsIpv6() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsIpv6", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* MessageBufferPoolGet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MessageBufferPoolGet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void MessageBufferPoolPut(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MessageBufferPoolPut", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Connect(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    Il2CppString* GetHttpKeyValueString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHttpKeyValueString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    uint8_t WriteInitRequest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteInitRequest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t WriteInitV3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteInitV3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* PepareWebSocketUrl(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PepareWebSocketUrl", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    void OnConnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitCallback", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Disconnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disconnect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopConnection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopConnection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FetchServerTimestamp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FetchServerTimestamp", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsTransportEncrypted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTransportEncrypted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool EnqueuePhotonMessage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnqueuePhotonMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* SerializeMessageToMessage(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeMessageToMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool SendOutgoingCommands() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendOutgoingCommands", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool SendAcksOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAcksOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ReceiveIncomingCommands(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveIncomingCommands", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool DispatchIncomingCommands() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DispatchIncomingCommands", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool DeserializeMessageAndCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeMessageAndCallback", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdateRoundTripTimeAndVariance(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRoundTripTimeAndVariance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ExchangeKeysForEncryption(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExchangeKeysForEncryption", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void DeriveSharedKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeriveSharedKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitEncryption(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitEncryption", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnqueueActionForDispatch(::pha::game::PeerBase_MyAction* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnqueueActionForDispatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnqueueDebugReturn(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnqueueDebugReturn", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EnqueueStatusCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnqueueStatusCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_NetworkSimulationSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NetworkSimulationSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SendNetworkSimulated(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendNetworkSimulated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReceiveNetworkSimulated(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveNetworkSimulated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NetworkSimRun() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkSimRun", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_TrafficStatsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TrafficStatsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_TrafficStatsIncoming() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TrafficStatsIncoming", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TrafficStatsOutgoing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TrafficStatsOutgoing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TrafficStatsGameLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TrafficStatsGameLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x11c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_PeerBase) == 0x120, "sizeof(ExitGames_Client_Photon_PeerBase)");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, photonPeer) == 0x10, "ExitGames_Client_Photon_PeerBase.photonPeer");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, SerializationProtocol) == 0x18, "ExitGames_Client_Photon_PeerBase.SerializationProtocol");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, usedTransportProtocol) == 0x20, "ExitGames_Client_Photon_PeerBase.usedTransportProtocol");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, PhotonSocket) == 0x28, "ExitGames_Client_Photon_PeerBase.PhotonSocket");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, peerConnectionState) == 0x40, "ExitGames_Client_Photon_PeerBase.peerConnectionState");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, ByteCountCurrentDispatch) == 0x48, "ExitGames_Client_Photon_PeerBase.ByteCountCurrentDispatch");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, CommandInCurrentDispatch) == 0x50, "ExitGames_Client_Photon_PeerBase.CommandInCurrentDispatch");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, packetLossByCrc) == 0x58, "ExitGames_Client_Photon_PeerBase.packetLossByCrc");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, packetLossByChallenge) == 0x5c, "ExitGames_Client_Photon_PeerBase.packetLossByChallenge");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, ActionQueue) == 0x60, "ExitGames_Client_Photon_PeerBase.ActionQueue");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, peerID) == 0x68, "ExitGames_Client_Photon_PeerBase.peerID");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, serverTimeOffset) == 0x6c, "ExitGames_Client_Photon_PeerBase.serverTimeOffset");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, serverTimeOffsetIsAvailable) == 0x70, "ExitGames_Client_Photon_PeerBase.serverTimeOffsetIsAvailable");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, roundTripTime) == 0x74, "ExitGames_Client_Photon_PeerBase.roundTripTime");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, roundTripTimeVariance) == 0x78, "ExitGames_Client_Photon_PeerBase.roundTripTimeVariance");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, lastRoundTripTime) == 0x7c, "ExitGames_Client_Photon_PeerBase.lastRoundTripTime");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, lowestRoundTripTime) == 0x80, "ExitGames_Client_Photon_PeerBase.lowestRoundTripTime");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, highestRoundTripTimeVariance) == 0x84, "ExitGames_Client_Photon_PeerBase.highestRoundTripTimeVariance");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, timestampOfLastReceive) == 0x88, "ExitGames_Client_Photon_PeerBase.timestampOfLastReceive");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, bytesOut) == 0x90, "ExitGames_Client_Photon_PeerBase.bytesOut");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, bytesIn) == 0x98, "ExitGames_Client_Photon_PeerBase.bytesIn");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, PhotonToken) == 0xa0, "ExitGames_Client_Photon_PeerBase.PhotonToken");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, CustomInitData) == 0xa8, "ExitGames_Client_Photon_PeerBase.CustomInitData");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, AppId) == 0xb0, "ExitGames_Client_Photon_PeerBase.AppId");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, reusableEventData) == 0xb8, "ExitGames_Client_Photon_PeerBase.reusableEventData");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, watch) == 0xc0, "ExitGames_Client_Photon_PeerBase.watch");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, timeoutInt) == 0xc8, "ExitGames_Client_Photon_PeerBase.timeoutInt");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, timeLastAckReceive) == 0xcc, "ExitGames_Client_Photon_PeerBase.timeLastAckReceive");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, longestSentCall) == 0xd0, "ExitGames_Client_Photon_PeerBase.longestSentCall");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, timeLastSendAck) == 0xd4, "ExitGames_Client_Photon_PeerBase.timeLastSendAck");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, timeLastSendOutgoing) == 0xd8, "ExitGames_Client_Photon_PeerBase.timeLastSendOutgoing");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, ApplicationIsInitialized) == 0xdc, "ExitGames_Client_Photon_PeerBase.ApplicationIsInitialized");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, isEncryptionAvailable) == 0xdd, "ExitGames_Client_Photon_PeerBase.isEncryptionAvailable");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, outgoingCommandsInStream) == 0xe0, "ExitGames_Client_Photon_PeerBase.outgoingCommandsInStream");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, messageHeader) == 0xe8, "ExitGames_Client_Photon_PeerBase.messageHeader");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, CryptoProvider) == 0xf0, "ExitGames_Client_Photon_PeerBase.CryptoProvider");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, lagRandomizer) == 0xf8, "ExitGames_Client_Photon_PeerBase.lagRandomizer");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, NetSimListOutgoing) == 0x100, "ExitGames_Client_Photon_PeerBase.NetSimListOutgoing");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, NetSimListIncoming) == 0x108, "ExitGames_Client_Photon_PeerBase.NetSimListIncoming");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, networkSimulationSettings) == 0x110, "ExitGames_Client_Photon_PeerBase.networkSimulationSettings");
+static_assert(offsetof(ExitGames_Client_Photon_PeerBase, TrafficPackageHeaderSize) == 0x118, "ExitGames_Client_Photon_PeerBase.TrafficPackageHeaderSize");
 
 }  // namespace pha::game

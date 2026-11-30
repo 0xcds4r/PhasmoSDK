@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Base64Encoder : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* leftOverBytes;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Base64Encoder : ::pha::il2cpp::Il2CppObject {
+    uint8_t leftOverBytes;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t leftOverBytesCount;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    Il2CppArray<char16_t>* charsLine;  // 0x20
+    char16_t charsLine;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Base64Encoder");
+        return klass;
+    }
+    void WriteChars(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteChars", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Encode(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encode", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x22[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Base64Encoder) == 0x28, "sizeof(System_Xml_Base64Encoder)");
+static_assert(offsetof(System_Xml_Base64Encoder, leftOverBytes) == 0x10, "System_Xml_Base64Encoder.leftOverBytes");
+static_assert(offsetof(System_Xml_Base64Encoder, leftOverBytesCount) == 0x18, "System_Xml_Base64Encoder.leftOverBytesCount");
+static_assert(offsetof(System_Xml_Base64Encoder, charsLine) == 0x20, "System_Xml_Base64Encoder.charsLine");
 
 }  // namespace pha::game

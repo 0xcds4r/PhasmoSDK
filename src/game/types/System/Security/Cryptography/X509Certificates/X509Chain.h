@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_X509Certificates_X509ChainImpl;
-
-struct alignas(8) System_Security_Cryptography_X509Certificates_X509Chain : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509ChainImpl* impl;  // 0x10
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X509Chain : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* impl;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X509Chain");
+        return klass;
+    }
+    Il2CppObject* get_Impl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Impl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChainElements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainElements", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChainPolicy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainPolicy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChainStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Build(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Build", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509Chain) == 0x18, "sizeof(System_Security_Cryptography_X509Certificates_X509Chain)");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Chain, impl) == 0x10, "System_Security_Cryptography_X509Certificates_X509Chain.impl");
 
 }  // namespace pha::game

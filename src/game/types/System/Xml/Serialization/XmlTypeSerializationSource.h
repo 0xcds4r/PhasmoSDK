@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Xml_Serialization_XmlTypeSerializationSource : ::pha::game::System_Xml_Serialization_SerializationSource {
-    ::pha::il2cpp::Il2CppString* attributeOverridesHash;  // 0x28
-    ::pha::game::System_Type* type;  // 0x30
-    ::pha::il2cpp::Il2CppString* rootHash;  // 0x38
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlTypeSerializationSource : ::pha::game::System_Xml_Serialization_SerializationSource {
+    Il2CppString* attributeOverridesHash;  // 0x28
+    Il2CppObject* type;  // 0x30
+    Il2CppString* rootHash;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlTypeSerializationSource");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlTypeSerializationSource) == 0x40, "sizeof(System_Xml_Serialization_XmlTypeSerializationSource)");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeSerializationSource, attributeOverridesHash) == 0x28, "System_Xml_Serialization_XmlTypeSerializationSource.attributeOverridesHash");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeSerializationSource, type) == 0x30, "System_Xml_Serialization_XmlTypeSerializationSource.type");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeSerializationSource, rootHash) == 0x38, "System_Xml_Serialization_XmlTypeSerializationSource.rootHash");
 
 }  // namespace pha::game

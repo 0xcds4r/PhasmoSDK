@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Challenge;
-struct DG_Tweening_Sequence;
-struct Doozy_Runtime_UIManager_Components_UIToggle;
 struct LevelUnlocks;
-struct Objective;
 struct Prestige;
 struct RewardUI;
 struct SingleplayerProfile;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_AudioClip;
-struct UnityEngine_UI_Button;
+struct TextLocaliserUI;
 struct UnlockPopupUI;
 
+#pragma pack(push, 1)
 struct RewardManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::UnlockPopupUI* unlockPopup;  // 0x28
     ::pha::game::LevelUnlocks* levelUnlocks;  // 0x30
@@ -52,74 +48,58 @@ struct RewardManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::Prestige* ferrymanTheme;  // 0x58
     ::pha::game::Prestige* rangerTheme;  // 0x60
     ::pha::game::Prestige* inmateTheme;  // 0x68
-    ::pha::unity::Color textOnColor;  // 0x70
-    ::pha::unity::AudioSource* audioSource;  // 0x80
-    ::pha::game::UnityEngine_AudioClip* successClip;  // 0x88
-    ::pha::game::UnityEngine_AudioClip* failClip;  // 0x90
-    ::pha::game::UnityEngine_AudioClip* xpLoopClip;  // 0x98
-    ::pha::game::UnityEngine_AudioClip* levelUpClip;  // 0xa0
-    ::pha::game::RewardUI* mainObjectiveRewardUI;  // 0xa8
-    Il2CppArray<::pha::game::RewardUI*>* sideObjectivesRewardUI;  // 0xb0
-    ::pha::game::RewardUI* dnaRewardUI;  // 0xb8
-    ::pha::game::RewardUI* investigationBonusRewardUI;  // 0xc0
-    ::pha::game::RewardUI* perfectBonusRewardUI;  // 0xc8
-    ::pha::game::RewardUI* multiplierRewardUI;  // 0xd0
-    ::pha::game::RewardUI* negativeMultiplierRewardUI;  // 0xd8
-    ::pha::game::RewardUI* diedRewardUI;  // 0xe0
-    ::pha::game::RewardUI* photoRewardUI;  // 0xe8
-    ::pha::game::RewardUI* bloodMoonRewardUI;  // 0xf0
-    ::pha::game::RewardUI* insuranceRewardUI;  // 0xf8
-    Il2CppArray<::pha::game::RewardUI*>* dailyRewardUis;  // 0x100
-    Il2CppArray<::pha::game::RewardUI*>* weeklyRewardUis;  // 0x108
-    ::pha::game::RewardUI* eventRewardUI;  // 0x110
-    ::pha::game::RewardUI* totalRewardUI;  // 0x118
-    ::pha::game::TMPro_TextMeshProUGUI* ghostTypeText;  // 0x120
-    ::pha::game::SingleplayerProfile* playerProfile;  // 0x128
-    ::pha::game::TMPro_TextMeshProUGUI* xpGainedText;  // 0x130
-    ::pha::game::UnityEngine_UI_Button* nextButton;  // 0x138
-    ::pha::game::UnityEngine_UI_Button* skipButton;  // 0x140
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIToggle* summaryButton;  // 0x148
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIToggle* detailedStatsButton;  // 0x150
-    ::pha::game::DG_Tweening_Sequence* rewardSequence;  // 0x158
-    bool playerDied;  // 0x160
-    uint8_t _pad_0x161[0x3];
-    int32_t totalReward;  // 0x164
-    int32_t totalXP;  // 0x168
-    int32_t insurance;  // 0x16c
-    int32_t bloodMoonReward;  // 0x170
-    int32_t eventReward;  // 0x174
-    bool unlockedTrophyOrBadge;  // 0x178
+    ::pha::game::Prestige* farmhouseTheme;  // 0x70
+    ::pha::game::Prestige* dinerPuzzleTheme;  // 0x78
+    ::pha::game::Prestige* nellsDinerTheme;  // 0x80
+    ::pha::game::Prestige* moneybagsTheme;  // 0x88
+    ::pha::game::Prestige* tanglewoodTheme;  // 0x90
+    ::pha::game::Prestige* willowTheme;  // 0x98
+    Il2CppObject* textOnColor;  // 0xa0
+    uint8_t _pad_0xa8[0x8];
+    Il2CppObject* audioSource;  // 0xb0
+    Il2CppObject* successClip;  // 0xb8
+    Il2CppObject* failClip;  // 0xc0
+    Il2CppObject* xpLoopClip;  // 0xc8
+    Il2CppObject* levelUpClip;  // 0xd0
+    ::pha::game::RewardUI* mainObjectiveRewardUI;  // 0xd8
+    ::pha::game::RewardUI* sideObjectivesRewardUI;  // 0xe0
+    ::pha::game::RewardUI* dnaRewardUI;  // 0xe8
+    ::pha::game::RewardUI* investigationBonusRewardUI;  // 0xf0
+    ::pha::game::RewardUI* perfectBonusRewardUI;  // 0xf8
+    ::pha::game::RewardUI* multiplierRewardUI;  // 0x100
+    ::pha::game::RewardUI* negativeMultiplierRewardUI;  // 0x108
+    ::pha::game::RewardUI* diedRewardUI;  // 0x110
+    ::pha::game::RewardUI* photoRewardUI;  // 0x118
+    ::pha::game::RewardUI* bloodMoonRewardUI;  // 0x120
+    ::pha::game::RewardUI* insuranceRewardUI;  // 0x128
+    ::pha::game::RewardUI* eventMultiplierRewardUI;  // 0x130
+    ::pha::game::RewardUI* alanWakeWordsOfPowerRewardUI;  // 0x138
+    ::pha::game::RewardUI* alanWakeCharmsRewardUI;  // 0x140
+    ::pha::game::RewardUI* dailyRewardUis;  // 0x148
+    ::pha::game::RewardUI* weeklyRewardUis;  // 0x150
+    ::pha::game::RewardUI* challengeRewardUI;  // 0x158
+    ::pha::game::RewardUI* eventRewardUI;  // 0x160
+    ::pha::game::RewardUI* totalRewardUI;  // 0x168
+    ::pha::game::TextLocaliserUI* ghostTypeText;  // 0x170
+    ::pha::game::SingleplayerProfile* playerProfile;  // 0x178
+    Il2CppObject* xpGainedText;  // 0x180
+    Il2CppObject* nextButton;  // 0x188
+    Il2CppObject* skipButton;  // 0x190
+    Il2CppObject* summaryButton;  // 0x198
+    Il2CppObject* detailedStatsButton;  // 0x1a0
+    Il2CppObject* rewardSequence;  // 0x1a8
+    bool field_1b0;  // 0x1b0
+    bool field_1b1;  // 0x1b1
+    uint8_t _pad_0x1b2[0x2];
+    int32_t field_1b4;  // 0x1b4
+    int32_t field_1b8;  // 0x1b8
+    int32_t field_1bc;  // 0x1bc
+    int32_t field_1c0;  // 0x1c0
+    bool field_1c4;  // 0x1c4
+    bool field_1c5;  // 0x1c5
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RewardManager");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InitialiseTrophyChallenges() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitialiseTrophyChallenges", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RewardAnimationFinished(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RewardAnimationFinished", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
     }
     void Next() {
         static const il2cpp::Method method = StaticClass().GetMethod("Next", 0);
@@ -135,127 +115,16 @@ struct RewardManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void SetupMoneyReward() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupMoneyReward", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SetupEventReward() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupEventReward", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetupMapChallengeReward() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupMapChallengeReward", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CheckObjectiveAnimation(::pha::game::Objective* a0, ::pha::game::RewardUI* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckObjectiveAnimation", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetObjective(::pha::game::Objective* a0, ::pha::game::RewardUI* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetObjective", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    bool CheckChallengeAnimation(::pha::game::Challenge* a0, ::pha::game::RewardUI* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckChallengeAnimation", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0, a1);
-    }
-    void SetChallenge(::pha::game::Challenge* a0, ::pha::game::RewardUI* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetChallenge", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void CompleteAnimation(::pha::game::RewardUI* a0, int32_t a1, int32_t a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CompleteAnimation", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void AddToTotalReward(int32_t a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddToTotalReward", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetTotalReward(int32_t a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetTotalReward", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void FailAnimation(::pha::game::RewardUI* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FailAnimation", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetCompleted(::pha::game::RewardUI* a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetCompleted", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetFail(::pha::game::RewardUI* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetFail", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    int32_t GetPhotosRewardAmount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPhotosRewardAmount", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this);
-    }
-    void LevelUp(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LevelUp", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void CheckUnlocks(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckUnlocks", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetTextColorOn(::pha::game::RewardUI* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetTextColorOn", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    uint8_t _tail_0x179[0x7];
+    uint8_t _tail_0x1c6[0x2];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RewardManager, unlockPopup) == 0x28, "RewardManager.unlockPopup");
 static_assert(offsetof(RewardManager, levelUnlocks) == 0x30, "RewardManager.levelUnlocks");
@@ -266,42 +135,52 @@ static_assert(offsetof(RewardManager, lighthouseTheme) == 0x50, "RewardManager.l
 static_assert(offsetof(RewardManager, ferrymanTheme) == 0x58, "RewardManager.ferrymanTheme");
 static_assert(offsetof(RewardManager, rangerTheme) == 0x60, "RewardManager.rangerTheme");
 static_assert(offsetof(RewardManager, inmateTheme) == 0x68, "RewardManager.inmateTheme");
-static_assert(offsetof(RewardManager, textOnColor) == 0x70, "RewardManager.textOnColor");
-static_assert(offsetof(RewardManager, audioSource) == 0x80, "RewardManager.audioSource");
-static_assert(offsetof(RewardManager, successClip) == 0x88, "RewardManager.successClip");
-static_assert(offsetof(RewardManager, failClip) == 0x90, "RewardManager.failClip");
-static_assert(offsetof(RewardManager, xpLoopClip) == 0x98, "RewardManager.xpLoopClip");
-static_assert(offsetof(RewardManager, levelUpClip) == 0xa0, "RewardManager.levelUpClip");
-static_assert(offsetof(RewardManager, mainObjectiveRewardUI) == 0xa8, "RewardManager.mainObjectiveRewardUI");
-static_assert(offsetof(RewardManager, sideObjectivesRewardUI) == 0xb0, "RewardManager.sideObjectivesRewardUI");
-static_assert(offsetof(RewardManager, dnaRewardUI) == 0xb8, "RewardManager.dnaRewardUI");
-static_assert(offsetof(RewardManager, investigationBonusRewardUI) == 0xc0, "RewardManager.investigationBonusRewardUI");
-static_assert(offsetof(RewardManager, perfectBonusRewardUI) == 0xc8, "RewardManager.perfectBonusRewardUI");
-static_assert(offsetof(RewardManager, multiplierRewardUI) == 0xd0, "RewardManager.multiplierRewardUI");
-static_assert(offsetof(RewardManager, negativeMultiplierRewardUI) == 0xd8, "RewardManager.negativeMultiplierRewardUI");
-static_assert(offsetof(RewardManager, diedRewardUI) == 0xe0, "RewardManager.diedRewardUI");
-static_assert(offsetof(RewardManager, photoRewardUI) == 0xe8, "RewardManager.photoRewardUI");
-static_assert(offsetof(RewardManager, bloodMoonRewardUI) == 0xf0, "RewardManager.bloodMoonRewardUI");
-static_assert(offsetof(RewardManager, insuranceRewardUI) == 0xf8, "RewardManager.insuranceRewardUI");
-static_assert(offsetof(RewardManager, dailyRewardUis) == 0x100, "RewardManager.dailyRewardUis");
-static_assert(offsetof(RewardManager, weeklyRewardUis) == 0x108, "RewardManager.weeklyRewardUis");
-static_assert(offsetof(RewardManager, eventRewardUI) == 0x110, "RewardManager.eventRewardUI");
-static_assert(offsetof(RewardManager, totalRewardUI) == 0x118, "RewardManager.totalRewardUI");
-static_assert(offsetof(RewardManager, ghostTypeText) == 0x120, "RewardManager.ghostTypeText");
-static_assert(offsetof(RewardManager, playerProfile) == 0x128, "RewardManager.playerProfile");
-static_assert(offsetof(RewardManager, xpGainedText) == 0x130, "RewardManager.xpGainedText");
-static_assert(offsetof(RewardManager, nextButton) == 0x138, "RewardManager.nextButton");
-static_assert(offsetof(RewardManager, skipButton) == 0x140, "RewardManager.skipButton");
-static_assert(offsetof(RewardManager, summaryButton) == 0x148, "RewardManager.summaryButton");
-static_assert(offsetof(RewardManager, detailedStatsButton) == 0x150, "RewardManager.detailedStatsButton");
-static_assert(offsetof(RewardManager, rewardSequence) == 0x158, "RewardManager.rewardSequence");
-static_assert(offsetof(RewardManager, playerDied) == 0x160, "RewardManager.playerDied");
-static_assert(offsetof(RewardManager, totalReward) == 0x164, "RewardManager.totalReward");
-static_assert(offsetof(RewardManager, totalXP) == 0x168, "RewardManager.totalXP");
-static_assert(offsetof(RewardManager, insurance) == 0x16c, "RewardManager.insurance");
-static_assert(offsetof(RewardManager, bloodMoonReward) == 0x170, "RewardManager.bloodMoonReward");
-static_assert(offsetof(RewardManager, eventReward) == 0x174, "RewardManager.eventReward");
-static_assert(offsetof(RewardManager, unlockedTrophyOrBadge) == 0x178, "RewardManager.unlockedTrophyOrBadge");
-static_assert(sizeof(RewardManager) == 0x180, "sizeof(RewardManager)");
+static_assert(offsetof(RewardManager, farmhouseTheme) == 0x70, "RewardManager.farmhouseTheme");
+static_assert(offsetof(RewardManager, dinerPuzzleTheme) == 0x78, "RewardManager.dinerPuzzleTheme");
+static_assert(offsetof(RewardManager, nellsDinerTheme) == 0x80, "RewardManager.nellsDinerTheme");
+static_assert(offsetof(RewardManager, moneybagsTheme) == 0x88, "RewardManager.moneybagsTheme");
+static_assert(offsetof(RewardManager, tanglewoodTheme) == 0x90, "RewardManager.tanglewoodTheme");
+static_assert(offsetof(RewardManager, willowTheme) == 0x98, "RewardManager.willowTheme");
+static_assert(offsetof(RewardManager, textOnColor) == 0xa0, "RewardManager.textOnColor");
+static_assert(offsetof(RewardManager, audioSource) == 0xb0, "RewardManager.audioSource");
+static_assert(offsetof(RewardManager, successClip) == 0xb8, "RewardManager.successClip");
+static_assert(offsetof(RewardManager, failClip) == 0xc0, "RewardManager.failClip");
+static_assert(offsetof(RewardManager, xpLoopClip) == 0xc8, "RewardManager.xpLoopClip");
+static_assert(offsetof(RewardManager, levelUpClip) == 0xd0, "RewardManager.levelUpClip");
+static_assert(offsetof(RewardManager, mainObjectiveRewardUI) == 0xd8, "RewardManager.mainObjectiveRewardUI");
+static_assert(offsetof(RewardManager, sideObjectivesRewardUI) == 0xe0, "RewardManager.sideObjectivesRewardUI");
+static_assert(offsetof(RewardManager, dnaRewardUI) == 0xe8, "RewardManager.dnaRewardUI");
+static_assert(offsetof(RewardManager, investigationBonusRewardUI) == 0xf0, "RewardManager.investigationBonusRewardUI");
+static_assert(offsetof(RewardManager, perfectBonusRewardUI) == 0xf8, "RewardManager.perfectBonusRewardUI");
+static_assert(offsetof(RewardManager, multiplierRewardUI) == 0x100, "RewardManager.multiplierRewardUI");
+static_assert(offsetof(RewardManager, negativeMultiplierRewardUI) == 0x108, "RewardManager.negativeMultiplierRewardUI");
+static_assert(offsetof(RewardManager, diedRewardUI) == 0x110, "RewardManager.diedRewardUI");
+static_assert(offsetof(RewardManager, photoRewardUI) == 0x118, "RewardManager.photoRewardUI");
+static_assert(offsetof(RewardManager, bloodMoonRewardUI) == 0x120, "RewardManager.bloodMoonRewardUI");
+static_assert(offsetof(RewardManager, insuranceRewardUI) == 0x128, "RewardManager.insuranceRewardUI");
+static_assert(offsetof(RewardManager, eventMultiplierRewardUI) == 0x130, "RewardManager.eventMultiplierRewardUI");
+static_assert(offsetof(RewardManager, alanWakeWordsOfPowerRewardUI) == 0x138, "RewardManager.alanWakeWordsOfPowerRewardUI");
+static_assert(offsetof(RewardManager, alanWakeCharmsRewardUI) == 0x140, "RewardManager.alanWakeCharmsRewardUI");
+static_assert(offsetof(RewardManager, dailyRewardUis) == 0x148, "RewardManager.dailyRewardUis");
+static_assert(offsetof(RewardManager, weeklyRewardUis) == 0x150, "RewardManager.weeklyRewardUis");
+static_assert(offsetof(RewardManager, challengeRewardUI) == 0x158, "RewardManager.challengeRewardUI");
+static_assert(offsetof(RewardManager, eventRewardUI) == 0x160, "RewardManager.eventRewardUI");
+static_assert(offsetof(RewardManager, totalRewardUI) == 0x168, "RewardManager.totalRewardUI");
+static_assert(offsetof(RewardManager, ghostTypeText) == 0x170, "RewardManager.ghostTypeText");
+static_assert(offsetof(RewardManager, playerProfile) == 0x178, "RewardManager.playerProfile");
+static_assert(offsetof(RewardManager, xpGainedText) == 0x180, "RewardManager.xpGainedText");
+static_assert(offsetof(RewardManager, nextButton) == 0x188, "RewardManager.nextButton");
+static_assert(offsetof(RewardManager, skipButton) == 0x190, "RewardManager.skipButton");
+static_assert(offsetof(RewardManager, summaryButton) == 0x198, "RewardManager.summaryButton");
+static_assert(offsetof(RewardManager, detailedStatsButton) == 0x1a0, "RewardManager.detailedStatsButton");
+static_assert(offsetof(RewardManager, rewardSequence) == 0x1a8, "RewardManager.rewardSequence");
+static_assert(offsetof(RewardManager, field_1b0) == 0x1b0, "RewardManager.field_1b0");
+static_assert(offsetof(RewardManager, field_1b1) == 0x1b1, "RewardManager.field_1b1");
+static_assert(offsetof(RewardManager, field_1b4) == 0x1b4, "RewardManager.field_1b4");
+static_assert(offsetof(RewardManager, field_1b8) == 0x1b8, "RewardManager.field_1b8");
+static_assert(offsetof(RewardManager, field_1bc) == 0x1bc, "RewardManager.field_1bc");
+static_assert(offsetof(RewardManager, field_1c0) == 0x1c0, "RewardManager.field_1c0");
+static_assert(offsetof(RewardManager, field_1c4) == 0x1c4, "RewardManager.field_1c4");
+static_assert(offsetof(RewardManager, field_1c5) == 0x1c5, "RewardManager.field_1c5");
 
 }  // namespace pha::game

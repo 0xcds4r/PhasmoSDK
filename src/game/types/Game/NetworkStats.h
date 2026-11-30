@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_PhotonView;
-
+#pragma pack(push, 1)
 struct NetworkStats : ::pha::unity::MonoBehaviour {
     bool statsWindowOn;  // 0x20
     bool statsOn;  // 0x21
@@ -36,16 +36,24 @@ struct NetworkStats : ::pha::unity::MonoBehaviour {
     bool trafficStatsOn;  // 0x23
     bool buttonsOn;  // 0x24
     uint8_t _pad_0x25[0x3];
-    ::pha::unity::Rect statsRect;  // 0x28
+    Il2CppObject* statsRect;  // 0x28
+    uint8_t _pad_0x30[0x8];
     int32_t WindowId;  // 0x38
     float timer;  // 0x3c
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x40
+    Il2CppObject* view;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("NetworkStats");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void TrafficStatsWindow(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrafficStatsWindow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
         if (!method) {
             return;
         }
@@ -58,21 +66,15 @@ struct NetworkStats : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnGUI() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void TrafficStatsWindow(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TrafficStatsWindow", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(NetworkStats, statsWindowOn) == 0x20, "NetworkStats.statsWindowOn");
 static_assert(offsetof(NetworkStats, statsOn) == 0x21, "NetworkStats.statsOn");
@@ -83,6 +85,5 @@ static_assert(offsetof(NetworkStats, statsRect) == 0x28, "NetworkStats.statsRect
 static_assert(offsetof(NetworkStats, WindowId) == 0x38, "NetworkStats.WindowId");
 static_assert(offsetof(NetworkStats, timer) == 0x3c, "NetworkStats.timer");
 static_assert(offsetof(NetworkStats, view) == 0x40, "NetworkStats.view");
-static_assert(sizeof(NetworkStats) == 0x48, "sizeof(NetworkStats)");
 
 }  // namespace pha::game

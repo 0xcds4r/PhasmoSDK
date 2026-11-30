@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_IgnoreProcessor : ::pha::game::Micosmo_SensorToolkit_SignalProcessor {
-    ::pha::unity::GameObject* ToIgnore;  // 0x20
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_IgnoreProcessor : ::pha::game::Micosmo_SensorToolkit_SignalProcessor {
+    Il2CppObject* field_20;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.IgnoreProcessor");
+        return klass;
+    }
+    bool Process(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_IgnoreProcessor) == 0x28, "sizeof(Micosmo_SensorToolkit_IgnoreProcessor)");
+static_assert(offsetof(Micosmo_SensorToolkit_IgnoreProcessor, field_20) == 0x20, "Micosmo_SensorToolkit_IgnoreProcessor.field_20");
 
 }  // namespace pha::game

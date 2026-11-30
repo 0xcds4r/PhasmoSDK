@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_OpenXRHelper : ::pha::il2cpp::Il2CppObject {
-};
+struct OpenXRHelper_xrEnumerateInstanceExtensionPropertiesDelegate;
+struct OpenXRHelper_xrGetInputSourceLocalizedNameDelegate;
 
-static_assert(sizeof(VIVE_OpenXR_OpenXRHelper) == 0x10, "sizeof(VIVE_OpenXR_OpenXRHelper)");
+#pragma pack(push, 1)
+struct VIVE_OpenXR_OpenXRHelper : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.OpenXRHelper");
+        return klass;
+    }
+    static bool VALIDATE(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VALIDATE", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* ToUnityVector(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToUnityVector", {"UnityEngine.Vector3"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ToUnityQuaternion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToUnityQuaternion", {"UnityEngine.Quaternion"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ToOpenXRVector(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToOpenXRVector", {"UnityEngine.Vector3", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ToOpenXRQuaternion(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToOpenXRQuaternion", {"UnityEngine.Quaternion", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetInputSourceName(::pha::game::OpenXRHelper_xrGetInputSourceLocalizedNameDelegate* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInputSourceName", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* get_sb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void DEBUG(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WARNING(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ERROR(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* IsExtensionSupported(::pha::game::OpenXRHelper_xrEnumerateInstanceExtensionPropertiesDelegate* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsExtensionSupported", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

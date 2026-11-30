@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Text_RegularExpressions_RegexNode;
-
-struct alignas(8) System_Text_RegularExpressions_RegexTree : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Text_RegularExpressions_RegexNode* Root;  // 0x10
-    ::pha::game::System_Collections_Hashtable* Caps;  // 0x18
-    Il2CppArray<int32_t>* CapNumList;  // 0x20
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_RegexTree : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Root;  // 0x10
+    Il2CppObject* Caps;  // 0x18
+    int32_t CapNumList;  // 0x20
+    uint8_t _pad_0x24[0x4];
     int32_t CapTop;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Collections_Hashtable* CapNames;  // 0x30
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* CapsList;  // 0x38
-    int32_t Options;  // 0x40
-    uint8_t _tail_0x44[0x4];
+    Il2CppObject* CapNames;  // 0x30
+    Il2CppString* CapsList;  // 0x38
+    Il2CppObject* Options;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexTree");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexTree) == 0x48, "sizeof(System_Text_RegularExpressions_RegexTree)");
+static_assert(offsetof(System_Text_RegularExpressions_RegexTree, Root) == 0x10, "System_Text_RegularExpressions_RegexTree.Root");
+static_assert(offsetof(System_Text_RegularExpressions_RegexTree, Caps) == 0x18, "System_Text_RegularExpressions_RegexTree.Caps");
+static_assert(offsetof(System_Text_RegularExpressions_RegexTree, CapNumList) == 0x20, "System_Text_RegularExpressions_RegexTree.CapNumList");
+static_assert(offsetof(System_Text_RegularExpressions_RegexTree, CapTop) == 0x28, "System_Text_RegularExpressions_RegexTree.CapTop");
+static_assert(offsetof(System_Text_RegularExpressions_RegexTree, CapNames) == 0x30, "System_Text_RegularExpressions_RegexTree.CapNames");
+static_assert(offsetof(System_Text_RegularExpressions_RegexTree, CapsList) == 0x38, "System_Text_RegularExpressions_RegexTree.CapsList");
+static_assert(offsetof(System_Text_RegularExpressions_RegexTree, Options) == 0x40, "System_Text_RegularExpressions_RegexTree.Options");
 
 }  // namespace pha::game

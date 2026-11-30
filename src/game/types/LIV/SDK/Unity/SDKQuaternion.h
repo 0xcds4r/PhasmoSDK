@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LIV_SDK_Unity_SDKQuaternion {
     float x;  // 0x0
     float y;  // 0x4
     float z;  // 0x8
     float w;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKQuaternion");
+        return klass;
+    }
+    static Il2CppObject* get_identity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_identity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"UnityEngine.Quaternion"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Euler(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Euler", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKQuaternion) == 0x10, "sizeof(LIV_SDK_Unity_SDKQuaternion)");
+static_assert(offsetof(LIV_SDK_Unity_SDKQuaternion, x) == 0x0, "LIV_SDK_Unity_SDKQuaternion.x");
+static_assert(offsetof(LIV_SDK_Unity_SDKQuaternion, y) == 0x4, "LIV_SDK_Unity_SDKQuaternion.y");
+static_assert(offsetof(LIV_SDK_Unity_SDKQuaternion, z) == 0x8, "LIV_SDK_Unity_SDKQuaternion.z");
+static_assert(offsetof(LIV_SDK_Unity_SDKQuaternion, w) == 0xc, "LIV_SDK_Unity_SDKQuaternion.w");
 
 }  // namespace pha::game

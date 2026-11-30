@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,130 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Vivox_Channel3DProperties;
-
-struct alignas(8) Unity_Services_Vivox_ChannelId : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _domain;  // 0x10
-    ::pha::il2cpp::Il2CppString* _Issuer_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _Name_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _EnvironmentId_k__BackingField;  // 0x28
-    int32_t _Type_k__BackingField;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::Unity_Services_Vivox_Channel3DProperties* _Properties_k__BackingField;  // 0x38
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_ChannelId : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _domain;  // 0x10
+    Il2CppString* _nameWithoutLargeText;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.ChannelId");
+        return klass;
+    }
+    Il2CppString* GetUriDesignator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUriDesignator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* get_Issuer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Issuer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_RawName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RawName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_EnvironmentId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnvironmentId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Domain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Domain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool IsNullOrEmpty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNullOrEmpty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsValidName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppObject* ParseLargeTextMarker(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseLargeTextMarker", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_ChannelId) == 0x40, "sizeof(Unity_Services_Vivox_ChannelId)");
+static_assert(offsetof(Unity_Services_Vivox_ChannelId, _domain) == 0x10, "Unity_Services_Vivox_ChannelId._domain");
+static_assert(offsetof(Unity_Services_Vivox_ChannelId, _nameWithoutLargeText) == 0x18, "Unity_Services_Vivox_ChannelId._nameWithoutLargeText");
 
 }  // namespace pha::game

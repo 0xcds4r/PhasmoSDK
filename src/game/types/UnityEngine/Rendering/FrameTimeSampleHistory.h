@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/FrameTimeSample.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_FrameTimeSample_;
-
-struct alignas(8) UnityEngine_Rendering_FrameTimeSampleHistory : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_FrameTimeSample_* m_Samples;  // 0x10
-    ::pha::game::UnityEngine_Rendering_FrameTimeSample SampleAverage;  // 0x18
-    ::pha::game::UnityEngine_Rendering_FrameTimeSample SampleMin;  // 0x30
-    ::pha::game::UnityEngine_Rendering_FrameTimeSample SampleMax;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_FrameTimeSampleHistory : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Samples;  // 0x10
+    Il2CppObject* SampleAverage;  // 0x18
+    uint8_t _pad_0x20[0x10];
+    Il2CppObject* SampleMin;  // 0x30
+    uint8_t _pad_0x38[0x10];
+    Il2CppObject* SampleMax;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.FrameTimeSampleHistory");
+        return klass;
+    }
+    void Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ComputeAggregateValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeAggregateValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DiscardOldSamples(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DiscardOldSamples", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_FrameTimeSampleHistory) == 0x60, "sizeof(UnityEngine_Rendering_FrameTimeSampleHistory)");
+static_assert(offsetof(UnityEngine_Rendering_FrameTimeSampleHistory, m_Samples) == 0x10, "UnityEngine_Rendering_FrameTimeSampleHistory.m_Samples");
+static_assert(offsetof(UnityEngine_Rendering_FrameTimeSampleHistory, SampleAverage) == 0x18, "UnityEngine_Rendering_FrameTimeSampleHistory.SampleAverage");
+static_assert(offsetof(UnityEngine_Rendering_FrameTimeSampleHistory, SampleMin) == 0x30, "UnityEngine_Rendering_FrameTimeSampleHistory.SampleMin");
+static_assert(offsetof(UnityEngine_Rendering_FrameTimeSampleHistory, SampleMax) == 0x48, "UnityEngine_Rendering_FrameTimeSampleHistory.SampleMax");
 
 }  // namespace pha::game

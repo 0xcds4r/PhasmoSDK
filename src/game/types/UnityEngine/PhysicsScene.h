@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,291 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_PhysicsScene {
-    int32_t m_Handle;  // 0x0
+    int32_t m_index;  // 0x0
+    int32_t m_version;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.PhysicsScene");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool IsValid_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid_Internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetDefaultScene() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultScene", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool Raycast(Il2CppObject* a0, Il2CppObject* a1, float a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    static bool Internal_RaycastTest(Il2CppObject* a0, Il2CppObject* a1, float a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RaycastTest", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool Internal_Raycast(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Raycast", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t Internal_RaycastNonAlloc(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RaycastNonAlloc", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool Query_CapsuleCast(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, Il2CppObject* a4, float a5, Il2CppObject* a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Query_CapsuleCast", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static bool Internal_CapsuleCast(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, Il2CppObject* a4, Il2CppObject* a5, float a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CapsuleCast", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static int32_t Internal_CapsuleCastNonAlloc(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, Il2CppObject* a4, Il2CppObject* a5, float a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CapsuleCastNonAlloc", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static int32_t OverlapCapsuleNonAlloc_Internal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverlapCapsuleNonAlloc_Internal", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    int32_t OverlapCapsule(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverlapCapsule", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5);
+    }
+    static bool Query_SphereCast(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, float a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Query_SphereCast", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static bool Internal_SphereCast(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4, float a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SphereCast", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static int32_t Internal_SphereCastNonAlloc(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4, float a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SphereCastNonAlloc", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static int32_t OverlapSphereNonAlloc_Internal(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverlapSphereNonAlloc_Internal", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    int32_t OverlapSphere(Il2CppObject* a0, float a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverlapSphere", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    static bool Query_BoxCast(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, float a5, Il2CppObject* a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Query_BoxCast", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static bool Internal_BoxCast(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, float a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_BoxCast", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static int32_t OverlapBoxNonAlloc_Internal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverlapBoxNonAlloc_Internal", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    int32_t OverlapBox(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverlapBox", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t Internal_BoxCastNonAlloc(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, float a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_BoxCastNonAlloc", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static bool IsValid_Internal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid_Internal_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool Internal_RaycastTest_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RaycastTest_Injected", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool Internal_Raycast_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Raycast_Injected", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t Internal_RaycastNonAlloc_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RaycastNonAlloc_Injected", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool Query_CapsuleCast_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, Il2CppObject* a4, float a5, Il2CppObject* a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Query_CapsuleCast_Injected", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static int32_t Internal_CapsuleCastNonAlloc_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, Il2CppObject* a4, Il2CppObject* a5, float a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CapsuleCastNonAlloc_Injected", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static int32_t OverlapCapsuleNonAlloc_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverlapCapsuleNonAlloc_Internal_Injected", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static bool Query_SphereCast_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, float a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Query_SphereCast_Injected", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static int32_t Internal_SphereCastNonAlloc_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4, float a5, int32_t a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SphereCastNonAlloc_Injected", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static int32_t OverlapSphereNonAlloc_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverlapSphereNonAlloc_Internal_Injected", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool Query_BoxCast_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, float a5, Il2CppObject* a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Query_BoxCast_Injected", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static int32_t OverlapBoxNonAlloc_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverlapBoxNonAlloc_Internal_Injected", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static int32_t Internal_BoxCastNonAlloc_Injected(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, float a6, int32_t a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_BoxCastNonAlloc_Injected", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_PhysicsScene) == 0x4, "sizeof(UnityEngine_PhysicsScene)");
+static_assert(offsetof(UnityEngine_PhysicsScene, m_index) == 0x0, "UnityEngine_PhysicsScene.m_index");
+static_assert(offsetof(UnityEngine_PhysicsScene, m_version) == 0x4, "UnityEngine_PhysicsScene.m_version");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_FontAsset;
-
-struct alignas(8) TMPro_TMP_FontWeightPair : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::TMPro_TMP_FontAsset* regularTypeface;  // 0x10
-    ::pha::game::TMPro_TMP_FontAsset* italicTypeface;  // 0x18
+#pragma pack(push, 1)
+struct TMPro_TMP_FontWeightPair {
+    Il2CppObject* regularTypeface;  // 0x0
+    Il2CppObject* italicTypeface;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_FontWeightPair");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_FontWeightPair) == 0x20, "sizeof(TMPro_TMP_FontWeightPair)");
+static_assert(offsetof(TMPro_TMP_FontWeightPair, regularTypeface) == 0x0, "TMPro_TMP_FontWeightPair.regularTypeface");
+static_assert(offsetof(TMPro_TMP_FontWeightPair, italicTypeface) == 0x8, "TMPro_TMP_FontWeightPair.italicTypeface");
 
 }  // namespace pha::game

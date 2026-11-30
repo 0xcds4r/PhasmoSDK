@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Diagnostics_FileVersionInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* comments;  // 0x10
-    ::pha::il2cpp::Il2CppString* companyname;  // 0x18
-    ::pha::il2cpp::Il2CppString* filedescription;  // 0x20
-    ::pha::il2cpp::Il2CppString* filename;  // 0x28
-    ::pha::il2cpp::Il2CppString* fileversion;  // 0x30
-    ::pha::il2cpp::Il2CppString* internalname;  // 0x38
-    ::pha::il2cpp::Il2CppString* language;  // 0x40
-    ::pha::il2cpp::Il2CppString* legalcopyright;  // 0x48
-    ::pha::il2cpp::Il2CppString* legaltrademarks;  // 0x50
-    ::pha::il2cpp::Il2CppString* originalfilename;  // 0x58
-    ::pha::il2cpp::Il2CppString* privatebuild;  // 0x60
-    ::pha::il2cpp::Il2CppString* productname;  // 0x68
-    ::pha::il2cpp::Il2CppString* productversion;  // 0x70
-    ::pha::il2cpp::Il2CppString* specialbuild;  // 0x78
+#pragma pack(push, 1)
+struct System_Diagnostics_FileVersionInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* comments;  // 0x10
+    Il2CppString* companyname;  // 0x18
+    Il2CppString* filedescription;  // 0x20
+    Il2CppString* filename;  // 0x28
+    Il2CppString* fileversion;  // 0x30
+    Il2CppString* internalname;  // 0x38
+    Il2CppString* language;  // 0x40
+    Il2CppString* legalcopyright;  // 0x48
+    Il2CppString* legaltrademarks;  // 0x50
+    Il2CppString* originalfilename;  // 0x58
+    Il2CppString* privatebuild;  // 0x60
+    Il2CppString* productname;  // 0x68
+    Il2CppString* productversion;  // 0x70
+    Il2CppString* specialbuild;  // 0x78
     bool isdebug;  // 0x80
     bool ispatched;  // 0x81
     bool isprerelease;  // 0x82
@@ -56,8 +58,88 @@ struct alignas(8) System_Diagnostics_FileVersionInfo : ::pha::il2cpp::Il2CppObje
     int32_t productminorpart;  // 0x9c
     int32_t productbuildpart;  // 0xa0
     int32_t productprivatepart;  // 0xa4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Diagnostics.FileVersionInfo");
+        return klass;
+    }
+    Il2CppString* get_FileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_LegalCopyright() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LegalCopyright", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void GetVersionInfo_icall(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVersionInfo_icall", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetVersionInfo_internal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVersionInfo_internal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetVersionInfo(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVersionInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void AppendFormat(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendFormat", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Diagnostics_FileVersionInfo) == 0xa8, "sizeof(System_Diagnostics_FileVersionInfo)");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, comments) == 0x10, "System_Diagnostics_FileVersionInfo.comments");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, companyname) == 0x18, "System_Diagnostics_FileVersionInfo.companyname");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, filedescription) == 0x20, "System_Diagnostics_FileVersionInfo.filedescription");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, filename) == 0x28, "System_Diagnostics_FileVersionInfo.filename");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, fileversion) == 0x30, "System_Diagnostics_FileVersionInfo.fileversion");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, internalname) == 0x38, "System_Diagnostics_FileVersionInfo.internalname");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, language) == 0x40, "System_Diagnostics_FileVersionInfo.language");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, legalcopyright) == 0x48, "System_Diagnostics_FileVersionInfo.legalcopyright");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, legaltrademarks) == 0x50, "System_Diagnostics_FileVersionInfo.legaltrademarks");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, originalfilename) == 0x58, "System_Diagnostics_FileVersionInfo.originalfilename");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, privatebuild) == 0x60, "System_Diagnostics_FileVersionInfo.privatebuild");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, productname) == 0x68, "System_Diagnostics_FileVersionInfo.productname");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, productversion) == 0x70, "System_Diagnostics_FileVersionInfo.productversion");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, specialbuild) == 0x78, "System_Diagnostics_FileVersionInfo.specialbuild");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, isdebug) == 0x80, "System_Diagnostics_FileVersionInfo.isdebug");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, ispatched) == 0x81, "System_Diagnostics_FileVersionInfo.ispatched");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, isprerelease) == 0x82, "System_Diagnostics_FileVersionInfo.isprerelease");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, isprivatebuild) == 0x83, "System_Diagnostics_FileVersionInfo.isprivatebuild");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, isspecialbuild) == 0x84, "System_Diagnostics_FileVersionInfo.isspecialbuild");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, filemajorpart) == 0x88, "System_Diagnostics_FileVersionInfo.filemajorpart");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, fileminorpart) == 0x8c, "System_Diagnostics_FileVersionInfo.fileminorpart");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, filebuildpart) == 0x90, "System_Diagnostics_FileVersionInfo.filebuildpart");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, fileprivatepart) == 0x94, "System_Diagnostics_FileVersionInfo.fileprivatepart");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, productmajorpart) == 0x98, "System_Diagnostics_FileVersionInfo.productmajorpart");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, productminorpart) == 0x9c, "System_Diagnostics_FileVersionInfo.productminorpart");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, productbuildpart) == 0xa0, "System_Diagnostics_FileVersionInfo.productbuildpart");
+static_assert(offsetof(System_Diagnostics_FileVersionInfo, productprivatepart) == 0xa4, "System_Diagnostics_FileVersionInfo.productprivatepart");
 
 }  // namespace pha::game

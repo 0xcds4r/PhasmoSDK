@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_LightBakingOutput : ::pha::il2cpp::Il2CppObject {
-    int32_t probeOcclusionLightIndex;  // 0x10
-    int32_t occlusionMaskChannel;  // 0x14
-    int32_t lightmapBakeType;  // 0x18
-    int32_t mixedLightingMode;  // 0x1c
-    bool isBaked;  // 0x20
-    uint8_t _tail_0x21[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_LightBakingOutput {
+    int32_t probeOcclusionLightIndex;  // 0x0
+    int32_t occlusionMaskChannel;  // 0x4
+    Il2CppObject* lightmapBakeType;  // 0x8
+    Il2CppObject* mixedLightingMode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    bool isBaked;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.LightBakingOutput");
+        return klass;
+    }
+    uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_LightBakingOutput) == 0x28, "sizeof(UnityEngine_LightBakingOutput)");
+static_assert(offsetof(UnityEngine_LightBakingOutput, probeOcclusionLightIndex) == 0x0, "UnityEngine_LightBakingOutput.probeOcclusionLightIndex");
+static_assert(offsetof(UnityEngine_LightBakingOutput, occlusionMaskChannel) == 0x4, "UnityEngine_LightBakingOutput.occlusionMaskChannel");
+static_assert(offsetof(UnityEngine_LightBakingOutput, lightmapBakeType) == 0x8, "UnityEngine_LightBakingOutput.lightmapBakeType");
+static_assert(offsetof(UnityEngine_LightBakingOutput, isBaked) == 0x10, "UnityEngine_LightBakingOutput.isBaked");
 
 }  // namespace pha::game

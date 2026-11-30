@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_MeshWriteData_;
-struct UnityEngine_UIElements_UIR_TempAllocator_Vertex_;
-struct UnityEngine_UIElements_UIR_TempAllocator_ushort_;
-
-struct alignas(8) UnityEngine_UIElements_UIR_DetachedAllocator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_UIR_TempAllocator_Vertex_* m_VertsPool;  // 0x10
-    ::pha::game::UnityEngine_UIElements_UIR_TempAllocator_ushort_* m_IndexPool;  // 0x18
-    ::pha::game::System_Collections_Generic_List_MeshWriteData_* m_MeshWriteDataPool;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_DetachedAllocator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_VertsPool;  // 0x10
+    Il2CppObject* m_IndexPool;  // 0x18
+    Il2CppObject* m_MeshWriteDataPool;  // 0x20
     int32_t m_MeshWriteDataCount;  // 0x28
     bool m_Disposed;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.DetachedAllocator");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x2d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_DetachedAllocator) == 0x30, "sizeof(UnityEngine_UIElements_UIR_DetachedAllocator)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DetachedAllocator, m_VertsPool) == 0x10, "UnityEngine_UIElements_UIR_DetachedAllocator.m_VertsPool");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DetachedAllocator, m_IndexPool) == 0x18, "UnityEngine_UIElements_UIR_DetachedAllocator.m_IndexPool");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DetachedAllocator, m_MeshWriteDataPool) == 0x20, "UnityEngine_UIElements_UIR_DetachedAllocator.m_MeshWriteDataPool");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DetachedAllocator, m_MeshWriteDataCount) == 0x28, "UnityEngine_UIElements_UIR_DetachedAllocator.m_MeshWriteDataCount");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DetachedAllocator, m_Disposed) == 0x2c, "UnityEngine_UIElements_UIR_DetachedAllocator.m_Disposed");
 
 }  // namespace pha::game

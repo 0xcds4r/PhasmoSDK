@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_X509_X509Store;
-struct System_Security_Cryptography_X509Certificates_X509Certificate2Collection;
-
-struct alignas(8) System_Security_Cryptography_X509Certificates_X509Store : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _name;  // 0x10
-    int32_t _location;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2Collection* list;  // 0x20
-    int32_t _flags;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::Mono_Security_X509_X509Store* store;  // 0x30
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X509Store : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _name;  // 0x10
+    Il2CppObject* _location;  // 0x18
+    Il2CppObject* list;  // 0x20
+    Il2CppObject* _flags;  // 0x28
+    Il2CppObject* store;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X509Store");
+        return klass;
+    }
+    Il2CppObject* get_Certificates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Certificates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Factory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Factory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Store() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Store", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Open(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Open", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509Store) == 0x38, "sizeof(System_Security_Cryptography_X509Certificates_X509Store)");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Store, _name) == 0x10, "System_Security_Cryptography_X509Certificates_X509Store._name");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Store, _location) == 0x18, "System_Security_Cryptography_X509Certificates_X509Store._location");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Store, list) == 0x20, "System_Security_Cryptography_X509Certificates_X509Store.list");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Store, _flags) == 0x28, "System_Security_Cryptography_X509Certificates_X509Store._flags");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Store, store) == 0x30, "System_Security_Cryptography_X509Certificates_X509Store.store");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,134 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_IList;
-struct System_Runtime_Remoting_Activation_IActivator;
-struct System_Runtime_Remoting_Proxies_RemotingProxy;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Remoting_Messaging_ConstructionCall : ::pha::game::System_Runtime_Remoting_Messaging_MethodCall {
-    ::pha::game::System_Runtime_Remoting_Activation_IActivator* _activator;  // 0x68
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _activationAttributes;  // 0x70
-    ::pha::game::System_Collections_IList* _contextProperties;  // 0x78
-    ::pha::game::System_Type* _activationType;  // 0x80
-    ::pha::il2cpp::Il2CppString* _activationTypeName;  // 0x88
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_ConstructionCall : ::pha::game::System_Runtime_Remoting_Messaging_MethodCall {
+    Il2CppObject* _activator;  // 0x68
+    Il2CppObject* _activationAttributes;  // 0x70
+    Il2CppObject* _contextProperties;  // 0x78
+    Il2CppObject* _activationType;  // 0x80
+    Il2CppString* _activationTypeName;  // 0x88
     bool _isContextOk;  // 0x90
     uint8_t _pad_0x91[0x7];
-    ::pha::game::System_Runtime_Remoting_Proxies_RemotingProxy* _sourceProxy;  // 0x98
+    Il2CppObject* _sourceProxy;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.ConstructionCall");
+        return klass;
+    }
+    void InitDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitDictionary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsContextOk() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsContextOk", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsContextOk(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsContextOk", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ActivationType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ActivationType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_ActivationTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ActivationTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Activator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Activator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Activator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Activator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CallSiteActivationAttributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallSiteActivationAttributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetActivationAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActivationAttributes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ContextProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContextProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void InitMethodProperty(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitMethodProperty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SourceProxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SourceProxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SourceProxy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SourceProxy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_ConstructionCall) == 0xa0, "sizeof(System_Runtime_Remoting_Messaging_ConstructionCall)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_ConstructionCall, _activator) == 0x68, "System_Runtime_Remoting_Messaging_ConstructionCall._activator");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_ConstructionCall, _activationAttributes) == 0x70, "System_Runtime_Remoting_Messaging_ConstructionCall._activationAttributes");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_ConstructionCall, _contextProperties) == 0x78, "System_Runtime_Remoting_Messaging_ConstructionCall._contextProperties");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_ConstructionCall, _activationType) == 0x80, "System_Runtime_Remoting_Messaging_ConstructionCall._activationType");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_ConstructionCall, _activationTypeName) == 0x88, "System_Runtime_Remoting_Messaging_ConstructionCall._activationTypeName");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_ConstructionCall, _isContextOk) == 0x90, "System_Runtime_Remoting_Messaging_ConstructionCall._isContextOk");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_ConstructionCall, _sourceProxy) == 0x98, "System_Runtime_Remoting_Messaging_ConstructionCall._sourceProxy");
 
 }  // namespace pha::game

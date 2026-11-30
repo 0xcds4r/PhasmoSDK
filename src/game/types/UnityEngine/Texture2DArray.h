@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Texture2DArray : ::pha::game::UnityEngine_Texture {
+#pragma pack(push, 1)
+struct UnityEngine_Texture2DArray : ::pha::game::UnityEngine_Texture {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Texture2DArray");
+        return klass;
+    }
+    static int32_t get_allSlices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allSlices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    bool get_isReadable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isReadable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool Internal_CreateImpl(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, bool a8, Il2CppString* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CreateImpl", 10);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static void Internal_Create(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, bool a8, Il2CppString* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Create", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static void ValidateIsNotCrunched(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateIsNotCrunched", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_isReadable_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isReadable_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool Internal_CreateImpl_Injected(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, bool a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CreateImpl_Injected", 10);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Texture2DArray) == 0x18, "sizeof(UnityEngine_Texture2DArray)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,166 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_CollectionChangeEventHandler;
-struct System_Data_DataRelation;
-
-struct alignas(8) System_Data_DataRelationCollection : ::pha::game::System_Data_InternalDataCollectionBase {
-    ::pha::game::System_Data_DataRelation* _inTransition;  // 0x10
+#pragma pack(push, 1)
+struct System_Data_DataRelationCollection : ::pha::game::System_Data_InternalDataCollectionBase {
+    Il2CppObject* _inTransition;  // 0x10
     int32_t _defaultNameIndex;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_ComponentModel_CollectionChangeEventHandler* _onCollectionChangedDelegate;  // 0x20
-    ::pha::game::System_ComponentModel_CollectionChangeEventHandler* _onCollectionChangingDelegate;  // 0x28
+    Il2CppObject* _onCollectionChangedDelegate;  // 0x20
+    Il2CppObject* _onCollectionChangingDelegate;  // 0x28
     int32_t _objectID;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataRelationCollection");
+        return klass;
+    }
+    int32_t get_ObjectID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddCore(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCore", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_CollectionChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_CollectionChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_CollectionChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_CollectionChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* AssignName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Contains(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t InternalIndexOf(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalIndexOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetDataSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* MakeName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void OnCollectionChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollectionChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCollectionChanging(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollectionChanging", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveCore(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCore", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataRelationCollection) == 0x38, "sizeof(System_Data_DataRelationCollection)");
+static_assert(offsetof(System_Data_DataRelationCollection, _inTransition) == 0x10, "System_Data_DataRelationCollection._inTransition");
+static_assert(offsetof(System_Data_DataRelationCollection, _defaultNameIndex) == 0x18, "System_Data_DataRelationCollection._defaultNameIndex");
+static_assert(offsetof(System_Data_DataRelationCollection, _onCollectionChangedDelegate) == 0x20, "System_Data_DataRelationCollection._onCollectionChangedDelegate");
+static_assert(offsetof(System_Data_DataRelationCollection, _onCollectionChangingDelegate) == 0x28, "System_Data_DataRelationCollection._onCollectionChangingDelegate");
+static_assert(offsetof(System_Data_DataRelationCollection, _objectID) == 0x30, "System_Data_DataRelationCollection._objectID");
 
 }  // namespace pha::game

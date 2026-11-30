@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_TextCore_Text_FontAsset;
-struct UnityEngine_TextCore_Text_SpriteAsset;
-
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_Text_MaterialReference {
     int32_t index;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::UnityEngine_TextCore_Text_FontAsset* fontAsset;  // 0x8
-    ::pha::game::UnityEngine_TextCore_Text_SpriteAsset* spriteAsset;  // 0x10
-    ::pha::game::UnityEngine_Material* material;  // 0x18
-    bool isDefaultMaterial;  // 0x20
-    bool isFallbackMaterial;  // 0x21
-    uint8_t _pad_0x22[0x6];
-    ::pha::game::UnityEngine_Material* fallbackMaterial;  // 0x28
+    Il2CppObject* fontAsset;  // 0x8
+    Il2CppObject* spriteAsset;  // 0x10
+    Il2CppObject* material;  // 0x18
+    bool isFallbackMaterial;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    Il2CppObject* fallbackMaterial;  // 0x28
     float padding;  // 0x30
     int32_t referenceCount;  // 0x34
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_MaterialReference) == 0x38, "sizeof(UnityEngine_TextCore_Text_MaterialReference)");
+static_assert(offsetof(UnityEngine_TextCore_Text_MaterialReference, index) == 0x0, "UnityEngine_TextCore_Text_MaterialReference.index");
+static_assert(offsetof(UnityEngine_TextCore_Text_MaterialReference, fontAsset) == 0x8, "UnityEngine_TextCore_Text_MaterialReference.fontAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_MaterialReference, spriteAsset) == 0x10, "UnityEngine_TextCore_Text_MaterialReference.spriteAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_MaterialReference, material) == 0x18, "UnityEngine_TextCore_Text_MaterialReference.material");
+static_assert(offsetof(UnityEngine_TextCore_Text_MaterialReference, isFallbackMaterial) == 0x20, "UnityEngine_TextCore_Text_MaterialReference.isFallbackMaterial");
+static_assert(offsetof(UnityEngine_TextCore_Text_MaterialReference, fallbackMaterial) == 0x28, "UnityEngine_TextCore_Text_MaterialReference.fallbackMaterial");
+static_assert(offsetof(UnityEngine_TextCore_Text_MaterialReference, padding) == 0x30, "UnityEngine_TextCore_Text_MaterialReference.padding");
+static_assert(offsetof(UnityEngine_TextCore_Text_MaterialReference, referenceCount) == 0x34, "UnityEngine_TextCore_Text_MaterialReference.referenceCount");
 
 }  // namespace pha::game

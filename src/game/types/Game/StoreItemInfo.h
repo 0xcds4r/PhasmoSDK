@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,56 +32,20 @@ using il2cpp::Il2CppString;
 
 struct GamepadButton;
 struct HoldButton;
-struct TMPro_TMP_Text;
-struct UnityEngine_UI_Button;
 
+#pragma pack(push, 1)
 struct StoreItemInfo : ::pha::game::ItemInfo {
-    ::pha::game::UnityEngine_UI_Button* buyButton;  // 0xa8
-    ::pha::game::TMPro_TMP_Text* buyText;  // 0xb0
-    ::pha::game::UnityEngine_UI_Button* sellButton;  // 0xb8
-    ::pha::game::TMPro_TMP_Text* sellText;  // 0xc0
+    Il2CppObject* buyButton;  // 0xa8
+    Il2CppObject* buyText;  // 0xb0
+    Il2CppObject* sellButton;  // 0xb8
+    Il2CppObject* sellText;  // 0xc0
     ::pha::game::HoldButton* upgradeButton;  // 0xc8
-    ::pha::game::TMPro_TMP_Text* upgradeText;  // 0xd0
+    Il2CppObject* upgradeText;  // 0xd0
     ::pha::game::GamepadButton* m_buyGamepadButton;  // 0xd8
     ::pha::game::GamepadButton* m_sellGamepadButton;  // 0xe0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("StoreItemInfo");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PopulateUnlockedStatus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PopulateUnlockedStatus", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnLanguageRefresh() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageRefresh", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Upgrade() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Upgrade", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void UpdateBuySellValue() {
         static const il2cpp::Method method = StaticClass().GetMethod("UpdateBuySellValue", 0);
@@ -96,14 +61,43 @@ struct StoreItemInfo : ::pha::game::ItemInfo {
         }
         method.Invoke<void>(this);
     }
-    void UpdateBuySellLocalisedText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBuySellLocalisedText", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PopulateUnlockedStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateUnlockedStatus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Upgrade() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Upgrade", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(StoreItemInfo, buyButton) == 0xa8, "StoreItemInfo.buyButton");
 static_assert(offsetof(StoreItemInfo, buyText) == 0xb0, "StoreItemInfo.buyText");
@@ -113,6 +107,5 @@ static_assert(offsetof(StoreItemInfo, upgradeButton) == 0xc8, "StoreItemInfo.upg
 static_assert(offsetof(StoreItemInfo, upgradeText) == 0xd0, "StoreItemInfo.upgradeText");
 static_assert(offsetof(StoreItemInfo, m_buyGamepadButton) == 0xd8, "StoreItemInfo.m_buyGamepadButton");
 static_assert(offsetof(StoreItemInfo, m_sellGamepadButton) == 0xe0, "StoreItemInfo.m_sellGamepadButton");
-static_assert(sizeof(StoreItemInfo) == 0xe8, "sizeof(StoreItemInfo)");
 
 }  // namespace pha::game

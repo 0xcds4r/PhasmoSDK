@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_CharacterController;
-
-struct alignas(8) UnityEngine_ControllerColliderHit : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_CharacterController* m_Controller;  // 0x10
-    ::pha::unity::Collider* m_Collider;  // 0x18
-    ::pha::unity::Vector3 m_Point;  // 0x20
-    ::pha::unity::Vector3 m_Normal;  // 0x2c
-    ::pha::unity::Vector3 m_MoveDirection;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_ControllerColliderHit : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Controller;  // 0x10
+    Il2CppObject* m_Collider;  // 0x18
+    Il2CppObject* m_Point;  // 0x20
+    uint8_t _pad_0x28[0x4];
+    Il2CppObject* m_Normal;  // 0x2c
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* m_MoveDirection;  // 0x38
+    uint8_t _pad_0x40[0x4];
     float m_MoveLength;  // 0x44
     int32_t m_Push;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ControllerColliderHit");
+        return klass;
+    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ControllerColliderHit) == 0x50, "sizeof(UnityEngine_ControllerColliderHit)");
+static_assert(offsetof(UnityEngine_ControllerColliderHit, m_Controller) == 0x10, "UnityEngine_ControllerColliderHit.m_Controller");
+static_assert(offsetof(UnityEngine_ControllerColliderHit, m_Collider) == 0x18, "UnityEngine_ControllerColliderHit.m_Collider");
+static_assert(offsetof(UnityEngine_ControllerColliderHit, m_Point) == 0x20, "UnityEngine_ControllerColliderHit.m_Point");
+static_assert(offsetof(UnityEngine_ControllerColliderHit, m_Normal) == 0x2c, "UnityEngine_ControllerColliderHit.m_Normal");
+static_assert(offsetof(UnityEngine_ControllerColliderHit, m_MoveDirection) == 0x38, "UnityEngine_ControllerColliderHit.m_MoveDirection");
+static_assert(offsetof(UnityEngine_ControllerColliderHit, m_MoveLength) == 0x44, "UnityEngine_ControllerColliderHit.m_MoveLength");
+static_assert(offsetof(UnityEngine_ControllerColliderHit, m_Push) == 0x48, "UnityEngine_ControllerColliderHit.m_Push");
 
 }  // namespace pha::game

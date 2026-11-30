@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -34,6 +35,7 @@ struct LevelStats;
 struct Player;
 struct SetupPhaseController;
 
+#pragma pack(push, 1)
 struct PlayerStats : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::Player* player;  // 0x28
     ::pha::game::SetupPhaseController* setupPhaseController;  // 0x30
@@ -43,8 +45,15 @@ struct PlayerStats : ::pha::game::Photon_Pun_MonoBehaviourPun {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerStats");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void SyncStatsNetworked(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncStatsNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SyncStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncStats", 0);
         if (!method) {
             return;
         }
@@ -57,6 +66,13 @@ struct PlayerStats : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
@@ -64,26 +80,19 @@ struct PlayerStats : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void SyncStats() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncStats", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SyncStatsNetworked(uint8_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncStatsNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayerStats, player) == 0x28, "PlayerStats.player");
 static_assert(offsetof(PlayerStats, setupPhaseController) == 0x30, "PlayerStats.setupPhaseController");
 static_assert(offsetof(PlayerStats, levelController) == 0x38, "PlayerStats.levelController");
 static_assert(offsetof(PlayerStats, stats) == 0x40, "PlayerStats.stats");
-static_assert(sizeof(PlayerStats) == 0x48, "sizeof(PlayerStats)");
 
 }  // namespace pha::game

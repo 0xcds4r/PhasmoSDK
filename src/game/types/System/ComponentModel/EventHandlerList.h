@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_Component;
-struct System_ComponentModel_EventHandlerList_ListEntry;
+struct EventHandlerList_ListEntry;
 
-struct alignas(8) System_ComponentModel_EventHandlerList : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_ComponentModel_EventHandlerList_ListEntry* _head;  // 0x10
-    ::pha::game::System_ComponentModel_Component* _parent;  // 0x18
+#pragma pack(push, 1)
+struct System_ComponentModel_EventHandlerList : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::EventHandlerList_ListEntry* _head;  // 0x10
+    Il2CppObject* _parent;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.EventHandlerList");
+        return klass;
+    }
+    Il2CppObject* get_Item(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddHandler(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddHandler", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddHandlers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddHandlers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::EventHandlerList_ListEntry* Find(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Find", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::EventHandlerList_ListEntry*>(this, a0);
+    }
+    void RemoveHandler(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveHandler", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_EventHandlerList) == 0x20, "sizeof(System_ComponentModel_EventHandlerList)");
+static_assert(offsetof(System_ComponentModel_EventHandlerList, _head) == 0x10, "System_ComponentModel_EventHandlerList._head");
+static_assert(offsetof(System_ComponentModel_EventHandlerList, _parent) == 0x18, "System_ComponentModel_EventHandlerList._parent");
 
 }  // namespace pha::game

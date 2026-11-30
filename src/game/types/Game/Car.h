@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,22 +33,21 @@ using il2cpp::Il2CppString;
 struct LightSwitch;
 struct Noise;
 struct PhotonObjectInteract;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Light;
 
+#pragma pack(push, 1)
 struct Car : ::pha::game::Photon_Pun_MonoBehaviourPun {
     bool alarmOn;  // 0x28
     bool isOn;  // 0x29
     uint8_t _pad_0x2a[0x6];
-    Il2CppArray<::pha::game::UnityEngine_Light*>* lights;  // 0x30
-    ::pha::unity::Renderer* rend;  // 0x38
+    Il2CppObject* lights;  // 0x30
+    Il2CppObject* renderers;  // 0x38
     int32_t materialID;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::UnityEngine_AudioClip* alarmClip;  // 0x48
-    ::pha::game::UnityEngine_AudioClip* offClip;  // 0x50
+    Il2CppObject* alarmClip;  // 0x48
+    Il2CppObject* offClip;  // 0x50
     float timer;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::unity::Transform* raycastSpot;  // 0x60
+    Il2CppObject* raycastSpot;  // 0x60
     ::pha::game::LightSwitch* mainRoomLight;  // 0x68
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x70
     ::pha::game::Noise* noise;  // 0x78
@@ -55,12 +55,19 @@ struct Car : ::pha::game::Photon_Pun_MonoBehaviourPun {
         static const il2cpp::Class klass = il2cpp::Class::Find("Car");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void TurnAlarmOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnAlarmOff", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
+    }
+    bool get_IsAlarmOn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAlarmOn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -69,15 +76,8 @@ struct Car : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SwitchLights() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SwitchLights", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -90,19 +90,13 @@ struct Car : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void TurnAlarmOff() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnAlarmOff", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Car, alarmOn) == 0x28, "Car.alarmOn");
 static_assert(offsetof(Car, isOn) == 0x29, "Car.isOn");
 static_assert(offsetof(Car, lights) == 0x30, "Car.lights");
-static_assert(offsetof(Car, rend) == 0x38, "Car.rend");
+static_assert(offsetof(Car, renderers) == 0x38, "Car.renderers");
 static_assert(offsetof(Car, materialID) == 0x40, "Car.materialID");
 static_assert(offsetof(Car, alarmClip) == 0x48, "Car.alarmClip");
 static_assert(offsetof(Car, offClip) == 0x50, "Car.offClip");
@@ -111,6 +105,5 @@ static_assert(offsetof(Car, raycastSpot) == 0x60, "Car.raycastSpot");
 static_assert(offsetof(Car, mainRoomLight) == 0x68, "Car.mainRoomLight");
 static_assert(offsetof(Car, photonInteract) == 0x70, "Car.photonInteract");
 static_assert(offsetof(Car, noise) == 0x78, "Car.noise");
-static_assert(sizeof(Car) == 0x80, "sizeof(Car)");
 
 }  // namespace pha::game

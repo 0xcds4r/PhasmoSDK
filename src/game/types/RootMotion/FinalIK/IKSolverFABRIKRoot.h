@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FABRIKChain;
+struct IKSolver_Point;
 
-struct alignas(8) RootMotion_FinalIK_IKSolverFABRIKRoot : ::pha::game::RootMotion_FinalIK_IKSolver {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolverFABRIKRoot : ::pha::game::RootMotion_FinalIK_IKSolver {
     int32_t iterations;  // 0x58
     float rootPin;  // 0x5c
-    Il2CppArray<::pha::game::RootMotion_FinalIK_FABRIKChain*>* chains;  // 0x60
+    Il2CppObject* chains;  // 0x60
     bool zeroWeightApplied;  // 0x68
     uint8_t _pad_0x69[0x7];
-    Il2CppArray<bool>* isRoot;  // 0x70
-    ::pha::unity::Vector3 rootDefaultPosition;  // 0x78
-    uint8_t _tail_0x84[0x4];
+    bool isRoot;  // 0x70
+    uint8_t _pad_0x71[0x7];
+    Il2CppObject* rootDefaultPosition;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolverFABRIKRoot");
+        return klass;
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsRoot(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRoot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::IKSolver_Point* GetPoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this);
+    }
+    ::pha::game::IKSolver_Point* GetPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this, a0);
+    }
+    void AddPointsToArray(::pha::game::IKSolver_Point* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPointsToArray", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetCentroid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCentroid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolverFABRIKRoot) == 0x88, "sizeof(RootMotion_FinalIK_IKSolverFABRIKRoot)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFABRIKRoot, iterations) == 0x58, "RootMotion_FinalIK_IKSolverFABRIKRoot.iterations");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFABRIKRoot, rootPin) == 0x5c, "RootMotion_FinalIK_IKSolverFABRIKRoot.rootPin");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFABRIKRoot, chains) == 0x60, "RootMotion_FinalIK_IKSolverFABRIKRoot.chains");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFABRIKRoot, zeroWeightApplied) == 0x68, "RootMotion_FinalIK_IKSolverFABRIKRoot.zeroWeightApplied");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFABRIKRoot, isRoot) == 0x70, "RootMotion_FinalIK_IKSolverFABRIKRoot.isRoot");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverFABRIKRoot, rootDefaultPosition) == 0x78, "RootMotion_FinalIK_IKSolverFABRIKRoot.rootDefaultPosition");
 
 }  // namespace pha::game

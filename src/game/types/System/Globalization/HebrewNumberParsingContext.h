@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_HebrewNumberParsingContext : ::pha::il2cpp::Il2CppObject {
-    int8_t state;  // 0x10
-    uint8_t _pad_0x11[0x3];
-    int32_t result;  // 0x14
+#pragma pack(push, 1)
+struct System_Globalization_HebrewNumberParsingContext {
+    ::pha::game::HebrewNumber_HS state;  // 0x0
+    int32_t result;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.HebrewNumberParsingContext");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_HebrewNumberParsingContext) == 0x18, "sizeof(System_Globalization_HebrewNumberParsingContext)");
+static_assert(offsetof(System_Globalization_HebrewNumberParsingContext, state) == 0x0, "System_Globalization_HebrewNumberParsingContext.state");
+static_assert(offsetof(System_Globalization_HebrewNumberParsingContext, result) == 0x4, "System_Globalization_HebrewNumberParsingContext.result");
 
 }  // namespace pha::game

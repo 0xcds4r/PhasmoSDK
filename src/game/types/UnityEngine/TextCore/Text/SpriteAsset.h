@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextCore/FaceInfo.h"
 #include "game/types/UnityEngine/TextCore/Text/TextAsset.h"
 
 namespace pha::game {
@@ -30,29 +30,205 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__int_;
-struct System_Collections_Generic_Dictionary_uint__SpriteCharacter_;
-struct System_Collections_Generic_Dictionary_uint__SpriteGlyph_;
-struct System_Collections_Generic_Dictionary_uint__int_;
-struct System_Collections_Generic_List_SpriteAsset_;
-struct System_Collections_Generic_List_SpriteCharacter_;
-struct System_Collections_Generic_List_SpriteGlyph_;
-struct UnityEngine_Texture;
-
-struct alignas(8) UnityEngine_TextCore_Text_SpriteAsset : ::pha::game::UnityEngine_TextCore_Text_TextAsset {
-    ::pha::game::System_Collections_Generic_Dictionary_int__int_* m_NameLookup;  // 0x38
-    ::pha::game::System_Collections_Generic_Dictionary_uint__int_* m_GlyphIndexLookup;  // 0x40
-    ::pha::game::UnityEngine_TextCore_FaceInfo m_FaceInfo;  // 0x48
-    ::pha::game::UnityEngine_Texture* m_SpriteAtlasTexture;  // 0xa8
-    ::pha::game::System_Collections_Generic_List_SpriteCharacter_* m_SpriteCharacterTable;  // 0xb0
-    ::pha::game::System_Collections_Generic_Dictionary_uint__SpriteCharacter_* m_SpriteCharacterLookup;  // 0xb8
-    ::pha::game::System_Collections_Generic_List_SpriteGlyph_* m_SpriteGlyphTable;  // 0xc0
-    ::pha::game::System_Collections_Generic_Dictionary_uint__SpriteGlyph_* m_SpriteGlyphLookup;  // 0xc8
-    ::pha::game::System_Collections_Generic_List_SpriteAsset_* fallbackSpriteAssets;  // 0xd0
-    bool m_IsSpriteAssetLookupTablesDirty;  // 0xd8
-    uint8_t _tail_0xd9[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_SpriteAsset : ::pha::game::UnityEngine_TextCore_Text_TextAsset {
+    Il2CppObject* m_NameLookup;  // 0x38
+    Il2CppObject* m_GlyphIndexLookup;  // 0x40
+    Il2CppObject* m_FaceInfo;  // 0x48
+    uint8_t _pad_0x50[0x58];
+    Il2CppObject* m_SpriteAtlasTexture;  // 0xa8
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_SpriteCharacterTable;  // 0xb8
+    Il2CppObject* m_SpriteCharacterLookup;  // 0xc0
+    Il2CppObject* m_SpriteGlyphTable;  // 0xc8
+    Il2CppObject* m_SpriteGlyphLookup;  // 0xd0
+    Il2CppObject* fallbackSpriteAssets;  // 0xd8
+    bool m_IsSpriteAssetLookupTablesDirty;  // 0xe0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.SpriteAsset");
+        return klass;
+    }
+    Il2CppObject* get_faceInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_faceInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_faceInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_faceInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_spriteSheet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spriteSheet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_spriteSheet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spriteSheet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_width() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_width", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_width(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_width", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_height() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_height", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_height(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_height", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_spriteCharacterTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spriteCharacterTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_spriteCharacterTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spriteCharacterTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_spriteCharacterLookupTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spriteCharacterLookupTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_spriteCharacterLookupTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spriteCharacterLookupTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_spriteGlyphTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spriteGlyphTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_spriteGlyphTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spriteGlyphTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateLookupTables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLookupTables", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetSpriteIndexFromHashcode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpriteIndexFromHashcode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetSpriteIndexFromUnicode(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpriteIndexFromUnicode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetSpriteIndexFromName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpriteIndexFromName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static Il2CppObject* SearchForSpriteByUnicode(Il2CppObject* a0, uint32_t a1, bool a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SearchForSpriteByUnicode", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* SearchForSpriteByHashCode(Il2CppObject* a0, int32_t a1, bool a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SearchForSpriteByHashCode", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    void SortGlyphTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortGlyphTable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SortCharacterTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortCharacterTable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SortGlyphAndCharacterTables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortGlyphAndCharacterTables", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xe1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_SpriteAsset) == 0xe0, "sizeof(UnityEngine_TextCore_Text_SpriteAsset)");
+static_assert(offsetof(UnityEngine_TextCore_Text_SpriteAsset, m_NameLookup) == 0x38, "UnityEngine_TextCore_Text_SpriteAsset.m_NameLookup");
+static_assert(offsetof(UnityEngine_TextCore_Text_SpriteAsset, m_GlyphIndexLookup) == 0x40, "UnityEngine_TextCore_Text_SpriteAsset.m_GlyphIndexLookup");
+static_assert(offsetof(UnityEngine_TextCore_Text_SpriteAsset, m_FaceInfo) == 0x48, "UnityEngine_TextCore_Text_SpriteAsset.m_FaceInfo");
+static_assert(offsetof(UnityEngine_TextCore_Text_SpriteAsset, m_SpriteAtlasTexture) == 0xa8, "UnityEngine_TextCore_Text_SpriteAsset.m_SpriteAtlasTexture");
+static_assert(offsetof(UnityEngine_TextCore_Text_SpriteAsset, m_SpriteCharacterTable) == 0xb8, "UnityEngine_TextCore_Text_SpriteAsset.m_SpriteCharacterTable");
+static_assert(offsetof(UnityEngine_TextCore_Text_SpriteAsset, m_SpriteCharacterLookup) == 0xc0, "UnityEngine_TextCore_Text_SpriteAsset.m_SpriteCharacterLookup");
+static_assert(offsetof(UnityEngine_TextCore_Text_SpriteAsset, m_SpriteGlyphTable) == 0xc8, "UnityEngine_TextCore_Text_SpriteAsset.m_SpriteGlyphTable");
+static_assert(offsetof(UnityEngine_TextCore_Text_SpriteAsset, m_SpriteGlyphLookup) == 0xd0, "UnityEngine_TextCore_Text_SpriteAsset.m_SpriteGlyphLookup");
+static_assert(offsetof(UnityEngine_TextCore_Text_SpriteAsset, fallbackSpriteAssets) == 0xd8, "UnityEngine_TextCore_Text_SpriteAsset.fallbackSpriteAssets");
+static_assert(offsetof(UnityEngine_TextCore_Text_SpriteAsset, m_IsSpriteAssetLookupTablesDirty) == 0xe0, "UnityEngine_TextCore_Text_SpriteAsset.m_IsSpriteAssetLookupTablesDirty");
 
 }  // namespace pha::game

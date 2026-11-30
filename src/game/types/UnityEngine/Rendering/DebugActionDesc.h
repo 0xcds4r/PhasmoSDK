@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputAction;
-
-struct alignas(8) UnityEngine_Rendering_DebugActionDesc : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_InputAction* buttonAction;  // 0x10
-    int32_t repeatMode;  // 0x18
-    float repeatDelay;  // 0x1c
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_DebugActionDesc : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* buttonAction;  // 0x10
+    Il2CppObject* repeatMode;  // 0x18
+    float repeatDelay() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.DebugActionDesc");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_DebugActionDesc) == 0x20, "sizeof(UnityEngine_Rendering_DebugActionDesc)");
+static_assert(offsetof(UnityEngine_Rendering_DebugActionDesc, buttonAction) == 0x10, "UnityEngine_Rendering_DebugActionDesc.buttonAction");
+static_assert(offsetof(UnityEngine_Rendering_DebugActionDesc, repeatMode) == 0x18, "UnityEngine_Rendering_DebugActionDesc.repeatMode");
 
 }  // namespace pha::game

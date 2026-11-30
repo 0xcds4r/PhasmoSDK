@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolverFABRIKRoot;
-
-struct alignas(8) RootMotion_FinalIK_FABRIKRoot : ::pha::game::RootMotion_FinalIK_IK {
-    ::pha::game::RootMotion_FinalIK_IKSolverFABRIKRoot* solver;  // 0x40
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_FABRIKRoot : ::pha::game::RootMotion_FinalIK_IK {
+    Il2CppObject* solver;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.FABRIKRoot");
+        return klass;
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SupportGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ASThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ASThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetIKSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKSolver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_FABRIKRoot) == 0x48, "sizeof(RootMotion_FinalIK_FABRIKRoot)");
+static_assert(offsetof(RootMotion_FinalIK_FABRIKRoot, solver) == 0x40, "RootMotion_FinalIK_FABRIKRoot.solver");
 
 }  // namespace pha::game

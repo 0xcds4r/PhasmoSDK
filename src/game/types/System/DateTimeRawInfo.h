@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_DateTimeRawInfo : ::pha::il2cpp::Il2CppObject {
-    void* num;  // 0x10
-    int32_t numCount;  // 0x18
-    int32_t month;  // 0x1c
-    int32_t year;  // 0x20
-    int32_t dayOfWeek;  // 0x24
-    int32_t era;  // 0x28
-    int32_t timeMark;  // 0x2c
-    double fraction;  // 0x30
-    bool hasSameDateAndTimeSeparators;  // 0x38
-    uint8_t _tail_0x39[0x7];
+#pragma pack(push, 1)
+struct System_DateTimeRawInfo {
+    uint8_t _pad_0x0[0x8];
+    int32_t numCount;  // 0x8
+    int32_t month;  // 0xc
+    int32_t year;  // 0x10
+    int32_t dayOfWeek;  // 0x14
+    int32_t era;  // 0x18
+    ::pha::game::DateTimeParse_TM timeMark;  // 0x1c
+    double fraction;  // 0x20
+    bool hasSameDateAndTimeSeparators;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.DateTimeRawInfo");
+        return klass;
+    }
+    void Init(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddNumber(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNumber", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetNumber(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_DateTimeRawInfo) == 0x40, "sizeof(System_DateTimeRawInfo)");
+static_assert(offsetof(System_DateTimeRawInfo, numCount) == 0x8, "System_DateTimeRawInfo.numCount");
+static_assert(offsetof(System_DateTimeRawInfo, month) == 0xc, "System_DateTimeRawInfo.month");
+static_assert(offsetof(System_DateTimeRawInfo, year) == 0x10, "System_DateTimeRawInfo.year");
+static_assert(offsetof(System_DateTimeRawInfo, dayOfWeek) == 0x14, "System_DateTimeRawInfo.dayOfWeek");
+static_assert(offsetof(System_DateTimeRawInfo, era) == 0x18, "System_DateTimeRawInfo.era");
+static_assert(offsetof(System_DateTimeRawInfo, timeMark) == 0x1c, "System_DateTimeRawInfo.timeMark");
+static_assert(offsetof(System_DateTimeRawInfo, fraction) == 0x20, "System_DateTimeRawInfo.fraction");
+static_assert(offsetof(System_DateTimeRawInfo, hasSameDateAndTimeSeparators) == 0x28, "System_DateTimeRawInfo.hasSameDateAndTimeSeparators");
 
 }  // namespace pha::game

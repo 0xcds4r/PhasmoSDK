@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_KissingRig_Partner;
+struct KissingRig_Partner;
 
-struct alignas(8) RootMotion_Demos_KissingRig : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_Demos_KissingRig_Partner* partner1;  // 0x20
-    ::pha::game::RootMotion_Demos_KissingRig_Partner* partner2;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_Demos_KissingRig : ::pha::unity::MonoBehaviour {
+    ::pha::game::KissingRig_Partner* partner1;  // 0x20
+    ::pha::game::KissingRig_Partner* partner2;  // 0x28
     float weight;  // 0x30
     int32_t iterations;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.KissingRig");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_KissingRig) == 0x38, "sizeof(RootMotion_Demos_KissingRig)");
+static_assert(offsetof(RootMotion_Demos_KissingRig, partner1) == 0x20, "RootMotion_Demos_KissingRig.partner1");
+static_assert(offsetof(RootMotion_Demos_KissingRig, partner2) == 0x28, "RootMotion_Demos_KissingRig.partner2");
+static_assert(offsetof(RootMotion_Demos_KissingRig, weight) == 0x30, "RootMotion_Demos_KissingRig.weight");
+static_assert(offsetof(RootMotion_Demos_KissingRig, iterations) == 0x34, "RootMotion_Demos_KissingRig.iterations");
 
 }  // namespace pha::game

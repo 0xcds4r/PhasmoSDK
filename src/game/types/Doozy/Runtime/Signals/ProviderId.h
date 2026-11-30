@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Doozy_Runtime_Signals_ProviderId {
-    int32_t Type;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::il2cpp::Il2CppString* Category;  // 0x8
-    ::pha::il2cpp::Il2CppString* Name;  // 0x10
+    Il2CppObject* Type;  // 0x0
+    Il2CppString* Category;  // 0x8
+    Il2CppString* Name;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Signals.ProviderId");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Signals_ProviderId) == 0x18, "sizeof(Doozy_Runtime_Signals_ProviderId)");
+static_assert(offsetof(Doozy_Runtime_Signals_ProviderId, Type) == 0x0, "Doozy_Runtime_Signals_ProviderId.Type");
+static_assert(offsetof(Doozy_Runtime_Signals_ProviderId, Category) == 0x8, "Doozy_Runtime_Signals_ProviderId.Category");
+static_assert(offsetof(Doozy_Runtime_Signals_ProviderId, Name) == 0x10, "Doozy_Runtime_Signals_ProviderId.Name");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,176 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_BipedNaming : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct RootMotion_BipedNaming : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.BipedNaming");
+        return klass;
+    }
+    static Il2CppObject* GetBonesOfType(::pha::game::BipedNaming_BoneType a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBonesOfType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetBonesOfSide(::pha::game::BipedNaming_BoneSide a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBonesOfSide", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetBonesOfTypeAndSide(::pha::game::BipedNaming_BoneType a0, ::pha::game::BipedNaming_BoneSide a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBonesOfTypeAndSide", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetFirstBoneOfTypeAndSide(::pha::game::BipedNaming_BoneType a0, ::pha::game::BipedNaming_BoneSide a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFirstBoneOfTypeAndSide", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetNamingMatch(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNamingMatch", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static ::pha::game::BipedNaming_BoneType GetBoneType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoneType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::BipedNaming_BoneType>(a0);
+    }
+    static ::pha::game::BipedNaming_BoneSide GetBoneSide(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoneSide", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::BipedNaming_BoneSide>(a0);
+    }
+    static Il2CppObject* GetBone(Il2CppObject* a0, ::pha::game::BipedNaming_BoneType a1, ::pha::game::BipedNaming_BoneSide a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBone", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static bool isLeft(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("isLeft", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool isRight(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("isRight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool isSpine(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("isSpine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool isHead(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("isHead", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool isArm(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("isArm", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool isLeg(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("isLeg", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool isTail(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("isTail", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool isEye(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("isEye", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool isTypeExclude(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("isTypeExclude", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool matchesNaming(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("matchesNaming", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool excludesNaming(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("excludesNaming", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool matchesLastLetter(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("matchesLastLetter", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool LastLetterIs(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastLetterIs", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppString* firstLetter(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("firstLetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* lastLetter(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("lastLetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_BipedNaming) == 0x10, "sizeof(RootMotion_BipedNaming)");
+
 
 }  // namespace pha::game

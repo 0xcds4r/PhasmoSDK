@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Material_;
-struct System_Collections_Generic_List_RenderTexture_;
-struct System_Collections_Generic_Stack_Matrix4x4_;
-struct System_Collections_Generic_Stack_Rect_;
-
-struct alignas(8) UnityEngine_UIElements_UIR_DrawParams : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Stack_Matrix4x4_* view;  // 0x10
-    ::pha::game::System_Collections_Generic_Stack_Rect_* scissor;  // 0x18
-    ::pha::game::System_Collections_Generic_List_RenderTexture_* renderTexture;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Material_* defaultMaterial;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_DrawParams : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* view;  // 0x10
+    Il2CppObject* scissor;  // 0x18
+    Il2CppObject* renderTexture;  // 0x20
+    Il2CppObject* defaultMaterial;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.DrawParams");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_DrawParams) == 0x30, "sizeof(UnityEngine_UIElements_UIR_DrawParams)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DrawParams, view) == 0x10, "UnityEngine_UIElements_UIR_DrawParams.view");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DrawParams, scissor) == 0x18, "UnityEngine_UIElements_UIR_DrawParams.scissor");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DrawParams, renderTexture) == 0x20, "UnityEngine_UIElements_UIR_DrawParams.renderTexture");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DrawParams, defaultMaterial) == 0x28, "UnityEngine_UIElements_UIR_DrawParams.defaultMaterial");
 
 }  // namespace pha::game

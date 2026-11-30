@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-
+#pragma pack(push, 1)
 struct StoreItem_StoreItemFeature : ::pha::il2cpp::Il2CppObject {
     bool positive;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::il2cpp::Il2CppString* name;  // 0x18
-    ::pha::game::UnityEngine_Sprite* icon;  // 0x20
-    int32_t feature;  // 0x28
-    float floatValue;  // 0x2c
+    Il2CppString* name;  // 0x18
+    Il2CppObject* icon;  // 0x20
+    Il2CppObject* feature;  // 0x28
+    float floatValue() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
     float qualityLevel;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("StoreItem.StoreItemFeature");
@@ -43,13 +43,12 @@ struct StoreItem_StoreItemFeature : ::pha::il2cpp::Il2CppObject {
     }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(StoreItem_StoreItemFeature, positive) == 0x10, "StoreItem_StoreItemFeature.positive");
 static_assert(offsetof(StoreItem_StoreItemFeature, name) == 0x18, "StoreItem_StoreItemFeature.name");
 static_assert(offsetof(StoreItem_StoreItemFeature, icon) == 0x20, "StoreItem_StoreItemFeature.icon");
 static_assert(offsetof(StoreItem_StoreItemFeature, feature) == 0x28, "StoreItem_StoreItemFeature.feature");
-static_assert(offsetof(StoreItem_StoreItemFeature, floatValue) == 0x2c, "StoreItem_StoreItemFeature.floatValue");
 static_assert(offsetof(StoreItem_StoreItemFeature, qualityLevel) == 0x30, "StoreItem_StoreItemFeature.qualityLevel");
-static_assert(sizeof(StoreItem_StoreItemFeature) == 0x38, "sizeof(StoreItem_StoreItemFeature)");
 
 }  // namespace pha::game

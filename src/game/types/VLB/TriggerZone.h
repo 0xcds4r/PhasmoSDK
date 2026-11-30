@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_PolygonCollider2D;
-struct VLB_DynamicOcclusionRaycasting;
-struct VLB_VolumetricLightBeamAbstractBase;
-
-struct alignas(8) VLB_TriggerZone : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct VLB_TriggerZone : ::pha::unity::MonoBehaviour {
     bool setIsTrigger;  // 0x20
     uint8_t _pad_0x21[0x3];
     float rangeMultiplier;  // 0x24
-    ::pha::game::VLB_VolumetricLightBeamAbstractBase* m_Beam;  // 0x28
-    ::pha::game::VLB_DynamicOcclusionRaycasting* m_DynamicOcclusionRaycasting;  // 0x30
-    ::pha::game::UnityEngine_PolygonCollider2D* m_PolygonCollider2D;  // 0x38
+    Il2CppObject* m_Beam;  // 0x28
+    Il2CppObject* m_DynamicOcclusionRaycasting;  // 0x30
+    Il2CppObject* m_PolygonCollider2D;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.TriggerZone");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_TriggerZone) == 0x40, "sizeof(VLB_TriggerZone)");
+static_assert(offsetof(VLB_TriggerZone, setIsTrigger) == 0x20, "VLB_TriggerZone.setIsTrigger");
+static_assert(offsetof(VLB_TriggerZone, rangeMultiplier) == 0x24, "VLB_TriggerZone.rangeMultiplier");
+static_assert(offsetof(VLB_TriggerZone, m_Beam) == 0x28, "VLB_TriggerZone.m_Beam");
+static_assert(offsetof(VLB_TriggerZone, m_DynamicOcclusionRaycasting) == 0x30, "VLB_TriggerZone.m_DynamicOcclusionRaycasting");
+static_assert(offsetof(VLB_TriggerZone, m_PolygonCollider2D) == 0x38, "VLB_TriggerZone.m_PolygonCollider2D");
 
 }  // namespace pha::game

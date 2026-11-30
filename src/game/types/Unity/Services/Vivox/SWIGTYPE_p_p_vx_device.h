@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/InteropServices/HandleRef.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Vivox_SWIGTYPE_p_p_vx_device : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_InteropServices_HandleRef swigCPtr;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_SWIGTYPE_p_p_vx_device : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* swigCPtr;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.SWIGTYPE_p_p_vx_device");
+        return klass;
+    }
+    static Il2CppObject* getCPtr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getCPtr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_SWIGTYPE_p_p_vx_device) == 0x20, "sizeof(Unity_Services_Vivox_SWIGTYPE_p_p_vx_device)");
+static_assert(offsetof(Unity_Services_Vivox_SWIGTYPE_p_p_vx_device, swigCPtr) == 0x10, "Unity_Services_Vivox_SWIGTYPE_p_p_vx_device.swigCPtr");
 
 }  // namespace pha::game

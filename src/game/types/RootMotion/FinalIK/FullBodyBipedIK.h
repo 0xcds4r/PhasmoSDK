@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_BipedReferences;
-struct RootMotion_FinalIK_IKSolverFullBodyBiped;
-
-struct alignas(8) RootMotion_FinalIK_FullBodyBipedIK : ::pha::game::RootMotion_FinalIK_IK {
-    ::pha::game::RootMotion_BipedReferences* references;  // 0x40
-    ::pha::game::RootMotion_FinalIK_IKSolverFullBodyBiped* solver;  // 0x48
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_FullBodyBipedIK : ::pha::game::RootMotion_FinalIK_IK {
+    Il2CppObject* references;  // 0x40
+    Il2CppObject* solver;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.FullBodyBipedIK");
+        return klass;
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenSetupTutorial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenSetupTutorial", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenInspectorTutorial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenInspectorTutorial", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SupportGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ASThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ASThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetReferences(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetReferences", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetIKSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKSolver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool ReferencesError(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReferencesError", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ReferencesWarning(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReferencesWarning", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Reinitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reinitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AutoDetectReferences() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoDetectReferences", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_FullBodyBipedIK) == 0x50, "sizeof(RootMotion_FinalIK_FullBodyBipedIK)");
+static_assert(offsetof(RootMotion_FinalIK_FullBodyBipedIK, references) == 0x40, "RootMotion_FinalIK_FullBodyBipedIK.references");
+static_assert(offsetof(RootMotion_FinalIK_FullBodyBipedIK, solver) == 0x48, "RootMotion_FinalIK_FullBodyBipedIK.solver");
 
 }  // namespace pha::game

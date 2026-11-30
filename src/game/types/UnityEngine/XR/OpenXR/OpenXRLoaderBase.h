@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,28 +30,335 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_OpenXRLoaderBase_FeatureLoggingInfo_;
-struct System_Collections_Generic_List_OpenXRLoaderBase_LoaderState_;
-struct System_UnhandledExceptionEventHandler;
+struct OpenXRLoaderBase_ReceiveNativeEventDelegate;
 
-struct alignas(8) UnityEngine_XR_OpenXR_OpenXRLoaderBase : ::pha::game::UnityEngine_XR_Management_XRLoaderHelper {
-    ::pha::game::System_Collections_Generic_List_OpenXRLoaderBase_FeatureLoggingInfo_* featureLoggingInfo;  // 0x20
-    int32_t _currentLoaderState_k__BackingField;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Collections_Generic_List_OpenXRLoaderBase_LoaderState_* validLoaderInitStates;  // 0x30
-    ::pha::game::System_Collections_Generic_List_OpenXRLoaderBase_LoaderState_* validLoaderStartStates;  // 0x38
-    ::pha::game::System_Collections_Generic_List_OpenXRLoaderBase_LoaderState_* validLoaderStopStates;  // 0x40
-    ::pha::game::System_Collections_Generic_List_OpenXRLoaderBase_LoaderState_* validLoaderDeinitStates;  // 0x48
-    ::pha::game::System_Collections_Generic_List_OpenXRLoaderBase_LoaderState_* runningStates;  // 0x50
-    int32_t currentOpenXRState;  // 0x58
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_OpenXRLoaderBase : ::pha::game::UnityEngine_XR_Management_XRLoaderHelper {
+    Il2CppObject* featureLoggingInfo;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* validLoaderInitStates;  // 0x30
+    Il2CppObject* validLoaderStartStates;  // 0x38
+    Il2CppObject* validLoaderStopStates;  // 0x40
+    Il2CppObject* validLoaderDeinitStates;  // 0x48
+    Il2CppObject* runningStates;  // 0x50
+    ::pha::game::OpenXRFeature_NativeEvent currentOpenXRState;  // 0x58
     bool actionSetsAttached;  // 0x5c
     uint8_t _pad_0x5d[0x3];
-    ::pha::game::System_UnhandledExceptionEventHandler* unhandledExceptionHandler;  // 0x60
+    Il2CppObject* unhandledExceptionHandler;  // 0x60
     bool DisableValidationChecksOnEnteringPlaymode;  // 0x68
     uint8_t _pad_0x69[0x7];
     double lastPollCheckTime;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.OpenXRLoaderBase");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_Instance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Instance", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    ::pha::game::OpenXRLoaderBase_LoaderState get_currentLoaderState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentLoaderState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::OpenXRLoaderBase_LoaderState>(this);
+    }
+    void set_currentLoaderState(::pha::game::OpenXRLoaderBase_LoaderState a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentLoaderState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_displaySubsystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displaySubsystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_inputSubsystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSubsystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isStarted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isStarted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void ExceptionHandler(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExceptionHandler", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    bool Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool InitializeInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool CreateSubsystems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSubsystems", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ProcessOpenXRMessageLoop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessOpenXRMessageLoop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool StartInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void StopInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Deinitialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deinitialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void SetApplicationInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetApplicationInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static uint8_t StringToWCHAR_T(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToWCHAR_T", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static bool LoadOpenXRSymbols() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadOpenXRSymbols", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppString* GetLoaderPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLoaderPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    void RequestOpenXRFeatures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestOpenXRFeatures", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LogRequestedOpenXRFeatures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogRequestedOpenXRFeatures", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void DebugLogEnabledSpecExtensions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DebugLogEnabledSpecExtensions", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ReceiveNativeEvent(::pha::game::OpenXRFeature_NativeEvent a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveNativeEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RegisterOpenXRCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterOpenXRCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool Internal_LoadOpenXRLibrary(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_LoadOpenXRLibrary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void Internal_UnloadOpenXRLibrary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_UnloadOpenXRLibrary", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Internal_SetCallbacks(::pha::game::OpenXRLoaderBase_ReceiveNativeEventDelegate* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetCallbacks", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Internal_SetApplicationInfo(Il2CppString* a0, Il2CppString* a1, uint32_t a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetApplicationInfo", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_RequestExitSession() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestExitSession", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool Internal_InitializeSession() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_InitializeSession", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool Internal_CreateSessionIfNeeded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CreateSessionIfNeeded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void Internal_BeginSession() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_BeginSession", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Internal_EndSession() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_EndSession", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Internal_DestroySession() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DestroySession", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Internal_PumpMessageLoop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_PumpMessageLoop", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Internal_SetSuccessfullyInitialized(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetSuccessfullyInitialized", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Internal_RequestOpenXRApiVersion(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestOpenXRApiVersion", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool Internal_RequestEnableExtensionString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RequestEnableExtensionString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool Internal_IsExtensionEnabled(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_IsExtensionEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_OpenXRLoaderBase) == 0x78, "sizeof(UnityEngine_XR_OpenXR_OpenXRLoaderBase)");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRLoaderBase, featureLoggingInfo) == 0x20, "UnityEngine_XR_OpenXR_OpenXRLoaderBase.featureLoggingInfo");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRLoaderBase, validLoaderInitStates) == 0x30, "UnityEngine_XR_OpenXR_OpenXRLoaderBase.validLoaderInitStates");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRLoaderBase, validLoaderStartStates) == 0x38, "UnityEngine_XR_OpenXR_OpenXRLoaderBase.validLoaderStartStates");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRLoaderBase, validLoaderStopStates) == 0x40, "UnityEngine_XR_OpenXR_OpenXRLoaderBase.validLoaderStopStates");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRLoaderBase, validLoaderDeinitStates) == 0x48, "UnityEngine_XR_OpenXR_OpenXRLoaderBase.validLoaderDeinitStates");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRLoaderBase, runningStates) == 0x50, "UnityEngine_XR_OpenXR_OpenXRLoaderBase.runningStates");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRLoaderBase, currentOpenXRState) == 0x58, "UnityEngine_XR_OpenXR_OpenXRLoaderBase.currentOpenXRState");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRLoaderBase, actionSetsAttached) == 0x5c, "UnityEngine_XR_OpenXR_OpenXRLoaderBase.actionSetsAttached");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRLoaderBase, unhandledExceptionHandler) == 0x60, "UnityEngine_XR_OpenXR_OpenXRLoaderBase.unhandledExceptionHandler");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRLoaderBase, DisableValidationChecksOnEnteringPlaymode) == 0x68, "UnityEngine_XR_OpenXR_OpenXRLoaderBase.DisableValidationChecksOnEnteringPlaymode");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRLoaderBase, lastPollCheckTime) == 0x70, "UnityEngine_XR_OpenXR_OpenXRLoaderBase.lastPollCheckTime");
 
 }  // namespace pha::game

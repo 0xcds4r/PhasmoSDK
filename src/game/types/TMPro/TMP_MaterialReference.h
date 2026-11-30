@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) TMPro_TMP_MaterialReference : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Material* material;  // 0x10
-    int32_t referenceCount;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct TMPro_TMP_MaterialReference {
+    Il2CppObject* material;  // 0x0
+    int32_t referenceCount;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_MaterialReference");
+        return klass;
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_MaterialReference) == 0x20, "sizeof(TMPro_TMP_MaterialReference)");
+static_assert(offsetof(TMPro_TMP_MaterialReference, material) == 0x0, "TMPro_TMP_MaterialReference.material");
+static_assert(offsetof(TMPro_TMP_MaterialReference, referenceCount) == 0x8, "TMPro_TMP_MaterialReference.referenceCount");
 
 }  // namespace pha::game

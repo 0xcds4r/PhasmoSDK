@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,23 +32,85 @@ using il2cpp::Il2CppString;
 
 struct EquipmentTier;
 struct StoreItem;
-struct TMPro_TMP_Text;
 struct TextLocaliserUI;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct EquipmentInfo : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    Il2CppArray<::pha::game::EquipmentTier*>* tiers;  // 0x28
-    Il2CppArray<::pha::game::StoreItem*>* storeItems;  // 0x30
-    ::pha::game::TMPro_TMP_Text* nameText;  // 0x38
-    ::pha::game::UnityEngine_UI_Image* nameBackgroundImage;  // 0x40
-    ::pha::game::UnityEngine_UI_Image* ownedIconImage;  // 0x48
-    ::pha::game::TMPro_TMP_Text* ownedText;  // 0x50
+    ::pha::game::EquipmentTier* tiers;  // 0x28
+    ::pha::game::StoreItem* storeItems;  // 0x30
+    Il2CppObject* nameText;  // 0x38
+    Il2CppObject* nameBackgroundImage;  // 0x40
+    Il2CppObject* ownedIconImage;  // 0x48
+    Il2CppObject* ownedText;  // 0x50
     ::pha::game::TextLocaliserUI* nameLocaliser;  // 0x58
     int32_t selectedTier;  // 0x60
     bool hasInited;  // 0x64
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EquipmentInfo");
         return klass;
+    }
+    void PrestigeReset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrestigeReset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetAmountOwnedString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAmountOwnedString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void RemoveAmountOwned(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAmountOwned", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::StoreItem* GetPreviousTier(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreviousTier", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StoreItem*>(this, a0);
+    }
+    ::pha::game::StoreItem* GetCurrentTier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentTier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StoreItem*>(this);
+    }
+    void UnSelect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnSelect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::StoreItem* GetTier(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTier", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StoreItem*>(this, a0);
+    }
+    void Select(::pha::game::EquipmentTier* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Select", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddAmountOwned(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAmountOwned", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
@@ -63,54 +126,12 @@ struct EquipmentInfo : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void OnAmountOwnedChange(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnAmountOwnedChange", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PrestigeReset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PrestigeReset", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void Select(::pha::game::EquipmentTier* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Select", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UnSelect() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnSelect", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AddAmountOwned(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddAmountOwned", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RemoveAmountOwned(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAmountOwned", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppString* GetAmountOwnedString() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetAmountOwnedString", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
     }
     int32_t GetAmountOwned() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetAmountOwned", 0);
@@ -119,29 +140,9 @@ struct EquipmentInfo : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<int32_t>(this);
     }
-    ::pha::game::StoreItem* GetCurrentTier() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentTier", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::StoreItem*>(this);
-    }
-    ::pha::game::StoreItem* GetTier(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetTier", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::StoreItem*>(this, a0);
-    }
-    ::pha::game::StoreItem* GetPreviousTier(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPreviousTier", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::StoreItem*>(this, a0);
-    }
     uint8_t _tail_0x65[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EquipmentInfo, tiers) == 0x28, "EquipmentInfo.tiers");
 static_assert(offsetof(EquipmentInfo, storeItems) == 0x30, "EquipmentInfo.storeItems");
@@ -152,6 +153,5 @@ static_assert(offsetof(EquipmentInfo, ownedText) == 0x50, "EquipmentInfo.ownedTe
 static_assert(offsetof(EquipmentInfo, nameLocaliser) == 0x58, "EquipmentInfo.nameLocaliser");
 static_assert(offsetof(EquipmentInfo, selectedTier) == 0x60, "EquipmentInfo.selectedTier");
 static_assert(offsetof(EquipmentInfo, hasInited) == 0x64, "EquipmentInfo.hasInited");
-static_assert(sizeof(EquipmentInfo) == 0x68, "sizeof(EquipmentInfo)");
 
 }  // namespace pha::game

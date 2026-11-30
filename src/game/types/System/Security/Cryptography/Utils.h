@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,183 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_Utils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_Utils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.Utils");
+        return klass;
+    }
+    static Il2CppObject* get_StaticRandomNumberGenerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StaticRandomNumberGenerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static uint8_t GenerateRandom(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateRandom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static bool HasAlgorithm(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasAlgorithm", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppString* DiscardWhiteSpaces(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DiscardWhiteSpaces", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* DiscardWhiteSpaces(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DiscardWhiteSpaces", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static int32_t ConvertByteArrayToInt(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertByteArrayToInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static uint8_t ConvertIntToByteArray(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertIntToByteArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static void ConvertIntToByteArray(uint32_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertIntToByteArray", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static uint8_t FixupKeyParity(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixupKeyParity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static void DWORDFromLittleEndian(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DWORDFromLittleEndian", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void DWORDToLittleEndian(uint8_t a0, uint32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DWORDToLittleEndian", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void DWORDFromBigEndian(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DWORDFromBigEndian", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void DWORDToBigEndian(uint8_t a0, uint32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DWORDToBigEndian", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void QuadWordFromBigEndian(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QuadWordFromBigEndian", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void QuadWordToBigEndian(uint8_t a0, uint64_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QuadWordToBigEndian", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static uint8_t Int(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Int", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static uint8_t RsaOaepEncrypt(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, uint8_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RsaOaepEncrypt", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1, a2, a3, a4);
+    }
+    static uint8_t RsaOaepDecrypt(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RsaOaepDecrypt", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1, a2, a3);
+    }
+    static uint8_t RsaPkcs1Padding(Il2CppObject* a0, uint8_t a1, uint8_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RsaPkcs1Padding", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1, a2);
+    }
+    static bool CompareBigIntArrays(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareBigIntArrays", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* OidToHashAlgorithmName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OidToHashAlgorithmName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool DoesRsaKeyOverride(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoesRsaKeyOverride", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool DoesRsaKeyOverrideSlowPath(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoesRsaKeyOverrideSlowPath", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool _ProduceLegacyHmacValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("_ProduceLegacyHmacValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_Utils) == 0x10, "sizeof(System_Security_Cryptography_Utils)");
+
 
 }  // namespace pha::game

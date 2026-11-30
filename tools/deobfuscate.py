@@ -21,6 +21,7 @@ import argparse
 import difflib
 import json
 import os
+import re
 from collections import Counter
 import sys
 
@@ -141,7 +142,9 @@ class Canonicalizer:
 # Reference model (the shipped SDK build) and the new dump
 # ---------------------------------------------------------------------------
 class OldType:
-    __slots__ = ("name", "dotted", "kind", "fields", "methods", "enum_values", "has_names")
+    __slots__ = (
+        "name", "dotted", "kind", "fields", "methods", "enum_values", "has_names", "slots"
+    )
     # fields: (offset, "cs"|"ida", type_text, name)
 
     def __init__(self, name: str, kind: str, dotted: str = "") -> None:
@@ -149,14 +152,44 @@ class OldType:
         self.dotted = dotted or name
         self.kind = kind
         self.has_names = False
+        self.slots: dict[int, str] = {}
         self.fields: list[tuple[int, str, str]] = []   # offset, ida type, name
         self.methods: list[tuple[bool, str, tuple[str, ...], str]] = []
         self.enum_values: list[tuple[str, int]] = []
 
 
+SLOT_MEMBER_RE = re.compile(r"^_(\d+)_(.+)$")
+
+
+def slot_name(raw: str) -> str:
+    """Turns `_4_System_Collections_IEnumerator__get_Current` into `get_Current`."""
+    body = raw.split("__")[-1]
+    for prefix in ("get_", "set_", "add_", "remove_"):
+        if prefix in body:
+            return body[body.index(prefix):]
+    return body.rsplit("_", 1)[-1]
+
+
+def load_slot_tables() -> dict[str, dict[int, str]]:
+    tables: dict[str, dict[int, str]] = {}
+    for entry in gen.load_layout_json():
+        name = entry.get("name", "")
+        if not name.endswith("_VTable"):
+            continue
+        slots: dict[int, str] = {}
+        for member in entry.get("members", []):
+            match = SLOT_MEMBER_RE.match(member.get("name", ""))
+            if match:
+                slots[int(match.group(1))] = slot_name(match.group(2))
+        if slots:
+            tables[name[: -len("_VTable")]] = slots
+    return tables
+
+
 def load_old() -> dict[str, OldType]:
     layout = gen.load_layout()
     dumps, _stats = gen.parse_sharpdump()
+    type_tables = load_slot_tables()
     result: dict[str, OldType] = {}
 
     for name, info in layout.items():
@@ -191,6 +224,13 @@ def load_old() -> dict[str, OldType]:
                 )
             old.enum_values = list(dumped.enum_values)
         result[name] = old
+
+    # Virtual slot -> method name from the IDA vtable types.
+    for name, info in layout.items():
+        table = type_tables.get(name)
+        if not table:
+            continue
+        result[name].slots = table
     return result
 
 
@@ -453,6 +493,17 @@ class Matcher:
             for m in dumped.methods
         ]
 
+        def compatible(old_key: tuple, new_key: tuple) -> bool:
+            return (
+                old_key[0] == new_key[0]
+                and len(old_key[2]) == len(new_key[2])
+                and _type_equal(old_key[1], new_key[1])
+                and all(_type_equal(a, b) for a, b in zip(old_key[2], new_key[2]))
+            )
+
+        def _type_equal(left: str, right: str) -> bool:
+            return left == right or left == "?" or right == "?"
+
         old_by_key: dict[tuple, list[str]] = {}
         for key, (_static, _ret, _params, name) in zip(old_keys, old.methods):
             old_by_key.setdefault(key, []).append(name)
@@ -460,6 +511,10 @@ class Matcher:
         for index, key in enumerate(new_keys):
             new_by_key.setdefault(key, []).append(index)
 
+        # Slot anchoring was implemented and measured with slot numbers from
+        # dump.cs and the reference vtables: it recovered ~550 more names but
+        # dropped precision to 98.4%, because a single inserted virtual method
+        # shifts every later slot and names one method as another. Rejected.
         anchors: list[tuple[int, int, str]] = []
         for key, indices in new_by_key.items():
             candidates = old_by_key.get(key, [])
@@ -475,17 +530,6 @@ class Matcher:
                 chain.append(anchor)
         for new_index, _old_index, name in chain:
             names[new_index] = name
-
-        def compatible(old_key: tuple, new_key: tuple) -> bool:
-            return (
-                old_key[0] == new_key[0]
-                and len(old_key[2]) == len(new_key[2])
-                and _type_equal(old_key[1], new_key[1])
-                and all(_type_equal(a, b) for a, b in zip(old_key[2], new_key[2]))
-            )
-
-        def _type_equal(left: str, right: str) -> bool:
-            return left == right or left == "?" or right == "?"
 
         boundaries = [(-1, -1)] + [(n, o) for n, o, _name in chain] + [
             (len(new_keys), len(old_keys))

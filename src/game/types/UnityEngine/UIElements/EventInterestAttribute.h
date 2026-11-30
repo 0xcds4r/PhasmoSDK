@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) UnityEngine_UIElements_EventInterestAttribute : ::pha::game::System_Attribute {
-    Il2CppArray<::pha::game::System_Type*>* eventTypes;  // 0x10
-    int32_t categoryFlags;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_EventInterestAttribute : ::pha::game::System_Attribute {
+    Il2CppObject* eventTypes;  // 0x10
+    Il2CppObject* categoryFlags;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.EventInterestAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_EventInterestAttribute) == 0x20, "sizeof(UnityEngine_UIElements_EventInterestAttribute)");
+static_assert(offsetof(UnityEngine_UIElements_EventInterestAttribute, eventTypes) == 0x10, "UnityEngine_UIElements_EventInterestAttribute.eventTypes");
+static_assert(offsetof(UnityEngine_UIElements_EventInterestAttribute, categoryFlags) == 0x18, "UnityEngine_UIElements_EventInterestAttribute.categoryFlags");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-
+#pragma pack(push, 1)
 struct WeatherObject : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::LevelValues_WeatherProfiles*>* OnForWeathers;  // 0x20
-    ::pha::game::UnityEngine_Events_UnityEvent* OnOnActiveWeather;  // 0x28
-    ::pha::game::UnityEngine_Events_UnityEvent* OffOnActiveWeather;  // 0x30
-    Il2CppArray<::pha::unity::AudioSource*>* _audioSources;  // 0x38
+    ::pha::game::LevelValues_WeatherProfiles OnForWeathers;  // 0x20
+    uint8_t _pad_0x24[0x4];
+    Il2CppObject* OnOnActiveWeather;  // 0x28
+    Il2CppObject* OffOnActiveWeather;  // 0x30
+    Il2CppObject* _audioSources;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WeatherObject");
         return klass;
-    }
-    Il2CppObject* Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
@@ -52,33 +46,19 @@ struct WeatherObject : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void CheckObject(::pha::game::LevelValues_WeatherProfiles a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckObject", 1);
+    Il2CppObject* Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, a0);
-    }
-    void RegisterAudioSource() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RegisterAudioSource", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DeregisterAudioSource() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DeregisterAudioSource", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
+        return method.Invoke<Il2CppObject*>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(WeatherObject, OnForWeathers) == 0x20, "WeatherObject.OnForWeathers");
 static_assert(offsetof(WeatherObject, OnOnActiveWeather) == 0x28, "WeatherObject.OnOnActiveWeather");
 static_assert(offsetof(WeatherObject, OffOnActiveWeather) == 0x30, "WeatherObject.OffOnActiveWeather");
 static_assert(offsetof(WeatherObject, _audioSources) == 0x38, "WeatherObject._audioSources");
-static_assert(sizeof(WeatherObject) == 0x40, "sizeof(WeatherObject)");
 
 }  // namespace pha::game

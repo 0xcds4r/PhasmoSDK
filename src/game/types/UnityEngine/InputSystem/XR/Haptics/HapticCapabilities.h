@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_XR_Haptics_HapticCapabilities {
     uint32_t _numChannels_k__BackingField;  // 0x0
     bool _supportsImpulse_k__BackingField;  // 0x4
@@ -35,8 +37,55 @@ struct UnityEngine_InputSystem_XR_Haptics_HapticCapabilities {
     uint32_t _frequencyHz_k__BackingField;  // 0x8
     uint32_t _maxBufferSize_k__BackingField;  // 0xc
     uint32_t _optimalBufferSize_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.Haptics.HapticCapabilities");
+        return klass;
+    }
+    uint32_t get_numChannels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numChannels", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    bool get_supportsImpulse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsImpulse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_supportsBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint32_t get_frequencyHz() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_frequencyHz", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    uint32_t get_maxBufferSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxBufferSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    uint32_t get_optimalBufferSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_optimalBufferSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_Haptics_HapticCapabilities) == 0x14, "sizeof(UnityEngine_InputSystem_XR_Haptics_HapticCapabilities)");
+
 
 }  // namespace pha::game

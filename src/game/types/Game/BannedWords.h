@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,42 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) BannedWords : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct BannedWords : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("BannedWords");
         return klass;
-    }
-    static bool GetStatic_isInit() {
-        return StaticClass().GetStaticField<bool>("isInit");
-    }
-    static Il2CppObject* GetStatic_bannedWordFile() {
-        return StaticClass().GetStaticField<Il2CppObject*>("bannedWordFile");
-    }
-    static Il2CppObject* GetStatic_bannedWordTable() {
-        return StaticClass().GetStaticField<Il2CppObject*>("bannedWordTable");
-    }
-    static Il2CppObject* GetStatic_bannedWords() {
-        return StaticClass().GetStaticField<Il2CppObject*>("bannedWords");
-    }
-    static Il2CppObject* GetStatic_bannedWordsFull() {
-        return StaticClass().GetStaticField<Il2CppObject*>("bannedWordsFull");
-    }
-    static Il2CppObject* GetStatic_bannedWordsServerOnly() {
-        return StaticClass().GetStaticField<Il2CppObject*>("bannedWordsServerOnly");
-    }
-    static void InitBannedWords() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitBannedWords", 0);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>();
-    }
-    static bool HasBannedWord(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasBannedWord", 1);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<bool>(a0);
     }
     static bool HasShadowBannedWord(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("HasShadowBannedWord", 1);
@@ -71,15 +41,16 @@ struct alignas(8) BannedWords : ::pha::unity::MonoBehaviour {
         }
         return method.InvokeStatic<bool>(a0);
     }
-    static bool IsSplitWordAcceptable(Il2CppString* a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsSplitWordAcceptable", 2);
+    static bool HasBannedWord(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasBannedWord", 1);
         if (!method) {
             return {};
         }
-        return method.InvokeStatic<bool>(a0, a1);
+        return method.InvokeStatic<bool>(a0);
     }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(BannedWords) == 0x20, "sizeof(BannedWords)");
+
 
 }  // namespace pha::game

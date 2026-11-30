@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_CompilerServices_CallSiteBinder;
-
-struct alignas(8) System_Runtime_CompilerServices_CallSite : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_CompilerServices_CallSiteBinder* _binder;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_CallSite : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _binder;  // 0x10
     bool _match;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.CallSite");
+        return klass;
+    }
+    Il2CppObject* get_Binder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Binder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_CallSite) == 0x20, "sizeof(System_Runtime_CompilerServices_CallSite)");
+static_assert(offsetof(System_Runtime_CompilerServices_CallSite, _binder) == 0x10, "System_Runtime_CompilerServices_CallSite._binder");
+static_assert(offsetof(System_Runtime_CompilerServices_CallSite, _match) == 0x18, "System_Runtime_CompilerServices_CallSite._match");
 
 }  // namespace pha::game

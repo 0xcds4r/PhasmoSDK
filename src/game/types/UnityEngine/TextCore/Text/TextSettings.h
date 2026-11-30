@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,41 +30,448 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__FontAsset_;
-struct System_Collections_Generic_List_FontAsset_;
-struct System_Collections_Generic_List_SpriteAsset_;
-struct System_Collections_Generic_List_TextSettings_FontReferenceMap_;
-struct UnityEngine_TextCore_Text_FontAsset;
-struct UnityEngine_TextCore_Text_SpriteAsset;
-struct UnityEngine_TextCore_Text_TextStyleSheet;
-struct UnityEngine_TextCore_Text_UnicodeLineBreakingRules;
-
-struct alignas(8) UnityEngine_TextCore_Text_TextSettings : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::il2cpp::Il2CppString* m_Version;  // 0x18
-    ::pha::game::UnityEngine_TextCore_Text_FontAsset* m_DefaultFontAsset;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_DefaultFontAssetPath;  // 0x28
-    ::pha::game::System_Collections_Generic_List_FontAsset_* m_FallbackFontAssets;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_TextSettings : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppString* m_Version;  // 0x18
+    Il2CppObject* m_DefaultFontAsset;  // 0x20
+    Il2CppString* m_DefaultFontAssetPath;  // 0x28
+    Il2CppObject* m_FallbackFontAssets;  // 0x30
     bool m_MatchMaterialPreset;  // 0x38
     uint8_t _pad_0x39[0x3];
     int32_t m_MissingCharacterUnicode;  // 0x3c
     bool m_ClearDynamicDataOnBuild;  // 0x40
-    uint8_t _pad_0x41[0x7];
-    ::pha::game::UnityEngine_TextCore_Text_SpriteAsset* m_DefaultSpriteAsset;  // 0x48
-    ::pha::il2cpp::Il2CppString* m_DefaultSpriteAssetPath;  // 0x50
-    ::pha::game::System_Collections_Generic_List_SpriteAsset_* m_FallbackSpriteAssets;  // 0x58
-    uint32_t m_MissingSpriteCharacterUnicode;  // 0x60
-    uint8_t _pad_0x64[0x4];
-    ::pha::game::UnityEngine_TextCore_Text_TextStyleSheet* m_DefaultStyleSheet;  // 0x68
-    ::pha::il2cpp::Il2CppString* m_StyleSheetsResourcePath;  // 0x70
-    ::pha::il2cpp::Il2CppString* m_DefaultColorGradientPresetsPath;  // 0x78
-    ::pha::game::UnityEngine_TextCore_Text_UnicodeLineBreakingRules* m_UnicodeLineBreakingRules;  // 0x80
-    bool m_UseModernHangulLineBreakingRules;  // 0x88
-    bool m_DisplayWarnings;  // 0x89
-    uint8_t _pad_0x8a[0x6];
-    ::pha::game::System_Collections_Generic_Dictionary_int__FontAsset_* m_FontLookup;  // 0x90
-    ::pha::game::System_Collections_Generic_List_TextSettings_FontReferenceMap_* m_FontReferences;  // 0x98
+    bool m_EnableEmojiSupport;  // 0x41
+    uint8_t _pad_0x42[0x6];
+    Il2CppObject* m_EmojiFallbackTextAssets;  // 0x48
+    Il2CppObject* m_DefaultSpriteAsset;  // 0x50
+    Il2CppString* m_DefaultSpriteAssetPath;  // 0x58
+    Il2CppObject* m_FallbackSpriteAssets;  // 0x60
+    uint32_t m_MissingSpriteCharacterUnicode;  // 0x68
+    uint8_t _pad_0x6c[0x4];
+    Il2CppObject* m_DefaultStyleSheet;  // 0x70
+    Il2CppString* m_StyleSheetsResourcePath;  // 0x78
+    Il2CppString* m_DefaultColorGradientPresetsPath;  // 0x80
+    Il2CppObject* m_UnicodeLineBreakingRules;  // 0x88
+    bool m_DisplayWarnings;  // 0x90
+    uint8_t _pad_0x91[0x7];
+    Il2CppObject* m_FontLookup;  // 0x98
+    Il2CppObject* m_FontReferences;  // 0xa0
+    Il2CppObject* m_NativeTextSettings;  // 0xa8
+    bool m_IsNativeTextSettingsDirty;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextSettings");
+        return klass;
+    }
+    Il2CppString* get_version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_version(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_version", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_defaultFontAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultFontAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_defaultFontAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultFontAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_defaultFontAssetPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultFontAssetPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_defaultFontAssetPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultFontAssetPath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fallbackFontAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fallbackFontAssets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fallbackFontAssets(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fallbackFontAssets", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fallbackOSFontAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fallbackOSFontAssets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetStaticFallbackOSFontAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStaticFallbackOSFontAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetStaticFallbackOSFontAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStaticFallbackOSFontAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetFallbackFontAssets(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFallbackFontAssets", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool get_matchMaterialPreset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_matchMaterialPreset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_matchMaterialPreset(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_matchMaterialPreset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_missingCharacterUnicode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_missingCharacterUnicode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_missingCharacterUnicode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_missingCharacterUnicode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_clearDynamicDataOnBuild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clearDynamicDataOnBuild", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_clearDynamicDataOnBuild(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clearDynamicDataOnBuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableEmojiSupport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableEmojiSupport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableEmojiSupport(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableEmojiSupport", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_emojiFallbackTextAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_emojiFallbackTextAssets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_emojiFallbackTextAssets(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_emojiFallbackTextAssets", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_defaultSpriteAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultSpriteAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_defaultSpriteAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultSpriteAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_defaultSpriteAssetPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultSpriteAssetPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_defaultSpriteAssetPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultSpriteAssetPath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fallbackSpriteAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fallbackSpriteAssets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fallbackSpriteAssets(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fallbackSpriteAssets", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void set_s_GlobalSpriteAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_s_GlobalSpriteAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_s_GlobalSpriteAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_s_GlobalSpriteAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    uint32_t get_missingSpriteCharacterUnicode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_missingSpriteCharacterUnicode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_missingSpriteCharacterUnicode(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_missingSpriteCharacterUnicode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_defaultStyleSheet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultStyleSheet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_defaultStyleSheet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultStyleSheet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_styleSheetsResourcePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_styleSheetsResourcePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_styleSheetsResourcePath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_styleSheetsResourcePath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_defaultColorGradientPresetsPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultColorGradientPresetsPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_defaultColorGradientPresetsPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultColorGradientPresetsPath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_lineBreakingRules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lineBreakingRules", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lineBreakingRules(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lineBreakingRules", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_displayWarnings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayWarnings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_displayWarnings(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayWarnings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeFontReferenceLookup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeFontReferenceLookup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetCachedFontAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedFontAsset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetOSFontAssetList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOSFontAssetList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* CreateNativeObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNativeObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void DestroyNativeObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyNativeObject", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UpdateFallbacks(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFallbacks", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppObject* get_nativeTextSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nativeTextSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetGlobalFallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGlobalFallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateNativeTextSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateNativeTextSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* CreateNativeObject_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNativeObject_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void UpdateFallbacks_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFallbacks_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    uint8_t _tail_0xb1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextSettings) == 0xa0, "sizeof(UnityEngine_TextCore_Text_TextSettings)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_Version) == 0x18, "UnityEngine_TextCore_Text_TextSettings.m_Version");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_DefaultFontAsset) == 0x20, "UnityEngine_TextCore_Text_TextSettings.m_DefaultFontAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_DefaultFontAssetPath) == 0x28, "UnityEngine_TextCore_Text_TextSettings.m_DefaultFontAssetPath");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_FallbackFontAssets) == 0x30, "UnityEngine_TextCore_Text_TextSettings.m_FallbackFontAssets");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_MatchMaterialPreset) == 0x38, "UnityEngine_TextCore_Text_TextSettings.m_MatchMaterialPreset");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_MissingCharacterUnicode) == 0x3c, "UnityEngine_TextCore_Text_TextSettings.m_MissingCharacterUnicode");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_ClearDynamicDataOnBuild) == 0x40, "UnityEngine_TextCore_Text_TextSettings.m_ClearDynamicDataOnBuild");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_EnableEmojiSupport) == 0x41, "UnityEngine_TextCore_Text_TextSettings.m_EnableEmojiSupport");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_EmojiFallbackTextAssets) == 0x48, "UnityEngine_TextCore_Text_TextSettings.m_EmojiFallbackTextAssets");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_DefaultSpriteAsset) == 0x50, "UnityEngine_TextCore_Text_TextSettings.m_DefaultSpriteAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_DefaultSpriteAssetPath) == 0x58, "UnityEngine_TextCore_Text_TextSettings.m_DefaultSpriteAssetPath");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_FallbackSpriteAssets) == 0x60, "UnityEngine_TextCore_Text_TextSettings.m_FallbackSpriteAssets");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_MissingSpriteCharacterUnicode) == 0x68, "UnityEngine_TextCore_Text_TextSettings.m_MissingSpriteCharacterUnicode");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_DefaultStyleSheet) == 0x70, "UnityEngine_TextCore_Text_TextSettings.m_DefaultStyleSheet");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_StyleSheetsResourcePath) == 0x78, "UnityEngine_TextCore_Text_TextSettings.m_StyleSheetsResourcePath");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_DefaultColorGradientPresetsPath) == 0x80, "UnityEngine_TextCore_Text_TextSettings.m_DefaultColorGradientPresetsPath");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_UnicodeLineBreakingRules) == 0x88, "UnityEngine_TextCore_Text_TextSettings.m_UnicodeLineBreakingRules");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_DisplayWarnings) == 0x90, "UnityEngine_TextCore_Text_TextSettings.m_DisplayWarnings");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_FontLookup) == 0x98, "UnityEngine_TextCore_Text_TextSettings.m_FontLookup");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_FontReferences) == 0xa0, "UnityEngine_TextCore_Text_TextSettings.m_FontReferences");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_NativeTextSettings) == 0xa8, "UnityEngine_TextCore_Text_TextSettings.m_NativeTextSettings");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextSettings, m_IsNativeTextSettingsDirty) == 0xb0, "UnityEngine_TextCore_Text_TextSettings.m_IsNativeTextSettingsDirty");
 
 }  // namespace pha::game

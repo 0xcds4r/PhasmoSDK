@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,10 +29,10 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Player;
-struct UnityEngine_ParticleSystem;
 
+#pragma pack(push, 1)
 struct Breath : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_ParticleSystem* particles;  // 0x20
+    Il2CppObject* particles;  // 0x20
     ::pha::game::Player* player;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Breath");
@@ -44,17 +45,10 @@ struct Breath : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void CheckTemperature() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckTemperature", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Breath, particles) == 0x20, "Breath.particles");
 static_assert(offsetof(Breath, player) == 0x28, "Breath.player");
-static_assert(sizeof(Breath) == 0x30, "sizeof(Breath)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Serialization_Formatters_Binary_BinaryAssemblyInfo;
-struct System_Runtime_Serialization_Formatters_Binary_BinaryTypeEnum;
-struct System_Runtime_Serialization_Formatters_Binary_ObjectReader;
-struct System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectMap : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* objectName;  // 0x10
-    ::pha::game::System_Type* objectType;  // 0x18
-    Il2CppArray<::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryTypeEnum*>* binaryTypeEnumA;  // 0x20
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* typeInformationA;  // 0x28
-    Il2CppArray<::pha::game::System_Type*>* memberTypes;  // 0x30
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* memberNames;  // 0x38
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo* objectInfo;  // 0x40
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_ObjectMap : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* objectName;  // 0x10
+    Il2CppObject* objectType;  // 0x18
+    Il2CppObject* binaryTypeEnumA;  // 0x20
+    Il2CppObject* typeInformationA;  // 0x28
+    Il2CppObject* memberTypes;  // 0x30
+    Il2CppString* memberNames;  // 0x38
+    Il2CppObject* objectInfo;  // 0x40
     bool isInitObjectInfo;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_ObjectReader* objectReader;  // 0x50
+    Il2CppObject* objectReader;  // 0x50
     int32_t objectId;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryAssemblyInfo* assemblyInfo;  // 0x60
+    Il2CppObject* assemblyInfo;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.ObjectMap");
+        return klass;
+    }
+    Il2CppObject* CreateObjectInfo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateObjectInfo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* Create(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* Create(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, int32_t a6, Il2CppObject* a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_ObjectMap) == 0x68, "sizeof(System_Runtime_Serialization_Formatters_Binary_ObjectMap)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMap, objectName) == 0x10, "System_Runtime_Serialization_Formatters_Binary_ObjectMap.objectName");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMap, objectType) == 0x18, "System_Runtime_Serialization_Formatters_Binary_ObjectMap.objectType");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMap, binaryTypeEnumA) == 0x20, "System_Runtime_Serialization_Formatters_Binary_ObjectMap.binaryTypeEnumA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMap, typeInformationA) == 0x28, "System_Runtime_Serialization_Formatters_Binary_ObjectMap.typeInformationA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMap, memberTypes) == 0x30, "System_Runtime_Serialization_Formatters_Binary_ObjectMap.memberTypes");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMap, memberNames) == 0x38, "System_Runtime_Serialization_Formatters_Binary_ObjectMap.memberNames");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMap, objectInfo) == 0x40, "System_Runtime_Serialization_Formatters_Binary_ObjectMap.objectInfo");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMap, isInitObjectInfo) == 0x48, "System_Runtime_Serialization_Formatters_Binary_ObjectMap.isInitObjectInfo");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMap, objectReader) == 0x50, "System_Runtime_Serialization_Formatters_Binary_ObjectMap.objectReader");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMap, objectId) == 0x58, "System_Runtime_Serialization_Formatters_Binary_ObjectMap.objectId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectMap, assemblyInfo) == 0x60, "System_Runtime_Serialization_Formatters_Binary_ObjectMap.assemblyInfo");
 
 }  // namespace pha::game

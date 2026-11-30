@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_StencilStateData : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_StencilStateData : ::pha::il2cpp::Il2CppObject {
     bool overrideStencilState;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t stencilReference;  // 0x14
-    int32_t stencilCompareFunction;  // 0x18
-    int32_t passOperation;  // 0x1c
-    int32_t failOperation;  // 0x20
-    int32_t zFailOperation;  // 0x24
+    Il2CppObject* stencilCompareFunction;  // 0x18
+    Il2CppObject* passOperation() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppObject* failOperation;  // 0x20
+    Il2CppObject* zFailOperation() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.StencilStateData");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_StencilStateData) == 0x28, "sizeof(UnityEngine_Rendering_Universal_StencilStateData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_StencilStateData, overrideStencilState) == 0x10, "UnityEngine_Rendering_Universal_StencilStateData.overrideStencilState");
+static_assert(offsetof(UnityEngine_Rendering_Universal_StencilStateData, stencilReference) == 0x14, "UnityEngine_Rendering_Universal_StencilStateData.stencilReference");
+static_assert(offsetof(UnityEngine_Rendering_Universal_StencilStateData, stencilCompareFunction) == 0x18, "UnityEngine_Rendering_Universal_StencilStateData.stencilCompareFunction");
+static_assert(offsetof(UnityEngine_Rendering_Universal_StencilStateData, failOperation) == 0x20, "UnityEngine_Rendering_Universal_StencilStateData.failOperation");
 
 }  // namespace pha::game

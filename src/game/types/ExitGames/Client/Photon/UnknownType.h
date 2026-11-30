@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ExitGames_Client_Photon_UnknownType : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_UnknownType : ::pha::il2cpp::Il2CppObject {
     uint8_t TypeCode;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t Size;  // 0x14
-    Il2CppArray<uint8_t>* Data;  // 0x18
+    uint8_t Data;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.UnknownType");
+        return klass;
+    }
+    uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_UnknownType) == 0x20, "sizeof(ExitGames_Client_Photon_UnknownType)");
+static_assert(offsetof(ExitGames_Client_Photon_UnknownType, TypeCode) == 0x10, "ExitGames_Client_Photon_UnknownType.TypeCode");
+static_assert(offsetof(ExitGames_Client_Photon_UnknownType, Size) == 0x14, "ExitGames_Client_Photon_UnknownType.Size");
+static_assert(offsetof(ExitGames_Client_Photon_UnknownType, Data) == 0x18, "ExitGames_Client_Photon_UnknownType.Data");
 
 }  // namespace pha::game

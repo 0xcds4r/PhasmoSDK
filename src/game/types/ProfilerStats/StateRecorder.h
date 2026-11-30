@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,119 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_StateRecorder : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _states_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct ProfilerStats_StateRecorder : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
     int32_t _recorderCapacity;  // 0x18
     int32_t _valuesBufferCapacity;  // 0x1c
-    int32_t _LastValue_k__BackingField;  // 0x20
+    uint8_t _pad_0x20[0x4];
     int32_t CurrentValue;  // 0x24
     int32_t _currentState;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<int32_t>* _valuesBuffer;  // 0x30
+    int32_t _valuesBuffer;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.StateRecorder");
+        return klass;
+    }
+    Il2CppString* get_states() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_states", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_states(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_states", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LastValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LastValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LastValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Values() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Values", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool SetState(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SampleValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SampleValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateValuesBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValuesBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalculateValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OverrideStatInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverrideStatInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetStatInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStatInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_StateRecorder) == 0x38, "sizeof(ProfilerStats_StateRecorder)");
+static_assert(offsetof(ProfilerStats_StateRecorder, _recorderCapacity) == 0x18, "ProfilerStats_StateRecorder._recorderCapacity");
+static_assert(offsetof(ProfilerStats_StateRecorder, _valuesBufferCapacity) == 0x1c, "ProfilerStats_StateRecorder._valuesBufferCapacity");
+static_assert(offsetof(ProfilerStats_StateRecorder, CurrentValue) == 0x24, "ProfilerStats_StateRecorder.CurrentValue");
+static_assert(offsetof(ProfilerStats_StateRecorder, _currentState) == 0x28, "ProfilerStats_StateRecorder._currentState");
+static_assert(offsetof(ProfilerStats_StateRecorder, _valuesBuffer) == 0x30, "ProfilerStats_StateRecorder._valuesBuffer");
 
 }  // namespace pha::game

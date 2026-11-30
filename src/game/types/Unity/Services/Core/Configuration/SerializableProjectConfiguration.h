@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Core_Configuration_ConfigurationEntry;
-
+#pragma pack(push, 1)
 struct Unity_Services_Core_Configuration_SerializableProjectConfiguration {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* Keys;  // 0x0
-    Il2CppArray<::pha::game::Unity_Services_Core_Configuration_ConfigurationEntry*>* Values;  // 0x8
+    Il2CppString* Keys;  // 0x0
+    Il2CppObject* Values;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Configuration.SerializableProjectConfiguration");
+        return klass;
+    }
+    static Il2CppObject* get_Empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Configuration_SerializableProjectConfiguration) == 0x10, "sizeof(Unity_Services_Core_Configuration_SerializableProjectConfiguration)");
+static_assert(offsetof(Unity_Services_Core_Configuration_SerializableProjectConfiguration, Keys) == 0x0, "Unity_Services_Core_Configuration_SerializableProjectConfiguration.Keys");
+static_assert(offsetof(Unity_Services_Core_Configuration_SerializableProjectConfiguration, Values) == 0x8, "Unity_Services_Core_Configuration_SerializableProjectConfiguration.Values");
 
 }  // namespace pha::game

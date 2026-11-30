@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Threading_Timer;
-
-struct alignas(8) System_Runtime_Remoting_Lifetime_LeaseManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_ArrayList* _objects;  // 0x10
-    ::pha::game::System_Threading_Timer* _timer;  // 0x18
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Lifetime_LeaseManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _objects;  // 0x10
+    Il2CppObject* _timer;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Lifetime.LeaseManager");
+        return klass;
+    }
+    void SetPollTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPollTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TrackLifetime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrackLifetime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartManager", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopManager", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ManageLeases(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ManageLeases", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Lifetime_LeaseManager) == 0x20, "sizeof(System_Runtime_Remoting_Lifetime_LeaseManager)");
+static_assert(offsetof(System_Runtime_Remoting_Lifetime_LeaseManager, _objects) == 0x10, "System_Runtime_Remoting_Lifetime_LeaseManager._objects");
+static_assert(offsetof(System_Runtime_Remoting_Lifetime_LeaseManager, _timer) == 0x18, "System_Runtime_Remoting_Lifetime_LeaseManager._timer");
 
 }  // namespace pha::game

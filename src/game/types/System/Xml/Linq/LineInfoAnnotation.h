@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Linq_LineInfoAnnotation : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Linq_LineInfoAnnotation : ::pha::il2cpp::Il2CppObject {
     int32_t lineNumber;  // 0x10
     int32_t linePosition;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.LineInfoAnnotation");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_LineInfoAnnotation) == 0x18, "sizeof(System_Xml_Linq_LineInfoAnnotation)");
+static_assert(offsetof(System_Xml_Linq_LineInfoAnnotation, lineNumber) == 0x10, "System_Xml_Linq_LineInfoAnnotation.lineNumber");
+static_assert(offsetof(System_Xml_Linq_LineInfoAnnotation, linePosition) == 0x14, "System_Xml_Linq_LineInfoAnnotation.linePosition");
 
 }  // namespace pha::game

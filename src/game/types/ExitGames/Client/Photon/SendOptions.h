@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ExitGames_Client_Photon_SendOptions : ::pha::il2cpp::Il2CppObject {
-    int32_t DeliveryMode;  // 0x10
-    bool Encrypt;  // 0x14
-    uint8_t Channel;  // 0x15
-    uint8_t _tail_0x16[0x2];
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_SendOptions {
+    Il2CppObject* DeliveryMode;  // 0x0
+    bool Encrypt() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    uint8_t Channel() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.SendOptions");
+        return klass;
+    }
+    bool get_Reliability() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Reliability", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Reliability(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Reliability", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_SendOptions) == 0x18, "sizeof(ExitGames_Client_Photon_SendOptions)");
+static_assert(offsetof(ExitGames_Client_Photon_SendOptions, DeliveryMode) == 0x0, "ExitGames_Client_Photon_SendOptions.DeliveryMode");
 
 }  // namespace pha::game

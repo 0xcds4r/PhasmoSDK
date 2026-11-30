@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,481 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_OpenXR_Features_OpenXRFeature : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_Features_OpenXRFeature : ::pha::game::UnityEngine_ScriptableObject {
     bool m_enabled;  // 0x18
-    bool _failedInitialization_k__BackingField;  // 0x19
-    uint8_t _pad_0x1a[0x6];
-    ::pha::il2cpp::Il2CppString* nameUi;  // 0x20
-    ::pha::il2cpp::Il2CppString* version;  // 0x28
-    ::pha::il2cpp::Il2CppString* featureIdInternal;  // 0x30
-    ::pha::il2cpp::Il2CppString* openxrExtensionStrings;  // 0x38
-    ::pha::il2cpp::Il2CppString* company;  // 0x40
+    uint8_t _pad_0x19[0x7];
+    Il2CppString* nameUi;  // 0x20
+    Il2CppString* version;  // 0x28
+    Il2CppString* featureIdInternal;  // 0x30
+    Il2CppString* openxrExtensionStrings;  // 0x38
+    Il2CppString* company;  // 0x40
     int32_t priority;  // 0x48
-    bool required;  // 0x4c
-    bool internalFieldsUpdated;  // 0x4d
-    uint8_t _tail_0x4e[0x2];
+    uint8_t _pad_0x4c[0x4];
+    Il2CppString* targetOpenXRApiVersion;  // 0x50
+    bool required;  // 0x58
+    uint8_t _pad_0x59[0x7];
+    Il2CppString* customRuntimeLoaderName;  // 0x60
+    bool internalFieldsUpdated;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.Features.OpenXRFeature");
+        return klass;
+    }
+    bool get_failedInitialization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_failedInitialization", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_failedInitialization(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_failedInitialization", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool get_requiredFeatureFailed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_requiredFeatureFailed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_requiredFeatureFailed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_requiredFeatureFailed", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_xrGetInstanceProcAddr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xrGetInstanceProcAddr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* HookGetInstanceProcAddr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HookGetInstanceProcAddr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnSubsystemCreate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubsystemCreate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSubsystemStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubsystemStart", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSubsystemStop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubsystemStop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSubsystemDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubsystemDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnSystemChange(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSystemChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnAppSpaceChange(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAppSpaceChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionStateChange(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionStateChange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnSessionBegin(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionBegin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionEnd(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionEnd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionExiting(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionExiting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnInstanceDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionLossPending(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionLossPending", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnInstanceLossPending(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceLossPending", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFormFactorChange(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFormFactorChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnViewConfigurationTypeChange(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnViewConfigurationTypeChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnvironmentBlendModeChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnvironmentBlendModeChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnabledChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnabledChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppString* PathToString(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PathToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static uint64_t StringToPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StringToPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static uint64_t GetCurrentInteractionProfile(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetCurrentInteractionProfile", {"System.UInt64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static uint64_t GetCurrentInteractionProfile(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetCurrentInteractionProfile", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static uint64_t GetCurrentAppSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentAppSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>();
+    }
+    static int32_t GetViewConfigurationTypeForRenderPass(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetViewConfigurationTypeForRenderPass", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void SetEnvironmentBlendMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEnvironmentBlendMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetEnvironmentBlendMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnvironmentBlendMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool ReceiveLoaderEvent(Il2CppObject* a0, ::pha::game::OpenXRFeature_LoaderEvent a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveLoaderEvent", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void ReceiveNativeEvent(::pha::game::OpenXRFeature_NativeEvent a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveNativeEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void HookGetInstanceProcAddr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HookGetInstanceProcAddr", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    uint64_t GetAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this, a0);
+    }
+    static uint64_t RegisterStatsDescriptor(Il2CppString* a0, ::pha::game::OpenXRFeature_StatFlags a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterStatsDescriptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1);
+    }
+    static void SetStatAsFloat(uint64_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStatAsFloat", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetStatAsUInt(uint64_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStatAsUInt", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool Internal_PathToStringPtr(uint64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_PathToStringPtr", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Internal_StringToPath(Il2CppString* a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_StringToPath", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Internal_GetCurrentInteractionProfile(uint64_t a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetCurrentInteractionProfile", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static int32_t Internal_GetFormFactor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetFormFactor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t Internal_GetViewConfigurationType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetViewConfigurationType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t Internal_GetViewTypeFromRenderIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetViewTypeFromRenderIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool Internal_GetXRSession(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetXRSession", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void Internal_GetSessionState(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetSessionState", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* Internal_GetEnvironmentBlendMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetEnvironmentBlendMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void Internal_SetEnvironmentBlendMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetEnvironmentBlendMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool Internal_GetAppSpace(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetAppSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* Internal_GetProcAddressPtr(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetProcAddressPtr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void Internal_SetProcAddressPtrAndLoadStage1(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetProcAddressPtrAndLoadStage1", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static uint64_t runtime_RegisterStatsDescriptor(Il2CppString* a0, ::pha::game::OpenXRFeature_StatFlags a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("runtime_RegisterStatsDescriptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1);
+    }
+    static void runtime_SetStatAsFloat(uint64_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("runtime_SetStatAsFloat", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void runtime_SetStatAsUInt(uint64_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("runtime_SetStatAsUInt", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    uint8_t _tail_0x69[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_Features_OpenXRFeature) == 0x50, "sizeof(UnityEngine_XR_OpenXR_Features_OpenXRFeature)");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_OpenXRFeature, m_enabled) == 0x18, "UnityEngine_XR_OpenXR_Features_OpenXRFeature.m_enabled");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_OpenXRFeature, nameUi) == 0x20, "UnityEngine_XR_OpenXR_Features_OpenXRFeature.nameUi");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_OpenXRFeature, version) == 0x28, "UnityEngine_XR_OpenXR_Features_OpenXRFeature.version");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_OpenXRFeature, featureIdInternal) == 0x30, "UnityEngine_XR_OpenXR_Features_OpenXRFeature.featureIdInternal");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_OpenXRFeature, openxrExtensionStrings) == 0x38, "UnityEngine_XR_OpenXR_Features_OpenXRFeature.openxrExtensionStrings");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_OpenXRFeature, company) == 0x40, "UnityEngine_XR_OpenXR_Features_OpenXRFeature.company");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_OpenXRFeature, priority) == 0x48, "UnityEngine_XR_OpenXR_Features_OpenXRFeature.priority");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_OpenXRFeature, targetOpenXRApiVersion) == 0x50, "UnityEngine_XR_OpenXR_Features_OpenXRFeature.targetOpenXRApiVersion");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_OpenXRFeature, required) == 0x58, "UnityEngine_XR_OpenXR_Features_OpenXRFeature.required");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_OpenXRFeature, customRuntimeLoaderName) == 0x60, "UnityEngine_XR_OpenXR_Features_OpenXRFeature.customRuntimeLoaderName");
+static_assert(offsetof(UnityEngine_XR_OpenXR_Features_OpenXRFeature, internalFieldsUpdated) == 0x68, "UnityEngine_XR_OpenXR_Features_OpenXRFeature.internalFieldsUpdated");
 
 }  // namespace pha::game

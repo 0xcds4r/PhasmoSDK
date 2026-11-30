@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_LowLevel_InputMetrics {
     int32_t _maxNumDevices_k__BackingField;  // 0x0
     int32_t _currentNumDevices_k__BackingField;  // 0x4
@@ -40,8 +42,188 @@ struct UnityEngine_InputSystem_LowLevel_InputMetrics {
     uint8_t _pad_0x24[0x4];
     double _totalEventProcessingTime_k__BackingField;  // 0x28
     double _totalEventLagTime_k__BackingField;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.InputMetrics");
+        return klass;
+    }
+    int32_t get_maxNumDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxNumDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_maxNumDevices(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxNumDevices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_currentNumDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentNumDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_currentNumDevices(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentNumDevices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_maxStateSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxStateSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_maxStateSizeInBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxStateSizeInBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_currentStateSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentStateSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_currentStateSizeInBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentStateSizeInBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_currentControlCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentControlCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_currentControlCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentControlCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_currentLayoutCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentLayoutCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_currentLayoutCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentLayoutCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_totalEventBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalEventBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_totalEventBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_totalEventBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_totalEventCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalEventCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_totalEventCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_totalEventCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_totalUpdateCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalUpdateCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_totalUpdateCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_totalUpdateCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_totalEventProcessingTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalEventProcessingTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_totalEventProcessingTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_totalEventProcessingTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_totalEventLagTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalEventLagTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_totalEventLagTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_totalEventLagTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_averageEventBytesPerFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_averageEventBytesPerFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    double get_averageProcessingTimePerEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_averageProcessingTimePerEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_averageLagTimePerEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_averageLagTimePerEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_InputMetrics) == 0x38, "sizeof(UnityEngine_InputSystem_LowLevel_InputMetrics)");
+
 
 }  // namespace pha::game

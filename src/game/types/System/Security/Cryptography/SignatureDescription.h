@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_SignatureDescription : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _strKey;  // 0x10
-    ::pha::il2cpp::Il2CppString* _strDigest;  // 0x18
-    ::pha::il2cpp::Il2CppString* _strFormatter;  // 0x20
-    ::pha::il2cpp::Il2CppString* _strDeformatter;  // 0x28
+#pragma pack(push, 1)
+struct System_Security_Cryptography_SignatureDescription : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _strKey;  // 0x10
+    Il2CppString* _strDigest;  // 0x18
+    Il2CppString* _strFormatter;  // 0x20
+    Il2CppString* _strDeformatter;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.SignatureDescription");
+        return klass;
+    }
+    Il2CppString* get_KeyAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_KeyAlgorithm(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeyAlgorithm", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_DigestAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DigestAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DigestAlgorithm(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DigestAlgorithm", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_FormatterAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FormatterAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_FormatterAlgorithm(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FormatterAlgorithm", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_DeformatterAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeformatterAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DeformatterAlgorithm(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeformatterAlgorithm", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateDeformatter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDeformatter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateFormatter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFormatter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateDigest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDigest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_SignatureDescription) == 0x30, "sizeof(System_Security_Cryptography_SignatureDescription)");
+static_assert(offsetof(System_Security_Cryptography_SignatureDescription, _strKey) == 0x10, "System_Security_Cryptography_SignatureDescription._strKey");
+static_assert(offsetof(System_Security_Cryptography_SignatureDescription, _strDigest) == 0x18, "System_Security_Cryptography_SignatureDescription._strDigest");
+static_assert(offsetof(System_Security_Cryptography_SignatureDescription, _strFormatter) == 0x20, "System_Security_Cryptography_SignatureDescription._strFormatter");
+static_assert(offsetof(System_Security_Cryptography_SignatureDescription, _strDeformatter) == 0x28, "System_Security_Cryptography_SignatureDescription._strDeformatter");
 
 }  // namespace pha::game

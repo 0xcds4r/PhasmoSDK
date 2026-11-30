@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,12 @@ using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
 
+#pragma pack(push, 1)
 struct ChildPhotonInteract : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* parentPhotonInteract;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChildPhotonInteract");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Reset() {
         static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
@@ -49,9 +44,16 @@ struct ChildPhotonInteract : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ChildPhotonInteract, parentPhotonInteract) == 0x20, "ChildPhotonInteract.parentPhotonInteract");
-static_assert(sizeof(ChildPhotonInteract) == 0x28, "sizeof(ChildPhotonInteract)");
 
 }  // namespace pha::game

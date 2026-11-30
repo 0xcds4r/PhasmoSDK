@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_BoolParameter;
-struct UnityEngine_Rendering_ClampedFloatParameter;
-struct UnityEngine_Rendering_Universal_HDRACESPresetParameter;
-struct UnityEngine_Rendering_Universal_NeutralRangeReductionModeParameter;
-struct UnityEngine_Rendering_Universal_TonemappingModeParameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_Tonemapping : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_Universal_TonemappingModeParameter* mode;  // 0x38
-    ::pha::game::UnityEngine_Rendering_Universal_NeutralRangeReductionModeParameter* neutralHDRRangeReductionMode;  // 0x40
-    ::pha::game::UnityEngine_Rendering_Universal_HDRACESPresetParameter* acesPreset;  // 0x48
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* hueShiftAmount;  // 0x50
-    ::pha::game::UnityEngine_Rendering_BoolParameter* detectPaperWhite;  // 0x58
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* paperWhite;  // 0x60
-    ::pha::game::UnityEngine_Rendering_BoolParameter* detectBrightnessLimits;  // 0x68
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* minNits;  // 0x70
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* maxNits;  // 0x78
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Tonemapping : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* mode;  // 0x38
+    Il2CppObject* neutralHDRRangeReductionMode;  // 0x40
+    Il2CppObject* acesPreset;  // 0x48
+    Il2CppObject* hueShiftAmount;  // 0x50
+    Il2CppObject* detectPaperWhite;  // 0x58
+    Il2CppObject* paperWhite;  // 0x60
+    Il2CppObject* detectBrightnessLimits;  // 0x68
+    Il2CppObject* minNits;  // 0x70
+    Il2CppObject* maxNits;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Tonemapping");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Tonemapping) == 0x80, "sizeof(UnityEngine_Rendering_Universal_Tonemapping)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Tonemapping, mode) == 0x38, "UnityEngine_Rendering_Universal_Tonemapping.mode");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Tonemapping, neutralHDRRangeReductionMode) == 0x40, "UnityEngine_Rendering_Universal_Tonemapping.neutralHDRRangeReductionMode");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Tonemapping, acesPreset) == 0x48, "UnityEngine_Rendering_Universal_Tonemapping.acesPreset");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Tonemapping, hueShiftAmount) == 0x50, "UnityEngine_Rendering_Universal_Tonemapping.hueShiftAmount");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Tonemapping, detectPaperWhite) == 0x58, "UnityEngine_Rendering_Universal_Tonemapping.detectPaperWhite");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Tonemapping, paperWhite) == 0x60, "UnityEngine_Rendering_Universal_Tonemapping.paperWhite");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Tonemapping, detectBrightnessLimits) == 0x68, "UnityEngine_Rendering_Universal_Tonemapping.detectBrightnessLimits");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Tonemapping, minNits) == 0x70, "UnityEngine_Rendering_Universal_Tonemapping.minNits");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Tonemapping, maxNits) == 0x78, "UnityEngine_Rendering_Universal_Tonemapping.maxNits");
 
 }  // namespace pha::game

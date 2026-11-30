@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Collections_DictionaryEntry : ::pha::il2cpp::Il2CppObject {
-    Il2CppObject* _key;  // 0x10
-    Il2CppObject* _value;  // 0x18
+#pragma pack(push, 1)
+struct System_Collections_DictionaryEntry {
+    Il2CppObject* _key;  // 0x0
+    Il2CppObject* _value;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Collections.DictionaryEntry");
+        return klass;
+    }
+    Il2CppObject* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Collections_DictionaryEntry) == 0x20, "sizeof(System_Collections_DictionaryEntry)");
+static_assert(offsetof(System_Collections_DictionaryEntry, _key) == 0x0, "System_Collections_DictionaryEntry._key");
+static_assert(offsetof(System_Collections_DictionaryEntry, _value) == 0x8, "System_Collections_DictionaryEntry._value");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-struct System_Xml_Serialization_XmlAttributes;
-
-struct alignas(8) System_Xml_Serialization_XmlReflectionMember : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlReflectionMember : ::pha::il2cpp::Il2CppObject {
     bool isReturnValue;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::il2cpp::Il2CppString* memberName;  // 0x18
-    ::pha::game::System_Type* memberType;  // 0x20
-    ::pha::game::System_Xml_Serialization_XmlAttributes* xmlAttributes;  // 0x28
-    ::pha::game::System_Type* declaringType;  // 0x30
+    Il2CppString* memberName;  // 0x18
+    Il2CppObject* memberType;  // 0x20
+    Il2CppObject* xmlAttributes;  // 0x28
+    Il2CppObject* declaringType;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlReflectionMember");
+        return klass;
+    }
+    bool get_IsReturnValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReturnValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_MemberName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemberName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_MemberType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemberType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlAttributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlAttributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DeclaringType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeclaringType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DeclaringType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeclaringType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlReflectionMember) == 0x38, "sizeof(System_Xml_Serialization_XmlReflectionMember)");
+static_assert(offsetof(System_Xml_Serialization_XmlReflectionMember, isReturnValue) == 0x10, "System_Xml_Serialization_XmlReflectionMember.isReturnValue");
+static_assert(offsetof(System_Xml_Serialization_XmlReflectionMember, memberName) == 0x18, "System_Xml_Serialization_XmlReflectionMember.memberName");
+static_assert(offsetof(System_Xml_Serialization_XmlReflectionMember, memberType) == 0x20, "System_Xml_Serialization_XmlReflectionMember.memberType");
+static_assert(offsetof(System_Xml_Serialization_XmlReflectionMember, xmlAttributes) == 0x28, "System_Xml_Serialization_XmlReflectionMember.xmlAttributes");
+static_assert(offsetof(System_Xml_Serialization_XmlReflectionMember, declaringType) == 0x30, "System_Xml_Serialization_XmlReflectionMember.declaringType");
 
 }  // namespace pha::game

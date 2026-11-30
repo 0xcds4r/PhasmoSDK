@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,64 +30,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Noise;
+struct NetworkedStamina;
 struct Player;
-struct PlayerStamina;
-struct UnityEngine_AudioClip;
-struct UnityEngine_InputSystem_InputActionReference;
+struct PlayerNoise;
 
+#pragma pack(push, 1)
 struct FootstepController : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::Player* player;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* carpetAudioClips;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runCarpetAudioClips;  // 0x38
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* concreteAudioClips;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runConcreteAudioClips;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* woodAudioClips;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runWoodAudioClips;  // 0x58
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* stairsAudioClips;  // 0x60
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* oldwoodAudioClips;  // 0x68
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runOldWoodAudioClips;  // 0x70
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* grassAudioClips;  // 0x78
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runGrassAudioClips;  // 0x80
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* snowAudioClips;  // 0x88
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runSnowAudioClips;  // 0x90
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* truckAudioClips;  // 0x98
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runTruckAudioClips;  // 0xa0
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* wetAudioClips;  // 0xa8
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runWetAudioClips;  // 0xb0
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* glassAudioClips;  // 0xb8
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runGlassAudioClips;  // 0xc0
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* metalAudioClips;  // 0xc8
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runMetalAudioClips;  // 0xd0
-    ::pha::game::Noise* noise;  // 0xd8
-    float walkTimer;  // 0xe0
-    ::pha::unity::LayerMask mask;  // 0xe4
-    ::pha::unity::Vector3 lastFootstepPos;  // 0xe8
-    uint8_t _pad_0xf4[0x4];
-    ::pha::game::PlayerStamina* playerStamina;  // 0xf8
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* controllerMoveLeft;  // 0x100
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* controllerMoveRight;  // 0x108
-    float speed;  // 0x110
+    int32_t field_30;  // 0x30
+    int32_t field_34;  // 0x34
+    int32_t field_38;  // 0x38
+    int32_t field_3c;  // 0x3c
+    int32_t field_40;  // 0x40
+    int32_t field_44;  // 0x44
+    int32_t field_48;  // 0x48
+    int32_t field_4c;  // 0x4c
+    int32_t field_50;  // 0x50
+    int32_t field_54;  // 0x54
+    int32_t field_58;  // 0x58
+    int32_t field_5c;  // 0x5c
+    int32_t field_60;  // 0x60
+    int32_t field_64;  // 0x64
+    int32_t field_68;  // 0x68
+    int32_t field_6c;  // 0x6c
+    int32_t field_70;  // 0x70
+    int32_t field_74;  // 0x74
+    int32_t field_78;  // 0x78
+    int32_t field_7c;  // 0x7c
+    int32_t field_80;  // 0x80
+    int32_t field_84;  // 0x84
+    int32_t field_88;  // 0x88
+    int32_t field_8c;  // 0x8c
+    int32_t field_90;  // 0x90
+    int32_t field_94;  // 0x94
+    int32_t field_98;  // 0x98
+    uint8_t _pad_0x9c[0x4];
+    Il2CppObject* carpetAudioClips;  // 0xa0
+    Il2CppObject* runCarpetAudioClips;  // 0xa8
+    Il2CppObject* concreteAudioClips;  // 0xb0
+    Il2CppObject* runConcreteAudioClips;  // 0xb8
+    Il2CppObject* woodAudioClips;  // 0xc0
+    Il2CppObject* runWoodAudioClips;  // 0xc8
+    Il2CppObject* stairsAudioClips;  // 0xd0
+    Il2CppObject* oldwoodAudioClips;  // 0xd8
+    Il2CppObject* runOldWoodAudioClips;  // 0xe0
+    Il2CppObject* grassAudioClips;  // 0xe8
+    Il2CppObject* runGrassAudioClips;  // 0xf0
+    Il2CppObject* snowAudioClips;  // 0xf8
+    Il2CppObject* runSnowAudioClips;  // 0x100
+    Il2CppObject* truckAudioClips;  // 0x108
+    Il2CppObject* runTruckAudioClips;  // 0x110
+    Il2CppObject* wetAudioClips;  // 0x118
+    Il2CppObject* runWetAudioClips;  // 0x120
+    Il2CppObject* glassAudioClips;  // 0x128
+    Il2CppObject* runGlassAudioClips;  // 0x130
+    Il2CppObject* metalAudioClips;  // 0x138
+    Il2CppObject* runMetalAudioClips;  // 0x140
+    Il2CppObject* gravelAudioClips;  // 0x148
+    Il2CppObject* runGravelAudioClips;  // 0x150
+    Il2CppObject* vinylAudioClips;  // 0x158
+    Il2CppObject* runVinylAudioClips;  // 0x160
+    Il2CppObject* heavyconcreteAudioClips;  // 0x168
+    Il2CppObject* runHeavyconcreteAudioClips;  // 0x170
+    ::pha::game::PlayerNoise* noise;  // 0x178
+    float walkTimer;  // 0x180
+    Il2CppObject* mask;  // 0x184
+    Il2CppObject* lastFootstepPos() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x188, sizeof(value)); return value; }
+    uint8_t _pad_0x18c[0xc];
+    ::pha::game::NetworkedStamina* playerStamina;  // 0x198
+    float speed;  // 0x1a0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("FootstepController");
         return klass;
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -99,20 +117,6 @@ struct FootstepController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void GetMovementSpeed(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetMovementSpeed", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void StopMoving() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopMoving", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void AttemptPlaySound() {
         static const il2cpp::Method method = StaticClass().GetMethod("AttemptPlaySound", 0);
         if (!method) {
@@ -120,39 +124,69 @@ struct FootstepController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x114[0x4];
+    uint8_t _tail_0x1a4[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(FootstepController, player) == 0x28, "FootstepController.player");
-static_assert(offsetof(FootstepController, carpetAudioClips) == 0x30, "FootstepController.carpetAudioClips");
-static_assert(offsetof(FootstepController, runCarpetAudioClips) == 0x38, "FootstepController.runCarpetAudioClips");
-static_assert(offsetof(FootstepController, concreteAudioClips) == 0x40, "FootstepController.concreteAudioClips");
-static_assert(offsetof(FootstepController, runConcreteAudioClips) == 0x48, "FootstepController.runConcreteAudioClips");
-static_assert(offsetof(FootstepController, woodAudioClips) == 0x50, "FootstepController.woodAudioClips");
-static_assert(offsetof(FootstepController, runWoodAudioClips) == 0x58, "FootstepController.runWoodAudioClips");
-static_assert(offsetof(FootstepController, stairsAudioClips) == 0x60, "FootstepController.stairsAudioClips");
-static_assert(offsetof(FootstepController, oldwoodAudioClips) == 0x68, "FootstepController.oldwoodAudioClips");
-static_assert(offsetof(FootstepController, runOldWoodAudioClips) == 0x70, "FootstepController.runOldWoodAudioClips");
-static_assert(offsetof(FootstepController, grassAudioClips) == 0x78, "FootstepController.grassAudioClips");
-static_assert(offsetof(FootstepController, runGrassAudioClips) == 0x80, "FootstepController.runGrassAudioClips");
-static_assert(offsetof(FootstepController, snowAudioClips) == 0x88, "FootstepController.snowAudioClips");
-static_assert(offsetof(FootstepController, runSnowAudioClips) == 0x90, "FootstepController.runSnowAudioClips");
-static_assert(offsetof(FootstepController, truckAudioClips) == 0x98, "FootstepController.truckAudioClips");
-static_assert(offsetof(FootstepController, runTruckAudioClips) == 0xa0, "FootstepController.runTruckAudioClips");
-static_assert(offsetof(FootstepController, wetAudioClips) == 0xa8, "FootstepController.wetAudioClips");
-static_assert(offsetof(FootstepController, runWetAudioClips) == 0xb0, "FootstepController.runWetAudioClips");
-static_assert(offsetof(FootstepController, glassAudioClips) == 0xb8, "FootstepController.glassAudioClips");
-static_assert(offsetof(FootstepController, runGlassAudioClips) == 0xc0, "FootstepController.runGlassAudioClips");
-static_assert(offsetof(FootstepController, metalAudioClips) == 0xc8, "FootstepController.metalAudioClips");
-static_assert(offsetof(FootstepController, runMetalAudioClips) == 0xd0, "FootstepController.runMetalAudioClips");
-static_assert(offsetof(FootstepController, noise) == 0xd8, "FootstepController.noise");
-static_assert(offsetof(FootstepController, walkTimer) == 0xe0, "FootstepController.walkTimer");
-static_assert(offsetof(FootstepController, mask) == 0xe4, "FootstepController.mask");
-static_assert(offsetof(FootstepController, lastFootstepPos) == 0xe8, "FootstepController.lastFootstepPos");
-static_assert(offsetof(FootstepController, playerStamina) == 0xf8, "FootstepController.playerStamina");
-static_assert(offsetof(FootstepController, controllerMoveLeft) == 0x100, "FootstepController.controllerMoveLeft");
-static_assert(offsetof(FootstepController, controllerMoveRight) == 0x108, "FootstepController.controllerMoveRight");
-static_assert(offsetof(FootstepController, speed) == 0x110, "FootstepController.speed");
-static_assert(sizeof(FootstepController) == 0x118, "sizeof(FootstepController)");
+static_assert(offsetof(FootstepController, field_30) == 0x30, "FootstepController.field_30");
+static_assert(offsetof(FootstepController, field_34) == 0x34, "FootstepController.field_34");
+static_assert(offsetof(FootstepController, field_38) == 0x38, "FootstepController.field_38");
+static_assert(offsetof(FootstepController, field_3c) == 0x3c, "FootstepController.field_3c");
+static_assert(offsetof(FootstepController, field_40) == 0x40, "FootstepController.field_40");
+static_assert(offsetof(FootstepController, field_44) == 0x44, "FootstepController.field_44");
+static_assert(offsetof(FootstepController, field_48) == 0x48, "FootstepController.field_48");
+static_assert(offsetof(FootstepController, field_4c) == 0x4c, "FootstepController.field_4c");
+static_assert(offsetof(FootstepController, field_50) == 0x50, "FootstepController.field_50");
+static_assert(offsetof(FootstepController, field_54) == 0x54, "FootstepController.field_54");
+static_assert(offsetof(FootstepController, field_58) == 0x58, "FootstepController.field_58");
+static_assert(offsetof(FootstepController, field_5c) == 0x5c, "FootstepController.field_5c");
+static_assert(offsetof(FootstepController, field_60) == 0x60, "FootstepController.field_60");
+static_assert(offsetof(FootstepController, field_64) == 0x64, "FootstepController.field_64");
+static_assert(offsetof(FootstepController, field_68) == 0x68, "FootstepController.field_68");
+static_assert(offsetof(FootstepController, field_6c) == 0x6c, "FootstepController.field_6c");
+static_assert(offsetof(FootstepController, field_70) == 0x70, "FootstepController.field_70");
+static_assert(offsetof(FootstepController, field_74) == 0x74, "FootstepController.field_74");
+static_assert(offsetof(FootstepController, field_78) == 0x78, "FootstepController.field_78");
+static_assert(offsetof(FootstepController, field_7c) == 0x7c, "FootstepController.field_7c");
+static_assert(offsetof(FootstepController, field_80) == 0x80, "FootstepController.field_80");
+static_assert(offsetof(FootstepController, field_84) == 0x84, "FootstepController.field_84");
+static_assert(offsetof(FootstepController, field_88) == 0x88, "FootstepController.field_88");
+static_assert(offsetof(FootstepController, field_8c) == 0x8c, "FootstepController.field_8c");
+static_assert(offsetof(FootstepController, field_90) == 0x90, "FootstepController.field_90");
+static_assert(offsetof(FootstepController, field_94) == 0x94, "FootstepController.field_94");
+static_assert(offsetof(FootstepController, field_98) == 0x98, "FootstepController.field_98");
+static_assert(offsetof(FootstepController, carpetAudioClips) == 0xa0, "FootstepController.carpetAudioClips");
+static_assert(offsetof(FootstepController, runCarpetAudioClips) == 0xa8, "FootstepController.runCarpetAudioClips");
+static_assert(offsetof(FootstepController, concreteAudioClips) == 0xb0, "FootstepController.concreteAudioClips");
+static_assert(offsetof(FootstepController, runConcreteAudioClips) == 0xb8, "FootstepController.runConcreteAudioClips");
+static_assert(offsetof(FootstepController, woodAudioClips) == 0xc0, "FootstepController.woodAudioClips");
+static_assert(offsetof(FootstepController, runWoodAudioClips) == 0xc8, "FootstepController.runWoodAudioClips");
+static_assert(offsetof(FootstepController, stairsAudioClips) == 0xd0, "FootstepController.stairsAudioClips");
+static_assert(offsetof(FootstepController, oldwoodAudioClips) == 0xd8, "FootstepController.oldwoodAudioClips");
+static_assert(offsetof(FootstepController, runOldWoodAudioClips) == 0xe0, "FootstepController.runOldWoodAudioClips");
+static_assert(offsetof(FootstepController, grassAudioClips) == 0xe8, "FootstepController.grassAudioClips");
+static_assert(offsetof(FootstepController, runGrassAudioClips) == 0xf0, "FootstepController.runGrassAudioClips");
+static_assert(offsetof(FootstepController, snowAudioClips) == 0xf8, "FootstepController.snowAudioClips");
+static_assert(offsetof(FootstepController, runSnowAudioClips) == 0x100, "FootstepController.runSnowAudioClips");
+static_assert(offsetof(FootstepController, truckAudioClips) == 0x108, "FootstepController.truckAudioClips");
+static_assert(offsetof(FootstepController, runTruckAudioClips) == 0x110, "FootstepController.runTruckAudioClips");
+static_assert(offsetof(FootstepController, wetAudioClips) == 0x118, "FootstepController.wetAudioClips");
+static_assert(offsetof(FootstepController, runWetAudioClips) == 0x120, "FootstepController.runWetAudioClips");
+static_assert(offsetof(FootstepController, glassAudioClips) == 0x128, "FootstepController.glassAudioClips");
+static_assert(offsetof(FootstepController, runGlassAudioClips) == 0x130, "FootstepController.runGlassAudioClips");
+static_assert(offsetof(FootstepController, metalAudioClips) == 0x138, "FootstepController.metalAudioClips");
+static_assert(offsetof(FootstepController, runMetalAudioClips) == 0x140, "FootstepController.runMetalAudioClips");
+static_assert(offsetof(FootstepController, gravelAudioClips) == 0x148, "FootstepController.gravelAudioClips");
+static_assert(offsetof(FootstepController, runGravelAudioClips) == 0x150, "FootstepController.runGravelAudioClips");
+static_assert(offsetof(FootstepController, vinylAudioClips) == 0x158, "FootstepController.vinylAudioClips");
+static_assert(offsetof(FootstepController, runVinylAudioClips) == 0x160, "FootstepController.runVinylAudioClips");
+static_assert(offsetof(FootstepController, heavyconcreteAudioClips) == 0x168, "FootstepController.heavyconcreteAudioClips");
+static_assert(offsetof(FootstepController, runHeavyconcreteAudioClips) == 0x170, "FootstepController.runHeavyconcreteAudioClips");
+static_assert(offsetof(FootstepController, noise) == 0x178, "FootstepController.noise");
+static_assert(offsetof(FootstepController, walkTimer) == 0x180, "FootstepController.walkTimer");
+static_assert(offsetof(FootstepController, mask) == 0x184, "FootstepController.mask");
+static_assert(offsetof(FootstepController, playerStamina) == 0x198, "FootstepController.playerStamina");
+static_assert(offsetof(FootstepController, speed) == 0x1a0, "FootstepController.speed");
 
 }  // namespace pha::game

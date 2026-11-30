@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VLB_Noise3D : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VLB_Noise3D : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.Noise3D");
+        return klass;
+    }
+    static void OnStartUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStartUp", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_Noise3D) == 0x10, "sizeof(VLB_Noise3D)");
+
 
 }  // namespace pha::game

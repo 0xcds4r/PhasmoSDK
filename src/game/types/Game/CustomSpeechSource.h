@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,6 +30,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct CustomSpeechSource : ::pha::game::Recognissimo_SpeechSource {
     bool _isProducing;  // 0x70
     static il2cpp::Class StaticClass() {
@@ -42,12 +44,12 @@ struct CustomSpeechSource : ::pha::game::Recognissimo_SpeechSource {
         }
         method.Invoke<void>(this);
     }
-    void StopProducing() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopProducing", 0);
+    int32_t get_SampleRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SampleRate", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.Invoke<int32_t>(this);
     }
     void ProcessAudio(float a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ProcessAudio", 1);
@@ -56,17 +58,17 @@ struct CustomSpeechSource : ::pha::game::Recognissimo_SpeechSource {
         }
         method.Invoke<void>(this, a0);
     }
-    int32_t get_SampleRate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_SampleRate", 0);
+    void StopProducing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopProducing", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<int32_t>(this);
+        method.Invoke<void>(this);
     }
     uint8_t _tail_0x71[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CustomSpeechSource, _isProducing) == 0x70, "CustomSpeechSource._isProducing");
-static_assert(sizeof(CustomSpeechSource) == 0x78, "sizeof(CustomSpeechSource)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Mody_ModyEvent;
-
+#pragma pack(push, 1)
 struct Doozy_Runtime_UIManager_UISelectableState {
-    int32_t StateType;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::Doozy_Runtime_Mody_ModyEvent* StateEvent;  // 0x8
+    Il2CppObject* StateType;  // 0x0
+    Il2CppObject* StateEvent;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.UISelectableState");
+        return klass;
+    }
+    ::pha::game::u__d1d__d2f__d32__d30__d25__d36__d26__d1d__d22_ get_stateType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d2f__d32__d30__d25__d36__d26__d1d__d22_>(this);
+    }
+    Il2CppObject* get_stateEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_UISelectableState) == 0x10, "sizeof(Doozy_Runtime_UIManager_UISelectableState)");
+static_assert(offsetof(Doozy_Runtime_UIManager_UISelectableState, StateType) == 0x0, "Doozy_Runtime_UIManager_UISelectableState.StateType");
+static_assert(offsetof(Doozy_Runtime_UIManager_UISelectableState, StateEvent) == 0x8, "Doozy_Runtime_UIManager_UISelectableState.StateEvent");
 
 }  // namespace pha::game

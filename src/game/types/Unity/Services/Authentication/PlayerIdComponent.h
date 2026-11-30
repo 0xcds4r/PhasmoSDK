@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_string_;
-struct Unity_Services_Authentication_IAuthenticationCache;
-
-struct alignas(8) Unity_Services_Authentication_PlayerIdComponent : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_PlayerId;  // 0x10
-    ::pha::game::System_Action_string_* PlayerIdChanged;  // 0x18
-    ::pha::game::Unity_Services_Authentication_IAuthenticationCache* m_Cache;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerIdComponent : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_PlayerId;  // 0x10
+    Il2CppObject* PlayerIdChanged;  // 0x18
+    Il2CppObject* m_Cache;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerIdComponent");
+        return klass;
+    }
+    void add_PlayerIdChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PlayerIdChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_PlayerIdChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PlayerIdChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_PlayerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_PlayerId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PlayerId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetPlayerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetPlayerId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerIdComponent) == 0x28, "sizeof(Unity_Services_Authentication_PlayerIdComponent)");
+static_assert(offsetof(Unity_Services_Authentication_PlayerIdComponent, m_PlayerId) == 0x10, "Unity_Services_Authentication_PlayerIdComponent.m_PlayerId");
+static_assert(offsetof(Unity_Services_Authentication_PlayerIdComponent, PlayerIdChanged) == 0x18, "Unity_Services_Authentication_PlayerIdComponent.PlayerIdChanged");
+static_assert(offsetof(Unity_Services_Authentication_PlayerIdComponent, m_Cache) == 0x20, "Unity_Services_Authentication_PlayerIdComponent.m_Cache");
 
 }  // namespace pha::game

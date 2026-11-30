@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/LIV/SDK/Unity/SDKQuaternion.h"
-#include "game/types/LIV/SDK/Unity/SDKVector3.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,24 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) LIV_SDK_Unity_SDKControllerState : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::LIV_SDK_Unity_SDKVector3 hmdposition;  // 0x10
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::LIV_SDK_Unity_SDKQuaternion hmdrotation;  // 0x20
-    ::pha::game::LIV_SDK_Unity_SDKVector3 calibrationcameraposition;  // 0x30
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::LIV_SDK_Unity_SDKQuaternion calibrationcamerarotation;  // 0x40
-    ::pha::game::LIV_SDK_Unity_SDKVector3 cameraposition;  // 0x50
+#pragma pack(push, 1)
+struct LIV_SDK_Unity_SDKControllerState {
+    Il2CppObject* hmdposition;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* hmdrotation;  // 0xc
+    uint8_t _pad_0x14[0x8];
+    Il2CppObject* calibrationcameraposition;  // 0x1c
+    uint8_t _pad_0x24[0x4];
+    Il2CppObject* calibrationcamerarotation;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* cameraposition;  // 0x38
+    uint8_t _pad_0x40[0x4];
+    Il2CppObject* camerarotation;  // 0x44
+    uint8_t _pad_0x4c[0x8];
+    Il2CppObject* leftposition;  // 0x54
     uint8_t _pad_0x5c[0x4];
-    ::pha::game::LIV_SDK_Unity_SDKQuaternion camerarotation;  // 0x60
-    ::pha::game::LIV_SDK_Unity_SDKVector3 leftposition;  // 0x70
-    uint8_t _pad_0x7c[0x4];
-    ::pha::game::LIV_SDK_Unity_SDKQuaternion leftrotation;  // 0x80
-    ::pha::game::LIV_SDK_Unity_SDKVector3 rightposition;  // 0x90
-    uint8_t _pad_0x9c[0x4];
-    ::pha::game::LIV_SDK_Unity_SDKQuaternion rightrotation;  // 0xa0
+    Il2CppObject* leftrotation;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    Il2CppObject* rightposition;  // 0x70
+    uint8_t _pad_0x78[0x4];
+    Il2CppObject* rightrotation;  // 0x7c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKControllerState");
+        return klass;
+    }
+    static Il2CppObject* get_empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x84[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKControllerState) == 0xb0, "sizeof(LIV_SDK_Unity_SDKControllerState)");
+static_assert(offsetof(LIV_SDK_Unity_SDKControllerState, hmdposition) == 0x0, "LIV_SDK_Unity_SDKControllerState.hmdposition");
+static_assert(offsetof(LIV_SDK_Unity_SDKControllerState, hmdrotation) == 0xc, "LIV_SDK_Unity_SDKControllerState.hmdrotation");
+static_assert(offsetof(LIV_SDK_Unity_SDKControllerState, calibrationcameraposition) == 0x1c, "LIV_SDK_Unity_SDKControllerState.calibrationcameraposition");
+static_assert(offsetof(LIV_SDK_Unity_SDKControllerState, calibrationcamerarotation) == 0x28, "LIV_SDK_Unity_SDKControllerState.calibrationcamerarotation");
+static_assert(offsetof(LIV_SDK_Unity_SDKControllerState, cameraposition) == 0x38, "LIV_SDK_Unity_SDKControllerState.cameraposition");
+static_assert(offsetof(LIV_SDK_Unity_SDKControllerState, camerarotation) == 0x44, "LIV_SDK_Unity_SDKControllerState.camerarotation");
+static_assert(offsetof(LIV_SDK_Unity_SDKControllerState, leftposition) == 0x54, "LIV_SDK_Unity_SDKControllerState.leftposition");
+static_assert(offsetof(LIV_SDK_Unity_SDKControllerState, leftrotation) == 0x60, "LIV_SDK_Unity_SDKControllerState.leftrotation");
+static_assert(offsetof(LIV_SDK_Unity_SDKControllerState, rightposition) == 0x70, "LIV_SDK_Unity_SDKControllerState.rightposition");
+static_assert(offsetof(LIV_SDK_Unity_SDKControllerState, rightrotation) == 0x7c, "LIV_SDK_Unity_SDKControllerState.rightrotation");
 
 }  // namespace pha::game

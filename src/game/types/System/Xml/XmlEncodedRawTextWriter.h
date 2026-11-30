@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Xml/XmlCharType.h"
 #include "game/types/System/Xml/XmlRawWriter.h"
 
 namespace pha::game {
@@ -30,19 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
-struct System_IO_TextWriter;
-struct System_Text_Encoder;
-struct System_Text_Encoding;
-struct System_Xml_CharEntityEncoderFallback;
+struct Stream;
 
-struct alignas(8) System_Xml_XmlEncodedRawTextWriter : ::pha::game::System_Xml_XmlRawWriter {
+#pragma pack(push, 1)
+struct System_Xml_XmlEncodedRawTextWriter : ::pha::game::System_Xml_XmlRawWriter {
     bool useAsync;  // 0x28
     uint8_t _pad_0x29[0x7];
-    Il2CppArray<uint8_t>* bufBytes;  // 0x30
-    ::pha::game::System_IO_Stream* stream;  // 0x38
-    ::pha::game::System_Text_Encoding* encoding;  // 0x40
-    ::pha::game::System_Xml_XmlCharType xmlCharType;  // 0x48
+    uint8_t bufBytes;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    ::pha::game::Stream* stream;  // 0x38
+    Il2CppObject* encoding;  // 0x40
+    Il2CppObject* xmlCharType;  // 0x48
     int32_t bufPos;  // 0x50
     int32_t textPos;  // 0x54
     int32_t contentPos;  // 0x58
@@ -54,29 +52,336 @@ struct alignas(8) System_Xml_XmlEncodedRawTextWriter : ::pha::game::System_Xml_X
     bool inAttributeValue;  // 0x6a
     uint8_t _pad_0x6b[0x1];
     int32_t bufBytesUsed;  // 0x6c
-    Il2CppArray<char16_t>* bufChars;  // 0x70
-    ::pha::game::System_Text_Encoder* encoder;  // 0x78
-    ::pha::game::System_IO_TextWriter* writer;  // 0x80
+    char16_t bufChars;  // 0x70
+    uint8_t _pad_0x72[0x6];
+    Il2CppObject* encoder;  // 0x78
+    Il2CppObject* writer;  // 0x80
     bool trackTextContent;  // 0x88
     bool inTextContent;  // 0x89
     uint8_t _pad_0x8a[0x2];
     int32_t lastMarkPos;  // 0x8c
-    Il2CppArray<int32_t>* textContentMarks;  // 0x90
-    ::pha::game::System_Xml_CharEntityEncoderFallback* charEntityFallback;  // 0x98
-    int32_t newLineHandling;  // 0xa0
-    bool closeOutput;  // 0xa4
-    bool omitXmlDeclaration;  // 0xa5
-    uint8_t _pad_0xa6[0x2];
-    ::pha::il2cpp::Il2CppString* newLineChars;  // 0xa8
+    int32_t textContentMarks;  // 0x90
+    uint8_t _pad_0x94[0x4];
+    Il2CppObject* charEntityFallback;  // 0x98
+    Il2CppObject* newLineHandling;  // 0xa0
+    bool closeOutput() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa4, sizeof(value)); return value; }
+    bool omitXmlDeclaration() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa5, sizeof(value)); return value; }
+    Il2CppString* newLineChars;  // 0xa8
     bool checkCharacters;  // 0xb0
     uint8_t _pad_0xb1[0x3];
-    int32_t standalone;  // 0xb4
-    int32_t outputMethod;  // 0xb8
+    Il2CppObject* standalone;  // 0xb4
+    Il2CppObject* outputMethod() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xb8, sizeof(value)); return value; }
     bool autoXmlDeclaration;  // 0xbc
     bool mergeCDataSections;  // 0xbd
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlEncodedRawTextWriter");
+        return klass;
+    }
+    void WriteXmlDeclaration(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteXmlDeclaration", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteDocType(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDocType", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteStartElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartElement", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void StartElementContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartElementContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteEndElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndElement", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteFullEndElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFullEndElement", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteStartAttribute(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartAttribute", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteEndAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndAttribute", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteNamespaceDeclaration(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteNamespaceDeclaration", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_SupportsNamespaceDeclarationInChunks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SupportsNamespaceDeclarationInChunks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void WriteStartNamespaceDeclaration(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartNamespaceDeclaration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteEndNamespaceDeclaration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndNamespaceDeclaration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteCData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteComment(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteComment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteProcessingInstruction(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteProcessingInstruction", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteEntityRef(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEntityRef", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteCharEntity(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCharEntity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteWhitespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteWhitespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteSurrogateCharEntity(char16_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSurrogateCharEntity", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteChars(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteChars", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteRaw(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRaw", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteRaw(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRaw", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FlushBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EncodeChars(int32_t a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EncodeChars", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void FlushEncoder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushEncoder", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteAttributeTextBlock(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAttributeTextBlock", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteElementTextBlock(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteElementTextBlock", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RawText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RawText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RawText(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RawText", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteRawWithCharChecking(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRawWithCharChecking", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteCommentOrPi(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCommentOrPi", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void WriteCDataSection(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCDataSection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EncodeChar(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EncodeChar", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ChangeTextContentMark(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeTextContentMark", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GrowTextContentMarks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrowTextContentMarks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateContentChars(Il2CppString* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateContentChars", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
     uint8_t _tail_0xbe[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlEncodedRawTextWriter) == 0xc0, "sizeof(System_Xml_XmlEncodedRawTextWriter)");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, useAsync) == 0x28, "System_Xml_XmlEncodedRawTextWriter.useAsync");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, bufBytes) == 0x30, "System_Xml_XmlEncodedRawTextWriter.bufBytes");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, stream) == 0x38, "System_Xml_XmlEncodedRawTextWriter.stream");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, encoding) == 0x40, "System_Xml_XmlEncodedRawTextWriter.encoding");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, xmlCharType) == 0x48, "System_Xml_XmlEncodedRawTextWriter.xmlCharType");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, bufPos) == 0x50, "System_Xml_XmlEncodedRawTextWriter.bufPos");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, textPos) == 0x54, "System_Xml_XmlEncodedRawTextWriter.textPos");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, contentPos) == 0x58, "System_Xml_XmlEncodedRawTextWriter.contentPos");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, cdataPos) == 0x5c, "System_Xml_XmlEncodedRawTextWriter.cdataPos");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, attrEndPos) == 0x60, "System_Xml_XmlEncodedRawTextWriter.attrEndPos");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, bufLen) == 0x64, "System_Xml_XmlEncodedRawTextWriter.bufLen");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, writeToNull) == 0x68, "System_Xml_XmlEncodedRawTextWriter.writeToNull");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, hadDoubleBracket) == 0x69, "System_Xml_XmlEncodedRawTextWriter.hadDoubleBracket");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, inAttributeValue) == 0x6a, "System_Xml_XmlEncodedRawTextWriter.inAttributeValue");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, bufBytesUsed) == 0x6c, "System_Xml_XmlEncodedRawTextWriter.bufBytesUsed");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, bufChars) == 0x70, "System_Xml_XmlEncodedRawTextWriter.bufChars");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, encoder) == 0x78, "System_Xml_XmlEncodedRawTextWriter.encoder");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, writer) == 0x80, "System_Xml_XmlEncodedRawTextWriter.writer");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, trackTextContent) == 0x88, "System_Xml_XmlEncodedRawTextWriter.trackTextContent");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, inTextContent) == 0x89, "System_Xml_XmlEncodedRawTextWriter.inTextContent");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, lastMarkPos) == 0x8c, "System_Xml_XmlEncodedRawTextWriter.lastMarkPos");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, textContentMarks) == 0x90, "System_Xml_XmlEncodedRawTextWriter.textContentMarks");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, charEntityFallback) == 0x98, "System_Xml_XmlEncodedRawTextWriter.charEntityFallback");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, newLineHandling) == 0xa0, "System_Xml_XmlEncodedRawTextWriter.newLineHandling");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, newLineChars) == 0xa8, "System_Xml_XmlEncodedRawTextWriter.newLineChars");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, checkCharacters) == 0xb0, "System_Xml_XmlEncodedRawTextWriter.checkCharacters");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, standalone) == 0xb4, "System_Xml_XmlEncodedRawTextWriter.standalone");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, autoXmlDeclaration) == 0xbc, "System_Xml_XmlEncodedRawTextWriter.autoXmlDeclaration");
+static_assert(offsetof(System_Xml_XmlEncodedRawTextWriter, mergeCDataSections) == 0xbd, "System_Xml_XmlEncodedRawTextWriter.mergeCDataSections");
 
 }  // namespace pha::game

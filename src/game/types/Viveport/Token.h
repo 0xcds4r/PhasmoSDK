@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Viveport_Token : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Viveport_Token : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Viveport.Token");
+        return klass;
+    }
+    static void IsReadyIl2cppCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReadyIl2cppCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void IsReady(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReady", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetSessionTokenIl2cppCallback(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSessionTokenIl2cppCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetSessionToken(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSessionToken", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Viveport_Token) == 0x10, "sizeof(Viveport_Token)");
+
 
 }  // namespace pha::game

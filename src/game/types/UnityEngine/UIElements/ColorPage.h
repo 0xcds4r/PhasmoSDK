@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/MeshBuilderNative/NativeColorPage.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,12 +30,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_ColorPage {
     bool isValid;  // 0x0
     uint8_t _pad_0x1[0x3];
-    ::pha::unity::Color32 pageAndID;  // 0x4
+    Il2CppObject* pageAndID;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ColorPage");
+        return klass;
+    }
+    static Il2CppObject* Init(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    ::pha::game::MeshBuilderNative_NativeColorPage ToNativeColorPage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToNativeColorPage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MeshBuilderNative_NativeColorPage>(this);
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ColorPage) == 0x8, "sizeof(UnityEngine_UIElements_ColorPage)");
+static_assert(offsetof(UnityEngine_UIElements_ColorPage, isValid) == 0x0, "UnityEngine_UIElements_ColorPage.isValid");
+static_assert(offsetof(UnityEngine_UIElements_ColorPage, pageAndID) == 0x4, "UnityEngine_UIElements_ColorPage.pageAndID");
 
 }  // namespace pha::game

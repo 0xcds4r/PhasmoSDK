@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/ProfilerMarker/AutoScope.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,10 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Profiling_ProfilerMarker {
-    intptr_t m_Ptr;  // 0x0
+    Il2CppObject* m_Ptr;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Profiling.ProfilerMarker");
+        return klass;
+    }
+    ::pha::game::ProfilerMarker_AutoScope Auto() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Auto", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ProfilerMarker_AutoScope>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Profiling_ProfilerMarker) == 0x8, "sizeof(Unity_Profiling_ProfilerMarker)");
+static_assert(offsetof(Unity_Profiling_ProfilerMarker, m_Ptr) == 0x0, "Unity_Profiling_ProfilerMarker.m_Ptr");
 
 }  // namespace pha::game

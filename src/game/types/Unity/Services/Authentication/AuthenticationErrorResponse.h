@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_object_;
-
-struct alignas(8) Unity_Services_Authentication_AuthenticationErrorResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Title;  // 0x10
-    ::pha::il2cpp::Il2CppString* Detail;  // 0x18
-    ::pha::game::System_Collections_Generic_List_object_* Details;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_AuthenticationErrorResponse : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Title;  // 0x10
+    Il2CppString* Detail;  // 0x18
+    Il2CppObject* Details;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.AuthenticationErrorResponse");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_AuthenticationErrorResponse) == 0x28, "sizeof(Unity_Services_Authentication_AuthenticationErrorResponse)");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationErrorResponse, Title) == 0x10, "Unity_Services_Authentication_AuthenticationErrorResponse.Title");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationErrorResponse, Detail) == 0x18, "Unity_Services_Authentication_AuthenticationErrorResponse.Detail");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationErrorResponse, Details) == 0x20, "Unity_Services_Authentication_AuthenticationErrorResponse.Details");
 
 }  // namespace pha::game

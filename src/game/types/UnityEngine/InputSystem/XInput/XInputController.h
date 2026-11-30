@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-
-struct alignas(8) UnityEngine_InputSystem_XInput_XInputController : ::pha::game::UnityEngine_InputSystem_Gamepad {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _menu_k__BackingField;  // 0x288
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _view_k__BackingField;  // 0x290
-    bool m_HaveParsedCapabilities;  // 0x298
-    uint8_t _pad_0x299[0x3];
-    int32_t m_SubType;  // 0x29c
-    int32_t m_Flags;  // 0x2a0
-    uint8_t _tail_0x2a4[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XInput_XInputController : ::pha::game::UnityEngine_InputSystem_Gamepad {
+    uint8_t _pad_0x210[0x10];
+    bool m_HaveParsedCapabilities;  // 0x220
+    uint8_t _pad_0x221[0x3];
+    ::pha::game::XInputController_DeviceSubType m_SubType;  // 0x224
+    ::pha::game::XInputController_DeviceFlags m_Flags;  // 0x228
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XInput.XInputController");
+        return klass;
+    }
+    Il2CppObject* get_menu() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_menu", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_menu(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_menu", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_view() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_view", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_view(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_view", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::XInputController_DeviceSubType get_subType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_subType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XInputController_DeviceSubType>(this);
+    }
+    ::pha::game::XInputController_DeviceFlags get_flags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XInputController_DeviceFlags>(this);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseCapabilities() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseCapabilities", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x22c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XInput_XInputController) == 0x2a8, "sizeof(UnityEngine_InputSystem_XInput_XInputController)");
+static_assert(offsetof(UnityEngine_InputSystem_XInput_XInputController, m_HaveParsedCapabilities) == 0x220, "UnityEngine_InputSystem_XInput_XInputController.m_HaveParsedCapabilities");
+static_assert(offsetof(UnityEngine_InputSystem_XInput_XInputController, m_SubType) == 0x224, "UnityEngine_InputSystem_XInput_XInputController.m_SubType");
+static_assert(offsetof(UnityEngine_InputSystem_XInput_XInputController, m_Flags) == 0x228, "UnityEngine_InputSystem_XInput_XInputController.m_Flags");
 
 }  // namespace pha::game

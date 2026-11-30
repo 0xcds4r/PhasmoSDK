@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct NetworkedVRBelt;
 struct PhotonObjectInteract;
-struct Photon_Pun_PhotonView;
 struct VRBeltGrabbable;
+struct VRPlayer;
 struct VRSocket;
 
+#pragma pack(push, 1)
 struct VRBelt : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* playerCam;  // 0x20
-    ::pha::unity::Transform* belt;  // 0x28
-    ::pha::unity::LayerMask mask;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x38
-    ::pha::game::VRBeltGrabbable* beltWalkieTalkie;  // 0x40
-    ::pha::game::VRBeltGrabbable* beltJournal;  // 0x48
-    ::pha::unity::Quaternion myQuat;  // 0x50
-    ::pha::unity::Vector3 myEul;  // 0x60
-    ::pha::unity::Vector3 playerCamPos;  // 0x6c
-    ::pha::unity::Vector3 transformPos;  // 0x78
-    float followSpeed;  // 0x84
-    ::pha::unity::Vector3 offset;  // 0x88
-    ::pha::unity::RaycastHit hit;  // 0x94
-    Il2CppArray<::pha::game::VRSocket*>* sockets;  // 0xc0
+    ::pha::game::VRBeltGrabbable* field_20;  // 0x20
+    ::pha::game::VRBeltGrabbable* field_28;  // 0x28
+    Il2CppObject* view;  // 0x30
+    Il2CppObject* walkieTalkieBeltTransform;  // 0x38
+    Il2CppObject* journalBeltTransform;  // 0x40
+    Il2CppObject* walkieTalkieBeltTransformLeft;  // 0x48
+    Il2CppObject* journalBeltTransformLeft;  // 0x50
+    Il2CppObject* walkieTalkieShoulderTransform;  // 0x58
+    Il2CppObject* journalShoulderTransform;  // 0x60
+    Il2CppObject* walkieTalkieShoulderTransformLeft;  // 0x68
+    Il2CppObject* journalShoulderTransformLeft;  // 0x70
+    ::pha::game::VRPlayer* player;  // 0x78
+    ::pha::game::VRSocket* sockets;  // 0x80
+    Il2CppObject* localBelt;  // 0x88
+    Il2CppObject* networkedBeltGameObject;  // 0x90
+    ::pha::game::NetworkedVRBelt* networkedVRBelt;  // 0x98
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRBelt");
         return klass;
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void ApplyBeltSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBeltSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyBeltOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBeltOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DropAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DropAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -66,29 +91,24 @@ struct VRBelt : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this, a0);
     }
-    void DropAll() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DropAll", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(VRBelt, playerCam) == 0x20, "VRBelt.playerCam");
-static_assert(offsetof(VRBelt, belt) == 0x28, "VRBelt.belt");
-static_assert(offsetof(VRBelt, mask) == 0x30, "VRBelt.mask");
-static_assert(offsetof(VRBelt, view) == 0x38, "VRBelt.view");
-static_assert(offsetof(VRBelt, beltWalkieTalkie) == 0x40, "VRBelt.beltWalkieTalkie");
-static_assert(offsetof(VRBelt, beltJournal) == 0x48, "VRBelt.beltJournal");
-static_assert(offsetof(VRBelt, myQuat) == 0x50, "VRBelt.myQuat");
-static_assert(offsetof(VRBelt, myEul) == 0x60, "VRBelt.myEul");
-static_assert(offsetof(VRBelt, playerCamPos) == 0x6c, "VRBelt.playerCamPos");
-static_assert(offsetof(VRBelt, transformPos) == 0x78, "VRBelt.transformPos");
-static_assert(offsetof(VRBelt, followSpeed) == 0x84, "VRBelt.followSpeed");
-static_assert(offsetof(VRBelt, offset) == 0x88, "VRBelt.offset");
-static_assert(offsetof(VRBelt, hit) == 0x94, "VRBelt.hit");
-static_assert(offsetof(VRBelt, sockets) == 0xc0, "VRBelt.sockets");
-static_assert(sizeof(VRBelt) == 0xc8, "sizeof(VRBelt)");
+static_assert(offsetof(VRBelt, field_20) == 0x20, "VRBelt.field_20");
+static_assert(offsetof(VRBelt, field_28) == 0x28, "VRBelt.field_28");
+static_assert(offsetof(VRBelt, view) == 0x30, "VRBelt.view");
+static_assert(offsetof(VRBelt, walkieTalkieBeltTransform) == 0x38, "VRBelt.walkieTalkieBeltTransform");
+static_assert(offsetof(VRBelt, journalBeltTransform) == 0x40, "VRBelt.journalBeltTransform");
+static_assert(offsetof(VRBelt, walkieTalkieBeltTransformLeft) == 0x48, "VRBelt.walkieTalkieBeltTransformLeft");
+static_assert(offsetof(VRBelt, journalBeltTransformLeft) == 0x50, "VRBelt.journalBeltTransformLeft");
+static_assert(offsetof(VRBelt, walkieTalkieShoulderTransform) == 0x58, "VRBelt.walkieTalkieShoulderTransform");
+static_assert(offsetof(VRBelt, journalShoulderTransform) == 0x60, "VRBelt.journalShoulderTransform");
+static_assert(offsetof(VRBelt, walkieTalkieShoulderTransformLeft) == 0x68, "VRBelt.walkieTalkieShoulderTransformLeft");
+static_assert(offsetof(VRBelt, journalShoulderTransformLeft) == 0x70, "VRBelt.journalShoulderTransformLeft");
+static_assert(offsetof(VRBelt, player) == 0x78, "VRBelt.player");
+static_assert(offsetof(VRBelt, sockets) == 0x80, "VRBelt.sockets");
+static_assert(offsetof(VRBelt, localBelt) == 0x88, "VRBelt.localBelt");
+static_assert(offsetof(VRBelt, networkedBeltGameObject) == 0x90, "VRBelt.networkedBeltGameObject");
+static_assert(offsetof(VRBelt, networkedVRBelt) == 0x98, "VRBelt.networkedVRBelt");
 
 }  // namespace pha::game

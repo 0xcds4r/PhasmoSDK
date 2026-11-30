@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AI_NavMeshBuildSource : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Matrix4x4 m_Transform;  // 0x10
-    ::pha::unity::Vector3 m_Size;  // 0x50
-    int32_t m_Shape;  // 0x5c
-    int32_t m_Area;  // 0x60
-    int32_t m_InstanceID;  // 0x64
-    int32_t m_ComponentID;  // 0x68
-    int32_t m_GenerateLinks;  // 0x6c
+#pragma pack(push, 1)
+struct UnityEngine_AI_NavMeshBuildSource {
+    Il2CppObject* m_Transform;  // 0x0
+    uint8_t _pad_0x8[0x38];
+    Il2CppObject* m_Size;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* m_Shape;  // 0x4c
+    int32_t m_Area() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    int32_t m_InstanceID;  // 0x54
+    int32_t m_ComponentID;  // 0x58
+    int32_t m_GenerateLinks;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AI.NavMeshBuildSource");
+        return klass;
+    }
+    Il2CppObject* get_transform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_transform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_transform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_size() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_size", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_size(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_size", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_shape() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shape", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_shape(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shape", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_area(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_area", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sourceObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sourceObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_component() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_component", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* InternalGetComponent(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetComponent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InternalGetObject(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InternalGetComponent_Injected(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetComponent_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InternalGetObject_Injected(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetObject_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AI_NavMeshBuildSource) == 0x70, "sizeof(UnityEngine_AI_NavMeshBuildSource)");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSource, m_Transform) == 0x0, "UnityEngine_AI_NavMeshBuildSource.m_Transform");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSource, m_Size) == 0x40, "UnityEngine_AI_NavMeshBuildSource.m_Size");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSource, m_Shape) == 0x4c, "UnityEngine_AI_NavMeshBuildSource.m_Shape");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSource, m_InstanceID) == 0x54, "UnityEngine_AI_NavMeshBuildSource.m_InstanceID");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSource, m_ComponentID) == 0x58, "UnityEngine_AI_NavMeshBuildSource.m_ComponentID");
+static_assert(offsetof(UnityEngine_AI_NavMeshBuildSource, m_GenerateLinks) == 0x5c, "UnityEngine_AI_NavMeshBuildSource.m_GenerateLinks");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_RaycastHit2D {
-    ::pha::unity::Vector2 m_Centroid;  // 0x0
-    ::pha::unity::Vector2 m_Point;  // 0x8
-    ::pha::unity::Vector2 m_Normal;  // 0x10
+    Il2CppObject* m_Centroid;  // 0x0
+    Il2CppObject* m_Point;  // 0x8
+    Il2CppObject* m_Normal;  // 0x10
     float m_Distance;  // 0x18
     float m_Fraction;  // 0x1c
     int32_t m_Collider;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.RaycastHit2D");
+        return klass;
+    }
+    Il2CppObject* get_point() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_point", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_normal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_distance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_distance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_distance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_distance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_collider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_collider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rigidbody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rigidbody", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_RaycastHit2D) == 0x24, "sizeof(UnityEngine_RaycastHit2D)");
+static_assert(offsetof(UnityEngine_RaycastHit2D, m_Centroid) == 0x0, "UnityEngine_RaycastHit2D.m_Centroid");
+static_assert(offsetof(UnityEngine_RaycastHit2D, m_Point) == 0x8, "UnityEngine_RaycastHit2D.m_Point");
+static_assert(offsetof(UnityEngine_RaycastHit2D, m_Normal) == 0x10, "UnityEngine_RaycastHit2D.m_Normal");
+static_assert(offsetof(UnityEngine_RaycastHit2D, m_Distance) == 0x18, "UnityEngine_RaycastHit2D.m_Distance");
+static_assert(offsetof(UnityEngine_RaycastHit2D, m_Fraction) == 0x1c, "UnityEngine_RaycastHit2D.m_Fraction");
+static_assert(offsetof(UnityEngine_RaycastHit2D, m_Collider) == 0x20, "UnityEngine_RaycastHit2D.m_Collider");
 
 }  // namespace pha::game

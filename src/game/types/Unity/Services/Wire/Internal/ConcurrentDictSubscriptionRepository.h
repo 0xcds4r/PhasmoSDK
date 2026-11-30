@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_int_;
-struct System_Collections_Concurrent_ConcurrentDictionary_string__Subscription_;
-
-struct alignas(8) Unity_Services_Wire_Internal_ConcurrentDictSubscriptionRepository : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Concurrent_ConcurrentDictionary_string__Subscription_* Subscriptions;  // 0x10
-    ::pha::game::System_Action_int_* SubscriptionCountChanged;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Internal_ConcurrentDictSubscriptionRepository : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Subscriptions;  // 0x10
+    Il2CppObject* SubscriptionCountChanged;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Internal.ConcurrentDictSubscriptionRepository");
+        return klass;
+    }
+    void add_SubscriptionCountChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_SubscriptionCountChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_SubscriptionCountChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_SubscriptionCountChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsAlreadySubscribed(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsAlreadySubscribed", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsRecovering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRecovering", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnSubscriptionComplete(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubscriptionComplete", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetSub(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSub", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void RemoveSub(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveSub", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSocketClosed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSocketClosed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RecoverSubscriptions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecoverSubscriptions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAll", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Internal_ConcurrentDictSubscriptionRepository) == 0x20, "sizeof(Unity_Services_Wire_Internal_ConcurrentDictSubscriptionRepository)");
+static_assert(offsetof(Unity_Services_Wire_Internal_ConcurrentDictSubscriptionRepository, Subscriptions) == 0x10, "Unity_Services_Wire_Internal_ConcurrentDictSubscriptionRepository.Subscriptions");
+static_assert(offsetof(Unity_Services_Wire_Internal_ConcurrentDictSubscriptionRepository, SubscriptionCountChanged) == 0x18, "Unity_Services_Wire_Internal_ConcurrentDictSubscriptionRepository.SubscriptionCountChanged");
 
 }  // namespace pha::game

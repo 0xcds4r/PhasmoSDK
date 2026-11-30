@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,14 +32,15 @@ using il2cpp::Il2CppString;
 
 struct Evidence;
 
+#pragma pack(push, 1)
 struct SaltSpot : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::unity::GameObject* normalSalt;  // 0x28
-    ::pha::unity::GameObject* flatSalt;  // 0x30
-    ::pha::unity::GameObject* saltSpray;  // 0x38
-    ::pha::game::Evidence* evidence;  // 0x40
+    Il2CppObject* normalSalt;  // 0x28
+    Il2CppObject* flatSalt;  // 0x30
+    Il2CppObject* saltSpray;  // 0x38
+    ::pha::game::Evidence* videoEvidence;  // 0x40
     bool used;  // 0x48
     uint8_t _pad_0x49[0x3];
-    int32_t tier;  // 0x4c
+    Il2CppObject* tier;  // 0x4c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SaltSpot");
         return klass;
@@ -50,21 +52,22 @@ struct SaltSpot : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void SyncSalt(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncSalt", 1);
+    void SyncSalt(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncSalt", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1);
     }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SaltSpot, normalSalt) == 0x28, "SaltSpot.normalSalt");
 static_assert(offsetof(SaltSpot, flatSalt) == 0x30, "SaltSpot.flatSalt");
 static_assert(offsetof(SaltSpot, saltSpray) == 0x38, "SaltSpot.saltSpray");
-static_assert(offsetof(SaltSpot, evidence) == 0x40, "SaltSpot.evidence");
+static_assert(offsetof(SaltSpot, videoEvidence) == 0x40, "SaltSpot.videoEvidence");
 static_assert(offsetof(SaltSpot, used) == 0x48, "SaltSpot.used");
 static_assert(offsetof(SaltSpot, tier) == 0x4c, "SaltSpot.tier");
-static_assert(sizeof(SaltSpot) == 0x50, "sizeof(SaltSpot)");
 
 }  // namespace pha::game

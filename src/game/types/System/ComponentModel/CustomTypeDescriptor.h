@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_ICustomTypeDescriptor;
-
-struct alignas(8) System_ComponentModel_CustomTypeDescriptor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_ComponentModel_ICustomTypeDescriptor* _parent;  // 0x10
+#pragma pack(push, 1)
+struct System_ComponentModel_CustomTypeDescriptor : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _parent;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.CustomTypeDescriptor");
+        return klass;
+    }
+    Il2CppObject* GetAttributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* GetClassName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClassName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetComponentName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetComponentName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetConverter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetConverter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetDefaultEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetDefaultProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetEditor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEditor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetEvents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEvents", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProperties", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetPropertyOwner(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPropertyOwner", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_CustomTypeDescriptor) == 0x18, "sizeof(System_ComponentModel_CustomTypeDescriptor)");
+static_assert(offsetof(System_ComponentModel_CustomTypeDescriptor, _parent) == 0x10, "System_ComponentModel_CustomTypeDescriptor._parent");
 
 }  // namespace pha::game

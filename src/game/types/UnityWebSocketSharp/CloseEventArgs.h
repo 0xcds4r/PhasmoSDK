@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityWebSocketSharp_PayloadData;
-
-struct alignas(8) UnityWebSocketSharp_CloseEventArgs : ::pha::game::System_EventArgs {
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_CloseEventArgs : ::pha::game::System_EventArgs {
     bool _clean;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::UnityWebSocketSharp_PayloadData* _payloadData;  // 0x18
+    Il2CppObject* _payloadData;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.CloseEventArgs");
+        return klass;
+    }
+    uint16_t get_Code() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Code", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint16_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_CloseEventArgs) == 0x20, "sizeof(UnityWebSocketSharp_CloseEventArgs)");
+static_assert(offsetof(UnityWebSocketSharp_CloseEventArgs, _clean) == 0x10, "UnityWebSocketSharp_CloseEventArgs._clean");
+static_assert(offsetof(UnityWebSocketSharp_CloseEventArgs, _payloadData) == 0x18, "UnityWebSocketSharp_CloseEventArgs._payloadData");
 
 }  // namespace pha::game

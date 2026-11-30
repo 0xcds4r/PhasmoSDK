@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,127 +31,69 @@ using il2cpp::Il2CppString;
 struct Collectables;
 struct FireSource;
 struct PhotonObjectInteract;
-struct Photon_Pun_PhotonView;
+struct Player;
 struct TrophyUpgrades;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct Collectable : ::pha::unity::MonoBehaviour {
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
+    Il2CppObject* view;  // 0x20
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x28
     ::pha::game::FireSource* fireSource;  // 0x30
     ::pha::game::Collectables* collectables;  // 0x38
-    int32_t type;  // 0x40
-    int32_t saveType;  // 0x44
-    int32_t number;  // 0x48
-    bool boostSanity;  // 0x4c
-    bool canSave;  // 0x4d
-    bool localOnly;  // 0x4e
-    bool singleplayerOnly;  // 0x4f
-    bool isSeasonalEventObject;  // 0x50
-    uint8_t _pad_0x51[0x7];
-    ::pha::il2cpp::Il2CppString* saveName;  // 0x58
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* saveNames;  // 0x60
-    ::pha::unity::GameObject* visual;  // 0x68
-    ::pha::unity::GameObject* textObject;  // 0x70
-    Il2CppArray<::pha::unity::GameObject*>* visualUpgrades;  // 0x78
+    ::pha::game::Collectable_Type field_40;  // 0x40
+    Il2CppObject* saveType;  // 0x44
+    Il2CppObject* achievement() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x48, sizeof(value)); return value; }
+    int32_t number;  // 0x4c
+    bool boostSanity;  // 0x50
+    bool canSave;  // 0x51
+    bool localOnly;  // 0x52
+    bool singleplayerOnly;  // 0x53
+    bool isSeasonalEventObject;  // 0x54
+    bool hostOnlyCollectible;  // 0x55
+    uint8_t _pad_0x56[0x2];
+    Il2CppString* saveName;  // 0x58
+    Il2CppString* saveNames;  // 0x60
+    Il2CppObject* visual;  // 0x68
+    Il2CppObject* textObject;  // 0x70
+    Il2CppObject* visualUpgrades;  // 0x78
     ::pha::game::TrophyUpgrades* trophyUpgrades;  // 0x80
-    int32_t seasonalEventType;  // 0x88
+    ::pha::game::SeasonalEventController_SeasonalEventType seasonalEventType;  // 0x88
     uint8_t _pad_0x8c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* collectedClips;  // 0x90
-    int32_t upgradeLevel;  // 0x98
-    bool hasFound;  // 0x9c
-    bool initOnEnable;  // 0x9d
+    Il2CppObject* collectedClips;  // 0x90
+    int32_t field_98;  // 0x98
+    bool field_9c;  // 0x9c
+    bool field_9d;  // 0x9d
     bool initOnJoinRoom;  // 0x9e
+    uint8_t _pad_0x9f[0x1];
+    int32_t field_a0;  // 0xa0
+    bool field_a4;  // 0xa4
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Collectable");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void InitDisableVisualAndColliders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitDisableVisualAndColliders", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void RequestDisplay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestDisplay", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OnPlayerEnteredRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoom", 0);
+    void Display(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Display", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnAuthenticated(::pha::game::Authenticate_AuthenticationType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnAuthenticated", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEventProgressUpdated(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEventProgressUpdated", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Reset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TryDisplayEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryDisplayEvent", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* TryDisplayAsync() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryDisplayAsync", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void Display(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Display", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Collect() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Collect", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CollectNetworked() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CollectNetworked", 0);
         if (!method) {
             return;
         }
@@ -163,28 +106,79 @@ struct Collectable : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void EnableVisualUpgrades(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnableVisualUpgrades", 1);
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnMasterClientSwitched(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMasterClientSwitched", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0x9f[0x1];
+    void Collect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Collect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CollectNetworked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollectNetworked", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RequestDisplayRPC(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestDisplayRPC", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0xa5[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Collectable, view) == 0x20, "Collectable.view");
 static_assert(offsetof(Collectable, photonInteract) == 0x28, "Collectable.photonInteract");
 static_assert(offsetof(Collectable, fireSource) == 0x30, "Collectable.fireSource");
 static_assert(offsetof(Collectable, collectables) == 0x38, "Collectable.collectables");
-static_assert(offsetof(Collectable, type) == 0x40, "Collectable.type");
+static_assert(offsetof(Collectable, field_40) == 0x40, "Collectable.field_40");
 static_assert(offsetof(Collectable, saveType) == 0x44, "Collectable.saveType");
-static_assert(offsetof(Collectable, number) == 0x48, "Collectable.number");
-static_assert(offsetof(Collectable, boostSanity) == 0x4c, "Collectable.boostSanity");
-static_assert(offsetof(Collectable, canSave) == 0x4d, "Collectable.canSave");
-static_assert(offsetof(Collectable, localOnly) == 0x4e, "Collectable.localOnly");
-static_assert(offsetof(Collectable, singleplayerOnly) == 0x4f, "Collectable.singleplayerOnly");
-static_assert(offsetof(Collectable, isSeasonalEventObject) == 0x50, "Collectable.isSeasonalEventObject");
+static_assert(offsetof(Collectable, number) == 0x4c, "Collectable.number");
+static_assert(offsetof(Collectable, boostSanity) == 0x50, "Collectable.boostSanity");
+static_assert(offsetof(Collectable, canSave) == 0x51, "Collectable.canSave");
+static_assert(offsetof(Collectable, localOnly) == 0x52, "Collectable.localOnly");
+static_assert(offsetof(Collectable, singleplayerOnly) == 0x53, "Collectable.singleplayerOnly");
+static_assert(offsetof(Collectable, isSeasonalEventObject) == 0x54, "Collectable.isSeasonalEventObject");
+static_assert(offsetof(Collectable, hostOnlyCollectible) == 0x55, "Collectable.hostOnlyCollectible");
 static_assert(offsetof(Collectable, saveName) == 0x58, "Collectable.saveName");
 static_assert(offsetof(Collectable, saveNames) == 0x60, "Collectable.saveNames");
 static_assert(offsetof(Collectable, visual) == 0x68, "Collectable.visual");
@@ -193,10 +187,11 @@ static_assert(offsetof(Collectable, visualUpgrades) == 0x78, "Collectable.visual
 static_assert(offsetof(Collectable, trophyUpgrades) == 0x80, "Collectable.trophyUpgrades");
 static_assert(offsetof(Collectable, seasonalEventType) == 0x88, "Collectable.seasonalEventType");
 static_assert(offsetof(Collectable, collectedClips) == 0x90, "Collectable.collectedClips");
-static_assert(offsetof(Collectable, upgradeLevel) == 0x98, "Collectable.upgradeLevel");
-static_assert(offsetof(Collectable, hasFound) == 0x9c, "Collectable.hasFound");
-static_assert(offsetof(Collectable, initOnEnable) == 0x9d, "Collectable.initOnEnable");
+static_assert(offsetof(Collectable, field_98) == 0x98, "Collectable.field_98");
+static_assert(offsetof(Collectable, field_9c) == 0x9c, "Collectable.field_9c");
+static_assert(offsetof(Collectable, field_9d) == 0x9d, "Collectable.field_9d");
 static_assert(offsetof(Collectable, initOnJoinRoom) == 0x9e, "Collectable.initOnJoinRoom");
-static_assert(sizeof(Collectable) == 0xa0, "sizeof(Collectable)");
+static_assert(offsetof(Collectable, field_a0) == 0xa0, "Collectable.field_a0");
+static_assert(offsetof(Collectable, field_a4) == 0xa4, "Collectable.field_a4");
 
 }  // namespace pha::game

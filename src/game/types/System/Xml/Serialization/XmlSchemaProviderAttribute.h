@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Serialization_XmlSchemaProviderAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _methodName;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlSchemaProviderAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _methodName;  // 0x10
     bool _isAny;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlSchemaProviderAttribute");
+        return klass;
+    }
+    Il2CppString* get_MethodName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MethodName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsAny() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAny", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsAny(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsAny", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlSchemaProviderAttribute) == 0x20, "sizeof(System_Xml_Serialization_XmlSchemaProviderAttribute)");
+static_assert(offsetof(System_Xml_Serialization_XmlSchemaProviderAttribute, _methodName) == 0x10, "System_Xml_Serialization_XmlSchemaProviderAttribute._methodName");
+static_assert(offsetof(System_Xml_Serialization_XmlSchemaProviderAttribute, _isAny) == 0x18, "System_Xml_Serialization_XmlSchemaProviderAttribute._isAny");
 
 }  // namespace pha::game

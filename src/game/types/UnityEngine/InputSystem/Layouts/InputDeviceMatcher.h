@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,149 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_KeyValuePair_InternedString__object_;
-
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_Layouts_InputDeviceMatcher {
-    Il2CppArray<::pha::game::System_Collections_Generic_KeyValuePair_InternedString__object_*>* m_Patterns;  // 0x0
+    Il2CppObject* m_Patterns;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Layouts.InputDeviceMatcher");
+        return klass;
+    }
+    bool get_empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_patterns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_patterns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* WithInterface(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithInterface", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* WithDeviceClass(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithDeviceClass", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* WithManufacturer(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithManufacturer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* WithManufacturerContains(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithManufacturerContains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* WithProduct(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithProduct", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* WithVersion(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithVersion", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* With(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("With", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    float MatchPercentage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchPercentage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    static bool MatchSingleProperty(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchSingleProperty", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool MatchSinglePropertyContains(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchSinglePropertyContains", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static int32_t GetNumPropertiesIn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNumPropertiesIn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* FromDeviceDescription(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromDeviceDescription", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Layouts_InputDeviceMatcher) == 0x8, "sizeof(UnityEngine_InputSystem_Layouts_InputDeviceMatcher)");
+static_assert(offsetof(UnityEngine_InputSystem_Layouts_InputDeviceMatcher, m_Patterns) == 0x0, "UnityEngine_InputSystem_Layouts_InputDeviceMatcher.m_Patterns");
 
 }  // namespace pha::game

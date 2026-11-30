@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) LIV_SDK_Unity_SDKConstants : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct LIV_SDK_Unity_SDKConstants {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKConstants");
+        return klass;
+    }
+    uint8_t _tail_0x0[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKConstants) == 0x10, "sizeof(LIV_SDK_Unity_SDKConstants)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_FrameTimeSample {
     float FramesPerSecond;  // 0x0
     float FullFrameTime;  // 0x4
@@ -34,8 +36,18 @@ struct UnityEngine_Rendering_FrameTimeSample {
     float MainThreadCPUPresentWaitTime;  // 0xc
     float RenderThreadCPUFrameTime;  // 0x10
     float GPUFrameTime;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.FrameTimeSample");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_FrameTimeSample) == 0x18, "sizeof(UnityEngine_Rendering_FrameTimeSample)");
+static_assert(offsetof(UnityEngine_Rendering_FrameTimeSample, FramesPerSecond) == 0x0, "UnityEngine_Rendering_FrameTimeSample.FramesPerSecond");
+static_assert(offsetof(UnityEngine_Rendering_FrameTimeSample, FullFrameTime) == 0x4, "UnityEngine_Rendering_FrameTimeSample.FullFrameTime");
+static_assert(offsetof(UnityEngine_Rendering_FrameTimeSample, MainThreadCPUFrameTime) == 0x8, "UnityEngine_Rendering_FrameTimeSample.MainThreadCPUFrameTime");
+static_assert(offsetof(UnityEngine_Rendering_FrameTimeSample, MainThreadCPUPresentWaitTime) == 0xc, "UnityEngine_Rendering_FrameTimeSample.MainThreadCPUPresentWaitTime");
+static_assert(offsetof(UnityEngine_Rendering_FrameTimeSample, RenderThreadCPUFrameTime) == 0x10, "UnityEngine_Rendering_FrameTimeSample.RenderThreadCPUFrameTime");
+static_assert(offsetof(UnityEngine_Rendering_FrameTimeSample, GPUFrameTime) == 0x14, "UnityEngine_Rendering_FrameTimeSample.GPUFrameTime");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_InternalEncodingDataItem : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* webName;  // 0x10
-    uint16_t codePage;  // 0x18
-    uint8_t _tail_0x1a[0x6];
+#pragma pack(push, 1)
+struct System_Globalization_InternalEncodingDataItem {
+    Il2CppString* webName;  // 0x0
+    uint16_t codePage;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.InternalEncodingDataItem");
+        return klass;
+    }
+    uint8_t _tail_0xa[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_InternalEncodingDataItem) == 0x20, "sizeof(System_Globalization_InternalEncodingDataItem)");
+static_assert(offsetof(System_Globalization_InternalEncodingDataItem, webName) == 0x0, "System_Globalization_InternalEncodingDataItem.webName");
+static_assert(offsetof(System_Globalization_InternalEncodingDataItem, codePage) == 0x8, "System_Globalization_InternalEncodingDataItem.codePage");
 
 }  // namespace pha::game

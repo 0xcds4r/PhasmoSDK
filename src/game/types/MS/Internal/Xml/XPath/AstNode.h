@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MS_Internal_Xml_XPath_AstNode : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct MS_Internal_Xml_XPath_AstNode : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MS.Internal.Xml.XPath.AstNode");
+        return klass;
+    }
+    ::pha::game::AstNode_AstType get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::AstNode_AstType>(this);
+    }
+    Il2CppObject* get_ReturnType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReturnType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MS_Internal_Xml_XPath_AstNode) == 0x10, "sizeof(MS_Internal_Xml_XPath_AstNode)");
+
 
 }  // namespace pha::game

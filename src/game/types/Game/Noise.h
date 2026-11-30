@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
-
+#pragma pack(push, 1)
 struct Noise : ::pha::unity::MonoBehaviour {
-    ::pha::unity::AudioSource* source;  // 0x20
+    Il2CppObject* source;  // 0x20
     bool changeMixerOnPlay;  // 0x28
-    bool parabolicOnly;  // 0x29
+    bool randomVolume;  // 0x29
     uint8_t _pad_0x2a[0x2];
-    float volume;  // 0x2c
-    float decibels;  // 0x30
-    float noiseLength;  // 0x34
-    ::pha::game::DG_Tweening_Sequence* fadeSequence;  // 0x38
+    float huntVolumeMultiplier;  // 0x2c
+    bool field_30;  // 0x30
+    uint8_t _pad_0x31[0x3];
+    float field_34;  // 0x34
+    float field_38;  // 0x38
+    float field_3c;  // 0x3c
+    Il2CppObject* fadeSequence;  // 0x40
+    Il2CppObject* collider;  // 0x48
+    Il2CppObject* field_50;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Noise");
         return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetMute(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAudioMixerFromPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAudioMixerFromPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetAudioMixerGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAudioMixerGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPitch(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPitch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -49,6 +89,13 @@ struct Noise : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void SetVolume(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVolume", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void PlaySound(Il2CppObject* a0, float a1, bool a2, bool a3) {
         static const il2cpp::Method method = StaticClass().GetMethod("PlaySound", 4);
         if (!method) {
@@ -56,15 +103,15 @@ struct Noise : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1, a2, a3);
     }
-    void StopSound() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopSound", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SetVolume(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetVolume", 1);
+    void StopSound(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopSound", 1);
         if (!method) {
             return;
         }
@@ -84,43 +131,26 @@ struct Noise : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetPitch(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPitch", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetMute(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetMute", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetAudioMixerGroup(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetAudioMixerGroup", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetAudioMixerFromPosition() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetAudioMixerFromPosition", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Noise, source) == 0x20, "Noise.source");
 static_assert(offsetof(Noise, changeMixerOnPlay) == 0x28, "Noise.changeMixerOnPlay");
-static_assert(offsetof(Noise, parabolicOnly) == 0x29, "Noise.parabolicOnly");
-static_assert(offsetof(Noise, volume) == 0x2c, "Noise.volume");
-static_assert(offsetof(Noise, decibels) == 0x30, "Noise.decibels");
-static_assert(offsetof(Noise, noiseLength) == 0x34, "Noise.noiseLength");
-static_assert(offsetof(Noise, fadeSequence) == 0x38, "Noise.fadeSequence");
-static_assert(sizeof(Noise) == 0x40, "sizeof(Noise)");
+static_assert(offsetof(Noise, randomVolume) == 0x29, "Noise.randomVolume");
+static_assert(offsetof(Noise, huntVolumeMultiplier) == 0x2c, "Noise.huntVolumeMultiplier");
+static_assert(offsetof(Noise, field_30) == 0x30, "Noise.field_30");
+static_assert(offsetof(Noise, field_34) == 0x34, "Noise.field_34");
+static_assert(offsetof(Noise, field_38) == 0x38, "Noise.field_38");
+static_assert(offsetof(Noise, field_3c) == 0x3c, "Noise.field_3c");
+static_assert(offsetof(Noise, fadeSequence) == 0x40, "Noise.fadeSequence");
+static_assert(offsetof(Noise, collider) == 0x48, "Noise.collider");
+static_assert(offsetof(Noise, field_50) == 0x50, "Noise.field_50");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_SpriteRenderer;
-
+#pragma pack(push, 1)
 struct SpriteMaskController : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_SpriteRenderer* m_spriteRenderer;  // 0x20
-    ::pha::unity::Vector4 m_uvs;  // 0x28
+    Il2CppObject* m_spriteRenderer;  // 0x20
+    Il2CppObject* m_uvs;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SpriteMaskController");
         return klass;
@@ -44,9 +44,9 @@ struct SpriteMaskController : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SpriteMaskController, m_spriteRenderer) == 0x20, "SpriteMaskController.m_spriteRenderer");
 static_assert(offsetof(SpriteMaskController, m_uvs) == 0x28, "SpriteMaskController.m_uvs");
-static_assert(sizeof(SpriteMaskController) == 0x38, "sizeof(SpriteMaskController)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_Universal_PostProcessingData {
-    int32_t gradingMode;  // 0x0
-    int32_t lutSize;  // 0x4
-    bool useFastSRGBLinearConversion;  // 0x8
-    bool supportDataDrivenLensFlare;  // 0x9
-    uint8_t _tail_0xa[0x2];
+    Il2CppObject* frameData;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.PostProcessingData");
+        return klass;
+    }
+    Il2CppObject* get_universalPostProcessingData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_universalPostProcessingData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_gradingMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gradingMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lutSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lutSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_useFastSRGBLinearConversion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useFastSRGBLinearConversion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_supportScreenSpaceLensFlare() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportScreenSpaceLensFlare", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_supportDataDrivenLensFlare() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportDataDrivenLensFlare", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_PostProcessingData) == 0xc, "sizeof(UnityEngine_Rendering_Universal_PostProcessingData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_PostProcessingData, frameData) == 0x0, "UnityEngine_Rendering_Universal_PostProcessingData.frameData");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,149 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyChangedEventHandler;
-struct System_Data_DataRow;
-struct System_Data_DataView;
-
-struct alignas(8) System_Data_DataRowView : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataView* _dataView;  // 0x10
-    ::pha::game::System_Data_DataRow* _row;  // 0x18
+#pragma pack(push, 1)
+struct System_Data_DataRowView : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _dataView;  // 0x10
+    Il2CppObject* _row;  // 0x18
     bool _delayBeginEdit;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0x28
+    Il2CppObject* PropertyChanged;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataRowView");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_DataView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RowVersionDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RowVersionDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetRecord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRecord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool HasRecord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasRecord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetColumnValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColumnValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetColumnValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetColumnValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* CreateChildView(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateChildView", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateChildView(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateChildView", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Row() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Row", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void BeginEdit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginEdit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CancelEdit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelEdit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndEdit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndEdit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsNew() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNew", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void add_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RaisePropertyChangedEvent(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaisePropertyChangedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataRowView) == 0x30, "sizeof(System_Data_DataRowView)");
+static_assert(offsetof(System_Data_DataRowView, _dataView) == 0x10, "System_Data_DataRowView._dataView");
+static_assert(offsetof(System_Data_DataRowView, _row) == 0x18, "System_Data_DataRowView._row");
+static_assert(offsetof(System_Data_DataRowView, _delayBeginEdit) == 0x20, "System_Data_DataRowView._delayBeginEdit");
+static_assert(offsetof(System_Data_DataRowView, PropertyChanged) == 0x28, "System_Data_DataRowView.PropertyChanged");
 
 }  // namespace pha::game

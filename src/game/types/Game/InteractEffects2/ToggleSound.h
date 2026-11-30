@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,29 +31,28 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Noise;
-struct PhotonObjectInteract;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct InteractEffects2_ToggleSound : ::pha::game::InteractEffects2_InteractableAction {
     ::pha::game::Noise* toggleNoise;  // 0x18
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* toggleOnClips;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* toggleOffClips;  // 0x28
+    int32_t toggleOnIndex;  // 0x20
+    int32_t toggleOffIndex;  // 0x24
+    Il2CppObject* toggleOnClips;  // 0x28
+    Il2CppObject* toggleOffClips;  // 0x30
+    bool skipSoundIfPowerOff;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InteractEffects2.ToggleSound");
         return klass;
     }
-    Il2CppObject* Execute(::pha::game::PhotonObjectInteract* a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
+    uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InteractEffects2_ToggleSound, toggleNoise) == 0x18, "InteractEffects2_ToggleSound.toggleNoise");
-static_assert(offsetof(InteractEffects2_ToggleSound, toggleOnClips) == 0x20, "InteractEffects2_ToggleSound.toggleOnClips");
-static_assert(offsetof(InteractEffects2_ToggleSound, toggleOffClips) == 0x28, "InteractEffects2_ToggleSound.toggleOffClips");
-static_assert(sizeof(InteractEffects2_ToggleSound) == 0x30, "sizeof(InteractEffects2_ToggleSound)");
+static_assert(offsetof(InteractEffects2_ToggleSound, toggleOnIndex) == 0x20, "InteractEffects2_ToggleSound.toggleOnIndex");
+static_assert(offsetof(InteractEffects2_ToggleSound, toggleOffIndex) == 0x24, "InteractEffects2_ToggleSound.toggleOffIndex");
+static_assert(offsetof(InteractEffects2_ToggleSound, toggleOnClips) == 0x28, "InteractEffects2_ToggleSound.toggleOnClips");
+static_assert(offsetof(InteractEffects2_ToggleSound, toggleOffClips) == 0x30, "InteractEffects2_ToggleSound.toggleOffClips");
+static_assert(offsetof(InteractEffects2_ToggleSound, skipSoundIfPowerOff) == 0x38, "InteractEffects2_ToggleSound.skipSoundIfPowerOff");
 
 }  // namespace pha::game

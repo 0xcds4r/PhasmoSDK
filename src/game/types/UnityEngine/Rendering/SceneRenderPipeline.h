@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_SceneRenderPipeline : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_SceneRenderPipeline : ::pha::unity::MonoBehaviour {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.SceneRenderPipeline");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_SceneRenderPipeline) == 0x20, "sizeof(UnityEngine_Rendering_SceneRenderPipeline)");
+
 
 }  // namespace pha::game

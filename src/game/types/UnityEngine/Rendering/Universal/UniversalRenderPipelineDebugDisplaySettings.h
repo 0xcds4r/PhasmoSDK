@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/DebugDisplaySettings/UniversalRenderPipelineDebugDisplaySettings_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,22 +28,148 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_DebugDisplaySettingsVolume;
-struct UnityEngine_Rendering_Universal_DebugDisplaySettingsCommon;
-struct UnityEngine_Rendering_Universal_DebugDisplaySettingsLighting;
-struct UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial;
-struct UnityEngine_Rendering_Universal_DebugDisplaySettingsRendering;
-struct UnityEngine_Rendering_Universal_DebugDisplayStats;
-
-struct alignas(8) UnityEngine_Rendering_Universal_UniversalRenderPipelineDebugDisplaySettings : ::pha::game::UnityEngine_Rendering_DebugDisplaySettings_UniversalRenderPipelineDebugDisplaySettings_ {
-    ::pha::game::UnityEngine_Rendering_Universal_DebugDisplaySettingsCommon* _commonSettings_k__BackingField;  // 0x18
-    ::pha::game::UnityEngine_Rendering_Universal_DebugDisplaySettingsMaterial* _materialSettings_k__BackingField;  // 0x20
-    ::pha::game::UnityEngine_Rendering_Universal_DebugDisplaySettingsRendering* _renderingSettings_k__BackingField;  // 0x28
-    ::pha::game::UnityEngine_Rendering_Universal_DebugDisplaySettingsLighting* _lightingSettings_k__BackingField;  // 0x30
-    ::pha::game::UnityEngine_Rendering_DebugDisplaySettingsVolume* _volumeSettings_k__BackingField;  // 0x38
-    ::pha::game::UnityEngine_Rendering_Universal_DebugDisplayStats* _displayStats_k__BackingField;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_UniversalRenderPipelineDebugDisplaySettings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _commonSettings_k__BackingField;  // 0x10
+    Il2CppObject* _materialSettings_k__BackingField;  // 0x18
+    Il2CppObject* _renderingSettings_k__BackingField;  // 0x20
+    Il2CppObject* _lightingSettings_k__BackingField;  // 0x28
+    Il2CppObject* _volumeSettings_k__BackingField;  // 0x30
+    Il2CppObject* _displayStats_k__BackingField;  // 0x38
+    Il2CppObject* _gpuResidentDrawerSettings_k__BackingField;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.UniversalRenderPipelineDebugDisplaySettings");
+        return klass;
+    }
+    Il2CppObject* get_commonSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_commonSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_commonSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_commonSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_materialSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_materialSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_materialSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_materialSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_renderingSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_renderingSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderingSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_lightingSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightingSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lightingSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lightingSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_volumeSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_volumeSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_volumeSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_volumeSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_displayStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayStats", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_displayStats(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayStats", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_gpuResidentDrawerSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gpuResidentDrawerSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_gpuResidentDrawerSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_gpuResidentDrawerSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsPostProcessingAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPostProcessingAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateDisplayStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDisplayStats", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMaterials() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMaterials", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_UniversalRenderPipelineDebugDisplaySettings) == 0x48, "sizeof(UnityEngine_Rendering_Universal_UniversalRenderPipelineDebugDisplaySettings)");
+
 
 }  // namespace pha::game

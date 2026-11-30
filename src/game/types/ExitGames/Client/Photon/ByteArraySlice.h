@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_ByteArraySlicePool;
-
-struct alignas(8) ExitGames_Client_Photon_ByteArraySlice : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* Buffer;  // 0x10
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_ByteArraySlice : ::pha::il2cpp::Il2CppObject {
+    uint8_t Buffer;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t Offset;  // 0x18
     int32_t Count;  // 0x1c
-    ::pha::game::ExitGames_Client_Photon_ByteArraySlicePool* returnPool;  // 0x20
+    Il2CppObject* returnPool;  // 0x20
     int32_t stackIndex;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.ByteArraySlice");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_ByteArraySlice) == 0x30, "sizeof(ExitGames_Client_Photon_ByteArraySlice)");
+static_assert(offsetof(ExitGames_Client_Photon_ByteArraySlice, Buffer) == 0x10, "ExitGames_Client_Photon_ByteArraySlice.Buffer");
+static_assert(offsetof(ExitGames_Client_Photon_ByteArraySlice, Offset) == 0x18, "ExitGames_Client_Photon_ByteArraySlice.Offset");
+static_assert(offsetof(ExitGames_Client_Photon_ByteArraySlice, Count) == 0x1c, "ExitGames_Client_Photon_ByteArraySlice.Count");
+static_assert(offsetof(ExitGames_Client_Photon_ByteArraySlice, returnPool) == 0x20, "ExitGames_Client_Photon_ByteArraySlice.returnPool");
+static_assert(offsetof(ExitGames_Client_Photon_ByteArraySlice, stackIndex) == 0x28, "ExitGames_Client_Photon_ByteArraySlice.stackIndex");
 
 }  // namespace pha::game

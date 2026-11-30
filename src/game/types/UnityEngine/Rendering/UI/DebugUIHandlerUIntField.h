@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_DebugUI_UIntField;
-struct UnityEngine_UI_Text;
+struct DebugUI_UIntField;
+struct DebugUI_Widget;
 
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerUIntField : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget {
-    ::pha::game::UnityEngine_UI_Text* nameLabel;  // 0x60
-    ::pha::game::UnityEngine_UI_Text* valueLabel;  // 0x68
-    ::pha::game::UnityEngine_Rendering_DebugUI_UIntField* m_Field;  // 0x70
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerUIntField : ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget {
+    Il2CppObject* nameLabel;  // 0x60
+    Il2CppObject* valueLabel;  // 0x68
+    ::pha::game::DebugUI_UIntField* m_Field;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerUIntField");
+        return klass;
+    }
+    void SetWidget(::pha::game::DebugUI_Widget* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWidget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool OnSelection(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void OnDeselection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeselection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnIncrement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnIncrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDecrement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDecrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChangeValue(bool a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateValueLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateValueLabel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerUIntField) == 0x78, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerUIntField)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerUIntField, nameLabel) == 0x60, "UnityEngine_Rendering_UI_DebugUIHandlerUIntField.nameLabel");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerUIntField, valueLabel) == 0x68, "UnityEngine_Rendering_UI_DebugUIHandlerUIntField.valueLabel");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerUIntField, m_Field) == 0x70, "UnityEngine_Rendering_UI_DebugUIHandlerUIntField.m_Field");
 
 }  // namespace pha::game

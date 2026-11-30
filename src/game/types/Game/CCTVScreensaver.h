@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,34 +29,25 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct CCTVController;
-struct DG_Tweening_Sequence;
-struct UnityEngine_Canvas;
-struct UnityEngine_CanvasGroup;
-struct UnityEngine_RectTransform;
 
+#pragma pack(push, 1)
 struct CCTVScreensaver : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Vector2 direction;  // 0x20
-    ::pha::unity::Vector2 min;  // 0x28
-    ::pha::unity::Vector2 max;  // 0x30
+    Il2CppObject* direction;  // 0x20
+    Il2CppObject* min;  // 0x28
+    Il2CppObject* max;  // 0x30
     ::pha::game::CCTVController* controller;  // 0x38
     float speed;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::UnityEngine_RectTransform* iconRectTransform;  // 0x48
-    ::pha::game::UnityEngine_Canvas* canvas;  // 0x50
-    ::pha::game::UnityEngine_RectTransform* canvasRectTransform;  // 0x58
-    ::pha::game::UnityEngine_CanvasGroup* canvasGroup;  // 0x60
-    ::pha::game::DG_Tweening_Sequence* sequence;  // 0x68
-    bool canMove;  // 0x70
+    Il2CppObject* iconRectTransform;  // 0x48
+    Il2CppObject* canvas;  // 0x50
+    Il2CppObject* canvasRectTransform;  // 0x58
+    Il2CppObject* canvasGroup;  // 0x60
+    Il2CppObject* sequence;  // 0x68
+    bool field_70;  // 0x70
+    bool field_71;  // 0x71
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CCTVScreensaver");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -63,41 +55,6 @@ struct CCTVScreensaver : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void MoveImage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MoveImage", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CheckBounds() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckBounds", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Reflect(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reflect", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ToggleFade(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleFade", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void OnTriggerEnter(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
@@ -113,8 +70,30 @@ struct CCTVScreensaver : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0x71[0x7];
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ForceToggleFade(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceToggleFade", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x72[0x6];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CCTVScreensaver, direction) == 0x20, "CCTVScreensaver.direction");
 static_assert(offsetof(CCTVScreensaver, min) == 0x28, "CCTVScreensaver.min");
@@ -126,7 +105,7 @@ static_assert(offsetof(CCTVScreensaver, canvas) == 0x50, "CCTVScreensaver.canvas
 static_assert(offsetof(CCTVScreensaver, canvasRectTransform) == 0x58, "CCTVScreensaver.canvasRectTransform");
 static_assert(offsetof(CCTVScreensaver, canvasGroup) == 0x60, "CCTVScreensaver.canvasGroup");
 static_assert(offsetof(CCTVScreensaver, sequence) == 0x68, "CCTVScreensaver.sequence");
-static_assert(offsetof(CCTVScreensaver, canMove) == 0x70, "CCTVScreensaver.canMove");
-static_assert(sizeof(CCTVScreensaver) == 0x78, "sizeof(CCTVScreensaver)");
+static_assert(offsetof(CCTVScreensaver, field_70) == 0x70, "CCTVScreensaver.field_70");
+static_assert(offsetof(CCTVScreensaver, field_71) == 0x71, "CCTVScreensaver.field_71");
 
 }  // namespace pha::game

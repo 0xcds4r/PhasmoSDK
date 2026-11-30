@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Utilities_PredictiveParser : ::pha::il2cpp::Il2CppObject {
-    int32_t m_Position;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Utilities_PredictiveParser {
+    int32_t m_Position;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Utilities.PredictiveParser");
+        return klass;
+    }
+    void ExpectSingleChar(Il2CppObject* a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpectSingleChar", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t ExpectInt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpectInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* ExpectString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpectString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool AcceptSingleChar(Il2CppObject* a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcceptSingleChar", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool AcceptString(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcceptString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void AcceptInt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcceptInt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Utilities_PredictiveParser) == 0x18, "sizeof(UnityEngine_InputSystem_Utilities_PredictiveParser)");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_PredictiveParser, m_Position) == 0x0, "UnityEngine_InputSystem_Utilities_PredictiveParser.m_Position");
 
 }  // namespace pha::game

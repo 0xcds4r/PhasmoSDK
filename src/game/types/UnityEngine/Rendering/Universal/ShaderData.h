@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ComputeBuffer;
-
-struct alignas(8) UnityEngine_Rendering_Universal_ShaderData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_ComputeBuffer* m_LightDataBuffer;  // 0x10
-    ::pha::game::UnityEngine_ComputeBuffer* m_LightIndicesBuffer;  // 0x18
-    ::pha::game::UnityEngine_ComputeBuffer* m_AdditionalLightShadowParamsStructuredBuffer;  // 0x20
-    ::pha::game::UnityEngine_ComputeBuffer* m_AdditionalLightShadowSliceMatricesStructuredBuffer;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ShaderData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_LightDataBuffer;  // 0x10
+    Il2CppObject* m_LightIndicesBuffer;  // 0x18
+    Il2CppObject* m_AdditionalLightShadowParamsStructuredBuffer;  // 0x20
+    Il2CppObject* m_AdditionalLightShadowSliceMatricesStructuredBuffer;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ShaderData");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetLightDataBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLightDataBuffer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetLightIndicesBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLightIndicesBuffer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetAdditionalLightShadowParamsStructuredBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAdditionalLightShadowParamsStructuredBuffer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetAdditionalLightShadowSliceMatricesStructuredBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAdditionalLightShadowSliceMatricesStructuredBuffer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void DisposeBuffer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ShaderData) == 0x30, "sizeof(UnityEngine_Rendering_Universal_ShaderData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShaderData, m_LightDataBuffer) == 0x10, "UnityEngine_Rendering_Universal_ShaderData.m_LightDataBuffer");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShaderData, m_LightIndicesBuffer) == 0x18, "UnityEngine_Rendering_Universal_ShaderData.m_LightIndicesBuffer");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShaderData, m_AdditionalLightShadowParamsStructuredBuffer) == 0x20, "UnityEngine_Rendering_Universal_ShaderData.m_AdditionalLightShadowParamsStructuredBuffer");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShaderData, m_AdditionalLightShadowSliceMatricesStructuredBuffer) == 0x28, "UnityEngine_Rendering_Universal_ShaderData.m_AdditionalLightShadowSliceMatricesStructuredBuffer");
 
 }  // namespace pha::game

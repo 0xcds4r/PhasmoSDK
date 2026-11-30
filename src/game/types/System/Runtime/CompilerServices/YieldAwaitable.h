@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/YieldAwaitable/YieldAwaiter.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,9 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_CompilerServices_YieldAwaitable : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_YieldAwaitable {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.YieldAwaitable");
+        return klass;
+    }
+    ::pha::game::YieldAwaitable_YieldAwaiter GetAwaiter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAwaiter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::YieldAwaitable_YieldAwaiter>(this);
+    }
+    uint8_t _tail_0x0[0x1];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_YieldAwaitable) == 0x10, "sizeof(System_Runtime_CompilerServices_YieldAwaitable)");
+
 
 }  // namespace pha::game

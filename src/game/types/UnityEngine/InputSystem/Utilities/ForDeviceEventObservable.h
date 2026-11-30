@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IObservable_InputEventPtr_;
-struct System_Type;
-struct UnityEngine_InputSystem_InputDevice;
-
-struct alignas(8) UnityEngine_InputSystem_Utilities_ForDeviceEventObservable : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IObservable_InputEventPtr_* m_Source;  // 0x10
-    ::pha::game::UnityEngine_InputSystem_InputDevice* m_Device;  // 0x18
-    ::pha::game::System_Type* m_DeviceType;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Utilities_ForDeviceEventObservable : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Source;  // 0x10
+    Il2CppObject* m_Device;  // 0x18
+    Il2CppObject* m_DeviceType;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Utilities.ForDeviceEventObservable");
+        return klass;
+    }
+    Il2CppObject* Subscribe(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Subscribe", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Utilities_ForDeviceEventObservable) == 0x28, "sizeof(UnityEngine_InputSystem_Utilities_ForDeviceEventObservable)");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_ForDeviceEventObservable, m_Source) == 0x10, "UnityEngine_InputSystem_Utilities_ForDeviceEventObservable.m_Source");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_ForDeviceEventObservable, m_Device) == 0x18, "UnityEngine_InputSystem_Utilities_ForDeviceEventObservable.m_Device");
+static_assert(offsetof(UnityEngine_InputSystem_Utilities_ForDeviceEventObservable, m_DeviceType) == 0x20, "UnityEngine_InputSystem_Utilities_ForDeviceEventObservable.m_DeviceType");
 
 }  // namespace pha::game

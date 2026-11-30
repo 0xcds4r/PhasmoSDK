@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Text;
-
-struct alignas(8) ProcessTest : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Text* text;  // 0x20
-    ::pha::game::UnityEngine_UI_Text* text2;  // 0x28
+#pragma pack(push, 1)
+struct ProcessTest : ::pha::unity::MonoBehaviour {
+    Il2CppObject* text;  // 0x20
+    Il2CppObject* text2;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProcessTest");
+        return klass;
+    }
+    Il2CppObject* Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProcessTest) == 0x30, "sizeof(ProcessTest)");
+static_assert(offsetof(ProcessTest, text) == 0x20, "ProcessTest.text");
+static_assert(offsetof(ProcessTest, text2) == 0x28, "ProcessTest.text2");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-
+#pragma pack(push, 1)
 struct UnityEngine_UI_SpriteState {
-    ::pha::game::UnityEngine_Sprite* m_HighlightedSprite;  // 0x0
-    ::pha::game::UnityEngine_Sprite* m_PressedSprite;  // 0x8
-    ::pha::game::UnityEngine_Sprite* m_SelectedSprite;  // 0x10
-    ::pha::game::UnityEngine_Sprite* m_DisabledSprite;  // 0x18
+    Il2CppObject* m_HighlightedSprite;  // 0x0
+    Il2CppObject* m_PressedSprite;  // 0x8
+    Il2CppObject* m_SelectedSprite;  // 0x10
+    Il2CppObject* m_DisabledSprite;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.SpriteState");
+        return klass;
+    }
+    Il2CppObject* get_highlightedSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highlightedSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_highlightedSprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_highlightedSprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pressedSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressedSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pressedSprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pressedSprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectedSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectedSprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectedSprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_disabledSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disabledSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_disabledSprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disabledSprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_SpriteState) == 0x20, "sizeof(UnityEngine_UI_SpriteState)");
+static_assert(offsetof(UnityEngine_UI_SpriteState, m_HighlightedSprite) == 0x0, "UnityEngine_UI_SpriteState.m_HighlightedSprite");
+static_assert(offsetof(UnityEngine_UI_SpriteState, m_PressedSprite) == 0x8, "UnityEngine_UI_SpriteState.m_PressedSprite");
+static_assert(offsetof(UnityEngine_UI_SpriteState, m_SelectedSprite) == 0x10, "UnityEngine_UI_SpriteState.m_SelectedSprite");
+static_assert(offsetof(UnityEngine_UI_SpriteState, m_DisabledSprite) == 0x18, "UnityEngine_UI_SpriteState.m_DisabledSprite");
 
 }  // namespace pha::game

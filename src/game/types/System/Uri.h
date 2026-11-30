@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,831 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_UriParser;
-struct System_Uri_UriInfo;
+struct Uri_UriInfo;
 
-struct alignas(8) System_Uri : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_String;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_originalUnicodeString;  // 0x18
-    ::pha::game::System_UriParser* m_Syntax;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_DnsSafeHost;  // 0x28
-    uint64_t m_Flags;  // 0x30
-    ::pha::game::System_Uri_UriInfo* m_Info;  // 0x38
+#pragma pack(push, 1)
+struct System_Uri : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_String;  // 0x10
+    Il2CppString* m_originalUnicodeString;  // 0x18
+    Il2CppObject* m_Syntax;  // 0x20
+    Il2CppString* m_DnsSafeHost;  // 0x28
+    ::pha::game::Uri_Flags m_Flags;  // 0x30
+    uint8_t _pad_0x34[0x4];
+    ::pha::game::Uri_UriInfo* m_Info;  // 0x38
     bool m_iriParsing;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Uri");
+        return klass;
+    }
+    bool get_IsImplicitFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsImplicitFile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsUncOrDosPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUncOrDosPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsDosPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDosPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsUncPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUncPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::Uri_Flags get_HostType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HostType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Uri_Flags>(this);
+    }
+    Il2CppObject* get_Syntax() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Syntax", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsNotAbsoluteUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNotAbsoluteUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool IriParsingStatic(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IriParsingStatic", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool get_AllowIdn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowIdn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool AllowIdnStatic(Il2CppObject* a0, ::pha::game::Uri_Flags a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllowIdnStatic", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsIntranet(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsIntranet", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_UserDrivenParsing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserDrivenParsing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetUserDrivenParsing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUserDrivenParsing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint16_t get_SecuredPathIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecuredPathIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint16_t>(this);
+    }
+    bool NotAny(::pha::game::Uri_Flags a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotAny", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool InFact(::pha::game::Uri_Flags a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InFact", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool StaticNotAny(::pha::game::Uri_Flags a0, ::pha::game::Uri_Flags a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StaticNotAny", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool StaticInFact(::pha::game::Uri_Flags a0, ::pha::game::Uri_Flags a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StaticInFact", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    ::pha::game::Uri_UriInfo* EnsureUriInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureUriInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Uri_UriInfo*>(this);
+    }
+    void EnsureParseRemaining() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureParseRemaining", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnsureHostString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureHostString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CreateUri(Il2CppObject* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUri", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static Il2CppObject* GetCombinedString(Il2CppObject* a0, Il2CppString* a1, bool a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCombinedString", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* GetException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* get_AbsolutePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AbsolutePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_PrivateAbsolutePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PrivateAbsolutePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_AbsoluteUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AbsoluteUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_LocalPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Authority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Authority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_HostNameType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HostNameType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsDefaultPort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDefaultPort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsLoopback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLoopback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_PathAndQuery() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PathAndQuery", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Segments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Segments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsUnc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUnc", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Host() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Host", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool StaticIsFile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StaticIsFile", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* get_InitializeLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InitializeLock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void InitializeUriConfig() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeUriConfig", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppString* GetLocalPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_Port() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Port", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_Query() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Query", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Fragment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Fragment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Scheme() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Scheme", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_OriginalStringSwitched() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OriginalStringSwitched", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_OriginalString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OriginalString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DnsSafeHost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DnsSafeHost", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_IdnHost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IdnHost", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsAbsoluteUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAbsoluteUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_UserEscaped() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserEscaped", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_UserInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool IsGenDelim(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsGenDelim", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsHexDigit(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHexDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t FromHex(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromHex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool CheckForColonInFirstPathSegment(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForColonInFirstPathSegment", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* InternalEscapeString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalEscapeString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* ParseScheme(Il2CppString* a0, ::pha::game::Uri_Flags a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseScheme", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    Il2CppObject* ParseMinimal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseMinimal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* PrivateParseMinimal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrivateParseMinimal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void PrivateParseMinimalIri(Il2CppString* a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrivateParseMinimalIri", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CreateUriInfo(::pha::game::Uri_Flags a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUriInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CreateHostString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateHostString", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppString* CreateHostStringHelper(Il2CppString* a0, uint16_t a1, uint16_t a2, ::pha::game::Uri_Flags a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateHostStringHelper", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3, a4);
+    }
+    void GetHostViaCustomSyntax() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHostViaCustomSyntax", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetParts(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParts", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* GetEscapedParts(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEscapedParts", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetUnescapedParts(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnescapedParts", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* ReCreateParts(Il2CppObject* a0, uint16_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReCreateParts", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    Il2CppString* GetUriPartsFromUserString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUriPartsFromUserString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void ParseRemaining() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseRemaining", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static uint16_t ParseSchemeCheckImplicitFile(Il2CppObject* a0, uint16_t a1, Il2CppObject* a2, ::pha::game::Uri_Flags a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseSchemeCheckImplicitFile", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint16_t>(a0, a1, a2, a3, a4);
+    }
+    static bool CheckKnownSchemes(Il2CppObject* a0, uint16_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckKnownSchemes", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppObject* CheckSchemeSyntax(Il2CppObject* a0, uint16_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSchemeSyntax", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    uint16_t CheckAuthorityHelper(Il2CppObject* a0, uint16_t a1, uint16_t a2, Il2CppObject* a3, ::pha::game::Uri_Flags a4, Il2CppObject* a5, Il2CppString* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckAuthorityHelper", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint16_t>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void CheckAuthorityHelperHandleDnsIri(Il2CppObject* a0, uint16_t a1, int32_t a2, int32_t a3, bool a4, bool a5, Il2CppObject* a6, Il2CppString* a7, ::pha::game::Uri_Flags a8, bool a9, Il2CppString* a10, Il2CppObject* a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckAuthorityHelperHandleDnsIri", 12);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    void CheckAuthorityHelperHandleAnyHostIri(Il2CppObject* a0, int32_t a1, int32_t a2, bool a3, bool a4, Il2CppObject* a5, ::pha::game::Uri_Flags a6, Il2CppString* a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckAuthorityHelperHandleAnyHostIri", 9);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    void FindEndOfComponent(Il2CppString* a0, uint16_t a1, uint16_t a2, char16_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("FindEndOfComponent", {"System.String", "System.UInt16", "System.UInt16", "System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    ::pha::game::Uri_Check CheckCanonical(Il2CppObject* a0, uint16_t a1, uint16_t a2, char16_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCanonical", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Uri_Check>(this, a0, a1, a2, a3);
+    }
+    char16_t GetCanonicalPath(char16_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCanonicalPath", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0, a1, a2);
+    }
+    static void UnescapeOnly(Il2CppObject* a0, int32_t a1, int32_t a2, char16_t a3, char16_t a4, char16_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnescapeOnly", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static char16_t Compress(char16_t a0, uint16_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compress", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0, a1, a2, a3);
+    }
+    static int32_t CalculateCaseInsensitiveHashCode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateCaseInsensitiveHashCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* CombineUri(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineUri", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    bool get_HasAuthority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasAuthority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool IsLWS(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLWS", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsAsciiLetter(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAsciiLetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsAsciiLetterOrDigit(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAsciiLetterOrDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsBidiControlCharacter(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBidiControlCharacter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* StripBidiControlCharacter(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StripBidiControlCharacter", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    void CreateThis(Il2CppString* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateThis", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void InitializeUri(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeUri", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool CheckForConfigLoad(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForConfigLoad", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool CheckForUnicode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForUnicode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool CheckForEscapedUnreserved(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForEscapedUnreserved", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* GetComponents(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetComponents", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    bool IsWellFormedOriginalString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWellFormedOriginalString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool IsWellFormedUriString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWellFormedUriString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool InternalIsWellFormedOriginalString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalIsWellFormedOriginalString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppString* UnescapeDataString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnescapeDataString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* EscapeDataString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EscapeDataString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    Il2CppString* EscapeUnescapeIri(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EscapeUnescapeIri", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3);
+    }
+    static Il2CppObject* CreateHelper(Il2CppString* a0, bool a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateHelper", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ResolveHelper(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, bool a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveHelper", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    Il2CppString* GetRelativeSerializationString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRelativeSerializationString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetComponentsHelper(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetComponentsHelper", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    bool IsBaseOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBaseOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsBaseOfHelper(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBaseOfHelper", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CreateThisFromUri(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateThisFromUri", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Uri) == 0x48, "sizeof(System_Uri)");
+
 
 }  // namespace pha::game

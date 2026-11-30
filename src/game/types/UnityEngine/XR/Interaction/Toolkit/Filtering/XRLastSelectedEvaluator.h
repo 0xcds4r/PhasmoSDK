@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_IXRInteractable__float_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_XRLastSelectedEvaluator : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator {
-    ::pha::game::System_Collections_Generic_Dictionary_IXRInteractable__float_* m_InteractableSelectionTimeMap;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Filtering_XRLastSelectedEvaluator : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator {
+    Il2CppObject* m_InteractableSelectionTimeMap;  // 0x30
     float m_MaxTime;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Filtering.XRLastSelectedEvaluator");
+        return klass;
+    }
+    float get_maxTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSelect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnLink(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLink", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnUnlink(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUnlink", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float CalculateNormalizedScore(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateNormalizedScore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRLastSelectedEvaluator) == 0x40, "sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRLastSelectedEvaluator)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRLastSelectedEvaluator, m_InteractableSelectionTimeMap) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRLastSelectedEvaluator.m_InteractableSelectionTimeMap");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRLastSelectedEvaluator, m_MaxTime) == 0x38, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRLastSelectedEvaluator.m_MaxTime");
 
 }  // namespace pha::game

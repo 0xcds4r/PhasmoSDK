@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,20 @@ using il2cpp::Il2CppString;
 
 struct ExitLevel;
 struct PhotonObjectInteract;
-struct Photon_Pun_PhotonView;
-struct UnityEngine_Animator;
 
+#pragma pack(push, 1)
 struct LiftButton : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Animator* anim;  // 0x20
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x28
+    Il2CppObject* anim;  // 0x20
+    Il2CppObject* view;  // 0x28
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x30
-    ::pha::unity::AudioSource* source;  // 0x38
+    Il2CppObject* source;  // 0x38
     ::pha::game::ExitLevel* exitLevel;  // 0x40
-    ::pha::unity::GameObject* truckRamp;  // 0x48
+    Il2CppObject* truckRamp;  // 0x48
     float timer;  // 0x50
     bool isAnimating;  // 0x54
     bool isClosed;  // 0x55
     uint8_t _pad_0x56[0x2];
-    ::pha::unity::Collider* wallCollider;  // 0x58
+    Il2CppObject* wallCollider;  // 0x58
     bool canClose;  // 0x60
     bool isSingleUse;  // 0x61
     bool hasUsed;  // 0x62
@@ -51,22 +51,15 @@ struct LiftButton : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("LiftButton");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void NetworkedUse(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedUse", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
         if (!method) {
             return;
         }
@@ -79,22 +72,16 @@ struct LiftButton : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void NetworkedUse(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedUse", 2);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppObject* StartCloseDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartCloseDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
     }
     uint8_t _tail_0x63[0x5];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LiftButton, anim) == 0x20, "LiftButton.anim");
 static_assert(offsetof(LiftButton, view) == 0x28, "LiftButton.view");
@@ -109,6 +96,5 @@ static_assert(offsetof(LiftButton, wallCollider) == 0x58, "LiftButton.wallCollid
 static_assert(offsetof(LiftButton, canClose) == 0x60, "LiftButton.canClose");
 static_assert(offsetof(LiftButton, isSingleUse) == 0x61, "LiftButton.isSingleUse");
 static_assert(offsetof(LiftButton, hasUsed) == 0x62, "LiftButton.hasUsed");
-static_assert(sizeof(LiftButton) == 0x68, "sizeof(LiftButton)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,109 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_RIPEMD160Managed : ::pha::game::System_Security_Cryptography_RIPEMD160 {
-    Il2CppArray<uint8_t>* _buffer;  // 0x28
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RIPEMD160Managed : ::pha::game::System_Security_Cryptography_RIPEMD160 {
+    uint8_t _buffer;  // 0x28
+    uint8_t _pad_0x29[0x7];
     int64_t _count;  // 0x30
-    Il2CppArray<uint32_t>* _stateMD160;  // 0x38
-    Il2CppArray<uint32_t>* _blockDWords;  // 0x40
+    uint32_t _stateMD160;  // 0x38
+    uint8_t _pad_0x3c[0x4];
+    uint32_t _blockDWords;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RIPEMD160Managed");
+        return klass;
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HashCore(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashCore", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t HashFinal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashFinal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void InitializeState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void _HashData(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_HashData", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t _EndHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("_EndHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    static void MDTransform(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MDTransform", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static uint32_t F(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("F", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1, a2);
+    }
+    static uint32_t G(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("G", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1, a2);
+    }
+    static uint32_t H(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("H", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1, a2);
+    }
+    static uint32_t I(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("I", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1, a2);
+    }
+    static uint32_t J(uint32_t a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("J", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1, a2);
+    }
+    uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RIPEMD160Managed) == 0x48, "sizeof(System_Security_Cryptography_RIPEMD160Managed)");
+static_assert(offsetof(System_Security_Cryptography_RIPEMD160Managed, _buffer) == 0x28, "System_Security_Cryptography_RIPEMD160Managed._buffer");
+static_assert(offsetof(System_Security_Cryptography_RIPEMD160Managed, _count) == 0x30, "System_Security_Cryptography_RIPEMD160Managed._count");
+static_assert(offsetof(System_Security_Cryptography_RIPEMD160Managed, _stateMD160) == 0x38, "System_Security_Cryptography_RIPEMD160Managed._stateMD160");
+static_assert(offsetof(System_Security_Cryptography_RIPEMD160Managed, _blockDWords) == 0x40, "System_Security_Cryptography_RIPEMD160Managed._blockDWords");
 
 }  // namespace pha::game

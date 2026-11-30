@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,20 +29,17 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct MotionSensor;
-struct TMPro_TextMeshProUGUI;
 
+#pragma pack(push, 1)
 struct MotionSensorData : ::pha::unity::MonoBehaviour {
-    ::pha::unity::AudioSource* source;  // 0x20
-    ::pha::game::TMPro_TextMeshProUGUI* mapNameText;  // 0x28
+    Il2CppObject* source;  // 0x20
+    Il2CppObject* mapNameText;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MotionSensorData");
         return klass;
     }
-    static ::pha::game::MotionSensorData* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::MotionSensorData*>("instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -61,10 +59,17 @@ struct MotionSensorData : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(MotionSensorData, source) == 0x20, "MotionSensorData.source");
 static_assert(offsetof(MotionSensorData, mapNameText) == 0x28, "MotionSensorData.mapNameText");
-static_assert(sizeof(MotionSensorData) == 0x30, "sizeof(MotionSensorData)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,104 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_PhotonPing;
-struct Photon_Realtime_Region;
-struct System_Action_Region_;
-struct System_Collections_Generic_List_int_;
-
-struct alignas(8) Photon_Realtime_RegionPinger : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Photon_Realtime_Region* region;  // 0x10
-    ::pha::il2cpp::Il2CppString* regionAddress;  // 0x18
+#pragma pack(push, 1)
+struct Photon_Realtime_RegionPinger : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* region;  // 0x10
+    Il2CppString* regionAddress;  // 0x18
     int32_t CurrentAttempt;  // 0x20
-    bool _Done_k__BackingField;  // 0x24
-    uint8_t _pad_0x25[0x3];
-    ::pha::game::System_Action_Region_* onDoneCall;  // 0x28
-    ::pha::game::Photon_Realtime_PhotonPing* ping;  // 0x30
-    ::pha::game::System_Collections_Generic_List_int_* rttResults;  // 0x38
-    bool _Aborted_k__BackingField;  // 0x40
-    uint8_t _tail_0x41[0x7];
+    uint8_t _pad_0x24[0x4];
+    Il2CppObject* onDoneCall;  // 0x28
+    Il2CppObject* ping;  // 0x30
+    Il2CppObject* rttResults;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.RegionPinger");
+        return klass;
+    }
+    bool get_Done() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Done", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Done(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Done", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Aborted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Aborted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Aborted(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Aborted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetPingImplementation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPingImplementation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Abort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool RegionPingThreaded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegionPingThreaded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* RegionPingCoroutine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegionPingCoroutine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* GetResults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResults", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppString* ResolveHost(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveHost", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_RegionPinger) == 0x48, "sizeof(Photon_Realtime_RegionPinger)");
+static_assert(offsetof(Photon_Realtime_RegionPinger, region) == 0x10, "Photon_Realtime_RegionPinger.region");
+static_assert(offsetof(Photon_Realtime_RegionPinger, regionAddress) == 0x18, "Photon_Realtime_RegionPinger.regionAddress");
+static_assert(offsetof(Photon_Realtime_RegionPinger, CurrentAttempt) == 0x20, "Photon_Realtime_RegionPinger.CurrentAttempt");
+static_assert(offsetof(Photon_Realtime_RegionPinger, onDoneCall) == 0x28, "Photon_Realtime_RegionPinger.onDoneCall");
+static_assert(offsetof(Photon_Realtime_RegionPinger, ping) == 0x30, "Photon_Realtime_RegionPinger.ping");
+static_assert(offsetof(Photon_Realtime_RegionPinger, rttResults) == 0x38, "Photon_Realtime_RegionPinger.rttResults");
 
 }  // namespace pha::game

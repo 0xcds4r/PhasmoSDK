@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/EventSystems/BaseRaycaster.h"
-#include "game/types/UnityEngine/EventSystems/RaycastResult.h"
 
 namespace pha::game {
 
@@ -30,39 +30,281 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_GameObject_;
-struct System_Collections_Generic_List_RaycastResult_;
-struct System_Text_StringBuilder;
-struct UnityEngine_EventSystems_PointerEventData;
-
-struct alignas(8) VIVE_OpenXR_Raycast_RaycastImpl : ::pha::game::UnityEngine_EventSystems_BaseRaycaster {
-    ::pha::game::System_Text_StringBuilder* m_sb;  // 0x28
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Raycast_RaycastImpl : ::pha::game::UnityEngine_EventSystems_BaseRaycaster {
+    Il2CppObject* m_sb;  // 0x28
     bool m_IgnoreReversedGraphics;  // 0x30
     uint8_t _pad_0x31[0x3];
     float m_PhysicsCastDistance;  // 0x34
-    ::pha::unity::LayerMask m_PhysicsEventMask;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::unity::Camera* m_Camera;  // 0x40
+    Il2CppObject* m_PhysicsEventMask;  // 0x38
+    Il2CppObject* m_Camera;  // 0x40
     int32_t printFrame;  // 0x48
     bool printIntervalLog;  // 0x4c
     bool m_Interactable;  // 0x4d
     uint8_t _pad_0x4e[0x2];
-    ::pha::game::UnityEngine_EventSystems_PointerEventData* pointerData;  // 0x50
-    ::pha::unity::Vector3 pointerLocalOffset;  // 0x58
-    ::pha::unity::Vector3 physicsWorldPosition;  // 0x64
-    ::pha::unity::Vector2 graphicScreenPosition;  // 0x70
-    ::pha::game::System_Collections_Generic_List_RaycastResult_* resultAppendList;  // 0x78
-    ::pha::game::UnityEngine_EventSystems_RaycastResult currentRaycastResult;  // 0x80
-    ::pha::unity::GameObject* raycastObject;  // 0xd0
-    ::pha::game::System_Collections_Generic_List_GameObject_* s_raycastObjects;  // 0xd8
-    ::pha::unity::GameObject* raycastObjectEx;  // 0xe0
-    ::pha::game::System_Collections_Generic_List_GameObject_* s_raycastObjectsEx;  // 0xe8
-    ::pha::unity::Ray ray;  // 0xf0
-    ::pha::unity::Vector3 hitScreenPos;  // 0x108
-    ::pha::unity::Vector2 hitScreenPos2D;  // 0x114
+    Il2CppObject* pointerData;  // 0x50
+    Il2CppObject* pointerLocalOffset;  // 0x58
+    uint8_t _pad_0x60[0x4];
+    Il2CppObject* physicsWorldPosition;  // 0x64
+    uint8_t _pad_0x6c[0x4];
+    Il2CppObject* graphicScreenPosition;  // 0x70
+    Il2CppObject* resultAppendList;  // 0x78
+    Il2CppObject* currentRaycastResult;  // 0x80
+    uint8_t _pad_0x88[0x48];
+    Il2CppObject* raycastObject;  // 0xd0
+    Il2CppObject* s_raycastObjects;  // 0xd8
+    Il2CppObject* raycastObjectEx;  // 0xe0
+    Il2CppObject* s_raycastObjectsEx;  // 0xe8
+    Il2CppObject* ray;  // 0xf0
+    uint8_t _pad_0xf8[0x10];
+    Il2CppObject* hitScreenPos;  // 0x108
+    uint8_t _pad_0x110[0x4];
+    Il2CppObject* hitScreenPos2D;  // 0x114
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Raycast.RaycastImpl");
+        return klass;
+    }
+    Il2CppObject* get_sb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void DEBUG(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IgnoreReversedGraphics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreReversedGraphics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IgnoreReversedGraphics(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IgnoreReversedGraphics", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_PhysicsCastDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PhysicsCastDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_PhysicsCastDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PhysicsCastDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_PhysicsEventMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PhysicsEventMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PhysicsEventMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PhysicsEventMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_eventCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetFirstRaycastResult(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFirstRaycastResult", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static int32_t RaycastResultComparator(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaycastResultComparator", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    bool UseEyeData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseEyeData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdatePointerDataPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePointerDataPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetEventData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetEventData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Raycast(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GraphicRaycast(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GraphicRaycast", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void PhysicsRaycast(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PhysicsRaycast", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CopyList(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyList", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ExitEnterHandler(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExitEnterHandler", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void HoverHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoverHandler", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DownHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DownHandler", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpHandler", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DragHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DragHandler", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SubmitHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubmitHandler", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleRaycastEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleRaycastEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool OnDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool OnHold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool OnSubmit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubmit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x11c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Raycast_RaycastImpl) == 0x120, "sizeof(VIVE_OpenXR_Raycast_RaycastImpl)");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, m_sb) == 0x28, "VIVE_OpenXR_Raycast_RaycastImpl.m_sb");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, m_IgnoreReversedGraphics) == 0x30, "VIVE_OpenXR_Raycast_RaycastImpl.m_IgnoreReversedGraphics");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, m_PhysicsCastDistance) == 0x34, "VIVE_OpenXR_Raycast_RaycastImpl.m_PhysicsCastDistance");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, m_PhysicsEventMask) == 0x38, "VIVE_OpenXR_Raycast_RaycastImpl.m_PhysicsEventMask");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, m_Camera) == 0x40, "VIVE_OpenXR_Raycast_RaycastImpl.m_Camera");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, printFrame) == 0x48, "VIVE_OpenXR_Raycast_RaycastImpl.printFrame");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, printIntervalLog) == 0x4c, "VIVE_OpenXR_Raycast_RaycastImpl.printIntervalLog");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, m_Interactable) == 0x4d, "VIVE_OpenXR_Raycast_RaycastImpl.m_Interactable");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, pointerData) == 0x50, "VIVE_OpenXR_Raycast_RaycastImpl.pointerData");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, pointerLocalOffset) == 0x58, "VIVE_OpenXR_Raycast_RaycastImpl.pointerLocalOffset");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, physicsWorldPosition) == 0x64, "VIVE_OpenXR_Raycast_RaycastImpl.physicsWorldPosition");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, graphicScreenPosition) == 0x70, "VIVE_OpenXR_Raycast_RaycastImpl.graphicScreenPosition");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, resultAppendList) == 0x78, "VIVE_OpenXR_Raycast_RaycastImpl.resultAppendList");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, currentRaycastResult) == 0x80, "VIVE_OpenXR_Raycast_RaycastImpl.currentRaycastResult");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, raycastObject) == 0xd0, "VIVE_OpenXR_Raycast_RaycastImpl.raycastObject");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, s_raycastObjects) == 0xd8, "VIVE_OpenXR_Raycast_RaycastImpl.s_raycastObjects");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, raycastObjectEx) == 0xe0, "VIVE_OpenXR_Raycast_RaycastImpl.raycastObjectEx");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, s_raycastObjectsEx) == 0xe8, "VIVE_OpenXR_Raycast_RaycastImpl.s_raycastObjectsEx");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, ray) == 0xf0, "VIVE_OpenXR_Raycast_RaycastImpl.ray");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, hitScreenPos) == 0x108, "VIVE_OpenXR_Raycast_RaycastImpl.hitScreenPos");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastImpl, hitScreenPos2D) == 0x114, "VIVE_OpenXR_Raycast_RaycastImpl.hitScreenPos2D");
 
 }  // namespace pha::game

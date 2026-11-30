@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,84 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_ExecutionContext;
-
-struct alignas(8) System_Net_ContextAwareResult : ::pha::game::System_Net_LazyAsyncResult {
-    ::pha::game::System_Threading_ExecutionContext* _context;  // 0x40
+#pragma pack(push, 1)
+struct System_Net_ContextAwareResult : ::pha::game::System_Net_LazyAsyncResult {
+    Il2CppObject* _context;  // 0x40
     Il2CppObject* _lock;  // 0x48
-    uint8_t _flags;  // 0x50
-    uint8_t _tail_0x51[0x7];
+    ::pha::game::ContextAwareResult_StateFlags _flags;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.ContextAwareResult");
+        return klass;
+    }
+    void SafeCaptureIdentity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SafeCaptureIdentity", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CleanupInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* StartPostingAsyncOp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartPostingAsyncOp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* StartPostingAsyncOp(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartPostingAsyncOp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool FinishPostingAsyncOp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishPostingAsyncOp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool CaptureOrComplete(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CaptureOrComplete", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Complete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Complete", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompleteCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteCallback", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_ContextAwareResult) == 0x58, "sizeof(System_Net_ContextAwareResult)");
+static_assert(offsetof(System_Net_ContextAwareResult, _context) == 0x40, "System_Net_ContextAwareResult._context");
+static_assert(offsetof(System_Net_ContextAwareResult, _lock) == 0x48, "System_Net_ContextAwareResult._lock");
+static_assert(offsetof(System_Net_ContextAwareResult, _flags) == 0x50, "System_Net_ContextAwareResult._flags");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_RendererList {
-    uintptr_t context;  // 0x0
+    Il2CppObject* context;  // 0x0
     uint32_t index;  // 0x8
     uint32_t frame;  // 0xc
     uint32_t type;  // 0x10
-    uint8_t _tail_0x14[0x4];
+    uint32_t contextID;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.RendererList");
+        return klass;
+    }
+    bool get_isValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_RendererList) == 0x18, "sizeof(UnityEngine_Rendering_RendererList)");
+static_assert(offsetof(UnityEngine_Rendering_RendererList, context) == 0x0, "UnityEngine_Rendering_RendererList.context");
+static_assert(offsetof(UnityEngine_Rendering_RendererList, index) == 0x8, "UnityEngine_Rendering_RendererList.index");
+static_assert(offsetof(UnityEngine_Rendering_RendererList, frame) == 0xc, "UnityEngine_Rendering_RendererList.frame");
+static_assert(offsetof(UnityEngine_Rendering_RendererList, type) == 0x10, "UnityEngine_Rendering_RendererList.type");
+static_assert(offsetof(UnityEngine_Rendering_RendererList, contextID) == 0x14, "UnityEngine_Rendering_RendererList.contextID");
 
 }  // namespace pha::game

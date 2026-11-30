@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Collections/Specialized/BitVector32.h"
 #include "game/types/System/ComponentModel/PropertyDescriptor.h"
 
 namespace pha::game {
@@ -30,28 +30,257 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_EventDescriptor;
-struct System_Reflection_MethodInfo;
-struct System_Reflection_PropertyInfo;
-struct System_Type;
-
-struct alignas(8) System_ComponentModel_ReflectPropertyDescriptor : ::pha::game::System_ComponentModel_PropertyDescriptor {
-    ::pha::game::System_Collections_Specialized_BitVector32 state;  // 0x88
-    uint8_t _pad_0x8c[0x4];
-    ::pha::game::System_Type* componentClass;  // 0x90
-    ::pha::game::System_Type* type;  // 0x98
+#pragma pack(push, 1)
+struct System_ComponentModel_ReflectPropertyDescriptor : ::pha::game::System_ComponentModel_PropertyDescriptor {
+    Il2CppObject* state;  // 0x88
+    Il2CppObject* componentClass;  // 0x90
+    Il2CppObject* type;  // 0x98
     Il2CppObject* defaultValue;  // 0xa0
     Il2CppObject* ambientValue;  // 0xa8
-    ::pha::game::System_Reflection_PropertyInfo* propInfo;  // 0xb0
-    ::pha::game::System_Reflection_MethodInfo* getMethod;  // 0xb8
-    ::pha::game::System_Reflection_MethodInfo* setMethod;  // 0xc0
-    ::pha::game::System_Reflection_MethodInfo* shouldSerializeMethod;  // 0xc8
-    ::pha::game::System_Reflection_MethodInfo* resetMethod;  // 0xd0
-    ::pha::game::System_ComponentModel_EventDescriptor* realChangedEvent;  // 0xd8
-    ::pha::game::System_ComponentModel_EventDescriptor* realIPropChangedEvent;  // 0xe0
-    ::pha::game::System_Type* receiverType;  // 0xe8
+    Il2CppObject* propInfo;  // 0xb0
+    Il2CppObject* getMethod;  // 0xb8
+    Il2CppObject* setMethod;  // 0xc0
+    Il2CppObject* shouldSerializeMethod;  // 0xc8
+    Il2CppObject* resetMethod;  // 0xd0
+    Il2CppObject* realChangedEvent;  // 0xd8
+    Il2CppObject* realIPropChangedEvent;  // 0xe0
+    Il2CppObject* receiverType;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.ReflectPropertyDescriptor");
+        return klass;
+    }
+    Il2CppObject* get_AmbientValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AmbientValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChangedEventValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChangedEventValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_IPropChangedEventValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IPropChangedEventValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_IPropChangedEventValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IPropChangedEventValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ComponentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ComponentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DefaultValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_GetMethodValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GetMethodValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsExtender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsExtender", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_PropertyType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PropertyType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ResetMethodValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResetMethodValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SetMethodValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SetMethodValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ShouldSerializeMethodValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShouldSerializeMethodValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddValueChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddValueChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ExtenderCanResetValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtenderCanResetValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* ExtenderGetReceiverType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtenderGetReceiverType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ExtenderGetType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtenderGetType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ExtenderGetValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtenderGetValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void ExtenderResetValue(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtenderResetValue", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ExtenderSetValue(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtenderSetValue", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool ExtenderShouldSerializeValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtenderShouldSerializeValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool CanResetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanResetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void FillAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillAttributes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnINotifyPropertyChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnINotifyPropertyChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnValueChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValueChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveValueChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveValueChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ResetValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ShouldSerializeValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldSerializeValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_SupportsChangeEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SupportsChangeEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_ReflectPropertyDescriptor) == 0xf0, "sizeof(System_ComponentModel_ReflectPropertyDescriptor)");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, state) == 0x88, "System_ComponentModel_ReflectPropertyDescriptor.state");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, componentClass) == 0x90, "System_ComponentModel_ReflectPropertyDescriptor.componentClass");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, type) == 0x98, "System_ComponentModel_ReflectPropertyDescriptor.type");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, defaultValue) == 0xa0, "System_ComponentModel_ReflectPropertyDescriptor.defaultValue");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, ambientValue) == 0xa8, "System_ComponentModel_ReflectPropertyDescriptor.ambientValue");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, propInfo) == 0xb0, "System_ComponentModel_ReflectPropertyDescriptor.propInfo");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, getMethod) == 0xb8, "System_ComponentModel_ReflectPropertyDescriptor.getMethod");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, setMethod) == 0xc0, "System_ComponentModel_ReflectPropertyDescriptor.setMethod");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, shouldSerializeMethod) == 0xc8, "System_ComponentModel_ReflectPropertyDescriptor.shouldSerializeMethod");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, resetMethod) == 0xd0, "System_ComponentModel_ReflectPropertyDescriptor.resetMethod");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, realChangedEvent) == 0xd8, "System_ComponentModel_ReflectPropertyDescriptor.realChangedEvent");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, realIPropChangedEvent) == 0xe0, "System_ComponentModel_ReflectPropertyDescriptor.realIPropChangedEvent");
+static_assert(offsetof(System_ComponentModel_ReflectPropertyDescriptor, receiverType) == 0xe8, "System_ComponentModel_ReflectPropertyDescriptor.receiverType");
 
 }  // namespace pha::game

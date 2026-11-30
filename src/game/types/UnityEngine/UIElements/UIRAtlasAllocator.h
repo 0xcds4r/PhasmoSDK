@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,159 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_UIRAtlasAllocator_AreaNode;
-struct UnityEngine_UIElements_UIRAtlasAllocator_Row;
+struct UIRAtlasAllocator_AreaNode;
+struct UIRAtlasAllocator_Row;
 
-struct alignas(8) UnityEngine_UIElements_UIRAtlasAllocator : ::pha::il2cpp::Il2CppObject {
-    int32_t _maxAtlasSize_k__BackingField;  // 0x10
-    int32_t _maxImageWidth_k__BackingField;  // 0x14
-    int32_t _maxImageHeight_k__BackingField;  // 0x18
-    int32_t _virtualWidth_k__BackingField;  // 0x1c
-    int32_t _virtualHeight_k__BackingField;  // 0x20
-    int32_t _physicalWidth_k__BackingField;  // 0x24
-    int32_t _physicalHeight_k__BackingField;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_UIElements_UIRAtlasAllocator_AreaNode* m_FirstUnpartitionedArea;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_UIElements_UIRAtlasAllocator_Row*>* m_OpenRows;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIRAtlasAllocator : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x20];
+    ::pha::game::UIRAtlasAllocator_AreaNode* m_FirstUnpartitionedArea;  // 0x30
+    ::pha::game::UIRAtlasAllocator_Row* m_OpenRows;  // 0x38
     int32_t m_1SidePadding;  // 0x40
     int32_t m_2SidePadding;  // 0x44
-    bool _disposed_k__BackingField;  // 0x48
-    uint8_t _tail_0x49[0x7];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIRAtlasAllocator");
+        return klass;
+    }
+    int32_t get_maxAtlasSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxAtlasSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_maxImageWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxImageWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_maxImageHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxImageHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_virtualWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_virtualWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_virtualWidth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_virtualWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_virtualHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_virtualHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_virtualHeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_virtualHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_physicalWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_physicalWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_physicalWidth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_physicalWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_physicalHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_physicalHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_physicalHeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_physicalHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t GetLog2OfNextPower(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLog2OfNextPower", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    bool TryAllocate(int32_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAllocate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryPartitionArea(::pha::game::UIRAtlasAllocator_AreaNode* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryPartitionArea", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void BuildAreas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAreas", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIRAtlasAllocator) == 0x50, "sizeof(UnityEngine_UIElements_UIRAtlasAllocator)");
+static_assert(offsetof(UnityEngine_UIElements_UIRAtlasAllocator, m_FirstUnpartitionedArea) == 0x30, "UnityEngine_UIElements_UIRAtlasAllocator.m_FirstUnpartitionedArea");
+static_assert(offsetof(UnityEngine_UIElements_UIRAtlasAllocator, m_OpenRows) == 0x38, "UnityEngine_UIElements_UIRAtlasAllocator.m_OpenRows");
+static_assert(offsetof(UnityEngine_UIElements_UIRAtlasAllocator, m_1SidePadding) == 0x40, "UnityEngine_UIElements_UIRAtlasAllocator.m_1SidePadding");
+static_assert(offsetof(UnityEngine_UIElements_UIRAtlasAllocator, m_2SidePadding) == 0x44, "UnityEngine_UIElements_UIRAtlasAllocator.m_2SidePadding");
 
 }  // namespace pha::game

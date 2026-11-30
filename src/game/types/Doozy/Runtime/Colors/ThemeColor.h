@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Colors_ThemeColor : ::pha::il2cpp::Il2CppObject {
-    bool _isDarkTheme_k__BackingField;  // 0x10
-    uint8_t _pad_0x11[0x3];
-    ::pha::unity::Color ColorOnDark;  // 0x14
-    ::pha::unity::Color ColorOnLight;  // 0x24
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct Doozy_Runtime_Colors_ThemeColor : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x4];
+    Il2CppObject* ColorOnDark;  // 0x14
+    uint8_t _pad_0x1c[0x8];
+    Il2CppObject* ColorOnLight;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Colors.ThemeColor");
+        return klass;
+    }
+    Il2CppObject* get_color() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_color", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_isDarkTheme(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isDarkTheme", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isDarkTheme() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDarkTheme", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Colors_ThemeColor) == 0x38, "sizeof(Doozy_Runtime_Colors_ThemeColor)");
+static_assert(offsetof(Doozy_Runtime_Colors_ThemeColor, ColorOnDark) == 0x14, "Doozy_Runtime_Colors_ThemeColor.ColorOnDark");
+static_assert(offsetof(Doozy_Runtime_Colors_ThemeColor, ColorOnLight) == 0x24, "Doozy_Runtime_Colors_ThemeColor.ColorOnLight");
 
 }  // namespace pha::game

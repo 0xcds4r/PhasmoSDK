@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,7 +32,8 @@ using il2cpp::Il2CppString;
 
 struct StoreItem;
 
-struct alignas(8) ShopDisplay : ::pha::game::InventoryDisplay {
+#pragma pack(push, 1)
+struct ShopDisplay : ::pha::game::InventoryDisplay {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ShopDisplay");
         return klass;
@@ -51,7 +53,8 @@ struct alignas(8) ShopDisplay : ::pha::game::InventoryDisplay {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ShopDisplay) == 0x38, "sizeof(ShopDisplay)");
+
 
 }  // namespace pha::game

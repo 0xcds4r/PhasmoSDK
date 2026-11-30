@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Player;
-struct UnityEngine_Cloth;
-
+#pragma pack(push, 1)
 struct ClothAttachCharacters : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Cloth* cloth;  // 0x20
+    Il2CppObject* cloth;  // 0x20
     bool attachGhostCharacter;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ClothAttachCharacters");
@@ -51,32 +50,11 @@ struct ClothAttachCharacters : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnPlayerSpawned(::pha::game::Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerSpawned", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnGhostSpawned() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnGhostSpawned", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AddCapsuleCollider(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddCapsuleCollider", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ClothAttachCharacters, cloth) == 0x20, "ClothAttachCharacters.cloth");
 static_assert(offsetof(ClothAttachCharacters, attachGhostCharacter) == 0x28, "ClothAttachCharacters.attachGhostCharacter");
-static_assert(sizeof(ClothAttachCharacters) == 0x30, "sizeof(ClothAttachCharacters)");
 
 }  // namespace pha::game

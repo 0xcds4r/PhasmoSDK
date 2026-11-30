@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,186 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_CompositionLayer_;
-struct VIVE_OpenXR_CompositionLayer_CompositionLayerManager_CompositionLayerManagerOnBeforeRender;
-struct VIVE_OpenXR_CompositionLayer_ViveCompositionLayer;
+struct CompositionLayerManager_CompositionLayerManagerOnBeforeRender;
 
-struct alignas(8) VIVE_OpenXR_CompositionLayer_CompositionLayerManager : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_CompositionLayer_CompositionLayerManager : ::pha::unity::MonoBehaviour {
     uint32_t maxLayerCount;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Collections_Generic_List_CompositionLayer_* compositionLayers;  // 0x28
-    ::pha::game::System_Collections_Generic_List_CompositionLayer_* compositionLayersToBeSubscribed;  // 0x30
-    ::pha::game::System_Collections_Generic_List_CompositionLayer_* compositionLayersToBeUnsubscribed;  // 0x38
+    Il2CppObject* compositionLayers;  // 0x28
+    Il2CppObject* compositionLayersToBeSubscribed;  // 0x30
+    Il2CppObject* compositionLayersToBeUnsubscribed;  // 0x38
     bool isOnBeforeRenderSubscribed;  // 0x40
     uint8_t _pad_0x41[0x7];
-    ::pha::game::VIVE_OpenXR_CompositionLayer_ViveCompositionLayer* compositionLayerFeature;  // 0x48
-    ::pha::game::VIVE_OpenXR_CompositionLayer_CompositionLayerManager_CompositionLayerManagerOnBeforeRender* CompositionLayerManagerOnBeforeRenderDelegate;  // 0x50
+    Il2CppObject* compositionLayerFeature;  // 0x48
+    ::pha::game::CompositionLayerManager_CompositionLayerManagerOnBeforeRender* CompositionLayerManagerOnBeforeRenderDelegate;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.CompositionLayer.CompositionLayerManager");
+        return klass;
+    }
+    static void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WARNING(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ERROR(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool CompositionLayerManagerExists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompositionLayerManagerExists", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    int32_t MaxLayerCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaxLayerCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t RemainingLayerCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemainingLayerCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t CurrentLayerCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CurrentLayerCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_CompositionLayerManagerOnBeforeRenderDelegate(::pha::game::CompositionLayerManager_CompositionLayerManagerOnBeforeRender* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_CompositionLayerManagerOnBeforeRenderDelegate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_CompositionLayerManagerOnBeforeRenderDelegate(::pha::game::CompositionLayerManager_CompositionLayerManagerOnBeforeRender* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_CompositionLayerManagerOnBeforeRenderDelegate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnBeforeRender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeRender", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SubscribeToLayerManager(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubscribeToLayerManager", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnsubscribeFromLayerManager(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsubscribeFromLayerManager", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateLayerStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLayerStatus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SortCompositionLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortCompositionLayers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RenderCompositionLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderCompositionLayers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMaxLayerCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMaxLayerCount", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_CompositionLayer_CompositionLayerManager) == 0x58, "sizeof(VIVE_OpenXR_CompositionLayer_CompositionLayerManager)");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerManager, maxLayerCount) == 0x20, "VIVE_OpenXR_CompositionLayer_CompositionLayerManager.maxLayerCount");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerManager, compositionLayers) == 0x28, "VIVE_OpenXR_CompositionLayer_CompositionLayerManager.compositionLayers");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerManager, compositionLayersToBeSubscribed) == 0x30, "VIVE_OpenXR_CompositionLayer_CompositionLayerManager.compositionLayersToBeSubscribed");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerManager, compositionLayersToBeUnsubscribed) == 0x38, "VIVE_OpenXR_CompositionLayer_CompositionLayerManager.compositionLayersToBeUnsubscribed");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerManager, isOnBeforeRenderSubscribed) == 0x40, "VIVE_OpenXR_CompositionLayer_CompositionLayerManager.isOnBeforeRenderSubscribed");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerManager, compositionLayerFeature) == 0x48, "VIVE_OpenXR_CompositionLayer_CompositionLayerManager.compositionLayerFeature");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerManager, CompositionLayerManagerOnBeforeRenderDelegate) == 0x50, "VIVE_OpenXR_CompositionLayer_CompositionLayerManager.CompositionLayerManagerOnBeforeRenderDelegate");
 
 }  // namespace pha::game

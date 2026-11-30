@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_TTSMessage_;
-struct System_EventHandler_ITTSMessageQueueEventArgs_;
-struct Unity_Services_Vivox_TextToSpeech;
-
-struct alignas(8) Unity_Services_Vivox_TTSMessageQueue : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_TTSMessage_* _messages;  // 0x10
-    ::pha::game::Unity_Services_Vivox_TextToSpeech* _parentTTS;  // 0x18
-    ::pha::game::System_EventHandler_ITTSMessageQueueEventArgs_* BeforeMessageRemoved;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_TTSMessageQueue : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _messages;  // 0x10
+    Il2CppObject* _parentTTS;  // 0x18
+    Il2CppObject* BeforeMessageRemoved;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.TTSMessageQueue");
+        return klass;
+    }
+    void Cleanup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_TTSMessageQueue) == 0x28, "sizeof(Unity_Services_Vivox_TTSMessageQueue)");
+static_assert(offsetof(Unity_Services_Vivox_TTSMessageQueue, _messages) == 0x10, "Unity_Services_Vivox_TTSMessageQueue._messages");
+static_assert(offsetof(Unity_Services_Vivox_TTSMessageQueue, _parentTTS) == 0x18, "Unity_Services_Vivox_TTSMessageQueue._parentTTS");
+static_assert(offsetof(Unity_Services_Vivox_TTSMessageQueue, BeforeMessageRemoved) == 0x20, "Unity_Services_Vivox_TTSMessageQueue.BeforeMessageRemoved");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_SHA512Managed : ::pha::game::System_Security_Cryptography_SHA512 {
-    Il2CppArray<uint8_t>* _buffer;  // 0x28
+#pragma pack(push, 1)
+struct System_Security_Cryptography_SHA512Managed : ::pha::game::System_Security_Cryptography_SHA512 {
+    uint8_t _buffer;  // 0x28
+    uint8_t _pad_0x29[0x7];
     uint64_t _count;  // 0x30
-    Il2CppArray<uint64_t>* _stateSHA512;  // 0x38
-    Il2CppArray<uint64_t>* _W;  // 0x40
+    uint64_t _stateSHA512;  // 0x38
+    uint64_t _W;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.SHA512Managed");
+        return klass;
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HashCore(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashCore", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t HashFinal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashFinal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void InitializeState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void _HashData(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_HashData", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t _EndHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("_EndHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    static void SHATransform(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SHATransform", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static uint64_t RotateRight(uint64_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateRight", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1);
+    }
+    static uint64_t Ch(uint64_t a0, uint64_t a1, uint64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Ch", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1, a2);
+    }
+    static uint64_t Maj(uint64_t a0, uint64_t a1, uint64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Maj", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1, a2);
+    }
+    static uint64_t Sigma_0(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sigma_0", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static uint64_t Sigma_1(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sigma_1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static uint64_t sigma_0(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("sigma_0", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static uint64_t sigma_1(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("sigma_1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static void SHA512Expand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SHA512Expand", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_SHA512Managed) == 0x48, "sizeof(System_Security_Cryptography_SHA512Managed)");
+static_assert(offsetof(System_Security_Cryptography_SHA512Managed, _buffer) == 0x28, "System_Security_Cryptography_SHA512Managed._buffer");
+static_assert(offsetof(System_Security_Cryptography_SHA512Managed, _count) == 0x30, "System_Security_Cryptography_SHA512Managed._count");
+static_assert(offsetof(System_Security_Cryptography_SHA512Managed, _stateSHA512) == 0x38, "System_Security_Cryptography_SHA512Managed._stateSHA512");
+static_assert(offsetof(System_Security_Cryptography_SHA512Managed, _W) == 0x40, "System_Security_Cryptography_SHA512Managed._W");
 
 }  // namespace pha::game

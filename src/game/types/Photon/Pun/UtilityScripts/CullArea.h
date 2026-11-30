@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,133 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_UtilityScripts_CellTree;
-struct System_Collections_Generic_Dictionary_int__GameObject_;
-
-struct alignas(8) Photon_Pun_UtilityScripts_CullArea : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_CullArea : ::pha::unity::MonoBehaviour {
     uint8_t FIRST_GROUP_ID;  // 0x20
     uint8_t _pad_0x21[0x7];
-    Il2CppArray<int32_t>* SUBDIVISION_FIRST_LEVEL_ORDER;  // 0x28
-    Il2CppArray<int32_t>* SUBDIVISION_SECOND_LEVEL_ORDER;  // 0x30
-    Il2CppArray<int32_t>* SUBDIVISION_THIRD_LEVEL_ORDER;  // 0x38
-    ::pha::unity::Vector2 Center;  // 0x40
-    ::pha::unity::Vector2 Size;  // 0x48
-    Il2CppArray<::pha::unity::Vector2*>* Subdivisions;  // 0x50
+    int32_t SUBDIVISION_FIRST_LEVEL_ORDER;  // 0x28
+    uint8_t _pad_0x2c[0x4];
+    int32_t SUBDIVISION_SECOND_LEVEL_ORDER;  // 0x30
+    uint8_t _pad_0x34[0x4];
+    int32_t SUBDIVISION_THIRD_LEVEL_ORDER;  // 0x38
+    uint8_t _pad_0x3c[0x4];
+    Il2CppObject* Center;  // 0x40
+    Il2CppObject* Size;  // 0x48
+    Il2CppObject* Subdivisions;  // 0x50
     int32_t NumberOfSubdivisions;  // 0x58
-    int32_t _CellCount_k__BackingField;  // 0x5c
-    ::pha::game::Photon_Pun_UtilityScripts_CellTree* _CellTree_k__BackingField;  // 0x60
-    ::pha::game::System_Collections_Generic_Dictionary_int__GameObject_* _Map_k__BackingField;  // 0x68
+    uint8_t _pad_0x5c[0x14];
     bool YIsUpAxis;  // 0x70
     bool RecreateCellHierarchy;  // 0x71
     uint8_t idCounter;  // 0x72
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.CullArea");
+        return klass;
+    }
+    int32_t get_CellCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CellCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_CellCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CellCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CellTree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CellTree", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CellTree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CellTree", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Map() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Map", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Map(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Map", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmos", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateCellHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCellHierarchy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateChildCells(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateChildCells", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DrawCells() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawCells", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsCellCountAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCellCountAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetActiveCells(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActiveCells", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
     uint8_t _tail_0x73[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_CullArea) == 0x78, "sizeof(Photon_Pun_UtilityScripts_CullArea)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullArea, FIRST_GROUP_ID) == 0x20, "Photon_Pun_UtilityScripts_CullArea.FIRST_GROUP_ID");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullArea, SUBDIVISION_FIRST_LEVEL_ORDER) == 0x28, "Photon_Pun_UtilityScripts_CullArea.SUBDIVISION_FIRST_LEVEL_ORDER");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullArea, SUBDIVISION_SECOND_LEVEL_ORDER) == 0x30, "Photon_Pun_UtilityScripts_CullArea.SUBDIVISION_SECOND_LEVEL_ORDER");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullArea, SUBDIVISION_THIRD_LEVEL_ORDER) == 0x38, "Photon_Pun_UtilityScripts_CullArea.SUBDIVISION_THIRD_LEVEL_ORDER");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullArea, Center) == 0x40, "Photon_Pun_UtilityScripts_CullArea.Center");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullArea, Size) == 0x48, "Photon_Pun_UtilityScripts_CullArea.Size");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullArea, Subdivisions) == 0x50, "Photon_Pun_UtilityScripts_CullArea.Subdivisions");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullArea, NumberOfSubdivisions) == 0x58, "Photon_Pun_UtilityScripts_CullArea.NumberOfSubdivisions");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullArea, YIsUpAxis) == 0x70, "Photon_Pun_UtilityScripts_CullArea.YIsUpAxis");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullArea, RecreateCellHierarchy) == 0x71, "Photon_Pun_UtilityScripts_CullArea.RecreateCellHierarchy");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullArea, idCounter) == 0x72, "Photon_Pun_UtilityScripts_CullArea.idCounter");
 
 }  // namespace pha::game

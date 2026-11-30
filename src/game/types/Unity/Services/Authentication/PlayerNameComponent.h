@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_string_;
-struct Unity_Services_Authentication_IAuthenticationCache;
-
-struct alignas(8) Unity_Services_Authentication_PlayerNameComponent : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_PlayerName;  // 0x10
-    ::pha::game::System_Action_string_* PlayerNameChanged;  // 0x18
-    ::pha::game::Unity_Services_Authentication_IAuthenticationCache* m_Cache;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerNameComponent : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_PlayerName;  // 0x10
+    Il2CppObject* PlayerNameChanged;  // 0x18
+    Il2CppObject* m_Cache;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerNameComponent");
+        return klass;
+    }
+    Il2CppString* get_PlayerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_PlayerName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PlayerName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetPlayerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetPlayerName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerNameComponent) == 0x28, "sizeof(Unity_Services_Authentication_PlayerNameComponent)");
+static_assert(offsetof(Unity_Services_Authentication_PlayerNameComponent, m_PlayerName) == 0x10, "Unity_Services_Authentication_PlayerNameComponent.m_PlayerName");
+static_assert(offsetof(Unity_Services_Authentication_PlayerNameComponent, PlayerNameChanged) == 0x18, "Unity_Services_Authentication_PlayerNameComponent.PlayerNameChanged");
+static_assert(offsetof(Unity_Services_Authentication_PlayerNameComponent, m_Cache) == 0x20, "Unity_Services_Authentication_PlayerNameComponent.m_Cache");
 
 }  // namespace pha::game

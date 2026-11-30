@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,186 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_BipedReferences;
-struct RootMotion_FinalIK_BipedIKSolvers;
-
-struct alignas(8) RootMotion_FinalIK_BipedIK : ::pha::game::RootMotion_SolverManager {
-    ::pha::game::RootMotion_BipedReferences* references;  // 0x40
-    ::pha::game::RootMotion_FinalIK_BipedIKSolvers* solvers;  // 0x48
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_BipedIK : ::pha::game::RootMotion_SolverManager {
+    Il2CppObject* references;  // 0x40
+    Il2CppObject* solvers;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.BipedIK");
+        return klass;
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SupportGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ASThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ASThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetIKPositionWeight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKPositionWeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetIKRotationWeight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKRotationWeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void SetIKPositionWeight(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKPositionWeight", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetIKRotationWeight(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKRotationWeight", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetIKPosition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKPosition", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetIKRotation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKRotation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetIKPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetIKRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetLookAtWeight(float a0, float a1, float a2, float a3, float a4, float a5, float a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtWeight", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void SetLookAtPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetSpinePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSpinePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetSpineWeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSpineWeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetGoalIK(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGoalIK", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void InitiateBipedIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateBipedIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateBipedIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBipedIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetToDefaults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetToDefaults", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitiateSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateSolver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSolver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LogWarning(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogWarning", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_BipedIK) == 0x50, "sizeof(RootMotion_FinalIK_BipedIK)");
+static_assert(offsetof(RootMotion_FinalIK_BipedIK, references) == 0x40, "RootMotion_FinalIK_BipedIK.references");
+static_assert(offsetof(RootMotion_FinalIK_BipedIK, solvers) == 0x48, "RootMotion_FinalIK_BipedIK.solvers");
 
 }  // namespace pha::game

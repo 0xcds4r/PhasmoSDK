@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,87 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabState_FingerPinchState;
+struct HandGrabState_FingerPinchState;
 
-struct alignas(8) VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabState : ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabState {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabState : ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabState {
     bool m_IsLeft;  // 0x10
     uint8_t _pad_0x11[0x7];
-    Il2CppArray<::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabState_FingerPinchState*>* s_PinchStates;  // 0x18
-    int32_t pinchFingers;  // 0x20
-    int32_t updateFrame;  // 0x24
+    ::pha::game::HandGrabState_FingerPinchState* s_PinchStates;  // 0x18
+    Il2CppObject* pinchFingers;  // 0x20
+    int32_t updateFrame() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.HandGrabState");
+        return klass;
+    }
+    bool get_isLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_hand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool FingerPinchStateIsChanged(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FingerPinchStateIsChanged", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool HandGrabStateIsChanged(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandGrabStateIsChanged", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool HandKeepGrabbing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandKeepGrabbing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    float HandGrabNearStrength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandGrabNearStrength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppObject* GetJointPose(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetJointPose", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetDefaultJointRotationInGesture(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultJointRotationInGesture", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabState) == 0x28, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabState)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabState, m_IsLeft) == 0x10, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabState.m_IsLeft");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabState, s_PinchStates) == 0x18, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabState.s_PinchStates");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabState, pinchFingers) == 0x20, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabState.pinchFingers");
 
 }  // namespace pha::game

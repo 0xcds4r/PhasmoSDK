@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,133 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Cookie_;
-
-struct alignas(8) UnityWebSocketSharp_Net_CookieCollection : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_Cookie_* _list;  // 0x10
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_Net_CookieCollection : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _list;  // 0x10
     bool _readOnly;  // 0x18
     uint8_t _pad_0x19[0x7];
     Il2CppObject* _sync;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.Net.CookieCollection");
+        return klass;
+    }
+    Il2CppObject* get_Sorted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Sorted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t compareForSorted(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("compareForSorted", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static Il2CppObject* parseRequest(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("parseRequest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* parseResponse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("parseResponse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    int32_t search(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("search", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static Il2CppString* urlDecode(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("urlDecode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppObject* Parse(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_Net_CookieCollection) == 0x28, "sizeof(UnityWebSocketSharp_Net_CookieCollection)");
+static_assert(offsetof(UnityWebSocketSharp_Net_CookieCollection, _list) == 0x10, "UnityWebSocketSharp_Net_CookieCollection._list");
+static_assert(offsetof(UnityWebSocketSharp_Net_CookieCollection, _readOnly) == 0x18, "UnityWebSocketSharp_Net_CookieCollection._readOnly");
+static_assert(offsetof(UnityWebSocketSharp_Net_CookieCollection, _sync) == 0x20, "UnityWebSocketSharp_Net_CookieCollection._sync");
 
 }  // namespace pha::game

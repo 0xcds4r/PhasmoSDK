@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_Inertia_Body;
-struct RootMotion_FinalIK_OffsetModifier_OffsetLimits;
+struct Inertia_Body;
+struct OffsetModifier_OffsetLimits;
 
-struct alignas(8) RootMotion_FinalIK_Inertia : ::pha::game::RootMotion_FinalIK_OffsetModifier {
-    Il2CppArray<::pha::game::RootMotion_FinalIK_Inertia_Body*>* bodies;  // 0x38
-    Il2CppArray<::pha::game::RootMotion_FinalIK_OffsetModifier_OffsetLimits*>* limits;  // 0x40
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_Inertia : ::pha::game::RootMotion_FinalIK_OffsetModifier {
+    ::pha::game::Inertia_Body* bodies;  // 0x38
+    ::pha::game::OffsetModifier_OffsetLimits* limits;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.Inertia");
+        return klass;
+    }
+    void ResetBodies() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetBodies", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnModifyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnModifyOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_Inertia) == 0x48, "sizeof(RootMotion_FinalIK_Inertia)");
+static_assert(offsetof(RootMotion_FinalIK_Inertia, bodies) == 0x38, "RootMotion_FinalIK_Inertia.bodies");
+static_assert(offsetof(RootMotion_FinalIK_Inertia, limits) == 0x40, "RootMotion_FinalIK_Inertia.limits");
 
 }  // namespace pha::game

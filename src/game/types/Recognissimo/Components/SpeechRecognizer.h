@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Recognissimo/Components/SpeechRecognizer/SpeechRecognizerSettings.h"
 #include "game/types/Recognissimo/SpeechProcessor.h"
+#include "game/types/SpeechRecognizer/SpeechRecognizerSettings.h"
 
 namespace pha::game {
 
@@ -30,10 +31,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Recognissimo_Components_SpeechRecognizer : ::pha::game::Recognissimo_SpeechProcessor {
-    ::pha::game::Recognissimo_Components_SpeechRecognizer_SpeechRecognizerSettings settings;  // 0x78
+#pragma pack(push, 1)
+struct Recognissimo_Components_SpeechRecognizer : ::pha::game::Recognissimo_SpeechProcessor {
+    ::pha::game::SpeechRecognizer_SpeechRecognizerSettings settings;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.Components.SpeechRecognizer");
+        return klass;
+    }
+    Il2CppObject* get_Vocabulary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Vocabulary", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ResultReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResultReady", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_PartialResultReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PartialResultReady", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Alternatives() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Alternatives", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_EnableDetails() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnableDetails", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EnableDetails(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnableDetails", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Alternatives(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Alternatives", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Vocabulary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Vocabulary", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_Components_SpeechRecognizer) == 0x98, "sizeof(Recognissimo_Components_SpeechRecognizer)");
+static_assert(offsetof(Recognissimo_Components_SpeechRecognizer, settings) == 0x78, "Recognissimo_Components_SpeechRecognizer.settings");
 
 }  // namespace pha::game

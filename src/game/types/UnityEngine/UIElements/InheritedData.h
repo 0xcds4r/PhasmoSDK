@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/FontDefinition.h"
-#include "game/types/UnityEngine/UIElements/Length.h"
-#include "game/types/UnityEngine/UIElements/TextShadow.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,27 +28,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Font;
-
-struct alignas(8) UnityEngine_UIElements_InheritedData : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Color color;  // 0x10
-    ::pha::game::UnityEngine_UIElements_Length fontSize;  // 0x20
-    ::pha::game::UnityEngine_UIElements_Length letterSpacing;  // 0x28
-    ::pha::game::UnityEngine_UIElements_TextShadow textShadow;  // 0x30
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_Font* unityFont;  // 0x50
-    ::pha::game::UnityEngine_UIElements_FontDefinition unityFontDefinition;  // 0x58
-    int32_t unityFontStyleAndWeight;  // 0x68
-    uint8_t _pad_0x6c[0x4];
-    ::pha::game::UnityEngine_UIElements_Length unityParagraphSpacing;  // 0x70
-    int32_t unityTextAlign;  // 0x78
-    ::pha::unity::Color unityTextOutlineColor;  // 0x7c
-    float unityTextOutlineWidth;  // 0x8c
-    int32_t visibility;  // 0x90
-    int32_t whiteSpace;  // 0x94
-    ::pha::game::UnityEngine_UIElements_Length wordSpacing;  // 0x98
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_InheritedData {
+    Il2CppObject* color;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* fontSize;  // 0x10
+    Il2CppObject* letterSpacing;  // 0x18
+    Il2CppObject* textShadow;  // 0x20
+    uint8_t _pad_0x28[0x14];
+    Il2CppObject* unityEditorTextRenderingMode;  // 0x3c
+    Il2CppObject* unityFont() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* unityFontDefinition;  // 0x48
+    uint8_t _pad_0x50[0x8];
+    Il2CppObject* unityFontStyleAndWeight;  // 0x58
+    Il2CppObject* unityParagraphSpacing() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5c, sizeof(value)); return value; }
+    uint8_t _pad_0x60[0x4];
+    Il2CppObject* unityTextAlign;  // 0x64
+    Il2CppObject* unityTextGenerator() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x68, sizeof(value)); return value; }
+    Il2CppObject* unityTextOutlineColor;  // 0x6c
+    uint8_t _pad_0x74[0x8];
+    float unityTextOutlineWidth;  // 0x7c
+    Il2CppObject* visibility;  // 0x80
+    Il2CppObject* whiteSpace() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x84, sizeof(value)); return value; }
+    Il2CppObject* wordSpacing;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.InheritedData");
+        return klass;
+    }
+    Il2CppObject* Copy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_InheritedData) == 0xa0, "sizeof(UnityEngine_UIElements_InheritedData)");
+static_assert(offsetof(UnityEngine_UIElements_InheritedData, color) == 0x0, "UnityEngine_UIElements_InheritedData.color");
+static_assert(offsetof(UnityEngine_UIElements_InheritedData, fontSize) == 0x10, "UnityEngine_UIElements_InheritedData.fontSize");
+static_assert(offsetof(UnityEngine_UIElements_InheritedData, letterSpacing) == 0x18, "UnityEngine_UIElements_InheritedData.letterSpacing");
+static_assert(offsetof(UnityEngine_UIElements_InheritedData, textShadow) == 0x20, "UnityEngine_UIElements_InheritedData.textShadow");
+static_assert(offsetof(UnityEngine_UIElements_InheritedData, unityEditorTextRenderingMode) == 0x3c, "UnityEngine_UIElements_InheritedData.unityEditorTextRenderingMode");
+static_assert(offsetof(UnityEngine_UIElements_InheritedData, unityFontDefinition) == 0x48, "UnityEngine_UIElements_InheritedData.unityFontDefinition");
+static_assert(offsetof(UnityEngine_UIElements_InheritedData, unityFontStyleAndWeight) == 0x58, "UnityEngine_UIElements_InheritedData.unityFontStyleAndWeight");
+static_assert(offsetof(UnityEngine_UIElements_InheritedData, unityTextAlign) == 0x64, "UnityEngine_UIElements_InheritedData.unityTextAlign");
+static_assert(offsetof(UnityEngine_UIElements_InheritedData, unityTextOutlineColor) == 0x6c, "UnityEngine_UIElements_InheritedData.unityTextOutlineColor");
+static_assert(offsetof(UnityEngine_UIElements_InheritedData, unityTextOutlineWidth) == 0x7c, "UnityEngine_UIElements_InheritedData.unityTextOutlineWidth");
+static_assert(offsetof(UnityEngine_UIElements_InheritedData, visibility) == 0x80, "UnityEngine_UIElements_InheritedData.visibility");
+static_assert(offsetof(UnityEngine_UIElements_InheritedData, wordSpacing) == 0x88, "UnityEngine_UIElements_InheritedData.wordSpacing");
 
 }  // namespace pha::game

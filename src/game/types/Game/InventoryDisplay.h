@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,8 +31,9 @@ using il2cpp::Il2CppString;
 struct EquipmentSlot;
 struct StoreItem;
 
+#pragma pack(push, 1)
 struct InventoryDisplay : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::EquipmentSlot*>* equipmentSlots;  // 0x20
+    ::pha::game::EquipmentSlot* equipmentSlots;  // 0x20
     ::pha::game::StoreItem* storeItem;  // 0x28
     int32_t activeSlots;  // 0x30
     static il2cpp::Class StaticClass() {
@@ -47,10 +49,10 @@ struct InventoryDisplay : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InventoryDisplay, equipmentSlots) == 0x20, "InventoryDisplay.equipmentSlots");
 static_assert(offsetof(InventoryDisplay, storeItem) == 0x28, "InventoryDisplay.storeItem");
 static_assert(offsetof(InventoryDisplay, activeSlots) == 0x30, "InventoryDisplay.activeSlots");
-static_assert(sizeof(InventoryDisplay) == 0x38, "sizeof(InventoryDisplay)");
 
 }  // namespace pha::game

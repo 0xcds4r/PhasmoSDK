@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,37 +28,110 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_SphericalHarmonicsL2 : ::pha::il2cpp::Il2CppObject {
-    float shr0;  // 0x10
-    float shr1;  // 0x14
-    float shr2;  // 0x18
-    float shr3;  // 0x1c
-    float shr4;  // 0x20
-    float shr5;  // 0x24
-    float shr6;  // 0x28
-    float shr7;  // 0x2c
-    float shr8;  // 0x30
-    float shg0;  // 0x34
-    float shg1;  // 0x38
-    float shg2;  // 0x3c
-    float shg3;  // 0x40
-    float shg4;  // 0x44
-    float shg5;  // 0x48
-    float shg6;  // 0x4c
-    float shg7;  // 0x50
-    float shg8;  // 0x54
-    float shb0;  // 0x58
-    float shb1;  // 0x5c
-    float shb2;  // 0x60
-    float shb3;  // 0x64
-    float shb4;  // 0x68
-    float shb5;  // 0x6c
-    float shb6;  // 0x70
-    float shb7;  // 0x74
-    float shb8;  // 0x78
-    uint8_t _tail_0x7c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_SphericalHarmonicsL2 {
+    float shr0;  // 0x0
+    float shr1;  // 0x4
+    float shr2;  // 0x8
+    float shr3;  // 0xc
+    float shr4;  // 0x10
+    float shr5;  // 0x14
+    float shr6;  // 0x18
+    float shr7;  // 0x1c
+    float shr8;  // 0x20
+    float shg0;  // 0x24
+    float shg1;  // 0x28
+    float shg2;  // 0x2c
+    float shg3;  // 0x30
+    float shg4;  // 0x34
+    float shg5;  // 0x38
+    float shg6;  // 0x3c
+    float shg7;  // 0x40
+    float shg8;  // 0x44
+    float shb0;  // 0x48
+    float shb1;  // 0x4c
+    float shb2;  // 0x50
+    float shb3;  // 0x54
+    float shb4;  // 0x58
+    float shb5;  // 0x5c
+    float shb6;  // 0x60
+    float shb7;  // 0x64
+    float shb8;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.SphericalHarmonicsL2");
+        return klass;
+    }
+    float get_Item(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    void set_Item(int32_t a0, int32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_SphericalHarmonicsL2) == 0x80, "sizeof(UnityEngine_Rendering_SphericalHarmonicsL2)");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shr0) == 0x0, "UnityEngine_Rendering_SphericalHarmonicsL2.shr0");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shr1) == 0x4, "UnityEngine_Rendering_SphericalHarmonicsL2.shr1");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shr2) == 0x8, "UnityEngine_Rendering_SphericalHarmonicsL2.shr2");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shr3) == 0xc, "UnityEngine_Rendering_SphericalHarmonicsL2.shr3");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shr4) == 0x10, "UnityEngine_Rendering_SphericalHarmonicsL2.shr4");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shr5) == 0x14, "UnityEngine_Rendering_SphericalHarmonicsL2.shr5");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shr6) == 0x18, "UnityEngine_Rendering_SphericalHarmonicsL2.shr6");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shr7) == 0x1c, "UnityEngine_Rendering_SphericalHarmonicsL2.shr7");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shr8) == 0x20, "UnityEngine_Rendering_SphericalHarmonicsL2.shr8");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shg0) == 0x24, "UnityEngine_Rendering_SphericalHarmonicsL2.shg0");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shg1) == 0x28, "UnityEngine_Rendering_SphericalHarmonicsL2.shg1");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shg2) == 0x2c, "UnityEngine_Rendering_SphericalHarmonicsL2.shg2");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shg3) == 0x30, "UnityEngine_Rendering_SphericalHarmonicsL2.shg3");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shg4) == 0x34, "UnityEngine_Rendering_SphericalHarmonicsL2.shg4");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shg5) == 0x38, "UnityEngine_Rendering_SphericalHarmonicsL2.shg5");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shg6) == 0x3c, "UnityEngine_Rendering_SphericalHarmonicsL2.shg6");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shg7) == 0x40, "UnityEngine_Rendering_SphericalHarmonicsL2.shg7");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shg8) == 0x44, "UnityEngine_Rendering_SphericalHarmonicsL2.shg8");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shb0) == 0x48, "UnityEngine_Rendering_SphericalHarmonicsL2.shb0");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shb1) == 0x4c, "UnityEngine_Rendering_SphericalHarmonicsL2.shb1");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shb2) == 0x50, "UnityEngine_Rendering_SphericalHarmonicsL2.shb2");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shb3) == 0x54, "UnityEngine_Rendering_SphericalHarmonicsL2.shb3");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shb4) == 0x58, "UnityEngine_Rendering_SphericalHarmonicsL2.shb4");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shb5) == 0x5c, "UnityEngine_Rendering_SphericalHarmonicsL2.shb5");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shb6) == 0x60, "UnityEngine_Rendering_SphericalHarmonicsL2.shb6");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shb7) == 0x64, "UnityEngine_Rendering_SphericalHarmonicsL2.shb7");
+static_assert(offsetof(UnityEngine_Rendering_SphericalHarmonicsL2, shb8) == 0x68, "UnityEngine_Rendering_SphericalHarmonicsL2.shb8");
 
 }  // namespace pha::game

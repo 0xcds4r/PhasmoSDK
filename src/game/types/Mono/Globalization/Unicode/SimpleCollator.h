@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,349 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Globalization_Unicode_CodePointIndexer;
-struct Mono_Globalization_Unicode_Contraction;
-struct Mono_Globalization_Unicode_Level2Map;
-struct System_Globalization_TextInfo;
+struct SimpleCollator_Context;
 
-struct alignas(8) Mono_Globalization_Unicode_SimpleCollator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Globalization_TextInfo* textInfo;  // 0x10
-    ::pha::game::Mono_Globalization_Unicode_CodePointIndexer* cjkIndexer;  // 0x18
-    Il2CppArray<::pha::game::Mono_Globalization_Unicode_Contraction*>* contractions;  // 0x20
-    Il2CppArray<::pha::game::Mono_Globalization_Unicode_Level2Map*>* level2Maps;  // 0x28
-    Il2CppArray<uint8_t>* unsafeFlags;  // 0x30
-    void* cjkCatTable;  // 0x38
-    void* cjkLv1Table;  // 0x40
-    void* cjkLv2Table;  // 0x48
-    ::pha::game::Mono_Globalization_Unicode_CodePointIndexer* cjkLv2Indexer;  // 0x50
+#pragma pack(push, 1)
+struct Mono_Globalization_Unicode_SimpleCollator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* textInfo;  // 0x10
+    Il2CppObject* cjkIndexer;  // 0x18
+    Il2CppObject* contractions;  // 0x20
+    Il2CppObject* level2Maps;  // 0x28
+    uint8_t unsafeFlags;  // 0x30
+    uint8_t _pad_0x31[0x1f];
+    Il2CppObject* cjkLv2Indexer;  // 0x50
     int32_t lcid;  // 0x58
     bool frenchSort;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Globalization.Unicode.SimpleCollator");
+        return klass;
+    }
+    void SetCJKTable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCJKTable", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* GetNeutralCulture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNeutralCulture", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    uint8_t Category(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Category", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t Level1(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Level1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t Level2(int32_t a0, ::pha::game::SimpleCollator_ExtenderType a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Level2", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
+    static bool IsHalfKana(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHalfKana", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    Il2CppObject* GetContraction(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContraction", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetContraction(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContraction", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetTailContraction(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTailContraction", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetTailContraction(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTailContraction", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    int32_t FilterOptions(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FilterOptions", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    ::pha::game::SimpleCollator_ExtenderType GetExtenderType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExtenderType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::SimpleCollator_ExtenderType>(this, a0);
+    }
+    static uint8_t ToDashTypeValue(::pha::game::SimpleCollator_ExtenderType a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDashTypeValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    int32_t FilterExtender(int32_t a0, ::pha::game::SimpleCollator_ExtenderType a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FilterExtender", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    static bool IsIgnorable(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsIgnorable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool IsSafe(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSafe", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetSortKey(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetSortKey(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortKey", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void GetSortKey(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortKey", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void FillSortKeyRaw(int32_t a0, ::pha::game::SimpleCollator_ExtenderType a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillSortKeyRaw", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void FillSurrogateSortKeyRaw(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillSurrogateSortKeyRaw", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t Compare(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, int32_t a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void ClearBuffer(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearBuffer", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t CompareInternal(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, int32_t a4, int32_t a5, bool a6, bool a7, bool a8, bool a9, ::pha::game::SimpleCollator_Context* a10) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareInternal", 11);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    }
+    int32_t CompareFlagPair(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareFlagPair", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    bool IsPrefix(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPrefix", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool IsPrefix(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPrefix", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    bool IsPrefix(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, bool a4, ::pha::game::SimpleCollator_Context* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPrefix", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
+    bool IsSuffix(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSuffix", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool IsSuffix(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSuffix", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t QuickIndexOf(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QuickIndexOf", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t IndexOf(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t IndexOfOrdinal(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IndexOfOrdinal", {"System.String", "System.String", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    int32_t IndexOfOrdinal(Il2CppString* a0, char16_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IndexOfOrdinal", {"System.String", "System.Char", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    int32_t IndexOfSortKey(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppObject* a3, char16_t a4, int32_t a5, bool a6, ::pha::game::SimpleCollator_Context* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOfSortKey", 8);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    int32_t IndexOf(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, Il2CppObject* a4, ::pha::game::SimpleCollator_Context* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5);
+    }
+    int32_t LastIndexOf(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOf", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t LastIndexOfOrdinal(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOfOrdinal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    int32_t LastIndexOfSortKey(Il2CppString* a0, int32_t a1, int32_t a2, int32_t a3, Il2CppObject* a4, int32_t a5, bool a6, ::pha::game::SimpleCollator_Context* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOfSortKey", 8);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    int32_t LastIndexOf(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3, Il2CppObject* a4, ::pha::game::SimpleCollator_Context* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastIndexOf", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5);
+    }
+    bool MatchesForward(Il2CppString* a0, int32_t a1, int32_t a2, int32_t a3, Il2CppObject* a4, bool a5, ::pha::game::SimpleCollator_Context* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchesForward", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    bool MatchesForwardCore(Il2CppString* a0, int32_t a1, int32_t a2, int32_t a3, Il2CppObject* a4, bool a5, ::pha::game::SimpleCollator_ExtenderType a6, Il2CppObject* a7, ::pha::game::SimpleCollator_Context* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchesForwardCore", 9);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    bool MatchesPrimitive(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, ::pha::game::SimpleCollator_ExtenderType a3, Il2CppObject* a4, int32_t a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchesPrimitive", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    bool MatchesBackward(Il2CppString* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, Il2CppObject* a5, bool a6, ::pha::game::SimpleCollator_Context* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchesBackward", 8);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    bool MatchesBackwardCore(Il2CppString* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, Il2CppObject* a5, bool a6, ::pha::game::SimpleCollator_ExtenderType a7, Il2CppObject* a8, ::pha::game::SimpleCollator_Context* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchesBackwardCore", 10);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
     uint8_t _tail_0x5d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Globalization_Unicode_SimpleCollator) == 0x60, "sizeof(Mono_Globalization_Unicode_SimpleCollator)");
+static_assert(offsetof(Mono_Globalization_Unicode_SimpleCollator, textInfo) == 0x10, "Mono_Globalization_Unicode_SimpleCollator.textInfo");
+static_assert(offsetof(Mono_Globalization_Unicode_SimpleCollator, cjkIndexer) == 0x18, "Mono_Globalization_Unicode_SimpleCollator.cjkIndexer");
+static_assert(offsetof(Mono_Globalization_Unicode_SimpleCollator, contractions) == 0x20, "Mono_Globalization_Unicode_SimpleCollator.contractions");
+static_assert(offsetof(Mono_Globalization_Unicode_SimpleCollator, level2Maps) == 0x28, "Mono_Globalization_Unicode_SimpleCollator.level2Maps");
+static_assert(offsetof(Mono_Globalization_Unicode_SimpleCollator, unsafeFlags) == 0x30, "Mono_Globalization_Unicode_SimpleCollator.unsafeFlags");
+static_assert(offsetof(Mono_Globalization_Unicode_SimpleCollator, cjkLv2Indexer) == 0x50, "Mono_Globalization_Unicode_SimpleCollator.cjkLv2Indexer");
+static_assert(offsetof(Mono_Globalization_Unicode_SimpleCollator, lcid) == 0x58, "Mono_Globalization_Unicode_SimpleCollator.lcid");
+static_assert(offsetof(Mono_Globalization_Unicode_SimpleCollator, frenchSort) == 0x5c, "Mono_Globalization_Unicode_SimpleCollator.frenchSort");
 
 }  // namespace pha::game

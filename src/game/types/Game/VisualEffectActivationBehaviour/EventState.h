@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) VisualEffectActivationBehaviour_EventState : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* attribute;  // 0x10
-    int32_t type;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    Il2CppArray<float>* values;  // 0x20
+#pragma pack(push, 1)
+struct VisualEffectActivationBehaviour_EventState {
+    Il2CppObject* attribute;  // 0x0
+    ::pha::game::VisualEffectActivationBehaviour_AttributeType type;  // 0x8
+    uint8_t _pad_0xc[0x4];
+    float values;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualEffectActivationBehaviour.EventState");
+        return klass;
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualEffectActivationBehaviour_EventState) == 0x28, "sizeof(VisualEffectActivationBehaviour_EventState)");
+static_assert(offsetof(VisualEffectActivationBehaviour_EventState, attribute) == 0x0, "VisualEffectActivationBehaviour_EventState.attribute");
+static_assert(offsetof(VisualEffectActivationBehaviour_EventState, type) == 0x8, "VisualEffectActivationBehaviour_EventState.type");
+static_assert(offsetof(VisualEffectActivationBehaviour_EventState, values) == 0x10, "VisualEffectActivationBehaviour_EventState.values");
 
 }  // namespace pha::game

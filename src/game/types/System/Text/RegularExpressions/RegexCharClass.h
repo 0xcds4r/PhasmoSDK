@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/RegexCharClass/SingleRange.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,18 +30,277 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RegexCharClass_SingleRange_;
-struct System_Text_StringBuilder;
-
-struct alignas(8) System_Text_RegularExpressions_RegexCharClass : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_RegexCharClass_SingleRange_* _rangelist;  // 0x10
-    ::pha::game::System_Text_StringBuilder* _categories;  // 0x18
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_RegexCharClass : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _rangelist;  // 0x10
+    Il2CppObject* _categories;  // 0x18
     bool _canonical;  // 0x20
     bool _negate;  // 0x21
     uint8_t _pad_0x22[0x6];
-    ::pha::game::System_Text_RegularExpressions_RegexCharClass* _subtractor;  // 0x28
+    Il2CppObject* _subtractor;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexCharClass");
+        return klass;
+    }
+    bool get_CanMerge() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanMerge", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Negate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Negate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddChar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddCharClass(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCharClass", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddSet(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddSubtraction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSubtraction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddRange(char16_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddCategoryFromName(Il2CppString* a0, bool a1, bool a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCategoryFromName", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void AddCategory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCategory", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddLowercase(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLowercase", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddLowercaseRange(char16_t a0, char16_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLowercaseRange", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AddWord(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddWord", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddSpace(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSpace", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddDigit(bool a0, bool a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDigit", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static char16_t SingletonChar(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SingletonChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static bool IsMergeable(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMergeable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsEmpty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmpty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSingleton(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSingleton", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSingletonInverse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSingletonInverse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSubtraction(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSubtraction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsNegated(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNegated", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsECMAWordChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsECMAWordChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsWordChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWordChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool CharInClass(char16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CharInClass", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool CharInClassRecursive(char16_t a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CharInClassRecursive", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool CharInClassInternal(char16_t a0, Il2CppString* a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CharInClassInternal", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool CharInCategory(char16_t a0, Il2CppString* a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CharInCategory", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool CharInCategoryGroup(char16_t a0, Il2CppObject* a1, Il2CppString* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CharInCategoryGroup", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static Il2CppString* NegateCategory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NegateCategory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ParseRecursive(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseRecursive", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    int32_t RangeCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RangeCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToStringClass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToStringClass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    ::pha::game::RegexCharClass_SingleRange GetRangeAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRangeAt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::RegexCharClass_SingleRange>(this, a0);
+    }
+    void Canonicalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Canonicalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppString* SetFromProperty(Il2CppString* a0, bool a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFromProperty", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexCharClass) == 0x30, "sizeof(System_Text_RegularExpressions_RegexCharClass)");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCharClass, _rangelist) == 0x10, "System_Text_RegularExpressions_RegexCharClass._rangelist");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCharClass, _categories) == 0x18, "System_Text_RegularExpressions_RegexCharClass._categories");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCharClass, _canonical) == 0x20, "System_Text_RegularExpressions_RegexCharClass._canonical");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCharClass, _negate) == 0x21, "System_Text_RegularExpressions_RegexCharClass._negate");
+static_assert(offsetof(System_Text_RegularExpressions_RegexCharClass, _subtractor) == 0x28, "System_Text_RegularExpressions_RegexCharClass._subtractor");
 
 }  // namespace pha::game

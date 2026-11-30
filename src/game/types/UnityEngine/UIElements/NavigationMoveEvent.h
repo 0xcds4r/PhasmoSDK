@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/NavigationEventBase_NavigationMoveEvent_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_NavigationMoveEvent : ::pha::game::UnityEngine_UIElements_NavigationEventBase_NavigationMoveEvent_ {
-    int32_t _direction_k__BackingField;  // 0x90
-    ::pha::unity::Vector2 _move_k__BackingField;  // 0x94
-    uint8_t _tail_0x9c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_NavigationMoveEvent : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::NavigationMoveEvent_Direction _direction_k__BackingField;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    Il2CppObject* _move_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.NavigationMoveEvent");
+        return klass;
+    }
+    static ::pha::game::NavigationMoveEvent_Direction DetermineMoveDirection(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetermineMoveDirection", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::NavigationMoveEvent_Direction>(a0, a1, a2);
+    }
+    ::pha::game::NavigationMoveEvent_Direction get_direction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_direction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::NavigationMoveEvent_Direction>(this);
+    }
+    void set_direction(::pha::game::NavigationMoveEvent_Direction a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_direction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_move(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_move", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LocalInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocalInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PostDispatch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostDispatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_NavigationMoveEvent) == 0xa0, "sizeof(UnityEngine_UIElements_NavigationMoveEvent)");
+
 
 }  // namespace pha::game

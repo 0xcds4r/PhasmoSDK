@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrSpaceVelocityFlags.h"
-#include "game/types/VIVE/OpenXR/XrVector3f.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,14 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_Hand_XrHandJointVelocityEXT : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::VIVE_OpenXR_XrSpaceVelocityFlags velocityFlags;  // 0x10
-    ::pha::game::VIVE_OpenXR_XrVector3f linearVelocity;  // 0x18
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::VIVE_OpenXR_XrVector3f angularVelocity;  // 0x28
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Hand_XrHandJointVelocityEXT {
+    Il2CppObject* velocityFlags;  // 0x0
+    Il2CppObject* linearVelocity;  // 0x8
+    uint8_t _pad_0x10[0x4];
+    Il2CppObject* angularVelocity;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Hand.XrHandJointVelocityEXT");
+        return klass;
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Hand_XrHandJointVelocityEXT) == 0x38, "sizeof(VIVE_OpenXR_Hand_XrHandJointVelocityEXT)");
+static_assert(offsetof(VIVE_OpenXR_Hand_XrHandJointVelocityEXT, velocityFlags) == 0x0, "VIVE_OpenXR_Hand_XrHandJointVelocityEXT.velocityFlags");
+static_assert(offsetof(VIVE_OpenXR_Hand_XrHandJointVelocityEXT, linearVelocity) == 0x8, "VIVE_OpenXR_Hand_XrHandJointVelocityEXT.linearVelocity");
+static_assert(offsetof(VIVE_OpenXR_Hand_XrHandJointVelocityEXT, angularVelocity) == 0x14, "VIVE_OpenXR_Hand_XrHandJointVelocityEXT.angularVelocity");
 
 }  // namespace pha::game

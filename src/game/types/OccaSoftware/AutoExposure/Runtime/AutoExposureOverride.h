@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,37 +30,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct OccaSoftware_AutoExposure_Runtime_AutoExposureAdapationModeParameter;
-struct OccaSoftware_AutoExposure_Runtime_AutoExposureMeteringMaskModeParameter;
-struct OccaSoftware_AutoExposure_Runtime_AutoExposureModeParameter;
-struct OccaSoftware_AutoExposure_Runtime_AutoExposureRenderingModeParameter;
-struct UnityEngine_Rendering_ClampedFloatParameter;
-struct UnityEngine_Rendering_FloatParameter;
-struct UnityEngine_Rendering_IntParameter;
-struct UnityEngine_Rendering_MinFloatParameter;
-struct UnityEngine_Rendering_TextureCurveParameter;
-struct UnityEngine_Rendering_TextureParameter;
-
-struct alignas(8) OccaSoftware_AutoExposure_Runtime_AutoExposureOverride : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::OccaSoftware_AutoExposure_Runtime_AutoExposureModeParameter* mode;  // 0x38
-    ::pha::game::UnityEngine_Rendering_FloatParameter* evMin;  // 0x40
-    ::pha::game::UnityEngine_Rendering_FloatParameter* evMax;  // 0x48
-    ::pha::game::UnityEngine_Rendering_FloatParameter* evCompensation;  // 0x50
-    ::pha::game::UnityEngine_Rendering_TextureCurveParameter* compensationCurveParameter;  // 0x58
-    ::pha::game::OccaSoftware_AutoExposure_Runtime_AutoExposureAdapationModeParameter* adaptationMode;  // 0x60
-    ::pha::game::UnityEngine_Rendering_FloatParameter* darkToLightSpeed;  // 0x68
-    ::pha::game::UnityEngine_Rendering_FloatParameter* lightToDarkSpeed;  // 0x70
-    ::pha::game::OccaSoftware_AutoExposure_Runtime_AutoExposureMeteringMaskModeParameter* meteringMaskMode;  // 0x78
-    ::pha::game::UnityEngine_Rendering_TextureParameter* meteringMaskTexture;  // 0x80
-    ::pha::game::UnityEngine_Rendering_MinFloatParameter* meteringProceduralFalloff;  // 0x88
-    ::pha::game::OccaSoftware_AutoExposure_Runtime_AutoExposureRenderingModeParameter* renderingMode;  // 0x90
-    ::pha::game::UnityEngine_Rendering_IntParameter* sampleCount;  // 0x98
-    ::pha::game::OccaSoftware_AutoExposure_Runtime_AutoExposureModeParameter* animateSamplePositions;  // 0xa0
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* response;  // 0xa8
-    ::pha::game::OccaSoftware_AutoExposure_Runtime_AutoExposureModeParameter* clampingEnabled;  // 0xb0
-    ::pha::game::UnityEngine_Rendering_FloatParameter* clampingBracket;  // 0xb8
+#pragma pack(push, 1)
+struct OccaSoftware_AutoExposure_Runtime_AutoExposureOverride : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* mode;  // 0x38
+    Il2CppObject* evMin;  // 0x40
+    Il2CppObject* evMax;  // 0x48
+    Il2CppObject* evCompensation;  // 0x50
+    Il2CppObject* compensationCurveParameter;  // 0x58
+    Il2CppObject* adaptationMode;  // 0x60
+    Il2CppObject* darkToLightSpeed;  // 0x68
+    Il2CppObject* lightToDarkSpeed;  // 0x70
+    Il2CppObject* meteringMaskMode;  // 0x78
+    Il2CppObject* meteringMaskTexture;  // 0x80
+    Il2CppObject* meteringProceduralFalloff;  // 0x88
+    Il2CppObject* renderingMode;  // 0x90
+    Il2CppObject* sampleCount;  // 0x98
+    Il2CppObject* animateSamplePositions;  // 0xa0
+    Il2CppObject* response;  // 0xa8
+    Il2CppObject* clampingEnabled;  // 0xb0
+    Il2CppObject* clampingBracket;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("OccaSoftware.AutoExposure.Runtime.AutoExposureOverride");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride) == 0xc0, "sizeof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride)");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, mode) == 0x38, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.mode");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, evMin) == 0x40, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.evMin");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, evMax) == 0x48, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.evMax");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, evCompensation) == 0x50, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.evCompensation");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, compensationCurveParameter) == 0x58, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.compensationCurveParameter");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, adaptationMode) == 0x60, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.adaptationMode");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, darkToLightSpeed) == 0x68, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.darkToLightSpeed");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, lightToDarkSpeed) == 0x70, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.lightToDarkSpeed");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, meteringMaskMode) == 0x78, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.meteringMaskMode");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, meteringMaskTexture) == 0x80, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.meteringMaskTexture");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, meteringProceduralFalloff) == 0x88, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.meteringProceduralFalloff");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, renderingMode) == 0x90, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.renderingMode");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, sampleCount) == 0x98, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.sampleCount");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, animateSamplePositions) == 0xa0, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.animateSamplePositions");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, response) == 0xa8, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.response");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, clampingEnabled) == 0xb0, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.clampingEnabled");
+static_assert(offsetof(OccaSoftware_AutoExposure_Runtime_AutoExposureOverride, clampingBracket) == 0xb8, "OccaSoftware_AutoExposure_Runtime_AutoExposureOverride.clampingBracket");
 
 }  // namespace pha::game

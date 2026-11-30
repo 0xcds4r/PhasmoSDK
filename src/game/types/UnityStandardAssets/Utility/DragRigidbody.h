@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_SpringJoint;
-
-struct alignas(8) UnityStandardAssets_Utility_DragRigidbody : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_SpringJoint* m_SpringJoint;  // 0x20
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_DragRigidbody : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_SpringJoint;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.DragRigidbody");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_DragRigidbody) == 0x28, "sizeof(UnityStandardAssets_Utility_DragRigidbody)");
+static_assert(offsetof(UnityStandardAssets_Utility_DragRigidbody, m_SpringJoint) == 0x20, "UnityStandardAssets_Utility_DragRigidbody.m_SpringJoint");
 
 }  // namespace pha::game

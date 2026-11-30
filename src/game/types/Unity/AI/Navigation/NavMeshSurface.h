@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/AI/NavMeshDataInstance.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,33 +28,446 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AI_NavMeshData;
-
-struct alignas(8) Unity_AI_Navigation_NavMeshSurface : ::pha::unity::MonoBehaviour {
-    int32_t m_AgentTypeID;  // 0x20
-    int32_t m_CollectObjects;  // 0x24
-    ::pha::unity::Vector3 m_Size;  // 0x28
-    ::pha::unity::Vector3 m_Center;  // 0x34
-    ::pha::unity::LayerMask m_LayerMask;  // 0x40
-    int32_t m_UseGeometry;  // 0x44
-    int32_t m_DefaultArea;  // 0x48
-    bool m_GenerateLinks;  // 0x4c
-    bool m_IgnoreNavMeshAgent;  // 0x4d
-    bool m_IgnoreNavMeshObstacle;  // 0x4e
-    bool m_OverrideTileSize;  // 0x4f
-    int32_t m_TileSize;  // 0x50
-    bool m_OverrideVoxelSize;  // 0x54
-    uint8_t _pad_0x55[0x3];
-    float m_VoxelSize;  // 0x58
-    float m_MinRegionArea;  // 0x5c
-    ::pha::game::UnityEngine_AI_NavMeshData* m_NavMeshData;  // 0x60
-    bool m_BuildHeightMesh;  // 0x68
-    uint8_t _pad_0x69[0x7];
-    ::pha::game::UnityEngine_AI_NavMeshDataInstance m_NavMeshDataInstance;  // 0x70
-    ::pha::unity::Vector3 m_LastPosition;  // 0x74
-    ::pha::unity::Quaternion m_LastRotation;  // 0x80
+#pragma pack(push, 1)
+struct Unity_AI_Navigation_NavMeshSurface : ::pha::unity::MonoBehaviour {
+    uint8_t m_SerializedVersion;  // 0x20
+    uint8_t _pad_0x21[0x3];
+    int32_t m_AgentTypeID;  // 0x24
+    Il2CppObject* m_CollectObjects;  // 0x28
+    Il2CppObject* m_Size() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* m_Center;  // 0x38
+    uint8_t _pad_0x40[0x4];
+    Il2CppObject* m_LayerMask;  // 0x44
+    Il2CppObject* m_UseGeometry() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x48, sizeof(value)); return value; }
+    int32_t m_DefaultArea;  // 0x4c
+    bool m_GenerateLinks;  // 0x50
+    bool m_IgnoreNavMeshAgent;  // 0x51
+    bool m_IgnoreNavMeshObstacle;  // 0x52
+    bool m_OverrideTileSize;  // 0x53
+    int32_t m_TileSize;  // 0x54
+    bool m_OverrideVoxelSize;  // 0x58
+    uint8_t _pad_0x59[0x3];
+    float m_VoxelSize;  // 0x5c
+    float m_MinRegionArea;  // 0x60
+    uint8_t _pad_0x64[0x4];
+    Il2CppObject* m_NavMeshData;  // 0x68
+    bool m_BuildHeightMesh;  // 0x70
+    uint8_t _pad_0x71[0x3];
+    Il2CppObject* m_NavMeshDataInstance;  // 0x74
+    Il2CppObject* m_LastPosition() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x78, sizeof(value)); return value; }
+    uint8_t _pad_0x7c[0x8];
+    Il2CppObject* m_LastRotation;  // 0x84
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.AI.Navigation.NavMeshSurface");
+        return klass;
+    }
+    int32_t get_agentTypeID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_agentTypeID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_agentTypeID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_agentTypeID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_collectObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_collectObjects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_collectObjects(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_collectObjects", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_size() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_size", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_size(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_size", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_center() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_center", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_center(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_center", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_layerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_layerMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_layerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_useGeometry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useGeometry", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_useGeometry(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useGeometry", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_defaultArea() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultArea", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_defaultArea(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultArea", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ignoreNavMeshAgent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreNavMeshAgent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreNavMeshAgent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreNavMeshAgent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ignoreNavMeshObstacle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreNavMeshObstacle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreNavMeshObstacle(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreNavMeshObstacle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_overrideTileSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overrideTileSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_overrideTileSize(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideTileSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_tileSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tileSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_tileSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tileSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_overrideVoxelSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overrideVoxelSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_overrideVoxelSize(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overrideVoxelSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_voxelSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_voxelSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_voxelSize(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_voxelSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_minRegionArea() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minRegionArea", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minRegionArea(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minRegionArea", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_buildHeightMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_buildHeightMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_buildHeightMesh(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_buildHeightMesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_navMeshData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_navMeshData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_navMeshData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_navMeshData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_navMeshDataInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_navMeshDataInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_activeSurfaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeSurfaces", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* GetInflatedBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInflatedBounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void ClearNavMeshSurfaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearNavMeshSurfaces", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetBuildSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBuildSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void BuildNavMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildNavMesh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* UpdateNavMesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateNavMesh", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void Register(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Unregister(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unregister", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UpdateActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateActive", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void AppendModifierVolumes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendModifierVolumes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CollectSources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollectSources", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Abs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abs", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetWorldBounds(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWorldBounds", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* CalculateWorldBounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateWorldBounds", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool HasTransformChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasTransformChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdateDataIfTransformChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDataIfTransformChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CollectSourcesInVolume(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, bool a4, Il2CppObject* a5, bool a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollectSourcesInVolume", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void CollectSourcesInHierarchy(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, bool a4, Il2CppObject* a5, bool a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollectSourcesInHierarchy", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    uint8_t _tail_0x8c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_AI_Navigation_NavMeshSurface) == 0x90, "sizeof(Unity_AI_Navigation_NavMeshSurface)");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_SerializedVersion) == 0x20, "Unity_AI_Navigation_NavMeshSurface.m_SerializedVersion");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_AgentTypeID) == 0x24, "Unity_AI_Navigation_NavMeshSurface.m_AgentTypeID");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_CollectObjects) == 0x28, "Unity_AI_Navigation_NavMeshSurface.m_CollectObjects");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_Center) == 0x38, "Unity_AI_Navigation_NavMeshSurface.m_Center");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_LayerMask) == 0x44, "Unity_AI_Navigation_NavMeshSurface.m_LayerMask");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_DefaultArea) == 0x4c, "Unity_AI_Navigation_NavMeshSurface.m_DefaultArea");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_GenerateLinks) == 0x50, "Unity_AI_Navigation_NavMeshSurface.m_GenerateLinks");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_IgnoreNavMeshAgent) == 0x51, "Unity_AI_Navigation_NavMeshSurface.m_IgnoreNavMeshAgent");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_IgnoreNavMeshObstacle) == 0x52, "Unity_AI_Navigation_NavMeshSurface.m_IgnoreNavMeshObstacle");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_OverrideTileSize) == 0x53, "Unity_AI_Navigation_NavMeshSurface.m_OverrideTileSize");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_TileSize) == 0x54, "Unity_AI_Navigation_NavMeshSurface.m_TileSize");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_OverrideVoxelSize) == 0x58, "Unity_AI_Navigation_NavMeshSurface.m_OverrideVoxelSize");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_VoxelSize) == 0x5c, "Unity_AI_Navigation_NavMeshSurface.m_VoxelSize");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_MinRegionArea) == 0x60, "Unity_AI_Navigation_NavMeshSurface.m_MinRegionArea");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_NavMeshData) == 0x68, "Unity_AI_Navigation_NavMeshSurface.m_NavMeshData");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_BuildHeightMesh) == 0x70, "Unity_AI_Navigation_NavMeshSurface.m_BuildHeightMesh");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_NavMeshDataInstance) == 0x74, "Unity_AI_Navigation_NavMeshSurface.m_NavMeshDataInstance");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshSurface, m_LastRotation) == 0x84, "Unity_AI_Navigation_NavMeshSurface.m_LastRotation");
 
 }  // namespace pha::game

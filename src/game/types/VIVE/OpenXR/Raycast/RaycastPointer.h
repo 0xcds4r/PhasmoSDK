@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,209 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_LineRenderer;
-struct UnityEngine_Material;
-
-struct alignas(8) VIVE_OpenXR_Raycast_RaycastPointer : ::pha::game::VIVE_OpenXR_Raycast_RaycastImpl {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Raycast_RaycastPointer : ::pha::game::VIVE_OpenXR_Raycast_RaycastImpl {
     bool m_ShowRay;  // 0x120
     uint8_t _pad_0x121[0x3];
     float m_RayStartWidth;  // 0x124
     float m_RayEndWidth;  // 0x128
     uint8_t _pad_0x12c[0x4];
-    ::pha::game::UnityEngine_Material* m_RayMaterial;  // 0x130
-    ::pha::unity::GameObject* m_Pointer;  // 0x138
-    ::pha::game::UnityEngine_LineRenderer* m_Ray;  // 0x140
-    ::pha::unity::Vector3 m_PointerScale;  // 0x148
-    ::pha::unity::Vector3 rayStart;  // 0x154
-    ::pha::unity::Vector3 rayEnd;  // 0x160
+    Il2CppObject* m_RayMaterial;  // 0x130
+    Il2CppObject* m_Pointer;  // 0x138
+    Il2CppObject* m_Ray;  // 0x140
+    Il2CppObject* m_PointerScale;  // 0x148
+    uint8_t _pad_0x150[0x4];
+    Il2CppObject* rayStart;  // 0x154
+    uint8_t _pad_0x15c[0x4];
+    Il2CppObject* rayEnd;  // 0x160
+    uint8_t _pad_0x168[0x4];
     float m_RayLength;  // 0x16c
-    ::pha::unity::Vector3 pointerPosition;  // 0x170
-    uint8_t _tail_0x17c[0x4];
+    Il2CppObject* pointerPosition;  // 0x170
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Raycast.RaycastPointer");
+        return klass;
+    }
+    bool get_ShowRay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShowRay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ShowRay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ShowRay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_RayStartWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RayStartWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_RayStartWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RayStartWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_RayEndWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RayEndWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_RayEndWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RayEndWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RayMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RayMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_RayMaterial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RayMaterial", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Pointer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Pointer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Pointer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Pointer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ActivatePointer(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivatePointer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ActivateRay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateRay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetIntersectionPosition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIntersectionPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void DrawRayPointer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRayPointer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DrawPointer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawPointer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DrawRay(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRay", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void DrawCurveRay(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, float a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawCurveRay", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* GenerateBezierCurve2(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateBezierCurve2", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GenerateBezierCurve3(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateBezierCurve3", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool IsInteractable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInteractable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool LockPointer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LockPointer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Raycast_RaycastPointer) == 0x180, "sizeof(VIVE_OpenXR_Raycast_RaycastPointer)");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastPointer, m_ShowRay) == 0x120, "VIVE_OpenXR_Raycast_RaycastPointer.m_ShowRay");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastPointer, m_RayStartWidth) == 0x124, "VIVE_OpenXR_Raycast_RaycastPointer.m_RayStartWidth");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastPointer, m_RayEndWidth) == 0x128, "VIVE_OpenXR_Raycast_RaycastPointer.m_RayEndWidth");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastPointer, m_RayMaterial) == 0x130, "VIVE_OpenXR_Raycast_RaycastPointer.m_RayMaterial");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastPointer, m_Pointer) == 0x138, "VIVE_OpenXR_Raycast_RaycastPointer.m_Pointer");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastPointer, m_Ray) == 0x140, "VIVE_OpenXR_Raycast_RaycastPointer.m_Ray");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastPointer, m_PointerScale) == 0x148, "VIVE_OpenXR_Raycast_RaycastPointer.m_PointerScale");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastPointer, rayStart) == 0x154, "VIVE_OpenXR_Raycast_RaycastPointer.rayStart");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastPointer, rayEnd) == 0x160, "VIVE_OpenXR_Raycast_RaycastPointer.rayEnd");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastPointer, m_RayLength) == 0x16c, "VIVE_OpenXR_Raycast_RaycastPointer.m_RayLength");
+static_assert(offsetof(VIVE_OpenXR_Raycast_RaycastPointer, pointerPosition) == 0x170, "VIVE_OpenXR_Raycast_RaycastPointer.pointerPosition");
 
 }  // namespace pha::game

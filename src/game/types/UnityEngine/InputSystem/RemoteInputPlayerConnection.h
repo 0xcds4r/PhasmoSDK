@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_RemoteInputPlayerConnection_Subscriber;
-struct UnityEngine_Networking_PlayerConnection_IEditorPlayerConnection;
+struct RemoteInputPlayerConnection_Subscriber;
 
-struct alignas(8) UnityEngine_InputSystem_RemoteInputPlayerConnection : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_Networking_PlayerConnection_IEditorPlayerConnection* m_Connection;  // 0x18
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_RemoteInputPlayerConnection_Subscriber*>* m_Subscribers;  // 0x20
-    Il2CppArray<int32_t>* m_ConnectedIds;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_RemoteInputPlayerConnection : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* m_Connection;  // 0x18
+    ::pha::game::RemoteInputPlayerConnection_Subscriber* m_Subscribers;  // 0x20
+    int32_t m_ConnectedIds;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.RemoteInputPlayerConnection");
+        return klass;
+    }
+    void Bind(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Subscribe(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Subscribe", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnConnected(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisconnected(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnNewDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNewDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnNewLayout(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNewLayout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnNewEvents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNewEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRemoveDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemoveDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnChangeUsages(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnChangeUsages", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnStartSending(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStartSending", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnStopSending(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStopSending", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SendToSubscribers(::pha::game::InputRemoting_MessageType a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendToSubscribers", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_RemoteInputPlayerConnection) == 0x30, "sizeof(UnityEngine_InputSystem_RemoteInputPlayerConnection)");
+static_assert(offsetof(UnityEngine_InputSystem_RemoteInputPlayerConnection, m_Connection) == 0x18, "UnityEngine_InputSystem_RemoteInputPlayerConnection.m_Connection");
+static_assert(offsetof(UnityEngine_InputSystem_RemoteInputPlayerConnection, m_Subscribers) == 0x20, "UnityEngine_InputSystem_RemoteInputPlayerConnection.m_Subscribers");
+static_assert(offsetof(UnityEngine_InputSystem_RemoteInputPlayerConnection, m_ConnectedIds) == 0x28, "UnityEngine_InputSystem_RemoteInputPlayerConnection.m_ConnectedIds");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ProfilerStats_Serialization_AsyncBinaryWriter;
-struct System_IO_BinaryWriter;
-struct System_IO_FileStream;
-
-struct alignas(8) ProfilerStats_Serialization_StatsSerializerBinary : ::pha::game::ProfilerStats_Serialization_StatsSerializerBase {
-    ::pha::game::System_IO_FileStream* _fileStream;  // 0x98
-    ::pha::game::System_IO_BinaryWriter* _binaryWriter;  // 0xa0
-    ::pha::game::ProfilerStats_Serialization_AsyncBinaryWriter* _asyncBinaryWriter;  // 0xa8
+#pragma pack(push, 1)
+struct ProfilerStats_Serialization_StatsSerializerBinary : ::pha::game::ProfilerStats_Serialization_StatsSerializerBase {
+    Il2CppObject* _fileStream;  // 0x98
+    Il2CppObject* _binaryWriter;  // 0xa0
+    Il2CppObject* _asyncBinaryWriter;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.StatsSerializerBinary");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeSerialization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeSerialization", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteFileHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFileHeader", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* WriteFileHeaderAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFileHeaderAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void WritePayload(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePayload", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* WritePayloadAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePayloadAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization_StatsSerializerBinary) == 0xb0, "sizeof(ProfilerStats_Serialization_StatsSerializerBinary)");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBinary, _fileStream) == 0x98, "ProfilerStats_Serialization_StatsSerializerBinary._fileStream");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBinary, _binaryWriter) == 0xa0, "ProfilerStats_Serialization_StatsSerializerBinary._binaryWriter");
+static_assert(offsetof(ProfilerStats_Serialization_StatsSerializerBinary, _asyncBinaryWriter) == 0xa8, "ProfilerStats_Serialization_StatsSerializerBinary._asyncBinaryWriter");
 
 }  // namespace pha::game

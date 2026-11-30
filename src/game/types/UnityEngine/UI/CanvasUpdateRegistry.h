@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,165 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Collections_IndexedSet_ICanvasElement_;
-
-struct alignas(8) UnityEngine_UI_CanvasUpdateRegistry : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UI_CanvasUpdateRegistry : ::pha::il2cpp::Il2CppObject {
     bool m_PerformingLayoutUpdate;  // 0x10
     bool m_PerformingGraphicUpdate;  // 0x11
     uint8_t _pad_0x12[0x6];
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_CanvasUpdateProfilerStrings;  // 0x18
-    ::pha::game::UnityEngine_UI_Collections_IndexedSet_ICanvasElement_* m_LayoutRebuildQueue;  // 0x20
-    ::pha::game::UnityEngine_UI_Collections_IndexedSet_ICanvasElement_* m_GraphicRebuildQueue;  // 0x28
+    Il2CppString* m_CanvasUpdateProfilerStrings;  // 0x18
+    Il2CppObject* m_LayoutRebuildQueue;  // 0x20
+    Il2CppObject* m_GraphicRebuildQueue;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.CanvasUpdateRegistry");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool ObjectValidForUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ObjectValidForUpdate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CleanInvalidItems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanInvalidItems", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PerformUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static int32_t ParentCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParentCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t SortLayoutList(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortLayoutList", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void RegisterCanvasElementForLayoutRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCanvasElementForLayoutRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool TryRegisterCanvasElementForLayoutRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryRegisterCanvasElementForLayoutRebuild", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool InternalRegisterCanvasElementForLayoutRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRegisterCanvasElementForLayoutRebuild", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static void RegisterCanvasElementForGraphicRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCanvasElementForGraphicRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool TryRegisterCanvasElementForGraphicRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryRegisterCanvasElementForGraphicRebuild", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool InternalRegisterCanvasElementForGraphicRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRegisterCanvasElementForGraphicRebuild", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static void UnRegisterCanvasElementForRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnRegisterCanvasElementForRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DisableCanvasElementForRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableCanvasElementForRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void InternalUnRegisterCanvasElementForLayoutRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalUnRegisterCanvasElementForLayoutRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalUnRegisterCanvasElementForGraphicRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalUnRegisterCanvasElementForGraphicRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalDisableCanvasElementForLayoutRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalDisableCanvasElementForLayoutRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalDisableCanvasElementForGraphicRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalDisableCanvasElementForGraphicRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool IsRebuildingLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRebuildingLayout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool IsRebuildingGraphics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRebuildingGraphics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_CanvasUpdateRegistry) == 0x30, "sizeof(UnityEngine_UI_CanvasUpdateRegistry)");
+static_assert(offsetof(UnityEngine_UI_CanvasUpdateRegistry, m_PerformingLayoutUpdate) == 0x10, "UnityEngine_UI_CanvasUpdateRegistry.m_PerformingLayoutUpdate");
+static_assert(offsetof(UnityEngine_UI_CanvasUpdateRegistry, m_PerformingGraphicUpdate) == 0x11, "UnityEngine_UI_CanvasUpdateRegistry.m_PerformingGraphicUpdate");
+static_assert(offsetof(UnityEngine_UI_CanvasUpdateRegistry, m_CanvasUpdateProfilerStrings) == 0x18, "UnityEngine_UI_CanvasUpdateRegistry.m_CanvasUpdateProfilerStrings");
+static_assert(offsetof(UnityEngine_UI_CanvasUpdateRegistry, m_LayoutRebuildQueue) == 0x20, "UnityEngine_UI_CanvasUpdateRegistry.m_LayoutRebuildQueue");
+static_assert(offsetof(UnityEngine_UI_CanvasUpdateRegistry, m_GraphicRebuildQueue) == 0x28, "UnityEngine_UI_CanvasUpdateRegistry.m_GraphicRebuildQueue");
 
 }  // namespace pha::game

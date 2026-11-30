@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/UIR/UIRenderDevice/DrawStatistics.h"
+#include "game/types/UIRenderDevice/DrawStatistics.h"
 
 namespace pha::game {
 
@@ -29,41 +30,363 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_List_UIRenderDevice_AllocToFree__;
-struct System_Collections_Generic_List_List_UIRenderDevice_AllocToUpdate__;
-struct UnityEngine_MaterialPropertyBlock;
-struct UnityEngine_UIElements_UIR_DrawParams;
-struct UnityEngine_UIElements_UIR_LinkedPool_MeshHandle_;
-struct UnityEngine_UIElements_UIR_Page;
-struct UnityEngine_UIElements_UIR_TextureSlotManager;
+struct UIRenderDevice_AllocToUpdate;
+struct UIRenderDevice_EvaluationState;
 
-struct alignas(8) UnityEngine_UIElements_UIR_UIRenderDevice : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_UIRenderDevice : ::pha::il2cpp::Il2CppObject {
     bool m_MockDevice;  // 0x10
     uint8_t _pad_0x11[0x7];
-    intptr_t m_DefaultStencilState;  // 0x18
-    intptr_t m_VertexDecl;  // 0x20
-    ::pha::game::UnityEngine_UIElements_UIR_Page* m_FirstPage;  // 0x28
+    Il2CppObject* m_DefaultStencilState;  // 0x18
+    Il2CppObject* m_VertexDecl;  // 0x20
+    Il2CppObject* m_FirstPage;  // 0x28
     uint32_t m_NextPageVertexCount;  // 0x30
     uint32_t m_LargeMeshVertexCount;  // 0x34
     float m_IndexToVertexCountRatio;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_Collections_Generic_List_List_UIRenderDevice_AllocToFree__* m_DeferredFrees;  // 0x40
-    ::pha::game::System_Collections_Generic_List_List_UIRenderDevice_AllocToUpdate__* m_Updates;  // 0x48
-    Il2CppArray<uint32_t>* m_Fences;  // 0x50
-    ::pha::game::UnityEngine_MaterialPropertyBlock* m_StandardMatProps;  // 0x58
-    uint32_t m_FrameIndex;  // 0x60
-    uint32_t m_NextUpdateID;  // 0x64
-    ::pha::game::UnityEngine_UIElements_UIR_UIRenderDevice_DrawStatistics m_DrawStats;  // 0x68
-    uint8_t _pad_0x8c[0x4];
-    ::pha::game::UnityEngine_UIElements_UIR_LinkedPool_MeshHandle_* m_MeshHandles;  // 0x90
-    ::pha::game::UnityEngine_UIElements_UIR_DrawParams* m_DrawParams;  // 0x98
-    ::pha::game::UnityEngine_UIElements_UIR_TextureSlotManager* m_TextureSlotManager;  // 0xa0
-    uint32_t _maxVerticesPerPage_k__BackingField;  // 0xa8
-    bool _breakBatches_k__BackingField;  // 0xac
-    bool _disposed_k__BackingField;  // 0xad
-    uint8_t _tail_0xae[0x2];
+    Il2CppObject* m_DeferredFrees;  // 0x40
+    Il2CppObject* m_Updates;  // 0x48
+    Il2CppObject* m_CommandLists;  // 0x50
+    uint32_t m_Fences;  // 0x58
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* m_ConstantProps;  // 0x60
+    Il2CppObject* m_BatchProps;  // 0x68
+    uint32_t m_FrameIndex;  // 0x70
+    uint32_t m_NextUpdateID;  // 0x74
+    ::pha::game::UIRenderDevice_DrawStatistics m_DrawStats;  // 0x78
+    uint8_t _pad_0xa4[0x4];
+    Il2CppObject* m_MeshHandles;  // 0xa8
+    Il2CppObject* m_DrawParams;  // 0xb0
+    Il2CppObject* m_TextureSlotManager;  // 0xb8
+    uint8_t _pad_0xc0[0x4];
+    int32_t currentFrameCommandListCount;  // 0xc4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.UIRenderDevice");
+        return klass;
+    }
+    static uint32_t get_maxVerticesPerPage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxVerticesPerPage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    bool get_breakBatches() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_breakBatches", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_breakBatches(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_breakBatches", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isFlat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isFlat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isFlat(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isFlat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_drawsInCameras() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_drawsInCameras", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_drawsInCameras(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_drawsInCameras", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_frameIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_frameIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    Il2CppObject* get_commandLists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_commandLists", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_currentFrameCommandLists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentFrameCommandLists", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void InitVertexDeclaration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitVertexDeclaration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CompleteCreation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteCreation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_fullyCreated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fullyCreated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disposed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Allocate(uint32_t a0, uint32_t a1, Il2CppObject* a2, Il2CppObject* a3, uint16_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Allocate", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void Update(Il2CppObject* a0, uint32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Update(Il2CppObject* a0, uint32_t a1, uint32_t a2, Il2CppObject* a3, Il2CppObject* a4, uint16_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void UpdateCopyBackIndices(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCopyBackIndices", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* ActiveUpdatesForMeshHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActiveUpdatesForMeshHandle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool TryAllocFromPage(Il2CppObject* a0, uint32_t a1, uint32_t a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAllocFromPage", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Allocate(Il2CppObject* a0, uint32_t a1, uint32_t a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Allocate", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void UpdateAfterGPUUsedData(Il2CppObject* a0, uint32_t a1, uint32_t a2, Il2CppObject* a3, Il2CppObject* a4, uint16_t a5, ::pha::game::UIRenderDevice_AllocToUpdate* a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAfterGPUUsedData", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void Free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Free", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFrameRenderingBegin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFrameRenderingBegin", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyDrawCommandState(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, bool a3, ::pha::game::UIRenderDevice_EvaluationState* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyDrawCommandState", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void ApplyBatchState(::pha::game::UIRenderDevice_EvaluationState* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBatchState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EvaluateChain(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, float a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateChain", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void UpdateFenceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFenceValue", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void KickRanges(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("KickRanges", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void DrawRanges(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRanges", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WaitOnCpuFence(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitOnCpuFence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AdvanceFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdvanceFrame", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PruneUnusedPages() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PruneUnusedPages", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void PrepareForGfxDeviceRecreate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareForGfxDeviceRecreate", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void WrapUpGfxDeviceRecreate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WrapUpGfxDeviceRecreate", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void FlushAllPendingDeviceDisposes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushAllPendingDeviceDisposes", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    ::pha::game::UIRenderDevice_DrawStatistics GatherDrawStatistics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GatherDrawStatistics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UIRenderDevice_DrawStatistics>(this);
+    }
+    static void ProcessDeviceFreeQueue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessDeviceFreeQueue", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void OnEngineUpdateGlobal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEngineUpdateGlobal", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void OnFlushPendingResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFlushPendingResources", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_UIRenderDevice) == 0xb0, "sizeof(UnityEngine_UIElements_UIR_UIRenderDevice)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_MockDevice) == 0x10, "UnityEngine_UIElements_UIR_UIRenderDevice.m_MockDevice");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_DefaultStencilState) == 0x18, "UnityEngine_UIElements_UIR_UIRenderDevice.m_DefaultStencilState");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_VertexDecl) == 0x20, "UnityEngine_UIElements_UIR_UIRenderDevice.m_VertexDecl");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_FirstPage) == 0x28, "UnityEngine_UIElements_UIR_UIRenderDevice.m_FirstPage");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_NextPageVertexCount) == 0x30, "UnityEngine_UIElements_UIR_UIRenderDevice.m_NextPageVertexCount");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_LargeMeshVertexCount) == 0x34, "UnityEngine_UIElements_UIR_UIRenderDevice.m_LargeMeshVertexCount");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_IndexToVertexCountRatio) == 0x38, "UnityEngine_UIElements_UIR_UIRenderDevice.m_IndexToVertexCountRatio");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_DeferredFrees) == 0x40, "UnityEngine_UIElements_UIR_UIRenderDevice.m_DeferredFrees");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_Updates) == 0x48, "UnityEngine_UIElements_UIR_UIRenderDevice.m_Updates");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_CommandLists) == 0x50, "UnityEngine_UIElements_UIR_UIRenderDevice.m_CommandLists");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_Fences) == 0x58, "UnityEngine_UIElements_UIR_UIRenderDevice.m_Fences");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_ConstantProps) == 0x60, "UnityEngine_UIElements_UIR_UIRenderDevice.m_ConstantProps");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_BatchProps) == 0x68, "UnityEngine_UIElements_UIR_UIRenderDevice.m_BatchProps");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_FrameIndex) == 0x70, "UnityEngine_UIElements_UIR_UIRenderDevice.m_FrameIndex");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_NextUpdateID) == 0x74, "UnityEngine_UIElements_UIR_UIRenderDevice.m_NextUpdateID");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_DrawStats) == 0x78, "UnityEngine_UIElements_UIR_UIRenderDevice.m_DrawStats");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_MeshHandles) == 0xa8, "UnityEngine_UIElements_UIR_UIRenderDevice.m_MeshHandles");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_DrawParams) == 0xb0, "UnityEngine_UIElements_UIR_UIRenderDevice.m_DrawParams");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, m_TextureSlotManager) == 0xb8, "UnityEngine_UIElements_UIR_UIRenderDevice.m_TextureSlotManager");
+static_assert(offsetof(UnityEngine_UIElements_UIR_UIRenderDevice, currentFrameCommandListCount) == 0xc4, "UnityEngine_UIElements_UIR_UIRenderDevice.currentFrameCommandListCount");
 
 }  // namespace pha::game

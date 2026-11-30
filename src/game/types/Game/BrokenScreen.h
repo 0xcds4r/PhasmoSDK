@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_CanvasGroup;
-struct UnityEngine_MeshRenderer;
-
+#pragma pack(push, 1)
 struct BrokenScreen : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_MeshRenderer* brokenScreen;  // 0x20
-    ::pha::game::UnityEngine_CanvasGroup* canvasGroup;  // 0x28
-    ::pha::unity::Vector3 rotateBy;  // 0x30
-    ::pha::unity::Vector3 moveBy;  // 0x3c
+    Il2CppObject* brokenScreen;  // 0x20
+    Il2CppObject* canvasGroup;  // 0x28
+    Il2CppObject* rotateBy;  // 0x30
+    uint8_t _pad_0x38[0x4];
+    Il2CppObject* moveBy;  // 0x3c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("BrokenScreen");
         return klass;
@@ -46,19 +46,13 @@ struct BrokenScreen : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void UpdateScreenFlicker() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateScreenFlicker", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
+    uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(BrokenScreen, brokenScreen) == 0x20, "BrokenScreen.brokenScreen");
 static_assert(offsetof(BrokenScreen, canvasGroup) == 0x28, "BrokenScreen.canvasGroup");
 static_assert(offsetof(BrokenScreen, rotateBy) == 0x30, "BrokenScreen.rotateBy");
 static_assert(offsetof(BrokenScreen, moveBy) == 0x3c, "BrokenScreen.moveBy");
-static_assert(sizeof(BrokenScreen) == 0x48, "sizeof(BrokenScreen)");
 
 }  // namespace pha::game

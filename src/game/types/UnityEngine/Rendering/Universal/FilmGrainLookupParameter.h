@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/VolumeParameter/FilmGrainLookup_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_FilmGrainLookupParameter : ::pha::game::UnityEngine_Rendering_VolumeParameter_FilmGrainLookup_ {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_FilmGrainLookupParameter : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.FilmGrainLookupParameter");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_FilmGrainLookupParameter) == 0x20, "sizeof(UnityEngine_Rendering_Universal_FilmGrainLookupParameter)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_bool_.h"
 #include "game/types/System/Security/Cryptography/AsymmetricKeyExchangeDeformatter.h"
 
 namespace pha::game {
@@ -30,14 +30,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_RSA;
-
-struct alignas(8) System_Security_Cryptography_RSAOAEPKeyExchangeDeformatter : ::pha::game::System_Security_Cryptography_AsymmetricKeyExchangeDeformatter {
-    ::pha::game::System_Security_Cryptography_RSA* _rsaKey;  // 0x10
-    ::pha::game::System_Nullable_bool_ _rsaOverridesDecrypt;  // 0x18
-    uint8_t _tail_0x1a[0x6];
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RSAOAEPKeyExchangeDeformatter : ::pha::game::System_Security_Cryptography_AsymmetricKeyExchangeDeformatter {
+    Il2CppObject* _rsaKey;  // 0x10
+    Il2CppObject* _rsaOverridesDecrypt;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RSAOAEPKeyExchangeDeformatter");
+        return klass;
+    }
+    Il2CppString* get_Parameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Parameters(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Parameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t DecryptKeyExchange(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecryptKeyExchange", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    void SetKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_OverridesDecrypt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OverridesDecrypt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RSAOAEPKeyExchangeDeformatter) == 0x20, "sizeof(System_Security_Cryptography_RSAOAEPKeyExchangeDeformatter)");
+static_assert(offsetof(System_Security_Cryptography_RSAOAEPKeyExchangeDeformatter, _rsaKey) == 0x10, "System_Security_Cryptography_RSAOAEPKeyExchangeDeformatter._rsaKey");
+static_assert(offsetof(System_Security_Cryptography_RSAOAEPKeyExchangeDeformatter, _rsaOverridesDecrypt) == 0x18, "System_Security_Cryptography_RSAOAEPKeyExchangeDeformatter._rsaOverridesDecrypt");
 
 }  // namespace pha::game

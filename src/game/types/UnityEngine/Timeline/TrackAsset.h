@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_bool_.h"
 #include "game/types/UnityEngine/Playables/PlayableAsset.h"
-#include "game/types/UnityEngine/Timeline/DiscreteTime.h"
-#include "game/types/UnityEngine/Timeline/MarkerList.h"
 
 namespace pha::game {
 
@@ -32,37 +30,718 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IEnumerable_TrackAsset_;
-struct System_Collections_Generic_List_ScriptableObject_;
-struct System_Collections_Generic_List_TimelineClip_;
-struct UnityEngine_AnimationClip;
-struct UnityEngine_Timeline_TimelineClip;
-
-struct alignas(8) UnityEngine_Timeline_TrackAsset : ::pha::game::UnityEngine_Playables_PlayableAsset {
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_TrackAsset : ::pha::game::UnityEngine_Playables_PlayableAsset {
     int32_t m_Version;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_AnimationClip* m_AnimClip;  // 0x20
+    Il2CppObject* m_AnimClip;  // 0x20
     bool m_Locked;  // 0x28
     bool m_Muted;  // 0x29
     uint8_t _pad_0x2a[0x6];
-    ::pha::il2cpp::Il2CppString* m_CustomPlayableFullTypename;  // 0x30
-    ::pha::game::UnityEngine_AnimationClip* m_Curves;  // 0x38
-    ::pha::game::UnityEngine_Playables_PlayableAsset* m_Parent;  // 0x40
-    ::pha::game::System_Collections_Generic_List_ScriptableObject_* m_Children;  // 0x48
+    Il2CppString* m_CustomPlayableFullTypename;  // 0x30
+    Il2CppObject* m_Curves;  // 0x38
+    Il2CppObject* m_Parent;  // 0x40
+    Il2CppObject* m_Children;  // 0x48
     int32_t m_ItemsHash;  // 0x50
     uint8_t _pad_0x54[0x4];
-    Il2CppArray<::pha::game::UnityEngine_Timeline_TimelineClip*>* m_ClipsCache;  // 0x58
-    ::pha::game::UnityEngine_Timeline_DiscreteTime m_Start;  // 0x60
-    ::pha::game::UnityEngine_Timeline_DiscreteTime m_End;  // 0x68
+    Il2CppObject* m_ClipsCache;  // 0x58
+    Il2CppObject* m_Start;  // 0x60
+    Il2CppObject* m_End;  // 0x68
     bool m_CacheSorted;  // 0x70
-    uint8_t _pad_0x71[0x7];
-    ::pha::game::System_Nullable_bool_ m_SupportsNotifications;  // 0x78
+    bool m_BlendsValid;  // 0x71
+    Il2CppObject* m_SupportsNotifications;  // 0x72
+    Il2CppObject* m_ChildTrackCache() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x78, sizeof(value)); return value; }
     uint8_t _pad_0x7a[0x6];
-    ::pha::game::System_Collections_Generic_IEnumerable_TrackAsset_* m_ChildTrackCache;  // 0x80
-    ::pha::game::System_Collections_Generic_List_TimelineClip_* m_Clips;  // 0x88
-    ::pha::game::UnityEngine_Timeline_MarkerList m_Markers;  // 0x90
+    Il2CppObject* m_Clips;  // 0x80
+    Il2CppObject* m_Markers;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.TrackAsset");
+        return klass;
+    }
+    void OnBeforeTrackSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeTrackSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAfterTrackDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterTrackDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpgradeFromVersion(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpgradeFromVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpgradeToLatestVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpgradeToLatestVersion", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void add_OnClipPlayableCreate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnClipPlayableCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_OnClipPlayableCreate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnClipPlayableCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_OnTrackAnimationPlayableCreate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnTrackAnimationPlayableCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_OnTrackAnimationPlayableCreate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnTrackAnimationPlayableCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    double get_start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_end() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_end", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    bool get_muted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_muted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_muted(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_muted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_mutedInHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mutedInHierarchy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_timelineAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timelineAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_parent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_parent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetClips() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClips", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_clips() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clips", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_blendsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_blendsValid(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_blendsValid", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasClips() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasClips", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasCurves() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasCurves", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isSubTrack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSubTrack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_outputs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outputs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetChildTracks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildTracks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_customPlayableTypename() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_customPlayableTypename", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_customPlayableTypename(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_customPlayableTypename", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_curves() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_curves", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_curves(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_curves", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_subTracksObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_subTracksObjects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_locked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_locked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_locked(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_locked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_lockedInHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lockedInHierarchy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_supportsNotifications() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsNotifications", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void __internalAwake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("__internalAwake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateCurves(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCurves", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateTrackMixer(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTrackMixer", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* CreatePlayable(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePlayable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateDefaultClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDefaultClip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool DeleteClip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteClip", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* CreateMarker(Il2CppObject* a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMarker", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool DeleteMarker(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteMarker", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetMarkers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMarkers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetMarkerCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMarkerCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetMarker(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMarker", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateClip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClip", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateAndAddNewClipOfType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAndAddNewClipOfType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateClipOfType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClipOfType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateClipFromPlayableAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClipFromPlayableAsset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateClipFromAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClipFromAsset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetMarkersRaw() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMarkersRaw", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ClearMarkers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearMarkers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddMarker(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMarker", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool DeleteMarkerRaw(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteMarkerRaw", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetTimeRangeHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTimeRangeHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void AddClip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddClip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateNotificationsPlayable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNotificationsPlayable", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* CreatePlayableGraph(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePlayableGraph", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* CompileClips(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileClips", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void GatherCompilableTracks(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GatherCompilableTracks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GatherNotifications(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GatherNotifications", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateMixerPlayableGraph(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMixerPlayableGraph", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void ConfigureTrackAnimation(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureTrackAnimation", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SortClips() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortClips", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearClipsInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearClipsInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearSubTracksInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearSubTracksInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnClipMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnClipMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateNewClipContainerInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNewClipContainerInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddChild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddChild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveLastTrackBefore(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveLastTrackBefore", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool RemoveSubTrack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveSubTrack", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void RemoveClip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveClip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetEvaluationTime(double a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEvaluationTime", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetSequenceTime(double a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSequenceTime", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GatherProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GatherProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetGameObjectBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGameObjectBinding", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool ValidateClipType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateClipType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnCreateClip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCreateClip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDuration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t CalculateItemsHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateItemsHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* CreatePlayable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePlayable", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void Invalidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invalidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    double GetNotificationDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNotificationDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    bool CanCompileClips() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanCompileClips", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool CanCreateTrackMixer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanCreateTrackMixer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsCompilable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCompilable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdateChildTrackCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateChildTrackCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t Hash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetClipsHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClipsHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static int32_t GetAnimationClipHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAnimationClipHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    bool HasNotifications() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasNotifications", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool CanCompileNotifications() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanCompileNotifications", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool CanCreateMixerRecursive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanCreateMixerRecursive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_TrackAsset) == 0xa8, "sizeof(UnityEngine_Timeline_TrackAsset)");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_Version) == 0x18, "UnityEngine_Timeline_TrackAsset.m_Version");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_AnimClip) == 0x20, "UnityEngine_Timeline_TrackAsset.m_AnimClip");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_Locked) == 0x28, "UnityEngine_Timeline_TrackAsset.m_Locked");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_Muted) == 0x29, "UnityEngine_Timeline_TrackAsset.m_Muted");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_CustomPlayableFullTypename) == 0x30, "UnityEngine_Timeline_TrackAsset.m_CustomPlayableFullTypename");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_Curves) == 0x38, "UnityEngine_Timeline_TrackAsset.m_Curves");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_Parent) == 0x40, "UnityEngine_Timeline_TrackAsset.m_Parent");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_Children) == 0x48, "UnityEngine_Timeline_TrackAsset.m_Children");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_ItemsHash) == 0x50, "UnityEngine_Timeline_TrackAsset.m_ItemsHash");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_ClipsCache) == 0x58, "UnityEngine_Timeline_TrackAsset.m_ClipsCache");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_Start) == 0x60, "UnityEngine_Timeline_TrackAsset.m_Start");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_End) == 0x68, "UnityEngine_Timeline_TrackAsset.m_End");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_CacheSorted) == 0x70, "UnityEngine_Timeline_TrackAsset.m_CacheSorted");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_BlendsValid) == 0x71, "UnityEngine_Timeline_TrackAsset.m_BlendsValid");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_SupportsNotifications) == 0x72, "UnityEngine_Timeline_TrackAsset.m_SupportsNotifications");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_Clips) == 0x80, "UnityEngine_Timeline_TrackAsset.m_Clips");
+static_assert(offsetof(UnityEngine_Timeline_TrackAsset, m_Markers) == 0x88, "UnityEngine_Timeline_TrackAsset.m_Markers");
 
 }  // namespace pha::game

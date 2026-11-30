@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Collections_Generic_IList_SortColumnDescription_;
-
-struct alignas(8) UnityEngine_UIElements_SortColumnDescriptions : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_IList_SortColumnDescription_* m_Descriptions;  // 0x10
-    ::pha::game::System_Action* changed;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_SortColumnDescriptions : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Descriptions;  // 0x10
+    Il2CppObject* changed;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.SortColumnDescriptions");
+        return klass;
+    }
+    void add_changed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_changed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_changed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_changed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnDescriptionChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDescriptionChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Insert(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_SortColumnDescriptions) == 0x20, "sizeof(UnityEngine_UIElements_SortColumnDescriptions)");
+static_assert(offsetof(UnityEngine_UIElements_SortColumnDescriptions, m_Descriptions) == 0x10, "UnityEngine_UIElements_SortColumnDescriptions.m_Descriptions");
+static_assert(offsetof(UnityEngine_UIElements_SortColumnDescriptions, changed) == 0x18, "UnityEngine_UIElements_SortColumnDescriptions.changed");
 
 }  // namespace pha::game

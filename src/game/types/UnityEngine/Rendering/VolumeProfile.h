@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_VolumeComponent_;
-
-struct alignas(8) UnityEngine_Rendering_VolumeProfile : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::System_Collections_Generic_List_VolumeComponent_* components;  // 0x18
-    bool isDirty;  // 0x20
-    uint8_t _tail_0x21[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_VolumeProfile : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* components;  // 0x18
+    ::pha::game::VolumeProfile_DirtyState dirtyState;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.VolumeProfile");
+        return klass;
+    }
+    bool get_isDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDirty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isDirty(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isDirty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Add(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Has(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Has", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasSubclassOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasSubclassOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetComponentListHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetComponentListHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Sanitize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Sanitize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_VolumeProfile) == 0x28, "sizeof(UnityEngine_Rendering_VolumeProfile)");
+static_assert(offsetof(UnityEngine_Rendering_VolumeProfile, components) == 0x18, "UnityEngine_Rendering_VolumeProfile.components");
+static_assert(offsetof(UnityEngine_Rendering_VolumeProfile, dirtyState) == 0x20, "UnityEngine_Rendering_VolumeProfile.dirtyState");
 
 }  // namespace pha::game

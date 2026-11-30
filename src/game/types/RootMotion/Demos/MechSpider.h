@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_MechSpiderLeg;
-
-struct alignas(8) RootMotion_Demos_MechSpider : ::pha::unity::MonoBehaviour {
-    ::pha::unity::LayerMask raycastLayers;  // 0x20
-    float scale;  // 0x24
-    ::pha::unity::Transform* body;  // 0x28
-    Il2CppArray<::pha::game::RootMotion_Demos_MechSpiderLeg*>* legs;  // 0x30
+#pragma pack(push, 1)
+struct RootMotion_Demos_MechSpider : ::pha::unity::MonoBehaviour {
+    Il2CppObject* raycastLayers;  // 0x20
+    float scale() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppObject* body;  // 0x28
+    Il2CppObject* legs;  // 0x30
     float legRotationWeight;  // 0x38
     float rootPositionSpeed;  // 0x3c
     float rootRotationSpeed;  // 0x40
@@ -43,13 +43,78 @@ struct alignas(8) RootMotion_Demos_MechSpider : ::pha::unity::MonoBehaviour {
     float minHeight;  // 0x50
     float raycastHeight;  // 0x54
     float raycastDistance;  // 0x58
-    ::pha::unity::Vector3 _velocity_k__BackingField;  // 0x5c
-    ::pha::unity::Vector3 lastPosition;  // 0x68
-    ::pha::unity::Vector3 defaultBodyLocalPosition;  // 0x74
+    uint8_t _pad_0x5c[0xc];
+    Il2CppObject* lastPosition;  // 0x68
+    uint8_t _pad_0x70[0x4];
+    Il2CppObject* defaultBodyLocalPosition;  // 0x74
+    uint8_t _pad_0x7c[0x4];
     float sine;  // 0x80
-    ::pha::unity::RaycastHit rootHit;  // 0x84
+    Il2CppObject* rootHit;  // 0x84
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.MechSpider");
+        return klass;
+    }
+    Il2CppObject* get_velocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_velocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_velocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_velocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetLegCentroid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLegCentroid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetLegsPlaneNormal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLegsPlaneNormal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x8c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_MechSpider) == 0xb0, "sizeof(RootMotion_Demos_MechSpider)");
+static_assert(offsetof(RootMotion_Demos_MechSpider, raycastLayers) == 0x20, "RootMotion_Demos_MechSpider.raycastLayers");
+static_assert(offsetof(RootMotion_Demos_MechSpider, body) == 0x28, "RootMotion_Demos_MechSpider.body");
+static_assert(offsetof(RootMotion_Demos_MechSpider, legs) == 0x30, "RootMotion_Demos_MechSpider.legs");
+static_assert(offsetof(RootMotion_Demos_MechSpider, legRotationWeight) == 0x38, "RootMotion_Demos_MechSpider.legRotationWeight");
+static_assert(offsetof(RootMotion_Demos_MechSpider, rootPositionSpeed) == 0x3c, "RootMotion_Demos_MechSpider.rootPositionSpeed");
+static_assert(offsetof(RootMotion_Demos_MechSpider, rootRotationSpeed) == 0x40, "RootMotion_Demos_MechSpider.rootRotationSpeed");
+static_assert(offsetof(RootMotion_Demos_MechSpider, breatheSpeed) == 0x44, "RootMotion_Demos_MechSpider.breatheSpeed");
+static_assert(offsetof(RootMotion_Demos_MechSpider, breatheMagnitude) == 0x48, "RootMotion_Demos_MechSpider.breatheMagnitude");
+static_assert(offsetof(RootMotion_Demos_MechSpider, height) == 0x4c, "RootMotion_Demos_MechSpider.height");
+static_assert(offsetof(RootMotion_Demos_MechSpider, minHeight) == 0x50, "RootMotion_Demos_MechSpider.minHeight");
+static_assert(offsetof(RootMotion_Demos_MechSpider, raycastHeight) == 0x54, "RootMotion_Demos_MechSpider.raycastHeight");
+static_assert(offsetof(RootMotion_Demos_MechSpider, raycastDistance) == 0x58, "RootMotion_Demos_MechSpider.raycastDistance");
+static_assert(offsetof(RootMotion_Demos_MechSpider, lastPosition) == 0x68, "RootMotion_Demos_MechSpider.lastPosition");
+static_assert(offsetof(RootMotion_Demos_MechSpider, defaultBodyLocalPosition) == 0x74, "RootMotion_Demos_MechSpider.defaultBodyLocalPosition");
+static_assert(offsetof(RootMotion_Demos_MechSpider, sine) == 0x80, "RootMotion_Demos_MechSpider.sine");
+static_assert(offsetof(RootMotion_Demos_MechSpider, rootHit) == 0x84, "RootMotion_Demos_MechSpider.rootHit");
 
 }  // namespace pha::game

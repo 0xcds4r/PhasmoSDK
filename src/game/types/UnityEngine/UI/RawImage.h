@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture;
-
-struct alignas(8) UnityEngine_UI_RawImage : ::pha::game::UnityEngine_UI_MaskableGraphic {
-    ::pha::game::UnityEngine_Texture* m_Texture;  // 0xe0
-    ::pha::unity::Rect m_UVRect;  // 0xe8
+#pragma pack(push, 1)
+struct UnityEngine_UI_RawImage : ::pha::game::UnityEngine_UI_MaskableGraphic {
+    Il2CppObject* m_Texture;  // 0xe0
+    Il2CppObject* m_UVRect;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.RawImage");
+        return klass;
+    }
+    Il2CppObject* get_mainTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mainTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_texture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_texture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_texture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_texture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uvRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uvRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uvRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uvRect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetNativeSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNativeSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPopulateMesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPopulateMesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_RawImage) == 0xf8, "sizeof(UnityEngine_UI_RawImage)");
+static_assert(offsetof(UnityEngine_UI_RawImage, m_Texture) == 0xe0, "UnityEngine_UI_RawImage.m_Texture");
+static_assert(offsetof(UnityEngine_UI_RawImage, m_UVRect) == 0xe8, "UnityEngine_UI_RawImage.m_UVRect");
 
 }  // namespace pha::game

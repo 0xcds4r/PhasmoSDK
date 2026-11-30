@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/Data/Constraint.h"
-#include "game/types/System/Data/DataKey.h"
 
 namespace pha::game {
 
@@ -30,20 +30,285 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_ForeignKeyConstraint : ::pha::game::System_Data_Constraint {
-    int32_t _deleteRule;  // 0x38
-    int32_t _updateRule;  // 0x3c
-    int32_t _acceptRejectRule;  // 0x40
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::System_Data_DataKey _childKey;  // 0x48
-    ::pha::game::System_Data_DataKey _parentKey;  // 0x50
-    ::pha::il2cpp::Il2CppString* _constraintName;  // 0x58
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _parentColumnNames;  // 0x60
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _childColumnNames;  // 0x68
-    ::pha::il2cpp::Il2CppString* _parentTableName;  // 0x70
-    ::pha::il2cpp::Il2CppString* _parentTableNamespace;  // 0x78
+#pragma pack(push, 1)
+struct System_Data_ForeignKeyConstraint : ::pha::game::System_Data_Constraint {
+    Il2CppObject* _deleteRule;  // 0x38
+    Il2CppObject* _updateRule() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    Il2CppObject* _acceptRejectRule;  // 0x40
+    Il2CppObject* _childKey;  // 0x48
+    Il2CppObject* _parentKey;  // 0x50
+    Il2CppString* _constraintName;  // 0x58
+    Il2CppString* _parentColumnNames;  // 0x60
+    Il2CppString* _childColumnNames;  // 0x68
+    Il2CppString* _parentTableName;  // 0x70
+    Il2CppString* _parentTableNamespace;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.ForeignKeyConstraint");
+        return klass;
+    }
+    Il2CppObject* get_ChildKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChildKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Columns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Columns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Table() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Table", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_ParentColumnNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentColumnNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ChildColumnNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChildColumnNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void CheckCanAddToCollection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCanAddToCollection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CanBeRemovedFromCollection(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanBeRemovedFromCollection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsKeyNull(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsKeyNull", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsConstraintViolated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsConstraintViolated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool CanEnableConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanEnableConstraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CascadeCommit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CascadeCommit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CascadeDelete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CascadeDelete", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CascadeRollback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CascadeRollback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CascadeUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CascadeUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckCanClearParentTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCanClearParentTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckCanRemoveParentRow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCanRemoveParentRow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckCascade(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCascade", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CheckConstraint(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckConstraint", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void NonVirtualCheckState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NonVirtualCheckState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_AcceptRejectRule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AcceptRejectRule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AcceptRejectRule(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AcceptRejectRule", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ContainsColumn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsColumn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* Clone(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Create(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* get_DeleteRule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeleteRule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DeleteRule(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeleteRule", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_RelatedColumns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RelatedColumns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RelatedColumnsReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RelatedColumnsReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ParentKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* FindParentRelation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindParentRelation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RelatedTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RelatedTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_UpdateRule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UpdateRule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_UpdateRule(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UpdateRule", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_ForeignKeyConstraint) == 0x80, "sizeof(System_Data_ForeignKeyConstraint)");
+static_assert(offsetof(System_Data_ForeignKeyConstraint, _deleteRule) == 0x38, "System_Data_ForeignKeyConstraint._deleteRule");
+static_assert(offsetof(System_Data_ForeignKeyConstraint, _acceptRejectRule) == 0x40, "System_Data_ForeignKeyConstraint._acceptRejectRule");
+static_assert(offsetof(System_Data_ForeignKeyConstraint, _childKey) == 0x48, "System_Data_ForeignKeyConstraint._childKey");
+static_assert(offsetof(System_Data_ForeignKeyConstraint, _parentKey) == 0x50, "System_Data_ForeignKeyConstraint._parentKey");
+static_assert(offsetof(System_Data_ForeignKeyConstraint, _constraintName) == 0x58, "System_Data_ForeignKeyConstraint._constraintName");
+static_assert(offsetof(System_Data_ForeignKeyConstraint, _parentColumnNames) == 0x60, "System_Data_ForeignKeyConstraint._parentColumnNames");
+static_assert(offsetof(System_Data_ForeignKeyConstraint, _childColumnNames) == 0x68, "System_Data_ForeignKeyConstraint._childColumnNames");
+static_assert(offsetof(System_Data_ForeignKeyConstraint, _parentTableName) == 0x70, "System_Data_ForeignKeyConstraint._parentTableName");
+static_assert(offsetof(System_Data_ForeignKeyConstraint, _parentTableNamespace) == 0x78, "System_Data_ForeignKeyConstraint._parentTableNamespace");
 
 }  // namespace pha::game

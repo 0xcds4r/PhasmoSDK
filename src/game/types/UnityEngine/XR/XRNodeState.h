@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_XRNodeState : ::pha::il2cpp::Il2CppObject {
-    int32_t m_Type;  // 0x10
-    int32_t m_AvailableFields;  // 0x14
-    ::pha::unity::Vector3 m_Position;  // 0x18
-    ::pha::unity::Quaternion m_Rotation;  // 0x24
-    ::pha::unity::Vector3 m_Velocity;  // 0x34
-    ::pha::unity::Vector3 m_AngularVelocity;  // 0x40
-    ::pha::unity::Vector3 m_Acceleration;  // 0x4c
-    ::pha::unity::Vector3 m_AngularAcceleration;  // 0x58
-    int32_t m_Tracked;  // 0x64
-    uint64_t m_UniqueID;  // 0x68
+#pragma pack(push, 1)
+struct UnityEngine_XR_XRNodeState {
+    Il2CppObject* m_Type;  // 0x0
+    Il2CppObject* m_AvailableFields() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* m_Position;  // 0x8
+    uint8_t _pad_0x10[0x4];
+    Il2CppObject* m_Rotation;  // 0x14
+    uint8_t _pad_0x1c[0x8];
+    Il2CppObject* m_Velocity;  // 0x24
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* m_AngularVelocity;  // 0x30
+    uint8_t _pad_0x38[0x4];
+    Il2CppObject* m_Acceleration;  // 0x3c
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* m_AngularAcceleration;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    int32_t m_Tracked;  // 0x54
+    uint64_t m_UniqueID;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.XRNodeState");
+        return klass;
+    }
+    void set_uniqueID(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uniqueID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_nodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_nodeType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_nodeType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_tracked(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tracked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryGetPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryGetRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_XRNodeState) == 0x70, "sizeof(UnityEngine_XR_XRNodeState)");
+static_assert(offsetof(UnityEngine_XR_XRNodeState, m_Type) == 0x0, "UnityEngine_XR_XRNodeState.m_Type");
+static_assert(offsetof(UnityEngine_XR_XRNodeState, m_Position) == 0x8, "UnityEngine_XR_XRNodeState.m_Position");
+static_assert(offsetof(UnityEngine_XR_XRNodeState, m_Rotation) == 0x14, "UnityEngine_XR_XRNodeState.m_Rotation");
+static_assert(offsetof(UnityEngine_XR_XRNodeState, m_Velocity) == 0x24, "UnityEngine_XR_XRNodeState.m_Velocity");
+static_assert(offsetof(UnityEngine_XR_XRNodeState, m_AngularVelocity) == 0x30, "UnityEngine_XR_XRNodeState.m_AngularVelocity");
+static_assert(offsetof(UnityEngine_XR_XRNodeState, m_Acceleration) == 0x3c, "UnityEngine_XR_XRNodeState.m_Acceleration");
+static_assert(offsetof(UnityEngine_XR_XRNodeState, m_AngularAcceleration) == 0x48, "UnityEngine_XR_XRNodeState.m_AngularAcceleration");
+static_assert(offsetof(UnityEngine_XR_XRNodeState, m_Tracked) == 0x54, "UnityEngine_XR_XRNodeState.m_Tracked");
+static_assert(offsetof(UnityEngine_XR_XRNodeState, m_UniqueID) == 0x58, "UnityEngine_XR_XRNodeState.m_UniqueID");
 
 }  // namespace pha::game

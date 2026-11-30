@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Collections/Specialized/BitVector32.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,26 +28,711 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_MaskedTextProvider_CharDescriptor_;
-struct System_Globalization_CultureInfo;
-struct System_Text_StringBuilder;
+struct MaskedTextProvider_CharDescriptor;
 
-struct alignas(8) System_ComponentModel_MaskedTextProvider : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Specialized_BitVector32 _flagState;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Text_StringBuilder* _testString;  // 0x18
+#pragma pack(push, 1)
+struct System_ComponentModel_MaskedTextProvider : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _flagState;  // 0x10
+    Il2CppObject* _testString;  // 0x18
     int32_t _requiredCharCount;  // 0x20
     int32_t _requiredEditChars;  // 0x24
     int32_t _optionalEditChars;  // 0x28
-    uint16_t _passwordChar;  // 0x2c
-    uint16_t _promptChar;  // 0x2e
-    ::pha::game::System_Collections_Generic_List_MaskedTextProvider_CharDescriptor_* _stringDescriptor;  // 0x30
-    int32_t _AssignedEditPositionCount_k__BackingField;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_Globalization_CultureInfo* _Culture_k__BackingField;  // 0x40
-    ::pha::il2cpp::Il2CppString* _Mask_k__BackingField;  // 0x48
+    char16_t _passwordChar;  // 0x2c
+    char16_t _promptChar;  // 0x2e
+    Il2CppObject* _stringDescriptor;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.MaskedTextProvider");
+        return klass;
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_AllowPromptAsInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowPromptAsInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_AssignedEditPositionCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AssignedEditPositionCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_AssignedEditPositionCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AssignedEditPositionCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_AvailableEditPositionCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AvailableEditPositionCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Culture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Culture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static char16_t get_DefaultPasswordChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultPasswordChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>();
+    }
+    int32_t get_EditPositionCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EditPositionCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_EditPositions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EditPositions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IncludeLiterals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IncludeLiterals", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IncludeLiterals(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IncludeLiterals", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IncludePrompt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IncludePrompt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IncludePrompt(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IncludePrompt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AsciiOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsciiOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsPassword() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPassword", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsPassword(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsPassword", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t get_InvalidIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InvalidIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    int32_t get_LastAssignedPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastAssignedPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_Mask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Mask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_MaskCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaskCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_MaskFull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaskFull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    char16_t get_PasswordChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PasswordChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    void set_PasswordChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PasswordChar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    char16_t get_PromptChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PromptChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    void set_PromptChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PromptChar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ResetOnPrompt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResetOnPrompt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ResetOnPrompt(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ResetOnPrompt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ResetOnSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResetOnSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ResetOnSpace(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ResetOnSpace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SkipLiterals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SkipLiterals", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SkipLiterals(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SkipLiterals", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    char16_t get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    bool Add(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Add(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Add", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t FindAssignedEditPositionFrom(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindAssignedEditPositionFrom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t FindAssignedEditPositionInRange(int32_t a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindAssignedEditPositionInRange", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t FindEditPositionFrom(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindEditPositionFrom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t FindEditPositionInRange(int32_t a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindEditPositionInRange", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t FindEditPositionInRange(int32_t a0, int32_t a1, bool a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindEditPositionInRange", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    int32_t FindNonEditPositionFrom(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNonEditPositionFrom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t FindNonEditPositionInRange(int32_t a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNonEditPositionInRange", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t FindPositionInRange(int32_t a0, int32_t a1, bool a2, ::pha::game::MaskedTextProvider_CharType a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindPositionInRange", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    int32_t FindUnassignedEditPositionFrom(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindUnassignedEditPositionFrom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t FindUnassignedEditPositionInRange(int32_t a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindUnassignedEditPositionInRange", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    static bool GetOperationResultFromHint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOperationResultFromHint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool InsertAt(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("InsertAt", {"System.Char", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool InsertAt(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("InsertAt", {"System.String", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool InsertAtInt(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertAtInt", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    static bool IsAscii(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAscii", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsAciiAlphanumeric(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAciiAlphanumeric", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsAlphanumeric(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAlphanumeric", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsAsciiLetter(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAsciiLetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool IsAvailablePosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAvailablePosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsEditPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsEditPosition", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool IsEditPosition(::pha::game::MaskedTextProvider_CharDescriptor* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsEditPosition", {"MaskedTextProvider.CharDescriptor"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLiteralPosition(::pha::game::MaskedTextProvider_CharDescriptor* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLiteralPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPrintableChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPrintableChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValidInputChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidInputChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValidMaskChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidMaskChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValidPasswordChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidPasswordChar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool Remove() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Remove(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool RemoveAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool RemoveAt(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAt", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool RemoveAt(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAt", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool RemoveAtInt(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAtInt", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    bool Replace(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Replace", {"System.Char", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Replace(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Replace", {"System.String", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void ResetChar(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetChar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetString(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetString", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool Set(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Set(Il2CppString* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void SetChar(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChar", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetChar(char16_t a0, int32_t a1, ::pha::game::MaskedTextProvider_CharDescriptor* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChar", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetString(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetString", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool TestChar(char16_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TestChar", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TestEscapeChar(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TestEscapeChar", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TestEscapeChar(char16_t a0, int32_t a1, ::pha::game::MaskedTextProvider_CharDescriptor* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TestEscapeChar", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TestSetChar(char16_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TestSetChar", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TestSetString(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TestSetString", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool TestString(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TestString", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    Il2CppString* ToDisplayString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDisplayString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* ToString(bool a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    Il2CppString* ToString(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToString", {"System.Boolean", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* ToString(bool a0, bool a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3);
+    }
+    Il2CppString* ToString(bool a0, bool a1, bool a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3, a4);
+    }
+    bool VerifyChar(char16_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyChar", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool VerifyEscapeChar(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyEscapeChar", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool VerifyString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool VerifyString(Il2CppString* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyString", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_MaskedTextProvider) == 0x50, "sizeof(System_ComponentModel_MaskedTextProvider)");
+static_assert(offsetof(System_ComponentModel_MaskedTextProvider, _flagState) == 0x10, "System_ComponentModel_MaskedTextProvider._flagState");
+static_assert(offsetof(System_ComponentModel_MaskedTextProvider, _testString) == 0x18, "System_ComponentModel_MaskedTextProvider._testString");
+static_assert(offsetof(System_ComponentModel_MaskedTextProvider, _requiredCharCount) == 0x20, "System_ComponentModel_MaskedTextProvider._requiredCharCount");
+static_assert(offsetof(System_ComponentModel_MaskedTextProvider, _requiredEditChars) == 0x24, "System_ComponentModel_MaskedTextProvider._requiredEditChars");
+static_assert(offsetof(System_ComponentModel_MaskedTextProvider, _optionalEditChars) == 0x28, "System_ComponentModel_MaskedTextProvider._optionalEditChars");
+static_assert(offsetof(System_ComponentModel_MaskedTextProvider, _passwordChar) == 0x2c, "System_ComponentModel_MaskedTextProvider._passwordChar");
+static_assert(offsetof(System_ComponentModel_MaskedTextProvider, _promptChar) == 0x2e, "System_ComponentModel_MaskedTextProvider._promptChar");
+static_assert(offsetof(System_ComponentModel_MaskedTextProvider, _stringDescriptor) == 0x30, "System_ComponentModel_MaskedTextProvider._stringDescriptor");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Versioning_TargetFrameworkAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _frameworkName;  // 0x10
-    ::pha::il2cpp::Il2CppString* _frameworkDisplayName;  // 0x18
+#pragma pack(push, 1)
+struct System_Runtime_Versioning_TargetFrameworkAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _frameworkName;  // 0x10
+    Il2CppString* _frameworkDisplayName;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Versioning.TargetFrameworkAttribute");
+        return klass;
+    }
+    void set_FrameworkDisplayName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FrameworkDisplayName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Versioning_TargetFrameworkAttribute) == 0x20, "sizeof(System_Runtime_Versioning_TargetFrameworkAttribute)");
+static_assert(offsetof(System_Runtime_Versioning_TargetFrameworkAttribute, _frameworkName) == 0x10, "System_Runtime_Versioning_TargetFrameworkAttribute._frameworkName");
+static_assert(offsetof(System_Runtime_Versioning_TargetFrameworkAttribute, _frameworkDisplayName) == 0x18, "System_Runtime_Versioning_TargetFrameworkAttribute._frameworkDisplayName");
 
 }  // namespace pha::game

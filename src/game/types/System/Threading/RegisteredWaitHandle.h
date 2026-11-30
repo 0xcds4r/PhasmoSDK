@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/MarshalByRefObject.h"
-#include "game/types/System/TimeSpan.h"
 
 namespace pha::game {
 
@@ -30,23 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_ManualResetEvent;
-struct System_Threading_WaitHandle;
-struct System_Threading_WaitOrTimerCallback;
-
-struct alignas(8) System_Threading_RegisteredWaitHandle : ::pha::game::System_MarshalByRefObject {
-    ::pha::game::System_Threading_WaitHandle* _waitObject;  // 0x18
-    ::pha::game::System_Threading_WaitOrTimerCallback* _callback;  // 0x20
+#pragma pack(push, 1)
+struct System_Threading_RegisteredWaitHandle : ::pha::game::System_MarshalByRefObject {
+    Il2CppObject* _waitObject;  // 0x18
+    Il2CppObject* _callback;  // 0x20
     Il2CppObject* _state;  // 0x28
-    ::pha::game::System_Threading_WaitHandle* _finalEvent;  // 0x30
-    ::pha::game::System_Threading_ManualResetEvent* _cancelEvent;  // 0x38
-    ::pha::game::System_TimeSpan _timeout;  // 0x40
+    Il2CppObject* _finalEvent;  // 0x30
+    Il2CppObject* _cancelEvent;  // 0x38
+    Il2CppObject* _timeout;  // 0x40
     int32_t _callsInProcess;  // 0x48
     bool _executeOnlyOnce;  // 0x4c
     bool _unregistered;  // 0x4d
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.RegisteredWaitHandle");
+        return klass;
+    }
+    void Wait(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Wait", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DoCallBack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoCallBack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x4e[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_RegisteredWaitHandle) == 0x50, "sizeof(System_Threading_RegisteredWaitHandle)");
+static_assert(offsetof(System_Threading_RegisteredWaitHandle, _waitObject) == 0x18, "System_Threading_RegisteredWaitHandle._waitObject");
+static_assert(offsetof(System_Threading_RegisteredWaitHandle, _callback) == 0x20, "System_Threading_RegisteredWaitHandle._callback");
+static_assert(offsetof(System_Threading_RegisteredWaitHandle, _state) == 0x28, "System_Threading_RegisteredWaitHandle._state");
+static_assert(offsetof(System_Threading_RegisteredWaitHandle, _finalEvent) == 0x30, "System_Threading_RegisteredWaitHandle._finalEvent");
+static_assert(offsetof(System_Threading_RegisteredWaitHandle, _cancelEvent) == 0x38, "System_Threading_RegisteredWaitHandle._cancelEvent");
+static_assert(offsetof(System_Threading_RegisteredWaitHandle, _timeout) == 0x40, "System_Threading_RegisteredWaitHandle._timeout");
+static_assert(offsetof(System_Threading_RegisteredWaitHandle, _callsInProcess) == 0x48, "System_Threading_RegisteredWaitHandle._callsInProcess");
+static_assert(offsetof(System_Threading_RegisteredWaitHandle, _executeOnlyOnce) == 0x4c, "System_Threading_RegisteredWaitHandle._executeOnlyOnce");
+static_assert(offsetof(System_Threading_RegisteredWaitHandle, _unregistered) == 0x4d, "System_Threading_RegisteredWaitHandle._unregistered");
 
 }  // namespace pha::game

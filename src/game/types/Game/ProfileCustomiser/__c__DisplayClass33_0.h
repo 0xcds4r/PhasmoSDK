@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfileCustomiser___c__DisplayClass33_0 : ::pha::il2cpp::Il2CppObject {
-    int32_t role;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct ProfileCustomiser___c__DisplayClass33_0 : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* role;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfileCustomiser.__c__DisplayClass33_0");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfileCustomiser___c__DisplayClass33_0) == 0x18, "sizeof(ProfileCustomiser___c__DisplayClass33_0)");
+static_assert(offsetof(ProfileCustomiser___c__DisplayClass33_0, role) == 0x10, "ProfileCustomiser___c__DisplayClass33_0.role");
 
 }  // namespace pha::game

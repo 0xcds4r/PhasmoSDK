@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_TriggerEventBroadcaster : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* target;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_TriggerEventBroadcaster : ::pha::unity::MonoBehaviour {
+    Il2CppObject* target;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.TriggerEventBroadcaster");
+        return klass;
+    }
+    void OnTriggerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTriggerStay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerStay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnTriggerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_TriggerEventBroadcaster) == 0x28, "sizeof(RootMotion_TriggerEventBroadcaster)");
+static_assert(offsetof(RootMotion_TriggerEventBroadcaster, target) == 0x20, "RootMotion_TriggerEventBroadcaster.target");
 
 }  // namespace pha::game

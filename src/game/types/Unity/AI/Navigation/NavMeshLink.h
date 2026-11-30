@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/AI/NavMeshLinkInstance.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,22 +28,382 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_AI_Navigation_NavMeshLink : ::pha::unity::MonoBehaviour {
-    int32_t m_AgentTypeID;  // 0x20
-    ::pha::unity::Vector3 m_StartPoint;  // 0x24
-    ::pha::unity::Vector3 m_EndPoint;  // 0x30
-    float m_Width;  // 0x3c
-    int32_t m_CostModifier;  // 0x40
-    bool m_Bidirectional;  // 0x44
-    bool m_AutoUpdatePosition;  // 0x45
-    uint8_t _pad_0x46[0x2];
-    int32_t m_Area;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_AI_NavMeshLinkInstance m_LinkInstance;  // 0x50
-    ::pha::unity::Vector3 m_LastPosition;  // 0x54
-    ::pha::unity::Quaternion m_LastRotation;  // 0x60
+#pragma pack(push, 1)
+struct Unity_AI_Navigation_NavMeshLink : ::pha::unity::MonoBehaviour {
+    uint8_t m_SerializedVersion;  // 0x20
+    uint8_t _pad_0x21[0x3];
+    int32_t m_AgentTypeID;  // 0x24
+    Il2CppObject* m_StartPoint;  // 0x28
+    uint8_t _pad_0x30[0x4];
+    Il2CppObject* m_EndPoint;  // 0x34
+    uint8_t _pad_0x3c[0x4];
+    Il2CppObject* m_StartTransform;  // 0x40
+    Il2CppObject* m_EndTransform;  // 0x48
+    bool m_Activated;  // 0x50
+    uint8_t _pad_0x51[0x3];
+    float m_Width;  // 0x54
+    float m_CostModifier;  // 0x58
+    bool m_IsOverridingCost;  // 0x5c
+    bool m_Bidirectional;  // 0x5d
+    bool m_AutoUpdatePosition;  // 0x5e
+    uint8_t _pad_0x5f[0x1];
+    int32_t m_Area;  // 0x60
+    Il2CppObject* m_LinkInstance;  // 0x64
+    bool m_StartTransformWasEmpty() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x68, sizeof(value)); return value; }
+    bool m_EndTransformWasEmpty() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x69, sizeof(value)); return value; }
+    Il2CppObject* m_LastStartWorldPosition;  // 0x6c
+    uint8_t _pad_0x74[0x4];
+    Il2CppObject* m_LastEndWorldPosition;  // 0x78
+    uint8_t _pad_0x80[0x4];
+    Il2CppObject* m_LastPosition;  // 0x84
+    uint8_t _pad_0x8c[0x4];
+    Il2CppObject* m_LastRotation;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.AI.Navigation.NavMeshLink");
+        return klass;
+    }
+    int32_t get_agentTypeID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_agentTypeID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_agentTypeID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_agentTypeID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_startPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_startPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_endPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_endPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_endPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_endPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_startTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_startTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_endTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_endTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_endTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_endTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_width() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_width", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_width(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_width", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_costModifier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_costModifier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_costModifier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_costModifier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_bidirectional() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bidirectional", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_bidirectional(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bidirectional", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_autoUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_autoUpdate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_autoUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_area() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_area", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_area(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_area", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_activated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_activated(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_occupied() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_occupied", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void ClearTrackedList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearTrackedList", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void UpgradeSerializedVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpgradeSerializedVersion", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateLink() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLink", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void AddTracking(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTracking", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RemoveTracking(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveTracking", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void GetWorldPositions(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWorldPositions", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetLocalPositions(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalPositions", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddLink() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLink", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RecordEndpointTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordEndpointTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool HaveTransformsChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HaveTransformsChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* LocalToWorldUnscaled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocalToWorldUnscaled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void UpdateTrackedInstances() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTrackedInstances", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    bool get_autoUpdatePositions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoUpdatePositions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_autoUpdatePositions(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_autoUpdatePositions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_biDirectional() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_biDirectional", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_biDirectional(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_biDirectional", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_costOverride() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_costOverride", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_costOverride(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_costOverride", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdatePositions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePositions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_AI_Navigation_NavMeshLink) == 0x70, "sizeof(Unity_AI_Navigation_NavMeshLink)");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_SerializedVersion) == 0x20, "Unity_AI_Navigation_NavMeshLink.m_SerializedVersion");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_AgentTypeID) == 0x24, "Unity_AI_Navigation_NavMeshLink.m_AgentTypeID");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_StartPoint) == 0x28, "Unity_AI_Navigation_NavMeshLink.m_StartPoint");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_EndPoint) == 0x34, "Unity_AI_Navigation_NavMeshLink.m_EndPoint");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_StartTransform) == 0x40, "Unity_AI_Navigation_NavMeshLink.m_StartTransform");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_EndTransform) == 0x48, "Unity_AI_Navigation_NavMeshLink.m_EndTransform");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_Activated) == 0x50, "Unity_AI_Navigation_NavMeshLink.m_Activated");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_Width) == 0x54, "Unity_AI_Navigation_NavMeshLink.m_Width");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_CostModifier) == 0x58, "Unity_AI_Navigation_NavMeshLink.m_CostModifier");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_IsOverridingCost) == 0x5c, "Unity_AI_Navigation_NavMeshLink.m_IsOverridingCost");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_Bidirectional) == 0x5d, "Unity_AI_Navigation_NavMeshLink.m_Bidirectional");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_AutoUpdatePosition) == 0x5e, "Unity_AI_Navigation_NavMeshLink.m_AutoUpdatePosition");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_Area) == 0x60, "Unity_AI_Navigation_NavMeshLink.m_Area");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_LinkInstance) == 0x64, "Unity_AI_Navigation_NavMeshLink.m_LinkInstance");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_LastStartWorldPosition) == 0x6c, "Unity_AI_Navigation_NavMeshLink.m_LastStartWorldPosition");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_LastEndWorldPosition) == 0x78, "Unity_AI_Navigation_NavMeshLink.m_LastEndWorldPosition");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_LastPosition) == 0x84, "Unity_AI_Navigation_NavMeshLink.m_LastPosition");
+static_assert(offsetof(Unity_AI_Navigation_NavMeshLink, m_LastRotation) == 0x90, "Unity_AI_Navigation_NavMeshLink.m_LastRotation");
 
 }  // namespace pha::game

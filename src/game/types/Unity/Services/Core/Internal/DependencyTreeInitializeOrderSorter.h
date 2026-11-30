@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__DependencyTreeInitializeOrderSorter_ExplorationMark_;
-struct System_Collections_Generic_ICollection_int_;
-struct Unity_Services_Core_Internal_DependencyTree;
-
-struct alignas(8) Unity_Services_Core_Internal_DependencyTreeInitializeOrderSorter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Core_Internal_DependencyTree* Tree;  // 0x10
-    ::pha::game::System_Collections_Generic_ICollection_int_* Target;  // 0x18
-    ::pha::game::System_Collections_Generic_Dictionary_int__DependencyTreeInitializeOrderSorter_ExplorationMark_* m_PackageTypeHashExplorationHistory;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_Core_Internal_DependencyTreeInitializeOrderSorter {
+    Il2CppObject* Tree;  // 0x0
+    Il2CppObject* Target;  // 0x8
+    Il2CppObject* m_PackageTypeHashExplorationHistory;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Internal.DependencyTreeInitializeOrderSorter");
+        return klass;
+    }
+    void SortRegisteredPackagesIntoTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortRegisteredPackagesIntoTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveUnprovidedOptionalDependenciesFromTree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveUnprovidedOptionalDependenciesFromTree", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveUnprovidedOptionalDependencies(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveUnprovidedOptionalDependencies", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SortTreeThrough(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SortTreeThrough", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MarkPackage(int32_t a0, ::pha::game::DependencyTreeInitializeOrderSorter_ExplorationMark a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkPackage", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetPackageTypeHashes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPackageTypeHashes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetPackageTypeHashFor(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPackageTypeHashFor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetDependencyTypeHashesFor(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDependencyTypeHashesFor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Internal_DependencyTreeInitializeOrderSorter) == 0x28, "sizeof(Unity_Services_Core_Internal_DependencyTreeInitializeOrderSorter)");
+static_assert(offsetof(Unity_Services_Core_Internal_DependencyTreeInitializeOrderSorter, Tree) == 0x0, "Unity_Services_Core_Internal_DependencyTreeInitializeOrderSorter.Tree");
+static_assert(offsetof(Unity_Services_Core_Internal_DependencyTreeInitializeOrderSorter, Target) == 0x8, "Unity_Services_Core_Internal_DependencyTreeInitializeOrderSorter.Target");
+static_assert(offsetof(Unity_Services_Core_Internal_DependencyTreeInitializeOrderSorter, m_PackageTypeHashExplorationHistory) == 0x10, "Unity_Services_Core_Internal_DependencyTreeInitializeOrderSorter.m_PackageTypeHashExplorationHistory");
 
 }  // namespace pha::game

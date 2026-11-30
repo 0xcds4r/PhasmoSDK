@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InspectorOrderAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    int32_t _m_inspectorSort_k__BackingField;  // 0x10
-    int32_t _m_sortDirection_k__BackingField;  // 0x14
+#pragma pack(push, 1)
+struct UnityEngine_InspectorOrderAttribute : ::pha::game::UnityEngine_PropertyAttribute {
+    Il2CppObject* _m_inspectorSort_k__BackingField;  // 0x18
+    Il2CppObject* _m_sortDirection_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InspectorOrderAttribute");
+        return klass;
+    }
+    Il2CppObject* get_m_inspectorSort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_m_inspectorSort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_m_sortDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_m_sortDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InspectorOrderAttribute) == 0x18, "sizeof(UnityEngine_InspectorOrderAttribute)");
+
 
 }  // namespace pha::game

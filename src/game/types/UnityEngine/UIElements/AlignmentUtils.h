@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_AlignmentUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_AlignmentUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.AlignmentUtils");
+        return klass;
+    }
+    static float RoundToPixelGrid(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RoundToPixelGrid", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float CeilToPixelGrid(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CeilToPixelGrid", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float RoundToPanelPixelSize(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RoundToPanelPixelSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_AlignmentUtils) == 0x10, "sizeof(UnityEngine_UIElements_AlignmentUtils)");
+
 
 }  // namespace pha::game

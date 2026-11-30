@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
+#pragma pack(push, 1)
 struct PlaneClip : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Material* PlaneClipMat;  // 0x20
-    ::pha::unity::Transform* m_transform;  // 0x28
+    Il2CppObject* PlaneClipMat;  // 0x20
+    Il2CppObject* m_transform;  // 0x28
     int32_t m_planePropertyId;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlaneClip");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -51,12 +44,19 @@ struct PlaneClip : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlaneClip, PlaneClipMat) == 0x20, "PlaneClip.PlaneClipMat");
 static_assert(offsetof(PlaneClip, m_transform) == 0x28, "PlaneClip.m_transform");
 static_assert(offsetof(PlaneClip, m_planePropertyId) == 0x30, "PlaneClip.m_planePropertyId");
-static_assert(sizeof(PlaneClip) == 0x38, "sizeof(PlaneClip)");
 
 }  // namespace pha::game

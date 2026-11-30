@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_Universal_XROcclusionMeshPass_PassData;
+struct XROcclusionMeshPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_XROcclusionMeshPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_Rendering_Universal_XROcclusionMeshPass_PassData* m_PassData;  // 0xe0
-    bool m_IsActiveTargetBackBuffer;  // 0xe8
-    uint8_t _tail_0xe9[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_XROcclusionMeshPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    ::pha::game::XROcclusionMeshPass_PassData* m_PassData;  // 0xb8
+    bool m_IsActiveTargetBackBuffer;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.XROcclusionMeshPass");
+        return klass;
+    }
+    static void ExecutePass(Il2CppObject* a0, ::pha::game::XROcclusionMeshPass_PassData* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    uint8_t _tail_0xc1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_XROcclusionMeshPass) == 0xf0, "sizeof(UnityEngine_Rendering_Universal_XROcclusionMeshPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_XROcclusionMeshPass, m_PassData) == 0xb8, "UnityEngine_Rendering_Universal_XROcclusionMeshPass.m_PassData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_XROcclusionMeshPass, m_IsActiveTargetBackBuffer) == 0xc0, "UnityEngine_Rendering_Universal_XROcclusionMeshPass.m_IsActiveTargetBackBuffer");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct TMPro_GlyphValueRecord_Legacy {
     float xPlacement;  // 0x0
     float yPlacement;  // 0x4
     float xAdvance;  // 0x8
     float yAdvance;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.GlyphValueRecord_Legacy");
+        return klass;
+    }
+    static Il2CppObject* op_Addition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Addition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_GlyphValueRecord_Legacy) == 0x10, "sizeof(TMPro_GlyphValueRecord_Legacy)");
+static_assert(offsetof(TMPro_GlyphValueRecord_Legacy, xPlacement) == 0x0, "TMPro_GlyphValueRecord_Legacy.xPlacement");
+static_assert(offsetof(TMPro_GlyphValueRecord_Legacy, yPlacement) == 0x4, "TMPro_GlyphValueRecord_Legacy.yPlacement");
+static_assert(offsetof(TMPro_GlyphValueRecord_Legacy, xAdvance) == 0x8, "TMPro_GlyphValueRecord_Legacy.xAdvance");
+static_assert(offsetof(TMPro_GlyphValueRecord_Legacy, yAdvance) == 0xc, "TMPro_GlyphValueRecord_Legacy.yAdvance");
 
 }  // namespace pha::game

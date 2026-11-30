@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
-struct System_Text_Encoder;
-struct System_Text_Encoding;
+struct Stream;
 
-struct alignas(8) ProfilerStats_Serialization_AsyncBinaryWriter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_Stream* OutStream;  // 0x10
-    Il2CppArray<uint8_t>* _buffer;  // 0x18
-    ::pha::game::System_Text_Encoding* _encoding;  // 0x20
-    ::pha::game::System_Text_Encoder* _encoder;  // 0x28
+#pragma pack(push, 1)
+struct ProfilerStats_Serialization_AsyncBinaryWriter : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::Stream* OutStream;  // 0x10
+    uint8_t _buffer;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    Il2CppObject* _encoding;  // 0x20
+    Il2CppObject* _encoder;  // 0x28
     bool _leaveOpen;  // 0x30
     uint8_t _pad_0x31[0x7];
-    Il2CppArray<char16_t>* _tmpOneCharBuffer;  // 0x38
-    Il2CppArray<uint8_t>* _largeByteBuffer;  // 0x40
+    char16_t _tmpOneCharBuffer;  // 0x38
+    uint8_t _pad_0x3a[0x6];
+    uint8_t _largeByteBuffer;  // 0x40
+    uint8_t _pad_0x41[0x7];
     int32_t _maxChars;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.AsyncBinaryWriter");
+        return klass;
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetBaseStreamAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBaseStreamAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* FlushAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int64_t Seek(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Seek", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0, a1);
+    }
+    static void GetBytes(Il2CppObject* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppObject* Write7BitEncodedIntAsync(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write7BitEncodedIntAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization_AsyncBinaryWriter) == 0x50, "sizeof(ProfilerStats_Serialization_AsyncBinaryWriter)");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryWriter, OutStream) == 0x10, "ProfilerStats_Serialization_AsyncBinaryWriter.OutStream");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryWriter, _buffer) == 0x18, "ProfilerStats_Serialization_AsyncBinaryWriter._buffer");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryWriter, _encoding) == 0x20, "ProfilerStats_Serialization_AsyncBinaryWriter._encoding");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryWriter, _encoder) == 0x28, "ProfilerStats_Serialization_AsyncBinaryWriter._encoder");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryWriter, _leaveOpen) == 0x30, "ProfilerStats_Serialization_AsyncBinaryWriter._leaveOpen");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryWriter, _tmpOneCharBuffer) == 0x38, "ProfilerStats_Serialization_AsyncBinaryWriter._tmpOneCharBuffer");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryWriter, _largeByteBuffer) == 0x40, "ProfilerStats_Serialization_AsyncBinaryWriter._largeByteBuffer");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryWriter, _maxChars) == 0x48, "ProfilerStats_Serialization_AsyncBinaryWriter._maxChars");
 
 }  // namespace pha::game

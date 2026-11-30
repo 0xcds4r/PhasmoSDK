@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_SpaceFillingCurves : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_SpaceFillingCurves : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.SpaceFillingCurves");
+        return klass;
+    }
+    static uint32_t Part1By1(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Part1By1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t Compact1By1(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compact1By1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t EncodeMorton2D(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EncodeMorton2D", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static Il2CppObject* DecodeMorton2D(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecodeMorton2D", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_SpaceFillingCurves) == 0x10, "sizeof(UnityEngine_Rendering_Universal_SpaceFillingCurves)");
+
 
 }  // namespace pha::game

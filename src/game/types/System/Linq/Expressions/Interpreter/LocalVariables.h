@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_ParameterExpression__LocalVariable_;
-struct System_Linq_Expressions_Interpreter_HybridReferenceDictionary_ParameterExpression__LocalVariables_VariableScope_;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_LocalVariables : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Linq_Expressions_Interpreter_HybridReferenceDictionary_ParameterExpression__LocalVariables_VariableScope_* _variables;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_ParameterExpression__LocalVariable_* _closureVariables;  // 0x18
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_LocalVariables : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _variables;  // 0x10
+    Il2CppObject* _closureVariables;  // 0x18
     int32_t _localCount;  // 0x20
     int32_t _maxLocalCount;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.LocalVariables");
+        return klass;
+    }
+    Il2CppObject* DefineLocal(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefineLocal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void UndefineLocal(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UndefineLocal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Box(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Box", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t get_LocalCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool TryGetLocalOrClosure(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetLocalOrClosure", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* get_ClosureVariables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClosureVariables", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* AddClosureVariable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddClosureVariable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_LocalVariables) == 0x28, "sizeof(System_Linq_Expressions_Interpreter_LocalVariables)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LocalVariables, _variables) == 0x10, "System_Linq_Expressions_Interpreter_LocalVariables._variables");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LocalVariables, _closureVariables) == 0x18, "System_Linq_Expressions_Interpreter_LocalVariables._closureVariables");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LocalVariables, _localCount) == 0x20, "System_Linq_Expressions_Interpreter_LocalVariables._localCount");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_LocalVariables, _maxLocalCount) == 0x24, "System_Linq_Expressions_Interpreter_LocalVariables._maxLocalCount");
 
 }  // namespace pha::game

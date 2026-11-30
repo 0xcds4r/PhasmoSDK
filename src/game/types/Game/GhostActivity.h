@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,27 +32,41 @@ struct Door;
 struct GhostAI;
 struct LevelController;
 struct LightSwitch;
-struct Micosmo_SensorToolkit_RangeSensor;
+struct PhotonObjectInteract;
+struct Player;
 struct Prop;
 
+#pragma pack(push, 1)
 struct GhostActivity : ::pha::unity::MonoBehaviour {
-    ::pha::game::Micosmo_SensorToolkit_RangeSensor* interactionSensor;  // 0x20
+    Il2CppObject* interactionSensor;  // 0x20
     ::pha::game::GhostAI* ghostAI;  // 0x28
-    ::pha::game::Micosmo_SensorToolkit_RangeSensor* electronicsSensor;  // 0x30
+    Il2CppObject* electronicsSensor;  // 0x30
     bool nearbyElectronicsAreOn;  // 0x38
     uint8_t _pad_0x39[0x7];
     ::pha::game::LevelController* levelController;  // 0x40
-    ::pha::unity::Vector3 bigMapSize;  // 0x48
-    ::pha::unity::Vector3 smallMapSize;  // 0x54
-    ::pha::unity::Vector3 defaultInteractionSize;  // 0x60
-    ::pha::unity::Vector3 twinteractionSize;  // 0x6c
-    bool forceInteraction;  // 0x78
+    Il2CppObject* field_48;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    Il2CppObject* field_54;  // 0x54
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* field_60;  // 0x60
+    uint8_t _pad_0x68[0x4];
+    Il2CppObject* field_6c;  // 0x6c
+    uint8_t _pad_0x74[0x4];
+    bool field_78;  // 0x78
+    bool field_79;  // 0x79
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostActivity");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    bool TryInteractWithLightSwitch(::pha::game::LightSwitch* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryInteractWithLightSwitch", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void UpdateElectronics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateElectronics", 0);
         if (!method) {
             return;
         }
@@ -63,76 +78,6 @@ struct GhostActivity : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void NormalInteraction(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("NormalInteraction", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* TwinInteraction(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TwinInteraction", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void Interact() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Interact", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TryInteract() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryInteract", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InteractWithARandomProp(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InteractWithARandomProp", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool InteractWithARandomDoor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InteractWithARandomDoor", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool InteractWithRandomLightSwitch(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InteractWithRandomLightSwitch", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void GhostAbility() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GhostAbility", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool IsThrowableProp(::pha::game::Prop* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsThrowableProp", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    ::pha::game::Prop* GetPropsToThrow() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPropsToThrow", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::Prop*>(this);
     }
     ::pha::game::Prop* GetPropToThrow() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetPropToThrow", 0);
@@ -148,12 +93,68 @@ struct GhostActivity : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<::pha::game::Door*>(this);
     }
-    ::pha::game::Door* GetAllDoors() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetAllDoors", 0);
+    Il2CppObject* TwinInteraction(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TwinInteraction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void TryInteract() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryInteract", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GhostAbility() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GhostAbility", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void NormalInteraction(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NormalInteraction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool InteractWithARandomProp(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InteractWithARandomProp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    ::pha::game::Door* GetVisibleAllDoors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVisibleAllDoors", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<::pha::game::Door*>(this);
+    }
+    void InteractWithAProp(::pha::game::PhotonObjectInteract* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InteractWithAProp", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    ::pha::game::Prop* GetPropsToThrow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPropsToThrow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Prop*>(this);
     }
     ::pha::game::LightSwitch* GetLightSwitch() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetLightSwitch", 0);
@@ -162,33 +163,41 @@ struct GhostActivity : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<::pha::game::LightSwitch*>(this);
     }
-    void UpdateElectronics() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateElectronics", 0);
+    Il2CppObject* GetClosestInteractableToPlayer(::pha::game::Player* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClosestInteractableToPlayer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool InteractWithARandomDoor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InteractWithARandomDoor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void PerformActionOnPulse(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformActionOnPulse", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
-    void CheckIfNearbyElectronicsAreOn() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfNearbyElectronicsAreOn", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    uint8_t _tail_0x79[0x7];
+    uint8_t _tail_0x7a[0x6];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostActivity, interactionSensor) == 0x20, "GhostActivity.interactionSensor");
 static_assert(offsetof(GhostActivity, ghostAI) == 0x28, "GhostActivity.ghostAI");
 static_assert(offsetof(GhostActivity, electronicsSensor) == 0x30, "GhostActivity.electronicsSensor");
 static_assert(offsetof(GhostActivity, nearbyElectronicsAreOn) == 0x38, "GhostActivity.nearbyElectronicsAreOn");
 static_assert(offsetof(GhostActivity, levelController) == 0x40, "GhostActivity.levelController");
-static_assert(offsetof(GhostActivity, bigMapSize) == 0x48, "GhostActivity.bigMapSize");
-static_assert(offsetof(GhostActivity, smallMapSize) == 0x54, "GhostActivity.smallMapSize");
-static_assert(offsetof(GhostActivity, defaultInteractionSize) == 0x60, "GhostActivity.defaultInteractionSize");
-static_assert(offsetof(GhostActivity, twinteractionSize) == 0x6c, "GhostActivity.twinteractionSize");
-static_assert(offsetof(GhostActivity, forceInteraction) == 0x78, "GhostActivity.forceInteraction");
-static_assert(sizeof(GhostActivity) == 0x80, "sizeof(GhostActivity)");
+static_assert(offsetof(GhostActivity, field_48) == 0x48, "GhostActivity.field_48");
+static_assert(offsetof(GhostActivity, field_54) == 0x54, "GhostActivity.field_54");
+static_assert(offsetof(GhostActivity, field_60) == 0x60, "GhostActivity.field_60");
+static_assert(offsetof(GhostActivity, field_6c) == 0x6c, "GhostActivity.field_6c");
+static_assert(offsetof(GhostActivity, field_78) == 0x78, "GhostActivity.field_78");
+static_assert(offsetof(GhostActivity, field_79) == 0x79, "GhostActivity.field_79");
 
 }  // namespace pha::game

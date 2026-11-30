@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_CombinedLODManager_Cell;
-struct MeshCombineStudio_CombinedLODManager_LOD;
+struct CombinedLODManager_LOD;
 
-struct alignas(8) MeshCombineStudio_CombinedLODManager : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct MeshCombineStudio_CombinedLODManager : ::pha::unity::MonoBehaviour {
     bool drawGizmos;  // 0x20
     uint8_t _pad_0x21[0x7];
-    Il2CppArray<::pha::game::MeshCombineStudio_CombinedLODManager_LOD*>* lods;  // 0x28
-    Il2CppArray<float>* distances;  // 0x30
-    int32_t lodDistanceMode;  // 0x38
-    int32_t lodMode;  // 0x3c
+    ::pha::game::CombinedLODManager_LOD* lods;  // 0x28
+    float distances;  // 0x30
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_3c() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
     int32_t showLod;  // 0x40
     bool lodCulled;  // 0x44
     uint8_t _pad_0x45[0x3];
     float lodCullDistance;  // 0x48
-    ::pha::unity::Vector3 octreeCenter;  // 0x4c
-    ::pha::unity::Vector3 octreeSize;  // 0x58
+    Il2CppObject* octreeCenter;  // 0x4c
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* octreeSize;  // 0x58
+    uint8_t _pad_0x60[0x4];
     int32_t maxLevels;  // 0x64
     bool search;  // 0x68
     uint8_t _pad_0x69[0x7];
-    ::pha::game::MeshCombineStudio_CombinedLODManager_Cell* octree;  // 0x70
-    ::pha::unity::Transform* cameraMainT;  // 0x78
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* cameraMainT;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.CombinedLODManager");
+        return klass;
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateLods(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLods", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateDistances(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDistances", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetOctree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetOctree", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Lod(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Lod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Search() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Search", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_CombinedLODManager) == 0x80, "sizeof(MeshCombineStudio_CombinedLODManager)");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, drawGizmos) == 0x20, "MeshCombineStudio_CombinedLODManager.drawGizmos");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, lods) == 0x28, "MeshCombineStudio_CombinedLODManager.lods");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, distances) == 0x30, "MeshCombineStudio_CombinedLODManager.distances");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, field_38) == 0x38, "MeshCombineStudio_CombinedLODManager.field_38");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, showLod) == 0x40, "MeshCombineStudio_CombinedLODManager.showLod");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, lodCulled) == 0x44, "MeshCombineStudio_CombinedLODManager.lodCulled");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, lodCullDistance) == 0x48, "MeshCombineStudio_CombinedLODManager.lodCullDistance");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, octreeCenter) == 0x4c, "MeshCombineStudio_CombinedLODManager.octreeCenter");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, octreeSize) == 0x58, "MeshCombineStudio_CombinedLODManager.octreeSize");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, maxLevels) == 0x64, "MeshCombineStudio_CombinedLODManager.maxLevels");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, search) == 0x68, "MeshCombineStudio_CombinedLODManager.search");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, field_70) == 0x70, "MeshCombineStudio_CombinedLODManager.field_70");
+static_assert(offsetof(MeshCombineStudio_CombinedLODManager, cameraMainT) == 0x78, "MeshCombineStudio_CombinedLODManager.cameraMainT");
 
 }  // namespace pha::game

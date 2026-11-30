@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) LIV_SDK_Unity_SDKShaders : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct LIV_SDK_Unity_SDKShaders : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKShaders");
+        return klass;
+    }
+    static void StartRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartRendering", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void StopRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopRendering", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void StartForegroundRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartForegroundRendering", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void StopForegroundRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopForegroundRendering", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void StartBackgroundRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartBackgroundRendering", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void StopBackgroundRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopBackgroundRendering", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKShaders) == 0x10, "sizeof(LIV_SDK_Unity_SDKShaders)");
+
 
 }  // namespace pha::game

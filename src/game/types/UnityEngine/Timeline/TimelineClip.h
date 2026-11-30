@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,40 +28,448 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_string_;
-struct UnityEngine_AnimationClip;
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_Timeline_TrackAsset;
-
-struct alignas(8) UnityEngine_Timeline_TimelineClip : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_TimelineClip : ::pha::il2cpp::Il2CppObject {
     int32_t m_Version;  // 0x10
     uint8_t _pad_0x14[0x4];
     double m_Start;  // 0x18
     double m_ClipIn;  // 0x20
-    ::pha::unity::Object* m_Asset;  // 0x28
+    Il2CppObject* m_Asset;  // 0x28
     double m_Duration;  // 0x30
     double m_TimeScale;  // 0x38
-    ::pha::game::UnityEngine_Timeline_TrackAsset* m_ParentTrack;  // 0x40
+    Il2CppObject* m_ParentTrack;  // 0x40
     double m_EaseInDuration;  // 0x48
     double m_EaseOutDuration;  // 0x50
     double m_BlendInDuration;  // 0x58
     double m_BlendOutDuration;  // 0x60
-    ::pha::game::UnityEngine_AnimationCurve* m_MixInCurve;  // 0x68
-    ::pha::game::UnityEngine_AnimationCurve* m_MixOutCurve;  // 0x70
-    int32_t m_BlendInCurveMode;  // 0x78
-    int32_t m_BlendOutCurveMode;  // 0x7c
-    ::pha::game::System_Collections_Generic_List_string_* m_ExposedParameterNames;  // 0x80
-    ::pha::game::UnityEngine_AnimationClip* m_AnimationCurves;  // 0x88
+    Il2CppObject* m_MixInCurve;  // 0x68
+    Il2CppObject* m_MixOutCurve;  // 0x70
+    ::pha::game::TimelineClip_BlendCurveMode m_BlendInCurveMode;  // 0x78
+    ::pha::game::TimelineClip_BlendCurveMode m_BlendOutCurveMode;  // 0x7c
+    Il2CppObject* m_ExposedParameterNames;  // 0x80
+    Il2CppObject* m_AnimationCurves;  // 0x88
     bool m_Recordable;  // 0x90
     uint8_t _pad_0x91[0x3];
-    int32_t m_PostExtrapolationMode;  // 0x94
-    int32_t m_PreExtrapolationMode;  // 0x98
+    ::pha::game::TimelineClip_ClipExtrapolation m_PostExtrapolationMode;  // 0x94
+    ::pha::game::TimelineClip_ClipExtrapolation m_PreExtrapolationMode;  // 0x98
     uint8_t _pad_0x9c[0x4];
     double m_PostExtrapolationTime;  // 0xa0
     double m_PreExtrapolationTime;  // 0xa8
-    ::pha::il2cpp::Il2CppString* m_DisplayName;  // 0xb0
+    Il2CppString* m_DisplayName;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.TimelineClip");
+        return klass;
+    }
+    void UpgradeToLatestVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpgradeToLatestVersion", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    double get_timeScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timeScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_start(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_start", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_duration(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_duration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_end() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_end", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_clipIn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipIn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    Il2CppString* get_displayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_displayName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_curves() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_curves", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_asset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_asset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_asset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_asset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetParentTrack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentTrack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetParentTrack_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParentTrack_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_easeInDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_easeInDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_easeOutDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_easeOutDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_blendInDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendInDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_blendInDuration(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_blendInDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_blendOutDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendOutDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_blendOutDuration(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_blendOutDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TimelineClip_BlendCurveMode get_blendInCurveMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendInCurveMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimelineClip_BlendCurveMode>(this);
+    }
+    ::pha::game::TimelineClip_BlendCurveMode get_blendOutCurveMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blendOutCurveMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimelineClip_BlendCurveMode>(this);
+    }
+    bool get_hasBlendIn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasBlendIn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasBlendOut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasBlendOut", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_mixInCurve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mixInCurve", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_mixInCurve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mixInCurve", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_mixInDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mixInDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    Il2CppObject* get_mixOutCurve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mixOutCurve", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_mixOutCurve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mixOutCurve", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_mixOutTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mixOutTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_mixOutDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mixOutDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    bool get_recordable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_recordable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_recordable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_recordable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_clipCaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipCaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t Hash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float EvaluateMixOut(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateMixOut", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float EvaluateMixIn(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateMixIn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    static Il2CppObject* GetDefaultMixInCurve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultMixInCurve", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetDefaultMixOutCurve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultMixOutCurve", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    double ToLocalTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToLocalTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    static double SanitizeTimeValue(double a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SanitizeTimeValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1);
+    }
+    ::pha::game::TimelineClip_ClipExtrapolation get_postExtrapolationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_postExtrapolationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimelineClip_ClipExtrapolation>(this);
+    }
+    void set_postExtrapolationMode(::pha::game::TimelineClip_ClipExtrapolation a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_postExtrapolationMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TimelineClip_ClipExtrapolation get_preExtrapolationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preExtrapolationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimelineClip_ClipExtrapolation>(this);
+    }
+    void set_preExtrapolationMode(::pha::game::TimelineClip_ClipExtrapolation a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_preExtrapolationMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPostExtrapolationTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPostExtrapolationTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPreExtrapolationTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPreExtrapolationTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsPreExtrapolatedTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPreExtrapolatedTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsPostExtrapolatedTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPostExtrapolatedTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    double get_extrapolatedStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_extrapolatedStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_extrapolatedDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_extrapolatedDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    static double GetExtrapolatedTime(double a0, ::pha::game::TimelineClip_ClipExtrapolation a1, double a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExtrapolatedTime", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1, a2);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void UpdateDirty(double a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDirty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_TimelineClip) == 0xb8, "sizeof(UnityEngine_Timeline_TimelineClip)");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_Version) == 0x10, "UnityEngine_Timeline_TimelineClip.m_Version");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_Start) == 0x18, "UnityEngine_Timeline_TimelineClip.m_Start");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_ClipIn) == 0x20, "UnityEngine_Timeline_TimelineClip.m_ClipIn");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_Asset) == 0x28, "UnityEngine_Timeline_TimelineClip.m_Asset");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_Duration) == 0x30, "UnityEngine_Timeline_TimelineClip.m_Duration");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_TimeScale) == 0x38, "UnityEngine_Timeline_TimelineClip.m_TimeScale");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_ParentTrack) == 0x40, "UnityEngine_Timeline_TimelineClip.m_ParentTrack");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_EaseInDuration) == 0x48, "UnityEngine_Timeline_TimelineClip.m_EaseInDuration");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_EaseOutDuration) == 0x50, "UnityEngine_Timeline_TimelineClip.m_EaseOutDuration");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_BlendInDuration) == 0x58, "UnityEngine_Timeline_TimelineClip.m_BlendInDuration");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_BlendOutDuration) == 0x60, "UnityEngine_Timeline_TimelineClip.m_BlendOutDuration");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_MixInCurve) == 0x68, "UnityEngine_Timeline_TimelineClip.m_MixInCurve");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_MixOutCurve) == 0x70, "UnityEngine_Timeline_TimelineClip.m_MixOutCurve");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_BlendInCurveMode) == 0x78, "UnityEngine_Timeline_TimelineClip.m_BlendInCurveMode");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_BlendOutCurveMode) == 0x7c, "UnityEngine_Timeline_TimelineClip.m_BlendOutCurveMode");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_ExposedParameterNames) == 0x80, "UnityEngine_Timeline_TimelineClip.m_ExposedParameterNames");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_AnimationCurves) == 0x88, "UnityEngine_Timeline_TimelineClip.m_AnimationCurves");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_Recordable) == 0x90, "UnityEngine_Timeline_TimelineClip.m_Recordable");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_PostExtrapolationMode) == 0x94, "UnityEngine_Timeline_TimelineClip.m_PostExtrapolationMode");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_PreExtrapolationMode) == 0x98, "UnityEngine_Timeline_TimelineClip.m_PreExtrapolationMode");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_PostExtrapolationTime) == 0xa0, "UnityEngine_Timeline_TimelineClip.m_PostExtrapolationTime");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_PreExtrapolationTime) == 0xa8, "UnityEngine_Timeline_TimelineClip.m_PreExtrapolationTime");
+static_assert(offsetof(UnityEngine_Timeline_TimelineClip, m_DisplayName) == 0xb0, "UnityEngine_Timeline_TimelineClip.m_DisplayName");
 
 }  // namespace pha::game

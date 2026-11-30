@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,190 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_Clickable;
-struct UnityEngine_UIElements_Column;
-struct UnityEngine_UIElements_IVisualElementScheduledItem;
-struct UnityEngine_UIElements_Internal_ColumnMover;
-struct UnityEngine_UIElements_Internal_MultiColumnHeaderColumnSortIndicator;
-
-struct alignas(8) UnityEngine_UIElements_Internal_MultiColumnHeaderColumn : ::pha::game::UnityEngine_UIElements_VisualElement {
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_ContentContainer;  // 0x3c8
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Content;  // 0x3d0
-    ::pha::game::UnityEngine_UIElements_Internal_MultiColumnHeaderColumnSortIndicator* m_SortIndicatorContainer;  // 0x3d8
-    ::pha::game::UnityEngine_UIElements_IVisualElementScheduledItem* m_ScheduledHeaderTemplateUpdate;  // 0x3e0
-    ::pha::game::UnityEngine_UIElements_Clickable* _clickable_k__BackingField;  // 0x3e8
-    ::pha::game::UnityEngine_UIElements_Internal_ColumnMover* _mover_k__BackingField;  // 0x3f0
-    ::pha::game::UnityEngine_UIElements_Column* _column_k__BackingField;  // 0x3f8
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Internal_MultiColumnHeaderColumn : ::pha::game::UnityEngine_UIElements_VisualElement {
+    Il2CppObject* m_ContentContainer;  // 0x4a8
+    Il2CppObject* m_Content;  // 0x4b0
+    Il2CppObject* m_SortIndicatorContainer;  // 0x4b8
+    Il2CppObject* m_ScheduledHeaderTemplateUpdate;  // 0x4c0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Internal.MultiColumnHeaderColumn");
+        return klass;
+    }
+    Il2CppObject* get_clickable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clickable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_clickable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clickable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_mover() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mover", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_mover(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mover", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_sortOrderLabel(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sortOrderLabel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_column() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_column", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_column(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_column", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_content() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_content", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_content(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_content", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isContentBound() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isContentBound", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isContentBound(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isContentBound", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnColumnChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnColumnChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnColumnResized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnColumnResized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitManipulators() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitManipulators", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnMoverChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMoverChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateDataFromColumn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDataFromColumn", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BindHeaderContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindHeaderContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnbindHeaderContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnbindHeaderContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DestroyHeaderContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyHeaderContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateDefaultHeaderContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDefaultHeaderContent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void DefaultBindHeaderContent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefaultBindHeaderContent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateHeaderTemplate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateHeaderTemplate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateGeometryFromColumn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGeometryFromColumn", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Internal_MultiColumnHeaderColumn) == 0x400, "sizeof(UnityEngine_UIElements_Internal_MultiColumnHeaderColumn)");
+static_assert(offsetof(UnityEngine_UIElements_Internal_MultiColumnHeaderColumn, m_ContentContainer) == 0x4a8, "UnityEngine_UIElements_Internal_MultiColumnHeaderColumn.m_ContentContainer");
+static_assert(offsetof(UnityEngine_UIElements_Internal_MultiColumnHeaderColumn, m_Content) == 0x4b0, "UnityEngine_UIElements_Internal_MultiColumnHeaderColumn.m_Content");
+static_assert(offsetof(UnityEngine_UIElements_Internal_MultiColumnHeaderColumn, m_SortIndicatorContainer) == 0x4b8, "UnityEngine_UIElements_Internal_MultiColumnHeaderColumn.m_SortIndicatorContainer");
+static_assert(offsetof(UnityEngine_UIElements_Internal_MultiColumnHeaderColumn, m_ScheduledHeaderTemplateUpdate) == 0x4c0, "UnityEngine_UIElements_Internal_MultiColumnHeaderColumn.m_ScheduledHeaderTemplateUpdate");
 
 }  // namespace pha::game

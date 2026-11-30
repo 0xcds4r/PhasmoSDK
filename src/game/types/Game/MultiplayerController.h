@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,80 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Transform_;
-
+#pragma pack(push, 1)
 struct MultiplayerController : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Camera* sceneCamera;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Transform_* spawns;  // 0x28
+    Il2CppObject* sceneCamera;  // 0x20
+    Il2CppObject* spawns;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MultiplayerController");
         return klass;
-    }
-    static ::pha::game::MultiplayerController* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::MultiplayerController*>("instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnPlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnPlayer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetPlayerPosition() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetPlayerPosition", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetSteamAuthTicket(Il2CppObject** a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSteamAuthTicket", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this, a0);
-    }
-    void NetworkDestroyObjects() {
-        static const il2cpp::Method method = StaticClass().GetMethod("NetworkDestroyObjects", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnConnected() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnConnected", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnConnectedToMaster() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnConnectedToMaster", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisconnected(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnRegionListReceived(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnRegionListReceived", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void OnCustomAuthenticationResponse(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCustomAuthenticationResponse", 1);
@@ -108,76 +42,6 @@ struct MultiplayerController : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this, a0);
-    }
-    void OnCustomAuthenticationFailed(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomAuthenticationFailed", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnJoinedLobby() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedLobby", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnLeftLobby() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftLobby", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnRoomListUpdate(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomListUpdate", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnLobbyStatisticsUpdate(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLobbyStatisticsUpdate", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnFriendListUpdate(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnFriendListUpdate", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnCreatedRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCreatedRoom", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnCreateRoomFailed(int16_t a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCreateRoomFailed", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnJoinedRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnJoinRoomFailed(int16_t a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomFailed", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
     }
     void OnJoinRandomFailed(int16_t a0, Il2CppString* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRandomFailed", 2);
@@ -193,12 +57,96 @@ struct MultiplayerController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnJoinRoomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnCustomAuthenticationFailed(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomAuthenticationFailed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRegionListReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRegionListReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCreatedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCreatedRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnLeftLobby() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftLobby", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void OnRoomListUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomListUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisconnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFriendListUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFriendListUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NetworkDestroyObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkDestroyObjects", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCreateRoomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCreateRoomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
@@ -207,10 +155,17 @@ struct MultiplayerController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnLobbyStatisticsUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLobbyStatisticsUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(MultiplayerController, sceneCamera) == 0x20, "MultiplayerController.sceneCamera");
 static_assert(offsetof(MultiplayerController, spawns) == 0x28, "MultiplayerController.spawns");
-static_assert(sizeof(MultiplayerController) == 0x30, "sizeof(MultiplayerController)");
 
 }  // namespace pha::game

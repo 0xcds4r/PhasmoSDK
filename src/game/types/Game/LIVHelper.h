@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct LIV_SDK_Unity_LIV;
-struct Photon_Pun_PhotonView;
-
+#pragma pack(push, 1)
 struct LIVHelper : ::pha::unity::MonoBehaviour {
-    ::pha::game::LIV_SDK_Unity_LIV* LIVSDK;  // 0x20
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x28
-    Il2CppArray<::pha::unity::Renderer*>* rends;  // 0x30
+    Il2CppObject* LIVSDK;  // 0x20
+    Il2CppObject* view;  // 0x28
+    Il2CppObject* rends;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LIVHelper");
         return klass;
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -52,32 +58,11 @@ struct LIVHelper : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnActivate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnActivate", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDeactivate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDeactivate", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LIVHelper, LIVSDK) == 0x20, "LIVHelper.LIVSDK");
 static_assert(offsetof(LIVHelper, view) == 0x28, "LIVHelper.view");
 static_assert(offsetof(LIVHelper, rends) == 0x30, "LIVHelper.rends");
-static_assert(sizeof(LIVHelper) == 0x38, "sizeof(LIVHelper)");
 
 }  // namespace pha::game

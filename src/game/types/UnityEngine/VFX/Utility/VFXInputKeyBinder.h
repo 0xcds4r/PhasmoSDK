@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXInputKeyBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_KeyProperty;  // 0x28
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_KeySmoothProperty;  // 0x30
-    int32_t Key;  // 0x38
-    float SmoothSpeed;  // 0x3c
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXInputKeyBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
+    Il2CppObject* m_KeyProperty;  // 0x28
+    Il2CppObject* m_KeySmoothProperty;  // 0x30
+    Il2CppObject* Key;  // 0x38
+    float SmoothSpeed() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
     bool UseKeySmooth;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXInputKeyBinder");
+        return klass;
+    }
+    Il2CppString* get_KeyProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_KeyProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeyProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_KeySmoothProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeySmoothProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_KeySmoothProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeySmoothProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXInputKeyBinder) == 0x48, "sizeof(UnityEngine_VFX_Utility_VFXInputKeyBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputKeyBinder, m_KeyProperty) == 0x28, "UnityEngine_VFX_Utility_VFXInputKeyBinder.m_KeyProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputKeyBinder, m_KeySmoothProperty) == 0x30, "UnityEngine_VFX_Utility_VFXInputKeyBinder.m_KeySmoothProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputKeyBinder, Key) == 0x38, "UnityEngine_VFX_Utility_VFXInputKeyBinder.Key");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputKeyBinder, UseKeySmooth) == 0x40, "UnityEngine_VFX_Utility_VFXInputKeyBinder.UseKeySmooth");
 
 }  // namespace pha::game

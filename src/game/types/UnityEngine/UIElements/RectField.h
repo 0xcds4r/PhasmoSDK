@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/BaseCompositeField/Rect__FloatField__float_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_RectField : ::pha::game::UnityEngine_UIElements_BaseCompositeField_Rect__FloatField__float_ {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_RectField : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.RectField");
+        return klass;
+    }
+    Il2CppObject* DescribeFields() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DescribeFields", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_RectField) == 0x450, "sizeof(UnityEngine_UIElements_RectField)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,34 +28,133 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_MeshCombiner;
-struct System_Collections_Generic_List_Console_LogEntry_;
-
-struct alignas(8) MeshCombineStudio_Console : ::pha::unity::MonoBehaviour {
-    int32_t consoleKey;  // 0x20
-    bool logActive;  // 0x24
-    bool showConsole;  // 0x25
-    bool showOnError;  // 0x26
-    bool combineAutomatic;  // 0x27
+#pragma pack(push, 1)
+struct MeshCombineStudio_Console : ::pha::unity::MonoBehaviour {
+    Il2CppObject* consoleKey;  // 0x20
+    bool logActive() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    bool showConsole() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x25, sizeof(value)); return value; }
+    bool showOnError() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x26, sizeof(value)); return value; }
+    bool combineAutomatic() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x27, sizeof(value)); return value; }
     bool showLast;  // 0x28
     bool setFocus;  // 0x29
     uint8_t _pad_0x2a[0x6];
-    ::pha::unity::GameObject* selectGO;  // 0x30
-    ::pha::game::System_Collections_Generic_List_Console_LogEntry_* logs;  // 0x38
-    ::pha::unity::Rect window;  // 0x40
-    ::pha::unity::Rect inputRect;  // 0x50
-    ::pha::unity::Rect logRect;  // 0x60
-    ::pha::unity::Rect vScrollRect;  // 0x70
-    ::pha::il2cpp::Il2CppString* inputText;  // 0x80
+    Il2CppObject* selectGO;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* window;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* inputRect;  // 0x50
+    uint8_t _pad_0x58[0x8];
+    Il2CppObject* logRect;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    Il2CppObject* vScrollRect;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    Il2CppString* inputText;  // 0x80
     float scrollPos;  // 0x88
     int32_t lines;  // 0x8c
     bool showUnityLog;  // 0x90
     bool showInputLog;  // 0x91
     uint8_t _pad_0x92[0x6];
-    Il2CppArray<::pha::game::MeshCombineStudio_MeshCombiner*>* meshCombiners;  // 0x98
-    ::pha::game::MeshCombineStudio_MeshCombiner* selectedMeshCombiner;  // 0xa0
+    Il2CppObject* meshCombiners;  // 0x98
+    Il2CppObject* selectedMeshCombiner;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.Console");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DirContains(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DirContains", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetActiveContains(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveContains", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t SelectMeshCombiner(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectMeshCombiner", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Log(Il2CppString* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Log", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    void SortLog(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortLog", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_Console) == 0xa8, "sizeof(MeshCombineStudio_Console)");
+static_assert(offsetof(MeshCombineStudio_Console, consoleKey) == 0x20, "MeshCombineStudio_Console.consoleKey");
+static_assert(offsetof(MeshCombineStudio_Console, showLast) == 0x28, "MeshCombineStudio_Console.showLast");
+static_assert(offsetof(MeshCombineStudio_Console, setFocus) == 0x29, "MeshCombineStudio_Console.setFocus");
+static_assert(offsetof(MeshCombineStudio_Console, selectGO) == 0x30, "MeshCombineStudio_Console.selectGO");
+static_assert(offsetof(MeshCombineStudio_Console, field_38) == 0x38, "MeshCombineStudio_Console.field_38");
+static_assert(offsetof(MeshCombineStudio_Console, window) == 0x40, "MeshCombineStudio_Console.window");
+static_assert(offsetof(MeshCombineStudio_Console, inputRect) == 0x50, "MeshCombineStudio_Console.inputRect");
+static_assert(offsetof(MeshCombineStudio_Console, logRect) == 0x60, "MeshCombineStudio_Console.logRect");
+static_assert(offsetof(MeshCombineStudio_Console, vScrollRect) == 0x70, "MeshCombineStudio_Console.vScrollRect");
+static_assert(offsetof(MeshCombineStudio_Console, inputText) == 0x80, "MeshCombineStudio_Console.inputText");
+static_assert(offsetof(MeshCombineStudio_Console, scrollPos) == 0x88, "MeshCombineStudio_Console.scrollPos");
+static_assert(offsetof(MeshCombineStudio_Console, lines) == 0x8c, "MeshCombineStudio_Console.lines");
+static_assert(offsetof(MeshCombineStudio_Console, showUnityLog) == 0x90, "MeshCombineStudio_Console.showUnityLog");
+static_assert(offsetof(MeshCombineStudio_Console, showInputLog) == 0x91, "MeshCombineStudio_Console.showInputLog");
+static_assert(offsetof(MeshCombineStudio_Console, meshCombiners) == 0x98, "MeshCombineStudio_Console.meshCombiners");
+static_assert(offsetof(MeshCombineStudio_Console, selectedMeshCombiner) == 0xa0, "MeshCombineStudio_Console.selectedMeshCombiner");
 
 }  // namespace pha::game

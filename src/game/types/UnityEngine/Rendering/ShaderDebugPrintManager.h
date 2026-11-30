@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_AsyncGPUReadbackRequest_;
-struct System_Action_string_;
-struct System_Collections_Generic_List_AsyncGPUReadbackRequest_;
-struct System_Collections_Generic_List_GraphicsBuffer_;
-
-struct alignas(8) UnityEngine_Rendering_ShaderDebugPrintManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_GraphicsBuffer_* m_OutputBuffers;  // 0x10
-    ::pha::game::System_Collections_Generic_List_AsyncGPUReadbackRequest_* m_ReadbackRequests;  // 0x18
-    ::pha::game::System_Action_AsyncGPUReadbackRequest_* m_BufferReadCompleteAction;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ShaderDebugPrintManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_OutputBuffers;  // 0x10
+    Il2CppObject* m_ReadbackRequests;  // 0x18
+    Il2CppObject* m_BufferReadCompleteAction;  // 0x20
     int32_t m_FrameCounter;  // 0x28
     bool m_FrameCleared;  // 0x2c
     uint8_t _pad_0x2d[0x3];
-    ::pha::il2cpp::Il2CppString* m_OutputLine;  // 0x30
-    ::pha::game::System_Action_string_* m_OutputAction;  // 0x38
+    Il2CppString* m_OutputLine;  // 0x30
+    Il2CppObject* m_OutputAction;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ShaderDebugPrintManager");
+        return klass;
+    }
+    int32_t DebugValueTypeToElemSize(::pha::game::ShaderDebugPrintManager_DebugValueType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DebugValueTypeToElemSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void SetShaderDebugPrintInputConstants(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetShaderDebugPrintInputConstants", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetShaderDebugPrintBindings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetShaderDebugPrintBindings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearShaderDebugPrintBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearShaderDebugPrintBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BufferReadComplete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BufferReadComplete", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndFrame", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PrintImmediate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrintImmediate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_outputLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outputLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_outputAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_outputAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DefaultOutput(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefaultOutput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ShaderDebugPrintManager) == 0x40, "sizeof(UnityEngine_Rendering_ShaderDebugPrintManager)");
+static_assert(offsetof(UnityEngine_Rendering_ShaderDebugPrintManager, m_OutputBuffers) == 0x10, "UnityEngine_Rendering_ShaderDebugPrintManager.m_OutputBuffers");
+static_assert(offsetof(UnityEngine_Rendering_ShaderDebugPrintManager, m_ReadbackRequests) == 0x18, "UnityEngine_Rendering_ShaderDebugPrintManager.m_ReadbackRequests");
+static_assert(offsetof(UnityEngine_Rendering_ShaderDebugPrintManager, m_BufferReadCompleteAction) == 0x20, "UnityEngine_Rendering_ShaderDebugPrintManager.m_BufferReadCompleteAction");
+static_assert(offsetof(UnityEngine_Rendering_ShaderDebugPrintManager, m_FrameCounter) == 0x28, "UnityEngine_Rendering_ShaderDebugPrintManager.m_FrameCounter");
+static_assert(offsetof(UnityEngine_Rendering_ShaderDebugPrintManager, m_FrameCleared) == 0x2c, "UnityEngine_Rendering_ShaderDebugPrintManager.m_FrameCleared");
+static_assert(offsetof(UnityEngine_Rendering_ShaderDebugPrintManager, m_OutputLine) == 0x30, "UnityEngine_Rendering_ShaderDebugPrintManager.m_OutputLine");
+static_assert(offsetof(UnityEngine_Rendering_ShaderDebugPrintManager, m_OutputAction) == 0x38, "UnityEngine_Rendering_ShaderDebugPrintManager.m_OutputAction");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,97 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_AxisControl;
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-
-struct alignas(8) Unity_XR_OpenVR_HandedViveTracker : ::pha::game::Unity_XR_OpenVR_ViveTracker {
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _grip_k__BackingField;  // 0x238
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _gripPressed_k__BackingField;  // 0x240
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _primary_k__BackingField;  // 0x248
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _trackpadPressed_k__BackingField;  // 0x250
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _triggerPressed_k__BackingField;  // 0x258
+#pragma pack(push, 1)
+struct Unity_XR_OpenVR_HandedViveTracker : ::pha::game::Unity_XR_OpenVR_ViveTracker {
+    Il2CppObject* _grip_k__BackingField;  // 0x1c0
+    Il2CppObject* _gripPressed_k__BackingField;  // 0x1c8
+    Il2CppObject* _primary_k__BackingField;  // 0x1d0
+    Il2CppObject* _trackpadPressed_k__BackingField;  // 0x1d8
+    Il2CppObject* _triggerPressed_k__BackingField;  // 0x1e0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.OpenVR.HandedViveTracker");
+        return klass;
+    }
+    Il2CppObject* get_grip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_grip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_grip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_grip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_gripPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gripPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_gripPressed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_gripPressed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_primary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_primary", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_primary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_primary", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackpadPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackpadPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackpadPressed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackpadPressed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_triggerPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_triggerPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_triggerPressed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_triggerPressed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_OpenVR_HandedViveTracker) == 0x260, "sizeof(Unity_XR_OpenVR_HandedViveTracker)");
+
 
 }  // namespace pha::game

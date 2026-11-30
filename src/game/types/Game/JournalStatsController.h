@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/u__d2e__d2d__d3b__d1e__d24__d2c__d3a__d34__d28_.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,10 +30,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Map;
-struct Maps;
 struct StatsUI;
 
+#pragma pack(push, 1)
 struct JournalStatsController : ::pha::unity::MonoBehaviour {
     ::pha::game::StatsUI* bonesCollected;  // 0x20
     ::pha::game::StatsUI* distanceTravelled;  // 0x28
@@ -45,43 +47,38 @@ struct JournalStatsController : ::pha::unity::MonoBehaviour {
     ::pha::game::StatsUI* timeSpentSeenByGhost;  // 0x70
     ::pha::game::StatsUI* ghostsRepelled;  // 0x78
     ::pha::game::StatsUI* photosTaken;  // 0x80
-    ::pha::game::StatsUI* deaths;  // 0x88
-    ::pha::game::StatsUI* revives;  // 0x90
-    ::pha::game::StatsUI* moneyGained;  // 0x98
-    ::pha::game::StatsUI* moneySpent;  // 0xa0
-    ::pha::game::StatsUI* itemsBought;  // 0xa8
-    ::pha::game::StatsUI* itemsLost;  // 0xb0
-    ::pha::game::StatsUI* ghostsIndentified;  // 0xb8
-    ::pha::game::StatsUI* ghostsMisidentified;  // 0xc0
-    ::pha::game::StatsUI* objectivesCompleted;  // 0xc8
-    ::pha::game::StatsUI* cursedPossessionUses;  // 0xd0
-    ::pha::game::StatsUI* cursedHuntsTriggered;  // 0xd8
-    ::pha::game::StatsUI* mostsDeathsTo;  // 0xe0
-    ::pha::game::StatsUI* mostPlayedMap;  // 0xe8
-    ::pha::game::StatsUI* mostCommonGhost;  // 0xf0
-    ::pha::game::StatsUI* ghostDistanceTravelled;  // 0xf8
-    ::pha::game::StatsUI* interactions;  // 0x100
-    ::pha::game::StatsUI* doorsMoved;  // 0x108
-    ::pha::game::StatsUI* itemsUsed;  // 0x110
-    ::pha::game::StatsUI* lightsSwitched;  // 0x118
-    ::pha::game::StatsUI* fuseBoxFlips;  // 0x120
-    ::pha::game::StatsUI* ghostEvents;  // 0x128
-    ::pha::game::StatsUI* abilitiesUsed;  // 0x130
-    ::pha::game::StatsUI* favouriteRoomChanges;  // 0x138
-    ::pha::game::StatsUI* timeInGhostRoom;  // 0x140
-    ::pha::game::StatsUI* hunts;  // 0x148
-    ::pha::game::StatsUI* totalHuntDuration;  // 0x150
-    Il2CppArray<::pha::game::Maps*>* MAP_NAMES;  // 0x158
+    ::pha::game::StatsUI* videosTaken;  // 0x88
+    ::pha::game::StatsUI* soundsTaken;  // 0x90
+    ::pha::game::StatsUI* deaths;  // 0x98
+    ::pha::game::StatsUI* revives;  // 0xa0
+    ::pha::game::StatsUI* moneyGained;  // 0xa8
+    ::pha::game::StatsUI* moneySpent;  // 0xb0
+    ::pha::game::StatsUI* itemsBought;  // 0xb8
+    ::pha::game::StatsUI* itemsLost;  // 0xc0
+    ::pha::game::StatsUI* ghostsIndentified;  // 0xc8
+    ::pha::game::StatsUI* ghostsMisidentified;  // 0xd0
+    ::pha::game::StatsUI* objectivesCompleted;  // 0xd8
+    ::pha::game::StatsUI* cursedPossessionUses;  // 0xe0
+    ::pha::game::StatsUI* cursedHuntsTriggered;  // 0xe8
+    ::pha::game::StatsUI* mostsDeathsTo;  // 0xf0
+    ::pha::game::StatsUI* mostPlayedMap;  // 0xf8
+    ::pha::game::StatsUI* mostCommonGhost;  // 0x100
+    ::pha::game::StatsUI* ghostDistanceTravelled;  // 0x108
+    ::pha::game::StatsUI* interactions;  // 0x110
+    ::pha::game::StatsUI* doorsMoved;  // 0x118
+    ::pha::game::StatsUI* itemsUsed;  // 0x120
+    ::pha::game::StatsUI* lightsSwitched;  // 0x128
+    ::pha::game::StatsUI* fuseBoxFlips;  // 0x130
+    ::pha::game::StatsUI* ghostEvents;  // 0x138
+    ::pha::game::StatsUI* abilitiesUsed;  // 0x140
+    ::pha::game::StatsUI* favouriteRoomChanges;  // 0x148
+    ::pha::game::StatsUI* timeInGhostRoom;  // 0x150
+    ::pha::game::StatsUI* hunts;  // 0x158
+    ::pha::game::StatsUI* totalHuntDuration;  // 0x160
+    ::pha::game::u__d2e__d2d__d3b__d1e__d24__d2c__d3a__d34__d28_ field_168;  // 0x168
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("JournalStatsController");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void UpdateStats() {
         static const il2cpp::Method method = StaticClass().GetMethod("UpdateStats", 0);
@@ -90,14 +87,15 @@ struct JournalStatsController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    ::pha::game::Map* GetMapFromResourcesName(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetMapFromResourcesName", 1);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<::pha::game::Map*>(this, a0);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(JournalStatsController, bonesCollected) == 0x20, "JournalStatsController.bonesCollected");
 static_assert(offsetof(JournalStatsController, distanceTravelled) == 0x28, "JournalStatsController.distanceTravelled");
@@ -112,33 +110,34 @@ static_assert(offsetof(JournalStatsController, timeSpentInGhostRoom) == 0x68, "J
 static_assert(offsetof(JournalStatsController, timeSpentSeenByGhost) == 0x70, "JournalStatsController.timeSpentSeenByGhost");
 static_assert(offsetof(JournalStatsController, ghostsRepelled) == 0x78, "JournalStatsController.ghostsRepelled");
 static_assert(offsetof(JournalStatsController, photosTaken) == 0x80, "JournalStatsController.photosTaken");
-static_assert(offsetof(JournalStatsController, deaths) == 0x88, "JournalStatsController.deaths");
-static_assert(offsetof(JournalStatsController, revives) == 0x90, "JournalStatsController.revives");
-static_assert(offsetof(JournalStatsController, moneyGained) == 0x98, "JournalStatsController.moneyGained");
-static_assert(offsetof(JournalStatsController, moneySpent) == 0xa0, "JournalStatsController.moneySpent");
-static_assert(offsetof(JournalStatsController, itemsBought) == 0xa8, "JournalStatsController.itemsBought");
-static_assert(offsetof(JournalStatsController, itemsLost) == 0xb0, "JournalStatsController.itemsLost");
-static_assert(offsetof(JournalStatsController, ghostsIndentified) == 0xb8, "JournalStatsController.ghostsIndentified");
-static_assert(offsetof(JournalStatsController, ghostsMisidentified) == 0xc0, "JournalStatsController.ghostsMisidentified");
-static_assert(offsetof(JournalStatsController, objectivesCompleted) == 0xc8, "JournalStatsController.objectivesCompleted");
-static_assert(offsetof(JournalStatsController, cursedPossessionUses) == 0xd0, "JournalStatsController.cursedPossessionUses");
-static_assert(offsetof(JournalStatsController, cursedHuntsTriggered) == 0xd8, "JournalStatsController.cursedHuntsTriggered");
-static_assert(offsetof(JournalStatsController, mostsDeathsTo) == 0xe0, "JournalStatsController.mostsDeathsTo");
-static_assert(offsetof(JournalStatsController, mostPlayedMap) == 0xe8, "JournalStatsController.mostPlayedMap");
-static_assert(offsetof(JournalStatsController, mostCommonGhost) == 0xf0, "JournalStatsController.mostCommonGhost");
-static_assert(offsetof(JournalStatsController, ghostDistanceTravelled) == 0xf8, "JournalStatsController.ghostDistanceTravelled");
-static_assert(offsetof(JournalStatsController, interactions) == 0x100, "JournalStatsController.interactions");
-static_assert(offsetof(JournalStatsController, doorsMoved) == 0x108, "JournalStatsController.doorsMoved");
-static_assert(offsetof(JournalStatsController, itemsUsed) == 0x110, "JournalStatsController.itemsUsed");
-static_assert(offsetof(JournalStatsController, lightsSwitched) == 0x118, "JournalStatsController.lightsSwitched");
-static_assert(offsetof(JournalStatsController, fuseBoxFlips) == 0x120, "JournalStatsController.fuseBoxFlips");
-static_assert(offsetof(JournalStatsController, ghostEvents) == 0x128, "JournalStatsController.ghostEvents");
-static_assert(offsetof(JournalStatsController, abilitiesUsed) == 0x130, "JournalStatsController.abilitiesUsed");
-static_assert(offsetof(JournalStatsController, favouriteRoomChanges) == 0x138, "JournalStatsController.favouriteRoomChanges");
-static_assert(offsetof(JournalStatsController, timeInGhostRoom) == 0x140, "JournalStatsController.timeInGhostRoom");
-static_assert(offsetof(JournalStatsController, hunts) == 0x148, "JournalStatsController.hunts");
-static_assert(offsetof(JournalStatsController, totalHuntDuration) == 0x150, "JournalStatsController.totalHuntDuration");
-static_assert(offsetof(JournalStatsController, MAP_NAMES) == 0x158, "JournalStatsController.MAP_NAMES");
-static_assert(sizeof(JournalStatsController) == 0x160, "sizeof(JournalStatsController)");
+static_assert(offsetof(JournalStatsController, videosTaken) == 0x88, "JournalStatsController.videosTaken");
+static_assert(offsetof(JournalStatsController, soundsTaken) == 0x90, "JournalStatsController.soundsTaken");
+static_assert(offsetof(JournalStatsController, deaths) == 0x98, "JournalStatsController.deaths");
+static_assert(offsetof(JournalStatsController, revives) == 0xa0, "JournalStatsController.revives");
+static_assert(offsetof(JournalStatsController, moneyGained) == 0xa8, "JournalStatsController.moneyGained");
+static_assert(offsetof(JournalStatsController, moneySpent) == 0xb0, "JournalStatsController.moneySpent");
+static_assert(offsetof(JournalStatsController, itemsBought) == 0xb8, "JournalStatsController.itemsBought");
+static_assert(offsetof(JournalStatsController, itemsLost) == 0xc0, "JournalStatsController.itemsLost");
+static_assert(offsetof(JournalStatsController, ghostsIndentified) == 0xc8, "JournalStatsController.ghostsIndentified");
+static_assert(offsetof(JournalStatsController, ghostsMisidentified) == 0xd0, "JournalStatsController.ghostsMisidentified");
+static_assert(offsetof(JournalStatsController, objectivesCompleted) == 0xd8, "JournalStatsController.objectivesCompleted");
+static_assert(offsetof(JournalStatsController, cursedPossessionUses) == 0xe0, "JournalStatsController.cursedPossessionUses");
+static_assert(offsetof(JournalStatsController, cursedHuntsTriggered) == 0xe8, "JournalStatsController.cursedHuntsTriggered");
+static_assert(offsetof(JournalStatsController, mostsDeathsTo) == 0xf0, "JournalStatsController.mostsDeathsTo");
+static_assert(offsetof(JournalStatsController, mostPlayedMap) == 0xf8, "JournalStatsController.mostPlayedMap");
+static_assert(offsetof(JournalStatsController, mostCommonGhost) == 0x100, "JournalStatsController.mostCommonGhost");
+static_assert(offsetof(JournalStatsController, ghostDistanceTravelled) == 0x108, "JournalStatsController.ghostDistanceTravelled");
+static_assert(offsetof(JournalStatsController, interactions) == 0x110, "JournalStatsController.interactions");
+static_assert(offsetof(JournalStatsController, doorsMoved) == 0x118, "JournalStatsController.doorsMoved");
+static_assert(offsetof(JournalStatsController, itemsUsed) == 0x120, "JournalStatsController.itemsUsed");
+static_assert(offsetof(JournalStatsController, lightsSwitched) == 0x128, "JournalStatsController.lightsSwitched");
+static_assert(offsetof(JournalStatsController, fuseBoxFlips) == 0x130, "JournalStatsController.fuseBoxFlips");
+static_assert(offsetof(JournalStatsController, ghostEvents) == 0x138, "JournalStatsController.ghostEvents");
+static_assert(offsetof(JournalStatsController, abilitiesUsed) == 0x140, "JournalStatsController.abilitiesUsed");
+static_assert(offsetof(JournalStatsController, favouriteRoomChanges) == 0x148, "JournalStatsController.favouriteRoomChanges");
+static_assert(offsetof(JournalStatsController, timeInGhostRoom) == 0x150, "JournalStatsController.timeInGhostRoom");
+static_assert(offsetof(JournalStatsController, hunts) == 0x158, "JournalStatsController.hunts");
+static_assert(offsetof(JournalStatsController, totalHuntDuration) == 0x160, "JournalStatsController.totalHuntDuration");
+static_assert(offsetof(JournalStatsController, field_168) == 0x168, "JournalStatsController.field_168");
 
 }  // namespace pha::game

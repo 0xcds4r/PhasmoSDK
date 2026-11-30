@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_GUILayoutEntry_;
-
-struct alignas(8) UnityEngine_GUILayoutGroup : ::pha::game::UnityEngine_GUILayoutEntry {
-    ::pha::game::System_Collections_Generic_List_GUILayoutEntry_* entries;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_GUILayoutGroup : ::pha::game::UnityEngine_GUILayoutEntry {
+    Il2CppObject* entries;  // 0x48
     bool isVertical;  // 0x50
     bool resetCoords;  // 0x51
     uint8_t _pad_0x52[0x2];
@@ -55,8 +55,130 @@ struct alignas(8) UnityEngine_GUILayoutGroup : ::pha::game::UnityEngine_GUILayou
     int32_t m_MarginRight;  // 0x84
     int32_t m_MarginTop;  // 0x88
     int32_t m_MarginBottom;  // 0x8c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GUILayoutGroup");
+        return klass;
+    }
+    int32_t get_marginLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_marginRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_marginTop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginTop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_marginBottom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_marginBottom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void ApplyOptions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyOptions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyStyleSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyleSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetCursor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetCursor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CalcWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcWidth", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetHorizontal(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHorizontal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CalcHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcHeight", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetVertical(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVertical", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GUILayoutGroup) == 0x90, "sizeof(UnityEngine_GUILayoutGroup)");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, entries) == 0x48, "UnityEngine_GUILayoutGroup.entries");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, isVertical) == 0x50, "UnityEngine_GUILayoutGroup.isVertical");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, resetCoords) == 0x51, "UnityEngine_GUILayoutGroup.resetCoords");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, spacing) == 0x54, "UnityEngine_GUILayoutGroup.spacing");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, sameSize) == 0x58, "UnityEngine_GUILayoutGroup.sameSize");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, isWindow) == 0x59, "UnityEngine_GUILayoutGroup.isWindow");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, windowID) == 0x5c, "UnityEngine_GUILayoutGroup.windowID");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_Cursor) == 0x60, "UnityEngine_GUILayoutGroup.m_Cursor");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_StretchableCountX) == 0x64, "UnityEngine_GUILayoutGroup.m_StretchableCountX");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_StretchableCountY) == 0x68, "UnityEngine_GUILayoutGroup.m_StretchableCountY");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_UserSpecifiedWidth) == 0x6c, "UnityEngine_GUILayoutGroup.m_UserSpecifiedWidth");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_UserSpecifiedHeight) == 0x6d, "UnityEngine_GUILayoutGroup.m_UserSpecifiedHeight");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_ChildMinWidth) == 0x70, "UnityEngine_GUILayoutGroup.m_ChildMinWidth");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_ChildMaxWidth) == 0x74, "UnityEngine_GUILayoutGroup.m_ChildMaxWidth");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_ChildMinHeight) == 0x78, "UnityEngine_GUILayoutGroup.m_ChildMinHeight");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_ChildMaxHeight) == 0x7c, "UnityEngine_GUILayoutGroup.m_ChildMaxHeight");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_MarginLeft) == 0x80, "UnityEngine_GUILayoutGroup.m_MarginLeft");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_MarginRight) == 0x84, "UnityEngine_GUILayoutGroup.m_MarginRight");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_MarginTop) == 0x88, "UnityEngine_GUILayoutGroup.m_MarginTop");
+static_assert(offsetof(UnityEngine_GUILayoutGroup, m_MarginBottom) == 0x8c, "UnityEngine_GUILayoutGroup.m_MarginBottom");
 
 }  // namespace pha::game

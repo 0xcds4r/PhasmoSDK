@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextCore/Text/HighlightState.h"
-#include "game/types/UnityEngine/TextCore/Text/TextVertex.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,63 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_TextCore_Glyph;
-struct UnityEngine_TextCore_Text_FontAsset;
-struct UnityEngine_TextCore_Text_SpriteAsset;
-struct UnityEngine_TextCore_Text_TextElement;
-
-struct alignas(8) UnityEngine_TextCore_Text_TextElementInfo : ::pha::il2cpp::Il2CppObject {
-    uint16_t character;  // 0x10
-    uint8_t _pad_0x12[0x2];
-    int32_t index;  // 0x14
-    uint8_t elementType;  // 0x18
-    uint8_t _pad_0x19[0x3];
-    int32_t stringLength;  // 0x1c
-    ::pha::game::UnityEngine_TextCore_Text_TextElement* textElement;  // 0x20
-    ::pha::game::UnityEngine_TextCore_Glyph* alternativeGlyph;  // 0x28
-    ::pha::game::UnityEngine_TextCore_Text_FontAsset* fontAsset;  // 0x30
-    ::pha::game::UnityEngine_TextCore_Text_SpriteAsset* spriteAsset;  // 0x38
-    int32_t spriteIndex;  // 0x40
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::UnityEngine_Material* material;  // 0x48
-    int32_t materialReferenceIndex;  // 0x50
-    bool isUsingAlternateTypeface;  // 0x54
-    uint8_t _pad_0x55[0x3];
-    float pointSize;  // 0x58
-    int32_t lineNumber;  // 0x5c
-    int32_t pageNumber;  // 0x60
-    int32_t vertexIndex;  // 0x64
-    ::pha::game::UnityEngine_TextCore_Text_TextVertex vertexTopLeft;  // 0x68
-    ::pha::game::UnityEngine_TextCore_Text_TextVertex vertexBottomLeft;  // 0x90
-    ::pha::game::UnityEngine_TextCore_Text_TextVertex vertexTopRight;  // 0xb8
-    ::pha::game::UnityEngine_TextCore_Text_TextVertex vertexBottomRight;  // 0xe0
-    ::pha::unity::Vector3 topLeft;  // 0x108
-    ::pha::unity::Vector3 bottomLeft;  // 0x114
-    ::pha::unity::Vector3 topRight;  // 0x120
-    ::pha::unity::Vector3 bottomRight;  // 0x12c
-    float origin;  // 0x138
-    float ascender;  // 0x13c
-    float baseLine;  // 0x140
-    float descender;  // 0x144
-    float adjustedAscender;  // 0x148
-    float adjustedDescender;  // 0x14c
-    float adjustedHorizontalAdvance;  // 0x150
-    float xAdvance;  // 0x154
-    float aspectRatio;  // 0x158
-    float scale;  // 0x15c
-    ::pha::unity::Color32 color;  // 0x160
-    ::pha::unity::Color32 underlineColor;  // 0x164
-    int32_t underlineVertexIndex;  // 0x168
-    ::pha::unity::Color32 strikethroughColor;  // 0x16c
-    int32_t strikethroughVertexIndex;  // 0x170
-    ::pha::unity::Color32 highlightColor;  // 0x174
-    ::pha::game::UnityEngine_TextCore_Text_HighlightState highlightState;  // 0x178
-    int32_t style;  // 0x190
-    bool isVisible;  // 0x194
-    uint8_t _tail_0x195[0x3];
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_TextElementInfo {
+    uint32_t character;  // 0x0
+    int32_t index;  // 0x4
+    Il2CppObject* elementType;  // 0x8
+    int32_t stringLength() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    Il2CppObject* textElement;  // 0x10
+    Il2CppObject* alternativeGlyph;  // 0x18
+    Il2CppObject* fontAsset;  // 0x20
+    Il2CppObject* spriteAsset;  // 0x28
+    Il2CppObject* material;  // 0x30
+    int32_t materialReferenceIndex;  // 0x38
+    bool isUsingAlternateTypeface;  // 0x3c
+    uint8_t _pad_0x3d[0x3];
+    float pointSize;  // 0x40
+    int32_t lineNumber;  // 0x44
+    int32_t vertexIndex;  // 0x48
+    Il2CppObject* vertexTopLeft;  // 0x4c
+    uint8_t _pad_0x54[0x20];
+    Il2CppObject* vertexBottomLeft;  // 0x74
+    uint8_t _pad_0x7c[0x20];
+    Il2CppObject* vertexTopRight;  // 0x9c
+    uint8_t _pad_0xa4[0x20];
+    Il2CppObject* vertexBottomRight;  // 0xc4
+    uint8_t _pad_0xcc[0x20];
+    Il2CppObject* topLeft;  // 0xec
+    uint8_t _pad_0xf4[0x4];
+    Il2CppObject* bottomLeft;  // 0xf8
+    uint8_t _pad_0x100[0x4];
+    Il2CppObject* topRight;  // 0x104
+    uint8_t _pad_0x10c[0x4];
+    Il2CppObject* bottomRight;  // 0x110
+    uint8_t _pad_0x118[0x4];
+    float origin;  // 0x11c
+    float ascender;  // 0x120
+    float baseLine;  // 0x124
+    float descender;  // 0x128
+    float adjustedAscender;  // 0x12c
+    float adjustedDescender;  // 0x130
+    float adjustedHorizontalAdvance;  // 0x134
+    float xAdvance;  // 0x138
+    float aspectRatio;  // 0x13c
+    float scale;  // 0x140
+    Il2CppObject* color;  // 0x144
+    Il2CppObject* underlineColor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x148, sizeof(value)); return value; }
+    int32_t underlineVertexIndex;  // 0x14c
+    Il2CppObject* strikethroughColor;  // 0x150
+    int32_t strikethroughVertexIndex() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x154, sizeof(value)); return value; }
+    Il2CppObject* highlightColor;  // 0x158
+    Il2CppObject* highlightState() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x15c, sizeof(value)); return value; }
+    uint8_t _pad_0x160[0x10];
+    Il2CppObject* style;  // 0x170
+    bool isVisible() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x174, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextElementInfo");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextElementInfo) == 0x198, "sizeof(UnityEngine_TextCore_Text_TextElementInfo)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, character) == 0x0, "UnityEngine_TextCore_Text_TextElementInfo.character");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, index) == 0x4, "UnityEngine_TextCore_Text_TextElementInfo.index");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, elementType) == 0x8, "UnityEngine_TextCore_Text_TextElementInfo.elementType");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, textElement) == 0x10, "UnityEngine_TextCore_Text_TextElementInfo.textElement");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, alternativeGlyph) == 0x18, "UnityEngine_TextCore_Text_TextElementInfo.alternativeGlyph");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, fontAsset) == 0x20, "UnityEngine_TextCore_Text_TextElementInfo.fontAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, spriteAsset) == 0x28, "UnityEngine_TextCore_Text_TextElementInfo.spriteAsset");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, material) == 0x30, "UnityEngine_TextCore_Text_TextElementInfo.material");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, materialReferenceIndex) == 0x38, "UnityEngine_TextCore_Text_TextElementInfo.materialReferenceIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, isUsingAlternateTypeface) == 0x3c, "UnityEngine_TextCore_Text_TextElementInfo.isUsingAlternateTypeface");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, pointSize) == 0x40, "UnityEngine_TextCore_Text_TextElementInfo.pointSize");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, lineNumber) == 0x44, "UnityEngine_TextCore_Text_TextElementInfo.lineNumber");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, vertexIndex) == 0x48, "UnityEngine_TextCore_Text_TextElementInfo.vertexIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, vertexTopLeft) == 0x4c, "UnityEngine_TextCore_Text_TextElementInfo.vertexTopLeft");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, vertexBottomLeft) == 0x74, "UnityEngine_TextCore_Text_TextElementInfo.vertexBottomLeft");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, vertexTopRight) == 0x9c, "UnityEngine_TextCore_Text_TextElementInfo.vertexTopRight");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, vertexBottomRight) == 0xc4, "UnityEngine_TextCore_Text_TextElementInfo.vertexBottomRight");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, topLeft) == 0xec, "UnityEngine_TextCore_Text_TextElementInfo.topLeft");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, bottomLeft) == 0xf8, "UnityEngine_TextCore_Text_TextElementInfo.bottomLeft");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, topRight) == 0x104, "UnityEngine_TextCore_Text_TextElementInfo.topRight");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, bottomRight) == 0x110, "UnityEngine_TextCore_Text_TextElementInfo.bottomRight");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, origin) == 0x11c, "UnityEngine_TextCore_Text_TextElementInfo.origin");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, ascender) == 0x120, "UnityEngine_TextCore_Text_TextElementInfo.ascender");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, baseLine) == 0x124, "UnityEngine_TextCore_Text_TextElementInfo.baseLine");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, descender) == 0x128, "UnityEngine_TextCore_Text_TextElementInfo.descender");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, adjustedAscender) == 0x12c, "UnityEngine_TextCore_Text_TextElementInfo.adjustedAscender");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, adjustedDescender) == 0x130, "UnityEngine_TextCore_Text_TextElementInfo.adjustedDescender");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, adjustedHorizontalAdvance) == 0x134, "UnityEngine_TextCore_Text_TextElementInfo.adjustedHorizontalAdvance");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, xAdvance) == 0x138, "UnityEngine_TextCore_Text_TextElementInfo.xAdvance");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, aspectRatio) == 0x13c, "UnityEngine_TextCore_Text_TextElementInfo.aspectRatio");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, scale) == 0x140, "UnityEngine_TextCore_Text_TextElementInfo.scale");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, color) == 0x144, "UnityEngine_TextCore_Text_TextElementInfo.color");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, underlineVertexIndex) == 0x14c, "UnityEngine_TextCore_Text_TextElementInfo.underlineVertexIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, strikethroughColor) == 0x150, "UnityEngine_TextCore_Text_TextElementInfo.strikethroughColor");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, highlightColor) == 0x158, "UnityEngine_TextCore_Text_TextElementInfo.highlightColor");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextElementInfo, style) == 0x170, "UnityEngine_TextCore_Text_TextElementInfo.style");
 
 }  // namespace pha::game

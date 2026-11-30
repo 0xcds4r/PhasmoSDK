@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,61 +30,701 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_IEnumerable_int__;
-struct System_Action_IEnumerable_object__;
-struct System_Action_int__int_;
-struct System_Collections_Generic_List_int_;
-struct System_Collections_Generic_List_object_;
-struct System_Func_CanStartDragArgs__bool_;
-struct System_Func_HandleDragAndDropArgs__DragVisualMode_;
-struct System_Func_SetupDragAndDropArgs__StartDragArgs_;
-struct UnityEngine_UIElements_CollectionViewController;
-struct UnityEngine_UIElements_CollectionVirtualizationController;
-struct UnityEngine_UIElements_IVisualElementScheduledItem;
-struct UnityEngine_UIElements_KeyboardNavigationManipulator;
-struct UnityEngine_UIElements_ListViewDragger;
-struct UnityEngine_UIElements_ScrollView;
-struct UnityEngine_UIElements_SerializedVirtualizationData;
+struct BaseVerticalCollectionView_Selection;
 
-struct alignas(8) UnityEngine_UIElements_BaseVerticalCollectionView : ::pha::game::UnityEngine_UIElements_BindableElement {
-    ::pha::game::System_Action_IEnumerable_object__* itemsChosen;  // 0x3d8
-    ::pha::game::System_Action_IEnumerable_object__* selectionChanged;  // 0x3e0
-    ::pha::game::System_Action_IEnumerable_int__* selectedIndicesChanged;  // 0x3e8
-    ::pha::game::System_Action_int__int_* itemIndexChanged;  // 0x3f0
-    ::pha::game::System_Action* itemsSourceChanged;  // 0x3f8
-    ::pha::game::System_Action* selectionNotChanged;  // 0x400
-    ::pha::game::System_Func_CanStartDragArgs__bool_* canStartDrag;  // 0x408
-    ::pha::game::System_Func_SetupDragAndDropArgs__StartDragArgs_* setupDragAndDrop;  // 0x410
-    ::pha::game::System_Func_HandleDragAndDropArgs__DragVisualMode_* dragAndDropUpdate;  // 0x418
-    ::pha::game::System_Func_HandleDragAndDropArgs__DragVisualMode_* handleDrop;  // 0x420
-    int32_t m_SelectionType;  // 0x428
-    bool m_HorizontalScrollingEnabled;  // 0x42c
-    uint8_t _pad_0x42d[0x3];
-    int32_t m_ShowAlternatingRowBackgrounds;  // 0x430
-    float m_FixedItemHeight;  // 0x434
-    bool m_ItemHeightIsInline;  // 0x438
-    uint8_t _pad_0x439[0x3];
-    int32_t m_VirtualizationMethod;  // 0x43c
-    ::pha::game::UnityEngine_UIElements_ScrollView* m_ScrollView;  // 0x440
-    ::pha::game::UnityEngine_UIElements_CollectionViewController* m_ViewController;  // 0x448
-    ::pha::game::UnityEngine_UIElements_CollectionVirtualizationController* m_VirtualizationController;  // 0x450
-    ::pha::game::UnityEngine_UIElements_KeyboardNavigationManipulator* m_NavigationManipulator;  // 0x458
-    ::pha::game::UnityEngine_UIElements_SerializedVirtualizationData* serializedVirtualizationData;  // 0x460
-    ::pha::game::System_Collections_Generic_List_int_* m_SelectedIds;  // 0x468
-    ::pha::game::System_Collections_Generic_List_int_* m_SelectedIndices;  // 0x470
-    ::pha::game::System_Collections_Generic_List_object_* m_SelectedItems;  // 0x478
-    float m_LastHeight;  // 0x480
-    bool m_IsRangeSelectionDirectionUp;  // 0x484
-    uint8_t _pad_0x485[0x3];
-    ::pha::game::UnityEngine_UIElements_ListViewDragger* m_Dragger;  // 0x488
-    ::pha::game::System_Action_int__int_* m_ItemIndexChangedCallback;  // 0x490
-    ::pha::game::System_Action* m_ItemsSourceChangedCallback;  // 0x498
-    ::pha::game::UnityEngine_UIElements_IVisualElementScheduledItem* m_RebuildScheduled;  // 0x4a0
-    ::pha::unity::Vector3 m_TouchDownPosition;  // 0x4a8
-    uint8_t _tail_0x4b4[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_BaseVerticalCollectionView : ::pha::game::UnityEngine_UIElements_BindableElement {
+    Il2CppObject* itemsChosen;  // 0x4b8
+    Il2CppObject* selectionChanged;  // 0x4c0
+    Il2CppObject* selectedIndicesChanged;  // 0x4c8
+    Il2CppObject* itemIndexChanged;  // 0x4d0
+    Il2CppObject* itemsSourceChanged;  // 0x4d8
+    Il2CppObject* m_SelectionNotChanged;  // 0x4e0
+    Il2CppObject* canStartDrag;  // 0x4e8
+    Il2CppObject* setupDragAndDrop;  // 0x4f0
+    Il2CppObject* dragAndDropUpdate;  // 0x4f8
+    Il2CppObject* handleDrop;  // 0x500
+    Il2CppObject* m_SelectionType;  // 0x508
+    bool allowSingleClickChoice() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50c, sizeof(value)); return value; }
+    bool m_HorizontalScrollingEnabled() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50d, sizeof(value)); return value; }
+    Il2CppObject* m_ShowAlternatingRowBackgrounds;  // 0x510
+    float m_FixedItemHeight() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x514, sizeof(value)); return value; }
+    bool m_ItemHeightIsInline;  // 0x518
+    uint8_t _pad_0x519[0x3];
+    Il2CppObject* m_VirtualizationMethod;  // 0x51c
+    Il2CppObject* m_ScrollView() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x520, sizeof(value)); return value; }
+    uint8_t _pad_0x524[0x4];
+    Il2CppObject* m_ViewController;  // 0x528
+    Il2CppObject* m_VirtualizationController;  // 0x530
+    Il2CppObject* m_NavigationManipulator;  // 0x538
+    Il2CppObject* serializedVirtualizationData;  // 0x540
+    Il2CppObject* m_SelectedIds;  // 0x548
+    ::pha::game::BaseVerticalCollectionView_Selection* m_Selection;  // 0x550
+    float m_LastHeight;  // 0x558
+    bool m_IsRangeSelectionDirectionUp;  // 0x55c
+    uint8_t _pad_0x55d[0x3];
+    Il2CppObject* m_Dragger;  // 0x560
+    Il2CppObject* m_ItemIndexChangedCallback;  // 0x568
+    Il2CppObject* m_ItemsSourceChangedCallback;  // 0x570
+    Il2CppObject* m_RebuildScheduled;  // 0x578
+    int32_t m_PreviousRefreshedCount;  // 0x580
+    Il2CppObject* m_TouchDownPosition;  // 0x584
+    uint8_t _pad_0x58c[0x4];
+    int64_t m_LastPointerDownTimeStamp;  // 0x590
+    int32_t m_PointerDownCount;  // 0x598
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.BaseVerticalCollectionView");
+        return klass;
+    }
+    bool HasCanStartDrag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasCanStartDrag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool RaiseCanStartDrag(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseCanStartDrag", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* RaiseSetupDragAndDrop(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseSetupDragAndDrop", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* RaiseHandleDragAndDrop(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseHandleDragAndDrop", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* RaiseDrop(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseDrop", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* get_itemsSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_itemsSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_itemsSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_itemsSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_contentContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_selectionType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectionType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectionType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectionType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectedItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_selectedItems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedItems", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_selectedIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_selectedIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectedIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectedIndices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedIndices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_selectedIds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedIds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_activeItems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeItems", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_scrollView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_dragger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_virtualizationController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_virtualizationController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_viewController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_viewController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float ResolveItemHeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveItemHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    bool get_showBorder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showBorder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_showBorder(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_showBorder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_reorderable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reorderable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_reorderable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_reorderable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_horizontalScrollingEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalScrollingEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_horizontalScrollingEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalScrollingEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_showAlternatingRowBackgrounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showAlternatingRowBackgrounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_showAlternatingRowBackgrounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_showAlternatingRowBackgrounds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_virtualizationMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_virtualizationMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_virtualizationMethod(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_virtualizationMethod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fixedItemHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedItemHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fixedItemHeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fixedItemHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_lastHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_isRebuildScheduled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRebuildScheduled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CreateVirtualizationController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateVirtualizationController", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetOrCreateVirtualizationController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrCreateVirtualizationController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetOrCreateViewController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrCreateViewController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateViewController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateViewController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetViewController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetViewController", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateDragger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDragger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void InitializeDragAndDropController(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeDragAndDropController", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateDragAndDropController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDragAndDropController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetRootElementForId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRootElementForId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool HasValidDataAndBindings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasValidDataAndBindings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnItemIndexChanged(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnItemIndexChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnItemsSourceChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnItemsSourceChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RefreshItems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshItems", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Rebuild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebuild", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScheduleRebuild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScheduleRebuild", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RefreshSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshSelection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PostRefresh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostRefresh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScrollToItem(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScrollToItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ScrollToItemById(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScrollToItemById", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnScroll(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnScroll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Resize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Resize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnAttachToPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAttachToPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDetachFromPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDetachFromPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Apply(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void Apply(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool HandleItemNavigation(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleItemNavigation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void OnPointerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerCancel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerCancel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DoSelect(Il2CppObject* a0, int32_t a1, int32_t a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoSelect", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void DoRangeSelection(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoRangeSelection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessSingleClick(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessSingleClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SelectAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddToSelection(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddToSelection", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddToSelectionWithoutValidation(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToSelectionWithoutValidation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveFromSelection(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromSelection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveFromSelectionWithoutValidation(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromSelectionWithoutValidation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetSelection(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetSelection", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetSelectionWithoutNotify(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSelectionWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetSelectionInternal(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSelectionInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool MatchesExistingSelection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchesExistingSelection", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void NotifyOfSelectionChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyOfSelectionChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearSelection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearSelectionWithoutValidation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearSelectionWithoutValidation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnViewDataReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnViewDataReady", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleEventBubbleUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteDefaultAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteDefaultAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSizeChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSizeChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCustomStyleResolved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomStyleResolved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x59c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_BaseVerticalCollectionView) == 0x4b8, "sizeof(UnityEngine_UIElements_BaseVerticalCollectionView)");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, itemsChosen) == 0x4b8, "UnityEngine_UIElements_BaseVerticalCollectionView.itemsChosen");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, selectionChanged) == 0x4c0, "UnityEngine_UIElements_BaseVerticalCollectionView.selectionChanged");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, selectedIndicesChanged) == 0x4c8, "UnityEngine_UIElements_BaseVerticalCollectionView.selectedIndicesChanged");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, itemIndexChanged) == 0x4d0, "UnityEngine_UIElements_BaseVerticalCollectionView.itemIndexChanged");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, itemsSourceChanged) == 0x4d8, "UnityEngine_UIElements_BaseVerticalCollectionView.itemsSourceChanged");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_SelectionNotChanged) == 0x4e0, "UnityEngine_UIElements_BaseVerticalCollectionView.m_SelectionNotChanged");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, canStartDrag) == 0x4e8, "UnityEngine_UIElements_BaseVerticalCollectionView.canStartDrag");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, setupDragAndDrop) == 0x4f0, "UnityEngine_UIElements_BaseVerticalCollectionView.setupDragAndDrop");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, dragAndDropUpdate) == 0x4f8, "UnityEngine_UIElements_BaseVerticalCollectionView.dragAndDropUpdate");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, handleDrop) == 0x500, "UnityEngine_UIElements_BaseVerticalCollectionView.handleDrop");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_SelectionType) == 0x508, "UnityEngine_UIElements_BaseVerticalCollectionView.m_SelectionType");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_ShowAlternatingRowBackgrounds) == 0x510, "UnityEngine_UIElements_BaseVerticalCollectionView.m_ShowAlternatingRowBackgrounds");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_ItemHeightIsInline) == 0x518, "UnityEngine_UIElements_BaseVerticalCollectionView.m_ItemHeightIsInline");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_VirtualizationMethod) == 0x51c, "UnityEngine_UIElements_BaseVerticalCollectionView.m_VirtualizationMethod");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_ViewController) == 0x528, "UnityEngine_UIElements_BaseVerticalCollectionView.m_ViewController");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_VirtualizationController) == 0x530, "UnityEngine_UIElements_BaseVerticalCollectionView.m_VirtualizationController");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_NavigationManipulator) == 0x538, "UnityEngine_UIElements_BaseVerticalCollectionView.m_NavigationManipulator");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, serializedVirtualizationData) == 0x540, "UnityEngine_UIElements_BaseVerticalCollectionView.serializedVirtualizationData");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_SelectedIds) == 0x548, "UnityEngine_UIElements_BaseVerticalCollectionView.m_SelectedIds");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_Selection) == 0x550, "UnityEngine_UIElements_BaseVerticalCollectionView.m_Selection");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_LastHeight) == 0x558, "UnityEngine_UIElements_BaseVerticalCollectionView.m_LastHeight");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_IsRangeSelectionDirectionUp) == 0x55c, "UnityEngine_UIElements_BaseVerticalCollectionView.m_IsRangeSelectionDirectionUp");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_Dragger) == 0x560, "UnityEngine_UIElements_BaseVerticalCollectionView.m_Dragger");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_ItemIndexChangedCallback) == 0x568, "UnityEngine_UIElements_BaseVerticalCollectionView.m_ItemIndexChangedCallback");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_ItemsSourceChangedCallback) == 0x570, "UnityEngine_UIElements_BaseVerticalCollectionView.m_ItemsSourceChangedCallback");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_RebuildScheduled) == 0x578, "UnityEngine_UIElements_BaseVerticalCollectionView.m_RebuildScheduled");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_PreviousRefreshedCount) == 0x580, "UnityEngine_UIElements_BaseVerticalCollectionView.m_PreviousRefreshedCount");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_TouchDownPosition) == 0x584, "UnityEngine_UIElements_BaseVerticalCollectionView.m_TouchDownPosition");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_LastPointerDownTimeStamp) == 0x590, "UnityEngine_UIElements_BaseVerticalCollectionView.m_LastPointerDownTimeStamp");
+static_assert(offsetof(UnityEngine_UIElements_BaseVerticalCollectionView, m_PointerDownCount) == 0x598, "UnityEngine_UIElements_BaseVerticalCollectionView.m_PointerDownCount");
 
 }  // namespace pha::game

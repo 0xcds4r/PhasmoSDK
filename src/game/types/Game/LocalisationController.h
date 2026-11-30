@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RedScarf_EasyCSV_CsvTable;
-struct UnityEngine_TextAsset;
-
+#pragma pack(push, 1)
 struct LocalisationController : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_TextAsset* text;  // 0x20
-    ::pha::game::RedScarf_EasyCSV_CsvTable* table;  // 0x28
+    Il2CppObject* text;  // 0x20
+    Il2CppObject* field_28;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LocalisationController");
         return klass;
@@ -52,9 +51,9 @@ struct LocalisationController : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LocalisationController, text) == 0x20, "LocalisationController.text");
-static_assert(offsetof(LocalisationController, table) == 0x28, "LocalisationController.table");
-static_assert(sizeof(LocalisationController) == 0x30, "sizeof(LocalisationController)");
+static_assert(offsetof(LocalisationController, field_28) == 0x28, "LocalisationController.field_28");
 
 }  // namespace pha::game

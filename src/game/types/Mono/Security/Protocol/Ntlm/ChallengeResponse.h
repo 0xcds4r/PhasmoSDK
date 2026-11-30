@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_Protocol_Ntlm_ChallengeResponse : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Security_Protocol_Ntlm_ChallengeResponse : ::pha::il2cpp::Il2CppObject {
     bool _disposed;  // 0x10
     uint8_t _pad_0x11[0x7];
-    Il2CppArray<uint8_t>* _challenge;  // 0x18
-    Il2CppArray<uint8_t>* _lmpwd;  // 0x20
-    Il2CppArray<uint8_t>* _ntpwd;  // 0x28
+    uint8_t _challenge;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    uint8_t _lmpwd;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    uint8_t _ntpwd;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Protocol.Ntlm.ChallengeResponse");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_Password(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Password", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Challenge(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Challenge", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_LM() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LM", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t get_NT() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NT", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t GetResponse(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t PrepareDESKey(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareDESKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
+    uint8_t PasswordToKey(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PasswordToKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
+    uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Protocol_Ntlm_ChallengeResponse) == 0x30, "sizeof(Mono_Security_Protocol_Ntlm_ChallengeResponse)");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_ChallengeResponse, _disposed) == 0x10, "Mono_Security_Protocol_Ntlm_ChallengeResponse._disposed");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_ChallengeResponse, _challenge) == 0x18, "Mono_Security_Protocol_Ntlm_ChallengeResponse._challenge");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_ChallengeResponse, _lmpwd) == 0x20, "Mono_Security_Protocol_Ntlm_ChallengeResponse._lmpwd");
+static_assert(offsetof(Mono_Security_Protocol_Ntlm_ChallengeResponse, _ntpwd) == 0x28, "Mono_Security_Protocol_Ntlm_ChallengeResponse._ntpwd");
 
 }  // namespace pha::game

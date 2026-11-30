@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) UnityEngine_Rendering_HLSLArray : ::pha::game::System_Attribute {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_HLSLArray : ::pha::game::System_Attribute {
     int32_t arraySize;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Type* elementType;  // 0x18
+    Il2CppObject* elementType;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.HLSLArray");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_HLSLArray) == 0x20, "sizeof(UnityEngine_Rendering_HLSLArray)");
+static_assert(offsetof(UnityEngine_Rendering_HLSLArray, arraySize) == 0x10, "UnityEngine_Rendering_HLSLArray.arraySize");
+static_assert(offsetof(UnityEngine_Rendering_HLSLArray, elementType) == 0x18, "UnityEngine_Rendering_HLSLArray.elementType");
 
 }  // namespace pha::game

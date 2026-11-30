@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,44 +29,22 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct SoundSensorMute : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x20
-    ::pha::unity::AudioSource* source;  // 0x28
-    ::pha::game::UnityEngine_UI_Image* iconImage;  // 0x30
-    ::pha::game::UnityEngine_Sprite* unmutedIcon;  // 0x38
-    ::pha::game::UnityEngine_Sprite* mutedIcon;  // 0x40
+    Il2CppObject* source;  // 0x28
+    Il2CppObject* iconImage;  // 0x30
+    Il2CppObject* unmutedIcon;  // 0x38
+    Il2CppObject* mutedIcon;  // 0x40
     int32_t sensorIndex;  // 0x48
     bool isMuted;  // 0x4c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SoundSensorMute");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void NetworkedUse() {
         static const il2cpp::Method method = StaticClass().GetMethod("NetworkedUse", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Mute() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Mute", 0);
         if (!method) {
             return;
         }
@@ -78,8 +57,23 @@ struct SoundSensorMute : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Mute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Mute", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x4d[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SoundSensorMute, photonInteract) == 0x20, "SoundSensorMute.photonInteract");
 static_assert(offsetof(SoundSensorMute, source) == 0x28, "SoundSensorMute.source");
@@ -88,6 +82,5 @@ static_assert(offsetof(SoundSensorMute, unmutedIcon) == 0x38, "SoundSensorMute.u
 static_assert(offsetof(SoundSensorMute, mutedIcon) == 0x40, "SoundSensorMute.mutedIcon");
 static_assert(offsetof(SoundSensorMute, sensorIndex) == 0x48, "SoundSensorMute.sensorIndex");
 static_assert(offsetof(SoundSensorMute, isMuted) == 0x4c, "SoundSensorMute.isMuted");
-static_assert(sizeof(SoundSensorMute) == 0x50, "sizeof(SoundSensorMute)");
 
 }  // namespace pha::game

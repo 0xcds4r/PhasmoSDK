@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UIR_GfxUpdateBufferRange : ::pha::il2cpp::Il2CppObject {
-    uint32_t offsetFromWriteStart;  // 0x10
-    uint32_t size;  // 0x14
-    uintptr_t source;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_GfxUpdateBufferRange {
+    uint32_t offsetFromWriteStart;  // 0x0
+    uint32_t size;  // 0x4
+    Il2CppObject* source;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.GfxUpdateBufferRange");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_GfxUpdateBufferRange) == 0x20, "sizeof(UnityEngine_UIElements_UIR_GfxUpdateBufferRange)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GfxUpdateBufferRange, offsetFromWriteStart) == 0x0, "UnityEngine_UIElements_UIR_GfxUpdateBufferRange.offsetFromWriteStart");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GfxUpdateBufferRange, size) == 0x4, "UnityEngine_UIElements_UIR_GfxUpdateBufferRange.size");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GfxUpdateBufferRange, source) == 0x8, "UnityEngine_UIElements_UIR_GfxUpdateBufferRange.source");
 
 }  // namespace pha::game

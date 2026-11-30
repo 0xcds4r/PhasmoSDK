@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,32 +30,277 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_AxisControl;
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_QuaternionControl;
-struct UnityEngine_InputSystem_Controls_Vector2Control;
-struct UnityEngine_InputSystem_Controls_Vector3Control;
-
-struct alignas(8) UnityEngine_XR_WindowsMR_Input_WMRSpatialController : ::pha::game::UnityEngine_InputSystem_XR_XRControllerWithRumble {
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control* _joystick_k__BackingField;  // 0x228
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control* _touchpad_k__BackingField;  // 0x230
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _grip_k__BackingField;  // 0x238
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _gripPressed_k__BackingField;  // 0x240
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _menu_k__BackingField;  // 0x248
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _trigger_k__BackingField;  // 0x250
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _triggerPressed_k__BackingField;  // 0x258
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _joystickClicked_k__BackingField;  // 0x260
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _touchpadClicked_k__BackingField;  // 0x268
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _touchpadTouched_k__BackingField;  // 0x270
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _deviceVelocity_k__BackingField;  // 0x278
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _deviceAngularVelocity_k__BackingField;  // 0x280
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _batteryLevel_k__BackingField;  // 0x288
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _sourceLossRisk_k__BackingField;  // 0x290
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _sourceLossMitigationDirection_k__BackingField;  // 0x298
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector3Control* _pointerPosition_k__BackingField;  // 0x2a0
-    ::pha::game::UnityEngine_InputSystem_Controls_QuaternionControl* _pointerRotation_k__BackingField;  // 0x2a8
+#pragma pack(push, 1)
+struct UnityEngine_XR_WindowsMR_Input_WMRSpatialController : ::pha::game::UnityEngine_InputSystem_XR_XRControllerWithRumble {
+    Il2CppObject* _joystick_k__BackingField;  // 0x1b0
+    Il2CppObject* _touchpad_k__BackingField;  // 0x1b8
+    Il2CppObject* _grip_k__BackingField;  // 0x1c0
+    Il2CppObject* _gripPressed_k__BackingField;  // 0x1c8
+    Il2CppObject* _menu_k__BackingField;  // 0x1d0
+    Il2CppObject* _trigger_k__BackingField;  // 0x1d8
+    Il2CppObject* _triggerPressed_k__BackingField;  // 0x1e0
+    Il2CppObject* _joystickClicked_k__BackingField;  // 0x1e8
+    Il2CppObject* _touchpadClicked_k__BackingField;  // 0x1f0
+    Il2CppObject* _touchpadTouched_k__BackingField;  // 0x1f8
+    Il2CppObject* _deviceVelocity_k__BackingField;  // 0x200
+    Il2CppObject* _deviceAngularVelocity_k__BackingField;  // 0x208
+    Il2CppObject* _batteryLevel_k__BackingField;  // 0x210
+    Il2CppObject* _sourceLossRisk_k__BackingField;  // 0x218
+    Il2CppObject* _sourceLossMitigationDirection_k__BackingField;  // 0x220
+    Il2CppObject* _pointerPosition_k__BackingField;  // 0x228
+    Il2CppObject* _pointerRotation_k__BackingField;  // 0x230
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.WindowsMR.Input.WMRSpatialController");
+        return klass;
+    }
+    Il2CppObject* get_joystick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_joystick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_joystick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_joystick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_touchpad() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchpad", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_touchpad(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_touchpad", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_grip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_grip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_grip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_grip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_gripPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gripPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_gripPressed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_gripPressed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_menu() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_menu", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_menu(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_menu", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trigger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trigger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trigger(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trigger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_triggerPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_triggerPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_triggerPressed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_triggerPressed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_joystickClicked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_joystickClicked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_joystickClicked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_joystickClicked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_touchpadClicked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchpadClicked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_touchpadClicked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_touchpadClicked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_touchpadTouched() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchpadTouched", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_touchpadTouched(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_touchpadTouched", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceVelocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceVelocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceAngularVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceAngularVelocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceAngularVelocity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceAngularVelocity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_batteryLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_batteryLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_batteryLevel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_batteryLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sourceLossRisk() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sourceLossRisk", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sourceLossRisk(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sourceLossRisk", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sourceLossMitigationDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sourceLossMitigationDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sourceLossMitigationDirection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sourceLossMitigationDirection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pointerPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pointerPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pointerPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pointerRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointerRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pointerRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pointerRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_WindowsMR_Input_WMRSpatialController) == 0x2b0, "sizeof(UnityEngine_XR_WindowsMR_Input_WMRSpatialController)");
+
 
 }  // namespace pha::game

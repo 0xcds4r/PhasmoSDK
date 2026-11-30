@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,31 +29,35 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ColorPicker;
-struct UnityEngine_UI_Button;
 
+#pragma pack(push, 1)
 struct ColorPickerButton : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Button* button;  // 0x20
+    Il2CppObject* button;  // 0x20
     ::pha::game::ColorPicker* colorPicker;  // 0x28
-    ::pha::unity::Color defaultColor;  // 0x30
+    Il2CppObject* defaultColor;  // 0x30
+    uint8_t _pad_0x38[0x8];
     int32_t playerID;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::il2cpp::Il2CppString* saveString;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_UI_Button*>* otherButtons;  // 0x50
-    ::pha::unity::Color chosenColor;  // 0x58
-    bool inited;  // 0x68
+    Il2CppString* saveString;  // 0x48
+    Il2CppObject* otherButtons;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* field_68;  // 0x68
+    uint8_t _pad_0x70[0x8];
+    bool inited;  // 0x78
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ColorPickerButton");
         return klass;
     }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+    void OnColorChanging(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnColorChanging", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void OpenColorPicker() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenColorPicker", 0);
+    void ResetColors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetColors", 0);
         if (!method) {
             return;
         }
@@ -65,8 +70,8 @@ struct ColorPickerButton : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ResetColors() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetColors", 0);
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
         if (!method) {
             return;
         }
@@ -79,15 +84,16 @@ struct ColorPickerButton : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnColorChanging(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnColorChanging", 1);
+    void RevertColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RevertColor", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    uint8_t _tail_0x69[0x7];
+    uint8_t _tail_0x79[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ColorPickerButton, button) == 0x20, "ColorPickerButton.button");
 static_assert(offsetof(ColorPickerButton, colorPicker) == 0x28, "ColorPickerButton.colorPicker");
@@ -95,8 +101,8 @@ static_assert(offsetof(ColorPickerButton, defaultColor) == 0x30, "ColorPickerBut
 static_assert(offsetof(ColorPickerButton, playerID) == 0x40, "ColorPickerButton.playerID");
 static_assert(offsetof(ColorPickerButton, saveString) == 0x48, "ColorPickerButton.saveString");
 static_assert(offsetof(ColorPickerButton, otherButtons) == 0x50, "ColorPickerButton.otherButtons");
-static_assert(offsetof(ColorPickerButton, chosenColor) == 0x58, "ColorPickerButton.chosenColor");
-static_assert(offsetof(ColorPickerButton, inited) == 0x68, "ColorPickerButton.inited");
-static_assert(sizeof(ColorPickerButton) == 0x70, "sizeof(ColorPickerButton)");
+static_assert(offsetof(ColorPickerButton, field_58) == 0x58, "ColorPickerButton.field_58");
+static_assert(offsetof(ColorPickerButton, field_68) == 0x68, "ColorPickerButton.field_68");
+static_assert(offsetof(ColorPickerButton, inited) == 0x78, "ColorPickerButton.inited");
 
 }  // namespace pha::game

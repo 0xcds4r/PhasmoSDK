@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/TimeSpan.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Transactions_TransactionOptions : ::pha::il2cpp::Il2CppObject {
-    int32_t level;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_TimeSpan timeout;  // 0x18
+#pragma pack(push, 1)
+struct System_Transactions_TransactionOptions {
+    Il2CppObject* level;  // 0x0
+    Il2CppObject* timeout;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Transactions.TransactionOptions");
+        return klass;
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Transactions_TransactionOptions) == 0x20, "sizeof(System_Transactions_TransactionOptions)");
+static_assert(offsetof(System_Transactions_TransactionOptions, level) == 0x0, "System_Transactions_TransactionOptions.level");
+static_assert(offsetof(System_Transactions_TransactionOptions, timeout) == 0x8, "System_Transactions_TransactionOptions.timeout");
 
 }  // namespace pha::game

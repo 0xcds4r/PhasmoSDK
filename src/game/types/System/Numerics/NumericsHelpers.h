@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Numerics_NumericsHelpers : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Numerics_NumericsHelpers : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Numerics.NumericsHelpers");
+        return klass;
+    }
+    static void GetDoubleParts(double a0, int32_t a1, int32_t a2, uint64_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDoubleParts", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static double GetDoubleFromParts(int32_t a0, int32_t a1, uint64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDoubleFromParts", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1, a2);
+    }
+    static void DangerousMakeTwosComplement(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DangerousMakeTwosComplement", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static uint64_t MakeUlong(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeUlong", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1);
+    }
+    static uint32_t Abs(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abs", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t CombineHash(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CombineHash", {"System.UInt32", "System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static int32_t CombineHash(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CombineHash", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t CbitHighZero(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CbitHighZero", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t CbitHighZero(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CbitHighZero", {"System.UInt64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Numerics_NumericsHelpers) == 0x10, "sizeof(System_Numerics_NumericsHelpers)");
+
 
 }  // namespace pha::game

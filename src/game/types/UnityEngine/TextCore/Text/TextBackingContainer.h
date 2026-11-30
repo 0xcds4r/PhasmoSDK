@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,61 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_Text_TextBackingContainer {
-    Il2CppArray<uint32_t>* m_Array;  // 0x0
+    uint32_t m_Array;  // 0x0
+    uint8_t _pad_0x4[0x4];
     int32_t m_Count;  // 0x8
-    uint8_t _tail_0xc[0x4];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextBackingContainer");
+        return klass;
+    }
+    int32_t get_Capacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Capacity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Count(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Count", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    void set_Item(int32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Resize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Resize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextBackingContainer) == 0x10, "sizeof(UnityEngine_TextCore_Text_TextBackingContainer)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextBackingContainer, m_Array) == 0x0, "UnityEngine_TextCore_Text_TextBackingContainer.m_Array");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextBackingContainer, m_Count) == 0x8, "UnityEngine_TextCore_Text_TextBackingContainer.m_Count");
 
 }  // namespace pha::game

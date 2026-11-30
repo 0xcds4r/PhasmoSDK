@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataColumn;
-
+#pragma pack(push, 1)
 struct System_Data_DataKey {
-    Il2CppArray<::pha::game::System_Data_DataColumn*>* _columns;  // 0x0
+    Il2CppObject* _columns;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataKey");
+        return klass;
+    }
+    Il2CppObject* get_ColumnsReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ColumnsReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_HasValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Table() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Table", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CheckState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ColumnsEqual(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnsEqual", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool ColumnsEqual(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnsEqual", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool ContainsColumn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsColumn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* GetColumnNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColumnNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetIndexDesc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexDesc", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetKeyValues(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetSortIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetSortIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool RecordsEqual(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordsEqual", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* ToArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataKey) == 0x8, "sizeof(System_Data_DataKey)");
+static_assert(offsetof(System_Data_DataKey, _columns) == 0x0, "System_Data_DataKey._columns");
 
 }  // namespace pha::game

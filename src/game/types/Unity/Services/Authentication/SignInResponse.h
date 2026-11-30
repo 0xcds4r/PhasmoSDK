@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Authentication_User;
-
-struct alignas(8) Unity_Services_Authentication_SignInResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* IdToken;  // 0x10
-    ::pha::il2cpp::Il2CppString* SessionToken;  // 0x18
-    ::pha::game::Unity_Services_Authentication_User* User;  // 0x20
-    ::pha::il2cpp::Il2CppString* LastNotificationDate;  // 0x28
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_SignInResponse : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* IdToken;  // 0x10
+    Il2CppString* SessionToken;  // 0x18
+    Il2CppObject* User;  // 0x20
+    Il2CppString* LastNotificationDate;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.SignInResponse");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_SignInResponse) == 0x30, "sizeof(Unity_Services_Authentication_SignInResponse)");
+static_assert(offsetof(Unity_Services_Authentication_SignInResponse, IdToken) == 0x10, "Unity_Services_Authentication_SignInResponse.IdToken");
+static_assert(offsetof(Unity_Services_Authentication_SignInResponse, SessionToken) == 0x18, "Unity_Services_Authentication_SignInResponse.SessionToken");
+static_assert(offsetof(Unity_Services_Authentication_SignInResponse, User) == 0x20, "Unity_Services_Authentication_SignInResponse.User");
+static_assert(offsetof(Unity_Services_Authentication_SignInResponse, LastNotificationDate) == 0x28, "Unity_Services_Authentication_SignInResponse.LastNotificationDate");
 
 }  // namespace pha::game

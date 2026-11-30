@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,827 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VisualDesignCafe_Nature_NatureMaterial : ::pha::game::VisualDesignCafe_ShaderX_Materials_LitMaterial {
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_NatureMaterial : ::pha::game::VisualDesignCafe_ShaderX_Materials_LitMaterial {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.NatureMaterial");
+        return klass;
+    }
+    Il2CppObject* get_ScaleFade() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ScaleFade", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ScaleFade(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ScaleFade", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_NatureRendererControlsDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NatureRendererControlsDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_NatureRendererControlsDistance(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NatureRendererControlsDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::NatureMaterial_ColorCorrectionMode get_ColorCorrection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ColorCorrection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::NatureMaterial_ColorCorrectionMode>(this);
+    }
+    void set_ColorCorrection(::pha::game::NatureMaterial_ColorCorrectionMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ColorCorrection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_HSL() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HSL", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_HSL(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HSL", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_HSLVariation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HSLVariation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_HSLVariation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HSLVariation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_TintVariation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TintVariation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_TintVariation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TintVariation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_ColorVariationSpread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ColorVariationSpread", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_ColorVariationSpread(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ColorVariationSpread", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_VertexNormalStrength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VertexNormalStrength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_VertexNormalStrength(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_VertexNormalStrength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_SecondaryMaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecondaryMaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_SecondaryMaps(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SecondaryMaps", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SecondaryAlbedoMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecondaryAlbedoMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SecondaryAlbedoMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SecondaryAlbedoMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_SecondaryGlossiness() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecondaryGlossiness", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_SecondaryGlossiness(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SecondaryGlossiness", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SecondaryGlossRemap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecondaryGlossRemap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SecondaryGlossRemap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SecondaryGlossRemap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_SecondaryMetallic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecondaryMetallic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_SecondaryMetallic(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SecondaryMetallic", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SecondaryMetallicGlossMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecondaryMetallicGlossMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SecondaryMetallicGlossMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SecondaryMetallicGlossMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SecondaryNormalMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecondaryNormalMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SecondaryNormalMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SecondaryNormalMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_SecondaryNormalMapScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecondaryNormalMapScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_SecondaryNormalMapScale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SecondaryNormalMapScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SecondaryOcclusionMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecondaryOcclusionMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SecondaryOcclusionMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SecondaryOcclusionMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SecondaryOcclusionRemap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecondaryOcclusionRemap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SecondaryOcclusionRemap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SecondaryOcclusionRemap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SecondaryPackedMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SecondaryPackedMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SecondaryPackedMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SecondaryPackedMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_BakedMeshData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BakedMeshData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_BakedMeshData(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BakedMeshData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_ObjectHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_ObjectHeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ObjectHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_ObjectRadius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectRadius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_ObjectRadius(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ObjectRadius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_WindEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WindEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_WindEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_WindEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::NatureMaterial_WindMode get_Wind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Wind", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::NatureMaterial_WindMode>(this);
+    }
+    void set_Wind(::pha::game::NatureMaterial_WindMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Wind", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_WindVariation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WindVariation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_WindVariation(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_WindVariation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_WindStrength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WindStrength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_WindStrength(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_WindStrength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_TurbulenceStrength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TurbulenceStrength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_TurbulenceStrength(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TurbulenceStrength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_RecalculateWindNormals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RecalculateWindNormals", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_RecalculateWindNormals(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RecalculateWindNormals", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_WindFade() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WindFade", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_WindFade(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_WindFade", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_TrunkBendFactor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TrunkBendFactor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_TrunkBendFactor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TrunkBendFactor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_Interaction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Interaction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_Interaction(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Interaction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_InteractionDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InteractionDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_InteractionDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InteractionDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_InteractionStrength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InteractionStrength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_InteractionStrength(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InteractionStrength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_InteractionPushDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InteractionPushDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_InteractionPushDown(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InteractionPushDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Translucency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Translucency", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Translucency(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Translucency", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::NatureMaterial_BlendMode get_TranslucencyBlendMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TranslucencyBlendMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::NatureMaterial_BlendMode>(this);
+    }
+    void set_TranslucencyBlendMode(::pha::game::NatureMaterial_BlendMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TranslucencyBlendMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_TranslucencyStrength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TranslucencyStrength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_TranslucencyStrength(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TranslucencyStrength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_TranslucencyDistortion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TranslucencyDistortion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_TranslucencyDistortion(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TranslucencyDistortion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_TranslucencyScattering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TranslucencyScattering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_TranslucencyScattering(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TranslucencyScattering", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_TranslucencyColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TranslucencyColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_TranslucencyColor(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TranslucencyColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_TranslucencyAmbient() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TranslucencyAmbient", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_TranslucencyAmbient(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TranslucencyAmbient", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ThicknessMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ThicknessMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ThicknessMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ThicknessMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ThicknessRemap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ThicknessRemap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ThicknessRemap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ThicknessRemap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_DiffusionProfile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DiffusionProfile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DiffusionProfile(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DiffusionProfile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_DiffusionProfileHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DiffusionProfileHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_DiffusionProfileHash(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DiffusionProfileHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Overlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Overlay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Overlay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Overlay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SampleAlphaOverlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SampleAlphaOverlay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SampleAlphaOverlay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SampleAlphaOverlay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SampleColorOverlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SampleColorOverlay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SampleColorOverlay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SampleColorOverlay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_PerspectiveCorrection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PerspectiveCorrection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_PerspectiveCorrection(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PerspectiveCorrection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::NatureMaterial_LightingQuality get_Lighting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Lighting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::NatureMaterial_LightingQuality>(this);
+    }
+    void set_Lighting(::pha::game::NatureMaterial_LightingQuality a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Lighting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Validate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ValidateMeshData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateMeshData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateColorCorrection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateColorCorrection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateWind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateWind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateInteraction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateInteraction", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateOverlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateOverlay", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateTranslucency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateTranslucency", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateLightingQuality() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateLightingQuality", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateSecondaryMaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateSecondaryMaps", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ConvertGUIDToVector4(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertGUIDToVector4", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ConvertVector4ToGUID(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertVector4ToGUID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static float Asfloat(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Asfloat", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float Asfloat(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Asfloat", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static int32_t Asint(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Asint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static uint32_t Asuint(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Asuint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t GetDiffusionProfileHash(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDiffusionProfileHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_NatureMaterial) == 0x18, "sizeof(VisualDesignCafe_Nature_NatureMaterial)");
+
 
 }  // namespace pha::game

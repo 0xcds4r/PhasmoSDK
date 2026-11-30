@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,109 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Btls_MonoBtlsKey;
+struct MonoBtlsPkcs12_BoringPkcs12Handle;
 
-struct alignas(8) Mono_Btls_MonoBtlsPkcs12 : ::pha::game::Mono_Btls_MonoBtlsObject {
-    ::pha::game::Mono_Btls_MonoBtlsKey* privateKey;  // 0x20
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsPkcs12 : ::pha::game::Mono_Btls_MonoBtlsObject {
+    Il2CppObject* privateKey;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsPkcs12");
+        return klass;
+    }
+    ::pha::game::MonoBtlsPkcs12_BoringPkcs12Handle* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoBtlsPkcs12_BoringPkcs12Handle*>(this);
+    }
+    static void mono_btls_pkcs12_free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_pkcs12_free", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* mono_btls_pkcs12_new() {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_pkcs12_new", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t mono_btls_pkcs12_get_count(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_pkcs12_get_count", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* mono_btls_pkcs12_get_cert(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_pkcs12_get_cert", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t mono_btls_pkcs12_import(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_pkcs12_import", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t mono_btls_pkcs12_has_private_key(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_pkcs12_has_private_key", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* mono_btls_pkcs12_get_private_key(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_pkcs12_get_private_key", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetCertificate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCertificate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Import(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Import", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_HasPrivateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasPrivateKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetPrivateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrivateKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_MonoBtlsPkcs12) == 0x28, "sizeof(Mono_Btls_MonoBtlsPkcs12)");
+static_assert(offsetof(Mono_Btls_MonoBtlsPkcs12, privateKey) == 0x20, "Mono_Btls_MonoBtlsPkcs12.privateKey");
 
 }  // namespace pha::game

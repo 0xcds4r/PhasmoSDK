@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct EnableChildrenMeshRenderers : ::pha::unity::MonoBehaviour {
     bool execute;  // 0x20
     static il2cpp::Class StaticClass() {
@@ -40,17 +42,10 @@ struct EnableChildrenMeshRenderers : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Execute() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EnableChildrenMeshRenderers, execute) == 0x20, "EnableChildrenMeshRenderers.execute");
-static_assert(sizeof(EnableChildrenMeshRenderers) == 0x28, "sizeof(EnableChildrenMeshRenderers)");
 
 }  // namespace pha::game

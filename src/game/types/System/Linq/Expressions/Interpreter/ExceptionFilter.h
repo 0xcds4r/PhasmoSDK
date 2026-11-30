@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_Interpreter_ExceptionFilter : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_ExceptionFilter : ::pha::il2cpp::Il2CppObject {
     int32_t LabelIndex;  // 0x10
     int32_t StartIndex;  // 0x14
     int32_t EndIndex;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.ExceptionFilter");
+        return klass;
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_ExceptionFilter) == 0x20, "sizeof(System_Linq_Expressions_Interpreter_ExceptionFilter)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_ExceptionFilter, LabelIndex) == 0x10, "System_Linq_Expressions_Interpreter_ExceptionFilter.LabelIndex");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_ExceptionFilter, StartIndex) == 0x14, "System_Linq_Expressions_Interpreter_ExceptionFilter.StartIndex");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_ExceptionFilter, EndIndex) == 0x18, "System_Linq_Expressions_Interpreter_ExceptionFilter.EndIndex");
 
 }  // namespace pha::game

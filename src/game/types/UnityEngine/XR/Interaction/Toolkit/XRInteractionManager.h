@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,90 +28,903 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_FocusEnterEventArgs_;
-struct System_Action_FocusExitEventArgs_;
-struct System_Action_InteractableRegisteredEventArgs_;
-struct System_Action_InteractableUnregisteredEventArgs_;
-struct System_Action_InteractionGroupRegisteredEventArgs_;
-struct System_Action_InteractionGroupUnregisteredEventArgs_;
-struct System_Action_InteractorRegisteredEventArgs_;
-struct System_Action_InteractorUnregisteredEventArgs_;
-struct System_Collections_Generic_Dictionary_Collider__IXRInteractable_;
-struct System_Collections_Generic_Dictionary_Collider__XRInteractableSnapVolume_;
-struct System_Collections_Generic_Dictionary_IXRSelectInteractable__List_IXRTargetPriorityInteractor__;
-struct System_Collections_Generic_HashSet_IXRInteractable_;
-struct System_Collections_Generic_HashSet_IXRInteractionGroup_;
-struct System_Collections_Generic_HashSet_IXRInteractor_;
-struct System_Collections_Generic_List_IXRHoverInteractable_;
-struct System_Collections_Generic_List_IXRInteractable_;
-struct System_Collections_Generic_List_IXRInteractionGroup_;
-struct System_Collections_Generic_List_IXRInteractor_;
-struct System_Collections_Generic_List_IXRSelectInteractable_;
-struct System_Collections_Generic_List_Object_;
-struct System_Collections_Generic_List_XRBaseInteractable_;
-struct UnityEngine_XR_Interaction_Toolkit_IXRFocusInteractable;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_ExposedRegistrationList_IXRHoverFilter_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_ExposedRegistrationList_IXRSelectFilter_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_FocusEnterEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_FocusExitEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_HoverEnterEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_HoverExitEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_InteractableRegisteredEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_InteractableUnregisteredEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_InteractionGroupRegisteredEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_InteractionGroupUnregisteredEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_InteractorRegisteredEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_InteractorUnregisteredEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_SelectEnterEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_SelectExitEventArgs_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_RegistrationList_IXRInteractable_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_RegistrationList_IXRInteractionGroup_;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_RegistrationList_IXRInteractor_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRInteractionManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Action_InteractionGroupRegisteredEventArgs_* interactionGroupRegistered;  // 0x20
-    ::pha::game::System_Action_InteractionGroupUnregisteredEventArgs_* interactionGroupUnregistered;  // 0x28
-    ::pha::game::System_Action_InteractorRegisteredEventArgs_* interactorRegistered;  // 0x30
-    ::pha::game::System_Action_InteractorUnregisteredEventArgs_* interactorUnregistered;  // 0x38
-    ::pha::game::System_Action_InteractableRegisteredEventArgs_* interactableRegistered;  // 0x40
-    ::pha::game::System_Action_InteractableUnregisteredEventArgs_* interactableUnregistered;  // 0x48
-    ::pha::game::System_Action_FocusEnterEventArgs_* focusGained;  // 0x50
-    ::pha::game::System_Action_FocusExitEventArgs_* focusLost;  // 0x58
-    ::pha::game::System_Collections_Generic_List_Object_* m_StartingHoverFilters;  // 0x60
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_ExposedRegistrationList_IXRHoverFilter_* m_HoverFilters;  // 0x68
-    ::pha::game::System_Collections_Generic_List_Object_* m_StartingSelectFilters;  // 0x70
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_ExposedRegistrationList_IXRSelectFilter_* m_SelectFilters;  // 0x78
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRFocusInteractable* _lastFocused_k__BackingField;  // 0x80
-    ::pha::game::System_Collections_Generic_Dictionary_Collider__IXRInteractable_* m_ColliderToInteractableMap;  // 0x88
-    ::pha::game::System_Collections_Generic_Dictionary_Collider__XRInteractableSnapVolume_* m_ColliderToSnapVolumes;  // 0x90
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_RegistrationList_IXRInteractor_* m_Interactors;  // 0x98
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_RegistrationList_IXRInteractionGroup_* m_InteractionGroups;  // 0xa0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_RegistrationList_IXRInteractable_* m_Interactables;  // 0xa8
-    ::pha::game::System_Collections_Generic_List_IXRHoverInteractable_* m_CurrentHovered;  // 0xb0
-    ::pha::game::System_Collections_Generic_List_IXRSelectInteractable_* m_CurrentSelected;  // 0xb8
-    ::pha::game::System_Collections_Generic_Dictionary_IXRSelectInteractable__List_IXRTargetPriorityInteractor__* m_HighestPriorityTargetMap;  // 0xc0
-    ::pha::game::System_Collections_Generic_List_IXRInteractable_* m_ValidTargets;  // 0xc8
-    ::pha::game::System_Collections_Generic_HashSet_IXRInteractable_* m_UnorderedValidTargets;  // 0xd0
-    ::pha::game::System_Collections_Generic_HashSet_IXRInteractor_* m_InteractorsInGroup;  // 0xd8
-    ::pha::game::System_Collections_Generic_HashSet_IXRInteractionGroup_* m_GroupsInGroup;  // 0xe0
-    ::pha::game::System_Collections_Generic_List_XRBaseInteractable_* m_DeprecatedValidTargets;  // 0xe8
-    ::pha::game::System_Collections_Generic_List_IXRInteractionGroup_* m_ScratchInteractionGroups;  // 0xf0
-    ::pha::game::System_Collections_Generic_List_IXRInteractor_* m_ScratchInteractors;  // 0xf8
-    ::pha::game::System_Collections_Generic_List_IXRInteractable_* m_ScratchInteractables;  // 0x100
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_FocusEnterEventArgs_* m_FocusEnterEventArgs;  // 0x108
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_FocusExitEventArgs_* m_FocusExitEventArgs;  // 0x110
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_SelectEnterEventArgs_* m_SelectEnterEventArgs;  // 0x118
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_SelectExitEventArgs_* m_SelectExitEventArgs;  // 0x120
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_HoverEnterEventArgs_* m_HoverEnterEventArgs;  // 0x128
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_HoverExitEventArgs_* m_HoverExitEventArgs;  // 0x130
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_InteractionGroupRegisteredEventArgs_* m_InteractionGroupRegisteredEventArgs;  // 0x138
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_InteractionGroupUnregisteredEventArgs_* m_InteractionGroupUnregisteredEventArgs;  // 0x140
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_InteractorRegisteredEventArgs_* m_InteractorRegisteredEventArgs;  // 0x148
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_InteractorUnregisteredEventArgs_* m_InteractorUnregisteredEventArgs;  // 0x150
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_InteractableRegisteredEventArgs_* m_InteractableRegisteredEventArgs;  // 0x158
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_InteractableUnregisteredEventArgs_* m_InteractableUnregisteredEventArgs;  // 0x160
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_XRInteractionManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* interactionGroupRegistered;  // 0x20
+    Il2CppObject* interactionGroupUnregistered;  // 0x28
+    Il2CppObject* interactorRegistered;  // 0x30
+    Il2CppObject* interactorUnregistered;  // 0x38
+    Il2CppObject* interactableRegistered;  // 0x40
+    Il2CppObject* interactableUnregistered;  // 0x48
+    Il2CppObject* snapVolumeRegistered;  // 0x50
+    Il2CppObject* snapVolumeUnregistered;  // 0x58
+    Il2CppObject* focusGained;  // 0x60
+    Il2CppObject* focusLost;  // 0x68
+    Il2CppObject* interactablesReordered;  // 0x70
+    Il2CppObject* m_StartingHoverFilters;  // 0x78
+    Il2CppObject* m_HoverFilters;  // 0x80
+    Il2CppObject* m_StartingSelectFilters;  // 0x88
+    Il2CppObject* m_SelectFilters;  // 0x90
+    uint8_t _pad_0x98[0x9];
+    bool m_DestroySelf;  // 0xa1
+    bool m_Destroyed;  // 0xa2
+    uint8_t _pad_0xa3[0x5];
+    Il2CppObject* m_ColliderToInteractableMap;  // 0xa8
+    Il2CppObject* m_ColliderToSnapVolumes;  // 0xb0
+    Il2CppObject* m_Interactors;  // 0xb8
+    Il2CppObject* m_InteractionGroups;  // 0xc0
+    Il2CppObject* m_Interactables;  // 0xc8
+    Il2CppObject* m_SnapVolumes;  // 0xd0
+    Il2CppObject* m_InteractorRelationships;  // 0xd8
+    Il2CppObject* m_InteractableRelationships;  // 0xe0
+    Il2CppObject* m_CurrentHovered;  // 0xe8
+    Il2CppObject* m_CurrentSelected;  // 0xf0
+    Il2CppObject* m_HighestPriorityTargetMap;  // 0xf8
+    Il2CppObject* m_ValidTargets;  // 0x100
+    Il2CppObject* m_UnorderedValidTargets;  // 0x108
+    Il2CppObject* m_InteractorsInGroup;  // 0x110
+    Il2CppObject* m_GroupsInGroup;  // 0x118
+    Il2CppObject* m_ScratchInteractionGroups;  // 0x120
+    Il2CppObject* m_ScratchInteractors;  // 0x128
+    Il2CppObject* m_RecentlyUnregisteredInteractors;  // 0x130
+    Il2CppObject* m_RecentlyUnregisteredInteractables;  // 0x138
+    bool m_NeedsInteractableSort;  // 0x140
+    uint8_t _pad_0x141[0x7];
+    Il2CppObject* m_FocusEnterEventArgs;  // 0x148
+    Il2CppObject* m_FocusExitEventArgs;  // 0x150
+    Il2CppObject* m_SelectEnterEventArgs;  // 0x158
+    Il2CppObject* m_SelectExitEventArgs;  // 0x160
+    Il2CppObject* m_HoverEnterEventArgs;  // 0x168
+    Il2CppObject* m_HoverExitEventArgs;  // 0x170
+    Il2CppObject* m_InteractionGroupRegisteredEventArgs;  // 0x178
+    Il2CppObject* m_InteractionGroupUnregisteredEventArgs;  // 0x180
+    Il2CppObject* m_InteractorRegisteredEventArgs;  // 0x188
+    Il2CppObject* m_InteractorUnregisteredEventArgs;  // 0x190
+    Il2CppObject* m_InteractableRegisteredEventArgs;  // 0x198
+    Il2CppObject* m_InteractableUnregisteredEventArgs;  // 0x1a0
+    Il2CppObject* m_SnapVolumeRegisteredEventArgs;  // 0x1a8
+    Il2CppObject* m_SnapVolumeUnregisteredEventArgs;  // 0x1b0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.XRInteractionManager");
+        return klass;
+    }
+    static void UnregisterFromWaitList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterFromWaitList", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void add_interactionGroupRegistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_interactionGroupRegistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_interactionGroupRegistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_interactionGroupRegistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_interactionGroupUnregistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_interactionGroupUnregistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_interactionGroupUnregistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_interactionGroupUnregistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_interactorRegistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_interactorRegistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_interactorRegistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_interactorRegistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_interactorUnregistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_interactorUnregistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_interactorUnregistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_interactorUnregistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_interactableRegistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_interactableRegistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_interactableRegistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_interactableRegistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_interactableUnregistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_interactableUnregistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_interactableUnregistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_interactableUnregistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_snapVolumeRegistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_snapVolumeRegistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_snapVolumeRegistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_snapVolumeRegistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_snapVolumeUnregistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_snapVolumeUnregistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_snapVolumeUnregistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_snapVolumeUnregistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_focusGained(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_focusGained", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_focusGained(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_focusGained", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_focusLost(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_focusLost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_focusLost(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_focusLost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_interactablesReordered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_interactablesReordered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_interactablesReordered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_interactablesReordered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void add_activeInteractionManagersChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_activeInteractionManagersChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_activeInteractionManagersChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_activeInteractionManagersChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_startingHoverFilters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startingHoverFilters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_startingHoverFilters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startingHoverFilters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_hoverFilters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hoverFilters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_startingSelectFilters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startingSelectFilters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_startingSelectFilters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startingSelectFilters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectFilters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectFilters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lastFocused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastFocused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lastFocused(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lastFocused", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_logInteractionPreventedWarnings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_logInteractionPreventedWarnings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_logInteractionPreventedWarnings(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_logInteractionPreventedWarnings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool get_hasWaitlistItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasWaitlistItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_activeInteractionManagers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeInteractionManagers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBeforeRender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeRender", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PreprocessInteractors(::pha::game::XRInteractionUpdateOrder_UpdatePhase a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessInteractors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessInteractors(::pha::game::XRInteractionUpdateOrder_UpdatePhase a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessInteractors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessInteractables(::pha::game::XRInteractionUpdateOrder_UpdatePhase a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessInteractables", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessInteractionStrength(::pha::game::XRInteractionUpdateOrder_UpdatePhase a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessInteractionStrength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CanHover(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanHover", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsHoverPossible(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHoverPossible", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool CanSelect(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanSelect", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsSelectPossible(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSelectPossible", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool CanFocus(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanFocus", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsFocusPossible(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFocusPossible", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void RegisterInteractionGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterInteractionGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterInteractionGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterInteractionGroup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetInteractionGroups(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInteractionGroups", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetInteractionGroup(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInteractionGroup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void RegisterSnapVolume(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterSnapVolume", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterSnapVolume(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterSnapVolume", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool RegisterInheritedParentRelationship(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterInheritedParentRelationship", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool UnregisterInheritedParentRelationship(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterInheritedParentRelationship", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void GetParentRelationships(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentRelationships", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void GetRegisteredInteractionGroups(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRegisteredInteractionGroups", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetRegisteredSnapVolumes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRegisteredSnapVolumes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryGetInteractableForCollider(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInteractableForCollider", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryGetInteractableForCollider(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInteractableForCollider", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool IsColliderRegisteredToInteractable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsColliderRegisteredToInteractable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsColliderRegisteredSnapVolume(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsColliderRegisteredSnapVolume", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsHighestPriorityTarget(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHighestPriorityTarget", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsHandSelecting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHandSelecting", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static int32_t RemoveAllUnregistered(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAllUnregistered", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    void ClearInteractionGroupFocus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearInteractionGroupFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CancelInteractorFocus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelInteractorFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CancelInteractableFocus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelInteractableFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearInteractorSelection(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearInteractorSelection", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CancelInteractableSelection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CancelInteractableSelection", {"UnityEngine.XR.Interaction.Toolkit.IXRSelectInteractable"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CancelInteractableHover(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CancelInteractableHover", {"UnityEngine.XR.Interaction.Toolkit.IXRHoverInteractable"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FocusEnter(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FocusEnter", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FocusEnterUnconditionally(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FocusEnterUnconditionally", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FocusExit(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FocusExit", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FocusCancel(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FocusCancel", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SelectEnterUnconditionally(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectEnterUnconditionally", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void HoverEnterUnconditionally(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoverEnterUnconditionally", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FocusEnter(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FocusEnter", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void FocusExit(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FocusExit", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool ResolveExistingFocus(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveExistingFocus", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool ResolveExistingSelect(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveExistingSelect", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool HasInteractionLayerOverlap(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasInteractionLayerOverlap", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool ProcessHoverFilters(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessHoverFilters", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool ProcessSelectFilters(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessSelectFilters", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void ExitInteractableSelection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExitInteractableSelection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExitInteractableFocus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExitInteractableFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearPriorityForSelectionMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearPriorityForSelectionMap", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ValidateRegistered(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateRegistered", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    static bool ValidateIsFocusPossible(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateIsFocusPossible", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    bool ValidateIsSelectPossible(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateIsSelectPossible", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool ValidateIsHoverPossible(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateIsHoverPossible", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void WarnMultipleActiveAndEnabledManagers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WarnMultipleActiveAndEnabledManagers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterWaitlistItems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterWaitlistItems", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FlushRegistration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushRegistration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterInheritedParentRelationships(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterInheritedParentRelationships", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UnregisterInheritedParentRelationships(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterInheritedParentRelationships", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PruneRelationships() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PruneRelationships", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SortInteractableProcessing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortInteractableProcessing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ResetStaticsOnLoad() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetStaticsOnLoad", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppObject* TryGetInteractableForCollider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInteractableForCollider", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetInteractableForCollider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInteractableForCollider", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void GetColliderToInteractableMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColliderToInteractableMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ForceSelect(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceSelect", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ClearInteractorSelection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearInteractorSelection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager) == 0x168, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, interactionGroupRegistered) == 0x20, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.interactionGroupRegistered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, interactionGroupUnregistered) == 0x28, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.interactionGroupUnregistered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, interactorRegistered) == 0x30, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.interactorRegistered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, interactorUnregistered) == 0x38, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.interactorUnregistered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, interactableRegistered) == 0x40, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.interactableRegistered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, interactableUnregistered) == 0x48, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.interactableUnregistered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, snapVolumeRegistered) == 0x50, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.snapVolumeRegistered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, snapVolumeUnregistered) == 0x58, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.snapVolumeUnregistered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, focusGained) == 0x60, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.focusGained");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, focusLost) == 0x68, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.focusLost");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, interactablesReordered) == 0x70, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.interactablesReordered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_StartingHoverFilters) == 0x78, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_StartingHoverFilters");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_HoverFilters) == 0x80, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_HoverFilters");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_StartingSelectFilters) == 0x88, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_StartingSelectFilters");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_SelectFilters) == 0x90, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_SelectFilters");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_DestroySelf) == 0xa1, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_DestroySelf");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_Destroyed) == 0xa2, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_Destroyed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_ColliderToInteractableMap) == 0xa8, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_ColliderToInteractableMap");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_ColliderToSnapVolumes) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_ColliderToSnapVolumes");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_Interactors) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_Interactors");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_InteractionGroups) == 0xc0, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_InteractionGroups");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_Interactables) == 0xc8, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_Interactables");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_SnapVolumes) == 0xd0, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_SnapVolumes");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_InteractorRelationships) == 0xd8, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_InteractorRelationships");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_InteractableRelationships) == 0xe0, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_InteractableRelationships");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_CurrentHovered) == 0xe8, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_CurrentHovered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_CurrentSelected) == 0xf0, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_CurrentSelected");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_HighestPriorityTargetMap) == 0xf8, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_HighestPriorityTargetMap");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_ValidTargets) == 0x100, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_ValidTargets");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_UnorderedValidTargets) == 0x108, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_UnorderedValidTargets");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_InteractorsInGroup) == 0x110, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_InteractorsInGroup");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_GroupsInGroup) == 0x118, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_GroupsInGroup");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_ScratchInteractionGroups) == 0x120, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_ScratchInteractionGroups");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_ScratchInteractors) == 0x128, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_ScratchInteractors");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_RecentlyUnregisteredInteractors) == 0x130, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_RecentlyUnregisteredInteractors");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_RecentlyUnregisteredInteractables) == 0x138, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_RecentlyUnregisteredInteractables");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_NeedsInteractableSort) == 0x140, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_NeedsInteractableSort");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_FocusEnterEventArgs) == 0x148, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_FocusEnterEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_FocusExitEventArgs) == 0x150, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_FocusExitEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_SelectEnterEventArgs) == 0x158, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_SelectEnterEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_SelectExitEventArgs) == 0x160, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_SelectExitEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_HoverEnterEventArgs) == 0x168, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_HoverEnterEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_HoverExitEventArgs) == 0x170, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_HoverExitEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_InteractionGroupRegisteredEventArgs) == 0x178, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_InteractionGroupRegisteredEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_InteractionGroupUnregisteredEventArgs) == 0x180, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_InteractionGroupUnregisteredEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_InteractorRegisteredEventArgs) == 0x188, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_InteractorRegisteredEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_InteractorUnregisteredEventArgs) == 0x190, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_InteractorUnregisteredEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_InteractableRegisteredEventArgs) == 0x198, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_InteractableRegisteredEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_InteractableUnregisteredEventArgs) == 0x1a0, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_InteractableUnregisteredEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_SnapVolumeRegisteredEventArgs) == 0x1a8, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_SnapVolumeRegisteredEventArgs");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionManager, m_SnapVolumeUnregisteredEventArgs) == 0x1b0, "UnityEngine_XR_Interaction_Toolkit_XRInteractionManager.m_SnapVolumeUnregisteredEventArgs");
 
 }  // namespace pha::game

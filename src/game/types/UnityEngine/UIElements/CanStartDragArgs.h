@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IEnumerable_int_;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_CanStartDragArgs : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_VisualElement* draggedElement;  // 0x10
-    int32_t id;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Collections_Generic_IEnumerable_int_* selectedIds;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_CanStartDragArgs {
+    Il2CppObject* draggedElement;  // 0x0
+    int32_t id;  // 0x8
+    uint8_t _pad_0xc[0x4];
+    Il2CppObject* selectedIds;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.CanStartDragArgs");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_CanStartDragArgs) == 0x28, "sizeof(UnityEngine_UIElements_CanStartDragArgs)");
+static_assert(offsetof(UnityEngine_UIElements_CanStartDragArgs, draggedElement) == 0x0, "UnityEngine_UIElements_CanStartDragArgs.draggedElement");
+static_assert(offsetof(UnityEngine_UIElements_CanStartDragArgs, id) == 0x8, "UnityEngine_UIElements_CanStartDragArgs.id");
+static_assert(offsetof(UnityEngine_UIElements_CanStartDragArgs, selectedIds) == 0x10, "UnityEngine_UIElements_CanStartDragArgs.selectedIds");
 
 }  // namespace pha::game

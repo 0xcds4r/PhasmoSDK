@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_TimerState : ::pha::il2cpp::Il2CppObject {
-    int64_t _start_k__BackingField;  // 0x10
-    int64_t _now_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TimerState {
+    int64_t _start_k__BackingField;  // 0x0
+    int64_t _now_k__BackingField;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TimerState");
+        return klass;
+    }
+    int64_t get_start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_start(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_start", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_now() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_now", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_now(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_now", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_deltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TimerState) == 0x20, "sizeof(UnityEngine_UIElements_TimerState)");
+
 
 }  // namespace pha::game

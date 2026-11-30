@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TextCore_LowLevel_LigatureSubstitutionRecord : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint32_t>* m_ComponentGlyphIDs;  // 0x10
-    uint32_t m_LigatureGlyphID;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_LowLevel_LigatureSubstitutionRecord {
+    uint32_t m_ComponentGlyphIDs;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    uint32_t m_LigatureGlyphID;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.LowLevel.LigatureSubstitutionRecord");
+        return klass;
+    }
+    uint32_t get_componentGlyphIDs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_componentGlyphIDs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_componentGlyphIDs(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_componentGlyphIDs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_ligatureGlyphID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ligatureGlyphID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_ligatureGlyphID(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ligatureGlyphID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_LowLevel_LigatureSubstitutionRecord) == 0x20, "sizeof(UnityEngine_TextCore_LowLevel_LigatureSubstitutionRecord)");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_LigatureSubstitutionRecord, m_ComponentGlyphIDs) == 0x0, "UnityEngine_TextCore_LowLevel_LigatureSubstitutionRecord.m_ComponentGlyphIDs");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_LigatureSubstitutionRecord, m_LigatureGlyphID) == 0x8, "UnityEngine_TextCore_LowLevel_LigatureSubstitutionRecord.m_LigatureGlyphID");
 
 }  // namespace pha::game

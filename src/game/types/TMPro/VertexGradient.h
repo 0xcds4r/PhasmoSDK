@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct TMPro_VertexGradient {
-    ::pha::unity::Color topLeft;  // 0x0
-    ::pha::unity::Color topRight;  // 0x10
-    ::pha::unity::Color bottomLeft;  // 0x20
-    ::pha::unity::Color bottomRight;  // 0x30
+    Il2CppObject* topLeft;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* topRight;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* bottomLeft;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* bottomRight;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.VertexGradient");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_VertexGradient) == 0x40, "sizeof(TMPro_VertexGradient)");
+static_assert(offsetof(TMPro_VertexGradient, topLeft) == 0x0, "TMPro_VertexGradient.topLeft");
+static_assert(offsetof(TMPro_VertexGradient, topRight) == 0x10, "TMPro_VertexGradient.topRight");
+static_assert(offsetof(TMPro_VertexGradient, bottomLeft) == 0x20, "TMPro_VertexGradient.bottomLeft");
+static_assert(offsetof(TMPro_VertexGradient, bottomRight) == 0x30, "TMPro_VertexGradient.bottomRight");
 
 }  // namespace pha::game

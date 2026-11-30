@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Windows_Speech_PhraseRecognizer_PhraseRecognizedDelegate;
+struct PhraseRecognizer_PhraseRecognizedDelegate;
 
-struct alignas(8) UnityEngine_Windows_Speech_PhraseRecognizer : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Recognizer;  // 0x10
-    ::pha::game::UnityEngine_Windows_Speech_PhraseRecognizer_PhraseRecognizedDelegate* OnPhraseRecognized;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Windows_Speech_PhraseRecognizer : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Recognizer;  // 0x10
+    ::pha::game::PhraseRecognizer_PhraseRecognizedDelegate* OnPhraseRecognized;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Windows.Speech.PhraseRecognizer");
+        return klass;
+    }
+    static Il2CppObject* CreateFromKeywords(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFromKeywords", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void Start_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Stop_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop_Internal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Destroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Destroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DestroyThreaded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyThreaded", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void add_OnPhraseRecognized(::pha::game::PhraseRecognizer_PhraseRecognizedDelegate* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnPhraseRecognized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnPhraseRecognized(::pha::game::PhraseRecognizer_PhraseRecognizedDelegate* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnPhraseRecognized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InvokePhraseRecognizedEvent(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int64_t a4, int64_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokePhraseRecognizedEvent", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* MarshalSemanticMeaning(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarshalSemanticMeaning", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Windows_Speech_PhraseRecognizer) == 0x20, "sizeof(UnityEngine_Windows_Speech_PhraseRecognizer)");
+static_assert(offsetof(UnityEngine_Windows_Speech_PhraseRecognizer, m_Recognizer) == 0x10, "UnityEngine_Windows_Speech_PhraseRecognizer.m_Recognizer");
+static_assert(offsetof(UnityEngine_Windows_Speech_PhraseRecognizer, OnPhraseRecognized) == 0x18, "UnityEngine_Windows_Speech_PhraseRecognizer.OnPhraseRecognized");
 
 }  // namespace pha::game

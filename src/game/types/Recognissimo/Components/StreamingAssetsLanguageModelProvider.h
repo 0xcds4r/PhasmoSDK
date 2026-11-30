@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Recognissimo_Utils_StreamingAssetsProvider_IStreamingAssetsProvider;
-struct System_Collections_Generic_List_StreamingAssetsLanguageModel_;
-
-struct alignas(8) Recognissimo_Components_StreamingAssetsLanguageModelProvider : ::pha::game::Recognissimo_LanguageModelProvider {
-    int32_t language;  // 0x58
-    uint8_t _pad_0x5c[0x4];
-    ::pha::game::System_Collections_Generic_List_StreamingAssetsLanguageModel_* languageModels;  // 0x60
-    ::pha::game::Recognissimo_Utils_StreamingAssetsProvider_IStreamingAssetsProvider* _streamingAssetsProvider;  // 0x68
+#pragma pack(push, 1)
+struct Recognissimo_Components_StreamingAssetsLanguageModelProvider : ::pha::game::Recognissimo_LanguageModelProvider {
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.Components.StreamingAssetsLanguageModelProvider");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_Components_StreamingAssetsLanguageModelProvider) == 0x70, "sizeof(Recognissimo_Components_StreamingAssetsLanguageModelProvider)");
+static_assert(offsetof(Recognissimo_Components_StreamingAssetsLanguageModelProvider, field_58) == 0x58, "Recognissimo_Components_StreamingAssetsLanguageModelProvider.field_58");
+static_assert(offsetof(Recognissimo_Components_StreamingAssetsLanguageModelProvider, field_60) == 0x60, "Recognissimo_Components_StreamingAssetsLanguageModelProvider.field_60");
+static_assert(offsetof(Recognissimo_Components_StreamingAssetsLanguageModelProvider, field_68) == 0x68, "Recognissimo_Components_StreamingAssetsLanguageModelProvider.field_68");
 
 }  // namespace pha::game

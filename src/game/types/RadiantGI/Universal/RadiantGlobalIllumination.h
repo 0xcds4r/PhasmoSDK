@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,79 +30,183 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RadiantGI_Universal_RadiantGlobalIllumination_CompareFunctionParameter;
-struct RadiantGI_Universal_RadiantGlobalIllumination_DebugViewParameter;
-struct UnityEngine_Rendering_BoolParameter;
-struct UnityEngine_Rendering_ClampedFloatParameter;
-struct UnityEngine_Rendering_ClampedIntParameter;
-struct UnityEngine_Rendering_ColorParameter;
-struct UnityEngine_Rendering_FloatParameter;
-struct UnityEngine_Rendering_IntParameter;
-struct UnityEngine_Rendering_Vector3Parameter;
+struct RadiantGlobalIllumination_BlurQualityParameter;
+struct RadiantGlobalIllumination_CompareFunctionParameter;
+struct RadiantGlobalIllumination_DebugViewParameter;
+struct RadiantGlobalIllumination_DepthPrecisionParameter;
 
-struct alignas(8) RadiantGI_Universal_RadiantGlobalIllumination : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_FloatParameter* indirectIntensity;  // 0x38
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* indirectDistanceAttenuation;  // 0x40
-    ::pha::game::UnityEngine_Rendering_FloatParameter* indirectMaxSourceBrightness;  // 0x48
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* normalMapInfluence;  // 0x50
-    ::pha::game::UnityEngine_Rendering_BoolParameter* rayBounce;  // 0x58
-    ::pha::game::UnityEngine_Rendering_FloatParameter* lumaInfluence;  // 0x60
-    ::pha::game::UnityEngine_Rendering_FloatParameter* nearFieldObscurance;  // 0x68
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* nearFieldObscuranceSpread;  // 0x70
-    ::pha::game::UnityEngine_Rendering_FloatParameter* nearFieldObscuranceMaxCameraDistance;  // 0x78
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* nearFieldObscuranceOccluderDistance;  // 0x80
-    ::pha::game::UnityEngine_Rendering_ColorParameter* nearFieldObscuranceTintColor;  // 0x88
-    ::pha::game::UnityEngine_Rendering_BoolParameter* virtualEmitters;  // 0x90
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* organicLight;  // 0x98
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* organicLightThreshold;  // 0xa0
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* organicLightSpread;  // 0xa8
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* organicLightNormalsInfluence;  // 0xb0
-    ::pha::game::UnityEngine_Rendering_ColorParameter* organicLightTintColor;  // 0xb8
-    ::pha::game::UnityEngine_Rendering_Vector3Parameter* organicLightAnimationSpeed;  // 0xc0
-    ::pha::game::UnityEngine_Rendering_BoolParameter* organicLightDistanceScaling;  // 0xc8
-    ::pha::game::UnityEngine_Rendering_ClampedIntParameter* rayCount;  // 0xd0
-    ::pha::game::UnityEngine_Rendering_FloatParameter* rayMaxLength;  // 0xd8
-    ::pha::game::UnityEngine_Rendering_IntParameter* rayMaxSamples;  // 0xe0
-    ::pha::game::UnityEngine_Rendering_FloatParameter* rayJitter;  // 0xe8
-    ::pha::game::UnityEngine_Rendering_FloatParameter* thickness;  // 0xf0
-    ::pha::game::UnityEngine_Rendering_BoolParameter* rayBinarySearch;  // 0xf8
-    ::pha::game::UnityEngine_Rendering_BoolParameter* fallbackReuseRays;  // 0x100
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* rayReuse;  // 0x108
-    ::pha::game::UnityEngine_Rendering_BoolParameter* fallbackReflectionProbes;  // 0x110
-    ::pha::game::UnityEngine_Rendering_FloatParameter* probesIntensity;  // 0x118
-    ::pha::game::UnityEngine_Rendering_BoolParameter* fallbackReflectiveShadowMap;  // 0x120
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* reflectiveShadowMapIntensity;  // 0x128
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* downsampling;  // 0x130
-    ::pha::game::UnityEngine_Rendering_ClampedIntParameter* raytracerAccuracy;  // 0x138
-    ::pha::game::UnityEngine_Rendering_ClampedIntParameter* smoothing;  // 0x140
-    ::pha::game::UnityEngine_Rendering_BoolParameter* temporalReprojection;  // 0x148
-    ::pha::game::UnityEngine_Rendering_FloatParameter* temporalResponseSpeed;  // 0x150
-    ::pha::game::UnityEngine_Rendering_FloatParameter* temporalCameraTranslationResponse;  // 0x158
-    ::pha::game::UnityEngine_Rendering_FloatParameter* temporalDepthRejection;  // 0x160
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* temporalChromaThreshold;  // 0x168
-    ::pha::game::UnityEngine_Rendering_BoolParameter* showInEditMode;  // 0x170
-    ::pha::game::UnityEngine_Rendering_BoolParameter* showInSceneView;  // 0x178
-    ::pha::game::UnityEngine_Rendering_FloatParameter* brightnessThreshold;  // 0x180
-    ::pha::game::UnityEngine_Rendering_FloatParameter* brightnessMax;  // 0x188
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* specularContribution;  // 0x190
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* sourceBrightness;  // 0x198
-    ::pha::game::UnityEngine_Rendering_FloatParameter* giWeight;  // 0x1a0
-    ::pha::game::UnityEngine_Rendering_FloatParameter* nearCameraAttenuation;  // 0x1a8
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* saturation;  // 0x1b0
-    ::pha::game::UnityEngine_Rendering_BoolParameter* limitToVolumeBounds;  // 0x1b8
-    ::pha::game::UnityEngine_Rendering_BoolParameter* stencilCheck;  // 0x1c0
-    ::pha::game::UnityEngine_Rendering_IntParameter* stencilValue;  // 0x1c8
-    ::pha::game::RadiantGI_Universal_RadiantGlobalIllumination_CompareFunctionParameter* stencilCompareFunction;  // 0x1d0
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* aoInfluence;  // 0x1d8
-    ::pha::game::RadiantGI_Universal_RadiantGlobalIllumination_DebugViewParameter* debugView;  // 0x1e0
-    ::pha::game::UnityEngine_Rendering_FloatParameter* debugDepthMultiplier;  // 0x1e8
-    ::pha::game::UnityEngine_Rendering_BoolParameter* compareMode;  // 0x1f0
-    ::pha::game::UnityEngine_Rendering_BoolParameter* compareSameSide;  // 0x1f8
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* comparePanning;  // 0x200
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* compareLineAngle;  // 0x208
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* compareLineWidth;  // 0x210
+#pragma pack(push, 1)
+struct RadiantGI_Universal_RadiantGlobalIllumination : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* indirectIntensity;  // 0x38
+    Il2CppObject* indirectDistanceAttenuation;  // 0x40
+    Il2CppObject* indirectMaxSourceBrightness;  // 0x48
+    Il2CppObject* normalMapInfluence;  // 0x50
+    Il2CppObject* rayBounce;  // 0x58
+    Il2CppObject* nearFieldObscurance;  // 0x60
+    Il2CppObject* nearFieldObscuranceSpread;  // 0x68
+    Il2CppObject* nearFieldObscuranceMaxCameraDistance;  // 0x70
+    Il2CppObject* nearFieldObscuranceOccluderDistance;  // 0x78
+    Il2CppObject* nearFieldObscuranceTintColor;  // 0x80
+    Il2CppObject* virtualEmitters;  // 0x88
+    Il2CppObject* organicLight;  // 0x90
+    Il2CppObject* organicLightThreshold;  // 0x98
+    Il2CppObject* organicLightSpread;  // 0xa0
+    Il2CppObject* organicLightNormalsInfluence;  // 0xa8
+    Il2CppObject* organicLightTintColor;  // 0xb0
+    Il2CppObject* organicLightAnimationSpeed;  // 0xb8
+    Il2CppObject* organicLightDistanceScaling;  // 0xc0
+    Il2CppObject* unityAmbientLighting;  // 0xc8
+    Il2CppObject* ambientStripPrePass;  // 0xd0
+    Il2CppObject* rayCount;  // 0xd8
+    Il2CppObject* rayMaxLength;  // 0xe0
+    Il2CppObject* rayMaxSamples;  // 0xe8
+    Il2CppObject* rayJitter;  // 0xf0
+    Il2CppObject* thickness;  // 0xf8
+    Il2CppObject* fallbackReuseRays;  // 0x100
+    Il2CppObject* rayReuse;  // 0x108
+    Il2CppObject* fallbackReflectionProbes;  // 0x110
+    Il2CppObject* probesIntensity;  // 0x118
+    Il2CppObject* fallbackReflectiveShadowMap;  // 0x120
+    Il2CppObject* reflectiveShadowMapIntensity;  // 0x128
+    Il2CppObject* fallbackDefaultAmbient;  // 0x130
+    Il2CppObject* blurSpread;  // 0x138
+    ::pha::game::RadiantGlobalIllumination_BlurQualityParameter* blurQuality;  // 0x140
+    Il2CppObject* downsampling;  // 0x148
+    Il2CppObject* highQualityFiltering;  // 0x150
+    Il2CppObject* raytracerAccuracy;  // 0x158
+    ::pha::game::RadiantGlobalIllumination_DepthPrecisionParameter* depthPrecision;  // 0x160
+    Il2CppObject* temporalFilter;  // 0x168
+    Il2CppObject* temporalStabilization;  // 0x170
+    Il2CppObject* temporalResponseSpeed;  // 0x178
+    Il2CppObject* darkThreshold;  // 0x180
+    Il2CppObject* darkThresholdMultiplier;  // 0x188
+    Il2CppObject* showInEditMode;  // 0x190
+    Il2CppObject* showInSceneView;  // 0x198
+    Il2CppObject* brightnessThreshold;  // 0x1a0
+    Il2CppObject* brightnessMax;  // 0x1a8
+    Il2CppObject* sourceBrightness;  // 0x1b0
+    Il2CppObject* giWeight;  // 0x1b8
+    Il2CppObject* fallbackAmbient;  // 0x1c0
+    Il2CppObject* nearCameraAttenuation;  // 0x1c8
+    Il2CppObject* saturation;  // 0x1d0
+    Il2CppObject* limitToVolumeBounds;  // 0x1d8
+    Il2CppObject* stencilCheck;  // 0x1e0
+    Il2CppObject* stencilValue;  // 0x1e8
+    ::pha::game::RadiantGlobalIllumination_CompareFunctionParameter* stencilCompareFunction;  // 0x1f0
+    Il2CppObject* aoInfluence;  // 0x1f8
+    Il2CppObject* occlusionIntensity;  // 0x200
+    ::pha::game::RadiantGlobalIllumination_DebugViewParameter* debugView;  // 0x208
+    Il2CppObject* debugDepthMultiplier;  // 0x210
+    Il2CppObject* debugMotionVectorMultiplier;  // 0x218
+    Il2CppObject* compareMode;  // 0x220
+    Il2CppObject* compareSameSide;  // 0x228
+    Il2CppObject* comparePanning;  // 0x230
+    Il2CppObject* compareLineAngle;  // 0x238
+    Il2CppObject* compareLineWidth;  // 0x240
+    Il2CppObject* transparencySupport;  // 0x248
+    Il2CppObject* transparentLayerMask;  // 0x250
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RadiantGI.Universal.RadiantGlobalIllumination");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RadiantGI_Universal_RadiantGlobalIllumination) == 0x218, "sizeof(RadiantGI_Universal_RadiantGlobalIllumination)");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, indirectIntensity) == 0x38, "RadiantGI_Universal_RadiantGlobalIllumination.indirectIntensity");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, indirectDistanceAttenuation) == 0x40, "RadiantGI_Universal_RadiantGlobalIllumination.indirectDistanceAttenuation");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, indirectMaxSourceBrightness) == 0x48, "RadiantGI_Universal_RadiantGlobalIllumination.indirectMaxSourceBrightness");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, normalMapInfluence) == 0x50, "RadiantGI_Universal_RadiantGlobalIllumination.normalMapInfluence");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, rayBounce) == 0x58, "RadiantGI_Universal_RadiantGlobalIllumination.rayBounce");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, nearFieldObscurance) == 0x60, "RadiantGI_Universal_RadiantGlobalIllumination.nearFieldObscurance");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, nearFieldObscuranceSpread) == 0x68, "RadiantGI_Universal_RadiantGlobalIllumination.nearFieldObscuranceSpread");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, nearFieldObscuranceMaxCameraDistance) == 0x70, "RadiantGI_Universal_RadiantGlobalIllumination.nearFieldObscuranceMaxCameraDistance");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, nearFieldObscuranceOccluderDistance) == 0x78, "RadiantGI_Universal_RadiantGlobalIllumination.nearFieldObscuranceOccluderDistance");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, nearFieldObscuranceTintColor) == 0x80, "RadiantGI_Universal_RadiantGlobalIllumination.nearFieldObscuranceTintColor");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, virtualEmitters) == 0x88, "RadiantGI_Universal_RadiantGlobalIllumination.virtualEmitters");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, organicLight) == 0x90, "RadiantGI_Universal_RadiantGlobalIllumination.organicLight");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, organicLightThreshold) == 0x98, "RadiantGI_Universal_RadiantGlobalIllumination.organicLightThreshold");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, organicLightSpread) == 0xa0, "RadiantGI_Universal_RadiantGlobalIllumination.organicLightSpread");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, organicLightNormalsInfluence) == 0xa8, "RadiantGI_Universal_RadiantGlobalIllumination.organicLightNormalsInfluence");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, organicLightTintColor) == 0xb0, "RadiantGI_Universal_RadiantGlobalIllumination.organicLightTintColor");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, organicLightAnimationSpeed) == 0xb8, "RadiantGI_Universal_RadiantGlobalIllumination.organicLightAnimationSpeed");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, organicLightDistanceScaling) == 0xc0, "RadiantGI_Universal_RadiantGlobalIllumination.organicLightDistanceScaling");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, unityAmbientLighting) == 0xc8, "RadiantGI_Universal_RadiantGlobalIllumination.unityAmbientLighting");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, ambientStripPrePass) == 0xd0, "RadiantGI_Universal_RadiantGlobalIllumination.ambientStripPrePass");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, rayCount) == 0xd8, "RadiantGI_Universal_RadiantGlobalIllumination.rayCount");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, rayMaxLength) == 0xe0, "RadiantGI_Universal_RadiantGlobalIllumination.rayMaxLength");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, rayMaxSamples) == 0xe8, "RadiantGI_Universal_RadiantGlobalIllumination.rayMaxSamples");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, rayJitter) == 0xf0, "RadiantGI_Universal_RadiantGlobalIllumination.rayJitter");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, thickness) == 0xf8, "RadiantGI_Universal_RadiantGlobalIllumination.thickness");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, fallbackReuseRays) == 0x100, "RadiantGI_Universal_RadiantGlobalIllumination.fallbackReuseRays");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, rayReuse) == 0x108, "RadiantGI_Universal_RadiantGlobalIllumination.rayReuse");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, fallbackReflectionProbes) == 0x110, "RadiantGI_Universal_RadiantGlobalIllumination.fallbackReflectionProbes");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, probesIntensity) == 0x118, "RadiantGI_Universal_RadiantGlobalIllumination.probesIntensity");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, fallbackReflectiveShadowMap) == 0x120, "RadiantGI_Universal_RadiantGlobalIllumination.fallbackReflectiveShadowMap");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, reflectiveShadowMapIntensity) == 0x128, "RadiantGI_Universal_RadiantGlobalIllumination.reflectiveShadowMapIntensity");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, fallbackDefaultAmbient) == 0x130, "RadiantGI_Universal_RadiantGlobalIllumination.fallbackDefaultAmbient");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, blurSpread) == 0x138, "RadiantGI_Universal_RadiantGlobalIllumination.blurSpread");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, blurQuality) == 0x140, "RadiantGI_Universal_RadiantGlobalIllumination.blurQuality");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, downsampling) == 0x148, "RadiantGI_Universal_RadiantGlobalIllumination.downsampling");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, highQualityFiltering) == 0x150, "RadiantGI_Universal_RadiantGlobalIllumination.highQualityFiltering");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, raytracerAccuracy) == 0x158, "RadiantGI_Universal_RadiantGlobalIllumination.raytracerAccuracy");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, depthPrecision) == 0x160, "RadiantGI_Universal_RadiantGlobalIllumination.depthPrecision");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, temporalFilter) == 0x168, "RadiantGI_Universal_RadiantGlobalIllumination.temporalFilter");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, temporalStabilization) == 0x170, "RadiantGI_Universal_RadiantGlobalIllumination.temporalStabilization");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, temporalResponseSpeed) == 0x178, "RadiantGI_Universal_RadiantGlobalIllumination.temporalResponseSpeed");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, darkThreshold) == 0x180, "RadiantGI_Universal_RadiantGlobalIllumination.darkThreshold");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, darkThresholdMultiplier) == 0x188, "RadiantGI_Universal_RadiantGlobalIllumination.darkThresholdMultiplier");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, showInEditMode) == 0x190, "RadiantGI_Universal_RadiantGlobalIllumination.showInEditMode");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, showInSceneView) == 0x198, "RadiantGI_Universal_RadiantGlobalIllumination.showInSceneView");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, brightnessThreshold) == 0x1a0, "RadiantGI_Universal_RadiantGlobalIllumination.brightnessThreshold");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, brightnessMax) == 0x1a8, "RadiantGI_Universal_RadiantGlobalIllumination.brightnessMax");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, sourceBrightness) == 0x1b0, "RadiantGI_Universal_RadiantGlobalIllumination.sourceBrightness");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, giWeight) == 0x1b8, "RadiantGI_Universal_RadiantGlobalIllumination.giWeight");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, fallbackAmbient) == 0x1c0, "RadiantGI_Universal_RadiantGlobalIllumination.fallbackAmbient");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, nearCameraAttenuation) == 0x1c8, "RadiantGI_Universal_RadiantGlobalIllumination.nearCameraAttenuation");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, saturation) == 0x1d0, "RadiantGI_Universal_RadiantGlobalIllumination.saturation");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, limitToVolumeBounds) == 0x1d8, "RadiantGI_Universal_RadiantGlobalIllumination.limitToVolumeBounds");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, stencilCheck) == 0x1e0, "RadiantGI_Universal_RadiantGlobalIllumination.stencilCheck");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, stencilValue) == 0x1e8, "RadiantGI_Universal_RadiantGlobalIllumination.stencilValue");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, stencilCompareFunction) == 0x1f0, "RadiantGI_Universal_RadiantGlobalIllumination.stencilCompareFunction");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, aoInfluence) == 0x1f8, "RadiantGI_Universal_RadiantGlobalIllumination.aoInfluence");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, occlusionIntensity) == 0x200, "RadiantGI_Universal_RadiantGlobalIllumination.occlusionIntensity");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, debugView) == 0x208, "RadiantGI_Universal_RadiantGlobalIllumination.debugView");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, debugDepthMultiplier) == 0x210, "RadiantGI_Universal_RadiantGlobalIllumination.debugDepthMultiplier");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, debugMotionVectorMultiplier) == 0x218, "RadiantGI_Universal_RadiantGlobalIllumination.debugMotionVectorMultiplier");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, compareMode) == 0x220, "RadiantGI_Universal_RadiantGlobalIllumination.compareMode");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, compareSameSide) == 0x228, "RadiantGI_Universal_RadiantGlobalIllumination.compareSameSide");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, comparePanning) == 0x230, "RadiantGI_Universal_RadiantGlobalIllumination.comparePanning");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, compareLineAngle) == 0x238, "RadiantGI_Universal_RadiantGlobalIllumination.compareLineAngle");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, compareLineWidth) == 0x240, "RadiantGI_Universal_RadiantGlobalIllumination.compareLineWidth");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, transparencySupport) == 0x248, "RadiantGI_Universal_RadiantGlobalIllumination.transparencySupport");
+static_assert(offsetof(RadiantGI_Universal_RadiantGlobalIllumination, transparentLayerMask) == 0x250, "RadiantGI_Universal_RadiantGlobalIllumination.transparentLayerMask");
 
 }  // namespace pha::game

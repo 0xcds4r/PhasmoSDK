@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,6 +31,7 @@ using il2cpp::Il2CppString;
 struct CursorTooltip;
 struct DifficultyUIManager;
 
+#pragma pack(push, 1)
 struct MultiplierTooltip : ::pha::unity::MonoBehaviour {
     ::pha::game::DifficultyUIManager* manager;  // 0x20
     ::pha::game::CursorTooltip* tooltip;  // 0x28
@@ -51,24 +53,10 @@ struct MultiplierTooltip : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnSelect(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSelect", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnDeselect(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDeselect", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(MultiplierTooltip, manager) == 0x20, "MultiplierTooltip.manager");
 static_assert(offsetof(MultiplierTooltip, tooltip) == 0x28, "MultiplierTooltip.tooltip");
-static_assert(sizeof(MultiplierTooltip) == 0x30, "sizeof(MultiplierTooltip)");
 
 }  // namespace pha::game

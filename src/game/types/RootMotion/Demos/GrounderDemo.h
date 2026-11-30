@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_Demos_GrounderDemo : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::unity::GameObject*>* characters;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_Demos_GrounderDemo : ::pha::unity::MonoBehaviour {
+    Il2CppObject* characters;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.GrounderDemo");
+        return klass;
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Activate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Activate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_GrounderDemo) == 0x28, "sizeof(RootMotion_Demos_GrounderDemo)");
+static_assert(offsetof(RootMotion_Demos_GrounderDemo, characters) == 0x20, "RootMotion_Demos_GrounderDemo.characters");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_MethodInfo;
-struct System_Type;
-
-struct alignas(8) System_Reflection_MonoEventInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Type* declaring_type;  // 0x10
-    ::pha::game::System_Type* reflected_type;  // 0x18
-    ::pha::il2cpp::Il2CppString* name;  // 0x20
-    ::pha::game::System_Reflection_MethodInfo* add_method;  // 0x28
-    ::pha::game::System_Reflection_MethodInfo* remove_method;  // 0x30
-    ::pha::game::System_Reflection_MethodInfo* raise_method;  // 0x38
-    int32_t attrs;  // 0x40
-    uint8_t _pad_0x44[0x4];
-    Il2CppArray<::pha::game::System_Reflection_MethodInfo*>* other_methods;  // 0x48
+#pragma pack(push, 1)
+struct System_Reflection_MonoEventInfo {
+    Il2CppObject* declaring_type;  // 0x0
+    Il2CppObject* reflected_type;  // 0x8
+    Il2CppString* name;  // 0x10
+    Il2CppObject* add_method;  // 0x18
+    Il2CppObject* remove_method;  // 0x20
+    Il2CppObject* raise_method;  // 0x28
+    Il2CppObject* attrs;  // 0x30
+    Il2CppObject* other_methods;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.MonoEventInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_MonoEventInfo) == 0x50, "sizeof(System_Reflection_MonoEventInfo)");
+static_assert(offsetof(System_Reflection_MonoEventInfo, declaring_type) == 0x0, "System_Reflection_MonoEventInfo.declaring_type");
+static_assert(offsetof(System_Reflection_MonoEventInfo, reflected_type) == 0x8, "System_Reflection_MonoEventInfo.reflected_type");
+static_assert(offsetof(System_Reflection_MonoEventInfo, name) == 0x10, "System_Reflection_MonoEventInfo.name");
+static_assert(offsetof(System_Reflection_MonoEventInfo, add_method) == 0x18, "System_Reflection_MonoEventInfo.add_method");
+static_assert(offsetof(System_Reflection_MonoEventInfo, remove_method) == 0x20, "System_Reflection_MonoEventInfo.remove_method");
+static_assert(offsetof(System_Reflection_MonoEventInfo, raise_method) == 0x28, "System_Reflection_MonoEventInfo.raise_method");
+static_assert(offsetof(System_Reflection_MonoEventInfo, attrs) == 0x30, "System_Reflection_MonoEventInfo.attrs");
+static_assert(offsetof(System_Reflection_MonoEventInfo, other_methods) == 0x38, "System_Reflection_MonoEventInfo.other_methods");
 
 }  // namespace pha::game

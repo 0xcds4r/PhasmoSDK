@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-
-struct alignas(8) RootMotion_BakerMuscle : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_AnimationCurve* curve;  // 0x10
+#pragma pack(push, 1)
+struct RootMotion_BakerMuscle : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* curve;  // 0x10
     int32_t muscleIndex;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* propertyName;  // 0x20
+    Il2CppString* propertyName;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.BakerMuscle");
+        return klass;
+    }
+    Il2CppString* MuscleNameToPropertyName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MuscleNameToPropertyName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void MultiplyLength(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MultiplyLength", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetCurves(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurves", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetKeyframe(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKeyframe", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetLoopFrame(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLoopFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_BakerMuscle) == 0x28, "sizeof(RootMotion_BakerMuscle)");
+static_assert(offsetof(RootMotion_BakerMuscle, curve) == 0x10, "RootMotion_BakerMuscle.curve");
+static_assert(offsetof(RootMotion_BakerMuscle, muscleIndex) == 0x18, "RootMotion_BakerMuscle.muscleIndex");
+static_assert(offsetof(RootMotion_BakerMuscle, propertyName) == 0x20, "RootMotion_BakerMuscle.propertyName");
 
 }  // namespace pha::game

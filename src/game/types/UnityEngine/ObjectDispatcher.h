@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,172 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ObjectDispatcher : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_ObjectDispatcher : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    Il2CppObject* m_DispatchAllocator;  // 0x18
+    Il2CppObject* m_TypeDispatchData;  // 0x20
+    uint8_t _pad_0x28[0x20];
+    Il2CppObject* m_TransformDispatchData;  // 0x48
+    uint8_t _pad_0x50[0x58];
+    Il2CppObject* m_TransformedComponents;  // 0xa8
+    Il2CppObject* m_TypeDataCallback;  // 0xb0
+    Il2CppObject* m_TransformDataCallback;  // 0xb8
+    Il2CppObject* m_TransformComponentCallback;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ObjectDispatcher");
+        return klass;
+    }
+    bool get_valid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ValidateSystemHandleAndThrow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateSystemHandleAndThrow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateTypeAndThrow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateTypeAndThrow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ValidateComponentTypeAndThrow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateComponentTypeAndThrow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DispatchCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DispatchCallback", {"UnityEngine.Component"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DispatchTypeChangesAndClear(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DispatchTypeChangesAndClear", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void DispatchTransformChangesAndClear(Il2CppObject* a0, ::pha::game::ObjectDispatcher_TransformTrackingType a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DispatchTransformChangesAndClear", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetTypeChangesAndClear(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeChangesAndClear", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetTransformChangesAndClear(Il2CppObject* a0, ::pha::game::ObjectDispatcher_TransformTrackingType a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTransformChangesAndClear", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void EnableTypeTracking(::pha::game::ObjectDispatcher_TypeTrackingFlags a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableTypeTracking", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EnableTransformTracking(::pha::game::ObjectDispatcher_TransformTrackingType a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableTransformTracking", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* CreateDispatchSystemHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDispatchSystemHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void DestroyDispatchSystemHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyDispatchSystemHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void EnableTypeTracking(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::ObjectDispatcher_TypeTrackingFlags a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableTypeTracking", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void EnableTransformTracking(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::ObjectDispatcher_TransformTrackingType a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableTransformTracking", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void DispatchTypeChangesAndClear(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, bool a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DispatchTypeChangesAndClear", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void DispatchTransformDataChangesAndClear(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::ObjectDispatcher_TransformTrackingType a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DispatchTransformDataChangesAndClear", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ObjectDispatcher) == 0x18, "sizeof(UnityEngine_ObjectDispatcher)");
+static_assert(offsetof(UnityEngine_ObjectDispatcher, m_Ptr) == 0x10, "UnityEngine_ObjectDispatcher.m_Ptr");
+static_assert(offsetof(UnityEngine_ObjectDispatcher, m_DispatchAllocator) == 0x18, "UnityEngine_ObjectDispatcher.m_DispatchAllocator");
+static_assert(offsetof(UnityEngine_ObjectDispatcher, m_TypeDispatchData) == 0x20, "UnityEngine_ObjectDispatcher.m_TypeDispatchData");
+static_assert(offsetof(UnityEngine_ObjectDispatcher, m_TransformDispatchData) == 0x48, "UnityEngine_ObjectDispatcher.m_TransformDispatchData");
+static_assert(offsetof(UnityEngine_ObjectDispatcher, m_TransformedComponents) == 0xa8, "UnityEngine_ObjectDispatcher.m_TransformedComponents");
+static_assert(offsetof(UnityEngine_ObjectDispatcher, m_TypeDataCallback) == 0xb0, "UnityEngine_ObjectDispatcher.m_TypeDataCallback");
+static_assert(offsetof(UnityEngine_ObjectDispatcher, m_TransformDataCallback) == 0xb8, "UnityEngine_ObjectDispatcher.m_TransformDataCallback");
+static_assert(offsetof(UnityEngine_ObjectDispatcher, m_TransformComponentCallback) == 0xc0, "UnityEngine_ObjectDispatcher.m_TransformComponentCallback");
 
 }  // namespace pha::game

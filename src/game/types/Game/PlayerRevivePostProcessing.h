@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,14 +29,27 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Player;
-struct UnityEngine_Rendering_Volume;
 
+#pragma pack(push, 1)
 struct PlayerRevivePostProcessing : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Rendering_Volume* postProcessingVolume;  // 0x20
-    ::pha::unity::AudioSource* source;  // 0x28
+    Il2CppObject* postProcessingVolume;  // 0x20
+    float postExposureValue;  // 0x28
+    Il2CppObject* colorFilterValue;  // 0x2c
+    uint8_t _pad_0x34[0x8];
+    float deathPostExposureValue;  // 0x3c
+    Il2CppObject* deathColorFilterValue;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* field_50;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerRevivePostProcessing");
         return klass;
+    }
+    void SetRevivePostProcessing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRevivePostProcessing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void StartTween(::pha::game::Player* a0, float a1, float a2, float a3) {
         static const il2cpp::Method method = StaticClass().GetMethod("StartTween", 4);
@@ -44,10 +58,21 @@ struct PlayerRevivePostProcessing : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1, a2, a3);
     }
+    void SetDeathPostProcessing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDeathPostProcessing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayerRevivePostProcessing, postProcessingVolume) == 0x20, "PlayerRevivePostProcessing.postProcessingVolume");
-static_assert(offsetof(PlayerRevivePostProcessing, source) == 0x28, "PlayerRevivePostProcessing.source");
-static_assert(sizeof(PlayerRevivePostProcessing) == 0x30, "sizeof(PlayerRevivePostProcessing)");
+static_assert(offsetof(PlayerRevivePostProcessing, postExposureValue) == 0x28, "PlayerRevivePostProcessing.postExposureValue");
+static_assert(offsetof(PlayerRevivePostProcessing, colorFilterValue) == 0x2c, "PlayerRevivePostProcessing.colorFilterValue");
+static_assert(offsetof(PlayerRevivePostProcessing, deathPostExposureValue) == 0x3c, "PlayerRevivePostProcessing.deathPostExposureValue");
+static_assert(offsetof(PlayerRevivePostProcessing, deathColorFilterValue) == 0x40, "PlayerRevivePostProcessing.deathColorFilterValue");
+static_assert(offsetof(PlayerRevivePostProcessing, field_50) == 0x50, "PlayerRevivePostProcessing.field_50");
 
 }  // namespace pha::game

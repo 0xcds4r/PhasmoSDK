@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputActionReference;
-
+#pragma pack(push, 1)
 struct VRVoice : ::pha::game::PlayerVoice {
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* OnLocalPushToTalkPressedAction;  // 0x90
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* OnLocalPushToTalkReleasedAction;  // 0x98
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* OnLocalPushToTalkPressedAction;  // 0x90
+    Il2CppObject* OnLocalPushToTalkReleasedAction;  // 0x98
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRVoice");
         return klass;
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
@@ -52,24 +46,18 @@ struct VRVoice : ::pha::game::PlayerVoice {
         }
         method.Invoke<void>(this);
     }
-    void OnLocalPushToTalkPressed(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLocalPushToTalkPressed", 1);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
-    }
-    void OnLocalPushToTalkReleased(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLocalPushToTalkReleased", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
+static_assert(offsetof(VRVoice, field_88) == 0x88, "VRVoice.field_88");
 static_assert(offsetof(VRVoice, OnLocalPushToTalkPressedAction) == 0x90, "VRVoice.OnLocalPushToTalkPressedAction");
 static_assert(offsetof(VRVoice, OnLocalPushToTalkReleasedAction) == 0x98, "VRVoice.OnLocalPushToTalkReleasedAction");
-static_assert(sizeof(VRVoice) == 0xa0, "sizeof(VRVoice)");
 
 }  // namespace pha::game

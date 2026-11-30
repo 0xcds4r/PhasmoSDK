@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_Emit_ILGenerator;
-
-struct alignas(8) System_Reflection_Emit_LocalBuilder : ::pha::game::System_Reflection_LocalVariableInfo {
-    ::pha::il2cpp::Il2CppString* name;  // 0x20
-    ::pha::game::System_Reflection_Emit_ILGenerator* ilgen;  // 0x28
+#pragma pack(push, 1)
+struct System_Reflection_Emit_LocalBuilder : ::pha::game::System_Reflection_LocalVariableInfo {
+    Il2CppString* name;  // 0x20
+    Il2CppObject* ilgen;  // 0x28
     int32_t startOffset;  // 0x30
     int32_t endOffset;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.Emit.LocalBuilder");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_Emit_LocalBuilder) == 0x38, "sizeof(System_Reflection_Emit_LocalBuilder)");
+static_assert(offsetof(System_Reflection_Emit_LocalBuilder, name) == 0x20, "System_Reflection_Emit_LocalBuilder.name");
+static_assert(offsetof(System_Reflection_Emit_LocalBuilder, ilgen) == 0x28, "System_Reflection_Emit_LocalBuilder.ilgen");
+static_assert(offsetof(System_Reflection_Emit_LocalBuilder, startOffset) == 0x30, "System_Reflection_Emit_LocalBuilder.startOffset");
+static_assert(offsetof(System_Reflection_Emit_LocalBuilder, endOffset) == 0x34, "System_Reflection_Emit_LocalBuilder.endOffset");
 
 }  // namespace pha::game

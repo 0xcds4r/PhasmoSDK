@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,38 +31,28 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct LevelRoom;
-struct Photon_Realtime_Player;
+struct Player;
 struct SoundController_FloorMixer;
-struct System_Collections_Generic_List_AudioGroupOverride_;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Audio_AudioMixerGroup;
-struct UnityEngine_Audio_AudioMixerSnapshot;
 
+#pragma pack(push, 1)
 struct SoundController : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::System_Collections_Generic_List_AudioGroupOverride_* audioGroupOverrides;  // 0x28
-    ::pha::unity::AudioSource* doorAudioSource;  // 0x30
-    ::pha::game::UnityEngine_Audio_AudioMixerGroup* exteriorGroup;  // 0x38
-    ::pha::game::UnityEngine_Audio_AudioMixerGroup* TruckGroup;  // 0x40
-    ::pha::game::UnityEngine_Audio_AudioMixerGroup* radioGroup;  // 0x48
-    ::pha::game::UnityEngine_Audio_AudioMixerSnapshot* exteriorSnapshot;  // 0x50
-    ::pha::game::UnityEngine_Audio_AudioMixerSnapshot* truckSnapshot;  // 0x58
-    Il2CppArray<::pha::game::SoundController_FloorMixer*>* floorMixers;  // 0x60
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* genericImpactClips;  // 0x68
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* bulbSmashClips;  // 0x70
-    bool isOutsideMap;  // 0x78
+    Il2CppObject* audioGroupOverrides;  // 0x28
+    Il2CppObject* doorAudioSource;  // 0x30
+    Il2CppObject* exteriorGroup;  // 0x38
+    Il2CppObject* TruckGroup;  // 0x40
+    Il2CppObject* radioGroup;  // 0x48
+    Il2CppObject* exteriorSnapshot;  // 0x50
+    Il2CppObject* truckSnapshot;  // 0x58
+    ::pha::game::SoundController_FloorMixer* floorMixers;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* field_88;  // 0x88
+    bool isOutsideMap;  // 0x90
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SoundController");
         return klass;
-    }
-    static ::pha::game::SoundController* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::SoundController*>("instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -77,41 +68,6 @@ struct SoundController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* RestoreVolume(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RestoreVolume", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void PlayDoorKnockingSound(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayDoorKnockingSound", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* GetFloorAudioSnapshot(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFloorAudioSnapshot", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    ::pha::game::LevelRoom_Type GetFloorTypeFromPosition(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFloorTypeFromPosition", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::LevelRoom_Type>(this, a0);
-    }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
@@ -119,8 +75,8 @@ struct SoundController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* GetPlayersAudioGroup(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayersAudioGroup", 1);
+    Il2CppObject* GetAudioGroupFromType(::pha::game::LevelRoom_Type a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAudioGroupFromType", 1);
         if (!method) {
             return {};
         }
@@ -133,8 +89,43 @@ struct SoundController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    Il2CppObject* GetSnapshotFromType(::pha::game::LevelRoom_Type a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSnapshotFromType", 1);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetAudioGroupFromSnapshot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAudioGroupFromSnapshot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void PlayDoorKnockingSound(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayDoorKnockingSound", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetPlayersAudioGroup(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayersAudioGroup", 1);
         if (!method) {
             return {};
         }
@@ -147,29 +138,37 @@ struct SoundController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<Il2CppObject*>(this, a0);
     }
-    Il2CppObject* GetAudioGroupFromType(::pha::game::LevelRoom_Type a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetAudioGroupFromType", 1);
+    Il2CppObject* GetSnapshotFromType(::pha::game::LevelRoom_Type a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSnapshotFromType", 1);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppObject*>(this, a0);
     }
-    Il2CppObject* GetAudioGroupFromSnapshot(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetAudioGroupFromSnapshot", 1);
+    ::pha::game::LevelRoom_Type GetFloorTypeFromPositionNonAlloc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloorTypeFromPositionNonAlloc", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::LevelRoom_Type>(this, a0);
+    }
+    Il2CppObject* GetFloorAudioSnapshot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloorAudioSnapshot", 1);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppObject*>(this, a0);
     }
-    void OnPlayerChangedRoom(Il2CppObject* a0, ::pha::game::LevelRoom* a1, ::pha::game::LevelRoom* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerChangedRoom", 3);
+    ::pha::game::LevelRoom_Type GetFloorTypeFromPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloorTypeFromPosition", 1);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, a0, a1, a2);
+        return method.Invoke<::pha::game::LevelRoom_Type>(this, a0);
     }
-    uint8_t _tail_0x79[0x7];
+    uint8_t _tail_0x91[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SoundController, audioGroupOverrides) == 0x28, "SoundController.audioGroupOverrides");
 static_assert(offsetof(SoundController, doorAudioSource) == 0x30, "SoundController.doorAudioSource");
@@ -179,9 +178,11 @@ static_assert(offsetof(SoundController, radioGroup) == 0x48, "SoundController.ra
 static_assert(offsetof(SoundController, exteriorSnapshot) == 0x50, "SoundController.exteriorSnapshot");
 static_assert(offsetof(SoundController, truckSnapshot) == 0x58, "SoundController.truckSnapshot");
 static_assert(offsetof(SoundController, floorMixers) == 0x60, "SoundController.floorMixers");
-static_assert(offsetof(SoundController, genericImpactClips) == 0x68, "SoundController.genericImpactClips");
-static_assert(offsetof(SoundController, bulbSmashClips) == 0x70, "SoundController.bulbSmashClips");
-static_assert(offsetof(SoundController, isOutsideMap) == 0x78, "SoundController.isOutsideMap");
-static_assert(sizeof(SoundController) == 0x80, "sizeof(SoundController)");
+static_assert(offsetof(SoundController, field_68) == 0x68, "SoundController.field_68");
+static_assert(offsetof(SoundController, field_70) == 0x70, "SoundController.field_70");
+static_assert(offsetof(SoundController, field_78) == 0x78, "SoundController.field_78");
+static_assert(offsetof(SoundController, field_80) == 0x80, "SoundController.field_80");
+static_assert(offsetof(SoundController, field_88) == 0x88, "SoundController.field_88");
+static_assert(offsetof(SoundController, isOutsideMap) == 0x90, "SoundController.isOutsideMap");
 
 }  // namespace pha::game

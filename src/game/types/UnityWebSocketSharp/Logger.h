@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_LogData__string_;
-
-struct alignas(8) UnityWebSocketSharp_Logger : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _file;  // 0x10
-    int32_t _level;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Action_LogData__string_* _output;  // 0x20
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_Logger : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _file;  // 0x10
+    Il2CppObject* _level;  // 0x18
+    Il2CppObject* _output;  // 0x20
     Il2CppObject* _sync;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.Logger");
+        return klass;
+    }
+    static void defaultOutput(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("defaultOutput", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void output(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("output", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void writeToFile(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("writeToFile", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void Debug(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Debug", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Error(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Error", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Fatal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fatal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Trace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Trace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_Logger) == 0x30, "sizeof(UnityWebSocketSharp_Logger)");
+static_assert(offsetof(UnityWebSocketSharp_Logger, _file) == 0x10, "UnityWebSocketSharp_Logger._file");
+static_assert(offsetof(UnityWebSocketSharp_Logger, _level) == 0x18, "UnityWebSocketSharp_Logger._level");
+static_assert(offsetof(UnityWebSocketSharp_Logger, _output) == 0x20, "UnityWebSocketSharp_Logger._output");
+static_assert(offsetof(UnityWebSocketSharp_Logger, _sync) == 0x28, "UnityWebSocketSharp_Logger._sync");
 
 }  // namespace pha::game

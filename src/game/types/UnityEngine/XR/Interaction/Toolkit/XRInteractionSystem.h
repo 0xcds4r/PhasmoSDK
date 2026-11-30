@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,101 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_XRInteractionDataInteractable;
-struct UnityEngine_XR_Interaction_Toolkit_XRInteractionDataInteractor;
-struct UnityEngine_XR_Interaction_Toolkit_XRInteractionManager;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionDataInteractable* m_InteractableData;  // 0x20
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionDataInteractable* m_TeleportInteractableData;  // 0x28
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionDataInteractor* m_InteractorData;  // 0x30
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionManager* m_InteractionManager;  // 0x38
-    ::pha::unity::Vector3 m_PlayerPosition;  // 0x40
-    uint8_t _tail_0x4c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.XRInteractionSystem");
+        return klass;
+    }
+    void UnregisterInteractable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterInteractable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterInteractor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterInteractor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterInteractor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterInteractor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdatePlayerPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTeleportRegistrationDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTeleportRegistrationDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnableTeleportationAreaRegistration(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableTeleportationAreaRegistration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void RegisterInteractable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterInteractable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem) == 0x50, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem, field_20) == 0x20, "UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem.field_20");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem, field_28) == 0x28, "UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem.field_28");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem, field_30) == 0x30, "UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem.field_30");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem, field_38) == 0x38, "UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem.field_38");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem, field_40) == 0x40, "UnityEngine_XR_Interaction_Toolkit_XRInteractionSystem.field_40");
 
 }  // namespace pha::game

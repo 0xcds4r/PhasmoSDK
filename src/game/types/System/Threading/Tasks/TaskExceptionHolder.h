@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_LowLevelListWithIList_ExceptionDispatchInfo_;
-struct System_Runtime_ExceptionServices_ExceptionDispatchInfo;
-struct System_Threading_Tasks_Task;
-
-struct alignas(8) System_Threading_Tasks_TaskExceptionHolder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_Tasks_Task* m_task;  // 0x10
-    ::pha::game::System_Collections_Generic_LowLevelListWithIList_ExceptionDispatchInfo_* m_faultExceptions;  // 0x18
-    ::pha::game::System_Runtime_ExceptionServices_ExceptionDispatchInfo* m_cancellationException;  // 0x20
+#pragma pack(push, 1)
+struct System_Threading_Tasks_TaskExceptionHolder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_task;  // 0x10
+    Il2CppObject* m_faultExceptions;  // 0x18
+    Il2CppObject* m_cancellationException;  // 0x20
     bool m_isHandled;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.TaskExceptionHolder");
+        return klass;
+    }
+    static bool ShouldFailFastOnUnobservedException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldFailFastOnUnobservedException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_ContainsFaultList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContainsFaultList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Add(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetCancellationException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCancellationException", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddFaultException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFaultException", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MarkAsUnhandled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkAsUnhandled", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MarkAsHandled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkAsHandled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateExceptionObject(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateExceptionObject", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetExceptionDispatchInfos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExceptionDispatchInfos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetCancellationExceptionDispatchInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCancellationExceptionDispatchInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_TaskExceptionHolder) == 0x30, "sizeof(System_Threading_Tasks_TaskExceptionHolder)");
+static_assert(offsetof(System_Threading_Tasks_TaskExceptionHolder, m_task) == 0x10, "System_Threading_Tasks_TaskExceptionHolder.m_task");
+static_assert(offsetof(System_Threading_Tasks_TaskExceptionHolder, m_faultExceptions) == 0x18, "System_Threading_Tasks_TaskExceptionHolder.m_faultExceptions");
+static_assert(offsetof(System_Threading_Tasks_TaskExceptionHolder, m_cancellationException) == 0x20, "System_Threading_Tasks_TaskExceptionHolder.m_cancellationException");
+static_assert(offsetof(System_Threading_Tasks_TaskExceptionHolder, m_isHandled) == 0x28, "System_Threading_Tasks_TaskExceptionHolder.m_isHandled");
 
 }  // namespace pha::game

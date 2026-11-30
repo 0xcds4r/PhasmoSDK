@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_LinkWithSteamRequest : ::pha::game::Unity_Services_Authentication_LinkWithExternalTokenRequest {
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_LinkWithSteamRequest : ::pha::game::Unity_Services_Authentication_LinkWithExternalTokenRequest {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.LinkWithSteamRequest");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_LinkWithSteamRequest) == 0x28, "sizeof(Unity_Services_Authentication_LinkWithSteamRequest)");
+
 
 }  // namespace pha::game

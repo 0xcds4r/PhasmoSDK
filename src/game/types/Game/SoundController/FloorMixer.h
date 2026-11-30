@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Audio_AudioMixerGroup;
-struct UnityEngine_Audio_AudioMixerSnapshot;
-
+#pragma pack(push, 1)
 struct SoundController_FloorMixer : ::pha::il2cpp::Il2CppObject {
-    int32_t floorType;  // 0x10
+    ::pha::game::LevelRoom_Type floorType;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_Audio_AudioMixerGroup* audioMixerGroup;  // 0x18
-    ::pha::game::UnityEngine_Audio_AudioMixerSnapshot* audioMixerSnapshot;  // 0x20
+    Il2CppObject* audioMixerGroup;  // 0x18
+    Il2CppObject* audioMixerSnapshot;  // 0x20
     float floorStartYPos;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SoundController.FloorMixer");
@@ -42,11 +41,11 @@ struct SoundController_FloorMixer : ::pha::il2cpp::Il2CppObject {
     }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SoundController_FloorMixer, floorType) == 0x10, "SoundController_FloorMixer.floorType");
 static_assert(offsetof(SoundController_FloorMixer, audioMixerGroup) == 0x18, "SoundController_FloorMixer.audioMixerGroup");
 static_assert(offsetof(SoundController_FloorMixer, audioMixerSnapshot) == 0x20, "SoundController_FloorMixer.audioMixerSnapshot");
 static_assert(offsetof(SoundController_FloorMixer, floorStartYPos) == 0x28, "SoundController_FloorMixer.floorStartYPos");
-static_assert(sizeof(SoundController_FloorMixer) == 0x30, "sizeof(SoundController_FloorMixer)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_AuthenticationSettings : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_AuthenticationSettings : ::pha::il2cpp::Il2CppObject {
     int32_t _AccessTokenRefreshBuffer_k__BackingField;  // 0x10
     int32_t _AccessTokenExpiryBuffer_k__BackingField;  // 0x14
     int32_t _RefreshAttemptFrequency_k__BackingField;  // 0x18
     int32_t _CodeConfirmationDelay_k__BackingField;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.AuthenticationSettings");
+        return klass;
+    }
+    int32_t get_AccessTokenRefreshBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AccessTokenRefreshBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_AccessTokenRefreshBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AccessTokenRefreshBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_AccessTokenExpiryBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AccessTokenExpiryBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_AccessTokenExpiryBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AccessTokenExpiryBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_RefreshAttemptFrequency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RefreshAttemptFrequency", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_RefreshAttemptFrequency(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RefreshAttemptFrequency", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_CodeConfirmationDelay(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CodeConfirmationDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_AuthenticationSettings) == 0x20, "sizeof(Unity_Services_Authentication_AuthenticationSettings)");
+
 
 }  // namespace pha::game

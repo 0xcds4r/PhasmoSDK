@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Cache_RequestCachePolicy : ::pha::il2cpp::Il2CppObject {
-    int32_t m_Level;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct System_Net_Cache_RequestCachePolicy : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Level;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Cache.RequestCachePolicy");
+        return klass;
+    }
+    Il2CppObject* get_Level() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Level", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Cache_RequestCachePolicy) == 0x18, "sizeof(System_Net_Cache_RequestCachePolicy)");
+static_assert(offsetof(System_Net_Cache_RequestCachePolicy, m_Level) == 0x10, "System_Net_Cache_RequestCachePolicy.m_Level");
 
 }  // namespace pha::game

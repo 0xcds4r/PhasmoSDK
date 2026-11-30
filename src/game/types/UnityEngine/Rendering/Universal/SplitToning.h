@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_ClampedFloatParameter;
-struct UnityEngine_Rendering_ColorParameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_SplitToning : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_ColorParameter* shadows;  // 0x38
-    ::pha::game::UnityEngine_Rendering_ColorParameter* highlights;  // 0x40
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* balance;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_SplitToning : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* shadows;  // 0x38
+    Il2CppObject* highlights;  // 0x40
+    Il2CppObject* balance;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.SplitToning");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_SplitToning) == 0x50, "sizeof(UnityEngine_Rendering_Universal_SplitToning)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_SplitToning, shadows) == 0x38, "UnityEngine_Rendering_Universal_SplitToning.shadows");
+static_assert(offsetof(UnityEngine_Rendering_Universal_SplitToning, highlights) == 0x40, "UnityEngine_Rendering_Universal_SplitToning.highlights");
+static_assert(offsetof(UnityEngine_Rendering_Universal_SplitToning, balance) == 0x48, "UnityEngine_Rendering_Universal_SplitToning.balance");
 
 }  // namespace pha::game

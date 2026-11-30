@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,101 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_UxmlTypeRestriction;
-
-struct alignas(8) UnityEngine_UIElements_UxmlAttributeDescription : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _name_k__BackingField;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_ObsoleteNames;  // 0x18
-    ::pha::il2cpp::Il2CppString* _type_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _typeNamespace_k__BackingField;  // 0x28
-    int32_t _use_k__BackingField;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_UIElements_UxmlTypeRestriction* _restriction_k__BackingField;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UxmlAttributeDescription : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppString* m_ObsoleteNames;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UxmlAttributeDescription");
+        return klass;
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_obsoleteNames(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_obsoleteNames", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_type(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_type", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_typeNamespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_typeNamespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_use(::pha::game::UxmlAttributeDescription_Use a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_use", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_restriction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_restriction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryFindValueInAttributeOverrides(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryFindValueInAttributeOverrides", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool TryGetValueFromBagAsString(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetValueFromBagAsString", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryGetAttributeOverrideValueFromBagAsString(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetAttributeOverrideValueFromBagAsString", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool ValidateName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool TryGetValueFromBagAsString(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetValueFromBagAsString", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UxmlAttributeDescription) == 0x40, "sizeof(UnityEngine_UIElements_UxmlAttributeDescription)");
+static_assert(offsetof(UnityEngine_UIElements_UxmlAttributeDescription, m_ObsoleteNames) == 0x18, "UnityEngine_UIElements_UxmlAttributeDescription.m_ObsoleteNames");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rigidbody2D;
-
-struct alignas(8) Photon_Pun_UtilityScripts_MoveByKeys : ::pha::game::Photon_Pun_MonoBehaviourPun {
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_MoveByKeys : ::pha::game::Photon_Pun_MonoBehaviourPun {
     float Speed;  // 0x28
     float JumpForce;  // 0x2c
     float JumpTimeout;  // 0x30
@@ -39,10 +39,35 @@ struct alignas(8) Photon_Pun_UtilityScripts_MoveByKeys : ::pha::game::Photon_Pun
     uint8_t _pad_0x35[0x3];
     float jumpingTime;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::unity::Rigidbody* body;  // 0x40
-    ::pha::game::UnityEngine_Rigidbody2D* body2d;  // 0x48
+    Il2CppObject* body;  // 0x40
+    Il2CppObject* body2d;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.MoveByKeys");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_MoveByKeys) == 0x50, "sizeof(Photon_Pun_UtilityScripts_MoveByKeys)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_MoveByKeys, Speed) == 0x28, "Photon_Pun_UtilityScripts_MoveByKeys.Speed");
+static_assert(offsetof(Photon_Pun_UtilityScripts_MoveByKeys, JumpForce) == 0x2c, "Photon_Pun_UtilityScripts_MoveByKeys.JumpForce");
+static_assert(offsetof(Photon_Pun_UtilityScripts_MoveByKeys, JumpTimeout) == 0x30, "Photon_Pun_UtilityScripts_MoveByKeys.JumpTimeout");
+static_assert(offsetof(Photon_Pun_UtilityScripts_MoveByKeys, isSprite) == 0x34, "Photon_Pun_UtilityScripts_MoveByKeys.isSprite");
+static_assert(offsetof(Photon_Pun_UtilityScripts_MoveByKeys, jumpingTime) == 0x38, "Photon_Pun_UtilityScripts_MoveByKeys.jumpingTime");
+static_assert(offsetof(Photon_Pun_UtilityScripts_MoveByKeys, body) == 0x40, "Photon_Pun_UtilityScripts_MoveByKeys.body");
+static_assert(offsetof(Photon_Pun_UtilityScripts_MoveByKeys, body2d) == 0x48, "Photon_Pun_UtilityScripts_MoveByKeys.body2d");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_PlayerAccounts_BaseJwt : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerAccounts_BaseJwt : ::pha::il2cpp::Il2CppObject {
     int32_t ExpirationTimeUnix;  // 0x10
     int32_t IssuedAtTimeUnix;  // 0x14
     int32_t NotBeforeTimeUnix;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerAccounts.BaseJwt");
+        return klass;
+    }
+    Il2CppObject* get_ExpirationTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExpirationTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_IssuedAtTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IssuedAtTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NotBeforeTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NotBeforeTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ConvertTimestamp(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertTimestamp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_BaseJwt) == 0x20, "sizeof(Unity_Services_Authentication_PlayerAccounts_BaseJwt)");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_BaseJwt, ExpirationTimeUnix) == 0x10, "Unity_Services_Authentication_PlayerAccounts_BaseJwt.ExpirationTimeUnix");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_BaseJwt, IssuedAtTimeUnix) == 0x14, "Unity_Services_Authentication_PlayerAccounts_BaseJwt.IssuedAtTimeUnix");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_BaseJwt, NotBeforeTimeUnix) == 0x18, "Unity_Services_Authentication_PlayerAccounts_BaseJwt.NotBeforeTimeUnix");
 
 }  // namespace pha::game

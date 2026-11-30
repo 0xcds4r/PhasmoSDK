@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,14 +29,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Photo;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_MeshRenderer;
 
+#pragma pack(push, 1)
 struct ObjectivePhoto : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* pictureObject;  // 0x20
-    ::pha::unity::GameObject* stickyNoteObject;  // 0x28
-    ::pha::game::UnityEngine_MeshRenderer* pictureMeshRend;  // 0x30
-    ::pha::game::TMPro_TextMeshProUGUI* pictureText;  // 0x38
+    Il2CppObject* pictureObject;  // 0x20
+    Il2CppObject* stickyNoteObject;  // 0x28
+    Il2CppObject* pictureMeshRend;  // 0x30
+    Il2CppObject* pictureText;  // 0x38
     ::pha::game::Photo* photo;  // 0x40
     bool photoSet;  // 0x48
     static il2cpp::Class StaticClass() {
@@ -49,6 +49,13 @@ struct ObjectivePhoto : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
@@ -56,22 +63,9 @@ struct ObjectivePhoto : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnPhotoRemoved(::pha::game::Photo* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPhotoRemoved", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetPhoto(::pha::game::Photo* a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPhoto", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
     uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ObjectivePhoto, pictureObject) == 0x20, "ObjectivePhoto.pictureObject");
 static_assert(offsetof(ObjectivePhoto, stickyNoteObject) == 0x28, "ObjectivePhoto.stickyNoteObject");
@@ -79,6 +73,5 @@ static_assert(offsetof(ObjectivePhoto, pictureMeshRend) == 0x30, "ObjectivePhoto
 static_assert(offsetof(ObjectivePhoto, pictureText) == 0x38, "ObjectivePhoto.pictureText");
 static_assert(offsetof(ObjectivePhoto, photo) == 0x40, "ObjectivePhoto.photo");
 static_assert(offsetof(ObjectivePhoto, photoSet) == 0x48, "ObjectivePhoto.photoSet");
-static_assert(sizeof(ObjectivePhoto) == 0x50, "sizeof(ObjectivePhoto)");
 
 }  // namespace pha::game

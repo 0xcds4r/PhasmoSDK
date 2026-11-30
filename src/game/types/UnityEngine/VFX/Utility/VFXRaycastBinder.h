@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXRaycastBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_TargetPosition;  // 0x28
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_TargetNormal;  // 0x30
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_TargetHit;  // 0x38
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_TargetPosition_position;  // 0x40
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_TargetNormal_direction;  // 0x48
-    ::pha::unity::GameObject* RaycastSource;  // 0x50
-    ::pha::unity::Vector3 RaycastDirection;  // 0x58
-    int32_t RaycastDirectionSpace;  // 0x64
-    ::pha::unity::LayerMask Layers;  // 0x68
-    float MaxDistance;  // 0x6c
-    ::pha::unity::RaycastHit m_HitInfo;  // 0x70
-    uint8_t _tail_0x9c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXRaycastBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
+    Il2CppObject* m_TargetPosition;  // 0x28
+    Il2CppObject* m_TargetNormal;  // 0x30
+    Il2CppObject* m_TargetHit;  // 0x38
+    Il2CppObject* m_TargetPosition_position;  // 0x40
+    Il2CppObject* m_TargetNormal_direction;  // 0x48
+    Il2CppObject* RaycastSource;  // 0x50
+    Il2CppObject* RaycastDirection;  // 0x58
+    uint8_t _pad_0x60[0x4];
+    ::pha::game::VFXRaycastBinder_Space RaycastDirectionSpace;  // 0x64
+    Il2CppObject* Layers;  // 0x68
+    float MaxDistance() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x6c, sizeof(value)); return value; }
+    Il2CppObject* m_HitInfo;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXRaycastBinder");
+        return klass;
+    }
+    Il2CppString* get_TargetPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_TargetPosition(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TargetPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_TargetNormal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetNormal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_TargetNormal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TargetNormal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_TargetHit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetHit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_TargetHit(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TargetHit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSubProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSubProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdateBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXRaycastBinder) == 0xa0, "sizeof(UnityEngine_VFX_Utility_VFXRaycastBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXRaycastBinder, m_TargetPosition) == 0x28, "UnityEngine_VFX_Utility_VFXRaycastBinder.m_TargetPosition");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXRaycastBinder, m_TargetNormal) == 0x30, "UnityEngine_VFX_Utility_VFXRaycastBinder.m_TargetNormal");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXRaycastBinder, m_TargetHit) == 0x38, "UnityEngine_VFX_Utility_VFXRaycastBinder.m_TargetHit");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXRaycastBinder, m_TargetPosition_position) == 0x40, "UnityEngine_VFX_Utility_VFXRaycastBinder.m_TargetPosition_position");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXRaycastBinder, m_TargetNormal_direction) == 0x48, "UnityEngine_VFX_Utility_VFXRaycastBinder.m_TargetNormal_direction");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXRaycastBinder, RaycastSource) == 0x50, "UnityEngine_VFX_Utility_VFXRaycastBinder.RaycastSource");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXRaycastBinder, RaycastDirection) == 0x58, "UnityEngine_VFX_Utility_VFXRaycastBinder.RaycastDirection");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXRaycastBinder, RaycastDirectionSpace) == 0x64, "UnityEngine_VFX_Utility_VFXRaycastBinder.RaycastDirectionSpace");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXRaycastBinder, Layers) == 0x68, "UnityEngine_VFX_Utility_VFXRaycastBinder.Layers");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXRaycastBinder, m_HitInfo) == 0x70, "UnityEngine_VFX_Utility_VFXRaycastBinder.m_HitInfo");
 
 }  // namespace pha::game

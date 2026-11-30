@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_Common_DataColumnMappingCollection;
-
-struct alignas(8) System_Data_Common_DataColumnMapping : ::pha::game::System_MarshalByRefObject {
-    ::pha::game::System_Data_Common_DataColumnMappingCollection* _parent;  // 0x18
-    ::pha::il2cpp::Il2CppString* _dataSetColumnName;  // 0x20
-    ::pha::il2cpp::Il2CppString* _sourceColumnName;  // 0x28
+#pragma pack(push, 1)
+struct System_Data_Common_DataColumnMapping : ::pha::game::System_MarshalByRefObject {
+    Il2CppObject* _parent;  // 0x18
+    Il2CppString* _dataSetColumnName;  // 0x20
+    Il2CppString* _sourceColumnName;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.DataColumnMapping");
+        return klass;
+    }
+    Il2CppString* get_DataSetColumn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataSetColumn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DataSetColumn(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DataSetColumn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Parent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Parent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Parent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_SourceColumn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SourceColumn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_SourceColumn(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SourceColumn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetDataColumnBySchemaAction(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataColumnBySchemaAction", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static Il2CppObject* GetDataColumnBySchemaAction(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataColumnBySchemaAction", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* CreateDataColumnBySchemaAction(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDataColumnBySchemaAction", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_DataColumnMapping) == 0x30, "sizeof(System_Data_Common_DataColumnMapping)");
+static_assert(offsetof(System_Data_Common_DataColumnMapping, _parent) == 0x18, "System_Data_Common_DataColumnMapping._parent");
+static_assert(offsetof(System_Data_Common_DataColumnMapping, _dataSetColumnName) == 0x20, "System_Data_Common_DataColumnMapping._dataSetColumnName");
+static_assert(offsetof(System_Data_Common_DataColumnMapping, _sourceColumnName) == 0x28, "System_Data_Common_DataColumnMapping._sourceColumnName");
 
 }  // namespace pha::game

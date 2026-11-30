@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,124 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_Texture2D;
-
-struct alignas(8) UnityEngine_Rendering_TextureCurve : ::pha::il2cpp::Il2CppObject {
-    int32_t _length_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_TextureCurve : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x4];
     bool m_Loop;  // 0x14
     uint8_t _pad_0x15[0x3];
     float m_ZeroValue;  // 0x18
     float m_Range;  // 0x1c
-    ::pha::game::UnityEngine_AnimationCurve* m_Curve;  // 0x20
-    ::pha::game::UnityEngine_AnimationCurve* m_LoopingCurve;  // 0x28
-    ::pha::game::UnityEngine_Texture2D* m_Texture;  // 0x30
+    Il2CppObject* m_Curve;  // 0x20
+    Il2CppObject* m_LoopingCurve;  // 0x28
+    Il2CppObject* m_Texture;  // 0x30
     bool m_IsCurveDirty;  // 0x38
     bool m_IsTextureDirty;  // 0x39
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.TextureCurve");
+        return klass;
+    }
+    int32_t get_length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_length(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_length", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* GetTextureFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextureFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* GetTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float Evaluate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Evaluate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    int32_t AddKey(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t MoveKey(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void RemoveKey(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SmoothTangents(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SmoothTangents", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     uint8_t _tail_0x3a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_TextureCurve) == 0x40, "sizeof(UnityEngine_Rendering_TextureCurve)");
+static_assert(offsetof(UnityEngine_Rendering_TextureCurve, m_Loop) == 0x14, "UnityEngine_Rendering_TextureCurve.m_Loop");
+static_assert(offsetof(UnityEngine_Rendering_TextureCurve, m_ZeroValue) == 0x18, "UnityEngine_Rendering_TextureCurve.m_ZeroValue");
+static_assert(offsetof(UnityEngine_Rendering_TextureCurve, m_Range) == 0x1c, "UnityEngine_Rendering_TextureCurve.m_Range");
+static_assert(offsetof(UnityEngine_Rendering_TextureCurve, m_Curve) == 0x20, "UnityEngine_Rendering_TextureCurve.m_Curve");
+static_assert(offsetof(UnityEngine_Rendering_TextureCurve, m_LoopingCurve) == 0x28, "UnityEngine_Rendering_TextureCurve.m_LoopingCurve");
+static_assert(offsetof(UnityEngine_Rendering_TextureCurve, m_Texture) == 0x30, "UnityEngine_Rendering_TextureCurve.m_Texture");
+static_assert(offsetof(UnityEngine_Rendering_TextureCurve, m_IsCurveDirty) == 0x38, "UnityEngine_Rendering_TextureCurve.m_IsCurveDirty");
+static_assert(offsetof(UnityEngine_Rendering_TextureCurve, m_IsTextureDirty) == 0x39, "UnityEngine_Rendering_TextureCurve.m_IsTextureDirty");
 
 }  // namespace pha::game

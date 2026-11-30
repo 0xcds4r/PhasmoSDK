@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* GestureName;  // 0x10
-    int32_t TargetHand;  // 0x18
-    int32_t ThumbStatus;  // 0x1c
-    int32_t IndexStatus;  // 0x20
-    int32_t MiddleStatus;  // 0x24
-    int32_t RingStatus;  // 0x28
-    int32_t PinkyStatus;  // 0x2c
-    int32_t ThumbStatusIs;  // 0x30
-    int32_t IndexStatusIs;  // 0x34
-    int32_t MiddleStatusIs;  // 0x38
-    int32_t RingStatusIs;  // 0x3c
-    int32_t PinkyStatusIs;  // 0x40
-    int32_t DualHandDistance;  // 0x44
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* GestureName;  // 0x10
+    ::pha::game::CGEnums_HandFlag TargetHand;  // 0x18
+    ::pha::game::CGEnums_FingerStatus ThumbStatus;  // 0x1c
+    ::pha::game::CGEnums_FingerStatus IndexStatus;  // 0x20
+    ::pha::game::CGEnums_FingerStatus MiddleStatus;  // 0x24
+    ::pha::game::CGEnums_FingerStatus RingStatus;  // 0x28
+    ::pha::game::CGEnums_FingerStatus PinkyStatus;  // 0x2c
+    Il2CppObject* ThumbStatusIs;  // 0x30
+    Il2CppObject* IndexStatusIs() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    Il2CppObject* MiddleStatusIs;  // 0x38
+    Il2CppObject* RingStatusIs() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    Il2CppObject* PinkyStatusIs;  // 0x40
+    Il2CppObject* DualHandDistance() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
     float DualNear;  // 0x48
     float DualFar;  // 0x4c
-    int32_t ThumbIndexDistance;  // 0x50
-    float SingleNear;  // 0x54
+    Il2CppObject* ThumbIndexDistance;  // 0x50
+    float SingleNear() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x54, sizeof(value)); return value; }
     float SingleFar;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.CustomGesture.CustomGesture");
+        return klass;
+    }
     uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture) == 0x60, "sizeof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, GestureName) == 0x10, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.GestureName");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, TargetHand) == 0x18, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.TargetHand");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, ThumbStatus) == 0x1c, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.ThumbStatus");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, IndexStatus) == 0x20, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.IndexStatus");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, MiddleStatus) == 0x24, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.MiddleStatus");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, RingStatus) == 0x28, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.RingStatus");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, PinkyStatus) == 0x2c, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.PinkyStatus");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, ThumbStatusIs) == 0x30, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.ThumbStatusIs");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, MiddleStatusIs) == 0x38, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.MiddleStatusIs");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, PinkyStatusIs) == 0x40, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.PinkyStatusIs");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, DualNear) == 0x48, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.DualNear");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, DualFar) == 0x4c, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.DualFar");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, ThumbIndexDistance) == 0x50, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.ThumbIndexDistance");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture, SingleFar) == 0x58, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGesture.SingleFar");
 
 }  // namespace pha::game

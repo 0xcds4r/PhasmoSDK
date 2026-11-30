@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,160 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_IXRInteractable_;
-struct System_Collections_Generic_Dictionary_Collider__IXRInteractable_;
-struct System_Collections_Generic_HashSet_Collider_;
-struct System_Collections_Generic_HashSet_IXRInteractable_;
-struct UnityEngine_XR_Interaction_Toolkit_XRInteractionManager;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_IXRInteractable_* contactAdded;  // 0x10
-    ::pha::game::System_Action_IXRInteractable_* contactRemoved;  // 0x18
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionManager* _interactionManager_k__BackingField;  // 0x20
-    ::pha::game::System_Collections_Generic_Dictionary_Collider__IXRInteractable_* m_EnteredColliders;  // 0x28
-    ::pha::game::System_Collections_Generic_HashSet_IXRInteractable_* m_UnorderedInteractables;  // 0x30
-    ::pha::game::System_Collections_Generic_HashSet_Collider_* m_EnteredUnassociatedColliders;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* contactAdded;  // 0x10
+    Il2CppObject* contactRemoved;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* m_EnteredInteractableColliders;  // 0x28
+    Il2CppObject* m_EnteredAssociatedColliders;  // 0x30
+    Il2CppObject* m_EnteredUnassociatedColliders;  // 0x38
+    Il2CppObject* m_UnorderedInteractables;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Utilities.TriggerContactMonitor");
+        return klass;
+    }
+    void add_contactAdded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_contactAdded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_contactAdded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_contactAdded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_contactRemoved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_contactRemoved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_contactRemoved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_contactRemoved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_interactionManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_interactionManager(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactionManager", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_enteredCollidersCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enteredCollidersCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void AddCollider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCollider", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveCollider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCollider", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveAllCollidersWithoutNotify() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAllCollidersWithoutNotify", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GetContactInteractables(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContactInteractables", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResolveUnassociatedColliders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveUnassociatedColliders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveFromUnassociatedColliders(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromUnassociatedColliders", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResolveUnassociatedColliders(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveUnassociatedColliders", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateStayedColliders(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateStayedColliders", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveDisabledOrDestroyedColliders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveDisabledOrDestroyedColliders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsContacting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsContacting", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool IsDestroyed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDestroyed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsDestroyedOrDisabledInHierarchy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDestroyedOrDisabledInHierarchy", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor) == 0x40, "sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor, contactAdded) == 0x10, "UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor.contactAdded");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor, contactRemoved) == 0x18, "UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor.contactRemoved");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor, m_EnteredInteractableColliders) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor.m_EnteredInteractableColliders");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor, m_EnteredAssociatedColliders) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor.m_EnteredAssociatedColliders");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor, m_EnteredUnassociatedColliders) == 0x38, "UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor.m_EnteredUnassociatedColliders");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor, m_UnorderedInteractables) == 0x40, "UnityEngine_XR_Interaction_Toolkit_Utilities_TriggerContactMonitor.m_UnorderedInteractables");
 
 }  // namespace pha::game

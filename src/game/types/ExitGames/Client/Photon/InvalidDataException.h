@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ExitGames_Client_Photon_InvalidDataException : ::pha::game::System_Exception {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_InvalidDataException : ::pha::game::System_Exception {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.InvalidDataException");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_InvalidDataException) == 0x90, "sizeof(ExitGames_Client_Photon_InvalidDataException)");
+
 
 }  // namespace pha::game

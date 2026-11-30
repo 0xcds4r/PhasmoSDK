@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_AssemblyVersion {
     uint16_t major;  // 0x0
     uint16_t minor;  // 0x2
     uint16_t build;  // 0x4
     uint16_t revision;  // 0x6
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AssemblyVersion");
+        return klass;
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AssemblyVersion) == 0x8, "sizeof(UnityEngine_AssemblyVersion)");
+static_assert(offsetof(UnityEngine_AssemblyVersion, major) == 0x0, "UnityEngine_AssemblyVersion.major");
+static_assert(offsetof(UnityEngine_AssemblyVersion, minor) == 0x2, "UnityEngine_AssemblyVersion.minor");
+static_assert(offsetof(UnityEngine_AssemblyVersion, build) == 0x4, "UnityEngine_AssemblyVersion.build");
+static_assert(offsetof(UnityEngine_AssemblyVersion, revision) == 0x6, "UnityEngine_AssemblyVersion.revision");
 
 }  // namespace pha::game

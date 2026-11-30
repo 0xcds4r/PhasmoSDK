@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyChangedEventHandler;
-struct Unity_Services_Vivox_AccountId;
-struct Unity_Services_Vivox_ReadWriteDictionary_string__IPresenceLocation__PresenceLocation_;
-
-struct alignas(8) Unity_Services_Vivox_PresenceSubscription : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Vivox_ReadWriteDictionary_string__IPresenceLocation__PresenceLocation_* _locations;  // 0x10
-    ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0x18
-    ::pha::game::Unity_Services_Vivox_AccountId* _Key_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_PresenceSubscription : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _locations;  // 0x10
+    Il2CppObject* PropertyChanged;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.PresenceSubscription");
+        return klass;
+    }
+    void add_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_PropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateLocation(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLocation", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_PresenceSubscription) == 0x28, "sizeof(Unity_Services_Vivox_PresenceSubscription)");
+static_assert(offsetof(Unity_Services_Vivox_PresenceSubscription, _locations) == 0x10, "Unity_Services_Vivox_PresenceSubscription._locations");
+static_assert(offsetof(Unity_Services_Vivox_PresenceSubscription, PropertyChanged) == 0x18, "Unity_Services_Vivox_PresenceSubscription.PropertyChanged");
 
 }  // namespace pha::game

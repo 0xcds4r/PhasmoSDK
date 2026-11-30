@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,16 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/Universal/Fixed2_float4_.h"
-#include "game/types/UnityEngine/Rendering/Universal/Fixed2_float4x4_.h"
-#include "game/types/UnityEngine/Rendering/Universal/Fixed2_float_.h"
-#include "game/types/UnityEngine/Rendering/Universal/InclusiveRange.h"
-#include "game/types/Unity/Collections/NativeArray_InclusiveRange_.h"
-#include "game/types/Unity/Collections/NativeArray_VisibleLight_.h"
-#include "game/types/Unity/Collections/NativeArray_VisibleReflectionProbe_.h"
-#include "game/types/Unity/Mathematics/float2.h"
-#include "game/types/Unity/Mathematics/int2.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -37,29 +28,197 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_TilingJob : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Collections_NativeArray_VisibleLight_ lights;  // 0x10
-    ::pha::game::Unity_Collections_NativeArray_VisibleReflectionProbe_ reflectionProbes;  // 0x20
-    ::pha::game::Unity_Collections_NativeArray_InclusiveRange_ tileRanges;  // 0x30
-    int32_t itemsPerTile;  // 0x40
-    int32_t rangesPerItem;  // 0x44
-    ::pha::game::UnityEngine_Rendering_Universal_Fixed2_float4x4_ worldToViews;  // 0x48
-    ::pha::game::Unity_Mathematics_float2 tileScale;  // 0xc8
-    ::pha::game::Unity_Mathematics_float2 tileScaleInv;  // 0xd0
-    ::pha::game::UnityEngine_Rendering_Universal_Fixed2_float_ viewPlaneBottoms;  // 0xd8
-    ::pha::game::UnityEngine_Rendering_Universal_Fixed2_float_ viewPlaneTops;  // 0xe0
-    ::pha::game::UnityEngine_Rendering_Universal_Fixed2_float4_ viewToViewportScaleBiases;  // 0xe8
-    ::pha::game::Unity_Mathematics_int2 tileCount;  // 0x108
-    float _near_;  // 0x110
-    bool isOrthographic;  // 0x114
-    uint8_t _pad_0x115[0x3];
-    ::pha::game::UnityEngine_Rendering_Universal_InclusiveRange m_TileYRange;  // 0x118
-    int32_t m_Offset;  // 0x11c
-    int32_t m_ViewIndex;  // 0x120
-    uint8_t _pad_0x124[0x4];
-    ::pha::game::Unity_Mathematics_float2 m_CenterOffset;  // 0x128
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_TilingJob {
+    Il2CppObject* lights;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* reflectionProbes;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* tileRanges;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    int32_t itemsPerTile;  // 0x30
+    int32_t rangesPerItem;  // 0x34
+    Il2CppObject* worldToViews;  // 0x38
+    uint8_t _pad_0x40[0x78];
+    Il2CppObject* tileScale;  // 0xb8
+    Il2CppObject* tileScaleInv;  // 0xc0
+    Il2CppObject* viewPlaneBottoms;  // 0xc8
+    Il2CppObject* viewPlaneTops;  // 0xd0
+    Il2CppObject* viewToViewportScaleBiases;  // 0xd8
+    uint8_t _pad_0xe0[0x18];
+    Il2CppObject* tileCount;  // 0xf8
+    float near;  // 0x100
+    bool isOrthographic;  // 0x104
+    uint8_t _pad_0x105[0x1];
+    Il2CppObject* m_TileYRange;  // 0x106
+    int32_t m_Offset() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x10c, sizeof(value)); return value; }
+    uint8_t _pad_0x10e[0x2];
+    int32_t m_ViewIndex;  // 0x110
+    Il2CppObject* m_CenterOffset;  // 0x114
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.TilingJob");
+        return klass;
+    }
+    void Execute(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TileLight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TileLight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TileLightOrthographic(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TileLightOrthographic", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TileReflectionProbe(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TileReflectionProbe", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ViewToTileSpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ViewToTileSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ViewToTileSpaceOrthographic(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ViewToTileSpaceOrthographic", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ExpandY(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandY", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExpandOrthographic(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandOrthographic", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExpandRangeOrthographic(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandRangeOrthographic", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static float square(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("square", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void GetSphereHorizon(Il2CppObject* a0, float a1, float a2, float a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSphereHorizon", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void GetSphereYPlaneHorizon(Il2CppObject* a0, float a1, float a2, float a3, float a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSphereYPlaneHorizon", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static bool GetCircleClipPoints(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCircleClipPoints", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* IntersectEllipseLine(float a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IntersectEllipseLine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void GetProjectedCircleHorizon(Il2CppObject* a0, float a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProjectedCircleHorizon", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool IntersectCircleYPlane(float a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, float a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IntersectCircleYPlane", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void GetConeSideTangentPoints(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, float a4, float a5, Il2CppObject* a6, Il2CppObject* a7, Il2CppObject* a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetConeSideTangentPoints", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static Il2CppObject* EvaluateNearConic(float a0, Il2CppObject* a1, Il2CppObject* a2, float a3, Il2CppObject* a4, Il2CppObject* a5, float a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateNearConic", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* FindNearConicTangentTheta(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNearConicTangentTheta", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* FindNearConicYTheta(float a0, Il2CppObject* a1, Il2CppObject* a2, float a3, Il2CppObject* a4, Il2CppObject* a5, float a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNearConicYTheta", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    uint8_t _tail_0x11c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_TilingJob) == 0x130, "sizeof(UnityEngine_Rendering_Universal_TilingJob)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, lights) == 0x0, "UnityEngine_Rendering_Universal_TilingJob.lights");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, reflectionProbes) == 0x10, "UnityEngine_Rendering_Universal_TilingJob.reflectionProbes");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, tileRanges) == 0x20, "UnityEngine_Rendering_Universal_TilingJob.tileRanges");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, itemsPerTile) == 0x30, "UnityEngine_Rendering_Universal_TilingJob.itemsPerTile");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, rangesPerItem) == 0x34, "UnityEngine_Rendering_Universal_TilingJob.rangesPerItem");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, worldToViews) == 0x38, "UnityEngine_Rendering_Universal_TilingJob.worldToViews");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, tileScale) == 0xb8, "UnityEngine_Rendering_Universal_TilingJob.tileScale");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, tileScaleInv) == 0xc0, "UnityEngine_Rendering_Universal_TilingJob.tileScaleInv");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, viewPlaneBottoms) == 0xc8, "UnityEngine_Rendering_Universal_TilingJob.viewPlaneBottoms");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, viewPlaneTops) == 0xd0, "UnityEngine_Rendering_Universal_TilingJob.viewPlaneTops");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, viewToViewportScaleBiases) == 0xd8, "UnityEngine_Rendering_Universal_TilingJob.viewToViewportScaleBiases");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, tileCount) == 0xf8, "UnityEngine_Rendering_Universal_TilingJob.tileCount");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, near) == 0x100, "UnityEngine_Rendering_Universal_TilingJob.near");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, isOrthographic) == 0x104, "UnityEngine_Rendering_Universal_TilingJob.isOrthographic");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, m_TileYRange) == 0x106, "UnityEngine_Rendering_Universal_TilingJob.m_TileYRange");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, m_ViewIndex) == 0x110, "UnityEngine_Rendering_Universal_TilingJob.m_ViewIndex");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TilingJob, m_CenterOffset) == 0x114, "UnityEngine_Rendering_Universal_TilingJob.m_CenterOffset");
 
 }  // namespace pha::game

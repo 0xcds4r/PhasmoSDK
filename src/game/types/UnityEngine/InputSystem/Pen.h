@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,192 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_AxisControl;
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_Vector2Control;
-
-struct alignas(8) UnityEngine_InputSystem_Pen : ::pha::game::UnityEngine_InputSystem_Pointer {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _tip_k__BackingField;  // 0x238
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _eraser_k__BackingField;  // 0x240
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _firstBarrelButton_k__BackingField;  // 0x248
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _secondBarrelButton_k__BackingField;  // 0x250
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _thirdBarrelButton_k__BackingField;  // 0x258
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _fourthBarrelButton_k__BackingField;  // 0x260
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _inRange_k__BackingField;  // 0x268
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control* _tilt_k__BackingField;  // 0x270
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _twist_k__BackingField;  // 0x278
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Pen : ::pha::game::UnityEngine_InputSystem_Pointer {
+    Il2CppObject* _tip_k__BackingField;  // 0x1c0
+    Il2CppObject* _eraser_k__BackingField;  // 0x1c8
+    Il2CppObject* _firstBarrelButton_k__BackingField;  // 0x1d0
+    Il2CppObject* _secondBarrelButton_k__BackingField;  // 0x1d8
+    Il2CppObject* _thirdBarrelButton_k__BackingField;  // 0x1e0
+    Il2CppObject* _fourthBarrelButton_k__BackingField;  // 0x1e8
+    Il2CppObject* _inRange_k__BackingField;  // 0x1f0
+    Il2CppObject* _tilt_k__BackingField;  // 0x1f8
+    Il2CppObject* _twist_k__BackingField;  // 0x200
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Pen");
+        return klass;
+    }
+    Il2CppObject* get_tip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_tip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_eraser() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eraser", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_eraser(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_eraser", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_firstBarrelButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstBarrelButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_firstBarrelButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_firstBarrelButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_secondBarrelButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondBarrelButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_secondBarrelButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_secondBarrelButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_thirdBarrelButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_thirdBarrelButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_thirdBarrelButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_thirdBarrelButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fourthBarrelButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fourthBarrelButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fourthBarrelButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fourthBarrelButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_inRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_inRange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_inRange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_tilt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tilt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_tilt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tilt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_twist() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_twist", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_twist(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_twist", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_current(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_current", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_Item(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void MakeCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeCurrent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRemoved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemoved", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Pen) == 0x280, "sizeof(UnityEngine_InputSystem_Pen)");
+
 
 }  // namespace pha::game

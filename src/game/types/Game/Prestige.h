@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,29 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-
+#pragma pack(push, 1)
 struct Prestige : ::pha::game::UnityEngine_ScriptableObject {
-    int32_t RoleType;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_Sprite*>* badgeSprites;  // 0x20
-    ::pha::game::UnityEngine_Sprite* backgroundSprite;  // 0x28
-    ::pha::game::UnityEngine_Sprite* foilBackgroundSprite;  // 0x30
-    ::pha::il2cpp::Il2CppString* titleLocalisedKey;  // 0x38
-    ::pha::unity::Color badgeBackgroundColor;  // 0x40
-    ::pha::unity::Color cardBackgroundColor;  // 0x50
-    ::pha::unity::Color bannerColor;  // 0x60
-    ::pha::unity::Color bannerTextColor;  // 0x70
-    ::pha::unity::Color textColor;  // 0x80
-    ::pha::unity::Color subTextColor;  // 0x90
-    ::pha::unity::Color expFillColor;  // 0xa0
-    ::pha::unity::Color expBackgroundColor;  // 0xb0
-    ::pha::unity::Color expTextColor;  // 0xc0
+    Il2CppObject* RoleType;  // 0x18
+    Il2CppObject* badgeSprites;  // 0x20
+    Il2CppObject* backgroundSprite;  // 0x28
+    Il2CppObject* foilBackgroundSprite;  // 0x30
+    Il2CppString* titleLocalisedKey;  // 0x38
+    Il2CppObject* badgeBackgroundColor;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* cardBackgroundColor;  // 0x50
+    uint8_t _pad_0x58[0x8];
+    Il2CppObject* bannerColor;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    Il2CppObject* bannerTextColor;  // 0x70
+    uint8_t _pad_0x78[0x8];
+    Il2CppObject* textColor;  // 0x80
+    uint8_t _pad_0x88[0x8];
+    Il2CppObject* subTextColor;  // 0x90
+    uint8_t _pad_0x98[0x8];
+    Il2CppObject* expFillColor;  // 0xa0
+    uint8_t _pad_0xa8[0x8];
+    Il2CppObject* expBackgroundColor;  // 0xb0
+    uint8_t _pad_0xb8[0x8];
+    Il2CppObject* expTextColor;  // 0xc0
+    uint8_t _pad_0xc8[0x8];
+    Il2CppObject* textFont;  // 0xd0
+    bool genericFoilIcon;  // 0xd8
+    uint8_t _pad_0xd9[0x3];
+    Il2CppObject* foilIconColor;  // 0xdc
+    uint8_t _pad_0xe4[0xc];
+    Il2CppObject* subTextFont;  // 0xf0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Prestige");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Prestige, RoleType) == 0x18, "Prestige.RoleType");
 static_assert(offsetof(Prestige, badgeSprites) == 0x20, "Prestige.badgeSprites");
@@ -67,6 +82,9 @@ static_assert(offsetof(Prestige, subTextColor) == 0x90, "Prestige.subTextColor")
 static_assert(offsetof(Prestige, expFillColor) == 0xa0, "Prestige.expFillColor");
 static_assert(offsetof(Prestige, expBackgroundColor) == 0xb0, "Prestige.expBackgroundColor");
 static_assert(offsetof(Prestige, expTextColor) == 0xc0, "Prestige.expTextColor");
-static_assert(sizeof(Prestige) == 0xd0, "sizeof(Prestige)");
+static_assert(offsetof(Prestige, textFont) == 0xd0, "Prestige.textFont");
+static_assert(offsetof(Prestige, genericFoilIcon) == 0xd8, "Prestige.genericFoilIcon");
+static_assert(offsetof(Prestige, foilIconColor) == 0xdc, "Prestige.foilIconColor");
+static_assert(offsetof(Prestige, subTextFont) == 0xf0, "Prestige.subTextFont");
 
 }  // namespace pha::game

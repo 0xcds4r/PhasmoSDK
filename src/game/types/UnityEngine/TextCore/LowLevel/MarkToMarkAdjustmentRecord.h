@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextCore/LowLevel/GlyphAnchorPoint.h"
-#include "game/types/UnityEngine/TextCore/LowLevel/MarkPositionAdjustment.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,15 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_LowLevel_MarkToMarkAdjustmentRecord {
     uint32_t m_BaseMarkGlyphID;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::UnityEngine_TextCore_LowLevel_GlyphAnchorPoint m_BaseMarkGlyphAnchorPoint;  // 0x8
-    uint32_t m_CombiningMarkGlyphID;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_TextCore_LowLevel_MarkPositionAdjustment m_CombiningMarkPositionAdjustment;  // 0x18
+    Il2CppObject* m_BaseMarkGlyphAnchorPoint;  // 0x4
+    uint32_t m_CombiningMarkGlyphID;  // 0xc
+    Il2CppObject* m_CombiningMarkPositionAdjustment;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.LowLevel.MarkToMarkAdjustmentRecord");
+        return klass;
+    }
+    uint32_t get_baseMarkGlyphID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_baseMarkGlyphID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_baseMarkGlyphID(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_baseMarkGlyphID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_baseMarkGlyphAnchorPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_baseMarkGlyphAnchorPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_baseMarkGlyphAnchorPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_baseMarkGlyphAnchorPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_combiningMarkGlyphID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_combiningMarkGlyphID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_combiningMarkGlyphID(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_combiningMarkGlyphID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_combiningMarkPositionAdjustment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_combiningMarkPositionAdjustment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_combiningMarkPositionAdjustment(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_combiningMarkPositionAdjustment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_LowLevel_MarkToMarkAdjustmentRecord) == 0x20, "sizeof(UnityEngine_TextCore_LowLevel_MarkToMarkAdjustmentRecord)");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_MarkToMarkAdjustmentRecord, m_BaseMarkGlyphID) == 0x0, "UnityEngine_TextCore_LowLevel_MarkToMarkAdjustmentRecord.m_BaseMarkGlyphID");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_MarkToMarkAdjustmentRecord, m_BaseMarkGlyphAnchorPoint) == 0x4, "UnityEngine_TextCore_LowLevel_MarkToMarkAdjustmentRecord.m_BaseMarkGlyphAnchorPoint");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_MarkToMarkAdjustmentRecord, m_CombiningMarkGlyphID) == 0xc, "UnityEngine_TextCore_LowLevel_MarkToMarkAdjustmentRecord.m_CombiningMarkGlyphID");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_MarkToMarkAdjustmentRecord, m_CombiningMarkPositionAdjustment) == 0x10, "UnityEngine_TextCore_LowLevel_MarkToMarkAdjustmentRecord.m_CombiningMarkPositionAdjustment");
 
 }  // namespace pha::game

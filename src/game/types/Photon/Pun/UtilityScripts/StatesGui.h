@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_UtilityScripts_StatesGui : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Rect GuiOffset;  // 0x20
+struct Player;
+
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_StatesGui : ::pha::unity::MonoBehaviour {
+    Il2CppObject* GuiOffset;  // 0x20
+    uint8_t _pad_0x28[0x8];
     bool DontDestroy;  // 0x30
     bool ServerTimestamp;  // 0x31
     bool DetailedConnection;  // 0x32
@@ -44,11 +49,62 @@ struct alignas(8) Photon_Pun_UtilityScripts_StatesGui : ::pha::unity::MonoBehavi
     bool Buttons;  // 0x3c
     bool ExpectedUsers;  // 0x3d
     uint8_t _pad_0x3e[0x2];
-    ::pha::unity::Rect GuiRect;  // 0x40
+    Il2CppObject* GuiRect;  // 0x40
+    uint8_t _pad_0x48[0x8];
     float native_width;  // 0x50
     float native_height;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.StatesGui");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* PlayerToString(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayerToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_StatesGui) == 0x58, "sizeof(Photon_Pun_UtilityScripts_StatesGui)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, GuiOffset) == 0x20, "Photon_Pun_UtilityScripts_StatesGui.GuiOffset");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, DontDestroy) == 0x30, "Photon_Pun_UtilityScripts_StatesGui.DontDestroy");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, ServerTimestamp) == 0x31, "Photon_Pun_UtilityScripts_StatesGui.ServerTimestamp");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, DetailedConnection) == 0x32, "Photon_Pun_UtilityScripts_StatesGui.DetailedConnection");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, Server) == 0x33, "Photon_Pun_UtilityScripts_StatesGui.Server");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, AppVersion) == 0x34, "Photon_Pun_UtilityScripts_StatesGui.AppVersion");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, UserId) == 0x35, "Photon_Pun_UtilityScripts_StatesGui.UserId");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, Room) == 0x36, "Photon_Pun_UtilityScripts_StatesGui.Room");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, RoomProps) == 0x37, "Photon_Pun_UtilityScripts_StatesGui.RoomProps");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, EventsIn) == 0x38, "Photon_Pun_UtilityScripts_StatesGui.EventsIn");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, LocalPlayer) == 0x39, "Photon_Pun_UtilityScripts_StatesGui.LocalPlayer");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, PlayerProps) == 0x3a, "Photon_Pun_UtilityScripts_StatesGui.PlayerProps");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, Others) == 0x3b, "Photon_Pun_UtilityScripts_StatesGui.Others");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, Buttons) == 0x3c, "Photon_Pun_UtilityScripts_StatesGui.Buttons");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, ExpectedUsers) == 0x3d, "Photon_Pun_UtilityScripts_StatesGui.ExpectedUsers");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, GuiRect) == 0x40, "Photon_Pun_UtilityScripts_StatesGui.GuiRect");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, native_width) == 0x50, "Photon_Pun_UtilityScripts_StatesGui.native_width");
+static_assert(offsetof(Photon_Pun_UtilityScripts_StatesGui, native_height) == 0x54, "Photon_Pun_UtilityScripts_StatesGui.native_height");
 
 }  // namespace pha::game

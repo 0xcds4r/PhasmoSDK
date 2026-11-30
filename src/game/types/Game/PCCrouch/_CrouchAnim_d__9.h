@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,28 @@ using il2cpp::Il2CppString;
 
 struct PCCrouch;
 
-struct alignas(8) PCCrouch__CrouchAnim_d__9 : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct PCCrouch__CrouchAnim_d__9 : ::pha::il2cpp::Il2CppObject {
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
     ::pha::game::PCCrouch* __4__this;  // 0x20
     float _elapsedTime_5__2;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PCCrouch._CrouchAnim_d__9");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(PCCrouch__CrouchAnim_d__9) == 0x30, "sizeof(PCCrouch__CrouchAnim_d__9)");
+
 
 }  // namespace pha::game

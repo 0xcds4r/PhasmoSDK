@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/UI/MouseButtonModel/ImplementationData.h"
+#include "game/types/MouseButtonModel/ImplementationData.h"
 
 namespace pha::game {
 
@@ -29,13 +30,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_XR_Interaction_Toolkit_UI_MouseButtonModel {
-    int32_t _lastFrameDelta_k__BackingField;  // 0x0
+    uint8_t _pad_0x0[0x4];
     bool m_IsDown;  // 0x4
     uint8_t _pad_0x5[0x3];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_MouseButtonModel_ImplementationData m_ImplementationData;  // 0x8
+    ::pha::game::MouseButtonModel_ImplementationData m_ImplementationData;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.MouseButtonModel");
+        return klass;
+    }
+    bool get_isDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isDown(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_lastFrameDelta() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastFrameDelta", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lastFrameDelta(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lastFrameDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFrameFinished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFrameFinished", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CopyTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_MouseButtonModel) == 0x80, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_MouseButtonModel)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_MouseButtonModel, m_IsDown) == 0x4, "UnityEngine_XR_Interaction_Toolkit_UI_MouseButtonModel.m_IsDown");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_MouseButtonModel, m_ImplementationData) == 0x8, "UnityEngine_XR_Interaction_Toolkit_UI_MouseButtonModel.m_ImplementationData");
 
 }  // namespace pha::game

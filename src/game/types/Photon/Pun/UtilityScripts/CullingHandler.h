@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,84 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_PhotonView;
-struct Photon_Pun_UtilityScripts_CullArea;
-struct System_Collections_Generic_List_byte_;
-
-struct alignas(8) Photon_Pun_UtilityScripts_CullingHandler : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_CullingHandler : ::pha::unity::MonoBehaviour {
     int32_t orderIndex;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::Photon_Pun_UtilityScripts_CullArea* cullArea;  // 0x28
-    ::pha::game::System_Collections_Generic_List_byte_* previousActiveCells;  // 0x30
-    ::pha::game::System_Collections_Generic_List_byte_* activeCells;  // 0x38
-    ::pha::game::Photon_Pun_PhotonView* pView;  // 0x40
-    ::pha::unity::Vector3 lastPosition;  // 0x48
-    ::pha::unity::Vector3 currentPosition;  // 0x54
+    Il2CppObject* cullArea;  // 0x28
+    Il2CppObject* previousActiveCells;  // 0x30
+    Il2CppObject* activeCells;  // 0x38
+    Il2CppObject* pView;  // 0x40
+    Il2CppObject* lastPosition;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    Il2CppObject* currentPosition;  // 0x54
+    uint8_t _pad_0x5c[0x4];
     float timeSinceUpdate;  // 0x60
     float timeBetweenUpdatesMin;  // 0x64
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.CullingHandler");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool HaveActiveCellsChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HaveActiveCellsChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdateInterestGroups() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInterestGroups", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPhotonSerializeView(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPhotonSerializeView", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_CullingHandler) == 0x68, "sizeof(Photon_Pun_UtilityScripts_CullingHandler)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullingHandler, orderIndex) == 0x20, "Photon_Pun_UtilityScripts_CullingHandler.orderIndex");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullingHandler, cullArea) == 0x28, "Photon_Pun_UtilityScripts_CullingHandler.cullArea");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullingHandler, previousActiveCells) == 0x30, "Photon_Pun_UtilityScripts_CullingHandler.previousActiveCells");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullingHandler, activeCells) == 0x38, "Photon_Pun_UtilityScripts_CullingHandler.activeCells");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullingHandler, pView) == 0x40, "Photon_Pun_UtilityScripts_CullingHandler.pView");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullingHandler, lastPosition) == 0x48, "Photon_Pun_UtilityScripts_CullingHandler.lastPosition");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullingHandler, currentPosition) == 0x54, "Photon_Pun_UtilityScripts_CullingHandler.currentPosition");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullingHandler, timeSinceUpdate) == 0x60, "Photon_Pun_UtilityScripts_CullingHandler.timeSinceUpdate");
+static_assert(offsetof(Photon_Pun_UtilityScripts_CullingHandler, timeBetweenUpdatesMin) == 0x64, "Photon_Pun_UtilityScripts_CullingHandler.timeBetweenUpdatesMin");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_BinXmlSqlDecimal : ::pha::il2cpp::Il2CppObject {
-    uint8_t m_bLen;  // 0x10
-    uint8_t m_bPrec;  // 0x11
-    uint8_t m_bScale;  // 0x12
-    uint8_t m_bSign;  // 0x13
-    uint32_t m_data1;  // 0x14
-    uint32_t m_data2;  // 0x18
-    uint32_t m_data3;  // 0x1c
-    uint32_t m_data4;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct System_Xml_BinXmlSqlDecimal {
+    uint8_t m_bLen;  // 0x0
+    uint8_t m_bPrec;  // 0x1
+    uint8_t m_bScale;  // 0x2
+    uint8_t m_bSign;  // 0x3
+    uint32_t m_data1;  // 0x4
+    uint32_t m_data2;  // 0x8
+    uint32_t m_data3;  // 0xc
+    uint32_t m_data4;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.BinXmlSqlDecimal");
+        return klass;
+    }
+    bool get_IsPositive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPositive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static uint32_t UIntFromByteArray(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UIntFromByteArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static void MpDiv1(uint32_t a0, int32_t a1, uint32_t a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MpDiv1", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void MpNormalize(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MpNormalize", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static char16_t ChFromDigit(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChFromDigit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    Il2CppObject* ToDecimal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDecimal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void TrimTrailingZeros() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrimTrailingZeros", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_BinXmlSqlDecimal) == 0x28, "sizeof(System_Xml_BinXmlSqlDecimal)");
+static_assert(offsetof(System_Xml_BinXmlSqlDecimal, m_bLen) == 0x0, "System_Xml_BinXmlSqlDecimal.m_bLen");
+static_assert(offsetof(System_Xml_BinXmlSqlDecimal, m_bPrec) == 0x1, "System_Xml_BinXmlSqlDecimal.m_bPrec");
+static_assert(offsetof(System_Xml_BinXmlSqlDecimal, m_bScale) == 0x2, "System_Xml_BinXmlSqlDecimal.m_bScale");
+static_assert(offsetof(System_Xml_BinXmlSqlDecimal, m_bSign) == 0x3, "System_Xml_BinXmlSqlDecimal.m_bSign");
+static_assert(offsetof(System_Xml_BinXmlSqlDecimal, m_data1) == 0x4, "System_Xml_BinXmlSqlDecimal.m_data1");
+static_assert(offsetof(System_Xml_BinXmlSqlDecimal, m_data2) == 0x8, "System_Xml_BinXmlSqlDecimal.m_data2");
+static_assert(offsetof(System_Xml_BinXmlSqlDecimal, m_data3) == 0xc, "System_Xml_BinXmlSqlDecimal.m_data3");
+static_assert(offsetof(System_Xml_BinXmlSqlDecimal, m_data4) == 0x10, "System_Xml_BinXmlSqlDecimal.m_data4");
 
 }  // namespace pha::game

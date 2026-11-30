@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,113 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXInputTouchBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_TouchEnabledProperty;  // 0x28
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_Parameter;  // 0x30
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_VelocityParameter;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXInputTouchBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
+    Il2CppObject* m_TouchEnabledProperty;  // 0x28
+    Il2CppObject* m_Parameter;  // 0x30
+    Il2CppObject* m_VelocityParameter;  // 0x38
     int32_t TouchIndex;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::unity::Camera* Target;  // 0x48
+    Il2CppObject* Target;  // 0x48
     float Distance;  // 0x50
     bool SetVelocity;  // 0x54
     uint8_t _pad_0x55[0x3];
-    ::pha::unity::Vector3 m_PreviousPosition;  // 0x58
+    Il2CppObject* m_PreviousPosition;  // 0x58
+    uint8_t _pad_0x60[0x4];
     bool m_PreviousTouch;  // 0x64
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXInputTouchBinder");
+        return klass;
+    }
+    Il2CppString* get_TouchEnabledProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TouchEnabledProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_TouchEnabledProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TouchEnabledProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Parameter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parameter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Parameter(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Parameter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_VelocityParameter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VelocityParameter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_VelocityParameter(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_VelocityParameter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdateBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetTouchCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTouchCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetTouchPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTouchPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x65[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXInputTouchBinder) == 0x68, "sizeof(UnityEngine_VFX_Utility_VFXInputTouchBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputTouchBinder, m_TouchEnabledProperty) == 0x28, "UnityEngine_VFX_Utility_VFXInputTouchBinder.m_TouchEnabledProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputTouchBinder, m_Parameter) == 0x30, "UnityEngine_VFX_Utility_VFXInputTouchBinder.m_Parameter");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputTouchBinder, m_VelocityParameter) == 0x38, "UnityEngine_VFX_Utility_VFXInputTouchBinder.m_VelocityParameter");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputTouchBinder, TouchIndex) == 0x40, "UnityEngine_VFX_Utility_VFXInputTouchBinder.TouchIndex");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputTouchBinder, Target) == 0x48, "UnityEngine_VFX_Utility_VFXInputTouchBinder.Target");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputTouchBinder, Distance) == 0x50, "UnityEngine_VFX_Utility_VFXInputTouchBinder.Distance");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputTouchBinder, SetVelocity) == 0x54, "UnityEngine_VFX_Utility_VFXInputTouchBinder.SetVelocity");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputTouchBinder, m_PreviousPosition) == 0x58, "UnityEngine_VFX_Utility_VFXInputTouchBinder.m_PreviousPosition");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputTouchBinder, m_PreviousTouch) == 0x64, "UnityEngine_VFX_Utility_VFXInputTouchBinder.m_PreviousTouch");
 
 }  // namespace pha::game

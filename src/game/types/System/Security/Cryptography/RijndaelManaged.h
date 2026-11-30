@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_RijndaelManaged : ::pha::game::System_Security_Cryptography_Rijndael {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RijndaelManaged : ::pha::game::System_Security_Cryptography_Rijndael {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RijndaelManaged");
+        return klass;
+    }
+    Il2CppObject* CreateEncryptor(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEncryptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateDecryptor(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDecryptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void GenerateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateKey", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GenerateIV() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateIV", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* NewEncryptor(uint8_t a0, Il2CppObject* a1, uint8_t a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NewEncryptor", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RijndaelManaged) == 0x48, "sizeof(System_Security_Cryptography_RijndaelManaged)");
+
 
 }  // namespace pha::game

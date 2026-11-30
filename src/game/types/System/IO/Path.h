@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,232 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Path : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IO_Path : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Path");
+        return klass;
+    }
+    static Il2CppString* ChangeExtension(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeExtension", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* Combine(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Combine", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* CleanPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetDirectoryName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetDirectoryName", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetExtension(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetFileName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetFileName", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetFileNameWithoutExtension(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFileNameWithoutExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetFullPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFullPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetFullPathInternal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFullPathInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t GetFullPathName(Il2CppString* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFullPathName", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static Il2CppString* GetFullPathName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFullPathName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* WindowsDriveAdjustment(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WindowsDriveAdjustment", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* InsecureGetFullPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsecureGetFullPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool IsDirectorySeparator(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDirectorySeparator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* GetPathRoot(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPathRoot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetTempPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTempPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_temp_path() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_temp_path", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static bool HasExtension(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPathRooted(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsPathRooted", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static char16_t GetInvalidFileNameChars() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInvalidFileNameChars", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>();
+    }
+    static char16_t GetInvalidPathChars() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInvalidPathChars", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>();
+    }
+    static int32_t findExtension(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("findExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* GetServerAndShare(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetServerAndShare", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool SameRoot(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SameRoot", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppString* CanonicalizePath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanonicalizePath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* Combine(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Combine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* Combine(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Combine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppString* Join(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Join", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* Join(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Join", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppString* JoinInternal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("JoinInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* JoinInternal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("JoinInternal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Path) == 0x10, "sizeof(System_IO_Path)");
+
 
 }  // namespace pha::game

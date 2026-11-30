@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/UIR/BMPAlloc.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,60 +28,149 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_UIR_BasicNode_TextureEntry_;
-struct UnityEngine_UIElements_UIR_MeshHandle;
-struct UnityEngine_UIElements_UIR_RenderChainCommand;
-struct UnityEngine_UIElements_VisualElement;
-
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_UIR_RenderChainVEData {
-    ::pha::game::UnityEngine_UIElements_VisualElement* prev;  // 0x0
-    ::pha::game::UnityEngine_UIElements_VisualElement* next;  // 0x8
-    ::pha::game::UnityEngine_UIElements_VisualElement* groupTransformAncestor;  // 0x10
-    ::pha::game::UnityEngine_UIElements_VisualElement* boneTransformAncestor;  // 0x18
-    ::pha::game::UnityEngine_UIElements_VisualElement* prevDirty;  // 0x20
-    ::pha::game::UnityEngine_UIElements_VisualElement* nextDirty;  // 0x28
-    int32_t flags;  // 0x30
-    int32_t hierarchyDepth;  // 0x34
-    int32_t dirtiedValues;  // 0x38
-    uint32_t dirtyID;  // 0x3c
-    ::pha::game::UnityEngine_UIElements_UIR_RenderChainCommand* firstCommand;  // 0x40
-    ::pha::game::UnityEngine_UIElements_UIR_RenderChainCommand* lastCommand;  // 0x48
-    ::pha::game::UnityEngine_UIElements_UIR_RenderChainCommand* firstClosingCommand;  // 0x50
-    ::pha::game::UnityEngine_UIElements_UIR_RenderChainCommand* lastClosingCommand;  // 0x58
-    bool isInChain;  // 0x60
-    bool isHierarchyHidden;  // 0x61
-    bool localFlipsWinding;  // 0x62
-    bool localTransformScaleZero;  // 0x63
-    bool worldFlipsWinding;  // 0x64
-    bool worldTransformScaleZero;  // 0x65
-    uint8_t _pad_0x66[0x2];
-    int32_t clipMethod;  // 0x68
-    int32_t childrenStencilRef;  // 0x6c
-    int32_t childrenMaskDepth;  // 0x70
-    bool disableNudging;  // 0x74
-    uint8_t _pad_0x75[0x3];
-    ::pha::game::UnityEngine_UIElements_UIR_MeshHandle* data;  // 0x78
-    ::pha::game::UnityEngine_UIElements_UIR_MeshHandle* closingData;  // 0x80
-    ::pha::unity::Matrix4x4 verticesSpace;  // 0x88
-    int32_t displacementUVStart;  // 0xc8
-    int32_t displacementUVEnd;  // 0xcc
-    ::pha::game::UnityEngine_UIElements_UIR_BMPAlloc transformID;  // 0xd0
-    ::pha::game::UnityEngine_UIElements_UIR_BMPAlloc clipRectID;  // 0xd8
-    ::pha::game::UnityEngine_UIElements_UIR_BMPAlloc opacityID;  // 0xe0
-    ::pha::game::UnityEngine_UIElements_UIR_BMPAlloc textCoreSettingsID;  // 0xe8
-    ::pha::game::UnityEngine_UIElements_UIR_BMPAlloc colorID;  // 0xf0
-    ::pha::game::UnityEngine_UIElements_UIR_BMPAlloc backgroundColorID;  // 0xf8
-    ::pha::game::UnityEngine_UIElements_UIR_BMPAlloc borderLeftColorID;  // 0x100
-    ::pha::game::UnityEngine_UIElements_UIR_BMPAlloc borderTopColorID;  // 0x108
-    ::pha::game::UnityEngine_UIElements_UIR_BMPAlloc borderRightColorID;  // 0x110
-    ::pha::game::UnityEngine_UIElements_UIR_BMPAlloc borderBottomColorID;  // 0x118
-    ::pha::game::UnityEngine_UIElements_UIR_BMPAlloc tintColorID;  // 0x120
-    float compositeOpacity;  // 0x128
-    ::pha::unity::Color backgroundColor;  // 0x12c
-    uint8_t _pad_0x13c[0x4];
-    ::pha::game::UnityEngine_UIElements_UIR_BasicNode_TextureEntry_* textures;  // 0x140
+    Il2CppObject* prev;  // 0x0
+    Il2CppObject* next;  // 0x8
+    Il2CppObject* groupTransformAncestor;  // 0x10
+    Il2CppObject* boneTransformAncestor;  // 0x18
+    Il2CppObject* prevDirty;  // 0x20
+    Il2CppObject* nextDirty;  // 0x28
+    Il2CppObject* flags;  // 0x30
+    int32_t hierarchyDepth() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    Il2CppObject* dirtiedValues;  // 0x38
+    uint32_t dirtyID() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    Il2CppObject* firstHeadCommand;  // 0x40
+    Il2CppObject* lastHeadCommand;  // 0x48
+    Il2CppObject* firstTailCommand;  // 0x50
+    Il2CppObject* lastTailCommand;  // 0x58
+    bool localFlipsWinding;  // 0x60
+    bool localTransformScaleZero;  // 0x61
+    bool worldFlipsWinding;  // 0x62
+    bool worldTransformScaleZero;  // 0x63
+    Il2CppObject* clipMethod;  // 0x64
+    int32_t childrenStencilRef() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x68, sizeof(value)); return value; }
+    int32_t childrenMaskDepth;  // 0x6c
+    Il2CppObject* headMesh;  // 0x70
+    Il2CppObject* tailMesh;  // 0x78
+    Il2CppObject* verticesSpace;  // 0x80
+    uint8_t _pad_0x88[0x38];
+    Il2CppObject* transformID;  // 0xc0
+    Il2CppObject* clipRectID;  // 0xc8
+    Il2CppObject* opacityID;  // 0xd0
+    Il2CppObject* textCoreSettingsID;  // 0xd8
+    Il2CppObject* colorID;  // 0xe0
+    Il2CppObject* backgroundColorID;  // 0xe8
+    Il2CppObject* borderLeftColorID;  // 0xf0
+    Il2CppObject* borderTopColorID;  // 0xf8
+    Il2CppObject* borderRightColorID;  // 0x100
+    Il2CppObject* borderBottomColorID;  // 0x108
+    Il2CppObject* tintColorID;  // 0x110
+    float compositeOpacity;  // 0x118
+    float backgroundAlpha;  // 0x11c
+    Il2CppObject* textures;  // 0x120
+    bool pendingRepaint;  // 0x128
+    bool pendingHierarchicalRepaint;  // 0x129
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.RenderChainVEData");
+        return klass;
+    }
+    Il2CppObject* get_lastTailOrHeadCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastTailOrHeadCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool AllocatesID(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocatesID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool InheritsID(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InheritsID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool get_isInChain() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInChain", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isGroupTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isGroupTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isIgnoringDynamicColorHint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isIgnoringDynamicColorHint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasExtraData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasExtraData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasExtraMeshes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasExtraMeshes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x12a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_RenderChainVEData) == 0x148, "sizeof(UnityEngine_UIElements_UIR_RenderChainVEData)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, prev) == 0x0, "UnityEngine_UIElements_UIR_RenderChainVEData.prev");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, next) == 0x8, "UnityEngine_UIElements_UIR_RenderChainVEData.next");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, groupTransformAncestor) == 0x10, "UnityEngine_UIElements_UIR_RenderChainVEData.groupTransformAncestor");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, boneTransformAncestor) == 0x18, "UnityEngine_UIElements_UIR_RenderChainVEData.boneTransformAncestor");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, prevDirty) == 0x20, "UnityEngine_UIElements_UIR_RenderChainVEData.prevDirty");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, nextDirty) == 0x28, "UnityEngine_UIElements_UIR_RenderChainVEData.nextDirty");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, flags) == 0x30, "UnityEngine_UIElements_UIR_RenderChainVEData.flags");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, dirtiedValues) == 0x38, "UnityEngine_UIElements_UIR_RenderChainVEData.dirtiedValues");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, firstHeadCommand) == 0x40, "UnityEngine_UIElements_UIR_RenderChainVEData.firstHeadCommand");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, lastHeadCommand) == 0x48, "UnityEngine_UIElements_UIR_RenderChainVEData.lastHeadCommand");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, firstTailCommand) == 0x50, "UnityEngine_UIElements_UIR_RenderChainVEData.firstTailCommand");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, lastTailCommand) == 0x58, "UnityEngine_UIElements_UIR_RenderChainVEData.lastTailCommand");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, localFlipsWinding) == 0x60, "UnityEngine_UIElements_UIR_RenderChainVEData.localFlipsWinding");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, localTransformScaleZero) == 0x61, "UnityEngine_UIElements_UIR_RenderChainVEData.localTransformScaleZero");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, worldFlipsWinding) == 0x62, "UnityEngine_UIElements_UIR_RenderChainVEData.worldFlipsWinding");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, worldTransformScaleZero) == 0x63, "UnityEngine_UIElements_UIR_RenderChainVEData.worldTransformScaleZero");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, clipMethod) == 0x64, "UnityEngine_UIElements_UIR_RenderChainVEData.clipMethod");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, childrenMaskDepth) == 0x6c, "UnityEngine_UIElements_UIR_RenderChainVEData.childrenMaskDepth");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, headMesh) == 0x70, "UnityEngine_UIElements_UIR_RenderChainVEData.headMesh");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, tailMesh) == 0x78, "UnityEngine_UIElements_UIR_RenderChainVEData.tailMesh");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, verticesSpace) == 0x80, "UnityEngine_UIElements_UIR_RenderChainVEData.verticesSpace");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, transformID) == 0xc0, "UnityEngine_UIElements_UIR_RenderChainVEData.transformID");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, clipRectID) == 0xc8, "UnityEngine_UIElements_UIR_RenderChainVEData.clipRectID");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, opacityID) == 0xd0, "UnityEngine_UIElements_UIR_RenderChainVEData.opacityID");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, textCoreSettingsID) == 0xd8, "UnityEngine_UIElements_UIR_RenderChainVEData.textCoreSettingsID");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, colorID) == 0xe0, "UnityEngine_UIElements_UIR_RenderChainVEData.colorID");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, backgroundColorID) == 0xe8, "UnityEngine_UIElements_UIR_RenderChainVEData.backgroundColorID");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, borderLeftColorID) == 0xf0, "UnityEngine_UIElements_UIR_RenderChainVEData.borderLeftColorID");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, borderTopColorID) == 0xf8, "UnityEngine_UIElements_UIR_RenderChainVEData.borderTopColorID");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, borderRightColorID) == 0x100, "UnityEngine_UIElements_UIR_RenderChainVEData.borderRightColorID");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, borderBottomColorID) == 0x108, "UnityEngine_UIElements_UIR_RenderChainVEData.borderBottomColorID");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, tintColorID) == 0x110, "UnityEngine_UIElements_UIR_RenderChainVEData.tintColorID");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, compositeOpacity) == 0x118, "UnityEngine_UIElements_UIR_RenderChainVEData.compositeOpacity");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, backgroundAlpha) == 0x11c, "UnityEngine_UIElements_UIR_RenderChainVEData.backgroundAlpha");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, textures) == 0x120, "UnityEngine_UIElements_UIR_RenderChainVEData.textures");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, pendingRepaint) == 0x128, "UnityEngine_UIElements_UIR_RenderChainVEData.pendingRepaint");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainVEData, pendingHierarchicalRepaint) == 0x129, "UnityEngine_UIElements_UIR_RenderChainVEData.pendingHierarchicalRepaint");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_X509Certificates_X509Certificate2;
-struct System_Security_Cryptography_X509Certificates_X509ChainStatus;
-
-struct alignas(8) System_Security_Cryptography_X509Certificates_X509ChainElement : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2* certificate;  // 0x10
-    Il2CppArray<::pha::game::System_Security_Cryptography_X509Certificates_X509ChainStatus*>* status;  // 0x18
-    ::pha::il2cpp::Il2CppString* info;  // 0x20
-    int32_t compressed_status_flags;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X509ChainElement : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* certificate;  // 0x10
+    Il2CppObject* status;  // 0x18
+    Il2CppString* info;  // 0x20
+    Il2CppObject* compressed_status_flags;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X509ChainElement");
+        return klass;
+    }
+    Il2CppObject* get_Certificate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Certificate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChainElementStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChainElementStatus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_StatusFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StatusFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_StatusFlags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_StatusFlags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t Count(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Count", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Set(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void UncompressFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UncompressFlags", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509ChainElement) == 0x30, "sizeof(System_Security_Cryptography_X509Certificates_X509ChainElement)");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainElement, certificate) == 0x10, "System_Security_Cryptography_X509Certificates_X509ChainElement.certificate");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainElement, status) == 0x18, "System_Security_Cryptography_X509Certificates_X509ChainElement.status");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainElement, info) == 0x20, "System_Security_Cryptography_X509Certificates_X509ChainElement.info");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainElement, compressed_status_flags) == 0x28, "System_Security_Cryptography_X509Certificates_X509ChainElement.compressed_status_flags");
 
 }  // namespace pha::game

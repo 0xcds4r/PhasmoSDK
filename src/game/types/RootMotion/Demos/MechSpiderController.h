@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_MechSpider;
-
-struct alignas(8) RootMotion_Demos_MechSpiderController : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_Demos_MechSpider* mechSpider;  // 0x20
-    ::pha::unity::Transform* cameraTransform;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_Demos_MechSpiderController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* mechSpider;  // 0x20
+    Il2CppObject* cameraTransform;  // 0x28
     float speed;  // 0x30
     float turnSpeed;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.MechSpiderController");
+        return klass;
+    }
+    Il2CppObject* get_inputVector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputVector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_MechSpiderController) == 0x38, "sizeof(RootMotion_Demos_MechSpiderController)");
+static_assert(offsetof(RootMotion_Demos_MechSpiderController, mechSpider) == 0x20, "RootMotion_Demos_MechSpiderController.mechSpider");
+static_assert(offsetof(RootMotion_Demos_MechSpiderController, cameraTransform) == 0x28, "RootMotion_Demos_MechSpiderController.cameraTransform");
+static_assert(offsetof(RootMotion_Demos_MechSpiderController, speed) == 0x30, "RootMotion_Demos_MechSpiderController.speed");
+static_assert(offsetof(RootMotion_Demos_MechSpiderController, turnSpeed) == 0x34, "RootMotion_Demos_MechSpiderController.turnSpeed");
 
 }  // namespace pha::game

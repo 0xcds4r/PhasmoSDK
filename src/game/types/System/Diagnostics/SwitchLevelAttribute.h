@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Diagnostics_SwitchLevelAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_Type* type;  // 0x10
+#pragma pack(push, 1)
+struct System_Diagnostics_SwitchLevelAttribute : ::pha::game::System_Attribute {
+    Il2CppObject* type;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Diagnostics.SwitchLevelAttribute");
+        return klass;
+    }
+    void set_SwitchLevelType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SwitchLevelType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Diagnostics_SwitchLevelAttribute) == 0x18, "sizeof(System_Diagnostics_SwitchLevelAttribute)");
+static_assert(offsetof(System_Diagnostics_SwitchLevelAttribute, type) == 0x10, "System_Diagnostics_SwitchLevelAttribute.type");
 
 }  // namespace pha::game

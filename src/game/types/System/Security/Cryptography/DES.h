@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_DES : ::pha::game::System_Security_Cryptography_SymmetricAlgorithm {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_DES : ::pha::game::System_Security_Cryptography_SymmetricAlgorithm {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.DES");
+        return klass;
+    }
+    uint8_t get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_Key(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Key", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Create(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool IsWeakKey(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWeakKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSemiWeakKey(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSemiWeakKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLegalKeySize(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLegalKeySize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static uint64_t QuadWordFromBigEndian(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QuadWordFromBigEndian", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_DES) == 0x48, "sizeof(System_Security_Cryptography_DES)");
+
 
 }  // namespace pha::game

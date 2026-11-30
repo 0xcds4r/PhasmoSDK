@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct TMPro_FontAssetCreationSettings {
-    ::pha::il2cpp::Il2CppString* sourceFontFileName;  // 0x0
-    ::pha::il2cpp::Il2CppString* sourceFontFileGUID;  // 0x8
-    int32_t pointSizeSamplingMode;  // 0x10
-    int32_t pointSize;  // 0x14
-    int32_t padding;  // 0x18
-    int32_t packingMode;  // 0x1c
-    int32_t atlasWidth;  // 0x20
-    int32_t atlasHeight;  // 0x24
-    int32_t characterSetSelectionMode;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::il2cpp::Il2CppString* characterSequence;  // 0x30
-    ::pha::il2cpp::Il2CppString* referencedFontAssetGUID;  // 0x38
-    ::pha::il2cpp::Il2CppString* referencedTextAssetGUID;  // 0x40
-    int32_t fontStyle;  // 0x48
-    float fontStyleModifier;  // 0x4c
-    int32_t renderMode;  // 0x50
-    bool includeFontFeatures;  // 0x54
-    uint8_t _tail_0x55[0x3];
+    Il2CppString* sourceFontFileName;  // 0x0
+    Il2CppString* sourceFontFileGUID;  // 0x8
+    int32_t faceIndex;  // 0x10
+    int32_t pointSizeSamplingMode;  // 0x14
+    int32_t pointSize;  // 0x18
+    int32_t padding;  // 0x1c
+    int32_t paddingMode;  // 0x20
+    int32_t packingMode;  // 0x24
+    int32_t atlasWidth;  // 0x28
+    int32_t atlasHeight;  // 0x2c
+    int32_t characterSetSelectionMode;  // 0x30
+    uint8_t _pad_0x34[0x4];
+    Il2CppString* characterSequence;  // 0x38
+    Il2CppString* referencedFontAssetGUID;  // 0x40
+    Il2CppString* referencedTextAssetGUID;  // 0x48
+    int32_t fontStyle;  // 0x50
+    float fontStyleModifier;  // 0x54
+    int32_t renderMode;  // 0x58
+    bool includeFontFeatures;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.FontAssetCreationSettings");
+        return klass;
+    }
+    uint8_t _tail_0x5d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_FontAssetCreationSettings) == 0x58, "sizeof(TMPro_FontAssetCreationSettings)");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, sourceFontFileName) == 0x0, "TMPro_FontAssetCreationSettings.sourceFontFileName");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, sourceFontFileGUID) == 0x8, "TMPro_FontAssetCreationSettings.sourceFontFileGUID");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, faceIndex) == 0x10, "TMPro_FontAssetCreationSettings.faceIndex");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, pointSizeSamplingMode) == 0x14, "TMPro_FontAssetCreationSettings.pointSizeSamplingMode");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, pointSize) == 0x18, "TMPro_FontAssetCreationSettings.pointSize");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, padding) == 0x1c, "TMPro_FontAssetCreationSettings.padding");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, paddingMode) == 0x20, "TMPro_FontAssetCreationSettings.paddingMode");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, packingMode) == 0x24, "TMPro_FontAssetCreationSettings.packingMode");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, atlasWidth) == 0x28, "TMPro_FontAssetCreationSettings.atlasWidth");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, atlasHeight) == 0x2c, "TMPro_FontAssetCreationSettings.atlasHeight");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, characterSetSelectionMode) == 0x30, "TMPro_FontAssetCreationSettings.characterSetSelectionMode");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, characterSequence) == 0x38, "TMPro_FontAssetCreationSettings.characterSequence");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, referencedFontAssetGUID) == 0x40, "TMPro_FontAssetCreationSettings.referencedFontAssetGUID");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, referencedTextAssetGUID) == 0x48, "TMPro_FontAssetCreationSettings.referencedTextAssetGUID");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, fontStyle) == 0x50, "TMPro_FontAssetCreationSettings.fontStyle");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, fontStyleModifier) == 0x54, "TMPro_FontAssetCreationSettings.fontStyleModifier");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, renderMode) == 0x58, "TMPro_FontAssetCreationSettings.renderMode");
+static_assert(offsetof(TMPro_FontAssetCreationSettings, includeFontFeatures) == 0x5c, "TMPro_FontAssetCreationSettings.includeFontFeatures");
 
 }  // namespace pha::game

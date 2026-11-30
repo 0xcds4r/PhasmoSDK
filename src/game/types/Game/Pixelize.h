@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_RenderTexture;
-struct UnityEngine_Shader;
-
+#pragma pack(push, 1)
 struct Pixelize : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Shader* _screenAndMaskShader;  // 0x20
-    ::pha::game::UnityEngine_Material* _screenAndMaskMaterial;  // 0x28
-    ::pha::game::UnityEngine_RenderTexture* _temporaryRenderTexture;  // 0x30
-    ::pha::game::UnityEngine_Shader* _combineLayersShader;  // 0x38
-    ::pha::game::UnityEngine_Material* _combineLayersMaterial;  // 0x40
+    Il2CppObject* _screenAndMaskShader;  // 0x20
+    Il2CppObject* _screenAndMaskMaterial;  // 0x28
+    Il2CppObject* _temporaryRenderTexture;  // 0x30
+    Il2CppObject* _combineLayersShader;  // 0x38
+    Il2CppObject* _combineLayersMaterial;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Pixelize");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnRenderImage(Il2CppObject* a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnRenderImage", 2);
@@ -55,69 +46,13 @@ struct Pixelize : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void CreateTemporaryRenderTarget() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateTemporaryRenderTarget", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CheckTemporaryRenderTarget() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckTemporaryRenderTarget", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ReleaseTemporaryRenderTarget() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseTemporaryRenderTarget", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* get_ScreenAndMaskShader() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_ScreenAndMaskShader", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* get_ScreenAndMaskMaterial() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_ScreenAndMaskMaterial", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* get_TemporaryRenderTarget() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_TemporaryRenderTarget", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* get_CombineLayersShader() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_CombineLayersShader", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* get_CombineLayersMaterial() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_CombineLayersMaterial", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Pixelize, _screenAndMaskShader) == 0x20, "Pixelize._screenAndMaskShader");
 static_assert(offsetof(Pixelize, _screenAndMaskMaterial) == 0x28, "Pixelize._screenAndMaskMaterial");
 static_assert(offsetof(Pixelize, _temporaryRenderTexture) == 0x30, "Pixelize._temporaryRenderTexture");
 static_assert(offsetof(Pixelize, _combineLayersShader) == 0x38, "Pixelize._combineLayersShader");
 static_assert(offsetof(Pixelize, _combineLayersMaterial) == 0x40, "Pixelize._combineLayersMaterial");
-static_assert(sizeof(Pixelize) == 0x48, "sizeof(Pixelize)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Array;
-struct System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo;
-
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ValueFixup : ::pha::il2cpp::Il2CppObject {
-    int32_t valueFixupEnum;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Array* arrayObj;  // 0x18
-    Il2CppArray<int32_t>* indexMap;  // 0x20
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_ValueFixup : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* valueFixupEnum;  // 0x10
+    Il2CppObject* arrayObj;  // 0x18
+    int32_t indexMap;  // 0x20
+    uint8_t _pad_0x24[0x4];
     Il2CppObject* header;  // 0x28
     Il2CppObject* memberObject;  // 0x30
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_ReadObjectInfo* objectInfo;  // 0x38
-    ::pha::il2cpp::Il2CppString* memberName;  // 0x40
+    Il2CppObject* objectInfo;  // 0x38
+    Il2CppString* memberName;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.ValueFixup");
+        return klass;
+    }
+    void Fixup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fixup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_ValueFixup) == 0x48, "sizeof(System_Runtime_Serialization_Formatters_Binary_ValueFixup)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ValueFixup, valueFixupEnum) == 0x10, "System_Runtime_Serialization_Formatters_Binary_ValueFixup.valueFixupEnum");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ValueFixup, arrayObj) == 0x18, "System_Runtime_Serialization_Formatters_Binary_ValueFixup.arrayObj");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ValueFixup, indexMap) == 0x20, "System_Runtime_Serialization_Formatters_Binary_ValueFixup.indexMap");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ValueFixup, header) == 0x28, "System_Runtime_Serialization_Formatters_Binary_ValueFixup.header");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ValueFixup, memberObject) == 0x30, "System_Runtime_Serialization_Formatters_Binary_ValueFixup.memberObject");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ValueFixup, objectInfo) == 0x38, "System_Runtime_Serialization_Formatters_Binary_ValueFixup.objectInfo");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ValueFixup, memberName) == 0x40, "System_Runtime_Serialization_Formatters_Binary_ValueFixup.memberName");
 
 }  // namespace pha::game

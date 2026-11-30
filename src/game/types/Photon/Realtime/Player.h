@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,209 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_Hashtable;
-struct Photon_Realtime_Room;
+struct Player;
 
-struct alignas(8) Photon_Realtime_Player : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Photon_Realtime_Room* _RoomReference_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Photon_Realtime_Player : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
     int32_t actorNumber;  // 0x18
     bool IsLocal;  // 0x1c
-    bool _HasRejoined_k__BackingField;  // 0x1d
-    uint8_t _pad_0x1e[0x2];
-    ::pha::il2cpp::Il2CppString* nickName;  // 0x20
-    ::pha::il2cpp::Il2CppString* _UserId_k__BackingField;  // 0x28
-    bool _IsInactive_k__BackingField;  // 0x30
-    uint8_t _pad_0x31[0x7];
-    ::pha::game::ExitGames_Client_Photon_Hashtable* _CustomProperties_k__BackingField;  // 0x38
+    uint8_t _pad_0x1d[0x3];
+    Il2CppString* nickName;  // 0x20
+    uint8_t _pad_0x28[0x18];
     Il2CppObject* TagObject;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.Player");
+        return klass;
+    }
+    Il2CppObject* get_RoomReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RoomReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_RoomReference(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RoomReference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ActorNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ActorNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_HasRejoined() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasRejoined", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_HasRejoined(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HasRejoined", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_NickName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NickName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_NickName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NickName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_UserId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_UserId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UserId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsMasterClient() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMasterClient", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsInactive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInactive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsInactive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsInactive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CustomProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CustomProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CustomProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CustomProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Player* Get(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Player*>(this, a0);
+    }
+    ::pha::game::Player* GetNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Player*>(this);
+    }
+    ::pha::game::Player* GetNextFor(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetNextFor", {"Player"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Player*>(this, a0);
+    }
+    ::pha::game::Player* GetNextFor(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetNextFor", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Player*>(this, a0);
+    }
+    void InternalCacheProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCacheProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToStringFull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToStringFull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void ChangeLocalID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeLocalID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool SetCustomProperties(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomProperties", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool SetPlayerNameProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerNameProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_Player) == 0x48, "sizeof(Photon_Realtime_Player)");
+static_assert(offsetof(Photon_Realtime_Player, actorNumber) == 0x18, "Photon_Realtime_Player.actorNumber");
+static_assert(offsetof(Photon_Realtime_Player, IsLocal) == 0x1c, "Photon_Realtime_Player.IsLocal");
+static_assert(offsetof(Photon_Realtime_Player, nickName) == 0x20, "Photon_Realtime_Player.nickName");
+static_assert(offsetof(Photon_Realtime_Player, TagObject) == 0x40, "Photon_Realtime_Player.TagObject");
 
 }  // namespace pha::game

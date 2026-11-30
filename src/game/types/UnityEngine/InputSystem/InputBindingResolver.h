@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_InputBinding_.h"
-#include "game/types/UnityEngine/InputSystem/InputActionState/UnmanagedMemory.h"
+#include "game/types/InputActionState/UnmanagedMemory.h"
 
 namespace pha::game {
 
@@ -30,30 +30,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_NameAndParameters_;
-struct UnityEngine_InputSystem_IInputInteraction;
-struct UnityEngine_InputSystem_InputActionMap;
-struct UnityEngine_InputSystem_InputBindingComposite;
-struct UnityEngine_InputSystem_InputControl;
-struct UnityEngine_InputSystem_InputProcessor;
-
-struct alignas(8) UnityEngine_InputSystem_InputBindingResolver : ::pha::il2cpp::Il2CppObject {
-    int32_t totalProcessorCount;  // 0x10
-    int32_t totalCompositeCount;  // 0x14
-    int32_t totalInteractionCount;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_InputActionMap*>* maps;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_InputControl*>* controls;  // 0x28
-    ::pha::game::UnityEngine_InputSystem_InputActionState_UnmanagedMemory memory;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_IInputInteraction*>* interactions;  // 0xb0
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_InputProcessor*>* processors;  // 0xb8
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_InputBindingComposite*>* composites;  // 0xc0
-    ::pha::game::System_Nullable_InputBinding_ bindingMask;  // 0xc8
-    bool m_IsControlOnlyResolve;  // 0x128
-    uint8_t _pad_0x129[0x7];
-    ::pha::game::System_Collections_Generic_List_NameAndParameters_* m_Parameters;  // 0x130
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputBindingResolver {
+    int32_t totalProcessorCount;  // 0x0
+    int32_t totalCompositeCount;  // 0x4
+    int32_t totalInteractionCount;  // 0x8
+    uint8_t _pad_0xc[0x4];
+    Il2CppObject* maps;  // 0x10
+    Il2CppObject* controls;  // 0x18
+    ::pha::game::InputActionState_UnmanagedMemory memory;  // 0x20
+    uint8_t _pad_0x94[0xc];
+    Il2CppObject* interactions;  // 0xa0
+    Il2CppObject* processors;  // 0xa8
+    Il2CppObject* composites;  // 0xb0
+    Il2CppObject* bindingMask;  // 0xb8
+    uint8_t _pad_0xc0[0x58];
+    bool m_IsControlOnlyResolve;  // 0x118
+    uint8_t _pad_0x119[0x7];
+    Il2CppObject* m_Parameters;  // 0x120
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputBindingResolver");
+        return klass;
+    }
+    int32_t get_totalMapCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalMapCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_totalActionCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalActionCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_totalBindingCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalBindingCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_totalControlCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalControlCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartWithPreviousResolve(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartWithPreviousResolve", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddActionMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddActionMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* InstantiateBindingComposite(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantiateBindingComposite", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void ApplyParameters(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppString* a4, Il2CppString* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyParameters", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static int32_t AssignCompositePartIndex(Il2CppObject* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignCompositePartIndex", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputBindingResolver) == 0x138, "sizeof(UnityEngine_InputSystem_InputBindingResolver)");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingResolver, totalProcessorCount) == 0x0, "UnityEngine_InputSystem_InputBindingResolver.totalProcessorCount");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingResolver, totalCompositeCount) == 0x4, "UnityEngine_InputSystem_InputBindingResolver.totalCompositeCount");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingResolver, totalInteractionCount) == 0x8, "UnityEngine_InputSystem_InputBindingResolver.totalInteractionCount");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingResolver, maps) == 0x10, "UnityEngine_InputSystem_InputBindingResolver.maps");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingResolver, controls) == 0x18, "UnityEngine_InputSystem_InputBindingResolver.controls");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingResolver, memory) == 0x20, "UnityEngine_InputSystem_InputBindingResolver.memory");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingResolver, interactions) == 0xa0, "UnityEngine_InputSystem_InputBindingResolver.interactions");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingResolver, processors) == 0xa8, "UnityEngine_InputSystem_InputBindingResolver.processors");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingResolver, composites) == 0xb0, "UnityEngine_InputSystem_InputBindingResolver.composites");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingResolver, bindingMask) == 0xb8, "UnityEngine_InputSystem_InputBindingResolver.bindingMask");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingResolver, m_IsControlOnlyResolve) == 0x118, "UnityEngine_InputSystem_InputBindingResolver.m_IsControlOnlyResolve");
+static_assert(offsetof(UnityEngine_InputSystem_InputBindingResolver, m_Parameters) == 0x120, "UnityEngine_InputSystem_InputBindingResolver.m_Parameters");
 
 }  // namespace pha::game

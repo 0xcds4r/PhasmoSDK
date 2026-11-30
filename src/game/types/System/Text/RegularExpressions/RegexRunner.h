@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,35 +28,226 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_RegularExpressions_Match;
-struct System_Text_RegularExpressions_Regex;
-
-struct alignas(8) System_Text_RegularExpressions_RegexRunner : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_RegexRunner : ::pha::il2cpp::Il2CppObject {
     int32_t runtextbeg;  // 0x10
     int32_t runtextend;  // 0x14
     int32_t runtextstart;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* runtext;  // 0x20
+    Il2CppString* runtext;  // 0x20
     int32_t runtextpos;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<int32_t>* runtrack;  // 0x30
+    int32_t runtrack;  // 0x30
+    uint8_t _pad_0x34[0x4];
     int32_t runtrackpos;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    Il2CppArray<int32_t>* runstack;  // 0x40
+    int32_t runstack;  // 0x40
+    uint8_t _pad_0x44[0x4];
     int32_t runstackpos;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    Il2CppArray<int32_t>* runcrawl;  // 0x50
+    int32_t runcrawl;  // 0x50
+    uint8_t _pad_0x54[0x4];
     int32_t runcrawlpos;  // 0x58
     int32_t runtrackcount;  // 0x5c
-    ::pha::game::System_Text_RegularExpressions_Match* runmatch;  // 0x60
-    ::pha::game::System_Text_RegularExpressions_Regex* runregex;  // 0x68
+    Il2CppObject* runmatch;  // 0x60
+    Il2CppObject* runregex;  // 0x68
     int32_t _timeout;  // 0x70
     bool _ignoreTimeout;  // 0x74
     uint8_t _pad_0x75[0x3];
     int32_t _timeoutOccursAt;  // 0x78
     int32_t _timeoutChecksToSkip;  // 0x7c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexRunner");
+        return klass;
+    }
+    Il2CppObject* Scan(Il2CppObject* a0, Il2CppString* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, bool a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Scan", 8);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void StartTimeoutWatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartTimeoutWatch", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckTimeout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoCheckTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoCheckTimeout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Go() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Go", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool FindFirstChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindFirstChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InitTrackCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitTrackCount", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitMatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitMatch", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* TidyMatch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TidyMatch", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void EnsureStorage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureStorage", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsBoundary(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBoundary", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool IsECMABoundary(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsECMABoundary", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void DoubleTrack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoubleTrack", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoubleStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoubleStack", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoubleCrawl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoubleCrawl", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Crawl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Crawl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t Popcrawl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Popcrawl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Crawlpos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Crawlpos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Capture(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Capture", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void TransferCapture(int32_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransferCapture", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Uncapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Uncapture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsMatched(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMatched", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t MatchIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t MatchLength(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexRunner) == 0x80, "sizeof(System_Text_RegularExpressions_RegexRunner)");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runtextbeg) == 0x10, "System_Text_RegularExpressions_RegexRunner.runtextbeg");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runtextend) == 0x14, "System_Text_RegularExpressions_RegexRunner.runtextend");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runtextstart) == 0x18, "System_Text_RegularExpressions_RegexRunner.runtextstart");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runtext) == 0x20, "System_Text_RegularExpressions_RegexRunner.runtext");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runtextpos) == 0x28, "System_Text_RegularExpressions_RegexRunner.runtextpos");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runtrack) == 0x30, "System_Text_RegularExpressions_RegexRunner.runtrack");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runtrackpos) == 0x38, "System_Text_RegularExpressions_RegexRunner.runtrackpos");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runstack) == 0x40, "System_Text_RegularExpressions_RegexRunner.runstack");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runstackpos) == 0x48, "System_Text_RegularExpressions_RegexRunner.runstackpos");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runcrawl) == 0x50, "System_Text_RegularExpressions_RegexRunner.runcrawl");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runcrawlpos) == 0x58, "System_Text_RegularExpressions_RegexRunner.runcrawlpos");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runtrackcount) == 0x5c, "System_Text_RegularExpressions_RegexRunner.runtrackcount");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runmatch) == 0x60, "System_Text_RegularExpressions_RegexRunner.runmatch");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, runregex) == 0x68, "System_Text_RegularExpressions_RegexRunner.runregex");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, _timeout) == 0x70, "System_Text_RegularExpressions_RegexRunner._timeout");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, _ignoreTimeout) == 0x74, "System_Text_RegularExpressions_RegexRunner._ignoreTimeout");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, _timeoutOccursAt) == 0x78, "System_Text_RegularExpressions_RegexRunner._timeoutOccursAt");
+static_assert(offsetof(System_Text_RegularExpressions_RegexRunner, _timeoutChecksToSkip) == 0x7c, "System_Text_RegularExpressions_RegexRunner._timeoutChecksToSkip");
 
 }  // namespace pha::game

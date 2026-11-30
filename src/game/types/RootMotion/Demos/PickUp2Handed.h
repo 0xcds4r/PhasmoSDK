@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,113 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_InteractionObject;
-struct RootMotion_FinalIK_InteractionSystem;
-
-struct alignas(8) RootMotion_Demos_PickUp2Handed : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_Demos_PickUp2Handed : ::pha::unity::MonoBehaviour {
     int32_t GUIspace;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::RootMotion_FinalIK_InteractionSystem* interactionSystem;  // 0x28
-    ::pha::game::RootMotion_FinalIK_InteractionObject* obj;  // 0x30
-    ::pha::unity::Transform* pivot;  // 0x38
-    ::pha::unity::Transform* holdPoint;  // 0x40
+    Il2CppObject* interactionSystem;  // 0x28
+    Il2CppObject* obj;  // 0x30
+    Il2CppObject* pivot;  // 0x38
+    Il2CppObject* holdPoint;  // 0x40
     float pickUpTime;  // 0x48
     float holdWeight;  // 0x4c
     float holdWeightVel;  // 0x50
-    ::pha::unity::Vector3 pickUpPosition;  // 0x54
-    ::pha::unity::Quaternion pickUpRotation;  // 0x60
+    Il2CppObject* pickUpPosition;  // 0x54
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* pickUpRotation;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.PickUp2Handed");
+        return klass;
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RotatePivot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotatePivot", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPause(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPause", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnStart(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStart", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDrop(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrop", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_holding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_holding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_holdingLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_holdingLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_holdingRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_holdingRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_PickUp2Handed) == 0x70, "sizeof(RootMotion_Demos_PickUp2Handed)");
+static_assert(offsetof(RootMotion_Demos_PickUp2Handed, GUIspace) == 0x20, "RootMotion_Demos_PickUp2Handed.GUIspace");
+static_assert(offsetof(RootMotion_Demos_PickUp2Handed, interactionSystem) == 0x28, "RootMotion_Demos_PickUp2Handed.interactionSystem");
+static_assert(offsetof(RootMotion_Demos_PickUp2Handed, obj) == 0x30, "RootMotion_Demos_PickUp2Handed.obj");
+static_assert(offsetof(RootMotion_Demos_PickUp2Handed, pivot) == 0x38, "RootMotion_Demos_PickUp2Handed.pivot");
+static_assert(offsetof(RootMotion_Demos_PickUp2Handed, holdPoint) == 0x40, "RootMotion_Demos_PickUp2Handed.holdPoint");
+static_assert(offsetof(RootMotion_Demos_PickUp2Handed, pickUpTime) == 0x48, "RootMotion_Demos_PickUp2Handed.pickUpTime");
+static_assert(offsetof(RootMotion_Demos_PickUp2Handed, holdWeight) == 0x4c, "RootMotion_Demos_PickUp2Handed.holdWeight");
+static_assert(offsetof(RootMotion_Demos_PickUp2Handed, holdWeightVel) == 0x50, "RootMotion_Demos_PickUp2Handed.holdWeightVel");
+static_assert(offsetof(RootMotion_Demos_PickUp2Handed, pickUpPosition) == 0x54, "RootMotion_Demos_PickUp2Handed.pickUpPosition");
+static_assert(offsetof(RootMotion_Demos_PickUp2Handed, pickUpRotation) == 0x60, "RootMotion_Demos_PickUp2Handed.pickUpRotation");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_EventCallbackFunctorBase : ::pha::il2cpp::Il2CppObject {
-    int32_t _phase_k__BackingField;  // 0x10
-    int32_t _invokePolicy_k__BackingField;  // 0x14
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_EventCallbackFunctorBase : ::pha::il2cpp::Il2CppObject {
+    int64_t eventTypeId;  // 0x10
+    Il2CppObject* invokePolicy;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.EventCallbackFunctorBase");
+        return klass;
+    }
+    void Invoke(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterCallback(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsEquivalentTo(int64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEquivalentTo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_EventCallbackFunctorBase) == 0x18, "sizeof(UnityEngine_UIElements_EventCallbackFunctorBase)");
+static_assert(offsetof(UnityEngine_UIElements_EventCallbackFunctorBase, eventTypeId) == 0x10, "UnityEngine_UIElements_EventCallbackFunctorBase.eventTypeId");
+static_assert(offsetof(UnityEngine_UIElements_EventCallbackFunctorBase, invokePolicy) == 0x18, "UnityEngine_UIElements_EventCallbackFunctorBase.invokePolicy");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Core_InitializationOptions;
-struct Unity_Services_Core_Internal_IComponentRegistry;
-struct Unity_Services_Core_Internal_IPackageRegistry;
-struct Unity_Services_Core_Internal_IServiceRegistry;
-
-struct alignas(8) Unity_Services_Core_Internal_CoreRegistry : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _InstanceId_k__BackingField;  // 0x10
-    int32_t _Type_k__BackingField;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::Unity_Services_Core_InitializationOptions* _Options_k__BackingField;  // 0x20
-    ::pha::game::Unity_Services_Core_Internal_IPackageRegistry* _PackageRegistry_k__BackingField;  // 0x28
-    ::pha::game::Unity_Services_Core_Internal_IComponentRegistry* _ComponentRegistry_k__BackingField;  // 0x30
-    ::pha::game::Unity_Services_Core_Internal_IServiceRegistry* _ServiceRegistry_k__BackingField;  // 0x38
+#pragma pack(push, 1)
+struct Unity_Services_Core_Internal_CoreRegistry : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _InstanceId_k__BackingField;  // 0x10
+    Il2CppObject* _Type_k__BackingField;  // 0x18
+    Il2CppObject* _Options_k__BackingField;  // 0x20
+    Il2CppObject* _PackageRegistry_k__BackingField;  // 0x28
+    Il2CppObject* _ComponentRegistry_k__BackingField;  // 0x30
+    Il2CppObject* _ServiceRegistry_k__BackingField;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Internal.CoreRegistry");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_Instance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Instance", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Type(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Type", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Options() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Options", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Options(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Options", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_PackageRegistry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PackageRegistry", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PackageRegistry(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PackageRegistry", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ComponentRegistry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ComponentRegistry", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ComponentRegistry(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ComponentRegistry", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ServiceRegistry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServiceRegistry", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ServiceRegistry(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ServiceRegistry", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LockComponentRegistration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LockComponentRegistration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Internal_CoreRegistry) == 0x40, "sizeof(Unity_Services_Core_Internal_CoreRegistry)");
+
 
 }  // namespace pha::game

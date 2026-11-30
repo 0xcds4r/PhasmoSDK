@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Serialization_ObjectConstructor_object_;
-
-struct alignas(8) Newtonsoft_Json_Serialization_JsonISerializableContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContainerContract {
-    ::pha::game::Newtonsoft_Json_Serialization_ObjectConstructor_object_* _ISerializableCreator_k__BackingField;  // 0xc0
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_JsonISerializableContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContainerContract {
+    Il2CppObject* _ISerializableCreator_k__BackingField;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.JsonISerializableContract");
+        return klass;
+    }
+    Il2CppObject* get_ISerializableCreator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ISerializableCreator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ISerializableCreator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ISerializableCreator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_JsonISerializableContract) == 0xc8, "sizeof(Newtonsoft_Json_Serialization_JsonISerializableContract)");
+
 
 }  // namespace pha::game

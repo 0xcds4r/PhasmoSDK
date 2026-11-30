@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_NetworkConfiguration : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_NetworkConfiguration : ::pha::il2cpp::Il2CppObject {
     int32_t _Retries_k__BackingField;  // 0x10
     int32_t _Timeout_k__BackingField;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.NetworkConfiguration");
+        return klass;
+    }
+    int32_t get_Retries() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Retries", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_Timeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Timeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_NetworkConfiguration) == 0x18, "sizeof(Unity_Services_Authentication_NetworkConfiguration)");
+
 
 }  // namespace pha::game

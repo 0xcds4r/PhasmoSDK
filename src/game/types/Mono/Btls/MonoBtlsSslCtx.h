@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Mono/Btls/MonoBtlsObject.h"
-#include "game/types/System/Runtime/InteropServices/GCHandle.h"
 
 namespace pha::game {
 
@@ -30,29 +30,232 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Btls_MonoBtlsSelectCallback;
-struct Mono_Btls_MonoBtlsServerNameCallback;
-struct Mono_Btls_MonoBtlsSslCtx_NativeSelectFunc;
-struct Mono_Btls_MonoBtlsSslCtx_NativeServerNameFunc;
-struct Mono_Btls_MonoBtlsSslCtx_NativeVerifyFunc;
-struct Mono_Btls_MonoBtlsVerifyCallback;
-struct Mono_Btls_MonoBtlsX509Store;
+struct MonoBtlsSslCtx_BoringSslCtxHandle;
+struct MonoBtlsSslCtx_NativeSelectFunc;
+struct MonoBtlsSslCtx_NativeServerNameFunc;
+struct MonoBtlsSslCtx_NativeVerifyFunc;
 
-struct alignas(8) Mono_Btls_MonoBtlsSslCtx : ::pha::game::Mono_Btls_MonoBtlsObject {
-    ::pha::game::Mono_Btls_MonoBtlsSslCtx_NativeVerifyFunc* verifyFunc;  // 0x20
-    ::pha::game::Mono_Btls_MonoBtlsSslCtx_NativeSelectFunc* selectFunc;  // 0x28
-    ::pha::game::Mono_Btls_MonoBtlsSslCtx_NativeServerNameFunc* serverNameFunc;  // 0x30
-    intptr_t verifyFuncPtr;  // 0x38
-    intptr_t selectFuncPtr;  // 0x40
-    intptr_t serverNameFuncPtr;  // 0x48
-    ::pha::game::Mono_Btls_MonoBtlsVerifyCallback* verifyCallback;  // 0x50
-    ::pha::game::Mono_Btls_MonoBtlsSelectCallback* selectCallback;  // 0x58
-    ::pha::game::Mono_Btls_MonoBtlsServerNameCallback* serverNameCallback;  // 0x60
-    ::pha::game::Mono_Btls_MonoBtlsX509Store* store;  // 0x68
-    ::pha::game::System_Runtime_InteropServices_GCHandle instance;  // 0x70
-    intptr_t instancePtr;  // 0x78
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsSslCtx : ::pha::game::Mono_Btls_MonoBtlsObject {
+    ::pha::game::MonoBtlsSslCtx_NativeVerifyFunc* verifyFunc;  // 0x20
+    ::pha::game::MonoBtlsSslCtx_NativeSelectFunc* selectFunc;  // 0x28
+    ::pha::game::MonoBtlsSslCtx_NativeServerNameFunc* serverNameFunc;  // 0x30
+    Il2CppObject* verifyFuncPtr;  // 0x38
+    Il2CppObject* selectFuncPtr;  // 0x40
+    Il2CppObject* serverNameFuncPtr;  // 0x48
+    Il2CppObject* verifyCallback;  // 0x50
+    Il2CppObject* selectCallback;  // 0x58
+    Il2CppObject* serverNameCallback;  // 0x60
+    Il2CppObject* store;  // 0x68
+    Il2CppObject* instance;  // 0x70
+    Il2CppObject* instancePtr;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsSslCtx");
+        return klass;
+    }
+    ::pha::game::MonoBtlsSslCtx_BoringSslCtxHandle* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoBtlsSslCtx_BoringSslCtxHandle*>(this);
+    }
+    static Il2CppObject* mono_btls_ssl_ctx_new() {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_ctx_new", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t mono_btls_ssl_ctx_free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_ctx_free", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void mono_btls_ssl_ctx_initialize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_ctx_initialize", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void mono_btls_ssl_ctx_set_cert_verify_callback(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_ctx_set_cert_verify_callback", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void mono_btls_ssl_ctx_set_cert_select_callback(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_ctx_set_cert_select_callback", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void mono_btls_ssl_ctx_set_min_version(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_ctx_set_min_version", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void mono_btls_ssl_ctx_set_max_version(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_ctx_set_max_version", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t mono_btls_ssl_ctx_set_ciphers(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_ctx_set_ciphers", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t mono_btls_ssl_ctx_set_verify_param(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_ctx_set_verify_param", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t mono_btls_ssl_ctx_set_client_ca_list(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_ctx_set_client_ca_list", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static void mono_btls_ssl_ctx_set_server_name_callback(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_ssl_ctx_set_server_name_callback", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppObject* get_CertificateStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CertificateStore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t VerifyCallback(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyCallback", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    static int32_t NativeVerifyCallback(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NativeVerifyCallback", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t NativeSelectCallback(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NativeSelectCallback", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static Il2CppString* CopyIssuers(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyIssuers", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    void SetVerifyCallback(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVerifyCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetSelectCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSelectCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMinVersion(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMinVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMaxVersion(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMaxVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetCiphers(int16_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCiphers", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetVerifyParam(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVerifyParam", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetClientCertificateIssuers(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetClientCertificateIssuers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetServerNameCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetServerNameCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t NativeServerNameCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NativeServerNameCallback", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_MonoBtlsSslCtx) == 0x80, "sizeof(Mono_Btls_MonoBtlsSslCtx)");
+static_assert(offsetof(Mono_Btls_MonoBtlsSslCtx, verifyFunc) == 0x20, "Mono_Btls_MonoBtlsSslCtx.verifyFunc");
+static_assert(offsetof(Mono_Btls_MonoBtlsSslCtx, selectFunc) == 0x28, "Mono_Btls_MonoBtlsSslCtx.selectFunc");
+static_assert(offsetof(Mono_Btls_MonoBtlsSslCtx, serverNameFunc) == 0x30, "Mono_Btls_MonoBtlsSslCtx.serverNameFunc");
+static_assert(offsetof(Mono_Btls_MonoBtlsSslCtx, verifyFuncPtr) == 0x38, "Mono_Btls_MonoBtlsSslCtx.verifyFuncPtr");
+static_assert(offsetof(Mono_Btls_MonoBtlsSslCtx, selectFuncPtr) == 0x40, "Mono_Btls_MonoBtlsSslCtx.selectFuncPtr");
+static_assert(offsetof(Mono_Btls_MonoBtlsSslCtx, serverNameFuncPtr) == 0x48, "Mono_Btls_MonoBtlsSslCtx.serverNameFuncPtr");
+static_assert(offsetof(Mono_Btls_MonoBtlsSslCtx, verifyCallback) == 0x50, "Mono_Btls_MonoBtlsSslCtx.verifyCallback");
+static_assert(offsetof(Mono_Btls_MonoBtlsSslCtx, selectCallback) == 0x58, "Mono_Btls_MonoBtlsSslCtx.selectCallback");
+static_assert(offsetof(Mono_Btls_MonoBtlsSslCtx, serverNameCallback) == 0x60, "Mono_Btls_MonoBtlsSslCtx.serverNameCallback");
+static_assert(offsetof(Mono_Btls_MonoBtlsSslCtx, store) == 0x68, "Mono_Btls_MonoBtlsSslCtx.store");
+static_assert(offsetof(Mono_Btls_MonoBtlsSslCtx, instance) == 0x70, "Mono_Btls_MonoBtlsSslCtx.instance");
+static_assert(offsetof(Mono_Btls_MonoBtlsSslCtx, instancePtr) == 0x78, "Mono_Btls_MonoBtlsSslCtx.instancePtr");
 
 }  // namespace pha::game

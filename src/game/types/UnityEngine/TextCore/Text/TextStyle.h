@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TextCore_Text_TextStyle : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_TextStyle : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_Name;  // 0x10
     int32_t m_HashCode;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* m_OpeningDefinition;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_ClosingDefinition;  // 0x28
-    Il2CppArray<uint32_t>* m_OpeningTagArray;  // 0x30
-    Il2CppArray<uint32_t>* m_ClosingTagArray;  // 0x38
-    Il2CppArray<uint32_t>* m_OpeningTagUnicodeArray;  // 0x40
-    Il2CppArray<uint32_t>* m_ClosingTagUnicodeArray;  // 0x48
+    Il2CppString* m_OpeningDefinition;  // 0x20
+    Il2CppString* m_ClosingDefinition;  // 0x28
+    uint32_t m_OpeningTagArray;  // 0x30
+    uint8_t _pad_0x34[0x4];
+    uint32_t m_ClosingTagArray;  // 0x38
+    uint8_t _pad_0x3c[0x4];
+    uint32_t m_OpeningTagUnicodeArray;  // 0x40
+    uint8_t _pad_0x44[0x4];
+    uint32_t m_ClosingTagUnicodeArray;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextStyle");
+        return klass;
+    }
+    int32_t get_hashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint32_t get_styleOpeningTagArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_styleOpeningTagArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    uint32_t get_styleClosingTagArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_styleClosingTagArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void RefreshStyle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshStyle", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextStyle) == 0x50, "sizeof(UnityEngine_TextCore_Text_TextStyle)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextStyle, m_Name) == 0x10, "UnityEngine_TextCore_Text_TextStyle.m_Name");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextStyle, m_HashCode) == 0x18, "UnityEngine_TextCore_Text_TextStyle.m_HashCode");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextStyle, m_OpeningDefinition) == 0x20, "UnityEngine_TextCore_Text_TextStyle.m_OpeningDefinition");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextStyle, m_ClosingDefinition) == 0x28, "UnityEngine_TextCore_Text_TextStyle.m_ClosingDefinition");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextStyle, m_OpeningTagArray) == 0x30, "UnityEngine_TextCore_Text_TextStyle.m_OpeningTagArray");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextStyle, m_ClosingTagArray) == 0x38, "UnityEngine_TextCore_Text_TextStyle.m_ClosingTagArray");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextStyle, m_OpeningTagUnicodeArray) == 0x40, "UnityEngine_TextCore_Text_TextStyle.m_OpeningTagUnicodeArray");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextStyle, m_ClosingTagUnicodeArray) == 0x48, "UnityEngine_TextCore_Text_TextStyle.m_ClosingTagUnicodeArray");
 
 }  // namespace pha::game

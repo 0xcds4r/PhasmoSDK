@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/UIR/LinkedPool_VectorImageRenderInfo_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UIR_VectorImageRenderInfoPool : ::pha::game::UnityEngine_UIElements_UIR_LinkedPool_VectorImageRenderInfo_ {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_VectorImageRenderInfoPool : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.VectorImageRenderInfoPool");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_VectorImageRenderInfoPool) == 0x38, "sizeof(UnityEngine_UIElements_UIR_VectorImageRenderInfoPool)");
+
 
 }  // namespace pha::game

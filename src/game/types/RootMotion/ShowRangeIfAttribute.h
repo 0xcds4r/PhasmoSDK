@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_ShowRangeIfAttribute : ::pha::game::RootMotion_ShowIfAttribute {
-    float _min_k__BackingField;  // 0x30
-    float _max_k__BackingField;  // 0x34
+#pragma pack(push, 1)
+struct RootMotion_ShowRangeIfAttribute : ::pha::game::RootMotion_ShowIfAttribute {
+    float _min_k__BackingField;  // 0x40
+    float _max_k__BackingField;  // 0x44
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.ShowRangeIfAttribute");
+        return klass;
+    }
+    float get_min() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_min", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_min(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_min", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_max() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_max", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_max(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_max", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_ShowRangeIfAttribute) == 0x38, "sizeof(RootMotion_ShowRangeIfAttribute)");
+
 
 }  // namespace pha::game

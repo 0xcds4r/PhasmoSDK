@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/Networking/DownloadHandler.h"
-#include "game/types/Unity/Collections/NativeArray_byte_.h"
 
 namespace pha::game {
 
@@ -30,10 +30,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Networking_DownloadHandlerBuffer : ::pha::game::UnityEngine_Networking_DownloadHandler {
-    ::pha::game::Unity_Collections_NativeArray_byte_ m_NativeData;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Networking_DownloadHandlerBuffer : ::pha::game::UnityEngine_Networking_DownloadHandler {
+    Il2CppObject* m_NativeData;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Networking.DownloadHandlerBuffer");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void InternalCreateBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCreateBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetNativeData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNativeData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Networking_DownloadHandlerBuffer) == 0x28, "sizeof(UnityEngine_Networking_DownloadHandlerBuffer)");
+static_assert(offsetof(UnityEngine_Networking_DownloadHandlerBuffer, m_NativeData) == 0x18, "UnityEngine_Networking_DownloadHandlerBuffer.m_NativeData");
 
 }  // namespace pha::game

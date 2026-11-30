@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_StreamHelpers : ::pha::il2cpp::Il2CppObject {
-};
+struct Stream;
 
-static_assert(sizeof(System_IO_StreamHelpers) == 0x10, "sizeof(System_IO_StreamHelpers)");
+#pragma pack(push, 1)
+struct System_IO_StreamHelpers : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.StreamHelpers");
+        return klass;
+    }
+    static void ValidateCopyToArgs(::pha::game::Stream* a0, ::pha::game::Stream* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateCopyToArgs", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

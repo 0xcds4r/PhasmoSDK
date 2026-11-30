@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlAttribute;
-
-struct alignas(8) System_Xml_Serialization_XmlAttributeEventArgs : ::pha::game::System_EventArgs {
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlAttributeEventArgs : ::pha::game::System_EventArgs {
     Il2CppObject* o;  // 0x10
-    ::pha::game::System_Xml_XmlAttribute* attr;  // 0x18
-    ::pha::il2cpp::Il2CppString* qnames;  // 0x20
+    Il2CppObject* attr;  // 0x18
+    Il2CppString* qnames;  // 0x20
     int32_t lineNumber;  // 0x28
     int32_t linePosition;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlAttributeEventArgs");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlAttributeEventArgs) == 0x30, "sizeof(System_Xml_Serialization_XmlAttributeEventArgs)");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributeEventArgs, o) == 0x10, "System_Xml_Serialization_XmlAttributeEventArgs.o");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributeEventArgs, attr) == 0x18, "System_Xml_Serialization_XmlAttributeEventArgs.attr");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributeEventArgs, qnames) == 0x20, "System_Xml_Serialization_XmlAttributeEventArgs.qnames");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributeEventArgs, lineNumber) == 0x28, "System_Xml_Serialization_XmlAttributeEventArgs.lineNumber");
+static_assert(offsetof(System_Xml_Serialization_XmlAttributeEventArgs, linePosition) == 0x2c, "System_Xml_Serialization_XmlAttributeEventArgs.linePosition");
 
 }  // namespace pha::game

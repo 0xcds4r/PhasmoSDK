@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ISubsystemDescriptor;
-
-struct alignas(8) UnityEngine_IntegratedSubsystem : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
-    ::pha::game::UnityEngine_ISubsystemDescriptor* m_SubsystemDescriptor;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_IntegratedSubsystem : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    Il2CppObject* m_SubsystemDescriptor;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.IntegratedSubsystem");
+        return klass;
+    }
+    void SetHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Destroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Destroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_running() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_running", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_valid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsRunning() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRunning", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void SetHandle_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHandle_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Start_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Stop_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool IsRunning_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRunning_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_IntegratedSubsystem) == 0x20, "sizeof(UnityEngine_IntegratedSubsystem)");
+static_assert(offsetof(UnityEngine_IntegratedSubsystem, m_Ptr) == 0x10, "UnityEngine_IntegratedSubsystem.m_Ptr");
+static_assert(offsetof(UnityEngine_IntegratedSubsystem, m_SubsystemDescriptor) == 0x18, "UnityEngine_IntegratedSubsystem.m_SubsystemDescriptor");
 
 }  // namespace pha::game

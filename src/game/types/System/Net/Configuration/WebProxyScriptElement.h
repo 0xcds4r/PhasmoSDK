@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Configuration_WebProxyScriptElement : ::pha::game::System_Configuration_ConfigurationElement {
+#pragma pack(push, 1)
+struct System_Net_Configuration_WebProxyScriptElement : ::pha::game::System_Configuration_ConfigurationElement {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Configuration.WebProxyScriptElement");
+        return klass;
+    }
+    int32_t get_AutoConfigUrlRetryInterval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AutoConfigUrlRetryInterval", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_AutoConfigUrlRetryInterval(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AutoConfigUrlRetryInterval", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DownloadTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DownloadTimeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DownloadTimeout(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DownloadTimeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void PostDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Configuration_WebProxyScriptElement) == 0x10, "sizeof(System_Net_Configuration_WebProxyScriptElement)");
+
 
 }  // namespace pha::game

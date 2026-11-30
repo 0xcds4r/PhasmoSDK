@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,190 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_RandomNumberGenerator;
-struct System_Security_Cryptography_SymmetricAlgorithm;
-
-struct alignas(8) Mono_Security_Cryptography_SymmetricTransform : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Security_Cryptography_SymmetricAlgorithm* algo;  // 0x10
+#pragma pack(push, 1)
+struct Mono_Security_Cryptography_SymmetricTransform : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* algo;  // 0x10
     bool encrypt;  // 0x18
     uint8_t _pad_0x19[0x3];
     int32_t BlockSizeByte;  // 0x1c
-    Il2CppArray<uint8_t>* temp;  // 0x20
-    Il2CppArray<uint8_t>* temp2;  // 0x28
-    Il2CppArray<uint8_t>* workBuff;  // 0x30
-    Il2CppArray<uint8_t>* workout;  // 0x38
-    int32_t padmode;  // 0x40
-    int32_t FeedBackByte;  // 0x44
+    uint8_t temp;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    uint8_t temp2;  // 0x28
+    uint8_t _pad_0x29[0x7];
+    uint8_t workBuff;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    uint8_t workout;  // 0x38
+    uint8_t _pad_0x39[0x7];
+    Il2CppObject* padmode;  // 0x40
+    int32_t FeedBackByte() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
     bool m_disposed;  // 0x48
     bool lastBlock;  // 0x49
     uint8_t _pad_0x4a[0x6];
-    ::pha::game::System_Security_Cryptography_RandomNumberGenerator* _rng;  // 0x50
+    Il2CppObject* _rng;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Cryptography.SymmetricTransform");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CanTransformMultipleBlocks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanTransformMultipleBlocks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanReuseTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanReuseTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_InputBlockSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InputBlockSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_OutputBlockSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OutputBlockSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Transform(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Transform", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ECB(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ECB", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CBC(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CBC", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CFB(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CFB", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OFB(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OFB", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CTS(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CTS", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CheckInput(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckInput", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    int32_t TransformBlock(uint8_t a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransformBlock", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    bool get_KeepLastBlock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeepLastBlock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t InternalTransformBlock(uint8_t a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalTransformBlock", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    void Random(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Random", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ThrowBadPaddingException(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowBadPaddingException", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t FinalEncrypt(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinalEncrypt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
+    uint8_t FinalDecrypt(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinalDecrypt", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
+    uint8_t TransformFinalBlock(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransformFinalBlock", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Cryptography_SymmetricTransform) == 0x58, "sizeof(Mono_Security_Cryptography_SymmetricTransform)");
+static_assert(offsetof(Mono_Security_Cryptography_SymmetricTransform, algo) == 0x10, "Mono_Security_Cryptography_SymmetricTransform.algo");
+static_assert(offsetof(Mono_Security_Cryptography_SymmetricTransform, encrypt) == 0x18, "Mono_Security_Cryptography_SymmetricTransform.encrypt");
+static_assert(offsetof(Mono_Security_Cryptography_SymmetricTransform, BlockSizeByte) == 0x1c, "Mono_Security_Cryptography_SymmetricTransform.BlockSizeByte");
+static_assert(offsetof(Mono_Security_Cryptography_SymmetricTransform, temp) == 0x20, "Mono_Security_Cryptography_SymmetricTransform.temp");
+static_assert(offsetof(Mono_Security_Cryptography_SymmetricTransform, temp2) == 0x28, "Mono_Security_Cryptography_SymmetricTransform.temp2");
+static_assert(offsetof(Mono_Security_Cryptography_SymmetricTransform, workBuff) == 0x30, "Mono_Security_Cryptography_SymmetricTransform.workBuff");
+static_assert(offsetof(Mono_Security_Cryptography_SymmetricTransform, workout) == 0x38, "Mono_Security_Cryptography_SymmetricTransform.workout");
+static_assert(offsetof(Mono_Security_Cryptography_SymmetricTransform, padmode) == 0x40, "Mono_Security_Cryptography_SymmetricTransform.padmode");
+static_assert(offsetof(Mono_Security_Cryptography_SymmetricTransform, m_disposed) == 0x48, "Mono_Security_Cryptography_SymmetricTransform.m_disposed");
+static_assert(offsetof(Mono_Security_Cryptography_SymmetricTransform, lastBlock) == 0x49, "Mono_Security_Cryptography_SymmetricTransform.lastBlock");
+static_assert(offsetof(Mono_Security_Cryptography_SymmetricTransform, _rng) == 0x50, "Mono_Security_Cryptography_SymmetricTransform._rng");
 
 }  // namespace pha::game

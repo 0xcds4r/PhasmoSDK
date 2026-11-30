@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_XR_Bone {
     uint32_t m_ParentBoneIndex;  // 0x0
-    ::pha::unity::Vector3 m_Position;  // 0x4
-    ::pha::unity::Quaternion m_Rotation;  // 0x10
+    Il2CppObject* m_Position;  // 0x4
+    uint8_t _pad_0xc[0x4];
+    Il2CppObject* m_Rotation;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.Bone");
+        return klass;
+    }
+    uint32_t get_parentBoneIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parentBoneIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_parentBoneIndex(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parentBoneIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_Bone) == 0x20, "sizeof(UnityEngine_InputSystem_XR_Bone)");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Bone, m_ParentBoneIndex) == 0x0, "UnityEngine_InputSystem_XR_Bone.m_ParentBoneIndex");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Bone, m_Position) == 0x4, "UnityEngine_InputSystem_XR_Bone.m_Position");
+static_assert(offsetof(UnityEngine_InputSystem_XR_Bone, m_Rotation) == 0x10, "UnityEngine_InputSystem_XR_Bone.m_Rotation");
 
 }  // namespace pha::game

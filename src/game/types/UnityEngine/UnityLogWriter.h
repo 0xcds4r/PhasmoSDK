@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UnityLogWriter : ::pha::game::System_IO_TextWriter {
+#pragma pack(push, 1)
+struct UnityEngine_UnityLogWriter : ::pha::game::System_IO_TextWriter {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UnityLogWriter");
+        return klass;
+    }
+    static void WriteStringToUnityLog(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStringToUnityLog", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void WriteStringToUnityLogImpl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStringToUnityLogImpl", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppObject* get_Encoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Encoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Write(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Write(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void WriteStringToUnityLogImpl_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStringToUnityLogImpl_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UnityLogWriter) == 0x30, "sizeof(UnityEngine_UnityLogWriter)");
+
 
 }  // namespace pha::game

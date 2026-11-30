@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/AudioConfiguration.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,35 +28,114 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioClip;
-struct Unity_Services_Vivox_AudioTaps_VivoxAudioTap;
-
-struct alignas(8) Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Vivox_AudioTaps_VivoxAudioTap* m_owner;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_owner;  // 0x10
     int32_t m_ownerTapId;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_AudioConfiguration m_cachedAudioConfig;  // 0x20
-    uint8_t _pad_0x34[0x4];
-    ::pha::unity::AudioSource* m_audioSource;  // 0x38
-    ::pha::game::UnityEngine_AudioClip* m_streamClip;  // 0x40
-    int32_t m_internalAudioPeriodFrames;  // 0x48
-    int32_t m_streamClipTotalFramesSize;  // 0x4c
-    int32_t m_writePointer;  // 0x50
-    int32_t m_lastReadPointer;  // 0x54
-    int32_t m_readPointer;  // 0x58
-    int32_t m_minLatencyFrames;  // 0x5c
-    int32_t m_maxLatencyFrames;  // 0x60
+    Il2CppObject* m_cachedAudioConfig;  // 0x1c
+    uint8_t _pad_0x24[0xc];
+    Il2CppObject* m_audioSource;  // 0x30
+    Il2CppObject* m_streamClip;  // 0x38
+    int32_t m_internalAudioPeriodFrames;  // 0x40
+    int32_t m_streamClipTotalFramesSize;  // 0x44
+    int32_t m_writePointer;  // 0x48
+    int32_t m_lastReadPointer;  // 0x4c
+    int32_t m_readPointer;  // 0x50
+    int32_t m_minLatencyFrames;  // 0x54
+    int32_t m_maxLatencyFrames;  // 0x58
+    uint8_t _pad_0x5c[0x4];
+    float m_internalBuffer;  // 0x60
     uint8_t _pad_0x64[0x4];
-    Il2CppArray<float>* m_internalBuffer;  // 0x68
-    Il2CppArray<float>* m_silenceBuffer;  // 0x70
-    Il2CppArray<float>* m_silenceBufferForAudioPeriod;  // 0x78
-    int32_t m_missedReads;  // 0x80
-    uint8_t _pad_0x84[0x4];
-    double m_lastDspTime;  // 0x88
-    int32_t m_BufferedAudio;  // 0x90
-    int32_t VxErrorNoMoreData;  // 0x94
+    float m_silenceBuffer;  // 0x68
+    uint8_t _pad_0x6c[0x4];
+    float m_silenceBufferForAudioPeriod;  // 0x70
+    uint8_t _pad_0x74[0x4];
+    int32_t m_missedReads;  // 0x78
+    uint8_t _pad_0x7c[0x4];
+    double m_lastDspTime;  // 0x80
+    int32_t m_BufferedAudio;  // 0x88
+    int32_t VxErrorNoMoreData;  // 0x8c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.AudioTaps.VivoxAudioProcessor");
+        return klass;
+    }
+    bool IsReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReady", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InitializeAudioConfiguration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeAudioConfiguration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UninitializeAudioConfiguration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UninitializeAudioConfiguration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAudioConfigurationChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAudioConfigurationChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitializeResources(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeResources", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float ProcessAudio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessAudio", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void SilenceAudioClipData(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SilenceAudioClipData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor) == 0x98, "sizeof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor)");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_owner) == 0x10, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_owner");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_ownerTapId) == 0x18, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_ownerTapId");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_cachedAudioConfig) == 0x1c, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_cachedAudioConfig");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_audioSource) == 0x30, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_audioSource");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_streamClip) == 0x38, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_streamClip");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_internalAudioPeriodFrames) == 0x40, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_internalAudioPeriodFrames");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_streamClipTotalFramesSize) == 0x44, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_streamClipTotalFramesSize");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_writePointer) == 0x48, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_writePointer");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_lastReadPointer) == 0x4c, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_lastReadPointer");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_readPointer) == 0x50, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_readPointer");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_minLatencyFrames) == 0x54, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_minLatencyFrames");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_maxLatencyFrames) == 0x58, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_maxLatencyFrames");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_internalBuffer) == 0x60, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_internalBuffer");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_silenceBuffer) == 0x68, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_silenceBuffer");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_silenceBufferForAudioPeriod) == 0x70, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_silenceBufferForAudioPeriod");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_missedReads) == 0x78, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_missedReads");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_lastDspTime) == 0x80, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_lastDspTime");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, m_BufferedAudio) == 0x88, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.m_BufferedAudio");
+static_assert(offsetof(Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor, VxErrorNoMoreData) == 0x8c, "Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor.VxErrorNoMoreData");
 
 }  // namespace pha::game

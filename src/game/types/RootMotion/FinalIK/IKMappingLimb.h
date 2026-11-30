@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKMapping_BoneMap;
+struct IKMapping_BoneMap;
 
-struct alignas(8) RootMotion_FinalIK_IKMappingLimb : ::pha::game::RootMotion_FinalIK_IKMapping {
-    ::pha::unity::Transform* parentBone;  // 0x10
-    ::pha::unity::Transform* bone1;  // 0x18
-    ::pha::unity::Transform* bone2;  // 0x20
-    ::pha::unity::Transform* bone3;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKMappingLimb : ::pha::game::RootMotion_FinalIK_IKMapping {
+    Il2CppObject* parentBone;  // 0x10
+    Il2CppObject* bone1;  // 0x18
+    Il2CppObject* bone2;  // 0x20
+    Il2CppObject* bone3;  // 0x28
     float maintainRotationWeight;  // 0x30
     float weight;  // 0x34
     bool updatePlaneRotations;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::RootMotion_FinalIK_IKMapping_BoneMap* boneMapParent;  // 0x40
-    ::pha::game::RootMotion_FinalIK_IKMapping_BoneMap* boneMap1;  // 0x48
-    ::pha::game::RootMotion_FinalIK_IKMapping_BoneMap* boneMap2;  // 0x50
-    ::pha::game::RootMotion_FinalIK_IKMapping_BoneMap* boneMap3;  // 0x58
+    ::pha::game::IKMapping_BoneMap* boneMapParent;  // 0x40
+    ::pha::game::IKMapping_BoneMap* boneMap1;  // 0x48
+    ::pha::game::IKMapping_BoneMap* boneMap2;  // 0x50
+    ::pha::game::IKMapping_BoneMap* boneMap3;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKMappingLimb");
+        return klass;
+    }
+    bool IsValid(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    ::pha::game::IKMapping_BoneMap* GetBoneMap(::pha::game::IKMappingLimb_BoneMapType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBoneMap", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKMapping_BoneMap*>(this, a0);
+    }
+    void SetLimbOrientation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLimbOrientation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetBones(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBones", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Initiate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadPose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WritePose(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePose", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKMappingLimb) == 0x60, "sizeof(RootMotion_FinalIK_IKMappingLimb)");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingLimb, parentBone) == 0x10, "RootMotion_FinalIK_IKMappingLimb.parentBone");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingLimb, bone1) == 0x18, "RootMotion_FinalIK_IKMappingLimb.bone1");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingLimb, bone2) == 0x20, "RootMotion_FinalIK_IKMappingLimb.bone2");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingLimb, bone3) == 0x28, "RootMotion_FinalIK_IKMappingLimb.bone3");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingLimb, maintainRotationWeight) == 0x30, "RootMotion_FinalIK_IKMappingLimb.maintainRotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingLimb, weight) == 0x34, "RootMotion_FinalIK_IKMappingLimb.weight");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingLimb, updatePlaneRotations) == 0x38, "RootMotion_FinalIK_IKMappingLimb.updatePlaneRotations");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingLimb, boneMapParent) == 0x40, "RootMotion_FinalIK_IKMappingLimb.boneMapParent");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingLimb, boneMap1) == 0x48, "RootMotion_FinalIK_IKMappingLimb.boneMap1");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingLimb, boneMap2) == 0x50, "RootMotion_FinalIK_IKMappingLimb.boneMap2");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingLimb, boneMap3) == 0x58, "RootMotion_FinalIK_IKMappingLimb.boneMap3");
 
 }  // namespace pha::game

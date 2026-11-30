@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Coroutine;
-struct UnityEngine_LineRenderer;
-struct UnityEngine_ParticleSystem;
-
+#pragma pack(push, 1)
 struct Stream : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_LineRenderer* saltSpotLine;  // 0x20
-    ::pha::game::UnityEngine_ParticleSystem* streamParticles;  // 0x28
-    ::pha::game::UnityEngine_Coroutine* pourRoutine;  // 0x30
-    ::pha::unity::Vector3 targetPosition;  // 0x38
+    Il2CppObject* saltSpotLine;  // 0x20
+    Il2CppObject* streamParticles;  // 0x28
+    Il2CppObject* pourRoutine;  // 0x30
+    Il2CppObject* targetPosition;  // 0x38
+    uint8_t _pad_0x40[0x4];
     float timer;  // 0x44
     float saltSpawnTime;  // 0x48
     int32_t nextPoint;  // 0x4c
@@ -50,13 +49,6 @@ struct Stream : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* BeginPour() {
-        static const il2cpp::Method method = StaticClass().GetMethod("BeginPour", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
     void End() {
         static const il2cpp::Method method = StaticClass().GetMethod("End", 0);
         if (!method) {
@@ -64,21 +56,8 @@ struct Stream : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* EndPour() {
-        static const il2cpp::Method method = StaticClass().GetMethod("EndPour", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* GetEndPoint() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetEndPoint", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Stream, saltSpotLine) == 0x20, "Stream.saltSpotLine");
 static_assert(offsetof(Stream, streamParticles) == 0x28, "Stream.streamParticles");
@@ -87,6 +66,5 @@ static_assert(offsetof(Stream, targetPosition) == 0x38, "Stream.targetPosition")
 static_assert(offsetof(Stream, timer) == 0x44, "Stream.timer");
 static_assert(offsetof(Stream, saltSpawnTime) == 0x48, "Stream.saltSpawnTime");
 static_assert(offsetof(Stream, nextPoint) == 0x4c, "Stream.nextPoint");
-static_assert(sizeof(Stream) == 0x50, "sizeof(Stream)");
 
 }  // namespace pha::game

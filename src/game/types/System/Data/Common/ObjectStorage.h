@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,166 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_Common_ObjectStorage : ::pha::game::System_Data_Common_DataStorage {
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _values;  // 0x50
+#pragma pack(push, 1)
+struct System_Data_Common_ObjectStorage : ::pha::game::System_Data_Common_DataStorage {
+    Il2CppObject* _values;  // 0x50
     bool _implementsIXmlSerializable;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.ObjectStorage");
+        return klass;
+    }
+    Il2CppObject* Aggregate(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Aggregate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t Compare(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t CompareValueTo(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareValueTo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t CompareTo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareTo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t CompareWithFamilies(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareWithFamilies", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void Copy(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Get(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    ::pha::game::ObjectStorage_Families GetFamily(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFamily", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ObjectStorage_Families>(this, a0);
+    }
+    bool IsNull(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNull", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Set(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCapacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ConvertXmlToObject(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertXmlToObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ConvertXmlToObject(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertXmlToObject", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppString* ConvertObjectToXml(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertObjectToXml", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void ConvertObjectToXml(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertObjectToXml", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetEmptyStorage(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEmptyStorage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CopyValue(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyValue", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetStorage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStorage", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void VerifyIDynamicMetaObjectProvider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyIDynamicMetaObjectProvider", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetXmlSerializer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXmlSerializer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetXmlSerializer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXmlSerializer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
     uint8_t _tail_0x59[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_ObjectStorage) == 0x60, "sizeof(System_Data_Common_ObjectStorage)");
+static_assert(offsetof(System_Data_Common_ObjectStorage, _values) == 0x50, "System_Data_Common_ObjectStorage._values");
+static_assert(offsetof(System_Data_Common_ObjectStorage, _implementsIXmlSerializable) == 0x58, "System_Data_Common_ObjectStorage._implementsIXmlSerializable");
 
 }  // namespace pha::game

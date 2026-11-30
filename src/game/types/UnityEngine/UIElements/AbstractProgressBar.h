@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_Label;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_AbstractProgressBar : ::pha::game::UnityEngine_UIElements_BindableElement {
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Background;  // 0x3d8
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Progress;  // 0x3e0
-    ::pha::game::UnityEngine_UIElements_Label* m_Title;  // 0x3e8
-    float m_LowValue;  // 0x3f0
-    float m_HighValue;  // 0x3f4
-    float m_Value;  // 0x3f8
-    uint8_t _tail_0x3fc[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_AbstractProgressBar : ::pha::game::UnityEngine_UIElements_BindableElement {
+    Il2CppObject* m_Background;  // 0x4b8
+    Il2CppObject* m_Progress;  // 0x4c0
+    Il2CppObject* m_Title;  // 0x4c8
+    float m_LowValue;  // 0x4d0
+    float m_HighValue;  // 0x4d4
+    float m_Value;  // 0x4d8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.AbstractProgressBar");
+        return klass;
+    }
+    Il2CppString* get_title() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_title", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_title(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_title", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_lowValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lowValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_lowValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lowValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_highValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_highValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_highValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGeometryChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGeometryChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_value(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValueWithoutNotify(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetProgress(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float CalculateOppositeProgressWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateOppositeProgressWidth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    uint8_t _tail_0x4dc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_AbstractProgressBar) == 0x400, "sizeof(UnityEngine_UIElements_AbstractProgressBar)");
+static_assert(offsetof(UnityEngine_UIElements_AbstractProgressBar, m_Background) == 0x4b8, "UnityEngine_UIElements_AbstractProgressBar.m_Background");
+static_assert(offsetof(UnityEngine_UIElements_AbstractProgressBar, m_Progress) == 0x4c0, "UnityEngine_UIElements_AbstractProgressBar.m_Progress");
+static_assert(offsetof(UnityEngine_UIElements_AbstractProgressBar, m_Title) == 0x4c8, "UnityEngine_UIElements_AbstractProgressBar.m_Title");
+static_assert(offsetof(UnityEngine_UIElements_AbstractProgressBar, m_LowValue) == 0x4d0, "UnityEngine_UIElements_AbstractProgressBar.m_LowValue");
+static_assert(offsetof(UnityEngine_UIElements_AbstractProgressBar, m_HighValue) == 0x4d4, "UnityEngine_UIElements_AbstractProgressBar.m_HighValue");
+static_assert(offsetof(UnityEngine_UIElements_AbstractProgressBar, m_Value) == 0x4d8, "UnityEngine_UIElements_AbstractProgressBar.m_Value");
 
 }  // namespace pha::game

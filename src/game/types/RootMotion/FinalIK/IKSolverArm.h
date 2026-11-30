@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,25 +30,125 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolverVR_Arm;
-struct RootMotion_FinalIK_IKSolver_Point;
+struct IKSolverVR_Arm;
+struct IKSolver_Point;
 
-struct alignas(8) RootMotion_FinalIK_IKSolverArm : ::pha::game::RootMotion_FinalIK_IKSolver {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolverArm : ::pha::game::RootMotion_FinalIK_IKSolver {
     float IKRotationWeight;  // 0x58
-    ::pha::unity::Quaternion IKRotation;  // 0x5c
-    uint8_t _pad_0x6c[0x4];
-    ::pha::game::RootMotion_FinalIK_IKSolver_Point* chest;  // 0x70
-    ::pha::game::RootMotion_FinalIK_IKSolver_Point* shoulder;  // 0x78
-    ::pha::game::RootMotion_FinalIK_IKSolver_Point* upperArm;  // 0x80
-    ::pha::game::RootMotion_FinalIK_IKSolver_Point* forearm;  // 0x88
-    ::pha::game::RootMotion_FinalIK_IKSolver_Point* hand;  // 0x90
+    Il2CppObject* IKRotation;  // 0x5c
+    uint8_t _pad_0x64[0xc];
+    ::pha::game::IKSolver_Point* chest;  // 0x70
+    ::pha::game::IKSolver_Point* shoulder;  // 0x78
+    ::pha::game::IKSolver_Point* upperArm;  // 0x80
+    ::pha::game::IKSolver_Point* forearm;  // 0x88
+    ::pha::game::IKSolver_Point* hand;  // 0x90
     bool isLeft;  // 0x98
     uint8_t _pad_0x99[0x7];
-    ::pha::game::RootMotion_FinalIK_IKSolverVR_Arm* arm;  // 0xa0
-    Il2CppArray<::pha::unity::Vector3*>* positions;  // 0xa8
-    Il2CppArray<::pha::unity::Quaternion*>* rotations;  // 0xb0
+    ::pha::game::IKSolverVR_Arm* arm;  // 0xa0
+    Il2CppObject* positions;  // 0xa8
+    Il2CppObject* rotations;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolverArm");
+        return klass;
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SetRotationWeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRotationWeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool SetChain(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChain", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
+    ::pha::game::IKSolver_Point* GetPoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this);
+    }
+    ::pha::game::IKSolver_Point* GetPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this, a0);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Solve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Solve", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Read() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Write() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolverArm) == 0xb8, "sizeof(RootMotion_FinalIK_IKSolverArm)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverArm, IKRotationWeight) == 0x58, "RootMotion_FinalIK_IKSolverArm.IKRotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverArm, IKRotation) == 0x5c, "RootMotion_FinalIK_IKSolverArm.IKRotation");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverArm, chest) == 0x70, "RootMotion_FinalIK_IKSolverArm.chest");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverArm, shoulder) == 0x78, "RootMotion_FinalIK_IKSolverArm.shoulder");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverArm, upperArm) == 0x80, "RootMotion_FinalIK_IKSolverArm.upperArm");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverArm, forearm) == 0x88, "RootMotion_FinalIK_IKSolverArm.forearm");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverArm, hand) == 0x90, "RootMotion_FinalIK_IKSolverArm.hand");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverArm, isLeft) == 0x98, "RootMotion_FinalIK_IKSolverArm.isLeft");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverArm, arm) == 0xa0, "RootMotion_FinalIK_IKSolverArm.arm");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverArm, positions) == 0xa8, "RootMotion_FinalIK_IKSolverArm.positions");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverArm, rotations) == 0xb0, "RootMotion_FinalIK_IKSolverArm.rotations");
 
 }  // namespace pha::game

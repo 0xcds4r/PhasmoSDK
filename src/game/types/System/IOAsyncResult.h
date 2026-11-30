@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,88 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_AsyncCallback;
-struct System_Threading_ManualResetEvent;
-
-struct alignas(8) System_IOAsyncResult : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_AsyncCallback* async_callback;  // 0x10
+#pragma pack(push, 1)
+struct System_IOAsyncResult : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* async_callback;  // 0x10
     Il2CppObject* async_state;  // 0x18
-    ::pha::game::System_Threading_ManualResetEvent* wait_handle;  // 0x20
+    Il2CppObject* wait_handle;  // 0x20
     bool completed_synchronously;  // 0x28
     bool completed;  // 0x29
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IOAsyncResult");
+        return klass;
+    }
+    void Init(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_AsyncCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AsyncState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AsyncWaitHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncWaitHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_CompletedSynchronously() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompletedSynchronously", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CompletedSynchronously(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CompletedSynchronously", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsCompleted(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompleteDisposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteDisposed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x2a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IOAsyncResult) == 0x30, "sizeof(System_IOAsyncResult)");
+static_assert(offsetof(System_IOAsyncResult, async_callback) == 0x10, "System_IOAsyncResult.async_callback");
+static_assert(offsetof(System_IOAsyncResult, async_state) == 0x18, "System_IOAsyncResult.async_state");
+static_assert(offsetof(System_IOAsyncResult, wait_handle) == 0x20, "System_IOAsyncResult.wait_handle");
+static_assert(offsetof(System_IOAsyncResult, completed_synchronously) == 0x28, "System_IOAsyncResult.completed_synchronously");
+static_assert(offsetof(System_IOAsyncResult, completed) == 0x29, "System_IOAsyncResult.completed");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Reactor/MetaProgressTarget_TMP_Text_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,21 +28,110 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_StringBuilder;
-
-struct alignas(8) Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget : ::pha::game::Doozy_Runtime_Reactor_MetaProgressTarget_TMP_Text_ {
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x20];
     bool WholeNumbers;  // 0x30
     bool UseMultiplier;  // 0x31
     uint8_t _pad_0x32[0x2];
     float Multiplier;  // 0x34
-    ::pha::il2cpp::Il2CppString* Prefix;  // 0x38
-    ::pha::il2cpp::Il2CppString* Suffix;  // 0x40
-    bool m_Initialized;  // 0x48
+    Il2CppString* Prefix;  // 0x38
+    Il2CppString* Suffix;  // 0x40
+    bool field_48;  // 0x48
     uint8_t _pad_0x49[0x3];
-    float m_TargetValue;  // 0x4c
-    ::pha::game::System_Text_StringBuilder* m_StringBuilder;  // 0x50
+    float field_4c;  // 0x4c
+    Il2CppObject* field_50;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Targets.ProgressTargets.TextMeshProProgressTarget");
+        return klass;
+    }
+    bool get_wholeNumbers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wholeNumbers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdateTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_multiplier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_multiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_useMultiplier(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useMultiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_suffix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_suffix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_useMultiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useMultiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_multiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_prefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_prefix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_wholeNumbers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wholeNumbers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_suffix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_suffix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget) == 0x58, "sizeof(Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget, WholeNumbers) == 0x30, "Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget.WholeNumbers");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget, UseMultiplier) == 0x31, "Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget.UseMultiplier");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget, Multiplier) == 0x34, "Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget.Multiplier");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget, Prefix) == 0x38, "Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget.Prefix");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget, Suffix) == 0x40, "Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget.Suffix");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget, field_48) == 0x48, "Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget.field_48");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget, field_4c) == 0x4c, "Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget.field_4c");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget, field_50) == 0x50, "Doozy_Runtime_Reactor_Targets_ProgressTargets_TextMeshProProgressTarget.field_50");
 
 }  // namespace pha::game

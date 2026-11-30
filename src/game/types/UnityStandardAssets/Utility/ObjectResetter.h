@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Transform_;
-
-struct alignas(8) UnityStandardAssets_Utility_ObjectResetter : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Vector3 originalPosition;  // 0x20
-    ::pha::unity::Quaternion originalRotation;  // 0x2c
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_Collections_Generic_List_Transform_* originalStructure;  // 0x40
-    ::pha::unity::Rigidbody* Rigidbody;  // 0x48
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_ObjectResetter : ::pha::unity::MonoBehaviour {
+    Il2CppObject* originalPosition;  // 0x20
+    uint8_t _pad_0x28[0x4];
+    Il2CppObject* originalRotation;  // 0x2c
+    uint8_t _pad_0x34[0xc];
+    Il2CppObject* originalStructure;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.ObjectResetter");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DelayedReset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DelayedReset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ResetCoroutine(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetCoroutine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_ObjectResetter) == 0x50, "sizeof(UnityStandardAssets_Utility_ObjectResetter)");
+static_assert(offsetof(UnityStandardAssets_Utility_ObjectResetter, originalPosition) == 0x20, "UnityStandardAssets_Utility_ObjectResetter.originalPosition");
+static_assert(offsetof(UnityStandardAssets_Utility_ObjectResetter, originalRotation) == 0x2c, "UnityStandardAssets_Utility_ObjectResetter.originalRotation");
+static_assert(offsetof(UnityStandardAssets_Utility_ObjectResetter, originalStructure) == 0x40, "UnityStandardAssets_Utility_ObjectResetter.originalStructure");
+static_assert(offsetof(UnityStandardAssets_Utility_ObjectResetter, field_48) == 0x48, "UnityStandardAssets_Utility_ObjectResetter.field_48");
 
 }  // namespace pha::game

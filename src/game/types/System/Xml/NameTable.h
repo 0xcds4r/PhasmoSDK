@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_NameTable_Entry;
+struct NameTable_Entry;
 
-struct alignas(8) System_Xml_NameTable : ::pha::game::System_Xml_XmlNameTable {
-    Il2CppArray<::pha::game::System_Xml_NameTable_Entry*>* entries;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_NameTable : ::pha::game::System_Xml_XmlNameTable {
+    ::pha::game::NameTable_Entry* entries;  // 0x10
     int32_t count;  // 0x18
     int32_t mask;  // 0x1c
     int32_t hashCodeRandomizer;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.NameTable");
+        return klass;
+    }
+    Il2CppString* Add(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* Add(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    Il2CppString* Get(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* AddEntry(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddEntry", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    void Grow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool TextEquals(Il2CppString* a0, char16_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TextEquals", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_NameTable) == 0x28, "sizeof(System_Xml_NameTable)");
+static_assert(offsetof(System_Xml_NameTable, entries) == 0x10, "System_Xml_NameTable.entries");
+static_assert(offsetof(System_Xml_NameTable, count) == 0x18, "System_Xml_NameTable.count");
+static_assert(offsetof(System_Xml_NameTable, mask) == 0x1c, "System_Xml_NameTable.mask");
+static_assert(offsetof(System_Xml_NameTable, hashCodeRandomizer) == 0x20, "System_Xml_NameTable.hashCodeRandomizer");
 
 }  // namespace pha::game

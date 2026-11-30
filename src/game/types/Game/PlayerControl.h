@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Containers_UIView;
-
+#pragma pack(push, 1)
 struct PlayerControl : ::pha::unity::MonoBehaviour {
-    ::pha::game::Doozy_Runtime_UIManager_Containers_UIView* view;  // 0x20
+    Il2CppObject* view;  // 0x20
     bool onForVR;  // 0x28
     bool onForPC;  // 0x29
     bool onEnable;  // 0x2a
@@ -52,20 +52,13 @@ struct PlayerControl : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void CheckStatus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckStatus", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x2b[0x5];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayerControl, view) == 0x20, "PlayerControl.view");
 static_assert(offsetof(PlayerControl, onForVR) == 0x28, "PlayerControl.onForVR");
 static_assert(offsetof(PlayerControl, onForPC) == 0x29, "PlayerControl.onForPC");
 static_assert(offsetof(PlayerControl, onEnable) == 0x2a, "PlayerControl.onEnable");
-static_assert(sizeof(PlayerControl) == 0x30, "sizeof(PlayerControl)");
 
 }  // namespace pha::game

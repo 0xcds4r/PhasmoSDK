@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_UserSignals_ObservableSignalList;
-struct System_Action;
-struct System_Collections_Generic_List_Signal_;
+struct UserSignals_ObservableSignalList;
 
-struct alignas(8) Micosmo_SensorToolkit_UserSignals : ::pha::game::Micosmo_SensorToolkit_Sensor {
-    ::pha::game::Micosmo_SensorToolkit_UserSignals_ObservableSignalList* inputSignals;  // 0xc0
-    ::pha::game::System_Action* OnPulsed;  // 0xc8
-    ::pha::game::System_Collections_Generic_List_Signal_* workList;  // 0xd0
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_UserSignals : ::pha::game::Micosmo_SensorToolkit_Sensor {
+    ::pha::game::UserSignals_ObservableSignalList* inputSignals;  // 0xc0
+    Il2CppObject* field_c8;  // 0xc8
+    Il2CppObject* field_d0;  // 0xd0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.UserSignals");
+        return klass;
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void remove_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::UserSignals_ObservableSignalList* get_InputSignals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InputSignals", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UserSignals_ObservableSignalList*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PulseAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PulseAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_UserSignals) == 0xd8, "sizeof(Micosmo_SensorToolkit_UserSignals)");
+static_assert(offsetof(Micosmo_SensorToolkit_UserSignals, inputSignals) == 0xc0, "Micosmo_SensorToolkit_UserSignals.inputSignals");
+static_assert(offsetof(Micosmo_SensorToolkit_UserSignals, field_c8) == 0xc8, "Micosmo_SensorToolkit_UserSignals.field_c8");
+static_assert(offsetof(Micosmo_SensorToolkit_UserSignals, field_d0) == 0xd0, "Micosmo_SensorToolkit_UserSignals.field_d0");
 
 }  // namespace pha::game

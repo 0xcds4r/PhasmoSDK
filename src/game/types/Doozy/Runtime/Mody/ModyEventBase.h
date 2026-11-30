@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ModyActionRunner_;
-
-struct alignas(8) Doozy_Runtime_Mody_ModyEventBase : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* EventName;  // 0x10
-    ::pha::game::System_Collections_Generic_List_ModyActionRunner_* Runners;  // 0x18
+#pragma pack(push, 1)
+struct Doozy_Runtime_Mody_ModyEventBase : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* EventName;  // 0x10
+    Il2CppObject* Runners;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Mody.ModyEventBase");
+        return klass;
+    }
+    bool get_hasRunners() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasRunners", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasCallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Mody_ModyEventBase) == 0x20, "sizeof(Doozy_Runtime_Mody_ModyEventBase)");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyEventBase, EventName) == 0x10, "Doozy_Runtime_Mody_ModyEventBase.EventName");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyEventBase, Runners) == 0x18, "Doozy_Runtime_Mody_ModyEventBase.Runners");
 
 }  // namespace pha::game

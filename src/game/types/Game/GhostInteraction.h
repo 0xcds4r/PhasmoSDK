@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Door;
 struct GhostAI;
+struct ParanormalSoundConfiguration;
 struct PhotonObjectInteract;
-struct Photon_Pun_PhotonView;
-struct System_Collections_Generic_List_AudioClip_;
 
+#pragma pack(push, 1)
 struct GhostInteraction : ::pha::unity::MonoBehaviour {
     ::pha::game::GhostAI* ghostAI;  // 0x20
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x28
-    ::pha::game::System_Collections_Generic_List_AudioClip_* throwingNoises;  // 0x30
-    ::pha::game::System_Collections_Generic_List_AudioClip_* woodDoorNoises;  // 0x38
-    ::pha::game::System_Collections_Generic_List_AudioClip_* metalDoorNoises;  // 0x40
-    float stepTimer;  // 0x48
-    float parabolicSoundTimer;  // 0x4c
-    ::pha::unity::Transform* footstepSpawnPoint;  // 0x50
-    bool hasWalkedInSalt;  // 0x58
-    uint8_t _pad_0x59[0x3];
-    float walkedInSaltTimer;  // 0x5c
-    int32_t footstepIndex;  // 0x60
-    uint8_t _pad_0x64[0x4];
-    ::pha::il2cpp::Il2CppString* lastGhostFootstepTag;  // 0x68
+    Il2CppObject* view;  // 0x28
+    ::pha::game::ParanormalSoundConfiguration* paranormalSoundConfiguration;  // 0x30
+    Il2CppObject* throwingNoises;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    float field_50;  // 0x50
+    float field_54;  // 0x54
+    Il2CppObject* footstepSpawnPoint;  // 0x58
+    bool hasWalkedInSalt;  // 0x60
+    uint8_t _pad_0x61[0x3];
+    float walkedInSaltTimer;  // 0x64
+    int32_t footstepIndex;  // 0x68
+    uint8_t _pad_0x6c[0x4];
+    Il2CppString* lastGhostFootstepTag;  // 0x70
+    float ghostWhisperSpawnSphereRadius;  // 0x78
+    uint8_t _pad_0x7c[0x4];
+    Il2CppObject* ghostWhisperSpawnCenter;  // 0x80
+    Il2CppObject* field_88;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostInteraction");
         return klass;
     }
+    void SpawnFootstepNetworked(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, bool a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpawnFootstepNetworked", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateThrowingEMF(::pha::game::PhotonObjectInteract* a0, Il2CppObject* a1, bool a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateThrowingEMF", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void GhostWhisper() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GhostWhisper", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlayThrowingNoise(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayThrowingNoise", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CreateAppearedEMF(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAppearedEMF", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SpawnEMFNetworked(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, float a6, float a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpawnEMFNetworked", 9);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    void ResetSaltTimer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetSaltTimer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GhostStep(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GhostStep", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SpawnGhostWhisperNetworked(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpawnGhostWhisperNetworked", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SyncSaltFalse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncSaltFalse", 0);
         if (!method) {
             return;
         }
@@ -66,132 +141,38 @@ struct GhostInteraction : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ResetSaltTimer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetSaltTimer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void GhostWhisper() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GhostWhisper", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SyncSaltFalse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncSaltFalse", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool IsEMFEvidence() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsEMFEvidence", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void CreateInteractionEMF(::pha::game::PhotonObjectInteract* a0, ::pha::game::EMF_EMFInteractionType a1) {
+    void CreateInteractionEMF(::pha::game::PhotonObjectInteract* a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("CreateInteractionEMF", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void CreateInteractionEMF(Il2CppObject* a0, int32_t a1, ::pha::game::EMF_EMFInteractionType a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateInteractionEMF", 3);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void CreateAppearedEMF(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateAppearedEMF", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CreateThrowingEMF(::pha::game::PhotonObjectInteract* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateThrowingEMF", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CreateDoorNoise(::pha::game::Door* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateDoorNoise", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void GhostStep(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GhostStep", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PlayDoorNoise(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayDoorNoise", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void PlayThrowingNoise(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayThrowingNoise", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SpawnEMF(Il2CppObject* a0, ::pha::game::EMF_Type a1, int32_t a2, ::pha::game::EMF_EMFInteractionType a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnEMF", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    void SpawnEMFNetworked(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, Il2CppObject* a5) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnEMFNetworked", 6);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
-    }
-    void SpawnFootstepNetworked(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, bool a4, Il2CppObject* a5) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnFootstepNetworked", 6);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
-    }
-    void SpawnGhostWhisperNetworked(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnGhostWhisperNetworked", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostInteraction, ghostAI) == 0x20, "GhostInteraction.ghostAI");
 static_assert(offsetof(GhostInteraction, view) == 0x28, "GhostInteraction.view");
-static_assert(offsetof(GhostInteraction, throwingNoises) == 0x30, "GhostInteraction.throwingNoises");
-static_assert(offsetof(GhostInteraction, woodDoorNoises) == 0x38, "GhostInteraction.woodDoorNoises");
-static_assert(offsetof(GhostInteraction, metalDoorNoises) == 0x40, "GhostInteraction.metalDoorNoises");
-static_assert(offsetof(GhostInteraction, stepTimer) == 0x48, "GhostInteraction.stepTimer");
-static_assert(offsetof(GhostInteraction, parabolicSoundTimer) == 0x4c, "GhostInteraction.parabolicSoundTimer");
-static_assert(offsetof(GhostInteraction, footstepSpawnPoint) == 0x50, "GhostInteraction.footstepSpawnPoint");
-static_assert(offsetof(GhostInteraction, hasWalkedInSalt) == 0x58, "GhostInteraction.hasWalkedInSalt");
-static_assert(offsetof(GhostInteraction, walkedInSaltTimer) == 0x5c, "GhostInteraction.walkedInSaltTimer");
-static_assert(offsetof(GhostInteraction, footstepIndex) == 0x60, "GhostInteraction.footstepIndex");
-static_assert(offsetof(GhostInteraction, lastGhostFootstepTag) == 0x68, "GhostInteraction.lastGhostFootstepTag");
-static_assert(sizeof(GhostInteraction) == 0x70, "sizeof(GhostInteraction)");
+static_assert(offsetof(GhostInteraction, paranormalSoundConfiguration) == 0x30, "GhostInteraction.paranormalSoundConfiguration");
+static_assert(offsetof(GhostInteraction, throwingNoises) == 0x38, "GhostInteraction.throwingNoises");
+static_assert(offsetof(GhostInteraction, field_40) == 0x40, "GhostInteraction.field_40");
+static_assert(offsetof(GhostInteraction, field_48) == 0x48, "GhostInteraction.field_48");
+static_assert(offsetof(GhostInteraction, field_50) == 0x50, "GhostInteraction.field_50");
+static_assert(offsetof(GhostInteraction, field_54) == 0x54, "GhostInteraction.field_54");
+static_assert(offsetof(GhostInteraction, footstepSpawnPoint) == 0x58, "GhostInteraction.footstepSpawnPoint");
+static_assert(offsetof(GhostInteraction, hasWalkedInSalt) == 0x60, "GhostInteraction.hasWalkedInSalt");
+static_assert(offsetof(GhostInteraction, walkedInSaltTimer) == 0x64, "GhostInteraction.walkedInSaltTimer");
+static_assert(offsetof(GhostInteraction, footstepIndex) == 0x68, "GhostInteraction.footstepIndex");
+static_assert(offsetof(GhostInteraction, lastGhostFootstepTag) == 0x70, "GhostInteraction.lastGhostFootstepTag");
+static_assert(offsetof(GhostInteraction, ghostWhisperSpawnSphereRadius) == 0x78, "GhostInteraction.ghostWhisperSpawnSphereRadius");
+static_assert(offsetof(GhostInteraction, ghostWhisperSpawnCenter) == 0x80, "GhostInteraction.ghostWhisperSpawnCenter");
+static_assert(offsetof(GhostInteraction, field_88) == 0x88, "GhostInteraction.field_88");
 
 }  // namespace pha::game

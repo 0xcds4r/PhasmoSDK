@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_PointerDeviceState : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_PointerDeviceState : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.PointerDeviceState");
+        return klass;
+    }
+    static void RemovePanelData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePanelData", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SavePointerPosition(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SavePointerPosition", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void PressButton(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PressButton", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ReleaseButton(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseButton", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ReleaseAllButtons(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseAllButtons", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetPointerPosition(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPointerPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetPanel(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPanel", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool HasFlagFast(::pha::game::PointerDeviceState_LocationFlag a0, ::pha::game::PointerDeviceState_LocationFlag a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasFlagFast", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool HasLocationFlag(int32_t a0, Il2CppObject* a1, ::pha::game::PointerDeviceState_LocationFlag a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasLocationFlag", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static int32_t GetPressedButtons(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPressedButtons", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool HasAdditionalPressedButtons(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasAdditionalPressedButtons", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void SetPlayerPanelWithSoftPointerCapture(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerPanelWithSoftPointerCapture", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetPlayerPanelWithSoftPointerCapture(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerPanelWithSoftPointerCapture", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_PointerDeviceState) == 0x10, "sizeof(UnityEngine_UIElements_PointerDeviceState)");
+
 
 }  // namespace pha::game

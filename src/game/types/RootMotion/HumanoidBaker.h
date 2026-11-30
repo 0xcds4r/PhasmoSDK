@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/RootMotion/Baker.h"
-#include "game/types/UnityEngine/HumanPose.h"
 
 namespace pha::game {
 
@@ -30,31 +30,101 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_BakerHumanoidQT;
-struct RootMotion_BakerMuscle;
-struct UnityEngine_HumanPoseHandler;
-
-struct alignas(8) RootMotion_HumanoidBaker : ::pha::game::RootMotion_Baker {
+#pragma pack(push, 1)
+struct RootMotion_HumanoidBaker : ::pha::game::RootMotion_Baker {
     bool bakeHandIK;  // 0x98
     uint8_t _pad_0x99[0x3];
     float IKKeyReductionError;  // 0x9c
     int32_t muscleFrameRateDiv;  // 0xa0
     uint8_t _pad_0xa4[0x4];
-    Il2CppArray<::pha::game::RootMotion_BakerMuscle*>* bakerMuscles;  // 0xa8
-    ::pha::game::RootMotion_BakerHumanoidQT* rootQT;  // 0xb0
-    ::pha::game::RootMotion_BakerHumanoidQT* leftFootQT;  // 0xb8
-    ::pha::game::RootMotion_BakerHumanoidQT* rightFootQT;  // 0xc0
-    ::pha::game::RootMotion_BakerHumanoidQT* leftHandQT;  // 0xc8
-    ::pha::game::RootMotion_BakerHumanoidQT* rightHandQT;  // 0xd0
-    Il2CppArray<float>* muscles;  // 0xd8
-    ::pha::game::UnityEngine_HumanPose pose;  // 0xe0
-    ::pha::game::UnityEngine_HumanPoseHandler* handler;  // 0x108
-    ::pha::unity::Vector3 bodyPosition;  // 0x110
-    ::pha::unity::Quaternion bodyRotation;  // 0x11c
+    Il2CppObject* bakerMuscles;  // 0xa8
+    Il2CppObject* rootQT;  // 0xb0
+    Il2CppObject* leftFootQT;  // 0xb8
+    Il2CppObject* rightFootQT;  // 0xc0
+    Il2CppObject* leftHandQT;  // 0xc8
+    Il2CppObject* rightHandQT;  // 0xd0
+    float muscles;  // 0xd8
+    uint8_t _pad_0xdc[0x4];
+    Il2CppObject* pose;  // 0xe0
+    uint8_t _pad_0xe8[0x20];
+    Il2CppObject* handler;  // 0x108
+    Il2CppObject* bodyPosition;  // 0x110
+    uint8_t _pad_0x118[0x4];
+    Il2CppObject* bodyRotation;  // 0x11c
+    uint8_t _pad_0x124[0x8];
     int32_t mN;  // 0x12c
-    ::pha::unity::Quaternion lastBodyRotation;  // 0x130
+    Il2CppObject* lastBodyRotation;  // 0x130
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.HumanoidBaker");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetCharacterRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacterRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnStartBaking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStartBaking", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSetLoopFrame(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSetLoopFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSetCurves(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSetCurves", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSetKeyframes(float a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSetKeyframes", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateHumanPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateHumanPose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_HumanoidBaker) == 0x140, "sizeof(RootMotion_HumanoidBaker)");
+static_assert(offsetof(RootMotion_HumanoidBaker, bakeHandIK) == 0x98, "RootMotion_HumanoidBaker.bakeHandIK");
+static_assert(offsetof(RootMotion_HumanoidBaker, IKKeyReductionError) == 0x9c, "RootMotion_HumanoidBaker.IKKeyReductionError");
+static_assert(offsetof(RootMotion_HumanoidBaker, muscleFrameRateDiv) == 0xa0, "RootMotion_HumanoidBaker.muscleFrameRateDiv");
+static_assert(offsetof(RootMotion_HumanoidBaker, bakerMuscles) == 0xa8, "RootMotion_HumanoidBaker.bakerMuscles");
+static_assert(offsetof(RootMotion_HumanoidBaker, rootQT) == 0xb0, "RootMotion_HumanoidBaker.rootQT");
+static_assert(offsetof(RootMotion_HumanoidBaker, leftFootQT) == 0xb8, "RootMotion_HumanoidBaker.leftFootQT");
+static_assert(offsetof(RootMotion_HumanoidBaker, rightFootQT) == 0xc0, "RootMotion_HumanoidBaker.rightFootQT");
+static_assert(offsetof(RootMotion_HumanoidBaker, leftHandQT) == 0xc8, "RootMotion_HumanoidBaker.leftHandQT");
+static_assert(offsetof(RootMotion_HumanoidBaker, rightHandQT) == 0xd0, "RootMotion_HumanoidBaker.rightHandQT");
+static_assert(offsetof(RootMotion_HumanoidBaker, muscles) == 0xd8, "RootMotion_HumanoidBaker.muscles");
+static_assert(offsetof(RootMotion_HumanoidBaker, pose) == 0xe0, "RootMotion_HumanoidBaker.pose");
+static_assert(offsetof(RootMotion_HumanoidBaker, handler) == 0x108, "RootMotion_HumanoidBaker.handler");
+static_assert(offsetof(RootMotion_HumanoidBaker, bodyPosition) == 0x110, "RootMotion_HumanoidBaker.bodyPosition");
+static_assert(offsetof(RootMotion_HumanoidBaker, bodyRotation) == 0x11c, "RootMotion_HumanoidBaker.bodyRotation");
+static_assert(offsetof(RootMotion_HumanoidBaker, mN) == 0x12c, "RootMotion_HumanoidBaker.mN");
+static_assert(offsetof(RootMotion_HumanoidBaker, lastBodyRotation) == 0x130, "RootMotion_HumanoidBaker.lastBodyRotation");
 
 }  // namespace pha::game

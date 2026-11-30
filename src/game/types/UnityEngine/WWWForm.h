@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,70 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_byte___;
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) UnityEngine_WWWForm : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_byte___* formData;  // 0x10
-    ::pha::game::System_Collections_Generic_List_string_* fieldNames;  // 0x18
-    ::pha::game::System_Collections_Generic_List_string_* fileNames;  // 0x20
-    ::pha::game::System_Collections_Generic_List_string_* types;  // 0x28
-    Il2CppArray<uint8_t>* boundary;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_WWWForm : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* formData;  // 0x10
+    Il2CppObject* fieldNames;  // 0x18
+    Il2CppObject* fileNames;  // 0x20
+    Il2CppObject* types;  // 0x28
+    uint8_t boundary;  // 0x30
+    uint8_t _pad_0x31[0x7];
     bool containsFiles;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.WWWForm");
+        return klass;
+    }
+    static Il2CppObject* get_DefaultEncoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultEncoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void AddField(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddField", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddField(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddField", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AddBinaryData(Il2CppString* a0, uint8_t a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBinaryData", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* get_headers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_headers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t get_data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
     uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_WWWForm) == 0x40, "sizeof(UnityEngine_WWWForm)");
+static_assert(offsetof(UnityEngine_WWWForm, formData) == 0x10, "UnityEngine_WWWForm.formData");
+static_assert(offsetof(UnityEngine_WWWForm, fieldNames) == 0x18, "UnityEngine_WWWForm.fieldNames");
+static_assert(offsetof(UnityEngine_WWWForm, fileNames) == 0x20, "UnityEngine_WWWForm.fileNames");
+static_assert(offsetof(UnityEngine_WWWForm, types) == 0x28, "UnityEngine_WWWForm.types");
+static_assert(offsetof(UnityEngine_WWWForm, boundary) == 0x30, "UnityEngine_WWWForm.boundary");
+static_assert(offsetof(UnityEngine_WWWForm, containsFiles) == 0x38, "UnityEngine_WWWForm.containsFiles");
 
 }  // namespace pha::game

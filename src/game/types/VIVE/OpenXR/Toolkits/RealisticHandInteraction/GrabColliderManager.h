@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,180 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_GrabCollider__Collider_;
-struct System_Collections_Generic_List_GrabColliderManager_MovableHitInfo_;
-struct UnityEngine_Pose;
-struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabCollider;
-struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager_OnImmovableCollision;
-struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager;
+struct GrabColliderManager_OnImmovableCollision;
 
-struct alignas(8) VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandMeshManager* jointManager;  // 0x20
-    Il2CppArray<::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabCollider*>* jointsCollider;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_Pose*>* jointsPrevFramePose;  // 0x30
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* jointManager;  // 0x20
+    Il2CppObject* jointsCollider;  // 0x28
+    Il2CppObject* jointsPrevFramePose;  // 0x30
     bool isImmovableCollision;  // 0x38
     bool isGrabbing;  // 0x39
     uint8_t _pad_0x3a[0x6];
-    ::pha::game::System_Collections_Generic_List_GrabColliderManager_MovableHitInfo_* movableHits;  // 0x40
-    ::pha::game::System_Collections_Generic_Dictionary_GrabCollider__Collider_* immovableHits;  // 0x48
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager_OnImmovableCollision* immovableCollisionHandler;  // 0x50
+    Il2CppObject* movableHits;  // 0x40
+    Il2CppObject* immovableHits;  // 0x48
+    ::pha::game::GrabColliderManager_OnImmovableCollision* immovableCollisionHandler;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.GrabColliderManager");
+        return klass;
+    }
+    void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WARNING(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ERROR(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateJointsCollider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateJointsCollider", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GetChildren(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildren", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateColliderPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateColliderPose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateImmovable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateImmovable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMovable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMovable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnableCollider(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableCollider", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddImmovableCollisionListener(::pha::game::GrabColliderManager_OnImmovableCollision* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddImmovableCollisionListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveImmovableCollisionListener(::pha::game::GrabColliderManager_OnImmovableCollision* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveImmovableCollisionListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGrabberBeginGrab(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGrabberBeginGrab", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGrabberEndGrab(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGrabberEndGrab", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CollisionEvent(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::GrabCollider_CollisionState a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollisionEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void UpdateMovableHits(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMovableHits", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveMovableHits(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveMovableHits", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateImmovableHIts(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateImmovableHIts", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager) == 0x58, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager, jointManager) == 0x20, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager.jointManager");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager, jointsCollider) == 0x28, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager.jointsCollider");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager, jointsPrevFramePose) == 0x30, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager.jointsPrevFramePose");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager, isImmovableCollision) == 0x38, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager.isImmovableCollision");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager, isGrabbing) == 0x39, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager.isGrabbing");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager, movableHits) == 0x40, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager.movableHits");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager, immovableHits) == 0x48, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager.immovableHits");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager, immovableCollisionHandler) == 0x50, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabColliderManager.immovableCollisionHandler");
 
 }  // namespace pha::game

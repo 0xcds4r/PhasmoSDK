@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Component_;
-
-struct alignas(8) ES3AutoSave : ::pha::unity::MonoBehaviour {
-    bool saveLayer;  // 0x20
-    bool saveTag;  // 0x21
-    bool saveName;  // 0x22
-    bool saveHideFlags;  // 0x23
-    bool saveActive;  // 0x24
-    bool saveChildren;  // 0x25
-    bool isQuitting;  // 0x26
+#pragma pack(push, 1)
+struct ES3AutoSave : ::pha::unity::MonoBehaviour {
+    bool field_20;  // 0x20
+    bool field_21;  // 0x21
+    bool field_22;  // 0x22
+    bool field_23;  // 0x23
+    bool field_24;  // 0x24
+    bool field_25;  // 0x25
+    bool field_26;  // 0x26
     uint8_t _pad_0x27[0x1];
-    ::pha::game::System_Collections_Generic_List_Component_* componentsToSave;  // 0x28
+    Il2CppObject* field_28;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3AutoSave");
+        return klass;
+    }
+    void OnAfterDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBeforeSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationQuit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3AutoSave) == 0x30, "sizeof(ES3AutoSave)");
+static_assert(offsetof(ES3AutoSave, field_20) == 0x20, "ES3AutoSave.field_20");
+static_assert(offsetof(ES3AutoSave, field_21) == 0x21, "ES3AutoSave.field_21");
+static_assert(offsetof(ES3AutoSave, field_22) == 0x22, "ES3AutoSave.field_22");
+static_assert(offsetof(ES3AutoSave, field_23) == 0x23, "ES3AutoSave.field_23");
+static_assert(offsetof(ES3AutoSave, field_24) == 0x24, "ES3AutoSave.field_24");
+static_assert(offsetof(ES3AutoSave, field_25) == 0x25, "ES3AutoSave.field_25");
+static_assert(offsetof(ES3AutoSave, field_26) == 0x26, "ES3AutoSave.field_26");
+static_assert(offsetof(ES3AutoSave, field_28) == 0x28, "ES3AutoSave.field_28");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/XR/OpenXR/Features/OpenXRFeature.h"
-#include "game/types/VIVE/OpenXR/XrSystemProperties.h"
 
 namespace pha::game {
 
@@ -30,44 +30,215 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrComputeNewSceneMSFTDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrCreateReferenceSpaceDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrCreateSceneMSFTDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrCreateSceneObserverMSFTDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrDestroySceneMSFTDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrDestroySceneObserverMSFTDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrDestroySpaceDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrEnumerateReferenceSpacesDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrEnumerateSceneComputeFeaturesMSFTDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrGetSceneComponentsMSFTDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrGetSceneComputeStateMSFTDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrGetSceneMeshBuffersMSFTDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrLocateSceneComponentsMSFTDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_xrGetSystemPropertiesDelegate;
-struct VIVE_OpenXR_SceneUnderstanding_xrGetInstanceProcDelegate;
+struct SceneUnderstanding_OpenXR_API_XrComputeNewSceneMSFTDelegate;
+struct SceneUnderstanding_OpenXR_API_XrCreateReferenceSpaceDelegate;
+struct SceneUnderstanding_OpenXR_API_XrCreateSceneMSFTDelegate;
+struct SceneUnderstanding_OpenXR_API_XrCreateSceneObserverMSFTDelegate;
+struct SceneUnderstanding_OpenXR_API_XrDestroySceneMSFTDelegate;
+struct SceneUnderstanding_OpenXR_API_XrDestroySceneObserverMSFTDelegate;
+struct SceneUnderstanding_OpenXR_API_XrDestroySpaceDelegate;
+struct SceneUnderstanding_OpenXR_API_XrEnumerateReferenceSpacesDelegate;
+struct SceneUnderstanding_OpenXR_API_XrEnumerateSceneComputeFeaturesMSFTDelegate;
+struct SceneUnderstanding_OpenXR_API_XrGetSceneComponentsMSFTDelegate;
+struct SceneUnderstanding_OpenXR_API_XrGetSceneComputeStateMSFTDelegate;
+struct SceneUnderstanding_OpenXR_API_XrGetSceneMeshBuffersMSFTDelegate;
+struct SceneUnderstanding_OpenXR_API_XrLocateSceneComponentsMSFTDelegate;
+struct SceneUnderstanding_OpenXR_API_xrGetSystemPropertiesDelegate;
 
-struct alignas(8) VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
-    uint64_t m_XrInstance;  // 0x50
-    uint64_t m_XrSession;  // 0x58
-    uint64_t m_systemid;  // 0x60
-    ::pha::game::VIVE_OpenXR_XrSystemProperties systemProperties;  // 0x68
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_xrGetInstanceProcDelegate* m_XrGetInstanceProcAddr;  // 0xa8
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_xrGetSystemPropertiesDelegate* m_xrGetSystemProperties;  // 0xb0
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrEnumerateReferenceSpacesDelegate* m_XrEnumerateReferenceSpaces;  // 0xb8
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrCreateReferenceSpaceDelegate* m_XrCreateReferenceSpace;  // 0xc0
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrDestroySpaceDelegate* m_XrDestroySpace;  // 0xc8
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrEnumerateSceneComputeFeaturesMSFTDelegate* m_XrEnumerateSceneComputeFeaturesMSFT;  // 0xd0
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrCreateSceneObserverMSFTDelegate* m_XrCreateSceneObserverMSFT;  // 0xd8
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrDestroySceneObserverMSFTDelegate* m_XrDestroySceneObserverMSFT;  // 0xe0
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrCreateSceneMSFTDelegate* m_XrCreateSceneMSFT;  // 0xe8
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrDestroySceneMSFTDelegate* m_XrDestroySceneMSFT;  // 0xf0
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrComputeNewSceneMSFTDelegate* m_XrComputeNewSceneMSFT;  // 0xf8
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrGetSceneComputeStateMSFTDelegate* m_XrGetSceneComputeStateMSFT;  // 0x100
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrGetSceneComponentsMSFTDelegate* m_XrGetSceneComponentsMSFT;  // 0x108
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrLocateSceneComponentsMSFTDelegate* m_XrLocateSceneComponentsMSFT;  // 0x110
-    ::pha::game::VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API_XrGetSceneMeshBuffersMSFTDelegate* m_XrGetSceneMeshBuffersMSFT;  // 0x118
+#pragma pack(push, 1)
+struct VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
+    uint64_t m_XrInstance;  // 0x70
+    uint64_t m_XrSession;  // 0x78
+    uint64_t m_systemid;  // 0x80
+    Il2CppObject* systemProperties;  // 0x88
+    uint8_t _pad_0x90[0x38];
+    Il2CppObject* m_XrGetInstanceProcAddr;  // 0xc8
+    ::pha::game::SceneUnderstanding_OpenXR_API_xrGetSystemPropertiesDelegate* m_xrGetSystemProperties;  // 0xd0
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrEnumerateReferenceSpacesDelegate* m_XrEnumerateReferenceSpaces;  // 0xd8
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrCreateReferenceSpaceDelegate* m_XrCreateReferenceSpace;  // 0xe0
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrDestroySpaceDelegate* m_XrDestroySpace;  // 0xe8
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrEnumerateSceneComputeFeaturesMSFTDelegate* m_XrEnumerateSceneComputeFeaturesMSFT;  // 0xf0
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrCreateSceneObserverMSFTDelegate* m_XrCreateSceneObserverMSFT;  // 0xf8
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrDestroySceneObserverMSFTDelegate* m_XrDestroySceneObserverMSFT;  // 0x100
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrCreateSceneMSFTDelegate* m_XrCreateSceneMSFT;  // 0x108
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrDestroySceneMSFTDelegate* m_XrDestroySceneMSFT;  // 0x110
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrComputeNewSceneMSFTDelegate* m_XrComputeNewSceneMSFT;  // 0x118
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrGetSceneComputeStateMSFTDelegate* m_XrGetSceneComputeStateMSFT;  // 0x120
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrGetSceneComponentsMSFTDelegate* m_XrGetSceneComponentsMSFT;  // 0x128
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrLocateSceneComponentsMSFTDelegate* m_XrLocateSceneComponentsMSFT;  // 0x130
+    ::pha::game::SceneUnderstanding_OpenXR_API_XrGetSceneMeshBuffersMSFTDelegate* m_XrGetSceneMeshBuffersMSFT;  // 0x138
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.SceneUnderstanding_OpenXR_API");
+        return klass;
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnInstanceDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSystemChange(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSystemChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CheckResult(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckResult", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool GetXrFunctionDelegates(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXrFunctionDelegates", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t xrGetSystemProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("xrGetSystemProperties", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* XrEnumerateReferenceSpaces(uint32_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrEnumerateReferenceSpaces", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* XrCreateReferenceSpace(Il2CppObject* a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrCreateReferenceSpace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* XrDestroySpace(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrDestroySpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* XrEnumerateSceneComputeFeaturesMSFT(uint64_t a0, uint32_t a1, uint32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrEnumerateSceneComputeFeaturesMSFT", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* XrCreateSceneObserverMSFT(Il2CppObject* a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrCreateSceneObserverMSFT", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* XrDestroySceneObserverMSFT(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrDestroySceneObserverMSFT", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* XrCreateSceneMSFT(uint64_t a0, Il2CppObject* a1, uint64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrCreateSceneMSFT", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* XrDestroySceneMSFT(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrDestroySceneMSFT", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* XrComputeNewSceneMSFT(uint64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrComputeNewSceneMSFT", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* XrGetSceneComputeStateMSFT(uint64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrGetSceneComputeStateMSFT", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* XrGetSceneComponentsMSFT(uint64_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrGetSceneComponentsMSFT", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* XrLocateSceneComponentsMSFT(uint64_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrLocateSceneComponentsMSFT", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* XrGetSceneMeshBuffersMSFT(uint64_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrGetSceneMeshBuffersMSFT", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API) == 0x120, "sizeof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrInstance) == 0x70, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrInstance");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrSession) == 0x78, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrSession");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_systemid) == 0x80, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_systemid");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, systemProperties) == 0x88, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.systemProperties");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrGetInstanceProcAddr) == 0xc8, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrGetInstanceProcAddr");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_xrGetSystemProperties) == 0xd0, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_xrGetSystemProperties");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrEnumerateReferenceSpaces) == 0xd8, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrEnumerateReferenceSpaces");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrCreateReferenceSpace) == 0xe0, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrCreateReferenceSpace");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrDestroySpace) == 0xe8, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrDestroySpace");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrEnumerateSceneComputeFeaturesMSFT) == 0xf0, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrEnumerateSceneComputeFeaturesMSFT");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrCreateSceneObserverMSFT) == 0xf8, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrCreateSceneObserverMSFT");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrDestroySceneObserverMSFT) == 0x100, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrDestroySceneObserverMSFT");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrCreateSceneMSFT) == 0x108, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrCreateSceneMSFT");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrDestroySceneMSFT) == 0x110, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrDestroySceneMSFT");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrComputeNewSceneMSFT) == 0x118, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrComputeNewSceneMSFT");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrGetSceneComputeStateMSFT) == 0x120, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrGetSceneComputeStateMSFT");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrGetSceneComponentsMSFT) == 0x128, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrGetSceneComponentsMSFT");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrLocateSceneComponentsMSFT) == 0x130, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrLocateSceneComponentsMSFT");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API, m_XrGetSceneMeshBuffersMSFT) == 0x138, "VIVE_OpenXR_SceneUnderstanding_SceneUnderstanding_OpenXR_API.m_XrGetSceneMeshBuffersMSFT");
 
 }  // namespace pha::game

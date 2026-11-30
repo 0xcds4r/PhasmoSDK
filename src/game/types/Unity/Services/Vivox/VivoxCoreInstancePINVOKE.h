@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,4418 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Vivox_VivoxCoreInstancePINVOKE : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_VivoxCoreInstancePINVOKE : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.VivoxCoreInstancePINVOKE");
+        return klass;
+    }
+    static bool vx_initialized_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_initialized_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppString* APP_UNIQUE_3_LETTERS_USER_AGENT_ID_STRING_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("APP_UNIQUE_3_LETTERS_USER_AGENT_ID_STRING_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static int32_t SWIG_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SWIG_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void vx_sdk_config_t_initial_log_level_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_sdk_config_t_initial_log_level_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static uint32_t vx_sdk_config_t_configSize_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_sdk_config_t_configSize_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    static Il2CppObject* new_vx_sdk_config_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_sdk_config_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_sdk_config_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_sdk_config_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t VX_E_NO_MESSAGE_AVAILABLE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NO_MESSAGE_AVAILABLE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SUCCESS_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SUCCESS_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_XML_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_XML_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_NO_EXIST_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NO_EXIST_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_MAX_CONNECTOR_LIMIT_EXCEEDED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_MAX_CONNECTOR_LIMIT_EXCEEDED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_MAX_SESSION_LIMIT_EXCEEDED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_MAX_SESSION_LIMIT_EXCEEDED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_FAILED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_FAILED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ALREADY_LOGGED_IN_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ALREADY_LOGGED_IN_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ALREADY_LOGGED_OUT_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ALREADY_LOGGED_OUT_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_NOT_LOGGED_IN_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NOT_LOGGED_IN_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_ARGUMENT_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_ARGUMENT_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_USERNAME_OR_PASSWORD_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_USERNAME_OR_PASSWORD_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INSUFFICIENT_PRIVILEGE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INSUFFICIENT_PRIVILEGE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_NO_SUCH_SESSION_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NO_SUCH_SESSION_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_NOT_INITIALIZED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NOT_INITIALIZED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_REQUESTCONTEXT_NOT_FOUND_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_REQUESTCONTEXT_NOT_FOUND_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_LOGIN_FAILED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_LOGIN_FAILED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_MAX_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_MAX_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_WRONG_CONNECTOR_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_WRONG_CONNECTOR_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_NOT_IMPL_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NOT_IMPL_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_REQUEST_CANCELLED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_REQUEST_CANCELLED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_SESSION_STATE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_SESSION_STATE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_CREATE_PENDING_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_CREATE_PENDING_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_TERMINATE_PENDING_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_TERMINATE_PENDING_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_CHANNEL_TEXT_DENIED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_CHANNEL_TEXT_DENIED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_TEXT_DENIED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_TEXT_DENIED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_MESSAGE_BUILD_FAILED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_MESSAGE_BUILD_FAILED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_MSG_CONTENT_TYPE_FAILED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_MSG_CONTENT_TYPE_FAILED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_MEDIA_CONNECT_FAILED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_MEDIA_CONNECT_FAILED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_MEDIA_DISCONNECT_FAILED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_MEDIA_DISCONNECT_FAILED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_DOES_NOT_HAVE_TEXT_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_DOES_NOT_HAVE_TEXT_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_DOES_NOT_HAVE_AUDIO_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_DOES_NOT_HAVE_AUDIO_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_MUST_HAVE_MEDIA_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_MUST_HAVE_MEDIA_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_IS_NOT_3D_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_IS_NOT_3D_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSIONGROUP_NOT_FOUND_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSIONGROUP_NOT_FOUND_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_REQUEST_TYPE_NOT_SUPPORTED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_REQUEST_TYPE_NOT_SUPPORTED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_REQUEST_NOT_SUPPORTED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_REQUEST_NOT_SUPPORTED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_MULTI_CHANNEL_DENIED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_MULTI_CHANNEL_DENIED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_MEDIA_DISCONNECT_NOT_ALLOWED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_MEDIA_DISCONNECT_NOT_ALLOWED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_PRELOGIN_INFO_NOT_RETURNED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_PRELOGIN_INFO_NOT_RETURNED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SUBSCRIPTION_NOT_FOUND_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SUBSCRIPTION_NOT_FOUND_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_SUBSCRIPTION_RULE_TYPE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_SUBSCRIPTION_RULE_TYPE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_MASK_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_MASK_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_CONNECTOR_STATE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_CONNECTOR_STATE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_BUFSIZE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_BUFSIZE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_FILE_OPEN_FAILED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_FILE_OPEN_FAILED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_FILE_CORRUPT_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_FILE_CORRUPT_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_FILE_WRITE_FAILED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_FILE_WRITE_FAILED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_FILE_OPERATION_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_FILE_OPERATION_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_NO_MORE_FRAMES_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NO_MORE_FRAMES_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_UNEXPECTED_END_OF_FILE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_UNEXPECTED_END_OF_FILE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_FILE_WRITE_FAILED_REACHED_MAX_FILESIZE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_FILE_WRITE_FAILED_REACHED_MAX_FILESIZE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_TERMINATESESSION_NOT_VALID_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_TERMINATESESSION_NOT_VALID_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_MAX_PLAYBACK_SESSIONGROUPS_EXCEEDED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_MAX_PLAYBACK_SESSIONGROUPS_EXCEEDED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_TEXT_DISCONNECT_NOT_ALLOWED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_TEXT_DISCONNECT_NOT_ALLOWED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_TEXT_CONNECT_NOT_ALLOWED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_TEXT_CONNECT_NOT_ALLOWED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSION_TEXT_DISABLED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSION_TEXT_DISABLED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SESSIONGROUP_TRANSMIT_NOT_ALLOWED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SESSIONGROUP_TRANSMIT_NOT_ALLOWED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_CALL_CREATION_FAILED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_CALL_CREATION_FAILED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_RTP_TIMEOUT_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_RTP_TIMEOUT_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ACCOUNT_MISCONFIGURED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ACCOUNT_MISCONFIGURED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_MAXIMUM_NUMBER_OF_CALLS_EXCEEEDED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_MAXIMUM_NUMBER_OF_CALLS_EXCEEEDED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_NO_SESSION_PORTS_AVAILABLE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NO_SESSION_PORTS_AVAILABLE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_MEDIA_FORMAT_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_MEDIA_FORMAT_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_CODEC_TYPE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_CODEC_TYPE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_RENDER_DEVICE_DOES_NOT_EXIST_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_RENDER_DEVICE_DOES_NOT_EXIST_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_RENDER_CONTEXT_DOES_NOT_EXIST_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_RENDER_CONTEXT_DOES_NOT_EXIST_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_RENDER_SOURCE_DOES_NOT_EXIST_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_RENDER_SOURCE_DOES_NOT_EXIST_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_RECORDING_ALREADY_ACTIVE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_RECORDING_ALREADY_ACTIVE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_RECORDING_LOOP_BUFFER_EMPTY_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_RECORDING_LOOP_BUFFER_EMPTY_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_STREAM_READ_FAILED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_STREAM_READ_FAILED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_SDK_HANDLE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_SDK_HANDLE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_FAILED_TO_CONNECT_TO_VOICE_SERVICE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_FAILED_TO_CONNECT_TO_VOICE_SERVICE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_FAILED_TO_SEND_REQUEST_TO_VOICE_SERVICE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_FAILED_TO_SEND_REQUEST_TO_VOICE_SERVICE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_MAX_LOGINS_PER_USER_EXCEEDED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_MAX_LOGINS_PER_USER_EXCEEDED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_MAX_HTTP_DATA_RESPONSE_SIZE_EXCEEDED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_MAX_HTTP_DATA_RESPONSE_SIZE_EXCEEDED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_CHANNEL_URI_REQUIRED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_CHANNEL_URI_REQUIRED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_CAPTURE_DEVICE_FOR_REQUESTED_OPERATION_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_CAPTURE_DEVICE_FOR_REQUESTED_OPERATION_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_LOOP_MODE_RECORDING_NOT_ENABLED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_LOOP_MODE_RECORDING_NOT_ENABLED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_TEXT_DISABLED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_TEXT_DISABLED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_VOICE_FONT_NOT_FOUND_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_VOICE_FONT_NOT_FOUND_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_CROSS_DOMAIN_LOGINS_DISABLED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_CROSS_DOMAIN_LOGINS_DISABLED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_AUTH_TOKEN_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_AUTH_TOKEN_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_APP_TOKEN_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_APP_TOKEN_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_CAPACITY_EXCEEDED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_CAPACITY_EXCEEDED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ALREADY_INITIALIZED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ALREADY_INITIALIZED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_NOT_UNINITIALIZED_YET_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NOT_UNINITIALIZED_YET_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_NETWORK_ADDRESS_CHANGE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NETWORK_ADDRESS_CHANGE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_NETWORK_DOWN_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NETWORK_DOWN_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_POWER_STATE_CHANGE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_POWER_STATE_CHANGE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_HANDLE_ALREADY_TAKEN_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_HANDLE_ALREADY_TAKEN_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_HANDLE_IS_RESERVED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_HANDLE_IS_RESERVED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_XNETCONNECT_FAILED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_XNETCONNECT_FAILED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_REQUEST_CANCELED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_REQUEST_CANCELED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_CALL_TERMINATED_NO_RTP_RXED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_CALL_TERMINATED_NO_RTP_RXED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_CALL_TERMINATED_NO_ANSWER_LOCAL_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_CALL_TERMINATED_NO_ANSWER_LOCAL_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_CHANNEL_URI_TOO_LONG_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_CHANNEL_URI_TOO_LONG_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_CALL_TERMINATED_BAN_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_CALL_TERMINATED_BAN_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_CALL_TERMINATED_KICK_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_CALL_TERMINATED_KICK_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_CALL_TERMINATED_BY_SERVER_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_CALL_TERMINATED_BY_SERVER_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ALREADY_EXIST_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ALREADY_EXIST_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_FEATURE_DISABLED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_FEATURE_DISABLED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SIZE_LIMIT_EXCEEDED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SIZE_LIMIT_EXCEEDED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_RTP_SESSION_SOCKET_ERROR_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_RTP_SESSION_SOCKET_ERROR_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_SIP_BACKEND_REQUIRED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_SIP_BACKEND_REQUIRED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_DEPRECATED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_DEPRECATED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_NO_RENDER_DEVICES_FOUND_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NO_RENDER_DEVICES_FOUND_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_NO_CAPTURE_DEVICES_FOUND_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_NO_CAPTURE_DEVICES_FOUND_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_RENDER_DEVICE_SPECIFIER_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_RENDER_DEVICE_SPECIFIER_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_RENDER_DEVICE_IN_USE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_RENDER_DEVICE_IN_USE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_INVALID_CAPTURE_DEVICE_SPECIFIER_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_INVALID_CAPTURE_DEVICE_SPECIFIER_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_CAPTURE_DEVICE_IN_USE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_CAPTURE_DEVICE_IN_USE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_UNABLE_TO_OPEN_CAPTURE_DEVICE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_UNABLE_TO_OPEN_CAPTURE_DEVICE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_FAILED_TO_CONNECT_TO_SERVER_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_FAILED_TO_CONNECT_TO_SERVER_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ACCESSTOKEN_ALREADY_USED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ACCESSTOKEN_ALREADY_USED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ACCESSTOKEN_EXPIRED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ACCESSTOKEN_EXPIRED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ACCESSTOKEN_INVALID_SIGNATURE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ACCESSTOKEN_INVALID_SIGNATURE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ACCESSTOKEN_CLAIMS_MISMATCH_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ACCESSTOKEN_CLAIMS_MISMATCH_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ACCESSTOKEN_MALFORMED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ACCESSTOKEN_MALFORMED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ACCESSTOKEN_INTERNAL_ERROR_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ACCESSTOKEN_INTERNAL_ERROR_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ACCESSTOKEN_SERVICE_UNAVAILABLE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ACCESSTOKEN_SERVICE_UNAVAILABLE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_ACCESSTOKEN_ISSUER_MISMATCH_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_ACCESSTOKEN_ISSUER_MISMATCH_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNoMessageAvailable_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNoMessageAvailable_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorSuccess_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorSuccess_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorFailed_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorFailed_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorAsyncOperationCanceled_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorAsyncOperationCanceled_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorCaptureDeviceInUse_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorCaptureDeviceInUse_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorConnectionTerminated_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorConnectionTerminated_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorFileOpenFailed_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorFileOpenFailed_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorHandleReserved_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorHandleReserved_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorHandleTaken_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorHandleTaken_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorInternalError_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorInternalError_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorInvalidArgument_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorInvalidArgument_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorInvalidFormat_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorInvalidFormat_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorInvalidOperation_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorInvalidOperation_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorInvalidState_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorInvalidState_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorInvalidValueTypeXmlQuery_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorInvalidValueTypeXmlQuery_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNoMatchingXmlAttributeFound_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNoMatchingXmlAttributeFound_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNoMatchingXmlNodeFound_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNoMatchingXmlNodeFound_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNoMemory_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNoMemory_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNoMoreData_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNoMoreData_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNotSupported_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNotSupported_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorPortNotAvailable_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorPortNotAvailable_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorRtpTimeout_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorRtpTimeout_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorUnableToOpenCaptureDevice_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorUnableToOpenCaptureDevice_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorXmppBackEndRequired_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorXmppBackEndRequired_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorPreloginDownloadFailed_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorPreloginDownloadFailed_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNotLoggedIn_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNotLoggedIn_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorPresenceMustBeEnabled_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorPresenceMustBeEnabled_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorConnectorLimitExceeded_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorConnectorLimitExceeded_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorTargetObjectNotRelated_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorTargetObjectNotRelated_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorTargetObjectDoesNotExist_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorTargetObjectDoesNotExist_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorMaxLoginsPerUserExceeded_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorMaxLoginsPerUserExceeded_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorRequestCanceled_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorRequestCanceled_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorBuddyDoesNotExist_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorBuddyDoesNotExist_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorChannelUriRequired_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorChannelUriRequired_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorTargetObjectAlreadyExists_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorTargetObjectAlreadyExists_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorInvalidCaptureDeviceForRequestedOperation_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorInvalidCaptureDeviceForRequestedOperation_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorInvalidCaptureDeviceSpecifier_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorInvalidCaptureDeviceSpecifier_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorInvalidRenderDeviceSpecifier_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorInvalidRenderDeviceSpecifier_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorDeviceLimitReached_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorDeviceLimitReached_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorInvalidEventType_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorInvalidEventType_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNotInitialized_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNotInitialized_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorAlreadyInitialized_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorAlreadyInitialized_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNotImplemented_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNotImplemented_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorTimeout_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorTimeout_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxNoAuthenticationStanzaReceived_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxNoAuthenticationStanzaReceived_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxFailedToConnectToXmppServer_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxFailedToConnectToXmppServer_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxSSLNegotiationToXmppServerFailed_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxSSLNegotiationToXmppServerFailed_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorUserOffLineOrDoesNotExist_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorUserOffLineOrDoesNotExist_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorCaptureDeviceInvalidated_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorCaptureDeviceInvalidated_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorMaxEtherChannelLimitReached_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorMaxEtherChannelLimitReached_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorHostUnknown_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorHostUnknown_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorChannelUriTooLong_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorChannelUriTooLong_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorUserUriTooLong_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorUserUriTooLong_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorInvalidChannelUri_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorInvalidChannelUri_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorCrossDomainLoginDisabled_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorCrossDomainLoginDisabled_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorSipRegistrationAuthorizationFailure_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorSipRegistrationAuthorizationFailure_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorUserAlreadyLoggingOut_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorUserAlreadyLoggingOut_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorBuddyGroupDoesNotExist_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorBuddyGroupDoesNotExist_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorPowerEvent_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorPowerEvent_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNetworkAddressChanged_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNetworkAddressChanged_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNetworkDown_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNetworkDown_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNotUninitializedYet_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNotUninitializedYet_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorCallTerminatedBanned_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorCallTerminatedBanned_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorCallTerminatedKick_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorCallTerminatedKick_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorCallTerminatedByServer_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorCallTerminatedByServer_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorServerRtpTimeout_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorServerRtpTimeout_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorDeprecated_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorDeprecated_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorUserBlocked_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorUserBlocked_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorMessageTextTooLong_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorMessageTextTooLong_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorNoMicrophonePermission_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorNoMicrophonePermission_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorMessageTextRateExceeded_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorMessageTextRateExceeded_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorSessionDoesNotHaveAudio_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorSessionDoesNotHaveAudio_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxSafeVoiceConsentUnauthorized_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxSafeVoiceConsentUnauthorized_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxSafeVoiceConsentInvalidProjectOrEnvironment_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxSafeVoiceConsentInvalidProjectOrEnvironment_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxSafeVoiceInternalError_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxSafeVoiceInternalError_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxSafeVoiceConsentNotSet_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxSafeVoiceConsentNotSet_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxSafeVoiceUnknownError_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxSafeVoiceUnknownError_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorJobDependencyFailed_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorJobDependencyFailed_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxXmppErrorCodesRangeStart_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxXmppErrorCodesRangeStart_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxUnknownXmppError_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxUnknownXmppError_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxAccessTokenAlreadyUsed_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxAccessTokenAlreadyUsed_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxAccessTokenExpired_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxAccessTokenExpired_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxAccessTokenInvalidSignature_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxAccessTokenInvalidSignature_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxAccessTokenClaimsMismatch_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxAccessTokenClaimsMismatch_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxAccessTokenMalformed_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxAccessTokenMalformed_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxAccessTokenInternalError_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxAccessTokenInternalError_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxAccessTokenServiceUnavailable_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxAccessTokenServiceUnavailable_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxAccessTokenIssuerMismatch_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxAccessTokenIssuerMismatch_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorTitleDisabled_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorTitleDisabled_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxXmppErrorBadRequest_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxXmppErrorBadRequest_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxXmppErrorNotAuthorized_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxXmppErrorNotAuthorized_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxXmppErrorItemNotFound_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxXmppErrorItemNotFound_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxXmppErrorNotAllowed_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxXmppErrorNotAllowed_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxXmppInternalServerError_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxXmppInternalServerError_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxXmppErrorFeatureNotImplemented_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxXmppErrorFeatureNotImplemented_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxXmppServerErrorServiceUnavailable_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxXmppServerErrorServiceUnavailable_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxXmppErrorServiceUnavailable_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxXmppErrorServiceUnavailable_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxXmppErrorChannelAtCapacity_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxXmppErrorChannelAtCapacity_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxXmppErrorCodesRangeEnd_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxXmppErrorCodesRangeEnd_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorXmppServerResponseMalformed_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorXmppServerResponseMalformed_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorXmppServerResponseBadSdp_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorXmppServerResponseBadSdp_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorXmppServerResponseInviteMissing_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorXmppServerResponseInviteMissing_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorXmppServerResponseChanAddMissing_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorXmppServerResponseChanAddMissing_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxNetworkSocketErrorUnknown_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxNetworkSocketErrorUnknown_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxNetworkNameResolutionFailed_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxNetworkNameResolutionFailed_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxNetworkUnableToConnectToServer_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxNetworkUnableToConnectToServer_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxNetworkHttpTimeout_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxNetworkHttpTimeout_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxNetworkHttpInvalidUrl_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxNetworkHttpInvalidUrl_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxNetworkHttpInvalidCertificate_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxNetworkHttpInvalidCertificate_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxNetworkHttpConnectionReset_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxNetworkHttpConnectionReset_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxNetworkHttpInvalidServerResponse_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxNetworkHttpInvalidServerResponse_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxNetworkHttpGeneralConnectionFailure_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxNetworkHttpGeneralConnectionFailure_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxNetworkReconnectFailure_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxNetworkReconnectFailure_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_E_XMPP_BACKEND_REQUIRED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_E_XMPP_BACKEND_REQUIRED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VxErrorSipBackEndRequired_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VxErrorSipBackEndRequired_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppString* vx_get_error_string(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_get_error_string", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_account_login_state_change_t_state_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_login_state_change_t_state_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* vx_evt_account_login_state_change_t_account_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_login_state_change_t_account_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_account_login_state_change_t_status_code_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_login_state_change_t_status_code_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void delete_vx_evt_account_login_state_change_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_account_login_state_change_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_buddy_presence_t_account_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_buddy_presence_t_account_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_buddy_presence_t_buddy_uri_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_buddy_presence_t_buddy_uri_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_buddy_presence_t_presence_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_buddy_presence_t_presence_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* vx_evt_buddy_presence_t_custom_message_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_buddy_presence_t_custom_message_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_buddy_presence_t_displayname_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_buddy_presence_t_displayname_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_buddy_presence_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_buddy_presence_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_subscription_t_account_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_subscription_t_account_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_subscription_t_buddy_uri_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_subscription_t_buddy_uri_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_subscription_t_displayname_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_subscription_t_displayname_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_subscription_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_subscription_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_message_t_session_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_message_t_session_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_message_t_participant_uri_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_message_t_participant_uri_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_message_t_message_body_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_message_t_message_body_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_message_t_message_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_message_t_message_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_message_t_participant_displayname_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_message_t_participant_displayname_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_message_t_is_current_user_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_message_t_is_current_user_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* vx_evt_message_t_language_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_message_t_language_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_message_t_application_stanza_namespace_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_message_t_application_stanza_namespace_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_message_t_application_stanza_body_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_message_t_application_stanza_body_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_message_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_message_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_session_delete_message_t_session_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_delete_message_t_session_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_delete_message_t_message_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_delete_message_t_message_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int64_t vx_evt_session_delete_message_t_delete_time_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_delete_message_t_delete_time_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static Il2CppString* vx_evt_session_delete_message_t_from_uri_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_delete_message_t_from_uri_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_session_delete_message_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_session_delete_message_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_session_edit_message_t_session_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_edit_message_t_session_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_edit_message_t_message_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_edit_message_t_message_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_edit_message_t_new_message_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_edit_message_t_new_message_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int64_t vx_evt_session_edit_message_t_edit_time_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_edit_message_t_edit_time_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static Il2CppString* vx_evt_session_edit_message_t_displayname_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_edit_message_t_displayname_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_edit_message_t_from_uri_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_edit_message_t_from_uri_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_edit_message_t_language_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_edit_message_t_language_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_session_edit_message_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_session_edit_message_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_account_delete_message_t_account_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_delete_message_t_account_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_delete_message_t_message_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_delete_message_t_message_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int64_t vx_evt_account_delete_message_t_delete_time_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_delete_message_t_delete_time_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static Il2CppString* vx_evt_account_delete_message_t_from_user_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_delete_message_t_from_user_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_account_delete_message_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_account_delete_message_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_account_edit_message_t_account_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_edit_message_t_account_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_edit_message_t_message_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_edit_message_t_message_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_edit_message_t_new_message_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_edit_message_t_new_message_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int64_t vx_evt_account_edit_message_t_edit_time_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_edit_message_t_edit_time_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static Il2CppString* vx_evt_account_edit_message_t_displayname_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_edit_message_t_displayname_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_edit_message_t_from_user_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_edit_message_t_from_user_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_edit_message_t_language_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_edit_message_t_language_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_account_edit_message_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_account_edit_message_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_session_archive_message_t_session_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_message_t_session_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_archive_message_t_query_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_message_t_query_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_archive_message_t_time_stamp_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_message_t_time_stamp_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_archive_message_t_participant_uri_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_message_t_participant_uri_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_archive_message_t_displayname_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_message_t_displayname_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_archive_message_t_message_body_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_message_t_message_body_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_archive_message_t_message_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_message_t_message_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_session_archive_message_t_is_current_user_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_message_t_is_current_user_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* vx_evt_session_archive_message_t_language_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_message_t_language_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_session_archive_message_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_session_archive_message_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_transcribed_message_t_session_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_transcribed_message_t_session_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_transcribed_message_t_participant_uri_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_transcribed_message_t_participant_uri_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_transcribed_message_t_text_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_transcribed_message_t_text_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_transcribed_message_t_language_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_transcribed_message_t_language_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_transcribed_message_t_is_current_user_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_transcribed_message_t_is_current_user_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* vx_evt_transcribed_message_t_participant_displayname_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_transcribed_message_t_participant_displayname_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_transcribed_message_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_transcribed_message_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_session_archive_query_end_t_session_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_query_end_t_session_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_archive_query_end_t_query_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_query_end_t_query_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_session_archive_query_end_t_return_code_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_query_end_t_return_code_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t vx_evt_session_archive_query_end_t_status_code_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_query_end_t_status_code_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* vx_evt_session_archive_query_end_t_first_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_query_end_t_first_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_session_archive_query_end_t_last_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_query_end_t_last_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static uint32_t vx_evt_session_archive_query_end_t_first_index_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_query_end_t_first_index_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t vx_evt_session_archive_query_end_t_count_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_archive_query_end_t_count_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static void delete_vx_evt_session_archive_query_end_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_session_archive_query_end_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static double vx_evt_aux_audio_properties_t_mic_energy_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_aux_audio_properties_t_mic_energy_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0);
+    }
+    static double vx_evt_aux_audio_properties_t_speaker_energy_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_aux_audio_properties_t_speaker_energy_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0);
+    }
+    static void delete_vx_evt_aux_audio_properties_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_aux_audio_properties_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_media_stream_updated_t_session_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_media_stream_updated_t_session_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_media_stream_updated_t_status_code_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_media_stream_updated_t_status_code_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t vx_evt_media_stream_updated_t_state_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_media_stream_updated_t_state_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void delete_vx_evt_media_stream_updated_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_media_stream_updated_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_text_stream_updated_t_session_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_text_stream_updated_t_session_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_text_stream_updated_t_state_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_text_stream_updated_t_state_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t vx_evt_text_stream_updated_t_status_code_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_text_stream_updated_t_status_code_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void delete_vx_evt_text_stream_updated_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_text_stream_updated_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_session_removed_t_session_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_session_removed_t_session_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_session_removed_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_session_removed_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_participant_added_t_session_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_added_t_session_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_participant_added_t_participant_uri_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_added_t_participant_uri_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_participant_added_t_displayname_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_added_t_displayname_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_participant_added_t_is_current_user_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_added_t_is_current_user_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void delete_vx_evt_participant_added_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_participant_added_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_participant_removed_t_session_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_removed_t_session_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_participant_removed_t_participant_uri_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_removed_t_participant_uri_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_participant_removed_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_participant_removed_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_participant_updated_t_session_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_updated_t_session_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_participant_updated_t_participant_uri_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_updated_t_participant_uri_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_participant_updated_t_is_moderator_muted_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_updated_t_is_moderator_muted_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t vx_evt_participant_updated_t_is_speaking_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_updated_t_is_speaking_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t vx_evt_participant_updated_t_volume_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_updated_t_volume_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static double vx_evt_participant_updated_t_energy_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_updated_t_energy_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0);
+    }
+    static int32_t vx_evt_participant_updated_t_active_media_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_updated_t_active_media_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t vx_evt_participant_updated_t_is_muted_for_me_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_updated_t_is_muted_for_me_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t vx_evt_participant_updated_t_has_unavailable_capture_device_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_updated_t_has_unavailable_capture_device_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t vx_evt_participant_updated_t_has_unavailable_render_device_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_participant_updated_t_has_unavailable_render_device_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void delete_vx_evt_participant_updated_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_participant_updated_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t vx_evt_media_completion_t_completion_type_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_media_completion_t_completion_type_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void delete_vx_evt_media_completion_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_media_completion_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_user_to_user_message_t_account_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_user_to_user_message_t_account_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_user_to_user_message_t_from_uri_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_user_to_user_message_t_from_uri_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_user_to_user_message_t_message_body_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_user_to_user_message_t_message_body_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_user_to_user_message_t_message_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_user_to_user_message_t_message_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_user_to_user_message_t_language_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_user_to_user_message_t_language_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_user_to_user_message_t_application_stanza_namespace_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_user_to_user_message_t_application_stanza_namespace_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_user_to_user_message_t_application_stanza_body_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_user_to_user_message_t_application_stanza_body_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_user_to_user_message_t_from_displayname_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_user_to_user_message_t_from_displayname_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_user_to_user_message_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_user_to_user_message_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_account_archive_message_t_account_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_message_t_account_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_archive_message_t_query_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_message_t_query_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_archive_message_t_time_stamp_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_message_t_time_stamp_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_archive_message_t_participant_uri_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_message_t_participant_uri_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_archive_message_t_displayname_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_message_t_displayname_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_account_archive_message_t_is_inbound_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_message_t_is_inbound_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* vx_evt_account_archive_message_t_message_body_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_message_t_message_body_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_archive_message_t_message_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_message_t_message_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_archive_message_t_language_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_message_t_language_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_evt_account_archive_message_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_account_archive_message_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_account_archive_query_end_t_account_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_query_end_t_account_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_archive_query_end_t_query_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_query_end_t_query_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_account_archive_query_end_t_return_code_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_query_end_t_return_code_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t vx_evt_account_archive_query_end_t_status_code_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_query_end_t_status_code_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* vx_evt_account_archive_query_end_t_first_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_query_end_t_first_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_archive_query_end_t_last_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_query_end_t_last_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static uint32_t vx_evt_account_archive_query_end_t_first_index_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_query_end_t_first_index_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t vx_evt_account_archive_query_end_t_count_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_archive_query_end_t_count_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static void delete_vx_evt_account_archive_query_end_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_account_archive_query_end_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_evt_account_send_message_failed_t_account_handle_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_send_message_failed_t_account_handle_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_evt_account_send_message_failed_t_request_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_send_message_failed_t_request_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t vx_evt_account_send_message_failed_t_status_code_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_account_send_message_failed_t_status_code_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void delete_vx_evt_account_send_message_failed_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_account_send_message_failed_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static uint32_t vx_evt_tts_injection_started_t_num_consumers_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_tts_injection_started_t_num_consumers_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t vx_evt_tts_injection_started_t_utterance_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_tts_injection_started_t_utterance_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static double vx_evt_tts_injection_started_t_utterance_duration_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_tts_injection_started_t_utterance_duration_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0);
+    }
+    static void delete_vx_evt_tts_injection_started_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_tts_injection_started_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static uint32_t vx_evt_tts_injection_ended_t_utterance_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_tts_injection_ended_t_utterance_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static void delete_vx_evt_tts_injection_ended_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_tts_injection_ended_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t vx_evt_tts_injection_failed_t_status_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_tts_injection_failed_t_status_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static uint32_t vx_evt_tts_injection_failed_t_utterance_id_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_tts_injection_failed_t_utterance_id_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static void delete_vx_evt_tts_injection_failed_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_tts_injection_failed_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t vx_evt_connection_state_changed_t_connection_state_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_connection_state_changed_t_connection_state_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void delete_vx_evt_connection_state_changed_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_connection_state_changed_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t MAX_CHANNEL_URI_LENGTH_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MAX_CHANNEL_URI_LENGTH_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* vx_req_connector_create_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_connector_create_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_connector_create_t_acct_mgmt_server_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_connector_create_t_acct_mgmt_server_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_connector_create_t_connector_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_connector_create_t_connector_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_connector_create_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_connector_create_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_connector_create_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_connector_create_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_account_anonymous_login_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_anonymous_login_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_account_anonymous_login_t_connector_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_anonymous_login_t_connector_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_account_anonymous_login_t_displayname_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_anonymous_login_t_displayname_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_account_anonymous_login_t_participant_property_frequency_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_anonymous_login_t_participant_property_frequency_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_account_anonymous_login_t_enable_buddies_and_presence_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_anonymous_login_t_enable_buddies_and_presence_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_account_anonymous_login_t_buddy_management_mode_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_anonymous_login_t_buddy_management_mode_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_account_anonymous_login_t_account_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_anonymous_login_t_account_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_account_anonymous_login_t_acct_name_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_anonymous_login_t_acct_name_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_account_anonymous_login_t_access_token_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_anonymous_login_t_access_token_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_account_anonymous_login_t_languages_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_anonymous_login_t_languages_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_account_anonymous_login_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_account_anonymous_login_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_account_anonymous_login_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_account_anonymous_login_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_account_logout_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_logout_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_account_logout_t_account_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_logout_t_account_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_account_logout_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_account_logout_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_account_logout_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_account_logout_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_sessiongroup_add_session_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_add_session_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_sessiongroup_add_session_t_sessiongroup_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_add_session_t_sessiongroup_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_sessiongroup_add_session_t_uri_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_add_session_t_uri_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_sessiongroup_add_session_t_connect_audio_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_add_session_t_connect_audio_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_sessiongroup_add_session_t_connect_text_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_add_session_t_connect_text_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_sessiongroup_add_session_t_session_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_add_session_t_session_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_sessiongroup_add_session_t_access_token_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_add_session_t_access_token_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_sessiongroup_add_session_t_account_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_add_session_t_account_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_sessiongroup_add_session_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_sessiongroup_add_session_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_sessiongroup_add_session_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_sessiongroup_add_session_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_sessiongroup_remove_session_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_remove_session_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_sessiongroup_remove_session_t_session_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_remove_session_t_session_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_sessiongroup_remove_session_t_sessiongroup_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_remove_session_t_sessiongroup_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_sessiongroup_remove_session_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_sessiongroup_remove_session_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_sessiongroup_remove_session_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_sessiongroup_remove_session_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_sessiongroup_set_tx_session_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_set_tx_session_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_sessiongroup_set_tx_session_t_session_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_set_tx_session_t_session_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_sessiongroup_set_tx_session_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_sessiongroup_set_tx_session_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_sessiongroup_set_tx_session_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_sessiongroup_set_tx_session_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_sessiongroup_set_tx_all_sessions_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_set_tx_all_sessions_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_sessiongroup_set_tx_all_sessions_t_sessiongroup_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_set_tx_all_sessions_t_sessiongroup_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_sessiongroup_set_tx_all_sessions_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_sessiongroup_set_tx_all_sessions_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_sessiongroup_set_tx_all_sessions_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_sessiongroup_set_tx_all_sessions_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_sessiongroup_set_tx_no_session_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_set_tx_no_session_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_sessiongroup_set_tx_no_session_t_sessiongroup_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_sessiongroup_set_tx_no_session_t_sessiongroup_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_sessiongroup_set_tx_no_session_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_sessiongroup_set_tx_no_session_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_sessiongroup_set_tx_no_session_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_sessiongroup_set_tx_no_session_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_session_set_participant_volume_for_me_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_session_set_participant_volume_for_me_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_session_set_participant_volume_for_me_t_session_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_session_set_participant_volume_for_me_t_session_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_session_set_participant_volume_for_me_t_participant_uri_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_session_set_participant_volume_for_me_t_participant_uri_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_session_set_participant_volume_for_me_t_volume_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_session_set_participant_volume_for_me_t_volume_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t vx_req_session_set_participant_volume_for_me_t_volume_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_session_set_participant_volume_for_me_t_volume_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* new_vx_req_session_set_participant_volume_for_me_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_session_set_participant_volume_for_me_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_session_set_participant_volume_for_me_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_session_set_participant_volume_for_me_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_session_set_participant_mute_for_me_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_session_set_participant_mute_for_me_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_session_set_participant_mute_for_me_t_session_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_session_set_participant_mute_for_me_t_session_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_session_set_participant_mute_for_me_t_participant_uri_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_session_set_participant_mute_for_me_t_participant_uri_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_session_set_participant_mute_for_me_t_mute_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_session_set_participant_mute_for_me_t_mute_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_session_set_participant_mute_for_me_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_session_set_participant_mute_for_me_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_session_set_participant_mute_for_me_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_session_set_participant_mute_for_me_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_session_set_3d_position_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_session_set_3d_position_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_session_set_3d_position_t_session_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_session_set_3d_position_t_session_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_session_set_3d_position_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_session_set_3d_position_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_session_set_3d_position_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_session_set_3d_position_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void vx_req_session_set_3d_position_t_Set3DPosition(Il2CppObject* a0, float a1, float a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_session_set_3d_position_t_Set3DPosition", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* vx_req_connector_mute_local_mic_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_connector_mute_local_mic_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_connector_mute_local_mic_t_mute_level_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_connector_mute_local_mic_t_mute_level_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_connector_mute_local_mic_t_account_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_connector_mute_local_mic_t_account_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_connector_mute_local_mic_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_connector_mute_local_mic_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_connector_mute_local_mic_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_connector_mute_local_mic_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_connector_mute_local_speaker_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_connector_mute_local_speaker_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_connector_mute_local_speaker_t_mute_level_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_connector_mute_local_speaker_t_mute_level_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_connector_mute_local_speaker_t_account_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_connector_mute_local_speaker_t_account_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_connector_mute_local_speaker_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_connector_mute_local_speaker_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_connector_mute_local_speaker_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_connector_mute_local_speaker_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_aux_get_render_devices_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_aux_get_render_devices_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* new_vx_req_aux_get_render_devices_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_aux_get_render_devices_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_aux_get_render_devices_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_aux_get_render_devices_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_aux_get_capture_devices_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_aux_get_capture_devices_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* new_vx_req_aux_get_capture_devices_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_aux_get_capture_devices_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_aux_get_capture_devices_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_aux_get_capture_devices_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_aux_set_render_device_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_aux_set_render_device_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_aux_set_render_device_t_render_device_specifier_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_aux_set_render_device_t_render_device_specifier_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_aux_set_render_device_t_account_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_aux_set_render_device_t_account_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_aux_set_render_device_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_aux_set_render_device_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_aux_set_render_device_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_aux_set_render_device_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_aux_set_capture_device_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_aux_set_capture_device_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_aux_set_capture_device_t_capture_device_specifier_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_aux_set_capture_device_t_capture_device_specifier_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_aux_set_capture_device_t_account_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_aux_set_capture_device_t_account_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_aux_set_capture_device_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_aux_set_capture_device_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_aux_set_capture_device_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_aux_set_capture_device_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_aux_set_vad_properties_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_aux_set_vad_properties_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_aux_set_vad_properties_t_vad_auto_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_aux_set_vad_properties_t_vad_auto_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_aux_set_vad_properties_t_account_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_aux_set_vad_properties_t_account_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_aux_set_vad_properties_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_aux_set_vad_properties_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_aux_set_vad_properties_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_aux_set_vad_properties_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* vx_req_account_control_communications_t_base__get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_control_communications_t_base__get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void vx_req_account_control_communications_t_account_handle_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_control_communications_t_account_handle_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_account_control_communications_t_operation_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_control_communications_t_operation_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_account_control_communications_t_user_uris_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_control_communications_t_user_uris_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void vx_req_account_control_communications_t_scope_set(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_account_control_communications_t_scope_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* new_vx_req_account_control_communications_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_req_account_control_communications_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_req_account_control_communications_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_account_control_communications_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_resp_connector_create_t_default_realm_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_connector_create_t_default_realm_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* new_vx_resp_connector_create_t() {
+        static const il2cpp::Method method = StaticClass().GetMethod("new_vx_resp_connector_create_t", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void delete_vx_resp_connector_create_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_resp_connector_create_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t vx_resp_aux_get_render_devices_t_count_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_aux_get_render_devices_t_count_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* vx_resp_aux_get_render_devices_t_render_devices_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_aux_get_render_devices_t_render_devices_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_resp_aux_get_render_devices_t_effective_render_device_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_aux_get_render_devices_t_effective_render_device_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_resp_aux_get_render_devices_t_default_render_device_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_aux_get_render_devices_t_default_render_device_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_resp_aux_get_render_devices_t_default_communication_render_device_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_aux_get_render_devices_t_default_communication_render_device_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void delete_vx_resp_aux_get_render_devices_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_resp_aux_get_render_devices_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t vx_resp_aux_get_capture_devices_t_count_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_aux_get_capture_devices_t_count_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* vx_resp_aux_get_capture_devices_t_capture_devices_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_aux_get_capture_devices_t_capture_devices_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_resp_aux_get_capture_devices_t_effective_capture_device_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_aux_get_capture_devices_t_effective_capture_device_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_resp_aux_get_capture_devices_t_default_capture_device_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_aux_get_capture_devices_t_default_capture_device_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_resp_aux_get_capture_devices_t_default_communication_capture_device_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_aux_get_capture_devices_t_default_communication_capture_device_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void delete_vx_resp_aux_get_capture_devices_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_resp_aux_get_capture_devices_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* vx_resp_account_control_communications_t_blocked_uris_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_account_control_communications_t_blocked_uris_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_resp_account_control_communications_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_resp_account_control_communications_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t vxunity_unregister_tap(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vxunity_unregister_tap", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t vxunity_register_for_participant_audio(uint32_t a0, Il2CppString* a1, Il2CppString* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vxunity_register_for_participant_audio", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t vxunity_get_participant_audio_for_id(int32_t a0, float a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vxunity_get_participant_audio_for_id", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    static void send_all_logs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("send_all_logs", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppString* vx_debug_generate_token(Il2CppString* a0, int32_t a1, Il2CppString* a2, uint64_t a3, Il2CppString* a4, Il2CppString* a5, Il2CppString* a6, Il2CppString* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_debug_generate_token", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static Il2CppObject* vx_get_message__SWIG_0() {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_get_message__SWIG_0", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool IsAudioEchoCancellationEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAudioEchoCancellationEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t IssueRequest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssueRequest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t Initialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t Uninitialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Uninitialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* get_device(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_device", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t vx_tts_shutdown__SWIG_0() {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_tts_shutdown__SWIG_0", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_CRASH_REPORTING_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_CRASH_REPORTING_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_VOICE_FONTS_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_VOICE_FONTS_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_GROUP_IM_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_GROUP_IM_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_MUTE_SCOPE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_MUTE_SCOPE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_PARTICIPANT_TYPE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_PARTICIPANT_TYPE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_NETWORK_MESSAGE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_NETWORK_MESSAGE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_AUX_DIAGNOSTIC_STATE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_AUX_DIAGNOSTIC_STATE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_SESSION_RENDER_AUDIO_OBSOLETE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_SESSION_RENDER_AUDIO_OBSOLETE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_SESSION_GET_LOCAL_AUDIO_INFO_OBSOLETE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_SESSION_GET_LOCAL_AUDIO_INFO_OBSOLETE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_SESSION_MEDIA_RINGBACK_OBSOLETE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_SESSION_MEDIA_RINGBACK_OBSOLETE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_SESSION_CONNECT_OBSOLETE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_SESSION_CONNECT_OBSOLETE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_EVT_SESSION_PARTICIPANT_LIST_OBSOLETE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_EVT_SESSION_PARTICIPANT_LIST_OBSOLETE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_INTEGRATED_PROXY_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_INTEGRATED_PROXY_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_NO_CHANNEL_FOLDERS_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_NO_CHANNEL_FOLDERS_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_NO_SCORE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_NO_SCORE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_GENERIC_APP_NOTIFICATIONS_ONLY_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_GENERIC_APP_NOTIFICATIONS_ONLY_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_FRAME_TOTALS_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_FRAME_TOTALS_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_NO_LEGACY_RECORDING_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_NO_LEGACY_RECORDING_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_NO_IS_AD_PLAYING_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_NO_IS_AD_PLAYING_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_ACCOUNT_SEND_MSG_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_ACCOUNT_SEND_MSG_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_PLC_STATS_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_PLC_STATS_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_DEVICE_ADDED_REMOVED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_DEVICE_ADDED_REMOVED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_SDK_HAS_AUDIO_UNIT_CALLBACKS_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_SDK_HAS_AUDIO_UNIT_CALLBACKS_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t vx_message_base_t_type_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_message_base_t_type_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* vx_message_base_t_as_resp_base(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_message_base_t_as_resp_base", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_message_base_t_as_evt_base(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_message_base_t_as_evt_base", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void delete_vx_message_base_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_message_base_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void vx_req_base_t_cookie_set(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_base_t_cookie_set", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppString* vx_req_base_t_cookie_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_req_base_t_cookie_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_req_base_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_req_base_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t vx_resp_base_t_return_code_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_base_t_return_code_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t vx_resp_base_t_status_code_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_base_t_status_code_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* vx_resp_base_t_request_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_base_t_request_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_resp_base_t_as_vx_resp_connector_create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_base_t_as_vx_resp_connector_create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_resp_base_t_as_vx_resp_aux_get_render_devices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_base_t_as_vx_resp_aux_get_render_devices", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_resp_base_t_as_vx_resp_aux_get_capture_devices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_base_t_as_vx_resp_aux_get_capture_devices", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_resp_base_t_as_vx_resp_account_control_communications(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_resp_base_t_as_vx_resp_account_control_communications", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void delete_vx_resp_base_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_resp_base_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t vx_evt_base_t_type_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_type_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_account_login_state_change(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_account_login_state_change", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_buddy_presence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_buddy_presence", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_subscription(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_subscription", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_message(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_message", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_session_delete_message(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_session_delete_message", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_session_edit_message(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_session_edit_message", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_account_delete_message(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_account_delete_message", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_account_edit_message(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_account_edit_message", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_session_archive_message(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_session_archive_message", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_transcribed_message(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_transcribed_message", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_session_archive_query_end(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_session_archive_query_end", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_aux_audio_properties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_aux_audio_properties", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_media_stream_updated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_media_stream_updated", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_text_stream_updated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_text_stream_updated", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_session_removed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_session_removed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_participant_added(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_participant_added", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_participant_removed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_participant_removed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_participant_updated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_participant_updated", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_media_completion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_media_completion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_user_to_user_message(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_user_to_user_message", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_account_archive_message(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_account_archive_message", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_account_archive_query_end(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_account_archive_query_end", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_account_send_message_failed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_account_send_message_failed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_tts_injection_started(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_tts_injection_started", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_tts_injection_ended(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_tts_injection_ended", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_tts_injection_failed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_tts_injection_failed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* vx_evt_base_t_as_vx_evt_connection_state_changed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_evt_base_t_as_vx_evt_connection_state_changed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void delete_vx_evt_base_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_evt_base_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t VX_MEDIA_FLAGS_AUDIO_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_MEDIA_FLAGS_AUDIO_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_MEDIA_FLAGS_TEXT_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_MEDIA_FLAGS_TEXT_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppString* vx_device_t_device_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_device_t_device_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* vx_device_t_display_name_get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_device_t_display_name_get", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void delete_vx_device_t(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("delete_vx_device_t", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t VX_GET_MESSAGE_NO_MESSAGE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_GET_MESSAGE_NO_MESSAGE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_GET_MESSAGE_AVAILABLE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_GET_MESSAGE_AVAILABLE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_GET_MESSAGE_FAILURE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_GET_MESSAGE_FAILURE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t vx_is_initialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_is_initialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_V_V2_AUDIO_DATA_MONO_SIREN14_32000_EXPANDED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_V_V2_AUDIO_DATA_MONO_SIREN14_32000_EXPANDED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_V_V2_AUDIO_DATA_MONO_SIREN14_32000_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_V_V2_AUDIO_DATA_MONO_SIREN14_32000_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_V_V2_AUDIO_DATA_MONO_SIREN7_16000_EXPANDED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_V_V2_AUDIO_DATA_MONO_SIREN7_16000_EXPANDED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_V_V2_AUDIO_DATA_MONO_OPUS_48000_EXPANDED_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_V_V2_AUDIO_DATA_MONO_OPUS_48000_EXPANDED_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_VANI_SIREN7_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_VANI_SIREN7_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_VANI_SIREN14_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_VANI_SIREN14_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_VANI_LEGACY_MASK_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_VANI_LEGACY_MASK_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_VANI_OPUS8_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_VANI_OPUS8_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_VANI_OPUS40_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_VANI_OPUS40_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_VANI_OPUS57_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_VANI_OPUS57_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_VANI_OPUS72_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_VANI_OPUS72_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_VANI_OPUS_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_VANI_OPUS_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VIVOX_VANI_OPUS_MASK_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VIVOX_VANI_OPUS_MASK_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppString* VX_VAR_DECODER_COUNT_LIMIT_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_VAR_DECODER_COUNT_LIMIT_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* VX_VAR_DECODER_HANGOVER_LIMIT_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_VAR_DECODER_HANGOVER_LIMIT_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* VX_VAR_RTP_ENCRYPTION_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_VAR_RTP_ENCRYPTION_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static int32_t MAX_VXA_DEVICE_COUNT_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MAX_VXA_DEVICE_COUNT_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t vx_set_vivox_aec_enabled(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_set_vivox_aec_enabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t VX_TTS_CHARACTER_COUNT_LIMIT_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_TTS_CHARACTER_COUNT_LIMIT_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t VX_TTS_MAX_DESTINATION_QUEUE_SIZE_get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VX_TTS_MAX_DESTINATION_QUEUE_SIZE_get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppString* vx_get_tts_status_string(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("vx_get_tts_status_string", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_VivoxCoreInstancePINVOKE) == 0x10, "sizeof(Unity_Services_Vivox_VivoxCoreInstancePINVOKE)");
+
 
 }  // namespace pha::game

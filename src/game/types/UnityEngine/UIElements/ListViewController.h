@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_ListViewController : ::pha::game::UnityEngine_UIElements_BaseListViewController {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ListViewController : ::pha::game::UnityEngine_UIElements_BaseListViewController {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ListViewController");
+        return klass;
+    }
+    Il2CppObject* get_listView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_listView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* MakeItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void BindItem(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UnbindItem(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnbindItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DestroyItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ListViewController) == 0x48, "sizeof(UnityEngine_UIElements_ListViewController)");
+
 
 }  // namespace pha::game

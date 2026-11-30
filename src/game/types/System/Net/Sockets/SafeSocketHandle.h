@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_Thread__StackTrace_;
-struct System_Collections_Generic_List_Thread_;
-
-struct alignas(8) System_Net_Sockets_SafeSocketHandle : ::pha::game::Microsoft_Win32_SafeHandles_SafeHandleMinusOneIsInvalid {
-    ::pha::game::System_Collections_Generic_List_Thread_* blocking_threads;  // 0x20
-    ::pha::game::System_Collections_Generic_Dictionary_Thread__StackTrace_* threads_stacktraces;  // 0x28
+#pragma pack(push, 1)
+struct System_Net_Sockets_SafeSocketHandle : ::pha::game::Microsoft_Win32_SafeHandles_SafeHandleMinusOneIsInvalid {
+    Il2CppObject* blocking_threads;  // 0x20
+    Il2CppObject* threads_stacktraces;  // 0x28
     bool in_cleanup;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Sockets.SafeSocketHandle");
+        return klass;
+    }
+    bool ReleaseHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RegisterForBlockingSyscall() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterForBlockingSyscall", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnRegisterForBlockingSyscall() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnRegisterForBlockingSyscall", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Sockets_SafeSocketHandle) == 0x38, "sizeof(System_Net_Sockets_SafeSocketHandle)");
+static_assert(offsetof(System_Net_Sockets_SafeSocketHandle, blocking_threads) == 0x20, "System_Net_Sockets_SafeSocketHandle.blocking_threads");
+static_assert(offsetof(System_Net_Sockets_SafeSocketHandle, threads_stacktraces) == 0x28, "System_Net_Sockets_SafeSocketHandle.threads_stacktraces");
+static_assert(offsetof(System_Net_Sockets_SafeSocketHandle, in_cleanup) == 0x30, "System_Net_Sockets_SafeSocketHandle.in_cleanup");
 
 }  // namespace pha::game

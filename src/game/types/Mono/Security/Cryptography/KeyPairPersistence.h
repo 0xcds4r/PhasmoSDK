@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,204 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_CspParameters;
-
-struct alignas(8) Mono_Security_Cryptography_KeyPairPersistence : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Security_Cryptography_CspParameters* _params;  // 0x10
-    ::pha::il2cpp::Il2CppString* _keyvalue;  // 0x18
-    ::pha::il2cpp::Il2CppString* _filename;  // 0x20
-    ::pha::il2cpp::Il2CppString* _container;  // 0x28
+#pragma pack(push, 1)
+struct Mono_Security_Cryptography_KeyPairPersistence : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _params;  // 0x10
+    Il2CppString* _keyvalue;  // 0x18
+    Il2CppString* _filename;  // 0x20
+    Il2CppString* _container;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Cryptography.KeyPairPersistence");
+        return klass;
+    }
+    Il2CppString* get_Filename() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Filename", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_KeyValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_KeyValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeyValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Parameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Load() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Load", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Save() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Save", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Remove() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppString* get_UserPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_MachinePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MachinePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static bool _CanSecure(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_CanSecure", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool _ProtectUser(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_ProtectUser", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool _ProtectMachine(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_ProtectMachine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool _IsUserProtected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_IsUserProtected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool _IsMachineProtected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_IsMachineProtected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool CanSecure(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanSecure", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool ProtectUser(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProtectUser", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool ProtectMachine(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProtectMachine", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsUserProtected(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUserProtected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsMachineProtected(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMachineProtected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool get_CanChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanChange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_UseDefaultKeyContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseDefaultKeyContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_UseMachineKeyStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseMachineKeyStore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_ContainerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContainerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* Copy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void FromXml(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromXml", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToXml() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToXml", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Cryptography_KeyPairPersistence) == 0x30, "sizeof(Mono_Security_Cryptography_KeyPairPersistence)");
+static_assert(offsetof(Mono_Security_Cryptography_KeyPairPersistence, _params) == 0x10, "Mono_Security_Cryptography_KeyPairPersistence._params");
+static_assert(offsetof(Mono_Security_Cryptography_KeyPairPersistence, _keyvalue) == 0x18, "Mono_Security_Cryptography_KeyPairPersistence._keyvalue");
+static_assert(offsetof(Mono_Security_Cryptography_KeyPairPersistence, _filename) == 0x20, "Mono_Security_Cryptography_KeyPairPersistence._filename");
+static_assert(offsetof(Mono_Security_Cryptography_KeyPairPersistence, _container) == 0x28, "Mono_Security_Cryptography_KeyPairPersistence._container");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Light;
-
-struct alignas(8) UnityEngine_AzureSky_AzureThunderEffect : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AudioClip* audioClip;  // 0x20
-    ::pha::game::UnityEngine_AnimationCurve* lightFrequency;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureThunderEffect : ::pha::unity::MonoBehaviour {
+    Il2CppObject* audioClip;  // 0x20
+    Il2CppObject* lightFrequency;  // 0x28
     float audioDelay;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::unity::AudioSource* m_audioSource;  // 0x38
-    ::pha::game::UnityEngine_Light* m_thunderLight;  // 0x40
+    Il2CppObject* m_audioSource;  // 0x38
+    Il2CppObject* m_thunderLight;  // 0x40
     float m_time;  // 0x48
     bool m_canPlayAudioClip;  // 0x4c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureThunderEffect");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateAmbientLighting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAmbientLighting", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseMainDirLightTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseMainDirLightTransform", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x4d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureThunderEffect) == 0x50, "sizeof(UnityEngine_AzureSky_AzureThunderEffect)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureThunderEffect, audioClip) == 0x20, "UnityEngine_AzureSky_AzureThunderEffect.audioClip");
+static_assert(offsetof(UnityEngine_AzureSky_AzureThunderEffect, lightFrequency) == 0x28, "UnityEngine_AzureSky_AzureThunderEffect.lightFrequency");
+static_assert(offsetof(UnityEngine_AzureSky_AzureThunderEffect, audioDelay) == 0x30, "UnityEngine_AzureSky_AzureThunderEffect.audioDelay");
+static_assert(offsetof(UnityEngine_AzureSky_AzureThunderEffect, m_audioSource) == 0x38, "UnityEngine_AzureSky_AzureThunderEffect.m_audioSource");
+static_assert(offsetof(UnityEngine_AzureSky_AzureThunderEffect, m_thunderLight) == 0x40, "UnityEngine_AzureSky_AzureThunderEffect.m_thunderLight");
+static_assert(offsetof(UnityEngine_AzureSky_AzureThunderEffect, m_time) == 0x48, "UnityEngine_AzureSky_AzureThunderEffect.m_time");
+static_assert(offsetof(UnityEngine_AzureSky_AzureThunderEffect, m_canPlayAudioClip) == 0x4c, "UnityEngine_AzureSky_AzureThunderEffect.m_canPlayAudioClip");
 
 }  // namespace pha::game

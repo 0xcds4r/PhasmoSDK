@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,139 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_int_;
-struct System_Data_DataRow;
-struct System_Data_DataTable;
-
-struct alignas(8) System_Data_RecordManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataTable* _table;  // 0x10
+#pragma pack(push, 1)
+struct System_Data_RecordManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _table;  // 0x10
     int32_t _lastFreeRecord;  // 0x18
     int32_t _minimumCapacity;  // 0x1c
     int32_t _recordCapacity;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Collections_Generic_List_int_* _freeRecordList;  // 0x28
-    Il2CppArray<::pha::game::System_Data_DataRow*>* _rows;  // 0x30
+    Il2CppObject* _freeRecordList;  // 0x28
+    Il2CppObject* _rows;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.RecordManager");
+        return klass;
+    }
+    void GrowRecordCapacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrowRecordCapacity", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_LastFreeRecord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastFreeRecord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_MinimumCapacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MinimumCapacity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_MinimumCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MinimumCapacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_RecordCapacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RecordCapacity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_RecordCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RecordCapacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t NewCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NewCapacity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    int32_t NormalizedMinimumCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NormalizedMinimumCapacity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t NewRecordBase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NewRecordBase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void FreeRecord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeRecord", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t ImportRecord(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportRecord", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t CopyRecord(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyRecord", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    void SetRowCache(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRowCache", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_RecordManager) == 0x38, "sizeof(System_Data_RecordManager)");
+static_assert(offsetof(System_Data_RecordManager, _table) == 0x10, "System_Data_RecordManager._table");
+static_assert(offsetof(System_Data_RecordManager, _lastFreeRecord) == 0x18, "System_Data_RecordManager._lastFreeRecord");
+static_assert(offsetof(System_Data_RecordManager, _minimumCapacity) == 0x1c, "System_Data_RecordManager._minimumCapacity");
+static_assert(offsetof(System_Data_RecordManager, _recordCapacity) == 0x20, "System_Data_RecordManager._recordCapacity");
+static_assert(offsetof(System_Data_RecordManager, _freeRecordList) == 0x28, "System_Data_RecordManager._freeRecordList");
+static_assert(offsetof(System_Data_RecordManager, _rows) == 0x30, "System_Data_RecordManager._rows");
 
 }  // namespace pha::game

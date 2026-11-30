@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,216 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_ModyAction_;
-
-struct alignas(8) Doozy_Runtime_Mody_ModyModule : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* ModuleName;  // 0x20
-    ::pha::game::System_Collections_Generic_HashSet_ModyAction_* m_ModuleActions;  // 0x28
-    int32_t ModuleCurrentState;  // 0x30
-    bool _initialized_k__BackingField;  // 0x34
-    uint8_t _tail_0x35[0x3];
+#pragma pack(push, 1)
+struct Doozy_Runtime_Mody_ModyModule : ::pha::unity::MonoBehaviour {
+    Il2CppString* ModuleName;  // 0x20
+    Il2CppObject* m_ModuleActions;  // 0x28
+    Il2CppObject* ModuleCurrentState;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Mody.ModyModule");
+        return klass;
+    }
+    Il2CppString* get_moduleName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_moduleName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_moduleName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_moduleName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_actions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_actions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_actions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_actions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_actionNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_actionNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::u__d23__d3a__d36__d38__d34__d2a__d1d__d39__d30_ get_state() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_state", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d23__d3a__d36__d38__d34__d2a__d1d__d39__d30_>(this);
+    }
+    void set_state(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_state", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_initialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_initialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_initialized(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_initialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ActivateActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DeactivateActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeactivateActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartAction(Il2CppString* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartAction", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void StopAction(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StopAllActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopAllActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FinishAction(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishAllActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishAllActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Execute(Il2CppString* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetAction(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool ContainsAction(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Validate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* GetModules(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetModules", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Mody_ModyModule) == 0x38, "sizeof(Doozy_Runtime_Mody_ModyModule)");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyModule, ModuleName) == 0x20, "Doozy_Runtime_Mody_ModyModule.ModuleName");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyModule, m_ModuleActions) == 0x28, "Doozy_Runtime_Mody_ModyModule.m_ModuleActions");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyModule, ModuleCurrentState) == 0x30, "Doozy_Runtime_Mody_ModyModule.ModuleCurrentState");
 
 }  // namespace pha::game

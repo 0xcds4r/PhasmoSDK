@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Utilities_BurstMathUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Utilities_BurstMathUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Utilities.BurstMathUtility");
+        return klass;
+    }
+    static void OrthogonalUpVector(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("OrthogonalUpVector", {"UnityEngine.Vector3", "UnityEngine.Vector3", "UnityEngine.Vector3"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void OrthogonalLookRotation(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("OrthogonalLookRotation", {"UnityEngine.Vector3", "UnityEngine.Vector3", "UnityEngine.Quaternion"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ProjectOnPlane(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ProjectOnPlane", {"UnityEngine.Vector3", "UnityEngine.Vector3", "UnityEngine.Vector3"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void LookRotationWithForwardProjectedOnPlane(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LookRotationWithForwardProjectedOnPlane", {"UnityEngine.Vector3", "UnityEngine.Vector3", "UnityEngine.Quaternion"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Angle(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Angle", {"UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool FastVectorEquals(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("FastVectorEquals", {"UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static void FastSafeDivide(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("FastSafeDivide", {"UnityEngine.Vector3", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Scale(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Scale", {"UnityEngine.Vector3", "UnityEngine.Vector3", "UnityEngine.Vector3"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* Orthogonal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Orthogonal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void Orthogonal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Orthogonal", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_BurstMathUtility) == 0x10, "sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_BurstMathUtility)");
+
 
 }  // namespace pha::game

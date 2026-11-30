@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_VisualElement_;
-struct System_Action_VisualElement__int_;
-struct System_Func_VisualElement_;
-
-struct alignas(8) UnityEngine_UIElements_ListView : ::pha::game::UnityEngine_UIElements_BaseListView {
-    ::pha::game::System_Func_VisualElement_* m_MakeItem;  // 0x548
-    ::pha::game::System_Action_VisualElement__int_* m_BindItem;  // 0x550
-    ::pha::game::System_Action_VisualElement__int_* _unbindItem_k__BackingField;  // 0x558
-    ::pha::game::System_Action_VisualElement_* _destroyItem_k__BackingField;  // 0x560
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ListView : ::pha::game::UnityEngine_UIElements_BaseListView {
+    Il2CppObject* m_MakeItem;  // 0x6b0
+    Il2CppObject* m_TemplateMakeItem;  // 0x6b8
+    Il2CppObject* m_ItemTemplate;  // 0x6c0
+    Il2CppObject* m_BindItem;  // 0x6c8
+    Il2CppObject* m_UnbindItem;  // 0x6d0
+    Il2CppObject* m_DestroyItem;  // 0x6d8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ListView");
+        return klass;
+    }
+    Il2CppObject* get_makeItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_makeItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_makeItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_makeItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_itemTemplate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_itemTemplate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_itemTemplate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_itemTemplate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* TemplateMakeItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TemplateMakeItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_bindItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_bindItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_unbindItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unbindItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_unbindItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_unbindItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_destroyItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destroyItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_destroyItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_destroyItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool HasValidDataAndBindings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasValidDataAndBindings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* CreateViewController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateViewController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ListView) == 0x568, "sizeof(UnityEngine_UIElements_ListView)");
+static_assert(offsetof(UnityEngine_UIElements_ListView, m_MakeItem) == 0x6b0, "UnityEngine_UIElements_ListView.m_MakeItem");
+static_assert(offsetof(UnityEngine_UIElements_ListView, m_TemplateMakeItem) == 0x6b8, "UnityEngine_UIElements_ListView.m_TemplateMakeItem");
+static_assert(offsetof(UnityEngine_UIElements_ListView, m_ItemTemplate) == 0x6c0, "UnityEngine_UIElements_ListView.m_ItemTemplate");
+static_assert(offsetof(UnityEngine_UIElements_ListView, m_BindItem) == 0x6c8, "UnityEngine_UIElements_ListView.m_BindItem");
+static_assert(offsetof(UnityEngine_UIElements_ListView, m_UnbindItem) == 0x6d0, "UnityEngine_UIElements_ListView.m_UnbindItem");
+static_assert(offsetof(UnityEngine_UIElements_ListView, m_DestroyItem) == 0x6d8, "UnityEngine_UIElements_ListView.m_DestroyItem");
 
 }  // namespace pha::game

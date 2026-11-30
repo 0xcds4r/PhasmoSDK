@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Wire_Protocol_Internal_Publication;
-
-struct alignas(8) Unity_Services_Wire_Protocol_Internal_SubscribeResult : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* epoch;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Protocol_Internal_SubscribeResult : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* epoch;  // 0x10
     uint64_t offset;  // 0x18
-    Il2CppArray<::pha::game::Unity_Services_Wire_Protocol_Internal_Publication*>* publications;  // 0x20
+    Il2CppObject* publications;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Protocol.Internal.SubscribeResult");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Protocol_Internal_SubscribeResult) == 0x28, "sizeof(Unity_Services_Wire_Protocol_Internal_SubscribeResult)");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_SubscribeResult, epoch) == 0x10, "Unity_Services_Wire_Protocol_Internal_SubscribeResult.epoch");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_SubscribeResult, offset) == 0x18, "Unity_Services_Wire_Protocol_Internal_SubscribeResult.offset");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_SubscribeResult, publications) == 0x20, "Unity_Services_Wire_Protocol_Internal_SubscribeResult.publications");
 
 }  // namespace pha::game

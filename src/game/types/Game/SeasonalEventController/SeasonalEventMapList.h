@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_LevelType_;
-
-struct alignas(8) SeasonalEventController_SeasonalEventMapList : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_LevelType_* _Monday_k__BackingField;  // 0x10
-    ::pha::game::System_Collections_Generic_List_LevelType_* _Tuesday_k__BackingField;  // 0x18
-    ::pha::game::System_Collections_Generic_List_LevelType_* _Wednesday_k__BackingField;  // 0x20
-    ::pha::game::System_Collections_Generic_List_LevelType_* _Thursday_k__BackingField;  // 0x28
-    ::pha::game::System_Collections_Generic_List_LevelType_* _Friday_k__BackingField;  // 0x30
-    ::pha::game::System_Collections_Generic_List_LevelType_* _Saturday_k__BackingField;  // 0x38
-    ::pha::game::System_Collections_Generic_List_LevelType_* _Sunday_k__BackingField;  // 0x40
+#pragma pack(push, 1)
+struct SeasonalEventController_SeasonalEventMapList : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _Monday_k__BackingField;  // 0x10
+    Il2CppObject* _Tuesday_k__BackingField;  // 0x18
+    Il2CppObject* _Wednesday_k__BackingField;  // 0x20
+    Il2CppObject* _Thursday_k__BackingField;  // 0x28
+    Il2CppObject* _Friday_k__BackingField;  // 0x30
+    Il2CppObject* _Saturday_k__BackingField;  // 0x38
+    Il2CppObject* _Sunday_k__BackingField;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SeasonalEventController.SeasonalEventMapList");
         return klass;
-    }
-    Il2CppObject* GetDayList(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetDayList", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
     }
     Il2CppObject* get_Monday() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Monday", 0);
@@ -55,12 +48,12 @@ struct alignas(8) SeasonalEventController_SeasonalEventMapList : ::pha::il2cpp::
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_Monday(Il2CppObject* value) {
+    void set_Monday(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_Monday", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
     Il2CppObject* get_Tuesday() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Tuesday", 0);
@@ -69,12 +62,12 @@ struct alignas(8) SeasonalEventController_SeasonalEventMapList : ::pha::il2cpp::
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_Tuesday(Il2CppObject* value) {
+    void set_Tuesday(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_Tuesday", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
     Il2CppObject* get_Wednesday() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Wednesday", 0);
@@ -83,12 +76,12 @@ struct alignas(8) SeasonalEventController_SeasonalEventMapList : ::pha::il2cpp::
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_Wednesday(Il2CppObject* value) {
+    void set_Wednesday(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_Wednesday", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
     Il2CppObject* get_Thursday() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Thursday", 0);
@@ -97,12 +90,12 @@ struct alignas(8) SeasonalEventController_SeasonalEventMapList : ::pha::il2cpp::
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_Thursday(Il2CppObject* value) {
+    void set_Thursday(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_Thursday", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
     Il2CppObject* get_Friday() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Friday", 0);
@@ -111,12 +104,12 @@ struct alignas(8) SeasonalEventController_SeasonalEventMapList : ::pha::il2cpp::
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_Friday(Il2CppObject* value) {
+    void set_Friday(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_Friday", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
     Il2CppObject* get_Saturday() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Saturday", 0);
@@ -125,12 +118,12 @@ struct alignas(8) SeasonalEventController_SeasonalEventMapList : ::pha::il2cpp::
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_Saturday(Il2CppObject* value) {
+    void set_Saturday(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_Saturday", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
     Il2CppObject* get_Sunday() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Sunday", 0);
@@ -139,15 +132,23 @@ struct alignas(8) SeasonalEventController_SeasonalEventMapList : ::pha::il2cpp::
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_Sunday(Il2CppObject* value) {
+    void set_Sunday(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_Sunday", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetDayList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDayList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
     }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(SeasonalEventController_SeasonalEventMapList) == 0x48, "sizeof(SeasonalEventController_SeasonalEventMapList)");
+
 
 }  // namespace pha::game

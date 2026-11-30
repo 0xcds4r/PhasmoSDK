@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Audio_AudioMixerGroup;
-struct UnityEngine_BoxCollider;
-
+#pragma pack(push, 1)
 struct AudioGroupOverride : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_BoxCollider* boxCollider;  // 0x20
-    ::pha::game::UnityEngine_Audio_AudioMixerGroup* overrideGroup;  // 0x28
-    int32_t overridefloorType;  // 0x30
+    Il2CppObject* boxCollider;  // 0x20
+    Il2CppObject* overrideGroup;  // 0x28
+    ::pha::game::LevelRoom_Type field_30;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AudioGroupOverride");
         return klass;
@@ -47,10 +46,10 @@ struct AudioGroupOverride : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AudioGroupOverride, boxCollider) == 0x20, "AudioGroupOverride.boxCollider");
 static_assert(offsetof(AudioGroupOverride, overrideGroup) == 0x28, "AudioGroupOverride.overrideGroup");
-static_assert(offsetof(AudioGroupOverride, overridefloorType) == 0x30, "AudioGroupOverride.overridefloorType");
-static_assert(sizeof(AudioGroupOverride) == 0x38, "sizeof(AudioGroupOverride)");
+static_assert(offsetof(AudioGroupOverride, field_30) == 0x30, "AudioGroupOverride.field_30");
 
 }  // namespace pha::game

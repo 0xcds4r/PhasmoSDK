@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataTable;
-
-struct alignas(8) System_Data_ParentForeignKeyConstraintEnumerator : ::pha::game::System_Data_ForeignKeyConstraintEnumerator {
-    ::pha::game::System_Data_DataTable* _table;  // 0x28
+#pragma pack(push, 1)
+struct System_Data_ParentForeignKeyConstraintEnumerator : ::pha::game::System_Data_ForeignKeyConstraintEnumerator {
+    Il2CppObject* _table;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.ParentForeignKeyConstraintEnumerator");
+        return klass;
+    }
+    bool IsValidCandidate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidCandidate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_ParentForeignKeyConstraintEnumerator) == 0x30, "sizeof(System_Data_ParentForeignKeyConstraintEnumerator)");
+static_assert(offsetof(System_Data_ParentForeignKeyConstraintEnumerator, _table) == 0x28, "System_Data_ParentForeignKeyConstraintEnumerator._table");
 
 }  // namespace pha::game

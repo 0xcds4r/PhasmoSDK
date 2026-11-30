@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Display : ::pha::il2cpp::Il2CppObject {
-    intptr_t nativeDisplay;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Display : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* nativeDisplay;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Display");
+        return klass;
+    }
+    int32_t get_renderingWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_renderingHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_systemWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_systemWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_systemHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_systemHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_requiresSrgbBlitToBackbuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_requiresSrgbBlitToBackbuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* RelativeMouseAt(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelativeMouseAt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* get_main() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_main", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void RecreateDisplayList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecreateDisplayList", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void FireDisplaysUpdated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FireDisplaysUpdated", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void GetSystemExtImpl(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSystemExtImpl", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void GetRenderingExtImpl(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderingExtImpl", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t RelativeMouseAtImpl(int32_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelativeMouseAtImpl", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static bool RequiresSrgbBlitToBackbufferImpl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequiresSrgbBlitToBackbufferImpl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Display) == 0x18, "sizeof(UnityEngine_Display)");
+static_assert(offsetof(UnityEngine_Display, nativeDisplay) == 0x10, "UnityEngine_Display.nativeDisplay");
 
 }  // namespace pha::game

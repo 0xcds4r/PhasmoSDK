@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/IOAsyncResult.h"
-#include "game/types/System/Memory_byte_.h"
 
 namespace pha::game {
 
@@ -30,38 +30,110 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IList_ArraySegment_byte__;
-struct System_Exception;
-struct System_Net_EndPoint;
-struct System_Net_IPAddress;
-struct System_Net_Sockets_Socket;
-
-struct alignas(8) System_Net_Sockets_SocketAsyncResult : ::pha::game::System_IOAsyncResult {
-    ::pha::game::System_Net_Sockets_Socket* socket;  // 0x30
-    int32_t operation;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_Exception* DelayedException;  // 0x40
-    ::pha::game::System_Net_EndPoint* EndPoint;  // 0x48
-    ::pha::game::System_Memory_byte_ Buffer;  // 0x50
+#pragma pack(push, 1)
+struct System_Net_Sockets_SocketAsyncResult : ::pha::game::System_IOAsyncResult {
+    Il2CppObject* socket;  // 0x30
+    Il2CppObject* operation;  // 0x38
+    Il2CppObject* DelayedException;  // 0x40
+    Il2CppObject* EndPoint;  // 0x48
+    Il2CppObject* Buffer;  // 0x50
+    uint8_t _pad_0x58[0x8];
     int32_t Offset;  // 0x60
     int32_t Size;  // 0x64
-    int32_t SockFlags;  // 0x68
-    uint8_t _pad_0x6c[0x4];
-    ::pha::game::System_Net_Sockets_Socket* AcceptSocket;  // 0x70
-    Il2CppArray<::pha::game::System_Net_IPAddress*>* Addresses;  // 0x78
+    Il2CppObject* SockFlags;  // 0x68
+    Il2CppObject* AcceptSocket;  // 0x70
+    Il2CppObject* Addresses;  // 0x78
     int32_t Port;  // 0x80
     uint8_t _pad_0x84[0x4];
-    ::pha::game::System_Collections_Generic_IList_ArraySegment_byte__* Buffers;  // 0x88
+    Il2CppObject* Buffers;  // 0x88
     bool ReuseSocket;  // 0x90
     uint8_t _pad_0x91[0x3];
     int32_t CurrentAddress;  // 0x94
-    ::pha::game::System_Net_Sockets_Socket* AcceptedSocket;  // 0x98
+    Il2CppObject* AcceptedSocket;  // 0x98
     int32_t Total;  // 0xa0
     int32_t error;  // 0xa4
     int32_t EndCalled;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Sockets.SocketAsyncResult");
+        return klass;
+    }
+    Il2CppObject* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Init(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* get_ErrorCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ErrorCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CheckIfThrowDelayedException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfThrowDelayedException", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CompleteDisposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteDisposed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Complete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Complete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Complete(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Complete", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Complete(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Complete", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0xac[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Sockets_SocketAsyncResult) == 0xb0, "sizeof(System_Net_Sockets_SocketAsyncResult)");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, socket) == 0x30, "System_Net_Sockets_SocketAsyncResult.socket");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, operation) == 0x38, "System_Net_Sockets_SocketAsyncResult.operation");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, DelayedException) == 0x40, "System_Net_Sockets_SocketAsyncResult.DelayedException");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, EndPoint) == 0x48, "System_Net_Sockets_SocketAsyncResult.EndPoint");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, Buffer) == 0x50, "System_Net_Sockets_SocketAsyncResult.Buffer");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, Offset) == 0x60, "System_Net_Sockets_SocketAsyncResult.Offset");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, Size) == 0x64, "System_Net_Sockets_SocketAsyncResult.Size");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, SockFlags) == 0x68, "System_Net_Sockets_SocketAsyncResult.SockFlags");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, AcceptSocket) == 0x70, "System_Net_Sockets_SocketAsyncResult.AcceptSocket");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, Addresses) == 0x78, "System_Net_Sockets_SocketAsyncResult.Addresses");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, Port) == 0x80, "System_Net_Sockets_SocketAsyncResult.Port");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, Buffers) == 0x88, "System_Net_Sockets_SocketAsyncResult.Buffers");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, ReuseSocket) == 0x90, "System_Net_Sockets_SocketAsyncResult.ReuseSocket");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, CurrentAddress) == 0x94, "System_Net_Sockets_SocketAsyncResult.CurrentAddress");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, AcceptedSocket) == 0x98, "System_Net_Sockets_SocketAsyncResult.AcceptedSocket");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, Total) == 0xa0, "System_Net_Sockets_SocketAsyncResult.Total");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, error) == 0xa4, "System_Net_Sockets_SocketAsyncResult.error");
+static_assert(offsetof(System_Net_Sockets_SocketAsyncResult, EndCalled) == 0xa8, "System_Net_Sockets_SocketAsyncResult.EndCalled");
 
 }  // namespace pha::game

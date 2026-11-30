@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,175 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_ReusableCollectionItem_;
-struct UnityEngine_UIElements_EventCallback_GeometryChangedEvent_;
-struct UnityEngine_UIElements_Experimental_ValueAnimation_StyleValues_;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_ReusableCollectionItem : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_VisualElement* _bindableElement_k__BackingField;  // 0x10
-    ::pha::game::UnityEngine_UIElements_Experimental_ValueAnimation_StyleValues_* _animator_k__BackingField;  // 0x18
-    int32_t _index_k__BackingField;  // 0x20
-    int32_t _id_k__BackingField;  // 0x24
-    bool _isDragGhost_k__BackingField;  // 0x28
-    uint8_t _pad_0x29[0x7];
-    ::pha::game::System_Action_ReusableCollectionItem_* onGeometryChanged;  // 0x30
-    ::pha::game::UnityEngine_UIElements_EventCallback_GeometryChangedEvent_* m_GeometryChangedEventCallback;  // 0x38
-    ::pha::game::System_Action_ReusableCollectionItem_* onDestroy;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ReusableCollectionItem : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x20];
+    Il2CppObject* onGeometryChanged;  // 0x30
+    Il2CppObject* m_GeometryChangedEventCallback;  // 0x38
+    Il2CppObject* onDestroy;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ReusableCollectionItem");
+        return klass;
+    }
+    Il2CppObject* get_rootElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_bindableElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindableElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_bindableElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindableElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_animator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_animator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_animator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_index", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_index(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_index", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_id(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_id", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isDragGhost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDragGhost", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isDragGhost(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isDragGhost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_onGeometryChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onGeometryChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onGeometryChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onGeometryChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_onDestroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onDestroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Init(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreAttachElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreAttachElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DetachElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetachElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DestroyElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetSelected(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSelected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetDragGhost(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDragGhost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGeometryChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGeometryChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ReusableCollectionItem) == 0x48, "sizeof(UnityEngine_UIElements_ReusableCollectionItem)");
+static_assert(offsetof(UnityEngine_UIElements_ReusableCollectionItem, onGeometryChanged) == 0x30, "UnityEngine_UIElements_ReusableCollectionItem.onGeometryChanged");
+static_assert(offsetof(UnityEngine_UIElements_ReusableCollectionItem, m_GeometryChangedEventCallback) == 0x38, "UnityEngine_UIElements_ReusableCollectionItem.m_GeometryChangedEventCallback");
+static_assert(offsetof(UnityEngine_UIElements_ReusableCollectionItem, onDestroy) == 0x40, "UnityEngine_UIElements_ReusableCollectionItem.onDestroy");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VLB_VolumetricLightBeamSD;
-
-struct alignas(8) VLB_SkewingHandleSD : ::pha::unity::MonoBehaviour {
-    ::pha::game::VLB_VolumetricLightBeamSD* volumetricLightBeam;  // 0x20
+#pragma pack(push, 1)
+struct VLB_SkewingHandleSD : ::pha::unity::MonoBehaviour {
+    Il2CppObject* volumetricLightBeam;  // 0x20
     bool shouldUpdateEachFrame;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.SkewingHandleSD");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool CanSetSkewingVector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanSetSkewingVector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool CanUpdateEachFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanUpdateEachFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsAttachedToSelf() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAttachedToSelf", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_SkewingHandleSD) == 0x30, "sizeof(VLB_SkewingHandleSD)");
+static_assert(offsetof(VLB_SkewingHandleSD, volumetricLightBeam) == 0x20, "VLB_SkewingHandleSD.volumetricLightBeam");
+static_assert(offsetof(VLB_SkewingHandleSD, shouldUpdateEachFrame) == 0x28, "VLB_SkewingHandleSD.shouldUpdateEachFrame");
 
 }  // namespace pha::game

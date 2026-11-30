@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,98 +29,95 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Events_UnityEvent_Collision_;
 
+#pragma pack(push, 1)
 struct Prop : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x20
-    bool kinematicOnStart;  // 0x28
-    bool kinematicOnImpact;  // 0x29
-    bool hostOnlyPhysics;  // 0x2a
-    uint8_t _pad_0x2b[0x1];
-    float requiredImpactForce;  // 0x2c
-    bool disableImpactSounds;  // 0x30
-    bool canPlayImpactSound;  // 0x31
-    uint8_t _pad_0x32[0x6];
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* impactClips;  // 0x38
-    ::pha::game::UnityEngine_Events_UnityEvent_Collision_* OnImpact;  // 0x40
-    bool unparentOnAwake;  // 0x48
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    bool kinematicOnStart;  // 0x40
+    bool kinematicOnImpact;  // 0x41
+    bool hostOnlyPhysics;  // 0x42
+    uint8_t _pad_0x43[0x1];
+    float requiredImpactForce;  // 0x44
+    bool field_48;  // 0x48
+    bool field_49;  // 0x49
+    uint8_t _pad_0x4a[0x2];
+    int32_t field_4c;  // 0x4c
+    int32_t field_50;  // 0x50
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* impactClips;  // 0x58
+    Il2CppObject* lowForceImpactClips;  // 0x60
+    float lowImpactVelocityCutoff;  // 0x68
+    uint8_t _pad_0x6c[0x4];
+    Il2CppObject* OnImpact;  // 0x70
+    Il2CppObject* OnImpactNetwork;  // 0x78
+    bool unparentOnAwake;  // 0x80
+    uint8_t _pad_0x81[0x7];
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* field_90;  // 0x90
+    bool field_98;  // 0x98
+    uint8_t _pad_0x99[0x7];
+    Il2CppObject* field_a0;  // 0xa0
+    Il2CppObject* field_a8;  // 0xa8
+    Il2CppObject* field_ac() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xac, sizeof(value)); return value; }
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* field_b8;  // 0xb8
+    uint8_t _pad_0xc0[0x4];
+    Il2CppObject* field_c4;  // 0xc4
+    uint8_t _pad_0xcc[0x4];
+    Il2CppObject* field_d0;  // 0xd0
+    uint8_t _pad_0xd8[0x4];
+    bool field_dc;  // 0xdc
+    uint8_t _pad_0xdd[0x3];
+    Il2CppObject* field_e0;  // 0xe0
+    uint8_t _pad_0xe8[0x4];
+    Il2CppObject* field_ec;  // 0xec
+    uint8_t _pad_0xf4[0x4];
+    Il2CppObject* field_f8;  // 0xf8
+    uint8_t _pad_0x100[0x4];
+    bool field_104;  // 0x104
+    uint8_t _pad_0x105[0x3];
+    float field_108;  // 0x108
+    float field_10c;  // 0x10c
+    bool field_110;  // 0x110
+    bool field_111;  // 0x111
+    bool field_112;  // 0x112
+    bool field_113;  // 0x113
+    Il2CppObject* field_114;  // 0x114
+    uint8_t _pad_0x11c[0x4];
+    Il2CppObject* field_120;  // 0x120
+    Il2CppObject* field_128;  // 0x128
+    uint8_t _pad_0x130[0x4];
+    Il2CppObject* field_134;  // 0x134
+    Il2CppObject* field_13c;  // 0x13c
+    Il2CppObject* field_144;  // 0x144
+    uint8_t _pad_0x14c[0x4];
+    Il2CppObject* field_150;  // 0x150
+    Il2CppObject* field_158;  // 0x158
+    bool field_160;  // 0x160
+    bool field_161;  // 0x161
+    bool field_162;  // 0x162
+    bool field_163;  // 0x163
+    Il2CppObject* field_164;  // 0x164
+    Il2CppObject* field_168() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x168, sizeof(value)); return value; }
+    uint8_t _pad_0x16c[0x4];
+    Il2CppObject* field_170;  // 0x170
+    Il2CppString* field_178;  // 0x178
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Prop");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void ApplyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyOffset", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnLocalPlayerExitTruck() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLocalPlayerExitTruck", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnCollisionEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+    void DisablePlayerView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisablePlayerView", 0);
         if (!method) {
             return;
         }
@@ -132,15 +130,71 @@ struct Prop : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void SecondaryUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUse", 0);
+    void FaceImpactNormal(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FaceImpactNormal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ApplyUseAnimationOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyUseAnimationOffset", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SecondaryUseUnpress() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUseUnpress", 0);
+    void HoldUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoldUse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyHolsterOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyHolsterOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCollisionEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SnapToBeltPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SnapToBeltPoint", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PropNoLongerGrabbable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PropNoLongerGrabbable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FreezeObject(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreezeObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnImpactNetworked(Il2CppObject* a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnImpactNetworked", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SecondaryUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUse", 0);
         if (!method) {
             return;
         }
@@ -153,103 +207,179 @@ struct Prop : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this);
     }
-    void TryThrow() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryThrow", 0);
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* ThrowDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ThrowDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void Throw() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Throw", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetupChecks() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupChecks", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Impact(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Impact", 1);
+    void OnInventorySwitch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwitch", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* ImpactDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ImpactDelay", 0);
+    void OnDropNetworked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDropNetworked", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
     }
-    void MakeNoise(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MakeNoise", 1);
+    void EnablePlayerView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnablePlayerView", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationPause(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationPause", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void FreezeObject(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FreezeObject", 1);
+    void VFXAnimationEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VFXAnimationEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TryThrow(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryThrow", {"System.Boolean", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TryThrow(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryThrow", {"System.Int32", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EndOfAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndOfAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationFocus(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationFocus", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void UnFreezeObject() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnFreezeObject", 0);
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    float GetRandomFloat(float a0, float a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetRandomFloat", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this, a0, a1);
-    }
-    void InitPhysics() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitPhysics", 0);
+    void HoldUseUnpress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoldUseUnpress", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void IgnoreCollisionWithPlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IgnoreCollisionWithPlayer", 0);
+    void SecondaryUseUnpress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUseUnpress", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x49[0x7];
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Prop, photonInteract) == 0x20, "Prop.photonInteract");
-static_assert(offsetof(Prop, kinematicOnStart) == 0x28, "Prop.kinematicOnStart");
-static_assert(offsetof(Prop, kinematicOnImpact) == 0x29, "Prop.kinematicOnImpact");
-static_assert(offsetof(Prop, hostOnlyPhysics) == 0x2a, "Prop.hostOnlyPhysics");
-static_assert(offsetof(Prop, requiredImpactForce) == 0x2c, "Prop.requiredImpactForce");
-static_assert(offsetof(Prop, disableImpactSounds) == 0x30, "Prop.disableImpactSounds");
-static_assert(offsetof(Prop, canPlayImpactSound) == 0x31, "Prop.canPlayImpactSound");
-static_assert(offsetof(Prop, impactClips) == 0x38, "Prop.impactClips");
-static_assert(offsetof(Prop, OnImpact) == 0x40, "Prop.OnImpact");
-static_assert(offsetof(Prop, unparentOnAwake) == 0x48, "Prop.unparentOnAwake");
-static_assert(sizeof(Prop) == 0x50, "sizeof(Prop)");
+static_assert(offsetof(Prop, field_28) == 0x28, "Prop.field_28");
+static_assert(offsetof(Prop, field_30) == 0x30, "Prop.field_30");
+static_assert(offsetof(Prop, field_38) == 0x38, "Prop.field_38");
+static_assert(offsetof(Prop, kinematicOnStart) == 0x40, "Prop.kinematicOnStart");
+static_assert(offsetof(Prop, kinematicOnImpact) == 0x41, "Prop.kinematicOnImpact");
+static_assert(offsetof(Prop, hostOnlyPhysics) == 0x42, "Prop.hostOnlyPhysics");
+static_assert(offsetof(Prop, requiredImpactForce) == 0x44, "Prop.requiredImpactForce");
+static_assert(offsetof(Prop, field_48) == 0x48, "Prop.field_48");
+static_assert(offsetof(Prop, field_49) == 0x49, "Prop.field_49");
+static_assert(offsetof(Prop, field_4c) == 0x4c, "Prop.field_4c");
+static_assert(offsetof(Prop, field_50) == 0x50, "Prop.field_50");
+static_assert(offsetof(Prop, impactClips) == 0x58, "Prop.impactClips");
+static_assert(offsetof(Prop, lowForceImpactClips) == 0x60, "Prop.lowForceImpactClips");
+static_assert(offsetof(Prop, lowImpactVelocityCutoff) == 0x68, "Prop.lowImpactVelocityCutoff");
+static_assert(offsetof(Prop, OnImpact) == 0x70, "Prop.OnImpact");
+static_assert(offsetof(Prop, OnImpactNetwork) == 0x78, "Prop.OnImpactNetwork");
+static_assert(offsetof(Prop, unparentOnAwake) == 0x80, "Prop.unparentOnAwake");
+static_assert(offsetof(Prop, field_88) == 0x88, "Prop.field_88");
+static_assert(offsetof(Prop, field_90) == 0x90, "Prop.field_90");
+static_assert(offsetof(Prop, field_98) == 0x98, "Prop.field_98");
+static_assert(offsetof(Prop, field_a0) == 0xa0, "Prop.field_a0");
+static_assert(offsetof(Prop, field_a8) == 0xa8, "Prop.field_a8");
+static_assert(offsetof(Prop, field_b8) == 0xb8, "Prop.field_b8");
+static_assert(offsetof(Prop, field_c4) == 0xc4, "Prop.field_c4");
+static_assert(offsetof(Prop, field_d0) == 0xd0, "Prop.field_d0");
+static_assert(offsetof(Prop, field_dc) == 0xdc, "Prop.field_dc");
+static_assert(offsetof(Prop, field_e0) == 0xe0, "Prop.field_e0");
+static_assert(offsetof(Prop, field_ec) == 0xec, "Prop.field_ec");
+static_assert(offsetof(Prop, field_f8) == 0xf8, "Prop.field_f8");
+static_assert(offsetof(Prop, field_104) == 0x104, "Prop.field_104");
+static_assert(offsetof(Prop, field_108) == 0x108, "Prop.field_108");
+static_assert(offsetof(Prop, field_10c) == 0x10c, "Prop.field_10c");
+static_assert(offsetof(Prop, field_110) == 0x110, "Prop.field_110");
+static_assert(offsetof(Prop, field_111) == 0x111, "Prop.field_111");
+static_assert(offsetof(Prop, field_112) == 0x112, "Prop.field_112");
+static_assert(offsetof(Prop, field_113) == 0x113, "Prop.field_113");
+static_assert(offsetof(Prop, field_114) == 0x114, "Prop.field_114");
+static_assert(offsetof(Prop, field_120) == 0x120, "Prop.field_120");
+static_assert(offsetof(Prop, field_128) == 0x128, "Prop.field_128");
+static_assert(offsetof(Prop, field_134) == 0x134, "Prop.field_134");
+static_assert(offsetof(Prop, field_13c) == 0x13c, "Prop.field_13c");
+static_assert(offsetof(Prop, field_144) == 0x144, "Prop.field_144");
+static_assert(offsetof(Prop, field_150) == 0x150, "Prop.field_150");
+static_assert(offsetof(Prop, field_158) == 0x158, "Prop.field_158");
+static_assert(offsetof(Prop, field_160) == 0x160, "Prop.field_160");
+static_assert(offsetof(Prop, field_161) == 0x161, "Prop.field_161");
+static_assert(offsetof(Prop, field_162) == 0x162, "Prop.field_162");
+static_assert(offsetof(Prop, field_163) == 0x163, "Prop.field_163");
+static_assert(offsetof(Prop, field_164) == 0x164, "Prop.field_164");
+static_assert(offsetof(Prop, field_170) == 0x170, "Prop.field_170");
+static_assert(offsetof(Prop, field_178) == 0x178, "Prop.field_178");
 
 }  // namespace pha::game

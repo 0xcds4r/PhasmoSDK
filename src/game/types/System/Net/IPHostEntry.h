@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_IPAddress;
-
-struct alignas(8) System_Net_IPHostEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* hostName;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* aliases;  // 0x18
-    Il2CppArray<::pha::game::System_Net_IPAddress*>* addressList;  // 0x20
+#pragma pack(push, 1)
+struct System_Net_IPHostEntry : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* hostName;  // 0x10
+    Il2CppString* aliases;  // 0x18
+    Il2CppObject* addressList;  // 0x20
     bool isTrustedHost;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.IPHostEntry");
+        return klass;
+    }
+    Il2CppString* get_HostName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HostName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_HostName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HostName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Aliases(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Aliases", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_AddressList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AddressList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AddressList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AddressList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_IPHostEntry) == 0x30, "sizeof(System_Net_IPHostEntry)");
+static_assert(offsetof(System_Net_IPHostEntry, hostName) == 0x10, "System_Net_IPHostEntry.hostName");
+static_assert(offsetof(System_Net_IPHostEntry, aliases) == 0x18, "System_Net_IPHostEntry.aliases");
+static_assert(offsetof(System_Net_IPHostEntry, addressList) == 0x20, "System_Net_IPHostEntry.addressList");
+static_assert(offsetof(System_Net_IPHostEntry, isTrustedHost) == 0x28, "System_Net_IPHostEntry.isTrustedHost");
 
 }  // namespace pha::game

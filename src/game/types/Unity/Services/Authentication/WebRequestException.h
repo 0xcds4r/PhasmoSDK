@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,77 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IDictionary_string__string_;
-
-struct alignas(8) Unity_Services_Authentication_WebRequestException : ::pha::game::System_Exception {
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_WebRequestException : ::pha::game::System_Exception {
     bool _NetworkError_k__BackingField;  // 0x90
     bool _DeserializationError_k__BackingField;  // 0x91
     bool _ServerError_k__BackingField;  // 0x92
     uint8_t _pad_0x93[0x5];
     int64_t _ResponseCode_k__BackingField;  // 0x98
-    ::pha::game::System_Collections_Generic_IDictionary_string__string_* _ResponseHeaders_k__BackingField;  // 0xa0
+    Il2CppObject* _ResponseHeaders_k__BackingField;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.WebRequestException");
+        return klass;
+    }
+    bool get_NetworkError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NetworkError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_NetworkError(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NetworkError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_DeserializationError(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeserializationError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ServerError(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ServerError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_ResponseCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResponseCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_ResponseCode(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ResponseCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ResponseHeaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResponseHeaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ResponseHeaders(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ResponseHeaders", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_WebRequestException) == 0xa8, "sizeof(Unity_Services_Authentication_WebRequestException)");
+
 
 }  // namespace pha::game

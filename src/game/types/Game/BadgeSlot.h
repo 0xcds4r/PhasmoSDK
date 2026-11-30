@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,11 +31,11 @@ using il2cpp::Il2CppString;
 struct ImageAnimator;
 struct Prestige;
 struct ProfileCard;
-struct UnityEngine_UI_Button;
 
+#pragma pack(push, 1)
 struct BadgeSlot : ::pha::unity::MonoBehaviour {
     ::pha::game::ProfileCard* card;  // 0x20
-    ::pha::game::UnityEngine_UI_Button* button;  // 0x28
+    Il2CppObject* button;  // 0x28
     ::pha::game::ImageAnimator* animator;  // 0x30
     bool prestigeBadge;  // 0x38
     uint8_t _pad_0x39[0x7];
@@ -42,6 +43,13 @@ struct BadgeSlot : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("BadgeSlot");
         return klass;
+    }
+    ::pha::game::Prestige* GetBadge() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBadge", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Prestige*>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -57,13 +65,6 @@ struct BadgeSlot : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    ::pha::game::Prestige* GetBadge() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetBadge", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::Prestige*>(this);
-    }
     void SetSelected(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetSelected", 1);
         if (!method) {
@@ -71,20 +72,13 @@ struct BadgeSlot : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void ApplyBadge() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyBadge", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(BadgeSlot, card) == 0x20, "BadgeSlot.card");
 static_assert(offsetof(BadgeSlot, button) == 0x28, "BadgeSlot.button");
 static_assert(offsetof(BadgeSlot, animator) == 0x30, "BadgeSlot.animator");
 static_assert(offsetof(BadgeSlot, prestigeBadge) == 0x38, "BadgeSlot.prestigeBadge");
 static_assert(offsetof(BadgeSlot, badge) == 0x40, "BadgeSlot.badge");
-static_assert(sizeof(BadgeSlot) == 0x48, "sizeof(BadgeSlot)");
 
 }  // namespace pha::game

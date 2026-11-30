@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Playables/Playable.h"
 #include "game/types/UnityEngine/Timeline/RuntimeClipBase.h"
 
 namespace pha::game {
@@ -30,14 +30,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Timeline_TimelineClip;
-
-struct alignas(8) UnityEngine_Timeline_RuntimeClip : ::pha::game::UnityEngine_Timeline_RuntimeClipBase {
-    ::pha::game::UnityEngine_Timeline_TimelineClip* m_Clip;  // 0x18
-    ::pha::game::UnityEngine_Playables_Playable m_Playable;  // 0x20
-    ::pha::game::UnityEngine_Playables_Playable m_ParentMixer;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_RuntimeClip : ::pha::game::UnityEngine_Timeline_RuntimeClipBase {
+    Il2CppObject* m_Clip;  // 0x18
+    Il2CppObject* m_Playable;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* m_ParentMixer;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.RuntimeClip");
+        return klass;
+    }
+    double get_start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void Create(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* get_clip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mixer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mixer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_playable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_enable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetDuration(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EvaluateAt(double a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateAt", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DisableAt(double a0, double a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableAt", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_RuntimeClip) == 0x40, "sizeof(UnityEngine_Timeline_RuntimeClip)");
+static_assert(offsetof(UnityEngine_Timeline_RuntimeClip, m_Clip) == 0x18, "UnityEngine_Timeline_RuntimeClip.m_Clip");
+static_assert(offsetof(UnityEngine_Timeline_RuntimeClip, m_Playable) == 0x20, "UnityEngine_Timeline_RuntimeClip.m_Playable");
+static_assert(offsetof(UnityEngine_Timeline_RuntimeClip, m_ParentMixer) == 0x30, "UnityEngine_Timeline_RuntimeClip.m_ParentMixer");
 
 }  // namespace pha::game

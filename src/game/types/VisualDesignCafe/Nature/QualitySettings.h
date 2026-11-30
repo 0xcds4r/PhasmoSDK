@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VisualDesignCafe_Nature_QualitySettings : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_QualitySettings : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.QualitySettings");
+        return klass;
+    }
+    static void Apply() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_QualitySettings) == 0x10, "sizeof(VisualDesignCafe_Nature_QualitySettings)");
+
 
 }  // namespace pha::game

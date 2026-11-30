@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaException;
-
-struct alignas(8) System_Xml_Schema_ValidationEventArgs : ::pha::game::System_EventArgs {
-    ::pha::game::System_Xml_Schema_XmlSchemaException* ex;  // 0x10
-    int32_t severity;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct System_Xml_Schema_ValidationEventArgs : ::pha::game::System_EventArgs {
+    Il2CppObject* ex;  // 0x10
+    Il2CppObject* severity;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.ValidationEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_Severity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Severity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Exception() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Exception", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_ValidationEventArgs) == 0x20, "sizeof(System_Xml_Schema_ValidationEventArgs)");
+static_assert(offsetof(System_Xml_Schema_ValidationEventArgs, ex) == 0x10, "System_Xml_Schema_ValidationEventArgs.ex");
+static_assert(offsetof(System_Xml_Schema_ValidationEventArgs, severity) == 0x18, "System_Xml_Schema_ValidationEventArgs.severity");
 
 }  // namespace pha::game

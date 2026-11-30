@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_NamedPermissionSet : ::pha::game::System_Security_PermissionSet {
-    ::pha::il2cpp::Il2CppString* name;  // 0x30
-    ::pha::il2cpp::Il2CppString* description;  // 0x38
+#pragma pack(push, 1)
+struct System_Security_NamedPermissionSet : ::pha::game::System_Security_PermissionSet {
+    Il2CppString* name;  // 0x30
+    Il2CppString* description;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.NamedPermissionSet");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ToXml() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToXml", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_NamedPermissionSet) == 0x40, "sizeof(System_Security_NamedPermissionSet)");
+static_assert(offsetof(System_Security_NamedPermissionSet, name) == 0x30, "System_Security_NamedPermissionSet.name");
+static_assert(offsetof(System_Security_NamedPermissionSet, description) == 0x38, "System_Security_NamedPermissionSet.description");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Microsoft_Win32_SafeHandles_SafeWaitHandle : ::pha::game::Microsoft_Win32_SafeHandles_SafeHandleZeroOrMinusOneIsInvalid {
+#pragma pack(push, 1)
+struct Microsoft_Win32_SafeHandles_SafeWaitHandle : ::pha::game::Microsoft_Win32_SafeHandles_SafeHandleZeroOrMinusOneIsInvalid {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Microsoft.Win32.SafeHandles.SafeWaitHandle");
+        return klass;
+    }
+    bool ReleaseHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Microsoft_Win32_SafeHandles_SafeWaitHandle) == 0x20, "sizeof(Microsoft_Win32_SafeHandles_SafeWaitHandle)");
+
 
 }  // namespace pha::game

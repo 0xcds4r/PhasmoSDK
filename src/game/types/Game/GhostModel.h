@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,62 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
 struct DOTSSignal;
 struct GhostAI;
-struct System_Collections_Generic_List_AudioClip_;
-struct System_Collections_Generic_List_Material_;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
-struct UnityEngine_ParticleSystem;
 
+#pragma pack(push, 1)
 struct GhostModel : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::GhostAI* ghostAI;  // 0x28
-    Il2CppArray<::pha::unity::Renderer*>* myRends;  // 0x30
-    Il2CppArray<::pha::unity::Renderer*>* emissionRends;  // 0x38
-    ::pha::game::System_Collections_Generic_List_Material_* originalMaterials;  // 0x40
-    ::pha::game::UnityEngine_Animator* anim;  // 0x48
-    ::pha::game::UnityEngine_AudioClip* hummingSound;  // 0x50
-    ::pha::game::UnityEngine_AudioClip* musicBoxSound;  // 0x58
-    ::pha::game::System_Collections_Generic_List_AudioClip_* huntingSoundClips;  // 0x60
-    ::pha::unity::Transform* rigHipsPoint;  // 0x68
-    ::pha::il2cpp::Il2CppString* customFootstepOverrideTag;  // 0x70
-    ::pha::game::UnityEngine_ParticleSystem* hantuBreathParticles;  // 0x78
-    ::pha::game::DG_Tweening_Sequence* dotsSequence;  // 0x80
-    bool isInDOTSState;  // 0x88
-    uint8_t _pad_0x89[0x7];
-    ::pha::game::DOTSSignal* dotsSignal;  // 0x90
+    Il2CppObject* myRends;  // 0x30
+    Il2CppObject* emissionRends;  // 0x38
+    Il2CppObject* originalMaterials;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* anim;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* huntingSoundClips;  // 0x78
+    Il2CppObject* rigHipsPoint;  // 0x80
+    Il2CppString* customFootstepOverrideTag;  // 0x88
+    Il2CppObject* hantuBreathParticles;  // 0x90
+    Il2CppObject* dotsSequence;  // 0x98
+    Il2CppObject* field_a0;  // 0xa0
+    bool isInDOTSState() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa4, sizeof(value)); return value; }
+    ::pha::game::DOTSSignal* dotsSignal;  // 0xa8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostModel");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Setup(::pha::game::GhostAI* a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void Disable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetVisibility(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetVisibility", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void SetOriginalMaterials(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetOriginalMaterials", 1);
@@ -92,6 +63,20 @@ struct GhostModel : ::pha::game::Photon_Pun_MonoBehaviourPun {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Disable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void SetEmission(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetEmission", 1);
@@ -107,12 +92,19 @@ struct GhostModel : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void AnimateDOTS(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AnimateDOTS", 1);
+    void SetAppearance(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAppearance", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     int32_t GetRandomAppearSoundIndex() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetRandomAppearSoundIndex", 0);
@@ -121,22 +113,38 @@ struct GhostModel : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<int32_t>(this);
     }
+    void Setup(::pha::game::GhostAI* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetVisibility(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVisibility", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostModel, ghostAI) == 0x28, "GhostModel.ghostAI");
 static_assert(offsetof(GhostModel, myRends) == 0x30, "GhostModel.myRends");
 static_assert(offsetof(GhostModel, emissionRends) == 0x38, "GhostModel.emissionRends");
 static_assert(offsetof(GhostModel, originalMaterials) == 0x40, "GhostModel.originalMaterials");
-static_assert(offsetof(GhostModel, anim) == 0x48, "GhostModel.anim");
-static_assert(offsetof(GhostModel, hummingSound) == 0x50, "GhostModel.hummingSound");
-static_assert(offsetof(GhostModel, musicBoxSound) == 0x58, "GhostModel.musicBoxSound");
-static_assert(offsetof(GhostModel, huntingSoundClips) == 0x60, "GhostModel.huntingSoundClips");
-static_assert(offsetof(GhostModel, rigHipsPoint) == 0x68, "GhostModel.rigHipsPoint");
-static_assert(offsetof(GhostModel, customFootstepOverrideTag) == 0x70, "GhostModel.customFootstepOverrideTag");
-static_assert(offsetof(GhostModel, hantuBreathParticles) == 0x78, "GhostModel.hantuBreathParticles");
-static_assert(offsetof(GhostModel, dotsSequence) == 0x80, "GhostModel.dotsSequence");
-static_assert(offsetof(GhostModel, isInDOTSState) == 0x88, "GhostModel.isInDOTSState");
-static_assert(offsetof(GhostModel, dotsSignal) == 0x90, "GhostModel.dotsSignal");
-static_assert(sizeof(GhostModel) == 0x98, "sizeof(GhostModel)");
+static_assert(offsetof(GhostModel, field_48) == 0x48, "GhostModel.field_48");
+static_assert(offsetof(GhostModel, anim) == 0x50, "GhostModel.anim");
+static_assert(offsetof(GhostModel, field_58) == 0x58, "GhostModel.field_58");
+static_assert(offsetof(GhostModel, field_68) == 0x68, "GhostModel.field_68");
+static_assert(offsetof(GhostModel, field_70) == 0x70, "GhostModel.field_70");
+static_assert(offsetof(GhostModel, huntingSoundClips) == 0x78, "GhostModel.huntingSoundClips");
+static_assert(offsetof(GhostModel, rigHipsPoint) == 0x80, "GhostModel.rigHipsPoint");
+static_assert(offsetof(GhostModel, customFootstepOverrideTag) == 0x88, "GhostModel.customFootstepOverrideTag");
+static_assert(offsetof(GhostModel, hantuBreathParticles) == 0x90, "GhostModel.hantuBreathParticles");
+static_assert(offsetof(GhostModel, dotsSequence) == 0x98, "GhostModel.dotsSequence");
+static_assert(offsetof(GhostModel, field_a0) == 0xa0, "GhostModel.field_a0");
+static_assert(offsetof(GhostModel, dotsSignal) == 0xa8, "GhostModel.dotsSignal");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Decimal.h"
 #include "game/types/System/Xml/Schema/XmlSchemaAnnotated.h"
 
 namespace pha::game {
@@ -30,13 +30,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_XmlSchemaParticle : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
-    ::pha::game::System_Decimal minOccurs;  // 0x50
-    ::pha::game::System_Decimal maxOccurs;  // 0x68
-    int32_t flags;  // 0x80
-    uint8_t _tail_0x84[0x4];
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaParticle : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
+    Il2CppObject* minOccurs;  // 0x50
+    uint8_t _pad_0x58[0x8];
+    Il2CppObject* maxOccurs;  // 0x60
+    uint8_t _pad_0x68[0x8];
+    ::pha::game::XmlSchemaParticle_Occurs flags;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaParticle");
+        return klass;
+    }
+    Il2CppString* get_MinOccursString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MinOccursString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_MinOccursString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MinOccursString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_MaxOccursString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxOccursString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_MaxOccursString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxOccursString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MinOccurs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MinOccurs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MinOccurs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MinOccurs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MaxOccurs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxOccurs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MaxOccurs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxOccurs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_NameString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetQualifiedName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetQualifiedName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x74[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaParticle) == 0x88, "sizeof(System_Xml_Schema_XmlSchemaParticle)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaParticle, minOccurs) == 0x50, "System_Xml_Schema_XmlSchemaParticle.minOccurs");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaParticle, maxOccurs) == 0x60, "System_Xml_Schema_XmlSchemaParticle.maxOccurs");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaParticle, flags) == 0x70, "System_Xml_Schema_XmlSchemaParticle.flags");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_MethodInfo;
-
-struct alignas(8) System_Linq_Expressions_MethodCallExpression : ::pha::game::System_Linq_Expressions_Expression {
-    ::pha::game::System_Reflection_MethodInfo* _Method_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct System_Linq_Expressions_MethodCallExpression : ::pha::game::System_Linq_Expressions_Expression {
+    Il2CppObject* _Method_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.MethodCallExpression");
+        return klass;
+    }
+    Il2CppObject* GetInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Method() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Method", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Object() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Object", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Accept(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Accept", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Rewrite(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rewrite", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetArgument(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArgument", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_ArgumentCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ArgumentCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_MethodCallExpression) == 0x18, "sizeof(System_Linq_Expressions_MethodCallExpression)");
+static_assert(offsetof(System_Linq_Expressions_MethodCallExpression, _Method_k__BackingField) == 0x10, "System_Linq_Expressions_MethodCallExpression.<Method>k__BackingField");
 
 }  // namespace pha::game

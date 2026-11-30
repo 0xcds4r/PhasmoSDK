@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,183 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RectTransform;
-
-struct alignas(8) Doozy_Runtime_Reactor_Reactions_UIScaleReaction : ::pha::game::Doozy_Runtime_Reactor_Reactions_Vector3Reaction {
-    ::pha::game::UnityEngine_RectTransform* _rectTransform_k__BackingField;  // 0x148
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Reactions_UIScaleReaction : ::pha::game::Doozy_Runtime_Reactor_Reactions_Vector3Reaction {
+    uint8_t _pad_0x10[0x140];
     bool Enabled;  // 0x150
     uint8_t _pad_0x151[0x3];
-    ::pha::unity::Vector3 StartScale;  // 0x154
-    int32_t FromReferenceValue;  // 0x160
-    int32_t ToReferenceValue;  // 0x164
-    ::pha::unity::Vector3 FromCustomValue;  // 0x168
-    ::pha::unity::Vector3 ToCustomValue;  // 0x174
-    ::pha::unity::Vector3 FromOffset;  // 0x180
-    ::pha::unity::Vector3 ToOffset;  // 0x18c
+    Il2CppObject* StartScale;  // 0x154
+    uint8_t _pad_0x15c[0x4];
+    Il2CppObject* FromReferenceValue;  // 0x160
+    Il2CppObject* ToReferenceValue() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x164, sizeof(value)); return value; }
+    Il2CppObject* FromCustomValue;  // 0x168
+    uint8_t _pad_0x170[0x4];
+    Il2CppObject* ToCustomValue;  // 0x174
+    uint8_t _pad_0x17c[0x4];
+    Il2CppObject* FromOffset;  // 0x180
+    uint8_t _pad_0x188[0x4];
+    Il2CppObject* ToOffset;  // 0x18c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Reactions.UIScaleReaction");
+        return klass;
+    }
+    void set_toOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_startScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_ get_toReferenceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toReferenceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_>(this);
+    }
+    void set_startScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fromOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_toCustomValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toCustomValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_toOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_toCustomValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toCustomValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_fromCustomValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromCustomValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_currentScale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_toReferenceValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toReferenceValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fromReferenceValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromReferenceValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_rectTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rectTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fromCustomValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromCustomValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fromOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_ get_fromReferenceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromReferenceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_>(this);
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_currentScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x194[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Reactions_UIScaleReaction) == 0x198, "sizeof(Doozy_Runtime_Reactor_Reactions_UIScaleReaction)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIScaleReaction, Enabled) == 0x150, "Doozy_Runtime_Reactor_Reactions_UIScaleReaction.Enabled");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIScaleReaction, StartScale) == 0x154, "Doozy_Runtime_Reactor_Reactions_UIScaleReaction.StartScale");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIScaleReaction, FromReferenceValue) == 0x160, "Doozy_Runtime_Reactor_Reactions_UIScaleReaction.FromReferenceValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIScaleReaction, FromCustomValue) == 0x168, "Doozy_Runtime_Reactor_Reactions_UIScaleReaction.FromCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIScaleReaction, ToCustomValue) == 0x174, "Doozy_Runtime_Reactor_Reactions_UIScaleReaction.ToCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIScaleReaction, FromOffset) == 0x180, "Doozy_Runtime_Reactor_Reactions_UIScaleReaction.FromOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIScaleReaction, ToOffset) == 0x18c, "Doozy_Runtime_Reactor_Reactions_UIScaleReaction.ToOffset");
 
 }  // namespace pha::game

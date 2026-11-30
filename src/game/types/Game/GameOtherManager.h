@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/GameSettingsUI.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,120 +32,83 @@ using il2cpp::Il2CppString;
 
 struct AreYouSure;
 struct ColorPickerButton;
-struct Player;
-struct TMPro_TMP_Text;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
-struct UnityEngine_UI_XRSlider;
+struct VirtualMouse;
 
-struct GameOtherManager : ::pha::unity::MonoBehaviour {
-    int32_t languageValue;  // 0x20
-    int32_t voiceLanguageValue;  // 0x24
-    int32_t voiceRecognitionValue;  // 0x28
-    bool dataOptValue;  // 0x2c
-    bool crossplayDisabledValue;  // 0x2d
-    bool degreesValue;  // 0x2e
-    bool altPortsValue;  // 0x2f
-    int32_t defaultCursorValue;  // 0x30
-    float defaultCursorOpacityValue;  // 0x34
-    float defaultCursorSizeValue;  // 0x38
-    int32_t highlightCursorValue;  // 0x3c
-    float highlightCursorOpacityValue;  // 0x40
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::UnityEngine_UI_Button* degreesCButton;  // 0x48
-    ::pha::game::UnityEngine_UI_Button* degreesFButton;  // 0x50
-    ::pha::game::UnityEngine_UI_Button* altPortOnButton;  // 0x58
-    ::pha::game::UnityEngine_UI_Button* altPortOffButton;  // 0x60
-    ::pha::game::UnityEngine_UI_Button* crossplayOnButton;  // 0x68
-    ::pha::game::UnityEngine_UI_Button* crossplaOffButton;  // 0x70
-    ::pha::game::Player* player;  // 0x78
-    ::pha::game::AreYouSure* areYouSure;  // 0x80
-    ::pha::game::TMPro_TextMeshProUGUI* languageValueText;  // 0x88
-    ::pha::game::TMPro_TextMeshProUGUI* voiceLanguageValueText;  // 0x90
-    ::pha::game::TMPro_TextMeshProUGUI* voiceRecognitionValueText;  // 0x98
-    ::pha::game::UnityEngine_UI_Button* languageLeftButton;  // 0xa0
-    ::pha::game::UnityEngine_UI_Button* languageRightButton;  // 0xa8
-    ::pha::game::UnityEngine_UI_Button* voiceLeftButton;  // 0xb0
-    ::pha::game::UnityEngine_UI_Button* voiceRightButton;  // 0xb8
-    ::pha::game::UnityEngine_UI_Button* voiceRecogLeftButton;  // 0xc0
-    ::pha::game::UnityEngine_UI_Button* voiceRecogRightButton;  // 0xc8
-    ::pha::game::UnityEngine_UI_Button* dataPrivacyButton;  // 0xd0
-    ::pha::game::UnityEngine_UI_Button* optOutButton;  // 0xd8
-    ::pha::game::UnityEngine_UI_Image* defaultCursorImage;  // 0xe0
-    ::pha::game::UnityEngine_UI_XRSlider* defaultCursorOpacitySlider;  // 0xe8
-    ::pha::game::UnityEngine_UI_XRSlider* defaultCursorSizeSlider;  // 0xf0
-    ::pha::game::UnityEngine_UI_Button* defaultCursorLeft;  // 0xf8
-    ::pha::game::UnityEngine_UI_Button* defaultCursorRight;  // 0x100
-    ::pha::game::TMPro_TMP_Text* defaultCursorOpacityText;  // 0x108
-    ::pha::game::TMPro_TMP_Text* defaultCursorSizeText;  // 0x110
-    ::pha::game::UnityEngine_UI_Button* highlightCursorLeft;  // 0x118
-    ::pha::game::UnityEngine_UI_Button* highlightCursorRight;  // 0x120
-    ::pha::game::UnityEngine_UI_Image* highlightCursorImage;  // 0x128
-    ::pha::game::UnityEngine_UI_XRSlider* highlightCursorOpacitySlider;  // 0x130
-    ::pha::game::TMPro_TMP_Text* highlightCursorOpacityText;  // 0x138
-    Il2CppArray<::pha::game::UnityEngine_Sprite*>* cursorSprites;  // 0x140
-    ::pha::game::ColorPickerButton* cursorButton;  // 0x148
-    ::pha::game::ColorPickerButton* player1Button;  // 0x150
-    ::pha::game::ColorPickerButton* player2Button;  // 0x158
-    ::pha::game::ColorPickerButton* player3Button;  // 0x160
-    ::pha::game::ColorPickerButton* player4Button;  // 0x168
+#pragma pack(push, 1)
+struct GameOtherManager : ::pha::game::GameSettingsUI {
+    int32_t field_38;  // 0x38
+    int32_t field_3c;  // 0x3c
+    int32_t field_40;  // 0x40
+    bool field_44;  // 0x44
+    bool field_45;  // 0x45
+    bool field_46;  // 0x46
+    bool field_47;  // 0x47
+    int32_t field_48;  // 0x48
+    float field_4c;  // 0x4c
+    float field_50;  // 0x50
+    float field_54;  // 0x54
+    int32_t field_58;  // 0x58
+    float field_5c;  // 0x5c
+    ::pha::game::VirtualMouse* gamepadCursor;  // 0x60
+    Il2CppObject* degreesCButton;  // 0x68
+    Il2CppObject* degreesFButton;  // 0x70
+    Il2CppObject* altPortOnButton;  // 0x78
+    Il2CppObject* altPortOffButton;  // 0x80
+    Il2CppObject* crossplayOnButton;  // 0x88
+    Il2CppObject* crossplaOffButton;  // 0x90
+    ::pha::game::AreYouSure* areYouSure;  // 0x98
+    Il2CppObject* languageValueText;  // 0xa0
+    Il2CppObject* voiceLanguageValueText;  // 0xa8
+    Il2CppObject* voiceRecognitionValueText;  // 0xb0
+    Il2CppObject* languageLeftButton;  // 0xb8
+    Il2CppObject* languageRightButton;  // 0xc0
+    Il2CppObject* voiceLeftButton;  // 0xc8
+    Il2CppObject* voiceRightButton;  // 0xd0
+    Il2CppObject* voiceRecogLeftButton;  // 0xd8
+    Il2CppObject* voiceRecogRightButton;  // 0xe0
+    Il2CppObject* dataPrivacyButton;  // 0xe8
+    Il2CppObject* optOutButton;  // 0xf0
+    Il2CppObject* defaultCursorImage;  // 0xf8
+    Il2CppObject* defaultCursorOpacitySlider;  // 0x100
+    Il2CppObject* defaultCursorSizeSlider;  // 0x108
+    Il2CppObject* virtualCursorSpeedSlider;  // 0x110
+    Il2CppObject* virtualCursorSpeedText;  // 0x118
+    Il2CppObject* defaultCursorLeft;  // 0x120
+    Il2CppObject* defaultCursorRight;  // 0x128
+    Il2CppObject* defaultCursorOpacityText;  // 0x130
+    Il2CppObject* defaultCursorSizeText;  // 0x138
+    Il2CppObject* highlightCursorLeft;  // 0x140
+    Il2CppObject* highlightCursorRight;  // 0x148
+    Il2CppObject* highlightCursorImage;  // 0x150
+    Il2CppObject* highlightCursorOpacitySlider;  // 0x158
+    Il2CppObject* highlightCursorOpacityText;  // 0x160
+    Il2CppObject* cursorSprites;  // 0x168
+    ::pha::game::ColorPickerButton* reticleButton;  // 0x170
+    ::pha::game::ColorPickerButton* cursorButton;  // 0x178
+    ::pha::game::ColorPickerButton* player1Button;  // 0x180
+    ::pha::game::ColorPickerButton* player2Button;  // 0x188
+    ::pha::game::ColorPickerButton* player3Button;  // 0x190
+    ::pha::game::ColorPickerButton* player4Button;  // 0x198
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GameOtherManager");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InitUI() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitUI", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateUIValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUIValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnLanguageRefresh() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageRefresh", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void ApplyButton() {
         static const il2cpp::Method method = StaticClass().GetMethod("ApplyButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DataPrivacy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DataPrivacy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUI", 0);
         if (!method) {
             return;
         }
@@ -155,22 +121,8 @@ struct GameOtherManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ResetColors() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetColors", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LanguageChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LanguageChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void VoiceLanguageChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("VoiceLanguageChangeValue", 1);
+    void OnApplicationFocus(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationFocus", 1);
         if (!method) {
             return;
         }
@@ -183,134 +135,68 @@ struct GameOtherManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void DegreesChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DegreesChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AltPortsChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AltPortsChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CrossPlayChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CrossPlayChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void DataOptChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DataOptChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void DataPrivacy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DataPrivacy", 0);
+    void ApplySettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplySettings", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void DefaultCursorChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DefaultCursorChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void DefaultCursorOpacityChangeValue(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DefaultCursorOpacityChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void DefaultCursorSizeChangeValue(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DefaultCursorSizeChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void HighlightCursorChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HighlightCursorChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void HighlightCursorOpacityChangeValue(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HighlightCursorOpacityChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppString* GetVoiceRecognitionText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetVoiceRecognitionText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(GameOtherManager, languageValue) == 0x20, "GameOtherManager.languageValue");
-static_assert(offsetof(GameOtherManager, voiceLanguageValue) == 0x24, "GameOtherManager.voiceLanguageValue");
-static_assert(offsetof(GameOtherManager, voiceRecognitionValue) == 0x28, "GameOtherManager.voiceRecognitionValue");
-static_assert(offsetof(GameOtherManager, dataOptValue) == 0x2c, "GameOtherManager.dataOptValue");
-static_assert(offsetof(GameOtherManager, crossplayDisabledValue) == 0x2d, "GameOtherManager.crossplayDisabledValue");
-static_assert(offsetof(GameOtherManager, degreesValue) == 0x2e, "GameOtherManager.degreesValue");
-static_assert(offsetof(GameOtherManager, altPortsValue) == 0x2f, "GameOtherManager.altPortsValue");
-static_assert(offsetof(GameOtherManager, defaultCursorValue) == 0x30, "GameOtherManager.defaultCursorValue");
-static_assert(offsetof(GameOtherManager, defaultCursorOpacityValue) == 0x34, "GameOtherManager.defaultCursorOpacityValue");
-static_assert(offsetof(GameOtherManager, defaultCursorSizeValue) == 0x38, "GameOtherManager.defaultCursorSizeValue");
-static_assert(offsetof(GameOtherManager, highlightCursorValue) == 0x3c, "GameOtherManager.highlightCursorValue");
-static_assert(offsetof(GameOtherManager, highlightCursorOpacityValue) == 0x40, "GameOtherManager.highlightCursorOpacityValue");
-static_assert(offsetof(GameOtherManager, degreesCButton) == 0x48, "GameOtherManager.degreesCButton");
-static_assert(offsetof(GameOtherManager, degreesFButton) == 0x50, "GameOtherManager.degreesFButton");
-static_assert(offsetof(GameOtherManager, altPortOnButton) == 0x58, "GameOtherManager.altPortOnButton");
-static_assert(offsetof(GameOtherManager, altPortOffButton) == 0x60, "GameOtherManager.altPortOffButton");
-static_assert(offsetof(GameOtherManager, crossplayOnButton) == 0x68, "GameOtherManager.crossplayOnButton");
-static_assert(offsetof(GameOtherManager, crossplaOffButton) == 0x70, "GameOtherManager.crossplaOffButton");
-static_assert(offsetof(GameOtherManager, player) == 0x78, "GameOtherManager.player");
-static_assert(offsetof(GameOtherManager, areYouSure) == 0x80, "GameOtherManager.areYouSure");
-static_assert(offsetof(GameOtherManager, languageValueText) == 0x88, "GameOtherManager.languageValueText");
-static_assert(offsetof(GameOtherManager, voiceLanguageValueText) == 0x90, "GameOtherManager.voiceLanguageValueText");
-static_assert(offsetof(GameOtherManager, voiceRecognitionValueText) == 0x98, "GameOtherManager.voiceRecognitionValueText");
-static_assert(offsetof(GameOtherManager, languageLeftButton) == 0xa0, "GameOtherManager.languageLeftButton");
-static_assert(offsetof(GameOtherManager, languageRightButton) == 0xa8, "GameOtherManager.languageRightButton");
-static_assert(offsetof(GameOtherManager, voiceLeftButton) == 0xb0, "GameOtherManager.voiceLeftButton");
-static_assert(offsetof(GameOtherManager, voiceRightButton) == 0xb8, "GameOtherManager.voiceRightButton");
-static_assert(offsetof(GameOtherManager, voiceRecogLeftButton) == 0xc0, "GameOtherManager.voiceRecogLeftButton");
-static_assert(offsetof(GameOtherManager, voiceRecogRightButton) == 0xc8, "GameOtherManager.voiceRecogRightButton");
-static_assert(offsetof(GameOtherManager, dataPrivacyButton) == 0xd0, "GameOtherManager.dataPrivacyButton");
-static_assert(offsetof(GameOtherManager, optOutButton) == 0xd8, "GameOtherManager.optOutButton");
-static_assert(offsetof(GameOtherManager, defaultCursorImage) == 0xe0, "GameOtherManager.defaultCursorImage");
-static_assert(offsetof(GameOtherManager, defaultCursorOpacitySlider) == 0xe8, "GameOtherManager.defaultCursorOpacitySlider");
-static_assert(offsetof(GameOtherManager, defaultCursorSizeSlider) == 0xf0, "GameOtherManager.defaultCursorSizeSlider");
-static_assert(offsetof(GameOtherManager, defaultCursorLeft) == 0xf8, "GameOtherManager.defaultCursorLeft");
-static_assert(offsetof(GameOtherManager, defaultCursorRight) == 0x100, "GameOtherManager.defaultCursorRight");
-static_assert(offsetof(GameOtherManager, defaultCursorOpacityText) == 0x108, "GameOtherManager.defaultCursorOpacityText");
-static_assert(offsetof(GameOtherManager, defaultCursorSizeText) == 0x110, "GameOtherManager.defaultCursorSizeText");
-static_assert(offsetof(GameOtherManager, highlightCursorLeft) == 0x118, "GameOtherManager.highlightCursorLeft");
-static_assert(offsetof(GameOtherManager, highlightCursorRight) == 0x120, "GameOtherManager.highlightCursorRight");
-static_assert(offsetof(GameOtherManager, highlightCursorImage) == 0x128, "GameOtherManager.highlightCursorImage");
-static_assert(offsetof(GameOtherManager, highlightCursorOpacitySlider) == 0x130, "GameOtherManager.highlightCursorOpacitySlider");
-static_assert(offsetof(GameOtherManager, highlightCursorOpacityText) == 0x138, "GameOtherManager.highlightCursorOpacityText");
-static_assert(offsetof(GameOtherManager, cursorSprites) == 0x140, "GameOtherManager.cursorSprites");
-static_assert(offsetof(GameOtherManager, cursorButton) == 0x148, "GameOtherManager.cursorButton");
-static_assert(offsetof(GameOtherManager, player1Button) == 0x150, "GameOtherManager.player1Button");
-static_assert(offsetof(GameOtherManager, player2Button) == 0x158, "GameOtherManager.player2Button");
-static_assert(offsetof(GameOtherManager, player3Button) == 0x160, "GameOtherManager.player3Button");
-static_assert(offsetof(GameOtherManager, player4Button) == 0x168, "GameOtherManager.player4Button");
-static_assert(sizeof(GameOtherManager) == 0x170, "sizeof(GameOtherManager)");
+static_assert(offsetof(GameOtherManager, field_38) == 0x38, "GameOtherManager.field_38");
+static_assert(offsetof(GameOtherManager, field_3c) == 0x3c, "GameOtherManager.field_3c");
+static_assert(offsetof(GameOtherManager, field_40) == 0x40, "GameOtherManager.field_40");
+static_assert(offsetof(GameOtherManager, field_44) == 0x44, "GameOtherManager.field_44");
+static_assert(offsetof(GameOtherManager, field_45) == 0x45, "GameOtherManager.field_45");
+static_assert(offsetof(GameOtherManager, field_46) == 0x46, "GameOtherManager.field_46");
+static_assert(offsetof(GameOtherManager, field_47) == 0x47, "GameOtherManager.field_47");
+static_assert(offsetof(GameOtherManager, field_48) == 0x48, "GameOtherManager.field_48");
+static_assert(offsetof(GameOtherManager, field_4c) == 0x4c, "GameOtherManager.field_4c");
+static_assert(offsetof(GameOtherManager, field_50) == 0x50, "GameOtherManager.field_50");
+static_assert(offsetof(GameOtherManager, field_54) == 0x54, "GameOtherManager.field_54");
+static_assert(offsetof(GameOtherManager, field_58) == 0x58, "GameOtherManager.field_58");
+static_assert(offsetof(GameOtherManager, field_5c) == 0x5c, "GameOtherManager.field_5c");
+static_assert(offsetof(GameOtherManager, gamepadCursor) == 0x60, "GameOtherManager.gamepadCursor");
+static_assert(offsetof(GameOtherManager, degreesCButton) == 0x68, "GameOtherManager.degreesCButton");
+static_assert(offsetof(GameOtherManager, degreesFButton) == 0x70, "GameOtherManager.degreesFButton");
+static_assert(offsetof(GameOtherManager, altPortOnButton) == 0x78, "GameOtherManager.altPortOnButton");
+static_assert(offsetof(GameOtherManager, altPortOffButton) == 0x80, "GameOtherManager.altPortOffButton");
+static_assert(offsetof(GameOtherManager, crossplayOnButton) == 0x88, "GameOtherManager.crossplayOnButton");
+static_assert(offsetof(GameOtherManager, crossplaOffButton) == 0x90, "GameOtherManager.crossplaOffButton");
+static_assert(offsetof(GameOtherManager, areYouSure) == 0x98, "GameOtherManager.areYouSure");
+static_assert(offsetof(GameOtherManager, languageValueText) == 0xa0, "GameOtherManager.languageValueText");
+static_assert(offsetof(GameOtherManager, voiceLanguageValueText) == 0xa8, "GameOtherManager.voiceLanguageValueText");
+static_assert(offsetof(GameOtherManager, voiceRecognitionValueText) == 0xb0, "GameOtherManager.voiceRecognitionValueText");
+static_assert(offsetof(GameOtherManager, languageLeftButton) == 0xb8, "GameOtherManager.languageLeftButton");
+static_assert(offsetof(GameOtherManager, languageRightButton) == 0xc0, "GameOtherManager.languageRightButton");
+static_assert(offsetof(GameOtherManager, voiceLeftButton) == 0xc8, "GameOtherManager.voiceLeftButton");
+static_assert(offsetof(GameOtherManager, voiceRightButton) == 0xd0, "GameOtherManager.voiceRightButton");
+static_assert(offsetof(GameOtherManager, voiceRecogLeftButton) == 0xd8, "GameOtherManager.voiceRecogLeftButton");
+static_assert(offsetof(GameOtherManager, voiceRecogRightButton) == 0xe0, "GameOtherManager.voiceRecogRightButton");
+static_assert(offsetof(GameOtherManager, dataPrivacyButton) == 0xe8, "GameOtherManager.dataPrivacyButton");
+static_assert(offsetof(GameOtherManager, optOutButton) == 0xf0, "GameOtherManager.optOutButton");
+static_assert(offsetof(GameOtherManager, defaultCursorImage) == 0xf8, "GameOtherManager.defaultCursorImage");
+static_assert(offsetof(GameOtherManager, defaultCursorOpacitySlider) == 0x100, "GameOtherManager.defaultCursorOpacitySlider");
+static_assert(offsetof(GameOtherManager, defaultCursorSizeSlider) == 0x108, "GameOtherManager.defaultCursorSizeSlider");
+static_assert(offsetof(GameOtherManager, virtualCursorSpeedSlider) == 0x110, "GameOtherManager.virtualCursorSpeedSlider");
+static_assert(offsetof(GameOtherManager, virtualCursorSpeedText) == 0x118, "GameOtherManager.virtualCursorSpeedText");
+static_assert(offsetof(GameOtherManager, defaultCursorLeft) == 0x120, "GameOtherManager.defaultCursorLeft");
+static_assert(offsetof(GameOtherManager, defaultCursorRight) == 0x128, "GameOtherManager.defaultCursorRight");
+static_assert(offsetof(GameOtherManager, defaultCursorOpacityText) == 0x130, "GameOtherManager.defaultCursorOpacityText");
+static_assert(offsetof(GameOtherManager, defaultCursorSizeText) == 0x138, "GameOtherManager.defaultCursorSizeText");
+static_assert(offsetof(GameOtherManager, highlightCursorLeft) == 0x140, "GameOtherManager.highlightCursorLeft");
+static_assert(offsetof(GameOtherManager, highlightCursorRight) == 0x148, "GameOtherManager.highlightCursorRight");
+static_assert(offsetof(GameOtherManager, highlightCursorImage) == 0x150, "GameOtherManager.highlightCursorImage");
+static_assert(offsetof(GameOtherManager, highlightCursorOpacitySlider) == 0x158, "GameOtherManager.highlightCursorOpacitySlider");
+static_assert(offsetof(GameOtherManager, highlightCursorOpacityText) == 0x160, "GameOtherManager.highlightCursorOpacityText");
+static_assert(offsetof(GameOtherManager, cursorSprites) == 0x168, "GameOtherManager.cursorSprites");
+static_assert(offsetof(GameOtherManager, reticleButton) == 0x170, "GameOtherManager.reticleButton");
+static_assert(offsetof(GameOtherManager, cursorButton) == 0x178, "GameOtherManager.cursorButton");
+static_assert(offsetof(GameOtherManager, player1Button) == 0x180, "GameOtherManager.player1Button");
+static_assert(offsetof(GameOtherManager, player2Button) == 0x188, "GameOtherManager.player2Button");
+static_assert(offsetof(GameOtherManager, player3Button) == 0x190, "GameOtherManager.player3Button");
+static_assert(offsetof(GameOtherManager, player4Button) == 0x198, "GameOtherManager.player4Button");
 
 }  // namespace pha::game

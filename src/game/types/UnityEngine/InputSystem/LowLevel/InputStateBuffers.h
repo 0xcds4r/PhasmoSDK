@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputStateBuffers/DoubleBuffers.h"
+#include "game/types/InputStateBuffers/DoubleBuffers.h"
 
 namespace pha::game {
 
@@ -29,16 +30,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_LowLevel_InputStateBuffers {
     uint32_t sizePerBuffer;  // 0x0
     uint32_t totalSize;  // 0x4
-    void* defaultStateBuffer;  // 0x8
-    void* noiseMaskBuffer;  // 0x10
-    void* resetMaskBuffer;  // 0x18
-    void* m_AllBuffers;  // 0x20
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputStateBuffers_DoubleBuffers m_PlayerStateBuffers;  // 0x28
+    uint8_t _pad_0x8[0x20];
+    ::pha::game::InputStateBuffers_DoubleBuffers m_PlayerStateBuffers;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.InputStateBuffers");
+        return klass;
+    }
+    ::pha::game::InputStateBuffers_DoubleBuffers GetDoubleBuffersFor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDoubleBuffersFor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputStateBuffers_DoubleBuffers>(this, a0);
+    }
+    static void SwitchTo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchTo", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void AllocateAll(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateAll", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static ::pha::game::InputStateBuffers_DoubleBuffers SetUpDeviceToBufferMappings(int32_t a0, Il2CppObject* a1, uint32_t a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpDeviceToBufferMappings", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::InputStateBuffers_DoubleBuffers>(a0, a1, a2, a3);
+    }
+    void FreeAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MigrateAll(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MigrateAll", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void MigrateDoubleBuffer(::pha::game::InputStateBuffers_DoubleBuffers* a0, Il2CppObject* a1, int32_t a2, ::pha::game::InputStateBuffers_DoubleBuffers* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MigrateDoubleBuffer", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void MigrateSingleBuffer(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MigrateSingleBuffer", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static uint32_t ComputeSizeOfSingleStateBuffer(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeSizeOfSingleStateBuffer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static uint32_t NextDeviceOffset(uint32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextDeviceOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    uint8_t _tail_0x29[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_InputStateBuffers) == 0x30, "sizeof(UnityEngine_InputSystem_LowLevel_InputStateBuffers)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateBuffers, sizePerBuffer) == 0x0, "UnityEngine_InputSystem_LowLevel_InputStateBuffers.sizePerBuffer");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateBuffers, totalSize) == 0x4, "UnityEngine_InputSystem_LowLevel_InputStateBuffers.totalSize");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateBuffers, m_PlayerStateBuffers) == 0x28, "UnityEngine_InputSystem_LowLevel_InputStateBuffers.m_PlayerStateBuffers");
 
 }  // namespace pha::game

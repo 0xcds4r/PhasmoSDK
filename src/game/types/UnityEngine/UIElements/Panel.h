@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EventInterests.h"
 #include "game/types/UnityEngine/UIElements/BaseVisualElementPanel.h"
-#include "game/types/Unity/Profiling/ProfilerMarker.h"
 
 namespace pha::game {
 
@@ -31,51 +30,417 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ScriptableObject;
-struct UnityEngine_Shader;
-struct UnityEngine_UIElements_AtlasBase;
-struct UnityEngine_UIElements_EventDispatcher;
-struct UnityEngine_UIElements_FocusController;
-struct UnityEngine_UIElements_GetViewDataDictionary;
-struct UnityEngine_UIElements_IMGUIContainer;
-struct UnityEngine_UIElements_IStylePropertyAnimationSystem;
-struct UnityEngine_UIElements_SavePersistentViewData;
-struct UnityEngine_UIElements_TimerEventScheduler;
-struct UnityEngine_UIElements_VisualElement;
-struct UnityEngine_UIElements_VisualTreeUpdater;
-
-struct alignas(8) UnityEngine_UIElements_Panel : ::pha::game::UnityEngine_UIElements_BaseVisualElementPanel {
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_RootContainer;  // 0xa8
-    ::pha::game::UnityEngine_UIElements_VisualTreeUpdater* m_VisualTreeUpdater;  // 0xb0
-    ::pha::game::UnityEngine_UIElements_IStylePropertyAnimationSystem* m_StylePropertyAnimationSystem;  // 0xb8
-    ::pha::il2cpp::Il2CppString* m_PanelName;  // 0xc0
-    uint32_t m_Version;  // 0xc8
-    uint32_t m_RepaintVersion;  // 0xcc
-    uint32_t m_HierarchyVersion;  // 0xd0
-    uint8_t _pad_0xd4[0x4];
-    ::pha::game::Unity_Profiling_ProfilerMarker m_MarkerBeforeUpdate;  // 0xd8
-    ::pha::game::Unity_Profiling_ProfilerMarker m_MarkerUpdate;  // 0xe0
-    ::pha::game::Unity_Profiling_ProfilerMarker m_MarkerLayout;  // 0xe8
-    ::pha::game::Unity_Profiling_ProfilerMarker m_MarkerBindings;  // 0xf0
-    ::pha::game::Unity_Profiling_ProfilerMarker m_MarkerAnimations;  // 0xf8
-    ::pha::game::UnityEngine_UIElements_EventDispatcher* _dispatcher_k__BackingField;  // 0x100
-    ::pha::game::UnityEngine_UIElements_TimerEventScheduler* m_Scheduler;  // 0x108
-    ::pha::game::UnityEngine_ScriptableObject* _ownerObject_k__BackingField;  // 0x110
-    int32_t _contextType_k__BackingField;  // 0x118
-    uint8_t _pad_0x11c[0x4];
-    ::pha::game::UnityEngine_UIElements_SavePersistentViewData* _saveViewData_k__BackingField;  // 0x120
-    ::pha::game::UnityEngine_UIElements_GetViewDataDictionary* _getViewDataDictionary_k__BackingField;  // 0x128
-    ::pha::game::UnityEngine_UIElements_FocusController* _focusController_k__BackingField;  // 0x130
-    ::pha::game::UnityEngine_EventInterests _IMGUIEventInterests_k__BackingField;  // 0x138
-    bool m_JustReceivedFocus;  // 0x13b
-    int32_t _IMGUIContainersCount_k__BackingField;  // 0x13c
-    ::pha::game::UnityEngine_UIElements_IMGUIContainer* _rootIMGUIContainer_k__BackingField;  // 0x140
-    ::pha::game::UnityEngine_Shader* m_StandardShader;  // 0x148
-    ::pha::game::UnityEngine_UIElements_AtlasBase* m_Atlas;  // 0x150
-    bool m_ValidatingLayout;  // 0x158
-    uint8_t _tail_0x159[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Panel : ::pha::game::UnityEngine_UIElements_BaseVisualElementPanel {
+    Il2CppObject* m_RootContainer;  // 0xe0
+    Il2CppObject* m_VisualTreeUpdater;  // 0xe8
+    Il2CppObject* m_StylePropertyAnimationSystem;  // 0xf0
+    Il2CppString* m_PanelName;  // 0xf8
+    uint32_t m_Version;  // 0x100
+    uint32_t m_RepaintVersion;  // 0x104
+    uint32_t m_HierarchyVersion;  // 0x108
+    uint8_t _pad_0x10c[0x4];
+    Il2CppObject* m_MarkerBeforeUpdate;  // 0x110
+    Il2CppObject* m_MarkerUpdate;  // 0x118
+    Il2CppObject* m_MarkerRender;  // 0x120
+    Il2CppObject* m_MarkerLayout;  // 0x128
+    Il2CppObject* m_MarkerBindings;  // 0x130
+    Il2CppObject* m_MarkerDataBinding;  // 0x138
+    Il2CppObject* m_MarkerAnimations;  // 0x140
+    Il2CppObject* m_MarkerPanelChangeReceiver;  // 0x148
+    uint8_t _pad_0x150[0x8];
+    Il2CppObject* m_Scheduler;  // 0x158
+    uint8_t _pad_0x160[0x2b];
+    bool m_JustReceivedFocus;  // 0x18b
+    uint8_t _pad_0x18c[0x4];
+    Il2CppObject* m_PanelChangeReceiver;  // 0x190
+    uint8_t _pad_0x198[0x10];
+    Il2CppObject* m_Atlas;  // 0x1a8
+    bool m_ValidatingLayout;  // 0x1b0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Panel");
+        return klass;
+    }
+    Il2CppObject* get_visualTree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visualTree", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_dispatcher() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dispatcher", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dispatcher(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dispatcher", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_timerEventScheduler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timerEventScheduler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_scheduler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scheduler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_styleAnimationSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_styleAnimationSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_styleAnimationSystem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_styleAnimationSystem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ownerObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ownerObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ownerObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ownerObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_contextType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contextType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_saveViewData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_saveViewData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_getViewDataDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_getViewDataDictionary", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_focusController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_focusController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_focusController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_focusController", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_IMGUIEventInterests() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IMGUIEventInterests", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_IMGUIEventInterests(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IMGUIEventInterests", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_loadResourceFunc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loadResourceFunc", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* LoadResource(Il2CppString* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadResource", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void Focus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Focus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Blur() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blur", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateFocus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_panelChangeReceiver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_panelChangeReceiver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_panelChangeReceiver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_panelChangeReceiver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CreateMarkers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMarkers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* get_TimeSinceStartup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TimeSinceStartup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    int32_t get_IMGUIContainersCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IMGUIContainersCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_IMGUIContainersCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IMGUIContainersCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rootIMGUIContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootIMGUIContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint32_t get_version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    uint32_t get_hierarchyVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hierarchyVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    Il2CppObject* get_atlas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_atlas(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_atlas", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int64_t TimeSinceStartupMs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TimeSinceStartupMs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>();
+    }
+    static int64_t DefaultTimeSinceStartupMs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefaultTimeSinceStartupMs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>();
+    }
+    static Il2CppObject* PickAll(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PickAll", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* PerformPick(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformPick", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    Il2CppObject* PickAll(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PickAll", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Pick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pick", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ValidateLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateAnimations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAnimations", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateBindings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBindings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyStyles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyStyles", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateForRepaint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateForRepaint", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Repaint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Repaint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Render() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnVersionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVersionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetUpdater(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpdater", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetUpdater(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUpdater", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t _tail_0x1b1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Panel) == 0x160, "sizeof(UnityEngine_UIElements_Panel)");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_RootContainer) == 0xe0, "UnityEngine_UIElements_Panel.m_RootContainer");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_VisualTreeUpdater) == 0xe8, "UnityEngine_UIElements_Panel.m_VisualTreeUpdater");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_StylePropertyAnimationSystem) == 0xf0, "UnityEngine_UIElements_Panel.m_StylePropertyAnimationSystem");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_PanelName) == 0xf8, "UnityEngine_UIElements_Panel.m_PanelName");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_Version) == 0x100, "UnityEngine_UIElements_Panel.m_Version");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_RepaintVersion) == 0x104, "UnityEngine_UIElements_Panel.m_RepaintVersion");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_HierarchyVersion) == 0x108, "UnityEngine_UIElements_Panel.m_HierarchyVersion");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_MarkerBeforeUpdate) == 0x110, "UnityEngine_UIElements_Panel.m_MarkerBeforeUpdate");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_MarkerUpdate) == 0x118, "UnityEngine_UIElements_Panel.m_MarkerUpdate");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_MarkerRender) == 0x120, "UnityEngine_UIElements_Panel.m_MarkerRender");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_MarkerLayout) == 0x128, "UnityEngine_UIElements_Panel.m_MarkerLayout");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_MarkerBindings) == 0x130, "UnityEngine_UIElements_Panel.m_MarkerBindings");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_MarkerDataBinding) == 0x138, "UnityEngine_UIElements_Panel.m_MarkerDataBinding");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_MarkerAnimations) == 0x140, "UnityEngine_UIElements_Panel.m_MarkerAnimations");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_MarkerPanelChangeReceiver) == 0x148, "UnityEngine_UIElements_Panel.m_MarkerPanelChangeReceiver");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_Scheduler) == 0x158, "UnityEngine_UIElements_Panel.m_Scheduler");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_JustReceivedFocus) == 0x18b, "UnityEngine_UIElements_Panel.m_JustReceivedFocus");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_PanelChangeReceiver) == 0x190, "UnityEngine_UIElements_Panel.m_PanelChangeReceiver");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_Atlas) == 0x1a8, "UnityEngine_UIElements_Panel.m_Atlas");
+static_assert(offsetof(UnityEngine_UIElements_Panel, m_ValidatingLayout) == 0x1b0, "UnityEngine_UIElements_Panel.m_ValidatingLayout");
 
 }  // namespace pha::game

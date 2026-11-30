@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Containers_UIView;
-struct Map;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct LoadingAsyncManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::Doozy_Runtime_UIManager_Containers_UIView* uiView;  // 0x20
-    ::pha::game::TMPro_TextMeshProUGUI* mapNameText;  // 0x28
-    ::pha::game::UnityEngine_UI_Image* largeMapImage;  // 0x30
-    ::pha::game::UnityEngine_UI_Image* smallMapImage;  // 0x38
-    ::pha::game::TMPro_TextMeshProUGUI* mapDescriptionText;  // 0x40
-    ::pha::game::TMPro_TextMeshProUGUI* progressText;  // 0x48
+    Il2CppObject* uiView;  // 0x20
+    Il2CppObject* mapNameText;  // 0x28
+    Il2CppObject* largeMapImage;  // 0x30
+    Il2CppObject* smallMapImage;  // 0x38
+    Il2CppObject* mapDescriptionText;  // 0x40
+    Il2CppObject* progressText;  // 0x48
+    Il2CppObject* field_50;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LoadingAsyncManager");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -57,28 +55,15 @@ struct LoadingAsyncManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void LoadScene() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadScene", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* LoadSceneAtEndOfFrame() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadSceneAtEndOfFrame", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void LoadSceneAsync(::pha::game::Map* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadSceneAsync", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LoadingAsyncManager, uiView) == 0x20, "LoadingAsyncManager.uiView");
 static_assert(offsetof(LoadingAsyncManager, mapNameText) == 0x28, "LoadingAsyncManager.mapNameText");
@@ -86,6 +71,6 @@ static_assert(offsetof(LoadingAsyncManager, largeMapImage) == 0x30, "LoadingAsyn
 static_assert(offsetof(LoadingAsyncManager, smallMapImage) == 0x38, "LoadingAsyncManager.smallMapImage");
 static_assert(offsetof(LoadingAsyncManager, mapDescriptionText) == 0x40, "LoadingAsyncManager.mapDescriptionText");
 static_assert(offsetof(LoadingAsyncManager, progressText) == 0x48, "LoadingAsyncManager.progressText");
-static_assert(sizeof(LoadingAsyncManager) == 0x50, "sizeof(LoadingAsyncManager)");
+static_assert(offsetof(LoadingAsyncManager, field_50) == 0x50, "LoadingAsyncManager.field_50");
 
 }  // namespace pha::game

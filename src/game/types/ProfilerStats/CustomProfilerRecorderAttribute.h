@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_CustomProfilerRecorderAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* Category;  // 0x10
-    ::pha::il2cpp::Il2CppString* Name;  // 0x18
-    ::pha::il2cpp::Il2CppString* DisplayName;  // 0x20
-    ::pha::il2cpp::Il2CppString* Unit;  // 0x28
+#pragma pack(push, 1)
+struct ProfilerStats_CustomProfilerRecorderAttribute : ::pha::game::System_Attribute {
+    Il2CppString* Category;  // 0x10
+    Il2CppString* Name;  // 0x18
+    Il2CppString* DisplayName;  // 0x20
+    Il2CppString* Unit;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.CustomProfilerRecorderAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_CustomProfilerRecorderAttribute) == 0x30, "sizeof(ProfilerStats_CustomProfilerRecorderAttribute)");
+static_assert(offsetof(ProfilerStats_CustomProfilerRecorderAttribute, Category) == 0x10, "ProfilerStats_CustomProfilerRecorderAttribute.Category");
+static_assert(offsetof(ProfilerStats_CustomProfilerRecorderAttribute, Name) == 0x18, "ProfilerStats_CustomProfilerRecorderAttribute.Name");
+static_assert(offsetof(ProfilerStats_CustomProfilerRecorderAttribute, DisplayName) == 0x20, "ProfilerStats_CustomProfilerRecorderAttribute.DisplayName");
+static_assert(offsetof(ProfilerStats_CustomProfilerRecorderAttribute, Unit) == 0x28, "ProfilerStats_CustomProfilerRecorderAttribute.Unit");
 
 }  // namespace pha::game

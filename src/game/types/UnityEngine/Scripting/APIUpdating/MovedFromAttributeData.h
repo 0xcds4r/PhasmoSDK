@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Scripting_APIUpdating_MovedFromAttributeData {
-    ::pha::il2cpp::Il2CppString* className;  // 0x0
-    ::pha::il2cpp::Il2CppString* nameSpace;  // 0x8
-    ::pha::il2cpp::Il2CppString* assembly;  // 0x10
+    Il2CppString* className;  // 0x0
+    Il2CppString* nameSpace;  // 0x8
+    Il2CppString* assembly;  // 0x10
     bool classHasChanged;  // 0x18
     bool nameSpaceHasChanged;  // 0x19
     bool assemblyHasChanged;  // 0x1a
     bool autoUdpateAPI;  // 0x1b
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Scripting.APIUpdating.MovedFromAttributeData");
+        return klass;
+    }
+    void Set(bool a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Scripting_APIUpdating_MovedFromAttributeData) == 0x20, "sizeof(UnityEngine_Scripting_APIUpdating_MovedFromAttributeData)");
+static_assert(offsetof(UnityEngine_Scripting_APIUpdating_MovedFromAttributeData, className) == 0x0, "UnityEngine_Scripting_APIUpdating_MovedFromAttributeData.className");
+static_assert(offsetof(UnityEngine_Scripting_APIUpdating_MovedFromAttributeData, nameSpace) == 0x8, "UnityEngine_Scripting_APIUpdating_MovedFromAttributeData.nameSpace");
+static_assert(offsetof(UnityEngine_Scripting_APIUpdating_MovedFromAttributeData, assembly) == 0x10, "UnityEngine_Scripting_APIUpdating_MovedFromAttributeData.assembly");
+static_assert(offsetof(UnityEngine_Scripting_APIUpdating_MovedFromAttributeData, classHasChanged) == 0x18, "UnityEngine_Scripting_APIUpdating_MovedFromAttributeData.classHasChanged");
+static_assert(offsetof(UnityEngine_Scripting_APIUpdating_MovedFromAttributeData, nameSpaceHasChanged) == 0x19, "UnityEngine_Scripting_APIUpdating_MovedFromAttributeData.nameSpaceHasChanged");
+static_assert(offsetof(UnityEngine_Scripting_APIUpdating_MovedFromAttributeData, assemblyHasChanged) == 0x1a, "UnityEngine_Scripting_APIUpdating_MovedFromAttributeData.assemblyHasChanged");
+static_assert(offsetof(UnityEngine_Scripting_APIUpdating_MovedFromAttributeData, autoUdpateAPI) == 0x1b, "UnityEngine_Scripting_APIUpdating_MovedFromAttributeData.autoUdpateAPI");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/Serialization/StreamingContext.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_object__object_;
-struct System_Runtime_Serialization_SerializationEventHandler;
-
-struct alignas(8) System_Runtime_Serialization_SerializationObjectManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_object__object_* _objectSeenTable;  // 0x10
-    ::pha::game::System_Runtime_Serialization_StreamingContext _context;  // 0x18
-    ::pha::game::System_Runtime_Serialization_SerializationEventHandler* _onSerializedHandler;  // 0x28
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_SerializationObjectManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _objectSeenTable;  // 0x10
+    Il2CppObject* _context;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* _onSerializedHandler;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.SerializationObjectManager");
+        return klass;
+    }
+    void RegisterObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RaiseOnSerializedEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseOnSerializedEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddOnSerialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOnSerialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_SerializationObjectManager) == 0x30, "sizeof(System_Runtime_Serialization_SerializationObjectManager)");
+static_assert(offsetof(System_Runtime_Serialization_SerializationObjectManager, _objectSeenTable) == 0x10, "System_Runtime_Serialization_SerializationObjectManager._objectSeenTable");
+static_assert(offsetof(System_Runtime_Serialization_SerializationObjectManager, _context) == 0x18, "System_Runtime_Serialization_SerializationObjectManager._context");
+static_assert(offsetof(System_Runtime_Serialization_SerializationObjectManager, _onSerializedHandler) == 0x28, "System_Runtime_Serialization_SerializationObjectManager._onSerializedHandler");
 
 }  // namespace pha::game

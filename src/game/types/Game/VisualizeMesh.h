@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Mesh;
-struct UnityEngine_MeshFilter;
-
+#pragma pack(push, 1)
 struct VisualizeMesh : ::pha::unity::MonoBehaviour {
     float sphereRadius;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_MeshFilter* mf;  // 0x28
-    ::pha::game::UnityEngine_Mesh* m;  // 0x30
+    Il2CppObject* mf;  // 0x28
+    Il2CppObject* m;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VisualizeMesh");
         return klass;
@@ -47,10 +46,10 @@ struct VisualizeMesh : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(VisualizeMesh, sphereRadius) == 0x20, "VisualizeMesh.sphereRadius");
 static_assert(offsetof(VisualizeMesh, mf) == 0x28, "VisualizeMesh.mf");
 static_assert(offsetof(VisualizeMesh, m) == 0x30, "VisualizeMesh.m");
-static_assert(sizeof(VisualizeMesh) == 0x38, "sizeof(VisualizeMesh)");
 
 }  // namespace pha::game

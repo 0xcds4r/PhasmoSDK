@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Networking_PlayerConnection_MessageEventArgs : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Networking_PlayerConnection_MessageEventArgs : ::pha::il2cpp::Il2CppObject {
     int32_t playerId;  // 0x10
     uint8_t _pad_0x14[0x4];
-    Il2CppArray<uint8_t>* data;  // 0x18
+    uint8_t data;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Networking.PlayerConnection.MessageEventArgs");
+        return klass;
+    }
+    uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Networking_PlayerConnection_MessageEventArgs) == 0x20, "sizeof(UnityEngine_Networking_PlayerConnection_MessageEventArgs)");
+static_assert(offsetof(UnityEngine_Networking_PlayerConnection_MessageEventArgs, playerId) == 0x10, "UnityEngine_Networking_PlayerConnection_MessageEventArgs.playerId");
+static_assert(offsetof(UnityEngine_Networking_PlayerConnection_MessageEventArgs, data) == 0x18, "UnityEngine_Networking_PlayerConnection_MessageEventArgs.data");
 
 }  // namespace pha::game

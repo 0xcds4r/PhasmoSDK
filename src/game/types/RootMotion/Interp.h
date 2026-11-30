@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,225 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_Interp : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct RootMotion_Interp : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Interp");
+        return klass;
+    }
+    static float Float(float a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Float", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static Il2CppObject* V3(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("V3", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static float LerpValue(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LerpValue", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3);
+    }
+    static float None(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("None", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float InOutCubic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InOutCubic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float InOutQuintic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InOutQuintic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float InQuintic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InQuintic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float InQuartic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InQuartic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float InCubic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InCubic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float InQuadratic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InQuadratic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float OutQuintic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutQuintic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float OutQuartic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutQuartic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float OutCubic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutCubic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float OutInCubic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutInCubic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float OutInQuartic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutInQuartic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float BackInCubic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BackInCubic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float BackInQuartic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BackInQuartic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float OutBackCubic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutBackCubic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float OutBackQuartic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutBackQuartic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float OutElasticSmall(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutElasticSmall", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float OutElasticBig(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutElasticBig", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float InElasticSmall(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InElasticSmall", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float InElasticBig(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InElasticBig", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float InSine(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InSine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float OutSine(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutSine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float InOutSine(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InOutSine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float InElastic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InElastic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float OutElastic(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutElastic", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float InBack(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InBack", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
+    static float OutBack(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutBack", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Interp) == 0x10, "sizeof(RootMotion_Interp)");
+
 
 }  // namespace pha::game

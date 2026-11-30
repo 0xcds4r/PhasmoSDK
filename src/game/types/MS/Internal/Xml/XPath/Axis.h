@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,105 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MS_Internal_Xml_XPath_Axis : ::pha::game::MS_Internal_Xml_XPath_AstNode {
-    int32_t _axisType;  // 0x10
+#pragma pack(push, 1)
+struct MS_Internal_Xml_XPath_Axis : ::pha::game::MS_Internal_Xml_XPath_AstNode {
+    ::pha::game::Axis_AxisType _axisType;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::MS_Internal_Xml_XPath_AstNode* _input;  // 0x18
-    ::pha::il2cpp::Il2CppString* _prefix;  // 0x20
-    ::pha::il2cpp::Il2CppString* _name;  // 0x28
-    int32_t _nodeType;  // 0x30
-    bool abbrAxis;  // 0x34
-    uint8_t _pad_0x35[0x3];
-    ::pha::il2cpp::Il2CppString* _urn;  // 0x38
+    Il2CppObject* _input;  // 0x18
+    Il2CppString* _prefix;  // 0x20
+    Il2CppString* _name;  // 0x28
+    Il2CppObject* _nodeType;  // 0x30
+    bool abbrAxis() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    Il2CppString* _urn;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MS.Internal.Xml.XPath.Axis");
+        return klass;
+    }
+    ::pha::game::AstNode_AstType get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::AstNode_AstType>(this);
+    }
+    Il2CppObject* get_ReturnType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReturnType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Input() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Input", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Input(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Input", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::Axis_AxisType get_TypeOfAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeOfAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Axis_AxisType>(this);
+    }
+    bool get_AbbrAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AbbrAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Urn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Urn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Urn(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Urn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MS_Internal_Xml_XPath_Axis) == 0x40, "sizeof(MS_Internal_Xml_XPath_Axis)");
+static_assert(offsetof(MS_Internal_Xml_XPath_Axis, _axisType) == 0x10, "MS_Internal_Xml_XPath_Axis._axisType");
+static_assert(offsetof(MS_Internal_Xml_XPath_Axis, _input) == 0x18, "MS_Internal_Xml_XPath_Axis._input");
+static_assert(offsetof(MS_Internal_Xml_XPath_Axis, _prefix) == 0x20, "MS_Internal_Xml_XPath_Axis._prefix");
+static_assert(offsetof(MS_Internal_Xml_XPath_Axis, _name) == 0x28, "MS_Internal_Xml_XPath_Axis._name");
+static_assert(offsetof(MS_Internal_Xml_XPath_Axis, _nodeType) == 0x30, "MS_Internal_Xml_XPath_Axis._nodeType");
+static_assert(offsetof(MS_Internal_Xml_XPath_Axis, _urn) == 0x38, "MS_Internal_Xml_XPath_Axis._urn");
 
 }  // namespace pha::game

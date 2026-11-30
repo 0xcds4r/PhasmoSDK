@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,9 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Micosmo/SensorToolkit/BaseVolumeSensor.h"
-#include "game/types/Micosmo/SensorToolkit/BoxShape.h"
-#include "game/types/Micosmo/SensorToolkit/CapsuleShape.h"
-#include "game/types/Micosmo/SensorToolkit/SphereShape.h"
 
 namespace pha::game {
 
@@ -32,26 +30,172 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_PhysicsNonAlloc_Collider_;
-struct Micosmo_SensorToolkit_PulseRoutine;
-struct System_Action;
-
-struct alignas(8) Micosmo_SensorToolkit_RangeSensor : ::pha::game::Micosmo_SensorToolkit_BaseVolumeSensor {
-    int32_t Shape;  // 0xf8
-    uint8_t _pad_0xfc[0x4];
-    ::pha::game::Micosmo_SensorToolkit_SphereShape Sphere;  // 0x100
-    uint8_t _pad_0x104[0x4];
-    ::pha::game::Micosmo_SensorToolkit_BoxShape Box;  // 0x108
-    uint8_t _pad_0x114[0x4];
-    ::pha::game::Micosmo_SensorToolkit_CapsuleShape Capsule;  // 0x118
-    ::pha::unity::LayerMask DetectsOnLayers;  // 0x120
-    bool IgnoreTriggerColliders;  // 0x124
-    uint8_t _pad_0x125[0x3];
-    ::pha::game::Micosmo_SensorToolkit_PulseRoutine* pulseRoutine;  // 0x128
-    ::pha::game::System_Action* OnPulsed;  // 0x130
-    ::pha::game::Micosmo_SensorToolkit_PhysicsNonAlloc_Collider_* physics;  // 0x138
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_RangeSensor : ::pha::game::Micosmo_SensorToolkit_BaseVolumeSensor {
+    Il2CppObject* field_f8;  // 0xf8
+    Il2CppObject* field_fc() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xfc, sizeof(value)); return value; }
+    Il2CppObject* field_100;  // 0x100
+    uint8_t _pad_0x108[0x4];
+    Il2CppObject* field_10c;  // 0x10c
+    Il2CppObject* field_114;  // 0x114
+    bool field_118() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x118, sizeof(value)); return value; }
+    uint8_t _pad_0x11c[0x4];
+    Il2CppObject* pulseRoutine;  // 0x120
+    Il2CppObject* field_128;  // 0x128
+    Il2CppObject* field_130;  // 0x130
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.RangeSensor");
+        return klass;
+    }
+    void SetCapsuleShape(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCapsuleShape", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void RemoveSensorNonPhysicsElement(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveSensorNonPhysicsElement", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    int32_t get_CurrentBufferSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentBufferSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_PulseUpdateFunction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PulseUpdateFunction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_PulseMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PulseMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::PulseRoutine_u__d2c__d30__d32__d35__d31__d1c__d29__d24__d29_ get_PulseUpdateFunction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PulseUpdateFunction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PulseRoutine_u__d2c__d30__d32__d35__d31__d1c__d29__d24__d29_>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_PulseInterval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PulseInterval", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void add_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetBoxShape(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoxShape", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetSphereShape(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSphereShape", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::PulseRoutine_u__d26__d1e__d28__d24__d29__d3b__d37__d2c__d31_ get_PulseMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PulseMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PulseRoutine_u__d26__d1e__d28__d24__d29__d3b__d37__d2c__d31_>(this);
+    }
+    void PulseAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PulseAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_PulseInterval(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PulseInterval", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void AddSensorNonPhysicsElement(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSensorNonPhysicsElement", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_RangeSensor) == 0x140, "sizeof(Micosmo_SensorToolkit_RangeSensor)");
+static_assert(offsetof(Micosmo_SensorToolkit_RangeSensor, field_f8) == 0xf8, "Micosmo_SensorToolkit_RangeSensor.field_f8");
+static_assert(offsetof(Micosmo_SensorToolkit_RangeSensor, field_100) == 0x100, "Micosmo_SensorToolkit_RangeSensor.field_100");
+static_assert(offsetof(Micosmo_SensorToolkit_RangeSensor, field_10c) == 0x10c, "Micosmo_SensorToolkit_RangeSensor.field_10c");
+static_assert(offsetof(Micosmo_SensorToolkit_RangeSensor, field_114) == 0x114, "Micosmo_SensorToolkit_RangeSensor.field_114");
+static_assert(offsetof(Micosmo_SensorToolkit_RangeSensor, pulseRoutine) == 0x120, "Micosmo_SensorToolkit_RangeSensor.pulseRoutine");
+static_assert(offsetof(Micosmo_SensorToolkit_RangeSensor, field_128) == 0x128, "Micosmo_SensorToolkit_RangeSensor.field_128");
+static_assert(offsetof(Micosmo_SensorToolkit_RangeSensor, field_130) == 0x130, "Micosmo_SensorToolkit_RangeSensor.field_130");
 
 }  // namespace pha::game

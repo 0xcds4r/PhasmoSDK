@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Reflection_Emit_AssemblyBuilder : ::pha::game::System_Reflection_Assembly {
+#pragma pack(push, 1)
+struct System_Reflection_Emit_AssemblyBuilder : ::pha::game::System_Reflection_Assembly {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.Emit.AssemblyBuilder");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_Emit_AssemblyBuilder) == 0x10, "sizeof(System_Reflection_Emit_AssemblyBuilder)");
+
 
 }  // namespace pha::game

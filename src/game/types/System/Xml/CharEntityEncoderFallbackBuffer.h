@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,70 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_CharEntityEncoderFallback;
-
-struct alignas(8) System_Xml_CharEntityEncoderFallbackBuffer : ::pha::game::System_Text_EncoderFallbackBuffer {
-    ::pha::game::System_Xml_CharEntityEncoderFallback* parent;  // 0x30
-    ::pha::il2cpp::Il2CppString* charEntity;  // 0x38
+#pragma pack(push, 1)
+struct System_Xml_CharEntityEncoderFallbackBuffer : ::pha::game::System_Text_EncoderFallbackBuffer {
+    Il2CppObject* parent;  // 0x30
+    Il2CppString* charEntity;  // 0x38
     int32_t charEntityIndex;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.CharEntityEncoderFallbackBuffer");
+        return klass;
+    }
+    bool Fallback(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fallback", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Fallback(char16_t a0, char16_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Fallback", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    char16_t GetNextChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    bool MovePrevious() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MovePrevious", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_Remaining() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Remaining", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t SurrogateCharToUtf32(char16_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SurrogateCharToUtf32", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_CharEntityEncoderFallbackBuffer) == 0x48, "sizeof(System_Xml_CharEntityEncoderFallbackBuffer)");
+static_assert(offsetof(System_Xml_CharEntityEncoderFallbackBuffer, parent) == 0x30, "System_Xml_CharEntityEncoderFallbackBuffer.parent");
+static_assert(offsetof(System_Xml_CharEntityEncoderFallbackBuffer, charEntity) == 0x38, "System_Xml_CharEntityEncoderFallbackBuffer.charEntity");
+static_assert(offsetof(System_Xml_CharEntityEncoderFallbackBuffer, charEntityIndex) == 0x40, "System_Xml_CharEntityEncoderFallbackBuffer.charEntityIndex");
 
 }  // namespace pha::game

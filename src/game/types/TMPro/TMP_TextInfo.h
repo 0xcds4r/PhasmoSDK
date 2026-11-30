@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_CharacterInfo;
-struct TMPro_TMP_LineInfo;
-struct TMPro_TMP_LinkInfo;
-struct TMPro_TMP_MeshInfo;
-struct TMPro_TMP_PageInfo;
-struct TMPro_TMP_Text;
-struct TMPro_TMP_WordInfo;
-
-struct alignas(8) TMPro_TMP_TextInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::TMPro_TMP_Text* textComponent;  // 0x10
+#pragma pack(push, 1)
+struct TMPro_TMP_TextInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* textComponent;  // 0x10
     int32_t characterCount;  // 0x18
     int32_t spriteCount;  // 0x1c
     int32_t spaceCount;  // 0x20
@@ -45,15 +39,98 @@ struct alignas(8) TMPro_TMP_TextInfo : ::pha::il2cpp::Il2CppObject {
     int32_t lineCount;  // 0x2c
     int32_t pageCount;  // 0x30
     int32_t materialCount;  // 0x34
-    Il2CppArray<::pha::game::TMPro_TMP_CharacterInfo*>* characterInfo;  // 0x38
-    Il2CppArray<::pha::game::TMPro_TMP_WordInfo*>* wordInfo;  // 0x40
-    Il2CppArray<::pha::game::TMPro_TMP_LinkInfo*>* linkInfo;  // 0x48
-    Il2CppArray<::pha::game::TMPro_TMP_LineInfo*>* lineInfo;  // 0x50
-    Il2CppArray<::pha::game::TMPro_TMP_PageInfo*>* pageInfo;  // 0x58
-    Il2CppArray<::pha::game::TMPro_TMP_MeshInfo*>* meshInfo;  // 0x60
-    Il2CppArray<::pha::game::TMPro_TMP_MeshInfo*>* m_CachedMeshInfo;  // 0x68
+    Il2CppObject* characterInfo;  // 0x38
+    Il2CppObject* wordInfo;  // 0x40
+    Il2CppObject* linkInfo;  // 0x48
+    Il2CppObject* lineInfo;  // 0x50
+    Il2CppObject* pageInfo;  // 0x58
+    Il2CppObject* meshInfo;  // 0x60
+    Il2CppObject* m_CachedMeshInfo;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_TextInfo");
+        return klass;
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearAllData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearAllData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearMeshInfo(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearMeshInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearAllMeshInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearAllMeshInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetVertexLayout(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetVertexLayout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearUnusedVertices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearUnusedVertices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearLineInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearLineInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearPageInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearPageInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CopyMeshInfoVertexData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyMeshInfoVertexData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_TextInfo) == 0x70, "sizeof(TMPro_TMP_TextInfo)");
+static_assert(offsetof(TMPro_TMP_TextInfo, textComponent) == 0x10, "TMPro_TMP_TextInfo.textComponent");
+static_assert(offsetof(TMPro_TMP_TextInfo, characterCount) == 0x18, "TMPro_TMP_TextInfo.characterCount");
+static_assert(offsetof(TMPro_TMP_TextInfo, spriteCount) == 0x1c, "TMPro_TMP_TextInfo.spriteCount");
+static_assert(offsetof(TMPro_TMP_TextInfo, spaceCount) == 0x20, "TMPro_TMP_TextInfo.spaceCount");
+static_assert(offsetof(TMPro_TMP_TextInfo, wordCount) == 0x24, "TMPro_TMP_TextInfo.wordCount");
+static_assert(offsetof(TMPro_TMP_TextInfo, linkCount) == 0x28, "TMPro_TMP_TextInfo.linkCount");
+static_assert(offsetof(TMPro_TMP_TextInfo, lineCount) == 0x2c, "TMPro_TMP_TextInfo.lineCount");
+static_assert(offsetof(TMPro_TMP_TextInfo, pageCount) == 0x30, "TMPro_TMP_TextInfo.pageCount");
+static_assert(offsetof(TMPro_TMP_TextInfo, materialCount) == 0x34, "TMPro_TMP_TextInfo.materialCount");
+static_assert(offsetof(TMPro_TMP_TextInfo, characterInfo) == 0x38, "TMPro_TMP_TextInfo.characterInfo");
+static_assert(offsetof(TMPro_TMP_TextInfo, wordInfo) == 0x40, "TMPro_TMP_TextInfo.wordInfo");
+static_assert(offsetof(TMPro_TMP_TextInfo, linkInfo) == 0x48, "TMPro_TMP_TextInfo.linkInfo");
+static_assert(offsetof(TMPro_TMP_TextInfo, lineInfo) == 0x50, "TMPro_TMP_TextInfo.lineInfo");
+static_assert(offsetof(TMPro_TMP_TextInfo, pageInfo) == 0x58, "TMPro_TMP_TextInfo.pageInfo");
+static_assert(offsetof(TMPro_TMP_TextInfo, meshInfo) == 0x60, "TMPro_TMP_TextInfo.meshInfo");
+static_assert(offsetof(TMPro_TMP_TextInfo, m_CachedMeshInfo) == 0x68, "TMPro_TMP_TextInfo.m_CachedMeshInfo");
 
 }  // namespace pha::game

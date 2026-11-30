@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Animations_UIAnimationSettings;
-
-struct alignas(8) Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPreset : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::il2cpp::Il2CppString* Category;  // 0x18
-    ::pha::il2cpp::Il2CppString* PresetName;  // 0x20
-    ::pha::game::Doozy_Runtime_Reactor_Animations_UIAnimationSettings* Settings;  // 0x28
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPreset : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppString* Category;  // 0x18
+    Il2CppString* PresetName;  // 0x20
+    Il2CppObject* Settings;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.ScriptableObjects.UIAnimationPreset");
+        return klass;
+    }
+    Il2CppString* get_category() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_category", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_category(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_category", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_dataFilePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dataFilePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppString* get_dataFolderPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dataFolderPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    void set_presetName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_presetName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_presetName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_presetName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    ::pha::game::u__d2f__d30__d23__d28__d2f__d36__d2a__d34__d23_ get_animationType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animationType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d2f__d30__d23__d28__d2f__d36__d2a__d34__d23_>(this);
+    }
+    Il2CppObject* get_settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_dataFileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dataFileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPreset) == 0x30, "sizeof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPreset)");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPreset, Category) == 0x18, "Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPreset.Category");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPreset, PresetName) == 0x20, "Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPreset.PresetName");
+static_assert(offsetof(Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPreset, Settings) == 0x28, "Doozy_Runtime_Reactor_ScriptableObjects_UIAnimationPreset.Settings");
 
 }  // namespace pha::game

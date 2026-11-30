@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IEnumerable_Object_;
-struct System_Collections_Hashtable;
-
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_StartDragArgs {
-    ::pha::il2cpp::Il2CppString* _title_k__BackingField;  // 0x0
-    int32_t _visualMode_k__BackingField;  // 0x8
-    uint8_t _pad_0xc[0x4];
-    ::pha::game::System_Collections_Hashtable* _genericData_k__BackingField;  // 0x10
-    ::pha::game::System_Collections_Generic_IEnumerable_Object_* _unityObjectReferences_k__BackingField;  // 0x18
+    Il2CppString* _title_k__BackingField;  // 0x0
+    Il2CppObject* _visualMode_k__BackingField;  // 0x8
+    Il2CppObject* _genericData_k__BackingField;  // 0x10
+    Il2CppObject* _unityObjectReferences_k__BackingField;  // 0x18
+    Il2CppString* _assetPaths_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StartDragArgs");
+        return klass;
+    }
+    Il2CppString* get_title() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_title", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_visualMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visualMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_genericData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_genericData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_genericData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_genericData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_unityObjectReferences() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unityObjectReferences", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_unityObjectReferences(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_unityObjectReferences", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_assetPaths() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_assetPaths", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_assetPaths(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_assetPaths", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetGenericData(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGenericData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StartDragArgs) == 0x20, "sizeof(UnityEngine_UIElements_StartDragArgs)");
+
 
 }  // namespace pha::game

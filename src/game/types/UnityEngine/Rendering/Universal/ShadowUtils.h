@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,218 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_ShadowUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ShadowUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ShadowUtils");
+        return klass;
+    }
+    static bool ExtractDirectionalLightMatrix(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, float a7, Il2CppObject* a8, Il2CppObject* a9, Il2CppObject* a10, Il2CppObject* a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtractDirectionalLightMatrix", 12);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
+    static void RenderShadowSlice(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderShadowSlice", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void RenderShadowSlice(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderShadowSlice", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void RenderShadowSlice(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderShadowSlice", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static int32_t GetMaxTileResolutionInAtlas(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxTileResolutionInAtlas", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void ApplySliceTransform(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplySliceTransform", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* GetShadowBias(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, bool a3, Il2CppObject* a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShadowBias", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static void GetScaleAndBiasForLinearDistanceFade(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScaleAndBiasForLinearDistanceFade", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void SetShadowBias(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetShadowBias", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetLightDirection(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLightDirection", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetLightPosition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLightPosition", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetCameraPosition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCameraPosition", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetWorldToCameraAndCameraToWorldMatrices(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWorldToCameraAndCameraToWorldMatrices", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetTemporaryShadowTextureDescriptor(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTemporaryShadowTextureDescriptor", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetTemporaryShadowTexture(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTemporaryShadowTexture", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static bool ShadowRTNeedsReAlloc(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, float a5, Il2CppString* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShadowRTNeedsReAlloc", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* AllocShadowRT(int32_t a0, int32_t a1, int32_t a2, int32_t a3, float a4, Il2CppString* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocShadowRT", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool ShadowRTReAllocateIfNeeded(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, float a5, Il2CppString* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShadowRTReAllocateIfNeeded", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* GetShadowTransform(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShadowTransform", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static float SoftShadowQualityToShaderProperty(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SoftShadowQualityToShaderProperty", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static bool SupportsPerLightSoftShadowQuality() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportsPerLightSoftShadowQuality", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void SetPerLightSoftShadowKeyword(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPerLightSoftShadowKeyword", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetSoftShadowQualityShaderKeywords(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSoftShadowQualityShaderKeywords", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool IsValidShadowCastingLight(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidShadowCastingLight", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool IsValidShadowCastingLight(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidShadowCastingLight", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static int32_t GetPunctualLightShadowSlicesCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPunctualLightShadowSlicesCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool FastApproximately(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("FastApproximately", {"System.Single", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool FastApproximately(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("FastApproximately", {"UnityEngine.Vector4", "UnityEngine.Vector4"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static int32_t MinimalPunctualLightShadowResolution(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MinimalPunctualLightShadowResolution", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ShadowUtils) == 0x10, "sizeof(UnityEngine_Rendering_Universal_ShadowUtils)");
+
 
 }  // namespace pha::game

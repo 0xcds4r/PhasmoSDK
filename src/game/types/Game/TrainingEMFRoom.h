@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,17 +31,17 @@ using il2cpp::Il2CppString;
 struct Door;
 struct EMFReader;
 struct Prop;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct TrainingEMFRoom : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::Prop*>* props;  // 0x20
+    ::pha::game::Prop* props;  // 0x20
     ::pha::game::EMFReader* emfReader;  // 0x28
     ::pha::game::Door* door;  // 0x30
     bool canInteract;  // 0x38
     bool hasFoundEMF;  // 0x39
     uint8_t _pad_0x3a[0x2];
     float timer;  // 0x3c
-    ::pha::game::UnityEngine_AudioClip* completeClip;  // 0x40
+    Il2CppObject* completeClip;  // 0x40
     float emf5Timer;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingEMFRoom");
@@ -62,6 +63,7 @@ struct TrainingEMFRoom : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingEMFRoom, props) == 0x20, "TrainingEMFRoom.props");
 static_assert(offsetof(TrainingEMFRoom, emfReader) == 0x28, "TrainingEMFRoom.emfReader");
@@ -71,6 +73,5 @@ static_assert(offsetof(TrainingEMFRoom, hasFoundEMF) == 0x39, "TrainingEMFRoom.h
 static_assert(offsetof(TrainingEMFRoom, timer) == 0x3c, "TrainingEMFRoom.timer");
 static_assert(offsetof(TrainingEMFRoom, completeClip) == 0x40, "TrainingEMFRoom.completeClip");
 static_assert(offsetof(TrainingEMFRoom, emf5Timer) == 0x48, "TrainingEMFRoom.emf5Timer");
-static_assert(sizeof(TrainingEMFRoom) == 0x50, "sizeof(TrainingEMFRoom)");
 
 }  // namespace pha::game

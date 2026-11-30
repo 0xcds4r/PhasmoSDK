@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Linq_JsonLoadSettings : ::pha::il2cpp::Il2CppObject {
-    int32_t _commentHandling;  // 0x10
-    int32_t _lineInfoHandling;  // 0x14
-    int32_t _duplicatePropertyNameHandling;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Linq_JsonLoadSettings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _commentHandling;  // 0x10
+    Il2CppObject* _lineInfoHandling() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    Il2CppObject* _duplicatePropertyNameHandling;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Linq.JsonLoadSettings");
+        return klass;
+    }
+    Il2CppObject* get_CommentHandling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CommentHandling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_LineInfoHandling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LineInfoHandling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DuplicatePropertyNameHandling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DuplicatePropertyNameHandling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Linq_JsonLoadSettings) == 0x20, "sizeof(Newtonsoft_Json_Linq_JsonLoadSettings)");
+static_assert(offsetof(Newtonsoft_Json_Linq_JsonLoadSettings, _commentHandling) == 0x10, "Newtonsoft_Json_Linq_JsonLoadSettings._commentHandling");
+static_assert(offsetof(Newtonsoft_Json_Linq_JsonLoadSettings, _duplicatePropertyNameHandling) == 0x18, "Newtonsoft_Json_Linq_JsonLoadSettings._duplicatePropertyNameHandling");
 
 }  // namespace pha::game

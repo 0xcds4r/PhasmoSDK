@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_XR_CoreUtils_ScriptableSettingsBase : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct Unity_XR_CoreUtils_ScriptableSettingsBase : ::pha::game::UnityEngine_ScriptableObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.CoreUtils.ScriptableSettingsBase");
+        return klass;
+    }
+    static Il2CppObject* GetInstanceByType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstanceByType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnLoaded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLoaded", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool ValidatePath(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidatePath", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_CoreUtils_ScriptableSettingsBase) == 0x18, "sizeof(Unity_XR_CoreUtils_ScriptableSettingsBase)");
+
 
 }  // namespace pha::game

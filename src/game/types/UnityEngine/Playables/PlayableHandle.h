@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,306 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Playables_PlayableHandle {
-    intptr_t m_Handle;  // 0x0
+    Il2CppObject* m_Handle;  // 0x0
     uint32_t m_Version;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Playables.PlayableHandle");
+        return klass;
+    }
+    static Il2CppObject* get_Null() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Null", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* GetInput(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInput", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetOutput(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOutput", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool SetInputWeight(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetInputWeight", {"System.Int32", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    float GetInputWeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInputWeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool CompareVersion(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareVersion", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool CheckInputBounds(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckInputBounds", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool CheckInputBounds(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckInputBounds", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetPlayableType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayableType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetJobType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJobType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetScriptInstance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScriptInstance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetPlayState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Play() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Play", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Pause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pause", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetSpeed(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSpeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double GetTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void SetTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsDone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    double GetDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void SetDuration(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPropagateSetTime(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPropagateSetTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetGraph() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraph", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetInputCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInputCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SetInputCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInputCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTraversalMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTraversalMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetJobData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJobData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetTimeWrapMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTimeWrapMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetTimeWrapMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTimeWrapMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetScriptInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScriptInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetInputHandle(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInputHandle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetOutputHandle(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOutputHandle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetInputWeightFromIndex(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInputWeightFromIndex", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    float GetInputWeightFromIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInputWeightFromIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    static void GetGraph_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraph_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetInputWeight_Injected(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInputWeight_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void GetInputHandle_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInputHandle_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void GetOutputHandle_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOutputHandle_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
     uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Playables_PlayableHandle) == 0x10, "sizeof(UnityEngine_Playables_PlayableHandle)");
+static_assert(offsetof(UnityEngine_Playables_PlayableHandle, m_Handle) == 0x0, "UnityEngine_Playables_PlayableHandle.m_Handle");
+static_assert(offsetof(UnityEngine_Playables_PlayableHandle, m_Version) == 0x8, "UnityEngine_Playables_PlayableHandle.m_Version");
 
 }  // namespace pha::game

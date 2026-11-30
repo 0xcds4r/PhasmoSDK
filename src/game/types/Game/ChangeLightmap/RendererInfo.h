@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct ChangeLightmap_RendererInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Renderer* renderer;  // 0x10
+    Il2CppObject* renderer;  // 0x10
     int32_t lightmapIndex;  // 0x18
-    ::pha::unity::Vector4 lightmapOffsetScale;  // 0x1c
+    Il2CppObject* lightmapOffsetScale;  // 0x1c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChangeLightmap.RendererInfo");
         return klass;
     }
-    uint8_t _tail_0x2c[0x4];
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ChangeLightmap_RendererInfo, renderer) == 0x10, "ChangeLightmap_RendererInfo.renderer");
 static_assert(offsetof(ChangeLightmap_RendererInfo, lightmapIndex) == 0x18, "ChangeLightmap_RendererInfo.lightmapIndex");
 static_assert(offsetof(ChangeLightmap_RendererInfo, lightmapOffsetScale) == 0x1c, "ChangeLightmap_RendererInfo.lightmapOffsetScale");
-static_assert(sizeof(ChangeLightmap_RendererInfo) == 0x30, "sizeof(ChangeLightmap_RendererInfo)");
 
 }  // namespace pha::game

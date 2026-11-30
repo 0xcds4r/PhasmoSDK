@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_Spacing : ::pha::il2cpp::Il2CppObject {
-    float left;  // 0x10
-    float top;  // 0x14
-    float right;  // 0x18
-    float bottom;  // 0x1c
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Spacing {
+    float left;  // 0x0
+    float top;  // 0x4
+    float right;  // 0x8
+    float bottom;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Spacing");
+        return klass;
+    }
+    float get_horizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_vertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vertical", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    static Il2CppObject* op_Subtraction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Subtraction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Spacing) == 0x20, "sizeof(UnityEngine_UIElements_Spacing)");
+static_assert(offsetof(UnityEngine_UIElements_Spacing, left) == 0x0, "UnityEngine_UIElements_Spacing.left");
+static_assert(offsetof(UnityEngine_UIElements_Spacing, top) == 0x4, "UnityEngine_UIElements_Spacing.top");
+static_assert(offsetof(UnityEngine_UIElements_Spacing, right) == 0x8, "UnityEngine_UIElements_Spacing.right");
+static_assert(offsetof(UnityEngine_UIElements_Spacing, bottom) == 0xc, "UnityEngine_UIElements_Spacing.bottom");
 
 }  // namespace pha::game

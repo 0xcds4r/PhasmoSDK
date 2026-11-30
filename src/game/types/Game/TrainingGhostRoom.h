@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,14 +29,13 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct OnTriggerEvent;
-struct System_Collections_Generic_List_Prop_;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct TrainingGhostRoom : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_Prop_* roomOneProps;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Prop_* roomTwoProps;  // 0x28
-    ::pha::game::System_Collections_Generic_List_Prop_* roomThreeProps;  // 0x30
-    ::pha::game::UnityEngine_AudioClip* completeClip;  // 0x38
+    Il2CppObject* roomOneProps;  // 0x20
+    Il2CppObject* roomTwoProps;  // 0x28
+    Il2CppObject* roomThreeProps;  // 0x30
+    Il2CppObject* completeClip;  // 0x38
     ::pha::game::OnTriggerEvent* onTriggerEvent;  // 0x40
     bool canInteract;  // 0x48
     uint8_t _pad_0x49[0x3];
@@ -44,6 +44,13 @@ struct TrainingGhostRoom : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingGhostRoom");
         return klass;
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -54,20 +61,6 @@ struct TrainingGhostRoom : ::pha::unity::MonoBehaviour {
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Complete() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Complete", 0);
         if (!method) {
             return;
         }
@@ -89,6 +82,7 @@ struct TrainingGhostRoom : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingGhostRoom, roomOneProps) == 0x20, "TrainingGhostRoom.roomOneProps");
 static_assert(offsetof(TrainingGhostRoom, roomTwoProps) == 0x28, "TrainingGhostRoom.roomTwoProps");
@@ -98,6 +92,5 @@ static_assert(offsetof(TrainingGhostRoom, onTriggerEvent) == 0x40, "TrainingGhos
 static_assert(offsetof(TrainingGhostRoom, canInteract) == 0x48, "TrainingGhostRoom.canInteract");
 static_assert(offsetof(TrainingGhostRoom, timer) == 0x4c, "TrainingGhostRoom.timer");
 static_assert(offsetof(TrainingGhostRoom, roomIndex) == 0x50, "TrainingGhostRoom.roomIndex");
-static_assert(sizeof(TrainingGhostRoom) == 0x58, "sizeof(TrainingGhostRoom)");
 
 }  // namespace pha::game

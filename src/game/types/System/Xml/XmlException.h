@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_XmlException : ::pha::game::System_SystemException {
-    ::pha::il2cpp::Il2CppString* res;  // 0x90
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* args;  // 0x98
+#pragma pack(push, 1)
+struct System_Xml_XmlException : ::pha::game::System_SystemException {
+    Il2CppString* res;  // 0x90
+    Il2CppString* args;  // 0x98
     int32_t lineNumber;  // 0xa0
     int32_t linePosition;  // 0xa4
-    ::pha::il2cpp::Il2CppString* sourceUri;  // 0xa8
-    ::pha::il2cpp::Il2CppString* message;  // 0xb0
+    Il2CppString* sourceUri;  // 0xa8
+    Il2CppString* message;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlException");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppString* FormatUserMessage(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatUserMessage", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppString* CreateMessage(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMessage", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3);
+    }
+    static Il2CppString* BuildCharExceptionArgs(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("BuildCharExceptionArgs", {"System.String", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* BuildCharExceptionArgs(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildCharExceptionArgs", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppString* BuildCharExceptionArgs(char16_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("BuildCharExceptionArgs", {"System.Char", "System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    int32_t get_LineNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LineNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_LinePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LinePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ResString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlException) == 0xb8, "sizeof(System_Xml_XmlException)");
+static_assert(offsetof(System_Xml_XmlException, res) == 0x90, "System_Xml_XmlException.res");
+static_assert(offsetof(System_Xml_XmlException, args) == 0x98, "System_Xml_XmlException.args");
+static_assert(offsetof(System_Xml_XmlException, lineNumber) == 0xa0, "System_Xml_XmlException.lineNumber");
+static_assert(offsetof(System_Xml_XmlException, linePosition) == 0xa4, "System_Xml_XmlException.linePosition");
+static_assert(offsetof(System_Xml_XmlException, sourceUri) == 0xa8, "System_Xml_XmlException.sourceUri");
+static_assert(offsetof(System_Xml_XmlException, message) == 0xb0, "System_Xml_XmlException.message");
 
 }  // namespace pha::game

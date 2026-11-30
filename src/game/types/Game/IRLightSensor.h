@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,31 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
-struct Micosmo_SensorToolkit_Sensor;
-struct Photon_Realtime_Player;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Light;
-struct UnityEngine_MeshRenderer;
-
+#pragma pack(push, 1)
 struct IRLightSensor : ::pha::game::Equipment {
-    ::pha::game::UnityEngine_Light* myLight;  // 0x170
-    ::pha::game::UnityEngine_AudioClip* loopClip;  // 0x178
-    Il2CppArray<::pha::game::UnityEngine_MeshRenderer*>* rends;  // 0x180
-    ::pha::unity::Transform* lid;  // 0x188
-    ::pha::game::Micosmo_SensorToolkit_Sensor* sensor;  // 0x190
-    ::pha::unity::Color lightEmissionColor;  // 0x198
-    ::pha::unity::Color32 lightColor;  // 0x1a8
-    uint8_t _pad_0x1ac[0x4];
-    ::pha::game::DG_Tweening_Sequence* rotateSequence;  // 0x1b0
-    ::pha::game::DG_Tweening_Sequence* lightSequence;  // 0x1b8
-    bool isPaused;  // 0x1c0
+    Il2CppObject* myLight;  // 0x3d8
+    Il2CppObject* loopClip;  // 0x3e0
+    Il2CppObject* rends;  // 0x3e8
+    Il2CppObject* lid;  // 0x3f0
+    Il2CppObject* sensor;  // 0x3f8
+    Il2CppObject* lightEmissionColor;  // 0x400
+    uint8_t _pad_0x408[0x8];
+    Il2CppObject* lightColor;  // 0x410
+    Il2CppObject* rotateSequence;  // 0x418
+    Il2CppObject* lightSequence;  // 0x420
+    bool isPaused;  // 0x428
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("IRLightSensor");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
         if (!method) {
             return;
         }
@@ -66,20 +68,6 @@ struct IRLightSensor : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
     void GrabNetworked(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
         if (!method) {
@@ -87,75 +75,40 @@ struct IRLightSensor : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0);
     }
-    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 4);
+    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 6);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1, a2, a3);
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
     }
-    void InitLight() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitLight", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetLight(bool a0, ::pha::game::Photon_Realtime_Player* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetLight", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppObject* PlayGlitchSoundLoop() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayGlitchSoundLoop", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* Flicker() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Flicker", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void Rotate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Rotate", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    float GetTierIntensity() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetTierIntensity", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<float>(this);
+        method.Invoke<void>(this);
     }
-    float GetTierRange() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetTierRange", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    uint8_t _tail_0x1c1[0x7];
+    uint8_t _tail_0x429[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(IRLightSensor, myLight) == 0x170, "IRLightSensor.myLight");
-static_assert(offsetof(IRLightSensor, loopClip) == 0x178, "IRLightSensor.loopClip");
-static_assert(offsetof(IRLightSensor, rends) == 0x180, "IRLightSensor.rends");
-static_assert(offsetof(IRLightSensor, lid) == 0x188, "IRLightSensor.lid");
-static_assert(offsetof(IRLightSensor, sensor) == 0x190, "IRLightSensor.sensor");
-static_assert(offsetof(IRLightSensor, lightEmissionColor) == 0x198, "IRLightSensor.lightEmissionColor");
-static_assert(offsetof(IRLightSensor, lightColor) == 0x1a8, "IRLightSensor.lightColor");
-static_assert(offsetof(IRLightSensor, rotateSequence) == 0x1b0, "IRLightSensor.rotateSequence");
-static_assert(offsetof(IRLightSensor, lightSequence) == 0x1b8, "IRLightSensor.lightSequence");
-static_assert(offsetof(IRLightSensor, isPaused) == 0x1c0, "IRLightSensor.isPaused");
-static_assert(sizeof(IRLightSensor) == 0x1c8, "sizeof(IRLightSensor)");
+static_assert(offsetof(IRLightSensor, myLight) == 0x3d8, "IRLightSensor.myLight");
+static_assert(offsetof(IRLightSensor, loopClip) == 0x3e0, "IRLightSensor.loopClip");
+static_assert(offsetof(IRLightSensor, rends) == 0x3e8, "IRLightSensor.rends");
+static_assert(offsetof(IRLightSensor, lid) == 0x3f0, "IRLightSensor.lid");
+static_assert(offsetof(IRLightSensor, sensor) == 0x3f8, "IRLightSensor.sensor");
+static_assert(offsetof(IRLightSensor, lightEmissionColor) == 0x400, "IRLightSensor.lightEmissionColor");
+static_assert(offsetof(IRLightSensor, lightColor) == 0x410, "IRLightSensor.lightColor");
+static_assert(offsetof(IRLightSensor, rotateSequence) == 0x418, "IRLightSensor.rotateSequence");
+static_assert(offsetof(IRLightSensor, lightSequence) == 0x420, "IRLightSensor.lightSequence");
+static_assert(offsetof(IRLightSensor, isPaused) == 0x428, "IRLightSensor.isPaused");
 
 }  // namespace pha::game

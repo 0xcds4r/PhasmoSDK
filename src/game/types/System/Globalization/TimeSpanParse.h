@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_TimeSpanParse : ::pha::il2cpp::Il2CppObject {
-};
+struct TimeSpanParse_TimeSpanRawInfo;
+struct TimeSpanParse_TimeSpanResult;
+struct TimeSpanParse_TimeSpanToken;
 
-static_assert(sizeof(System_Globalization_TimeSpanParse) == 0x10, "sizeof(System_Globalization_TimeSpanParse)");
+#pragma pack(push, 1)
+struct System_Globalization_TimeSpanParse : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.TimeSpanParse");
+        return klass;
+    }
+    static int64_t Pow10(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pow10", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static bool TryTimeToTicks(bool a0, ::pha::game::TimeSpanParse_TimeSpanToken* a1, ::pha::game::TimeSpanParse_TimeSpanToken* a2, ::pha::game::TimeSpanParse_TimeSpanToken* a3, ::pha::game::TimeSpanParse_TimeSpanToken* a4, ::pha::game::TimeSpanParse_TimeSpanToken* a5, int64_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryTimeToTicks", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* Parse(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool TryParseTimeSpan(Il2CppObject* a0, ::pha::game::TimeSpanParse_TimeSpanStandardStyles a1, Il2CppObject* a2, ::pha::game::TimeSpanParse_TimeSpanResult* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseTimeSpan", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool ProcessTerminalState(::pha::game::TimeSpanParse_TimeSpanRawInfo* a0, ::pha::game::TimeSpanParse_TimeSpanStandardStyles a1, ::pha::game::TimeSpanParse_TimeSpanResult* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTerminalState", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool ProcessTerminal_DHMSF(::pha::game::TimeSpanParse_TimeSpanRawInfo* a0, ::pha::game::TimeSpanParse_TimeSpanStandardStyles a1, ::pha::game::TimeSpanParse_TimeSpanResult* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTerminal_DHMSF", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool ProcessTerminal_HMS_F_D(::pha::game::TimeSpanParse_TimeSpanRawInfo* a0, ::pha::game::TimeSpanParse_TimeSpanStandardStyles a1, ::pha::game::TimeSpanParse_TimeSpanResult* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTerminal_HMS_F_D", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool ProcessTerminal_HM_S_D(::pha::game::TimeSpanParse_TimeSpanRawInfo* a0, ::pha::game::TimeSpanParse_TimeSpanStandardStyles a1, ::pha::game::TimeSpanParse_TimeSpanResult* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTerminal_HM_S_D", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool ProcessTerminal_HM(::pha::game::TimeSpanParse_TimeSpanRawInfo* a0, ::pha::game::TimeSpanParse_TimeSpanStandardStyles a1, ::pha::game::TimeSpanParse_TimeSpanResult* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTerminal_HM", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool ProcessTerminal_D(::pha::game::TimeSpanParse_TimeSpanRawInfo* a0, ::pha::game::TimeSpanParse_TimeSpanStandardStyles a1, ::pha::game::TimeSpanParse_TimeSpanResult* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTerminal_D", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

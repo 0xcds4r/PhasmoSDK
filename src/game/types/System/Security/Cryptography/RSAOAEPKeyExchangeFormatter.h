@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_bool_.h"
 #include "game/types/System/Security/Cryptography/AsymmetricKeyExchangeFormatter.h"
 
 namespace pha::game {
@@ -30,17 +30,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_RSA;
-struct System_Security_Cryptography_RandomNumberGenerator;
-
-struct alignas(8) System_Security_Cryptography_RSAOAEPKeyExchangeFormatter : ::pha::game::System_Security_Cryptography_AsymmetricKeyExchangeFormatter {
-    Il2CppArray<uint8_t>* ParameterValue;  // 0x10
-    ::pha::game::System_Security_Cryptography_RSA* _rsaKey;  // 0x18
-    ::pha::game::System_Nullable_bool_ _rsaOverridesEncrypt;  // 0x20
-    uint8_t _pad_0x22[0x6];
-    ::pha::game::System_Security_Cryptography_RandomNumberGenerator* RngValue;  // 0x28
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RSAOAEPKeyExchangeFormatter : ::pha::game::System_Security_Cryptography_AsymmetricKeyExchangeFormatter {
+    uint8_t ParameterValue;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    Il2CppObject* _rsaKey;  // 0x18
+    Il2CppObject* _rsaOverridesEncrypt;  // 0x20
+    Il2CppObject* RngValue;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RSAOAEPKeyExchangeFormatter");
+        return klass;
+    }
+    uint8_t get_Parameter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parameter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_Parameter(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Parameter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Parameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Rng() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Rng", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Rng(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Rng", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t CreateKeyExchange(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateKeyExchange", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t CreateKeyExchange(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateKeyExchange", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
+    bool get_OverridesEncrypt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OverridesEncrypt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RSAOAEPKeyExchangeFormatter) == 0x30, "sizeof(System_Security_Cryptography_RSAOAEPKeyExchangeFormatter)");
+static_assert(offsetof(System_Security_Cryptography_RSAOAEPKeyExchangeFormatter, ParameterValue) == 0x10, "System_Security_Cryptography_RSAOAEPKeyExchangeFormatter.ParameterValue");
+static_assert(offsetof(System_Security_Cryptography_RSAOAEPKeyExchangeFormatter, _rsaKey) == 0x18, "System_Security_Cryptography_RSAOAEPKeyExchangeFormatter._rsaKey");
+static_assert(offsetof(System_Security_Cryptography_RSAOAEPKeyExchangeFormatter, _rsaOverridesEncrypt) == 0x20, "System_Security_Cryptography_RSAOAEPKeyExchangeFormatter._rsaOverridesEncrypt");
+static_assert(offsetof(System_Security_Cryptography_RSAOAEPKeyExchangeFormatter, RngValue) == 0x28, "System_Security_Cryptography_RSAOAEPKeyExchangeFormatter.RngValue");
 
 }  // namespace pha::game

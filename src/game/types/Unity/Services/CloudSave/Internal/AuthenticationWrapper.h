@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Authentication_Internal_IAccessToken;
-struct Unity_Services_Authentication_Internal_IPlayerId;
-
-struct alignas(8) Unity_Services_CloudSave_Internal_AuthenticationWrapper : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Authentication_Internal_IPlayerId* m_PlayerId;  // 0x10
-    ::pha::game::Unity_Services_Authentication_Internal_IAccessToken* m_AccessToken;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_AuthenticationWrapper : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_PlayerId;  // 0x10
+    Il2CppObject* m_AccessToken;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.AuthenticationWrapper");
+        return klass;
+    }
+    Il2CppString* GetAccessToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAccessToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetPlayerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_AuthenticationWrapper) == 0x20, "sizeof(Unity_Services_CloudSave_Internal_AuthenticationWrapper)");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_AuthenticationWrapper, m_PlayerId) == 0x10, "Unity_Services_CloudSave_Internal_AuthenticationWrapper.m_PlayerId");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_AuthenticationWrapper, m_AccessToken) == 0x18, "Unity_Services_CloudSave_Internal_AuthenticationWrapper.m_AccessToken");
 
 }  // namespace pha::game

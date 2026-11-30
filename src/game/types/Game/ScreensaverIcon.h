@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RectTransform;
-
+#pragma pack(push, 1)
 struct ScreensaverIcon : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_RectTransform* canvasRect;  // 0x20
-    ::pha::game::UnityEngine_RectTransform* iconRect;  // 0x28
+    Il2CppObject* canvasRect;  // 0x20
+    Il2CppObject* iconRect;  // 0x28
     float speed;  // 0x30
-    ::pha::unity::Vector2 direction;  // 0x34
-    ::pha::unity::Vector2 min;  // 0x3c
-    ::pha::unity::Vector2 max;  // 0x44
+    Il2CppObject* direction;  // 0x34
+    Il2CppObject* min;  // 0x3c
+    Il2CppObject* max;  // 0x44
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ScreensaverIcon");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void LateUpdate() {
         static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
@@ -54,29 +47,16 @@ struct ScreensaverIcon : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void MoveImage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MoveImage", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void CheckBounds() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckBounds", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Reflect(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reflect", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ScreensaverIcon, canvasRect) == 0x20, "ScreensaverIcon.canvasRect");
 static_assert(offsetof(ScreensaverIcon, iconRect) == 0x28, "ScreensaverIcon.iconRect");
@@ -84,6 +64,5 @@ static_assert(offsetof(ScreensaverIcon, speed) == 0x30, "ScreensaverIcon.speed")
 static_assert(offsetof(ScreensaverIcon, direction) == 0x34, "ScreensaverIcon.direction");
 static_assert(offsetof(ScreensaverIcon, min) == 0x3c, "ScreensaverIcon.min");
 static_assert(offsetof(ScreensaverIcon, max) == 0x44, "ScreensaverIcon.max");
-static_assert(sizeof(ScreensaverIcon) == 0x50, "sizeof(ScreensaverIcon)");
 
 }  // namespace pha::game

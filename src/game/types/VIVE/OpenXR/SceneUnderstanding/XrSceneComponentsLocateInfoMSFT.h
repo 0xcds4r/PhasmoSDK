@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t next;  // 0x18
-    uint64_t baseSpace;  // 0x20
-    int64_t time;  // 0x28
-    uint32_t idCount;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    intptr_t ids;  // 0x38
+#pragma pack(push, 1)
+struct VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT {
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* next;  // 0x8
+    uint64_t baseSpace;  // 0x10
+    int64_t time;  // 0x18
+    uint32_t idCount;  // 0x20
+    uint8_t _pad_0x24[0x4];
+    Il2CppObject* ids;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrSceneComponentsLocateInfoMSFT");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT) == 0x40, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT, type) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT.type");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT, next) == 0x8, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT.next");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT, baseSpace) == 0x10, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT.baseSpace");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT, time) == 0x18, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT.time");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT, idCount) == 0x20, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT.idCount");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT, ids) == 0x28, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentsLocateInfoMSFT.ids");
 
 }  // namespace pha::game

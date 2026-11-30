@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,36 +28,75 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_CapsuleCollider;
+struct LocalColliderOffsetController;
 
+#pragma pack(push, 1)
 struct PhysicsCharacterController : ::pha::unity::MonoBehaviour {
-    ::pha::unity::RaycastHit _groundCheckHitInfo;  // 0x20
-    ::pha::unity::Vector3 _surfaceNormal;  // 0x4c
-    float _slopeAngle;  // 0x58
-    bool _isSurfaceWalkable;  // 0x5c
-    uint8_t _pad_0x5d[0x3];
-    ::pha::unity::Vector3 _inputVelocity;  // 0x60
-    bool _hasNewInput;  // 0x6c
-    uint8_t _pad_0x6d[0x3];
-    float _fallSpeed;  // 0x70
-    ::pha::unity::LayerMask _rigidBodyLayerMask;  // 0x74
-    int32_t playerLayer;  // 0x78
-    uint8_t _pad_0x7c[0x4];
-    Il2CppArray<::pha::unity::RaycastHit*>* _sweepHits;  // 0x80
-    Il2CppArray<::pha::unity::Collider*>* _overlapCapsuleColliders;  // 0x88
-    ::pha::unity::RaycastHit _penetrationHitInfo;  // 0x90
-    ::pha::unity::Vector3 _p1;  // 0xbc
-    ::pha::unity::Vector3 _p2;  // 0xc8
-    uint8_t _pad_0xd4[0x4];
-    ::pha::unity::Rigidbody* _rigidBody;  // 0xd8
-    ::pha::game::UnityEngine_CapsuleCollider* _collider;  // 0xe0
-    int32_t _maxIterationCount;  // 0xe8
-    int32_t _numPenetrationProbes;  // 0xec
-    uint8_t _pad_0xf0[0x14];
-    float minMoveDistance;  // 0x104
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* _groundCheckHitInfo() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    uint8_t _pad_0x28[0x28];
+    Il2CppObject* field_50;  // 0x50
+    uint8_t _pad_0x58[0x4];
+    float field_5c;  // 0x5c
+    bool field_60;  // 0x60
+    uint8_t _pad_0x61[0x3];
+    Il2CppObject* field_64;  // 0x64
+    uint8_t _pad_0x6c[0x4];
+    bool field_70;  // 0x70
+    uint8_t _pad_0x71[0x3];
+    float field_74;  // 0x74
+    Il2CppObject* _rigidBodyLayerMask;  // 0x78
+    int32_t playerLayer() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x7c, sizeof(value)); return value; }
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* _overlapCapsuleColliders;  // 0x90
+    Il2CppObject* _penetrationHitInfo;  // 0x98
+    uint8_t _pad_0xa0[0x24];
+    Il2CppObject* field_c4;  // 0xc4
+    uint8_t _pad_0xcc[0x4];
+    Il2CppObject* field_d0;  // 0xd0
+    uint8_t _pad_0xd8[0x4];
+    float field_dc;  // 0xdc
+    Il2CppObject* _rigidBody;  // 0xe0
+    Il2CppObject* _collider;  // 0xe8
+    float _collisionCheckPadding;  // 0xf0
+    int32_t _maxIterationCount;  // 0xf4
+    int32_t _numPenetrationProbes;  // 0xf8
+    Il2CppObject* doorCheckLayerMask;  // 0xfc
+    float field_100() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x100, sizeof(value)); return value; }
+    uint8_t _pad_0x104[0x4];
+    ::pha::game::LocalColliderOffsetController* field_108;  // 0x108
+    Il2CppObject* field_110;  // 0x110
+    uint8_t _pad_0x118[0x4];
+    bool field_11c;  // 0x11c
+    bool field_11d;  // 0x11d
+    uint8_t _pad_0x11e[0x2];
+    Il2CppObject* field_120;  // 0x120
+    uint8_t _pad_0x128[0x4];
+    Il2CppObject* field_12c;  // 0x12c
+    uint8_t _pad_0x134[0x4];
+    double field_138;  // 0x138
+    double field_140;  // 0x140
+    bool field_148;  // 0x148
+    uint8_t _pad_0x149[0x17];
+    float minMoveDistance;  // 0x160
+    uint8_t _pad_0x164[0x8];
+    Il2CppObject* field_16c;  // 0x16c
+    uint8_t _pad_0x174[0x4];
+    bool field_178;  // 0x178
+    uint8_t _pad_0x179[0x7];
+    Il2CppObject* field_180;  // 0x180
+    int32_t field_188;  // 0x188
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PhysicsCharacterController");
         return klass;
+    }
+    void set_stickToGroundDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stickToGroundDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Reset() {
         static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
@@ -65,117 +105,19 @@ struct PhysicsCharacterController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    Il2CppObject* GetCollisionFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCollisionFlags", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.Invoke<Il2CppObject*>(this);
     }
-    void FixedUpdate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Move(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Move", 1);
+    void set_groundLayers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_groundLayers", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
-    }
-    void LateUpdate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CheckIfGrounded() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfGrounded", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StickToGround() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StickToGround", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyGravity() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyGravity", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyMovementInput() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyMovementInput", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DepenetrateSkin() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DepenetrateSkin", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ComputeCapsulePenetration(Il2CppObject* a0, Il2CppObject** a1, float* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ComputeCapsulePenetration", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void ComputePointPenetration(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject** a2, float* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ComputePointPenetration", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    Il2CppObject* ClosestPointOnComplexCollider(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ClosestPointOnComplexCollider", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
-    static Il2CppObject* GetRigidBodyLayerMask(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetRigidBodyLayerMask", 1);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<Il2CppObject*>(a0);
-    }
-    bool ShouldCollide(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ShouldCollide", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    static bool IsPrimitiveCollider(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsPrimitiveCollider", 1);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<bool>(a0);
-    }
-    Il2CppObject* GetClosestValidHit(Il2CppObject* a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetClosestValidHit", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
     }
     void OnPlayerStateChanged() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerStateChanged", 0);
@@ -184,152 +126,12 @@ struct PhysicsCharacterController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void CalculateCapsuleParameters() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CalculateCapsuleParameters", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    float get_slopeLimit() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_slopeLimit", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_slopeLimit(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_slopeLimit", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    Il2CppObject* get_groundLayers() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_groundLayers", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void set_groundLayers(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_groundLayers", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    float get_skinWidth() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_skinWidth", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_skinWidth(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_skinWidth", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    float get_groundCheckDistance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_groundCheckDistance", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_groundCheckDistance(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_groundCheckDistance", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    float get_stickToGroundDistance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_stickToGroundDistance", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_stickToGroundDistance(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_stickToGroundDistance", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    float get_gravityMultiplier() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_gravityMultiplier", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_gravityMultiplier(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_gravityMultiplier", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    bool get_canBlockDoors() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_canBlockDoors", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    Il2CppObject* get_velocity() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_velocity", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    bool get_isGrounded() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_isGrounded", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    Il2CppObject* get_Rigidbody() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_Rigidbody", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    Il2CppObject* get_center() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_center", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void set_center(Il2CppObject* value) {
+    void set_center(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_center", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
-    }
-    float get_radius() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_radius", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_radius(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_radius", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
     float get_height() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_height", 0);
@@ -338,26 +140,159 @@ struct PhysicsCharacterController : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<float>(this);
     }
-    void set_height(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_height", 1);
+    void set_slopeLimit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_slopeLimit", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
-    Il2CppObject* get_position() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+    float get_slopeLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_slopeLimit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_groundLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_groundLayers", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void set_position(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+    void SetPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPosition", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
+    }
+    bool GetIsGrounded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIsGrounded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void AddIgnoreCollider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddIgnoreCollider", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_velocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_velocity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_gravityMultiplier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_gravityMultiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Move(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Move", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_groundCheckDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_groundCheckDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ClosestPointOnComplexCollider(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClosestPointOnComplexCollider", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_skinWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_skinWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_gravityMultiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gravityMultiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_radius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_radius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_radius(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_radius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_canBlockDoors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canBlockDoors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isGrounded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isGrounded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_height(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_height", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Rigidbody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Rigidbody", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
     }
     Il2CppObject* get_CapsuleCollider() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_CapsuleCollider", 0);
@@ -366,27 +301,79 @@ struct PhysicsCharacterController : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
+    float get_skinWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_skinWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_stickToGroundDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stickToGroundDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* GetInterpolatedPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInterpolatedPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_groundCheckDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_groundCheckDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_center() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_center", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x18c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(PhysicsCharacterController, _groundCheckHitInfo) == 0x20, "PhysicsCharacterController._groundCheckHitInfo");
-static_assert(offsetof(PhysicsCharacterController, _surfaceNormal) == 0x4c, "PhysicsCharacterController._surfaceNormal");
-static_assert(offsetof(PhysicsCharacterController, _slopeAngle) == 0x58, "PhysicsCharacterController._slopeAngle");
-static_assert(offsetof(PhysicsCharacterController, _isSurfaceWalkable) == 0x5c, "PhysicsCharacterController._isSurfaceWalkable");
-static_assert(offsetof(PhysicsCharacterController, _inputVelocity) == 0x60, "PhysicsCharacterController._inputVelocity");
-static_assert(offsetof(PhysicsCharacterController, _hasNewInput) == 0x6c, "PhysicsCharacterController._hasNewInput");
-static_assert(offsetof(PhysicsCharacterController, _fallSpeed) == 0x70, "PhysicsCharacterController._fallSpeed");
-static_assert(offsetof(PhysicsCharacterController, _rigidBodyLayerMask) == 0x74, "PhysicsCharacterController._rigidBodyLayerMask");
-static_assert(offsetof(PhysicsCharacterController, playerLayer) == 0x78, "PhysicsCharacterController.playerLayer");
-static_assert(offsetof(PhysicsCharacterController, _sweepHits) == 0x80, "PhysicsCharacterController._sweepHits");
-static_assert(offsetof(PhysicsCharacterController, _overlapCapsuleColliders) == 0x88, "PhysicsCharacterController._overlapCapsuleColliders");
-static_assert(offsetof(PhysicsCharacterController, _penetrationHitInfo) == 0x90, "PhysicsCharacterController._penetrationHitInfo");
-static_assert(offsetof(PhysicsCharacterController, _p1) == 0xbc, "PhysicsCharacterController._p1");
-static_assert(offsetof(PhysicsCharacterController, _p2) == 0xc8, "PhysicsCharacterController._p2");
-static_assert(offsetof(PhysicsCharacterController, _rigidBody) == 0xd8, "PhysicsCharacterController._rigidBody");
-static_assert(offsetof(PhysicsCharacterController, _collider) == 0xe0, "PhysicsCharacterController._collider");
-static_assert(offsetof(PhysicsCharacterController, _maxIterationCount) == 0xe8, "PhysicsCharacterController._maxIterationCount");
-static_assert(offsetof(PhysicsCharacterController, _numPenetrationProbes) == 0xec, "PhysicsCharacterController._numPenetrationProbes");
-static_assert(offsetof(PhysicsCharacterController, minMoveDistance) == 0x104, "PhysicsCharacterController.minMoveDistance");
-static_assert(sizeof(PhysicsCharacterController) == 0x108, "sizeof(PhysicsCharacterController)");
+static_assert(offsetof(PhysicsCharacterController, field_20) == 0x20, "PhysicsCharacterController.field_20");
+static_assert(offsetof(PhysicsCharacterController, field_50) == 0x50, "PhysicsCharacterController.field_50");
+static_assert(offsetof(PhysicsCharacterController, field_5c) == 0x5c, "PhysicsCharacterController.field_5c");
+static_assert(offsetof(PhysicsCharacterController, field_60) == 0x60, "PhysicsCharacterController.field_60");
+static_assert(offsetof(PhysicsCharacterController, field_64) == 0x64, "PhysicsCharacterController.field_64");
+static_assert(offsetof(PhysicsCharacterController, field_70) == 0x70, "PhysicsCharacterController.field_70");
+static_assert(offsetof(PhysicsCharacterController, field_74) == 0x74, "PhysicsCharacterController.field_74");
+static_assert(offsetof(PhysicsCharacterController, _rigidBodyLayerMask) == 0x78, "PhysicsCharacterController._rigidBodyLayerMask");
+static_assert(offsetof(PhysicsCharacterController, field_80) == 0x80, "PhysicsCharacterController.field_80");
+static_assert(offsetof(PhysicsCharacterController, field_88) == 0x88, "PhysicsCharacterController.field_88");
+static_assert(offsetof(PhysicsCharacterController, _overlapCapsuleColliders) == 0x90, "PhysicsCharacterController._overlapCapsuleColliders");
+static_assert(offsetof(PhysicsCharacterController, _penetrationHitInfo) == 0x98, "PhysicsCharacterController._penetrationHitInfo");
+static_assert(offsetof(PhysicsCharacterController, field_c4) == 0xc4, "PhysicsCharacterController.field_c4");
+static_assert(offsetof(PhysicsCharacterController, field_d0) == 0xd0, "PhysicsCharacterController.field_d0");
+static_assert(offsetof(PhysicsCharacterController, field_dc) == 0xdc, "PhysicsCharacterController.field_dc");
+static_assert(offsetof(PhysicsCharacterController, _rigidBody) == 0xe0, "PhysicsCharacterController._rigidBody");
+static_assert(offsetof(PhysicsCharacterController, _collider) == 0xe8, "PhysicsCharacterController._collider");
+static_assert(offsetof(PhysicsCharacterController, _collisionCheckPadding) == 0xf0, "PhysicsCharacterController._collisionCheckPadding");
+static_assert(offsetof(PhysicsCharacterController, _maxIterationCount) == 0xf4, "PhysicsCharacterController._maxIterationCount");
+static_assert(offsetof(PhysicsCharacterController, _numPenetrationProbes) == 0xf8, "PhysicsCharacterController._numPenetrationProbes");
+static_assert(offsetof(PhysicsCharacterController, doorCheckLayerMask) == 0xfc, "PhysicsCharacterController.doorCheckLayerMask");
+static_assert(offsetof(PhysicsCharacterController, field_108) == 0x108, "PhysicsCharacterController.field_108");
+static_assert(offsetof(PhysicsCharacterController, field_110) == 0x110, "PhysicsCharacterController.field_110");
+static_assert(offsetof(PhysicsCharacterController, field_11c) == 0x11c, "PhysicsCharacterController.field_11c");
+static_assert(offsetof(PhysicsCharacterController, field_11d) == 0x11d, "PhysicsCharacterController.field_11d");
+static_assert(offsetof(PhysicsCharacterController, field_120) == 0x120, "PhysicsCharacterController.field_120");
+static_assert(offsetof(PhysicsCharacterController, field_12c) == 0x12c, "PhysicsCharacterController.field_12c");
+static_assert(offsetof(PhysicsCharacterController, field_138) == 0x138, "PhysicsCharacterController.field_138");
+static_assert(offsetof(PhysicsCharacterController, field_140) == 0x140, "PhysicsCharacterController.field_140");
+static_assert(offsetof(PhysicsCharacterController, field_148) == 0x148, "PhysicsCharacterController.field_148");
+static_assert(offsetof(PhysicsCharacterController, minMoveDistance) == 0x160, "PhysicsCharacterController.minMoveDistance");
+static_assert(offsetof(PhysicsCharacterController, field_16c) == 0x16c, "PhysicsCharacterController.field_16c");
+static_assert(offsetof(PhysicsCharacterController, field_178) == 0x178, "PhysicsCharacterController.field_178");
+static_assert(offsetof(PhysicsCharacterController, field_180) == 0x180, "PhysicsCharacterController.field_180");
+static_assert(offsetof(PhysicsCharacterController, field_188) == 0x188, "PhysicsCharacterController.field_188");
 
 }  // namespace pha::game

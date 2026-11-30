@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Recognissimo/SpeechProcessor/LifecycleEvents.h"
-#include "game/types/Recognissimo/SpeechProcessor/Settings.h"
+#include "game/types/SpeechProcessor/LifecycleEvents.h"
+#include "game/types/SpeechProcessor/Settings.h"
 
 namespace pha::game {
 
@@ -30,20 +31,145 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Recognissimo_Core_Algorithm;
-struct Recognissimo_Core_Context;
-struct UnityEngine_Coroutine;
-
-struct alignas(8) Recognissimo_SpeechProcessor : ::pha::unity::MonoBehaviour {
-    ::pha::game::Recognissimo_SpeechProcessor_Settings generalSettings;  // 0x20
-    ::pha::game::Recognissimo_SpeechProcessor_LifecycleEvents lifecycleEvents;  // 0x38
-    ::pha::game::Recognissimo_Core_Algorithm* _algorithm;  // 0x58
-    ::pha::game::Recognissimo_Core_Context* _context;  // 0x60
-    ::pha::game::UnityEngine_Coroutine* _initializationCoroutine;  // 0x68
-    int32_t _State_k__BackingField;  // 0x70
-    uint8_t _tail_0x74[0x4];
+#pragma pack(push, 1)
+struct Recognissimo_SpeechProcessor : ::pha::unity::MonoBehaviour {
+    ::pha::game::SpeechProcessor_Settings generalSettings;  // 0x20
+    ::pha::game::SpeechProcessor_LifecycleEvents lifecycleEvents;  // 0x38
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.SpeechProcessor");
+        return klass;
+    }
+    ::pha::game::u__d29__d28__d29__d33__d25__d37__d30__d24__d1d_ get_State() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_State", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d29__d28__d29__d33__d25__d37__d30__d24__d1d_>(this);
+    }
+    Il2CppObject* get_LanguageModelProvider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LanguageModelProvider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LanguageModelProvider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LanguageModelProvider", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SpeechSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SpeechSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SpeechSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SpeechSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AutoStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AutoStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AutoStart(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AutoStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Started() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Started", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Finished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Finished", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_InitializationFailed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InitializationFailed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RuntimeFailed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RuntimeFailed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartProcessing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartProcessing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopProcessing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopProcessing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_SpeechProcessor) == 0x78, "sizeof(Recognissimo_SpeechProcessor)");
+static_assert(offsetof(Recognissimo_SpeechProcessor, generalSettings) == 0x20, "Recognissimo_SpeechProcessor.generalSettings");
+static_assert(offsetof(Recognissimo_SpeechProcessor, lifecycleEvents) == 0x38, "Recognissimo_SpeechProcessor.lifecycleEvents");
+static_assert(offsetof(Recognissimo_SpeechProcessor, field_58) == 0x58, "Recognissimo_SpeechProcessor.field_58");
+static_assert(offsetof(Recognissimo_SpeechProcessor, field_60) == 0x60, "Recognissimo_SpeechProcessor.field_60");
+static_assert(offsetof(Recognissimo_SpeechProcessor, field_68) == 0x68, "Recognissimo_SpeechProcessor.field_68");
+static_assert(offsetof(Recognissimo_SpeechProcessor, field_70) == 0x70, "Recognissimo_SpeechProcessor.field_70");
 
 }  // namespace pha::game

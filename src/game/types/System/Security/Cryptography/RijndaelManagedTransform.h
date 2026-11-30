@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,205 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_RijndaelManagedTransform : ::pha::il2cpp::Il2CppObject {
-    int32_t m_cipherMode;  // 0x10
-    int32_t m_paddingValue;  // 0x14
-    int32_t m_transformMode;  // 0x18
-    int32_t m_blockSizeBits;  // 0x1c
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RijndaelManagedTransform : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_cipherMode;  // 0x10
+    Il2CppObject* m_paddingValue() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    Il2CppObject* m_transformMode;  // 0x18
+    int32_t m_blockSizeBits() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
     int32_t m_blockSizeBytes;  // 0x20
     int32_t m_inputBlockSize;  // 0x24
     int32_t m_outputBlockSize;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<int32_t>* m_encryptKeyExpansion;  // 0x30
-    Il2CppArray<int32_t>* m_decryptKeyExpansion;  // 0x38
+    int32_t m_encryptKeyExpansion;  // 0x30
+    uint8_t _pad_0x34[0x4];
+    int32_t m_decryptKeyExpansion;  // 0x38
+    uint8_t _pad_0x3c[0x4];
     int32_t m_Nr;  // 0x40
     int32_t m_Nb;  // 0x44
     int32_t m_Nk;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    Il2CppArray<int32_t>* m_encryptindex;  // 0x50
-    Il2CppArray<int32_t>* m_decryptindex;  // 0x58
-    Il2CppArray<int32_t>* m_IV;  // 0x60
-    Il2CppArray<int32_t>* m_lastBlockBuffer;  // 0x68
-    Il2CppArray<uint8_t>* m_depadBuffer;  // 0x70
-    Il2CppArray<uint8_t>* m_shiftRegister;  // 0x78
+    int32_t m_encryptindex;  // 0x50
+    uint8_t _pad_0x54[0x4];
+    int32_t m_decryptindex;  // 0x58
+    uint8_t _pad_0x5c[0x4];
+    int32_t m_IV;  // 0x60
+    uint8_t _pad_0x64[0x4];
+    int32_t m_lastBlockBuffer;  // 0x68
+    uint8_t _pad_0x6c[0x4];
+    uint8_t m_depadBuffer;  // 0x70
+    uint8_t _pad_0x71[0x7];
+    uint8_t m_shiftRegister;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RijndaelManagedTransform");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_BlockSizeValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BlockSizeValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_InputBlockSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InputBlockSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_OutputBlockSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OutputBlockSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_CanTransformMultipleBlocks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanTransformMultipleBlocks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanReuseTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanReuseTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t TransformBlock(uint8_t a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransformBlock", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    uint8_t TransformFinalBlock(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransformFinalBlock", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t EncryptData(uint8_t a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4, Il2CppObject* a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EncryptData", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    int32_t DecryptData(uint8_t a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4, Il2CppObject* a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecryptData", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void Enc(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enc", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Dec(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dec", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void GenerateKeyExpansion(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateKeyExpansion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t rot1(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("rot1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t rot2(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("rot2", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t rot3(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("rot3", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t SubWord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubWord", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t MulX(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MulX", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    uint8_t _tail_0x79[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RijndaelManagedTransform) == 0x80, "sizeof(System_Security_Cryptography_RijndaelManagedTransform)");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_cipherMode) == 0x10, "System_Security_Cryptography_RijndaelManagedTransform.m_cipherMode");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_transformMode) == 0x18, "System_Security_Cryptography_RijndaelManagedTransform.m_transformMode");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_blockSizeBytes) == 0x20, "System_Security_Cryptography_RijndaelManagedTransform.m_blockSizeBytes");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_inputBlockSize) == 0x24, "System_Security_Cryptography_RijndaelManagedTransform.m_inputBlockSize");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_outputBlockSize) == 0x28, "System_Security_Cryptography_RijndaelManagedTransform.m_outputBlockSize");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_encryptKeyExpansion) == 0x30, "System_Security_Cryptography_RijndaelManagedTransform.m_encryptKeyExpansion");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_decryptKeyExpansion) == 0x38, "System_Security_Cryptography_RijndaelManagedTransform.m_decryptKeyExpansion");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_Nr) == 0x40, "System_Security_Cryptography_RijndaelManagedTransform.m_Nr");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_Nb) == 0x44, "System_Security_Cryptography_RijndaelManagedTransform.m_Nb");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_Nk) == 0x48, "System_Security_Cryptography_RijndaelManagedTransform.m_Nk");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_encryptindex) == 0x50, "System_Security_Cryptography_RijndaelManagedTransform.m_encryptindex");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_decryptindex) == 0x58, "System_Security_Cryptography_RijndaelManagedTransform.m_decryptindex");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_IV) == 0x60, "System_Security_Cryptography_RijndaelManagedTransform.m_IV");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_lastBlockBuffer) == 0x68, "System_Security_Cryptography_RijndaelManagedTransform.m_lastBlockBuffer");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_depadBuffer) == 0x70, "System_Security_Cryptography_RijndaelManagedTransform.m_depadBuffer");
+static_assert(offsetof(System_Security_Cryptography_RijndaelManagedTransform, m_shiftRegister) == 0x78, "System_Security_Cryptography_RijndaelManagedTransform.m_shiftRegister");
 
 }  // namespace pha::game

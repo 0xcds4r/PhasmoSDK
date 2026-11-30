@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_RegionHandler;
-struct System_Action_RegionHandler_;
-
-struct alignas(8) Photon_Realtime_MonoBehaviourEmpty : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Action_RegionHandler_* onCompleteCall;  // 0x20
-    ::pha::game::Photon_Realtime_RegionHandler* obj;  // 0x28
+#pragma pack(push, 1)
+struct Photon_Realtime_MonoBehaviourEmpty : ::pha::unity::MonoBehaviour {
+    Il2CppObject* onCompleteCall;  // 0x20
+    Il2CppObject* obj;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.MonoBehaviourEmpty");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void SelfDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelfDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CompleteOnMainThread(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteOnMainThread", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_MonoBehaviourEmpty) == 0x30, "sizeof(Photon_Realtime_MonoBehaviourEmpty)");
+static_assert(offsetof(Photon_Realtime_MonoBehaviourEmpty, onCompleteCall) == 0x20, "Photon_Realtime_MonoBehaviourEmpty.onCompleteCall");
+static_assert(offsetof(Photon_Realtime_MonoBehaviourEmpty, obj) == 0x28, "Photon_Realtime_MonoBehaviourEmpty.obj");
 
 }  // namespace pha::game

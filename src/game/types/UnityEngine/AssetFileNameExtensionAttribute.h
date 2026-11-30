@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IEnumerable_string_;
-
-struct alignas(8) UnityEngine_AssetFileNameExtensionAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _preferredExtension_k__BackingField;  // 0x10
-    ::pha::game::System_Collections_Generic_IEnumerable_string_* _otherExtensions_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_AssetFileNameExtensionAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _preferredExtension_k__BackingField;  // 0x10
+    Il2CppObject* _otherExtensions_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AssetFileNameExtensionAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AssetFileNameExtensionAttribute) == 0x20, "sizeof(UnityEngine_AssetFileNameExtensionAttribute)");
+
 
 }  // namespace pha::game

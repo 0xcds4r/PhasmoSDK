@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/XR/CoreUtils/ScriptableSettings_XRDeviceSimulatorSettings_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,87 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulatorSettings : ::pha::game::Unity_XR_CoreUtils_ScriptableSettings_XRDeviceSimulatorSettings_ {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulatorSettings : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
     bool m_AutomaticallyInstantiateSimulatorPrefab;  // 0x18
     bool m_AutomaticallyInstantiateInEditorOnly;  // 0x19
-    uint8_t _pad_0x1a[0x6];
-    ::pha::unity::GameObject* m_SimulatorPrefab;  // 0x20
+    bool m_UseClassic;  // 0x1a
+    uint8_t _pad_0x1b[0x5];
+    Il2CppObject* m_SimulatorPrefab;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation.XRDeviceSimulatorSettings");
+        return klass;
+    }
+    static Il2CppObject* GetInstanceOrLoadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstanceOrLoadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_automaticallyInstantiateSimulatorPrefab() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_automaticallyInstantiateSimulatorPrefab", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_automaticallyInstantiateSimulatorPrefab(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_automaticallyInstantiateSimulatorPrefab", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_automaticallyInstantiateInEditorOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_automaticallyInstantiateInEditorOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_automaticallyInstantiateInEditorOnly(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_automaticallyInstantiateInEditorOnly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useClassic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useClassic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useClassic(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useClassic", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_simulatorPrefab() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_simulatorPrefab", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_simulatorPrefab(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_simulatorPrefab", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulatorSettings) == 0x28, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulatorSettings)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulatorSettings, m_AutomaticallyInstantiateSimulatorPrefab) == 0x18, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulatorSettings.m_AutomaticallyInstantiateSimulatorPrefab");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulatorSettings, m_AutomaticallyInstantiateInEditorOnly) == 0x19, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulatorSettings.m_AutomaticallyInstantiateInEditorOnly");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulatorSettings, m_UseClassic) == 0x1a, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulatorSettings.m_UseClassic");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulatorSettings, m_SimulatorPrefab) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRDeviceSimulatorSettings.m_SimulatorPrefab");
 
 }  // namespace pha::game

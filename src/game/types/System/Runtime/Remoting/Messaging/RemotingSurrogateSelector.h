@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Serialization_ISurrogateSelector;
-
-struct alignas(8) System_Runtime_Remoting_Messaging_RemotingSurrogateSelector : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_Serialization_ISurrogateSelector* _next;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_RemotingSurrogateSelector : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _next;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.RemotingSurrogateSelector");
+        return klass;
+    }
+    Il2CppObject* GetSurrogate(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSurrogate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_RemotingSurrogateSelector) == 0x18, "sizeof(System_Runtime_Remoting_Messaging_RemotingSurrogateSelector)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_RemotingSurrogateSelector, _next) == 0x10, "System_Runtime_Remoting_Messaging_RemotingSurrogateSelector._next");
 
 }  // namespace pha::game

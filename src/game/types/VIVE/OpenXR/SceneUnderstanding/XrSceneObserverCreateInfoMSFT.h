@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_SceneUnderstanding_XrSceneObserverCreateInfoMSFT : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t next;  // 0x18
+#pragma pack(push, 1)
+struct VIVE_OpenXR_SceneUnderstanding_XrSceneObserverCreateInfoMSFT {
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* next;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrSceneObserverCreateInfoMSFT");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneObserverCreateInfoMSFT) == 0x20, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneObserverCreateInfoMSFT)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneObserverCreateInfoMSFT, type) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrSceneObserverCreateInfoMSFT.type");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneObserverCreateInfoMSFT, next) == 0x8, "VIVE_OpenXR_SceneUnderstanding_XrSceneObserverCreateInfoMSFT.next");
 
 }  // namespace pha::game

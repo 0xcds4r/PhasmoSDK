@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/FilteringSettings.h"
-#include "game/types/UnityEngine/Rendering/RenderStateBlock.h"
 #include "game/types/UnityEngine/Rendering/Universal/ScriptableRenderPass.h"
 
 namespace pha::game {
@@ -31,20 +30,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_ProfilingSampler;
-struct UnityEngine_Rendering_Universal_Internal_DeferredLights;
-struct UnityEngine_Rendering_Universal_Internal_GBufferPass_PassData;
+struct GBufferPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_Internal_GBufferPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_ProfilingSampler;  // 0xe0
-    ::pha::game::UnityEngine_Rendering_Universal_Internal_DeferredLights* m_DeferredLights;  // 0xe8
-    ::pha::game::UnityEngine_Rendering_FilteringSettings m_FilteringSettings;  // 0xf0
-    uint8_t _pad_0x10c[0x4];
-    ::pha::game::UnityEngine_Rendering_RenderStateBlock m_RenderStateBlock;  // 0x110
-    uint8_t _pad_0x184[0x4];
-    ::pha::game::UnityEngine_Rendering_Universal_Internal_GBufferPass_PassData* m_PassData;  // 0x188
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Internal_GBufferPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_DeferredLights;  // 0xb8
+    Il2CppObject* m_FilteringSettings;  // 0xc0
+    uint8_t _pad_0xc8[0x18];
+    Il2CppObject* m_RenderStateBlock;  // 0xe0
+    uint8_t _pad_0xe8[0x68];
+    ::pha::game::GBufferPass_PassData* m_PassData;  // 0x150
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Internal.GBufferPass");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Configure(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Configure", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void ExecutePass(Il2CppObject* a0, ::pha::game::GBufferPass_PassData* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    void InitRendererLists(::pha::game::GBufferPass_PassData* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitRendererLists", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Internal_GBufferPass) == 0x190, "sizeof(UnityEngine_Rendering_Universal_Internal_GBufferPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_GBufferPass, m_DeferredLights) == 0xb8, "UnityEngine_Rendering_Universal_Internal_GBufferPass.m_DeferredLights");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_GBufferPass, m_FilteringSettings) == 0xc0, "UnityEngine_Rendering_Universal_Internal_GBufferPass.m_FilteringSettings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_GBufferPass, m_RenderStateBlock) == 0xe0, "UnityEngine_Rendering_Universal_Internal_GBufferPass.m_RenderStateBlock");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_GBufferPass, m_PassData) == 0x150, "UnityEngine_Rendering_Universal_Internal_GBufferPass.m_PassData");
 
 }  // namespace pha::game

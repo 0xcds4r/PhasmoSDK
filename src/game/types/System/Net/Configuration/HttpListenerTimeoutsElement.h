@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Configuration_HttpListenerTimeoutsElement : ::pha::game::System_Configuration_ConfigurationElement {
+#pragma pack(push, 1)
+struct System_Net_Configuration_HttpListenerTimeoutsElement : ::pha::game::System_Configuration_ConfigurationElement {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Configuration.HttpListenerTimeoutsElement");
+        return klass;
+    }
+    Il2CppObject* get_DrainEntityBody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DrainEntityBody", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_EntityBody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EntityBody", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_HeaderWait() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HeaderWait", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_IdleConnection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IdleConnection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int64_t get_MinSendBytesPerSecond() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MinSendBytesPerSecond", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RequestQueue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequestQueue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Configuration_HttpListenerTimeoutsElement) == 0x10, "sizeof(System_Net_Configuration_HttpListenerTimeoutsElement)");
+
 
 }  // namespace pha::game

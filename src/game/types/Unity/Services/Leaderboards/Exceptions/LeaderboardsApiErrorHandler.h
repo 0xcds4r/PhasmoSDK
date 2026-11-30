@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Leaderboards_Exceptions_LeaderboardsRateLimitedException;
-struct Unity_Services_Leaderboards_IRateLimiter;
-
-struct alignas(8) Unity_Services_Leaderboards_Exceptions_LeaderboardsApiErrorHandler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Leaderboards_IRateLimiter* _rateLimiter;  // 0x10
-    ::pha::game::Unity_Services_Leaderboards_Exceptions_LeaderboardsRateLimitedException* _exception;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_Exceptions_LeaderboardsApiErrorHandler : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _rateLimiter;  // 0x10
+    Il2CppObject* _exception;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.Exceptions.LeaderboardsApiErrorHandler");
+        return klass;
+    }
+    bool get_IsRateLimited() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRateLimited", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* CreateRateLimitException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRateLimitException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* HandleHttpException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleHttpException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* HandleException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* HandleDeserializationException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleDeserializationException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* HandleBasicResponseException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleBasicResponseException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* HandleValidationResponseException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleValidationResponseException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* GetReason(int64_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReason", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppString* GetGenericMessage(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_Exceptions_LeaderboardsApiErrorHandler) == 0x20, "sizeof(Unity_Services_Leaderboards_Exceptions_LeaderboardsApiErrorHandler)");
+static_assert(offsetof(Unity_Services_Leaderboards_Exceptions_LeaderboardsApiErrorHandler, _rateLimiter) == 0x10, "Unity_Services_Leaderboards_Exceptions_LeaderboardsApiErrorHandler._rateLimiter");
+static_assert(offsetof(Unity_Services_Leaderboards_Exceptions_LeaderboardsApiErrorHandler, _exception) == 0x18, "Unity_Services_Leaderboards_Exceptions_LeaderboardsApiErrorHandler._exception");
 
 }  // namespace pha::game

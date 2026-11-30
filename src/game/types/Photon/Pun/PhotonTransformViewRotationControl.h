@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_PhotonTransformViewRotationModel;
-
-struct alignas(8) Photon_Pun_PhotonTransformViewRotationControl : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Photon_Pun_PhotonTransformViewRotationModel* m_Model;  // 0x10
-    ::pha::unity::Quaternion m_NetworkRotation;  // 0x18
+#pragma pack(push, 1)
+struct Photon_Pun_PhotonTransformViewRotationControl : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Model;  // 0x10
+    Il2CppObject* m_NetworkRotation;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.PhotonTransformViewRotationControl");
+        return klass;
+    }
+    Il2CppObject* GetNetworkRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNetworkRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnPhotonSerializeView(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPhotonSerializeView", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_PhotonTransformViewRotationControl) == 0x28, "sizeof(Photon_Pun_PhotonTransformViewRotationControl)");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewRotationControl, m_Model) == 0x10, "Photon_Pun_PhotonTransformViewRotationControl.m_Model");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewRotationControl, m_NetworkRotation) == 0x18, "Photon_Pun_PhotonTransformViewRotationControl.m_NetworkRotation");
 
 }  // namespace pha::game

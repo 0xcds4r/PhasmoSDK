@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/Equipment/u__d30__d21__d3a__d27__d33__d37__d27__d2e__d23_.h"
 #include "game/types/Game/Prop.h"
 
 namespace pha::game {
@@ -29,212 +31,144 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
 struct LevelController;
 struct Noise;
+struct PCPlayer;
+struct PhotonObjectInteract;
+struct Player;
 struct StoreItem;
 struct TierSocket;
 struct Tripod;
-struct UnityEngine_AudioClip;
+struct VRGrabbable;
+struct VRSocket;
 
+#pragma pack(push, 1)
 struct Equipment : ::pha::game::Prop {
-    ::pha::game::StoreItem* storeItem;  // 0x50
-    bool isPlaceable;  // 0x58
-    bool isVRPlaceable;  // 0x59
-    bool isPlaced;  // 0x5a
-    bool kinematicOnPlace;  // 0x5b
-    ::pha::unity::Vector3 placementAxis;  // 0x5c
-    ::pha::unity::Vector3 vrPlacementAxis;  // 0x68
-    ::pha::unity::LayerMask placeableMask;  // 0x74
-    float interactDistance;  // 0x78
-    float placementDistance;  // 0x7c
-    bool opensWhenPlaced;  // 0x80
-    uint8_t _pad_0x81[0x7];
-    ::pha::unity::Transform* helperObject;  // 0x88
-    ::pha::unity::Transform* openHelper;  // 0x90
-    ::pha::unity::Transform* closedHelper;  // 0x98
-    Il2CppArray<::pha::unity::Renderer*>* helperObjectRends;  // 0xa0
-    ::pha::unity::Vector3 helperOffsetRot;  // 0xa8
-    ::pha::unity::Vector3 manualRotationOffset;  // 0xb4
-    bool isElectronic;  // 0xc0
-    bool isHeadMounted;  // 0xc1
-    bool canPlaceOnTripods;  // 0xc2
-    bool canRotate;  // 0xc3
-    uint8_t _pad_0xc4[0x4];
-    ::pha::game::Tripod* attachedTripod;  // 0xc8
-    bool socketPlacing;  // 0xd0
-    bool vrSocketPlacing;  // 0xd1
-    bool hasOnOffSounds;  // 0xd2
-    uint8_t _pad_0xd3[0x5];
-    ::pha::game::Noise* noise;  // 0xd8
-    ::pha::game::UnityEngine_AudioClip* onSound;  // 0xe0
-    ::pha::game::UnityEngine_AudioClip* offSound;  // 0xe8
-    ::pha::unity::AudioSource* disturbanceSource;  // 0xf0
-    bool isConsumable;  // 0xf8
-    bool isOn;  // 0xf9
-    bool isBeingUsed;  // 0xfa
-    bool isPlacing;  // 0xfb
-    uint8_t _pad_0xfc[0x4];
-    ::pha::game::DG_Tweening_Sequence* delaySequence;  // 0x100
-    bool canUse;  // 0x108
-    uint8_t _pad_0x109[0x3];
-    float useDelay;  // 0x10c
-    ::pha::game::LevelController* levelController;  // 0x110
-    ::pha::game::TierSocket* socket;  // 0x118
-    ::pha::unity::Ray pcAim;  // 0x120
-    ::pha::unity::RaycastHit hit;  // 0x138
-    bool isNearActiveGhost;  // 0x164
-    uint8_t _pad_0x165[0x3];
-    ::pha::il2cpp::Il2CppString* ownerUnityID;  // 0x168
+    ::pha::game::StoreItem* storeItem;  // 0x180
+    bool field_188;  // 0x188
+    bool field_189;  // 0x189
+    uint8_t _pad_0x18a[0x2];
+    Il2CppObject* field_18c;  // 0x18c
+    Il2CppObject* field_190() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x190, sizeof(value)); return value; }
+    uint8_t _pad_0x194[0x8];
+    bool field_19c;  // 0x19c
+    bool field_19d;  // 0x19d
+    uint8_t _pad_0x19e[0x2];
+    Il2CppObject* field_1a0;  // 0x1a0
+    Il2CppObject* field_1a8;  // 0x1a8
+    uint8_t _pad_0x1b0[0x4];
+    Il2CppObject* field_1b4;  // 0x1b4
+    uint8_t _pad_0x1bc[0x4];
+    bool field_1c0;  // 0x1c0
+    uint8_t _pad_0x1c1[0x3];
+    Il2CppObject* field_1c4;  // 0x1c4
+    Il2CppObject* field_1c8() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c8, sizeof(value)); return value; }
+    Il2CppObject* field_1cc;  // 0x1cc
+    float field_1d0() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1d0, sizeof(value)); return value; }
+    float field_1d4;  // 0x1d4
+    bool field_1d8;  // 0x1d8
+    uint8_t _pad_0x1d9[0x7];
+    Il2CppObject* field_1e0;  // 0x1e0
+    Il2CppObject* field_1e8;  // 0x1e8
+    Il2CppObject* field_1f0;  // 0x1f0
+    Il2CppObject* helperObjectRends;  // 0x1f8
+    Il2CppObject* field_200;  // 0x200
+    uint8_t _pad_0x208[0x4];
+    Il2CppObject* field_20c;  // 0x20c
+    uint8_t _pad_0x214[0x4];
+    bool field_218;  // 0x218
+    bool field_219;  // 0x219
+    bool field_21a;  // 0x21a
+    bool field_21b;  // 0x21b
+    bool field_21c;  // 0x21c
+    uint8_t _pad_0x21d[0x3];
+    Il2CppObject* field_220;  // 0x220
+    Il2CppObject* field_228;  // 0x228
+    ::pha::game::Tripod* attachedTripod;  // 0x230
+    bool field_238;  // 0x238
+    bool field_239;  // 0x239
+    uint8_t _pad_0x23a[0x6];
+    ::pha::game::VRGrabbable* field_240;  // 0x240
+    bool field_248;  // 0x248
+    bool field_249;  // 0x249
+    bool field_24a;  // 0x24a
+    bool field_24b;  // 0x24b
+    uint8_t _pad_0x24c[0x4];
+    ::pha::game::Noise* noise;  // 0x250
+    Il2CppObject* field_258;  // 0x258
+    Il2CppObject* field_260;  // 0x260
+    Il2CppObject* disturbanceSource;  // 0x268
+    bool field_270;  // 0x270
+    uint8_t _pad_0x271[0x7];
+    Il2CppObject* field_278;  // 0x278
+    Il2CppObject* field_280;  // 0x280
+    bool field_288;  // 0x288
+    bool field_289;  // 0x289
+    bool field_28a;  // 0x28a
+    bool field_28b;  // 0x28b
+    bool field_28c;  // 0x28c
+    bool field_28d;  // 0x28d
+    bool field_28e;  // 0x28e
+    bool field_28f;  // 0x28f
+    bool field_290;  // 0x290
+    bool field_291;  // 0x291
+    bool field_292;  // 0x292
+    bool field_293;  // 0x293
+    bool field_294;  // 0x294
+    bool field_295;  // 0x295
+    bool field_296;  // 0x296
+    bool field_297;  // 0x297
+    bool field_298;  // 0x298
+    bool field_299;  // 0x299
+    bool field_29a;  // 0x29a
+    uint8_t _pad_0x29b[0x5];
+    Il2CppObject* delaySequence;  // 0x2a0
+    bool canUse;  // 0x2a8
+    uint8_t _pad_0x2a9[0x3];
+    float useDelay;  // 0x2ac
+    ::pha::game::LevelController* levelController;  // 0x2b0
+    ::pha::game::TierSocket* socket;  // 0x2b8
+    Il2CppObject* pcAim;  // 0x2c0
+    uint8_t _pad_0x2c8[0x10];
+    Il2CppObject* hit;  // 0x2d8
+    uint8_t _pad_0x2e0[0x24];
+    bool isNearActiveGhost;  // 0x304
+    uint8_t _pad_0x305[0x3];
+    Il2CppString* ownerUnityID;  // 0x308
+    bool field_310;  // 0x310
+    uint8_t _pad_0x311[0x3];
+    Il2CppObject* field_314;  // 0x314
+    uint8_t _pad_0x31c[0x14];
+    ::pha::game::Equipment_u__d30__d21__d3a__d27__d33__d37__d27__d2e__d23_ field_330;  // 0x330
+    Il2CppObject* field_338() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x338, sizeof(value)); return value; }
+    uint8_t _pad_0x348[0x8];
+    bool field_350;  // 0x350
+    uint8_t _pad_0x351[0x7];
+    Il2CppObject* field_358;  // 0x358
+    bool field_360;  // 0x360
+    bool field_361;  // 0x361
+    uint8_t _pad_0x362[0x6];
+    Il2CppObject* field_368;  // 0x368
+    Il2CppObject* field_370;  // 0x370
+    uint8_t _pad_0x378[0x4];
+    Il2CppObject* field_37c;  // 0x37c
+    uint8_t _pad_0x384[0xc];
+    Il2CppObject* field_390;  // 0x390
+    Il2CppObject* field_398;  // 0x398
+    uint8_t _pad_0x3a0[0x4];
+    Il2CppObject* field_3a4;  // 0x3a4
+    uint8_t _pad_0x3ac[0xc];
+    Il2CppObject* field_3b8;  // 0x3b8
+    Il2CppObject* field_3c0;  // 0x3c0
+    Il2CppObject* field_3c8;  // 0x3c8
+    bool field_3d0;  // 0x3d0
+    bool field_3d1;  // 0x3d1
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Equipment");
         return klass;
     }
-    static Il2CppObject* GetStatic_hitMask() {
-        return StaticClass().GetStaticField<Il2CppObject*>("hitMask");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void GrabNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool CanUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanUse", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void UseUnpress() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseUnpress", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UseUnpressNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseUnpressNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SecondaryUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUse", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SecondaryUseUnpress() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUseUnpress", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PlacingOnTripod(::pha::game::Tripod* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlacingOnTripod", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void PlaceOnTripod(::pha::game::Tripod* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("PlaceOnTripod", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PlaceOnTripodNetworked(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceOnTripodNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RemoveFromTripod() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromTripod", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PlacingInSocket(::pha::game::TierSocket* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlacingInSocket", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PlaceInSocket(::pha::game::TierSocket* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocket", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PlaceInSocketNetworked(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocketNetworked", 1);
         if (!method) {
             return;
         }
@@ -247,26 +181,26 @@ struct Equipment : ::pha::game::Prop {
         }
         method.Invoke<void>(this, a0);
     }
-    void PlacingInWorld() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlacingInWorld", 0);
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Place() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Place", 0);
+    void NetworkEndOfAnimation(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkEndOfAnimation", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
-    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 4);
+    void SetUpEquipmentForUseNetwork(::pha::game::PCPlayer* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpEquipmentForUseNetwork", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1, a2, a3);
+        method.Invoke<void>(this, a0, a1);
     }
     void GhostUse() {
         static const il2cpp::Method method = StaticClass().GetMethod("GhostUse", 0);
@@ -275,19 +209,229 @@ struct Equipment : ::pha::game::Prop {
         }
         method.Invoke<void>(this);
     }
-    void GhostUseNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GhostUseNetworked", 1);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TogglePlayerUseAnimation(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TogglePlayerUseAnimation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PlaceInSocketNetworked(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocketNetworked", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    bool IsHolding() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsHolding", 0);
+    void ConfigureEquipmentForTwoHandedItems(::pha::game::PCPlayer* a0, int32_t a1, ::pha::game::PhotonObjectInteract* a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureEquipmentForTwoHandedItems", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void PlacingInSocket(::pha::game::VRSocket* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("PlacingInSocket", {"VRSocket"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UseAnimationFunctionalityUnPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationFunctionalityUnPressed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlaceEquipmentSignpost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceEquipmentSignpost", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlaceInSocket(::pha::game::TierSocket* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocket", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UseAnimationFunctionalityPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationFunctionalityPressed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlayStartupAudio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayStartupAudio", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseUnpress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseUnpress", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SecondaryUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_IsNearActiveGhost(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsNearActiveGhost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnInventorySwitch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwitch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HoldUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoldUse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void NetworkUseAnimationFunctionalityPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkUseAnimationFunctionalityPressed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetUpUseEquipmentEnd(::pha::game::PCPlayer* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpUseEquipmentEnd", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UseAnimationNetwork(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationNetwork", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SecondaryUseUnpress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUseUnpress", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetRightChildToDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRightChildToDefault", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCollisionEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NetworkVFXAnimationEvent(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkVFXAnimationEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnInspectWatch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInspectWatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsNearActiveGhost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNearActiveGhost", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<bool>(this);
+    }
+    bool get_IsAttachedToSocket() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAttachedToSocket", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PlayOnOffAudio(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayOnOffAudio", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void ChangeMixer(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ChangeMixer", 1);
@@ -296,57 +440,22 @@ struct Equipment : ::pha::game::Prop {
         }
         method.Invoke<void>(this, a0);
     }
-    bool IsPlaceable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsPlaceable", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool IsHitPlaceable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsHitPlaceable", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    bool IsTripodPlaceable(::pha::game::Tripod** a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsTripodPlaceable", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    bool IsSocketPlaceable(::pha::game::TierSocket** a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsSocketPlaceable", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void EnableHelperObject(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnableHelperObject", 1);
+    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 6);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
     }
-    void DisableHelperObject() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisableHelperObject", 0);
+    void SetUpPlayVFXEvent(::pha::game::PCPlayer* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpPlayVFXEvent", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
     }
-    void PlayOnOffSound(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayOnOffSound", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UpdateIfNearGhost() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIfNearGhost", 0);
+    void SecondUseUseAnimationFunctionalityPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SecondUseUseAnimationFunctionalityPressed", 0);
         if (!method) {
             return;
         }
@@ -366,50 +475,279 @@ struct Equipment : ::pha::game::Prop {
         }
         method.Invoke<void>(this);
     }
+    void ToggleHelperObject(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleHelperObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetUpShutDownAudioEvent(::pha::game::PCPlayer* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpShutDownAudioEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_WasOnWhenHeld() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WasOnWhenHeld", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ToggleAlternativeUseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleAlternativeUseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseUnpressNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseUnpressNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GrabNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HoldUseUnpress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoldUseUnpress", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndOfAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndOfAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlayUseAudio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayUseAudio", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetUpEquipmentForUse(::pha::game::PCPlayer* a0, int32_t a1, Il2CppObject* a2, ::pha::game::PhotonObjectInteract* a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpEquipmentForUse", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void PlacingInSocket(::pha::game::TierSocket* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("PlacingInSocket", {"TierSocket"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GhostUseNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GhostUseNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PlayShutdownAudio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlayShutdownAudio", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetUpStartupAudioEvent(::pha::game::PCPlayer* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpStartupAudioEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PlaceOnTripodNetworked(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceOnTripodNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetUpUseAudioEvent(::pha::game::PCPlayer* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpUseAudioEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetLeftChildToDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLeftChildToDefault", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsHolding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHolding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void PlaceInSocketAttached(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocketAttached", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DisableHelperObject(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableHelperObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ToEveryone_SyncUseAnimationFunctionalityPressed_Rpc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToEveryone_SyncUseAnimationFunctionalityPressed_Rpc", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEquipAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEquipAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnHoldEquipment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoldEquipment", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void VFXAnimationEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VFXAnimationEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x3d2[0x6];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Equipment, storeItem) == 0x50, "Equipment.storeItem");
-static_assert(offsetof(Equipment, isPlaceable) == 0x58, "Equipment.isPlaceable");
-static_assert(offsetof(Equipment, isVRPlaceable) == 0x59, "Equipment.isVRPlaceable");
-static_assert(offsetof(Equipment, isPlaced) == 0x5a, "Equipment.isPlaced");
-static_assert(offsetof(Equipment, kinematicOnPlace) == 0x5b, "Equipment.kinematicOnPlace");
-static_assert(offsetof(Equipment, placementAxis) == 0x5c, "Equipment.placementAxis");
-static_assert(offsetof(Equipment, vrPlacementAxis) == 0x68, "Equipment.vrPlacementAxis");
-static_assert(offsetof(Equipment, placeableMask) == 0x74, "Equipment.placeableMask");
-static_assert(offsetof(Equipment, interactDistance) == 0x78, "Equipment.interactDistance");
-static_assert(offsetof(Equipment, placementDistance) == 0x7c, "Equipment.placementDistance");
-static_assert(offsetof(Equipment, opensWhenPlaced) == 0x80, "Equipment.opensWhenPlaced");
-static_assert(offsetof(Equipment, helperObject) == 0x88, "Equipment.helperObject");
-static_assert(offsetof(Equipment, openHelper) == 0x90, "Equipment.openHelper");
-static_assert(offsetof(Equipment, closedHelper) == 0x98, "Equipment.closedHelper");
-static_assert(offsetof(Equipment, helperObjectRends) == 0xa0, "Equipment.helperObjectRends");
-static_assert(offsetof(Equipment, helperOffsetRot) == 0xa8, "Equipment.helperOffsetRot");
-static_assert(offsetof(Equipment, manualRotationOffset) == 0xb4, "Equipment.manualRotationOffset");
-static_assert(offsetof(Equipment, isElectronic) == 0xc0, "Equipment.isElectronic");
-static_assert(offsetof(Equipment, isHeadMounted) == 0xc1, "Equipment.isHeadMounted");
-static_assert(offsetof(Equipment, canPlaceOnTripods) == 0xc2, "Equipment.canPlaceOnTripods");
-static_assert(offsetof(Equipment, canRotate) == 0xc3, "Equipment.canRotate");
-static_assert(offsetof(Equipment, attachedTripod) == 0xc8, "Equipment.attachedTripod");
-static_assert(offsetof(Equipment, socketPlacing) == 0xd0, "Equipment.socketPlacing");
-static_assert(offsetof(Equipment, vrSocketPlacing) == 0xd1, "Equipment.vrSocketPlacing");
-static_assert(offsetof(Equipment, hasOnOffSounds) == 0xd2, "Equipment.hasOnOffSounds");
-static_assert(offsetof(Equipment, noise) == 0xd8, "Equipment.noise");
-static_assert(offsetof(Equipment, onSound) == 0xe0, "Equipment.onSound");
-static_assert(offsetof(Equipment, offSound) == 0xe8, "Equipment.offSound");
-static_assert(offsetof(Equipment, disturbanceSource) == 0xf0, "Equipment.disturbanceSource");
-static_assert(offsetof(Equipment, isConsumable) == 0xf8, "Equipment.isConsumable");
-static_assert(offsetof(Equipment, isOn) == 0xf9, "Equipment.isOn");
-static_assert(offsetof(Equipment, isBeingUsed) == 0xfa, "Equipment.isBeingUsed");
-static_assert(offsetof(Equipment, isPlacing) == 0xfb, "Equipment.isPlacing");
-static_assert(offsetof(Equipment, delaySequence) == 0x100, "Equipment.delaySequence");
-static_assert(offsetof(Equipment, canUse) == 0x108, "Equipment.canUse");
-static_assert(offsetof(Equipment, useDelay) == 0x10c, "Equipment.useDelay");
-static_assert(offsetof(Equipment, levelController) == 0x110, "Equipment.levelController");
-static_assert(offsetof(Equipment, socket) == 0x118, "Equipment.socket");
-static_assert(offsetof(Equipment, pcAim) == 0x120, "Equipment.pcAim");
-static_assert(offsetof(Equipment, hit) == 0x138, "Equipment.hit");
-static_assert(offsetof(Equipment, isNearActiveGhost) == 0x164, "Equipment.isNearActiveGhost");
-static_assert(offsetof(Equipment, ownerUnityID) == 0x168, "Equipment.ownerUnityID");
-static_assert(sizeof(Equipment) == 0x170, "sizeof(Equipment)");
+static_assert(offsetof(Equipment, storeItem) == 0x180, "Equipment.storeItem");
+static_assert(offsetof(Equipment, field_188) == 0x188, "Equipment.field_188");
+static_assert(offsetof(Equipment, field_189) == 0x189, "Equipment.field_189");
+static_assert(offsetof(Equipment, field_18c) == 0x18c, "Equipment.field_18c");
+static_assert(offsetof(Equipment, field_19c) == 0x19c, "Equipment.field_19c");
+static_assert(offsetof(Equipment, field_19d) == 0x19d, "Equipment.field_19d");
+static_assert(offsetof(Equipment, field_1a0) == 0x1a0, "Equipment.field_1a0");
+static_assert(offsetof(Equipment, field_1a8) == 0x1a8, "Equipment.field_1a8");
+static_assert(offsetof(Equipment, field_1b4) == 0x1b4, "Equipment.field_1b4");
+static_assert(offsetof(Equipment, field_1c0) == 0x1c0, "Equipment.field_1c0");
+static_assert(offsetof(Equipment, field_1c4) == 0x1c4, "Equipment.field_1c4");
+static_assert(offsetof(Equipment, field_1cc) == 0x1cc, "Equipment.field_1cc");
+static_assert(offsetof(Equipment, field_1d4) == 0x1d4, "Equipment.field_1d4");
+static_assert(offsetof(Equipment, field_1d8) == 0x1d8, "Equipment.field_1d8");
+static_assert(offsetof(Equipment, field_1e0) == 0x1e0, "Equipment.field_1e0");
+static_assert(offsetof(Equipment, field_1e8) == 0x1e8, "Equipment.field_1e8");
+static_assert(offsetof(Equipment, field_1f0) == 0x1f0, "Equipment.field_1f0");
+static_assert(offsetof(Equipment, helperObjectRends) == 0x1f8, "Equipment.helperObjectRends");
+static_assert(offsetof(Equipment, field_200) == 0x200, "Equipment.field_200");
+static_assert(offsetof(Equipment, field_20c) == 0x20c, "Equipment.field_20c");
+static_assert(offsetof(Equipment, field_218) == 0x218, "Equipment.field_218");
+static_assert(offsetof(Equipment, field_219) == 0x219, "Equipment.field_219");
+static_assert(offsetof(Equipment, field_21a) == 0x21a, "Equipment.field_21a");
+static_assert(offsetof(Equipment, field_21b) == 0x21b, "Equipment.field_21b");
+static_assert(offsetof(Equipment, field_21c) == 0x21c, "Equipment.field_21c");
+static_assert(offsetof(Equipment, field_220) == 0x220, "Equipment.field_220");
+static_assert(offsetof(Equipment, field_228) == 0x228, "Equipment.field_228");
+static_assert(offsetof(Equipment, attachedTripod) == 0x230, "Equipment.attachedTripod");
+static_assert(offsetof(Equipment, field_238) == 0x238, "Equipment.field_238");
+static_assert(offsetof(Equipment, field_239) == 0x239, "Equipment.field_239");
+static_assert(offsetof(Equipment, field_240) == 0x240, "Equipment.field_240");
+static_assert(offsetof(Equipment, field_248) == 0x248, "Equipment.field_248");
+static_assert(offsetof(Equipment, field_249) == 0x249, "Equipment.field_249");
+static_assert(offsetof(Equipment, field_24a) == 0x24a, "Equipment.field_24a");
+static_assert(offsetof(Equipment, field_24b) == 0x24b, "Equipment.field_24b");
+static_assert(offsetof(Equipment, noise) == 0x250, "Equipment.noise");
+static_assert(offsetof(Equipment, field_258) == 0x258, "Equipment.field_258");
+static_assert(offsetof(Equipment, field_260) == 0x260, "Equipment.field_260");
+static_assert(offsetof(Equipment, disturbanceSource) == 0x268, "Equipment.disturbanceSource");
+static_assert(offsetof(Equipment, field_270) == 0x270, "Equipment.field_270");
+static_assert(offsetof(Equipment, field_278) == 0x278, "Equipment.field_278");
+static_assert(offsetof(Equipment, field_280) == 0x280, "Equipment.field_280");
+static_assert(offsetof(Equipment, field_288) == 0x288, "Equipment.field_288");
+static_assert(offsetof(Equipment, field_289) == 0x289, "Equipment.field_289");
+static_assert(offsetof(Equipment, field_28a) == 0x28a, "Equipment.field_28a");
+static_assert(offsetof(Equipment, field_28b) == 0x28b, "Equipment.field_28b");
+static_assert(offsetof(Equipment, field_28c) == 0x28c, "Equipment.field_28c");
+static_assert(offsetof(Equipment, field_28d) == 0x28d, "Equipment.field_28d");
+static_assert(offsetof(Equipment, field_28e) == 0x28e, "Equipment.field_28e");
+static_assert(offsetof(Equipment, field_28f) == 0x28f, "Equipment.field_28f");
+static_assert(offsetof(Equipment, field_290) == 0x290, "Equipment.field_290");
+static_assert(offsetof(Equipment, field_291) == 0x291, "Equipment.field_291");
+static_assert(offsetof(Equipment, field_292) == 0x292, "Equipment.field_292");
+static_assert(offsetof(Equipment, field_293) == 0x293, "Equipment.field_293");
+static_assert(offsetof(Equipment, field_294) == 0x294, "Equipment.field_294");
+static_assert(offsetof(Equipment, field_295) == 0x295, "Equipment.field_295");
+static_assert(offsetof(Equipment, field_296) == 0x296, "Equipment.field_296");
+static_assert(offsetof(Equipment, field_297) == 0x297, "Equipment.field_297");
+static_assert(offsetof(Equipment, field_298) == 0x298, "Equipment.field_298");
+static_assert(offsetof(Equipment, field_299) == 0x299, "Equipment.field_299");
+static_assert(offsetof(Equipment, field_29a) == 0x29a, "Equipment.field_29a");
+static_assert(offsetof(Equipment, delaySequence) == 0x2a0, "Equipment.delaySequence");
+static_assert(offsetof(Equipment, canUse) == 0x2a8, "Equipment.canUse");
+static_assert(offsetof(Equipment, useDelay) == 0x2ac, "Equipment.useDelay");
+static_assert(offsetof(Equipment, levelController) == 0x2b0, "Equipment.levelController");
+static_assert(offsetof(Equipment, socket) == 0x2b8, "Equipment.socket");
+static_assert(offsetof(Equipment, pcAim) == 0x2c0, "Equipment.pcAim");
+static_assert(offsetof(Equipment, hit) == 0x2d8, "Equipment.hit");
+static_assert(offsetof(Equipment, isNearActiveGhost) == 0x304, "Equipment.isNearActiveGhost");
+static_assert(offsetof(Equipment, ownerUnityID) == 0x308, "Equipment.ownerUnityID");
+static_assert(offsetof(Equipment, field_310) == 0x310, "Equipment.field_310");
+static_assert(offsetof(Equipment, field_314) == 0x314, "Equipment.field_314");
+static_assert(offsetof(Equipment, field_330) == 0x330, "Equipment.field_330");
+static_assert(offsetof(Equipment, field_350) == 0x350, "Equipment.field_350");
+static_assert(offsetof(Equipment, field_358) == 0x358, "Equipment.field_358");
+static_assert(offsetof(Equipment, field_360) == 0x360, "Equipment.field_360");
+static_assert(offsetof(Equipment, field_361) == 0x361, "Equipment.field_361");
+static_assert(offsetof(Equipment, field_368) == 0x368, "Equipment.field_368");
+static_assert(offsetof(Equipment, field_370) == 0x370, "Equipment.field_370");
+static_assert(offsetof(Equipment, field_37c) == 0x37c, "Equipment.field_37c");
+static_assert(offsetof(Equipment, field_390) == 0x390, "Equipment.field_390");
+static_assert(offsetof(Equipment, field_398) == 0x398, "Equipment.field_398");
+static_assert(offsetof(Equipment, field_3a4) == 0x3a4, "Equipment.field_3a4");
+static_assert(offsetof(Equipment, field_3b8) == 0x3b8, "Equipment.field_3b8");
+static_assert(offsetof(Equipment, field_3c0) == 0x3c0, "Equipment.field_3c0");
+static_assert(offsetof(Equipment, field_3c8) == 0x3c8, "Equipment.field_3c8");
+static_assert(offsetof(Equipment, field_3d0) == 0x3d0, "Equipment.field_3d0");
+static_assert(offsetof(Equipment, field_3d1) == 0x3d1, "Equipment.field_3d1");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,63 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_PhotonView;
-struct Player;
-struct UnityEngine_InputSystem_InputActionAsset;
-struct UnityEngine_InputSystem_InputActionReference;
+struct LocalPlayer;
 
+#pragma pack(push, 1)
 struct PCControls : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_InputSystem_InputActionAsset* control;  // 0x20
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x28
-    ::pha::game::Player* player;  // 0x30
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* journalReference;  // 0x38
-    bool buttonUseInUse;  // 0x40
-    bool buttonSouthInUse;  // 0x41
-    bool buttonNorthInUse;  // 0x42
-    bool buttonEastInUse;  // 0x43
-    bool buttonWestInUse;  // 0x44
-    bool startButtonInUse;  // 0x45
-    bool selectButtonInUse;  // 0x46
-    bool leftTriggerInUse;  // 0x47
-    bool rightTriggerInUse;  // 0x48
-    bool leftShoulderInUse;  // 0x49
-    bool rightShoulderInUse;  // 0x4a
-    bool dpadInUse;  // 0x4b
-    bool dpadUpInUse;  // 0x4c
-    bool dpadDownInUse;  // 0x4d
-    bool dpadLeftInUse;  // 0x4e
-    bool dpadRightInUse;  // 0x4f
-    bool leftStickInUse;  // 0x50
-    bool rightStickInUse;  // 0x51
-    bool leftStickPressInUse;  // 0x52
-    bool rightStickPressInUse;  // 0x53
+    Il2CppObject* control;  // 0x20
+    ::pha::game::LocalPlayer* player;  // 0x28
+    Il2CppObject* journalReference;  // 0x30
+    bool buttonUseInUse;  // 0x38
+    bool buttonSouthInUse;  // 0x39
+    bool buttonNorthInUse;  // 0x3a
+    bool buttonEastInUse;  // 0x3b
+    bool buttonWestInUse;  // 0x3c
+    bool startButtonInUse;  // 0x3d
+    bool selectButtonInUse;  // 0x3e
+    bool leftTriggerInUse;  // 0x3f
+    bool rightTriggerInUse;  // 0x40
+    bool leftShoulderInUse;  // 0x41
+    bool rightShoulderInUse;  // 0x42
+    bool dpadInUse;  // 0x43
+    bool dpadUpInUse;  // 0x44
+    bool dpadDownInUse;  // 0x45
+    bool dpadLeftInUse;  // 0x46
+    bool dpadRightInUse;  // 0x47
+    bool leftStickInUse;  // 0x48
+    bool rightStickInUse;  // 0x49
+    bool leftStickPressInUse;  // 0x4a
+    bool rightStickPressInUse;  // 0x4b
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCControls");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void SetButtonUse(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetButtonUse", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsButtonInUse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsButtonInUse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
     }
     void StoreControlOverrides() {
         static const il2cpp::Method method = StaticClass().GetMethod("StoreControlOverrides", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LoadControlOverrides() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadControlOverrides", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetKeybindings() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetKeybindings", 0);
         if (!method) {
             return;
         }
@@ -96,54 +87,53 @@ struct PCControls : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* GetBannedJournalBindingList() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetBannedJournalBindingList", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    bool IsButtonInUse(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsButtonInUse", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void SetButtonUse(Il2CppObject* a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetButtonUse", 2);
+    void ResetKeybindings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetKeybindings", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
     }
-    uint8_t _tail_0x54[0x4];
+    void LoadControlOverrides() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadControlOverrides", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PCControls, control) == 0x20, "PCControls.control");
-static_assert(offsetof(PCControls, view) == 0x28, "PCControls.view");
-static_assert(offsetof(PCControls, player) == 0x30, "PCControls.player");
-static_assert(offsetof(PCControls, journalReference) == 0x38, "PCControls.journalReference");
-static_assert(offsetof(PCControls, buttonUseInUse) == 0x40, "PCControls.buttonUseInUse");
-static_assert(offsetof(PCControls, buttonSouthInUse) == 0x41, "PCControls.buttonSouthInUse");
-static_assert(offsetof(PCControls, buttonNorthInUse) == 0x42, "PCControls.buttonNorthInUse");
-static_assert(offsetof(PCControls, buttonEastInUse) == 0x43, "PCControls.buttonEastInUse");
-static_assert(offsetof(PCControls, buttonWestInUse) == 0x44, "PCControls.buttonWestInUse");
-static_assert(offsetof(PCControls, startButtonInUse) == 0x45, "PCControls.startButtonInUse");
-static_assert(offsetof(PCControls, selectButtonInUse) == 0x46, "PCControls.selectButtonInUse");
-static_assert(offsetof(PCControls, leftTriggerInUse) == 0x47, "PCControls.leftTriggerInUse");
-static_assert(offsetof(PCControls, rightTriggerInUse) == 0x48, "PCControls.rightTriggerInUse");
-static_assert(offsetof(PCControls, leftShoulderInUse) == 0x49, "PCControls.leftShoulderInUse");
-static_assert(offsetof(PCControls, rightShoulderInUse) == 0x4a, "PCControls.rightShoulderInUse");
-static_assert(offsetof(PCControls, dpadInUse) == 0x4b, "PCControls.dpadInUse");
-static_assert(offsetof(PCControls, dpadUpInUse) == 0x4c, "PCControls.dpadUpInUse");
-static_assert(offsetof(PCControls, dpadDownInUse) == 0x4d, "PCControls.dpadDownInUse");
-static_assert(offsetof(PCControls, dpadLeftInUse) == 0x4e, "PCControls.dpadLeftInUse");
-static_assert(offsetof(PCControls, dpadRightInUse) == 0x4f, "PCControls.dpadRightInUse");
-static_assert(offsetof(PCControls, leftStickInUse) == 0x50, "PCControls.leftStickInUse");
-static_assert(offsetof(PCControls, rightStickInUse) == 0x51, "PCControls.rightStickInUse");
-static_assert(offsetof(PCControls, leftStickPressInUse) == 0x52, "PCControls.leftStickPressInUse");
-static_assert(offsetof(PCControls, rightStickPressInUse) == 0x53, "PCControls.rightStickPressInUse");
-static_assert(sizeof(PCControls) == 0x58, "sizeof(PCControls)");
+static_assert(offsetof(PCControls, player) == 0x28, "PCControls.player");
+static_assert(offsetof(PCControls, journalReference) == 0x30, "PCControls.journalReference");
+static_assert(offsetof(PCControls, buttonUseInUse) == 0x38, "PCControls.buttonUseInUse");
+static_assert(offsetof(PCControls, buttonSouthInUse) == 0x39, "PCControls.buttonSouthInUse");
+static_assert(offsetof(PCControls, buttonNorthInUse) == 0x3a, "PCControls.buttonNorthInUse");
+static_assert(offsetof(PCControls, buttonEastInUse) == 0x3b, "PCControls.buttonEastInUse");
+static_assert(offsetof(PCControls, buttonWestInUse) == 0x3c, "PCControls.buttonWestInUse");
+static_assert(offsetof(PCControls, startButtonInUse) == 0x3d, "PCControls.startButtonInUse");
+static_assert(offsetof(PCControls, selectButtonInUse) == 0x3e, "PCControls.selectButtonInUse");
+static_assert(offsetof(PCControls, leftTriggerInUse) == 0x3f, "PCControls.leftTriggerInUse");
+static_assert(offsetof(PCControls, rightTriggerInUse) == 0x40, "PCControls.rightTriggerInUse");
+static_assert(offsetof(PCControls, leftShoulderInUse) == 0x41, "PCControls.leftShoulderInUse");
+static_assert(offsetof(PCControls, rightShoulderInUse) == 0x42, "PCControls.rightShoulderInUse");
+static_assert(offsetof(PCControls, dpadInUse) == 0x43, "PCControls.dpadInUse");
+static_assert(offsetof(PCControls, dpadUpInUse) == 0x44, "PCControls.dpadUpInUse");
+static_assert(offsetof(PCControls, dpadDownInUse) == 0x45, "PCControls.dpadDownInUse");
+static_assert(offsetof(PCControls, dpadLeftInUse) == 0x46, "PCControls.dpadLeftInUse");
+static_assert(offsetof(PCControls, dpadRightInUse) == 0x47, "PCControls.dpadRightInUse");
+static_assert(offsetof(PCControls, leftStickInUse) == 0x48, "PCControls.leftStickInUse");
+static_assert(offsetof(PCControls, rightStickInUse) == 0x49, "PCControls.rightStickInUse");
+static_assert(offsetof(PCControls, leftStickPressInUse) == 0x4a, "PCControls.leftStickPressInUse");
+static_assert(offsetof(PCControls, rightStickPressInUse) == 0x4b, "PCControls.rightStickPressInUse");
 
 }  // namespace pha::game

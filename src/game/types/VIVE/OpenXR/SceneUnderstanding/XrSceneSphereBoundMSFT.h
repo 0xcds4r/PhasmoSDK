@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrVector3f.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_SceneUnderstanding_XrSceneSphereBoundMSFT : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::VIVE_OpenXR_XrVector3f center;  // 0x10
-    float radius;  // 0x1c
+#pragma pack(push, 1)
+struct VIVE_OpenXR_SceneUnderstanding_XrSceneSphereBoundMSFT {
+    Il2CppObject* center;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    float radius;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrSceneSphereBoundMSFT");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneSphereBoundMSFT) == 0x20, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneSphereBoundMSFT)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneSphereBoundMSFT, center) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrSceneSphereBoundMSFT.center");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneSphereBoundMSFT, radius) == 0xc, "VIVE_OpenXR_SceneUnderstanding_XrSceneSphereBoundMSFT.radius");
 
 }  // namespace pha::game

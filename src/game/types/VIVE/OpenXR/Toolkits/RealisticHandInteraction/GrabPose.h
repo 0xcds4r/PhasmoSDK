@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/Toolkits/RealisticHandInteraction/GrabOffset.h"
-#include "game/types/VIVE/OpenXR/Toolkits/RealisticHandInteraction/HandGrabGesture.h"
-#include "game/types/VIVE/OpenXR/Toolkits/RealisticHandInteraction/Indicator.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,17 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose {
-    ::pha::il2cpp::Il2CppString* grabPoseName;  // 0x0
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandGrabGesture handGrabGesture;  // 0x8
-    uint8_t _pad_0x1c[0x4];
-    Il2CppArray<::pha::unity::Quaternion*>* recordedGrabRotations;  // 0x20
+    Il2CppString* grabPoseName;  // 0x0
+    Il2CppObject* handGrabGesture;  // 0x8
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* recordedGrabRotations;  // 0x20
     bool isLeft;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_Indicator indicator;  // 0x30
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabOffset grabOffset;  // 0x78
+    Il2CppObject* indicator;  // 0x30
+    uint8_t _pad_0x38[0x40];
+    Il2CppObject* grabOffset;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.GrabPose");
+        return klass;
+    }
+    static Il2CppObject* get_Identity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Identity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Update(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Update", {"System.String", "UnityEngine.Quaternion", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose) == 0xb0, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose, grabPoseName) == 0x0, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose.grabPoseName");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose, handGrabGesture) == 0x8, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose.handGrabGesture");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose, recordedGrabRotations) == 0x20, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose.recordedGrabRotations");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose, isLeft) == 0x28, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose.isLeft");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose, indicator) == 0x30, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose.indicator");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose, grabOffset) == 0x78, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabPose.grabOffset");
 
 }  // namespace pha::game

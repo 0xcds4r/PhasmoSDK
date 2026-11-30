@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_Text;
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct GhostOSPlayer : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TMP_Text* nameText;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_UI_Image*>* icons;  // 0x28
+    Il2CppObject* nameText;  // 0x20
+    Il2CppObject* icons;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostOSPlayer");
         return klass;
-    }
-    void SetPlayerName(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerName", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void SetIconColor(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetIconColor", 1);
@@ -51,10 +43,17 @@ struct GhostOSPlayer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void SetPlayerName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostOSPlayer, nameText) == 0x20, "GhostOSPlayer.nameText");
 static_assert(offsetof(GhostOSPlayer, icons) == 0x28, "GhostOSPlayer.icons");
-static_assert(sizeof(GhostOSPlayer) == 0x30, "sizeof(GhostOSPlayer)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,212 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_string_;
-struct System_Xml_Schema_XmlSchemaDatatype;
-struct System_Xml_Schema_XmlSchemaType;
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_Schema_SchemaDeclBase : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlQualifiedName* name;  // 0x10
-    ::pha::il2cpp::Il2CppString* prefix;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_Schema_SchemaDeclBase : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* name;  // 0x10
+    Il2CppString* prefix;  // 0x18
     bool isDeclaredInExternal;  // 0x20
     uint8_t _pad_0x21[0x3];
-    int32_t presence;  // 0x24
-    ::pha::game::System_Xml_Schema_XmlSchemaType* schemaType;  // 0x28
-    ::pha::game::System_Xml_Schema_XmlSchemaDatatype* datatype;  // 0x30
-    ::pha::il2cpp::Il2CppString* defaultValueRaw;  // 0x38
+    ::pha::game::SchemaDeclBase_Use presence;  // 0x24
+    Il2CppObject* schemaType;  // 0x28
+    Il2CppObject* datatype;  // 0x30
+    Il2CppString* defaultValueRaw;  // 0x38
     Il2CppObject* defaultValueTyped;  // 0x40
     int64_t maxLength;  // 0x48
     int64_t minLength;  // 0x50
-    ::pha::game::System_Collections_Generic_List_string_* values;  // 0x58
+    Il2CppObject* values;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.SchemaDeclBase");
+        return klass;
+    }
+    Il2CppObject* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Name(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Prefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Prefix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsDeclaredInExternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDeclaredInExternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsDeclaredInExternal(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsDeclaredInExternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::SchemaDeclBase_Use get_Presence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Presence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::SchemaDeclBase_Use>(this);
+    }
+    void set_Presence(::pha::game::SchemaDeclBase_Use a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Presence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_MaxLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_MaxLength(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_MinLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MinLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_MinLength(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MinLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SchemaType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SchemaType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SchemaType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Datatype() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Datatype", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Datatype(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Datatype", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Values() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Values", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Values(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Values", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_DefaultValueRaw() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultValueRaw", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_DefaultValueRaw(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DefaultValueRaw", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DefaultValueTyped() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultValueTyped", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DefaultValueTyped(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DefaultValueTyped", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CheckEnumeration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckEnumeration", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool CheckValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_SchemaDeclBase) == 0x60, "sizeof(System_Xml_Schema_SchemaDeclBase)");
+static_assert(offsetof(System_Xml_Schema_SchemaDeclBase, name) == 0x10, "System_Xml_Schema_SchemaDeclBase.name");
+static_assert(offsetof(System_Xml_Schema_SchemaDeclBase, prefix) == 0x18, "System_Xml_Schema_SchemaDeclBase.prefix");
+static_assert(offsetof(System_Xml_Schema_SchemaDeclBase, isDeclaredInExternal) == 0x20, "System_Xml_Schema_SchemaDeclBase.isDeclaredInExternal");
+static_assert(offsetof(System_Xml_Schema_SchemaDeclBase, presence) == 0x24, "System_Xml_Schema_SchemaDeclBase.presence");
+static_assert(offsetof(System_Xml_Schema_SchemaDeclBase, schemaType) == 0x28, "System_Xml_Schema_SchemaDeclBase.schemaType");
+static_assert(offsetof(System_Xml_Schema_SchemaDeclBase, datatype) == 0x30, "System_Xml_Schema_SchemaDeclBase.datatype");
+static_assert(offsetof(System_Xml_Schema_SchemaDeclBase, defaultValueRaw) == 0x38, "System_Xml_Schema_SchemaDeclBase.defaultValueRaw");
+static_assert(offsetof(System_Xml_Schema_SchemaDeclBase, defaultValueTyped) == 0x40, "System_Xml_Schema_SchemaDeclBase.defaultValueTyped");
+static_assert(offsetof(System_Xml_Schema_SchemaDeclBase, maxLength) == 0x48, "System_Xml_Schema_SchemaDeclBase.maxLength");
+static_assert(offsetof(System_Xml_Schema_SchemaDeclBase, minLength) == 0x50, "System_Xml_Schema_SchemaDeclBase.minLength");
+static_assert(offsetof(System_Xml_Schema_SchemaDeclBase, values) == 0x58, "System_Xml_Schema_SchemaDeclBase.values");
 
 }  // namespace pha::game

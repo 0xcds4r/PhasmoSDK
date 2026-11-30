@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_ScrollRect;
-
-struct alignas(8) Photon_Pun_UtilityScripts_ButtonInsideScrollList : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_ScrollRect* scrollRect;  // 0x20
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_ButtonInsideScrollList : ::pha::unity::MonoBehaviour {
+    Il2CppObject* scrollRect;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.ButtonInsideScrollList");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_ButtonInsideScrollList) == 0x28, "sizeof(Photon_Pun_UtilityScripts_ButtonInsideScrollList)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_ButtonInsideScrollList, scrollRect) == 0x20, "Photon_Pun_UtilityScripts_ButtonInsideScrollList.scrollRect");
 
 }  // namespace pha::game

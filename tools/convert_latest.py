@@ -267,9 +267,16 @@ def main() -> int:
                 }
             )
         base_member = []
-        if dumped.bases:
-            base_flat = naming.resolve_base(dumped, dumped.bases[0]).replace(".", "_")
-            base_member = [{"name": "", "offset": 0, "size": 0, "type": base_flat + "_Fields"}]
+        is_value_type = dumped.kind.split("-")[0] in ("struct", "enum")
+        base_name = (
+            naming.resolve_base(dumped, dumped.bases[0])
+            if dumped.bases and not is_value_type
+            else ""
+        )
+        if base_name:
+            base_member = [
+                {"name": "", "offset": 0, "size": 0, "type": base_name.replace(".", "_") + "_Fields"}
+            ]
         entries.append(
             {"name": naming.dotted[flat].replace(".", "_") + "_Fields",
              "members": base_member + members}

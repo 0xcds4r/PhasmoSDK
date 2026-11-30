@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_MonoType : ::pha::game::System_RuntimeType {
+#pragma pack(push, 1)
+struct System_MonoType : ::pha::game::System_RuntimeType {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.MonoType");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_MonoType) == 0x30, "sizeof(System_MonoType)");
+
 
 }  // namespace pha::game

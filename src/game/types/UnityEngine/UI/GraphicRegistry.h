@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_Canvas__IndexedSet_Graphic__;
-
-struct alignas(8) UnityEngine_UI_GraphicRegistry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_Canvas__IndexedSet_Graphic__* m_Graphics;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_Canvas__IndexedSet_Graphic__* m_RaycastableGraphics;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UI_GraphicRegistry : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Graphics;  // 0x10
+    Il2CppObject* m_RaycastableGraphics;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.GraphicRegistry");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void RegisterGraphicForCanvas(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterGraphicForCanvas", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RegisterRaycastGraphicForCanvas(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterRaycastGraphicForCanvas", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void UnregisterGraphicForCanvas(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterGraphicForCanvas", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void UnregisterRaycastGraphicForCanvas(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterRaycastGraphicForCanvas", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void DisableGraphicForCanvas(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableGraphicForCanvas", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void DisableRaycastGraphicForCanvas(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableRaycastGraphicForCanvas", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetGraphicsForCanvas(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGraphicsForCanvas", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetRaycastableGraphicsForCanvas(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRaycastableGraphicsForCanvas", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_GraphicRegistry) == 0x20, "sizeof(UnityEngine_UI_GraphicRegistry)");
+static_assert(offsetof(UnityEngine_UI_GraphicRegistry, m_Graphics) == 0x10, "UnityEngine_UI_GraphicRegistry.m_Graphics");
+static_assert(offsetof(UnityEngine_UI_GraphicRegistry, m_RaycastableGraphics) == 0x18, "UnityEngine_UI_GraphicRegistry.m_RaycastableGraphics");
 
 }  // namespace pha::game

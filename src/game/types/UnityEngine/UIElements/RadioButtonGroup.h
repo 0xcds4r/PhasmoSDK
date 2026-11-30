@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/BaseField_int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RadioButton_;
-struct UnityEngine_UIElements_EventCallback_ChangeEvent_bool__;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_RadioButtonGroup : ::pha::game::UnityEngine_UIElements_BaseField_int_ {
-    ::pha::game::System_Collections_Generic_List_RadioButton_* m_RadioButtons;  // 0x440
-    ::pha::game::UnityEngine_UIElements_EventCallback_ChangeEvent_bool__* m_RadioButtonValueChangedCallback;  // 0x448
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_RadioButtonContainer;  // 0x450
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_RadioButtonGroup : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x528];
+    Il2CppObject* m_ChoiceRadioButtonContainer;  // 0x538
+    Il2CppObject* m_ContentContainer;  // 0x540
+    Il2CppObject* m_GetAllRadioButtonsQuery;  // 0x548
+    uint8_t _pad_0x550[0x28];
+    Il2CppObject* m_RegisteredRadioButtons;  // 0x578
+    Il2CppObject* m_SelectedRadioButton;  // 0x580
+    Il2CppObject* m_RadioButtonValueChangedCallback;  // 0x588
+    bool m_UpdatingButtons;  // 0x590
+    uint8_t _pad_0x591[0x7];
+    Il2CppObject* m_Choices;  // 0x598
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.RadioButtonGroup");
+        return klass;
+    }
+    Il2CppObject* get_choices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_choices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_choices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_choices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RebuildRadioButtonsFromChoices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RebuildRadioButtonsFromChoices", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_choicesList(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_choicesList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_contentContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RadioButtonValueChangedCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RadioButtonValueChangedCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValueWithoutNotify(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetAllRadioButtons(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllRadioButtons", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateRadioButtons(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRadioButtons", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ScheduleRadioButtons() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScheduleRadioButtons", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterRadioButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterRadioButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterRadioButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterRadioButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_RadioButtonGroup) == 0x458, "sizeof(UnityEngine_UIElements_RadioButtonGroup)");
+static_assert(offsetof(UnityEngine_UIElements_RadioButtonGroup, m_ChoiceRadioButtonContainer) == 0x538, "UnityEngine_UIElements_RadioButtonGroup.m_ChoiceRadioButtonContainer");
+static_assert(offsetof(UnityEngine_UIElements_RadioButtonGroup, m_ContentContainer) == 0x540, "UnityEngine_UIElements_RadioButtonGroup.m_ContentContainer");
+static_assert(offsetof(UnityEngine_UIElements_RadioButtonGroup, m_GetAllRadioButtonsQuery) == 0x548, "UnityEngine_UIElements_RadioButtonGroup.m_GetAllRadioButtonsQuery");
+static_assert(offsetof(UnityEngine_UIElements_RadioButtonGroup, m_RegisteredRadioButtons) == 0x578, "UnityEngine_UIElements_RadioButtonGroup.m_RegisteredRadioButtons");
+static_assert(offsetof(UnityEngine_UIElements_RadioButtonGroup, m_SelectedRadioButton) == 0x580, "UnityEngine_UIElements_RadioButtonGroup.m_SelectedRadioButton");
+static_assert(offsetof(UnityEngine_UIElements_RadioButtonGroup, m_RadioButtonValueChangedCallback) == 0x588, "UnityEngine_UIElements_RadioButtonGroup.m_RadioButtonValueChangedCallback");
+static_assert(offsetof(UnityEngine_UIElements_RadioButtonGroup, m_UpdatingButtons) == 0x590, "UnityEngine_UIElements_RadioButtonGroup.m_UpdatingButtons");
+static_assert(offsetof(UnityEngine_UIElements_RadioButtonGroup, m_Choices) == 0x598, "UnityEngine_UIElements_RadioButtonGroup.m_Choices");
 
 }  // namespace pha::game

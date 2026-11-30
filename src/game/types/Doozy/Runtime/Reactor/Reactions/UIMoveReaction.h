@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,33 +30,248 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RectTransform;
-
-struct alignas(8) Doozy_Runtime_Reactor_Reactions_UIMoveReaction : ::pha::game::Doozy_Runtime_Reactor_Reactions_Vector3Reaction {
-    ::pha::game::UnityEngine_RectTransform* _rectTransform_k__BackingField;  // 0x148
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Reactions_UIMoveReaction : ::pha::game::Doozy_Runtime_Reactor_Reactions_Vector3Reaction {
+    uint8_t _pad_0x10[0x140];
     bool UseCustomLocalScale;  // 0x150
     uint8_t _pad_0x151[0x3];
-    ::pha::unity::Vector3 CustomFromLocalScale;  // 0x154
-    ::pha::unity::Vector3 CustomToLocalScale;  // 0x160
+    Il2CppObject* CustomFromLocalScale;  // 0x154
+    uint8_t _pad_0x15c[0x4];
+    Il2CppObject* CustomToLocalScale;  // 0x160
+    uint8_t _pad_0x168[0x4];
     bool UseCustomLocalRotation;  // 0x16c
     uint8_t _pad_0x16d[0x3];
-    ::pha::unity::Vector3 CustomFromLocalRotation;  // 0x170
-    ::pha::unity::Vector3 CustomToLocalRotation;  // 0x17c
+    Il2CppObject* CustomFromLocalRotation;  // 0x170
+    uint8_t _pad_0x178[0x4];
+    Il2CppObject* CustomToLocalRotation;  // 0x17c
+    uint8_t _pad_0x184[0x4];
     bool Enabled;  // 0x188
     uint8_t _pad_0x189[0x3];
-    int32_t AnimationType;  // 0x18c
-    ::pha::unity::Vector3 StartPosition;  // 0x190
-    int32_t FromReferenceValue;  // 0x19c
-    int32_t ToReferenceValue;  // 0x1a0
-    ::pha::unity::Vector3 FromCustomValue;  // 0x1a4
-    ::pha::unity::Vector3 ToCustomValue;  // 0x1b0
-    ::pha::unity::Vector3 FromOffset;  // 0x1bc
-    ::pha::unity::Vector3 ToOffset;  // 0x1c8
-    int32_t FromDirection;  // 0x1d4
-    int32_t ToDirection;  // 0x1d8
+    Il2CppObject* AnimationType;  // 0x18c
+    Il2CppObject* StartPosition() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x190, sizeof(value)); return value; }
+    uint8_t _pad_0x194[0x8];
+    Il2CppObject* FromReferenceValue;  // 0x19c
+    Il2CppObject* ToReferenceValue() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1a0, sizeof(value)); return value; }
+    Il2CppObject* FromCustomValue;  // 0x1a4
+    uint8_t _pad_0x1ac[0x4];
+    Il2CppObject* ToCustomValue;  // 0x1b0
+    uint8_t _pad_0x1b8[0x4];
+    Il2CppObject* FromOffset;  // 0x1bc
+    uint8_t _pad_0x1c4[0x4];
+    Il2CppObject* ToOffset;  // 0x1c8
+    uint8_t _pad_0x1d0[0x4];
+    Il2CppObject* FromDirection;  // 0x1d4
+    Il2CppObject* ToDirection() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1d8, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Reactions.UIMoveReaction");
+        return klass;
+    }
+    void set_toCustomValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toCustomValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d1e__d29__d31__d27__d2c__d34__d21__d36__d34_ get_toDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1e__d29__d31__d27__d2c__d34__d21__d36__d34_>(this);
+    }
+    void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_ get_toReferenceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toReferenceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_>(this);
+    }
+    void set_startPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fromOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::u__d1e__d29__d31__d27__d2c__d34__d21__d36__d34_ get_fromDirection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromDirection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1e__d29__d31__d27__d2c__d34__d21__d36__d34_>(this);
+    }
+    Il2CppObject* get_toOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_toDirection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toDirection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fromReferenceValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromReferenceValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_toOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::u__d2f__d30__d23__d28__d2f__d36__d2a__d34__d23_ get_animationType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animationType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d2f__d30__d23__d28__d2f__d36__d2a__d34__d23_>(this);
+    }
+    Il2CppObject* get_currentPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_currentPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_toReferenceValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toReferenceValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fromCustomValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromCustomValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_toCustomValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toCustomValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_ get_fromReferenceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromReferenceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_>(this);
+    }
+    void set_animationType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_animationType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_startPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rectTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rectTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_fromDirection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromDirection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fromCustomValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fromCustomValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fromOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fromOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x1dc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction) == 0x1e0, "sizeof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, UseCustomLocalScale) == 0x150, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.UseCustomLocalScale");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, CustomFromLocalScale) == 0x154, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.CustomFromLocalScale");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, CustomToLocalScale) == 0x160, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.CustomToLocalScale");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, UseCustomLocalRotation) == 0x16c, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.UseCustomLocalRotation");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, CustomFromLocalRotation) == 0x170, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.CustomFromLocalRotation");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, CustomToLocalRotation) == 0x17c, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.CustomToLocalRotation");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, Enabled) == 0x188, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.Enabled");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, AnimationType) == 0x18c, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.AnimationType");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, FromReferenceValue) == 0x19c, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.FromReferenceValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, FromCustomValue) == 0x1a4, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.FromCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, ToCustomValue) == 0x1b0, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.ToCustomValue");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, FromOffset) == 0x1bc, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.FromOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, ToOffset) == 0x1c8, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.ToOffset");
+static_assert(offsetof(Doozy_Runtime_Reactor_Reactions_UIMoveReaction, FromDirection) == 0x1d4, "Doozy_Runtime_Reactor_Reactions_UIMoveReaction.FromDirection");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputActionProperty.h"
 #include "game/types/UnityEngine/XR/Interaction/Toolkit/XRBaseController.h"
 
 namespace pha::game {
@@ -30,30 +30,401 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_ActionBasedController : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseController {
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_PositionAction;  // 0xa8
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_RotationAction;  // 0xc0
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_IsTrackedAction;  // 0xd8
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_TrackingStateAction;  // 0xf0
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_SelectAction;  // 0x108
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_SelectActionValue;  // 0x120
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_ActivateAction;  // 0x138
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_ActivateActionValue;  // 0x150
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_UIPressAction;  // 0x168
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_UIPressActionValue;  // 0x180
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_UIScrollAction;  // 0x198
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_HapticDeviceAction;  // 0x1b0
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_RotateAnchorAction;  // 0x1c8
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_DirectionalAnchorRotationAction;  // 0x1e0
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_TranslateAnchorAction;  // 0x1f8
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_ScaleToggleAction;  // 0x210
-    ::pha::game::UnityEngine_InputSystem_InputActionProperty m_ScaleDeltaAction;  // 0x228
-    bool m_HasCheckedDisabledTrackingInputReferenceActions;  // 0x240
-    bool m_HasCheckedDisabledInputReferenceActions;  // 0x241
-    uint8_t _pad_0x242[0x2];
-    float m_ButtonPressPoint;  // 0x244
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_ActionBasedController : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseController {
+    Il2CppObject* m_PositionAction;  // 0xb0
+    uint8_t _pad_0xb8[0x10];
+    Il2CppObject* m_RotationAction;  // 0xc8
+    uint8_t _pad_0xd0[0x10];
+    Il2CppObject* m_IsTrackedAction;  // 0xe0
+    uint8_t _pad_0xe8[0x10];
+    Il2CppObject* m_TrackingStateAction;  // 0xf8
+    uint8_t _pad_0x100[0x10];
+    Il2CppObject* m_SelectAction;  // 0x110
+    uint8_t _pad_0x118[0x10];
+    Il2CppObject* m_SelectActionValue;  // 0x128
+    uint8_t _pad_0x130[0x10];
+    Il2CppObject* m_ActivateAction;  // 0x140
+    uint8_t _pad_0x148[0x10];
+    Il2CppObject* m_ActivateActionValue;  // 0x158
+    uint8_t _pad_0x160[0x10];
+    Il2CppObject* m_UIPressAction;  // 0x170
+    uint8_t _pad_0x178[0x10];
+    Il2CppObject* m_UIPressActionValue;  // 0x188
+    uint8_t _pad_0x190[0x10];
+    Il2CppObject* m_UIScrollAction;  // 0x1a0
+    uint8_t _pad_0x1a8[0x10];
+    Il2CppObject* m_HapticDeviceAction;  // 0x1b8
+    uint8_t _pad_0x1c0[0x10];
+    Il2CppObject* m_RotateAnchorAction;  // 0x1d0
+    uint8_t _pad_0x1d8[0x10];
+    Il2CppObject* m_DirectionalAnchorRotationAction;  // 0x1e8
+    uint8_t _pad_0x1f0[0x10];
+    Il2CppObject* m_TranslateAnchorAction;  // 0x200
+    uint8_t _pad_0x208[0x10];
+    Il2CppObject* m_ScaleToggleAction;  // 0x218
+    uint8_t _pad_0x220[0x10];
+    Il2CppObject* m_ScaleDeltaAction;  // 0x230
+    uint8_t _pad_0x238[0x10];
+    bool m_HasCheckedDisabledTrackingInputReferenceActions;  // 0x248
+    bool m_HasCheckedDisabledInputReferenceActions;  // 0x249
+    uint8_t _pad_0x24a[0x6];
+    Il2CppObject* m_HapticControlActionManager;  // 0x250
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.ActionBasedController");
+        return klass;
+    }
+    float get_buttonPressPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_buttonPressPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_buttonPressPoint(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_buttonPressPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_positionAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_positionAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_positionAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_positionAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rotationAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotationAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rotationAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotationAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_isTrackedAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTrackedAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_isTrackedAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTrackedAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackingStateAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackingStateAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackingStateAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackingStateAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectActionValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectActionValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectActionValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectActionValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_activateAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activateAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_activateAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activateAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_activateActionValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activateActionValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_activateActionValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activateActionValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uiPressAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiPressAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uiPressAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiPressAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uiPressActionValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiPressActionValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uiPressActionValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiPressActionValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uiScrollAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiScrollAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uiScrollAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiScrollAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_hapticDeviceAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hapticDeviceAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_hapticDeviceAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hapticDeviceAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rotateAnchorAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotateAnchorAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rotateAnchorAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotateAnchorAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_directionalAnchorRotationAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_directionalAnchorRotationAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_directionalAnchorRotationAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_directionalAnchorRotationAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_translateAnchorAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_translateAnchorAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_translateAnchorAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_translateAnchorAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_scaleToggleAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleToggleAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scaleToggleAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleToggleAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_scaleDeltaAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleDeltaAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scaleDeltaAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleDeltaAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTrackingInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTrackingInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsPressed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPressed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    float ReadValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    bool SendHapticImpulse(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendHapticImpulse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void EnableAllDirectActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableAllDirectActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisableAllDirectActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableAllDirectActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetInputActionProperty(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInputActionProperty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static bool IsDisabledReferenceAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDisabledReferenceAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController) == 0x248, "sizeof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_PositionAction) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_PositionAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_RotationAction) == 0xc8, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_RotationAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_IsTrackedAction) == 0xe0, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_IsTrackedAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_TrackingStateAction) == 0xf8, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_TrackingStateAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_SelectAction) == 0x110, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_SelectAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_SelectActionValue) == 0x128, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_SelectActionValue");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_ActivateAction) == 0x140, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_ActivateAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_ActivateActionValue) == 0x158, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_ActivateActionValue");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_UIPressAction) == 0x170, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_UIPressAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_UIPressActionValue) == 0x188, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_UIPressActionValue");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_UIScrollAction) == 0x1a0, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_UIScrollAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_HapticDeviceAction) == 0x1b8, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_HapticDeviceAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_RotateAnchorAction) == 0x1d0, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_RotateAnchorAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_DirectionalAnchorRotationAction) == 0x1e8, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_DirectionalAnchorRotationAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_TranslateAnchorAction) == 0x200, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_TranslateAnchorAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_ScaleToggleAction) == 0x218, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_ScaleToggleAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_ScaleDeltaAction) == 0x230, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_ScaleDeltaAction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_HasCheckedDisabledTrackingInputReferenceActions) == 0x248, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_HasCheckedDisabledTrackingInputReferenceActions");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_HasCheckedDisabledInputReferenceActions) == 0x249, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_HasCheckedDisabledInputReferenceActions");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_ActionBasedController, m_HapticControlActionManager) == 0x250, "UnityEngine_XR_Interaction_Toolkit_ActionBasedController.m_HapticControlActionManager");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_CanvasTracker : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_UI_CanvasTracker : ::pha::unity::MonoBehaviour {
     bool _transformDirty_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.CanvasTracker");
+        return klass;
+    }
+    bool get_transformDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transformDirty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_transformDirty(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_transformDirty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTransformParentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTransformParentChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_CanvasTracker) == 0x28, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_CanvasTracker)");
+
 
 }  // namespace pha::game

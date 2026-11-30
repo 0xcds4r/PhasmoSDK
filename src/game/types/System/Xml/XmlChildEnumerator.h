@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlNode;
-
-struct alignas(8) System_Xml_XmlChildEnumerator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlNode* container;  // 0x10
-    ::pha::game::System_Xml_XmlNode* child;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_XmlChildEnumerator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* container;  // 0x10
+    Il2CppObject* child;  // 0x18
     bool isFirst;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlChildEnumerator");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlChildEnumerator) == 0x28, "sizeof(System_Xml_XmlChildEnumerator)");
+static_assert(offsetof(System_Xml_XmlChildEnumerator, container) == 0x10, "System_Xml_XmlChildEnumerator.container");
+static_assert(offsetof(System_Xml_XmlChildEnumerator, child) == 0x18, "System_Xml_XmlChildEnumerator.child");
+static_assert(offsetof(System_Xml_XmlChildEnumerator, isFirst) == 0x20, "System_Xml_XmlChildEnumerator.isFirst");
 
 }  // namespace pha::game

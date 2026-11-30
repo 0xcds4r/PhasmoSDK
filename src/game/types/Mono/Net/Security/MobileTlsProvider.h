@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Net_Security_MobileTlsProvider : ::pha::game::Mono_Security_Interface_MonoTlsProvider {
-};
+struct Stream;
 
-static_assert(sizeof(Mono_Net_Security_MobileTlsProvider) == 0x10, "sizeof(Mono_Net_Security_MobileTlsProvider)");
+#pragma pack(push, 1)
+struct Mono_Net_Security_MobileTlsProvider : ::pha::game::Mono_Security_Interface_MonoTlsProvider {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Net.Security.MobileTlsProvider");
+        return klass;
+    }
+    Il2CppObject* CreateSslStream(Il2CppObject* a0, ::pha::game::Stream* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSslStream", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool ValidateCertificate(Il2CppObject* a0, Il2CppString* a1, bool a2, Il2CppObject* a3, bool a4, Il2CppObject* a5, Il2CppObject* a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateCertificate", 8);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

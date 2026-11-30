@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Micosmo_SensorToolkit_SeekPosition {
-    int32_t DestinationType;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::unity::Transform* DestinationTransform;  // 0x8
-    ::pha::unity::Vector3 DestinationPoint;  // 0x10
+    Il2CppObject* DestinationType;  // 0x0
+    Il2CppObject* DestinationTransform;  // 0x8
+    Il2CppObject* DestinationPoint;  // 0x10
+    uint8_t _pad_0x18[0x4];
     float DistanceOffset;  // 0x1c
     bool StopAtDestination;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.SeekPosition");
+        return klass;
+    }
+    bool get_IsNone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_SeekPosition) == 0x28, "sizeof(Micosmo_SensorToolkit_SeekPosition)");
+static_assert(offsetof(Micosmo_SensorToolkit_SeekPosition, DestinationType) == 0x0, "Micosmo_SensorToolkit_SeekPosition.DestinationType");
+static_assert(offsetof(Micosmo_SensorToolkit_SeekPosition, DestinationTransform) == 0x8, "Micosmo_SensorToolkit_SeekPosition.DestinationTransform");
+static_assert(offsetof(Micosmo_SensorToolkit_SeekPosition, DestinationPoint) == 0x10, "Micosmo_SensorToolkit_SeekPosition.DestinationPoint");
+static_assert(offsetof(Micosmo_SensorToolkit_SeekPosition, DistanceOffset) == 0x1c, "Micosmo_SensorToolkit_SeekPosition.DistanceOffset");
+static_assert(offsetof(Micosmo_SensorToolkit_SeekPosition, StopAtDestination) == 0x20, "Micosmo_SensorToolkit_SeekPosition.StopAtDestination");
 
 }  // namespace pha::game

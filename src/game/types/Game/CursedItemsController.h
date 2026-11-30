@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,10 +33,10 @@ struct MonkeyPaw;
 struct MusicBox;
 struct OuijaBoard;
 struct SummoningCircle;
-struct System_Collections_Generic_List_CursedItemType_;
 struct TarotCards;
 struct VoodooDoll;
 
+#pragma pack(push, 1)
 struct CursedItemsController : ::pha::unity::MonoBehaviour {
     ::pha::game::OuijaBoard* ouijaBoard;  // 0x20
     ::pha::game::MusicBox* musicBox;  // 0x28
@@ -44,23 +45,27 @@ struct CursedItemsController : ::pha::unity::MonoBehaviour {
     ::pha::game::HauntedMirror* hauntedMirror;  // 0x40
     ::pha::game::VoodooDoll* voodooDoll;  // 0x48
     ::pha::game::MonkeyPaw* monkeyPaw;  // 0x50
-    Il2CppArray<::pha::unity::Transform*>* ouijaBoardSpawnSpots;  // 0x58
-    Il2CppArray<::pha::unity::Transform*>* musicBoxSpawnSpots;  // 0x60
-    Il2CppArray<::pha::unity::Transform*>* tarotCardsSpawnSpots;  // 0x68
-    Il2CppArray<::pha::unity::Transform*>* summoningCircleSpawnSpots;  // 0x70
-    Il2CppArray<::pha::unity::Transform*>* hauntedMirrorSpawnSpots;  // 0x78
-    Il2CppArray<::pha::unity::Transform*>* voodooDollSpawnSpots;  // 0x80
-    Il2CppArray<::pha::unity::Transform*>* monkeyPawSpawnSpots;  // 0x88
-    ::pha::game::System_Collections_Generic_List_CursedItemType_* usedCursedItems;  // 0x90
+    Il2CppObject* ouijaBoardSpawnSpots;  // 0x58
+    Il2CppObject* musicBoxSpawnSpots;  // 0x60
+    Il2CppObject* tarotCardsSpawnSpots;  // 0x68
+    Il2CppObject* summoningCircleSpawnSpots;  // 0x70
+    Il2CppObject* hauntedMirrorSpawnSpots;  // 0x78
+    Il2CppObject* voodooDollSpawnSpots;  // 0x80
+    Il2CppObject* monkeyPawSpawnSpots;  // 0x88
+    Il2CppObject* field_90;  // 0x90
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CursedItemsController");
         return klass;
     }
-    static ::pha::game::CursedItemsController* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::CursedItemsController*>("instance");
-    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -73,70 +78,8 @@ struct CursedItemsController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void SpawnCursedPossessions() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnCursedPossessions", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DespawnCursedItems() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DespawnCursedItems", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnOuijaBoard() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnOuijaBoard", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnMusicBox() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnMusicBox", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnTarotCards() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnTarotCards", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnSummoningCircle() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnSummoningCircle", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnHauntedMirror() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnHauntedMirror", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnVoodooDoll() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnVoodooDoll", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnMonkeyPaw() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnMonkeyPaw", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CursedItemsController, ouijaBoard) == 0x20, "CursedItemsController.ouijaBoard");
 static_assert(offsetof(CursedItemsController, musicBox) == 0x28, "CursedItemsController.musicBox");
@@ -152,7 +95,6 @@ static_assert(offsetof(CursedItemsController, summoningCircleSpawnSpots) == 0x70
 static_assert(offsetof(CursedItemsController, hauntedMirrorSpawnSpots) == 0x78, "CursedItemsController.hauntedMirrorSpawnSpots");
 static_assert(offsetof(CursedItemsController, voodooDollSpawnSpots) == 0x80, "CursedItemsController.voodooDollSpawnSpots");
 static_assert(offsetof(CursedItemsController, monkeyPawSpawnSpots) == 0x88, "CursedItemsController.monkeyPawSpawnSpots");
-static_assert(offsetof(CursedItemsController, usedCursedItems) == 0x90, "CursedItemsController.usedCursedItems");
-static_assert(sizeof(CursedItemsController) == 0x98, "sizeof(CursedItemsController)");
+static_assert(offsetof(CursedItemsController, field_90) == 0x90, "CursedItemsController.field_90");
 
 }  // namespace pha::game

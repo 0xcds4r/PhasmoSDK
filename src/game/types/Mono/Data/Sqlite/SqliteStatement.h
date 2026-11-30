@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Data_Sqlite_SQLiteBase;
-struct Mono_Data_Sqlite_SqliteCommand;
-struct Mono_Data_Sqlite_SqliteParameter;
-struct Mono_Data_Sqlite_SqliteStatementHandle;
-
-struct alignas(8) Mono_Data_Sqlite_SqliteStatement : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Mono_Data_Sqlite_SQLiteBase* _sql;  // 0x10
-    ::pha::il2cpp::Il2CppString* _sqlStatement;  // 0x18
-    ::pha::game::Mono_Data_Sqlite_SqliteStatementHandle* _sqlite_stmt;  // 0x20
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SqliteStatement : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _sql;  // 0x10
+    Il2CppString* _sqlStatement;  // 0x18
+    Il2CppObject* _sqlite_stmt;  // 0x20
     int32_t _unnamedParameters;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _paramNames;  // 0x30
-    Il2CppArray<::pha::game::Mono_Data_Sqlite_SqliteParameter*>* _paramValues;  // 0x38
-    ::pha::game::Mono_Data_Sqlite_SqliteCommand* _command;  // 0x40
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _types;  // 0x48
+    Il2CppString* _paramNames;  // 0x30
+    Il2CppObject* _paramValues;  // 0x38
+    Il2CppObject* _command;  // 0x40
+    Il2CppString* _types;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SqliteStatement");
+        return klass;
+    }
+    bool MapParameter(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MapParameter", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BindParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindParameters", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BindParameter(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindParameter", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* get_TypeDefinitions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeDefinitions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetTypes(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTypes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SqliteStatement) == 0x50, "sizeof(Mono_Data_Sqlite_SqliteStatement)");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteStatement, _sql) == 0x10, "Mono_Data_Sqlite_SqliteStatement._sql");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteStatement, _sqlStatement) == 0x18, "Mono_Data_Sqlite_SqliteStatement._sqlStatement");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteStatement, _sqlite_stmt) == 0x20, "Mono_Data_Sqlite_SqliteStatement._sqlite_stmt");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteStatement, _unnamedParameters) == 0x28, "Mono_Data_Sqlite_SqliteStatement._unnamedParameters");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteStatement, _paramNames) == 0x30, "Mono_Data_Sqlite_SqliteStatement._paramNames");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteStatement, _paramValues) == 0x38, "Mono_Data_Sqlite_SqliteStatement._paramValues");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteStatement, _command) == 0x40, "Mono_Data_Sqlite_SqliteStatement._command");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteStatement, _types) == 0x48, "Mono_Data_Sqlite_SqliteStatement._types");
 
 }  // namespace pha::game

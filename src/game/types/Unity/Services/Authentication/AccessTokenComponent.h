@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_DateTime_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,61 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_string_;
-
-struct alignas(8) Unity_Services_Authentication_AccessTokenComponent : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_string_* AccessTokenChanged;  // 0x10
-    ::pha::game::System_Nullable_DateTime_ _RefreshTime_k__BackingField;  // 0x18
-    ::pha::game::System_Nullable_DateTime_ _ExpiryTime_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_AccessToken;  // 0x38
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_AccessTokenComponent : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* AccessTokenChanged;  // 0x10
+    uint8_t _pad_0x18[0x20];
+    Il2CppString* m_AccessToken;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.AccessTokenComponent");
+        return klass;
+    }
+    Il2CppString* get_AccessToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AccessToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_AccessToken(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AccessToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_RefreshTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RefreshTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ExpiryTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ExpiryTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetAccessToken(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAccessToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_AccessTokenComponent) == 0x40, "sizeof(Unity_Services_Authentication_AccessTokenComponent)");
+static_assert(offsetof(Unity_Services_Authentication_AccessTokenComponent, AccessTokenChanged) == 0x10, "Unity_Services_Authentication_AccessTokenComponent.AccessTokenChanged");
+static_assert(offsetof(Unity_Services_Authentication_AccessTokenComponent, m_AccessToken) == 0x38, "Unity_Services_Authentication_AccessTokenComponent.m_AccessToken");
 
 }  // namespace pha::game

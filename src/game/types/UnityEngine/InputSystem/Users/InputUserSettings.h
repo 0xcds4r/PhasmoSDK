@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_float_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,25 +28,192 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Users_InputUserSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _customBindings_k__BackingField;  // 0x10
-    bool _invertMouseX_k__BackingField;  // 0x18
-    bool _invertMouseY_k__BackingField;  // 0x19
-    uint8_t _pad_0x1a[0x6];
-    ::pha::game::System_Nullable_float_ _mouseSmoothing_k__BackingField;  // 0x20
-    ::pha::game::System_Nullable_float_ _mouseSensitivity_k__BackingField;  // 0x28
-    bool _invertStickX_k__BackingField;  // 0x30
-    bool _invertStickY_k__BackingField;  // 0x31
-    bool _swapSticks_k__BackingField;  // 0x32
-    bool _swapBumpers_k__BackingField;  // 0x33
-    bool _swapTriggers_k__BackingField;  // 0x34
-    bool _swapDpadAndLeftStick_k__BackingField;  // 0x35
-    uint8_t _pad_0x36[0x2];
-    float _vibrationStrength_k__BackingField;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::il2cpp::Il2CppString* m_CustomBindings;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Users_InputUserSettings : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x28];
+    Il2CppString* m_CustomBindings;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Users.InputUserSettings");
+        return klass;
+    }
+    Il2CppString* get_customBindings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_customBindings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_customBindings(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_customBindings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_invertMouseX() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_invertMouseX", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_invertMouseX(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_invertMouseX", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_invertMouseY() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_invertMouseY", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_invertMouseY(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_invertMouseY", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_mouseSmoothing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mouseSmoothing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_mouseSmoothing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mouseSmoothing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_mouseSensitivity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mouseSensitivity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_mouseSensitivity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mouseSensitivity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_invertStickX() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_invertStickX", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_invertStickX(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_invertStickX", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_invertStickY() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_invertStickY", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_invertStickY(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_invertStickY", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_swapSticks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_swapSticks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_swapSticks(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_swapSticks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_swapBumpers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_swapBumpers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_swapBumpers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_swapBumpers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_swapTriggers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_swapTriggers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_swapTriggers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_swapTriggers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_swapDpadAndLeftStick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_swapDpadAndLeftStick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_swapDpadAndLeftStick(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_swapDpadAndLeftStick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_vibrationStrength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vibrationStrength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_vibrationStrength(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vibrationStrength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Apply(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Users_InputUserSettings) == 0x48, "sizeof(UnityEngine_InputSystem_Users_InputUserSettings)");
+static_assert(offsetof(UnityEngine_InputSystem_Users_InputUserSettings, m_CustomBindings) == 0x38, "UnityEngine_InputSystem_Users_InputUserSettings.m_CustomBindings");
 
 }  // namespace pha::game

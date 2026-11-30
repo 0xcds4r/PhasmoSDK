@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RemoteFile_;
-
+#pragma pack(push, 1)
 struct Recognissimo_Utils_Network_RemoteFilesManifest {
-    ::pha::game::System_Collections_Generic_List_RemoteFile_* content;  // 0x0
+    Il2CppObject* content;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.Utils.Network.RemoteFilesManifest");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_Utils_Network_RemoteFilesManifest) == 0x8, "sizeof(Recognissimo_Utils_Network_RemoteFilesManifest)");
+static_assert(offsetof(Recognissimo_Utils_Network_RemoteFilesManifest, content) == 0x0, "Recognissimo_Utils_Network_RemoteFilesManifest.content");
 
 }  // namespace pha::game

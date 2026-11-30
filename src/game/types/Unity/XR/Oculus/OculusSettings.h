@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture2D;
-
-struct alignas(8) Unity_XR_Oculus_OculusSettings : ::pha::game::UnityEngine_ScriptableObject {
-    int32_t m_StereoRenderingModeDesktop;  // 0x18
-    int32_t m_StereoRenderingModeAndroid;  // 0x1c
+#pragma pack(push, 1)
+struct Unity_XR_Oculus_OculusSettings : ::pha::game::UnityEngine_ScriptableObject {
+    ::pha::game::OculusSettings_StereoRenderingModeDesktop m_StereoRenderingModeDesktop;  // 0x18
+    ::pha::game::OculusSettings_StereoRenderingModeAndroid m_StereoRenderingModeAndroid;  // 0x1c
     bool SharedDepthBuffer;  // 0x20
     bool DepthSubmission;  // 0x21
     bool DashSupport;  // 0x22
@@ -42,7 +42,7 @@ struct alignas(8) Unity_XR_Oculus_OculusSettings : ::pha::game::UnityEngine_Scri
     bool PhaseSync;  // 0x25
     bool SymmetricProjection;  // 0x26
     bool SubsampledLayout;  // 0x27
-    int32_t FoveatedRenderingMethod;  // 0x28
+    ::pha::game::OculusSettings_FoveationMethod FoveatedRenderingMethod;  // 0x28
     bool LateLatching;  // 0x2c
     bool LateLatchingDebug;  // 0x2d
     bool EnableTrackingOriginStageMode;  // 0x2e
@@ -52,12 +52,59 @@ struct alignas(8) Unity_XR_Oculus_OculusSettings : ::pha::game::UnityEngine_Scri
     bool TargetQuest3;  // 0x32
     bool TargetQuest3S;  // 0x33
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_Texture2D* SystemSplashScreen;  // 0x38
+    Il2CppObject* SystemSplashScreen;  // 0x38
     bool UseStickControlThumbsticks;  // 0x40
     bool OptimizeMultiviewRenderRegions;  // 0x41
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.Oculus.OculusSettings");
+        return klass;
+    }
+    uint16_t GetStereoRenderingMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStereoRenderingMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint16_t>(this);
+    }
+    bool IsEyeTrackingRequested() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEyeTrackingRequested", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x42[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_Oculus_OculusSettings) == 0x48, "sizeof(Unity_XR_Oculus_OculusSettings)");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, m_StereoRenderingModeDesktop) == 0x18, "Unity_XR_Oculus_OculusSettings.m_StereoRenderingModeDesktop");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, m_StereoRenderingModeAndroid) == 0x1c, "Unity_XR_Oculus_OculusSettings.m_StereoRenderingModeAndroid");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, SharedDepthBuffer) == 0x20, "Unity_XR_Oculus_OculusSettings.SharedDepthBuffer");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, DepthSubmission) == 0x21, "Unity_XR_Oculus_OculusSettings.DepthSubmission");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, DashSupport) == 0x22, "Unity_XR_Oculus_OculusSettings.DashSupport");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, LowOverheadMode) == 0x23, "Unity_XR_Oculus_OculusSettings.LowOverheadMode");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, OptimizeBufferDiscards) == 0x24, "Unity_XR_Oculus_OculusSettings.OptimizeBufferDiscards");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, PhaseSync) == 0x25, "Unity_XR_Oculus_OculusSettings.PhaseSync");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, SymmetricProjection) == 0x26, "Unity_XR_Oculus_OculusSettings.SymmetricProjection");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, SubsampledLayout) == 0x27, "Unity_XR_Oculus_OculusSettings.SubsampledLayout");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, FoveatedRenderingMethod) == 0x28, "Unity_XR_Oculus_OculusSettings.FoveatedRenderingMethod");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, LateLatching) == 0x2c, "Unity_XR_Oculus_OculusSettings.LateLatching");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, LateLatchingDebug) == 0x2d, "Unity_XR_Oculus_OculusSettings.LateLatchingDebug");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, EnableTrackingOriginStageMode) == 0x2e, "Unity_XR_Oculus_OculusSettings.EnableTrackingOriginStageMode");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, SpaceWarp) == 0x2f, "Unity_XR_Oculus_OculusSettings.SpaceWarp");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, TargetQuest2) == 0x30, "Unity_XR_Oculus_OculusSettings.TargetQuest2");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, TargetQuestPro) == 0x31, "Unity_XR_Oculus_OculusSettings.TargetQuestPro");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, TargetQuest3) == 0x32, "Unity_XR_Oculus_OculusSettings.TargetQuest3");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, TargetQuest3S) == 0x33, "Unity_XR_Oculus_OculusSettings.TargetQuest3S");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, SystemSplashScreen) == 0x38, "Unity_XR_Oculus_OculusSettings.SystemSplashScreen");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, UseStickControlThumbsticks) == 0x40, "Unity_XR_Oculus_OculusSettings.UseStickControlThumbsticks");
+static_assert(offsetof(Unity_XR_Oculus_OculusSettings, OptimizeMultiviewRenderRegions) == 0x41, "Unity_XR_Oculus_OculusSettings.OptimizeMultiviewRenderRegions");
 
 }  // namespace pha::game

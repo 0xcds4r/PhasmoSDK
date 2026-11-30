@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_BinaryObject : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_BinaryObject : ::pha::il2cpp::Il2CppObject {
     int32_t objectId;  // 0x10
     int32_t mapId;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.BinaryObject");
+        return klass;
+    }
+    void Set(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Write(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Read(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dump() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dump", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_BinaryObject) == 0x18, "sizeof(System_Runtime_Serialization_Formatters_Binary_BinaryObject)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryObject, objectId) == 0x10, "System_Runtime_Serialization_Formatters_Binary_BinaryObject.objectId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryObject, mapId) == 0x14, "System_Runtime_Serialization_Formatters_Binary_BinaryObject.mapId");
 
 }  // namespace pha::game

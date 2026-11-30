@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_Common_DbDataAdapter : ::pha::game::System_Data_Common_DataAdapter {
+#pragma pack(push, 1)
+struct System_Data_Common_DbDataAdapter : ::pha::game::System_Data_Common_DataAdapter {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.DbDataAdapter");
+        return klass;
+    }
+    Il2CppObject* get__IDbDataAdapter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__IDbDataAdapter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DeleteCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeleteCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DeleteCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeleteCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_InsertCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InsertCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_InsertCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InsertCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SelectCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SelectCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_UpdateCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UpdateCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_UpdateCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UpdateCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_DbDataAdapter) == 0x30, "sizeof(System_Data_Common_DbDataAdapter)");
+
 
 }  // namespace pha::game

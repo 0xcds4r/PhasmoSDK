@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,172 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_IPAddress : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_IPAddress : ::pha::il2cpp::Il2CppObject {
     uint32_t _addressOrScopeId;  // 0x10
     uint8_t _pad_0x14[0x4];
-    Il2CppArray<uint16_t>* _numbers;  // 0x18
-    ::pha::il2cpp::Il2CppString* _toString;  // 0x20
+    uint16_t _numbers;  // 0x18
+    uint8_t _pad_0x1a[0x6];
+    Il2CppString* _toString;  // 0x20
     int32_t _hashCode;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.IPAddress");
+        return klass;
+    }
+    bool get_IsIPv4() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsIPv4", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsIPv6() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsIPv6", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint32_t get_PrivateAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PrivateAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_PrivateAddress(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PrivateAddress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_PrivateScopeId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PrivateScopeId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_PrivateScopeId(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PrivateScopeId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool TryParse(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool TryWriteBytes(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryWriteBytes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void WriteIPv6Bytes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteIPv6Bytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteIPv4Bytes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteIPv4Bytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t GetAddressBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAddressBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppObject* get_AddressFamily() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AddressFamily", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int64_t get_ScopeId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ScopeId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool IsLoopback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLoopback", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool Equals(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* MapToIPv6() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MapToIPv6", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static uint8_t ThrowAddressNullException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowAddressNullException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>();
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_IPAddress) == 0x30, "sizeof(System_Net_IPAddress)");
+static_assert(offsetof(System_Net_IPAddress, _addressOrScopeId) == 0x10, "System_Net_IPAddress._addressOrScopeId");
+static_assert(offsetof(System_Net_IPAddress, _numbers) == 0x18, "System_Net_IPAddress._numbers");
+static_assert(offsetof(System_Net_IPAddress, _toString) == 0x20, "System_Net_IPAddress._toString");
+static_assert(offsetof(System_Net_IPAddress, _hashCode) == 0x28, "System_Net_IPAddress._hashCode");
 
 }  // namespace pha::game

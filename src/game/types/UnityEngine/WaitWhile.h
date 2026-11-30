@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Func_bool_;
-
-struct alignas(8) UnityEngine_WaitWhile : ::pha::game::UnityEngine_CustomYieldInstruction {
-    ::pha::game::System_Func_bool_* m_Predicate;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_WaitWhile : ::pha::game::UnityEngine_CustomYieldInstruction {
+    Il2CppObject* m_Predicate;  // 0x10
+    Il2CppObject* m_TimeoutCallback;  // 0x18
+    Il2CppObject* m_TimeoutMode;  // 0x20
+    double m_MaxExecutionTime;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.WaitWhile");
+        return klass;
+    }
+    bool get_keepWaiting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_keepWaiting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    double GetTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_WaitWhile) == 0x18, "sizeof(UnityEngine_WaitWhile)");
+static_assert(offsetof(UnityEngine_WaitWhile, m_Predicate) == 0x10, "UnityEngine_WaitWhile.m_Predicate");
+static_assert(offsetof(UnityEngine_WaitWhile, m_TimeoutCallback) == 0x18, "UnityEngine_WaitWhile.m_TimeoutCallback");
+static_assert(offsetof(UnityEngine_WaitWhile, m_TimeoutMode) == 0x20, "UnityEngine_WaitWhile.m_TimeoutMode");
+static_assert(offsetof(UnityEngine_WaitWhile, m_MaxExecutionTime) == 0x28, "UnityEngine_WaitWhile.m_MaxExecutionTime");
 
 }  // namespace pha::game

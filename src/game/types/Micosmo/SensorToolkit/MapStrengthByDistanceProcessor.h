@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Micosmo/SensorToolkit/RadialInterpolation.h"
 #include "game/types/Micosmo/SensorToolkit/SignalProcessor.h"
 
 namespace pha::game {
@@ -30,13 +30,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_MapStrengthByDistanceProcessor : ::pha::game::Micosmo_SensorToolkit_SignalProcessor {
-    int32_t Operation;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::Micosmo_SensorToolkit_RadialInterpolation RadialRange;  // 0x28
-    float MinimumStrength;  // 0x34
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_MapStrengthByDistanceProcessor : ::pha::game::Micosmo_SensorToolkit_SignalProcessor {
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* field_24() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    uint8_t _pad_0x28[0x8];
+    float field_30;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.MapStrengthByDistanceProcessor");
+        return klass;
+    }
+    bool Process(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_MapStrengthByDistanceProcessor) == 0x38, "sizeof(Micosmo_SensorToolkit_MapStrengthByDistanceProcessor)");
+static_assert(offsetof(Micosmo_SensorToolkit_MapStrengthByDistanceProcessor, field_20) == 0x20, "Micosmo_SensorToolkit_MapStrengthByDistanceProcessor.field_20");
+static_assert(offsetof(Micosmo_SensorToolkit_MapStrengthByDistanceProcessor, field_30) == 0x30, "Micosmo_SensorToolkit_MapStrengthByDistanceProcessor.field_30");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,77 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_HandPoser : ::pha::game::RootMotion_FinalIK_Poser {
-    Il2CppArray<::pha::unity::Transform*>* children;  // 0x58
-    ::pha::unity::Transform* _poseRoot;  // 0x60
-    Il2CppArray<::pha::unity::Transform*>* poseChildren;  // 0x68
-    Il2CppArray<::pha::unity::Vector3*>* defaultLocalPositions;  // 0x70
-    Il2CppArray<::pha::unity::Quaternion*>* defaultLocalRotations;  // 0x78
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_HandPoser : ::pha::game::RootMotion_FinalIK_Poser {
+    Il2CppObject* children;  // 0x78
+    Il2CppObject* _poseRoot;  // 0x80
+    Il2CppObject* poseChildren;  // 0x88
+    Il2CppObject* defaultLocalPositions;  // 0x90
+    Il2CppObject* defaultLocalRotations;  // 0x98
+    Il2CppObject* lerpLocalPositions;  // 0xa0
+    Il2CppObject* lerpLocalRotations;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.HandPoser");
+        return klass;
+    }
+    void AutoMapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoMapping", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitiatePoser() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiatePoser", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixPoserTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixPoserTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdatePoser() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePoser", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StoreCurrentPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreCurrentPose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BlendFromLastPose(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlendFromLastPose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StoreDefaultState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_HandPoser) == 0x80, "sizeof(RootMotion_FinalIK_HandPoser)");
+static_assert(offsetof(RootMotion_FinalIK_HandPoser, children) == 0x78, "RootMotion_FinalIK_HandPoser.children");
+static_assert(offsetof(RootMotion_FinalIK_HandPoser, _poseRoot) == 0x80, "RootMotion_FinalIK_HandPoser._poseRoot");
+static_assert(offsetof(RootMotion_FinalIK_HandPoser, poseChildren) == 0x88, "RootMotion_FinalIK_HandPoser.poseChildren");
+static_assert(offsetof(RootMotion_FinalIK_HandPoser, defaultLocalPositions) == 0x90, "RootMotion_FinalIK_HandPoser.defaultLocalPositions");
+static_assert(offsetof(RootMotion_FinalIK_HandPoser, defaultLocalRotations) == 0x98, "RootMotion_FinalIK_HandPoser.defaultLocalRotations");
+static_assert(offsetof(RootMotion_FinalIK_HandPoser, lerpLocalPositions) == 0xa0, "RootMotion_FinalIK_HandPoser.lerpLocalPositions");
+static_assert(offsetof(RootMotion_FinalIK_HandPoser, lerpLocalRotations) == 0xa8, "RootMotion_FinalIK_HandPoser.lerpLocalRotations");
 
 }  // namespace pha::game

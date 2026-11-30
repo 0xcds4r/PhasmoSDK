@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,116 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct GameAnalyticsSDK_Net_Threading_PriorityQueue_long__TimedBlock_;
-struct GameAnalyticsSDK_Net_TimedBlock;
-struct System_Threading_Thread;
-
-struct alignas(8) GameAnalyticsSDK_Net_Threading_GAThreading : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::GameAnalyticsSDK_Net_Threading_PriorityQueue_long__TimedBlock_* blocks;  // 0x10
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Net_Threading_GAThreading : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* blocks;  // 0x10
     Il2CppObject* threadLock;  // 0x18
-    ::pha::game::GameAnalyticsSDK_Net_TimedBlock* scheduledBlock;  // 0x20
+    Il2CppObject* scheduledBlock;  // 0x20
     bool hasScheduledBlockRun;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::System_Threading_Thread* thread;  // 0x30
+    Il2CppObject* thread;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Net.Threading.GAThreading");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void RunBlocks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunBlocks", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Run() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void PerformTaskOnGAThread(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformTaskOnGAThread", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void PerformTaskOnGAThread(Il2CppString* a0, Il2CppObject* a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformTaskOnGAThread", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ScheduleTimer(double a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScheduleTimer", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void AddTimedBlock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTimedBlock", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetNextBlock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextBlock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetScheduledBlock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScheduledBlock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void StartThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartThread", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void StopThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopThread", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool IsThreadFinished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsThreadFinished", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Net_Threading_GAThreading) == 0x38, "sizeof(GameAnalyticsSDK_Net_Threading_GAThreading)");
+static_assert(offsetof(GameAnalyticsSDK_Net_Threading_GAThreading, blocks) == 0x10, "GameAnalyticsSDK_Net_Threading_GAThreading.blocks");
+static_assert(offsetof(GameAnalyticsSDK_Net_Threading_GAThreading, threadLock) == 0x18, "GameAnalyticsSDK_Net_Threading_GAThreading.threadLock");
+static_assert(offsetof(GameAnalyticsSDK_Net_Threading_GAThreading, scheduledBlock) == 0x20, "GameAnalyticsSDK_Net_Threading_GAThreading.scheduledBlock");
+static_assert(offsetof(GameAnalyticsSDK_Net_Threading_GAThreading, hasScheduledBlockRun) == 0x28, "GameAnalyticsSDK_Net_Threading_GAThreading.hasScheduledBlockRun");
+static_assert(offsetof(GameAnalyticsSDK_Net_Threading_GAThreading, thread) == 0x30, "GameAnalyticsSDK_Net_Threading_GAThreading.thread");
 
 }  // namespace pha::game

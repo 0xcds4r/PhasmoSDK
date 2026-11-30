@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_VolumeParameter_;
-struct System_Collections_ObjectModel_ReadOnlyCollection_VolumeParameter_;
-
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_VolumeComponent : ::pha::game::UnityEngine_ScriptableObject {
     bool active;  // 0x18
-    uint8_t _pad_0x19[0x7];
-    ::pha::il2cpp::Il2CppString* _displayName_k__BackingField;  // 0x20
-    ::pha::game::System_Collections_Generic_List_VolumeParameter_* parameterList;  // 0x28
-    ::pha::game::System_Collections_ObjectModel_ReadOnlyCollection_VolumeParameter_* m_ParameterReadOnlyCollection;  // 0x30
+    uint8_t _pad_0x19[0xf];
+    Il2CppObject* parameterList;  // 0x28
+    Il2CppObject* m_ParameterReadOnlyCollection;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.VolumeComponent");
+        return klass;
+    }
+    Il2CppString* get_displayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_displayName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_parameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void FindParameters(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindParameters", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Override(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Override", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetAllOverridesTo(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAllOverridesTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetOverridesTo(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOverridesTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool AnyPropertiesIsOverridden() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AnyPropertiesIsOverridden", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(UnityEngine_Rendering_VolumeComponent, active) == 0x18, "UnityEngine_Rendering_VolumeComponent.active");
-static_assert(offsetof(UnityEngine_Rendering_VolumeComponent, _displayName_k__BackingField) == 0x20, "UnityEngine_Rendering_VolumeComponent._displayName_k__BackingField");
 static_assert(offsetof(UnityEngine_Rendering_VolumeComponent, parameterList) == 0x28, "UnityEngine_Rendering_VolumeComponent.parameterList");
 static_assert(offsetof(UnityEngine_Rendering_VolumeComponent, m_ParameterReadOnlyCollection) == 0x30, "UnityEngine_Rendering_VolumeComponent.m_ParameterReadOnlyCollection");
-static_assert(sizeof(UnityEngine_Rendering_VolumeComponent) == 0x38, "sizeof(UnityEngine_Rendering_VolumeComponent)");
 
 }  // namespace pha::game

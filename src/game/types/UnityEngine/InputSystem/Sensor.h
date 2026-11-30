@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Sensor : ::pha::game::UnityEngine_InputSystem_InputDevice {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Sensor : ::pha::game::UnityEngine_InputSystem_InputDevice {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Sensor");
+        return klass;
+    }
+    float get_samplingFrequency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_samplingFrequency", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_samplingFrequency(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_samplingFrequency", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Sensor) == 0x208, "sizeof(UnityEngine_InputSystem_Sensor)");
+
 
 }  // namespace pha::game

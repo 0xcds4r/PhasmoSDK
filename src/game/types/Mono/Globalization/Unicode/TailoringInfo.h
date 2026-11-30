@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Globalization_Unicode_TailoringInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Globalization_Unicode_TailoringInfo : ::pha::il2cpp::Il2CppObject {
     int32_t LCID;  // 0x10
     int32_t TailoringIndex;  // 0x14
     int32_t TailoringCount;  // 0x18
     bool FrenchSort;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Globalization.Unicode.TailoringInfo");
+        return klass;
+    }
     uint8_t _tail_0x1d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Globalization_Unicode_TailoringInfo) == 0x20, "sizeof(Mono_Globalization_Unicode_TailoringInfo)");
+static_assert(offsetof(Mono_Globalization_Unicode_TailoringInfo, LCID) == 0x10, "Mono_Globalization_Unicode_TailoringInfo.LCID");
+static_assert(offsetof(Mono_Globalization_Unicode_TailoringInfo, TailoringIndex) == 0x14, "Mono_Globalization_Unicode_TailoringInfo.TailoringIndex");
+static_assert(offsetof(Mono_Globalization_Unicode_TailoringInfo, TailoringCount) == 0x18, "Mono_Globalization_Unicode_TailoringInfo.TailoringCount");
+static_assert(offsetof(Mono_Globalization_Unicode_TailoringInfo, FrenchSort) == 0x1c, "Mono_Globalization_Unicode_TailoringInfo.FrenchSort");
 
 }  // namespace pha::game

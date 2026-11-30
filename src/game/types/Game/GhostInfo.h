@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/GhostTraits.h"
 #include "game/types/Photon/Pun/MonoBehaviourPun.h"
 
 namespace pha::game {
@@ -32,37 +32,30 @@ using il2cpp::Il2CppString;
 
 struct GhostAI;
 struct LevelRoom;
+struct MediaValues;
 
+#pragma pack(push, 1)
 struct GhostInfo : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::GhostTraits ghostTraits;  // 0x28
+    Il2CppObject* field_28;  // 0x28
+    uint8_t _pad_0x30[0x38];
     ::pha::game::GhostAI* ghost;  // 0x68
     ::pha::game::LevelRoom* favouriteRoom;  // 0x70
     float activityMultiplier;  // 0x78
     bool hasSetEvidence;  // 0x7c
+    uint8_t _pad_0x7d[0x3];
+    ::pha::game::MediaValues* dotsPhotoValue;  // 0x80
+    ::pha::game::MediaValues* camoPhotoValue;  // 0x88
+    ::pha::game::MediaValues* shadowPhotoValue;  // 0x90
+    ::pha::game::MediaValues* ghostPhotoValue;  // 0x98
+    ::pha::game::MediaValues* ghostHuntingVideoValue;  // 0xa0
+    ::pha::game::MediaValues* DOTSVideoValue;  // 0xa8
+    ::pha::game::MediaValues* camoGhostVideoValue;  // 0xb0
+    ::pha::game::MediaValues* shadowGhostVideoValue;  // 0xb8
+    ::pha::game::MediaValues* obakeShapeshiftVideoValue;  // 0xc0
+    ::pha::game::MediaValues* ghostVideoValue;  // 0xc8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostInfo");
         return klass;
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SyncValues(::pha::game::GhostTraits* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncValues", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SyncValuesNetworked(int32_t a0, int32_t a1, bool a2, int32_t a3, int32_t a4, bool a5, int32_t a6, int32_t a7, bool a8, Il2CppObject* a9) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncValuesNetworked", 10);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
     }
     void SyncEvidence(int32_t a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("SyncEvidence", 2);
@@ -71,14 +64,65 @@ struct GhostInfo : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    uint8_t _tail_0x7d[0x3];
+    ::pha::game::MediaValues* GetPhotoMediaValues(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPhotoMediaValues", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MediaValues*>(this, a0, a1);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SyncValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::MediaValues* GetVideoMediaValues(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVideoMediaValues", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MediaValues*>(this, a0, a1);
+    }
+    void SyncValuesNetworked(int32_t a0, int32_t a1, bool a2, int32_t a3, int32_t a4, bool a5, int32_t a6, int32_t a7, bool a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncValuesNetworked", 10);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    ::pha::game::MediaValues* GetCurrentMediaValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentMediaValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MediaValues*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(GhostInfo, ghostTraits) == 0x28, "GhostInfo.ghostTraits");
+static_assert(offsetof(GhostInfo, field_28) == 0x28, "GhostInfo.field_28");
 static_assert(offsetof(GhostInfo, ghost) == 0x68, "GhostInfo.ghost");
 static_assert(offsetof(GhostInfo, favouriteRoom) == 0x70, "GhostInfo.favouriteRoom");
 static_assert(offsetof(GhostInfo, activityMultiplier) == 0x78, "GhostInfo.activityMultiplier");
 static_assert(offsetof(GhostInfo, hasSetEvidence) == 0x7c, "GhostInfo.hasSetEvidence");
-static_assert(sizeof(GhostInfo) == 0x80, "sizeof(GhostInfo)");
+static_assert(offsetof(GhostInfo, dotsPhotoValue) == 0x80, "GhostInfo.dotsPhotoValue");
+static_assert(offsetof(GhostInfo, camoPhotoValue) == 0x88, "GhostInfo.camoPhotoValue");
+static_assert(offsetof(GhostInfo, shadowPhotoValue) == 0x90, "GhostInfo.shadowPhotoValue");
+static_assert(offsetof(GhostInfo, ghostPhotoValue) == 0x98, "GhostInfo.ghostPhotoValue");
+static_assert(offsetof(GhostInfo, ghostHuntingVideoValue) == 0xa0, "GhostInfo.ghostHuntingVideoValue");
+static_assert(offsetof(GhostInfo, DOTSVideoValue) == 0xa8, "GhostInfo.DOTSVideoValue");
+static_assert(offsetof(GhostInfo, camoGhostVideoValue) == 0xb0, "GhostInfo.camoGhostVideoValue");
+static_assert(offsetof(GhostInfo, shadowGhostVideoValue) == 0xb8, "GhostInfo.shadowGhostVideoValue");
+static_assert(offsetof(GhostInfo, obakeShapeshiftVideoValue) == 0xc0, "GhostInfo.obakeShapeshiftVideoValue");
+static_assert(offsetof(GhostInfo, ghostVideoValue) == 0xc8, "GhostInfo.ghostVideoValue");
 
 }  // namespace pha::game

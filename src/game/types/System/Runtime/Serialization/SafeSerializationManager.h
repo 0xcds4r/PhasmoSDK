@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IList_object_;
-struct System_EventHandler_SafeSerializationEventArgs_;
-struct System_RuntimeType;
-struct System_Runtime_Serialization_SerializationInfo;
-
-struct alignas(8) System_Runtime_Serialization_SafeSerializationManager : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_IList_object_* m_serializedStates;  // 0x10
-    ::pha::game::System_Runtime_Serialization_SerializationInfo* m_savedSerializationInfo;  // 0x18
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_SafeSerializationManager : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_serializedStates;  // 0x10
+    Il2CppObject* m_savedSerializationInfo;  // 0x18
     Il2CppObject* m_realObject;  // 0x20
-    ::pha::game::System_RuntimeType* m_realType;  // 0x28
-    ::pha::game::System_EventHandler_SafeSerializationEventArgs_* SerializeObjectState;  // 0x30
+    Il2CppObject* m_realType;  // 0x28
+    Il2CppObject* SerializeObjectState;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.SafeSerializationManager");
+        return klass;
+    }
+    bool get_IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CompleteSerialization(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteSerialization", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CompleteDeserialization(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteDeserialization", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeserialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_SafeSerializationManager) == 0x38, "sizeof(System_Runtime_Serialization_SafeSerializationManager)");
+static_assert(offsetof(System_Runtime_Serialization_SafeSerializationManager, m_serializedStates) == 0x10, "System_Runtime_Serialization_SafeSerializationManager.m_serializedStates");
+static_assert(offsetof(System_Runtime_Serialization_SafeSerializationManager, m_savedSerializationInfo) == 0x18, "System_Runtime_Serialization_SafeSerializationManager.m_savedSerializationInfo");
+static_assert(offsetof(System_Runtime_Serialization_SafeSerializationManager, m_realObject) == 0x20, "System_Runtime_Serialization_SafeSerializationManager.m_realObject");
+static_assert(offsetof(System_Runtime_Serialization_SafeSerializationManager, m_realType) == 0x28, "System_Runtime_Serialization_SafeSerializationManager.m_realType");
+static_assert(offsetof(System_Runtime_Serialization_SafeSerializationManager, SerializeObjectState) == 0x30, "System_Runtime_Serialization_SafeSerializationManager.SerializeObjectState");
 
 }  // namespace pha::game

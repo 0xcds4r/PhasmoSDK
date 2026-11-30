@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,115 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-
-struct alignas(8) System_Security_PermissionSet : ::pha::il2cpp::Il2CppObject {
-    int32_t state;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Collections_ArrayList* list;  // 0x18
+#pragma pack(push, 1)
+struct System_Security_PermissionSet : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* state;  // 0x10
+    Il2CppObject* list;  // 0x18
     bool _declsec;  // 0x20
     uint8_t _pad_0x21[0x7];
-    Il2CppArray<bool>* _ignored;  // 0x28
+    bool _ignored;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.PermissionSet");
+        return klass;
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Demand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Demand", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CasOnlyDemand(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CasOnlyDemand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsUnrestricted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUnrestricted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* ToXml() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToXml", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsSynchronized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSynchronized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SyncRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SyncRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_PermissionSet) == 0x30, "sizeof(System_Security_PermissionSet)");
+static_assert(offsetof(System_Security_PermissionSet, state) == 0x10, "System_Security_PermissionSet.state");
+static_assert(offsetof(System_Security_PermissionSet, list) == 0x18, "System_Security_PermissionSet.list");
+static_assert(offsetof(System_Security_PermissionSet, _declsec) == 0x20, "System_Security_PermissionSet._declsec");
+static_assert(offsetof(System_Security_PermissionSet, _ignored) == 0x28, "System_Security_PermissionSet._ignored");
 
 }  // namespace pha::game

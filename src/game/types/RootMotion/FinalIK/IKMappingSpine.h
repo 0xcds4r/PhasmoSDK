@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,27 +30,123 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKMapping_BoneMap;
+struct IKMapping_BoneMap;
 
-struct alignas(8) RootMotion_FinalIK_IKMappingSpine : ::pha::game::RootMotion_FinalIK_IKMapping {
-    Il2CppArray<::pha::unity::Transform*>* spineBones;  // 0x10
-    ::pha::unity::Transform* leftUpperArmBone;  // 0x18
-    ::pha::unity::Transform* rightUpperArmBone;  // 0x20
-    ::pha::unity::Transform* leftThighBone;  // 0x28
-    ::pha::unity::Transform* rightThighBone;  // 0x30
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKMappingSpine : ::pha::game::RootMotion_FinalIK_IKMapping {
+    Il2CppObject* spineBones;  // 0x10
+    Il2CppObject* leftUpperArmBone;  // 0x18
+    Il2CppObject* rightUpperArmBone;  // 0x20
+    Il2CppObject* leftThighBone;  // 0x28
+    Il2CppObject* rightThighBone;  // 0x30
     int32_t iterations;  // 0x38
     float twistWeight;  // 0x3c
     int32_t rootNodeIndex;  // 0x40
     uint8_t _pad_0x44[0x4];
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKMapping_BoneMap*>* spine;  // 0x48
-    ::pha::game::RootMotion_FinalIK_IKMapping_BoneMap* leftUpperArm;  // 0x50
-    ::pha::game::RootMotion_FinalIK_IKMapping_BoneMap* rightUpperArm;  // 0x58
-    ::pha::game::RootMotion_FinalIK_IKMapping_BoneMap* leftThigh;  // 0x60
-    ::pha::game::RootMotion_FinalIK_IKMapping_BoneMap* rightThigh;  // 0x68
+    ::pha::game::IKMapping_BoneMap* spine;  // 0x48
+    ::pha::game::IKMapping_BoneMap* leftUpperArm;  // 0x50
+    ::pha::game::IKMapping_BoneMap* rightUpperArm;  // 0x58
+    ::pha::game::IKMapping_BoneMap* leftThigh;  // 0x60
+    ::pha::game::IKMapping_BoneMap* rightThigh;  // 0x68
     bool useFABRIK;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKMappingSpine");
+        return klass;
+    }
+    bool IsValid(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void SetBones(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBones", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Initiate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool UseFABRIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseFABRIK", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ReadPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadPose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WritePose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WritePose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ForwardReach(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForwardReach", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BackwardReach(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BackwardReach", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MapToSolverPositions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MapToSolverPositions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x71[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKMappingSpine) == 0x78, "sizeof(RootMotion_FinalIK_IKMappingSpine)");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, spineBones) == 0x10, "RootMotion_FinalIK_IKMappingSpine.spineBones");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, leftUpperArmBone) == 0x18, "RootMotion_FinalIK_IKMappingSpine.leftUpperArmBone");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, rightUpperArmBone) == 0x20, "RootMotion_FinalIK_IKMappingSpine.rightUpperArmBone");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, leftThighBone) == 0x28, "RootMotion_FinalIK_IKMappingSpine.leftThighBone");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, rightThighBone) == 0x30, "RootMotion_FinalIK_IKMappingSpine.rightThighBone");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, iterations) == 0x38, "RootMotion_FinalIK_IKMappingSpine.iterations");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, twistWeight) == 0x3c, "RootMotion_FinalIK_IKMappingSpine.twistWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, rootNodeIndex) == 0x40, "RootMotion_FinalIK_IKMappingSpine.rootNodeIndex");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, spine) == 0x48, "RootMotion_FinalIK_IKMappingSpine.spine");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, leftUpperArm) == 0x50, "RootMotion_FinalIK_IKMappingSpine.leftUpperArm");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, rightUpperArm) == 0x58, "RootMotion_FinalIK_IKMappingSpine.rightUpperArm");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, leftThigh) == 0x60, "RootMotion_FinalIK_IKMappingSpine.leftThigh");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, rightThigh) == 0x68, "RootMotion_FinalIK_IKMappingSpine.rightThigh");
+static_assert(offsetof(RootMotion_FinalIK_IKMappingSpine, useFABRIK) == 0x70, "RootMotion_FinalIK_IKMappingSpine.useFABRIK");
 
 }  // namespace pha::game

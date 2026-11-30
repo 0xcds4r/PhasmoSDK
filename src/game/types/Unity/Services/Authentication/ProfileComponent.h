@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_ProfileEventArgs_;
-
-struct alignas(8) Unity_Services_Authentication_ProfileComponent : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_ProfileEventArgs_* ProfileChange;  // 0x10
-    ::pha::il2cpp::Il2CppString* _current;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_ProfileComponent : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* ProfileChange;  // 0x10
+    Il2CppString* _current;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.ProfileComponent");
+        return klass;
+    }
+    Il2CppString* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetProfile(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetProfile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_ProfileComponent) == 0x20, "sizeof(Unity_Services_Authentication_ProfileComponent)");
+static_assert(offsetof(Unity_Services_Authentication_ProfileComponent, ProfileChange) == 0x10, "Unity_Services_Authentication_ProfileComponent.ProfileChange");
+static_assert(offsetof(Unity_Services_Authentication_ProfileComponent, _current) == 0x18, "Unity_Services_Authentication_ProfileComponent._current");
 
 }  // namespace pha::game

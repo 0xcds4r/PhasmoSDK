@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,617 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_InputSystem : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputSystem : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputSystem");
+        return klass;
+    }
+    static void add_onLayoutChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onLayoutChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onLayoutChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onLayoutChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterLayoutOverride(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterLayoutOverride", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RegisterLayoutMatcher(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterLayoutMatcher", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RegisterLayoutBuilder(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterLayoutBuilder", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void RemoveLayout(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLayout", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* TryFindMatchingLayout(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryFindMatchingLayout", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* ListLayouts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ListLayouts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ListLayoutsBasedOn(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ListLayoutsBasedOn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* LoadLayout(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadLayout", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* GetNameOfBaseLayout(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameOfBaseLayout", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool IsFirstLayoutBasedOnSecond(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFirstLayoutBasedOnSecond", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void RegisterProcessor(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterProcessor", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* TryGetProcessor(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetProcessor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ListProcessors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ListProcessors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_devices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_devices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_disconnectedDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disconnectedDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void add_onDeviceChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onDeviceChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onDeviceChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onDeviceChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onDeviceCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onDeviceCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onDeviceCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onDeviceCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onFindLayoutForDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onFindLayoutForDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onFindLayoutForDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onFindLayoutForDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static float get_pollingFrequency() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pollingFrequency", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void set_pollingFrequency(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pollingFrequency", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* AddDevice(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDevice", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void RemoveDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void FlushDisconnectedDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushDisconnectedDevices", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* GetDevice(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetDevice", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetDeviceById(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceById", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetUnsupportedDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnsupportedDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t GetUnsupportedDevices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnsupportedDevices", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void EnableDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DisableDevice(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableDevice", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool TrySyncDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySyncDevice", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void ResetDevice(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetDevice", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool TryResetDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryResetDevice", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void PauseHaptics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PauseHaptics", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ResumeHaptics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResumeHaptics", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ResetHaptics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetHaptics", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* FindControl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindControl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FindControls(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindControls", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool get_isProcessingEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isProcessingEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_onEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_onEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_onAnyButtonPress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onAnyButtonPress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void QueueEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void QueueConfigChangeEvent(Il2CppObject* a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueConfigChangeEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void QueueTextEvent(Il2CppObject* a0, char16_t a1, double a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueueTextEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Update(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onBeforeUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onBeforeUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onBeforeUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onBeforeUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onAfterUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onAfterUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onAfterUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onAfterUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_settings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_settings", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onSettingsChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onSettingsChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onSettingsChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onSettingsChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void EnableActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableActions", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void DisableActions(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableActions", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_actions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_actions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_actions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_actions", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onActionsChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onActionsChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onActionsChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onActionsChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onActionChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onActionChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onActionChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onActionChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RegisterInteraction(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterInteraction", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* TryGetInteraction(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInteraction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ListInteractions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ListInteractions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void RegisterBindingComposite(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterBindingComposite", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* TryGetBindingComposite(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetBindingComposite", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void DisableAllEnabledActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableAllEnabledActions", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* ListEnabledActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ListEnabledActions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t ListEnabledActions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ListEnabledActions", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* get_remoting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_remoting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_runInBackground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runInBackground", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_runInBackground(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_runInBackground", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static float get_scrollWheelDeltaPerTick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollWheelDeltaPerTick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static Il2CppObject* get_metrics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_metrics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void RunInitializeInPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunInitializeInPlayer", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void EnsureInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureInitialized", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void InitializeInPlayer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeInPlayer", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RunInitialUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunInitialUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void PerformDefaultPluginInitialization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformDefaultPluginInitialization", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputSystem) == 0x10, "sizeof(UnityEngine_InputSystem_InputSystem)");
+
 
 }  // namespace pha::game

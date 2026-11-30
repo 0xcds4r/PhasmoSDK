@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Span_char_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Text_ValueStringBuilder : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<char16_t>* _arrayToReturnToPool;  // 0x10
-    ::pha::game::System_Span_char_ _chars;  // 0x18
-    int32_t _pos;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct System_Text_ValueStringBuilder {
+    char16_t _arrayToReturnToPool;  // 0x0
+    uint8_t _pad_0x2[0x6];
+    Il2CppObject* _chars;  // 0x8
+    uint8_t _pad_0x10[0x8];
+    int32_t _pos;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.ValueStringBuilder");
+        return klass;
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool TryCopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryCopyTo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Insert(int32_t a0, char16_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Append(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Append(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AppendSlow(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendSlow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Append(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Append", {"System.Char", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* AppendSpan(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendSpan", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void GrowAndAppend(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrowAndAppend", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Grow(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_ValueStringBuilder) == 0x30, "sizeof(System_Text_ValueStringBuilder)");
+static_assert(offsetof(System_Text_ValueStringBuilder, _arrayToReturnToPool) == 0x0, "System_Text_ValueStringBuilder._arrayToReturnToPool");
+static_assert(offsetof(System_Text_ValueStringBuilder, _chars) == 0x8, "System_Text_ValueStringBuilder._chars");
+static_assert(offsetof(System_Text_ValueStringBuilder, _pos) == 0x18, "System_Text_ValueStringBuilder._pos");
 
 }  // namespace pha::game

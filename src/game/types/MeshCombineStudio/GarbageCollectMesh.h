@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Mesh;
-
-struct alignas(8) MeshCombineStudio_GarbageCollectMesh : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Mesh* mesh;  // 0x20
+#pragma pack(push, 1)
+struct MeshCombineStudio_GarbageCollectMesh : ::pha::unity::MonoBehaviour {
+    Il2CppObject* mesh;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.GarbageCollectMesh");
+        return klass;
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_GarbageCollectMesh) == 0x28, "sizeof(MeshCombineStudio_GarbageCollectMesh)");
+static_assert(offsetof(MeshCombineStudio_GarbageCollectMesh, mesh) == 0x20, "MeshCombineStudio_GarbageCollectMesh.mesh");
 
 }  // namespace pha::game

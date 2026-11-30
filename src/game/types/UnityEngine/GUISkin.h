@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,41 +30,488 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__GUIStyle_;
-struct UnityEngine_Font;
-struct UnityEngine_GUISettings;
-struct UnityEngine_GUIStyle;
-
-struct alignas(8) UnityEngine_GUISkin : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_Font* m_Font;  // 0x18
-    ::pha::game::UnityEngine_GUIStyle* m_box;  // 0x20
-    ::pha::game::UnityEngine_GUIStyle* m_button;  // 0x28
-    ::pha::game::UnityEngine_GUIStyle* m_toggle;  // 0x30
-    ::pha::game::UnityEngine_GUIStyle* m_label;  // 0x38
-    ::pha::game::UnityEngine_GUIStyle* m_textField;  // 0x40
-    ::pha::game::UnityEngine_GUIStyle* m_textArea;  // 0x48
-    ::pha::game::UnityEngine_GUIStyle* m_window;  // 0x50
-    ::pha::game::UnityEngine_GUIStyle* m_horizontalSlider;  // 0x58
-    ::pha::game::UnityEngine_GUIStyle* m_horizontalSliderThumb;  // 0x60
-    ::pha::game::UnityEngine_GUIStyle* m_horizontalSliderThumbExtent;  // 0x68
-    ::pha::game::UnityEngine_GUIStyle* m_verticalSlider;  // 0x70
-    ::pha::game::UnityEngine_GUIStyle* m_verticalSliderThumb;  // 0x78
-    ::pha::game::UnityEngine_GUIStyle* m_verticalSliderThumbExtent;  // 0x80
-    ::pha::game::UnityEngine_GUIStyle* m_SliderMixed;  // 0x88
-    ::pha::game::UnityEngine_GUIStyle* m_horizontalScrollbar;  // 0x90
-    ::pha::game::UnityEngine_GUIStyle* m_horizontalScrollbarThumb;  // 0x98
-    ::pha::game::UnityEngine_GUIStyle* m_horizontalScrollbarLeftButton;  // 0xa0
-    ::pha::game::UnityEngine_GUIStyle* m_horizontalScrollbarRightButton;  // 0xa8
-    ::pha::game::UnityEngine_GUIStyle* m_verticalScrollbar;  // 0xb0
-    ::pha::game::UnityEngine_GUIStyle* m_verticalScrollbarThumb;  // 0xb8
-    ::pha::game::UnityEngine_GUIStyle* m_verticalScrollbarUpButton;  // 0xc0
-    ::pha::game::UnityEngine_GUIStyle* m_verticalScrollbarDownButton;  // 0xc8
-    ::pha::game::UnityEngine_GUIStyle* m_ScrollView;  // 0xd0
-    Il2CppArray<::pha::game::UnityEngine_GUIStyle*>* m_CustomStyles;  // 0xd8
-    ::pha::game::UnityEngine_GUISettings* m_Settings;  // 0xe0
-    ::pha::game::System_Collections_Generic_Dictionary_string__GUIStyle_* m_Styles;  // 0xe8
+#pragma pack(push, 1)
+struct UnityEngine_GUISkin : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* m_Font;  // 0x18
+    Il2CppObject* m_box;  // 0x20
+    Il2CppObject* m_button;  // 0x28
+    Il2CppObject* m_toggle;  // 0x30
+    Il2CppObject* m_label;  // 0x38
+    Il2CppObject* m_textField;  // 0x40
+    Il2CppObject* m_textArea;  // 0x48
+    Il2CppObject* m_window;  // 0x50
+    Il2CppObject* m_horizontalSlider;  // 0x58
+    Il2CppObject* m_horizontalSliderThumb;  // 0x60
+    Il2CppObject* m_horizontalSliderThumbExtent;  // 0x68
+    Il2CppObject* m_verticalSlider;  // 0x70
+    Il2CppObject* m_verticalSliderThumb;  // 0x78
+    Il2CppObject* m_verticalSliderThumbExtent;  // 0x80
+    Il2CppObject* m_SliderMixed;  // 0x88
+    Il2CppObject* m_horizontalScrollbar;  // 0x90
+    Il2CppObject* m_horizontalScrollbarThumb;  // 0x98
+    Il2CppObject* m_horizontalScrollbarLeftButton;  // 0xa0
+    Il2CppObject* m_horizontalScrollbarRightButton;  // 0xa8
+    Il2CppObject* m_verticalScrollbar;  // 0xb0
+    Il2CppObject* m_verticalScrollbarThumb;  // 0xb8
+    Il2CppObject* m_verticalScrollbarUpButton;  // 0xc0
+    Il2CppObject* m_verticalScrollbarDownButton;  // 0xc8
+    Il2CppObject* m_ScrollView;  // 0xd0
+    Il2CppObject* m_CustomStyles;  // 0xd8
+    Il2CppObject* m_Settings;  // 0xe0
+    Il2CppObject* m_Styles;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GUISkin");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void CleanupRoots() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupRoots", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppObject* get_font() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_font", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_font(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_font", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_box() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_box", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_box(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_box", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_label() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_label", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_label(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_label", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_textField() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textField", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_textField(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textField", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_textArea() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textArea", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_textArea(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textArea", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_button() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_button", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_button(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_button", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_toggle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toggle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_toggle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toggle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_window() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_window", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_window(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_window", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_horizontalSlider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalSlider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_horizontalSlider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalSlider", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_horizontalSliderThumb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalSliderThumb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_horizontalSliderThumb(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalSliderThumb", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_horizontalSliderThumbExtent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalSliderThumbExtent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_horizontalSliderThumbExtent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalSliderThumbExtent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sliderMixed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sliderMixed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sliderMixed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sliderMixed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_verticalSlider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalSlider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_verticalSlider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalSlider", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_verticalSliderThumb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalSliderThumb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_verticalSliderThumb(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalSliderThumb", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_verticalSliderThumbExtent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalSliderThumbExtent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_verticalSliderThumbExtent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalSliderThumbExtent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_horizontalScrollbar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalScrollbar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_horizontalScrollbar(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalScrollbar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_horizontalScrollbarThumb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalScrollbarThumb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_horizontalScrollbarThumb(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalScrollbarThumb", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_horizontalScrollbarLeftButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalScrollbarLeftButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_horizontalScrollbarLeftButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalScrollbarLeftButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_horizontalScrollbarRightButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalScrollbarRightButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_horizontalScrollbarRightButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalScrollbarRightButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_verticalScrollbar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalScrollbar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_verticalScrollbar(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalScrollbar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_verticalScrollbarThumb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalScrollbarThumb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_verticalScrollbarThumb(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalScrollbarThumb", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_verticalScrollbarUpButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalScrollbarUpButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_verticalScrollbarUpButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalScrollbarUpButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_verticalScrollbarDownButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalScrollbarDownButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_verticalScrollbarDownButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalScrollbarDownButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_scrollView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scrollView(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollView", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_customStyles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_customStyles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_customStyles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_customStyles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_error() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_error", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Apply() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Apply", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BuildStyleCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildStyleCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetStyle(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* FindStyle(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindStyle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void MakeCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeCurrent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GUISkin) == 0xf0, "sizeof(UnityEngine_GUISkin)");
+static_assert(offsetof(UnityEngine_GUISkin, m_Font) == 0x18, "UnityEngine_GUISkin.m_Font");
+static_assert(offsetof(UnityEngine_GUISkin, m_box) == 0x20, "UnityEngine_GUISkin.m_box");
+static_assert(offsetof(UnityEngine_GUISkin, m_button) == 0x28, "UnityEngine_GUISkin.m_button");
+static_assert(offsetof(UnityEngine_GUISkin, m_toggle) == 0x30, "UnityEngine_GUISkin.m_toggle");
+static_assert(offsetof(UnityEngine_GUISkin, m_label) == 0x38, "UnityEngine_GUISkin.m_label");
+static_assert(offsetof(UnityEngine_GUISkin, m_textField) == 0x40, "UnityEngine_GUISkin.m_textField");
+static_assert(offsetof(UnityEngine_GUISkin, m_textArea) == 0x48, "UnityEngine_GUISkin.m_textArea");
+static_assert(offsetof(UnityEngine_GUISkin, m_window) == 0x50, "UnityEngine_GUISkin.m_window");
+static_assert(offsetof(UnityEngine_GUISkin, m_horizontalSlider) == 0x58, "UnityEngine_GUISkin.m_horizontalSlider");
+static_assert(offsetof(UnityEngine_GUISkin, m_horizontalSliderThumb) == 0x60, "UnityEngine_GUISkin.m_horizontalSliderThumb");
+static_assert(offsetof(UnityEngine_GUISkin, m_horizontalSliderThumbExtent) == 0x68, "UnityEngine_GUISkin.m_horizontalSliderThumbExtent");
+static_assert(offsetof(UnityEngine_GUISkin, m_verticalSlider) == 0x70, "UnityEngine_GUISkin.m_verticalSlider");
+static_assert(offsetof(UnityEngine_GUISkin, m_verticalSliderThumb) == 0x78, "UnityEngine_GUISkin.m_verticalSliderThumb");
+static_assert(offsetof(UnityEngine_GUISkin, m_verticalSliderThumbExtent) == 0x80, "UnityEngine_GUISkin.m_verticalSliderThumbExtent");
+static_assert(offsetof(UnityEngine_GUISkin, m_SliderMixed) == 0x88, "UnityEngine_GUISkin.m_SliderMixed");
+static_assert(offsetof(UnityEngine_GUISkin, m_horizontalScrollbar) == 0x90, "UnityEngine_GUISkin.m_horizontalScrollbar");
+static_assert(offsetof(UnityEngine_GUISkin, m_horizontalScrollbarThumb) == 0x98, "UnityEngine_GUISkin.m_horizontalScrollbarThumb");
+static_assert(offsetof(UnityEngine_GUISkin, m_horizontalScrollbarLeftButton) == 0xa0, "UnityEngine_GUISkin.m_horizontalScrollbarLeftButton");
+static_assert(offsetof(UnityEngine_GUISkin, m_horizontalScrollbarRightButton) == 0xa8, "UnityEngine_GUISkin.m_horizontalScrollbarRightButton");
+static_assert(offsetof(UnityEngine_GUISkin, m_verticalScrollbar) == 0xb0, "UnityEngine_GUISkin.m_verticalScrollbar");
+static_assert(offsetof(UnityEngine_GUISkin, m_verticalScrollbarThumb) == 0xb8, "UnityEngine_GUISkin.m_verticalScrollbarThumb");
+static_assert(offsetof(UnityEngine_GUISkin, m_verticalScrollbarUpButton) == 0xc0, "UnityEngine_GUISkin.m_verticalScrollbarUpButton");
+static_assert(offsetof(UnityEngine_GUISkin, m_verticalScrollbarDownButton) == 0xc8, "UnityEngine_GUISkin.m_verticalScrollbarDownButton");
+static_assert(offsetof(UnityEngine_GUISkin, m_ScrollView) == 0xd0, "UnityEngine_GUISkin.m_ScrollView");
+static_assert(offsetof(UnityEngine_GUISkin, m_CustomStyles) == 0xd8, "UnityEngine_GUISkin.m_CustomStyles");
+static_assert(offsetof(UnityEngine_GUISkin, m_Settings) == 0xe0, "UnityEngine_GUISkin.m_Settings");
+static_assert(offsetof(UnityEngine_GUISkin, m_Styles) == 0xe8, "UnityEngine_GUISkin.m_Styles");
 
 }  // namespace pha::game

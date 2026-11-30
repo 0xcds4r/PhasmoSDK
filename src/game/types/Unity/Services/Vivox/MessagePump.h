@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Vivox_MessagePump_RunLoop;
+struct MessagePump_RunLoop;
 
-struct alignas(8) Unity_Services_Vivox_MessagePump : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Vivox_MessagePump_RunLoop* MainLoopRun;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_MessagePump : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::MessagePump_RunLoop* MainLoopRun;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.MessagePump");
+        return klass;
+    }
+    void add_MainLoopRun(::pha::game::MessagePump_RunLoop* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_MainLoopRun", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_MainLoopRun(::pha::game::MessagePump_RunLoop* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_MainLoopRun", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void RunUntil(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunUntil", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RunOnce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunOnce", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool IsDone(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDone", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_MessagePump) == 0x18, "sizeof(Unity_Services_Vivox_MessagePump)");
+static_assert(offsetof(Unity_Services_Vivox_MessagePump, MainLoopRun) == 0x10, "Unity_Services_Vivox_MessagePump.MainLoopRun");
 
 }  // namespace pha::game

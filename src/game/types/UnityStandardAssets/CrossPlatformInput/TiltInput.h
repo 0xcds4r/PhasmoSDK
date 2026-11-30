@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis;
-struct UnityStandardAssets_CrossPlatformInput_TiltInput_AxisMapping;
+struct TiltInput_AxisMapping;
 
-struct alignas(8) UnityStandardAssets_CrossPlatformInput_TiltInput : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityStandardAssets_CrossPlatformInput_TiltInput_AxisMapping* mapping;  // 0x20
-    int32_t tiltAroundAxis;  // 0x28
-    float fullTiltAngle;  // 0x2c
+#pragma pack(push, 1)
+struct UnityStandardAssets_CrossPlatformInput_TiltInput : ::pha::unity::MonoBehaviour {
+    ::pha::game::TiltInput_AxisMapping* mapping;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    float fullTiltAngle() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
     float centreAngleOffset;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityStandardAssets_CrossPlatformInput_CrossPlatformInputManager_VirtualAxis* m_SteerAxis;  // 0x38
+    Il2CppObject* field_38;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.CrossPlatformInput.TiltInput");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_CrossPlatformInput_TiltInput) == 0x40, "sizeof(UnityStandardAssets_CrossPlatformInput_TiltInput)");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TiltInput, mapping) == 0x20, "UnityStandardAssets_CrossPlatformInput_TiltInput.mapping");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TiltInput, field_28) == 0x28, "UnityStandardAssets_CrossPlatformInput_TiltInput.field_28");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TiltInput, centreAngleOffset) == 0x30, "UnityStandardAssets_CrossPlatformInput_TiltInput.centreAngleOffset");
+static_assert(offsetof(UnityStandardAssets_CrossPlatformInput_TiltInput, field_38) == 0x38, "UnityStandardAssets_CrossPlatformInput_TiltInput.field_38");
 
 }  // namespace pha::game

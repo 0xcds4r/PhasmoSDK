@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,184 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataTable;
-
-struct alignas(8) System_Data_ExpressionNode : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataTable* _table;  // 0x10
+#pragma pack(push, 1)
+struct System_Data_ExpressionNode : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _table;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.ExpressionNode");
+        return klass;
+    }
+    Il2CppObject* get_FormatProvider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FormatProvider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsSqlColumn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSqlColumn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_table() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_table", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void BindTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Bind(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Eval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Eval(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Eval(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Eval", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsConstant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsConstant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTableConstant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTableConstant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasLocalAggregate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasLocalAggregate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasRemoteAggregate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasRemoteAggregate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* Optimize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Optimize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool DependsOn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DependsOn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool IsInteger(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInteger", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsIntegerSql(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsIntegerSql", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSigned(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSigned", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSignedSql(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSignedSql", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsUnsigned(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUnsigned", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsUnsignedSql(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUnsignedSql", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsNumeric(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNumeric", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsNumericSql(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNumericSql", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsFloat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFloat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsFloatSql(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFloatSql", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_ExpressionNode) == 0x18, "sizeof(System_Data_ExpressionNode)");
+static_assert(offsetof(System_Data_ExpressionNode, _table) == 0x10, "System_Data_ExpressionNode._table");
 
 }  // namespace pha::game

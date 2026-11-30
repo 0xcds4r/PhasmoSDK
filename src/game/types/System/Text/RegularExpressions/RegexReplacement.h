@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_int_;
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) System_Text_RegularExpressions_RegexReplacement : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_string_* _strings;  // 0x10
-    ::pha::game::System_Collections_Generic_List_int_* _rules;  // 0x18
-    ::pha::il2cpp::Il2CppString* _Pattern_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_RegexReplacement : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _strings;  // 0x10
+    Il2CppObject* _rules;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexReplacement");
+        return klass;
+    }
+    static Il2CppObject* GetOrCreate(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrCreate", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppString* get_Pattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Pattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void ReplacementImpl(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplacementImpl", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReplacementImplRTL(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplacementImplRTL", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* Replace(Il2CppObject* a0, Il2CppString* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Replace", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexReplacement) == 0x28, "sizeof(System_Text_RegularExpressions_RegexReplacement)");
+static_assert(offsetof(System_Text_RegularExpressions_RegexReplacement, _strings) == 0x10, "System_Text_RegularExpressions_RegexReplacement._strings");
+static_assert(offsetof(System_Text_RegularExpressions_RegexReplacement, _rules) == 0x18, "System_Text_RegularExpressions_RegexReplacement._rules");
 
 }  // namespace pha::game

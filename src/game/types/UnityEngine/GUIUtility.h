@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,484 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_GUIUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_GUIUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GUIUtility");
+        return klass;
+    }
+    static float get_pixelsPerPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pixelsPerPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void set_pixelsPerPoint(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pixelsPerPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_guiDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_guiDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_mouseUsed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mouseUsed", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_textFieldInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textFieldInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_textFieldInput(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textFieldInput", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* get_systemCopyBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_systemCopyBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void set_systemCopyBuffer(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_systemCopyBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t Internal_GetControlID(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetControlID", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t GetControlID(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetControlID", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void BeginContainerFromOwner(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginContainerFromOwner", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void BeginContainer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginContainer", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Internal_EndContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_EndContainer", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static int32_t CheckForTabEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForTabEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void SetKeyboardControlToFirstControlId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKeyboardControlToFirstControlId", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SetKeyboardControlToLastControlId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKeyboardControlToLastControlId", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool HasFocusableControls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasFocusableControls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool OwnsId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OwnsId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* AlignRectToDevice(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlignRectToDevice", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppString* get_compositionString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compositionString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void set_imeCompositionMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_imeCompositionMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_compositionCursorPos(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_compositionCursorPos", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t Internal_GetHotControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetHotControl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t Internal_GetKeyboardControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetKeyboardControl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void Internal_SetHotControl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetHotControl", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Internal_SetKeyboardControl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetKeyboardControl", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* Internal_GetDefaultSkin(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetDefaultSkin", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void Internal_ExitGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_ExitGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void MarkGUIChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkGUIChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static int32_t GetControlID(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetControlID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* GetStateObject(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStateObject", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool get_guiIsExiting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_guiIsExiting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_guiIsExiting(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_guiIsExiting", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_hotControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hotControl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_hotControl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hotControl", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void TakeCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TakeCapture", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void RemoveCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCapture", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static int32_t get_keyboardControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_keyboardControl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_keyboardControl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_keyboardControl", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool HasKeyFocus(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasKeyFocus", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void ExitGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExitGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* GetDefaultSkin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultSkin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ProcessEvent(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void EndContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndContainer", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void BeginGUI(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginGUI", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void DestroyGUI(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyGUI", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void EndGUI(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndGUI", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool EndGUIFromException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndGUIFromException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool EndContainerGUIFromException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndContainerGUIFromException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void ResetGlobalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetGlobalState", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool IsExitGUIException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsExitGUIException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool ShouldRethrowException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldRethrowException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void CheckOnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckOnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static float RoundToPixelGrid(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RoundToPixelGrid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static Il2CppObject* AlignRectToDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlignRectToDevice", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool HitTest(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("HitTest", {"UnityEngine.Rect", "UnityEngine.Vector2", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool HitTest(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("HitTest", {"UnityEngine.Rect", "UnityEngine.Vector2", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool HitTest(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HitTest", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void get_systemCopyBuffer_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_systemCopyBuffer_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_systemCopyBuffer_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_systemCopyBuffer_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t Internal_GetControlID_Injected(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetControlID_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static void BeginContainerFromOwner_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginContainerFromOwner_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void BeginContainer_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginContainer_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t CheckForTabEvent_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForTabEvent_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void AlignRectToDevice_Injected(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlignRectToDevice_Injected", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void get_compositionString_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compositionString_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_compositionCursorPos_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_compositionCursorPos_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GUIUtility) == 0x10, "sizeof(UnityEngine_GUIUtility)");
+
 
 }  // namespace pha::game

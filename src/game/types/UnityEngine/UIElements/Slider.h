@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/BaseSlider_float_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_Slider : ::pha::game::UnityEngine_UIElements_BaseSlider_float_ {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Slider : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Slider");
+        return klass;
+    }
+    void ApplyInputDeviceDelta(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyInputDeviceDelta", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    float SliderLerpUnclamped(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SliderLerpUnclamped", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    float SliderNormalizeValue(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SliderNormalizeValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    float SliderRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SliderRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float ParseStringToValue(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseStringToValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    void ComputeValueFromKey(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeValueFromKey", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Slider) == 0x4a0, "sizeof(UnityEngine_UIElements_Slider)");
+
 
 }  // namespace pha::game

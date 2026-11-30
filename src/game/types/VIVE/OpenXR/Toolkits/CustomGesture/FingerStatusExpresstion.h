@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusExpresstion : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusExpresstion : ::pha::il2cpp::Il2CppObject {
     bool Is;  // 0x10
     uint8_t _pad_0x11[0x3];
-    int32_t Status;  // 0x14
+    ::pha::game::CGEnums_FingerStatus Status;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.CustomGesture.FingerStatusExpresstion");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusExpresstion) == 0x18, "sizeof(VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusExpresstion)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusExpresstion, Is) == 0x10, "VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusExpresstion.Is");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusExpresstion, Status) == 0x14, "VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusExpresstion.Status");
 
 }  // namespace pha::game

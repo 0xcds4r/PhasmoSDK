@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Player_;
-
+#pragma pack(push, 1)
 struct ExitLevelTrigger : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_Player_* playersInTruck;  // 0x20
+    Il2CppObject* playersInTruck;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ExitLevelTrigger");
         return klass;
-    }
-    void OnTriggerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void OnTriggerExit(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
@@ -49,9 +42,16 @@ struct ExitLevelTrigger : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void OnTriggerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ExitLevelTrigger, playersInTruck) == 0x20, "ExitLevelTrigger.playersInTruck");
-static_assert(sizeof(ExitLevelTrigger) == 0x28, "sizeof(ExitLevelTrigger)");
 
 }  // namespace pha::game

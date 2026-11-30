@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Reactor/MetaProgressTarget_Animator_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Reactor_Targets_ProgressTargets_AnimatorProgressTarget : ::pha::game::Doozy_Runtime_Reactor_MetaProgressTarget_Animator_ {
-    ::pha::il2cpp::Il2CppString* ParameterName;  // 0x30
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Targets_ProgressTargets_AnimatorProgressTarget : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x20];
+    Il2CppString* ParameterName;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Targets.ProgressTargets.AnimatorProgressTarget");
+        return klass;
+    }
+    void set_parameterName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parameterName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_parameterName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parameterName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void UpdateTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Targets_ProgressTargets_AnimatorProgressTarget) == 0x38, "sizeof(Doozy_Runtime_Reactor_Targets_ProgressTargets_AnimatorProgressTarget)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Targets_ProgressTargets_AnimatorProgressTarget, ParameterName) == 0x30, "Doozy_Runtime_Reactor_Targets_ProgressTargets_AnimatorProgressTarget.ParameterName");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_Text;
-struct UnityEngine_Events_UnityEvent;
+struct HoldButton;
 
+#pragma pack(push, 1)
 struct AreYouSure : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* popupTransform;  // 0x20
+    Il2CppObject* popupTransform;  // 0x20
     bool animate;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::UnityEngine_Events_UnityEvent* onYes;  // 0x30
-    ::pha::game::UnityEngine_Events_UnityEvent* onNo;  // 0x38
-    ::pha::game::TMPro_TMP_Text* titleText;  // 0x40
-    ::pha::unity::GameObject* okButton;  // 0x48
-    ::pha::unity::GameObject* yesButton;  // 0x50
-    ::pha::unity::GameObject* noButton;  // 0x58
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    bool holdToConfirm;  // 0x40
+    uint8_t _pad_0x41[0x7];
+    ::pha::game::HoldButton* holdButton;  // 0x48
+    Il2CppObject* titleText;  // 0x50
+    Il2CppObject* descriptionText;  // 0x58
+    Il2CppObject* yesButtonText;  // 0x60
+    Il2CppObject* noButtonText;  // 0x68
+    Il2CppObject* okButtonText;  // 0x70
+    Il2CppObject* okButton;  // 0x78
+    Il2CppObject* yesButton;  // 0x80
+    Il2CppObject* noButton;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AreYouSure");
         return klass;
     }
-    void SetupAndShow(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, bool a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupAndShow", 4);
+    void SetupAndShow(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppString* a3, Il2CppString* a4, Il2CppString* a5, bool a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupAndShow", 8);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1, a2, a3);
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
     }
     void Yes() {
         static const il2cpp::Method method = StaticClass().GetMethod("Yes", 0);
@@ -58,12 +66,12 @@ struct AreYouSure : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void No() {
-        static const il2cpp::Method method = StaticClass().GetMethod("No", 0);
+    void SetupAndShow1Option(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupAndShow1Option", 3);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1, a2);
     }
     void AnimateIn() {
         static const il2cpp::Method method = StaticClass().GetMethod("AnimateIn", 0);
@@ -72,12 +80,19 @@ struct AreYouSure : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Show(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Show", 1);
+    void SetTextData(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTextData", 5);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void No() {
+        static const il2cpp::Method method = StaticClass().GetMethod("No", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Hide() {
         static const il2cpp::Method method = StaticClass().GetMethod("Hide", 0);
@@ -86,23 +101,29 @@ struct AreYouSure : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Disable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
+    void SetupAndShow2Options(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppString* a3, Il2CppString* a4, Il2CppString* a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupAndShow2Options", 7);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AreYouSure, popupTransform) == 0x20, "AreYouSure.popupTransform");
 static_assert(offsetof(AreYouSure, animate) == 0x28, "AreYouSure.animate");
-static_assert(offsetof(AreYouSure, onYes) == 0x30, "AreYouSure.onYes");
-static_assert(offsetof(AreYouSure, onNo) == 0x38, "AreYouSure.onNo");
-static_assert(offsetof(AreYouSure, titleText) == 0x40, "AreYouSure.titleText");
-static_assert(offsetof(AreYouSure, okButton) == 0x48, "AreYouSure.okButton");
-static_assert(offsetof(AreYouSure, yesButton) == 0x50, "AreYouSure.yesButton");
-static_assert(offsetof(AreYouSure, noButton) == 0x58, "AreYouSure.noButton");
-static_assert(sizeof(AreYouSure) == 0x60, "sizeof(AreYouSure)");
+static_assert(offsetof(AreYouSure, field_30) == 0x30, "AreYouSure.field_30");
+static_assert(offsetof(AreYouSure, field_38) == 0x38, "AreYouSure.field_38");
+static_assert(offsetof(AreYouSure, holdToConfirm) == 0x40, "AreYouSure.holdToConfirm");
+static_assert(offsetof(AreYouSure, holdButton) == 0x48, "AreYouSure.holdButton");
+static_assert(offsetof(AreYouSure, titleText) == 0x50, "AreYouSure.titleText");
+static_assert(offsetof(AreYouSure, descriptionText) == 0x58, "AreYouSure.descriptionText");
+static_assert(offsetof(AreYouSure, yesButtonText) == 0x60, "AreYouSure.yesButtonText");
+static_assert(offsetof(AreYouSure, noButtonText) == 0x68, "AreYouSure.noButtonText");
+static_assert(offsetof(AreYouSure, okButtonText) == 0x70, "AreYouSure.okButtonText");
+static_assert(offsetof(AreYouSure, okButton) == 0x78, "AreYouSure.okButton");
+static_assert(offsetof(AreYouSure, yesButton) == 0x80, "AreYouSure.yesButton");
+static_assert(offsetof(AreYouSure, noButton) == 0x88, "AreYouSure.noButton");
 
 }  // namespace pha::game

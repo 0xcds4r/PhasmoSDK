@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudSave_Internal_ICloudSaveApiErrorHandlerDepr;
-struct Unity_Services_CloudSave_Internal_ICustomDataService;
-struct Unity_Services_CloudSave_Internal_IPlayerDataApiClient;
-struct Unity_Services_CloudSave_Internal_IPlayerDataService;
-
-struct alignas(8) Unity_Services_CloudSave_Internal_DataService : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_CloudSave_Internal_IPlayerDataApiClient* m_playerDataApiClient;  // 0x10
-    ::pha::game::Unity_Services_CloudSave_Internal_ICloudSaveApiErrorHandlerDepr* m_ErrorHandlerDepr;  // 0x18
-    ::pha::game::Unity_Services_CloudSave_Internal_IPlayerDataService* _Player_k__BackingField;  // 0x20
-    ::pha::game::Unity_Services_CloudSave_Internal_ICustomDataService* _Custom_k__BackingField;  // 0x28
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_DataService : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_playerDataApiClient;  // 0x10
+    Il2CppObject* m_ErrorHandlerDepr;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.DataService");
+        return klass;
+    }
+    Il2CppObject* get_Player() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Player", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Custom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Custom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_DataService) == 0x30, "sizeof(Unity_Services_CloudSave_Internal_DataService)");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_DataService, m_playerDataApiClient) == 0x10, "Unity_Services_CloudSave_Internal_DataService.m_playerDataApiClient");
+static_assert(offsetof(Unity_Services_CloudSave_Internal_DataService, m_ErrorHandlerDepr) == 0x18, "Unity_Services_CloudSave_Internal_DataService.m_ErrorHandlerDepr");
 
 }  // namespace pha::game

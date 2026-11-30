@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,28 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_BoolParameter;
-struct UnityEngine_Rendering_ClampedFloatParameter;
-struct UnityEngine_Rendering_ClampedIntParameter;
-struct UnityEngine_Rendering_ColorParameter;
-struct UnityEngine_Rendering_MinFloatParameter;
-struct UnityEngine_Rendering_TextureParameter;
-struct UnityEngine_Rendering_Universal_DownscaleParameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_Bloom : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_ClampedIntParameter* skipIterations;  // 0x38
-    ::pha::game::UnityEngine_Rendering_MinFloatParameter* threshold;  // 0x40
-    ::pha::game::UnityEngine_Rendering_MinFloatParameter* intensity;  // 0x48
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* scatter;  // 0x50
-    ::pha::game::UnityEngine_Rendering_MinFloatParameter* clamp;  // 0x58
-    ::pha::game::UnityEngine_Rendering_ColorParameter* tint;  // 0x60
-    ::pha::game::UnityEngine_Rendering_BoolParameter* highQualityFiltering;  // 0x68
-    ::pha::game::UnityEngine_Rendering_Universal_DownscaleParameter* downscale;  // 0x70
-    ::pha::game::UnityEngine_Rendering_ClampedIntParameter* maxIterations;  // 0x78
-    ::pha::game::UnityEngine_Rendering_TextureParameter* dirtTexture;  // 0x80
-    ::pha::game::UnityEngine_Rendering_MinFloatParameter* dirtIntensity;  // 0x88
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Bloom : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* skipIterations;  // 0x38
+    Il2CppObject* threshold;  // 0x40
+    Il2CppObject* intensity;  // 0x48
+    Il2CppObject* scatter;  // 0x50
+    Il2CppObject* clamp;  // 0x58
+    Il2CppObject* tint;  // 0x60
+    Il2CppObject* highQualityFiltering;  // 0x68
+    Il2CppObject* downscale;  // 0x70
+    Il2CppObject* maxIterations;  // 0x78
+    Il2CppObject* dirtTexture;  // 0x80
+    Il2CppObject* dirtIntensity;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Bloom");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Bloom) == 0x90, "sizeof(UnityEngine_Rendering_Universal_Bloom)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Bloom, skipIterations) == 0x38, "UnityEngine_Rendering_Universal_Bloom.skipIterations");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Bloom, threshold) == 0x40, "UnityEngine_Rendering_Universal_Bloom.threshold");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Bloom, intensity) == 0x48, "UnityEngine_Rendering_Universal_Bloom.intensity");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Bloom, scatter) == 0x50, "UnityEngine_Rendering_Universal_Bloom.scatter");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Bloom, clamp) == 0x58, "UnityEngine_Rendering_Universal_Bloom.clamp");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Bloom, tint) == 0x60, "UnityEngine_Rendering_Universal_Bloom.tint");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Bloom, highQualityFiltering) == 0x68, "UnityEngine_Rendering_Universal_Bloom.highQualityFiltering");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Bloom, downscale) == 0x70, "UnityEngine_Rendering_Universal_Bloom.downscale");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Bloom, maxIterations) == 0x78, "UnityEngine_Rendering_Universal_Bloom.maxIterations");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Bloom, dirtTexture) == 0x80, "UnityEngine_Rendering_Universal_Bloom.dirtTexture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Bloom, dirtIntensity) == 0x88, "UnityEngine_Rendering_Universal_Bloom.dirtIntensity");
 
 }  // namespace pha::game

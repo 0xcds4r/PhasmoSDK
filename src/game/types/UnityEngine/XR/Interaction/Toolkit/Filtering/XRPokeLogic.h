@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,209 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_Transform__HashSetList_object__;
-struct System_Collections_Generic_Dictionary_object__Transform_;
-struct System_Collections_Generic_Dictionary_object__Vector3_;
-struct System_Collections_Generic_Dictionary_object__bool_;
-struct System_Collections_Generic_Dictionary_object__float_;
-struct UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdData;
-struct Unity_XR_CoreUtils_Bindings_Variables_BindableVariable_PokeStateData_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic : ::pha::il2cpp::Il2CppObject {
-    float _interactionAxisLength_k__BackingField;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::Unity_XR_CoreUtils_Bindings_Variables_BindableVariable_PokeStateData_* m_PokeStateData;  // 0x18
-    ::pha::unity::Transform* m_InitialTransform;  // 0x20
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdData* m_PokeThresholdData;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* m_PokeStateData;  // 0x18
+    Il2CppObject* m_InitialTransform;  // 0x20
+    Il2CppObject* m_PokeThresholdData;  // 0x28
     float m_SelectEntranceVectorDotThreshold;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Collections_Generic_Dictionary_object__Vector3_* m_LastHoverEnterLocalPosition;  // 0x38
-    ::pha::game::System_Collections_Generic_Dictionary_object__Transform_* m_LastHoveredTransform;  // 0x40
-    ::pha::game::System_Collections_Generic_Dictionary_object__bool_* m_HoldingHoverCheck;  // 0x48
-    ::pha::game::System_Collections_Generic_Dictionary_Transform__HashSetList_object__* m_HoveredInteractorsOnThisTransform;  // 0x50
-    ::pha::game::System_Collections_Generic_Dictionary_object__float_* m_LastInteractorPressDepth;  // 0x58
+    Il2CppObject* m_LastHoveredTransform;  // 0x38
+    Il2CppObject* m_HoldingHoverCheck;  // 0x40
+    Il2CppObject* m_HoveredInteractorsOnThisTransform;  // 0x48
+    Il2CppObject* m_LastInteractorPressDepth;  // 0x50
+    Il2CppObject* m_LastRequirementsMet;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Filtering.XRPokeLogic");
+        return klass;
+    }
+    float get_interactionAxisLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionAxisLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_interactionAxisLength(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactionAxisLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pokeStateData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pokeStateData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Initialize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetPokeDepth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPokeDepth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool MeetsRequirementsForSelectAction(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MeetsRequirementsForSelectAction", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    bool IsPokeDataValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPokeDataValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* CalculateInteractionPoint(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateInteractionPoint", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool CalculateHoverRequirements(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateHoverRequirements", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool CheckVelocity(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckVelocity", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    static void CalculatePokeParams(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculatePokeParams", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void CalculateInteractionPoint(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateInteractionPoint", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    float CalculateDepthPercent(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateDepthPercent", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    static bool IsVelocitySufficient(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsVelocitySufficient", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool CalculateRequirements(bool a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateRequirements", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void UpdatePokeStateData(bool a0, bool a1, float a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePokeStateData", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    Il2CppObject* ComputeRotatedDepthEvaluationAxis(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeRotatedDepthEvaluationAxis", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    float ComputeInteractionAxisLength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeInteractionAxisLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void OnHoverEntered(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverEntered", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnHoverExited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetPokeStateData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetPokeStateData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* ComputeBounds(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeBounds", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* BoundsLocalToWorld(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BoundsLocalToWorld", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void DrawGizmos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawGizmos", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic) == 0x60, "sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic, m_PokeStateData) == 0x18, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic.m_PokeStateData");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic, m_InitialTransform) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic.m_InitialTransform");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic, m_PokeThresholdData) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic.m_PokeThresholdData");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic, m_SelectEntranceVectorDotThreshold) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic.m_SelectEntranceVectorDotThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic, m_LastHoveredTransform) == 0x38, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic.m_LastHoveredTransform");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic, m_HoldingHoverCheck) == 0x40, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic.m_HoldingHoverCheck");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic, m_HoveredInteractorsOnThisTransform) == 0x48, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic.m_HoveredInteractorsOnThisTransform");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic, m_LastInteractorPressDepth) == 0x50, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic.m_LastInteractorPressDepth");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic, m_LastRequirementsMet) == 0x58, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic.m_LastRequirementsMet");
 
 }  // namespace pha::game

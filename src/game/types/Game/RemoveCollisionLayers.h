@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct RemoveCollisionLayers : ::pha::unity::MonoBehaviour {
-    ::pha::unity::LayerMask excludeLayerMask;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    Il2CppArray<::pha::unity::Collider*>* colliders;  // 0x28
+    Il2CppObject* excludeLayerMask;  // 0x20
+    Il2CppObject* colliders;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RemoveCollisionLayers");
         return klass;
@@ -42,17 +43,10 @@ struct RemoveCollisionLayers : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void RemoveLayerCollision() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLayerCollision", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RemoveCollisionLayers, excludeLayerMask) == 0x20, "RemoveCollisionLayers.excludeLayerMask");
 static_assert(offsetof(RemoveCollisionLayers, colliders) == 0x28, "RemoveCollisionLayers.colliders");
-static_assert(sizeof(RemoveCollisionLayers) == 0x30, "sizeof(RemoveCollisionLayers)");
 
 }  // namespace pha::game

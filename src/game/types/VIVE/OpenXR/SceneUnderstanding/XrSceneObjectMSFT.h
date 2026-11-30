@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_SceneUnderstanding_XrSceneObjectMSFT : ::pha::il2cpp::Il2CppObject {
-    int32_t objectType;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct VIVE_OpenXR_SceneUnderstanding_XrSceneObjectMSFT {
+    Il2CppObject* objectType;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrSceneObjectMSFT");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneObjectMSFT) == 0x18, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneObjectMSFT)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneObjectMSFT, objectType) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrSceneObjectMSFT.objectType");
 
 }  // namespace pha::game

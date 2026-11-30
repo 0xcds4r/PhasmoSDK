@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,36 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_Player;
-struct System_Collections_Generic_List_Component_;
-struct System_Collections_Generic_List_IOnPhotonViewControllerChange_;
-struct System_Collections_Generic_List_IOnPhotonViewOwnerChange_;
-struct System_Collections_Generic_List_IOnPhotonViewPreNetDestroy_;
-struct System_Collections_Generic_List_object_;
-struct System_Collections_Generic_Queue_PhotonView_CallbackTargetChange_;
+struct Player;
 
-struct alignas(8) Photon_Pun_PhotonView : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct Photon_Pun_PhotonView : ::pha::unity::MonoBehaviour {
     uint8_t Group;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t prefixField;  // 0x24
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* instantiationDataField;  // 0x28
-    ::pha::game::System_Collections_Generic_List_object_* lastOnSerializeDataSent;  // 0x30
-    ::pha::game::System_Collections_Generic_List_object_* syncValues;  // 0x38
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* lastOnSerializeDataReceived;  // 0x40
-    int32_t Synchronization;  // 0x48
-    bool mixedModeIsReliable;  // 0x4c
-    uint8_t _pad_0x4d[0x3];
-    int32_t OwnershipTransfer;  // 0x50
-    int32_t observableSearch;  // 0x54
-    ::pha::game::System_Collections_Generic_List_Component_* ObservedComponents;  // 0x58
-    Il2CppArray<::pha::unity::MonoBehaviour*>* RpcMonoBehaviours;  // 0x60
-    bool _IsMine_k__BackingField;  // 0x68
-    uint8_t _pad_0x69[0x7];
-    ::pha::game::Photon_Realtime_Player* _Controller_k__BackingField;  // 0x70
-    int32_t _CreatorActorNr_k__BackingField;  // 0x78
-    bool _AmOwner_k__BackingField;  // 0x7c
-    uint8_t _pad_0x7d[0x3];
-    ::pha::game::Photon_Realtime_Player* _Owner_k__BackingField;  // 0x80
+    Il2CppObject* instantiationDataField;  // 0x28
+    Il2CppObject* lastOnSerializeDataSent;  // 0x30
+    Il2CppObject* syncValues;  // 0x38
+    Il2CppObject* lastOnSerializeDataReceived;  // 0x40
+    Il2CppObject* Synchronization;  // 0x48
+    bool mixedModeIsReliable() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
+    Il2CppObject* OwnershipTransfer;  // 0x50
+    ::pha::game::PhotonView_ObservableSearch observableSearch() const { ::pha::game::PhotonView_ObservableSearch value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x54, sizeof(value)); return value; }
+    Il2CppObject* ObservedComponents;  // 0x58
+    Il2CppObject* RpcMonoBehaviours;  // 0x60
+    uint8_t _pad_0x68[0x20];
     int32_t ownerActorNr;  // 0x88
     int32_t controllerActorNr;  // 0x8c
     int32_t sceneViewId;  // 0x90
@@ -65,12 +54,359 @@ struct alignas(8) Photon_Pun_PhotonView : ::pha::unity::MonoBehaviour {
     bool isRuntimeInstantiated;  // 0x9c
     bool removedFromLocalViewList;  // 0x9d
     uint8_t _pad_0x9e[0x2];
-    ::pha::game::System_Collections_Generic_Queue_PhotonView_CallbackTargetChange_* CallbackChangeQueue;  // 0xa0
-    ::pha::game::System_Collections_Generic_List_IOnPhotonViewPreNetDestroy_* OnPreNetDestroyCallbacks;  // 0xa8
-    ::pha::game::System_Collections_Generic_List_IOnPhotonViewOwnerChange_* OnOwnerChangeCallbacks;  // 0xb0
-    ::pha::game::System_Collections_Generic_List_IOnPhotonViewControllerChange_* OnControllerChangeCallbacks;  // 0xb8
+    Il2CppObject* CallbackChangeQueue;  // 0xa0
+    Il2CppObject* OnPreNetDestroyCallbacks;  // 0xa8
+    Il2CppObject* OnOwnerChangeCallbacks;  // 0xb0
+    Il2CppObject* OnControllerChangeCallbacks;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.PhotonView");
+        return klass;
+    }
+    int32_t get_Prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Prefix(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Prefix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_InstantiationData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InstantiationData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_InstantiationData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InstantiationData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsSceneView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSceneView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsRoomView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRoomView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsOwnerActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOwnerActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsMine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsMine(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsMine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AmController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AmController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::Player* get_Controller() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Controller", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Player*>(this);
+    }
+    void set_Controller(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Controller", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_CreatorActorNr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CreatorActorNr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_CreatorActorNr(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CreatorActorNr", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AmOwner() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AmOwner", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AmOwner(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AmOwner", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Player* get_Owner() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Owner", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Player*>(this);
+    }
+    void set_Owner(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Owner", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_OwnerActorNr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OwnerActorNr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_OwnerActorNr(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OwnerActorNr", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ControllerActorNr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ControllerActorNr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ControllerActorNr(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ControllerActorNr", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ViewID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ViewID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ViewID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ViewID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetPhotonView(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetPhotonView", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RebuildControllerCache(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RebuildControllerCache", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPreNetDestroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPreNetDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RequestOwnership() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestOwnership", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TransferOwnership(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TransferOwnership", {"Player"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TransferOwnership(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TransferOwnership", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FindObservables(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindObservables", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SerializeView(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeView", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DeserializeView(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeView", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DeserializeComponent(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeComponent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeComponent(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeComponent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void RefreshRpcMonoBehaviourCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshRpcMonoBehaviourCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RPC(Il2CppString* a0, ::pha::game::Player* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RPC", {"System.String", "Player", "System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void RpcSecure(Il2CppString* a0, ::pha::game::Player* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RpcSecure", {"System.String", "Player", "System.Boolean", "System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static Il2CppObject* Get(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Get", {"UnityEngine.Component"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Find(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Find", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void AddCallbackTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCallbackTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveCallbackTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCallbackTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateCallbackLists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCallbackLists", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_PhotonView) == 0xc0, "sizeof(Photon_Pun_PhotonView)");
+static_assert(offsetof(Photon_Pun_PhotonView, Group) == 0x20, "Photon_Pun_PhotonView.Group");
+static_assert(offsetof(Photon_Pun_PhotonView, prefixField) == 0x24, "Photon_Pun_PhotonView.prefixField");
+static_assert(offsetof(Photon_Pun_PhotonView, instantiationDataField) == 0x28, "Photon_Pun_PhotonView.instantiationDataField");
+static_assert(offsetof(Photon_Pun_PhotonView, lastOnSerializeDataSent) == 0x30, "Photon_Pun_PhotonView.lastOnSerializeDataSent");
+static_assert(offsetof(Photon_Pun_PhotonView, syncValues) == 0x38, "Photon_Pun_PhotonView.syncValues");
+static_assert(offsetof(Photon_Pun_PhotonView, lastOnSerializeDataReceived) == 0x40, "Photon_Pun_PhotonView.lastOnSerializeDataReceived");
+static_assert(offsetof(Photon_Pun_PhotonView, Synchronization) == 0x48, "Photon_Pun_PhotonView.Synchronization");
+static_assert(offsetof(Photon_Pun_PhotonView, OwnershipTransfer) == 0x50, "Photon_Pun_PhotonView.OwnershipTransfer");
+static_assert(offsetof(Photon_Pun_PhotonView, ObservedComponents) == 0x58, "Photon_Pun_PhotonView.ObservedComponents");
+static_assert(offsetof(Photon_Pun_PhotonView, RpcMonoBehaviours) == 0x60, "Photon_Pun_PhotonView.RpcMonoBehaviours");
+static_assert(offsetof(Photon_Pun_PhotonView, ownerActorNr) == 0x88, "Photon_Pun_PhotonView.ownerActorNr");
+static_assert(offsetof(Photon_Pun_PhotonView, controllerActorNr) == 0x8c, "Photon_Pun_PhotonView.controllerActorNr");
+static_assert(offsetof(Photon_Pun_PhotonView, sceneViewId) == 0x90, "Photon_Pun_PhotonView.sceneViewId");
+static_assert(offsetof(Photon_Pun_PhotonView, viewIdField) == 0x94, "Photon_Pun_PhotonView.viewIdField");
+static_assert(offsetof(Photon_Pun_PhotonView, InstantiationId) == 0x98, "Photon_Pun_PhotonView.InstantiationId");
+static_assert(offsetof(Photon_Pun_PhotonView, isRuntimeInstantiated) == 0x9c, "Photon_Pun_PhotonView.isRuntimeInstantiated");
+static_assert(offsetof(Photon_Pun_PhotonView, removedFromLocalViewList) == 0x9d, "Photon_Pun_PhotonView.removedFromLocalViewList");
+static_assert(offsetof(Photon_Pun_PhotonView, CallbackChangeQueue) == 0xa0, "Photon_Pun_PhotonView.CallbackChangeQueue");
+static_assert(offsetof(Photon_Pun_PhotonView, OnPreNetDestroyCallbacks) == 0xa8, "Photon_Pun_PhotonView.OnPreNetDestroyCallbacks");
+static_assert(offsetof(Photon_Pun_PhotonView, OnOwnerChangeCallbacks) == 0xb0, "Photon_Pun_PhotonView.OnOwnerChangeCallbacks");
+static_assert(offsetof(Photon_Pun_PhotonView, OnControllerChangeCallbacks) == 0xb8, "Photon_Pun_PhotonView.OnControllerChangeCallbacks");
 
 }  // namespace pha::game

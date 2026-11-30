@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_ThreadPoolWorkQueue_QueueSegment;
+struct ThreadPoolWorkQueue_QueueSegment;
 
-struct alignas(8) System_Threading_ThreadPoolWorkQueue : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_ThreadPoolWorkQueue_QueueSegment* queueHead;  // 0x10
-    ::pha::game::System_Threading_ThreadPoolWorkQueue_QueueSegment* queueTail;  // 0x18
+#pragma pack(push, 1)
+struct System_Threading_ThreadPoolWorkQueue : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::ThreadPoolWorkQueue_QueueSegment* queueHead;  // 0x10
+    ::pha::game::ThreadPoolWorkQueue_QueueSegment* queueTail;  // 0x18
     int32_t numOutstandingThreadRequests;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.ThreadPoolWorkQueue");
+        return klass;
+    }
+    Il2CppObject* EnsureCurrentThreadHasQueue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureCurrentThreadHasQueue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void EnsureThreadRequested() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureThreadRequested", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MarkThreadRequestSatisfied() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkThreadRequestSatisfied", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Enqueue(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enqueue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool LocalFindAndPop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocalFindAndPop", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Dequeue(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dequeue", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static bool Dispatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_ThreadPoolWorkQueue) == 0x28, "sizeof(System_Threading_ThreadPoolWorkQueue)");
+static_assert(offsetof(System_Threading_ThreadPoolWorkQueue, queueHead) == 0x10, "System_Threading_ThreadPoolWorkQueue.queueHead");
+static_assert(offsetof(System_Threading_ThreadPoolWorkQueue, queueTail) == 0x18, "System_Threading_ThreadPoolWorkQueue.queueTail");
+static_assert(offsetof(System_Threading_ThreadPoolWorkQueue, numOutstandingThreadRequests) == 0x20, "System_Threading_ThreadPoolWorkQueue.numOutstandingThreadRequests");
 
 }  // namespace pha::game

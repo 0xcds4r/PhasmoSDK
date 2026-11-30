@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputAction/CallbackContext.h"
+#include "game/types/InputAction/CallbackContext.h"
 
 namespace pha::game {
 
@@ -29,17 +30,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_PlayerInput;
-
-struct alignas(8) Doozy_Runtime_UIManager_InputSignalData : ::pha::il2cpp::Il2CppObject {
-    int32_t _playerIndex_k__BackingField;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_InputSystem_InputAction_CallbackContext _callbackContext_k__BackingField;  // 0x18
-    ::pha::game::UnityEngine_InputSystem_PlayerInput* _playerInput_k__BackingField;  // 0x28
-    int32_t _inputActionName_k__BackingField;  // 0x30
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_InputSignalData {
+    int32_t _playerIndex_k__BackingField;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    ::pha::game::InputAction_CallbackContext _callbackContext_k__BackingField;  // 0x8
+    Il2CppObject* _playerInput_k__BackingField;  // 0x18
+    Il2CppObject* _inputActionName_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.InputSignalData");
+        return klass;
+    }
+    Il2CppObject* get_playerInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_inputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    int32_t get_playerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_ignorePlayerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignorePlayerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::u__d28__d26__d23__d1e__d33__d31__d2b__d32__d2e_ get_inputActionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputActionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d28__d26__d23__d1e__d33__d31__d2b__d32__d2e_>(this);
+    }
+    static bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    bool get_hasPlayerInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasPlayerInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::InputAction_CallbackContext get_callbackContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_callbackContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputAction_CallbackContext>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_InputSignalData) == 0x38, "sizeof(Doozy_Runtime_UIManager_InputSignalData)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_ProfilerStatsProjectSettings : ::pha::game::UnityEngine_ScriptableObject {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* states;  // 0x18
+#pragma pack(push, 1)
+struct ProfilerStats_ProfilerStatsProjectSettings : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppString* states;  // 0x18
     bool autoGenStateEnumClass;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t analysisHistogramValuesCount;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.ProfilerStatsProjectSettings");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_ProfilerStatsProjectSettings) == 0x28, "sizeof(ProfilerStats_ProfilerStatsProjectSettings)");
+static_assert(offsetof(ProfilerStats_ProfilerStatsProjectSettings, states) == 0x18, "ProfilerStats_ProfilerStatsProjectSettings.states");
+static_assert(offsetof(ProfilerStats_ProfilerStatsProjectSettings, autoGenStateEnumClass) == 0x20, "ProfilerStats_ProfilerStatsProjectSettings.autoGenStateEnumClass");
+static_assert(offsetof(ProfilerStats_ProfilerStatsProjectSettings, analysisHistogramValuesCount) == 0x24, "ProfilerStats_ProfilerStatsProjectSettings.analysisHistogramValuesCount");
 
 }  // namespace pha::game

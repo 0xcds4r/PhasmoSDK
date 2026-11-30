@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Profiling_ProfilerRecorderSample : ::pha::il2cpp::Il2CppObject {
-    int64_t value;  // 0x10
-    int64_t count;  // 0x18
-    int64_t refValue;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Profiling_ProfilerRecorderSample {
+    int64_t value;  // 0x0
+    int64_t count;  // 0x8
+    int64_t refValue;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Profiling.ProfilerRecorderSample");
+        return klass;
+    }
+    int64_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Profiling_ProfilerRecorderSample) == 0x28, "sizeof(Unity_Profiling_ProfilerRecorderSample)");
+static_assert(offsetof(Unity_Profiling_ProfilerRecorderSample, value) == 0x0, "Unity_Profiling_ProfilerRecorderSample.value");
+static_assert(offsetof(Unity_Profiling_ProfilerRecorderSample, count) == 0x8, "Unity_Profiling_ProfilerRecorderSample.count");
+static_assert(offsetof(Unity_Profiling_ProfilerRecorderSample, refValue) == 0x10, "Unity_Profiling_ProfilerRecorderSample.refValue");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,11 +29,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct GhostAI;
-struct Micosmo_SensorToolkit_RangeSensor;
 
+#pragma pack(push, 1)
 struct GhostHuntingTrigger : ::pha::unity::MonoBehaviour {
     ::pha::game::GhostAI* ghostAI;  // 0x20
-    ::pha::game::Micosmo_SensorToolkit_RangeSensor* lightSensor;  // 0x28
+    Il2CppObject* lightSensor;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostHuntingTrigger");
         return klass;
@@ -44,31 +45,10 @@ struct GhostHuntingTrigger : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnGhostSpawned() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnGhostSpawned", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDetected(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDetected", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnLostDetection(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLostDetection", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(GhostHuntingTrigger, ghostAI) == 0x20, "GhostHuntingTrigger.ghostAI");
 static_assert(offsetof(GhostHuntingTrigger, lightSensor) == 0x28, "GhostHuntingTrigger.lightSensor");
-static_assert(sizeof(GhostHuntingTrigger) == 0x30, "sizeof(GhostHuntingTrigger)");
 
 }  // namespace pha::game

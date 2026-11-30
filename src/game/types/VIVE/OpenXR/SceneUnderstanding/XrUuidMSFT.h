@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT {
     uint8_t byte0;  // 0x0
     uint8_t byte1;  // 0x1
@@ -45,8 +47,29 @@ struct VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT {
     uint8_t byte14;  // 0xe
     uint8_t byte15;  // 0xf
     uint8_t byte16;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrUuidMSFT");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT) == 0x11, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte0) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte0");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte1) == 0x1, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte1");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte2) == 0x2, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte2");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte3) == 0x3, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte3");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte4) == 0x4, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte4");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte5) == 0x5, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte5");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte6) == 0x6, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte6");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte7) == 0x7, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte7");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte8) == 0x8, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte8");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte9) == 0x9, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte9");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte10) == 0xa, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte10");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte11) == 0xb, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte11");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte12) == 0xc, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte12");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte13) == 0xd, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte13");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte14) == 0xe, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte14");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte15) == 0xf, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte15");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT, byte16) == 0x10, "VIVE_OpenXR_SceneUnderstanding_XrUuidMSFT.byte16");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/UIManager/Animators/BaseTargetComponentAnimator_UISelectable_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseTargetComponentAnimator_UISelectable_ {
-    bool IsOn;  // 0x48
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x38];
+    bool field_48;  // 0x48
     uint8_t _pad_0x49[0x3];
-    int32_t ToggleCommand;  // 0x4c
+    Il2CppObject* field_4c;  // 0x4c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Animators.BaseUISelectableAnimator");
+        return klass;
+    }
+    bool get_controllerIsButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controllerIsButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_controllerIsToggle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controllerIsToggle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsStateEnabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsStateEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Play(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Play", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator) == 0x50, "sizeof(Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator, field_48) == 0x48, "Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator.field_48");
+static_assert(offsetof(Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator, field_4c) == 0x4c, "Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator.field_4c");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_ReaderWriterCount : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Threading_ReaderWriterCount : ::pha::il2cpp::Il2CppObject {
     int64_t lockID;  // 0x10
     int32_t readercount;  // 0x18
     int32_t writercount;  // 0x1c
     int32_t upgradecount;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Threading_ReaderWriterCount* next;  // 0x28
+    Il2CppObject* next;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.ReaderWriterCount");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_ReaderWriterCount) == 0x30, "sizeof(System_Threading_ReaderWriterCount)");
+static_assert(offsetof(System_Threading_ReaderWriterCount, lockID) == 0x10, "System_Threading_ReaderWriterCount.lockID");
+static_assert(offsetof(System_Threading_ReaderWriterCount, readercount) == 0x18, "System_Threading_ReaderWriterCount.readercount");
+static_assert(offsetof(System_Threading_ReaderWriterCount, writercount) == 0x1c, "System_Threading_ReaderWriterCount.writercount");
+static_assert(offsetof(System_Threading_ReaderWriterCount, upgradecount) == 0x20, "System_Threading_ReaderWriterCount.upgradecount");
+static_assert(offsetof(System_Threading_ReaderWriterCount, next) == 0x28, "System_Threading_ReaderWriterCount.next");
 
 }  // namespace pha::game

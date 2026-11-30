@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,32 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Player;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Events_UnityEvent;
+struct LocalPlayer;
+struct NetworkedStamina;
 
+#pragma pack(push, 1)
 struct PlayerStamina : ::pha::unity::MonoBehaviour {
-    ::pha::unity::AudioSource* outOfStaminaSource;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* outOfBreathMale;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* outOfBreathFemale;  // 0x30
-    ::pha::game::Player* player;  // 0x38
-    bool maleSoundsOverride;  // 0x40
-    bool femaleSoundsOverride;  // 0x41
-    bool isMoving;  // 0x42
-    bool canSprint;  // 0x43
-    bool isSprinting;  // 0x44
-    bool isWalking;  // 0x45
-    bool draining;  // 0x46
-    bool canDrainStamina;  // 0x47
-    bool newIsSprinting;  // 0x48
-    bool newIsWalking;  // 0x49
-    bool staminaDrained;  // 0x4a
-    bool delayed;  // 0x4b
-    float currentStaminaRecharge;  // 0x4c
-    float currentStamina;  // 0x50
-    float restoreDelay;  // 0x54
-    ::pha::game::UnityEngine_Events_UnityEvent* OnStaminaDrained;  // 0x58
-    ::pha::game::UnityEngine_Events_UnityEvent* OnStaminaRestored;  // 0x60
+    ::pha::game::LocalPlayer* player;  // 0x20
+    ::pha::game::NetworkedStamina* networkedStamina;  // 0x28
+    bool field_30;  // 0x30
+    bool field_31;  // 0x31
+    bool field_32;  // 0x32
+    bool field_33;  // 0x33
+    bool field_34;  // 0x34
+    bool field_35;  // 0x35
+    bool field_36;  // 0x36
+    bool field_37;  // 0x37
+    bool field_38;  // 0x38
+    bool field_39;  // 0x39
+    uint8_t _pad_0x3a[0x2];
+    float field_3c;  // 0x3c
+    float field_40;  // 0x40
+    float field_44;  // 0x44
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* field_58;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerStamina");
         return klass;
@@ -92,106 +91,26 @@ struct PlayerStamina : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this, a0);
     }
-    void DrainStamina() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DrainStamina", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DrainStaminaBy(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DrainStaminaBy", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void StartDraining() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartDraining", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StopDraining() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopDraining", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StaminaDrained() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StaminaDrained", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RegainStamina() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RegainStamina", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RestoreStamina() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RestoreStamina", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ForceOutOfBreatheLocal() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceOutOfBreatheLocal", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void PlayOutOfBreathSound(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayOutOfBreathSound", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SyncSprint(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncSprint", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SyncWalk(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncWalk", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(PlayerStamina, outOfStaminaSource) == 0x20, "PlayerStamina.outOfStaminaSource");
-static_assert(offsetof(PlayerStamina, outOfBreathMale) == 0x28, "PlayerStamina.outOfBreathMale");
-static_assert(offsetof(PlayerStamina, outOfBreathFemale) == 0x30, "PlayerStamina.outOfBreathFemale");
-static_assert(offsetof(PlayerStamina, player) == 0x38, "PlayerStamina.player");
-static_assert(offsetof(PlayerStamina, maleSoundsOverride) == 0x40, "PlayerStamina.maleSoundsOverride");
-static_assert(offsetof(PlayerStamina, femaleSoundsOverride) == 0x41, "PlayerStamina.femaleSoundsOverride");
-static_assert(offsetof(PlayerStamina, isMoving) == 0x42, "PlayerStamina.isMoving");
-static_assert(offsetof(PlayerStamina, canSprint) == 0x43, "PlayerStamina.canSprint");
-static_assert(offsetof(PlayerStamina, isSprinting) == 0x44, "PlayerStamina.isSprinting");
-static_assert(offsetof(PlayerStamina, isWalking) == 0x45, "PlayerStamina.isWalking");
-static_assert(offsetof(PlayerStamina, draining) == 0x46, "PlayerStamina.draining");
-static_assert(offsetof(PlayerStamina, canDrainStamina) == 0x47, "PlayerStamina.canDrainStamina");
-static_assert(offsetof(PlayerStamina, newIsSprinting) == 0x48, "PlayerStamina.newIsSprinting");
-static_assert(offsetof(PlayerStamina, newIsWalking) == 0x49, "PlayerStamina.newIsWalking");
-static_assert(offsetof(PlayerStamina, staminaDrained) == 0x4a, "PlayerStamina.staminaDrained");
-static_assert(offsetof(PlayerStamina, delayed) == 0x4b, "PlayerStamina.delayed");
-static_assert(offsetof(PlayerStamina, currentStaminaRecharge) == 0x4c, "PlayerStamina.currentStaminaRecharge");
-static_assert(offsetof(PlayerStamina, currentStamina) == 0x50, "PlayerStamina.currentStamina");
-static_assert(offsetof(PlayerStamina, restoreDelay) == 0x54, "PlayerStamina.restoreDelay");
-static_assert(offsetof(PlayerStamina, OnStaminaDrained) == 0x58, "PlayerStamina.OnStaminaDrained");
-static_assert(offsetof(PlayerStamina, OnStaminaRestored) == 0x60, "PlayerStamina.OnStaminaRestored");
-static_assert(sizeof(PlayerStamina) == 0x68, "sizeof(PlayerStamina)");
+static_assert(offsetof(PlayerStamina, player) == 0x20, "PlayerStamina.player");
+static_assert(offsetof(PlayerStamina, networkedStamina) == 0x28, "PlayerStamina.networkedStamina");
+static_assert(offsetof(PlayerStamina, field_30) == 0x30, "PlayerStamina.field_30");
+static_assert(offsetof(PlayerStamina, field_31) == 0x31, "PlayerStamina.field_31");
+static_assert(offsetof(PlayerStamina, field_32) == 0x32, "PlayerStamina.field_32");
+static_assert(offsetof(PlayerStamina, field_33) == 0x33, "PlayerStamina.field_33");
+static_assert(offsetof(PlayerStamina, field_34) == 0x34, "PlayerStamina.field_34");
+static_assert(offsetof(PlayerStamina, field_35) == 0x35, "PlayerStamina.field_35");
+static_assert(offsetof(PlayerStamina, field_36) == 0x36, "PlayerStamina.field_36");
+static_assert(offsetof(PlayerStamina, field_37) == 0x37, "PlayerStamina.field_37");
+static_assert(offsetof(PlayerStamina, field_38) == 0x38, "PlayerStamina.field_38");
+static_assert(offsetof(PlayerStamina, field_39) == 0x39, "PlayerStamina.field_39");
+static_assert(offsetof(PlayerStamina, field_3c) == 0x3c, "PlayerStamina.field_3c");
+static_assert(offsetof(PlayerStamina, field_40) == 0x40, "PlayerStamina.field_40");
+static_assert(offsetof(PlayerStamina, field_44) == 0x44, "PlayerStamina.field_44");
+static_assert(offsetof(PlayerStamina, field_48) == 0x48, "PlayerStamina.field_48");
+static_assert(offsetof(PlayerStamina, field_50) == 0x50, "PlayerStamina.field_50");
+static_assert(offsetof(PlayerStamina, field_58) == 0x58, "PlayerStamina.field_58");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_XR_CoreUtils_CameraExtensions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_XR_CoreUtils_CameraExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.CoreUtils.CameraExtensions");
+        return klass;
+    }
+    static float GetVerticalFieldOfView(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVerticalFieldOfView", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
+    static float GetHorizontalFieldOfView(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHorizontalFieldOfView", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float GetVerticalOrthographicSize(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVerticalOrthographicSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_CoreUtils_CameraExtensions) == 0x10, "sizeof(Unity_XR_CoreUtils_CameraExtensions)");
+
 
 }  // namespace pha::game

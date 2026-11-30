@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,116 +31,42 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct SoundSensor_SensorShape;
-struct System_Collections_Generic_List_Noise_;
+struct TierSocket;
 
+#pragma pack(push, 1)
 struct SoundSensor : ::pha::game::Equipment {
-    int32_t id;  // 0x170
-    uint8_t _pad_0x174[0x4];
-    Il2CppArray<::pha::game::SoundSensor_SensorShape*>* sensorShapes;  // 0x178
-    int32_t sizes;  // 0x180
-    uint8_t _pad_0x184[0x4];
-    ::pha::unity::Renderer* sensorRenderer;  // 0x188
-    ::pha::unity::GameObject* openLegs;  // 0x190
-    ::pha::unity::GameObject* closedLegs;  // 0x198
-    ::pha::game::System_Collections_Generic_List_Noise_* allNoises;  // 0x1a0
-    float targetVolume;  // 0x1a8
-    float currentVolume;  // 0x1ac
-    ::pha::unity::Transform* mapIcon;  // 0x1b0
-    ::pha::game::SoundSensor_SensorShape* currentShape;  // 0x1b8
-    int32_t currentSize;  // 0x1c0
-    bool isMuted;  // 0x1c4
-    uint8_t _pad_0x1c5[0x3];
-    ::pha::il2cpp::Il2CppString* roomName;  // 0x1c8
+    int32_t id;  // 0x3d8
+    uint8_t _pad_0x3dc[0x4];
+    ::pha::game::SoundSensor_SensorShape* sensorShapes;  // 0x3e0
+    Il2CppObject* sizes;  // 0x3e8
+    Il2CppObject* sensorRenderer;  // 0x3f0
+    Il2CppObject* openLegs;  // 0x3f8
+    Il2CppObject* closedLegs;  // 0x400
+    Il2CppObject* openLegsMesh;  // 0x408
+    Il2CppObject* closedLegsMesh;  // 0x410
+    Il2CppObject* allNoises;  // 0x418
+    float targetVolume;  // 0x420
+    float currentVolume;  // 0x424
+    Il2CppObject* mapIcon;  // 0x428
+    ::pha::game::SoundSensor_SensorShape* currentShape;  // 0x430
+    Il2CppObject* field_438;  // 0x438
+    bool isMuted() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x43c, sizeof(value)); return value; }
+    Il2CppString* roomName;  // 0x440
+    bool field_448;  // 0x448
+    bool field_449;  // 0x449
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SoundSensor");
         return klass;
     }
+    void PlaceInSocket(::pha::game::TierSocket* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocket", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnTriggerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void GrabNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UseNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    void PlaceInSocketNetworked(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocketNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AddNoise(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddNoise", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void RemoveNoise(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveNoise", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void MuteSensor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MuteSensor", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UnmuteSensor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnmuteSensor", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ChangeSensorShape() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeSensorShape", 0);
         if (!method) {
             return;
         }
@@ -152,33 +79,40 @@ struct SoundSensor : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void BumpSize() {
-        static const il2cpp::Method method = StaticClass().GetMethod("BumpSize", 0);
+    void GrabNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    bool HasSize(::pha::game::SoundSensor_SensorSizes a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasSize", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void CalculateTargetVolume() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CalculateTargetVolume", 0);
+    void PlaceInSocketNetworked(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocketNetworked", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    Il2CppObject* AssignSoundSensorToMap() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AssignSoundSensorToMap", 0);
+    void PlaceNetworked(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceNetworked", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void AddNoise(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNoise", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    ::pha::game::SoundSensor_SensorSizes get_CurrentSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentSize", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this);
+        return method.Invoke<::pha::game::SoundSensor_SensorSizes>(this);
     }
     void OpenLegs(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OpenLegs", 1);
@@ -187,22 +121,89 @@ struct SoundSensor : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0);
     }
+    void UnmuteSensor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnmuteSensor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_CurrentPingMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentPingMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnTriggerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveNoise(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveNoise", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void MuteSensor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MuteSensor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x44a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(SoundSensor, id) == 0x170, "SoundSensor.id");
-static_assert(offsetof(SoundSensor, sensorShapes) == 0x178, "SoundSensor.sensorShapes");
-static_assert(offsetof(SoundSensor, sizes) == 0x180, "SoundSensor.sizes");
-static_assert(offsetof(SoundSensor, sensorRenderer) == 0x188, "SoundSensor.sensorRenderer");
-static_assert(offsetof(SoundSensor, openLegs) == 0x190, "SoundSensor.openLegs");
-static_assert(offsetof(SoundSensor, closedLegs) == 0x198, "SoundSensor.closedLegs");
-static_assert(offsetof(SoundSensor, allNoises) == 0x1a0, "SoundSensor.allNoises");
-static_assert(offsetof(SoundSensor, targetVolume) == 0x1a8, "SoundSensor.targetVolume");
-static_assert(offsetof(SoundSensor, currentVolume) == 0x1ac, "SoundSensor.currentVolume");
-static_assert(offsetof(SoundSensor, mapIcon) == 0x1b0, "SoundSensor.mapIcon");
-static_assert(offsetof(SoundSensor, currentShape) == 0x1b8, "SoundSensor.currentShape");
-static_assert(offsetof(SoundSensor, currentSize) == 0x1c0, "SoundSensor.currentSize");
-static_assert(offsetof(SoundSensor, isMuted) == 0x1c4, "SoundSensor.isMuted");
-static_assert(offsetof(SoundSensor, roomName) == 0x1c8, "SoundSensor.roomName");
-static_assert(sizeof(SoundSensor) == 0x1d0, "sizeof(SoundSensor)");
+static_assert(offsetof(SoundSensor, id) == 0x3d8, "SoundSensor.id");
+static_assert(offsetof(SoundSensor, sensorShapes) == 0x3e0, "SoundSensor.sensorShapes");
+static_assert(offsetof(SoundSensor, sizes) == 0x3e8, "SoundSensor.sizes");
+static_assert(offsetof(SoundSensor, sensorRenderer) == 0x3f0, "SoundSensor.sensorRenderer");
+static_assert(offsetof(SoundSensor, openLegs) == 0x3f8, "SoundSensor.openLegs");
+static_assert(offsetof(SoundSensor, closedLegs) == 0x400, "SoundSensor.closedLegs");
+static_assert(offsetof(SoundSensor, openLegsMesh) == 0x408, "SoundSensor.openLegsMesh");
+static_assert(offsetof(SoundSensor, closedLegsMesh) == 0x410, "SoundSensor.closedLegsMesh");
+static_assert(offsetof(SoundSensor, allNoises) == 0x418, "SoundSensor.allNoises");
+static_assert(offsetof(SoundSensor, targetVolume) == 0x420, "SoundSensor.targetVolume");
+static_assert(offsetof(SoundSensor, currentVolume) == 0x424, "SoundSensor.currentVolume");
+static_assert(offsetof(SoundSensor, mapIcon) == 0x428, "SoundSensor.mapIcon");
+static_assert(offsetof(SoundSensor, currentShape) == 0x430, "SoundSensor.currentShape");
+static_assert(offsetof(SoundSensor, field_438) == 0x438, "SoundSensor.field_438");
+static_assert(offsetof(SoundSensor, roomName) == 0x440, "SoundSensor.roomName");
+static_assert(offsetof(SoundSensor, field_448) == 0x448, "SoundSensor.field_448");
+static_assert(offsetof(SoundSensor, field_449) == 0x449, "SoundSensor.field_449");
 
 }  // namespace pha::game

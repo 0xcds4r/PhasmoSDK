@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_CharacterThirdPerson;
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_Demos_CharacterAnimationSimple : ::pha::game::RootMotion_Demos_CharacterAnimationBase {
-    ::pha::game::RootMotion_Demos_CharacterThirdPerson* characterController;  // 0x68
+#pragma pack(push, 1)
+struct RootMotion_Demos_CharacterAnimationSimple : ::pha::game::RootMotion_Demos_CharacterAnimationBase {
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* characterController;  // 0x68
     float pivotOffset;  // 0x70
     uint8_t _pad_0x74[0x4];
-    ::pha::game::UnityEngine_AnimationCurve* moveSpeed;  // 0x78
-    ::pha::game::UnityEngine_Animator* animator;  // 0x80
+    Il2CppObject* moveSpeed;  // 0x78
+    Il2CppObject* animator;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.CharacterAnimationSimple");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetPivotPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPivotPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_CharacterAnimationSimple) == 0x88, "sizeof(RootMotion_Demos_CharacterAnimationSimple)");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationSimple, characterController) == 0x68, "RootMotion_Demos_CharacterAnimationSimple.characterController");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationSimple, pivotOffset) == 0x70, "RootMotion_Demos_CharacterAnimationSimple.pivotOffset");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationSimple, moveSpeed) == 0x78, "RootMotion_Demos_CharacterAnimationSimple.moveSpeed");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationSimple, animator) == 0x80, "RootMotion_Demos_CharacterAnimationSimple.animator");
 
 }  // namespace pha::game

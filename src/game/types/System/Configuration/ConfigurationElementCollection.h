@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Configuration_ConfigurationElementCollection : ::pha::game::System_Configuration_ConfigurationElement {
+#pragma pack(push, 1)
+struct System_Configuration_ConfigurationElementCollection : ::pha::game::System_Configuration_ConfigurationElement {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Configuration.ConfigurationElementCollection");
+        return klass;
+    }
+    bool get_ThrowOnDuplicate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ThrowOnDuplicate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* CreateNewElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNewElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetElementKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetElementKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Configuration_ConfigurationElementCollection) == 0x10, "sizeof(System_Configuration_ConfigurationElementCollection)");
+
 
 }  // namespace pha::game

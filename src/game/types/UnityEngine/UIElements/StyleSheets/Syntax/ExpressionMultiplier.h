@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier {
-    int32_t m_Type;  // 0x0
-    int32_t min;  // 0x4
+    Il2CppObject* m_Type;  // 0x0
+    int32_t min() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
     int32_t max;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.Syntax.ExpressionMultiplier");
+        return klass;
+    }
+    Il2CppObject* get_type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_type(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_type", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier) == 0xc, "sizeof(UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier, m_Type) == 0x0, "UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier.m_Type");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier, max) == 0x8, "UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier.max");
 
 }  // namespace pha::game

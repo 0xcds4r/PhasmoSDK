@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) ExitGames_Client_Photon_StructWrapping_StructWrapper : ::pha::il2cpp::Il2CppObject {
-    int32_t wrappedType;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Type* ttype;  // 0x18
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_StructWrapping_StructWrapper : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* wrappedType;  // 0x10
+    Il2CppObject* ttype;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.StructWrapping.StructWrapper");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_StructWrapping_StructWrapper) == 0x20, "sizeof(ExitGames_Client_Photon_StructWrapping_StructWrapper)");
+static_assert(offsetof(ExitGames_Client_Photon_StructWrapping_StructWrapper, wrappedType) == 0x10, "ExitGames_Client_Photon_StructWrapping_StructWrapper.wrappedType");
+static_assert(offsetof(ExitGames_Client_Photon_StructWrapping_StructWrapper, ttype) == 0x18, "ExitGames_Client_Photon_StructWrapping_StructWrapper.ttype");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/EventSystems/BaseRaycaster.h"
-#include "game/types/UnityEngine/PhysicsScene.h"
 
 namespace pha::game {
 
@@ -30,26 +30,122 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RaycastHit_;
-struct UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster_RaycastHitArraySegment;
-struct UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster_RaycastHitComparer;
+struct TrackedDevicePhysicsRaycaster_RaycastHitArraySegment;
+struct TrackedDevicePhysicsRaycaster_RaycastHitComparer;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster : ::pha::game::UnityEngine_EventSystems_BaseRaycaster {
-    int32_t m_RaycastTriggerInteraction;  // 0x28
-    ::pha::unity::LayerMask m_EventMask;  // 0x2c
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster : ::pha::game::UnityEngine_EventSystems_BaseRaycaster {
+    Il2CppObject* m_RaycastTriggerInteraction;  // 0x28
+    Il2CppObject* m_EventMask() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
     int32_t m_MaxRayIntersections;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::unity::Camera* m_EventCamera;  // 0x38
+    Il2CppObject* m_EventCamera;  // 0x38
     bool m_HasWarnedEventCameraNull;  // 0x40
     uint8_t _pad_0x41[0x7];
-    Il2CppArray<::pha::unity::RaycastHit*>* m_RaycastHits;  // 0x48
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster_RaycastHitComparer* m_RaycastHitComparer;  // 0x50
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster_RaycastHitArraySegment* m_RaycastArrayWrapper;  // 0x58
-    ::pha::game::System_Collections_Generic_List_RaycastHit_* m_RaycastResultsCache;  // 0x60
-    ::pha::game::UnityEngine_PhysicsScene m_LocalPhysicsScene;  // 0x68
-    uint8_t _tail_0x6c[0x4];
+    Il2CppObject* m_RaycastHits;  // 0x48
+    ::pha::game::TrackedDevicePhysicsRaycaster_RaycastHitComparer* m_RaycastHitComparer;  // 0x50
+    ::pha::game::TrackedDevicePhysicsRaycaster_RaycastHitArraySegment* m_RaycastArrayWrapper;  // 0x58
+    Il2CppObject* m_RaycastResultsCache;  // 0x60
+    Il2CppObject* m_LocalPhysicsScene;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.TrackedDevicePhysicsRaycaster");
+        return klass;
+    }
+    Il2CppObject* get_raycastTriggerInteraction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_raycastTriggerInteraction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_raycastTriggerInteraction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_raycastTriggerInteraction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_eventMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_eventMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_eventMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_maxRayIntersections() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxRayIntersections", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_maxRayIntersections(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxRayIntersections", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_eventCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetEventCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEventCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Raycast(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PerformRaycasts(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformRaycasts", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool PerformRaycast(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformRaycast", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster) == 0x70, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster, m_RaycastTriggerInteraction) == 0x28, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster.m_RaycastTriggerInteraction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster, m_MaxRayIntersections) == 0x30, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster.m_MaxRayIntersections");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster, m_EventCamera) == 0x38, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster.m_EventCamera");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster, m_HasWarnedEventCameraNull) == 0x40, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster.m_HasWarnedEventCameraNull");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster, m_RaycastHits) == 0x48, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster.m_RaycastHits");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster, m_RaycastHitComparer) == 0x50, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster.m_RaycastHitComparer");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster, m_RaycastArrayWrapper) == 0x58, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster.m_RaycastArrayWrapper");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster, m_RaycastResultsCache) == 0x60, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster.m_RaycastResultsCache");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster, m_LocalPhysicsScene) == 0x68, "UnityEngine_XR_Interaction_Toolkit_UI_TrackedDevicePhysicsRaycaster.m_LocalPhysicsScene");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,233 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_StyleValueCollection;
-
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_Experimental_StyleValues {
-    ::pha::game::UnityEngine_UIElements_StyleValueCollection* m_StyleValues;  // 0x0
+    Il2CppObject* m_StyleValues;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Experimental.StyleValues");
+        return klass;
+    }
+    void set_top(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_top", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_left(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_left", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_width(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_width", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_height(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_height", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_right(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_right", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_bottom(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bottom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_color(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_color", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_backgroundColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_backgroundColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_unityBackgroundImageTintColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_unityBackgroundImageTintColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_borderColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_borderColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_marginLeft(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_marginLeft", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_marginTop(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_marginTop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_marginRight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_marginRight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_marginBottom(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_marginBottom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_paddingLeft(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_paddingLeft", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_paddingTop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_paddingTop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_paddingTop(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_paddingTop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_paddingRight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_paddingRight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_paddingBottom(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_paddingBottom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_borderLeftWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_borderLeftWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_borderRightWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_borderRightWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_borderTopWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_borderTopWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_borderBottomWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_borderBottomWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_borderTopLeftRadius(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_borderTopLeftRadius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_borderTopRightRadius(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_borderTopRightRadius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_borderBottomLeftRadius(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_borderBottomLeftRadius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_borderBottomRightRadius(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_borderBottomRightRadius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_opacity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_opacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_flexGrow(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_flexGrow", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_flexShrink(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_flexShrink", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Values() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Values", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Experimental_StyleValues) == 0x8, "sizeof(UnityEngine_UIElements_Experimental_StyleValues)");
+static_assert(offsetof(UnityEngine_UIElements_Experimental_StyleValues, m_StyleValues) == 0x0, "UnityEngine_UIElements_Experimental_StyleValues.m_StyleValues");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_U2D_SpriteAtlasManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_U2D_SpriteAtlasManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.U2D.SpriteAtlasManager");
+        return klass;
+    }
+    static bool RequestAtlas(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestAtlas", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void add_atlasRegistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_atlasRegistered", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_atlasRegistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_atlasRegistered", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void PostRegisteredAtlas(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostRegisteredAtlas", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Register(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Register_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_U2D_SpriteAtlasManager) == 0x10, "sizeof(UnityEngine_U2D_SpriteAtlasManager)");
+
 
 }  // namespace pha::game

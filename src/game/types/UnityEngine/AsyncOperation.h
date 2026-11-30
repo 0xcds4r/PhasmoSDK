@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_AsyncOperation_;
-
-struct alignas(8) UnityEngine_AsyncOperation : ::pha::game::UnityEngine_YieldInstruction {
-    intptr_t m_Ptr;  // 0x10
-    ::pha::game::System_Action_AsyncOperation_* m_completeCallback;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_AsyncOperation : ::pha::game::UnityEngine_YieldInstruction {
+    Il2CppObject* m_Ptr;  // 0x10
+    Il2CppObject* m_completeCallback;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AsyncOperation");
+        return klass;
+    }
+    static void InternalDestroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InternalSetManagedObject(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSetManagedObject", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    bool get_isDone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_progress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_progress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_allowSceneActivation(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowSceneActivation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InvokeCompletionEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeCompletionEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_completed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_completed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_completed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_completed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool get_isDone_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDone_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static float get_progress_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_progress_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_allowSceneActivation_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowSceneActivation_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AsyncOperation) == 0x20, "sizeof(UnityEngine_AsyncOperation)");
+static_assert(offsetof(UnityEngine_AsyncOperation, m_Ptr) == 0x10, "UnityEngine_AsyncOperation.m_Ptr");
+static_assert(offsetof(UnityEngine_AsyncOperation, m_completeCallback) == 0x18, "UnityEngine_AsyncOperation.m_completeCallback");
 
 }  // namespace pha::game

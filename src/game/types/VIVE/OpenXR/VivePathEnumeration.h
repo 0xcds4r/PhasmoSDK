@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,9 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/XR/OpenXR/Features/OpenXRFeature.h"
-#include "game/types/VIVE/OpenXR/XrInstance.h"
-#include "game/types/VIVE/OpenXR/XrSession.h"
-#include "game/types/VIVE/OpenXR/XrSystemId.h"
 
 namespace pha::game {
 
@@ -32,23 +30,140 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_StringBuilder;
-struct VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate;
-struct VIVE_OpenXR_VivePathEnumerationHelper_xrEnumeratePathsForInteractionProfileHTCDelegate;
+struct OpenXRHelper_xrGetInstanceProcAddrDelegate;
+struct VivePathEnumerationHelper_xrEnumeratePathsForInteractionProfileHTCDelegate;
 
-struct alignas(8) VIVE_OpenXR_VivePathEnumeration : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
-    ::pha::game::System_Text_StringBuilder* m_sb;  // 0x50
-    bool m_XrInstanceCreated;  // 0x58
-    uint8_t _pad_0x59[0x7];
-    ::pha::game::VIVE_OpenXR_XrInstance m_XrInstance;  // 0x60
-    ::pha::game::VIVE_OpenXR_XrSystemId m_XrSystemId;  // 0x68
-    bool m_XrSessionCreated;  // 0x70
-    uint8_t _pad_0x71[0x7];
-    ::pha::game::VIVE_OpenXR_XrSession m_XrSession;  // 0x78
-    ::pha::game::VIVE_OpenXR_OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0x80
-    ::pha::game::VIVE_OpenXR_VivePathEnumerationHelper_xrEnumeratePathsForInteractionProfileHTCDelegate* xrEnumeratePathsForInteractionProfileHTC;  // 0x88
+#pragma pack(push, 1)
+struct VIVE_OpenXR_VivePathEnumeration : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
+    Il2CppObject* m_sb;  // 0x70
+    bool m_XrInstanceCreated;  // 0x78
+    uint8_t _pad_0x79[0x7];
+    Il2CppObject* m_XrInstance;  // 0x80
+    Il2CppObject* m_XrSystemId;  // 0x88
+    bool m_XrSessionCreated;  // 0x90
+    uint8_t _pad_0x91[0x7];
+    Il2CppObject* m_XrSession;  // 0x98
+    ::pha::game::OpenXRHelper_xrGetInstanceProcAddrDelegate* XrGetInstanceProcAddr;  // 0xa0
+    ::pha::game::VivePathEnumerationHelper_xrEnumeratePathsForInteractionProfileHTCDelegate* xrEnumeratePathsForInteractionProfileHTC;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.VivePathEnumeration");
+        return klass;
+    }
+    Il2CppObject* get_sb() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sb", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void DEBUG(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WARNING(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WARNING", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ERROR(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnInstanceDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSystemChange(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSystemChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionCreate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSessionDestroy(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSessionDestroy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetXrFunctionDelegates(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXrFunctionDelegates", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* EnumeratePathsForInteractionProfileHTC(Il2CppObject* a0, uint32_t a1, uint32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnumeratePathsForInteractionProfileHTC", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool GetUserPaths(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUserPaths", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool GetInputPathsWithUserPath(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInputPathsWithUserPath", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    Il2CppString* xrPathToString(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("xrPathToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    uint64_t xrStringToPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("xrStringToPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_VivePathEnumeration) == 0x90, "sizeof(VIVE_OpenXR_VivePathEnumeration)");
+static_assert(offsetof(VIVE_OpenXR_VivePathEnumeration, m_sb) == 0x70, "VIVE_OpenXR_VivePathEnumeration.m_sb");
+static_assert(offsetof(VIVE_OpenXR_VivePathEnumeration, m_XrInstanceCreated) == 0x78, "VIVE_OpenXR_VivePathEnumeration.m_XrInstanceCreated");
+static_assert(offsetof(VIVE_OpenXR_VivePathEnumeration, m_XrInstance) == 0x80, "VIVE_OpenXR_VivePathEnumeration.m_XrInstance");
+static_assert(offsetof(VIVE_OpenXR_VivePathEnumeration, m_XrSystemId) == 0x88, "VIVE_OpenXR_VivePathEnumeration.m_XrSystemId");
+static_assert(offsetof(VIVE_OpenXR_VivePathEnumeration, m_XrSessionCreated) == 0x90, "VIVE_OpenXR_VivePathEnumeration.m_XrSessionCreated");
+static_assert(offsetof(VIVE_OpenXR_VivePathEnumeration, m_XrSession) == 0x98, "VIVE_OpenXR_VivePathEnumeration.m_XrSession");
+static_assert(offsetof(VIVE_OpenXR_VivePathEnumeration, XrGetInstanceProcAddr) == 0xa0, "VIVE_OpenXR_VivePathEnumeration.XrGetInstanceProcAddr");
+static_assert(offsetof(VIVE_OpenXR_VivePathEnumeration, xrEnumeratePathsForInteractionProfileHTC) == 0xa8, "VIVE_OpenXR_VivePathEnumeration.xrEnumeratePathsForInteractionProfileHTC");
 
 }  // namespace pha::game

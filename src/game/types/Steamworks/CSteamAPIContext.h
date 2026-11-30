@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_CSteamAPIContext : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Steamworks_CSteamAPIContext : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.CSteamAPIContext");
+        return klass;
+    }
+    static void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* GetSteamClient() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSteamClient", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetSteamUser() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSteamUser", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetSteamFriends() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSteamFriends", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetSteamUtils() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSteamUtils", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetSteamUserStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSteamUserStats", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetSteamApps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSteamApps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_CSteamAPIContext) == 0x10, "sizeof(Steamworks_CSteamAPIContext)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_MinFloatParameter;
-struct UnityEngine_Rendering_Vector4Parameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_Vector4Parameter* shadows;  // 0x38
-    ::pha::game::UnityEngine_Rendering_Vector4Parameter* midtones;  // 0x40
-    ::pha::game::UnityEngine_Rendering_Vector4Parameter* highlights;  // 0x48
-    ::pha::game::UnityEngine_Rendering_MinFloatParameter* shadowsStart;  // 0x50
-    ::pha::game::UnityEngine_Rendering_MinFloatParameter* shadowsEnd;  // 0x58
-    ::pha::game::UnityEngine_Rendering_MinFloatParameter* highlightsStart;  // 0x60
-    ::pha::game::UnityEngine_Rendering_MinFloatParameter* highlightsEnd;  // 0x68
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* shadows;  // 0x38
+    Il2CppObject* midtones;  // 0x40
+    Il2CppObject* highlights;  // 0x48
+    Il2CppObject* shadowsStart;  // 0x50
+    Il2CppObject* shadowsEnd;  // 0x58
+    Il2CppObject* highlightsStart;  // 0x60
+    Il2CppObject* highlightsEnd;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ShadowsMidtonesHighlights");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights) == 0x70, "sizeof(UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights, shadows) == 0x38, "UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights.shadows");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights, midtones) == 0x40, "UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights.midtones");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights, highlights) == 0x48, "UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights.highlights");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights, shadowsStart) == 0x50, "UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights.shadowsStart");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights, shadowsEnd) == 0x58, "UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights.shadowsEnd");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights, highlightsStart) == 0x60, "UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights.highlightsStart");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights, highlightsEnd) == 0x68, "UnityEngine_Rendering_Universal_ShadowsMidtonesHighlights.highlightsEnd");
 
 }  // namespace pha::game

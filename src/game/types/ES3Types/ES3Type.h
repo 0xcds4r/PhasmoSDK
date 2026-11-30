@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ES3Internal_ES3Member;
-struct System_Type;
-
-struct alignas(8) ES3Types_ES3Type : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::ES3Internal_ES3Member*>* members;  // 0x10
-    ::pha::game::System_Type* type;  // 0x18
+#pragma pack(push, 1)
+struct ES3Types_ES3Type : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* members;  // 0x10
+    Il2CppObject* type;  // 0x18
     bool isPrimitive;  // 0x20
     bool isValueType;  // 0x21
     bool isCollection;  // 0x22
@@ -44,8 +43,73 @@ struct alignas(8) ES3Types_ES3Type : ::pha::il2cpp::Il2CppObject {
     bool isUnsupported;  // 0x28
     uint8_t _pad_0x29[0x3];
     int32_t priority;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Types.ES3Type");
+        return klass;
+    }
+    void Write(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool WriteUsingDerivedType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteUsingDerivedType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* ReadPropertyName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadPropertyName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void WriteProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* ReadProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadProperties", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void GetMembers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMembers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetMembers(bool a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMembers", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Types_ES3Type) == 0x30, "sizeof(ES3Types_ES3Type)");
+static_assert(offsetof(ES3Types_ES3Type, members) == 0x10, "ES3Types_ES3Type.members");
+static_assert(offsetof(ES3Types_ES3Type, type) == 0x18, "ES3Types_ES3Type.type");
+static_assert(offsetof(ES3Types_ES3Type, isPrimitive) == 0x20, "ES3Types_ES3Type.isPrimitive");
+static_assert(offsetof(ES3Types_ES3Type, isValueType) == 0x21, "ES3Types_ES3Type.isValueType");
+static_assert(offsetof(ES3Types_ES3Type, isCollection) == 0x22, "ES3Types_ES3Type.isCollection");
+static_assert(offsetof(ES3Types_ES3Type, isDictionary) == 0x23, "ES3Types_ES3Type.isDictionary");
+static_assert(offsetof(ES3Types_ES3Type, isTuple) == 0x24, "ES3Types_ES3Type.isTuple");
+static_assert(offsetof(ES3Types_ES3Type, isEnum) == 0x25, "ES3Types_ES3Type.isEnum");
+static_assert(offsetof(ES3Types_ES3Type, isES3TypeUnityObject) == 0x26, "ES3Types_ES3Type.isES3TypeUnityObject");
+static_assert(offsetof(ES3Types_ES3Type, isReflectedType) == 0x27, "ES3Types_ES3Type.isReflectedType");
+static_assert(offsetof(ES3Types_ES3Type, isUnsupported) == 0x28, "ES3Types_ES3Type.isUnsupported");
+static_assert(offsetof(ES3Types_ES3Type, priority) == 0x2c, "ES3Types_ES3Type.priority");
 
 }  // namespace pha::game

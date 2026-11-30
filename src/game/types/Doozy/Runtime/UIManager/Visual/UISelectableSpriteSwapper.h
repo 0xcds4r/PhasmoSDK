@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,123 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Targets_ReactorSpriteTarget;
-struct UnityEngine_Sprite;
-
-struct alignas(8) Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator {
-    ::pha::game::Doozy_Runtime_Reactor_Targets_ReactorSpriteTarget* SpriteTarget;  // 0x50
-    ::pha::game::UnityEngine_Sprite* NormalSprite;  // 0x58
-    ::pha::game::UnityEngine_Sprite* HighlightedSprite;  // 0x60
-    ::pha::game::UnityEngine_Sprite* PressedSprite;  // 0x68
-    ::pha::game::UnityEngine_Sprite* SelectedSprite;  // 0x70
-    ::pha::game::UnityEngine_Sprite* DisabledSprite;  // 0x78
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator {
+    Il2CppObject* SpriteTarget() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    Il2CppObject* NormalSprite;  // 0x58
+    Il2CppObject* HighlightedSprite;  // 0x60
+    Il2CppObject* PressedSprite;  // 0x68
+    Il2CppObject* SelectedSprite;  // 0x70
+    Il2CppObject* DisabledSprite;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Visual.UISelectableSpriteSwapper");
+        return klass;
+    }
+    void ResetToStartValues(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetToStartValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasSpriteTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasSpriteTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Play(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Play", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_spriteTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spriteTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsStateEnabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsStateEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_pressedSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressedSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void FindTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_normalSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_highlightedSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highlightedSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopAllReactions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopAllReactions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_selectedSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_disabledSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disabledSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper) == 0x80, "sizeof(Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper, NormalSprite) == 0x58, "Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper.NormalSprite");
+static_assert(offsetof(Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper, HighlightedSprite) == 0x60, "Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper.HighlightedSprite");
+static_assert(offsetof(Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper, PressedSprite) == 0x68, "Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper.PressedSprite");
+static_assert(offsetof(Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper, SelectedSprite) == 0x70, "Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper.SelectedSprite");
+static_assert(offsetof(Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper, DisabledSprite) == 0x78, "Doozy_Runtime_UIManager_Visual_UISelectableSpriteSwapper.DisabledSprite");
 
 }  // namespace pha::game

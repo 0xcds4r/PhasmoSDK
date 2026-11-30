@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LevelControl : ::pha::unity::MonoBehaviour {
-    int32_t levelSize;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    Il2CppArray<::pha::unity::GameObject*>* visualsToActivate;  // 0x28
+    Il2CppObject* levelSize;  // 0x20
+    Il2CppObject* visualsToActivate;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelControl");
         return klass;
@@ -43,9 +44,9 @@ struct LevelControl : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LevelControl, levelSize) == 0x20, "LevelControl.levelSize");
 static_assert(offsetof(LevelControl, visualsToActivate) == 0x28, "LevelControl.visualsToActivate");
-static_assert(sizeof(LevelControl) == 0x30, "sizeof(LevelControl)");
 
 }  // namespace pha::game

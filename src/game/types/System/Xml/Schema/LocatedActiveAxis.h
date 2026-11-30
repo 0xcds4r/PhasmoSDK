@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_KeySequence;
-
-struct alignas(8) System_Xml_Schema_LocatedActiveAxis : ::pha::game::System_Xml_Schema_ActiveAxis {
+#pragma pack(push, 1)
+struct System_Xml_Schema_LocatedActiveAxis : ::pha::game::System_Xml_Schema_ActiveAxis {
     int32_t column;  // 0x28
     bool isMatched;  // 0x2c
     uint8_t _pad_0x2d[0x3];
-    ::pha::game::System_Xml_Schema_KeySequence* Ks;  // 0x30
+    Il2CppObject* Ks;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.LocatedActiveAxis");
+        return klass;
+    }
+    int32_t get_Column() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Column", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Reactivate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reactivate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_LocatedActiveAxis) == 0x38, "sizeof(System_Xml_Schema_LocatedActiveAxis)");
+static_assert(offsetof(System_Xml_Schema_LocatedActiveAxis, column) == 0x28, "System_Xml_Schema_LocatedActiveAxis.column");
+static_assert(offsetof(System_Xml_Schema_LocatedActiveAxis, isMatched) == 0x2c, "System_Xml_Schema_LocatedActiveAxis.isMatched");
+static_assert(offsetof(System_Xml_Schema_LocatedActiveAxis, Ks) == 0x30, "System_Xml_Schema_LocatedActiveAxis.Ks");
 
 }  // namespace pha::game

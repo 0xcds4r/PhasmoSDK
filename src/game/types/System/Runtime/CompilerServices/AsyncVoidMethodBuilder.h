@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/CompilerServices/AsyncMethodBuilderCore.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_SynchronizationContext;
-struct System_Threading_Tasks_Task;
-
+#pragma pack(push, 1)
 struct System_Runtime_CompilerServices_AsyncVoidMethodBuilder {
-    ::pha::game::System_Threading_SynchronizationContext* m_synchronizationContext;  // 0x0
-    ::pha::game::System_Runtime_CompilerServices_AsyncMethodBuilderCore m_coreState;  // 0x8
-    ::pha::game::System_Threading_Tasks_Task* m_task;  // 0x18
+    Il2CppObject* m_synchronizationContext;  // 0x0
+    Il2CppObject* m_coreState;  // 0x8
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* m_task;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.AsyncVoidMethodBuilder");
+        return klass;
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void SetStateMachine(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStateMachine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetResult() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetResult", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetException", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NotifySynchronizationContextOfCompletion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifySynchronizationContextOfCompletion", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Task() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Task", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_AsyncVoidMethodBuilder) == 0x20, "sizeof(System_Runtime_CompilerServices_AsyncVoidMethodBuilder)");
+static_assert(offsetof(System_Runtime_CompilerServices_AsyncVoidMethodBuilder, m_synchronizationContext) == 0x0, "System_Runtime_CompilerServices_AsyncVoidMethodBuilder.m_synchronizationContext");
+static_assert(offsetof(System_Runtime_CompilerServices_AsyncVoidMethodBuilder, m_coreState) == 0x8, "System_Runtime_CompilerServices_AsyncVoidMethodBuilder.m_coreState");
+static_assert(offsetof(System_Runtime_CompilerServices_AsyncVoidMethodBuilder, m_task) == 0x18, "System_Runtime_CompilerServices_AsyncVoidMethodBuilder.m_task");
 
 }  // namespace pha::game

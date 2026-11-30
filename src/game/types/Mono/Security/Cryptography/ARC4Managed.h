@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,146 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_Cryptography_ARC4Managed : ::pha::game::Mono_Security_Cryptography_RC4 {
-    Il2CppArray<uint8_t>* key;  // 0x48
-    Il2CppArray<uint8_t>* state;  // 0x50
+#pragma pack(push, 1)
+struct Mono_Security_Cryptography_ARC4Managed : ::pha::game::Mono_Security_Cryptography_RC4 {
+    uint8_t key;  // 0x48
+    uint8_t _pad_0x49[0x7];
+    uint8_t state;  // 0x50
+    uint8_t _pad_0x51[0x7];
     uint8_t x;  // 0x58
     uint8_t y;  // 0x59
     bool m_disposed;  // 0x5a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Cryptography.ARC4Managed");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_Key(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Key", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CanReuseTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanReuseTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* CreateEncryptor(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEncryptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateDecryptor(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDecryptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void GenerateIV() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateIV", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GenerateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateKey", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_CanTransformMultipleBlocks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanTransformMultipleBlocks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_InputBlockSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InputBlockSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_OutputBlockSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OutputBlockSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void KeySetup(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeySetup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckInput(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckInput", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    int32_t TransformBlock(uint8_t a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransformBlock", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t InternalTransformBlock(uint8_t a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalTransformBlock", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    uint8_t TransformFinalBlock(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransformFinalBlock", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x5b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Cryptography_ARC4Managed) == 0x60, "sizeof(Mono_Security_Cryptography_ARC4Managed)");
+static_assert(offsetof(Mono_Security_Cryptography_ARC4Managed, key) == 0x48, "Mono_Security_Cryptography_ARC4Managed.key");
+static_assert(offsetof(Mono_Security_Cryptography_ARC4Managed, state) == 0x50, "Mono_Security_Cryptography_ARC4Managed.state");
+static_assert(offsetof(Mono_Security_Cryptography_ARC4Managed, x) == 0x58, "Mono_Security_Cryptography_ARC4Managed.x");
+static_assert(offsetof(Mono_Security_Cryptography_ARC4Managed, y) == 0x59, "Mono_Security_Cryptography_ARC4Managed.y");
+static_assert(offsetof(Mono_Security_Cryptography_ARC4Managed, m_disposed) == 0x5a, "Mono_Security_Cryptography_ARC4Managed.m_disposed");
 
 }  // namespace pha::game

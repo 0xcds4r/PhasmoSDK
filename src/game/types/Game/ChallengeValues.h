@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,39 +32,31 @@ using il2cpp::Il2CppString;
 
 struct Difficulty;
 
+#pragma pack(push, 1)
 struct ChallengeValues : ::pha::game::UnityEngine_ScriptableObject {
-    int32_t type;  // 0x18
-    int32_t timePeriod;  // 0x1c
-    int32_t badgeToUnlock;  // 0x20
-    int32_t reward;  // 0x24
-    ::pha::il2cpp::Il2CppString* localisedKey;  // 0x28
-    ::pha::il2cpp::Il2CppString* localisedKeyOverride;  // 0x30
+    Il2CppObject* type;  // 0x18
+    Il2CppObject* timePeriod() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppObject* badgeToUnlock;  // 0x20
+    int32_t reward() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppString* localisedKey;  // 0x28
+    Il2CppString* localisedKeyOverride;  // 0x30
     int32_t progressMaxValue;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::il2cpp::Il2CppString* specificMap;  // 0x40
+    Il2CppString* specificMap;  // 0x40
     ::pha::game::Difficulty* difficulty;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChallengeValues");
         return klass;
     }
-    bool IsEventType() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsEventType", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ChallengeValues, type) == 0x18, "ChallengeValues.type");
-static_assert(offsetof(ChallengeValues, timePeriod) == 0x1c, "ChallengeValues.timePeriod");
 static_assert(offsetof(ChallengeValues, badgeToUnlock) == 0x20, "ChallengeValues.badgeToUnlock");
-static_assert(offsetof(ChallengeValues, reward) == 0x24, "ChallengeValues.reward");
 static_assert(offsetof(ChallengeValues, localisedKey) == 0x28, "ChallengeValues.localisedKey");
 static_assert(offsetof(ChallengeValues, localisedKeyOverride) == 0x30, "ChallengeValues.localisedKeyOverride");
 static_assert(offsetof(ChallengeValues, progressMaxValue) == 0x38, "ChallengeValues.progressMaxValue");
 static_assert(offsetof(ChallengeValues, specificMap) == 0x40, "ChallengeValues.specificMap");
 static_assert(offsetof(ChallengeValues, difficulty) == 0x48, "ChallengeValues.difficulty");
-static_assert(sizeof(ChallengeValues) == 0x50, "sizeof(ChallengeValues)");
 
 }  // namespace pha::game

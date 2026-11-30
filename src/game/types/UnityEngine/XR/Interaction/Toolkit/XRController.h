@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/InputDevice.h"
 #include "game/types/UnityEngine/XR/Interaction/Toolkit/XRBaseController.h"
 
 namespace pha::game {
@@ -30,25 +30,243 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Experimental_XR_Interaction_BasePoseProvider;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRController : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseController {
-    int32_t m_ControllerNode;  // 0xa8
-    int32_t m_InputDeviceControllerNode;  // 0xac
-    int32_t m_SelectUsage;  // 0xb0
-    int32_t m_ActivateUsage;  // 0xb4
-    int32_t m_UIPressUsage;  // 0xb8
-    float m_AxisToPressThreshold;  // 0xbc
-    int32_t m_RotateAnchorLeft;  // 0xc0
-    int32_t m_RotateAnchorRight;  // 0xc4
-    int32_t m_MoveObjectIn;  // 0xc8
-    int32_t m_MoveObjectOut;  // 0xcc
-    int32_t m_DirectionalAnchorRotation;  // 0xd0
-    uint8_t _pad_0xd4[0x4];
-    ::pha::game::UnityEngine_Experimental_XR_Interaction_BasePoseProvider* m_PoseProvider;  // 0xd8
-    ::pha::game::UnityEngine_XR_InputDevice m_InputDevice;  // 0xe0
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_XRController : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseController {
+    Il2CppObject* m_ControllerNode;  // 0xb0
+    Il2CppObject* m_InputDeviceControllerNode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xb4, sizeof(value)); return value; }
+    ::pha::game::InputHelpers_Button m_SelectUsage;  // 0xb8
+    ::pha::game::InputHelpers_Button m_ActivateUsage;  // 0xbc
+    ::pha::game::InputHelpers_Button m_UIPressUsage;  // 0xc0
+    float m_AxisToPressThreshold;  // 0xc4
+    ::pha::game::InputHelpers_Button m_RotateAnchorLeft;  // 0xc8
+    ::pha::game::InputHelpers_Button m_RotateAnchorRight;  // 0xcc
+    ::pha::game::InputHelpers_Button m_MoveObjectIn;  // 0xd0
+    ::pha::game::InputHelpers_Button m_MoveObjectOut;  // 0xd4
+    ::pha::game::InputHelpers_Axis2D m_DirectionalAnchorRotation;  // 0xd8
+    uint8_t _pad_0xdc[0x4];
+    Il2CppObject* m_PoseProvider;  // 0xe0
+    Il2CppObject* m_InputDevice;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.XRController");
+        return klass;
+    }
+    Il2CppObject* get_controllerNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controllerNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_controllerNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_controllerNode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputHelpers_Button get_selectUsage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectUsage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputHelpers_Button>(this);
+    }
+    void set_selectUsage(::pha::game::InputHelpers_Button a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectUsage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputHelpers_Button get_activateUsage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activateUsage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputHelpers_Button>(this);
+    }
+    void set_activateUsage(::pha::game::InputHelpers_Button a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activateUsage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputHelpers_Button get_uiPressUsage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiPressUsage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputHelpers_Button>(this);
+    }
+    void set_uiPressUsage(::pha::game::InputHelpers_Button a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiPressUsage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_axisToPressThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_axisToPressThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_axisToPressThreshold(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_axisToPressThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputHelpers_Button get_rotateObjectLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotateObjectLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputHelpers_Button>(this);
+    }
+    void set_rotateObjectLeft(::pha::game::InputHelpers_Button a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotateObjectLeft", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputHelpers_Button get_rotateObjectRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotateObjectRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputHelpers_Button>(this);
+    }
+    void set_rotateObjectRight(::pha::game::InputHelpers_Button a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotateObjectRight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputHelpers_Button get_moveObjectIn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_moveObjectIn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputHelpers_Button>(this);
+    }
+    void set_moveObjectIn(::pha::game::InputHelpers_Button a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_moveObjectIn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputHelpers_Button get_moveObjectOut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_moveObjectOut", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputHelpers_Button>(this);
+    }
+    void set_moveObjectOut(::pha::game::InputHelpers_Button a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_moveObjectOut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputHelpers_Axis2D get_directionalAnchorRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_directionalAnchorRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputHelpers_Axis2D>(this);
+    }
+    void set_directionalAnchorRotation(::pha::game::InputHelpers_Axis2D a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_directionalAnchorRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_poseProvider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_poseProvider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_poseProvider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_poseProvider", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_inputDevice() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputDevice", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTrackingInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTrackingInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateInput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsPressed(::pha::game::InputHelpers_Button a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPressed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    float ReadValue(::pha::game::InputHelpers_Button a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    bool SendHapticImpulse(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendHapticImpulse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRController) == 0xf0, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRController)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRController, m_ControllerNode) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_XRController.m_ControllerNode");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRController, m_SelectUsage) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_XRController.m_SelectUsage");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRController, m_ActivateUsage) == 0xbc, "UnityEngine_XR_Interaction_Toolkit_XRController.m_ActivateUsage");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRController, m_UIPressUsage) == 0xc0, "UnityEngine_XR_Interaction_Toolkit_XRController.m_UIPressUsage");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRController, m_AxisToPressThreshold) == 0xc4, "UnityEngine_XR_Interaction_Toolkit_XRController.m_AxisToPressThreshold");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRController, m_RotateAnchorLeft) == 0xc8, "UnityEngine_XR_Interaction_Toolkit_XRController.m_RotateAnchorLeft");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRController, m_RotateAnchorRight) == 0xcc, "UnityEngine_XR_Interaction_Toolkit_XRController.m_RotateAnchorRight");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRController, m_MoveObjectIn) == 0xd0, "UnityEngine_XR_Interaction_Toolkit_XRController.m_MoveObjectIn");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRController, m_MoveObjectOut) == 0xd4, "UnityEngine_XR_Interaction_Toolkit_XRController.m_MoveObjectOut");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRController, m_DirectionalAnchorRotation) == 0xd8, "UnityEngine_XR_Interaction_Toolkit_XRController.m_DirectionalAnchorRotation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRController, m_PoseProvider) == 0xe0, "UnityEngine_XR_Interaction_Toolkit_XRController.m_PoseProvider");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRController, m_InputDevice) == 0xe8, "UnityEngine_XR_Interaction_Toolkit_XRController.m_InputDevice");
 
 }  // namespace pha::game

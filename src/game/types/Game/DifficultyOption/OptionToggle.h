@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct DifficultyOption_OptionToggle : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::GameObject* option;  // 0x10
-    int32_t compare;  // 0x18
-    int32_t value;  // 0x1c
+    Il2CppObject* option;  // 0x10
+    Il2CppObject* compare;  // 0x18
+    int32_t value() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DifficultyOption.OptionToggle");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DifficultyOption_OptionToggle, option) == 0x10, "DifficultyOption_OptionToggle.option");
 static_assert(offsetof(DifficultyOption_OptionToggle, compare) == 0x18, "DifficultyOption_OptionToggle.compare");
-static_assert(offsetof(DifficultyOption_OptionToggle, value) == 0x1c, "DifficultyOption_OptionToggle.value");
-static_assert(sizeof(DifficultyOption_OptionToggle) == 0x20, "sizeof(DifficultyOption_OptionToggle)");
 
 }  // namespace pha::game

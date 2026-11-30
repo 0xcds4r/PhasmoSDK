@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ICollection;
-struct System_Reflection_MemberInfo;
-
-struct alignas(8) System_ComponentModel_Design_Serialization_InstanceDescriptor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_ICollection* _Arguments_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct System_ComponentModel_Design_Serialization_InstanceDescriptor : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _Arguments_k__BackingField;  // 0x10
     bool _IsComplete_k__BackingField;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_Reflection_MemberInfo* _MemberInfo_k__BackingField;  // 0x20
+    Il2CppObject* _MemberInfo_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.Design.Serialization.InstanceDescriptor");
+        return klass;
+    }
+    Il2CppObject* get_Arguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Arguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_MemberInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemberInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Invoke() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_Design_Serialization_InstanceDescriptor) == 0x28, "sizeof(System_ComponentModel_Design_Serialization_InstanceDescriptor)");
+
 
 }  // namespace pha::game

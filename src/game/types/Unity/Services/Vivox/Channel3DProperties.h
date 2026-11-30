@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Vivox_Channel3DProperties : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_Channel3DProperties : ::pha::il2cpp::Il2CppObject {
     int32_t _audibleDistance;  // 0x10
     int32_t _conversationalDistance;  // 0x14
     float _audioFadeIntensityByDistance;  // 0x18
-    int32_t _audioFadeModel;  // 0x1c
+    Il2CppObject* _audioFadeModel;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.Channel3DProperties");
+        return klass;
+    }
+    bool IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_Channel3DProperties) == 0x20, "sizeof(Unity_Services_Vivox_Channel3DProperties)");
+static_assert(offsetof(Unity_Services_Vivox_Channel3DProperties, _audibleDistance) == 0x10, "Unity_Services_Vivox_Channel3DProperties._audibleDistance");
+static_assert(offsetof(Unity_Services_Vivox_Channel3DProperties, _conversationalDistance) == 0x14, "Unity_Services_Vivox_Channel3DProperties._conversationalDistance");
+static_assert(offsetof(Unity_Services_Vivox_Channel3DProperties, _audioFadeIntensityByDistance) == 0x18, "Unity_Services_Vivox_Channel3DProperties._audioFadeIntensityByDistance");
+static_assert(offsetof(Unity_Services_Vivox_Channel3DProperties, _audioFadeModel) == 0x1c, "Unity_Services_Vivox_Channel3DProperties._audioFadeModel");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-struct System_Data_DataSet;
-struct System_Data_DataTable;
-struct System_Xml_XmlWriter;
-
-struct alignas(8) System_Data_XmlDataTreeWriter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlWriter* _xmlw;  // 0x10
-    ::pha::game::System_Data_DataSet* __ds;  // 0x18
-    ::pha::game::System_Data_DataTable* _dt;  // 0x20
-    ::pha::game::System_Collections_ArrayList* _dTables;  // 0x28
-    Il2CppArray<::pha::game::System_Data_DataTable*>* _topLevelTables;  // 0x30
+#pragma pack(push, 1)
+struct System_Data_XmlDataTreeWriter : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _xmlw;  // 0x10
+    Il2CppObject* _ds;  // 0x18
+    Il2CppObject* _dt;  // 0x20
+    Il2CppObject* _dTables;  // 0x28
+    Il2CppObject* _topLevelTables;  // 0x30
     bool _fFromTable;  // 0x38
     bool _isDiffgram;  // 0x39
     uint8_t _pad_0x3a[0x6];
-    ::pha::game::System_Collections_Hashtable* _rowsOrder;  // 0x40
+    Il2CppObject* _rowsOrder;  // 0x40
     bool _writeHierarchy;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.XmlDataTreeWriter");
+        return klass;
+    }
+    Il2CppObject* CreateToplevelTables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateToplevelTables", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CreateTablesHierarchy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTablesHierarchy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool RowHasErrors(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowHasErrors", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void SaveDiffgramData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveDiffgramData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Save(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Save", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetNestedChildRelations(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNestedChildRelations", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void XmlDataRowWriter(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XmlDataRowWriter", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static bool PreserveSpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreserveSpace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
     uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_XmlDataTreeWriter) == 0x50, "sizeof(System_Data_XmlDataTreeWriter)");
+static_assert(offsetof(System_Data_XmlDataTreeWriter, _xmlw) == 0x10, "System_Data_XmlDataTreeWriter._xmlw");
+static_assert(offsetof(System_Data_XmlDataTreeWriter, _ds) == 0x18, "System_Data_XmlDataTreeWriter._ds");
+static_assert(offsetof(System_Data_XmlDataTreeWriter, _dt) == 0x20, "System_Data_XmlDataTreeWriter._dt");
+static_assert(offsetof(System_Data_XmlDataTreeWriter, _dTables) == 0x28, "System_Data_XmlDataTreeWriter._dTables");
+static_assert(offsetof(System_Data_XmlDataTreeWriter, _topLevelTables) == 0x30, "System_Data_XmlDataTreeWriter._topLevelTables");
+static_assert(offsetof(System_Data_XmlDataTreeWriter, _fFromTable) == 0x38, "System_Data_XmlDataTreeWriter._fFromTable");
+static_assert(offsetof(System_Data_XmlDataTreeWriter, _isDiffgram) == 0x39, "System_Data_XmlDataTreeWriter._isDiffgram");
+static_assert(offsetof(System_Data_XmlDataTreeWriter, _rowsOrder) == 0x40, "System_Data_XmlDataTreeWriter._rowsOrder");
+static_assert(offsetof(System_Data_XmlDataTreeWriter, _writeHierarchy) == 0x48, "System_Data_XmlDataTreeWriter._writeHierarchy");
 
 }  // namespace pha::game

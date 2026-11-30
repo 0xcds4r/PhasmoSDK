@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UIR_DrawBufferRange : ::pha::il2cpp::Il2CppObject {
-    int32_t firstIndex;  // 0x10
-    int32_t indexCount;  // 0x14
-    int32_t minIndexVal;  // 0x18
-    int32_t vertsReferenced;  // 0x1c
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_DrawBufferRange {
+    int32_t firstIndex;  // 0x0
+    int32_t indexCount;  // 0x4
+    int32_t minIndexVal;  // 0x8
+    int32_t vertsReferenced;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.DrawBufferRange");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_DrawBufferRange) == 0x20, "sizeof(UnityEngine_UIElements_UIR_DrawBufferRange)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DrawBufferRange, firstIndex) == 0x0, "UnityEngine_UIElements_UIR_DrawBufferRange.firstIndex");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DrawBufferRange, indexCount) == 0x4, "UnityEngine_UIElements_UIR_DrawBufferRange.indexCount");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DrawBufferRange, minIndexVal) == 0x8, "UnityEngine_UIElements_UIR_DrawBufferRange.minIndexVal");
+static_assert(offsetof(UnityEngine_UIElements_UIR_DrawBufferRange, vertsReferenced) == 0xc, "UnityEngine_UIElements_UIR_DrawBufferRange.vertsReferenced");
 
 }  // namespace pha::game

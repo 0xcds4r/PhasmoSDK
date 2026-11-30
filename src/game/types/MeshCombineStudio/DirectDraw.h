@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Mesh;
-struct UnityEngine_MeshRenderer;
-
-struct alignas(8) MeshCombineStudio_DirectDraw : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::UnityEngine_MeshRenderer*>* mrs;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_Mesh*>* meshes;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_Material*>* mats;  // 0x30
-    Il2CppArray<::pha::unity::Vector3*>* positions;  // 0x38
-    Il2CppArray<::pha::unity::Quaternion*>* rotations;  // 0x40
+#pragma pack(push, 1)
+struct MeshCombineStudio_DirectDraw : ::pha::unity::MonoBehaviour {
+    Il2CppObject* mrs;  // 0x20
+    Il2CppObject* meshes;  // 0x28
+    Il2CppObject* mats;  // 0x30
+    Il2CppObject* positions;  // 0x38
+    Il2CppObject* rotations;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.DirectDraw");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_DirectDraw) == 0x48, "sizeof(MeshCombineStudio_DirectDraw)");
+static_assert(offsetof(MeshCombineStudio_DirectDraw, mrs) == 0x20, "MeshCombineStudio_DirectDraw.mrs");
+static_assert(offsetof(MeshCombineStudio_DirectDraw, meshes) == 0x28, "MeshCombineStudio_DirectDraw.meshes");
+static_assert(offsetof(MeshCombineStudio_DirectDraw, mats) == 0x30, "MeshCombineStudio_DirectDraw.mats");
+static_assert(offsetof(MeshCombineStudio_DirectDraw, positions) == 0x38, "MeshCombineStudio_DirectDraw.positions");
+static_assert(offsetof(MeshCombineStudio_DirectDraw, rotations) == 0x40, "MeshCombineStudio_DirectDraw.rotations");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_Hashtable;
-struct Photon_Realtime_RoomOptions;
-struct Photon_Realtime_TypedLobby;
-
-struct alignas(8) Photon_Realtime_EnterRoomParams : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* RoomName;  // 0x10
-    ::pha::game::Photon_Realtime_RoomOptions* RoomOptions;  // 0x18
-    ::pha::game::Photon_Realtime_TypedLobby* Lobby;  // 0x20
-    ::pha::game::ExitGames_Client_Photon_Hashtable* PlayerProperties;  // 0x28
+#pragma pack(push, 1)
+struct Photon_Realtime_EnterRoomParams : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* RoomName;  // 0x10
+    Il2CppObject* RoomOptions;  // 0x18
+    Il2CppObject* Lobby;  // 0x20
+    Il2CppObject* PlayerProperties;  // 0x28
     bool OnGameServer;  // 0x30
-    uint8_t JoinMode;  // 0x31
-    uint8_t _pad_0x32[0x6];
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* ExpectedUsers;  // 0x38
+    Il2CppObject* JoinMode;  // 0x31
+    Il2CppString* ExpectedUsers() const { Il2CppString* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.EnterRoomParams");
+        return klass;
+    }
+    uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_EnterRoomParams) == 0x40, "sizeof(Photon_Realtime_EnterRoomParams)");
+static_assert(offsetof(Photon_Realtime_EnterRoomParams, RoomName) == 0x10, "Photon_Realtime_EnterRoomParams.RoomName");
+static_assert(offsetof(Photon_Realtime_EnterRoomParams, RoomOptions) == 0x18, "Photon_Realtime_EnterRoomParams.RoomOptions");
+static_assert(offsetof(Photon_Realtime_EnterRoomParams, Lobby) == 0x20, "Photon_Realtime_EnterRoomParams.Lobby");
+static_assert(offsetof(Photon_Realtime_EnterRoomParams, PlayerProperties) == 0x28, "Photon_Realtime_EnterRoomParams.PlayerProperties");
+static_assert(offsetof(Photon_Realtime_EnterRoomParams, OnGameServer) == 0x30, "Photon_Realtime_EnterRoomParams.OnGameServer");
+static_assert(offsetof(Photon_Realtime_EnterRoomParams, JoinMode) == 0x31, "Photon_Realtime_EnterRoomParams.JoinMode");
 
 }  // namespace pha::game

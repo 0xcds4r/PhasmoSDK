@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Micosmo/SensorToolkit/DirectionalGrid.h"
-#include "game/types/Micosmo/SensorToolkit/RadialInterpolation.h"
-#include "game/types/Game/Unity_Collections_NativeArray_SteerInterest_InterestItem_.h"
+#include "game/types/Game/u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_.h"
 
 namespace pha::game {
 
@@ -31,25 +30,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Sensor_;
-struct System_Collections_Generic_List_SignalProcessor_;
-struct System_Collections_Generic_List_SteerInterest_InterestItem_;
-
-struct alignas(8) Micosmo_SensorToolkit_SteerInterest : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_SteerInterest : ::pha::il2cpp::Il2CppObject {
     float StabilizationWeight;  // 0x10
-    ::pha::unity::Vector3 LocalForwardDirection;  // 0x14
-    ::pha::game::System_Collections_Generic_List_Sensor_* Sensors;  // 0x20
-    ::pha::game::System_Collections_Generic_List_SignalProcessor_* SignalProcessors;  // 0x28
-    int32_t MappingFunction;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::Micosmo_SensorToolkit_RadialInterpolation RadialInterpolation;  // 0x38
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::Micosmo_SensorToolkit_DirectionalGrid interestMap;  // 0x48
-    ::pha::game::Unity_Collections_NativeArray_SteerInterest_InterestItem_ sharedInterestItems;  // 0x88
-    ::pha::game::Micosmo_SensorToolkit_DirectionalGrid sharedInterestMap;  // 0x98
-    ::pha::game::System_Collections_Generic_List_SteerInterest_InterestItem_* workList;  // 0xd8
+    Il2CppObject* LocalForwardDirection;  // 0x14
+    uint8_t _pad_0x1c[0x4];
+    Il2CppObject* Sensors;  // 0x20
+    Il2CppObject* SignalProcessors;  // 0x28
+    Il2CppObject* MappingFunction;  // 0x30
+    Il2CppObject* RadialInterpolation() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* interestMap;  // 0x40
+    uint8_t _pad_0x48[0x38];
+    Il2CppObject* sharedInterestItems;  // 0x80
+    uint8_t _pad_0x88[0x8];
+    Il2CppObject* sharedInterestMap;  // 0x90
+    uint8_t _pad_0x98[0x38];
+    Il2CppObject* workList;  // 0xd0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.SteerInterest");
+        return klass;
+    }
+    ::pha::game::u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_ get_InterestMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InterestMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_SteerInterest) == 0xe0, "sizeof(Micosmo_SensorToolkit_SteerInterest)");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerInterest, StabilizationWeight) == 0x10, "Micosmo_SensorToolkit_SteerInterest.StabilizationWeight");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerInterest, LocalForwardDirection) == 0x14, "Micosmo_SensorToolkit_SteerInterest.LocalForwardDirection");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerInterest, Sensors) == 0x20, "Micosmo_SensorToolkit_SteerInterest.Sensors");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerInterest, SignalProcessors) == 0x28, "Micosmo_SensorToolkit_SteerInterest.SignalProcessors");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerInterest, MappingFunction) == 0x30, "Micosmo_SensorToolkit_SteerInterest.MappingFunction");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerInterest, interestMap) == 0x40, "Micosmo_SensorToolkit_SteerInterest.interestMap");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerInterest, sharedInterestItems) == 0x80, "Micosmo_SensorToolkit_SteerInterest.sharedInterestItems");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerInterest, sharedInterestMap) == 0x90, "Micosmo_SensorToolkit_SteerInterest.sharedInterestMap");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerInterest, workList) == 0xd0, "Micosmo_SensorToolkit_SteerInterest.workList");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_Channels_CrossAppDomainData : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Channels_CrossAppDomainData : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* _ContextID;  // 0x10
     int32_t _DomainID;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* _processGuid;  // 0x20
+    Il2CppString* _processGuid;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Channels.CrossAppDomainData");
+        return klass;
+    }
+    int32_t get_DomainID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DomainID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_ProcessID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProcessID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Channels_CrossAppDomainData) == 0x28, "sizeof(System_Runtime_Remoting_Channels_CrossAppDomainData)");
+static_assert(offsetof(System_Runtime_Remoting_Channels_CrossAppDomainData, _ContextID) == 0x10, "System_Runtime_Remoting_Channels_CrossAppDomainData._ContextID");
+static_assert(offsetof(System_Runtime_Remoting_Channels_CrossAppDomainData, _DomainID) == 0x18, "System_Runtime_Remoting_Channels_CrossAppDomainData._DomainID");
+static_assert(offsetof(System_Runtime_Remoting_Channels_CrossAppDomainData, _processGuid) == 0x20, "System_Runtime_Remoting_Channels_CrossAppDomainData._processGuid");
 
 }  // namespace pha::game

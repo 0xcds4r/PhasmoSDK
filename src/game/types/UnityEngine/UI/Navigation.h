@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,125 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Selectable;
-
+#pragma pack(push, 1)
 struct UnityEngine_UI_Navigation {
-    int32_t m_Mode;  // 0x0
+    ::pha::game::Navigation_Mode m_Mode;  // 0x0
     bool m_WrapAround;  // 0x4
     uint8_t _pad_0x5[0x3];
-    ::pha::game::UnityEngine_UI_Selectable* m_SelectOnUp;  // 0x8
-    ::pha::game::UnityEngine_UI_Selectable* m_SelectOnDown;  // 0x10
-    ::pha::game::UnityEngine_UI_Selectable* m_SelectOnLeft;  // 0x18
-    ::pha::game::UnityEngine_UI_Selectable* m_SelectOnRight;  // 0x20
+    Il2CppObject* m_SelectOnUp;  // 0x8
+    Il2CppObject* m_SelectOnDown;  // 0x10
+    Il2CppObject* m_SelectOnLeft;  // 0x18
+    Il2CppObject* m_SelectOnRight;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.Navigation");
+        return klass;
+    }
+    ::pha::game::Navigation_Mode get_mode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Navigation_Mode>(this);
+    }
+    void set_mode(::pha::game::Navigation_Mode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_wrapAround() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wrapAround", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_wrapAround(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wrapAround", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectOnUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectOnUp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectOnUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectOnUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectOnDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectOnDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectOnDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectOnDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectOnLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectOnLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectOnLeft(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectOnLeft", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectOnRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectOnRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectOnRight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectOnRight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_defaultNavigation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultNavigation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_Navigation) == 0x28, "sizeof(UnityEngine_UI_Navigation)");
+static_assert(offsetof(UnityEngine_UI_Navigation, m_Mode) == 0x0, "UnityEngine_UI_Navigation.m_Mode");
+static_assert(offsetof(UnityEngine_UI_Navigation, m_WrapAround) == 0x4, "UnityEngine_UI_Navigation.m_WrapAround");
+static_assert(offsetof(UnityEngine_UI_Navigation, m_SelectOnUp) == 0x8, "UnityEngine_UI_Navigation.m_SelectOnUp");
+static_assert(offsetof(UnityEngine_UI_Navigation, m_SelectOnDown) == 0x10, "UnityEngine_UI_Navigation.m_SelectOnDown");
+static_assert(offsetof(UnityEngine_UI_Navigation, m_SelectOnLeft) == 0x18, "UnityEngine_UI_Navigation.m_SelectOnLeft");
+static_assert(offsetof(UnityEngine_UI_Navigation, m_SelectOnRight) == 0x20, "UnityEngine_UI_Navigation.m_SelectOnRight");
 
 }  // namespace pha::game

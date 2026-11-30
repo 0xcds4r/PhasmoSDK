@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,139 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-struct System_Collections_IEqualityComparer;
-struct System_Collections_Specialized_NameObjectCollectionBase_NameObjectEntry;
-struct System_Runtime_Serialization_SerializationInfo;
+struct NameObjectCollectionBase_NameObjectEntry;
 
-struct alignas(8) System_Collections_Specialized_NameObjectCollectionBase : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Collections_Specialized_NameObjectCollectionBase : ::pha::il2cpp::Il2CppObject {
     bool _readOnly;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Collections_ArrayList* _entriesArray;  // 0x18
-    ::pha::game::System_Collections_IEqualityComparer* _keyComparer;  // 0x20
-    ::pha::game::System_Collections_Hashtable* _entriesTable;  // 0x28
-    ::pha::game::System_Collections_Specialized_NameObjectCollectionBase_NameObjectEntry* _nullKeyEntry;  // 0x30
-    ::pha::game::System_Runtime_Serialization_SerializationInfo* _serializationInfo;  // 0x38
+    Il2CppObject* _entriesArray;  // 0x18
+    Il2CppObject* _keyComparer;  // 0x20
+    Il2CppObject* _entriesTable;  // 0x28
+    ::pha::game::NameObjectCollectionBase_NameObjectEntry* _nullKeyEntry;  // 0x30
+    Il2CppObject* _serializationInfo;  // 0x38
     int32_t _version;  // 0x40
     uint8_t _pad_0x44[0x4];
     Il2CppObject* _syncRoot;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Collections.Specialized.NameObjectCollectionBase");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDeserialization(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialization", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::NameObjectCollectionBase_NameObjectEntry* FindEntry(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindEntry", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::NameObjectCollectionBase_NameObjectEntry*>(this, a0);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void BaseAdd(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BaseAdd", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void BaseRemove(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BaseRemove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* BaseGet(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("BaseGet", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void BaseSet(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BaseSet", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* BaseGet(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("BaseGet", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* BaseGetKey(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BaseGetKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* BaseGetAllKeys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BaseGetAllKeys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Collections_Specialized_NameObjectCollectionBase) == 0x50, "sizeof(System_Collections_Specialized_NameObjectCollectionBase)");
+static_assert(offsetof(System_Collections_Specialized_NameObjectCollectionBase, _readOnly) == 0x10, "System_Collections_Specialized_NameObjectCollectionBase._readOnly");
+static_assert(offsetof(System_Collections_Specialized_NameObjectCollectionBase, _entriesArray) == 0x18, "System_Collections_Specialized_NameObjectCollectionBase._entriesArray");
+static_assert(offsetof(System_Collections_Specialized_NameObjectCollectionBase, _keyComparer) == 0x20, "System_Collections_Specialized_NameObjectCollectionBase._keyComparer");
+static_assert(offsetof(System_Collections_Specialized_NameObjectCollectionBase, _entriesTable) == 0x28, "System_Collections_Specialized_NameObjectCollectionBase._entriesTable");
+static_assert(offsetof(System_Collections_Specialized_NameObjectCollectionBase, _nullKeyEntry) == 0x30, "System_Collections_Specialized_NameObjectCollectionBase._nullKeyEntry");
+static_assert(offsetof(System_Collections_Specialized_NameObjectCollectionBase, _serializationInfo) == 0x38, "System_Collections_Specialized_NameObjectCollectionBase._serializationInfo");
+static_assert(offsetof(System_Collections_Specialized_NameObjectCollectionBase, _version) == 0x40, "System_Collections_Specialized_NameObjectCollectionBase._version");
+static_assert(offsetof(System_Collections_Specialized_NameObjectCollectionBase, _syncRoot) == 0x48, "System_Collections_Specialized_NameObjectCollectionBase._syncRoot");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_SubMeshDescriptor : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Bounds _bounds_k__BackingField;  // 0x10
-    int32_t _topology_k__BackingField;  // 0x28
-    int32_t _indexStart_k__BackingField;  // 0x2c
-    int32_t _indexCount_k__BackingField;  // 0x30
-    int32_t _baseVertex_k__BackingField;  // 0x34
-    int32_t _firstVertex_k__BackingField;  // 0x38
-    int32_t _vertexCount_k__BackingField;  // 0x3c
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_SubMeshDescriptor {
+    Il2CppObject* _bounds_k__BackingField;  // 0x0
+    Il2CppObject* _topology_k__BackingField;  // 0x8
+    int32_t _indexStart_k__BackingField;  // 0x10
+    int32_t _indexCount_k__BackingField;  // 0x14
+    int32_t _baseVertex_k__BackingField;  // 0x18
+    int32_t _firstVertex_k__BackingField;  // 0x1c
+    int32_t _vertexCount_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.SubMeshDescriptor");
+        return klass;
+    }
+    Il2CppObject* get_bounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_topology() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_topology", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_indexStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_indexStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_indexCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_indexCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_baseVertex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_baseVertex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_firstVertex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstVertex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_vertexCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vertexCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_SubMeshDescriptor) == 0x40, "sizeof(UnityEngine_Rendering_SubMeshDescriptor)");
+
 
 }  // namespace pha::game

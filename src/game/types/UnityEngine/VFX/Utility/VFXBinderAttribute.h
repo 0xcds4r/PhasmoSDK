@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_VFX_Utility_VFXBinderAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    ::pha::il2cpp::Il2CppString* MenuPath;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXBinderAttribute : ::pha::game::UnityEngine_PropertyAttribute {
+    Il2CppString* MenuPath;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXBinderAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXBinderAttribute) == 0x18, "sizeof(UnityEngine_VFX_Utility_VFXBinderAttribute)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXBinderAttribute, MenuPath) == 0x18, "UnityEngine_VFX_Utility_VFXBinderAttribute.MenuPath");
 
 }  // namespace pha::game

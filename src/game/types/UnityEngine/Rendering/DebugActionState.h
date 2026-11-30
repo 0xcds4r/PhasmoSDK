@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputAction;
-
-struct alignas(8) UnityEngine_Rendering_DebugActionState : ::pha::il2cpp::Il2CppObject {
-    int32_t m_Type;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_DebugActionState : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::DebugActionState_DebugActionKeyType m_Type;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_InputSystem_InputAction* inputAction;  // 0x18
-    Il2CppArray<bool>* m_TriggerPressedUp;  // 0x20
+    Il2CppObject* inputAction;  // 0x18
+    bool m_TriggerPressedUp;  // 0x20
+    uint8_t _pad_0x21[0x7];
     float m_Timer;  // 0x28
-    bool _runningAction_k__BackingField;  // 0x2c
-    uint8_t _pad_0x2d[0x3];
-    float _actionState_k__BackingField;  // 0x30
-    uint8_t _tail_0x34[0x4];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.DebugActionState");
+        return klass;
+    }
+    bool get_runningAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runningAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_runningAction(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_runningAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_actionState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_actionState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_actionState(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_actionState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Trigger(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Trigger", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void TriggerWithButton(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerWithButton", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_DebugActionState) == 0x38, "sizeof(UnityEngine_Rendering_DebugActionState)");
+static_assert(offsetof(UnityEngine_Rendering_DebugActionState, m_Type) == 0x10, "UnityEngine_Rendering_DebugActionState.m_Type");
+static_assert(offsetof(UnityEngine_Rendering_DebugActionState, inputAction) == 0x18, "UnityEngine_Rendering_DebugActionState.inputAction");
+static_assert(offsetof(UnityEngine_Rendering_DebugActionState, m_TriggerPressedUp) == 0x20, "UnityEngine_Rendering_DebugActionState.m_TriggerPressedUp");
+static_assert(offsetof(UnityEngine_Rendering_DebugActionState, m_Timer) == 0x28, "UnityEngine_Rendering_DebugActionState.m_Timer");
 
 }  // namespace pha::game

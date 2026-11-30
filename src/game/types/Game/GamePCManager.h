@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/GameSettingsUI.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -28,86 +31,43 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct AreYouSure;
-struct Player;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Slider;
 
-struct GamePCManager : ::pha::unity::MonoBehaviour {
-    int32_t fovValue;  // 0x20
-    bool vsyncValue;  // 0x24
-    uint8_t _pad_0x25[0x3];
-    float sensitivityValue;  // 0x28
-    bool ssrValue;  // 0x2c
-    bool invertedXLookValue;  // 0x2d
-    bool invertedYLookValue;  // 0x2e
-    bool headBob;  // 0x2f
-    bool sprintMode;  // 0x30
-    bool filmGrainValue;  // 0x31
-    bool chromaticValue;  // 0x32
-    uint8_t _pad_0x33[0x5];
-    Il2CppArray<::pha::unity::GameObject*>* pcSettings;  // 0x38
-    ::pha::game::AreYouSure* areYouSure;  // 0x40
-    ::pha::game::UnityEngine_UI_Slider* fovSlider;  // 0x48
-    ::pha::game::TMPro_TextMeshProUGUI* fovValueText;  // 0x50
-    ::pha::game::UnityEngine_UI_Slider* sensitivitySlider;  // 0x58
-    ::pha::game::TMPro_TextMeshProUGUI* sensitivityValueText;  // 0x60
-    ::pha::game::UnityEngine_UI_Button* invertXOnButton;  // 0x68
-    ::pha::game::UnityEngine_UI_Button* invertXOffButton;  // 0x70
-    ::pha::game::UnityEngine_UI_Button* invertYOnButton;  // 0x78
-    ::pha::game::UnityEngine_UI_Button* invertYOffButton;  // 0x80
-    ::pha::game::UnityEngine_UI_Button* headBobOnButton;  // 0x88
-    ::pha::game::UnityEngine_UI_Button* headBobOffButton;  // 0x90
-    ::pha::game::UnityEngine_UI_Button* sprintModeToggleButton;  // 0x98
-    ::pha::game::UnityEngine_UI_Button* sprintModeHoldButton;  // 0xa0
-    ::pha::game::UnityEngine_UI_Button* vSyncOnButton;  // 0xa8
-    ::pha::game::UnityEngine_UI_Button* vSyncOffButton;  // 0xb0
-    ::pha::game::UnityEngine_UI_Button* grainOnButton;  // 0xb8
-    ::pha::game::UnityEngine_UI_Button* grainOffButton;  // 0xc0
-    ::pha::game::UnityEngine_UI_Button* chromaticOnButton;  // 0xc8
-    ::pha::game::UnityEngine_UI_Button* chromaticOffButton;  // 0xd0
-    ::pha::game::UnityEngine_UI_Button* ssrOnButton;  // 0xd8
-    ::pha::game::UnityEngine_UI_Button* ssrOffButton;  // 0xe0
-    ::pha::game::UnityEngine_UI_Button* resetSaveButton;  // 0xe8
-    ::pha::game::Player* player;  // 0xf0
-    ::pha::game::UnityEngine_UI_Button* grainOnButtonConsole;  // 0xf8
-    ::pha::game::UnityEngine_UI_Button* grainOffButtonConsole;  // 0x100
-    ::pha::game::UnityEngine_UI_Button* chromaticOnButtonConsole;  // 0x108
-    ::pha::game::UnityEngine_UI_Button* chromaticOffButtonConsole;  // 0x110
+#pragma pack(push, 1)
+struct GamePCManager : ::pha::game::GameSettingsUI {
+    int32_t fovValue;  // 0x38
+    float sensitivityValue;  // 0x3c
+    bool field_40;  // 0x40
+    bool field_41;  // 0x41
+    bool field_42;  // 0x42
+    bool field_43;  // 0x43
+    bool field_44;  // 0x44
+    bool field_45;  // 0x45
+    uint8_t _pad_0x46[0x2];
+    Il2CppObject* pcSettings;  // 0x48
+    ::pha::game::AreYouSure* areYouSure;  // 0x50
+    Il2CppObject* fovSlider;  // 0x58
+    Il2CppObject* fovValueText;  // 0x60
+    Il2CppObject* sensitivitySlider;  // 0x68
+    Il2CppObject* sensitivityValueText;  // 0x70
+    Il2CppObject* invertXOnButton;  // 0x78
+    Il2CppObject* invertXOffButton;  // 0x80
+    Il2CppObject* invertYOnButton;  // 0x88
+    Il2CppObject* invertYOffButton;  // 0x90
+    Il2CppObject* autoAimOnButton;  // 0x98
+    Il2CppObject* autoAimOffButton;  // 0xa0
+    Il2CppObject* headBobOnButton;  // 0xa8
+    Il2CppObject* headBobOffButton;  // 0xb0
+    Il2CppObject* immersiveAnimationsOnButton;  // 0xb8
+    Il2CppObject* immersiveAnimationsOffButton;  // 0xc0
+    Il2CppObject* sprintModeToggleButton;  // 0xc8
+    Il2CppObject* sprintModeHoldButton;  // 0xd0
+    Il2CppObject* resetSaveButton;  // 0xd8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GamePCManager");
         return klass;
     }
-    Il2CppObject* Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void LoadValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InitUI() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitUI", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateAllUIValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAllUIValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetValues", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
@@ -120,6 +80,13 @@ struct GamePCManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void ApplySettings() {
         static const il2cpp::Method method = StaticClass().GetMethod("ApplySettings", 0);
         if (!method) {
@@ -127,123 +94,42 @@ struct GamePCManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ResetSave() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetSave", 0);
+    void UpdateUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUI", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void FOVChangeValue(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FOVChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SensitivityChangeValue(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SensitivityChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void InvertedXLookChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InvertedXLookChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void InvertedYLookChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InvertedYLookChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void HeadBobChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HeadBobChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SprintModeChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SprintModeChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void VSyncChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("VSyncChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void FilmGrainChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FilmGrainChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ChromaticAberrationChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChromaticAberrationChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SSRChangeValue(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SSRChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(GamePCManager, fovValue) == 0x20, "GamePCManager.fovValue");
-static_assert(offsetof(GamePCManager, vsyncValue) == 0x24, "GamePCManager.vsyncValue");
-static_assert(offsetof(GamePCManager, sensitivityValue) == 0x28, "GamePCManager.sensitivityValue");
-static_assert(offsetof(GamePCManager, ssrValue) == 0x2c, "GamePCManager.ssrValue");
-static_assert(offsetof(GamePCManager, invertedXLookValue) == 0x2d, "GamePCManager.invertedXLookValue");
-static_assert(offsetof(GamePCManager, invertedYLookValue) == 0x2e, "GamePCManager.invertedYLookValue");
-static_assert(offsetof(GamePCManager, headBob) == 0x2f, "GamePCManager.headBob");
-static_assert(offsetof(GamePCManager, sprintMode) == 0x30, "GamePCManager.sprintMode");
-static_assert(offsetof(GamePCManager, filmGrainValue) == 0x31, "GamePCManager.filmGrainValue");
-static_assert(offsetof(GamePCManager, chromaticValue) == 0x32, "GamePCManager.chromaticValue");
-static_assert(offsetof(GamePCManager, pcSettings) == 0x38, "GamePCManager.pcSettings");
-static_assert(offsetof(GamePCManager, areYouSure) == 0x40, "GamePCManager.areYouSure");
-static_assert(offsetof(GamePCManager, fovSlider) == 0x48, "GamePCManager.fovSlider");
-static_assert(offsetof(GamePCManager, fovValueText) == 0x50, "GamePCManager.fovValueText");
-static_assert(offsetof(GamePCManager, sensitivitySlider) == 0x58, "GamePCManager.sensitivitySlider");
-static_assert(offsetof(GamePCManager, sensitivityValueText) == 0x60, "GamePCManager.sensitivityValueText");
-static_assert(offsetof(GamePCManager, invertXOnButton) == 0x68, "GamePCManager.invertXOnButton");
-static_assert(offsetof(GamePCManager, invertXOffButton) == 0x70, "GamePCManager.invertXOffButton");
-static_assert(offsetof(GamePCManager, invertYOnButton) == 0x78, "GamePCManager.invertYOnButton");
-static_assert(offsetof(GamePCManager, invertYOffButton) == 0x80, "GamePCManager.invertYOffButton");
-static_assert(offsetof(GamePCManager, headBobOnButton) == 0x88, "GamePCManager.headBobOnButton");
-static_assert(offsetof(GamePCManager, headBobOffButton) == 0x90, "GamePCManager.headBobOffButton");
-static_assert(offsetof(GamePCManager, sprintModeToggleButton) == 0x98, "GamePCManager.sprintModeToggleButton");
-static_assert(offsetof(GamePCManager, sprintModeHoldButton) == 0xa0, "GamePCManager.sprintModeHoldButton");
-static_assert(offsetof(GamePCManager, vSyncOnButton) == 0xa8, "GamePCManager.vSyncOnButton");
-static_assert(offsetof(GamePCManager, vSyncOffButton) == 0xb0, "GamePCManager.vSyncOffButton");
-static_assert(offsetof(GamePCManager, grainOnButton) == 0xb8, "GamePCManager.grainOnButton");
-static_assert(offsetof(GamePCManager, grainOffButton) == 0xc0, "GamePCManager.grainOffButton");
-static_assert(offsetof(GamePCManager, chromaticOnButton) == 0xc8, "GamePCManager.chromaticOnButton");
-static_assert(offsetof(GamePCManager, chromaticOffButton) == 0xd0, "GamePCManager.chromaticOffButton");
-static_assert(offsetof(GamePCManager, ssrOnButton) == 0xd8, "GamePCManager.ssrOnButton");
-static_assert(offsetof(GamePCManager, ssrOffButton) == 0xe0, "GamePCManager.ssrOffButton");
-static_assert(offsetof(GamePCManager, resetSaveButton) == 0xe8, "GamePCManager.resetSaveButton");
-static_assert(offsetof(GamePCManager, player) == 0xf0, "GamePCManager.player");
-static_assert(offsetof(GamePCManager, grainOnButtonConsole) == 0xf8, "GamePCManager.grainOnButtonConsole");
-static_assert(offsetof(GamePCManager, grainOffButtonConsole) == 0x100, "GamePCManager.grainOffButtonConsole");
-static_assert(offsetof(GamePCManager, chromaticOnButtonConsole) == 0x108, "GamePCManager.chromaticOnButtonConsole");
-static_assert(offsetof(GamePCManager, chromaticOffButtonConsole) == 0x110, "GamePCManager.chromaticOffButtonConsole");
-static_assert(sizeof(GamePCManager) == 0x118, "sizeof(GamePCManager)");
+static_assert(offsetof(GamePCManager, fovValue) == 0x38, "GamePCManager.fovValue");
+static_assert(offsetof(GamePCManager, sensitivityValue) == 0x3c, "GamePCManager.sensitivityValue");
+static_assert(offsetof(GamePCManager, field_40) == 0x40, "GamePCManager.field_40");
+static_assert(offsetof(GamePCManager, field_41) == 0x41, "GamePCManager.field_41");
+static_assert(offsetof(GamePCManager, field_42) == 0x42, "GamePCManager.field_42");
+static_assert(offsetof(GamePCManager, field_43) == 0x43, "GamePCManager.field_43");
+static_assert(offsetof(GamePCManager, field_44) == 0x44, "GamePCManager.field_44");
+static_assert(offsetof(GamePCManager, field_45) == 0x45, "GamePCManager.field_45");
+static_assert(offsetof(GamePCManager, pcSettings) == 0x48, "GamePCManager.pcSettings");
+static_assert(offsetof(GamePCManager, areYouSure) == 0x50, "GamePCManager.areYouSure");
+static_assert(offsetof(GamePCManager, fovSlider) == 0x58, "GamePCManager.fovSlider");
+static_assert(offsetof(GamePCManager, fovValueText) == 0x60, "GamePCManager.fovValueText");
+static_assert(offsetof(GamePCManager, sensitivitySlider) == 0x68, "GamePCManager.sensitivitySlider");
+static_assert(offsetof(GamePCManager, sensitivityValueText) == 0x70, "GamePCManager.sensitivityValueText");
+static_assert(offsetof(GamePCManager, invertXOnButton) == 0x78, "GamePCManager.invertXOnButton");
+static_assert(offsetof(GamePCManager, invertXOffButton) == 0x80, "GamePCManager.invertXOffButton");
+static_assert(offsetof(GamePCManager, invertYOnButton) == 0x88, "GamePCManager.invertYOnButton");
+static_assert(offsetof(GamePCManager, invertYOffButton) == 0x90, "GamePCManager.invertYOffButton");
+static_assert(offsetof(GamePCManager, autoAimOnButton) == 0x98, "GamePCManager.autoAimOnButton");
+static_assert(offsetof(GamePCManager, autoAimOffButton) == 0xa0, "GamePCManager.autoAimOffButton");
+static_assert(offsetof(GamePCManager, headBobOnButton) == 0xa8, "GamePCManager.headBobOnButton");
+static_assert(offsetof(GamePCManager, headBobOffButton) == 0xb0, "GamePCManager.headBobOffButton");
+static_assert(offsetof(GamePCManager, immersiveAnimationsOnButton) == 0xb8, "GamePCManager.immersiveAnimationsOnButton");
+static_assert(offsetof(GamePCManager, immersiveAnimationsOffButton) == 0xc0, "GamePCManager.immersiveAnimationsOffButton");
+static_assert(offsetof(GamePCManager, sprintModeToggleButton) == 0xc8, "GamePCManager.sprintModeToggleButton");
+static_assert(offsetof(GamePCManager, sprintModeHoldButton) == 0xd0, "GamePCManager.sprintModeHoldButton");
+static_assert(offsetof(GamePCManager, resetSaveButton) == 0xd8, "GamePCManager.resetSaveButton");
 
 }  // namespace pha::game

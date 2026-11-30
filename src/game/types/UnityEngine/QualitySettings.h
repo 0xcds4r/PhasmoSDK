@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,169 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_QualitySettings : ::pha::unity::Object {
+#pragma pack(push, 1)
+struct UnityEngine_QualitySettings : ::pha::unity::Object {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.QualitySettings");
+        return klass;
+    }
+    static void OnActiveQualityLevelChanged(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnActiveQualityLevelChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetQualityLevel(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetQualityLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_shadowCascades(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowCascades", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void set_shadowDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_shadowmaskMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowmaskMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static float get_lodBias() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lodBias", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void set_anisotropicFiltering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anisotropicFiltering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_globalTextureMipmapLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_globalTextureMipmapLimit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_globalTextureMipmapLimit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_globalTextureMipmapLimit", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_maximumLODLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maximumLODLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_enableLODCrossFade(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableLODCrossFade", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_vSyncCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vSyncCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_vSyncCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_vSyncCount", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_antiAliasing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_antiAliasing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_antiAliasing(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_antiAliasing", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_billboardsFaceCameraPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_billboardsFaceCameraPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static float get_streamingMipmapsMemoryBudget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamingMipmapsMemoryBudget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void set_streamingMipmapsMemoryBudget(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_streamingMipmapsMemoryBudget", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t GetQualityLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetQualityLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void SetQualityLevel(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetQualityLevel", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppString* get_names() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_names", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* get_activeColorSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeColorSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_QualitySettings) == 0x18, "sizeof(UnityEngine_QualitySettings)");
+
 
 }  // namespace pha::game

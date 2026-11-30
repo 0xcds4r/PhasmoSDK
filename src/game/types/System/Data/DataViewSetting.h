@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataTable;
-struct System_Data_DataViewManager;
-
-struct alignas(8) System_Data_DataViewSetting : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataViewManager* _dataViewManager;  // 0x10
-    ::pha::game::System_Data_DataTable* _table;  // 0x18
-    ::pha::il2cpp::Il2CppString* _sort;  // 0x20
-    ::pha::il2cpp::Il2CppString* _rowFilter;  // 0x28
-    int32_t _rowStateFilter;  // 0x30
-    bool _applyDefaultSort;  // 0x34
-    uint8_t _tail_0x35[0x3];
+#pragma pack(push, 1)
+struct System_Data_DataViewSetting : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _dataViewManager;  // 0x10
+    Il2CppObject* _table;  // 0x18
+    Il2CppString* _sort;  // 0x20
+    Il2CppString* _rowFilter;  // 0x28
+    Il2CppObject* _rowStateFilter;  // 0x30
+    bool _applyDefaultSort() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataViewSetting");
+        return klass;
+    }
+    bool get_ApplyDefaultSort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ApplyDefaultSort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetDataViewManager(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDataViewManager", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetDataTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDataTable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_RowFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RowFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_RowStateFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RowStateFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Sort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Sort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataViewSetting) == 0x38, "sizeof(System_Data_DataViewSetting)");
+static_assert(offsetof(System_Data_DataViewSetting, _dataViewManager) == 0x10, "System_Data_DataViewSetting._dataViewManager");
+static_assert(offsetof(System_Data_DataViewSetting, _table) == 0x18, "System_Data_DataViewSetting._table");
+static_assert(offsetof(System_Data_DataViewSetting, _sort) == 0x20, "System_Data_DataViewSetting._sort");
+static_assert(offsetof(System_Data_DataViewSetting, _rowFilter) == 0x28, "System_Data_DataViewSetting._rowFilter");
+static_assert(offsetof(System_Data_DataViewSetting, _rowStateFilter) == 0x30, "System_Data_DataViewSetting._rowStateFilter");
 
 }  // namespace pha::game

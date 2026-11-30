@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrPosef.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_SceneUnderstanding_XrSceneComponentLocationMSFT : ::pha::il2cpp::Il2CppObject {
-    uint64_t flags;  // 0x10
-    ::pha::game::VIVE_OpenXR_XrPosef pose;  // 0x18
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct VIVE_OpenXR_SceneUnderstanding_XrSceneComponentLocationMSFT {
+    uint64_t flags;  // 0x0
+    Il2CppObject* pose;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrSceneComponentLocationMSFT");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentLocationMSFT) == 0x38, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentLocationMSFT)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentLocationMSFT, flags) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentLocationMSFT.flags");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneComponentLocationMSFT, pose) == 0x8, "VIVE_OpenXR_SceneUnderstanding_XrSceneComponentLocationMSFT.pose");
 
 }  // namespace pha::game

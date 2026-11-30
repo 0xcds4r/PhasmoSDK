@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,84 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_MD5CryptoServiceProvider : ::pha::game::System_Security_Cryptography_MD5 {
-    Il2CppArray<uint32_t>* _H;  // 0x28
-    Il2CppArray<uint32_t>* buff;  // 0x30
+#pragma pack(push, 1)
+struct System_Security_Cryptography_MD5CryptoServiceProvider : ::pha::game::System_Security_Cryptography_MD5 {
+    uint32_t _H;  // 0x28
+    uint8_t _pad_0x2c[0x4];
+    uint32_t buff;  // 0x30
+    uint8_t _pad_0x34[0x4];
     uint64_t count;  // 0x38
-    Il2CppArray<uint8_t>* _ProcessingBuffer;  // 0x40
+    uint8_t _ProcessingBuffer;  // 0x40
+    uint8_t _pad_0x41[0x7];
     int32_t _ProcessingBufferCount;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.MD5CryptoServiceProvider");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HashCore(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashCore", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t HashFinal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashFinal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessBlock(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessBlock", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ProcessFinalBlock(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessFinalBlock", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AddLength(uint64_t a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddLength", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_MD5CryptoServiceProvider) == 0x50, "sizeof(System_Security_Cryptography_MD5CryptoServiceProvider)");
+static_assert(offsetof(System_Security_Cryptography_MD5CryptoServiceProvider, _H) == 0x28, "System_Security_Cryptography_MD5CryptoServiceProvider._H");
+static_assert(offsetof(System_Security_Cryptography_MD5CryptoServiceProvider, buff) == 0x30, "System_Security_Cryptography_MD5CryptoServiceProvider.buff");
+static_assert(offsetof(System_Security_Cryptography_MD5CryptoServiceProvider, count) == 0x38, "System_Security_Cryptography_MD5CryptoServiceProvider.count");
+static_assert(offsetof(System_Security_Cryptography_MD5CryptoServiceProvider, _ProcessingBuffer) == 0x40, "System_Security_Cryptography_MD5CryptoServiceProvider._ProcessingBuffer");
+static_assert(offsetof(System_Security_Cryptography_MD5CryptoServiceProvider, _ProcessingBufferCount) == 0x48, "System_Security_Cryptography_MD5CryptoServiceProvider._ProcessingBufferCount");
 
 }  // namespace pha::game

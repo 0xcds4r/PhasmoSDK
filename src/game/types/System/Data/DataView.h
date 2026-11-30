@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,55 +30,489 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_DataRow__DataRowView_;
-struct System_Collections_Generic_Dictionary_string__Index_;
-struct System_Comparison_DataRow_;
-struct System_ComponentModel_ListChangedEventArgs;
-struct System_ComponentModel_ListChangedEventHandler;
-struct System_Data_DataRow;
-struct System_Data_DataTable;
-struct System_Data_DataViewListener;
-struct System_Data_DataViewManager;
-struct System_Data_IFilter;
-struct System_Data_Index;
-struct System_EventHandler;
-
-struct alignas(8) System_Data_DataView : ::pha::game::System_ComponentModel_MarshalByValueComponent {
-    ::pha::game::System_Data_DataViewManager* _dataViewManager;  // 0x20
-    ::pha::game::System_Data_DataTable* _table;  // 0x28
+#pragma pack(push, 1)
+struct System_Data_DataView : ::pha::game::System_ComponentModel_MarshalByValueComponent {
+    Il2CppObject* _dataViewManager;  // 0x20
+    Il2CppObject* _table;  // 0x28
     bool _locked;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::System_Data_Index* _index;  // 0x38
-    ::pha::game::System_Collections_Generic_Dictionary_string__Index_* _findIndexes;  // 0x40
-    ::pha::il2cpp::Il2CppString* _sort;  // 0x48
-    ::pha::game::System_Comparison_DataRow_* _comparison;  // 0x50
-    ::pha::game::System_Data_IFilter* _rowFilter;  // 0x58
-    int32_t _recordStates;  // 0x60
-    bool _shouldOpen;  // 0x64
-    bool _open;  // 0x65
-    bool _allowNew;  // 0x66
-    bool _allowEdit;  // 0x67
+    Il2CppObject* _index;  // 0x38
+    Il2CppObject* _findIndexes;  // 0x40
+    Il2CppString* _sort;  // 0x48
+    Il2CppObject* _comparison;  // 0x50
+    Il2CppObject* _rowFilter;  // 0x58
+    Il2CppObject* _recordStates;  // 0x60
+    bool _shouldOpen() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x64, sizeof(value)); return value; }
+    bool _open() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x65, sizeof(value)); return value; }
+    bool _allowNew() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x66, sizeof(value)); return value; }
+    bool _allowEdit() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x67, sizeof(value)); return value; }
     bool _allowDelete;  // 0x68
     bool _applyDefaultSort;  // 0x69
     uint8_t _pad_0x6a[0x6];
-    ::pha::game::System_Data_DataRow* _addNewRow;  // 0x70
-    ::pha::game::System_ComponentModel_ListChangedEventArgs* _addNewMoved;  // 0x78
-    ::pha::game::System_ComponentModel_ListChangedEventHandler* _onListChanged;  // 0x80
-    ::pha::game::System_Data_DataTable* _delayedTable;  // 0x88
-    ::pha::il2cpp::Il2CppString* _delayedRowFilter;  // 0x90
-    ::pha::il2cpp::Il2CppString* _delayedSort;  // 0x98
-    int32_t _delayedRecordStates;  // 0xa0
-    bool _fInitInProgress;  // 0xa4
-    bool _fEndInitInProgress;  // 0xa5
-    uint8_t _pad_0xa6[0x2];
-    ::pha::game::System_Collections_Generic_Dictionary_DataRow__DataRowView_* _rowViewCache;  // 0xa8
-    ::pha::game::System_Collections_Generic_Dictionary_DataRow__DataRowView_* _rowViewBuffer;  // 0xb0
-    ::pha::game::System_Data_DataViewListener* _dvListener;  // 0xb8
+    Il2CppObject* _addNewRow;  // 0x70
+    Il2CppObject* _addNewMoved;  // 0x78
+    Il2CppObject* _onListChanged;  // 0x80
+    Il2CppObject* _delayedTable;  // 0x88
+    Il2CppString* _delayedRowFilter;  // 0x90
+    Il2CppString* _delayedSort;  // 0x98
+    Il2CppObject* _delayedRecordStates;  // 0xa0
+    bool _fInitInProgress() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa4, sizeof(value)); return value; }
+    bool _fEndInitInProgress() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa5, sizeof(value)); return value; }
+    Il2CppObject* _rowViewCache;  // 0xa8
+    Il2CppObject* _rowViewBuffer;  // 0xb0
+    Il2CppObject* _dvListener;  // 0xb8
     int32_t _objectID;  // 0xc0
     uint8_t _pad_0xc4[0x4];
-    ::pha::game::System_EventHandler* Initialized;  // 0xc8
+    Il2CppObject* Initialized;  // 0xc8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataView");
+        return klass;
+    }
+    bool get_AllowDelete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowDelete", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_AllowEdit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowEdit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_AllowNew() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowNew", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_CountFromIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CountFromIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_DataViewManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataViewManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_RowFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RowFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_RowFilter(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RowFilter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RowStateFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RowStateFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_RowStateFilter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RowStateFilter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Sort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Sort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Sort(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Sort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SortComparison() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SortComparison", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Table() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Table", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Table(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Table", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AddNew() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNew", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void BeginInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckOpen", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckSort(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Delete(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Delete", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishAddNew(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishAddNew", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t IndexOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t IndexOfDataRowView(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOfDataRowView", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetFindIndex(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFindIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetSortProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_ListChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_ListChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_ListChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_ListChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_Initialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_Initialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_Initialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_Initialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* CreateSortString(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSortString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppObject* GetSortDescriptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSortDescriptions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetRecord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRecord", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetRow(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRow", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRowView(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetRowView", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void IndexListChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexListChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void IndexListChangedInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexListChangedInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MaintainDataView(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaintainDataView", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnListChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnListChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitialized", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetRowViewCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetRowViewCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDataViewManager(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDataViewManager", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetIndex(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIndex", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetIndex2(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIndex2", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void UpdateIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIndex", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateIndex(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateIndex(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIndex", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ChildRelationCollectionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChildRelationCollectionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ParentRelationCollectionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParentRelationCollectionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ColumnCollectionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnCollectionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ColumnCollectionChangedInternal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnCollectionChangedInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t get_ObjectID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataView) == 0xd0, "sizeof(System_Data_DataView)");
+static_assert(offsetof(System_Data_DataView, _dataViewManager) == 0x20, "System_Data_DataView._dataViewManager");
+static_assert(offsetof(System_Data_DataView, _table) == 0x28, "System_Data_DataView._table");
+static_assert(offsetof(System_Data_DataView, _locked) == 0x30, "System_Data_DataView._locked");
+static_assert(offsetof(System_Data_DataView, _index) == 0x38, "System_Data_DataView._index");
+static_assert(offsetof(System_Data_DataView, _findIndexes) == 0x40, "System_Data_DataView._findIndexes");
+static_assert(offsetof(System_Data_DataView, _sort) == 0x48, "System_Data_DataView._sort");
+static_assert(offsetof(System_Data_DataView, _comparison) == 0x50, "System_Data_DataView._comparison");
+static_assert(offsetof(System_Data_DataView, _rowFilter) == 0x58, "System_Data_DataView._rowFilter");
+static_assert(offsetof(System_Data_DataView, _recordStates) == 0x60, "System_Data_DataView._recordStates");
+static_assert(offsetof(System_Data_DataView, _allowDelete) == 0x68, "System_Data_DataView._allowDelete");
+static_assert(offsetof(System_Data_DataView, _applyDefaultSort) == 0x69, "System_Data_DataView._applyDefaultSort");
+static_assert(offsetof(System_Data_DataView, _addNewRow) == 0x70, "System_Data_DataView._addNewRow");
+static_assert(offsetof(System_Data_DataView, _addNewMoved) == 0x78, "System_Data_DataView._addNewMoved");
+static_assert(offsetof(System_Data_DataView, _onListChanged) == 0x80, "System_Data_DataView._onListChanged");
+static_assert(offsetof(System_Data_DataView, _delayedTable) == 0x88, "System_Data_DataView._delayedTable");
+static_assert(offsetof(System_Data_DataView, _delayedRowFilter) == 0x90, "System_Data_DataView._delayedRowFilter");
+static_assert(offsetof(System_Data_DataView, _delayedSort) == 0x98, "System_Data_DataView._delayedSort");
+static_assert(offsetof(System_Data_DataView, _delayedRecordStates) == 0xa0, "System_Data_DataView._delayedRecordStates");
+static_assert(offsetof(System_Data_DataView, _rowViewCache) == 0xa8, "System_Data_DataView._rowViewCache");
+static_assert(offsetof(System_Data_DataView, _rowViewBuffer) == 0xb0, "System_Data_DataView._rowViewBuffer");
+static_assert(offsetof(System_Data_DataView, _dvListener) == 0xb8, "System_Data_DataView._dvListener");
+static_assert(offsetof(System_Data_DataView, _objectID) == 0xc0, "System_Data_DataView._objectID");
+static_assert(offsetof(System_Data_DataView, Initialized) == 0xc8, "System_Data_DataView.Initialized");
 
 }  // namespace pha::game

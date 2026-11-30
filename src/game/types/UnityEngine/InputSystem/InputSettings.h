@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_string_;
-
-struct alignas(8) UnityEngine_InputSystem_InputSettings : ::pha::game::UnityEngine_ScriptableObject {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_SupportedDevices;  // 0x18
-    int32_t m_UpdateMode;  // 0x20
-    int32_t m_ScrollDeltaBehavior;  // 0x24
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputSettings : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppString* m_SupportedDevices;  // 0x18
+    ::pha::game::InputSettings_UpdateMode m_UpdateMode;  // 0x20
+    ::pha::game::InputSettings_ScrollDeltaBehavior m_ScrollDeltaBehavior;  // 0x24
     int32_t m_MaxEventBytesPerUpdate;  // 0x28
     int32_t m_MaxQueuedEventsPerUpdate;  // 0x2c
     bool m_CompensateForScreenOrientation;  // 0x30
     uint8_t _pad_0x31[0x3];
-    int32_t m_BackgroundBehavior;  // 0x34
-    int32_t m_EditorInputBehaviorInPlayMode;  // 0x38
-    int32_t m_InputActionPropertyDrawerMode;  // 0x3c
+    ::pha::game::InputSettings_BackgroundBehavior m_BackgroundBehavior;  // 0x34
+    ::pha::game::InputSettings_EditorInputBehaviorInPlayMode m_EditorInputBehaviorInPlayMode;  // 0x38
+    ::pha::game::InputSettings_InputActionPropertyDrawerMode m_InputActionPropertyDrawerMode;  // 0x3c
     float m_DefaultDeadzoneMin;  // 0x40
     float m_DefaultDeadzoneMax;  // 0x44
     float m_DefaultButtonPressPoint;  // 0x48
@@ -54,9 +54,370 @@ struct alignas(8) UnityEngine_InputSystem_InputSettings : ::pha::game::UnityEngi
     bool m_DisableRedundantEventsMerging;  // 0x64
     bool m_ShortcutKeysConsumeInputs;  // 0x65
     uint8_t _pad_0x66[0x2];
-    ::pha::game::System_Collections_Generic_HashSet_string_* m_FeatureFlags;  // 0x68
+    Il2CppObject* m_FeatureFlags;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputSettings");
+        return klass;
+    }
+    ::pha::game::InputSettings_UpdateMode get_updateMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputSettings_UpdateMode>(this);
+    }
+    void set_updateMode(::pha::game::InputSettings_UpdateMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_updateMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputSettings_ScrollDeltaBehavior get_scrollDeltaBehavior() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollDeltaBehavior", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputSettings_ScrollDeltaBehavior>(this);
+    }
+    void set_scrollDeltaBehavior(::pha::game::InputSettings_ScrollDeltaBehavior a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollDeltaBehavior", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_compensateForScreenOrientation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compensateForScreenOrientation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_compensateForScreenOrientation(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_compensateForScreenOrientation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_filterNoiseOnCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_filterNoiseOnCurrent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_filterNoiseOnCurrent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_filterNoiseOnCurrent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_defaultDeadzoneMin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultDeadzoneMin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_defaultDeadzoneMin(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultDeadzoneMin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_defaultDeadzoneMax() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultDeadzoneMax", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_defaultDeadzoneMax(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultDeadzoneMax", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_defaultButtonPressPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultButtonPressPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_defaultButtonPressPoint(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultButtonPressPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_buttonReleaseThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_buttonReleaseThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_buttonReleaseThreshold(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_buttonReleaseThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_defaultTapTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultTapTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_defaultTapTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultTapTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_defaultSlowTapTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultSlowTapTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_defaultSlowTapTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultSlowTapTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_defaultHoldTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultHoldTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_defaultHoldTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultHoldTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_tapRadius() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tapRadius", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_tapRadius(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tapRadius", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_multiTapDelayTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiTapDelayTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_multiTapDelayTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_multiTapDelayTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputSettings_BackgroundBehavior get_backgroundBehavior() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_backgroundBehavior", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputSettings_BackgroundBehavior>(this);
+    }
+    void set_backgroundBehavior(::pha::game::InputSettings_BackgroundBehavior a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_backgroundBehavior", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputSettings_EditorInputBehaviorInPlayMode get_editorInputBehaviorInPlayMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_editorInputBehaviorInPlayMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputSettings_EditorInputBehaviorInPlayMode>(this);
+    }
+    void set_editorInputBehaviorInPlayMode(::pha::game::InputSettings_EditorInputBehaviorInPlayMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_editorInputBehaviorInPlayMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputSettings_InputActionPropertyDrawerMode get_inputActionPropertyDrawerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputActionPropertyDrawerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputSettings_InputActionPropertyDrawerMode>(this);
+    }
+    void set_inputActionPropertyDrawerMode(::pha::game::InputSettings_InputActionPropertyDrawerMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_inputActionPropertyDrawerMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_maxEventBytesPerUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxEventBytesPerUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_maxEventBytesPerUpdate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxEventBytesPerUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_maxQueuedEventsPerUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxQueuedEventsPerUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_maxQueuedEventsPerUpdate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxQueuedEventsPerUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_supportedDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportedDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_supportedDevices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_supportedDevices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_disableRedundantEventsMerging() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disableRedundantEventsMerging", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disableRedundantEventsMerging(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disableRedundantEventsMerging", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_shortcutKeysConsumeInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shortcutKeysConsumeInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_shortcutKeysConsumeInput(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shortcutKeysConsumeInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetInternalFeatureFlag(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInternalFeatureFlag", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsFeatureEnabled(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFeatureEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool CompareFloats(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareFloats", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool CompareFeatureFlag(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareFeatureFlag", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool AreEqual(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AreEqual", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputSettings) == 0x70, "sizeof(UnityEngine_InputSystem_InputSettings)");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_SupportedDevices) == 0x18, "UnityEngine_InputSystem_InputSettings.m_SupportedDevices");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_UpdateMode) == 0x20, "UnityEngine_InputSystem_InputSettings.m_UpdateMode");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_ScrollDeltaBehavior) == 0x24, "UnityEngine_InputSystem_InputSettings.m_ScrollDeltaBehavior");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_MaxEventBytesPerUpdate) == 0x28, "UnityEngine_InputSystem_InputSettings.m_MaxEventBytesPerUpdate");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_MaxQueuedEventsPerUpdate) == 0x2c, "UnityEngine_InputSystem_InputSettings.m_MaxQueuedEventsPerUpdate");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_CompensateForScreenOrientation) == 0x30, "UnityEngine_InputSystem_InputSettings.m_CompensateForScreenOrientation");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_BackgroundBehavior) == 0x34, "UnityEngine_InputSystem_InputSettings.m_BackgroundBehavior");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_EditorInputBehaviorInPlayMode) == 0x38, "UnityEngine_InputSystem_InputSettings.m_EditorInputBehaviorInPlayMode");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_InputActionPropertyDrawerMode) == 0x3c, "UnityEngine_InputSystem_InputSettings.m_InputActionPropertyDrawerMode");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_DefaultDeadzoneMin) == 0x40, "UnityEngine_InputSystem_InputSettings.m_DefaultDeadzoneMin");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_DefaultDeadzoneMax) == 0x44, "UnityEngine_InputSystem_InputSettings.m_DefaultDeadzoneMax");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_DefaultButtonPressPoint) == 0x48, "UnityEngine_InputSystem_InputSettings.m_DefaultButtonPressPoint");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_ButtonReleaseThreshold) == 0x4c, "UnityEngine_InputSystem_InputSettings.m_ButtonReleaseThreshold");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_DefaultTapTime) == 0x50, "UnityEngine_InputSystem_InputSettings.m_DefaultTapTime");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_DefaultSlowTapTime) == 0x54, "UnityEngine_InputSystem_InputSettings.m_DefaultSlowTapTime");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_DefaultHoldTime) == 0x58, "UnityEngine_InputSystem_InputSettings.m_DefaultHoldTime");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_TapRadius) == 0x5c, "UnityEngine_InputSystem_InputSettings.m_TapRadius");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_MultiTapDelayTime) == 0x60, "UnityEngine_InputSystem_InputSettings.m_MultiTapDelayTime");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_DisableRedundantEventsMerging) == 0x64, "UnityEngine_InputSystem_InputSettings.m_DisableRedundantEventsMerging");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_ShortcutKeysConsumeInputs) == 0x65, "UnityEngine_InputSystem_InputSettings.m_ShortcutKeysConsumeInputs");
+static_assert(offsetof(UnityEngine_InputSystem_InputSettings, m_FeatureFlags) == 0x68, "UnityEngine_InputSystem_InputSettings.m_FeatureFlags");
 
 }  // namespace pha::game

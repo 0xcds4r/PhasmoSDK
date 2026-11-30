@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct TextToTextMeshPro : ::pha::unity::MonoBehaviour {
-    int32_t textType;  // 0x20
+    Il2CppObject* field_20;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TextToTextMeshPro");
         return klass;
@@ -47,10 +49,9 @@ struct TextToTextMeshPro : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(TextToTextMeshPro, textType) == 0x20, "TextToTextMeshPro.textType");
-static_assert(sizeof(TextToTextMeshPro) == 0x28, "sizeof(TextToTextMeshPro)");
+static_assert(offsetof(TextToTextMeshPro, field_20) == 0x20, "TextToTextMeshPro.field_20");
 
 }  // namespace pha::game

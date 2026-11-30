@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,137 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RegexNode_;
-
-struct alignas(8) System_Text_RegularExpressions_RegexNode : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_RegexNode : ::pha::il2cpp::Il2CppObject {
     int32_t NType;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Collections_Generic_List_RegexNode_* Children;  // 0x18
-    ::pha::il2cpp::Il2CppString* Str;  // 0x20
-    uint16_t Ch;  // 0x28
+    Il2CppObject* Children;  // 0x18
+    Il2CppString* Str;  // 0x20
+    char16_t Ch;  // 0x28
     uint8_t _pad_0x2a[0x2];
     int32_t M;  // 0x2c
     int32_t N;  // 0x30
-    int32_t Options;  // 0x34
-    ::pha::game::System_Text_RegularExpressions_RegexNode* Next;  // 0x38
+    Il2CppObject* Options;  // 0x34
+    Il2CppObject* Next() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexNode");
+        return klass;
+    }
+    bool UseOptionR() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseOptionR", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* ReverseLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReverseLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void MakeRep(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeRep", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* Reduce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reduce", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* StripEnation(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StripEnation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReduceGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReduceGroup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReduceRep() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReduceRep", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReduceSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReduceSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReduceAlternation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReduceAlternation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReduceConcatenation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReduceConcatenation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* MakeQuantifier(bool a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeQuantifier", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void AddChild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddChild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Child(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Child", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t ChildCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChildCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexNode) == 0x40, "sizeof(System_Text_RegularExpressions_RegexNode)");
+static_assert(offsetof(System_Text_RegularExpressions_RegexNode, NType) == 0x10, "System_Text_RegularExpressions_RegexNode.NType");
+static_assert(offsetof(System_Text_RegularExpressions_RegexNode, Children) == 0x18, "System_Text_RegularExpressions_RegexNode.Children");
+static_assert(offsetof(System_Text_RegularExpressions_RegexNode, Str) == 0x20, "System_Text_RegularExpressions_RegexNode.Str");
+static_assert(offsetof(System_Text_RegularExpressions_RegexNode, Ch) == 0x28, "System_Text_RegularExpressions_RegexNode.Ch");
+static_assert(offsetof(System_Text_RegularExpressions_RegexNode, M) == 0x2c, "System_Text_RegularExpressions_RegexNode.M");
+static_assert(offsetof(System_Text_RegularExpressions_RegexNode, N) == 0x30, "System_Text_RegularExpressions_RegexNode.N");
+static_assert(offsetof(System_Text_RegularExpressions_RegexNode, Options) == 0x34, "System_Text_RegularExpressions_RegexNode.Options");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,88 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) UnityEngine_TextCore_Text_TextAsset : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::il2cpp::Il2CppString* m_Version;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_TextAsset : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppString* m_Version;  // 0x18
     int32_t m_InstanceID;  // 0x20
     int32_t m_HashCode;  // 0x24
-    ::pha::game::UnityEngine_Material* m_Material;  // 0x28
+    Il2CppObject* m_Material;  // 0x28
     int32_t m_MaterialHashCode;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.TextAsset");
+        return klass;
+    }
+    Il2CppString* get_version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_version(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_version", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_instanceID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instanceID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_hashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_hashCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hashCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_material() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_material", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_material(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_material", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_materialHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_materialHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_materialHashCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_materialHashCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_TextAsset) == 0x38, "sizeof(UnityEngine_TextCore_Text_TextAsset)");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextAsset, m_Version) == 0x18, "UnityEngine_TextCore_Text_TextAsset.m_Version");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextAsset, m_InstanceID) == 0x20, "UnityEngine_TextCore_Text_TextAsset.m_InstanceID");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextAsset, m_HashCode) == 0x24, "UnityEngine_TextCore_Text_TextAsset.m_HashCode");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextAsset, m_Material) == 0x28, "UnityEngine_TextCore_Text_TextAsset.m_Material");
+static_assert(offsetof(UnityEngine_TextCore_Text_TextAsset, m_MaterialHashCode) == 0x30, "UnityEngine_TextCore_Text_TextAsset.m_MaterialHashCode");
 
 }  // namespace pha::game

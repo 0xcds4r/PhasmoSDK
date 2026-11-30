@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_MonoAsyncCall : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_MonoAsyncCall : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* msg;  // 0x10
-    intptr_t cb_method;  // 0x18
+    Il2CppObject* cb_method;  // 0x18
     Il2CppObject* cb_target;  // 0x20
     Il2CppObject* state;  // 0x28
     Il2CppObject* res;  // 0x30
     Il2CppObject* out_args;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.MonoAsyncCall");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_MonoAsyncCall) == 0x40, "sizeof(System_MonoAsyncCall)");
+static_assert(offsetof(System_MonoAsyncCall, msg) == 0x10, "System_MonoAsyncCall.msg");
+static_assert(offsetof(System_MonoAsyncCall, cb_method) == 0x18, "System_MonoAsyncCall.cb_method");
+static_assert(offsetof(System_MonoAsyncCall, cb_target) == 0x20, "System_MonoAsyncCall.cb_target");
+static_assert(offsetof(System_MonoAsyncCall, state) == 0x28, "System_MonoAsyncCall.state");
+static_assert(offsetof(System_MonoAsyncCall, res) == 0x30, "System_MonoAsyncCall.res");
+static_assert(offsetof(System_MonoAsyncCall, out_args) == 0x38, "System_MonoAsyncCall.out_args");
 
 }  // namespace pha::game

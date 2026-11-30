@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,53 +30,485 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_TMP_FontAsset_;
-struct TMPro_TMP_FontAsset;
-struct TMPro_TMP_Settings_LineBreakingTable;
-struct TMPro_TMP_SpriteAsset;
-struct TMPro_TMP_StyleSheet;
-struct UnityEngine_TextAsset;
+struct TMP_Settings_LineBreakingTable;
 
-struct alignas(8) TMPro_TMP_Settings : ::pha::game::UnityEngine_ScriptableObject {
-    bool m_enableWordWrapping;  // 0x18
-    bool m_enableKerning;  // 0x19
-    bool m_enableExtraPadding;  // 0x1a
-    bool m_enableTintAllSprites;  // 0x1b
-    bool m_enableParseEscapeCharacters;  // 0x1c
-    bool m_EnableRaycastTarget;  // 0x1d
-    bool m_GetFontFeaturesAtRuntime;  // 0x1e
-    uint8_t _pad_0x1f[0x1];
-    int32_t m_missingGlyphCharacter;  // 0x20
-    bool m_warningsDisabled;  // 0x24
-    uint8_t _pad_0x25[0x3];
-    ::pha::game::TMPro_TMP_FontAsset* m_defaultFontAsset;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_defaultFontAssetPath;  // 0x30
-    float m_defaultFontSize;  // 0x38
-    float m_defaultAutoSizeMinRatio;  // 0x3c
-    float m_defaultAutoSizeMaxRatio;  // 0x40
-    ::pha::unity::Vector2 m_defaultTextMeshProTextContainerSize;  // 0x44
-    ::pha::unity::Vector2 m_defaultTextMeshProUITextContainerSize;  // 0x4c
-    bool m_autoSizeTextContainer;  // 0x54
-    bool m_IsTextObjectScaleStatic;  // 0x55
-    uint8_t _pad_0x56[0x2];
-    ::pha::game::System_Collections_Generic_List_TMP_FontAsset_* m_fallbackFontAssets;  // 0x58
-    bool m_matchMaterialPreset;  // 0x60
-    uint8_t _pad_0x61[0x7];
-    ::pha::game::TMPro_TMP_SpriteAsset* m_defaultSpriteAsset;  // 0x68
-    ::pha::il2cpp::Il2CppString* m_defaultSpriteAssetPath;  // 0x70
-    bool m_enableEmojiSupport;  // 0x78
-    uint8_t _pad_0x79[0x3];
-    uint32_t m_MissingCharacterSpriteUnicode;  // 0x7c
-    ::pha::il2cpp::Il2CppString* m_defaultColorGradientPresetsPath;  // 0x80
-    ::pha::game::TMPro_TMP_StyleSheet* m_defaultStyleSheet;  // 0x88
-    ::pha::il2cpp::Il2CppString* m_StyleSheetsResourcePath;  // 0x90
-    ::pha::game::UnityEngine_TextAsset* m_leadingCharacters;  // 0x98
-    ::pha::game::UnityEngine_TextAsset* m_followingCharacters;  // 0xa0
-    ::pha::game::TMPro_TMP_Settings_LineBreakingTable* m_linebreakingRules;  // 0xa8
-    bool m_UseModernHangulLineBreakingRules;  // 0xb0
-    uint8_t _tail_0xb1[0x7];
+#pragma pack(push, 1)
+struct TMPro_TMP_Settings : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppString* assetVersion;  // 0x18
+    Il2CppObject* m_TextWrappingMode;  // 0x20
+    bool m_enableKerning() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppObject* m_ActiveFontFeatures;  // 0x28
+    bool m_enableExtraPadding;  // 0x30
+    bool m_enableTintAllSprites;  // 0x31
+    bool m_enableParseEscapeCharacters;  // 0x32
+    bool m_EnableRaycastTarget;  // 0x33
+    bool m_GetFontFeaturesAtRuntime;  // 0x34
+    uint8_t _pad_0x35[0x3];
+    int32_t m_missingGlyphCharacter;  // 0x38
+    bool m_ClearDynamicDataOnBuild;  // 0x3c
+    bool m_warningsDisabled;  // 0x3d
+    uint8_t _pad_0x3e[0x2];
+    Il2CppObject* m_defaultFontAsset;  // 0x40
+    Il2CppString* m_defaultFontAssetPath;  // 0x48
+    float m_defaultFontSize;  // 0x50
+    float m_defaultAutoSizeMinRatio;  // 0x54
+    float m_defaultAutoSizeMaxRatio;  // 0x58
+    Il2CppObject* m_defaultTextMeshProTextContainerSize;  // 0x5c
+    Il2CppObject* m_defaultTextMeshProUITextContainerSize;  // 0x64
+    bool m_autoSizeTextContainer;  // 0x6c
+    bool m_IsTextObjectScaleStatic;  // 0x6d
+    uint8_t _pad_0x6e[0x2];
+    Il2CppObject* m_fallbackFontAssets;  // 0x70
+    bool m_matchMaterialPreset;  // 0x78
+    bool m_HideSubTextObjects;  // 0x79
+    uint8_t _pad_0x7a[0x6];
+    Il2CppObject* m_defaultSpriteAsset;  // 0x80
+    Il2CppString* m_defaultSpriteAssetPath;  // 0x88
+    bool m_enableEmojiSupport;  // 0x90
+    uint8_t _pad_0x91[0x3];
+    uint32_t m_MissingCharacterSpriteUnicode;  // 0x94
+    Il2CppObject* m_EmojiFallbackTextAssets;  // 0x98
+    Il2CppString* m_defaultColorGradientPresetsPath;  // 0xa0
+    Il2CppObject* m_defaultStyleSheet;  // 0xa8
+    Il2CppString* m_StyleSheetsResourcePath;  // 0xb0
+    Il2CppObject* m_leadingCharacters;  // 0xb8
+    Il2CppObject* m_followingCharacters;  // 0xc0
+    ::pha::game::TMP_Settings_LineBreakingTable* m_linebreakingRules;  // 0xc8
+    bool m_UseModernHangulLineBreakingRules;  // 0xd0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_Settings");
+        return klass;
+    }
+    static Il2CppString* get_version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    void SetAssetVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAssetVersion", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* get_textWrappingMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textWrappingMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_enableKerning() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableKerning", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_fontFeatures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontFeatures", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_enableExtraPadding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableExtraPadding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_enableTintAllSprites() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableTintAllSprites", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_enableParseEscapeCharacters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableParseEscapeCharacters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_enableRaycastTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableRaycastTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_getFontFeaturesAtRuntime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_getFontFeaturesAtRuntime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t get_missingGlyphCharacter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_missingGlyphCharacter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_missingGlyphCharacter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_missingGlyphCharacter", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_clearDynamicDataOnBuild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clearDynamicDataOnBuild", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_warningsDisabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_warningsDisabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_defaultFontAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultFontAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_defaultFontAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultFontAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* get_defaultFontAssetPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultFontAssetPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static float get_defaultFontSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultFontSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static float get_defaultTextAutoSizingMinRatio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultTextAutoSizingMinRatio", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static float get_defaultTextAutoSizingMaxRatio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultTextAutoSizingMaxRatio", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static Il2CppObject* get_defaultTextMeshProTextContainerSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultTextMeshProTextContainerSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_defaultTextMeshProUITextContainerSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultTextMeshProUITextContainerSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_autoSizeTextContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoSizeTextContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_isTextObjectScaleStatic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTextObjectScaleStatic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_isTextObjectScaleStatic(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTextObjectScaleStatic", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_fallbackFontAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fallbackFontAssets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_fallbackFontAssets(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fallbackFontAssets", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_matchMaterialPreset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_matchMaterialPreset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_hideSubTextObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hideSubTextObjects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_defaultSpriteAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultSpriteAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_defaultSpriteAsset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultSpriteAsset", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* get_defaultSpriteAssetPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultSpriteAssetPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static bool get_enableEmojiSupport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableEmojiSupport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_enableEmojiSupport(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableEmojiSupport", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static uint32_t get_missingCharacterSpriteUnicode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_missingCharacterSpriteUnicode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    static void set_missingCharacterSpriteUnicode(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_missingCharacterSpriteUnicode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_emojiFallbackTextAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_emojiFallbackTextAssets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_emojiFallbackTextAssets(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_emojiFallbackTextAssets", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* get_defaultColorGradientPresetsPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultColorGradientPresetsPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* get_defaultStyleSheet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultStyleSheet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_defaultStyleSheet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_defaultStyleSheet", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* get_styleSheetsResourcePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_styleSheetsResourcePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* get_leadingCharacters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leadingCharacters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_followingCharacters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_followingCharacters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static ::pha::game::TMP_Settings_LineBreakingTable* get_linebreakingRules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_linebreakingRules", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::TMP_Settings_LineBreakingTable*>();
+    }
+    static bool get_useModernHangulLineBreakingRules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useModernHangulLineBreakingRules", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_useModernHangulLineBreakingRules(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useModernHangulLineBreakingRules", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_isTMPSettingsNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTMPSettingsNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* LoadDefaultSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadDefaultSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetFontAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFontAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetSpriteAsset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpriteAsset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetStyleSheet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStyleSheet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void LoadLinebreakingRules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadLinebreakingRules", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* GetCharacters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    uint8_t _tail_0xd1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_Settings) == 0xb8, "sizeof(TMPro_TMP_Settings)");
+static_assert(offsetof(TMPro_TMP_Settings, assetVersion) == 0x18, "TMPro_TMP_Settings.assetVersion");
+static_assert(offsetof(TMPro_TMP_Settings, m_TextWrappingMode) == 0x20, "TMPro_TMP_Settings.m_TextWrappingMode");
+static_assert(offsetof(TMPro_TMP_Settings, m_ActiveFontFeatures) == 0x28, "TMPro_TMP_Settings.m_ActiveFontFeatures");
+static_assert(offsetof(TMPro_TMP_Settings, m_enableExtraPadding) == 0x30, "TMPro_TMP_Settings.m_enableExtraPadding");
+static_assert(offsetof(TMPro_TMP_Settings, m_enableTintAllSprites) == 0x31, "TMPro_TMP_Settings.m_enableTintAllSprites");
+static_assert(offsetof(TMPro_TMP_Settings, m_enableParseEscapeCharacters) == 0x32, "TMPro_TMP_Settings.m_enableParseEscapeCharacters");
+static_assert(offsetof(TMPro_TMP_Settings, m_EnableRaycastTarget) == 0x33, "TMPro_TMP_Settings.m_EnableRaycastTarget");
+static_assert(offsetof(TMPro_TMP_Settings, m_GetFontFeaturesAtRuntime) == 0x34, "TMPro_TMP_Settings.m_GetFontFeaturesAtRuntime");
+static_assert(offsetof(TMPro_TMP_Settings, m_missingGlyphCharacter) == 0x38, "TMPro_TMP_Settings.m_missingGlyphCharacter");
+static_assert(offsetof(TMPro_TMP_Settings, m_ClearDynamicDataOnBuild) == 0x3c, "TMPro_TMP_Settings.m_ClearDynamicDataOnBuild");
+static_assert(offsetof(TMPro_TMP_Settings, m_warningsDisabled) == 0x3d, "TMPro_TMP_Settings.m_warningsDisabled");
+static_assert(offsetof(TMPro_TMP_Settings, m_defaultFontAsset) == 0x40, "TMPro_TMP_Settings.m_defaultFontAsset");
+static_assert(offsetof(TMPro_TMP_Settings, m_defaultFontAssetPath) == 0x48, "TMPro_TMP_Settings.m_defaultFontAssetPath");
+static_assert(offsetof(TMPro_TMP_Settings, m_defaultFontSize) == 0x50, "TMPro_TMP_Settings.m_defaultFontSize");
+static_assert(offsetof(TMPro_TMP_Settings, m_defaultAutoSizeMinRatio) == 0x54, "TMPro_TMP_Settings.m_defaultAutoSizeMinRatio");
+static_assert(offsetof(TMPro_TMP_Settings, m_defaultAutoSizeMaxRatio) == 0x58, "TMPro_TMP_Settings.m_defaultAutoSizeMaxRatio");
+static_assert(offsetof(TMPro_TMP_Settings, m_defaultTextMeshProTextContainerSize) == 0x5c, "TMPro_TMP_Settings.m_defaultTextMeshProTextContainerSize");
+static_assert(offsetof(TMPro_TMP_Settings, m_defaultTextMeshProUITextContainerSize) == 0x64, "TMPro_TMP_Settings.m_defaultTextMeshProUITextContainerSize");
+static_assert(offsetof(TMPro_TMP_Settings, m_autoSizeTextContainer) == 0x6c, "TMPro_TMP_Settings.m_autoSizeTextContainer");
+static_assert(offsetof(TMPro_TMP_Settings, m_IsTextObjectScaleStatic) == 0x6d, "TMPro_TMP_Settings.m_IsTextObjectScaleStatic");
+static_assert(offsetof(TMPro_TMP_Settings, m_fallbackFontAssets) == 0x70, "TMPro_TMP_Settings.m_fallbackFontAssets");
+static_assert(offsetof(TMPro_TMP_Settings, m_matchMaterialPreset) == 0x78, "TMPro_TMP_Settings.m_matchMaterialPreset");
+static_assert(offsetof(TMPro_TMP_Settings, m_HideSubTextObjects) == 0x79, "TMPro_TMP_Settings.m_HideSubTextObjects");
+static_assert(offsetof(TMPro_TMP_Settings, m_defaultSpriteAsset) == 0x80, "TMPro_TMP_Settings.m_defaultSpriteAsset");
+static_assert(offsetof(TMPro_TMP_Settings, m_defaultSpriteAssetPath) == 0x88, "TMPro_TMP_Settings.m_defaultSpriteAssetPath");
+static_assert(offsetof(TMPro_TMP_Settings, m_enableEmojiSupport) == 0x90, "TMPro_TMP_Settings.m_enableEmojiSupport");
+static_assert(offsetof(TMPro_TMP_Settings, m_MissingCharacterSpriteUnicode) == 0x94, "TMPro_TMP_Settings.m_MissingCharacterSpriteUnicode");
+static_assert(offsetof(TMPro_TMP_Settings, m_EmojiFallbackTextAssets) == 0x98, "TMPro_TMP_Settings.m_EmojiFallbackTextAssets");
+static_assert(offsetof(TMPro_TMP_Settings, m_defaultColorGradientPresetsPath) == 0xa0, "TMPro_TMP_Settings.m_defaultColorGradientPresetsPath");
+static_assert(offsetof(TMPro_TMP_Settings, m_defaultStyleSheet) == 0xa8, "TMPro_TMP_Settings.m_defaultStyleSheet");
+static_assert(offsetof(TMPro_TMP_Settings, m_StyleSheetsResourcePath) == 0xb0, "TMPro_TMP_Settings.m_StyleSheetsResourcePath");
+static_assert(offsetof(TMPro_TMP_Settings, m_leadingCharacters) == 0xb8, "TMPro_TMP_Settings.m_leadingCharacters");
+static_assert(offsetof(TMPro_TMP_Settings, m_followingCharacters) == 0xc0, "TMPro_TMP_Settings.m_followingCharacters");
+static_assert(offsetof(TMPro_TMP_Settings, m_linebreakingRules) == 0xc8, "TMPro_TMP_Settings.m_linebreakingRules");
+static_assert(offsetof(TMPro_TMP_Settings, m_UseModernHangulLineBreakingRules) == 0xd0, "TMPro_TMP_Settings.m_UseModernHangulLineBreakingRules");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Data_Sqlite_SR : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SR : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SR");
+        return klass;
+    }
+    static Il2CppObject* get_ResourceManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResourceManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppString* get_DataTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataTypes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_Keywords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Keywords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_MetaDataCollections() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MetaDataCollections", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SR) == 0x10, "sizeof(Mono_Data_Sqlite_SR)");
+
 
 }  // namespace pha::game

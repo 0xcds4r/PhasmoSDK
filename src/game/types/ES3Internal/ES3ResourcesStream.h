@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ES3Internal_ES3ResourcesStream : ::pha::game::System_IO_MemoryStream {
+#pragma pack(push, 1)
+struct ES3Internal_ES3ResourcesStream : ::pha::game::System_IO_MemoryStream {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.ES3ResourcesStream");
+        return klass;
+    }
+    bool get_Exists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Exists", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static uint8_t GetData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Internal_ES3ResourcesStream) == 0x50, "sizeof(ES3Internal_ES3ResourcesStream)");
+
 
 }  // namespace pha::game

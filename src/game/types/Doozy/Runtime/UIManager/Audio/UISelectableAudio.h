@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,119 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioClip;
-
-struct alignas(8) Doozy_Runtime_UIManager_Audio_UISelectableAudio : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator {
-    ::pha::unity::AudioSource* AudioSource;  // 0x50
-    ::pha::game::UnityEngine_AudioClip* NormalAudioClip;  // 0x58
-    ::pha::game::UnityEngine_AudioClip* HighlightedAudioClip;  // 0x60
-    ::pha::game::UnityEngine_AudioClip* PressedAudioClip;  // 0x68
-    ::pha::game::UnityEngine_AudioClip* SelectedAudioClip;  // 0x70
-    ::pha::game::UnityEngine_AudioClip* DisabledAudioClip;  // 0x78
-    bool _initialized_k__BackingField;  // 0x80
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Audio_UISelectableAudio : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator {
+    Il2CppObject* AudioSource() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    Il2CppObject* NormalAudioClip;  // 0x58
+    Il2CppObject* HighlightedAudioClip;  // 0x60
+    Il2CppObject* PressedAudioClip;  // 0x68
+    Il2CppObject* SelectedAudioClip;  // 0x70
+    Il2CppObject* DisabledAudioClip;  // 0x78
+    bool field_80;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Audio.UISelectableAudio");
+        return klass;
+    }
+    void StopAllReactions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopAllReactions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_hasAudioSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasAudioSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsStateEnabled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsStateEnabled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_highlightedAudioClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highlightedAudioClip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_audioSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_audioSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ResetToStartValues(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetToStartValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectedAudioClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedAudioClip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Play(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Play", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_disabledAudioClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disabledAudioClip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_normalAudioClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalAudioClip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_pressedAudioClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressedAudioClip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x81[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Audio_UISelectableAudio) == 0x88, "sizeof(Doozy_Runtime_UIManager_Audio_UISelectableAudio)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Audio_UISelectableAudio, NormalAudioClip) == 0x58, "Doozy_Runtime_UIManager_Audio_UISelectableAudio.NormalAudioClip");
+static_assert(offsetof(Doozy_Runtime_UIManager_Audio_UISelectableAudio, HighlightedAudioClip) == 0x60, "Doozy_Runtime_UIManager_Audio_UISelectableAudio.HighlightedAudioClip");
+static_assert(offsetof(Doozy_Runtime_UIManager_Audio_UISelectableAudio, PressedAudioClip) == 0x68, "Doozy_Runtime_UIManager_Audio_UISelectableAudio.PressedAudioClip");
+static_assert(offsetof(Doozy_Runtime_UIManager_Audio_UISelectableAudio, SelectedAudioClip) == 0x70, "Doozy_Runtime_UIManager_Audio_UISelectableAudio.SelectedAudioClip");
+static_assert(offsetof(Doozy_Runtime_UIManager_Audio_UISelectableAudio, DisabledAudioClip) == 0x78, "Doozy_Runtime_UIManager_Audio_UISelectableAudio.DisabledAudioClip");
+static_assert(offsetof(Doozy_Runtime_UIManager_Audio_UISelectableAudio, field_80) == 0x80, "Doozy_Runtime_UIManager_Audio_UISelectableAudio.field_80");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_uint__GlyphPairAdjustmentRecord_;
-struct System_Collections_Generic_Dictionary_uint__List_LigatureSubstitutionRecord__;
-struct System_Collections_Generic_Dictionary_uint__MarkToBaseAdjustmentRecord_;
-struct System_Collections_Generic_Dictionary_uint__MarkToMarkAdjustmentRecord_;
-struct System_Collections_Generic_List_GlyphPairAdjustmentRecord_;
-struct System_Collections_Generic_List_LigatureSubstitutionRecord_;
-struct System_Collections_Generic_List_MarkToBaseAdjustmentRecord_;
-struct System_Collections_Generic_List_MarkToMarkAdjustmentRecord_;
-struct System_Collections_Generic_List_MultipleSubstitutionRecord_;
-
-struct alignas(8) UnityEngine_TextCore_Text_FontFeatureTable : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_MultipleSubstitutionRecord_* m_MultipleSubstitutionRecords;  // 0x10
-    ::pha::game::System_Collections_Generic_List_LigatureSubstitutionRecord_* m_LigatureSubstitutionRecords;  // 0x18
-    ::pha::game::System_Collections_Generic_List_GlyphPairAdjustmentRecord_* m_GlyphPairAdjustmentRecords;  // 0x20
-    ::pha::game::System_Collections_Generic_List_MarkToBaseAdjustmentRecord_* m_MarkToBaseAdjustmentRecords;  // 0x28
-    ::pha::game::System_Collections_Generic_List_MarkToMarkAdjustmentRecord_* m_MarkToMarkAdjustmentRecords;  // 0x30
-    ::pha::game::System_Collections_Generic_Dictionary_uint__List_LigatureSubstitutionRecord__* m_LigatureSubstitutionRecordLookup;  // 0x38
-    ::pha::game::System_Collections_Generic_Dictionary_uint__GlyphPairAdjustmentRecord_* m_GlyphPairAdjustmentRecordLookup;  // 0x40
-    ::pha::game::System_Collections_Generic_Dictionary_uint__MarkToBaseAdjustmentRecord_* m_MarkToBaseAdjustmentRecordLookup;  // 0x48
-    ::pha::game::System_Collections_Generic_Dictionary_uint__MarkToMarkAdjustmentRecord_* m_MarkToMarkAdjustmentRecordLookup;  // 0x50
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_FontFeatureTable : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_MultipleSubstitutionRecords;  // 0x10
+    Il2CppObject* m_LigatureSubstitutionRecords;  // 0x18
+    Il2CppObject* m_GlyphPairAdjustmentRecords;  // 0x20
+    Il2CppObject* m_MarkToBaseAdjustmentRecords;  // 0x28
+    Il2CppObject* m_MarkToMarkAdjustmentRecords;  // 0x30
+    Il2CppObject* m_LigatureSubstitutionRecordLookup;  // 0x38
+    Il2CppObject* m_GlyphPairAdjustmentRecordLookup;  // 0x40
+    Il2CppObject* m_MarkToBaseAdjustmentRecordLookup;  // 0x48
+    Il2CppObject* m_MarkToMarkAdjustmentRecordLookup;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.FontFeatureTable");
+        return klass;
+    }
+    Il2CppObject* get_glyphPairAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_glyphPairAdjustmentRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_MarkToBaseAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MarkToBaseAdjustmentRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_MarkToMarkAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MarkToMarkAdjustmentRecords", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SortGlyphPairAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortGlyphPairAdjustmentRecords", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SortMarkToBaseAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortMarkToBaseAdjustmentRecords", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SortMarkToMarkAdjustmentRecords() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortMarkToMarkAdjustmentRecords", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_FontFeatureTable) == 0x58, "sizeof(UnityEngine_TextCore_Text_FontFeatureTable)");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontFeatureTable, m_MultipleSubstitutionRecords) == 0x10, "UnityEngine_TextCore_Text_FontFeatureTable.m_MultipleSubstitutionRecords");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontFeatureTable, m_LigatureSubstitutionRecords) == 0x18, "UnityEngine_TextCore_Text_FontFeatureTable.m_LigatureSubstitutionRecords");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontFeatureTable, m_GlyphPairAdjustmentRecords) == 0x20, "UnityEngine_TextCore_Text_FontFeatureTable.m_GlyphPairAdjustmentRecords");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontFeatureTable, m_MarkToBaseAdjustmentRecords) == 0x28, "UnityEngine_TextCore_Text_FontFeatureTable.m_MarkToBaseAdjustmentRecords");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontFeatureTable, m_MarkToMarkAdjustmentRecords) == 0x30, "UnityEngine_TextCore_Text_FontFeatureTable.m_MarkToMarkAdjustmentRecords");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontFeatureTable, m_LigatureSubstitutionRecordLookup) == 0x38, "UnityEngine_TextCore_Text_FontFeatureTable.m_LigatureSubstitutionRecordLookup");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontFeatureTable, m_GlyphPairAdjustmentRecordLookup) == 0x40, "UnityEngine_TextCore_Text_FontFeatureTable.m_GlyphPairAdjustmentRecordLookup");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontFeatureTable, m_MarkToBaseAdjustmentRecordLookup) == 0x48, "UnityEngine_TextCore_Text_FontFeatureTable.m_MarkToBaseAdjustmentRecordLookup");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontFeatureTable, m_MarkToMarkAdjustmentRecordLookup) == 0x50, "UnityEngine_TextCore_Text_FontFeatureTable.m_MarkToMarkAdjustmentRecordLookup");
 
 }  // namespace pha::game

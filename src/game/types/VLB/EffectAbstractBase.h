@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Light;
-struct VLB_VolumetricDustParticles;
-struct VLB_VolumetricLightBeamAbstractBase;
-
-struct alignas(8) VLB_EffectAbstractBase : ::pha::unity::MonoBehaviour {
-    int32_t componentsToChange;  // 0x20
-    bool restoreIntensityOnDisable;  // 0x24
-    uint8_t _pad_0x25[0x3];
-    ::pha::game::VLB_VolumetricLightBeamAbstractBase* m_Beam;  // 0x28
-    ::pha::game::UnityEngine_Light* m_Light;  // 0x30
-    ::pha::game::VLB_VolumetricDustParticles* m_Particles;  // 0x38
+#pragma pack(push, 1)
+struct VLB_EffectAbstractBase : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    bool restoreBaseIntensity() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppObject* m_Beam;  // 0x28
+    Il2CppObject* m_Light;  // 0x30
+    Il2CppObject* m_Particles;  // 0x38
     float m_BaseIntensityBeamInside;  // 0x40
     float m_BaseIntensityBeamOutside;  // 0x44
     float m_BaseIntensityLight;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.EffectAbstractBase");
+        return klass;
+    }
+    void set_restoreBaseIntensity(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_restoreBaseIntensity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_restoreBaseIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_restoreBaseIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_EffectAbstractBase) == 0x50, "sizeof(VLB_EffectAbstractBase)");
+static_assert(offsetof(VLB_EffectAbstractBase, field_20) == 0x20, "VLB_EffectAbstractBase.field_20");
+static_assert(offsetof(VLB_EffectAbstractBase, m_Beam) == 0x28, "VLB_EffectAbstractBase.m_Beam");
+static_assert(offsetof(VLB_EffectAbstractBase, m_Light) == 0x30, "VLB_EffectAbstractBase.m_Light");
+static_assert(offsetof(VLB_EffectAbstractBase, m_Particles) == 0x38, "VLB_EffectAbstractBase.m_Particles");
+static_assert(offsetof(VLB_EffectAbstractBase, m_BaseIntensityBeamInside) == 0x40, "VLB_EffectAbstractBase.m_BaseIntensityBeamInside");
+static_assert(offsetof(VLB_EffectAbstractBase, m_BaseIntensityBeamOutside) == 0x44, "VLB_EffectAbstractBase.m_BaseIntensityBeamOutside");
+static_assert(offsetof(VLB_EffectAbstractBase, m_BaseIntensityLight) == 0x48, "VLB_EffectAbstractBase.m_BaseIntensityLight");
 
 }  // namespace pha::game

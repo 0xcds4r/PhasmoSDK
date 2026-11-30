@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,97 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_ContactPair {
     int32_t m_ColliderID;  // 0x0
     int32_t m_OtherColliderID;  // 0x4
-    intptr_t m_StartPtr;  // 0x8
+    Il2CppObject* m_StartPtr;  // 0x8
     uint32_t m_NbPoints;  // 0x10
-    uint16_t m_Flags;  // 0x14
-    uint16_t m_Events;  // 0x16
-    ::pha::unity::Vector3 m_ImpulseSum;  // 0x18
-    uint8_t _tail_0x24[0x4];
+    Il2CppObject* m_Flags;  // 0x14
+    Il2CppObject* m_Events() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x16, sizeof(value)); return value; }
+    Il2CppObject* m_ImpulseSum() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ContactPair");
+        return klass;
+    }
+    int32_t get_colliderInstanceID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colliderInstanceID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_otherColliderInstanceID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_otherColliderInstanceID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_collider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_collider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_otherCollider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_otherCollider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isCollisionEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCollisionEnter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isCollisionExit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCollisionExit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isCollisionStay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCollisionStay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasRemovedCollider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasRemovedCollider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t ExtractContactsArray(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtractContactsArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* GetContactPoint(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContactPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ContactPair) == 0x28, "sizeof(UnityEngine_ContactPair)");
+static_assert(offsetof(UnityEngine_ContactPair, m_ColliderID) == 0x0, "UnityEngine_ContactPair.m_ColliderID");
+static_assert(offsetof(UnityEngine_ContactPair, m_OtherColliderID) == 0x4, "UnityEngine_ContactPair.m_OtherColliderID");
+static_assert(offsetof(UnityEngine_ContactPair, m_StartPtr) == 0x8, "UnityEngine_ContactPair.m_StartPtr");
+static_assert(offsetof(UnityEngine_ContactPair, m_NbPoints) == 0x10, "UnityEngine_ContactPair.m_NbPoints");
+static_assert(offsetof(UnityEngine_ContactPair, m_Flags) == 0x14, "UnityEngine_ContactPair.m_Flags");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Photon/Pun/MonoBehaviourPun.h"
+#include "game/types/Game/GameSettingsUI.h"
 
 namespace pha::game {
 
@@ -29,59 +30,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_VivoxInputDevice_;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Audio_AudioMixer;
-struct UnityEngine_UI_Image;
-struct UnityEngine_UI_XRSlider;
-struct Unity_Services_Vivox_VivoxInputDevice;
-
-struct GameMyAudioManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::UnityEngine_UI_XRSlider* masterVolumeSlider;  // 0x28
-    ::pha::game::UnityEngine_Audio_AudioMixer* masterAudio;  // 0x30
-    ::pha::game::UnityEngine_UI_Image* voiceBarImage;  // 0x38
-    ::pha::unity::GameObject* speakerModeOption;  // 0x40
-    ::pha::game::Unity_Services_Vivox_VivoxInputDevice* currentInputDevice;  // 0x48
-    ::pha::game::System_Collections_Generic_List_VivoxInputDevice_* vivoxInputDevices;  // 0x50
-    int32_t voiceInputMode;  // 0x58
-    int32_t speakerModeValue;  // 0x5c
-    int32_t microphoneDeviceIndex;  // 0x60
-    uint8_t _pad_0x64[0x4];
-    ::pha::game::TMPro_TextMeshProUGUI* masterVolumeValueText;  // 0x68
-    ::pha::game::TMPro_TextMeshProUGUI* deviceNameText;  // 0x70
-    ::pha::game::TMPro_TextMeshProUGUI* voiceInputModeText;  // 0x78
-    ::pha::game::TMPro_TextMeshProUGUI* speakerModeValueText;  // 0x80
+#pragma pack(push, 1)
+struct GameMyAudioManager : ::pha::game::GameSettingsUI {
+    Il2CppObject* masterVolumeSlider;  // 0x38
+    Il2CppObject* masterAudio;  // 0x40
+    Il2CppObject* voiceBarImage;  // 0x48
+    Il2CppObject* speakerModeOption;  // 0x50
+    Il2CppObject* currentInputDevice;  // 0x58
+    Il2CppObject* vivoxInputDevices;  // 0x60
+    int32_t voiceInputMode;  // 0x68
+    int32_t speakerModeValue;  // 0x6c
+    int32_t microphoneDeviceIndex;  // 0x70
+    uint8_t _pad_0x74[0x4];
+    Il2CppObject* masterVolumeValueText;  // 0x78
+    Il2CppObject* deviceNameText;  // 0x80
+    Il2CppObject* voiceInputModeText;  // 0x88
+    Il2CppObject* speakerModeValueText;  // 0x90
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GameMyAudioManager");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnLanguageRefresh() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageRefresh", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RefreshInputDevices() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RefreshInputDevices", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -90,36 +57,15 @@ struct GameMyAudioManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void AssignMicrophoneDevice() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AssignMicrophoneDevice", 0);
+    void ApplyButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyButton", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void SetDefaultValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaultValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* SetValuesDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetValuesDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
     }
     void AudioDeviceButton(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AudioDeviceButton", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void MasterVolumeValueChange(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MasterVolumeValueChange", 1);
         if (!method) {
             return;
         }
@@ -132,13 +78,6 @@ struct GameMyAudioManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    bool IsSupportedSpeakerMode(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsSupportedSpeakerMode", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
     void SpeakerModeChangeValue(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SpeakerModeChangeValue", 1);
         if (!method) {
@@ -146,33 +85,12 @@ struct GameMyAudioManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void ApplyButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyButton", 0);
+    void ApplySettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplySettings", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void SetValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppString* GetVoiceInputModeText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetVoiceInputModeText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetSpeakerModeText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSpeakerModeText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
     }
     void OnDestroy() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
@@ -181,21 +99,35 @@ struct GameMyAudioManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
+    void UpdateUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(GameMyAudioManager, masterVolumeSlider) == 0x28, "GameMyAudioManager.masterVolumeSlider");
-static_assert(offsetof(GameMyAudioManager, masterAudio) == 0x30, "GameMyAudioManager.masterAudio");
-static_assert(offsetof(GameMyAudioManager, voiceBarImage) == 0x38, "GameMyAudioManager.voiceBarImage");
-static_assert(offsetof(GameMyAudioManager, speakerModeOption) == 0x40, "GameMyAudioManager.speakerModeOption");
-static_assert(offsetof(GameMyAudioManager, currentInputDevice) == 0x48, "GameMyAudioManager.currentInputDevice");
-static_assert(offsetof(GameMyAudioManager, vivoxInputDevices) == 0x50, "GameMyAudioManager.vivoxInputDevices");
-static_assert(offsetof(GameMyAudioManager, voiceInputMode) == 0x58, "GameMyAudioManager.voiceInputMode");
-static_assert(offsetof(GameMyAudioManager, speakerModeValue) == 0x5c, "GameMyAudioManager.speakerModeValue");
-static_assert(offsetof(GameMyAudioManager, microphoneDeviceIndex) == 0x60, "GameMyAudioManager.microphoneDeviceIndex");
-static_assert(offsetof(GameMyAudioManager, masterVolumeValueText) == 0x68, "GameMyAudioManager.masterVolumeValueText");
-static_assert(offsetof(GameMyAudioManager, deviceNameText) == 0x70, "GameMyAudioManager.deviceNameText");
-static_assert(offsetof(GameMyAudioManager, voiceInputModeText) == 0x78, "GameMyAudioManager.voiceInputModeText");
-static_assert(offsetof(GameMyAudioManager, speakerModeValueText) == 0x80, "GameMyAudioManager.speakerModeValueText");
-static_assert(sizeof(GameMyAudioManager) == 0x88, "sizeof(GameMyAudioManager)");
+static_assert(offsetof(GameMyAudioManager, masterVolumeSlider) == 0x38, "GameMyAudioManager.masterVolumeSlider");
+static_assert(offsetof(GameMyAudioManager, masterAudio) == 0x40, "GameMyAudioManager.masterAudio");
+static_assert(offsetof(GameMyAudioManager, voiceBarImage) == 0x48, "GameMyAudioManager.voiceBarImage");
+static_assert(offsetof(GameMyAudioManager, speakerModeOption) == 0x50, "GameMyAudioManager.speakerModeOption");
+static_assert(offsetof(GameMyAudioManager, currentInputDevice) == 0x58, "GameMyAudioManager.currentInputDevice");
+static_assert(offsetof(GameMyAudioManager, vivoxInputDevices) == 0x60, "GameMyAudioManager.vivoxInputDevices");
+static_assert(offsetof(GameMyAudioManager, voiceInputMode) == 0x68, "GameMyAudioManager.voiceInputMode");
+static_assert(offsetof(GameMyAudioManager, speakerModeValue) == 0x6c, "GameMyAudioManager.speakerModeValue");
+static_assert(offsetof(GameMyAudioManager, microphoneDeviceIndex) == 0x70, "GameMyAudioManager.microphoneDeviceIndex");
+static_assert(offsetof(GameMyAudioManager, masterVolumeValueText) == 0x78, "GameMyAudioManager.masterVolumeValueText");
+static_assert(offsetof(GameMyAudioManager, deviceNameText) == 0x80, "GameMyAudioManager.deviceNameText");
+static_assert(offsetof(GameMyAudioManager, voiceInputModeText) == 0x88, "GameMyAudioManager.voiceInputModeText");
+static_assert(offsetof(GameMyAudioManager, speakerModeValueText) == 0x90, "GameMyAudioManager.speakerModeValueText");
 
 }  // namespace pha::game

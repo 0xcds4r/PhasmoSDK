@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,28 +30,170 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Math_BigInteger;
-struct Mono_Security_Cryptography_DSAManaged_KeyGeneratedEventHandler;
-struct System_Security_Cryptography_RandomNumberGenerator;
+struct DSAManaged_KeyGeneratedEventHandler;
 
-struct alignas(8) Mono_Security_Cryptography_DSAManaged : ::pha::game::System_Security_Cryptography_DSA {
+#pragma pack(push, 1)
+struct Mono_Security_Cryptography_DSAManaged : ::pha::game::System_Security_Cryptography_DSA {
     bool keypairGenerated;  // 0x20
     bool m_disposed;  // 0x21
     uint8_t _pad_0x22[0x6];
-    ::pha::game::Mono_Math_BigInteger* p;  // 0x28
-    ::pha::game::Mono_Math_BigInteger* q;  // 0x30
-    ::pha::game::Mono_Math_BigInteger* g;  // 0x38
-    ::pha::game::Mono_Math_BigInteger* x;  // 0x40
-    ::pha::game::Mono_Math_BigInteger* y;  // 0x48
-    ::pha::game::Mono_Math_BigInteger* j;  // 0x50
-    ::pha::game::Mono_Math_BigInteger* seed;  // 0x58
+    Il2CppObject* p;  // 0x28
+    Il2CppObject* q;  // 0x30
+    Il2CppObject* g;  // 0x38
+    Il2CppObject* x;  // 0x40
+    Il2CppObject* y;  // 0x48
+    Il2CppObject* j;  // 0x50
+    Il2CppObject* seed;  // 0x58
     int32_t counter;  // 0x60
     bool j_missing;  // 0x64
     uint8_t _pad_0x65[0x3];
-    ::pha::game::System_Security_Cryptography_RandomNumberGenerator* rng;  // 0x68
-    ::pha::game::Mono_Security_Cryptography_DSAManaged_KeyGeneratedEventHandler* KeyGenerated;  // 0x70
+    Il2CppObject* rng;  // 0x68
+    ::pha::game::DSAManaged_KeyGeneratedEventHandler* KeyGenerated;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Cryptography.DSAManaged");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Generate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Generate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GenerateKeyPair() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateKeyPair", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add(uint8_t a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void GenerateParams(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateParams", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Random() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Random", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_KeySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_KeyExchangeAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyExchangeAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_PublicOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublicOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_SignatureAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SignatureAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t NormalizeArray(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NormalizeArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    Il2CppObject* ExportParameters(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExportParameters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ImportParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t CreateSignature(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSignature", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    bool VerifySignature(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifySignature", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_KeyGenerated(::pha::game::DSAManaged_KeyGeneratedEventHandler* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_KeyGenerated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_KeyGenerated(::pha::game::DSAManaged_KeyGeneratedEventHandler* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_KeyGenerated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Cryptography_DSAManaged) == 0x78, "sizeof(Mono_Security_Cryptography_DSAManaged)");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, keypairGenerated) == 0x20, "Mono_Security_Cryptography_DSAManaged.keypairGenerated");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, m_disposed) == 0x21, "Mono_Security_Cryptography_DSAManaged.m_disposed");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, p) == 0x28, "Mono_Security_Cryptography_DSAManaged.p");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, q) == 0x30, "Mono_Security_Cryptography_DSAManaged.q");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, g) == 0x38, "Mono_Security_Cryptography_DSAManaged.g");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, x) == 0x40, "Mono_Security_Cryptography_DSAManaged.x");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, y) == 0x48, "Mono_Security_Cryptography_DSAManaged.y");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, j) == 0x50, "Mono_Security_Cryptography_DSAManaged.j");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, seed) == 0x58, "Mono_Security_Cryptography_DSAManaged.seed");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, counter) == 0x60, "Mono_Security_Cryptography_DSAManaged.counter");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, j_missing) == 0x64, "Mono_Security_Cryptography_DSAManaged.j_missing");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, rng) == 0x68, "Mono_Security_Cryptography_DSAManaged.rng");
+static_assert(offsetof(Mono_Security_Cryptography_DSAManaged, KeyGenerated) == 0x70, "Mono_Security_Cryptography_DSAManaged.KeyGenerated");
 
 }  // namespace pha::game

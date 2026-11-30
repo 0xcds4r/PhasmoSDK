@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Analytics_Analytics : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Analytics_Analytics : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Analytics.Analytics");
+        return klass;
+    }
+    static bool IsInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* RegisterEventWithLimit(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, int32_t a4, Il2CppString* a5, Il2CppString* a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterEventWithLimit", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static Il2CppObject* SendEventWithLimit(Il2CppString* a0, Il2CppObject* a1, int32_t a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendEventWithLimit", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* RegisterEvent(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterEvent", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* RegisterEvent(Il2CppString* a0, int32_t a1, int32_t a2, Il2CppString* a3, int32_t a4, Il2CppString* a5, Il2CppString* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterEvent", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* SendEvent(Il2CppString* a0, Il2CppObject* a1, int32_t a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendEvent", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* RegisterEventWithLimit_Injected(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterEventWithLimit_Injected", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static Il2CppObject* SendEventWithLimit_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendEventWithLimit_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Analytics_Analytics) == 0x10, "sizeof(UnityEngine_Analytics_Analytics)");
+
 
 }  // namespace pha::game

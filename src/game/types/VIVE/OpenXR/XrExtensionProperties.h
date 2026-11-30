@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_XrExtensionProperties : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t next;  // 0x18
-    ::pha::il2cpp::Il2CppString* extensionName;  // 0x20
-    uint32_t extensionVersion;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct VIVE_OpenXR_XrExtensionProperties {
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* next;  // 0x8
+    Il2CppString* extensionName;  // 0x10
+    uint32_t extensionVersion;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XrExtensionProperties");
+        return klass;
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XrExtensionProperties) == 0x30, "sizeof(VIVE_OpenXR_XrExtensionProperties)");
+static_assert(offsetof(VIVE_OpenXR_XrExtensionProperties, type) == 0x0, "VIVE_OpenXR_XrExtensionProperties.type");
+static_assert(offsetof(VIVE_OpenXR_XrExtensionProperties, next) == 0x8, "VIVE_OpenXR_XrExtensionProperties.next");
+static_assert(offsetof(VIVE_OpenXR_XrExtensionProperties, extensionName) == 0x10, "VIVE_OpenXR_XrExtensionProperties.extensionName");
+static_assert(offsetof(VIVE_OpenXR_XrExtensionProperties, extensionVersion) == 0x18, "VIVE_OpenXR_XrExtensionProperties.extensionVersion");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Services/RemoteConfig/ConfigResponse.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,25 +28,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_JsonSerializerSettings;
-struct Newtonsoft_Json_Linq_JObject;
-struct System_Action_ConfigResponse_;
-
-struct alignas(8) Unity_Services_RemoteConfig_RuntimeConfig : ::pha::il2cpp::Il2CppObject {
-    int32_t _origin_k__BackingField;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::il2cpp::Il2CppString* _environmentId_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _assignmentId_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _configAssignmentHash_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* configType;  // 0x30
-    ::pha::game::Unity_Services_RemoteConfig_ConfigResponse ConfigResponse;  // 0x38
-    int32_t RequestStatus;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::game::Newtonsoft_Json_Linq_JObject* _config;  // 0x58
-    ::pha::game::Newtonsoft_Json_JsonSerializerSettings* rawDateSettings;  // 0x60
-    ::pha::game::System_Action_ConfigResponse_* FetchCompleted;  // 0x68
+#pragma pack(push, 1)
+struct Unity_Services_RemoteConfig_RuntimeConfig : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x20];
+    Il2CppString* configType;  // 0x30
+    Il2CppObject* ConfigResponse;  // 0x38
+    uint8_t _pad_0x40[0x10];
+    Il2CppObject* RequestStatus;  // 0x50
+    Il2CppObject* _config;  // 0x58
+    Il2CppObject* rawDateSettings;  // 0x60
+    Il2CppObject* FetchCompleted;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.RemoteConfig.RuntimeConfig");
+        return klass;
+    }
+    void set_origin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_origin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_environmentId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_environmentId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_assignmentId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_assignmentId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_configAssignmentHash(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_configAssignmentHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleConfigResponse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleConfigResponse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetFloat(Il2CppString* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFloat", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    Il2CppString* GetString(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    int64_t GetLong(Il2CppString* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLong", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0, a1);
+    }
+    Il2CppString* GetKeys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetJson(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetJson", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_RemoteConfig_RuntimeConfig) == 0x70, "sizeof(Unity_Services_RemoteConfig_RuntimeConfig)");
+static_assert(offsetof(Unity_Services_RemoteConfig_RuntimeConfig, configType) == 0x30, "Unity_Services_RemoteConfig_RuntimeConfig.configType");
+static_assert(offsetof(Unity_Services_RemoteConfig_RuntimeConfig, ConfigResponse) == 0x38, "Unity_Services_RemoteConfig_RuntimeConfig.ConfigResponse");
+static_assert(offsetof(Unity_Services_RemoteConfig_RuntimeConfig, RequestStatus) == 0x50, "Unity_Services_RemoteConfig_RuntimeConfig.RequestStatus");
+static_assert(offsetof(Unity_Services_RemoteConfig_RuntimeConfig, _config) == 0x58, "Unity_Services_RemoteConfig_RuntimeConfig._config");
+static_assert(offsetof(Unity_Services_RemoteConfig_RuntimeConfig, rawDateSettings) == 0x60, "Unity_Services_RemoteConfig_RuntimeConfig.rawDateSettings");
+static_assert(offsetof(Unity_Services_RemoteConfig_RuntimeConfig, FetchCompleted) == 0x68, "Unity_Services_RemoteConfig_RuntimeConfig.FetchCompleted");
 
 }  // namespace pha::game

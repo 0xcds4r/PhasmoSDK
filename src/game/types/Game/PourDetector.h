@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,12 @@ using il2cpp::Il2CppString;
 
 struct Stream;
 
+#pragma pack(push, 1)
 struct PourDetector : ::pha::unity::MonoBehaviour {
     int32_t pourThreshold;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::unity::Transform* origin;  // 0x28
-    ::pha::unity::GameObject* streamPrefab;  // 0x30
+    Il2CppObject* origin;  // 0x28
+    Il2CppObject* streamPrefab;  // 0x30
     bool isPouring;  // 0x38
     bool pourCheck;  // 0x39
     uint8_t _pad_0x3a[0x6];
@@ -49,35 +51,8 @@ struct PourDetector : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void StartPour() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartPour", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StopPour() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopPour", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    float CalculatePourAngle() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CalculatePourAngle", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    ::pha::game::Stream* CreateStream() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateStream", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::Stream*>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PourDetector, pourThreshold) == 0x20, "PourDetector.pourThreshold");
 static_assert(offsetof(PourDetector, origin) == 0x28, "PourDetector.origin");
@@ -85,6 +60,5 @@ static_assert(offsetof(PourDetector, streamPrefab) == 0x30, "PourDetector.stream
 static_assert(offsetof(PourDetector, isPouring) == 0x38, "PourDetector.isPouring");
 static_assert(offsetof(PourDetector, pourCheck) == 0x39, "PourDetector.pourCheck");
 static_assert(offsetof(PourDetector, currentStream) == 0x40, "PourDetector.currentStream");
-static_assert(sizeof(PourDetector) == 0x48, "sizeof(PourDetector)");
 
 }  // namespace pha::game

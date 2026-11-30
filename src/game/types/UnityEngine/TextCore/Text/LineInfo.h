@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextCore/Text/Extents.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_Text_LineInfo {
     int32_t controlCharacterCount;  // 0x0
     int32_t characterCount;  // 0x4
     int32_t visibleCharacterCount;  // 0x8
-    int32_t spaceCount;  // 0xc
-    int32_t visibleSpaceCount;  // 0x10
+    int32_t visibleSpaceCount;  // 0xc
+    int32_t spaceCount;  // 0x10
     int32_t wordCount;  // 0x14
     int32_t firstCharacterIndex;  // 0x18
     int32_t firstVisibleCharacterIndex;  // 0x1c
@@ -49,10 +49,35 @@ struct UnityEngine_TextCore_Text_LineInfo {
     float width;  // 0x40
     float marginLeft;  // 0x44
     float marginRight;  // 0x48
-    int32_t alignment;  // 0x4c
-    ::pha::game::UnityEngine_TextCore_Text_Extents lineExtents;  // 0x50
+    Il2CppObject* alignment;  // 0x4c
+    Il2CppObject* lineExtents() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.LineInfo");
+        return klass;
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_LineInfo) == 0x60, "sizeof(UnityEngine_TextCore_Text_LineInfo)");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, controlCharacterCount) == 0x0, "UnityEngine_TextCore_Text_LineInfo.controlCharacterCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, characterCount) == 0x4, "UnityEngine_TextCore_Text_LineInfo.characterCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, visibleCharacterCount) == 0x8, "UnityEngine_TextCore_Text_LineInfo.visibleCharacterCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, visibleSpaceCount) == 0xc, "UnityEngine_TextCore_Text_LineInfo.visibleSpaceCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, spaceCount) == 0x10, "UnityEngine_TextCore_Text_LineInfo.spaceCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, wordCount) == 0x14, "UnityEngine_TextCore_Text_LineInfo.wordCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, firstCharacterIndex) == 0x18, "UnityEngine_TextCore_Text_LineInfo.firstCharacterIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, firstVisibleCharacterIndex) == 0x1c, "UnityEngine_TextCore_Text_LineInfo.firstVisibleCharacterIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, lastCharacterIndex) == 0x20, "UnityEngine_TextCore_Text_LineInfo.lastCharacterIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, lastVisibleCharacterIndex) == 0x24, "UnityEngine_TextCore_Text_LineInfo.lastVisibleCharacterIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, length) == 0x28, "UnityEngine_TextCore_Text_LineInfo.length");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, lineHeight) == 0x2c, "UnityEngine_TextCore_Text_LineInfo.lineHeight");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, ascender) == 0x30, "UnityEngine_TextCore_Text_LineInfo.ascender");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, baseline) == 0x34, "UnityEngine_TextCore_Text_LineInfo.baseline");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, descender) == 0x38, "UnityEngine_TextCore_Text_LineInfo.descender");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, maxAdvance) == 0x3c, "UnityEngine_TextCore_Text_LineInfo.maxAdvance");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, width) == 0x40, "UnityEngine_TextCore_Text_LineInfo.width");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, marginLeft) == 0x44, "UnityEngine_TextCore_Text_LineInfo.marginLeft");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, marginRight) == 0x48, "UnityEngine_TextCore_Text_LineInfo.marginRight");
+static_assert(offsetof(UnityEngine_TextCore_Text_LineInfo, alignment) == 0x4c, "UnityEngine_TextCore_Text_LineInfo.alignment");
 
 }  // namespace pha::game

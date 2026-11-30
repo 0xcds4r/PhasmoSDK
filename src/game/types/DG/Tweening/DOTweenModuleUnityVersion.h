@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_DOTweenModuleUnityVersion : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct DG_Tweening_DOTweenModuleUnityVersion : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.DOTweenModuleUnityVersion");
+        return klass;
+    }
+    static Il2CppObject* DOGradientColor(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOGradientColor", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DOGradientColor(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOGradientColor", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* WaitForCompletion(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForCompletion", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* WaitForRewind(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForRewind", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* WaitForKill(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForKill", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* WaitForElapsedLoops(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForElapsedLoops", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* WaitForPosition(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForPosition", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* WaitForStart(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForStart", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* DOOffset(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOOffset", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DOTiling(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOTiling", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* AsyncWaitForCompletion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncWaitForCompletion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* AsyncWaitForRewind(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncWaitForRewind", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* AsyncWaitForKill(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncWaitForKill", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* AsyncWaitForElapsedLoops(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncWaitForElapsedLoops", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* AsyncWaitForPosition(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncWaitForPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* AsyncWaitForStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncWaitForStart", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_DOTweenModuleUnityVersion) == 0x10, "sizeof(DG_Tweening_DOTweenModuleUnityVersion)");
+
 
 }  // namespace pha::game

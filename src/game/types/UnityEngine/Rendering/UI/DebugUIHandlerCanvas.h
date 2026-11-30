@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,153 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_Type__Transform_;
-struct System_Collections_Generic_List_DebugUIHandlerPanel_;
-struct System_Collections_Generic_List_DebugUIPrefabBundle_;
-struct UnityEngine_Rendering_UI_DebugUIHandlerWidget;
+struct DebugUI_IContainer;
 
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerCanvas : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerCanvas : ::pha::unity::MonoBehaviour {
     int32_t m_DebugTreeState;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Collections_Generic_Dictionary_Type__Transform_* m_PrefabsMap;  // 0x28
-    ::pha::unity::Transform* panelPrefab;  // 0x30
-    ::pha::game::System_Collections_Generic_List_DebugUIPrefabBundle_* prefabs;  // 0x38
-    ::pha::game::System_Collections_Generic_List_DebugUIHandlerPanel_* m_UIPanels;  // 0x40
+    Il2CppObject* m_PrefabsMap;  // 0x28
+    Il2CppObject* panelPrefab;  // 0x30
+    Il2CppObject* prefabs;  // 0x38
+    Il2CppObject* m_UIPanels;  // 0x40
     int32_t m_SelectedPanel;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_Rendering_UI_DebugUIHandlerWidget* m_SelectedWidget;  // 0x50
-    ::pha::il2cpp::Il2CppString* m_CurrentQueryPath;  // 0x58
+    Il2CppObject* m_SelectedWidget;  // 0x50
+    Il2CppString* m_CurrentQueryPath;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerCanvas");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RequestHierarchyReset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestHierarchyReset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetAllHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetAllHierarchy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Rebuild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rebuild", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Traverse(::pha::game::DebugUI_IContainer* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Traverse", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetWidgetFromPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWidgetFromPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ActivatePanel(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivatePanel", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ChangeSelection(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeSelection", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SelectPreviousItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectPreviousItem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SelectNextPanel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectNextPanel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SelectPreviousPanel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectPreviousPanel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SelectNextItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectNextItem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ChangeSelectionValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeSelectionValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ActivateSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateSelection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleInput", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetScrollTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScrollTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerCanvas) == 0x60, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerCanvas)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerCanvas, m_DebugTreeState) == 0x20, "UnityEngine_Rendering_UI_DebugUIHandlerCanvas.m_DebugTreeState");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerCanvas, m_PrefabsMap) == 0x28, "UnityEngine_Rendering_UI_DebugUIHandlerCanvas.m_PrefabsMap");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerCanvas, panelPrefab) == 0x30, "UnityEngine_Rendering_UI_DebugUIHandlerCanvas.panelPrefab");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerCanvas, prefabs) == 0x38, "UnityEngine_Rendering_UI_DebugUIHandlerCanvas.prefabs");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerCanvas, m_UIPanels) == 0x40, "UnityEngine_Rendering_UI_DebugUIHandlerCanvas.m_UIPanels");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerCanvas, m_SelectedPanel) == 0x48, "UnityEngine_Rendering_UI_DebugUIHandlerCanvas.m_SelectedPanel");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerCanvas, m_SelectedWidget) == 0x50, "UnityEngine_Rendering_UI_DebugUIHandlerCanvas.m_SelectedWidget");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerCanvas, m_CurrentQueryPath) == 0x58, "UnityEngine_Rendering_UI_DebugUIHandlerCanvas.m_CurrentQueryPath");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-struct System_Xml_Schema_CompiledIdentityConstraint;
-struct System_Xml_Schema_SelectorActiveAxis;
-
-struct alignas(8) System_Xml_Schema_ConstraintStruct : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_Schema_CompiledIdentityConstraint* constraint;  // 0x10
-    ::pha::game::System_Xml_Schema_SelectorActiveAxis* axisSelector;  // 0x18
-    ::pha::game::System_Collections_ArrayList* axisFields;  // 0x20
-    ::pha::game::System_Collections_Hashtable* qualifiedTable;  // 0x28
-    ::pha::game::System_Collections_Hashtable* keyrefTable;  // 0x30
+#pragma pack(push, 1)
+struct System_Xml_Schema_ConstraintStruct : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* constraint;  // 0x10
+    Il2CppObject* axisSelector;  // 0x18
+    Il2CppObject* axisFields;  // 0x20
+    Il2CppObject* qualifiedTable;  // 0x28
+    Il2CppObject* keyrefTable;  // 0x30
     int32_t tableDim;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.ConstraintStruct");
+        return klass;
+    }
+    int32_t get_TableDim() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TableDim", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_ConstraintStruct) == 0x40, "sizeof(System_Xml_Schema_ConstraintStruct)");
+static_assert(offsetof(System_Xml_Schema_ConstraintStruct, constraint) == 0x10, "System_Xml_Schema_ConstraintStruct.constraint");
+static_assert(offsetof(System_Xml_Schema_ConstraintStruct, axisSelector) == 0x18, "System_Xml_Schema_ConstraintStruct.axisSelector");
+static_assert(offsetof(System_Xml_Schema_ConstraintStruct, axisFields) == 0x20, "System_Xml_Schema_ConstraintStruct.axisFields");
+static_assert(offsetof(System_Xml_Schema_ConstraintStruct, qualifiedTable) == 0x28, "System_Xml_Schema_ConstraintStruct.qualifiedTable");
+static_assert(offsetof(System_Xml_Schema_ConstraintStruct, keyrefTable) == 0x30, "System_Xml_Schema_ConstraintStruct.keyrefTable");
+static_assert(offsetof(System_Xml_Schema_ConstraintStruct, tableDim) == 0x38, "System_Xml_Schema_ConstraintStruct.tableDim");
 
 }  // namespace pha::game

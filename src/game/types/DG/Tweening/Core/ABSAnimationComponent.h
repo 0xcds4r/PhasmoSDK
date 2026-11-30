@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,30 +28,129 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Tween;
-struct UnityEngine_Events_UnityEvent;
-
-struct alignas(8) DG_Tweening_Core_ABSAnimationComponent : ::pha::unity::MonoBehaviour {
-    int32_t updateType;  // 0x20
-    bool isSpeedBased;  // 0x24
-    bool hasOnStart;  // 0x25
-    bool hasOnPlay;  // 0x26
-    bool hasOnUpdate;  // 0x27
+#pragma pack(push, 1)
+struct DG_Tweening_Core_ABSAnimationComponent : ::pha::unity::MonoBehaviour {
+    Il2CppObject* updateType;  // 0x20
+    bool isSpeedBased() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    bool hasOnStart() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x25, sizeof(value)); return value; }
+    bool hasOnPlay() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x26, sizeof(value)); return value; }
+    bool hasOnUpdate() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x27, sizeof(value)); return value; }
     bool hasOnStepComplete;  // 0x28
     bool hasOnComplete;  // 0x29
     bool hasOnTweenCreated;  // 0x2a
     bool hasOnRewind;  // 0x2b
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_Events_UnityEvent* onStart;  // 0x30
-    ::pha::game::UnityEngine_Events_UnityEvent* onPlay;  // 0x38
-    ::pha::game::UnityEngine_Events_UnityEvent* onUpdate;  // 0x40
-    ::pha::game::UnityEngine_Events_UnityEvent* onStepComplete;  // 0x48
-    ::pha::game::UnityEngine_Events_UnityEvent* onComplete;  // 0x50
-    ::pha::game::UnityEngine_Events_UnityEvent* onTweenCreated;  // 0x58
-    ::pha::game::UnityEngine_Events_UnityEvent* onRewind;  // 0x60
-    ::pha::game::DG_Tweening_Tween* tween;  // 0x68
+    Il2CppObject* onStart;  // 0x30
+    Il2CppObject* onPlay;  // 0x38
+    Il2CppObject* onUpdate;  // 0x40
+    Il2CppObject* onStepComplete;  // 0x48
+    Il2CppObject* onComplete;  // 0x50
+    Il2CppObject* onTweenCreated;  // 0x58
+    Il2CppObject* onRewind;  // 0x60
+    Il2CppObject* tween;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Core.ABSAnimationComponent");
+        return klass;
+    }
+    void DOPlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlay", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DOPlayBackwards() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayBackwards", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DOPlayForward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPlayForward", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DOPause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPause", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DOTogglePause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOTogglePause", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DORewind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORewind", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DORestart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORestart", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DORestart(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORestart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOComplete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DOGotoAndPause(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOGotoAndPause", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOGotoAndPlay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOGotoAndPlay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DOKill() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOKill", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Core_ABSAnimationComponent) == 0x70, "sizeof(DG_Tweening_Core_ABSAnimationComponent)");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, updateType) == 0x20, "DG_Tweening_Core_ABSAnimationComponent.updateType");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, hasOnStepComplete) == 0x28, "DG_Tweening_Core_ABSAnimationComponent.hasOnStepComplete");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, hasOnComplete) == 0x29, "DG_Tweening_Core_ABSAnimationComponent.hasOnComplete");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, hasOnTweenCreated) == 0x2a, "DG_Tweening_Core_ABSAnimationComponent.hasOnTweenCreated");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, hasOnRewind) == 0x2b, "DG_Tweening_Core_ABSAnimationComponent.hasOnRewind");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, onStart) == 0x30, "DG_Tweening_Core_ABSAnimationComponent.onStart");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, onPlay) == 0x38, "DG_Tweening_Core_ABSAnimationComponent.onPlay");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, onUpdate) == 0x40, "DG_Tweening_Core_ABSAnimationComponent.onUpdate");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, onStepComplete) == 0x48, "DG_Tweening_Core_ABSAnimationComponent.onStepComplete");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, onComplete) == 0x50, "DG_Tweening_Core_ABSAnimationComponent.onComplete");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, onTweenCreated) == 0x58, "DG_Tweening_Core_ABSAnimationComponent.onTweenCreated");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, onRewind) == 0x60, "DG_Tweening_Core_ABSAnimationComponent.onRewind");
+static_assert(offsetof(DG_Tweening_Core_ABSAnimationComponent, tween) == 0x68, "DG_Tweening_Core_ABSAnimationComponent.tween");
 
 }  // namespace pha::game

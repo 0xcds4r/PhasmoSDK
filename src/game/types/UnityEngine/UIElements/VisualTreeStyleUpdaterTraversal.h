@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,25 +30,149 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_VisualElement_;
-struct System_Collections_Generic_List_SelectorMatchRecord_;
-struct System_Collections_Generic_List_StylePropertyId_;
-struct UnityEngine_UIElements_StyleMatchingContext;
-struct UnityEngine_UIElements_StyleSheets_StylePropertyReader;
-struct UnityEngine_UIElements_StyleVariableContext;
-
-struct alignas(8) UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal : ::pha::game::UnityEngine_UIElements_StyleSheets_HierarchyTraversal {
-    ::pha::game::UnityEngine_UIElements_StyleVariableContext* m_ProcessVarContext;  // 0x10
-    ::pha::game::System_Collections_Generic_HashSet_VisualElement_* m_UpdateList;  // 0x18
-    ::pha::game::System_Collections_Generic_HashSet_VisualElement_* m_ParentList;  // 0x20
-    ::pha::game::System_Collections_Generic_List_SelectorMatchRecord_* m_TempMatchResults;  // 0x28
-    float _currentPixelsPerPoint_k__BackingField;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_UIElements_StyleMatchingContext* m_StyleMatchingContext;  // 0x38
-    ::pha::game::UnityEngine_UIElements_StyleSheets_StylePropertyReader* m_StylePropertyReader;  // 0x40
-    ::pha::game::System_Collections_Generic_List_StylePropertyId_* m_AnimatedProperties;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal : ::pha::game::UnityEngine_UIElements_StyleSheets_HierarchyTraversal {
+    Il2CppObject* m_ProcessVarContext;  // 0x10
+    Il2CppObject* m_UpdateList;  // 0x18
+    Il2CppObject* m_ParentList;  // 0x20
+    Il2CppObject* m_TempMatchResults;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* m_StyleMatchingContext;  // 0x38
+    Il2CppObject* m_StylePropertyReader;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* m_AnimatedProperties;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.VisualTreeStyleUpdaterTraversal");
+        return klass;
+    }
+    float get_currentPixelsPerPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentPixelsPerPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_currentPixelsPerPoint(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentPixelsPerPoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_currentPanel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentPanel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_currentPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PrepareTraversal(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareTraversal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddChangedElement(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddChangedElement", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PropagateToChildren(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PropagateToChildren", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PropagateToParents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PropagateToParents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void OnProcessMatchResult(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnProcessMatchResult", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void TraverseRecursive(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TraverseRecursive", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ProcessTransitions(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTransitions", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ForceUpdateTransitions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceUpdateTransitions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CancelAnimationsWithNoTransitionProperty(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelAnimationsWithNoTransitionProperty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ShouldSkipElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldSkipElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* ProcessMatchedRules(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMatchedRules", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void ProcessMatchedVariables(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMatchedVariables", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal) == 0x50, "sizeof(UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal)");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal, m_ProcessVarContext) == 0x10, "UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal.m_ProcessVarContext");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal, m_UpdateList) == 0x18, "UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal.m_UpdateList");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal, m_ParentList) == 0x20, "UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal.m_ParentList");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal, m_TempMatchResults) == 0x28, "UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal.m_TempMatchResults");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal, m_StyleMatchingContext) == 0x38, "UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal.m_StyleMatchingContext");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal, m_StylePropertyReader) == 0x40, "UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal.m_StylePropertyReader");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal, m_AnimatedProperties) == 0x50, "UnityEngine_UIElements_VisualTreeStyleUpdaterTraversal.m_AnimatedProperties");
 
 }  // namespace pha::game

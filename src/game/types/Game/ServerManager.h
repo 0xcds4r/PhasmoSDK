@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,238 +33,67 @@ using il2cpp::Il2CppString;
 struct Contract;
 struct Difficulty;
 struct DifficultyUIManager;
-struct Doozy_Runtime_UIManager_Containers_UIView;
 struct InventoryEquipment;
+struct LevelValues_GameEquipmentLoadout;
 struct LobbyDisplay;
 struct MultiplayerProfile;
 struct PhotonPlayerId;
-struct Photon_Realtime_Player;
-struct System_Collections_Generic_List_MultiplayerProfile_;
-struct System_Collections_Generic_List_PhotonPlayerId_;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Canvas;
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
-struct UnityEngine_UI_Toggle;
+struct Player;
 
+#pragma pack(push, 1)
 struct ServerManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
-    ::pha::game::Doozy_Runtime_UIManager_Containers_UIView* view;  // 0x28
-    ::pha::game::Doozy_Runtime_UIManager_Containers_UIView* debriefingView;  // 0x30
-    ::pha::game::UnityEngine_Canvas* lobbyCanvas;  // 0x38
-    ::pha::unity::GameObject* textView;  // 0x40
-    ::pha::unity::GameObject* challengeText;  // 0x48
+    Il2CppObject* view;  // 0x28
+    Il2CppObject* debriefingView;  // 0x30
+    Il2CppObject* lobbyCanvas;  // 0x38
+    Il2CppObject* textView;  // 0x40
+    Il2CppObject* challengeText;  // 0x48
     ::pha::game::DifficultyUIManager* difficultyUIManager;  // 0x50
-    ::pha::game::TMPro_TextMeshProUGUI* inviteCodeText;  // 0x58
-    ::pha::game::UnityEngine_UI_Button* hideButton;  // 0x60
-    ::pha::game::UnityEngine_UI_Button* copyButton;  // 0x68
-    ::pha::unity::GameObject* inviteCodeParent;  // 0x70
-    ::pha::unity::GameObject* inviteCodeShadow;  // 0x78
-    ::pha::game::UnityEngine_UI_Image* selectedMapImage;  // 0x80
-    ::pha::game::TMPro_TextMeshProUGUI* selectedMapText;  // 0x88
-    ::pha::unity::GameObject* selectedMapObject;  // 0x90
-    ::pha::unity::GameObject* noMapObject;  // 0x98
-    ::pha::game::UnityEngine_Sprite* unknownSprite;  // 0xa0
-    ::pha::game::UnityEngine_Sprite* eyeSprite;  // 0xa8
-    Il2CppArray<::pha::game::LobbyDisplay*>* allItemDisplays;  // 0xb0
-    ::pha::game::TMPro_TextMeshProUGUI* difficultyText;  // 0xb8
-    ::pha::game::System_Collections_Generic_List_MultiplayerProfile_* profileCards;  // 0xc0
-    ::pha::game::UnityEngine_UI_Button* leaveButton;  // 0xc8
-    ::pha::game::UnityEngine_UI_Toggle* readyToggle;  // 0xd0
-    ::pha::game::TMPro_TextMeshProUGUI* readyText;  // 0xd8
-    ::pha::game::UnityEngine_UI_Button* startGameButton;  // 0xe0
-    ::pha::game::TMPro_TextMeshProUGUI* startGameText;  // 0xe8
-    ::pha::game::TMPro_TextMeshProUGUI* lobbyTitleText;  // 0xf0
-    ::pha::unity::Color enabledColour;  // 0xf8
-    ::pha::unity::Color disabledColour;  // 0x108
-    ::pha::game::System_Collections_Generic_List_PhotonPlayerId_* bannedIDs;  // 0x118
-    bool hideCode;  // 0x120
-    uint8_t _pad_0x121[0x7];
-    ::pha::game::Contract* selectedContract;  // 0x128
-    bool hasBeenKicked;  // 0x130
-    bool hasInited;  // 0x131
-    bool hasInit;  // 0x132
+    Il2CppObject* equipmentListToggle;  // 0x58
+    Il2CppObject* inviteCodeText;  // 0x60
+    Il2CppObject* hideButton;  // 0x68
+    Il2CppObject* copyButton;  // 0x70
+    Il2CppObject* inviteCodeParent;  // 0x78
+    Il2CppObject* inviteCodeShadow;  // 0x80
+    Il2CppObject* selectedMapImage;  // 0x88
+    Il2CppObject* selectedMapText;  // 0x90
+    Il2CppObject* selectedMapObject;  // 0x98
+    Il2CppObject* noMapObject;  // 0xa0
+    Il2CppObject* unknownSprite;  // 0xa8
+    Il2CppObject* smallRandomSprite;  // 0xb0
+    Il2CppObject* mediumRandomSprite;  // 0xb8
+    Il2CppObject* largeRandomSprite;  // 0xc0
+    Il2CppObject* eyeSprite;  // 0xc8
+    ::pha::game::LobbyDisplay* allItemDisplays;  // 0xd0
+    Il2CppObject* difficultyText;  // 0xd8
+    Il2CppObject* profileCards;  // 0xe0
+    Il2CppObject* leaveButton;  // 0xe8
+    Il2CppObject* readyToggle;  // 0xf0
+    Il2CppObject* readyText;  // 0xf8
+    Il2CppObject* startGameButton;  // 0x100
+    Il2CppObject* debriefingButton;  // 0x108
+    Il2CppObject* inviteButton;  // 0x110
+    Il2CppObject* startGameText;  // 0x118
+    Il2CppObject* lobbyTitleText;  // 0x120
+    Il2CppObject* enabledColour;  // 0x128
+    uint8_t _pad_0x130[0x8];
+    Il2CppObject* disabledColour;  // 0x138
+    uint8_t _pad_0x140[0x8];
+    Il2CppObject* bannedIDs;  // 0x148
+    bool field_150;  // 0x150
+    uint8_t _pad_0x151[0x7];
+    ::pha::game::Contract* selectedContract;  // 0x158
+    ::pha::game::Difficulty* field_160;  // 0x160
+    bool field_168;  // 0x168
+    bool field_169;  // 0x169
+    bool field_16a;  // 0x16a
+    bool field_16b;  // 0x16b
+    bool field_16c;  // 0x16c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ServerManager");
         return klass;
     }
-    void InitFromJustJoined() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitFromJustJoined", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InitBackFromGame() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitBackFromGame", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnLanguageChanged() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageChanged", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CopyToClipboard() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CopyToClipboard", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AssignAllPlayerInfo() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AssignAllPlayerInfo", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RequestPlayerInfo(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RequestPlayerInfo", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void EnableOrDisablePlayerModels(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnableOrDisablePlayerModels", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void KickPlayer(::pha::game::MultiplayerProfile* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("KickPlayer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void InitInventory() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitInventory", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void UpdateInventory(::pha::game::InventoryEquipment* a0) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("UpdateInventory", {"InventoryEquipment"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UpdateUI(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUI", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void UpdatePlayerCardUI(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerCardUI", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetVotedContracts(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetVotedContracts", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AssignNewPlayerSpot(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AssignNewPlayerSpot", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* CheckPlayerName(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckPlayerName", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void SetPlayerInformation(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, bool a7, Il2CppString* a8, int32_t a9, Il2CppObject* a10) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerInformation", 11);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
-    }
-    void UpdatePlayerLevelInfo() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerLevelInfo", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdatePlayerLevelInformation(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerLevelInformation", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    void UpdatePlayerBadgeAndRoles() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerBadgeAndRoles", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdatePlayerBadgeAndRolesRPC(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerBadgeAndRolesRPC", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RemovePlayerCard(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemovePlayerCard", 1);
         if (!method) {
             return;
         }
@@ -276,29 +106,92 @@ struct ServerManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    int32_t GetSmallMapVariation(::pha::game::Contract* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSmallMapVariation", 1);
+    void KickPlayer(::pha::game::MultiplayerProfile* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("KickPlayer", 1);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<int32_t>(this, a0);
+        method.Invoke<void>(this, a0);
     }
-    void HideCode() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HideCode", 0);
+    void RequestPlayerInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestPlayerInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdatePlayerLevelInformation(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerLevelInformation", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void LeaveServer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LeaveServer", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppString* GetCloudRegion() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetCloudRegion", 0);
+    void InitBackFromGame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitBackFromGame", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppString*>(this);
+        method.Invoke<void>(this);
     }
     void Ready(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Ready", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetVotedContracts(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVotedContracts", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateInventoryChallenge(::pha::game::LevelValues_GameEquipmentLoadout* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInventoryChallenge", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitFromJustJoined() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitFromJustJoined", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* AssignNewPlayerSpot(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignNewPlayerSpot", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnDisconnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InviteFriends() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InviteFriends", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdatePlayerCardUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerCardUI", 1);
         if (!method) {
             return;
         }
@@ -311,26 +204,19 @@ struct ServerManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void SetIsHacker(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetIsHacker", 1);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    void LoadScene(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadScene", 4);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    void KickPlayerNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("KickPlayerNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
     }
     void AddBannedAccountID(::pha::game::PhotonPlayerId* a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("AddBannedAccountID", 2);
@@ -339,27 +225,6 @@ struct ServerManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void LeaveServer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LeaveServer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* LeaveServerDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LeaveServerDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void OnDifficultyChanged(::pha::game::Difficulty* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDifficultyChanged", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void OnLeftRoom() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
         if (!method) {
@@ -367,15 +232,86 @@ struct ServerManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
-    void OnDisconnected(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
+    void UpdatePlayerBadgeAndRolesRPC(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerBadgeAndRolesRPC", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0x133[0x5];
+    void UpdateUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPlayerInformation(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, Il2CppString* a7, int32_t a8, uint8_t a9, Il2CppObject* a10) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPlayerInformation", 11);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    }
+    void EnableOrDisablePlayerModels(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableOrDisablePlayerModels", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdatePlayerLevelInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerLevelInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void KickPlayerNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("KickPlayerNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdatePlayerBadgeAndRoles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlayerBadgeAndRoles", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LoadScene(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadScene", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemovePlayerCard(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePlayerCard", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x16d[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ServerManager, view) == 0x28, "ServerManager.view");
 static_assert(offsetof(ServerManager, debriefingView) == 0x30, "ServerManager.debriefingView");
@@ -383,34 +319,42 @@ static_assert(offsetof(ServerManager, lobbyCanvas) == 0x38, "ServerManager.lobby
 static_assert(offsetof(ServerManager, textView) == 0x40, "ServerManager.textView");
 static_assert(offsetof(ServerManager, challengeText) == 0x48, "ServerManager.challengeText");
 static_assert(offsetof(ServerManager, difficultyUIManager) == 0x50, "ServerManager.difficultyUIManager");
-static_assert(offsetof(ServerManager, inviteCodeText) == 0x58, "ServerManager.inviteCodeText");
-static_assert(offsetof(ServerManager, hideButton) == 0x60, "ServerManager.hideButton");
-static_assert(offsetof(ServerManager, copyButton) == 0x68, "ServerManager.copyButton");
-static_assert(offsetof(ServerManager, inviteCodeParent) == 0x70, "ServerManager.inviteCodeParent");
-static_assert(offsetof(ServerManager, inviteCodeShadow) == 0x78, "ServerManager.inviteCodeShadow");
-static_assert(offsetof(ServerManager, selectedMapImage) == 0x80, "ServerManager.selectedMapImage");
-static_assert(offsetof(ServerManager, selectedMapText) == 0x88, "ServerManager.selectedMapText");
-static_assert(offsetof(ServerManager, selectedMapObject) == 0x90, "ServerManager.selectedMapObject");
-static_assert(offsetof(ServerManager, noMapObject) == 0x98, "ServerManager.noMapObject");
-static_assert(offsetof(ServerManager, unknownSprite) == 0xa0, "ServerManager.unknownSprite");
-static_assert(offsetof(ServerManager, eyeSprite) == 0xa8, "ServerManager.eyeSprite");
-static_assert(offsetof(ServerManager, allItemDisplays) == 0xb0, "ServerManager.allItemDisplays");
-static_assert(offsetof(ServerManager, difficultyText) == 0xb8, "ServerManager.difficultyText");
-static_assert(offsetof(ServerManager, profileCards) == 0xc0, "ServerManager.profileCards");
-static_assert(offsetof(ServerManager, leaveButton) == 0xc8, "ServerManager.leaveButton");
-static_assert(offsetof(ServerManager, readyToggle) == 0xd0, "ServerManager.readyToggle");
-static_assert(offsetof(ServerManager, readyText) == 0xd8, "ServerManager.readyText");
-static_assert(offsetof(ServerManager, startGameButton) == 0xe0, "ServerManager.startGameButton");
-static_assert(offsetof(ServerManager, startGameText) == 0xe8, "ServerManager.startGameText");
-static_assert(offsetof(ServerManager, lobbyTitleText) == 0xf0, "ServerManager.lobbyTitleText");
-static_assert(offsetof(ServerManager, enabledColour) == 0xf8, "ServerManager.enabledColour");
-static_assert(offsetof(ServerManager, disabledColour) == 0x108, "ServerManager.disabledColour");
-static_assert(offsetof(ServerManager, bannedIDs) == 0x118, "ServerManager.bannedIDs");
-static_assert(offsetof(ServerManager, hideCode) == 0x120, "ServerManager.hideCode");
-static_assert(offsetof(ServerManager, selectedContract) == 0x128, "ServerManager.selectedContract");
-static_assert(offsetof(ServerManager, hasBeenKicked) == 0x130, "ServerManager.hasBeenKicked");
-static_assert(offsetof(ServerManager, hasInited) == 0x131, "ServerManager.hasInited");
-static_assert(offsetof(ServerManager, hasInit) == 0x132, "ServerManager.hasInit");
-static_assert(sizeof(ServerManager) == 0x138, "sizeof(ServerManager)");
+static_assert(offsetof(ServerManager, equipmentListToggle) == 0x58, "ServerManager.equipmentListToggle");
+static_assert(offsetof(ServerManager, inviteCodeText) == 0x60, "ServerManager.inviteCodeText");
+static_assert(offsetof(ServerManager, hideButton) == 0x68, "ServerManager.hideButton");
+static_assert(offsetof(ServerManager, copyButton) == 0x70, "ServerManager.copyButton");
+static_assert(offsetof(ServerManager, inviteCodeParent) == 0x78, "ServerManager.inviteCodeParent");
+static_assert(offsetof(ServerManager, inviteCodeShadow) == 0x80, "ServerManager.inviteCodeShadow");
+static_assert(offsetof(ServerManager, selectedMapImage) == 0x88, "ServerManager.selectedMapImage");
+static_assert(offsetof(ServerManager, selectedMapText) == 0x90, "ServerManager.selectedMapText");
+static_assert(offsetof(ServerManager, selectedMapObject) == 0x98, "ServerManager.selectedMapObject");
+static_assert(offsetof(ServerManager, noMapObject) == 0xa0, "ServerManager.noMapObject");
+static_assert(offsetof(ServerManager, unknownSprite) == 0xa8, "ServerManager.unknownSprite");
+static_assert(offsetof(ServerManager, smallRandomSprite) == 0xb0, "ServerManager.smallRandomSprite");
+static_assert(offsetof(ServerManager, mediumRandomSprite) == 0xb8, "ServerManager.mediumRandomSprite");
+static_assert(offsetof(ServerManager, largeRandomSprite) == 0xc0, "ServerManager.largeRandomSprite");
+static_assert(offsetof(ServerManager, eyeSprite) == 0xc8, "ServerManager.eyeSprite");
+static_assert(offsetof(ServerManager, allItemDisplays) == 0xd0, "ServerManager.allItemDisplays");
+static_assert(offsetof(ServerManager, difficultyText) == 0xd8, "ServerManager.difficultyText");
+static_assert(offsetof(ServerManager, profileCards) == 0xe0, "ServerManager.profileCards");
+static_assert(offsetof(ServerManager, leaveButton) == 0xe8, "ServerManager.leaveButton");
+static_assert(offsetof(ServerManager, readyToggle) == 0xf0, "ServerManager.readyToggle");
+static_assert(offsetof(ServerManager, readyText) == 0xf8, "ServerManager.readyText");
+static_assert(offsetof(ServerManager, startGameButton) == 0x100, "ServerManager.startGameButton");
+static_assert(offsetof(ServerManager, debriefingButton) == 0x108, "ServerManager.debriefingButton");
+static_assert(offsetof(ServerManager, inviteButton) == 0x110, "ServerManager.inviteButton");
+static_assert(offsetof(ServerManager, startGameText) == 0x118, "ServerManager.startGameText");
+static_assert(offsetof(ServerManager, lobbyTitleText) == 0x120, "ServerManager.lobbyTitleText");
+static_assert(offsetof(ServerManager, enabledColour) == 0x128, "ServerManager.enabledColour");
+static_assert(offsetof(ServerManager, disabledColour) == 0x138, "ServerManager.disabledColour");
+static_assert(offsetof(ServerManager, bannedIDs) == 0x148, "ServerManager.bannedIDs");
+static_assert(offsetof(ServerManager, field_150) == 0x150, "ServerManager.field_150");
+static_assert(offsetof(ServerManager, selectedContract) == 0x158, "ServerManager.selectedContract");
+static_assert(offsetof(ServerManager, field_160) == 0x160, "ServerManager.field_160");
+static_assert(offsetof(ServerManager, field_168) == 0x168, "ServerManager.field_168");
+static_assert(offsetof(ServerManager, field_169) == 0x169, "ServerManager.field_169");
+static_assert(offsetof(ServerManager, field_16a) == 0x16a, "ServerManager.field_16a");
+static_assert(offsetof(ServerManager, field_16b) == 0x16b, "ServerManager.field_16b");
+static_assert(offsetof(ServerManager, field_16c) == 0x16c, "ServerManager.field_16c");
 
 }  // namespace pha::game

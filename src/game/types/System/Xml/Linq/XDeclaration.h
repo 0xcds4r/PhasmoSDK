@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Linq_XDeclaration : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _version;  // 0x10
-    ::pha::il2cpp::Il2CppString* _encoding;  // 0x18
-    ::pha::il2cpp::Il2CppString* _standalone;  // 0x20
+#pragma pack(push, 1)
+struct System_Xml_Linq_XDeclaration : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _version;  // 0x10
+    Il2CppString* _encoding;  // 0x18
+    Il2CppString* _standalone;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.XDeclaration");
+        return klass;
+    }
+    Il2CppString* get_Encoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Encoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Standalone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Standalone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_XDeclaration) == 0x28, "sizeof(System_Xml_Linq_XDeclaration)");
+static_assert(offsetof(System_Xml_Linq_XDeclaration, _version) == 0x10, "System_Xml_Linq_XDeclaration._version");
+static_assert(offsetof(System_Xml_Linq_XDeclaration, _encoding) == 0x18, "System_Xml_Linq_XDeclaration._encoding");
+static_assert(offsetof(System_Xml_Linq_XDeclaration, _standalone) == 0x20, "System_Xml_Linq_XDeclaration._standalone");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-struct UnityEngine_VFX_VisualEffectPlayableSerializedEvent;
-
-struct alignas(8) UnityEngine_VFX_VisualEffectControlPlayableBehaviour : ::pha::game::UnityEngine_Playables_PlayableBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VisualEffectControlPlayableBehaviour : ::pha::game::UnityEngine_Playables_PlayableBehaviour {
     double _clipStart_k__BackingField;  // 0x10
     double _clipEnd_k__BackingField;  // 0x18
     bool _scrubbing_k__BackingField;  // 0x20
@@ -40,14 +39,173 @@ struct alignas(8) UnityEngine_VFX_VisualEffectControlPlayableBehaviour : ::pha::
     bool _reinitExit_k__BackingField;  // 0x22
     uint8_t _pad_0x23[0x1];
     uint32_t _startSeed_k__BackingField;  // 0x24
-    Il2CppArray<::pha::game::UnityEngine_VFX_VisualEffectPlayableSerializedEvent*>* _events_k__BackingField;  // 0x28
+    Il2CppObject* _events_k__BackingField;  // 0x28
     uint32_t _clipEventsCount_k__BackingField;  // 0x30
     uint32_t _prewarmStepCount_k__BackingField;  // 0x34
     float _prewarmDeltaTime_k__BackingField;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* _prewarmEvent_k__BackingField;  // 0x40
+    Il2CppObject* _prewarmEvent_k__BackingField;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VisualEffectControlPlayableBehaviour");
+        return klass;
+    }
+    double get_clipStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_clipStart(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clipStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_clipEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_clipEnd(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clipEnd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_scrubbing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrubbing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_scrubbing(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrubbing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_reinitEnter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reinitEnter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_reinitEnter(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_reinitEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_reinitExit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reinitExit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_reinitExit(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_reinitExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_startSeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startSeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_startSeed(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startSeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_events() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_events", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_events(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_events", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_clipEventsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipEventsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_clipEventsCount(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clipEventsCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_prewarmStepCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_prewarmStepCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_prewarmStepCount(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_prewarmStepCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_prewarmDeltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_prewarmDeltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_prewarmDeltaTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_prewarmDeltaTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_prewarmEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_prewarmEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_prewarmEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_prewarmEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VisualEffectControlPlayableBehaviour) == 0x48, "sizeof(UnityEngine_VFX_VisualEffectControlPlayableBehaviour)");
+
 
 }  // namespace pha::game

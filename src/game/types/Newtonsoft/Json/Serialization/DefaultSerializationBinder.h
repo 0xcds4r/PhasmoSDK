@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Utilities_ThreadSafeStore_StructMultiKey_string__string___Type_;
-
-struct alignas(8) Newtonsoft_Json_Serialization_DefaultSerializationBinder : ::pha::game::System_Runtime_Serialization_SerializationBinder {
-    ::pha::game::Newtonsoft_Json_Utilities_ThreadSafeStore_StructMultiKey_string__string___Type_* _typeCache;  // 0x10
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_DefaultSerializationBinder : ::pha::game::System_Runtime_Serialization_SerializationBinder {
+    Il2CppObject* _typeCache;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.DefaultSerializationBinder");
+        return klass;
+    }
+    Il2CppObject* GetTypeFromTypeNameKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeFromTypeNameKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetGenericTypeFromTypeName(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericTypeFromTypeName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetTypeByName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeByName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BindToType(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindToType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void BindToName(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindToName", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_DefaultSerializationBinder) == 0x18, "sizeof(Newtonsoft_Json_Serialization_DefaultSerializationBinder)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_DefaultSerializationBinder, _typeCache) == 0x10, "Newtonsoft_Json_Serialization_DefaultSerializationBinder._typeCache");
 
 }  // namespace pha::game

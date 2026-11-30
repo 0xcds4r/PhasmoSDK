@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct ProfilerStats_Serialization_TransformDataHeader {
-    ::pha::il2cpp::Il2CppString* Name;  // 0x0
-    int32_t RecordData;  // 0x8
-    int32_t ValuesStride;  // 0xc
+    Il2CppString* Name;  // 0x0
+    Il2CppObject* RecordData;  // 0x8
+    int32_t ValuesStride() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.TransformDataHeader");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization_TransformDataHeader) == 0x10, "sizeof(ProfilerStats_Serialization_TransformDataHeader)");
+static_assert(offsetof(ProfilerStats_Serialization_TransformDataHeader, Name) == 0x0, "ProfilerStats_Serialization_TransformDataHeader.Name");
+static_assert(offsetof(ProfilerStats_Serialization_TransformDataHeader, RecordData) == 0x8, "ProfilerStats_Serialization_TransformDataHeader.RecordData");
 
 }  // namespace pha::game

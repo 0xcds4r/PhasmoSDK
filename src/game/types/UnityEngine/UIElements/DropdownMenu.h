@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_DropdownMenuItem_;
-struct UnityEngine_UIElements_DropdownMenuEventInfo;
-
-struct alignas(8) UnityEngine_UIElements_DropdownMenu : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_DropdownMenuItem_* m_MenuItems;  // 0x10
-    ::pha::game::UnityEngine_UIElements_DropdownMenuEventInfo* m_DropdownMenuEventInfo;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_DropdownMenu : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_MenuItems;  // 0x10
+    Il2CppObject* m_DropdownMenuEventInfo;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.DropdownMenu");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* MenuItems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MenuItems", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AppendAction(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendAction", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void AppendAction(Il2CppString* a0, Il2CppObject* a1, ::pha::game::DropdownMenuAction_Status a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendAction", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AppendSeparator(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendSeparator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InsertSeparator(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertSeparator", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PrepareForDisplay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareForDisplay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_DropdownMenu) == 0x20, "sizeof(UnityEngine_UIElements_DropdownMenu)");
+static_assert(offsetof(UnityEngine_UIElements_DropdownMenu, m_MenuItems) == 0x10, "UnityEngine_UIElements_DropdownMenu.m_MenuItems");
+static_assert(offsetof(UnityEngine_UIElements_DropdownMenu, m_DropdownMenuEventInfo) == 0x18, "UnityEngine_UIElements_DropdownMenu.m_DropdownMenuEventInfo");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Steamworks_PublishedFileId_t;
-
-struct alignas(8) Steamworks_RemoteStorageEnumerateUserSubscribedFilesResult_t : ::pha::il2cpp::Il2CppObject {
-    int32_t m_eResult;  // 0x10
-    int32_t m_nResultsReturned;  // 0x14
-    int32_t m_nTotalResultCount;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    Il2CppArray<::pha::game::Steamworks_PublishedFileId_t*>* m_rgPublishedFileId;  // 0x20
-    Il2CppArray<uint32_t>* m_rgRTimeSubscribed;  // 0x28
+#pragma pack(push, 1)
+struct Steamworks_RemoteStorageEnumerateUserSubscribedFilesResult_t {
+    Il2CppObject* m_eResult;  // 0x0
+    int32_t m_nResultsReturned() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    int32_t m_nTotalResultCount;  // 0x8
+    uint8_t _pad_0xc[0x4];
+    Il2CppObject* m_rgPublishedFileId;  // 0x10
+    uint32_t m_rgRTimeSubscribed;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.RemoteStorageEnumerateUserSubscribedFilesResult_t");
+        return klass;
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_RemoteStorageEnumerateUserSubscribedFilesResult_t) == 0x30, "sizeof(Steamworks_RemoteStorageEnumerateUserSubscribedFilesResult_t)");
+static_assert(offsetof(Steamworks_RemoteStorageEnumerateUserSubscribedFilesResult_t, m_eResult) == 0x0, "Steamworks_RemoteStorageEnumerateUserSubscribedFilesResult_t.m_eResult");
+static_assert(offsetof(Steamworks_RemoteStorageEnumerateUserSubscribedFilesResult_t, m_nTotalResultCount) == 0x8, "Steamworks_RemoteStorageEnumerateUserSubscribedFilesResult_t.m_nTotalResultCount");
+static_assert(offsetof(Steamworks_RemoteStorageEnumerateUserSubscribedFilesResult_t, m_rgPublishedFileId) == 0x10, "Steamworks_RemoteStorageEnumerateUserSubscribedFilesResult_t.m_rgPublishedFileId");
+static_assert(offsetof(Steamworks_RemoteStorageEnumerateUserSubscribedFilesResult_t, m_rgRTimeSubscribed) == 0x18, "Steamworks_RemoteStorageEnumerateUserSubscribedFilesResult_t.m_rgRTimeSubscribed");
 
 }  // namespace pha::game

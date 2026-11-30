@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Wire_Protocol_Internal_Publication;
-struct Unity_Services_Wire_Protocol_Internal_Unsubscribe;
-
-struct alignas(8) Unity_Services_Wire_Protocol_Internal_Push : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* channel;  // 0x10
-    ::pha::game::Unity_Services_Wire_Protocol_Internal_Publication* pub;  // 0x18
-    ::pha::game::Unity_Services_Wire_Protocol_Internal_Unsubscribe* unsubscribe;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Protocol_Internal_Push : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* channel;  // 0x10
+    Il2CppObject* pub;  // 0x18
+    Il2CppObject* unsubscribe;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Protocol.Internal.Push");
+        return klass;
+    }
+    Il2CppString* GetPushType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPushType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool IsUnsub() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUnsub", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsPub() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPub", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Protocol_Internal_Push) == 0x28, "sizeof(Unity_Services_Wire_Protocol_Internal_Push)");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_Push, channel) == 0x10, "Unity_Services_Wire_Protocol_Internal_Push.channel");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_Push, pub) == 0x18, "Unity_Services_Wire_Protocol_Internal_Push.pub");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_Push, unsubscribe) == 0x20, "Unity_Services_Wire_Protocol_Internal_Push.unsubscribe");
 
 }  // namespace pha::game

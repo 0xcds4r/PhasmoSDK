@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,140 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Microsoft_Win32_SafeHandles_SafeWaitHandle;
-
-struct alignas(8) System_Threading_WaitHandle : ::pha::game::System_MarshalByRefObject {
-    intptr_t waitHandle;  // 0x18
-    ::pha::game::Microsoft_Win32_SafeHandles_SafeWaitHandle* safeWaitHandle;  // 0x20
+#pragma pack(push, 1)
+struct System_Threading_WaitHandle : ::pha::game::System_MarshalByRefObject {
+    Il2CppObject* waitHandle;  // 0x18
+    Il2CppObject* safeWaitHandle;  // 0x20
     bool hasThreadAffinity;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.WaitHandle");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_Handle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Handle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SafeWaitHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SafeWaitHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetHandleInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHandleInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool WaitOne(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WaitOne", {"System.Int32", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool WaitOne() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitOne", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool WaitOne(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WaitOne", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool WaitOne(int64_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WaitOne", {"System.Int64", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool InternalWaitOne(Il2CppObject* a0, int64_t a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalWaitOne", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static void ThrowAbandonedMutexException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowAbandonedMutexException", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ThrowAbandonedMutexException(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowAbandonedMutexException", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static int32_t WaitOneNative(Il2CppObject* a0, uint32_t a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitOneNative", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t WaitMultiple(Il2CppObject* a0, int32_t a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitMultiple", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t Wait_internal(Il2CppObject* a0, int32_t a1, bool a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Wait_internal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_WaitHandle) == 0x30, "sizeof(System_Threading_WaitHandle)");
+static_assert(offsetof(System_Threading_WaitHandle, waitHandle) == 0x18, "System_Threading_WaitHandle.waitHandle");
+static_assert(offsetof(System_Threading_WaitHandle, safeWaitHandle) == 0x20, "System_Threading_WaitHandle.safeWaitHandle");
+static_assert(offsetof(System_Threading_WaitHandle, hasThreadAffinity) == 0x28, "System_Threading_WaitHandle.hasThreadAffinity");
 
 }  // namespace pha::game

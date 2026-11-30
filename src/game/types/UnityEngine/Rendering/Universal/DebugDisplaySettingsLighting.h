@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_DebugDisplaySettingsLighting : ::pha::il2cpp::Il2CppObject {
-    int32_t _lightingDebugMode_k__BackingField;  // 0x10
-    int32_t _lightingFeatureFlags_k__BackingField;  // 0x14
-    int32_t _hdrDebugMode_k__BackingField;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DebugDisplaySettingsLighting : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _lightingDebugMode_k__BackingField;  // 0x10
+    Il2CppObject* _lightingFeatureFlags_k__BackingField;  // 0x18
+    Il2CppObject* _hdrDebugMode_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DebugDisplaySettingsLighting");
+        return klass;
+    }
+    Il2CppObject* get_lightingDebugMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightingDebugMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lightingDebugMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lightingDebugMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_lightingFeatureFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightingFeatureFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_lightingFeatureFlags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_lightingFeatureFlags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_hdrDebugMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hdrDebugMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_hdrDebugMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hdrDebugMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AreAnySettingsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AreAnySettingsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsPostProcessingAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPostProcessingAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsLightingActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLightingActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DebugDisplaySettingsLighting) == 0x20, "sizeof(UnityEngine_Rendering_Universal_DebugDisplaySettingsLighting)");
+
 
 }  // namespace pha::game

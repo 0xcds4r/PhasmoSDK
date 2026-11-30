@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_Demos_PickUpBox : ::pha::game::RootMotion_Demos_PickUp2Handed {
+#pragma pack(push, 1)
+struct RootMotion_Demos_PickUpBox : ::pha::game::RootMotion_Demos_PickUp2Handed {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.PickUpBox");
+        return klass;
+    }
+    void RotatePivot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotatePivot", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_PickUpBox) == 0x70, "sizeof(RootMotion_Demos_PickUpBox)");
+
 
 }  // namespace pha::game

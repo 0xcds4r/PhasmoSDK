@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__Expression_;
-struct System_Collections_Generic_List_Expression_;
-struct System_Collections_Generic_Stack_ExpressionCombinator_;
-struct System_Collections_Generic_Stack_Expression_;
-
-struct alignas(8) UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxParser : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_Expression_* m_ProcessExpressionList;  // 0x10
-    ::pha::game::System_Collections_Generic_Stack_Expression_* m_ExpressionStack;  // 0x18
-    ::pha::game::System_Collections_Generic_Stack_ExpressionCombinator_* m_CombinatorStack;  // 0x20
-    ::pha::game::System_Collections_Generic_Dictionary_string__Expression_* m_ParsedExpressionCache;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxParser : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ProcessExpressionList;  // 0x10
+    Il2CppObject* m_ExpressionStack;  // 0x18
+    Il2CppObject* m_CombinatorStack;  // 0x20
+    Il2CppObject* m_ParsedExpressionCache;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.Syntax.StyleSyntaxParser");
+        return klass;
+    }
+    Il2CppObject* Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseExpression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseExpression", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ProcessCombinatorStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessCombinatorStack", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ParseTerm(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseTerm", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseCombinatorType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseCombinatorType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseGroup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseGroup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseDataType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseDataType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseNonTerminalValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNonTerminalValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ParseProperty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseProperty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ParseMultiplier(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseMultiplier", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ParseRanges(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseRanges", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void EatSpace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EatSpace", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool IsExpressionEnd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsExpressionEnd", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsCombinator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCombinator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsMultiplier(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMultiplier", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxParser) == 0x30, "sizeof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxParser)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxParser, m_ProcessExpressionList) == 0x10, "UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxParser.m_ProcessExpressionList");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxParser, m_ExpressionStack) == 0x18, "UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxParser.m_ExpressionStack");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxParser, m_CombinatorStack) == 0x20, "UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxParser.m_CombinatorStack");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxParser, m_ParsedExpressionCache) == 0x28, "UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxParser.m_ParsedExpressionCache");
 
 }  // namespace pha::game

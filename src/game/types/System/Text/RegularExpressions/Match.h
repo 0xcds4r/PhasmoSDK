@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,127 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_RegularExpressions_GroupCollection;
-struct System_Text_RegularExpressions_Regex;
-
-struct alignas(8) System_Text_RegularExpressions_Match : ::pha::game::System_Text_RegularExpressions_Group {
-    ::pha::game::System_Text_RegularExpressions_GroupCollection* _groupcoll;  // 0x40
-    ::pha::game::System_Text_RegularExpressions_Regex* _regex;  // 0x48
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_Match : ::pha::game::System_Text_RegularExpressions_Group {
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* _groupcoll;  // 0x40
+    Il2CppObject* _regex;  // 0x48
     int32_t _textbeg;  // 0x50
     int32_t _textpos;  // 0x54
     int32_t _textend;  // 0x58
     int32_t _textstart;  // 0x5c
-    Il2CppArray<Il2CppArray<int32_t>>* _matches;  // 0x60
-    Il2CppArray<int32_t>* _matchcount;  // 0x68
+    int32_t _matches;  // 0x60
+    uint8_t _pad_0x64[0x4];
+    int32_t _matchcount;  // 0x68
+    uint8_t _pad_0x6c[0x4];
     bool _balancing;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.Match");
+        return klass;
+    }
+    static Il2CppObject* get_Empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Reset(Il2CppObject* a0, Il2CppString* a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* get_Groups() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Groups", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* NextMatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NextMatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GroupToStringImpl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GroupToStringImpl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* LastGroupToStringImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LastGroupToStringImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddMatch(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMatch", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void BalanceMatch(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BalanceMatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveMatch(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveMatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsMatched(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMatched", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t MatchIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t MatchLength(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Tidy(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Tidy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x71[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_Match) == 0x78, "sizeof(System_Text_RegularExpressions_Match)");
+static_assert(offsetof(System_Text_RegularExpressions_Match, _groupcoll) == 0x40, "System_Text_RegularExpressions_Match._groupcoll");
+static_assert(offsetof(System_Text_RegularExpressions_Match, _regex) == 0x48, "System_Text_RegularExpressions_Match._regex");
+static_assert(offsetof(System_Text_RegularExpressions_Match, _textbeg) == 0x50, "System_Text_RegularExpressions_Match._textbeg");
+static_assert(offsetof(System_Text_RegularExpressions_Match, _textpos) == 0x54, "System_Text_RegularExpressions_Match._textpos");
+static_assert(offsetof(System_Text_RegularExpressions_Match, _textend) == 0x58, "System_Text_RegularExpressions_Match._textend");
+static_assert(offsetof(System_Text_RegularExpressions_Match, _textstart) == 0x5c, "System_Text_RegularExpressions_Match._textstart");
+static_assert(offsetof(System_Text_RegularExpressions_Match, _matches) == 0x60, "System_Text_RegularExpressions_Match._matches");
+static_assert(offsetof(System_Text_RegularExpressions_Match, _matchcount) == 0x68, "System_Text_RegularExpressions_Match._matchcount");
+static_assert(offsetof(System_Text_RegularExpressions_Match, _balancing) == 0x70, "System_Text_RegularExpressions_Match._balancing");
 
 }  // namespace pha::game

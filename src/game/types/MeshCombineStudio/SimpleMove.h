@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MeshCombineStudio_SimpleMove : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Vector3 rotDirMulti;  // 0x20
+#pragma pack(push, 1)
+struct MeshCombineStudio_SimpleMove : ::pha::unity::MonoBehaviour {
+    Il2CppObject* rotDirMulti;  // 0x20
+    uint8_t _pad_0x28[0x4];
     float moveMulti;  // 0x2c
     float rotMulti;  // 0x30
-    ::pha::unity::Vector3 dir;  // 0x34
-    float t;  // 0x40
+    Il2CppObject* dir;  // 0x34
+    uint8_t _pad_0x3c[0x4];
+    float field_40;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.SimpleMove");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_SimpleMove) == 0x48, "sizeof(MeshCombineStudio_SimpleMove)");
+static_assert(offsetof(MeshCombineStudio_SimpleMove, rotDirMulti) == 0x20, "MeshCombineStudio_SimpleMove.rotDirMulti");
+static_assert(offsetof(MeshCombineStudio_SimpleMove, moveMulti) == 0x2c, "MeshCombineStudio_SimpleMove.moveMulti");
+static_assert(offsetof(MeshCombineStudio_SimpleMove, rotMulti) == 0x30, "MeshCombineStudio_SimpleMove.rotMulti");
+static_assert(offsetof(MeshCombineStudio_SimpleMove, dir) == 0x34, "MeshCombineStudio_SimpleMove.dir");
+static_assert(offsetof(MeshCombineStudio_SimpleMove, field_40) == 0x40, "MeshCombineStudio_SimpleMove.field_40");
 
 }  // namespace pha::game

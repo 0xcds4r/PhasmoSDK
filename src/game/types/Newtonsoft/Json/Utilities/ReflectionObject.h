@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Serialization_ObjectConstructor_object_;
-struct System_Collections_Generic_IDictionary_string__ReflectionMember_;
-
-struct alignas(8) Newtonsoft_Json_Utilities_ReflectionObject : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Newtonsoft_Json_Serialization_ObjectConstructor_object_* _Creator_k__BackingField;  // 0x10
-    ::pha::game::System_Collections_Generic_IDictionary_string__ReflectionMember_* _Members_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_ReflectionObject : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _Creator_k__BackingField;  // 0x10
+    Il2CppObject* _Members_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.ReflectionObject");
+        return klass;
+    }
+    Il2CppObject* get_Creator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Creator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Members() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Members", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetValue(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SetValue(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValue", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_ReflectionObject) == 0x20, "sizeof(Newtonsoft_Json_Utilities_ReflectionObject)");
+
 
 }  // namespace pha::game

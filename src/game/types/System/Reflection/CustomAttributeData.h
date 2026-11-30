@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,94 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IList_CustomAttributeNamedArgument_;
-struct System_Collections_Generic_IList_CustomAttributeTypedArgument_;
-struct System_Reflection_ConstructorInfo;
-struct System_Reflection_CustomAttributeData_LazyCAttrData;
+struct CustomAttributeData_LazyCAttrData;
 
-struct alignas(8) System_Reflection_CustomAttributeData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Reflection_ConstructorInfo* ctorInfo;  // 0x10
-    ::pha::game::System_Collections_Generic_IList_CustomAttributeTypedArgument_* ctorArgs;  // 0x18
-    ::pha::game::System_Collections_Generic_IList_CustomAttributeNamedArgument_* namedArgs;  // 0x20
-    ::pha::game::System_Reflection_CustomAttributeData_LazyCAttrData* lazyData;  // 0x28
+#pragma pack(push, 1)
+struct System_Reflection_CustomAttributeData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* ctorInfo;  // 0x10
+    Il2CppObject* ctorArgs;  // 0x18
+    Il2CppObject* namedArgs;  // 0x20
+    ::pha::game::CustomAttributeData_LazyCAttrData* lazyData;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.CustomAttributeData");
+        return klass;
+    }
+    static void ResolveArgumentsInternal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, uint32_t a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveArgumentsInternal", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    void ResolveArguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveArguments", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Constructor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Constructor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ConstructorArguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConstructorArguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NamedArguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamedArguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* GetCustomAttributesInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomAttributesInternal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* get_AttributeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttributeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_CustomAttributeData) == 0x30, "sizeof(System_Reflection_CustomAttributeData)");
+static_assert(offsetof(System_Reflection_CustomAttributeData, ctorInfo) == 0x10, "System_Reflection_CustomAttributeData.ctorInfo");
+static_assert(offsetof(System_Reflection_CustomAttributeData, ctorArgs) == 0x18, "System_Reflection_CustomAttributeData.ctorArgs");
+static_assert(offsetof(System_Reflection_CustomAttributeData, namedArgs) == 0x20, "System_Reflection_CustomAttributeData.namedArgs");
+static_assert(offsetof(System_Reflection_CustomAttributeData, lazyData) == 0x28, "System_Reflection_CustomAttributeData.lazyData");
 
 }  // namespace pha::game

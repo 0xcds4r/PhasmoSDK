@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_StateChangeEventArgs : ::pha::game::System_EventArgs {
-    int32_t _originalState;  // 0x10
-    int32_t _currentState;  // 0x14
+#pragma pack(push, 1)
+struct System_Data_StateChangeEventArgs : ::pha::game::System_EventArgs {
+    Il2CppObject* _originalState;  // 0x10
+    Il2CppObject* _currentState() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.StateChangeEventArgs");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_StateChangeEventArgs) == 0x18, "sizeof(System_Data_StateChangeEventArgs)");
+static_assert(offsetof(System_Data_StateChangeEventArgs, _originalState) == 0x10, "System_Data_StateChangeEventArgs._originalState");
 
 }  // namespace pha::game

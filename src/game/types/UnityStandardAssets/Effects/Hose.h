@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ParticleSystem;
-
-struct alignas(8) UnityStandardAssets_Effects_Hose : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityStandardAssets_Effects_Hose : ::pha::unity::MonoBehaviour {
     float maxPower;  // 0x20
     float minPower;  // 0x24
     float changeSpeed;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_ParticleSystem*>* hoseWaterSystems;  // 0x30
-    ::pha::unity::Renderer* systemRenderer;  // 0x38
+    Il2CppObject* hoseWaterSystems;  // 0x30
+    Il2CppObject* systemRenderer;  // 0x38
     float m_Power;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Effects.Hose");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Effects_Hose) == 0x48, "sizeof(UnityStandardAssets_Effects_Hose)");
+static_assert(offsetof(UnityStandardAssets_Effects_Hose, maxPower) == 0x20, "UnityStandardAssets_Effects_Hose.maxPower");
+static_assert(offsetof(UnityStandardAssets_Effects_Hose, minPower) == 0x24, "UnityStandardAssets_Effects_Hose.minPower");
+static_assert(offsetof(UnityStandardAssets_Effects_Hose, changeSpeed) == 0x28, "UnityStandardAssets_Effects_Hose.changeSpeed");
+static_assert(offsetof(UnityStandardAssets_Effects_Hose, hoseWaterSystems) == 0x30, "UnityStandardAssets_Effects_Hose.hoseWaterSystems");
+static_assert(offsetof(UnityStandardAssets_Effects_Hose, systemRenderer) == 0x38, "UnityStandardAssets_Effects_Hose.systemRenderer");
+static_assert(offsetof(UnityStandardAssets_Effects_Hose, m_Power) == 0x40, "UnityStandardAssets_Effects_Hose.m_Power");
 
 }  // namespace pha::game

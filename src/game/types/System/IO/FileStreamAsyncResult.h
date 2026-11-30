@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_AsyncCallback;
-struct System_Threading_ManualResetEvent;
-
-struct alignas(8) System_IO_FileStreamAsyncResult : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IO_FileStreamAsyncResult : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* state;  // 0x10
     bool completed;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_Threading_ManualResetEvent* wh;  // 0x20
-    ::pha::game::System_AsyncCallback* cb;  // 0x28
+    Il2CppObject* wh;  // 0x20
+    Il2CppObject* cb;  // 0x28
     bool completedSynch;  // 0x30
     uint8_t _pad_0x31[0x3];
     int32_t Count;  // 0x34
     int32_t OriginalCount;  // 0x38
     int32_t BytesRead;  // 0x3c
-    ::pha::game::System_AsyncCallback* realcb;  // 0x40
+    Il2CppObject* realcb;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.FileStreamAsyncResult");
+        return klass;
+    }
+    static void CBWrapper(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CBWrapper", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_AsyncState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_CompletedSynchronously() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompletedSynchronously", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_AsyncWaitHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncWaitHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_FileStreamAsyncResult) == 0x48, "sizeof(System_IO_FileStreamAsyncResult)");
+static_assert(offsetof(System_IO_FileStreamAsyncResult, state) == 0x10, "System_IO_FileStreamAsyncResult.state");
+static_assert(offsetof(System_IO_FileStreamAsyncResult, completed) == 0x18, "System_IO_FileStreamAsyncResult.completed");
+static_assert(offsetof(System_IO_FileStreamAsyncResult, wh) == 0x20, "System_IO_FileStreamAsyncResult.wh");
+static_assert(offsetof(System_IO_FileStreamAsyncResult, cb) == 0x28, "System_IO_FileStreamAsyncResult.cb");
+static_assert(offsetof(System_IO_FileStreamAsyncResult, completedSynch) == 0x30, "System_IO_FileStreamAsyncResult.completedSynch");
+static_assert(offsetof(System_IO_FileStreamAsyncResult, Count) == 0x34, "System_IO_FileStreamAsyncResult.Count");
+static_assert(offsetof(System_IO_FileStreamAsyncResult, OriginalCount) == 0x38, "System_IO_FileStreamAsyncResult.OriginalCount");
+static_assert(offsetof(System_IO_FileStreamAsyncResult, BytesRead) == 0x3c, "System_IO_FileStreamAsyncResult.BytesRead");
+static_assert(offsetof(System_IO_FileStreamAsyncResult, realcb) == 0x40, "System_IO_FileStreamAsyncResult.realcb");
 
 }  // namespace pha::game

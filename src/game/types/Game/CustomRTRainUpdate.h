@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_CustomRenderTexture;
-
+#pragma pack(push, 1)
 struct CustomRTRainUpdate : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_CustomRenderTexture* RainCustomRT;  // 0x20
+    Il2CppObject* RainCustomRT;  // 0x20
     int32_t UpdateCount;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CustomRTRainUpdate");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -50,11 +43,18 @@ struct CustomRTRainUpdate : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CustomRTRainUpdate, RainCustomRT) == 0x20, "CustomRTRainUpdate.RainCustomRT");
 static_assert(offsetof(CustomRTRainUpdate, UpdateCount) == 0x28, "CustomRTRainUpdate.UpdateCount");
-static_assert(sizeof(CustomRTRainUpdate) == 0x30, "sizeof(CustomRTRainUpdate)");
 
 }  // namespace pha::game

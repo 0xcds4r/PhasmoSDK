@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_HtmlUtf8RawTextWriterIndent : ::pha::game::System_Xml_HtmlUtf8RawTextWriter {
+#pragma pack(push, 1)
+struct System_Xml_HtmlUtf8RawTextWriterIndent : ::pha::game::System_Xml_HtmlUtf8RawTextWriter {
     int32_t indentLevel;  // 0xc0
     int32_t endBlockPos;  // 0xc4
-    ::pha::il2cpp::Il2CppString* indentChars;  // 0xc8
+    Il2CppString* indentChars;  // 0xc8
     bool newLineOnAttributes;  // 0xd0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.HtmlUtf8RawTextWriterIndent");
+        return klass;
+    }
+    void WriteDocType(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteDocType", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteStartElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartElement", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void StartElementContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartElementContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteEndElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEndElement", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteStartAttribute(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStartAttribute", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void FlushBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Init(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteIndent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteIndent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0xd1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_HtmlUtf8RawTextWriterIndent) == 0xd8, "sizeof(System_Xml_HtmlUtf8RawTextWriterIndent)");
+static_assert(offsetof(System_Xml_HtmlUtf8RawTextWriterIndent, indentLevel) == 0xc0, "System_Xml_HtmlUtf8RawTextWriterIndent.indentLevel");
+static_assert(offsetof(System_Xml_HtmlUtf8RawTextWriterIndent, endBlockPos) == 0xc4, "System_Xml_HtmlUtf8RawTextWriterIndent.endBlockPos");
+static_assert(offsetof(System_Xml_HtmlUtf8RawTextWriterIndent, indentChars) == 0xc8, "System_Xml_HtmlUtf8RawTextWriterIndent.indentChars");
+static_assert(offsetof(System_Xml_HtmlUtf8RawTextWriterIndent, newLineOnAttributes) == 0xd0, "System_Xml_HtmlUtf8RawTextWriterIndent.newLineOnAttributes");
 
 }  // namespace pha::game

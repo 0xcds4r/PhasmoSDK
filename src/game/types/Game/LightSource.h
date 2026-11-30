@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,93 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct Evidence;
 struct LightPulse;
 struct LightSwitch;
 struct Noise;
-struct System_Collections_Generic_List_Color_;
-struct System_Collections_Generic_List_Renderer_;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Light;
-struct UnityEngine_ParticleSystem;
 
+#pragma pack(push, 1)
 struct LightSource : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Light* lightSource;  // 0x20
-    ::pha::game::UnityEngine_Animator* animator;  // 0x28
+    Il2CppObject* lightSource;  // 0x20
+    Il2CppObject* animator;  // 0x28
     ::pha::game::LightPulse* lightPulse;  // 0x30
     ::pha::game::Noise* noise;  // 0x38
-    ::pha::game::UnityEngine_AudioClip* idleClip;  // 0x40
-    ::pha::game::System_Collections_Generic_List_Renderer_* allRends;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_ParticleSystem*>* blowUpEffect;  // 0x50
-    ::pha::unity::GameObject* objectToActivate;  // 0x58
-    ::pha::game::System_Collections_Generic_List_Color_* maxEmissionColor;  // 0x60
-    ::pha::unity::Color originalColor;  // 0x68
-    float maxIntensity;  // 0x78
-    bool isRed;  // 0x7c
-    uint8_t _pad_0x7d[0x3];
-    ::pha::il2cpp::Il2CppString* shaderEmissionBoolKeyword;  // 0x80
-    ::pha::il2cpp::Il2CppString* shaderEmissionColourKeyword;  // 0x88
-    ::pha::il2cpp::Il2CppString* shaderEmissionIntKeyword;  // 0x90
-    bool blinking;  // 0x98
-    uint8_t _pad_0x99[0x3];
-    float blinkTimer;  // 0x9c
-    ::pha::game::LightSwitch* lightSwitch;  // 0xa0
-    float blinkIntensity;  // 0xa8
+    ::pha::game::Evidence* flickerEvidence;  // 0x40
+    ::pha::game::Evidence* shatterEvidence;  // 0x48
+    int32_t chanceToPlay;  // 0x50
+    bool randomStart;  // 0x54
+    bool loop;  // 0x55
+    uint8_t _pad_0x56[0x2];
+    Il2CppObject* idleClip;  // 0x58
+    Il2CppObject* allRends;  // 0x60
+    Il2CppObject* blowUpEffect;  // 0x68
+    Il2CppObject* objectToActivate;  // 0x70
+    Il2CppObject* maxEmissionColor;  // 0x78
+    Il2CppObject* originalColor;  // 0x80
+    uint8_t _pad_0x88[0x8];
+    float field_90;  // 0x90
+    bool field_94;  // 0x94
+    bool field_95;  // 0x95
+    bool field_96;  // 0x96
+    uint8_t _pad_0x97[0x1];
+    Il2CppString* shaderEmissionBoolKeyword;  // 0x98
+    Il2CppString* shaderEmissionColourKeyword;  // 0xa0
+    Il2CppString* shaderEmissionIntKeyword;  // 0xa8
+    bool field_b0;  // 0xb0
+    uint8_t _pad_0xb1[0x3];
+    float field_b4;  // 0xb4
+    ::pha::game::LightSwitch* lightSwitch;  // 0xb8
+    float blinkIntensity;  // 0xc0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LightSource");
         return klass;
     }
-    void Reset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TurnOn(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOn", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TurnOff(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Blink(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Blink", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ResetLightValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetLightValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StartRedLightEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartRedLightEvent", 0);
+    void StopBlinking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopBlinking", 0);
         if (!method) {
             return;
         }
@@ -126,8 +83,22 @@ struct LightSource : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void StopBlowUpEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StopBlowUpEvent", 0);
+    void TurnOn(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_isBlinking(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isBlinking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -140,35 +111,112 @@ struct LightSource : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this);
     }
-    void set_isBlinking(bool value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_isBlinking", 1);
+    void TurnOff(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0xac[0x4];
+    void StartCulling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartCulling", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopCulling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopCulling", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ChangeMixer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeMixer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Blink(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blink", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartRedLightEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartRedLightEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetLightValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetLightValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopBlowUpEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopBlowUpEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartBlinking(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartBlinking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xc4[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LightSource, lightSource) == 0x20, "LightSource.lightSource");
 static_assert(offsetof(LightSource, animator) == 0x28, "LightSource.animator");
 static_assert(offsetof(LightSource, lightPulse) == 0x30, "LightSource.lightPulse");
 static_assert(offsetof(LightSource, noise) == 0x38, "LightSource.noise");
-static_assert(offsetof(LightSource, idleClip) == 0x40, "LightSource.idleClip");
-static_assert(offsetof(LightSource, allRends) == 0x48, "LightSource.allRends");
-static_assert(offsetof(LightSource, blowUpEffect) == 0x50, "LightSource.blowUpEffect");
-static_assert(offsetof(LightSource, objectToActivate) == 0x58, "LightSource.objectToActivate");
-static_assert(offsetof(LightSource, maxEmissionColor) == 0x60, "LightSource.maxEmissionColor");
-static_assert(offsetof(LightSource, originalColor) == 0x68, "LightSource.originalColor");
-static_assert(offsetof(LightSource, maxIntensity) == 0x78, "LightSource.maxIntensity");
-static_assert(offsetof(LightSource, isRed) == 0x7c, "LightSource.isRed");
-static_assert(offsetof(LightSource, shaderEmissionBoolKeyword) == 0x80, "LightSource.shaderEmissionBoolKeyword");
-static_assert(offsetof(LightSource, shaderEmissionColourKeyword) == 0x88, "LightSource.shaderEmissionColourKeyword");
-static_assert(offsetof(LightSource, shaderEmissionIntKeyword) == 0x90, "LightSource.shaderEmissionIntKeyword");
-static_assert(offsetof(LightSource, blinking) == 0x98, "LightSource.blinking");
-static_assert(offsetof(LightSource, blinkTimer) == 0x9c, "LightSource.blinkTimer");
-static_assert(offsetof(LightSource, lightSwitch) == 0xa0, "LightSource.lightSwitch");
-static_assert(offsetof(LightSource, blinkIntensity) == 0xa8, "LightSource.blinkIntensity");
-static_assert(sizeof(LightSource) == 0xb0, "sizeof(LightSource)");
+static_assert(offsetof(LightSource, flickerEvidence) == 0x40, "LightSource.flickerEvidence");
+static_assert(offsetof(LightSource, shatterEvidence) == 0x48, "LightSource.shatterEvidence");
+static_assert(offsetof(LightSource, chanceToPlay) == 0x50, "LightSource.chanceToPlay");
+static_assert(offsetof(LightSource, randomStart) == 0x54, "LightSource.randomStart");
+static_assert(offsetof(LightSource, loop) == 0x55, "LightSource.loop");
+static_assert(offsetof(LightSource, idleClip) == 0x58, "LightSource.idleClip");
+static_assert(offsetof(LightSource, allRends) == 0x60, "LightSource.allRends");
+static_assert(offsetof(LightSource, blowUpEffect) == 0x68, "LightSource.blowUpEffect");
+static_assert(offsetof(LightSource, objectToActivate) == 0x70, "LightSource.objectToActivate");
+static_assert(offsetof(LightSource, maxEmissionColor) == 0x78, "LightSource.maxEmissionColor");
+static_assert(offsetof(LightSource, originalColor) == 0x80, "LightSource.originalColor");
+static_assert(offsetof(LightSource, field_90) == 0x90, "LightSource.field_90");
+static_assert(offsetof(LightSource, field_94) == 0x94, "LightSource.field_94");
+static_assert(offsetof(LightSource, field_95) == 0x95, "LightSource.field_95");
+static_assert(offsetof(LightSource, field_96) == 0x96, "LightSource.field_96");
+static_assert(offsetof(LightSource, shaderEmissionBoolKeyword) == 0x98, "LightSource.shaderEmissionBoolKeyword");
+static_assert(offsetof(LightSource, shaderEmissionColourKeyword) == 0xa0, "LightSource.shaderEmissionColourKeyword");
+static_assert(offsetof(LightSource, shaderEmissionIntKeyword) == 0xa8, "LightSource.shaderEmissionIntKeyword");
+static_assert(offsetof(LightSource, field_b0) == 0xb0, "LightSource.field_b0");
+static_assert(offsetof(LightSource, field_b4) == 0xb4, "LightSource.field_b4");
+static_assert(offsetof(LightSource, lightSwitch) == 0xb8, "LightSource.lightSwitch");
+static_assert(offsetof(LightSource, blinkIntensity) == 0xc0, "LightSource.blinkIntensity");
 
 }  // namespace pha::game

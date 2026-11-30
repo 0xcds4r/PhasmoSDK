@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/Rotate.h"
-#include "game/types/UnityEngine/UIElements/Scale.h"
-#include "game/types/UnityEngine/UIElements/TransformOrigin.h"
-#include "game/types/UnityEngine/UIElements/Translate.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,14 +28,61 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_TransformData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_Rotate rotate;  // 0x10
-    ::pha::game::UnityEngine_UIElements_Scale scale;  // 0x28
-    ::pha::game::UnityEngine_UIElements_TransformOrigin transformOrigin;  // 0x38
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_UIElements_Translate translate;  // 0x50
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TransformData {
+    Il2CppObject* rotate;  // 0x0
+    uint8_t _pad_0x8[0x10];
+    Il2CppObject* scale;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* transformOrigin;  // 0x28
+    uint8_t _pad_0x30[0xc];
+    Il2CppObject* translate;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TransformData");
+        return klass;
+    }
+    Il2CppObject* Copy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TransformData) == 0x68, "sizeof(UnityEngine_UIElements_TransformData)");
+static_assert(offsetof(UnityEngine_UIElements_TransformData, rotate) == 0x0, "UnityEngine_UIElements_TransformData.rotate");
+static_assert(offsetof(UnityEngine_UIElements_TransformData, scale) == 0x18, "UnityEngine_UIElements_TransformData.scale");
+static_assert(offsetof(UnityEngine_UIElements_TransformData, transformOrigin) == 0x28, "UnityEngine_UIElements_TransformData.transformOrigin");
+static_assert(offsetof(UnityEngine_UIElements_TransformData, translate) == 0x3c, "UnityEngine_UIElements_TransformData.translate");
 
 }  // namespace pha::game

@@ -5,7 +5,637 @@
 
 namespace pha::game {
 
-enum class Achievement : int32_t {
+enum class AttenuationEquation : int32_t {
+    Linear = 0,
+    Quadratic = 1,
+    Blend = 2,
+};
+
+enum class AttenuationEquationHD : int32_t {
+    Linear = 0,
+    Quadratic = 1,
+};
+
+enum class BeamProps : int32_t {
+    Transform = 1,
+    Color = 2,
+    BlendingMode = 4,
+    Intensity = 8,
+    SideSoftness = 16,
+    SpotShape = 32,
+    FallOffAttenuation = 64,
+    Noise3D = 128,
+    SDConeGeometry = 256,
+    SDSoftIntersectBlendingDist = 512,
+    Props2D = 1024,
+};
+
+enum class BlendingMode : int32_t {
+    Additive = 0,
+    SoftAdditive = 1,
+    TraditionalTransparency = 2,
+};
+
+enum class CAPSULE_COLLIDER_METHOD : int32_t {
+    BestFit = 0,
+    MinMax = 1,
+    MinMaxPlusRadius = 2,
+    MinMaxPlusDiameter = 3,
+};
+
+enum class COLLIDER_HOLDER : int32_t {
+    Default = 0,
+    Once = 1,
+    Always = 2,
+};
+
+enum class COLLIDER_ORIENTATION : int32_t {
+    NORMAL = 0,
+    ROTATED = 1,
+};
+
+enum class CONVEX_HULL_SAVE_METHOD : int32_t {
+    Prefab = 0,
+    Mesh = 1,
+    PrefabMesh = 2,
+    MeshPrefab = 3,
+    Folder = 4,
+};
+
+enum class CREATE_COLLIDER_TYPE : int32_t {
+    BOX = 0,
+    ROTATED_BOX = 1,
+    SPHERE = 2,
+    CAPSULE = 3,
+    ROTATED_CAPSULE = 4,
+    CONVEX_MESH = 5,
+    CYLINDER = 6,
+};
+
+enum class CYLINDER_ORIENTATION : int32_t {
+    Automatic = 0,
+    LocalX = 1,
+    LocalY = 2,
+    LocalZ = 3,
+};
+
+enum class ColorMode : int32_t {
+    Flat = 0,
+    Gradient = 1,
+};
+
+enum class CombineMode : int32_t {
+    StaticObjects = 0,
+    DynamicObjects = 1,
+};
+
+enum class Condition : int32_t {
+    InArray = 0,
+    InObject = 1,
+    NotAProperty = 2,
+    Property = 3,
+    Value = 4,
+};
+
+enum class CookieChannel : int32_t {
+    Red = 0,
+    Green = 1,
+    Blue = 2,
+    Alpha = 3,
+    RGBA = 4,
+};
+
+enum class CustomHideFlags : int32_t {
+    HideInHierarchy = 1,
+    HideInInspector = 2,
+    DontSaveInEditor = 4,
+    NotEditable = 8,
+    DontSaveInBuild = 16,
+    DontUnloadUnusedAsset = 32,
+};
+
+enum class Dimensions : int32_t {
+    Dim3D = 0,
+    Dim2D = 1,
+};
+
+enum class DirtyProps : int32_t {
+    None = 0,
+    Intensity = 2,
+    HDRPExposureWeight = 4,
+    ColorMode = 8,
+    Color = 16,
+    BlendingMode = 32,
+    Cone = 64,
+    SideSoftness = 128,
+    Attenuation = 256,
+    Dimensions = 512,
+    RaymarchingQuality = 1024,
+    Jittering = 2048,
+    NoiseMode = 4096,
+    NoiseIntensity = 8192,
+    NoiseVelocityAndScale = 16384,
+    CookieProps = 32768,
+    ShadowProps = 65536,
+    AllWithoutMaterialChange = 125142,
+    OnlyMaterialChangeOnly = 5928,
+    All = 131070,
+};
+
+enum class ECE_WINDOW_TAB : int32_t {
+    None = -1,
+    Creation = 0,
+    Editing = 1,
+    VHACD = 2,
+    AutoSkinned = 3,
+};
+
+enum class FeatureEnabledColorGradient : int32_t {
+    Off = 0,
+    HighOnly = 1,
+    HighAndLow = 2,
+};
+
+enum class GAAdAction : int32_t {
+    Undefined = 0,
+    Clicked = 1,
+    Show = 2,
+    FailedShow = 3,
+    RewardReceived = 4,
+    Request = 5,
+    Loaded = 6,
+};
+
+enum class GAAdError : int32_t {
+    Undefined = 0,
+    Unknown = 1,
+    Offline = 2,
+    NoFill = 3,
+    InternalError = 4,
+    InvalidRequest = 5,
+    UnableToPrecache = 6,
+};
+
+enum class GAAdType : int32_t {
+    Undefined = 0,
+    Video = 1,
+    RewardedVideo = 2,
+    Playable = 3,
+    Interstitial = 4,
+    OfferWall = 5,
+    Banner = 6,
+    AppOpen = 7,
+};
+
+enum class GAErrorSeverity : int32_t {
+    Undefined = 0,
+    Debug = 1,
+    Info = 2,
+    Warning = 3,
+    Error = 4,
+    Critical = 5,
+};
+
+enum class GAProgressionStatus : int32_t {
+    Undefined = 0,
+    Start = 1,
+    Complete = 2,
+    Fail = 3,
+};
+
+enum class GAResourceFlowType : int32_t {
+    Undefined = 0,
+    Source = 1,
+    Sink = 2,
+};
+
+enum class GIZMO_TYPE : int32_t {
+    CUBE = 0,
+    SPHERE = 1,
+};
+
+enum class JsonToken : int32_t {
+    None = 0,
+    ObjectStart = 1,
+    PropertyName = 2,
+    ObjectEnd = 3,
+    ArrayStart = 4,
+    ArrayEnd = 5,
+    Int = 6,
+    Long = 7,
+    Double = 8,
+    String = 9,
+    Boolean = 10,
+    Null = 11,
+};
+
+enum class JsonType : int32_t {
+    None = 0,
+    Object = 1,
+    Array = 2,
+    String = 3,
+    Int = 4,
+    Long = 5,
+    Double = 6,
+    Boolean = 7,
+};
+
+enum class MESH_COLLIDER_METHOD : int32_t {
+    QuickHull = 0,
+    MessyHull = 1,
+};
+
+enum class MeshType : int32_t {
+    Shared = 0,
+    Custom = 1,
+};
+
+enum class NORMAL_OFFSET : int32_t {
+    Out = 0,
+    In = 1,
+    Both = 2,
+};
+
+enum class NoiseMode : int32_t {
+    Disabled = 0,
+    WorldSpace = 1,
+    LocalSpace = 2,
+};
+
+enum class ParserToken : int32_t {
+    None = 65536,
+    Number = 65537,
+    True = 65538,
+    False = 65539,
+    Null = 65540,
+    CharSeq = 65541,
+    Char = 65542,
+    Text = 65543,
+    Object = 65544,
+    ObjectPrime = 65545,
+    Pair = 65546,
+    PairRest = 65547,
+    Array = 65548,
+    ArrayPrime = 65549,
+    Value = 65550,
+    ValueRest = 65551,
+    String = 65552,
+    End = 65553,
+    Epsilon = 65554,
+};
+
+enum class ParticlesDirection : int32_t {
+    Random = 0,
+    LocalSpace = 1,
+    WorldSpace = 2,
+};
+
+enum class PlaneAlignment : int32_t {
+    Surface = 0,
+    Beam = 1,
+};
+
+enum class RENDER_POINT_TYPE : int32_t {
+    SHADER = 0,
+    GIZMOS = 1,
+};
+
+enum class RenderPipeline : int32_t {
+    BuiltIn = 0,
+    URP = 1,
+    HDRP = 2,
+};
+
+enum class RenderQueue : int32_t {
+    Custom = 0,
+    Background = 1000,
+    Geometry = 2000,
+    AlphaTest = 2450,
+    GeometryLast = 2500,
+    Transparent = 3000,
+    Overlay = 4000,
+};
+
+enum class RenderingMode : int32_t {
+    MultiPass = 0,
+    Default = 1,
+    GPUInstancing = 2,
+    SRPBatcher = 3,
+};
+
+enum class SKINNED_MESH_COLLIDER_TYPE : int32_t {
+    Box = 0,
+    Capsule = 1,
+    Sphere = 2,
+    Convex_Mesh = 3,
+};
+
+enum class SKINNED_MESH_DEPENETRATE_ORDER : int32_t {
+    InOrder = 0,
+    Reverse = 1,
+    InsideOut = 2,
+    OutsideIn = 3,
+};
+
+enum class SPHERE_COLLIDER_METHOD : int32_t {
+    BestFit = 0,
+    Distance = 1,
+    MinMax = 2,
+};
+
+enum class ShaderAccuracy : int32_t {
+    Fast = 0,
+    High = 1,
+};
+
+enum class ShaderMode : int32_t {
+    SD = 0,
+    HD = 1,
+};
+
+enum class VERTEX_SNAP_METHOD : int32_t {
+    Add = 0,
+    Remove = 1,
+    Both = 2,
+};
+
+enum class VHACD_CONVERSION : int32_t {
+    None = 0,
+    Boxes = 1,
+    Spheres = 2,
+    Capsules = 3,
+};
+
+enum class VHACD_RESULT_METHOD : int32_t {
+    AttachTo = 0,
+    ChildObject = 1,
+    IndividualChildObjects = 2,
+};
+
+enum class u__d1c__d1e__d30__d28__d36__d30__d2a__d33__d30_ : int32_t {
+    Show = 0,
+    Hide = 1,
+    InstantShow = 2,
+    InstantHide = 3,
+    ReverseShow = 4,
+    ReverseHide = 5,
+};
+
+enum class u__d1c__d23__d37__d2a__d33__d1f__d2a__d24__d28_ : int32_t {
+    Step = 0,
+    LinearDecay = 1,
+    Curve = 2,
+};
+
+enum class u__d1c__d2d__d1f__d25__d1e__d31__d29__d1e__d26_ : int32_t {
+    None = 0,
+    PlaystyleCasual = 1,
+    PlaystyleHardcore = 2,
+    PlaystyleRoleplay = 4,
+    RequirementsVr = 8,
+    RequirementsMicrophone = 16,
+};
+
+enum class u__d1d__d22__d26__d1f__d2b__d29__d3b__d26__d2f_ : int32_t {
+    SpeechRecognizer = 0,
+    VoiceActivityDetector = 1,
+    VoiceControl = 2,
+};
+
+enum class u__d1d__d25__d38__d32__d31__d32__d27__d30__d38_ : int32_t {
+    Horizontal = 0,
+    Vertical = 1,
+};
+
+enum class u__d1d__d2c__d2d__d26__d32__d26__d21__d2d__d2f_ : int32_t {
+    StartValue = 0,
+    CurrentValue = 1,
+    CustomValue = 2,
+};
+
+enum class u__d1d__d2f__d32__d30__d25__d36__d26__d1d__d22_ : int32_t {
+    Normal = 0,
+    Highlighted = 1,
+    Pressed = 2,
+    Selected = 3,
+    Disabled = 4,
+};
+
+enum class u__d1e__d1f__d1d__d1e__d29__d2b__d27__d2a__d38_ : int32_t {
+    None = 0,
+    RigidBodyFlying = 1,
+    RigidBodyCharacter = 2,
+    UnityCharacterController = 3,
+};
+
+enum class u__d1e__d24__d2d__d1c__d38__d36__d2f__d1c__d35_ : int32_t {
+    None = 0,
+    Developer = 1,
+    Discord = 2,
+    Creator = 3,
+    Translator = 4,
+    Competition = 5,
+    Artist = 6,
+    Holiday22 = 7,
+    Easter23 = 8,
+    Halloween23 = 9,
+    Holiday23 = 10,
+    Easter24 = 11,
+    Halloween24 = 12,
+    Holiday24 = 13,
+    Easter25 = 14,
+    Halloween25 = 15,
+    Holiday25 = 16,
+    ApocalypseBronze = 17,
+    ApocalypseSilver = 18,
+    ApocalypseGold = 19,
+    LighthouseKeeper = 20,
+    LighthouseFerryman = 21,
+    Ranger = 22,
+    Inmate = 23,
+    Halloween24Foil = 24,
+    Holiday24Foil = 25,
+    Easter24Foil = 26,
+    AchievementHunter = 27,
+    Halloween25Foil = 28,
+    Holiday25Foil = 29,
+    Easter25Foil = 30,
+    TwitchDropChronicle = 31,
+    TwitchDropChronicleFoil = 32,
+    AmericanHeart = 33,
+    AmericanHeartFoil = 34,
+    FarmhouseFieldwork = 35,
+    TwitchDropGrafton = 36,
+    TwitchDropGraftonFoil = 37,
+    Anniversary25 = 38,
+    TwitchCon25 = 39,
+    Anniversary25Foil = 40,
+    TwitchCon25Foil = 41,
+    DinerGhostInTheMachine = 42,
+    NellsDiner = 43,
+    TwitchDropNellsDiner = 44,
+    TwitchDropNellsDinerFoil = 45,
+    Moneybags = 46,
+    TwitchDropTanglewood = 47,
+    TwitchDropTanglewoodFoil = 48,
+    Tanglewood = 49,
+    TwitchDropGalaxies = 50,
+    TwitchDropGalaxiesFoil = 51,
+    Easter26 = 52,
+    Easter26Foil = 53,
+    AlanWakeTheManifestation = 54,
+    AlanWakeTheSeer = 55,
+    AlanWakeTheWriter = 56,
+    AlanWakeTheManifestationFoil = 57,
+    AlanWakeTheSeerFoil = 58,
+    AlanWakeTheWriterFoil = 59,
+    TwitchDropWillowCoolCat = 60,
+    TwitchDropWillowCoolCatFoil = 61,
+    Willow = 62,
+    Halloween26 = 63,
+    Halloween26Foil = 64,
+};
+
+enum class u__d1e__d29__d31__d27__d2c__d34__d21__d36__d34_ : int32_t {
+    Left = 0,
+    Top = 1,
+    Right = 2,
+    Bottom = 3,
+    TopLeft = 4,
+    TopCenter = 5,
+    TopRight = 6,
+    MiddleLeft = 7,
+    MiddleCenter = 8,
+    MiddleRight = 9,
+    BottomLeft = 10,
+    BottomCenter = 11,
+    BottomRight = 12,
+    CustomPosition = 13,
+};
+
+enum class u__d1e__d30__d28__d34__d1f__d34__d28__d2f__d35_ : int32_t {
+    Positional = 0,
+    NonPositional = 1,
+};
+
+enum class u__d1e__d39__d36__d29__d2d__d2b__d3a__d1c__d26_ : int32_t {
+    Normal = 0,
+    Highlighted = 1,
+    Pressed = 2,
+    Selected = 3,
+    Disabled = 4,
+};
+
+enum class u__d1f__d29__d37__d33__d28__d28__d1d__d23__d20_ : int32_t {
+    Unknown = 0,
+    Windows = 1,
+    MacOS = 2,
+    Linux = 4,
+    Android = 8,
+    IOS = 16,
+    PS5 = 32,
+    XboxSeriesX = 64,
+    XboxSeriesS = 128,
+    SteamDeck = 256,
+    PSVR2 = 544,
+    Switch2 = 1024,
+    Xbox = 192,
+    Consoles = 2016,
+    Mobile = 24,
+    PC = 7,
+};
+
+enum class u__d1f__d34__d34__d31__d38__d31__d34__d23__d26_ : int32_t {
+    None = 0,
+    AW = 1,
+};
+
+enum class u__d1f__d35__d29__d31__d34__d2f__d33__d25__d2b_ : int32_t {
+    Show = 0,
+    Hide = 1,
+};
+
+enum class u__d20__d24__d22__d39__d38__d21__d27__d1e__d29_ : int32_t {
+    None = 0,
+    KeyCode = 1,
+    VirtualButton = 2,
+};
+
+enum class u__d20__d29__d2b__d26__d2e__d24__d23__d20__d2f_ : int32_t {
+    Idle = 0,
+    Running = 1,
+    Paused = 2,
+};
+
+enum class u__d20__d36__d28__d2a__d1e__d27__d20__d1f__d29_ : int32_t {
+    None = 0,
+    EMF = 1,
+    SpiritBox = 2,
+    ultraViolet = 3,
+    GhostOrb = 4,
+    GhostWritingBook = 5,
+    Temperature = 6,
+    DotsProjector = 7,
+};
+
+enum class u__d20__d3a__d26__d37__d21__d1e__d37__d2b__d22_ : int32_t {
+    Visible = 0,
+    Hidden = 1,
+    IsShowing = 2,
+    IsHiding = 3,
+};
+
+enum class u__d21__d1f__d39__d35__d29__d3b__d3a__d1f__d1d_ : int32_t {
+    Start = 0,
+    Enter = 1,
+    Exit = 2,
+};
+
+enum class u__d21__d26__d34__d2a__d3b__d1e__d2f__d20__d2e_ : int32_t {
+    Disabled = 10,
+    Idle = 20,
+    IsRunning = 40,
+    InCooldown = 50,
+};
+
+enum class u__d21__d2f__d39__d27__d2f__d26__d3b__d30__d2c_ : int32_t {
+    Number = 0,
+    Distance = 1,
+    Percent = 2,
+    Currency = 3,
+    Time = 4,
+    String = 5,
+    Map = 6,
+};
+
+enum class u__d21__d32__d31__d35__d21__d2b__d37__d36__d23_ : int32_t {
+    Fast = 0,
+    Quality = 1,
+};
+
+enum class u__d21__d39__d3a__d25__d26__d39__d37__d38__d35_ : int32_t {
+    HorizontalLeft = 0,
+    HorizontalCenter = 1,
+    HorizontalRight = 2,
+    VerticalTop = 3,
+    VerticalCenter = 4,
+    VerticalBottom = 5,
+};
+
+enum class u__d21__d3b__d33__d25__d28__d39__d34__d27__d3b_ : int32_t {
+    none = 0,
+    left = 1,
+    right = 2,
+    center = 3,
+};
+
+enum class u__d22__d1c__d31__d22__d2f__d1c__d2d__d21__d36_ : int32_t {
+    Idle = 0,
+    Running = 1,
+    Active = 2,
+};
+
+enum class u__d22__d28__d33__d32__d37__d36__d2a__d2e__d32_ : int32_t {
     ACH_REACH_PRESTIGE_ONE = 0,
     ACH_REACH_PRESTIGE_TWO = 1,
     ACH_REACH_PRESTIGE_THREE = 2,
@@ -69,46 +699,12 @@ enum class Achievement : int32_t {
     ACH_COMPLETE_THE_WEEKLY_CHALLENGE_MODE_TEN_TIMES = 60,
 };
 
-enum class Authenticate_AuthenticationType : int32_t {
-    none = 0,
-    started = 1,
-    completed = 2,
-    failedOrDisconnected = 3,
+enum class u__d22__d30__d2f__d1d__d33__d34__d2e__d34__d32_ : int32_t {
+    Ease = 0,
+    AnimationCurve = 1,
 };
 
-enum class AutomaticLOD_EvalMode : int32_t {
-    CameraDistance = 0,
-    ScreenCoverage = 1,
-};
-
-enum class AutomaticLOD_LevelsToGenerate : int32_t {
-    _1 = 1,
-    _2 = 2,
-    _3 = 3,
-    _4 = 4,
-    _5 = 5,
-    _6 = 6,
-};
-
-enum class AutomaticLOD_SwitchMode : int32_t {
-    SwitchMesh = 0,
-    SwitchGameObject = 1,
-    UnityLODGroup = 2,
-};
-
-enum class BleedMode : int32_t {
-    NTSCOld3Phase = 0,
-    NTSC3Phase = 1,
-    NTSC2Phase = 2,
-};
-
-enum class CCTV_CameraType : int32_t {
-    wall = 0,
-    head = 1,
-    video = 2,
-};
-
-enum class ChallengeType : int32_t {
+enum class u__d22__d36__d2b__d2a__d26__d36__d3a__d36__d33_ : int32_t {
     PlayMaps = 0,
     PlayTogether = 1,
     CompleteWithDefaultItems = 2,
@@ -116,13 +712,13 @@ enum class ChallengeType : int32_t {
     CompleteObjectives = 4,
     DiscoverGhostType = 5,
     FindDNAEvidence = 6,
-    PhotoReward = 7,
+    MediaReward = 7,
     BuyAnItem = 8,
     OuijaBoardResponse = 9,
     SurviveHunting = 10,
     GetZeroSanity = 11,
     SpiritBoxResponse = 12,
-    ThreeStarGhostPhoto = 13,
+    UniqueGhostPhoto = 13,
     DirtyWaterPhoto = 14,
     PerfectHardGame = 15,
     DailyChallenge = 16,
@@ -136,7 +732,7 @@ enum class ChallengeType : int32_t {
     PreventHunt = 24,
     UseCursedPossession = 25,
     ThreeStarPhoto = 26,
-    ThreeStarFootstepPhoto = 27,
+    UniqueUVPhoto = 27,
     GhostWalkInSalt = 28,
     difficultyChallenge = 29,
     lighthouseKeeper = 30,
@@ -150,31 +746,246 @@ enum class ChallengeType : int32_t {
     Halloween = 38,
     Holiday = 39,
     Easter = 40,
+    UniqueGhostMedia = 41,
+    UniqueMedia = 42,
+    FarmhouseFieldwork = 43,
+    dinerGhostInTheMachine = 44,
+    NellsDiner = 45,
+    Moneybags = 46,
+    Tanglewood = 47,
+    Willow = 48,
 };
 
-enum class ClosetZone_OpenType : int32_t {
-    Open = 0,
-    Close = 1,
+enum class u__d23__d28__d2b__d23__d2a__d1c__d23__d27__d1f_ : int32_t {
+    Disabled = 0,
+    FromValue = 1,
+    EndValue = 2,
+    CustomValue = 3,
 };
 
-enum class Collectable_Type : int32_t {
-    Display = 0,
-    Collect = 1,
-    Grab = 2,
-    Use = 3,
-    Light = 4,
+enum class u__d23__d35__d36__d28__d1f__d2a__d1c__d34__d26_ : int32_t {
+    Animation = 1,
+    AudioLoop = 2,
+    AudioToggle = 4,
+    Particles = 8,
 };
 
-enum class Collectable_SaveType : int32_t {
-    SaveFile = 0,
-    CloudSave = 1,
-    CloudSaveTrophy = 2,
-    None = 3,
-    CloudSaveProtected = 4,
-    CloudSaveTrophyUpgradeable = 5,
+enum class u__d23__d38__d3b__d38__d34__d33__d29__d2e__d2b_ : int32_t {
+    Amateur = 0,
+    Intermediate = 1,
+    Professional = 2,
+    Nightmare = 3,
+    Insanity = 4,
+    Challenge = 5,
+    Custom = 6,
+    Custom2 = 7,
+    Custom3 = 8,
+    ApocalypseBronze = 9,
+    ApocalypseSilver = 10,
+    ApocalypseGold = 11,
 };
 
-enum class CompareType : int32_t {
+enum class u__d23__d3a__d36__d38__d34__d2a__d1d__d39__d30_ : int32_t {
+    Disabled = 10,
+    Idle = 20,
+    Active = 30,
+};
+
+enum class u__d25__d23__d35__d37__d37__d2b__d32__d30__d2d_ : int32_t {
+    Input = 0,
+    Output = 1,
+};
+
+enum class u__d25__d27__d35__d32__d20__d36__d30__d27__d20_ : int32_t {
+    Empty = 0,
+    Ticked = 1,
+    CrossedOut = 2,
+};
+
+enum class u__d25__d38__d2a__d21__d38__d34__d24__d27__d2a_ : int32_t {
+    Show = 0,
+    Hide = 1,
+};
+
+enum class u__d26__d24__d2c__d34__d20__d34__d30__d2d__d35_ : int32_t {
+    Position = 0,
+    Direction = 1,
+    Wander = 2,
+    Stop = 3,
+};
+
+enum class u__d26__d27__d28__d2a__d35__d29__d20__d1f__d31_ : int32_t {
+    InputSystemPackage = 0,
+    LegacyInputManager = 1,
+    CustomInput = 2,
+};
+
+enum class u__d26__d2b__d27__d3b__d20__d2e__d35__d24__d37_ : int32_t {
+    Disabled = 0,
+    InstantHide = 1,
+    InstantShow = 2,
+    Hide = 3,
+    Show = 4,
+};
+
+enum class u__d26__d2d__d3b__d27__d1c__d2d__d30__d28__d3b_ : int32_t {
+    Linear = 0,
+    Lerp = 1,
+};
+
+enum class u__d28__d1e__d1c__d2b__d21__d1c__d26__d26__d33_ : int32_t {
+    On = 0,
+    Off = 1,
+    Any = 2,
+};
+
+enum class u__d28__d26__d23__d1e__d33__d31__d2b__d32__d2e_ : int32_t {
+    Point = 0,
+    Click = 1,
+    MiddleClick = 2,
+    RightClick = 3,
+    ScrollWheel = 4,
+    Navigate = 5,
+    Submit = 6,
+    Cancel = 7,
+    TrackedDevicePosition = 8,
+    TrackedDeviceOrientation = 9,
+    CustomActionName = 10,
+};
+
+enum class u__d28__d27__d29__d38__d33__d28__d32__d24__d34_ : int32_t {
+    BoundingBox = 0,
+    PerRay = 1,
+};
+
+enum class u__d29__d27__d32__d28__d2d__d2c__d30__d27__d1d_ : int32_t {
+    Pooled = 0,
+    Idle = 1,
+    StartDelay = 2,
+    Playing = 3,
+    Paused = 4,
+    LoopDelay = 5,
+};
+
+enum class u__d29__d28__d29__d33__d25__d37__d30__d24__d1d_ : int32_t {
+    Inactive = 0,
+    Initializing = 1,
+    Processing = 2,
+    Finalizing = 3,
+};
+
+enum class u__d29__d33__d20__d39__d24__d34__d23__d24__d2d_ : int32_t {
+    RootCanvas = 0,
+    Parent = 1,
+    Selection = 2,
+    KeyObject = 3,
+};
+
+enum class u__d2a__d1e__d36__d2a__d38__d35__d1c__d2b__d1c_ : int32_t {
+    LeftToRight = 0,
+    RightToLeft = 1,
+    BottomToTop = 2,
+    TopToBottom = 3,
+};
+
+enum class u__d2a__d34__d2f__d20__d22__d33__d31__d35__d31_ : int32_t {
+    None = 0,
+    Complete = 1,
+    Failed = 2,
+};
+
+enum class u__d2c__d1c__d39__d32__d2b__d2d__d2f__d31__d2c_ : int32_t {
+    Never = 1,
+    OnEnable = 2,
+    OnBeamMove = 4,
+    EveryXFrames = 8,
+    OnBeamMoveAndEveryXFrames = 12,
+};
+
+enum class u__d2c__d1f__d28__d23__d35__d24__d35__d21__d1f_ : int32_t {
+    VerticalTop = 0,
+    VerticalCenter = 1,
+    VerticalBottom = 2,
+    HorizontalLeft = 3,
+    HorizontalCenter = 4,
+    HorizontalRight = 5,
+};
+
+enum class u__d2c__d26__d27__d39__d1d__d27__d39__d34__d21_ : int32_t {
+    Walkable = 1,
+    NotWalkable = 2,
+    Jump = 4,
+    BoneSpawn = 8,
+};
+
+enum class u__d2c__d2d__d38__d28__d2f__d1d__d2c__d29__d30_ : int32_t {
+    Inactive = -1,
+    Active = 0,
+    PointingNorth = 1,
+    PointingNorthEast = 2,
+    PointingEast = 3,
+    PointingSouthEast = 4,
+    PointingSouth = 5,
+    PointingSouthWest = 6,
+    PointingWest = 7,
+    PointingNorthWest = 8,
+};
+
+enum class u__d2d__d22__d35__d20__d2a__d22__d2f__d2e__d2b_ : int32_t {
+    None = 0,
+    Themes = 100,
+    Levels = 200,
+    Roles = 300,
+    Charms = 400,
+    BodyTypes = 500,
+    HairStyles = 700,
+    Makeup = 800,
+    EarPiercings = 900,
+    EyebrowPiercings = 1000,
+    MouthPiercings = 1100,
+    NosePiercings = 1200,
+    Glasses = 1300,
+    LeftHandRings = 1400,
+    RightHandRings = 1450,
+    Bracelets = 1500,
+    Necklaces = 1600,
+    Hats = 1700,
+    Outerwear = 1800,
+    Shirts = 1900,
+    Trousers = 2000,
+    Bundles = 2100,
+    Shoes = 2200,
+};
+
+enum class u__d2d__d28__d33__d3a__d23__d39__d33__d2f__d1d_ : int32_t {
+    none = 0,
+    set1A = 1,
+    set1B = 2,
+    set2 = 3,
+    set3 = 4,
+    set12C = 5,
+    set3D = 6,
+    setBCC = 7,
+};
+
+enum class u__d2d__d2c__d33__d22__d1f__d28__d1c__d25__d27_ : int32_t {
+    HangedMan = 0,
+    SnappedNeck = 1,
+};
+
+enum class u__d2d__d3b__d29__d2b__d1d__d2f__d2d__d21__d2f_ : int32_t {
+    None = 0,
+    Main = 1,
+    Secondary = 2,
+    PermanentLock = 3,
+};
+
+enum class u__d2d__d3b__d2e__d21__d1f__d20__d23__d34__d27_ : int32_t {
+    Global = 0,
+    Local = 1,
+};
+
+enum class u__d2e__d20__d39__d39__d36__d39__d24__d21__d28_ : int32_t {
     EqualTo = 0,
     GreaterThan = 1,
     LessThan = 2,
@@ -183,12 +994,371 @@ enum class CompareType : int32_t {
     LessThanOrEqualTo = 5,
 };
 
-enum class ContinuousPhysicsMoveProviderBase_GravityApplicationMode : int32_t {
-    AttemptingMove = 0,
-    Immediately = 1,
+enum class u__d2e__d35__d2c__d35__d2a__d39__d31__d2b__d21_ : int32_t {
+    X = 0,
+    Y = 1,
+    Z = 2,
 };
 
-enum class CursedItemType : int32_t {
+enum class u__d2e__d36__d23__d2a__d35__d2e__d2e__d34__d1f_ : int32_t {
+    small_ = 0,
+    medium = 1,
+    large = 2,
+};
+
+enum class u__d2f__d30__d23__d28__d2f__d36__d2a__d34__d23_ : int32_t {
+    Show = 0,
+    Hide = 1,
+    Loop = 2,
+    Button = 3,
+    State = 4,
+    Reset = 5,
+    Custom = 6,
+};
+
+enum class u__d2f__d31__d32__d32__d3a__d37__d2a__d36__d2f_ : int32_t {
+    FPS_120 = 120,
+    FPS_90 = 90,
+    FPS_60 = 60,
+    FPS_30 = 30,
+    FPS_24 = 24,
+    CustomFPS = 20,
+    MaxFPS = 1000,
+};
+
+enum class u__d2f__d38__d23__d1e__d34__d35__d34__d2f__d32_ : int32_t {
+    Disabled = 10,
+    Idle = 20,
+    InStartDelay = 30,
+    IsRunning = 40,
+    InCooldown = 50,
+};
+
+enum class u__d30__d2a__d23__d32__d28__d27__d34__d39__d34_ : int32_t {
+    UpperLeft = 0,
+    UpperCenter = 1,
+    UpperRight = 2,
+    MiddleLeft = 3,
+    MiddleCenter = 4,
+    MiddleRight = 5,
+    LowerLeft = 6,
+    LowerCenter = 7,
+    LowerRight = 8,
+};
+
+enum class u__d30__d2a__d2f__d28__d22__d24__d2a__d24__d3b_ : int32_t {
+    None = 0,
+    ProviderId = 1,
+    ProviderReference = 2,
+    StreamId = 3,
+};
+
+enum class u__d30__d2b__d3b__d21__d2b__d3a__d38__d1f__d34_ : int32_t {
+    Start = 0,
+    Stop = 1,
+    Finish = 2,
+};
+
+enum class u__d30__d39__d3a__d2b__d2a__d34__d23__d24__d34_ : int32_t {
+    Photo = 1,
+    Video = 2,
+    Sound = 4,
+};
+
+enum class u__d31__d22__d30__d36__d36__d2f__d21__d23__d23_ : int32_t {
+    Local = 0,
+    Global = 1,
+};
+
+enum class u__d31__d27__d37__d2e__d1e__d20__d2b__d1f__d1d_ : int32_t {
+    Progression = 0,
+    Settings = 1,
+};
+
+enum class u__d31__d2e__d3b__d23__d1f__d2a__d30__d29__d34_ : int32_t {
+    Independent = 0,
+    Dependent = 1,
+};
+
+enum class u__d31__d2f__d37__d2b__d39__d27__d33__d1e__d1e_ : int32_t {
+    FirstFrame = 0,
+    LastFrame = 1,
+    CurrentFrame = 2,
+    CustomFrame = 3,
+    CustomProgress = 4,
+};
+
+enum class u__d31__d34__d33__d1c__d2b__d34__d2f__d21__d39_ : int32_t {
+    Local = 0,
+    World = 1,
+};
+
+enum class u__d31__d35__d20__d1c__d34__d32__d27__d38__d3a_ : int32_t {
+    Colour = 0,
+    Background = 1,
+    Accent = 2,
+};
+
+enum class u__d32__d1f__d23__d1e__d22__d35__d27__d37__d28_ : int32_t {
+    One = 0,
+    Two = 1,
+    Three = 2,
+};
+
+enum class u__d32__d21__d37__d2a__d24__d2a__d36__d27__d26_ : int32_t {
+    Initial_Load = 0,
+    Scene_Load = 1,
+    SplashScreen_Headphones = 2,
+    Main_Menu = 3,
+    Tanglewood_Street_House = 4,
+    Asylum2 = 5,
+    Edgefield_Street_House = 6,
+    Ridgeview_Road_House = 7,
+    Brownstone_High_School = 8,
+    Bleasdale_Farmhouse = 9,
+    Grafton_Farmhouse = 10,
+    Prison = 11,
+    Willow_Street_House = 12,
+    Maple_Lodge_Campsite = 13,
+    Camp_Woodwind = 14,
+    Tutorial_V2 = 15,
+    Lighthouse = 16,
+};
+
+enum class u__d32__d23__d29__d26__d27__d22__d37__d3b__d2f_ : int32_t {
+    None = 0,
+    RigidBody2D = 1,
+};
+
+enum class u__d32__d34__d28__d33__d36__d1f__d23__d1f__d2d_ : int32_t {
+    BlowoutCandle = 0,
+    DetectParabolicSound = 1,
+    EMFGhost = 2,
+    EscapeHunt = 3,
+    GhostPhoto = 4,
+    IdentifyGhost = 5,
+    MotionSensorGhost = 6,
+    PreventHunt = 7,
+    SanityBelow25 = 8,
+    SmudgeGhost = 9,
+    SmudgeHunt = 10,
+    WitnessEvent = 11,
+    DnaEvidence = 12,
+    CompleteInTimeLimit = 13,
+    GhostVideo = 14,
+    UniquePhotos = 15,
+    UniqueVideos = 16,
+    UniqueSounds = 17,
+};
+
+enum class u__d32__d38__d37__d1f__d2e__d1d__d37__d33__d28_ : int32_t {
+    None = 0,
+    IsProperty = 1,
+    IsField = 2,
+};
+
+enum class u__d33__d36__d29__d2c__d20__d1e__d26__d24__d2d_ : int32_t {
+    Never = 1,
+    OnEnable = 2,
+    OnBeamMove = 4,
+    EveryXFrames = 8,
+    OnBeamMoveAndEveryXFrames = 12,
+};
+
+enum class u__d33__d39__d32__d1d__d37__d34__d34__d32__d2e_ : int32_t {
+    Forward = 0,
+    Back = 1,
+};
+
+enum class u__d33__d3b__d39__d1c__d22__d31__d2a__d30__d21_ : int32_t {
+    InvalidLanguageModel = 0,
+    InvalidSampleRate = 1,
+    Algorithm = 2,
+    Internal = 3,
+};
+
+enum class u__d34__d20__d2e__d1f__d2f__d30__d2d__d34__d22_ : int32_t {
+    Disabled = 0,
+    PlayForward = 1,
+    PlayReverse = 2,
+    SetFromValue = 3,
+    SetToValue = 4,
+};
+
+enum class u__d34__d36__d21__d3a__d21__d39__d38__d2f__d2c_ : int64_t {
+    None = 0,
+    BodyType = 1,
+    HairStyle = 4,
+    EarPiercingLeft = 8,
+    EarPiercingRight = 16,
+    EyebrowPiercingLeft = 32,
+    EyebrowPiercingRight = 64,
+    MouthPiercing = 128,
+    NosePiercingLeft = 256,
+    NosePiercingMiddle = 512,
+    NosePiercingRight = 1024,
+    Glasses = 2048,
+    RingLeft1 = 4096,
+    RingLeft2 = 8192,
+    RingLeft3 = 16384,
+    RingLeft4 = 32768,
+    RingLeft5 = 65536,
+    RingRight1 = 131072,
+    RingRight2 = 262144,
+    RingRight3 = 524288,
+    RingRight4 = 1048576,
+    RingRight5 = 2097152,
+    BraceletLeft = 4194304,
+    BraceletRight = 8388608,
+    Necklace = 16777216,
+    Hat = 33554432,
+    Outerwear = 67108864,
+    Shirt = 134217728,
+    Trousers = 268435456,
+    BadgeCharm = 536870912,
+    Makeup = 1073741824,
+    CardHolder = 2147483648,
+    Shoes = 4294967296,
+};
+
+enum class u__d36__d2a__d1e__d21__d30__d28__d26__d31__d22_ : int32_t {
+    Daily = 0,
+    Weekly = 1,
+    Monthly = 2,
+    Unlimited = 3,
+    Challenge = 4,
+};
+
+enum class u__d37__d1d__d23__d28__d34__d28__d26__d2d__d2a_ : int32_t {
+    Training = 0,
+    TanglewoodStreetHouse = 1,
+    SunnyMeadows = 2,
+    EdgefieldStreetHouse = 3,
+    RidgeviewRoadHouse = 4,
+    BrownstoneHighSchool = 5,
+    BleasdaleFarmhouse = 6,
+    GraftonFarmhouse = 7,
+    Prison = 8,
+    WillowStreetHouse = 9,
+    MapleLodgeCampsite = 10,
+    CampWoodwind = 11,
+    PointHope = 12,
+    NellsDiner = 13,
+    TestLevel = 14,
+};
+
+enum class u__d37__d23__d1e__d32__d27__d37__d3b__d3b__d1d_ : int32_t {
+    None = 0,
+    Started = 1,
+    Finished = 2,
+    Crashed = 3,
+    ResultReady = 4,
+};
+
+enum class u__d37__d23__d34__d2a__d30__d2f__d37__d39__d35_ : int32_t {
+    Animated = 0,
+    Instant = 1,
+};
+
+enum class u__d37__d2d__d28__d34__d35__d1c__d39__d1c__d30_ : int32_t {
+    None = 0,
+    Gameplay = 1,
+    Twitch = 2,
+    Purchase = 3,
+};
+
+enum class u__d38__d26__d2b__d35__d1d__d29__d35__d1e__d37_ : int32_t {
+    Linear = 0,
+    Easy = 1,
+    InEasy = 2,
+    OutEasy = 3,
+    InOutEasy = 4,
+    InSine = 5,
+    OutSine = 6,
+    InOutSine = 7,
+    InQuad = 8,
+    OutQuad = 9,
+    InOutQuad = 10,
+    InCubic = 11,
+    OutCubic = 12,
+    InOutCubic = 13,
+    InQuart = 14,
+    OutQuart = 15,
+    InOutQuart = 16,
+    InQuint = 17,
+    OutQuint = 18,
+    InOutQuint = 19,
+    InExpo = 20,
+    OutExpo = 21,
+    InOutExpo = 22,
+    InCirc = 23,
+    OutCirc = 24,
+    InOutCirc = 25,
+    InBack = 26,
+    OutBack = 27,
+    InOutBack = 28,
+    InElastic = 29,
+    OutElastic = 30,
+    InOutElastic = 31,
+    InBounce = 32,
+    OutBounce = 33,
+    InOutBounce = 34,
+    Spring = 35,
+};
+
+enum class u__d38__d2c__d33__d2b__d30__d35__d2d__d2c__d37_ : int32_t {
+    Name = 0,
+    BuildIndex = 1,
+};
+
+enum class u__d38__d35__d1d__d39__d2f__d27__d32__d38__d25_ : int32_t {
+    Single = 0,
+    Multi = 1,
+};
+
+enum class u__d39__d26__d35__d36__d39__d30__d1e__d38__d1d_ : int32_t {
+    Truck = 0,
+    Held = 1,
+    World = 2,
+};
+
+enum class u__d39__d2d__d2f__d35__d2b__d31__d1e__d24__d25_ : int32_t {
+    Inside = 0,
+    Center = 1,
+    Outside = 2,
+};
+
+enum class u__d39__d38__d1e__d38__d3b__d2f__d30__d35__d1e_ : int32_t {
+    Forward = 1,
+    Reverse = -1,
+};
+
+enum class u__d39__d39__d35__d29__d25__d36__d29__d2b__d3a_ : int32_t {
+    Simple = 0,
+    Global = 1,
+    System = 2,
+};
+
+enum class u__d3a__d23__d34__d33__d1c__d34__d34__d21__d1d_ : int32_t {
+    Colliders = 0,
+    RigidBodies = 1,
+    Either = 2,
+};
+
+enum class u__d3b__d1e__d32__d36__d39__d3a__d30__d33__d22_ : int32_t {
+    Click = 0,
+    DoubleClick = 1,
+    LongClick = 2,
+};
+
+enum class u__d3b__d28__d1f__d3b__d32__d2d__d2b__d22__d26_ : int32_t {
+    Normal = 0,
+    PingPong = 1,
+    Spring = 2,
+    Shake = 3,
+};
+
+enum class u__d3b__d35__d30__d26__d38__d1f__d2d__d2e__d1e_ : int32_t {
     none = 0,
     tarotCards = 1,
     ouijaBoard = 2,
@@ -199,20 +1369,4849 @@ enum class CursedItemType : int32_t {
     monkeyPaw = 7,
 };
 
-enum class DOTweenAnimation_TweenType : int32_t {
-    DOBlendableLocalRotateBy = 0,
-    DOBlendableLocalRotateTo = 1,
-    DOBlendableLocalRotateToFrom = 2,
-    DOShakeRotation = 3,
+enum class Microsoft_Win32_RegistryHive : int32_t {
+    ClassesRoot = -2147483648,
+    CurrentUser = -2147483647,
+    LocalMachine = -2147483646,
+    Users = -2147483645,
+    PerformanceData = -2147483644,
+    CurrentConfig = -2147483643,
+    DynData = -2147483642,
 };
 
-enum class DateControl_DateControlType : int32_t {
+enum class Microsoft_Win32_RegistryKeyPermissionCheck : int32_t {
+    Default = 0,
+    ReadSubTree = 1,
+    ReadWriteSubTree = 2,
+};
+
+enum class Microsoft_Win32_RegistryValueOptions : int32_t {
     None = 0,
-    SteamID = 1,
-    Range = 2,
-    Day = 4,
-    Month = 8,
-    Year = 16,
+    DoNotExpandEnvironmentNames = 1,
+};
+
+enum class Microsoft_Win32_RegistryView : int32_t {
+    Default = 0,
+    Registry64 = 256,
+    Registry32 = 512,
+};
+
+enum class System_AttributeTargets : int32_t {
+    Assembly = 1,
+    Module = 2,
+    Class = 4,
+    Struct = 8,
+    Enum = 16,
+    Constructor = 32,
+    Method = 64,
+    Property = 128,
+    Field = 256,
+    Event = 512,
+    Interface = 1024,
+    Parameter = 2048,
+    Delegate = 4096,
+    ReturnValue = 8192,
+    GenericParameter = 16384,
+    All = 32767,
+};
+
+enum class System_Base64FormattingOptions : int32_t {
+    None = 0,
+    InsertLineBreaks = 1,
+};
+
+enum class System_ByteEnum : int32_t {
+};
+
+enum class System_ConsoleColor : int32_t {
+    Black = 0,
+    DarkBlue = 1,
+    DarkGreen = 2,
+    DarkCyan = 3,
+    DarkRed = 4,
+    DarkMagenta = 5,
+    DarkYellow = 6,
+    Gray = 7,
+    DarkGray = 8,
+    Blue = 9,
+    Green = 10,
+    Cyan = 11,
+    Red = 12,
+    Magenta = 13,
+    Yellow = 14,
+    White = 15,
+};
+
+enum class System_ConsoleKey : int32_t {
+    Backspace = 8,
+    Tab = 9,
+    Clear = 12,
+    Enter = 13,
+    Pause = 19,
+    Escape = 27,
+    Spacebar = 32,
+    PageUp = 33,
+    PageDown = 34,
+    End = 35,
+    Home = 36,
+    LeftArrow = 37,
+    UpArrow = 38,
+    RightArrow = 39,
+    DownArrow = 40,
+    Select = 41,
+    Print = 42,
+    Execute = 43,
+    PrintScreen = 44,
+    Insert = 45,
+    Delete = 46,
+    Help = 47,
+    D0 = 48,
+    D1 = 49,
+    D2 = 50,
+    D3 = 51,
+    D4 = 52,
+    D5 = 53,
+    D6 = 54,
+    D7 = 55,
+    D8 = 56,
+    D9 = 57,
+    A = 65,
+    B = 66,
+    C = 67,
+    D = 68,
+    E = 69,
+    F = 70,
+    G = 71,
+    H = 72,
+    I = 73,
+    J = 74,
+    K = 75,
+    L = 76,
+    M = 77,
+    N = 78,
+    O = 79,
+    P = 80,
+    Q = 81,
+    R = 82,
+    S = 83,
+    T = 84,
+    U = 85,
+    V = 86,
+    W = 87,
+    X = 88,
+    Y = 89,
+    Z = 90,
+    LeftWindows = 91,
+    RightWindows = 92,
+    Applications = 93,
+    Sleep = 95,
+    NumPad0 = 96,
+    NumPad1 = 97,
+    NumPad2 = 98,
+    NumPad3 = 99,
+    NumPad4 = 100,
+    NumPad5 = 101,
+    NumPad6 = 102,
+    NumPad7 = 103,
+    NumPad8 = 104,
+    NumPad9 = 105,
+    Multiply = 106,
+    Add = 107,
+    Separator = 108,
+    Subtract = 109,
+    Decimal = 110,
+    Divide = 111,
+    F1 = 112,
+    F2 = 113,
+    F3 = 114,
+    F4 = 115,
+    F5 = 116,
+    F6 = 117,
+    F7 = 118,
+    F8 = 119,
+    F9 = 120,
+    F10 = 121,
+    F11 = 122,
+    F12 = 123,
+    F13 = 124,
+    F14 = 125,
+    F15 = 126,
+    F16 = 127,
+    F17 = 128,
+    F18 = 129,
+    F19 = 130,
+    F20 = 131,
+    F21 = 132,
+    F22 = 133,
+    F23 = 134,
+    F24 = 135,
+    BrowserBack = 166,
+    BrowserForward = 167,
+    BrowserRefresh = 168,
+    BrowserStop = 169,
+    BrowserSearch = 170,
+    BrowserFavorites = 171,
+    BrowserHome = 172,
+    VolumeMute = 173,
+    VolumeDown = 174,
+    VolumeUp = 175,
+    MediaNext = 176,
+    MediaPrevious = 177,
+    MediaStop = 178,
+    MediaPlay = 179,
+    LaunchMail = 180,
+    LaunchMediaSelect = 181,
+    LaunchApp1 = 182,
+    LaunchApp2 = 183,
+    Oem1 = 186,
+    OemPlus = 187,
+    OemComma = 188,
+    OemMinus = 189,
+    OemPeriod = 190,
+    Oem2 = 191,
+    Oem3 = 192,
+    Oem4 = 219,
+    Oem5 = 220,
+    Oem6 = 221,
+    Oem7 = 222,
+    Oem8 = 223,
+    Oem102 = 226,
+    Process = 229,
+    Packet = 231,
+    Attention = 246,
+    CrSel = 247,
+    ExSel = 248,
+    EraseEndOfFile = 249,
+    Play = 250,
+    Zoom = 251,
+    NoName = 252,
+    Pa1 = 253,
+    OemClear = 254,
+};
+
+enum class System_ConsoleModifiers : int32_t {
+    Alt = 1,
+    Shift = 2,
+    Control = 4,
+};
+
+enum class System_ConsoleSpecialKey : int32_t {
+    ControlC = 0,
+    ControlBreak = 1,
+};
+
+enum class System_DTSubStringType : int32_t {
+    Unknown = 0,
+    Invalid = 1,
+    Number = 2,
+    End = 3,
+    Other = 4,
+};
+
+enum class System_DateTimeKind : int32_t {
+    Unspecified = 0,
+    Utc = 1,
+    Local = 2,
+};
+
+enum class System_DayOfWeek : int32_t {
+    Sunday = 0,
+    Monday = 1,
+    Tuesday = 2,
+    Wednesday = 3,
+    Thursday = 4,
+    Friday = 5,
+    Saturday = 6,
+};
+
+enum class System_ExceptionArgument : int32_t {
+    obj = 0,
+    dictionary = 1,
+    dictionaryCreationThreshold = 2,
+    array = 3,
+    info = 4,
+    key = 5,
+    collection = 6,
+    list = 7,
+    match = 8,
+    converter = 9,
+    queue = 10,
+    stack = 11,
+    capacity = 12,
+    index = 13,
+    startIndex = 14,
+    value = 15,
+    count = 16,
+    arrayIndex = 17,
+    name = 18,
+    mode = 19,
+    item = 20,
+    options = 21,
+    view = 22,
+    sourceBytesToCopy = 23,
+    start = 24,
+    pointer = 25,
+    ownedMemory = 26,
+    text = 27,
+    length = 28,
+    comparer = 29,
+    comparable = 30,
+    exceptions = 31,
+    exception = 32,
+    action = 33,
+    comparison = 34,
+    startSegment = 35,
+    endSegment = 36,
+    endIndex = 37,
+    task = 38,
+    source = 39,
+    state = 40,
+    culture = 41,
+    destination = 42,
+    byteOffset = 43,
+    minimumBufferSize = 44,
+    offset = 45,
+    values = 46,
+    comparisonType = 47,
+    s = 48,
+    input = 49,
+    format = 50,
+};
+
+enum class System_ExceptionResource : int32_t {
+    Argument_ImplementIComparable = 0,
+    Argument_InvalidType = 1,
+    Argument_InvalidArgumentForComparison = 2,
+    Argument_InvalidRegistryKeyPermissionCheck = 3,
+    ArgumentOutOfRange_NeedNonNegNum = 4,
+    Arg_ArrayPlusOffTooSmall = 5,
+    Arg_NonZeroLowerBound = 6,
+    Arg_RankMultiDimNotSupported = 7,
+    Arg_RegKeyDelHive = 8,
+    Arg_RegKeyStrLenBug = 9,
+    Arg_RegSetStrArrNull = 10,
+    Arg_RegSetMismatchedKind = 11,
+    Arg_RegSubKeyAbsent = 12,
+    Arg_RegSubKeyValueAbsent = 13,
+    Argument_AddingDuplicate = 14,
+    Serialization_InvalidOnDeser = 15,
+    Serialization_MissingKeys = 16,
+    Serialization_NullKey = 17,
+    Argument_InvalidArrayType = 18,
+    NotSupported_KeyCollectionSet = 19,
+    NotSupported_ValueCollectionSet = 20,
+    ArgumentOutOfRange_SmallCapacity = 21,
+    ArgumentOutOfRange_Index = 22,
+    Argument_InvalidOffLen = 23,
+    Argument_ItemNotExist = 24,
+    ArgumentOutOfRange_Count = 25,
+    ArgumentOutOfRange_InvalidThreshold = 26,
+    ArgumentOutOfRange_ListInsert = 27,
+    NotSupported_ReadOnlyCollection = 28,
+    InvalidOperation_CannotRemoveFromStackOrQueue = 29,
+    InvalidOperation_EmptyQueue = 30,
+    InvalidOperation_EnumOpCantHappen = 31,
+    InvalidOperation_EnumFailedVersion = 32,
+    InvalidOperation_EmptyStack = 33,
+    ArgumentOutOfRange_BiggerThanCollection = 34,
+    InvalidOperation_EnumNotStarted = 35,
+    InvalidOperation_EnumEnded = 36,
+    NotSupported_SortedListNestedWrite = 37,
+    InvalidOperation_NoValue = 38,
+    InvalidOperation_RegRemoveSubKey = 39,
+    Security_RegistryPermission = 40,
+    UnauthorizedAccess_RegistryNoWrite = 41,
+    ObjectDisposed_RegKeyClosed = 42,
+    NotSupported_InComparableType = 43,
+    Argument_InvalidRegistryOptionsCheck = 44,
+    Argument_InvalidRegistryViewCheck = 45,
+    TaskT_TransitionToFinal_AlreadyCompleted = 46,
+    TaskCompletionSourceT_TrySetException_NullException = 47,
+    TaskCompletionSourceT_TrySetException_NoExceptions = 48,
+    NotSupported_StringComparison = 49,
+    InvalidOperation_NullArray = 50,
+};
+
+enum class System_Handles : int32_t {
+    STD_INPUT = -10,
+    STD_OUTPUT = -11,
+    STD_ERROR = -12,
+};
+
+enum class System_IOOperation : int32_t {
+    Read = 1,
+    Write = 2,
+};
+
+enum class System_Int16Enum : int32_t {
+};
+
+enum class System_Int32Enum : int32_t {
+};
+
+enum class System_Int64Enum : int32_t {
+};
+
+enum class System_LazyState : int32_t {
+    NoneViaConstructor = 0,
+    NoneViaFactory = 1,
+    NoneException = 2,
+    PublicationOnlyViaConstructor = 3,
+    PublicationOnlyViaFactory = 4,
+    PublicationOnlyWait = 5,
+    PublicationOnlyException = 6,
+    ExecutionAndPublicationViaConstructor = 7,
+    ExecutionAndPublicationViaFactory = 8,
+    ExecutionAndPublicationException = 9,
+};
+
+enum class System_MidpointRounding : int32_t {
+    ToEven = 0,
+    AwayFromZero = 1,
+};
+
+enum class System_ParseFailureKind : int32_t {
+    None = 0,
+    ArgumentNull = 1,
+    Format = 2,
+    FormatWithParameter = 3,
+    FormatWithOriginalDateTime = 4,
+    FormatWithFormatSpecifier = 5,
+    FormatWithOriginalDateTimeAndParameter = 6,
+    FormatBadDateTimeCalendar = 7,
+};
+
+enum class System_ParseFlags : int32_t {
+    HaveYear = 1,
+    HaveMonth = 2,
+    HaveDay = 4,
+    HaveHour = 8,
+    HaveMinute = 16,
+    HaveSecond = 32,
+    HaveTime = 64,
+    HaveDate = 128,
+    TimeZoneUsed = 256,
+    TimeZoneUtc = 512,
+    ParsedMonthName = 1024,
+    CaptureOffset = 2048,
+    YearDefault = 4096,
+    Rfc1123Pattern = 8192,
+    UtcSortPattern = 16384,
+};
+
+enum class System_ParsingError : int32_t {
+    None = 0,
+    BadFormat = 1,
+    BadScheme = 2,
+    BadAuthority = 3,
+    EmptyUriString = 4,
+    LastRelativeUriOkErrIndex = 4,
+    SchemeLimit = 5,
+    SizeLimit = 6,
+    MustRootedPath = 7,
+    BadHostName = 8,
+    NonEmptyHost = 9,
+    BadPort = 10,
+    BadAuthorityTerminator = 11,
+    CannotCreateRelative = 12,
+};
+
+enum class System_PlatformID : int32_t {
+    Win32S = 0,
+    Win32Windows = 1,
+    Win32NT = 2,
+    WinCE = 3,
+    Unix = 4,
+    Xbox = 5,
+    MacOSX = 6,
+};
+
+enum class System_SByteEnum : int32_t {
+};
+
+enum class System_StringComparison : int32_t {
+    CurrentCulture = 0,
+    CurrentCultureIgnoreCase = 1,
+    InvariantCulture = 2,
+    InvariantCultureIgnoreCase = 3,
+    Ordinal = 4,
+    OrdinalIgnoreCase = 5,
+};
+
+enum class System_StringSplitOptions : int32_t {
+    None = 0,
+    RemoveEmptyEntries = 1,
+};
+
+enum class System_TermInfoNumbers : int32_t {
+    Columns = 0,
+    InitTabs = 1,
+    Lines = 2,
+    LinesOfMemory = 3,
+    MagicCookieGlitch = 4,
+    PaddingBaudRate = 5,
+    VirtualTerminal = 6,
+    WidthStatusLine = 7,
+    NumLabels = 8,
+    LabelHeight = 9,
+    LabelWidth = 10,
+    MaxAttributes = 11,
+    MaximumWindows = 12,
+    MaxColors = 13,
+    MaxPairs = 14,
+    NoColorVideo = 15,
+    BufferCapacity = 16,
+    DotVertSpacing = 17,
+    DotHorzSpacing = 18,
+    MaxMicroAddress = 19,
+    MaxMicroJump = 20,
+    MicroColSize = 21,
+    MicroLineSize = 22,
+    NumberOfPins = 23,
+    OutputResChar = 24,
+    OutputResLine = 25,
+    OutputResHorzInch = 26,
+    OutputResVertInch = 27,
+    PrintRate = 28,
+    WideCharSize = 29,
+    Buttons = 30,
+    BitImageEntwining = 31,
+    BitImageType = 32,
+    Last = 33,
+};
+
+enum class System_TermInfoStrings : int32_t {
+    BackTab = 0,
+    Bell = 1,
+    CarriageReturn = 2,
+    ChangeScrollRegion = 3,
+    ClearAllTabs = 4,
+    ClearScreen = 5,
+    ClrEol = 6,
+    ClrEos = 7,
+    ColumnAddress = 8,
+    CommandCharacter = 9,
+    CursorAddress = 10,
+    CursorDown = 11,
+    CursorHome = 12,
+    CursorInvisible = 13,
+    CursorLeft = 14,
+    CursorMemAddress = 15,
+    CursorNormal = 16,
+    CursorRight = 17,
+    CursorToLl = 18,
+    CursorUp = 19,
+    CursorVisible = 20,
+    DeleteCharacter = 21,
+    DeleteLine = 22,
+    DisStatusLine = 23,
+    DownHalfLine = 24,
+    EnterAltCharsetMode = 25,
+    EnterBlinkMode = 26,
+    EnterBoldMode = 27,
+    EnterCaMode = 28,
+    EnterDeleteMode = 29,
+    EnterDimMode = 30,
+    EnterInsertMode = 31,
+    EnterSecureMode = 32,
+    EnterProtectedMode = 33,
+    EnterReverseMode = 34,
+    EnterStandoutMode = 35,
+    EnterUnderlineMode = 36,
+    EraseChars = 37,
+    ExitAltCharsetMode = 38,
+    ExitAttributeMode = 39,
+    ExitCaMode = 40,
+    ExitDeleteMode = 41,
+    ExitInsertMode = 42,
+    ExitStandoutMode = 43,
+    ExitUnderlineMode = 44,
+    FlashScreen = 45,
+    FormFeed = 46,
+    FromStatusLine = 47,
+    Init1string = 48,
+    Init2string = 49,
+    Init3string = 50,
+    InitFile = 51,
+    InsertCharacter = 52,
+    InsertLine = 53,
+    InsertPadding = 54,
+    KeyBackspace = 55,
+    KeyCatab = 56,
+    KeyClear = 57,
+    KeyCtab = 58,
+    KeyDc = 59,
+    KeyDl = 60,
+    KeyDown = 61,
+    KeyEic = 62,
+    KeyEol = 63,
+    KeyEos = 64,
+    KeyF0 = 65,
+    KeyF1 = 66,
+    KeyF10 = 67,
+    KeyF2 = 68,
+    KeyF3 = 69,
+    KeyF4 = 70,
+    KeyF5 = 71,
+    KeyF6 = 72,
+    KeyF7 = 73,
+    KeyF8 = 74,
+    KeyF9 = 75,
+    KeyHome = 76,
+    KeyIc = 77,
+    KeyIl = 78,
+    KeyLeft = 79,
+    KeyLl = 80,
+    KeyNpage = 81,
+    KeyPpage = 82,
+    KeyRight = 83,
+    KeySf = 84,
+    KeySr = 85,
+    KeyStab = 86,
+    KeyUp = 87,
+    KeypadLocal = 88,
+    KeypadXmit = 89,
+    LabF0 = 90,
+    LabF1 = 91,
+    LabF10 = 92,
+    LabF2 = 93,
+    LabF3 = 94,
+    LabF4 = 95,
+    LabF5 = 96,
+    LabF6 = 97,
+    LabF7 = 98,
+    LabF8 = 99,
+    LabF9 = 100,
+    MetaOff = 101,
+    MetaOn = 102,
+    Newline = 103,
+    PadChar = 104,
+    ParmDch = 105,
+    ParmDeleteLine = 106,
+    ParmDownCursor = 107,
+    ParmIch = 108,
+    ParmIndex = 109,
+    ParmInsertLine = 110,
+    ParmLeftCursor = 111,
+    ParmRightCursor = 112,
+    ParmRindex = 113,
+    ParmUpCursor = 114,
+    PkeyKey = 115,
+    PkeyLocal = 116,
+    PkeyXmit = 117,
+    PrintScreen = 118,
+    PrtrOff = 119,
+    PrtrOn = 120,
+    RepeatChar = 121,
+    Reset1string = 122,
+    Reset2string = 123,
+    Reset3string = 124,
+    ResetFile = 125,
+    RestoreCursor = 126,
+    RowAddress = 127,
+    SaveCursor = 128,
+    ScrollForward = 129,
+    ScrollReverse = 130,
+    SetAttributes = 131,
+    SetTab = 132,
+    SetWindow = 133,
+    Tab = 134,
+    ToStatusLine = 135,
+    UnderlineChar = 136,
+    UpHalfLine = 137,
+    InitProg = 138,
+    KeyA1 = 139,
+    KeyA3 = 140,
+    KeyB2 = 141,
+    KeyC1 = 142,
+    KeyC3 = 143,
+    PrtrNon = 144,
+    CharPadding = 145,
+    AcsChars = 146,
+    PlabNorm = 147,
+    KeyBtab = 148,
+    EnterXonMode = 149,
+    ExitXonMode = 150,
+    EnterAmMode = 151,
+    ExitAmMode = 152,
+    XonCharacter = 153,
+    XoffCharacter = 154,
+    EnaAcs = 155,
+    LabelOn = 156,
+    LabelOff = 157,
+    KeyBeg = 158,
+    KeyCancel = 159,
+    KeyClose = 160,
+    KeyCommand = 161,
+    KeyCopy = 162,
+    KeyCreate = 163,
+    KeyEnd = 164,
+    KeyEnter = 165,
+    KeyExit = 166,
+    KeyFind = 167,
+    KeyHelp = 168,
+    KeyMark = 169,
+    KeyMessage = 170,
+    KeyMove = 171,
+    KeyNext = 172,
+    KeyOpen = 173,
+    KeyOptions = 174,
+    KeyPrevious = 175,
+    KeyPrint = 176,
+    KeyRedo = 177,
+    KeyReference = 178,
+    KeyRefresh = 179,
+    KeyReplace = 180,
+    KeyRestart = 181,
+    KeyResume = 182,
+    KeySave = 183,
+    KeySuspend = 184,
+    KeyUndo = 185,
+    KeySbeg = 186,
+    KeyScancel = 187,
+    KeyScommand = 188,
+    KeyScopy = 189,
+    KeyScreate = 190,
+    KeySdc = 191,
+    KeySdl = 192,
+    KeySelect = 193,
+    KeySend = 194,
+    KeySeol = 195,
+    KeySexit = 196,
+    KeySfind = 197,
+    KeyShelp = 198,
+    KeyShome = 199,
+    KeySic = 200,
+    KeySleft = 201,
+    KeySmessage = 202,
+    KeySmove = 203,
+    KeySnext = 204,
+    KeySoptions = 205,
+    KeySprevious = 206,
+    KeySprint = 207,
+    KeySredo = 208,
+    KeySreplace = 209,
+    KeySright = 210,
+    KeySrsume = 211,
+    KeySsave = 212,
+    KeySsuspend = 213,
+    KeySundo = 214,
+    ReqForInput = 215,
+    KeyF11 = 216,
+    KeyF12 = 217,
+    KeyF13 = 218,
+    KeyF14 = 219,
+    KeyF15 = 220,
+    KeyF16 = 221,
+    KeyF17 = 222,
+    KeyF18 = 223,
+    KeyF19 = 224,
+    KeyF20 = 225,
+    KeyF21 = 226,
+    KeyF22 = 227,
+    KeyF23 = 228,
+    KeyF24 = 229,
+    KeyF25 = 230,
+    KeyF26 = 231,
+    KeyF27 = 232,
+    KeyF28 = 233,
+    KeyF29 = 234,
+    KeyF30 = 235,
+    KeyF31 = 236,
+    KeyF32 = 237,
+    KeyF33 = 238,
+    KeyF34 = 239,
+    KeyF35 = 240,
+    KeyF36 = 241,
+    KeyF37 = 242,
+    KeyF38 = 243,
+    KeyF39 = 244,
+    KeyF40 = 245,
+    KeyF41 = 246,
+    KeyF42 = 247,
+    KeyF43 = 248,
+    KeyF44 = 249,
+    KeyF45 = 250,
+    KeyF46 = 251,
+    KeyF47 = 252,
+    KeyF48 = 253,
+    KeyF49 = 254,
+    KeyF50 = 255,
+    KeyF51 = 256,
+    KeyF52 = 257,
+    KeyF53 = 258,
+    KeyF54 = 259,
+    KeyF55 = 260,
+    KeyF56 = 261,
+    KeyF57 = 262,
+    KeyF58 = 263,
+    KeyF59 = 264,
+    KeyF60 = 265,
+    KeyF61 = 266,
+    KeyF62 = 267,
+    KeyF63 = 268,
+    ClrBol = 269,
+    ClearMargins = 270,
+    SetLeftMargin = 271,
+    SetRightMargin = 272,
+    LabelFormat = 273,
+    SetClock = 274,
+    DisplayClock = 275,
+    RemoveClock = 276,
+    CreateWindow = 277,
+    GotoWindow = 278,
+    Hangup = 279,
+    DialPhone = 280,
+    QuickDial = 281,
+    Tone = 282,
+    Pulse = 283,
+    FlashHook = 284,
+    FixedPause = 285,
+    WaitTone = 286,
+    User0 = 287,
+    User1 = 288,
+    User2 = 289,
+    User3 = 290,
+    User4 = 291,
+    User5 = 292,
+    User6 = 293,
+    User7 = 294,
+    User8 = 295,
+    User9 = 296,
+    OrigPair = 297,
+    OrigColors = 298,
+    InitializeColor = 299,
+    InitializePair = 300,
+    SetColorPair = 301,
+    SetForeground = 302,
+    SetBackground = 303,
+    ChangeCharPitch = 304,
+    ChangeLinePitch = 305,
+    ChangeResHorz = 306,
+    ChangeResVert = 307,
+    DefineChar = 308,
+    EnterDoublewideMode = 309,
+    EnterDraftQuality = 310,
+    EnterItalicsMode = 311,
+    EnterLeftwardMode = 312,
+    EnterMicroMode = 313,
+    EnterNearLetterQuality = 314,
+    EnterNormalQuality = 315,
+    EnterShadowMode = 316,
+    EnterSubscriptMode = 317,
+    EnterSuperscriptMode = 318,
+    EnterUpwardMode = 319,
+    ExitDoublewideMode = 320,
+    ExitItalicsMode = 321,
+    ExitLeftwardMode = 322,
+    ExitMicroMode = 323,
+    ExitShadowMode = 324,
+    ExitSubscriptMode = 325,
+    ExitSuperscriptMode = 326,
+    ExitUpwardMode = 327,
+    MicroColumnAddress = 328,
+    MicroDown = 329,
+    MicroLeft = 330,
+    MicroRight = 331,
+    MicroRowAddress = 332,
+    MicroUp = 333,
+    OrderOfPins = 334,
+    ParmDownMicro = 335,
+    ParmLeftMicro = 336,
+    ParmRightMicro = 337,
+    ParmUpMicro = 338,
+    SelectCharSet = 339,
+    SetBottomMargin = 340,
+    SetBottomMarginParm = 341,
+    SetLeftMarginParm = 342,
+    SetRightMarginParm = 343,
+    SetTopMargin = 344,
+    SetTopMarginParm = 345,
+    StartBitImage = 346,
+    StartCharSetDef = 347,
+    StopBitImage = 348,
+    StopCharSetDef = 349,
+    SubscriptCharacters = 350,
+    SuperscriptCharacters = 351,
+    TheseCauseCr = 352,
+    ZeroMotion = 353,
+    CharSetNames = 354,
+    KeyMouse = 355,
+    MouseInfo = 356,
+    ReqMousePos = 357,
+    GetMouse = 358,
+    SetAForeground = 359,
+    SetABackground = 360,
+    PkeyPlab = 361,
+    DeviceType = 362,
+    CodeSetInit = 363,
+    Set0DesSeq = 364,
+    Set1DesSeq = 365,
+    Set2DesSeq = 366,
+    Set3DesSeq = 367,
+    SetLrMargin = 368,
+    SetTbMargin = 369,
+    BitImageRepeat = 370,
+    BitImageNewline = 371,
+    BitImageCarriageReturn = 372,
+    ColorNames = 373,
+    DefineBitImageRegion = 374,
+    EndBitImageRegion = 375,
+    SetColorBand = 376,
+    SetPageLength = 377,
+    DisplayPcChar = 378,
+    EnterPcCharsetMode = 379,
+    ExitPcCharsetMode = 380,
+    EnterScancodeMode = 381,
+    ExitScancodeMode = 382,
+    PcTermOptions = 383,
+    ScancodeEscape = 384,
+    AltScancodeEsc = 385,
+    EnterHorizontalHlMode = 386,
+    EnterLeftHlMode = 387,
+    EnterLowHlMode = 388,
+    EnterRightHlMode = 389,
+    EnterTopHlMode = 390,
+    EnterVerticalHlMode = 391,
+    SetAAttributes = 392,
+    SetPglenInch = 393,
+    Last = 394,
+};
+
+enum class System_TimeZoneInfoOptions : int32_t {
+    None = 1,
+    NoThrowOnInvalidTime = 2,
+};
+
+enum class System_TokenType : int32_t {
+    NumberToken = 1,
+    YearNumberToken = 2,
+    Am = 3,
+    Pm = 4,
+    MonthToken = 5,
+    EndOfString = 6,
+    DayOfWeekToken = 7,
+    TimeZoneToken = 8,
+    EraToken = 9,
+    DateWordToken = 10,
+    UnknownToken = 11,
+    HebrewNumber = 12,
+    JapaneseEraToken = 13,
+    TEraToken = 14,
+    IgnorableSymbol = 15,
+    SEP_Unk = 256,
+    SEP_End = 512,
+    SEP_Space = 768,
+    SEP_Am = 1024,
+    SEP_Pm = 1280,
+    SEP_Date = 1536,
+    SEP_Time = 1792,
+    SEP_YearSuff = 2048,
+    SEP_MonthSuff = 2304,
+    SEP_DaySuff = 2560,
+    SEP_HourSuff = 2816,
+    SEP_MinuteSuff = 3072,
+    SEP_SecondSuff = 3328,
+    SEP_LocalTimeMark = 3584,
+    SEP_DateOrOffset = 3840,
+    RegularTokenMask = 255,
+    SeparatorTokenMask = 65280,
+};
+
+enum class System_TypeCode : int32_t {
+    Empty = 0,
+    Object = 1,
+    DBNull = 2,
+    Boolean = 3,
+    Char = 4,
+    SByte = 5,
+    Byte = 6,
+    Int16 = 7,
+    UInt16 = 8,
+    Int32 = 9,
+    UInt32 = 10,
+    Int64 = 11,
+    UInt64 = 12,
+    Single = 13,
+    Double = 14,
+    Decimal = 15,
+    DateTime = 16,
+    String = 18,
+};
+
+enum class System_TypeNameFormatFlags : int32_t {
+    FormatBasic = 0,
+    FormatNamespace = 1,
+    FormatFullInst = 2,
+    FormatAssembly = 4,
+    FormatSignature = 8,
+    FormatNoVersion = 16,
+    FormatAngleBrackets = 64,
+    FormatStubInfo = 128,
+    FormatGenericParam = 256,
+    FormatSerialization = 259,
+};
+
+enum class System_TypeNameKind : int32_t {
+    Name = 0,
+    ToString = 1,
+    SerializationName = 2,
+    FullName = 3,
+};
+
+enum class System_UInt16Enum : int32_t {
+};
+
+enum class System_UInt32Enum : int32_t {
+};
+
+enum class System_UInt64Enum : int32_t {
+};
+
+enum class System_UnescapeMode : int32_t {
+    CopyOnly = 0,
+    Escape = 1,
+    Unescape = 2,
+    EscapeUnescape = 3,
+    V1ToStringFlag = 4,
+    UnescapeAll = 8,
+    UnescapeAllOrThrow = 24,
+};
+
+enum class System_UriComponents : int32_t {
+    Scheme = 1,
+    UserInfo = 2,
+    Host = 4,
+    Port = 8,
+    Path = 16,
+    Query = 32,
+    Fragment = 64,
+    StrongPort = 128,
+    NormalizedHost = 256,
+    KeepDelimiter = 1073741824,
+    SerializationInfoString = -2147483648,
+    AbsoluteUri = 127,
+    HostAndPort = 132,
+    StrongAuthority = 134,
+    SchemeAndServer = 13,
+    HttpRequestUrl = 61,
+    PathAndQuery = 48,
+};
+
+enum class System_UriFormat : int32_t {
+    UriEscaped = 1,
+    Unescaped = 2,
+    SafeUnescaped = 3,
+};
+
+enum class System_UriHostNameType : int32_t {
+    Unknown = 0,
+    Basic = 1,
+    Dns = 2,
+    IPv4 = 3,
+    IPv6 = 4,
+};
+
+enum class System_UriIdnScope : int32_t {
+    None = 0,
+    AllExceptIntranet = 1,
+    All = 2,
+};
+
+enum class System_UriKind : int32_t {
+    RelativeOrAbsolute = 0,
+    Absolute = 1,
+    Relative = 2,
+};
+
+enum class System_UriSyntaxFlags : int32_t {
+    None = 0,
+    MustHaveAuthority = 1,
+    OptionalAuthority = 2,
+    MayHaveUserInfo = 4,
+    MayHavePort = 8,
+    MayHavePath = 16,
+    MayHaveQuery = 32,
+    MayHaveFragment = 64,
+    AllowEmptyHost = 128,
+    AllowUncHost = 256,
+    AllowDnsHost = 512,
+    AllowIPv4Host = 1024,
+    AllowIPv6Host = 2048,
+    AllowAnInternetHost = 3584,
+    AllowAnyOtherHost = 4096,
+    FileLikeUri = 8192,
+    MailToLikeUri = 16384,
+    V1_UnknownUri = 65536,
+    SimpleUserSyntax = 131072,
+    BuiltInSyntax = 262144,
+    ParserSchemeOnly = 524288,
+    AllowDOSPath = 1048576,
+    PathIsRooted = 2097152,
+    ConvertPathSlashes = 4194304,
+    CompressPath = 8388608,
+    CanonicalizeAsFilePath = 16777216,
+    UnEscapeDotsAndSlashes = 33554432,
+    AllowIdn = 67108864,
+    AllowIriParsing = 268435456,
+};
+
+enum class System_Runtime_CompilerServices_CompilationRelaxations : int32_t {
+    NoStringInterning = 8,
+};
+
+enum class System_Runtime_CompilerServices_LoadHint : int32_t {
+    Default = 0,
+    Always = 1,
+    Sometimes = 2,
+};
+
+enum class System_Runtime_Remoting_CustomErrorsModes : int32_t {
+    On = 0,
+    Off = 1,
+    RemoteOnly = 2,
+};
+
+enum class System_Runtime_Remoting_WellKnownObjectMode : int32_t {
+    Singleton = 1,
+    SingleCall = 2,
+};
+
+enum class System_Runtime_Remoting_Lifetime_LeaseState : int32_t {
+    Null = 0,
+    Initial = 1,
+    Active = 2,
+    Renewing = 3,
+    Expired = 4,
+};
+
+enum class System_Runtime_Remoting_Messaging_ArgInfoType : int32_t {
+    In = 0,
+    Out = 1,
+};
+
+enum class System_Runtime_Remoting_Messaging_CallType : int32_t {
+    Sync = 0,
+    BeginInvoke = 1,
+    EndInvoke = 2,
+    OneWay = 3,
+};
+
+enum class System_Runtime_Serialization_StreamingContextStates : int32_t {
+    CrossProcess = 1,
+    CrossMachine = 2,
+    File = 4,
+    Persistence = 8,
+    Remoting = 16,
+    Other = 32,
+    Clone = 64,
+    CrossAppDomain = 128,
+    All = 255,
+};
+
+enum class System_Runtime_Serialization_Formatters_FormatterAssemblyStyle : int32_t {
+    Simple = 0,
+    Full = 1,
+};
+
+enum class System_Runtime_Serialization_Formatters_FormatterTypeStyle : int32_t {
+    TypesWhenNeeded = 0,
+    TypesAlways = 1,
+    XsdString = 2,
+};
+
+enum class System_Runtime_Serialization_Formatters_TypeFilterLevel : int32_t {
+    Low = 2,
+    Full = 3,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_BinaryArrayTypeEnum : int32_t {
+    Single = 0,
+    Jagged = 1,
+    Rectangular = 2,
+    SingleOffset = 3,
+    JaggedOffset = 4,
+    RectangularOffset = 5,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_BinaryHeaderEnum : int32_t {
+    SerializedStreamHeader = 0,
+    Object = 1,
+    ObjectWithMap = 2,
+    ObjectWithMapAssemId = 3,
+    ObjectWithMapTyped = 4,
+    ObjectWithMapTypedAssemId = 5,
+    ObjectString = 6,
+    Array = 7,
+    MemberPrimitiveTyped = 8,
+    MemberReference = 9,
+    ObjectNull = 10,
+    MessageEnd = 11,
+    Assembly = 12,
+    ObjectNullMultiple256 = 13,
+    ObjectNullMultiple = 14,
+    ArraySinglePrimitive = 15,
+    ArraySingleObject = 16,
+    ArraySingleString = 17,
+    CrossAppDomainMap = 18,
+    CrossAppDomainString = 19,
+    CrossAppDomainAssembly = 20,
+    MethodCall = 21,
+    MethodReturn = 22,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_BinaryTypeEnum : int32_t {
+    Primitive = 0,
+    String = 1,
+    Object = 2,
+    ObjectUrt = 3,
+    ObjectUser = 4,
+    ObjectArray = 5,
+    StringArray = 6,
+    PrimitiveArray = 7,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_InternalArrayTypeE : int32_t {
+    Empty = 0,
+    Single = 1,
+    Jagged = 2,
+    Rectangular = 3,
+    Base64 = 4,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_InternalMemberTypeE : int32_t {
+    Empty = 0,
+    Header = 1,
+    Field = 2,
+    Item = 3,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_InternalMemberValueE : int32_t {
+    Empty = 0,
+    InlineValue = 1,
+    Nested = 2,
+    Reference = 3,
+    Null = 4,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_InternalObjectPositionE : int32_t {
+    Empty = 0,
+    Top = 1,
+    Child = 2,
+    Headers = 3,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_InternalObjectTypeE : int32_t {
+    Empty = 0,
+    Object = 1,
+    Array = 2,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_InternalParseTypeE : int32_t {
+    Empty = 0,
+    SerializedStreamHeader = 1,
+    Object = 2,
+    Member = 3,
+    ObjectEnd = 4,
+    MemberEnd = 5,
+    Headers = 6,
+    HeadersEnd = 7,
+    SerializedStreamHeaderEnd = 8,
+    Envelope = 9,
+    EnvelopeEnd = 10,
+    Body = 11,
+    BodyEnd = 12,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_InternalPrimitiveTypeE : int32_t {
+    Invalid = 0,
+    Boolean = 1,
+    Byte = 2,
+    Char = 3,
+    Currency = 4,
+    Decimal = 5,
+    Double = 6,
+    Int16 = 7,
+    Int32 = 8,
+    Int64 = 9,
+    SByte = 10,
+    Single = 11,
+    TimeSpan = 12,
+    DateTime = 13,
+    UInt16 = 14,
+    UInt32 = 15,
+    UInt64 = 16,
+    Null = 17,
+    String = 18,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_InternalSerializerTypeE : int32_t {
+    Soap = 1,
+    Binary = 2,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_MessageEnum : int32_t {
+    NoArgs = 1,
+    ArgsInline = 2,
+    ArgsIsArray = 4,
+    ArgsInArray = 8,
+    NoContext = 16,
+    ContextInline = 32,
+    ContextInArray = 64,
+    MethodSignatureInArray = 128,
+    PropertyInArray = 256,
+    NoReturnValue = 512,
+    ReturnValueVoid = 1024,
+    ReturnValueInline = 2048,
+    ReturnValueInArray = 4096,
+    ExceptionInArray = 8192,
+    GenericMethod = 32768,
+};
+
+enum class System_Runtime_Serialization_Formatters_Binary_ValueFixupEnum : int32_t {
+    Empty = 0,
+    Array = 1,
+    Header = 2,
+    Member = 3,
+};
+
+enum class System_Runtime_InteropServices_Architecture : int32_t {
+    X86 = 0,
+    X64 = 1,
+    Arm = 2,
+    Arm64 = 3,
+};
+
+enum class System_Runtime_InteropServices_CallingConvention : int32_t {
+    Winapi = 1,
+    Cdecl = 2,
+    StdCall = 3,
+    ThisCall = 4,
+    FastCall = 5,
+};
+
+enum class System_Runtime_InteropServices_CharSet : int32_t {
+    None = 1,
+    Ansi = 2,
+    Unicode = 3,
+    Auto = 4,
+};
+
+enum class System_Runtime_InteropServices_ClassInterfaceType : int32_t {
+    None = 0,
+    AutoDispatch = 1,
+    AutoDual = 2,
+};
+
+enum class System_Runtime_InteropServices_ComInterfaceType : int32_t {
+    InterfaceIsDual = 0,
+    InterfaceIsIUnknown = 1,
+    InterfaceIsIDispatch = 2,
+    InterfaceIsIInspectable = 3,
+};
+
+enum class System_Runtime_InteropServices_DllImportSearchPath : int32_t {
+    UseDllDirectoryForDependencies = 256,
+    ApplicationDirectory = 512,
+    UserDirectories = 1024,
+    System32 = 2048,
+    SafeDirectories = 4096,
+    AssemblyDirectory = 2,
+    LegacyBehavior = 0,
+};
+
+enum class System_Runtime_InteropServices_GCHandleType : int32_t {
+    Weak = 0,
+    WeakTrackResurrection = 1,
+    Normal = 2,
+    Pinned = 3,
+};
+
+enum class System_Runtime_InteropServices_UnmanagedType : int32_t {
+    Bool = 2,
+    I1 = 3,
+    U1 = 4,
+    I2 = 5,
+    U2 = 6,
+    I4 = 7,
+    U4 = 8,
+    I8 = 9,
+    U8 = 10,
+    R4 = 11,
+    R8 = 12,
+    Currency = 15,
+    BStr = 19,
+    LPStr = 20,
+    LPWStr = 21,
+    LPTStr = 22,
+    ByValTStr = 23,
+    IUnknown = 25,
+    IDispatch = 26,
+    Struct = 27,
+    Interface = 28,
+    SafeArray = 29,
+    ByValArray = 30,
+    SysInt = 31,
+    SysUInt = 32,
+    VBByRefStr = 34,
+    AnsiBStr = 35,
+    TBStr = 36,
+    VariantBool = 37,
+    FunctionPtr = 38,
+    AsAny = 40,
+    LPArray = 42,
+    LPStruct = 43,
+    CustomMarshaler = 44,
+    Error = 45,
+    IInspectable = 46,
+    HString = 47,
+    LPUTF8Str = 48,
+};
+
+enum class System_Runtime_InteropServices_VarEnum : int32_t {
+    VT_EMPTY = 0,
+    VT_NULL = 1,
+    VT_I2 = 2,
+    VT_I4 = 3,
+    VT_R4 = 4,
+    VT_R8 = 5,
+    VT_CY = 6,
+    VT_DATE = 7,
+    VT_BSTR = 8,
+    VT_DISPATCH = 9,
+    VT_ERROR = 10,
+    VT_BOOL = 11,
+    VT_VARIANT = 12,
+    VT_UNKNOWN = 13,
+    VT_DECIMAL = 14,
+    VT_I1 = 16,
+    VT_UI1 = 17,
+    VT_UI2 = 18,
+    VT_UI4 = 19,
+    VT_I8 = 20,
+    VT_UI8 = 21,
+    VT_INT = 22,
+    VT_UINT = 23,
+    VT_VOID = 24,
+    VT_HRESULT = 25,
+    VT_PTR = 26,
+    VT_SAFEARRAY = 27,
+    VT_CARRAY = 28,
+    VT_USERDEFINED = 29,
+    VT_LPSTR = 30,
+    VT_LPWSTR = 31,
+    VT_RECORD = 36,
+    VT_FILETIME = 64,
+    VT_BLOB = 65,
+    VT_STREAM = 66,
+    VT_STORAGE = 67,
+    VT_STREAMED_OBJECT = 68,
+    VT_STORED_OBJECT = 69,
+    VT_BLOB_OBJECT = 70,
+    VT_CF = 71,
+    VT_CLSID = 72,
+    VT_VECTOR = 4096,
+    VT_ARRAY = 8192,
+    VT_BYREF = 16384,
+};
+
+enum class System_Runtime_ConstrainedExecution_Cer : int32_t {
+    None = 0,
+    MayFail = 1,
+    Success = 2,
+};
+
+enum class System_Runtime_ConstrainedExecution_Consistency : int32_t {
+    MayCorruptProcess = 0,
+    MayCorruptAppDomain = 1,
+    MayCorruptInstance = 2,
+    WillNotCorruptState = 3,
+};
+
+enum class System_Threading_EventResetMode : int32_t {
+    AutoReset = 0,
+    ManualReset = 1,
+};
+
+enum class System_Threading_LazyThreadSafetyMode : int32_t {
+    None = 0,
+    PublicationOnly = 1,
+    ExecutionAndPublication = 2,
+};
+
+enum class System_Threading_LockRecursionPolicy : int32_t {
+    NoRecursion = 0,
+    SupportsRecursion = 1,
+};
+
+enum class System_Threading_StackCrawlMark : int32_t {
+    LookForMe = 0,
+    LookForMyCaller = 1,
+    LookForMyCallersCaller = 2,
+    LookForThread = 3,
+};
+
+enum class System_Threading_SynchronizationContextProperties : int32_t {
+    None = 0,
+    RequireWaitNotification = 1,
+};
+
+enum class System_Threading_ThreadPriority : int32_t {
+    Lowest = 0,
+    BelowNormal = 1,
+    Normal = 2,
+    AboveNormal = 3,
+    Highest = 4,
+};
+
+enum class System_Threading_ThreadState : int32_t {
+    Running = 0,
+    StopRequested = 1,
+    SuspendRequested = 2,
+    Background = 4,
+    Unstarted = 8,
+    Stopped = 16,
+    WaitSleepJoin = 32,
+    Suspended = 64,
+    AbortRequested = 128,
+    Aborted = 256,
+};
+
+enum class System_Threading_Tasks_AsyncCausalityStatus : int32_t {
+    Started = 0,
+    Completed = 1,
+    Canceled = 2,
+    Error = 3,
+};
+
+enum class System_Threading_Tasks_CausalityRelation : int32_t {
+    AssignDelegate = 0,
+    Join = 1,
+    Choice = 2,
+    Cancel = 3,
+    Error = 4,
+};
+
+enum class System_Threading_Tasks_CausalitySynchronousWork : int32_t {
+    CompletionNotification = 0,
+    ProgressNotification = 1,
+    Execution = 2,
+};
+
+enum class System_Threading_Tasks_CausalityTraceLevel : int32_t {
+    Required = 0,
+    Important = 1,
+    Verbose = 2,
+};
+
+enum class System_Threading_Tasks_InternalTaskOptions : int32_t {
+    None = 0,
+    InternalOptionsMask = 65280,
+    ContinuationTask = 512,
+    PromiseTask = 1024,
+    LazyCancellation = 4096,
+    QueuedByRuntime = 8192,
+    DoNotDispose = 16384,
+};
+
+enum class System_Threading_Tasks_TaskContinuationOptions : int32_t {
+    None = 0,
+    PreferFairness = 1,
+    LongRunning = 2,
+    AttachedToParent = 4,
+    DenyChildAttach = 8,
+    HideScheduler = 16,
+    LazyCancellation = 32,
+    RunContinuationsAsynchronously = 64,
+    NotOnRanToCompletion = 65536,
+    NotOnFaulted = 131072,
+    NotOnCanceled = 262144,
+    OnlyOnRanToCompletion = 393216,
+    OnlyOnFaulted = 327680,
+    OnlyOnCanceled = 196608,
+    ExecuteSynchronously = 524288,
+};
+
+enum class System_Threading_Tasks_TaskCreationOptions : int32_t {
+    None = 0,
+    PreferFairness = 1,
+    LongRunning = 2,
+    AttachedToParent = 4,
+    DenyChildAttach = 8,
+    HideScheduler = 16,
+    RunContinuationsAsynchronously = 64,
+};
+
+enum class System_Threading_Tasks_TaskStatus : int32_t {
+    Created = 0,
+    WaitingForActivation = 1,
+    WaitingToRun = 2,
+    Running = 3,
+    WaitingForChildrenToComplete = 4,
+    RanToCompletion = 5,
+    Canceled = 6,
+    Faulted = 7,
+};
+
+enum class System_Threading_Tasks_Sources_ValueTaskSourceOnCompletedFlags : int32_t {
+    None = 0,
+    UseSchedulingContext = 1,
+    FlowExecutionContext = 2,
+};
+
+enum class System_Threading_Tasks_Sources_ValueTaskSourceStatus : int32_t {
+    Pending = 0,
+    Succeeded = 1,
+    Faulted = 2,
+    Canceled = 3,
+};
+
+enum class System_Text_NormalizationCheck : int32_t {
+    Yes = 0,
+    No = 1,
+    Maybe = 2,
+};
+
+enum class System_Text_NormalizationForm : int32_t {
+    FormC = 1,
+    FormD = 2,
+    FormKC = 5,
+    FormKD = 6,
+};
+
+enum class System_Text_RegularExpressions_RegexOptions : int32_t {
+    None = 0,
+    IgnoreCase = 1,
+    Multiline = 2,
+    ExplicitCapture = 4,
+    Compiled = 8,
+    Singleline = 16,
+    IgnorePatternWhitespace = 32,
+    RightToLeft = 64,
+    ECMAScript = 256,
+    CultureInvariant = 512,
+};
+
+enum class System_Security_SecurityElementType : int32_t {
+    Regular = 0,
+    Format = 1,
+    Comment = 2,
+};
+
+enum class System_Security_Permissions_PermissionState : int32_t {
+    None = 0,
+    Unrestricted = 1,
+};
+
+enum class System_Security_Permissions_SecurityAction : int32_t {
+    Demand = 2,
+    Assert = 3,
+    Deny = 4,
+    PermitOnly = 5,
+    LinkDemand = 6,
+    InheritanceDemand = 7,
+    RequestMinimum = 8,
+    RequestOptional = 9,
+    RequestRefuse = 10,
+};
+
+enum class System_Security_Cryptography_AsnDecodeStatus : int32_t {
+    NotDecoded = -1,
+    Ok = 0,
+    BadAsn = 1,
+    BadTag = 2,
+    BadLength = 3,
+    InformationNotAvailable = 4,
+};
+
+enum class System_Security_Cryptography_CipherMode : int32_t {
+    CBC = 1,
+    ECB = 2,
+    OFB = 3,
+    CFB = 4,
+    CTS = 5,
+};
+
+enum class System_Security_Cryptography_CryptoStreamMode : int32_t {
+    Read = 0,
+    Write = 1,
+};
+
+enum class System_Security_Cryptography_CspAlgorithmType : int32_t {
+    Rsa = 0,
+    Dss = 1,
+};
+
+enum class System_Security_Cryptography_CspProviderFlags : int32_t {
+    NoFlags = 0,
+    UseMachineKeyStore = 1,
+    UseDefaultKeyContainer = 2,
+    UseNonExportableKey = 4,
+    UseExistingKey = 8,
+    UseArchivableKey = 16,
+    UseUserProtectedKey = 32,
+    NoPrompt = 64,
+    CreateEphemeralKey = 128,
+};
+
+enum class System_Security_Cryptography_FromBase64TransformMode : int32_t {
+    IgnoreWhiteSpaces = 0,
+    DoNotIgnoreWhiteSpaces = 1,
+};
+
+enum class System_Security_Cryptography_KeyNumber : int32_t {
+    Exchange = 1,
+    Signature = 2,
+};
+
+enum class System_Security_Cryptography_OidGroup : int32_t {
+    All = 0,
+    HashAlgorithm = 1,
+    EncryptionAlgorithm = 2,
+    PublicKeyAlgorithm = 3,
+    SignatureAlgorithm = 4,
+    Attribute = 5,
+    ExtensionOrAttribute = 6,
+    EnhancedKeyUsage = 7,
+    Policy = 8,
+    Template = 9,
+    KeyDerivationFunction = 10,
+};
+
+enum class System_Security_Cryptography_PaddingMode : int32_t {
+    None = 1,
+    PKCS7 = 2,
+    Zeros = 3,
+    ANSIX923 = 4,
+    ISO10126 = 5,
+};
+
+enum class System_Security_Cryptography_PbeEncryptionAlgorithm : int32_t {
+    Unknown = 0,
+    Aes128Cbc = 1,
+    Aes192Cbc = 2,
+    Aes256Cbc = 3,
+    TripleDes3KeyPkcs12 = 4,
+};
+
+enum class System_Security_Cryptography_RSAEncryptionPaddingMode : int32_t {
+    Pkcs1 = 0,
+    Oaep = 1,
+};
+
+enum class System_Security_Cryptography_RSASignaturePaddingMode : int32_t {
+    Pkcs1 = 0,
+    Pss = 1,
+};
+
+enum class System_Security_Cryptography_RijndaelManagedTransformMode : int32_t {
+    Encrypt = 0,
+    Decrypt = 1,
+};
+
+enum class System_Security_Cryptography_X509Certificates_OpenFlags : int32_t {
+    ReadOnly = 0,
+    ReadWrite = 1,
+    MaxAllowed = 2,
+    OpenExistingOnly = 4,
+    IncludeArchived = 8,
+};
+
+enum class System_Security_Cryptography_X509Certificates_StoreLocation : int32_t {
+    CurrentUser = 1,
+    LocalMachine = 2,
+};
+
+enum class System_Security_Cryptography_X509Certificates_StoreName : int32_t {
+    AddressBook = 1,
+    AuthRoot = 2,
+    CertificateAuthority = 3,
+    Disallowed = 4,
+    My = 5,
+    Root = 6,
+    TrustedPeople = 7,
+    TrustedPublisher = 8,
+};
+
+enum class System_Security_Cryptography_X509Certificates_X500DistinguishedNameFlags : int32_t {
+    None = 0,
+    Reversed = 1,
+    UseSemicolons = 16,
+    DoNotUsePlusSign = 32,
+    DoNotUseQuotes = 64,
+    UseCommas = 128,
+    UseNewLines = 256,
+    UseUTF8Encoding = 4096,
+    UseT61Encoding = 8192,
+    ForceUTF8Encoding = 16384,
+};
+
+enum class System_Security_Cryptography_X509Certificates_X509ChainStatusFlags : int32_t {
+    NoError = 0,
+    NotTimeValid = 1,
+    NotTimeNested = 2,
+    Revoked = 4,
+    NotSignatureValid = 8,
+    NotValidForUsage = 16,
+    UntrustedRoot = 32,
+    RevocationStatusUnknown = 64,
+    Cyclic = 128,
+    InvalidExtension = 256,
+    InvalidPolicyConstraints = 512,
+    InvalidBasicConstraints = 1024,
+    InvalidNameConstraints = 2048,
+    HasNotSupportedNameConstraint = 4096,
+    HasNotDefinedNameConstraint = 8192,
+    HasNotPermittedNameConstraint = 16384,
+    HasExcludedNameConstraint = 32768,
+    PartialChain = 65536,
+    CtlNotTimeValid = 131072,
+    CtlNotSignatureValid = 262144,
+    CtlNotValidForUsage = 524288,
+    OfflineRevocation = 16777216,
+    NoIssuanceChainPolicy = 33554432,
+    ExplicitDistrust = 67108864,
+    HasNotSupportedCriticalExtension = 134217728,
+    HasWeakSignature = 1048576,
+};
+
+enum class System_Security_Cryptography_X509Certificates_X509ContentType : int32_t {
+    Unknown = 0,
+    Cert = 1,
+    SerializedCert = 2,
+    Pfx = 3,
+    Pkcs12 = 3,
+    SerializedStore = 4,
+    Pkcs7 = 5,
+    Authenticode = 6,
+};
+
+enum class System_Security_Cryptography_X509Certificates_X509FindType : int32_t {
+    FindByThumbprint = 0,
+    FindBySubjectName = 1,
+    FindBySubjectDistinguishedName = 2,
+    FindByIssuerName = 3,
+    FindByIssuerDistinguishedName = 4,
+    FindBySerialNumber = 5,
+    FindByTimeValid = 6,
+    FindByTimeNotYetValid = 7,
+    FindByTimeExpired = 8,
+    FindByTemplateName = 9,
+    FindByApplicationPolicy = 10,
+    FindByCertificatePolicy = 11,
+    FindByExtension = 12,
+    FindByKeyUsage = 13,
+    FindBySubjectKeyIdentifier = 14,
+};
+
+enum class System_Security_Cryptography_X509Certificates_X509KeyStorageFlags : int32_t {
+    DefaultKeySet = 0,
+    UserKeySet = 1,
+    MachineKeySet = 2,
+    Exportable = 4,
+    UserProtected = 8,
+    PersistKeySet = 16,
+    EphemeralKeySet = 32,
+};
+
+enum class System_Security_Cryptography_X509Certificates_X509KeyUsageFlags : int32_t {
+    None = 0,
+    EncipherOnly = 1,
+    CrlSign = 2,
+    KeyCertSign = 4,
+    KeyAgreement = 8,
+    DataEncipherment = 16,
+    KeyEncipherment = 32,
+    NonRepudiation = 64,
+    DigitalSignature = 128,
+    DecipherOnly = 32768,
+};
+
+enum class System_Security_Cryptography_X509Certificates_X509NameType : int32_t {
+    SimpleName = 0,
+    EmailName = 1,
+    UpnName = 2,
+    DnsName = 3,
+    DnsFromAlternativeName = 4,
+    UrlName = 5,
+};
+
+enum class System_Security_Cryptography_X509Certificates_X509RevocationFlag : int32_t {
+    EndCertificateOnly = 0,
+    EntireChain = 1,
+    ExcludeRoot = 2,
+};
+
+enum class System_Security_Cryptography_X509Certificates_X509RevocationMode : int32_t {
+    NoCheck = 0,
+    Online = 1,
+    Offline = 2,
+};
+
+enum class System_Security_Cryptography_X509Certificates_X509SubjectKeyIdentifierHashAlgorithm : int32_t {
+    Sha1 = 0,
+    ShortSha1 = 1,
+    CapiSha1 = 2,
+};
+
+enum class System_Security_Cryptography_X509Certificates_X509VerificationFlags : int32_t {
+    NoFlag = 0,
+    IgnoreNotTimeValid = 1,
+    IgnoreCtlNotTimeValid = 2,
+    IgnoreNotTimeNested = 4,
+    IgnoreInvalidBasicConstraints = 8,
+    AllowUnknownCertificateAuthority = 16,
+    IgnoreWrongUsage = 32,
+    IgnoreInvalidName = 64,
+    IgnoreInvalidPolicy = 128,
+    IgnoreEndRevocationUnknown = 256,
+    IgnoreCtlSignerRevocationUnknown = 512,
+    IgnoreCertificateAuthorityRevocationUnknown = 1024,
+    IgnoreRootRevocationUnknown = 2048,
+    AllFlags = 4095,
+};
+
+enum class System_Security_Principal_TokenImpersonationLevel : int32_t {
+    None = 0,
+    Anonymous = 1,
+    Identification = 2,
+    Impersonation = 3,
+    Delegation = 4,
+};
+
+enum class System_Security_Principal_WindowsAccountType : int32_t {
+    Normal = 0,
+    Guest = 1,
+    System = 2,
+    Anonymous = 3,
+};
+
+enum class System_Security_Authentication_SslProtocols : int32_t {
+    None = 0,
+    Ssl2 = 12,
+    Ssl3 = 48,
+    Tls = 192,
+    Tls11 = 768,
+    Tls12 = 3072,
+    Tls13 = 12288,
+    Default = 240,
+};
+
+enum class System_Security_Authentication_ExtendedProtection_PolicyEnforcement : int32_t {
+    Never = 0,
+    WhenSupported = 1,
+    Always = 2,
+};
+
+enum class System_Resources_ResourceTypeCode : int32_t {
+    Null = 0,
+    String = 1,
+    Boolean = 2,
+    Char = 3,
+    Byte = 4,
+    SByte = 5,
+    Int16 = 6,
+    UInt16 = 7,
+    Int32 = 8,
+    UInt32 = 9,
+    Int64 = 10,
+    UInt64 = 11,
+    Single = 12,
+    Double = 13,
+    Decimal = 14,
+    DateTime = 15,
+    TimeSpan = 16,
+    LastPrimitive = 16,
+    ByteArray = 32,
+    Stream = 33,
+    StartOfUserTypes = 64,
+};
+
+enum class System_Resources_UltimateResourceFallbackLocation : int32_t {
+    MainAssembly = 0,
+    Satellite = 1,
+};
+
+enum class System_Reflection_AssemblyContentType : int32_t {
+    Default = 0,
+    WindowsRuntime = 1,
+};
+
+enum class System_Reflection_AssemblyNameFlags : int32_t {
+    None = 0,
+    PublicKey = 1,
+    EnableJITcompileOptimizer = 16384,
+    EnableJITcompileTracking = 32768,
+    Retargetable = 256,
+};
+
+enum class System_Reflection_BindingFlags : int32_t {
+    Default = 0,
+    IgnoreCase = 1,
+    DeclaredOnly = 2,
+    Instance = 4,
+    Static = 8,
+    Public = 16,
+    NonPublic = 32,
+    FlattenHierarchy = 64,
+    InvokeMethod = 256,
+    CreateInstance = 512,
+    GetField = 1024,
+    SetField = 2048,
+    GetProperty = 4096,
+    SetProperty = 8192,
+    PutDispProperty = 16384,
+    PutRefDispProperty = 32768,
+    ExactBinding = 65536,
+    SuppressChangeType = 131072,
+    OptionalParamBinding = 262144,
+    IgnoreReturn = 16777216,
+    DoNotWrapExceptions = 33554432,
+};
+
+enum class System_Reflection_CallingConventions : int32_t {
+    Standard = 1,
+    VarArgs = 2,
+    Any = 3,
+    HasThis = 32,
+    ExplicitThis = 64,
+};
+
+enum class System_Reflection_CorElementType : int32_t {
+    End = 0,
+    Void = 1,
+    Boolean = 2,
+    Char = 3,
+    I1 = 4,
+    U1 = 5,
+    I2 = 6,
+    U2 = 7,
+    I4 = 8,
+    U4 = 9,
+    I8 = 10,
+    U8 = 11,
+    R4 = 12,
+    R8 = 13,
+    String = 14,
+    Ptr = 15,
+    ByRef = 16,
+    ValueType = 17,
+    Class = 18,
+    Var = 19,
+    Array = 20,
+    GenericInst = 21,
+    TypedByRef = 22,
+    I = 24,
+    U = 25,
+    FnPtr = 27,
+    Object = 28,
+    SzArray = 29,
+    MVar = 30,
+    CModReqd = 31,
+    CModOpt = 32,
+    Internal = 33,
+    Max = 34,
+    Modifier = 64,
+    Sentinel = 65,
+    Pinned = 69,
+    ELEMENT_TYPE_END = 0,
+    ELEMENT_TYPE_VOID = 1,
+    ELEMENT_TYPE_BOOLEAN = 2,
+    ELEMENT_TYPE_CHAR = 3,
+    ELEMENT_TYPE_I1 = 4,
+    ELEMENT_TYPE_U1 = 5,
+    ELEMENT_TYPE_I2 = 6,
+    ELEMENT_TYPE_U2 = 7,
+    ELEMENT_TYPE_I4 = 8,
+    ELEMENT_TYPE_U4 = 9,
+    ELEMENT_TYPE_I8 = 10,
+    ELEMENT_TYPE_U8 = 11,
+    ELEMENT_TYPE_R4 = 12,
+    ELEMENT_TYPE_R8 = 13,
+    ELEMENT_TYPE_STRING = 14,
+    ELEMENT_TYPE_PTR = 15,
+    ELEMENT_TYPE_BYREF = 16,
+    ELEMENT_TYPE_VALUETYPE = 17,
+    ELEMENT_TYPE_CLASS = 18,
+    ELEMENT_TYPE_VAR = 19,
+    ELEMENT_TYPE_ARRAY = 20,
+    ELEMENT_TYPE_GENERICINST = 21,
+    ELEMENT_TYPE_TYPEDBYREF = 22,
+    ELEMENT_TYPE_I = 24,
+    ELEMENT_TYPE_U = 25,
+    ELEMENT_TYPE_FNPTR = 27,
+    ELEMENT_TYPE_OBJECT = 28,
+    ELEMENT_TYPE_SZARRAY = 29,
+    ELEMENT_TYPE_MVAR = 30,
+    ELEMENT_TYPE_CMOD_REQD = 31,
+    ELEMENT_TYPE_CMOD_OPT = 32,
+    ELEMENT_TYPE_INTERNAL = 33,
+    ELEMENT_TYPE_MAX = 34,
+    ELEMENT_TYPE_MODIFIER = 64,
+    ELEMENT_TYPE_SENTINEL = 65,
+    ELEMENT_TYPE_PINNED = 69,
+};
+
+enum class System_Reflection_EventAttributes : int32_t {
+    None = 0,
+    SpecialName = 512,
+    RTSpecialName = 1024,
+    ReservedMask = 1024,
+};
+
+enum class System_Reflection_ExceptionHandlingClauseOptions : int32_t {
+    Clause = 0,
+    Filter = 1,
+    Finally = 2,
+    Fault = 4,
+};
+
+enum class System_Reflection_FieldAttributes : int32_t {
+    FieldAccessMask = 7,
+    PrivateScope = 0,
+    Private = 1,
+    FamANDAssem = 2,
+    Assembly = 3,
+    Family = 4,
+    FamORAssem = 5,
+    Public = 6,
+    Static = 16,
+    InitOnly = 32,
+    Literal = 64,
+    NotSerialized = 128,
+    SpecialName = 512,
+    PinvokeImpl = 8192,
+    RTSpecialName = 1024,
+    HasFieldMarshal = 4096,
+    HasDefault = 32768,
+    HasFieldRVA = 256,
+    ReservedMask = 38144,
+};
+
+enum class System_Reflection_GenericParameterAttributes : int32_t {
+    None = 0,
+    VarianceMask = 3,
+    Covariant = 1,
+    Contravariant = 2,
+    SpecialConstraintMask = 28,
+    ReferenceTypeConstraint = 4,
+    NotNullableValueTypeConstraint = 8,
+    DefaultConstructorConstraint = 16,
+};
+
+enum class System_Reflection_MemberTypes : int32_t {
+    Constructor = 1,
+    Event = 2,
+    Field = 4,
+    Method = 8,
+    Property = 16,
+    TypeInfo = 32,
+    Custom = 64,
+    NestedType = 128,
+    All = 191,
+};
+
+enum class System_Reflection_MethodAttributes : int32_t {
+    MemberAccessMask = 7,
+    PrivateScope = 0,
+    Private = 1,
+    FamANDAssem = 2,
+    Assembly = 3,
+    Family = 4,
+    FamORAssem = 5,
+    Public = 6,
+    Static = 16,
+    Final = 32,
+    Virtual = 64,
+    HideBySig = 128,
+    CheckAccessOnOverride = 512,
+    VtableLayoutMask = 256,
+    ReuseSlot = 0,
+    NewSlot = 256,
+    Abstract = 1024,
+    SpecialName = 2048,
+    PinvokeImpl = 8192,
+    UnmanagedExport = 8,
+    RTSpecialName = 4096,
+    HasSecurity = 16384,
+    RequireSecObject = 32768,
+    ReservedMask = 53248,
+};
+
+enum class System_Reflection_MethodImplAttributes : int32_t {
+    CodeTypeMask = 3,
+    IL = 0,
+    Native = 1,
+    OPTIL = 2,
+    Runtime = 3,
+    ManagedMask = 4,
+    Unmanaged = 4,
+    Managed = 0,
+    ForwardRef = 16,
+    PreserveSig = 128,
+    InternalCall = 4096,
+    Synchronized = 32,
+    NoInlining = 8,
+    AggressiveInlining = 256,
+    NoOptimization = 64,
+    MaxMethodImplVal = 65535,
+    SecurityMitigations = 1024,
+};
+
+enum class System_Reflection_PInfo : int32_t {
+    Attributes = 1,
+    GetMethod = 2,
+    SetMethod = 4,
+    ReflectedType = 8,
+    DeclaringType = 16,
+    Name = 32,
+};
+
+enum class System_Reflection_PInvokeAttributes : int32_t {
+    NoMangle = 1,
+    CharSetMask = 6,
+    CharSetNotSpec = 0,
+    CharSetAnsi = 2,
+    CharSetUnicode = 4,
+    CharSetAuto = 6,
+    BestFitUseAssem = 0,
+    BestFitEnabled = 16,
+    BestFitDisabled = 32,
+    BestFitMask = 48,
+    ThrowOnUnmappableCharUseAssem = 0,
+    ThrowOnUnmappableCharEnabled = 4096,
+    ThrowOnUnmappableCharDisabled = 8192,
+    ThrowOnUnmappableCharMask = 12288,
+    SupportsLastError = 64,
+    CallConvMask = 1792,
+    CallConvWinapi = 256,
+    CallConvCdecl = 512,
+    CallConvStdcall = 768,
+    CallConvThiscall = 1024,
+    CallConvFastcall = 1280,
+    MaxValue = 65535,
+};
+
+enum class System_Reflection_ParameterAttributes : int32_t {
+    None = 0,
+    In = 1,
+    Out = 2,
+    Lcid = 4,
+    Retval = 8,
+    Optional = 16,
+    HasDefault = 4096,
+    HasFieldMarshal = 8192,
+    Reserved3 = 16384,
+    Reserved4 = 32768,
+    ReservedMask = 61440,
+};
+
+enum class System_Reflection_ProcessorArchitecture : int32_t {
+    None = 0,
+    MSIL = 1,
+    X86 = 2,
+    IA64 = 3,
+    Amd64 = 4,
+    Arm = 5,
+};
+
+enum class System_Reflection_PropertyAttributes : int32_t {
+    None = 0,
+    SpecialName = 512,
+    RTSpecialName = 1024,
+    HasDefault = 4096,
+    Reserved2 = 8192,
+    Reserved3 = 16384,
+    Reserved4 = 32768,
+    ReservedMask = 62464,
+};
+
+enum class System_Reflection_ResourceLocation : int32_t {
+    ContainedInAnotherAssembly = 2,
+    ContainedInManifestFile = 4,
+    Embedded = 1,
+};
+
+enum class System_Reflection_TypeAttributes : int32_t {
+    VisibilityMask = 7,
+    NotPublic = 0,
+    Public = 1,
+    NestedPublic = 2,
+    NestedPrivate = 3,
+    NestedFamily = 4,
+    NestedAssembly = 5,
+    NestedFamANDAssem = 6,
+    NestedFamORAssem = 7,
+    LayoutMask = 24,
+    AutoLayout = 0,
+    SequentialLayout = 8,
+    ExplicitLayout = 16,
+    ClassSemanticsMask = 32,
+    Class = 0,
+    Interface = 32,
+    Abstract = 128,
+    Sealed = 256,
+    SpecialName = 1024,
+    Import = 4096,
+    Serializable = 8192,
+    WindowsRuntime = 16384,
+    StringFormatMask = 196608,
+    AnsiClass = 0,
+    UnicodeClass = 65536,
+    AutoClass = 131072,
+    CustomFormatClass = 196608,
+    CustomFormatMask = 12582912,
+    BeforeFieldInit = 1048576,
+    RTSpecialName = 2048,
+    HasSecurity = 262144,
+    ReservedMask = 264192,
+};
+
+enum class System_Globalization_CalendarId : int32_t {
+    UNINITIALIZED_VALUE = 0,
+    GREGORIAN = 1,
+    GREGORIAN_US = 2,
+    JAPAN = 3,
+    TAIWAN = 4,
+    KOREA = 5,
+    HIJRI = 6,
+    THAI = 7,
+    HEBREW = 8,
+    GREGORIAN_ME_FRENCH = 9,
+    GREGORIAN_ARABIC = 10,
+    GREGORIAN_XLIT_ENGLISH = 11,
+    GREGORIAN_XLIT_FRENCH = 12,
+    JULIAN = 13,
+    JAPANESELUNISOLAR = 14,
+    CHINESELUNISOLAR = 15,
+    SAKA = 16,
+    LUNAR_ETO_CHN = 17,
+    LUNAR_ETO_KOR = 18,
+    LUNAR_ETO_ROKUYOU = 19,
+    KOREANLUNISOLAR = 20,
+    TAIWANLUNISOLAR = 21,
+    PERSIAN = 22,
+    UMALQURA = 23,
+    LAST_CALENDAR = 23,
+};
+
+enum class System_Globalization_CompareOptions : int32_t {
+    None = 0,
+    IgnoreCase = 1,
+    IgnoreNonSpace = 2,
+    IgnoreSymbols = 4,
+    IgnoreKanaType = 8,
+    IgnoreWidth = 16,
+    OrdinalIgnoreCase = 268435456,
+    StringSort = 536870912,
+    Ordinal = 1073741824,
+};
+
+enum class System_Globalization_CultureTypes : int32_t {
+    NeutralCultures = 1,
+    SpecificCultures = 2,
+    InstalledWin32Cultures = 4,
+    AllCultures = 7,
+    UserCustomCulture = 8,
+    ReplacementCultures = 16,
+    WindowsOnlyCultures = 32,
+    FrameworkCultures = 64,
+};
+
+enum class System_Globalization_DateTimeFormatFlags : int32_t {
+    None = 0,
+    UseGenitiveMonth = 1,
+    UseLeapYearMonth = 2,
+    UseSpacesInMonthNames = 4,
+    UseHebrewRule = 8,
+    UseSpacesInDayNames = 16,
+    UseDigitPrefixInTokens = 32,
+    NotInitialized = -1,
+};
+
+enum class System_Globalization_DateTimeStyles : int32_t {
+    None = 0,
+    AllowLeadingWhite = 1,
+    AllowTrailingWhite = 2,
+    AllowInnerWhite = 4,
+    AllowWhiteSpaces = 7,
+    NoCurrentDateDefault = 8,
+    AdjustToUniversal = 16,
+    AssumeLocal = 32,
+    AssumeUniversal = 64,
+    RoundtripKind = 128,
+};
+
+enum class System_Globalization_FORMATFLAGS : int32_t {
+    None = 0,
+    UseGenitiveMonth = 1,
+    UseLeapYearMonth = 2,
+    UseSpacesInMonthNames = 4,
+    UseHebrewParsing = 8,
+    UseSpacesInDayNames = 16,
+    UseDigitPrefixInTokens = 32,
+};
+
+enum class System_Globalization_GregorianCalendarTypes : int32_t {
+    Localized = 1,
+    USEnglish = 2,
+    MiddleEastFrench = 9,
+    Arabic = 10,
+    TransliteratedEnglish = 11,
+    TransliteratedFrench = 12,
+};
+
+enum class System_Globalization_HebrewNumberParsingState : int32_t {
+    InvalidHebrewNumber = 0,
+    NotHebrewDigit = 1,
+    FoundEndOfHebrewNumber = 2,
+    ContinueParsing = 3,
+};
+
+enum class System_Globalization_MonthNameStyles : int32_t {
+    Regular = 0,
+    Genitive = 1,
+    LeapYear = 2,
+};
+
+enum class System_Globalization_NumberStyles : int32_t {
+    None = 0,
+    AllowLeadingWhite = 1,
+    AllowTrailingWhite = 2,
+    AllowLeadingSign = 4,
+    AllowTrailingSign = 8,
+    AllowParentheses = 16,
+    AllowDecimalPoint = 32,
+    AllowThousands = 64,
+    AllowExponent = 128,
+    AllowCurrencySymbol = 256,
+    AllowHexSpecifier = 512,
+    Integer = 7,
+    HexNumber = 515,
+    Number = 111,
+    Float = 167,
+    Currency = 383,
+    Any = 511,
+};
+
+enum class System_Globalization_UnicodeCategory : int32_t {
+    UppercaseLetter = 0,
+    LowercaseLetter = 1,
+    TitlecaseLetter = 2,
+    ModifierLetter = 3,
+    OtherLetter = 4,
+    NonSpacingMark = 5,
+    SpacingCombiningMark = 6,
+    EnclosingMark = 7,
+    DecimalDigitNumber = 8,
+    LetterNumber = 9,
+    OtherNumber = 10,
+    SpaceSeparator = 11,
+    LineSeparator = 12,
+    ParagraphSeparator = 13,
+    Control = 14,
+    Format = 15,
+    Surrogate = 16,
+    PrivateUse = 17,
+    ConnectorPunctuation = 18,
+    DashPunctuation = 19,
+    OpenPunctuation = 20,
+    ClosePunctuation = 21,
+    InitialQuotePunctuation = 22,
+    FinalQuotePunctuation = 23,
+    OtherPunctuation = 24,
+    MathSymbol = 25,
+    CurrencySymbol = 26,
+    ModifierSymbol = 27,
+    OtherSymbol = 28,
+    OtherNotAssigned = 29,
+};
+
+enum class System_Diagnostics_DebuggerBrowsableState : int32_t {
+    Never = 0,
+    Collapsed = 2,
+    RootHidden = 3,
+};
+
+enum class System_Diagnostics_TraceLevel : int32_t {
+    Off = 0,
+    Error = 1,
+    Warning = 2,
+    Info = 3,
+    Verbose = 4,
+};
+
+enum class System_Diagnostics_Tracing_EventKeywords : int64_t {
+    None = 0,
+    All = -1,
+    MicrosoftTelemetry = 562949953421312,
+    WdiContext = 562949953421312,
+    WdiDiagnostic = 1125899906842624,
+    Sqm = 2251799813685248,
+    AuditFailure = 4503599627370496,
+    AuditSuccess = 9007199254740992,
+    CorrelationHint = 4503599627370496,
+    EventLogClassic = 36028797018963968,
+};
+
+enum class System_Diagnostics_Tracing_EventLevel : int32_t {
+    LogAlways = 0,
+    Critical = 1,
+    Error = 2,
+    Warning = 3,
+    Informational = 4,
+    Verbose = 5,
+};
+
+enum class System_Diagnostics_Tracing_EventOpcode : int32_t {
+    Info = 0,
+    Start = 1,
+    Stop = 2,
+    DataCollectionStart = 3,
+    DataCollectionStop = 4,
+    Extension = 5,
+    Reply = 6,
+    Resume = 7,
+    Suspend = 8,
+    Send = 9,
+    Receive = 240,
+};
+
+enum class System_Diagnostics_Tracing_EventTask : int32_t {
+    None = 0,
+};
+
+enum class System_Configuration_ConfigurationSaveMode : int32_t {
+    Full = 2,
+    Minimal = 1,
+    Modified = 0,
+};
+
+enum class System_Configuration_Assemblies_AssemblyHashAlgorithm : int32_t {
+    None = 0,
+    MD5 = 32771,
+    SHA1 = 32772,
+    SHA256 = 32780,
+    SHA384 = 32781,
+    SHA512 = 32782,
+};
+
+enum class System_Configuration_Assemblies_AssemblyVersionCompatibility : int32_t {
+    SameMachine = 1,
+    SameProcess = 2,
+    SameDomain = 3,
+};
+
+enum class System_Collections_Generic_InsertionBehavior : int32_t {
+    None = 0,
+    OverwriteExisting = 1,
+    ThrowOnExisting = 2,
+};
+
+enum class System_Collections_Generic_NodeColor : int32_t {
+    Black = 0,
+    Red = 1,
+};
+
+enum class System_Collections_Generic_TreeRotation : int32_t {
+    Left = 0,
+    LeftRight = 1,
+    Right = 2,
+    RightLeft = 3,
+};
+
+enum class System_Collections_Specialized_NotifyCollectionChangedAction : int32_t {
+    Add = 0,
+    Remove = 1,
+    Replace = 2,
+    Move = 3,
+    Reset = 4,
+};
+
+enum class System_IO_FileAccess : int32_t {
+    Read = 1,
+    Write = 2,
+    ReadWrite = 3,
+};
+
+enum class System_IO_FileAttributes : int32_t {
+    ReadOnly = 1,
+    Hidden = 2,
+    System = 4,
+    Directory = 16,
+    Archive = 32,
+    Device = 64,
+    Normal = 128,
+    Temporary = 256,
+    SparseFile = 512,
+    ReparsePoint = 1024,
+    Compressed = 2048,
+    Offline = 4096,
+    NotContentIndexed = 8192,
+    Encrypted = 16384,
+    IntegrityStream = 32768,
+    NoScrubData = 131072,
+};
+
+enum class System_IO_FileMode : int32_t {
+    CreateNew = 1,
+    Create = 2,
+    Open = 3,
+    OpenOrCreate = 4,
+    Truncate = 5,
+    Append = 6,
+};
+
+enum class System_IO_FileOptions : int32_t {
+    None = 0,
+    WriteThrough = -2147483648,
+    Asynchronous = 1073741824,
+    RandomAccess = 268435456,
+    DeleteOnClose = 67108864,
+    SequentialScan = 134217728,
+    Encrypted = 16384,
+};
+
+enum class System_IO_FileShare : int32_t {
+    None = 0,
+    Read = 1,
+    Write = 2,
+    ReadWrite = 3,
+    Delete = 4,
+    Inheritable = 16,
+};
+
+enum class System_IO_MatchCasing : int32_t {
+    PlatformDefault = 0,
+    CaseSensitive = 1,
+    CaseInsensitive = 2,
+};
+
+enum class System_IO_MatchType : int32_t {
+    Simple = 0,
+    Win32 = 1,
+};
+
+enum class System_IO_MonoFileType : int32_t {
+    Unknown = 0,
+    Disk = 1,
+    Char = 2,
+    Pipe = 3,
+    Remote = 32768,
+};
+
+enum class System_IO_MonoIOError : int32_t {
+    ERROR_SUCCESS = 0,
+    ERROR_FILE_NOT_FOUND = 2,
+    ERROR_PATH_NOT_FOUND = 3,
+    ERROR_TOO_MANY_OPEN_FILES = 4,
+    ERROR_ACCESS_DENIED = 5,
+    ERROR_INVALID_HANDLE = 6,
+    ERROR_INVALID_DRIVE = 15,
+    ERROR_NOT_SAME_DEVICE = 17,
+    ERROR_NO_MORE_FILES = 18,
+    ERROR_NOT_READY = 21,
+    ERROR_WRITE_FAULT = 29,
+    ERROR_READ_FAULT = 30,
+    ERROR_GEN_FAILURE = 31,
+    ERROR_SHARING_VIOLATION = 32,
+    ERROR_LOCK_VIOLATION = 33,
+    ERROR_HANDLE_DISK_FULL = 39,
+    ERROR_NOT_SUPPORTED = 50,
+    ERROR_FILE_EXISTS = 80,
+    ERROR_CANNOT_MAKE = 82,
+    ERROR_INVALID_PARAMETER = 87,
+    ERROR_BROKEN_PIPE = 109,
+    ERROR_INVALID_NAME = 123,
+    ERROR_DIR_NOT_EMPTY = 145,
+    ERROR_ALREADY_EXISTS = 183,
+    ERROR_FILENAME_EXCED_RANGE = 206,
+    ERROR_DIRECTORY = 267,
+    ERROR_ENCRYPTION_FAILED = 6000,
+};
+
+enum class System_IO_SearchOption : int32_t {
+    TopDirectoryOnly = 0,
+    AllDirectories = 1,
+};
+
+enum class System_IO_SearchTarget : int32_t {
+    Files = 1,
+    Directories = 2,
+    Both = 3,
+};
+
+enum class System_IO_SeekOrigin : int32_t {
+    Begin = 0,
+    Current = 1,
+    End = 2,
+};
+
+enum class System_IO_Compression_BlockType : int32_t {
+    Uncompressed = 0,
+    Static = 1,
+    Dynamic = 2,
+};
+
+enum class System_IO_Compression_CompressionLevel : int32_t {
+    Optimal = 0,
+    Fastest = 1,
+    NoCompression = 2,
+};
+
+enum class System_IO_Compression_CompressionMode : int32_t {
+    Decompress = 0,
+    Compress = 1,
+};
+
+enum class System_IO_Compression_InflaterState : int32_t {
+    ReadingHeader = 0,
+    ReadingBFinal = 2,
+    ReadingBType = 3,
+    ReadingNumLitCodes = 4,
+    ReadingNumDistCodes = 5,
+    ReadingNumCodeLengthCodes = 6,
+    ReadingCodeLengthCodes = 7,
+    ReadingTreeCodesBefore = 8,
+    ReadingTreeCodesAfter = 9,
+    DecodeTop = 10,
+    HaveInitialLength = 11,
+    HaveFullLength = 12,
+    HaveDistCode = 13,
+    UncompressedAligning = 15,
+    UncompressedByte1 = 16,
+    UncompressedByte2 = 17,
+    UncompressedByte3 = 18,
+    UncompressedByte4 = 19,
+    DecodingUncompressed = 20,
+    StartReadingFooter = 21,
+    ReadingFooter = 22,
+    VerifyingFooter = 23,
+    Done = 24,
+};
+
+enum class System_IO_Compression_MatchState : int32_t {
+    HasSymbol = 1,
+    HasMatch = 2,
+    HasSymbolAndMatch = 3,
+};
+
+enum class System_IO_Compression_ZipArchiveMode : int32_t {
+    Read = 0,
+    Create = 1,
+    Update = 2,
+};
+
+enum class System_IO_Compression_ZipVersionMadeByPlatform : int32_t {
+    Windows = 0,
+    Unix = 3,
+};
+
+enum class System_IO_Compression_ZipVersionNeededValues : int32_t {
+    Default = 10,
+    ExplicitDirectory = 20,
+    Deflate = 20,
+    Deflate64 = 21,
+    Zip64 = 45,
+};
+
+enum class System_ComponentModel_BindableSupport : int32_t {
+    No = 0,
+    Yes = 1,
+    Default = 2,
+};
+
+enum class System_ComponentModel_BindingDirection : int32_t {
+    OneWay = 0,
+    TwoWay = 1,
+};
+
+enum class System_ComponentModel_CollectionChangeAction : int32_t {
+    Add = 1,
+    Remove = 2,
+    Refresh = 3,
+};
+
+enum class System_ComponentModel_DataObjectMethodType : int32_t {
+    Fill = 0,
+    Select = 1,
+    Update = 2,
+    Insert = 3,
+    Delete = 4,
+};
+
+enum class System_ComponentModel_DesignerSerializationVisibility : int32_t {
+    Hidden = 0,
+    Visible = 1,
+    Content = 2,
+};
+
+enum class System_ComponentModel_EditorBrowsableState : int32_t {
+    Always = 0,
+    Never = 1,
+    Advanced = 2,
+};
+
+enum class System_ComponentModel_InheritanceLevel : int32_t {
+    Inherited = 1,
+    InheritedReadOnly = 2,
+    NotInherited = 3,
+};
+
+enum class System_ComponentModel_LicenseUsageMode : int32_t {
+    Runtime = 0,
+    Designtime = 1,
+};
+
+enum class System_ComponentModel_ListChangedType : int32_t {
+    Reset = 0,
+    ItemAdded = 1,
+    ItemDeleted = 2,
+    ItemMoved = 3,
+    ItemChanged = 4,
+    PropertyDescriptorAdded = 5,
+    PropertyDescriptorDeleted = 6,
+    PropertyDescriptorChanged = 7,
+};
+
+enum class System_ComponentModel_ListSortDirection : int32_t {
+    Ascending = 0,
+    Descending = 1,
+};
+
+enum class System_ComponentModel_MaskedTextResultHint : int32_t {
+    Unknown = 0,
+    CharacterEscaped = 1,
+    NoEffect = 2,
+    SideEffect = 3,
+    Success = 4,
+    AsciiCharacterExpected = -1,
+    AlphanumericCharacterExpected = -2,
+    DigitExpected = -3,
+    LetterExpected = -4,
+    SignedDigitExpected = -5,
+    InvalidInput = -51,
+    PromptCharNotAllowed = -52,
+    UnavailableEditPosition = -53,
+    NonEditPosition = -54,
+    PositionOutOfRange = -55,
+};
+
+enum class System_ComponentModel_PropertyTabScope : int32_t {
+    Static = 0,
+    Global = 1,
+    Document = 2,
+    Component = 3,
+};
+
+enum class System_ComponentModel_RefreshProperties : int32_t {
+    None = 0,
+    All = 1,
+    Repaint = 2,
+};
+
+enum class System_ComponentModel_ToolboxItemFilterType : int32_t {
+    Allow = 0,
+    Custom = 1,
+    Prevent = 2,
+    Require = 3,
+};
+
+enum class System_Net_AuthenticationSchemes : int32_t {
+    None = 0,
+    Digest = 1,
+    Negotiate = 2,
+    Ntlm = 4,
+    Basic = 8,
+    Anonymous = 32768,
+    IntegratedWindowsAuthentication = 6,
+};
+
+enum class System_Net_CloseExState : int32_t {
+    Normal = 0,
+    Abort = 1,
+    Silent = 2,
+};
+
+enum class System_Net_CookieToken : int32_t {
+    Nothing = 0,
+    NameValuePair = 1,
+    Attribute = 2,
+    EndToken = 3,
+    EndCookie = 4,
+    End = 5,
+    Equals = 6,
+    Comment = 7,
+    CommentUrl = 8,
+    CookieName = 9,
+    Discard = 10,
+    Domain = 11,
+    Expires = 12,
+    MaxAge = 13,
+    Path = 14,
+    Port = 15,
+    Secure = 16,
+    HttpOnly = 17,
+    Unknown = 18,
+    Version = 19,
+};
+
+enum class System_Net_CookieVariant : int32_t {
+    Unknown = 0,
+    Plain = 1,
+    Rfc2109 = 2,
+    Rfc2965 = 3,
+    Default = 2,
+};
+
+enum class System_Net_DecompressionMethods : int32_t {
+    None = 0,
+    GZip = 1,
+    Deflate = 2,
+};
+
+enum class System_Net_FtpLoginState : int32_t {
+    NotLoggedIn = 0,
+    LoggedIn = 1,
+    LoggedInButNeedsRelogin = 2,
+    ReloginFailed = 3,
+};
+
+enum class System_Net_FtpMethodFlags : int32_t {
+    None = 0,
+    IsDownload = 1,
+    IsUpload = 2,
+    TakesParameter = 4,
+    MayTakeParameter = 8,
+    DoesNotTakeParameter = 16,
+    ParameterIsDirectory = 32,
+    ShouldParseForResponseUri = 64,
+    HasHttpCommand = 128,
+    MustChangeWorkingDirectoryToPath = 256,
+};
+
+enum class System_Net_FtpOperation : int32_t {
+    DownloadFile = 0,
+    ListDirectory = 1,
+    ListDirectoryDetails = 2,
+    UploadFile = 3,
+    UploadFileUnique = 4,
+    AppendFile = 5,
+    DeleteFile = 6,
+    GetDateTimestamp = 7,
+    GetFileSize = 8,
+    Rename = 9,
+    MakeDirectory = 10,
+    RemoveDirectory = 11,
+    PrintWorkingDirectory = 12,
+    Other = 13,
+};
+
+enum class System_Net_FtpStatusCode : int32_t {
+    Undefined = 0,
+    RestartMarker = 110,
+    ServiceTemporarilyNotAvailable = 120,
+    DataAlreadyOpen = 125,
+    OpeningData = 150,
+    CommandOK = 200,
+    CommandExtraneous = 202,
+    DirectoryStatus = 212,
+    FileStatus = 213,
+    SystemType = 215,
+    SendUserCommand = 220,
+    ClosingControl = 221,
+    ClosingData = 226,
+    EnteringPassive = 227,
+    LoggedInProceed = 230,
+    ServerWantsSecureSession = 234,
+    FileActionOK = 250,
+    PathnameCreated = 257,
+    SendPasswordCommand = 331,
+    NeedLoginAccount = 332,
+    FileCommandPending = 350,
+    ServiceNotAvailable = 421,
+    CantOpenData = 425,
+    ConnectionClosed = 426,
+    ActionNotTakenFileUnavailableOrBusy = 450,
+    ActionAbortedLocalProcessingError = 451,
+    ActionNotTakenInsufficientSpace = 452,
+    CommandSyntaxError = 500,
+    ArgumentSyntaxError = 501,
+    CommandNotImplemented = 502,
+    BadCommandSequence = 503,
+    NotLoggedIn = 530,
+    AccountNeeded = 532,
+    ActionNotTakenFileUnavailable = 550,
+    ActionAbortedUnknownPageType = 551,
+    FileActionAborted = 552,
+    ActionNotTakenFilenameNotAllowed = 553,
+};
+
+enum class System_Net_HttpRequestHeader : int32_t {
+    CacheControl = 0,
+    Connection = 1,
+    Date = 2,
+    KeepAlive = 3,
+    Pragma = 4,
+    Trailer = 5,
+    TransferEncoding = 6,
+    Upgrade = 7,
+    Via = 8,
+    Warning = 9,
+    Allow = 10,
+    ContentLength = 11,
+    ContentType = 12,
+    ContentEncoding = 13,
+    ContentLanguage = 14,
+    ContentLocation = 15,
+    ContentMd5 = 16,
+    ContentRange = 17,
+    Expires = 18,
+    LastModified = 19,
+    Accept = 20,
+    AcceptCharset = 21,
+    AcceptEncoding = 22,
+    AcceptLanguage = 23,
+    Authorization = 24,
+    Cookie = 25,
+    Expect = 26,
+    From = 27,
+    Host = 28,
+    IfMatch = 29,
+    IfModifiedSince = 30,
+    IfNoneMatch = 31,
+    IfRange = 32,
+    IfUnmodifiedSince = 33,
+    MaxForwards = 34,
+    ProxyAuthorization = 35,
+    Referer = 36,
+    Range = 37,
+    Te = 38,
+    Translate = 39,
+    UserAgent = 40,
+};
+
+enum class System_Net_HttpStatusCode : int32_t {
+    Continue = 100,
+    SwitchingProtocols = 101,
+    Processing = 102,
+    EarlyHints = 103,
+    OK = 200,
+    Created = 201,
+    Accepted = 202,
+    NonAuthoritativeInformation = 203,
+    NoContent = 204,
+    ResetContent = 205,
+    PartialContent = 206,
+    MultiStatus = 207,
+    AlreadyReported = 208,
+    IMUsed = 226,
+    MultipleChoices = 300,
+    Ambiguous = 300,
+    MovedPermanently = 301,
+    Moved = 301,
+    Found = 302,
+    Redirect = 302,
+    SeeOther = 303,
+    RedirectMethod = 303,
+    NotModified = 304,
+    UseProxy = 305,
+    Unused = 306,
+    TemporaryRedirect = 307,
+    RedirectKeepVerb = 307,
+    PermanentRedirect = 308,
+    BadRequest = 400,
+    Unauthorized = 401,
+    PaymentRequired = 402,
+    Forbidden = 403,
+    NotFound = 404,
+    MethodNotAllowed = 405,
+    NotAcceptable = 406,
+    ProxyAuthenticationRequired = 407,
+    RequestTimeout = 408,
+    Conflict = 409,
+    Gone = 410,
+    LengthRequired = 411,
+    PreconditionFailed = 412,
+    RequestEntityTooLarge = 413,
+    RequestUriTooLong = 414,
+    UnsupportedMediaType = 415,
+    RequestedRangeNotSatisfiable = 416,
+    ExpectationFailed = 417,
+    MisdirectedRequest = 421,
+    UnprocessableEntity = 422,
+    Locked = 423,
+    FailedDependency = 424,
+    UpgradeRequired = 426,
+    PreconditionRequired = 428,
+    TooManyRequests = 429,
+    RequestHeaderFieldsTooLarge = 431,
+    UnavailableForLegalReasons = 451,
+    InternalServerError = 500,
+    NotImplemented = 501,
+    BadGateway = 502,
+    ServiceUnavailable = 503,
+    GatewayTimeout = 504,
+    HttpVersionNotSupported = 505,
+    VariantAlsoNegotiates = 506,
+    InsufficientStorage = 507,
+    LoopDetected = 508,
+    NotExtended = 510,
+    NetworkAuthenticationRequired = 511,
+};
+
+enum class System_Net_ReadState : int32_t {
+    None = 0,
+    Status = 1,
+    Headers = 2,
+    Content = 3,
+    Aborted = 4,
+};
+
+enum class System_Net_SecurityProtocolType : int32_t {
+    SystemDefault = 0,
+    Ssl3 = 48,
+    Tls = 192,
+    Tls11 = 768,
+    Tls12 = 3072,
+    Tls13 = 12288,
+};
+
+enum class System_Net_TriState : int32_t {
+    Unspecified = -1,
+    False = 0,
+    True = 1,
+};
+
+enum class System_Net_WebExceptionInternalStatus : int32_t {
+    RequestFatal = 0,
+    ServicePointFatal = 1,
+    Recoverable = 2,
+    Isolated = 3,
+};
+
+enum class System_Net_WebExceptionStatus : int32_t {
+    Success = 0,
+    NameResolutionFailure = 1,
+    ConnectFailure = 2,
+    ReceiveFailure = 3,
+    SendFailure = 4,
+    PipelineFailure = 5,
+    RequestCanceled = 6,
+    ProtocolError = 7,
+    ConnectionClosed = 8,
+    TrustFailure = 9,
+    SecureChannelFailure = 10,
+    ServerProtocolViolation = 11,
+    KeepAliveFailure = 12,
+    Pending = 13,
+    Timeout = 14,
+    ProxyNameResolutionFailure = 15,
+    UnknownError = 16,
+    MessageLengthLimitExceeded = 17,
+    CacheEntryNotFound = 18,
+    RequestProhibitedByCachePolicy = 19,
+    RequestProhibitedByProxy = 20,
+};
+
+enum class System_Net_WebHeaderCollectionType : int32_t {
+    Unknown = 0,
+    WebRequest = 1,
+    WebResponse = 2,
+    HttpWebRequest = 3,
+    HttpWebResponse = 4,
+    HttpListenerRequest = 5,
+    HttpListenerResponse = 6,
+    FtpWebRequest = 7,
+    FtpWebResponse = 8,
+    FileWebRequest = 9,
+    FileWebResponse = 10,
+};
+
+enum class System_Net_NetworkInformation_NetBiosNodeType : int32_t {
+    Unknown = 0,
+    Broadcast = 1,
+    Peer2Peer = 2,
+    Mixed = 4,
+    Hybrid = 8,
+};
+
+enum class System_Net_NetworkInformation_NetworkInterfaceComponent : int32_t {
+    IPv4 = 0,
+    IPv6 = 1,
+};
+
+enum class System_Net_Configuration_UnicodeDecodingConformance : int32_t {
+    Auto = 0,
+    Strict = 1,
+    Compat = 2,
+    Loose = 3,
+};
+
+enum class System_Net_Configuration_UnicodeEncodingConformance : int32_t {
+    Auto = 0,
+    Strict = 1,
+    Compat = 2,
+};
+
+enum class System_Net_Cache_HttpRequestCacheLevel : int32_t {
+    Default = 0,
+    BypassCache = 1,
+    CacheOnly = 2,
+    CacheIfAvailable = 3,
+    Revalidate = 4,
+    Reload = 5,
+    NoCacheNoStore = 6,
+    CacheOrNextCacheOnly = 7,
+    Refresh = 8,
+};
+
+enum class System_Net_Cache_RequestCacheLevel : int32_t {
+    Default = 0,
+    BypassCache = 1,
+    CacheOnly = 2,
+    CacheIfAvailable = 3,
+    Revalidate = 4,
+    Reload = 5,
+    NoCacheNoStore = 6,
+};
+
+enum class System_Net_Sockets_AddressFamily : int32_t {
+    Unknown = -1,
+    Unspecified = 0,
+    Unix = 1,
+    InterNetwork = 2,
+    ImpLink = 3,
+    Pup = 4,
+    Chaos = 5,
+    NS = 6,
+    Ipx = 6,
+    Iso = 7,
+    Osi = 7,
+    Ecma = 8,
+    DataKit = 9,
+    Ccitt = 10,
+    Sna = 11,
+    DecNet = 12,
+    DataLink = 13,
+    Lat = 14,
+    HyperChannel = 15,
+    AppleTalk = 16,
+    NetBios = 17,
+    VoiceView = 18,
+    FireFox = 19,
+    Banyan = 21,
+    Atm = 22,
+    InterNetworkV6 = 23,
+    Cluster = 24,
+    Ieee12844 = 25,
+    Irda = 26,
+    NetworkDesigners = 28,
+    Max = 29,
+};
+
+enum class System_Net_Sockets_IOControlCode : uint32_t {
+    AsyncIO = 2147772029,
+    NonBlockingIO = 2147772030,
+    DataToRead = 1074030207,
+    OobDataRead = 1074033415,
+    AssociateHandle = 2281701377,
+    EnableCircularQueuing = 671088642,
+    Flush = 671088644,
+    GetBroadcastAddress = 1207959557,
+    GetExtensionFunctionPointer = 3355443206,
+    GetQos = 3355443207,
+    GetGroupQos = 3355443208,
+    MultipointLoopback = 2281701385,
+    MulticastScope = 2281701386,
+    SetQos = 2281701387,
+    SetGroupQos = 2281701388,
+    TranslateHandle = 3355443213,
+    RoutingInterfaceQuery = 3355443220,
+    RoutingInterfaceChange = 2281701397,
+    AddressListQuery = 1207959574,
+    AddressListChange = 671088663,
+    QueryTargetPnpHandle = 1207959576,
+    NamespaceChange = 2281701401,
+    AddressListSort = 3355443225,
+    ReceiveAll = 2550136833,
+    ReceiveAllMulticast = 2550136834,
+    ReceiveAllIgmpMulticast = 2550136835,
+    KeepAliveValues = 2550136836,
+    AbsorbRouterAlert = 2550136837,
+    UnicastInterface = 2550136838,
+    LimitBroadcasts = 2550136839,
+    BindToInterface = 2550136840,
+    MulticastInterface = 2550136841,
+    AddMulticastGroupOnInterface = 2550136842,
+    DeleteMulticastGroupFromInterface = 2550136843,
+};
+
+enum class System_Net_Sockets_IPProtectionLevel : int32_t {
+    Unspecified = -1,
+    Unrestricted = 10,
+    EdgeRestricted = 20,
+    Restricted = 30,
+};
+
+enum class System_Net_Sockets_ProtocolType : int32_t {
+    IP = 0,
+    IPv6HopByHopOptions = 0,
+    Icmp = 1,
+    Igmp = 2,
+    Ggp = 3,
+    IPv4 = 4,
+    Tcp = 6,
+    Pup = 12,
+    Udp = 17,
+    Idp = 22,
+    IPv6 = 41,
+    IPv6RoutingHeader = 43,
+    IPv6FragmentHeader = 44,
+    IPSecEncapsulatingSecurityPayload = 50,
+    IPSecAuthenticationHeader = 51,
+    IcmpV6 = 58,
+    IPv6NoNextHeader = 59,
+    IPv6DestinationOptions = 60,
+    ND = 77,
+    Raw = 255,
+    Unspecified = 0,
+    Ipx = 1000,
+    Spx = 1256,
+    SpxII = 1257,
+    Unknown = -1,
+};
+
+enum class System_Net_Sockets_SelectMode : int32_t {
+    SelectRead = 0,
+    SelectWrite = 1,
+    SelectError = 2,
+};
+
+enum class System_Net_Sockets_SocketAsyncOperation : int32_t {
+    None = 0,
+    Accept = 1,
+    Connect = 2,
+    Disconnect = 3,
+    Receive = 4,
+    ReceiveFrom = 5,
+    ReceiveMessageFrom = 6,
+    Send = 7,
+    SendPackets = 8,
+    SendTo = 9,
+};
+
+enum class System_Net_Sockets_SocketError : int32_t {
+    Success = 0,
+    SocketError = -1,
+    Interrupted = 10004,
+    AccessDenied = 10013,
+    Fault = 10014,
+    InvalidArgument = 10022,
+    TooManyOpenSockets = 10024,
+    WouldBlock = 10035,
+    InProgress = 10036,
+    AlreadyInProgress = 10037,
+    NotSocket = 10038,
+    DestinationAddressRequired = 10039,
+    MessageSize = 10040,
+    ProtocolType = 10041,
+    ProtocolOption = 10042,
+    ProtocolNotSupported = 10043,
+    SocketNotSupported = 10044,
+    OperationNotSupported = 10045,
+    ProtocolFamilyNotSupported = 10046,
+    AddressFamilyNotSupported = 10047,
+    AddressAlreadyInUse = 10048,
+    AddressNotAvailable = 10049,
+    NetworkDown = 10050,
+    NetworkUnreachable = 10051,
+    NetworkReset = 10052,
+    ConnectionAborted = 10053,
+    ConnectionReset = 10054,
+    NoBufferSpaceAvailable = 10055,
+    IsConnected = 10056,
+    NotConnected = 10057,
+    Shutdown = 10058,
+    TimedOut = 10060,
+    ConnectionRefused = 10061,
+    HostDown = 10064,
+    HostUnreachable = 10065,
+    ProcessLimit = 10067,
+    SystemNotReady = 10091,
+    VersionNotSupported = 10092,
+    NotInitialized = 10093,
+    Disconnecting = 10101,
+    TypeNotFound = 10109,
+    HostNotFound = 11001,
+    TryAgain = 11002,
+    NoRecovery = 11003,
+    NoData = 11004,
+    IOPending = 997,
+    OperationAborted = 995,
+};
+
+enum class System_Net_Sockets_SocketFlags : int32_t {
+    None = 0,
+    OutOfBand = 1,
+    Peek = 2,
+    DontRoute = 4,
+    MaxIOVectorLength = 16,
+    Truncated = 256,
+    ControlDataTruncated = 512,
+    Broadcast = 1024,
+    Multicast = 2048,
+    Partial = 32768,
+};
+
+enum class System_Net_Sockets_SocketOperation : int32_t {
+    Accept = 0,
+    Connect = 1,
+    Receive = 2,
+    ReceiveFrom = 3,
+    Send = 4,
+    SendTo = 5,
+    RecvJustCallback = 6,
+    SendJustCallback = 7,
+    Disconnect = 8,
+    AcceptReceive = 9,
+    ReceiveGeneric = 10,
+    SendGeneric = 11,
+};
+
+enum class System_Net_Sockets_SocketOptionLevel : int32_t {
+    Socket = 65535,
+    IP = 0,
+    IPv6 = 41,
+    Tcp = 6,
+    Udp = 17,
+};
+
+enum class System_Net_Sockets_SocketOptionName : int32_t {
+    Debug = 1,
+    AcceptConnection = 2,
+    ReuseAddress = 4,
+    KeepAlive = 8,
+    DontRoute = 16,
+    Broadcast = 32,
+    UseLoopback = 64,
+    Linger = 128,
+    OutOfBandInline = 256,
+    DontLinger = -129,
+    ExclusiveAddressUse = -5,
+    SendBuffer = 4097,
+    ReceiveBuffer = 4098,
+    SendLowWater = 4099,
+    ReceiveLowWater = 4100,
+    SendTimeout = 4101,
+    ReceiveTimeout = 4102,
+    Error = 4103,
+    Type = 4104,
+    ReuseUnicastPort = 12295,
+    MaxConnections = 2147483647,
+    IPOptions = 1,
+    HeaderIncluded = 2,
+    TypeOfService = 3,
+    IpTimeToLive = 4,
+    MulticastInterface = 9,
+    MulticastTimeToLive = 10,
+    MulticastLoopback = 11,
+    AddMembership = 12,
+    DropMembership = 13,
+    DontFragment = 14,
+    AddSourceMembership = 15,
+    DropSourceMembership = 16,
+    BlockSource = 17,
+    UnblockSource = 18,
+    PacketInformation = 19,
+    HopLimit = 21,
+    IPProtectionLevel = 23,
+    IPv6Only = 27,
+    NoDelay = 1,
+    BsdUrgent = 2,
+    Expedited = 2,
+    NoChecksum = 1,
+    ChecksumCoverage = 20,
+    UpdateAcceptContext = 28683,
+    UpdateConnectContext = 28688,
+};
+
+enum class System_Net_Sockets_SocketShutdown : int32_t {
+    Receive = 0,
+    Send = 1,
+    Both = 2,
+};
+
+enum class System_Net_Sockets_SocketType : int32_t {
+    Stream = 1,
+    Dgram = 2,
+    Raw = 3,
+    Rdm = 4,
+    Seqpacket = 5,
+    Unknown = -1,
+};
+
+enum class System_Net_Mail_SmtpDeliveryFormat : int32_t {
+    SevenBit = 0,
+    International = 1,
+};
+
+enum class System_Net_Mail_SmtpDeliveryMethod : int32_t {
+    Network = 0,
+    SpecifiedPickupDirectory = 1,
+    PickupDirectoryFromIis = 2,
+};
+
+enum class System_Net_WebSockets_WebSocketCloseStatus : int32_t {
+    NormalClosure = 1000,
+    EndpointUnavailable = 1001,
+    ProtocolError = 1002,
+    InvalidMessageType = 1003,
+    Empty = 1005,
+    InvalidPayloadData = 1007,
+    PolicyViolation = 1008,
+    MessageTooBig = 1009,
+    MandatoryExtension = 1010,
+    InternalServerError = 1011,
+};
+
+enum class System_Net_WebSockets_WebSocketError : int32_t {
+    Success = 0,
+    InvalidMessageType = 1,
+    Faulted = 2,
+    NativeError = 3,
+    NotAWebSocket = 4,
+    UnsupportedVersion = 5,
+    UnsupportedProtocol = 6,
+    HeaderError = 7,
+    ConnectionClosedPrematurely = 8,
+    InvalidState = 9,
+};
+
+enum class System_Net_WebSockets_WebSocketMessageType : int32_t {
+    Text = 0,
+    Binary = 1,
+    Close = 2,
+};
+
+enum class System_Net_WebSockets_WebSocketState : int32_t {
+    None = 0,
+    Connecting = 1,
+    Open = 2,
+    CloseSent = 3,
+    CloseReceived = 4,
+    Closed = 5,
+    Aborted = 6,
+};
+
+enum class System_Net_Security_AuthenticationLevel : int32_t {
+    None = 0,
+    MutualAuthRequested = 1,
+    MutualAuthRequired = 2,
+};
+
+enum class System_Net_Security_EncryptionPolicy : int32_t {
+    RequireEncryption = 0,
+    AllowNoEncryption = 1,
+    NoEncryption = 2,
+};
+
+enum class System_Net_Security_SslPolicyErrors : int32_t {
+    None = 0,
+    RemoteCertificateNotAvailable = 1,
+    RemoteCertificateNameMismatch = 2,
+    RemoteCertificateChainErrors = 4,
+};
+
+enum class System_Net_Http_ClientCertificateOption : int32_t {
+    Manual = 0,
+    Automatic = 1,
+};
+
+enum class System_Net_Http_HttpCompletionOption : int32_t {
+    ResponseContentRead = 0,
+    ResponseHeadersRead = 1,
+};
+
+enum class System_Net_Http_Headers_HttpHeaderKind : int32_t {
+    None = 0,
+    Request = 1,
+    Response = 2,
+    Content = 4,
+};
+
+enum class System_Xml_AttributeProperties : int32_t {
+    DEFAULT = 0,
+    URI = 1,
+    BOOLEAN = 2,
+    NAME = 4,
+};
+
+enum class System_Xml_BinXmlToken : int32_t {
+    Error = 0,
+    NotImpl = -2,
+    EOF_ = -1,
+    XmlDecl = 254,
+    Encoding = 253,
+    DocType = 252,
+    System = 251,
+    Public = 250,
+    Subset = 249,
+    Element = 248,
+    EndElem = 247,
+    Attr = 246,
+    EndAttrs = 245,
+    PI = 244,
+    Comment = 243,
+    CData = 242,
+    EndCData = 241,
+    Name = 240,
+    QName = 239,
+    XmlText = 237,
+    Nest = 236,
+    EndNest = 235,
+    Extn = 234,
+    NmFlush = 233,
+    SQL_BIT = 6,
+    SQL_TINYINT = 7,
+    SQL_SMALLINT = 1,
+    SQL_INT = 2,
+    SQL_BIGINT = 8,
+    SQL_REAL = 3,
+    SQL_FLOAT = 4,
+    SQL_MONEY = 5,
+    SQL_SMALLMONEY = 20,
+    SQL_DATETIME = 18,
+    SQL_SMALLDATETIME = 19,
+    SQL_DECIMAL = 10,
+    SQL_NUMERIC = 11,
+    SQL_UUID = 9,
+    SQL_VARBINARY = 15,
+    SQL_BINARY = 12,
+    SQL_IMAGE = 23,
+    SQL_CHAR = 13,
+    SQL_VARCHAR = 16,
+    SQL_TEXT = 22,
+    SQL_NVARCHAR = 17,
+    SQL_NCHAR = 14,
+    SQL_NTEXT = 24,
+    SQL_UDT = 27,
+    XSD_KATMAI_DATE = 127,
+    XSD_KATMAI_DATETIME = 126,
+    XSD_KATMAI_TIME = 125,
+    XSD_KATMAI_DATEOFFSET = 124,
+    XSD_KATMAI_DATETIMEOFFSET = 123,
+    XSD_KATMAI_TIMEOFFSET = 122,
+    XSD_BOOLEAN = 134,
+    XSD_TIME = 129,
+    XSD_DATETIME = 130,
+    XSD_DATE = 131,
+    XSD_BINHEX = 132,
+    XSD_BASE64 = 133,
+    XSD_DECIMAL = 135,
+    XSD_BYTE = 136,
+    XSD_UNSIGNEDSHORT = 137,
+    XSD_UNSIGNEDINT = 138,
+    XSD_UNSIGNEDLONG = 139,
+    XSD_QNAME = 140,
+};
+
+enum class System_Xml_ConformanceLevel : int32_t {
+    Auto = 0,
+    Fragment = 1,
+    Document = 2,
+};
+
+enum class System_Xml_DtdProcessing : int32_t {
+    Prohibit = 0,
+    Ignore = 1,
+    Parse = 2,
+};
+
+enum class System_Xml_ElementProperties : int32_t {
+    DEFAULT = 0,
+    URI_PARENT = 1,
+    BOOL_PARENT = 2,
+    NAME_PARENT = 4,
+    EMPTY = 8,
+    NO_ENTITIES = 16,
+    HEAD = 32,
+    BLOCK_WS = 64,
+    HAS_NS = 128,
+};
+
+enum class System_Xml_EntityHandling : int32_t {
+    ExpandEntities = 1,
+    ExpandCharEntities = 2,
+};
+
+enum class System_Xml_ExceptionType : int32_t {
+    ArgumentException = 0,
+    XmlException = 1,
+};
+
+enum class System_Xml_Formatting : int32_t {
+    None = 0,
+    Indented = 1,
+};
+
+enum class System_Xml_NamespaceHandling : int32_t {
+    Default = 0,
+    OmitDuplicates = 1,
+};
+
+enum class System_Xml_NewLineHandling : int32_t {
+    Replace = 0,
+    Entitize = 1,
+    None = 2,
+};
+
+enum class System_Xml_ReadState : int32_t {
+    Initial = 0,
+    Interactive = 1,
+    Error = 2,
+    EndOfFile = 3,
+    Closed = 4,
+};
+
+enum class System_Xml_TriState : int32_t {
+    Unknown = -1,
+    False = 0,
+    True = 1,
+};
+
+enum class System_Xml_ValidationType : int32_t {
+    None = 0,
+    Auto = 1,
+    DTD = 2,
+    XDR = 3,
+    Schema = 4,
+};
+
+enum class System_Xml_WhitespaceHandling : int32_t {
+    All = 0,
+    Significant = 1,
+    None = 2,
+};
+
+enum class System_Xml_WriteState : int32_t {
+    Start = 0,
+    Prolog = 1,
+    Element = 2,
+    Attribute = 3,
+    Content = 4,
+    Closed = 5,
+    Error = 6,
+};
+
+enum class System_Xml_XmlDateTimeSerializationMode : int32_t {
+    Local = 0,
+    Utc = 1,
+    Unspecified = 2,
+    RoundtripKind = 3,
+};
+
+enum class System_Xml_XmlNamespaceScope : int32_t {
+    All = 0,
+    ExcludeXml = 1,
+    Local = 2,
+};
+
+enum class System_Xml_XmlNodeChangedAction : int32_t {
+    Insert = 0,
+    Remove = 1,
+    Change = 2,
+};
+
+enum class System_Xml_XmlNodeType : int32_t {
+    None = 0,
+    Element = 1,
+    Attribute = 2,
+    Text = 3,
+    CDATA = 4,
+    EntityReference = 5,
+    Entity = 6,
+    ProcessingInstruction = 7,
+    Comment = 8,
+    Document = 9,
+    DocumentType = 10,
+    DocumentFragment = 11,
+    Notation = 12,
+    Whitespace = 13,
+    SignificantWhitespace = 14,
+    EndElement = 15,
+    EndEntity = 16,
+    XmlDeclaration = 17,
+};
+
+enum class System_Xml_XmlOutputMethod : int32_t {
+    Xml = 0,
+    Html = 1,
+    Text = 2,
+    AutoDetect = 3,
+};
+
+enum class System_Xml_XmlSpace : int32_t {
+    None = 0,
+    Default = 1,
+    Preserve = 2,
+};
+
+enum class System_Xml_XmlStandalone : int32_t {
+    Omit = 0,
+    Yes = 1,
+    No = 2,
+};
+
+enum class System_Xml_XmlTokenizedType : int32_t {
+    CDATA = 0,
+    ID = 1,
+    IDREF = 2,
+    IDREFS = 3,
+    ENTITY = 4,
+    ENTITIES = 5,
+    NMTOKEN = 6,
+    NMTOKENS = 7,
+    NOTATION = 8,
+    ENUMERATION = 9,
+    QName = 10,
+    NCName = 11,
+    None = 12,
+};
+
+enum class System_Xml_XPath_XPathNamespaceScope : int32_t {
+    All = 0,
+    ExcludeXml = 1,
+    Local = 2,
+};
+
+enum class System_Xml_XPath_XPathNodeType : int32_t {
+    Root = 0,
+    Element = 1,
+    Attribute = 2,
+    Namespace = 3,
+    Text = 4,
+    SignificantWhitespace = 5,
+    Whitespace = 6,
+    ProcessingInstruction = 7,
+    Comment = 8,
+    All = 9,
+};
+
+enum class System_Xml_XPath_XPathResultType : int32_t {
+    Number = 0,
+    String = 1,
+    Boolean = 2,
+    NodeSet = 3,
+    Navigator = 1,
+    Any = 5,
+    Error = 6,
+};
+
+enum class System_Xml_Serialization_SchemaTypes : int32_t {
+    NotSet = 0,
+    Primitive = 1,
+    Enum = 2,
+    Array = 3,
+    Class = 4,
+    XmlSerializable = 5,
+    XmlNode = 6,
+    Void = 7,
+};
+
+enum class System_Xml_Serialization_SerializationFormat : int32_t {
+    Encoded = 0,
+    Literal = 1,
+};
+
+enum class System_Xml_Schema_AttributeMatchState : int32_t {
+    AttributeFound = 0,
+    AnyIdAttributeFound = 1,
+    UndeclaredElementAndAttribute = 2,
+    UndeclaredAttribute = 3,
+    AnyAttributeLax = 4,
+    AnyAttributeSkip = 5,
+    ProhibitedAnyAttribute = 6,
+    ProhibitedAttribute = 7,
+    AttributeNameMismatch = 8,
+    ValidateAttributeInvalidCall = 9,
+};
+
+enum class System_Xml_Schema_Compositor : int32_t {
+    Root = 0,
+    Include = 1,
+    Import = 2,
+    Redefine = 3,
+};
+
+enum class System_Xml_Schema_FacetType : int32_t {
+    None = 0,
+    Length = 1,
+    MinLength = 2,
+    MaxLength = 3,
+    Pattern = 4,
+    Whitespace = 5,
+    Enumeration = 6,
+    MinExclusive = 7,
+    MinInclusive = 8,
+    MaxExclusive = 9,
+    MaxInclusive = 10,
+    TotalDigits = 11,
+    FractionDigits = 12,
+};
+
+enum class System_Xml_Schema_RestrictionFlags : int32_t {
+    Length = 1,
+    MinLength = 2,
+    MaxLength = 4,
+    Pattern = 8,
+    Enumeration = 16,
+    WhiteSpace = 32,
+    MaxInclusive = 64,
+    MaxExclusive = 128,
+    MinInclusive = 256,
+    MinExclusive = 512,
+    TotalDigits = 1024,
+    FractionDigits = 2048,
+};
+
+enum class System_Xml_Schema_SchemaType : int32_t {
+    None = 0,
+    DTD = 1,
+    XDR = 2,
+    XSD = 3,
+};
+
+enum class System_Xml_Schema_ValidatorState : int32_t {
+    None = 0,
+    Start = 1,
+    TopLevelAttribute = 2,
+    TopLevelTextOrWS = 3,
+    Element = 4,
+    Attribute = 5,
+    EndOfAttributes = 6,
+    Text = 7,
+    Whitespace = 8,
+    EndElement = 9,
+    SkipToEndElement = 10,
+    Finish = 11,
+};
+
+enum class System_Xml_Schema_XmlSchemaContentProcessing : int32_t {
+    None = 0,
+    Skip = 1,
+    Lax = 2,
+    Strict = 3,
+};
+
+enum class System_Xml_Schema_XmlSchemaContentType : int32_t {
+    TextOnly = 0,
+    Empty = 1,
+    ElementOnly = 2,
+    Mixed = 3,
+};
+
+enum class System_Xml_Schema_XmlSchemaDatatypeVariety : int32_t {
+    Atomic = 0,
+    List = 1,
+    Union = 2,
+};
+
+enum class System_Xml_Schema_XmlSchemaDerivationMethod : int32_t {
+    Empty = 0,
+    Substitution = 1,
+    Extension = 2,
+    Restriction = 4,
+    List = 8,
+    Union = 16,
+    All = 255,
+    None = 256,
+};
+
+enum class System_Xml_Schema_XmlSchemaForm : int32_t {
+    None = 0,
+    Qualified = 1,
+    Unqualified = 2,
+};
+
+enum class System_Xml_Schema_XmlSchemaUse : int32_t {
+    None = 0,
+    Optional = 1,
+    Prohibited = 2,
+    Required = 3,
+};
+
+enum class System_Xml_Schema_XmlSchemaValidationFlags : int32_t {
+    None = 0,
+    ProcessInlineSchema = 1,
+    ProcessSchemaLocation = 2,
+    ReportValidationWarnings = 4,
+    ProcessIdentityConstraints = 8,
+    AllowXmlAttributes = 16,
+};
+
+enum class System_Xml_Schema_XmlSchemaValidity : int32_t {
+    NotKnown = 0,
+    Valid = 1,
+    Invalid = 2,
+};
+
+enum class System_Xml_Schema_XmlSchemaWhiteSpace : int32_t {
+    Preserve = 0,
+    Replace = 1,
+    Collapse = 2,
+};
+
+enum class System_Xml_Schema_XmlSeverityType : int32_t {
+    Error = 0,
+    Warning = 1,
+};
+
+enum class System_Xml_Schema_XmlTypeCode : int32_t {
+    None = 0,
+    Item = 1,
+    Node = 2,
+    Document = 3,
+    Element = 4,
+    Attribute = 5,
+    Namespace = 6,
+    ProcessingInstruction = 7,
+    Comment = 8,
+    Text = 9,
+    AnyAtomicType = 10,
+    UntypedAtomic = 11,
+    String = 12,
+    Boolean = 13,
+    Decimal = 14,
+    Float = 15,
+    Double = 16,
+    Duration = 17,
+    DateTime = 18,
+    Time = 19,
+    Date = 20,
+    GYearMonth = 21,
+    GYear = 22,
+    GMonthDay = 23,
+    GDay = 24,
+    GMonth = 25,
+    HexBinary = 26,
+    Base64Binary = 27,
+    AnyUri = 28,
+    QName = 29,
+    Notation = 30,
+    NormalizedString = 31,
+    Token = 32,
+    Language = 33,
+    NmToken = 34,
+    Name = 35,
+    NCName = 36,
+    Id = 37,
+    Idref = 38,
+    Entity = 39,
+    Integer = 40,
+    NonPositiveInteger = 41,
+    NegativeInteger = 42,
+    Long = 43,
+    Int = 44,
+    Short = 45,
+    Byte = 46,
+    NonNegativeInteger = 47,
+    UnsignedLong = 48,
+    UnsignedInt = 49,
+    UnsignedShort = 50,
+    UnsignedByte = 51,
+    PositiveInteger = 52,
+    YearMonthDuration = 53,
+    DayTimeDuration = 54,
+};
+
+enum class System_Xml_Schema_XsdDateTimeFlags : int32_t {
+    DateTime = 1,
+    Time = 2,
+    Date = 4,
+    GYearMonth = 8,
+    GYear = 16,
+    GMonthDay = 32,
+    GDay = 64,
+    GMonth = 128,
+    XdrDateTimeNoTz = 256,
+    XdrDateTime = 512,
+    XdrTimeNoTz = 1024,
+    AllXsd = 255,
+};
+
+enum class System_Xml_Linq_LoadOptions : int32_t {
+    None = 0,
+    PreserveWhitespace = 1,
+    SetBaseUri = 2,
+    SetLineInfo = 4,
+};
+
+enum class System_Xml_Linq_SaveOptions : int32_t {
+    None = 0,
+    DisableFormatting = 1,
+    OmitDuplicateNamespaces = 2,
+};
+
+enum class System_Xml_Linq_XObjectChange : int32_t {
+    Add = 0,
+    Remove = 1,
+    Name = 2,
+    Value = 3,
+};
+
+enum class System_Data_AcceptRejectRule : int32_t {
+    None = 0,
+    Cascade = 1,
+};
+
+enum class System_Data_Aggregate : int32_t {
+    None = -1,
+    Sum = 30,
+    Avg = 31,
+    Min = 32,
+    Max = 33,
+    Count = 34,
+    StDev = 35,
+    Var = 37,
+};
+
+enum class System_Data_AggregateType : int32_t {
+    None = 0,
+    Sum = 4,
+    Mean = 5,
+    Min = 6,
+    Max = 7,
+    First = 8,
+    Count = 9,
+    Var = 10,
+    StDev = 11,
+};
+
+enum class System_Data_CommandBehavior : int32_t {
+    Default = 0,
+    SingleResult = 1,
+    SchemaOnly = 2,
+    KeyInfo = 4,
+    SingleRow = 8,
+    SequentialAccess = 16,
+    CloseConnection = 32,
+};
+
+enum class System_Data_CommandType : int32_t {
+    Text = 1,
+    StoredProcedure = 4,
+    TableDirect = 512,
+};
+
+enum class System_Data_ConflictOption : int32_t {
+    CompareAllSearchableValues = 1,
+    CompareRowVersion = 2,
+    OverwriteChanges = 3,
+};
+
+enum class System_Data_ConnectionState : int32_t {
+    Closed = 0,
+    Open = 1,
+    Connecting = 2,
+    Executing = 4,
+    Fetching = 8,
+    Broken = 16,
+};
+
+enum class System_Data_DataRowAction : int32_t {
+    Nothing = 0,
+    Delete = 1,
+    Change = 2,
+    Rollback = 4,
+    Commit = 8,
+    Add = 16,
+    ChangeOriginal = 32,
+    ChangeCurrentAndOriginal = 64,
+};
+
+enum class System_Data_DataRowState : int32_t {
+    Detached = 1,
+    Unchanged = 2,
+    Added = 4,
+    Deleted = 8,
+    Modified = 16,
+};
+
+enum class System_Data_DataRowVersion : int32_t {
+    Original = 256,
+    Current = 512,
+    Proposed = 1024,
+    Default = 1536,
+};
+
+enum class System_Data_DataSetDateTime : int32_t {
+    Local = 1,
+    Unspecified = 2,
+    UnspecifiedLocal = 3,
+    Utc = 4,
+};
+
+enum class System_Data_DataViewRowState : int32_t {
+    None = 0,
+    Unchanged = 2,
+    Added = 4,
+    Deleted = 8,
+    ModifiedCurrent = 16,
+    ModifiedOriginal = 32,
+    OriginalRows = 42,
+    CurrentRows = 22,
+};
+
+enum class System_Data_DbType : int32_t {
+    AnsiString = 0,
+    Binary = 1,
+    Byte = 2,
+    Boolean = 3,
+    Currency = 4,
+    Date = 5,
+    DateTime = 6,
+    Decimal = 7,
+    Double = 8,
+    Guid = 9,
+    Int16 = 10,
+    Int32 = 11,
+    Int64 = 12,
+    Object = 13,
+    SByte = 14,
+    Single = 15,
+    String = 16,
+    Time = 17,
+    UInt16 = 18,
+    UInt32 = 19,
+    UInt64 = 20,
+    VarNumeric = 21,
+    AnsiStringFixedLength = 22,
+    StringFixedLength = 23,
+    Xml = 25,
+    DateTime2 = 26,
+    DateTimeOffset = 27,
+};
+
+enum class System_Data_FunctionId : int32_t {
+    none = -1,
+    Ascii = 0,
+    Char = 1,
+    Charindex = 2,
+    Difference = 3,
+    Len = 4,
+    Lower = 5,
+    LTrim = 6,
+    Patindex = 7,
+    Replicate = 8,
+    Reverse = 9,
+    Right = 10,
+    RTrim = 11,
+    Soundex = 12,
+    Space = 13,
+    Str = 14,
+    Stuff = 15,
+    Substring = 16,
+    Upper = 17,
+    IsNull = 18,
+    Iif = 19,
+    Convert = 20,
+    cInt = 21,
+    cBool = 22,
+    cDate = 23,
+    cDbl = 24,
+    cStr = 25,
+    Abs = 26,
+    Acos = 27,
+    In = 28,
+    Trim = 29,
+    Sum = 30,
+    Avg = 31,
+    Min = 32,
+    Max = 33,
+    Count = 34,
+    StDev = 35,
+    Var = 37,
+    DateTimeOffset = 38,
+};
+
+enum class System_Data_IsolationLevel : int32_t {
+    Unspecified = -1,
+    Chaos = 16,
+    ReadUncommitted = 256,
+    ReadCommitted = 4096,
+    RepeatableRead = 65536,
+    Serializable = 1048576,
+    Snapshot = 16777216,
+};
+
+enum class System_Data_MappingType : int32_t {
+    Element = 1,
+    Attribute = 2,
+    SimpleContent = 3,
+    Hidden = 4,
+};
+
+enum class System_Data_MissingMappingAction : int32_t {
+    Passthrough = 1,
+    Ignore = 2,
+    Error = 3,
+};
+
+enum class System_Data_MissingSchemaAction : int32_t {
+    Add = 1,
+    Ignore = 2,
+    Error = 3,
+    AddWithKey = 4,
+};
+
+enum class System_Data_Nodes : int32_t {
+    Noop = 0,
+    Unop = 1,
+    UnopSpec = 2,
+    Binop = 3,
+    BinopSpec = 4,
+    Zop = 5,
+    Call = 6,
+    Const = 7,
+    Name = 8,
+    Paren = 9,
+    Conv = 10,
+};
+
+enum class System_Data_ParameterDirection : int32_t {
+    Input = 1,
+    Output = 2,
+    InputOutput = 3,
+    ReturnValue = 6,
+};
+
+enum class System_Data_RBTreeError : int32_t {
+    InvalidPageSize = 1,
+    PagePositionInSlotInUse = 3,
+    NoFreeSlots = 4,
+    InvalidStateinInsert = 5,
+    InvalidNextSizeInDelete = 7,
+    InvalidStateinDelete = 8,
+    InvalidNodeSizeinDelete = 9,
+    InvalidStateinEndDelete = 10,
+    CannotRotateInvalidsuccessorNodeinDelete = 11,
+    IndexOutOFRangeinGetNodeByIndex = 13,
+    RBDeleteFixup = 14,
+    UnsupportedAccessMethod1 = 15,
+    UnsupportedAccessMethod2 = 16,
+    UnsupportedAccessMethodInNonNillRootSubtree = 17,
+    AttachedNodeWithZerorbTreeNodeId = 18,
+    CompareNodeInDataRowTree = 19,
+    CompareSateliteTreeNodeInDataRowTree = 20,
+    NestedSatelliteTreeEnumerator = 21,
+};
+
+enum class System_Data_Rule : int32_t {
+    None = 0,
+    Cascade = 1,
+    SetNull = 2,
+    SetDefault = 3,
+};
+
+enum class System_Data_SchemaFormat : int32_t {
+    Public = 1,
+    Remoting = 2,
+    WebService = 3,
+    RemotingSkipSchema = 4,
+    WebServiceSkipSchema = 5,
+};
+
+enum class System_Data_SchemaSerializationMode : int32_t {
+    IncludeSchema = 1,
+    ExcludeSchema = 2,
+};
+
+enum class System_Data_SerializationFormat : int32_t {
+    Xml = 0,
+    Binary = 1,
+};
+
+enum class System_Data_StatementType : int32_t {
+    Select = 0,
+    Insert = 1,
+    Update = 2,
+    Delete = 3,
+    Batch = 4,
+};
+
+enum class System_Data_Tokens : int32_t {
+    None = 0,
+    Name = 1,
+    Numeric = 2,
+    Decimal = 3,
+    Float = 4,
+    BinaryConst = 5,
+    StringConst = 6,
+    Date = 7,
+    ListSeparator = 8,
+    LeftParen = 9,
+    RightParen = 10,
+    ZeroOp = 11,
+    UnaryOp = 12,
+    BinaryOp = 13,
+    Child = 14,
+    Parent = 15,
+    Dot = 16,
+    Unknown = 17,
+    EOS = 18,
+};
+
+enum class System_Data_TreeAccessMethod : int32_t {
+    KEY_SEARCH_AND_INDEX = 1,
+    INDEX_ONLY = 2,
+};
+
+enum class System_Data_UpdateRowSource : int32_t {
+    None = 0,
+    OutputParameters = 1,
+    FirstReturnedRecord = 2,
+    Both = 3,
+};
+
+enum class System_Data_UpdateStatus : int32_t {
+    Continue = 0,
+    ErrorsOccurred = 1,
+    SkipCurrentRow = 2,
+    SkipAllRemainingRows = 3,
+};
+
+enum class System_Data_ValueType : int32_t {
+    Unknown = -1,
+    Null = 0,
+    Bool = 1,
+    Numeric = 2,
+    Str = 3,
+    Float = 4,
+    Decimal = 5,
+    Object = 6,
+    Date = 7,
+};
+
+enum class System_Data_XmlReadMode : int32_t {
+    Auto = 0,
+    ReadSchema = 1,
+    IgnoreSchema = 2,
+    InferSchema = 3,
+    DiffGram = 4,
+    Fragment = 5,
+    InferTypedSchema = 6,
+};
+
+enum class System_Data_XmlWriteMode : int32_t {
+    WriteSchema = 0,
+    IgnoreSchema = 1,
+    DiffGram = 2,
+};
+
+enum class System_Data_SqlTypes_EComparison : int32_t {
+    LT = 0,
+    LE = 1,
+    EQ = 2,
+    GE = 3,
+    GT = 4,
+    NE = 5,
+};
+
+enum class System_Data_SqlTypes_SqlBytesCharsState : int32_t {
+    Null = 0,
+    Buffer = 1,
+    Stream = 3,
+};
+
+enum class System_Data_SqlTypes_SqlCompareOptions : int32_t {
+    None = 0,
+    IgnoreCase = 1,
+    IgnoreNonSpace = 2,
+    IgnoreKanaType = 8,
+    IgnoreWidth = 16,
+    BinarySort = 32768,
+    BinarySort2 = 16384,
+};
+
+enum class System_Data_Common_CatalogLocation : int32_t {
+    Start = 1,
+    End = 2,
+};
+
+enum class System_Data_Common_StorageType : int32_t {
+    Empty = 0,
+    Object = 1,
+    DBNull = 2,
+    Boolean = 3,
+    Char = 4,
+    SByte = 5,
+    Byte = 6,
+    Int16 = 7,
+    UInt16 = 8,
+    Int32 = 9,
+    UInt32 = 10,
+    Int64 = 11,
+    UInt64 = 12,
+    Single = 13,
+    Double = 14,
+    Decimal = 15,
+    DateTime = 16,
+    TimeSpan = 17,
+    String = 18,
+    Guid = 19,
+    ByteArray = 20,
+    CharArray = 21,
+    Type = 22,
+    DateTimeOffset = 23,
+    BigInteger = 24,
+    Uri = 25,
+    SqlBinary = 26,
+    SqlBoolean = 27,
+    SqlByte = 28,
+    SqlBytes = 29,
+    SqlChars = 30,
+    SqlDateTime = 31,
+    SqlDecimal = 32,
+    SqlDouble = 33,
+    SqlGuid = 34,
+    SqlInt16 = 35,
+    SqlInt32 = 36,
+    SqlInt64 = 37,
+    SqlMoney = 38,
+    SqlSingle = 39,
+    SqlString = 40,
+};
+
+enum class System_Linq_Expressions_AnalyzeTypeIsResult : int32_t {
+    KnownFalse = 0,
+    KnownTrue = 1,
+    KnownAssignable = 2,
+    Unknown = 3,
+};
+
+enum class System_Linq_Expressions_ExpressionType : int32_t {
+    Add = 0,
+    AddChecked = 1,
+    And = 2,
+    AndAlso = 3,
+    ArrayLength = 4,
+    ArrayIndex = 5,
+    Call = 6,
+    Coalesce = 7,
+    Conditional = 8,
+    Constant = 9,
+    Convert = 10,
+    ConvertChecked = 11,
+    Divide = 12,
+    Equal = 13,
+    ExclusiveOr = 14,
+    GreaterThan = 15,
+    GreaterThanOrEqual = 16,
+    Invoke = 17,
+    Lambda = 18,
+    LeftShift = 19,
+    LessThan = 20,
+    LessThanOrEqual = 21,
+    ListInit = 22,
+    MemberAccess = 23,
+    MemberInit = 24,
+    Modulo = 25,
+    Multiply = 26,
+    MultiplyChecked = 27,
+    Negate = 28,
+    UnaryPlus = 29,
+    NegateChecked = 30,
+    New = 31,
+    NewArrayInit = 32,
+    NewArrayBounds = 33,
+    Not = 34,
+    NotEqual = 35,
+    Or = 36,
+    OrElse = 37,
+    Parameter = 38,
+    Power = 39,
+    Quote = 40,
+    RightShift = 41,
+    Subtract = 42,
+    SubtractChecked = 43,
+    TypeAs = 44,
+    TypeIs = 45,
+    Assign = 46,
+    Block = 47,
+    DebugInfo = 48,
+    Decrement = 49,
+    Dynamic = 50,
+    Default = 51,
+    Extension = 52,
+    Goto = 53,
+    Increment = 54,
+    Index = 55,
+    Label = 56,
+    RuntimeVariables = 57,
+    Loop = 58,
+    Switch = 59,
+    Throw = 60,
+    Try = 61,
+    Unbox = 62,
+    AddAssign = 63,
+    AndAssign = 64,
+    DivideAssign = 65,
+    ExclusiveOrAssign = 66,
+    LeftShiftAssign = 67,
+    ModuloAssign = 68,
+    MultiplyAssign = 69,
+    OrAssign = 70,
+    PowerAssign = 71,
+    RightShiftAssign = 72,
+    SubtractAssign = 73,
+    AddAssignChecked = 74,
+    MultiplyAssignChecked = 75,
+    SubtractAssignChecked = 76,
+    PreIncrementAssign = 77,
+    PreDecrementAssign = 78,
+    PostIncrementAssign = 79,
+    PostDecrementAssign = 80,
+    TypeEqual = 81,
+    OnesComplement = 82,
+    IsTrue = 83,
+    IsFalse = 84,
+};
+
+enum class System_Linq_Expressions_GotoExpressionKind : int32_t {
+    Goto = 0,
+    Return = 1,
+    Break = 2,
+    Continue = 3,
+};
+
+enum class System_Linq_Expressions_MemberBindingType : int32_t {
+    Assignment = 0,
+    MemberBinding = 1,
+    ListBinding = 2,
+};
+
+enum class System_Linq_Expressions_Interpreter_LabelScopeKind : int32_t {
+    Statement = 0,
+    Block = 1,
+    Switch = 2,
+    Lambda = 3,
+    Try = 4,
+    Catch = 5,
+    Finally = 6,
+    Filter = 7,
+    Expression = 8,
+};
+
+enum class System_Drawing_KnownColor : int32_t {
+    ActiveBorder = 1,
+    ActiveCaption = 2,
+    ActiveCaptionText = 3,
+    AppWorkspace = 4,
+    Control = 5,
+    ControlDark = 6,
+    ControlDarkDark = 7,
+    ControlLight = 8,
+    ControlLightLight = 9,
+    ControlText = 10,
+    Desktop = 11,
+    GrayText = 12,
+    Highlight = 13,
+    HighlightText = 14,
+    HotTrack = 15,
+    InactiveBorder = 16,
+    InactiveCaption = 17,
+    InactiveCaptionText = 18,
+    Info = 19,
+    InfoText = 20,
+    Menu = 21,
+    MenuText = 22,
+    ScrollBar = 23,
+    Window = 24,
+    WindowFrame = 25,
+    WindowText = 26,
+    Transparent = 27,
+    AliceBlue = 28,
+    AntiqueWhite = 29,
+    Aqua = 30,
+    Aquamarine = 31,
+    Azure = 32,
+    Beige = 33,
+    Bisque = 34,
+    Black = 35,
+    BlanchedAlmond = 36,
+    Blue = 37,
+    BlueViolet = 38,
+    Brown = 39,
+    BurlyWood = 40,
+    CadetBlue = 41,
+    Chartreuse = 42,
+    Chocolate = 43,
+    Coral = 44,
+    CornflowerBlue = 45,
+    Cornsilk = 46,
+    Crimson = 47,
+    Cyan = 48,
+    DarkBlue = 49,
+    DarkCyan = 50,
+    DarkGoldenrod = 51,
+    DarkGray = 52,
+    DarkGreen = 53,
+    DarkKhaki = 54,
+    DarkMagenta = 55,
+    DarkOliveGreen = 56,
+    DarkOrange = 57,
+    DarkOrchid = 58,
+    DarkRed = 59,
+    DarkSalmon = 60,
+    DarkSeaGreen = 61,
+    DarkSlateBlue = 62,
+    DarkSlateGray = 63,
+    DarkTurquoise = 64,
+    DarkViolet = 65,
+    DeepPink = 66,
+    DeepSkyBlue = 67,
+    DimGray = 68,
+    DodgerBlue = 69,
+    Firebrick = 70,
+    FloralWhite = 71,
+    ForestGreen = 72,
+    Fuchsia = 73,
+    Gainsboro = 74,
+    GhostWhite = 75,
+    Gold = 76,
+    Goldenrod = 77,
+    Gray = 78,
+    Green = 79,
+    GreenYellow = 80,
+    Honeydew = 81,
+    HotPink = 82,
+    IndianRed = 83,
+    Indigo = 84,
+    Ivory = 85,
+    Khaki = 86,
+    Lavender = 87,
+    LavenderBlush = 88,
+    LawnGreen = 89,
+    LemonChiffon = 90,
+    LightBlue = 91,
+    LightCoral = 92,
+    LightCyan = 93,
+    LightGoldenrodYellow = 94,
+    LightGray = 95,
+    LightGreen = 96,
+    LightPink = 97,
+    LightSalmon = 98,
+    LightSeaGreen = 99,
+    LightSkyBlue = 100,
+    LightSlateGray = 101,
+    LightSteelBlue = 102,
+    LightYellow = 103,
+    Lime = 104,
+    LimeGreen = 105,
+    Linen = 106,
+    Magenta = 107,
+    Maroon = 108,
+    MediumAquamarine = 109,
+    MediumBlue = 110,
+    MediumOrchid = 111,
+    MediumPurple = 112,
+    MediumSeaGreen = 113,
+    MediumSlateBlue = 114,
+    MediumSpringGreen = 115,
+    MediumTurquoise = 116,
+    MediumVioletRed = 117,
+    MidnightBlue = 118,
+    MintCream = 119,
+    MistyRose = 120,
+    Moccasin = 121,
+    NavajoWhite = 122,
+    Navy = 123,
+    OldLace = 124,
+    Olive = 125,
+    OliveDrab = 126,
+    Orange = 127,
+    OrangeRed = 128,
+    Orchid = 129,
+    PaleGoldenrod = 130,
+    PaleGreen = 131,
+    PaleTurquoise = 132,
+    PaleVioletRed = 133,
+    PapayaWhip = 134,
+    PeachPuff = 135,
+    Peru = 136,
+    Pink = 137,
+    Plum = 138,
+    PowderBlue = 139,
+    Purple = 140,
+    Red = 141,
+    RosyBrown = 142,
+    RoyalBlue = 143,
+    SaddleBrown = 144,
+    Salmon = 145,
+    SandyBrown = 146,
+    SeaGreen = 147,
+    SeaShell = 148,
+    Sienna = 149,
+    Silver = 150,
+    SkyBlue = 151,
+    SlateBlue = 152,
+    SlateGray = 153,
+    Snow = 154,
+    SpringGreen = 155,
+    SteelBlue = 156,
+    Tan = 157,
+    Teal = 158,
+    Thistle = 159,
+    Tomato = 160,
+    Turquoise = 161,
+    Violet = 162,
+    Wheat = 163,
+    White = 164,
+    WhiteSmoke = 165,
+    Yellow = 166,
+    YellowGreen = 167,
+    ButtonFace = 168,
+    ButtonHighlight = 169,
+    ButtonShadow = 170,
+    GradientActiveCaption = 171,
+    GradientInactiveCaption = 172,
+    MenuBar = 173,
+    MenuHighlight = 174,
+};
+
+enum class System_Transactions_EnlistmentOptions : int32_t {
+    None = 0,
+    EnlistDuringPrepareRequired = 1,
+};
+
+enum class System_Transactions_IsolationLevel : int32_t {
+    Serializable = 0,
+    RepeatableRead = 1,
+    ReadCommitted = 2,
+    ReadUncommitted = 3,
+    Snapshot = 4,
+    Chaos = 5,
+    Unspecified = 6,
+};
+
+enum class System_Transactions_TransactionStatus : int32_t {
+    Active = 0,
+    Committed = 1,
+    Aborted = 2,
+    InDoubt = 3,
+};
+
+enum class ResetRigWeightsStateBehaviour_u__d22__d38__d26__d2e__d1d__d1f__d25__d39__d21_ : int32_t {
+    RightArm = 0,
+    LeftArm = 1,
+    BothArms = 2,
+};
+
+enum class Difficulty_FuseBoxValueType : int32_t {
+    Broken = 0,
+    Off = 1,
+    On = 2,
 };
 
 enum class Difficulty_ValueType : int32_t {
@@ -235,37 +6234,52 @@ enum class Difficulty_WeatherValueType : int32_t {
     BloodMoon = 8,
 };
 
-enum class Difficulty_FuseBoxValueType : int32_t {
-    Broken = 0,
-    Off = 1,
-    On = 2,
-};
-
-enum class DifficultyOption_Status : int32_t {
+enum class GhostVoiceCommandPhraseDB_u__d1c__d37__d30__d35__d26__d3b__d3b__d23__d2c_ : int32_t {
     None = 0,
-    Up = 1,
-    Down = 2,
-    Warning = 4,
+    InteractObject = 1,
+    OpenDoor = 2,
+    CloseDoor = 3,
+    GhostEvent = 4,
+    ThrowObject = 5,
+    ParanormalSound = 6,
+    ActivateInteractable = 7,
+    DeactivateInteractable = 8,
 };
 
-enum class Door_DoorType : int32_t {
-    hinge = 0,
-    slide = 1,
-    cloth = 2,
+enum class VoiceCommandSelection_u__d28__d2b__d2a__d25__d29__d1e__d1d__d27__d29_ : int32_t {
+    Phrase = 0,
+    SubPage = 1,
 };
 
-enum class Door_DoorMaterialType : int32_t {
-    wood = 0,
-    Metal = 1,
-    Locker = 2,
-    Fabric = 3,
+enum class StoreItem_Feature : int32_t {
+    Default = 0,
+    Float = 1,
+    Quality = 2,
 };
 
-enum class EMF_Type : int32_t {
-    GhostInteraction = 0,
-    GhostThrowing = 1,
-    GhostAppeared = 2,
-    GhostEvidence = 3,
+enum class StoreItem_u__d2b__d2e__d29__d2f__d23__d39__d27__d35__d27_ : int32_t {
+    Crucifix = 0,
+    DOTS = 1,
+    EMFReader = 2,
+    Firelight = 3,
+    Flashlight = 4,
+    GhostWriting = 5,
+    HeadMounted = 6,
+    Igniter = 7,
+    Incense = 8,
+    MotionSensor = 9,
+    ParabolicMicrophone = 10,
+    PhotoCamera = 11,
+    Salt = 12,
+    SanityMedication = 13,
+    SoundRecorder = 14,
+    SoundSensor = 15,
+    SpiritBox = 16,
+    Thermometer = 17,
+    Tripod = 18,
+    UVLight = 19,
+    VideoCamera = 20,
+    DowsingRods = 21,
 };
 
 enum class EMF_EMFInteractionType : int32_t {
@@ -280,82 +6294,25 @@ enum class EMF_EMFInteractionType : int32_t {
     lightSwitched = 8,
     soundEffect = 9,
     crucifixFire = 10,
+    doorMoved = 11,
+    fireSourceExtinguish = 12,
+    fireSourceIgnite = 13,
+    lightShatter = 14,
+    teddyBear = 15,
+    objectThrow = 16,
+    objectLiftAndThrow = 17,
+    objectLift = 18,
+    motionSensor = 19,
+    radio = 20,
+    wallCrucifix = 21,
+    shower = 22,
 };
 
-enum class EffectFeatures : int32_t {
-    Animation = 1,
-    AudioLoop = 2,
-    AudioToggle = 4,
-    Particles = 8,
-};
-
-enum class EventLeaflet_EventLeafletType : int32_t {
-    None = 0,
-    SeasonalEvent = 1,
-    ChallengeEvent = 2,
-    AchievementEvent = 3,
-};
-
-enum class Evidence_Type : int32_t {
-    emfSpot = 0,
-    ouijaBoard = 1,
-    fingerprint = 2,
-    footstep = 3,
-    DNA = 4,
-    ghost = 5,
-    deadBody = 6,
-    dirtyWater = 7,
-    musicBox = 8,
-    tarotCards = 9,
-    summoningCicle = 10,
-    hauntedMirror = 11,
-    voodooDoll = 12,
-    ghostWriting = 13,
-    usedCrucifix = 14,
-    dotsGhost = 15,
-    monkeyPaw = 16,
-    moonAlter = 17,
-    none = 18,
-};
-
-enum class Evidence_QualityType : int32_t {
-    none = 0,
-    low = 1,
-    medium = 2,
-    high = 3,
-};
-
-enum class Fingerprint_FingerprintType : int32_t {
-    normal = 0,
-    small = 1,
-    multiSmall = 2,
-};
-
-enum class FisheyeTypeEnum : int32_t {
-    Default = 0,
-    Hyperspace = 1,
-};
-
-enum class FixedEventTrigger_Targets : int32_t {
-    Player = 1,
-    Ghost = 2,
-};
-
-enum class FuseBox_FuseBoxType : int32_t {
-    Button = 0,
-    Switch = 1,
-};
-
-enum class GameObjectState : int32_t {
-    Truck = 0,
-    Held = 1,
-    World = 2,
-};
-
-enum class GameSettings_GraphicsQuality : int32_t {
-    Balanced = 0,
-    Performance = 1,
-    Count = 2,
+enum class EMF_Type : int32_t {
+    GhostInteraction = 0,
+    GhostThrowing = 1,
+    GhostAppeared = 2,
+    GhostEvidence = 3,
 };
 
 enum class GhostAI_States : int32_t {
@@ -385,7 +6342,47 @@ enum class GhostAI_States : int32_t {
     ignite = 23,
 };
 
-enum class GhostTraits_Type : int32_t {
+enum class GhostActivity__TwinInteraction_d__13 : int32_t {
+    Any = 0,
+    On = 1,
+    Off = 2,
+};
+
+enum class GhostActivity_u__d29__d1e__d28__d24__d30__d1c__d3a__d1f__d39_ : int32_t {
+    NormalOnly = 0,
+    TwinOnly = 1,
+    Both = 2,
+};
+
+enum class GhostModel___c__DisplayClass21_0 : int32_t {
+    None = 0,
+    Normal = 1,
+    Shadow = 2,
+    Camo = 3,
+    DOTS = 4,
+    ObakeShapeshift = 5,
+};
+
+enum class u__d28__d38__d2c__d24__d1d__d2d__d21__d30__d28__AuthenticationType : int32_t {
+    none = 0,
+    started = 1,
+    completed = 2,
+    failedOrDisconnected = 3,
+};
+
+enum class GhostController_u__d25__d1f__d23__d30__d34__d36__d23__d1f__d1f_ : int32_t {
+    Normal = 0,
+    Enraged = 1,
+    Exhausted = 2,
+};
+
+enum class GhostController_u__d26__d29__d25__d1e__d27__d2f__d2b__d32__d30_ : int32_t {
+    Normal = 0,
+    Empowered = 1,
+    Weakened = 2,
+};
+
+enum class u__d36__d23__d23__d2d__d2c__d31__d27__d34__d32__u__d2b__d1c__d23__d2a__d3b__d2f__d36__d38__d31_ : int32_t {
     Spirit = 0,
     Wraith = 1,
     Phantom = 2,
@@ -410,46 +6407,255 @@ enum class GhostTraits_Type : int32_t {
     Moroi = 21,
     Deogen = 22,
     Thaye = 23,
+    None = 24,
+    Gallu = 25,
+    Dayan = 26,
+    Obambo = 27,
+    Kormos = 28,
+    Aswang = 29,
+    Deildegast = 30,
 };
 
-enum class HalloweenItem_ItemType : int32_t {
+enum class LevelValues_WeatherProfiles : int32_t {
+    clear = 0,
+    foggy = 1,
+    rain = 2,
+    heavyRain = 3,
+    snow = 4,
+    wind = 5,
+    sunrise = 6,
+    bloodMoon = 7,
+    dead = 8,
+};
+
+enum class Network_u__d25__d20__d3a__d27__d3a__d2c__d1f__d1d__d23__StopInviteAsyncProcessingType : int32_t {
+    Success = 0,
+    DoCleanup = 1,
+    Error = 2,
+};
+
+enum class Network_u__d25__d20__d3a__d27__d3a__d2c__d1f__d1d__d23__StopInviteErrorReason : int32_t {
     None = 0,
-    Item1 = 1,
-    Item2 = 2,
-    Item3 = 3,
-    Item4 = 4,
-    Item5 = 5,
-    Item6 = 6,
-    Item7 = 7,
-    Item8 = 8,
-    Item9 = 9,
+    OfflineMode = 1,
 };
 
-enum class InteractEffects2_CoroutineAction : int32_t {
-    Tick = 0,
-    Cancel = 1,
-};
-
-enum class KeyType : int32_t {
+enum class SeasonalEventController_SeasonalEventType : int32_t {
     None = 0,
-    Main = 1,
-    Secondary = 2,
-    PermanentLock = 3,
+    Holiday = 1,
+    Halloween = 2,
+    Easter = 3,
+    Anniversary = 4,
+    AlanWake = 5,
 };
 
-enum class LevelDifficulty : int32_t {
-    Amateur = 0,
-    Intermediate = 1,
-    Professional = 2,
-    Nightmare = 3,
-    Insanity = 4,
-    Challenge = 5,
-    Custom = 6,
-    Custom2 = 7,
-    Custom3 = 8,
-    ApocalypseBronze = 9,
-    ApocalypseSilver = 10,
-    ApocalypseGold = 11,
+enum class SpeechRecognitionController_RecognitionType : int32_t {
+    Vosk = 0,
+    Windows = 1,
+    None = 2,
+};
+
+enum class u__d32__d37__d31__d39__d22__d30__d1f__d2c__d22__QuestionType : int32_t {
+    none = 0,
+    difficulty = 1,
+    location = 2,
+    age = 3,
+    gender = 4,
+    sanity = 5,
+    victim = 6,
+    dead = 7,
+    roomAmount = 8,
+    sanityLevel = 9,
+    sanitySpecificLevel = 10,
+    bone = 11,
+    purpose = 12,
+    hideAndSeek = 13,
+    death = 14,
+    knockKnock = 15,
+    marco = 16,
+    feeling = 17,
+    end = 18,
+    insane = 19,
+    everyone = 20,
+    close = 21,
+};
+
+enum class u__d21__d30__d30__d37__d34__d2f__d30__d25__d32__u__d20__d29__d2e__d35__d31__d24__d32__d31__d28_ : int32_t {
+    None = 0,
+    Random = 1,
+    SeeGhost = 2,
+    Activity = 3,
+    Sanity = 4,
+    Trap = 5,
+    Revive = 6,
+    Safe = 7,
+    Leave = 8,
+    Knowledge = 9,
+    LightRain = 10,
+    HeavyRain = 11,
+    Clear = 12,
+    Fog = 13,
+    Sun = 14,
+    Snow = 15,
+    Wind = 16,
+};
+
+enum class DoorHingeSwitcher_u__d34__d1f__d27__d3b__d21__d1f__d29__d28__d32_ : int32_t {
+    SecondaryHinge = 0,
+    DoorHinge = 1,
+};
+
+enum class Evidence_u__d1d__d37__d33__d2e__d21__d37__d29__d21__d23_ : int32_t {
+    None = 0,
+    Duplicate = 1,
+    Unique = 2,
+};
+
+enum class Evidence_u__d35__d38__d23__d26__d37__d1f__d24__d31__d39_ : int32_t {
+    emfSpot = 0,
+    ouijaBoard = 1,
+    fingerprint = 2,
+    footstep = 3,
+    DNA = 4,
+    ghost = 5,
+    deadBody = 6,
+    dirtyWater = 7,
+    musicBox = 8,
+    tarotCards = 9,
+    summoningCicle = 10,
+    hauntedMirror = 11,
+    voodooDoll = 12,
+    ghostWriting = 13,
+    usedCrucifix = 14,
+    dotsGhost = 15,
+    monkeyPaw = 16,
+    moonAlter = 17,
+    ghostOrb = 18,
+    lightSource = 19,
+    none = 20,
+    emfReader = 21,
+    salt = 22,
+    freezingTemperature = 23,
+    ghostSmoke = 24,
+    camoGhost = 25,
+    paranormalSound = 26,
+    spiritBox = 27,
+    ghostHunt = 28,
+    bansheeWail = 29,
+    teddyBear = 30,
+    spiritBoxBreath = 31,
+    motionSensor = 32,
+    shadowGhost = 33,
+    ghostGroan = 34,
+    ghostLaugh = 35,
+    ghostTalk = 36,
+    ghostWhisper = 37,
+    obakeFingerprint = 38,
+    burningChapelCrucifix = 39,
+    obakeShapeshift = 40,
+    awShadow = 41,
+    awWordsOfPower = 42,
+    emf5 = 43,
+};
+
+enum class Fingerprint_FingerprintType : int32_t {
+    normal = 0,
+    small_ = 1,
+    multiSmall = 2,
+};
+
+enum class PlayerNoise_u__d1d__d30__d24__d3b__d25__d34__d1c__d30__d1c_ : int32_t {
+    WalkFootstep = 0,
+    SprintFootstep = 1,
+    CrouchFootstep = 2,
+};
+
+enum class PlayerLoopInterface_InsertType : int32_t {
+    Before = 0,
+    After = 1,
+};
+
+enum class u__d34__d39__d38__d2e__d2b__d3a__d2b__d21__d3a__BlendMode : int32_t {
+    Opaque = 0,
+    Cutout = 1,
+    Fade = 2,
+    Transparent = 3,
+};
+
+enum class ClosetZone_OpenType : int32_t {
+    Open = 0,
+    Close = 1,
+};
+
+enum class Door_DoorMaterialType : int32_t {
+    wood = 0,
+    Metal = 1,
+    Locker = 2,
+    Fabric = 3,
+};
+
+enum class Door_u__d27__d1c__d21__d32__d3a__d36__d36__d2d__d24_ : int32_t {
+    slowOpen = 0,
+    slowClose = 1,
+    slamClose = 2,
+};
+
+enum class FuseBox_FuseBoxType : int32_t {
+    Button = 0,
+    Switch = 1,
+};
+
+enum class Prop_u__d38__d28__d2e__d28__d2c__d22__d33__d20__d38_ : int32_t {
+    LeftHand = 0,
+    RightHand = 1,
+    Back = 2,
+    Head = 3,
+    None = 4,
+};
+
+enum class CCTV_CameraType : int32_t {
+    wall = 0,
+    head = 1,
+    video = 2,
+};
+
+enum class CCTV___c__DisplayClass35_0 : int32_t {
+    ShowRecordingInProgressGhost = 0,
+    ShowRecordingInProgressEvidence = 1,
+    StopRecordingInProgress = 2,
+    ShowRecordingCompleted = 3,
+};
+
+enum class Equipment___c : int32_t {
+    None = 0,
+    Simple = 1,
+    Precise = 2,
+};
+
+enum class SoundSensor_SensorSizes : int32_t {
+    None = 0,
+    Five = 1,
+    Ten = 2,
+    Fifteen = 4,
+};
+
+enum class TarotCards_TarotCardType : int32_t {
+    Fool = 0,
+    WheelOfFortune = 1,
+    Tower = 2,
+    Devil = 3,
+    Death = 4,
+    Hermit = 5,
+    Moon = 6,
+    Sun = 7,
+    HighPriestess = 8,
+    HangedMan = 9,
+};
+
+enum class Torch_LightType : int32_t {
+    normal = 0,
+    blacklight = 1,
+    infrared = 2,
+    angellight = 3,
 };
 
 enum class LevelRoom_RoomType : int32_t {
@@ -471,41 +6677,6 @@ enum class LevelRoom_Type : int32_t {
     eighthFloor = 8,
     ninthFloor = 9,
     tenthFloor = 10,
-};
-
-enum class LevelSize : int32_t {
-    small = 0,
-    medium = 1,
-    large = 2,
-};
-
-enum class LevelType : int32_t {
-    Random = 0,
-    Training = 1,
-    TanglewoodStreetHouse = 2,
-    SunnyMeadows = 3,
-    EdgefieldStreetHouse = 4,
-    RidgeviewRoadHouse = 5,
-    BrownstoneHighSchool = 6,
-    BleasdaleFarmhouse = 7,
-    GraftonFarmhouse = 8,
-    Prison = 9,
-    WillowStreetHouse = 10,
-    MapleLodgeCampsite = 11,
-    CampWoodwind = 12,
-    PointHope = 13,
-};
-
-enum class LevelValues_WeatherProfiles : int32_t {
-    clear = 0,
-    foggy = 1,
-    rain = 2,
-    heavyRain = 3,
-    snow = 4,
-    wind = 5,
-    sunrise = 6,
-    bloodMoon = 7,
-    dead = 8,
 };
 
 enum class LocalisationSystem_Language : int32_t {
@@ -546,41 +6717,52 @@ enum class LocalisationSystem_VoiceRecognitionSupport : int32_t {
     Both = 3,
 };
 
-enum class MenuInteractionState_InstigatorType : int32_t {
+enum class TextLocaliserUI_u__d3a__d37__d39__d27__d3a__d36__d3b__d3a__d1d_ : int32_t {
+    Either = 0,
+    OnlyVr = 1,
+    OnlyNonVr = 2,
+};
+
+enum class DifficultyOption_Status : int32_t {
+    None = 0,
+    Up = 1,
+    Down = 2,
+    Warning = 4,
+};
+
+enum class SaveFileProgressText_u__d33__d33__d2e__d2d__d2e__d1d__d38__d1c__d2b_ : int32_t {
+    Exists = 0,
+    Counts = 1,
+};
+
+enum class EventLeaflet_EventLeafletType : int32_t {
+    None = 0,
+    SeasonalEvent = 1,
+    ChallengeEvent = 2,
+    AchievementEvent = 3,
+};
+
+enum class u__d1e__d2d__d2b__d2a__d30__d31__d35__d2d__d28__InstigatorType : int32_t {
     ConnectToServerFlow = 0,
     InviteFlow = 1,
 };
 
-enum class MeshRandomizer_SetType : int32_t {
-    OnEnable = 1,
-    OnStart = 2,
+enum class Collectable_Type : int32_t {
+    Display = 0,
+    Collect = 1,
+    Grab = 2,
+    Use = 3,
+    Light = 4,
 };
 
-enum class Network_InviteSystem_StopInviteAsyncProcessingType : int32_t {
-    Success = 0,
-    DoCleanup = 1,
-    Error = 2,
-};
-
-enum class Network_InviteSystem_StopInviteErrorReason : int32_t {
-    None = 0,
-    OfflineMode = 1,
-};
-
-enum class ObjectiveType : int32_t {
-    BlowoutCandle = 0,
-    DetectParabolicSound = 1,
-    EMFGhost = 2,
-    EscapeHunt = 3,
-    GhostPhoto = 4,
-    IdentifyGhost = 5,
-    MotionSensorGhost = 6,
-    PreventHunt = 7,
-    SanityBelow25 = 8,
-    SmudgeGhost = 9,
-    SmudgeHunt = 10,
-    WitnessEvent = 11,
-    DnaEvidence = 12,
+enum class Collectable_u__d1f__d24__d25__d1d__d3a__d36__d27__d22__d30_ : int32_t {
+    SaveFile = 0,
+    CloudSave = 1,
+    CloudSaveTrophy = 2,
+    None = 3,
+    CloudSaveProtected = 4,
+    CloudSaveTrophyUpgradeable = 5,
+    Achievement = 6,
 };
 
 enum class PCCanvas_State : int32_t {
@@ -591,26 +6773,9 @@ enum class PCCanvas_State : int32_t {
     off = 4,
 };
 
-enum class Platform : int32_t {
-    Unknown = 0,
-    Windows = 1,
-    MacOS = 2,
-    Linux = 4,
-    Android = 8,
-    IOS = 16,
-    PS5 = 32,
-    XboxSeriesX = 64,
-    XboxSeriesS = 128,
-    PSVR2 = 288,
-    Xbox = 192,
-    Consoles = 480,
-    Mobile = 24,
-    PC = 7,
-};
-
-enum class PlayerLoopInterface_InsertType : int32_t {
-    Before = 0,
-    After = 1,
+enum class ContinuousPhysicsMoveProviderBase_GravityApplicationMode : int32_t {
+    AttemptingMove = 0,
+    Immediately = 1,
 };
 
 enum class PlayerVoice_VoiceType : int32_t {
@@ -619,57 +6784,17 @@ enum class PlayerVoice_VoiceType : int32_t {
     Toggle = 2,
 };
 
-enum class ProfilerStatsStates : int32_t {
-    Initial_Load = 0,
-    Scene_Load = 1,
-    SplashScreen_Headphones = 2,
-    Main_Menu = 3,
-    Tanglewood_Street_House = 4,
-    Asylum2 = 5,
-    Edgefield_Street_House = 6,
-    Ridgeview_Road_House = 7,
-    Brownstone_High_School = 8,
-    Bleasdale_Farmhouse = 9,
-    Grafton_Farmhouse = 10,
-    Prison = 11,
-    Willow_Street_House = 12,
-    Maple_Lodge_Campsite = 13,
-    Camp_Woodwind = 14,
-    Tutorial_V2 = 15,
-    Lighthouse = 16,
+enum class u__d25__d1d__d2c__d23__d2e__d23__d2a__d2f__d1e__u__d34__d32__d30__d26__d3a__d2e__d2c__d22__d21_ : int32_t {
+    Difficulty = 0,
+    Equipment = 1,
+    Map = 2,
+    Money = 3,
+    Prestige = 4,
+    Theme = 5,
+    Cosmetic = 6,
 };
 
-enum class ProgressBar_DisplayType : int32_t {
-    Percentage = 0,
-    Amount = 1,
-};
-
-enum class Question_QuestionType : int32_t {
-    none = 0,
-    difficulty = 1,
-    location = 2,
-    age = 3,
-    gender = 4,
-    sanity = 5,
-    victim = 6,
-    dead = 7,
-    roomAmount = 8,
-    sanityLevel = 9,
-    sanitySpecificLevel = 10,
-    bone = 11,
-    purpose = 12,
-    hideAndSeek = 13,
-    death = 14,
-    knockKnock = 15,
-    marco = 16,
-    feeling = 17,
-    end = 18,
-    insane = 19,
-    everyone = 20,
-    close = 21,
-};
-
-enum class ReportSystem_ReportCategory : int32_t {
+enum class u__d32__d2b__d29__d2c__d36__d35__d35__d21__d28__ReportCategory : int32_t {
     None = 0,
     HackingCheating = 1,
     HateSpeech = 2,
@@ -678,135 +6803,23 @@ enum class ReportSystem_ReportCategory : int32_t {
     OffensiveName = 5,
 };
 
-enum class RoleType : int32_t {
-    None = 0,
-    Developer = 1,
-    Discord = 2,
-    Creator = 3,
-    Translator = 4,
-    Competition = 5,
-    Artist = 6,
-    Holiday22 = 7,
-    Easter23 = 8,
-    Halloween23 = 9,
-    Holiday23 = 10,
-    Easter24 = 11,
-    Halloween24 = 12,
-    Holiday24 = 13,
-    Easter25 = 14,
-    Halloween25 = 15,
-    Holiday25 = 16,
-    ApocalypseBronze = 17,
-    ApocalypseSilver = 18,
-    ApocalypseGold = 19,
-    LighthouseKeeper = 20,
-    LighthouseFerryman = 21,
-    Ranger = 22,
-    Inmate = 23,
-    Halloween24Foil = 24,
-    Holiday24Foil = 25,
-    Easter24Foil = 26,
-    AchievementHunter = 27,
-    Halloween25Foil = 28,
-    Holiday25Foil = 29,
-    Easter25Foil = 30,
+enum class u__d2c__d1f__d2a__d3a__d2a__d24__d31__d31__d27__u__d1e__d32__d29__d32__d30__d2c__d34__d26__d31_ : int32_t {
+    Denied = 0,
+    CanContinue = 1,
 };
 
-enum class SaveControl_VariableType : int32_t {
-    Bool = 0,
-    Int = 1,
-    Float = 2,
-    String = 3,
-};
-
-enum class SaveFile : int32_t {
-    Progression = 0,
-    Settings = 1,
-};
-
-enum class SeasonalEventController_SeasonalEventType : int32_t {
-    None = 0,
-    Holiday = 1,
-    Halloween = 2,
-    Easter = 3,
-};
-
-enum class SoundSensor_SensorSizes : int32_t {
-    None = 0,
-    Five = 1,
-    Ten = 2,
-    Fifteen = 4,
-};
-
-enum class SpeechRecognitionController_RecognitionType : int32_t {
-    Vosk = 0,
-    Windows = 1,
-    None = 2,
-};
-
-enum class StandardShaderUtils_BlendMode : int32_t {
-    Opaque = 0,
-    Cutout = 1,
-    Fade = 2,
-    Transparent = 3,
-};
-
-enum class StatType : int32_t {
-    Number = 0,
-    Distance = 1,
-    Percent = 2,
-    Currency = 3,
-    Time = 4,
-    String = 5,
-    Map = 6,
-};
-
-enum class StoreItem_Feature : int32_t {
-    Default = 0,
-    Float = 1,
-    Quality = 2,
-};
-
-enum class StoreItem_EquipmentType : int32_t {
-    Crucifix = 0,
-    DOTS = 1,
-    EMFReader = 2,
-    Firelight = 3,
-    Flashlight = 4,
-    GhostWriting = 5,
-    HeadMounted = 6,
-    Igniter = 7,
-    Incense = 8,
-    MotionSensor = 9,
-    ParabolicMicrophone = 10,
-    PhotoCamera = 11,
-    Salt = 12,
-    SanityMedication = 13,
-    SoundRecorder = 14,
-    SoundSensor = 15,
-    SpiritBox = 16,
-    Thermometer = 17,
-    Tripod = 18,
-    UVLight = 19,
-    VideoCamera = 20,
-};
-
-enum class StoreSDKManager_StoreSDKType : int32_t {
-    steam = 0,
-    viveport = 1,
-    PlayStation = 2,
-    Xbox = 3,
-};
-
-enum class StoreSDKManager_StoreBranchType : int32_t {
-    Main = 0,
-    Developer = 1,
-    Arcade = 2,
-};
-
-enum class StoreSDKManager_VoiceChatType : int32_t {
-    Dissonance = 0,
-    Photon = 1,
+enum class u__d2c__d1f__d2a__d3a__d2a__d24__d31__d31__d27__u__d2b__d23__d2e__d2e__d2f__d1d__d30__d25__d32_ : int32_t {
+    ErrorUnknown = 0,
+    DeniedNeedsPremium = 1,
+    Denied = 2,
+    IsOffline = 3,
+    FirstPartyServiceUnreachable = 4,
+    GameRequiresUpdate = 5,
+    SystemRequiresUpdate = 6,
+    UGSAuthFailed = 7,
+    RequiresAnUpsell = 8,
+    CanContinue = 9,
+    Banned = 10,
 };
 
 enum class StoreSDKManager_MultiplayerActivityType : int32_t {
@@ -822,17 +6835,187 @@ enum class StoreSDKManager_OnEnterRoomState : int32_t {
     PlayerSessionBlockedPlayerInside = 1,
 };
 
-enum class TarotCards_TarotCardType : int32_t {
-    Fool = 0,
-    WheelOfFortune = 1,
-    Tower = 2,
-    Devil = 3,
-    Death = 4,
-    Hermit = 5,
-    Moon = 6,
-    Sun = 7,
-    HighPriestess = 8,
-    HangedMan = 9,
+enum class StoreSDKManager_StoreBranchType : int32_t {
+    Main = 0,
+    Developer = 1,
+    Arcade = 2,
+};
+
+enum class StoreSDKManager_VoiceChatType : int32_t {
+    Dissonance = 0,
+    Photon = 1,
+};
+
+enum class StoreSDKManager_u__d2f__d26__d21__d1f__d31__d1d__d2b__d30__d37_ : int32_t {
+    steam = 0,
+    viveport = 1,
+    PlayStation = 2,
+    Xbox = 3,
+    Switch2 = 4,
+};
+
+enum class Map_u__d36__d2d__d25__d3b__d28__d1d__d34__d38__d2a_ : int32_t {
+    None = 0,
+    EditorOnly = 1,
+    DoNotUse = 2,
+    DoNotUse2 = 4,
+};
+
+enum class RecipeItem_u__d39__d33__d2f__d2e__d38__d22__d24__d2d__d24_ : int32_t {
+    None = 0,
+    Item1 = 1,
+    Item2 = 2,
+    Item3 = 3,
+    Item4 = 4,
+    Item5 = 5,
+    Item6 = 6,
+    Item7 = 7,
+    Item8 = 8,
+    Item9 = 9,
+    Item10 = 10,
+    Item11 = 11,
+    Item12 = 12,
+};
+
+enum class RecipePot_u__d3a__d37__d20__d34__d38__d28__d21__d1e__d1c_ : int32_t {
+    WrongItem = 0,
+    CorrectItem = 1,
+    RecipeComplete = 2,
+};
+
+enum class u__d2b__d23__d30__d25__d3b__d1e__d33__d25__d24__GraphicsQuality : int32_t {
+    Balanced = 0,
+    Performance = 1,
+    Count = 2,
+};
+
+enum class u__d33__d34__d3b__d22__d38__d31__d29__d30__d2c__u__d36__d25__d37__d2b__d3a__d31__d26__d27__d26_ : int32_t {
+    Custom = 0,
+    VeryLow = 1,
+    Low = 2,
+    Medium = 3,
+    High = 4,
+    VeryHigh = 5,
+    Extreme = 6,
+    ROGAllyBalanced = 7,
+    ROGAllyXBalanced = 8,
+    Count = 9,
+};
+
+enum class u__d29__d23__d2d__d2b__d34__d34__d1f__d25__d35__u__d20__d30__d1e__d35__d31__d2b__d2d__d1c__d20_ : int32_t {
+    None = 0,
+    SteamDeck = 1,
+    ROGAlly = 2,
+    ROGAllyX = 3,
+};
+
+enum class DOTweenAnimation_AnimationType : int32_t {
+    None = 0,
+    Move = 1,
+    LocalMove = 2,
+    Rotate = 3,
+    LocalRotate = 4,
+    Scale = 5,
+    Color = 6,
+    Fade = 7,
+    Text = 8,
+    PunchPosition = 9,
+    PunchRotation = 10,
+    PunchScale = 11,
+    ShakePosition = 12,
+    ShakeRotation = 13,
+    ShakeScale = 14,
+    CameraAspect = 15,
+    CameraBackgroundColor = 16,
+    CameraFieldOfView = 17,
+    CameraOrthoSize = 18,
+    CameraPixelRect = 19,
+    CameraRect = 20,
+    UIWidthHeight = 21,
+    FillAmount = 22,
+};
+
+enum class DOTweenAnimation_TargetType : int32_t {
+    Unset = 0,
+    Camera = 1,
+    CanvasGroup = 2,
+    Image = 3,
+    Light = 4,
+    RectTransform = 5,
+    Renderer = 6,
+    SpriteRenderer = 7,
+    Rigidbody = 8,
+    Rigidbody2D = 9,
+    Text = 10,
+    Transform = 11,
+    tk2dBaseSprite = 12,
+    tk2dTextMesh = 13,
+    TextMeshPro = 14,
+    TextMeshProUGUI = 15,
+};
+
+enum class DOTweenAnimation_TweenType : int32_t {
+    DOBlendableLocalRotateBy = 0,
+    DOBlendableLocalRotateTo = 1,
+    DOBlendableLocalRotateToFrom = 2,
+    DOShakeRotation = 3,
+};
+
+enum class DateControl_DateControlType : int32_t {
+    None = 0,
+    SteamID = 1,
+    Range = 2,
+    Day = 4,
+    Month = 8,
+    Year = 16,
+};
+
+enum class FixedEventTrigger_Targets : int32_t {
+    Player = 1,
+    Ghost = 2,
+};
+
+enum class InteractEffects2_CoroutineAction : int32_t {
+    Tick = 0,
+    Cancel = 1,
+};
+
+enum class InteractEffects2_u__d34__d23__d3a__d31__d24__d1c__d31__d2d__d34_ : int32_t {
+    ExecuteAll = 0,
+    ExecuteRandomOne = 1,
+};
+
+enum class InteractEffects2_ToggleAnimationAction_u__d36__d36__d2b__d28__d1c__d31__d24__d22__d30_ : int32_t {
+    Reset = 0,
+    Pause = 1,
+};
+
+enum class InteractEffects2_PlayParticleSystem_u__d1c__d37__d21__d3b__d37__d2f__d2c__d24__d34_ : int32_t {
+    Play = 0,
+    Restart = 1,
+    Toggle = 2,
+};
+
+enum class MeshRandomizer_SetType : int32_t {
+    OnEnable = 1,
+    OnStart = 2,
+};
+
+enum class PlatformControl_u__d35__d20__d32__d1c__d28__d23__d2d__d22__d21_ : int32_t {
+    Achievement = 0,
+    Platform = 1,
+};
+
+enum class ProgressBar_DisplayType : int32_t {
+    Percentage = 0,
+    Amount = 1,
+};
+
+enum class SaveControl_VariableType : int32_t {
+    Bool = 0,
+    Int = 1,
+    Float = 2,
+    String = 3,
 };
 
 enum class TextToTextMeshPro_TextType : int32_t {
@@ -840,38 +7023,29 @@ enum class TextToTextMeshPro_TextType : int32_t {
     Scene = 1,
 };
 
-enum class Tier : int32_t {
-    One = 0,
-    Two = 1,
-    Three = 2,
+enum class TwitchLoginUI_u__d2f__d3a__d2c__d32__d30__d1e__d35__d37__d22_ : int32_t {
+    Good = 0,
+    ContactingTwitch = 1,
+    LinkActivate = 2,
+    LikeStartFailed = 3,
+    LoginSuccessful = 4,
+    LoginFailed = 5,
+    LinkSuccessful = 6,
+    LinkExpired = 7,
+    LinkCancelled = 8,
 };
 
-enum class TimePeriod : int32_t {
-    Daily = 0,
-    Weekly = 1,
-    Monthly = 2,
-    Unlimited = 3,
+enum class CameraFocusController_u__d27__d32__d28__d34__d32__d1c__d1f__d30__d24_ : int32_t {
+    Standalone = 0,
+    Main = 1,
+    Left = 2,
+    Right = 3,
 };
 
-enum class ToggleState : int32_t {
-    Empty = 0,
-    Ticked = 1,
-    CrossedOut = 2,
-};
-
-enum class Torch_LightType : int32_t {
-    normal = 0,
-    blacklight = 1,
-    infrared = 2,
-};
-
-enum class Unlock_UnlockType : int32_t {
-    Difficulty = 0,
-    Equipment = 1,
-    Map = 2,
-    Money = 3,
-    Prestige = 4,
-    Theme = 5,
+enum class ObjectFollower_u__d36__d36__d39__d31__d2f__d36__d29__d2d__d32_ : int32_t {
+    Update = 0,
+    LateUpdate = 1,
+    FixedUpdate = 2,
 };
 
 enum class VRSocket_SocketType : int32_t {
@@ -879,41 +7053,19139 @@ enum class VRSocket_SocketType : int32_t {
     HeadCam = 1,
     Tripod = 2,
     Belt = 3,
+    DowsingRods = 4,
 };
 
-enum class VivoxChannelType : int32_t {
-    Positional = 0,
-    NonPositional = 1,
+enum class Viveport_Locale : int32_t {
+    US = 0,
+    DE = 1,
+    JP = 2,
+    KR = 3,
+    RU = 4,
+    CN = 5,
+    TW = 6,
+    FR = 7,
 };
 
-enum class Wish_WishType : int32_t {
+enum class Viveport_Internal_EAchievementDisplayAttribute : int32_t {
+    k_EAchievementDisplayAttributeName = 0,
+    k_EAchievementDisplayAttributeDesc = 1,
+    k_EAchievementDisplayAttributeHidden = 2,
+};
+
+enum class Viveport_Internal_ELeaderboardDataRequest : int32_t {
+    k_ELeaderboardDataRequestGlobal = 0,
+    k_ELeaderboardDataRequestGlobalAroundUser = 1,
+    k_ELeaderboardDataRequestLocal = 2,
+    k_ELeaderboardDataRequestLocaleAroundUser = 3,
+};
+
+enum class Viveport_Internal_ELeaderboardDataTimeRange : int32_t {
+    k_ELeaderboardDataScropeAllTime = 0,
+    k_ELeaderboardDataScropeDaily = 1,
+    k_ELeaderboardDataScropeWeekly = 2,
+    k_ELeaderboardDataScropeMonthly = 3,
+};
+
+enum class Viveport_Internal_ELeaderboardDisplayType : int32_t {
+    k_ELeaderboardDisplayTypeNone = 0,
+    k_ELeaderboardDisplayTypeNumeric = 1,
+    k_ELeaderboardDisplayTypeTimeSeconds = 2,
+    k_ELeaderboardDisplayTypeTimeMilliSeconds = 3,
+};
+
+enum class Viveport_Internal_ELeaderboardSortMethod : int32_t {
+    k_ELeaderboardSortMethodNone = 0,
+    k_ELeaderboardSortMethodAscending = 1,
+    k_ELeaderboardSortMethodDescending = 2,
+};
+
+enum class Viveport_Internal_ELeaderboardUploadScoreMethod : int32_t {
+    k_ELeaderboardUploadScoreMethodNone = 0,
+    k_ELeaderboardUploadScoreMethodKeepBest = 1,
+    k_ELeaderboardUploadScoreMethodForceUpdate = 2,
+};
+
+enum class Viveport_Internal_ELocale : int32_t {
+    k_ELocaleUS = 0,
+    k_ELocaleDE = 1,
+    k_ELocaleJP = 2,
+    k_ELocaleKR = 3,
+    k_ELocaleRU = 4,
+    k_ELocaleCN = 5,
+    k_ELocaleTW = 6,
+    k_ELocaleFR = 7,
+};
+
+enum class Viveport_Internal_ESubscriptionTransactionType : int32_t {
+    UNKNOWN = 0,
+    PAID = 1,
+    REDEEM = 2,
+    FREEE_TRIAL = 3,
+};
+
+enum class SubscriptionStatus_Platform : int32_t {
+    Windows = 0,
+    Android = 1,
+};
+
+enum class SubscriptionStatus_TransactionType : int32_t {
+    Unknown = 0,
+    Paid = 1,
+    Redeem = 2,
+    FreeTrial = 3,
+};
+
+enum class UserStats_AchievementDisplayAttribute : int32_t {
+    Name = 0,
+    Desc = 1,
+    Hidden = 2,
+};
+
+enum class UserStats_LeaderBoardDiaplayType : int32_t {
     None = 0,
-    Random = 1,
-    SeeGhost = 2,
-    Activity = 3,
-    Sanity = 4,
-    Trap = 5,
-    Revive = 6,
-    Safe = 7,
-    Leave = 8,
-    Knowledge = 9,
-    LightRain = 10,
-    HeavyRain = 11,
+    Numeric = 1,
+    TimeSeconds = 2,
+    TimeMilliSeconds = 3,
+};
+
+enum class UserStats_LeaderBoardRequestType : int32_t {
+    GlobalData = 0,
+    GlobalDataAroundUser = 1,
+    LocalData = 2,
+    LocalDataAroundUser = 3,
+};
+
+enum class UserStats_LeaderBoardScoreMethod : int32_t {
+    None = 0,
+    KeepBest = 1,
+    ForceUpdate = 2,
+};
+
+enum class UserStats_LeaderBoardSortMethod : int32_t {
+    None = 0,
+    Ascending = 1,
+    Descending = 2,
+};
+
+enum class UserStats_LeaderBoardTimeRange : int32_t {
+    AllTime = 0,
+    Daily = 1,
+    Weekly = 2,
+    Monthly = 3,
+};
+
+enum class ArcadeLeaderboard_LeaderboardTimeRange : int32_t {
+    AllTime = 0,
+};
+
+enum class FollowTarget_MoveType : int32_t {
+    Normal = 0,
+    Late = 1,
+    Physics = 2,
+};
+
+enum class PlatformSpecificContent_BuildTargetGroup : int32_t {
+    Standalone = 0,
+    Mobile = 1,
+};
+
+enum class TimedObjectActivator_Action : int32_t {
+    Activate = 0,
+    Deactivate = 1,
+    Destroy = 2,
+    ReloadLevel = 3,
+    Call = 4,
+};
+
+enum class WaypointProgressTracker_ProgressStyle : int32_t {
+    SmoothAlongRoute = 0,
+    PointToPoint = 1,
+};
+
+enum class u__d2b__d33__d2d__d1d__d2b__d30__d34__d34__d1f__ActiveInputMethod : int32_t {
+    Hardware = 0,
+    Touch = 1,
+};
+
+enum class Joystick_u__d1d__d1d__d25__d38__d3b__d1f__d1e__d36__d1e_ : int32_t {
+    Both = 0,
+    OnlyHorizontal = 1,
+    OnlyVertical = 2,
+};
+
+enum class TiltInput_AxisOptions : int32_t {
+    ForwardAxis = 0,
+    SidewaysAxis = 1,
+};
+
+enum class TiltInput_AxisMapping_MappingType : int32_t {
+    NamedAxis = 0,
+    MousePositionX = 1,
+    MousePositionY = 2,
+    MousePositionZ = 3,
+};
+
+enum class TouchPad_ControlStyle : int32_t {
+    Absolute = 0,
+    Relative = 1,
+    Swipe = 2,
+};
+
+enum class TouchPad_u__d2b__d28__d30__d1d__d1d__d37__d26__d32__d29_ : int32_t {
+    Both = 0,
+    OnlyHorizontal = 1,
+    OnlyVertical = 2,
+};
+
+enum class Settings_HelpTypes : int32_t {
+    None = 0,
+    IncludeSystemSpecsHelp = 1,
+    ProvideCustomUserID = 2,
+};
+
+enum class Settings_InspectorStates : int32_t {
+    Account = 0,
+    Basic = 1,
+    Debugging = 2,
+    Pref = 3,
+};
+
+enum class Settings_MessageTypes : int32_t {
+    None = 0,
+    Error = 1,
+    Info = 2,
+    Warning = 3,
+};
+
+enum class TwitchDropsStatus_TwitchDropStatusStatus : int32_t {
+    Disabled = 0,
+    Enabled = 1,
+};
+
+enum class BenchmarkTask_EndCondition : int32_t {
+    Immediate = 0,
+    Delay = 1,
+    OnSceneLoad = 2,
+    OnContinue = 3,
+};
+
+enum class DebugOverlay_u__d2b__d2b__d2b__d37__d2d__d29__d2c__d24__d2d_ : int32_t {
+    None = 0,
+    BuildInfo = 1,
+    Stats = 2,
+};
+
+enum class EventTaskObjectActivator_u__d24__d3b__d37__d2c__d2e__d2b__d29__d23__d3a_ : int32_t {
+    HideIfCompleted = 0,
+    ShowIfCompleted = 1,
+    EnableComponentIfCompleted = 2,
+    DisableComponentIfCompleted = 3,
+    EnableCallbackIfCompleted = 4,
+    DisableCallbackIfCompleted = 5,
+};
+
+enum class ExitGames_Client_Photon_ConnectionProtocol : int32_t {
+    Udp = 0,
+    Tcp = 1,
+    WebSocket = 4,
+    WebSocketSecure = 5,
+};
+
+enum class ExitGames_Client_Photon_ConnectionStateValue : int32_t {
+    Disconnected = 0,
+    Connecting = 1,
+    Connected = 3,
+    Disconnecting = 4,
+    AcknowledgingDisconnect = 5,
+    Zombie = 6,
+};
+
+enum class ExitGames_Client_Photon_DebugLevel : int32_t {
+    OFF = 0,
+    ERROR_ = 1,
+    WARNING = 2,
+    INFO = 3,
+    ALL = 5,
+};
+
+enum class ExitGames_Client_Photon_DeliveryMode : int32_t {
+    Unreliable = 0,
+    Reliable = 1,
+    UnreliableUnsequenced = 2,
+    ReliableUnsequenced = 3,
+};
+
+enum class ExitGames_Client_Photon_EgMessageType : int32_t {
+    Init = 0,
+    InitResponse = 1,
+    Operation = 2,
+    OperationResponse = 3,
+    Event = 4,
+    DisconnectReason = 5,
+    InternalOperationRequest = 6,
+    InternalOperationResponse = 7,
+    Message = 8,
+    RawMessage = 9,
+};
+
+enum class ExitGames_Client_Photon_InitV3Flags : int32_t {
+    NoFlags = 0,
+    EncryptionFlag = 1,
+    IPv6Flag = 2,
+    ReleaseSdkFlag = 4,
+};
+
+enum class ExitGames_Client_Photon_PeerStateValue : int32_t {
+    Disconnected = 0,
+    Connecting = 1,
+    InitializingApplication = 10,
+    Connected = 3,
+    Disconnecting = 4,
+};
+
+enum class ExitGames_Client_Photon_PhotonSocketError : int32_t {
+    Success = 0,
+    Skipped = 1,
+    NoData = 2,
+    Exception = 3,
+    Busy = 4,
+};
+
+enum class ExitGames_Client_Photon_PhotonSocketState : int32_t {
+    Disconnected = 0,
+    Connecting = 1,
+    Connected = 2,
+    Disconnecting = 3,
+};
+
+enum class ExitGames_Client_Photon_SerializationProtocol : int32_t {
+    GpBinaryV16 = 0,
+    GpBinaryV18 = 1,
+};
+
+enum class ExitGames_Client_Photon_StatusCode : int32_t {
+    Connect = 1024,
+    Disconnect = 1025,
+    Exception = 1026,
+    ExceptionOnConnect = 1023,
+    ServerAddressInvalid = 1050,
+    DnsExceptionOnConnect = 1051,
+    SecurityExceptionOnConnect = 1022,
+    SendError = 1030,
+    ExceptionOnReceive = 1039,
+    TimeoutDisconnect = 1040,
+    DisconnectByServerTimeout = 1041,
+    DisconnectByServerUserLimit = 1042,
+    DisconnectByServerLogic = 1043,
+    DisconnectByServerReasonUnknown = 1044,
+    EncryptionEstablished = 1048,
+    EncryptionFailedToEstablish = 1049,
+};
+
+enum class ExitGames_Client_Photon_TargetFrameworks : int32_t {
+    Unknown = 0,
+    Net35 = 1,
+    NetStandard20 = 2,
+    Metro = 3,
+};
+
+enum class ExitGames_Client_Photon_StructWrapping_Pooling : int32_t {
+    Disconnected = 0,
+    Connected = 1,
+    ReleaseOnUnwrap = 2,
+    Readonly = 4,
+    CheckedOut = 8,
+};
+
+enum class ExitGames_Client_Photon_StructWrapping_WrappedType : int32_t {
+    Unknown = 0,
+    Bool = 1,
+    Byte = 2,
+    Int16 = 3,
+    Int32 = 4,
+    Int64 = 5,
+    Single = 6,
+    Double = 7,
+};
+
+enum class LIV_SDK_Unity_FEATURES : int64_t {
+    NONE = 0,
+    BACKGROUND_RENDER = 1,
+    FOREGROUND_RENDER = 2,
+    COMPLEX_CLIP_PLANE = 4,
+    BACKGROUND_DEPTH_RENDER = 8,
+    OVERRIDE_POST_PROCESSING = 16,
+    FIX_FOREGROUND_ALPHA = 32,
+    GROUND_CLIP_PLANE = 64,
+    RELEASE_CONTROL = 32768,
+    OPTIMIZED_RENDER = 268435456,
+    INTERLACED_RENDER = 536870912,
+    DEBUG_CLIP_PLANE = 281474976710656,
+};
+
+enum class LIV_SDK_Unity_INVALIDATION_FLAGS : int32_t {
+    NONE = 0,
+    HMD_CAMERA = 1,
+    STAGE = 2,
+    MR_CAMERA_PREFAB = 4,
+    EXCLUDE_BEHAVIOURS = 8,
+};
+
+enum class LIV_SDK_Unity_PRIORITY : int32_t {
+    NONE = 0,
+    GAME = 63,
+};
+
+enum class LIV_SDK_Unity_RENDERING_PIPELINE : int32_t {
+    UNDEFINED = 0,
+    FORWARD = 1,
+    DEFERRED = 2,
+    VERTEX_LIT = 3,
+    UNIVERSAL = 4,
+    HIGH_DEFINITION = 5,
+};
+
+enum class LIV_SDK_Unity_TEXTURE_COLOR_SPACE : int32_t {
+    UNDEFINED = 0,
+    LINEAR = 1,
+    SRGB = 2,
+};
+
+enum class LIV_SDK_Unity_TEXTURE_DEVICE : int32_t {
+    UNDEFINED = 0,
+    RAW = 1,
+    DIRECTX = 2,
+    OPENGL = 3,
+    VULKAN = 4,
+    METAL = 5,
+};
+
+enum class LIV_SDK_Unity_TEXTURE_FORMAT : int32_t {
+    UNDEFINED = 0,
+    ARGB32 = 10,
+};
+
+enum class LIV_SDK_Unity_TEXTURE_ID : int32_t {
+    UNDEFINED = 0,
+    BACKGROUND_COLOR_BUFFER_ID = 10,
+    FOREGROUND_COLOR_BUFFER_ID = 20,
+    OPTIMIZED_COLOR_BUFFER_ID = 30,
+};
+
+enum class LIV_SDK_Unity_TEXTURE_TYPE : int32_t {
+    UNDEFINED = 0,
+    COLOR_BUFFER = 1,
+};
+
+enum class u__d2f__d20__d2f__d31__d27__d1c__d1e__d1d__d2a__LineBreak : int32_t {
+    None = 0,
+    CRLF = 1,
+    LF = 2,
+    CR = 3,
+};
+
+enum class EasyColliderRotateDuplicate_ROTATE_AXIS : int32_t {
+    X = 0,
+    Y = 1,
+    Z = 2,
+};
+
+enum class EffectAbstractBase_ComponentsToChange : int32_t {
+    UnityLight = 1,
+    VolumetricLightBeam = 2,
+    VolumetricDustParticles = 4,
+};
+
+enum class BeamGeometryHD_InvalidTexture : int32_t {
+    Null = 0,
+    NoDepth = 1,
+};
+
+enum class VolumetricShadowHD_u__d21__d29__d2d__d2a__d3a__d2a__d23__d39__d2f_ : int32_t {
+    RenderLoop = 0,
+    OnEnable = 1,
+    EditorUpdate = 2,
+    User = 3,
+};
+
+enum class u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__BlendingMode : int32_t {
+    Additive = 0,
+    SoftAdditive = 1,
+    TraditionalTransparency = 2,
+    Count = 3,
+};
+
+enum class u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__ColorGradient : int32_t {
+    Off = 0,
+    MatrixLow = 1,
+    MatrixHigh = 2,
+    Count = 3,
+};
+
+enum class u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__ZWrite : int32_t {
+    Off = 0,
+    On = 1,
+};
+
+enum class u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__u__d20__d39__d24__d27__d29__d25__d3b__d2d__d27_ : int32_t {
+    Off = 0,
+    On = 1,
+    Count = 2,
+};
+
+enum class u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__u__d34__d20__d33__d3b__d33__d37__d31__d1c__d38__DynamicOcclusion : int32_t {
+    Off = 0,
+    ClippingPlane = 1,
+    DepthTexture = 2,
+    Count = 3,
+};
+
+enum class u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__u__d34__d20__d33__d3b__d33__d37__d31__d1c__d38__ShaderAccuracy : int32_t {
+    Fast = 0,
+    High = 1,
+    Count = 2,
+};
+
+enum class u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__u__d34__d20__d33__d3b__d33__d37__d31__d1c__d38__u__d20__d23__d36__d2b__d2e__d32__d2c__d36__d1d_ : int32_t {
+    Off = 0,
+    On = 1,
+    Count = 2,
+};
+
+enum class u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__u__d34__d20__d33__d3b__d33__d37__d31__d1c__d38__u__d36__d38__d1e__d2c__d2f__d35__d2d__d27__d28_ : int32_t {
+    Off = 0,
+    On = 1,
+    Count = 2,
+};
+
+enum class u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__u__d37__d2a__d2a__d29__d2a__d33__d2c__d33__d22__Attenuation : int32_t {
+    Linear = 0,
+    Quadratic = 1,
+    Count = 2,
+};
+
+enum class u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__u__d37__d2a__d2a__d29__d2a__d33__d2c__d33__d22__Cookie : int32_t {
+    Off = 0,
+    SingleChannel = 1,
+    RGBA = 2,
+    Count = 3,
+};
+
+enum class u__d28__d36__d1f__d35__d21__d2a__d1c__d1c__d20__u__d37__d2a__d2a__d29__d2a__d33__d2c__d33__d22__u__d2c__d2a__d23__d35__d2e__d31__d1e__d38__d35_ : int32_t {
+    Off = 0,
+    On = 1,
+    Count = 2,
+};
+
+enum class u__d25__d3a__d34__d32__d39__d25__d27__d27__d3a__CapMode : int32_t {
+    None = 0,
+    OneVertexPerCap_1Cap = 1,
+    OneVertexPerCap_2Caps = 2,
+    SpecificVerticesPerCap_1Cap = 3,
+    SpecificVerticesPerCap_2Caps = 4,
+};
+
+enum class DynamicOcclusionAbstractBase_u__d36__d1d__d21__d3b__d3a__d3b__d30__d37__d2d_ : int32_t {
+    RenderLoop = 0,
+    OnEnable = 1,
+    EditorUpdate = 2,
+    User = 3,
+};
+
+enum class DynamicOcclusionRaycasting_Direction : int32_t {
+    Up = 0,
+    Down = 1,
+    Left = 2,
+    Right = 3,
+    Max2D = 1,
+    Max3D = 3,
+};
+
+enum class TriggerZone_TriggerZoneUpdateRate : int32_t {
+    OnEnable = 0,
+    OnOcclusionChange = 1,
+};
+
+enum class u__d37__d32__d2f__d31__d34__d31__d2d__d39__d27__FloatPackingPrecision : int32_t {
+    High = 64,
+    Low = 8,
+    Undef = 0,
+};
+
+enum class VolumetricLightBeamAbstractBase_AttachedLightType : int32_t {
+    NoLight = 0,
+    OtherLight = 1,
+    SpotLight = 2,
+};
+
+enum class ASPReadme_SampleRPType : int32_t {
+    Builtin = 0,
+    HDRP = 1,
+    URP = 2,
+    None = 3,
+};
+
+enum class GameAnalyticsSDK_Net_EGAErrorSeverity : int32_t {
+    Undefined = 0,
+    Debug = 1,
+    Info = 2,
+    Warning = 3,
+    Error = 4,
+    Critical = 5,
+};
+
+enum class GameAnalyticsSDK_Net_EGALoggerMessageType : int32_t {
+    Error = 0,
+    Warning = 1,
+    Info = 2,
+    Debug = 3,
+};
+
+enum class GameAnalyticsSDK_Net_EGAProgressionStatus : int32_t {
+    Undefined = 0,
+    Start = 1,
+    Complete = 2,
+    Fail = 3,
+};
+
+enum class GameAnalyticsSDK_Net_EGAResourceFlowType : int32_t {
+    Undefined = 0,
+    Source = 1,
+    Sink = 2,
+};
+
+enum class GameAnalyticsSDK_Net_Utilities_JSONNodeType : int32_t {
+    Array = 1,
+    Object = 2,
+    String = 3,
+    Number = 4,
+    NullValue = 5,
+    Boolean = 6,
+    None = 7,
+    Custom = 255,
+};
+
+enum class GameAnalyticsSDK_Net_Utilities_JSONTextMode : int32_t {
+    Compact = 0,
+    Indent = 1,
+};
+
+enum class GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflateStrategy : int32_t {
+    Default = 0,
+    Filtered = 1,
+    HuffmanOnly = 2,
+};
+
+enum class GameAnalyticsSDK_Net_Http_EGAHTTPApiResponse : int32_t {
+    NoResponse = 0,
+    BadResponse = 1,
+    RequestTimeout = 2,
+    JsonEncodeFailed = 3,
+    JsonDecodeFailed = 4,
+    InternalServerError = 5,
+    BadRequest = 6,
+    Unauthorized = 7,
+    UnknownResponseCode = 8,
+    Ok = 9,
+    Created = 10,
+};
+
+enum class GA_MiniJSON_Parser_TOKEN : int32_t {
+    NONE = 0,
+    CURLY_OPEN = 1,
+    CURLY_CLOSE = 2,
+    SQUARED_OPEN = 3,
+    SQUARED_CLOSE = 4,
+    COLON = 5,
+    COMMA = 6,
+    STRING = 7,
+    NUMBER = 8,
+    TRUE_ = 9,
+    FALSE_ = 10,
+    NULL_ = 11,
+};
+
+enum class XRSlider_Axis : int32_t {
+    Horizontal = 0,
+    Vertical = 1,
+};
+
+enum class XRSlider_Direction : int32_t {
+    LeftToRight = 0,
+    RightToLeft = 1,
+    BottomToTop = 2,
+    TopToBottom = 3,
+};
+
+enum class UnityEngine_AdditionalCanvasShaderChannels : int32_t {
+    None = 0,
+    TexCoord1 = 1,
+    TexCoord2 = 2,
+    TexCoord3 = 4,
+    Normal = 8,
+    Tangent = 16,
+};
+
+enum class UnityEngine_AnimationEventSource : int32_t {
+    NoSource = 0,
+    Legacy = 1,
+    Animator = 2,
+};
+
+enum class UnityEngine_AnimatorControllerParameterType : int32_t {
+    Float = 1,
+    Int = 3,
+    Bool = 4,
+    Trigger = 9,
+};
+
+enum class UnityEngine_AnimatorCullingMode : int32_t {
+    AlwaysAnimate = 0,
+    CullUpdateTransforms = 1,
+    CullCompletely = 2,
+};
+
+enum class UnityEngine_AnimatorUpdateMode : int32_t {
+    Normal = 0,
+    Fixed = 1,
+    UnscaledTime = 2,
+};
+
+enum class UnityEngine_AnisotropicFiltering : int32_t {
+    Disable = 0,
+    Enable = 1,
+    ForceEnable = 2,
+};
+
+enum class UnityEngine_ApplicationInstallMode : int32_t {
+    Unknown = 0,
+    Store = 1,
+    DeveloperBuild = 2,
+    Adhoc = 3,
+    Enterprise = 4,
+    Editor = 5,
+};
+
+enum class UnityEngine_ApplicationMemoryUsage : int32_t {
+    Unknown = 0,
+    Low = 1,
+    Medium = 2,
+    High = 3,
+    Critical = 4,
+};
+
+enum class UnityEngine_ApplicationSandboxType : int32_t {
+    Unknown = 0,
+    NotSandboxed = 1,
+    Sandboxed = 2,
+    SandboxBroken = 3,
+};
+
+enum class UnityEngine_AudioDataLoadState : int32_t {
+    Unloaded = 0,
+    Loading = 1,
+    Loaded = 2,
+    Failed = 3,
+};
+
+enum class UnityEngine_AudioRolloffMode : int32_t {
+    Logarithmic = 0,
+    Linear = 1,
+    Custom = 2,
+};
+
+enum class UnityEngine_AudioSourceCurveType : int32_t {
+    CustomRolloff = 0,
+    SpatialBlend = 1,
+    ReverbZoneMix = 2,
+    Spread = 3,
+};
+
+enum class UnityEngine_AudioSpeakerMode : int32_t {
+    Raw = 0,
+    Mono = 1,
+    Stereo = 2,
+    Quad = 3,
+    Surround = 4,
+    Mode5point1 = 5,
+    Mode7point1 = 6,
+    Prologic = 7,
+};
+
+enum class UnityEngine_AudioType : int32_t {
+    UNKNOWN = 0,
+    ACC = 1,
+    AIFF = 2,
+    IT = 10,
+    MOD = 12,
+    MPEG = 13,
+    OGGVORBIS = 14,
+    S3M = 17,
+    WAV = 20,
+    XM = 21,
+    XMA = 22,
+    VAG = 23,
+    AUDIOQUEUE = 24,
+};
+
+enum class UnityEngine_AvatarIKGoal : int32_t {
+    LeftFoot = 0,
+    RightFoot = 1,
+    LeftHand = 2,
+    RightHand = 3,
+};
+
+enum class UnityEngine_AvatarMaskBodyPart : int32_t {
+    Root = 0,
+    Body = 1,
+    Head = 2,
+    LeftLeg = 3,
+    RightLeg = 4,
+    LeftArm = 5,
+    RightArm = 6,
+    LeftFingers = 7,
+    RightFingers = 8,
+    LeftFootIK = 9,
+    RightFootIK = 10,
+    LeftHandIK = 11,
+    RightHandIK = 12,
+    LastBodyPart = 13,
+};
+
+enum class UnityEngine_BatteryStatus : int32_t {
+    Unknown = 0,
+    Charging = 1,
+    Discharging = 2,
+    NotCharging = 3,
+    Full = 4,
+};
+
+enum class UnityEngine_CameraClearFlags : int32_t {
+    Skybox = 1,
+    Color = 2,
+    SolidColor = 2,
+    Depth = 3,
+    Nothing = 4,
+};
+
+enum class UnityEngine_CameraType : int32_t {
+    Game = 1,
+    SceneView = 2,
+    Preview = 4,
+    VR = 8,
+    Reflection = 16,
+};
+
+enum class UnityEngine_CapsuleDirection2D : int32_t {
+    Vertical = 0,
+    Horizontal = 1,
+};
+
+enum class UnityEngine_CollisionDetectionMode : int32_t {
+    Discrete = 0,
+    Continuous = 1,
+    ContinuousDynamic = 2,
+    ContinuousSpeculative = 3,
+};
+
+enum class UnityEngine_CollisionFlags : int32_t {
+    None = 0,
+    Sides = 1,
+    Above = 2,
+    Below = 4,
+    CollidedSides = 1,
+    CollidedAbove = 2,
+    CollidedBelow = 4,
+};
+
+enum class UnityEngine_CollisionPairEventFlags : int32_t {
+    SolveContacts = 1,
+    ModifyContacts = 2,
+    NotifyTouchFound = 4,
+    NotifyTouchPersists = 8,
+    NotifyTouchLost = 16,
+    NotifyTouchCCD = 32,
+    NotifyThresholdForceFound = 64,
+    NotifyThresholdForcePersists = 128,
+    NotifyThresholdForceLost = 256,
+    NotifyContactPoint = 512,
+    DetectDiscreteContact = 1024,
+    DetectCCDContact = 2048,
+    PreSolverVelocity = 4096,
+    PostSolverVelocity = 8192,
+    ContactEventPose = 16384,
+    NextFree = 32768,
+    ContactDefault = 1025,
+    TriggerDefault = 1044,
+};
+
+enum class UnityEngine_CollisionPairFlags : int32_t {
+    RemovedShape = 1,
+    RemovedOtherShape = 2,
+    ActorPairHasFirstTouch = 4,
+    ActorPairLostTouch = 8,
+    InternalHasImpulses = 16,
+    InternalContactsAreFlipped = 32,
+};
+
+enum class UnityEngine_CollisionPairHeaderFlags : int32_t {
+    RemovedActor = 1,
+    RemovedOtherActor = 2,
+};
+
+enum class UnityEngine_ColorGamut : int32_t {
+    sRGB = 0,
+    Rec709 = 1,
+    Rec2020 = 2,
+    DisplayP3 = 3,
+    HDR10 = 4,
+    DolbyHDR = 5,
+    P3D65G22 = 6,
+};
+
+enum class UnityEngine_ColorPrimaries : int32_t {
+    Unknown = -1,
+    Rec709 = 0,
+    Rec2020 = 1,
+    P3 = 2,
+};
+
+enum class UnityEngine_ColorSpace : int32_t {
+    Uninitialized = -1,
+    Gamma = 0,
+    Linear = 1,
+};
+
+enum class UnityEngine_ComputeBufferMode : int32_t {
+    Immutable = 0,
+    Dynamic = 1,
+    Circular = 2,
+    StreamOut = 3,
+    SubUpdates = 4,
+};
+
+enum class UnityEngine_ComputeBufferType : int32_t {
+    Default = 0,
+    Raw = 1,
+    Append = 2,
+    Counter = 4,
+    Constant = 8,
+    Structured = 16,
+    DrawIndirect = 256,
+    IndirectArguments = 256,
+    GPUMemory = 512,
+};
+
+enum class UnityEngine_CubemapFace : int32_t {
+    Unknown = -1,
+    PositiveX = 0,
+    NegativeX = 1,
+    PositiveY = 2,
+    NegativeY = 3,
+    PositiveZ = 4,
+    NegativeZ = 5,
+};
+
+enum class UnityEngine_CullingQueryOptions : int32_t {
+    Normal = 0,
+    IgnoreVisibility = 1,
+    IgnoreDistance = 2,
+};
+
+enum class UnityEngine_CursorLockMode : int32_t {
+    None = 0,
+    Locked = 1,
+    Confined = 2,
+};
+
+enum class UnityEngine_CursorMode : int32_t {
+    Auto = 0,
+    ForceSoftware = 1,
+};
+
+enum class UnityEngine_DepthTextureMode : int32_t {
+    None = 0,
+    Depth = 1,
+    DepthNormals = 2,
+    MotionVectors = 4,
+};
+
+enum class UnityEngine_DeviceType : int32_t {
+    Unknown = 0,
+    Handheld = 1,
+    Console = 2,
+    Desktop = 3,
+};
+
+enum class UnityEngine_DrivenTransformProperties : int32_t {
+    None = 0,
+    All = -1,
+    AnchoredPositionX = 2,
+    AnchoredPositionY = 4,
+    AnchoredPositionZ = 8,
+    Rotation = 16,
+    ScaleX = 32,
+    ScaleY = 64,
+    ScaleZ = 128,
+    AnchorMinX = 256,
+    AnchorMinY = 512,
+    AnchorMaxX = 1024,
+    AnchorMaxY = 2048,
+    SizeDeltaX = 4096,
+    SizeDeltaY = 8192,
+    PivotX = 16384,
+    PivotY = 32768,
+    AnchoredPosition = 6,
+    AnchoredPosition3D = 14,
+    Scale = 224,
+    AnchorMin = 768,
+    AnchorMax = 3072,
+    Anchors = 3840,
+    SizeDelta = 12288,
+    Pivot = 49152,
+};
+
+enum class UnityEngine_EventModifiers : int32_t {
+    None = 0,
+    Shift = 1,
+    Control = 2,
+    Alt = 4,
+    Command = 8,
+    Numeric = 16,
+    CapsLock = 32,
+    FunctionKey = 64,
+};
+
+enum class UnityEngine_EventType : int32_t {
+    MouseDown = 0,
+    MouseUp = 1,
+    MouseMove = 2,
+    MouseDrag = 3,
+    KeyDown = 4,
+    KeyUp = 5,
+    ScrollWheel = 6,
+    Repaint = 7,
+    Layout = 8,
+    DragUpdated = 9,
+    DragPerform = 10,
+    DragExited = 15,
+    Ignore = 11,
+    Used = 12,
+    ValidateCommand = 13,
+    ExecuteCommand = 14,
+    ContextClick = 16,
+    MouseEnterWindow = 20,
+    MouseLeaveWindow = 21,
+    TouchDown = 30,
+    TouchUp = 31,
+    TouchMove = 32,
+    TouchEnter = 33,
+    TouchLeave = 34,
+    TouchStationary = 35,
+    mouseDown = 0,
+    mouseUp = 1,
+    mouseMove = 2,
+    mouseDrag = 3,
+    keyDown = 4,
+    keyUp = 5,
+    scrollWheel = 6,
+    repaint = 7,
+    layout = 8,
+    dragUpdated = 9,
+    dragPerform = 10,
+    ignore = 11,
+    used = 12,
+};
+
+enum class UnityEngine_FFTWindow : int32_t {
+    Rectangular = 0,
+    Triangle = 1,
+    Hamming = 2,
+    Hanning = 3,
+    Blackman = 4,
+    BlackmanHarris = 5,
+};
+
+enum class UnityEngine_FilterMode : int32_t {
+    Point = 0,
+    Bilinear = 1,
+    Trilinear = 2,
+};
+
+enum class UnityEngine_FindObjectsInactive : int32_t {
+    Exclude = 0,
+    Include = 1,
+};
+
+enum class UnityEngine_FindObjectsSortMode : int32_t {
+    None = 0,
+    InstanceID = 1,
+};
+
+enum class UnityEngine_FocusType : int32_t {
+    Native = 0,
+    Keyboard = 1,
+    Passive = 2,
+};
+
+enum class UnityEngine_FontStyle : int32_t {
+    Normal = 0,
+    Bold = 1,
+    Italic = 2,
+    BoldAndItalic = 3,
+};
+
+enum class UnityEngine_ForceMode : int32_t {
+    Force = 0,
+    Acceleration = 5,
+    Impulse = 1,
+    VelocityChange = 2,
+};
+
+enum class UnityEngine_ForceMode2D : int32_t {
+    Force = 0,
+    Impulse = 1,
+};
+
+enum class UnityEngine_FullScreenMode : int32_t {
+    ExclusiveFullScreen = 0,
+    FullScreenWindow = 1,
+    MaximizedWindow = 2,
+    Windowed = 3,
+};
+
+enum class UnityEngine_GradientMode : int32_t {
+    Blend = 0,
+    Fixed = 1,
+    PerceptualBlend = 2,
+};
+
+enum class UnityEngine_HDRDisplaySupportFlags : int32_t {
+    None = 0,
+    Supported = 1,
+    RuntimeSwitchable = 2,
+    AutomaticTonemapping = 4,
+};
+
+enum class UnityEngine_HideFlags : int32_t {
+    None = 0,
+    HideInHierarchy = 1,
+    HideInInspector = 2,
+    DontSaveInEditor = 4,
+    NotEditable = 8,
+    DontSaveInBuild = 16,
+    DontUnloadUnusedAsset = 32,
+    DontSave = 52,
+    HideAndDontSave = 61,
+};
+
+enum class UnityEngine_HorizontalWrapMode : int32_t {
+    Wrap = 0,
+    Overflow = 1,
+};
+
+enum class UnityEngine_HumanBodyBones : int32_t {
+    Hips = 0,
+    LeftUpperLeg = 1,
+    RightUpperLeg = 2,
+    LeftLowerLeg = 3,
+    RightLowerLeg = 4,
+    LeftFoot = 5,
+    RightFoot = 6,
+    Spine = 7,
+    Chest = 8,
+    UpperChest = 54,
+    Neck = 9,
+    Head = 10,
+    LeftShoulder = 11,
+    RightShoulder = 12,
+    LeftUpperArm = 13,
+    RightUpperArm = 14,
+    LeftLowerArm = 15,
+    RightLowerArm = 16,
+    LeftHand = 17,
+    RightHand = 18,
+    LeftToes = 19,
+    RightToes = 20,
+    LeftEye = 21,
+    RightEye = 22,
+    Jaw = 23,
+    LeftThumbProximal = 24,
+    LeftThumbIntermediate = 25,
+    LeftThumbDistal = 26,
+    LeftIndexProximal = 27,
+    LeftIndexIntermediate = 28,
+    LeftIndexDistal = 29,
+    LeftMiddleProximal = 30,
+    LeftMiddleIntermediate = 31,
+    LeftMiddleDistal = 32,
+    LeftRingProximal = 33,
+    LeftRingIntermediate = 34,
+    LeftRingDistal = 35,
+    LeftLittleProximal = 36,
+    LeftLittleIntermediate = 37,
+    LeftLittleDistal = 38,
+    RightThumbProximal = 39,
+    RightThumbIntermediate = 40,
+    RightThumbDistal = 41,
+    RightIndexProximal = 42,
+    RightIndexIntermediate = 43,
+    RightIndexDistal = 44,
+    RightMiddleProximal = 45,
+    RightMiddleIntermediate = 46,
+    RightMiddleDistal = 47,
+    RightRingProximal = 48,
+    RightRingIntermediate = 49,
+    RightRingDistal = 50,
+    RightLittleProximal = 51,
+    RightLittleIntermediate = 52,
+    RightLittleDistal = 53,
+    LastBone = 55,
+};
+
+enum class UnityEngine_IMECompositionMode : int32_t {
+    Auto = 0,
+    On = 1,
+    Off = 2,
+};
+
+enum class UnityEngine_ImagePosition : int32_t {
+    ImageLeft = 0,
+    ImageAbove = 1,
+    ImageOnly = 2,
+    TextOnly = 3,
+};
+
+enum class UnityEngine_InspectorSort : int32_t {
+    ByName = 0,
+    ByValue = 1,
+};
+
+enum class UnityEngine_InspectorSortDirection : int32_t {
+    Ascending = 0,
+    Descending = 1,
+};
+
+enum class UnityEngine_KeyCode : int32_t {
+    None = 0,
+    Backspace = 8,
+    Delete = 127,
+    Tab = 9,
     Clear = 12,
-    Fog = 13,
-    Sun = 14,
-    Snow = 15,
+    Return = 13,
+    Pause = 19,
+    Escape = 27,
+    Space = 32,
+    Keypad0 = 256,
+    Keypad1 = 257,
+    Keypad2 = 258,
+    Keypad3 = 259,
+    Keypad4 = 260,
+    Keypad5 = 261,
+    Keypad6 = 262,
+    Keypad7 = 263,
+    Keypad8 = 264,
+    Keypad9 = 265,
+    KeypadPeriod = 266,
+    KeypadDivide = 267,
+    KeypadMultiply = 268,
+    KeypadMinus = 269,
+    KeypadPlus = 270,
+    KeypadEnter = 271,
+    KeypadEquals = 272,
+    UpArrow = 273,
+    DownArrow = 274,
+    RightArrow = 275,
+    LeftArrow = 276,
+    Insert = 277,
+    Home = 278,
+    End = 279,
+    PageUp = 280,
+    PageDown = 281,
+    F1 = 282,
+    F2 = 283,
+    F3 = 284,
+    F4 = 285,
+    F5 = 286,
+    F6 = 287,
+    F7 = 288,
+    F8 = 289,
+    F9 = 290,
+    F10 = 291,
+    F11 = 292,
+    F12 = 293,
+    F13 = 294,
+    F14 = 295,
+    F15 = 296,
+    Alpha0 = 48,
+    Alpha1 = 49,
+    Alpha2 = 50,
+    Alpha3 = 51,
+    Alpha4 = 52,
+    Alpha5 = 53,
+    Alpha6 = 54,
+    Alpha7 = 55,
+    Alpha8 = 56,
+    Alpha9 = 57,
+    Exclaim = 33,
+    DoubleQuote = 34,
+    Hash = 35,
+    Dollar = 36,
+    Percent = 37,
+    Ampersand = 38,
+    Quote = 39,
+    LeftParen = 40,
+    RightParen = 41,
+    Asterisk = 42,
+    Plus = 43,
+    Comma = 44,
+    Minus = 45,
+    Period = 46,
+    Slash = 47,
+    Colon = 58,
+    Semicolon = 59,
+    Less = 60,
+    Equals = 61,
+    Greater = 62,
+    Question = 63,
+    At = 64,
+    LeftBracket = 91,
+    Backslash = 92,
+    RightBracket = 93,
+    Caret = 94,
+    Underscore = 95,
+    BackQuote = 96,
+    A = 97,
+    B = 98,
+    C = 99,
+    D = 100,
+    E = 101,
+    F = 102,
+    G = 103,
+    H = 104,
+    I = 105,
+    J = 106,
+    K = 107,
+    L = 108,
+    M = 109,
+    N = 110,
+    O = 111,
+    P = 112,
+    Q = 113,
+    R = 114,
+    S = 115,
+    T = 116,
+    U = 117,
+    V = 118,
+    W = 119,
+    X = 120,
+    Y = 121,
+    Z = 122,
+    LeftCurlyBracket = 123,
+    Pipe = 124,
+    RightCurlyBracket = 125,
+    Tilde = 126,
+    Numlock = 300,
+    CapsLock = 301,
+    ScrollLock = 302,
+    RightShift = 303,
+    LeftShift = 304,
+    RightControl = 305,
+    LeftControl = 306,
+    RightAlt = 307,
+    LeftAlt = 308,
+    LeftMeta = 310,
+    LeftCommand = 310,
+    LeftApple = 310,
+    LeftWindows = 311,
+    RightMeta = 309,
+    RightCommand = 309,
+    RightApple = 309,
+    RightWindows = 312,
+    AltGr = 313,
+    Help = 315,
+    Print = 316,
+    SysReq = 317,
+    Break = 318,
+    Menu = 319,
+    WheelUp = 321,
+    WheelDown = 322,
+    F16 = 670,
+    F17 = 671,
+    F18 = 672,
+    F19 = 673,
+    F20 = 674,
+    F21 = 675,
+    F22 = 676,
+    F23 = 677,
+    F24 = 678,
+    Mouse0 = 323,
+    Mouse1 = 324,
+    Mouse2 = 325,
+    Mouse3 = 326,
+    Mouse4 = 327,
+    Mouse5 = 328,
+    Mouse6 = 329,
+    JoystickButton0 = 330,
+    JoystickButton1 = 331,
+    JoystickButton2 = 332,
+    JoystickButton3 = 333,
+    JoystickButton4 = 334,
+    JoystickButton5 = 335,
+    JoystickButton6 = 336,
+    JoystickButton7 = 337,
+    JoystickButton8 = 338,
+    JoystickButton9 = 339,
+    JoystickButton10 = 340,
+    JoystickButton11 = 341,
+    JoystickButton12 = 342,
+    JoystickButton13 = 343,
+    JoystickButton14 = 344,
+    JoystickButton15 = 345,
+    JoystickButton16 = 346,
+    JoystickButton17 = 347,
+    JoystickButton18 = 348,
+    JoystickButton19 = 349,
+    Joystick1Button0 = 350,
+    Joystick1Button1 = 351,
+    Joystick1Button2 = 352,
+    Joystick1Button3 = 353,
+    Joystick1Button4 = 354,
+    Joystick1Button5 = 355,
+    Joystick1Button6 = 356,
+    Joystick1Button7 = 357,
+    Joystick1Button8 = 358,
+    Joystick1Button9 = 359,
+    Joystick1Button10 = 360,
+    Joystick1Button11 = 361,
+    Joystick1Button12 = 362,
+    Joystick1Button13 = 363,
+    Joystick1Button14 = 364,
+    Joystick1Button15 = 365,
+    Joystick1Button16 = 366,
+    Joystick1Button17 = 367,
+    Joystick1Button18 = 368,
+    Joystick1Button19 = 369,
+    Joystick2Button0 = 370,
+    Joystick2Button1 = 371,
+    Joystick2Button2 = 372,
+    Joystick2Button3 = 373,
+    Joystick2Button4 = 374,
+    Joystick2Button5 = 375,
+    Joystick2Button6 = 376,
+    Joystick2Button7 = 377,
+    Joystick2Button8 = 378,
+    Joystick2Button9 = 379,
+    Joystick2Button10 = 380,
+    Joystick2Button11 = 381,
+    Joystick2Button12 = 382,
+    Joystick2Button13 = 383,
+    Joystick2Button14 = 384,
+    Joystick2Button15 = 385,
+    Joystick2Button16 = 386,
+    Joystick2Button17 = 387,
+    Joystick2Button18 = 388,
+    Joystick2Button19 = 389,
+    Joystick3Button0 = 390,
+    Joystick3Button1 = 391,
+    Joystick3Button2 = 392,
+    Joystick3Button3 = 393,
+    Joystick3Button4 = 394,
+    Joystick3Button5 = 395,
+    Joystick3Button6 = 396,
+    Joystick3Button7 = 397,
+    Joystick3Button8 = 398,
+    Joystick3Button9 = 399,
+    Joystick3Button10 = 400,
+    Joystick3Button11 = 401,
+    Joystick3Button12 = 402,
+    Joystick3Button13 = 403,
+    Joystick3Button14 = 404,
+    Joystick3Button15 = 405,
+    Joystick3Button16 = 406,
+    Joystick3Button17 = 407,
+    Joystick3Button18 = 408,
+    Joystick3Button19 = 409,
+    Joystick4Button0 = 410,
+    Joystick4Button1 = 411,
+    Joystick4Button2 = 412,
+    Joystick4Button3 = 413,
+    Joystick4Button4 = 414,
+    Joystick4Button5 = 415,
+    Joystick4Button6 = 416,
+    Joystick4Button7 = 417,
+    Joystick4Button8 = 418,
+    Joystick4Button9 = 419,
+    Joystick4Button10 = 420,
+    Joystick4Button11 = 421,
+    Joystick4Button12 = 422,
+    Joystick4Button13 = 423,
+    Joystick4Button14 = 424,
+    Joystick4Button15 = 425,
+    Joystick4Button16 = 426,
+    Joystick4Button17 = 427,
+    Joystick4Button18 = 428,
+    Joystick4Button19 = 429,
+    Joystick5Button0 = 430,
+    Joystick5Button1 = 431,
+    Joystick5Button2 = 432,
+    Joystick5Button3 = 433,
+    Joystick5Button4 = 434,
+    Joystick5Button5 = 435,
+    Joystick5Button6 = 436,
+    Joystick5Button7 = 437,
+    Joystick5Button8 = 438,
+    Joystick5Button9 = 439,
+    Joystick5Button10 = 440,
+    Joystick5Button11 = 441,
+    Joystick5Button12 = 442,
+    Joystick5Button13 = 443,
+    Joystick5Button14 = 444,
+    Joystick5Button15 = 445,
+    Joystick5Button16 = 446,
+    Joystick5Button17 = 447,
+    Joystick5Button18 = 448,
+    Joystick5Button19 = 449,
+    Joystick6Button0 = 450,
+    Joystick6Button1 = 451,
+    Joystick6Button2 = 452,
+    Joystick6Button3 = 453,
+    Joystick6Button4 = 454,
+    Joystick6Button5 = 455,
+    Joystick6Button6 = 456,
+    Joystick6Button7 = 457,
+    Joystick6Button8 = 458,
+    Joystick6Button9 = 459,
+    Joystick6Button10 = 460,
+    Joystick6Button11 = 461,
+    Joystick6Button12 = 462,
+    Joystick6Button13 = 463,
+    Joystick6Button14 = 464,
+    Joystick6Button15 = 465,
+    Joystick6Button16 = 466,
+    Joystick6Button17 = 467,
+    Joystick6Button18 = 468,
+    Joystick6Button19 = 469,
+    Joystick7Button0 = 470,
+    Joystick7Button1 = 471,
+    Joystick7Button2 = 472,
+    Joystick7Button3 = 473,
+    Joystick7Button4 = 474,
+    Joystick7Button5 = 475,
+    Joystick7Button6 = 476,
+    Joystick7Button7 = 477,
+    Joystick7Button8 = 478,
+    Joystick7Button9 = 479,
+    Joystick7Button10 = 480,
+    Joystick7Button11 = 481,
+    Joystick7Button12 = 482,
+    Joystick7Button13 = 483,
+    Joystick7Button14 = 484,
+    Joystick7Button15 = 485,
+    Joystick7Button16 = 486,
+    Joystick7Button17 = 487,
+    Joystick7Button18 = 488,
+    Joystick7Button19 = 489,
+    Joystick8Button0 = 490,
+    Joystick8Button1 = 491,
+    Joystick8Button2 = 492,
+    Joystick8Button3 = 493,
+    Joystick8Button4 = 494,
+    Joystick8Button5 = 495,
+    Joystick8Button6 = 496,
+    Joystick8Button7 = 497,
+    Joystick8Button8 = 498,
+    Joystick8Button9 = 499,
+    Joystick8Button10 = 500,
+    Joystick8Button11 = 501,
+    Joystick8Button12 = 502,
+    Joystick8Button13 = 503,
+    Joystick8Button14 = 504,
+    Joystick8Button15 = 505,
+    Joystick8Button16 = 506,
+    Joystick8Button17 = 507,
+    Joystick8Button18 = 508,
+    Joystick8Button19 = 509,
 };
 
-enum class evidenceType : int32_t {
+enum class UnityEngine_LODFadeMode : int32_t {
     None = 0,
-    EMF = 1,
-    SpiritBox = 2,
-    ultraViolet = 3,
-    GhostOrb = 4,
-    GhostWritingBook = 5,
-    Temperature = 6,
-    DotsProjector = 7,
+    CrossFade = 1,
+    SpeedTree = 2,
+};
+
+enum class UnityEngine_LightRenderMode : int32_t {
+    Auto = 0,
+    ForcePixel = 1,
+    ForceVertex = 2,
+};
+
+enum class UnityEngine_LightShadows : int32_t {
+    None = 0,
+    Hard = 1,
+    Soft = 2,
+};
+
+enum class UnityEngine_LightShape : int32_t {
+    Cone = 0,
+    Pyramid = 1,
+    Box = 2,
+};
+
+enum class UnityEngine_LightType : int32_t {
+    Spot = 0,
+    Directional = 1,
+    Point = 2,
+    Area = 3,
+    Rectangle = 3,
+    Disc = 4,
+    Pyramid = 5,
+    Box = 6,
+    Tube = 7,
+};
+
+enum class UnityEngine_LightmapBakeType : int32_t {
+    Realtime = 4,
+    Baked = 2,
+    Mixed = 1,
+};
+
+enum class UnityEngine_LightmapsMode : int32_t {
+    NonDirectional = 0,
+    CombinedDirectional = 1,
+};
+
+enum class UnityEngine_LogOption : int32_t {
+    None = 0,
+    NoStacktrace = 1,
+};
+
+enum class UnityEngine_LogType : int32_t {
+    Error = 0,
+    Assert = 1,
+    Warning = 2,
+    Log = 3,
+    Exception = 4,
+};
+
+enum class UnityEngine_MaterialGlobalIlluminationFlags : int32_t {
+    None = 0,
+    RealtimeEmissive = 1,
+    BakedEmissive = 2,
+    EmissiveIsBlack = 4,
+    AnyEmissive = 3,
+};
+
+enum class UnityEngine_MeshColliderCookingOptions : int32_t {
+    None = 0,
+    InflateConvexMesh = 1,
+    CookForFasterSimulation = 2,
+    EnableMeshCleaning = 4,
+    WeldColocatedVertices = 8,
+    UseFastMidphase = 16,
+};
+
+enum class UnityEngine_MeshTopology : int32_t {
+    Triangles = 0,
+    Quads = 2,
+    Lines = 3,
+    LineStrip = 4,
+    Points = 5,
+};
+
+enum class UnityEngine_MixedLightingMode : int32_t {
+    IndirectOnly = 0,
+    Shadowmask = 2,
+    Subtractive = 1,
+};
+
+enum class UnityEngine_MotionVectorGenerationMode : int32_t {
+    Camera = 0,
+    Object = 1,
+    ForceNoMotion = 2,
+};
+
+enum class UnityEngine_NetworkReachability : int32_t {
+    NotReachable = 0,
+    ReachableViaCarrierDataNetwork = 1,
+    ReachableViaLocalAreaNetwork = 2,
+};
+
+enum class UnityEngine_OperatingSystemFamily : int32_t {
+    Other = 0,
+    MacOSX = 1,
+    Windows = 2,
+    Linux = 3,
+};
+
+enum class UnityEngine_ParticleSystemAnimationRowMode : int32_t {
+    Custom = 0,
+    Random = 1,
+    MeshIndex = 2,
+};
+
+enum class UnityEngine_ParticleSystemAnimationType : int32_t {
+    WholeSheet = 0,
+    SingleRow = 1,
+};
+
+enum class UnityEngine_ParticleSystemCollisionMode : int32_t {
+    Collision3D = 0,
+    Collision2D = 1,
+};
+
+enum class UnityEngine_ParticleSystemCollisionQuality : int32_t {
+    High = 0,
+    Medium = 1,
+    Low = 2,
+};
+
+enum class UnityEngine_ParticleSystemCollisionType : int32_t {
+    Planes = 0,
+    World = 1,
+};
+
+enum class UnityEngine_ParticleSystemCurveMode : int32_t {
+    Constant = 0,
+    Curve = 1,
+    TwoCurves = 2,
+    TwoConstants = 3,
+};
+
+enum class UnityEngine_ParticleSystemCustomData : int32_t {
+    Custom1 = 0,
+    Custom2 = 1,
+};
+
+enum class UnityEngine_ParticleSystemGradientMode : int32_t {
+    Color = 0,
+    Gradient = 1,
+    TwoColors = 2,
+    TwoGradients = 3,
+    RandomColor = 4,
+};
+
+enum class UnityEngine_ParticleSystemInheritVelocityMode : int32_t {
+    Initial = 0,
+    Current = 1,
+};
+
+enum class UnityEngine_ParticleSystemMeshShapeType : int32_t {
+    Vertex = 0,
+    Edge = 1,
+    Triangle = 2,
+};
+
+enum class UnityEngine_ParticleSystemNoiseQuality : int32_t {
+    Low = 0,
+    Medium = 1,
+    High = 2,
+};
+
+enum class UnityEngine_ParticleSystemOverlapAction : int32_t {
+    Ignore = 0,
+    Kill = 1,
+    Callback = 2,
+};
+
+enum class UnityEngine_ParticleSystemScalingMode : int32_t {
+    Hierarchy = 0,
+    Local = 1,
+    Shape = 2,
+};
+
+enum class UnityEngine_ParticleSystemShapeType : int32_t {
+    Sphere = 0,
+    SphereShell = 1,
+    Hemisphere = 2,
+    HemisphereShell = 3,
+    Cone = 4,
+    Box = 5,
+    Mesh = 6,
+    ConeShell = 7,
+    ConeVolume = 8,
+    ConeVolumeShell = 9,
+    Circle = 10,
+    CircleEdge = 11,
+    SingleSidedEdge = 12,
+    MeshRenderer = 13,
+    SkinnedMeshRenderer = 14,
+    BoxShell = 15,
+    BoxEdge = 16,
+    Donut = 17,
+    Rectangle = 18,
+    Sprite = 19,
+    SpriteRenderer = 20,
+};
+
+enum class UnityEngine_ParticleSystemSimulationSpace : int32_t {
+    Local = 0,
+    World = 1,
+    Custom = 2,
+};
+
+enum class UnityEngine_ParticleSystemStopBehavior : int32_t {
+    StopEmittingAndClear = 0,
+    StopEmitting = 1,
+};
+
+enum class UnityEngine_ParticleSystemSubEmitterProperties : int32_t {
+    InheritNothing = 0,
+    InheritEverything = 31,
+    InheritColor = 1,
+    InheritSize = 2,
+    InheritRotation = 4,
+    InheritLifetime = 8,
+    InheritDuration = 16,
+};
+
+enum class UnityEngine_ParticleSystemSubEmitterType : int32_t {
+    Birth = 0,
+    Collision = 1,
+    Death = 2,
+    Trigger = 3,
+    Manual = 4,
+};
+
+enum class UnityEngine_ParticleSystemTrailTextureMode : int32_t {
+    Stretch = 0,
+    Tile = 1,
+    DistributePerSegment = 2,
+    RepeatPerSegment = 3,
+    Static = 4,
+};
+
+enum class UnityEngine_PenEventType : int32_t {
+    NoContact = 0,
+    PenDown = 1,
+    PenUp = 2,
+};
+
+enum class UnityEngine_PenStatus : int32_t {
+    None = 0,
+    Contact = 1,
+    Barrel = 2,
+    Inverted = 4,
+    Eraser = 8,
+};
+
+enum class UnityEngine_PhysicsMaterialCombine : int32_t {
+    Average = 0,
+    Multiply = 1,
+    Minimum = 2,
+    Maximum = 3,
+};
+
+enum class UnityEngine_PlayMode : int32_t {
+    StopSameLayer = 0,
+    StopAll = 4,
+};
+
+enum class UnityEngine_PointerType : int32_t {
+    Mouse = 0,
+    Touch = 1,
+    Pen = 2,
+};
+
+enum class UnityEngine_PrimitiveType : int32_t {
+    Sphere = 0,
+    Capsule = 1,
+    Cylinder = 2,
+    Cube = 3,
+    Plane = 4,
+    Quad = 5,
+};
+
+enum class UnityEngine_QueryTriggerInteraction : int32_t {
+    UseGlobal = 0,
+    Ignore = 1,
+    Collide = 2,
+};
+
+enum class UnityEngine_RenderMode : int32_t {
+    ScreenSpaceOverlay = 0,
+    ScreenSpaceCamera = 1,
+    WorldSpace = 2,
+};
+
+enum class UnityEngine_RenderTextureCreationFlags : int32_t {
+    MipMap = 1,
+    AutoGenerateMips = 2,
+    SRGB = 4,
+    EyeTexture = 8,
+    EnableRandomWrite = 16,
+    CreatedFromScript = 32,
+    AllowVerticalFlip = 128,
+    NoResolvedColorSurface = 256,
+    DynamicallyScalable = 1024,
+    BindMS = 2048,
+    DynamicallyScalableExplicit = 131072,
+};
+
+enum class UnityEngine_RenderTextureFormat : int32_t {
+    ARGB32 = 0,
+    Depth = 1,
+    ARGBHalf = 2,
+    Shadowmap = 3,
+    RGB565 = 4,
+    ARGB4444 = 5,
+    ARGB1555 = 6,
+    Default = 7,
+    ARGB2101010 = 8,
+    DefaultHDR = 9,
+    ARGB64 = 10,
+    ARGBFloat = 11,
+    RGFloat = 12,
+    RGHalf = 13,
+    RFloat = 14,
+    RHalf = 15,
+    R8 = 16,
+    ARGBInt = 17,
+    RGInt = 18,
+    RInt = 19,
+    BGRA32 = 20,
+    RGB111110Float = 22,
+    RG32 = 23,
+    RGBAUShort = 24,
+    RG16 = 25,
+    BGRA10101010_XR = 26,
+    BGR101010_XR = 27,
+    R16 = 28,
+};
+
+enum class UnityEngine_RenderTextureMemoryless : int32_t {
+    None = 0,
+    Color = 1,
+    Depth = 2,
+    MSAA = 4,
+};
+
+enum class UnityEngine_RenderTextureReadWrite : int32_t {
+    Default = 0,
+    Linear = 1,
+    sRGB = 2,
+};
+
+enum class UnityEngine_RenderingPath : int32_t {
+    UsePlayerSettings = -1,
+    VertexLit = 0,
+    Forward = 1,
+    DeferredLighting = 2,
+    DeferredShading = 3,
+};
+
+enum class UnityEngine_RigidbodyConstraints : int32_t {
+    None = 0,
+    FreezePositionX = 2,
+    FreezePositionY = 4,
+    FreezePositionZ = 8,
+    FreezeRotationX = 16,
+    FreezeRotationY = 32,
+    FreezeRotationZ = 64,
+    FreezePosition = 14,
+    FreezeRotation = 112,
+    FreezeAll = 126,
+};
+
+enum class UnityEngine_RigidbodyInterpolation : int32_t {
+    None = 0,
+    Interpolate = 1,
+    Extrapolate = 2,
+};
+
+enum class UnityEngine_RigidbodyType2D : int32_t {
+    Dynamic = 0,
+    Kinematic = 1,
+    Static = 2,
+};
+
+enum class UnityEngine_RuntimeInitializeLoadType : int32_t {
+    AfterSceneLoad = 0,
+    BeforeSceneLoad = 1,
+    AfterAssembliesLoaded = 2,
+    BeforeSplashScreen = 3,
+    SubsystemRegistration = 4,
+};
+
+enum class UnityEngine_RuntimePlatform : int32_t {
+    OSXEditor = 0,
+    OSXPlayer = 1,
+    WindowsPlayer = 2,
+    OSXWebPlayer = 3,
+    OSXDashboardPlayer = 4,
+    WindowsWebPlayer = 5,
+    WindowsEditor = 7,
+    IPhonePlayer = 8,
+    XBOX360 = 10,
+    PS3 = 9,
+    Android = 11,
+    NaCl = 12,
+    FlashPlayer = 15,
+    LinuxPlayer = 13,
+    LinuxEditor = 16,
+    WebGLPlayer = 17,
+    MetroPlayerX86 = 18,
+    WSAPlayerX86 = 18,
+    MetroPlayerX64 = 19,
+    WSAPlayerX64 = 19,
+    MetroPlayerARM = 20,
+    WSAPlayerARM = 20,
+    WP8Player = 21,
+    BlackBerryPlayer = 22,
+    TizenPlayer = 23,
+    PSP2 = 24,
+    PS4 = 25,
+    PSM = 26,
+    XboxOne = 27,
+    SamsungTVPlayer = 28,
+    WiiU = 30,
+    tvOS = 31,
+    Switch = 32,
+    Lumin = 33,
+    Stadia = 34,
+    CloudRendering = -1,
+    LinuxHeadlessSimulation = 35,
+    GameCoreScarlett = -1,
+    GameCoreXboxSeries = 36,
+    GameCoreXboxOne = 37,
+    PS5 = 38,
+    EmbeddedLinuxArm64 = 39,
+    EmbeddedLinuxArm32 = 40,
+    EmbeddedLinuxX64 = 41,
+    EmbeddedLinuxX86 = 42,
+    LinuxServer = 43,
+    WindowsServer = 44,
+    OSXServer = 45,
+    QNXArm32 = 46,
+    QNXArm64 = 47,
+    QNXX64 = 48,
+    QNXX86 = 49,
+    VisionOS = 50,
+    Switch2 = 51,
+    KeplerArm64 = 52,
+    KeplerX64 = 53,
+};
+
+enum class UnityEngine_ScaleMode : int32_t {
+    StretchToFill = 0,
+    ScaleAndCrop = 1,
+    ScaleToFit = 2,
+};
+
+enum class UnityEngine_ScreenOrientation : int32_t {
+    Portrait = 1,
+    PortraitUpsideDown = 2,
+    LandscapeLeft = 3,
+    LandscapeRight = 4,
+    AutoRotation = 5,
+    Unknown = 0,
+    Landscape = 3,
+};
+
+enum class UnityEngine_SendMessageOptions : int32_t {
+    RequireReceiver = 0,
+    DontRequireReceiver = 1,
+};
+
+enum class UnityEngine_ShadowObjectsFilter : int32_t {
+    AllObjects = 0,
+    DynamicOnly = 1,
+    StaticOnly = 2,
+};
+
+enum class UnityEngine_ShadowmaskMode : int32_t {
+    Shadowmask = 0,
+    DistanceShadowmask = 1,
+};
+
+enum class UnityEngine_SkinQuality : int32_t {
+    Auto = 0,
+    Bone1 = 1,
+    Bone2 = 2,
+    Bone4 = 4,
+};
+
+enum class UnityEngine_Space : int32_t {
+    World = 0,
+    Self = 1,
+};
+
+enum class UnityEngine_SpriteMeshType : int32_t {
+    FullRect = 0,
+    Tight = 1,
+};
+
+enum class UnityEngine_SpritePackingRotation : int32_t {
+    None = 0,
+    FlipHorizontal = 1,
+    FlipVertical = 2,
+    Rotate180 = 3,
+    Any = 15,
+};
+
+enum class UnityEngine_StackTraceLogType : int32_t {
+    None = 0,
+    ScriptOnly = 1,
+    Full = 2,
+};
+
+enum class UnityEngine_StateInfoIndex : int32_t {
+    CurrentState = 0,
+    NextState = 1,
+    ExitState = 2,
+    InterruptedState = 3,
+};
+
+enum class UnityEngine_StereoTargetEyeMask : int32_t {
+    None = 0,
+    Left = 1,
+    Right = 2,
+    Both = 3,
+};
+
+enum class UnityEngine_SystemLanguage : int32_t {
+    Afrikaans = 0,
+    Arabic = 1,
+    Basque = 2,
+    Belarusian = 3,
+    Bulgarian = 4,
+    Catalan = 5,
+    Chinese = 6,
+    Czech = 7,
+    Danish = 8,
+    Dutch = 9,
+    English = 10,
+    Estonian = 11,
+    Faroese = 12,
+    Finnish = 13,
+    French = 14,
+    German = 15,
+    Greek = 16,
+    Hebrew = 17,
+    Icelandic = 19,
+    Indonesian = 20,
+    Italian = 21,
+    Japanese = 22,
+    Korean = 23,
+    Latvian = 24,
+    Lithuanian = 25,
+    Norwegian = 26,
+    Polish = 27,
+    Portuguese = 28,
+    Romanian = 29,
+    Russian = 30,
+    SerboCroatian = 31,
+    Slovak = 32,
+    Slovenian = 33,
+    Spanish = 34,
+    Swedish = 35,
+    Thai = 36,
+    Turkish = 37,
+    Ukrainian = 38,
+    Vietnamese = 39,
+    ChineseSimplified = 40,
+    ChineseTraditional = 41,
+    Hindi = 42,
+    Unknown = 43,
+    Hungarian = 18,
+};
+
+enum class UnityEngine_TextAnchor : int32_t {
+    UpperLeft = 0,
+    UpperCenter = 1,
+    UpperRight = 2,
+    MiddleLeft = 3,
+    MiddleCenter = 4,
+    MiddleRight = 5,
+    LowerLeft = 6,
+    LowerCenter = 7,
+    LowerRight = 8,
+};
+
+enum class UnityEngine_TextClipping : int32_t {
+    Overflow = 0,
+    Clip = 1,
+    Ellipsis = 2,
+};
+
+enum class UnityEngine_TextEditOp : int32_t {
+    MoveLeft = 0,
+    MoveRight = 1,
+    MoveUp = 2,
+    MoveDown = 3,
+    MoveLineStart = 4,
+    MoveLineEnd = 5,
+    MoveTextStart = 6,
+    MoveTextEnd = 7,
+    MovePageUp = 8,
+    MovePageDown = 9,
+    MoveGraphicalLineStart = 10,
+    MoveGraphicalLineEnd = 11,
+    MoveWordLeft = 12,
+    MoveWordRight = 13,
+    MoveParagraphForward = 14,
+    MoveParagraphBackward = 15,
+    MoveToStartOfNextWord = 16,
+    MoveToEndOfPreviousWord = 17,
+    Delete = 18,
+    Backspace = 19,
+    DeleteWordBack = 20,
+    DeleteWordForward = 21,
+    DeleteLineBack = 22,
+    Cut = 23,
+    Paste = 24,
+    ScrollStart = 25,
+    ScrollEnd = 26,
+    ScrollPageUp = 27,
+    ScrollPageDown = 28,
+};
+
+enum class UnityEngine_TextGenerationError : int32_t {
+    None = 0,
+    CustomSizeOnNonDynamicFont = 1,
+    CustomStyleOnNonDynamicFont = 2,
+    NoFont = 4,
+};
+
+enum class UnityEngine_TextGeneratorType : int32_t {
+    Standard = 0,
+    Advanced = 1,
+};
+
+enum class UnityEngine_TextSelectOp : int32_t {
+    SelectLeft = 0,
+    SelectRight = 1,
+    SelectUp = 2,
+    SelectDown = 3,
+    SelectTextStart = 4,
+    SelectTextEnd = 5,
+    SelectPageUp = 6,
+    SelectPageDown = 7,
+    ExpandSelectGraphicalLineStart = 8,
+    ExpandSelectGraphicalLineEnd = 9,
+    SelectGraphicalLineStart = 10,
+    SelectGraphicalLineEnd = 11,
+    SelectWordLeft = 12,
+    SelectWordRight = 13,
+    SelectToEndOfPreviousWord = 14,
+    SelectToStartOfNextWord = 15,
+    SelectParagraphBackward = 16,
+    SelectParagraphForward = 17,
+    Copy = 18,
+    SelectAll = 19,
+    SelectNone = 20,
+};
+
+enum class UnityEngine_TextureColorSpace : int32_t {
+    Linear = 0,
+    sRGB = 1,
+};
+
+enum class UnityEngine_TextureFormat : int32_t {
+    Alpha8 = 1,
+    ARGB4444 = 2,
+    RGB24 = 3,
+    RGBA32 = 4,
+    ARGB32 = 5,
+    RGB565 = 7,
+    R16 = 9,
+    DXT1 = 10,
+    DXT5 = 12,
+    RGBA4444 = 13,
+    BGRA32 = 14,
+    RHalf = 15,
+    RGHalf = 16,
+    RGBAHalf = 17,
+    RFloat = 18,
+    RGFloat = 19,
+    RGBAFloat = 20,
+    YUY2 = 21,
+    RGB9e5Float = 22,
+    BC4 = 26,
+    BC5 = 27,
+    BC6H = 24,
+    BC7 = 25,
+    DXT1Crunched = 28,
+    DXT5Crunched = 29,
+    PVRTC_RGB2 = 30,
+    PVRTC_RGBA2 = 31,
+    PVRTC_RGB4 = 32,
+    PVRTC_RGBA4 = 33,
+    ETC_RGB4 = 34,
+    EAC_R = 41,
+    EAC_R_SIGNED = 42,
+    EAC_RG = 43,
+    EAC_RG_SIGNED = 44,
+    ETC2_RGB = 45,
+    ETC2_RGBA1 = 46,
+    ETC2_RGBA8 = 47,
+    ASTC_4x4 = 48,
+    ASTC_5x5 = 49,
+    ASTC_6x6 = 50,
+    ASTC_8x8 = 51,
+    ASTC_10x10 = 52,
+    ASTC_12x12 = 53,
+    RG16 = 62,
+    R8 = 63,
+    ETC_RGB4Crunched = 64,
+    ETC2_RGBA8Crunched = 65,
+    ASTC_HDR_4x4 = 66,
+    ASTC_HDR_5x5 = 67,
+    ASTC_HDR_6x6 = 68,
+    ASTC_HDR_8x8 = 69,
+    ASTC_HDR_10x10 = 70,
+    ASTC_HDR_12x12 = 71,
+    RG32 = 72,
+    RGB48 = 73,
+    RGBA64 = 74,
+    R8_SIGNED = 75,
+    RG16_SIGNED = 76,
+    RGB24_SIGNED = 77,
+    RGBA32_SIGNED = 78,
+    R16_SIGNED = 79,
+    RG32_SIGNED = 80,
+    RGB48_SIGNED = 81,
+    RGBA64_SIGNED = 82,
+};
+
+enum class UnityEngine_TextureWrapMode : int32_t {
+    Repeat = 0,
+    Clamp = 1,
+    Mirror = 2,
+    MirrorOnce = 3,
+};
+
+enum class UnityEngine_TouchPhase : int32_t {
+    Began = 0,
+    Moved = 1,
+    Stationary = 2,
+    Ended = 3,
+    Canceled = 4,
+};
+
+enum class UnityEngine_TouchScreenKeyboardType : int32_t {
+    Default = 0,
+    ASCIICapable = 1,
+    NumbersAndPunctuation = 2,
+    URL = 3,
+    NumberPad = 4,
+    PhonePad = 5,
+    NamePhonePad = 6,
+    EmailAddress = 7,
+    NintendoNetworkAccount = 8,
+    Social = 9,
+    Search = 10,
+    DecimalPad = 11,
+    OneTimeCode = 12,
+};
+
+enum class UnityEngine_TouchType : int32_t {
+    Direct = 0,
+    Indirect = 1,
+    Stylus = 2,
+};
+
+enum class UnityEngine_TransferFunction : int32_t {
+    Unknown = -1,
+    sRGB = 0,
+    BT1886 = 1,
+    PQ = 2,
+    Linear = 3,
+    Gamma22 = 4,
+};
+
+enum class UnityEngine_TransparencySortMode : int32_t {
+    Default = 0,
+    Perspective = 1,
+    Orthographic = 2,
+    CustomAxis = 3,
+};
+
+enum class UnityEngine_UserAuthorization : int32_t {
+    WebCam = 1,
+    Microphone = 2,
+};
+
+enum class UnityEngine_VRTextureUsage : int32_t {
+    None = 0,
+    OneEye = 1,
+    TwoEyes = 2,
+    DeviceSpecific = 3,
+};
+
+enum class UnityEngine_VerticalWrapMode : int32_t {
+    Truncate = 0,
+    Overflow = 1,
+};
+
+enum class UnityEngine_WaitTimeoutMode : int32_t {
+    Realtime = 0,
+    InGameTime = 1,
+};
+
+enum class UnityEngine_WeightedMode : int32_t {
+    None = 0,
+    In = 1,
+    Out = 2,
+    Both = 3,
+};
+
+enum class UnityEngine_WhitePoint : int32_t {
+    Unknown = -1,
+    D65 = 0,
+};
+
+enum class UnityEngine_WindZoneMode : int32_t {
+    Directional = 0,
+    Spherical = 1,
+};
+
+enum class UnityEngine_WrapMode : int32_t {
+    Once = 1,
+    Loop = 2,
+    PingPong = 4,
+    Default = 0,
+    ClampForever = 8,
+    Clamp = 1,
+};
+
+enum class UnityEngine_UI_CanvasUpdate : int32_t {
+    Prelayout = 0,
+    Layout = 1,
+    PostLayout = 2,
+    PreRender = 3,
+    LatePreRender = 4,
+    MaxUpdateValue = 5,
+};
+
+enum class UnityEngine_XR_AvailableTrackingData : int32_t {
+    None = 0,
+    PositionAvailable = 1,
+    RotationAvailable = 2,
+    VelocityAvailable = 4,
+    AngularVelocityAvailable = 8,
+    AccelerationAvailable = 16,
+    AngularAccelerationAvailable = 32,
+};
+
+enum class UnityEngine_XR_ConnectionChangeType : int32_t {
+    Connected = 0,
+    Disconnected = 1,
+    ConfigChange = 2,
+};
+
+enum class UnityEngine_XR_InputDeviceCharacteristics : int32_t {
+    None = 0,
+    HeadMounted = 1,
+    Camera = 2,
+    HeldInHand = 4,
+    HandTracking = 8,
+    EyeTracking = 16,
+    TrackedDevice = 32,
+    Controller = 64,
+    TrackingReference = 128,
+    Left = 256,
+    Right = 512,
+    Simulated6DOF = 1024,
+};
+
+enum class UnityEngine_XR_InputFeatureType : uint32_t {
+    Custom = 0,
+    Binary = 1,
+    DiscreteStates = 2,
+    Axis1D = 3,
+    Axis2D = 4,
+    Axis3D = 5,
+    Rotation = 6,
+    Hand = 7,
+    Bone = 8,
+    Eyes = 9,
+    kUnityXRInputFeatureTypeInvalid = 4294967295,
+};
+
+enum class UnityEngine_XR_InputTrackingState : int32_t {
+    None = 0,
+    Position = 1,
+    Rotation = 2,
+    Velocity = 4,
+    AngularVelocity = 8,
+    Acceleration = 16,
+    AngularAcceleration = 32,
+    All = 63,
+};
+
+enum class UnityEngine_XR_MeshGenerationStatus : int32_t {
+    Success = 0,
+    InvalidMeshId = 1,
+    GenerationAlreadyInProgress = 2,
+    Canceled = 3,
+    UnknownError = 4,
+};
+
+enum class UnityEngine_XR_MeshVertexAttributes : int32_t {
+    None = 0,
+    Normals = 1,
+    Tangents = 2,
+    UVs = 4,
+    Colors = 8,
+};
+
+enum class UnityEngine_XR_TrackingOriginModeFlags : int32_t {
+    Unknown = 0,
+    Device = 1,
+    Floor = 2,
+    TrackingReference = 4,
+    Unbounded = 8,
+};
+
+enum class UnityEngine_XR_XRNode : int32_t {
+    LeftEye = 0,
+    RightEye = 1,
+    CenterEye = 2,
+    Head = 3,
+    LeftHand = 4,
+    RightHand = 5,
+    GameController = 6,
+    TrackingReference = 7,
+    HardwareTracker = 8,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_LocomotionPhase : int32_t {
+    Idle = 0,
+    Started = 1,
+    Moving = 2,
+    Done = 3,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_RequestResult : int32_t {
+    Success = 0,
+    Busy = 1,
+    Error = 2,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Locomotion_LocomotionState : int32_t {
+    Idle = 0,
+    Preparing = 1,
+    Moving = 2,
+    Ended = 3,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_MatchOrientation : int32_t {
+    WorldSpaceUp = 0,
+    TargetUp = 1,
+    TargetUpAndForward = 2,
+    None = 3,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Locomotion_Gravity_GravityOverride : int32_t {
+    ForcedOff = 0,
+    ForcedOn = 1,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Locomotion_Comfort_EaseState : int32_t {
+    NotEasing = 0,
+    EasingIn = 1,
+    EasingInHoldBeforeEasingOut = 2,
+    EasingOutDelay = 3,
+    EasingOut = 4,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Utilities_ComponentLifecyclePhase : int32_t {
+    Awake = 0,
+    Enable = 1,
+    Disable = 2,
+    Destroy = 3,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_UI_ButtonDeltaState : int32_t {
+    NoChange = 0,
+    Pressed = 1,
+    Released = 2,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_UI_QueryUIDocumentInteraction : int32_t {
+    Ignore = 0,
+    Collide = 1,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_UI_UIInteractionType : int32_t {
+    Ray = 0,
+    Poke = 1,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_UI_BodyUI_FollowReferenceAxis : int32_t {
+    Right = 0,
+    Up = 1,
+    Forward = 2,
+    Left = 3,
+    Down = 4,
+    Back = 5,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Interactors_InteractorHandedness : int32_t {
+    None = 0,
+    Left = 1,
+    Right = 2,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Interactors_ScaleMode : int32_t {
+    None = 0,
+    ScaleOverTime = 1,
+    Input = 1,
+    DistanceDelta = 2,
+    Distance = 2,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Interactors_SocketScaleMode : int32_t {
+    None = 0,
+    Fixed = 1,
+    StretchedToFitSize = 2,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Interactors_TargetPriorityMode : int32_t {
+    None = 0,
+    HighestPriorityOnly = 1,
+    All = 2,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Interactors_Visuals_EndPointType : int32_t {
+    None = 0,
+    EmptyCastHit = 1,
+    ValidCastHit = 2,
+    AttachPoint = 3,
+    UI = 4,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Interactors_Visuals_LineDynamicsMode : int32_t {
+    Traditional = 0,
+    RetractOnHitLoss = 1,
+    ExpandFromHitPoint = 2,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Interactables_InteractableFocusMode : int32_t {
+    None = 0,
+    Single = 1,
+    Multiple = 2,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Interactables_InteractableSelectMode : int32_t {
+    Single = 0,
+    Multiple = 1,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Filtering_PokeAxis : int32_t {
+    None = 0,
+    X = 1,
+    Y = 2,
+    Z = 3,
+    NegativeX = 4,
+    NegativeY = 5,
+    NegativeZ = 6,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Attachment_InteractableFarAttachMode : int32_t {
+    DeferToInteractor = 0,
+    Near = 1,
+    Far = 2,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Attachment_InteractorFarAttachMode : int32_t {
+    Near = 0,
+    Far = 1,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Attachment_MotionStabilizationMode : int32_t {
+    Never = 0,
+    WithPositionOffset = 1,
+    Always = 2,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Inputs_Cardinal : int32_t {
+    North = 0,
+    South = 1,
+    East = 2,
+    West = 3,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Axis2DTargets : int32_t {
+    None = 0,
+    Position = 1,
+    Primary2DAxis = 2,
+    Secondary2DAxis = 4,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_ControllerButton : int32_t {
+    PrimaryButton = 0,
+    PrimaryTouch = 1,
+    SecondaryButton = 2,
+    SecondaryTouch = 3,
+    GripButton = 4,
+    TriggerButton = 5,
+    MenuButton = 6,
+    Primary2DAxisClick = 7,
+    Primary2DAxisTouch = 8,
+    Secondary2DAxisClick = 9,
+    Secondary2DAxisTouch = 10,
+    UserPresence = 11,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_ControllerInputMode : int32_t {
+    None = 0,
+    Trigger = 1,
+    Grip = 2,
+    PrimaryButton = 3,
+    SecondaryButton = 4,
+    Menu = 5,
+    Primary2DAxisClick = 6,
+    Secondary2DAxisClick = 7,
+    Primary2DAxisTouch = 8,
+    Secondary2DAxisTouch = 9,
+    PrimaryTouch = 10,
+    SecondaryTouch = 11,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_HeldHotkeyButtons : int32_t {
+    None = 0,
+    Trigger = 1,
+    Grip = 2,
+    PrimaryButton = 4,
+    SecondaryButton = 8,
+    Menu = 16,
+    Primary2DAxisClick = 32,
+    Secondary2DAxisClick = 64,
+    Primary2DAxisTouch = 128,
+    Secondary2DAxisTouch = 256,
+    PrimaryTouch = 512,
+    SecondaryTouch = 1024,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_Space : int32_t {
+    Local = 0,
+    Parent = 1,
+    Screen = 2,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_TargetedDevices : int32_t {
+    None = 0,
+    FPS = 1,
+    LeftDevice = 2,
+    RightDevice = 4,
+    HMD = 8,
+};
+
+enum class UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Primitives_ColorBlendMode : int32_t {
+    Solid = 0,
+    Add = 1,
+    Mix = 2,
+};
+
+enum class UnityEngine_XR_OpenXR_API_UnityXRDepthTextureFormat : int32_t {
+    kUnityXRDepthTextureFormat24bitOrGreater = 0,
+    kUnityXRDepthTextureFormat16bit = 1,
+    kUnityXRDepthTextureFormatReference = 2,
+    kUnityXRDepthTextureFormatNone = 3,
+};
+
+enum class UnityEngine_XR_OpenXR_API_UnityXRRenderTextureFlags : int32_t {
+    kUnityXRRenderTextureFlagsUVDirectionTopToBottom = 1,
+    kUnityXRRenderTextureFlagsMultisampleAutoResolve = 2,
+    kUnityXRRenderTextureFlagsLockedWidthHeight = 4,
+    kUnityXRRenderTextureFlagsWriteOnly = 8,
+    kUnityXRRenderTextureFlagsSRGB = 16,
+    kUnityXRRenderTextureFlagsOptimizeBufferDiscards = 32,
+    kUnityXRRenderTextureFlagsMotionVectorTexture = 64,
+    kUnityXRRenderTextureFlagsFoveationOffset = 128,
+    kUnityXRRenderTextureFlagsViewportAsRenderArea = 256,
+    kUnityXRRenderTextureFlagsHDR = 512,
+};
+
+enum class UnityEngine_XR_OpenXR_API_UnityXRRenderTextureFormat : int32_t {
+    kUnityXRRenderTextureFormatRGBA32 = 0,
+    kUnityXRRenderTextureFormatBGRA32 = 1,
+    kUnityXRRenderTextureFormatRGB565 = 2,
+    kUnityXRRenderTextureFormatR16G16B16A16_SFloat = 3,
+    kUnityXRRenderTextureFormatRGBA1010102 = 4,
+    kUnityXRRenderTextureFormatBGRA1010102 = 5,
+    kUnityXRRenderTextureFormatR11G11B10_UFloat = 6,
+    kUnityXRRenderTextureFormatReference = 64,
+    kUnityXRRenderTextureFormatSoftReferenceMSAA = 65,
+    kUnityXRRenderTextureFormatNone = 66,
+};
+
+enum class UnityEngine_XR_OpenXR_API_UnityXRShadingRateFormat : int32_t {
+    kUnityXRShadingRateFormatNone = 0,
+    kUnityXRShadingRateR8G8 = 1,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrEnvironmentBlendMode : int32_t {
+    Opaque = 1,
+    Additive = 2,
+    AlphaBlend = 3,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrFutureStateEXT : int32_t {
+    Pending = 1,
+    Ready = 2,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrReferenceSpaceType : int32_t {
+    View = 1,
+    Local = 2,
+    Stage = 3,
+    UnboundedMsft = 1000038000,
+    CombinedEyeVarjo = 1000121000,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrResult : int32_t {
+    Success = 0,
+    TimeoutExpored = 1,
+    TimeoutExpired = 1,
+    LossPending = 3,
+    EventUnavailable = 4,
+    SpaceBoundsUnavailable = 7,
+    SessionNotFocused = 8,
+    FrameDiscarded = 9,
+    ValidationFailure = -1,
+    RuntimeFailure = -2,
+    OutOfMemory = -3,
+    ApiVersionUnsupported = -4,
+    InitializationFailed = -6,
+    FunctionUnsupported = -7,
+    FeatureUnsupported = -8,
+    ExtensionNotPresent = -9,
+    LimitReached = -10,
+    SizeInsufficient = -11,
+    HandleInvalid = -12,
+    InstanceLost = -13,
+    SessionRunning = -14,
+    SessionNotRunning = -16,
+    SessionLost = -17,
+    SystemInvalid = -18,
+    PathInvalid = -19,
+    PathCountExceeded = -20,
+    PathFormatInvalid = -21,
+    PathUnsupported = -22,
+    LayerInvalid = -23,
+    LayerLimitExceeded = -24,
+    SwapchainRectInvalid = -25,
+    SwapchainFormatUnsupported = -26,
+    ActionTypeMismatch = -27,
+    SessionNotReady = -28,
+    SessionNotStopping = -29,
+    TimeInvalid = -30,
+    ReferenceSpaceUnsupported = -31,
+    FileAccessError = -32,
+    FileContentsInvalid = -33,
+    FormFactorUnsupported = -34,
+    FormFactorUnavailable = -35,
+    ApiLayerNotPresent = -36,
+    CallOrderInvalid = -37,
+    GraphicsDeviceInvalid = -38,
+    PoseInvalid = -39,
+    IndexOutOfRange = -40,
+    ViewConfigurationTypeUnsupported = -41,
+    EnvironmentBlendModeUnsupported = -42,
+    NameDuplicated = -44,
+    NameInvalid = -45,
+    ActionsetNotAttached = -46,
+    ActionsetsAlreadyAttached = -47,
+    LocalizedNameDuplicated = -48,
+    LocalizedNameInvalid = -49,
+    GraphicsRequirementsCallMissing = -50,
+    RuntimeUnavailable = -51,
+    ExtensionDependencyNotEnabled = -1000710001,
+    PermissionInsufficient = -1000710000,
+    AndroidThreadSettingsIdInvalidKHR = -1000003000,
+    AndroidThreadSettingsdFailureKHR = -1000003001,
+    AndroidThreadSettingsFailureKHR = -1000003001,
+    CreateSpatialAnchorFailedMSFT = -1000039001,
+    SecondaryViewConfigurationTypeNotEnabledMSFT = -1000053000,
+    ControllerModelKeyInvalidMSFT = -1000055000,
+    ReprojectionModeUnsupportedMSFT = -1000066000,
+    ComputeNewSceneNotCompletedMSFT = -1000097000,
+    SceneComponentIdInvalidMSFT = -1000097001,
+    SceneComponentTypeMismatchMSFT = -1000097002,
+    SceneMeshBufferIdInvalidMSFT = -1000097003,
+    SceneComputeFeatureIncompatibleMSFT = -1000097004,
+    SceneComputeConsistencyMismatchMSFT = -1000097005,
+    DisplayRefreshRateUnsupportedFB = -1000101000,
+    ColorSpaceUnsupportedFB = -1000108000,
+    SpaceComponentNotSupportedFB = -1000113000,
+    SpaceComponentNotEnabledFB = -1000113001,
+    SpaceComponentStatusPendingFB = -1000113002,
+    SpaceComponentStatusAlreadySetFB = -1000113003,
+    UnexpectedStatePassthroughFB = -1000118000,
+    FeatureAlreadyCreatedPassthroughFB = -1000118001,
+    FeatureRequiredPassthroughFB = -1000118002,
+    NotPermittedPassthroughFB = -1000118003,
+    InsufficientResourcesPassthroughFB = -1000118004,
+    UnknownPassthroughFB = -1000118050,
+    RenderModelKeyInvalidFB = -1000119000,
+    RenderModelUnavailableFB = 1000119020,
+    MarkerNotTrackedVARJO = -1000124000,
+    MarkerIdInvalidVARJO = -1000124001,
+    MarkerDetectorPermissionDeniedML = -1000138000,
+    MarkerDetectorLocateFailedML = -1000138001,
+    MarkerDetectorInvalidDataQueryML = -1000138002,
+    MarkerDetectorInvalidCreateInfoML = -1000138003,
+    MarkerInvalidML = -1000138004,
+    LocalizationMapIncompatibleML = -1000139000,
+    LocalizationMapUnavailableML = -1000139001,
+    LocalizationMapFailML = -1000139002,
+    LocalizationMapImportExportPermissionDeniedML = -1000139003,
+    LocalizationMapPermissionDeniedML = -1000139004,
+    LocalizationMapAlreadyExistsML = -1000139005,
+    LocalizationMapCannotExportCloudMapML = -1000139006,
+    SpatialAnchorsPermissionDeniedML = -1000140000,
+    SpatialAnchorsNotLocalizedML = -1000140001,
+    SpatialAnchorsOutOfMapBoundsML = -1000140002,
+    SpatialAnchorsSpaceNotLocatableML = -1000140003,
+    SpatialAnchorsAnchorNotFoundML = -1000141000,
+    SpatialAnchorNameNotFoundMSFT = -1000142001,
+    SpatialAnchorNameInvalidMSFT = -1000142002,
+    SceneMarkerDataNotStringMSFT = 1000147000,
+    SpaceMappingInsufficientFB = -1000169000,
+    SpaceLocalizationFailedFB = -1000169001,
+    SpaceNetworkTimeoutFB = -1000169002,
+    SpaceNetworkRequestFailedFB = -1000169003,
+    SpaceCloudStorageDisabledFB = -1000169004,
+    PassthroughColorLutBufferSizeMismatchMETA = -1000266000,
+    EnvironmentDepthNotAvailableMETA = 1000291000,
+    RenderModelIdInvalidEXT = -1000300000,
+    RenderModelAssetUnavailableEXT = -1000300001,
+    RenderModelGltfExtensionRequiredEXT = -1000300002,
+    NotInteractionRenderModelEXT = -1000301000,
+    HintAlreadySetQCOM = -1000306000,
+    NotAnAnchorHTC = -1000319000,
+    SpatialEntityIdInvalidBD = -1000389000,
+    SpatialSensingServiceUnavailableBD = -1000389001,
+    AnchorNotSupportedForEntityBD = -1000389002,
+    SpatialAnchorNotFoundBD = -1000390000,
+    SpatialAnchorSharingNetworkTimeoutBD = -1000391000,
+    SpatialAnchorSharingAuthenticationFailureBD = -1000391001,
+    SpatialAnchorSharingNetworkFailureBD = -1000391002,
+    SpatialAnchorSharingLocaliztionFailBD = -1000391003,
+    SpatialAnchorSharingMapInsufficientBD = -1000391004,
+    SceneCaptureFailureBD = -1000392000,
+    SpaceNotLocatableEXT = -1000429000,
+    PlaneDetectionPermissionDeniedEXT = -1000429001,
+    FuturePendingEXT = -1000469001,
+    FutureInvalidEXT = -1000469002,
+    SystemNotificationPermissionDeniedML = -1000473000,
+    SystemNotificationIncompatibleSkuML = -1000473001,
+    WorldMeshDetectorPermissionDeniedML = -1000474000,
+    WorldMeshDetectorSpaceNotLocatableML = -1000474001,
+    FacialExpressionPermissionDeniedML = 1000482000,
+    ColocationDiscoveryNetworkFailedMETA = -1000571001,
+    ColocationDiscoveryNoDiscoveryMethodMETA = -1000571002,
+    ColocationDiscoveryAlreadyAdvertisingMETA = 1000571003,
+    ColocationDiscoveryAlreadyDiscoveringMETA = 1000571004,
+    SpaceGroupNotFoundMETA = -1000572002,
+    SpatialCapabilityUnsupportedEXT = -1000740001,
+    SpatialEntityIdInvalidEXT = -1000740002,
+    SpatialBufferIdInvalidEXT = -1000740003,
+    SpatialComponentUnsupportedForCapabilityEXT = -1000740004,
+    SpatialCapabilityConfigurationInvalidEXT = -1000740005,
+    SpatialComponentNotEnabledEXT = -1000740006,
+    SpatialPersistenceScopeUnsupportedEXT = -1000763001,
+    SpatialPersistenceScopeIncompatibleEXT = -1000781001,
+    ExtensionDependencyNotEnabledKHR = -1000710001,
+    PermissionInsufficientKHR = -1000710000,
+    MaxResult = 2147483647,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSessionState : int32_t {
+    Unknown = 0,
+    Idle = 1,
+    Ready = 2,
+    Synchronized = 3,
+    Visible = 4,
+    Focused = 5,
+    Stopping = 6,
+    LossPending = 7,
+    Exiting = 8,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpaceLocationFlags : int32_t {
+    None = 0,
+    OrientationValid = 1,
+    PositionValid = 2,
+    OrientationTracked = 4,
+    PositionTracked = 8,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpatialBufferTypeEXT : int32_t {
+    Unknown = 0,
+    String = 1,
+    Uint8 = 2,
+    Uint16 = 3,
+    Uint32 = 4,
+    Float = 5,
+    Vector2f = 6,
+    Vector3f = 7,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpatialCapabilityEXT : int32_t {
+    PlaneTracking = 1000741000,
+    MarkerTrackingQRCode = 1000743000,
+    MarkerTrackingMicroQRCode = 1000743001,
+    MarkerTrackingArucoMarker = 1000743002,
+    MarkerTrackingAprilTag = 1000743003,
+    Anchor = 1000762000,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpatialCapabilityFeatureEXT : int32_t {
+    MarkerTrackingFixedSizeMarkers = 1000743000,
+    MarkerTrackingStaticMarkers = 1000743001,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpatialComponentTypeEXT : int32_t {
+    Bounded2D = 1,
+    Bounded3D = 2,
+    Parent = 3,
+    Mesh3D = 4,
+    PlaneAlignment = 1000741000,
+    Mesh2D = 1000741001,
+    Polygon2D = 1000741002,
+    PlaneSemanticLabel = 1000741003,
+    Marker = 1000743000,
+    Anchor = 1000762000,
+    Persistence = 1000763000,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpatialEntityTrackingStateEXT : int32_t {
+    Stopped = 1,
+    Paused = 2,
+    Tracking = 3,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpatialMarkerAprilTagDictEXT : int32_t {
+    Dict_16h5 = 1,
+    Dict_25h9 = 2,
+    Dict_36h10 = 3,
+    Dict_36h11 = 4,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpatialMarkerArucoDictEXT : int32_t {
+    Dict_4x4_50 = 1,
+    Dict_4x4_100 = 2,
+    Dict_4x4_250 = 3,
+    Dict_4x4_1000 = 4,
+    Dict_5x5_50 = 5,
+    Dict_5x5_100 = 6,
+    Dict_5x5_250 = 7,
+    Dict_5x5_1000 = 8,
+    Dict_6x6_50 = 9,
+    Dict_6x6_100 = 10,
+    Dict_6x6_250 = 11,
+    Dict_6x6_1000 = 12,
+    Dict_7x7_50 = 13,
+    Dict_7x7_100 = 14,
+    Dict_7x7_250 = 15,
+    Dict_7x7_1000 = 16,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpatialPersistenceContextResultEXT : int32_t {
+    Success = 0,
+    EntityNotTracking = -1000781001,
+    PersistUuidNotFound = -1000781002,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpatialPersistenceScopeEXT : int32_t {
+    SystemManaged = 1,
+    LocalAnchors = 1000781000,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpatialPersistenceStateEXT : int32_t {
+    Loaded = 1,
+    NotFound = 2,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpatialPlaneAlignmentEXT : int32_t {
+    HorizontalUpward = 0,
+    HorizontalDownward = 1,
+    Vertical = 2,
+    Arbitrary = 3,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSpatialPlaneSemanticLabelEXT : int32_t {
+    Uncategorized = 1,
+    Floor = 2,
+    Wall = 3,
+    Ceiling = 4,
+    Table = 5,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrStructureType : int32_t {
+    XR_TYPE_UNKNOWN = 0,
+    Unknown = 0,
+    ApiLayerProperties = 1,
+    ExtensionProperties = 2,
+    InstanceCreateInfo = 3,
+    SystemGetInfo = 4,
+    SystemProperties = 5,
+    ViewLocateInfo = 6,
+    XrView = 7,
+    SessionCreateInfo = 8,
+    XR_TYPE_SWAPCHAIN_CREATE_INFO = 9,
+    SwapchainCreateInfo = 9,
+    SessionBeginInfo = 10,
+    ViewState = 11,
+    FrameEndInfo = 12,
+    HapticVibration = 13,
+    EventDataBuffer = 16,
+    EventDataInstanceLossPending = 17,
+    EventDataSessionStateChanged = 18,
+    ActionStateBoolean = 23,
+    ActionStateFloat = 24,
+    ActionStateVector2f = 25,
+    ActionStatePose = 27,
+    ActionSetCreateInfo = 28,
+    ActionCreateInfo = 29,
+    InstanceProperties = 32,
+    FrameWaitInfo = 33,
+    XR_TYPE_COMPOSITION_LAYER_PROJECTION = 35,
+    CompositionLayerProjection = 35,
+    XR_TYPE_COMPOSITION_LAYER_QUAD = 36,
+    CompositionLayerQuad = 36,
+    ReferenceSpaceCreateInfo = 37,
+    ActionSpaceCreateInfo = 38,
+    EventDataReferenceSpaceChangePending = 40,
+    ViewConfigurationView = 41,
+    SpaceLocation = 42,
+    SpaceVelocity = 43,
+    FrameState = 44,
+    ViewConfigurationProperties = 45,
+    FrameBeginInfo = 46,
+    XR_TYPE_COMPOSITION_LAYER_PROJECTION_VIEW = 48,
+    CompositionLayerProjectionView = 48,
+    EventDataEventsLost = 49,
+    InteractionProfileSuggestedBinding = 51,
+    EventDataInteractionProfileChanged = 52,
+    InteractionProfileState = 53,
+    SwapchainImageAcquireInfo = 55,
+    SwapchainImageWaitInfo = 56,
+    SwapchainImageReleaseInfo = 57,
+    ActionStateGetInfo = 58,
+    HapticActionInfo = 59,
+    SessionActionSetsAttachInfo = 60,
+    ActionsSyncInfo = 61,
+    BoundSourcesForActionEnumerateInfo = 62,
+    InputSourceLocalizedNameGetInfo = 63,
+    SpacesLocateInfo = 1000471000,
+    SpaceLocations = 1000471001,
+    SpaceVelocities = 1000471002,
+    XR_TYPE_COMPOSITION_LAYER_CUBE_KHR = 1000006000,
+    CompositionLayerCubeKHR = 1000006000,
+    InstanceCreateInfoAndroidKHR = 1000008000,
+    CompositionLayerDepthInfoKHR = 1000010000,
+    VulkanSwapchainFormatListCreateInfoKHR = 1000014000,
+    EventDataPerfSettingsEXT = 1000015000,
+    XR_TYPE_COMPOSITION_LAYER_CYLINDER_KHR = 1000017000,
+    CompositionLayerCylinderKHR = 1000017000,
+    XR_TYPE_COMPOSITION_LAYER_EQUIRECT_KHR = 1000018000,
+    CompositionLayerEquirectKHR = 1000018000,
+    DebugUtilsObjectNameInfoEXT = 1000019000,
+    DebugUtilsMessengerCallbackDataEXT = 1000019001,
+    DebugUtilsMessengerCreateInfoEXT = 1000019002,
+    DebugUtilsLabelEXT = 1000019003,
+    GraphicsBindingOpenGLWin32KHR = 1000023000,
+    GraphicsBindingOpenGLXlibKHR = 1000023001,
+    GraphicsBindingOpenGLXcbKHR = 1000023002,
+    GraphicsBindingOpenGLWaylandKHR = 1000023003,
+    SwapchainImageOpenGLKHR = 1000023004,
+    GraphicsRequirementsOpenGLKHR = 1000023005,
+    GraphicsBindingOpenGLESAndroidKHR = 1000024001,
+    SwapchainImageOpenGLESKHR = 1000024002,
+    GraphicsRequirementsOpenGLESKHR = 1000024003,
+    GraphicsBindingVulkanKHR = 1000025000,
+    SwapchainImageVulkanKHR = 1000025001,
+    GraphicsRequirementsVulkanKHR = 1000025002,
+    GraphicsBindingD3D11KHR = 1000027000,
+    SwapchainImageD3D11KHR = 1000027001,
+    GraphicsRequirementsD3D11KHR = 1000027002,
+    GraphicsBindingD3D12KHR = 1000028000,
+    SwapchainImageD3D12KHR = 1000028001,
+    GraphicsRequirementsD3D12KHR = 1000028002,
+    GraphicsBindingMetalKHR = 1000029000,
+    SwapchainImageMetalKHR = 1000029001,
+    GraphicsRequirementsMetalKHR = 1000029002,
+    SystemEyeGazeInteractionPropertiesEXT = 1000030000,
+    EyeGazeSampleTimeEXT = 1000030001,
+    VisibilityMaskKHR = 1000031000,
+    EventDataVisibilityMaskChangedKHR = 1000031001,
+    SessionCreateInfoOverlayEXTX = 1000033000,
+    EventDataMainSessionVisibilityChangedEXTX = 1000033003,
+    CompositionLayerColorScaleBiasKHR = 1000034000,
+    SpatialAnchorCreateInfoMSFT = 1000039000,
+    SpatialAnchorSpaceCreateInfoMSFT = 1000039001,
+    CompositionLayerImageLayoutFB = 1000040000,
+    CompositionLayerAlphaBlendFB = 1000041001,
+    ViewConfigurationDepthRangeEXT = 1000046000,
+    GraphicsBindingEGLMNDX = 1000048004,
+    SpatialGraphNodeSpaceCreateInfoMSFT = 1000049000,
+    SpatialGraphStaticNodeBindingCreateInfoMSFT = 1000049001,
+    SpatialGraphNodeBindingPropertiesGetInfoMSFT = 1000049002,
+    SpatialGraphNodeBindingPropertiesMSFT = 1000049003,
+    SystemHandTrackingPropertiesEXT = 1000051000,
+    HandTrackerCreateInfoEXT = 1000051001,
+    HandJointsLocateInfoEXT = 1000051002,
+    HandJointLocationsEXT = 1000051003,
+    HandJointVelocitiesEXT = 1000051004,
+    SystemHandTrackingMeshPropertiesMSFT = 1000052000,
+    HandMeshSpaceCreateInfoMSFT = 1000052001,
+    HandMeshUpdateInfoMSFT = 1000052002,
+    HandMeshMSFT = 1000052003,
+    HandPoseTypeInfoMSFT = 1000052004,
+    SecondaryViewConfigurationSessionBeginInfoMSFT = 1000053000,
+    SecondaryViewConfigurationStateMSFT = 1000053001,
+    SecondaryViewConfigurationFrameStateMSFT = 1000053002,
+    SecondaryViewConfigurationFrameEndInfoMSFT = 1000053003,
+    SecondaryViewConfigurationLayerInfoMSFT = 1000053004,
+    SecondaryViewConfigurationSwapchainCreateInfoMSFT = 1000053005,
+    ControllerModelKeyStateMSFT = 1000055000,
+    ControllerModelNodePropertiesMSFT = 1000055001,
+    ControllerModelPropertiesMSFT = 1000055002,
+    ControllerModelNodeStateMSFT = 1000055003,
+    ControllerModelStateMSFT = 1000055004,
+    ViewConfigurationViewFovEPIC = 1000059000,
+    HolographicWindowAttachmentMSFT = 1000063000,
+    CompositionLayerReprojectionInfoMSFT = 1000066000,
+    CompositionLayerReprojectionPlaneOverrideMSFT = 1000066001,
+    AndroidSurfaceSwapchainCreateInfoFB = 1000070000,
+    CompositionLayerSecureContentFB = 1000072000,
+    BodyTrackerCreateInfoFB = 1000076001,
+    BodyJointsLocateInfoFB = 1000076002,
+    SystemBodyTrackingPropertiesFB = 1000076004,
+    BodyJointLocationsFB = 1000076005,
+    BodySkeletonFB = 1000076006,
+    InteractionProfileDpadBindingEXT = 1000078000,
+    InteractionProfileAnalogThresholdVALVE = 1000079000,
+    HandJointsMotionRangeInfoEXT = 1000080000,
+    LoaderInitInfoAndroidKHR = 1000089000,
+    VulkanInstanceCreateInfoKHR = 1000090000,
+    VulkanDeviceCreateInfoKHR = 1000090001,
+    VulkanGraphicsDeviceGetInfoKHR = 1000090003,
+    XR_TYPE_COMPOSITION_LAYER_EQUIRECT2_KHR = 1000091000,
+    CompositionLayerEquirect2KHR = 1000091000,
+    SceneObserverCreateInfoMSFT = 1000097000,
+    SceneCreateInfoMSFT = 1000097001,
+    NewSceneComputeInfoMSFT = 1000097002,
+    VisualMeshComputeLodInfoMSFT = 1000097003,
+    SceneComponentsMSFT = 1000097004,
+    SceneComponentsGetInfoMSFT = 1000097005,
+    SceneComponentLocationsMSFT = 1000097006,
+    SceneComponentsLocateInfoMSFT = 1000097007,
+    SceneObjectsMSFT = 1000097008,
+    SceneComponentParentFilterInfoMSFT = 1000097009,
+    SceneObjectTypesFilterInfoMSFT = 1000097010,
+    ScenePlanesMSFT = 1000097011,
+    ScenePlaneAlignmentFilterInfoMSFT = 1000097012,
+    SceneMeshesMSFT = 1000097013,
+    SceneMeshBuffersGetInfoMSFT = 1000097014,
+    SceneMeshBuffersMSFT = 1000097015,
+    SceneMeshVertexBufferMSFT = 1000097016,
+    SceneMeshIndicesUint32MSFT = 1000097017,
+    SceneMeshIndicesUint16MSFT = 1000097018,
+    SerializedSceneFragmentDataGetInfoMSFT = 1000098000,
+    SceneDeserializeInfoMSFT = 1000098001,
+    EventDataDisplayRefreshRateChangedFB = 1000101000,
+    ViveTrackerPathsHTCX = 1000103000,
+    EventDataViveTrackerConnectedHTCX = 1000103001,
+    SystemFacialTrackingPropertiesHTC = 1000104000,
+    FacialTrackerCreateInfoHTC = 1000104001,
+    FacialExpressionsHTC = 1000104002,
+    SystemColorSpacePropertiesFB = 1000108000,
+    HandTrackingMeshFB = 1000110001,
+    HandTrackingScaleFB = 1000110003,
+    HandTrackingAimStateFB = 1000111001,
+    HandTrackingCapsulesStateFB = 1000112000,
+    SystemSpatialEntityPropertiesFB = 1000113004,
+    SpatialAnchorCreateInfoFB = 1000113003,
+    SpaceComponentStatusSetInfoFB = 1000113007,
+    SpaceComponentStatusFB = 1000113001,
+    EventDataSpatialAnchorCreateCompleteFB = 1000113005,
+    EventDataSpaceSetStatusCompleteFB = 1000113006,
+    FoveationProfileCreateInfoFB = 1000114000,
+    SwapchainCreateInfoFoveationFB = 1000114001,
+    SwapchainStateFoveationFB = 1000114002,
+    FoveationLevelProfileCreateInfoFB = 1000115000,
+    KeyboardSpaceCreateInfoFB = 1000116009,
+    KeyboardTrackingQueryFB = 1000116004,
+    SystemKeyboardTrackingPropertiesFB = 1000116002,
+    TriangleMeshCreateInfoFB = 1000117001,
+    SystemPassthroughPropertiesFB = 1000118000,
+    PassthroughCreateInfoFB = 1000118001,
+    PassthroughLayerCreateInfoFB = 1000118002,
+    CompositionLayerPassthroughFB = 1000118003,
+    GeometryInstanceCreateInfoFB = 1000118004,
+    GeometryInstanceTransformFB = 1000118005,
+    SystemPassthroughProperties2FB = 1000118006,
+    PassthroughStyleFB = 1000118020,
+    PassthroughColorMapMonoToRgbaFB = 1000118021,
+    PassthroughColorMapMonoToMonoFB = 1000118022,
+    PassthroughBrightnessContrastSaturationFB = 1000118023,
+    EventDataPassthroughStateChangedFB = 1000118030,
+    RenderModelPathInfoFB = 1000119000,
+    RenderModelPropertiesFB = 1000119001,
+    RenderModelBufferFB = 1000119002,
+    RenderModelLoadInfoFB = 1000119003,
+    SystemRenderModelPropertiesFB = 1000119004,
+    RenderModelCapabilitiesRequestFB = 1000119005,
+    BindingModificationsKHR = 1000120000,
+    ViewLocateFoveatedRenderingVARJO = 1000121000,
+    FoveatedViewConfigurationViewVARJO = 1000121001,
+    SystemFoveatedRenderingPropertiesVARJO = 1000121002,
+    CompositionLayerDepthTestVARJO = 1000122000,
+    SystemMarkerTrackingPropertiesVARJO = 1000124000,
+    EventDataMarkerTrackingUpdateVARJO = 1000124001,
+    MarkerSpaceCreateInfoVARJO = 1000124002,
+    FrameEndInfoML = 1000135000,
+    GlobalDimmerFrameEndInfoML = 1000136000,
+    CoordinateSpaceCreateInfoML = 1000137000,
+    SystemMarkerUnderstandingPropertiesML = 1000138000,
+    MarkerDetectorCreateInfoML = 1000138001,
+    MarkerDetectorArucoInfoML = 1000138002,
+    MarkerDetectorSizeInfoML = 1000138003,
+    MarkerDetectorAprilTagInfoML = 1000138004,
+    MarkerDetectorCustomProfileInfoML = 1000138005,
+    MarkerDetectorSnapshotInfoML = 1000138006,
+    MarkerDetectorStateML = 1000138007,
+    MarkerSpaceCreateInfoML = 1000138008,
+    LocalizationMapML = 1000139000,
+    EventDataLocalizationChangedML = 1000139001,
+    MapLocalizationRequestInfoML = 1000139002,
+    LocalizationMapImportInfoML = 1000139003,
+    LocalizationEnableEventsInfoML = 1000139004,
+    SpatialAnchorsCreateInfoFromPoseML = 1000140000,
+    CreateSpatialAnchorsCompletionML = 1000140001,
+    SpatialAnchorStateML = 1000140002,
+    SpatialAnchorsCreateStorageInfoML = 1000141000,
+    SpatialAnchorsQueryInfoRadiusML = 1000141001,
+    SpatialAnchorsQueryCompletionML = 1000141002,
+    SpatialAnchorsCreateInfoFromUuidsML = 1000141003,
+    SpatialAnchorsPublishInfoML = 1000141004,
+    SpatialAnchorsPublishCompletionML = 1000141005,
+    SpatialAnchorsDeleteInfoML = 1000141006,
+    SpatialAnchorsDeleteCompletionML = 1000141007,
+    SpatialAnchorsUpdateExpirationInfoML = 1000141008,
+    SpatialAnchorsUpdateExpirationCompletionML = 1000141009,
+    SpatialAnchorsPublishCompletionDetailsML = 1000141010,
+    SpatialAnchorsDeleteCompletionDetailsML = 1000141011,
+    SpatialAnchorsUpdateExpirationCompletionDetailsML = 1000141012,
+    EventDataHeadsetFitChangedML = 1000472000,
+    EventDataEyeCalibrationChangedML = 1000472001,
+    UserCalibrationEnableEventsInfoML = 1000472002,
+    SpatialAnchorPersistenceInfoMSFT = 1000142000,
+    SpatialAnchorFromPersistedAnchorCreateInfoMSFT = 1000142001,
+    SceneMarkersMSFT = 1000147000,
+    SceneMarkerTypeFilterMSFT = 1000147001,
+    SceneMarkerQRCodesMSFT = 1000147002,
+    SpaceQueryInfoFB = 1000156001,
+    SpaceQueryResultsFB = 1000156002,
+    SpaceStorageLocationFilterInfoFB = 1000156003,
+    SpaceUuidFilterInfoFB = 1000156054,
+    SpaceComponentFilterInfoFB = 1000156052,
+    EventDataSpaceQueryResultsAvailableFB = 1000156103,
+    EventDataSpaceQueryCompleteFB = 1000156104,
+    SpaceSaveInfoFB = 1000158000,
+    SpaceEraseInfoFB = 1000158001,
+    EventDataSpaceSaveCompleteFB = 1000158106,
+    EventDataSpaceEraseCompleteFB = 1000158107,
+    SwapchainImageFoveationVulkanFB = 1000160000,
+    SwapchainStateAndroidSurfaceDimensionsFB = 1000161000,
+    SwapchainStateSamplerOpenGLESFB = 1000162000,
+    SwapchainStateSamplerVulkanFB = 1000163000,
+    SpaceShareInfoFB = 1000169001,
+    EventDataSpaceShareCompleteFB = 1000169002,
+    CompositionLayerSpaceWarpInfoFB = 1000171000,
+    SystemSpaceWarpPropertiesFB = 1000171001,
+    HapticAmplitudeEnvelopeVibrationFB = 1000173001,
+    SemanticLabelsFB = 1000175000,
+    RoomLayoutFB = 1000175001,
+    Boundary2DFB = 1000175002,
+    SemanticLabelsSupportInfoFB = 1000175010,
+    DigitalLensControlALMALENCE = 1000196000,
+    EventDataSceneCaptureCompleteFB = 1000198001,
+    SceneCaptureRequestInfoFB = 1000198050,
+    SpaceContainerFB = 1000199000,
+    FoveationEyeTrackedProfileCreateInfoMETA = 1000200000,
+    FoveationEyeTrackedStateMETA = 1000200001,
+    SystemFoveationEyeTrackedPropertiesMETA = 1000200002,
+    SystemFaceTrackingPropertiesFB = 1000201004,
+    FaceTrackerCreateInfoFB = 1000201005,
+    FaceExpressionInfoFB = 1000201002,
+    FaceExpressionWeightsFB = 1000201006,
+    EyeTrackerCreateInfoFB = 1000202001,
+    EyeGazesInfoFB = 1000202002,
+    EyeGazesFB = 1000202003,
+    SystemEyeTrackingPropertiesFB = 1000202004,
+    PassthroughKeyboardHandsIntensityFB = 1000203002,
+    CompositionLayerSettingsFB = 1000204000,
+    HapticPcmVibrationFB = 1000209001,
+    DevicePcmSampleRateStateFB = 1000209002,
+    FrameSynthesisInfoEXT = 1000211000,
+    FrameSynthesisConfigViewEXT = 1000211001,
+    CompositionLayerDepthTestFB = 1000212000,
+    LocalDimmingFrameEndInfoMETA = 1000216000,
+    PassthroughPreferencesMETA = 1000217000,
+    SystemVirtualKeyboardPropertiesMETA = 1000219001,
+    VirtualKeyboardCreateInfoMETA = 1000219002,
+    VirtualKeyboardSpaceCreateInfoMETA = 1000219003,
+    VirtualKeyboardLocationInfoMETA = 1000219004,
+    VirtualKeyboardModelVisibilitySetInfoMETA = 1000219005,
+    VirtualKeyboardAnimationStateMETA = 1000219006,
+    VirtualKeyboardModelAnimationStatesMETA = 1000219007,
+    VirtualKeyboardTextureDataMETA = 1000219009,
+    VirtualKeyboardInputInfoMETA = 1000219010,
+    VirtualKeyboardTextContextChangeInfoMETA = 1000219011,
+    EventDataVirtualKeyboardCommitTextMETA = 1000219014,
+    EventDataVirtualKeyboardBackspaceMETA = 1000219015,
+    EventDataVirtualKeyboardEnterMETA = 1000219016,
+    EventDataVirtualKeyboardShownMETA = 1000219017,
+    EventDataVirtualKeyboardHiddenMETA = 1000219018,
+    ExternalCameraOCULUS = 1000226000,
+    VulkanSwapchainCreateInfoMETA = 1000227000,
+    PerformanceMetricsStateMETA = 1000232001,
+    PerformanceMetricsCounterMETA = 1000232002,
+    SpaceListSaveInfoFB = 1000238000,
+    EventDataSpaceListSaveCompleteFB = 1000238001,
+    SpaceUserCreateInfoFB = 1000241001,
+    SystemHeadsetIDPropertiesMETA = 1000245000,
+    RecommendedLayerResolutionMETA = 1000254000,
+    RecommendedLayerResolutionGetInfoMETA = 1000254001,
+    SystemPassthroughColorLutPropertiesMETA = 1000266000,
+    PassthroughColorLutCreateInfoMETA = 1000266001,
+    PassthroughColorLutUpdateInfoMETA = 1000266002,
+    PassthroughColorMapLutMETA = 1000266100,
+    PassthroughColorMapInterpolatedLutMETA = 1000266101,
+    SpaceTriangleMeshGetInfoMETA = 1000269001,
+    SpaceTriangleMeshMETA = 1000269002,
+    SystemPropertiesBodyTrackingFullBodyMETA = 1000274000,
+    EventDataPassthroughLayerResumedMETA = 1000282000,
+    SystemFaceTrackingProperties2FB = 1000287013,
+    FaceTrackerCreateInfo2FB = 1000287014,
+    FaceExpressionInfo2FB = 1000287015,
+    FaceExpressionWeights2FB = 1000287016,
+    SystemSpatialEntitySharingPropertiesMETA = 1000290000,
+    ShareSpacesInfoMETA = 1000290001,
+    EventDataShareSpacesCompleteMETA = 1000290002,
+    EnvironmentDepthProviderCreateInfoMETA = 1000291000,
+    EnvironmentDepthSwapchainCreateInfoMETA = 1000291001,
+    EnvironmentDepthSwapchainStateMETA = 1000291002,
+    EnvironmentDepthImageAcquireInfoMETA = 1000291003,
+    EnvironmentDepthImageViewMETA = 1000291004,
+    EnvironmentDepthImageMETA = 1000291005,
+    EnvironmentDepthHandRemovalSetInfoMETA = 1000291006,
+    SystemEnvironmentDepthPropertiesMETA = 1000291007,
+    RenderModelCreateInfoEXT = 1000300000,
+    RenderModelPropertiesGetInfoEXT = 1000300001,
+    RenderModelPropertiesEXT = 1000300002,
+    RenderModelSpaceCreateInfoEXT = 1000300003,
+    RenderModelStateGetInfoEXT = 1000300004,
+    RenderModelStateEXT = 1000300005,
+    RenderModelAssetCreateInfoEXT = 1000300006,
+    RenderModelAssetDataGetInfoEXT = 1000300007,
+    RenderModelAssetDataEXT = 1000300008,
+    RenderModelAssetPropertiesGetInfoEXT = 1000300009,
+    RenderModelAssetPropertiesEXT = 1000300010,
+    InteractionRenderModelIdsEnumerateInfoEXT = 1000301000,
+    InteractionRenderModelSubactionPathInfoEXT = 1000301001,
+    EventDataInteractionRenderModelsChangedEXT = 1000301002,
+    InteractionRenderModelTopLevelUserPathGetInfoEXT = 1000301003,
+    PassthroughCreateInfoHTC = 1000317001,
+    PassthroughColorHTC = 1000317002,
+    PassthroughMeshTransformInfoHTC = 1000317003,
+    CompositionLayerPassthroughHTC = 1000317004,
+    FoveationApplyInfoHTC = 1000318000,
+    FoveationDynamicModeInfoHTC = 1000318001,
+    FoveationCustomModeInfoHTC = 1000318002,
+    SystemAnchorPropertiesHTC = 1000319000,
+    SpatialAnchorCreateInfoHTC = 1000319001,
+    SystemBodyTrackingPropertiesHTC = 1000320000,
+    BodyTrackerCreateInfoHTC = 1000320001,
+    BodyJointsLocateInfoHTC = 1000320002,
+    BodyJointLocationsHTC = 1000320003,
+    BodySkeletonHTC = 1000320004,
+    ActiveActionSetPrioritiesEXT = 1000373000,
+    SystemForceFeedbackCurlPropertiesMNDX = 1000375000,
+    ForceFeedbackCurlApplyLocationsMNDX = 1000375001,
+    BodyTrackerCreateInfoBD = 1000385001,
+    BodyJointsLocateInfoBD = 1000385002,
+    BodyJointLocationsBD = 1000385003,
+    SystemBodyTrackingPropertiesBD = 1000385004,
+    SystemSpatialSensingPropertiesBD = 1000389000,
+    SpatialEntityComponentGetInfoBD = 1000389001,
+    SpatialEntityLocationGetInfoBD = 1000389002,
+    SpatialEntityComponentDataLocationBD = 1000389003,
+    SpatialEntityComponentDataSemanticBD = 1000389004,
+    SpatialEntityComponentDataBoundingBox2DBD = 1000389005,
+    SpatialEntityComponentDataPolygonBD = 1000389006,
+    SpatialEntityComponentDataBoundingBox3DBD = 1000389007,
+    SpatialEntityComponentDataTriangleMeshBD = 1000389008,
+    SenseDataProviderCreateInfoBD = 1000389009,
+    SenseDataProviderStartInfoBD = 1000389010,
+    EventDataSenseDataProviderStateChangedBD = 1000389011,
+    EventDataSenseDataUpdatedBD = 1000389012,
+    SenseDataQueryInfoBD = 1000389013,
+    SenseDataQueryCompletionBD = 1000389014,
+    SenseDataFilterUuidBD = 1000389015,
+    SenseDataFilterSemanticBD = 1000389016,
+    QueriedSenseDataGetInfoBD = 1000389017,
+    QueriedSenseDataBD = 1000389018,
+    SpatialEntityStateBD = 1000389019,
+    SpatialEntityAnchorCreateInfoBD = 1000389020,
+    AnchorSpaceCreateInfoBD = 1000389021,
+    SystemSpatialAnchorPropertiesBD = 1000390000,
+    SpatialAnchorCreateInfoBD = 1000390001,
+    SpatialAnchorCreateCompletionBD = 1000390002,
+    SpatialAnchorPersistInfoBD = 1000390003,
+    SpatialAnchorUnpersistInfoBD = 1000390004,
+    SystemSpatialAnchorSharingPropertiesBD = 1000391000,
+    SpatialAnchorShareInfoBD = 1000391001,
+    SharedSpatialAnchorDownloadInfoBD = 1000391002,
+    SystemSpatialScenePropertiesBD = 1000392000,
+    SceneCaptureInfoBD = 1000392001,
+    SystemSpatialMeshPropertiesBD = 1000393000,
+    SenseDataProviderCreateInfoSpatialMeshBD = 1000393001,
+    FuturePollResultProgressBD = 1000394001,
+    SystemSpatialPlanePropertiesBD = 1000396000,
+    SpatialEntityComponentDataPlaneOrientationBD = 1000396001,
+    SenseDataFilterPlaneOrientationBD = 1000396002,
+    HandTrackingDataSourceInfoEXT = 1000428000,
+    HandTrackingDataSourceStateEXT = 1000428001,
+    PlaneDetectorCreateInfoEXT = 1000429001,
+    PlaneDetectorBeginInfoEXT = 1000429002,
+    PlaneDetectorGetInfoEXT = 1000429003,
+    PlaneDetectorLocationsEXT = 1000429004,
+    PlaneDetectorLocationEXT = 1000429005,
+    PlaneDetectorPolygonBufferEXT = 1000429006,
+    SystemPlaneDetectionPropertiesEXT = 1000429007,
+    FutureCancelInfoEXT = 1000469000,
+    FuturePollInfoEXT = 1000469001,
+    FutureCompletionEXT = 1000469002,
+    FuturePollResultEXT = 1000469003,
+    EventDataUserPresenceChangedEXT = 1000470000,
+    SystemUserPresencePropertiesEXT = 1000470001,
+    SystemNotificationsSetInfoML = 1000473000,
+    WorldMeshDetectorCreateInfoML = 1000474001,
+    WorldMeshStateRequestInfoML = 1000474002,
+    WorldMeshBlockStateML = 1000474003,
+    WorldMeshStateRequestCompletionML = 1000474004,
+    WorldMeshBufferRecommendedSizeInfoML = 1000474005,
+    WorldMeshBufferSizeML = 1000474006,
+    WorldMeshBufferML = 1000474007,
+    WorldMeshBlockRequestML = 1000474008,
+    WorldMeshGetInfoML = 1000474009,
+    WorldMeshBlockML = 1000474010,
+    WorldMeshRequestCompletionML = 1000474011,
+    WorldMeshRequestCompletionInfoML = 1000474012,
+    SystemFacialExpressionPropertiesML = 1000482004,
+    FacialExpressionClientCreateInfoML = 1000482005,
+    FacialExpressionBlendShapeGetInfoML = 1000482006,
+    FacialExpressionBlendShapePropertiesML = 1000482007,
+    SystemSimultaneousHandsAndControllersPropertiesMETA = 1000532001,
+    SimultaneousHandsAndControllersTrackingResumeInfoMETA = 1000532002,
+    SimultaneousHandsAndControllersTrackingPauseInfoMETA = 1000532003,
+    ColocationDiscoveryStartInfoMETA = 1000571010,
+    ColocationDiscoveryStopInfoMETA = 1000571011,
+    ColocationAdvertisementStartInfoMETA = 1000571012,
+    ColocationAdvertisementStopInfoMETA = 1000571013,
+    EventDataStartColocationAdvertisementCompleteMETA = 1000571020,
+    EventDataStopColocationAdvertisementCompleteMETA = 1000571021,
+    EventDataColocationAdvertisementCompleteMETA = 1000571022,
+    EventDataStartColocationDiscoveryCompleteMETA = 1000571023,
+    EventDataColocationDiscoveryResultMETA = 1000571024,
+    EventDataColocationDiscoveryCompleteMETA = 1000571025,
+    EventDataStopColocationDiscoveryCompleteMETA = 1000571026,
+    SystemColocationDiscoveryPropertiesMETA = 1000571030,
+    ShareSpacesRecipientGroupsMETA = 1000572000,
+    SpaceGroupUuidFilterInfoMETA = 1000572001,
+    SystemSpatialEntityGroupSharingPropertiesMETA = 1000572100,
+    SpatialCapabilityComponentTypesEXT = 1000740000,
+    SpatialContextCreateInfoEXT = 1000740001,
+    CreateSpatialContextCompletionEXT = 1000740002,
+    SpatialDiscoverySnapshotCreateInfoEXT = 1000740003,
+    CreateSpatialDiscoverySnapshotCompletionInfoEXT = 1000740004,
+    CreateSpatialDiscoverySnapshotCompletionEXT = 1000740005,
+    SpatialComponentDataQueryConditionEXT = 1000740006,
+    SpatialComponentDataQueryResultEXT = 1000740007,
+    SpatialBufferGetInfoEXT = 1000740008,
+    SpatialComponentBounded2DListEXT = 1000740009,
+    SpatialComponentBounded3DListEXT = 1000740010,
+    SpatialComponentParentListEXT = 1000740011,
+    SpatialComponentMesh3DListEXT = 1000740012,
+    SpatialEntityFromIdCreateInfoEXT = 1000740013,
+    SpatialUpdateSnapshotCreateInfoEXT = 1000740014,
+    EventDataSpatialDiscoveryRecommendedEXT = 1000740015,
+    SpatialFilterTrackingStateEXT = 1000740016,
+    SpatialCapabilityConfigurationPlaneTrackingEXT = 1000741000,
+    SpatialComponentPlaneAlignmentListEXT = 1000741001,
+    SpatialComponentMesh2DListEXT = 1000741002,
+    SpatialComponentPolygon2DListEXT = 1000741003,
+    SpatialComponentPlaneSemanticLabelListEXT = 1000741004,
+    SpatialCapabilityConfigurationQrCodeEXT = 1000743000,
+    SpatialCapabilityConfigurationMicroQrCodeEXT = 1000743001,
+    SpatialCapabilityConfigurationArucoMarkerEXT = 1000743002,
+    SpatialCapabilityConfigurationAprilTagEXT = 1000743003,
+    SpatialMarkerSizeEXT = 1000743004,
+    SpatialMarkerStaticOptimizationEXT = 1000743005,
+    SpatialComponentMarkerListEXT = 1000743006,
+    SpatialCapabilityConfigurationAnchorEXT = 1000762000,
+    SpatialComponentAnchorListEXT = 1000762001,
+    SpatialAnchorCreateInfoEXT = 1000762002,
+    SpatialPersistenceContextCreateInfoEXT = 1000763000,
+    CreateSpatialPersistenceContextCompletionEXT = 1000763001,
+    SpatialContextPersistenceConfigEXT = 1000763002,
+    SpatialDiscoveryPersistenceUuidFilterEXT = 1000763003,
+    SpatialComponentPersistenceListEXT = 1000763004,
+    SpatialEntityPersistInfoEXT = 1000781000,
+    PersistSpatialEntityCompletionEXT = 1000781001,
+    SpatialEntityUnpersistInfoEXT = 1000781002,
+    UnpersistSpatialEntityCompletionEXT = 1000781003,
+    GraphicsBindingVulkan2KHR = 1000025000,
+    SwapchainImageVulkan2KHR = 1000025001,
+    GraphicsRequirementsVulkan2KHR = 1000025002,
+    DevicePcmSampleRateGetInfoFB = 1000209002,
+    SpacesLocateInfoKHR = 1000471000,
+    SpaceLocationsKHR = 1000471001,
+    SpaceVelocitiesKHR = 1000471002,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrSwapchainUsageFlags : int32_t {
+    XR_SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT = 1,
+    XR_SWAPCHAIN_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT = 2,
+    XR_SWAPCHAIN_USAGE_UNORDERED_ACCESS_BIT = 4,
+    XR_SWAPCHAIN_USAGE_TRANSFER_SRC_BIT = 8,
+    XR_SWAPCHAIN_USAGE_TRANSFER_DST_BIT = 16,
+    XR_SWAPCHAIN_USAGE_SAMPLED_BIT = 32,
+    XR_SWAPCHAIN_USAGE_MUTABLE_FORMAT_BIT = 64,
+    XR_SWAPCHAIN_USAGE_INPUT_ATTACHMENT_BIT_MND = 128,
+    XR_SWAPCHAIN_USAGE_INPUT_ATTACHMENT_BIT_KHR = 128,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrViewConfigurationType : int32_t {
+    PrimaryMono = 1,
+    PrimaryStereo = 2,
+    PrimaryQuadVarjo = 1000037000,
+    SecondaryMonoFirstPersonObserver = 1000054000,
+    SecondaryMonoThirdPersonObserver = 1000145000,
+};
+
+enum class UnityEngine_XR_OpenXR_NativeTypes_XrViewStateFlags : int32_t {
+    None = 0,
+    OrientationValid = 1,
+    PositionValid = 2,
+    OrientationTracked = 4,
+    PositionTracked = 8,
+};
+
+enum class UnityEngine_XR_OpenXR_Features_Extensions_PerformanceSettings_PerformanceDomain : int32_t {
+    Cpu = 1,
+    Gpu = 2,
+};
+
+enum class UnityEngine_XR_OpenXR_Features_Extensions_PerformanceSettings_PerformanceLevelHint : int32_t {
+    PowerSavings = 0,
+    SustainedLow = 25,
+    SustainedHigh = 50,
+    Boost = 75,
+};
+
+enum class UnityEngine_XR_OpenXR_Features_Extensions_PerformanceSettings_PerformanceNotificationLevel : int32_t {
+    Normal = 0,
+    Warning = 25,
+    Impaired = 75,
+};
+
+enum class UnityEngine_XR_OpenXR_Features_Extensions_PerformanceSettings_PerformanceSubDomain : int32_t {
+    Compositing = 1,
+    Rendering = 2,
+    Thermal = 3,
+};
+
+enum class UnityEngine_InputSystem_InputActionChange : int32_t {
+    ActionEnabled = 0,
+    ActionDisabled = 1,
+    ActionMapEnabled = 2,
+    ActionMapDisabled = 3,
+    ActionStarted = 4,
+    ActionPerformed = 5,
+    ActionCanceled = 6,
+    BoundControlsAboutToChange = 7,
+    BoundControlsChanged = 8,
+};
+
+enum class UnityEngine_InputSystem_InputActionPhase : int32_t {
+    Disabled = 0,
+    Waiting = 1,
+    Started = 2,
+    Performed = 3,
+    Canceled = 4,
+};
+
+enum class UnityEngine_InputSystem_InputActionType : int32_t {
+    Value = 0,
+    Button = 1,
+    PassThrough = 2,
+};
+
+enum class UnityEngine_InputSystem_InputControlLayoutChange : int32_t {
+    Added = 0,
+    Removed = 1,
+    Replaced = 2,
+};
+
+enum class UnityEngine_InputSystem_InputDeviceChange : int32_t {
+    Added = 0,
+    Removed = 1,
+    Disconnected = 2,
+    Reconnected = 3,
+    Enabled = 4,
+    Disabled = 5,
+    UsageChanged = 6,
+    ConfigurationChanged = 7,
+    SoftReset = 8,
+    HardReset = 9,
+    Destroyed = 10,
+};
+
+enum class UnityEngine_InputSystem_Key : int32_t {
+    None = 0,
+    Space = 1,
+    Enter = 2,
+    Tab = 3,
+    Backquote = 4,
+    Quote = 5,
+    Semicolon = 6,
+    Comma = 7,
+    Period = 8,
+    Slash = 9,
+    Backslash = 10,
+    LeftBracket = 11,
+    RightBracket = 12,
+    Minus = 13,
+    Equals = 14,
+    A = 15,
+    B = 16,
+    C = 17,
+    D = 18,
+    E = 19,
+    F = 20,
+    G = 21,
+    H = 22,
+    I = 23,
+    J = 24,
+    K = 25,
+    L = 26,
+    M = 27,
+    N = 28,
+    O = 29,
+    P = 30,
+    Q = 31,
+    R = 32,
+    S = 33,
+    T = 34,
+    U = 35,
+    V = 36,
+    W = 37,
+    X = 38,
+    Y = 39,
+    Z = 40,
+    Digit1 = 41,
+    Digit2 = 42,
+    Digit3 = 43,
+    Digit4 = 44,
+    Digit5 = 45,
+    Digit6 = 46,
+    Digit7 = 47,
+    Digit8 = 48,
+    Digit9 = 49,
+    Digit0 = 50,
+    LeftShift = 51,
+    RightShift = 52,
+    LeftAlt = 53,
+    RightAlt = 54,
+    AltGr = 54,
+    LeftCtrl = 55,
+    RightCtrl = 56,
+    LeftMeta = 57,
+    RightMeta = 58,
+    LeftWindows = 57,
+    RightWindows = 58,
+    LeftApple = 57,
+    RightApple = 58,
+    LeftCommand = 57,
+    RightCommand = 58,
+    ContextMenu = 59,
+    Escape = 60,
+    LeftArrow = 61,
+    RightArrow = 62,
+    UpArrow = 63,
+    DownArrow = 64,
+    Backspace = 65,
+    PageDown = 66,
+    PageUp = 67,
+    Home = 68,
+    End = 69,
+    Insert = 70,
+    Delete = 71,
+    CapsLock = 72,
+    NumLock = 73,
+    PrintScreen = 74,
+    ScrollLock = 75,
+    Pause = 76,
+    NumpadEnter = 77,
+    NumpadDivide = 78,
+    NumpadMultiply = 79,
+    NumpadPlus = 80,
+    NumpadMinus = 81,
+    NumpadPeriod = 82,
+    NumpadEquals = 83,
+    Numpad0 = 84,
+    Numpad1 = 85,
+    Numpad2 = 86,
+    Numpad3 = 87,
+    Numpad4 = 88,
+    Numpad5 = 89,
+    Numpad6 = 90,
+    Numpad7 = 91,
+    Numpad8 = 92,
+    Numpad9 = 93,
+    F1 = 94,
+    F2 = 95,
+    F3 = 96,
+    F4 = 97,
+    F5 = 98,
+    F6 = 99,
+    F7 = 100,
+    F8 = 101,
+    F9 = 102,
+    F10 = 103,
+    F11 = 104,
+    F12 = 105,
+    OEM1 = 106,
+    OEM2 = 107,
+    OEM3 = 108,
+    OEM4 = 109,
+    OEM5 = 110,
+    IMESelected = 111,
+};
+
+enum class UnityEngine_InputSystem_PenButton : int32_t {
+    Tip = 0,
+    Eraser = 1,
+    BarrelFirst = 2,
+    BarrelSecond = 3,
+    InRange = 4,
+    BarrelThird = 5,
+    BarrelFourth = 6,
+    Barrel1 = 2,
+    Barrel2 = 3,
+    Barrel3 = 5,
+    Barrel4 = 6,
+};
+
+enum class UnityEngine_InputSystem_PlayerJoinBehavior : int32_t {
+    JoinPlayersWhenButtonIsPressed = 0,
+    JoinPlayersWhenJoinActionIsTriggered = 1,
+    JoinPlayersManually = 2,
+};
+
+enum class UnityEngine_InputSystem_PlayerNotifications : int32_t {
+    SendMessages = 0,
+    BroadcastMessages = 1,
+    InvokeUnityEvents = 2,
+    InvokeCSharpEvents = 3,
+};
+
+enum class UnityEngine_InputSystem_TouchPhase : int32_t {
+    None = 0,
+    Began = 1,
+    Moved = 2,
+    Ended = 3,
+    Canceled = 4,
+    Stationary = 5,
+};
+
+enum class UnityEngine_InputSystem_XR_FeatureType : int32_t {
+    Custom = 0,
+    Binary = 1,
+    DiscreteStates = 2,
+    Axis1D = 3,
+    Axis2D = 4,
+    Axis3D = 5,
+    Rotation = 6,
+    Hand = 7,
+    Bone = 8,
+    Eyes = 9,
+};
+
+enum class UnityEngine_InputSystem_Users_InputUserChange : int32_t {
+    Added = 0,
+    Removed = 1,
+    DevicePaired = 2,
+    DeviceUnpaired = 3,
+    DeviceLost = 4,
+    DeviceRegained = 5,
+    AccountChanged = 6,
+    AccountNameChanged = 7,
+    AccountSelectionInProgress = 8,
+    AccountSelectionCanceled = 9,
+    AccountSelectionComplete = 10,
+    ControlSchemeChanged = 11,
+    ControlsChanged = 12,
+};
+
+enum class UnityEngine_InputSystem_Users_InputUserPairingOptions : int32_t {
+    None = 0,
+    ForcePlatformUserAccountSelection = 1,
+    ForceNoPlatformUserAccountSelection = 2,
+    UnpairCurrentDevicesFromUser = 8,
+};
+
+enum class UnityEngine_InputSystem_UI_UIPointerBehavior : int32_t {
+    SingleMouseOrPenButMultiTouchAndTrack = 0,
+    SingleUnifiedPointer = 1,
+    AllPointersAsIs = 2,
+};
+
+enum class UnityEngine_InputSystem_UI_UIPointerType : int32_t {
+    None = 0,
+    MouseOrPen = 1,
+    Touch = 2,
+    Tracked = 3,
+};
+
+enum class UnityEngine_InputSystem_LowLevel_GamepadButton : int32_t {
+    DpadUp = 0,
+    DpadDown = 1,
+    DpadLeft = 2,
+    DpadRight = 3,
+    North = 4,
+    East = 5,
+    South = 6,
+    West = 7,
+    LeftStick = 8,
+    RightStick = 9,
+    LeftShoulder = 10,
+    RightShoulder = 11,
+    Start = 12,
+    Select = 13,
+    LeftTrigger = 32,
+    RightTrigger = 33,
+    X = 7,
+    Y = 4,
+    A = 6,
+    B = 5,
+    Cross = 6,
+    Square = 7,
+    Triangle = 4,
+    Circle = 5,
+};
+
+enum class UnityEngine_InputSystem_LowLevel_InputUpdateType : int32_t {
+    None = 0,
+    Dynamic = 1,
+    Fixed = 2,
+    BeforeRender = 4,
+    Editor = 8,
+    Manual = 16,
+    Default = 11,
+};
+
+enum class UnityEngine_InputSystem_LowLevel_MouseButton : int32_t {
+    Left = 0,
+    Right = 1,
+    Middle = 2,
+    Forward = 3,
+    Back = 4,
+};
+
+enum class UnityEngine_InputSystem_LowLevel_TouchFlags : int32_t {
+    IndirectTouch = 1,
+    PrimaryTouch = 8,
+    TapPress = 16,
+    TapRelease = 32,
+    OrphanedPrimaryTouch = 64,
+    BeganInSameFrame = 128,
+};
+
+enum class UnityEngine_InputSystem_Interactions_PressBehavior : int32_t {
+    PressOnly = 0,
+    ReleaseOnly = 1,
+    PressAndRelease = 2,
+};
+
+enum class UnityEngine_AzureSky_AzureCloudMode : int32_t {
+    Off = 0,
+    Static = 1,
+    Dynamic = 2,
+};
+
+enum class UnityEngine_AzureSky_AzureDateLoop : int32_t {
+    Off = 0,
+    ByDay = 1,
+    ByMonth = 2,
+    ByYear = 3,
+};
+
+enum class UnityEngine_AzureSky_AzureEventScanMode : int32_t {
+    ByMinute = 0,
+    ByHour = 1,
+};
+
+enum class UnityEngine_AzureSky_AzureOutputColorType : int32_t {
+    ColorField = 0,
+    TimelineBasedGradient = 1,
+    SunElevationBasedGradient = 2,
+    MoonElevationBasedGradient = 3,
+};
+
+enum class UnityEngine_AzureSky_AzureOutputFloatType : int32_t {
+    Slider = 0,
+    TimelineBasedCurve = 1,
+    SunElevationBasedCurve = 2,
+    MoonElevationBasedCurve = 3,
+};
+
+enum class UnityEngine_AzureSky_AzureOutputType : int32_t {
+    Float = 0,
+    Color = 1,
+};
+
+enum class UnityEngine_AzureSky_AzureOverrideType : int32_t {
+    Field = 0,
+    Property = 1,
+    ShaderProperty = 2,
+};
+
+enum class UnityEngine_AzureSky_AzureReflectionProbeState : int32_t {
+    On = 0,
+    Off = 1,
+};
+
+enum class UnityEngine_AzureSky_AzureScatteringMode : int32_t {
+    Automatic = 0,
+    Custom = 1,
+};
+
+enum class UnityEngine_AzureSky_AzureShaderUpdateMode : int32_t {
+    Local = 0,
+    Global = 1,
+};
+
+enum class UnityEngine_AzureSky_AzureTimeDirection : int32_t {
+    Forward = 0,
+    Backward = 1,
+};
+
+enum class UnityEngine_AzureSky_AzureTimeSystem : int32_t {
+    Simple = 0,
+    Realistic = 1,
+};
+
+enum class UnityEngine_UIElements_AddressMode : int32_t {
+    Wrap = 0,
+    Clamp = 1,
+    Mirror = 2,
+};
+
+enum class UnityEngine_UIElements_Align : int32_t {
+    Auto = 0,
+    FlexStart = 1,
+    Center = 2,
+    FlexEnd = 3,
+    Stretch = 4,
+};
+
+enum class UnityEngine_UIElements_AlternatingRowBackground : int32_t {
+    None = 0,
+    ContentOnly = 1,
+    All = 2,
+};
+
+enum class UnityEngine_UIElements_AngleUnit : int32_t {
+    Degree = 0,
+    Gradian = 1,
+    Radian = 2,
+    Turn = 3,
+};
+
+enum class UnityEngine_UIElements_Axis : int32_t {
+    X = 0,
+    Y = 1,
+    Z = 2,
+};
+
+enum class UnityEngine_UIElements_BackgroundPositionKeyword : int32_t {
+    Center = 0,
+    Top = 1,
+    Bottom = 2,
+    Left = 3,
+    Right = 4,
+};
+
+enum class UnityEngine_UIElements_BackgroundSizeType : int32_t {
+    Length = 0,
+    Cover = 1,
+    Contain = 2,
+};
+
+enum class UnityEngine_UIElements_BindingLogLevel : int32_t {
+    None = 0,
+    Once = 1,
+    All = 2,
+};
+
+enum class UnityEngine_UIElements_BindingMode : int32_t {
+    TwoWay = 0,
+    ToSource = 1,
+    ToTarget = 2,
+    ToTargetOnce = 3,
+};
+
+enum class UnityEngine_UIElements_BindingSourceSelectionMode : int32_t {
+    Manual = 0,
+    AutoAssign = 1,
+};
+
+enum class UnityEngine_UIElements_BindingStatus : int32_t {
+    Success = 0,
+    Failure = 1,
+    Pending = 2,
+};
+
+enum class UnityEngine_UIElements_BindingUpdateStage : int32_t {
+    UpdateUI = 0,
+    UpdateSource = 1,
+};
+
+enum class UnityEngine_UIElements_BindingUpdateTrigger : int32_t {
+    WhenDirty = 0,
+    OnSourceChanged = 1,
+    EveryUpdate = 2,
+};
+
+enum class UnityEngine_UIElements_CollectionVirtualizationMethod : int32_t {
+    FixedHeight = 0,
+    DynamicHeight = 1,
+};
+
+enum class UnityEngine_UIElements_ColumnDataType : int32_t {
+    Name = 0,
+    Title = 1,
+    Icon = 2,
+    Visibility = 3,
+    Width = 4,
+    MaxWidth = 5,
+    MinWidth = 6,
+    Stretchable = 7,
+    Sortable = 8,
+    Optional = 9,
+    Resizable = 10,
+    HeaderTemplate = 11,
+    CellTemplate = 12,
+};
+
+enum class UnityEngine_UIElements_ColumnSortingMode : int32_t {
+    None = 0,
+    Default = 1,
+    Custom = 2,
+};
+
+enum class UnityEngine_UIElements_ColumnsDataType : int32_t {
+    PrimaryColumn = 0,
+    StretchMode = 1,
+    Reorderable = 2,
+    Resizable = 3,
+    ResizePreview = 4,
+};
+
+enum class UnityEngine_UIElements_ContextType : int32_t {
+    Player = 0,
+    Editor = 1,
+};
+
+enum class UnityEngine_UIElements_DeltaSpeed : int32_t {
+    Fast = 0,
+    Normal = 1,
+    Slow = 2,
+};
+
+enum class UnityEngine_UIElements_DispatchMode : int32_t {
+    Default = 1,
+    Queued = 1,
+    Immediate = 2,
+};
+
+enum class UnityEngine_UIElements_DisplayStyle : int32_t {
+    Flex = 0,
+    None = 1,
+};
+
+enum class UnityEngine_UIElements_DragAndDropPosition : int32_t {
+    OverItem = 0,
+    BetweenItems = 1,
+    OutsideItems = 2,
+};
+
+enum class UnityEngine_UIElements_DragVisualMode : int32_t {
+    None = 0,
+    Copy = 1,
+    Move = 2,
+    Rejected = 3,
+};
+
+enum class UnityEngine_UIElements_DynamicAtlasFilters : int32_t {
+    None = 0,
+    Readability = 1,
+    Size = 2,
+    Format = 4,
+    ColorSpace = 8,
+    FilterMode = 16,
+};
+
+enum class UnityEngine_UIElements_EasingMode : int32_t {
+    Ease = 0,
+    EaseIn = 1,
+    EaseOut = 2,
+    EaseInOut = 3,
+    Linear = 4,
+    EaseInSine = 5,
+    EaseOutSine = 6,
+    EaseInOutSine = 7,
+    EaseInCubic = 8,
+    EaseOutCubic = 9,
+    EaseInOutCubic = 10,
+    EaseInCirc = 11,
+    EaseOutCirc = 12,
+    EaseInOutCirc = 13,
+    EaseInElastic = 14,
+    EaseOutElastic = 15,
+    EaseInOutElastic = 16,
+    EaseInBack = 17,
+    EaseOutBack = 18,
+    EaseInOutBack = 19,
+    EaseInBounce = 20,
+    EaseOutBounce = 21,
+    EaseInOutBounce = 22,
+};
+
+enum class UnityEngine_UIElements_EditorTextRenderingMode : int32_t {
+    SDF = 0,
+    Bitmap = 1,
+};
+
+enum class UnityEngine_UIElements_EventCategory : int32_t {
+    Default = 0,
+    Pointer = 1,
+    PointerMove = 2,
+    PointerDown = 3,
+    EnterLeave = 4,
+    EnterLeaveWindow = 5,
+    Keyboard = 6,
+    Geometry = 7,
+    Style = 8,
+    ChangeValue = 9,
+    Bind = 10,
+    Focus = 11,
+    ChangePanel = 12,
+    StyleTransition = 13,
+    Navigation = 14,
+    Command = 15,
+    Tooltip = 16,
+    DragAndDrop = 17,
+    IMGUI = 18,
+};
+
+enum class UnityEngine_UIElements_EventCategoryFlags : int32_t {
+    None = 0,
+    All = -1,
+    TriggeredByOS = 426094,
+    TargetOnly = 5536,
+};
+
+enum class UnityEngine_UIElements_EventInterestOptions : int32_t {
+    Inherit = 0,
+    AllEventTypes = -1,
+};
+
+enum class UnityEngine_UIElements_EventInterestOptionsInternal : int32_t {
+    TriggeredByOS = 426094,
+};
+
+enum class UnityEngine_UIElements_FlexDirection : int32_t {
+    Column = 0,
+    ColumnReverse = 1,
+    Row = 2,
+    RowReverse = 3,
+};
+
+enum class UnityEngine_UIElements_GradientType : int32_t {
+    Linear = 0,
+    Radial = 1,
+};
+
+enum class UnityEngine_UIElements_HelpBoxMessageType : int32_t {
+    None = 0,
+    Info = 1,
+    Warning = 2,
+    Error = 3,
+};
+
+enum class UnityEngine_UIElements_HierarchyChangeType : int32_t {
+    AddedToParent = 0,
+    RemovedFromParent = 1,
+    ChildrenReordered = 2,
+    AttachedToPanel = 3,
+    DetachedFromPanel = 4,
+};
+
+enum class UnityEngine_UIElements_InvokePolicy : int32_t {
+    Default = 0,
+    IncludeDisabled = 1,
+    Once = 2,
+};
+
+enum class UnityEngine_UIElements_Justify : int32_t {
+    FlexStart = 0,
+    Center = 1,
+    FlexEnd = 2,
+    SpaceBetween = 3,
+    SpaceAround = 4,
+    SpaceEvenly = 5,
+};
+
+enum class UnityEngine_UIElements_KeyboardNavigationOperation : int32_t {
+    None = 0,
+    SelectAll = 1,
+    Cancel = 2,
+    Submit = 3,
+    Previous = 4,
+    Next = 5,
+    MoveRight = 6,
+    MoveLeft = 7,
+    PageUp = 8,
+    PageDown = 9,
+    Begin = 10,
+    End = 11,
+};
+
+enum class UnityEngine_UIElements_LanguageDirection : int32_t {
+    Inherit = 0,
+    LTR = 1,
+    RTL = 2,
+};
+
+enum class UnityEngine_UIElements_LengthUnit : int32_t {
+    Pixel = 0,
+    Percent = 1,
+};
+
+enum class UnityEngine_UIElements_LibraryVisibility : int32_t {
+    Default = 0,
+    Visible = 1,
+    Hidden = 2,
+};
+
+enum class UnityEngine_UIElements_ListViewReorderMode : int32_t {
+    Simple = 0,
+    Animated = 1,
+};
+
+enum class UnityEngine_UIElements_MeshGenerationCallbackType : int32_t {
+    Fork = 0,
+    WorkThenFork = 1,
+    Work = 2,
+};
+
+enum class UnityEngine_UIElements_MouseButton : int32_t {
+    LeftMouse = 0,
+    RightMouse = 1,
+    MiddleMouse = 2,
+};
+
+enum class UnityEngine_UIElements_NavigationDeviceType : int32_t {
+    Unknown = 0,
+    Keyboard = 1,
+    NonKeyboard = 2,
+};
+
+enum class UnityEngine_UIElements_Overflow : int32_t {
+    Visible = 0,
+    Hidden = 1,
+};
+
+enum class UnityEngine_UIElements_OverflowClipBox : int32_t {
+    PaddingBox = 0,
+    ContentBox = 1,
+};
+
+enum class UnityEngine_UIElements_OverflowInternal : int32_t {
+    Visible = 0,
+    Hidden = 1,
+    Scroll = 2,
+};
+
+enum class UnityEngine_UIElements_PanelRenderMode : int32_t {
+    ScreenSpaceOverlay = 0,
+    WorldSpace = 1,
+};
+
+enum class UnityEngine_UIElements_PanelScaleMode : int32_t {
+    ConstantPixelSize = 0,
+    ConstantPhysicalSize = 1,
+    ScaleWithScreenSize = 2,
+};
+
+enum class UnityEngine_UIElements_PanelScreenMatchMode : int32_t {
+    MatchWidthOrHeight = 0,
+    Shrink = 1,
+    Expand = 2,
+};
+
+enum class UnityEngine_UIElements_PickingMode : int32_t {
+    Position = 0,
+    Ignore = 1,
+};
+
+enum class UnityEngine_UIElements_Position : int32_t {
+    Relative = 0,
+    Absolute = 1,
+};
+
+enum class UnityEngine_UIElements_PropagationPhase : int32_t {
+    None = 0,
+    TrickleDown = 1,
+    BubbleUp = 3,
+    AtTarget = 2,
+    DefaultAction = 4,
+    DefaultActionAtTarget = 5,
+};
+
+enum class UnityEngine_UIElements_PseudoStates : int32_t {
+    Active = 1,
+    Hover = 2,
+    Checked = 8,
+    Disabled = 32,
+    Focus = 64,
+    Root = 128,
+};
+
+enum class UnityEngine_UIElements_RenderHints : int32_t {
+    None = 0,
+    GroupTransform = 1,
+    BoneTransform = 2,
+    ClipWithScissors = 4,
+    MaskContainer = 8,
+    DynamicColor = 16,
+    DirtyOffset = 5,
+    DirtyGroupTransform = 32,
+    DirtyBoneTransform = 64,
+    DirtyClipWithScissors = 128,
+    DirtyMaskContainer = 256,
+    DirtyDynamicColor = 512,
+    DirtyAll = 992,
+};
+
+enum class UnityEngine_UIElements_Repeat : int32_t {
+    NoRepeat = 0,
+    Space = 1,
+    Round = 2,
+    Repeat = 3,
+};
+
+enum class UnityEngine_UIElements_Salt : int32_t {
+    TagNameSalt = 13,
+    IdSalt = 17,
+    ClassSalt = 19,
+};
+
+enum class UnityEngine_UIElements_ScrollViewMode : int32_t {
+    Vertical = 0,
+    Horizontal = 1,
+    VerticalAndHorizontal = 2,
+};
+
+enum class UnityEngine_UIElements_ScrollerVisibility : int32_t {
+    Auto = 0,
+    AlwaysVisible = 1,
+    Hidden = 2,
+};
+
+enum class UnityEngine_UIElements_SelectionType : int32_t {
+    None = 0,
+    Single = 1,
+    Multiple = 2,
+};
+
+enum class UnityEngine_UIElements_SliceType : int32_t {
+    Sliced = 0,
+    Tiled = 1,
+};
+
+enum class UnityEngine_UIElements_SliderDirection : int32_t {
+    Horizontal = 0,
+    Vertical = 1,
+};
+
+enum class UnityEngine_UIElements_SortDirection : int32_t {
+    Ascending = 0,
+    Descending = 1,
+};
+
+enum class UnityEngine_UIElements_StyleKeyword : int32_t {
+    Undefined = 0,
+    Null = 1,
+    Auto = 2,
+    None = 3,
+    Initial = 4,
+};
+
+enum class UnityEngine_UIElements_StyleSelectorRelationship : int32_t {
+    None = 0,
+    Child = 1,
+    Descendent = 2,
+};
+
+enum class UnityEngine_UIElements_StyleSelectorType : int32_t {
+    Unknown = 0,
+    Wildcard = 1,
+    Type = 2,
+    Class = 3,
+    PseudoClass = 4,
+    RecursivePseudoClass = 5,
+    ID = 6,
+    Predicate = 7,
+};
+
+enum class UnityEngine_UIElements_StyleValueFunction : int32_t {
+    Unknown = 0,
+    Var = 1,
+    Env = 2,
+    LinearGradient = 3,
+};
+
+enum class UnityEngine_UIElements_StyleValueKeyword : int32_t {
+    Inherit = 0,
+    Initial = 1,
+    Auto = 2,
+    Unset = 3,
+    True = 4,
+    False = 5,
+    None = 6,
+    Cover = 7,
+    Contain = 8,
+};
+
+enum class UnityEngine_UIElements_StyleValueType : int32_t {
+    Invalid = 0,
+    Keyword = 1,
+    Float = 2,
+    Dimension = 3,
+    Color = 4,
+    ResourcePath = 5,
+    AssetReference = 6,
+    Enum = 7,
+    Variable = 8,
+    String = 9,
+    Function = 10,
+    CommaSeparator = 11,
+    ScalableImage = 12,
+    MissingAssetReference = 13,
+};
+
+enum class UnityEngine_UIElements_TextOverflow : int32_t {
+    Clip = 0,
+    Ellipsis = 1,
+};
+
+enum class UnityEngine_UIElements_TextOverflowPosition : int32_t {
+    End = 0,
+    Start = 1,
+    Middle = 2,
+};
+
+enum class UnityEngine_UIElements_TimeUnit : int32_t {
+    Second = 0,
+    Millisecond = 1,
+};
+
+enum class UnityEngine_UIElements_TransformOriginOffset : int32_t {
+    Left = 1,
+    Right = 2,
+    Top = 3,
+    Bottom = 4,
+    Center = 5,
+};
+
+enum class UnityEngine_UIElements_TrickleDown : int32_t {
+    NoTrickleDown = 0,
+    TrickleDown = 1,
+};
+
+enum class UnityEngine_UIElements_TwoPaneSplitViewOrientation : int32_t {
+    Horizontal = 0,
+    Vertical = 1,
+};
+
+enum class UnityEngine_UIElements_UsageHints : int32_t {
+    None = 0,
+    DynamicTransform = 1,
+    GroupTransform = 2,
+    MaskContainer = 4,
+    DynamicColor = 8,
+};
+
+enum class UnityEngine_UIElements_VersionChangeType : int32_t {
+    Bindings = 1,
+    ViewData = 2,
+    Hierarchy = 4,
+    Layout = 8,
+    StyleSheet = 16,
+    Styles = 32,
+    Overflow = 64,
+    BorderRadius = 128,
+    BorderWidth = 256,
+    Transform = 512,
+    Size = 1024,
+    Repaint = 2048,
+    Opacity = 4096,
+    Color = 8192,
+    RenderHints = 16384,
+    TransitionProperty = 32768,
+    EventCallbackCategories = 65536,
+    DisableRendering = 131072,
+    BindingRegistration = 262144,
+    DataSource = 524288,
+    Picking = 1048576,
+};
+
+enum class UnityEngine_UIElements_Visibility : int32_t {
+    Visible = 0,
+    Hidden = 1,
+};
+
+enum class UnityEngine_UIElements_VisualElementFlags : int32_t {
+    WorldTransformDirty = 1,
+    WorldTransformInverseDirty = 2,
+    WorldClipDirty = 4,
+    BoundingBoxDirty = 8,
+    WorldBoundingBoxDirty = 16,
+    EventInterestParentCategoriesDirty = 32,
+    LayoutManual = 64,
+    CompositeRoot = 128,
+    RequireMeasureFunction = 256,
+    EnableViewDataPersistence = 512,
+    DisableClipping = 1024,
+    NeedsAttachToPanelEvent = 2048,
+    HierarchyDisplayed = 4096,
+    StyleInitialized = 8192,
+    DisableRendering = 16384,
+    Needs3DBounds = 32768,
+    LocalBounds3DDirty = 65536,
+    DetachedDataSource = 131072,
+    ReceivesHierarchyGeometryChangedEvents = 262144,
+    BoundingBoxDirtiedSinceLastLayoutPass = 524288,
+    Init = 196671,
+};
+
+enum class UnityEngine_UIElements_VisualTreeUpdatePhase : int32_t {
+    Bindings = 0,
+    DataBinding = 1,
+    Animation = 2,
+    Styles = 3,
+    Layout = 4,
+    TransformClip = 5,
+    Repaint = 6,
+    Count = 7,
+};
+
+enum class UnityEngine_UIElements_WhiteSpace : int32_t {
+    Normal = 0,
+    NoWrap = 1,
+    Pre = 2,
+    PreWrap = 3,
+};
+
+enum class UnityEngine_UIElements_Wrap : int32_t {
+    NoWrap = 0,
+    Wrap = 1,
+    WrapReverse = 2,
+};
+
+enum class UnityEngine_UIElements_UIR_ClipMethod : int32_t {
+    Undetermined = 0,
+    NotClipped = 1,
+    Scissor = 2,
+    ShaderDiscard = 3,
+    Stencil = 4,
+};
+
+enum class UnityEngine_UIElements_UIR_CommandType : int32_t {
+    Draw = 0,
+    ImmediateCull = 1,
+    Immediate = 2,
+    PushView = 3,
+    PopView = 4,
+    PushScissor = 5,
+    PopScissor = 6,
+    PushRenderTexture = 7,
+    PopRenderTexture = 8,
+    BlitToPreviousRT = 9,
+    PushDefaultMaterial = 10,
+    PopDefaultMaterial = 11,
+    BeginDisable = 12,
+    EndDisable = 13,
+    CutRenderChain = 14,
+};
+
+enum class UnityEngine_UIElements_UIR_EntryFlags : int32_t {
+    UsesTextCoreSettings = 1,
+};
+
+enum class UnityEngine_UIElements_UIR_EntryType : int32_t {
+    DrawSolidMesh = 0,
+    DrawTexturedMesh = 1,
+    DrawTexturedMeshSkipAtlas = 2,
+    DrawTextMesh = 3,
+    DrawGradients = 4,
+    DrawImmediate = 5,
+    DrawImmediateCull = 6,
+    DrawChildren = 7,
+    BeginStencilMask = 8,
+    EndStencilMask = 9,
+    PopStencilMask = 10,
+    PushClippingRect = 11,
+    PopClippingRect = 12,
+    PushScissors = 13,
+    PopScissors = 14,
+    PushGroupMatrix = 15,
+    PopGroupMatrix = 16,
+    PushRenderTexture = 17,
+    BlitAndPopRenderTexture = 18,
+    PushDefaultMaterial = 19,
+    PopDefaultMaterial = 20,
+    CutRenderChain = 21,
+    DedicatedPlaceholder = 22,
+};
+
+enum class UnityEngine_UIElements_UIR_OwnedState : int32_t {
+    Inherited = 0,
+    Owned = 1,
+};
+
+enum class UnityEngine_UIElements_UIR_RenderDataDirtyTypeClasses : int32_t {
+    Clipping = 0,
+    Opacity = 1,
+    Color = 2,
+    TransformSize = 3,
+    Visuals = 4,
+    Count = 5,
+};
+
+enum class UnityEngine_UIElements_UIR_RenderDataDirtyTypes : int32_t {
+    None = 0,
+    Transform = 1,
+    ClipRectSize = 2,
+    Clipping = 4,
+    ClippingHierarchy = 8,
+    Visuals = 16,
+    VisualsHierarchy = 32,
+    VisualsOpacityId = 64,
+    Opacity = 128,
+    OpacityHierarchy = 256,
+    Color = 512,
+    AllVisuals = 112,
+};
+
+enum class UnityEngine_UIElements_UIR_RenderDataFlags : int32_t {
+    IsInChain = 1,
+    IsGroupTransform = 2,
+    IsIgnoringDynamicColorHint = 4,
+    HasExtraData = 8,
+    HasExtraMeshes = 16,
+};
+
+enum class UnityEngine_UIElements_UIR_SerializedCommandType : int32_t {
+    DrawRanges = 0,
+    SetTexture = 1,
+    ApplyBatchProps = 2,
+};
+
+enum class UnityEngine_UIElements_UIR_VertexFlags : int32_t {
+    IsSolid = 0,
+    IsText = 1,
+    IsTextured = 2,
+    IsDynamic = 3,
+    IsSvgGradients = 4,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutAlign : int32_t {
+    Auto = 0,
+    FlexStart = 1,
+    Center = 2,
+    FlexEnd = 3,
+    Stretch = 4,
+    Baseline = 5,
+    SpaceBetween = 6,
+    SpaceAround = 7,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutConfigDataType : int32_t {
+    Config = 0,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutDirection : int32_t {
+    Inherit = 0,
+    LTR = 1,
+    RTL = 2,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutDisplay : int32_t {
+    Flex = 0,
+    None = 1,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutEdge : int32_t {
+    Left = 0,
+    Top = 1,
+    Right = 2,
+    Bottom = 3,
+    Start = 4,
+    End = 5,
+    Horizontal = 6,
+    Vertical = 7,
+    All = 8,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutFlexDirection : int32_t {
+    Column = 0,
+    ColumnReverse = 1,
+    Row = 2,
+    RowReverse = 3,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutJustify : int32_t {
+    FlexStart = 0,
+    Center = 1,
+    FlexEnd = 2,
+    SpaceBetween = 3,
+    SpaceAround = 4,
+    SpaceEvenly = 5,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutMeasureMode : int32_t {
+    Undefined = 0,
+    Exactly = 1,
+    AtMost = 2,
+    Invalid = -1,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutNodeDataType : int32_t {
+    Node = 0,
+    Style = 1,
+    Computed = 2,
+    Cache = 3,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutOverflow : int32_t {
+    Visible = 0,
+    Hidden = 1,
+    Scroll = 2,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutPositionType : int32_t {
+    Relative = 0,
+    Absolute = 1,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutUnit : int32_t {
+    Undefined = 0,
+    Point = 1,
+    Percent = 2,
+    Auto = 3,
+};
+
+enum class UnityEngine_UIElements_Layout_LayoutWrap : int32_t {
+    NoWrap = 0,
+    Wrap = 1,
+    WrapReverse = 2,
+};
+
+enum class UnityEngine_UIElements_StyleSheets_MatchResultErrorCode : int32_t {
+    None = 0,
+    Syntax = 1,
+    EmptyValue = 2,
+    ExpectedEndOfValue = 3,
+};
+
+enum class UnityEngine_UIElements_StyleSheets_StyleEnumType : int32_t {
+    Align = 0,
+    Axis = 1,
+    BackgroundPositionKeyword = 2,
+    BackgroundSizeType = 3,
+    DisplayStyle = 4,
+    EasingMode = 5,
+    EditorTextRenderingMode = 6,
+    FlexDirection = 7,
+    FontStyle = 8,
+    Justify = 9,
+    Overflow = 10,
+    OverflowClipBox = 11,
+    OverflowInternal = 12,
+    Position = 13,
+    Repeat = 14,
+    RepeatXY = 15,
+    ScaleMode = 16,
+    SliceType = 17,
+    TextAnchor = 18,
+    TextGeneratorType = 19,
+    TextOverflow = 20,
+    TextOverflowPosition = 21,
+    TransformOriginOffset = 22,
+    Visibility = 23,
+    WhiteSpace = 24,
+    Wrap = 25,
+};
+
+enum class UnityEngine_UIElements_StyleSheets_StylePropertyId : int32_t {
+    Unknown = 0,
+    Custom = -1,
+    AlignContent = 131072,
+    AlignItems = 131073,
+    AlignSelf = 131074,
+    All = 262144,
+    BackgroundColor = 458752,
+    BackgroundImage = 458753,
+    BackgroundPosition = 262145,
+    BackgroundPositionX = 458754,
+    BackgroundPositionY = 458755,
+    BackgroundRepeat = 458756,
+    BackgroundSize = 458757,
+    BorderBottomColor = 458758,
+    BorderBottomLeftRadius = 458759,
+    BorderBottomRightRadius = 458760,
+    BorderBottomWidth = 131075,
+    BorderColor = 262146,
+    BorderLeftColor = 458761,
+    BorderLeftWidth = 131076,
+    BorderRadius = 262147,
+    BorderRightColor = 458762,
+    BorderRightWidth = 131077,
+    BorderTopColor = 458763,
+    BorderTopLeftRadius = 458764,
+    BorderTopRightRadius = 458765,
+    BorderTopWidth = 131078,
+    BorderWidth = 262148,
+    Bottom = 131079,
+    Color = 65536,
+    Cursor = 196608,
+    Display = 131080,
+    Flex = 262149,
+    FlexBasis = 131081,
+    FlexDirection = 131082,
+    FlexGrow = 131083,
+    FlexShrink = 131084,
+    FlexWrap = 131085,
+    FontSize = 65537,
+    Height = 131086,
+    JustifyContent = 131087,
+    Left = 131088,
+    LetterSpacing = 65538,
+    Margin = 262150,
+    MarginBottom = 131089,
+    MarginLeft = 131090,
+    MarginRight = 131091,
+    MarginTop = 131092,
+    MaxHeight = 131093,
+    MaxWidth = 131094,
+    MinHeight = 131095,
+    MinWidth = 131096,
+    Opacity = 458766,
+    Overflow = 458767,
+    Padding = 262151,
+    PaddingBottom = 131097,
+    PaddingLeft = 131098,
+    PaddingRight = 131099,
+    PaddingTop = 131100,
+    Position = 131101,
+    Right = 131102,
+    Rotate = 327680,
+    Scale = 327681,
+    TextOverflow = 196609,
+    TextShadow = 65539,
+    Top = 131103,
+    TransformOrigin = 327682,
+    Transition = 262152,
+    TransitionDelay = 393216,
+    TransitionDuration = 393217,
+    TransitionProperty = 393218,
+    TransitionTimingFunction = 393219,
+    Translate = 327683,
+    UnityBackgroundImageTintColor = 196610,
+    UnityBackgroundScaleMode = 262153,
+    UnityEditorTextRenderingMode = 65540,
+    UnityFont = 65541,
+    UnityFontDefinition = 65542,
+    UnityFontStyleAndWeight = 65543,
+    UnityOverflowClipBox = 196611,
+    UnityParagraphSpacing = 65544,
+    UnitySliceBottom = 196612,
+    UnitySliceLeft = 196613,
+    UnitySliceRight = 196614,
+    UnitySliceScale = 196615,
+    UnitySliceTop = 196616,
+    UnitySliceType = 196617,
+    UnityTextAlign = 65545,
+    UnityTextGenerator = 65546,
+    UnityTextOutline = 262154,
+    UnityTextOutlineColor = 65547,
+    UnityTextOutlineWidth = 65548,
+    UnityTextOverflowPosition = 196618,
+    Visibility = 65549,
+    WhiteSpace = 65550,
+    Width = 131104,
+    WordSpacing = 65551,
+};
+
+enum class UnityEngine_UIElements_StyleSheets_Syntax_DataType : int32_t {
+    None = 0,
+    Number = 1,
+    Integer = 2,
+    Length = 3,
+    Percentage = 4,
+    Color = 5,
+    Resource = 6,
+    Url = 7,
+    Time = 8,
+    Angle = 9,
+    CustomIdent = 10,
+};
+
+enum class UnityEngine_UIElements_StyleSheets_Syntax_ExpressionCombinator : int32_t {
+    None = 0,
+    Or = 1,
+    OrOr = 2,
+    AndAnd = 3,
+    Juxtaposition = 4,
+    Group = 5,
+};
+
+enum class UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplierType : int32_t {
+    None = 0,
+    ZeroOrMore = 1,
+    OneOrMore = 2,
+    ZeroOrOne = 3,
+    Ranges = 4,
+    OneOrMoreComma = 5,
+    GroupAtLeastOne = 6,
+};
+
+enum class UnityEngine_UIElements_StyleSheets_Syntax_ExpressionType : int32_t {
+    Unknown = 0,
+    Data = 1,
+    Keyword = 2,
+    Combinator = 3,
+};
+
+enum class UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxTokenType : int32_t {
+    Unknown = 0,
+    String = 1,
+    Number = 2,
+    Space = 3,
+    SingleBar = 4,
+    DoubleBar = 5,
+    DoubleAmpersand = 6,
+    Comma = 7,
+    SingleQuote = 8,
+    Asterisk = 9,
+    Plus = 10,
+    QuestionMark = 11,
+    HashMark = 12,
+    ExclamationPoint = 13,
+    OpenBracket = 14,
+    CloseBracket = 15,
+    OpenBrace = 16,
+    CloseBrace = 17,
+    LessThan = 18,
+    GreaterThan = 19,
+    End = 20,
+};
+
+enum class UnityEngine_VFX_PlayableTimeSpace : int32_t {
+    AfterClipStart = 0,
+    BeforeClipEnd = 1,
+    Percentage = 2,
+    Absolute = 3,
+};
+
+enum class UnityEngine_VFX_VFXCameraBufferTypes : int32_t {
+    None = 0,
+    Depth = 1,
+    Color = 2,
+    Normal = 4,
+};
+
+enum class UnityEngine_VFX_VFXSpace : int32_t {
+    None = -1,
+    Local = 0,
+    World = 1,
+};
+
+enum class UnityEngine_VFX_VFXSpawnerLoopState : int32_t {
+    Finished = 0,
+    DelayingBeforeLoop = 1,
+    Looping = 2,
+    DelayingAfterLoop = 3,
+};
+
+enum class UnityEngine_Rendering_APVConstantBufferRegister : int32_t {
+    GlobalRegister = 6,
+};
+
+enum class UnityEngine_Rendering_APVLeakReductionMode : int32_t {
+    None = 0,
+    Performance = 1,
+    Quality = 2,
+    ValidityBased = 1,
+    ValidityAndNormalBased = 2,
+};
+
+enum class UnityEngine_Rendering_AdvancedUpscalers : int32_t {
+    DLSS = 0,
+    FSR2 = 1,
+    STP = 2,
+};
+
+enum class UnityEngine_Rendering_AmbientMode : int32_t {
+    Skybox = 0,
+    Trilight = 1,
+    Flat = 3,
+    Custom = 4,
+};
+
+enum class UnityEngine_Rendering_BatchBufferTarget : int32_t {
+    Unknown = 0,
+    UnsupportedByUnderlyingGraphicsApi = -1,
+    RawBuffer = 1,
+    ConstantBuffer = 2,
+};
+
+enum class UnityEngine_Rendering_BatchCullingFlags : int32_t {
+    None = 0,
+    CullLightmappedShadowCasters = 1,
+};
+
+enum class UnityEngine_Rendering_BatchCullingProjectionType : int32_t {
+    Unknown = 0,
+    Perspective = 1,
+    Orthographic = 2,
+};
+
+enum class UnityEngine_Rendering_BatchCullingViewType : int32_t {
+    Unknown = 0,
+    Camera = 1,
+    Light = 2,
+    Picking = 3,
+    SelectionOutline = 4,
+    Filtering = 5,
+};
+
+enum class UnityEngine_Rendering_BatchDrawCommandFlags : int32_t {
+    None = 0,
+    FlipWinding = 1,
+    HasMotion = 2,
+    IsLightMapped = 4,
+    HasSortingPosition = 8,
+    LODCrossFadeKeyword = 16,
+    LODCrossFadeValuePacked = 32,
+    LODCrossFade = 48,
+    UseLegacyLightmapsKeyword = 64,
+};
+
+enum class UnityEngine_Rendering_BatchDrawCommandType : int32_t {
+    Direct = 0,
+    Indirect = 1,
+    Procedural = 2,
+    ProceduralIndirect = 3,
+};
+
+enum class UnityEngine_Rendering_BlendMode : int32_t {
+    Zero = 0,
+    One = 1,
+    DstColor = 2,
+    SrcColor = 3,
+    OneMinusDstColor = 4,
+    SrcAlpha = 5,
+    OneMinusSrcColor = 6,
+    DstAlpha = 7,
+    OneMinusDstAlpha = 8,
+    SrcAlphaSaturate = 9,
+    OneMinusSrcAlpha = 10,
+};
+
+enum class UnityEngine_Rendering_BlendOp : int32_t {
+    Add = 0,
+    Subtract = 1,
+    ReverseSubtract = 2,
+    Min = 3,
+    Max = 4,
+    LogicalClear = 5,
+    LogicalSet = 6,
+    LogicalCopy = 7,
+    LogicalCopyInverted = 8,
+    LogicalNoop = 9,
+    LogicalInvert = 10,
+    LogicalAnd = 11,
+    LogicalNand = 12,
+    LogicalOr = 13,
+    LogicalNor = 14,
+    LogicalXor = 15,
+    LogicalEquivalence = 16,
+    LogicalAndReverse = 17,
+    LogicalAndInverted = 18,
+    LogicalOrReverse = 19,
+    LogicalOrInverted = 20,
+    Multiply = 21,
+    Screen = 22,
+    Overlay = 23,
+    Darken = 24,
+    Lighten = 25,
+    ColorDodge = 26,
+    ColorBurn = 27,
+    HardLight = 28,
+    SoftLight = 29,
+    Difference = 30,
+    Exclusion = 31,
+    HSLHue = 32,
+    HSLSaturation = 33,
+    HSLColor = 34,
+    HSLLuminosity = 35,
+};
+
+enum class UnityEngine_Rendering_BuiltinRenderTextureType : int32_t {
+    PropertyName = -4,
+    BufferPtr = -3,
+    RenderTexture = -2,
+    BindableTexture = -1,
+    None = 0,
+    CurrentActive = 1,
+    CameraTarget = 2,
+    Depth = 3,
+    DepthNormals = 4,
+    ResolvedDepth = 5,
+    PrepassNormalsSpec = 7,
+    PrepassLight = 8,
+    PrepassLightSpec = 9,
+    GBuffer0 = 10,
+    GBuffer1 = 11,
+    GBuffer2 = 12,
+    GBuffer3 = 13,
+    Reflections = 14,
+    MotionVectors = 15,
+    GBuffer4 = 16,
+    GBuffer5 = 17,
+    GBuffer6 = 18,
+    GBuffer7 = 19,
+};
+
+enum class UnityEngine_Rendering_BuiltinShaderDefine : int32_t {
+    UNITY_NO_DXT5nm = 0,
+    UNITY_NO_RGBM = 1,
+    UNITY_USE_NATIVE_HDR = 2,
+    UNITY_ENABLE_REFLECTION_BUFFERS = 3,
+    UNITY_FRAMEBUFFER_FETCH_AVAILABLE = 4,
+    UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS = 5,
+    UNITY_METAL_SHADOWS_USE_POINT_FILTERING = 6,
+    UNITY_NO_CUBEMAP_ARRAY = 7,
+    UNITY_NO_SCREENSPACE_SHADOWS = 8,
+    UNITY_USE_DITHER_MASK_FOR_ALPHABLENDED_SHADOWS = 9,
+    UNITY_PBS_USE_BRDF1 = 10,
+    UNITY_PBS_USE_BRDF2 = 11,
+    UNITY_PBS_USE_BRDF3 = 12,
+    UNITY_NO_FULL_STANDARD_SHADER = 13,
+    UNITY_SPECCUBE_BOX_PROJECTION = 14,
+    UNITY_SPECCUBE_BLENDING = 15,
+    UNITY_ENABLE_DETAIL_NORMALMAP = 16,
+    SHADER_API_MOBILE = 17,
+    SHADER_API_DESKTOP = 18,
+    UNITY_HARDWARE_TIER1 = 19,
+    UNITY_HARDWARE_TIER2 = 20,
+    UNITY_HARDWARE_TIER3 = 21,
+    UNITY_COLORSPACE_GAMMA = 22,
+    UNITY_LIGHT_PROBE_PROXY_VOLUME = 23,
+    UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGISTERS = 24,
+    UNITY_LIGHTMAP_DLDR_ENCODING = 25,
+    UNITY_LIGHTMAP_RGBM_ENCODING = 26,
+    UNITY_LIGHTMAP_FULL_HDR = 27,
+    UNITY_VIRTUAL_TEXTURING = 28,
+    UNITY_PRETRANSFORM_TO_DISPLAY_ORIENTATION = 29,
+    UNITY_ASTC_NORMALMAP_ENCODING = 30,
+    SHADER_API_GLES30 = 31,
+    SHADER_API_GLES31 = 32,
+    SHADER_API_GLES32 = 33,
+    UNITY_UNIFIED_SHADER_PRECISION_MODEL = 34,
+    UNITY_PLATFORM_SUPPORTS_WAVE_32 = 35,
+    UNITY_PLATFORM_SUPPORTS_WAVE_64 = 36,
+    UNITY_NEEDS_RENDERPASS_FBFETCH_FALLBACK = 37,
+    UNITY_PLATFORM_SUPPORTS_DEPTH_FETCH = 38,
+};
+
+enum class UnityEngine_Rendering_CameraLateLatchMatrixType : int32_t {
+    View = 0,
+    InverseView = 1,
+    ViewProjection = 2,
+    InverseViewProjection = 3,
+};
+
+enum class UnityEngine_Rendering_ClearFlag : int32_t {
+    None = 0,
+    Color = 1,
+    Depth = 2,
+    Stencil = 4,
+    DepthStencil = 6,
+    ColorStencil = 5,
+    All = 7,
+};
+
+enum class UnityEngine_Rendering_ColorWriteMask : int32_t {
+    Alpha = 1,
+    Blue = 2,
+    Green = 4,
+    Red = 8,
+    All = 15,
+};
+
+enum class UnityEngine_Rendering_CommandBufferExecutionFlags : int32_t {
+    None = 0,
+    AsyncCompute = 2,
+};
+
+enum class UnityEngine_Rendering_CompareFunction : int32_t {
+    Disabled = 0,
+    Never = 1,
+    Less = 2,
+    Equal = 3,
+    LessEqual = 4,
+    Greater = 5,
+    NotEqual = 6,
+    GreaterEqual = 7,
+    Always = 8,
+};
+
+enum class UnityEngine_Rendering_ComputeQueueType : int32_t {
+    Default = 0,
+    Background = 1,
+    Urgent = 2,
+};
+
+enum class UnityEngine_Rendering_CopyTextureSupport : int32_t {
+    None = 0,
+    Basic = 1,
+    Copy3D = 2,
+    DifferentTypes = 4,
+    TextureToRT = 8,
+    RTToTexture = 16,
+};
+
+enum class UnityEngine_Rendering_CoreProfileId : int32_t {
+    BlitTextureInPotAtlas = 0,
+    APVCellStreamingUpdate = 1,
+    APVScenarioBlendingUpdate = 2,
+    APVIndexDefragUpdate = 3,
+    APVDiskStreamingUpdate = 4,
+    APVDiskStreamingUpdatePool = 5,
+    APVSamplingDebug = 6,
+};
+
+enum class UnityEngine_Rendering_CullMode : int32_t {
+    Off = 0,
+    Front = 1,
+    Back = 2,
+};
+
+enum class UnityEngine_Rendering_CullingOptions : int32_t {
+    None = 0,
+    ForceEvenIfCameraIsNotActive = 1,
+    OcclusionCull = 2,
+    NeedsLighting = 4,
+    NeedsReflectionProbes = 8,
+    Stereo = 16,
+    DisablePerObjectCulling = 32,
+    ShadowCasters = 64,
+};
+
+enum class UnityEngine_Rendering_DebugAction : int32_t {
+    EnableDebugMenu = 0,
+    PreviousDebugPanel = 1,
+    NextDebugPanel = 2,
+    Action = 3,
+    MakePersistent = 4,
+    MoveVertical = 5,
+    MoveHorizontal = 6,
+    Multiplier = 7,
+    ResetAll = 8,
+    DebugActionCount = 9,
+};
+
+enum class UnityEngine_Rendering_DebugActionRepeatMode : int32_t {
+    Never = 0,
+    Delay = 1,
+};
+
+enum class UnityEngine_Rendering_DebugProbeShadingMode : int32_t {
+    SH = 0,
+    SHL0 = 1,
+    SHL0L1 = 2,
+    Validity = 3,
+    ValidityOverDilationThreshold = 4,
+    RenderingLayerMasks = 5,
+    InvalidatedByAdjustmentVolumes = 6,
+    Size = 7,
+    SkyOcclusionSH = 8,
+    SkyDirection = 9,
+    ProbeOcclusion = 10,
+};
+
+enum class UnityEngine_Rendering_DefaultMaterialType : int32_t {
+    Default = 0,
+    Particle = 1,
+    Line = 2,
+    Terrain = 3,
+    Sprite = 4,
+    SpriteMask = 5,
+    UGUI = 6,
+    UGUI_Overdraw = 7,
+    UGUI_ETC1Supported = 8,
+};
+
+enum class UnityEngine_Rendering_DefaultShaderType : int32_t {
+    Default = 0,
+    AutodeskInteractive = 1,
+    AutodeskInteractiveTransparent = 2,
+    AutodeskInteractiveMasked = 3,
+    TerrainDetailLit = 4,
+    TerrainDetailGrass = 5,
+    TerrainDetailGrassBillboard = 6,
+    SpeedTree7 = 7,
+    SpeedTree8 = 8,
+    SpeedTree9 = 9,
+};
+
+enum class UnityEngine_Rendering_DepthBits : int32_t {
+    None = 0,
+    Depth8 = 8,
+    Depth16 = 16,
+    Depth24 = 24,
+    Depth32 = 32,
+};
+
+enum class UnityEngine_Rendering_DistanceMetric : int32_t {
+    Perspective = 0,
+    Orthographic = 1,
+    CustomAxis = 2,
+};
+
+enum class UnityEngine_Rendering_DrawRendererFlags : int32_t {
+    None = 0,
+    EnableDynamicBatching = 1,
+    EnableInstancing = 2,
+};
+
+enum class UnityEngine_Rendering_DynamicResScalePolicyType : int32_t {
+    ReturnsPercentage = 0,
+    ReturnsMinMaxLerpFactor = 1,
+};
+
+enum class UnityEngine_Rendering_DynamicResScalerSlot : int32_t {
+    User = 0,
+    System = 1,
+    Count = 2,
+};
+
+enum class UnityEngine_Rendering_DynamicResUpscaleFilter : int32_t {
+    Bilinear = 0,
+    CatmullRom = 1,
+    Lanczos = 2,
+    ContrastAdaptiveSharpen = 3,
+    EdgeAdaptiveScalingUpres = 4,
+    TAAU = 5,
+};
+
+enum class UnityEngine_Rendering_DynamicResolutionType : int32_t {
+    Software = 0,
+    Hardware = 1,
+};
+
+enum class UnityEngine_Rendering_FastMemoryFlags : int32_t {
+    None = 0,
+    SpillTop = 1,
+    SpillBottom = 2,
+};
+
+enum class UnityEngine_Rendering_FieldPacking : int32_t {
+    NoPacking = 0,
+    R11G11B10 = 1,
+    PackedFloat = 2,
+    PackedUint = 3,
+};
+
+enum class UnityEngine_Rendering_FieldPrecision : int32_t {
+    Half = 0,
+    Real = 1,
+    Default = 2,
+};
+
+enum class UnityEngine_Rendering_FormatSwizzle : int32_t {
+    FormatSwizzleR = 0,
+    FormatSwizzleG = 1,
+    FormatSwizzleB = 2,
+    FormatSwizzleA = 3,
+    FormatSwizzle0 = 4,
+    FormatSwizzle1 = 5,
+};
+
+enum class UnityEngine_Rendering_FoveatedRenderingCaps : int32_t {
+    None = 0,
+    FoveationImage = 1,
+    NonUniformRaster = 2,
+    ModeChangeOnlyBeforeRenderTargetSet = 4,
+};
+
+enum class UnityEngine_Rendering_FoveatedRenderingMode : int32_t {
+    Disabled = 0,
+    Enabled = 1,
+};
+
+enum class UnityEngine_Rendering_GPUResidentDrawerMode : int32_t {
+    Disabled = 0,
+    InstancedDrawing = 1,
+};
+
+enum class UnityEngine_Rendering_GizmoSubset : int32_t {
+    PreImageEffects = 0,
+    PostImageEffects = 1,
+};
+
+enum class UnityEngine_Rendering_GraphicsDeviceType : int32_t {
+    OpenGL2 = 0,
+    Direct3D9 = 1,
+    Direct3D11 = 2,
+    PlayStation3 = 3,
+    Null = 4,
+    Xbox360 = 6,
+    OpenGLES2 = 8,
+    OpenGLES3 = 11,
+    PlayStationVita = 12,
+    PlayStation4 = 13,
+    XboxOne = 14,
+    PlayStationMobile = 15,
+    Metal = 16,
+    OpenGLCore = 17,
+    Direct3D12 = 18,
+    N3DS = 19,
+    Vulkan = 21,
+    Switch = 22,
+    XboxOneD3D12 = 23,
+    GameCoreXboxOne = 24,
+    GameCoreScarlett = -1,
+    GameCoreXboxSeries = 25,
+    PlayStation5 = 26,
+    PlayStation5NGGC = 27,
+    WebGPU = 28,
+    Switch2 = 29,
+};
+
+enum class UnityEngine_Rendering_GraphicsFenceType : int32_t {
+    AsyncQueueSynchronisation = 0,
+    CPUSynchronisation = 1,
+};
+
+enum class UnityEngine_Rendering_GraphicsTier : int32_t {
+    Tier1 = 0,
+    Tier2 = 1,
+    Tier3 = 2,
+};
+
+enum class UnityEngine_Rendering_HDRColorspace : int32_t {
+    Rec709 = 0,
+    Rec2020 = 1,
+    P3D65 = 2,
+};
+
+enum class UnityEngine_Rendering_HDREncoding : int32_t {
+    Linear = 3,
+    PQ = 2,
+    Gamma22 = 4,
+    sRGB = 0,
+};
+
+enum class UnityEngine_Rendering_HDRRangeReduction : int32_t {
+    None = 0,
+    Reinhard = 1,
+    BT2390 = 2,
+    ACES1000Nits = 3,
+    ACES2000Nits = 4,
+    ACES4000Nits = 5,
+};
+
+enum class UnityEngine_Rendering_IndexFormat : int32_t {
+    UInt16 = 0,
+    UInt32 = 1,
+};
+
+enum class UnityEngine_Rendering_IndirectAllocator : int32_t {
+    NextInstanceIndex = 0,
+    NextDrawIndex = 1,
+    Count = 2,
+};
+
+enum class UnityEngine_Rendering_InstanceComponentGroup : int32_t {
+    Default = 1,
+    Wind = 2,
+    LightProbe = 4,
+    Lightmap = 8,
+    DefaultWind = 3,
+    DefaultLightProbe = 5,
+    DefaultLightmap = 9,
+    DefaultWindLightProbe = 7,
+    DefaultWindLightmap = 11,
+};
+
+enum class UnityEngine_Rendering_InstanceCullerSplitDebugCounter : int32_t {
+    VisibleInstances = 0,
+    VisiblePrimitives = 1,
+    DrawCommands = 2,
+    Count = 3,
+};
+
+enum class UnityEngine_Rendering_InstanceFlags : int32_t {
+    None = 0,
+    AffectsLightmaps = 1,
+    IsShadowsOff = 2,
+    IsShadowsOnly = 4,
+    HasProgressiveLod = 8,
+    SmallMeshCulling = 16,
+};
+
+enum class UnityEngine_Rendering_InstanceOcclusionEventType : int32_t {
+    OcclusionTest = 0,
+    OccluderUpdate = 1,
+};
+
+enum class UnityEngine_Rendering_InstanceOcclusionTestDebugCounter : int32_t {
+    InstancesOccluded = 0,
+    InstancesNotOccluded = 1,
+    PrimitivesOccluded = 2,
+    PrimitivesNotOccluded = 3,
+    Count = 4,
+};
+
+enum class UnityEngine_Rendering_InstanceType : int32_t {
+    MeshRenderer = 0,
+    SpeedTree = 1,
+    Count = 2,
+    LODGroup = 0,
+};
+
+enum class UnityEngine_Rendering_LensFlareOcclusionPermutation : int32_t {
+    Depth = 1,
+    FogOpacity = 4,
+};
+
+enum class UnityEngine_Rendering_LightProbeUsage : int32_t {
+    Off = 0,
+    BlendProbes = 1,
+    UseProxyVolume = 2,
+    CustomProvided = 4,
+};
+
+enum class UnityEngine_Rendering_LightShadowResolution : int32_t {
+    FromQualitySettings = -1,
+    Low = 0,
+    Medium = 1,
+    High = 2,
+    VeryHigh = 3,
+};
+
+enum class UnityEngine_Rendering_LightUnit : int32_t {
+    Lumen = 0,
+    Candela = 1,
+    Lux = 2,
+    Nits = 3,
+    Ev100 = 4,
+};
+
+enum class UnityEngine_Rendering_MSAASamples : int32_t {
+    None = 1,
+    MSAA2x = 2,
+    MSAA4x = 4,
+    MSAA8x = 8,
+};
+
+enum class UnityEngine_Rendering_MaterialQuality : int32_t {
+    Low = 1,
+    Medium = 2,
+    High = 4,
+};
+
+enum class UnityEngine_Rendering_MeshUpdateFlags : int32_t {
+    Default = 0,
+    DontValidateIndices = 1,
+    DontResetBoneBounds = 2,
+    DontNotifyMeshUsers = 4,
+    DontRecalculateBounds = 8,
+};
+
+enum class UnityEngine_Rendering_OcclusionCullingCommonConfig : int32_t {
+    MaxOccluderMips = 8,
+    MaxOccluderSilhouettePlanes = 6,
+    MaxSubviewsPerView = 6,
+    DebugPyramidOffset = 4,
+};
+
+enum class UnityEngine_Rendering_OcclusionTest : int32_t {
+    None = 0,
+    TestAll = 1,
+    TestCulled = 2,
+};
+
+enum class UnityEngine_Rendering_OcclusionTestDebugFlag : int32_t {
+    AlwaysPass = 1,
+    CountVisible = 2,
+};
+
+enum class UnityEngine_Rendering_OpaqueSortMode : int32_t {
+    Default = 0,
+    FrontToBack = 1,
+    NoDistanceSort = 2,
+};
+
+enum class UnityEngine_Rendering_OpenGLESVersion : int32_t {
+    None = 0,
+    OpenGLES20 = 1,
+    OpenGLES30 = 2,
+    OpenGLES31 = 3,
+    OpenGLES31AEP = 4,
+    OpenGLES32 = 5,
+};
+
+enum class UnityEngine_Rendering_PackingRules : int32_t {
+    Exact = 0,
+    Aggressive = 1,
+};
+
+enum class UnityEngine_Rendering_PerObjectData : int32_t {
+    None = 0,
+    LightProbe = 1,
+    ReflectionProbes = 2,
+    LightProbeProxyVolume = 4,
+    Lightmaps = 8,
+    LightData = 16,
+    MotionVectors = 32,
+    LightIndices = 64,
+    ReflectionProbeData = 128,
+    OcclusionProbe = 256,
+    OcclusionProbeProxyVolume = 512,
+    ShadowMask = 1024,
+};
+
+enum class UnityEngine_Rendering_PerformanceBottleneck : int32_t {
+    Indeterminate = 0,
+    PresentLimited = 1,
+    CPU = 2,
+    GPU = 3,
+    Balanced = 4,
+};
+
+enum class UnityEngine_Rendering_ProbeSamplingDebugUpdate : int32_t {
+    Never = 0,
+    Once = 1,
+    Always = 2,
+};
+
+enum class UnityEngine_Rendering_ProbeVolumeBlendingTextureMemoryBudget : int32_t {
+    MemoryBudgetLow = 128,
+    MemoryBudgetMedium = 256,
+    MemoryBudgetHigh = 512,
+};
+
+enum class UnityEngine_Rendering_ProbeVolumeSHBands : int32_t {
+    SphericalHarmonicsL1 = 1,
+    SphericalHarmonicsL2 = 2,
+};
+
+enum class UnityEngine_Rendering_ProbeVolumeTextureMemoryBudget : int32_t {
+    MemoryBudgetLow = 512,
+    MemoryBudgetMedium = 1024,
+    MemoryBudgetHigh = 2048,
+};
+
+enum class UnityEngine_Rendering_RTClearFlags : int32_t {
+    None = 0,
+    Color = 1,
+    Depth = 2,
+    Stencil = 4,
+    All = 7,
+    DepthStencil = 6,
+    ColorDepth = 3,
+    ColorStencil = 5,
+};
+
+enum class UnityEngine_Rendering_RayTracingAccelerationStructureBuildFlags : int32_t {
+    None = 0,
+    PreferFastTrace = 1,
+    PreferFastBuild = 2,
+    MinimizeMemory = 4,
+};
+
+enum class UnityEngine_Rendering_ReflectionProbeMode : int32_t {
+    Baked = 0,
+    Realtime = 1,
+    Custom = 2,
+};
+
+enum class UnityEngine_Rendering_ReflectionProbeRefreshMode : int32_t {
+    OnAwake = 0,
+    EveryFrame = 1,
+    ViaScripting = 2,
+};
+
+enum class UnityEngine_Rendering_ReflectionProbeSortingCriteria : int32_t {
+    None = 0,
+    Importance = 1,
+    Size = 2,
+    ImportanceThenSize = 3,
+};
+
+enum class UnityEngine_Rendering_ReflectionProbeTimeSlicingMode : int32_t {
+    AllFacesAtOnce = 0,
+    IndividualFaces = 1,
+    NoTimeSlicing = 2,
+};
+
+enum class UnityEngine_Rendering_ReflectionProbeUsage : int32_t {
+    Off = 0,
+    BlendProbes = 1,
+    BlendProbesAndSkybox = 2,
+    Simple = 3,
+};
+
+enum class UnityEngine_Rendering_RenderBufferLoadAction : int32_t {
+    Load = 0,
+    Clear = 1,
+    DontCare = 2,
+};
+
+enum class UnityEngine_Rendering_RenderBufferStoreAction : int32_t {
+    Store = 0,
+    Resolve = 1,
+    StoreAndResolve = 2,
+    DontCare = 3,
+};
+
+enum class UnityEngine_Rendering_RenderStateMask : int32_t {
+    Nothing = 0,
+    Blend = 1,
+    Raster = 2,
+    Depth = 4,
+    Stencil = 8,
+    Everything = 15,
+};
+
+enum class UnityEngine_Rendering_RenderTargetFlags : int32_t {
+    None = 0,
+    ReadOnlyDepth = 1,
+    ReadOnlyStencil = 2,
+    ReadOnlyDepthStencil = 3,
+};
+
+enum class UnityEngine_Rendering_RenderTextureSubElement : int32_t {
+    Color = 0,
+    Depth = 1,
+    Stencil = 2,
+    Default = 3,
+};
+
+enum class UnityEngine_Rendering_RendererListStatus : int32_t {
+    kRendererListInvalid = -2,
+    kRendererListProcessing = -1,
+    kRendererListEmpty = 0,
+    kRendererListPopulated = 1,
+};
+
+enum class UnityEngine_Rendering_SRPLensFlareBlendMode : int32_t {
+    Additive = 0,
+    Screen = 1,
+    Premultiply = 2,
+    Lerp = 3,
+};
+
+enum class UnityEngine_Rendering_SRPLensFlareColorType : int32_t {
+    Constant = 0,
+    RadialGradient = 1,
+    AngularGradient = 2,
+};
+
+enum class UnityEngine_Rendering_SRPLensFlareDistribution : int32_t {
+    Uniform = 0,
+    Curve = 1,
+    Random = 2,
+};
+
+enum class UnityEngine_Rendering_SRPLensFlareType : int32_t {
+    Image = 0,
+    Circle = 1,
+    Polygon = 2,
+    Ring = 3,
+    LensFlareDataSRP = 4,
+};
+
+enum class UnityEngine_Rendering_SearchType : int32_t {
+    ProjectPath = 0,
+    BuiltinPath = 1,
+    BuiltinExtraPath = 2,
+    ShaderName = 3,
+};
+
+enum class UnityEngine_Rendering_ShaderPropertyFlags : int32_t {
+    None = 0,
+    HideInInspector = 1,
+    PerRendererData = 2,
+    NoScaleOffset = 4,
+    Normal = 8,
+    HDR = 16,
+    Gamma = 32,
+    NonModifiableTextureData = 64,
+    MainTexture = 128,
+    MainColor = 256,
+};
+
+enum class UnityEngine_Rendering_ShaderPropertyType : int32_t {
+    Color = 0,
+    Vector = 1,
+    Float = 2,
+    Range = 3,
+    Texture = 4,
+    Int = 5,
+};
+
+enum class UnityEngine_Rendering_ShaderVariantLogLevel : int32_t {
+    Disabled = 0,
+    OnlySRPShaders = 1,
+    AllShaders = 2,
+};
+
+enum class UnityEngine_Rendering_ShadowCastingMode : int32_t {
+    Off = 0,
+    On = 1,
+    TwoSided = 2,
+    ShadowsOnly = 3,
+};
+
+enum class UnityEngine_Rendering_ShadowSamplingMode : int32_t {
+    CompareDepths = 0,
+    RawDepth = 1,
+    None = 2,
+};
+
+enum class UnityEngine_Rendering_SinglePassStereoMode : int32_t {
+    None = 0,
+    SideBySide = 1,
+    Instancing = 2,
+    Multiview = 3,
+};
+
+enum class UnityEngine_Rendering_SortingCriteria : int32_t {
+    None = 0,
+    SortingLayer = 1,
+    RenderQueue = 2,
+    BackToFront = 4,
+    QuantizedFrontToBack = 8,
+    OptimizeStateChanges = 16,
+    CanvasOrder = 32,
+    RendererPriority = 64,
+    CommonOpaque = 59,
+    CommonTransparent = 23,
+};
+
+enum class UnityEngine_Rendering_StencilOp : int32_t {
+    Keep = 0,
+    Zero = 1,
+    Replace = 2,
+    IncrementSaturate = 3,
+    DecrementSaturate = 4,
+    Invert = 5,
+    IncrementWrap = 6,
+    DecrementWrap = 7,
+};
+
+enum class UnityEngine_Rendering_SubPassFlags : int32_t {
+    None = 0,
+    ReadOnlyDepth = 2,
+    ReadOnlyStencil = 4,
+    ReadOnlyDepthStencil = 6,
+};
+
+enum class UnityEngine_Rendering_SynchronisationStageFlags : int32_t {
+    VertexProcessing = 1,
+    PixelProcessing = 2,
+    ComputeProcessing = 4,
+    AllGPUOperations = 7,
+};
+
+enum class UnityEngine_Rendering_TextureDimension : int32_t {
+    Unknown = -1,
+    None = 0,
+    Any = 1,
+    Tex2D = 2,
+    Tex3D = 3,
+    Cube = 4,
+    Tex2DArray = 5,
+    CubeArray = 6,
+};
+
+enum class UnityEngine_Rendering_TransformUpdateFlags : int32_t {
+    None = 0,
+    HasLightProbeCombined = 1,
+    IsPartOfStaticBatch = 2,
+};
+
+enum class UnityEngine_Rendering_UISubset : int32_t {
+    UIToolkit_UGUI = 1,
+    LowLevel = 2,
+    All = -1,
+};
+
+enum class UnityEngine_Rendering_UVChannelFlags : int32_t {
+    UV0 = 1,
+    UV1 = 2,
+    UV2 = 4,
+    UV3 = 8,
+};
+
+enum class UnityEngine_Rendering_VertexAttribute : int32_t {
+    Position = 0,
+    Normal = 1,
+    Tangent = 2,
+    Color = 3,
+    TexCoord0 = 4,
+    TexCoord1 = 5,
+    TexCoord2 = 6,
+    TexCoord3 = 7,
+    TexCoord4 = 8,
+    TexCoord5 = 9,
+    TexCoord6 = 10,
+    TexCoord7 = 11,
+    BlendWeight = 12,
+    BlendIndices = 13,
+};
+
+enum class UnityEngine_Rendering_VertexAttributeFormat : int32_t {
+    Float32 = 0,
+    Float16 = 1,
+    UNorm8 = 2,
+    SNorm8 = 3,
+    UNorm16 = 4,
+    SNorm16 = 5,
+    UInt8 = 6,
+    SInt8 = 7,
+    UInt16 = 8,
+    SInt16 = 9,
+    UInt32 = 10,
+    SInt32 = 11,
+};
+
+enum class UnityEngine_Rendering_VisibleLightFlags : int32_t {
+    IntersectsNearPlane = 1,
+    IntersectsFarPlane = 2,
+    ForcedVisible = 4,
+};
+
+enum class UnityEngine_Rendering_Universal_AntialiasingMode : int32_t {
+    None = 0,
+    FastApproximateAntialiasing = 1,
+    SubpixelMorphologicalAntiAliasing = 2,
+    TemporalAntiAliasing = 3,
+};
+
+enum class UnityEngine_Rendering_Universal_AntialiasingQuality : int32_t {
+    Low = 0,
+    Medium = 1,
+    High = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_BloomDownscaleMode : int32_t {
+    Half = 0,
+    Quarter = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_CameraOverrideOption : int32_t {
+    Off = 0,
+    On = 1,
+    UsePipelineSettings = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_CameraRenderType : int32_t {
+    Base = 0,
+    Overlay = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_ColorGradingMode : int32_t {
+    LowDynamicRange = 0,
+    HighDynamicRange = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_CopyDepthMode : int32_t {
+    AfterOpaques = 0,
+    AfterTransparents = 1,
+    ForcePrepass = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugFullScreenMode : int32_t {
+    None = 0,
+    Depth = 1,
+    MotionVector = 2,
+    AdditionalLightsShadowMap = 3,
+    MainLightShadowMap = 4,
+    AdditionalLightsCookieAtlas = 5,
+    ReflectionProbeAtlas = 6,
+    STP = 7,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugLightingFeatureFlags : int32_t {
+    None = 0,
+    GlobalIllumination = 1,
+    MainLight = 2,
+    AdditionalLights = 4,
+    VertexLighting = 8,
+    Emission = 16,
+    AmbientOcclusion = 32,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugLightingMode : int32_t {
+    None = 0,
+    ShadowCascades = 1,
+    LightingWithoutNormalMaps = 2,
+    LightingWithNormalMaps = 3,
+    Reflections = 4,
+    ReflectionsWithSmoothness = 5,
+    GlobalIllumination = 6,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugMaterialMode : int32_t {
+    None = 0,
+    Albedo = 1,
+    Specular = 2,
+    Alpha = 3,
+    Smoothness = 4,
+    AmbientOcclusion = 5,
+    Emission = 6,
+    NormalWorldSpace = 7,
+    NormalTangentSpace = 8,
+    LightingComplexity = 9,
+    Metallic = 10,
+    SpriteMask = 11,
+    RenderingLayerMasks = 12,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugMaterialValidationMode : int32_t {
+    None = 0,
+    Albedo = 1,
+    Metallic = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugMipInfoMode : int32_t {
+    None = 0,
+    MipStreamingPerformance = 1,
+    MipStreamingStatus = 2,
+    MipStreamingActivity = 3,
+    MipStreamingPriority = 4,
+    MipCount = 5,
+    MipRatio = 6,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugMipMapModeTerrainTexture : int32_t {
+    Control = 0,
+    Layer0 = 1,
+    Layer1 = 2,
+    Layer2 = 3,
+    Layer3 = 4,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugMipMapStatusMode : int32_t {
+    Material = 0,
+    Texture = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugOverdrawMode : int32_t {
+    None = 0,
+    Opaque = 1,
+    Transparent = 2,
+    All = 3,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugPostProcessingMode : int32_t {
+    Disabled = 0,
+    Auto = 1,
+    Enabled = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugSceneOverrideMode : int32_t {
+    None = 0,
+    Overdraw = 1,
+    Wireframe = 2,
+    SolidWireframe = 3,
+    ShadedWireframe = 4,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugValidationMode : int32_t {
+    None = 0,
+    HighlightNanInfNegative = 1,
+    HighlightOutsideOfRange = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugVertexAttributeMode : int32_t {
+    None = 0,
+    Texcoord0 = 1,
+    Texcoord1 = 2,
+    Texcoord2 = 3,
+    Texcoord3 = 4,
+    Color = 5,
+    Tangent = 6,
+    Normal = 7,
+};
+
+enum class UnityEngine_Rendering_Universal_DebugWireframeMode : int32_t {
+    None = 0,
+    Wireframe = 1,
+    SolidWireframe = 2,
+    ShadedWireframe = 3,
+};
+
+enum class UnityEngine_Rendering_Universal_DecalNormalBlend : int32_t {
+    Low = 0,
+    Medium = 1,
+    High = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_DecalScaleMode : int32_t {
+    ScaleInvariant = 0,
+    InheritFromHierarchy = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_DecalSurfaceData : int32_t {
+    Albedo = 0,
+    AlbedoNormal = 1,
+    AlbedoNormalMAOS = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_DecalTechnique : int32_t {
+    Invalid = 0,
+    DBuffer = 1,
+    ScreenSpace = 2,
+    GBuffer = 3,
+};
+
+enum class UnityEngine_Rendering_Universal_DecalTechniqueOption : int32_t {
+    Automatic = 0,
+    DBuffer = 1,
+    ScreenSpace = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_DefaultMaterialType : int32_t {
+    Default = 0,
+    Particle = 1,
+    Terrain = 2,
+    Sprite = 3,
+    SpriteMask = 4,
+    Decal = 5,
+};
+
+enum class UnityEngine_Rendering_Universal_DepthFormat : int32_t {
+    Default = 0,
+    Depth_16 = 90,
+    Depth_24 = 91,
+    Depth_32 = 93,
+    Depth_16_Stencil_8 = 151,
+    Depth_24_Stencil_8 = 92,
+    Depth_32_Stencil_8 = 94,
+};
+
+enum class UnityEngine_Rendering_Universal_DepthOfFieldMode : int32_t {
+    Off = 0,
+    Gaussian = 1,
+    Bokeh = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_DepthPrimingMode : int32_t {
+    Disabled = 0,
+    Auto = 1,
+    Forced = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_Downsampling : int32_t {
+    None = 0,
+    _2xBilinear = 1,
+    _4xBox = 2,
+    _4xBilinear = 3,
+};
+
+enum class UnityEngine_Rendering_Universal_FilmGrainLookup : int32_t {
+    Thin1 = 0,
+    Thin2 = 1,
+    Medium1 = 2,
+    Medium2 = 3,
+    Medium3 = 4,
+    Medium4 = 5,
+    Medium5 = 6,
+    Medium6 = 7,
+    Large01 = 8,
+    Large02 = 9,
+    Custom = 10,
+};
+
+enum class UnityEngine_Rendering_Universal_FramebufferFetchEvent : int32_t {
+    None = 0,
+    FetchGbufferInDeferred = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_HDRACESPreset : int32_t {
+    ACES1000Nits = 3,
+    ACES2000Nits = 4,
+    ACES4000Nits = 5,
+};
+
+enum class UnityEngine_Rendering_Universal_HDRColorBufferPrecision : int32_t {
+    _32Bits = 0,
+    _64Bits = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_HDRDebugMode : int32_t {
+    None = 0,
+    GamutView = 1,
+    GamutClip = 2,
+    ValuesAbovePaperWhite = 3,
+};
+
+enum class UnityEngine_Rendering_Universal_ImageScalingMode : int32_t {
+    None = 0,
+    Upscaling = 1,
+    Downscaling = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_ImageUpscalingFilter : int32_t {
+    Linear = 0,
+    Point = 1,
+    FSR = 2,
+    STP = 3,
+};
+
+enum class UnityEngine_Rendering_Universal_IntermediateTextureMode : int32_t {
+    Auto = 0,
+    Always = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_LODCrossFadeDitheringType : int32_t {
+    BayerMatrix = 0,
+    BlueNoise = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_LightCookieFormat : int32_t {
+    GrayscaleLow = 0,
+    GrayscaleHigh = 1,
+    ColorLow = 2,
+    ColorHigh = 3,
+    ColorHDR = 4,
+};
+
+enum class UnityEngine_Rendering_Universal_LightCookieResolution : int32_t {
+    _256 = 256,
+    _512 = 512,
+    _1024 = 1024,
+    _2048 = 2048,
+    _4096 = 4096,
+};
+
+enum class UnityEngine_Rendering_Universal_LightLayerEnum : int32_t {
+    Nothing = 0,
+    LightLayerDefault = 1,
+    LightLayer1 = 2,
+    LightLayer2 = 4,
+    LightLayer3 = 8,
+    LightLayer4 = 16,
+    LightLayer5 = 32,
+    LightLayer6 = 64,
+    LightLayer7 = 128,
+    Everything = 255,
+};
+
+enum class UnityEngine_Rendering_Universal_LightProbeSystem : int32_t {
+    LegacyLightProbes = 0,
+    ProbeVolumes = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_LightRenderingMode : int32_t {
+    Disabled = 0,
+    PerVertex = 2,
+    PerPixel = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_MixedLightingSetup : int32_t {
+    None = 0,
+    ShadowMask = 1,
+    Subtractive = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_MotionBlurMode : int32_t {
+    CameraOnly = 0,
+    CameraAndObjects = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_MotionBlurQuality : int32_t {
+    Low = 0,
+    Medium = 1,
+    High = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_MsaaQuality : int32_t {
+    Disabled = 1,
+    _2x = 2,
+    _4x = 4,
+    _8x = 8,
+};
+
+enum class UnityEngine_Rendering_Universal_NeutralRangeReductionMode : int32_t {
+    Reinhard = 1,
+    BT2390 = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_PipelineDebugLevel : int32_t {
+    Disabled = 0,
+    Profiling = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_PixelValidationChannels : int32_t {
+    RGB = 0,
+    R = 1,
+    G = 2,
+    B = 3,
+    A = 4,
+};
+
+enum class UnityEngine_Rendering_Universal_RenderPassEvent : int32_t {
+    BeforeRendering = 0,
+    BeforeRenderingShadows = 50,
+    AfterRenderingShadows = 100,
+    BeforeRenderingPrePasses = 150,
+    AfterRenderingPrePasses = 200,
+    BeforeRenderingGbuffer = 210,
+    AfterRenderingGbuffer = 220,
+    BeforeRenderingDeferredLights = 230,
+    AfterRenderingDeferredLights = 240,
+    BeforeRenderingOpaques = 250,
+    AfterRenderingOpaques = 300,
+    BeforeRenderingSkybox = 350,
+    AfterRenderingSkybox = 400,
+    BeforeRenderingTransparents = 450,
+    AfterRenderingTransparents = 500,
+    BeforeRenderingPostProcessing = 550,
+    AfterRenderingPostProcessing = 600,
+    AfterRendering = 1000,
+};
+
+enum class UnityEngine_Rendering_Universal_RenderPathCompatibility : int32_t {
+    Forward = 1,
+    Deferred = 2,
+    ForwardPlus = 4,
+    All = 7,
+};
+
+enum class UnityEngine_Rendering_Universal_RenderQueueType : int32_t {
+    Opaque = 0,
+    Transparent = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_RendererOverrideOption : int32_t {
+    Custom = 0,
+    UsePipelineSettings = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_RendererType : int32_t {
+    Custom = 0,
+    UniversalRenderer = 1,
+    _2DRenderer = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_RenderingMode : int32_t {
+    Forward = 0,
+    ForwardPlus = 2,
+    Deferred = 1,
+};
+
+enum class UnityEngine_Rendering_Universal_SampleCount : int32_t {
+    One = 1,
+    Two = 2,
+    Four = 4,
+};
+
+enum class UnityEngine_Rendering_Universal_ScreenSpaceLensFlareResolution : int32_t {
+    Half = 2,
+    Quarter = 4,
+    Eighth = 8,
+};
+
+enum class UnityEngine_Rendering_Universal_ScriptableRenderPassInput : int32_t {
+    None = 0,
+    Depth = 1,
+    Normal = 2,
+    Color = 4,
+    Motion = 8,
+};
+
+enum class UnityEngine_Rendering_Universal_ShEvalMode : int32_t {
+    Auto = 0,
+    PerVertex = 1,
+    Mixed = 2,
+    PerPixel = 3,
+};
+
+enum class UnityEngine_Rendering_Universal_ShaderPathID : int32_t {
+    Lit = 0,
+    SimpleLit = 1,
+    Unlit = 2,
+    TerrainLit = 3,
+    ParticlesLit = 4,
+    ParticlesSimpleLit = 5,
+    ParticlesUnlit = 6,
+    BakedLit = 7,
+    SpeedTree7 = 8,
+    SpeedTree7Billboard = 9,
+    SpeedTree8 = 10,
+    SpeedTree9 = 11,
+    ComplexLit = 12,
+};
+
+enum class UnityEngine_Rendering_Universal_ShaderVariantLogLevel : int32_t {
+    Disabled = 0,
+    OnlyUniversalRPShaders = 1,
+    AllShaders = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_ShadowCascadesOption : int32_t {
+    NoCascades = 0,
+    TwoCascades = 1,
+    FourCascades = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_ShadowQuality : int32_t {
+    Disabled = 0,
+    HardShadows = 1,
+    SoftShadows = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_ShadowResolution : int32_t {
+    _256 = 256,
+    _512 = 512,
+    _1024 = 1024,
+    _2048 = 2048,
+    _4096 = 4096,
+    _8192 = 8192,
+};
+
+enum class UnityEngine_Rendering_Universal_SoftShadowQuality : int32_t {
+    UsePipelineSettings = 0,
+    Low = 1,
+    Medium = 2,
+    High = 3,
+};
+
+enum class UnityEngine_Rendering_Universal_StoreActionsOptimization : int32_t {
+    Auto = 0,
+    Discard = 1,
+    Store = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_TemporalAAQuality : int32_t {
+    VeryLow = 0,
+    Low = 1,
+    Medium = 2,
+    High = 3,
+    VeryHigh = 4,
+};
+
+enum class UnityEngine_Rendering_Universal_TileSize : int32_t {
+    _8 = 8,
+    _16 = 16,
+    _32 = 32,
+    _64 = 64,
+};
+
+enum class UnityEngine_Rendering_Universal_TonemappingMode : int32_t {
+    None = 0,
+    Neutral = 1,
+    ACES = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_URPProfileId : int32_t {
+    UniversalRenderTotal = 0,
+    UpdateVolumeFramework = 1,
+    RenderCameraStack = 2,
+    AdditionalLightsShadow = 3,
+    ColorGradingLUT = 4,
+    CopyColor = 5,
+    CopyDepth = 6,
+    DrawDepthNormalPrepass = 7,
+    DepthPrepass = 8,
+    UpdateReflectionProbeAtlas = 9,
+    DrawOpaqueObjects = 10,
+    DrawTransparentObjects = 11,
+    DrawScreenSpaceUI = 12,
+    RecordRenderGraph = 13,
+    LightCookies = 14,
+    MainLightShadow = 15,
+    ResolveShadows = 16,
+    SSAO = 17,
+    StopNaNs = 18,
+    SMAA = 19,
+    GaussianDepthOfField = 20,
+    BokehDepthOfField = 21,
+    TemporalAA = 22,
+    MotionBlur = 23,
+    PaniniProjection = 24,
+    UberPostProcess = 25,
+    Bloom = 26,
+    LensFlareDataDrivenComputeOcclusion = 27,
+    LensFlareDataDriven = 28,
+    LensFlareScreenSpace = 29,
+    DrawMotionVectors = 30,
+    DrawFullscreen = 31,
+    RG_SetupPostFX = 32,
+    RG_StopNaNs = 33,
+    RG_SMAAMaterialSetup = 34,
+    RG_SMAAEdgeDetection = 35,
+    RG_SMAABlendWeight = 36,
+    RG_SMAANeighborhoodBlend = 37,
+    RG_SetupDoF = 38,
+    RG_DOFComputeCOC = 39,
+    RG_DOFDownscalePrefilter = 40,
+    RG_DOFBlurH = 41,
+    RG_DOFBlurV = 42,
+    RG_DOFBlurBokeh = 43,
+    RG_DOFPostFilter = 44,
+    RG_DOFComposite = 45,
+    RG_TAA = 46,
+    RG_TAACopyHistory = 47,
+    RG_MotionBlur = 48,
+    RG_BloomSetup = 49,
+    RG_BloomPrefilter = 50,
+    RG_BloomDownsample = 51,
+    RG_BloomUpsample = 52,
+    RG_UberPostSetupBloomPass = 53,
+    RG_UberPost = 54,
+    RG_FinalSetup = 55,
+    RG_FinalFSRScale = 56,
+    RG_FinalBlit = 57,
+    BlitFinalToBackBuffer = 58,
+    DrawSkybox = 59,
+};
+
+enum class UnityEngine_Rendering_Universal_UniversalResource : int32_t {
+    BackBufferColor = 0,
+    BackBufferDepth = 1,
+    CameraColor = 2,
+    CameraDepth = 3,
+    MainShadowsTexture = 4,
+    AdditionalShadowsTexture = 5,
+    GBuffer0 = 6,
+    GBuffer1 = 7,
+    GBuffer2 = 8,
+    GBuffer3 = 9,
+    GBuffer4 = 10,
+    GBuffer5 = 11,
+    GBuffer6 = 12,
+    CameraOpaqueTexture = 13,
+    CameraDepthTexture = 14,
+    CameraNormalsTexture = 15,
+    MotionVectorColor = 16,
+    MotionVectorDepth = 17,
+    InternalColorLut = 18,
+    DebugScreenColor = 19,
+    DebugScreenDepth = 20,
+    AfterPostProcessColor = 21,
+    OverlayUITexture = 22,
+    RenderingLayersTexture = 23,
+    DBuffer0 = 24,
+    DBuffer1 = 25,
+    DBuffer2 = 26,
+    DBufferDepth = 27,
+    SSAOTexture = 28,
+};
+
+enum class UnityEngine_Rendering_Universal_UpscalingFilterSelection : int32_t {
+    Auto = 0,
+    Linear = 1,
+    Point = 2,
+    FSR = 3,
+    STP = 4,
+};
+
+enum class UnityEngine_Rendering_Universal_VolumeFrameworkUpdateMode : int32_t {
+    EveryFrame = 0,
+    ViaScripting = 1,
+    UsePipelineSettings = 2,
+};
+
+enum class UnityEngine_Rendering_Universal_Internal_LightFlag : int32_t {
+    SubtractiveMixedLighting = 4,
+};
+
+enum class UnityEngine_Rendering_Universal_Internal_StencilUsage : int32_t {
+    UserMask = 15,
+    StencilLight = 16,
+    MaterialMask = 96,
+    MaterialUnlit = 0,
+    MaterialLit = 32,
+    MaterialSimpleLit = 64,
+};
+
+enum class UnityEngine_Rendering_RenderGraphModule_AccessFlags : int32_t {
+    None = 0,
+    Read = 1,
+    Write = 2,
+    Discard = 4,
+    WriteAll = 6,
+    ReadWrite = 3,
+};
+
+enum class UnityEngine_Rendering_RenderGraphModule_DepthAccess : int32_t {
+    Read = 1,
+    Write = 2,
+    ReadWrite = 3,
+};
+
+enum class UnityEngine_Rendering_RenderGraphModule_RenderGraphPassType : int32_t {
+    Legacy = 0,
+    Unsafe = 1,
+    Raster = 2,
+    Compute = 3,
+};
+
+enum class UnityEngine_Rendering_RenderGraphModule_RenderGraphProfileId : int32_t {
+    CompileRenderGraph = 0,
+    ExecuteRenderGraph = 1,
+    ComputeHashRenderGraph = 2,
+};
+
+enum class UnityEngine_Rendering_RenderGraphModule_RenderGraphResourceType : int32_t {
+    Texture = 0,
+    Buffer = 1,
+    AccelerationStructure = 2,
+    Count = 3,
+};
+
+enum class UnityEngine_Rendering_RenderGraphModule_RendererListHandleType : int32_t {
+    Renderers = 0,
+    Legacy = 1,
+};
+
+enum class UnityEngine_Rendering_RenderGraphModule_TextureSizeMode : int32_t {
+    Explicit = 0,
+    Scale = 1,
+    Functor = 2,
+};
+
+enum class UnityEngine_Rendering_RenderGraphModule_NativeRenderPassCompiler_LoadReason : int32_t {
+    InvalidReason = 0,
+    LoadImported = 1,
+    LoadPreviouslyWritten = 2,
+    ClearImported = 3,
+    ClearCreated = 4,
+    FullyRewritten = 5,
+    Count = 6,
+};
+
+enum class UnityEngine_Rendering_RenderGraphModule_NativeRenderPassCompiler_PassBreakReason : int32_t {
+    NotOptimized = 0,
+    TargetSizeMismatch = 1,
+    NextPassReadsTexture = 2,
+    NextPassTargetsTexture = 3,
+    NonRasterPass = 4,
+    DifferentDepthTextures = 5,
+    AttachmentLimitReached = 6,
+    SubPassLimitReached = 7,
+    EndOfGraph = 8,
+    FRStateMismatch = 9,
+    Merged = 10,
+    Count = 11,
+};
+
+enum class UnityEngine_Rendering_RenderGraphModule_NativeRenderPassCompiler_PassMergeState : int32_t {
+    None = -1,
+    Begin = 0,
+    SubPass = 1,
+    End = 2,
+};
+
+enum class UnityEngine_Rendering_RenderGraphModule_NativeRenderPassCompiler_StoreReason : int32_t {
+    InvalidReason = 0,
+    StoreImported = 1,
+    StoreUsedByLaterPass = 2,
+    DiscardImported = 3,
+    DiscardUnused = 4,
+    DiscardBindMs = 5,
+    NoMSAABuffer = 6,
+    Count = 7,
+};
+
+enum class UnityEngine_Windows_Speech_ConfidenceLevel : int32_t {
+    High = 0,
+    Medium = 1,
+    Low = 2,
+    Rejected = 3,
+};
+
+enum class UnityEngine_Windows_Speech_DictationCompletionCause : int32_t {
+    Complete = 0,
+    AudioQualityFailure = 1,
+    Canceled = 2,
+    TimeoutExceeded = 3,
+    PauseLimitExceeded = 4,
+    NetworkFailure = 5,
+    MicrophoneUnavailable = 6,
+    UnknownError = 7,
+};
+
+enum class UnityEngine_Windows_Speech_SpeechError : int32_t {
+    NoError = 0,
+    TopicLanguageNotSupported = 1,
+    GrammarLanguageMismatch = 2,
+    GrammarCompilationFailure = 3,
+    AudioQualityFailure = 4,
+    PauseLimitExceeded = 5,
+    TimeoutExceeded = 6,
+    NetworkFailure = 7,
+    MicrophoneUnavailable = 8,
+    UnknownError = 9,
+};
+
+enum class UnityEngine_Windows_Speech_SpeechSystemStatus : int32_t {
+    Stopped = 0,
+    Running = 1,
+    Failed = 2,
+};
+
+enum class UnityEngine_Windows_WebCam_CapturePixelFormat : int32_t {
+    BGRA32 = 0,
+    NV12 = 1,
+    JPEG = 2,
+    PNG = 3,
+};
+
+enum class UnityEngine_Events_PersistentListenerMode : int32_t {
+    EventDefined = 0,
+    Void = 1,
+    Object = 2,
+    Int = 3,
+    Float = 4,
+    String = 5,
+    Bool = 6,
+};
+
+enum class UnityEngine_Events_UnityEventCallState : int32_t {
+    Off = 0,
+    EditorAndRuntime = 1,
+    RuntimeOnly = 2,
+};
+
+enum class UnityEngine_Bindings_CodegenOptions : int32_t {
+    Auto = 0,
+    Custom = 1,
+    Force = 2,
+};
+
+enum class UnityEngine_Bindings_StaticAccessorType : int32_t {
+    Dot = 0,
+    Arrow = 1,
+    DoubleColon = 2,
+    ArrowWithDefaultReturnIfNull = 3,
+};
+
+enum class UnityEngine_Bindings_TargetType : int32_t {
+    Function = 0,
+    Field = 1,
+};
+
+enum class UnityEngine_SceneManagement_LoadSceneMode : int32_t {
+    Single = 0,
+    Additive = 1,
+};
+
+enum class UnityEngine_SceneManagement_LocalPhysicsMode : int32_t {
+    None = 0,
+    Physics2D = 1,
+    Physics3D = 2,
+};
+
+enum class UnityEngine_SceneManagement_UnloadSceneOptions : int32_t {
+    None = 0,
+    UnloadAllEmbeddedSceneObjects = 1,
+};
+
+enum class UnityEngine_Playables_DirectorUpdateMode : int32_t {
+    DSPClock = 0,
+    GameTime = 1,
+    UnscaledGameTime = 2,
+    Manual = 3,
+};
+
+enum class UnityEngine_Playables_DirectorWrapMode : int32_t {
+    Hold = 0,
+    Loop = 1,
+    None = 2,
+};
+
+enum class UnityEngine_Playables_PlayState : int32_t {
+    Paused = 0,
+    Playing = 1,
+    Delayed = 2,
+};
+
+enum class UnityEngine_Playables_PlayableTraversalMode : int32_t {
+    Mix = 0,
+    Passthrough = 1,
+};
+
+enum class UnityEngine_Diagnostics_ForcedCrashCategory : int32_t {
+    AccessViolation = 0,
+    FatalError = 1,
+    Abort = 2,
+    PureVirtualFunction = 3,
+    MonoAbort = 4,
+};
+
+enum class UnityEngine_Analytics_AnalyticsResult : int32_t {
+    Ok = 0,
+    NotInitialized = 1,
+    AnalyticsDisabled = 2,
+    TooManyItems = 3,
+    SizeLimitReached = 4,
+    TooManyRequests = 5,
+    InvalidData = 6,
+    UnsupportedPlatform = 7,
+};
+
+enum class UnityEngine_Analytics_AnalyticsSessionState : int32_t {
+    kSessionStopped = 0,
+    kSessionStarted = 1,
+    kSessionPaused = 2,
+    kSessionResumed = 3,
+};
+
+enum class UnityEngine_Analytics_SendEventOptions : int32_t {
+    kAppendNone = 0,
+    kAppendBuildGuid = 1,
+    kAppendBuildTarget = 2,
+};
+
+enum class UnityEngine_Experimental_GlobalIllumination_AngularFalloffType : int32_t {
+    LUT = 0,
+    AnalyticAndInnerAngle = 1,
+};
+
+enum class UnityEngine_Experimental_GlobalIllumination_FalloffType : int32_t {
+    InverseSquared = 0,
+    InverseSquaredNoRangeAttenuation = 1,
+    Linear = 2,
+    Legacy = 3,
+    Undefined = 4,
+};
+
+enum class UnityEngine_Experimental_GlobalIllumination_LightMode : int32_t {
+    Realtime = 0,
+    Mixed = 1,
+    Baked = 2,
+    Unknown = 3,
+};
+
+enum class UnityEngine_Experimental_GlobalIllumination_LightType : int32_t {
+    Directional = 0,
+    Point = 1,
+    Spot = 2,
+    Rectangle = 3,
+    Disc = 4,
+    SpotPyramidShape = 5,
+    SpotBoxShape = 6,
+};
+
+enum class UnityEngine_Experimental_Rendering_DefaultFormat : int32_t {
+    LDR = 0,
+    HDR = 1,
+    DepthStencil = 2,
+    Shadow = 3,
+    Video = 4,
+};
+
+enum class UnityEngine_Experimental_Rendering_FormatUsage : int32_t {
+    Sample = 0,
+    Linear = 1,
+    Sparse = 2,
+    Render = 4,
+    Blend = 5,
+    GetPixels = 6,
+    SetPixels = 7,
+    SetPixels32 = 8,
+    ReadPixels = 9,
+    LoadStore = 10,
+    MSAA2x = 11,
+    MSAA4x = 12,
+    MSAA8x = 13,
+    StencilSampling = 16,
+};
+
+enum class UnityEngine_Experimental_Rendering_GraphicsFormat : int32_t {
+    None = 0,
+    R8_SRGB = 1,
+    R8G8_SRGB = 2,
+    R8G8B8_SRGB = 3,
+    R8G8B8A8_SRGB = 4,
+    R8_UNorm = 5,
+    R8G8_UNorm = 6,
+    R8G8B8_UNorm = 7,
+    R8G8B8A8_UNorm = 8,
+    R8_SNorm = 9,
+    R8G8_SNorm = 10,
+    R8G8B8_SNorm = 11,
+    R8G8B8A8_SNorm = 12,
+    R8_UInt = 13,
+    R8G8_UInt = 14,
+    R8G8B8_UInt = 15,
+    R8G8B8A8_UInt = 16,
+    R8_SInt = 17,
+    R8G8_SInt = 18,
+    R8G8B8_SInt = 19,
+    R8G8B8A8_SInt = 20,
+    R16_UNorm = 21,
+    R16G16_UNorm = 22,
+    R16G16B16_UNorm = 23,
+    R16G16B16A16_UNorm = 24,
+    R16_SNorm = 25,
+    R16G16_SNorm = 26,
+    R16G16B16_SNorm = 27,
+    R16G16B16A16_SNorm = 28,
+    R16_UInt = 29,
+    R16G16_UInt = 30,
+    R16G16B16_UInt = 31,
+    R16G16B16A16_UInt = 32,
+    R16_SInt = 33,
+    R16G16_SInt = 34,
+    R16G16B16_SInt = 35,
+    R16G16B16A16_SInt = 36,
+    R32_UInt = 37,
+    R32G32_UInt = 38,
+    R32G32B32_UInt = 39,
+    R32G32B32A32_UInt = 40,
+    R32_SInt = 41,
+    R32G32_SInt = 42,
+    R32G32B32_SInt = 43,
+    R32G32B32A32_SInt = 44,
+    R16_SFloat = 45,
+    R16G16_SFloat = 46,
+    R16G16B16_SFloat = 47,
+    R16G16B16A16_SFloat = 48,
+    R32_SFloat = 49,
+    R32G32_SFloat = 50,
+    R32G32B32_SFloat = 51,
+    R32G32B32A32_SFloat = 52,
+    B8G8R8_SRGB = 56,
+    B8G8R8A8_SRGB = 57,
+    B8G8R8_UNorm = 58,
+    B8G8R8A8_UNorm = 59,
+    B8G8R8_SNorm = 60,
+    B8G8R8A8_SNorm = 61,
+    B8G8R8_UInt = 62,
+    B8G8R8A8_UInt = 63,
+    B8G8R8_SInt = 64,
+    B8G8R8A8_SInt = 65,
+    R4G4B4A4_UNormPack16 = 66,
+    B4G4R4A4_UNormPack16 = 67,
+    R5G6B5_UNormPack16 = 68,
+    B5G6R5_UNormPack16 = 69,
+    R5G5B5A1_UNormPack16 = 70,
+    B5G5R5A1_UNormPack16 = 71,
+    A1R5G5B5_UNormPack16 = 72,
+    E5B9G9R9_UFloatPack32 = 73,
+    B10G11R11_UFloatPack32 = 74,
+    A2B10G10R10_UNormPack32 = 75,
+    A2B10G10R10_UIntPack32 = 76,
+    A2B10G10R10_SIntPack32 = 77,
+    A2R10G10B10_UNormPack32 = 78,
+    A2R10G10B10_UIntPack32 = 79,
+    A2R10G10B10_SIntPack32 = 80,
+    A2R10G10B10_XRSRGBPack32 = 81,
+    A2R10G10B10_XRUNormPack32 = 82,
+    R10G10B10_XRSRGBPack32 = 83,
+    R10G10B10_XRUNormPack32 = 84,
+    A10R10G10B10_XRSRGBPack32 = 85,
+    A10R10G10B10_XRUNormPack32 = 86,
+    D16_UNorm = 90,
+    D24_UNorm = 91,
+    D24_UNorm_S8_UInt = 92,
+    D32_SFloat = 93,
+    D32_SFloat_S8_UInt = 94,
+    S8_UInt = 95,
+    RGB_DXT1_SRGB = 96,
+    RGBA_DXT1_SRGB = 96,
+    RGB_DXT1_UNorm = 97,
+    RGBA_DXT1_UNorm = 97,
+    RGBA_DXT3_SRGB = 98,
+    RGBA_DXT3_UNorm = 99,
+    RGBA_DXT5_SRGB = 100,
+    RGBA_DXT5_UNorm = 101,
+    R_BC4_UNorm = 102,
+    R_BC4_SNorm = 103,
+    RG_BC5_UNorm = 104,
+    RG_BC5_SNorm = 105,
+    RGB_BC6H_UFloat = 106,
+    RGB_BC6H_SFloat = 107,
+    RGBA_BC7_SRGB = 108,
+    RGBA_BC7_UNorm = 109,
+    RGB_PVRTC_2Bpp_SRGB = 110,
+    RGB_PVRTC_2Bpp_UNorm = 111,
+    RGB_PVRTC_4Bpp_SRGB = 112,
+    RGB_PVRTC_4Bpp_UNorm = 113,
+    RGBA_PVRTC_2Bpp_SRGB = 114,
+    RGBA_PVRTC_2Bpp_UNorm = 115,
+    RGBA_PVRTC_4Bpp_SRGB = 116,
+    RGBA_PVRTC_4Bpp_UNorm = 117,
+    RGB_ETC_UNorm = 118,
+    RGB_ETC2_SRGB = 119,
+    RGB_ETC2_UNorm = 120,
+    RGB_A1_ETC2_SRGB = 121,
+    RGB_A1_ETC2_UNorm = 122,
+    RGBA_ETC2_SRGB = 123,
+    RGBA_ETC2_UNorm = 124,
+    R_EAC_UNorm = 125,
+    R_EAC_SNorm = 126,
+    RG_EAC_UNorm = 127,
+    RG_EAC_SNorm = 128,
+    RGBA_ASTC4X4_SRGB = 129,
+    RGBA_ASTC4X4_UNorm = 130,
+    RGBA_ASTC5X5_SRGB = 131,
+    RGBA_ASTC5X5_UNorm = 132,
+    RGBA_ASTC6X6_SRGB = 133,
+    RGBA_ASTC6X6_UNorm = 134,
+    RGBA_ASTC8X8_SRGB = 135,
+    RGBA_ASTC8X8_UNorm = 136,
+    RGBA_ASTC10X10_SRGB = 137,
+    RGBA_ASTC10X10_UNorm = 138,
+    RGBA_ASTC12X12_SRGB = 139,
+    RGBA_ASTC12X12_UNorm = 140,
+    YUV2 = 141,
+    DepthAuto = 142,
+    ShadowAuto = 143,
+    VideoAuto = 144,
+    RGBA_ASTC4X4_UFloat = 145,
+    RGBA_ASTC5X5_UFloat = 146,
+    RGBA_ASTC6X6_UFloat = 147,
+    RGBA_ASTC8X8_UFloat = 148,
+    RGBA_ASTC10X10_UFloat = 149,
+    RGBA_ASTC12X12_UFloat = 150,
+    D16_UNorm_S8_UInt = 151,
+};
+
+enum class UnityEngine_Experimental_Rendering_GraphicsFormatUsage : int32_t {
+    None = 0,
+    Sample = 1,
+    Linear = 2,
+    Sparse = 4,
+    Render = 16,
+    Blend = 32,
+    GetPixels = 64,
+    SetPixels = 128,
+    SetPixels32 = 256,
+    ReadPixels = 512,
+    LoadStore = 1024,
+    MSAA2x = 2048,
+    MSAA4x = 4096,
+    MSAA8x = 8192,
+    StencilSampling = 65536,
+};
+
+enum class UnityEngine_Experimental_Rendering_TextureCreationFlags : int32_t {
+    None = 0,
+    MipChain = 1,
+    DontInitializePixels = 4,
+    Crunch = 64,
+    DontUploadUponCreate = 1024,
+    IgnoreMipmapLimit = 2048,
+};
+
+enum class UnityEngine_Experimental_Animations_AnimationStreamSource : int32_t {
+    DefaultValues = 0,
+    PreviousInputs = 1,
+};
+
+enum class UnityEngine_TextCore_GlyphClassDefinitionType : int32_t {
+    Undefined = 0,
+    Base = 1,
+    Ligature = 2,
+    Mark = 3,
+    Component = 4,
+};
+
+enum class UnityEngine_TextCore_HorizontalAlignment : int32_t {
+    Left = 0,
+    Center = 1,
+    Right = 2,
+    Justified = 3,
+};
+
+enum class UnityEngine_TextCore_LanguageDirection : int32_t {
+    LTR = 0,
+    RTL = 1,
+};
+
+enum class UnityEngine_TextCore_OTL_FeatureTag : int32_t {
+    kern = 1801810542,
+    liga = 1818847073,
+    mark = 1835102827,
+    mkmk = 1835756907,
+};
+
+enum class UnityEngine_TextCore_TextOverflow : int32_t {
+    Clip = 0,
+    Ellipsis = 1,
+};
+
+enum class UnityEngine_TextCore_VerticalAlignment : int32_t {
+    Top = 0,
+    Middle = 1,
+    Bottom = 2,
+};
+
+enum class UnityEngine_TextCore_WhiteSpace : int32_t {
+    Normal = 0,
+    NoWrap = 1,
+    Pre = 2,
+    PreWrap = 3,
+};
+
+enum class UnityEngine_TextCore_Text_AtlasPopulationMode : int32_t {
+    Static = 0,
+    Dynamic = 1,
+    DynamicOS = 2,
+};
+
+enum class UnityEngine_TextCore_Text_ColorGradientMode : int32_t {
+    Single = 0,
+    HorizontalGradient = 1,
+    VerticalGradient = 2,
+    FourCornersGradient = 3,
+};
+
+enum class UnityEngine_TextCore_Text_FontStyles : int32_t {
+    Normal = 0,
+    Bold = 1,
+    Italic = 2,
+    Underline = 4,
+    LowerCase = 8,
+    UpperCase = 16,
+    SmallCaps = 32,
+    Strikethrough = 64,
+    Superscript = 128,
+    Subscript = 256,
+    Highlight = 512,
+};
+
+enum class UnityEngine_TextCore_Text_MarkupTag : int32_t {
+    BOLD = 66,
+    SLASH_BOLD = 1613,
+    ITALIC = 73,
+    SLASH_ITALIC = 1606,
+    UNDERLINE = 85,
+    SLASH_UNDERLINE = 1626,
+    STRIKETHROUGH = 83,
+    SLASH_STRIKETHROUGH = 1628,
+    MARK = 2699125,
+    SLASH_MARK = 57644506,
+    SUBSCRIPT = 92132,
+    SLASH_SUBSCRIPT = 1770219,
+    SUPERSCRIPT = 92150,
+    SLASH_SUPERSCRIPT = 1770233,
+    COLOR = 81999901,
+    SLASH_COLOR = 1909026194,
+    ALPHA = 75165780,
+    A = 65,
+    SLASH_A = 1614,
+    SIZE = 3061285,
+    SLASH_SIZE = 58429962,
+    SPRITE = -991527447,
+    NO_BREAK = 2856657,
+    SLASH_NO_BREAK = 57477502,
+    STYLE = 100252951,
+    SLASH_STYLE = 1927738392,
+    FONT = 2586451,
+    SLASH_FONT = 57747708,
+    SLASH_MATERIAL = -1100708252,
+    LINK = 2656128,
+    SLASH_LINK = 57686191,
+    FONT_WEIGHT = -1889896162,
+    SLASH_FONT_WEIGHT = -757976431,
+    NO_PARSE = -408011596,
+    SLASH_NO_PARSE = -294095813,
+    POSITION = 85420,
+    SLASH_POSITION = 1777699,
+    VERTICAL_OFFSET = 1952379995,
+    SLASH_VERTICAL_OFFSET = -11107948,
+    SPACE = 100083556,
+    SLASH_SPACE = 1927873067,
+    PAGE = 2808691,
+    SLASH_PAGE = 58683868,
+    ALIGN = 75138797,
+    SLASH_ALIGN = 1916026786,
+    WIDTH = 105793766,
+    SLASH_WIDTH = 1923459625,
+    GRADIENT = -1999759898,
+    SLASH_GRADIENT = -1854491959,
+    CHARACTER_SPACE = -1584382009,
+    SLASH_CHARACTER_SPACE = -1394426712,
+    MONOSPACE = -1340221943,
+    SLASH_MONOSPACE = -1638865562,
+    CLASS = 82115566,
+    INDENT = -1514123076,
+    SLASH_INDENT = -1496889389,
+    LINE_INDENT = -844305121,
+    SLASH_LINE_INDENT = 93886352,
+    MARGIN = -1355614050,
+    SLASH_MARGIN = -1649644303,
+    MARGIN_LEFT = -272933656,
+    MARGIN_RIGHT = -447416589,
+    LINE_HEIGHT = -799081892,
+    SLASH_LINE_HEIGHT = 200452819,
+    ACTION = -1827519330,
+    SLASH_ACTION = -1187217679,
+    SCALE = 100553336,
+    SLASH_SCALE = 1928413879,
+    ROTATE = -1000007783,
+    SLASH_ROTATE = -764695562,
+    TABLE = 226476955,
+    SLASH_TABLE = -979118220,
+    TH = 5862489,
+    SLASH_TH = 193346070,
+    TR = 5862467,
+    SLASH_TR = 193346060,
+    TD = 5862485,
+    SLASH_TD = 193346074,
+    LOWERCASE = -1506899689,
+    SLASH_LOWERCASE = -1451284584,
+    ALLCAPS = 218273952,
+    SLASH_ALLCAPS = -797437649,
+    UPPERCASE = -305409418,
+    SLASH_UPPERCASE = -582368199,
+    SMALLCAPS = -766062114,
+    SLASH_SMALLCAPS = 199921873,
+    LIGA = 2655971,
+    SLASH_LIGA = 57686604,
+    FRAC = 2598518,
+    SLASH_FRAC = 57774681,
+    NAME = 2875623,
+    INDEX = 84268030,
+    TINT = 2960519,
+    ANIM = 2283339,
+    MATERIAL = 825491659,
+    HREF = 2535353,
+    ANGLE = 75347905,
+    PADDING = -2144568463,
+    FAMILYNAME = 704251153,
+    STYLENAME = -1207081936,
+    DUOSPACE = 582810522,
+    RED = 91635,
+    GREEN = 87065851,
+    BLUE = 2457214,
+    YELLOW = -882444668,
+    ORANGE = -1108587920,
+    BLACK = 81074727,
+    WHITE = 105680263,
+    PURPLE = -1250222130,
+    GREY = 2638345,
+    LIGHTBLUE = 341063360,
+    TEAL = 2947772,
+    CYAN = 2504597,
+    DARKBLUE = -1960309918,
+    FUCHSIA = -1002715645,
+    SILVER = -960329321,
+    BROWN = 81017702,
+    MAROON = -1355621936,
+    OLIVE = 95492953,
+    NAVY = 2876352,
+    AQUA = 2284356,
+    MAGENTA = -1812576107,
+    TRANSPARENT = -1014785338,
+    LIME = 2656045,
+    BR = 2256,
+    CR = 2289,
+    ZWSP = 3288238,
+    ZWJ = 99623,
+    NBSP = 2869039,
+    SHY = 92674,
+    LEFT = 2660507,
+    RIGHT = 99937376,
+    CENTER = -1591113269,
+    JUSTIFIED = 817091359,
+    FLUSH = 85552164,
+    NONE = 2857034,
+    PLUS = 43,
+    MINUS = 45,
+    PX = 2568,
+    PLUS_PX = 49507,
+    MINUS_PX = 47461,
+    EM = 2216,
+    PLUS_EM = 49091,
+    MINUS_EM = 46789,
+    PCT = 85031,
+    PLUS_PCT = 1634348,
+    MINUS_PCT = 1567082,
+    PERCENTAGE = 37,
+    PLUS_PERCENTAGE = 1454,
+    MINUS_PERCENTAGE = 1512,
+    TRUE_ = 2932022,
+    FALSE_ = 85422813,
+    INVALID = 1585415185,
+    NOTDEF = 612146780,
+    NORMAL = -1183493901,
+    DEFAULT = -620974005,
+    REGULAR = 1291372090,
+};
+
+enum class UnityEngine_TextCore_Text_OTL_FeatureTag : int32_t {
+    kern = 1801810542,
+    liga = 1818847073,
+    mark = 1835102827,
+    mkmk = 1835756907,
+};
+
+enum class UnityEngine_TextCore_Text_TagUnitType : int32_t {
+    Pixels = 0,
+    FontUnits = 1,
+    Percentage = 2,
+};
+
+enum class UnityEngine_TextCore_Text_TagValueType : int32_t {
+    None = 0,
+    NumericalValue = 1,
+    StringValue = 2,
+    ColorValue = 4,
+};
+
+enum class UnityEngine_TextCore_Text_TextAlignment : int32_t {
+    TopLeft = 257,
+    TopCenter = 258,
+    TopRight = 260,
+    TopJustified = 264,
+    TopFlush = 272,
+    TopGeoAligned = 288,
+    MiddleLeft = 513,
+    MiddleCenter = 514,
+    MiddleRight = 516,
+    MiddleJustified = 520,
+    MiddleFlush = 528,
+    MiddleGeoAligned = 544,
+    BottomLeft = 1025,
+    BottomCenter = 1026,
+    BottomRight = 1028,
+    BottomJustified = 1032,
+    BottomFlush = 1040,
+    BottomGeoAligned = 1056,
+    BaselineLeft = 2049,
+    BaselineCenter = 2050,
+    BaselineRight = 2052,
+    BaselineJustified = 2056,
+    BaselineFlush = 2064,
+    BaselineGeoAligned = 2080,
+    MidlineLeft = 4097,
+    MidlineCenter = 4098,
+    MidlineRight = 4100,
+    MidlineJustified = 4104,
+    MidlineFlush = 4112,
+    MidlineGeoAligned = 4128,
+    CaplineLeft = 8193,
+    CaplineCenter = 8194,
+    CaplineRight = 8196,
+    CaplineJustified = 8200,
+    CaplineFlush = 8208,
+    CaplineGeoAligned = 8224,
+};
+
+enum class UnityEngine_TextCore_Text_TextElementType : int32_t {
+    Character = 1,
+    Sprite = 2,
+};
+
+enum class UnityEngine_TextCore_Text_TextFontWeight : int32_t {
+    Thin = 100,
+    ExtraLight = 200,
+    Light = 300,
+    Regular = 400,
+    Medium = 500,
+    SemiBold = 600,
+    Bold = 700,
+    Heavy = 800,
+    Black = 900,
+};
+
+enum class UnityEngine_TextCore_Text_TextOverflowMode : int32_t {
+    Overflow = 0,
+    Ellipsis = 1,
+    Masking = 2,
+    Truncate = 3,
+    ScrollRect = 4,
+    Linked = 6,
+};
+
+enum class UnityEngine_TextCore_Text_TextProcessingElementType : int32_t {
+    Undefined = 0,
+    TextCharacterElement = 1,
+    TextMarkupElement = 2,
+};
+
+enum class UnityEngine_TextCore_Text_TextWrappingMode : int32_t {
+    NoWrap = 0,
+    Normal = 1,
+    PreserveWhitespace = 2,
+    PreserveWhitespaceNoWrap = 3,
+};
+
+enum class UnityEngine_TextCore_LowLevel_FontEngineError : int32_t {
+    Success = 0,
+    Invalid_File_Path = 1,
+    Invalid_File_Format = 2,
+    Invalid_File_Structure = 3,
+    Invalid_File = 4,
+    Invalid_Table = 8,
+    Invalid_Glyph_Index = 16,
+    Invalid_Character_Code = 17,
+    Invalid_Pixel_Size = 23,
+    Invalid_Library = 33,
+    Invalid_Face = 35,
+    Invalid_Library_or_Face = 41,
+    Atlas_Generation_Cancelled = 100,
+    Invalid_SharedTextureData = 101,
+    OpenTypeLayoutLookup_Mismatch = 116,
+};
+
+enum class UnityEngine_TextCore_LowLevel_FontFeatureLookupFlags : int32_t {
+    None = 0,
+    IgnoreLigatures = 4,
+    IgnoreSpacingAdjustments = 256,
+};
+
+enum class UnityEngine_TextCore_LowLevel_GlyphLoadFlags : int32_t {
+    LOAD_DEFAULT = 0,
+    LOAD_NO_SCALE = 1,
+    LOAD_NO_HINTING = 2,
+    LOAD_RENDER = 4,
+    LOAD_NO_BITMAP = 8,
+    LOAD_FORCE_AUTOHINT = 32,
+    LOAD_MONOCHROME = 4096,
+    LOAD_NO_AUTOHINT = 32768,
+    LOAD_COLOR = 1048576,
+    LOAD_COMPUTE_METRICS = 2097152,
+    LOAD_BITMAP_METRICS_ONLY = 4194304,
+};
+
+enum class UnityEngine_TextCore_LowLevel_GlyphPackingMode : int32_t {
+    BestShortSideFit = 0,
+    BestLongSideFit = 1,
+    BestAreaFit = 2,
+    BottomLeftRule = 3,
+    ContactPointRule = 4,
+};
+
+enum class UnityEngine_TextCore_LowLevel_GlyphRasterModes : int32_t {
+    RASTER_MODE_8BIT = 1,
+    RASTER_MODE_MONO = 2,
+    RASTER_MODE_NO_HINTING = 4,
+    RASTER_MODE_HINTED = 8,
+    RASTER_MODE_BITMAP = 16,
+    RASTER_MODE_SDF = 32,
+    RASTER_MODE_SDFAA = 64,
+    RASTER_MODE_MSDF = 256,
+    RASTER_MODE_MSDFA = 512,
+    RASTER_MODE_1X = 4096,
+    RASTER_MODE_8X = 8192,
+    RASTER_MODE_16X = 16384,
+    RASTER_MODE_32X = 32768,
+    RASTER_MODE_COLOR = 65536,
+};
+
+enum class UnityEngine_TextCore_LowLevel_GlyphRenderMode : int32_t {
+    DEFAULT = 0,
+    SMOOTH_HINTED = 4121,
+    SMOOTH = 4117,
+    COLOR_HINTED = 69656,
+    COLOR = 69652,
+    RASTER_HINTED = 4122,
+    RASTER = 4118,
+    SDF = 4134,
+    SDF8 = 8230,
+    SDF16 = 16422,
+    SDF32 = 32806,
+    SDFAA_HINTED = 4169,
+    SDFAA = 4165,
+};
+
+enum class UnityEngine_EventSystems_EventHandle : int32_t {
+    Unused = 0,
+    Used = 1,
+};
+
+enum class UnityEngine_EventSystems_EventTriggerType : int32_t {
+    PointerEnter = 0,
+    PointerExit = 1,
+    PointerDown = 2,
+    PointerUp = 3,
+    PointerClick = 4,
+    Drag = 5,
+    Drop = 6,
+    Scroll = 7,
+    UpdateSelected = 8,
+    Select = 9,
+    Deselect = 10,
+    Move = 11,
+    InitializePotentialDrag = 12,
+    BeginDrag = 13,
+    EndDrag = 14,
+    Submit = 15,
+    Cancel = 16,
+};
+
+enum class UnityEngine_EventSystems_MoveDirection : int32_t {
+    Left = 0,
+    Up = 1,
+    Right = 2,
+    Down = 3,
+    None = 4,
+};
+
+enum class UnityEngine_Animations_Axis : int32_t {
+    None = 0,
+    X = 1,
+    Y = 2,
+    Z = 4,
+};
+
+enum class UnityEngine_Animations_CustomStreamPropertyType : int32_t {
+    Float = 5,
+    Bool = 6,
+    Int = 10,
+};
+
+enum class UnityEngine_Animations_JobMethodIndex : int32_t {
+    ProcessRootMotionMethodIndex = 0,
+    ProcessAnimationMethodIndex = 1,
+    MethodIndexCount = 2,
+};
+
+enum class UnityEngine_Animations_Rigging_PropertyType : int32_t {
+    Bool = 0,
+    Int = 1,
+    Float = 2,
+};
+
+enum class UnityEngine_Timeline_AppliedOffsetMode : int32_t {
+    NoRootTransform = 0,
+    TransformOffset = 1,
+    SceneOffset = 2,
+    TransformOffsetLegacy = 3,
+    SceneOffsetLegacy = 4,
+    SceneOffsetEditor = 5,
+    SceneOffsetLegacyEditor = 6,
+};
+
+enum class UnityEngine_Timeline_ClipCaps : int32_t {
+    None = 0,
+    Looping = 1,
+    Extrapolation = 2,
+    ClipIn = 4,
+    SpeedMultiplier = 8,
+    Blending = 16,
+    AutoScale = 40,
+    All = -1,
+};
+
+enum class UnityEngine_Timeline_MatchTargetFields : int32_t {
+    PositionX = 1,
+    PositionY = 2,
+    PositionZ = 4,
+    RotationX = 8,
+    RotationY = 16,
+    RotationZ = 32,
+};
+
+enum class UnityEngine_Timeline_NotificationFlags : int32_t {
+    TriggerInEditMode = 1,
+    Retroactive = 2,
+    TriggerOnce = 4,
+};
+
+enum class UnityEngine_Timeline_TrackBindingFlags : int32_t {
+    None = 0,
+    AllowCreateComponent = 1,
+    All = 1,
+};
+
+enum class UnityEngine_Timeline_TrackOffset : int32_t {
+    ApplyTransformOffsets = 0,
+    ApplySceneOffsets = 1,
+    Auto = 2,
+};
+
+enum class UnityEngine_Android_AndroidColorModeHdr : int32_t {
+    Undefined = 0,
+    No = 4,
+    Yes = 8,
+};
+
+enum class UnityEngine_Android_AndroidColorModeWideColorGamut : int32_t {
+    Undefined = 0,
+    No = 1,
+    Yes = 2,
+};
+
+enum class UnityEngine_Android_AndroidHardwareKeyboardHidden : int32_t {
+    Undefined = 0,
+    No = 1,
+    Yes = 2,
+};
+
+enum class UnityEngine_Android_AndroidKeyboard : int32_t {
+    Undefined = 0,
+    NoKeys = 1,
+    Qwerty = 2,
+    _12Key = 3,
+};
+
+enum class UnityEngine_Android_AndroidKeyboardHidden : int32_t {
+    Undefined = 0,
+    No = 1,
+    Yes = 2,
+};
+
+enum class UnityEngine_Android_AndroidNavigation : int32_t {
+    Undefined = 0,
+    NoNav = 1,
+    Dpad = 2,
+    TrackBall = 3,
+    Wheel = 4,
+};
+
+enum class UnityEngine_Android_AndroidNavigationHidden : int32_t {
+    Undefined = 0,
+    No = 1,
+    Yes = 2,
+};
+
+enum class UnityEngine_Android_AndroidOrientation : int32_t {
+    Undefined = 0,
+    Portrait = 1,
+    Landscape = 2,
+};
+
+enum class UnityEngine_Android_AndroidScreenLayoutDirection : int32_t {
+    LTR = 64,
+    RTL = 128,
+};
+
+enum class UnityEngine_Android_AndroidScreenLayoutLong : int32_t {
+    Undefined = 0,
+    No = 16,
+    Yes = 32,
+};
+
+enum class UnityEngine_Android_AndroidScreenLayoutRound : int32_t {
+    Undefined = 0,
+    No = 256,
+    Yes = 512,
+};
+
+enum class UnityEngine_Android_AndroidScreenLayoutSize : int32_t {
+    Undefined = 0,
+    Small = 1,
+    Normal = 2,
+    Large = 3,
+    XLarge = 4,
+};
+
+enum class UnityEngine_Android_AndroidTouchScreen : int32_t {
+    Undefined = 0,
+    NoTouch = 1,
+    Finger = 3,
+};
+
+enum class UnityEngine_Android_AndroidUIModeNight : int32_t {
+    Undefined = 0,
+    No = 16,
+    Yes = 32,
+};
+
+enum class UnityEngine_Android_AndroidUIModeType : int32_t {
+    Undefined = 0,
+    Normal = 1,
+    Desk = 2,
+    Car = 3,
+    Television = 4,
+    Appliance = 5,
+    Watch = 6,
+    VrHeadset = 7,
+};
+
+enum class UnityEngine_Polybrush_BrushMirror : int32_t {
+    None = 0,
+    X = 1,
+    Y = 2,
+    Z = 4,
+};
+
+enum class UnityEngine_Polybrush_ComponentIndex : int32_t {
+    R = 0,
+    X = 0,
+    G = 1,
+    Y = 1,
+    B = 2,
+    Z = 2,
+    A = 3,
+    W = 3,
+};
+
+enum class UnityEngine_Polybrush_ComponentIndexType : int32_t {
+    Vector = 0,
+    Color = 1,
+    Index = 2,
+};
+
+enum class UnityEngine_Polybrush_Culling : int32_t {
+    Back = 1,
+    Front = 2,
+    FrontBack = 4,
+};
+
+enum class UnityEngine_Polybrush_MeshChannel : int32_t {
+    Null = 0,
+    Position = 1,
+    Normal = 2,
+    Color = 4,
+    Tangent = 8,
+    UV0 = 16,
+    UV2 = 32,
+    UV3 = 64,
+    UV4 = 128,
+    All = 255,
+};
+
+enum class UnityEngine_Polybrush_MirrorCoordinateSpace : int32_t {
+    World = 0,
+    Camera = 1,
+};
+
+enum class UnityEngine_Polybrush_ModelSource : int32_t {
+    Imported = 0,
+    Asset = 1,
+    Scene = 2,
+    AdditionalVertexStreams = 3,
+    Error = 4,
+};
+
+enum class UnityEngine_Polybrush_PaintMode : int32_t {
+    Brush = 0,
+    Fill = 1,
+    Flood = 2,
+};
+
+enum class UnityEngine_Polybrush_PlacementDirection : int32_t {
+    SurfaceNormal = 0,
+    Up = 1,
+    Down = 2,
+    Left = 3,
+    Right = 4,
+    Forward = 5,
+    Backward = 6,
+};
+
+enum class UnityEngine_Polybrush_PolyDirection : int32_t {
+    BrushNormal = 0,
+    VertexNormal = 1,
+    Up = 2,
+    Right = 3,
+    Forward = 4,
+};
+
+enum class UnityEngine_Polybrush_SelectionRenderState : int32_t {
+    None = 0,
+    Wireframe = 1,
+    Outline = 2,
+};
+
+enum class UnityEngine_InputForUI_EventSource : int32_t {
+    Unspecified = 0,
+    Keyboard = 1,
+    Gamepad = 2,
+    Mouse = 3,
+    Pen = 4,
+    Touch = 5,
+};
+
+enum class UnityEngine_AI_NavMeshBuildSourceShape : int32_t {
+    Mesh = 0,
+    Terrain = 1,
+    Box = 2,
+    Sphere = 3,
+    Capsule = 4,
+    ModifierBox = 5,
+};
+
+enum class UnityEngine_AI_NavMeshCollectGeometry : int32_t {
+    RenderMeshes = 0,
+    PhysicsColliders = 1,
+};
+
+enum class UnityEngine_AI_NavMeshObstacleShape : int32_t {
+    Capsule = 0,
+    Box = 1,
+};
+
+enum class UnityEngine_AI_NavMeshPathStatus : int32_t {
+    PathComplete = 0,
+    PathPartial = 1,
+    PathInvalid = 2,
+};
+
+enum class UnityEngine_AI_ObstacleAvoidanceType : int32_t {
+    NoObstacleAvoidance = 0,
+    LowQualityObstacleAvoidance = 1,
+    MedQualityObstacleAvoidance = 2,
+    GoodQualityObstacleAvoidance = 3,
+    HighQualityObstacleAvoidance = 4,
+};
+
+enum class UnityEngine_Accessibility_AccessibilityNotification : int32_t {
+    None = 0,
+    Announcement = 1,
+    AnnouncementFinished = 2,
+    ScreenReaderStatusChanged = 3,
+    ScreenChanged = 4,
+    LayoutChanged = 5,
+    PageScrolled = 6,
+    ElementFocused = 7,
+    ElementUnfocused = 8,
+    FontScaleChanged = 9,
+    BoldTextStatusChanged = 10,
+    ClosedCaptioningStatusChanged = 11,
+};
+
+enum class UnityEngine_Accessibility_AccessibilityRole : int32_t {
+    None = 0,
+    Button = 1,
+    Image = 2,
+    StaticText = 4,
+    SearchField = 8,
+    KeyboardKey = 16,
+    Header = 32,
+    TabBar = 64,
+    Slider = 128,
+    Toggle = 256,
+};
+
+enum class UnityEngine_Accessibility_AccessibilityState : int32_t {
+    None = 0,
+    Disabled = 1,
+    Selected = 2,
+};
+
+enum class UnityEngine_TerrainUtils_TerrainMapStatusCode : int32_t {
+    OK = 0,
+    Overlapping = 1,
+    SizeMismatch = 4,
+    EdgeAlignmentMismatch = 8,
+};
+
+enum class UnityEngine_Tilemaps_TileAnimationFlags : int32_t {
+    None = 0,
+    LoopOnce = 1,
+    PauseAnimation = 2,
+    UpdatePhysics = 4,
+    UnscaledTime = 8,
+    SyncAnimation = 16,
+};
+
+enum class UnityEngine_Tilemaps_TileFlags : int32_t {
+    None = 0,
+    LockColor = 1,
+    LockTransform = 2,
+    InstantiateGameObjectRuntimeOnly = 4,
+    KeepGameObjectRuntimeOnly = 8,
+    LockAll = 3,
+};
+
+enum class UnityEngine_Video_Video3DLayout : int32_t {
+    No3D = 0,
+    SideBySide3D = 1,
+    OverUnder3D = 2,
+};
+
+enum class UnityEngine_Video_VideoAspectRatio : int32_t {
+    NoScaling = 0,
+    FitVertically = 1,
+    FitHorizontally = 2,
+    FitInside = 3,
+    FitOutside = 4,
+    Stretch = 5,
+};
+
+enum class UnityEngine_Video_VideoAudioOutputMode : int32_t {
+    None = 0,
+    AudioSource = 1,
+    Direct = 2,
+    APIOnly = 3,
+};
+
+enum class UnityEngine_Video_VideoRenderMode : int32_t {
+    CameraFarPlane = 0,
+    CameraNearPlane = 1,
+    RenderTexture = 2,
+    MaterialOverride = 3,
+    APIOnly = 4,
+};
+
+enum class UnityEngine_Video_VideoSource : int32_t {
+    VideoClip = 0,
+    Url = 1,
+};
+
+enum class UnityEngine_Video_VideoTimeReference : int32_t {
+    Freerun = 0,
+    InternalTime = 1,
+    ExternalTime = 2,
+};
+
+enum class UnityEngine_Video_VideoTimeSource : int32_t {
+    AudioDSPTimeSource = 0,
+    GameTimeSource = 1,
+};
+
+enum class UnityEngine_Video_VideoTimeUpdateMode : int32_t {
+    DSPTime = 0,
+    GameTime = 1,
+    UnscaledGameTime = 2,
+};
+
+enum class UnityEngine_SpatialTracking_PoseDataFlags : int32_t {
+    NoData = 0,
+    Position = 1,
+    Rotation = 2,
+};
+
+enum class UnityEngine_UnityConsent_ConsentStatus : int32_t {
+    Unspecified = 0,
+    Granted = 1,
+    Denied = 2,
+};
+
+enum class AzureCelestialBody_Type : int32_t {
+    Mercury = 0,
+    Venus = 1,
+    Mars = 2,
+    Jupiter = 3,
+    Saturn = 4,
+    Uranus = 5,
+    Neptune = 6,
+    Pluto = 7,
+};
+
+enum class Interop_BOOL : int32_t {
+    FALSE_ = 0,
+    TRUE_ = 1,
+};
+
+enum class Interop_BOOLEAN : int32_t {
+    FALSE_ = 0,
+    TRUE_ = 1,
+};
+
+enum class Interop_Kernel32_FILE_INFO_BY_HANDLE_CLASS : int32_t {
+    FileBasicInfo = 0,
+    FileStandardInfo = 1,
+    FileNameInfo = 2,
+    FileRenameInfo = 3,
+    FileDispositionInfo = 4,
+    FileAllocationInfo = 5,
+    FileEndOfFileInfo = 6,
+    FileStreamInfo = 7,
+    FileCompressionInfo = 8,
+    FileAttributeTagInfo = 9,
+    FileIdBothDirectoryInfo = 10,
+    FileIdBothDirectoryRestartInfo = 11,
+    FileIoPriorityHintInfo = 12,
+    FileRemoteProtocolInfo = 13,
+    FileFullDirectoryInfo = 14,
+    FileFullDirectoryRestartInfo = 15,
+};
+
+enum class Interop_Kernel32_FINDEX_INFO_LEVELS : int32_t {
+    FindExInfoStandard = 0,
+    FindExInfoBasic = 1,
+    FindExInfoMaxInfoLevel = 2,
+};
+
+enum class Interop_Kernel32_FINDEX_SEARCH_OPS : int32_t {
+    FindExSearchNameMatch = 0,
+    FindExSearchLimitToDirectories = 1,
+    FindExSearchLimitToDevices = 2,
+    FindExSearchMaxSearchOp = 3,
+};
+
+enum class Interop_Kernel32_GET_FILEEX_INFO_LEVELS : int32_t {
+    GetFileExInfoStandard = 0,
+    GetFileExMaxInfoLevel = 1,
+};
+
+enum class Interop_BCrypt_NTSTATUS : uint32_t {
+    STATUS_SUCCESS = 0,
+    STATUS_NOT_FOUND = 3221226021,
+    STATUS_INVALID_PARAMETER = 3221225485,
+    STATUS_NO_MEMORY = 3221225495,
+};
+
+enum class Interop_NtDll_CreateDisposition : int32_t {
+    FILE_SUPERSEDE = 0,
+    FILE_OPEN = 1,
+    FILE_CREATE = 2,
+    FILE_OPEN_IF = 3,
+    FILE_OVERWRITE = 4,
+    FILE_OVERWRITE_IF = 5,
+};
+
+enum class Interop_NtDll_CreateOptions : int32_t {
+    FILE_DIRECTORY_FILE = 1,
+    FILE_WRITE_THROUGH = 2,
+    FILE_SEQUENTIAL_ONLY = 4,
+    FILE_NO_INTERMEDIATE_BUFFERING = 8,
+    FILE_SYNCHRONOUS_IO_ALERT = 16,
+    FILE_SYNCHRONOUS_IO_NONALERT = 32,
+    FILE_NON_DIRECTORY_FILE = 64,
+    FILE_CREATE_TREE_CONNECTION = 128,
+    FILE_COMPLETE_IF_OPLOCKED = 256,
+    FILE_NO_EA_KNOWLEDGE = 512,
+    FILE_RANDOM_ACCESS = 2048,
+    FILE_DELETE_ON_CLOSE = 4096,
+    FILE_OPEN_BY_FILE_ID = 8192,
+    FILE_OPEN_FOR_BACKUP_INTENT = 16384,
+    FILE_NO_COMPRESSION = 32768,
+    FILE_OPEN_REQUIRING_OPLOCK = 65536,
+    FILE_DISALLOW_EXCLUSIVE = 131072,
+    FILE_SESSION_AWARE = 262144,
+    FILE_RESERVE_OPFILTER = 1048576,
+    FILE_OPEN_REPARSE_POINT = 2097152,
+    FILE_OPEN_NO_RECALL = 4194304,
+};
+
+enum class Interop_NtDll_DesiredAccess : uint32_t {
+    FILE_READ_DATA = 1,
+    FILE_LIST_DIRECTORY = 1,
+    FILE_WRITE_DATA = 2,
+    FILE_ADD_FILE = 2,
+    FILE_APPEND_DATA = 4,
+    FILE_ADD_SUBDIRECTORY = 4,
+    FILE_CREATE_PIPE_INSTANCE = 4,
+    FILE_READ_EA = 8,
+    FILE_WRITE_EA = 16,
+    FILE_EXECUTE = 32,
+    FILE_TRAVERSE = 32,
+    FILE_DELETE_CHILD = 64,
+    FILE_READ_ATTRIBUTES = 128,
+    FILE_WRITE_ATTRIBUTES = 256,
+    FILE_ALL_ACCESS = 983551,
+    DELETE_ = 65536,
+    READ_CONTROL = 131072,
+    WRITE_DAC = 262144,
+    WRITE_OWNER = 524288,
+    SYNCHRONIZE = 1048576,
+    STANDARD_RIGHTS_READ = 131072,
+    STANDARD_RIGHTS_WRITE = 131072,
+    STANDARD_RIGHTS_EXECUTE = 131072,
+    FILE_GENERIC_READ = 2147483648,
+    FILE_GENERIC_WRITE = 1073741824,
+    FILE_GENERIC_EXECUTE = 536870912,
+};
+
+enum class Interop_NtDll_FILE_INFORMATION_CLASS : int32_t {
+    FileDirectoryInformation = 1,
+    FileFullDirectoryInformation = 2,
+    FileBothDirectoryInformation = 3,
+    FileBasicInformation = 4,
+    FileStandardInformation = 5,
+    FileInternalInformation = 6,
+    FileEaInformation = 7,
+    FileAccessInformation = 8,
+    FileNameInformation = 9,
+    FileRenameInformation = 10,
+    FileLinkInformation = 11,
+    FileNamesInformation = 12,
+    FileDispositionInformation = 13,
+    FilePositionInformation = 14,
+    FileFullEaInformation = 15,
+    FileModeInformation = 16,
+    FileAlignmentInformation = 17,
+    FileAllInformation = 18,
+    FileAllocationInformation = 19,
+    FileEndOfFileInformation = 20,
+    FileAlternateNameInformation = 21,
+    FileStreamInformation = 22,
+    FilePipeInformation = 23,
+    FilePipeLocalInformation = 24,
+    FilePipeRemoteInformation = 25,
+    FileMailslotQueryInformation = 26,
+    FileMailslotSetInformation = 27,
+    FileCompressionInformation = 28,
+    FileObjectIdInformation = 29,
+    FileCompletionInformation = 30,
+    FileMoveClusterInformation = 31,
+    FileQuotaInformation = 32,
+    FileReparsePointInformation = 33,
+    FileNetworkOpenInformation = 34,
+    FileAttributeTagInformation = 35,
+    FileTrackingInformation = 36,
+    FileIdBothDirectoryInformation = 37,
+    FileIdFullDirectoryInformation = 38,
+    FileValidDataLengthInformation = 39,
+    FileShortNameInformation = 40,
+    FileIoCompletionNotificationInformation = 41,
+    FileIoStatusBlockRangeInformation = 42,
+    FileIoPriorityHintInformation = 43,
+    FileSfioReserveInformation = 44,
+    FileSfioVolumeInformation = 45,
+    FileHardLinkInformation = 46,
+    FileProcessIdsUsingFileInformation = 47,
+    FileNormalizedNameInformation = 48,
+    FileNetworkPhysicalNameInformation = 49,
+    FileIdGlobalTxDirectoryInformation = 50,
+    FileIsRemoteDeviceInformation = 51,
+    FileUnusedInformation = 52,
+    FileNumaNodeInformation = 53,
+    FileStandardLinkInformation = 54,
+    FileRemoteProtocolInformation = 55,
+    FileRenameInformationBypassAccessCheck = 56,
+    FileLinkInformationBypassAccessCheck = 57,
+    FileVolumeNameInformation = 58,
+    FileIdInformation = 59,
+    FileIdExtdDirectoryInformation = 60,
+    FileReplaceCompletionInformation = 61,
+    FileHardLinkFullIdInformation = 62,
+    FileIdExtdBothDirectoryInformation = 63,
+    FileDispositionInformationEx = 64,
+    FileRenameInformationEx = 65,
+    FileRenameInformationExBypassAccessCheck = 66,
+    FileDesiredStorageClassInformation = 67,
+    FileStatInformation = 68,
+};
+
+enum class Interop_NtDll_ObjectAttributes : int32_t {
+    OBJ_INHERIT = 2,
+    OBJ_PERMANENT = 16,
+    OBJ_EXCLUSIVE = 32,
+    OBJ_CASE_INSENSITIVE = 64,
+    OBJ_OPENIF = 128,
+    OBJ_OPENLINK = 256,
+};
+
+enum class Mono_CertificateImportFlags : int32_t {
+    None = 0,
+    DisableNativeBackend = 1,
+    DisableAutomaticFallback = 2,
+};
+
+enum class Mono_Security_UriPartial : int32_t {
+    Scheme = 0,
+    Authority = 1,
+    Path = 2,
+};
+
+enum class Mono_Security_X509_X509ChainStatusFlags : int32_t {
+    InvalidBasicConstraints = 1024,
+    NoError = 0,
+    NotSignatureValid = 8,
+    NotTimeNested = 2,
+    NotTimeValid = 1,
+    PartialChain = 65536,
+    UntrustedRoot = 32,
+};
+
+enum class Mono_Security_Protocol_Ntlm_NtlmAuthLevel : int32_t {
+    LM_and_NTLM = 0,
+    LM_and_NTLM_and_try_NTLMv2_Session = 1,
+    NTLM_only = 2,
+    NTLMv2_only = 3,
+};
+
+enum class Mono_Security_Protocol_Ntlm_NtlmFlags : int32_t {
+    NegotiateUnicode = 1,
+    NegotiateOem = 2,
+    RequestTarget = 4,
+    NegotiateNtlm = 512,
+    NegotiateDomainSupplied = 4096,
+    NegotiateWorkstationSupplied = 8192,
+    NegotiateAlwaysSign = 32768,
+    NegotiateNtlm2Key = 524288,
+    Negotiate128 = 536870912,
+    Negotiate56 = -2147483648,
+};
+
+enum class Mono_Security_Interface_AlertDescription : int32_t {
+    CloseNotify = 0,
+    UnexpectedMessage = 10,
+    BadRecordMAC = 20,
+    DecryptionFailed_RESERVED = 21,
+    RecordOverflow = 22,
+    DecompressionFailure = 30,
+    HandshakeFailure = 40,
+    NoCertificate_RESERVED = 41,
+    BadCertificate = 42,
+    UnsupportedCertificate = 43,
+    CertificateRevoked = 44,
+    CertificateExpired = 45,
+    CertificateUnknown = 46,
+    IlegalParameter = 47,
+    UnknownCA = 48,
+    AccessDenied = 49,
+    DecodeError = 50,
+    DecryptError = 51,
+    ExportRestriction = 60,
+    ProtocolVersion = 70,
+    InsuficientSecurity = 71,
+    InternalError = 80,
+    UserCancelled = 90,
+    NoRenegotiation = 100,
+    UnsupportedExtension = 110,
+};
+
+enum class Mono_Security_Interface_AlertLevel : int32_t {
+    Warning = 1,
+    Fatal = 2,
+};
+
+enum class Mono_Security_Interface_CipherSuiteCode : int32_t {
+    TLS_NULL_WITH_NULL_NULL = 0,
+    TLS_RSA_WITH_NULL_MD5 = 1,
+    TLS_RSA_WITH_NULL_SHA = 2,
+    TLS_RSA_EXPORT_WITH_RC4_40_MD5 = 3,
+    TLS_RSA_WITH_RC4_128_MD5 = 4,
+    TLS_RSA_WITH_RC4_128_SHA = 5,
+    TLS_RSA_EXPORT_WITH_RC2_CBC_40_MD5 = 6,
+    TLS_RSA_WITH_IDEA_CBC_SHA = 7,
+    TLS_RSA_EXPORT_WITH_DES40_CBC_SHA = 8,
+    TLS_RSA_WITH_DES_CBC_SHA = 9,
+    TLS_RSA_WITH_3DES_EDE_CBC_SHA = 10,
+    TLS_DH_DSS_EXPORT_WITH_DES40_CBC_SHA = 11,
+    TLS_DH_DSS_WITH_DES_CBC_SHA = 12,
+    TLS_DH_DSS_WITH_3DES_EDE_CBC_SHA = 13,
+    TLS_DH_RSA_EXPORT_WITH_DES40_CBC_SHA = 14,
+    TLS_DH_RSA_WITH_DES_CBC_SHA = 15,
+    TLS_DH_RSA_WITH_3DES_EDE_CBC_SHA = 16,
+    TLS_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA = 17,
+    TLS_DHE_DSS_WITH_DES_CBC_SHA = 18,
+    TLS_DHE_DSS_WITH_3DES_EDE_CBC_SHA = 19,
+    TLS_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA = 20,
+    TLS_DHE_RSA_WITH_DES_CBC_SHA = 21,
+    TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA = 22,
+    TLS_DH_anon_EXPORT_WITH_RC4_40_MD5 = 23,
+    TLS_DH_anon_WITH_RC4_128_MD5 = 24,
+    TLS_DH_anon_EXPORT_WITH_DES40_CBC_SHA = 25,
+    TLS_DH_anon_WITH_DES_CBC_SHA = 26,
+    TLS_DH_anon_WITH_3DES_EDE_CBC_SHA = 27,
+    TLS_RSA_WITH_AES_128_CBC_SHA = 47,
+    TLS_DH_DSS_WITH_AES_128_CBC_SHA = 48,
+    TLS_DH_RSA_WITH_AES_128_CBC_SHA = 49,
+    TLS_DHE_DSS_WITH_AES_128_CBC_SHA = 50,
+    TLS_DHE_RSA_WITH_AES_128_CBC_SHA = 51,
+    TLS_DH_anon_WITH_AES_128_CBC_SHA = 52,
+    TLS_RSA_WITH_AES_256_CBC_SHA = 53,
+    TLS_DH_DSS_WITH_AES_256_CBC_SHA = 54,
+    TLS_DH_RSA_WITH_AES_256_CBC_SHA = 55,
+    TLS_DHE_DSS_WITH_AES_256_CBC_SHA = 56,
+    TLS_DHE_RSA_WITH_AES_256_CBC_SHA = 57,
+    TLS_DH_anon_WITH_AES_256_CBC_SHA = 58,
+    TLS_RSA_WITH_CAMELLIA_128_CBC_SHA = 65,
+    TLS_DH_DSS_WITH_CAMELLIA_128_CBC_SHA = 66,
+    TLS_DH_RSA_WITH_CAMELLIA_128_CBC_SHA = 67,
+    TLS_DHE_DSS_WITH_CAMELLIA_128_CBC_SHA = 68,
+    TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA = 69,
+    TLS_DH_anon_WITH_CAMELLIA_128_CBC_SHA = 70,
+    TLS_RSA_WITH_CAMELLIA_256_CBC_SHA = 132,
+    TLS_DH_DSS_WITH_CAMELLIA_256_CBC_SHA = 133,
+    TLS_DH_RSA_WITH_CAMELLIA_256_CBC_SHA = 134,
+    TLS_DHE_DSS_WITH_CAMELLIA_256_CBC_SHA = 135,
+    TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA = 136,
+    TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA = 137,
+    TLS_RSA_WITH_CAMELLIA_128_CBC_SHA256 = 186,
+    TLS_DH_DSS_WITH_CAMELLIA_128_CBC_SHA256 = 187,
+    TLS_DH_RSA_WITH_CAMELLIA_128_CBC_SHA256 = 188,
+    TLS_DHE_DSS_WITH_CAMELLIA_128_CBC_SHA256 = 189,
+    TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA256 = 190,
+    TLS_DH_anon_WITH_CAMELLIA_128_CBC_SHA256 = 191,
+    TLS_RSA_WITH_CAMELLIA_256_CBC_SHA256 = 192,
+    TLS_DH_DSS_WITH_CAMELLIA_256_CBC_SHA256 = 193,
+    TLS_DH_RSA_WITH_CAMELLIA_256_CBC_SHA256 = 194,
+    TLS_DHE_DSS_WITH_CAMELLIA_256_CBC_SHA256 = 195,
+    TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA256 = 196,
+    TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA256 = 197,
+    TLS_RSA_WITH_SEED_CBC_SHA = 150,
+    TLS_DH_DSS_WITH_SEED_CBC_SHA = 151,
+    TLS_DH_RSA_WITH_SEED_CBC_SHA = 152,
+    TLS_DHE_DSS_WITH_SEED_CBC_SHA = 153,
+    TLS_DHE_RSA_WITH_SEED_CBC_SHA = 154,
+    TLS_DH_anon_WITH_SEED_CBC_SHA = 155,
+    TLS_PSK_WITH_RC4_128_SHA = 138,
+    TLS_PSK_WITH_3DES_EDE_CBC_SHA = 139,
+    TLS_PSK_WITH_AES_128_CBC_SHA = 140,
+    TLS_PSK_WITH_AES_256_CBC_SHA = 141,
+    TLS_DHE_PSK_WITH_RC4_128_SHA = 142,
+    TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA = 143,
+    TLS_DHE_PSK_WITH_AES_128_CBC_SHA = 144,
+    TLS_DHE_PSK_WITH_AES_256_CBC_SHA = 145,
+    TLS_RSA_PSK_WITH_RC4_128_SHA = 146,
+    TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA = 147,
+    TLS_RSA_PSK_WITH_AES_128_CBC_SHA = 148,
+    TLS_RSA_PSK_WITH_AES_256_CBC_SHA = 149,
+    TLS_ECDH_ECDSA_WITH_NULL_SHA = 49153,
+    TLS_ECDH_ECDSA_WITH_RC4_128_SHA = 49154,
+    TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA = 49155,
+    TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA = 49156,
+    TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA = 49157,
+    TLS_ECDHE_ECDSA_WITH_NULL_SHA = 49158,
+    TLS_ECDHE_ECDSA_WITH_RC4_128_SHA = 49159,
+    TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA = 49160,
+    TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA = 49161,
+    TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA = 49162,
+    TLS_ECDH_RSA_WITH_NULL_SHA = 49163,
+    TLS_ECDH_RSA_WITH_RC4_128_SHA = 49164,
+    TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA = 49165,
+    TLS_ECDH_RSA_WITH_AES_128_CBC_SHA = 49166,
+    TLS_ECDH_RSA_WITH_AES_256_CBC_SHA = 49167,
+    TLS_ECDHE_RSA_WITH_NULL_SHA = 49168,
+    TLS_ECDHE_RSA_WITH_RC4_128_SHA = 49169,
+    TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA = 49170,
+    TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA = 49171,
+    TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA = 49172,
+    TLS_ECDH_anon_WITH_NULL_SHA = 49173,
+    TLS_ECDH_anon_WITH_RC4_128_SHA = 49174,
+    TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA = 49175,
+    TLS_ECDH_anon_WITH_AES_128_CBC_SHA = 49176,
+    TLS_ECDH_anon_WITH_AES_256_CBC_SHA = 49177,
+    TLS_PSK_WITH_NULL_SHA = 44,
+    TLS_DHE_PSK_WITH_NULL_SHA = 45,
+    TLS_RSA_PSK_WITH_NULL_SHA = 46,
+    TLS_SRP_SHA_WITH_3DES_EDE_CBC_SHA = 49178,
+    TLS_SRP_SHA_RSA_WITH_3DES_EDE_CBC_SHA = 49179,
+    TLS_SRP_SHA_DSS_WITH_3DES_EDE_CBC_SHA = 49180,
+    TLS_SRP_SHA_WITH_AES_128_CBC_SHA = 49181,
+    TLS_SRP_SHA_RSA_WITH_AES_128_CBC_SHA = 49182,
+    TLS_SRP_SHA_DSS_WITH_AES_128_CBC_SHA = 49183,
+    TLS_SRP_SHA_WITH_AES_256_CBC_SHA = 49184,
+    TLS_SRP_SHA_RSA_WITH_AES_256_CBC_SHA = 49185,
+    TLS_SRP_SHA_DSS_WITH_AES_256_CBC_SHA = 49186,
+    TLS_RSA_WITH_NULL_SHA256 = 59,
+    TLS_RSA_WITH_AES_128_CBC_SHA256 = 60,
+    TLS_RSA_WITH_AES_256_CBC_SHA256 = 61,
+    TLS_DH_DSS_WITH_AES_128_CBC_SHA256 = 62,
+    TLS_DH_RSA_WITH_AES_128_CBC_SHA256 = 63,
+    TLS_DHE_DSS_WITH_AES_128_CBC_SHA256 = 64,
+    TLS_DHE_RSA_WITH_AES_128_CBC_SHA256 = 103,
+    TLS_DH_DSS_WITH_AES_256_CBC_SHA256 = 104,
+    TLS_DH_RSA_WITH_AES_256_CBC_SHA256 = 105,
+    TLS_DHE_DSS_WITH_AES_256_CBC_SHA256 = 106,
+    TLS_DHE_RSA_WITH_AES_256_CBC_SHA256 = 107,
+    TLS_DH_anon_WITH_AES_128_CBC_SHA256 = 108,
+    TLS_DH_anon_WITH_AES_256_CBC_SHA256 = 109,
+    TLS_RSA_WITH_AES_128_GCM_SHA256 = 156,
+    TLS_RSA_WITH_AES_256_GCM_SHA384 = 157,
+    TLS_DHE_RSA_WITH_AES_128_GCM_SHA256 = 158,
+    TLS_DHE_RSA_WITH_AES_256_GCM_SHA384 = 159,
+    TLS_DH_RSA_WITH_AES_128_GCM_SHA256 = 160,
+    TLS_DH_RSA_WITH_AES_256_GCM_SHA384 = 161,
+    TLS_DHE_DSS_WITH_AES_128_GCM_SHA256 = 162,
+    TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 = 163,
+    TLS_DH_DSS_WITH_AES_128_GCM_SHA256 = 164,
+    TLS_DH_DSS_WITH_AES_256_GCM_SHA384 = 165,
+    TLS_DH_anon_WITH_AES_128_GCM_SHA256 = 166,
+    TLS_DH_anon_WITH_AES_256_GCM_SHA384 = 167,
+    TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256 = 49187,
+    TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384 = 49188,
+    TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256 = 49189,
+    TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384 = 49190,
+    TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256 = 49191,
+    TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384 = 49192,
+    TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256 = 49193,
+    TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384 = 49194,
+    TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 = 49195,
+    TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 = 49196,
+    TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256 = 49197,
+    TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384 = 49198,
+    TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 = 49199,
+    TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 = 49200,
+    TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256 = 49201,
+    TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384 = 49202,
+    TLS_PSK_WITH_AES_128_GCM_SHA256 = 168,
+    TLS_PSK_WITH_AES_256_GCM_SHA384 = 169,
+    TLS_DHE_PSK_WITH_AES_128_GCM_SHA256 = 170,
+    TLS_DHE_PSK_WITH_AES_256_GCM_SHA384 = 171,
+    TLS_RSA_PSK_WITH_AES_128_GCM_SHA256 = 172,
+    TLS_RSA_PSK_WITH_AES_256_GCM_SHA384 = 173,
+    TLS_PSK_WITH_AES_128_CBC_SHA256 = 174,
+    TLS_PSK_WITH_AES_256_CBC_SHA384 = 175,
+    TLS_PSK_WITH_NULL_SHA256 = 176,
+    TLS_PSK_WITH_NULL_SHA384 = 177,
+    TLS_DHE_PSK_WITH_AES_128_CBC_SHA256 = 178,
+    TLS_DHE_PSK_WITH_AES_256_CBC_SHA384 = 179,
+    TLS_DHE_PSK_WITH_NULL_SHA256 = 180,
+    TLS_DHE_PSK_WITH_NULL_SHA384 = 181,
+    TLS_RSA_PSK_WITH_AES_128_CBC_SHA256 = 182,
+    TLS_RSA_PSK_WITH_AES_256_CBC_SHA384 = 183,
+    TLS_RSA_PSK_WITH_NULL_SHA256 = 184,
+    TLS_RSA_PSK_WITH_NULL_SHA384 = 185,
+    TLS_ECDHE_PSK_WITH_RC4_128_SHA = 49203,
+    TLS_ECDHE_PSK_WITH_3DES_EDE_CBC_SHA = 49204,
+    TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA = 49205,
+    TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA = 49206,
+    TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA256 = 49207,
+    TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA384 = 49208,
+    TLS_ECDHE_PSK_WITH_NULL_SHA = 49209,
+    TLS_ECDHE_PSK_WITH_NULL_SHA256 = 49210,
+    TLS_ECDHE_PSK_WITH_NULL_SHA384 = 49211,
+    TLS_EMPTY_RENEGOTIATION_INFO_SCSV = 255,
+    TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_CBC_SHA256 = 49266,
+    TLS_ECDHE_ECDSA_WITH_CAMELLIA_256_CBC_SHA384 = 49267,
+    TLS_ECDH_ECDSA_WITH_CAMELLIA_128_CBC_SHA256 = 49268,
+    TLS_ECDH_ECDSA_WITH_CAMELLIA_256_CBC_SHA384 = 49269,
+    TLS_ECDHE_RSA_WITH_CAMELLIA_128_CBC_SHA256 = 49270,
+    TLS_ECDHE_RSA_WITH_CAMELLIA_256_CBC_SHA384 = 49271,
+    TLS_ECDH_RSA_WITH_CAMELLIA_128_CBC_SHA256 = 49272,
+    TLS_ECDH_RSA_WITH_CAMELLIA_256_CBC_SHA384 = 49273,
+    TLS_RSA_WITH_CAMELLIA_128_GCM_SHA256 = 49274,
+    TLS_RSA_WITH_CAMELLIA_256_GCM_SHA384 = 49275,
+    TLS_DHE_RSA_WITH_CAMELLIA_128_GCM_SHA256 = 49276,
+    TLS_DHE_RSA_WITH_CAMELLIA_256_GCM_SHA384 = 49277,
+    TLS_DH_RSA_WITH_CAMELLIA_128_GCM_SHA256 = 49278,
+    TLS_DH_RSA_WITH_CAMELLIA_256_GCM_SHA384 = 49279,
+    TLS_DHE_DSS_WITH_CAMELLIA_128_GCM_SHA256 = 49280,
+    TLS_DHE_DSS_WITH_CAMELLIA_256_GCM_SHA384 = 49281,
+    TLS_DH_DSS_WITH_CAMELLIA_128_GCM_SHA256 = 49282,
+    TLS_DH_DSS_WITH_CAMELLIA_256_GCM_SHA384 = 49283,
+    TLS_DH_anon_WITH_CAMELLIA_128_GCM_SHA256 = 49284,
+    TLS_DH_anon_WITH_CAMELLIA_256_GCM_SHA384 = 49285,
+    TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_GCM_SHA256 = 49286,
+    TLS_ECDHE_ECDSA_WITH_CAMELLIA_256_GCM_SHA384 = 49287,
+    TLS_ECDH_ECDSA_WITH_CAMELLIA_128_GCM_SHA256 = 49288,
+    TLS_ECDH_ECDSA_WITH_CAMELLIA_256_GCM_SHA384 = 49289,
+    TLS_ECDHE_RSA_WITH_CAMELLIA_128_GCM_SHA256 = 49290,
+    TLS_ECDHE_RSA_WITH_CAMELLIA_256_GCM_SHA384 = 49291,
+    TLS_ECDH_RSA_WITH_CAMELLIA_128_GCM_SHA256 = 49292,
+    TLS_ECDH_RSA_WITH_CAMELLIA_256_GCM_SHA384 = 49293,
+    TLS_PSK_WITH_CAMELLIA_128_GCM_SHA256 = 49294,
+    TLS_PSK_WITH_CAMELLIA_256_GCM_SHA384 = 49295,
+    TLS_DHE_PSK_WITH_CAMELLIA_128_GCM_SHA256 = 49296,
+    TLS_DHE_PSK_WITH_CAMELLIA_256_GCM_SHA384 = 49297,
+    TLS_RSA_PSK_WITH_CAMELLIA_128_GCM_SHA256 = 49298,
+    TLS_RSA_PSK_WITH_CAMELLIA_256_GCM_SHA384 = 49299,
+    TLS_PSK_WITH_CAMELLIA_128_CBC_SHA256 = 49300,
+    TLS_PSK_WITH_CAMELLIA_256_CBC_SHA384 = 49301,
+    TLS_DHE_PSK_WITH_CAMELLIA_128_CBC_SHA256 = 49302,
+    TLS_DHE_PSK_WITH_CAMELLIA_256_CBC_SHA384 = 49303,
+    TLS_RSA_PSK_WITH_CAMELLIA_128_CBC_SHA256 = 49304,
+    TLS_RSA_PSK_WITH_CAMELLIA_256_CBC_SHA384 = 49305,
+    TLS_ECDHE_PSK_WITH_CAMELLIA_128_CBC_SHA256 = 49306,
+    TLS_ECDHE_PSK_WITH_CAMELLIA_256_CBC_SHA384 = 49307,
+    TLS_RSA_WITH_AES_128_CCM = 49308,
+    TLS_RSA_WITH_AES_256_CCM = 49309,
+    TLS_DHE_RSA_WITH_AES_128_CCM = 49310,
+    TLS_DHE_RSA_WITH_AES_256_CCM = 49311,
+    TLS_RSA_WITH_AES_128_CCM_8 = 49312,
+    TLS_RSA_WITH_AES_256_CCM_8 = 49313,
+    TLS_DHE_RSA_WITH_AES_128_CCM_8 = 49314,
+    TLS_DHE_RSA_WITH_AES_256_CCM_8 = 49315,
+    TLS_PSK_WITH_AES_128_CCM = 49316,
+    TLS_PSK_WITH_AES_256_CCM = 49317,
+    TLS_DHE_PSK_WITH_AES_128_CCM = 49318,
+    TLS_DHE_PSK_WITH_AES_256_CCM = 49319,
+    TLS_PSK_WITH_AES_128_CCM_8 = 49320,
+    TLS_PSK_WITH_AES_256_CCM_8 = 49321,
+    TLS_PSK_DHE_WITH_AES_128_CCM_8 = 49322,
+    TLS_PSK_DHE_WITH_AES_256_CCM_8 = 49323,
+    TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 = 52243,
+    TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 = 52244,
+    TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256 = 52245,
+    TLS_RSA_WITH_ESTREAM_SALSA20_SHA1 = 58384,
+    TLS_RSA_WITH_SALSA20_SHA1 = 58385,
+    TLS_ECDHE_RSA_WITH_ESTREAM_SALSA20_SHA1 = 58386,
+    TLS_ECDHE_RSA_WITH_SALSA20_SHA1 = 58387,
+    TLS_ECDHE_ECDSA_WITH_ESTREAM_SALSA20_SHA1 = 58388,
+    TLS_ECDHE_ECDSA_WITH_SALSA20_SHA1 = 58389,
+    TLS_PSK_WITH_ESTREAM_SALSA20_SHA1 = 58390,
+    TLS_PSK_WITH_SALSA20_SHA1 = 58391,
+    TLS_ECDHE_PSK_WITH_ESTREAM_SALSA20_SHA1 = 58392,
+    TLS_ECDHE_PSK_WITH_SALSA20_SHA1 = 58393,
+    TLS_RSA_PSK_WITH_ESTREAM_SALSA20_SHA1 = 58394,
+    TLS_RSA_PSK_WITH_SALSA20_SHA1 = 58395,
+    TLS_DHE_PSK_WITH_ESTREAM_SALSA20_SHA1 = 58396,
+    TLS_DHE_PSK_WITH_SALSA20_SHA1 = 58397,
+    TLS_DHE_RSA_WITH_ESTREAM_SALSA20_SHA1 = 58398,
+    TLS_DHE_RSA_WITH_SALSA20_SHA1 = 58399,
+    TLS_FALLBACK_SCSV = 22016,
+};
+
+enum class Mono_Security_Interface_MonoSslPolicyErrors : int32_t {
+    None = 0,
+    RemoteCertificateNotAvailable = 1,
+    RemoteCertificateNameMismatch = 2,
+    RemoteCertificateChainErrors = 4,
+};
+
+enum class Mono_Security_Interface_TlsProtocolCode : int32_t {
+    Tls10 = 769,
+    Tls11 = 770,
+    Tls12 = 771,
+};
+
+enum class Mono_Security_Interface_TlsProtocols : int32_t {
+    Zero = 0,
+    Tls10Client = 128,
+    Tls10Server = 64,
+    Tls10 = 192,
+    Tls11Client = 512,
+    Tls11Server = 256,
+    Tls11 = 768,
+    Tls12Client = 2048,
+    Tls12Server = 1024,
+    Tls12 = 3072,
+    ClientMask = 2688,
+    ServerMask = 1344,
+};
+
+enum class Mono_Math_Prime_ConfidenceFactor : int32_t {
+    ExtraLow = 0,
+    Low = 1,
+    Medium = 2,
+    High = 3,
+    ExtraHigh = 4,
+    Provable = 5,
+};
+
+enum class Mono_Net_Security_AsyncOperationStatus : int32_t {
+    Initialize = 0,
+    Continue = 1,
+    ReadDone = 2,
+    Complete = 3,
+};
+
+enum class Mono_Btls_MonoBtlsSslError : int32_t {
+    None = 0,
+    Ssl = 1,
+    WantRead = 2,
+    WantWrite = 3,
+    WantX509Lookup = 4,
+    Syscall = 5,
+    ZeroReturn = 6,
+    WantConnect = 7,
+    WantAccept = 8,
+    WantChannelIdLookup = 9,
+    PendingSession = 11,
+    PendingCertificate = 12,
+    WantPrivateKeyOperation = 13,
+};
+
+enum class Mono_Btls_MonoBtlsSslRenegotiateMode : int32_t {
+    NEVER = 0,
+    ONCE = 1,
+    FREELY = 2,
+    IGNORE = 3,
+};
+
+enum class Mono_Btls_MonoBtlsX509Error : int32_t {
+    OK = 0,
+    UNABLE_TO_GET_ISSUER_CERT = 2,
+    UNABLE_TO_GET_CRL = 3,
+    UNABLE_TO_DECRYPT_CERT_SIGNATURE = 4,
+    UNABLE_TO_DECRYPT_CRL_SIGNATURE = 5,
+    UNABLE_TO_DECODE_ISSUER_PUBLIC_KEY = 6,
+    CERT_SIGNATURE_FAILURE = 7,
+    CRL_SIGNATURE_FAILURE = 8,
+    CERT_NOT_YET_VALID = 9,
+    CERT_HAS_EXPIRED = 10,
+    CRL_NOT_YET_VALID = 11,
+    CRL_HAS_EXPIRED = 12,
+    ERROR_IN_CERT_NOT_BEFORE_FIELD = 13,
+    ERROR_IN_CERT_NOT_AFTER_FIELD = 14,
+    ERROR_IN_CRL_LAST_UPDATE_FIELD = 15,
+    ERROR_IN_CRL_NEXT_UPDATE_FIELD = 16,
+    OUT_OF_MEM = 17,
+    DEPTH_ZERO_SELF_SIGNED_CERT = 18,
+    SELF_SIGNED_CERT_IN_CHAIN = 19,
+    UNABLE_TO_GET_ISSUER_CERT_LOCALLY = 20,
+    UNABLE_TO_VERIFY_LEAF_SIGNATURE = 21,
+    CERT_CHAIN_TOO_LONG = 22,
+    CERT_REVOKED = 23,
+    INVALID_CA = 24,
+    PATH_LENGTH_EXCEEDED = 25,
+    INVALID_PURPOSE = 26,
+    CERT_UNTRUSTED = 27,
+    CERT_REJECTED = 28,
+    SUBJECT_ISSUER_MISMATCH = 29,
+    AKID_SKID_MISMATCH = 30,
+    AKID_ISSUER_SERIAL_MISMATCH = 31,
+    KEYUSAGE_NO_CERTSIGN = 32,
+    UNABLE_TO_GET_CRL_ISSUER = 33,
+    UNHANDLED_CRITICAL_EXTENSION = 34,
+    KEYUSAGE_NO_CRL_SIGN = 35,
+    UNHANDLED_CRITICAL_CRL_EXTENSION = 36,
+    INVALID_NON_CA = 37,
+    PROXY_PATH_LENGTH_EXCEEDED = 38,
+    KEYUSAGE_NO_DIGITAL_SIGNATURE = 39,
+    PROXY_CERTIFICATES_NOT_ALLOWED = 40,
+    INVALID_EXTENSION = 41,
+    INVALID_POLICY_EXTENSION = 42,
+    NO_EXPLICIT_POLICY = 43,
+    DIFFERENT_CRL_SCOPE = 44,
+    UNSUPPORTED_EXTENSION_FEATURE = 45,
+    UNNESTED_RESOURCE = 46,
+    PERMITTED_VIOLATION = 47,
+    EXCLUDED_VIOLATION = 48,
+    SUBTREE_MINMAX = 49,
+    UNSUPPORTED_CONSTRAINT_TYPE = 51,
+    UNSUPPORTED_CONSTRAINT_SYNTAX = 52,
+    UNSUPPORTED_NAME_SYNTAX = 53,
+    CRL_PATH_VALIDATION_ERROR = 54,
+    SUITE_B_INVALID_VERSION = 56,
+    SUITE_B_INVALID_ALGORITHM = 57,
+    SUITE_B_INVALID_CURVE = 58,
+    SUITE_B_INVALID_SIGNATURE_ALGORITHM = 59,
+    SUITE_B_LOS_NOT_ALLOWED = 60,
+    SUITE_B_CANNOT_SIGN_P_384_WITH_P_256 = 61,
+    HOSTNAME_MISMATCH = 62,
+    EMAIL_MISMATCH = 63,
+    IP_ADDRESS_MISMATCH = 64,
+    APPLICATION_VERIFICATION = 50,
+};
+
+enum class Mono_Btls_MonoBtlsX509FileType : int32_t {
+    PEM = 1,
+    ASN1 = 2,
+    DEFAULT = 3,
+};
+
+enum class Mono_Btls_MonoBtlsX509Format : int32_t {
+    DER = 1,
+    PEM = 2,
+};
+
+enum class Mono_Btls_MonoBtlsX509LookupType : int32_t {
+    UNKNOWN = 0,
+    FILE = 1,
+    HASH_DIR = 2,
+    MONO = 3,
+};
+
+enum class Mono_Btls_MonoBtlsX509NameEntryType : int32_t {
+    Unknown = 0,
+    CountryName = 1,
+    OrganizationName = 2,
+    OrganizationalUnitName = 3,
+    CommonName = 4,
+    LocalityName = 5,
+    StateOrProvinceName = 6,
+    StreetAddress = 7,
+    SerialNumber = 8,
+    DomainComponent = 9,
+    UserId = 10,
+    Email = 11,
+    DnQualifier = 12,
+    Title = 13,
+    Surname = 14,
+    GivenName = 15,
+    Initial = 16,
+};
+
+enum class Mono_Btls_MonoBtlsX509StoreType : int32_t {
+    Custom = 0,
+    MachineTrustedRoots = 1,
+    MachineIntermediateCA = 2,
+    MachineUntrusted = 3,
+    UserTrustedRoots = 4,
+    UserIntermediateCA = 5,
+    UserUntrusted = 6,
+};
+
+enum class Mono_Btls_MonoBtlsX509TrustKind : int32_t {
+    DEFAULT = 0,
+    TRUST_CLIENT = 1,
+    TRUST_SERVER = 2,
+    TRUST_ALL = 4,
+    REJECT_CLIENT = 32,
+    REJECT_SERVER = 64,
+    REJECT_ALL = 128,
+};
+
+enum class Mono_Data_Sqlite_FunctionType : int32_t {
+    Scalar = 0,
+    Aggregate = 1,
+    Collation = 2,
+};
+
+enum class Mono_Data_Sqlite_SQLiteDateFormats : int32_t {
+    Ticks = 0,
+    ISO8601 = 1,
+    JulianDay = 2,
+    UnixEpoch = 3,
+};
+
+enum class Mono_Data_Sqlite_SQLiteErrorCode : int32_t {
+    Ok = 0,
+    Error = 1,
+    Internal = 2,
+    Perm = 3,
+    Abort = 4,
+    Busy = 5,
+    Locked = 6,
+    NoMem = 7,
+    ReadOnly = 8,
+    Interrupt = 9,
+    IOErr = 10,
+    Corrupt = 11,
+    NotFound = 12,
+    Full = 13,
+    CantOpen = 14,
+    Protocol = 15,
+    Empty = 16,
+    Schema = 17,
+    TooBig = 18,
+    Constraint = 19,
+    Mismatch = 20,
+    Misuse = 21,
+    NOLFS = 22,
+    Auth = 23,
+    Format = 24,
+    Range = 25,
+    NotADatabase = 26,
+    Row = 100,
+    Done = 101,
+};
+
+enum class Mono_Data_Sqlite_SQLiteOpenFlagsEnum : int32_t {
+    None = 0,
+    ReadOnly = 1,
+    ReadWrite = 2,
+    Create = 4,
+    Default = 6,
+    FileProtectionComplete = 1048576,
+    FileProtectionCompleteUnlessOpen = 2097152,
+    FileProtectionCompleteUntilFirstUserAuthentication = 3145728,
+    FileProtectionNone = 4194304,
+};
+
+enum class Mono_Data_Sqlite_TypeAffinity : int32_t {
+    Uninitialized = 0,
+    Int64 = 1,
+    Double = 2,
+    Text = 3,
+    Blob = 4,
+    Null = 5,
+    DateTime = 10,
+    None = 11,
+};
+
+enum class SimpleCollator_ExtenderType : int32_t {
+    None = 0,
+    Simple = 1,
+    Voiced = 2,
+    Conditional = 3,
+    Buggy = 4,
+};
+
+enum class Uri_Check : int32_t {
+    None = 0,
+    EscapedCanonical = 1,
+    DisplayCanonical = 2,
+    DotSlashAttn = 4,
+    DotSlashEscaped = 128,
+    BackslashInPath = 16,
+    ReservedFound = 32,
+    NotIriCanonical = 64,
+    FoundNonAscii = 8,
+};
+
+enum class Uri_Flags : int64_t {
+    Zero = 0,
+    SchemeNotCanonical = 1,
+    UserNotCanonical = 2,
+    HostNotCanonical = 4,
+    PortNotCanonical = 8,
+    PathNotCanonical = 16,
+    QueryNotCanonical = 32,
+    FragmentNotCanonical = 64,
+    CannotDisplayCanonical = 127,
+    E_UserNotCanonical = 128,
+    E_HostNotCanonical = 256,
+    E_PortNotCanonical = 512,
+    E_PathNotCanonical = 1024,
+    E_QueryNotCanonical = 2048,
+    E_FragmentNotCanonical = 4096,
+    E_CannotDisplayCanonical = 8064,
+    ShouldBeCompressed = 8192,
+    FirstSlashAbsent = 16384,
+    BackslashInPath = 32768,
+    IndexMask = 65535,
+    HostTypeMask = 458752,
+    HostNotParsed = 0,
+    IPv6HostType = 65536,
+    IPv4HostType = 131072,
+    DnsHostType = 196608,
+    UncHostType = 262144,
+    BasicHostType = 327680,
+    UnusedHostType = 393216,
+    UnknownHostType = 458752,
+    UserEscaped = 524288,
+    AuthorityFound = 1048576,
+    HasUserInfo = 2097152,
+    LoopbackHost = 4194304,
+    NotDefaultPort = 8388608,
+    UserDrivenParsing = 16777216,
+    CanonicalDnsHost = 33554432,
+    ErrorOrParsingRecursion = 67108864,
+    DosPath = 134217728,
+    UncPath = 268435456,
+    ImplicitFile = 536870912,
+    MinimalUriInfoSet = 1073741824,
+    AllUriInfoSet = 2147483648,
+    IdnHost = 4294967296,
+    HasUnicode = 8589934592,
+    HostUnicodeNormalized = 17179869184,
+    RestUnicodeNormalized = 34359738368,
+    UnicodeHost = 68719476736,
+    IntranetUri = 137438953472,
+    UseOrigUncdStrOffset = 274877906944,
+    UserIriCanonical = 549755813888,
+    PathIriCanonical = 1099511627776,
+    QueryIriCanonical = 2199023255552,
+    FragmentIriCanonical = 4398046511104,
+    IriCanonical = 8246337208320,
+    CompressedSlashes = 17592186044416,
+};
+
+enum class BigInteger_GetBytesMode : int32_t {
+    AllocateArray = 0,
+    Count = 1,
+    Span = 2,
+};
+
+enum class BigInteger_Sign : int32_t {
+    Negative = -1,
+    Zero = 0,
+    Positive = 1,
+};
+
+enum class RegistryKey_StateFlags : int32_t {
+    Dirty = 1,
+    SystemKey = 2,
+    WriteAccess = 4,
+    PerfData = 8,
+};
+
+enum class Internal_Runtime_Augments_AsyncStatus : int32_t {
+    Started = 0,
+    Completed = 1,
+    Canceled = 2,
+    Error = 3,
+};
+
+enum class Internal_Cryptography_Pal_GeneralNameType : int32_t {
+    OtherName = 0,
+    Rfc822Name = 1,
+    Email = 1,
+    DnsName = 2,
+    X400Address = 3,
+    DirectoryName = 4,
+    EdiPartyName = 5,
+    UniformResourceIdentifier = 6,
+    IPAddress = 7,
+    RegisteredId = 8,
+};
+
+enum class string_TrimType : int32_t {
+    Head = 0,
+    Tail = 1,
+    Both = 2,
+};
+
+enum class TimeZoneInfo_TimeZoneInfoResult : int32_t {
+    Success = 0,
+    TimeZoneNotFoundException = 1,
+    InvalidTimeZoneException = 2,
+    SecurityException = 3,
+};
+
+enum class DateTimeParse_DS : int32_t {
+    BEGIN = 0,
+    N = 1,
+    NN = 2,
+    D_Nd = 3,
+    D_NN = 4,
+    D_NNd = 5,
+    D_M = 6,
+    D_MN = 7,
+    D_NM = 8,
+    D_MNd = 9,
+    D_NDS = 10,
+    D_Y = 11,
+    D_YN = 12,
+    D_YNd = 13,
+    D_YM = 14,
+    D_YMd = 15,
+    D_S = 16,
+    T_S = 17,
+    T_Nt = 18,
+    T_NNt = 19,
+    ERROR_ = 20,
+    DX_NN = 21,
+    DX_NNN = 22,
+    DX_MN = 23,
+    DX_NM = 24,
+    DX_MNN = 25,
+    DX_DS = 26,
+    DX_DSN = 27,
+    DX_NDS = 28,
+    DX_NNDS = 29,
+    DX_YNN = 30,
+    DX_YMN = 31,
+    DX_YN = 32,
+    DX_YM = 33,
+    TX_N = 34,
+    TX_NN = 35,
+    TX_NNN = 36,
+    TX_TS = 37,
+    DX_NNY = 38,
+};
+
+enum class DateTimeParse_DTT : int32_t {
+    End = 0,
+    NumEnd = 1,
+    NumAmpm = 2,
+    NumSpace = 3,
+    NumDatesep = 4,
+    NumTimesep = 5,
+    MonthEnd = 6,
+    MonthSpace = 7,
+    MonthDatesep = 8,
+    NumDatesuff = 9,
+    NumTimesuff = 10,
+    DayOfWeek = 11,
+    YearSpace = 12,
+    YearDateSep = 13,
+    YearEnd = 14,
+    TimeZone = 15,
+    Era = 16,
+    NumUTCTimeMark = 17,
+    Unk = 18,
+    NumLocalTimeMark = 19,
+    Max = 20,
+};
+
+enum class DateTimeParse_TM : int32_t {
+    NotSet = -1,
+    AM = 0,
+    PM = 1,
+};
+
+enum class Guid_GuidParseThrowStyle : int32_t {
+    None = 0,
+    All = 1,
+    AllButOverflow = 2,
+};
+
+enum class Guid_GuidStyles : int32_t {
+    None = 0,
+    AllowParenthesis = 1,
+    AllowBraces = 2,
+    AllowDashes = 4,
+    AllowHexPrefix = 8,
+    RequireParenthesis = 16,
+    RequireBraces = 32,
+    RequireDashes = 64,
+    RequireHexPrefix = 128,
+    HexFormat = 160,
+    NumberFormat = 0,
+    DigitFormat = 64,
+    BraceFormat = 96,
+    ParenthesisFormat = 80,
+    Any = 15,
+};
+
+enum class Guid_ParseFailureKind : int32_t {
+    None = 0,
+    ArgumentNull = 1,
+    Format = 2,
+    FormatWithParameter = 3,
+    NativeException = 4,
+    FormatWithInnerException = 5,
+};
+
+enum class AppContext_SwitchValueState : int32_t {
+    HasFalseValue = 1,
+    HasTrueValue = 2,
+    HasLookedForOverride = 4,
+    UnknownValue = 8,
+};
+
+enum class DefaultBinder_Primitives : int32_t {
+    Boolean = 8,
+    Char = 16,
+    SByte = 32,
+    Byte = 64,
+    Int16 = 128,
+    UInt16 = 256,
+    Int32 = 512,
+    UInt32 = 1024,
+    Int64 = 2048,
+    UInt64 = 4096,
+    Single = 8192,
+    Double = 16384,
+    Decimal = 32768,
+    DateTime = 65536,
+    String = 262144,
+};
+
+enum class Enum_ParseFailureKind : int32_t {
+    None = 0,
+    Argument = 1,
+    ArgumentNull = 2,
+    ArgumentWithParameter = 3,
+    UnhandledException = 4,
+};
+
+enum class Exception_ExceptionMessageKind : int32_t {
+    ThreadAbort = 1,
+    ThreadInterrupted = 2,
+    OutOfMemory = 3,
+};
+
+enum class RuntimeType_MemberListType : int32_t {
+    All = 0,
+    CaseSensitive = 1,
+    CaseInsensitive = 2,
+    HandleToInfo = 3,
+};
+
+enum class Environment_SpecialFolder : int32_t {
+    MyDocuments = 5,
+    Desktop = 0,
+    MyComputer = 17,
+    Programs = 2,
+    Personal = 5,
+    Favorites = 6,
+    Startup = 7,
+    Recent = 8,
+    SendTo = 9,
+    StartMenu = 11,
+    MyMusic = 13,
+    DesktopDirectory = 16,
+    Templates = 21,
+    ApplicationData = 26,
+    LocalApplicationData = 28,
+    InternetCache = 32,
+    Cookies = 33,
+    History = 34,
+    CommonApplicationData = 35,
+    System = 37,
+    ProgramFiles = 38,
+    MyPictures = 39,
+    CommonProgramFiles = 43,
+    MyVideos = 14,
+    NetworkShortcuts = 19,
+    Fonts = 20,
+    CommonStartMenu = 22,
+    CommonPrograms = 23,
+    CommonStartup = 24,
+    CommonDesktopDirectory = 25,
+    PrinterShortcuts = 27,
+    Windows = 36,
+    UserProfile = 40,
+    SystemX86 = 41,
+    ProgramFilesX86 = 42,
+    CommonProgramFilesX86 = 44,
+    CommonTemplates = 45,
+    CommonDocuments = 46,
+    CommonAdminTools = 47,
+    AdminTools = 48,
+    CommonMusic = 53,
+    CommonPictures = 54,
+    CommonVideos = 55,
+    Resources = 56,
+    LocalizedResources = 57,
+    CommonOemLinks = 58,
+    CDBurning = 59,
+};
+
+enum class Environment_SpecialFolderOption : int32_t {
+    None = 0,
+    DoNotVerify = 16384,
+    Create = 32768,
+};
+
+enum class TypeSpec_DisplayNameFormat : int32_t {
+    Default = 0,
+    WANT_ASSEMBLY = 1,
+    NO_MODIFIERS = 2,
+};
+
+enum class Decimal_DecCalc_RoundingMode : int32_t {
+    ToEven = 0,
+    AwayFromZero = 1,
+    Truncate = 2,
+    Floor = 3,
+    Ceiling = 4,
+};
+
+enum class ExecutionContext_CaptureOptions : int32_t {
+    None = 0,
+    IgnoreSyncCtx = 1,
+    OptimizeDefaultCase = 2,
+};
+
+enum class ExecutionContext_Flags : int32_t {
+    None = 0,
+    IsNewCapture = 1,
+    IsFlowSuppressed = 2,
+    IsPreAllocatedDefault = 4,
+};
+
+enum class ParallelEtwProvider_ForkJoinOperationType : int32_t {
+    ParallelInvoke = 1,
+    ParallelFor = 2,
+    ParallelForEach = 3,
+};
+
+enum class Tokenizer_TokenSource : int32_t {
+    UnicodeByteArray = 0,
+    UTF8ByteArray = 1,
+    ASCIIByteArray = 2,
+    CharArray = 3,
+    String = 4,
+    NestedStrings = 5,
+    Other = 6,
+};
+
+enum class DateTimeFormatInfoScanner_FoundDatePattern : int32_t {
+    None = 0,
+    FoundYearPatternFlag = 1,
+    FoundMonthPatternFlag = 2,
+    FoundDayPatternFlag = 4,
+    FoundYMDPatternFlag = 7,
+};
+
+enum class HebrewNumber_HS : int32_t {
+    _err = -1,
+    Start = 0,
+    S400 = 1,
+    S400_400 = 2,
+    S400_X00 = 3,
+    S400_X0 = 4,
+    X00_DQ = 5,
+    S400_X00_X0 = 6,
+    X0_DQ = 7,
+    X = 8,
+    X0 = 9,
+    X00 = 10,
+    S400_DQ = 11,
+    S400_400_DQ = 12,
+    S400_400_100 = 13,
+    S9 = 14,
+    X00_S9 = 15,
+    S9_DQ = 16,
+    END = 100,
+};
+
+enum class HebrewNumber_HebrewToken : int32_t {
+    Invalid = -1,
+    Digit400 = 0,
+    Digit200_300 = 1,
+    Digit100 = 2,
+    Digit10 = 3,
+    Digit1 = 4,
+    Digit6_7 = 5,
+    Digit7 = 6,
+    Digit9 = 7,
+    SingleQuote = 8,
+    DoubleQuote = 9,
+};
+
+enum class TimeSpanFormat_Pattern : int32_t {
+    None = 0,
+    Minimum = 1,
+    Full = 2,
+};
+
+enum class TimeSpanParse_ParseFailureKind : int32_t {
+    None = 0,
+    ArgumentNull = 1,
+    Format = 2,
+    FormatWithParameter = 3,
+    Overflow = 4,
+};
+
+enum class TimeSpanParse_TTT : int32_t {
+    None = 0,
+    End = 1,
+    Num = 2,
+    Sep = 3,
+    NumOverflow = 4,
+};
+
+enum class TimeSpanParse_TimeSpanStandardStyles : int32_t {
+    None = 0,
+    Invariant = 1,
+    Localized = 2,
+    RequireFull = 4,
+    Any = 3,
+};
+
+enum class DebuggableAttribute_DebuggingModes : int32_t {
+    None = 0,
+    Default = 1,
+    DisableOptimizations = 256,
+    IgnoreSymbolStoreSequencePoints = 2,
+    EnableEditAndContinue = 4,
+};
+
+enum class StackTrace_TraceFormat : int32_t {
+    Normal = 0,
+    TrailingNewLine = 1,
+    NoResourceLookup = 2,
+};
+
+enum class ArrayPoolEventSource_BufferAllocatedReason : int32_t {
+    Pooled = 0,
+    OverMaximumSize = 1,
+    PoolExhausted = 2,
+};
+
+enum class Unity_XR_CoreUtils_CachedSearchType : int32_t {
+    Children = 1,
+    Self = 2,
+    Parents = 4,
+};
+
+enum class Unity_Jobs_LowLevel_Unsafe_ScheduleMode : int32_t {
+    Run = 0,
+    Batched = 1,
+    Parallel = 1,
+    Single = 2,
+};
+
+enum class Unity_Profiling_ProfilerCategoryColor : int32_t {
+    Render = 0,
+    Scripts = 1,
+    BurstJobs = 2,
+    Other = 3,
+    Physics = 4,
+    Animation = 5,
+    Audio = 6,
+    AudioJob = 7,
+    AudioUpdateJob = 8,
+    Lighting = 9,
+    GC = 10,
+    VSync = 11,
+    Memory = 12,
+    Internal = 13,
+    UI = 14,
+    Build = 15,
+    Input = 16,
+};
+
+enum class Unity_Profiling_ProfilerCounterOptions : int32_t {
+    None = 0,
+    FlushOnEndOfFrame = 2,
+    ResetToZeroOnFlush = 4,
+};
+
+enum class Unity_Profiling_ProfilerMarkerDataUnit : int32_t {
+    Undefined = 0,
+    TimeNanoseconds = 1,
+    Bytes = 2,
+    Count = 3,
+    Percent = 4,
+    FrequencyHz = 5,
+};
+
+enum class Unity_Profiling_ProfilerRecorderOptions : int32_t {
+    None = 0,
+    StartImmediately = 1,
+    KeepAliveDuringDomainReload = 2,
+    CollectOnlyOnCurrentThread = 4,
+    WrapAroundWhenCapacityReached = 8,
+    SumAllSamplesInFrame = 16,
+    GpuRecorder = 64,
+    Default = 24,
+};
+
+enum class Unity_Profiling_LowLevel_MarkerFlags : int32_t {
+    Default = 0,
+    Script = 2,
+    ScriptInvoke = 32,
+    ScriptDeepProfiler = 64,
+    AvailabilityEditor = 4,
+    AvailabilityNonDevelopment = 8,
+    Warning = 16,
+    Counter = 128,
+    SampleGPU = 256,
+};
+
+enum class Unity_Profiling_LowLevel_ProfilerMarkerDataType : int32_t {
+    InstanceId = 1,
+    Int32 = 2,
+    UInt32 = 3,
+    Int64 = 4,
+    UInt64 = 5,
+    Float = 6,
+    Double = 7,
+    String16 = 9,
+    Blob8 = 11,
+    GfxResourceId = 12,
+};
+
+enum class Unity_IO_LowLevel_Unsafe_AssetLoadingSubsystem : int32_t {
+    Other = 0,
+    Texture = 1,
+    VirtualTexture = 2,
+    Mesh = 3,
+    Audio = 4,
+    Scripts = 5,
+    EntitiesScene = 6,
+    EntitiesStreamBinaryReader = 7,
+    FileInfo = 8,
+    ContentLoading = 9,
+};
+
+enum class Unity_IO_LowLevel_Unsafe_FileReadType : int32_t {
+    Sync = 0,
+    Async = 1,
+};
+
+enum class Unity_IO_LowLevel_Unsafe_FileState : int32_t {
+    Absent = 0,
+    Exists = 1,
+};
+
+enum class Unity_IO_LowLevel_Unsafe_Priority : int32_t {
+    PriorityLow = 0,
+    PriorityHigh = 1,
+};
+
+enum class Unity_IO_LowLevel_Unsafe_ProcessingState : int32_t {
+    Unknown = 0,
+    InQueue = 1,
+    Reading = 2,
+    Completed = 3,
+    Failed = 4,
+    Canceled = 5,
+};
+
+enum class Unity_IO_LowLevel_Unsafe_ReadStatus : int32_t {
+    Complete = 0,
+    InProgress = 1,
+    Failed = 2,
+    Truncated = 4,
+    Canceled = 5,
+};
+
+enum class Unity_IO_Archive_ArchiveStatus : int32_t {
+    InProgress = 0,
+    Complete = 1,
+    Failed = 2,
+};
+
+enum class Unity_Collections_Allocator : int32_t {
+    Invalid = 0,
+    None = 1,
+    Temp = 2,
+    TempJob = 3,
+    Persistent = 4,
+    AudioKernel = 5,
+    Domain = 6,
+    FirstUserIndex = 64,
+};
+
+enum class Unity_Collections_ConversionError : int32_t {
+    None = 0,
+    Overflow = 1,
+    Encoding = 2,
+    CodePoint = 3,
+};
+
+enum class Unity_Collections_LeakCategory : int32_t {
+    Invalid = 0,
+    Malloc = 1,
+    TempJob = 2,
+    Persistent = 3,
+    LightProbesQuery = 4,
+    NativeTest = 5,
+    MeshDataArray = 6,
+    TransformAccessArray = 7,
+    NavMeshQuery = 8,
+};
+
+enum class Unity_Collections_NativeArrayOptions : int32_t {
+    UninitializedMemory = 0,
+    ClearMemory = 1,
+};
+
+enum class Unity_Burst_FloatMode : int32_t {
+    Default = 0,
+    Strict = 1,
+    Deterministic = 2,
+    Fast = 3,
+};
+
+enum class Unity_Burst_FloatPrecision : int32_t {
+    Standard = 0,
+    High = 1,
+    Medium = 2,
+    Low = 3,
+};
+
+enum class Unity_Burst_OptimizeFor : int32_t {
+    Default = 0,
+    Performance = 1,
+    Size = 2,
+    FastCompilation = 3,
+    Balanced = 4,
+};
+
+enum class Unity_XGamingRuntime_HCTraceLevel : int32_t {
+    Off = 0,
+    Error = 1,
+    Warning = 2,
+    Important = 3,
+    Information = 4,
+    Verbose = 5,
+};
+
+enum class Unity_XGamingRuntime_HCWebSocketCloseStatus : int32_t {
+    Normal = 1000,
+    GoingAway = 1001,
+    ProtocolError = 1002,
+    Unsupported = 1003,
+    EmptyStatus = 1005,
+    AbnormalClose = 1006,
+    InconsistentDatatype = 1007,
+    PolicyViolation = 1008,
+    TooLarge = 1009,
+    NegotiateError = 1010,
+    ServerTerminate = 1011,
+    HandshakeError = 1015,
+    UnknownError = 4000,
+    ErrorWinhttpTimeout = 12002,
+};
+
+enum class Unity_XGamingRuntime_XAppCaptureMetadataPriority : int32_t {
+    Informational = 0,
+    Important = 1,
+};
+
+enum class Unity_XGamingRuntime_XAppCaptureScreenshotFormatFlag : int32_t {
+    SDR = 1,
+    HDR = 2,
+};
+
+enum class Unity_XGamingRuntime_XAppCaptureVideoColorFormat : int32_t {
+    SDR = 0,
+    HDR = 1,
+};
+
+enum class Unity_XGamingRuntime_XAppCaptureVideoEncoding : int32_t {
+    H264 = 0,
+    HEVC = 1,
+};
+
+enum class Unity_XGamingRuntime_XAsyncOp : int32_t {
+    Begin = 0,
+    DoWork = 1,
+    GetResult = 2,
+    Cancel = 3,
+    Cleanup = 4,
+};
+
+enum class Unity_XGamingRuntime_XClosedCaptionFontEdgeAttribute : int32_t {
+    Default = 0,
+    NoEdgeAttribute = 1,
+    RaisedEdges = 2,
+    DepressedEdges = 3,
+    UniformedEdges = 4,
+    DropShadowedEdges = 5,
+};
+
+enum class Unity_XGamingRuntime_XClosedCaptionFontStyle : int32_t {
+    Default = 0,
+    MonospacedWithSerifs = 1,
+    ProportionalWithSerifs = 2,
+    MonospacedWithoutSerifs = 3,
+    ProportionalWithoutSerifs = 4,
+    Casual = 5,
+    Cursive = 6,
+    SmallCapitals = 7,
+};
+
+enum class Unity_XGamingRuntime_XDisplayHdrModePreference : int32_t {
+    PreferHdr = 0,
+    PreferRefreshRate = 1,
+};
+
+enum class Unity_XGamingRuntime_XDisplayHdrModeResult : int32_t {
+    Unknown = 0,
+    Enabled = 1,
+    Disabled = 2,
+};
+
+enum class Unity_XGamingRuntime_XErrorOptions : int32_t {
+    None = 0,
+    OutputDebugStringOnError = 1,
+    DebugBreakOnError = 2,
+    FailFastOnError = 4,
+};
+
+enum class Unity_XGamingRuntime_XGameRuntimeFeature : int32_t {
+    XAccessibility = 0,
+    XAppCapture = 1,
+    XAsync = 2,
+    XAsyncProvider = 3,
+    XDisplay = 4,
+    XGame = 5,
+    XGameInvite = 6,
+    XGameSave = 7,
+    XGameUI = 8,
+    XLauncher = 9,
+    XNetworking = 10,
+    XPackage = 11,
+    XPersistentLocalStorage = 12,
+    XSpeechSynthesizer = 13,
+    XStore = 14,
+    XSystem = 15,
+    XTaskQueue = 16,
+    XThread = 17,
+    XUser = 18,
+    XError = 19,
+    XGameEvent = 20,
+    XGameStreaming = 21,
+};
+
+enum class Unity_XGamingRuntime_XGameRuntimeGameConfigSource : int32_t {
+    Default = 0,
+    Inline = 1,
+    File = 2,
+};
+
+enum class Unity_XGamingRuntime_XGameStreamingClientProperty : int32_t {
+    None = 0,
+    StreamPhysicalDimensions = 1,
+    TouchInputEnabled = 2,
+    TouchBundleVersion = 4,
+    IPAddress = 5,
+    SessionId = 6,
+    DisplayDetails = 7,
+};
+
+enum class Unity_XGamingRuntime_XGameStreamingConnectionState : int32_t {
+    Disconnected = 0,
+    Connected = 1,
+};
+
+enum class Unity_XGamingRuntime_XGameStreamingGamepadPhysicality : int64_t {
+    None = 0,
+    DPadUpPhysical = 1,
+    DPadDownPhysical = 2,
+    DPadLeftPhysical = 4,
+    DPadRightPhysical = 8,
+    MenuPhysical = 16,
+    ViewPhysical = 32,
+    LeftThumbstickPhysical = 64,
+    RightThumbstickPhysical = 128,
+    LeftShoulderPhysical = 256,
+    RightShoulderPhysical = 512,
+    APhysical = 4096,
+    BPhysical = 8192,
+    XPhysical = 16384,
+    YPhysical = 32768,
+    LeftTriggerPhysical = 65536,
+    RightTriggerPhysical = 131072,
+    LeftThumbstickXPhysical = 262144,
+    LeftThumbstickYPhysical = 524288,
+    RightThumbstickXPhysical = 1048576,
+    RightThumbstickYPhysical = 2097152,
+    ButtonsPhysical = 62463,
+    AnalogsPhysical = 4128768,
+    AllPhysical = 4191231,
+    DPadUpVirtual = 4294967296,
+    DPadDownVirtual = 8589934592,
+    DPadLeftVirtual = 17179869184,
+    DPadRightVirtual = 34359738368,
+    MenuVirtual = 68719476736,
+    ViewVirtual = 137438953472,
+    LeftThumbstickVirtual = 274877906944,
+    RightThumbstickVirtual = 549755813888,
+    LeftShoulderVirtual = 1099511627776,
+    RightShoulderVirtual = 2199023255552,
+    AVirtual = 17592186044416,
+    BVirtual = 35184372088832,
+    XVirtual = 70368744177664,
+    YVirtual = 140737488355328,
+    LeftTriggerVirtual = 281474976710656,
+    RightTriggerVirtual = 562949953421312,
+    LeftThumbstickXVirtual = 1125899906842624,
+    LeftThumbstickYVirtual = 2251799813685248,
+    RightThumbstickXVirtual = 4503599627370496,
+    RightThumbstickYVirtual = 9007199254740992,
+    ButtonsVirtual = 268276542210048,
+    AnalogsVirtual = 17732923532771328,
+    AllVirtual = 18001200074981376,
+};
+
+enum class Unity_XGamingRuntime_XGameStreamingTouchControlsStateOperationKind : int32_t {
+    Replace = 0,
+};
+
+enum class Unity_XGamingRuntime_XGameStreamingTouchControlsStateValueKind : int32_t {
+    Boolean = 0,
+    Integer = 1,
+    Double = 2,
+    String = 3,
+};
+
+enum class Unity_XGamingRuntime_XGameStreamingVideoFlags : int32_t {
+    None = 0,
+    SupportsCustomAspectRatio = 1,
+    SupportsPresentScaling = 2,
+    All = 3,
+};
+
+enum class Unity_XGamingRuntime_XGameUiMessageDialogButton : int32_t {
+    First = 0,
+    Second = 1,
+    Third = 2,
+};
+
+enum class Unity_XGamingRuntime_XGameUiNotificationPositionHint : int32_t {
+    BottomCenter = 0,
+    BottomLeft = 1,
+    BottomRight = 2,
+    TopCenter = 3,
+    TopLeft = 4,
+    TopRight = 5,
+};
+
+enum class Unity_XGamingRuntime_XGameUiTextEntryChangeTypeFlags : int32_t {
+    None = 0,
+    TextChanged = 1,
+    Dismissed = 2,
+};
+
+enum class Unity_XGamingRuntime_XGameUiTextEntryInputScope : int32_t {
+    Default = 0,
+    Url = 1,
+    EmailSmtpAddress = 5,
+    Number = 29,
+    Password = 31,
+    TelephoneNumber = 32,
+    Alphanumeric = 40,
+    Search = 50,
+    ChatWithoutEmoji = 68,
+};
+
+enum class Unity_XGamingRuntime_XGameUiTextEntryPositionHint : int32_t {
+    Bottom = 0,
+    Top = 1,
+};
+
+enum class Unity_XGamingRuntime_XGameUiTextEntryVisibilityFlags : int32_t {
+    Default = 0,
+    OnlyShowCandidates = 1,
+};
+
+enum class Unity_XGamingRuntime_XGameUiWebAuthenticationOptions : int32_t {
+    None = 0,
+    PreferFullscreen = 1,
+};
+
+enum class Unity_XGamingRuntime_XHighContrastMode : int32_t {
+    Off = 0,
+    Dark = 1,
+    Light = 2,
+    Other = 3,
+};
+
+enum class Unity_XGamingRuntime_XNetworkingConfigurationSetting : int32_t {
+    MaxTitleTcpQueuedReceiveBufferSize = 0,
+    MaxSystemTcpQueuedReceiveBufferSize = 1,
+    MaxToolsTcpQueuedReceiveBufferSize = 2,
+};
+
+enum class Unity_XGamingRuntime_XNetworkingConnectivityCostHint : int32_t {
+    Unknown = 0,
+    Unrestricted = 1,
+    Fixed = 2,
+    Variable = 3,
+};
+
+enum class Unity_XGamingRuntime_XNetworkingConnectivityLevelHint : int32_t {
+    Unknown = 0,
+    None = 1,
+    LocalAccess = 2,
+    InternetAccess = 3,
+    ConstrainedInternetAccess = 4,
+};
+
+enum class Unity_XGamingRuntime_XNetworkingStatisticsType : int32_t {
+    TitleTcpQueuedReceivedBufferUsage = 0,
+    SystemTcpQueuedReceivedBufferUsage = 1,
+    ToolsTcpQueuedReceivedBufferUsage = 2,
+};
+
+enum class Unity_XGamingRuntime_XNetworkingThumbprintType : int32_t {
+    Leaf = 0,
+    Issuer = 1,
+    Root = 2,
+};
+
+enum class Unity_XGamingRuntime_XPackageChunkAvailability : int32_t {
+    Ready = 0,
+    Pending = 1,
+    Installable = 2,
+    Unavailable = 3,
+};
+
+enum class Unity_XGamingRuntime_XPackageChunkSelectorType : int32_t {
+    Language = 0,
+    Tag = 1,
+    Chunk = 2,
+    Feature = 3,
+};
+
+enum class Unity_XGamingRuntime_XPackageEnumerationScope : int32_t {
+    ThisOnly = 0,
+    ThisAndRelated = 1,
+    ThisPublisher = 2,
+};
+
+enum class Unity_XGamingRuntime_XPackageKind : int32_t {
+    Game = 0,
+    Content = 1,
+};
+
+enum class Unity_XGamingRuntime_XSpeechSynthesizerVoiceGender : int32_t {
+    Female = 0,
+    Male = 1,
+};
+
+enum class Unity_XGamingRuntime_XSpeechToTextPositionHint : int32_t {
+    BottomCenter = 0,
+    BottomLeft = 1,
+    BottomRight = 2,
+    MiddleRight = 3,
+    MiddleLeft = 4,
+    TopCenter = 5,
+    TopLeft = 6,
+    TopRight = 7,
+};
+
+enum class Unity_XGamingRuntime_XSpeechToTextType : int32_t {
+    Voice = 0,
+    Text = 1,
+};
+
+enum class Unity_XGamingRuntime_XStoreCanLicenseStatus : int32_t {
+    NotLicensableToUser = 0,
+    Licensable = 1,
+    LicenseActionNotApplicableToProduct = 2,
+};
+
+enum class Unity_XGamingRuntime_XStoreDurationUnit : int32_t {
+    Minute = 0,
+    Hour = 1,
+    Day = 2,
+    Week = 3,
+    Month = 4,
+    Year = 5,
+};
+
+enum class Unity_XGamingRuntime_XStoreProductKind : int32_t {
+    None = 0,
+    Consumable = 1,
+    Durable = 2,
+    Game = 4,
+    Pass = 8,
+    UnmanagedConsumable = 16,
+};
+
+enum class Unity_XGamingRuntime_XSystemDeviceType : int32_t {
+    Unknown = 0,
+    Pc = 1,
+    XboxOne = 2,
+    XboxOneS = 3,
+    XboxOneX = 4,
+    XboxOneXDevkit = 5,
+    XboxScarlettLockhart = 6,
+    XboxScarlettAnaconda = 7,
+    XboxScarlettDevkit = 8,
+};
+
+enum class Unity_XGamingRuntime_XSystemHandleCallbackReason : int32_t {
+    Created = 0,
+    Destroyed = 1,
+};
+
+enum class Unity_XGamingRuntime_XSystemHandleType : int32_t {
+    AppCaptureScreenshotStream = 0,
+    DisplayTimeoutDeferral = 1,
+    GameSaveContainer = 2,
+    GameSaveProvider = 3,
+    GameSaveUpdate = 4,
+    PackageInstallationMonitor = 5,
+    PackageMount = 6,
+    SpeechSynthesizer = 7,
+    SpeechSynthesizerStream = 8,
+    StoreContext = 9,
+    StoreLicense = 10,
+    StoreProductQuery = 11,
+    TaskQueue = 12,
+    User = 13,
+    UserSignOutDeferral = 14,
+    GameUiTextEntry = 15,
+};
+
+enum class Unity_XGamingRuntime_XTaskQueueDispatchMode : int32_t {
+    Manual = 0,
+    ThreadPool = 1,
+    SerializedThreadPool = 2,
+    Immediate = 3,
+};
+
+enum class Unity_XGamingRuntime_XTaskQueuePort : int32_t {
+    Work = 0,
+    Completion = 1,
+};
+
+enum class Unity_XGamingRuntime_XUserAddOptions : int32_t {
+    None = 0,
+    AddDefaultUserSilently = 1,
+    AllowGuests = 2,
+    AddDefaultUserAllowingUI = 4,
+};
+
+enum class Unity_XGamingRuntime_XUserAgeGroup : int32_t {
+    Unknown = 0,
+    Child = 1,
+    Teen = 2,
+    Adult = 3,
+};
+
+enum class Unity_XGamingRuntime_XUserChangeEvent : int32_t {
+    SignedInAgain = 0,
+    SigningOut = 1,
+    SignedOut = 2,
+    Gamertag = 3,
+    GamerPicture = 4,
+    Privileges = 5,
+};
+
+enum class Unity_XGamingRuntime_XUserDefaultAudioEndpointKind : int32_t {
+    CommunicationRender = 0,
+    CommunicationCapture = 1,
+};
+
+enum class Unity_XGamingRuntime_XUserGamerPictureSize : int32_t {
+    Small = 0,
+    Medium = 1,
+    Large = 2,
+    ExtraLarge = 3,
+};
+
+enum class Unity_XGamingRuntime_XUserGamertagComponent : int32_t {
+    Classic = 0,
+    Modern = 1,
+    ModernSuffix = 2,
+    UniqueModern = 3,
+};
+
+enum class Unity_XGamingRuntime_XUserGetTokenAndSignatureOptions : int32_t {
+    None = 0,
+    ForceRefresh = 1,
+    AllUsers = 2,
+};
+
+enum class Unity_XGamingRuntime_XUserPrivilege : int32_t {
+    CrossPlay = 185,
+    Clubs = 188,
+    Sessions = 189,
+    Broadcast = 190,
+    ManageProfilePrivacy = 196,
+    GameDvr = 198,
+    MultiplayerParties = 203,
+    CloudManageSession = 207,
+    CloudJoinSession = 208,
+    CloudSavedGames = 209,
+    SocialNetworkSharing = 220,
+    UserGeneratedContent = 247,
+    Communications = 252,
+    Multiplayer = 254,
+    AddFriends = 255,
+};
+
+enum class Unity_XGamingRuntime_XUserPrivilegeDenyReason : uint32_t {
+    None = 0,
+    PurchaseRequired = 1,
+    Restricted = 2,
+    Banned = 3,
+    Unknown = 4294967295,
+};
+
+enum class Unity_XGamingRuntime_XUserPrivilegeOptions : int32_t {
+    None = 0,
+    AllUsers = 1,
+};
+
+enum class Unity_XGamingRuntime_XUserState : int32_t {
+    SignedIn = 0,
+    SigningOut = 1,
+    SignedOut = 2,
+};
+
+enum class Unity_XGamingRuntime_XblAchievementMediaAssetType : int32_t {
+    Unknown = 0,
+    Icon = 1,
+    Art = 2,
+};
+
+enum class Unity_XGamingRuntime_XblAchievementOrderBy : int32_t {
+    DefaultOrder = 0,
+    TitleId = 1,
+    UnlockTime = 2,
+};
+
+enum class Unity_XGamingRuntime_XblAchievementParticipationType : int32_t {
+    Unknown = 0,
+    Individual = 1,
+    Group = 2,
+};
+
+enum class Unity_XGamingRuntime_XblAchievementProgressState : int32_t {
+    Unknown = 0,
+    Achieved = 1,
+    NotStarted = 2,
+    InProgress = 3,
+};
+
+enum class Unity_XGamingRuntime_XblAchievementRewardType : int32_t {
+    Unknown = 0,
+    Gamerscore = 1,
+    InApp = 2,
+    Art = 3,
+};
+
+enum class Unity_XGamingRuntime_XblAchievementType : int32_t {
+    Unknown = 0,
+    All = 1,
+    Persistent = 2,
+    Challenge = 3,
+};
+
+enum class Unity_XGamingRuntime_XblAchievementsManagerEventType : int32_t {
+    LocalUserInitialStateSynced = 0,
+    AchievementUnlocked = 1,
+    AchievementProgressUpdated = 2,
+};
+
+enum class Unity_XGamingRuntime_XblAchievementsManagerSortOrder : int32_t {
+    Unsorted = 0,
+    Ascending = 1,
+    Descending = 2,
+};
+
+enum class Unity_XGamingRuntime_XblAnonymousUserType : int32_t {
+    Unknown = 0,
+    CrossNetworkUser = 1,
+    CrossNetworkFriend = 2,
+};
+
+enum class Unity_XGamingRuntime_XblErrorCondition : int32_t {
+    NoError = 0,
+    GenericError = 1,
+    GenericOutOfRange = 2,
+    Auth = 3,
+    Network = 4,
+    HttpGeneric = 5,
+    Http304NotModified = 6,
+    Http404NotFound = 7,
+    Http412PreconditionFailed = 8,
+    Http429TooManyRequests = 9,
+    HttpServiceTimeout = 10,
+    Rta = 11,
+};
+
+enum class Unity_XGamingRuntime_XblHresult : int32_t {
+    HRESULT_NOT_RECOGNIZED = 0,
+    E_HC_NOT_INITIALISED = -1994174463,
+    E_HC_PERFORM_ALREADY_CALLED = -1994174461,
+    E_HC_ALREADY_INITIALISED = -1994174460,
+    E_HC_CONNECT_ALREADY_CALLED = -1994174459,
+    E_HC_NO_NETWORK = -1994174458,
+    E_HC_NETWORK_NOT_INITIALIZED = -1994174457,
+    E_HC_INTERNAL_STILLINUSE = -1994174456,
+    E_XBL_RUNTIME_ERROR = -1994173952,
+    E_XBL_RTA_GENERIC_ERROR = -1994173951,
+    E_XBL_RTA_SUBSCRIPTION_LIMIT_REACHED = -1994173950,
+    E_XBL_RTA_ACCESS_DENIED = -1994173949,
+    E_XBL_AUTH_UNKNOWN_ERROR = -1994173948,
+    E_XBL_AUTH_RUNTIME_ERROR = -1994173947,
+    E_XBL_AUTH_NO_TOKEN = -1994173946,
+    E_XBL_ALREADY_INITIALIZED = 1994173945,
+    E_XBL_NOT_INITIALIZED = -1994173944,
+    E_XBL_RTA_NOT_ACTIVATED = -1994173943,
+};
+
+enum class Unity_XGamingRuntime_XblHttpCallResponseBodyType : int32_t {
+    String = 0,
+    Vector = 1,
+};
+
+enum class Unity_XGamingRuntime_XblLeaderboardQueryType : int32_t {
+    UserStatBacked = 0,
+    TitleManagedStatBackedGlobal = 1,
+    TitleManagedStatBackedSocial = 2,
+};
+
+enum class Unity_XGamingRuntime_XblLeaderboardSortOrder : int32_t {
+    Descending = 0,
+    Ascending = 1,
+};
+
+enum class Unity_XGamingRuntime_XblLeaderboardStatType : int32_t {
+    Uint64 = 0,
+    Boolean = 1,
+    Double = 2,
+    String = 3,
+    Other = 4,
+};
+
+enum class Unity_XGamingRuntime_XblMatchmakingStatus : int32_t {
+    Unknown = 0,
+    None = 1,
+    Searching = 2,
+    Expired = 3,
+    Found = 4,
+    Canceled = 5,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerActivityEncounterType : int32_t {
+    Default = 0,
+    Teammate = 1,
+    Opponent = 2,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerActivityJoinRestriction : int32_t {
+    Public = 0,
+    InviteOnly = 1,
+    Followed = 2,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerActivityPlatform : int32_t {
+    Unknown = 0,
+    XboxOne = 1,
+    WindowsOneCore = 2,
+    Win32 = 3,
+    Scarlett = 4,
+    iOS = 20,
+    Android = 30,
+    Nintendo = 40,
+    PlayStation = 50,
+    All = 60,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerEventType : int32_t {
+    UserAdded = 0,
+    UserRemoved = 1,
+    MemberJoined = 2,
+    MemberLeft = 3,
+    MemberPropertyChanged = 4,
+    LocalMemberPropertyWriteCompleted = 5,
+    LocalMemberConnectionAddressWriteCompleted = 6,
+    SessionPropertyChanged = 7,
+    SessionPropertyWriteCompleted = 8,
+    SessionSynchronizedPropertyWriteCompleted = 9,
+    HostChanged = 10,
+    SynchronizedHostWriteCompleted = 11,
+    JoinabilityStateChanged = 12,
+    PerformQosMeasurements = 13,
+    FindMatchCompleted = 14,
+    JoinGameCompleted = 15,
+    LeaveGameCompleted = 16,
+    JoinLobbyCompleted = 17,
+    ClientDisconnectedFromMultiplayerService = 18,
+    InviteSent = 19,
+    TournamentRegistrationStateChanged = 20,
+    TournamentGameSessionReady = 21,
+    ArbitrationComplete = 22,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerInitializationStage : int32_t {
+    Unknown = 0,
+    None = 1,
+    Joining = 2,
+    Measuring = 3,
+    Evaluating = 4,
+    Failed = 5,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerJoinability : int32_t {
+    None = 0,
+    JoinableByFriends = 1,
+    InviteOnly = 2,
+    DisableWhileGameInProgress = 3,
+    Closed = 4,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerMatchStatus : int32_t {
+    None = 0,
+    SubmittingMatchTicket = 1,
+    Searching = 2,
+    Found = 3,
+    Joining = 4,
+    WaitingForRemoteClientsToJoin = 5,
+    Measuring = 6,
+    UploadingQosMeasurements = 7,
+    WaitingForRemoteClientsToUploadQos = 8,
+    Evaluating = 9,
+    Completed = 10,
+    Resubmitting = 11,
+    Expired = 12,
+    Canceling = 13,
+    Canceled = 14,
+    Failed = 15,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerMeasurementFailure : int32_t {
+    Unknown = 0,
+    None = 1,
+    Timeout = 2,
+    Latency = 3,
+    BandwidthUp = 4,
+    BandwidthDown = 5,
+    Group = 6,
+    Network = 7,
+    Episode = 8,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerMetrics : int32_t {
+    Unknown = 0,
+    BandwidthUp = 1,
+    BandwidthDown = 2,
+    Bandwidth = 3,
+    Latency = 4,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerSessionChangeTypes : int32_t {
+    None = 0,
+    Everything = 1,
+    HostDeviceTokenChange = 2,
+    InitializationStateChange = 4,
+    MatchmakingStatusChange = 8,
+    MemberListChange = 16,
+    MemberStatusChange = 32,
+    SessionJoinabilityChange = 64,
+    CustomPropertyChange = 128,
+    MemberCustomPropertyChange = 256,
+    TournamentPropertyChange = 512,
+    ArbitrationPropertyChange = 1024,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerSessionMemberStatus : int32_t {
+    Reserved = 0,
+    Inactive = 1,
+    Ready = 2,
+    Active = 3,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerSessionRestriction : int32_t {
+    Unknown = 0,
+    None = 1,
+    Local = 2,
+    Followed = 3,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerSessionStatus : int32_t {
+    Unknown = 0,
+    Active = 1,
+    Inactive = 2,
+    Reserved = 3,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerSessionType : int32_t {
+    Unknown = 0,
+    LobbySession = 1,
+    GameSession = 2,
+    MatchSession = 3,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerSessionVisibility : int32_t {
+    Unknown = 0,
+    Any = 1,
+    PrivateSession = 2,
+    Visible = 3,
+    Full = 4,
+    Open = 5,
+};
+
+enum class Unity_XGamingRuntime_XblMultiplayerSessionWriteMode : int32_t {
+    CreateNew = 0,
+    UpdateOrCreateNew = 1,
+    UpdateExisting = 2,
+    SynchronizedUpdate = 3,
+};
+
+enum class Unity_XGamingRuntime_XblNetworkAddressTranslationSetting : int32_t {
+    Unknown = 0,
+    Open = 1,
+    Moderate = 2,
+    Strict = 3,
+};
+
+enum class Unity_XGamingRuntime_XblPermission : int32_t {
+    Unknown = 0,
+    CommunicateUsingText = 1000,
+    CommunicateUsingVideo = 1001,
+    CommunicateUsingVoice = 1002,
+    ViewTargetProfile = 1004,
+    ViewTargetGameHistory = 1005,
+    ViewTargetVideoHistory = 1006,
+    ViewTargetMusicHistory = 1007,
+    ViewTargetExerciseInfo = 1009,
+    ViewTargetPresence = 1011,
+    ViewTargetVideoStatus = 1012,
+    ViewTargetMusicStatus = 1013,
+    PlayMultiplayer = 1014,
+    ViewTargetUserCreatedContent = 1018,
+    BroadcastWithTwitch = 1019,
+    WriteComment = 1022,
+    ShareItem = 1024,
+    ShareTargetContentToExternalNetworks = 1025,
+};
+
+enum class Unity_XGamingRuntime_XblPermissionDenyReason : int32_t {
+    Unknown = 0,
+    NotAllowed = 2,
+    MissingPrivilege = 3,
+    PrivilegeRestrictsTarget = 4,
+    BlockListRestrictsTarget = 5,
+    MuteListRestrictsTarget = 7,
+    PrivacySettingsRestrictsTarget = 9,
+};
+
+enum class Unity_XGamingRuntime_XblPresenceBroadcastProvider : int32_t {
+    Unknown = 0,
+    Twitch = 1,
+};
+
+enum class Unity_XGamingRuntime_XblPresenceDetailLevel : int32_t {
+    Default = 0,
+    User = 1,
+    Device = 2,
+    Title = 3,
+    All = 4,
+};
+
+enum class Unity_XGamingRuntime_XblPresenceDeviceType : int32_t {
+    Unknown = 0,
+    WindowsPhone = 1,
+    WindowsPhone7 = 2,
+    Web = 3,
+    Xbox360 = 4,
+    PC = 5,
+    Windows8 = 6,
+    XboxOne = 7,
+    WindowsOneCore = 8,
+    WindowsOneCoreMobile = 9,
+    iOS = 10,
+    Android = 11,
+    AppleTV = 12,
+    Nintendo = 13,
+    PlayStation = 14,
+    Win32 = 15,
+    Scarlett = 16,
+};
+
+enum class Unity_XGamingRuntime_XblPresenceFilter : int32_t {
+    Unknown = 0,
+    TitleOnline = 1,
+    TitleOffline = 2,
+    TitleOnlineOutsideTitle = 3,
+    AllOnline = 4,
+    AllOffline = 5,
+    AllTitle = 6,
+    All = 7,
+};
+
+enum class Unity_XGamingRuntime_XblPresenceMediaIdType : int32_t {
+    Unknown = 0,
+    Bing = 1,
+    MediaProvider = 2,
+};
+
+enum class Unity_XGamingRuntime_XblPresenceTitleState : int32_t {
+    Unknown = 0,
+    Started = 1,
+    Ended = 2,
+};
+
+enum class Unity_XGamingRuntime_XblPresenceTitleViewState : int32_t {
+    Unknown = 0,
+    FullScreen = 1,
+    Filled = 2,
+    Snapped = 3,
+    Background = 4,
+};
+
+enum class Unity_XGamingRuntime_XblPresenceUserState : int32_t {
+    Unknown = 0,
+    Online = 1,
+    Away = 2,
+    Offline = 3,
+};
+
+enum class Unity_XGamingRuntime_XblPreserveSessionMode : int32_t {
+    Unknown = 0,
+    Always = 1,
+    Never = 2,
+};
+
+enum class Unity_XGamingRuntime_XblPrivacySetting : int32_t {
+    Unknown = 0,
+    ShareFriendList = 1,
+    ShareGameHistory = 2,
+    CommunicateUsingTextAndVoice = 3,
+    SharePresence = 4,
+    ShareProfile = 5,
+    ShareVideoAndMusicStatus = 6,
+    CommunicateUsingVideo = 7,
+    CollectVoiceData = 8,
+    ShareXboxMusicActivity = 9,
+    ShareExerciseInfo = 11,
+    ShareIdentity = 12,
+    ShareIdentityInGame = 13,
+    ShareRecordedGameSessions = 14,
+    CollectLiveTvData = 15,
+    CollectXboxVideoData = 16,
+    ShareIdentityTransitively = 17,
+    ShareVideoHistory = 18,
+    ShareMusicHistory = 19,
+    AllowUserCreatedContentViewing = 20,
+    AllowProfileViewing = 21,
+    ShowRealTimeActivity = 22,
+    CollectVoiceDataXboxOneFull = 23,
+    CanShareIdentity = 24,
+    ShareContentToExternalNetworks = 25,
+    CollectVoiceSearchData = 26,
+    ShareClubMembership = 27,
+    CollectVoiceGameChatData = 28,
+    ShareActivityFeed = 29,
+    CommunicateDuringCrossNetworkPlay = 30,
+};
+
+enum class Unity_XGamingRuntime_XblPrivilege : int32_t {
+    Unknown = 0,
+    AllowIngameVoiceCommunications = 205,
+    AllowVideoCommunications = 235,
+    AllowProfileViewing = 249,
+    AllowCommunications = 252,
+    AllowMultiplayer = 254,
+    AllowAddFriend = 255,
+};
+
+enum class Unity_XGamingRuntime_XblRealTimeActivityConnectionState : int32_t {
+    Connected = 0,
+    Connecting = 1,
+    Disconnected = 2,
+};
+
+enum class Unity_XGamingRuntime_XblRelationshipFilter : int32_t {
+    Unknown = 0,
+    Friends = 1,
+    Favorite = 2,
+};
+
+enum class Unity_XGamingRuntime_XblReputationFeedbackType : int32_t {
+    FairPlayKillsTeammates = 0,
+    FairPlayCheater = 1,
+    FairPlayTampering = 2,
+    FairPlayQuitter = 3,
+    FairPlayKicked = 4,
+    CommunicationsInappropriateVideo = 5,
+    CommunicationsAbusiveVoice = 6,
+    InappropriateUserGeneratedContent = 7,
+    PositiveSkilledPlayer = 8,
+    PositiveHelpfulPlayer = 9,
+    PositiveHighQualityUserGeneratedContent = 10,
+    CommsPhishing = 11,
+    CommsPictureMessage = 12,
+    CommsSpam = 13,
+    CommsTextMessage = 14,
+    CommsVoiceMessage = 15,
+    FairPlayConsoleBanRequest = 16,
+    FairPlayIdler = 17,
+    FairPlayUserBanRequest = 18,
+    UserContentGamerpic = 19,
+    UserContentPersonalInfo = 20,
+    FairPlayUnsporting = 21,
+    FairPlayLeaderboardCheater = 22,
+};
+
+enum class Unity_XGamingRuntime_XblSocialGroupType : int32_t {
+    None = 0,
+    People = 1,
+    Favorites = 2,
+};
+
+enum class Unity_XGamingRuntime_XblSocialManagerEventType : int32_t {
+    UsersAddedToSocialGraph = 0,
+    UsersRemovedFromSocialGraph = 1,
+    PresenceChanged = 2,
+    ProfilesChanged = 3,
+    SocialRelationshipsChanged = 4,
+    LocalUserAdded = 5,
+    SocialUserGroupLoaded = 6,
+    SocialUserGroupUpdated = 7,
+    UnknownEvent = 8,
+};
+
+enum class Unity_XGamingRuntime_XblSocialManagerExtraDetailLevel : int32_t {
+    NoExtraDetail = 0,
+    TitleHistoryLevel = 1,
+    PreferredColorLevel = 2,
+    All = 3,
+};
+
+enum class Unity_XGamingRuntime_XblSocialNotificationType : int32_t {
+    Unknown = 0,
+    Added = 1,
+    Changed = 2,
+    Removed = 3,
+};
+
+enum class Unity_XGamingRuntime_XblSocialRelationshipFilter : int32_t {
+    All = 0,
+    Favorite = 1,
+    LegacyXboxLiveFriends = 2,
+};
+
+enum class Unity_XGamingRuntime_XblSocialUserGroupType : int32_t {
+    FilterType = 0,
+    UserListType = 1,
+};
+
+enum class Unity_XGamingRuntime_XblTicketStatus : int32_t {
+    Unknown = 0,
+    Expired = 1,
+    Searching = 2,
+    Found = 3,
+    Canceled = 4,
+};
+
+enum class Unity_XGamingRuntime_XblTitleManagedStatType : int32_t {
+    Number = 0,
+    String = 1,
+};
+
+enum class Unity_XGamingRuntime_XblTitleStorageBlobType : int32_t {
+    Unknown = 0,
+    Binary = 1,
+    Json = 2,
+    Config = 3,
+};
+
+enum class Unity_XGamingRuntime_XblTitleStorageETagMatchCondition : int32_t {
+    NotUsed = 0,
+    IfMatch = 1,
+    IfNotMatch = 2,
+};
+
+enum class Unity_XGamingRuntime_XblTitleStorageType : int32_t {
+    TrustedPlatformStorage = 0,
+    GlobalStorage = 1,
+    Universal = 2,
+};
+
+enum class Unity_XGamingRuntime_XblTournamentArbitrationStatus : int32_t {
+    Waiting = 0,
+    InProgress = 1,
+    Complete = 2,
+    Playing = 3,
+    Incomplete = 4,
+    Joining = 5,
+};
+
+enum class Unity_XGamingRuntime_XblTournamentGameResult : int32_t {
+    NoContest = 0,
+    Win = 1,
+    Loss = 2,
+    Draw = 3,
+    Rank = 4,
+    NoShow = 5,
+};
+
+enum class Unity_XGamingRuntime_XblTournamentRegistrationReason : int32_t {
+    Unknown = 0,
+    RegistrationClosed = 1,
+    MemberAlreadyRegistered = 2,
+    TournamentFull = 3,
+    TeamEliminated = 4,
+    TournamentCompleted = 5,
+};
+
+enum class Unity_XGamingRuntime_XblTournamentRegistrationState : int32_t {
+    Unknown = 0,
+    Pending = 1,
+    Withdrawn = 2,
+    Rejected = 3,
+    Registered = 4,
+    Completed = 5,
+};
+
+enum class Unity_XGamingRuntime_XblVerifyStringResultCode : int32_t {
+    Success = 0,
+    Offensive = 1,
+    TooLong = 2,
+    UnknownError = 3,
+};
+
+enum class Unity_XGamingRuntime_XblWriteSessionStatus : int32_t {
+    Unknown = 0,
+    AccessDenied = 1,
+    Created = 2,
+    Conflict = 3,
+    HandleNotFound = 4,
+    OutOfSync = 5,
+    SessionDeleted = 6,
+    Updated = 7,
+};
+
+enum class Unity_XGamingRuntime_Interop_XblRealTimeActivityConnectionState : int32_t {
+    Connected = 0,
+    Connecting = 1,
+    Disconnected = 2,
+};
+
+enum class Unity_Services_Vivox_AudioFadeModel : int32_t {
+    InverseByDistance = 1,
+    LinearByDistance = 2,
+    ExponentialByDistance = 3,
+};
+
+enum class Unity_Services_Vivox_ChannelType : int32_t {
+    NonPositional = 0,
+    Positional = 1,
+    Echo = 2,
+};
+
+enum class Unity_Services_Vivox_ChatCapability : int32_t {
+    TextOnly = 0,
+    AudioOnly = 1,
+    TextAndAudio = 2,
+};
+
+enum class Unity_Services_Vivox_ConnectionRecoveryState : int32_t {
+    Disconnected = 0,
+    Connected = 1,
+    Recovering = 3,
+    FailedToRecover = 4,
+    Recovered = 5,
+};
+
+enum class Unity_Services_Vivox_ConnectionState : int32_t {
+    Disconnected = 0,
+    Connecting = 1,
+    Connected = 2,
+    Disconnecting = 3,
+};
+
+enum class Unity_Services_Vivox_LoginState : int32_t {
+    LoggedOut = 0,
+    LoggedIn = 1,
+    LoggingIn = 2,
+    LoggingOut = 3,
+};
+
+enum class Unity_Services_Vivox_ParticipantPropertyUpdateFrequency : int32_t {
+    StateChange = 100,
+    Never = 0,
+    OnePerSecond = 50,
+    FivePerSecond = 10,
+    TenPerSecond = 5,
+};
+
+enum class Unity_Services_Vivox_PresenceStatus : int32_t {
+    Available = 2,
+    DoNotDisturb = 3,
+    Away = 5,
+    InACall = 6,
+    Unavailable = 0,
+    Chat = 10,
+    ExtendedAway = 11,
+};
+
+enum class Unity_Services_Vivox_SubscriptionMode : int32_t {
+    Accept = 0,
+    Block = 2,
+    Defer = 4,
+};
+
+enum class Unity_Services_Vivox_TTSMessageState : int32_t {
+    NotEnqueued = 0,
+    Enqueued = 1,
+    Playing = 2,
+};
+
+enum class Unity_Services_Vivox_TransmissionMode : int32_t {
+    None = 0,
+    Single = 1,
+    All = 2,
+};
+
+enum class Unity_Services_Vivox_VivoxInitializationState : int32_t {
+    Uninitialized = 0,
+    Initializing = 1,
+    Initialized = 2,
+    Failed = 3,
+};
+
+enum class Unity_Services_Vivox_VivoxLogLevel : int32_t {
+    None = -1,
+    Error = 0,
+    Warning = 1,
+    Info = 2,
+    Debug = 3,
+    Trace = 4,
+    All = 5,
+};
+
+enum class Unity_Services_Vivox_vx_buddy_management_mode : int32_t {
+    mode_auto_accept = 0,
+    mode_auto_add = 1,
+    mode_block = 2,
+    mode_hide = 3,
+    mode_application = 4,
+};
+
+enum class Unity_Services_Vivox_vx_buddy_presence_state : int32_t {
+    buddy_presence_unknown = 0,
+    buddy_presence_pending = 1,
+    buddy_presence_online = 2,
+    buddy_presence_busy = 3,
+    buddy_presence_brb = 4,
+    buddy_presence_away = 5,
+    buddy_presence_onthephone = 6,
+    buddy_presence_outtolunch = 7,
+    buddy_presence_custom = 8,
+    buddy_presence_online_slc = 9,
+    buddy_presence_closed = 0,
+    buddy_presence_offline = 0,
+    buddy_presence_chat = 10,
+    buddy_presence_extended_away = 11,
+    buddy_presence_min = 0,
+    buddy_presence_max = 11,
+};
+
+enum class Unity_Services_Vivox_vx_connection_state : int32_t {
+    connection_state_disconnected = 0,
+    connection_state_connected = 1,
+    connection_state_recovering = 3,
+    connection_state_failed_to_recover = 4,
+    connection_state_recovered = 5,
+};
+
+enum class Unity_Services_Vivox_vx_control_communications_operation : int32_t {
+    vx_control_communications_operation_block = 0,
+    vx_control_communications_operation_unblock = 1,
+    vx_control_communications_operation_list = 2,
+    vx_control_communications_operation_block_list = 2,
+    vx_control_communications_operation_clear = 3,
+    vx_control_communications_operation_clear_block_list = 3,
+    vx_control_communications_operation_mute = 4,
+    vx_control_communications_operation_unmute = 5,
+    vx_control_communications_operation_mute_list = 6,
+    vx_control_communications_operation_clear_mute_list = 7,
+};
+
+enum class Unity_Services_Vivox_vx_event_type : int32_t {
+    evt_none = 0,
+    evt_account_login_state_change = 2,
+    evt_buddy_presence = 7,
+    evt_subscription = 8,
+    evt_session_notification = 9,
+    evt_message = 10,
+    evt_aux_audio_properties = 11,
+    evt_buddy_changed = 15,
+    evt_buddy_group_changed = 16,
+    evt_buddy_and_group_list_changed = 17,
+    evt_keyboard_mouse = 18,
+    evt_idle_state_changed = 19,
+    evt_media_stream_updated = 20,
+    evt_text_stream_updated = 21,
+    evt_sessiongroup_added = 22,
+    evt_sessiongroup_removed = 23,
+    evt_session_added = 24,
+    evt_session_removed = 25,
+    evt_participant_added = 26,
+    evt_participant_removed = 27,
+    evt_participant_updated = 28,
+    evt_sessiongroup_playback_frame_played = 30,
+    evt_session_updated = 31,
+    evt_sessiongroup_updated = 32,
+    evt_media_completion = 33,
+    evt_server_app_data = 35,
+    evt_user_app_data = 36,
+    evt_network_message = 38,
+    evt_voice_service_connection_state_changed = 39,
+    evt_publication_state_changed = 40,
+    evt_audio_device_hot_swap = 41,
+    evt_user_to_user_message = 42,
+    evt_session_archive_message = 43,
+    evt_session_archive_query_end = 44,
+    evt_account_archive_message = 45,
+    evt_account_archive_query_end = 46,
+    evt_account_send_message_failed = 47,
+    evt_transcribed_message = 48,
+    evt_tts_injection_started = 49,
+    evt_tts_injection_ended = 50,
+    evt_tts_injection_failed = 51,
+    evt_stt_failed = 52,
+    evt_connection_state_changed = 53,
+    evt_presence_updated = 54,
+    evt_session_edit_message = 55,
+    evt_account_edit_message = 56,
+    evt_session_delete_message = 57,
+    evt_account_delete_message = 58,
+    evt_max = 59,
+};
+
+enum class Unity_Services_Vivox_vx_log_level : int32_t {
+    log_none = -1,
+    log_error = 0,
+    log_warning = 1,
+    log_info = 2,
+    log_debug = 3,
+    log_trace = 4,
+    log_all = 5,
+};
+
+enum class Unity_Services_Vivox_vx_login_state_change_state : int32_t {
+    login_state_logged_out = 0,
+    login_state_logged_in = 1,
+    login_state_logging_in = 2,
+    login_state_logging_out = 3,
+    login_state_resetting = 4,
+    login_state_error = 100,
+};
+
+enum class Unity_Services_Vivox_vx_media_completion_type : int32_t {
+    media_completion_type_none = 0,
+    aux_buffer_audio_capture = 1,
+    aux_buffer_audio_render = 2,
+    sessiongroup_audio_injection = 3,
+};
+
+enum class Unity_Services_Vivox_vx_message_type : int32_t {
+    msg_none = 0,
+    msg_request = 1,
+    msg_response = 2,
+    msg_event = 3,
+};
+
+enum class Unity_Services_Vivox_vx_mute_scope : int32_t {
+    mute_scope_all = 0,
+    mute_scope_audio = 1,
+    mute_scope_text = 2,
+};
+
+enum class Unity_Services_Vivox_vx_session_media_state : int32_t {
+    session_media_disconnected = 1,
+    session_media_connected = 2,
+    session_media_ringing = 3,
+    session_media_connecting = 6,
+    session_media_disconnecting = 7,
+};
+
+enum class Unity_Services_Vivox_vx_session_text_state : int32_t {
+    session_text_disconnected = 0,
+    session_text_connected = 1,
+    session_text_connecting = 2,
+    session_text_disconnecting = 3,
+};
+
+enum class Unity_Services_Vivox_vx_tts_status : int32_t {
+    tts_status_success = 0,
+    tts_error_invalid_engine_type = -1001,
+    tts_error_engine_allocation_failed = -1002,
+    tts_error_not_supported = -1003,
+    tts_error_max_characters_exceeded = -1004,
+    tts_error_utterance_below_min_duration = -1005,
+    tts_status_input_text_was_enqueued = -1006,
+    tts_error_sdk_not_initialized = -1007,
+    tts_error_destination_queue_is_full = -1008,
+    tts_status_enqueue_not_necessary = -1009,
+    tts_error_utterance_not_found = -1010,
+    tts_error_manager_not_found = -1011,
+    tts_error_invalid_argument = -1012,
+    tts_error_internal = -1013,
+};
+
+enum class Unity_Services_CloudSave_CloudSaveExceptionReason : int32_t {
+    Unknown = 0,
+    NoInternetConnection = 1,
+    ProjectIdMissing = 2,
+    PlayerIdMissing = 3,
+    AccessTokenMissing = 4,
+    InvalidArgument = 5,
+    Unauthorized = 6,
+    KeyLimitExceeded = 7,
+    NotFound = 8,
+    TooManyRequests = 9,
+    ServiceUnavailable = 10,
+    Conflict = 11,
+};
+
+enum class Unity_Services_CloudSave_Internal_Http_MissingMemberHandling : int32_t {
+    Error = 0,
+    Ignore = 1,
+};
+
+enum class Unity_Services_CloudSave_Models_AccessClass : int32_t {
+    Default = 0,
+    Private = 1,
+    Protected = 2,
+    Public = 3,
+};
+
+enum class Unity_Services_Core_ServicesInitializationState : int32_t {
+    Uninitialized = 0,
+    Initializing = 1,
+    Initialized = 2,
+};
+
+enum class Unity_Services_Core_Internal_ServicesType : int32_t {
+    Default = 0,
+    Instance = 1,
+};
+
+enum class Unity_Services_CloudCode_CloudCodeExceptionReason : int32_t {
+    Unknown = 0,
+    NoInternetConnection = 1,
+    ProjectIdMissing = 2,
+    PlayerIdMissing = 3,
+    AccessTokenMissing = 4,
+    InvalidArgument = 5,
+    Unauthorized = 6,
+    NotFound = 7,
+    TooManyRequests = 8,
+    ServiceUnavailable = 9,
+    ScriptError = 10,
+    SubscriptionError = 11,
+};
+
+enum class Unity_Services_CloudCode_Internal_Http_MissingMemberHandling : int32_t {
+    Error = 0,
+    Ignore = 1,
+};
+
+enum class Unity_Services_CloudCode_Subscriptions_EventConnectionState : int32_t {
+    Unknown = 0,
+    Unsubscribed = 1,
+    Subscribing = 2,
+    Subscribed = 3,
+    Unsynced = 4,
+    Error = 5,
+};
+
+enum class Unity_Services_CloudCode_GeneratedBindings_TwitchDropsModule_Contracts_CheckTwitchConnectionResponseStatus : int32_t {
+    Connected = 0,
+    NotConnected = 1,
+    LinkExpired = 2,
+    ErrorUnknown = 3,
+};
+
+enum class Unity_Services_CloudCode_GeneratedBindings_TwitchDropsModule_Contracts_ConnectTwitchResponseStatus : int32_t {
+    Success = 0,
+    ErrorUnknown = 1,
+    ErrorBackend = 2,
+    ErrorTwitch = 3,
+};
+
+enum class Unity_Services_CloudCode_GeneratedBindings_TwitchDropsModule_Contracts_GetEntitlementsResponseRewardType : int32_t {
+    Badge = 0,
+    Cosmetic = 1,
+};
+
+enum class Unity_Services_CloudCode_GeneratedBindings_TwitchDropsModule_Contracts_GetEntitlementsResponseStatus : int32_t {
+    SuccessRewards = 0,
+    SuccessNoRewards = 1,
+    ErrorNotLinked = 2,
+    ErrorNoUser = 3,
+    ErrorUnknown = 4,
+    ErrorBackend = 5,
+};
+
+enum class Unity_Services_CloudCode_GeneratedBindings_SeasonalEvents_Models_EventTaskKind : int32_t {
+    None = 0,
+    Personal = 1,
+    Community = 2,
+    Hidden = 3,
+};
+
+enum class Unity_Services_CloudCode_GeneratedBindings_SeasonalEvents_Contracts_ResponseRewardType : int32_t {
+    Badge = 0,
+    Cosmetic = 1,
+};
+
+enum class Unity_Services_CloudCode_GeneratedBindings_SeasonalEventModule_Models_ScoreType : int32_t {
+    SeasonalEventPoints = 0,
+    AlanWakeWordOfPower = 1000,
+    AlanWakeCharmPickup1 = 1010,
+    AlanWakeCharmPickup2 = 1011,
+    AlanWakeCharmPickup3 = 1012,
+    AlanWakeCharmPickup4 = 1013,
+    AlanWakeDollPuzzle1 = 1020,
+    AlanWakeDollPuzzle2 = 1021,
+    AlanWakeDollPuzzle3 = 1022,
+    AlanWakeWordOfPowerCampWoodwind1 = 1101,
+    AlanWakeWordOfPowerCampWoodwind2 = 1102,
+    AlanWakeWordOfPowerCampWoodwind3 = 1103,
+    AlanWakeWordOfPowerCampWoodwind4 = 1104,
+    AlanWakeWordOfPowerCampWoodwind5 = 1105,
+    AlanWakeWordOfPowerCampWoodwind6 = 1106,
+    AlanWakeWordOfPowerCampWoodwind7 = 1107,
+    AlanWakeWordOfPowerCampWoodwind8 = 1108,
+    AlanWakeWordOfPowerCampWoodwind9 = 1109,
+    AlanWakeWordOfPowerCampWoodwind10 = 1110,
+    AlanWakeWordOfPowerGrafton1 = 1151,
+    AlanWakeWordOfPowerGrafton2 = 1152,
+    AlanWakeWordOfPowerGrafton3 = 1153,
+    AlanWakeWordOfPowerGrafton4 = 1154,
+    AlanWakeWordOfPowerGrafton5 = 1155,
+    AlanWakeWordOfPowerGrafton6 = 1156,
+    AlanWakeWordOfPowerGrafton7 = 1157,
+    AlanWakeWordOfPowerGrafton8 = 1158,
+    AlanWakeWordOfPowerGrafton9 = 1159,
+    AlanWakeWordOfPowerGrafton10 = 1160,
+    AlanWakeWordOfPowerGrafton11 = 1161,
+    AlanWakeWordOfPowerGrafton12 = 1162,
+    AlanWakeWordOfPowerGrafton13 = 1163,
+    AlanWakeWordOfPowerGrafton14 = 1164,
+    AlanWakeWordOfPowerGrafton15 = 1165,
+    AlanWakeWordOfPowerGrafton16 = 1166,
+    AlanWakeWordOfPowerGrafton17 = 1167,
+    AlanWakeWordOfPowerGrafton18 = 1168,
+    AlanWakeWordOfPowerGrafton19 = 1169,
+    AlanWakeWordOfPowerGrafton20 = 1170,
+    AlanWakeWordOfPowerBleasdale1 = 1201,
+    AlanWakeWordOfPowerBleasdale2 = 1202,
+    AlanWakeWordOfPowerBleasdale3 = 1203,
+    AlanWakeWordOfPowerBleasdale4 = 1204,
+    AlanWakeWordOfPowerBleasdale5 = 1205,
+    AlanWakeWordOfPowerBleasdale6 = 1206,
+    AlanWakeWordOfPowerBleasdale7 = 1207,
+    AlanWakeWordOfPowerBleasdale8 = 1208,
+    AlanWakeWordOfPowerBleasdale9 = 1209,
+    AlanWakeWordOfPowerBleasdale10 = 1210,
+    AlanWakeWordOfPowerBleasdale11 = 1211,
+    AlanWakeWordOfPowerBleasdale12 = 1212,
+    AlanWakeWordOfPowerBleasdale13 = 1213,
+    AlanWakeWordOfPowerBleasdale14 = 1214,
+    AlanWakeWordOfPowerBleasdale15 = 1215,
+    AlanWakeWordOfPowerBleasdale16 = 1216,
+    AlanWakeWordOfPowerBleasdale17 = 1217,
+    AlanWakeWordOfPowerBleasdale18 = 1218,
+    AlanWakeWordOfPowerBleasdale19 = 1219,
+    AlanWakeWordOfPowerBleasdale20 = 1220,
+    AlanWakeWordOfPowerDiner1 = 1251,
+    AlanWakeWordOfPowerDiner2 = 1252,
+    AlanWakeWordOfPowerDiner3 = 1253,
+    AlanWakeWordOfPowerDiner4 = 1254,
+    AlanWakeWordOfPowerDiner5 = 1255,
+    AlanWakeWordOfPowerDiner6 = 1256,
+    AlanWakeWordOfPowerDiner7 = 1257,
+    AlanWakeWordOfPowerDiner8 = 1258,
+    AlanWakeWordOfPowerDiner9 = 1259,
+    AlanWakeWordOfPowerDiner10 = 1260,
+    AlanWakeWordOfPowerDiner11 = 1261,
+    AlanWakeWordOfPowerDiner12 = 1262,
+    AlanWakeWordOfPowerDiner13 = 1263,
+    AlanWakeWordOfPowerDiner14 = 1264,
+    AlanWakeWordOfPowerDiner15 = 1265,
+    AlanWakeWordOfPowerDiner16 = 1266,
+    AlanWakeWordOfPowerDiner17 = 1267,
+    AlanWakeWordOfPowerDiner18 = 1268,
+    AlanWakeWordOfPowerDiner19 = 1269,
+    AlanWakeWordOfPowerDiner20 = 1270,
+};
+
+enum class Unity_Services_CloudCode_GeneratedBindings_Shared_Services_Banhammer_BanReason : int32_t {
+    Unknown = 0,
+    Hacking = 1,
+    HateSpeech = 2,
+    Griefing = 3,
+    VerbalAbuse = 4,
+    OffensiveName = 5,
+    ExternalHarassment = 6,
+};
+
+enum class Unity_Services_CloudCode_GeneratedBindings_Shared_Data_SaveCommandType : int32_t {
+    AddLevel = 0,
+    SetLevel = 1,
+    RemoveLevel = 2,
+    AddMoney = 3,
+    RemoveMoney = 4,
+    SetMoney = 5,
+    GrantEquipment = 6,
+    GrantAchievement = 7,
+    AddPrestige = 8,
+    SetPrestige = 9,
+    AddItem = 10,
+    RemoveItem = 11,
+    SetExperience = 12,
+    AddExperience = 13,
+    RemoveExperience = 14,
+};
+
+enum class Unity_Services_CloudCode_GeneratedBindings_Moderation_Contracts_ReportPlayerRequestPlatform : int32_t {
+    Steam = 0,
+    PlayStation = 1,
+    Xbox = 2,
+    Nintendo = 3,
+    Vive = 4,
+};
+
+enum class Unity_Services_Leaderboards_Exceptions_LeaderboardsExceptionReason : int32_t {
+    Unknown = 0,
+    NoInternetConnection = 1,
+    ProjectIdMissing = 2,
+    PlayerIdMissing = 3,
+    AccessTokenMissing = 4,
+    InvalidArgument = 5,
+    LeaderboardNotBucketed = 6,
+    LeaderboardBucketed = 7,
+    LeaderboardNotTiered = 8,
+    Unauthorized = 9,
+    LeaderboardNotFound = 10,
+    EntryNotFound = 11,
+    VersionNotFound = 12,
+    BucketNotFound = 13,
+    TierNotFound = 14,
+    NotFound = 15,
+    TooManyRequests = 16,
+    ServiceUnavailable = 17,
+    ScoreSubmissionRequired = 18,
+};
+
+enum class Unity_Services_Authentication_AuthenticationState : int32_t {
+    SignedOut = 0,
+    SigningIn = 1,
+    Authorized = 2,
+    Refreshing = 3,
+    Expired = 4,
+};
+
+enum class Unity_Services_Authentication_WebRequestVerb : int32_t {
+    Delete = 0,
+    Get = 1,
+    Head = 2,
+    Options = 3,
+    Patch = 4,
+    Post = 5,
+    Put = 6,
+};
+
+enum class Unity_Services_Authentication_Shared_ApiExceptionType : int32_t {
+    InvalidParameters = 0,
+    Network = 1,
+    Http = 2,
+    Deserialization = 3,
+};
+
+enum class Unity_Services_Authentication_PlayerAccounts_PlayerAccountState : int32_t {
+    SignedOut = 0,
+    SigningIn = 1,
+    Authorized = 2,
+    Refreshing = 3,
+    Expired = 4,
+};
+
+enum class Unity_Services_Authentication_PlayerAccounts_WebRequestVerb : int32_t {
+    Get = 0,
+    Post = 1,
+    Put = 2,
+    Delete = 3,
+};
+
+enum class Unity_Services_Wire_Protocol_Internal_CentrifugeErrorCode : int32_t {
+    ErrorInternal = 100,
+    ErrorUnauthorized = 101,
+    ErrorUnknownChannel = 102,
+    ErrorPermissionDenied = 103,
+    ErrorMethodNotFound = 104,
+    ErrorAlreadySubscribed = 105,
+    ErrorLimitExceeded = 106,
+    ErrorBadRequest = 107,
+    ErrorNotAvailable = 108,
+    ErrorTokenExpired = 109,
+    ErrorExpired = 110,
+    ErrorTooManyRequests = 111,
+    ErrorUnrecoverablePosition = 112,
+};
+
+enum class Unity_Services_Wire_Internal_CentrifugeCloseCode : int32_t {
+    WebsocketNotSet = 0,
+    WebsocketNormal = 1000,
+    WebsocketAway = 1001,
+    WebsocketProtocolError = 1002,
+    WebsocketUnsupportedData = 1003,
+    WebsocketUndefined = 1004,
+    WebsocketNoStatus = 1005,
+    WebsocketAbnormal = 1006,
+    WebsocketInvalidData = 1007,
+    WebsocketPolicyViolation = 1008,
+    WebsocketTooBig = 1009,
+    WebsocketMandatoryExtension = 1010,
+    WebsocketServerError = 1011,
+    WebsocketTlsHandshakeFailure = 1015,
+    Normal = 3000,
+    Shutdown = 3001,
+    InvalidToken = 3002,
+    BadRequest = 3003,
+    InternalServerError = 3004,
+    Expired = 3005,
+    SubscriptionExpired = 3006,
+    Stale = 3007,
+    Slow = 3008,
+    WriteError = 3009,
+    InsufficientState = 3010,
+    ForceReconnect = 3011,
+    ForceNoReconnect = 3012,
+    ConnectionLimit = 3013,
+    ChannelLimit = 3014,
+};
+
+enum class Unity_Services_Wire_Internal_SubscriptionState : int32_t {
+    Unsubscribed = 0,
+    Synced = 1,
+    Unsynced = 2,
+    Error = 3,
+    Subscribing = 4,
+};
+
+enum class Unity_Services_Wire_Internal_WebSocketCloseCode : int32_t {
+    NotSet = 0,
+    Normal = 1000,
+    Away = 1001,
+    ProtocolError = 1002,
+    UnsupportedData = 1003,
+    Undefined = 1004,
+    NoStatus = 1005,
+    Abnormal = 1006,
+    InvalidData = 1007,
+    PolicyViolation = 1008,
+    TooBig = 1009,
+    MandatoryExtension = 1010,
+    ServerError = 1011,
+    TlsHandshakeFailure = 1015,
+};
+
+enum class Unity_Services_Wire_Internal_WebSocketState : int32_t {
+    Connecting = 0,
+    Open = 1,
+    Closing = 2,
+    Closed = 3,
+};
+
+enum class Unity_Services_RemoteConfig_ConfigOrigin : int32_t {
+    Default = 0,
+    Cached = 1,
+    Remote = 2,
+};
+
+enum class Unity_Services_RemoteConfig_ConfigRequestStatus : int32_t {
+    None = 0,
+    Failed = 1,
+    Success = 2,
+    Pending = 3,
+};
+
+enum class Unity_Properties_InstantiationKind : int32_t {
+    Activator = 0,
+    PropertyBagOverride = 1,
+    NotInstantiatable = 2,
+};
+
+enum class Unity_Properties_PropertyPathPartKind : int32_t {
+    Name = 0,
+    Index = 1,
+    Key = 2,
+};
+
+enum class Unity_Properties_TypeGenerationOptions : int32_t {
+    None = 0,
+    ValueType = 2,
+    ReferenceType = 4,
+    Default = 6,
+};
+
+enum class Unity_Properties_VisitExceptionKind : int32_t {
+    None = 0,
+    Internal = 1,
+    Visitor = 2,
+    All = 3,
+};
+
+enum class Unity_Properties_VisitReturnCode : int32_t {
+    Ok = 0,
+    NullContainer = 1,
+    InvalidContainerType = 2,
+    MissingPropertyBag = 3,
+    InvalidPath = 4,
+    InvalidCast = 5,
+    AccessViolation = 6,
+};
+
+enum class Unity_Microsoft_GDK_ST_ConsoleGeneration : int32_t {
+    XboxOne = 0,
+    Scarlett = 1,
+};
+
+enum class Unity_Microsoft_GDK_ST_DeviceFamily : int32_t {
+    XboxOne = 0,
+    Scarlett = 1,
+    PC = 2,
+};
+
+enum class Unity_Microsoft_GDK_ST_ExecutableArchitecture : int32_t {
+    x64 = 0,
+    ARM64 = 1,
+};
+
+enum class Unity_Microsoft_GDK_ST_ForegroundText : int32_t {
+    light = 0,
+    dark = 1,
+};
+
+enum class Unity_Microsoft_GDK_ST_GameSaveNoCodePcRootRelativeLocation : int32_t {
+    AppData = 0,
+    Public = 1,
+    LocalAppData = 2,
+    LocalAppDataLow = 3,
+    ProgramData = 4,
+    SavedGames = 5,
+    UserProfile = 6,
+};
+
+enum class Unity_Microsoft_GDK_ST_KnownDependency : int32_t {
+    DX11 = 0,
+    VC11 = 1,
+    VC12 = 2,
+    VC14 = 3,
+};
+
+enum class Unity_Microsoft_GDK_ST_MemoryConfig : int32_t {
+    Standard = 0,
+    Advanced = 1,
+};
+
+enum class Unity_Microsoft_GDK_ST_ProcessorArchitecture : int32_t {
+    x64 = 0,
+    x86 = 1,
+};
+
+enum class Unity_Microsoft_GDK_Tools_GameConfigLanguages : int32_t {
+    en_US = 0,
+    en_CA = 1,
+    en_AU = 2,
+    en_GB = 3,
+    en_NZ = 4,
+    en_IE = 5,
+    en_CZ = 6,
+    en_GR = 7,
+    en_HK = 8,
+    en_HU = 9,
+    en_IN = 10,
+    en_IL = 11,
+    en_SA = 12,
+    en_SG = 13,
+    en_SK = 14,
+    en_ZA = 15,
+    en_AE = 16,
+    ar_AE = 17,
+    ar_SA = 18,
+    cs_CZ = 19,
+    nl_BE = 20,
+    nl_NL = 21,
+    fr_FR = 22,
+    fr_CA = 23,
+    fr_BE = 24,
+    fr_CH = 25,
+    it_IT = 26,
+    es_AR = 27,
+    es_ES = 28,
+    es_MX = 29,
+    es_CL = 30,
+    es_CO = 31,
+    de_DE = 32,
+    de_AT = 33,
+    de_CH = 34,
+    he_IL = 35,
+    hu_HU = 36,
+    pt_PT = 37,
+    pt_BR = 38,
+    ru_RU = 39,
+    pl_PL = 40,
+    zh_CN = 41,
+    zh_HK = 42,
+    zh_SG = 43,
+    zh_TW = 44,
+    da_DK = 45,
+    fi_FI = 46,
+    ja_JP = 47,
+    nb_NO = 48,
+    ko_KR = 49,
+    sk_SK = 50,
+    sv_SE = 51,
+    tr_TR = 52,
+};
+
+enum class Unity_Hierarchy_HierarchyNodeFlags : int32_t {
+    None = 0,
+    Expanded = 1,
+    Selected = 2,
+    Cut = 4,
+    Hidden = 8,
+};
+
+enum class Unity_Hierarchy_HierarchyPropertyStorageType : int32_t {
+    Sparse = 0,
+    Dense = 1,
+    Blob = 2,
+    Default = 1,
+};
+
+enum class Unity_Hierarchy_HierarchySearchFilterOperator : int32_t {
+    Equal = 0,
+    Contains = 1,
+    Greater = 2,
+    GreaterOrEqual = 3,
+    Lesser = 4,
+    LesserOrEqual = 5,
+    NotEqual = 6,
+    Not = 7,
+};
+
+enum class Unity_AI_Navigation_CollectObjects : int32_t {
+    All = 0,
+    Volume = 1,
+    Children = 2,
+    MarkedWithModifier = 3,
+};
+
+enum class UIBehaviour_u__d20__d38__d2e__d21__d22__d2b__d31__d2b__d29_ : int32_t {
+    PointerEnter = 0,
+    PointerExit = 1,
+    PointerDown = 2,
+    PointerUp = 3,
+    PointerClick = 4,
+    PointerDoubleClick = 5,
+    PointerLongClick = 6,
+    PointerLeftClick = 7,
+    PointerMiddleClick = 8,
+    PointerRightClick = 9,
+    Selected = 10,
+    Deselected = 11,
+    Submit = 12,
+};
+
+enum class UIButtonId_u__d20__d31__d2e__d32__d39__d2d__d2c__d2b__d22_ : int32_t {
+    Create = 0,
+    Credits = 1,
+    Join = 2,
+    Multiplayer = 3,
+    Options = 4,
+    Singleplayer = 5,
+    TwitchDrops = 6,
+};
+
+enum class UIButtonId_u__d36__d33__d23__d24__d34__d3b__d24__d2c__d2d_ : int32_t {
+    Back = 0,
+    Next = 1,
+    Quit = 2,
+};
+
+enum class UIButtonId_u__d37__d2a__d21__d1e__d31__d2e__d2f__d29__d38_ : int32_t {
+    ChangeDifficulty = 0,
+};
+
+enum class UIViewId_u__d1d__d2a__d32__d1c__d2c__d36__d3b__d26__d35_ : int32_t {
+    CreateLobby = 0,
+    Credits = 1,
+    DifficultySelection = 2,
+    Error = 3,
+    EULA = 4,
+    JoinPrivateRoom = 5,
+    Language = 6,
+    LoadingMap = 7,
+    Lobby = 8,
+    MainMenu = 9,
+    PhotoSensitivity = 10,
+    PostGame = 11,
+    ServerBrowser = 12,
+};
+
+enum class UIMenuCamera_u__d3b__d2f__d39__d25__d1d__d23__d2b__d28__d39_ : int32_t {
+    Idle = 0,
+    Running = 1,
+    Processing = 2,
+};
+
+enum class BackButtonNode_u__d2a__d38__d28__d39__d38__d24__d2e__d20__d21_ : int32_t {
+    Disable = 0,
+    Enable = 1,
+    EnableByForce = 2,
+};
+
+enum class PortalNode_u__d35__d33__d2d__d2c__d2d__d36__d39__d22__d2a_ : int32_t {
+    Signal = 0,
+    UIButton = 1,
+    UIToggle = 2,
+    UIView = 3,
+};
+
+enum class UIOutputPortData_u__d27__d37__d35__d2a__d1f__d2f__d2f__d33__d30_ : int32_t {
+    TimeDelay = 0,
+    Signal = 1,
+    UIButton = 2,
+    UIToggle = 3,
+    UIView = 4,
+};
+
+enum class UISelectable_u__d2b__d26__d34__d29__d31__d1c__d36__d1d__d20_ : int32_t {
+    Button = 0,
+    Toggle = 1,
+};
+
+enum class UIToggleGroup_u__d20__d38__d24__d28__d2d__d38__d37__d26__d1e_ : int32_t {
+    Passive = 0,
+    OneToggleOn = 1,
+    OneToggleOnEnforced = 2,
+    AnyToggleOnEnforced = 3,
+};
+
+enum class UIToggleGroup_u__d27__d23__d1d__d1f__d30__d26__d39__d38__d31_ : int32_t {
+    Disabled = 0,
+    Hierarchy = 1,
+    GameObjectName = 2,
+    ToggleName = 3,
+};
+
+enum class UIToggleGroup_u__d31__d26__d20__d26__d38__d1f__d2c__d39__d2a_ : int32_t {
+    Off = 0,
+    On = 1,
+    MixedValues = 2,
+};
+
+enum class SignalPayload_u__d1f__d24__d2c__d3a__d38__d2d__d30__d33__d37_ : int32_t {
+    None = 0,
+    Integer = 1,
+    Boolean = 2,
+    Float = 3,
+    String = 4,
+    Color = 5,
+    Vector2 = 6,
+    Vector3 = 7,
+    Vector4 = 8,
+};
+
+enum class SignalProvider_u__d22__d1e__d28__d29__d26__d28__d24__d2f__d26__u__d30__d30__d39__d2d__d1c__d31__d34__d23__d2d__u__d30__d1d__d1d__d27__d1c__d26__d20__d30__d29_ : int32_t {
+    Click = 0,
+    DoubleClick = 1,
+    Down = 2,
+    Enter = 3,
+    Exit = 4,
+    LeftClick = 5,
+    LongClick = 6,
+    MiddleClick = 7,
+    RightClick = 8,
+    Up = 9,
+};
+
+enum class SignalProvider_u__d22__d1e__d28__d29__d26__d28__d24__d2f__d26__u__d22__d32__d30__d2f__d29__d2b__d30__d33__d26__u__d2c__d21__d35__d29__d32__d22__d2e__d37__d1c_ : int32_t {
+    Deselected = 0,
+    Selected = 1,
+    Submit = 2,
+};
+
+enum class SignalProvider_u__d24__d2d__d26__d25__d35__d3a__d2e__d2c__d2a__u__d21__d37__d1c__d2c__d31__d36__d1c__d28__d2d__u__d32__d1c__d36__d21__d2f__d2e__d1f__d1d__d2f_ : int32_t {
+    BackButton = 0,
+};
+
+enum class SceneLoader_u__d23__d2f__d37__d25__d21__d35__d29__d36__d27_ : int32_t {
+    Idle = 0,
+    LoadScene = 1,
+    Loading = 2,
+    SceneLoaded = 3,
+    ActivatingScene = 4,
+};
+
+enum class ProgressTarget_u__d27__d29__d35__d25__d1c__d24__d1d__d31__d27_ : int32_t {
+    Progress = 0,
+    Value = 1,
+};
+
+enum class ReactorController_LodDistanceMode : int32_t {
+    Manual = 0,
+    Automatic = 1,
+};
+
+enum class PivotNode_u__d28__d36__d2a__d38__d29__d37__d1d__d1e__d2a_ : int32_t {
+    Horizontal = 0,
+    HorizontalReversed = 1,
+    Vertical = 2,
+    VerticalReversed = 3,
+};
+
+enum class ModyAction_u__d25__d32__d23__d28__d33__d23__d28__d2d__d2c_ : int32_t {
+    Disabled = 0,
+    Idle = 1,
+    StartDelay = 2,
+    OnStart = 3,
+    Run = 4,
+    OnFinish = 5,
+    Cooldown = 6,
+};
+
+enum class u__d37__d3b__d2f__d1f__d34__d29__d20__d2b__d2e__u__d31__d36__d36__d2a__d22__d2b__d27__d1f__d33_ : int32_t {
+    Assert = 0,
+    Error = 1,
+    Warning = 2,
+    Log = 3,
+    Exception = 4,
+};
+
+enum class ArcSensor_u__d23__d24__d37__d22__d20__d38__d24__d2b__d29_ : int32_t {
+    Bezier = 0,
+    Ballistic = 1,
+};
+
+enum class ArcSensor2D_u__d27__d35__d36__d2a__d37__d31__d3b__d36__d27_ : int32_t {
+    Bezier = 0,
+    Ballistic = 1,
+};
+
+enum class BooleanSensor_u__d22__d37__d2a__d2f__d34__d37__d2c__d22__d2c_ : int32_t {
+    And = 0,
+    Or = 1,
+    ExclusiveOr = 2,
+};
+
+enum class NavMeshSensor_u__d34__d2f__d3b__d31__d2d__d24__d20__d2e__d2c_ : int32_t {
+    Ray = 0,
+    Sample = 1,
+    ClosestEdge = 2,
+};
+
+enum class RangeSensor_u__d25__d37__d28__d1c__d22__d3b__d30__d22__d2a_ : int32_t {
+    Sphere = 0,
+    Box = 1,
+    Capsule = 2,
+    SphereNonPhysics = 3,
+};
+
+enum class RangeSensor2D_u__d38__d28__d2d__d1d__d38__d35__d39__d33__d3a_ : int32_t {
+    Circle = 0,
+    Box = 1,
+    Capsule = 2,
+};
+
+enum class RaySensor_u__d21__d20__d22__d2b__d28__d38__d29__d1d__d2e_ : int32_t {
+    Ray = 0,
+    Sphere = 1,
+    Box = 2,
+    Capsule = 3,
+};
+
+enum class RaySensor2D_u__d2f__d31__d2d__d36__d2b__d23__d1f__d1e__d31_ : int32_t {
+    Ray = 0,
+    Circle = 1,
+    Box = 2,
+    Capsule = 3,
+};
+
+enum class MapStrengthByDistanceProcessor_u__d25__d22__d21__d1c__d33__d36__d2e__d39__d3a_ : int32_t {
+    Multiply = 0,
+    Set = 1,
+};
+
+enum class MapStrengthByTagProcessor_u__d27__d31__d23__d33__d33__d2d__d1c__d27__d21_ : int32_t {
+    Multiply = 0,
+    Set = 1,
+};
+
+enum class u__d24__d27__d23__d1f__d26__d28__d22__d28__d2f__u__d1d__d2c__d1e__d1d__d22__d24__d33__d1f__d2b_ : int32_t {
+    HorizontalAngle = 0,
+    CentralAngle = 1,
+};
+
+enum class u__d24__d27__d23__d1f__d26__d28__d22__d28__d2f__u__d20__d28__d36__d34__d37__d2f__d2f__d32__d29_ : int32_t {
+    Center = 0,
+    Origin = 1,
+    BoundingBox = 2,
+};
+
+enum class u__d2a__d2f__d38__d3b__d26__d1e__d2b__d21__d27__u__d35__d3a__d2c__d30__d32__d1d__d33__d2d__d2d_ : int32_t {
+    ReadOnly = 2,
+    DontDraw = 3,
+};
+
+enum class u__d1d__d1f__d2b__d21__d38__d20__d32__d24__d28__u__d2f__d2c__d38__d1c__d2c__d38__d2b__d33__d2d_ : int32_t {
+    GetComponent = 0,
+    GetComponentInParent = 1,
+    GetComponentInChildren = 2,
+};
+
+enum class PulseRoutine_u__d26__d1e__d28__d24__d29__d3b__d37__d2c__d31_ : int32_t {
+    Manual = 0,
+    FixedInterval = 1,
+    EachFrame = 2,
+};
+
+enum class PulseRoutine_u__d2c__d30__d32__d35__d31__d1c__d29__d24__d29_ : int32_t {
+    Update = 0,
+    FixedUpdate = 1,
+};
+
+enum class SteerDanger_u__d2a__d20__d34__d1f__d2e__d2c__d36__d32__d1d_ : int32_t {
+    RadialInterpolation = 0,
+    SignalStrength = 1,
+};
+
+enum class SteerInterest_u__d3a__d37__d2f__d30__d29__d20__d27__d1d__d2a_ : int32_t {
+    RadialInterpolation = 0,
+    SignalStrength = 1,
+};
+
+enum class SeekPosition_u__d3b__d32__d20__d1c__d1f__d27__d27__d2d__d29_ : int32_t {
+    Transform = 0,
+    Point = 1,
+};
+
+enum class NavMeshPathfinder_u__d30__d21__d1e__d2c__d26__d23__d30__d35__d25_ : int32_t {
+    None = 0,
+    SeekTransform = 1,
+    SeekPosition = 2,
+};
+
+enum class Image_FillMethod : int32_t {
+    Horizontal = 0,
+    Vertical = 1,
+    Radial90 = 2,
+    Radial180 = 3,
+    Radial360 = 4,
+};
+
+enum class Image_Origin180 : int32_t {
+    Bottom = 0,
+    Left = 1,
+    Top = 2,
+    Right = 3,
+};
+
+enum class Image_Origin360 : int32_t {
+    Bottom = 0,
+    Right = 1,
+    Top = 2,
+    Left = 3,
+};
+
+enum class Image_Origin90 : int32_t {
+    BottomLeft = 0,
+    TopLeft = 1,
+    TopRight = 2,
+    BottomRight = 3,
+};
+
+enum class Image_OriginHorizontal : int32_t {
+    Left = 0,
+    Right = 1,
+};
+
+enum class Image_OriginVertical : int32_t {
+    Bottom = 0,
+    Top = 1,
+};
+
+enum class Image_Type : int32_t {
+    Simple = 0,
+    Sliced = 1,
+    Tiled = 2,
+    Filled = 3,
+};
+
+enum class MinMaxSlider_DragState : int32_t {
+    MinThumb = 0,
+    MaxThumb = 1,
+    MiddleThumb = 2,
+    NoThumb = 3,
+};
+
+enum class Columns_StretchMode : int32_t {
+    Grow = 0,
+    GrowAndFill = 1,
+};
+
+enum class ScrollView_NestedInteractionKind : int32_t {
+    Default = 0,
+    StopScrolling = 1,
+    ForwardScrolling = 2,
+};
+
+enum class ScrollView_TouchScrollBehavior : int32_t {
+    Unrestricted = 0,
+    Elastic = 1,
+    Clamped = 2,
+};
+
+enum class ScrollView_TouchScrollingResult : int32_t {
+    Apply = 0,
+    Forward = 1,
+    Block = 2,
+};
+
+enum class Slider_Axis : int32_t {
+    Horizontal = 0,
+    Vertical = 1,
+};
+
+enum class Slider_Direction : int32_t {
+    LeftToRight = 0,
+    RightToLeft = 1,
+    BottomToTop = 2,
+    TopToBottom = 3,
+};
+
+enum class Toggle_ToggleTransition : int32_t {
+    None = 0,
+    Fade = 1,
+};
+
+enum class DefaultEventSystem_UpdateMode : int32_t {
+    Always = 0,
+    IgnoreIfAppNotFocused = 1,
+};
+
+enum class DragEventsProcessor_DragState : int32_t {
+    None = 0,
+    CanStartDrag = 1,
+    Dragging = 2,
+};
+
+enum class DropdownMenuAction_Status : int32_t {
+    None = 0,
+    Normal = 1,
+    Disabled = 2,
+    Checked = 4,
+    Hidden = 8,
+};
+
+enum class EventBase_EventPropagation : int32_t {
+    None = 0,
+    Bubbles = 1,
+    TricklesDown = 2,
+    SkipDisabledElements = 4,
+    BubblesOrTricklesDown = 3,
+};
+
+enum class EventBase_LifeCycleStatus : int32_t {
+    None = 0,
+    PropagationStopped = 1,
+    ImmediatePropagationStopped = 2,
+    Dispatching = 4,
+    Pooled = 8,
+    IMGUIEventIsValid = 16,
+    PropagateToIMGUI = 32,
+    Dispatched = 64,
+    Processed = 128,
+    ProcessedByFocusController = 256,
+};
+
+enum class NavigationMoveEvent_Direction : int32_t {
+    None = 0,
+    Left = 1,
+    Up = 2,
+    Right = 3,
+    Down = 4,
+    Next = 5,
+    Previous = 6,
+};
+
+enum class PointerDeviceState_LocationFlag : int32_t {
+    None = 0,
+    OutsidePanel = 1,
+};
+
+enum class UIDocument_WorldSpaceSizeMode : int32_t {
+    Dynamic = 0,
+    Fixed = 1,
+};
+
+enum class MeshGenerationContext_MeshFlags : int32_t {
+    None = 0,
+    SkipDynamicAtlas = 2,
+    IsUsingVectorImageGradients = 4,
+    SliceTiled = 8,
+};
+
+enum class Angle_Unit : int32_t {
+    Degree = 0,
+    Gradian = 1,
+    Radian = 2,
+    Turn = 3,
+    None = 4,
+};
+
+enum class VisualElement_MeasureMode : int32_t {
+    Undefined = 0,
+    Exactly = 1,
+    AtMost = 2,
+};
+
+enum class VisualElement_RenderTargetMode : int32_t {
+    None = 0,
+    NoColorConversion = 1,
+    LinearToGamma = 2,
+    GammaToLinear = 3,
+};
+
+enum class Length_Unit : int32_t {
+    Pixel = 0,
+    Percent = 1,
+    Auto = 2,
+    None = 3,
+};
+
+enum class StylePropertyAnimationSystem_TransitionState : int32_t {
+    None = 0,
+    Running = 1,
+    Started = 2,
+    Ended = 4,
+    Canceled = 8,
+};
+
+enum class StyleSheet_OrderedSelectorType : int32_t {
+    None = -1,
+    Name = 0,
+    Type = 1,
+    Class = 2,
+    Length = 3,
+};
+
+enum class StyleVariableResolver_Result : int32_t {
+    Valid = 0,
+    Invalid = 1,
+    NotFound = 2,
+};
+
+enum class UxmlAttributeDescription_Use : int32_t {
+    None = 0,
+    Optional = 1,
+    Prohibited = 2,
+    Required = 3,
+};
+
+enum class UxmlSerializedData_UxmlAttributeFlags : int32_t {
+    Ignore = 0,
+    OverriddenInUxml = 1,
+    DefaultValue = 2,
+};
+
+enum class VisualElementFocusRing_DefaultFocusOrder : int32_t {
+    ChildOrder = 0,
+    PositionXY = 1,
+    PositionYX = 2,
+};
+
+enum class BaseVisualTreeHierarchyTrackerUpdater_State : int32_t {
+    Waiting = 0,
+    TrackingAddOrMove = 1,
+    TrackingRemove = 2,
+};
+
+enum class Utility_GPUBufferType : int32_t {
+    Vertex = 0,
+    Index = 1,
+};
+
+enum class RenderChain_VisualChangesProcessor_VisualsProcessingType : int32_t {
+    Head = 0,
+    Tail = 1,
+};
+
+enum class LayoutNodeData_FlexStatus : int32_t {
+    IsDirty = 1,
+    HasNewLayout = 4,
+    DependsOnParentSize = 64,
+    Fixed = 8,
+    MinViolation = 16,
+    MaxViolation = 32,
+};
+
+enum class LayoutNative_LayoutLogEventType : int32_t {
+    None = 0,
+    Error = 1,
+    Measure = 2,
+    Layout = 3,
+    CacheUsage = 4,
+    BeginLayout = 5,
+    EndLayout = 6,
+};
+
+enum class Dimension_Unit : int32_t {
+    Unitless = 0,
+    Pixel = 1,
+    Percent = 2,
+    Second = 3,
+    Millisecond = 4,
+    Degree = 5,
+    Gradian = 6,
+    Radian = 7,
+    Turn = 8,
+};
+
+enum class XRBaseController_UpdateType : int32_t {
+    UpdateAndBeforeRender = 0,
+    Update = 1,
+    BeforeRender = 2,
+    Fixed = 3,
+};
+
+enum class XRBaseControllerInteractor_InputTriggerType : int32_t {
+    State = 0,
+    StateChange = 1,
+    Toggle = 2,
+    Sticky = 3,
+};
+
+enum class XRInteractionRuntimeSettings_ManagerCreationMode : int32_t {
+    CreateAutomatically = 0,
+    Manual = 1,
+};
+
+enum class XRInteractionRuntimeSettings_ManagerRegistrationMode : int32_t {
+    FindAutomatically = 0,
+    Manual = 1,
+};
+
+enum class XRInteractionRuntimeSettings_ManagerSingletonMode : int32_t {
+    AllowMultiple = 0,
+    EnforceSingle = 1,
+};
+
+enum class XRInteractionUpdateOrder_UpdatePhase : int32_t {
+    Fixed = 0,
+    Dynamic = 1,
+    Late = 2,
+    OnBeforeRender = 3,
+};
+
+enum class ContinuousMoveProviderBase_GravityApplicationMode : int32_t {
+    AttemptingMove = 0,
+    Immediately = 1,
+};
+
+enum class DeviceBasedContinuousMoveProvider_InputAxes : int32_t {
+    Primary2DAxis = 0,
+    Secondary2DAxis = 1,
+};
+
+enum class DeviceBasedContinuousTurnProvider_InputAxes : int32_t {
+    Primary2DAxis = 0,
+    Secondary2DAxis = 1,
+};
+
+enum class DeviceBasedSnapTurnProvider_InputAxes : int32_t {
+    Primary2DAxis = 0,
+    Secondary2DAxis = 1,
+};
+
+enum class InputHelpers_Axis2D : int32_t {
+    None = 0,
+    PrimaryAxis2D = 1,
+    SecondaryAxis2D = 2,
+};
+
+enum class InputHelpers_Button : int32_t {
+    None = 0,
+    MenuButton = 1,
+    Trigger = 2,
+    Grip = 3,
+    TriggerButton = 4,
+    GripButton = 5,
+    PrimaryButton = 6,
+    PrimaryTouch = 7,
+    SecondaryButton = 8,
+    SecondaryTouch = 9,
+    Primary2DAxisTouch = 10,
+    Primary2DAxisClick = 11,
+    Secondary2DAxisTouch = 12,
+    Secondary2DAxisClick = 13,
+    PrimaryAxis2DUp = 14,
+    PrimaryAxis2DDown = 15,
+    PrimaryAxis2DLeft = 16,
+    PrimaryAxis2DRight = 17,
+    SecondaryAxis2DUp = 18,
+    SecondaryAxis2DDown = 19,
+    SecondaryAxis2DLeft = 20,
+    SecondaryAxis2DRight = 21,
+    TriggerPressed = 4,
+    GripPressed = 5,
+};
+
+enum class InputHelpers_ButtonReadType : int32_t {
+    None = 0,
+    Binary = 1,
+    Axis1D = 2,
+    Axis2DUp = 3,
+    Axis2DDown = 4,
+    Axis2DLeft = 5,
+    Axis2DRight = 6,
+};
+
+enum class LazyFollow_PositionFollowMode : int32_t {
+    None = 0,
+    Follow = 1,
+};
+
+enum class LazyFollow_RotationFollowMode : int32_t {
+    None = 0,
+    LookAt = 1,
+    LookAtWithWorldUp = 2,
+    Follow = 3,
+};
+
+enum class UIHoverEventArgs_UISystem : int32_t {
+    UnityUI = 0,
+    UIToolkit = 1,
+    Unknown = -1,
+};
+
+enum class XRUIInputModule_ActiveInputMode : int32_t {
+    InputManagerBindings = 0,
+    InputSystemActions = 1,
+    Both = 2,
+};
+
+enum class HandMenu_MenuHandedness : int32_t {
+    None = 0,
+    Left = 1,
+    Right = 2,
+    Either = 3,
+};
+
+enum class HandMenu_UpDirection : int32_t {
+    WorldUp = 0,
+    TransformUp = 1,
+    CameraUp = 2,
+};
+
+enum class BaseTeleportationInteractable_TeleportTrigger : int32_t {
+    OnSelectExited = 0,
+    OnSelectEntered = 1,
+    OnActivated = 2,
+    OnDeactivated = 3,
+    OnSelectExit = 0,
+    OnSelectEnter = 1,
+    OnActivate = 2,
+    OnDeactivate = 3,
+};
+
+enum class ConstrainedMoveProvider_GravityApplicationMode : int32_t {
+    AttemptingMove = 0,
+    Immediately = 1,
+};
+
+enum class XRBaseGrabTransformer_RegistrationMode : int32_t {
+    None = 0,
+    Single = 1,
+    Multiple = 2,
+    SingleAndMultiple = 3,
+};
+
+enum class XRDualGrabFreeTransformer_PoseContributor : int32_t {
+    First = 0,
+    Second = 1,
+    Average = 2,
+};
+
+enum class XRGeneralGrabTransformer_ConstrainedAxisDisplacementMode : int32_t {
+    ObjectRelative = 0,
+    ObjectRelativeWithLockedWorldUp = 1,
+    WorldAxisRelative = 2,
+};
+
+enum class XRGeneralGrabTransformer_ManipulationAxes : int32_t {
+    X = 1,
+    Y = 2,
+    Z = 4,
+    All = 7,
+};
+
+enum class XRGeneralGrabTransformer_TwoHandedRotationMode : int32_t {
+    FirstHandOnly = 0,
+    FirstHandDirectedTowardsSecondHand = 1,
+    TwoHandedAverage = 2,
+};
+
+enum class NearFarInteractor_NearCasterSortingStrategy : int32_t {
+    None = 0,
+    SquareDistance = 1,
+    InteractableBased = 2,
+    ClosestPointOnCollider = 3,
+};
+
+enum class NearFarInteractor_Region : int32_t {
+    None = 0,
+    Near = 1,
+    Far = 2,
+};
+
+enum class XRBaseInputInteractor_InputCompatibilityMode : int32_t {
+    Automatic = 0,
+    ForceDeprecatedInput = 1,
+    ForceInputReaders = 2,
+};
+
+enum class XRBaseInputInteractor_InputTriggerType : int32_t {
+    State = 0,
+    StateChange = 1,
+    Toggle = 2,
+    Sticky = 3,
+};
+
+enum class XRGazeInteractor_GazeAssistanceCalculation : int32_t {
+    FixedSize = 0,
+    ColliderSize = 1,
+};
+
+enum class XRPokeInteractor_QuerySnapVolumeInteraction : int32_t {
+    Ignore = 0,
+    Collide = 1,
+};
+
+enum class XRRayInteractor_AnchorRotationMode : int32_t {
+    RotateOverTime = 0,
+    MatchDirection = 1,
+};
+
+enum class XRRayInteractor_HitDetectionType : int32_t {
+    Raycast = 0,
+    SphereCast = 1,
+    ConeCast = 2,
+};
+
+enum class XRRayInteractor_LineType : int32_t {
+    StraightLine = 0,
+    ProjectileCurve = 1,
+    BezierCurve = 2,
+};
+
+enum class XRRayInteractor_QuerySnapVolumeInteraction : int32_t {
+    Ignore = 0,
+    Collide = 1,
+};
+
+enum class XRRayInteractor_RotateMode : int32_t {
+    RotateOverTime = 0,
+    MatchDirection = 1,
+};
+
+enum class CurveInteractionCaster_HitDetectionType : int32_t {
+    Raycast = 0,
+    SphereCast = 1,
+    ConeCast = 2,
+};
+
+enum class CurveInteractionCaster_QuerySnapVolumeInteraction : int32_t {
+    Ignore = 0,
+    Collide = 1,
+};
+
+enum class XRBaseInteractable_DistanceCalculationMode : int32_t {
+    TransformPosition = 0,
+    ColliderPosition = 1,
+    ColliderVolume = 2,
+};
+
+enum class XRBaseInteractable_MovementType : int32_t {
+    VelocityTracking = 0,
+    Kinematic = 1,
+    Instantaneous = 2,
+};
+
+enum class XRGrabInteractable_AttachPointCompatibilityMode : int32_t {
+    Default = 0,
+    Legacy = 1,
+};
+
+enum class InteractionAttachController_ManipulationXAxisMode : int32_t {
+    None = 0,
+    HorizontalRotation = 1,
+};
+
+enum class InteractionAttachController_ManipulationYAxisMode : int32_t {
+    None = 0,
+    VerticalRotation = 1,
+    Translate = 2,
+};
+
+enum class XRInputModalityManager_InputMode : int32_t {
+    None = 0,
+    TrackedHand = 1,
+    MotionController = 2,
+};
+
+enum class SimulatedDeviceLifecycleManager_DeviceMode : int32_t {
+    Controller = 0,
+    Hand = 1,
+    None = 2,
+};
+
+enum class SimulatedHandExpression_SequenceType : int32_t {
+    SingleFrame = 0,
+    MultiFrame = 1,
+};
+
+enum class XRDeviceSimulator_Axis2DTargets : int32_t {
+    None = 0,
+    Position = 1,
+    Primary2DAxis = 2,
+    Secondary2DAxis = 4,
+};
+
+enum class XRDeviceSimulator_DeviceMode : int32_t {
+    Controller = 0,
+    Hand = 1,
+};
+
+enum class XRDeviceSimulator_Space : int32_t {
+    Local = 0,
+    Parent = 1,
+    Screen = 2,
+};
+
+enum class XRDeviceSimulator_TargetedDevices : int32_t {
+    None = 0,
+    FPS = 1,
+    LeftDevice = 2,
+    RightDevice = 4,
+    HMD = 8,
+};
+
+enum class XRDeviceSimulator_TransformationMode : int32_t {
+    Translate = 0,
+    Rotate = 1,
+};
+
+enum class XRInteractionSimulator_HitType : int32_t {
+    None = 0,
+    Object = 1,
+    WorldUI = 2,
+    ScreenUI = 3,
+};
+
+enum class XRInputButtonReader_InputSourceMode : int32_t {
+    Unused = 0,
+    InputAction = 1,
+    InputActionReference = 2,
+    ObjectReference = 3,
+    ManualValue = 4,
+};
+
+enum class XRInputValueReader_InputSourceMode : int32_t {
+    Unused = 0,
+    InputAction = 1,
+    InputActionReference = 2,
+    ObjectReference = 3,
+    ManualValue = 4,
+};
+
+enum class SectorInteraction_Directions : int32_t {
+    None = 0,
+    North = 1,
+    South = 2,
+    East = 4,
+    West = 8,
+};
+
+enum class SectorInteraction_State : int32_t {
+    Centered = 0,
+    StartedValidDirection = 1,
+    StartedInvalidDirection = 2,
+};
+
+enum class SectorInteraction_SweepBehavior : int32_t {
+    Locked = 0,
+    AllowReentry = 1,
+    DisallowReentry = 2,
+    HistoryIndependent = 3,
+};
+
+enum class HapticsUtility_Controller : int32_t {
+    Left = 0,
+    Right = 1,
+    Both = 2,
+};
+
+enum class XRInputHapticImpulseProvider_InputSourceMode : int32_t {
+    Unused = 0,
+    InputAction = 1,
+    InputActionReference = 2,
+    ObjectReference = 3,
+};
+
+enum class XRInteractableAffordanceStateProvider_ActivateClickAnimationMode : int32_t {
+    None = 0,
+    Activated = 1,
+    Deactivated = 2,
+};
+
+enum class XRInteractableAffordanceStateProvider_SelectClickAnimationMode : int32_t {
+    None = 0,
+    SelectEntered = 1,
+    SelectExited = 2,
+};
+
+enum class XRInteractorAffordanceStateProvider_ActivateClickAnimationMode : int32_t {
+    None = 0,
+    Activated = 1,
+    Deactivated = 2,
+};
+
+enum class XRInteractorAffordanceStateProvider_SelectClickAnimationMode : int32_t {
+    None = 0,
+    SelectEntered = 1,
+    SelectExited = 2,
+};
+
+enum class ColorGradientLineRendererAffordanceReceiver_LineColorProperty : int32_t {
+    StartColor = 0,
+    EndColor = 1,
+};
+
+enum class CombinedLODManager_LodMode : int32_t {
+    Automatic = 0,
+    DebugLod = 1,
+};
+
+enum class CombinedLODManager_u__d25__d2f__d2b__d36__d28__d2e__d23__d22__d37_ : int32_t {
+    Automatic = 0,
+    Manual = 1,
+};
+
+enum class MeshCombineJobManager_CombineJobMode : int32_t {
+    CombineAtOnce = 0,
+    CombinePerFrame = 1,
+};
+
+enum class MeshCombineJobManager_ThreadAmountMode : int32_t {
+    AllThreads = 0,
+    HalfThreads = 1,
+    Custom = 2,
+};
+
+enum class MeshCombineJobManager_ThreadState : int32_t {
+    isFree = 0,
+    isReady = 1,
+    isRunning = 2,
+    hasError = 3,
+};
+
+enum class MeshCombiner_BackFaceTriangleMode : int32_t {
+    Transform = 0,
+    Box = 1,
+    Direction = 2,
+    EulerAngles = 3,
+};
+
+enum class MeshCombiner_HandleComponent : int32_t {
+    Disable = 0,
+    Destroy = 1,
+};
+
+enum class MeshCombiner_ObjectCenter : int32_t {
+    BoundsCenter = 0,
+    TransformPosition = 1,
+};
+
+enum class MeshCombiner_ObjectType : int32_t {
+    Normal = 0,
+    LodGroup = 1,
+    LodRenderer = 2,
+};
+
+enum class MeshCombiner_RebakeLightingMode : int32_t {
+    CopyLightmapUvs = 0,
+    RegenarateLightmapUvs = 1,
+};
+
+enum class MeshCombiner_SearchOptions_ComponentCondition : int32_t {
+    And = 0,
+    Or = 1,
+    Not = 2,
+};
+
+enum class MeshCombiner_SearchOptions_LODGroupSearchMode : int32_t {
+    LodGroup = 0,
+    LodRenderers = 1,
+};
+
+enum class MCS_FPSCounter_GUIType : int32_t {
+    DisplayRunning = 0,
+    DisplayResults = 1,
+    DisplayNothing = 2,
+};
+
+enum class UnityTls_unitytls_ciphersuite : int32_t {
+    UNITYTLS_CIPHERSUITE_INVALID = 16777215,
+};
+
+enum class UnityTls_unitytls_error_code : int32_t {
+    UNITYTLS_SUCCESS = 0,
+    UNITYTLS_INVALID_ARGUMENT = 1,
+    UNITYTLS_INVALID_FORMAT = 2,
+    UNITYTLS_INVALID_PASSWORD = 3,
+    UNITYTLS_INVALID_STATE = 4,
+    UNITYTLS_BUFFER_OVERFLOW = 5,
+    UNITYTLS_OUT_OF_MEMORY = 6,
+    UNITYTLS_INTERNAL_ERROR = 7,
+    UNITYTLS_NOT_SUPPORTED = 8,
+    UNITYTLS_ENTROPY_SOURCE_FAILED = 9,
+    UNITYTLS_STREAM_CLOSED = 10,
+    UNITYTLS_DER_PARSE_ERROR = 11,
+    UNITYTLS_KEY_PARSE_ERROR = 12,
+    UNITYTLS_SSL_ERROR = 13,
+    UNITYTLS_USER_CUSTOM_ERROR_START = 1048576,
+    UNITYTLS_USER_WOULD_BLOCK = 1048577,
+    UNITYTLS_USER_WOULD_BLOCK_READ = 1048578,
+    UNITYTLS_USER_WOULD_BLOCK_WRITE = 1048579,
+    UNITYTLS_USER_READ_FAILED = 1048580,
+    UNITYTLS_USER_WRITE_FAILED = 1048581,
+    UNITYTLS_USER_UNKNOWN_ERROR = 1048582,
+    UNITYTLS_SSL_NEEDS_VERIFY = 1048583,
+    UNITYTLS_HANDSHAKE_STEP = 1048584,
+    UNITYTLS_USER_CUSTOM_ERROR_END = 2097152,
+};
+
+enum class UnityTls_unitytls_log_level : int32_t {
+    UNITYTLS_LOGLEVEL_MIN = 0,
+    UNITYTLS_LOGLEVEL_FATAL = 0,
+    UNITYTLS_LOGLEVEL_ERROR = 1,
+    UNITYTLS_LOGLEVEL_WARN = 2,
+    UNITYTLS_LOGLEVEL_INFO = 3,
+    UNITYTLS_LOGLEVEL_DEBUG = 4,
+    UNITYTLS_LOGLEVEL_TRACE = 5,
+    UNITYTLS_LOGLEVEL_MAX = 5,
+};
+
+enum class UnityTls_unitytls_protocol : int32_t {
+    UNITYTLS_PROTOCOL_TLS_1_0 = 0,
+    UNITYTLS_PROTOCOL_TLS_1_1 = 1,
+    UNITYTLS_PROTOCOL_TLS_1_2 = 2,
+    UNITYTLS_PROTOCOL_INVALID = 3,
+};
+
+enum class UnityTls_unitytls_x509verify_result : uint32_t {
+    UNITYTLS_X509VERIFY_SUCCESS = 0,
+    UNITYTLS_X509VERIFY_NOT_DONE = 2147483648,
+    UNITYTLS_X509VERIFY_FATAL_ERROR = 4294967295,
+    UNITYTLS_X509VERIFY_FLAG_EXPIRED = 1,
+    UNITYTLS_X509VERIFY_FLAG_REVOKED = 2,
+    UNITYTLS_X509VERIFY_FLAG_CN_MISMATCH = 4,
+    UNITYTLS_X509VERIFY_FLAG_NOT_TRUSTED = 8,
+    UNITYTLS_X509VERIFY_FLAG_BADCRL_NOT_TRUSTED = 16,
+    UNITYTLS_X509VERIFY_FLAG_BADCRL_EXPIRED = 32,
+    UNITYTLS_X509VERIFY_FLAG_BADCERT_MISSING = 64,
+    UNITYTLS_X509VERIFY_FLAG_BADCERT_SKIP_VERIFY = 128,
+    UNITYTLS_X509VERIFY_FLAG_BADCERT_OTHER = 256,
+    UNITYTLS_X509VERIFY_FLAG_BADCERT_FUTURE = 512,
+    UNITYTLS_X509VERIFY_FLAG_BADCRL_FUTURE = 1024,
+    UNITYTLS_X509VERIFY_FLAG_BADCERT_KEY_USAGE = 2048,
+    UNITYTLS_X509VERIFY_FLAG_BADCERT_EXT_KEY_USAGE = 4096,
+    UNITYTLS_X509VERIFY_FLAG_BADCERT_NS_CERT_TYPE = 8192,
+    UNITYTLS_X509VERIFY_FLAG_BADCERT_BAD_MD = 16384,
+    UNITYTLS_X509VERIFY_FLAG_BADCERT_BAD_PK = 32768,
+    UNITYTLS_X509VERIFY_FLAG_BADCERT_BAD_KEY = 65536,
+    UNITYTLS_X509VERIFY_FLAG_BADCRL_BAD_MD = 131072,
+    UNITYTLS_X509VERIFY_FLAG_BADCRL_BAD_PK = 262144,
+    UNITYTLS_X509VERIFY_FLAG_BADCRL_BAD_KEY = 524288,
+    UNITYTLS_X509VERIFY_FLAG_USER_ERROR1 = 65536,
+    UNITYTLS_X509VERIFY_FLAG_USER_ERROR2 = 131072,
+    UNITYTLS_X509VERIFY_FLAG_USER_ERROR3 = 262144,
+    UNITYTLS_X509VERIFY_FLAG_USER_ERROR4 = 524288,
+    UNITYTLS_X509VERIFY_FLAG_USER_ERROR5 = 1048576,
+    UNITYTLS_X509VERIFY_FLAG_USER_ERROR6 = 2097152,
+    UNITYTLS_X509VERIFY_FLAG_USER_ERROR7 = 4194304,
+    UNITYTLS_X509VERIFY_FLAG_USER_ERROR8 = 8388608,
+    UNITYTLS_X509VERIFY_FLAG_UNKNOWN_ERROR = 134217728,
+};
+
+enum class MobileAuthenticatedStream_Operation : int32_t {
+    None = 0,
+    Handshake = 1,
+    Authenticated = 2,
+    Renegotiate = 3,
+    Read = 4,
+    Write = 5,
+    Close = 6,
+};
+
+enum class MobileAuthenticatedStream_OperationType : int32_t {
+    Read = 0,
+    Write = 1,
+    Renegotiate = 2,
+    Shutdown = 3,
+};
+
+enum class MonoBtlsBioMono_ControlCommand : int32_t {
+    Flush = 1,
+};
+
+enum class UriParser_UriQuirksVersion : int32_t {
+    V2 = 2,
+    V3 = 3,
+};
+
+enum class DerSequenceReader_DerTag : int32_t {
+    Boolean = 1,
+    Integer = 2,
+    BitString = 3,
+    OctetString = 4,
+    Null = 5,
+    ObjectIdentifier = 6,
+    UTF8String = 12,
+    Sequence = 16,
+    Set = 17,
+    PrintableString = 19,
+    T61String = 20,
+    IA5String = 22,
+    UTCTime = 23,
+    GeneralizedTime = 24,
+    BMPString = 30,
+};
+
+enum class MaskedTextProvider_CaseConversion : int32_t {
+    None = 0,
+    ToLower = 1,
+    ToUpper = 2,
+};
+
+enum class MaskedTextProvider_CharType : int32_t {
+    EditOptional = 1,
+    EditRequired = 2,
+    Separator = 4,
+    Literal = 8,
+    Modifier = 16,
+};
+
+enum class ContextAwareResult_StateFlags : int32_t {
+    None = 0,
+    CaptureIdentity = 1,
+    CaptureContext = 2,
+    ThreadSafeContextCopy = 4,
+    PostBlockStarted = 8,
+    PostBlockFinished = 16,
+};
+
+enum class CommandStream_PipelineEntryFlags : int32_t {
+    UserCommand = 1,
+    GiveDataStream = 2,
+    CreateDataConnection = 4,
+    DontLogParameter = 8,
+};
+
+enum class CommandStream_PipelineInstruction : int32_t {
+    Abort = 0,
+    Advance = 1,
+    Pause = 2,
+    Reread = 3,
+    GiveStream = 4,
+};
+
+enum class FtpControlStream_GetPathOption : int32_t {
+    Normal = 0,
+    AssumeFilename = 1,
+    AssumeNoFilename = 2,
+};
+
+enum class FtpWebRequest_RequestStage : int32_t {
+    CheckForError = 0,
+    RequestStarted = 1,
+    WriteReady = 2,
+    ReadReady = 3,
+    ReleaseConnection = 4,
+};
+
+enum class HttpListenerRequestUriBuilder_EncodingType : int32_t {
+    Primary = 0,
+    Secondary = 1,
+};
+
+enum class HttpListenerRequestUriBuilder_ParsingResult : int32_t {
+    Success = 0,
+    InvalidString = 1,
+    EncodingError = 2,
+};
+
+enum class WebHeaderCollection_RfcChar : int32_t {
+    High = 0,
+    Reg = 1,
+    Ctl = 2,
+    CR = 3,
+    LF = 4,
+    WS = 5,
+    Colon = 6,
+    Delim = 7,
+};
+
+enum class TimerThread_TimerNode_TimerState : int32_t {
+    Ready = 0,
+    Fired = 1,
+    Cancelled = 2,
+    Sentinel = 3,
+};
+
+enum class CookieCollection_Stamp : int32_t {
+    Check = 0,
+    Set = 1,
+    SetToUnused = 2,
+    SetToMaxUsed = 3,
+};
+
+enum class ContentDecodeStream_Mode : int32_t {
+    GZip = 0,
+    Deflate = 1,
+};
+
+enum class HttpConnection_InputState : int32_t {
+    RequestLine = 0,
+    Headers = 1,
+};
+
+enum class HttpConnection_LineState : int32_t {
+    None = 0,
+    CR = 1,
+    LF = 2,
+};
+
+enum class HttpWebRequest_NtlmAuthState : int32_t {
+    None = 0,
+    Challenge = 1,
+    Response = 2,
+};
+
+enum class MonoChunkParser_State : int32_t {
+    None = 0,
+    PartialSize = 1,
+    Body = 2,
+    BodyFinished = 3,
+    Trailer = 4,
+};
+
+enum class WebConnectionTunnel_NtlmAuthState : int32_t {
+    None = 0,
+    Challenge = 1,
+    Response = 2,
+};
+
+enum class ManagedWebSocket_MessageOpcode : int32_t {
+    Continuation = 0,
+    Text = 1,
+    Binary = 2,
+    Close = 8,
+    Ping = 9,
+    Pong = 10,
+};
+
+enum class ClientWebSocket_InternalState : int32_t {
+    Created = 0,
+    Connecting = 1,
+    Connected = 2,
+    Disposed = 3,
+};
+
+enum class ProxyElement_AutoDetectValues : int32_t {
+    False = 0,
+    True = 1,
+    Unspecified = -1,
+};
+
+enum class ProxyElement_BypassOnLocalValues : int32_t {
+    False = 0,
+    True = 1,
+    Unspecified = -1,
+};
+
+enum class ProxyElement_UseSystemDefaultValues : int32_t {
+    False = 0,
+    True = 1,
+    Unspecified = -1,
+};
+
+enum class InputAction_ActionFlags : int32_t {
+    WantsInitialStateCheck = 1,
+};
+
+enum class InputActionMap_Flags : int32_t {
+    NeedToResolveBindings = 1,
+    BindingResolutionNeedsFullReResolve = 2,
+    ControlsForEachActionInitialized = 4,
+    BindingsForEachActionInitialized = 8,
+};
+
+enum class InputActionRebindingExtensions_RebindingOperation_Flags : int32_t {
+    Started = 1,
+    Completed = 2,
+    Canceled = 4,
+    OnEventHooked = 8,
+    OnAfterUpdateHooked = 16,
+    DontIgnoreNoisyControls = 64,
+    DontGeneralizePathOfSelectedControl = 128,
+    AddNewBinding = 256,
+    SuppressMatchingEvents = 512,
+};
+
+enum class InputActionState_InteractionState_Flags : int32_t {
+    TimerRunning = 1,
+};
+
+enum class InputActionState_BindingState_Flags : int32_t {
+    ChainsWithNext = 1,
+    EndOfChain = 2,
+    Composite = 4,
+    PartOfComposite = 8,
+    InitialStateCheckPending = 16,
+    WantsInitialStateCheck = 32,
+};
+
+enum class InputActionState_TriggerState_Flags : int32_t {
+    HaveMagnitude = 1,
+    PassThrough = 2,
+    MayNeedConflictResolution = 4,
+    HasMultipleConcurrentActuations = 8,
+    InProcessing = 16,
+    Button = 32,
+    Pressed = 64,
+};
+
+enum class InputBinding_DisplayStringOptions : int32_t {
+    DontUseShortDisplayNames = 1,
+    DontOmitDevice = 2,
+    DontIncludeInteractions = 4,
+    IgnoreBindingOverrides = 8,
+};
+
+enum class InputBinding_Flags : int32_t {
+    None = 0,
+    Composite = 4,
+    PartOfComposite = 8,
+};
+
+enum class InputBinding_MatchOptions : int32_t {
+    EmptyGroupMatchesAny = 1,
+};
+
+enum class InputControlScheme_MatchResult_Result : int32_t {
+    AllSatisfied = 0,
+    MissingRequired = 1,
+    MissingOptional = 2,
+};
+
+enum class InputControlScheme_DeviceRequirement_Flags : int32_t {
+    None = 0,
+    Optional = 1,
+    Or = 2,
+};
+
+enum class InputInteractionContext_Flags : int32_t {
+    TimerHasExpired = 2,
+};
+
+enum class InputControl_ControlFlags : int32_t {
+    ConfigUpToDate = 1,
+    IsNoisy = 2,
+    IsSynthetic = 4,
+    IsButton = 8,
+    DontReset = 16,
+    SetupFinished = 32,
+    UsesStateFromOtherControl = 64,
+};
+
+enum class InputControlExtensions_Enumerate : int32_t {
+    IgnoreControlsInDefaultState = 1,
+    IgnoreControlsInCurrentState = 2,
+    IncludeSyntheticControls = 4,
+    IncludeNoisyControls = 8,
+    IncludeNonLeafControls = 16,
+};
+
+enum class InputControlPath_HumanReadableStringOptions : int32_t {
+    None = 0,
+    OmitDevice = 2,
+    UseShortNames = 4,
+};
+
+enum class InputControlPath_PathComponentType : int32_t {
+    Name = 0,
+    DisplayName = 1,
+    Usage = 2,
+    Layout = 3,
+};
+
+enum class InputProcessor_CachingPolicy : int32_t {
+    CacheResult = 0,
+    EvaluateOnEveryRead = 1,
+};
+
+enum class InputDevice_DeviceFlags : int32_t {
+    UpdateBeforeRender = 1,
+    HasStateCallbacks = 2,
+    HasControlsWithDefaultState = 4,
+    HasDontResetControls = 1024,
+    HasEventMerger = 8192,
+    HasEventPreProcessor = 16384,
+    Remote = 8,
+    Native = 16,
+    DisabledInFrontend = 32,
+    DisabledInRuntime = 128,
+    DisabledWhileInBackground = 256,
+    DisabledStateHasBeenQueriedFromRuntime = 64,
+    CanRunInBackground = 2048,
+    CanRunInBackgroundHasBeenQueried = 4096,
+};
+
+enum class InputRemoting_Flags : int32_t {
+    Sending = 1,
+    StartSendingOnConnect = 2,
+};
+
+enum class InputRemoting_MessageType : int32_t {
+    Connect = 0,
+    Disconnect = 1,
+    NewLayout = 2,
+    NewDevice = 3,
+    NewEvents = 4,
+    RemoveDevice = 5,
+    RemoveLayout = 6,
+    ChangeUsages = 7,
+    StartSending = 8,
+    StopSending = 9,
+};
+
+enum class InputManager_DeviceDisableScope : int32_t {
+    Everywhere = 0,
+    InFrontendOnly = 1,
+    TemporaryWhilePlayerIsInBackground = 2,
+};
+
+enum class InputSettings_BackgroundBehavior : int32_t {
+    ResetAndDisableNonBackgroundDevices = 0,
+    ResetAndDisableAllDevices = 1,
+    IgnoreFocus = 2,
+};
+
+enum class InputSettings_EditorInputBehaviorInPlayMode : int32_t {
+    PointersAndKeyboardsRespectGameViewFocus = 0,
+    AllDevicesRespectGameViewFocus = 1,
+    AllDeviceInputAlwaysGoesToGameView = 2,
+};
+
+enum class InputSettings_InputActionPropertyDrawerMode : int32_t {
+    Compact = 0,
+    MultilineEffective = 1,
+    MultilineBoth = 2,
+};
+
+enum class InputSettings_ScrollDeltaBehavior : int32_t {
+    UniformAcrossAllPlatforms = 0,
+    KeepPlatformSpecificInputRange = 1,
+};
+
+enum class InputSettings_UpdateMode : int32_t {
+    ProcessEventsInDynamicUpdate = 1,
+    ProcessEventsInFixedUpdate = 2,
+    ProcessEventsManually = 3,
+};
+
+enum class TrackedPoseDriver_DeviceType : int32_t {
+    GenericXRDevice = 0,
+    GenericXRController = 1,
+    GenericXRRemote = 2,
+};
+
+enum class TrackedPoseDriver_TrackedPose : int32_t {
+    LeftEye = 0,
+    RightEye = 1,
+    Center = 2,
+    Head = 3,
+    LeftPose = 4,
+    RightPose = 5,
+    ColorCamera = 6,
+    DepthCameraDeprecated = 7,
+    FisheyeCameraDeprected = 8,
+    DeviceDeprecated = 9,
+    RemotePose = 10,
+};
+
+enum class TrackedPoseDriver_TrackingStates : int32_t {
+    None = 0,
+    Position = 1,
+    Rotation = 2,
+};
+
+enum class TrackedPoseDriver_TrackingType : int32_t {
+    RotationAndPosition = 0,
+    RotationOnly = 1,
+    PositionOnly = 2,
+};
+
+enum class TrackedPoseDriver_UpdateType : int32_t {
+    UpdateAndBeforeRender = 0,
+    Update = 1,
+    BeforeRender = 2,
+};
+
+enum class XInputController_DeviceFlags : int32_t {
+    ForceFeedbackSupported = 1,
+    Wireless = 2,
+    VoiceSupported = 4,
+    PluginModulesSupported = 8,
+    NoNavigation = 16,
+};
+
+enum class XInputController_DeviceSubType : int32_t {
+    Unknown = 0,
+    Gamepad = 1,
+    Wheel = 2,
+    ArcadeStick = 3,
+    FlightStick = 4,
+    DancePad = 5,
+    Guitar = 6,
+    GuitarAlternate = 7,
+    DrumKit = 8,
+    GuitarBass = 11,
+    ArcadePad = 19,
+};
+
+enum class XInputController_DeviceType : int32_t {
+    Gamepad = 0,
+};
+
+enum class XInputControllerWindowsState_Button : int32_t {
+    DPadUp = 0,
+    DPadDown = 1,
+    DPadLeft = 2,
+    DPadRight = 3,
+    Start = 4,
+    Select = 5,
+    LeftThumbstickPress = 6,
+    RightThumbstickPress = 7,
+    LeftShoulder = 8,
+    RightShoulder = 9,
+    A = 12,
+    B = 13,
+    X = 14,
+    Y = 15,
+};
+
+enum class InputUser_UserFlags : int32_t {
+    BindToAllDevices = 1,
+    UserAccountSelectionInProgress = 2,
+};
+
+enum class InputSystemUIInputModule_CursorLockBehavior : int32_t {
+    OutsideScreen = 0,
+    ScreenCenter = 1,
+};
+
+enum class VirtualMouseInput_CursorMode : int32_t {
+    SoftwareCursor = 0,
+    HardwareCursorIfAvailable = 1,
+};
+
+enum class SwitchProControllerHID_SwitchMagicOutputReport_CommandIdType : int32_t {
+    Status = 1,
+    Handshake = 2,
+    Highspeed = 3,
+    ForceUSB = 4,
+};
+
+enum class SwitchProControllerHID_SwitchMagicOutputReport_ReportType : int32_t {
+    Magic = 128,
+};
+
+enum class SwitchProControllerHIDInputState_Button : int32_t {
+    Up = 0,
+    Right = 1,
+    Down = 2,
+    Left = 3,
+    West = 4,
+    North = 5,
+    South = 6,
+    East = 7,
+    L = 8,
+    R = 9,
+    StickL = 10,
+    StickR = 11,
+    ZL = 12,
+    ZR = 13,
+    Plus = 14,
+    Minus = 15,
+    Capture = 16,
+    Home = 17,
+    X = 5,
+    B = 6,
+    Y = 4,
+    A = 7,
+};
+
+enum class OnScreenStick_Behaviour : int32_t {
+    RelativePositionWithStaticOrigin = 0,
+    ExactPositionWithStaticOrigin = 1,
+    ExactPositionWithDynamicOrigin = 2,
+};
+
+enum class HID_Button : int32_t {
+    Undefined = 0,
+    Primary = 1,
+    Secondary = 2,
+    Tertiary = 3,
+};
+
+enum class HID_GenericDesktop : int32_t {
+    Undefined = 0,
+    Pointer = 1,
+    Mouse = 2,
+    Joystick = 4,
+    Gamepad = 5,
+    Keyboard = 6,
+    Keypad = 7,
+    MultiAxisController = 8,
+    TabletPCControls = 9,
+    AssistiveControl = 10,
+    X = 48,
+    Y = 49,
+    Z = 50,
+    Rx = 51,
+    Ry = 52,
+    Rz = 53,
+    Slider = 54,
+    Dial = 55,
+    Wheel = 56,
+    HatSwitch = 57,
+    CountedBuffer = 58,
+    ByteCount = 59,
+    MotionWakeup = 60,
+    Start = 61,
+    Select = 62,
+    Vx = 64,
+    Vy = 65,
+    Vz = 66,
+    Vbrx = 67,
+    Vbry = 68,
+    Vbrz = 69,
+    Vno = 70,
+    FeatureNotification = 71,
+    ResolutionMultiplier = 72,
+    SystemControl = 128,
+    SystemPowerDown = 129,
+    SystemSleep = 130,
+    SystemWakeUp = 131,
+    SystemContextMenu = 132,
+    SystemMainMenu = 133,
+    SystemAppMenu = 134,
+    SystemMenuHelp = 135,
+    SystemMenuExit = 136,
+    SystemMenuSelect = 137,
+    SystemMenuRight = 138,
+    SystemMenuLeft = 139,
+    SystemMenuUp = 140,
+    SystemMenuDown = 141,
+    SystemColdRestart = 142,
+    SystemWarmRestart = 143,
+    DpadUp = 144,
+    DpadDown = 145,
+    DpadRight = 146,
+    DpadLeft = 147,
+    SystemDock = 160,
+    SystemUndock = 161,
+    SystemSetup = 162,
+    SystemBreak = 163,
+    SystemDebuggerBreak = 164,
+    ApplicationBreak = 165,
+    ApplicationDebuggerBreak = 166,
+    SystemSpeakerMute = 167,
+    SystemHibernate = 168,
+    SystemDisplayInvert = 176,
+    SystemDisplayInternal = 177,
+    SystemDisplayExternal = 178,
+    SystemDisplayBoth = 179,
+    SystemDisplayDual = 180,
+    SystemDisplayToggleIntExt = 181,
+    SystemDisplaySwapPrimarySecondary = 182,
+    SystemDisplayLCDAutoScale = 183,
+};
+
+enum class HID_HIDCollectionType : int32_t {
+    Physical = 0,
+    Application = 1,
+    Logical = 2,
+    Report = 3,
+    NamedArray = 4,
+    UsageSwitch = 5,
+    UsageModifier = 6,
+};
+
+enum class HID_HIDElementFlags : int32_t {
+    Constant = 1,
+    Variable = 2,
+    Relative = 4,
+    Wrap = 8,
+    NonLinear = 16,
+    NoPreferred = 32,
+    NullState = 64,
+    Volatile = 128,
+    BufferedBytes = 256,
+};
+
+enum class HID_HIDReportType : int32_t {
+    Unknown = 0,
+    Input = 1,
+    Output = 2,
+    Feature = 3,
+};
+
+enum class HID_Simulation : int32_t {
+    Undefined = 0,
+    FlightSimulationDevice = 1,
+    AutomobileSimulationDevice = 2,
+    TankSimulationDevice = 3,
+    SpaceshipSimulationDevice = 4,
+    SubmarineSimulationDevice = 5,
+    SailingSimulationDevice = 6,
+    MotorcycleSimulationDevice = 7,
+    SportsSimulationDevice = 8,
+    AirplaneSimulationDevice = 9,
+    HelicopterSimulationDevice = 10,
+    MagicCarpetSimulationDevice = 11,
+    BicylcleSimulationDevice = 12,
+    FlightControlStick = 32,
+    FlightStick = 33,
+    CyclicControl = 34,
+    CyclicTrim = 35,
+    FlightYoke = 36,
+    TrackControl = 37,
+    Aileron = 176,
+    AileronTrim = 177,
+    AntiTorqueControl = 178,
+    AutopilotEnable = 179,
+    ChaffRelease = 180,
+    CollectiveControl = 181,
+    DiveBreak = 182,
+    ElectronicCountermeasures = 183,
+    Elevator = 184,
+    ElevatorTrim = 185,
+    Rudder = 186,
+    Throttle = 187,
+    FlightCommunications = 188,
+    FlareRelease = 189,
+    LandingGear = 190,
+    ToeBreak = 191,
+    Trigger = 192,
+    WeaponsArm = 193,
+    WeaponsSelect = 194,
+    WingFlaps = 195,
+    Accelerator = 196,
+    Brake = 197,
+    Clutch = 198,
+    Shifter = 199,
+    Steering = 200,
+    TurretDirection = 201,
+    BarrelElevation = 202,
+    DivePlane = 203,
+    Ballast = 204,
+    BicycleCrank = 205,
+    HandleBars = 206,
+    FrontBrake = 207,
+    RearBrake = 208,
+};
+
+enum class HID_UsagePage : int32_t {
+    Undefined = 0,
+    GenericDesktop = 1,
+    Simulation = 2,
+    VRControls = 3,
+    SportControls = 4,
+    GameControls = 5,
+    GenericDeviceControls = 6,
+    Keyboard = 7,
+    LEDs = 8,
+    Button = 9,
+    Ordinal = 10,
+    Telephony = 11,
+    Consumer = 12,
+    Digitizer = 13,
+    PID = 15,
+    Unicode = 16,
+    AlphanumericDisplay = 20,
+    MedicalInstruments = 64,
+    Monitor = 128,
+    Power = 132,
+    BarCodeScanner = 140,
+    MagneticStripeReader = 142,
+    Camera = 144,
+    Arcade = 145,
+    VendorDefined = 65280,
+};
+
+enum class HIDParser_HIDItemTypeAndTag : int32_t {
+    Input = 128,
+    Output = 144,
+    Feature = 176,
+    Collection = 160,
+    EndCollection = 192,
+    UsagePage = 4,
+    LogicalMinimum = 20,
+    LogicalMaximum = 36,
+    PhysicalMinimum = 52,
+    PhysicalMaximum = 68,
+    UnitExponent = 84,
+    Unit = 100,
+    ReportSize = 116,
+    ReportID = 132,
+    ReportCount = 148,
+    Push = 164,
+    Pop = 180,
+    Usage = 8,
+    UsageMinimum = 24,
+    UsageMaximum = 40,
+    DesignatorIndex = 56,
+    DesignatorMinimum = 72,
+    DesignatorMaximum = 88,
+    StringIndex = 120,
+    StringMinimum = 136,
+    StringMaximum = 152,
+    Delimiter = 168,
+};
+
+enum class DualShockHIDOutputReport_Flags : int32_t {
+    Rumble = 1,
+    Color = 2,
+};
+
+enum class InitiateUserAccountPairingCommand_Result : int32_t {
+    SuccessfullyInitiated = 1,
+    ErrorNotSupported = -1,
+    ErrorAlreadyInProgress = -2,
+};
+
+enum class QueryPairedUserAccountCommand_Result : int32_t {
+    DevicePairedToUserAccount = 2,
+    UserAccountSelectionInProgress = 4,
+    UserAccountSelectionComplete = 8,
+    UserAccountSelectionCanceled = 16,
+};
+
+enum class JoystickState_Button : int32_t {
+    HatSwitchUp = 0,
+    HatSwitchDown = 1,
+    HatSwitchLeft = 2,
+    HatSwitchRight = 3,
+    Trigger = 4,
+};
+
+enum class InputEventTrace_FileFlags : int32_t {
+    FixedUpdate = 1,
+};
+
+enum class InputControlLayout_Flags : int32_t {
+    IsGenericTypeOfDevice = 1,
+    HideInUI = 2,
+    IsOverride = 4,
+    CanRunInBackground = 8,
+    CanRunInBackgroundIsSet = 16,
+    IsNoisy = 32,
+};
+
+enum class InputControlLayout_ControlItem_Flags : int32_t {
+    isModifyingExistingControl = 1,
+    IsNoisy = 2,
+    IsSynthetic = 4,
+    IsFirstDefinedInThisLayout = 8,
+    DontReset = 16,
+};
+
+enum class AxisControl_Clamp : int32_t {
+    None = 0,
+    BeforeNormalize = 1,
+    AfterNormalize = 2,
+    ToConstantBeforeNormalize = 3,
+};
+
+enum class DiscreteButtonControl_WriteMode : int32_t {
+    WriteDisabled = 0,
+    WriteNullAndMaxValue = 1,
+};
+
+enum class DpadControl_ButtonBits : int32_t {
+    Up = 0,
+    Down = 1,
+    Left = 2,
+    Right = 3,
+};
+
+enum class MultiTapInteraction_TapPhase : int32_t {
+    None = 0,
+    WaitingForNextRelease = 1,
+    WaitingForNextPress = 2,
+};
+
+enum class JsonParser_JsonValueType : int32_t {
+    None = 0,
+    Bool = 1,
+    Real = 2,
+    Integer = 3,
+    String = 4,
+    Array = 5,
+    Object = 6,
+    Any = 7,
+};
+
+enum class AxisComposite_WhichSideWins : int32_t {
+    Neither = 0,
+    Positive = 1,
+    Negative = 2,
+};
+
+enum class Vector2Composite_Mode : int32_t {
+    Analog = 2,
+    DigitalNormalized = 0,
+    Digital = 1,
+};
+
+enum class Vector3Composite_Mode : int32_t {
+    Analog = 0,
+    DigitalNormalized = 1,
+    Digital = 2,
+};
+
+enum class XmlSqlBinaryReader_ScanState : int32_t {
+    Doc = 0,
+    XmlText = 1,
+    Attr = 2,
+    AttrVal = 3,
+    AttrValPseudoValue = 4,
+    Init = 5,
+    Error = 6,
+    EOF_ = 7,
+    Closed = 8,
+};
+
+enum class ReadContentAsBinaryHelper_State : int32_t {
+    None = 0,
+    InReadContent = 1,
+    InReadElementContent = 2,
+};
+
+enum class XmlEventCache_XmlEventType : int32_t {
+    Unknown = 0,
+    DocType = 1,
+    StartElem = 2,
+    StartAttr = 3,
+    EndAttr = 4,
+    CData = 5,
+    Comment = 6,
+    PI = 7,
+    Whitespace = 8,
+    String = 9,
+    Raw = 10,
+    EntRef = 11,
+    CharEnt = 12,
+    SurrCharEnt = 13,
+    Base64 = 14,
+    BinHex = 15,
+    XmlDecl1 = 16,
+    XmlDecl2 = 17,
+    StartContent = 18,
+    EndElem = 19,
+    FullEndElem = 20,
+    Nmsp = 21,
+    EndBase64 = 22,
+    Close = 23,
+    Flush = 24,
+    Dispose = 25,
+};
+
+enum class XmlTextReaderImpl_EntityExpandType : int32_t {
+    All = 0,
+    OnlyGeneral = 1,
+    OnlyCharacter = 2,
+};
+
+enum class XmlTextReaderImpl_EntityType : int32_t {
+    CharacterDec = 0,
+    CharacterHex = 1,
+    CharacterNamed = 2,
+    Expanded = 3,
+    Skipped = 4,
+    FakeExpanded = 5,
+    Unexpanded = 6,
+    ExpandedInAttribute = 7,
+};
+
+enum class XmlTextReaderImpl_IncrementalReadState : int32_t {
+    Text = 0,
+    StartTag = 1,
+    PI = 2,
+    CDATA = 3,
+    Comment = 4,
+    Attributes = 5,
+    AttributeValue = 6,
+    ReadData = 7,
+    EndElement = 8,
+    End = 9,
+    ReadValueChunk_OnCachedValue = 10,
+    ReadValueChunk_OnPartialValue = 11,
+    ReadContentAsBinary_OnCachedValue = 12,
+    ReadContentAsBinary_OnPartialValue = 13,
+    ReadContentAsBinary_End = 14,
+};
+
+enum class XmlTextReaderImpl_InitInputType : int32_t {
+    UriString = 0,
+    Stream = 1,
+    TextReader = 2,
+    Invalid = 3,
+};
+
+enum class XmlTextReaderImpl_ParsingFunction : int32_t {
+    ElementContent = 0,
+    NoData = 1,
+    OpenUrl = 2,
+    SwitchToInteractive = 3,
+    SwitchToInteractiveXmlDecl = 4,
+    DocumentContent = 5,
+    MoveToElementContent = 6,
+    PopElementContext = 7,
+    PopEmptyElementContext = 8,
+    ResetAttributesRootLevel = 9,
+    Error = 10,
+    Eof = 11,
+    ReaderClosed = 12,
+    EntityReference = 13,
+    InIncrementalRead = 14,
+    FragmentAttribute = 15,
+    ReportEndEntity = 16,
+    AfterResolveEntityInContent = 17,
+    AfterResolveEmptyEntityInContent = 18,
+    XmlDeclarationFragment = 19,
+    GoToEof = 20,
+    PartialTextValue = 21,
+    InReadAttributeValue = 22,
+    InReadValueChunk = 23,
+    InReadContentAsBinary = 24,
+    InReadElementContentAsBinary = 25,
+};
+
+enum class XmlTextReaderImpl_ParsingMode : int32_t {
+    Full = 0,
+    SkipNode = 1,
+    SkipContent = 2,
+};
+
+enum class XmlTextWriter_NamespaceState : int32_t {
+    Uninitialized = 0,
+    NotDeclaredButInScope = 1,
+    DeclaredButNotWrittenOut = 2,
+    DeclaredAndWrittenOut = 3,
+};
+
+enum class XmlTextWriter_SpecialAttr : int32_t {
+    None = 0,
+    XmlSpace = 1,
+    XmlLang = 2,
+    XmlNs = 3,
+};
+
+enum class XmlTextWriter_State : int32_t {
+    Start = 0,
+    Prolog = 1,
+    PostDTD = 2,
+    Element = 3,
+    Attribute = 4,
+    Content = 5,
+    AttrOnly = 6,
+    Epilog = 7,
+    Error = 8,
+    Closed = 9,
+};
+
+enum class XmlTextWriter_Token : int32_t {
+    PI = 0,
+    Doctype = 1,
+    Comment = 2,
+    CData = 3,
+    StartElement = 4,
+    EndElement = 5,
+    LongEndElement = 6,
+    StartAttribute = 7,
+    EndAttribute = 8,
+    Content = 9,
+    Base64 = 10,
+    RawData = 11,
+    Whitespace = 12,
+    Empty = 13,
+};
+
+enum class XmlValidatingReaderImpl_ParsingFunction : int32_t {
+    Read = 0,
+    Init = 1,
+    ParseDtdFromContext = 2,
+    ResolveEntityInternally = 3,
+    InReadBinaryContent = 4,
+    ReaderClosed = 5,
+    Error = 6,
+    None = 7,
+};
+
+enum class XmlWellFormedWriter_NamespaceKind : int32_t {
+    Written = 0,
+    NeedToWrite = 1,
+    Implied = 2,
+    Special = 3,
+};
+
+enum class XmlWellFormedWriter_SpecialAttribute : int32_t {
+    No = 0,
+    DefaultXmlns = 1,
+    PrefixedXmlns = 2,
+    XmlSpace = 3,
+    XmlLang = 4,
+};
+
+enum class XmlWellFormedWriter_State : int32_t {
+    Start = 0,
+    TopLevel = 1,
+    Document = 2,
+    Element = 3,
+    Content = 4,
+    B64Content = 5,
+    B64Attribute = 6,
+    AfterRootEle = 7,
+    Attribute = 8,
+    SpecialAttr = 9,
+    EndDocument = 10,
+    RootLevelAttr = 11,
+    RootLevelSpecAttr = 12,
+    RootLevelB64Attr = 13,
+    AfterRootLevelAttr = 14,
+    Closed = 15,
+    Error = 16,
+    StartContent = 101,
+    StartContentEle = 102,
+    StartContentB64 = 103,
+    StartDoc = 104,
+    StartDocEle = 106,
+    EndAttrSEle = 107,
+    EndAttrEEle = 108,
+    EndAttrSCont = 109,
+    EndAttrSAttr = 111,
+    PostB64Cont = 112,
+    PostB64Attr = 113,
+    PostB64RootAttr = 114,
+    StartFragEle = 115,
+    StartFragCont = 116,
+    StartFragB64 = 117,
+    StartRootLevelAttr = 118,
+};
+
+enum class XmlWellFormedWriter_Token : int32_t {
+    StartDocument = 0,
+    EndDocument = 1,
+    PI = 2,
+    Comment = 3,
+    Dtd = 4,
+    StartElement = 5,
+    EndElement = 6,
+    StartAttribute = 7,
+    EndAttribute = 8,
+    Text = 9,
+    CData = 10,
+    AtomicValue = 11,
+    Base64 = 12,
+    RawData = 13,
+    Whitespace = 14,
+};
+
+enum class XmlWellFormedWriter_AttributeValueCache_ItemType : int32_t {
+    EntityRef = 0,
+    CharEntity = 1,
+    SurrogateCharEntity = 2,
+    Whitespace = 3,
+    String = 4,
+    StringChars = 5,
+    Raw = 6,
+    RawChars = 7,
+    ValueString = 8,
+};
+
+enum class XsdCachingReader_CachingReaderState : int32_t {
+    None = 0,
+    Init = 1,
+    Record = 2,
+    Replay = 3,
+    ReaderClosed = 4,
+    Error = 5,
+};
+
+enum class XsdValidatingReader_ValidatingReaderState : int32_t {
+    None = 0,
+    Init = 1,
+    Read = 2,
+    OnDefaultAttribute = -1,
+    OnReadAttributeValue = -2,
+    OnAttribute = 3,
+    ClearAttributes = 4,
+    ParseInlineSchema = 5,
+    ReadAhead = 6,
+    OnReadBinaryContent = 7,
+    ReaderClosed = 8,
+    EOF_ = 9,
+    Error = 10,
+};
+
+enum class DtdParser_LiteralType : int32_t {
+    AttributeValue = 0,
+    EntityReplText = 1,
+    SystemOrPublicID = 2,
+};
+
+enum class DtdParser_ScanningFunction : int32_t {
+    SubsetContent = 0,
+    Name = 1,
+    QName = 2,
+    Nmtoken = 3,
+    Doctype1 = 4,
+    Doctype2 = 5,
+    Element1 = 6,
+    Element2 = 7,
+    Element3 = 8,
+    Element4 = 9,
+    Element5 = 10,
+    Element6 = 11,
+    Element7 = 12,
+    Attlist1 = 13,
+    Attlist2 = 14,
+    Attlist3 = 15,
+    Attlist4 = 16,
+    Attlist5 = 17,
+    Attlist6 = 18,
+    Attlist7 = 19,
+    Entity1 = 20,
+    Entity2 = 21,
+    Entity3 = 22,
+    Notation1 = 23,
+    CondSection1 = 24,
+    CondSection2 = 25,
+    CondSection3 = 26,
+    Literal = 27,
+    SystemId = 28,
+    PublicId1 = 29,
+    PublicId2 = 30,
+    ClosingTag = 31,
+    ParamEntitySpace = 32,
+    None = 33,
+};
+
+enum class DtdParser_Token : int32_t {
+    CDATA = 0,
+    ID = 1,
+    IDREF = 2,
+    IDREFS = 3,
+    ENTITY = 4,
+    ENTITIES = 5,
+    NMTOKEN = 6,
+    NMTOKENS = 7,
+    NOTATION = 8,
+    None = 9,
+    PERef = 10,
+    AttlistDecl = 11,
+    ElementDecl = 12,
+    EntityDecl = 13,
+    NotationDecl = 14,
+    Comment = 15,
+    PI = 16,
+    CondSectionStart = 17,
+    CondSectionEnd = 18,
+    Eof = 19,
+    REQUIRED = 20,
+    IMPLIED = 21,
+    FIXED = 22,
+    QName = 23,
+    Name = 24,
+    Nmtoken = 25,
+    Quote = 26,
+    LeftParen = 27,
+    RightParen = 28,
+    GreaterThan = 29,
+    Or = 30,
+    LeftBracket = 31,
+    RightBracket = 32,
+    PUBLIC = 33,
+    SYSTEM = 34,
+    Literal = 35,
+    DOCTYPE = 36,
+    NData = 37,
+    Percent = 38,
+    Star = 39,
+    QMark = 40,
+    Plus = 41,
+    PCDATA = 42,
+    Comma = 43,
+    ANY = 44,
+    EMPTY = 45,
+    IGNORE = 46,
+    INCLUDE = 47,
+};
+
+enum class CompiledIdentityConstraint_ConstraintRole : int32_t {
+    Unique = 0,
+    Key = 1,
+    Keyref = 2,
+};
+
+enum class XmlSchemaInference_InferenceOption : int32_t {
+    Restricted = 0,
+    Relaxed = 1,
+};
+
+enum class NamespaceList_ListType : int32_t {
+    Any = 0,
+    Other = 1,
+    Set = 2,
+};
+
+enum class SchemaAttDef_Reserve : int32_t {
+    None = 0,
+    XmlSpace = 1,
+    XmlLang = 2,
+};
+
+enum class SchemaCollectionPreprocessor_Compositor : int32_t {
+    Root = 0,
+    Include = 1,
+    Import = 2,
+};
+
+enum class SchemaDeclBase_Use : int32_t {
+    Default = 0,
+    Required = 1,
+    Implied = 2,
+    Fixed = 3,
+    RequiredFixed = 4,
+};
+
+enum class SchemaNames_Token : int32_t {
+    Empty = 0,
+    SchemaName = 1,
+    SchemaType = 2,
+    SchemaMaxOccurs = 3,
+    SchemaMinOccurs = 4,
+    SchemaInfinite = 5,
+    SchemaModel = 6,
+    SchemaOpen = 7,
+    SchemaClosed = 8,
+    SchemaContent = 9,
+    SchemaMixed = 10,
+    SchemaEmpty = 11,
+    SchemaElementOnly = 12,
+    SchemaTextOnly = 13,
+    SchemaOrder = 14,
+    SchemaSeq = 15,
+    SchemaOne = 16,
+    SchemaMany = 17,
+    SchemaRequired = 18,
+    SchemaYes = 19,
+    SchemaNo = 20,
+    SchemaString = 21,
+    SchemaId = 22,
+    SchemaIdref = 23,
+    SchemaIdrefs = 24,
+    SchemaEntity = 25,
+    SchemaEntities = 26,
+    SchemaNmtoken = 27,
+    SchemaNmtokens = 28,
+    SchemaEnumeration = 29,
+    SchemaDefault = 30,
+    XdrRoot = 31,
+    XdrElementType = 32,
+    XdrElement = 33,
+    XdrGroup = 34,
+    XdrAttributeType = 35,
+    XdrAttribute = 36,
+    XdrDatatype = 37,
+    XdrDescription = 38,
+    XdrExtends = 39,
+    SchemaXdrRootAlias = 40,
+    SchemaDtType = 41,
+    SchemaDtValues = 42,
+    SchemaDtMaxLength = 43,
+    SchemaDtMinLength = 44,
+    SchemaDtMax = 45,
+    SchemaDtMin = 46,
+    SchemaDtMinExclusive = 47,
+    SchemaDtMaxExclusive = 48,
+    SchemaTargetNamespace = 49,
+    SchemaVersion = 50,
+    SchemaFinalDefault = 51,
+    SchemaBlockDefault = 52,
+    SchemaFixed = 53,
+    SchemaAbstract = 54,
+    SchemaBlock = 55,
+    SchemaSubstitutionGroup = 56,
+    SchemaFinal = 57,
+    SchemaNillable = 58,
+    SchemaRef = 59,
+    SchemaBase = 60,
+    SchemaDerivedBy = 61,
+    SchemaNamespace = 62,
+    SchemaProcessContents = 63,
+    SchemaRefer = 64,
+    SchemaPublic = 65,
+    SchemaSystem = 66,
+    SchemaSchemaLocation = 67,
+    SchemaValue = 68,
+    SchemaSource = 69,
+    SchemaAttributeFormDefault = 70,
+    SchemaElementFormDefault = 71,
+    SchemaUse = 72,
+    SchemaForm = 73,
+    XsdSchema = 74,
+    XsdAnnotation = 75,
+    XsdInclude = 76,
+    XsdImport = 77,
+    XsdElement = 78,
+    XsdAttribute = 79,
+    xsdAttributeGroup = 80,
+    XsdAnyAttribute = 81,
+    XsdGroup = 82,
+    XsdAll = 83,
+    XsdChoice = 84,
+    XsdSequence = 85,
+    XsdAny = 86,
+    XsdNotation = 87,
+    XsdSimpleType = 88,
+    XsdComplexType = 89,
+    XsdUnique = 90,
+    XsdKey = 91,
+    XsdKeyref = 92,
+    XsdSelector = 93,
+    XsdField = 94,
+    XsdMinExclusive = 95,
+    XsdMinInclusive = 96,
+    XsdMaxExclusive = 97,
+    XsdMaxInclusive = 98,
+    XsdTotalDigits = 99,
+    XsdFractionDigits = 100,
+    XsdLength = 101,
+    XsdMinLength = 102,
+    XsdMaxLength = 103,
+    XsdEnumeration = 104,
+    XsdPattern = 105,
+    XsdDocumentation = 106,
+    XsdAppInfo = 107,
+    XsdComplexContent = 108,
+    XsdComplexContentExtension = 109,
+    XsdComplexContentRestriction = 110,
+    XsdSimpleContent = 111,
+    XsdSimpleContentExtension = 112,
+    XsdSimpleContentRestriction = 113,
+    XsdSimpleTypeList = 114,
+    XsdSimpleTypeRestriction = 115,
+    XsdSimpleTypeUnion = 116,
+    XsdWhitespace = 117,
+    XsdRedefine = 118,
+    SchemaItemType = 119,
+    SchemaMemberTypes = 120,
+    SchemaXPath = 121,
+    XmlLang = 122,
+};
+
+enum class XmlSchemaObjectTable_EnumeratorType : int32_t {
+    Keys = 0,
+    Values = 1,
+    DictionaryEntry = 2,
+};
+
+enum class XmlSchemaParticle_Occurs : int32_t {
+    None = 0,
+    Min = 1,
+    Max = 2,
+};
+
+enum class XsdBuilder_State : int32_t {
+    Root = 0,
+    Schema = 1,
+    Annotation = 2,
+    Include = 3,
+    Import = 4,
+    Element = 5,
+    Attribute = 6,
+    AttributeGroup = 7,
+    AttributeGroupRef = 8,
+    AnyAttribute = 9,
+    Group = 10,
+    GroupRef = 11,
+    All = 12,
+    Choice = 13,
+    Sequence = 14,
+    Any = 15,
+    Notation = 16,
+    SimpleType = 17,
+    ComplexType = 18,
+    ComplexContent = 19,
+    ComplexContentRestriction = 20,
+    ComplexContentExtension = 21,
+    SimpleContent = 22,
+    SimpleContentExtension = 23,
+    SimpleContentRestriction = 24,
+    SimpleTypeUnion = 25,
+    SimpleTypeList = 26,
+    SimpleTypeRestriction = 27,
+    Unique = 28,
+    Key = 29,
+    KeyRef = 30,
+    Selector = 31,
+    Field = 32,
+    MinExclusive = 33,
+    MinInclusive = 34,
+    MaxExclusive = 35,
+    MaxInclusive = 36,
+    TotalDigits = 37,
+    FractionDigits = 38,
+    Length = 39,
+    MinLength = 40,
+    MaxLength = 41,
+    Enumeration = 42,
+    Pattern = 43,
+    WhiteSpace = 44,
+    AppInfo = 45,
+    Documentation = 46,
+    Redefine = 47,
+};
+
+enum class XsdDateTime_DateTimeTypeCode : int32_t {
+    DateTime = 0,
+    Time = 1,
+    Date = 2,
+    GYearMonth = 3,
+    GYear = 4,
+    GMonthDay = 5,
+    GDay = 6,
+    GMonth = 7,
+    XdrDateTime = 8,
+};
+
+enum class XsdDateTime_XsdDateTimeKind : int32_t {
+    Unspecified = 0,
+    Zulu = 1,
+    LocalWestOfZulu = 2,
+    LocalEastOfZulu = 3,
+};
+
+enum class XsdDuration_DurationType : int32_t {
+    Duration = 0,
+    YearMonthDuration = 1,
+    DayTimeDuration = 2,
+};
+
+enum class XsdDuration_Parts : int32_t {
+    HasNone = 0,
+    HasYears = 1,
+    HasMonths = 2,
+    HasDays = 4,
+    HasHours = 8,
+    HasMinutes = 16,
+    HasSeconds = 32,
+};
+
+enum class AstNode_AstType : int32_t {
+    Axis = 0,
+    Operator = 1,
+    Filter = 2,
+    ConstantOperand = 3,
+    Function = 4,
+    Group = 5,
+    Root = 6,
+    Variable = 7,
+    Error = 8,
+};
+
+enum class Axis_AxisType : int32_t {
+    Ancestor = 0,
+    AncestorOrSelf = 1,
+    Attribute = 2,
+    Child = 3,
+    Descendant = 4,
+    DescendantOrSelf = 5,
+    Following = 6,
+    FollowingSibling = 7,
+    Namespace = 8,
+    Parent = 9,
+    Preceding = 10,
+    PrecedingSibling = 11,
+    Self = 12,
+    None = 13,
+};
+
+enum class Function_FunctionType : int32_t {
+    FuncLast = 0,
+    FuncPosition = 1,
+    FuncCount = 2,
+    FuncID = 3,
+    FuncLocalName = 4,
+    FuncNameSpaceUri = 5,
+    FuncName = 6,
+    FuncString = 7,
+    FuncBoolean = 8,
+    FuncNumber = 9,
+    FuncTrue = 10,
+    FuncFalse = 11,
+    FuncNot = 12,
+    FuncConcat = 13,
+    FuncStartsWith = 14,
+    FuncContains = 15,
+    FuncSubstringBefore = 16,
+    FuncSubstringAfter = 17,
+    FuncSubstring = 18,
+    FuncStringLength = 19,
+    FuncNormalize = 20,
+    FuncTranslate = 21,
+    FuncLang = 22,
+    FuncSum = 23,
+    FuncFloor = 24,
+    FuncCeiling = 25,
+    FuncRound = 26,
+    FuncUserDefined = 27,
+};
+
+enum class Operator_Op : int32_t {
+    INVALID = 0,
+    OR = 1,
+    AND = 2,
+    EQ = 3,
+    NE = 4,
+    LT = 5,
+    LE = 6,
+    GT = 7,
+    GE = 8,
+    PLUS = 9,
+    MINUS = 10,
+    MUL = 11,
+    DIV = 12,
+    MOD = 13,
+    UNION = 14,
+};
+
+enum class XPathScanner_LexKind : int32_t {
+    Comma = 44,
+    Slash = 47,
+    At = 64,
+    Dot = 46,
+    LParens = 40,
+    RParens = 41,
+    LBracket = 91,
+    RBracket = 93,
+    Star = 42,
+    Plus = 43,
+    Minus = 45,
+    Eq = 61,
+    Lt = 60,
+    Gt = 62,
+    Bang = 33,
+    Dollar = 36,
+    Apos = 39,
+    Quote = 34,
+    Union = 124,
+    Ne = 78,
+    Le = 76,
+    Ge = 71,
+    And = 65,
+    Or = 79,
+    DotDot = 68,
+    SlashSlash = 83,
+    Name = 110,
+    String = 115,
+    Number = 100,
+    Axe = 97,
+    Eof = 69,
+};
+
+enum class URPCachedShadows_AdditionalCacheUpdateMode : int32_t {
+    AllAtOnce = 0,
+    OneLightPerFrame = 1,
+};
+
+enum class URPCachedShadows_CacheUpdateMode : int32_t {
+    OnLightEnabledOrDisabled = 0,
+    EveryNFrames = 1,
+    Manual = 2,
+};
+
+enum class URPCachedShadows_RenderMode : int32_t {
+    StaticOnly = 0,
+    Mixed = 1,
+};
+
+enum class URPCachedShadows_ShadowExclusionMechanism : int32_t {
+    LightMask = 0,
+    ShadowCastingModeToggle = 1,
+};
+
+enum class URPCachedShadows_ShadowResolution : int32_t {
+    MatchUrpSettings = 0,
+    _32 = 32,
+    _64 = 64,
+    _128 = 128,
+    _256 = 256,
+    _512 = 512,
+    _1024 = 1024,
+    _2048 = 2048,
+    _4096 = 4096,
+};
+
+enum class URPCachedShadows_ShadowResolutionAtlasFraction : int32_t {
+    Full = 1,
+    Half = 2,
+    Quarter = 4,
+    Eighth = 8,
+};
+
+enum class DebugDisplaySettingsMaterial_AlbedoDebugValidationPreset : int32_t {
+    DefaultLuminance = 0,
+    BlackAcrylicPaint = 1,
+    DarkSoil = 2,
+    WornAsphalt = 3,
+    DryClaySoil = 4,
+    GreenGrass = 5,
+    OldConcrete = 6,
+    RedClayTile = 7,
+    DrySand = 8,
+    NewConcrete = 9,
+    WhiteAcrylicPaint = 10,
+    FreshSnow = 11,
+    BlueSky = 12,
+    Foliage = 13,
+    Custom = 14,
+};
+
+enum class DebugDisplaySettingsRendering_TaaDebugMode : int32_t {
+    None = 0,
+    ShowRawFrame = 1,
+    ShowRawFrameNoJitter = 2,
+    ShowClampedHistory = 3,
+};
+
+enum class UniversalResourceDataBase_ActiveID : int32_t {
+    Camera = 0,
+    BackBuffer = 1,
+};
+
+enum class LightCookieManager_LightCookieShaderFormat : int32_t {
+    None = -1,
+    RGB = 0,
+    Alpha = 1,
+    Red = 2,
+};
+
+enum class AdditionalLightsShadowAtlasLayout_ShadowResolutionRequest_SettingsOptions : int32_t {
+    None = 0,
+    SoftShadow = 1,
+    PointLightShadow = 2,
+    All = 65535,
+};
+
+enum class HDRDebugViewPass_HDRDebugPassId : int32_t {
+    CIExyPrepass = 0,
+    DebugViewPass = 1,
+};
+
+enum class ScreenSpaceAmbientOcclusionPass_BlurTypes : int32_t {
+    Bilateral = 0,
+    Gaussian = 1,
+    Kawase = 2,
+};
+
+enum class ScreenSpaceAmbientOcclusionPass_ShaderPasses : int32_t {
+    AmbientOcclusion = 0,
+    BilateralBlurHorizontal = 1,
+    BilateralBlurVertical = 2,
+    BilateralBlurFinal = 3,
+    BilateralAfterOpaque = 4,
+    GaussianBlurHorizontal = 5,
+    GaussianBlurVertical = 6,
+    GaussianAfterOpaque = 7,
+    KawaseBlur = 8,
+    KawaseAfterOpaque = 9,
+};
+
+enum class FullScreenPassRendererFeature_InjectionPoint : int32_t {
+    BeforeRenderingTransparents = 450,
+    BeforeRenderingPostProcessing = 550,
+    AfterRenderingPostProcessing = 600,
+};
+
+enum class FullScreenPassRendererFeature_Version : int32_t {
+    Uninitialised = -1,
+    Initial = 0,
+    AddFetchColorBufferCheckbox = 1,
+    Count = 2,
+    Latest = 1,
+};
+
+enum class RenderObjects_RenderObjectsSettings_OverrideMaterialMode : int32_t {
+    None = 0,
+    Material = 1,
+    Shader = 2,
+};
+
+enum class ScreenSpaceAmbientOcclusionSettings_AOMethodOptions : int32_t {
+    BlueNoise = 0,
+    InterleavedGradient = 1,
+};
+
+enum class ScreenSpaceAmbientOcclusionSettings_AOSampleOption : int32_t {
+    High = 0,
+    Medium = 1,
+    Low = 2,
+};
+
+enum class ScreenSpaceAmbientOcclusionSettings_BlurQualityOptions : int32_t {
+    High = 0,
+    Medium = 1,
+    Low = 2,
+};
+
+enum class ScreenSpaceAmbientOcclusionSettings_DepthSource : int32_t {
+    Depth = 0,
+    DepthNormals = 1,
+};
+
+enum class ScreenSpaceAmbientOcclusionSettings_NormalQuality : int32_t {
+    Low = 0,
+    Medium = 1,
+    High = 2,
+};
+
+enum class RenderingLayerUtils_Event : int32_t {
+    DepthNormalPrePass = 0,
+    Opaque = 1,
+};
+
+enum class RenderingLayerUtils_MaskSize : int32_t {
+    Bits8 = 0,
+    Bits16 = 1,
+    Bits24 = 2,
+    Bits32 = 3,
+};
+
+enum class RenderGraphSettings_Version : int32_t {
+    Initial = 0,
+};
+
+enum class URPDefaultVolumeProfileSettings_Version : int32_t {
+    Initial = 0,
+};
+
+enum class URPShaderStrippingSetting_Version : int32_t {
+    Initial = 0,
+};
+
+enum class UniversalRenderer_ColorCopySchedule : int32_t {
+    AfterSkybox = 0,
+    None = 1,
+};
+
+enum class UniversalRenderer_DepthCopySchedule : int32_t {
+    DuringPrepass = 0,
+    AfterPrepass = 1,
+    AfterGBuffer = 2,
+    AfterOpaques = 3,
+    AfterSkybox = 4,
+    AfterTransparents = 5,
+    None = 6,
+};
+
+enum class RenderGraphUtils_BlitFilterMode : int32_t {
+    ClampNearest = 0,
+    ClampBilinear = 1,
+};
+
+enum class RenderGraphUtils_FullScreenGeometryType : int32_t {
+    Mesh = 0,
+    ProceduralTriangle = 1,
+    ProceduralQuad = 2,
+};
+
+enum class DeferredLights_StencilDeferredPasses : int32_t {
+    StencilVolume = 0,
+    PunctualLit = 1,
+    PunctualSimpleLit = 2,
+    DirectionalLit = 3,
+    DirectionalSimpleLit = 4,
+    ClearStencilPartial = 5,
+    Fog = 6,
+    SSAOOnly = 7,
+};
+
+enum class FinalBlitPass_BlitType : int32_t {
+    Core = 0,
+    HDR = 1,
+    Count = 2,
+};
+
+enum class VolumetricFogAndMist2_DiffusionModel : int32_t {
+    Simple = 0,
+    Smooth = 1,
+    Strong = 2,
+};
+
+enum class VolumetricFogAndMist2_FoWUpdateMethod : int32_t {
+    MainThread = 0,
+    BackgroundThread = 1,
+};
+
+enum class VolumetricFogAndMist2_FowCommandType : int32_t {
+    StampCircle = 0,
+    StampBounds = 1,
+    StampMeshBatch = 2,
+};
+
+enum class VolumetricFogAndMist2_MaskTextureBrushMode : int32_t {
+    AddFog = 0,
+    RemoveFog = 1,
+    ColorFog = 2,
+};
+
+enum class VolumetricFogAndMist2_VolumetricFogFollowMode : int32_t {
+    FullXYZ = 0,
+    RestrictToXZPlane = 1,
+};
+
+enum class VolumetricFogAndMist2_VolumetricFogNoiseSize : int32_t {
+    _8 = 8,
+    _16 = 16,
+    _32 = 32,
+    _64 = 64,
+    _128 = 128,
+    _256 = 256,
+};
+
+enum class VolumetricFogAndMist2_VolumetricFogShape : int32_t {
+    Box = 0,
+    Sphere = 1,
+    Custom = 2,
+};
+
+enum class VolumetricFogAndMist2_VolumetricFogUpdateMode : int32_t {
+    WhenFogVolumeIsVisible = 1,
+    WhenCameraIsInsideArea = 2,
+};
+
+enum class VolumetricFogRenderFeature_BlurRenderPass_Pass : int32_t {
+    BlurHorizontal = 0,
+    BlurVertical = 1,
+    BlurVerticalAndBlend = 2,
+    UpscalingBlend = 3,
+    DownscaleDepth = 4,
+    BlurVerticalFinal = 5,
+    Resample = 6,
+    ResampleAndCombine = 7,
+    ScatteringPrefilter = 8,
+    ScatteringBlend = 9,
+    Blend = 10,
+};
+
+enum class VolumetricFog_HeightmapCaptureResolution : int32_t {
+    _64 = 64,
+    _128 = 128,
+    _256 = 256,
+    _512 = 512,
+    _1024 = 1024,
+};
+
+enum class RadiantGlobalIllumination_BlurQuality : int32_t {
+    Highest = 1,
+    High = 2,
+    Faster = 4,
+};
+
+enum class RadiantGlobalIllumination_DebugView : int32_t {
+    None = 0,
+    Albedo = 1,
+    Normals = 2,
+    Depth = 3,
+    MotionVectors = 4,
+    RenderingLayerMask = 19,
+    Raycast = 20,
+    RaycastAccumulated = 21,
+    Downscaled = 30,
+    ReflectiveShadowMap = 40,
+    TemporalAccumulationBuffer = 60,
+    FinalGI = 70,
+};
+
+enum class RadiantGlobalIllumination_DepthPrecision : int32_t {
+    Half = 1,
+    Full = 2,
+};
+
+enum class RadiantRenderFeature_Pass : int32_t {
+    CopyExact = 0,
+    Raycast = 1,
+    TemporalAccum = 2,
+    Albedo = 3,
+    Normals = 4,
+    Compose = 5,
+    Compare = 6,
+    FinalGIDebug = 7,
+    Copy = 8,
+    WideFilter = 9,
+    Depth = 10,
+    CopyDepth = 11,
+    RSM = 12,
+    NFO = 13,
+    NFOBlur = 14,
+    RayAccum = 15,
+    MotionVectors = 16,
+    AmbientStrip = 17,
+    RenderingLayerMask = 18,
+};
+
+enum class RadiantRenderFeature_RenderingPath : int32_t {
+    Forward = 0,
+    Deferred = 1,
+    Both = 2,
+};
+
+enum class RadiantRenderFeature_RadiantOrganicLightPass_Pass : int32_t {
+    OrganicLight = 0,
+};
+
+enum class RadiantShadowMap_ShadowMapResolution : int32_t {
+    _64 = 0,
+    _128 = 1,
+    _256 = 2,
+    _512 = 3,
+    _1024 = 4,
+    _2048 = 5,
+};
+
+enum class RadiantVirtualEmitter_EmitterShape : int32_t {
+    Point = 0,
+    Box = 1,
+};
+
+enum class UnityEngineInternal_LightmapType : int32_t {
+    NoLightmap = -1,
+    StaticLightmap = 0,
+    DynamicLightmap = 1,
+};
+
+enum class UnityEngineInternal_TypeInferenceRules : int32_t {
+    TypeReferencedByFirstArgument = 0,
+    TypeReferencedBySecondArgument = 1,
+    ArrayOfTypeReferencedByFirstArgument = 2,
+    TypeOfFirstArgument = 3,
+};
+
+enum class UnityEngineInternal_Input_NativeInputEventType : int32_t {
+    DeviceRemoved = 1146242381,
+    DeviceConfigChanged = 1145259591,
+    Text = 1413830740,
+    State = 1398030676,
+    Delta = 1145852993,
+};
+
+enum class UnityEngineInternal_Input_NativeInputUpdateType : int32_t {
+    Dynamic = 1,
+    Fixed = 2,
+    BeforeRender = 4,
+    Editor = 8,
+    IgnoreFocus = -2147483648,
+};
+
+enum class ProfilerRecorder_ControlOptions : int32_t {
+    Start = 0,
+    Stop = 1,
+    Reset = 2,
+    Release = 4,
+    SetFilterToCurrentThread = 5,
+    SetToCollectFromAllThreads = 6,
+};
+
+enum class ProfilerRecorder_CountOptions : int32_t {
+    Count = 0,
+    MaxCount = 1,
+};
+
+enum class BurstCompilerService_BurstLogType : int32_t {
+    Info = 0,
+    Warning = 1,
+    Error = 2,
+};
+
+enum class JetBrains_Annotations_CollectionAccessType : int32_t {
+    None = 0,
+    Read = 1,
+    ModifyExistingContent = 2,
+    UpdatedContent = 6,
+};
+
+enum class Camera_MonoOrStereoscopicEye : int32_t {
+    Left = 0,
+    Right = 1,
+    Mono = 2,
+};
+
+enum class Camera_SceneViewFilterMode : int32_t {
+    Off = 0,
+    ShowFiltered = 1,
+};
+
+enum class Camera_StereoscopicEye : int32_t {
+    Left = 0,
+    Right = 1,
+};
+
+enum class ReflectionProbe_ReflectionProbeEvent : int32_t {
+    ReflectionProbeAdded = 0,
+    ReflectionProbeRemoved = 1,
+};
+
+enum class ExpressionEvaluator_Associativity : int32_t {
+    Left = 0,
+    Right = 1,
+};
+
+enum class ExpressionEvaluator_Op : int32_t {
+    Add = 0,
+    Sub = 1,
+    Mul = 2,
+    Div = 3,
+    Mod = 4,
+    Neg = 5,
+    Pow = 6,
+    Sqrt = 7,
+    Sin = 8,
+    Cos = 9,
+    Tan = 10,
+    Floor = 11,
+    Ceil = 12,
+    Round = 13,
+    Rand = 14,
+    Linear = 15,
+};
+
+enum class GraphicsBuffer_Target : int32_t {
+    Vertex = 1,
+    Index = 2,
+    CopySource = 4,
+    CopyDestination = 8,
+    Structured = 16,
+    Raw = 32,
+    Append = 64,
+    Counter = 128,
+    IndirectArguments = 256,
+    Constant = 512,
+};
+
+enum class GraphicsBuffer_UsageFlags : int32_t {
+    None = 0,
+    LockBufferForWrite = 1,
+};
+
+enum class ObjectDispatcher_TransformTrackingType : int32_t {
+    GlobalTRS = 0,
+    LocalTRS = 1,
+    Hierarchy = 2,
+};
+
+enum class ObjectDispatcher_TypeTrackingFlags : int32_t {
+    SceneObjects = 1,
+    Assets = 2,
+    EditorOnlyObjects = 4,
+    Default = 3,
+    All = 7,
+};
+
+enum class Awaitable_AwaiterCompletionThreadAffinity : int32_t {
+    None = 0,
+    MainThread = 1,
+    BackgroundThread = 2,
+};
+
+enum class EnumDataUtility_CachedType : int32_t {
+    ExcludeObsolete = 0,
+    IncludeObsoleteExceptErrors = 1,
+    IncludeAllObsolete = 2,
+};
+
+enum class TextAsset_CreateOptions : int32_t {
+    None = 0,
+    CreateNativeObject = 1,
+};
+
+enum class TouchScreenKeyboard_InputFieldAppearance : int32_t {
+    Customizable = 0,
+    AlwaysVisible = 1,
+    AlwaysHidden = 2,
+};
+
+enum class TouchScreenKeyboard_Status : int32_t {
+    Visible = 0,
+    Done = 1,
+    Canceled = 2,
+    LostFocus = 3,
+};
+
+enum class RectTransform_Axis : int32_t {
+    Horizontal = 0,
+    Vertical = 1,
+};
+
+enum class PhotoCapture_CaptureResultType : int32_t {
+    Success = 0,
+    UnknownError = 1,
+};
+
+enum class VideoCapture_CaptureResultType : int32_t {
+    Success = 0,
+    UnknownError = 1,
+};
+
+enum class BlittableArrayWrapper_UpdateFlags : int32_t {
+    NoUpdateNeeded = 0,
+    SizeChanged = 1,
+    DataIsNativePointer = 2,
+    DataIsNativeOwnedMemory = 3,
+    DataIsEmpty = 4,
+    DataIsNull = 5,
+};
+
+enum class FrameData_EvaluationType : int32_t {
+    Evaluate = 0,
+    Playback = 1,
+};
+
+enum class FrameData_Flags : int32_t {
+    Evaluate = 1,
+    SeekOccured = 2,
+    Loop = 4,
+    Hold = 8,
+    EffectivePlayStateDelayed = 16,
+    EffectivePlayStatePlaying = 32,
+};
+
+enum class SupportedOnRenderPipelineAttribute_SupportedMode : int32_t {
+    Unsupported = 0,
+    Supported = 1,
+    SupportedByBaseClass = 2,
+};
+
+enum class SupportedRenderingFeatures_LightmapMixedBakeModes : int32_t {
+    None = 0,
+    IndirectOnly = 1,
+    Subtractive = 2,
+    Shadowmask = 4,
+};
+
+enum class SupportedRenderingFeatures_ReflectionProbeModes : int32_t {
+    None = 0,
+    Rotation = 1,
+};
+
+enum class LightAnchor_UpDirection : int32_t {
+    World = 0,
+    Local = 1,
+};
+
+enum class DynamicResolutionHandler_UpsamplerScheduleType : int32_t {
+    BeforePost = 0,
+    AfterDepthOfField = 1,
+    AfterPost = 2,
+};
+
+enum class ReloadAttribute_Package : int32_t {
+    Builtin = 0,
+    Root = 1,
+    BuiltinExtra = 2,
+};
+
+enum class DebugManager_UIMode : int32_t {
+    EditorMode = 0,
+    RuntimeMode = 1,
+};
+
+enum class DebugActionState_DebugActionKeyType : int32_t {
+    Button = 0,
+    Axis = 1,
+    Key = 2,
+};
+
+enum class DebugUI_Flags : int32_t {
+    None = 0,
+    EditorOnly = 2,
+    RuntimeOnly = 4,
+    EditorForceUpdate = 8,
+    FrequentlyUsed = 16,
+};
+
+enum class DebugUI_MessageBox_Style : int32_t {
+    Info = 0,
+    Warning = 1,
+    Error = 2,
+};
+
+enum class ShaderDebugPrintManager_DebugValueType : int32_t {
+    TypeUint = 1,
+    TypeInt = 2,
+    TypeFloat = 3,
+    TypeUint2 = 4,
+    TypeInt2 = 5,
+    TypeFloat2 = 6,
+    TypeUint3 = 7,
+    TypeInt3 = 8,
+    TypeFloat3 = 9,
+    TypeUint4 = 10,
+    TypeInt4 = 11,
+    TypeFloat4 = 12,
+    TypeBool = 13,
+};
+
+enum class ProbeAdjustmentVolume_Mode : int32_t {
+    InvalidateProbes = 0,
+    OverrideValidityThreshold = 1,
+    ApplyVirtualOffset = 2,
+    OverrideVirtualOffsetSettings = 3,
+    OverrideSkyDirection = 4,
+    OverrideSampleCount = 5,
+    OverrideRenderingLayerMask = 6,
+    IntensityScale = 99,
+};
+
+enum class ProbeAdjustmentVolume_RenderingLayerMaskOperation : int32_t {
+    Override = 0,
+    Add = 1,
+    Remove = 2,
+};
+
+enum class ProbeAdjustmentVolume_Shape : int32_t {
+    Box = 0,
+    Sphere = 1,
+};
+
+enum class ProbeAdjustmentVolume_Version : int32_t {
+    Initial = 0,
+    Mode = 1,
+    Count = 2,
+};
+
+enum class ProbeReferenceVolume_CellStreamingRequest_State : int32_t {
+    Pending = 0,
+    Active = 1,
+    Canceled = 2,
+    Invalid = 3,
+    Complete = 4,
+};
+
+enum class ProbeVolume_Mode : int32_t {
+    Global = 0,
+    Scene = 1,
+    Local = 2,
+};
+
+enum class ProbeVolume_Version : int32_t {
+    Initial = 0,
+    LocalMode = 1,
+    InvertOverrideLevels = 2,
+    Count = 3,
+};
+
+enum class ProbeVolumeBakingProcessSettings_SettingsVersion : int32_t {
+    Initial = 0,
+    ThreadedVirtualOffset = 1,
+    Max = 2,
+    Current = 1,
+};
+
+enum class ProbeVolumeBakingSet_Version : int32_t {
+    Initial = 0,
+    RemoveProbeVolumeSceneData = 1,
+    AssetsAlwaysReferenced = 2,
+};
+
+enum class LensFlareComponentSRP_Version : int32_t {
+    Initial = 0,
+};
+
+enum class RenderGraphGlobalSettings_Version : int32_t {
+    Initial = 0,
+    Count = 1,
+    Last = 0,
+};
+
+enum class STP_HistoryTextureType : int32_t {
+    DepthMotion = 0,
+    Luma = 1,
+    Convergence = 2,
+    Feedback = 3,
+    Count = 4,
+};
+
+enum class STP_ProfileId : int32_t {
+    StpSetup = 0,
+    StpPreTaa = 1,
+    StpTaa = 2,
+};
+
+enum class STP_StpSetupPerViewConstants : int32_t {
+    Count = 8,
+};
+
+enum class IncludeAdditionalRPAssets_Version : int32_t {
+    Initial = 0,
+    Count = 1,
+    Last = 0,
+};
+
+enum class ShaderStrippingSetting_Version : int32_t {
+    Initial = 0,
+};
+
+enum class PowerOfTwoTextureAtlas_BlitType : int32_t {
+    Padding = 0,
+    PaddingMultiply = 1,
+    OctahedralPadding = 2,
+    OctahedralPaddingMultiply = 3,
+};
+
+enum class RTHandleSystem_ResizeMode : int32_t {
+    Auto = 0,
+    OnDemand = 1,
+};
+
+enum class Texture2DAtlas_BlitType : int32_t {
+    Default = 0,
+    CubeTo2DOctahedral = 1,
+    SingleChannel = 2,
+    CubeTo2DOctahedralSingleChannel = 3,
+};
+
+enum class Blitter_BlitColorAndDepthPassNames : int32_t {
+    ColorOnly = 0,
+    ColorAndDepth = 1,
+};
+
+enum class Blitter_BlitShaderPassNames : int32_t {
+    Nearest = 0,
+    Bilinear = 1,
+    NearestQuad = 2,
+    BilinearQuad = 3,
+    NearestQuadPadding = 4,
+    BilinearQuadPadding = 5,
+    NearestQuadPaddingRepeat = 6,
+    BilinearQuadPaddingRepeat = 7,
+    BilinearQuadPaddingOctahedral = 8,
+    NearestQuadPaddingAlphaBlend = 9,
+    BilinearQuadPaddingAlphaBlend = 10,
+    NearestQuadPaddingAlphaBlendRepeat = 11,
+    BilinearQuadPaddingAlphaBlendRepeat = 12,
+    BilinearQuadPaddingAlphaBlendOctahedral = 13,
+    CubeToOctahedral = 14,
+    CubeToOctahedralLuminance = 15,
+    CubeToOctahedralAlpha = 16,
+    CubeToOctahedralRed = 17,
+    BilinearQuadLuminance = 18,
+    BilinearQuadAlpha = 19,
+    BilinearQuadRed = 20,
+    NearestCubeToOctahedralPadding = 21,
+    BilinearCubeToOctahedralPadding = 22,
+};
+
+enum class GPUSort_Stage : int32_t {
+    LocalBMS = 0,
+    LocalDisperse = 1,
+    BigFlip = 2,
+    BigDisperse = 3,
+};
+
+enum class HDROutputUtils_Operation : int32_t {
+    None = 0,
+    ColorConversion = 1,
+    ColorEncoding = 2,
+};
+
+enum class BoolParameter_DisplayType : int32_t {
+    Checkbox = 0,
+    EnumPopup = 1,
+};
+
+enum class VolumeProfile_DirtyState : int32_t {
+    None = 0,
+    DirtyByComponentChange = 1,
+    DirtyByProfileReset = 2,
+    Other = 4,
+};
+
+enum class RenderGraphUtilsResources_Version : int32_t {
+    Initial = 0,
+    Count = 1,
+    Latest = 0,
+};
+
+enum class NativePassCompiler_NativeCompilerProfileId : int32_t {
+    NRPRGComp_PrepareNativePass = 0,
+    NRPRGComp_SetupContextData = 1,
+    NRPRGComp_BuildGraph = 2,
+    NRPRGComp_CullNodes = 3,
+    NRPRGComp_TryMergeNativePasses = 4,
+    NRPRGComp_FindResourceUsageRanges = 5,
+    NRPRGComp_DetectMemorylessResources = 6,
+    NRPRGComp_ExecuteInitializeResources = 7,
+    NRPRGComp_ExecuteBeginRenderpassCommand = 8,
+    NRPRGComp_ExecuteDestroyResources = 9,
+};
+
+enum class BinaryNode_DataTypePrecedence : int32_t {
+    SqlDateTime = 25,
+    DateTimeOffset = 24,
+    DateTime = 23,
+    TimeSpan = 20,
+    SqlDouble = 19,
+    Double = 18,
+    SqlSingle = 17,
+    Single = 16,
+    SqlDecimal = 15,
+    Decimal = 14,
+    SqlMoney = 13,
+    UInt64 = 12,
+    SqlInt64 = 11,
+    Int64 = 10,
+    UInt32 = 9,
+    SqlInt32 = 8,
+    Int32 = 7,
+    UInt16 = 6,
+    SqlInt16 = 5,
+    Int16 = 4,
+    Byte = 3,
+    SqlByte = 2,
+    SByte = 1,
+    Error = 0,
+    SqlBoolean = -1,
+    Boolean = -2,
+    SqlGuid = -3,
+    SqlString = -4,
+    String = -5,
+    SqlXml = -6,
+    SqlChars = -7,
+    Char = -8,
+    SqlBytes = -9,
+    SqlBinary = -10,
+};
+
+enum class ObjectStorage_Families : int32_t {
+    DATETIME = 0,
+    NUMBER = 1,
+    STRING = 2,
+    BOOLEAN = 3,
+    ARRAY = 4,
+};
+
+enum class DbSchemaTable_ColumnEnum : int32_t {
+    ColumnName = 0,
+    ColumnOrdinal = 1,
+    ColumnSize = 2,
+    BaseServerName = 3,
+    BaseCatalogName = 4,
+    BaseColumnName = 5,
+    BaseSchemaName = 6,
+    BaseTableName = 7,
+    IsAutoIncrement = 8,
+    IsUnique = 9,
+    IsKey = 10,
+    IsRowVersion = 11,
+    DataType = 12,
+    ProviderSpecificDataType = 13,
+    AllowDBNull = 14,
+    ProviderType = 15,
+    IsExpression = 16,
+    IsHidden = 17,
+    IsLong = 18,
+    IsReadOnly = 19,
+    SchemaMappingUnsortedIndex = 20,
+};
+
+enum class RootMotion_Axis : int32_t {
+    X = 0,
+    Y = 1,
+    Z = 2,
+};
+
+enum class RootMotion_InterpolationMode : int32_t {
+    None = 0,
+    InOutCubic = 1,
+    InOutQuintic = 2,
+    InOutSine = 3,
+    InQuintic = 4,
+    InQuartic = 5,
+    InCubic = 6,
+    InQuadratic = 7,
+    InElastic = 8,
+    InElasticSmall = 9,
+    InElasticBig = 10,
+    InSine = 11,
+    InBack = 12,
+    OutQuintic = 13,
+    OutQuartic = 14,
+    OutCubic = 15,
+    OutInCubic = 16,
+    OutInQuartic = 17,
+    OutElastic = 18,
+    OutElasticSmall = 19,
+    OutElasticBig = 20,
+    OutSine = 21,
+    OutBack = 22,
+    OutBackCubic = 23,
+    OutBackQuartic = 24,
+    BackInCubic = 25,
+    BackInQuartic = 26,
+};
+
+enum class RootMotion_ShowIfMode : int32_t {
+    Disabled = 0,
+    Hidden = 1,
+};
+
+enum class RootMotion_FinalIK_FullBodyBipedChain : int32_t {
+    LeftArm = 0,
+    RightArm = 1,
+    LeftLeg = 2,
+    RightLeg = 3,
+};
+
+enum class RootMotion_FinalIK_FullBodyBipedEffector : int32_t {
+    Body = 0,
+    LeftShoulder = 1,
+    RightShoulder = 2,
+    LeftThigh = 3,
+    RightThigh = 4,
+    LeftHand = 5,
+    RightHand = 6,
+    LeftFoot = 7,
+    RightFoot = 8,
+};
+
+enum class Baker_Mode : int32_t {
+    AnimationClips = 0,
+    AnimationStates = 1,
+    PlayableDirector = 2,
+    Realtime = 3,
+};
+
+enum class Baker_ClipSettings_BasedUponRotation : int32_t {
+    Original = 0,
+    BodyOrientation = 1,
+};
+
+enum class Baker_ClipSettings_BasedUponXZ : int32_t {
+    Original = 0,
+    CenterOfMass = 1,
+};
+
+enum class Baker_ClipSettings_BasedUponY : int32_t {
+    Original = 0,
+    CenterOfMass = 1,
+    Feet = 2,
+};
+
+enum class CameraController_UpdateMode : int32_t {
+    Update = 0,
+    FixedUpdate = 1,
+    LateUpdate = 2,
+    FixedLateUpdate = 3,
+};
+
+enum class BipedNaming_BoneSide : int32_t {
+    Center = 0,
+    Left = 1,
+    Right = 2,
+};
+
+enum class BipedNaming_BoneType : int32_t {
+    Unassigned = 0,
+    Spine = 1,
+    Head = 2,
+    Arm = 3,
+    Leg = 4,
+    Tail = 5,
+    Eye = 6,
+};
+
+enum class Finger_DOF : int32_t {
+    One = 0,
+    Three = 1,
+};
+
+enum class Grounding_Quality : int32_t {
+    Fastest = 0,
+    Simple = 1,
+    Best = 2,
+};
+
+enum class FBIKChain_Smoothing : int32_t {
+    None = 0,
+    Exponential = 1,
+    Cubic = 2,
+};
+
+enum class IKMappingLimb_BoneMapType : int32_t {
+    Parent = 0,
+    Bone1 = 1,
+    Bone2 = 2,
+    Bone3 = 3,
+};
+
+enum class IKSolverLimb_BendModifier : int32_t {
+    Animation = 0,
+    Target = 1,
+    Parent = 2,
+    Arm = 3,
+    Goal = 4,
+};
+
+enum class IKSolverVR_PositionOffset : int32_t {
+    Pelvis = 0,
+    Chest = 1,
+    Head = 2,
+    LeftHand = 3,
+    RightHand = 4,
+    LeftFoot = 5,
+    RightFoot = 6,
+    LeftHeel = 7,
+    RightHeel = 8,
+};
+
+enum class IKSolverVR_RotationOffset : int32_t {
+    Pelvis = 0,
+    Chest = 1,
+    Head = 2,
+};
+
+enum class IKSolverVR_Arm_ShoulderRotationMode : int32_t {
+    YawPitch = 0,
+    FromTo = 1,
+};
+
+enum class IKSolverVR_Locomotion_Mode : int32_t {
+    Procedural = 0,
+    Animated = 1,
+};
+
+enum class InteractionObject_WeightCurve_Type : int32_t {
+    PositionWeight = 0,
+    RotationWeight = 1,
+    PositionOffsetX = 2,
+    PositionOffsetY = 3,
+    PositionOffsetZ = 4,
+    Pull = 5,
+    Reach = 6,
+    RotateBoneWeight = 7,
+    Push = 8,
+    PushParent = 9,
+    PoserWeight = 10,
+    BendGoalWeight = 11,
+};
+
+enum class InteractionTarget_RotationMode : int32_t {
+    TwoDOF = 0,
+    ThreeDOF = 1,
+};
+
+enum class Recoil_Handedness : int32_t {
+    Right = 0,
+    Left = 1,
+};
+
+enum class AnimationWarping_EffectorMode : int32_t {
+    PositionOffset = 0,
+    Position = 1,
+};
+
+enum class MotionAbsorb_Mode : int32_t {
+    Position = 0,
+    PositionOffset = 1,
+};
+
+enum class VRController_InputMode : int32_t {
+    Input = 0,
+    WASDOnly = 1,
+};
+
+enum class CharacterThirdPerson_MoveMode : int32_t {
+    Directional = 0,
+    Strafe = 1,
+};
+
+enum class SimpleLocomotion_RotationMode : int32_t {
+    Smooth = 0,
+    Linear = 1,
+};
+
+enum class Navigator_State : int32_t {
+    Idle = 0,
+    Seeking = 1,
+    OnPath = 2,
+};
+
+enum class DG_Tweening_AutoPlay : int32_t {
+    None = 0,
+    AutoPlaySequences = 1,
+    AutoPlayTweeners = 2,
+    All = 3,
+};
+
+enum class DG_Tweening_AxisConstraint : int32_t {
+    None = 0,
+    X = 2,
+    Y = 4,
+    Z = 8,
+    W = 16,
+};
+
+enum class DG_Tweening_DOTweenInspectorMode : int32_t {
+    Default = 0,
+    InfoAndWaypointsOnly = 1,
+    Developer = 2,
+    OnlyPath = 3,
+};
+
+enum class DG_Tweening_Ease : int32_t {
+    Unset = 0,
+    Linear = 1,
+    InSine = 2,
+    OutSine = 3,
+    InOutSine = 4,
+    InQuad = 5,
+    OutQuad = 6,
+    InOutQuad = 7,
+    InCubic = 8,
+    OutCubic = 9,
+    InOutCubic = 10,
+    InQuart = 11,
+    OutQuart = 12,
+    InOutQuart = 13,
+    InQuint = 14,
+    OutQuint = 15,
+    InOutQuint = 16,
+    InExpo = 17,
+    OutExpo = 18,
+    InOutExpo = 19,
+    InCirc = 20,
+    OutCirc = 21,
+    InOutCirc = 22,
+    InElastic = 23,
+    OutElastic = 24,
+    InOutElastic = 25,
+    InBack = 26,
+    OutBack = 27,
+    InOutBack = 28,
+    InBounce = 29,
+    OutBounce = 30,
+    InOutBounce = 31,
+    Flash = 32,
+    InFlash = 33,
+    OutFlash = 34,
+    InOutFlash = 35,
+    INTERNAL_Zero = 36,
+    INTERNAL_Custom = 37,
+};
+
+enum class DG_Tweening_HandlesDrawMode : int32_t {
+    Orthographic = 0,
+    Perspective = 1,
+};
+
+enum class DG_Tweening_HandlesType : int32_t {
+    Free = 0,
+    Full = 1,
+};
+
+enum class DG_Tweening_LinkBehaviour : int32_t {
+    PauseOnDisable = 0,
+    PauseOnDisablePlayOnEnable = 1,
+    PauseOnDisableRestartOnEnable = 2,
+    PlayOnEnable = 3,
+    RestartOnEnable = 4,
+    KillOnDisable = 5,
+    KillOnDestroy = 6,
+    CompleteOnDisable = 7,
+    CompleteAndKillOnDisable = 8,
+    RewindOnDisable = 9,
+    RewindAndKillOnDisable = 10,
+};
+
+enum class DG_Tweening_LogBehaviour : int32_t {
+    Default = 0,
+    Verbose = 1,
+    ErrorsOnly = 2,
+};
+
+enum class DG_Tweening_LoopType : int32_t {
+    Restart = 0,
+    Yoyo = 1,
+    Incremental = 2,
+};
+
+enum class DG_Tweening_PathMode : int32_t {
+    Ignore = 0,
+    Full3D = 1,
+    TopDown2D = 2,
+    Sidescroller2D = 3,
+};
+
+enum class DG_Tweening_PathType : int32_t {
+    Linear = 0,
+    CatmullRom = 1,
+    CubicBezier = 2,
+};
+
+enum class DG_Tweening_RotateMode : int32_t {
+    Fast = 0,
+    FastBeyond360 = 1,
+    WorldAxisAdd = 2,
+    LocalAxisAdd = 3,
+};
+
+enum class DG_Tweening_ScrambleMode : int32_t {
+    None = 0,
+    All = 1,
+    Uppercase = 2,
+    Lowercase = 3,
+    Numerals = 4,
+    Custom = 5,
+};
+
+enum class DG_Tweening_ShakeRandomnessMode : int32_t {
+    Full = 0,
+    Harmonic = 1,
+};
+
+enum class DG_Tweening_SpiralMode : int32_t {
+    Expand = 0,
+    ExpandThenContract = 1,
+};
+
+enum class DG_Tweening_TMPSkewSpanMode : int32_t {
+    Default = 0,
+    AsMaxSkewFactor = 1,
+};
+
+enum class DG_Tweening_TweenType : int32_t {
+    Tweener = 0,
+    Sequence = 1,
+    Callback = 2,
+};
+
+enum class DG_Tweening_UpdateType : int32_t {
+    Normal = 0,
+    Late = 1,
+    Fixed = 2,
+    Manual = 3,
+};
+
+enum class DG_Tweening_Plugins_Options_OrientType : int32_t {
+    None = 0,
+    ToPath = 1,
+    LookAtTransform = 2,
+    LookAtPosition = 3,
+};
+
+enum class DG_Tweening_Core_OnDisableBehaviour : int32_t {
+    None = 0,
+    Pause = 1,
+    Rewind = 2,
+    Kill = 3,
+    KillAndComplete = 4,
+    DestroyGameObject = 5,
+};
+
+enum class DG_Tweening_Core_OnEnableBehaviour : int32_t {
+    None = 0,
+    Play = 1,
+    Restart = 2,
+    RestartFromSpawnPoint = 3,
+};
+
+enum class DG_Tweening_Core_VisualManagerPreset : int32_t {
+    Custom = 0,
+    PoolingSystem = 1,
+};
+
+enum class DG_Tweening_Core_Enums_FilterType : int32_t {
+    All = 0,
+    TargetOrId = 1,
+    TargetAndId = 2,
+    AllExceptTargetsOrIds = 3,
+    DOGetter = 4,
+};
+
+enum class DG_Tweening_Core_Enums_NestedTweenFailureBehaviour : int32_t {
+    TryToPreserveSequence = 0,
+    KillWholeSequence = 1,
+};
+
+enum class DG_Tweening_Core_Enums_OperationType : int32_t {
+    Complete = 0,
+    Despawn = 1,
+    Flip = 2,
+    Goto = 3,
+    Pause = 4,
+    Play = 5,
+    PlayForward = 6,
+    PlayBackwards = 7,
+    Rewind = 8,
+    SmoothRewind = 9,
+    Restart = 10,
+    TogglePause = 11,
+    IsTweening = 12,
+};
+
+enum class DG_Tweening_Core_Enums_RewindCallbackMode : int32_t {
+    FireIfPositionChanged = 0,
+    FireAlwaysWithRewind = 1,
+    FireAlways = 2,
+};
+
+enum class DG_Tweening_Core_Enums_SafeModeLogBehaviour : int32_t {
+    None = 0,
+    Normal = 1,
+    Warning = 2,
+    Error = 3,
+};
+
+enum class DG_Tweening_Core_Enums_SpecialStartupMode : int32_t {
+    None = 0,
+    SetLookAt = 1,
+    SetShake = 2,
+    SetPunch = 3,
+    SetCameraShakePosition = 4,
+};
+
+enum class DG_Tweening_Core_Enums_UpdateMode : int32_t {
+    Update = 0,
+    Goto = 1,
+    IgnoreOnUpdate = 2,
+    IgnoreOnComplete = 3,
+};
+
+enum class DG_Tweening_Core_Enums_UpdateNotice : int32_t {
+    None = 0,
+    RewindStep = 1,
+};
+
+enum class Beebyte_Obfuscator_MessageCode : int32_t {
+    UnityReflectionMethodNotFound = 0,
+};
+
+enum class TMPro_AtlasPopulationMode : int32_t {
+    Static = 0,
+    Dynamic = 1,
+    DynamicOS = 2,
+};
+
+enum class TMPro_CaretPosition : int32_t {
+    None = 0,
+    Left = 1,
+    Right = 2,
+};
+
+enum class TMPro_ColorMode : int32_t {
+    Single = 0,
+    HorizontalGradient = 1,
+    VerticalGradient = 2,
+    FourCornersGradient = 3,
+};
+
+enum class TMPro_Compute_DistanceTransform_EventTypes : int32_t {
+    Processing = 0,
+    Completed = 1,
+};
+
+enum class TMPro_FontFeatureLookupFlags : int32_t {
+    None = 0,
+    IgnoreLigatures = 4,
+    IgnoreSpacingAdjustments = 256,
+};
+
+enum class TMPro_FontStyles : int32_t {
+    Normal = 0,
+    Bold = 1,
+    Italic = 2,
+    Underline = 4,
+    LowerCase = 8,
+    UpperCase = 16,
+    SmallCaps = 32,
+    Strikethrough = 64,
+    Superscript = 128,
+    Subscript = 256,
+    Highlight = 512,
+};
+
+enum class TMPro_FontWeight : int32_t {
+    Thin = 100,
+    ExtraLight = 200,
+    Light = 300,
+    Regular = 400,
+    Medium = 500,
+    SemiBold = 600,
+    Bold = 700,
+    Heavy = 800,
+    Black = 900,
+};
+
+enum class TMPro_HorizontalAlignmentOptions : int32_t {
+    Left = 1,
+    Center = 2,
+    Right = 4,
+    Justified = 8,
+    Flush = 16,
+    Geometry = 32,
+};
+
+enum class TMPro_MarkupTag : int32_t {
+    BOLD = 66,
+    SLASH_BOLD = 1613,
+    ITALIC = 73,
+    SLASH_ITALIC = 1606,
+    UNDERLINE = 85,
+    SLASH_UNDERLINE = 1626,
+    STRIKETHROUGH = 83,
+    SLASH_STRIKETHROUGH = 1628,
+    MARK = 2699125,
+    SLASH_MARK = 57644506,
+    SUBSCRIPT = 92132,
+    SLASH_SUBSCRIPT = 1770219,
+    SUPERSCRIPT = 92150,
+    SLASH_SUPERSCRIPT = 1770233,
+    COLOR = 81999901,
+    SLASH_COLOR = 1909026194,
+    ALPHA = 75165780,
+    A = 65,
+    SLASH_A = 1614,
+    SIZE = 3061285,
+    SLASH_SIZE = 58429962,
+    SPRITE = -991527447,
+    NO_BREAK = 2856657,
+    SLASH_NO_BREAK = 57477502,
+    STYLE = 100252951,
+    SLASH_STYLE = 1927738392,
+    FONT = 2586451,
+    SLASH_FONT = 57747708,
+    SLASH_MATERIAL = -1100708252,
+    LINK = 2656128,
+    SLASH_LINK = 57686191,
+    FONT_WEIGHT = -1889896162,
+    SLASH_FONT_WEIGHT = -757976431,
+    NO_PARSE = -408011596,
+    SLASH_NO_PARSE = -294095813,
+    POSITION = 85420,
+    SLASH_POSITION = 1777699,
+    VERTICAL_OFFSET = 1952379995,
+    SLASH_VERTICAL_OFFSET = -11107948,
+    SPACE = 100083556,
+    SLASH_SPACE = 1927873067,
+    PAGE = 2808691,
+    SLASH_PAGE = 58683868,
+    ALIGN = 75138797,
+    SLASH_ALIGN = 1916026786,
+    WIDTH = 105793766,
+    SLASH_WIDTH = 1923459625,
+    GRADIENT = -1999759898,
+    SLASH_GRADIENT = -1854491959,
+    CHARACTER_SPACE = -1584382009,
+    SLASH_CHARACTER_SPACE = -1394426712,
+    MONOSPACE = -1340221943,
+    SLASH_MONOSPACE = -1638865562,
+    CLASS = 82115566,
+    INDENT = -1514123076,
+    SLASH_INDENT = -1496889389,
+    LINE_INDENT = -844305121,
+    SLASH_LINE_INDENT = 93886352,
+    MARGIN = -1355614050,
+    SLASH_MARGIN = -1649644303,
+    MARGIN_LEFT = -272933656,
+    MARGIN_RIGHT = -447416589,
+    LINE_HEIGHT = -799081892,
+    SLASH_LINE_HEIGHT = 200452819,
+    ACTION = -1827519330,
+    SLASH_ACTION = -1187217679,
+    SCALE = 100553336,
+    SLASH_SCALE = 1928413879,
+    ROTATE = -1000007783,
+    SLASH_ROTATE = -764695562,
+    TABLE = 226476955,
+    SLASH_TABLE = -979118220,
+    TH = 5862489,
+    SLASH_TH = 193346070,
+    TR = 5862467,
+    SLASH_TR = 193346060,
+    TD = 5862485,
+    SLASH_TD = 193346074,
+    LOWERCASE = -1506899689,
+    SLASH_LOWERCASE = -1451284584,
+    ALLCAPS = 218273952,
+    SLASH_ALLCAPS = -797437649,
+    UPPERCASE = -305409418,
+    SLASH_UPPERCASE = -582368199,
+    SMALLCAPS = -766062114,
+    SLASH_SMALLCAPS = 199921873,
+    LIGA = 2655971,
+    SLASH_LIGA = 57686604,
+    FRAC = 2598518,
+    SLASH_FRAC = 57774681,
+    NAME = 2875623,
+    INDEX = 84268030,
+    TINT = 2960519,
+    ANIM = 2283339,
+    MATERIAL = 825491659,
+    HREF = 2535353,
+    ANGLE = 75347905,
+    PADDING = -2144568463,
+    FAMILYNAME = 704251153,
+    STYLENAME = -1207081936,
+    DUOSPACE = 582810522,
+    RED = 91635,
+    GREEN = 87065851,
+    BLUE = 2457214,
+    YELLOW = -882444668,
+    ORANGE = -1108587920,
+    BLACK = 81074727,
+    WHITE = 105680263,
+    PURPLE = -1250222130,
+    GREY = 2638345,
+    LIGHTBLUE = 341063360,
+    BR = 2256,
+    CR = 2289,
+    ZWSP = 3288238,
+    ZWJ = 99623,
+    NBSP = 2869039,
+    SHY = 92674,
+    LEFT = 2660507,
+    RIGHT = 99937376,
+    CENTER = -1591113269,
+    JUSTIFIED = 817091359,
+    FLUSH = 85552164,
+    NONE = 2857034,
+    PLUS = 43,
+    MINUS = 45,
+    PX = 2568,
+    PLUS_PX = 49507,
+    MINUS_PX = 47461,
+    EM = 2216,
+    PLUS_EM = 49091,
+    MINUS_EM = 46789,
+    PCT = 85031,
+    PLUS_PCT = 1634348,
+    MINUS_PCT = 1567082,
+    PERCENTAGE = 37,
+    PLUS_PERCENTAGE = 1454,
+    MINUS_PERCENTAGE = 1512,
+    TRUE_ = 2932022,
+    FALSE_ = 85422813,
+    INVALID = 1585415185,
+    NOTDEF = 612146780,
+    NORMAL = -1183493901,
+    DEFAULT = -620974005,
+    REGULAR = 1291372090,
+};
+
+enum class TMPro_MaskingOffsetMode : int32_t {
+    Percentage = 0,
+    Pixel = 1,
+};
+
+enum class TMPro_MaskingTypes : int32_t {
+    MaskOff = 0,
+    MaskHard = 1,
+    MaskSoft = 2,
+};
+
+enum class TMPro_TMP_TextElementType : int32_t {
+    Character = 0,
+    Sprite = 1,
+};
+
+enum class TMPro_TMP_VertexDataUpdateFlags : int32_t {
+    None = 0,
+    Vertices = 1,
+    Uv0 = 2,
+    Uv2 = 4,
+    Uv4 = 8,
+    Colors32 = 16,
+    All = 255,
+};
+
+enum class TMPro_TagUnitType : int32_t {
+    Pixels = 0,
+    FontUnits = 1,
+    Percentage = 2,
+};
+
+enum class TMPro_TagValueType : int32_t {
+    None = 0,
+    NumericalValue = 1,
+    StringValue = 2,
+    ColorValue = 4,
+};
+
+enum class TMPro_TextAlignmentOptions : int32_t {
+    TopLeft = 257,
+    Top = 258,
+    TopRight = 260,
+    TopJustified = 264,
+    TopFlush = 272,
+    TopGeoAligned = 288,
+    Left = 513,
+    Center = 514,
+    Right = 516,
+    Justified = 520,
+    Flush = 528,
+    CenterGeoAligned = 544,
+    BottomLeft = 1025,
+    Bottom = 1026,
+    BottomRight = 1028,
+    BottomJustified = 1032,
+    BottomFlush = 1040,
+    BottomGeoAligned = 1056,
+    BaselineLeft = 2049,
+    Baseline = 2050,
+    BaselineRight = 2052,
+    BaselineJustified = 2056,
+    BaselineFlush = 2064,
+    BaselineGeoAligned = 2080,
+    MidlineLeft = 4097,
+    Midline = 4098,
+    MidlineRight = 4100,
+    MidlineJustified = 4104,
+    MidlineFlush = 4112,
+    MidlineGeoAligned = 4128,
+    CaplineLeft = 8193,
+    Capline = 8194,
+    CaplineRight = 8196,
+    CaplineJustified = 8200,
+    CaplineFlush = 8208,
+    CaplineGeoAligned = 8224,
+    Converted = 65535,
+};
+
+enum class TMPro_TextContainerAnchors : int32_t {
+    TopLeft = 0,
+    Top = 1,
+    TopRight = 2,
+    Left = 3,
+    Middle = 4,
+    Right = 5,
+    BottomLeft = 6,
+    Bottom = 7,
+    BottomRight = 8,
+    Custom = 9,
+};
+
+enum class TMPro_TextElementType : int32_t {
+    Character = 1,
+    Sprite = 2,
+};
+
+enum class TMPro_TextOverflowModes : int32_t {
+    Overflow = 0,
+    Ellipsis = 1,
+    Masking = 2,
+    Truncate = 3,
+    ScrollRect = 4,
+    Page = 5,
+    Linked = 6,
+};
+
+enum class TMPro_TextProcessingElementType : int32_t {
+    Undefined = 0,
+    TextCharacterElement = 1,
+    TextMarkupElement = 2,
+};
+
+enum class TMPro_TextRenderFlags : int32_t {
+    DontRender = 0,
+    Render = 255,
+};
+
+enum class TMPro_TextWrappingModes : int32_t {
+    NoWrap = 0,
+    Normal = 1,
+    PreserveWhitespace = 2,
+    PreserveWhitespaceNoWrap = 3,
+};
+
+enum class TMPro_TextureMappingOptions : int32_t {
+    Character = 0,
+    Line = 1,
+    Paragraph = 2,
+    MatchAspect = 3,
+};
+
+enum class TMPro_VertexSortingOrder : int32_t {
+    Normal = 0,
+    Reverse = 1,
+};
+
+enum class TMPro_VerticalAlignmentOptions : int32_t {
+    Top = 256,
+    Middle = 512,
+    Bottom = 1024,
+    Baseline = 2048,
+    Geometry = 4096,
+    Capline = 8192,
+};
+
+enum class TMPro_SpriteAssetUtilities_SpriteAssetImportFormats : int32_t {
+    None = 0,
+    TexturePackerJsonArray = 1,
+};
+
+enum class TMP_Compatibility_AnchorPositions : int32_t {
+    TopLeft = 0,
+    Top = 1,
+    TopRight = 2,
+    Left = 3,
+    Center = 4,
+    Right = 5,
+    BottomLeft = 6,
+    Bottom = 7,
+    BottomRight = 8,
+    BaseLine = 9,
+    None = 10,
+};
+
+enum class ColorTween_ColorTweenMode : int32_t {
+    All = 0,
+    RGB = 1,
+    Alpha = 2,
+};
+
+enum class TMP_InputField_CharacterValidation : int32_t {
+    None = 0,
+    Digit = 1,
+    Integer = 2,
+    Decimal = 3,
+    Alphanumeric = 4,
+    Name = 5,
+    Regex = 6,
+    EmailAddress = 7,
+    CustomValidator = 8,
+};
+
+enum class TMP_InputField_ContentType : int32_t {
+    Standard = 0,
+    Autocorrected = 1,
+    IntegerNumber = 2,
+    DecimalNumber = 3,
+    Alphanumeric = 4,
+    Name = 5,
+    EmailAddress = 6,
+    Password = 7,
+    Pin = 8,
+    Custom = 9,
+};
+
+enum class TMP_InputField_EditState : int32_t {
+    Continue = 0,
+    Finish = 1,
+};
+
+enum class TMP_InputField_InputType : int32_t {
+    Standard = 0,
+    AutoCorrect = 1,
+    Password = 2,
+};
+
+enum class TMP_InputField_LineType : int32_t {
+    SingleLine = 0,
+    MultiLineSubmit = 1,
+    MultiLineNewline = 2,
+};
+
+enum class TMP_Text_TextInputSources : int32_t {
+    TextInputBox = 0,
+    SetText = 1,
+    SetTextArray = 2,
+    TextString = 3,
+};
+
+enum class ES3AutoSaveMgr_u__d26__d2f__d35__d32__d1e__d30__d2c__d26__d36_ : int32_t {
+    None = 0,
+    OnApplicationQuit = 1,
+    OnApplicationPause = 2,
+};
+
+enum class ES3AutoSaveMgr_u__d38__d28__d34__d20__d24__d33__d2e__d30__d28_ : int32_t {
+    None = 0,
+    Awake = 1,
+    Start = 2,
+};
+
+enum class u__d39__d35__d1c__d34__d24__d39__d37__d1e__d34__u__d1c__d27__d35__d30__d27__d32__d25__d2e__d33_ : int32_t {
+    None = 0,
+    AES = 1,
+};
+
+enum class u__d39__d35__d1c__d34__d24__d39__d37__d1e__d34__u__d1d__d2e__d3b__d2b__d3a__d2b__d27__d26__d36_ : int32_t {
+    PersistentDataPath = 0,
+    DataPath = 1,
+};
+
+enum class u__d39__d35__d1c__d34__d24__d39__d37__d1e__d34__u__d29__d2b__d1c__d1d__d21__d29__d3a__d36__d24_ : int32_t {
+    JSON = 0,
+};
+
+enum class u__d39__d35__d1c__d34__d24__d39__d37__d1e__d34__u__d2e__d21__d21__d23__d35__d3a__d28__d22__d37_ : int32_t {
+    None = 0,
+    Gzip = 1,
+};
+
+enum class u__d39__d35__d1c__d34__d24__d39__d37__d1e__d34__u__d31__d2c__d1e__d33__d36__d39__d21__d1e__d26_ : int32_t {
+    File = 0,
+    PlayerPrefs = 1,
+    InternalMS = 2,
+    Resources = 3,
+    Cache = 4,
+};
+
+enum class u__d39__d35__d1c__d34__d24__d39__d37__d1e__d34__u__d32__d34__d25__d2f__d26__d34__d1e__d2a__d2f_ : int32_t {
+    ByRef = 0,
+    ByValue = 1,
+    ByRefAndValue = 2,
+};
+
+enum class u__d39__d35__d1c__d34__d24__d39__d37__d1e__d34__u__d3b__d34__d31__d2c__d2f__d30__d1f__d2b__d25_ : int32_t {
+    JPEG = 0,
+    PNG = 1,
+};
+
+enum class ES3Internal_ES3FileMode : int32_t {
+    Read = 0,
+    Write = 1,
+    Append = 2,
+};
+
+enum class ES3Internal_ES3SpecialByte : int32_t {
+    Null = 0,
+    Bool = 1,
+    Byte = 2,
+    Sbyte = 3,
+    Char = 4,
+    Decimal = 5,
+    Double = 6,
+    Float = 7,
+    Int = 8,
+    Uint = 9,
+    Long = 10,
+    Ulong = 11,
+    Short = 12,
+    Ushort = 13,
+    String = 14,
+    ByteArray = 15,
+    Collection = 128,
+    Dictionary = 129,
+    CollectionItem = 130,
+    Object = 254,
+    Terminator = 255,
+};
+
+enum class ES3IO_ES3FileMode : int32_t {
+    Read = 0,
+    Write = 1,
+    Append = 2,
+};
+
+enum class Newtonsoft_Json_ConstructorHandling : int32_t {
+    Default = 0,
+    AllowNonPublicDefaultConstructor = 1,
+};
+
+enum class Newtonsoft_Json_DateFormatHandling : int32_t {
+    IsoDateFormat = 0,
+    MicrosoftDateFormat = 1,
+};
+
+enum class Newtonsoft_Json_DateParseHandling : int32_t {
+    None = 0,
+    DateTime = 1,
+    DateTimeOffset = 2,
+};
+
+enum class Newtonsoft_Json_DateTimeZoneHandling : int32_t {
+    Local = 0,
+    Utc = 1,
+    Unspecified = 2,
+    RoundtripKind = 3,
+};
+
+enum class Newtonsoft_Json_DefaultValueHandling : int32_t {
+    Include = 0,
+    Ignore = 1,
+    Populate = 2,
+    IgnoreAndPopulate = 3,
+};
+
+enum class Newtonsoft_Json_FloatFormatHandling : int32_t {
+    String = 0,
+    Symbol = 1,
+    DefaultValue = 2,
+};
+
+enum class Newtonsoft_Json_FloatParseHandling : int32_t {
+    Double = 0,
+    Decimal = 1,
+};
+
+enum class Newtonsoft_Json_Formatting : int32_t {
+    None = 0,
+    Indented = 1,
+};
+
+enum class Newtonsoft_Json_JsonContainerType : int32_t {
+    None = 0,
+    Object = 1,
+    Array = 2,
+    Constructor = 3,
+};
+
+enum class Newtonsoft_Json_JsonToken : int32_t {
+    None = 0,
+    StartObject = 1,
+    StartArray = 2,
+    StartConstructor = 3,
+    PropertyName = 4,
+    Comment = 5,
+    Raw = 6,
+    Integer = 7,
+    Float = 8,
+    String = 9,
+    Boolean = 10,
+    Null = 11,
+    Undefined = 12,
+    EndObject = 13,
+    EndArray = 14,
+    EndConstructor = 15,
+    Date = 16,
+    Bytes = 17,
+};
+
+enum class Newtonsoft_Json_MemberSerialization : int32_t {
+    OptOut = 0,
+    OptIn = 1,
+    Fields = 2,
+};
+
+enum class Newtonsoft_Json_MetadataPropertyHandling : int32_t {
+    Default = 0,
+    ReadAhead = 1,
+    Ignore = 2,
+};
+
+enum class Newtonsoft_Json_MissingMemberHandling : int32_t {
+    Ignore = 0,
+    Error = 1,
+};
+
+enum class Newtonsoft_Json_NullValueHandling : int32_t {
+    Include = 0,
+    Ignore = 1,
+};
+
+enum class Newtonsoft_Json_ObjectCreationHandling : int32_t {
+    Auto = 0,
+    Reuse = 1,
+    Replace = 2,
+};
+
+enum class Newtonsoft_Json_PreserveReferencesHandling : int32_t {
+    None = 0,
+    Objects = 1,
+    Arrays = 2,
+    All = 3,
+};
+
+enum class Newtonsoft_Json_ReadType : int32_t {
+    Read = 0,
+    ReadAsInt32 = 1,
+    ReadAsInt64 = 2,
+    ReadAsBytes = 3,
+    ReadAsString = 4,
+    ReadAsDecimal = 5,
+    ReadAsDateTime = 6,
+    ReadAsDateTimeOffset = 7,
+    ReadAsDouble = 8,
+    ReadAsBoolean = 9,
+};
+
+enum class Newtonsoft_Json_ReferenceLoopHandling : int32_t {
+    Error = 0,
+    Ignore = 1,
+    Serialize = 2,
+};
+
+enum class Newtonsoft_Json_Required : int32_t {
+    Default = 0,
+    AllowNull = 1,
+    Always = 2,
+    DisallowNull = 3,
+};
+
+enum class Newtonsoft_Json_StringEscapeHandling : int32_t {
+    Default = 0,
+    EscapeNonAscii = 1,
+    EscapeHtml = 2,
+};
+
+enum class Newtonsoft_Json_TypeNameAssemblyFormatHandling : int32_t {
+    Simple = 0,
+    Full = 1,
+};
+
+enum class Newtonsoft_Json_TypeNameHandling : int32_t {
+    None = 0,
+    Objects = 1,
+    Arrays = 2,
+    All = 3,
+    Auto = 4,
+};
+
+enum class Newtonsoft_Json_WriteState : int32_t {
+    Error = 0,
+    Closed = 1,
+    Object = 2,
+    Array = 3,
+    Constructor = 4,
+    Property = 5,
+    Start = 6,
+};
+
+enum class Newtonsoft_Json_Utilities_ParseResult : int32_t {
+    None = 0,
+    Success = 1,
+    Overflow = 2,
+    Invalid = 3,
+};
+
+enum class Newtonsoft_Json_Utilities_ParserTimeZone : int32_t {
+    Unspecified = 0,
+    Utc = 1,
+    LocalWestOfUtc = 2,
+    LocalEastOfUtc = 3,
+};
+
+enum class Newtonsoft_Json_Utilities_PrimitiveTypeCode : int32_t {
+    Empty = 0,
+    Object = 1,
+    Char = 2,
+    CharNullable = 3,
+    Boolean = 4,
+    BooleanNullable = 5,
+    SByte = 6,
+    SByteNullable = 7,
+    Int16 = 8,
+    Int16Nullable = 9,
+    UInt16 = 10,
+    UInt16Nullable = 11,
+    Int32 = 12,
+    Int32Nullable = 13,
+    Byte = 14,
+    ByteNullable = 15,
+    UInt32 = 16,
+    UInt32Nullable = 17,
+    Int64 = 18,
+    Int64Nullable = 19,
+    UInt64 = 20,
+    UInt64Nullable = 21,
+    Single = 22,
+    SingleNullable = 23,
+    Double = 24,
+    DoubleNullable = 25,
+    DateTime = 26,
+    DateTimeNullable = 27,
+    DateTimeOffset = 28,
+    DateTimeOffsetNullable = 29,
+    Decimal = 30,
+    DecimalNullable = 31,
+    Guid = 32,
+    GuidNullable = 33,
+    TimeSpan = 34,
+    TimeSpanNullable = 35,
+    BigInteger = 36,
+    BigIntegerNullable = 37,
+    Uri = 38,
+    String = 39,
+    Bytes = 40,
+    DBNull = 41,
+};
+
+enum class Newtonsoft_Json_Serialization_JsonContractType : int32_t {
+    None = 0,
+    Object = 1,
+    Array = 2,
+    Primitive = 3,
+    String = 4,
+    Dictionary = 5,
+    Dynamic = 6,
+    Serializable = 7,
+    Linq = 8,
+};
+
+enum class Newtonsoft_Json_Linq_CommentHandling : int32_t {
+    Ignore = 0,
+    Load = 1,
+};
+
+enum class Newtonsoft_Json_Linq_DuplicatePropertyNameHandling : int32_t {
+    Replace = 0,
+    Ignore = 1,
+    Error = 2,
+};
+
+enum class Newtonsoft_Json_Linq_JTokenType : int32_t {
+    None = 0,
+    Object = 1,
+    Array = 2,
+    Constructor = 3,
+    Property = 4,
+    Comment = 5,
+    Integer = 6,
+    Float = 7,
+    String = 8,
+    Boolean = 9,
+    Null = 10,
+    Undefined = 11,
+    Date = 12,
+    Raw = 13,
+    Bytes = 14,
+    Guid = 15,
+    Uri = 16,
+    TimeSpan = 17,
+};
+
+enum class Newtonsoft_Json_Linq_LineInfoHandling : int32_t {
+    Ignore = 0,
+    Load = 1,
+};
+
+enum class Newtonsoft_Json_Bson_BsonType : int32_t {
+    Number = 1,
+    String = 2,
+    Object = 3,
+    Array = 4,
+    Binary = 5,
+    Undefined = 6,
+    Oid = 7,
+    Boolean = 8,
+    Date = 9,
+    Null = 10,
+    Regex = 11,
+    Reference = 12,
+    Code = 13,
+    Symbol = 14,
+    CodeWScope = 15,
+    Integer = 16,
+    TimeStamp = 17,
+    Long = 18,
+    MinKey = -1,
+    MaxKey = 127,
+};
+
+enum class JsonReader_State : int32_t {
+    Start = 0,
+    Complete = 1,
+    Property = 2,
+    ObjectStart = 3,
+    Object = 4,
+    ArrayStart = 5,
+    Array = 6,
+    Closed = 7,
+    PostValue = 8,
+    ConstructorStart = 9,
+    Constructor = 10,
+    Error = 11,
+    Finished = 12,
+};
+
+enum class JsonWriter_State : int32_t {
+    Start = 0,
+    Property = 1,
+    ObjectStart = 2,
+    Object = 3,
+    ArrayStart = 4,
+    Array = 5,
+    ConstructorStart = 6,
+    Constructor = 7,
+    Closed = 8,
+    Error = 9,
+};
+
+enum class ConvertUtils_ConvertResult : int32_t {
+    Success = 0,
+    CannotConvertNull = 1,
+    NotInstantiableType = 2,
+    NoValidConversion = 3,
+};
+
+enum class StringUtils_SeparatedCaseState : int32_t {
+    Start = 0,
+    Lower = 1,
+    Upper = 2,
+    NewWord = 3,
+};
+
+enum class JsonSerializerInternalReader_PropertyPresence : int32_t {
+    None = 0,
+    Null = 1,
+    Value = 2,
+};
+
+enum class VIVE_OpenXR_XrActionType : int32_t {
+    XR_ACTION_TYPE_BOOLEAN_INPUT = 1,
+    XR_ACTION_TYPE_FLOAT_INPUT = 2,
+    XR_ACTION_TYPE_VECTOR2F_INPUT = 3,
+    XR_ACTION_TYPE_POSE_INPUT = 4,
+    XR_ACTION_TYPE_VIBRATION_OUTPUT = 100,
+    XR_ACTION_TYPE_MAX_ENUM = 2147483647,
+};
+
+enum class VIVE_OpenXR_XrEnvironmentBlendMode : int32_t {
+    XR_ENVIRONMENT_BLEND_MODE_OPAQUE = 1,
+    XR_ENVIRONMENT_BLEND_MODE_ADDITIVE = 2,
+    XR_ENVIRONMENT_BLEND_MODE_ALPHA_BLEND = 3,
+    XR_ENVIRONMENT_BLEND_MODE_MAX_ENUM = 2147483647,
+};
+
+enum class VIVE_OpenXR_XrEyeVisibility : int32_t {
+    XR_EYE_VISIBILITY_BOTH = 0,
+    XR_EYE_VISIBILITY_LEFT = 1,
+    XR_EYE_VISIBILITY_RIGHT = 2,
+    XR_EYE_VISIBILITY_MAX_ENUM = 2147483647,
+};
+
+enum class VIVE_OpenXR_XrFoveationLevelHTC : int32_t {
+    XR_FOVEATION_LEVEL_NONE_HTC = 0,
+    XR_FOVEATION_LEVEL_LOW_HTC = 1,
+    XR_FOVEATION_LEVEL_MEDIUM_HTC = 2,
+    XR_FOVEATION_LEVEL_HIGH_HTC = 3,
+    XR_FOVEATION_LEVEL_MAX_ENUM_HTC = 2147483647,
+};
+
+enum class VIVE_OpenXR_XrFoveationModeHTC : int32_t {
+    XR_FOVEATION_MODE_DISABLE_HTC = 0,
+    XR_FOVEATION_MODE_FIXED_HTC = 1,
+    XR_FOVEATION_MODE_DYNAMIC_HTC = 2,
+    XR_FOVEATION_MODE_CUSTOM_HTC = 3,
+    XR_FOVEATION_MODE_MAX_ENUM_HTC = 2147483647,
+};
+
+enum class VIVE_OpenXR_XrInputSourceLocalizedNameFlags : int64_t {
+    XR_INPUT_SOURCE_LOCALIZED_NAME_USER_PATH_BIT = 1,
+    XR_INPUT_SOURCE_LOCALIZED_NAME_INTERACTION_PROFILE_BIT = 2,
+    XR_INPUT_SOURCE_LOCALIZED_NAME_COMPONENT_BIT = 4,
+    XR_INPUT_SOURCE_LOCALIZED_NAME_SERIAL_NUMBER_BIT_HTC = 1152921504606846976,
+};
+
+enum class VIVE_OpenXR_XrObjectType : int32_t {
+    XR_OBJECT_TYPE_UNKNOWN = 0,
+    XR_OBJECT_TYPE_INSTANCE = 1,
+    XR_OBJECT_TYPE_SESSION = 2,
+    XR_OBJECT_TYPE_SWAPCHAIN = 3,
+    XR_OBJECT_TYPE_SPACE = 4,
+    XR_OBJECT_TYPE_ACTION_SET = 5,
+    XR_OBJECT_TYPE_ACTION = 6,
+    XR_OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT = 1000019000,
+    XR_OBJECT_TYPE_SPATIAL_ANCHOR_MSFT = 1000039000,
+    XR_OBJECT_TYPE_HAND_TRACKER_EXT = 1000051000,
+    XR_OBJECT_TYPE_SCENE_OBSERVER_MSFT = 1000097000,
+    XR_OBJECT_TYPE_SCENE_MSFT = 1000097001,
+    XR_OBJECT_TYPE_FACIAL_TRACKER_HTC = 1000104000,
+    XR_OBJECT_TYPE_FOVEATION_PROFILE_FB = 1000114000,
+    XR_OBJECT_TYPE_TRIANGLE_MESH_FB = 1000117000,
+    XR_OBJECT_TYPE_PASSTHROUGH_FB = 1000118000,
+    XR_OBJECT_TYPE_PASSTHROUGH_LAYER_FB = 1000118002,
+    XR_OBJECT_TYPE_GEOMETRY_INSTANCE_FB = 1000118004,
+    XR_OBJECT_TYPE_SPATIAL_ANCHOR_STORE_CONNECTION_MSFT = 1000142000,
+    XR_OBJECT_TYPE_MAX_ENUM = 2147483647,
+};
+
+enum class VIVE_OpenXR_XrReferenceSpaceType : int32_t {
+    XR_REFERENCE_SPACE_TYPE_VIEW = 1,
+    XR_REFERENCE_SPACE_TYPE_LOCAL = 2,
+    XR_REFERENCE_SPACE_TYPE_STAGE = 3,
+    XR_REFERENCE_SPACE_TYPE_UNBOUNDED_MSFT = 1000038000,
+    XR_REFERENCE_SPACE_TYPE_COMBINED_EYE_VARJO = 1000121000,
+    XR_REFERENCE_SPACE_TYPE_MAX_ENUM = 2147483647,
+};
+
+enum class VIVE_OpenXR_XrResult : int32_t {
+    XR_SUCCESS = 0,
+    XR_TIMEOUT_EXPIRED = 1,
+    XR_SESSION_LOSS_PENDING = 3,
+    XR_EVENT_UNAVAILABLE = 4,
+    XR_SPACE_BOUNDS_UNAVAILABLE = 7,
+    XR_SESSION_NOT_FOCUSED = 8,
+    XR_FRAME_DISCARDED = 9,
+    XR_ERROR_VALIDATION_FAILURE = -1,
+    XR_ERROR_RUNTIME_FAILURE = -2,
+    XR_ERROR_OUT_OF_MEMORY = -3,
+    XR_ERROR_API_VERSION_UNSUPPORTED = -4,
+    XR_ERROR_INITIALIZATION_FAILED = -6,
+    XR_ERROR_FUNCTION_UNSUPPORTED = -7,
+    XR_ERROR_FEATURE_UNSUPPORTED = -8,
+    XR_ERROR_EXTENSION_NOT_PRESENT = -9,
+    XR_ERROR_LIMIT_REACHED = -10,
+    XR_ERROR_SIZE_INSUFFICIENT = -11,
+    XR_ERROR_HANDLE_INVALID = -12,
+    XR_ERROR_INSTANCE_LOST = -13,
+    XR_ERROR_SESSION_RUNNING = -14,
+    XR_ERROR_SESSION_NOT_RUNNING = -16,
+    XR_ERROR_SESSION_LOST = -17,
+    XR_ERROR_SYSTEM_INVALID = -18,
+    XR_ERROR_PATH_INVALID = -19,
+    XR_ERROR_PATH_COUNT_EXCEEDED = -20,
+    XR_ERROR_PATH_FORMAT_INVALID = -21,
+    XR_ERROR_PATH_UNSUPPORTED = -22,
+    XR_ERROR_LAYER_INVALID = -23,
+    XR_ERROR_LAYER_LIMIT_EXCEEDED = -24,
+    XR_ERROR_SWAPCHAIN_RECT_INVALID = -25,
+    XR_ERROR_SWAPCHAIN_FORMAT_UNSUPPORTED = -26,
+    XR_ERROR_ACTION_TYPE_MISMATCH = -27,
+    XR_ERROR_SESSION_NOT_READY = -28,
+    XR_ERROR_SESSION_NOT_STOPPING = -29,
+    XR_ERROR_TIME_INVALID = -30,
+    XR_ERROR_REFERENCE_SPACE_UNSUPPORTED = -31,
+    XR_ERROR_FILE_ACCESS_ERROR = -32,
+    XR_ERROR_FILE_CONTENTS_INVALID = -33,
+    XR_ERROR_FORM_FACTOR_UNSUPPORTED = -34,
+    XR_ERROR_FORM_FACTOR_UNAVAILABLE = -35,
+    XR_ERROR_API_LAYER_NOT_PRESENT = -36,
+    XR_ERROR_CALL_ORDER_INVALID = -37,
+    XR_ERROR_GRAPHICS_DEVICE_INVALID = -38,
+    XR_ERROR_POSE_INVALID = -39,
+    XR_ERROR_INDEX_OUT_OF_RANGE = -40,
+    XR_ERROR_VIEW_CONFIGURATION_TYPE_UNSUPPORTED = -41,
+    XR_ERROR_ENVIRONMENT_BLEND_MODE_UNSUPPORTED = -42,
+    XR_ERROR_NAME_DUPLICATED = -44,
+    XR_ERROR_NAME_INVALID = -45,
+    XR_ERROR_ACTIONSET_NOT_ATTACHED = -46,
+    XR_ERROR_ACTIONSETS_ALREADY_ATTACHED = -47,
+    XR_ERROR_LOCALIZED_NAME_DUPLICATED = -48,
+    XR_ERROR_LOCALIZED_NAME_INVALID = -49,
+    XR_ERROR_GRAPHICS_REQUIREMENTS_CALL_MISSING = -50,
+    XR_ERROR_RUNTIME_UNAVAILABLE = -51,
+    XR_ERROR_ANDROID_THREAD_SETTINGS_ID_INVALID_KHR = -1000003000,
+    XR_ERROR_ANDROID_THREAD_SETTINGS_FAILURE_KHR = -1000003001,
+    XR_ERROR_CREATE_SPATIAL_ANCHOR_FAILED_MSFT = -1000039001,
+    XR_ERROR_SECONDARY_VIEW_CONFIGURATION_TYPE_NOT_ENABLED_MSFT = -1000053000,
+    XR_ERROR_CONTROLLER_MODEL_KEY_INVALID_MSFT = -1000055000,
+    XR_ERROR_REPROJECTION_MODE_UNSUPPORTED_MSFT = -1000066000,
+    XR_ERROR_COMPUTE_NEW_SCENE_NOT_COMPLETED_MSFT = -1000097000,
+    XR_ERROR_SCENE_COMPONENT_ID_INVALID_MSFT = -1000097001,
+    XR_ERROR_SCENE_COMPONENT_TYPE_MISMATCH_MSFT = -1000097002,
+    XR_ERROR_SCENE_MESH_BUFFER_ID_INVALID_MSFT = -1000097003,
+    XR_ERROR_SCENE_COMPUTE_FEATURE_INCOMPATIBLE_MSFT = -1000097004,
+    XR_ERROR_SCENE_COMPUTE_CONSISTENCY_MISMATCH_MSFT = -1000097005,
+    XR_ERROR_DISPLAY_REFRESH_RATE_UNSUPPORTED_FB = -1000101000,
+    XR_ERROR_COLOR_SPACE_UNSUPPORTED_FB = -1000108000,
+    XR_ERROR_SPATIAL_ANCHOR_NAME_NOT_FOUND_MSFT = -1000142001,
+    XR_ERROR_SPATIAL_ANCHOR_NAME_INVALID_MSFT = -1000142002,
+    XR_RESULT_MAX_ENUM = 2147483647,
+};
+
+enum class VIVE_OpenXR_XrSessionState : int32_t {
+    XR_SESSION_STATE_UNKNOWN = 0,
+    XR_SESSION_STATE_IDLE = 1,
+    XR_SESSION_STATE_READY = 2,
+    XR_SESSION_STATE_SYNCHRONIZED = 3,
+    XR_SESSION_STATE_VISIBLE = 4,
+    XR_SESSION_STATE_FOCUSED = 5,
+    XR_SESSION_STATE_STOPPING = 6,
+    XR_SESSION_STATE_LOSS_PENDING = 7,
+    XR_SESSION_STATE_EXITING = 8,
+    XR_SESSION_STATE_MAX_ENUM = 2147483647,
+};
+
+enum class VIVE_OpenXR_XrSpaceLocationFlags : int32_t {
+    XR_SPACE_LOCATION_ORIENTATION_VALID_BIT = 1,
+    XR_SPACE_LOCATION_POSITION_VALID_BIT = 2,
+    XR_SPACE_LOCATION_ORIENTATION_TRACKED_BIT = 4,
+    XR_SPACE_LOCATION_POSITION_TRACKED_BIT = 8,
+};
+
+enum class VIVE_OpenXR_XrStructureType : int32_t {
+    XR_TYPE_UNKNOWN = 0,
+    XR_TYPE_API_LAYER_PROPERTIES = 1,
+    XR_TYPE_EXTENSION_PROPERTIES = 2,
+    XR_TYPE_INSTANCE_CREATE_INFO = 3,
+    XR_TYPE_SYSTEM_GET_INFO = 4,
+    XR_TYPE_SYSTEM_PROPERTIES = 5,
+    XR_TYPE_VIEW_LOCATE_INFO = 6,
+    XR_TYPE_VIEW = 7,
+    XR_TYPE_SESSION_CREATE_INFO = 8,
+    XR_TYPE_SWAPCHAIN_CREATE_INFO = 9,
+    XR_TYPE_SESSION_BEGIN_INFO = 10,
+    XR_TYPE_VIEW_STATE = 11,
+    XR_TYPE_FRAME_END_INFO = 12,
+    XR_TYPE_HAPTIC_VIBRATION = 13,
+    XR_TYPE_EVENT_DATA_BUFFER = 16,
+    XR_TYPE_EVENT_DATA_INSTANCE_LOSS_PENDING = 17,
+    XR_TYPE_EVENT_DATA_SESSION_STATE_CHANGED = 18,
+    XR_TYPE_ACTION_STATE_BOOLEAN = 23,
+    XR_TYPE_ACTION_STATE_FLOAT = 24,
+    XR_TYPE_ACTION_STATE_VECTOR2F = 25,
+    XR_TYPE_ACTION_STATE_POSE = 27,
+    XR_TYPE_ACTION_SET_CREATE_INFO = 28,
+    XR_TYPE_ACTION_CREATE_INFO = 29,
+    XR_TYPE_INSTANCE_PROPERTIES = 32,
+    XR_TYPE_FRAME_WAIT_INFO = 33,
+    XR_TYPE_COMPOSITION_LAYER_PROJECTION = 35,
+    XR_TYPE_COMPOSITION_LAYER_QUAD = 36,
+    XR_TYPE_REFERENCE_SPACE_CREATE_INFO = 37,
+    XR_TYPE_ACTION_SPACE_CREATE_INFO = 38,
+    XR_TYPE_EVENT_DATA_REFERENCE_SPACE_CHANGE_PENDING = 40,
+    XR_TYPE_VIEW_CONFIGURATION_VIEW = 41,
+    XR_TYPE_SPACE_LOCATION = 42,
+    XR_TYPE_SPACE_VELOCITY = 43,
+    XR_TYPE_FRAME_STATE = 44,
+    XR_TYPE_VIEW_CONFIGURATION_PROPERTIES = 45,
+    XR_TYPE_FRAME_BEGIN_INFO = 46,
+    XR_TYPE_COMPOSITION_LAYER_PROJECTION_VIEW = 48,
+    XR_TYPE_EVENT_DATA_EVENTS_LOST = 49,
+    XR_TYPE_INTERACTION_PROFILE_SUGGESTED_BINDING = 51,
+    XR_TYPE_EVENT_DATA_INTERACTION_PROFILE_CHANGED = 52,
+    XR_TYPE_INTERACTION_PROFILE_STATE = 53,
+    XR_TYPE_SWAPCHAIN_IMAGE_ACQUIRE_INFO = 55,
+    XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO = 56,
+    XR_TYPE_SWAPCHAIN_IMAGE_RELEASE_INFO = 57,
+    XR_TYPE_ACTION_STATE_GET_INFO = 58,
+    XR_TYPE_HAPTIC_ACTION_INFO = 59,
+    XR_TYPE_SESSION_ACTION_SETS_ATTACH_INFO = 60,
+    XR_TYPE_ACTIONS_SYNC_INFO = 61,
+    XR_TYPE_BOUND_SOURCES_FOR_ACTION_ENUMERATE_INFO = 62,
+    XR_TYPE_INPUT_SOURCE_LOCALIZED_NAME_GET_INFO = 63,
+    XR_TYPE_COMPOSITION_LAYER_CUBE_KHR = 1000006000,
+    XR_TYPE_INSTANCE_CREATE_INFO_ANDROID_KHR = 1000008000,
+    XR_TYPE_COMPOSITION_LAYER_DEPTH_INFO_KHR = 1000010000,
+    XR_TYPE_VULKAN_SWAPCHAIN_FORMAT_LIST_CREATE_INFO_KHR = 1000014000,
+    XR_TYPE_EVENT_DATA_PERF_SETTINGS_EXT = 1000015000,
+    XR_TYPE_COMPOSITION_LAYER_CYLINDER_KHR = 1000017000,
+    XR_TYPE_COMPOSITION_LAYER_EQUIRECT_KHR = 1000018000,
+    XR_TYPE_DEBUG_UTILS_OBJECT_NAME_INFO_EXT = 1000019000,
+    XR_TYPE_DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT = 1000019001,
+    XR_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT = 1000019002,
+    XR_TYPE_DEBUG_UTILS_LABEL_EXT = 1000019003,
+    XR_TYPE_GRAPHICS_BINDING_OPENGL_WIN32_KHR = 1000023000,
+    XR_TYPE_GRAPHICS_BINDING_OPENGL_XLIB_KHR = 1000023001,
+    XR_TYPE_GRAPHICS_BINDING_OPENGL_XCB_KHR = 1000023002,
+    XR_TYPE_GRAPHICS_BINDING_OPENGL_WAYLAND_KHR = 1000023003,
+    XR_TYPE_SWAPCHAIN_IMAGE_OPENGL_KHR = 1000023004,
+    XR_TYPE_GRAPHICS_REQUIREMENTS_OPENGL_KHR = 1000023005,
+    XR_TYPE_GRAPHICS_BINDING_OPENGL_ES_ANDROID_KHR = 1000024001,
+    XR_TYPE_SWAPCHAIN_IMAGE_OPENGL_ES_KHR = 1000024002,
+    XR_TYPE_GRAPHICS_REQUIREMENTS_OPENGL_ES_KHR = 1000024003,
+    XR_TYPE_GRAPHICS_BINDING_VULKAN_KHR = 1000025000,
+    XR_TYPE_SWAPCHAIN_IMAGE_VULKAN_KHR = 1000025001,
+    XR_TYPE_GRAPHICS_REQUIREMENTS_VULKAN_KHR = 1000025002,
+    XR_TYPE_GRAPHICS_BINDING_D3D11_KHR = 1000027000,
+    XR_TYPE_SWAPCHAIN_IMAGE_D3D11_KHR = 1000027001,
+    XR_TYPE_GRAPHICS_REQUIREMENTS_D3D11_KHR = 1000027002,
+    XR_TYPE_GRAPHICS_BINDING_D3D12_KHR = 1000028000,
+    XR_TYPE_SWAPCHAIN_IMAGE_D3D12_KHR = 1000028001,
+    XR_TYPE_GRAPHICS_REQUIREMENTS_D3D12_KHR = 1000028002,
+    XR_TYPE_SYSTEM_EYE_GAZE_INTERACTION_PROPERTIES_EXT = 1000030000,
+    XR_TYPE_EYE_GAZE_SAMPLE_TIME_EXT = 1000030001,
+    XR_TYPE_VISIBILITY_MASK_KHR = 1000031000,
+    XR_TYPE_EVENT_DATA_VISIBILITY_MASK_CHANGED_KHR = 1000031001,
+    XR_TYPE_SESSION_CREATE_INFO_OVERLAY_EXTX = 1000033000,
+    XR_TYPE_EVENT_DATA_MAIN_SESSION_VISIBILITY_CHANGED_EXTX = 1000033003,
+    XR_TYPE_COMPOSITION_LAYER_COLOR_SCALE_BIAS_KHR = 1000034000,
+    XR_TYPE_SPATIAL_ANCHOR_CREATE_INFO_MSFT = 1000039000,
+    XR_TYPE_SPATIAL_ANCHOR_SPACE_CREATE_INFO_MSFT = 1000039001,
+    XR_TYPE_COMPOSITION_LAYER_IMAGE_LAYOUT_FB = 1000040000,
+    XR_TYPE_COMPOSITION_LAYER_ALPHA_BLEND_FB = 1000041001,
+    XR_TYPE_VIEW_CONFIGURATION_DEPTH_RANGE_EXT = 1000046000,
+    XR_TYPE_GRAPHICS_BINDING_EGL_MNDX = 1000048004,
+    XR_TYPE_SPATIAL_GRAPH_NODE_SPACE_CREATE_INFO_MSFT = 1000049000,
+    XR_TYPE_SYSTEM_HAND_TRACKING_PROPERTIES_EXT = 1000051000,
+    XR_TYPE_HAND_TRACKER_CREATE_INFO_EXT = 1000051001,
+    XR_TYPE_HAND_JOINTS_LOCATE_INFO_EXT = 1000051002,
+    XR_TYPE_HAND_JOINT_LOCATIONS_EXT = 1000051003,
+    XR_TYPE_HAND_JOINT_VELOCITIES_EXT = 1000051004,
+    XR_TYPE_SYSTEM_HAND_TRACKING_MESH_PROPERTIES_MSFT = 1000052000,
+    XR_TYPE_HAND_MESH_SPACE_CREATE_INFO_MSFT = 1000052001,
+    XR_TYPE_HAND_MESH_UPDATE_INFO_MSFT = 1000052002,
+    XR_TYPE_HAND_MESH_MSFT = 1000052003,
+    XR_TYPE_HAND_POSE_TYPE_INFO_MSFT = 1000052004,
+    XR_TYPE_SECONDARY_VIEW_CONFIGURATION_SESSION_BEGIN_INFO_MSFT = 1000053000,
+    XR_TYPE_SECONDARY_VIEW_CONFIGURATION_STATE_MSFT = 1000053001,
+    XR_TYPE_SECONDARY_VIEW_CONFIGURATION_FRAME_STATE_MSFT = 1000053002,
+    XR_TYPE_SECONDARY_VIEW_CONFIGURATION_FRAME_END_INFO_MSFT = 1000053003,
+    XR_TYPE_SECONDARY_VIEW_CONFIGURATION_LAYER_INFO_MSFT = 1000053004,
+    XR_TYPE_SECONDARY_VIEW_CONFIGURATION_SWAPCHAIN_CREATE_INFO_MSFT = 1000053005,
+    XR_TYPE_CONTROLLER_MODEL_KEY_STATE_MSFT = 1000055000,
+    XR_TYPE_CONTROLLER_MODEL_NODE_PROPERTIES_MSFT = 1000055001,
+    XR_TYPE_CONTROLLER_MODEL_PROPERTIES_MSFT = 1000055002,
+    XR_TYPE_CONTROLLER_MODEL_NODE_STATE_MSFT = 1000055003,
+    XR_TYPE_CONTROLLER_MODEL_STATE_MSFT = 1000055004,
+    XR_TYPE_VIEW_CONFIGURATION_VIEW_FOV_EPIC = 1000059000,
+    XR_TYPE_HOLOGRAPHIC_WINDOW_ATTACHMENT_MSFT = 1000063000,
+    XR_TYPE_COMPOSITION_LAYER_REPROJECTION_INFO_MSFT = 1000066000,
+    XR_TYPE_COMPOSITION_LAYER_REPROJECTION_PLANE_OVERRIDE_MSFT = 1000066001,
+    XR_TYPE_ANDROID_SURFACE_SWAPCHAIN_CREATE_INFO_FB = 1000070000,
+    XR_TYPE_COMPOSITION_LAYER_SECURE_CONTENT_FB = 1000072000,
+    XR_TYPE_INTERACTION_PROFILE_ANALOG_THRESHOLD_VALVE = 1000079000,
+    XR_TYPE_HAND_JOINTS_MOTION_RANGE_INFO_EXT = 1000080000,
+    XR_TYPE_LOADER_INIT_INFO_ANDROID_KHR = 1000089000,
+    XR_TYPE_VULKAN_INSTANCE_CREATE_INFO_KHR = 1000090000,
+    XR_TYPE_VULKAN_DEVICE_CREATE_INFO_KHR = 1000090001,
+    XR_TYPE_VULKAN_GRAPHICS_DEVICE_GET_INFO_KHR = 1000090003,
+    XR_TYPE_COMPOSITION_LAYER_EQUIRECT2_KHR = 1000091000,
+    XR_TYPE_SCENE_OBSERVER_CREATE_INFO_MSFT = 1000097000,
+    XR_TYPE_SCENE_CREATE_INFO_MSFT = 1000097001,
+    XR_TYPE_NEW_SCENE_COMPUTE_INFO_MSFT = 1000097002,
+    XR_TYPE_VISUAL_MESH_COMPUTE_LOD_INFO_MSFT = 1000097003,
+    XR_TYPE_SCENE_COMPONENTS_MSFT = 1000097004,
+    XR_TYPE_SCENE_COMPONENTS_GET_INFO_MSFT = 1000097005,
+    XR_TYPE_SCENE_COMPONENT_LOCATIONS_MSFT = 1000097006,
+    XR_TYPE_SCENE_COMPONENTS_LOCATE_INFO_MSFT = 1000097007,
+    XR_TYPE_SCENE_OBJECTS_MSFT = 1000097008,
+    XR_TYPE_SCENE_COMPONENT_PARENT_FILTER_INFO_MSFT = 1000097009,
+    XR_TYPE_SCENE_OBJECT_TYPES_FILTER_INFO_MSFT = 1000097010,
+    XR_TYPE_SCENE_PLANES_MSFT = 1000097011,
+    XR_TYPE_SCENE_PLANE_ALIGNMENT_FILTER_INFO_MSFT = 1000097012,
+    XR_TYPE_SCENE_MESHES_MSFT = 1000097013,
+    XR_TYPE_SCENE_MESH_BUFFERS_GET_INFO_MSFT = 1000097014,
+    XR_TYPE_SCENE_MESH_BUFFERS_MSFT = 1000097015,
+    XR_TYPE_SCENE_MESH_VERTEX_BUFFER_MSFT = 1000097016,
+    XR_TYPE_SCENE_MESH_INDICES_UINT32_MSFT = 1000097017,
+    XR_TYPE_SCENE_MESH_INDICES_UINT16_MSFT = 1000097018,
+    XR_TYPE_SERIALIZED_SCENE_FRAGMENT_DATA_GET_INFO_MSFT = 1000098000,
+    XR_TYPE_SCENE_DESERIALIZE_INFO_MSFT = 1000098001,
+    XR_TYPE_EVENT_DATA_DISPLAY_REFRESH_RATE_CHANGED_FB = 1000101000,
+    XR_TYPE_SYSTEM_FACIAL_TRACKING_PROPERTIES_HTC = 1000104000,
+    XR_TYPE_FACIAL_TRACKER_CREATE_INFO_HTC = 1000104001,
+    XR_TYPE_FACIAL_EXPRESSIONS_HTC = 1000104002,
+    XR_TYPE_SYSTEM_COLOR_SPACE_PROPERTIES_FB = 1000108000,
+    XR_TYPE_FOVEATION_PROFILE_CREATE_INFO_FB = 1000114000,
+    XR_TYPE_SWAPCHAIN_CREATE_INFO_FOVEATION_FB = 1000114001,
+    XR_TYPE_SWAPCHAIN_STATE_FOVEATION_FB = 1000114002,
+    XR_TYPE_FOVEATION_LEVEL_PROFILE_CREATE_INFO_FB = 1000115000,
+    XR_TYPE_BINDING_MODIFICATIONS_KHR = 1000120000,
+    XR_TYPE_VIEW_LOCATE_FOVEATED_RENDERING_VARJO = 1000121000,
+    XR_TYPE_FOVEATED_VIEW_CONFIGURATION_VIEW_VARJO = 1000121001,
+    XR_TYPE_SYSTEM_FOVEATED_RENDERING_PROPERTIES_VARJO = 1000121002,
+    XR_TYPE_COMPOSITION_LAYER_DEPTH_TEST_VARJO = 1000122000,
+    XR_TYPE_SPATIAL_ANCHOR_PERSISTENCE_INFO_MSFT = 1000142000,
+    XR_TYPE_SPATIAL_ANCHOR_FROM_PERSISTED_ANCHOR_CREATE_INFO_MSFT = 1000142001,
+    XR_TYPE_SWAPCHAIN_IMAGE_FOVEATION_VULKAN_FB = 1000160000,
+    XR_TYPE_SWAPCHAIN_STATE_ANDROID_SURFACE_DIMENSIONS_FB = 1000161000,
+    XR_TYPE_SWAPCHAIN_STATE_SAMPLER_OPENGL_ES_FB = 1000162000,
+    XR_TYPE_SWAPCHAIN_STATE_SAMPLER_VULKAN_FB = 1000163000,
+    XR_TYPE_GRAPHICS_BINDING_VULKAN2_KHR = 1000025000,
+    XR_TYPE_SWAPCHAIN_IMAGE_VULKAN2_KHR = 1000025001,
+    XR_TYPE_GRAPHICS_REQUIREMENTS_VULKAN2_KHR = 1000025002,
+    XR_TYPE_PLANE_DETECTOR_CREATE_INFO_EXT = 1000429001,
+    XR_TYPE_PLANE_DETECTOR_BEGIN_INFO_EXT = 1000429002,
+    XR_TYPE_PLANE_DETECTOR_GET_INFO_EXT = 1000429003,
+    XR_TYPE_PLANE_DETECTOR_LOCATIONS_EXT = 1000429004,
+    XR_TYPE_PLANE_DETECTOR_LOCATION_EXT = 1000429005,
+    XR_TYPE_PLANE_DETECTOR_POLYGON_BUFFER_EXT = 1000429006,
+    XR_TYPE_SYSTEM_PLANE_DETECTION_PROPERTIES_EXT = 1000429007,
+    XR_TYPE_SYSTEM_ANCHOR_PROPERTIES_HTC = 1000319000,
+    XR_TYPE_SPATIAL_ANCHOR_CREATE_INFO_HTC = 1000319001,
+    XR_STRUCTURE_TYPE_MAX_ENUM = 2147483647,
+};
+
+enum class VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerBendingLevel : int32_t {
+    Level0 = 0,
+    Level1 = 1,
+    Level2 = 2,
+    Level3 = 3,
+    Level4 = 4,
+    Level5 = 5,
+};
+
+enum class VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerFlags : int32_t {
+    None = 0,
+    Thumb = 1,
+    Index = 2,
+    Middle = 4,
+    Ring = 8,
+    Pinky = 16,
+    All = 31,
+};
+
+enum class VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerId : int32_t {
+    Invalid = -1,
+    Thumb = 0,
+    Index = 1,
+    Middle = 2,
+    Ring = 3,
+    Pinky = 4,
+    Count = 5,
+};
+
+enum class VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabRequirement : int32_t {
+    Ignored = 0,
+    Required = 1,
+    Optional = 2,
+};
+
+enum class VIVE_OpenXR_Toolkits_RealisticHandInteraction_HandId : int32_t {
+    Right = 0,
+    Left = 1,
+    Both = 2,
+};
+
+enum class VIVE_OpenXR_Toolkits_RealisticHandInteraction_Handedness : int32_t {
+    Right = 0,
+    Left = 1,
+};
+
+enum class VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointId : int32_t {
+    Invalid = -1,
+    Joint0 = 0,
+    Joint1 = 1,
+    Joint2 = 2,
+    Joint3 = 3,
+    Tip = 4,
+    Count = 5,
+};
+
+enum class VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointType : int32_t {
+    Palm = 0,
+    Wrist = 1,
+    Thumb_Joint0 = 2,
+    Thumb_Joint1 = 3,
+    Thumb_Joint2 = 4,
+    Thumb_Tip = 5,
+    Index_Joint0 = 6,
+    Index_Joint1 = 7,
+    Index_Joint2 = 8,
+    Index_Joint3 = 9,
+    Index_Tip = 10,
+    Middle_Joint0 = 11,
+    Middle_Joint1 = 12,
+    Middle_Joint2 = 13,
+    Middle_Joint3 = 14,
+    Middle_Tip = 15,
+    Ring_Joint0 = 16,
+    Ring_Joint1 = 17,
+    Ring_Joint2 = 18,
+    Ring_Joint3 = 19,
+    Ring_Tip = 20,
+    Pinky_Joint0 = 21,
+    Pinky_Joint1 = 22,
+    Pinky_Joint2 = 23,
+    Pinky_Joint3 = 24,
+    Pinky_Tip = 25,
+    Count = 26,
+};
+
+enum class VIVE_OpenXR_Toolkits_CustomGesture_JointDistance : int32_t {
+    DontCare = 0,
+    Near = 1,
+    Far = 2,
+};
+
+enum class VIVE_OpenXR_Toolkits_CustomGesture_TargetFingerStatus : int32_t {
+    DontCare = 0,
+    Straight = 1,
+    Bending = 2,
+    Bended = 3,
+    NotStraight = 4,
+    NotBending = 5,
+    NotBended = 6,
+};
+
+enum class VIVE_OpenXR_SceneUnderstanding_XrMeshComputeLodMSFT : int32_t {
+    Coarse = 1,
+    Medium = 2,
+    Fine = 3,
+    Unlimited = 4,
+};
+
+enum class VIVE_OpenXR_SceneUnderstanding_XrSceneBoundType : int32_t {
+    Sphere = 1,
+    OrientedBox = 2,
+    Frustum = 3,
+};
+
+enum class VIVE_OpenXR_SceneUnderstanding_XrSceneComponentTypeMSFT : int32_t {
+    XR_SCENE_COMPONENT_TYPE_INVALID_MSFT = -1,
+    XR_SCENE_COMPONENT_TYPE_OBJECT_MSFT = 1,
+    XR_SCENE_COMPONENT_TYPE_PLANE_MSFT = 2,
+    XR_SCENE_COMPONENT_TYPE_VISUAL_MESH_MSFT = 3,
+    XR_SCENE_COMPONENT_TYPE_COLLIDER_MESH_MSFT = 4,
+    XR_SCENE_COMPONENT_TYPE_SERIALIZED_SCENE_FRAGMENT_MSFT = 1000098000,
+    XR_SCENE_COMPONENT_TYPE_MAX_ENUM_MSFT = 2147483647,
+};
+
+enum class VIVE_OpenXR_SceneUnderstanding_XrSceneComputeConsistencyMSFT : int32_t {
+    SnapshotComplete = 1,
+    SnapshotIncompleteFast = 2,
+    OcclusionOptimized = 3,
+};
+
+enum class VIVE_OpenXR_SceneUnderstanding_XrSceneComputeFeatureMSFT : int32_t {
+    XR_SCENE_COMPUTE_FEATURE_PLANE_MSFT = 1,
+    XR_SCENE_COMPUTE_FEATURE_PLANE_MESH_MSFT = 2,
+    XR_SCENE_COMPUTE_FEATURE_VISUAL_MESH_MSFT = 3,
+    XR_SCENE_COMPUTE_FEATURE_COLLIDER_MESH_MSFT = 4,
+    XR_SCENE_COMPUTE_FEATURE_SERIALIZE_SCENE_MSFT = 1000098000,
+    XR_SCENE_COMPUTE_FEATURE_OCCLUSION_HINT_MSFT = 1000099000,
+    XR_SCENE_COMPUTE_FEATURE_MAX_ENUM_MSFT = 2147483647,
+};
+
+enum class VIVE_OpenXR_SceneUnderstanding_XrSceneComputeStateMSFT : int32_t {
+    XR_SCENE_COMPUTE_STATE_NONE_MSFT = 0,
+    XR_SCENE_COMPUTE_STATE_UPDATING_MSFT = 1,
+    XR_SCENE_COMPUTE_STATE_COMPLETED_MSFT = 2,
+    XR_SCENE_COMPUTE_STATE_COMPLETED_WITH_ERROR_MSFT = 3,
+    XR_SCENE_COMPUTE_STATE_MAX_ENUM_MSFT = 2147483647,
+};
+
+enum class VIVE_OpenXR_SceneUnderstanding_XrSceneObjectTypeMSFT : int32_t {
+    XR_SCENE_OBJECT_TYPE_UNCATEGORIZED_MSFT = -1,
+    XR_SCENE_OBJECT_TYPE_BACKGROUND_MSFT = 1,
+    XR_SCENE_OBJECT_TYPE_WALL_MSFT = 2,
+    XR_SCENE_OBJECT_TYPE_FLOOR_MSFT = 3,
+    XR_SCENE_OBJECT_TYPE_CEILING_MSFT = 4,
+    XR_SCENE_OBJECT_TYPE_PLATFORM_MSFT = 5,
+    XR_SCENE_OBJECT_TYPE_INFERRED_MSFT = 6,
+    XR_SCENE_OBJECT_TYPE_MAX_ENUM_MSFT = 2147483647,
+};
+
+enum class VIVE_OpenXR_SceneUnderstanding_XrScenePlaneAlignmentTypeMSFT : int32_t {
+    XR_SCENE_PLANE_ALIGNMENT_TYPE_NON_ORTHOGONAL_MSFT = 0,
+    XR_SCENE_PLANE_ALIGNMENT_TYPE_HORIZONTAL_MSFT = 1,
+    XR_SCENE_PLANE_ALIGNMENT_TYPE_VERTICAL_MSFT = 2,
+    XR_SCENE_PLANE_ALIGNMENT_TYPE_MAX_ENUM_MSFT = 2147483647,
+};
+
+enum class VIVE_OpenXR_Hand_XrHandEXT : int32_t {
+    XR_HAND_LEFT_EXT = 1,
+    XR_HAND_RIGHT_EXT = 2,
+    XR_HAND_MAX_ENUM_EXT = 3,
+};
+
+enum class VIVE_OpenXR_Hand_XrHandJointEXT : int32_t {
+    XR_HAND_JOINT_PALM_EXT = 0,
+    XR_HAND_JOINT_WRIST_EXT = 1,
+    XR_HAND_JOINT_THUMB_METACARPAL_EXT = 2,
+    XR_HAND_JOINT_THUMB_PROXIMAL_EXT = 3,
+    XR_HAND_JOINT_THUMB_DISTAL_EXT = 4,
+    XR_HAND_JOINT_THUMB_TIP_EXT = 5,
+    XR_HAND_JOINT_INDEX_METACARPAL_EXT = 6,
+    XR_HAND_JOINT_INDEX_PROXIMAL_EXT = 7,
+    XR_HAND_JOINT_INDEX_INTERMEDIATE_EXT = 8,
+    XR_HAND_JOINT_INDEX_DISTAL_EXT = 9,
+    XR_HAND_JOINT_INDEX_TIP_EXT = 10,
+    XR_HAND_JOINT_MIDDLE_METACARPAL_EXT = 11,
+    XR_HAND_JOINT_MIDDLE_PROXIMAL_EXT = 12,
+    XR_HAND_JOINT_MIDDLE_INTERMEDIATE_EXT = 13,
+    XR_HAND_JOINT_MIDDLE_DISTAL_EXT = 14,
+    XR_HAND_JOINT_MIDDLE_TIP_EXT = 15,
+    XR_HAND_JOINT_RING_METACARPAL_EXT = 16,
+    XR_HAND_JOINT_RING_PROXIMAL_EXT = 17,
+    XR_HAND_JOINT_RING_INTERMEDIATE_EXT = 18,
+    XR_HAND_JOINT_RING_DISTAL_EXT = 19,
+    XR_HAND_JOINT_RING_TIP_EXT = 20,
+    XR_HAND_JOINT_LITTLE_METACARPAL_EXT = 21,
+    XR_HAND_JOINT_LITTLE_PROXIMAL_EXT = 22,
+    XR_HAND_JOINT_LITTLE_INTERMEDIATE_EXT = 23,
+    XR_HAND_JOINT_LITTLE_DISTAL_EXT = 24,
+    XR_HAND_JOINT_LITTLE_TIP_EXT = 25,
+    XR_HAND_JOINT_MAX_ENUM_EXT = 26,
+};
+
+enum class VIVE_OpenXR_Hand_XrHandJointSetEXT : int32_t {
+    XR_HAND_JOINT_SET_DEFAULT_EXT = 0,
+    XR_HAND_JOINT_SET_MAX_ENUM_EXT = 1,
+};
+
+enum class VIVE_OpenXR_FacialTracking_XrEyeExpressionHTC : int32_t {
+    XR_EYE_EXPRESSION_LEFT_BLINK_HTC = 0,
+    XR_EYE_EXPRESSION_LEFT_WIDE_HTC = 1,
+    XR_EYE_EXPRESSION_RIGHT_BLINK_HTC = 2,
+    XR_EYE_EXPRESSION_RIGHT_WIDE_HTC = 3,
+    XR_EYE_EXPRESSION_LEFT_SQUEEZE_HTC = 4,
+    XR_EYE_EXPRESSION_RIGHT_SQUEEZE_HTC = 5,
+    XR_EYE_EXPRESSION_LEFT_DOWN_HTC = 6,
+    XR_EYE_EXPRESSION_RIGHT_DOWN_HTC = 7,
+    XR_EYE_EXPRESSION_LEFT_OUT_HTC = 8,
+    XR_EYE_EXPRESSION_RIGHT_IN_HTC = 9,
+    XR_EYE_EXPRESSION_LEFT_IN_HTC = 10,
+    XR_EYE_EXPRESSION_RIGHT_OUT_HTC = 11,
+    XR_EYE_EXPRESSION_LEFT_UP_HTC = 12,
+    XR_EYE_EXPRESSION_RIGHT_UP_HTC = 13,
+    XR_EYE_EXPRESSION_MAX_ENUM_HTC = 14,
+};
+
+enum class VIVE_OpenXR_FacialTracking_XrFacialTrackingTypeHTC : int32_t {
+    XR_FACIAL_TRACKING_TYPE_EYE_DEFAULT_HTC = 1,
+    XR_FACIAL_TRACKING_TYPE_LIP_DEFAULT_HTC = 2,
+};
+
+enum class VIVE_OpenXR_FacialTracking_XrLipExpressionHTC : int32_t {
+    XR_LIP_EXPRESSION_JAW_RIGHT_HTC = 0,
+    XR_LIP_EXPRESSION_JAW_LEFT_HTC = 1,
+    XR_LIP_EXPRESSION_JAW_FORWARD_HTC = 2,
+    XR_LIP_EXPRESSION_JAW_OPEN_HTC = 3,
+    XR_LIP_EXPRESSION_MOUTH_APE_SHAPE_HTC = 4,
+    XR_LIP_EXPRESSION_MOUTH_UPPER_RIGHT_HTC = 5,
+    XR_LIP_EXPRESSION_MOUTH_UPPER_LEFT_HTC = 6,
+    XR_LIP_EXPRESSION_MOUTH_LOWER_RIGHT_HTC = 7,
+    XR_LIP_EXPRESSION_MOUTH_LOWER_LEFT_HTC = 8,
+    XR_LIP_EXPRESSION_MOUTH_UPPER_OVERTURN_HTC = 9,
+    XR_LIP_EXPRESSION_MOUTH_LOWER_OVERTURN_HTC = 10,
+    XR_LIP_EXPRESSION_MOUTH_POUT_HTC = 11,
+    XR_LIP_EXPRESSION_MOUTH_SMILE_RIGHT_HTC = 12,
+    XR_LIP_EXPRESSION_MOUTH_SMILE_LEFT_HTC = 13,
+    XR_LIP_EXPRESSION_MOUTH_SAD_RIGHT_HTC = 14,
+    XR_LIP_EXPRESSION_MOUTH_SAD_LEFT_HTC = 15,
+    XR_LIP_EXPRESSION_CHEEK_PUFF_RIGHT_HTC = 16,
+    XR_LIP_EXPRESSION_CHEEK_PUFF_LEFT_HTC = 17,
+    XR_LIP_EXPRESSION_CHEEK_SUCK_HTC = 18,
+    XR_LIP_EXPRESSION_MOUTH_UPPER_UPRIGHT_HTC = 19,
+    XR_LIP_EXPRESSION_MOUTH_UPPER_UPLEFT_HTC = 20,
+    XR_LIP_EXPRESSION_MOUTH_LOWER_DOWNRIGHT_HTC = 21,
+    XR_LIP_EXPRESSION_MOUTH_LOWER_DOWNLEFT_HTC = 22,
+    XR_LIP_EXPRESSION_MOUTH_UPPER_INSIDE_HTC = 23,
+    XR_LIP_EXPRESSION_MOUTH_LOWER_INSIDE_HTC = 24,
+    XR_LIP_EXPRESSION_MOUTH_LOWER_OVERLAY_HTC = 25,
+    XR_LIP_EXPRESSION_TONGUE_LONGSTEP1_HTC = 26,
+    XR_LIP_EXPRESSION_TONGUE_LEFT_HTC = 27,
+    XR_LIP_EXPRESSION_TONGUE_RIGHT_HTC = 28,
+    XR_LIP_EXPRESSION_TONGUE_UP_HTC = 29,
+    XR_LIP_EXPRESSION_TONGUE_DOWN_HTC = 30,
+    XR_LIP_EXPRESSION_TONGUE_ROLL_HTC = 31,
+    XR_LIP_EXPRESSION_TONGUE_LONGSTEP2_HTC = 32,
+    XR_LIP_EXPRESSION_TONGUE_UPRIGHT_MORPH_HTC = 33,
+    XR_LIP_EXPRESSION_TONGUE_UPLEFT_MORPH_HTC = 34,
+    XR_LIP_EXPRESSION_TONGUE_DOWNRIGHT_MORPH_HTC = 35,
+    XR_LIP_EXPRESSION_TONGUE_DOWNLEFT_MORPH_HTC = 36,
+    XR_LIP_EXPRESSION_MAX_ENUM_HTC = 37,
+};
+
+enum class VIVE_OpenXR_CompositionLayer_GraphicsAPI : int32_t {
+    GLES3 = 1,
+    Vulkan = 2,
+};
+
+enum class VIVE_OpenXR_CompositionLayer_LayerType : int32_t {
+    Overlay = 1,
+    Underlay = 2,
+};
+
+enum class VIVE_OpenXR_CompositionLayer_Passthrough_PassthroughLayerForm : int32_t {
+    Planar = 0,
+    Projected = 1,
+};
+
+enum class VIVE_OpenXR_CompositionLayer_Passthrough_ProjectedPassthroughSpaceType : int32_t {
+    Headlock = 0,
+    Worldlock = 1,
+};
+
+enum class VIVE_OpenXR_CompositionLayer_Passthrough_XrStructureTypeHTC : int32_t {
+    XR_TYPE_PASSTHROUGH_CREATE_INFO_HTC = 1000317001,
+    XR_TYPE_PASSTHROUGH_COLOR_HTC = 1000317002,
+    XR_TYPE_PASSTHROUGH_MESH_TRANSFORM_INFO_HTC = 1000317003,
+    XR_TYPE_COMPOSITION_LAYER_PASSTHROUGH_HTC = 1000317004,
+};
+
+enum class GrabCollider_CollisionState : int32_t {
+    start = 0,
+    keep = 1,
+    end = 2,
+};
+
+enum class HandGrabInteractor_GrabState : int32_t {
+    None = 0,
+    Hover = 1,
+    Grabbing = 2,
+};
+
+enum class HandMeshManager_RootType : int32_t {
+    Palm = 0,
+    Wrist = 1,
+};
+
+enum class CGEnums_FingerFlag : int32_t {
+    None = 0,
+    Thumb = 1,
+    Index = 2,
+    Middle = 3,
+    Ring = 4,
+    Pinky = 5,
+    Num = 6,
+};
+
+enum class CGEnums_FingerStatus : int32_t {
+    None = 0,
+    Straight = 1,
+    Bending = 2,
+    Bended = 3,
+    Num = 4,
+};
+
+enum class CGEnums_HandFlag : int32_t {
+    None = 0,
+    Left = 1,
+    Right = 2,
+    Either = 3,
+    Dual = 4,
+    Num = 5,
+};
+
+enum class RaycastRing_GazeEvent : int32_t {
+    Down = 0,
+    Submit = 1,
+};
+
+enum class ViveXRTracker_InputSourceType : int64_t {
+    SerialNumber = 1152921504606846976,
+    TrackerRole = 1,
+};
+
+enum class VivePlaneDetection_XrPlaneDetectionStateEXT : int32_t {
+    NONE_EXT = 0,
+    PENDING_EXT = 1,
+    DONE_EXT = 2,
+    ERROR_EXT = 3,
+    FATAL_EXT = 4,
+    MAX_ENUM_EXT = 2147483647,
+};
+
+enum class VivePlaneDetection_XrPlaneDetectorOrientationEXT : int32_t {
+    HORIZONTAL_UPWARD_EXT = 0,
+    HORIZONTAL_DOWNWARD_EXT = 1,
+    VERTICAL_EXT = 2,
+    ARBITRARY_EXT = 3,
+    MAX_ENUM_EXT = 2147483647,
+};
+
+enum class VivePlaneDetection_XrPlaneDetectorSemanticTypeEXT : int32_t {
+    UNDEFINED_EXT = 0,
+    CEILING_EXT = 1,
+    FLOOR_EXT = 2,
+    WALL_EXT = 3,
+    PLATFORM_EXT = 4,
+    MAX_ENUM_EXT = 2147483647,
+};
+
+enum class CompositionLayer_BlitShaderMode : int32_t {
+    LINEAR_TO_SRGB_COLOR = 0,
+    LINEAR_TO_SRGB_ALPHA = 1,
+};
+
+enum class CompositionLayer_LayerShape : int32_t {
+    Quad = 0,
+    Cylinder = 1,
+};
+
+enum class CompositionLayer_LayerType : int32_t {
+    Overlay = 1,
+    Underlay = 2,
+};
+
+enum class CompositionLayer_Visibility : int32_t {
+    Both = 0,
+    Left = 1,
+    Right = 2,
+};
+
+enum class CompositionLayerUICanvas_UIShaderBlendMode : int32_t {
+    Background = 0,
+    Others = 1,
+};
+
+enum class VivoxAudioTap_StatusLevel : int32_t {
+    Verbose = 0,
+    Warning = 1,
+    Error = 2,
+};
+
+enum class OpenXRSettings_BackendFovationApi : int32_t {
+    Legacy = 0,
+    SRPFoveation = 1,
+};
+
+enum class OpenXRSettings_ColorSubmissionModeGroup : int32_t {
+    kRenderTextureFormatGroup8888 = 0,
+    kRenderTextureFormatGroup1010102_Float = 1,
+    kRenderTextureFormatGroup16161616_Float = 2,
+    kRenderTextureFormatGroup565 = 3,
+    kRenderTextureFormatGroup111110_Float = 4,
+};
+
+enum class OpenXRSettings_DepthSubmissionMode : int32_t {
+    None = 0,
+    Depth16Bit = 1,
+    Depth24Bit = 2,
+};
+
+enum class OpenXRSettings_LatencyOptimization : int32_t {
+    PrioritizeRendering = 0,
+    PrioritizeInputPolling = 1,
+};
+
+enum class OpenXRSettings_RenderMode : int32_t {
+    MultiPass = 0,
+    SinglePassInstanced = 1,
+};
+
+enum class OpenXRSettings_SpaceWarpMotionVectorTextureFormat : int32_t {
+    RGBA16f = 0,
+    RG16f = 1,
+};
+
+enum class OpenXRLoaderBase_LoaderState : int32_t {
+    Uninitialized = 0,
+    InitializeAttempted = 1,
+    Initialized = 2,
+    StartAttempted = 3,
+    Started = 4,
+    StopAttempted = 5,
+    Stopped = 6,
+    DeinitializeAttempted = 7,
+};
+
+enum class OpenXRInput_InputSourceNameFlags : int32_t {
+    UserPath = 1,
+    InteractionProfile = 2,
+    Component = 4,
+    All = 7,
+};
+
+enum class OpenXRResultStatus_StatusCode : int32_t {
+    PlatformQualifiedSuccess = 1,
+    UnqualifiedSuccess = 0,
+    PlatformError = -1,
+    UnknownError = -2,
+    ProviderUninitialized = -3,
+    ProviderNotStarted = -4,
+    ValidationFailure = -5,
+    Unsupported = -6,
+};
+
+enum class OpenXRFeature_LoaderEvent : int32_t {
+    SubsystemCreate = 0,
+    SubsystemDestroy = 1,
+    SubsystemStart = 2,
+    SubsystemStop = 3,
+};
+
+enum class OpenXRFeature_NativeEvent : int32_t {
+    XrSetupConfigValues = 0,
+    XrSystemIdChanged = 1,
+    XrInstanceChanged = 2,
+    XrSessionChanged = 3,
+    XrBeginSession = 4,
+    XrSessionStateChanged = 5,
+    XrChangedSpaceApp = 6,
+    XrEndSession = 7,
+    XrDestroySession = 8,
+    XrDestroyInstance = 9,
+    XrIdle = 10,
+    XrReady = 11,
+    XrSynchronized = 12,
+    XrVisible = 13,
+    XrFocused = 14,
+    XrStopping = 15,
+    XrExiting = 16,
+    XrLossPending = 17,
+    XrInstanceLossPending = 18,
+    XrRestartRequested = 19,
+    XrRequestRestartLoop = 20,
+    XrRequestGetSystemLoop = 21,
+};
+
+enum class OpenXRFeature_StatFlags : int32_t {
+    StatOptionNone = 0,
+    ClearOnUpdate = 1,
+    All = 1,
+};
+
+enum class OpenXRInteractionFeature_ActionType : int32_t {
+    Binary = 0,
+    Axis1D = 1,
+    Axis2D = 2,
+    Pose = 3,
+    Vibrate = 4,
+    Count = 5,
+};
+
+enum class OpenXRInteractionFeature_InteractionProfileType : int32_t {
+    Device = 0,
+    XRController = 1,
+};
+
+enum class RichTextTagParser_TagType : int32_t {
+    Hyperlink = 0,
+    Align = 1,
+    AllCaps = 2,
+    Alpha = 3,
+    Bold = 4,
+    Br = 5,
+    Color = 6,
+    CSpace = 7,
+    Font = 8,
+    FontWeight = 9,
+    Italic = 10,
+    Indent = 11,
+    LineHeight = 12,
+    LineIndent = 13,
+    Link = 14,
+    Lowercase = 15,
+    Mark = 16,
+    Mspace = 17,
+    NoBr = 18,
+    NoParse = 19,
+    Strikethrough = 20,
+    Size = 21,
+    SmallCaps = 22,
+    Space = 23,
+    Sprite = 24,
+    Style = 25,
+    Subscript = 26,
+    Superscript = 27,
+    Underline = 28,
+    Uppercase = 29,
+    Unknown = 30,
+};
+
+enum class RichTextTagParser_TagUnitType : int32_t {
+    Pixels = 0,
+    FontUnits = 1,
+    Percentage = 2,
+};
+
+enum class RichTextTagParser_TagValueType : int32_t {
+    None = 0,
+    NumericalValue = 1,
+    StringValue = 2,
+    ColorValue = 4,
+};
+
+enum class GraphicRaycaster_BlockingObjects : int32_t {
+    None = 0,
+    TwoD = 1,
+    ThreeD = 2,
+    All = 3,
+};
+
+enum class InputField_CharacterValidation : int32_t {
+    None = 0,
+    Integer = 1,
+    Decimal = 2,
+    Alphanumeric = 3,
+    Name = 4,
+    EmailAddress = 5,
+};
+
+enum class InputField_ContentType : int32_t {
+    Standard = 0,
+    Autocorrected = 1,
+    IntegerNumber = 2,
+    DecimalNumber = 3,
+    Alphanumeric = 4,
+    Name = 5,
+    EmailAddress = 6,
+    Password = 7,
+    Pin = 8,
+    Custom = 9,
+};
+
+enum class InputField_EditState : int32_t {
+    Continue = 0,
+    Finish = 1,
+};
+
+enum class InputField_InputType : int32_t {
+    Standard = 0,
+    AutoCorrect = 1,
+    Password = 2,
+};
+
+enum class InputField_LineType : int32_t {
+    SingleLine = 0,
+    MultiLineSubmit = 1,
+    MultiLineNewline = 2,
+};
+
+enum class AspectRatioFitter_AspectMode : int32_t {
+    None = 0,
+    WidthControlsHeight = 1,
+    HeightControlsWidth = 2,
+    FitInParent = 3,
+    EnvelopeParent = 4,
+};
+
+enum class CanvasScaler_ScaleMode : int32_t {
+    ConstantPixelSize = 0,
+    ScaleWithScreenSize = 1,
+    ConstantPhysicalSize = 2,
+};
+
+enum class CanvasScaler_ScreenMatchMode : int32_t {
+    MatchWidthOrHeight = 0,
+    Expand = 1,
+    Shrink = 2,
+};
+
+enum class CanvasScaler_Unit : int32_t {
+    Centimeters = 0,
+    Millimeters = 1,
+    Inches = 2,
+    Points = 3,
+    Picas = 4,
+};
+
+enum class ContentSizeFitter_FitMode : int32_t {
+    Unconstrained = 0,
+    MinSize = 1,
+    PreferredSize = 2,
+};
+
+enum class GridLayoutGroup_Axis : int32_t {
+    Horizontal = 0,
+    Vertical = 1,
+};
+
+enum class GridLayoutGroup_Constraint : int32_t {
+    Flexible = 0,
+    FixedColumnCount = 1,
+    FixedRowCount = 2,
+};
+
+enum class GridLayoutGroup_Corner : int32_t {
+    UpperLeft = 0,
+    UpperRight = 1,
+    LowerLeft = 2,
+    LowerRight = 3,
+};
+
+enum class Navigation_Mode : int32_t {
+    None = 0,
+    Horizontal = 1,
+    Vertical = 2,
+    Automatic = 3,
+    Explicit = 4,
+};
+
+enum class ScrollRect_MovementType : int32_t {
+    Unrestricted = 0,
+    Elastic = 1,
+    Clamped = 2,
+};
+
+enum class ScrollRect_ScrollbarVisibility : int32_t {
+    Permanent = 0,
+    AutoHide = 1,
+    AutoHideAndExpandViewport = 2,
+};
+
+enum class Scrollbar_Axis : int32_t {
+    Horizontal = 0,
+    Vertical = 1,
+};
+
+enum class Scrollbar_Direction : int32_t {
+    LeftToRight = 0,
+    RightToLeft = 1,
+    BottomToTop = 2,
+    TopToBottom = 3,
+};
+
+enum class Selectable_SelectionState : int32_t {
+    Normal = 0,
+    Highlighted = 1,
+    Pressed = 2,
+    Selected = 3,
+    Disabled = 4,
+};
+
+enum class Selectable_Transition : int32_t {
+    None = 0,
+    ColorTint = 1,
+    SpriteSwap = 2,
+    Animation = 3,
+};
+
+enum class PanelEventHandler_PointerEventType : int32_t {
+    Default = 0,
+    Down = 1,
+    Up = 2,
+};
+
+enum class PointerEventData_FramePressState : int32_t {
+    Pressed = 0,
+    Released = 1,
+    PressedAndReleased = 2,
+    NotChanged = 3,
+};
+
+enum class PointerEventData_InputButton : int32_t {
+    Left = 0,
+    Right = 1,
+    Middle = 2,
+};
+
+enum class StandaloneInputModule_InputMode : int32_t {
+    Mouse = 0,
+    Buttons = 1,
+};
+
+enum class GPUResidentDrawerResources_Version : int32_t {
+    Initial = 0,
+    Count = 1,
+    Latest = 0,
+};
+
+enum class CullingJob_CrossFadeType : int32_t {
+    kDisabled = 0,
+    kCrossFadeOut = 1,
+    kCrossFadeIn = 2,
+    kVisible = 3,
+};
+
+enum class IndirectBufferContext_BufferState : int32_t {
+    Pending = 0,
+    Zeroed = 1,
+    NoOcclusionTest = 2,
+    AllInstancesOcclusionTested = 3,
+    OccludedInstancesReTested = 4,
+};
+
+enum class RenderersParameters_Flags : int32_t {
+    None = 0,
+    UseBoundingSphereParameter = 1,
+};
+
+enum class IProtocol_DeserializationFlags : int32_t {
+    None = 0,
+    AllowPooledByteArray = 1,
+    WrapIncomingStructs = 2,
+};
+
+enum class Protocol16_GpType : int32_t {
+    Unknown = 0,
+    Array = 121,
+    Boolean = 111,
+    Byte = 98,
+    ByteArray = 120,
+    ObjectArray = 122,
+    Short = 107,
+    Float = 102,
+    Dictionary = 68,
+    Double = 100,
+    Hashtable = 104,
+    Integer = 105,
+    IntegerArray = 110,
+    Long = 108,
+    String = 115,
+    StringArray = 97,
+    Custom = 99,
+    Null = 42,
+    EventData = 101,
+    OperationRequest = 113,
+    OperationResponse = 112,
+};
+
+enum class Protocol18_GpType : int32_t {
+    Unknown = 0,
+    Boolean = 2,
+    Byte = 3,
+    Short = 4,
+    Float = 5,
+    Double = 6,
+    String = 7,
+    Null = 8,
+    CompressedInt = 9,
+    CompressedLong = 10,
+    Int1 = 11,
+    Int1_ = 12,
+    Int2 = 13,
+    Int2_ = 14,
+    L1 = 15,
+    L1_ = 16,
+    L2 = 17,
+    L2_ = 18,
+    Custom = 19,
+    CustomTypeSlim = 128,
+    Dictionary = 20,
+    Hashtable = 21,
+    ObjectArray = 23,
+    OperationRequest = 24,
+    OperationResponse = 25,
+    EventData = 26,
+    BooleanFalse = 27,
+    BooleanTrue = 28,
+    ShortZero = 29,
+    IntZero = 30,
+    LongZero = 31,
+    FloatZero = 32,
+    DoubleZero = 33,
+    ByteZero = 34,
+    Array = 64,
+    BooleanArray = 66,
+    ByteArray = 67,
+    ShortArray = 68,
+    DoubleArray = 70,
+    FloatArray = 69,
+    StringArray = 71,
+    HashtableArray = 85,
+    DictionaryArray = 84,
+    CustomTypeArray = 83,
+    CompressedIntArray = 73,
+    CompressedLongArray = 74,
+};
+
+enum class Photon_Pun_ConnectMethod : int32_t {
+    NotCalled = 0,
+    ConnectToMaster = 1,
+    ConnectToRegion = 2,
+    ConnectToBest = 3,
+};
+
+enum class Photon_Pun_OwnershipOption : int32_t {
+    Fixed = 0,
+    Takeover = 1,
+    Request = 2,
+};
+
+enum class Photon_Pun_PunLogLevel : int32_t {
+    ErrorsOnly = 0,
+    Informational = 1,
+    Full = 2,
+};
+
+enum class Photon_Pun_RpcTarget : int32_t {
+    All = 0,
+    Others = 1,
+    MasterClient = 2,
+    AllBuffered = 3,
+    OthersBuffered = 4,
+    AllViaServer = 5,
+    AllBufferedViaServer = 6,
+};
+
+enum class Photon_Pun_ViewSynchronization : int32_t {
+    Off = 0,
+    ReliableDeltaCompressed = 1,
+    Unreliable = 2,
+    UnreliableOnChange = 3,
+};
+
+enum class Photon_Realtime_AuthModeOption : int32_t {
+    Auth = 0,
+    AuthOnce = 1,
+    AuthOnceWss = 2,
+};
+
+enum class Photon_Realtime_ClientAppType : int32_t {
+    Realtime = 0,
+    Voice = 1,
+    Fusion = 2,
+};
+
+enum class Photon_Realtime_ClientState : int32_t {
+    PeerCreated = 0,
+    Authenticating = 1,
+    Authenticated = 2,
+    JoiningLobby = 3,
+    JoinedLobby = 4,
+    DisconnectingFromMasterServer = 5,
+    DisconnectingFromMasterserver = 5,
+    ConnectingToGameServer = 6,
+    ConnectingToGameserver = 6,
+    ConnectedToGameServer = 7,
+    ConnectedToGameserver = 7,
+    Joining = 8,
+    Joined = 9,
+    Leaving = 10,
+    DisconnectingFromGameServer = 11,
+    DisconnectingFromGameserver = 11,
+    ConnectingToMasterServer = 12,
+    ConnectingToMasterserver = 12,
+    Disconnecting = 13,
+    Disconnected = 14,
+    ConnectedToMasterServer = 15,
+    ConnectedToMasterserver = 15,
+    ConnectedToMaster = 15,
+    ConnectingToNameServer = 16,
+    ConnectedToNameServer = 17,
+    DisconnectingFromNameServer = 18,
+    ConnectWithFallbackProtocol = 19,
+};
+
+enum class Photon_Realtime_CustomAuthenticationType : int32_t {
+    Custom = 0,
+    Steam = 1,
+    Facebook = 2,
+    Oculus = 3,
+    PlayStation4 = 4,
+    PlayStation = 4,
+    Xbox = 5,
+    Viveport = 10,
+    NintendoSwitch = 11,
+    PlayStation5 = 12,
+    Playstation5 = 12,
+    Epic = 13,
+    FacebookGaming = 15,
+    None = 255,
+};
+
+enum class Photon_Realtime_DisconnectCause : int32_t {
+    None = 0,
+    ExceptionOnConnect = 1,
+    DnsExceptionOnConnect = 2,
+    ServerAddressInvalid = 3,
+    Exception = 4,
+    ServerTimeout = 5,
+    ClientTimeout = 6,
+    DisconnectByServerLogic = 7,
+    DisconnectByServerReasonUnknown = 8,
+    InvalidAuthentication = 9,
+    CustomAuthenticationFailed = 10,
+    AuthenticationTicketExpired = 11,
+    MaxCcuReached = 12,
+    InvalidRegion = 13,
+    OperationNotAllowedInCurrentState = 14,
+    DisconnectByClientLogic = 15,
+    DisconnectByOperationLimit = 16,
+    DisconnectByDisconnectMessage = 17,
+    ApplicationQuit = 18,
+};
+
+enum class Photon_Realtime_EncryptionMode : int32_t {
+    PayloadEncryption = 0,
+    DatagramEncryption = 10,
+    DatagramEncryptionRandomSequence = 11,
+    DatagramEncryptionGCM = 13,
+};
+
+enum class Photon_Realtime_EventCaching : int32_t {
+    DoNotCache = 0,
+    MergeCache = 1,
+    ReplaceCache = 2,
+    RemoveCache = 3,
+    AddToRoomCache = 4,
+    AddToRoomCacheGlobal = 5,
+    RemoveFromRoomCache = 6,
+    RemoveFromRoomCacheForActorsLeft = 7,
+    SliceIncreaseIndex = 10,
+    SliceSetIndex = 11,
+    SlicePurgeIndex = 12,
+    SlicePurgeUpToIndex = 13,
+};
+
+enum class Photon_Realtime_JoinMode : int32_t {
+    Default = 0,
+    CreateIfNotExists = 1,
+    JoinOrRejoin = 2,
+    RejoinOnly = 3,
+};
+
+enum class Photon_Realtime_JoinType : int32_t {
+    CreateRoom = 0,
+    JoinRoom = 1,
+    JoinRandomRoom = 2,
+    JoinRandomOrCreateRoom = 3,
+    JoinOrCreateRoom = 4,
+};
+
+enum class Photon_Realtime_LobbyType : int32_t {
+    Default = 0,
+    SqlLobby = 2,
+    AsyncRandomLobby = 3,
+};
+
+enum class Photon_Realtime_MatchmakingMode : int32_t {
+    FillRoom = 0,
+    SerialMatching = 1,
+    RandomMatching = 2,
+};
+
+enum class Photon_Realtime_PropertyTypeFlag : int32_t {
+    None = 0,
+    Game = 1,
+    Actor = 2,
+    GameAndActor = 3,
+};
+
+enum class Photon_Realtime_ReceiverGroup : int32_t {
+    Others = 0,
+    All = 1,
+    MasterClient = 2,
+};
+
+enum class Photon_Realtime_RoomOptionBit : int32_t {
+    CheckUserOnJoin = 1,
+    DeleteCacheOnLeave = 2,
+    SuppressRoomEvents = 4,
+    PublishUserId = 8,
+    DeleteNullProps = 16,
+    BroadcastPropsChangeToAll = 32,
+    SuppressPlayerInfo = 64,
+};
+
+enum class Photon_Realtime_ServerConnection : int32_t {
+    MasterServer = 0,
+    GameServer = 1,
+    NameServer = 2,
+};
+
+enum class Photon_Chat_ChatDisconnectCause : int32_t {
+    None = 0,
+    ExceptionOnConnect = 1,
+    DisconnectByServerLogic = 2,
+    DisconnectByServerReasonUnknown = 3,
+    ServerTimeout = 4,
+    ClientTimeout = 5,
+    Exception = 6,
+    InvalidAuthentication = 7,
+    MaxCcuReached = 8,
+    InvalidRegion = 9,
+    OperationNotAllowedInCurrentState = 10,
+    CustomAuthenticationFailed = 11,
+    AuthenticationTicketExpired = 12,
+    DisconnectByClientLogic = 13,
+};
+
+enum class Photon_Chat_ChatState : int32_t {
+    Uninitialized = 0,
+    ConnectingToNameServer = 1,
+    ConnectedToNameServer = 2,
+    Authenticating = 3,
+    Authenticated = 4,
+    DisconnectingFromNameServer = 5,
+    ConnectingToFrontEnd = 6,
+    ConnectedToFrontEnd = 7,
+    DisconnectingFromFrontEnd = 8,
+    QueuedComingFromFrontEnd = 9,
+    Disconnecting = 10,
+    Disconnected = 11,
+    ConnectWithFallbackProtocol = 12,
+};
+
+enum class Photon_Chat_CustomAuthenticationType : int32_t {
+    Custom = 0,
+    Steam = 1,
+    Facebook = 2,
+    Oculus = 3,
+    PlayStation4 = 4,
+    PlayStation = 4,
+    Xbox = 5,
+    Viveport = 10,
+    NintendoSwitch = 11,
+    PlayStation5 = 12,
+    Playstation5 = 12,
+    Epic = 13,
+    FacebookGaming = 15,
+    None = 255,
+};
+
+enum class DOTweenSettings_SettingsLocation : int32_t {
+    AssetsDirectory = 0,
+    DOTweenDirectory = 1,
+    DemigiantDirectory = 2,
+};
+
+enum class SafeModeReport_SafeModeReportType : int32_t {
+    Unset = 0,
+    TargetOrFieldMissing = 1,
+    Callback = 2,
+    StartupFailure = 3,
+};
+
+enum class TweenManager_CapacityIncreaseMode : int32_t {
+    TweenersAndSequences = 0,
+    TweenersOnly = 1,
+    SequencesOnly = 2,
+};
+
+enum class SpeechProcessor_u__d27__d34__d37__d25__d3b__d2f__d2a__d2a__d2a_ : int32_t {
+    Soft = 0,
+    Hard = 1,
+};
+
+enum class SpeechProcessorDependency_u__d28__d29__d20__d20__d3b__d22__d33__d26__d3a_ : int32_t {
+    Action = 0,
+    Coroutine = 1,
+};
+
+enum class u__d27__d38__d3b__d1f__d35__d2d__d28__d29__d22__u__d32__d2a__d1c__d23__d2c__d1f__d29__d36__d24_ : int32_t {
+    Partial = 0,
+    Complete = 1,
+};
+
+enum class FieldFilter_OpOptions : int32_t {
+    EQ = 1,
+    NE = 2,
+    LT = 3,
+    LE = 4,
+    GT = 5,
+    GE = 6,
+};
+
+enum class Event_Type : int32_t {
+    Invalid = 0,
+    KeyEvent = 1,
+    PointerEvent = 2,
+    TextInputEvent = 3,
+    IMECompositionEvent = 4,
+    CommandEvent = 5,
+    NavigationEvent = 6,
+};
+
+enum class GUILayoutOption_Type : int32_t {
+    fixedWidth = 0,
+    fixedHeight = 1,
+    minWidth = 2,
+    maxWidth = 3,
+    minHeight = 4,
+    maxHeight = 5,
+    stretchWidth = 6,
+    stretchHeight = 7,
+    alignStart = 8,
+    alignMiddle = 9,
+    alignEnd = 10,
+    alignJustify = 11,
+    equalSize = 12,
+    spacing = 13,
+};
+
+enum class TextEditor_DblClickSnapping : int32_t {
+    WORDS = 0,
+    PARAGRAPHS = 1,
+};
+
+enum class TextSelectingUtilities_CharacterType : int32_t {
+    LetterLike = 0,
+    Symbol = 1,
+    Symbol2 = 2,
+    WhiteSpace = 3,
+    NewLine = 4,
+};
+
+enum class TextSelectingUtilities_Direction : int32_t {
+    Forward = 0,
+    Backward = 1,
+};
+
+enum class ProfilerStats_FrameTimingStats : int32_t {
+    CPUFrameTime = 0,
+    GPUFrameTime = 1,
+};
+
+enum class ProfilerStats_GraphType : int32_t {
+    Line = 0,
+    Bar = 1,
+};
+
+enum class ProfilerStats_TransformRecordData : int32_t {
+    None = 0,
+    Position = 1,
+    Rotation = 2,
+    Scale = 4,
+};
+
+enum class ProfilerStats_Serialization_BuildType : int32_t {
+    Release = 0,
+    Development = 1,
+    Editor = 2,
+};
+
+enum class ProfilerStats_Serialization_SerializationCompression : int32_t {
+    Uncompressed = 0,
+    LZ4 = 1,
+};
+
+enum class ProfilerStats_Serialization_SerializationFileType : int32_t {
+    Binary = 0,
+    Json = 1,
+    Csv = 2,
+};
+
+enum class ProfilerStats_Serialization_SerializationInterval : int32_t {
+    EveryValueUpdate = 0,
+    WhenFrameCacheIsFull = 1,
+};
+
+enum class JSONNode_Enumerator_Type : int32_t {
+    None = 0,
+    Array = 1,
+    Object = 2,
+};
+
+enum class PhotonView_ObservableSearch : int32_t {
+    Manual = 0,
+    AutoFindActive = 1,
+    AutoFindAll = 2,
+};
+
+enum class PhotonAnimatorView_ParameterType : int32_t {
+    Float = 1,
+    Int = 3,
+    Bool = 4,
+    Trigger = 9,
+};
+
+enum class PhotonAnimatorView_SynchronizeType : int32_t {
+    Disabled = 0,
+    Discrete = 1,
+    Continuous = 2,
+};
+
+enum class PhotonTransformViewPositionModel_ExtrapolateOptions : int32_t {
+    Disabled = 0,
+    SynchronizeValues = 1,
+    EstimateSpeedAndTurn = 2,
+    FixedSpeed = 3,
+};
+
+enum class PhotonTransformViewPositionModel_InterpolateOptions : int32_t {
+    Disabled = 0,
+    FixedSpeed = 1,
+    EstimatedSpeed = 2,
+    SynchronizeValues = 3,
+    Lerp = 4,
+};
+
+enum class PhotonTransformViewRotationModel_InterpolateOptions : int32_t {
+    Disabled = 0,
+    RotateTowards = 1,
+    Lerp = 2,
+};
+
+enum class PhotonTransformViewScaleModel_InterpolateOptions : int32_t {
+    Disabled = 0,
+    MoveTowards = 1,
+    Lerp = 2,
+};
+
+enum class TokenProvider_TokenProviderMode : int32_t {
+    Player = 0,
+    Project = 1,
+};
+
+enum class MultiAimConstraintJob_WorldUpType : int32_t {
+    None = 0,
+    SceneUp = 1,
+    ObjectUp = 2,
+    ObjectRotationUp = 3,
+    Vector = 4,
+};
+
+enum class OverrideTransformJob_Space : int32_t {
+    World = 0,
+    Local = 1,
+    Pivot = 2,
+};
+
+enum class MultiAimConstraintData_Axis : int32_t {
+    X = 0,
+    X_NEG = 1,
+    Y = 2,
+    Y_NEG = 3,
+    Z = 4,
+    Z_NEG = 5,
+};
+
+enum class MultiAimConstraintData_WorldUpType : int32_t {
+    None = 0,
+    SceneUp = 1,
+    ObjectUp = 2,
+    ObjectRotationUp = 3,
+    Vector = 4,
+};
+
+enum class OverrideTransformData_Space : int32_t {
+    World = 0,
+    Local = 1,
+    Pivot = 2,
+};
+
+enum class TwistCorrectionData_Axis : int32_t {
+    X = 0,
+    Y = 1,
+    Z = 2,
+};
+
+enum class BoneRenderer_BoneShape : int32_t {
+    Line = 0,
+    Pyramid = 1,
+    Box = 2,
+};
+
+enum class VisualEffectActivationBehaviour_AttributeType : int32_t {
+    Float = 1,
+    Float2 = 2,
+    Float3 = 3,
+    Float4 = 4,
+    Int32 = 5,
+    Uint32 = 6,
+    Boolean = 17,
+};
+
+enum class VFXTypeAttribute_Usage : int32_t {
+    Default = 1,
+    GraphicsBuffer = 2,
+    ExcludeFromProperty = 4,
+};
+
+enum class VisualEffectControlClip_ReinitMode : int32_t {
+    None = 0,
+    OnExitClip = 1,
+    OnEnterClip = 2,
+    OnEnterOrExitClip = 3,
+};
+
+enum class VisualEffectControlTrack_ReinitMode : int32_t {
+    None = 0,
+    OnBindingEnable = 1,
+    OnBindingDisable = 2,
+    OnBindingEnableOrDisable = 3,
+};
+
+enum class VisualEffectControlTrackController_Event_ClipType : int32_t {
+    None = 0,
+    Enter = 1,
+    Exit = 2,
+};
+
+enum class VFXMouseEventBinder_Activation : int32_t {
+    OnMouseUp = 0,
+    OnMouseDown = 1,
+    OnMouseEnter = 2,
+    OnMouseExit = 3,
+    OnMouseOver = 4,
+    OnMouseDrag = 5,
+};
+
+enum class VFXTriggerEventBinder_Activation : int32_t {
+    OnEnter = 0,
+    OnExit = 1,
+    OnStay = 2,
+};
+
+enum class VFXVisibilityEventBinder_Activation : int32_t {
+    OnBecameVisible = 0,
+    OnBecameInvisible = 1,
+};
+
+enum class VFXAudioSpectrumBinder_AudioSourceMode : int32_t {
+    AudioSource = 0,
+    AudioListener = 1,
+};
+
+enum class VFXEnabledBinder_Check : int32_t {
+    ActiveInHierarchy = 0,
+    ActiveSelf = 1,
+};
+
+enum class VFXHierarchyAttributeMapBinder_RadiusMode : int32_t {
+    Fixed = 0,
+    Interpolate = 1,
+};
+
+enum class VFXRaycastBinder_Space : int32_t {
+    Local = 0,
+    World = 1,
+};
+
+enum class VFXSpaceableBinder_BinderSpace : int32_t {
+    Automatic = 0,
+    World = 1,
+    Local = 2,
+};
+
+enum class u__d25__d31__d27__d1c__d29__d20__d37__d22__d35__u__d1d__d36__d20__d2d__d1e__d33__d2f__d1c__d32_ : int32_t {
+    Apk = 0,
+    Obb = 1,
+};
+
+enum class u__d25__d31__d27__d1c__d29__d20__d37__d22__d35__u__d2b__d39__d38__d1f__d34__d22__d29__d1c__d22_ : int32_t {
+    Unpack = 0,
+    Mount = 1,
+};
+
+enum class XROrigin_TrackingOriginMode : int32_t {
+    NotSpecified = 0,
+    Device = 1,
+    Floor = 2,
+};
+
+enum class UnityWebSocketSharp_ByteOrder : int32_t {
+    Little = 0,
+    Big = 1,
+};
+
+enum class UnityWebSocketSharp_CloseStatusCode : int32_t {
+    Normal = 1000,
+    Away = 1001,
+    ProtocolError = 1002,
+    UnsupportedData = 1003,
+    Undefined = 1004,
+    NoStatus = 1005,
+    Abnormal = 1006,
+    InvalidData = 1007,
+    PolicyViolation = 1008,
+    TooBig = 1009,
+    MandatoryExtension = 1010,
+    ServerError = 1011,
+    TlsHandshakeFailure = 1015,
+};
+
+enum class UnityWebSocketSharp_CompressionMethod : int32_t {
+    None = 0,
+    Deflate = 1,
+};
+
+enum class UnityWebSocketSharp_Fin : int32_t {
+    More = 0,
+    Final = 1,
+};
+
+enum class UnityWebSocketSharp_LogLevel : int32_t {
+    Trace = 0,
+    Debug = 1,
+    Info = 2,
+    Warn = 3,
+    Error = 4,
+    Fatal = 5,
+    None = 6,
+};
+
+enum class UnityWebSocketSharp_Mask : int32_t {
+    Off = 0,
+    On = 1,
+};
+
+enum class UnityWebSocketSharp_Opcode : int32_t {
+    Cont = 0,
+    Text = 1,
+    Binary = 2,
+    Close = 8,
+    Ping = 9,
+    Pong = 10,
+};
+
+enum class UnityWebSocketSharp_Rsv : int32_t {
+    Off = 0,
+    On = 1,
+};
+
+enum class UnityWebSocketSharp_WebSocketState : int32_t {
+    New = 0,
+    Connecting = 1,
+    Open = 2,
+    Closing = 3,
+    Closed = 4,
+};
+
+enum class UnityWebSocketSharp_Net_AuthenticationSchemes : int32_t {
+    None = 0,
+    Digest = 1,
+    Basic = 8,
+    Anonymous = 32768,
+};
+
+enum class UnityWebSocketSharp_Net_HttpHeaderType : int32_t {
+    Unspecified = 0,
+    Request = 1,
+    Response = 2,
+    Restricted = 4,
+    MultiValue = 8,
+    MultiValueInRequest = 16,
+    MultiValueInResponse = 32,
+};
+
+enum class AnimationPlayableAsset_LoopMode : int32_t {
+    UseSourceAsset = 0,
+    On = 1,
+    Off = 2,
+};
+
+enum class TimelineClip_BlendCurveMode : int32_t {
+    Auto = 0,
+    Manual = 1,
+};
+
+enum class TimelineClip_ClipExtrapolation : int32_t {
+    None = 0,
+    Hold = 1,
+    Loop = 2,
+    PingPong = 3,
+    Continue = 4,
+};
+
+enum class TimelineAsset_DurationMode : int32_t {
+    BasedOnClips = 0,
+    FixedLength = 1,
+};
+
+enum class Token_Type : int32_t {
+    Error = 0,
+    End = 1,
+    Token = 2,
+    QuotedString = 3,
+    SeparatorEqual = 4,
+    SeparatorSemicolon = 5,
+    SeparatorSlash = 6,
+    SeparatorDash = 7,
+    SeparatorComma = 8,
+    OpenParens = 9,
+};
+
+enum class DeflaterManaged_DeflaterState : int32_t {
+    NotStarted = 0,
+    SlowDownForIncompressible1 = 1,
+    SlowDownForIncompressible2 = 2,
+    StartingSmallData = 3,
+    CompressThenCheck = 4,
+    CheckingForIncompressible = 5,
+    HandlingSmallData = 6,
+};
+
+enum class ZipArchiveEntry_BitFlagValues : int32_t {
+    DataDescriptor = 8,
+    UnicodeFileName = 2048,
+};
+
+enum class ZipArchiveEntry_CompressionMethodValues : int32_t {
+    Stored = 0,
+    Deflate = 8,
+    Deflate64 = 9,
+    BZip2 = 12,
+    LZMA = 14,
+};
+
+enum class VisualDesignCafe_Nature_ShapeSource : int32_t {
+    Collider = 0,
+    Sphere = 1,
+    Box = 2,
+    Capsule = 3,
+    Mesh = 4,
+};
+
+enum class VisualDesignCafe_ShaderX_ColorComparison : int32_t {
+    None = 0,
+    IgnoreAlpha = 1,
+};
+
+enum class NatureMaterial_BlendMode : int32_t {
+    Add = 0,
+    Overlay = 1,
+};
+
+enum class NatureMaterial_ColorCorrectionMode : int32_t {
+    Tint = 0,
+    HSL = 1,
+};
+
+enum class NatureMaterial_InteractionMode : int32_t {
+    Off = 0,
+    Pivot = 1,
+    Vertex = 2,
+};
+
+enum class NatureMaterial_LightingQuality : int32_t {
+    High = 0,
+    Low = 1,
+};
+
+enum class NatureMaterial_WindMode : int32_t {
+    Off = 0,
+    Baked = 1,
+    Automatic = 2,
+};
+
+enum class QualitySettings_MaterialQuality : int32_t {
+    High = 0,
+    Medium = 1,
+    Low = 2,
+};
+
+enum class CellTreeNode_ENodeType : int32_t {
+    Root = 0,
+    Node = 1,
+    Leaf = 2,
+};
+
+enum class PunTeams_Team : int32_t {
+    none = 0,
+    red = 1,
+    blue = 2,
+};
+
+enum class OnClickInstantiate_InstantiateOption : int32_t {
+    Mine = 0,
+    Scene = 1,
+};
+
+enum class OnJoinedInstantiate_SpawnSequence : int32_t {
+    Connection = 0,
+    Random = 1,
+    RoundRobin = 2,
+};
+
+enum class PermissionCallbacks_Result : int32_t {
+    Dismissed = 0,
+    Granted = 1,
+    Denied = 2,
+    DeniedDontAskAgain = 3,
+};
+
+enum class GdkSettingsAsset_ShellVisualsMode : int32_t {
+    Disabled = 0,
+    RunMakePriAndCopy = 1,
+    CopyOnly = 2,
+};
+
+enum class PolybrushMesh_Mode : int32_t {
+    Mesh = 0,
+    AdditionalVertexStream = 1,
+};
+
+enum class PolybrushMesh_ObjectType : int32_t {
+    Mesh = 0,
+    SkinnedMesh = 1,
+};
+
+enum class Client_ConnectionState : int32_t {
+    Disconnected = 0,
+    Connected = 1,
+    Connecting = 2,
+    Disconnecting = 3,
+};
+
+enum class InputTracking_TrackingStateEventType : int32_t {
+    NodeAdded = 0,
+    NodeRemoved = 1,
+    TrackingAcquired = 2,
+    TrackingLost = 3,
+};
+
+enum class XRDisplaySubsystem_TextureLayout : int32_t {
+    Texture2DArray = 1,
+    SingleTexture2D = 2,
+    SeparateTexture2Ds = 4,
+};
+
+enum class UnityPlayerAccountSettings_SupportedScopesEnum : int32_t {
+    OpenId = 1,
+    Email = 2,
+    OfflineAccess = 4,
+};
+
+enum class UnityWebRequest_Result : int32_t {
+    InProgress = 0,
+    Success = 1,
+    ConnectionError = 2,
+    ProtocolError = 3,
+    DataProcessingError = 4,
+};
+
+enum class UnityWebRequest_UnityWebRequestError : int32_t {
+    OK = 0,
+    OKCached = 1,
+    Unknown = 2,
+    SDKError = 3,
+    UnsupportedProtocol = 4,
+    MalformattedUrl = 5,
+    CannotResolveProxy = 6,
+    CannotResolveHost = 7,
+    CannotConnectToHost = 8,
+    AccessDenied = 9,
+    GenericHttpError = 10,
+    WriteError = 11,
+    ReadError = 12,
+    OutOfMemory = 13,
+    Timeout = 14,
+    HTTPPostError = 15,
+    SSLCannotConnect = 16,
+    Aborted = 17,
+    TooManyRedirects = 18,
+    ReceivedNoData = 19,
+    SSLNotSupported = 20,
+    FailedToSendData = 21,
+    FailedToReceiveData = 22,
+    SSLCertificateError = 23,
+    SSLCipherNotAvailable = 24,
+    SSLCACertError = 25,
+    UnrecognizedContentEncoding = 26,
+    LoginFailed = 27,
+    SSLShutdownFailed = 28,
+    RedirectLimitInvalid = 29,
+    InvalidRedirect = 30,
+    CannotModifyRequest = 31,
+    HeaderNameContainsInvalidCharacters = 32,
+    HeaderValueContainsInvalidCharacters = 33,
+    CannotOverrideSystemHeaders = 34,
+    AlreadySent = 35,
+    InvalidMethod = 36,
+    NotImplemented = 37,
+    NoInternetConnection = 38,
+    DataProcessingError = 39,
+    InsecureConnectionNotAllowed = 40,
+};
+
+enum class UnityWebRequest_UnityWebRequestMethod : int32_t {
+    Get = 0,
+    Post = 1,
+    Put = 2,
+    Head = 3,
+    Custom = 4,
+};
+
+enum class Steamworks_EAccountType : int32_t {
+    k_EAccountTypeInvalid = 0,
+    k_EAccountTypeIndividual = 1,
+    k_EAccountTypeMultiseat = 2,
+    k_EAccountTypeGameServer = 3,
+    k_EAccountTypeAnonGameServer = 4,
+    k_EAccountTypePending = 5,
+    k_EAccountTypeContentServer = 6,
+    k_EAccountTypeClan = 7,
+    k_EAccountTypeChat = 8,
+    k_EAccountTypeConsoleUser = 9,
+    k_EAccountTypeAnonUser = 10,
+    k_EAccountTypeMax = 11,
+};
+
+enum class Steamworks_EActivateGameOverlayToWebPageMode : int32_t {
+    k_EActivateGameOverlayToWebPageMode_Default = 0,
+    k_EActivateGameOverlayToWebPageMode_Modal = 1,
+};
+
+enum class Steamworks_EFriendRelationship : int32_t {
+    k_EFriendRelationshipNone = 0,
+    k_EFriendRelationshipBlocked = 1,
+    k_EFriendRelationshipRequestRecipient = 2,
+    k_EFriendRelationshipFriend = 3,
+    k_EFriendRelationshipRequestInitiator = 4,
+    k_EFriendRelationshipIgnored = 5,
+    k_EFriendRelationshipIgnoredFriend = 6,
+    k_EFriendRelationshipSuggested_DEPRECATED = 7,
+    k_EFriendRelationshipMax = 8,
+};
+
+enum class Steamworks_EResult : int32_t {
+    k_EResultNone = 0,
+    k_EResultOK = 1,
+    k_EResultFail = 2,
+    k_EResultNoConnection = 3,
+    k_EResultInvalidPassword = 5,
+    k_EResultLoggedInElsewhere = 6,
+    k_EResultInvalidProtocolVer = 7,
+    k_EResultInvalidParam = 8,
+    k_EResultFileNotFound = 9,
+    k_EResultBusy = 10,
+    k_EResultInvalidState = 11,
+    k_EResultInvalidName = 12,
+    k_EResultInvalidEmail = 13,
+    k_EResultDuplicateName = 14,
+    k_EResultAccessDenied = 15,
+    k_EResultTimeout = 16,
+    k_EResultBanned = 17,
+    k_EResultAccountNotFound = 18,
+    k_EResultInvalidSteamID = 19,
+    k_EResultServiceUnavailable = 20,
+    k_EResultNotLoggedOn = 21,
+    k_EResultPending = 22,
+    k_EResultEncryptionFailure = 23,
+    k_EResultInsufficientPrivilege = 24,
+    k_EResultLimitExceeded = 25,
+    k_EResultRevoked = 26,
+    k_EResultExpired = 27,
+    k_EResultAlreadyRedeemed = 28,
+    k_EResultDuplicateRequest = 29,
+    k_EResultAlreadyOwned = 30,
+    k_EResultIPNotFound = 31,
+    k_EResultPersistFailed = 32,
+    k_EResultLockingFailed = 33,
+    k_EResultLogonSessionReplaced = 34,
+    k_EResultConnectFailed = 35,
+    k_EResultHandshakeFailed = 36,
+    k_EResultIOFailure = 37,
+    k_EResultRemoteDisconnect = 38,
+    k_EResultShoppingCartNotFound = 39,
+    k_EResultBlocked = 40,
+    k_EResultIgnored = 41,
+    k_EResultNoMatch = 42,
+    k_EResultAccountDisabled = 43,
+    k_EResultServiceReadOnly = 44,
+    k_EResultAccountNotFeatured = 45,
+    k_EResultAdministratorOK = 46,
+    k_EResultContentVersion = 47,
+    k_EResultTryAnotherCM = 48,
+    k_EResultPasswordRequiredToKickSession = 49,
+    k_EResultAlreadyLoggedInElsewhere = 50,
+    k_EResultSuspended = 51,
+    k_EResultCancelled = 52,
+    k_EResultDataCorruption = 53,
+    k_EResultDiskFull = 54,
+    k_EResultRemoteCallFailed = 55,
+    k_EResultPasswordUnset = 56,
+    k_EResultExternalAccountUnlinked = 57,
+    k_EResultPSNTicketInvalid = 58,
+    k_EResultExternalAccountAlreadyLinked = 59,
+    k_EResultRemoteFileConflict = 60,
+    k_EResultIllegalPassword = 61,
+    k_EResultSameAsPreviousValue = 62,
+    k_EResultAccountLogonDenied = 63,
+    k_EResultCannotUseOldPassword = 64,
+    k_EResultInvalidLoginAuthCode = 65,
+    k_EResultAccountLogonDeniedNoMail = 66,
+    k_EResultHardwareNotCapableOfIPT = 67,
+    k_EResultIPTInitError = 68,
+    k_EResultParentalControlRestricted = 69,
+    k_EResultFacebookQueryError = 70,
+    k_EResultExpiredLoginAuthCode = 71,
+    k_EResultIPLoginRestrictionFailed = 72,
+    k_EResultAccountLockedDown = 73,
+    k_EResultAccountLogonDeniedVerifiedEmailRequired = 74,
+    k_EResultNoMatchingURL = 75,
+    k_EResultBadResponse = 76,
+    k_EResultRequirePasswordReEntry = 77,
+    k_EResultValueOutOfRange = 78,
+    k_EResultUnexpectedError = 79,
+    k_EResultDisabled = 80,
+    k_EResultInvalidCEGSubmission = 81,
+    k_EResultRestrictedDevice = 82,
+    k_EResultRegionLocked = 83,
+    k_EResultRateLimitExceeded = 84,
+    k_EResultAccountLoginDeniedNeedTwoFactor = 85,
+    k_EResultItemDeleted = 86,
+    k_EResultAccountLoginDeniedThrottle = 87,
+    k_EResultTwoFactorCodeMismatch = 88,
+    k_EResultTwoFactorActivationCodeMismatch = 89,
+    k_EResultAccountAssociatedToMultiplePartners = 90,
+    k_EResultNotModified = 91,
+    k_EResultNoMobileDevice = 92,
+    k_EResultTimeNotSynced = 93,
+    k_EResultSmsCodeFailed = 94,
+    k_EResultAccountLimitExceeded = 95,
+    k_EResultAccountActivityLimitExceeded = 96,
+    k_EResultPhoneActivityLimitExceeded = 97,
+    k_EResultRefundToWallet = 98,
+    k_EResultEmailSendFailure = 99,
+    k_EResultNotSettled = 100,
+    k_EResultNeedCaptcha = 101,
+    k_EResultGSLTDenied = 102,
+    k_EResultGSOwnerDenied = 103,
+    k_EResultInvalidItemType = 104,
+    k_EResultIPBanned = 105,
+    k_EResultGSLTExpired = 106,
+    k_EResultInsufficientFunds = 107,
+    k_EResultTooManyPending = 108,
+    k_EResultNoSiteLicensesFound = 109,
+    k_EResultWGNetworkSendExceeded = 110,
+    k_EResultAccountNotFriends = 111,
+    k_EResultLimitedUserAccount = 112,
+    k_EResultCantRemoveItem = 113,
+    k_EResultAccountDeleted = 114,
+    k_EResultExistingUserCancelledLicense = 115,
+    k_EResultCommunityCooldown = 116,
+    k_EResultNoLauncherSpecified = 117,
+    k_EResultMustAgreeToSSA = 118,
+    k_EResultLauncherMigrated = 119,
+    k_EResultSteamRealmMismatch = 120,
+    k_EResultInvalidSignature = 121,
+    k_EResultParseFailure = 122,
+    k_EResultNoVerifiedPhone = 123,
+    k_EResultInsufficientBattery = 124,
+    k_EResultChargerRequired = 125,
+    k_EResultCachedCredentialInvalid = 126,
+    K_EResultPhoneNumberIsVOIP = 127,
+    k_EResultNotSupported = 128,
+    k_EResultFamilySizeLimitExceeded = 129,
+    k_EResultOfflineAppCacheInvalid = 130,
+};
+
+enum class Steamworks_ESteamAPIInitResult : int32_t {
+    k_ESteamAPIInitResult_OK = 0,
+    k_ESteamAPIInitResult_FailedGeneric = 1,
+    k_ESteamAPIInitResult_NoSteamClient = 2,
+    k_ESteamAPIInitResult_VersionMismatch = 3,
+};
+
+enum class Steamworks_ESteamNetworkingIdentityType : int32_t {
+    k_ESteamNetworkingIdentityType_Invalid = 0,
+    k_ESteamNetworkingIdentityType_SteamID = 16,
+    k_ESteamNetworkingIdentityType_XboxPairwiseID = 17,
+    k_ESteamNetworkingIdentityType_SonyPSN = 18,
+    k_ESteamNetworkingIdentityType_IPAddress = 1,
+    k_ESteamNetworkingIdentityType_GenericString = 2,
+    k_ESteamNetworkingIdentityType_GenericBytes = 3,
+    k_ESteamNetworkingIdentityType_UnknownType = 4,
+    k_ESteamNetworkingIdentityType__Force32bit = 2147483647,
+};
+
+enum class Steamworks_EUniverse : int32_t {
+    k_EUniverseInvalid = 0,
+    k_EUniversePublic = 1,
+    k_EUniverseBeta = 2,
+    k_EUniverseInternal = 3,
+    k_EUniverseDev = 4,
+    k_EUniverseMax = 5,
+};
+
+enum class CommandEvent_Command : int32_t {
+    Invalid = 0,
+    Cut = 1,
+    Copy = 2,
+    Paste = 3,
+    SelectAll = 4,
+    DeselectAll = 5,
+    InvertSelection = 6,
+    Duplicate = 7,
+    Rename = 8,
+    Delete = 9,
+    SoftDelete = 10,
+    Find = 11,
+    SelectChildren = 12,
+    SelectPrefabRoot = 13,
+    UndoRedoPerformed = 14,
+    OnLostFocus = 15,
+    NewKeyboardFocus = 16,
+    ModifierKeysChanged = 17,
+    EyeDropperUpdate = 18,
+    EyeDropperClicked = 19,
+    EyeDropperCancelled = 20,
+    ColorPickerChanged = 21,
+    FrameSelected = 22,
+    FrameSelectedWithLock = 23,
+};
+
+enum class CommandEvent_Type : int32_t {
+    Validate = 1,
+    Execute = 2,
+};
+
+enum class EventModifiers_Modifiers : int32_t {
+    LeftShift = 1,
+    RightShift = 2,
+    Shift = 3,
+    LeftCtrl = 4,
+    RightCtrl = 8,
+    Ctrl = 12,
+    LeftAlt = 16,
+    RightAlt = 32,
+    Alt = 48,
+    LeftMeta = 64,
+    RightMeta = 128,
+    Meta = 192,
+    CapsLock = 256,
+    Numlock = 512,
+    FunctionKey = 1024,
+    Numeric = 2048,
+};
+
+enum class KeyEvent_Type : int32_t {
+    KeyPressed = 1,
+    KeyRepeated = 2,
+    KeyReleased = 3,
+    State = 4,
+};
+
+enum class NavigationEvent_Direction : int32_t {
+    None = 0,
+    Left = 1,
+    Up = 2,
+    Right = 3,
+    Down = 4,
+    Next = 5,
+    Previous = 6,
+};
+
+enum class NavigationEvent_Type : int32_t {
+    Move = 1,
+    Submit = 2,
+    Cancel = 3,
+};
+
+enum class PointerEvent_Button : int32_t {
+    None = 0,
+    Primary = 1,
+    FingerInTouch = 1,
+    PenTipInTouch = 1,
+    PenEraserInTouch = 2,
+    PenBarrelButton = 4,
+    MouseLeft = 1,
+    MouseRight = 2,
+    MouseMiddle = 4,
+    MouseForward = 8,
+    MouseBack = 16,
+};
+
+enum class PointerEvent_Type : int32_t {
+    PointerMoved = 1,
+    Scroll = 2,
+    ButtonPressed = 3,
+    ButtonReleased = 4,
+    State = 5,
+    TouchCanceled = 6,
+};
+
+enum class Development_UserDeveloperModeSettingCache : int32_t {
+    NoUserSettingCached = 0,
+    UserSettingFalse = 1,
+    UserSettingTrue = 2,
+};
+
+enum class OculusLoader_DeviceSupportedResult : int32_t {
+    Supported = 0,
+    NotSupported = 1,
+    ExitApplication = 2,
+};
+
+enum class OculusSettings_FoveationMethod : int32_t {
+    FixedFoveatedRendering = 0,
+    EyeTrackedFoveatedRendering = 1,
+    FixedFoveatedRenderingUsingUnityAPIForURP = 2,
+    EyeTrackedFoveatedRenderingUsingUnityAPIForURP = 3,
+};
+
+enum class OculusSettings_StereoRenderingModeAndroid : int32_t {
+    MultiPass = 0,
+    Multiview = 2,
+};
+
+enum class OculusSettings_StereoRenderingModeDesktop : int32_t {
+    MultiPass = 0,
+    SinglePassInstanced = 1,
+};
+
+enum class DependencyTreeInitializeOrderSorter_ExplorationMark : int32_t {
+    None = 0,
+    Viewed = 1,
+    Sorted = 2,
+};
+
+enum class OccaSoftware_AutoExposure_Runtime_AutoExposureAdaptationMode : int32_t {
+    Progressive = 0,
+    Instant = 1,
+};
+
+enum class OccaSoftware_AutoExposure_Runtime_AutoExposureMeteringMaskMode : int32_t {
+    Procedural = 0,
+    Textural = 1,
+};
+
+enum class OccaSoftware_AutoExposure_Runtime_AutoExposureMode : int32_t {
+    Off = 0,
+    On = 1,
+};
+
+enum class OccaSoftware_AutoExposure_Runtime_AutoExposureRenderingMode : int32_t {
+    Compute = 0,
+    Fragment = 1,
+};
+
+enum class BurstString_CutoffMode : int32_t {
+    Unique = 0,
+    TotalLength = 1,
+    FractionLength = 2,
+};
+
+enum class BurstString_NumberBufferKind : int32_t {
+    Integer = 0,
+    Float = 1,
+};
+
+enum class BurstString_NumberFormatKind : int32_t {
+    General = 0,
+    Decimal = 1,
+    DecimalForceSigned = 2,
+    Hexadecimal = 3,
+};
+
+enum class UISystemProfilerApi_SampleType : int32_t {
+    Layout = 0,
+    Render = 1,
+};
+
+enum class RTLTMPro_ArabicGeneralLetters : int32_t {
+    Hamza = 1569,
+    AlefMaddaAbove = 1570,
+    AlefHamzaAbove = 1571,
+    WawHamzaAbove = 1572,
+    AlefHamzaBelow = 1573,
+    YehHamzaAbove = 1574,
+    Alef = 1575,
+    Beh = 1576,
+    TehMarbuta = 1577,
+    Teh = 1578,
+    Theh = 1579,
+    Jeem = 1580,
+    Hah = 1581,
+    Khah = 1582,
+    Dal = 1583,
+    Thal = 1584,
+    Reh = 1585,
+    Zain = 1586,
+    Seen = 1587,
+    Sheen = 1588,
+    Sad = 1589,
+    Dad = 1590,
+    Tah = 1591,
+    Zah = 1592,
+    Ain = 1593,
+    Ghain = 1594,
+    Feh = 1601,
+    Qaf = 1602,
+    Kaf = 1603,
+    Lam = 1604,
+    Meem = 1605,
+    Noon = 1606,
+    Heh = 1607,
+    Waw = 1608,
+    AlefMaksura = 1609,
+    Yeh = 1610,
+    FarsiYeh = 1740,
+    Peh = 1662,
+    TCheh = 1670,
+    Jeh = 1688,
+    Keheh = 1705,
+    Gaf = 1711,
+    Tatweel = 1600,
+};
+
+enum class RTLTMPro_ArabicIsolatedLetters : int32_t {
+    Hamza = 65152,
+    AlefMaddaAbove = 65153,
+    AlefHamzaAbove = 65155,
+    WawHamzaAbove = 65157,
+    AlefHamzaBelow = 65159,
+    YehHamzaAbove = 65161,
+    Alef = 65165,
+    Beh = 65167,
+    TehMarbuta = 65171,
+    Teh = 65173,
+    Theh = 65177,
+    Jeem = 65181,
+    Hah = 65185,
+    Khah = 65189,
+    Dal = 65193,
+    Thal = 65195,
+    Reh = 65197,
+    Zain = 65199,
+    Seen = 65201,
+    Sheen = 65205,
+    Sad = 65209,
+    Dad = 65213,
+    Tah = 65217,
+    Zah = 65221,
+    Ain = 65225,
+    Ghain = 65229,
+    Feh = 65233,
+    Qaf = 65237,
+    Kaf = 65241,
+    Lam = 65245,
+    Meem = 65249,
+    Noon = 65253,
+    Heh = 65257,
+    Waw = 65261,
+    AlefMaksura = 65263,
+    Yeh = 65265,
+    FarsiYeh = 64508,
+    Peh = 64342,
+    TCheh = 64378,
+    Jeh = 64394,
+    Keheh = 64398,
+    Gaf = 64402,
+};
+
+enum class RTLTMPro_EnglishNumbers : int32_t {
+    Zero = 48,
+    One = 49,
+    Two = 50,
+    Three = 51,
+    Four = 52,
+    Five = 53,
+    Six = 54,
+    Seven = 55,
+    Eight = 56,
+    Nine = 57,
+};
+
+enum class RTLTMPro_FarsiNumbers : int32_t {
+    Zero = 1776,
+    One = 1777,
+    Two = 1778,
+    Three = 1779,
+    Four = 1780,
+    Five = 1781,
+    Six = 1782,
+    Seven = 1783,
+    Eight = 1784,
+    Nine = 1785,
+};
+
+enum class RTLTMPro_HinduNumbers : int32_t {
+    Zero = 1632,
+    One = 1633,
+    Two = 1634,
+    Three = 1635,
+    Four = 1636,
+    Five = 1637,
+    Six = 1638,
+    Seven = 1639,
+    Eight = 1640,
+    Nine = 1641,
+};
+
+enum class RTLTMPro_SpecialCharacters : int32_t {
+    ZeroWidthNoJoiner = 8204,
+};
+
+enum class RTLTMPro_TashkeelCharacters : int32_t {
+    Fathan = 1611,
+    Dammatan = 1612,
+    Kasratan = 1613,
+    Fatha = 1614,
+    Damma = 1615,
+    Kasra = 1616,
+    Shadda = 1617,
+    Sukun = 1618,
+    MaddahAbove = 1619,
+    SuperscriptAlef = 1648,
+    ShaddaWithDammatanIsolatedForm = 64606,
+    ShaddaWithKasratanIsolatedForm = 64607,
+    ShaddaWithFathaIsolatedForm = 64608,
+    ShaddaWithDammaIsolatedForm = 64609,
+    ShaddaWithKasraIsolatedForm = 64610,
+    ShaddaWithSuperscriptAlefIsolatedForm = 64611,
+};
+
+enum class RichTextFixer_TagType : int32_t {
+    None = 0,
+    Opening = 1,
+    Closing = 2,
+    SelfContained = 3,
+};
+
+enum class TerrainData_BoundaryValueType : int32_t {
+    MaxHeightmapRes = 0,
+    MinDetailResPerPatch = 1,
+    MaxDetailResPerPatch = 2,
+    MaxDetailPatchCount = 3,
+    MaxCoveragePerRes = 4,
+    MinAlphamapRes = 5,
+    MaxAlphamapRes = 6,
+    MinBaseMapRes = 7,
+    MaxBaseMapRes = 8,
+};
+
+enum class Tile_ColliderType : int32_t {
+    None = 0,
+    Sprite = 1,
+    Grid = 2,
+};
+
+enum class PlayableSystems_PlayableSystemStage : int32_t {
+    FixedUpdate = 0,
+    FixedUpdatePostPhysics = 1,
+    Update = 2,
+    AnimationBegin = 3,
+    AnimationEnd = 4,
+    LateUpdate = 5,
+    Render = 6,
+};
+
+enum class RemoteConfigSettingsHelper_Tag : int32_t {
+    kUnknown = 0,
+    kIntVal = 1,
+    kInt64Val = 2,
+    kUInt64Val = 3,
+    kDoubleVal = 4,
+    kBoolVal = 5,
+    kStringVal = 6,
+    kArrayVal = 7,
+    kMixedArrayVal = 8,
+    kMapVal = 9,
+    kMaxTags = 10,
+};
+
+enum class LitMaterial_SurfaceMapMethod : int32_t {
+    None = 0,
+    MetallicGloss = 1,
+    Packed = 2,
+};
+
+enum class XRSettings_StereoRenderingMode : int32_t {
+    MultiPass = 0,
+    SinglePass = 1,
+    SinglePassInstanced = 2,
+    SinglePassMultiview = 3,
+};
+
+enum class MockRuntime_ScriptEvent : int32_t {
+    Unknown = 0,
+    EndFrame = 1,
+    HapticImpulse = 2,
+    HapticStop = 3,
 };
 
 }  // namespace pha::game

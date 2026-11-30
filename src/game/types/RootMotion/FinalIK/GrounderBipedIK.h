@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,113 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_BipedIK;
-
-struct alignas(8) RootMotion_FinalIK_GrounderBipedIK : ::pha::game::RootMotion_FinalIK_Grounder {
-    ::pha::game::RootMotion_FinalIK_BipedIK* ik;  // 0x50
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_GrounderBipedIK : ::pha::game::RootMotion_FinalIK_Grounder {
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* ik;  // 0x50
     float spineBend;  // 0x58
     float spineSpeed;  // 0x5c
-    Il2CppArray<::pha::unity::Transform*>* feet;  // 0x60
-    Il2CppArray<::pha::unity::Quaternion*>* footRotations;  // 0x68
-    ::pha::unity::Vector3 animatedPelvisLocalPosition;  // 0x70
-    ::pha::unity::Vector3 solvedPelvisLocalPosition;  // 0x7c
-    ::pha::unity::Vector3 spineOffset;  // 0x88
+    Il2CppObject* feet;  // 0x60
+    Il2CppObject* footRotations;  // 0x68
+    Il2CppObject* animatedPelvisLocalPosition;  // 0x70
+    uint8_t _pad_0x78[0x4];
+    Il2CppObject* solvedPelvisLocalPosition;  // 0x7c
+    uint8_t _pad_0x84[0x4];
+    Il2CppObject* spineOffset;  // 0x88
+    uint8_t _pad_0x90[0x4];
     float lastWeight;  // 0x94
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.GrounderBipedIK");
+        return klass;
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsReadyToInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReadyToInitiate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Initiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSolverUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSolverUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLegIK(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLegIK", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnPostSolverUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostSolverUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_GrounderBipedIK) == 0x98, "sizeof(RootMotion_FinalIK_GrounderBipedIK)");
+static_assert(offsetof(RootMotion_FinalIK_GrounderBipedIK, ik) == 0x50, "RootMotion_FinalIK_GrounderBipedIK.ik");
+static_assert(offsetof(RootMotion_FinalIK_GrounderBipedIK, spineBend) == 0x58, "RootMotion_FinalIK_GrounderBipedIK.spineBend");
+static_assert(offsetof(RootMotion_FinalIK_GrounderBipedIK, spineSpeed) == 0x5c, "RootMotion_FinalIK_GrounderBipedIK.spineSpeed");
+static_assert(offsetof(RootMotion_FinalIK_GrounderBipedIK, feet) == 0x60, "RootMotion_FinalIK_GrounderBipedIK.feet");
+static_assert(offsetof(RootMotion_FinalIK_GrounderBipedIK, footRotations) == 0x68, "RootMotion_FinalIK_GrounderBipedIK.footRotations");
+static_assert(offsetof(RootMotion_FinalIK_GrounderBipedIK, animatedPelvisLocalPosition) == 0x70, "RootMotion_FinalIK_GrounderBipedIK.animatedPelvisLocalPosition");
+static_assert(offsetof(RootMotion_FinalIK_GrounderBipedIK, solvedPelvisLocalPosition) == 0x7c, "RootMotion_FinalIK_GrounderBipedIK.solvedPelvisLocalPosition");
+static_assert(offsetof(RootMotion_FinalIK_GrounderBipedIK, spineOffset) == 0x88, "RootMotion_FinalIK_GrounderBipedIK.spineOffset");
+static_assert(offsetof(RootMotion_FinalIK_GrounderBipedIK, lastWeight) == 0x94, "RootMotion_FinalIK_GrounderBipedIK.lastWeight");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_TagAttribute : ::pha::il2cpp::Il2CppObject {
-    int32_t startIndex;  // 0x10
-    int32_t length;  // 0x14
-    int32_t hashCode;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct TMPro_TagAttribute {
+    int32_t startIndex;  // 0x0
+    int32_t length;  // 0x4
+    int32_t hashCode;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TagAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TagAttribute) == 0x20, "sizeof(TMPro_TagAttribute)");
+static_assert(offsetof(TMPro_TagAttribute, startIndex) == 0x0, "TMPro_TagAttribute.startIndex");
+static_assert(offsetof(TMPro_TagAttribute, length) == 0x4, "TMPro_TagAttribute.length");
+static_assert(offsetof(TMPro_TagAttribute, hashCode) == 0x8, "TMPro_TagAttribute.hashCode");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_SmallRect {
     int16_t Left;  // 0x0
     int16_t Top;  // 0x2
     int16_t Right;  // 0x4
     int16_t Bottom;  // 0x6
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.SmallRect");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_SmallRect) == 0x8, "sizeof(System_SmallRect)");
+static_assert(offsetof(System_SmallRect, Left) == 0x0, "System_SmallRect.Left");
+static_assert(offsetof(System_SmallRect, Top) == 0x2, "System_SmallRect.Top");
+static_assert(offsetof(System_SmallRect, Right) == 0x4, "System_SmallRect.Right");
+static_assert(offsetof(System_SmallRect, Bottom) == 0x6, "System_SmallRect.Bottom");
 
 }  // namespace pha::game

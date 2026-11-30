@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-
-struct alignas(8) Doozy_Runtime_Mody_ModyEvent : ::pha::game::Doozy_Runtime_Mody_ModyEventBase {
-    ::pha::game::UnityEngine_Events_UnityEvent* Event;  // 0x20
+#pragma pack(push, 1)
+struct Doozy_Runtime_Mody_ModyEvent : ::pha::game::Doozy_Runtime_Mody_ModyEventBase {
+    Il2CppObject* Event;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Mody.ModyEvent");
+        return klass;
+    }
+    bool get_hasEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasCallbacks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Mody_ModyEvent) == 0x28, "sizeof(Doozy_Runtime_Mody_ModyEvent)");
+static_assert(offsetof(Doozy_Runtime_Mody_ModyEvent, Event) == 0x20, "Doozy_Runtime_Mody_ModyEvent.Event");
 
 }  // namespace pha::game

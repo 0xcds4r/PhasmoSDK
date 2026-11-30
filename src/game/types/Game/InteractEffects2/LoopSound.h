@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,27 +31,22 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Noise;
-struct PhotonObjectInteract;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct InteractEffects2_LoopSound : ::pha::game::InteractEffects2_InteractableAction {
     ::pha::game::Noise* loopNoise;  // 0x18
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* loopClips;  // 0x20
+    Il2CppObject* loopClips;  // 0x20
+    bool randomStartTime;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InteractEffects2.LoopSound");
         return klass;
     }
-    Il2CppObject* Execute(::pha::game::PhotonObjectInteract* a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
+    uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(InteractEffects2_LoopSound, loopNoise) == 0x18, "InteractEffects2_LoopSound.loopNoise");
 static_assert(offsetof(InteractEffects2_LoopSound, loopClips) == 0x20, "InteractEffects2_LoopSound.loopClips");
-static_assert(sizeof(InteractEffects2_LoopSound) == 0x28, "sizeof(InteractEffects2_LoopSound)");
+static_assert(offsetof(InteractEffects2_LoopSound, randomStartTime) == 0x28, "InteractEffects2_LoopSound.randomStartTime");
 
 }  // namespace pha::game

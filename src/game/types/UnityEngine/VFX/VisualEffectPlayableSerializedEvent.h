@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/VFX/EventAttributes.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,17 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
+#pragma pack(push, 1)
 struct UnityEngine_VFX_VisualEffectPlayableSerializedEvent {
-    ::pha::unity::Color editorColor;  // 0x0
+    Il2CppObject* editorColor;  // 0x0
+    uint8_t _pad_0x8[0x8];
     double time;  // 0x10
-    int32_t timeSpace;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* name;  // 0x20
-    ::pha::game::UnityEngine_VFX_EventAttributes eventAttributes;  // 0x28
+    Il2CppObject* timeSpace;  // 0x18
+    Il2CppObject* name;  // 0x20
+    Il2CppObject* eventAttributes;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VisualEffectPlayableSerializedEvent");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VisualEffectPlayableSerializedEvent) == 0x30, "sizeof(UnityEngine_VFX_VisualEffectPlayableSerializedEvent)");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectPlayableSerializedEvent, editorColor) == 0x0, "UnityEngine_VFX_VisualEffectPlayableSerializedEvent.editorColor");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectPlayableSerializedEvent, time) == 0x10, "UnityEngine_VFX_VisualEffectPlayableSerializedEvent.time");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectPlayableSerializedEvent, timeSpace) == 0x18, "UnityEngine_VFX_VisualEffectPlayableSerializedEvent.timeSpace");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectPlayableSerializedEvent, name) == 0x20, "UnityEngine_VFX_VisualEffectPlayableSerializedEvent.name");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectPlayableSerializedEvent, eventAttributes) == 0x28, "UnityEngine_VFX_VisualEffectPlayableSerializedEvent.eventAttributes");
 
 }  // namespace pha::game

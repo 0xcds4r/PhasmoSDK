@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_VRIKCalibrator : ::pha::il2cpp::Il2CppObject {
-};
+struct IKSolverVR_Leg;
+struct VRIKCalibrator_CalibrationData;
+struct VRIKCalibrator_Settings;
 
-static_assert(sizeof(RootMotion_FinalIK_VRIKCalibrator) == 0x10, "sizeof(RootMotion_FinalIK_VRIKCalibrator)");
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_VRIKCalibrator : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.VRIKCalibrator");
+        return klass;
+    }
+    static void CalibrateLeg(::pha::game::VRIKCalibrator_Settings* a0, Il2CppObject* a1, ::pha::game::IKSolverVR_Leg* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CalibrateLeg", {"VRIKCalibrator.Settings", "UnityEngine.Transform", "IKSolverVR.Leg", "UnityEngine.Transform", "UnityEngine.Vector3", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void CalibrateLeg(::pha::game::VRIKCalibrator_CalibrationData* a0, Il2CppObject* a1, ::pha::game::IKSolverVR_Leg* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CalibrateLeg", {"VRIKCalibrator.CalibrationData", "UnityEngine.Transform", "IKSolverVR.Leg", "UnityEngine.Transform", "UnityEngine.Vector3", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static ::pha::game::VRIKCalibrator_CalibrationData* Calibrate(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, float a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Calibrate", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::VRIKCalibrator_CalibrationData*>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void CalibrateHead(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalibrateHead", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void CalibrateBody(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalibrateBody", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void CalibrateHands(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalibrateHands", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void CalibrateHand(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalibrateHand", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* GuessWristToPalmAxis(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GuessWristToPalmAxis", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GuessPalmToThumbAxis(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GuessPalmToThumbAxis", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

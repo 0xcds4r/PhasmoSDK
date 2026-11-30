@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,107 +28,824 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__int_;
-struct System_Collections_Generic_List_VolumetricFogSubVolume_;
-struct System_Collections_Generic_List_string_;
-struct UnityEngine_Material;
-struct UnityEngine_Mesh;
-struct UnityEngine_MeshFilter;
-struct UnityEngine_MeshRenderer;
-struct UnityEngine_RenderTexture;
-struct UnityEngine_Rendering_Universal_UniversalRendererData;
-struct UnityEngine_Shader;
-struct UnityEngine_Texture2D;
-struct UnityEngine_Texture3D;
-struct VolumetricFogAndMist2_VolumetricFogProfile;
-struct VolumetricFogAndMist2_VolumetricFog_FogOfWarTransition;
+struct VolumetricFog_FogRenderTarget;
 
-struct alignas(8) VolumetricFogAndMist2_VolumetricFog : ::pha::unity::MonoBehaviour {
-    ::pha::game::VolumetricFogAndMist2_VolumetricFogProfile* profile;  // 0x20
-    bool enableNativeLights;  // 0x28
-    bool enablePointLights;  // 0x29
-    bool enableSpotLights;  // 0x2a
-    bool enableVoids;  // 0x2b
-    bool enableFade;  // 0x2c
-    uint8_t _pad_0x2d[0x3];
-    float fadeDistance;  // 0x30
-    bool fadeOut;  // 0x34
-    uint8_t _pad_0x35[0x3];
-    ::pha::unity::Transform* fadeController;  // 0x38
-    bool enableSubVolumes;  // 0x40
-    uint8_t _pad_0x41[0x7];
-    ::pha::game::System_Collections_Generic_List_VolumetricFogSubVolume_* subVolumes;  // 0x48
-    bool showBoundary;  // 0x50
-    uint8_t _pad_0x51[0x7];
-    ::pha::game::UnityEngine_MeshRenderer* meshRenderer;  // 0x58
-    ::pha::game::UnityEngine_MeshFilter* mf;  // 0x60
-    ::pha::game::UnityEngine_Material* fogMat;  // 0x68
-    ::pha::game::UnityEngine_Material* noiseMat;  // 0x70
-    ::pha::game::UnityEngine_Material* turbulenceMat;  // 0x78
-    ::pha::game::UnityEngine_Shader* fogShader;  // 0x80
-    ::pha::game::UnityEngine_RenderTexture* rtNoise;  // 0x88
-    ::pha::game::UnityEngine_RenderTexture* rtTurbulence;  // 0x90
-    float turbAcum;  // 0x98
-    ::pha::unity::Vector3 windAcum;  // 0x9c
-    ::pha::unity::Vector3 detailNoiseWindAcum;  // 0xa8
-    ::pha::unity::Vector3 sunDir;  // 0xb4
-    float dayLight;  // 0xc0
-    float moonLight;  // 0xc4
-    ::pha::game::System_Collections_Generic_List_string_* shaderKeywords;  // 0xc8
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* keywordsArray;  // 0xd0
-    ::pha::game::UnityEngine_Texture3D* detailTex;  // 0xd8
-    ::pha::game::UnityEngine_Texture3D* refDetailTex;  // 0xe0
-    ::pha::game::UnityEngine_Mesh* debugMesh;  // 0xe8
-    ::pha::game::UnityEngine_Material* fogDebugMat;  // 0xf0
-    ::pha::game::VolumetricFogAndMist2_VolumetricFogProfile* activeProfile;  // 0xf8
-    ::pha::game::VolumetricFogAndMist2_VolumetricFogProfile* lerpProfile;  // 0x100
-    ::pha::unity::Vector3 lastControllerPosition;  // 0x108
-    float alphaMultiplier;  // 0x114
-    ::pha::game::UnityEngine_Material* distantFogMat;  // 0x118
-    bool profileIsInstanced;  // 0x120
-    bool requireUpdateMaterial;  // 0x121
-    uint8_t _pad_0x122[0x2];
-    int32_t currentAppliedColorSpace;  // 0x124
-    ::pha::unity::Color ambientMultiplied;  // 0x128
-    bool enableFogOfWar;  // 0x138
-    uint8_t _pad_0x139[0x3];
-    ::pha::unity::Vector3 fogOfWarCenter;  // 0x13c
-    bool fogOfWarIsLocal;  // 0x148
-    uint8_t _pad_0x149[0x3];
-    ::pha::unity::Vector3 fogOfWarSize;  // 0x14c
-    int32_t fogOfWarTextureSize;  // 0x158
-    float fogOfWarRestoreDelay;  // 0x15c
-    float fogOfWarRestoreDuration;  // 0x160
-    float fogOfWarSmoothness;  // 0x164
-    bool fogOfWarBlur;  // 0x168
-    bool canDestroyFOWTexture;  // 0x169
-    bool maskEditorEnabled;  // 0x16a
-    uint8_t _pad_0x16b[0x1];
-    int32_t maskBrushMode;  // 0x16c
-    ::pha::unity::Color maskBrushColor;  // 0x170
-    int32_t maskBrushWidth;  // 0x180
-    float maskBrushFuzziness;  // 0x184
-    float maskBrushOpacity;  // 0x188
-    uint8_t _pad_0x18c[0x4];
-    ::pha::game::UnityEngine_Texture2D* _fogOfWarTexture;  // 0x190
-    Il2CppArray<::pha::unity::Color32*>* fogOfWarColorBuffer;  // 0x198
-    Il2CppArray<::pha::game::VolumetricFogAndMist2_VolumetricFog_FogOfWarTransition*>* fowTransitionList;  // 0x1a0
-    int32_t lastTransitionPos;  // 0x1a8
-    uint8_t _pad_0x1ac[0x4];
-    ::pha::game::System_Collections_Generic_Dictionary_int__int_* fowTransitionIndices;  // 0x1b0
-    bool requiresTextureUpload;  // 0x1b8
+#pragma pack(push, 1)
+struct VolumetricFogAndMist2_VolumetricFog : ::pha::unity::MonoBehaviour {
+    bool enableFogOfWar;  // 0x20
+    uint8_t _pad_0x21[0x3];
+    Il2CppObject* fogOfWarCenter;  // 0x24
+    uint8_t _pad_0x2c[0x4];
+    bool fogOfWarIsLocal;  // 0x30
+    uint8_t _pad_0x31[0x3];
+    Il2CppObject* fogOfWarSize;  // 0x34
+    uint8_t _pad_0x3c[0x4];
+    bool fogOfWarShowCoverage;  // 0x40
+    uint8_t _pad_0x41[0x3];
+    int32_t fogOfWarTextureWidth;  // 0x44
+    int32_t fogOfWarTextureHeight;  // 0x48
+    float fogOfWarRestoreDelay;  // 0x4c
+    float fogOfWarRestoreDuration;  // 0x50
+    float fogOfWarSmoothness;  // 0x54
+    bool fogOfWarBlur;  // 0x58
+    bool canDestroyFOWTexture;  // 0x59
+    bool maskEditorEnabled;  // 0x5a
+    uint8_t _pad_0x5b[0x1];
+    Il2CppObject* maskBrushMode;  // 0x5c
+    Il2CppObject* maskBrushColor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x60, sizeof(value)); return value; }
+    uint8_t _pad_0x64[0xc];
+    int32_t maskBrushWidth;  // 0x70
+    float maskBrushFuzziness;  // 0x74
+    float maskBrushOpacity;  // 0x78
+    uint8_t _pad_0x7c[0x4];
+    Il2CppObject* _fogOfWarTexture;  // 0x80
+    Il2CppObject* fogOfWarColorBuffer;  // 0x88
+    Il2CppObject* fowEngine;  // 0x90
+    Il2CppObject* fowBlurMat;  // 0x98
+    Il2CppObject* fowBlur1;  // 0xa0
+    Il2CppObject* fowBlur2;  // 0xa8
+    bool fogOfWarInitialized;  // 0xb0
+    uint8_t _pad_0xb1[0x7];
+    Il2CppObject* rt;  // 0xb8
+    Il2CppObject* surfaceCam;  // 0xc0
+    Il2CppObject* camMatrix;  // 0xc8
+    uint8_t _pad_0xd0[0x38];
+    Il2CppObject* lastCamPos;  // 0x108
+    uint8_t _pad_0x110[0x4];
+    Il2CppObject* lastTerrainLayerMask;  // 0x114
+    Il2CppObject* depthRendererData() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x118, sizeof(value)); return value; }
+    uint8_t _pad_0x11c[0x4];
+    Il2CppObject* profile;  // 0x120
+    Il2CppObject* OnUpdateMaterialProperties;  // 0x128
+    bool enableNativeLights;  // 0x130
+    uint8_t _pad_0x131[0x3];
+    float nativeLightsMultiplier;  // 0x134
+    float nativeLightFallOff;  // 0x138
+    bool enablePointLights;  // 0x13c
+    bool enableAPV;  // 0x13d
+    uint8_t _pad_0x13e[0x2];
+    float apvIntensityMultiplier;  // 0x140
+    float apvMaxIntensity;  // 0x144
+    bool enableVoids;  // 0x148
+    bool enableFollow;  // 0x149
+    uint8_t _pad_0x14a[0x6];
+    Il2CppObject* followTarget;  // 0x150
+    Il2CppObject* followMode;  // 0x158
+    bool followIncludeDistantFog() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x15c, sizeof(value)); return value; }
+    Il2CppObject* followOffset;  // 0x160
+    uint8_t _pad_0x168[0x4];
+    bool enableFade;  // 0x16c
+    bool fadeIncludeDistantFog;  // 0x16d
+    uint8_t _pad_0x16e[0x2];
+    float fadeDistance;  // 0x170
+    bool fadeOut;  // 0x174
+    uint8_t _pad_0x175[0x3];
+    Il2CppObject* fadeController;  // 0x178
+    bool enableSubVolumes;  // 0x180
+    uint8_t _pad_0x181[0x7];
+    Il2CppObject* subVolumes;  // 0x188
+    bool enableUpdateModeOptions;  // 0x190
+    uint8_t _pad_0x191[0x3];
+    Il2CppObject* updateMode;  // 0x194
+    Il2CppObject* updateModeCamera() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x198, sizeof(value)); return value; }
+    uint8_t _pad_0x19c[0x4];
+    Il2CppObject* updateModeBounds;  // 0x1a0
+    uint8_t _pad_0x1a8[0x10];
+    bool showBoundary;  // 0x1b8
     uint8_t _pad_0x1b9[0x7];
-    ::pha::game::UnityEngine_Material* fowBlur;  // 0x1c0
-    ::pha::game::UnityEngine_RenderTexture* fowBlur1;  // 0x1c8
-    ::pha::game::UnityEngine_RenderTexture* fowBlur2;  // 0x1d0
-    ::pha::game::UnityEngine_RenderTexture* rt;  // 0x1d8
-    ::pha::unity::Camera* surfaceCam;  // 0x1e0
-    ::pha::unity::Matrix4x4 camMatrix;  // 0x1e8
-    ::pha::unity::Vector3 lastCamPos;  // 0x228
-    uint8_t _pad_0x234[0x4];
-    ::pha::game::UnityEngine_Rendering_Universal_UniversalRendererData* depthRendererData;  // 0x238
+    Il2CppObject* meshRenderer;  // 0x1c0
+    Il2CppObject* mf;  // 0x1c8
+    Il2CppObject* fogMat;  // 0x1d0
+    Il2CppObject* noiseMat;  // 0x1d8
+    Il2CppObject* turbulenceMat;  // 0x1e0
+    Il2CppObject* fogShader;  // 0x1e8
+    Il2CppObject* rtNoise;  // 0x1f0
+    Il2CppObject* rtTurbulence;  // 0x1f8
+    Il2CppObject* noiseDetailColor;  // 0x200
+    uint8_t _pad_0x208[0x8];
+    bool noiseDetailColorValid;  // 0x210
+    uint8_t _pad_0x211[0x3];
+    float turbAcum;  // 0x214
+    Il2CppObject* windAcum;  // 0x218
+    uint8_t _pad_0x220[0x8];
+    Il2CppObject* detailNoiseWindAcum;  // 0x228
+    uint8_t _pad_0x230[0x8];
+    Il2CppObject* distantFogNoiseWindAcum;  // 0x238
+    uint8_t _pad_0x240[0x8];
+    Il2CppObject* sunDir;  // 0x248
+    uint8_t _pad_0x250[0x4];
+    float dayLight;  // 0x254
+    float moonLight;  // 0x258
+    uint8_t _pad_0x25c[0x4];
+    Il2CppObject* detailTex;  // 0x260
+    Il2CppObject* refDetailTex;  // 0x268
+    Il2CppObject* debugMesh;  // 0x270
+    Il2CppObject* fogDebugMat;  // 0x278
+    Il2CppObject* activeProfile;  // 0x280
+    Il2CppObject* lerpProfile;  // 0x288
+    Il2CppObject* lastControllerPosition;  // 0x290
+    uint8_t _pad_0x298[0x4];
+    float alphaMultiplier;  // 0x29c
+    Il2CppObject* distantFogMat;  // 0x2a0
+    bool profileIsInstanced;  // 0x2a8
+    bool requireUpdateMaterial;  // 0x2a9
+    uint8_t _pad_0x2aa[0x2];
+    Il2CppObject* currentAppliedColorSpace;  // 0x2ac
+    Il2CppObject* ambientMultiplied() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2b0, sizeof(value)); return value; }
+    uint8_t _pad_0x2b4[0xc];
+    float lastVolumeHeight;  // 0x2c0
+    Il2CppObject* cachedBounds;  // 0x2c4
+    uint8_t _pad_0x2cc[0x10];
+    bool forceTerrainCaptureUpdate;  // 0x2dc
+    uint8_t _pad_0x2dd[0x3];
+    uint32_t renderingLayerMaskCopy;  // 0x2e0
+    Il2CppObject* cameraFrustumBounds;  // 0x2e4
+    uint8_t _pad_0x2ec[0x10];
+    Il2CppObject* cameraFrustumLastPosition;  // 0x2fc
+    uint8_t _pad_0x304[0x4];
+    Il2CppObject* cameraFrustumLastRotation;  // 0x308
+    uint8_t _pad_0x310[0x8];
+    Il2CppObject* fogMats;  // 0x318
+    Il2CppObject* transparentObjects;  // 0x320
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VolumetricFogAndMist2.VolumetricFog");
+        return klass;
+    }
+    Il2CppObject* get_anchoredFogOfWarCenter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchoredFogOfWarCenter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_fogOfWarTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fogOfWarTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fogOfWarTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fogOfWarTexture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FogOfWarInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FogOfWarInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnsureFogOfWarInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureFogOfWarInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FogOfWarDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FogOfWarDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReloadFogOfWarTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReloadFogOfWarTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnsureTextureIsReadable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureTextureIsReadable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FogOfWarUpdateTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FogOfWarUpdateTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetScaledSize(int32_t a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScaledSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void UpdateFogOfWarMaterialBoundsProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFogOfWarMaterialBoundsProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateFogOfWarMaterialBoundsProperties(::pha::game::VolumetricFog_FogRenderTarget* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFogOfWarMaterialBoundsProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateFogOfWar(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFogOfWar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UploadFogOfWarTextureEditsToGPU() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UploadFogOfWarTextureEditsToGPU", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetFowBlurTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFowBlurTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateFoWBlurRTs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFoWBlurRTs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool RunsSynchronously(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunsSynchronously", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SetFogOfWarAlpha(Il2CppObject* a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetFogOfWarAlpha", {"UnityEngine.Vector3", "System.Single", "System.Single", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetFogOfWarAlpha(Il2CppObject* a0, float a1, float a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFogOfWarAlpha", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void SetFogOfWarAlpha(Il2CppObject* a0, float a1, float a2, bool a3, float a4, float a5, float a6, float a7, float a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFogOfWarAlpha", 10);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    void SetFogOfWarAlpha(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFogOfWarAlpha", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetFogOfWarAlpha(Il2CppObject* a0, float a1, bool a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetFogOfWarAlpha", {"UnityEngine.Bounds", "System.Single", "System.Boolean", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetFogOfWarAlpha(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetFogOfWarAlpha", {"UnityEngine.Collider", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetFogOfWarAlpha(Il2CppObject* a0, float a1, bool a2, float a3, float a4, float a5, float a6, float a7) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetFogOfWarAlpha", {"UnityEngine.Collider", "System.Single", "System.Boolean", "System.Single", "System.Single", "System.Single", "System.Single", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void ResetFogOfWarAlpha(Il2CppObject* a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ResetFogOfWarAlpha", {"UnityEngine.Vector3", "System.Single", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ResetFogOfWarAlpha(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ResetFogOfWarAlpha", {"UnityEngine.Bounds", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ResetFogOfWarAlpha(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ResetFogOfWarAlpha", {"UnityEngine.Vector3", "UnityEngine.Vector3", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ResetFogOfWarAlpha(Il2CppObject* a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetFogOfWarAlpha", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void ResetFogOfWar(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetFogOfWar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_fogOfWarTextureData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fogOfWarTextureData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_fogOfWarTextureData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fogOfWarTextureData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetFogOfWarAlpha(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFogOfWarAlpha", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void DisposeSurfaceCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeSurfaceCapture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckSurfaceCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSurfaceCapture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SurfaceCaptureSupportCheck() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SurfaceCaptureSupportCheck", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckAndAssignDepthRenderer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckAndAssignDepthRenderer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PerformHeightmapCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformHeightmapCapture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupCameraCaptureMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupCameraCaptureMatrix", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SurfaceCaptureUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SurfaceCaptureUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ComputeSufaceTransform(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeSufaceTransform", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void add_OnUpdateMaterialProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnUpdateMaterialProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnUpdateMaterialProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnUpdateMaterialProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_settings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_settings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_material() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_material", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetBounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBounds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_DistantFogUsesTransparencySupport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DistantFogUsesTransparencySupport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_ShouldRenderDistantFogOverTransparents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShouldRenderDistantFogOverTransparents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RenderDistantFog(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderDistantFog", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ShouldRenderDistantFogInEditMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldRenderDistantFogInEditMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool CanUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CalculateFrustumBounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateFrustumBounds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CalculateFrustumVertices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateFrustumVertices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateNoise() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateNoise", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMaterialProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMaterialProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMaterialProperties(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMaterialProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateMaterialPropertiesNow(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMaterialPropertiesNow", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ComputeActiveProfile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeActiveProfile", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float ComputeVolumeFade(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeVolumeFade", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    void ApplyProfileSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyProfileSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetFogMaterialProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetFogMaterialProperties", {"UnityEngine.Material"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetFogMaterialProperties(::pha::game::VolumetricFog_FogRenderTarget* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetFogMaterialProperties", {"VolumetricFog.FogRenderTarget"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateDistantFogPropertiesNow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDistantFogPropertiesNow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetDistantFogFadeAlpha() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDistantFogFadeAlpha", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    static void FindAlphaClippingObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindAlphaClippingObjects", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void AddAlphaClippingObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAlphaClippingObject", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RemoveAlphaClippingObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAlphaClippingObject", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void CleanupFogMats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupFogMats", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterFogMat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterFogMat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterFogMat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterFogMat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterTransparentObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterTransparentObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterTransparentObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterTransparentObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool UsesFogMat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UsesFogMat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void GetFogMaterialKeywords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFogMaterialKeywords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VolumetricFogAndMist2_VolumetricFog) == 0x240, "sizeof(VolumetricFogAndMist2_VolumetricFog)");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, enableFogOfWar) == 0x20, "VolumetricFogAndMist2_VolumetricFog.enableFogOfWar");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogOfWarCenter) == 0x24, "VolumetricFogAndMist2_VolumetricFog.fogOfWarCenter");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogOfWarIsLocal) == 0x30, "VolumetricFogAndMist2_VolumetricFog.fogOfWarIsLocal");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogOfWarSize) == 0x34, "VolumetricFogAndMist2_VolumetricFog.fogOfWarSize");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogOfWarShowCoverage) == 0x40, "VolumetricFogAndMist2_VolumetricFog.fogOfWarShowCoverage");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogOfWarTextureWidth) == 0x44, "VolumetricFogAndMist2_VolumetricFog.fogOfWarTextureWidth");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogOfWarTextureHeight) == 0x48, "VolumetricFogAndMist2_VolumetricFog.fogOfWarTextureHeight");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogOfWarRestoreDelay) == 0x4c, "VolumetricFogAndMist2_VolumetricFog.fogOfWarRestoreDelay");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogOfWarRestoreDuration) == 0x50, "VolumetricFogAndMist2_VolumetricFog.fogOfWarRestoreDuration");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogOfWarSmoothness) == 0x54, "VolumetricFogAndMist2_VolumetricFog.fogOfWarSmoothness");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogOfWarBlur) == 0x58, "VolumetricFogAndMist2_VolumetricFog.fogOfWarBlur");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, canDestroyFOWTexture) == 0x59, "VolumetricFogAndMist2_VolumetricFog.canDestroyFOWTexture");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, maskEditorEnabled) == 0x5a, "VolumetricFogAndMist2_VolumetricFog.maskEditorEnabled");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, maskBrushMode) == 0x5c, "VolumetricFogAndMist2_VolumetricFog.maskBrushMode");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, maskBrushWidth) == 0x70, "VolumetricFogAndMist2_VolumetricFog.maskBrushWidth");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, maskBrushFuzziness) == 0x74, "VolumetricFogAndMist2_VolumetricFog.maskBrushFuzziness");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, maskBrushOpacity) == 0x78, "VolumetricFogAndMist2_VolumetricFog.maskBrushOpacity");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, _fogOfWarTexture) == 0x80, "VolumetricFogAndMist2_VolumetricFog._fogOfWarTexture");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogOfWarColorBuffer) == 0x88, "VolumetricFogAndMist2_VolumetricFog.fogOfWarColorBuffer");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fowEngine) == 0x90, "VolumetricFogAndMist2_VolumetricFog.fowEngine");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fowBlurMat) == 0x98, "VolumetricFogAndMist2_VolumetricFog.fowBlurMat");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fowBlur1) == 0xa0, "VolumetricFogAndMist2_VolumetricFog.fowBlur1");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fowBlur2) == 0xa8, "VolumetricFogAndMist2_VolumetricFog.fowBlur2");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogOfWarInitialized) == 0xb0, "VolumetricFogAndMist2_VolumetricFog.fogOfWarInitialized");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, rt) == 0xb8, "VolumetricFogAndMist2_VolumetricFog.rt");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, surfaceCam) == 0xc0, "VolumetricFogAndMist2_VolumetricFog.surfaceCam");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, camMatrix) == 0xc8, "VolumetricFogAndMist2_VolumetricFog.camMatrix");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, lastCamPos) == 0x108, "VolumetricFogAndMist2_VolumetricFog.lastCamPos");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, lastTerrainLayerMask) == 0x114, "VolumetricFogAndMist2_VolumetricFog.lastTerrainLayerMask");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, profile) == 0x120, "VolumetricFogAndMist2_VolumetricFog.profile");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, OnUpdateMaterialProperties) == 0x128, "VolumetricFogAndMist2_VolumetricFog.OnUpdateMaterialProperties");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, enableNativeLights) == 0x130, "VolumetricFogAndMist2_VolumetricFog.enableNativeLights");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, nativeLightsMultiplier) == 0x134, "VolumetricFogAndMist2_VolumetricFog.nativeLightsMultiplier");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, nativeLightFallOff) == 0x138, "VolumetricFogAndMist2_VolumetricFog.nativeLightFallOff");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, enablePointLights) == 0x13c, "VolumetricFogAndMist2_VolumetricFog.enablePointLights");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, enableAPV) == 0x13d, "VolumetricFogAndMist2_VolumetricFog.enableAPV");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, apvIntensityMultiplier) == 0x140, "VolumetricFogAndMist2_VolumetricFog.apvIntensityMultiplier");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, apvMaxIntensity) == 0x144, "VolumetricFogAndMist2_VolumetricFog.apvMaxIntensity");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, enableVoids) == 0x148, "VolumetricFogAndMist2_VolumetricFog.enableVoids");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, enableFollow) == 0x149, "VolumetricFogAndMist2_VolumetricFog.enableFollow");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, followTarget) == 0x150, "VolumetricFogAndMist2_VolumetricFog.followTarget");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, followMode) == 0x158, "VolumetricFogAndMist2_VolumetricFog.followMode");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, followOffset) == 0x160, "VolumetricFogAndMist2_VolumetricFog.followOffset");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, enableFade) == 0x16c, "VolumetricFogAndMist2_VolumetricFog.enableFade");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fadeIncludeDistantFog) == 0x16d, "VolumetricFogAndMist2_VolumetricFog.fadeIncludeDistantFog");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fadeDistance) == 0x170, "VolumetricFogAndMist2_VolumetricFog.fadeDistance");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fadeOut) == 0x174, "VolumetricFogAndMist2_VolumetricFog.fadeOut");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fadeController) == 0x178, "VolumetricFogAndMist2_VolumetricFog.fadeController");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, enableSubVolumes) == 0x180, "VolumetricFogAndMist2_VolumetricFog.enableSubVolumes");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, subVolumes) == 0x188, "VolumetricFogAndMist2_VolumetricFog.subVolumes");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, enableUpdateModeOptions) == 0x190, "VolumetricFogAndMist2_VolumetricFog.enableUpdateModeOptions");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, updateMode) == 0x194, "VolumetricFogAndMist2_VolumetricFog.updateMode");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, updateModeBounds) == 0x1a0, "VolumetricFogAndMist2_VolumetricFog.updateModeBounds");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, showBoundary) == 0x1b8, "VolumetricFogAndMist2_VolumetricFog.showBoundary");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, meshRenderer) == 0x1c0, "VolumetricFogAndMist2_VolumetricFog.meshRenderer");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, mf) == 0x1c8, "VolumetricFogAndMist2_VolumetricFog.mf");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogMat) == 0x1d0, "VolumetricFogAndMist2_VolumetricFog.fogMat");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, noiseMat) == 0x1d8, "VolumetricFogAndMist2_VolumetricFog.noiseMat");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, turbulenceMat) == 0x1e0, "VolumetricFogAndMist2_VolumetricFog.turbulenceMat");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogShader) == 0x1e8, "VolumetricFogAndMist2_VolumetricFog.fogShader");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, rtNoise) == 0x1f0, "VolumetricFogAndMist2_VolumetricFog.rtNoise");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, rtTurbulence) == 0x1f8, "VolumetricFogAndMist2_VolumetricFog.rtTurbulence");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, noiseDetailColor) == 0x200, "VolumetricFogAndMist2_VolumetricFog.noiseDetailColor");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, noiseDetailColorValid) == 0x210, "VolumetricFogAndMist2_VolumetricFog.noiseDetailColorValid");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, turbAcum) == 0x214, "VolumetricFogAndMist2_VolumetricFog.turbAcum");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, windAcum) == 0x218, "VolumetricFogAndMist2_VolumetricFog.windAcum");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, detailNoiseWindAcum) == 0x228, "VolumetricFogAndMist2_VolumetricFog.detailNoiseWindAcum");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, distantFogNoiseWindAcum) == 0x238, "VolumetricFogAndMist2_VolumetricFog.distantFogNoiseWindAcum");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, sunDir) == 0x248, "VolumetricFogAndMist2_VolumetricFog.sunDir");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, dayLight) == 0x254, "VolumetricFogAndMist2_VolumetricFog.dayLight");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, moonLight) == 0x258, "VolumetricFogAndMist2_VolumetricFog.moonLight");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, detailTex) == 0x260, "VolumetricFogAndMist2_VolumetricFog.detailTex");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, refDetailTex) == 0x268, "VolumetricFogAndMist2_VolumetricFog.refDetailTex");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, debugMesh) == 0x270, "VolumetricFogAndMist2_VolumetricFog.debugMesh");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogDebugMat) == 0x278, "VolumetricFogAndMist2_VolumetricFog.fogDebugMat");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, activeProfile) == 0x280, "VolumetricFogAndMist2_VolumetricFog.activeProfile");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, lerpProfile) == 0x288, "VolumetricFogAndMist2_VolumetricFog.lerpProfile");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, lastControllerPosition) == 0x290, "VolumetricFogAndMist2_VolumetricFog.lastControllerPosition");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, alphaMultiplier) == 0x29c, "VolumetricFogAndMist2_VolumetricFog.alphaMultiplier");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, distantFogMat) == 0x2a0, "VolumetricFogAndMist2_VolumetricFog.distantFogMat");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, profileIsInstanced) == 0x2a8, "VolumetricFogAndMist2_VolumetricFog.profileIsInstanced");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, requireUpdateMaterial) == 0x2a9, "VolumetricFogAndMist2_VolumetricFog.requireUpdateMaterial");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, currentAppliedColorSpace) == 0x2ac, "VolumetricFogAndMist2_VolumetricFog.currentAppliedColorSpace");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, lastVolumeHeight) == 0x2c0, "VolumetricFogAndMist2_VolumetricFog.lastVolumeHeight");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, cachedBounds) == 0x2c4, "VolumetricFogAndMist2_VolumetricFog.cachedBounds");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, forceTerrainCaptureUpdate) == 0x2dc, "VolumetricFogAndMist2_VolumetricFog.forceTerrainCaptureUpdate");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, renderingLayerMaskCopy) == 0x2e0, "VolumetricFogAndMist2_VolumetricFog.renderingLayerMaskCopy");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, cameraFrustumBounds) == 0x2e4, "VolumetricFogAndMist2_VolumetricFog.cameraFrustumBounds");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, cameraFrustumLastPosition) == 0x2fc, "VolumetricFogAndMist2_VolumetricFog.cameraFrustumLastPosition");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, cameraFrustumLastRotation) == 0x308, "VolumetricFogAndMist2_VolumetricFog.cameraFrustumLastRotation");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, fogMats) == 0x318, "VolumetricFogAndMist2_VolumetricFog.fogMats");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFog, transparentObjects) == 0x320, "VolumetricFogAndMist2_VolumetricFog.transparentObjects");
 
 }  // namespace pha::game

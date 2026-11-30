@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_int_;
-struct Unity_Services_Core_Internal_CoreRegistry;
-
-struct alignas(8) Unity_Services_Core_Internal_CoreRegistryInitializer : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Core_Internal_CoreRegistry* m_Registry;  // 0x10
-    ::pha::game::System_Collections_Generic_List_int_* m_SortedPackageTypeHashes;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Core_Internal_CoreRegistryInitializer : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Registry;  // 0x10
+    Il2CppObject* m_SortedPackageTypeHashes;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Internal.CoreRegistryInitializer");
+        return klass;
+    }
+    Il2CppObject* InitializeRegistryAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeRegistryAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Internal_CoreRegistryInitializer) == 0x20, "sizeof(Unity_Services_Core_Internal_CoreRegistryInitializer)");
+static_assert(offsetof(Unity_Services_Core_Internal_CoreRegistryInitializer, m_Registry) == 0x10, "Unity_Services_Core_Internal_CoreRegistryInitializer.m_Registry");
+static_assert(offsetof(Unity_Services_Core_Internal_CoreRegistryInitializer, m_SortedPackageTypeHashes) == 0x18, "Unity_Services_Core_Internal_CoreRegistryInitializer.m_SortedPackageTypeHashes");
 
 }  // namespace pha::game

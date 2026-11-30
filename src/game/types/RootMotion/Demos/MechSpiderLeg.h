@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_MechSpider;
-struct RootMotion_FinalIK_IK;
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_ParticleSystem;
-
-struct alignas(8) RootMotion_Demos_MechSpiderLeg : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_Demos_MechSpider* mechSpider;  // 0x20
-    ::pha::game::RootMotion_Demos_MechSpiderLeg* unSync;  // 0x28
-    ::pha::unity::Vector3 offset;  // 0x30
+#pragma pack(push, 1)
+struct RootMotion_Demos_MechSpiderLeg : ::pha::unity::MonoBehaviour {
+    Il2CppObject* mechSpider;  // 0x20
+    Il2CppObject* unSync;  // 0x28
+    Il2CppObject* offset;  // 0x30
+    uint8_t _pad_0x38[0x4];
     float minDelay;  // 0x3c
     float maxOffset;  // 0x40
     float stepSpeed;  // 0x44
@@ -43,21 +41,123 @@ struct alignas(8) RootMotion_Demos_MechSpiderLeg : ::pha::unity::MonoBehaviour {
     float velocityPrediction;  // 0x4c
     float raycastFocus;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::UnityEngine_AnimationCurve* yOffset;  // 0x58
-    ::pha::unity::Transform* foot;  // 0x60
-    ::pha::unity::Vector3 footUpAxis;  // 0x68
+    Il2CppObject* yOffset;  // 0x58
+    Il2CppObject* foot;  // 0x60
+    Il2CppObject* footUpAxis;  // 0x68
+    uint8_t _pad_0x70[0x4];
     float footRotationSpeed;  // 0x74
-    ::pha::game::UnityEngine_ParticleSystem* sand;  // 0x78
-    ::pha::game::RootMotion_FinalIK_IK* ik;  // 0x80
+    Il2CppObject* sand;  // 0x78
+    Il2CppObject* ik;  // 0x80
     float stepProgress;  // 0x88
     float lastStepTime;  // 0x8c
-    ::pha::unity::Vector3 defaultPosition;  // 0x90
-    ::pha::unity::RaycastHit hit;  // 0x9c
-    ::pha::unity::Quaternion lastFootLocalRotation;  // 0xc8
-    ::pha::unity::Vector3 smoothHitNormal;  // 0xd8
-    ::pha::unity::Vector3 lastStepPosition;  // 0xe4
+    Il2CppObject* defaultPosition;  // 0x90
+    uint8_t _pad_0x98[0x4];
+    Il2CppObject* hit;  // 0x9c
+    uint8_t _pad_0xa4[0x24];
+    Il2CppObject* lastFootLocalRotation;  // 0xc8
+    uint8_t _pad_0xd0[0x8];
+    Il2CppObject* smoothHitNormal;  // 0xd8
+    uint8_t _pad_0xe0[0x4];
+    Il2CppObject* lastStepPosition;  // 0xe4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.MechSpiderLeg");
+        return klass;
+    }
+    bool get_isStepping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isStepping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AfterIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AfterIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetStepTarget(bool a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStepTarget", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void UpdatePosition(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Step(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Step", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    uint8_t _tail_0xec[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_MechSpiderLeg) == 0xf0, "sizeof(RootMotion_Demos_MechSpiderLeg)");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, mechSpider) == 0x20, "RootMotion_Demos_MechSpiderLeg.mechSpider");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, unSync) == 0x28, "RootMotion_Demos_MechSpiderLeg.unSync");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, offset) == 0x30, "RootMotion_Demos_MechSpiderLeg.offset");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, minDelay) == 0x3c, "RootMotion_Demos_MechSpiderLeg.minDelay");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, maxOffset) == 0x40, "RootMotion_Demos_MechSpiderLeg.maxOffset");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, stepSpeed) == 0x44, "RootMotion_Demos_MechSpiderLeg.stepSpeed");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, footHeight) == 0x48, "RootMotion_Demos_MechSpiderLeg.footHeight");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, velocityPrediction) == 0x4c, "RootMotion_Demos_MechSpiderLeg.velocityPrediction");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, raycastFocus) == 0x50, "RootMotion_Demos_MechSpiderLeg.raycastFocus");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, yOffset) == 0x58, "RootMotion_Demos_MechSpiderLeg.yOffset");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, foot) == 0x60, "RootMotion_Demos_MechSpiderLeg.foot");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, footUpAxis) == 0x68, "RootMotion_Demos_MechSpiderLeg.footUpAxis");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, footRotationSpeed) == 0x74, "RootMotion_Demos_MechSpiderLeg.footRotationSpeed");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, sand) == 0x78, "RootMotion_Demos_MechSpiderLeg.sand");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, ik) == 0x80, "RootMotion_Demos_MechSpiderLeg.ik");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, stepProgress) == 0x88, "RootMotion_Demos_MechSpiderLeg.stepProgress");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, lastStepTime) == 0x8c, "RootMotion_Demos_MechSpiderLeg.lastStepTime");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, defaultPosition) == 0x90, "RootMotion_Demos_MechSpiderLeg.defaultPosition");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, hit) == 0x9c, "RootMotion_Demos_MechSpiderLeg.hit");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, lastFootLocalRotation) == 0xc8, "RootMotion_Demos_MechSpiderLeg.lastFootLocalRotation");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, smoothHitNormal) == 0xd8, "RootMotion_Demos_MechSpiderLeg.smoothHitNormal");
+static_assert(offsetof(RootMotion_Demos_MechSpiderLeg, lastStepPosition) == 0xe4, "RootMotion_Demos_MechSpiderLeg.lastStepPosition");
 
 }  // namespace pha::game

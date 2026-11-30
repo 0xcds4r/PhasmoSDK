@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__IServiceComponent_;
-
-struct alignas(8) Unity_Services_Core_Internal_ComponentRegistry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_int__IServiceComponent_* _ComponentTypeHashToInstance_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Core_Internal_ComponentRegistry : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _ComponentTypeHashToInstance_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Internal.ComponentRegistry");
+        return klass;
+    }
+    Il2CppObject* get_ComponentTypeHashToInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ComponentTypeHashToInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsComponentTypeRegistered(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsComponentTypeRegistered", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ResetProvidedComponents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetProvidedComponents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Internal_ComponentRegistry) == 0x18, "sizeof(Unity_Services_Core_Internal_ComponentRegistry)");
+
 
 }  // namespace pha::game

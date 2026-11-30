@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/DualShock/LowLevel/DualSenseHIDBluetoothOutputReport/_rawData_e__FixedBuffer.h"
-#include "game/types/UnityEngine/InputSystem/DualShock/LowLevel/DualSenseHIDOutputReportPayload.h"
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputDeviceCommand.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,20 +28,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputDeviceCommand baseCommand;  // 0x10
-    uint8_t reportId;  // 0x18
-    uint8_t tag1;  // 0x19
-    uint8_t tag2;  // 0x1a
-    uint8_t _pad_0x1b[0x5];
-    ::pha::game::UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDOutputReportPayload payload;  // 0x20
-    uint8_t _pad_0x27[0x1];
-    uint32_t crc32;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport__rawData_e__FixedBuffer rawData;  // 0x30
-    uint8_t _tail_0x31[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport {
+    Il2CppObject* baseCommand;  // 0x0
+    uint8_t reportId;  // 0x8
+    Il2CppObject* rawData() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint8_t tag1;  // 0x9
+    uint8_t tag2;  // 0xa
+    Il2CppObject* payload;  // 0xb
+    uint8_t _pad_0x13[0x3f];
+    uint32_t crc32;  // 0x52
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.DualShock.LowLevel.DualSenseHIDBluetoothOutputReport");
+        return klass;
+    }
+    static Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_typeStatic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_typeStatic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    uint8_t _tail_0x56[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport) == 0x38, "sizeof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport)");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport, baseCommand) == 0x0, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport.baseCommand");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport, reportId) == 0x8, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport.reportId");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport, tag1) == 0x9, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport.tag1");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport, tag2) == 0xa, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport.tag2");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport, payload) == 0xb, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport.payload");
+static_assert(offsetof(UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport, crc32) == 0x52, "UnityEngine_InputSystem_DualShock_LowLevel_DualSenseHIDBluetoothOutputReport.crc32");
 
 }  // namespace pha::game

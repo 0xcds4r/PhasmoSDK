@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,87 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Match_;
-struct System_Text_RegularExpressions_Regex;
-
-struct alignas(8) System_Text_RegularExpressions_MatchCollection : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Text_RegularExpressions_Regex* _regex;  // 0x10
-    ::pha::game::System_Collections_Generic_List_Match_* _matches;  // 0x18
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_MatchCollection : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _regex;  // 0x10
+    Il2CppObject* _matches;  // 0x18
     bool _done;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::il2cpp::Il2CppString* _input;  // 0x28
+    Il2CppString* _input;  // 0x28
     int32_t _beginning;  // 0x30
     int32_t _length;  // 0x34
     int32_t _startat;  // 0x38
     int32_t _prevlen;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.MatchCollection");
+        return klass;
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetMatch(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMatch", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void EnsureInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureInitialized", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsSynchronized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSynchronized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SyncRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SyncRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_MatchCollection) == 0x40, "sizeof(System_Text_RegularExpressions_MatchCollection)");
+static_assert(offsetof(System_Text_RegularExpressions_MatchCollection, _regex) == 0x10, "System_Text_RegularExpressions_MatchCollection._regex");
+static_assert(offsetof(System_Text_RegularExpressions_MatchCollection, _matches) == 0x18, "System_Text_RegularExpressions_MatchCollection._matches");
+static_assert(offsetof(System_Text_RegularExpressions_MatchCollection, _done) == 0x20, "System_Text_RegularExpressions_MatchCollection._done");
+static_assert(offsetof(System_Text_RegularExpressions_MatchCollection, _input) == 0x28, "System_Text_RegularExpressions_MatchCollection._input");
+static_assert(offsetof(System_Text_RegularExpressions_MatchCollection, _beginning) == 0x30, "System_Text_RegularExpressions_MatchCollection._beginning");
+static_assert(offsetof(System_Text_RegularExpressions_MatchCollection, _length) == 0x34, "System_Text_RegularExpressions_MatchCollection._length");
+static_assert(offsetof(System_Text_RegularExpressions_MatchCollection, _startat) == 0x38, "System_Text_RegularExpressions_MatchCollection._startat");
+static_assert(offsetof(System_Text_RegularExpressions_MatchCollection, _prevlen) == 0x3c, "System_Text_RegularExpressions_MatchCollection._prevlen");
 
 }  // namespace pha::game

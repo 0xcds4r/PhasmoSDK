@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,39 +30,488 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_IEnumerable_int__;
-struct UnityEngine_UIElements_Button;
-struct UnityEngine_UIElements_Foldout;
-struct UnityEngine_UIElements_Label;
-struct UnityEngine_UIElements_TextField;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_BaseListView : ::pha::game::UnityEngine_UIElements_BaseVerticalCollectionView {
-    bool m_ShowBoundCollectionSize;  // 0x4b8
-    bool m_ShowFoldoutHeader;  // 0x4b9
-    uint8_t _pad_0x4ba[0x6];
-    ::pha::il2cpp::Il2CppString* m_HeaderTitle;  // 0x4c0
-    ::pha::game::System_Action_IEnumerable_int__* itemsAdded;  // 0x4c8
-    ::pha::game::System_Action_IEnumerable_int__* itemsRemoved;  // 0x4d0
-    ::pha::game::System_Action* itemsSourceSizeChanged;  // 0x4d8
-    ::pha::game::UnityEngine_UIElements_Label* m_ListViewLabel;  // 0x4e0
-    ::pha::game::UnityEngine_UIElements_Foldout* m_Foldout;  // 0x4e8
-    ::pha::game::UnityEngine_UIElements_TextField* m_ArraySizeField;  // 0x4f0
-    bool m_IsOverMultiEditLimit;  // 0x4f8
-    uint8_t _pad_0x4f9[0x7];
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Footer;  // 0x500
-    ::pha::game::UnityEngine_UIElements_Button* m_AddButton;  // 0x508
-    ::pha::game::UnityEngine_UIElements_Button* m_RemoveButton;  // 0x510
-    ::pha::game::System_Action_IEnumerable_int__* m_ItemAddedCallback;  // 0x518
-    ::pha::game::System_Action_IEnumerable_int__* m_ItemRemovedCallback;  // 0x520
-    ::pha::game::System_Action* m_ItemsSourceSizeChangedCallback;  // 0x528
-    int32_t m_ReorderMode;  // 0x530
-    uint8_t _pad_0x534[0x4];
-    ::pha::game::System_Action* reorderModeChanged;  // 0x538
-    ::pha::il2cpp::Il2CppString* m_MaxMultiEditStr;  // 0x540
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_BaseListView : ::pha::game::UnityEngine_UIElements_BaseVerticalCollectionView {
+    bool m_ShowBoundCollectionSize;  // 0x5a0
+    bool m_ShowFoldoutHeader;  // 0x5a1
+    uint8_t _pad_0x5a2[0x6];
+    Il2CppString* m_HeaderTitle;  // 0x5a8
+    Il2CppObject* drawnHeader;  // 0x5b0
+    Il2CppObject* m_MakeHeader;  // 0x5b8
+    Il2CppObject* drawnFooter;  // 0x5c0
+    Il2CppObject* m_MakeFooter;  // 0x5c8
+    bool m_ShowAddRemoveFooter;  // 0x5d0
+    uint8_t _pad_0x5d1[0x7];
+    Il2CppObject* itemsAdded;  // 0x5d8
+    Il2CppObject* itemsRemoved;  // 0x5e0
+    Il2CppObject* itemsSourceSizeChanged;  // 0x5e8
+    Il2CppObject* m_TrackedItem;  // 0x5f0
+    Il2CppObject* m_TrackCount;  // 0x5f8
+    Il2CppObject* m_WhileAutoAssign;  // 0x600
+    Il2CppObject* m_BindingSourceSelectionMode;  // 0x608
+    Il2CppObject* m_ListViewLabel;  // 0x610
+    Il2CppObject* m_Foldout;  // 0x618
+    Il2CppObject* m_ArraySizeField;  // 0x620
+    bool m_IsOverMultiEditLimit;  // 0x628
+    uint8_t _pad_0x629[0x7];
+    Il2CppObject* m_Footer;  // 0x630
+    Il2CppObject* m_AddButton;  // 0x638
+    Il2CppObject* m_RemoveButton;  // 0x640
+    Il2CppObject* m_ItemAddedCallback;  // 0x648
+    Il2CppObject* m_ItemRemovedCallback;  // 0x650
+    Il2CppObject* m_ItemsSourceSizeChangedCallback;  // 0x658
+    Il2CppObject* m_ReorderMode;  // 0x660
+    Il2CppObject* reorderModeChanged;  // 0x668
+    Il2CppObject* m_NoneElement;  // 0x670
+    Il2CppObject* m_MakeNoneElement;  // 0x678
+    bool m_AllowAdd;  // 0x680
+    uint8_t _pad_0x681[0x7];
+    Il2CppObject* m_OverridingAddButtonBehavior;  // 0x688
+    Il2CppObject* m_OnAdd;  // 0x690
+    bool m_AllowRemove;  // 0x698
+    uint8_t _pad_0x699[0x7];
+    Il2CppObject* m_OnRemove;  // 0x6a0
+    Il2CppString* m_MaxMultiEditStr;  // 0x6a8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.BaseListView");
+        return klass;
+    }
+    bool get_showBoundCollectionSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showBoundCollectionSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_showBoundCollectionSize(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_showBoundCollectionSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_showFoldoutHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showFoldoutHeader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_showFoldoutHeader(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_showFoldoutHeader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddFoldout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFoldout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveFoldout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFoldout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupArraySizeField() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupArraySizeField", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_headerTitle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_headerTitle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_headerTitle(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_headerTitle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_makeHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_makeHeader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_makeHeader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_makeHeader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_makeFooter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_makeFooter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_makeFooter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_makeFooter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_showAddRemoveFooter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showAddRemoveFooter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_showAddRemoveFooter(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_showAddRemoveFooter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnableFooter(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableFooter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackItemCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackItemCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_trackCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_untilManualBindingSourceSelectionMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_untilManualBindingSourceSelectionMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_bindingSourceSelectionMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindingSourceSelectionMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_bindingSourceSelectionMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindingSourceSelectionMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_autoAssignSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoAssignSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void AddItems(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddItems", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnArraySizeFieldChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnArraySizeFieldChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateRemoveButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRemoveButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateArraySizeField() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateArraySizeField", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateListViewLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateListViewLabel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAddClicked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAddClicked", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAfterAddClicked(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterAddClicked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRemoveClicked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemoveClicked", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_footer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_footer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_viewController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_viewController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CreateVirtualizationController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateVirtualizationController", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetViewController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetViewController", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnItemAdded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnItemAdded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnItemsRemoved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnItemsRemoved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnItemsSourceSizeChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnItemsSourceSizeChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_reorderModeChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_reorderModeChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_reorderModeChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_reorderModeChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_reorderMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reorderMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_reorderMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_reorderMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_makeNoneElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_makeNoneElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_makeNoneElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_makeNoneElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_allowAdd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowAdd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_allowAdd(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowAdd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_overridingAddButtonBehavior() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overridingAddButtonBehavior", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_overridingAddButtonBehavior(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overridingAddButtonBehavior", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onAdd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onAdd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onAdd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onAdd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_allowRemove() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowRemove", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_allowRemove(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowRemove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onRemove() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onRemove", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onRemove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onRemove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateDragger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDragger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateDragAndDropController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDragAndDropController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void PostRefresh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostRefresh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool HandleItemNavigation(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleItemNavigation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_BaseListView) == 0x548, "sizeof(UnityEngine_UIElements_BaseListView)");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_ShowBoundCollectionSize) == 0x5a0, "UnityEngine_UIElements_BaseListView.m_ShowBoundCollectionSize");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_ShowFoldoutHeader) == 0x5a1, "UnityEngine_UIElements_BaseListView.m_ShowFoldoutHeader");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_HeaderTitle) == 0x5a8, "UnityEngine_UIElements_BaseListView.m_HeaderTitle");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, drawnHeader) == 0x5b0, "UnityEngine_UIElements_BaseListView.drawnHeader");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_MakeHeader) == 0x5b8, "UnityEngine_UIElements_BaseListView.m_MakeHeader");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, drawnFooter) == 0x5c0, "UnityEngine_UIElements_BaseListView.drawnFooter");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_MakeFooter) == 0x5c8, "UnityEngine_UIElements_BaseListView.m_MakeFooter");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_ShowAddRemoveFooter) == 0x5d0, "UnityEngine_UIElements_BaseListView.m_ShowAddRemoveFooter");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, itemsAdded) == 0x5d8, "UnityEngine_UIElements_BaseListView.itemsAdded");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, itemsRemoved) == 0x5e0, "UnityEngine_UIElements_BaseListView.itemsRemoved");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, itemsSourceSizeChanged) == 0x5e8, "UnityEngine_UIElements_BaseListView.itemsSourceSizeChanged");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_TrackedItem) == 0x5f0, "UnityEngine_UIElements_BaseListView.m_TrackedItem");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_TrackCount) == 0x5f8, "UnityEngine_UIElements_BaseListView.m_TrackCount");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_WhileAutoAssign) == 0x600, "UnityEngine_UIElements_BaseListView.m_WhileAutoAssign");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_BindingSourceSelectionMode) == 0x608, "UnityEngine_UIElements_BaseListView.m_BindingSourceSelectionMode");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_ListViewLabel) == 0x610, "UnityEngine_UIElements_BaseListView.m_ListViewLabel");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_Foldout) == 0x618, "UnityEngine_UIElements_BaseListView.m_Foldout");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_ArraySizeField) == 0x620, "UnityEngine_UIElements_BaseListView.m_ArraySizeField");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_IsOverMultiEditLimit) == 0x628, "UnityEngine_UIElements_BaseListView.m_IsOverMultiEditLimit");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_Footer) == 0x630, "UnityEngine_UIElements_BaseListView.m_Footer");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_AddButton) == 0x638, "UnityEngine_UIElements_BaseListView.m_AddButton");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_RemoveButton) == 0x640, "UnityEngine_UIElements_BaseListView.m_RemoveButton");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_ItemAddedCallback) == 0x648, "UnityEngine_UIElements_BaseListView.m_ItemAddedCallback");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_ItemRemovedCallback) == 0x650, "UnityEngine_UIElements_BaseListView.m_ItemRemovedCallback");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_ItemsSourceSizeChangedCallback) == 0x658, "UnityEngine_UIElements_BaseListView.m_ItemsSourceSizeChangedCallback");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_ReorderMode) == 0x660, "UnityEngine_UIElements_BaseListView.m_ReorderMode");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, reorderModeChanged) == 0x668, "UnityEngine_UIElements_BaseListView.reorderModeChanged");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_NoneElement) == 0x670, "UnityEngine_UIElements_BaseListView.m_NoneElement");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_MakeNoneElement) == 0x678, "UnityEngine_UIElements_BaseListView.m_MakeNoneElement");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_AllowAdd) == 0x680, "UnityEngine_UIElements_BaseListView.m_AllowAdd");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_OverridingAddButtonBehavior) == 0x688, "UnityEngine_UIElements_BaseListView.m_OverridingAddButtonBehavior");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_OnAdd) == 0x690, "UnityEngine_UIElements_BaseListView.m_OnAdd");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_AllowRemove) == 0x698, "UnityEngine_UIElements_BaseListView.m_AllowRemove");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_OnRemove) == 0x6a0, "UnityEngine_UIElements_BaseListView.m_OnRemove");
+static_assert(offsetof(UnityEngine_UIElements_BaseListView, m_MaxMultiEditStr) == 0x6a8, "UnityEngine_UIElements_BaseListView.m_MaxMultiEditStr");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Linq_XObjectChangeEventArgs : ::pha::game::System_EventArgs {
-    int32_t _objectChange;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct System_Xml_Linq_XObjectChangeEventArgs : ::pha::game::System_EventArgs {
+    Il2CppObject* _objectChange;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.XObjectChangeEventArgs");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_XObjectChangeEventArgs) == 0x18, "sizeof(System_Xml_Linq_XObjectChangeEventArgs)");
+static_assert(offsetof(System_Xml_Linq_XObjectChangeEventArgs, _objectChange) == 0x10, "System_Xml_Linq_XObjectChangeEventArgs._objectChange");
 
 }  // namespace pha::game

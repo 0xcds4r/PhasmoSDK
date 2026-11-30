@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,49 +30,443 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Coroutine;
-struct UnityEngine_XR_Interaction_Toolkit_IXRActivateInteractable;
-struct UnityEngine_XR_Interaction_Toolkit_IXRFocusInteractable;
-struct UnityEngine_XR_Interaction_Toolkit_IXRHoverInteractable;
-struct UnityEngine_XR_Interaction_Toolkit_IXRInteractable;
-struct UnityEngine_XR_Interaction_Toolkit_IXRInteractionStrengthInteractable;
-struct UnityEngine_XR_Interaction_Toolkit_IXRSelectInteractable;
-struct Unity_XR_CoreUtils_Datums_AnimationCurveDatumProperty;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider {
-    ::pha::unity::Object* m_InteractableSource;  // 0x60
-    bool m_IgnoreHoverEvents;  // 0x68
-    bool m_IgnoreHoverPriorityEvents;  // 0x69
-    bool m_IgnoreFocusEvents;  // 0x6a
-    bool m_IgnoreSelectEvents;  // 0x6b
-    bool m_IgnoreActivateEvents;  // 0x6c
-    uint8_t _pad_0x6d[0x3];
-    int32_t m_SelectClickAnimationMode;  // 0x70
-    int32_t m_ActivateClickAnimationMode;  // 0x74
-    float m_ClickAnimationDuration;  // 0x78
-    uint8_t _pad_0x7c[0x4];
-    ::pha::game::Unity_XR_CoreUtils_Datums_AnimationCurveDatumProperty* m_ClickAnimationCurve;  // 0x80
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractable* m_Interactable;  // 0x88
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRHoverInteractable* m_HoverInteractable;  // 0x90
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRSelectInteractable* m_SelectInteractable;  // 0x98
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRFocusInteractable* m_FocusInteractable;  // 0xa0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRActivateInteractable* m_ActivateInteractable;  // 0xa8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractionStrengthInteractable* m_InteractionStrengthInteractable;  // 0xb0
-    ::pha::game::UnityEngine_Coroutine* m_SelectedClickAnimation;  // 0xb8
-    ::pha::game::UnityEngine_Coroutine* m_ActivatedClickAnimation;  // 0xc0
-    ::pha::game::UnityEngine_Coroutine* m_HoveredPriorityRoutine;  // 0xc8
-    bool m_IsBoundToInteractionEvents;  // 0xd0
-    bool m_IsActivated;  // 0xd1
-    bool m_IsRegistered;  // 0xd2
-    bool m_IsHoveredPriority;  // 0xd3
-    bool m_HasHoverInteractable;  // 0xd4
-    bool m_HasSelectInteractable;  // 0xd5
-    bool m_HasInteractionStrengthInteractable;  // 0xd6
-    uint8_t _pad_0xd7[0x1];
-    int32_t m_HoveringPriorityInteractorCount;  // 0xd8
-    uint8_t _tail_0xdc[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider {
+    Il2CppObject* m_InteractableSource;  // 0x68
+    bool m_IgnoreHoverEvents;  // 0x70
+    bool m_IgnoreHoverPriorityEvents;  // 0x71
+    bool m_IgnoreFocusEvents;  // 0x72
+    bool m_IgnoreSelectEvents;  // 0x73
+    bool m_IgnoreActivateEvents;  // 0x74
+    uint8_t _pad_0x75[0x3];
+    ::pha::game::XRInteractableAffordanceStateProvider_SelectClickAnimationMode m_SelectClickAnimationMode;  // 0x78
+    ::pha::game::XRInteractableAffordanceStateProvider_ActivateClickAnimationMode m_ActivateClickAnimationMode;  // 0x7c
+    float m_ClickAnimationDuration;  // 0x80
+    uint8_t _pad_0x84[0x4];
+    Il2CppObject* m_ClickAnimationCurve;  // 0x88
+    Il2CppObject* m_Interactable;  // 0x90
+    Il2CppObject* m_HoverInteractable;  // 0x98
+    Il2CppObject* m_SelectInteractable;  // 0xa0
+    Il2CppObject* m_FocusInteractable;  // 0xa8
+    Il2CppObject* m_ActivateInteractable;  // 0xb0
+    Il2CppObject* m_InteractionStrengthInteractable;  // 0xb8
+    Il2CppObject* m_SelectedClickAnimation;  // 0xc0
+    Il2CppObject* m_ActivatedClickAnimation;  // 0xc8
+    Il2CppObject* m_HoveredPriorityRoutine;  // 0xd0
+    bool m_IsBoundToInteractionEvents;  // 0xd8
+    bool m_IsActivated;  // 0xd9
+    bool m_IsRegistered;  // 0xda
+    bool m_IsHoveredPriority;  // 0xdb
+    bool m_HasHoverInteractable;  // 0xdc
+    bool m_HasSelectInteractable;  // 0xdd
+    bool m_HasInteractionStrengthInteractable;  // 0xde
+    uint8_t _pad_0xdf[0x1];
+    int32_t m_HoveringPriorityInteractorCount;  // 0xe0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.State.XRInteractableAffordanceStateProvider");
+        return klass;
+    }
+    Il2CppObject* get_interactableSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactableSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_interactableSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactableSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ignoreHoverEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreHoverEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreHoverEvents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreHoverEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ignoreHoverPriorityEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreHoverPriorityEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreHoverPriorityEvents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreHoverPriorityEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ignoreFocusEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreFocusEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreFocusEvents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreFocusEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ignoreSelectEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreSelectEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreSelectEvents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreSelectEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ignoreActivateEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreActivateEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreActivateEvents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreActivateEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::XRInteractableAffordanceStateProvider_SelectClickAnimationMode get_selectClickAnimationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectClickAnimationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRInteractableAffordanceStateProvider_SelectClickAnimationMode>(this);
+    }
+    void set_selectClickAnimationMode(::pha::game::XRInteractableAffordanceStateProvider_SelectClickAnimationMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectClickAnimationMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::XRInteractableAffordanceStateProvider_ActivateClickAnimationMode get_activateClickAnimationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activateClickAnimationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRInteractableAffordanceStateProvider_ActivateClickAnimationMode>(this);
+    }
+    void set_activateClickAnimationMode(::pha::game::XRInteractableAffordanceStateProvider_ActivateClickAnimationMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activateClickAnimationMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_clickAnimationDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clickAnimationDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_clickAnimationDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clickAnimationDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_clickAnimationCurve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clickAnimationCurve", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_clickAnimationCurve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clickAnimationCurve", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isHovered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isHovered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSelected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isFocused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isFocused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isActivated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isActivated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isRegistered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRegistered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool SetBoundInteractionReceiver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBoundInteractionReceiver", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnRegistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRegistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnUnregistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUnregistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFirstHoverEntered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFirstHoverEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnLastHoverExited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLastHoverExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnHoverEntered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnHoverExited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StopHoveredPriorityRoutine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopHoveredPriorityRoutine", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFirstSelectEntered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFirstSelectEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnLastSelectExited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLastSelectExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFirstFocusEntered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFirstFocusEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnLastFocusExited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLastFocusExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnActivatedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnActivatedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeactivatedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeactivatedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnLargestInteractionStrengthChanged(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLargestInteractionStrengthChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SelectedClickBehavior() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectedClickBehavior", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ActivatedClickBehavior() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivatedClickBehavior", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopActivatedCoroutine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopActivatedCoroutine", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopSelectedCoroutine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopSelectedCoroutine", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopAllClickAnimations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopAllClickAnimations", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ClickAnimation(uint8_t a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClickAnimation", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GenerateNewAffordanceState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateNewAffordanceState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* HoveredPriorityRoutine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoveredPriorityRoutine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void BindToProviders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindToProviders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RefreshState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearBindings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearBindings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xe4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider) == 0xe0, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_InteractableSource) == 0x68, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_InteractableSource");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_IgnoreHoverEvents) == 0x70, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_IgnoreHoverEvents");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_IgnoreHoverPriorityEvents) == 0x71, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_IgnoreHoverPriorityEvents");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_IgnoreFocusEvents) == 0x72, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_IgnoreFocusEvents");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_IgnoreSelectEvents) == 0x73, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_IgnoreSelectEvents");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_IgnoreActivateEvents) == 0x74, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_IgnoreActivateEvents");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_SelectClickAnimationMode) == 0x78, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_SelectClickAnimationMode");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_ActivateClickAnimationMode) == 0x7c, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_ActivateClickAnimationMode");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_ClickAnimationDuration) == 0x80, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_ClickAnimationDuration");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_ClickAnimationCurve) == 0x88, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_ClickAnimationCurve");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_Interactable) == 0x90, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_Interactable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_HoverInteractable) == 0x98, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_HoverInteractable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_SelectInteractable) == 0xa0, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_SelectInteractable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_FocusInteractable) == 0xa8, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_FocusInteractable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_ActivateInteractable) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_ActivateInteractable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_InteractionStrengthInteractable) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_InteractionStrengthInteractable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_SelectedClickAnimation) == 0xc0, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_SelectedClickAnimation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_ActivatedClickAnimation) == 0xc8, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_ActivatedClickAnimation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_HoveredPriorityRoutine) == 0xd0, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_HoveredPriorityRoutine");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_IsBoundToInteractionEvents) == 0xd8, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_IsBoundToInteractionEvents");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_IsActivated) == 0xd9, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_IsActivated");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_IsRegistered) == 0xda, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_IsRegistered");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_IsHoveredPriority) == 0xdb, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_IsHoveredPriority");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_HasHoverInteractable) == 0xdc, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_HasHoverInteractable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_HasSelectInteractable) == 0xdd, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_HasSelectInteractable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_HasInteractionStrengthInteractable) == 0xde, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_HasInteractionStrengthInteractable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider, m_HoveringPriorityInteractorCount) == 0xe0, "UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_XRInteractableAffordanceStateProvider.m_HoveringPriorityInteractorCount");
 
 }  // namespace pha::game

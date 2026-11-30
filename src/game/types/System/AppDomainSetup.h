@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_AppDomainSetup : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* application_base;  // 0x10
-    ::pha::il2cpp::Il2CppString* application_name;  // 0x18
-    ::pha::il2cpp::Il2CppString* cache_path;  // 0x20
-    ::pha::il2cpp::Il2CppString* configuration_file;  // 0x28
-    ::pha::il2cpp::Il2CppString* dynamic_base;  // 0x30
-    ::pha::il2cpp::Il2CppString* license_file;  // 0x38
-    ::pha::il2cpp::Il2CppString* private_bin_path;  // 0x40
-    ::pha::il2cpp::Il2CppString* private_bin_path_probe;  // 0x48
-    ::pha::il2cpp::Il2CppString* shadow_copy_directories;  // 0x50
-    ::pha::il2cpp::Il2CppString* shadow_copy_files;  // 0x58
+#pragma pack(push, 1)
+struct System_AppDomainSetup : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* application_base;  // 0x10
+    Il2CppString* application_name;  // 0x18
+    Il2CppString* cache_path;  // 0x20
+    Il2CppString* configuration_file;  // 0x28
+    Il2CppString* dynamic_base;  // 0x30
+    Il2CppString* license_file;  // 0x38
+    Il2CppString* private_bin_path;  // 0x40
+    Il2CppString* private_bin_path_probe;  // 0x48
+    Il2CppString* shadow_copy_directories;  // 0x50
+    Il2CppString* shadow_copy_files;  // 0x58
     bool publisher_policy;  // 0x60
     bool path_changed;  // 0x61
     uint8_t _pad_0x62[0x2];
@@ -48,17 +50,61 @@ struct alignas(8) System_AppDomainSetup : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* _activationArguments;  // 0x70
     Il2CppObject* domain_initializer;  // 0x78
     Il2CppObject* application_trust;  // 0x80
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* domain_initializer_args;  // 0x88
+    Il2CppString* domain_initializer_args;  // 0x88
     bool disallow_appbase_probe;  // 0x90
     uint8_t _pad_0x91[0x7];
-    Il2CppArray<uint8_t>* configuration_bytes;  // 0x98
-    Il2CppArray<uint8_t>* serialized_non_primitives;  // 0xa0
-    ::pha::il2cpp::Il2CppString* manager_assembly;  // 0xa8
-    ::pha::il2cpp::Il2CppString* manager_type;  // 0xb0
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* partial_visible_assemblies;  // 0xb8
-    ::pha::il2cpp::Il2CppString* _TargetFrameworkName_k__BackingField;  // 0xc0
+    uint8_t configuration_bytes;  // 0x98
+    uint8_t _pad_0x99[0x7];
+    uint8_t serialized_non_primitives;  // 0xa0
+    uint8_t _pad_0xa1[0x7];
+    Il2CppString* manager_assembly;  // 0xa8
+    Il2CppString* manager_type;  // 0xb0
+    Il2CppString* partial_visible_assemblies;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.AppDomainSetup");
+        return klass;
+    }
+    static Il2CppString* GetAppBase(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAppBase", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    Il2CppString* get_ApplicationBase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ApplicationBase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_AppDomainSetup) == 0xc8, "sizeof(System_AppDomainSetup)");
+static_assert(offsetof(System_AppDomainSetup, application_base) == 0x10, "System_AppDomainSetup.application_base");
+static_assert(offsetof(System_AppDomainSetup, application_name) == 0x18, "System_AppDomainSetup.application_name");
+static_assert(offsetof(System_AppDomainSetup, cache_path) == 0x20, "System_AppDomainSetup.cache_path");
+static_assert(offsetof(System_AppDomainSetup, configuration_file) == 0x28, "System_AppDomainSetup.configuration_file");
+static_assert(offsetof(System_AppDomainSetup, dynamic_base) == 0x30, "System_AppDomainSetup.dynamic_base");
+static_assert(offsetof(System_AppDomainSetup, license_file) == 0x38, "System_AppDomainSetup.license_file");
+static_assert(offsetof(System_AppDomainSetup, private_bin_path) == 0x40, "System_AppDomainSetup.private_bin_path");
+static_assert(offsetof(System_AppDomainSetup, private_bin_path_probe) == 0x48, "System_AppDomainSetup.private_bin_path_probe");
+static_assert(offsetof(System_AppDomainSetup, shadow_copy_directories) == 0x50, "System_AppDomainSetup.shadow_copy_directories");
+static_assert(offsetof(System_AppDomainSetup, shadow_copy_files) == 0x58, "System_AppDomainSetup.shadow_copy_files");
+static_assert(offsetof(System_AppDomainSetup, publisher_policy) == 0x60, "System_AppDomainSetup.publisher_policy");
+static_assert(offsetof(System_AppDomainSetup, path_changed) == 0x61, "System_AppDomainSetup.path_changed");
+static_assert(offsetof(System_AppDomainSetup, loader_optimization) == 0x64, "System_AppDomainSetup.loader_optimization");
+static_assert(offsetof(System_AppDomainSetup, disallow_binding_redirects) == 0x68, "System_AppDomainSetup.disallow_binding_redirects");
+static_assert(offsetof(System_AppDomainSetup, disallow_code_downloads) == 0x69, "System_AppDomainSetup.disallow_code_downloads");
+static_assert(offsetof(System_AppDomainSetup, _activationArguments) == 0x70, "System_AppDomainSetup._activationArguments");
+static_assert(offsetof(System_AppDomainSetup, domain_initializer) == 0x78, "System_AppDomainSetup.domain_initializer");
+static_assert(offsetof(System_AppDomainSetup, application_trust) == 0x80, "System_AppDomainSetup.application_trust");
+static_assert(offsetof(System_AppDomainSetup, domain_initializer_args) == 0x88, "System_AppDomainSetup.domain_initializer_args");
+static_assert(offsetof(System_AppDomainSetup, disallow_appbase_probe) == 0x90, "System_AppDomainSetup.disallow_appbase_probe");
+static_assert(offsetof(System_AppDomainSetup, configuration_bytes) == 0x98, "System_AppDomainSetup.configuration_bytes");
+static_assert(offsetof(System_AppDomainSetup, serialized_non_primitives) == 0xa0, "System_AppDomainSetup.serialized_non_primitives");
+static_assert(offsetof(System_AppDomainSetup, manager_assembly) == 0xa8, "System_AppDomainSetup.manager_assembly");
+static_assert(offsetof(System_AppDomainSetup, manager_type) == 0xb0, "System_AppDomainSetup.manager_type");
+static_assert(offsetof(System_AppDomainSetup, partial_visible_assemblies) == 0xb8, "System_AppDomainSetup.partial_visible_assemblies");
 
 }  // namespace pha::game

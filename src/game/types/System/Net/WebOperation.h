@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,39 +28,249 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_BufferOffsetSize;
-struct System_Net_HttpWebRequest;
-struct System_Net_ServicePoint;
-struct System_Net_WebCompletionSource_ValueTuple_bool__WebOperation__;
-struct System_Net_WebCompletionSource_WebRequestStream_;
-struct System_Net_WebCompletionSource_WebResponseStream_;
-struct System_Net_WebConnection;
-struct System_Net_WebRequestStream;
-struct System_Net_WebResponseStream;
-struct System_Runtime_ExceptionServices_ExceptionDispatchInfo;
-struct System_Threading_CancellationTokenSource;
-
-struct alignas(8) System_Net_WebOperation : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_HttpWebRequest* _Request_k__BackingField;  // 0x10
-    ::pha::game::System_Net_WebConnection* _Connection_k__BackingField;  // 0x18
-    ::pha::game::System_Net_ServicePoint* _ServicePoint_k__BackingField;  // 0x20
-    ::pha::game::System_Net_BufferOffsetSize* _WriteBuffer_k__BackingField;  // 0x28
-    bool _IsNtlmChallenge_k__BackingField;  // 0x30
-    uint8_t _pad_0x31[0x7];
-    ::pha::game::System_Threading_CancellationTokenSource* cts;  // 0x38
-    ::pha::game::System_Net_WebCompletionSource_WebRequestStream_* requestTask;  // 0x40
-    ::pha::game::System_Net_WebCompletionSource_WebRequestStream_* requestWrittenTask;  // 0x48
-    ::pha::game::System_Net_WebCompletionSource_WebResponseStream_* responseTask;  // 0x50
-    ::pha::game::System_Net_WebCompletionSource_ValueTuple_bool__WebOperation__* finishedTask;  // 0x58
-    ::pha::game::System_Net_WebRequestStream* writeStream;  // 0x60
-    ::pha::game::System_Net_WebResponseStream* responseStream;  // 0x68
-    ::pha::game::System_Runtime_ExceptionServices_ExceptionDispatchInfo* disposedInfo;  // 0x70
-    ::pha::game::System_Runtime_ExceptionServices_ExceptionDispatchInfo* closedInfo;  // 0x78
-    ::pha::game::System_Net_WebOperation* priorityRequest;  // 0x80
+#pragma pack(push, 1)
+struct System_Net_WebOperation : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x28];
+    Il2CppObject* cts;  // 0x38
+    Il2CppObject* requestTask;  // 0x40
+    Il2CppObject* requestWrittenTask;  // 0x48
+    Il2CppObject* responseTask;  // 0x50
+    Il2CppObject* finishedTask;  // 0x58
+    Il2CppObject* writeStream;  // 0x60
+    Il2CppObject* responseStream;  // 0x68
+    Il2CppObject* disposedInfo;  // 0x70
+    Il2CppObject* closedInfo;  // 0x78
+    Il2CppObject* priorityRequest;  // 0x80
     int32_t requestSent;  // 0x88
     int32_t finished;  // 0x8c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebOperation");
+        return klass;
+    }
+    Il2CppObject* get_Request() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Request", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Connection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Connection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Connection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Connection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ServicePoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServicePoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ServicePoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ServicePoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_WriteBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WriteBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsNtlmChallenge() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNtlmChallenge", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_Aborted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Aborted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_Closed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Closed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Abort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetCanceled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCanceled", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* SetDisposed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDisposed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CheckDisposed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDisposed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ThrowIfDisposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfDisposed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ThrowIfDisposed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfDisposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ThrowIfClosedOrDisposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfClosedOrDisposed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ThrowIfClosedOrDisposed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfClosedOrDisposed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CheckThrowDisposed(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckThrowDisposed", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void RegisterRequest(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterRequest", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetPriorityRequest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPriorityRequest", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetRequestStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequestStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetRequestStreamInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequestStreamInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_WriteStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WriteStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetResponseStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Finished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Finished", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Run() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CompleteRequestWritten(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteRequestWritten", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Finish(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finish", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebOperation) == 0x90, "sizeof(System_Net_WebOperation)");
+static_assert(offsetof(System_Net_WebOperation, cts) == 0x38, "System_Net_WebOperation.cts");
+static_assert(offsetof(System_Net_WebOperation, requestTask) == 0x40, "System_Net_WebOperation.requestTask");
+static_assert(offsetof(System_Net_WebOperation, requestWrittenTask) == 0x48, "System_Net_WebOperation.requestWrittenTask");
+static_assert(offsetof(System_Net_WebOperation, responseTask) == 0x50, "System_Net_WebOperation.responseTask");
+static_assert(offsetof(System_Net_WebOperation, finishedTask) == 0x58, "System_Net_WebOperation.finishedTask");
+static_assert(offsetof(System_Net_WebOperation, writeStream) == 0x60, "System_Net_WebOperation.writeStream");
+static_assert(offsetof(System_Net_WebOperation, responseStream) == 0x68, "System_Net_WebOperation.responseStream");
+static_assert(offsetof(System_Net_WebOperation, disposedInfo) == 0x70, "System_Net_WebOperation.disposedInfo");
+static_assert(offsetof(System_Net_WebOperation, closedInfo) == 0x78, "System_Net_WebOperation.closedInfo");
+static_assert(offsetof(System_Net_WebOperation, priorityRequest) == 0x80, "System_Net_WebOperation.priorityRequest");
+static_assert(offsetof(System_Net_WebOperation, requestSent) == 0x88, "System_Net_WebOperation.requestSent");
+static_assert(offsetof(System_Net_WebOperation, finished) == 0x8c, "System_Net_WebOperation.finished");
 
 }  // namespace pha::game

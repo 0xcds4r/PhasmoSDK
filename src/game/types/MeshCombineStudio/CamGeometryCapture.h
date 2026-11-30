@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/MeshCombineStudio/Int2.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,21 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ComputeShader;
-struct UnityEngine_RenderTexture;
-
-struct alignas(8) MeshCombineStudio_CamGeometryCapture : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_ComputeShader* computeDepthToArray;  // 0x20
-    ::pha::game::MeshCombineStudio_Int2 resolution;  // 0x28
-    ::pha::unity::Camera* cam;  // 0x30
-    ::pha::unity::Transform* t;  // 0x38
-    ::pha::game::UnityEngine_RenderTexture* rtCapture;  // 0x40
-    Il2CppArray<float>* heights;  // 0x48
-    ::pha::unity::Bounds bounds;  // 0x50
+#pragma pack(push, 1)
+struct MeshCombineStudio_CamGeometryCapture : ::pha::unity::MonoBehaviour {
+    Il2CppObject* computeDepthToArray;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* cam;  // 0x30
+    Il2CppObject* t;  // 0x38
+    Il2CppObject* rtCapture;  // 0x40
+    float heights;  // 0x48
+    uint8_t _pad_0x4c[0x4];
+    Il2CppObject* bounds;  // 0x50
+    uint8_t _pad_0x58[0x10];
     float maxSize;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.CamGeometryCapture");
+        return klass;
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetHeight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void RemoveTrianglesBelowSurface(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveTrianglesBelowSurface", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Capture(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Capture", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisposeRTCapture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeRTCapture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x6c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_CamGeometryCapture) == 0x70, "sizeof(MeshCombineStudio_CamGeometryCapture)");
+static_assert(offsetof(MeshCombineStudio_CamGeometryCapture, computeDepthToArray) == 0x20, "MeshCombineStudio_CamGeometryCapture.computeDepthToArray");
+static_assert(offsetof(MeshCombineStudio_CamGeometryCapture, field_28) == 0x28, "MeshCombineStudio_CamGeometryCapture.field_28");
+static_assert(offsetof(MeshCombineStudio_CamGeometryCapture, cam) == 0x30, "MeshCombineStudio_CamGeometryCapture.cam");
+static_assert(offsetof(MeshCombineStudio_CamGeometryCapture, t) == 0x38, "MeshCombineStudio_CamGeometryCapture.t");
+static_assert(offsetof(MeshCombineStudio_CamGeometryCapture, rtCapture) == 0x40, "MeshCombineStudio_CamGeometryCapture.rtCapture");
+static_assert(offsetof(MeshCombineStudio_CamGeometryCapture, heights) == 0x48, "MeshCombineStudio_CamGeometryCapture.heights");
+static_assert(offsetof(MeshCombineStudio_CamGeometryCapture, bounds) == 0x50, "MeshCombineStudio_CamGeometryCapture.bounds");
+static_assert(offsetof(MeshCombineStudio_CamGeometryCapture, maxSize) == 0x68, "MeshCombineStudio_CamGeometryCapture.maxSize");
 
 }  // namespace pha::game

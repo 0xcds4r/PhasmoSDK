@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Text/Decoder.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Ucs4Decoder : ::pha::game::System_Text_Decoder {
-    Il2CppArray<uint8_t>* lastBytes;  // 0x20
+#pragma pack(push, 1)
+struct System_Xml_Ucs4Decoder : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    uint8_t lastBytes;  // 0x20
+    uint8_t _pad_0x21[0x7];
     int32_t lastBytesCount;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Ucs4Decoder");
+        return klass;
+    }
+    int32_t GetCharCount(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharCount", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t GetFullChars(uint8_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFullChars", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t GetChars(uint8_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChars", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    void Convert(uint8_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4, int32_t a5, bool a6, int32_t a7, int32_t a8, bool a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 10);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    void Ucs4ToUTF16(uint32_t a0, char16_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Ucs4ToUTF16", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Ucs4Decoder) == 0x30, "sizeof(System_Xml_Ucs4Decoder)");
+static_assert(offsetof(System_Xml_Ucs4Decoder, lastBytes) == 0x20, "System_Xml_Ucs4Decoder.lastBytes");
+static_assert(offsetof(System_Xml_Ucs4Decoder, lastBytesCount) == 0x28, "System_Xml_Ucs4Decoder.lastBytesCount");
 
 }  // namespace pha::game

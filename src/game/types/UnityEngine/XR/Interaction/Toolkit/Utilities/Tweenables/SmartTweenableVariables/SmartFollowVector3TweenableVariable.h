@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_Primitives_Vector3TweenableVariable {
-    float _minDistanceAllowed_k__BackingField;  // 0xa0
-    float m_MaxDistanceAllowed;  // 0xa4
-    float _minToMaxDelaySeconds_k__BackingField;  // 0xa8
-    float m_SqrMaxDistanceAllowed;  // 0xac
-    float m_LastUpdateTime;  // 0xb0
-    uint8_t _tail_0xb4[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_Primitives_Vector3TweenableVariable {
+    uint8_t _pad_0x10[0x9c];
+    float m_MaxDistanceAllowed;  // 0xac
+    uint8_t _pad_0xb0[0x4];
+    float m_SqrMaxDistanceAllowed;  // 0xb4
+    float m_LastUpdateTime;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Utilities.Tweenables.SmartTweenableVariables.SmartFollowVector3TweenableVariable");
+        return klass;
+    }
+    float get_minDistanceAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minDistanceAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minDistanceAllowed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minDistanceAllowed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_maxDistanceAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxDistanceAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxDistanceAllowed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxDistanceAllowed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_minToMaxDelaySeconds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minToMaxDelaySeconds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minToMaxDelaySeconds(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minToMaxDelaySeconds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsNewTargetWithinThreshold(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNewTargetWithinThreshold", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool SetTargetWithinThreshold(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTargetWithinThreshold", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnTargetChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTargetChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleSmartTween(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSmartTween", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void ComputeNewTweenTarget(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, float a4, float a5, float a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeNewTweenTarget", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static bool IsNewTargetWithinThreshold(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNewTargetWithinThreshold", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    uint8_t _tail_0xbc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable) == 0xb8, "sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable, m_MaxDistanceAllowed) == 0xac, "UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable.m_MaxDistanceAllowed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable, m_SqrMaxDistanceAllowed) == 0xb4, "UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable.m_SqrMaxDistanceAllowed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable, m_LastUpdateTime) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable.m_LastUpdateTime");
 
 }  // namespace pha::game

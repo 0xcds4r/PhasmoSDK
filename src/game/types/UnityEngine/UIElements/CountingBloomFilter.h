@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/CountingBloomFilter/_m_Counters_e__FixedBuffer.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_CountingBloomFilter {
-    ::pha::game::UnityEngine_UIElements_CountingBloomFilter__m_Counters_e__FixedBuffer m_Counters;  // 0x0
+    Il2CppObject* m_Counters;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.CountingBloomFilter");
+        return klass;
+    }
+    void AdjustSlot(uint32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdjustSlot", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint32_t Hash1(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hash1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    uint32_t Hash2(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hash2", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0);
+    }
+    bool IsSlotEmpty(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSlotEmpty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void InsertHash(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveHash(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ContainsHash(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_CountingBloomFilter) == 0x1, "sizeof(UnityEngine_UIElements_CountingBloomFilter)");
+static_assert(offsetof(UnityEngine_UIElements_CountingBloomFilter, m_Counters) == 0x0, "UnityEngine_UIElements_CountingBloomFilter.m_Counters");
 
 }  // namespace pha::game

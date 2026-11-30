@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,242 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Experimental_Rendering_XRSystem : ::pha::il2cpp::Il2CppObject {
-};
+struct XRDisplaySubsystem_XRRenderParameter;
+struct XRDisplaySubsystem_XRRenderPass;
 
-static_assert(sizeof(UnityEngine_Experimental_Rendering_XRSystem) == 0x10, "sizeof(UnityEngine_Experimental_Rendering_XRSystem)");
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_Rendering_XRSystem : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.Rendering.XRSystem");
+        return klass;
+    }
+    static Il2CppObject* GetActiveDisplay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActiveDisplay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool get_displayActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_isHDRDisplayOutputActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isHDRDisplayOutputActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_singlePassAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_singlePassAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_singlePassAllowed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_singlePassAllowed", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_foveatedRenderingCaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_foveatedRenderingCaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_foveatedRenderingCaps(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_foveatedRenderingCaps", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_dumpDebugInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dumpDebugInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_dumpDebugInfo(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dumpDebugInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Initialize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetDisplayMSAASamples(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDisplayMSAASamples", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetDisplayMSAASamples() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDisplayMSAASamples", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void SetOcclusionMeshScale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOcclusionMeshScale", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static float GetOcclusionMeshScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOcclusionMeshScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void SetMirrorViewMode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMirrorViewMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t GetMirrorViewMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMirrorViewMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void SetRenderScale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderScale", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static float GetRenderViewportScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderViewportScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static Il2CppObject* NewLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NewLayout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void EndLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void RenderMirrorView(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderMirrorView", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SetDisplayZRange(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDisplayZRange", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetLayoutOverride(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutOverride", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void XRSystemInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("XRSystemInit", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void RefreshDeviceInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshDeviceInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void CreateDefaultLayout(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDefaultLayout", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ReconfigurePass(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReconfigurePass", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool CanUseSinglePass(Il2CppObject* a0, ::pha::game::XRDisplaySubsystem_XRRenderPass* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanUseSinglePass", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* BuildView(::pha::game::XRDisplaySubsystem_XRRenderPass* a0, ::pha::game::XRDisplaySubsystem_XRRenderParameter* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildView", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* XrRenderTextureDescToUnityRenderTextureDesc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("XrRenderTextureDescToUnityRenderTextureDesc", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* BuildPass(::pha::game::XRDisplaySubsystem_XRRenderPass* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildPass", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

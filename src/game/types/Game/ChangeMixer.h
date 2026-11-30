@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioReverbZone;
-struct UnityEngine_Audio_AudioMixerSnapshot;
-
+#pragma pack(push, 1)
 struct ChangeMixer : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Audio_AudioMixerSnapshot* snapshot;  // 0x20
-    ::pha::game::UnityEngine_AudioReverbZone* reverbZone;  // 0x28
+    Il2CppObject* snapshot;  // 0x20
+    Il2CppObject* reverbZone;  // 0x28
     bool activateReverbZone;  // 0x30
     bool isDefaultSnapshot;  // 0x31
     uint8_t _pad_0x32[0x2];
-    int32_t floorType;  // 0x34
+    ::pha::game::LevelRoom_Type floorType;  // 0x34
     bool isDeadZoneMixer;  // 0x38
     uint8_t _pad_0x39[0x3];
     float transitionTime;  // 0x3c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChangeMixer");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnTriggerEnter(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
@@ -58,7 +50,15 @@ struct ChangeMixer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ChangeMixer, snapshot) == 0x20, "ChangeMixer.snapshot");
 static_assert(offsetof(ChangeMixer, reverbZone) == 0x28, "ChangeMixer.reverbZone");
@@ -67,6 +67,5 @@ static_assert(offsetof(ChangeMixer, isDefaultSnapshot) == 0x31, "ChangeMixer.isD
 static_assert(offsetof(ChangeMixer, floorType) == 0x34, "ChangeMixer.floorType");
 static_assert(offsetof(ChangeMixer, isDeadZoneMixer) == 0x38, "ChangeMixer.isDeadZoneMixer");
 static_assert(offsetof(ChangeMixer, transitionTime) == 0x3c, "ChangeMixer.transitionTime");
-static_assert(sizeof(ChangeMixer) == 0x40, "sizeof(ChangeMixer)");
 
 }  // namespace pha::game

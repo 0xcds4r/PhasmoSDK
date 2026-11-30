@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_Interpreter_NumericConvertInstruction : ::pha::game::System_Linq_Expressions_Interpreter_Instruction {
-    int32_t _from;  // 0x10
-    int32_t _to;  // 0x14
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_NumericConvertInstruction : ::pha::game::System_Linq_Expressions_Interpreter_Instruction {
+    Il2CppObject* _from;  // 0x10
+    Il2CppObject* _to() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
     bool _isLiftedToNull;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.NumericConvertInstruction");
+        return klass;
+    }
+    int32_t Run(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* Convert(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* get_InstructionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InstructionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_ConsumedStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConsumedStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ProducedStack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProducedStack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_NumericConvertInstruction) == 0x20, "sizeof(System_Linq_Expressions_Interpreter_NumericConvertInstruction)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_NumericConvertInstruction, _from) == 0x10, "System_Linq_Expressions_Interpreter_NumericConvertInstruction._from");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_NumericConvertInstruction, _isLiftedToNull) == 0x18, "System_Linq_Expressions_Interpreter_NumericConvertInstruction._isLiftedToNull");
 
 }  // namespace pha::game

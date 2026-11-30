@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_UpaException : ::pha::game::System_Exception {
+#pragma pack(push, 1)
+struct System_Xml_Schema_UpaException : ::pha::game::System_Exception {
     Il2CppObject* particle1;  // 0x90
     Il2CppObject* particle2;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.UpaException");
+        return klass;
+    }
+    Il2CppObject* get_Particle1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Particle1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Particle2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Particle2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_UpaException) == 0xa0, "sizeof(System_Xml_Schema_UpaException)");
+static_assert(offsetof(System_Xml_Schema_UpaException, particle1) == 0x90, "System_Xml_Schema_UpaException.particle1");
+static_assert(offsetof(System_Xml_Schema_UpaException, particle2) == 0x98, "System_Xml_Schema_UpaException.particle2");
 
 }  // namespace pha::game

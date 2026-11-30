@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Utilities_NoThrowGetBinderMember : ::pha::game::System_Dynamic_GetMemberBinder {
-    ::pha::game::System_Dynamic_GetMemberBinder* _innerBinder;  // 0x28
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_NoThrowGetBinderMember : ::pha::game::System_Dynamic_GetMemberBinder {
+    Il2CppObject* _innerBinder;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.NoThrowGetBinderMember");
+        return klass;
+    }
+    Il2CppObject* FallbackGetMember(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FallbackGetMember", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_NoThrowGetBinderMember) == 0x30, "sizeof(Newtonsoft_Json_Utilities_NoThrowGetBinderMember)");
+static_assert(offsetof(Newtonsoft_Json_Utilities_NoThrowGetBinderMember, _innerBinder) == 0x28, "Newtonsoft_Json_Utilities_NoThrowGetBinderMember._innerBinder");
 
 }  // namespace pha::game

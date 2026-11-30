@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_Interpreter_TryFaultHandler;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_EnterTryFaultInstruction : ::pha::game::System_Linq_Expressions_Interpreter_IndexedBranchInstruction {
-    ::pha::game::System_Linq_Expressions_Interpreter_TryFaultHandler* _tryHandler;  // 0x18
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_EnterTryFaultInstruction : ::pha::game::System_Linq_Expressions_Interpreter_IndexedBranchInstruction {
+    Il2CppObject* _tryHandler;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.EnterTryFaultInstruction");
+        return klass;
+    }
+    Il2CppString* get_InstructionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InstructionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_ProducedContinuations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProducedContinuations", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Handler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetTryHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTryHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t Run(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_EnterTryFaultInstruction) == 0x20, "sizeof(System_Linq_Expressions_Interpreter_EnterTryFaultInstruction)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_EnterTryFaultInstruction, _tryHandler) == 0x18, "System_Linq_Expressions_Interpreter_EnterTryFaultInstruction._tryHandler");
 
 }  // namespace pha::game

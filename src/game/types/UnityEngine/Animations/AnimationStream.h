@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Animations_AnimationStream : ::pha::il2cpp::Il2CppObject {
-    uint32_t m_AnimatorBindingsVersion;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t constant;  // 0x18
-    intptr_t input;  // 0x20
-    intptr_t output;  // 0x28
-    intptr_t workspace;  // 0x30
-    intptr_t inputStreamAccessor;  // 0x38
-    intptr_t animationHandleBinder;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Animations_AnimationStream {
+    uint32_t m_AnimatorBindingsVersion;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    Il2CppObject* constant;  // 0x8
+    Il2CppObject* input;  // 0x10
+    Il2CppObject* output;  // 0x18
+    Il2CppObject* workspace;  // 0x20
+    Il2CppObject* inputStreamAccessor;  // 0x28
+    Il2CppObject* animationHandleBinder;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Animations.AnimationStream");
+        return klass;
+    }
+    uint32_t get_animatorBindingsVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animatorBindingsVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    bool get_isValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CheckIsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIsValid", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_deltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float GetDeltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Animations_AnimationStream) == 0x48, "sizeof(UnityEngine_Animations_AnimationStream)");
+static_assert(offsetof(UnityEngine_Animations_AnimationStream, m_AnimatorBindingsVersion) == 0x0, "UnityEngine_Animations_AnimationStream.m_AnimatorBindingsVersion");
+static_assert(offsetof(UnityEngine_Animations_AnimationStream, constant) == 0x8, "UnityEngine_Animations_AnimationStream.constant");
+static_assert(offsetof(UnityEngine_Animations_AnimationStream, input) == 0x10, "UnityEngine_Animations_AnimationStream.input");
+static_assert(offsetof(UnityEngine_Animations_AnimationStream, output) == 0x18, "UnityEngine_Animations_AnimationStream.output");
+static_assert(offsetof(UnityEngine_Animations_AnimationStream, workspace) == 0x20, "UnityEngine_Animations_AnimationStream.workspace");
+static_assert(offsetof(UnityEngine_Animations_AnimationStream, inputStreamAccessor) == 0x28, "UnityEngine_Animations_AnimationStream.inputStreamAccessor");
+static_assert(offsetof(UnityEngine_Animations_AnimationStream, animationHandleBinder) == 0x30, "UnityEngine_Animations_AnimationStream.animationHandleBinder");
 
 }  // namespace pha::game

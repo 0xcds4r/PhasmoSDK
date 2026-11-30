@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_Asttree;
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_Schema_CompiledIdentityConstraint : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlQualifiedName* name;  // 0x10
-    int32_t role;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_Schema_CompiledIdentityConstraint : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* name;  // 0x10
+    ::pha::game::CompiledIdentityConstraint_ConstraintRole role;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Xml_Schema_Asttree* selector;  // 0x20
-    Il2CppArray<::pha::game::System_Xml_Schema_Asttree*>* fields;  // 0x28
-    ::pha::game::System_Xml_XmlQualifiedName* refer;  // 0x30
+    Il2CppObject* selector;  // 0x20
+    Il2CppObject* fields;  // 0x28
+    Il2CppObject* refer;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.CompiledIdentityConstraint");
+        return klass;
+    }
+    ::pha::game::CompiledIdentityConstraint_ConstraintRole get_Role() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Role", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CompiledIdentityConstraint_ConstraintRole>(this);
+    }
+    Il2CppObject* get_Selector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Selector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Fields() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Fields", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_CompiledIdentityConstraint) == 0x38, "sizeof(System_Xml_Schema_CompiledIdentityConstraint)");
+static_assert(offsetof(System_Xml_Schema_CompiledIdentityConstraint, name) == 0x10, "System_Xml_Schema_CompiledIdentityConstraint.name");
+static_assert(offsetof(System_Xml_Schema_CompiledIdentityConstraint, role) == 0x18, "System_Xml_Schema_CompiledIdentityConstraint.role");
+static_assert(offsetof(System_Xml_Schema_CompiledIdentityConstraint, selector) == 0x20, "System_Xml_Schema_CompiledIdentityConstraint.selector");
+static_assert(offsetof(System_Xml_Schema_CompiledIdentityConstraint, fields) == 0x28, "System_Xml_Schema_CompiledIdentityConstraint.fields");
+static_assert(offsetof(System_Xml_Schema_CompiledIdentityConstraint, refer) == 0x30, "System_Xml_Schema_CompiledIdentityConstraint.refer");
 
 }  // namespace pha::game

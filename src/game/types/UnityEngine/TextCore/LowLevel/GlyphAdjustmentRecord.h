@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/TextCore/LowLevel/GlyphValueRecord.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_LowLevel_GlyphAdjustmentRecord {
     uint32_t m_GlyphIndex;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::UnityEngine_TextCore_LowLevel_GlyphValueRecord m_GlyphValueRecord;  // 0x8
+    Il2CppObject* m_GlyphValueRecord;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.LowLevel.GlyphAdjustmentRecord");
+        return klass;
+    }
+    uint32_t get_glyphIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_glyphIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    Il2CppObject* get_glyphValueRecord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_glyphValueRecord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_LowLevel_GlyphAdjustmentRecord) == 0x18, "sizeof(UnityEngine_TextCore_LowLevel_GlyphAdjustmentRecord)");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphAdjustmentRecord, m_GlyphIndex) == 0x0, "UnityEngine_TextCore_LowLevel_GlyphAdjustmentRecord.m_GlyphIndex");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphAdjustmentRecord, m_GlyphValueRecord) == 0x4, "UnityEngine_TextCore_LowLevel_GlyphAdjustmentRecord.m_GlyphValueRecord");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,245 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_XRBaseController;
-struct UnityEngine_XR_Interaction_Toolkit_XRControllerRecording;
+struct XRControllerRecorder_ButtonBypass;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder : ::pha::unity::MonoBehaviour {
     bool m_PlayOnStart;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRControllerRecording* m_Recording;  // 0x28
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseController* m_XRController;  // 0x30
+    Il2CppObject* m_Recording;  // 0x28
+    Il2CppObject* m_InteractorObject;  // 0x30
     bool m_VisitEachFrame;  // 0x38
     uint8_t _pad_0x39[0x7];
     double m_CurrentTime;  // 0x40
-    float _recordingStartTime_k__BackingField;  // 0x48
-    bool m_IsRecording;  // 0x4c
-    bool m_IsPlaying;  // 0x4d
-    uint8_t _pad_0x4e[0x2];
-    double m_LastPlaybackTime;  // 0x50
-    int32_t m_LastFrameIdx;  // 0x58
-    bool m_PrevEnableInputActions;  // 0x5c
-    bool m_PrevEnableInputTracking;  // 0x5d
-    uint8_t _tail_0x5e[0x2];
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* m_Interactor;  // 0x50
+    bool m_IsRecording;  // 0x58
+    bool m_IsPlaying;  // 0x59
+    uint8_t _pad_0x5a[0x6];
+    double m_LastPlaybackTime;  // 0x60
+    int32_t m_LastFrameIdx;  // 0x68
+    bool m_PrevEnableInputActions;  // 0x6c
+    bool m_PrevEnableInputTracking;  // 0x6d
+    uint8_t _pad_0x6e[0x2];
+    Il2CppObject* m_PrevSelectBypass;  // 0x70
+    Il2CppObject* m_PrevActivateBypass;  // 0x78
+    Il2CppObject* m_PrevUIPressBypass;  // 0x80
+    Il2CppObject* m_PrevUIScrollBypass;  // 0x88
+    ::pha::game::XRControllerRecorder_ButtonBypass* m_SelectBypass;  // 0x90
+    ::pha::game::XRControllerRecorder_ButtonBypass* m_ActivateBypass;  // 0x98
+    ::pha::game::XRControllerRecorder_ButtonBypass* m_UIPressBypass;  // 0xa0
+    Il2CppObject* m_UIScrollBypass;  // 0xa8
+    Il2CppObject* m_XRController;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.XRControllerRecorder");
+        return klass;
+    }
+    bool get_playOnStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playOnStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playOnStart(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playOnStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_recording() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_recording", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_recording(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_recording", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_visitEachFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visitEachFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_visitEachFrame(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_visitEachFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isRecording() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRecording", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isRecording(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isRecording", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isPlaying() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPlaying", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isPlaying(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isPlaying", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_currentTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    float get_recordingStartTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_recordingStartTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_recordingStartTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_recordingStartTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetInteractor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInteractor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetInteractor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInteractor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetPlayback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetPlayback", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartPlaying() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartPlaying", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopPlaying() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopPlaying", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdatePlaybackTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlaybackTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetControllerState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetControllerState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_xrController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xrController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_xrController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_xrController", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder) == 0x60, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_PlayOnStart) == 0x20, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_PlayOnStart");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_Recording) == 0x28, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_Recording");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_InteractorObject) == 0x30, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_InteractorObject");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_VisitEachFrame) == 0x38, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_VisitEachFrame");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_CurrentTime) == 0x40, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_CurrentTime");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_Interactor) == 0x50, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_Interactor");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_IsRecording) == 0x58, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_IsRecording");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_IsPlaying) == 0x59, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_IsPlaying");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_LastPlaybackTime) == 0x60, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_LastPlaybackTime");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_LastFrameIdx) == 0x68, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_LastFrameIdx");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_PrevEnableInputActions) == 0x6c, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_PrevEnableInputActions");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_PrevEnableInputTracking) == 0x6d, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_PrevEnableInputTracking");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_PrevSelectBypass) == 0x70, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_PrevSelectBypass");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_PrevActivateBypass) == 0x78, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_PrevActivateBypass");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_PrevUIPressBypass) == 0x80, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_PrevUIPressBypass");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_PrevUIScrollBypass) == 0x88, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_PrevUIScrollBypass");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_SelectBypass) == 0x90, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_SelectBypass");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_ActivateBypass) == 0x98, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_ActivateBypass");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_UIPressBypass) == 0xa0, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_UIPressBypass");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_UIScrollBypass) == 0xa8, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_UIScrollBypass");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder, m_XRController) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_XRControllerRecorder.m_XRController");
 
 }  // namespace pha::game

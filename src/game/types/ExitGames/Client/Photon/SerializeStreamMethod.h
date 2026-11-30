@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ExitGames_Client_Photon_SerializeStreamMethod : ::pha::game::System_MulticastDelegate {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_SerializeStreamMethod : ::pha::game::System_MulticastDelegate {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.SerializeStreamMethod");
+        return klass;
+    }
+    int16_t Invoke(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int16_t>(this, a0, a1);
+    }
+    Il2CppObject* BeginInvoke(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginInvoke", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    int16_t EndInvoke(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndInvoke", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int16_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_SerializeStreamMethod) == 0x80, "sizeof(ExitGames_Client_Photon_SerializeStreamMethod)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_GenericPoser_Map;
+struct GenericPoser_Map;
 
-struct alignas(8) RootMotion_FinalIK_GenericPoser : ::pha::game::RootMotion_FinalIK_Poser {
-    Il2CppArray<::pha::game::RootMotion_FinalIK_GenericPoser_Map*>* maps;  // 0x58
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_GenericPoser : ::pha::game::RootMotion_FinalIK_Poser {
+    ::pha::game::GenericPoser_Map* maps;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.GenericPoser");
+        return klass;
+    }
+    void AutoMapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoMapping", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitiatePoser() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiatePoser", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdatePoser() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePoser", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StoreCurrentPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreCurrentPose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BlendFromLastPose(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlendFromLastPose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FixPoserTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixPoserTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StoreDefaultState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetTargetNamed(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTargetNamed", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_GenericPoser) == 0x60, "sizeof(RootMotion_FinalIK_GenericPoser)");
+static_assert(offsetof(RootMotion_FinalIK_GenericPoser, maps) == 0x78, "RootMotion_FinalIK_GenericPoser.maps");
 
 }  // namespace pha::game

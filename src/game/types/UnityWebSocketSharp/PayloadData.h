@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,77 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityWebSocketSharp_PayloadData : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* _data;  // 0x10
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_PayloadData : ::pha::il2cpp::Il2CppObject {
+    uint8_t _data;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int64_t _extDataLength;  // 0x18
     int64_t _length;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.PayloadData");
+        return klass;
+    }
+    uint16_t get_Code() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Code", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint16_t>(this);
+    }
+    bool get_HasReservedCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasReservedCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t get_ApplicationData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ApplicationData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint64_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this);
+    }
+    void Mask(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Mask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t ToArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_PayloadData) == 0x28, "sizeof(UnityWebSocketSharp_PayloadData)");
+static_assert(offsetof(UnityWebSocketSharp_PayloadData, _data) == 0x10, "UnityWebSocketSharp_PayloadData._data");
+static_assert(offsetof(UnityWebSocketSharp_PayloadData, _extDataLength) == 0x18, "UnityWebSocketSharp_PayloadData._extDataLength");
+static_assert(offsetof(UnityWebSocketSharp_PayloadData, _length) == 0x20, "UnityWebSocketSharp_PayloadData._length");
 
 }  // namespace pha::game

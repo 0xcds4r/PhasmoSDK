@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IK;
-struct RootMotion_FinalIK_TwistSolver;
-
-struct alignas(8) RootMotion_FinalIK_TwistRelaxer : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_IK* ik;  // 0x20
-    Il2CppArray<::pha::game::RootMotion_FinalIK_TwistSolver*>* twistSolvers;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_TwistRelaxer : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
+    Il2CppObject* twistSolvers;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.TwistRelaxer");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPostUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_TwistRelaxer) == 0x30, "sizeof(RootMotion_FinalIK_TwistRelaxer)");
+static_assert(offsetof(RootMotion_FinalIK_TwistRelaxer, ik) == 0x20, "RootMotion_FinalIK_TwistRelaxer.ik");
+static_assert(offsetof(RootMotion_FinalIK_TwistRelaxer, twistSolvers) == 0x28, "RootMotion_FinalIK_TwistRelaxer.twistSolvers");
 
 }  // namespace pha::game

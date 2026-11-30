@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterEngine;
-struct GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterPending;
-
-struct alignas(8) GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater : ::pha::il2cpp::Il2CppObject {
     int32_t level;  // 0x10
     bool noZlibHeaderOrFooter;  // 0x14
     uint8_t _pad_0x15[0x3];
     int32_t state;  // 0x18
     uint8_t _pad_0x1c[0x4];
     int64_t totalOut;  // 0x20
-    ::pha::game::GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterPending* pending;  // 0x28
-    ::pha::game::GameAnalyticsSDK_Net_Utilities_Zip_Compression_DeflaterEngine* engine;  // 0x30
+    Il2CppObject* pending;  // 0x28
+    Il2CppObject* engine;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Net.Utilities.Zip.Compression.Deflater");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_TotalIn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TotalIn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finish() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finish", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsFinished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFinished", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsNeedingInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNeedingInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetInput(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInput", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetLevel(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetStrategy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStrategy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t Deflate(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deflate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater) == 0x38, "sizeof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater)");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater, level) == 0x10, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater.level");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater, noZlibHeaderOrFooter) == 0x14, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater.noZlibHeaderOrFooter");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater, state) == 0x18, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater.state");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater, totalOut) == 0x20, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater.totalOut");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater, pending) == 0x28, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater.pending");
+static_assert(offsetof(GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater, engine) == 0x30, "GameAnalyticsSDK_Net_Utilities_Zip_Compression_Deflater.engine");
 
 }  // namespace pha::game

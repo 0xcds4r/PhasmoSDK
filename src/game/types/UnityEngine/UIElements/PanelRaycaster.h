@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_BaseRuntimePanel;
-
-struct alignas(8) UnityEngine_UIElements_PanelRaycaster : ::pha::game::UnityEngine_EventSystems_BaseRaycaster {
-    ::pha::game::UnityEngine_UIElements_BaseRuntimePanel* m_Panel;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_PanelRaycaster : ::pha::game::UnityEngine_EventSystems_BaseRaycaster {
+    Il2CppObject* m_Panel;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.PanelRaycaster");
+        return klass;
+    }
+    Il2CppObject* get_panel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_panel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_panel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_panel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPanelDestroyed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPanelDestroyed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_selectableGameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectableGameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_sortOrderPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortOrderPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_renderOrderPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderOrderPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Raycast(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_eventCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_PanelRaycaster) == 0x30, "sizeof(UnityEngine_UIElements_PanelRaycaster)");
+static_assert(offsetof(UnityEngine_UIElements_PanelRaycaster, m_Panel) == 0x28, "UnityEngine_UIElements_PanelRaycaster.m_Panel");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_Encoding;
-struct System_Xml_XmlNameTable;
-struct System_Xml_XmlNamespaceManager;
-
-struct alignas(8) System_Xml_XmlParserContext : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlNameTable* _nt;  // 0x10
-    ::pha::game::System_Xml_XmlNamespaceManager* _nsMgr;  // 0x18
-    ::pha::il2cpp::Il2CppString* _docTypeName;  // 0x20
-    ::pha::il2cpp::Il2CppString* _pubId;  // 0x28
-    ::pha::il2cpp::Il2CppString* _sysId;  // 0x30
-    ::pha::il2cpp::Il2CppString* _internalSubset;  // 0x38
-    ::pha::il2cpp::Il2CppString* _xmlLang;  // 0x40
-    int32_t _xmlSpace;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::il2cpp::Il2CppString* _baseURI;  // 0x50
-    ::pha::game::System_Text_Encoding* _encoding;  // 0x58
+#pragma pack(push, 1)
+struct System_Xml_XmlParserContext : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _nt;  // 0x10
+    Il2CppObject* _nsMgr;  // 0x18
+    Il2CppString* _docTypeName;  // 0x20
+    Il2CppString* _pubId;  // 0x28
+    Il2CppString* _sysId;  // 0x30
+    Il2CppString* _internalSubset;  // 0x38
+    Il2CppString* _xmlLang;  // 0x40
+    Il2CppObject* _xmlSpace;  // 0x48
+    Il2CppString* _baseURI;  // 0x50
+    Il2CppObject* _encoding;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlParserContext");
+        return klass;
+    }
+    Il2CppObject* get_NameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NamespaceManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamespaceManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_DocTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DocTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_PublicId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublicId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_SystemId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SystemId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_BaseURI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseURI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_InternalSubset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalSubset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_XmlLang() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlLang", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_XmlSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Encoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Encoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_HasDtdInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasDtdInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlParserContext) == 0x60, "sizeof(System_Xml_XmlParserContext)");
+static_assert(offsetof(System_Xml_XmlParserContext, _nt) == 0x10, "System_Xml_XmlParserContext._nt");
+static_assert(offsetof(System_Xml_XmlParserContext, _nsMgr) == 0x18, "System_Xml_XmlParserContext._nsMgr");
+static_assert(offsetof(System_Xml_XmlParserContext, _docTypeName) == 0x20, "System_Xml_XmlParserContext._docTypeName");
+static_assert(offsetof(System_Xml_XmlParserContext, _pubId) == 0x28, "System_Xml_XmlParserContext._pubId");
+static_assert(offsetof(System_Xml_XmlParserContext, _sysId) == 0x30, "System_Xml_XmlParserContext._sysId");
+static_assert(offsetof(System_Xml_XmlParserContext, _internalSubset) == 0x38, "System_Xml_XmlParserContext._internalSubset");
+static_assert(offsetof(System_Xml_XmlParserContext, _xmlLang) == 0x40, "System_Xml_XmlParserContext._xmlLang");
+static_assert(offsetof(System_Xml_XmlParserContext, _xmlSpace) == 0x48, "System_Xml_XmlParserContext._xmlSpace");
+static_assert(offsetof(System_Xml_XmlParserContext, _baseURI) == 0x50, "System_Xml_XmlParserContext._baseURI");
+static_assert(offsetof(System_Xml_XmlParserContext, _encoding) == 0x58, "System_Xml_XmlParserContext._encoding");
 
 }  // namespace pha::game

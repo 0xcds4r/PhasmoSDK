@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_TextureRegistry;
-
-struct alignas(8) UnityEngine_UIElements_AtlasBase : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_TextureRegistry* textureRegistry;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_AtlasBase : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* textureRegistry;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.AtlasBase");
+        return klass;
+    }
+    bool TryGetAtlas(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetAtlas", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void ReturnAtlas(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReturnAtlas", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAssignedToPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAssignedToPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRemovedFromPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRemovedFromPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnUpdateDynamicTextures(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdateDynamicTextures", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeAssignedToPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeAssignedToPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeRemovedFromPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeRemovedFromPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeUpdateDynamicTextures(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeUpdateDynamicTextures", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void RepaintTexturedElements(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RepaintTexturedElements", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void SetDynamicTexture(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDynamicTexture", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_AtlasBase) == 0x18, "sizeof(UnityEngine_UIElements_AtlasBase)");
+static_assert(offsetof(UnityEngine_UIElements_AtlasBase, textureRegistry) == 0x10, "UnityEngine_UIElements_AtlasBase.textureRegistry");
 
 }  // namespace pha::game

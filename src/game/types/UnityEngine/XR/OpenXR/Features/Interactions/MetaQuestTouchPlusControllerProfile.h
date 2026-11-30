@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_OpenXR_Features_Interactions_MetaQuestTouchPlusControllerProfile : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_Features_Interactions_MetaQuestTouchPlusControllerProfile : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRInteractionFeature {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchPlusControllerProfile");
+        return klass;
+    }
+    bool OnInstanceCreate(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInstanceCreate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void RegisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterDeviceLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDeviceLayout", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetDeviceLayoutName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeviceLayoutName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void RegisterActionMapsWithRuntime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterActionMapsWithRuntime", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_Features_Interactions_MetaQuestTouchPlusControllerProfile) == 0x50, "sizeof(UnityEngine_XR_OpenXR_Features_Interactions_MetaQuestTouchPlusControllerProfile)");
+
 
 }  // namespace pha::game

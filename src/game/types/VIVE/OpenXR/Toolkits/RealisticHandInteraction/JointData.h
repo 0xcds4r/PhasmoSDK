@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData {
-    ::pha::unity::Vector3 position;  // 0x0
-    ::pha::unity::Quaternion rotation;  // 0xc
-    ::pha::unity::Vector3 velocity;  // 0x1c
+    Il2CppObject* position;  // 0x0
+    uint8_t _pad_0x8[0x4];
+    Il2CppObject* rotation;  // 0xc
+    uint8_t _pad_0x14[0x8];
+    Il2CppObject* velocity;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.JointData");
+        return klass;
+    }
+    static Il2CppObject* get_identity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_identity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Update(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData) == 0x28, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData, position) == 0x0, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData.position");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData, rotation) == 0xc, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData.rotation");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData, velocity) == 0x1c, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData.velocity");
 
 }  // namespace pha::game

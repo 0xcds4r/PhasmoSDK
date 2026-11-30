@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IReadOnlyDictionary_string__ConfigurationEntry_;
-struct Unity_Services_Core_Internal_Serialization_IJsonSerializer;
-
-struct alignas(8) Unity_Services_Core_Configuration_ProjectConfiguration : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_IReadOnlyDictionary_string__ConfigurationEntry_* m_ConfigValues;  // 0x10
-    ::pha::game::Unity_Services_Core_Internal_Serialization_IJsonSerializer* _Serializer_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Core_Configuration_ProjectConfiguration : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ConfigValues;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Configuration.ProjectConfiguration");
+        return klass;
+    }
+    bool GetBool(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBool", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* GetString(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Configuration_ProjectConfiguration) == 0x20, "sizeof(Unity_Services_Core_Configuration_ProjectConfiguration)");
+static_assert(offsetof(Unity_Services_Core_Configuration_ProjectConfiguration, m_ConfigValues) == 0x10, "Unity_Services_Core_Configuration_ProjectConfiguration.m_ConfigValues");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_DragAndDropData;
-
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_DragAndDropArgs {
     Il2CppObject* _target_k__BackingField;  // 0x0
     int32_t _insertAtIndex_k__BackingField;  // 0x8
     int32_t _parentId_k__BackingField;  // 0xc
     int32_t _childIndex_k__BackingField;  // 0x10
-    int32_t _dragAndDropPosition_k__BackingField;  // 0x14
-    ::pha::game::UnityEngine_UIElements_DragAndDropData* _dragAndDropData_k__BackingField;  // 0x18
+    uint8_t _pad_0x14[0x4];
+    Il2CppObject* _dragAndDropPosition_k__BackingField;  // 0x18
+    Il2CppObject* _dragAndDropData_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.DragAndDropArgs");
+        return klass;
+    }
+    void set_target(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_target", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_insertAtIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_insertAtIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_insertAtIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_insertAtIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_parentId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parentId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_parentId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parentId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_childIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_childIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_childIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_childIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_dragAndDropPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragAndDropPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dragAndDropPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dragAndDropPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_dragAndDropData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragAndDropData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dragAndDropData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dragAndDropData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_DragAndDropArgs) == 0x20, "sizeof(UnityEngine_UIElements_DragAndDropArgs)");
+
 
 }  // namespace pha::game

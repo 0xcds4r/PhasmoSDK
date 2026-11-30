@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_ReusableListViewItem : ::pha::game::UnityEngine_UIElements_ReusableCollectionItem {
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Container;  // 0x48
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_DragHandle;  // 0x50
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_ItemContainer;  // 0x58
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ReusableListViewItem : ::pha::game::UnityEngine_UIElements_ReusableCollectionItem {
+    Il2CppObject* m_Container;  // 0x48
+    Il2CppObject* m_DragHandle;  // 0x50
+    Il2CppObject* m_ItemContainer;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ReusableListViewItem");
+        return klass;
+    }
+    Il2CppObject* get_rootElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Init(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateHierarchy(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateHierarchy", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void UpdateDragHandle(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDragHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetDragHandleEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDragHandleEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PreAttachElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreAttachElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DetachElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DetachElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDragGhost(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDragGhost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGeometryChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGeometryChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ReusableListViewItem) == 0x60, "sizeof(UnityEngine_UIElements_ReusableListViewItem)");
+static_assert(offsetof(UnityEngine_UIElements_ReusableListViewItem, m_Container) == 0x48, "UnityEngine_UIElements_ReusableListViewItem.m_Container");
+static_assert(offsetof(UnityEngine_UIElements_ReusableListViewItem, m_DragHandle) == 0x50, "UnityEngine_UIElements_ReusableListViewItem.m_DragHandle");
+static_assert(offsetof(UnityEngine_UIElements_ReusableListViewItem, m_ItemContainer) == 0x58, "UnityEngine_UIElements_ReusableListViewItem.m_ItemContainer");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Photon/Pun/MonoBehaviourPun.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,79 +32,102 @@ using il2cpp::Il2CppString;
 
 struct Door;
 struct Drawer;
-struct Photon_Pun_PhotonTransformView;
-struct Photon_Pun_PhotonView;
-struct Photon_Realtime_Player;
-struct System_Collections_Generic_List_GameObject_;
-struct UnityEngine_Events_UnityEvent;
+struct Player;
+struct Prop;
+struct VRBeltGrabbable;
 struct VRGrabbable;
 
-struct PhotonObjectInteract : ::pha::unity::MonoBehaviour {
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
-    ::pha::game::Photon_Pun_PhotonTransformView* transformView;  // 0x28
+#pragma pack(push, 1)
+struct PhotonObjectInteract : ::pha::game::Photon_Pun_MonoBehaviourPun {
+    Il2CppObject* transformView;  // 0x28
     ::pha::game::VRGrabbable* vrPropGrab;  // 0x30
-    ::pha::unity::Rigidbody* rigidBody;  // 0x38
-    uint8_t _pad_0x40[0x1];
-    bool isProp;  // 0x41
-    bool isItem;  // 0x42
-    bool isGrabbable;  // 0x43
-    bool isDroppable;  // 0x44
-    bool isUsable;  // 0x45
-    bool useOnlyIfGrabbed;  // 0x46
-    bool bothHandsOnPCGrab;  // 0x47
-    ::pha::game::Drawer* drawer;  // 0x48
-    ::pha::game::Door* door;  // 0x50
-    Il2CppArray<::pha::unity::Collider*>* nonParentObjectColliders;  // 0x58
-    Il2CppArray<::pha::unity::Collider*>* mainObjectColliders;  // 0x60
-    Il2CppArray<::pha::unity::Collider*>* ignoreColliders;  // 0x68
-    float throwMultiplier;  // 0x70
-    uint8_t _pad_0x74[0x4];
-    ::pha::unity::Transform* emfOverride;  // 0x78
-    ::pha::game::UnityEngine_Events_UnityEvent* OnUse;  // 0x80
-    ::pha::game::UnityEngine_Events_UnityEvent* OnStopUse;  // 0x88
-    ::pha::game::UnityEngine_Events_UnityEvent* OnGrabbed;  // 0x90
-    ::pha::game::UnityEngine_Events_UnityEvent* OnUnGrabbed;  // 0x98
-    ::pha::game::UnityEngine_Events_UnityEvent* OnPCGrabbed;  // 0xa0
-    ::pha::game::UnityEngine_Events_UnityEvent* OnPCUnGrabbed;  // 0xa8
-    ::pha::game::UnityEngine_Events_UnityEvent* OnPCStopUse;  // 0xb0
-    ::pha::game::UnityEngine_Events_UnityEvent* OnPCSecondaryUse;  // 0xb8
-    ::pha::game::UnityEngine_Events_UnityEvent* OnPCSecondaryUseUnpress;  // 0xc0
-    bool isGrabbed;  // 0xc8
-    bool isOnPlayer;  // 0xc9
-    bool isElectricOnForHunt;  // 0xca
-    uint8_t _pad_0xcb[0x5];
-    ::pha::unity::GameObject* myLeftHandModel;  // 0xd0
-    ::pha::game::System_Collections_Generic_List_GameObject_* myLeftHandModels;  // 0xd8
-    ::pha::unity::GameObject* myRightHandModel;  // 0xe0
-    ::pha::game::System_Collections_Generic_List_GameObject_* myRightHandModels;  // 0xe8
-    ::pha::unity::Vector3 spawnPoint;  // 0xf0
-    ::pha::unity::Quaternion spawnRotation;  // 0xfc
-    ::pha::unity::Vector3 localPlayerPosition;  // 0x10c
-    ::pha::unity::Vector3 localPlayerRotation;  // 0x118
-    uint8_t _pad_0x124[0x4];
-    ::pha::unity::GameObject* leftActiveHand;  // 0x128
-    ::pha::unity::GameObject* rightActiveHand;  // 0x130
-    ::pha::unity::Transform* doorHoldPosition;  // 0x138
+    Il2CppObject* rigidBody;  // 0x38
+    bool field_40;  // 0x40
+    bool field_41;  // 0x41
+    bool field_42;  // 0x42
+    bool field_43;  // 0x43
+    bool field_44;  // 0x44
+    bool field_45;  // 0x45
+    bool field_46;  // 0x46
+    bool field_47;  // 0x47
+    bool field_48;  // 0x48
+    bool field_49;  // 0x49
+    bool field_4a;  // 0x4a
+    bool field_4b;  // 0x4b
+    bool field_4c;  // 0x4c
+    bool ignoreCollisionsWithVRPlayers;  // 0x4d
+    uint8_t _pad_0x4e[0x2];
+    ::pha::game::Drawer* drawer;  // 0x50
+    ::pha::game::Door* door;  // 0x58
+    bool field_60;  // 0x60
+    uint8_t _pad_0x61[0x7];
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    float throwMultiplier;  // 0x80
+    uint8_t _pad_0x84[0x4];
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* field_90;  // 0x90
+    Il2CppObject* field_98;  // 0x98
+    Il2CppObject* field_a0;  // 0xa0
+    Il2CppObject* field_a8;  // 0xa8
+    Il2CppObject* field_b0;  // 0xb0
+    Il2CppObject* field_b8;  // 0xb8
+    Il2CppObject* field_c0;  // 0xc0
+    Il2CppObject* field_c8;  // 0xc8
+    Il2CppObject* field_d0;  // 0xd0
+    Il2CppObject* field_d8;  // 0xd8
+    Il2CppObject* field_e0;  // 0xe0
+    bool field_e8;  // 0xe8
+    bool field_e9;  // 0xe9
+    bool field_ea;  // 0xea
+    bool field_eb;  // 0xeb
+    Il2CppObject* field_ec;  // 0xec
+    uint8_t _pad_0xf4[0x4];
+    Il2CppObject* spawnRotation;  // 0xf8
+    uint8_t _pad_0x100[0x8];
+    ::pha::game::Prop* field_108;  // 0x108
+    bool field_110;  // 0x110
+    bool field_111;  // 0x111
+    bool field_112;  // 0x112
+    uint8_t _pad_0x113[0x1];
+    Il2CppObject* field_114;  // 0x114
+    uint8_t _pad_0x11c[0x4];
+    Il2CppObject* field_120;  // 0x120
+    uint8_t _pad_0x128[0x8];
+    Il2CppObject* field_130;  // 0x130
+    ::pha::game::VRBeltGrabbable* beltGrabbable;  // 0x138
+    Il2CppObject* field_140;  // 0x140
+    Il2CppObject* field_148;  // 0x148
+    Il2CppObject* field_150;  // 0x150
+    Il2CppObject* field_158;  // 0x158
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PhotonObjectInteract");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void AddGrabbedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddGrabbedEvent", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void AddPCStopHoldUseEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPCStopHoldUseEvent", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void AddUnGrabbedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUnGrabbedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
         if (!method) {
             return;
         }
@@ -114,43 +140,29 @@ struct PhotonObjectInteract : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void FreezeRigidbody(bool a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FreezeRigidbody", 2);
+    bool get_frozen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_frozen", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, a0, a1);
+        return method.Invoke<bool>(this);
     }
-    void FreezeRigidbodyNetworked(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FreezeRigidbodyNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnOwnerChange(::pha::game::Photon_Realtime_Player* a0, ::pha::game::Photon_Realtime_Player* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnOwnerChange", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void ForceDrop(bool a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceDrop", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void ForceDropNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceDropNetworked", 1);
+    void RemovePCStopHoldUseEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePCStopHoldUseEvent", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void ResetPropRigidbody() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetPropRigidbody", 0);
+    void AddOnUseNotifyGhostEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOnUseNotifyGhostEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
         if (!method) {
             return;
         }
@@ -163,19 +175,26 @@ struct PhotonObjectInteract : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void TurnRightHand(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnRightHand", 1);
+    void AddPCStopUseEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPCStopUseEvent", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void TurnLeftHand(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnLeftHand", 1);
+    void AddStopEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddStopEvent", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void AddUseEvent(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AddUseEvent", 1);
@@ -191,22 +210,22 @@ struct PhotonObjectInteract : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void AddStopEvent(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddStopEvent", 1);
+    void FreezeRigidbodyNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreezeRigidbodyNetworked", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1);
     }
-    void RemoveStopEvent(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveStopEvent", 1);
+    void RemoveOnUseNotifyGhostEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveOnUseNotifyGhostEvent", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    void AddGrabbedEvent(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddGrabbedEvent", 1);
+    void AddPCGrabbedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPCGrabbedEvent", 1);
         if (!method) {
             return;
         }
@@ -219,15 +238,15 @@ struct PhotonObjectInteract : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void AddUnGrabbedEvent(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddUnGrabbedEvent", 1);
+    void AddUseNetworkedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUseNetworkedEvent", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void AddPCGrabbedEvent(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddPCGrabbedEvent", 1);
+    void AddHoldUseEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddHoldUseEvent", 1);
         if (!method) {
             return;
         }
@@ -240,22 +259,57 @@ struct PhotonObjectInteract : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void AddPCUnGrabbedEvent(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddPCUnGrabbedEvent", 1);
+    void RemoveHoldUseEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveHoldUseEvent", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void AddPCStopUseEvent(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddPCStopUseEvent", 1);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
     void AddPCSecondaryUseEvent(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AddPCSecondaryUseEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddUnGrabbedAnyPlayerEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUnGrabbedAnyPlayerEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnOwnerChange(::pha::game::Player* a0, ::pha::game::Player* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnOwnerChange", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FreezeRigidbody(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreezeRigidbody", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddPCUnGrabbedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPCUnGrabbedEvent", 1);
         if (!method) {
             return;
         }
@@ -275,91 +329,97 @@ struct PhotonObjectInteract : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void AddUnGrabbedAnyPlayerEvent(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddUnGrabbedAnyPlayerEvent", 1);
+    void ForceDrop(bool a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceDrop", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ToggleColliders(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleColliders", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void Reset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+    void RemoveStopEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveStopEvent", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void InvokeOnGrabbedByAnyPlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnGrabbedByAnyPlayer", 0);
+    void ForceDropNetworked(bool a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceDropNetworked", 3);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
-    }
-    void InvokeOnUnGrabbedByAnyPlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOnUnGrabbedByAnyPlayer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool get_frozen() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_frozen", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
+        method.Invoke<void>(this, a0, a1, a2);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(PhotonObjectInteract, view) == 0x20, "PhotonObjectInteract.view");
 static_assert(offsetof(PhotonObjectInteract, transformView) == 0x28, "PhotonObjectInteract.transformView");
 static_assert(offsetof(PhotonObjectInteract, vrPropGrab) == 0x30, "PhotonObjectInteract.vrPropGrab");
 static_assert(offsetof(PhotonObjectInteract, rigidBody) == 0x38, "PhotonObjectInteract.rigidBody");
-static_assert(offsetof(PhotonObjectInteract, isProp) == 0x41, "PhotonObjectInteract.isProp");
-static_assert(offsetof(PhotonObjectInteract, isItem) == 0x42, "PhotonObjectInteract.isItem");
-static_assert(offsetof(PhotonObjectInteract, isGrabbable) == 0x43, "PhotonObjectInteract.isGrabbable");
-static_assert(offsetof(PhotonObjectInteract, isDroppable) == 0x44, "PhotonObjectInteract.isDroppable");
-static_assert(offsetof(PhotonObjectInteract, isUsable) == 0x45, "PhotonObjectInteract.isUsable");
-static_assert(offsetof(PhotonObjectInteract, useOnlyIfGrabbed) == 0x46, "PhotonObjectInteract.useOnlyIfGrabbed");
-static_assert(offsetof(PhotonObjectInteract, bothHandsOnPCGrab) == 0x47, "PhotonObjectInteract.bothHandsOnPCGrab");
-static_assert(offsetof(PhotonObjectInteract, drawer) == 0x48, "PhotonObjectInteract.drawer");
-static_assert(offsetof(PhotonObjectInteract, door) == 0x50, "PhotonObjectInteract.door");
-static_assert(offsetof(PhotonObjectInteract, nonParentObjectColliders) == 0x58, "PhotonObjectInteract.nonParentObjectColliders");
-static_assert(offsetof(PhotonObjectInteract, mainObjectColliders) == 0x60, "PhotonObjectInteract.mainObjectColliders");
-static_assert(offsetof(PhotonObjectInteract, ignoreColliders) == 0x68, "PhotonObjectInteract.ignoreColliders");
-static_assert(offsetof(PhotonObjectInteract, throwMultiplier) == 0x70, "PhotonObjectInteract.throwMultiplier");
-static_assert(offsetof(PhotonObjectInteract, emfOverride) == 0x78, "PhotonObjectInteract.emfOverride");
-static_assert(offsetof(PhotonObjectInteract, OnUse) == 0x80, "PhotonObjectInteract.OnUse");
-static_assert(offsetof(PhotonObjectInteract, OnStopUse) == 0x88, "PhotonObjectInteract.OnStopUse");
-static_assert(offsetof(PhotonObjectInteract, OnGrabbed) == 0x90, "PhotonObjectInteract.OnGrabbed");
-static_assert(offsetof(PhotonObjectInteract, OnUnGrabbed) == 0x98, "PhotonObjectInteract.OnUnGrabbed");
-static_assert(offsetof(PhotonObjectInteract, OnPCGrabbed) == 0xa0, "PhotonObjectInteract.OnPCGrabbed");
-static_assert(offsetof(PhotonObjectInteract, OnPCUnGrabbed) == 0xa8, "PhotonObjectInteract.OnPCUnGrabbed");
-static_assert(offsetof(PhotonObjectInteract, OnPCStopUse) == 0xb0, "PhotonObjectInteract.OnPCStopUse");
-static_assert(offsetof(PhotonObjectInteract, OnPCSecondaryUse) == 0xb8, "PhotonObjectInteract.OnPCSecondaryUse");
-static_assert(offsetof(PhotonObjectInteract, OnPCSecondaryUseUnpress) == 0xc0, "PhotonObjectInteract.OnPCSecondaryUseUnpress");
-static_assert(offsetof(PhotonObjectInteract, isGrabbed) == 0xc8, "PhotonObjectInteract.isGrabbed");
-static_assert(offsetof(PhotonObjectInteract, isOnPlayer) == 0xc9, "PhotonObjectInteract.isOnPlayer");
-static_assert(offsetof(PhotonObjectInteract, isElectricOnForHunt) == 0xca, "PhotonObjectInteract.isElectricOnForHunt");
-static_assert(offsetof(PhotonObjectInteract, myLeftHandModel) == 0xd0, "PhotonObjectInteract.myLeftHandModel");
-static_assert(offsetof(PhotonObjectInteract, myLeftHandModels) == 0xd8, "PhotonObjectInteract.myLeftHandModels");
-static_assert(offsetof(PhotonObjectInteract, myRightHandModel) == 0xe0, "PhotonObjectInteract.myRightHandModel");
-static_assert(offsetof(PhotonObjectInteract, myRightHandModels) == 0xe8, "PhotonObjectInteract.myRightHandModels");
-static_assert(offsetof(PhotonObjectInteract, spawnPoint) == 0xf0, "PhotonObjectInteract.spawnPoint");
-static_assert(offsetof(PhotonObjectInteract, spawnRotation) == 0xfc, "PhotonObjectInteract.spawnRotation");
-static_assert(offsetof(PhotonObjectInteract, localPlayerPosition) == 0x10c, "PhotonObjectInteract.localPlayerPosition");
-static_assert(offsetof(PhotonObjectInteract, localPlayerRotation) == 0x118, "PhotonObjectInteract.localPlayerRotation");
-static_assert(offsetof(PhotonObjectInteract, leftActiveHand) == 0x128, "PhotonObjectInteract.leftActiveHand");
-static_assert(offsetof(PhotonObjectInteract, rightActiveHand) == 0x130, "PhotonObjectInteract.rightActiveHand");
-static_assert(offsetof(PhotonObjectInteract, doorHoldPosition) == 0x138, "PhotonObjectInteract.doorHoldPosition");
-static_assert(sizeof(PhotonObjectInteract) == 0x140, "sizeof(PhotonObjectInteract)");
+static_assert(offsetof(PhotonObjectInteract, field_40) == 0x40, "PhotonObjectInteract.field_40");
+static_assert(offsetof(PhotonObjectInteract, field_41) == 0x41, "PhotonObjectInteract.field_41");
+static_assert(offsetof(PhotonObjectInteract, field_42) == 0x42, "PhotonObjectInteract.field_42");
+static_assert(offsetof(PhotonObjectInteract, field_43) == 0x43, "PhotonObjectInteract.field_43");
+static_assert(offsetof(PhotonObjectInteract, field_44) == 0x44, "PhotonObjectInteract.field_44");
+static_assert(offsetof(PhotonObjectInteract, field_45) == 0x45, "PhotonObjectInteract.field_45");
+static_assert(offsetof(PhotonObjectInteract, field_46) == 0x46, "PhotonObjectInteract.field_46");
+static_assert(offsetof(PhotonObjectInteract, field_47) == 0x47, "PhotonObjectInteract.field_47");
+static_assert(offsetof(PhotonObjectInteract, field_48) == 0x48, "PhotonObjectInteract.field_48");
+static_assert(offsetof(PhotonObjectInteract, field_49) == 0x49, "PhotonObjectInteract.field_49");
+static_assert(offsetof(PhotonObjectInteract, field_4a) == 0x4a, "PhotonObjectInteract.field_4a");
+static_assert(offsetof(PhotonObjectInteract, field_4b) == 0x4b, "PhotonObjectInteract.field_4b");
+static_assert(offsetof(PhotonObjectInteract, field_4c) == 0x4c, "PhotonObjectInteract.field_4c");
+static_assert(offsetof(PhotonObjectInteract, ignoreCollisionsWithVRPlayers) == 0x4d, "PhotonObjectInteract.ignoreCollisionsWithVRPlayers");
+static_assert(offsetof(PhotonObjectInteract, drawer) == 0x50, "PhotonObjectInteract.drawer");
+static_assert(offsetof(PhotonObjectInteract, door) == 0x58, "PhotonObjectInteract.door");
+static_assert(offsetof(PhotonObjectInteract, field_60) == 0x60, "PhotonObjectInteract.field_60");
+static_assert(offsetof(PhotonObjectInteract, field_68) == 0x68, "PhotonObjectInteract.field_68");
+static_assert(offsetof(PhotonObjectInteract, field_70) == 0x70, "PhotonObjectInteract.field_70");
+static_assert(offsetof(PhotonObjectInteract, field_78) == 0x78, "PhotonObjectInteract.field_78");
+static_assert(offsetof(PhotonObjectInteract, throwMultiplier) == 0x80, "PhotonObjectInteract.throwMultiplier");
+static_assert(offsetof(PhotonObjectInteract, field_88) == 0x88, "PhotonObjectInteract.field_88");
+static_assert(offsetof(PhotonObjectInteract, field_90) == 0x90, "PhotonObjectInteract.field_90");
+static_assert(offsetof(PhotonObjectInteract, field_98) == 0x98, "PhotonObjectInteract.field_98");
+static_assert(offsetof(PhotonObjectInteract, field_a0) == 0xa0, "PhotonObjectInteract.field_a0");
+static_assert(offsetof(PhotonObjectInteract, field_a8) == 0xa8, "PhotonObjectInteract.field_a8");
+static_assert(offsetof(PhotonObjectInteract, field_b0) == 0xb0, "PhotonObjectInteract.field_b0");
+static_assert(offsetof(PhotonObjectInteract, field_b8) == 0xb8, "PhotonObjectInteract.field_b8");
+static_assert(offsetof(PhotonObjectInteract, field_c0) == 0xc0, "PhotonObjectInteract.field_c0");
+static_assert(offsetof(PhotonObjectInteract, field_c8) == 0xc8, "PhotonObjectInteract.field_c8");
+static_assert(offsetof(PhotonObjectInteract, field_d0) == 0xd0, "PhotonObjectInteract.field_d0");
+static_assert(offsetof(PhotonObjectInteract, field_d8) == 0xd8, "PhotonObjectInteract.field_d8");
+static_assert(offsetof(PhotonObjectInteract, field_e0) == 0xe0, "PhotonObjectInteract.field_e0");
+static_assert(offsetof(PhotonObjectInteract, field_e8) == 0xe8, "PhotonObjectInteract.field_e8");
+static_assert(offsetof(PhotonObjectInteract, field_e9) == 0xe9, "PhotonObjectInteract.field_e9");
+static_assert(offsetof(PhotonObjectInteract, field_ea) == 0xea, "PhotonObjectInteract.field_ea");
+static_assert(offsetof(PhotonObjectInteract, field_eb) == 0xeb, "PhotonObjectInteract.field_eb");
+static_assert(offsetof(PhotonObjectInteract, field_ec) == 0xec, "PhotonObjectInteract.field_ec");
+static_assert(offsetof(PhotonObjectInteract, spawnRotation) == 0xf8, "PhotonObjectInteract.spawnRotation");
+static_assert(offsetof(PhotonObjectInteract, field_108) == 0x108, "PhotonObjectInteract.field_108");
+static_assert(offsetof(PhotonObjectInteract, field_110) == 0x110, "PhotonObjectInteract.field_110");
+static_assert(offsetof(PhotonObjectInteract, field_111) == 0x111, "PhotonObjectInteract.field_111");
+static_assert(offsetof(PhotonObjectInteract, field_112) == 0x112, "PhotonObjectInteract.field_112");
+static_assert(offsetof(PhotonObjectInteract, field_114) == 0x114, "PhotonObjectInteract.field_114");
+static_assert(offsetof(PhotonObjectInteract, field_120) == 0x120, "PhotonObjectInteract.field_120");
+static_assert(offsetof(PhotonObjectInteract, field_130) == 0x130, "PhotonObjectInteract.field_130");
+static_assert(offsetof(PhotonObjectInteract, beltGrabbable) == 0x138, "PhotonObjectInteract.beltGrabbable");
+static_assert(offsetof(PhotonObjectInteract, field_140) == 0x140, "PhotonObjectInteract.field_140");
+static_assert(offsetof(PhotonObjectInteract, field_148) == 0x148, "PhotonObjectInteract.field_148");
+static_assert(offsetof(PhotonObjectInteract, field_150) == 0x150, "PhotonObjectInteract.field_150");
+static_assert(offsetof(PhotonObjectInteract, field_158) == 0x158, "PhotonObjectInteract.field_158");
 
 }  // namespace pha::game

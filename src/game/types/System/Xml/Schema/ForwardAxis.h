@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_DoubleLinkAxis;
-
-struct alignas(8) System_Xml_Schema_ForwardAxis : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_Schema_DoubleLinkAxis* _topNode;  // 0x10
-    ::pha::game::System_Xml_Schema_DoubleLinkAxis* _rootNode;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_Schema_ForwardAxis : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _topNode;  // 0x10
+    Il2CppObject* _rootNode;  // 0x18
     bool _isAttribute;  // 0x20
     bool _isDss;  // 0x21
     bool _isSelfAxis;  // 0x22
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.ForwardAxis");
+        return klass;
+    }
+    Il2CppObject* get_RootNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RootNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TopNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TopNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsDss() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDss", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsSelfAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSelfAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x23[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_ForwardAxis) == 0x28, "sizeof(System_Xml_Schema_ForwardAxis)");
+static_assert(offsetof(System_Xml_Schema_ForwardAxis, _topNode) == 0x10, "System_Xml_Schema_ForwardAxis._topNode");
+static_assert(offsetof(System_Xml_Schema_ForwardAxis, _rootNode) == 0x18, "System_Xml_Schema_ForwardAxis._rootNode");
+static_assert(offsetof(System_Xml_Schema_ForwardAxis, _isAttribute) == 0x20, "System_Xml_Schema_ForwardAxis._isAttribute");
+static_assert(offsetof(System_Xml_Schema_ForwardAxis, _isDss) == 0x21, "System_Xml_Schema_ForwardAxis._isDss");
+static_assert(offsetof(System_Xml_Schema_ForwardAxis, _isSelfAxis) == 0x22, "System_Xml_Schema_ForwardAxis._isSelfAxis");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,75 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_MethodBase;
-struct System_Type;
-
-struct alignas(8) System_UnitySerializationHolder : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Type*>* m_instantiation;  // 0x10
-    Il2CppArray<int32_t>* m_elementTypes;  // 0x18
+#pragma pack(push, 1)
+struct System_UnitySerializationHolder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_instantiation;  // 0x10
+    int32_t m_elementTypes;  // 0x18
+    uint8_t _pad_0x1c[0x4];
     int32_t m_genericParameterPosition;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Type* m_declaringType;  // 0x28
-    ::pha::game::System_Reflection_MethodBase* m_declaringMethod;  // 0x30
-    ::pha::il2cpp::Il2CppString* m_data;  // 0x38
-    ::pha::il2cpp::Il2CppString* m_assemblyName;  // 0x40
+    Il2CppObject* m_declaringType;  // 0x28
+    Il2CppObject* m_declaringMethod;  // 0x30
+    Il2CppString* m_data;  // 0x38
+    Il2CppString* m_assemblyName;  // 0x40
     int32_t m_unityType;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.UnitySerializationHolder");
+        return klass;
+    }
+    static Il2CppObject* AddElementTypes(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddElementTypes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* MakeElementTypes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeElementTypes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void GetUnitySerializationInfo(Il2CppObject* a0, int32_t a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnitySerializationInfo", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    void ThrowInsufficientInformation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowInsufficientInformation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetRealObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRealObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_UnitySerializationHolder) == 0x50, "sizeof(System_UnitySerializationHolder)");
+static_assert(offsetof(System_UnitySerializationHolder, m_instantiation) == 0x10, "System_UnitySerializationHolder.m_instantiation");
+static_assert(offsetof(System_UnitySerializationHolder, m_elementTypes) == 0x18, "System_UnitySerializationHolder.m_elementTypes");
+static_assert(offsetof(System_UnitySerializationHolder, m_genericParameterPosition) == 0x20, "System_UnitySerializationHolder.m_genericParameterPosition");
+static_assert(offsetof(System_UnitySerializationHolder, m_declaringType) == 0x28, "System_UnitySerializationHolder.m_declaringType");
+static_assert(offsetof(System_UnitySerializationHolder, m_declaringMethod) == 0x30, "System_UnitySerializationHolder.m_declaringMethod");
+static_assert(offsetof(System_UnitySerializationHolder, m_data) == 0x38, "System_UnitySerializationHolder.m_data");
+static_assert(offsetof(System_UnitySerializationHolder, m_assemblyName) == 0x40, "System_UnitySerializationHolder.m_assemblyName");
+static_assert(offsetof(System_UnitySerializationHolder, m_unityType) == 0x48, "System_UnitySerializationHolder.m_unityType");
 
 }  // namespace pha::game

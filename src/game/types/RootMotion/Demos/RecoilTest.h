@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_Recoil;
-
-struct alignas(8) RootMotion_Demos_RecoilTest : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_Demos_RecoilTest : ::pha::unity::MonoBehaviour {
     float magnitude;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::RootMotion_FinalIK_Recoil* recoil;  // 0x28
+    Il2CppObject* recoil;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.RecoilTest");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_RecoilTest) == 0x30, "sizeof(RootMotion_Demos_RecoilTest)");
+static_assert(offsetof(RootMotion_Demos_RecoilTest, magnitude) == 0x20, "RootMotion_Demos_RecoilTest.magnitude");
+static_assert(offsetof(RootMotion_Demos_RecoilTest, recoil) == 0x28, "RootMotion_Demos_RecoilTest.recoil");
 
 }  // namespace pha::game

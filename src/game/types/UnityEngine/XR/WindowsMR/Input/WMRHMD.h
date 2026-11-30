@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-
-struct alignas(8) UnityEngine_XR_WindowsMR_Input_WMRHMD : ::pha::game::UnityEngine_InputSystem_XR_XRHMD {
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _userPresence_k__BackingField;  // 0x258
+#pragma pack(push, 1)
+struct UnityEngine_XR_WindowsMR_Input_WMRHMD : ::pha::game::UnityEngine_InputSystem_XR_XRHMD {
+    Il2CppObject* _userPresence_k__BackingField;  // 0x1e0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.WindowsMR.Input.WMRHMD");
+        return klass;
+    }
+    Il2CppObject* get_userPresence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_userPresence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_userPresence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_userPresence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_WindowsMR_Input_WMRHMD) == 0x260, "sizeof(UnityEngine_XR_WindowsMR_Input_WMRHMD)");
+
 
 }  // namespace pha::game

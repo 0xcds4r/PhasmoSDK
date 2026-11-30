@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_TMP_ColorGradient : ::pha::game::UnityEngine_ScriptableObject {
-    int32_t colorMode;  // 0x18
-    ::pha::unity::Color topLeft;  // 0x1c
-    ::pha::unity::Color topRight;  // 0x2c
-    ::pha::unity::Color bottomLeft;  // 0x3c
-    ::pha::unity::Color bottomRight;  // 0x4c
-    uint8_t _tail_0x5c[0x4];
+#pragma pack(push, 1)
+struct TMPro_TMP_ColorGradient : ::pha::game::UnityEngine_ScriptableObject {
+    ::pha::game::ColorMode colorMode;  // 0x18
+    Il2CppObject* topLeft;  // 0x1c
+    uint8_t _pad_0x24[0x8];
+    Il2CppObject* topRight;  // 0x2c
+    uint8_t _pad_0x34[0x8];
+    Il2CppObject* bottomLeft;  // 0x3c
+    uint8_t _pad_0x44[0x8];
+    Il2CppObject* bottomRight;  // 0x4c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_ColorGradient");
+        return klass;
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_ColorGradient) == 0x60, "sizeof(TMPro_TMP_ColorGradient)");
+static_assert(offsetof(TMPro_TMP_ColorGradient, colorMode) == 0x18, "TMPro_TMP_ColorGradient.colorMode");
+static_assert(offsetof(TMPro_TMP_ColorGradient, topLeft) == 0x1c, "TMPro_TMP_ColorGradient.topLeft");
+static_assert(offsetof(TMPro_TMP_ColorGradient, topRight) == 0x2c, "TMPro_TMP_ColorGradient.topRight");
+static_assert(offsetof(TMPro_TMP_ColorGradient, bottomLeft) == 0x3c, "TMPro_TMP_ColorGradient.bottomLeft");
+static_assert(offsetof(TMPro_TMP_ColorGradient, bottomRight) == 0x4c, "TMPro_TMP_ColorGradient.bottomRight");
 
 }  // namespace pha::game

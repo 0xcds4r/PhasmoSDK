@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TextCore_LowLevel_MultipleSubstitutionRecord : ::pha::il2cpp::Il2CppObject {
-    uint32_t m_TargetGlyphID;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppArray<uint32_t>* m_SubstituteGlyphIDs;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_LowLevel_MultipleSubstitutionRecord {
+    uint32_t m_TargetGlyphID;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    uint32_t m_SubstituteGlyphIDs;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.LowLevel.MultipleSubstitutionRecord");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_LowLevel_MultipleSubstitutionRecord) == 0x20, "sizeof(UnityEngine_TextCore_LowLevel_MultipleSubstitutionRecord)");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_MultipleSubstitutionRecord, m_TargetGlyphID) == 0x0, "UnityEngine_TextCore_LowLevel_MultipleSubstitutionRecord.m_TargetGlyphID");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_MultipleSubstitutionRecord, m_SubstituteGlyphIDs) == 0x8, "UnityEngine_TextCore_LowLevel_MultipleSubstitutionRecord.m_SubstituteGlyphIDs");
 
 }  // namespace pha::game

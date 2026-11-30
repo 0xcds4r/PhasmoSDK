@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Linq_XNode : ::pha::game::System_Xml_Linq_XObject {
-    ::pha::game::System_Xml_Linq_XNode* next;  // 0x20
+#pragma pack(push, 1)
+struct System_Xml_Linq_XNode : ::pha::game::System_Xml_Linq_XObject {
+    Il2CppObject* next;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.XNode");
+        return klass;
+    }
+    void Remove() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void WriteTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AppendText(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CloneNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* GetXmlString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXmlString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_XNode) == 0x28, "sizeof(System_Xml_Linq_XNode)");
+static_assert(offsetof(System_Xml_Linq_XNode, next) == 0x20, "System_Xml_Linq_XNode.next");
 
 }  // namespace pha::game

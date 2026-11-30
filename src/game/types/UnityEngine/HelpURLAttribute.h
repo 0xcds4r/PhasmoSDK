@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_HelpURLAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* m_Url;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_HelpURLAttribute : ::pha::game::System_Attribute {
+    Il2CppString* m_Url;  // 0x10
     bool m_Dispatcher;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::il2cpp::Il2CppString* m_DispatchingFieldName;  // 0x20
+    Il2CppString* m_DispatchingFieldName;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.HelpURLAttribute");
+        return klass;
+    }
+    Il2CppString* get_URL() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_URL", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_HelpURLAttribute) == 0x28, "sizeof(UnityEngine_HelpURLAttribute)");
+static_assert(offsetof(UnityEngine_HelpURLAttribute, m_Url) == 0x10, "UnityEngine_HelpURLAttribute.m_Url");
+static_assert(offsetof(UnityEngine_HelpURLAttribute, m_Dispatcher) == 0x18, "UnityEngine_HelpURLAttribute.m_Dispatcher");
+static_assert(offsetof(UnityEngine_HelpURLAttribute, m_DispatchingFieldName) == 0x20, "UnityEngine_HelpURLAttribute.m_DispatchingFieldName");
 
 }  // namespace pha::game

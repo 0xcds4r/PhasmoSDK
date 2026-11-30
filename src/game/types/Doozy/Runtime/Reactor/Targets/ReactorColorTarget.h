@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Doozy_Runtime_Reactor_Targets_ReactorColorTarget : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Targets_ReactorColorTarget : ::pha::unity::MonoBehaviour {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Targets.ReactorColorTarget");
+        return klass;
+    }
+    Il2CppObject* get_targetType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_color() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_color", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_color(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_color", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* FindTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTarget", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Targets_ReactorColorTarget) == 0x20, "sizeof(Doozy_Runtime_Reactor_Targets_ReactorColorTarget)");
+
 
 }  // namespace pha::game

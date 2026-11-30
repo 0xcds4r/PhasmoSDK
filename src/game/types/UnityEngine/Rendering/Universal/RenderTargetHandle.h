@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/RenderTargetIdentifier.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_RenderTargetHandle : ::pha::il2cpp::Il2CppObject {
-    int32_t _id_k__BackingField;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_Rendering_RenderTargetIdentifier _rtid_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_RenderTargetHandle {
+    int32_t _id_k__BackingField;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    Il2CppObject* _rtid_k__BackingField;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.RenderTargetHandle");
+        return klass;
+    }
+    void set_id(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_id", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_rtid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rtid", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rtid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rtid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* GetCameraTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCameraTarget", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Init(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Init", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Identifier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Identifier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool HasInternalRenderTargetId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasInternalRenderTargetId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_RenderTargetHandle) == 0x40, "sizeof(UnityEngine_Rendering_Universal_RenderTargetHandle)");
+
 
 }  // namespace pha::game

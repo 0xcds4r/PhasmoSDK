@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,211 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_RenderPipelineManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_RenderPipelineManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.RenderPipelineManager");
+        return klass;
+    }
+    static ::pha::game::RenderPipeline get_currentPipeline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentPipeline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::RenderPipeline>();
+    }
+    static void set_currentPipeline(::pha::game::RenderPipeline a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentPipeline", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_beginContextRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_beginContextRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_beginContextRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_beginContextRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_endContextRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_endContextRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_endContextRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_endContextRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_beginCameraRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_beginCameraRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_beginCameraRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_beginCameraRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_endCameraRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_endCameraRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_endCameraRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_endCameraRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void BeginContextRendering(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginContextRendering", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BeginCameraRendering(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginCameraRendering", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EndContextRendering(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndContextRendering", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EndCameraRendering(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndCameraRendering", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void OnActiveRenderPipelineTypeChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnActiveRenderPipelineTypeChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void OnActiveRenderPipelineAssetChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnActiveRenderPipelineAssetChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void HandleRenderPipelineChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleRenderPipelineChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RecreateCurrentPipeline(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecreateCurrentPipeline", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void CleanupRenderPipeline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanupRenderPipeline", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppString* GetCurrentPipelineAssetType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentPipelineAssetType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void DoRenderLoop_Internal(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoRenderLoop_Internal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool TryPrepareRenderPipeline(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryPrepareRenderPipeline", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool get_isCurrentPipelineValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isCurrentPipelineValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool IsPipelineRequireCreation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPipelineRequireCreation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void add_beginFrameRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_beginFrameRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_beginFrameRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_beginFrameRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_endFrameRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_endFrameRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_endFrameRendering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_endFrameRendering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_RenderPipelineManager) == 0x10, "sizeof(UnityEngine_Rendering_RenderPipelineManager)");
+
 
 }  // namespace pha::game

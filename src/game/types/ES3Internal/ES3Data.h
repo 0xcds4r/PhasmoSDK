@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ES3Types_ES3Type;
-
+#pragma pack(push, 1)
 struct ES3Internal_ES3Data {
-    ::pha::game::ES3Types_ES3Type* type;  // 0x0
-    Il2CppArray<uint8_t>* bytes;  // 0x8
+    Il2CppObject* type;  // 0x0
+    uint8_t bytes;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.ES3Data");
+        return klass;
+    }
+    uint8_t _tail_0x9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Internal_ES3Data) == 0x10, "sizeof(ES3Internal_ES3Data)");
+static_assert(offsetof(ES3Internal_ES3Data, type) == 0x0, "ES3Internal_ES3Data.type");
+static_assert(offsetof(ES3Internal_ES3Data, bytes) == 0x8, "ES3Internal_ES3Data.bytes");
 
 }  // namespace pha::game

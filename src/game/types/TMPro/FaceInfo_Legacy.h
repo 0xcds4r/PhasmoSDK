@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_FaceInfo_Legacy : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Name;  // 0x10
+#pragma pack(push, 1)
+struct TMPro_FaceInfo_Legacy : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Name;  // 0x10
     float PointSize;  // 0x18
     float Scale;  // 0x1c
     int32_t CharacterCount;  // 0x20
@@ -49,8 +51,33 @@ struct alignas(8) TMPro_FaceInfo_Legacy : ::pha::il2cpp::Il2CppObject {
     float Padding;  // 0x5c
     float AtlasWidth;  // 0x60
     float AtlasHeight;  // 0x64
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.FaceInfo_Legacy");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_FaceInfo_Legacy) == 0x68, "sizeof(TMPro_FaceInfo_Legacy)");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, Name) == 0x10, "TMPro_FaceInfo_Legacy.Name");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, PointSize) == 0x18, "TMPro_FaceInfo_Legacy.PointSize");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, Scale) == 0x1c, "TMPro_FaceInfo_Legacy.Scale");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, CharacterCount) == 0x20, "TMPro_FaceInfo_Legacy.CharacterCount");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, LineHeight) == 0x24, "TMPro_FaceInfo_Legacy.LineHeight");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, Baseline) == 0x28, "TMPro_FaceInfo_Legacy.Baseline");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, Ascender) == 0x2c, "TMPro_FaceInfo_Legacy.Ascender");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, CapHeight) == 0x30, "TMPro_FaceInfo_Legacy.CapHeight");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, Descender) == 0x34, "TMPro_FaceInfo_Legacy.Descender");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, CenterLine) == 0x38, "TMPro_FaceInfo_Legacy.CenterLine");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, SuperscriptOffset) == 0x3c, "TMPro_FaceInfo_Legacy.SuperscriptOffset");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, SubscriptOffset) == 0x40, "TMPro_FaceInfo_Legacy.SubscriptOffset");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, SubSize) == 0x44, "TMPro_FaceInfo_Legacy.SubSize");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, Underline) == 0x48, "TMPro_FaceInfo_Legacy.Underline");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, UnderlineThickness) == 0x4c, "TMPro_FaceInfo_Legacy.UnderlineThickness");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, strikethrough) == 0x50, "TMPro_FaceInfo_Legacy.strikethrough");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, strikethroughThickness) == 0x54, "TMPro_FaceInfo_Legacy.strikethroughThickness");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, TabWidth) == 0x58, "TMPro_FaceInfo_Legacy.TabWidth");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, Padding) == 0x5c, "TMPro_FaceInfo_Legacy.Padding");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, AtlasWidth) == 0x60, "TMPro_FaceInfo_Legacy.AtlasWidth");
+static_assert(offsetof(TMPro_FaceInfo_Legacy, AtlasHeight) == 0x64, "TMPro_FaceInfo_Legacy.AtlasHeight");
 
 }  // namespace pha::game

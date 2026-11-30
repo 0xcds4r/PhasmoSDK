@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,49 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AudioClip;
+struct TierSocket;
 struct VRSocket;
 
+#pragma pack(push, 1)
 struct Tripod : ::pha::game::Equipment {
-    ::pha::game::VRSocket* snapZone;  // 0x170
-    ::pha::unity::GameObject* openTripod;  // 0x178
-    ::pha::unity::GameObject* closedTripod;  // 0x180
-    ::pha::unity::Transform* tripodHead;  // 0x188
-    ::pha::game::UnityEngine_AudioClip* motorClip;  // 0x190
-    int32_t knockOverChance;  // 0x198
-    uint8_t _pad_0x19c[0x4];
-    ::pha::game::Equipment* attachedEquipment;  // 0x1a0
-    bool canRotateEquipment;  // 0x1a8
-    bool isOpen;  // 0x1a9
-    uint8_t _pad_0x1aa[0x2];
-    int32_t currentRotateMode;  // 0x1ac
+    ::pha::game::VRSocket* snapZone;  // 0x3d8
+    Il2CppObject* openTripod;  // 0x3e0
+    Il2CppObject* closedTripod;  // 0x3e8
+    Il2CppObject* openTripodMesh;  // 0x3f0
+    Il2CppObject* closedTripodMesh;  // 0x3f8
+    Il2CppObject* tripodHead;  // 0x400
+    Il2CppObject* motorClip;  // 0x408
+    int32_t knockOverChance;  // 0x410
+    uint8_t _pad_0x414[0x4];
+    Il2CppObject* rotationAnchor;  // 0x418
+    float distanceCheck;  // 0x420
+    float topSideThreshold;  // 0x424
+    Il2CppObject* vrRangeSensor;  // 0x428
+    ::pha::game::Equipment* attachedEquipment;  // 0x430
+    bool field_438;  // 0x438
+    bool field_439;  // 0x439
+    uint8_t _pad_0x43a[0x2];
+    int32_t currentRotateMode;  // 0x43c
+    bool field_440;  // 0x440
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Tripod");
         return klass;
     }
-    void Grabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+    void PlaceEquipmentSignpost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceEquipmentSignpost", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void GrabNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
+    void PlaceInSocket(::pha::game::TierSocket* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocket", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+    void OnDropNetworked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDropNetworked", 0);
         if (!method) {
             return;
         }
@@ -84,19 +86,33 @@ struct Tripod : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void GhostUseNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GhostUseNetworked", 1);
+    void OnInventorySwitch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwitch", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* ResetTripodPhysics() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetTripodPhysics", 0);
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
+    }
+    void HoldUseUnpress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoldUseUnpress", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GrabNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void PlaceInSocketNetworked(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("PlaceInSocketNetworked", 1);
@@ -105,8 +121,8 @@ struct Tripod : ::pha::game::Equipment {
         }
         method.Invoke<void>(this, a0);
     }
-    void RotateHead(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RotateHead", 1);
+    void OpenTripod(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTripod", 1);
         if (!method) {
             return;
         }
@@ -119,25 +135,68 @@ struct Tripod : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void OpenTripod(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenTripod", 1);
+    void RotateHead(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateHead", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
+    void GhostUseNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GhostUseNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HoldUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HoldUse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x441[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Tripod, snapZone) == 0x170, "Tripod.snapZone");
-static_assert(offsetof(Tripod, openTripod) == 0x178, "Tripod.openTripod");
-static_assert(offsetof(Tripod, closedTripod) == 0x180, "Tripod.closedTripod");
-static_assert(offsetof(Tripod, tripodHead) == 0x188, "Tripod.tripodHead");
-static_assert(offsetof(Tripod, motorClip) == 0x190, "Tripod.motorClip");
-static_assert(offsetof(Tripod, knockOverChance) == 0x198, "Tripod.knockOverChance");
-static_assert(offsetof(Tripod, attachedEquipment) == 0x1a0, "Tripod.attachedEquipment");
-static_assert(offsetof(Tripod, canRotateEquipment) == 0x1a8, "Tripod.canRotateEquipment");
-static_assert(offsetof(Tripod, isOpen) == 0x1a9, "Tripod.isOpen");
-static_assert(offsetof(Tripod, currentRotateMode) == 0x1ac, "Tripod.currentRotateMode");
-static_assert(sizeof(Tripod) == 0x1b0, "sizeof(Tripod)");
+static_assert(offsetof(Tripod, snapZone) == 0x3d8, "Tripod.snapZone");
+static_assert(offsetof(Tripod, openTripod) == 0x3e0, "Tripod.openTripod");
+static_assert(offsetof(Tripod, closedTripod) == 0x3e8, "Tripod.closedTripod");
+static_assert(offsetof(Tripod, openTripodMesh) == 0x3f0, "Tripod.openTripodMesh");
+static_assert(offsetof(Tripod, closedTripodMesh) == 0x3f8, "Tripod.closedTripodMesh");
+static_assert(offsetof(Tripod, tripodHead) == 0x400, "Tripod.tripodHead");
+static_assert(offsetof(Tripod, motorClip) == 0x408, "Tripod.motorClip");
+static_assert(offsetof(Tripod, knockOverChance) == 0x410, "Tripod.knockOverChance");
+static_assert(offsetof(Tripod, rotationAnchor) == 0x418, "Tripod.rotationAnchor");
+static_assert(offsetof(Tripod, distanceCheck) == 0x420, "Tripod.distanceCheck");
+static_assert(offsetof(Tripod, topSideThreshold) == 0x424, "Tripod.topSideThreshold");
+static_assert(offsetof(Tripod, vrRangeSensor) == 0x428, "Tripod.vrRangeSensor");
+static_assert(offsetof(Tripod, attachedEquipment) == 0x430, "Tripod.attachedEquipment");
+static_assert(offsetof(Tripod, field_438) == 0x438, "Tripod.field_438");
+static_assert(offsetof(Tripod, field_439) == 0x439, "Tripod.field_439");
+static_assert(offsetof(Tripod, currentRotateMode) == 0x43c, "Tripod.currentRotateMode");
+static_assert(offsetof(Tripod, field_440) == 0x440, "Tripod.field_440");
 
 }  // namespace pha::game

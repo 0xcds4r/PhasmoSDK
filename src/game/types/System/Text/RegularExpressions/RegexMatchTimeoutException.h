@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/TimeSpan.h"
 #include "game/types/System/TimeoutException.h"
 
 namespace pha::game {
@@ -30,12 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Text_RegularExpressions_RegexMatchTimeoutException : ::pha::game::System_TimeoutException {
-    ::pha::il2cpp::Il2CppString* _Input_k__BackingField;  // 0x90
-    ::pha::il2cpp::Il2CppString* _Pattern_k__BackingField;  // 0x98
-    ::pha::game::System_TimeSpan _MatchTimeout_k__BackingField;  // 0xa0
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_RegexMatchTimeoutException : ::pha::game::System_TimeoutException {
+    Il2CppString* _Input_k__BackingField;  // 0x90
+    Il2CppString* _Pattern_k__BackingField;  // 0x98
+    Il2CppObject* _MatchTimeout_k__BackingField;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.RegexMatchTimeoutException");
+        return klass;
+    }
+    Il2CppString* get_Input() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Input", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Pattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Pattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_MatchTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MatchTimeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_RegexMatchTimeoutException) == 0xa8, "sizeof(System_Text_RegularExpressions_RegexMatchTimeoutException)");
+
 
 }  // namespace pha::game

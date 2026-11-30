@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,195 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_RaycastResult_;
-struct UnityEngine_EventSystems_PointerEventData;
-struct UnityEngine_InputSystem_InputAction;
+struct InputAction_CallbackContext;
 
-struct alignas(8) UnityEngine_InputSystem_OnScreen_OnScreenStick : ::pha::game::UnityEngine_InputSystem_OnScreen_OnScreenControl {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_OnScreen_OnScreenStick : ::pha::game::UnityEngine_InputSystem_OnScreen_OnScreenControl {
     float m_MovementRange;  // 0x38
     float m_DynamicOriginRange;  // 0x3c
-    ::pha::il2cpp::Il2CppString* m_ControlPath;  // 0x40
-    int32_t m_Behaviour;  // 0x48
+    Il2CppString* m_ControlPath;  // 0x40
+    ::pha::game::OnScreenStick_Behaviour m_Behaviour;  // 0x48
     bool m_UseIsolatedInputActions;  // 0x4c
     uint8_t _pad_0x4d[0x3];
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_PointerDownAction;  // 0x50
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_PointerMoveAction;  // 0x58
-    ::pha::unity::Vector3 m_StartPos;  // 0x60
-    ::pha::unity::Vector2 m_PointerDownPos;  // 0x6c
+    Il2CppObject* m_PointerDownAction;  // 0x50
+    Il2CppObject* m_PointerMoveAction;  // 0x58
+    Il2CppObject* m_StartPos;  // 0x60
+    uint8_t _pad_0x68[0x4];
+    Il2CppObject* m_PointerDownPos;  // 0x6c
     uint8_t _pad_0x74[0x4];
-    ::pha::game::System_Collections_Generic_List_RaycastResult_* m_RaycastResults;  // 0x78
-    ::pha::game::UnityEngine_EventSystems_PointerEventData* m_PointerEventData;  // 0x80
+    Il2CppObject* m_RaycastResults;  // 0x78
+    Il2CppObject* m_PointerEventData;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.OnScreen.OnScreenStick");
+        return klass;
+    }
+    void OnDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BeginInteraction(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginInteraction", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void MoveStick(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveStick", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EndInteraction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndInteraction", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerDown(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("OnPointerDown", {"InputAction.CallbackContext"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMove(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUp(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("OnPointerUp", {"InputAction.CallbackContext"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetCameraFromCanvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCameraFromCanvas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DrawGizmoCircle(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawGizmoCircle", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateDynamicOriginClickableArea() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDynamicOriginClickableArea", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float get_movementRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_movementRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_movementRange(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_movementRange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_dynamicOriginRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dynamicOriginRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_dynamicOriginRange(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dynamicOriginRange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useIsolatedInputActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useIsolatedInputActions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useIsolatedInputActions(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useIsolatedInputActions", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_controlPathInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controlPathInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_controlPathInternal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_controlPathInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::OnScreenStick_Behaviour get_behaviour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_behaviour", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::OnScreenStick_Behaviour>(this);
+    }
+    void set_behaviour(::pha::game::OnScreenStick_Behaviour a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_behaviour", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_OnScreen_OnScreenStick) == 0x88, "sizeof(UnityEngine_InputSystem_OnScreen_OnScreenStick)");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenStick, m_MovementRange) == 0x38, "UnityEngine_InputSystem_OnScreen_OnScreenStick.m_MovementRange");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenStick, m_DynamicOriginRange) == 0x3c, "UnityEngine_InputSystem_OnScreen_OnScreenStick.m_DynamicOriginRange");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenStick, m_ControlPath) == 0x40, "UnityEngine_InputSystem_OnScreen_OnScreenStick.m_ControlPath");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenStick, m_Behaviour) == 0x48, "UnityEngine_InputSystem_OnScreen_OnScreenStick.m_Behaviour");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenStick, m_UseIsolatedInputActions) == 0x4c, "UnityEngine_InputSystem_OnScreen_OnScreenStick.m_UseIsolatedInputActions");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenStick, m_PointerDownAction) == 0x50, "UnityEngine_InputSystem_OnScreen_OnScreenStick.m_PointerDownAction");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenStick, m_PointerMoveAction) == 0x58, "UnityEngine_InputSystem_OnScreen_OnScreenStick.m_PointerMoveAction");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenStick, m_StartPos) == 0x60, "UnityEngine_InputSystem_OnScreen_OnScreenStick.m_StartPos");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenStick, m_PointerDownPos) == 0x6c, "UnityEngine_InputSystem_OnScreen_OnScreenStick.m_PointerDownPos");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenStick, m_RaycastResults) == 0x78, "UnityEngine_InputSystem_OnScreen_OnScreenStick.m_RaycastResults");
+static_assert(offsetof(UnityEngine_InputSystem_OnScreen_OnScreenStick, m_PointerEventData) == 0x80, "UnityEngine_InputSystem_OnScreen_OnScreenStick.m_PointerEventData");
 
 }  // namespace pha::game

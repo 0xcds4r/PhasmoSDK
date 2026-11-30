@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Viveport_Internal_LeaderboardEntry_t : ::pha::il2cpp::Il2CppObject {
-    int32_t m_nGlobalRank;  // 0x10
-    int32_t m_nScore;  // 0x14
-    ::pha::il2cpp::Il2CppString* m_pUserName;  // 0x18
+#pragma pack(push, 1)
+struct Viveport_Internal_LeaderboardEntry_t {
+    int32_t m_nGlobalRank;  // 0x0
+    int32_t m_nScore;  // 0x4
+    Il2CppString* m_pUserName;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Viveport.Internal.LeaderboardEntry_t");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Viveport_Internal_LeaderboardEntry_t) == 0x20, "sizeof(Viveport_Internal_LeaderboardEntry_t)");
+static_assert(offsetof(Viveport_Internal_LeaderboardEntry_t, m_nGlobalRank) == 0x0, "Viveport_Internal_LeaderboardEntry_t.m_nGlobalRank");
+static_assert(offsetof(Viveport_Internal_LeaderboardEntry_t, m_nScore) == 0x4, "Viveport_Internal_LeaderboardEntry_t.m_nScore");
+static_assert(offsetof(Viveport_Internal_LeaderboardEntry_t, m_pUserName) == 0x8, "Viveport_Internal_LeaderboardEntry_t.m_pUserName");
 
 }  // namespace pha::game

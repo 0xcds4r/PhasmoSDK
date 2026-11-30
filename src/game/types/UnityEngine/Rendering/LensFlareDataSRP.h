@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_LensFlareDataElementSRP;
-
-struct alignas(8) UnityEngine_Rendering_LensFlareDataSRP : ::pha::game::UnityEngine_ScriptableObject {
-    Il2CppArray<::pha::game::UnityEngine_Rendering_LensFlareDataElementSRP*>* elements;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_LensFlareDataSRP : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* elements;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.LensFlareDataSRP");
+        return klass;
+    }
+    bool HasAModulateByLightColorElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasAModulateByLightColorElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_LensFlareDataSRP) == 0x20, "sizeof(UnityEngine_Rendering_LensFlareDataSRP)");
+static_assert(offsetof(UnityEngine_Rendering_LensFlareDataSRP, elements) == 0x18, "UnityEngine_Rendering_LensFlareDataSRP.elements");
 
 }  // namespace pha::game

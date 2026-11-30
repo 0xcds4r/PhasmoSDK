@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Collections_Concurrent_PaddedHeadAndTail {
-    int32_t Head;  // 0x0
-    int32_t Tail;  // 0x4
+    uint8_t _pad_0x0[0x80];
+    int32_t Head;  // 0x80
+    uint8_t _pad_0x84[0x7c];
+    int32_t Tail;  // 0x100
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Collections.Concurrent.PaddedHeadAndTail");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Collections_Concurrent_PaddedHeadAndTail) == 0x8, "sizeof(System_Collections_Concurrent_PaddedHeadAndTail)");
+static_assert(offsetof(System_Collections_Concurrent_PaddedHeadAndTail, Head) == 0x80, "System_Collections_Concurrent_PaddedHeadAndTail.Head");
+static_assert(offsetof(System_Collections_Concurrent_PaddedHeadAndTail, Tail) == 0x100, "System_Collections_Concurrent_PaddedHeadAndTail.Tail");
 
 }  // namespace pha::game

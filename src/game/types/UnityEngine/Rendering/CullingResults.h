@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,191 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_CullingAllocationInfo;
-
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_CullingResults {
-    intptr_t ptr;  // 0x0
-    ::pha::game::UnityEngine_Rendering_CullingAllocationInfo* m_AllocationInfo;  // 0x8
+    Il2CppObject* ptr;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.CullingResults");
+        return klass;
+    }
+    static int32_t GetLightIndexCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLightIndexCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetReflectionProbeIndexCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReflectionProbeIndexCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void FillLightAndReflectionProbeIndices(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillLightAndReflectionProbeIndices", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t GetLightIndexMapSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLightIndexMapSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void FillLightIndexMap(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillLightIndexMap", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetLightIndexMap(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLightIndexMap", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool GetShadowCasterBounds(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShadowCasterBounds", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool ComputeSpotShadowMatricesAndCullingPrimitives(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeSpotShadowMatricesAndCullingPrimitives", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool ComputePointShadowMatricesAndCullingPrimitives(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, float a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputePointShadowMatricesAndCullingPrimitives", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static bool ComputeDirectionalShadowMatricesAndCullingPrimitives(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, Il2CppObject* a4, int32_t a5, float a6, Il2CppObject* a7, Il2CppObject* a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeDirectionalShadowMatricesAndCullingPrimitives", 10);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    Il2CppObject* get_visibleLights() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visibleLights", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_visibleReflectionProbes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visibleReflectionProbes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_lightAndReflectionProbeIndexCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightAndReflectionProbeIndexCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void FillLightAndReflectionProbeIndices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillLightAndReflectionProbeIndices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetLightIndexMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLightIndexMap", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetLightIndexMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLightIndexMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetShadowCasterBounds(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShadowCasterBounds", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool ComputeSpotShadowMatricesAndCullingPrimitives(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeSpotShadowMatricesAndCullingPrimitives", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool ComputePointShadowMatricesAndCullingPrimitives(int32_t a0, Il2CppObject* a1, float a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputePointShadowMatricesAndCullingPrimitives", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
+    bool ComputeDirectionalShadowMatricesAndCullingPrimitives(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, int32_t a4, float a5, Il2CppObject* a6, Il2CppObject* a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeDirectionalShadowMatricesAndCullingPrimitives", 9);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void FillLightAndReflectionProbeIndices_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillLightAndReflectionProbeIndices_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool ComputeDirectionalShadowMatricesAndCullingPrimitives_Injected(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3, Il2CppObject* a4, int32_t a5, float a6, Il2CppObject* a7, Il2CppObject* a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeDirectionalShadowMatricesAndCullingPrimitives_Injected", 10);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_CullingResults) == 0x10, "sizeof(UnityEngine_Rendering_CullingResults)");
+static_assert(offsetof(UnityEngine_Rendering_CullingResults, ptr) == 0x0, "UnityEngine_Rendering_CullingResults.ptr");
 
 }  // namespace pha::game

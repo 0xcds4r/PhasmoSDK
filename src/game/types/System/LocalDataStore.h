@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_LocalDataStoreElement;
-struct System_LocalDataStoreMgr;
-
-struct alignas(8) System_LocalDataStore : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_LocalDataStoreElement*>* m_DataTable;  // 0x10
-    ::pha::game::System_LocalDataStoreMgr* m_Manager;  // 0x18
+#pragma pack(push, 1)
+struct System_LocalDataStore : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_DataTable;  // 0x10
+    Il2CppObject* m_Manager;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.LocalDataStore");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FreeData(int32_t a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* PopulateElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_LocalDataStore) == 0x20, "sizeof(System_LocalDataStore)");
+static_assert(offsetof(System_LocalDataStore, m_DataTable) == 0x10, "System_LocalDataStore.m_DataTable");
+static_assert(offsetof(System_LocalDataStore, m_Manager) == 0x18, "System_LocalDataStore.m_Manager");
 
 }  // namespace pha::game

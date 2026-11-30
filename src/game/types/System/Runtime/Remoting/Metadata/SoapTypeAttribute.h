@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_Metadata_SoapTypeAttribute : ::pha::game::System_Runtime_Remoting_Metadata_SoapAttribute {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Metadata_SoapTypeAttribute : ::pha::game::System_Runtime_Remoting_Metadata_SoapAttribute {
     bool _useAttribute;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::il2cpp::Il2CppString* _xmlElementName;  // 0x30
-    ::pha::il2cpp::Il2CppString* _xmlNamespace;  // 0x38
-    ::pha::il2cpp::Il2CppString* _xmlTypeName;  // 0x40
-    ::pha::il2cpp::Il2CppString* _xmlTypeNamespace;  // 0x48
+    Il2CppString* _xmlElementName;  // 0x30
+    Il2CppString* _xmlNamespace;  // 0x38
+    Il2CppString* _xmlTypeName;  // 0x40
+    Il2CppString* _xmlTypeNamespace;  // 0x48
     bool _isType;  // 0x50
     bool _isElement;  // 0x51
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Metadata.SoapTypeAttribute");
+        return klass;
+    }
+    bool get_UseAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_XmlElementName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlElementName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_XmlNamespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlNamespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_XmlTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_XmlTypeNamespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlTypeNamespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsInteropXmlElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInteropXmlElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsInteropXmlType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInteropXmlType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetReflectionObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetReflectionObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x52[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Metadata_SoapTypeAttribute) == 0x58, "sizeof(System_Runtime_Remoting_Metadata_SoapTypeAttribute)");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapTypeAttribute, _useAttribute) == 0x28, "System_Runtime_Remoting_Metadata_SoapTypeAttribute._useAttribute");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapTypeAttribute, _xmlElementName) == 0x30, "System_Runtime_Remoting_Metadata_SoapTypeAttribute._xmlElementName");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapTypeAttribute, _xmlNamespace) == 0x38, "System_Runtime_Remoting_Metadata_SoapTypeAttribute._xmlNamespace");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapTypeAttribute, _xmlTypeName) == 0x40, "System_Runtime_Remoting_Metadata_SoapTypeAttribute._xmlTypeName");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapTypeAttribute, _xmlTypeNamespace) == 0x48, "System_Runtime_Remoting_Metadata_SoapTypeAttribute._xmlTypeNamespace");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapTypeAttribute, _isType) == 0x50, "System_Runtime_Remoting_Metadata_SoapTypeAttribute._isType");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapTypeAttribute, _isElement) == 0x51, "System_Runtime_Remoting_Metadata_SoapTypeAttribute._isElement");
 
 }  // namespace pha::game

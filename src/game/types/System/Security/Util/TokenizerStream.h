@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Util_TokenizerShortBlock;
-struct System_Security_Util_TokenizerStringBlock;
-
-struct alignas(8) System_Security_Util_TokenizerStream : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Security_Util_TokenizerStream : ::pha::il2cpp::Il2CppObject {
     int32_t m_countTokens;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Security_Util_TokenizerShortBlock* m_headTokens;  // 0x18
-    ::pha::game::System_Security_Util_TokenizerShortBlock* m_lastTokens;  // 0x20
-    ::pha::game::System_Security_Util_TokenizerShortBlock* m_currentTokens;  // 0x28
+    Il2CppObject* m_headTokens;  // 0x18
+    Il2CppObject* m_lastTokens;  // 0x20
+    Il2CppObject* m_currentTokens;  // 0x28
     int32_t m_indexTokens;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Security_Util_TokenizerStringBlock* m_headStrings;  // 0x38
-    ::pha::game::System_Security_Util_TokenizerStringBlock* m_currentStrings;  // 0x40
+    Il2CppObject* m_headStrings;  // 0x38
+    Il2CppObject* m_currentStrings;  // 0x40
     int32_t m_indexStrings;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Util.TokenizerStream");
+        return klass;
+    }
+    void AddToken(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int16_t GetNextFullToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextFullToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int16_t>(this);
+    }
+    int16_t GetNextToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int16_t>(this);
+    }
+    Il2CppString* GetNextString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void ThrowAwayNextString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowAwayNextString", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TagLastToken(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TagLastToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetTokenCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTokenCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void GoToPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GoToPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Util_TokenizerStream) == 0x50, "sizeof(System_Security_Util_TokenizerStream)");
+static_assert(offsetof(System_Security_Util_TokenizerStream, m_countTokens) == 0x10, "System_Security_Util_TokenizerStream.m_countTokens");
+static_assert(offsetof(System_Security_Util_TokenizerStream, m_headTokens) == 0x18, "System_Security_Util_TokenizerStream.m_headTokens");
+static_assert(offsetof(System_Security_Util_TokenizerStream, m_lastTokens) == 0x20, "System_Security_Util_TokenizerStream.m_lastTokens");
+static_assert(offsetof(System_Security_Util_TokenizerStream, m_currentTokens) == 0x28, "System_Security_Util_TokenizerStream.m_currentTokens");
+static_assert(offsetof(System_Security_Util_TokenizerStream, m_indexTokens) == 0x30, "System_Security_Util_TokenizerStream.m_indexTokens");
+static_assert(offsetof(System_Security_Util_TokenizerStream, m_headStrings) == 0x38, "System_Security_Util_TokenizerStream.m_headStrings");
+static_assert(offsetof(System_Security_Util_TokenizerStream, m_currentStrings) == 0x40, "System_Security_Util_TokenizerStream.m_currentStrings");
+static_assert(offsetof(System_Security_Util_TokenizerStream, m_indexStrings) == 0x48, "System_Security_Util_TokenizerStream.m_indexStrings");
 
 }  // namespace pha::game

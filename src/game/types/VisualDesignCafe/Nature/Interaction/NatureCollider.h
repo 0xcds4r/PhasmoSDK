@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,173 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Collider_;
-struct UnityEngine_Mesh;
-
-struct alignas(8) VisualDesignCafe_Nature_Interaction_NatureCollider : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_Collider_* Colliders;  // 0x20
-    ::pha::unity::Matrix4x4 _Matrix_k__BackingField;  // 0x28
-    ::pha::unity::Bounds _Bounds_k__BackingField;  // 0x68
-    ::pha::unity::Matrix4x4 _PreviousMatrix_k__BackingField;  // 0x80
-    bool _IsVisible_k__BackingField;  // 0xc0
-    uint8_t _pad_0xc1[0x3];
-    int32_t _shape;  // 0xc4
-    float _trailDuration;  // 0xc8
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_Interaction_NatureCollider : ::pha::unity::MonoBehaviour {
+    Il2CppObject* Colliders;  // 0x20
+    uint8_t _pad_0x28[0x9c];
+    Il2CppObject* _shape;  // 0xc4
+    float _trailDuration() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc8, sizeof(value)); return value; }
     uint8_t _pad_0xcc[0x4];
-    ::pha::game::UnityEngine_Mesh* _mesh;  // 0xd0
+    Il2CppObject* _mesh;  // 0xd0
     int32_t _format;  // 0xd8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.Interaction.NatureCollider");
+        return klass;
+    }
+    Il2CppObject* get_Shape() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Shape", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Shape(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Shape", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Mesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Mesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Mesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Mesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Matrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Matrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Matrix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Matrix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Bounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Bounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Bounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Bounds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_TrailDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TrailDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_TrailDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TrailDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_PreviousMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PreviousMatrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PreviousMatrix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PreviousMatrix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsVisible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsVisible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsVisible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RecalculateBounds(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecalculateBounds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetBounds", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0xdc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_Interaction_NatureCollider) == 0xe0, "sizeof(VisualDesignCafe_Nature_Interaction_NatureCollider)");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_NatureCollider, Colliders) == 0x20, "VisualDesignCafe_Nature_Interaction_NatureCollider.Colliders");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_NatureCollider, _shape) == 0xc4, "VisualDesignCafe_Nature_Interaction_NatureCollider._shape");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_NatureCollider, _mesh) == 0xd0, "VisualDesignCafe_Nature_Interaction_NatureCollider._mesh");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_NatureCollider, _format) == 0xd8, "VisualDesignCafe_Nature_Interaction_NatureCollider._format");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Mathematics/float2.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Mathematics_float2x2 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Mathematics_float2 c0;  // 0x10
-    ::pha::game::Unity_Mathematics_float2 c1;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Mathematics_float2x2 {
+    Il2CppObject* c0;  // 0x0
+    Il2CppObject* c1;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Mathematics.float2x2");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Mathematics_float2x2) == 0x20, "sizeof(Unity_Mathematics_float2x2)");
+static_assert(offsetof(Unity_Mathematics_float2x2, c0) == 0x0, "Unity_Mathematics_float2x2.c0");
+static_assert(offsetof(Unity_Mathematics_float2x2, c1) == 0x8, "Unity_Mathematics_float2x2.c1");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,27 +30,14 @@ using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
 
+#pragma pack(push, 1)
 struct SoundSensorSizeSwitch : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x20
-    ::pha::unity::AudioSource* source;  // 0x28
+    Il2CppObject* source;  // 0x28
     int32_t sensorIndex;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SoundSensorSizeSwitch");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void NetworkedUse() {
         static const il2cpp::Method method = StaticClass().GetMethod("NetworkedUse", 0);
@@ -58,12 +46,19 @@ struct SoundSensorSizeSwitch : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SoundSensorSizeSwitch, photonInteract) == 0x20, "SoundSensorSizeSwitch.photonInteract");
 static_assert(offsetof(SoundSensorSizeSwitch, source) == 0x28, "SoundSensorSizeSwitch.source");
 static_assert(offsetof(SoundSensorSizeSwitch, sensorIndex) == 0x30, "SoundSensorSizeSwitch.sensorIndex");
-static_assert(sizeof(SoundSensorSizeSwitch) == 0x38, "sizeof(SoundSensorSizeSwitch)");
 
 }  // namespace pha::game

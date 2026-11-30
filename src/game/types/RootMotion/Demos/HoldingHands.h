@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FullBodyBipedIK;
-
-struct alignas(8) RootMotion_Demos_HoldingHands : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* rightHandChar;  // 0x20
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* leftHandChar;  // 0x28
-    ::pha::unity::Transform* rightHandTarget;  // 0x30
-    ::pha::unity::Transform* leftHandTarget;  // 0x38
+#pragma pack(push, 1)
+struct RootMotion_Demos_HoldingHands : ::pha::unity::MonoBehaviour {
+    Il2CppObject* rightHandChar;  // 0x20
+    Il2CppObject* leftHandChar;  // 0x28
+    Il2CppObject* rightHandTarget;  // 0x30
+    Il2CppObject* leftHandTarget;  // 0x38
     float crossFade;  // 0x40
     float speed;  // 0x44
-    ::pha::unity::Quaternion rightHandRotation;  // 0x48
-    ::pha::unity::Quaternion leftHandRotation;  // 0x58
+    Il2CppObject* rightHandRotation;  // 0x48
+    uint8_t _pad_0x50[0x8];
+    Il2CppObject* leftHandRotation;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.HoldingHands");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_HoldingHands) == 0x68, "sizeof(RootMotion_Demos_HoldingHands)");
+static_assert(offsetof(RootMotion_Demos_HoldingHands, rightHandChar) == 0x20, "RootMotion_Demos_HoldingHands.rightHandChar");
+static_assert(offsetof(RootMotion_Demos_HoldingHands, leftHandChar) == 0x28, "RootMotion_Demos_HoldingHands.leftHandChar");
+static_assert(offsetof(RootMotion_Demos_HoldingHands, rightHandTarget) == 0x30, "RootMotion_Demos_HoldingHands.rightHandTarget");
+static_assert(offsetof(RootMotion_Demos_HoldingHands, leftHandTarget) == 0x38, "RootMotion_Demos_HoldingHands.leftHandTarget");
+static_assert(offsetof(RootMotion_Demos_HoldingHands, crossFade) == 0x40, "RootMotion_Demos_HoldingHands.crossFade");
+static_assert(offsetof(RootMotion_Demos_HoldingHands, speed) == 0x44, "RootMotion_Demos_HoldingHands.speed");
+static_assert(offsetof(RootMotion_Demos_HoldingHands, rightHandRotation) == 0x48, "RootMotion_Demos_HoldingHands.rightHandRotation");
+static_assert(offsetof(RootMotion_Demos_HoldingHands, leftHandRotation) == 0x58, "RootMotion_Demos_HoldingHands.leftHandRotation");
 
 }  // namespace pha::game

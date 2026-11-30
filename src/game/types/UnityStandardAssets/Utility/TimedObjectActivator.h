@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityStandardAssets_Utility_TimedObjectActivator_Entries;
+struct TimedObjectActivator_Entries;
 
-struct alignas(8) UnityStandardAssets_Utility_TimedObjectActivator : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityStandardAssets_Utility_TimedObjectActivator_Entries* entries;  // 0x20
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_TimedObjectActivator : ::pha::unity::MonoBehaviour {
+    ::pha::game::TimedObjectActivator_Entries* entries;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.TimedObjectActivator");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_TimedObjectActivator) == 0x28, "sizeof(UnityStandardAssets_Utility_TimedObjectActivator)");
+static_assert(offsetof(UnityStandardAssets_Utility_TimedObjectActivator, entries) == 0x20, "UnityStandardAssets_Utility_TimedObjectActivator.entries");
 
 }  // namespace pha::game

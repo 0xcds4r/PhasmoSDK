@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_BoundingSphere {
-    ::pha::unity::Vector3 position;  // 0x0
+    Il2CppObject* position;  // 0x0
+    uint8_t _pad_0x8[0x4];
     float radius;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.BoundingSphere");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_BoundingSphere) == 0x10, "sizeof(UnityEngine_BoundingSphere)");
+static_assert(offsetof(UnityEngine_BoundingSphere, position) == 0x0, "UnityEngine_BoundingSphere.position");
+static_assert(offsetof(UnityEngine_BoundingSphere, radius) == 0xc, "UnityEngine_BoundingSphere.radius");
 
 }  // namespace pha::game

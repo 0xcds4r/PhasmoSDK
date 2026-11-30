@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxToken : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::il2cpp::Il2CppString* text;  // 0x18
-    int32_t number;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxToken {
+    Il2CppObject* type;  // 0x0
+    Il2CppString* text;  // 0x8
+    int32_t number;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.Syntax.StyleSyntaxToken");
+        return klass;
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxToken) == 0x28, "sizeof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxToken)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxToken, type) == 0x0, "UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxToken.type");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxToken, text) == 0x8, "UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxToken.text");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxToken, number) == 0x10, "UnityEngine_UIElements_StyleSheets_Syntax_StyleSyntaxToken.number");
 
 }  // namespace pha::game

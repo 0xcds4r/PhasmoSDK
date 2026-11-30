@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_CachedGameObject;
-struct MeshCombineStudio_MeshCache;
-
-struct alignas(8) MeshCombineStudio_MeshObject : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::MeshCombineStudio_CachedGameObject* cachedGO;  // 0x10
-    ::pha::game::MeshCombineStudio_MeshCache* meshCache;  // 0x18
+#pragma pack(push, 1)
+struct MeshCombineStudio_MeshObject : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* cachedGO;  // 0x10
+    Il2CppObject* meshCache;  // 0x18
     int32_t subMeshIndex;  // 0x20
-    ::pha::unity::Vector3 position;  // 0x24
-    ::pha::unity::Vector3 scale;  // 0x30
-    ::pha::unity::Quaternion rotation;  // 0x3c
-    ::pha::unity::Vector4 lightmapScaleOffset;  // 0x4c
+    Il2CppObject* position;  // 0x24
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* scale;  // 0x30
+    uint8_t _pad_0x38[0x4];
+    Il2CppObject* rotation;  // 0x3c
+    uint8_t _pad_0x44[0x8];
+    Il2CppObject* lightmapScaleOffset;  // 0x4c
+    uint8_t _pad_0x54[0x8];
     bool intersectsSurface;  // 0x5c
     uint8_t _pad_0x5d[0x3];
     int32_t startNewTriangleIndex;  // 0x60
     int32_t newTriangleCount;  // 0x64
     bool skip;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.MeshObject");
+        return klass;
+    }
     uint8_t _tail_0x69[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_MeshObject) == 0x70, "sizeof(MeshCombineStudio_MeshObject)");
+static_assert(offsetof(MeshCombineStudio_MeshObject, cachedGO) == 0x10, "MeshCombineStudio_MeshObject.cachedGO");
+static_assert(offsetof(MeshCombineStudio_MeshObject, meshCache) == 0x18, "MeshCombineStudio_MeshObject.meshCache");
+static_assert(offsetof(MeshCombineStudio_MeshObject, subMeshIndex) == 0x20, "MeshCombineStudio_MeshObject.subMeshIndex");
+static_assert(offsetof(MeshCombineStudio_MeshObject, position) == 0x24, "MeshCombineStudio_MeshObject.position");
+static_assert(offsetof(MeshCombineStudio_MeshObject, scale) == 0x30, "MeshCombineStudio_MeshObject.scale");
+static_assert(offsetof(MeshCombineStudio_MeshObject, rotation) == 0x3c, "MeshCombineStudio_MeshObject.rotation");
+static_assert(offsetof(MeshCombineStudio_MeshObject, lightmapScaleOffset) == 0x4c, "MeshCombineStudio_MeshObject.lightmapScaleOffset");
+static_assert(offsetof(MeshCombineStudio_MeshObject, intersectsSurface) == 0x5c, "MeshCombineStudio_MeshObject.intersectsSurface");
+static_assert(offsetof(MeshCombineStudio_MeshObject, startNewTriangleIndex) == 0x60, "MeshCombineStudio_MeshObject.startNewTriangleIndex");
+static_assert(offsetof(MeshCombineStudio_MeshObject, newTriangleCount) == 0x64, "MeshCombineStudio_MeshObject.newTriangleCount");
+static_assert(offsetof(MeshCombineStudio_MeshObject, skip) == 0x68, "MeshCombineStudio_MeshObject.skip");
 
 }  // namespace pha::game

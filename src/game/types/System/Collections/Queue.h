@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Collections_Queue : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _array;  // 0x10
+#pragma pack(push, 1)
+struct System_Collections_Queue : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _array;  // 0x10
     int32_t _head;  // 0x18
     int32_t _tail;  // 0x1c
     int32_t _size;  // 0x20
@@ -36,8 +38,96 @@ struct alignas(8) System_Collections_Queue : ::pha::il2cpp::Il2CppObject {
     int32_t _version;  // 0x28
     uint8_t _pad_0x2c[0x4];
     Il2CppObject* _syncRoot;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Collections.Queue");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsSynchronized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSynchronized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SyncRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SyncRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Enqueue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enqueue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Dequeue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dequeue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Peek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Peek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetElement(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCapacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Collections_Queue) == 0x38, "sizeof(System_Collections_Queue)");
+static_assert(offsetof(System_Collections_Queue, _array) == 0x10, "System_Collections_Queue._array");
+static_assert(offsetof(System_Collections_Queue, _head) == 0x18, "System_Collections_Queue._head");
+static_assert(offsetof(System_Collections_Queue, _tail) == 0x1c, "System_Collections_Queue._tail");
+static_assert(offsetof(System_Collections_Queue, _size) == 0x20, "System_Collections_Queue._size");
+static_assert(offsetof(System_Collections_Queue, _growFactor) == 0x24, "System_Collections_Queue._growFactor");
+static_assert(offsetof(System_Collections_Queue, _version) == 0x28, "System_Collections_Queue._version");
+static_assert(offsetof(System_Collections_Queue, _syncRoot) == 0x30, "System_Collections_Queue._syncRoot");
 
 }  // namespace pha::game

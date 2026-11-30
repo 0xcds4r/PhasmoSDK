@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_RSA;
-
-struct alignas(8) Mono_Security_Authenticode_PrivateKey : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Security_Authenticode_PrivateKey : ::pha::il2cpp::Il2CppObject {
     bool encrypted;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Security_Cryptography_RSA* rsa;  // 0x18
+    Il2CppObject* rsa;  // 0x18
     bool weak;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t keyType;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Authenticode.PrivateKey");
+        return klass;
+    }
+    Il2CppObject* get_RSA() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RSA", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t DeriveKey(uint8_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeriveKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
+    bool Decode(uint8_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static Il2CppObject* CreateFromFile(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFromFile", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateFromFile(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFromFile", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Authenticode_PrivateKey) == 0x28, "sizeof(Mono_Security_Authenticode_PrivateKey)");
+static_assert(offsetof(Mono_Security_Authenticode_PrivateKey, encrypted) == 0x10, "Mono_Security_Authenticode_PrivateKey.encrypted");
+static_assert(offsetof(Mono_Security_Authenticode_PrivateKey, rsa) == 0x18, "Mono_Security_Authenticode_PrivateKey.rsa");
+static_assert(offsetof(Mono_Security_Authenticode_PrivateKey, weak) == 0x20, "Mono_Security_Authenticode_PrivateKey.weak");
+static_assert(offsetof(Mono_Security_Authenticode_PrivateKey, keyType) == 0x24, "Mono_Security_Authenticode_PrivateKey.keyType");
 
 }  // namespace pha::game

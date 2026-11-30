@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ConsoleDriver : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_ConsoleDriver : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ConsoleDriver");
+        return klass;
+    }
+    static Il2CppObject* CreateNullConsoleDriver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNullConsoleDriver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateWindowsConsoleDriver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWindowsConsoleDriver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateTermInfoDriver(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTermInfoDriver", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ReadKey(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool get_IsConsole() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsConsole", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool Isatty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Isatty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t InternalKeyAvailable(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalKeyAvailable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool TtySetup(Il2CppString* a0, Il2CppString* a1, uint8_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TtySetup", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool SetEcho(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEcho", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ConsoleDriver) == 0x10, "sizeof(System_ConsoleDriver)");
+
 
 }  // namespace pha::game

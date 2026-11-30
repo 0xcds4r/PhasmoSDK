@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TerrainUtils_TerrainTileCoord {
     int32_t tileX;  // 0x0
     int32_t tileZ;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TerrainUtils.TerrainTileCoord");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TerrainUtils_TerrainTileCoord) == 0x8, "sizeof(UnityEngine_TerrainUtils_TerrainTileCoord)");
+static_assert(offsetof(UnityEngine_TerrainUtils_TerrainTileCoord, tileX) == 0x0, "UnityEngine_TerrainUtils_TerrainTileCoord.tileX");
+static_assert(offsetof(UnityEngine_TerrainUtils_TerrainTileCoord, tileZ) == 0x4, "UnityEngine_TerrainUtils_TerrainTileCoord.tileZ");
 
 }  // namespace pha::game

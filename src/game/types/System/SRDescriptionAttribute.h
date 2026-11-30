@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_SRDescriptionAttribute : ::pha::game::System_ComponentModel_DescriptionAttribute {
+#pragma pack(push, 1)
+struct System_SRDescriptionAttribute : ::pha::game::System_ComponentModel_DescriptionAttribute {
     bool isReplaced;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.SRDescriptionAttribute");
+        return klass;
+    }
+    Il2CppString* get_Description() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Description", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_SRDescriptionAttribute) == 0x20, "sizeof(System_SRDescriptionAttribute)");
+static_assert(offsetof(System_SRDescriptionAttribute, isReplaced) == 0x18, "System_SRDescriptionAttribute.isReplaced");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_DisplayRefreshRate_ViveDisplayRefreshRate;
-
-struct alignas(8) VIVE_OpenXR_XR_FB_display_refresh_rate_impls : ::pha::game::VIVE_OpenXR_XR_FB_display_refresh_rate_defs {
-    ::pha::game::VIVE_OpenXR_DisplayRefreshRate_ViveDisplayRefreshRate* feature;  // 0x10
+#pragma pack(push, 1)
+struct VIVE_OpenXR_XR_FB_display_refresh_rate_impls : ::pha::game::VIVE_OpenXR_XR_FB_display_refresh_rate_defs {
+    Il2CppObject* feature;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XR_FB_display_refresh_rate_impls");
+        return klass;
+    }
+    void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ASSERT_FEATURE() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ASSERT_FEATURE", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* RequestDisplayRefreshRate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestDisplayRefreshRate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetDisplayRefreshRate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDisplayRefreshRate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* EnumerateDisplayRefreshRates(uint32_t a0, uint32_t a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnumerateDisplayRefreshRates", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XR_FB_display_refresh_rate_impls) == 0x18, "sizeof(VIVE_OpenXR_XR_FB_display_refresh_rate_impls)");
+static_assert(offsetof(VIVE_OpenXR_XR_FB_display_refresh_rate_impls, feature) == 0x10, "VIVE_OpenXR_XR_FB_display_refresh_rate_impls.feature");
 
 }  // namespace pha::game

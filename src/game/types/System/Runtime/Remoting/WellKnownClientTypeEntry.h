@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_Remoting_WellKnownClientTypeEntry : ::pha::game::System_Runtime_Remoting_TypeEntry {
-    ::pha::game::System_Type* obj_type;  // 0x20
-    ::pha::il2cpp::Il2CppString* obj_url;  // 0x28
-    ::pha::il2cpp::Il2CppString* app_url;  // 0x30
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_WellKnownClientTypeEntry : ::pha::game::System_Runtime_Remoting_TypeEntry {
+    Il2CppObject* obj_type;  // 0x20
+    Il2CppString* obj_url;  // 0x28
+    Il2CppString* app_url;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.WellKnownClientTypeEntry");
+        return klass;
+    }
+    Il2CppString* get_ApplicationUrl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ApplicationUrl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_ObjectType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_ObjectUrl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectUrl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_WellKnownClientTypeEntry) == 0x38, "sizeof(System_Runtime_Remoting_WellKnownClientTypeEntry)");
+static_assert(offsetof(System_Runtime_Remoting_WellKnownClientTypeEntry, obj_type) == 0x20, "System_Runtime_Remoting_WellKnownClientTypeEntry.obj_type");
+static_assert(offsetof(System_Runtime_Remoting_WellKnownClientTypeEntry, obj_url) == 0x28, "System_Runtime_Remoting_WellKnownClientTypeEntry.obj_url");
+static_assert(offsetof(System_Runtime_Remoting_WellKnownClientTypeEntry, app_url) == 0x30, "System_Runtime_Remoting_WellKnownClientTypeEntry.app_url");
 
 }  // namespace pha::game

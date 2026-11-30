@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_Type__object_;
-
-struct alignas(8) System_Runtime_CompilerServices_CallSiteBinder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_Type__object_* Cache;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_CallSiteBinder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Cache;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.CallSiteBinder");
+        return klass;
+    }
+    static Il2CppObject* get_UpdateLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UpdateLabel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* Bind(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Bind", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_CallSiteBinder) == 0x18, "sizeof(System_Runtime_CompilerServices_CallSiteBinder)");
+static_assert(offsetof(System_Runtime_CompilerServices_CallSiteBinder, Cache) == 0x10, "System_Runtime_CompilerServices_CallSiteBinder.Cache");
 
 }  // namespace pha::game

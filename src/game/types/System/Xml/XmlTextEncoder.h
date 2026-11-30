@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Xml/XmlCharType.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,21 +28,141 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_TextWriter;
-struct System_Text_StringBuilder;
-
-struct alignas(8) System_Xml_XmlTextEncoder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_TextWriter* textWriter;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_XmlTextEncoder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* textWriter;  // 0x10
     bool inAttribute;  // 0x18
     uint8_t _pad_0x19[0x1];
-    uint16_t quoteChar;  // 0x1a
+    char16_t quoteChar;  // 0x1a
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Text_StringBuilder* attrValue;  // 0x20
+    Il2CppObject* attrValue;  // 0x20
     bool cacheAttrValue;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::System_Xml_XmlCharType xmlCharType;  // 0x30
+    Il2CppObject* xmlCharType;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlTextEncoder");
+        return klass;
+    }
+    void set_QuoteChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_QuoteChar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartAttribute(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndAttribute", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_AttributeValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttributeValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void WriteSurrogateChar(char16_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSurrogateChar", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Write(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteSurrogateCharEntity(char16_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteSurrogateCharEntity", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Write(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteRawWithSurrogateChecking(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRawWithSurrogateChecking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteRaw(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRaw", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void WriteCharEntity(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteCharEntity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteEntityRef(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEntityRef", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteStringFragment(Il2CppString* a0, int32_t a1, int32_t a2, char16_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStringFragment", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void WriteCharEntityImpl(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteCharEntityImpl", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteCharEntityImpl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("WriteCharEntityImpl", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteEntityRefImpl(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteEntityRefImpl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlTextEncoder) == 0x38, "sizeof(System_Xml_XmlTextEncoder)");
+static_assert(offsetof(System_Xml_XmlTextEncoder, textWriter) == 0x10, "System_Xml_XmlTextEncoder.textWriter");
+static_assert(offsetof(System_Xml_XmlTextEncoder, inAttribute) == 0x18, "System_Xml_XmlTextEncoder.inAttribute");
+static_assert(offsetof(System_Xml_XmlTextEncoder, quoteChar) == 0x1a, "System_Xml_XmlTextEncoder.quoteChar");
+static_assert(offsetof(System_Xml_XmlTextEncoder, attrValue) == 0x20, "System_Xml_XmlTextEncoder.attrValue");
+static_assert(offsetof(System_Xml_XmlTextEncoder, cacheAttrValue) == 0x28, "System_Xml_XmlTextEncoder.cacheAttrValue");
+static_assert(offsetof(System_Xml_XmlTextEncoder, xmlCharType) == 0x30, "System_Xml_XmlTextEncoder.xmlCharType");
 
 }  // namespace pha::game

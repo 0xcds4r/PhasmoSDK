@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Serialization_XmlChoiceIdentifierAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* memberName;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlChoiceIdentifierAttribute : ::pha::game::System_Attribute {
+    Il2CppString* memberName;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlChoiceIdentifierAttribute");
+        return klass;
+    }
+    Il2CppString* get_MemberName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemberName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void AddKeyHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddKeyHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlChoiceIdentifierAttribute) == 0x18, "sizeof(System_Xml_Serialization_XmlChoiceIdentifierAttribute)");
+static_assert(offsetof(System_Xml_Serialization_XmlChoiceIdentifierAttribute, memberName) == 0x10, "System_Xml_Serialization_XmlChoiceIdentifierAttribute.memberName");
 
 }  // namespace pha::game

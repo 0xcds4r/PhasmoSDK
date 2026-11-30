@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_BitStack : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint32_t>* bitStack;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_BitStack : ::pha::il2cpp::Il2CppObject {
+    uint32_t bitStack;  // 0x10
+    uint8_t _pad_0x14[0x4];
     int32_t stackPos;  // 0x18
     uint32_t curr;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.BitStack");
+        return klass;
+    }
+    void PushBit(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushBit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool PopBit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopBit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool PeekBit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PeekBit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void PushCurr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushCurr", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PopCurr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopCurr", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_BitStack) == 0x20, "sizeof(System_Xml_BitStack)");
+static_assert(offsetof(System_Xml_BitStack, bitStack) == 0x10, "System_Xml_BitStack.bitStack");
+static_assert(offsetof(System_Xml_BitStack, stackPos) == 0x18, "System_Xml_BitStack.stackPos");
+static_assert(offsetof(System_Xml_BitStack, curr) == 0x1c, "System_Xml_BitStack.curr");
 
 }  // namespace pha::game

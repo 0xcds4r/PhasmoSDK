@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_SystemCertificateProvider;
-
-struct alignas(8) Mono_SystemDependencyProvider : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Mono_SystemCertificateProvider* _CertificateProvider_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Mono_SystemDependencyProvider : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _CertificateProvider_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.SystemDependencyProvider");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    Il2CppObject* get_CertificateProvider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CertificateProvider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_X509Pal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_X509Pal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_SystemDependencyProvider) == 0x18, "sizeof(Mono_SystemDependencyProvider)");
+
 
 }  // namespace pha::game

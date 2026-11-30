@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/SmallXmlParser/IContentHandler.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,22 +30,194 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Stack;
-struct System_Runtime_Remoting_ChannelData;
+struct SmallXmlParser_IAttrList;
 
-struct alignas(8) System_Runtime_Remoting_ConfigHandler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_ArrayList* typeEntries;  // 0x10
-    ::pha::game::System_Collections_ArrayList* channelInstances;  // 0x18
-    ::pha::game::System_Runtime_Remoting_ChannelData* currentChannel;  // 0x20
-    ::pha::game::System_Collections_Stack* currentProviderData;  // 0x28
-    ::pha::il2cpp::Il2CppString* currentClientUrl;  // 0x30
-    ::pha::il2cpp::Il2CppString* appName;  // 0x38
-    ::pha::il2cpp::Il2CppString* currentXmlPath;  // 0x40
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_ConfigHandler : ::pha::game::SmallXmlParser_IContentHandler {
+    Il2CppObject* typeEntries;  // 0x10
+    Il2CppObject* channelInstances;  // 0x18
+    Il2CppObject* currentChannel;  // 0x20
+    Il2CppObject* currentProviderData;  // 0x28
+    Il2CppString* currentClientUrl;  // 0x30
+    Il2CppString* appName;  // 0x38
+    Il2CppString* currentXmlPath;  // 0x40
     bool onlyDelayedChannels;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.ConfigHandler");
+        return klass;
+    }
+    void ValidatePath(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidatePath", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool CheckPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnStartParsing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStartParsing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnProcessingInstruction(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnProcessingInstruction", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnIgnorableWhitespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnIgnorableWhitespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnStartElement(Il2CppString* a0, ::pha::game::SmallXmlParser_IAttrList* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStartElement", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ParseElement(Il2CppString* a0, ::pha::game::SmallXmlParser_IAttrList* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseElement", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnEndElement(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEndElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadCustomProviderData(Il2CppString* a0, ::pha::game::SmallXmlParser_IAttrList* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCustomProviderData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReadLifetine(::pha::game::SmallXmlParser_IAttrList* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadLifetine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ParseTime(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ReadChannel(::pha::game::SmallXmlParser_IAttrList* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadChannel", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* ReadProvider(Il2CppString* a0, ::pha::game::SmallXmlParser_IAttrList* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadProvider", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void ReadClientActivated(::pha::game::SmallXmlParser_IAttrList* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadClientActivated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadServiceActivated(::pha::game::SmallXmlParser_IAttrList* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadServiceActivated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadClientWellKnown(::pha::game::SmallXmlParser_IAttrList* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadClientWellKnown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadServiceWellKnown(::pha::game::SmallXmlParser_IAttrList* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadServiceWellKnown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadInteropXml(::pha::game::SmallXmlParser_IAttrList* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInteropXml", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReadPreload(::pha::game::SmallXmlParser_IAttrList* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadPreload", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetNotNull(::pha::game::SmallXmlParser_IAttrList* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNotNull", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* ExtractAssembly(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExtractAssembly", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void OnChars(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnChars", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEndParsing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEndParsing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_ConfigHandler) == 0x50, "sizeof(System_Runtime_Remoting_ConfigHandler)");
+static_assert(offsetof(System_Runtime_Remoting_ConfigHandler, typeEntries) == 0x10, "System_Runtime_Remoting_ConfigHandler.typeEntries");
+static_assert(offsetof(System_Runtime_Remoting_ConfigHandler, channelInstances) == 0x18, "System_Runtime_Remoting_ConfigHandler.channelInstances");
+static_assert(offsetof(System_Runtime_Remoting_ConfigHandler, currentChannel) == 0x20, "System_Runtime_Remoting_ConfigHandler.currentChannel");
+static_assert(offsetof(System_Runtime_Remoting_ConfigHandler, currentProviderData) == 0x28, "System_Runtime_Remoting_ConfigHandler.currentProviderData");
+static_assert(offsetof(System_Runtime_Remoting_ConfigHandler, currentClientUrl) == 0x30, "System_Runtime_Remoting_ConfigHandler.currentClientUrl");
+static_assert(offsetof(System_Runtime_Remoting_ConfigHandler, appName) == 0x38, "System_Runtime_Remoting_ConfigHandler.appName");
+static_assert(offsetof(System_Runtime_Remoting_ConfigHandler, currentXmlPath) == 0x40, "System_Runtime_Remoting_ConfigHandler.currentXmlPath");
+static_assert(offsetof(System_Runtime_Remoting_ConfigHandler, onlyDelayedChannels) == 0x48, "System_Runtime_Remoting_ConfigHandler.onlyDelayedChannels");
 
 }  // namespace pha::game

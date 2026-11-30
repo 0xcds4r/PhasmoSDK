@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,281 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityWebSocketSharp_PayloadData;
+struct Stream;
 
-struct alignas(8) UnityWebSocketSharp_WebSocketFrame : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* _extPayloadLength;  // 0x10
-    uint8_t _fin;  // 0x18
-    uint8_t _mask;  // 0x19
-    uint8_t _pad_0x1a[0x6];
-    Il2CppArray<uint8_t>* _maskingKey;  // 0x20
-    uint8_t _opcode;  // 0x28
-    uint8_t _pad_0x29[0x7];
-    ::pha::game::UnityWebSocketSharp_PayloadData* _payloadData;  // 0x30
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_WebSocketFrame : ::pha::il2cpp::Il2CppObject {
+    uint8_t _extPayloadLength;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    Il2CppObject* _fin;  // 0x18
+    Il2CppObject* _mask() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x19, sizeof(value)); return value; }
+    uint8_t _maskingKey;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    Il2CppObject* _opcode;  // 0x28
+    Il2CppObject* _payloadData;  // 0x30
     uint8_t _payloadLength;  // 0x38
-    uint8_t _rsv1;  // 0x39
-    uint8_t _rsv2;  // 0x3a
-    uint8_t _rsv3;  // 0x3b
-    uint8_t _tail_0x3c[0x4];
+    Il2CppObject* _rsv1;  // 0x39
+    Il2CppObject* _rsv2() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3a, sizeof(value)); return value; }
+    Il2CppObject* _rsv3() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3b, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.WebSocketFrame");
+        return klass;
+    }
+    uint64_t get_ExactPayloadLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExactPayloadLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this);
+    }
+    int32_t get_ExtendedPayloadLengthWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExtendedPayloadLengthWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Fin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Fin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsClose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsClose", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsCompressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsContinuation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsContinuation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsControl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsFinal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFinal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsFragment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFragment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsMasked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMasked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsPing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsPong() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPong", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint64_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this);
+    }
+    Il2CppObject* get_Opcode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Opcode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_PayloadData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PayloadData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t get_PayloadLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PayloadLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppObject* get_Rsv2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Rsv2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Rsv3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Rsv3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static uint8_t createMaskingKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("createMaskingKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>();
+    }
+    static Il2CppObject* processHeader(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("processHeader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void readExtendedPayloadLengthAsync(::pha::game::Stream* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("readExtendedPayloadLengthAsync", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void readHeaderAsync(::pha::game::Stream* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("readHeaderAsync", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void readMaskingKeyAsync(::pha::game::Stream* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("readMaskingKeyAsync", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void readPayloadDataAsync(::pha::game::Stream* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("readPayloadDataAsync", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    Il2CppString* toDumpString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("toDumpString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* toString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("toString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* CreateCloseFrame(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCloseFrame", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreatePongFrame(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePongFrame", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void ReadFrameAsync(::pha::game::Stream* a0, bool a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadFrameAsync", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    Il2CppString* ToString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void Unmask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unmask", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t ToArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_WebSocketFrame) == 0x40, "sizeof(UnityWebSocketSharp_WebSocketFrame)");
+static_assert(offsetof(UnityWebSocketSharp_WebSocketFrame, _extPayloadLength) == 0x10, "UnityWebSocketSharp_WebSocketFrame._extPayloadLength");
+static_assert(offsetof(UnityWebSocketSharp_WebSocketFrame, _fin) == 0x18, "UnityWebSocketSharp_WebSocketFrame._fin");
+static_assert(offsetof(UnityWebSocketSharp_WebSocketFrame, _maskingKey) == 0x20, "UnityWebSocketSharp_WebSocketFrame._maskingKey");
+static_assert(offsetof(UnityWebSocketSharp_WebSocketFrame, _opcode) == 0x28, "UnityWebSocketSharp_WebSocketFrame._opcode");
+static_assert(offsetof(UnityWebSocketSharp_WebSocketFrame, _payloadData) == 0x30, "UnityWebSocketSharp_WebSocketFrame._payloadData");
+static_assert(offsetof(UnityWebSocketSharp_WebSocketFrame, _payloadLength) == 0x38, "UnityWebSocketSharp_WebSocketFrame._payloadLength");
+static_assert(offsetof(UnityWebSocketSharp_WebSocketFrame, _rsv1) == 0x39, "UnityWebSocketSharp_WebSocketFrame._rsv1");
 
 }  // namespace pha::game

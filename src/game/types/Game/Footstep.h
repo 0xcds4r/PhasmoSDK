@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,43 +31,77 @@ using il2cpp::Il2CppString;
 struct Evidence;
 struct GhostAI;
 struct Noise;
-struct UnityEngine_AudioClip;
-struct UnityEngine_Texture;
 
+#pragma pack(push, 1)
 struct Footstep : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::UnityEngine_Texture*>* leftTextures;  // 0x20
-    ::pha::unity::Renderer* rend;  // 0x28
+    Il2CppObject* leftTextures;  // 0x20
+    Il2CppObject* rend;  // 0x28
     ::pha::game::Noise* noise;  // 0x30
     ::pha::game::Evidence* evidence;  // 0x38
     ::pha::game::GhostAI* currentGhost;  // 0x40
     float srcStartingDistance;  // 0x48
-    ::pha::unity::LayerMask mask;  // 0x4c
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* carpetAudioClips;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runCarpetAudioClips;  // 0x58
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* concreteAudioClips;  // 0x60
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runConcreteAudioClips;  // 0x68
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* woodAudioClips;  // 0x70
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runWoodAudioClips;  // 0x78
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* stairsAudioClips;  // 0x80
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* oldwoodAudioClips;  // 0x88
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runOldWoodAudioClips;  // 0x90
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* grassAudioClips;  // 0x98
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runGrassAudioClips;  // 0xa0
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* snowAudioClips;  // 0xa8
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runSnowAudioClips;  // 0xb0
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* truckAudioClips;  // 0xb8
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runTruckAudioClips;  // 0xc0
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* wetAudioClips;  // 0xc8
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runWetAudioClips;  // 0xd0
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* eventAudioClips;  // 0xd8
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* glassAudioClips;  // 0xe0
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runGlassAudioClips;  // 0xe8
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* metalAudioClips;  // 0xf0
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* runMetalAudioClips;  // 0xf8
-    float disableTimer;  // 0x100
+    Il2CppObject* mask;  // 0x4c
+    Il2CppObject* carpetAudioClips() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* runCarpetAudioClips;  // 0x58
+    Il2CppObject* concreteAudioClips;  // 0x60
+    Il2CppObject* runConcreteAudioClips;  // 0x68
+    Il2CppObject* woodAudioClips;  // 0x70
+    Il2CppObject* runWoodAudioClips;  // 0x78
+    Il2CppObject* stairsAudioClips;  // 0x80
+    Il2CppObject* oldwoodAudioClips;  // 0x88
+    Il2CppObject* runOldWoodAudioClips;  // 0x90
+    Il2CppObject* grassAudioClips;  // 0x98
+    Il2CppObject* runGrassAudioClips;  // 0xa0
+    Il2CppObject* snowAudioClips;  // 0xa8
+    Il2CppObject* runSnowAudioClips;  // 0xb0
+    Il2CppObject* truckAudioClips;  // 0xb8
+    Il2CppObject* runTruckAudioClips;  // 0xc0
+    Il2CppObject* wetAudioClips;  // 0xc8
+    Il2CppObject* runWetAudioClips;  // 0xd0
+    Il2CppObject* eventAudioClips;  // 0xd8
+    Il2CppObject* glassAudioClips;  // 0xe0
+    Il2CppObject* runGlassAudioClips;  // 0xe8
+    Il2CppObject* metalAudioClips;  // 0xf0
+    Il2CppObject* runMetalAudioClips;  // 0xf8
+    Il2CppObject* gravelAudioClips;  // 0x100
+    Il2CppObject* runGravelAudioClips;  // 0x108
+    Il2CppObject* vinylAudioClips;  // 0x110
+    Il2CppObject* runVinylAudioClips;  // 0x118
+    Il2CppObject* heavyconcreteAudioClips;  // 0x120
+    Il2CppObject* runHeavyconcreteAudioClips;  // 0x128
+    float disableTimer;  // 0x130
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Footstep");
         return klass;
+    }
+    bool IsVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsVisible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Spawn(bool a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Spawn", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -82,50 +117,9 @@ struct Footstep : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool IsVisible() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsVisible", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void Spawn(bool a0, int32_t a1, bool a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Spawn", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    Il2CppObject* GetMatchingClip(Il2CppString* a0, bool a1, float* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetMatchingClip", 3);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
-    }
-    void AttemptPlaySound(float a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptPlaySound", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    uint8_t _tail_0x104[0x4];
+    uint8_t _tail_0x134[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Footstep, leftTextures) == 0x20, "Footstep.leftTextures");
 static_assert(offsetof(Footstep, rend) == 0x28, "Footstep.rend");
@@ -134,7 +128,6 @@ static_assert(offsetof(Footstep, evidence) == 0x38, "Footstep.evidence");
 static_assert(offsetof(Footstep, currentGhost) == 0x40, "Footstep.currentGhost");
 static_assert(offsetof(Footstep, srcStartingDistance) == 0x48, "Footstep.srcStartingDistance");
 static_assert(offsetof(Footstep, mask) == 0x4c, "Footstep.mask");
-static_assert(offsetof(Footstep, carpetAudioClips) == 0x50, "Footstep.carpetAudioClips");
 static_assert(offsetof(Footstep, runCarpetAudioClips) == 0x58, "Footstep.runCarpetAudioClips");
 static_assert(offsetof(Footstep, concreteAudioClips) == 0x60, "Footstep.concreteAudioClips");
 static_assert(offsetof(Footstep, runConcreteAudioClips) == 0x68, "Footstep.runConcreteAudioClips");
@@ -156,7 +149,12 @@ static_assert(offsetof(Footstep, glassAudioClips) == 0xe0, "Footstep.glassAudioC
 static_assert(offsetof(Footstep, runGlassAudioClips) == 0xe8, "Footstep.runGlassAudioClips");
 static_assert(offsetof(Footstep, metalAudioClips) == 0xf0, "Footstep.metalAudioClips");
 static_assert(offsetof(Footstep, runMetalAudioClips) == 0xf8, "Footstep.runMetalAudioClips");
-static_assert(offsetof(Footstep, disableTimer) == 0x100, "Footstep.disableTimer");
-static_assert(sizeof(Footstep) == 0x108, "sizeof(Footstep)");
+static_assert(offsetof(Footstep, gravelAudioClips) == 0x100, "Footstep.gravelAudioClips");
+static_assert(offsetof(Footstep, runGravelAudioClips) == 0x108, "Footstep.runGravelAudioClips");
+static_assert(offsetof(Footstep, vinylAudioClips) == 0x110, "Footstep.vinylAudioClips");
+static_assert(offsetof(Footstep, runVinylAudioClips) == 0x118, "Footstep.runVinylAudioClips");
+static_assert(offsetof(Footstep, heavyconcreteAudioClips) == 0x120, "Footstep.heavyconcreteAudioClips");
+static_assert(offsetof(Footstep, runHeavyconcreteAudioClips) == 0x128, "Footstep.runHeavyconcreteAudioClips");
+static_assert(offsetof(Footstep, disableTimer) == 0x130, "Footstep.disableTimer");
 
 }  // namespace pha::game

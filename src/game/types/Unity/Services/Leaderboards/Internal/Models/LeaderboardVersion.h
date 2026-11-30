@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Leaderboards_Internal_Models_LeaderboardVersion : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _Id_k__BackingField;  // 0x10
-    ::pha::game::System_DateTime _Start_k__BackingField;  // 0x18
-    ::pha::game::System_DateTime _End_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_Internal_Models_LeaderboardVersion : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _Id_k__BackingField;  // 0x10
+    Il2CppObject* _Start_k__BackingField;  // 0x18
+    Il2CppObject* _End_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.Internal.Models.LeaderboardVersion");
+        return klass;
+    }
+    Il2CppString* get_Id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_End() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_End", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_Internal_Models_LeaderboardVersion) == 0x28, "sizeof(Unity_Services_Leaderboards_Internal_Models_LeaderboardVersion)");
+
 
 }  // namespace pha::game

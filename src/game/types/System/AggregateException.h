@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ObjectModel_ReadOnlyCollection_Exception_;
-
-struct alignas(8) System_AggregateException : ::pha::game::System_Exception {
-    ::pha::game::System_Collections_ObjectModel_ReadOnlyCollection_Exception_* m_innerExceptions;  // 0x90
+#pragma pack(push, 1)
+struct System_AggregateException : ::pha::game::System_Exception {
+    Il2CppObject* m_innerExceptions;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.AggregateException");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_InnerExceptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InnerExceptions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Flatten() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flatten", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_AggregateException) == 0x98, "sizeof(System_AggregateException)");
+static_assert(offsetof(System_AggregateException, m_innerExceptions) == 0x90, "System_AggregateException.m_innerExceptions");
 
 }  // namespace pha::game

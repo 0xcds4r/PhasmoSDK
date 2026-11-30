@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Experimental_Rendering_IScriptableRuntimeReflectionSystem;
-
-struct alignas(8) UnityEngine_Experimental_Rendering_ScriptableRuntimeReflectionSystemWrapper : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Experimental_Rendering_IScriptableRuntimeReflectionSystem* _implementation_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_Rendering_ScriptableRuntimeReflectionSystemWrapper : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _implementation_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.Rendering.ScriptableRuntimeReflectionSystemWrapper");
+        return klass;
+    }
+    Il2CppObject* get_implementation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_implementation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_implementation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_implementation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Internal_ScriptableRuntimeReflectionSystemWrapper_TickRealtimeProbes(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_ScriptableRuntimeReflectionSystemWrapper_TickRealtimeProbes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_Rendering_ScriptableRuntimeReflectionSystemWrapper) == 0x18, "sizeof(UnityEngine_Experimental_Rendering_ScriptableRuntimeReflectionSystemWrapper)");
+
 
 }  // namespace pha::game

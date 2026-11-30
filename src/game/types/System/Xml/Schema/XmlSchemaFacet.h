@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Schema_XmlSchemaFacet : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
-    ::pha::il2cpp::Il2CppString* value;  // 0x50
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaFacet : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
+    Il2CppString* value;  // 0x50
     bool isFixed;  // 0x58
     uint8_t _pad_0x59[0x3];
-    int32_t facetType;  // 0x5c
+    Il2CppObject* facetType;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaFacet");
+        return klass;
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Value(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsFixed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFixed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsFixed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsFixed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_FacetType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FacetType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_FacetType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FacetType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x64[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaFacet) == 0x60, "sizeof(System_Xml_Schema_XmlSchemaFacet)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaFacet, value) == 0x50, "System_Xml_Schema_XmlSchemaFacet.value");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaFacet, isFixed) == 0x58, "System_Xml_Schema_XmlSchemaFacet.isFixed");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaFacet, facetType) == 0x5c, "System_Xml_Schema_XmlSchemaFacet.facetType");
 
 }  // namespace pha::game

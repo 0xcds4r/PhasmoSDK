@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_WWWTranscoder : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_WWWTranscoder : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.WWWTranscoder");
+        return klass;
+    }
+    static uint8_t Hex2Byte(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hex2Byte", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static void Byte2Hex(uint8_t a0, uint8_t a1, uint8_t a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Byte2Hex", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static uint8_t URLEncode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("URLEncode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static Il2CppString* DataEncode(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DataEncode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static uint8_t DataEncode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DataEncode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static Il2CppString* QPEncode(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QPEncode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static uint8_t Encode(uint8_t a0, uint8_t a1, uint8_t a2, uint8_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encode", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1, a2, a3, a4);
+    }
+    static bool ByteArrayContains(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ByteArrayContains", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static uint8_t URLDecode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("URLDecode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static bool ByteSubArrayEquals(uint8_t a0, int32_t a1, uint8_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ByteSubArrayEquals", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static uint8_t Decode(uint8_t a0, uint8_t a1, uint8_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_WWWTranscoder) == 0x10, "sizeof(UnityEngine_WWWTranscoder)");
+
 
 }  // namespace pha::game

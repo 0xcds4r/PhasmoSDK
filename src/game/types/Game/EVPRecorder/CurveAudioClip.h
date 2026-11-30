@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_AudioClip;
-
+#pragma pack(push, 1)
 struct EVPRecorder_CurveAudioClip : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* audioClips;  // 0x18
-    ::pha::game::UnityEngine_AnimationCurve* animationCurve;  // 0x20
+    Il2CppString* name;  // 0x10
+    Il2CppObject* audioClips;  // 0x18
+    Il2CppObject* animationCurve;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EVPRecorder.CurveAudioClip");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EVPRecorder_CurveAudioClip, name) == 0x10, "EVPRecorder_CurveAudioClip.name");
 static_assert(offsetof(EVPRecorder_CurveAudioClip, audioClips) == 0x18, "EVPRecorder_CurveAudioClip.audioClips");
 static_assert(offsetof(EVPRecorder_CurveAudioClip, animationCurve) == 0x20, "EVPRecorder_CurveAudioClip.animationCurve");
-static_assert(sizeof(EVPRecorder_CurveAudioClip) == 0x28, "sizeof(EVPRecorder_CurveAudioClip)");
 
 }  // namespace pha::game

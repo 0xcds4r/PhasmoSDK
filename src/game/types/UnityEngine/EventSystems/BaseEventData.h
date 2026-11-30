@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_EventSystems_EventSystem;
-
-struct alignas(8) UnityEngine_EventSystems_BaseEventData : ::pha::game::UnityEngine_EventSystems_AbstractEventData {
-    ::pha::game::UnityEngine_EventSystems_EventSystem* m_EventSystem;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_EventSystems_BaseEventData : ::pha::game::UnityEngine_EventSystems_AbstractEventData {
+    Il2CppObject* m_EventSystem;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.BaseEventData");
+        return klass;
+    }
+    Il2CppObject* get_currentInputModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentInputModule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_selectedObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectedObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectedObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EventSystems_BaseEventData) == 0x20, "sizeof(UnityEngine_EventSystems_BaseEventData)");
+static_assert(offsetof(UnityEngine_EventSystems_BaseEventData, m_EventSystem) == 0x18, "UnityEngine_EventSystems_BaseEventData.m_EventSystem");
 
 }  // namespace pha::game

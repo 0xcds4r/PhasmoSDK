@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Threading/ExecutionContext/Reader.h"
+#include "game/types/ExecutionContext/Reader.h"
 
 namespace pha::game {
 
@@ -29,16 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_Thread;
-
-struct alignas(8) System_Threading_ExecutionContextSwitcher : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_ExecutionContext_Reader outerEC;  // 0x10
-    bool outerECBelongsToScope;  // 0x18
-    uint8_t _pad_0x19[0x7];
-    Il2CppObject* hecsw;  // 0x20
-    ::pha::game::System_Threading_Thread* thread;  // 0x28
+#pragma pack(push, 1)
+struct System_Threading_ExecutionContextSwitcher {
+    ::pha::game::ExecutionContext_Reader outerEC;  // 0x0
+    bool outerECBelongsToScope;  // 0x8
+    uint8_t _pad_0x9[0x7];
+    Il2CppObject* hecsw;  // 0x10
+    Il2CppObject* thread;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.ExecutionContextSwitcher");
+        return klass;
+    }
+    bool UndoNoThrow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UndoNoThrow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Undo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Undo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_ExecutionContextSwitcher) == 0x30, "sizeof(System_Threading_ExecutionContextSwitcher)");
+static_assert(offsetof(System_Threading_ExecutionContextSwitcher, outerEC) == 0x0, "System_Threading_ExecutionContextSwitcher.outerEC");
+static_assert(offsetof(System_Threading_ExecutionContextSwitcher, outerECBelongsToScope) == 0x8, "System_Threading_ExecutionContextSwitcher.outerECBelongsToScope");
+static_assert(offsetof(System_Threading_ExecutionContextSwitcher, hecsw) == 0x10, "System_Threading_ExecutionContextSwitcher.hecsw");
+static_assert(offsetof(System_Threading_ExecutionContextSwitcher, thread) == 0x18, "System_Threading_ExecutionContextSwitcher.thread");
 
 }  // namespace pha::game

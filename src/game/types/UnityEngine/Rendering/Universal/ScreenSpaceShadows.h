@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_Universal_ScreenSpaceShadowsSettings;
-struct UnityEngine_Rendering_Universal_ScreenSpaceShadows_ScreenSpaceShadowsPass;
-struct UnityEngine_Rendering_Universal_ScreenSpaceShadows_ScreenSpaceShadowsPostPass;
-struct UnityEngine_Shader;
+struct ScreenSpaceShadows_ScreenSpaceShadowsPass;
+struct ScreenSpaceShadows_ScreenSpaceShadowsPostPass;
 
-struct alignas(8) UnityEngine_Rendering_Universal_ScreenSpaceShadows : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
-    ::pha::game::UnityEngine_Shader* m_Shader;  // 0x20
-    ::pha::game::UnityEngine_Rendering_Universal_ScreenSpaceShadowsSettings* m_Settings;  // 0x28
-    ::pha::game::UnityEngine_Material* m_Material;  // 0x30
-    ::pha::game::UnityEngine_Rendering_Universal_ScreenSpaceShadows_ScreenSpaceShadowsPass* m_SSShadowsPass;  // 0x38
-    ::pha::game::UnityEngine_Rendering_Universal_ScreenSpaceShadows_ScreenSpaceShadowsPostPass* m_SSShadowsPostPass;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ScreenSpaceShadows : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
+    Il2CppObject* m_Shader;  // 0x20
+    Il2CppObject* m_Settings;  // 0x28
+    Il2CppObject* m_Material;  // 0x30
+    ::pha::game::ScreenSpaceShadows_ScreenSpaceShadowsPass* m_SSShadowsPass;  // 0x38
+    ::pha::game::ScreenSpaceShadows_ScreenSpaceShadowsPostPass* m_SSShadowsPostPass;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ScreenSpaceShadows");
+        return klass;
+    }
+    void Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddRenderPasses(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRenderPasses", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool LoadMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadMaterial", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ScreenSpaceShadows) == 0x48, "sizeof(UnityEngine_Rendering_Universal_ScreenSpaceShadows)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceShadows, m_Shader) == 0x20, "UnityEngine_Rendering_Universal_ScreenSpaceShadows.m_Shader");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceShadows, m_Settings) == 0x28, "UnityEngine_Rendering_Universal_ScreenSpaceShadows.m_Settings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceShadows, m_Material) == 0x30, "UnityEngine_Rendering_Universal_ScreenSpaceShadows.m_Material");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceShadows, m_SSShadowsPass) == 0x38, "UnityEngine_Rendering_Universal_ScreenSpaceShadows.m_SSShadowsPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScreenSpaceShadows, m_SSShadowsPostPass) == 0x40, "UnityEngine_Rendering_Universal_ScreenSpaceShadows.m_SSShadowsPostPass");
 
 }  // namespace pha::game

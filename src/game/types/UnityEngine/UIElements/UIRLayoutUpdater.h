@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_KeyValuePair_Rect__VisualElement__;
-
-struct alignas(8) UnityEngine_UIElements_UIRLayoutUpdater : ::pha::game::UnityEngine_UIElements_BaseVisualTreeUpdater {
-    ::pha::game::System_Collections_Generic_List_KeyValuePair_Rect__VisualElement__* changeEventsList;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIRLayoutUpdater : ::pha::game::UnityEngine_UIElements_BaseVisualTreeUpdater {
+    Il2CppObject* changeEventsList;  // 0x28
+    Il2CppObject* missedHierarchyChangeEventsList;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIRLayoutUpdater");
+        return klass;
+    }
+    Il2CppObject* get_profilerMarker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_profilerMarker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnVersionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVersionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool UpdateHierarchyDisplayed(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateHierarchyDisplayed", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    void UpdateSubTree(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSubTree", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DispatchChangeEvents(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DispatchChangeEvents", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DispatchMissedHierarchyChangeEvents(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DispatchMissedHierarchyChangeEvents", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIRLayoutUpdater) == 0x28, "sizeof(UnityEngine_UIElements_UIRLayoutUpdater)");
+static_assert(offsetof(UnityEngine_UIElements_UIRLayoutUpdater, changeEventsList) == 0x28, "UnityEngine_UIElements_UIRLayoutUpdater.changeEventsList");
+static_assert(offsetof(UnityEngine_UIElements_UIRLayoutUpdater, missedHierarchyChangeEventsList) == 0x30, "UnityEngine_UIElements_UIRLayoutUpdater.missedHierarchyChangeEventsList");
 
 }  // namespace pha::game

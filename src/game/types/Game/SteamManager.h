@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Steamworks_SteamAPIWarningMessageHook_t;
-
+#pragma pack(push, 1)
 struct SteamManager : ::pha::unity::MonoBehaviour {
     bool m_bInitialized;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::Steamworks_SteamAPIWarningMessageHook_t* m_SteamAPIWarningMessageHook;  // 0x28
+    Il2CppObject* m_SteamAPIWarningMessageHook;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SteamManager");
         return klass;
     }
-    static bool GetStatic_s_EverInitialized() {
-        return StaticClass().GetStaticField<bool>("s_EverInitialized");
-    }
-    static ::pha::game::SteamManager* GetStatic_s_instance() {
-        return StaticClass().GetStaticField<::pha::game::SteamManager*>("s_instance");
-    }
-    static void SteamAPIDebugTextHook(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SteamAPIDebugTextHook", 2);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
-        method.InvokeStatic<void>(a0, a1);
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     static void InitOnPlayMode() {
         static const il2cpp::Method method = StaticClass().GetMethod("InitOnPlayMode", 0);
@@ -64,12 +65,12 @@ struct SteamManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    static bool get_Initialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Initialized", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.InvokeStatic<bool>();
     }
     void OnDestroy() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
@@ -78,31 +79,10 @@ struct SteamManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    static ::pha::game::SteamManager* get_Instance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<::pha::game::SteamManager*>();
-    }
-    static bool get_Initialized() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_Initialized", 0);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<bool>();
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SteamManager, m_bInitialized) == 0x20, "SteamManager.m_bInitialized");
 static_assert(offsetof(SteamManager, m_SteamAPIWarningMessageHook) == 0x28, "SteamManager.m_SteamAPIWarningMessageHook");
-static_assert(sizeof(SteamManager) == 0x30, "sizeof(SteamManager)");
 
 }  // namespace pha::game

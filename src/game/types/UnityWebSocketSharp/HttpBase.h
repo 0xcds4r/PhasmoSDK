@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Specialized_NameValueCollection;
-struct System_Version;
+struct Stream;
 
-struct alignas(8) UnityWebSocketSharp_HttpBase : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Specialized_NameValueCollection* _headers;  // 0x10
-    ::pha::il2cpp::Il2CppString* _messageBody;  // 0x18
-    Il2CppArray<uint8_t>* _messageBodyData;  // 0x20
-    ::pha::game::System_Version* _version;  // 0x28
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_HttpBase : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _headers;  // 0x10
+    Il2CppString* _messageBody;  // 0x18
+    uint8_t _messageBodyData;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    Il2CppObject* _version;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.HttpBase");
+        return klass;
+    }
+    Il2CppString* get_HeaderSection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HeaderSection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Headers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Headers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_MessageBody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MessageBody", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_MessageHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MessageHeader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_ProtocolVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProtocolVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* getMessageBody() {
+        static const il2cpp::Method method = StaticClass().GetMethod("getMessageBody", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static uint8_t readMessageBodyFrom(::pha::game::Stream* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("readMessageBodyFrom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static Il2CppString* readMessageHeaderFrom(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("readMessageHeaderFrom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void WriteTo(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t ToByteArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToByteArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_HttpBase) == 0x30, "sizeof(UnityWebSocketSharp_HttpBase)");
+static_assert(offsetof(UnityWebSocketSharp_HttpBase, _headers) == 0x10, "UnityWebSocketSharp_HttpBase._headers");
+static_assert(offsetof(UnityWebSocketSharp_HttpBase, _messageBody) == 0x18, "UnityWebSocketSharp_HttpBase._messageBody");
+static_assert(offsetof(UnityWebSocketSharp_HttpBase, _messageBodyData) == 0x20, "UnityWebSocketSharp_HttpBase._messageBodyData");
+static_assert(offsetof(UnityWebSocketSharp_HttpBase, _version) == 0x28, "UnityWebSocketSharp_HttpBase._version");
 
 }  // namespace pha::game

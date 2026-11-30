@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,29 +30,27 @@ using il2cpp::Il2CppString;
 
 struct DifficultyOption_OptionToggle;
 struct DifficultyUIManager;
-struct System_Collections_Generic_List_UnityAction_;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct DifficultyOption : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Button* leftButton;  // 0x20
-    ::pha::game::UnityEngine_UI_Button* rightButton;  // 0x28
-    ::pha::game::TMPro_TextMeshProUGUI* valueText;  // 0x30
-    ::pha::game::UnityEngine_UI_Image* statusTapeImage;  // 0x38
-    ::pha::unity::GameObject* up;  // 0x40
-    ::pha::unity::GameObject* down;  // 0x48
-    ::pha::unity::GameObject* warning;  // 0x50
-    ::pha::unity::Color downColor;  // 0x58
-    int32_t currentStatus;  // 0x68
+    Il2CppObject* leftButton;  // 0x20
+    Il2CppObject* rightButton;  // 0x28
+    Il2CppObject* valueText;  // 0x30
+    Il2CppObject* statusTapeImage;  // 0x38
+    Il2CppObject* up;  // 0x40
+    Il2CppObject* down;  // 0x48
+    Il2CppObject* warning;  // 0x50
+    Il2CppObject* downColor;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    ::pha::game::DifficultyOption_Status field_68;  // 0x68
     int32_t currentIndex;  // 0x6c
     int32_t maxOptions;  // 0x70
     bool noDuplicates;  // 0x74
     uint8_t _pad_0x75[0x3];
-    Il2CppArray<::pha::game::DifficultyOption_OptionToggle*>* optionToggles;  // 0x78
-    Il2CppArray<::pha::game::DifficultyOption*>* noDuplicatesWith;  // 0x80
+    ::pha::game::DifficultyOption_OptionToggle* optionToggles;  // 0x78
+    ::pha::game::DifficultyOption* noDuplicatesWith;  // 0x80
     ::pha::game::DifficultyUIManager* manager;  // 0x88
-    ::pha::game::System_Collections_Generic_List_UnityAction_* actions;  // 0x90
+    Il2CppObject* actions;  // 0x90
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DifficultyOption");
         return klass;
@@ -63,6 +62,13 @@ struct DifficultyOption : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Randomise(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Randomise", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void Init(::pha::game::DifficultyUIManager* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
         if (!method) {
@@ -70,36 +76,15 @@ struct DifficultyOption : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void TriggerActions() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TriggerActions", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetValueText(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetValueText", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetStatus(::pha::game::DifficultyOption_Status a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetStatus", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Next() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Next", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void Previous() {
         static const il2cpp::Method method = StaticClass().GetMethod("Previous", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ButtonCheck() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ButtonCheck", 0);
         if (!method) {
             return;
         }
@@ -112,8 +97,15 @@ struct DifficultyOption : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void Randomise(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Randomise", 1);
+    void AddValueChangedAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddValueChangedAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValueText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueText", 1);
         if (!method) {
             return;
         }
@@ -126,21 +118,29 @@ struct DifficultyOption : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void ButtonCheck() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ButtonCheck", 0);
+    void SetStatus(::pha::game::DifficultyOption_Status a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStatus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    bool IsDuplicate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsDuplicate", 0);
+    void Next() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Next", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<bool>(this);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DifficultyOption, leftButton) == 0x20, "DifficultyOption.leftButton");
 static_assert(offsetof(DifficultyOption, rightButton) == 0x28, "DifficultyOption.rightButton");
@@ -150,7 +150,7 @@ static_assert(offsetof(DifficultyOption, up) == 0x40, "DifficultyOption.up");
 static_assert(offsetof(DifficultyOption, down) == 0x48, "DifficultyOption.down");
 static_assert(offsetof(DifficultyOption, warning) == 0x50, "DifficultyOption.warning");
 static_assert(offsetof(DifficultyOption, downColor) == 0x58, "DifficultyOption.downColor");
-static_assert(offsetof(DifficultyOption, currentStatus) == 0x68, "DifficultyOption.currentStatus");
+static_assert(offsetof(DifficultyOption, field_68) == 0x68, "DifficultyOption.field_68");
 static_assert(offsetof(DifficultyOption, currentIndex) == 0x6c, "DifficultyOption.currentIndex");
 static_assert(offsetof(DifficultyOption, maxOptions) == 0x70, "DifficultyOption.maxOptions");
 static_assert(offsetof(DifficultyOption, noDuplicates) == 0x74, "DifficultyOption.noDuplicates");
@@ -158,6 +158,5 @@ static_assert(offsetof(DifficultyOption, optionToggles) == 0x78, "DifficultyOpti
 static_assert(offsetof(DifficultyOption, noDuplicatesWith) == 0x80, "DifficultyOption.noDuplicatesWith");
 static_assert(offsetof(DifficultyOption, manager) == 0x88, "DifficultyOption.manager");
 static_assert(offsetof(DifficultyOption, actions) == 0x90, "DifficultyOption.actions");
-static_assert(sizeof(DifficultyOption) == 0x98, "sizeof(DifficultyOption)");
 
 }  // namespace pha::game

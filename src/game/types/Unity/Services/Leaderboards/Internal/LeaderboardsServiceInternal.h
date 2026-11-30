@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Leaderboards_Exceptions_ILeaderboardsApiErrorHandler;
-struct Unity_Services_Leaderboards_Internal_ILeaderboardsApiClientInternal;
-
-struct alignas(8) Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Leaderboards_Internal_ILeaderboardsApiClientInternal* m_ApiClient;  // 0x10
-    ::pha::game::Unity_Services_Leaderboards_Exceptions_ILeaderboardsApiErrorHandler* m_ErrorHandler;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ApiClient;  // 0x10
+    Il2CppObject* m_ErrorHandler;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.Internal.LeaderboardsServiceInternal");
+        return klass;
+    }
+    Il2CppObject* GetPlayerScoreAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerScoreAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetScoresAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScoresAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* RunWithErrorHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunWithErrorHandling", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal) == 0x20, "sizeof(Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal)");
+static_assert(offsetof(Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal, m_ApiClient) == 0x10, "Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal.m_ApiClient");
+static_assert(offsetof(Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal, m_ErrorHandler) == 0x18, "Unity_Services_Leaderboards_Internal_LeaderboardsServiceInternal.m_ErrorHandler");
 
 }  // namespace pha::game

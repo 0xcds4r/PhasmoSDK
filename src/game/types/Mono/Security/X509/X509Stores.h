@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_X509_X509Store;
-
-struct alignas(8) Mono_Security_X509_X509Stores : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _storePath;  // 0x10
+#pragma pack(push, 1)
+struct Mono_Security_X509_X509Stores : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _storePath;  // 0x10
     bool _newFormat;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::Mono_Security_X509_X509Store* _trusted;  // 0x20
+    Il2CppObject* _trusted;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.X509.X509Stores");
+        return klass;
+    }
+    Il2CppObject* get_TrustedRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TrustedRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Open(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Open", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_X509_X509Stores) == 0x28, "sizeof(Mono_Security_X509_X509Stores)");
+static_assert(offsetof(Mono_Security_X509_X509Stores, _storePath) == 0x10, "Mono_Security_X509_X509Stores._storePath");
+static_assert(offsetof(Mono_Security_X509_X509Stores, _newFormat) == 0x18, "Mono_Security_X509_X509Stores._newFormat");
+static_assert(offsetof(Mono_Security_X509_X509Stores, _trusted) == 0x20, "Mono_Security_X509_X509Stores._trusted");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,353 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityWebSocketSharp_Ext : ::pha::il2cpp::Il2CppObject {
-};
+struct Stream;
 
-static_assert(sizeof(UnityWebSocketSharp_Ext) == 0x10, "sizeof(UnityWebSocketSharp_Ext)");
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_Ext : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.Ext");
+        return klass;
+    }
+    static Il2CppObject* compress(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("compress", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint8_t decompress(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("decompress", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static Il2CppObject* decompress(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("decompress", {"Stream"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint8_t decompressToArray(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("decompressToArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static bool isPredefinedScheme(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("isPredefinedScheme", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static uint8_t Append(uint16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Append", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static ::pha::game::Stream* Compress(::pha::game::Stream* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compress", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Stream*>(a0, a1);
+    }
+    static bool Contains(Il2CppString* a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Contains(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool ContainsTwice(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsTwice", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static uint8_t Decompress(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decompress", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static uint8_t DecompressToArray(::pha::game::Stream* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecompressToArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static void Emit(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Emit", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppString* GetAbsolutePath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAbsolutePath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* GetCookies(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCookies", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppString* GetErrorMessage(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetErrorMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static uint8_t GetUTF8EncodedBytes(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUTF8EncodedBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static Il2CppString* GetValue(Il2CppString* a0, char16_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static bool IsCompressionExtension(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCompressionExtension", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool IsEqualTo(int32_t a0, char16_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEqualTo", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool IsReservedStatusCode(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReservedStatusCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsSupportedOpcode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSupportedOpcode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsText", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsToken(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsToken", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool MaybeUri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaybeUri", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static uint8_t ReadBytes(::pha::game::Stream* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBytes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static uint8_t ReadBytes(::pha::game::Stream* a0, int64_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBytes", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1, a2);
+    }
+    static void ReadBytesAsync(::pha::game::Stream* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBytesAsync", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void ReadBytesAsync(::pha::game::Stream* a0, int64_t a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBytesAsync", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* SplitHeaderValue(Il2CppString* a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SplitHeaderValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static uint8_t ToByteArray(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToByteArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static Il2CppString* ToExtensionString(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToExtensionString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static int32_t ToInt32(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToInt32", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static uint16_t ToUInt16(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUInt16", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint16_t>(a0, a1);
+    }
+    static uint64_t ToUInt64(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUInt64", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1);
+    }
+    static Il2CppObject* ToVersion(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToVersion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool TryCreateWebSocketUri(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryCreateWebSocketUri", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryGetUTF8DecodedString(uint8_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetUTF8DecodedString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool TryGetUTF8EncodedBytes(Il2CppString* a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetUTF8EncodedBytes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppString* Unquote(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unquote", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool Upgrades(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Upgrades", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void WriteBytes(::pha::game::Stream* a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteBytes", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool IsCloseStatusCode(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCloseStatusCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsEnclosedIn(Il2CppString* a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEnclosedIn", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool IsHostOrder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHostOrder", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsNullOrEmpty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNullOrEmpty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static uint8_t ToHostOrder(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToHostOrder", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0, a1);
+    }
+    static Il2CppObject* ToUri(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUri", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

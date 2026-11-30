@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_DemoGUIMessage : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* text;  // 0x20
-    ::pha::unity::Color color;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_DemoGUIMessage : ::pha::unity::MonoBehaviour {
+    Il2CppString* text;  // 0x20
+    Il2CppObject* color;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.DemoGUIMessage");
+        return klass;
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_DemoGUIMessage) == 0x38, "sizeof(RootMotion_DemoGUIMessage)");
+static_assert(offsetof(RootMotion_DemoGUIMessage, text) == 0x20, "RootMotion_DemoGUIMessage.text");
+static_assert(offsetof(RootMotion_DemoGUIMessage, color) == 0x28, "RootMotion_DemoGUIMessage.color");
 
 }  // namespace pha::game

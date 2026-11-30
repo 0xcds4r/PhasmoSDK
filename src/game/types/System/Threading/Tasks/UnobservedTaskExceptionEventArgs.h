@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_AggregateException;
-
-struct alignas(8) System_Threading_Tasks_UnobservedTaskExceptionEventArgs : ::pha::game::System_EventArgs {
-    ::pha::game::System_AggregateException* m_exception;  // 0x10
+#pragma pack(push, 1)
+struct System_Threading_Tasks_UnobservedTaskExceptionEventArgs : ::pha::game::System_EventArgs {
+    Il2CppObject* m_exception;  // 0x10
     bool m_observed;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.UnobservedTaskExceptionEventArgs");
+        return klass;
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_UnobservedTaskExceptionEventArgs) == 0x20, "sizeof(System_Threading_Tasks_UnobservedTaskExceptionEventArgs)");
+static_assert(offsetof(System_Threading_Tasks_UnobservedTaskExceptionEventArgs, m_exception) == 0x10, "System_Threading_Tasks_UnobservedTaskExceptionEventArgs.m_exception");
+static_assert(offsetof(System_Threading_Tasks_UnobservedTaskExceptionEventArgs, m_observed) == 0x18, "System_Threading_Tasks_UnobservedTaskExceptionEventArgs.m_observed");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -32,22 +33,35 @@ using il2cpp::Il2CppString;
 struct FireSource;
 struct Matchbox;
 struct Noise;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct Matchstick : ::pha::game::Prop {
-    ::pha::game::FireSource* fireSource;  // 0x50
-    ::pha::game::Noise* noise;  // 0x58
-    ::pha::game::UnityEngine_Animator* anim;  // 0x60
-    ::pha::game::UnityEngine_AudioClip* matchClip;  // 0x68
-    ::pha::game::Matchbox* matchbox;  // 0x70
-    bool isUsed;  // 0x78
+    ::pha::game::FireSource* fireSource;  // 0x180
+    ::pha::game::Noise* noise;  // 0x188
+    Il2CppObject* anim;  // 0x190
+    Il2CppObject* matchClip;  // 0x198
+    Il2CppObject* field_1a0;  // 0x1a0
+    ::pha::game::Matchbox* matchbox;  // 0x1a8
+    bool isUsed;  // 0x1b0
+    uint8_t _pad_0x1b1[0x3];
+    Il2CppObject* field_1b4;  // 0x1b4
+    uint8_t _pad_0x1bc[0x4];
+    Il2CppObject* field_1c0;  // 0x1c0
+    uint8_t _pad_0x1c8[0x8];
+    Il2CppObject* field_1d0;  // 0x1d0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Matchstick");
         return klass;
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    void AnimationFinished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AnimationFinished", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReplaceMatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplaceMatch", 0);
         if (!method) {
             return;
         }
@@ -59,6 +73,27 @@ struct Matchstick : ::pha::game::Prop {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MatchExtinguished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchExtinguished", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsMatchLit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMatchLit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
     }
     void LightMatch() {
         static const il2cpp::Method method = StaticClass().GetMethod("LightMatch", 0);
@@ -74,29 +109,39 @@ struct Matchstick : ::pha::game::Prop {
         }
         method.Invoke<void>(this);
     }
-    void MatchExtinguished() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MatchExtinguished", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void AnimationFinished() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AnimationFinished", 0);
+    void Grabbed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Grabbed", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x79[0x7];
+    void RequestFlameOwnership() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestFlameOwnership", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Matchstick, fireSource) == 0x50, "Matchstick.fireSource");
-static_assert(offsetof(Matchstick, noise) == 0x58, "Matchstick.noise");
-static_assert(offsetof(Matchstick, anim) == 0x60, "Matchstick.anim");
-static_assert(offsetof(Matchstick, matchClip) == 0x68, "Matchstick.matchClip");
-static_assert(offsetof(Matchstick, matchbox) == 0x70, "Matchstick.matchbox");
-static_assert(offsetof(Matchstick, isUsed) == 0x78, "Matchstick.isUsed");
-static_assert(sizeof(Matchstick) == 0x80, "sizeof(Matchstick)");
+static_assert(offsetof(Matchstick, fireSource) == 0x180, "Matchstick.fireSource");
+static_assert(offsetof(Matchstick, noise) == 0x188, "Matchstick.noise");
+static_assert(offsetof(Matchstick, anim) == 0x190, "Matchstick.anim");
+static_assert(offsetof(Matchstick, matchClip) == 0x198, "Matchstick.matchClip");
+static_assert(offsetof(Matchstick, field_1a0) == 0x1a0, "Matchstick.field_1a0");
+static_assert(offsetof(Matchstick, matchbox) == 0x1a8, "Matchstick.matchbox");
+static_assert(offsetof(Matchstick, isUsed) == 0x1b0, "Matchstick.isUsed");
+static_assert(offsetof(Matchstick, field_1b4) == 0x1b4, "Matchstick.field_1b4");
+static_assert(offsetof(Matchstick, field_1c0) == 0x1c0, "Matchstick.field_1c0");
+static_assert(offsetof(Matchstick, field_1d0) == 0x1d0, "Matchstick.field_1d0");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_IValueAnimationUpdate_;
-struct System_Collections_Generic_List_IValueAnimationUpdate_;
-
-struct alignas(8) UnityEngine_UIElements_VisualElementAnimationSystem : ::pha::game::UnityEngine_UIElements_BaseVisualTreeUpdater {
-    ::pha::game::System_Collections_Generic_HashSet_IValueAnimationUpdate_* m_Animations;  // 0x20
-    ::pha::game::System_Collections_Generic_List_IValueAnimationUpdate_* m_IterationList;  // 0x28
-    bool m_HasNewAnimations;  // 0x30
-    bool m_IterationListDirty;  // 0x31
-    uint8_t _pad_0x32[0x6];
-    int64_t lastUpdate;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_VisualElementAnimationSystem : ::pha::game::UnityEngine_UIElements_BaseVisualTreeUpdater {
+    Il2CppObject* m_Animations;  // 0x28
+    Il2CppObject* m_IterationList;  // 0x30
+    bool m_HasNewAnimations;  // 0x38
+    bool m_IterationListDirty;  // 0x39
+    uint8_t _pad_0x3a[0x6];
+    int64_t lastUpdate;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.VisualElementAnimationSystem");
+        return klass;
+    }
+    Il2CppObject* get_profilerMarker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_profilerMarker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_stylePropertyAnimationProfilerMarker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stylePropertyAnimationProfilerMarker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void UnregisterAnimation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterAnimation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterAnimations(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterAnimations", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterAnimation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterAnimation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterAnimations(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterAnimations", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnVersionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVersionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_VisualElementAnimationSystem) == 0x40, "sizeof(UnityEngine_UIElements_VisualElementAnimationSystem)");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAnimationSystem, m_Animations) == 0x28, "UnityEngine_UIElements_VisualElementAnimationSystem.m_Animations");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAnimationSystem, m_IterationList) == 0x30, "UnityEngine_UIElements_VisualElementAnimationSystem.m_IterationList");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAnimationSystem, m_HasNewAnimations) == 0x38, "UnityEngine_UIElements_VisualElementAnimationSystem.m_HasNewAnimations");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAnimationSystem, m_IterationListDirty) == 0x39, "UnityEngine_UIElements_VisualElementAnimationSystem.m_IterationListDirty");
+static_assert(offsetof(UnityEngine_UIElements_VisualElementAnimationSystem, lastUpdate) == 0x40, "UnityEngine_UIElements_VisualElementAnimationSystem.lastUpdate");
 
 }  // namespace pha::game

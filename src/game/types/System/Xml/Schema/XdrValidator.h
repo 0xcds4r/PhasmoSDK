@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,25 +30,206 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Xml_HWStack;
-struct System_Xml_Schema_IdRefNode;
-struct System_Xml_Schema_Parser;
-struct System_Xml_XmlNamespaceManager;
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_Schema_XdrValidator : ::pha::game::System_Xml_Schema_BaseValidator {
-    ::pha::game::System_Xml_HWStack* validationStack;  // 0x80
-    ::pha::game::System_Collections_Hashtable* attPresence;  // 0x88
-    ::pha::game::System_Xml_XmlQualifiedName* name;  // 0x90
-    ::pha::game::System_Xml_XmlNamespaceManager* nsManager;  // 0x98
+#pragma pack(push, 1)
+struct System_Xml_Schema_XdrValidator : ::pha::game::System_Xml_Schema_BaseValidator {
+    Il2CppObject* validationStack;  // 0x80
+    Il2CppObject* attPresence;  // 0x88
+    Il2CppObject* name;  // 0x90
+    Il2CppObject* nsManager;  // 0x98
     bool isProcessContents;  // 0xa0
     uint8_t _pad_0xa1[0x7];
-    ::pha::game::System_Collections_Hashtable* IDs;  // 0xa8
-    ::pha::game::System_Xml_Schema_IdRefNode* idRefListHead;  // 0xb0
-    ::pha::game::System_Xml_Schema_Parser* inlineSchemaParser;  // 0xb8
+    Il2CppObject* IDs;  // 0xa8
+    Il2CppObject* idRefListHead;  // 0xb0
+    Il2CppObject* inlineSchemaParser;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XdrValidator");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Validate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateChildElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateChildElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsInlineSchemaStarted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInlineSchemaStarted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ProcessInlineSchema() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessInlineSchema", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateEndElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateEndElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ThoroughGetElementDecl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThoroughGetElementDecl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ValidateStartElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateStartElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateEndStartElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateEndStartElement", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LoadSchemaFromLocation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadSchemaFromLocation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LoadSchema(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadSchema", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasSchema() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasSchema", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_PreserveWhitespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PreserveWhitespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ProcessTokenizedType(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTokenizedType", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CompleteValidation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteValidation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckValue(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void CheckDefaultValue(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppString* a7, int32_t a8, int32_t a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDefaultValue", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    void AddID(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddID", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* FindId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Push(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Push", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Pop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckForwardRefs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForwardRefs", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* QualifiedName(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QualifiedName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XdrValidator) == 0xc0, "sizeof(System_Xml_Schema_XdrValidator)");
+static_assert(offsetof(System_Xml_Schema_XdrValidator, validationStack) == 0x80, "System_Xml_Schema_XdrValidator.validationStack");
+static_assert(offsetof(System_Xml_Schema_XdrValidator, attPresence) == 0x88, "System_Xml_Schema_XdrValidator.attPresence");
+static_assert(offsetof(System_Xml_Schema_XdrValidator, name) == 0x90, "System_Xml_Schema_XdrValidator.name");
+static_assert(offsetof(System_Xml_Schema_XdrValidator, nsManager) == 0x98, "System_Xml_Schema_XdrValidator.nsManager");
+static_assert(offsetof(System_Xml_Schema_XdrValidator, isProcessContents) == 0xa0, "System_Xml_Schema_XdrValidator.isProcessContents");
+static_assert(offsetof(System_Xml_Schema_XdrValidator, IDs) == 0xa8, "System_Xml_Schema_XdrValidator.IDs");
+static_assert(offsetof(System_Xml_Schema_XdrValidator, idRefListHead) == 0xb0, "System_Xml_Schema_XdrValidator.idRefListHead");
+static_assert(offsetof(System_Xml_Schema_XdrValidator, inlineSchemaParser) == 0xb8, "System_Xml_Schema_XdrValidator.inlineSchemaParser");
 
 }  // namespace pha::game

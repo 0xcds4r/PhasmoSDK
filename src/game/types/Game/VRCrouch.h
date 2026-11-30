@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct LocalPlayer;
+struct NetworkedCrouch;
 struct Player;
-struct UnityEngine_InputSystem_InputActionReference;
 
+#pragma pack(push, 1)
 struct VRCrouch : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* crouchAction;  // 0x20
-    ::pha::unity::Transform* cameraOffset;  // 0x28
-    ::pha::game::Player* player;  // 0x30
-    bool isCrouched;  // 0x38
-    uint8_t _pad_0x39[0x3];
-    ::pha::unity::LayerMask standUpMask;  // 0x3c
+    Il2CppObject* rightHandCrouchAction;  // 0x20
+    Il2CppObject* leftHandCrouchAction;  // 0x28
+    Il2CppObject* cameraOffset;  // 0x30
+    Il2CppObject* cam;  // 0x38
+    ::pha::game::LocalPlayer* player;  // 0x40
+    bool isCrouched;  // 0x48
+    uint8_t _pad_0x49[0x3];
+    Il2CppObject* standUpMask;  // 0x4c
+    ::pha::game::NetworkedCrouch* field_50() const { ::pha::game::NetworkedCrouch* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    uint8_t _pad_0x54[0x4];
+    ::pha::game::Player* field_58;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRCrouch");
         return klass;
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ToggleCrouch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleCrouch", 0);
         if (!method) {
             return;
         }
@@ -55,20 +77,16 @@ struct VRCrouch : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Crouch(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Crouch", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(VRCrouch, crouchAction) == 0x20, "VRCrouch.crouchAction");
-static_assert(offsetof(VRCrouch, cameraOffset) == 0x28, "VRCrouch.cameraOffset");
-static_assert(offsetof(VRCrouch, player) == 0x30, "VRCrouch.player");
-static_assert(offsetof(VRCrouch, isCrouched) == 0x38, "VRCrouch.isCrouched");
-static_assert(offsetof(VRCrouch, standUpMask) == 0x3c, "VRCrouch.standUpMask");
-static_assert(sizeof(VRCrouch) == 0x40, "sizeof(VRCrouch)");
+static_assert(offsetof(VRCrouch, rightHandCrouchAction) == 0x20, "VRCrouch.rightHandCrouchAction");
+static_assert(offsetof(VRCrouch, leftHandCrouchAction) == 0x28, "VRCrouch.leftHandCrouchAction");
+static_assert(offsetof(VRCrouch, cameraOffset) == 0x30, "VRCrouch.cameraOffset");
+static_assert(offsetof(VRCrouch, cam) == 0x38, "VRCrouch.cam");
+static_assert(offsetof(VRCrouch, player) == 0x40, "VRCrouch.player");
+static_assert(offsetof(VRCrouch, isCrouched) == 0x48, "VRCrouch.isCrouched");
+static_assert(offsetof(VRCrouch, standUpMask) == 0x4c, "VRCrouch.standUpMask");
+static_assert(offsetof(VRCrouch, field_58) == 0x58, "VRCrouch.field_58");
 
 }  // namespace pha::game

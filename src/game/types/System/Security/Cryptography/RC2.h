@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_RC2 : ::pha::game::System_Security_Cryptography_SymmetricAlgorithm {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RC2 : ::pha::game::System_Security_Cryptography_SymmetricAlgorithm {
     int32_t EffectiveKeySizeValue;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RC2");
+        return klass;
+    }
+    int32_t get_EffectiveKeySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EffectiveKeySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_EffectiveKeySize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EffectiveKeySize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_KeySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_KeySize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeySize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Create(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RC2) == 0x50, "sizeof(System_Security_Cryptography_RC2)");
+static_assert(offsetof(System_Security_Cryptography_RC2, EffectiveKeySizeValue) == 0x48, "System_Security_Cryptography_RC2.EffectiveKeySizeValue");
 
 }  // namespace pha::game

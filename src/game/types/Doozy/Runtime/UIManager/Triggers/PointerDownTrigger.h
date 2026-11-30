@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Events_PointerEventDataEvent;
-
-struct alignas(8) Doozy_Runtime_UIManager_Triggers_PointerDownTrigger : ::pha::game::Doozy_Runtime_Signals_SignalProvider {
-    ::pha::game::Doozy_Runtime_UIManager_Events_PointerEventDataEvent* OnTrigger;  // 0x68
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Triggers_PointerDownTrigger : ::pha::game::Doozy_Runtime_Signals_SignalProvider {
+    Il2CppObject* field_68;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Triggers.PointerDownTrigger");
+        return klass;
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Triggers_PointerDownTrigger) == 0x70, "sizeof(Doozy_Runtime_UIManager_Triggers_PointerDownTrigger)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Triggers_PointerDownTrigger, field_68) == 0x68, "Doozy_Runtime_UIManager_Triggers_PointerDownTrigger.field_68");
 
 }  // namespace pha::game

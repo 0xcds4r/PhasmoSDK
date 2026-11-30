@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_Text;
-
-struct alignas(8) TMPro_TMP_WordInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::TMPro_TMP_Text* textComponent;  // 0x10
-    int32_t firstCharacterIndex;  // 0x18
-    int32_t lastCharacterIndex;  // 0x1c
-    int32_t characterCount;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct TMPro_TMP_WordInfo {
+    Il2CppObject* textComponent;  // 0x0
+    int32_t firstCharacterIndex;  // 0x8
+    int32_t lastCharacterIndex;  // 0xc
+    int32_t characterCount;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_WordInfo");
+        return klass;
+    }
+    Il2CppString* GetWord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_WordInfo) == 0x28, "sizeof(TMPro_TMP_WordInfo)");
+static_assert(offsetof(TMPro_TMP_WordInfo, textComponent) == 0x0, "TMPro_TMP_WordInfo.textComponent");
+static_assert(offsetof(TMPro_TMP_WordInfo, firstCharacterIndex) == 0x8, "TMPro_TMP_WordInfo.firstCharacterIndex");
+static_assert(offsetof(TMPro_TMP_WordInfo, lastCharacterIndex) == 0xc, "TMPro_TMP_WordInfo.lastCharacterIndex");
+static_assert(offsetof(TMPro_TMP_WordInfo, characterCount) == 0x10, "TMPro_TMP_WordInfo.characterCount");
 
 }  // namespace pha::game

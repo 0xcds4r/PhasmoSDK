@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,6 +31,7 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct BlockedZone;
+struct CursedItemsController;
 struct Door;
 struct FuseBox;
 struct GameController;
@@ -38,60 +40,49 @@ struct ItemSpawner;
 struct Key;
 struct LevelArea;
 struct LevelController_SmallMapVariation;
+struct LevelController_SmallMapVariationMapUI;
 struct LevelRoom;
-struct Player;
 struct SoundController;
-struct System_Collections_Generic_List_Crucifix_;
-struct System_Collections_Generic_List_FireSource_;
-struct System_Collections_Generic_List_PhotonObjectInteract_;
-struct System_Collections_Generic_List_float_;
 
+#pragma pack(push, 1)
 struct LevelController : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    Il2CppArray<::pha::game::LevelController_SmallMapVariation*>* smallMapVariations;  // 0x28
-    ::pha::game::LevelRoom* currentPlayerRoom;  // 0x30
-    ::pha::game::LevelRoom* currentGhostRoom;  // 0x38
+    ::pha::game::LevelController_SmallMapVariation* smallMapVariations;  // 0x28
+    ::pha::game::LevelRoom* field_30;  // 0x30
+    ::pha::game::LevelRoom* field_38;  // 0x38
     ::pha::game::GhostAI* currentGhost;  // 0x40
-    Il2CppArray<::pha::game::Door*>* doors;  // 0x48
-    Il2CppArray<::pha::game::LevelRoom*>* allGhostRooms;  // 0x50
-    Il2CppArray<::pha::game::LevelRoom*>* allInteriorRooms;  // 0x58
-    Il2CppArray<::pha::unity::Transform*>* fuseboxSpawnLocations;  // 0x60
-    Il2CppArray<::pha::unity::Transform*>* MannequinTeleportSpots;  // 0x68
-    ::pha::game::LevelRoom* outsideRoom;  // 0x70
+    ::pha::game::Door* field_48;  // 0x48
+    ::pha::game::LevelRoom* rooms;  // 0x50
+    ::pha::game::LevelRoom* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    ::pha::game::LevelRoom* field_70;  // 0x70
     bool isOutsideMap;  // 0x78
     uint8_t _pad_0x79[0x7];
     ::pha::game::FuseBox* fuseBox;  // 0x80
     ::pha::game::GameController* gameController;  // 0x88
     ::pha::game::SoundController* soundController;  // 0x90
     ::pha::game::ItemSpawner* itemSpawner;  // 0x98
-    Il2CppArray<::pha::game::Door*>* exitDoors;  // 0xa0
-    Il2CppArray<::pha::game::LevelArea*>* levelAreas;  // 0xa8
-    ::pha::game::System_Collections_Generic_List_Crucifix_* crucifix;  // 0xb0
-    ::pha::game::System_Collections_Generic_List_FireSource_* fireSources;  // 0xb8
-    ::pha::game::System_Collections_Generic_List_PhotonObjectInteract_* allEquipment;  // 0xc0
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* possibleMaleFirstNames;  // 0xc8
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* possibleFemaleFirstNames;  // 0xd0
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* possibleLastNames;  // 0xd8
-    ::pha::game::Key* mainDoorKey;  // 0xe0
-    Il2CppArray<::pha::game::BlockedZone*>* allBlockedZones;  // 0xe8
-    int32_t intermediateZonesBlocked;  // 0xf0
-    int32_t proZonesBlocked;  // 0xf4
-    int32_t nightmareZonesBlocked;  // 0xf8
-    uint8_t _pad_0xfc[0x4];
-    Il2CppArray<::pha::unity::Transform*>* allClothDoors;  // 0x100
-    ::pha::game::System_Collections_Generic_List_float_* fps;  // 0x108
+    ::pha::game::CursedItemsController* cursedItemsController;  // 0xa0
+    ::pha::game::Door* field_a8;  // 0xa8
+    ::pha::game::LevelArea* levelAreas;  // 0xb0
+    Il2CppObject* crucifix;  // 0xb8
+    Il2CppObject* fireSources;  // 0xc0
+    Il2CppObject* allEquipment;  // 0xc8
+    Il2CppString* possibleMaleFirstNames;  // 0xd0
+    Il2CppString* possibleFemaleFirstNames;  // 0xd8
+    Il2CppString* possibleLastNames;  // 0xe0
+    ::pha::game::Key* mainDoorKey;  // 0xe8
+    ::pha::game::BlockedZone* allBlockedZones;  // 0xf0
+    int32_t intermediateZonesBlocked;  // 0xf8
+    int32_t proZonesBlocked;  // 0xfc
+    int32_t nightmareZonesBlocked;  // 0x100
+    uint8_t _pad_0x104[0x4];
+    Il2CppObject* allClothDoors;  // 0x108
+    Il2CppObject* fps;  // 0x110
+    bool field_118;  // 0x118
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelController");
         return klass;
-    }
-    static ::pha::game::LevelController* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::LevelController*>("instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -100,34 +91,6 @@ struct LevelController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void CalculateFPS() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CalculateFPS", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetupSmallVariations() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupSmallVariations", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InitClosets() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitClosets", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* InitDoors() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitDoors", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
     void SyncFuseBoxLocation(int32_t a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("SyncFuseBoxLocation", 2);
         if (!method) {
@@ -135,43 +98,8 @@ struct LevelController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void BlockCloset(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("BlockCloset", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    void SyncCurrentGhostRoom(::pha::game::LevelRoom* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncCurrentGhostRoom", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SyncCurrentGhostRoomNetworked(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncCurrentGhostRoomNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SpawnMainDoorKey() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnMainDoorKey", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool GetRoomFromName(Il2CppString* a0, ::pha::game::LevelRoom** a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetRoomFromName", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0, a1);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
@@ -184,19 +112,12 @@ struct LevelController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void OnGhostChangedRoom(::pha::game::LevelRoom* a0, ::pha::game::LevelRoom* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnGhostChangedRoom", 2);
+    bool TryGetSmallMapVariationsUI(::pha::game::LevelController_SmallMapVariationMapUI* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetSmallMapVariationsUI", 1);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnPlayerChangedRoom(::pha::game::Player* a0, ::pha::game::LevelRoom* a1, ::pha::game::LevelRoom* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerChangedRoom", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
+        return method.Invoke<bool>(this, a0);
     }
     ::pha::game::LevelRoom* get_favouriteGhostRoom() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_favouriteGhostRoom", 0);
@@ -205,38 +126,111 @@ struct LevelController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<::pha::game::LevelRoom*>(this);
     }
+    void SyncCurrentGhostRoomNetworked(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncCurrentGhostRoomNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SyncCurrentGhostRoom(::pha::game::LevelRoom* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncCurrentGhostRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BlockCloset(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlockCloset", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnlockHuntingDoors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnlockHuntingDoors", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnBlockCloset(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnBlockCloset", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsPointInOutsideRoom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPointInOutsideRoom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool GetRoomFromName(Il2CppString* a0, ::pha::game::LevelRoom* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRoomFromName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void LockHuntingDoors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LockHuntingDoors", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x119[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LevelController, smallMapVariations) == 0x28, "LevelController.smallMapVariations");
-static_assert(offsetof(LevelController, currentPlayerRoom) == 0x30, "LevelController.currentPlayerRoom");
-static_assert(offsetof(LevelController, currentGhostRoom) == 0x38, "LevelController.currentGhostRoom");
+static_assert(offsetof(LevelController, field_30) == 0x30, "LevelController.field_30");
+static_assert(offsetof(LevelController, field_38) == 0x38, "LevelController.field_38");
 static_assert(offsetof(LevelController, currentGhost) == 0x40, "LevelController.currentGhost");
-static_assert(offsetof(LevelController, doors) == 0x48, "LevelController.doors");
-static_assert(offsetof(LevelController, allGhostRooms) == 0x50, "LevelController.allGhostRooms");
-static_assert(offsetof(LevelController, allInteriorRooms) == 0x58, "LevelController.allInteriorRooms");
-static_assert(offsetof(LevelController, fuseboxSpawnLocations) == 0x60, "LevelController.fuseboxSpawnLocations");
-static_assert(offsetof(LevelController, MannequinTeleportSpots) == 0x68, "LevelController.MannequinTeleportSpots");
-static_assert(offsetof(LevelController, outsideRoom) == 0x70, "LevelController.outsideRoom");
+static_assert(offsetof(LevelController, field_48) == 0x48, "LevelController.field_48");
+static_assert(offsetof(LevelController, rooms) == 0x50, "LevelController.rooms");
+static_assert(offsetof(LevelController, field_58) == 0x58, "LevelController.field_58");
+static_assert(offsetof(LevelController, field_60) == 0x60, "LevelController.field_60");
+static_assert(offsetof(LevelController, field_68) == 0x68, "LevelController.field_68");
+static_assert(offsetof(LevelController, field_70) == 0x70, "LevelController.field_70");
 static_assert(offsetof(LevelController, isOutsideMap) == 0x78, "LevelController.isOutsideMap");
 static_assert(offsetof(LevelController, fuseBox) == 0x80, "LevelController.fuseBox");
 static_assert(offsetof(LevelController, gameController) == 0x88, "LevelController.gameController");
 static_assert(offsetof(LevelController, soundController) == 0x90, "LevelController.soundController");
 static_assert(offsetof(LevelController, itemSpawner) == 0x98, "LevelController.itemSpawner");
-static_assert(offsetof(LevelController, exitDoors) == 0xa0, "LevelController.exitDoors");
-static_assert(offsetof(LevelController, levelAreas) == 0xa8, "LevelController.levelAreas");
-static_assert(offsetof(LevelController, crucifix) == 0xb0, "LevelController.crucifix");
-static_assert(offsetof(LevelController, fireSources) == 0xb8, "LevelController.fireSources");
-static_assert(offsetof(LevelController, allEquipment) == 0xc0, "LevelController.allEquipment");
-static_assert(offsetof(LevelController, possibleMaleFirstNames) == 0xc8, "LevelController.possibleMaleFirstNames");
-static_assert(offsetof(LevelController, possibleFemaleFirstNames) == 0xd0, "LevelController.possibleFemaleFirstNames");
-static_assert(offsetof(LevelController, possibleLastNames) == 0xd8, "LevelController.possibleLastNames");
-static_assert(offsetof(LevelController, mainDoorKey) == 0xe0, "LevelController.mainDoorKey");
-static_assert(offsetof(LevelController, allBlockedZones) == 0xe8, "LevelController.allBlockedZones");
-static_assert(offsetof(LevelController, intermediateZonesBlocked) == 0xf0, "LevelController.intermediateZonesBlocked");
-static_assert(offsetof(LevelController, proZonesBlocked) == 0xf4, "LevelController.proZonesBlocked");
-static_assert(offsetof(LevelController, nightmareZonesBlocked) == 0xf8, "LevelController.nightmareZonesBlocked");
-static_assert(offsetof(LevelController, allClothDoors) == 0x100, "LevelController.allClothDoors");
-static_assert(offsetof(LevelController, fps) == 0x108, "LevelController.fps");
-static_assert(sizeof(LevelController) == 0x110, "sizeof(LevelController)");
+static_assert(offsetof(LevelController, cursedItemsController) == 0xa0, "LevelController.cursedItemsController");
+static_assert(offsetof(LevelController, field_a8) == 0xa8, "LevelController.field_a8");
+static_assert(offsetof(LevelController, levelAreas) == 0xb0, "LevelController.levelAreas");
+static_assert(offsetof(LevelController, crucifix) == 0xb8, "LevelController.crucifix");
+static_assert(offsetof(LevelController, fireSources) == 0xc0, "LevelController.fireSources");
+static_assert(offsetof(LevelController, allEquipment) == 0xc8, "LevelController.allEquipment");
+static_assert(offsetof(LevelController, possibleMaleFirstNames) == 0xd0, "LevelController.possibleMaleFirstNames");
+static_assert(offsetof(LevelController, possibleFemaleFirstNames) == 0xd8, "LevelController.possibleFemaleFirstNames");
+static_assert(offsetof(LevelController, possibleLastNames) == 0xe0, "LevelController.possibleLastNames");
+static_assert(offsetof(LevelController, mainDoorKey) == 0xe8, "LevelController.mainDoorKey");
+static_assert(offsetof(LevelController, allBlockedZones) == 0xf0, "LevelController.allBlockedZones");
+static_assert(offsetof(LevelController, intermediateZonesBlocked) == 0xf8, "LevelController.intermediateZonesBlocked");
+static_assert(offsetof(LevelController, proZonesBlocked) == 0xfc, "LevelController.proZonesBlocked");
+static_assert(offsetof(LevelController, nightmareZonesBlocked) == 0x100, "LevelController.nightmareZonesBlocked");
+static_assert(offsetof(LevelController, allClothDoors) == 0x108, "LevelController.allClothDoors");
+static_assert(offsetof(LevelController, fps) == 0x110, "LevelController.fps");
+static_assert(offsetof(LevelController, field_118) == 0x118, "LevelController.field_118");
 
 }  // namespace pha::game

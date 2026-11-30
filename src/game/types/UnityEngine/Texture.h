@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,540 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Texture : ::pha::unity::Object {
+#pragma pack(push, 1)
+struct UnityEngine_Texture : ::pha::unity::Object {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Texture");
+        return klass;
+    }
+    int32_t get_mipmapCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipmapCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* get_anisotropicFiltering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anisotropicFiltering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_anisotropicFiltering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anisotropicFiltering", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* get_graphicsFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_graphicsFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetDataWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetDataHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetDimension() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDimension", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_width() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_width", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_width(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_width", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_height() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_height", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_height(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_height", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_dimension() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dimension", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dimension(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dimension", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isReadable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isReadable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_wrapMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wrapMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_wrapMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wrapMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_wrapModeU() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wrapModeU", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_wrapModeU(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wrapModeU", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_wrapModeV() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wrapModeV", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_wrapModeV(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wrapModeV", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_wrapModeW() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wrapModeW", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_wrapModeW(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wrapModeW", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_filterMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_filterMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_filterMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_filterMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_anisoLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anisoLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_anisoLevel(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anisoLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_mipMapBias() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipMapBias", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_mipMapBias(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mipMapBias", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_texelSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_texelSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetNativeTexturePtr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNativeTexturePtr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint32_t get_updateCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void IncrementUpdateCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncrementUpdateCount", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t Internal_GetActiveTextureColorSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetActiveTextureColorSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_activeTextureColorSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeTextureColorSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void SetStreamingTextureMaterialDebugPropertiesWithSlot(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStreamingTextureMaterialDebugPropertiesWithSlot", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetStreamingTextureMaterialDebugProperties(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStreamingTextureMaterialDebugProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_streamingTextureForceLoadAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamingTextureForceLoadAll", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_streamingTextureForceLoadAll(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_streamingTextureForceLoadAll", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_streamingTextureDiscardUnusedMips() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamingTextureDiscardUnusedMips", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_streamingTextureDiscardUnusedMips(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_streamingTextureDiscardUnusedMips", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool get_allowThreadedTextureCreation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowThreadedTextureCreation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void set_allowThreadedTextureCreation(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowThreadedTextureCreation", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    uint64_t GetPixelDataSize(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPixelDataSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this, a0, a1);
+    }
+    uint64_t GetPixelDataOffset(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPixelDataOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint64_t>(this, a0, a1);
+    }
+    Il2CppObject* GetTextureColorSpace(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetTextureColorSpace", {"System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool ValidateFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ValidateFormat(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateFormat", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* CreateNonReadableException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNonReadableException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateNativeArrayLengthOverflowException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNativeArrayLengthOverflowException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static int32_t get_mipmapCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipmapCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetDataWidth_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataWidth_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetDataHeight_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataHeight_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* GetDimension_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDimension_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool get_isReadable_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isReadable_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* get_wrapMode_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wrapMode_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_wrapMode_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wrapMode_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_wrapModeU_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wrapModeU_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_wrapModeU_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wrapModeU_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_wrapModeV_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wrapModeV_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_wrapModeV_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wrapModeV_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_wrapModeW_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_wrapModeW_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_wrapModeW_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_wrapModeW_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_filterMode_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_filterMode_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_filterMode_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_filterMode_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_anisoLevel_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anisoLevel_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void set_anisoLevel_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_anisoLevel_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_mipMapBias_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mipMapBias_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_mipMapBias_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mipMapBias_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_texelSize_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_texelSize_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetNativeTexturePtr_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNativeTexturePtr_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint32_t get_updateCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static void IncrementUpdateCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncrementUpdateCount_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t Internal_GetActiveTextureColorSpace_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetActiveTextureColorSpace_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static uint64_t GetPixelDataSize_Injected(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPixelDataSize_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1, a2);
+    }
+    static uint64_t GetPixelDataOffset_Injected(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPixelDataOffset_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Texture) == 0x18, "sizeof(UnityEngine_Texture)");
+
 
 }  // namespace pha::game

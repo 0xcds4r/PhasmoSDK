@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,42 +29,41 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct EVPRecorder;
-struct PhraseListenerController;
-struct Recognissimo_Components_MicrophoneSpeechSource;
-struct Recognissimo_Components_SpeechRecognizer;
-struct Recognissimo_Components_StreamingAssetsLanguageModelProvider;
-struct System_Collections_Generic_List_EVPRecorder_;
-struct System_Collections_Generic_List_string_;
-struct UnityEngine_Events_UnityEvent_int_;
-struct UnityEngine_Windows_Speech_KeywordRecognizer;
+struct LocalGhostVoiceCommands;
 
+#pragma pack(push, 1)
 struct SpeechRecognitionController : ::pha::unity::MonoBehaviour {
-    ::pha::game::PhraseListenerController* listener;  // 0x20
-    ::pha::game::Recognissimo_Components_MicrophoneSpeechSource* microphoneSpeechSource;  // 0x28
-    ::pha::game::System_Collections_Generic_List_EVPRecorder_* recorders;  // 0x30
-    bool hasSaidGhostsName;  // 0x38
-    bool isUsingTextVoiceRecognition;  // 0x39
-    uint8_t _pad_0x3a[0x6];
-    ::pha::game::UnityEngine_Events_UnityEvent_int_* OnRecognitionModeChanged;  // 0x40
-    int32_t recognitionType;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::Recognissimo_Components_SpeechRecognizer* voskRecognizer;  // 0x50
-    ::pha::game::Recognissimo_Components_StreamingAssetsLanguageModelProvider* voskModelProvider;  // 0x58
-    ::pha::game::UnityEngine_Windows_Speech_KeywordRecognizer* WindowsRecognizer;  // 0x60
-    ::pha::game::System_Collections_Generic_List_string_* windowsKeywords;  // 0x68
+    Il2CppObject* microphoneSpeechSource;  // 0x20
+    Il2CppObject* recorders;  // 0x28
+    ::pha::game::LocalGhostVoiceCommands* field_30;  // 0x30
+    bool field_38;  // 0x38
+    uint8_t _pad_0x39[0x7];
+    Il2CppObject* OnRecognitionModeChanged;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    bool field_58;  // 0x58
+    uint8_t _pad_0x59[0x7];
+    Il2CppObject* voskRecognizer;  // 0x60
+    Il2CppObject* voskModelProvider;  // 0x68
+    Il2CppObject* WindowsRecognizer;  // 0x70
+    Il2CppObject* windowsKeywords;  // 0x78
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SpeechRecognitionController");
         return klass;
     }
-    static ::pha::game::SpeechRecognitionController* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::SpeechRecognitionController*>("instance");
-    }
-    int32_t CurrentVoiceRecognitionMode() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CurrentVoiceRecognitionMode", 0);
+    void OnPhrasePartialRecognized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPhrasePartialRecognized", 1);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<int32_t>(this);
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveOnVoiceRecognitionChangedListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveOnVoiceRecognitionChangedListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -72,54 +72,12 @@ struct SpeechRecognitionController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResetVoiceRecognition(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetVoiceRecognition", 1);
+    void AddOnVoiceRecognitionChangedListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOnVoiceRecognitionChangedListener", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
-    }
-    void StartPhraseRecogniserTimer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartPhraseRecogniserTimer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StartPhraseRecogniserWithDelay(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartPhraseRecogniserWithDelay", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void StartVosk() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartVosk", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void StartPhraseRecogniser() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartPhraseRecogniser", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void StopPhraseRecogniser() {
         static const il2cpp::Method method = StaticClass().GetMethod("StopPhraseRecogniser", 0);
@@ -135,8 +93,22 @@ struct SpeechRecognitionController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnPhrasePartialRecognized(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPhrasePartialRecognized", 1);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetVoiceRecognition(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetVoiceRecognition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterPlayerForVoiceCommandRecognition(::pha::game::LocalGhostVoiceCommands* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterPlayerForVoiceCommandRecognition", 1);
         if (!method) {
             return;
         }
@@ -149,33 +121,26 @@ struct SpeechRecognitionController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnWindowsPhraseRecognized(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnWindowsPhraseRecognized", 1);
+    int32_t CurrentVoiceRecognitionMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CurrentVoiceRecognitionMode", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, a0);
+        return method.Invoke<int32_t>(this);
     }
-    void OnLanguageChanged() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageChanged", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SendSpeechRecognitionChangedEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SendSpeechRecognitionChangedEvent", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void PhraseRecognised(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PhraseRecognised", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void AddKeyword(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AddKeyword", 1);
@@ -185,18 +150,19 @@ struct SpeechRecognitionController : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(SpeechRecognitionController, listener) == 0x20, "SpeechRecognitionController.listener");
-static_assert(offsetof(SpeechRecognitionController, microphoneSpeechSource) == 0x28, "SpeechRecognitionController.microphoneSpeechSource");
-static_assert(offsetof(SpeechRecognitionController, recorders) == 0x30, "SpeechRecognitionController.recorders");
-static_assert(offsetof(SpeechRecognitionController, hasSaidGhostsName) == 0x38, "SpeechRecognitionController.hasSaidGhostsName");
-static_assert(offsetof(SpeechRecognitionController, isUsingTextVoiceRecognition) == 0x39, "SpeechRecognitionController.isUsingTextVoiceRecognition");
+static_assert(offsetof(SpeechRecognitionController, microphoneSpeechSource) == 0x20, "SpeechRecognitionController.microphoneSpeechSource");
+static_assert(offsetof(SpeechRecognitionController, recorders) == 0x28, "SpeechRecognitionController.recorders");
+static_assert(offsetof(SpeechRecognitionController, field_30) == 0x30, "SpeechRecognitionController.field_30");
+static_assert(offsetof(SpeechRecognitionController, field_38) == 0x38, "SpeechRecognitionController.field_38");
 static_assert(offsetof(SpeechRecognitionController, OnRecognitionModeChanged) == 0x40, "SpeechRecognitionController.OnRecognitionModeChanged");
-static_assert(offsetof(SpeechRecognitionController, recognitionType) == 0x48, "SpeechRecognitionController.recognitionType");
-static_assert(offsetof(SpeechRecognitionController, voskRecognizer) == 0x50, "SpeechRecognitionController.voskRecognizer");
-static_assert(offsetof(SpeechRecognitionController, voskModelProvider) == 0x58, "SpeechRecognitionController.voskModelProvider");
-static_assert(offsetof(SpeechRecognitionController, WindowsRecognizer) == 0x60, "SpeechRecognitionController.WindowsRecognizer");
-static_assert(offsetof(SpeechRecognitionController, windowsKeywords) == 0x68, "SpeechRecognitionController.windowsKeywords");
-static_assert(sizeof(SpeechRecognitionController) == 0x70, "sizeof(SpeechRecognitionController)");
+static_assert(offsetof(SpeechRecognitionController, field_48) == 0x48, "SpeechRecognitionController.field_48");
+static_assert(offsetof(SpeechRecognitionController, field_50) == 0x50, "SpeechRecognitionController.field_50");
+static_assert(offsetof(SpeechRecognitionController, field_58) == 0x58, "SpeechRecognitionController.field_58");
+static_assert(offsetof(SpeechRecognitionController, voskRecognizer) == 0x60, "SpeechRecognitionController.voskRecognizer");
+static_assert(offsetof(SpeechRecognitionController, voskModelProvider) == 0x68, "SpeechRecognitionController.voskModelProvider");
+static_assert(offsetof(SpeechRecognitionController, WindowsRecognizer) == 0x70, "SpeechRecognitionController.WindowsRecognizer");
+static_assert(offsetof(SpeechRecognitionController, windowsKeywords) == 0x78, "SpeechRecognitionController.windowsKeywords");
 
 }  // namespace pha::game

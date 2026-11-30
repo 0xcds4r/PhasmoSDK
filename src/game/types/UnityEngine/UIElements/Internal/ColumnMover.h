@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,34 +30,235 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_ColumnMover_;
-struct UnityEngine_UIElements_Column;
-struct UnityEngine_UIElements_ColumnLayout;
-struct UnityEngine_UIElements_Internal_MultiColumnCollectionHeader;
-struct UnityEngine_UIElements_Internal_MultiColumnHeaderColumnMoveLocationPreview;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_Internal_ColumnMover : ::pha::game::UnityEngine_UIElements_PointerManipulator {
-    float m_StartPos;  // 0x38
-    float m_LastPos;  // 0x3c
-    bool m_Active;  // 0x40
-    bool m_Moving;  // 0x41
-    bool m_Cancelled;  // 0x42
-    uint8_t _pad_0x43[0x5];
-    ::pha::game::UnityEngine_UIElements_Internal_MultiColumnCollectionHeader* m_Header;  // 0x48
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_PreviewElement;  // 0x50
-    ::pha::game::UnityEngine_UIElements_Internal_MultiColumnHeaderColumnMoveLocationPreview* m_LocationPreviewElement;  // 0x58
-    ::pha::game::UnityEngine_UIElements_Column* m_ColumnToMove;  // 0x60
-    float m_ColumnToMovePos;  // 0x68
-    float m_ColumnToMoveWidth;  // 0x6c
-    ::pha::game::UnityEngine_UIElements_Column* m_DestinationColumn;  // 0x70
-    bool m_MoveBeforeDestination;  // 0x78
-    uint8_t _pad_0x79[0x7];
-    ::pha::game::UnityEngine_UIElements_ColumnLayout* _columnLayout_k__BackingField;  // 0x80
-    ::pha::game::System_Action_ColumnMover_* activeChanged;  // 0x88
-    ::pha::game::System_Action_ColumnMover_* movingChanged;  // 0x90
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Internal_ColumnMover : ::pha::game::UnityEngine_UIElements_PointerManipulator {
+    float m_StartPos;  // 0x28
+    float m_LastPos;  // 0x2c
+    bool m_Active;  // 0x30
+    bool m_Moving;  // 0x31
+    bool m_Cancelled;  // 0x32
+    uint8_t _pad_0x33[0x5];
+    Il2CppObject* m_Header;  // 0x38
+    Il2CppObject* m_PreviewElement;  // 0x40
+    Il2CppObject* m_LocationPreviewElement;  // 0x48
+    Il2CppObject* m_ColumnToMove;  // 0x50
+    float m_ColumnToMovePos;  // 0x58
+    float m_ColumnToMoveWidth;  // 0x5c
+    Il2CppObject* m_DestinationColumn;  // 0x60
+    bool m_MoveBeforeDestination;  // 0x68
+    uint8_t _pad_0x69[0xf];
+    Il2CppObject* activeChanged;  // 0x78
+    Il2CppObject* movingChanged;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Internal.ColumnMover");
+        return klass;
+    }
+    Il2CppObject* get_columnLayout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_columnLayout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_columnLayout(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_columnLayout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_active() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_active", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_active(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_active", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_moving() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_moving", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_moving(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_moving", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_activeChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_activeChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_activeChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_activeChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_movingChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_movingChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_movingChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_movingChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterCallbacksOnTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCallbacksOnTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterCallbacksFromTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterCallbacksFromTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerCancel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerCancel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerCaptureOut(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerCaptureOut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessCancelEvent(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessCancelEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnKeyDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnKeyDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessDownEvent(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessDownEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ProcessMoveEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMoveEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ProcessUpEvent(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessUpEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void BeginDragMove(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginDragMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DragMove(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DragMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdatePreviewPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePreviewPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMoveLocation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMoveLocation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndDragMove(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndDragMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Internal_ColumnMover) == 0x98, "sizeof(UnityEngine_UIElements_Internal_ColumnMover)");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_StartPos) == 0x28, "UnityEngine_UIElements_Internal_ColumnMover.m_StartPos");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_LastPos) == 0x2c, "UnityEngine_UIElements_Internal_ColumnMover.m_LastPos");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_Active) == 0x30, "UnityEngine_UIElements_Internal_ColumnMover.m_Active");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_Moving) == 0x31, "UnityEngine_UIElements_Internal_ColumnMover.m_Moving");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_Cancelled) == 0x32, "UnityEngine_UIElements_Internal_ColumnMover.m_Cancelled");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_Header) == 0x38, "UnityEngine_UIElements_Internal_ColumnMover.m_Header");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_PreviewElement) == 0x40, "UnityEngine_UIElements_Internal_ColumnMover.m_PreviewElement");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_LocationPreviewElement) == 0x48, "UnityEngine_UIElements_Internal_ColumnMover.m_LocationPreviewElement");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_ColumnToMove) == 0x50, "UnityEngine_UIElements_Internal_ColumnMover.m_ColumnToMove");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_ColumnToMovePos) == 0x58, "UnityEngine_UIElements_Internal_ColumnMover.m_ColumnToMovePos");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_ColumnToMoveWidth) == 0x5c, "UnityEngine_UIElements_Internal_ColumnMover.m_ColumnToMoveWidth");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_DestinationColumn) == 0x60, "UnityEngine_UIElements_Internal_ColumnMover.m_DestinationColumn");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, m_MoveBeforeDestination) == 0x68, "UnityEngine_UIElements_Internal_ColumnMover.m_MoveBeforeDestination");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, activeChanged) == 0x78, "UnityEngine_UIElements_Internal_ColumnMover.activeChanged");
+static_assert(offsetof(UnityEngine_UIElements_Internal_ColumnMover, movingChanged) == 0x80, "UnityEngine_UIElements_Internal_ColumnMover.movingChanged");
 
 }  // namespace pha::game

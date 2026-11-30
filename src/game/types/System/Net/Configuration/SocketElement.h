@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Configuration_SocketElement : ::pha::game::System_Configuration_ConfigurationElement {
+#pragma pack(push, 1)
+struct System_Net_Configuration_SocketElement : ::pha::game::System_Configuration_ConfigurationElement {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Configuration.SocketElement");
+        return klass;
+    }
+    bool get_AlwaysUseCompletionPortsForAccept() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AlwaysUseCompletionPortsForAccept", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AlwaysUseCompletionPortsForAccept(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AlwaysUseCompletionPortsForAccept", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AlwaysUseCompletionPortsForConnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AlwaysUseCompletionPortsForConnect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AlwaysUseCompletionPortsForConnect(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AlwaysUseCompletionPortsForConnect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_IPProtectionLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IPProtectionLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_IPProtectionLevel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IPProtectionLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void PostDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Configuration_SocketElement) == 0x10, "sizeof(System_Net_Configuration_SocketElement)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_VisualTreeHierarchyFlagsUpdater : ::pha::game::UnityEngine_UIElements_BaseVisualTreeUpdater {
-    uint32_t m_Version;  // 0x20
-    uint32_t m_LastVersion;  // 0x24
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_VisualTreeHierarchyFlagsUpdater : ::pha::game::UnityEngine_UIElements_BaseVisualTreeUpdater {
+    uint32_t m_Version;  // 0x28
+    uint32_t m_LastVersion;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.VisualTreeHierarchyFlagsUpdater");
+        return klass;
+    }
+    Il2CppObject* get_profilerMarker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_profilerMarker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnVersionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVersionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* GetChildrenMustDirtyFlags(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildrenMustDirtyFlags", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void DirtyHierarchy(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DirtyHierarchy", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void DirtyBoundingBoxHierarchy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DirtyBoundingBoxHierarchy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DirtyParentHierarchy(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DirtyParentHierarchy", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_VisualTreeHierarchyFlagsUpdater) == 0x28, "sizeof(UnityEngine_UIElements_VisualTreeHierarchyFlagsUpdater)");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeHierarchyFlagsUpdater, m_Version) == 0x28, "UnityEngine_UIElements_VisualTreeHierarchyFlagsUpdater.m_Version");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeHierarchyFlagsUpdater, m_LastVersion) == 0x2c, "UnityEngine_UIElements_VisualTreeHierarchyFlagsUpdater.m_LastVersion");
 
 }  // namespace pha::game

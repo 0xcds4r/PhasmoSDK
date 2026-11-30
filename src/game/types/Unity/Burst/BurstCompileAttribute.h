@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/Attribute.h"
-#include "game/types/System/Nullable_bool_.h"
 
 namespace pha::game {
 
@@ -30,17 +30,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Burst_BurstCompileAttribute : ::pha::game::System_Attribute {
-    int32_t _FloatMode_k__BackingField;  // 0x10
-    int32_t _FloatPrecision_k__BackingField;  // 0x14
-    ::pha::game::System_Nullable_bool_ _compileSynchronously;  // 0x18
-    uint8_t _pad_0x1a[0x6];
-    ::pha::game::System_Nullable_bool_ _disableSafetyChecks;  // 0x20
-    uint8_t _pad_0x22[0x2];
-    int32_t _OptimizeFor_k__BackingField;  // 0x24
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _Options_k__BackingField;  // 0x28
+#pragma pack(push, 1)
+struct Unity_Burst_BurstCompileAttribute : ::pha::game::System_Attribute {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* _compileSynchronously;  // 0x18
+    Il2CppObject* _disableSafetyChecks() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1a, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Burst.BurstCompileAttribute");
+        return klass;
+    }
+    void set_FloatMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FloatMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_FloatPrecision(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FloatPrecision", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_CompileSynchronously(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CompileSynchronously", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_DisableSafetyChecks(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DisableSafetyChecks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_OptimizeFor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OptimizeFor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Options(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Options", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Burst_BurstCompileAttribute) == 0x30, "sizeof(Unity_Burst_BurstCompileAttribute)");
+static_assert(offsetof(Unity_Burst_BurstCompileAttribute, _compileSynchronously) == 0x18, "Unity_Burst_BurstCompileAttribute._compileSynchronously");
 
 }  // namespace pha::game

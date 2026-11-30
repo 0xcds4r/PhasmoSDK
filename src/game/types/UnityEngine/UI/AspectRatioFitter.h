@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/DrivenRectTransformTracker.h"
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,19 +28,168 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RectTransform;
-
-struct alignas(8) UnityEngine_UI_AspectRatioFitter : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
-    int32_t m_AspectMode;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UI_AspectRatioFitter : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    ::pha::game::AspectRatioFitter_AspectMode m_AspectMode;  // 0x20
     float m_AspectRatio;  // 0x24
-    ::pha::game::UnityEngine_RectTransform* m_Rect;  // 0x28
+    Il2CppObject* m_Rect;  // 0x28
     bool m_DelayedSetDirty;  // 0x30
     bool m_DoesParentExist;  // 0x31
-    uint8_t _pad_0x32[0x6];
-    ::pha::game::UnityEngine_DrivenRectTransformTracker m_Tracker;  // 0x38
-    uint8_t _tail_0x39[0x7];
+    Il2CppObject* m_Tracker;  // 0x32
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.AspectRatioFitter");
+        return klass;
+    }
+    ::pha::game::AspectRatioFitter_AspectMode get_aspectMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_aspectMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::AspectRatioFitter_AspectMode>(this);
+    }
+    void set_aspectMode(::pha::game::AspectRatioFitter_AspectMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_aspectMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_aspectRatio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_aspectRatio", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_aspectRatio(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_aspectRatio", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rectTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rectTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTransformParentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTransformParentChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRectTransformDimensionsChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRectTransformDimensionsChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetSizeDeltaToProduceSize(float a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSizeDeltaToProduceSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    Il2CppObject* GetParentSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetLayoutHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutHorizontal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLayoutVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayoutVertical", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsComponentValidOnObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsComponentValidOnObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsAspectModeValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAspectModeValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool DoesParentExists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoesParentExists", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x3a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_AspectRatioFitter) == 0x40, "sizeof(UnityEngine_UI_AspectRatioFitter)");
+static_assert(offsetof(UnityEngine_UI_AspectRatioFitter, m_AspectMode) == 0x20, "UnityEngine_UI_AspectRatioFitter.m_AspectMode");
+static_assert(offsetof(UnityEngine_UI_AspectRatioFitter, m_AspectRatio) == 0x24, "UnityEngine_UI_AspectRatioFitter.m_AspectRatio");
+static_assert(offsetof(UnityEngine_UI_AspectRatioFitter, m_Rect) == 0x28, "UnityEngine_UI_AspectRatioFitter.m_Rect");
+static_assert(offsetof(UnityEngine_UI_AspectRatioFitter, m_DelayedSetDirty) == 0x30, "UnityEngine_UI_AspectRatioFitter.m_DelayedSetDirty");
+static_assert(offsetof(UnityEngine_UI_AspectRatioFitter, m_DoesParentExist) == 0x31, "UnityEngine_UI_AspectRatioFitter.m_DoesParentExist");
+static_assert(offsetof(UnityEngine_UI_AspectRatioFitter, m_Tracker) == 0x32, "UnityEngine_UI_AspectRatioFitter.m_Tracker");
 
 }  // namespace pha::game

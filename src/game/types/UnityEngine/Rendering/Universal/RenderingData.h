@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,12 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/CullingResults.h"
-#include "game/types/UnityEngine/Rendering/Universal/CameraData.h"
-#include "game/types/UnityEngine/Rendering/Universal/LightData.h"
-#include "game/types/UnityEngine/Rendering/Universal/PostProcessingData.h"
-#include "game/types/UnityEngine/Rendering/Universal/ShadowData.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -33,22 +28,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_CommandBuffer;
-
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_Universal_RenderingData {
-    ::pha::game::UnityEngine_Rendering_CommandBuffer* commandBuffer;  // 0x0
-    ::pha::game::UnityEngine_Rendering_CullingResults cullResults;  // 0x8
-    ::pha::game::UnityEngine_Rendering_Universal_CameraData cameraData;  // 0x18
-    ::pha::game::UnityEngine_Rendering_Universal_LightData lightData;  // 0x228
-    ::pha::game::UnityEngine_Rendering_Universal_ShadowData shadowData;  // 0x250
-    ::pha::game::UnityEngine_Rendering_Universal_PostProcessingData postProcessingData;  // 0x2a0
-    bool supportsDynamicBatching;  // 0x2ac
-    uint8_t _pad_0x2ad[0x3];
-    int32_t perObjectData;  // 0x2b0
-    bool postProcessingEnabled;  // 0x2b4
-    uint8_t _tail_0x2b5[0x3];
+    Il2CppObject* frameData;  // 0x0
+    Il2CppObject* cameraData;  // 0x8
+    Il2CppObject* lightData;  // 0x10
+    Il2CppObject* shadowData;  // 0x18
+    Il2CppObject* postProcessingData;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.RenderingData");
+        return klass;
+    }
+    Il2CppObject* get_universalRenderingData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_universalRenderingData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_commandBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_commandBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_cullResults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cullResults", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_supportsDynamicBatching() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsDynamicBatching", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_perObjectData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_perObjectData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_postProcessingEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_postProcessingEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_RenderingData) == 0x2b8, "sizeof(UnityEngine_Rendering_Universal_RenderingData)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_RenderingData, frameData) == 0x0, "UnityEngine_Rendering_Universal_RenderingData.frameData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_RenderingData, cameraData) == 0x8, "UnityEngine_Rendering_Universal_RenderingData.cameraData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_RenderingData, lightData) == 0x10, "UnityEngine_Rendering_Universal_RenderingData.lightData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_RenderingData, shadowData) == 0x18, "UnityEngine_Rendering_Universal_RenderingData.shadowData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_RenderingData, postProcessingData) == 0x20, "UnityEngine_Rendering_Universal_RenderingData.postProcessingData");
 
 }  // namespace pha::game

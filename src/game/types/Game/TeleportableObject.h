@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,42 +29,22 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct PhotonObjectInteract;
-struct Photon_Pun_PhotonView;
 
+#pragma pack(push, 1)
 struct TeleportableObject : ::pha::unity::MonoBehaviour {
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
+    Il2CppObject* view;  // 0x20
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x28
-    ::pha::unity::Rigidbody* body;  // 0x30
-    ::pha::unity::Transform* specificLocation;  // 0x38
-    ::pha::unity::GameObject* mainModel;  // 0x40
-    ::pha::unity::GameObject* changedModel;  // 0x48
+    Il2CppObject* body;  // 0x30
+    Il2CppObject* specificLocation;  // 0x38
+    Il2CppObject* mainModel;  // 0x40
+    Il2CppObject* changedModel;  // 0x48
+    Il2CppObject* modelChangeEMFInteractionType;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TeleportableObject");
         return klass;
     }
     void Use() {
         static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Interact() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Interact", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Teleport() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Teleport", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Throw() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Throw", 0);
         if (!method) {
             return;
         }
@@ -77,6 +58,7 @@ struct TeleportableObject : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TeleportableObject, view) == 0x20, "TeleportableObject.view");
 static_assert(offsetof(TeleportableObject, photonInteract) == 0x28, "TeleportableObject.photonInteract");
@@ -84,6 +66,6 @@ static_assert(offsetof(TeleportableObject, body) == 0x30, "TeleportableObject.bo
 static_assert(offsetof(TeleportableObject, specificLocation) == 0x38, "TeleportableObject.specificLocation");
 static_assert(offsetof(TeleportableObject, mainModel) == 0x40, "TeleportableObject.mainModel");
 static_assert(offsetof(TeleportableObject, changedModel) == 0x48, "TeleportableObject.changedModel");
-static_assert(sizeof(TeleportableObject) == 0x50, "sizeof(TeleportableObject)");
+static_assert(offsetof(TeleportableObject, modelChangeEMFInteractionType) == 0x50, "TeleportableObject.modelChangeEMFInteractionType");
 
 }  // namespace pha::game

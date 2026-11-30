@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,148 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Time : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Time : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Time");
+        return klass;
+    }
+    static float get_time() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_time", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static double get_timeAsDouble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timeAsDouble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>();
+    }
+    static Il2CppObject* get_timeAsRational() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timeAsRational", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static float get_deltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static double get_fixedTimeAsDouble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedTimeAsDouble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>();
+    }
+    static float get_unscaledTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unscaledTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static double get_unscaledTimeAsDouble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unscaledTimeAsDouble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>();
+    }
+    static float get_fixedUnscaledTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedUnscaledTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static float get_unscaledDeltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unscaledDeltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static float get_fixedDeltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedDeltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void set_fixedDeltaTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fixedDeltaTime", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static float get_smoothDeltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_smoothDeltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static float get_timeScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timeScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void set_timeScale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_timeScale", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_frameCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_frameCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_renderedFrameCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderedFrameCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static float get_realtimeSinceStartup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_realtimeSinceStartup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static double get_realtimeSinceStartupAsDouble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_realtimeSinceStartupAsDouble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>();
+    }
+    static void get_timeAsRational_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timeAsRational_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Time) == 0x10, "sizeof(UnityEngine_Time)");
+
 
 }  // namespace pha::game

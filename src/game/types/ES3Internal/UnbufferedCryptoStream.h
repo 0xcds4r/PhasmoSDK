@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ES3Internal_EncryptionAlgorithm;
-struct System_IO_Stream;
+struct Stream;
 
-struct alignas(8) ES3Internal_UnbufferedCryptoStream : ::pha::game::System_IO_MemoryStream {
-    ::pha::game::System_IO_Stream* stream;  // 0x50
+#pragma pack(push, 1)
+struct ES3Internal_UnbufferedCryptoStream : ::pha::game::System_IO_MemoryStream {
+    ::pha::game::Stream* stream;  // 0x50
     bool isReadStream;  // 0x58
     uint8_t _pad_0x59[0x7];
-    ::pha::il2cpp::Il2CppString* password;  // 0x60
+    Il2CppString* password;  // 0x60
     int32_t bufferSize;  // 0x68
     uint8_t _pad_0x6c[0x4];
-    ::pha::game::ES3Internal_EncryptionAlgorithm* alg;  // 0x70
+    Il2CppObject* alg;  // 0x70
     bool disposed;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.UnbufferedCryptoStream");
+        return klass;
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x79[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Internal_UnbufferedCryptoStream) == 0x80, "sizeof(ES3Internal_UnbufferedCryptoStream)");
+static_assert(offsetof(ES3Internal_UnbufferedCryptoStream, stream) == 0x50, "ES3Internal_UnbufferedCryptoStream.stream");
+static_assert(offsetof(ES3Internal_UnbufferedCryptoStream, isReadStream) == 0x58, "ES3Internal_UnbufferedCryptoStream.isReadStream");
+static_assert(offsetof(ES3Internal_UnbufferedCryptoStream, password) == 0x60, "ES3Internal_UnbufferedCryptoStream.password");
+static_assert(offsetof(ES3Internal_UnbufferedCryptoStream, bufferSize) == 0x68, "ES3Internal_UnbufferedCryptoStream.bufferSize");
+static_assert(offsetof(ES3Internal_UnbufferedCryptoStream, alg) == 0x70, "ES3Internal_UnbufferedCryptoStream.alg");
+static_assert(offsetof(ES3Internal_UnbufferedCryptoStream, disposed) == 0x78, "ES3Internal_UnbufferedCryptoStream.disposed");
 
 }  // namespace pha::game

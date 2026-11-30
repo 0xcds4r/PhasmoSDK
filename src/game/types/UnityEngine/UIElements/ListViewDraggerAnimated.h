@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_ReusableCollectionItem;
+struct ListViewDragger_DragPosition;
 
-struct alignas(8) UnityEngine_UIElements_ListViewDraggerAnimated : ::pha::game::UnityEngine_UIElements_ListViewDragger {
-    int32_t m_DragStartIndex;  // 0x78
-    int32_t m_CurrentIndex;  // 0x7c
-    float m_SelectionHeight;  // 0x80
-    float m_LocalOffsetOnStart;  // 0x84
-    ::pha::unity::Vector3 m_CurrentPointerPosition;  // 0x88
-    uint8_t _pad_0x94[0x4];
-    ::pha::game::UnityEngine_UIElements_ReusableCollectionItem* m_Item;  // 0x98
-    ::pha::game::UnityEngine_UIElements_ReusableCollectionItem* m_OffsetItem;  // 0xa0
-    bool _isDragging_k__BackingField;  // 0xa8
-    uint8_t _tail_0xa9[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ListViewDraggerAnimated : ::pha::game::UnityEngine_UIElements_ListViewDragger {
+    uint8_t _pad_0x78[0x8];
+    int32_t m_DragStartIndex;  // 0x80
+    int32_t m_CurrentIndex;  // 0x84
+    float m_SelectionHeight;  // 0x88
+    float m_LocalOffsetOnStart;  // 0x8c
+    Il2CppObject* m_CurrentPointerPosition;  // 0x90
+    uint8_t _pad_0x98[0x8];
+    Il2CppObject* m_Item;  // 0xa0
+    Il2CppObject* m_OffsetItem;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ListViewDraggerAnimated");
+        return klass;
+    }
+    bool get_isDragging() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDragging", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isDragging(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isDragging", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_draggedItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_draggedItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_supportsDragEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_supportsDragEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* StartDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartDrag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void UpdateDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Animate(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Animate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDrop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearDragAndDropUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearDragAndDropUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryGetDragPosition(Il2CppObject* a0, ::pha::game::ListViewDragger_DragPosition* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetDragPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ListViewDraggerAnimated) == 0xb0, "sizeof(UnityEngine_UIElements_ListViewDraggerAnimated)");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDraggerAnimated, m_DragStartIndex) == 0x80, "UnityEngine_UIElements_ListViewDraggerAnimated.m_DragStartIndex");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDraggerAnimated, m_CurrentIndex) == 0x84, "UnityEngine_UIElements_ListViewDraggerAnimated.m_CurrentIndex");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDraggerAnimated, m_SelectionHeight) == 0x88, "UnityEngine_UIElements_ListViewDraggerAnimated.m_SelectionHeight");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDraggerAnimated, m_LocalOffsetOnStart) == 0x8c, "UnityEngine_UIElements_ListViewDraggerAnimated.m_LocalOffsetOnStart");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDraggerAnimated, m_CurrentPointerPosition) == 0x90, "UnityEngine_UIElements_ListViewDraggerAnimated.m_CurrentPointerPosition");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDraggerAnimated, m_Item) == 0xa0, "UnityEngine_UIElements_ListViewDraggerAnimated.m_Item");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDraggerAnimated, m_OffsetItem) == 0xa8, "UnityEngine_UIElements_ListViewDraggerAnimated.m_OffsetItem");
 
 }  // namespace pha::game

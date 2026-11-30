@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_GameObjectLayer_;
-
-struct alignas(8) MeshCombineStudio_MCS_RemoveTris : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_HashSet_GameObjectLayer_* gos;  // 0x20
+#pragma pack(push, 1)
+struct MeshCombineStudio_MCS_RemoveTris : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
     bool hasRegistered;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.MCS_RemoveTris");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Register(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Register", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_MCS_RemoveTris) == 0x30, "sizeof(MeshCombineStudio_MCS_RemoveTris)");
+static_assert(offsetof(MeshCombineStudio_MCS_RemoveTris, field_20) == 0x20, "MeshCombineStudio_MCS_RemoveTris.field_20");
+static_assert(offsetof(MeshCombineStudio_MCS_RemoveTris, hasRegistered) == 0x28, "MeshCombineStudio_MCS_RemoveTris.hasRegistered");
 
 }  // namespace pha::game

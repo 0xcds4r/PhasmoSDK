@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_int_;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_BranchLabel : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_BranchLabel : ::pha::il2cpp::Il2CppObject {
     int32_t _targetIndex;  // 0x10
     int32_t _stackDepth;  // 0x14
     int32_t _continuationStackDepth;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Collections_Generic_List_int_* _forwardBranchFixups;  // 0x20
-    int32_t _LabelIndex_k__BackingField;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+    Il2CppObject* _forwardBranchFixups;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.BranchLabel");
+        return klass;
+    }
+    int32_t get_LabelIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LabelIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LabelIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LabelIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasRuntimeLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasRuntimeLabel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_TargetIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* ToRuntimeLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToRuntimeLabel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Mark(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Mark", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddBranch(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBranch", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FixupBranch(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixupBranch", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_BranchLabel) == 0x30, "sizeof(System_Linq_Expressions_Interpreter_BranchLabel)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_BranchLabel, _targetIndex) == 0x10, "System_Linq_Expressions_Interpreter_BranchLabel._targetIndex");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_BranchLabel, _stackDepth) == 0x14, "System_Linq_Expressions_Interpreter_BranchLabel._stackDepth");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_BranchLabel, _continuationStackDepth) == 0x18, "System_Linq_Expressions_Interpreter_BranchLabel._continuationStackDepth");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_BranchLabel, _forwardBranchFixups) == 0x20, "System_Linq_Expressions_Interpreter_BranchLabel._forwardBranchFixups");
 
 }  // namespace pha::game

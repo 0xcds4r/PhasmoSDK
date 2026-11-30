@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_FtpMethodInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Method;  // 0x10
-    int32_t Operation;  // 0x18
-    int32_t Flags;  // 0x1c
-    ::pha::il2cpp::Il2CppString* HttpCommand;  // 0x20
+#pragma pack(push, 1)
+struct System_Net_FtpMethodInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Method;  // 0x10
+    Il2CppObject* Operation;  // 0x18
+    Il2CppObject* Flags() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppString* HttpCommand;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.FtpMethodInfo");
+        return klass;
+    }
+    bool HasFlag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasFlag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_IsCommandOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCommandOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsUpload() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUpload", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsDownload() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDownload", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_ShouldParseForResponseUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShouldParseForResponseUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* GetMethodInfo(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_FtpMethodInfo) == 0x28, "sizeof(System_Net_FtpMethodInfo)");
+static_assert(offsetof(System_Net_FtpMethodInfo, Method) == 0x10, "System_Net_FtpMethodInfo.Method");
+static_assert(offsetof(System_Net_FtpMethodInfo, Operation) == 0x18, "System_Net_FtpMethodInfo.Operation");
+static_assert(offsetof(System_Net_FtpMethodInfo, HttpCommand) == 0x20, "System_Net_FtpMethodInfo.HttpCommand");
 
 }  // namespace pha::game

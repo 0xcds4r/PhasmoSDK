@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_ShowLargeHeaderIf : ::pha::game::RootMotion_ShowIfAttribute {
-    ::pha::il2cpp::Il2CppString* name;  // 0x30
-    ::pha::il2cpp::Il2CppString* color;  // 0x38
+#pragma pack(push, 1)
+struct RootMotion_ShowLargeHeaderIf : ::pha::game::RootMotion_ShowIfAttribute {
+    Il2CppString* name() const { Il2CppString* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    Il2CppString* color;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.ShowLargeHeaderIf");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_ShowLargeHeaderIf) == 0x40, "sizeof(RootMotion_ShowLargeHeaderIf)");
+static_assert(offsetof(RootMotion_ShowLargeHeaderIf, color) == 0x40, "RootMotion_ShowLargeHeaderIf.color");
 
 }  // namespace pha::game

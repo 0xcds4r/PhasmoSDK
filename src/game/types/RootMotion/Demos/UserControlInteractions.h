@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_CharacterThirdPerson;
-struct RootMotion_FinalIK_InteractionSystem;
-
-struct alignas(8) RootMotion_Demos_UserControlInteractions : ::pha::game::RootMotion_Demos_UserControlThirdPerson {
-    ::pha::game::RootMotion_Demos_CharacterThirdPerson* character;  // 0x50
-    ::pha::game::RootMotion_FinalIK_InteractionSystem* interactionSystem;  // 0x58
+#pragma pack(push, 1)
+struct RootMotion_Demos_UserControlInteractions : ::pha::game::RootMotion_Demos_UserControlThirdPerson {
+    Il2CppObject* character;  // 0x50
+    Il2CppObject* interactionSystem;  // 0x58
     bool disableInputInInteraction;  // 0x60
     uint8_t _pad_0x61[0x3];
     float enableInputAtProgress;  // 0x64
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.UserControlInteractions");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_UserControlInteractions) == 0x68, "sizeof(RootMotion_Demos_UserControlInteractions)");
+static_assert(offsetof(RootMotion_Demos_UserControlInteractions, character) == 0x50, "RootMotion_Demos_UserControlInteractions.character");
+static_assert(offsetof(RootMotion_Demos_UserControlInteractions, interactionSystem) == 0x58, "RootMotion_Demos_UserControlInteractions.interactionSystem");
+static_assert(offsetof(RootMotion_Demos_UserControlInteractions, disableInputInInteraction) == 0x60, "RootMotion_Demos_UserControlInteractions.disableInputInInteraction");
+static_assert(offsetof(RootMotion_Demos_UserControlInteractions, enableInputAtProgress) == 0x64, "RootMotion_Demos_UserControlInteractions.enableInputAtProgress");
 
 }  // namespace pha::game

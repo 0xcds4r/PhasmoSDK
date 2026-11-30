@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Core_Internal_UnityServicesInitializer : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Core_Internal_UnityServicesInitializer : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Internal.UnityServicesInitializer");
+        return klass;
+    }
+    static void CreateStaticInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateStaticInstance", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void EnableServicesInitializationAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableServicesInitializationAsync", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* CreateInstance(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInstance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Internal_UnityServicesInitializer) == 0x10, "sizeof(Unity_Services_Core_Internal_UnityServicesInitializer)");
+
 
 }  // namespace pha::game

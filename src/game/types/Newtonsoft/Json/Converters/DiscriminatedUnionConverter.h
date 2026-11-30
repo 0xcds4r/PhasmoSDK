@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Converters_DiscriminatedUnionConverter : ::pha::game::Newtonsoft_Json_JsonConverter {
-};
+struct DiscriminatedUnionConverter_Union;
 
-static_assert(sizeof(Newtonsoft_Json_Converters_DiscriminatedUnionConverter) == 0x10, "sizeof(Newtonsoft_Json_Converters_DiscriminatedUnionConverter)");
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_DiscriminatedUnionConverter : ::pha::game::Newtonsoft_Json_JsonConverter {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.DiscriminatedUnionConverter");
+        return klass;
+    }
+    static Il2CppObject* CreateUnionTypeLookup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUnionTypeLookup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static ::pha::game::DiscriminatedUnionConverter_Union* CreateUnion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUnion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::DiscriminatedUnionConverter_Union*>(a0);
+    }
+    void WriteJson(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteJson", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadJson(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadJson", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool CanConvert(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanConvert", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

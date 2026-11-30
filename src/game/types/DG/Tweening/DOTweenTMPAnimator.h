@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,302 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_DOTweenTMPAnimator_CharTransform_;
-struct TMPro_TMP_MeshInfo;
-struct TMPro_TMP_Text;
-struct TMPro_TMP_TextInfo;
-
-struct alignas(8) DG_Tweening_DOTweenTMPAnimator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::TMPro_TMP_Text* _target_k__BackingField;  // 0x10
-    ::pha::game::TMPro_TMP_TextInfo* _textInfo_k__BackingField;  // 0x18
-    ::pha::game::System_Collections_Generic_List_DOTweenTMPAnimator_CharTransform_* _charTransforms;  // 0x20
-    Il2CppArray<::pha::game::TMPro_TMP_MeshInfo*>* _cachedMeshInfos;  // 0x28
+#pragma pack(push, 1)
+struct DG_Tweening_DOTweenTMPAnimator : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* _charTransforms;  // 0x20
+    Il2CppObject* _cachedMeshInfos;  // 0x28
     bool _ignoreTextChangedEvent;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.DOTweenTMPAnimator");
+        return klass;
+    }
+    Il2CppObject* get_target() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_target", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_target(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_target", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_textInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_textInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void DisposeInstanceFor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeInstanceFor", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Refresh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Refresh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTextChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTextChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ValidateChar(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateChar", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool ValidateSpan(int32_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateSpan", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void SkewSpanX(int32_t a0, int32_t a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkewSpanX", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SkewSpanY(int32_t a0, int32_t a1, float a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkewSpanY", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* GetCharColor(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharColor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetCharOffset(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharOffset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetCharRotation(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetCharScale(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharScale", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetCharColor(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCharColor", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetCharOffset(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCharOffset", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetCharRotation(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCharRotation", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetCharScale(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCharScale", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ShiftCharVertices(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShiftCharVertices", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    float SkewCharX(int32_t a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkewCharX", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    float SkewCharY(int32_t a0, float a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkewCharY", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2, a3);
+    }
+    void ResetVerticesShift(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetVerticesShift", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* DOFadeChar(int32_t a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOFadeChar", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* DOColorChar(int32_t a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOColorChar", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* DOOffsetChar(int32_t a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOOffsetChar", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* DORotateChar(int32_t a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DORotateChar", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* DOScaleChar(int32_t a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOScaleChar", {"System.Int32", "System.Single", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* DOScaleChar(int32_t a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOScaleChar", {"System.Int32", "UnityEngine.Vector3", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* DOPunchCharOffset(int32_t a0, Il2CppObject* a1, float a2, int32_t a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPunchCharOffset", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* DOPunchCharRotation(int32_t a0, Il2CppObject* a1, float a2, int32_t a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOPunchCharRotation", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* DOPunchCharScale(int32_t a0, float a1, float a2, int32_t a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOPunchCharScale", {"System.Int32", "System.Single", "System.Single", "System.Int32", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* DOPunchCharScale(int32_t a0, Il2CppObject* a1, float a2, int32_t a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOPunchCharScale", {"System.Int32", "UnityEngine.Vector3", "System.Single", "System.Int32", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* DOShakeCharOffset(int32_t a0, float a1, float a2, int32_t a3, float a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOShakeCharOffset", {"System.Int32", "System.Single", "System.Single", "System.Int32", "System.Single", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* DOShakeCharOffset(int32_t a0, float a1, Il2CppObject* a2, int32_t a3, float a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOShakeCharOffset", {"System.Int32", "System.Single", "UnityEngine.Vector3", "System.Int32", "System.Single", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* DOShakeCharRotation(int32_t a0, float a1, Il2CppObject* a2, int32_t a3, float a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DOShakeCharRotation", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* DOShakeCharScale(int32_t a0, float a1, float a2, int32_t a3, float a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOShakeCharScale", {"System.Int32", "System.Single", "System.Single", "System.Int32", "System.Single", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* DOShakeCharScale(int32_t a0, float a1, Il2CppObject* a2, int32_t a3, float a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DOShakeCharScale", {"System.Int32", "System.Single", "UnityEngine.Vector3", "System.Int32", "System.Single", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_DOTweenTMPAnimator) == 0x38, "sizeof(DG_Tweening_DOTweenTMPAnimator)");
+static_assert(offsetof(DG_Tweening_DOTweenTMPAnimator, _charTransforms) == 0x20, "DG_Tweening_DOTweenTMPAnimator._charTransforms");
+static_assert(offsetof(DG_Tweening_DOTweenTMPAnimator, _cachedMeshInfos) == 0x28, "DG_Tweening_DOTweenTMPAnimator._cachedMeshInfos");
+static_assert(offsetof(DG_Tweening_DOTweenTMPAnimator, _ignoreTextChangedEvent) == 0x30, "DG_Tweening_DOTweenTMPAnimator._ignoreTextChangedEvent");
 
 }  // namespace pha::game

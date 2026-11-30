@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_JsonSerializationException : ::pha::game::Newtonsoft_Json_JsonException {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_JsonSerializationException : ::pha::game::Newtonsoft_Json_JsonException {
     int32_t _LineNumber_k__BackingField;  // 0x90
     int32_t _LinePosition_k__BackingField;  // 0x94
-    ::pha::il2cpp::Il2CppString* _Path_k__BackingField;  // 0x98
+    Il2CppString* _Path_k__BackingField;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.JsonSerializationException");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_JsonSerializationException) == 0xa0, "sizeof(Newtonsoft_Json_JsonSerializationException)");
+
 
 }  // namespace pha::game

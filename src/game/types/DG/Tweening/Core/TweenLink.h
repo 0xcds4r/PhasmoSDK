@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_Core_TweenLink : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::GameObject* target;  // 0x10
-    int32_t behaviour;  // 0x18
-    bool lastSeenActive;  // 0x1c
-    uint8_t _tail_0x1d[0x3];
+#pragma pack(push, 1)
+struct DG_Tweening_Core_TweenLink : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* target;  // 0x10
+    Il2CppObject* behaviour;  // 0x18
+    bool lastSeenActive() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Core.TweenLink");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Core_TweenLink) == 0x20, "sizeof(DG_Tweening_Core_TweenLink)");
+static_assert(offsetof(DG_Tweening_Core_TweenLink, target) == 0x10, "DG_Tweening_Core_TweenLink.target");
+static_assert(offsetof(DG_Tweening_Core_TweenLink, behaviour) == 0x18, "DG_Tweening_Core_TweenLink.behaviour");
 
 }  // namespace pha::game

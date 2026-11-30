@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/ActionEvent/_m_ValueData_e__FixedBuffer.h"
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputEvent.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,18 +28,151 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_LowLevel_ActionEvent : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputEvent baseEvent;  // 0x10
-    uint16_t m_ControlIndex;  // 0x28
-    uint16_t m_BindingIndex;  // 0x2a
-    uint16_t m_InteractionIndex;  // 0x2c
-    uint8_t m_StateIndex;  // 0x2e
-    uint8_t m_Phase;  // 0x2f
-    double m_StartTime;  // 0x30
-    ::pha::game::UnityEngine_InputSystem_LowLevel_ActionEvent__m_ValueData_e__FixedBuffer m_ValueData;  // 0x38
-    uint8_t _tail_0x39[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_ActionEvent {
+    Il2CppObject* baseEvent;  // 0x0
+    uint8_t _pad_0x8[0xc];
+    uint16_t m_ControlIndex;  // 0x14
+    uint16_t m_BindingIndex;  // 0x16
+    uint16_t m_InteractionIndex;  // 0x18
+    uint8_t m_StateIndex;  // 0x1a
+    uint8_t m_Phase;  // 0x1b
+    double m_StartTime;  // 0x1c
+    Il2CppObject* m_ValueData;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.ActionEvent");
+        return klass;
+    }
+    static Il2CppObject* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    double get_startTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_startTime(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_phase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_phase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_phase(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_phase", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_valueSizeInBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueSizeInBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_stateIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_stateIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stateIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_controlIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controlIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_controlIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_controlIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_bindingIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bindingIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_bindingIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindingIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_interactionIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactionIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_interactionIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactionIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ToEventPtr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToEventPtr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_typeStatic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_typeStatic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static int32_t GetEventSizeWithValueSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventSizeWithValueSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_ActionEvent) == 0x40, "sizeof(UnityEngine_InputSystem_LowLevel_ActionEvent)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_ActionEvent, baseEvent) == 0x0, "UnityEngine_InputSystem_LowLevel_ActionEvent.baseEvent");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_ActionEvent, m_ControlIndex) == 0x14, "UnityEngine_InputSystem_LowLevel_ActionEvent.m_ControlIndex");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_ActionEvent, m_BindingIndex) == 0x16, "UnityEngine_InputSystem_LowLevel_ActionEvent.m_BindingIndex");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_ActionEvent, m_InteractionIndex) == 0x18, "UnityEngine_InputSystem_LowLevel_ActionEvent.m_InteractionIndex");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_ActionEvent, m_StateIndex) == 0x1a, "UnityEngine_InputSystem_LowLevel_ActionEvent.m_StateIndex");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_ActionEvent, m_Phase) == 0x1b, "UnityEngine_InputSystem_LowLevel_ActionEvent.m_Phase");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_ActionEvent, m_StartTime) == 0x1c, "UnityEngine_InputSystem_LowLevel_ActionEvent.m_StartTime");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_ActionEvent, m_ValueData) == 0x24, "UnityEngine_InputSystem_LowLevel_ActionEvent.m_ValueData");
 
 }  // namespace pha::game

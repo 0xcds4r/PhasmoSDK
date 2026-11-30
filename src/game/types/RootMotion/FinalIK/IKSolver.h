@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,187 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolver_UpdateDelegate;
+struct IKSolver_Bone;
+struct IKSolver_Point;
+struct IKSolver_UpdateDelegate;
 
-struct alignas(8) RootMotion_FinalIK_IKSolver : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolver : ::pha::il2cpp::Il2CppObject {
     bool executedInEditor;  // 0x10
     uint8_t _pad_0x11[0x3];
-    ::pha::unity::Vector3 IKPosition;  // 0x14
+    Il2CppObject* IKPosition;  // 0x14
+    uint8_t _pad_0x1c[0x4];
     float IKPositionWeight;  // 0x20
-    bool _initiated_k__BackingField;  // 0x24
-    uint8_t _pad_0x25[0x3];
-    ::pha::game::RootMotion_FinalIK_IKSolver_UpdateDelegate* OnPreInitiate;  // 0x28
-    ::pha::game::RootMotion_FinalIK_IKSolver_UpdateDelegate* OnPostInitiate;  // 0x30
-    ::pha::game::RootMotion_FinalIK_IKSolver_UpdateDelegate* OnPreUpdate;  // 0x38
-    ::pha::game::RootMotion_FinalIK_IKSolver_UpdateDelegate* OnPostUpdate;  // 0x40
+    uint8_t _pad_0x24[0x4];
+    ::pha::game::IKSolver_UpdateDelegate* OnPreInitiate;  // 0x28
+    ::pha::game::IKSolver_UpdateDelegate* OnPostInitiate;  // 0x30
+    ::pha::game::IKSolver_UpdateDelegate* OnPreUpdate;  // 0x38
+    ::pha::game::IKSolver_UpdateDelegate* OnPostUpdate;  // 0x40
     bool firstInitiation;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::unity::Transform* root;  // 0x50
+    Il2CppObject* root;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolver");
+        return klass;
+    }
+    bool IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Initiate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetIKPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetIKPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetIKPositionWeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKPositionWeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void SetIKPositionWeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKPositionWeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_initiated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_initiated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_initiated(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_initiated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::IKSolver_Point* GetPoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this);
+    }
+    ::pha::game::IKSolver_Point* GetPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this, a0);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LogWarning(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogWarning", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* ContainsDuplicateBone(::pha::game::IKSolver_Bone* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsDuplicateBone", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool HierarchyIsValid(::pha::game::IKSolver_Bone* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HierarchyIsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static float PreSolveBones(::pha::game::IKSolver_Bone* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreSolveBones", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolver) == 0x58, "sizeof(RootMotion_FinalIK_IKSolver)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolver, executedInEditor) == 0x10, "RootMotion_FinalIK_IKSolver.executedInEditor");
+static_assert(offsetof(RootMotion_FinalIK_IKSolver, IKPosition) == 0x14, "RootMotion_FinalIK_IKSolver.IKPosition");
+static_assert(offsetof(RootMotion_FinalIK_IKSolver, IKPositionWeight) == 0x20, "RootMotion_FinalIK_IKSolver.IKPositionWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKSolver, OnPreInitiate) == 0x28, "RootMotion_FinalIK_IKSolver.OnPreInitiate");
+static_assert(offsetof(RootMotion_FinalIK_IKSolver, OnPostInitiate) == 0x30, "RootMotion_FinalIK_IKSolver.OnPostInitiate");
+static_assert(offsetof(RootMotion_FinalIK_IKSolver, OnPreUpdate) == 0x38, "RootMotion_FinalIK_IKSolver.OnPreUpdate");
+static_assert(offsetof(RootMotion_FinalIK_IKSolver, OnPostUpdate) == 0x40, "RootMotion_FinalIK_IKSolver.OnPostUpdate");
+static_assert(offsetof(RootMotion_FinalIK_IKSolver, firstInitiation) == 0x48, "RootMotion_FinalIK_IKSolver.firstInitiation");
+static_assert(offsetof(RootMotion_FinalIK_IKSolver, root) == 0x50, "RootMotion_FinalIK_IKSolver.root");
 
 }  // namespace pha::game

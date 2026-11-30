@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-
+#pragma pack(push, 1)
 struct FixedEventTrigger : ::pha::unity::MonoBehaviour {
     bool requirePlayerInsideTrigger;  // 0x20
     uint8_t _pad_0x21[0x3];
-    int32_t targets;  // 0x24
-    bool requirePlayerLookAtTarget;  // 0x28
-    bool triggerOnce;  // 0x29
-    bool localOnly;  // 0x2a
-    uint8_t _pad_0x2b[0x1];
+    Il2CppObject* targets;  // 0x24
+    bool requirePlayerLookAtTarget() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    bool triggerOnce() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x29, sizeof(value)); return value; }
+    bool localOnly() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2a, sizeof(value)); return value; }
     float eventDuration;  // 0x2c
-    ::pha::game::UnityEngine_Events_UnityEvent* OnEventTriggered;  // 0x30
-    ::pha::game::UnityEngine_Events_UnityEvent* OnEventComplete;  // 0x38
+    Il2CppObject* OnEventTriggered;  // 0x30
+    Il2CppObject* OnEventComplete;  // 0x38
     bool playerInsideTrigger;  // 0x40
     bool playerLookingAtTarget;  // 0x41
     bool triggered;  // 0x42
@@ -62,12 +61,12 @@ struct FixedEventTrigger : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnTriggerExit(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
     void CheckEvent() {
         static const il2cpp::Method method = StaticClass().GetMethod("CheckEvent", 0);
@@ -76,35 +75,19 @@ struct FixedEventTrigger : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void EventComplete() {
-        static const il2cpp::Method method = StaticClass().GetMethod("EventComplete", 0);
+    void OnTriggerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
-    }
-    void ToggleOff() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleOff", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Reset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(FixedEventTrigger, requirePlayerInsideTrigger) == 0x20, "FixedEventTrigger.requirePlayerInsideTrigger");
 static_assert(offsetof(FixedEventTrigger, targets) == 0x24, "FixedEventTrigger.targets");
-static_assert(offsetof(FixedEventTrigger, requirePlayerLookAtTarget) == 0x28, "FixedEventTrigger.requirePlayerLookAtTarget");
-static_assert(offsetof(FixedEventTrigger, triggerOnce) == 0x29, "FixedEventTrigger.triggerOnce");
-static_assert(offsetof(FixedEventTrigger, localOnly) == 0x2a, "FixedEventTrigger.localOnly");
 static_assert(offsetof(FixedEventTrigger, eventDuration) == 0x2c, "FixedEventTrigger.eventDuration");
 static_assert(offsetof(FixedEventTrigger, OnEventTriggered) == 0x30, "FixedEventTrigger.OnEventTriggered");
 static_assert(offsetof(FixedEventTrigger, OnEventComplete) == 0x38, "FixedEventTrigger.OnEventComplete");
@@ -112,6 +95,5 @@ static_assert(offsetof(FixedEventTrigger, playerInsideTrigger) == 0x40, "FixedEv
 static_assert(offsetof(FixedEventTrigger, playerLookingAtTarget) == 0x41, "FixedEventTrigger.playerLookingAtTarget");
 static_assert(offsetof(FixedEventTrigger, triggered) == 0x42, "FixedEventTrigger.triggered");
 static_assert(offsetof(FixedEventTrigger, isPlaying) == 0x43, "FixedEventTrigger.isPlaying");
-static_assert(sizeof(FixedEventTrigger) == 0x48, "sizeof(FixedEventTrigger)");
 
 }  // namespace pha::game

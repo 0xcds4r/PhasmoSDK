@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,205 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_AttributePSVIInfo;
-
-struct alignas(8) System_Xml_ValidatingReaderNodeData : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* localName;  // 0x10
-    ::pha::il2cpp::Il2CppString* namespaceUri;  // 0x18
-    ::pha::il2cpp::Il2CppString* prefix;  // 0x20
-    ::pha::il2cpp::Il2CppString* nameWPrefix;  // 0x28
-    ::pha::il2cpp::Il2CppString* rawValue;  // 0x30
-    ::pha::il2cpp::Il2CppString* originalStringValue;  // 0x38
+#pragma pack(push, 1)
+struct System_Xml_ValidatingReaderNodeData : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* localName;  // 0x10
+    Il2CppString* namespaceUri;  // 0x18
+    Il2CppString* prefix;  // 0x20
+    Il2CppString* nameWPrefix;  // 0x28
+    Il2CppString* rawValue;  // 0x30
+    Il2CppString* originalStringValue;  // 0x38
     int32_t depth;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::System_Xml_AttributePSVIInfo* attributePSVIInfo;  // 0x48
-    int32_t nodeType;  // 0x50
-    int32_t lineNo;  // 0x54
+    Il2CppObject* attributePSVIInfo;  // 0x48
+    Il2CppObject* nodeType;  // 0x50
+    int32_t lineNo() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x54, sizeof(value)); return value; }
     int32_t linePos;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.ValidatingReaderNodeData");
+        return klass;
+    }
+    Il2CppString* get_LocalName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_LocalName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LocalName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Namespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Namespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Namespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Prefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Prefix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetAtomizedNameWPrefix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAtomizedNameWPrefix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    int32_t get_Depth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Depth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Depth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Depth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_RawValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RawValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_RawValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RawValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_OriginalStringValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OriginalStringValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_NodeType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NodeType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_AttInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AttInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AttInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LineNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LineNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_LinePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LinePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Clear(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLineInfo(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLineInfo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetLineInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLineInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetItemData(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetItemData", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetItemData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetItemData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetItemData(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetItemData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_ValidatingReaderNodeData) == 0x60, "sizeof(System_Xml_ValidatingReaderNodeData)");
+static_assert(offsetof(System_Xml_ValidatingReaderNodeData, localName) == 0x10, "System_Xml_ValidatingReaderNodeData.localName");
+static_assert(offsetof(System_Xml_ValidatingReaderNodeData, namespaceUri) == 0x18, "System_Xml_ValidatingReaderNodeData.namespaceUri");
+static_assert(offsetof(System_Xml_ValidatingReaderNodeData, prefix) == 0x20, "System_Xml_ValidatingReaderNodeData.prefix");
+static_assert(offsetof(System_Xml_ValidatingReaderNodeData, nameWPrefix) == 0x28, "System_Xml_ValidatingReaderNodeData.nameWPrefix");
+static_assert(offsetof(System_Xml_ValidatingReaderNodeData, rawValue) == 0x30, "System_Xml_ValidatingReaderNodeData.rawValue");
+static_assert(offsetof(System_Xml_ValidatingReaderNodeData, originalStringValue) == 0x38, "System_Xml_ValidatingReaderNodeData.originalStringValue");
+static_assert(offsetof(System_Xml_ValidatingReaderNodeData, depth) == 0x40, "System_Xml_ValidatingReaderNodeData.depth");
+static_assert(offsetof(System_Xml_ValidatingReaderNodeData, attributePSVIInfo) == 0x48, "System_Xml_ValidatingReaderNodeData.attributePSVIInfo");
+static_assert(offsetof(System_Xml_ValidatingReaderNodeData, nodeType) == 0x50, "System_Xml_ValidatingReaderNodeData.nodeType");
+static_assert(offsetof(System_Xml_ValidatingReaderNodeData, linePos) == 0x58, "System_Xml_ValidatingReaderNodeData.linePos");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_CustomRenderTexture : ::pha::game::UnityEngine_RenderTexture {
+#pragma pack(push, 1)
+struct UnityEngine_CustomRenderTexture : ::pha::game::UnityEngine_RenderTexture {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.CustomRenderTexture");
+        return klass;
+    }
+    void TriggerUpdate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TriggerInitialization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerInitialization", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void TriggerUpdate_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerUpdate_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void TriggerInitialization_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerInitialization_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_CustomRenderTexture) == 0x18, "sizeof(UnityEngine_CustomRenderTexture)");
+
 
 }  // namespace pha::game

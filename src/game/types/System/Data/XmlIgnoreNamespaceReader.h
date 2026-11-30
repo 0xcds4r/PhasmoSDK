@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_string_;
-
-struct alignas(8) System_Data_XmlIgnoreNamespaceReader : ::pha::game::System_Xml_XmlNodeReader {
-    ::pha::game::System_Collections_Generic_List_string_* _namespacesToIgnore;  // 0x30
+#pragma pack(push, 1)
+struct System_Data_XmlIgnoreNamespaceReader : ::pha::game::System_Xml_XmlNodeReader {
+    Il2CppObject* _namespacesToIgnore;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.XmlIgnoreNamespaceReader");
+        return klass;
+    }
+    bool MoveToFirstAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToFirstAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool MoveToNextAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToNextAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_XmlIgnoreNamespaceReader) == 0x38, "sizeof(System_Data_XmlIgnoreNamespaceReader)");
+static_assert(offsetof(System_Data_XmlIgnoreNamespaceReader, _namespacesToIgnore) == 0x30, "System_Data_XmlIgnoreNamespaceReader._namespacesToIgnore");
 
 }  // namespace pha::game

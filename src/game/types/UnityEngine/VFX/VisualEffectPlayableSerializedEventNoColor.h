@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/VFX/EventAttributes.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
+#pragma pack(push, 1)
 struct UnityEngine_VFX_VisualEffectPlayableSerializedEventNoColor {
     double time;  // 0x0
-    int32_t timeSpace;  // 0x8
-    uint8_t _pad_0xc[0x4];
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* name;  // 0x10
-    ::pha::game::UnityEngine_VFX_EventAttributes eventAttributes;  // 0x18
+    Il2CppObject* timeSpace;  // 0x8
+    Il2CppObject* name;  // 0x10
+    Il2CppObject* eventAttributes;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VisualEffectPlayableSerializedEventNoColor");
+        return klass;
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Implicit", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VisualEffectPlayableSerializedEventNoColor) == 0x20, "sizeof(UnityEngine_VFX_VisualEffectPlayableSerializedEventNoColor)");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectPlayableSerializedEventNoColor, time) == 0x0, "UnityEngine_VFX_VisualEffectPlayableSerializedEventNoColor.time");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectPlayableSerializedEventNoColor, timeSpace) == 0x8, "UnityEngine_VFX_VisualEffectPlayableSerializedEventNoColor.timeSpace");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectPlayableSerializedEventNoColor, name) == 0x10, "UnityEngine_VFX_VisualEffectPlayableSerializedEventNoColor.name");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectPlayableSerializedEventNoColor, eventAttributes) == 0x18, "UnityEngine_VFX_VisualEffectPlayableSerializedEventNoColor.eventAttributes");
 
 }  // namespace pha::game

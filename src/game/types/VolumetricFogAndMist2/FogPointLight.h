@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Light;
-
-struct alignas(8) VolumetricFogAndMist2_FogPointLight : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Light* pointLight;  // 0x20
+#pragma pack(push, 1)
+struct VolumetricFogAndMist2_FogPointLight : ::pha::unity::MonoBehaviour {
+    Il2CppObject* pointLight;  // 0x20
     float inscattering;  // 0x28
     float intensity;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VolumetricFogAndMist2.FogPointLight");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VolumetricFogAndMist2_FogPointLight) == 0x30, "sizeof(VolumetricFogAndMist2_FogPointLight)");
+static_assert(offsetof(VolumetricFogAndMist2_FogPointLight, pointLight) == 0x20, "VolumetricFogAndMist2_FogPointLight.pointLight");
+static_assert(offsetof(VolumetricFogAndMist2_FogPointLight, inscattering) == 0x28, "VolumetricFogAndMist2_FogPointLight.inscattering");
+static_assert(offsetof(VolumetricFogAndMist2_FogPointLight, intensity) == 0x2c, "VolumetricFogAndMist2_FogPointLight.intensity");
 
 }  // namespace pha::game

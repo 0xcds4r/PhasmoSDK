@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_XR_CoreUtils_MathUtility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_XR_CoreUtils_MathUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.CoreUtils.MathUtility");
+        return klass;
+    }
+    static bool Approximately(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Approximately", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool ApproximatelyZero(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApproximatelyZero", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static double Clamp(double a0, double a1, double a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clamp", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1, a2);
+    }
+    static double ShortestAngleDistance(double a0, double a1, double a2, double a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ShortestAngleDistance", {"System.Double", "System.Double", "System.Double", "System.Double"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0, a1, a2, a3);
+    }
+    static float ShortestAngleDistance(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ShortestAngleDistance", {"System.Single", "System.Single", "System.Single", "System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3);
+    }
+    static bool IsUndefined(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUndefined", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsAxisAligned(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAxisAligned", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPositivePowerOfTwo(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPositivePowerOfTwo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t FirstActiveFlagIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FirstActiveFlagIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_CoreUtils_MathUtility) == 0x10, "sizeof(Unity_XR_CoreUtils_MathUtility)");
+
 
 }  // namespace pha::game

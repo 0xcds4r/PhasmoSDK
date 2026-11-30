@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,9 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/InputActionSetupExtensions/BindingSyntax.h"
+#include "game/types/InputActionSetupExtensions/CompositeSyntax.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,9 +31,134 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_InputActionSetupExtensions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_InputActionSetupExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputActionSetupExtensions");
+        return klass;
+    }
+    static Il2CppObject* AddAction(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppString* a3, Il2CppString* a4, Il2CppString* a5, Il2CppString* a6, Il2CppString* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAction", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static void RemoveAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAction", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RemoveAction(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAction", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static ::pha::game::InputActionSetupExtensions_BindingSyntax AddBinding(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3, Il2CppString* a4, Il2CppString* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBinding", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::InputActionSetupExtensions_BindingSyntax>(a0, a1, a2, a3, a4, a5);
+    }
+    static ::pha::game::InputActionSetupExtensions_CompositeSyntax AddCompositeBinding(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCompositeBinding", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::InputActionSetupExtensions_CompositeSyntax>(a0, a1, a2, a3);
+    }
+    static int32_t AddBindingInternal(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddBindingInternal", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static ::pha::game::InputActionSetupExtensions_BindingSyntax ChangeBindingWithGroup(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeBindingWithGroup", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::InputActionSetupExtensions_BindingSyntax>(a0, a1);
+    }
+    static ::pha::game::InputActionSetupExtensions_BindingSyntax ChangeBindingWithPath(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeBindingWithPath", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::InputActionSetupExtensions_BindingSyntax>(a0, a1);
+    }
+    static ::pha::game::InputActionSetupExtensions_BindingSyntax ChangeCompositeBinding(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeCompositeBinding", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::InputActionSetupExtensions_BindingSyntax>(a0, a1);
+    }
+    static void Rename(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rename", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RemoveControlScheme(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveControlScheme", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* WithBindingGroup(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithBindingGroup", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* WithDevice(Il2CppObject* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithDevice", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* WithRequiredDevice(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithRequiredDevice", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* WithOptionalDevice(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithOptionalDevice", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* OrWithRequiredDevice(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OrWithRequiredDevice", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* OrWithOptionalDevice(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OrWithOptionalDevice", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputActionSetupExtensions) == 0x10, "sizeof(UnityEngine_InputSystem_InputActionSetupExtensions)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/DeflateInput/InputState.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,12 +30,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_DeflateInput : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* _Buffer_k__BackingField;  // 0x10
-    int32_t _Count_k__BackingField;  // 0x18
-    int32_t _StartIndex_k__BackingField;  // 0x1c
+#pragma pack(push, 1)
+struct System_IO_Compression_DeflateInput : ::pha::il2cpp::Il2CppObject {
+    uint8_t _Buffer_k__BackingField;  // 0x10
+    uint8_t _pad_0x11[0x3];
+    int32_t _Count_k__BackingField;  // 0x14
+    int32_t _StartIndex_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.DeflateInput");
+        return klass;
+    }
+    uint8_t get_Buffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Buffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_Buffer(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Buffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Count(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Count", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_StartIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StartIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_StartIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_StartIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ConsumeBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConsumeBytes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::DeflateInput_InputState DumpState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DumpState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DeflateInput_InputState>(this);
+    }
+    void RestoreState(::pha::game::DeflateInput_InputState* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_DeflateInput) == 0x20, "sizeof(System_IO_Compression_DeflateInput)");
+
 
 }  // namespace pha::game

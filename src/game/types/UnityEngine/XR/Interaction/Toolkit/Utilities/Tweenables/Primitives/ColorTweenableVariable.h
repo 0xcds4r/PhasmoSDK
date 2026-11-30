@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/Utilities/Tweenables/TweenableVariableAsyncBase_Color_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_Primitives_ColorTweenableVariable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_TweenableVariableAsyncBase_Color_ {
-    uint8_t _colorBlendMode_k__BackingField;  // 0xa0
-    uint8_t _pad_0xa1[0x3];
-    float _colorBlendAmount_k__BackingField;  // 0xa4
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_Primitives_ColorTweenableVariable : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Utilities.Tweenables.Primitives.ColorTweenableVariable");
+        return klass;
+    }
+    Il2CppObject* ScheduleTweenJob(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScheduleTweenJob", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_Primitives_ColorTweenableVariable) == 0xa8, "sizeof(UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_Primitives_ColorTweenableVariable)");
+
 
 }  // namespace pha::game

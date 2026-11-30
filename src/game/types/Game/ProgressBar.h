@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_Text;
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct ProgressBar : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TMP_Text* progressText;  // 0x20
-    ::pha::game::UnityEngine_UI_Image* fillImage;  // 0x28
-    ::pha::game::UnityEngine_UI_Image* claimedImage;  // 0x30
-    int32_t displayType;  // 0x38
-    float progressValue;  // 0x3c
-    float maxValue;  // 0x40
+    Il2CppObject* progressText;  // 0x20
+    Il2CppObject* fillImage;  // 0x28
+    Il2CppObject* claimedImage;  // 0x30
+    Il2CppObject* lockedImage;  // 0x38
+    ::pha::game::ProgressBar_DisplayType displayType;  // 0x40
+    float progressValue;  // 0x44
+    float maxValue;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ProgressBar");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void SetDisplayType(::pha::game::ProgressBar_DisplayType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDisplayType", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
+    }
+    void SetLocked(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLocked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void SetClaimed(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetClaimed", 1);
@@ -55,6 +62,13 @@ struct ProgressBar : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    float get_MaxValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
     bool IsFull() {
         static const il2cpp::Method method = StaticClass().GetMethod("IsFull", 0);
         if (!method) {
@@ -62,12 +76,26 @@ struct ProgressBar : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this);
     }
-    void UpdateProgress() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateProgress", 0);
+    void set_MaxValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void set_ProgressValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ProgressValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     float get_ProgressValue() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_ProgressValue", 0);
@@ -76,36 +104,16 @@ struct ProgressBar : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<float>(this);
     }
-    void set_ProgressValue(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_ProgressValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    float get_MaxValue() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxValue", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_MaxValue(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    uint8_t _tail_0x44[0x4];
+    uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ProgressBar, progressText) == 0x20, "ProgressBar.progressText");
 static_assert(offsetof(ProgressBar, fillImage) == 0x28, "ProgressBar.fillImage");
 static_assert(offsetof(ProgressBar, claimedImage) == 0x30, "ProgressBar.claimedImage");
-static_assert(offsetof(ProgressBar, displayType) == 0x38, "ProgressBar.displayType");
-static_assert(offsetof(ProgressBar, progressValue) == 0x3c, "ProgressBar.progressValue");
-static_assert(offsetof(ProgressBar, maxValue) == 0x40, "ProgressBar.maxValue");
-static_assert(sizeof(ProgressBar) == 0x48, "sizeof(ProgressBar)");
+static_assert(offsetof(ProgressBar, lockedImage) == 0x38, "ProgressBar.lockedImage");
+static_assert(offsetof(ProgressBar, displayType) == 0x40, "ProgressBar.displayType");
+static_assert(offsetof(ProgressBar, progressValue) == 0x44, "ProgressBar.progressValue");
+static_assert(offsetof(ProgressBar, maxValue) == 0x48, "ProgressBar.maxValue");
 
 }  // namespace pha::game

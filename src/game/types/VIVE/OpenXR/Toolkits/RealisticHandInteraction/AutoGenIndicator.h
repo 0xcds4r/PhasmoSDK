@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_MeshFilter;
-struct UnityEngine_MeshRenderer;
-
-struct alignas(8) VIVE_OpenXR_Toolkits_RealisticHandInteraction_AutoGenIndicator : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_MeshRenderer* meshRenderer;  // 0x20
-    ::pha::game::UnityEngine_MeshFilter* meshFilter;  // 0x28
-    ::pha::unity::Color indicatorColor;  // 0x30
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_AutoGenIndicator : ::pha::unity::MonoBehaviour {
+    Il2CppObject* meshRenderer;  // 0x20
+    Il2CppObject* meshFilter;  // 0x28
+    Il2CppObject* indicatorColor;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.AutoGenIndicator");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void MeshInitialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MeshInitialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetPose(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPose", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_AutoGenIndicator) == 0x40, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_AutoGenIndicator)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_AutoGenIndicator, meshRenderer) == 0x20, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_AutoGenIndicator.meshRenderer");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_AutoGenIndicator, meshFilter) == 0x28, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_AutoGenIndicator.meshFilter");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_AutoGenIndicator, indicatorColor) == 0x30, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_AutoGenIndicator.indicatorColor");
 
 }  // namespace pha::game

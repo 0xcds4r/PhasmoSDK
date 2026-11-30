@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,201 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_InputActionReference_;
-struct UnityEngine_InputSystem_InputActionReference;
-
-struct alignas(8) VIVE_OpenXR_Raycast_GazeRaycastRing : ::pha::game::VIVE_OpenXR_Raycast_RaycastRing {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Raycast_GazeRaycastRing : ::pha::game::VIVE_OpenXR_Raycast_RaycastRing {
     bool m_EyeTracking;  // 0x1d0
     uint8_t _pad_0x1d1[0x7];
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* m_EyePose;  // 0x1d8
-    int32_t m_InputEvent;  // 0x1e0
+    Il2CppObject* m_EyePose;  // 0x1d8
+    ::pha::game::RaycastRing_GazeEvent m_InputEvent;  // 0x1e0
     uint8_t _pad_0x1e4[0x4];
-    ::pha::game::System_Collections_Generic_List_InputActionReference_* m_ActionsKeys;  // 0x1e8
+    Il2CppObject* m_ActionsKeys;  // 0x1e8
     bool m_AlwaysEnable;  // 0x1f0
     bool m_KeyDown;  // 0x1f1
     bool m_Down;  // 0x1f2
     bool m_Hold;  // 0x1f3
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Raycast.GazeRaycastRing");
+        return klass;
+    }
+    void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void INTERVAL(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("INTERVAL", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_EyeTracking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EyeTracking", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EyeTracking(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EyeTracking", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_EyePose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EyePose", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_EyePose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EyePose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool getTracked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getTracked", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* getTrackingState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getTrackingState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* getDirection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getDirection", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* getOrigin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getOrigin", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    ::pha::game::RaycastRing_GazeEvent get_InputEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InputEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::RaycastRing_GazeEvent>(this);
+    }
+    void set_InputEvent(::pha::game::RaycastRing_GazeEvent a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InputEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ActionKeys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ActionKeys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ActionKeys(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ActionKeys", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool getButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("getButton", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_AlwaysEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AlwaysEnable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AlwaysEnable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AlwaysEnable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsInteractable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInteractable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ButtonPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ButtonPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool UseEyeData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseEyeData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool OnDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool OnSubmit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubmit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x1f4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Raycast_GazeRaycastRing) == 0x1f8, "sizeof(VIVE_OpenXR_Raycast_GazeRaycastRing)");
+static_assert(offsetof(VIVE_OpenXR_Raycast_GazeRaycastRing, m_EyeTracking) == 0x1d0, "VIVE_OpenXR_Raycast_GazeRaycastRing.m_EyeTracking");
+static_assert(offsetof(VIVE_OpenXR_Raycast_GazeRaycastRing, m_EyePose) == 0x1d8, "VIVE_OpenXR_Raycast_GazeRaycastRing.m_EyePose");
+static_assert(offsetof(VIVE_OpenXR_Raycast_GazeRaycastRing, m_InputEvent) == 0x1e0, "VIVE_OpenXR_Raycast_GazeRaycastRing.m_InputEvent");
+static_assert(offsetof(VIVE_OpenXR_Raycast_GazeRaycastRing, m_ActionsKeys) == 0x1e8, "VIVE_OpenXR_Raycast_GazeRaycastRing.m_ActionsKeys");
+static_assert(offsetof(VIVE_OpenXR_Raycast_GazeRaycastRing, m_AlwaysEnable) == 0x1f0, "VIVE_OpenXR_Raycast_GazeRaycastRing.m_AlwaysEnable");
+static_assert(offsetof(VIVE_OpenXR_Raycast_GazeRaycastRing, m_KeyDown) == 0x1f1, "VIVE_OpenXR_Raycast_GazeRaycastRing.m_KeyDown");
+static_assert(offsetof(VIVE_OpenXR_Raycast_GazeRaycastRing, m_Down) == 0x1f2, "VIVE_OpenXR_Raycast_GazeRaycastRing.m_Down");
+static_assert(offsetof(VIVE_OpenXR_Raycast_GazeRaycastRing, m_Hold) == 0x1f3, "VIVE_OpenXR_Raycast_GazeRaycastRing.m_Hold");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/CultureInfo/Data.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,14 +30,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_Calendar;
-struct System_Globalization_CompareInfo;
-struct System_Globalization_CultureData;
-struct System_Globalization_DateTimeFormatInfo;
-struct System_Globalization_NumberFormatInfo;
-struct System_Globalization_TextInfo;
+struct CultureInfo_OnCultureInfoChangedDelegate;
 
-struct alignas(8) System_Globalization_CultureInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Globalization_CultureInfo : ::pha::il2cpp::Il2CppObject {
     bool m_isReadOnly;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t cultureID;  // 0x14
@@ -44,31 +43,468 @@ struct alignas(8) System_Globalization_CultureInfo : ::pha::il2cpp::Il2CppObject
     int32_t default_calendar_type;  // 0x24
     bool m_useUserOverride;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::System_Globalization_NumberFormatInfo* numInfo;  // 0x30
-    ::pha::game::System_Globalization_DateTimeFormatInfo* dateTimeInfo;  // 0x38
-    ::pha::game::System_Globalization_TextInfo* textInfo;  // 0x40
-    ::pha::il2cpp::Il2CppString* m_name;  // 0x48
-    ::pha::il2cpp::Il2CppString* englishname;  // 0x50
-    ::pha::il2cpp::Il2CppString* nativename;  // 0x58
-    ::pha::il2cpp::Il2CppString* iso3lang;  // 0x60
-    ::pha::il2cpp::Il2CppString* iso2lang;  // 0x68
-    ::pha::il2cpp::Il2CppString* win3lang;  // 0x70
-    ::pha::il2cpp::Il2CppString* territory;  // 0x78
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* native_calendar_names;  // 0x80
-    ::pha::game::System_Globalization_CompareInfo* compareInfo;  // 0x88
-    void* textinfo_data;  // 0x90
+    Il2CppObject* numInfo;  // 0x30
+    Il2CppObject* dateTimeInfo;  // 0x38
+    Il2CppObject* textInfo;  // 0x40
+    Il2CppString* m_name;  // 0x48
+    Il2CppString* englishname;  // 0x50
+    Il2CppString* nativename;  // 0x58
+    Il2CppString* iso3lang;  // 0x60
+    Il2CppString* iso2lang;  // 0x68
+    Il2CppString* win3lang;  // 0x70
+    Il2CppString* territory;  // 0x78
+    Il2CppString* native_calendar_names;  // 0x80
+    Il2CppObject* compareInfo;  // 0x88
+    uint8_t _pad_0x90[0x8];
     int32_t m_dataItem;  // 0x98
     uint8_t _pad_0x9c[0x4];
-    ::pha::game::System_Globalization_Calendar* calendar;  // 0xa0
-    ::pha::game::System_Globalization_CultureInfo* parent_culture;  // 0xa8
+    Il2CppObject* calendar;  // 0xa0
+    Il2CppObject* parent_culture;  // 0xa8
     bool constructed;  // 0xb0
     uint8_t _pad_0xb1[0x7];
-    Il2CppArray<uint8_t>* cached_serialized_form;  // 0xb8
-    ::pha::game::System_Globalization_CultureData* m_cultureData;  // 0xc0
+    uint8_t cached_serialized_form;  // 0xb8
+    uint8_t _pad_0xb9[0x7];
+    Il2CppObject* m_cultureData;  // 0xc0
     bool m_isInherited;  // 0xc8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.CultureInfo");
+        return klass;
+    }
+    Il2CppObject* get__cultureData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__cultureData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get__isInherited() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__isInherited", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* get_InvariantCulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InvariantCulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CurrentCulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentCulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CurrentUICulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentUICulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ConstructCurrentCulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstructCurrentCulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ConstructCurrentUICulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstructCurrentUICulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* get_Territory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Territory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get__name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_LCID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LCID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Calendar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Calendar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Parent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TextInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TextInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppObject* GetCultures(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCultures", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    ::pha::game::CultureInfo_Data GetTextInfoData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextInfoData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CultureInfo_Data>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* ReadOnly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadOnly", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_CompareInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompareInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsNeutralCulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNeutralCulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CheckNeutral() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckNeutral", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_NumberFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NumberFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_NumberFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NumberFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DateTimeFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DateTimeFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DateTimeFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DateTimeFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_EnglishName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnglishName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Construct() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Construct", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool construct_internal_locale_from_lcid(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("construct_internal_locale_from_lcid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool construct_internal_locale_from_name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("construct_internal_locale_from_name", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppString* get_current_locale_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current_locale_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* internal_get_cultures(bool a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internal_get_cultures", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void ConstructInvariant(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstructInvariant", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateTextInfo(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTextInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void insert_into_shared_tables(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("insert_into_shared_tables", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetCultureInfo(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetCultureInfo", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetCultureInfo(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetCultureInfo", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateCulture(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCulture", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateSpecificCulture(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSpecificCulture", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool ConstructLocaleFromName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstructLocaleFromName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppObject* CreateSpecificCultureFromNeutral(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSpecificCultureFromNeutral", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    int32_t get_CalendarType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CalendarType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* CreateCalendar(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCalendar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateNotFoundException(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateNotFoundException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* get_DefaultThreadCurrentCulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultThreadCurrentCulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_DefaultThreadCurrentUICulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultThreadCurrentUICulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* get_SortName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SortName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* get_UserDefaultUICulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserDefaultUICulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_UserDefaultCulture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserDefaultCulture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void InitializeUserPreferredCultureInfoInAppX(::pha::game::CultureInfo_OnCultureInfoChangedDelegate* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeUserPreferredCultureInfoInAppX", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void OnCultureInfoChangedInAppX(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCultureInfoChangedInAppX", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetCultureInfoForUserPreferredLanguageInAppX() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCultureInfoForUserPreferredLanguageInAppX", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_HasInvariantCultureName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasInvariantCultureName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool VerifyCultureName(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyCultureName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
     uint8_t _tail_0xc9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_CultureInfo) == 0xd0, "sizeof(System_Globalization_CultureInfo)");
+static_assert(offsetof(System_Globalization_CultureInfo, m_isReadOnly) == 0x10, "System_Globalization_CultureInfo.m_isReadOnly");
+static_assert(offsetof(System_Globalization_CultureInfo, cultureID) == 0x14, "System_Globalization_CultureInfo.cultureID");
+static_assert(offsetof(System_Globalization_CultureInfo, parent_lcid) == 0x18, "System_Globalization_CultureInfo.parent_lcid");
+static_assert(offsetof(System_Globalization_CultureInfo, datetime_index) == 0x1c, "System_Globalization_CultureInfo.datetime_index");
+static_assert(offsetof(System_Globalization_CultureInfo, number_index) == 0x20, "System_Globalization_CultureInfo.number_index");
+static_assert(offsetof(System_Globalization_CultureInfo, default_calendar_type) == 0x24, "System_Globalization_CultureInfo.default_calendar_type");
+static_assert(offsetof(System_Globalization_CultureInfo, m_useUserOverride) == 0x28, "System_Globalization_CultureInfo.m_useUserOverride");
+static_assert(offsetof(System_Globalization_CultureInfo, numInfo) == 0x30, "System_Globalization_CultureInfo.numInfo");
+static_assert(offsetof(System_Globalization_CultureInfo, dateTimeInfo) == 0x38, "System_Globalization_CultureInfo.dateTimeInfo");
+static_assert(offsetof(System_Globalization_CultureInfo, textInfo) == 0x40, "System_Globalization_CultureInfo.textInfo");
+static_assert(offsetof(System_Globalization_CultureInfo, m_name) == 0x48, "System_Globalization_CultureInfo.m_name");
+static_assert(offsetof(System_Globalization_CultureInfo, englishname) == 0x50, "System_Globalization_CultureInfo.englishname");
+static_assert(offsetof(System_Globalization_CultureInfo, nativename) == 0x58, "System_Globalization_CultureInfo.nativename");
+static_assert(offsetof(System_Globalization_CultureInfo, iso3lang) == 0x60, "System_Globalization_CultureInfo.iso3lang");
+static_assert(offsetof(System_Globalization_CultureInfo, iso2lang) == 0x68, "System_Globalization_CultureInfo.iso2lang");
+static_assert(offsetof(System_Globalization_CultureInfo, win3lang) == 0x70, "System_Globalization_CultureInfo.win3lang");
+static_assert(offsetof(System_Globalization_CultureInfo, territory) == 0x78, "System_Globalization_CultureInfo.territory");
+static_assert(offsetof(System_Globalization_CultureInfo, native_calendar_names) == 0x80, "System_Globalization_CultureInfo.native_calendar_names");
+static_assert(offsetof(System_Globalization_CultureInfo, compareInfo) == 0x88, "System_Globalization_CultureInfo.compareInfo");
+static_assert(offsetof(System_Globalization_CultureInfo, m_dataItem) == 0x98, "System_Globalization_CultureInfo.m_dataItem");
+static_assert(offsetof(System_Globalization_CultureInfo, calendar) == 0xa0, "System_Globalization_CultureInfo.calendar");
+static_assert(offsetof(System_Globalization_CultureInfo, parent_culture) == 0xa8, "System_Globalization_CultureInfo.parent_culture");
+static_assert(offsetof(System_Globalization_CultureInfo, constructed) == 0xb0, "System_Globalization_CultureInfo.constructed");
+static_assert(offsetof(System_Globalization_CultureInfo, cached_serialized_form) == 0xb8, "System_Globalization_CultureInfo.cached_serialized_form");
+static_assert(offsetof(System_Globalization_CultureInfo, m_cultureData) == 0xc0, "System_Globalization_CultureInfo.m_cultureData");
+static_assert(offsetof(System_Globalization_CultureInfo, m_isInherited) == 0xc8, "System_Globalization_CultureInfo.m_isInherited");
 
 }  // namespace pha::game

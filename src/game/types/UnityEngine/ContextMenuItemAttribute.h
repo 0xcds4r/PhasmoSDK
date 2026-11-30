@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ContextMenuItemAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    ::pha::il2cpp::Il2CppString* function;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_ContextMenuItemAttribute : ::pha::game::UnityEngine_PropertyAttribute {
+    Il2CppString* name;  // 0x18
+    Il2CppString* function;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ContextMenuItemAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ContextMenuItemAttribute) == 0x20, "sizeof(UnityEngine_ContextMenuItemAttribute)");
+static_assert(offsetof(UnityEngine_ContextMenuItemAttribute, name) == 0x18, "UnityEngine_ContextMenuItemAttribute.name");
+static_assert(offsetof(UnityEngine_ContextMenuItemAttribute, function) == 0x20, "UnityEngine_ContextMenuItemAttribute.function");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_HWStack : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* stack;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_HWStack : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* stack;  // 0x10
     int32_t growthRate;  // 0x18
     int32_t used;  // 0x1c
     int32_t size;  // 0x20
     int32_t limit;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.HWStack");
+        return klass;
+    }
+    Il2CppObject* Push() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Push", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Pop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Peek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Peek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddToTop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToTop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_HWStack) == 0x28, "sizeof(System_Xml_HWStack)");
+static_assert(offsetof(System_Xml_HWStack, stack) == 0x10, "System_Xml_HWStack.stack");
+static_assert(offsetof(System_Xml_HWStack, growthRate) == 0x18, "System_Xml_HWStack.growthRate");
+static_assert(offsetof(System_Xml_HWStack, used) == 0x1c, "System_Xml_HWStack.used");
+static_assert(offsetof(System_Xml_HWStack, size) == 0x20, "System_Xml_HWStack.size");
+static_assert(offsetof(System_Xml_HWStack, limit) == 0x24, "System_Xml_HWStack.limit");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,50 +31,71 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Matchstick;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct Matchbox : ::pha::game::Equipment {
-    ::pha::game::UnityEngine_Animator* leftHandAnim;  // 0x170
-    ::pha::game::UnityEngine_AudioClip* matchClip;  // 0x178
-    ::pha::game::Matchstick* pcMatchstick;  // 0x180
-    Il2CppArray<::pha::game::Matchstick*>* vrMatchsticks;  // 0x188
-    Il2CppArray<::pha::unity::Collider*>* vrMatchStickColliders;  // 0x190
-    Il2CppArray<::pha::unity::GameObject*>* matchstickObjects;  // 0x198
-    int32_t matchsticksLeft;  // 0x1a0
-    int32_t currentMatch;  // 0x1a4
-    ::pha::unity::LayerMask mask;  // 0x1a8
+    Il2CppObject* matchBoxAnim;  // 0x3d8
+    Il2CppObject* matchClip;  // 0x3e0
+    Il2CppObject* quickMatchClip;  // 0x3e8
+    Il2CppObject* pcMatchBox;  // 0x3f0
+    ::pha::game::Matchstick* pcMatchstick;  // 0x3f8
+    ::pha::game::Matchstick* vrMatchsticks;  // 0x400
+    Il2CppObject* matchstickObjects;  // 0x408
+    Il2CppObject* vrMatchStickColliders;  // 0x410
+    Il2CppObject* field_418;  // 0x418
+    Il2CppObject* field_420;  // 0x420
+    int32_t field_428;  // 0x428
+    int32_t field_42c;  // 0x42c
+    ::pha::game::Matchstick* field_430;  // 0x430
+    Il2CppObject* field_438;  // 0x438
+    Il2CppObject* field_440;  // 0x440
+    uint8_t _pad_0x448[0x4];
+    Il2CppObject* field_44c;  // 0x44c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Matchbox");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool CanUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanUse", 0);
+    ::pha::game::Matchstick* GetVRMatchStick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVRMatchStick", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<bool>(this);
+        return method.Invoke<::pha::game::Matchstick*>(this);
     }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+    void UseMatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseMatch", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GrabMatchNetworked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabMatchNetworked", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UseNetworked(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void TurnOff(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void SecondaryUse() {
         static const il2cpp::Method method = StaticClass().GetMethod("SecondaryUse", 0);
@@ -89,13 +111,6 @@ struct Matchbox : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void UnGrabbed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnGrabbed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     ::pha::game::Matchstick* GetNextMatch() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetNextMatch", 0);
         if (!method) {
@@ -103,26 +118,19 @@ struct Matchbox : ::pha::game::Equipment {
         }
         return method.Invoke<::pha::game::Matchstick*>(this);
     }
-    void GrabMatch() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabMatch", 0);
+    void ReturnMatchbox() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReturnMatchbox", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void GrabMatchNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GrabMatchNetworked", 1);
+    bool CanUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanUse", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, a0);
-    }
-    void StrikeBox() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StrikeBox", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
+        return method.Invoke<bool>(this);
     }
     void MatchExtinguished() {
         static const il2cpp::Method method = StaticClass().GetMethod("MatchExtinguished", 0);
@@ -131,25 +139,116 @@ struct Matchbox : ::pha::game::Equipment {
         }
         method.Invoke<void>(this);
     }
-    void AnimationFinished() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AnimationFinished", 0);
+    void ToEveryone_SetIgnoreUseAnimation_Rpc(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToEveryone_SetIgnoreUseAnimation_Rpc", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Matchstick* GetGrabbedCurrentMatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGrabbedCurrentMatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Matchstick*>(this);
+    }
+    void SetIgnoreUseAnimationNetworked(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIgnoreUseAnimationNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UseAnimationNetwork(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimationNetwork", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnInventorySwitch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwitch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndOfAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndOfAnimation", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x1ac[0x4];
+    void SyncTurnOff(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncTurnOff", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GrabMatch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrabMatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void VFXAnimationEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VFXAnimationEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StrikeBox() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StrikeBox", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x454[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Matchbox, leftHandAnim) == 0x170, "Matchbox.leftHandAnim");
-static_assert(offsetof(Matchbox, matchClip) == 0x178, "Matchbox.matchClip");
-static_assert(offsetof(Matchbox, pcMatchstick) == 0x180, "Matchbox.pcMatchstick");
-static_assert(offsetof(Matchbox, vrMatchsticks) == 0x188, "Matchbox.vrMatchsticks");
-static_assert(offsetof(Matchbox, vrMatchStickColliders) == 0x190, "Matchbox.vrMatchStickColliders");
-static_assert(offsetof(Matchbox, matchstickObjects) == 0x198, "Matchbox.matchstickObjects");
-static_assert(offsetof(Matchbox, matchsticksLeft) == 0x1a0, "Matchbox.matchsticksLeft");
-static_assert(offsetof(Matchbox, currentMatch) == 0x1a4, "Matchbox.currentMatch");
-static_assert(offsetof(Matchbox, mask) == 0x1a8, "Matchbox.mask");
-static_assert(sizeof(Matchbox) == 0x1b0, "sizeof(Matchbox)");
+static_assert(offsetof(Matchbox, matchBoxAnim) == 0x3d8, "Matchbox.matchBoxAnim");
+static_assert(offsetof(Matchbox, matchClip) == 0x3e0, "Matchbox.matchClip");
+static_assert(offsetof(Matchbox, quickMatchClip) == 0x3e8, "Matchbox.quickMatchClip");
+static_assert(offsetof(Matchbox, pcMatchBox) == 0x3f0, "Matchbox.pcMatchBox");
+static_assert(offsetof(Matchbox, pcMatchstick) == 0x3f8, "Matchbox.pcMatchstick");
+static_assert(offsetof(Matchbox, vrMatchsticks) == 0x400, "Matchbox.vrMatchsticks");
+static_assert(offsetof(Matchbox, matchstickObjects) == 0x408, "Matchbox.matchstickObjects");
+static_assert(offsetof(Matchbox, vrMatchStickColliders) == 0x410, "Matchbox.vrMatchStickColliders");
+static_assert(offsetof(Matchbox, field_418) == 0x418, "Matchbox.field_418");
+static_assert(offsetof(Matchbox, field_420) == 0x420, "Matchbox.field_420");
+static_assert(offsetof(Matchbox, field_428) == 0x428, "Matchbox.field_428");
+static_assert(offsetof(Matchbox, field_42c) == 0x42c, "Matchbox.field_42c");
+static_assert(offsetof(Matchbox, field_430) == 0x430, "Matchbox.field_430");
+static_assert(offsetof(Matchbox, field_438) == 0x438, "Matchbox.field_438");
+static_assert(offsetof(Matchbox, field_440) == 0x440, "Matchbox.field_440");
+static_assert(offsetof(Matchbox, field_44c) == 0x44c, "Matchbox.field_44c");
 
 }  // namespace pha::game

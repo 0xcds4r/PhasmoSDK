@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/Universal/ReflectionProbeManager.h"
-#include "game/types/Unity/Collections/NativeArray_uint_.h"
-#include "game/types/Unity/Jobs/JobHandle.h"
-#include "game/types/Unity/Mathematics/int2.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,42 +28,172 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_GraphicsBuffer;
-struct UnityEngine_Rendering_Universal_LightCookieManager;
-
-struct alignas(8) UnityEngine_Rendering_Universal_Internal_ForwardLights : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Internal_ForwardLights : ::pha::il2cpp::Il2CppObject {
     int32_t m_AdditionalLightsBufferId;  // 0x10
     int32_t m_AdditionalLightsIndicesId;  // 0x14
-    int32_t m_MixedLightingSetup;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    Il2CppArray<::pha::unity::Vector4*>* m_AdditionalLightPositions;  // 0x20
-    Il2CppArray<::pha::unity::Vector4*>* m_AdditionalLightColors;  // 0x28
-    Il2CppArray<::pha::unity::Vector4*>* m_AdditionalLightAttenuations;  // 0x30
-    Il2CppArray<::pha::unity::Vector4*>* m_AdditionalLightSpotDirections;  // 0x38
-    Il2CppArray<::pha::unity::Vector4*>* m_AdditionalLightOcclusionProbeChannels;  // 0x40
-    Il2CppArray<float>* m_AdditionalLightsLayerMasks;  // 0x48
+    Il2CppObject* m_MixedLightingSetup;  // 0x18
+    Il2CppObject* m_AdditionalLightPositions;  // 0x20
+    Il2CppObject* m_AdditionalLightColors;  // 0x28
+    Il2CppObject* m_AdditionalLightAttenuations;  // 0x30
+    Il2CppObject* m_AdditionalLightSpotDirections;  // 0x38
+    Il2CppObject* m_AdditionalLightOcclusionProbeChannels;  // 0x40
+    float m_AdditionalLightsLayerMasks;  // 0x48
+    uint8_t _pad_0x4c[0x4];
     bool m_UseStructuredBuffer;  // 0x50
     bool m_UseForwardPlus;  // 0x51
     uint8_t _pad_0x52[0x2];
     int32_t m_DirectionalLightCount;  // 0x54
     int32_t m_ActualTileWidth;  // 0x58
-    uint8_t _pad_0x5c[0x4];
-    ::pha::game::Unity_Mathematics_int2 m_TileResolution;  // 0x60
-    ::pha::game::Unity_Jobs_JobHandle m_CullingHandle;  // 0x68
-    ::pha::game::Unity_Collections_NativeArray_uint_ m_ZBins;  // 0x78
-    ::pha::game::UnityEngine_GraphicsBuffer* m_ZBinsBuffer;  // 0x88
-    ::pha::game::Unity_Collections_NativeArray_uint_ m_TileMasks;  // 0x90
-    ::pha::game::UnityEngine_GraphicsBuffer* m_TileMasksBuffer;  // 0xa0
-    ::pha::game::UnityEngine_Rendering_Universal_LightCookieManager* m_LightCookieManager;  // 0xa8
-    ::pha::game::UnityEngine_Rendering_Universal_ReflectionProbeManager m_ReflectionProbeManager;  // 0xb0
-    int32_t m_WordsPerTile;  // 0x130
-    float m_ZBinScale;  // 0x134
-    float m_ZBinOffset;  // 0x138
-    int32_t m_LightCount;  // 0x13c
-    int32_t m_BinCount;  // 0x140
-    uint8_t _tail_0x144[0x4];
+    Il2CppObject* m_TileResolution;  // 0x5c
+    uint8_t _pad_0x64[0x4];
+    Il2CppObject* m_CullingHandle;  // 0x68
+    uint8_t _pad_0x70[0x8];
+    Il2CppObject* m_ZBins;  // 0x78
+    uint8_t _pad_0x80[0x8];
+    Il2CppObject* m_ZBinsBuffer;  // 0x88
+    Il2CppObject* m_TileMasks;  // 0x90
+    uint8_t _pad_0x98[0x8];
+    Il2CppObject* m_TileMasksBuffer;  // 0xa0
+    Il2CppObject* m_LightCookieManager;  // 0xa8
+    Il2CppObject* m_ReflectionProbeManager;  // 0xb0
+    uint8_t _pad_0xb8[0x80];
+    int32_t m_WordsPerTile;  // 0x138
+    float m_ZBinScale;  // 0x13c
+    float m_ZBinOffset;  // 0x140
+    int32_t m_LightCount;  // 0x144
+    int32_t m_BinCount;  // 0x148
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Internal.ForwardLights");
+        return klass;
+    }
+    void CreateForwardPlusBuffers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateForwardPlusBuffers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_reflectionProbeManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reflectionProbeManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static int32_t AlignByteCount(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AlignByteCount", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    void GetViewParams(Il2CppObject* a0, Il2CppObject* a1, float a2, float a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetViewParams", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void PreSetup(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreSetup", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Setup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetupRenderGraphLights(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupRenderGraphLights", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetupLights(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupLights", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitializeLightConstants(Il2CppObject* a0, int32_t a1, bool a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, uint32_t a8, bool a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeLightConstants", 10);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    void SetupShaderLightConstants(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupShaderLightConstants", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetupMainLightConstants(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupMainLightConstants", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetupAdditionalLightConstants(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupAdditionalLightConstants", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    int32_t SetupPerObjectLightIndices(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupPerObjectLightIndices", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    uint8_t _tail_0x14c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Internal_ForwardLights) == 0x148, "sizeof(UnityEngine_Rendering_Universal_Internal_ForwardLights)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_AdditionalLightsBufferId) == 0x10, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_AdditionalLightsBufferId");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_AdditionalLightsIndicesId) == 0x14, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_AdditionalLightsIndicesId");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_MixedLightingSetup) == 0x18, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_MixedLightingSetup");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_AdditionalLightPositions) == 0x20, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_AdditionalLightPositions");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_AdditionalLightColors) == 0x28, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_AdditionalLightColors");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_AdditionalLightAttenuations) == 0x30, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_AdditionalLightAttenuations");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_AdditionalLightSpotDirections) == 0x38, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_AdditionalLightSpotDirections");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_AdditionalLightOcclusionProbeChannels) == 0x40, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_AdditionalLightOcclusionProbeChannels");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_AdditionalLightsLayerMasks) == 0x48, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_AdditionalLightsLayerMasks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_UseStructuredBuffer) == 0x50, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_UseStructuredBuffer");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_UseForwardPlus) == 0x51, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_UseForwardPlus");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_DirectionalLightCount) == 0x54, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_DirectionalLightCount");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_ActualTileWidth) == 0x58, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_ActualTileWidth");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_TileResolution) == 0x5c, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_TileResolution");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_CullingHandle) == 0x68, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_CullingHandle");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_ZBins) == 0x78, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_ZBins");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_ZBinsBuffer) == 0x88, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_ZBinsBuffer");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_TileMasks) == 0x90, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_TileMasks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_TileMasksBuffer) == 0xa0, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_TileMasksBuffer");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_LightCookieManager) == 0xa8, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_LightCookieManager");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_ReflectionProbeManager) == 0xb0, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_ReflectionProbeManager");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_WordsPerTile) == 0x138, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_WordsPerTile");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_ZBinScale) == 0x13c, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_ZBinScale");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_ZBinOffset) == 0x140, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_ZBinOffset");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_LightCount) == 0x144, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_LightCount");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_ForwardLights, m_BinCount) == 0x148, "UnityEngine_Rendering_Universal_Internal_ForwardLights.m_BinCount");
 
 }  // namespace pha::game

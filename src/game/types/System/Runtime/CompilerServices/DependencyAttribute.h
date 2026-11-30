@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_CompilerServices_DependencyAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* dependentAssembly;  // 0x10
-    int32_t loadHint;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_DependencyAttribute : ::pha::game::System_Attribute {
+    Il2CppString* dependentAssembly;  // 0x10
+    Il2CppObject* loadHint;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.DependencyAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_DependencyAttribute) == 0x20, "sizeof(System_Runtime_CompilerServices_DependencyAttribute)");
+static_assert(offsetof(System_Runtime_CompilerServices_DependencyAttribute, dependentAssembly) == 0x10, "System_Runtime_CompilerServices_DependencyAttribute.dependentAssembly");
+static_assert(offsetof(System_Runtime_CompilerServices_DependencyAttribute, loadHint) == 0x18, "System_Runtime_CompilerServices_DependencyAttribute.loadHint");
 
 }  // namespace pha::game

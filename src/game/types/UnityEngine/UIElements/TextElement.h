@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,60 +30,708 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_bool_;
-struct System_Func_char__bool_;
-struct UnityEngine_TouchScreenKeyboard;
-struct UnityEngine_UIElements_TextEditingManipulator;
-struct UnityEngine_UIElements_TextSelectingManipulator;
-struct UnityEngine_UIElements_UITKTextHandle;
-
-struct alignas(8) UnityEngine_UIElements_TextElement : ::pha::game::UnityEngine_UIElements_BindableElement {
-    ::pha::game::UnityEngine_UIElements_UITKTextHandle* _uitkTextHandle_k__BackingField;  // 0x3d8
-    ::pha::il2cpp::Il2CppString* m_Text;  // 0x3e0
-    bool m_EnableRichText;  // 0x3e8
-    bool m_ParseEscapeSequences;  // 0x3e9
-    bool m_DisplayTooltipWhenElided;  // 0x3ea
-    bool _isElided_k__BackingField;  // 0x3eb
-    uint8_t _pad_0x3ec[0x4];
-    ::pha::il2cpp::Il2CppString* elidedText;  // 0x3f0
-    bool m_WasElided;  // 0x3f8
-    uint8_t _pad_0x3f9[0x7];
-    ::pha::game::UnityEngine_UIElements_TextEditingManipulator* editingManipulator;  // 0x400
-    bool m_Multiline;  // 0x408
-    uint8_t _pad_0x409[0x7];
-    ::pha::game::UnityEngine_TouchScreenKeyboard* m_TouchScreenKeyboard;  // 0x410
-    int32_t m_KeyboardType;  // 0x418
-    bool m_HideMobileInput;  // 0x41c
-    bool m_IsReadOnly;  // 0x41d
-    uint8_t _pad_0x41e[0x2];
-    int32_t m_MaxLength;  // 0x420
-    bool _UnityEngine_UIElements_ITextEdition_isDelayed_k__BackingField;  // 0x424
-    uint8_t _pad_0x425[0x3];
-    ::pha::game::System_Func_char__bool_* _UnityEngine_UIElements_ITextEdition_AcceptCharacter_k__BackingField;  // 0x428
-    ::pha::game::System_Action_bool_* _UnityEngine_UIElements_ITextEdition_UpdateScrollOffset_k__BackingField;  // 0x430
-    ::pha::game::System_Action* _UnityEngine_UIElements_ITextEdition_UpdateValueFromText_k__BackingField;  // 0x438
-    ::pha::game::System_Action* _UnityEngine_UIElements_ITextEdition_UpdateTextFromValue_k__BackingField;  // 0x440
-    ::pha::game::System_Action* _UnityEngine_UIElements_ITextEdition_MoveFocusToCompositeRoot_k__BackingField;  // 0x448
-    ::pha::il2cpp::Il2CppString* m_RenderedText;  // 0x450
-    ::pha::il2cpp::Il2CppString* m_OriginalText;  // 0x458
-    uint16_t m_MaskChar;  // 0x460
-    bool m_IsPassword;  // 0x462
-    bool m_AutoCorrection;  // 0x463
-    uint8_t _pad_0x464[0x4];
-    ::pha::game::UnityEngine_UIElements_TextSelectingManipulator* m_SelectingManipulator;  // 0x468
-    bool m_IsSelectable;  // 0x470
-    bool _UnityEngine_UIElements_ITextSelection_doubleClickSelectsWord_k__BackingField;  // 0x471
-    bool _UnityEngine_UIElements_ITextSelection_tripleClickSelectsLine_k__BackingField;  // 0x472
-    bool _UnityEngine_UIElements_ITextSelection_selectAllOnFocus_k__BackingField;  // 0x473
-    bool _UnityEngine_UIElements_ITextSelection_selectAllOnMouseUp_k__BackingField;  // 0x474
-    uint8_t _pad_0x475[0x3];
-    ::pha::unity::Color m_SelectionColor;  // 0x478
-    ::pha::unity::Color m_CursorColor;  // 0x488
-    float m_CursorWidth;  // 0x498
-    uint8_t _tail_0x49c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TextElement : ::pha::game::UnityEngine_UIElements_BindableElement {
+    uint8_t _pad_0x4b8[0x8];
+    Il2CppString* m_Text;  // 0x4c0
+    bool m_EnableRichText;  // 0x4c8
+    bool m_EmojiFallbackSupport;  // 0x4c9
+    bool m_ParseEscapeSequences;  // 0x4ca
+    bool m_DisplayTooltipWhenElided;  // 0x4cb
+    uint8_t _pad_0x4cc[0x4];
+    Il2CppString* elidedText;  // 0x4d0
+    bool m_WasElided;  // 0x4d8
+    uint8_t _pad_0x4d9[0xf];
+    bool isInputField;  // 0x4e8
+    bool m_Multiline;  // 0x4e9
+    uint8_t _pad_0x4ea[0x6];
+    Il2CppObject* m_TouchScreenKeyboard;  // 0x4f0
+    Il2CppObject* onIsReadOnlyChanged;  // 0x4f8
+    Il2CppObject* m_KeyboardType;  // 0x500
+    bool m_HideMobileInput() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x504, sizeof(value)); return value; }
+    bool m_IsReadOnly() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x505, sizeof(value)); return value; }
+    int32_t m_MaxLength;  // 0x508
+    uint8_t _pad_0x50c[0x4];
+    Il2CppString* m_PlaceholderText;  // 0x510
+    uint8_t _pad_0x518[0x40];
+    Il2CppString* m_RenderedText;  // 0x558
+    Il2CppString* m_OriginalText;  // 0x560
+    char16_t m_MaskChar;  // 0x568
+    bool m_IsPassword;  // 0x56a
+    bool m_HidePlaceholderTextOnFocus;  // 0x56b
+    bool m_AutoCorrection;  // 0x56c
+    uint8_t _pad_0x56d[0x3];
+    Il2CppObject* m_SelectingManipulator;  // 0x570
+    bool m_IsSelectable;  // 0x578
+    bool m_DoubleClickSelectsWord;  // 0x579
+    bool m_TripleClickSelectsLine;  // 0x57a
+    bool m_SelectAllOnFocus;  // 0x57b
+    bool m_SelectAllOnMouseUp;  // 0x57c
+    uint8_t _pad_0x57d[0x3];
+    Il2CppObject* m_SelectionColor;  // 0x580
+    uint8_t _pad_0x588[0x8];
+    Il2CppObject* m_CursorColor;  // 0x590
+    uint8_t _pad_0x598[0x8];
+    float m_CursorWidth;  // 0x5a0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TextElement");
+        return klass;
+    }
+    Il2CppString* GetDefaultValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_uitkTextHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uitkTextHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uitkTextHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uitkTextHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleEventBubbleUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGeometryChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGeometryChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDetachFromPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDetachFromPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableRichText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableRichText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableRichText(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableRichText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_emojiFallbackSupport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_emojiFallbackSupport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_emojiFallbackSupport(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_emojiFallbackSupport", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_parseEscapeSequences() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parseEscapeSequences", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_parseEscapeSequences(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parseEscapeSequences", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_displayTooltipWhenElided() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayTooltipWhenElided", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_displayTooltipWhenElided(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_displayTooltipWhenElided", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isElided() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isElided", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isElided(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isElided", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void OnGenerateVisualContent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGenerateVisualContent", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void OnGenerateTextOver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGenerateTextOver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGenerateTextOverNative(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGenerateTextOverNative", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ElideText(Il2CppString* a0, Il2CppString* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ElideText", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3);
+    }
+    void UpdateTooltip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTooltip", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateVisibleText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateVisibleText", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ShouldElide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldElide", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasFocus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* MeasureTextSize(Il2CppString* a0, float a1, ::pha::game::VisualElement_MeasureMode a2, float a3, ::pha::game::VisualElement_MeasureMode a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MeasureTextSize", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* DoMeasure(float a0, ::pha::game::VisualElement_MeasureMode a1, float a2, ::pha::game::VisualElement_MeasureMode a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoMeasure", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppString* get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_value(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_edition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_edition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_editingManipulator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_editingManipulator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_editingManipulator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_editingManipulator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_keyboardType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_keyboardType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_keyboardType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_keyboardType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hideMobileInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hideMobileInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hideMobileInput(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hideMobileInput", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isReadOnly(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isReadOnly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessMenuCommand(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMenuCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Cut(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Copy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Paste(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Paste", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BuildContextualMenu(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildContextualMenu", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::DropdownMenuAction_Status CutActionStatus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CutActionStatus", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DropdownMenuAction_Status>(this, a0);
+    }
+    ::pha::game::DropdownMenuAction_Status CopyActionStatus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyActionStatus", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DropdownMenuAction_Status>(this, a0);
+    }
+    ::pha::game::DropdownMenuAction_Status PasteActionStatus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PasteActionStatus", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DropdownMenuAction_Status>(this, a0);
+    }
+    void EditionHandleEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EditionHandleEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_maxLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_maxLength(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_OnPlaceholderChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OnPlaceholderChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_OnPlaceholderChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OnPlaceholderChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    char16_t get_maskChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maskChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    void set_maskChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maskChar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    char16_t get_effectiveMaskChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_effectiveMaskChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    bool get_isPassword() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPassword", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isPassword(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isPassword", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_needsPlaceholderIfTextIsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_needsPlaceholderIfTextIsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_showPlaceholderText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showPlaceholderText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_autoCorrection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoCorrection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_autoCorrection(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_autoCorrection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_renderedText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderedText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetRenderedText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderedText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_originalText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_originalText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_selection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isSelectable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSelectable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isSelectable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isSelectable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_cursorIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_cursorIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_selectIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_selectIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_doubleClickSelectsWord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_doubleClickSelectsWord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_doubleClickSelectsWord(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_doubleClickSelectsWord", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_tripleClickSelectsLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tripleClickSelectsLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_tripleClickSelectsLine(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_tripleClickSelectsLine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_selectAllOnFocus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectAllOnFocus", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_selectAllOnFocus(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectAllOnFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_selectAllOnMouseUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectAllOnMouseUp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_selectAllOnMouseUp(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectAllOnMouseUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_cursorPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_selectionColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectionColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectionColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectionColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_cursorColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_cursorColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectingManipulator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectingManipulator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void DrawHighlighting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawHighlighting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DrawNativeHighlighting(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawNativeHighlighting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DrawCaret(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawCaret", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetLastCharacterAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastCharacterAt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    uint8_t _tail_0x5a4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TextElement) == 0x4a0, "sizeof(UnityEngine_UIElements_TextElement)");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_Text) == 0x4c0, "UnityEngine_UIElements_TextElement.m_Text");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_EnableRichText) == 0x4c8, "UnityEngine_UIElements_TextElement.m_EnableRichText");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_EmojiFallbackSupport) == 0x4c9, "UnityEngine_UIElements_TextElement.m_EmojiFallbackSupport");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_ParseEscapeSequences) == 0x4ca, "UnityEngine_UIElements_TextElement.m_ParseEscapeSequences");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_DisplayTooltipWhenElided) == 0x4cb, "UnityEngine_UIElements_TextElement.m_DisplayTooltipWhenElided");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, elidedText) == 0x4d0, "UnityEngine_UIElements_TextElement.elidedText");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_WasElided) == 0x4d8, "UnityEngine_UIElements_TextElement.m_WasElided");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, isInputField) == 0x4e8, "UnityEngine_UIElements_TextElement.isInputField");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_Multiline) == 0x4e9, "UnityEngine_UIElements_TextElement.m_Multiline");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_TouchScreenKeyboard) == 0x4f0, "UnityEngine_UIElements_TextElement.m_TouchScreenKeyboard");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, onIsReadOnlyChanged) == 0x4f8, "UnityEngine_UIElements_TextElement.onIsReadOnlyChanged");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_KeyboardType) == 0x500, "UnityEngine_UIElements_TextElement.m_KeyboardType");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_MaxLength) == 0x508, "UnityEngine_UIElements_TextElement.m_MaxLength");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_PlaceholderText) == 0x510, "UnityEngine_UIElements_TextElement.m_PlaceholderText");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_RenderedText) == 0x558, "UnityEngine_UIElements_TextElement.m_RenderedText");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_OriginalText) == 0x560, "UnityEngine_UIElements_TextElement.m_OriginalText");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_MaskChar) == 0x568, "UnityEngine_UIElements_TextElement.m_MaskChar");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_IsPassword) == 0x56a, "UnityEngine_UIElements_TextElement.m_IsPassword");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_HidePlaceholderTextOnFocus) == 0x56b, "UnityEngine_UIElements_TextElement.m_HidePlaceholderTextOnFocus");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_AutoCorrection) == 0x56c, "UnityEngine_UIElements_TextElement.m_AutoCorrection");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_SelectingManipulator) == 0x570, "UnityEngine_UIElements_TextElement.m_SelectingManipulator");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_IsSelectable) == 0x578, "UnityEngine_UIElements_TextElement.m_IsSelectable");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_DoubleClickSelectsWord) == 0x579, "UnityEngine_UIElements_TextElement.m_DoubleClickSelectsWord");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_TripleClickSelectsLine) == 0x57a, "UnityEngine_UIElements_TextElement.m_TripleClickSelectsLine");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_SelectAllOnFocus) == 0x57b, "UnityEngine_UIElements_TextElement.m_SelectAllOnFocus");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_SelectAllOnMouseUp) == 0x57c, "UnityEngine_UIElements_TextElement.m_SelectAllOnMouseUp");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_SelectionColor) == 0x580, "UnityEngine_UIElements_TextElement.m_SelectionColor");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_CursorColor) == 0x590, "UnityEngine_UIElements_TextElement.m_CursorColor");
+static_assert(offsetof(UnityEngine_UIElements_TextElement, m_CursorWidth) == 0x5a0, "UnityEngine_UIElements_TextElement.m_CursorWidth");
 
 }  // namespace pha::game

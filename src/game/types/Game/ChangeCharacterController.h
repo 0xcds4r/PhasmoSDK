@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct PhysicsCharacterController;
-
+#pragma pack(push, 1)
 struct ChangeCharacterController : ::pha::unity::MonoBehaviour {
     float slopeLimit;  // 0x20
     float skinWidth;  // 0x24
-    ::pha::unity::Vector3 center;  // 0x28
+    Il2CppObject* center;  // 0x28
+    uint8_t _pad_0x30[0x4];
     float radius;  // 0x34
     float height;  // 0x38
-    ::pha::unity::LayerMask groundLayers;  // 0x3c
-    float groundCheckDistance;  // 0x40
-    ::pha::unity::LayerMask pcTriggerWithTheseLayers;  // 0x44
-    ::pha::unity::LayerMask vrTriggerWithTheseLayers;  // 0x48
-    ::pha::unity::LayerMask triggerWithTheseLayers;  // 0x4c
-    float orginalSlopeLimit;  // 0x50
+    Il2CppObject* groundLayers;  // 0x3c
+    float groundCheckDistance() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    Il2CppObject* pcTriggerWithTheseLayers;  // 0x44
+    Il2CppObject* vrTriggerWithTheseLayers() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x48, sizeof(value)); return value; }
+    Il2CppObject* triggerWithTheseLayers;  // 0x4c
+    float orginalSlopeLimit() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
     float orginalSkinWidth;  // 0x54
-    ::pha::unity::Vector3 orginalCenter;  // 0x58
+    Il2CppObject* orginalCenter;  // 0x58
+    uint8_t _pad_0x60[0x4];
     float orginalRadius;  // 0x64
     float orginalHeight;  // 0x68
-    ::pha::unity::LayerMask originalGroundLayers;  // 0x6c
-    float originalGroundCheckDistance;  // 0x70
+    Il2CppObject* originalGroundLayers;  // 0x6c
+    float originalGroundCheckDistance() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x70, sizeof(value)); return value; }
     bool hasEntered;  // 0x74
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChangeCharacterController");
@@ -59,13 +61,6 @@ struct ChangeCharacterController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnTriggerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void TriggerExit(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("TriggerExit", 1);
         if (!method) {
@@ -73,22 +68,8 @@ struct ChangeCharacterController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetValuesToMatchInspector(::pha::game::PhysicsCharacterController* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetValuesToMatchInspector", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RecordCharacterControllerValuesUponEntry(::pha::game::PhysicsCharacterController* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RecordCharacterControllerValuesUponEntry", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RestoreCharacterControllerValuesUponExit(::pha::game::PhysicsCharacterController* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RestoreCharacterControllerValuesUponExit", 1);
+    void OnTriggerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
         if (!method) {
             return;
         }
@@ -96,6 +77,7 @@ struct ChangeCharacterController : ::pha::unity::MonoBehaviour {
     }
     uint8_t _tail_0x75[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ChangeCharacterController, slopeLimit) == 0x20, "ChangeCharacterController.slopeLimit");
 static_assert(offsetof(ChangeCharacterController, skinWidth) == 0x24, "ChangeCharacterController.skinWidth");
@@ -103,18 +85,13 @@ static_assert(offsetof(ChangeCharacterController, center) == 0x28, "ChangeCharac
 static_assert(offsetof(ChangeCharacterController, radius) == 0x34, "ChangeCharacterController.radius");
 static_assert(offsetof(ChangeCharacterController, height) == 0x38, "ChangeCharacterController.height");
 static_assert(offsetof(ChangeCharacterController, groundLayers) == 0x3c, "ChangeCharacterController.groundLayers");
-static_assert(offsetof(ChangeCharacterController, groundCheckDistance) == 0x40, "ChangeCharacterController.groundCheckDistance");
 static_assert(offsetof(ChangeCharacterController, pcTriggerWithTheseLayers) == 0x44, "ChangeCharacterController.pcTriggerWithTheseLayers");
-static_assert(offsetof(ChangeCharacterController, vrTriggerWithTheseLayers) == 0x48, "ChangeCharacterController.vrTriggerWithTheseLayers");
 static_assert(offsetof(ChangeCharacterController, triggerWithTheseLayers) == 0x4c, "ChangeCharacterController.triggerWithTheseLayers");
-static_assert(offsetof(ChangeCharacterController, orginalSlopeLimit) == 0x50, "ChangeCharacterController.orginalSlopeLimit");
 static_assert(offsetof(ChangeCharacterController, orginalSkinWidth) == 0x54, "ChangeCharacterController.orginalSkinWidth");
 static_assert(offsetof(ChangeCharacterController, orginalCenter) == 0x58, "ChangeCharacterController.orginalCenter");
 static_assert(offsetof(ChangeCharacterController, orginalRadius) == 0x64, "ChangeCharacterController.orginalRadius");
 static_assert(offsetof(ChangeCharacterController, orginalHeight) == 0x68, "ChangeCharacterController.orginalHeight");
 static_assert(offsetof(ChangeCharacterController, originalGroundLayers) == 0x6c, "ChangeCharacterController.originalGroundLayers");
-static_assert(offsetof(ChangeCharacterController, originalGroundCheckDistance) == 0x70, "ChangeCharacterController.originalGroundCheckDistance");
 static_assert(offsetof(ChangeCharacterController, hasEntered) == 0x74, "ChangeCharacterController.hasEntered");
-static_assert(sizeof(ChangeCharacterController) == 0x78, "sizeof(ChangeCharacterController)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Viveport_Internal_IAPCurrency_t : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_pName;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_pSymbol;  // 0x18
+#pragma pack(push, 1)
+struct Viveport_Internal_IAPCurrency_t {
+    Il2CppString* m_pName;  // 0x0
+    Il2CppString* m_pSymbol;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Viveport.Internal.IAPCurrency_t");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Viveport_Internal_IAPCurrency_t) == 0x20, "sizeof(Viveport_Internal_IAPCurrency_t)");
+static_assert(offsetof(Viveport_Internal_IAPCurrency_t, m_pName) == 0x0, "Viveport_Internal_IAPCurrency_t.m_pName");
+static_assert(offsetof(Viveport_Internal_IAPCurrency_t, m_pSymbol) == 0x8, "Viveport_Internal_IAPCurrency_t.m_pSymbol");
 
 }  // namespace pha::game

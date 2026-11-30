@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/AllocatorManager/AllocatorHandle.h"
+#include "game/types/AllocatorManager/AllocatorHandle.h"
 
 namespace pha::game {
 
@@ -29,12 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Collections_LowLevel_Unsafe_UnsafeDisposeJob : ::pha::il2cpp::Il2CppObject {
-    void* Ptr;  // 0x10
-    ::pha::game::Unity_Collections_AllocatorManager_AllocatorHandle Allocator;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct Unity_Collections_LowLevel_Unsafe_UnsafeDisposeJob {
+    uint8_t _pad_0x0[0x8];
+    ::pha::game::AllocatorManager_AllocatorHandle Allocator;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.LowLevel.Unsafe.UnsafeDisposeJob");
+        return klass;
+    }
+    void Execute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_LowLevel_Unsafe_UnsafeDisposeJob) == 0x20, "sizeof(Unity_Collections_LowLevel_Unsafe_UnsafeDisposeJob)");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeDisposeJob, Allocator) == 0x8, "Unity_Collections_LowLevel_Unsafe_UnsafeDisposeJob.Allocator");
 
 }  // namespace pha::game

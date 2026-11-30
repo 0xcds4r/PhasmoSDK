@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ComponentModel_Win32Exception : ::pha::game::System_Runtime_InteropServices_ExternalException {
+#pragma pack(push, 1)
+struct System_ComponentModel_Win32Exception : ::pha::game::System_Runtime_InteropServices_ExternalException {
     int32_t nativeErrorCode;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.Win32Exception");
+        return klass;
+    }
+    int32_t get_NativeErrorCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NativeErrorCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppString* GetErrorMessage(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetErrorMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
     uint8_t _tail_0x94[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_Win32Exception) == 0x98, "sizeof(System_ComponentModel_Win32Exception)");
+static_assert(offsetof(System_ComponentModel_Win32Exception, nativeErrorCode) == 0x90, "System_ComponentModel_Win32Exception.nativeErrorCode");
 
 }  // namespace pha::game

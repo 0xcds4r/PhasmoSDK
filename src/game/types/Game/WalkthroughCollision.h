@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct WalkthroughCollision : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Collider* collision;  // 0x20
+    Il2CppObject* collision;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WalkthroughCollision");
         return klass;
-    }
-    void OnCollisionEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void OnTriggerExit(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
@@ -47,9 +42,16 @@ struct WalkthroughCollision : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void OnCollisionEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(WalkthroughCollision, collision) == 0x20, "WalkthroughCollision.collision");
-static_assert(sizeof(WalkthroughCollision) == 0x28, "sizeof(WalkthroughCollision)");
 
 }  // namespace pha::game

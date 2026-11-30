@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlDeclaration;
-
-struct alignas(8) Newtonsoft_Json_Converters_XmlDeclarationWrapper : ::pha::game::Newtonsoft_Json_Converters_XmlNodeWrapper {
-    ::pha::game::System_Xml_XmlDeclaration* _declaration;  // 0x28
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_XmlDeclarationWrapper : ::pha::game::Newtonsoft_Json_Converters_XmlNodeWrapper {
+    Il2CppObject* _declaration;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.XmlDeclarationWrapper");
+        return klass;
+    }
+    Il2CppString* get_Version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Encoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Encoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Standalone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Standalone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Converters_XmlDeclarationWrapper) == 0x30, "sizeof(Newtonsoft_Json_Converters_XmlDeclarationWrapper)");
+static_assert(offsetof(Newtonsoft_Json_Converters_XmlDeclarationWrapper, _declaration) == 0x28, "Newtonsoft_Json_Converters_XmlDeclarationWrapper._declaration");
 
 }  // namespace pha::game

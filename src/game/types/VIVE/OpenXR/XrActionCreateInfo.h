@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_XrPath;
-
-struct alignas(8) VIVE_OpenXR_XrActionCreateInfo : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t next;  // 0x18
-    Il2CppArray<char16_t>* actionName;  // 0x20
-    uint64_t actionType;  // 0x28
-    uint32_t countSubactionPaths;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    Il2CppArray<::pha::game::VIVE_OpenXR_XrPath*>* subactionPaths;  // 0x38
-    Il2CppArray<char16_t>* localizedActionName;  // 0x40
+#pragma pack(push, 1)
+struct VIVE_OpenXR_XrActionCreateInfo {
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* next;  // 0x8
+    char16_t actionName;  // 0x10
+    uint8_t _pad_0x12[0x6];
+    Il2CppObject* actionType;  // 0x18
+    uint32_t countSubactionPaths;  // 0x20
+    uint8_t _pad_0x24[0x4];
+    Il2CppObject* subactionPaths;  // 0x28
+    char16_t localizedActionName;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XrActionCreateInfo");
+        return klass;
+    }
+    uint8_t _tail_0x32[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XrActionCreateInfo) == 0x48, "sizeof(VIVE_OpenXR_XrActionCreateInfo)");
+static_assert(offsetof(VIVE_OpenXR_XrActionCreateInfo, type) == 0x0, "VIVE_OpenXR_XrActionCreateInfo.type");
+static_assert(offsetof(VIVE_OpenXR_XrActionCreateInfo, next) == 0x8, "VIVE_OpenXR_XrActionCreateInfo.next");
+static_assert(offsetof(VIVE_OpenXR_XrActionCreateInfo, actionName) == 0x10, "VIVE_OpenXR_XrActionCreateInfo.actionName");
+static_assert(offsetof(VIVE_OpenXR_XrActionCreateInfo, actionType) == 0x18, "VIVE_OpenXR_XrActionCreateInfo.actionType");
+static_assert(offsetof(VIVE_OpenXR_XrActionCreateInfo, countSubactionPaths) == 0x20, "VIVE_OpenXR_XrActionCreateInfo.countSubactionPaths");
+static_assert(offsetof(VIVE_OpenXR_XrActionCreateInfo, subactionPaths) == 0x28, "VIVE_OpenXR_XrActionCreateInfo.subactionPaths");
+static_assert(offsetof(VIVE_OpenXR_XrActionCreateInfo, localizedActionName) == 0x30, "VIVE_OpenXR_XrActionCreateInfo.localizedActionName");
 
 }  // namespace pha::game

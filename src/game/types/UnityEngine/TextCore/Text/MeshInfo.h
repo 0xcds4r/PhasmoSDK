@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) UnityEngine_TextCore_Text_MeshInfo : ::pha::il2cpp::Il2CppObject {
-    int32_t vertexCount;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppArray<::pha::unity::Vector3*>* vertices;  // 0x18
-    Il2CppArray<::pha::unity::Vector3*>* normals;  // 0x20
-    Il2CppArray<::pha::unity::Vector4*>* tangents;  // 0x28
-    Il2CppArray<::pha::unity::Vector4*>* uvs0;  // 0x30
-    Il2CppArray<::pha::unity::Vector2*>* uvs2;  // 0x38
-    Il2CppArray<::pha::unity::Color32*>* colors32;  // 0x40
-    Il2CppArray<int32_t>* triangles;  // 0x48
-    ::pha::game::UnityEngine_Material* material;  // 0x50
-    int32_t glyphRenderMode;  // 0x58
-    uint8_t _tail_0x5c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_MeshInfo {
+    int32_t vertexCount;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    Il2CppObject* vertexData;  // 0x8
+    Il2CppObject* material;  // 0x10
+    int32_t vertexBufferSize;  // 0x18
+    bool applySDF;  // 0x1c
+    uint8_t _pad_0x1d[0x3];
+    Il2CppObject* glyphRenderMode;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.MeshInfo");
+        return klass;
+    }
+    void ResizeMeshInfo(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResizeMeshInfo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Clear(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearUnusedVertices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearUnusedVertices", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_MeshInfo) == 0x60, "sizeof(UnityEngine_TextCore_Text_MeshInfo)");
+static_assert(offsetof(UnityEngine_TextCore_Text_MeshInfo, vertexCount) == 0x0, "UnityEngine_TextCore_Text_MeshInfo.vertexCount");
+static_assert(offsetof(UnityEngine_TextCore_Text_MeshInfo, vertexData) == 0x8, "UnityEngine_TextCore_Text_MeshInfo.vertexData");
+static_assert(offsetof(UnityEngine_TextCore_Text_MeshInfo, material) == 0x10, "UnityEngine_TextCore_Text_MeshInfo.material");
+static_assert(offsetof(UnityEngine_TextCore_Text_MeshInfo, vertexBufferSize) == 0x18, "UnityEngine_TextCore_Text_MeshInfo.vertexBufferSize");
+static_assert(offsetof(UnityEngine_TextCore_Text_MeshInfo, applySDF) == 0x1c, "UnityEngine_TextCore_Text_MeshInfo.applySDF");
+static_assert(offsetof(UnityEngine_TextCore_Text_MeshInfo, glyphRenderMode) == 0x20, "UnityEngine_TextCore_Text_MeshInfo.glyphRenderMode");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,135 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_ScrollView;
-
-struct alignas(8) UnityEngine_UIElements_CollectionVirtualizationController : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_ScrollView* m_ScrollView;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_CollectionVirtualizationController : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ScrollView;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.CollectionVirtualizationController");
+        return klass;
+    }
+    int32_t get_firstVisibleIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstVisibleIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_firstVisibleIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_firstVisibleIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_visibleItemCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visibleItemCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Refresh(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Refresh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ScrollToItem(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScrollToItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Resize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Resize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnScroll(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnScroll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetIndexFromPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexFromPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    float GetExpectedItemHeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExpectedItemHeight", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetExpectedContentHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExpectedContentHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void OnFocusIn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocusIn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFocusOut(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocusOut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateBackground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBackground", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_activeItems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeItems", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void StartDragItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartDragItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EndDrag(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnbindAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnbindAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_CollectionVirtualizationController) == 0x18, "sizeof(UnityEngine_UIElements_CollectionVirtualizationController)");
+static_assert(offsetof(UnityEngine_UIElements_CollectionVirtualizationController, m_ScrollView) == 0x10, "UnityEngine_UIElements_CollectionVirtualizationController.m_ScrollView");
 
 }  // namespace pha::game

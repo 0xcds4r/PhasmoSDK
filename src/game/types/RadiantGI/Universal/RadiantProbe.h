@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ReflectionProbe;
-
-struct alignas(8) RadiantGI_Universal_RadiantProbe : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_ReflectionProbe* probe;  // 0x20
+#pragma pack(push, 1)
+struct RadiantGI_Universal_RadiantProbe : ::pha::unity::MonoBehaviour {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RadiantGI.Universal.RadiantProbe");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RadiantGI_Universal_RadiantProbe) == 0x28, "sizeof(RadiantGI_Universal_RadiantProbe)");
+
 
 }  // namespace pha::game

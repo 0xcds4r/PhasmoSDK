@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,61 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Inputs_TrackingStatus : ::pha::il2cpp::Il2CppObject {
-    bool _isConnected_k__BackingField;  // 0x10
-    bool _isTracked_k__BackingField;  // 0x11
-    uint8_t _pad_0x12[0x2];
-    uint32_t _trackingState_k__BackingField;  // 0x14
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Inputs_TrackingStatus {
+    bool _isConnected_k__BackingField;  // 0x0
+    bool _isTracked_k__BackingField;  // 0x1
+    uint8_t _pad_0x2[0x6];
+    Il2CppObject* _trackingState_k__BackingField;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.TrackingStatus");
+        return klass;
+    }
+    bool get_isConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isConnected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isConnected(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isConnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isTracked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTracked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isTracked(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTracked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackingState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackingState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackingState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackingState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_TrackingStatus) == 0x18, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_TrackingStatus)");
+
 
 }  // namespace pha::game

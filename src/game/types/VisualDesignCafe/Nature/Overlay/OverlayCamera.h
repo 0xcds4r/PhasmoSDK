@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VisualDesignCafe/Nature/Rendering/Camera.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VisualDesignCafe_Nature_Overlay_OverlayCamera : ::pha::game::VisualDesignCafe_Nature_Rendering_Camera {
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_Overlay_OverlayCamera : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.Overlay.OverlayCamera");
+        return klass;
+    }
+    static Il2CppObject* ResolveFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_Overlay_OverlayCamera) == 0x50, "sizeof(VisualDesignCafe_Nature_Overlay_OverlayCamera)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,203 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_VFXEventAttribute;
-
-struct alignas(8) UnityEngine_VFX_VFXSpawnerState : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VFXSpawnerState : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
     bool m_Owner;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::UnityEngine_VFX_VFXEventAttribute* m_WrapEventAttribute;  // 0x20
+    Il2CppObject* m_WrapEventAttribute;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VFXSpawnerState");
+        return klass;
+    }
+    static Il2CppObject* CreateSpawnerStateWrapper() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSpawnerStateWrapper", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void PrepareWrapper() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareWrapper", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetWrapValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWrapValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Internal_Destroy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_Destroy", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool get_playing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playing(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_loopState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loopState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_loopState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_loopState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_spawnCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spawnCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_spawnCount(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spawnCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_deltaTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_totalTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_totalTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_totalTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Internal_GetVFXEventAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetVFXEventAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_vfxEventAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_vfxEventAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_loopState_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loopState_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_loopState_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_loopState_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_spawnCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spawnCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_spawnCount_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spawnCount_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_deltaTime_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deltaTime_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static float get_totalTime_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_totalTime_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_totalTime_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_totalTime_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* Internal_GetVFXEventAttribute_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetVFXEventAttribute_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VFXSpawnerState) == 0x28, "sizeof(UnityEngine_VFX_VFXSpawnerState)");
+static_assert(offsetof(UnityEngine_VFX_VFXSpawnerState, m_Ptr) == 0x10, "UnityEngine_VFX_VFXSpawnerState.m_Ptr");
+static_assert(offsetof(UnityEngine_VFX_VFXSpawnerState, m_Owner) == 0x18, "UnityEngine_VFX_VFXSpawnerState.m_Owner");
+static_assert(offsetof(UnityEngine_VFX_VFXSpawnerState, m_WrapEventAttribute) == 0x20, "UnityEngine_VFX_VFXSpawnerState.m_WrapEventAttribute");
 
 }  // namespace pha::game

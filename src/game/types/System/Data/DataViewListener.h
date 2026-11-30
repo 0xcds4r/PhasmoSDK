@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,107 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataTable;
-struct System_Data_Index;
-struct System_WeakReference;
-
-struct alignas(8) System_Data_DataViewListener : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_WeakReference* _dvWeak;  // 0x10
-    ::pha::game::System_Data_DataTable* _table;  // 0x18
-    ::pha::game::System_Data_Index* _index;  // 0x20
+#pragma pack(push, 1)
+struct System_Data_DataViewListener : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _dvWeak;  // 0x10
+    Il2CppObject* _table;  // 0x18
+    Il2CppObject* _index;  // 0x20
     int32_t _objectID;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataViewListener");
+        return klass;
+    }
+    void ChildRelationCollectionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChildRelationCollectionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ParentRelationCollectionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParentRelationCollectionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ColumnCollectionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnCollectionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void MaintainDataView(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaintainDataView", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void IndexListChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexListChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterMetaDataEvents(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterMetaDataEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterMetaDataEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterMetaDataEvents", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterMetaDataEvents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterMetaDataEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterListChangedEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterListChangedEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterListChangedEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterListChangedEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CleanUp(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CleanUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataViewListener) == 0x30, "sizeof(System_Data_DataViewListener)");
+static_assert(offsetof(System_Data_DataViewListener, _dvWeak) == 0x10, "System_Data_DataViewListener._dvWeak");
+static_assert(offsetof(System_Data_DataViewListener, _table) == 0x18, "System_Data_DataViewListener._table");
+static_assert(offsetof(System_Data_DataViewListener, _index) == 0x20, "System_Data_DataViewListener._index");
+static_assert(offsetof(System_Data_DataViewListener, _objectID) == 0x28, "System_Data_DataViewListener._objectID");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,75 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_Interpreter_TryCatchFinallyHandler;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_EnterTryCatchFinallyInstruction : ::pha::game::System_Linq_Expressions_Interpreter_IndexedBranchInstruction {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_EnterTryCatchFinallyInstruction : ::pha::game::System_Linq_Expressions_Interpreter_IndexedBranchInstruction {
     bool _hasFinally;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_Linq_Expressions_Interpreter_TryCatchFinallyHandler* _tryHandler;  // 0x20
+    Il2CppObject* _tryHandler;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.EnterTryCatchFinallyInstruction");
+        return klass;
+    }
+    void SetTryHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTryHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Handler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_ProducedContinuations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProducedContinuations", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* CreateTryFinally(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTryFinally", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateTryCatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTryCatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    int32_t Run(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppString* get_InstructionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InstructionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_EnterTryCatchFinallyInstruction) == 0x28, "sizeof(System_Linq_Expressions_Interpreter_EnterTryCatchFinallyInstruction)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_EnterTryCatchFinallyInstruction, _hasFinally) == 0x18, "System_Linq_Expressions_Interpreter_EnterTryCatchFinallyInstruction._hasFinally");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_EnterTryCatchFinallyInstruction, _tryHandler) == 0x20, "System_Linq_Expressions_Interpreter_EnterTryCatchFinallyInstruction._tryHandler");
 
 }  // namespace pha::game

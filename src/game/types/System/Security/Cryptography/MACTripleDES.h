@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_CryptoStream;
-struct System_Security_Cryptography_ICryptoTransform;
-struct System_Security_Cryptography_TailStream;
-struct System_Security_Cryptography_TripleDES;
-
-struct alignas(8) System_Security_Cryptography_MACTripleDES : ::pha::game::System_Security_Cryptography_KeyedHashAlgorithm {
-    ::pha::game::System_Security_Cryptography_ICryptoTransform* m_encryptor;  // 0x30
-    ::pha::game::System_Security_Cryptography_CryptoStream* __cs;  // 0x38
-    ::pha::game::System_Security_Cryptography_TailStream* _ts;  // 0x40
+#pragma pack(push, 1)
+struct System_Security_Cryptography_MACTripleDES : ::pha::game::System_Security_Cryptography_KeyedHashAlgorithm {
+    Il2CppObject* m_encryptor;  // 0x30
+    Il2CppObject* _cs;  // 0x38
+    Il2CppObject* _ts;  // 0x40
     int32_t m_bytesPerBlock;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_Security_Cryptography_TripleDES* des;  // 0x50
+    Il2CppObject* des;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.MACTripleDES");
+        return klass;
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Padding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Padding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Padding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Padding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HashCore(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashCore", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t HashFinal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashFinal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_MACTripleDES) == 0x58, "sizeof(System_Security_Cryptography_MACTripleDES)");
+static_assert(offsetof(System_Security_Cryptography_MACTripleDES, m_encryptor) == 0x30, "System_Security_Cryptography_MACTripleDES.m_encryptor");
+static_assert(offsetof(System_Security_Cryptography_MACTripleDES, _cs) == 0x38, "System_Security_Cryptography_MACTripleDES._cs");
+static_assert(offsetof(System_Security_Cryptography_MACTripleDES, _ts) == 0x40, "System_Security_Cryptography_MACTripleDES._ts");
+static_assert(offsetof(System_Security_Cryptography_MACTripleDES, m_bytesPerBlock) == 0x48, "System_Security_Cryptography_MACTripleDES.m_bytesPerBlock");
+static_assert(offsetof(System_Security_Cryptography_MACTripleDES, des) == 0x50, "System_Security_Cryptography_MACTripleDES.des");
 
 }  // namespace pha::game

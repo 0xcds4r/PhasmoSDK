@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Interactions_PressInteraction : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Interactions_PressInteraction : ::pha::il2cpp::Il2CppObject {
     float pressPoint;  // 0x10
-    int32_t behavior;  // 0x14
-    bool m_WaitingForRelease;  // 0x18
-    uint8_t _tail_0x19[0x7];
+    Il2CppObject* behavior;  // 0x14
+    bool m_WaitingForRelease() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Interactions.PressInteraction");
+        return klass;
+    }
+    float get_pressPointOrDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressPointOrDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_releasePointOrDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_releasePointOrDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Process(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Interactions_PressInteraction) == 0x20, "sizeof(UnityEngine_InputSystem_Interactions_PressInteraction)");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_PressInteraction, pressPoint) == 0x10, "UnityEngine_InputSystem_Interactions_PressInteraction.pressPoint");
+static_assert(offsetof(UnityEngine_InputSystem_Interactions_PressInteraction, behavior) == 0x14, "UnityEngine_InputSystem_Interactions_PressInteraction.behavior");
 
 }  // namespace pha::game

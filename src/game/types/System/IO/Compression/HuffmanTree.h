@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_HuffmanTree : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IO_Compression_HuffmanTree : ::pha::il2cpp::Il2CppObject {
     int32_t _tableBits;  // 0x10
     uint8_t _pad_0x14[0x4];
-    Il2CppArray<int16_t>* _table;  // 0x18
-    Il2CppArray<int16_t>* _left;  // 0x20
-    Il2CppArray<int16_t>* _right;  // 0x28
-    Il2CppArray<uint8_t>* _codeLengthArray;  // 0x30
+    int16_t _table;  // 0x18
+    uint8_t _pad_0x1a[0x6];
+    int16_t _left;  // 0x20
+    uint8_t _pad_0x22[0x6];
+    int16_t _right;  // 0x28
+    uint8_t _pad_0x2a[0x6];
+    uint8_t _codeLengthArray;  // 0x30
+    uint8_t _pad_0x31[0x7];
     int32_t _tableMask;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.HuffmanTree");
+        return klass;
+    }
+    static Il2CppObject* get_StaticLiteralLengthTree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StaticLiteralLengthTree", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_StaticDistanceTree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StaticDistanceTree", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static uint8_t GetStaticLiteralTreeLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStaticLiteralTreeLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>();
+    }
+    static uint8_t GetStaticDistanceTreeLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStaticDistanceTreeLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>();
+    }
+    uint32_t CalculateHuffmanCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateHuffmanCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void CreateTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetNextSymbol(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextSymbol", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
     uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_HuffmanTree) == 0x40, "sizeof(System_IO_Compression_HuffmanTree)");
+static_assert(offsetof(System_IO_Compression_HuffmanTree, _tableBits) == 0x10, "System_IO_Compression_HuffmanTree._tableBits");
+static_assert(offsetof(System_IO_Compression_HuffmanTree, _table) == 0x18, "System_IO_Compression_HuffmanTree._table");
+static_assert(offsetof(System_IO_Compression_HuffmanTree, _left) == 0x20, "System_IO_Compression_HuffmanTree._left");
+static_assert(offsetof(System_IO_Compression_HuffmanTree, _right) == 0x28, "System_IO_Compression_HuffmanTree._right");
+static_assert(offsetof(System_IO_Compression_HuffmanTree, _codeLengthArray) == 0x30, "System_IO_Compression_HuffmanTree._codeLengthArray");
+static_assert(offsetof(System_IO_Compression_HuffmanTree, _tableMask) == 0x38, "System_IO_Compression_HuffmanTree._tableMask");
 
 }  // namespace pha::game

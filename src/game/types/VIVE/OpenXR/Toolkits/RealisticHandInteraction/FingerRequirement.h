@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerRequirement {
-    int32_t thumb;  // 0x0
-    int32_t index;  // 0x4
-    int32_t middle;  // 0x8
-    int32_t ring;  // 0xc
-    int32_t pinky;  // 0x10
+    Il2CppObject* thumb;  // 0x0
+    Il2CppObject* index() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* middle;  // 0x8
+    Il2CppObject* ring() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    Il2CppObject* pinky;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.FingerRequirement");
+        return klass;
+    }
+    Il2CppObject* get_Identity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Identity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Update(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Update(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Item(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Required() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Required", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Optional() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Optional", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerRequirement) == 0x14, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerRequirement)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerRequirement, thumb) == 0x0, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerRequirement.thumb");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerRequirement, middle) == 0x8, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerRequirement.middle");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerRequirement, pinky) == 0x10, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerRequirement.pinky");
 
 }  // namespace pha::game

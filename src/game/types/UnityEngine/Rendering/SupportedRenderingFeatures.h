@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,40 +28,240 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_SupportedRenderingFeatures : ::pha::il2cpp::Il2CppObject {
-    int32_t _reflectionProbeModes_k__BackingField;  // 0x10
-    int32_t _defaultMixedLightingModes_k__BackingField;  // 0x14
-    int32_t _mixedLightingModes_k__BackingField;  // 0x18
-    int32_t _lightmapBakeTypes_k__BackingField;  // 0x1c
-    int32_t _lightmapsModes_k__BackingField;  // 0x20
-    bool _enlightenLightmapper_k__BackingField;  // 0x24
-    bool _enlighten_k__BackingField;  // 0x25
-    bool _lightProbeProxyVolumes_k__BackingField;  // 0x26
-    bool _motionVectors_k__BackingField;  // 0x27
-    bool _receiveShadows_k__BackingField;  // 0x28
-    bool _reflectionProbes_k__BackingField;  // 0x29
-    bool _reflectionProbesBlendDistance_k__BackingField;  // 0x2a
-    bool _rendererPriority_k__BackingField;  // 0x2b
-    bool _rendersUIOverlay_k__BackingField;  // 0x2c
-    bool _overridesEnvironmentLighting_k__BackingField;  // 0x2d
-    bool _overridesFog_k__BackingField;  // 0x2e
-    bool _overridesRealtimeReflectionProbes_k__BackingField;  // 0x2f
-    bool _overridesOtherLightingSettings_k__BackingField;  // 0x30
-    bool _editableMaterialRenderQueue_k__BackingField;  // 0x31
-    bool _overridesLODBias_k__BackingField;  // 0x32
-    bool _overridesMaximumLODLevel_k__BackingField;  // 0x33
-    bool _overridesEnableLODCrossFade_k__BackingField;  // 0x34
-    bool _rendererProbes_k__BackingField;  // 0x35
-    bool _particleSystemInstancing_k__BackingField;  // 0x36
-    bool _autoAmbientProbeBaking_k__BackingField;  // 0x37
-    bool _autoDefaultReflectionProbeBaking_k__BackingField;  // 0x38
-    bool _overridesShadowmask_k__BackingField;  // 0x39
-    bool _overridesLightProbeSystem_k__BackingField;  // 0x3a
-    bool _supportsHDR_k__BackingField;  // 0x3b
-    uint8_t _pad_0x3c[0x4];
-    ::pha::il2cpp::Il2CppString* _overridesLightProbeSystemWarningMessage_k__BackingField;  // 0x40
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_SupportedRenderingFeatures : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::SupportedRenderingFeatures_ReflectionProbeModes _reflectionProbeModes_k__BackingField;  // 0x10
+    uint8_t _pad_0x14[0x4];
+    ::pha::game::SupportedRenderingFeatures_LightmapMixedBakeModes _defaultMixedLightingModes_k__BackingField;  // 0x18
+    uint8_t _pad_0x1c[0x4];
+    ::pha::game::SupportedRenderingFeatures_LightmapMixedBakeModes _mixedLightingModes_k__BackingField;  // 0x20
+    uint8_t _pad_0x24[0x4];
+    Il2CppObject* _lightmapBakeTypes_k__BackingField;  // 0x28
+    Il2CppObject* _lightmapsModes_k__BackingField;  // 0x30
+    bool _enlightenLightmapper_k__BackingField;  // 0x38
+    bool _enlighten_k__BackingField;  // 0x39
+    bool _skyOcclusion_k__BackingField;  // 0x3a
+    bool _lightProbeProxyVolumes_k__BackingField;  // 0x3b
+    bool _motionVectors_k__BackingField;  // 0x3c
+    bool _receiveShadows_k__BackingField;  // 0x3d
+    bool _reflectionProbes_k__BackingField;  // 0x3e
+    bool _reflectionProbesBlendDistance_k__BackingField;  // 0x3f
+    bool _rendererPriority_k__BackingField;  // 0x40
+    bool _rendersUIOverlay_k__BackingField;  // 0x41
+    bool _overridesEnvironmentLighting_k__BackingField;  // 0x42
+    bool _overridesFog_k__BackingField;  // 0x43
+    bool _overridesRealtimeReflectionProbes_k__BackingField;  // 0x44
+    bool _overridesOtherLightingSettings_k__BackingField;  // 0x45
+    bool _editableMaterialRenderQueue_k__BackingField;  // 0x46
+    bool _overridesLODBias_k__BackingField;  // 0x47
+    bool _overridesMaximumLODLevel_k__BackingField;  // 0x48
+    bool _overridesEnableLODCrossFade_k__BackingField;  // 0x49
+    bool _rendererProbes_k__BackingField;  // 0x4a
+    bool _particleSystemInstancing_k__BackingField;  // 0x4b
+    bool _ambientProbeBaking_k__BackingField;  // 0x4c
+    bool _defaultReflectionProbeBaking_k__BackingField;  // 0x4d
+    bool _overridesShadowmask_k__BackingField;  // 0x4e
+    bool _overridesLightProbeSystem_k__BackingField;  // 0x4f
+    bool _supportsHDR_k__BackingField;  // 0x50
+    bool _supportsClouds_k__BackingField;  // 0x51
+    uint8_t _pad_0x52[0x6];
+    Il2CppString* _overridesLightProbeSystemWarningMessage_k__BackingField;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.SupportedRenderingFeatures");
+        return klass;
+    }
+    static Il2CppObject* get_active() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_active", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_active(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_active", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    ::pha::game::SupportedRenderingFeatures_LightmapMixedBakeModes get_defaultMixedLightingModes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultMixedLightingModes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::SupportedRenderingFeatures_LightmapMixedBakeModes>(this);
+    }
+    ::pha::game::SupportedRenderingFeatures_LightmapMixedBakeModes get_mixedLightingModes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mixedLightingModes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::SupportedRenderingFeatures_LightmapMixedBakeModes>(this);
+    }
+    Il2CppObject* get_lightmapBakeTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightmapBakeTypes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lightmapsModes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lightmapsModes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_enlighten() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enlighten", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_skyOcclusion(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_skyOcclusion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_rendersUIOverlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rendersUIOverlay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_rendersUIOverlay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rendersUIOverlay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ambientProbeBaking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ambientProbeBaking", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_defaultReflectionProbeBaking() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultReflectionProbeBaking", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_overridesLightProbeSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overridesLightProbeSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_overridesLightProbeSystem(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_overridesLightProbeSystem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_supportsHDR(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_supportsHDR", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void FallbackMixedLightingModeByRef(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FallbackMixedLightingModeByRef", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool IsMixedLightingModeSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMixedLightingModeSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void IsMixedLightingModeSupportedByRef(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMixedLightingModeSupportedByRef", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool IsLightmapBakeTypeSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLightmapBakeTypeSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void IsLightmapBakeTypeSupportedByRef(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLightmapBakeTypeSupportedByRef", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void IsLightmapsModeSupportedByRef(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLightmapsModeSupportedByRef", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void IsLightmapperSupportedByRef(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLightmapperSupportedByRef", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void IsUIOverlayRenderedBySRP(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUIOverlayRenderedBySRP", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void IsAmbientProbeBakingSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAmbientProbeBakingSupported", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void IsDefaultReflectionProbeBakingSupported(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDefaultReflectionProbeBakingSupported", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void OverridesLightProbeSystem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverridesLightProbeSystem", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void FallbackLightmapperByRef(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FallbackLightmapperByRef", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_SupportedRenderingFeatures) == 0x48, "sizeof(UnityEngine_Rendering_SupportedRenderingFeatures)");
+
 
 }  // namespace pha::game

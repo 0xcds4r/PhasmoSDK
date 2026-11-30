@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,29 +28,174 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__ServicePointScheduler_ConnectionGroup_;
-struct System_Collections_Generic_LinkedList_ValueTuple_ServicePointScheduler_ConnectionGroup__WebConnection__Task__;
-struct System_Collections_Generic_LinkedList_ValueTuple_ServicePointScheduler_ConnectionGroup__WebOperation__;
-struct System_Net_ServicePoint;
-struct System_Net_ServicePointScheduler_AsyncManualResetEvent;
-struct System_Net_ServicePointScheduler_ConnectionGroup;
+struct ServicePointScheduler_AsyncManualResetEvent;
+struct ServicePointScheduler_ConnectionGroup;
 
-struct alignas(8) System_Net_ServicePointScheduler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_ServicePoint* _ServicePoint_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_ServicePointScheduler : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
     int32_t running;  // 0x18
     int32_t maxIdleTime;  // 0x1c
-    ::pha::game::System_Net_ServicePointScheduler_AsyncManualResetEvent* schedulerEvent;  // 0x20
-    ::pha::game::System_Net_ServicePointScheduler_ConnectionGroup* defaultGroup;  // 0x28
-    ::pha::game::System_Collections_Generic_Dictionary_string__ServicePointScheduler_ConnectionGroup_* groups;  // 0x30
-    ::pha::game::System_Collections_Generic_LinkedList_ValueTuple_ServicePointScheduler_ConnectionGroup__WebOperation__* operations;  // 0x38
-    ::pha::game::System_Collections_Generic_LinkedList_ValueTuple_ServicePointScheduler_ConnectionGroup__WebConnection__Task__* idleConnections;  // 0x40
+    ::pha::game::ServicePointScheduler_AsyncManualResetEvent* schedulerEvent;  // 0x20
+    ::pha::game::ServicePointScheduler_ConnectionGroup* defaultGroup;  // 0x28
+    Il2CppObject* groups;  // 0x30
+    Il2CppObject* operations;  // 0x38
+    Il2CppObject* idleConnections;  // 0x40
     int32_t currentConnections;  // 0x48
     int32_t connectionLimit;  // 0x4c
-    ::pha::game::System_DateTime idleSince;  // 0x50
+    Il2CppObject* idleSince;  // 0x50
     int32_t ID;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.ServicePointScheduler");
+        return klass;
+    }
+    Il2CppObject* get_ServicePoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServicePoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ServicePoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ServicePoint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_MaxIdleTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxIdleTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Run() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* RunScheduler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunScheduler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RunSchedulerIteration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunSchedulerIteration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool OperationCompleted(::pha::game::ServicePointScheduler_ConnectionGroup* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OperationCompleted", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void CloseIdleConnection(::pha::game::ServicePointScheduler_ConnectionGroup* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseIdleConnection", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool SchedulerIteration(::pha::game::ServicePointScheduler_ConnectionGroup* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SchedulerIteration", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void RemoveOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveOperation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveIdleConnection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveIdleConnection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinalCleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinalCleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendRequest(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendRequest", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool CloseConnectionGroup(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseConnectionGroup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    ::pha::game::ServicePointScheduler_ConnectionGroup* GetConnectionGroup(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetConnectionGroup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ServicePointScheduler_ConnectionGroup*>(this, a0);
+    }
+    void OnConnectionCreated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnectionCreated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnConnectionClosed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnectionClosed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* WaitAsync(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
     uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_ServicePointScheduler) == 0x60, "sizeof(System_Net_ServicePointScheduler)");
+static_assert(offsetof(System_Net_ServicePointScheduler, running) == 0x18, "System_Net_ServicePointScheduler.running");
+static_assert(offsetof(System_Net_ServicePointScheduler, maxIdleTime) == 0x1c, "System_Net_ServicePointScheduler.maxIdleTime");
+static_assert(offsetof(System_Net_ServicePointScheduler, schedulerEvent) == 0x20, "System_Net_ServicePointScheduler.schedulerEvent");
+static_assert(offsetof(System_Net_ServicePointScheduler, defaultGroup) == 0x28, "System_Net_ServicePointScheduler.defaultGroup");
+static_assert(offsetof(System_Net_ServicePointScheduler, groups) == 0x30, "System_Net_ServicePointScheduler.groups");
+static_assert(offsetof(System_Net_ServicePointScheduler, operations) == 0x38, "System_Net_ServicePointScheduler.operations");
+static_assert(offsetof(System_Net_ServicePointScheduler, idleConnections) == 0x40, "System_Net_ServicePointScheduler.idleConnections");
+static_assert(offsetof(System_Net_ServicePointScheduler, currentConnections) == 0x48, "System_Net_ServicePointScheduler.currentConnections");
+static_assert(offsetof(System_Net_ServicePointScheduler, connectionLimit) == 0x4c, "System_Net_ServicePointScheduler.connectionLimit");
+static_assert(offsetof(System_Net_ServicePointScheduler, idleSince) == 0x50, "System_Net_ServicePointScheduler.idleSince");
+static_assert(offsetof(System_Net_ServicePointScheduler, ID) == 0x58, "System_Net_ServicePointScheduler.ID");
 
 }  // namespace pha::game

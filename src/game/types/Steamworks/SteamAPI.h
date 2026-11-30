@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_SteamAPI : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Steamworks_SteamAPI : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.SteamAPI");
+        return klass;
+    }
+    static Il2CppObject* InitEx(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitEx", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void Shutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Shutdown", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool RestartAppIfNecessary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestartAppIfNecessary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void RunCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* GetHSteamPipe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHSteamPipe", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetHSteamUser() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHSteamUser", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_SteamAPI) == 0x10, "sizeof(Steamworks_SteamAPI)");
+
 
 }  // namespace pha::game

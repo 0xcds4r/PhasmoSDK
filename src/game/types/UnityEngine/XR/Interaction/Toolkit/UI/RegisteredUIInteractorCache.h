@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_UI_IUIInteractor;
-struct UnityEngine_XR_Interaction_Toolkit_UI_XRUIInputModule;
-struct UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_XRUIInputModule* m_InputModule;  // 0x10
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_XRUIInputModule* m_RegisteredInputModule;  // 0x18
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_IUIInteractor* m_UiInteractor;  // 0x20
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor* m_BaseInteractor;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_InputModule;  // 0x10
+    Il2CppObject* m_RegisteredInputModule;  // 0x18
+    Il2CppObject* m_UiInteractor;  // 0x20
+    Il2CppObject* m_BaseInteractor;  // 0x28
+    bool m_IsBaseInteractor;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    Il2CppObject* m_InputModules;  // 0x38
+    bool m_EnableUIInteraction;  // 0x40
+    bool m_FindingEventSystem;  // 0x41
+    uint8_t _pad_0x42[0x6];
+    Il2CppObject* m_FindEventSystem;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.RegisteredUIInteractorCache");
+        return klass;
+    }
+    void UpdateEnableUIInteraction(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateEnableUIInteraction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleOnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleOnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleOnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleOnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleOnRegistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleOnRegistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleOnUnregistered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleOnUnregistered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFindEventSystem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFindEventSystem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterWithInputModule(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterWithInputModule", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterWithInputModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterWithInputModule", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool TryGetUIModel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetUIModel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsOverUIGameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOverUIGameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool TryGetCurrentUIGameObject(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetCurrentUIGameObject", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache) == 0x30, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache, m_InputModule) == 0x10, "UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache.m_InputModule");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache, m_RegisteredInputModule) == 0x18, "UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache.m_RegisteredInputModule");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache, m_UiInteractor) == 0x20, "UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache.m_UiInteractor");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache, m_BaseInteractor) == 0x28, "UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache.m_BaseInteractor");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache, m_IsBaseInteractor) == 0x30, "UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache.m_IsBaseInteractor");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache, m_InputModules) == 0x38, "UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache.m_InputModules");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache, m_EnableUIInteraction) == 0x40, "UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache.m_EnableUIInteraction");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache, m_FindingEventSystem) == 0x41, "UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache.m_FindingEventSystem");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache, m_FindEventSystem) == 0x48, "UnityEngine_XR_Interaction_Toolkit_UI_RegisteredUIInteractorCache.m_FindEventSystem");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_CookieTokenizer;
-
-struct alignas(8) System_Net_CookieParser : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_CookieTokenizer* m_tokenizer;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_CookieParser : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_tokenizer;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.CookieParser");
+        return klass;
+    }
+    Il2CppObject* Get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppString* CheckQuoted(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckQuoted", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_CookieParser) == 0x18, "sizeof(System_Net_CookieParser)");
+static_assert(offsetof(System_Net_CookieParser, m_tokenizer) == 0x10, "System_Net_CookieParser.m_tokenizer");
 
 }  // namespace pha::game

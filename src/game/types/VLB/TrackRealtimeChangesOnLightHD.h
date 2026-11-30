@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VLB_VolumetricLightBeamHD;
-
-struct alignas(8) VLB_TrackRealtimeChangesOnLightHD : ::pha::unity::MonoBehaviour {
-    ::pha::game::VLB_VolumetricLightBeamHD* m_Master;  // 0x20
+#pragma pack(push, 1)
+struct VLB_TrackRealtimeChangesOnLightHD : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Master;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.TrackRealtimeChangesOnLightHD");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_TrackRealtimeChangesOnLightHD) == 0x28, "sizeof(VLB_TrackRealtimeChangesOnLightHD)");
+static_assert(offsetof(VLB_TrackRealtimeChangesOnLightHD, m_Master) == 0x20, "VLB_TrackRealtimeChangesOnLightHD.m_Master");
 
 }  // namespace pha::game

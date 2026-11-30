@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Serialization_XmlMemberMapping;
-
-struct alignas(8) System_Xml_Serialization_XmlMembersMapping : ::pha::game::System_Xml_Serialization_XmlMapping {
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlMembersMapping : ::pha::game::System_Xml_Serialization_XmlMapping {
     bool _hasWrapperElement;  // 0x48
     uint8_t _pad_0x49[0x7];
-    Il2CppArray<::pha::game::System_Xml_Serialization_XmlMemberMapping*>* _mapping;  // 0x50
+    Il2CppObject* _mapping;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlMembersMapping");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_HasWrapperElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasWrapperElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlMembersMapping) == 0x58, "sizeof(System_Xml_Serialization_XmlMembersMapping)");
+static_assert(offsetof(System_Xml_Serialization_XmlMembersMapping, _hasWrapperElement) == 0x48, "System_Xml_Serialization_XmlMembersMapping._hasWrapperElement");
+static_assert(offsetof(System_Xml_Serialization_XmlMembersMapping, _mapping) == 0x50, "System_Xml_Serialization_XmlMembersMapping._mapping");
 
 }  // namespace pha::game

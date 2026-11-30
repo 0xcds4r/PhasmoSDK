@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/BlendState.h"
-#include "game/types/UnityEngine/Rendering/DepthState.h"
-#include "game/types/UnityEngine/Rendering/RasterState.h"
-#include "game/types/UnityEngine/Rendering/StencilState.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,17 +28,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_RenderStateBlock {
-    ::pha::game::UnityEngine_Rendering_BlendState m_BlendState;  // 0x0
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::UnityEngine_Rendering_RasterState m_RasterState;  // 0x48
-    ::pha::game::UnityEngine_Rendering_DepthState m_DepthState;  // 0x58
-    uint8_t _pad_0x5a[0x6];
-    ::pha::game::UnityEngine_Rendering_StencilState m_StencilState;  // 0x60
-    int32_t m_StencilReference;  // 0x6c
-    int32_t m_Mask;  // 0x70
+    Il2CppObject* m_BlendState;  // 0x0
+    uint8_t _pad_0x8[0x3c];
+    Il2CppObject* m_RasterState;  // 0x44
+    uint8_t _pad_0x4c[0x8];
+    Il2CppObject* m_DepthState;  // 0x54
+    Il2CppObject* m_StencilState() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x56, sizeof(value)); return value; }
+    uint8_t _pad_0x5c[0x8];
+    int32_t m_StencilReference;  // 0x64
+    Il2CppObject* m_Mask;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.RenderStateBlock");
+        return klass;
+    }
+    void set_blendState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_blendState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_rasterState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rasterState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_depthState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_depthState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_depthState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_depthState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_stencilState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stencilState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_stencilState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stencilState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_stencilReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stencilReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_stencilReference(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stencilReference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_mask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_mask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_RenderStateBlock) == 0x74, "sizeof(UnityEngine_Rendering_RenderStateBlock)");
+static_assert(offsetof(UnityEngine_Rendering_RenderStateBlock, m_BlendState) == 0x0, "UnityEngine_Rendering_RenderStateBlock.m_BlendState");
+static_assert(offsetof(UnityEngine_Rendering_RenderStateBlock, m_RasterState) == 0x44, "UnityEngine_Rendering_RenderStateBlock.m_RasterState");
+static_assert(offsetof(UnityEngine_Rendering_RenderStateBlock, m_DepthState) == 0x54, "UnityEngine_Rendering_RenderStateBlock.m_DepthState");
+static_assert(offsetof(UnityEngine_Rendering_RenderStateBlock, m_StencilReference) == 0x64, "UnityEngine_Rendering_RenderStateBlock.m_StencilReference");
+static_assert(offsetof(UnityEngine_Rendering_RenderStateBlock, m_Mask) == 0x68, "UnityEngine_Rendering_RenderStateBlock.m_Mask");
 
 }  // namespace pha::game

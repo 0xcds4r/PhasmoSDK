@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_float_.h"
+#include "game/types/Game/FogManager/CustomPresets.h"
 
 namespace pha::game {
 
@@ -29,21 +30,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Player;
-struct VolumetricFogAndMist2_VolumetricFog;
-struct VolumetricFogAndMist2_VolumetricFogManager;
-
+#pragma pack(push, 1)
 struct FogManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::VolumetricFogAndMist2_VolumetricFogManager* fogManager;  // 0x20
-    ::pha::game::VolumetricFogAndMist2_VolumetricFog* fogVolume;  // 0x28
-    float fogDensity;  // 0x30
-    ::pha::game::System_Nullable_float_ fogDensityOverride;  // 0x34
+    Il2CppObject* fogManager;  // 0x20
+    Il2CppObject* fogVolume;  // 0x28
+    ::pha::game::FogManager_CustomPresets customWeatherProfiles;  // 0x30
+    float fogDensity() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    Il2CppObject* field_3c() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("FogManager");
         return klass;
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
@@ -63,12 +69,12 @@ struct FogManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+    static ::pha::game::FogManager* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.InvokeStatic<::pha::game::FogManager*>();
     }
     void Fade(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Fade", 1);
@@ -77,13 +83,6 @@ struct FogManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetFogQuality() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetFogQuality", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void SetFogDensityOverride(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetFogDensityOverride", 1);
         if (!method) {
@@ -91,27 +90,11 @@ struct FogManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnPlayerSpawned(::pha::game::Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerSpawned", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    static ::pha::game::FogManager* get_Instance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<::pha::game::FogManager*>();
-    }
-    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(FogManager, fogManager) == 0x20, "FogManager.fogManager");
 static_assert(offsetof(FogManager, fogVolume) == 0x28, "FogManager.fogVolume");
-static_assert(offsetof(FogManager, fogDensity) == 0x30, "FogManager.fogDensity");
-static_assert(offsetof(FogManager, fogDensityOverride) == 0x34, "FogManager.fogDensityOverride");
-static_assert(sizeof(FogManager) == 0x40, "sizeof(FogManager)");
+static_assert(offsetof(FogManager, customWeatherProfiles) == 0x30, "FogManager.customWeatherProfiles");
 
 }  // namespace pha::game

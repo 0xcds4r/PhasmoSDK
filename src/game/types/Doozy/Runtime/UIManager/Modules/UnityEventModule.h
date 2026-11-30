@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Mody_Actions_SimpleModyAction;
-struct UnityEngine_Events_UnityEvent;
-
-struct alignas(8) Doozy_Runtime_UIManager_Modules_UnityEventModule : ::pha::game::Doozy_Runtime_Mody_ModyModule {
-    ::pha::game::UnityEngine_Events_UnityEvent* Event;  // 0x38
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* InvokeEvent;  // 0x40
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Modules_UnityEventModule : ::pha::game::Doozy_Runtime_Mody_ModyModule {
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Modules.UnityEventModule");
+        return klass;
+    }
+    void ExecuteInvokeEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteInvokeEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Modules_UnityEventModule) == 0x48, "sizeof(Doozy_Runtime_UIManager_Modules_UnityEventModule)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_UnityEventModule, field_38) == 0x38, "Doozy_Runtime_UIManager_Modules_UnityEventModule.field_38");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_UnityEventModule, field_40) == 0x40, "Doozy_Runtime_UIManager_Modules_UnityEventModule.field_40");
 
 }  // namespace pha::game

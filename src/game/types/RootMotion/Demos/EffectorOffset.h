@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_Demos_EffectorOffset : ::pha::game::RootMotion_FinalIK_OffsetModifier {
+#pragma pack(push, 1)
+struct RootMotion_Demos_EffectorOffset : ::pha::game::RootMotion_FinalIK_OffsetModifier {
     float handsMaintainRelativePositionWeight;  // 0x38
-    ::pha::unity::Vector3 bodyOffset;  // 0x3c
-    ::pha::unity::Vector3 leftShoulderOffset;  // 0x48
-    ::pha::unity::Vector3 rightShoulderOffset;  // 0x54
-    ::pha::unity::Vector3 leftThighOffset;  // 0x60
-    ::pha::unity::Vector3 rightThighOffset;  // 0x6c
-    ::pha::unity::Vector3 leftHandOffset;  // 0x78
-    ::pha::unity::Vector3 rightHandOffset;  // 0x84
-    ::pha::unity::Vector3 leftFootOffset;  // 0x90
-    ::pha::unity::Vector3 rightFootOffset;  // 0x9c
+    Il2CppObject* bodyOffset;  // 0x3c
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* leftShoulderOffset;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    Il2CppObject* rightShoulderOffset;  // 0x54
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* leftThighOffset;  // 0x60
+    uint8_t _pad_0x68[0x4];
+    Il2CppObject* rightThighOffset;  // 0x6c
+    uint8_t _pad_0x74[0x4];
+    Il2CppObject* leftHandOffset;  // 0x78
+    uint8_t _pad_0x80[0x4];
+    Il2CppObject* rightHandOffset;  // 0x84
+    uint8_t _pad_0x8c[0x4];
+    Il2CppObject* leftFootOffset;  // 0x90
+    uint8_t _pad_0x98[0x4];
+    Il2CppObject* rightFootOffset;  // 0x9c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.EffectorOffset");
+        return klass;
+    }
+    void OnModifyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnModifyOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0xa4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_EffectorOffset) == 0xa8, "sizeof(RootMotion_Demos_EffectorOffset)");
+static_assert(offsetof(RootMotion_Demos_EffectorOffset, handsMaintainRelativePositionWeight) == 0x38, "RootMotion_Demos_EffectorOffset.handsMaintainRelativePositionWeight");
+static_assert(offsetof(RootMotion_Demos_EffectorOffset, bodyOffset) == 0x3c, "RootMotion_Demos_EffectorOffset.bodyOffset");
+static_assert(offsetof(RootMotion_Demos_EffectorOffset, leftShoulderOffset) == 0x48, "RootMotion_Demos_EffectorOffset.leftShoulderOffset");
+static_assert(offsetof(RootMotion_Demos_EffectorOffset, rightShoulderOffset) == 0x54, "RootMotion_Demos_EffectorOffset.rightShoulderOffset");
+static_assert(offsetof(RootMotion_Demos_EffectorOffset, leftThighOffset) == 0x60, "RootMotion_Demos_EffectorOffset.leftThighOffset");
+static_assert(offsetof(RootMotion_Demos_EffectorOffset, rightThighOffset) == 0x6c, "RootMotion_Demos_EffectorOffset.rightThighOffset");
+static_assert(offsetof(RootMotion_Demos_EffectorOffset, leftHandOffset) == 0x78, "RootMotion_Demos_EffectorOffset.leftHandOffset");
+static_assert(offsetof(RootMotion_Demos_EffectorOffset, rightHandOffset) == 0x84, "RootMotion_Demos_EffectorOffset.rightHandOffset");
+static_assert(offsetof(RootMotion_Demos_EffectorOffset, leftFootOffset) == 0x90, "RootMotion_Demos_EffectorOffset.leftFootOffset");
+static_assert(offsetof(RootMotion_Demos_EffectorOffset, rightFootOffset) == 0x9c, "RootMotion_Demos_EffectorOffset.rightFootOffset");
 
 }  // namespace pha::game

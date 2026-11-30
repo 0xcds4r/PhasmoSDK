@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_GUIStyle;
-
-struct alignas(8) UnityEngine_GUIScrollGroup : ::pha::game::UnityEngine_GUILayoutGroup {
+#pragma pack(push, 1)
+struct UnityEngine_GUIScrollGroup : ::pha::game::UnityEngine_GUILayoutGroup {
     float calcMinWidth;  // 0x90
     float calcMaxWidth;  // 0x94
     float calcMinHeight;  // 0x98
@@ -43,10 +43,54 @@ struct alignas(8) UnityEngine_GUIScrollGroup : ::pha::game::UnityEngine_GUILayou
     bool needsHorizontalScrollbar;  // 0xaa
     bool needsVerticalScrollbar;  // 0xab
     uint8_t _pad_0xac[0x4];
-    ::pha::game::UnityEngine_GUIStyle* horizontalScrollbar;  // 0xb0
-    ::pha::game::UnityEngine_GUIStyle* verticalScrollbar;  // 0xb8
+    Il2CppObject* horizontalScrollbar;  // 0xb0
+    Il2CppObject* verticalScrollbar;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GUIScrollGroup");
+        return klass;
+    }
+    void CalcWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcWidth", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetHorizontal(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHorizontal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CalcHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcHeight", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetVertical(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetVertical", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GUIScrollGroup) == 0xc0, "sizeof(UnityEngine_GUIScrollGroup)");
+static_assert(offsetof(UnityEngine_GUIScrollGroup, calcMinWidth) == 0x90, "UnityEngine_GUIScrollGroup.calcMinWidth");
+static_assert(offsetof(UnityEngine_GUIScrollGroup, calcMaxWidth) == 0x94, "UnityEngine_GUIScrollGroup.calcMaxWidth");
+static_assert(offsetof(UnityEngine_GUIScrollGroup, calcMinHeight) == 0x98, "UnityEngine_GUIScrollGroup.calcMinHeight");
+static_assert(offsetof(UnityEngine_GUIScrollGroup, calcMaxHeight) == 0x9c, "UnityEngine_GUIScrollGroup.calcMaxHeight");
+static_assert(offsetof(UnityEngine_GUIScrollGroup, clientWidth) == 0xa0, "UnityEngine_GUIScrollGroup.clientWidth");
+static_assert(offsetof(UnityEngine_GUIScrollGroup, clientHeight) == 0xa4, "UnityEngine_GUIScrollGroup.clientHeight");
+static_assert(offsetof(UnityEngine_GUIScrollGroup, allowHorizontalScroll) == 0xa8, "UnityEngine_GUIScrollGroup.allowHorizontalScroll");
+static_assert(offsetof(UnityEngine_GUIScrollGroup, allowVerticalScroll) == 0xa9, "UnityEngine_GUIScrollGroup.allowVerticalScroll");
+static_assert(offsetof(UnityEngine_GUIScrollGroup, needsHorizontalScrollbar) == 0xaa, "UnityEngine_GUIScrollGroup.needsHorizontalScrollbar");
+static_assert(offsetof(UnityEngine_GUIScrollGroup, needsVerticalScrollbar) == 0xab, "UnityEngine_GUIScrollGroup.needsVerticalScrollbar");
+static_assert(offsetof(UnityEngine_GUIScrollGroup, horizontalScrollbar) == 0xb0, "UnityEngine_GUIScrollGroup.horizontalScrollbar");
+static_assert(offsetof(UnityEngine_GUIScrollGroup, verticalScrollbar) == 0xb8, "UnityEngine_GUIScrollGroup.verticalScrollbar");
 
 }  // namespace pha::game

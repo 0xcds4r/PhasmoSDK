@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_Hashtable;
 struct PhotonObjectInteract;
-struct Photon_Pun_PhotonView;
-struct Photon_Realtime_Player;
-struct System_Collections_Generic_List_AudioClip_;
+struct Player;
 
+#pragma pack(push, 1)
 struct AutoPlayAudio : ::pha::unity::MonoBehaviour {
-    ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
-    ::pha::unity::AudioSource* audioSource;  // 0x28
-    ::pha::game::System_Collections_Generic_List_AudioClip_* allAudio;  // 0x30
-    ::pha::game::System_Collections_Generic_List_AudioClip_* themedAudio;  // 0x38
-    bool isThemed;  // 0x40
-    bool random;  // 0x41
-    uint8_t _pad_0x42[0x2];
-    int32_t currentTrack;  // 0x44
-    ::pha::game::PhotonObjectInteract* boombox;  // 0x48
-    float defaultVolume;  // 0x50
+    Il2CppObject* view;  // 0x20
+    Il2CppObject* audioSource;  // 0x28
+    ::pha::game::PhotonObjectInteract* boombox;  // 0x30
+    Il2CppObject* allAudio;  // 0x38
+    bool random;  // 0x40
+    uint8_t _pad_0x41[0x3];
+    float crossfadeTime;  // 0x44
+    float field_48;  // 0x48
+    int32_t field_4c;  // 0x4c
+    bool field_50;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AutoPlayAudio");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void OnPlayerLeftRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerLeftRoom", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
+    }
+    void RequestSong(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestSong", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -62,19 +68,12 @@ struct AutoPlayAudio : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* PlayAudio() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayAudio", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void PlaySong(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaySong", 1);
+    void ToggleMute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleMute", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
     void PlaySongAtPosition(int32_t a0, float a1, Il2CppObject* a2) {
         static const il2cpp::Method method = StaticClass().GetMethod("PlaySongAtPosition", 3);
@@ -83,49 +82,42 @@ struct AutoPlayAudio : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1, a2);
     }
-    void MuteToggle() {
-        static const il2cpp::Method method = StaticClass().GetMethod("MuteToggle", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CheckMute() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckMute", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnPlayerEnteredRoom(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoom", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnPlayerLeftRoom(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerLeftRoom", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnRoomPropertiesUpdate(::pha::game::ExitGames_Client_Photon_Hashtable* a0) {
+    void OnRoomPropertiesUpdate(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnRoomPropertiesUpdate", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnPlayerPropertiesUpdate(::pha::game::Photon_Realtime_Player* a0, ::pha::game::ExitGames_Client_Photon_Hashtable* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerPropertiesUpdate", 2);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
     }
-    void OnMasterClientSwitched(::pha::game::Photon_Realtime_Player* a0) {
+    bool get_IsMuted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMuted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_CurrentTrackIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentTrackIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void PlaySong(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaySong", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnMasterClientSwitched(::pha::game::Player* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnMasterClientSwitched", 1);
         if (!method) {
             return;
@@ -139,18 +131,46 @@ struct AutoPlayAudio : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x54[0x4];
+    void OnPlayerPropertiesUpdate(::pha::game::Player* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerPropertiesUpdate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool get_IsLoopPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLoopPlayer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPlayerEnteredRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x51[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AutoPlayAudio, view) == 0x20, "AutoPlayAudio.view");
 static_assert(offsetof(AutoPlayAudio, audioSource) == 0x28, "AutoPlayAudio.audioSource");
-static_assert(offsetof(AutoPlayAudio, allAudio) == 0x30, "AutoPlayAudio.allAudio");
-static_assert(offsetof(AutoPlayAudio, themedAudio) == 0x38, "AutoPlayAudio.themedAudio");
-static_assert(offsetof(AutoPlayAudio, isThemed) == 0x40, "AutoPlayAudio.isThemed");
-static_assert(offsetof(AutoPlayAudio, random) == 0x41, "AutoPlayAudio.random");
-static_assert(offsetof(AutoPlayAudio, currentTrack) == 0x44, "AutoPlayAudio.currentTrack");
-static_assert(offsetof(AutoPlayAudio, boombox) == 0x48, "AutoPlayAudio.boombox");
-static_assert(offsetof(AutoPlayAudio, defaultVolume) == 0x50, "AutoPlayAudio.defaultVolume");
-static_assert(sizeof(AutoPlayAudio) == 0x58, "sizeof(AutoPlayAudio)");
+static_assert(offsetof(AutoPlayAudio, boombox) == 0x30, "AutoPlayAudio.boombox");
+static_assert(offsetof(AutoPlayAudio, allAudio) == 0x38, "AutoPlayAudio.allAudio");
+static_assert(offsetof(AutoPlayAudio, random) == 0x40, "AutoPlayAudio.random");
+static_assert(offsetof(AutoPlayAudio, crossfadeTime) == 0x44, "AutoPlayAudio.crossfadeTime");
+static_assert(offsetof(AutoPlayAudio, field_48) == 0x48, "AutoPlayAudio.field_48");
+static_assert(offsetof(AutoPlayAudio, field_4c) == 0x4c, "AutoPlayAudio.field_4c");
+static_assert(offsetof(AutoPlayAudio, field_50) == 0x50, "AutoPlayAudio.field_50");
 
 }  // namespace pha::game

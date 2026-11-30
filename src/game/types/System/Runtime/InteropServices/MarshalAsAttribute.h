@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_InteropServices_MarshalAsAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* MarshalCookie;  // 0x10
-    ::pha::il2cpp::Il2CppString* MarshalType;  // 0x18
-    ::pha::game::System_Type* MarshalTypeRef;  // 0x20
-    ::pha::game::System_Type* SafeArrayUserDefinedSubType;  // 0x28
-    int32_t utype;  // 0x30
-    int32_t ArraySubType;  // 0x34
-    int32_t SafeArraySubType;  // 0x38
-    int32_t SizeConst;  // 0x3c
+#pragma pack(push, 1)
+struct System_Runtime_InteropServices_MarshalAsAttribute : ::pha::game::System_Attribute {
+    Il2CppString* MarshalCookie;  // 0x10
+    Il2CppString* MarshalType;  // 0x18
+    Il2CppObject* MarshalTypeRef;  // 0x20
+    Il2CppObject* SafeArrayUserDefinedSubType;  // 0x28
+    Il2CppObject* utype;  // 0x30
+    Il2CppObject* ArraySubType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    Il2CppObject* SafeArraySubType;  // 0x38
+    int32_t SizeConst() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
     int32_t IidParameterIndex;  // 0x40
     int16_t SizeParamIndex;  // 0x44
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.InteropServices.MarshalAsAttribute");
+        return klass;
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Copy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x46[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_InteropServices_MarshalAsAttribute) == 0x48, "sizeof(System_Runtime_InteropServices_MarshalAsAttribute)");
+static_assert(offsetof(System_Runtime_InteropServices_MarshalAsAttribute, MarshalCookie) == 0x10, "System_Runtime_InteropServices_MarshalAsAttribute.MarshalCookie");
+static_assert(offsetof(System_Runtime_InteropServices_MarshalAsAttribute, MarshalType) == 0x18, "System_Runtime_InteropServices_MarshalAsAttribute.MarshalType");
+static_assert(offsetof(System_Runtime_InteropServices_MarshalAsAttribute, MarshalTypeRef) == 0x20, "System_Runtime_InteropServices_MarshalAsAttribute.MarshalTypeRef");
+static_assert(offsetof(System_Runtime_InteropServices_MarshalAsAttribute, SafeArrayUserDefinedSubType) == 0x28, "System_Runtime_InteropServices_MarshalAsAttribute.SafeArrayUserDefinedSubType");
+static_assert(offsetof(System_Runtime_InteropServices_MarshalAsAttribute, utype) == 0x30, "System_Runtime_InteropServices_MarshalAsAttribute.utype");
+static_assert(offsetof(System_Runtime_InteropServices_MarshalAsAttribute, SafeArraySubType) == 0x38, "System_Runtime_InteropServices_MarshalAsAttribute.SafeArraySubType");
+static_assert(offsetof(System_Runtime_InteropServices_MarshalAsAttribute, IidParameterIndex) == 0x40, "System_Runtime_InteropServices_MarshalAsAttribute.IidParameterIndex");
+static_assert(offsetof(System_Runtime_InteropServices_MarshalAsAttribute, SizeParamIndex) == 0x44, "System_Runtime_InteropServices_MarshalAsAttribute.SizeParamIndex");
 
 }  // namespace pha::game

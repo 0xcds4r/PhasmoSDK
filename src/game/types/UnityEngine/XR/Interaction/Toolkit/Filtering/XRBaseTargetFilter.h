@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_XRBaseTargetFilter : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Filtering_XRBaseTargetFilter : ::pha::unity::MonoBehaviour {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Filtering.XRBaseTargetFilter");
+        return klass;
+    }
+    bool get_canProcess() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canProcess", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Link(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Link", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Unlink(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unlink", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Process(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRBaseTargetFilter) == 0x20, "sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRBaseTargetFilter)");
+
 
 }  // namespace pha::game

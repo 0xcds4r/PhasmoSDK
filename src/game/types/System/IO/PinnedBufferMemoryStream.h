@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/IO/UnmanagedMemoryStream.h"
-#include "game/types/System/Runtime/InteropServices/GCHandle.h"
 
 namespace pha::game {
 
@@ -30,11 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_PinnedBufferMemoryStream : ::pha::game::System_IO_UnmanagedMemoryStream {
-    Il2CppArray<uint8_t>* _array;  // 0x68
-    ::pha::game::System_Runtime_InteropServices_GCHandle _pinningHandle;  // 0x70
+#pragma pack(push, 1)
+struct System_IO_PinnedBufferMemoryStream : ::pha::game::System_IO_UnmanagedMemoryStream {
+    uint8_t _array;  // 0x68
+    uint8_t _pad_0x69[0x7];
+    Il2CppObject* _pinningHandle;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.PinnedBufferMemoryStream");
+        return klass;
+    }
+    int32_t Read(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Write(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_PinnedBufferMemoryStream) == 0x78, "sizeof(System_IO_PinnedBufferMemoryStream)");
+static_assert(offsetof(System_IO_PinnedBufferMemoryStream, _array) == 0x68, "System_IO_PinnedBufferMemoryStream._array");
+static_assert(offsetof(System_IO_PinnedBufferMemoryStream, _pinningHandle) == 0x70, "System_IO_PinnedBufferMemoryStream._pinningHandle");
 
 }  // namespace pha::game

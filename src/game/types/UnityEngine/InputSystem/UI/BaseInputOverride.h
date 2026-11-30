@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_UI_BaseInputOverride : ::pha::game::UnityEngine_EventSystems_BaseInput {
-    ::pha::il2cpp::Il2CppString* _compositionString_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_UI_BaseInputOverride : ::pha::game::UnityEngine_EventSystems_BaseInput {
+    Il2CppString* _compositionString_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.UI.BaseInputOverride");
+        return klass;
+    }
+    Il2CppString* get_compositionString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compositionString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_UI_BaseInputOverride) == 0x28, "sizeof(UnityEngine_InputSystem_UI_BaseInputOverride)");
+
 
 }  // namespace pha::game

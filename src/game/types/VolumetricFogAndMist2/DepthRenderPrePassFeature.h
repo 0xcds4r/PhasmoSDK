@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VolumetricFogAndMist2_DepthRenderPrePassFeature_DepthRenderPass;
+struct DepthRenderPrePassFeature_DepthRenderPass;
 
-struct alignas(8) VolumetricFogAndMist2_DepthRenderPrePassFeature : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
-    ::pha::game::VolumetricFogAndMist2_DepthRenderPrePassFeature_DepthRenderPass* m_ScriptablePass;  // 0x20
-    ::pha::unity::LayerMask cameraLayerMask;  // 0x28
-    bool ignoreReflectionProbes;  // 0x2c
-    uint8_t _tail_0x2d[0x3];
+#pragma pack(push, 1)
+struct VolumetricFogAndMist2_DepthRenderPrePassFeature : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
+    ::pha::game::DepthRenderPrePassFeature_DepthRenderPass* m_ScriptablePass;  // 0x20
+    Il2CppObject* cameraLayerMask;  // 0x28
+    bool ignoreReflectionProbes() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    bool useOptimizedDepthOnlyShader() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2d, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VolumetricFogAndMist2.DepthRenderPrePassFeature");
+        return klass;
+    }
+    void Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ResetDepthPrePassKeyword(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetDepthPrePassKeyword", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool IsPreparedFor(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPreparedFor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddRenderPasses(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRenderPasses", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VolumetricFogAndMist2_DepthRenderPrePassFeature) == 0x30, "sizeof(VolumetricFogAndMist2_DepthRenderPrePassFeature)");
+static_assert(offsetof(VolumetricFogAndMist2_DepthRenderPrePassFeature, m_ScriptablePass) == 0x20, "VolumetricFogAndMist2_DepthRenderPrePassFeature.m_ScriptablePass");
+static_assert(offsetof(VolumetricFogAndMist2_DepthRenderPrePassFeature, cameraLayerMask) == 0x28, "VolumetricFogAndMist2_DepthRenderPrePassFeature.cameraLayerMask");
 
 }  // namespace pha::game

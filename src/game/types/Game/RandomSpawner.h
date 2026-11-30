@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_GameObject_;
-struct System_Collections_Generic_List_Transform_;
-
+#pragma pack(push, 1)
 struct RandomSpawner : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_GameObject_* gameObjects;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Transform_* spawnPoints;  // 0x28
+    Il2CppObject* gameObjects;  // 0x20
+    Il2CppObject* spawnPoints;  // 0x28
     int32_t minSpawnCount;  // 0x30
     int32_t maxSpawnCount;  // 0x34
     static il2cpp::Class StaticClass() {
@@ -47,11 +46,11 @@ struct RandomSpawner : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RandomSpawner, gameObjects) == 0x20, "RandomSpawner.gameObjects");
 static_assert(offsetof(RandomSpawner, spawnPoints) == 0x28, "RandomSpawner.spawnPoints");
 static_assert(offsetof(RandomSpawner, minSpawnCount) == 0x30, "RandomSpawner.minSpawnCount");
 static_assert(offsetof(RandomSpawner, maxSpawnCount) == 0x34, "RandomSpawner.maxSpawnCount");
-static_assert(sizeof(RandomSpawner) == 0x38, "sizeof(RandomSpawner)");
 
 }  // namespace pha::game

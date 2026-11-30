@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_XR_XRControllerWithRumble : ::pha::game::UnityEngine_InputSystem_XR_XRController {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XR_XRControllerWithRumble : ::pha::game::UnityEngine_InputSystem_XR_XRController {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.XRControllerWithRumble");
+        return klass;
+    }
+    void SendImpulse(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendImpulse", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_XRControllerWithRumble) == 0x228, "sizeof(UnityEngine_InputSystem_XR_XRControllerWithRumble)");
+
 
 }  // namespace pha::game

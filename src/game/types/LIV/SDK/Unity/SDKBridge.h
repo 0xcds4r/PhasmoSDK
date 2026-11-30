@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,309 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) LIV_SDK_Unity_SDKBridge : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct LIV_SDK_Unity_SDKBridge : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKBridge");
+        return klass;
+    }
+    static Il2CppObject* GetRenderEventFunc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderEventFunc", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool GetIsCaptureActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIsCaptureActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t GetTextureWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextureWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t GetTextureHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTextureHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void SetTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTexture", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t AcquireCompositorFrame(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcquireCompositorFrame", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t ReleaseCompositorFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseCompositorFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static uint64_t GetObjectTimeStamp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectTimeStamp", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static uint64_t GetCurrentTimeTicks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentTimeTicks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>();
+    }
+    static uint64_t GetObjectTag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectTag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static Il2CppObject* GetCompositorFrameObject(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompositorFrameObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetViewportTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetViewportTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetCompositorChannelObject(int32_t a0, uint64_t a1, uint64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompositorChannelObject", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetChannelObject(int32_t a0, uint64_t a1, uint64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChannelObject", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static int32_t AddObjectToChannel(int32_t a0, Il2CppObject* a1, int32_t a2, uint64_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddObjectToChannel", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t AddObjectToCompositorChannel(int32_t a0, Il2CppObject* a1, int32_t a2, uint64_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddObjectToCompositorChannel", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t AddObjectToFrame(Il2CppObject* a0, int32_t a1, uint64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddObjectToFrame", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t AddStringToFrame(Il2CppObject* a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddStringToFrame", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t AddStringToChannel(int32_t a0, Il2CppObject* a1, int32_t a2, uint64_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddStringToChannel", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t NewFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NewFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* CommitFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CommitFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t addsharedtexture(int32_t a0, int32_t a1, int32_t a2, Il2CppObject* a3, uint64_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("addsharedtexture", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    static int32_t addtexture(Il2CppObject* a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("addtexture", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void PublishTextures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PublishTextures", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* updatinputframe(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("updatinputframe", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* setinputframe(float a0, float a1, float a2, float a3, float a4, float a5, float a6, float a7, int32_t a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("setinputframe", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static uint64_t setfeature(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("setfeature", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static uint64_t clearfeature(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("clearfeature", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static uint64_t Tag(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Tag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static void AddString(Il2CppString* a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddString", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void AddTexture(Il2CppObject* a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTexture", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static uint64_t GetObjectTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static uint64_t GetCurrentTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>();
+    }
+    static bool get_IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void IssuePluginEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssuePluginEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SubmitApplicationOutput(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubmitApplicationOutput", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool UpdateInputFrame(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateInputFrame", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetViewfinderTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetViewfinderTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void AddTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTexture", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void CreateFrame(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetGroundPlane(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGroundPlane", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool GetResolution(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResolution", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKBridge) == 0x10, "sizeof(LIV_SDK_Unity_SDKBridge)");
+
 
 }  // namespace pha::game

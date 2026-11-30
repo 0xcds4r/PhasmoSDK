@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputControl_float_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,22 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Controls_AxisControl : ::pha::game::UnityEngine_InputSystem_InputControl_float_ {
-    int32_t clamp;  // 0x180
-    float clampMin;  // 0x184
-    float clampMax;  // 0x188
-    float clampConstant;  // 0x18c
-    bool invert;  // 0x190
-    bool normalize;  // 0x191
-    uint8_t _pad_0x192[0x2];
-    float normalizeMin;  // 0x194
-    float normalizeMax;  // 0x198
-    float normalizeZero;  // 0x19c
-    bool scale;  // 0x1a0
-    uint8_t _pad_0x1a1[0x3];
-    float scaleFactor;  // 0x1a4
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Controls_AxisControl : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0xf8];
+    ::pha::game::AxisControl_Clamp clamp;  // 0x108
+    float clampMin;  // 0x10c
+    float clampMax;  // 0x110
+    float clampConstant;  // 0x114
+    bool invert;  // 0x118
+    bool normalize;  // 0x119
+    uint8_t _pad_0x11a[0x2];
+    float normalizeMin;  // 0x11c
+    float normalizeMax;  // 0x120
+    float normalizeZero;  // 0x124
+    bool scale;  // 0x128
+    uint8_t _pad_0x129[0x3];
+    float scaleFactor;  // 0x12c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Controls.AxisControl");
+        return klass;
+    }
+    float Preprocess(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Preprocess", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float Unpreprocess(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unpreprocess", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float ReadUnprocessedValueFromState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUnprocessedValueFromState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void WriteValueIntoState(float a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteValueIntoState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool CompareValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    float EvaluateMagnitude(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("EvaluateMagnitude", {"System.Single"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppObject* CalculateOptimizedControlDataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateOptimizedControlDataType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Controls_AxisControl) == 0x1a8, "sizeof(UnityEngine_InputSystem_Controls_AxisControl)");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_AxisControl, clamp) == 0x108, "UnityEngine_InputSystem_Controls_AxisControl.clamp");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_AxisControl, clampMin) == 0x10c, "UnityEngine_InputSystem_Controls_AxisControl.clampMin");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_AxisControl, clampMax) == 0x110, "UnityEngine_InputSystem_Controls_AxisControl.clampMax");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_AxisControl, clampConstant) == 0x114, "UnityEngine_InputSystem_Controls_AxisControl.clampConstant");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_AxisControl, invert) == 0x118, "UnityEngine_InputSystem_Controls_AxisControl.invert");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_AxisControl, normalize) == 0x119, "UnityEngine_InputSystem_Controls_AxisControl.normalize");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_AxisControl, normalizeMin) == 0x11c, "UnityEngine_InputSystem_Controls_AxisControl.normalizeMin");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_AxisControl, normalizeMax) == 0x120, "UnityEngine_InputSystem_Controls_AxisControl.normalizeMax");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_AxisControl, normalizeZero) == 0x124, "UnityEngine_InputSystem_Controls_AxisControl.normalizeZero");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_AxisControl, scale) == 0x128, "UnityEngine_InputSystem_Controls_AxisControl.scale");
+static_assert(offsetof(UnityEngine_InputSystem_Controls_AxisControl, scaleFactor) == 0x12c, "UnityEngine_InputSystem_Controls_AxisControl.scaleFactor");
 
 }  // namespace pha::game

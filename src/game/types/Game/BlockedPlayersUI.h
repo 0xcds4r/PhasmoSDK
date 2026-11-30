@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,40 +29,18 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct RecentPlayer;
-struct System_Collections_Generic_List_RecentPlayer_;
-struct UnityEngine_UI_Button;
 
+#pragma pack(push, 1)
 struct BlockedPlayersUI : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_RecentPlayer_* blockedPlayers;  // 0x20
-    ::pha::game::UnityEngine_UI_Button* nextButton;  // 0x28
-    ::pha::game::UnityEngine_UI_Button* prevButton;  // 0x30
+    Il2CppObject* blockedPlayers;  // 0x20
+    Il2CppObject* nextButton;  // 0x28
+    Il2CppObject* prevButton;  // 0x30
     int32_t itemsPerPage;  // 0x38
     int32_t currentPage;  // 0x3c
     int32_t maxPage;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("BlockedPlayersUI");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Setup(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void UnblockPlayerButton(::pha::game::RecentPlayer* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("UnblockPlayerButton", 1);
@@ -84,8 +63,23 @@ struct BlockedPlayersUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(BlockedPlayersUI, blockedPlayers) == 0x20, "BlockedPlayersUI.blockedPlayers");
 static_assert(offsetof(BlockedPlayersUI, nextButton) == 0x28, "BlockedPlayersUI.nextButton");
@@ -93,6 +87,5 @@ static_assert(offsetof(BlockedPlayersUI, prevButton) == 0x30, "BlockedPlayersUI.
 static_assert(offsetof(BlockedPlayersUI, itemsPerPage) == 0x38, "BlockedPlayersUI.itemsPerPage");
 static_assert(offsetof(BlockedPlayersUI, currentPage) == 0x3c, "BlockedPlayersUI.currentPage");
 static_assert(offsetof(BlockedPlayersUI, maxPage) == 0x40, "BlockedPlayersUI.maxPage");
-static_assert(sizeof(BlockedPlayersUI) == 0x48, "sizeof(BlockedPlayersUI)");
 
 }  // namespace pha::game

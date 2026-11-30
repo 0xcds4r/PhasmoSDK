@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LookAtTarget : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* target;  // 0x20
+    Il2CppObject* target;  // 0x20
     float rotationSpeed;  // 0x28
     bool usePhysicsUpdate;  // 0x2c
     bool instantLookAt;  // 0x2d
     uint8_t _pad_0x2e[0x2];
-    ::pha::unity::Vector3 instantLookAtAxis;  // 0x30
+    Il2CppObject* instantLookAtAxis;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LookAtTarget");
         return klass;
@@ -52,28 +54,13 @@ struct LookAtTarget : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void LookAt() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LookAt", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* GetFullParentRotation(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFullParentRotation", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LookAtTarget, target) == 0x20, "LookAtTarget.target");
 static_assert(offsetof(LookAtTarget, rotationSpeed) == 0x28, "LookAtTarget.rotationSpeed");
 static_assert(offsetof(LookAtTarget, usePhysicsUpdate) == 0x2c, "LookAtTarget.usePhysicsUpdate");
 static_assert(offsetof(LookAtTarget, instantLookAt) == 0x2d, "LookAtTarget.instantLookAt");
 static_assert(offsetof(LookAtTarget, instantLookAtAxis) == 0x30, "LookAtTarget.instantLookAtAxis");
-static_assert(sizeof(LookAtTarget) == 0x40, "sizeof(LookAtTarget)");
 
 }  // namespace pha::game

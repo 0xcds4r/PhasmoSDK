@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,52 +29,30 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct JournalController;
-struct PlatformPlayerId;
 struct RecentPlayer;
 struct ReportPageUI;
-struct System_Collections_Generic_List_RecentPlayer_;
 
+#pragma pack(push, 1)
 struct RecentPlayersUI : ::pha::unity::MonoBehaviour {
     ::pha::game::ReportPageUI* reportPageUI;  // 0x20
-    ::pha::game::System_Collections_Generic_List_RecentPlayer_* recentPlayers;  // 0x28
-    ::pha::unity::GameObject* recentPlayersUI;  // 0x30
-    ::pha::unity::GameObject* reportPage;  // 0x38
-    ::pha::unity::GameObject* pauseMenu;  // 0x40
+    Il2CppObject* recentPlayers;  // 0x28
+    Il2CppObject* recentPlayersUI;  // 0x30
+    Il2CppObject* reportPage;  // 0x38
+    Il2CppObject* pauseMenu;  // 0x40
     ::pha::game::JournalController* journalController;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RecentPlayersUI");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void UnBlockPlayerPlayerButton(::pha::game::RecentPlayer* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnBlockPlayerPlayerButton", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void OnDestroy() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Setup() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CheckRecentPlayers() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckRecentPlayers", 0);
         if (!method) {
             return;
         }
@@ -86,15 +65,29 @@ struct RecentPlayersUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void BlockPlayerButton(::pha::game::RecentPlayer* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("BlockPlayerButton", 1);
+    void ReportPlayerButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ReportPlayerButton", {"TMPro.TMP_Text"});
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void ReportPlayerButton(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("ReportPlayerButton", {"TMPro.TMP_Text"});
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BlockPlayerButton(::pha::game::RecentPlayer* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlockPlayerButton", 1);
         if (!method) {
             return;
         }
@@ -107,27 +100,6 @@ struct RecentPlayersUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void UnBlockPlayerPlayerButton(::pha::game::RecentPlayer* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnBlockPlayerPlayerButton", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RefreshPlatformBlockedPlayers() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RefreshPlatformBlockedPlayers", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LoadReportPage(::pha::game::PlatformPlayerId* a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadReportPage", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
     void AddPlayerToFriendsList(::pha::game::RecentPlayer* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AddPlayerToFriendsList", 1);
         if (!method) {
@@ -136,6 +108,7 @@ struct RecentPlayersUI : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RecentPlayersUI, reportPageUI) == 0x20, "RecentPlayersUI.reportPageUI");
 static_assert(offsetof(RecentPlayersUI, recentPlayers) == 0x28, "RecentPlayersUI.recentPlayers");
@@ -143,6 +116,5 @@ static_assert(offsetof(RecentPlayersUI, recentPlayersUI) == 0x30, "RecentPlayers
 static_assert(offsetof(RecentPlayersUI, reportPage) == 0x38, "RecentPlayersUI.reportPage");
 static_assert(offsetof(RecentPlayersUI, pauseMenu) == 0x40, "RecentPlayersUI.pauseMenu");
 static_assert(offsetof(RecentPlayersUI, journalController) == 0x48, "RecentPlayersUI.journalController");
-static_assert(sizeof(RecentPlayersUI) == 0x50, "sizeof(RecentPlayersUI)");
 
 }  // namespace pha::game

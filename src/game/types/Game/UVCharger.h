@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_Sensor;
-
+#pragma pack(push, 1)
 struct UVCharger : ::pha::unity::MonoBehaviour {
-    ::pha::game::Micosmo_SensorToolkit_Sensor* uvSensor;  // 0x20
+    Il2CppObject* uvSensor;  // 0x20
     float uvChargeTime;  // 0x28
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* photonView;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UVCharger");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
@@ -57,25 +52,18 @@ struct UVCharger : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void UVDetected(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("UVDetected", 2);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1);
+        method.Invoke<void>(this);
     }
-    void LostUVDetection(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LostUVDetection", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(UVCharger, uvSensor) == 0x20, "UVCharger.uvSensor");
 static_assert(offsetof(UVCharger, uvChargeTime) == 0x28, "UVCharger.uvChargeTime");
-static_assert(sizeof(UVCharger) == 0x30, "sizeof(UVCharger)");
+static_assert(offsetof(UVCharger, photonView) == 0x30, "UVCharger.photonView");
 
 }  // namespace pha::game

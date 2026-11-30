@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Data_Sqlite_SqliteConnection;
-
-struct alignas(8) Mono_Data_Sqlite_SqliteTransaction : ::pha::game::System_Data_Common_DbTransaction {
-    ::pha::game::Mono_Data_Sqlite_SqliteConnection* _cnn;  // 0x18
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SqliteTransaction : ::pha::game::System_Data_Common_DbTransaction {
+    Il2CppObject* _cnn;  // 0x18
     int64_t _version;  // 0x20
-    int32_t _level;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+    Il2CppObject* _level;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SqliteTransaction");
+        return klass;
+    }
+    void Commit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Commit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Connection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Connection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Rollback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rollback", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void IssueRollback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssueRollback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool IsValid(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SqliteTransaction) == 0x30, "sizeof(Mono_Data_Sqlite_SqliteTransaction)");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteTransaction, _cnn) == 0x18, "Mono_Data_Sqlite_SqliteTransaction._cnn");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteTransaction, _version) == 0x20, "Mono_Data_Sqlite_SqliteTransaction._version");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteTransaction, _level) == 0x28, "Mono_Data_Sqlite_SqliteTransaction._level");
 
 }  // namespace pha::game

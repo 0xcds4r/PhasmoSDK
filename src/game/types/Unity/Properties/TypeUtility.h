@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Properties_TypeUtility : ::pha::il2cpp::Il2CppObject {
-};
+struct TypeUtility_ITypeConstructor;
 
-static_assert(sizeof(Unity_Properties_TypeUtility) == 0x10, "sizeof(Unity_Properties_TypeUtility)");
+#pragma pack(push, 1)
+struct Unity_Properties_TypeUtility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Properties.TypeUtility");
+        return klass;
+    }
+    static Il2CppString* GetTypeDisplayName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeDisplayName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetTypeDisplayName(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeDisplayName", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetRootType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRootType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static ::pha::game::TypeUtility_ITypeConstructor* CreateTypeConstructor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTypeConstructor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::TypeUtility_ITypeConstructor*>(a0);
+    }
+    static ::pha::game::TypeUtility_ITypeConstructor* GetTypeConstructor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeConstructor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::TypeUtility_ITypeConstructor*>(a0);
+    }
+    static bool CanBeInstantiated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanBeInstantiated", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void CheckIsAssignableFrom(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIsAssignableFrom", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void CheckCanBeInstantiated(::pha::game::TypeUtility_ITypeConstructor* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCanBeInstantiated", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

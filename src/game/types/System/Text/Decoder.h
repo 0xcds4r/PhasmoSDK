@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_DecoderFallback;
-struct System_Text_DecoderFallbackBuffer;
-
-struct alignas(8) System_Text_Decoder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Text_DecoderFallback* _fallback;  // 0x10
-    ::pha::game::System_Text_DecoderFallbackBuffer* _fallbackBuffer;  // 0x18
+#pragma pack(push, 1)
+struct System_Text_Decoder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _fallback;  // 0x10
+    Il2CppObject* _fallbackBuffer;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.Decoder");
+        return klass;
+    }
+    Il2CppObject* get_Fallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Fallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_FallbackBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FallbackBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_InternalHasFallbackBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalHasFallbackBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetCharCount(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetCharCount", {"System.Byte", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t GetCharCount(uint8_t a0, int32_t a1, int32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharCount", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    int32_t GetChars(uint8_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetChars", {"System.Byte", "System.Int32", "System.Int32", "System.Char", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t GetChars(uint8_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChars", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5);
+    }
+    int32_t GetChars(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChars", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    void Convert(uint8_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4, int32_t a5, bool a6, int32_t a7, int32_t a8, bool a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 10);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    void Convert(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, bool a4, int32_t a5, int32_t a6, bool a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_Decoder) == 0x20, "sizeof(System_Text_Decoder)");
+static_assert(offsetof(System_Text_Decoder, _fallback) == 0x10, "System_Text_Decoder._fallback");
+static_assert(offsetof(System_Text_Decoder, _fallbackBuffer) == 0x18, "System_Text_Decoder._fallbackBuffer");
 
 }  // namespace pha::game

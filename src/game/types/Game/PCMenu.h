@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,67 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct CameraFocusUI;
-struct Photon_Realtime_Player;
+struct InputAction_CallbackContext;
+struct LocalPCPlayer;
 
+#pragma pack(push, 1)
 struct PCMenu : ::pha::unity::MonoBehaviour {
-    bool isOnMenu;  // 0x20
-    uint8_t _pad_0x21[0xf];
-    ::pha::unity::LayerMask mask;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::il2cpp::Il2CppString* currentControlScheme;  // 0x38
+    bool field_20;  // 0x20
+    bool field_21;  // 0x21
+    uint8_t _pad_0x22[0x6];
+    ::pha::game::LocalPCPlayer* player;  // 0x28
+    Il2CppObject* mask;  // 0x30
+    Il2CppString* currentControlScheme;  // 0x38
+    Il2CppObject* field_40;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCMenu");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Refresh(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Refresh", 1);
+    void OnInteract(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInteract", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
-    }
-    void OnControlSchemeChanged(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnControlSchemeChanged", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* EnableInputDelay(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnableInputDelay", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void ForceIntoMenu() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ForceIntoMenu", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OpenMenu() {
         static const il2cpp::Method method = StaticClass().GetMethod("OpenMenu", 0);
@@ -96,60 +58,77 @@ struct PCMenu : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void LeaveMenu() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LeaveMenu", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void FocusOnMenu(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FocusOnMenu", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void FocusOnUI(::pha::game::CameraFocusUI* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FocusOnUI", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnInteract(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnInteract", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnPause(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPause", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnDrop(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDrop", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnMenuSecondary(Il2CppObject* a0) {
+    void OnMenuSecondary(::pha::game::InputAction_CallbackContext* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnMenuSecondary", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
+    void OnPause(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPause", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LeaveMenu(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LeaveMenu", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ForceIntoMenu() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceIntoMenu", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnControlSchemeChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnControlSchemeChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrop(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(PCMenu, isOnMenu) == 0x20, "PCMenu.isOnMenu");
+static_assert(offsetof(PCMenu, field_20) == 0x20, "PCMenu.field_20");
+static_assert(offsetof(PCMenu, field_21) == 0x21, "PCMenu.field_21");
+static_assert(offsetof(PCMenu, player) == 0x28, "PCMenu.player");
 static_assert(offsetof(PCMenu, mask) == 0x30, "PCMenu.mask");
 static_assert(offsetof(PCMenu, currentControlScheme) == 0x38, "PCMenu.currentControlScheme");
-static_assert(sizeof(PCMenu) == 0x40, "sizeof(PCMenu)");
+static_assert(offsetof(PCMenu, field_40) == 0x40, "PCMenu.field_40");
 
 }  // namespace pha::game

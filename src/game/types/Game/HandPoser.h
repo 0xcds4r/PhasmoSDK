@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,67 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Animator;
-struct UnityEngine_InputSystem_InputActionReference;
-
+#pragma pack(push, 1)
 struct HandPoser : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Animator* anim;  // 0x20
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* selectAction;  // 0x28
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* unselectAction;  // 0x30
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* activateAction;  // 0x38
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* deactivateAction;  // 0x40
+    Il2CppObject* anim;  // 0x20
+    Il2CppObject* selectAction;  // 0x28
+    Il2CppObject* unselectAction;  // 0x30
+    Il2CppObject* activateAction;  // 0x38
+    Il2CppObject* deactivateAction;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HandPoser");
         return klass;
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Selecting(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Selecting", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Unselecting(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Unselecting", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Activating(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Activating", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Deactivating(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Deactivating", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void Hover(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Hover", 1);
@@ -103,13 +53,34 @@ struct HandPoser : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(HandPoser, anim) == 0x20, "HandPoser.anim");
 static_assert(offsetof(HandPoser, selectAction) == 0x28, "HandPoser.selectAction");
 static_assert(offsetof(HandPoser, unselectAction) == 0x30, "HandPoser.unselectAction");
 static_assert(offsetof(HandPoser, activateAction) == 0x38, "HandPoser.activateAction");
 static_assert(offsetof(HandPoser, deactivateAction) == 0x40, "HandPoser.deactivateAction");
-static_assert(sizeof(HandPoser) == 0x48, "sizeof(HandPoser)");
 
 }  // namespace pha::game

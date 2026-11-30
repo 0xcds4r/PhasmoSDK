@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,32 +28,512 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataColumn;
-struct System_Data_DataColumnCollection;
-struct System_Data_DataError;
-struct System_Data_DataTable;
-
-struct alignas(8) System_Data_DataRow : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataTable* _table;  // 0x10
-    ::pha::game::System_Data_DataColumnCollection* _columns;  // 0x18
+#pragma pack(push, 1)
+struct System_Data_DataRow : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _table;  // 0x10
+    Il2CppObject* _columns;  // 0x18
     int32_t _oldRecord;  // 0x20
     int32_t _newRecord;  // 0x24
     int32_t _tempRecord;  // 0x28
     uint8_t _pad_0x2c[0x4];
     int64_t _rowID;  // 0x30
-    int32_t _action;  // 0x38
-    bool _inChangingEvent;  // 0x3c
-    bool _inDeletingEvent;  // 0x3d
-    bool _inCascade;  // 0x3e
-    uint8_t _pad_0x3f[0x1];
-    ::pha::game::System_Data_DataColumn* _lastChangedColumn;  // 0x40
+    Il2CppObject* _action;  // 0x38
+    bool _inChangingEvent() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    bool _inDeletingEvent() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3d, sizeof(value)); return value; }
+    bool _inCascade() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3e, sizeof(value)); return value; }
+    Il2CppObject* _lastChangedColumn;  // 0x40
     int32_t _countColumnChange;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_Data_DataError* _error;  // 0x50
+    Il2CppObject* _error;  // 0x50
     int32_t _rbTreeNodeId;  // 0x58
     int32_t _objectID;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataRow");
+        return klass;
+    }
+    Il2CppObject* get_LastChangedColumn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastChangedColumn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LastChangedColumn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LastChangedColumn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasPropertyChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasPropertyChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_RBTreeNodeId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RBTreeNodeId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_RBTreeNodeId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RBTreeNodeId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_RowError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RowError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_RowError(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RowError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RowErrorChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowErrorChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int64_t get_rowID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rowID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_rowID(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rowID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RowState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RowState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Table() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Table", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_Item", {"System.Int32", "System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CheckForLoops(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckForLoops", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetNestedParentCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNestedParentCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_Item", {"System.String", "System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Item(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* get_ItemArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ItemArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ItemArray", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AcceptChanges() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcceptChanges", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BeginEdit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginEdit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool BeginEditInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginEditInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CancelEdit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelEdit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CheckColumn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckColumn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CheckInTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckInTable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Delete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Delete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndEdit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndEdit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetColumnError(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetColumnError", {"System.Int32", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* GetColumnError(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetColumnError", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void ClearErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearErrors", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetColumnsInError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColumnsInError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetChildRows(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildRows", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetChildRows(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChildRows", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetDataColumn(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataColumn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetParentRow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentRow", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetParentRow(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentRow", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetNestedParentRow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNestedParentRow", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetParentRows(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentRows", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetParentRows(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentRows", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetColumnValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColumnValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetColumnValues(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColumnValues", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetKeyValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetKeyValues(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyValues", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t GetCurrentRecordNo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentRecordNo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetDefaultRecord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultRecord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetOriginalRecordNo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOriginalRecordNo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetProposedRecordNo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProposedRecordNo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetRecordFromVersion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRecordFromVersion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* GetDefaultRowVersion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultRowVersion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRecordState(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRecordState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool HasKeyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasKeyChanged", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HasKeyChanged(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasKeyChanged", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool HasVersion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasVersion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HaveValuesChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HaveValuesChanged", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool HaveValuesChanged(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HaveValuesChanged", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool IsNull(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNull", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void RejectChanges() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RejectChanges", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetLastChangedColumn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetLastChangedColumn", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetKeyValues(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKeyValues", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetNestedParentRow(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNestedParentRow", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetParentRowToDBNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParentRowToDBNull", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetParentRowToDBNull(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParentRowToDBNull", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t CopyValuesIntoStore(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyValuesIntoStore", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataRow) == 0x60, "sizeof(System_Data_DataRow)");
+static_assert(offsetof(System_Data_DataRow, _table) == 0x10, "System_Data_DataRow._table");
+static_assert(offsetof(System_Data_DataRow, _columns) == 0x18, "System_Data_DataRow._columns");
+static_assert(offsetof(System_Data_DataRow, _oldRecord) == 0x20, "System_Data_DataRow._oldRecord");
+static_assert(offsetof(System_Data_DataRow, _newRecord) == 0x24, "System_Data_DataRow._newRecord");
+static_assert(offsetof(System_Data_DataRow, _tempRecord) == 0x28, "System_Data_DataRow._tempRecord");
+static_assert(offsetof(System_Data_DataRow, _rowID) == 0x30, "System_Data_DataRow._rowID");
+static_assert(offsetof(System_Data_DataRow, _action) == 0x38, "System_Data_DataRow._action");
+static_assert(offsetof(System_Data_DataRow, _lastChangedColumn) == 0x40, "System_Data_DataRow._lastChangedColumn");
+static_assert(offsetof(System_Data_DataRow, _countColumnChange) == 0x48, "System_Data_DataRow._countColumnChange");
+static_assert(offsetof(System_Data_DataRow, _error) == 0x50, "System_Data_DataRow._error");
+static_assert(offsetof(System_Data_DataRow, _rbTreeNodeId) == 0x58, "System_Data_DataRow._rbTreeNodeId");
+static_assert(offsetof(System_Data_DataRow, _objectID) == 0x5c, "System_Data_DataRow._objectID");
 
 }  // namespace pha::game

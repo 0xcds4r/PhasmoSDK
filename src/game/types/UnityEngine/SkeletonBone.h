@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_SkeletonBone : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    ::pha::il2cpp::Il2CppString* parentName;  // 0x18
-    ::pha::unity::Vector3 position;  // 0x20
-    ::pha::unity::Quaternion rotation;  // 0x2c
-    ::pha::unity::Vector3 scale;  // 0x3c
+#pragma pack(push, 1)
+struct UnityEngine_SkeletonBone {
+    Il2CppString* name;  // 0x0
+    Il2CppString* parentName;  // 0x8
+    Il2CppObject* position;  // 0x10
+    uint8_t _pad_0x18[0x4];
+    Il2CppObject* rotation;  // 0x1c
+    uint8_t _pad_0x24[0x8];
+    Il2CppObject* scale;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SkeletonBone");
+        return klass;
+    }
+    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SkeletonBone) == 0x48, "sizeof(UnityEngine_SkeletonBone)");
+static_assert(offsetof(UnityEngine_SkeletonBone, name) == 0x0, "UnityEngine_SkeletonBone.name");
+static_assert(offsetof(UnityEngine_SkeletonBone, parentName) == 0x8, "UnityEngine_SkeletonBone.parentName");
+static_assert(offsetof(UnityEngine_SkeletonBone, position) == 0x10, "UnityEngine_SkeletonBone.position");
+static_assert(offsetof(UnityEngine_SkeletonBone, rotation) == 0x1c, "UnityEngine_SkeletonBone.rotation");
+static_assert(offsetof(UnityEngine_SkeletonBone, scale) == 0x2c, "UnityEngine_SkeletonBone.scale");
 
 }  // namespace pha::game

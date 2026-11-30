@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlNode;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaDocumentation : ::pha::game::System_Xml_Schema_XmlSchemaObject {
-    ::pha::il2cpp::Il2CppString* source;  // 0x38
-    ::pha::il2cpp::Il2CppString* language;  // 0x40
-    Il2CppArray<::pha::game::System_Xml_XmlNode*>* markup;  // 0x48
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaDocumentation : ::pha::game::System_Xml_Schema_XmlSchemaObject {
+    Il2CppString* source;  // 0x38
+    Il2CppString* language;  // 0x40
+    Il2CppObject* markup;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaDocumentation");
+        return klass;
+    }
+    void set_Source(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Source", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Language(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Language", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Markup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Markup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaDocumentation) == 0x50, "sizeof(System_Xml_Schema_XmlSchemaDocumentation)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaDocumentation, source) == 0x38, "System_Xml_Schema_XmlSchemaDocumentation.source");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaDocumentation, language) == 0x40, "System_Xml_Schema_XmlSchemaDocumentation.language");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaDocumentation, markup) == 0x48, "System_Xml_Schema_XmlSchemaDocumentation.markup");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_MultiColumnController;
-
-struct alignas(8) UnityEngine_UIElements_MultiColumnTreeViewController : ::pha::game::UnityEngine_UIElements_BaseTreeViewController {
-    ::pha::game::UnityEngine_UIElements_MultiColumnController* m_ColumnController;  // 0x58
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_MultiColumnTreeViewController : ::pha::game::UnityEngine_UIElements_BaseTreeViewController {
+    Il2CppObject* m_ColumnController;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.MultiColumnTreeViewController");
+        return klass;
+    }
+    Il2CppObject* get_columnController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_columnController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void PreRefresh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreRefresh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InvokeMakeItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeMakeItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* MakeItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void BindItem(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UnbindItem(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnbindItem", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DestroyItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyItem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PrepareView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareView", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_MultiColumnTreeViewController) == 0x60, "sizeof(UnityEngine_UIElements_MultiColumnTreeViewController)");
+static_assert(offsetof(UnityEngine_UIElements_MultiColumnTreeViewController, m_ColumnController) == 0x68, "UnityEngine_UIElements_MultiColumnTreeViewController.m_ColumnController");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,120 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-
-struct alignas(8) Mono_Security_ASN1 : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Security_ASN1 : ::pha::il2cpp::Il2CppObject {
     uint8_t m_nTag;  // 0x10
     uint8_t _pad_0x11[0x7];
-    Il2CppArray<uint8_t>* m_aValue;  // 0x18
-    ::pha::game::System_Collections_ArrayList* elist;  // 0x20
+    uint8_t m_aValue;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    Il2CppObject* elist;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.ASN1");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t get_Tag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Tag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint8_t get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_Value(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CompareArray(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool CompareValue(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t GetBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void Decode(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void DecodeTLV(uint8_t a0, int32_t a1, uint8_t a2, int32_t a3, uint8_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecodeTLV", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Element(int32_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Element", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_ASN1) == 0x28, "sizeof(Mono_Security_ASN1)");
+static_assert(offsetof(Mono_Security_ASN1, m_nTag) == 0x10, "Mono_Security_ASN1.m_nTag");
+static_assert(offsetof(Mono_Security_ASN1, m_aValue) == 0x18, "Mono_Security_ASN1.m_aValue");
+static_assert(offsetof(Mono_Security_ASN1, elist) == 0x20, "Mono_Security_ASN1.elist");
 
 }  // namespace pha::game

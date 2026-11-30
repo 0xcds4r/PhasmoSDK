@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,104 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_CameraController;
-struct UnityEngine_Animator;
-struct UnityEngine_CharacterController;
-
-struct alignas(8) RootMotion_Demos_SimpleLocomotion : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_CameraController* cameraController;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_Demos_SimpleLocomotion : ::pha::unity::MonoBehaviour {
+    Il2CppObject* cameraController;  // 0x20
     float accelerationTime;  // 0x28
     float turnTime;  // 0x2c
     bool walkByDefault;  // 0x30
     uint8_t _pad_0x31[0x3];
-    int32_t rotationMode;  // 0x34
+    ::pha::game::SimpleLocomotion_RotationMode rotationMode;  // 0x34
     float moveSpeed;  // 0x38
-    bool _isGrounded_k__BackingField;  // 0x3c
-    uint8_t _pad_0x3d[0x3];
-    ::pha::game::UnityEngine_Animator* animator;  // 0x40
+    uint8_t _pad_0x3c[0x4];
+    Il2CppObject* animator;  // 0x40
     float speed;  // 0x48
     float angleVel;  // 0x4c
     float speedVel;  // 0x50
-    ::pha::unity::Vector3 linearTargetDirection;  // 0x54
-    ::pha::game::UnityEngine_CharacterController* characterController;  // 0x60
+    Il2CppObject* linearTargetDirection;  // 0x54
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* characterController;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.SimpleLocomotion");
+        return klass;
+    }
+    bool get_isGrounded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isGrounded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isGrounded(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isGrounded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Rotate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rotate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Move() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Move", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetInputVector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInputVector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetInputVectorRaw() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInputVectorRaw", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_SimpleLocomotion) == 0x68, "sizeof(RootMotion_Demos_SimpleLocomotion)");
+static_assert(offsetof(RootMotion_Demos_SimpleLocomotion, cameraController) == 0x20, "RootMotion_Demos_SimpleLocomotion.cameraController");
+static_assert(offsetof(RootMotion_Demos_SimpleLocomotion, accelerationTime) == 0x28, "RootMotion_Demos_SimpleLocomotion.accelerationTime");
+static_assert(offsetof(RootMotion_Demos_SimpleLocomotion, turnTime) == 0x2c, "RootMotion_Demos_SimpleLocomotion.turnTime");
+static_assert(offsetof(RootMotion_Demos_SimpleLocomotion, walkByDefault) == 0x30, "RootMotion_Demos_SimpleLocomotion.walkByDefault");
+static_assert(offsetof(RootMotion_Demos_SimpleLocomotion, rotationMode) == 0x34, "RootMotion_Demos_SimpleLocomotion.rotationMode");
+static_assert(offsetof(RootMotion_Demos_SimpleLocomotion, moveSpeed) == 0x38, "RootMotion_Demos_SimpleLocomotion.moveSpeed");
+static_assert(offsetof(RootMotion_Demos_SimpleLocomotion, animator) == 0x40, "RootMotion_Demos_SimpleLocomotion.animator");
+static_assert(offsetof(RootMotion_Demos_SimpleLocomotion, speed) == 0x48, "RootMotion_Demos_SimpleLocomotion.speed");
+static_assert(offsetof(RootMotion_Demos_SimpleLocomotion, angleVel) == 0x4c, "RootMotion_Demos_SimpleLocomotion.angleVel");
+static_assert(offsetof(RootMotion_Demos_SimpleLocomotion, speedVel) == 0x50, "RootMotion_Demos_SimpleLocomotion.speedVel");
+static_assert(offsetof(RootMotion_Demos_SimpleLocomotion, linearTargetDirection) == 0x54, "RootMotion_Demos_SimpleLocomotion.linearTargetDirection");
+static_assert(offsetof(RootMotion_Demos_SimpleLocomotion, characterController) == 0x60, "RootMotion_Demos_SimpleLocomotion.characterController");
 
 }  // namespace pha::game

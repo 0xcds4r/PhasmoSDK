@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner;
-
-struct alignas(8) VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner* ThumbDefiner;  // 0x20
-    ::pha::game::VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner* IndexDefiner;  // 0x28
-    ::pha::game::VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner* MiddleDefiner;  // 0x30
-    ::pha::game::VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner* RingDefiner;  // 0x38
-    ::pha::game::VIVE_OpenXR_Toolkits_CustomGesture_FingerStatusDefiner* PinkyDefiner;  // 0x40
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ThumbDefiner;  // 0x20
+    Il2CppObject* IndexDefiner;  // 0x28
+    Il2CppObject* MiddleDefiner;  // 0x30
+    Il2CppObject* RingDefiner;  // 0x38
+    Il2CppObject* PinkyDefiner;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.CustomGesture.CustomGestureManager");
+        return klass;
+    }
+    static Il2CppObject* NewHandJointArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NewHandJointArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetHandJointLocations(::pha::game::CGEnums_HandFlag a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHandJointLocations", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void Update_HandJoints(::pha::game::CGEnums_HandFlag a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update_HandJoints", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    ::pha::game::CGEnums_FingerStatus GetFingerStatus(::pha::game::CGEnums_HandFlag a0, ::pha::game::CGEnums_FingerFlag a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFingerStatus", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::CGEnums_FingerStatus>(this, a0, a1);
+    }
+    static float GetAngleofHandNode(::pha::game::CGEnums_HandFlag a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAngleofHandNode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager) == 0x48, "sizeof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager, ThumbDefiner) == 0x20, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager.ThumbDefiner");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager, IndexDefiner) == 0x28, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager.IndexDefiner");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager, MiddleDefiner) == 0x30, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager.MiddleDefiner");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager, RingDefiner) == 0x38, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager.RingDefiner");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager, PinkyDefiner) == 0x40, "VIVE_OpenXR_Toolkits_CustomGesture_CustomGestureManager.PinkyDefiner");
 
 }  // namespace pha::game

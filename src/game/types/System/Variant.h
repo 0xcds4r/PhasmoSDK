@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/BRECORD.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,33 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Variant : ::pha::il2cpp::Il2CppObject {
-    int16_t vt;  // 0x10
-    uint16_t wReserved1;  // 0x12
-    uint16_t wReserved2;  // 0x14
-    uint16_t wReserved3;  // 0x16
-    int64_t llVal;  // 0x18
-    int32_t lVal;  // 0x20
-    uint8_t bVal;  // 0x24
-    uint8_t _pad_0x25[0x1];
-    int16_t iVal;  // 0x26
-    float fltVal;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    double dblVal;  // 0x30
-    int16_t boolVal;  // 0x38
-    uint8_t _pad_0x3a[0x6];
-    intptr_t bstrVal;  // 0x40
-    int8_t cVal;  // 0x48
-    uint8_t _pad_0x49[0x1];
-    uint16_t uiVal;  // 0x4a
-    uint32_t ulVal;  // 0x4c
-    uint64_t ullVal;  // 0x50
-    int32_t intVal;  // 0x58
-    uint32_t uintVal;  // 0x5c
-    intptr_t pdispVal;  // 0x60
-    ::pha::game::System_BRECORD bRecord;  // 0x68
+#pragma pack(push, 1)
+struct System_Variant {
+    int16_t vt;  // 0x0
+    uint16_t wReserved1;  // 0x2
+    uint16_t wReserved2;  // 0x4
+    uint16_t wReserved3;  // 0x6
+    int64_t llVal;  // 0x8
+    int32_t lVal() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint8_t bVal() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    int16_t iVal() const { int16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    float fltVal() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    double dblVal() const { double value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    int16_t boolVal() const { int16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    Il2CppObject* bstrVal() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    int8_t cVal() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint16_t uiVal() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint32_t ulVal() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint64_t ullVal() const { uint64_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    int32_t intVal() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint32_t uintVal() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    Il2CppObject* pdispVal() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    Il2CppObject* bRecord() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Variant");
+        return klass;
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Variant) == 0x78, "sizeof(System_Variant)");
+static_assert(offsetof(System_Variant, vt) == 0x0, "System_Variant.vt");
+static_assert(offsetof(System_Variant, wReserved1) == 0x2, "System_Variant.wReserved1");
+static_assert(offsetof(System_Variant, wReserved2) == 0x4, "System_Variant.wReserved2");
+static_assert(offsetof(System_Variant, wReserved3) == 0x6, "System_Variant.wReserved3");
+static_assert(offsetof(System_Variant, llVal) == 0x8, "System_Variant.llVal");
 
 }  // namespace pha::game

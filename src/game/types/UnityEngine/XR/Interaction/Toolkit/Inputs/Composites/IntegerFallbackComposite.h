@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/Inputs/Composites/FallbackComposite_int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Inputs_Composites_IntegerFallbackComposite : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Inputs_Composites_FallbackComposite_int_ {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Inputs_Composites_IntegerFallbackComposite : ::pha::il2cpp::Il2CppObject {
     int32_t first;  // 0x10
     int32_t second;  // 0x14
     int32_t third;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.Composites.IntegerFallbackComposite");
+        return klass;
+    }
+    int32_t ReadValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Composites_IntegerFallbackComposite) == 0x20, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Composites_IntegerFallbackComposite)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Composites_IntegerFallbackComposite, first) == 0x10, "UnityEngine_XR_Interaction_Toolkit_Inputs_Composites_IntegerFallbackComposite.first");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Composites_IntegerFallbackComposite, second) == 0x14, "UnityEngine_XR_Interaction_Toolkit_Inputs_Composites_IntegerFallbackComposite.second");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Inputs_Composites_IntegerFallbackComposite, third) == 0x18, "UnityEngine_XR_Interaction_Toolkit_Inputs_Composites_IntegerFallbackComposite.third");
 
 }  // namespace pha::game

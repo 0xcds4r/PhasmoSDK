@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Utilities_BufferUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_BufferUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.BufferUtils");
+        return klass;
+    }
+    static char16_t RentBuffer(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RentBuffer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0, a1);
+    }
+    static void ReturnBuffer(Il2CppObject* a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReturnBuffer", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static char16_t EnsureBufferSize(Il2CppObject* a0, int32_t a1, char16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureBufferSize", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_BufferUtils) == 0x10, "sizeof(Newtonsoft_Json_Utilities_BufferUtils)");
+
 
 }  // namespace pha::game

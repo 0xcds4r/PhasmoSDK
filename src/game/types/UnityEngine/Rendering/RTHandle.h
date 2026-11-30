@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/RTHandleProperties.h"
-#include "game/types/UnityEngine/Rendering/RenderTargetIdentifier.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,32 +28,203 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RenderTexture;
-struct UnityEngine_Rendering_RTHandleSystem;
-struct UnityEngine_Rendering_ScaleFunc;
-struct UnityEngine_Texture;
-
-struct alignas(8) UnityEngine_Rendering_RTHandle : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_RTHandleSystem* m_Owner;  // 0x10
-    ::pha::game::UnityEngine_RenderTexture* m_RT;  // 0x18
-    ::pha::game::UnityEngine_Texture* m_ExternalTexture;  // 0x20
-    ::pha::game::UnityEngine_Rendering_RenderTargetIdentifier m_NameID;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_RTHandle : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Owner;  // 0x10
+    Il2CppObject* m_RT;  // 0x18
+    Il2CppObject* m_ExternalTexture;  // 0x20
+    Il2CppObject* m_NameID;  // 0x28
+    uint8_t _pad_0x30[0x20];
     bool m_EnableMSAA;  // 0x50
     bool m_EnableRandomWrite;  // 0x51
     bool m_EnableHWDynamicScale;  // 0x52
-    uint8_t _pad_0x53[0x5];
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x58
+    bool m_RTHasOwnership;  // 0x53
+    uint8_t _pad_0x54[0x4];
+    Il2CppString* m_Name;  // 0x58
     bool m_UseCustomHandleScales;  // 0x60
-    uint8_t _pad_0x61[0x7];
-    ::pha::game::UnityEngine_Rendering_RTHandleProperties m_CustomHandleProperties;  // 0x68
-    ::pha::unity::Vector2 _scaleFactor_k__BackingField;  // 0x98
-    ::pha::game::UnityEngine_Rendering_ScaleFunc* scaleFunc;  // 0xa0
-    bool _useScaling_k__BackingField;  // 0xa8
-    uint8_t _pad_0xa9[0x3];
-    ::pha::unity::Vector2Int _referenceSize_k__BackingField;  // 0xac
-    uint8_t _tail_0xb4[0x4];
+    uint8_t _pad_0x61[0x3];
+    Il2CppObject* m_CustomHandleProperties;  // 0x64
+    uint8_t _pad_0x6c[0x34];
+    Il2CppObject* scaleFunc;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.RTHandle");
+        return klass;
+    }
+    void SetCustomHandleProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomHandleProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearCustomHandleProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearCustomHandleProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_scaleFactor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleFactor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scaleFactor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleFactor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useScaling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useScaling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useScaling(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useScaling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_referenceSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_referenceSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_referenceSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_referenceSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rtHandleProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rtHandleProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_rt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_externalTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_externalTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_nameID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nameID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_isMSAAEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isMSAAEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetRenderTexture(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderTexture", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetTexture", {"UnityEngine.Texture"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetInstanceID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstanceID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetScaledSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScaledSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetScaledSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScaledSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SwitchToFastMemory(Il2CppObject* a0, float a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchToFastMemory", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void CopyToFastMemory(Il2CppObject* a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyToFastMemory", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SwitchOutFastMemory(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchOutFastMemory", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_RTHandle) == 0xb8, "sizeof(UnityEngine_Rendering_RTHandle)");
+static_assert(offsetof(UnityEngine_Rendering_RTHandle, m_Owner) == 0x10, "UnityEngine_Rendering_RTHandle.m_Owner");
+static_assert(offsetof(UnityEngine_Rendering_RTHandle, m_RT) == 0x18, "UnityEngine_Rendering_RTHandle.m_RT");
+static_assert(offsetof(UnityEngine_Rendering_RTHandle, m_ExternalTexture) == 0x20, "UnityEngine_Rendering_RTHandle.m_ExternalTexture");
+static_assert(offsetof(UnityEngine_Rendering_RTHandle, m_NameID) == 0x28, "UnityEngine_Rendering_RTHandle.m_NameID");
+static_assert(offsetof(UnityEngine_Rendering_RTHandle, m_EnableMSAA) == 0x50, "UnityEngine_Rendering_RTHandle.m_EnableMSAA");
+static_assert(offsetof(UnityEngine_Rendering_RTHandle, m_EnableRandomWrite) == 0x51, "UnityEngine_Rendering_RTHandle.m_EnableRandomWrite");
+static_assert(offsetof(UnityEngine_Rendering_RTHandle, m_EnableHWDynamicScale) == 0x52, "UnityEngine_Rendering_RTHandle.m_EnableHWDynamicScale");
+static_assert(offsetof(UnityEngine_Rendering_RTHandle, m_RTHasOwnership) == 0x53, "UnityEngine_Rendering_RTHandle.m_RTHasOwnership");
+static_assert(offsetof(UnityEngine_Rendering_RTHandle, m_Name) == 0x58, "UnityEngine_Rendering_RTHandle.m_Name");
+static_assert(offsetof(UnityEngine_Rendering_RTHandle, m_UseCustomHandleScales) == 0x60, "UnityEngine_Rendering_RTHandle.m_UseCustomHandleScales");
+static_assert(offsetof(UnityEngine_Rendering_RTHandle, m_CustomHandleProperties) == 0x64, "UnityEngine_Rendering_RTHandle.m_CustomHandleProperties");
+static_assert(offsetof(UnityEngine_Rendering_RTHandle, scaleFunc) == 0xa0, "UnityEngine_Rendering_RTHandle.scaleFunc");
 
 }  // namespace pha::game

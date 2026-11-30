@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/UIManager/Containers/Internal_UIContainerComponent_UIView_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,161 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Signals_SignalReceiver;
-struct Doozy_Runtime_UIManager_UIViewId;
+struct u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_;
 
-struct alignas(8) Doozy_Runtime_UIManager_Containers_UIView : ::pha::game::Doozy_Runtime_UIManager_Containers_Internal_UIContainerComponent_UIView_ {
-    ::pha::game::Doozy_Runtime_Signals_SignalReceiver* _receiver_k__BackingField;  // 0x110
-    ::pha::game::Doozy_Runtime_UIManager_UIViewId* Id;  // 0x118
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Containers_UIView : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x100];
+    Il2CppObject* field_110;  // 0x110
+    Il2CppObject* field_118;  // 0x118
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Containers.UIView");
+        return klass;
+    }
+    static void ShowCategory(Il2CppString* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShowCategory", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ShowCategory(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShowCategory", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Hide(Il2CppString* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hide", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Hide(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hide", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Show(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Show", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_visibleViews() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visibleViews", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void Show(Il2CppString* a0, Il2CppString* a1, bool a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Show", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* GetViews(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetViews", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void HideCategory(Il2CppString* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HideCategory", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Show(Il2CppString* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Show", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Hide(Il2CppString* a0, Il2CppString* a1, bool a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hide", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void HideAllViews(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HideAllViews", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_* get_stream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_*>();
+    }
+    static void HideCategory(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HideCategory", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetAllViewsInCategory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllViewsInCategory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetViews(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetViews", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* get_hiddenViews() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hiddenViews", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void HideAllViews(bool a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HideAllViews", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Containers_UIView) == 0x120, "sizeof(Doozy_Runtime_UIManager_Containers_UIView)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIView, field_110) == 0x110, "Doozy_Runtime_UIManager_Containers_UIView.field_110");
+static_assert(offsetof(Doozy_Runtime_UIManager_Containers_UIView, field_118) == 0x118, "Doozy_Runtime_UIManager_Containers_UIView.field_118");
 
 }  // namespace pha::game

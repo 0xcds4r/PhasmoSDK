@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_StringBuilder;
-
-struct alignas(8) PlayerLoopInterface___c__DisplayClass12_0 : ::pha::il2cpp::Il2CppObject {
-    int32_t depth;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Text_StringBuilder* sb;  // 0x18
+#pragma pack(push, 1)
+struct PlayerLoopInterface___c__DisplayClass12_0 {
+    int32_t depth;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    Il2CppObject* sb;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PlayerLoopInterface.__c__DisplayClass12_0");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(PlayerLoopInterface___c__DisplayClass12_0) == 0x20, "sizeof(PlayerLoopInterface___c__DisplayClass12_0)");
+static_assert(offsetof(PlayerLoopInterface___c__DisplayClass12_0, depth) == 0x0, "PlayerLoopInterface___c__DisplayClass12_0.depth");
+static_assert(offsetof(PlayerLoopInterface___c__DisplayClass12_0, sb) == 0x8, "PlayerLoopInterface___c__DisplayClass12_0.sb");
 
 }  // namespace pha::game

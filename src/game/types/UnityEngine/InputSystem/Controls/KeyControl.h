@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Controls_KeyControl : ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl {
-    int32_t _keyCode_k__BackingField;  // 0x1c0
-    int32_t m_ScanCode;  // 0x1c4
-};
+struct Key;
 
-static_assert(sizeof(UnityEngine_InputSystem_Controls_KeyControl) == 0x1c8, "sizeof(UnityEngine_InputSystem_Controls_KeyControl)");
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Controls_KeyControl : ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl {
+    uint8_t _pad_0x148[0x4];
+    int32_t m_ScanCode;  // 0x14c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Controls.KeyControl");
+        return klass;
+    }
+    ::pha::game::Key* get_keyCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_keyCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Key*>(this);
+    }
+    void set_keyCode(::pha::game::Key* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_keyCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_scanCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scanCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void RefreshConfiguration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshConfiguration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(UnityEngine_InputSystem_Controls_KeyControl, m_ScanCode) == 0x14c, "UnityEngine_InputSystem_Controls_KeyControl.m_ScanCode");
 
 }  // namespace pha::game

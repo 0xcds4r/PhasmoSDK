@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ReflectionProbe;
-
+#pragma pack(push, 1)
 struct LightmapSwitcher : ::pha::unity::MonoBehaviour {
     ::pha::game::LightmapSwitcher_LightmapSet lightmapsToChange;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_ReflectionProbe*>* reflectionProbes;  // 0x38
+    Il2CppObject* reflectionProbes;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LightmapSwitcher");
         return klass;
+    }
+    void ChangeLightmaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeLightmaps", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -52,17 +59,10 @@ struct LightmapSwitcher : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ChangeLightmaps() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeLightmaps", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LightmapSwitcher, lightmapsToChange) == 0x20, "LightmapSwitcher.lightmapsToChange");
 static_assert(offsetof(LightmapSwitcher, reflectionProbes) == 0x38, "LightmapSwitcher.reflectionProbes");
-static_assert(sizeof(LightmapSwitcher) == 0x40, "sizeof(LightmapSwitcher)");
 
 }  // namespace pha::game

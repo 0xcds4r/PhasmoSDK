@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,163 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaAttribute;
-struct System_Xml_Schema_XmlSchemaElement;
-struct System_Xml_Schema_XmlSchemaSimpleType;
-struct System_Xml_Schema_XmlSchemaType;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaInfo : ::pha::il2cpp::Il2CppObject {
     bool isDefault;  // 0x10
     bool isNil;  // 0x11
     uint8_t _pad_0x12[0x6];
-    ::pha::game::System_Xml_Schema_XmlSchemaElement* schemaElement;  // 0x18
-    ::pha::game::System_Xml_Schema_XmlSchemaAttribute* schemaAttribute;  // 0x20
-    ::pha::game::System_Xml_Schema_XmlSchemaType* schemaType;  // 0x28
-    ::pha::game::System_Xml_Schema_XmlSchemaSimpleType* memberType;  // 0x30
-    int32_t validity;  // 0x38
-    int32_t contentType;  // 0x3c
+    Il2CppObject* schemaElement;  // 0x18
+    Il2CppObject* schemaAttribute;  // 0x20
+    Il2CppObject* schemaType;  // 0x28
+    Il2CppObject* memberType;  // 0x30
+    Il2CppObject* validity;  // 0x38
+    Il2CppObject* contentType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaInfo");
+        return klass;
+    }
+    Il2CppObject* get_Validity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Validity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Validity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Validity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDefault", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsDefault(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsDefault", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsNil() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNil", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsNil(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsNil", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MemberType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemberType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MemberType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MemberType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SchemaType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SchemaType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SchemaType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SchemaElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SchemaElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SchemaElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SchemaAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SchemaAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SchemaAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ContentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_XmlType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_HasDefaultValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasDefaultValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsUnionType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUnionType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaInfo) == 0x40, "sizeof(System_Xml_Schema_XmlSchemaInfo)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInfo, isDefault) == 0x10, "System_Xml_Schema_XmlSchemaInfo.isDefault");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInfo, isNil) == 0x11, "System_Xml_Schema_XmlSchemaInfo.isNil");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInfo, schemaElement) == 0x18, "System_Xml_Schema_XmlSchemaInfo.schemaElement");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInfo, schemaAttribute) == 0x20, "System_Xml_Schema_XmlSchemaInfo.schemaAttribute");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInfo, schemaType) == 0x28, "System_Xml_Schema_XmlSchemaInfo.schemaType");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInfo, memberType) == 0x30, "System_Xml_Schema_XmlSchemaInfo.memberType");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaInfo, validity) == 0x38, "System_Xml_Schema_XmlSchemaInfo.validity");
 
 }  // namespace pha::game

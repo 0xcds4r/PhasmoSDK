@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/ProfilerStats/StatInfo.h"
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,44 +28,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ProfilerStats_Serialization_TransformDataHeader;
-
-struct alignas(8) ProfilerStats_Serialization_StatsDataHeader : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* Platform;  // 0x10
-    ::pha::il2cpp::Il2CppString* AppVersion;  // 0x18
-    ::pha::il2cpp::Il2CppString* BuildGUID;  // 0x20
-    ::pha::il2cpp::Il2CppString* CompanyName;  // 0x28
-    ::pha::il2cpp::Il2CppString* ProductName;  // 0x30
-    ::pha::il2cpp::Il2CppString* InstallerName;  // 0x38
-    ::pha::il2cpp::Il2CppString* UnityVersion;  // 0x40
-    int32_t BuildType;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::il2cpp::Il2CppString* DeviceIdentifier;  // 0x50
+#pragma pack(push, 1)
+struct ProfilerStats_Serialization_StatsDataHeader : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* Platform;  // 0x10
+    Il2CppString* AppVersion;  // 0x18
+    Il2CppString* BuildGUID;  // 0x20
+    Il2CppString* CompanyName;  // 0x28
+    Il2CppString* ProductName;  // 0x30
+    Il2CppString* InstallerName;  // 0x38
+    Il2CppString* UnityVersion;  // 0x40
+    Il2CppObject* BuildType;  // 0x48
+    Il2CppString* DeviceIdentifier;  // 0x50
     int32_t TargetFramerate;  // 0x58
     int32_t VSyncCount;  // 0x5c
     int32_t ScreenWidth;  // 0x60
     int32_t ScreenHeight;  // 0x64
-    ::pha::il2cpp::Il2CppString* FullscreenMode;  // 0x68
+    Il2CppString* FullscreenMode;  // 0x68
     int64_t StartTimeTicks;  // 0x70
-    ::pha::game::System_DateTime StartTime;  // 0x78
+    Il2CppObject* StartTime;  // 0x78
     int32_t ValueUpdateInterval;  // 0x80
     int32_t ValueCacheSize;  // 0x84
     int32_t StateCount;  // 0x88
     uint8_t _pad_0x8c[0x4];
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* States;  // 0x90
-    ::pha::game::ProfilerStats_StatInfo RecordedTimeSinceStartups;  // 0x98
-    ::pha::game::ProfilerStats_StatInfo RecordedDeltaTimes;  // 0xd8
+    Il2CppString* States;  // 0x90
+    Il2CppObject* RecordedTimeSinceStartups;  // 0x98
+    uint8_t _pad_0xa0[0x38];
+    Il2CppObject* RecordedDeltaTimes;  // 0xd8
+    uint8_t _pad_0xe0[0x38];
     int32_t StatsCount;  // 0x118
     uint8_t _pad_0x11c[0x4];
-    Il2CppArray<::pha::game::ProfilerStats_StatInfo*>* RecordedStats;  // 0x120
+    Il2CppObject* RecordedStats;  // 0x120
     int32_t SkippedStatsCount;  // 0x128
     uint8_t _pad_0x12c[0x4];
-    Il2CppArray<::pha::game::ProfilerStats_StatInfo*>* SkippedStats;  // 0x130
+    Il2CppObject* SkippedStats;  // 0x130
     int32_t TransformsCount;  // 0x138
     uint8_t _pad_0x13c[0x4];
-    Il2CppArray<::pha::game::ProfilerStats_Serialization_TransformDataHeader*>* Transforms;  // 0x140
+    Il2CppObject* Transforms;  // 0x140
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.StatsDataHeader");
+        return klass;
+    }
+    int32_t GetTransformValuesCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTransformValuesCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization_StatsDataHeader) == 0x148, "sizeof(ProfilerStats_Serialization_StatsDataHeader)");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, Platform) == 0x10, "ProfilerStats_Serialization_StatsDataHeader.Platform");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, AppVersion) == 0x18, "ProfilerStats_Serialization_StatsDataHeader.AppVersion");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, BuildGUID) == 0x20, "ProfilerStats_Serialization_StatsDataHeader.BuildGUID");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, CompanyName) == 0x28, "ProfilerStats_Serialization_StatsDataHeader.CompanyName");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, ProductName) == 0x30, "ProfilerStats_Serialization_StatsDataHeader.ProductName");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, InstallerName) == 0x38, "ProfilerStats_Serialization_StatsDataHeader.InstallerName");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, UnityVersion) == 0x40, "ProfilerStats_Serialization_StatsDataHeader.UnityVersion");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, BuildType) == 0x48, "ProfilerStats_Serialization_StatsDataHeader.BuildType");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, DeviceIdentifier) == 0x50, "ProfilerStats_Serialization_StatsDataHeader.DeviceIdentifier");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, TargetFramerate) == 0x58, "ProfilerStats_Serialization_StatsDataHeader.TargetFramerate");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, VSyncCount) == 0x5c, "ProfilerStats_Serialization_StatsDataHeader.VSyncCount");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, ScreenWidth) == 0x60, "ProfilerStats_Serialization_StatsDataHeader.ScreenWidth");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, ScreenHeight) == 0x64, "ProfilerStats_Serialization_StatsDataHeader.ScreenHeight");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, FullscreenMode) == 0x68, "ProfilerStats_Serialization_StatsDataHeader.FullscreenMode");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, StartTimeTicks) == 0x70, "ProfilerStats_Serialization_StatsDataHeader.StartTimeTicks");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, StartTime) == 0x78, "ProfilerStats_Serialization_StatsDataHeader.StartTime");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, ValueUpdateInterval) == 0x80, "ProfilerStats_Serialization_StatsDataHeader.ValueUpdateInterval");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, ValueCacheSize) == 0x84, "ProfilerStats_Serialization_StatsDataHeader.ValueCacheSize");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, StateCount) == 0x88, "ProfilerStats_Serialization_StatsDataHeader.StateCount");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, States) == 0x90, "ProfilerStats_Serialization_StatsDataHeader.States");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, RecordedTimeSinceStartups) == 0x98, "ProfilerStats_Serialization_StatsDataHeader.RecordedTimeSinceStartups");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, RecordedDeltaTimes) == 0xd8, "ProfilerStats_Serialization_StatsDataHeader.RecordedDeltaTimes");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, StatsCount) == 0x118, "ProfilerStats_Serialization_StatsDataHeader.StatsCount");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, RecordedStats) == 0x120, "ProfilerStats_Serialization_StatsDataHeader.RecordedStats");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, SkippedStatsCount) == 0x128, "ProfilerStats_Serialization_StatsDataHeader.SkippedStatsCount");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, SkippedStats) == 0x130, "ProfilerStats_Serialization_StatsDataHeader.SkippedStats");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, TransformsCount) == 0x138, "ProfilerStats_Serialization_StatsDataHeader.TransformsCount");
+static_assert(offsetof(ProfilerStats_Serialization_StatsDataHeader, Transforms) == 0x140, "ProfilerStats_Serialization_StatsDataHeader.Transforms");
 
 }  // namespace pha::game

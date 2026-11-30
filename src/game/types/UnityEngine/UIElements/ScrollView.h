@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,60 +30,678 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_EventCallback_PointerMoveEvent_;
-struct UnityEngine_UIElements_EventCallback_PointerUpEvent_;
-struct UnityEngine_UIElements_IVisualElementScheduledItem;
-struct UnityEngine_UIElements_Scroller;
-
-struct alignas(8) UnityEngine_UIElements_ScrollView : ::pha::game::UnityEngine_UIElements_VisualElement {
-    int32_t m_FirstLayoutPass;  // 0x3c8
-    int32_t m_HorizontalScrollerVisibility;  // 0x3cc
-    int32_t m_VerticalScrollerVisibility;  // 0x3d0
-    uint8_t _pad_0x3d4[0x4];
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_AttachedRootVisualContainer;  // 0x3d8
-    float m_SingleLineHeight;  // 0x3e0
-    bool m_MouseWheelScrollSizeIsInline;  // 0x3e4
-    uint8_t _pad_0x3e5[0x3];
-    float m_HorizontalPageSize;  // 0x3e8
-    float m_VerticalPageSize;  // 0x3ec
-    float m_MouseWheelScrollSize;  // 0x3f0
-    float m_ScrollDecelerationRate;  // 0x3f4
-    float k_ScaledPixelsPerPointMultiplier;  // 0x3f8
-    float k_TouchScrollInertiaBaseTimeInterval;  // 0x3fc
-    float m_Elasticity;  // 0x400
-    int32_t m_TouchScrollBehavior;  // 0x404
-    int32_t m_NestedInteractionKind;  // 0x408
-    uint8_t _pad_0x40c[0x4];
-    int64_t m_ElasticAnimationIntervalMs;  // 0x410
-    ::pha::game::UnityEngine_UIElements_VisualElement* _contentViewport_k__BackingField;  // 0x418
-    ::pha::game::UnityEngine_UIElements_Scroller* _horizontalScroller_k__BackingField;  // 0x420
-    ::pha::game::UnityEngine_UIElements_Scroller* _verticalScroller_k__BackingField;  // 0x428
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_ContentContainer;  // 0x430
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_ContentAndVerticalScrollContainer;  // 0x438
-    float previousVerticalTouchScrollTimeStamp;  // 0x440
-    float previousHorizontalTouchScrollTimeStamp;  // 0x444
-    float elapsedTimeSinceLastVerticalTouchScroll;  // 0x448
-    float elapsedTimeSinceLastHorizontalTouchScroll;  // 0x44c
-    int32_t m_Mode;  // 0x450
-    uint8_t _pad_0x454[0x4];
-    ::pha::game::UnityEngine_UIElements_IVisualElementScheduledItem* m_ScheduledLayoutPassResetItem;  // 0x458
-    ::pha::unity::Vector2 m_StartPosition;  // 0x460
-    ::pha::unity::Vector2 m_PointerStartPosition;  // 0x468
-    ::pha::unity::Vector2 m_Velocity;  // 0x470
-    ::pha::unity::Vector2 m_SpringBackVelocity;  // 0x478
-    ::pha::unity::Vector2 m_LowBounds;  // 0x480
-    ::pha::unity::Vector2 m_HighBounds;  // 0x488
-    float m_LastVelocityLerpTime;  // 0x490
-    bool m_StartedMoving;  // 0x494
-    bool m_TouchPointerMoveAllowed;  // 0x495
-    bool m_TouchStoppedVelocity;  // 0x496
-    uint8_t _pad_0x497[0x1];
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_CapturedTarget;  // 0x498
-    ::pha::game::UnityEngine_UIElements_EventCallback_PointerMoveEvent_* m_CapturedTargetPointerMoveCallback;  // 0x4a0
-    ::pha::game::UnityEngine_UIElements_EventCallback_PointerUpEvent_* m_CapturedTargetPointerUpCallback;  // 0x4a8
-    ::pha::game::UnityEngine_UIElements_IVisualElementScheduledItem* m_PostPointerUpAnimation;  // 0x4b0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ScrollView : ::pha::game::UnityEngine_UIElements_VisualElement {
+    int32_t m_FirstLayoutPass;  // 0x4a8
+    Il2CppObject* m_HorizontalScrollerVisibility;  // 0x4ac
+    Il2CppObject* m_VerticalScrollerVisibility() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4b0, sizeof(value)); return value; }
+    uint8_t _pad_0x4b4[0x4];
+    int64_t m_ElasticAnimationIntervalMs;  // 0x4b8
+    Il2CppObject* m_AttachedRootVisualContainer;  // 0x4c0
+    float m_SingleLineHeight;  // 0x4c8
+    bool m_SingleLineHeightDirtyFlag;  // 0x4cc
+    bool m_MouseWheelScrollSizeIsInline;  // 0x4cd
+    uint8_t _pad_0x4ce[0x2];
+    Il2CppObject* m_ScrollOffset;  // 0x4d0
+    float m_HorizontalPageSize;  // 0x4d8
+    float m_VerticalPageSize;  // 0x4dc
+    float m_MouseWheelScrollSize;  // 0x4e0
+    float m_ScrollDecelerationRate;  // 0x4e4
+    float k_ScaledPixelsPerPointMultiplier;  // 0x4e8
+    float k_TouchScrollInertiaBaseTimeInterval;  // 0x4ec
+    float m_Elasticity;  // 0x4f0
+    ::pha::game::ScrollView_TouchScrollBehavior m_TouchScrollBehavior;  // 0x4f4
+    ::pha::game::ScrollView_NestedInteractionKind m_NestedInteractionKind;  // 0x4f8
+    uint8_t _pad_0x4fc[0x1c];
+    Il2CppObject* m_ContentContainer;  // 0x518
+    Il2CppObject* m_ContentAndVerticalScrollContainer;  // 0x520
+    float previousVerticalTouchScrollTimeStamp;  // 0x528
+    float previousHorizontalTouchScrollTimeStamp;  // 0x52c
+    float elapsedTimeSinceLastVerticalTouchScroll;  // 0x530
+    float elapsedTimeSinceLastHorizontalTouchScroll;  // 0x534
+    Il2CppObject* m_Mode;  // 0x538
+    Il2CppObject* m_ScheduledLayoutPassResetItem;  // 0x540
+    Il2CppObject* m_StartPosition;  // 0x548
+    Il2CppObject* m_PointerStartPosition;  // 0x550
+    Il2CppObject* m_Velocity;  // 0x558
+    Il2CppObject* m_SpringBackVelocity;  // 0x560
+    Il2CppObject* m_LowBounds;  // 0x568
+    Il2CppObject* m_HighBounds;  // 0x570
+    float m_LastVelocityLerpTime;  // 0x578
+    bool m_StartedMoving;  // 0x57c
+    bool m_TouchPointerMoveAllowed;  // 0x57d
+    bool m_TouchStoppedVelocity;  // 0x57e
+    uint8_t _pad_0x57f[0x1];
+    Il2CppObject* m_CapturedTarget;  // 0x580
+    Il2CppObject* m_CapturedTargetPointerMoveCallback;  // 0x588
+    Il2CppObject* m_CapturedTargetPointerUpCallback;  // 0x590
+    Il2CppObject* m_PostPointerUpAnimation;  // 0x598
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ScrollView");
+        return klass;
+    }
+    Il2CppObject* get_horizontalScrollerVisibility() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalScrollerVisibility", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_horizontalScrollerVisibility(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalScrollerVisibility", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_verticalScrollerVisibility() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalScrollerVisibility", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_verticalScrollerVisibility(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalScrollerVisibility", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_elasticAnimationIntervalMs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_elasticAnimationIntervalMs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_elasticAnimationIntervalMs(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_elasticAnimationIntervalMs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_showHorizontal(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_showHorizontal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_showVertical(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_showVertical", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_needsHorizontal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_needsHorizontal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_needsVertical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_needsVertical", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isVerticalScrollDisplayed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isVerticalScrollDisplayed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isHorizontalScrollDisplayed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isHorizontalScrollDisplayed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_scrollOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_scrollOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_horizontalPageSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalPageSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_horizontalPageSize(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_horizontalPageSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_verticalPageSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalPageSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_verticalPageSize(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_verticalPageSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_mouseWheelScrollSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mouseWheelScrollSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_mouseWheelScrollSize(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mouseWheelScrollSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_scrollableWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollableWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_scrollableHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollableHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_hasInertia() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasInertia", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_scrollDecelerationRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scrollDecelerationRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scrollDecelerationRate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scrollDecelerationRate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_elasticity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_elasticity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_elasticity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_elasticity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::ScrollView_TouchScrollBehavior get_touchScrollBehavior() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchScrollBehavior", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ScrollView_TouchScrollBehavior>(this);
+    }
+    void set_touchScrollBehavior(::pha::game::ScrollView_TouchScrollBehavior a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_touchScrollBehavior", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::ScrollView_NestedInteractionKind get_nestedInteractionKind() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nestedInteractionKind", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ScrollView_NestedInteractionKind>(this);
+    }
+    void set_nestedInteractionKind(::pha::game::ScrollView_NestedInteractionKind a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_nestedInteractionKind", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnHorizontalScrollDragElementChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHorizontalScrollDragElementChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnVerticalScrollDragElementChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVerticalScrollDragElementChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateHorizontalSliderPageSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateHorizontalSliderPageSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateVerticalSliderPageSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateVerticalSliderPageSize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateContentViewTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateContentViewTransform", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScrollTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScrollTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetXDeltaOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXDeltaOffset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetYDeltaOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetYDeltaOffset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetDeltaDistance(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeltaDistance", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* get_contentViewport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentViewport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_horizontalScroller() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_horizontalScroller", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_verticalScroller() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_verticalScroller", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_contentContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_mode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_mode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_mode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_mode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetScrollViewMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScrollViewMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnAttachToPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAttachToPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDetachFromPanel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDetachFromPanel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerCapture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerCapture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerCaptureOut(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerCaptureOut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGeometryChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGeometryChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnVerticalSliderViewDataRestored() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVerticalSliderViewDataRestored", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnHorizontalSliderViewDataRestored() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHorizontalSliderViewDataRestored", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnVerticalScrollerSetValueWithoutNotify(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVerticalScrollerSetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnHorizontalScrollerSetValueWithoutNotify(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHorizontalScrollerSetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ScheduleResetLayoutPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScheduleResetLayoutPass", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetLayoutPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetLayoutPass", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static float ComputeElasticOffset(float a0, float a1, float a2, float a3, float a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeElasticOffset", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0, a1, a2, a3, a4, a5);
+    }
+    void ComputeInitialSpringBackVelocity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeInitialSpringBackVelocity", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SpringBack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpringBack", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyScrollInertia() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyScrollInertia", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PostPointerUpAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PostPointerUpAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerCancel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerCancel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitTouchScrolling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitTouchScrolling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::ScrollView_TouchScrollingResult ComputeTouchScrolling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeTouchScrolling", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ScrollView_TouchScrollingResult>(this, a0);
+    }
+    bool ApplyTouchScrolling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyTouchScrolling", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool ReleaseScrolling(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseScrolling", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void ExecuteElasticSpringAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteElasticSpringAnimation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AdjustScrollers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdjustScrollers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateScrollers(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateScrollers", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnScrollersGeometryChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnScrollersGeometryChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnScrollWheel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnScrollWheel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRootCustomStyleResolved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRootCustomStyleResolved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MarkSingleLineHeightDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkSingleLineHeightDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRootPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRootPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadSingleLineHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSingleLineHeight", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateElasticBehaviour() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateElasticBehaviour", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetScrollOffsetWithoutNotify(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScrollOffsetWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnViewDataReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnViewDataReady", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ScrollView) == 0x4b8, "sizeof(UnityEngine_UIElements_ScrollView)");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_FirstLayoutPass) == 0x4a8, "UnityEngine_UIElements_ScrollView.m_FirstLayoutPass");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_HorizontalScrollerVisibility) == 0x4ac, "UnityEngine_UIElements_ScrollView.m_HorizontalScrollerVisibility");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_ElasticAnimationIntervalMs) == 0x4b8, "UnityEngine_UIElements_ScrollView.m_ElasticAnimationIntervalMs");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_AttachedRootVisualContainer) == 0x4c0, "UnityEngine_UIElements_ScrollView.m_AttachedRootVisualContainer");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_SingleLineHeight) == 0x4c8, "UnityEngine_UIElements_ScrollView.m_SingleLineHeight");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_SingleLineHeightDirtyFlag) == 0x4cc, "UnityEngine_UIElements_ScrollView.m_SingleLineHeightDirtyFlag");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_MouseWheelScrollSizeIsInline) == 0x4cd, "UnityEngine_UIElements_ScrollView.m_MouseWheelScrollSizeIsInline");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_ScrollOffset) == 0x4d0, "UnityEngine_UIElements_ScrollView.m_ScrollOffset");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_HorizontalPageSize) == 0x4d8, "UnityEngine_UIElements_ScrollView.m_HorizontalPageSize");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_VerticalPageSize) == 0x4dc, "UnityEngine_UIElements_ScrollView.m_VerticalPageSize");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_MouseWheelScrollSize) == 0x4e0, "UnityEngine_UIElements_ScrollView.m_MouseWheelScrollSize");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_ScrollDecelerationRate) == 0x4e4, "UnityEngine_UIElements_ScrollView.m_ScrollDecelerationRate");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, k_ScaledPixelsPerPointMultiplier) == 0x4e8, "UnityEngine_UIElements_ScrollView.k_ScaledPixelsPerPointMultiplier");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, k_TouchScrollInertiaBaseTimeInterval) == 0x4ec, "UnityEngine_UIElements_ScrollView.k_TouchScrollInertiaBaseTimeInterval");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_Elasticity) == 0x4f0, "UnityEngine_UIElements_ScrollView.m_Elasticity");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_TouchScrollBehavior) == 0x4f4, "UnityEngine_UIElements_ScrollView.m_TouchScrollBehavior");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_NestedInteractionKind) == 0x4f8, "UnityEngine_UIElements_ScrollView.m_NestedInteractionKind");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_ContentContainer) == 0x518, "UnityEngine_UIElements_ScrollView.m_ContentContainer");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_ContentAndVerticalScrollContainer) == 0x520, "UnityEngine_UIElements_ScrollView.m_ContentAndVerticalScrollContainer");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, previousVerticalTouchScrollTimeStamp) == 0x528, "UnityEngine_UIElements_ScrollView.previousVerticalTouchScrollTimeStamp");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, previousHorizontalTouchScrollTimeStamp) == 0x52c, "UnityEngine_UIElements_ScrollView.previousHorizontalTouchScrollTimeStamp");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, elapsedTimeSinceLastVerticalTouchScroll) == 0x530, "UnityEngine_UIElements_ScrollView.elapsedTimeSinceLastVerticalTouchScroll");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, elapsedTimeSinceLastHorizontalTouchScroll) == 0x534, "UnityEngine_UIElements_ScrollView.elapsedTimeSinceLastHorizontalTouchScroll");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_Mode) == 0x538, "UnityEngine_UIElements_ScrollView.m_Mode");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_ScheduledLayoutPassResetItem) == 0x540, "UnityEngine_UIElements_ScrollView.m_ScheduledLayoutPassResetItem");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_StartPosition) == 0x548, "UnityEngine_UIElements_ScrollView.m_StartPosition");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_PointerStartPosition) == 0x550, "UnityEngine_UIElements_ScrollView.m_PointerStartPosition");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_Velocity) == 0x558, "UnityEngine_UIElements_ScrollView.m_Velocity");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_SpringBackVelocity) == 0x560, "UnityEngine_UIElements_ScrollView.m_SpringBackVelocity");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_LowBounds) == 0x568, "UnityEngine_UIElements_ScrollView.m_LowBounds");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_HighBounds) == 0x570, "UnityEngine_UIElements_ScrollView.m_HighBounds");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_LastVelocityLerpTime) == 0x578, "UnityEngine_UIElements_ScrollView.m_LastVelocityLerpTime");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_StartedMoving) == 0x57c, "UnityEngine_UIElements_ScrollView.m_StartedMoving");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_TouchPointerMoveAllowed) == 0x57d, "UnityEngine_UIElements_ScrollView.m_TouchPointerMoveAllowed");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_TouchStoppedVelocity) == 0x57e, "UnityEngine_UIElements_ScrollView.m_TouchStoppedVelocity");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_CapturedTarget) == 0x580, "UnityEngine_UIElements_ScrollView.m_CapturedTarget");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_CapturedTargetPointerMoveCallback) == 0x588, "UnityEngine_UIElements_ScrollView.m_CapturedTargetPointerMoveCallback");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_CapturedTargetPointerUpCallback) == 0x590, "UnityEngine_UIElements_ScrollView.m_CapturedTargetPointerUpCallback");
+static_assert(offsetof(UnityEngine_UIElements_ScrollView, m_PostPointerUpAnimation) == 0x598, "UnityEngine_UIElements_ScrollView.m_PostPointerUpAnimation");
 
 }  // namespace pha::game

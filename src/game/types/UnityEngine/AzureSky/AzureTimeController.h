@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,19 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_AzureCelestialBody_;
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_Events_UnityEvent;
-
-struct alignas(8) UnityEngine_AzureSky_AzureTimeController : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* m_sunTransform;  // 0x20
-    ::pha::unity::Transform* m_moonTransform;  // 0x28
-    ::pha::unity::Transform* m_directionalLight;  // 0x30
-    ::pha::unity::Transform* m_followTarget;  // 0x38
-    int32_t m_timeSystem;  // 0x40
-    int32_t m_timeDirection;  // 0x44
-    int32_t m_dateLoop;  // 0x48
-    float m_timeline;  // 0x4c
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureTimeController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_sunTransform;  // 0x20
+    Il2CppObject* m_moonTransform;  // 0x28
+    Il2CppObject* m_directionalLight;  // 0x30
+    Il2CppObject* m_followTarget;  // 0x38
+    Il2CppObject* m_timeSystem;  // 0x40
+    Il2CppObject* m_timeDirection() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    Il2CppObject* m_dateLoop;  // 0x48
+    float m_timeline() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
     int32_t m_hour;  // 0x50
     int32_t m_minute;  // 0x54
     int32_t m_day;  // 0x58
@@ -55,29 +51,241 @@ struct alignas(8) UnityEngine_AzureSky_AzureTimeController : ::pha::unity::MonoB
     float m_minLightAltitude;  // 0x78
     bool m_isTimeEvaluatedByCurve;  // 0x7c
     uint8_t _pad_0x7d[0x3];
-    ::pha::game::UnityEngine_AnimationCurve* m_dayLengthCurve;  // 0x80
-    ::pha::game::System_Collections_Generic_List_AzureCelestialBody_* m_celestialBodiesList;  // 0x88
-    ::pha::game::UnityEngine_Events_UnityEvent* m_onMinuteChange;  // 0x90
-    ::pha::game::UnityEngine_Events_UnityEvent* m_onHourChange;  // 0x98
-    ::pha::game::UnityEngine_Events_UnityEvent* m_onDayChange;  // 0xa0
+    Il2CppObject* m_dayLengthCurve;  // 0x80
+    Il2CppObject* m_celestialBodiesList;  // 0x88
+    Il2CppObject* m_onMinuteChange;  // 0x90
+    Il2CppObject* m_onHourChange;  // 0x98
+    Il2CppObject* m_onDayChange;  // 0xa0
     float m_timeOfDay;  // 0xa8
     float m_sunElevation;  // 0xac
     float m_moonElevation;  // 0xb0
     float m_sunDistance;  // 0xb4
-    ::pha::unity::Vector3 m_sunLocalDirection;  // 0xb8
-    ::pha::unity::Vector3 m_moonLocalDirection;  // 0xc4
-    ::pha::unity::Vector3 m_lightLocalDirection;  // 0xd0
+    Il2CppObject* m_sunLocalDirection;  // 0xb8
+    uint8_t _pad_0xc0[0x4];
+    Il2CppObject* m_moonLocalDirection;  // 0xc4
+    uint8_t _pad_0xcc[0x4];
+    Il2CppObject* m_lightLocalDirection;  // 0xd0
+    uint8_t _pad_0xd8[0x4];
     float m_moonDistance;  // 0xdc
-    int32_t m_customEventScanMode;  // 0xe0
-    uint8_t _pad_0xe4[0x4];
-    ::pha::game::System_DateTime m_dateTime;  // 0xe8
+    Il2CppObject* m_customEventScanMode;  // 0xe0
+    Il2CppObject* m_dateTime;  // 0xe8
     int32_t m_daysInMonth;  // 0xf0
     int32_t m_dayOfWeek;  // 0xf4
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_weekNameList;  // 0xf8
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_monthNameList;  // 0x100
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* m_dayNumberList;  // 0x108
+    Il2CppString* m_weekNameList;  // 0xf8
+    Il2CppString* m_monthNameList;  // 0x100
+    Il2CppString* m_dayNumberList;  // 0x108
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureTimeController");
+        return klass;
+    }
+    Il2CppObject* get_SunTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SunTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_MoonTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MoonTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetSunRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSunRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMoonRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMoonRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EvaluateTimeOfDay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateTimeOfDay", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EvaluateSunMoonElevation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateSunMoonElevation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDirectionalLightRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirectionalLightRotation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ComputeCelestialCoordinates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeCelestialCoordinates", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetDayOfWeek(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDayOfWeek", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    Il2CppString* GetDayOfWeekString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDayOfWeekString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void UpdateCalendar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCalendar", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetTimeline(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTimeline", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetEvaluateTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEvaluateTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float GetSunElevation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSunElevation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float GetMoonElevation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMoonElevation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void SetDate(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDate", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppString* GetDateString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDateString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void IncreaseYear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncreaseYear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DecreaseYear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecreaseYear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void IncreaseMonth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncreaseMonth", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DecreaseMonth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecreaseMonth", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetSunSimpleRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSunSimpleRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureTimeController) == 0x110, "sizeof(UnityEngine_AzureSky_AzureTimeController)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_sunTransform) == 0x20, "UnityEngine_AzureSky_AzureTimeController.m_sunTransform");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_moonTransform) == 0x28, "UnityEngine_AzureSky_AzureTimeController.m_moonTransform");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_directionalLight) == 0x30, "UnityEngine_AzureSky_AzureTimeController.m_directionalLight");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_followTarget) == 0x38, "UnityEngine_AzureSky_AzureTimeController.m_followTarget");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_timeSystem) == 0x40, "UnityEngine_AzureSky_AzureTimeController.m_timeSystem");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_dateLoop) == 0x48, "UnityEngine_AzureSky_AzureTimeController.m_dateLoop");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_hour) == 0x50, "UnityEngine_AzureSky_AzureTimeController.m_hour");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_minute) == 0x54, "UnityEngine_AzureSky_AzureTimeController.m_minute");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_day) == 0x58, "UnityEngine_AzureSky_AzureTimeController.m_day");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_month) == 0x5c, "UnityEngine_AzureSky_AzureTimeController.m_month");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_year) == 0x60, "UnityEngine_AzureSky_AzureTimeController.m_year");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_selectedCalendarDay) == 0x64, "UnityEngine_AzureSky_AzureTimeController.m_selectedCalendarDay");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_latitude) == 0x68, "UnityEngine_AzureSky_AzureTimeController.m_latitude");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_longitude) == 0x6c, "UnityEngine_AzureSky_AzureTimeController.m_longitude");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_utc) == 0x70, "UnityEngine_AzureSky_AzureTimeController.m_utc");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_dayLength) == 0x74, "UnityEngine_AzureSky_AzureTimeController.m_dayLength");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_minLightAltitude) == 0x78, "UnityEngine_AzureSky_AzureTimeController.m_minLightAltitude");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_isTimeEvaluatedByCurve) == 0x7c, "UnityEngine_AzureSky_AzureTimeController.m_isTimeEvaluatedByCurve");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_dayLengthCurve) == 0x80, "UnityEngine_AzureSky_AzureTimeController.m_dayLengthCurve");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_celestialBodiesList) == 0x88, "UnityEngine_AzureSky_AzureTimeController.m_celestialBodiesList");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_onMinuteChange) == 0x90, "UnityEngine_AzureSky_AzureTimeController.m_onMinuteChange");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_onHourChange) == 0x98, "UnityEngine_AzureSky_AzureTimeController.m_onHourChange");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_onDayChange) == 0xa0, "UnityEngine_AzureSky_AzureTimeController.m_onDayChange");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_timeOfDay) == 0xa8, "UnityEngine_AzureSky_AzureTimeController.m_timeOfDay");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_sunElevation) == 0xac, "UnityEngine_AzureSky_AzureTimeController.m_sunElevation");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_moonElevation) == 0xb0, "UnityEngine_AzureSky_AzureTimeController.m_moonElevation");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_sunDistance) == 0xb4, "UnityEngine_AzureSky_AzureTimeController.m_sunDistance");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_sunLocalDirection) == 0xb8, "UnityEngine_AzureSky_AzureTimeController.m_sunLocalDirection");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_moonLocalDirection) == 0xc4, "UnityEngine_AzureSky_AzureTimeController.m_moonLocalDirection");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_lightLocalDirection) == 0xd0, "UnityEngine_AzureSky_AzureTimeController.m_lightLocalDirection");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_moonDistance) == 0xdc, "UnityEngine_AzureSky_AzureTimeController.m_moonDistance");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_customEventScanMode) == 0xe0, "UnityEngine_AzureSky_AzureTimeController.m_customEventScanMode");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_dateTime) == 0xe8, "UnityEngine_AzureSky_AzureTimeController.m_dateTime");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_daysInMonth) == 0xf0, "UnityEngine_AzureSky_AzureTimeController.m_daysInMonth");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_dayOfWeek) == 0xf4, "UnityEngine_AzureSky_AzureTimeController.m_dayOfWeek");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_weekNameList) == 0xf8, "UnityEngine_AzureSky_AzureTimeController.m_weekNameList");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_monthNameList) == 0x100, "UnityEngine_AzureSky_AzureTimeController.m_monthNameList");
+static_assert(offsetof(UnityEngine_AzureSky_AzureTimeController, m_dayNumberList) == 0x108, "UnityEngine_AzureSky_AzureTimeController.m_dayNumberList");
 
 }  // namespace pha::game

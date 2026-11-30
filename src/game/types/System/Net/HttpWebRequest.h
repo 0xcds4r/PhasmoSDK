@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Net/HttpWebRequest/AuthorizationState.h"
+#include "game/types/HttpWebRequest/AuthorizationState.h"
 #include "game/types/System/Net/WebRequest.h"
 
 namespace pha::game {
@@ -30,67 +31,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Net_Security_MobileTlsProvider;
-struct Mono_Security_Interface_MonoTlsSettings;
-struct System_Func_Stream__Task_;
-struct System_Net_CookieContainer;
-struct System_Net_HttpContinueDelegate;
-struct System_Net_HttpWebResponse;
-struct System_Net_ICredentials;
-struct System_Net_IWebProxy;
-struct System_Net_ServerCertValidationCallback;
-struct System_Net_ServicePoint;
-struct System_Net_WebCompletionSource;
-struct System_Net_WebHeaderCollection;
-struct System_Net_WebOperation;
-struct System_Net_WebRequestStream;
-struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-struct System_Uri;
-struct System_Version;
+struct Stream;
 
-struct alignas(8) System_Net_HttpWebRequest : ::pha::game::System_Net_WebRequest {
-    ::pha::game::System_Uri* requestUri;  // 0x38
-    ::pha::game::System_Uri* actualUri;  // 0x40
+#pragma pack(push, 1)
+struct System_Net_HttpWebRequest : ::pha::game::System_Net_WebRequest {
+    Il2CppObject* requestUri;  // 0x38
+    Il2CppObject* actualUri;  // 0x40
     bool hostChanged;  // 0x48
     bool allowAutoRedirect;  // 0x49
     bool allowBuffering;  // 0x4a
     uint8_t _pad_0x4b[0x5];
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateCollection* certificates;  // 0x50
-    ::pha::il2cpp::Il2CppString* connectionGroup;  // 0x58
+    Il2CppObject* certificates;  // 0x50
+    Il2CppString* connectionGroup;  // 0x58
     bool haveContentLength;  // 0x60
     uint8_t _pad_0x61[0x7];
     int64_t contentLength;  // 0x68
-    ::pha::game::System_Net_HttpContinueDelegate* continueDelegate;  // 0x70
-    ::pha::game::System_Net_CookieContainer* cookieContainer;  // 0x78
-    ::pha::game::System_Net_ICredentials* credentials;  // 0x80
+    Il2CppObject* continueDelegate;  // 0x70
+    Il2CppObject* cookieContainer;  // 0x78
+    Il2CppObject* credentials;  // 0x80
     bool haveResponse;  // 0x88
     bool requestSent;  // 0x89
     uint8_t _pad_0x8a[0x6];
-    ::pha::game::System_Net_WebHeaderCollection* webHeaders;  // 0x90
+    Il2CppObject* webHeaders;  // 0x90
     bool keepAlive;  // 0x98
     uint8_t _pad_0x99[0x3];
     int32_t maxAutoRedirect;  // 0x9c
-    ::pha::il2cpp::Il2CppString* mediaType;  // 0xa0
-    ::pha::il2cpp::Il2CppString* method;  // 0xa8
-    ::pha::il2cpp::Il2CppString* initialMethod;  // 0xb0
+    Il2CppString* mediaType;  // 0xa0
+    Il2CppString* method;  // 0xa8
+    Il2CppString* initialMethod;  // 0xb0
     bool pipelined;  // 0xb8
     bool preAuthenticate;  // 0xb9
     bool usedPreAuth;  // 0xba
     uint8_t _pad_0xbb[0x5];
-    ::pha::game::System_Version* version;  // 0xc0
+    Il2CppObject* version;  // 0xc0
     bool force_version;  // 0xc8
     uint8_t _pad_0xc9[0x7];
-    ::pha::game::System_Version* actualVersion;  // 0xd0
-    ::pha::game::System_Net_IWebProxy* proxy;  // 0xd8
+    Il2CppObject* actualVersion;  // 0xd0
+    Il2CppObject* proxy;  // 0xd8
     bool sendChunked;  // 0xe0
     uint8_t _pad_0xe1[0x7];
-    ::pha::game::System_Net_ServicePoint* servicePoint;  // 0xe8
+    Il2CppObject* servicePoint;  // 0xe8
     int32_t timeout;  // 0xf0
     int32_t continueTimeout;  // 0xf4
-    ::pha::game::System_Net_WebRequestStream* writeStream;  // 0xf8
-    ::pha::game::System_Net_HttpWebResponse* webResponse;  // 0x100
-    ::pha::game::System_Net_WebCompletionSource* responseTask;  // 0x108
-    ::pha::game::System_Net_WebOperation* currentOperation;  // 0x110
+    Il2CppObject* writeStream;  // 0xf8
+    Il2CppObject* webResponse;  // 0x100
+    Il2CppObject* responseTask;  // 0x108
+    Il2CppObject* currentOperation;  // 0x110
     int32_t aborted;  // 0x118
     bool gotRequestStream;  // 0x11c
     uint8_t _pad_0x11d[0x3];
@@ -101,23 +87,695 @@ struct alignas(8) System_Net_HttpWebRequest : ::pha::game::System_Net_WebRequest
     Il2CppObject* locker;  // 0x128
     bool finished_reading;  // 0x130
     uint8_t _pad_0x131[0x3];
-    int32_t auto_decomp;  // 0x134
-    int32_t readWriteTimeout;  // 0x138
+    Il2CppObject* auto_decomp;  // 0x134
+    int32_t readWriteTimeout() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x138, sizeof(value)); return value; }
     uint8_t _pad_0x13c[0x4];
-    ::pha::game::Mono_Net_Security_MobileTlsProvider* tlsProvider;  // 0x140
-    ::pha::game::Mono_Security_Interface_MonoTlsSettings* tlsSettings;  // 0x148
-    ::pha::game::System_Net_ServerCertValidationCallback* certValidationCallback;  // 0x150
+    Il2CppObject* tlsProvider;  // 0x140
+    Il2CppObject* tlsSettings;  // 0x148
+    Il2CppObject* certValidationCallback;  // 0x150
     bool hostHasPort;  // 0x158
     uint8_t _pad_0x159[0x7];
-    ::pha::game::System_Uri* hostUri;  // 0x160
-    ::pha::game::System_Net_HttpWebRequest_AuthorizationState auth_state;  // 0x168
-    ::pha::game::System_Net_HttpWebRequest_AuthorizationState proxy_auth_state;  // 0x178
-    ::pha::game::System_Func_Stream__Task_* ResendContentFactory;  // 0x188
-    bool _ThrowOnError_k__BackingField;  // 0x190
+    Il2CppObject* hostUri;  // 0x160
+    ::pha::game::HttpWebRequest_AuthorizationState auth_state;  // 0x168
+    ::pha::game::HttpWebRequest_AuthorizationState proxy_auth_state;  // 0x178
+    Il2CppObject* ResendContentFactory;  // 0x188
+    uint8_t _pad_0x190[0x1];
     bool unsafe_auth_blah;  // 0x191
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.HttpWebRequest");
+        return klass;
+    }
+    void ResetAuthorization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetAuthorization", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetSpecialHeaders(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSpecialHeaders", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Address() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Address", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AllowAutoRedirect(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AllowAutoRedirect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AllowWriteStreamBuffering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowWriteStreamBuffering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AllowWriteStreamBuffering(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AllowWriteStreamBuffering", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_AutomaticDecompression() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AutomaticDecompression", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AutomaticDecompression(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AutomaticDecompression", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_InternalAllowBuffering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalAllowBuffering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_MethodWithBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MethodWithBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_TlsProvider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TlsProvider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TlsSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TlsSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ClientCertificates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClientCertificates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ConnectionGroupName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ConnectionGroupName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_ContentLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_ContentLength(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ContentLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_InternalContentLength(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InternalContentLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ThrowOnError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ThrowOnError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ThrowOnError(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ThrowOnError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ContentType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ContentType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_CookieContainer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CookieContainer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Credentials() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Credentials", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Credentials(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Credentials", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t get_DefaultMaximumErrorResponseLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultMaximumErrorResponseLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    Il2CppObject* get_Headers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Headers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Host() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Host", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Host(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Host", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryGetHostUri(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetHostUri", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool get_KeepAlive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeepAlive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_KeepAlive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeepAlive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_MaximumAutomaticRedirections(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaximumAutomaticRedirections", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t get_DefaultMaximumResponseHeadersLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultMaximumResponseHeadersLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    int32_t get_ReadWriteTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReadWriteTimeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_Method() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Method", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Method(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Method", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_PreAuthenticate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PreAuthenticate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ProtocolVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProtocolVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ProtocolVersion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ProtocolVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Proxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Proxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Proxy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Proxy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RequestUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequestUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_SendChunked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SendChunked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SendChunked(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SendChunked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ServicePoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServicePoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ServicePointNoLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServicePointNoLock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Timeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Timeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Timeout(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Timeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_TransferEncoding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TransferEncoding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_UseDefaultCredentials() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseDefaultCredentials", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_UnsafeAuthenticatedConnectionSharing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnsafeAuthenticatedConnectionSharing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_ExpectContinue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExpectContinue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ExpectContinue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ExpectContinue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_AuthUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AuthUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_ProxyQuery() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProxyQuery", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_ServerCertValidationCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServerCertValidationCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ServerCertificateValidationCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServerCertificateValidationCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ServerCertificateValidationCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ServerCertificateValidationCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetServicePoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetServicePoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SendRequest(bool a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendRequest", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* MyGetRequestStreamAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MyGetRequestStreamAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BeginGetRequestStream(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginGetRequestStream", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    ::pha::game::Stream* EndGetRequestStream(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndGetRequestStream", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this, a0);
+    }
+    ::pha::game::Stream* GetRequestStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequestStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    Il2CppObject* GetRequestStreamAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequestStreamAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* MyGetResponseAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MyGetResponseAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetResponseFromData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseFromData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* FlattenException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlattenException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* GetWebException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWebException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* GetWebException(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWebException", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateRequestAbortedException() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRequestAbortedException", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* BeginGetResponse(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginGetResponse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* EndGetResponse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndGetResponse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetResponse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_FinishedReading(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FinishedReading", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Aborted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Aborted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Abort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CheckRequestStarted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckRequestStarted", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoContinueDelegate(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoContinueDelegate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RewriteRedirectToGet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RewriteRedirectToGet", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Redirect(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Redirect", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* GetHeaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHeaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void DoPreAuthenticate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoPreAuthenticate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t GetRequestHeaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRequestHeaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppObject* HandleNtlmAuth(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleNtlmAuth", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool CheckAuthorization(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckAuthorization", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetRewriteHandler(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRewriteHandler", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CheckFinalStatus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckFinalStatus", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
     uint8_t _tail_0x192[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_HttpWebRequest) == 0x198, "sizeof(System_Net_HttpWebRequest)");
+static_assert(offsetof(System_Net_HttpWebRequest, requestUri) == 0x38, "System_Net_HttpWebRequest.requestUri");
+static_assert(offsetof(System_Net_HttpWebRequest, actualUri) == 0x40, "System_Net_HttpWebRequest.actualUri");
+static_assert(offsetof(System_Net_HttpWebRequest, hostChanged) == 0x48, "System_Net_HttpWebRequest.hostChanged");
+static_assert(offsetof(System_Net_HttpWebRequest, allowAutoRedirect) == 0x49, "System_Net_HttpWebRequest.allowAutoRedirect");
+static_assert(offsetof(System_Net_HttpWebRequest, allowBuffering) == 0x4a, "System_Net_HttpWebRequest.allowBuffering");
+static_assert(offsetof(System_Net_HttpWebRequest, certificates) == 0x50, "System_Net_HttpWebRequest.certificates");
+static_assert(offsetof(System_Net_HttpWebRequest, connectionGroup) == 0x58, "System_Net_HttpWebRequest.connectionGroup");
+static_assert(offsetof(System_Net_HttpWebRequest, haveContentLength) == 0x60, "System_Net_HttpWebRequest.haveContentLength");
+static_assert(offsetof(System_Net_HttpWebRequest, contentLength) == 0x68, "System_Net_HttpWebRequest.contentLength");
+static_assert(offsetof(System_Net_HttpWebRequest, continueDelegate) == 0x70, "System_Net_HttpWebRequest.continueDelegate");
+static_assert(offsetof(System_Net_HttpWebRequest, cookieContainer) == 0x78, "System_Net_HttpWebRequest.cookieContainer");
+static_assert(offsetof(System_Net_HttpWebRequest, credentials) == 0x80, "System_Net_HttpWebRequest.credentials");
+static_assert(offsetof(System_Net_HttpWebRequest, haveResponse) == 0x88, "System_Net_HttpWebRequest.haveResponse");
+static_assert(offsetof(System_Net_HttpWebRequest, requestSent) == 0x89, "System_Net_HttpWebRequest.requestSent");
+static_assert(offsetof(System_Net_HttpWebRequest, webHeaders) == 0x90, "System_Net_HttpWebRequest.webHeaders");
+static_assert(offsetof(System_Net_HttpWebRequest, keepAlive) == 0x98, "System_Net_HttpWebRequest.keepAlive");
+static_assert(offsetof(System_Net_HttpWebRequest, maxAutoRedirect) == 0x9c, "System_Net_HttpWebRequest.maxAutoRedirect");
+static_assert(offsetof(System_Net_HttpWebRequest, mediaType) == 0xa0, "System_Net_HttpWebRequest.mediaType");
+static_assert(offsetof(System_Net_HttpWebRequest, method) == 0xa8, "System_Net_HttpWebRequest.method");
+static_assert(offsetof(System_Net_HttpWebRequest, initialMethod) == 0xb0, "System_Net_HttpWebRequest.initialMethod");
+static_assert(offsetof(System_Net_HttpWebRequest, pipelined) == 0xb8, "System_Net_HttpWebRequest.pipelined");
+static_assert(offsetof(System_Net_HttpWebRequest, preAuthenticate) == 0xb9, "System_Net_HttpWebRequest.preAuthenticate");
+static_assert(offsetof(System_Net_HttpWebRequest, usedPreAuth) == 0xba, "System_Net_HttpWebRequest.usedPreAuth");
+static_assert(offsetof(System_Net_HttpWebRequest, version) == 0xc0, "System_Net_HttpWebRequest.version");
+static_assert(offsetof(System_Net_HttpWebRequest, force_version) == 0xc8, "System_Net_HttpWebRequest.force_version");
+static_assert(offsetof(System_Net_HttpWebRequest, actualVersion) == 0xd0, "System_Net_HttpWebRequest.actualVersion");
+static_assert(offsetof(System_Net_HttpWebRequest, proxy) == 0xd8, "System_Net_HttpWebRequest.proxy");
+static_assert(offsetof(System_Net_HttpWebRequest, sendChunked) == 0xe0, "System_Net_HttpWebRequest.sendChunked");
+static_assert(offsetof(System_Net_HttpWebRequest, servicePoint) == 0xe8, "System_Net_HttpWebRequest.servicePoint");
+static_assert(offsetof(System_Net_HttpWebRequest, timeout) == 0xf0, "System_Net_HttpWebRequest.timeout");
+static_assert(offsetof(System_Net_HttpWebRequest, continueTimeout) == 0xf4, "System_Net_HttpWebRequest.continueTimeout");
+static_assert(offsetof(System_Net_HttpWebRequest, writeStream) == 0xf8, "System_Net_HttpWebRequest.writeStream");
+static_assert(offsetof(System_Net_HttpWebRequest, webResponse) == 0x100, "System_Net_HttpWebRequest.webResponse");
+static_assert(offsetof(System_Net_HttpWebRequest, responseTask) == 0x108, "System_Net_HttpWebRequest.responseTask");
+static_assert(offsetof(System_Net_HttpWebRequest, currentOperation) == 0x110, "System_Net_HttpWebRequest.currentOperation");
+static_assert(offsetof(System_Net_HttpWebRequest, aborted) == 0x118, "System_Net_HttpWebRequest.aborted");
+static_assert(offsetof(System_Net_HttpWebRequest, gotRequestStream) == 0x11c, "System_Net_HttpWebRequest.gotRequestStream");
+static_assert(offsetof(System_Net_HttpWebRequest, redirects) == 0x120, "System_Net_HttpWebRequest.redirects");
+static_assert(offsetof(System_Net_HttpWebRequest, expectContinue) == 0x124, "System_Net_HttpWebRequest.expectContinue");
+static_assert(offsetof(System_Net_HttpWebRequest, getResponseCalled) == 0x125, "System_Net_HttpWebRequest.getResponseCalled");
+static_assert(offsetof(System_Net_HttpWebRequest, locker) == 0x128, "System_Net_HttpWebRequest.locker");
+static_assert(offsetof(System_Net_HttpWebRequest, finished_reading) == 0x130, "System_Net_HttpWebRequest.finished_reading");
+static_assert(offsetof(System_Net_HttpWebRequest, auto_decomp) == 0x134, "System_Net_HttpWebRequest.auto_decomp");
+static_assert(offsetof(System_Net_HttpWebRequest, tlsProvider) == 0x140, "System_Net_HttpWebRequest.tlsProvider");
+static_assert(offsetof(System_Net_HttpWebRequest, tlsSettings) == 0x148, "System_Net_HttpWebRequest.tlsSettings");
+static_assert(offsetof(System_Net_HttpWebRequest, certValidationCallback) == 0x150, "System_Net_HttpWebRequest.certValidationCallback");
+static_assert(offsetof(System_Net_HttpWebRequest, hostHasPort) == 0x158, "System_Net_HttpWebRequest.hostHasPort");
+static_assert(offsetof(System_Net_HttpWebRequest, hostUri) == 0x160, "System_Net_HttpWebRequest.hostUri");
+static_assert(offsetof(System_Net_HttpWebRequest, auth_state) == 0x168, "System_Net_HttpWebRequest.auth_state");
+static_assert(offsetof(System_Net_HttpWebRequest, proxy_auth_state) == 0x178, "System_Net_HttpWebRequest.proxy_auth_state");
+static_assert(offsetof(System_Net_HttpWebRequest, ResendContentFactory) == 0x188, "System_Net_HttpWebRequest.ResendContentFactory");
+static_assert(offsetof(System_Net_HttpWebRequest, unsafe_auth_blah) == 0x191, "System_Net_HttpWebRequest.unsafe_auth_blah");
 
 }  // namespace pha::game

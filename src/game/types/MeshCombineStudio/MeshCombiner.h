@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,170 +28,525 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_CombineConditionSettings;
-struct MeshCombineStudio_FastList_MeshColliderAdd_;
-struct MeshCombineStudio_FoundCombineConditions;
-struct MeshCombineStudio_MeshCombineJobManager_JobSettings;
-struct MeshCombineStudio_MeshCombinerData;
-struct MeshCombineStudio_MeshCombiner_EventMethod;
-struct MeshCombineStudio_MeshCombiner_LODGroupSettings;
-struct MeshCombineStudio_MeshCombiner_LodParentHolder;
-struct MeshCombineStudio_MeshCombiner_SearchOptions;
-struct MeshCombineStudio_ObjectOctree_Cell;
-struct System_Collections_Generic_HashSet_LODGroup_;
-struct System_Collections_Generic_HashSet_MeshCombineJobManager_MeshCombineJob_;
-struct System_Collections_Generic_HashSet_Mesh_;
-struct System_Collections_Generic_HashSet_Transform_;
-struct System_Collections_Generic_List_CachedGameObject_;
-struct System_Collections_Generic_List_CachedLodGameObject_;
-struct System_Collections_Generic_List_Collider_;
-struct System_Collections_Generic_List_GameObject_;
-struct System_Collections_Generic_List_LODGroup_;
-struct System_Collections_Generic_List_ObjectOctree_MaxCell_;
-struct System_Collections_Generic_List_string_;
-struct System_Diagnostics_Stopwatch;
-struct UnityEngine_ComputeShader;
-struct UnityEngine_PhysicMaterial;
+struct MeshCombineJobManager_JobSettings;
+struct MeshCombiner_LODGroupSettings;
+struct MeshCombiner_LodParentHolder;
+struct MeshCombiner_SearchOptions;
 
-struct alignas(8) MeshCombineStudio_MeshCombiner : ::pha::unity::MonoBehaviour {
-    ::pha::game::MeshCombineStudio_MeshCombiner_EventMethod* onCombiningStart;  // 0x20
-    ::pha::game::MeshCombineStudio_MeshCombiner_EventMethod* onCombiningAbort;  // 0x28
-    ::pha::game::MeshCombineStudio_MeshCombiner_EventMethod* onCombiningReady;  // 0x30
-    ::pha::game::MeshCombineStudio_MeshCombineJobManager_JobSettings* jobSettings;  // 0x38
-    Il2CppArray<::pha::game::MeshCombineStudio_MeshCombiner_LODGroupSettings*>* lodGroupsSettings;  // 0x40
-    ::pha::game::UnityEngine_ComputeShader* computeDepthToArray;  // 0x48
-    ::pha::unity::GameObject* instantiatePrefab;  // 0x50
-    ::pha::il2cpp::Il2CppString* saveMeshesFolder;  // 0x58
-    ::pha::game::MeshCombineStudio_ObjectOctree_Cell* octree;  // 0x60
-    ::pha::game::System_Collections_Generic_List_ObjectOctree_MaxCell_* changedCells;  // 0x68
-    bool octreeContainsObjects;  // 0x70
-    bool unitySettingsFoldout;  // 0x71
-    uint8_t _pad_0x72[0x6];
-    ::pha::game::MeshCombineStudio_MeshCombiner_SearchOptions* searchOptions;  // 0x78
-    bool useOriginalObjectsHideFlags;  // 0x80
-    uint8_t _pad_0x81[0x3];
-    int32_t orginalObjectsHideFlags;  // 0x84
-    ::pha::game::MeshCombineStudio_CombineConditionSettings* combineConditionSettings;  // 0x88
-    bool outputSettingsFoldout;  // 0x90
+#pragma pack(push, 1)
+struct MeshCombineStudio_MeshCombiner : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    ::pha::game::MeshCombineJobManager_JobSettings* jobSettings;  // 0x38
+    ::pha::game::MeshCombiner_LODGroupSettings* lodGroupsSettings;  // 0x40
+    Il2CppObject* computeDepthToArray;  // 0x48
+    bool field_50;  // 0x50
+    uint8_t _pad_0x51[0x7];
+    Il2CppObject* field_58;  // 0x58
+    bool field_60;  // 0x60
+    uint8_t _pad_0x61[0x7];
+    Il2CppString* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    bool field_80;  // 0x80
+    bool field_81;  // 0x81
+    uint8_t _pad_0x82[0x6];
+    ::pha::game::MeshCombiner_SearchOptions* searchOptions;  // 0x88
+    bool field_90;  // 0x90
     uint8_t _pad_0x91[0x3];
-    int32_t combineMode;  // 0x94
-    int32_t cellSize;  // 0x98
-    ::pha::unity::Vector3 cellOffset;  // 0x9c
-    int32_t cellCount;  // 0xa8
-    bool removeOriginalMeshReference;  // 0xac
-    bool usedRemoveOriginalMeshRederences;  // 0xad
-    bool useVertexOutputLimit;  // 0xae
-    uint8_t _pad_0xaf[0x1];
-    int32_t vertexOutputLimit;  // 0xb0
-    int32_t rebakeLightingMode;  // 0xb4
-    bool copyBakedLighting;  // 0xb8
-    bool validCopyBakedLighting;  // 0xb9
-    bool rebakeLighting;  // 0xba
-    bool validRebakeLighting;  // 0xbb
-    float scaleInLightmap;  // 0xbc
-    bool addMeshColliders;  // 0xc0
-    uint8_t _pad_0xc1[0x7];
-    ::pha::game::UnityEngine_PhysicMaterial* physicsMaterial;  // 0xc8
-    bool addMeshCollidersInRange;  // 0xd0
-    uint8_t _pad_0xd1[0x3];
-    ::pha::unity::Bounds addMeshCollidersBounds;  // 0xd4
-    bool makeMeshesUnreadable;  // 0xec
-    bool excludeSingleMeshes;  // 0xed
-    bool removeTrianglesBelowSurface;  // 0xee
-    bool noColliders;  // 0xef
-    ::pha::unity::LayerMask surfaceLayerMask;  // 0xf0
-    float maxSurfaceHeight;  // 0xf4
-    bool removeOverlappingTriangles;  // 0xf8
-    bool removeSamePositionTriangles;  // 0xf9
-    bool reportFoundObjectsNotOnOverlapLayerMask;  // 0xfa
-    uint8_t _pad_0xfb[0x5];
-    ::pha::unity::GameObject* overlappingCollidersGO;  // 0x100
-    ::pha::unity::LayerMask overlapLayerMask;  // 0x108
-    int32_t voxelizeLayer;  // 0x10c
-    int32_t lodGroupLayer;  // 0x110
-    uint8_t _pad_0x114[0x4];
-    ::pha::unity::GameObject* overlappingNonCombineGO;  // 0x118
-    bool disableOverlappingNonCombineGO;  // 0x120
-    bool removeBackFaceTriangles;  // 0x121
-    uint8_t _pad_0x122[0x2];
-    int32_t backFaceTriangleMode;  // 0x124
-    ::pha::unity::Transform* backFaceT;  // 0x128
-    ::pha::unity::Vector3 backFaceDirection;  // 0x130
-    ::pha::unity::Vector3 backFaceRotation;  // 0x13c
-    ::pha::unity::Bounds backFaceBounds;  // 0x148
-    bool weldVertices;  // 0x160
-    bool weldSnapVertices;  // 0x161
-    uint8_t _pad_0x162[0x2];
-    float weldSnapSize;  // 0x164
-    bool weldIncludeNormals;  // 0x168
-    bool jobSettingsFoldout;  // 0x169
-    bool runtimeSettingsFoldout;  // 0x16a
-    bool combineInRuntime;  // 0x16b
-    bool combineOnStart;  // 0x16c
-    bool useCombineSwapKey;  // 0x16d
-    uint8_t _pad_0x16e[0x2];
-    int32_t combineSwapKey;  // 0x170
-    int32_t originalMeshRenderers;  // 0x174
-    int32_t originalLODGroups;  // 0x178
-    bool meshSaveSettingsFoldout;  // 0x17c
-    bool deleteFilesFromSaveFolder;  // 0x17d
-    uint8_t _pad_0x17e[0x2];
-    ::pha::unity::Vector3 oldPosition;  // 0x180
-    ::pha::unity::Vector3 oldScale;  // 0x18c
-    Il2CppArray<::pha::game::MeshCombineStudio_MeshCombiner_LodParentHolder*>* lodParentHolders;  // 0x198
-    ::pha::game::System_Collections_Generic_List_GameObject_* combinedGameObjects;  // 0x1a0
-    ::pha::game::System_Collections_Generic_List_CachedGameObject_* foundObjects;  // 0x1a8
-    ::pha::game::System_Collections_Generic_List_CachedLodGameObject_* foundLodObjects;  // 0x1b0
-    ::pha::game::System_Collections_Generic_List_LODGroup_* foundLodGroups;  // 0x1b8
-    ::pha::game::System_Collections_Generic_List_Collider_* foundColliders;  // 0x1c0
-    ::pha::game::System_Collections_Generic_List_string_* addScripts;  // 0x1c8
-    ::pha::game::System_Collections_Generic_HashSet_LODGroup_* uniqueFoundLodGroups;  // 0x1d0
-    ::pha::game::System_Collections_Generic_HashSet_Mesh_* unreadableMeshes;  // 0x1d8
-    ::pha::game::System_Collections_Generic_HashSet_Mesh_* selectImportSettingsMeshes;  // 0x1e0
-    ::pha::game::MeshCombineStudio_FoundCombineConditions* foundCombineConditions;  // 0x1e8
-    ::pha::game::System_Collections_Generic_HashSet_MeshCombineJobManager_MeshCombineJob_* meshCombineJobs;  // 0x1f0
-    int32_t totalMeshCombineJobs;  // 0x1f8
-    int32_t mrDisabledCount;  // 0x1fc
-    bool combined;  // 0x200
-    bool isCombining;  // 0x201
-    bool activeOriginal;  // 0x202
-    bool combinedActive;  // 0x203
-    bool drawGizmos;  // 0x204
-    bool drawMeshBounds;  // 0x205
-    uint8_t _pad_0x206[0x2];
-    int32_t originalTotalVertices;  // 0x208
-    int32_t originalTotalTriangles;  // 0x20c
-    int32_t newTotalVertices;  // 0x210
-    int32_t newTotalTriangles;  // 0x214
-    int32_t originalDrawCalls;  // 0x218
-    int32_t newDrawCalls;  // 0x21c
-    int32_t originalTotalNormalChannels;  // 0x220
-    int32_t originalTotalTangentChannels;  // 0x224
-    int32_t originalTotalUvChannels;  // 0x228
-    int32_t originalTotalUv2Channels;  // 0x22c
-    int32_t originalTotalUv3Channels;  // 0x230
-    int32_t originalTotalUv4Channels;  // 0x234
-    int32_t originalTotalColorChannels;  // 0x238
-    int32_t newTotalNormalChannels;  // 0x23c
-    int32_t newTotalTangentChannels;  // 0x240
-    int32_t newTotalUvChannels;  // 0x244
-    int32_t newTotalUv2Channels;  // 0x248
-    int32_t newTotalUv3Channels;  // 0x24c
-    int32_t newTotalUv4Channels;  // 0x250
-    int32_t newTotalColorChannels;  // 0x254
-    float combineTime;  // 0x258
-    uint8_t _pad_0x25c[0x4];
-    ::pha::game::MeshCombineStudio_MeshCombinerData* data;  // 0x260
-    ::pha::game::MeshCombineStudio_FastList_MeshColliderAdd_* addMeshCollidersList;  // 0x268
-    ::pha::game::System_Collections_Generic_HashSet_Transform_* uniqueLodObjects;  // 0x270
-    ::pha::game::MeshCombineStudio_MeshCombiner* thisInstance;  // 0x278
-    bool hasFoundFirstObject;  // 0x280
-    uint8_t _pad_0x281[0x3];
-    ::pha::unity::Bounds bounds;  // 0x284
-    uint8_t _pad_0x29c[0x4];
-    ::pha::game::System_Diagnostics_Stopwatch* stopwatch;  // 0x2a0
+    Il2CppObject* orginalObjectsHideFlags;  // 0x94
+    Il2CppObject* combineConditionSettings() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x98, sizeof(value)); return value; }
+    uint8_t _pad_0x9c[0x4];
+    bool field_a0;  // 0xa0
+    uint8_t _pad_0xa1[0x3];
+    Il2CppObject* field_a4;  // 0xa4
+    int32_t field_a8() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa8, sizeof(value)); return value; }
+    Il2CppObject* field_ac;  // 0xac
+    uint8_t _pad_0xb4[0x4];
+    int32_t field_b8;  // 0xb8
+    bool field_bc;  // 0xbc
+    bool field_bd;  // 0xbd
+    bool field_be;  // 0xbe
+    uint8_t _pad_0xbf[0x1];
+    int32_t field_c0;  // 0xc0
+    Il2CppObject* field_c4;  // 0xc4
+    bool field_c8() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc8, sizeof(value)); return value; }
+    bool field_c9() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc9, sizeof(value)); return value; }
+    bool field_ca() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xca, sizeof(value)); return value; }
+    bool field_cb() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xcb, sizeof(value)); return value; }
+    float field_cc;  // 0xcc
+    bool field_d0;  // 0xd0
+    uint8_t _pad_0xd1[0x7];
+    Il2CppObject* field_d8;  // 0xd8
+    bool field_e0;  // 0xe0
+    uint8_t _pad_0xe1[0x3];
+    Il2CppObject* field_e4;  // 0xe4
+    uint8_t _pad_0xec[0x10];
+    bool field_fc;  // 0xfc
+    bool field_fd;  // 0xfd
+    bool field_fe;  // 0xfe
+    bool field_ff;  // 0xff
+    Il2CppObject* field_100;  // 0x100
+    float field_104() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x104, sizeof(value)); return value; }
+    bool field_108;  // 0x108
+    bool field_109;  // 0x109
+    bool field_10a;  // 0x10a
+    uint8_t _pad_0x10b[0x5];
+    Il2CppObject* field_110;  // 0x110
+    Il2CppObject* field_118;  // 0x118
+    int32_t field_11c() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x11c, sizeof(value)); return value; }
+    int32_t field_120;  // 0x120
+    uint8_t _pad_0x124[0x4];
+    Il2CppObject* field_128;  // 0x128
+    bool field_130;  // 0x130
+    bool field_131;  // 0x131
+    uint8_t _pad_0x132[0x2];
+    Il2CppObject* field_134;  // 0x134
+    Il2CppObject* backFaceT() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x138, sizeof(value)); return value; }
+    uint8_t _pad_0x13c[0x4];
+    Il2CppObject* field_140;  // 0x140
+    uint8_t _pad_0x148[0x4];
+    Il2CppObject* field_14c;  // 0x14c
+    uint8_t _pad_0x154[0x4];
+    Il2CppObject* field_158;  // 0x158
+    uint8_t _pad_0x160[0x10];
+    bool field_170;  // 0x170
+    uint8_t _pad_0x171[0x7];
+    Il2CppString* field_178;  // 0x178
+    bool field_180;  // 0x180
+    bool field_181;  // 0x181
+    uint8_t _pad_0x182[0x2];
+    float field_184;  // 0x184
+    bool field_188;  // 0x188
+    bool field_189;  // 0x189
+    bool field_18a;  // 0x18a
+    bool field_18b;  // 0x18b
+    bool field_18c;  // 0x18c
+    bool field_18d;  // 0x18d
+    uint8_t _pad_0x18e[0x2];
+    Il2CppObject* combineSwapKey;  // 0x190
+    Il2CppObject* field_194() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x194, sizeof(value)); return value; }
+    Il2CppObject* field_198;  // 0x198
+    bool meshSaveSettingsFoldout() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x19c, sizeof(value)); return value; }
+    bool deleteFilesFromSaveFolder() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x19d, sizeof(value)); return value; }
+    Il2CppObject* oldPosition;  // 0x1a0
+    uint8_t _pad_0x1a8[0x4];
+    Il2CppObject* oldScale;  // 0x1ac
+    uint8_t _pad_0x1b4[0x4];
+    ::pha::game::MeshCombiner_LodParentHolder* lodParentHolders;  // 0x1b8
+    Il2CppObject* combinedGameObjects;  // 0x1c0
+    Il2CppObject* foundObjects;  // 0x1c8
+    Il2CppObject* foundLodObjects;  // 0x1d0
+    Il2CppObject* foundLodGroups;  // 0x1d8
+    Il2CppObject* foundColliders;  // 0x1e0
+    Il2CppObject* uniqueFoundLodGroups;  // 0x1e8
+    Il2CppObject* field_1f0;  // 0x1f0
+    Il2CppObject* field_1f8;  // 0x1f8
+    Il2CppObject* foundCombineConditions;  // 0x200
+    Il2CppObject* field_208;  // 0x208
+    int32_t field_210;  // 0x210
+    int32_t field_214;  // 0x214
+    bool field_218;  // 0x218
+    bool field_219;  // 0x219
+    bool field_21a;  // 0x21a
+    bool field_21b;  // 0x21b
+    bool field_21c;  // 0x21c
+    bool field_21d;  // 0x21d
+    uint8_t _pad_0x21e[0x2];
+    int32_t field_220;  // 0x220
+    int32_t field_224;  // 0x224
+    int32_t field_228;  // 0x228
+    int32_t field_22c;  // 0x22c
+    int32_t field_230;  // 0x230
+    int32_t field_234;  // 0x234
+    int32_t field_238;  // 0x238
+    int32_t field_23c;  // 0x23c
+    int32_t field_240;  // 0x240
+    int32_t field_244;  // 0x244
+    int32_t field_248;  // 0x248
+    int32_t field_24c;  // 0x24c
+    int32_t field_250;  // 0x250
+    int32_t field_254;  // 0x254
+    int32_t field_258;  // 0x258
+    int32_t field_25c;  // 0x25c
+    int32_t field_260;  // 0x260
+    int32_t field_264;  // 0x264
+    int32_t field_268;  // 0x268
+    int32_t field_26c;  // 0x26c
+    float combineTime;  // 0x270
+    uint8_t _pad_0x274[0x4];
+    Il2CppObject* data;  // 0x278
+    Il2CppObject* field_280;  // 0x280
+    Il2CppObject* uniqueLodObjects;  // 0x288
+    Il2CppObject* thisInstance;  // 0x290
+    bool field_298;  // 0x298
+    uint8_t _pad_0x299[0x3];
+    Il2CppObject* bounds;  // 0x29c
+    uint8_t _pad_0x2a4[0x14];
+    Il2CppObject* stopwatch;  // 0x2b8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.MeshCombiner");
+        return klass;
+    }
+    void AddObjects(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddObjects", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void InitData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AbortAndClearMeshCombineJobs(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AbortAndClearMeshCombineJobs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DestroyCombinedObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyCombinedObjects", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetOctree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetOctree", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddFoundObjectsToOctree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFoundObjectsToOctree", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_onCombiningReady(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onCombiningReady", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitMeshCombineJobManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitMeshCombineJobManager", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RestoreOriginalRenderersAndLODGroups(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreOriginalRenderersAndLODGroups", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onCombiningAbort(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onCombiningAbort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyChanges() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyChanges", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CombineAll(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineAll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onCombiningReady(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onCombiningReady", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_onCombiningStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onCombiningStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetInstance(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteOnCombiningReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteOnCombiningReady", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateLodGroupsSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateLodGroupsSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalcOctreeSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalcOctreeSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CopyJobSettingsToAllInstances() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyJobSettingsToAllInstances", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearMeshCombineJobs(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearMeshCombineJobs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteHandleObjects(bool a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteHandleObjects", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetOriginalCollidersActive(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOriginalCollidersActive", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SwapCombine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwapCombine", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_onCombiningAbort(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onCombiningAbort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddObjectsFromSearchParent(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddObjectsFromSearchParent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onCombiningStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onCombiningStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddObjectsAutomatically(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddObjectsAutomatically", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddMeshColliders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMeshColliders", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_MeshCombiner) == 0x2a8, "sizeof(MeshCombineStudio_MeshCombiner)");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_20) == 0x20, "MeshCombineStudio_MeshCombiner.field_20");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_28) == 0x28, "MeshCombineStudio_MeshCombiner.field_28");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_30) == 0x30, "MeshCombineStudio_MeshCombiner.field_30");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, jobSettings) == 0x38, "MeshCombineStudio_MeshCombiner.jobSettings");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, lodGroupsSettings) == 0x40, "MeshCombineStudio_MeshCombiner.lodGroupsSettings");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, computeDepthToArray) == 0x48, "MeshCombineStudio_MeshCombiner.computeDepthToArray");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_50) == 0x50, "MeshCombineStudio_MeshCombiner.field_50");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_58) == 0x58, "MeshCombineStudio_MeshCombiner.field_58");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_60) == 0x60, "MeshCombineStudio_MeshCombiner.field_60");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_68) == 0x68, "MeshCombineStudio_MeshCombiner.field_68");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_70) == 0x70, "MeshCombineStudio_MeshCombiner.field_70");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_78) == 0x78, "MeshCombineStudio_MeshCombiner.field_78");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_80) == 0x80, "MeshCombineStudio_MeshCombiner.field_80");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_81) == 0x81, "MeshCombineStudio_MeshCombiner.field_81");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, searchOptions) == 0x88, "MeshCombineStudio_MeshCombiner.searchOptions");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_90) == 0x90, "MeshCombineStudio_MeshCombiner.field_90");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, orginalObjectsHideFlags) == 0x94, "MeshCombineStudio_MeshCombiner.orginalObjectsHideFlags");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_a0) == 0xa0, "MeshCombineStudio_MeshCombiner.field_a0");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_a4) == 0xa4, "MeshCombineStudio_MeshCombiner.field_a4");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_ac) == 0xac, "MeshCombineStudio_MeshCombiner.field_ac");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_b8) == 0xb8, "MeshCombineStudio_MeshCombiner.field_b8");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_bc) == 0xbc, "MeshCombineStudio_MeshCombiner.field_bc");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_bd) == 0xbd, "MeshCombineStudio_MeshCombiner.field_bd");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_be) == 0xbe, "MeshCombineStudio_MeshCombiner.field_be");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_c0) == 0xc0, "MeshCombineStudio_MeshCombiner.field_c0");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_c4) == 0xc4, "MeshCombineStudio_MeshCombiner.field_c4");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_cc) == 0xcc, "MeshCombineStudio_MeshCombiner.field_cc");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_d0) == 0xd0, "MeshCombineStudio_MeshCombiner.field_d0");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_d8) == 0xd8, "MeshCombineStudio_MeshCombiner.field_d8");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_e0) == 0xe0, "MeshCombineStudio_MeshCombiner.field_e0");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_e4) == 0xe4, "MeshCombineStudio_MeshCombiner.field_e4");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_fc) == 0xfc, "MeshCombineStudio_MeshCombiner.field_fc");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_fd) == 0xfd, "MeshCombineStudio_MeshCombiner.field_fd");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_fe) == 0xfe, "MeshCombineStudio_MeshCombiner.field_fe");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_ff) == 0xff, "MeshCombineStudio_MeshCombiner.field_ff");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_100) == 0x100, "MeshCombineStudio_MeshCombiner.field_100");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_108) == 0x108, "MeshCombineStudio_MeshCombiner.field_108");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_109) == 0x109, "MeshCombineStudio_MeshCombiner.field_109");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_10a) == 0x10a, "MeshCombineStudio_MeshCombiner.field_10a");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_110) == 0x110, "MeshCombineStudio_MeshCombiner.field_110");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_118) == 0x118, "MeshCombineStudio_MeshCombiner.field_118");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_120) == 0x120, "MeshCombineStudio_MeshCombiner.field_120");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_128) == 0x128, "MeshCombineStudio_MeshCombiner.field_128");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_130) == 0x130, "MeshCombineStudio_MeshCombiner.field_130");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_131) == 0x131, "MeshCombineStudio_MeshCombiner.field_131");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_134) == 0x134, "MeshCombineStudio_MeshCombiner.field_134");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_140) == 0x140, "MeshCombineStudio_MeshCombiner.field_140");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_14c) == 0x14c, "MeshCombineStudio_MeshCombiner.field_14c");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_158) == 0x158, "MeshCombineStudio_MeshCombiner.field_158");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_170) == 0x170, "MeshCombineStudio_MeshCombiner.field_170");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_178) == 0x178, "MeshCombineStudio_MeshCombiner.field_178");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_180) == 0x180, "MeshCombineStudio_MeshCombiner.field_180");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_181) == 0x181, "MeshCombineStudio_MeshCombiner.field_181");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_184) == 0x184, "MeshCombineStudio_MeshCombiner.field_184");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_188) == 0x188, "MeshCombineStudio_MeshCombiner.field_188");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_189) == 0x189, "MeshCombineStudio_MeshCombiner.field_189");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_18a) == 0x18a, "MeshCombineStudio_MeshCombiner.field_18a");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_18b) == 0x18b, "MeshCombineStudio_MeshCombiner.field_18b");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_18c) == 0x18c, "MeshCombineStudio_MeshCombiner.field_18c");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_18d) == 0x18d, "MeshCombineStudio_MeshCombiner.field_18d");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, combineSwapKey) == 0x190, "MeshCombineStudio_MeshCombiner.combineSwapKey");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_198) == 0x198, "MeshCombineStudio_MeshCombiner.field_198");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, oldPosition) == 0x1a0, "MeshCombineStudio_MeshCombiner.oldPosition");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, oldScale) == 0x1ac, "MeshCombineStudio_MeshCombiner.oldScale");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, lodParentHolders) == 0x1b8, "MeshCombineStudio_MeshCombiner.lodParentHolders");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, combinedGameObjects) == 0x1c0, "MeshCombineStudio_MeshCombiner.combinedGameObjects");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, foundObjects) == 0x1c8, "MeshCombineStudio_MeshCombiner.foundObjects");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, foundLodObjects) == 0x1d0, "MeshCombineStudio_MeshCombiner.foundLodObjects");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, foundLodGroups) == 0x1d8, "MeshCombineStudio_MeshCombiner.foundLodGroups");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, foundColliders) == 0x1e0, "MeshCombineStudio_MeshCombiner.foundColliders");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, uniqueFoundLodGroups) == 0x1e8, "MeshCombineStudio_MeshCombiner.uniqueFoundLodGroups");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_1f0) == 0x1f0, "MeshCombineStudio_MeshCombiner.field_1f0");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_1f8) == 0x1f8, "MeshCombineStudio_MeshCombiner.field_1f8");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, foundCombineConditions) == 0x200, "MeshCombineStudio_MeshCombiner.foundCombineConditions");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_208) == 0x208, "MeshCombineStudio_MeshCombiner.field_208");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_210) == 0x210, "MeshCombineStudio_MeshCombiner.field_210");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_214) == 0x214, "MeshCombineStudio_MeshCombiner.field_214");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_218) == 0x218, "MeshCombineStudio_MeshCombiner.field_218");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_219) == 0x219, "MeshCombineStudio_MeshCombiner.field_219");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_21a) == 0x21a, "MeshCombineStudio_MeshCombiner.field_21a");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_21b) == 0x21b, "MeshCombineStudio_MeshCombiner.field_21b");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_21c) == 0x21c, "MeshCombineStudio_MeshCombiner.field_21c");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_21d) == 0x21d, "MeshCombineStudio_MeshCombiner.field_21d");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_220) == 0x220, "MeshCombineStudio_MeshCombiner.field_220");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_224) == 0x224, "MeshCombineStudio_MeshCombiner.field_224");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_228) == 0x228, "MeshCombineStudio_MeshCombiner.field_228");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_22c) == 0x22c, "MeshCombineStudio_MeshCombiner.field_22c");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_230) == 0x230, "MeshCombineStudio_MeshCombiner.field_230");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_234) == 0x234, "MeshCombineStudio_MeshCombiner.field_234");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_238) == 0x238, "MeshCombineStudio_MeshCombiner.field_238");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_23c) == 0x23c, "MeshCombineStudio_MeshCombiner.field_23c");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_240) == 0x240, "MeshCombineStudio_MeshCombiner.field_240");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_244) == 0x244, "MeshCombineStudio_MeshCombiner.field_244");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_248) == 0x248, "MeshCombineStudio_MeshCombiner.field_248");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_24c) == 0x24c, "MeshCombineStudio_MeshCombiner.field_24c");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_250) == 0x250, "MeshCombineStudio_MeshCombiner.field_250");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_254) == 0x254, "MeshCombineStudio_MeshCombiner.field_254");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_258) == 0x258, "MeshCombineStudio_MeshCombiner.field_258");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_25c) == 0x25c, "MeshCombineStudio_MeshCombiner.field_25c");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_260) == 0x260, "MeshCombineStudio_MeshCombiner.field_260");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_264) == 0x264, "MeshCombineStudio_MeshCombiner.field_264");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_268) == 0x268, "MeshCombineStudio_MeshCombiner.field_268");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_26c) == 0x26c, "MeshCombineStudio_MeshCombiner.field_26c");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, combineTime) == 0x270, "MeshCombineStudio_MeshCombiner.combineTime");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, data) == 0x278, "MeshCombineStudio_MeshCombiner.data");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_280) == 0x280, "MeshCombineStudio_MeshCombiner.field_280");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, uniqueLodObjects) == 0x288, "MeshCombineStudio_MeshCombiner.uniqueLodObjects");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, thisInstance) == 0x290, "MeshCombineStudio_MeshCombiner.thisInstance");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_298) == 0x298, "MeshCombineStudio_MeshCombiner.field_298");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, bounds) == 0x29c, "MeshCombineStudio_MeshCombiner.bounds");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, stopwatch) == 0x2b8, "MeshCombineStudio_MeshCombiner.stopwatch");
 
 }  // namespace pha::game

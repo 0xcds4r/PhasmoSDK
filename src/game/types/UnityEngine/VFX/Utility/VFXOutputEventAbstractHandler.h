@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-struct UnityEngine_VFX_VisualEffect;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXOutputEventAbstractHandler : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXOutputEventAbstractHandler : ::pha::unity::MonoBehaviour {
     bool executeInEditor;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* outputEvent;  // 0x28
-    ::pha::game::UnityEngine_VFX_VisualEffect* _m_VisualEffect_k__BackingField;  // 0x30
+    Il2CppObject* outputEvent;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXOutputEventAbstractHandler");
+        return klass;
+    }
+    bool get_canExecuteInEditor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canExecuteInEditor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_m_VisualEffect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_m_VisualEffect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_m_VisualEffect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_m_VisualEffect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnOutputEventRecieved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnOutputEventRecieved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnVFXOutputEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnVFXOutputEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXOutputEventAbstractHandler) == 0x38, "sizeof(UnityEngine_VFX_Utility_VFXOutputEventAbstractHandler)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXOutputEventAbstractHandler, executeInEditor) == 0x20, "UnityEngine_VFX_Utility_VFXOutputEventAbstractHandler.executeInEditor");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXOutputEventAbstractHandler, outputEvent) == 0x28, "UnityEngine_VFX_Utility_VFXOutputEventAbstractHandler.outputEvent");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,141 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_Serialization_SerializationUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ProfilerStats_Serialization_SerializationUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.SerializationUtils");
+        return klass;
+    }
+    static Il2CppString* get_FileSearchPatterns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FileSearchPatterns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* GetFilesInDirectory(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFilesInDirectory", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppString* GetFileExtension(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFileExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* CreateStatsSerializer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateStatsSerializer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool CanReadFile(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanReadFile", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void CalculateSessionDuration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateSessionDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* ReadProfilerStatsDataHeader(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadProfilerStatsDataHeader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ReadProfilerStatsData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadProfilerStatsData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ReadProfilerStatsDataAsync(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadProfilerStatsDataAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool ConvertProfilerStatsData(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppString* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertProfilerStatsData", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool ConvertBinaryProfilerStatsData(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertBinaryProfilerStatsData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool ConvertJsonProfilerStatsData(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertJsonProfilerStatsData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool ConvertCsvProfilerStatsData(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertCsvProfilerStatsData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppObject* ConvertProfilerStatsDataAsync(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertProfilerStatsDataAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ConvertBinaryProfilerStatsDataAsync(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertBinaryProfilerStatsDataAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* ConvertJsonProfilerStatsDataAsync(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertJsonProfilerStatsDataAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* ConvertCsvProfilerStatsDataAsync(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertCsvProfilerStatsDataAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static bool CanConvertFile(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2, bool a3, Il2CppObject* a4, Il2CppString* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanConvertFile", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization_SerializationUtils) == 0x10, "sizeof(ProfilerStats_Serialization_SerializationUtils)");
+
 
 }  // namespace pha::game

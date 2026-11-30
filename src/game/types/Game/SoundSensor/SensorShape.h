@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,49 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_Sensor;
-
+#pragma pack(push, 1)
 struct SoundSensor_SensorShape : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Micosmo_SensorToolkit_Sensor* sensor;  // 0x10
-    ::pha::unity::GameObject* modelObject;  // 0x18
-    ::pha::unity::GameObject* iconObject;  // 0x20
+    Il2CppObject* sensor;  // 0x10
+    Il2CppObject* modelObject;  // 0x18
+    Il2CppObject* iconObject;  // 0x20
+    Il2CppObject* pingsParent;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SoundSensor.SensorShape");
         return klass;
     }
-    void Enable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Enable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Disable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Disable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetSize(::pha::game::SoundSensor_SensorSizes a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetSize", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    int32_t SizeToInt(::pha::game::SoundSensor_SensorSizes a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SizeToInt", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SoundSensor_SensorShape, sensor) == 0x10, "SoundSensor_SensorShape.sensor");
 static_assert(offsetof(SoundSensor_SensorShape, modelObject) == 0x18, "SoundSensor_SensorShape.modelObject");
 static_assert(offsetof(SoundSensor_SensorShape, iconObject) == 0x20, "SoundSensor_SensorShape.iconObject");
-static_assert(sizeof(SoundSensor_SensorShape) == 0x28, "sizeof(SoundSensor_SensorShape)");
+static_assert(offsetof(SoundSensor_SensorShape, pingsParent) == 0x28, "SoundSensor_SensorShape.pingsParent");
 
 }  // namespace pha::game

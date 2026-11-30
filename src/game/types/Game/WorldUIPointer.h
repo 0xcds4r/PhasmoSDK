@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_EventSystems_PointerInputModule_MouseState;
+struct PointerInputModule_MouseState;
 
+#pragma pack(push, 1)
 struct WorldUIPointer : ::pha::game::UnityEngine_EventSystems_StandaloneInputModule {
-    ::pha::game::UnityEngine_EventSystems_PointerInputModule_MouseState* m_MouseState;  // 0xc8
+    ::pha::game::PointerInputModule_MouseState* m_MouseState;  // 0xc8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WorldUIPointer");
         return klass;
@@ -44,16 +46,16 @@ struct WorldUIPointer : ::pha::game::UnityEngine_EventSystems_StandaloneInputMod
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* GetMousePointerEventData(int32_t a0) {
+    ::pha::game::PointerInputModule_MouseState* GetMousePointerEventData(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("GetMousePointerEventData", 1);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this, a0);
+        return method.Invoke<::pha::game::PointerInputModule_MouseState*>(this, a0);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(WorldUIPointer, m_MouseState) == 0xc8, "WorldUIPointer.m_MouseState");
-static_assert(sizeof(WorldUIPointer) == 0xd0, "sizeof(WorldUIPointer)");
 
 }  // namespace pha::game

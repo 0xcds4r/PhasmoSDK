@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_long_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_Tasks_ParallelLoopResult : ::pha::il2cpp::Il2CppObject {
-    bool _completed;  // 0x10
-    uint8_t _pad_0x11[0x7];
-    ::pha::game::System_Nullable_long_ _lowestBreakIteration;  // 0x18
+#pragma pack(push, 1)
+struct System_Threading_Tasks_ParallelLoopResult {
+    bool _completed;  // 0x0
+    uint8_t _pad_0x1[0x7];
+    Il2CppObject* _lowestBreakIteration;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.ParallelLoopResult");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_ParallelLoopResult) == 0x28, "sizeof(System_Threading_Tasks_ParallelLoopResult)");
+static_assert(offsetof(System_Threading_Tasks_ParallelLoopResult, _completed) == 0x0, "System_Threading_Tasks_ParallelLoopResult._completed");
+static_assert(offsetof(System_Threading_Tasks_ParallelLoopResult, _lowestBreakIteration) == 0x8, "System_Threading_Tasks_ParallelLoopResult._lowestBreakIteration");
 
 }  // namespace pha::game

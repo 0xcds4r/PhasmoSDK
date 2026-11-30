@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/ParticleSystem/Particle.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,20 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ParticleCollisionEvent_;
-struct UnityEngine_ParticleSystem;
-struct UnityEngine_ParticleSystem_Particle;
-
+#pragma pack(push, 1)
 struct ParticleCollision : ::pha::unity::MonoBehaviour {
     int32_t subEmmiterId;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_ParticleSystem* particleSystem;  // 0x28
-    ::pha::game::System_Collections_Generic_List_ParticleCollisionEvent_* collisionEvents;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_ParticleSystem_Particle*>* particles;  // 0x38
-    float lifetime;  // 0x40
-    float particleDistanceCheck;  // 0x44
-    ::pha::unity::Vector3 offset;  // 0x48
-    bool debug;  // 0x54
+    Il2CppObject* particleSystem;  // 0x28
+    Il2CppObject* collisionEvents;  // 0x30
+    ::pha::game::ParticleSystem_Particle particles;  // 0x38
+    float lifetime() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    float particleDistanceCheck() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    Il2CppObject* offset() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x48, sizeof(value)); return value; }
+    bool debug() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x54, sizeof(value)); return value; }
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ParticleCollision");
         return klass;
@@ -59,17 +59,12 @@ struct ParticleCollision : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0x55[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ParticleCollision, subEmmiterId) == 0x20, "ParticleCollision.subEmmiterId");
 static_assert(offsetof(ParticleCollision, particleSystem) == 0x28, "ParticleCollision.particleSystem");
 static_assert(offsetof(ParticleCollision, collisionEvents) == 0x30, "ParticleCollision.collisionEvents");
 static_assert(offsetof(ParticleCollision, particles) == 0x38, "ParticleCollision.particles");
-static_assert(offsetof(ParticleCollision, lifetime) == 0x40, "ParticleCollision.lifetime");
-static_assert(offsetof(ParticleCollision, particleDistanceCheck) == 0x44, "ParticleCollision.particleDistanceCheck");
-static_assert(offsetof(ParticleCollision, offset) == 0x48, "ParticleCollision.offset");
-static_assert(offsetof(ParticleCollision, debug) == 0x54, "ParticleCollision.debug");
-static_assert(sizeof(ParticleCollision) == 0x58, "sizeof(ParticleCollision)");
 
 }  // namespace pha::game

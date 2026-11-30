@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/ReadOnlySpan_char_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,18 +28,188 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_CompareInfo;
-
-struct alignas(8) System___DTString : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_ReadOnlySpan_char_ Value;  // 0x10
-    int32_t Index;  // 0x20
-    uint16_t m_current;  // 0x24
-    uint8_t _pad_0x26[0x2];
-    ::pha::game::System_Globalization_CompareInfo* m_info;  // 0x28
-    bool m_checkDigitToken;  // 0x30
-    uint8_t _tail_0x31[0x7];
+#pragma pack(push, 1)
+struct System___DTString {
+    Il2CppObject* Value;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    int32_t Index;  // 0x10
+    char16_t m_current;  // 0x14
+    uint8_t _pad_0x16[0x2];
+    Il2CppObject* m_info;  // 0x18
+    bool m_checkDigitToken;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.__DTString");
+        return klass;
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_CompareInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompareInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool GetNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool AtEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AtEnd", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Advance(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Advance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void GetRegularToken(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRegularToken", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetSeparatorToken(Il2CppObject* a0, int32_t a1, char16_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSeparatorToken", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool MatchSpecifiedWord(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchSpecifiedWord", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool MatchSpecifiedWords(Il2CppString* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchSpecifiedWords", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool Match(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Match", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Match(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Match", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t MatchLongestWords(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchLongestWords", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetRepeatCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRepeatCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool GetNextDigit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextDigit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    char16_t GetChar() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChar", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    int32_t GetDigit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDigit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SkipWhiteSpaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipWhiteSpaces", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool SkipWhiteSpaceCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipWhiteSpaceCurrent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void TrimTail() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrimTail", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveTrailingInQuoteSpaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveTrailingInQuoteSpaces", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveLeadingInQuoteSpaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLeadingInQuoteSpaces", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetSubString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSubString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ConsumeSubString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConsumeSubString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System___DTString) == 0x38, "sizeof(System___DTString)");
+static_assert(offsetof(System___DTString, Value) == 0x0, "System___DTString.Value");
+static_assert(offsetof(System___DTString, Index) == 0x10, "System___DTString.Index");
+static_assert(offsetof(System___DTString, m_current) == 0x14, "System___DTString.m_current");
+static_assert(offsetof(System___DTString, m_info) == 0x18, "System___DTString.m_info");
+static_assert(offsetof(System___DTString, m_checkDigitToken) == 0x20, "System___DTString.m_checkDigitToken");
 
 }  // namespace pha::game

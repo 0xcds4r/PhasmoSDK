@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/Toolkits/RealisticHandInteraction/GrabOffset.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,100 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_Indicator {
     bool enableIndicator;  // 0x0
     bool autoIndicator;  // 0x1
     uint8_t _pad_0x2[0x6];
-    ::pha::unity::GameObject* target;  // 0x8
-    ::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_GrabOffset grabOffSet;  // 0x10
+    Il2CppObject* target;  // 0x8
+    Il2CppObject* grabOffSet;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.Indicator");
+        return klass;
+    }
+    static Il2CppObject* get_Identity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Identity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Update(bool a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetActive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool NeedGenerateIndicator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NeedGenerateIndicator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CalculateGrabOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateGrabOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdatePositionAndRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePositionAndRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_Indicator) == 0x48, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_Indicator)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_Indicator, enableIndicator) == 0x0, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_Indicator.enableIndicator");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_Indicator, autoIndicator) == 0x1, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_Indicator.autoIndicator");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_Indicator, target) == 0x8, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_Indicator.target");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_Indicator, grabOffSet) == 0x10, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_Indicator.grabOffSet");
 
 }  // namespace pha::game

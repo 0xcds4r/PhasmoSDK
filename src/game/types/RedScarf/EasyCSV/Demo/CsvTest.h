@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RedScarf_EasyCSV_CsvTable;
-struct UnityEngine_TextAsset;
-
-struct alignas(8) RedScarf_EasyCSV_Demo_CsvTest : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_TextAsset* text;  // 0x20
-    ::pha::game::RedScarf_EasyCSV_CsvTable* table;  // 0x28
+#pragma pack(push, 1)
+struct RedScarf_EasyCSV_Demo_CsvTest : ::pha::unity::MonoBehaviour {
+    Il2CppObject* text;  // 0x20
+    Il2CppObject* field_28;  // 0x28
     int32_t row;  // 0x30
     int32_t column;  // 0x34
-    ::pha::il2cpp::Il2CppString* rowStr;  // 0x38
-    ::pha::il2cpp::Il2CppString* columnStr;  // 0x40
-    ::pha::il2cpp::Il2CppString* readValue;  // 0x48
-    ::pha::il2cpp::Il2CppString* writeValue;  // 0x50
-    ::pha::il2cpp::Il2CppString* rowDataStr;  // 0x58
-    ::pha::il2cpp::Il2CppString* rowID;  // 0x60
+    Il2CppString* rowStr;  // 0x38
+    Il2CppString* columnStr;  // 0x40
+    Il2CppString* readValue;  // 0x48
+    Il2CppString* writeValue;  // 0x50
+    Il2CppString* rowDataStr;  // 0x58
+    Il2CppString* rowID;  // 0x60
     int32_t buttonWidth;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RedScarf.EasyCSV.Demo.CsvTest");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x6c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RedScarf_EasyCSV_Demo_CsvTest) == 0x70, "sizeof(RedScarf_EasyCSV_Demo_CsvTest)");
+static_assert(offsetof(RedScarf_EasyCSV_Demo_CsvTest, text) == 0x20, "RedScarf_EasyCSV_Demo_CsvTest.text");
+static_assert(offsetof(RedScarf_EasyCSV_Demo_CsvTest, field_28) == 0x28, "RedScarf_EasyCSV_Demo_CsvTest.field_28");
+static_assert(offsetof(RedScarf_EasyCSV_Demo_CsvTest, row) == 0x30, "RedScarf_EasyCSV_Demo_CsvTest.row");
+static_assert(offsetof(RedScarf_EasyCSV_Demo_CsvTest, column) == 0x34, "RedScarf_EasyCSV_Demo_CsvTest.column");
+static_assert(offsetof(RedScarf_EasyCSV_Demo_CsvTest, rowStr) == 0x38, "RedScarf_EasyCSV_Demo_CsvTest.rowStr");
+static_assert(offsetof(RedScarf_EasyCSV_Demo_CsvTest, columnStr) == 0x40, "RedScarf_EasyCSV_Demo_CsvTest.columnStr");
+static_assert(offsetof(RedScarf_EasyCSV_Demo_CsvTest, readValue) == 0x48, "RedScarf_EasyCSV_Demo_CsvTest.readValue");
+static_assert(offsetof(RedScarf_EasyCSV_Demo_CsvTest, writeValue) == 0x50, "RedScarf_EasyCSV_Demo_CsvTest.writeValue");
+static_assert(offsetof(RedScarf_EasyCSV_Demo_CsvTest, rowDataStr) == 0x58, "RedScarf_EasyCSV_Demo_CsvTest.rowDataStr");
+static_assert(offsetof(RedScarf_EasyCSV_Demo_CsvTest, rowID) == 0x60, "RedScarf_EasyCSV_Demo_CsvTest.rowID");
+static_assert(offsetof(RedScarf_EasyCSV_Demo_CsvTest, buttonWidth) == 0x68, "RedScarf_EasyCSV_Demo_CsvTest.buttonWidth");
 
 }  // namespace pha::game

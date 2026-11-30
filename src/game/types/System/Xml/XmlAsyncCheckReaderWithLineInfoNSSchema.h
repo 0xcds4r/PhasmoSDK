@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_IXmlSchemaInfo;
-
-struct alignas(8) System_Xml_XmlAsyncCheckReaderWithLineInfoNSSchema : ::pha::game::System_Xml_XmlAsyncCheckReaderWithLineInfoNS {
-    ::pha::game::System_Xml_Schema_IXmlSchemaInfo* readerAsIXmlSchemaInfo;  // 0x30
+#pragma pack(push, 1)
+struct System_Xml_XmlAsyncCheckReaderWithLineInfoNSSchema : ::pha::game::System_Xml_XmlAsyncCheckReaderWithLineInfoNS {
+    Il2CppObject* readerAsIXmlSchemaInfo;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlAsyncCheckReaderWithLineInfoNSSchema");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlAsyncCheckReaderWithLineInfoNSSchema) == 0x38, "sizeof(System_Xml_XmlAsyncCheckReaderWithLineInfoNSSchema)");
+static_assert(offsetof(System_Xml_XmlAsyncCheckReaderWithLineInfoNSSchema, readerAsIXmlSchemaInfo) == 0x30, "System_Xml_XmlAsyncCheckReaderWithLineInfoNSSchema.readerAsIXmlSchemaInfo");
 
 }  // namespace pha::game

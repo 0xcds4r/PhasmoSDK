@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ScriptingRuntime : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_ScriptingRuntime : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ScriptingRuntime");
+        return klass;
+    }
+    static Il2CppString* GetAllUserAssemblies() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllUserAssemblies", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ScriptingRuntime) == 0x10, "sizeof(UnityEngine_ScriptingRuntime)");
+
 
 }  // namespace pha::game

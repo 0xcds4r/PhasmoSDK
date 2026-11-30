@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_Cryptography_MD2Managed : ::pha::game::Mono_Security_Cryptography_MD2 {
-    Il2CppArray<uint8_t>* state;  // 0x28
-    Il2CppArray<uint8_t>* checksum;  // 0x30
-    Il2CppArray<uint8_t>* buffer;  // 0x38
+#pragma pack(push, 1)
+struct Mono_Security_Cryptography_MD2Managed : ::pha::game::Mono_Security_Cryptography_MD2 {
+    uint8_t state;  // 0x28
+    uint8_t _pad_0x29[0x7];
+    uint8_t checksum;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    uint8_t buffer;  // 0x38
+    uint8_t _pad_0x39[0x7];
     int32_t count;  // 0x40
     uint8_t _pad_0x44[0x4];
-    Il2CppArray<uint8_t>* x;  // 0x48
+    uint8_t x;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Cryptography.MD2Managed");
+        return klass;
+    }
+    uint8_t Padding(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Padding", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HashCore(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashCore", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t HashFinal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashFinal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void MD2Transform(uint8_t a0, uint8_t a1, uint8_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MD2Transform", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    uint8_t _tail_0x49[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Cryptography_MD2Managed) == 0x50, "sizeof(Mono_Security_Cryptography_MD2Managed)");
+static_assert(offsetof(Mono_Security_Cryptography_MD2Managed, state) == 0x28, "Mono_Security_Cryptography_MD2Managed.state");
+static_assert(offsetof(Mono_Security_Cryptography_MD2Managed, checksum) == 0x30, "Mono_Security_Cryptography_MD2Managed.checksum");
+static_assert(offsetof(Mono_Security_Cryptography_MD2Managed, buffer) == 0x38, "Mono_Security_Cryptography_MD2Managed.buffer");
+static_assert(offsetof(Mono_Security_Cryptography_MD2Managed, count) == 0x40, "Mono_Security_Cryptography_MD2Managed.count");
+static_assert(offsetof(Mono_Security_Cryptography_MD2Managed, x) == 0x48, "Mono_Security_Cryptography_MD2Managed.x");
 
 }  // namespace pha::game

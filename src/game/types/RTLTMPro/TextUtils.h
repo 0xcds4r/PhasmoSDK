@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RTLTMPro_TextUtils : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct RTLTMPro_TextUtils : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RTLTMPro.TextUtils");
+        return klass;
+    }
+    static bool IsPunctuation(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPunctuation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsNumber(char16_t a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNumber", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool IsEnglishNumber(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEnglishNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsFarsiNumber(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFarsiNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsHinduNumber(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHinduNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsEnglishLetter(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEnglishLetter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsHebrewCharacter(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHebrewCharacter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsArabicCharacter(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsArabicCharacter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsRTLCharacter(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRTLCharacter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsGlyphFixedArabicCharacter(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsGlyphFixedArabicCharacter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsRTLInput(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRTLInput", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RTLTMPro_TextUtils) == 0x10, "sizeof(RTLTMPro_TextUtils)");
+
 
 }  // namespace pha::game

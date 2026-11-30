@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,91 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct InputAction_CallbackContext;
+struct LocalPlayerVoice;
 struct Player;
 struct PlayerAudio;
-struct UnityEngine_AudioClip;
-struct UnityEngine_UI_Image;
-struct Unity_Services_Vivox_AudioTaps_VivoxParticipantTap;
+struct WalkieTalkie;
 
+#pragma pack(push, 1)
 struct PlayerVoice : ::pha::unity::MonoBehaviour {
     ::pha::game::Player* player;  // 0x20
     ::pha::game::PlayerAudio* playerAudio;  // 0x28
-    ::pha::unity::AudioSource* templateSource;  // 0x30
-    bool isPressingPushToTalk;  // 0x38
-    bool isMicrophoneActive;  // 0x39
+    Il2CppObject* templateSource;  // 0x30
+    bool field_38;  // 0x38
+    bool field_39;  // 0x39
     uint8_t _pad_0x3a[0x6];
-    ::pha::unity::AudioSource* toggleVoiceAudioSource;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* maleToggleVoiceOffClips;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* maleToggleVoiceOnClips;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* femaleToggleVoiceOffClips;  // 0x58
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* femaleToggleVoiceOnClips;  // 0x60
-    ::pha::game::Unity_Services_Vivox_AudioTaps_VivoxParticipantTap* globalVivoxAudioTap;  // 0x68
-    ::pha::game::Unity_Services_Vivox_AudioTaps_VivoxParticipantTap* localVivoxAudioTap;  // 0x70
-    ::pha::game::UnityEngine_UI_Image* toggleImage;  // 0x78
-    ::pha::unity::Renderer* toggleRend;  // 0x80
-    int32_t VoiceChatType;  // 0x88
+    Il2CppObject* toggleVoiceAudioSource;  // 0x40
+    Il2CppObject* maleToggleVoiceOffClips;  // 0x48
+    Il2CppObject* maleToggleVoiceOnClips;  // 0x50
+    Il2CppObject* femaleToggleVoiceOffClips;  // 0x58
+    Il2CppObject* femaleToggleVoiceOnClips;  // 0x60
+    ::pha::game::LocalPlayerVoice* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* field_80;  // 0x80
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerVoice");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LoadSettings() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadSettings", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CreateGlobalAudioTap(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateGlobalAudioTap", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CreateLocalAudioTap(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateLocalAudioTap", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* VoiceRecognitionDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("VoiceRecognitionDelay", 0);
+    ::pha::game::PlayerVoice_VoiceType GetVoiceChatType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVoiceChatType", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this);
+        return method.Invoke<::pha::game::PlayerVoice_VoiceType>(this);
     }
-    void OnPushToTalkPressed(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPushToTalkPressed", 1);
+    void SetMicrophoneActive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMicrophoneActive", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnPushToTalkReleased(Il2CppObject* a0) {
+    void OnPushToTalkReleased(::pha::game::InputAction_CallbackContext* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnPushToTalkReleased", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PushToTalkCancelled() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PushToTalkCancelled", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ToggleVisuals(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleVisuals", 1);
         if (!method) {
             return;
         }
@@ -124,8 +83,43 @@ struct PlayerVoice : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnGlobalPushToTalkPressed(::pha::game::InputAction_CallbackContext* a0, ::pha::game::WalkieTalkie* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGlobalPushToTalkPressed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CreateGlobalAudioTap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGlobalAudioTap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void OnApplicationFocus(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPushToTalkPressed(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPushToTalkPressed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CreateLocalAudioTap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateLocalAudioTap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetNewVoiceChatType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNewVoiceChatType", 1);
         if (!method) {
             return;
         }
@@ -138,24 +132,22 @@ struct PlayerVoice : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    uint8_t _tail_0x8c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayerVoice, player) == 0x20, "PlayerVoice.player");
 static_assert(offsetof(PlayerVoice, playerAudio) == 0x28, "PlayerVoice.playerAudio");
 static_assert(offsetof(PlayerVoice, templateSource) == 0x30, "PlayerVoice.templateSource");
-static_assert(offsetof(PlayerVoice, isPressingPushToTalk) == 0x38, "PlayerVoice.isPressingPushToTalk");
-static_assert(offsetof(PlayerVoice, isMicrophoneActive) == 0x39, "PlayerVoice.isMicrophoneActive");
+static_assert(offsetof(PlayerVoice, field_38) == 0x38, "PlayerVoice.field_38");
+static_assert(offsetof(PlayerVoice, field_39) == 0x39, "PlayerVoice.field_39");
 static_assert(offsetof(PlayerVoice, toggleVoiceAudioSource) == 0x40, "PlayerVoice.toggleVoiceAudioSource");
 static_assert(offsetof(PlayerVoice, maleToggleVoiceOffClips) == 0x48, "PlayerVoice.maleToggleVoiceOffClips");
 static_assert(offsetof(PlayerVoice, maleToggleVoiceOnClips) == 0x50, "PlayerVoice.maleToggleVoiceOnClips");
 static_assert(offsetof(PlayerVoice, femaleToggleVoiceOffClips) == 0x58, "PlayerVoice.femaleToggleVoiceOffClips");
 static_assert(offsetof(PlayerVoice, femaleToggleVoiceOnClips) == 0x60, "PlayerVoice.femaleToggleVoiceOnClips");
-static_assert(offsetof(PlayerVoice, globalVivoxAudioTap) == 0x68, "PlayerVoice.globalVivoxAudioTap");
-static_assert(offsetof(PlayerVoice, localVivoxAudioTap) == 0x70, "PlayerVoice.localVivoxAudioTap");
-static_assert(offsetof(PlayerVoice, toggleImage) == 0x78, "PlayerVoice.toggleImage");
-static_assert(offsetof(PlayerVoice, toggleRend) == 0x80, "PlayerVoice.toggleRend");
-static_assert(offsetof(PlayerVoice, VoiceChatType) == 0x88, "PlayerVoice.VoiceChatType");
-static_assert(sizeof(PlayerVoice) == 0x90, "sizeof(PlayerVoice)");
+static_assert(offsetof(PlayerVoice, field_68) == 0x68, "PlayerVoice.field_68");
+static_assert(offsetof(PlayerVoice, field_70) == 0x70, "PlayerVoice.field_70");
+static_assert(offsetof(PlayerVoice, field_78) == 0x78, "PlayerVoice.field_78");
+static_assert(offsetof(PlayerVoice, field_80) == 0x80, "PlayerVoice.field_80");
 
 }  // namespace pha::game

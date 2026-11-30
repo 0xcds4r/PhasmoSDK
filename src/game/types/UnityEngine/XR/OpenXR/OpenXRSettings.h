@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,453 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_OpenXR_Features_OpenXRFeature;
-struct UnityEngine_XR_OpenXR_OpenXRSettings_ColorSubmissionModeList;
+struct OpenXRSettings_ColorSubmissionModeList;
 
-struct alignas(8) UnityEngine_XR_OpenXR_OpenXRSettings : ::pha::game::UnityEngine_ScriptableObject {
-    Il2CppArray<::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature*>* features;  // 0x18
-    int32_t m_renderMode;  // 0x20
-    bool m_autoColorSubmissionMode;  // 0x24
-    uint8_t _pad_0x25[0x3];
-    ::pha::game::UnityEngine_XR_OpenXR_OpenXRSettings_ColorSubmissionModeList* m_colorSubmissionModes;  // 0x28
-    int32_t m_depthSubmissionMode;  // 0x30
-    int32_t m_spacewarpMotionVectorTextureFormat;  // 0x34
-    bool m_optimizeBufferDiscards;  // 0x38
-    bool m_symmetricProjection;  // 0x39
-    uint8_t _tail_0x3a[0x6];
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_OpenXRSettings : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* features;  // 0x18
+    Il2CppString* customLoaderName;  // 0x20
+    ::pha::game::OpenXRSettings_RenderMode m_renderMode;  // 0x28
+    ::pha::game::OpenXRSettings_LatencyOptimization m_latencyOptimization;  // 0x2c
+    bool m_autoColorSubmissionMode;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    ::pha::game::OpenXRSettings_ColorSubmissionModeList* m_colorSubmissionModes;  // 0x38
+    ::pha::game::OpenXRSettings_DepthSubmissionMode m_depthSubmissionMode;  // 0x40
+    ::pha::game::OpenXRSettings_SpaceWarpMotionVectorTextureFormat m_spacewarpMotionVectorTextureFormat;  // 0x44
+    bool m_optimizeBufferDiscards;  // 0x48
+    bool m_symmetricProjection;  // 0x49
+    ::pha::game::OpenXRSettings_BackendFovationApi m_foveatedRenderingApi;  // 0x4a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.OpenXRSettings");
+        return klass;
+    }
+    int32_t get_featureCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_featureCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetFeature(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFeature", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetFeatures(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFeatures", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* GetFeatures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFeatures", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void SetAllowRecentering(bool a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAllowRecentering", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RefreshRecenterSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshRecenterSpace", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool get_AllowRecentering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowRecentering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static float get_FloorOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FloorOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static void Internal_SetAllowRecentering(bool a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetAllowRecentering", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Internal_RegenerateTrackingOrigin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RegenerateTrackingOrigin", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool Internal_GetAllowRecentering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetAllowRecentering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static float Internal_GetFloorOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetFloorOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    void ApplyPermissionSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyPermissionSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Internal_SetHasEyeTrackingPermissions(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetHasEyeTrackingPermissions", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    ::pha::game::OpenXRSettings_RenderMode get_renderMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::OpenXRSettings_RenderMode>(this);
+    }
+    void set_renderMode(::pha::game::OpenXRSettings_RenderMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::OpenXRSettings_LatencyOptimization get_latencyOptimization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_latencyOptimization", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::OpenXRSettings_LatencyOptimization>(this);
+    }
+    void set_latencyOptimization(::pha::game::OpenXRSettings_LatencyOptimization a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_latencyOptimization", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_autoColorSubmissionMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_autoColorSubmissionMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_autoColorSubmissionMode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_autoColorSubmissionMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::OpenXRSettings_ColorSubmissionModeGroup get_colorSubmissionModes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorSubmissionModes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::OpenXRSettings_ColorSubmissionModeGroup>(this);
+    }
+    void set_colorSubmissionModes(::pha::game::OpenXRSettings_ColorSubmissionModeGroup a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colorSubmissionModes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::OpenXRSettings_DepthSubmissionMode get_depthSubmissionMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_depthSubmissionMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::OpenXRSettings_DepthSubmissionMode>(this);
+    }
+    void set_depthSubmissionMode(::pha::game::OpenXRSettings_DepthSubmissionMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_depthSubmissionMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::OpenXRSettings_SpaceWarpMotionVectorTextureFormat get_spacewarpMotionVectorTextureFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spacewarpMotionVectorTextureFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::OpenXRSettings_SpaceWarpMotionVectorTextureFormat>(this);
+    }
+    void set_spacewarpMotionVectorTextureFormat(::pha::game::OpenXRSettings_SpaceWarpMotionVectorTextureFormat a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spacewarpMotionVectorTextureFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_optimizeBufferDiscards() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_optimizeBufferDiscards", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_optimizeBufferDiscards(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_optimizeBufferDiscards", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyRenderSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyRenderSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LogRendererSettings(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogRendererSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnBeforeSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAfterDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_symmetricProjection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_symmetricProjection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_symmetricProjection(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_symmetricProjection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::OpenXRSettings_BackendFovationApi get_foveatedRenderingApi() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_foveatedRenderingApi", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::OpenXRSettings_BackendFovationApi>(this);
+    }
+    void set_foveatedRenderingApi(::pha::game::OpenXRSettings_BackendFovationApi a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_foveatedRenderingApi", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void Internal_SetRenderMode(::pha::game::OpenXRSettings_RenderMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetRenderMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::OpenXRSettings_RenderMode Internal_GetRenderMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetRenderMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::OpenXRSettings_RenderMode>();
+    }
+    static void Internal_SetLatencyOptimization(::pha::game::OpenXRSettings_LatencyOptimization a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetLatencyOptimization", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::OpenXRSettings_LatencyOptimization Internal_GetLatencyOptimization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetLatencyOptimization", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::OpenXRSettings_LatencyOptimization>();
+    }
+    static void Internal_SetDepthSubmissionMode(::pha::game::OpenXRSettings_DepthSubmissionMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetDepthSubmissionMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::OpenXRSettings_DepthSubmissionMode Internal_GetDepthSubmissionMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetDepthSubmissionMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::OpenXRSettings_DepthSubmissionMode>();
+    }
+    static void Internal_SetSpaceWarpMotionVectorTextureFormat(::pha::game::OpenXRSettings_SpaceWarpMotionVectorTextureFormat a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetSpaceWarpMotionVectorTextureFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::OpenXRSettings_SpaceWarpMotionVectorTextureFormat Internal_GetSpaceWarpMotionVectorTextureFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetSpaceWarpMotionVectorTextureFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::OpenXRSettings_SpaceWarpMotionVectorTextureFormat>();
+    }
+    static void Internal_SetSymmetricProjection(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetSymmetricProjection", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Internal_SetOptimizeBufferDiscards(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetOptimizeBufferDiscards", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Internal_SetUsedFoveatedRenderingApi(::pha::game::OpenXRSettings_BackendFovationApi a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetUsedFoveatedRenderingApi", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static ::pha::game::OpenXRSettings_BackendFovationApi Internal_GetUsedFoveatedRenderingApi() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetUsedFoveatedRenderingApi", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::OpenXRSettings_BackendFovationApi>();
+    }
+    static void Internal_SetColorSubmissionMode(::pha::game::OpenXRSettings_ColorSubmissionModeGroup a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetColorSubmissionMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Internal_SetColorSubmissionModes(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetColorSubmissionModes", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t Internal_GetColorSubmissionModes(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetColorSubmissionModes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static bool Internal_GetIsUsingLegacyXRDisplay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetIsUsingLegacyXRDisplay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool Internal_GetUseOpenXRPredictedTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetUseOpenXRPredictedTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static void Internal_SetUseOpenXRPredictedTime(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetUseOpenXRPredictedTime", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplySettings(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplySettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetInstance(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstance", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* get_ActiveBuildTargetInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ActiveBuildTargetInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    uint8_t _tail_0x4e[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_OpenXRSettings) == 0x40, "sizeof(UnityEngine_XR_OpenXR_OpenXRSettings)");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRSettings, features) == 0x18, "UnityEngine_XR_OpenXR_OpenXRSettings.features");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRSettings, customLoaderName) == 0x20, "UnityEngine_XR_OpenXR_OpenXRSettings.customLoaderName");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRSettings, m_renderMode) == 0x28, "UnityEngine_XR_OpenXR_OpenXRSettings.m_renderMode");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRSettings, m_latencyOptimization) == 0x2c, "UnityEngine_XR_OpenXR_OpenXRSettings.m_latencyOptimization");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRSettings, m_autoColorSubmissionMode) == 0x30, "UnityEngine_XR_OpenXR_OpenXRSettings.m_autoColorSubmissionMode");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRSettings, m_colorSubmissionModes) == 0x38, "UnityEngine_XR_OpenXR_OpenXRSettings.m_colorSubmissionModes");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRSettings, m_depthSubmissionMode) == 0x40, "UnityEngine_XR_OpenXR_OpenXRSettings.m_depthSubmissionMode");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRSettings, m_spacewarpMotionVectorTextureFormat) == 0x44, "UnityEngine_XR_OpenXR_OpenXRSettings.m_spacewarpMotionVectorTextureFormat");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRSettings, m_optimizeBufferDiscards) == 0x48, "UnityEngine_XR_OpenXR_OpenXRSettings.m_optimizeBufferDiscards");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRSettings, m_symmetricProjection) == 0x49, "UnityEngine_XR_OpenXR_OpenXRSettings.m_symmetricProjection");
+static_assert(offsetof(UnityEngine_XR_OpenXR_OpenXRSettings, m_foveatedRenderingApi) == 0x4a, "UnityEngine_XR_OpenXR_OpenXRSettings.m_foveatedRenderingApi");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Recognissimo_LanguageModel;
+struct u__d2b__d1c__d31__d3a__d29__d1e__d2c__d28__d34_;
 
-struct alignas(8) Recognissimo_LanguageModelProvider : ::pha::game::Recognissimo_SpeechProcessorDependency {
-    ::pha::game::Recognissimo_LanguageModel* _model;  // 0x50
+#pragma pack(push, 1)
+struct Recognissimo_LanguageModelProvider : ::pha::game::Recognissimo_SpeechProcessorDependency {
+    Il2CppObject* field_50;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.LanguageModelProvider");
+        return klass;
+    }
+    ::pha::game::u__d2b__d1c__d31__d3a__d29__d1e__d2c__d28__d34_* get_Model() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Model", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d2b__d1c__d31__d3a__d29__d1e__d2c__d28__d34_*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_LanguageModelProvider) == 0x58, "sizeof(Recognissimo_LanguageModelProvider)");
+static_assert(offsetof(Recognissimo_LanguageModelProvider, field_50) == 0x50, "Recognissimo_LanguageModelProvider.field_50");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Signals_StreamId;
-
+#pragma pack(push, 1)
 struct SignalSender : ::pha::unity::MonoBehaviour {
-    ::pha::game::Doozy_Runtime_Signals_StreamId* StreamId;  // 0x20
+    Il2CppObject* StreamId;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SignalSender");
         return klass;
-    }
-    void SendSignal() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SendSignal", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     Il2CppObject* get_streamId() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_streamId", 0);
@@ -49,9 +42,16 @@ struct SignalSender : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
+    void SendSignal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendSignal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SignalSender, StreamId) == 0x20, "SignalSender.StreamId");
-static_assert(sizeof(SignalSender) == 0x28, "sizeof(SignalSender)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,88 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::il2cpp::Il2CppString* clientId;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppString* clientId;  // 0x18
     int32_t scopeMask;  // 0x20
     bool useCustomDeepLinkUri;  // 0x24
     uint8_t _pad_0x25[0x3];
-    ::pha::il2cpp::Il2CppString* customScheme;  // 0x28
-    ::pha::il2cpp::Il2CppString* customHost;  // 0x30
+    Il2CppString* customScheme;  // 0x28
+    Il2CppString* customHost;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerAccounts.UnityPlayerAccountSettings");
+        return klass;
+    }
+    ::pha::game::UnityPlayerAccountSettings_SupportedScopesEnum get_ScopeFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ScopeFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityPlayerAccountSettings_SupportedScopesEnum>(this);
+    }
+    void set_ScopeFlags(::pha::game::UnityPlayerAccountSettings_SupportedScopesEnum a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ScopeFlags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ClientId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClientId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ClientId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ClientId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Scope() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Scope", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_UseCustomUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseCustomUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_DeepLinkUriScheme() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeepLinkUriScheme", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DeepLinkUriHostPrefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeepLinkUriHostPrefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* Load() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Load", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings) == 0x38, "sizeof(Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings)");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings, clientId) == 0x18, "Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings.clientId");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings, scopeMask) == 0x20, "Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings.scopeMask");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings, useCustomDeepLinkUri) == 0x24, "Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings.useCustomDeepLinkUri");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings, customScheme) == 0x28, "Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings.customScheme");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings, customHost) == 0x30, "Unity_Services_Authentication_PlayerAccounts_UnityPlayerAccountSettings.customHost");
 
 }  // namespace pha::game

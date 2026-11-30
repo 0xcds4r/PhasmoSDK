@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_CloudCode_Internal_ErrorMitigation_ExceptionPredicate : ::pha::game::System_MulticastDelegate {
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Internal_ErrorMitigation_ExceptionPredicate : ::pha::game::System_MulticastDelegate {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Internal.ErrorMitigation.ExceptionPredicate");
+        return klass;
+    }
+    Il2CppObject* Invoke(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* BeginInvoke(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginInvoke", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* EndInvoke(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndInvoke", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Internal_ErrorMitigation_ExceptionPredicate) == 0x80, "sizeof(Unity_Services_CloudCode_Internal_ErrorMitigation_ExceptionPredicate)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_Clickable;
-
-struct alignas(8) UnityEngine_UIElements_RepeatButton : ::pha::game::UnityEngine_UIElements_TextElement {
-    ::pha::game::UnityEngine_UIElements_Clickable* m_Clickable;  // 0x4a0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_RepeatButton : ::pha::game::UnityEngine_UIElements_TextElement {
+    Il2CppObject* m_Clickable;  // 0x5a8
+    bool m_AcceptClicksIfDisabled;  // 0x5b0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.RepeatButton");
+        return klass;
+    }
+    void set_acceptClicksIfDisabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_acceptClicksIfDisabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAction(Il2CppObject* a0, int64_t a1, int64_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAction", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void AddAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x5b1[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_RepeatButton) == 0x4a8, "sizeof(UnityEngine_UIElements_RepeatButton)");
+static_assert(offsetof(UnityEngine_UIElements_RepeatButton, m_Clickable) == 0x5a8, "UnityEngine_UIElements_RepeatButton.m_Clickable");
+static_assert(offsetof(UnityEngine_UIElements_RepeatButton, m_AcceptClicksIfDisabled) == 0x5b0, "UnityEngine_UIElements_RepeatButton.m_AcceptClicksIfDisabled");
 
 }  // namespace pha::game

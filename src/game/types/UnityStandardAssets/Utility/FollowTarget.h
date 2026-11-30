@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityStandardAssets_Utility_FollowTarget : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* target;  // 0x20
-    ::pha::unity::Rigidbody* rigid;  // 0x28
-    int32_t moveType;  // 0x30
-    ::pha::unity::Vector3 offset;  // 0x34
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_FollowTarget : ::pha::unity::MonoBehaviour {
+    Il2CppObject* target;  // 0x20
+    Il2CppObject* rigid;  // 0x28
+    Il2CppObject* moveType;  // 0x30
+    Il2CppObject* offset() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    uint8_t _pad_0x38[0x8];
     float speed;  // 0x40
-    uint8_t _tail_0x44[0x4];
+    bool limitMove;  // 0x44
+    uint8_t _pad_0x45[0x3];
+    Il2CppObject* moveLimitXAxis;  // 0x48
+    Il2CppObject* moveLimitZAxis;  // 0x50
+    bool field_58;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.FollowTarget");
+        return klass;
+    }
+    void SetLimitMovement(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLimitMovement", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Offset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Offset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetIgnoreMovement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIgnoreMovement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x59[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_FollowTarget) == 0x48, "sizeof(UnityStandardAssets_Utility_FollowTarget)");
+static_assert(offsetof(UnityStandardAssets_Utility_FollowTarget, target) == 0x20, "UnityStandardAssets_Utility_FollowTarget.target");
+static_assert(offsetof(UnityStandardAssets_Utility_FollowTarget, rigid) == 0x28, "UnityStandardAssets_Utility_FollowTarget.rigid");
+static_assert(offsetof(UnityStandardAssets_Utility_FollowTarget, moveType) == 0x30, "UnityStandardAssets_Utility_FollowTarget.moveType");
+static_assert(offsetof(UnityStandardAssets_Utility_FollowTarget, speed) == 0x40, "UnityStandardAssets_Utility_FollowTarget.speed");
+static_assert(offsetof(UnityStandardAssets_Utility_FollowTarget, limitMove) == 0x44, "UnityStandardAssets_Utility_FollowTarget.limitMove");
+static_assert(offsetof(UnityStandardAssets_Utility_FollowTarget, moveLimitXAxis) == 0x48, "UnityStandardAssets_Utility_FollowTarget.moveLimitXAxis");
+static_assert(offsetof(UnityStandardAssets_Utility_FollowTarget, moveLimitZAxis) == 0x50, "UnityStandardAssets_Utility_FollowTarget.moveLimitZAxis");
+static_assert(offsetof(UnityStandardAssets_Utility_FollowTarget, field_58) == 0x58, "UnityStandardAssets_Utility_FollowTarget.field_58");
 
 }  // namespace pha::game

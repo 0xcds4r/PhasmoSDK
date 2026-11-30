@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS : ::pha::il2cpp::Il2CppObject {
-    uint32_t dwSize;  // 0x10
-    uint32_t dwCopyFlags;  // 0x14
-    intptr_t pfCancel;  // 0x18
-    intptr_t pProgressRoutine;  // 0x20
-    intptr_t pvCallbackContext;  // 0x28
+#pragma pack(push, 1)
+struct Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS {
+    uint32_t dwSize;  // 0x0
+    uint32_t dwCopyFlags;  // 0x4
+    Il2CppObject* pfCancel;  // 0x8
+    Il2CppObject* pProgressRoutine;  // 0x10
+    Il2CppObject* pvCallbackContext;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.Kernel32.COPYFILE2_EXTENDED_PARAMETERS");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS) == 0x30, "sizeof(Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS)");
+static_assert(offsetof(Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS, dwSize) == 0x0, "Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS.dwSize");
+static_assert(offsetof(Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS, dwCopyFlags) == 0x4, "Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS.dwCopyFlags");
+static_assert(offsetof(Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS, pfCancel) == 0x8, "Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS.pfCancel");
+static_assert(offsetof(Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS, pProgressRoutine) == 0x10, "Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS.pProgressRoutine");
+static_assert(offsetof(Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS, pvCallbackContext) == 0x18, "Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS.pvCallbackContext");
 
 }  // namespace pha::game

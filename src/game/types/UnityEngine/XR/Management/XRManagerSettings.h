@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,202 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_XRLoader_;
-struct System_Collections_Generic_List_XRLoader_;
-struct UnityEngine_XR_Management_XRLoader;
-
-struct alignas(8) UnityEngine_XR_Management_XRManagerSettings : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Management_XRManagerSettings : ::pha::game::UnityEngine_ScriptableObject {
     bool m_InitializationComplete;  // 0x18
     bool m_RequiresSettingsUpdate;  // 0x19
     bool m_AutomaticLoading;  // 0x1a
     bool m_AutomaticRunning;  // 0x1b
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Collections_Generic_List_XRLoader_* m_Loaders;  // 0x20
-    ::pha::game::System_Collections_Generic_HashSet_XRLoader_* m_RegisteredLoaders;  // 0x28
-    ::pha::game::UnityEngine_XR_Management_XRLoader* _activeLoader_k__BackingField;  // 0x30
+    Il2CppObject* m_Loaders;  // 0x20
+    Il2CppObject* m_RegisteredLoaders;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Management.XRManagerSettings");
+        return klass;
+    }
+    bool get_automaticLoading() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_automaticLoading", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_automaticLoading(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_automaticLoading", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_automaticRunning() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_automaticRunning", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_automaticRunning(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_automaticRunning", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_loaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_activeLoaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeLoaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isInitializationComplete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInitializationComplete", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_activeLoader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_activeLoader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_activeLoader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_activeLoader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitializeLoaderSync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeLoaderSync", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* InitializeLoader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeLoader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool TryAddLoader(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddLoader", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryRemoveLoader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryRemoveLoader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TrySetLoaders(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetLoaders", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool CheckGraphicsAPICompatibility(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckGraphicsAPICompatibility", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void StartSubsystems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartSubsystems", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopSubsystems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopSubsystems", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DeinitializeLoader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeinitializeLoader", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_currentLoaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentLoaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_currentLoaders(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentLoaders", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_registeredLoaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_registeredLoaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Management_XRManagerSettings) == 0x38, "sizeof(UnityEngine_XR_Management_XRManagerSettings)");
+static_assert(offsetof(UnityEngine_XR_Management_XRManagerSettings, m_InitializationComplete) == 0x18, "UnityEngine_XR_Management_XRManagerSettings.m_InitializationComplete");
+static_assert(offsetof(UnityEngine_XR_Management_XRManagerSettings, m_RequiresSettingsUpdate) == 0x19, "UnityEngine_XR_Management_XRManagerSettings.m_RequiresSettingsUpdate");
+static_assert(offsetof(UnityEngine_XR_Management_XRManagerSettings, m_AutomaticLoading) == 0x1a, "UnityEngine_XR_Management_XRManagerSettings.m_AutomaticLoading");
+static_assert(offsetof(UnityEngine_XR_Management_XRManagerSettings, m_AutomaticRunning) == 0x1b, "UnityEngine_XR_Management_XRManagerSettings.m_AutomaticRunning");
+static_assert(offsetof(UnityEngine_XR_Management_XRManagerSettings, m_Loaders) == 0x20, "UnityEngine_XR_Management_XRManagerSettings.m_Loaders");
+static_assert(offsetof(UnityEngine_XR_Management_XRManagerSettings, m_RegisteredLoaders) == 0x28, "UnityEngine_XR_Management_XRManagerSettings.m_RegisteredLoaders");
 
 }  // namespace pha::game

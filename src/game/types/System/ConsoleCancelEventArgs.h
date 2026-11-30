@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_ConsoleCancelEventArgs : ::pha::game::System_EventArgs {
-    int32_t _type;  // 0x10
-    bool _Cancel_k__BackingField;  // 0x14
-    uint8_t _tail_0x15[0x3];
+#pragma pack(push, 1)
+struct System_ConsoleCancelEventArgs : ::pha::game::System_EventArgs {
+    Il2CppObject* _type;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ConsoleCancelEventArgs");
+        return klass;
+    }
+    bool get_Cancel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Cancel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ConsoleCancelEventArgs) == 0x18, "sizeof(System_ConsoleCancelEventArgs)");
+static_assert(offsetof(System_ConsoleCancelEventArgs, _type) == 0x10, "System_ConsoleCancelEventArgs._type");
 
 }  // namespace pha::game

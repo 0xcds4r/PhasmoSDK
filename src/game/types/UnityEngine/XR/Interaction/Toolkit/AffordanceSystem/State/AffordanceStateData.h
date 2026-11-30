@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_AffordanceStateData : ::pha::il2cpp::Il2CppObject {
-    uint8_t _stateIndex_k__BackingField;  // 0x10
-    uint8_t _stateTransitionIncrement_k__BackingField;  // 0x11
-    uint8_t _tail_0x12[0x6];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_AffordanceStateData {
+    uint8_t _stateIndex_k__BackingField;  // 0x0
+    uint8_t _stateTransitionIncrement_k__BackingField;  // 0x1
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.State.AffordanceStateData");
+        return klass;
+    }
+    uint8_t get_stateIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t get_stateTransitionIncrement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateTransitionIncrement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    float get_stateTransitionAmountFloat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateTransitionAmountFloat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_AffordanceStateData) == 0x18, "sizeof(UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_AffordanceStateData)");
+
 
 }  // namespace pha::game

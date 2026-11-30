@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,270 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Collider_;
-struct UnityEngine_Mesh;
-struct UnityEngine_Texture;
-
-struct alignas(8) VisualDesignCafe_Nature_Overlay_NatureOverlay : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_Collider_* Colliders;  // 0x20
-    ::pha::unity::Matrix4x4 _Matrix_k__BackingField;  // 0x28
-    ::pha::unity::Bounds _Bounds_k__BackingField;  // 0x68
-    ::pha::unity::Matrix4x4 _PreviousMatrix_k__BackingField;  // 0x80
-    bool _IsVisible_k__BackingField;  // 0xc0
-    uint8_t _pad_0xc1[0x3];
-    int32_t _shape;  // 0xc4
-    bool _colorOverlay;  // 0xc8
-    uint8_t _pad_0xc9[0x3];
-    ::pha::unity::Color _color;  // 0xcc
-    uint8_t _pad_0xdc[0x4];
-    ::pha::game::UnityEngine_Texture* _colorTexture;  // 0xe0
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_Overlay_NatureOverlay : ::pha::unity::MonoBehaviour {
+    Il2CppObject* Colliders;  // 0x20
+    uint8_t _pad_0x28[0x9c];
+    Il2CppObject* _shape;  // 0xc4
+    bool _colorOverlay() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc8, sizeof(value)); return value; }
+    Il2CppObject* _color;  // 0xcc
+    uint8_t _pad_0xd4[0xc];
+    Il2CppObject* _colorTexture;  // 0xe0
     bool _sampleColorTexture;  // 0xe8
     bool _alphaOverlay;  // 0xe9
     uint8_t _pad_0xea[0x2];
     float _alpha;  // 0xec
-    ::pha::game::UnityEngine_Texture* _mask;  // 0xf0
-    ::pha::game::UnityEngine_Mesh* _mesh;  // 0xf8
+    Il2CppObject* _mask;  // 0xf0
+    Il2CppObject* _mesh;  // 0xf8
     int32_t _format;  // 0x100
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.Overlay.NatureOverlay");
+        return klass;
+    }
+    Il2CppObject* get_Shape() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Shape", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Shape(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Shape", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_ColorOverlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ColorOverlay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ColorOverlay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ColorOverlay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AlphaOverlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AlphaOverlay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AlphaOverlay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AlphaOverlay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Color() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Color", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Color(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Color", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_Alpha() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Alpha", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_Alpha(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Alpha", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ColorTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ColorTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ColorTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ColorTexture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SampleColorTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SampleColorTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SampleColorTexture(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SampleColorTexture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Mask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Mask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Mask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Mask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Mesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Mesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Mesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Mesh", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Matrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Matrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Matrix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Matrix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Bounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Bounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Bounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Bounds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_PreviousMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PreviousMatrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PreviousMatrix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PreviousMatrix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsVisible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsVisible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsVisible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RecalculateBounds(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecalculateBounds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetBounds", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x104[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_Overlay_NatureOverlay) == 0x108, "sizeof(VisualDesignCafe_Nature_Overlay_NatureOverlay)");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_NatureOverlay, Colliders) == 0x20, "VisualDesignCafe_Nature_Overlay_NatureOverlay.Colliders");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_NatureOverlay, _shape) == 0xc4, "VisualDesignCafe_Nature_Overlay_NatureOverlay._shape");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_NatureOverlay, _color) == 0xcc, "VisualDesignCafe_Nature_Overlay_NatureOverlay._color");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_NatureOverlay, _colorTexture) == 0xe0, "VisualDesignCafe_Nature_Overlay_NatureOverlay._colorTexture");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_NatureOverlay, _sampleColorTexture) == 0xe8, "VisualDesignCafe_Nature_Overlay_NatureOverlay._sampleColorTexture");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_NatureOverlay, _alphaOverlay) == 0xe9, "VisualDesignCafe_Nature_Overlay_NatureOverlay._alphaOverlay");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_NatureOverlay, _alpha) == 0xec, "VisualDesignCafe_Nature_Overlay_NatureOverlay._alpha");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_NatureOverlay, _mask) == 0xf0, "VisualDesignCafe_Nature_Overlay_NatureOverlay._mask");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_NatureOverlay, _mesh) == 0xf8, "VisualDesignCafe_Nature_Overlay_NatureOverlay._mesh");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_NatureOverlay, _format) == 0x100, "VisualDesignCafe_Nature_Overlay_NatureOverlay._format");
 
 }  // namespace pha::game

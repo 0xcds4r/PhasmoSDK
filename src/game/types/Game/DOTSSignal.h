@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct DOTSSignal : ::pha::unity::MonoBehaviour {
     bool isDetected;  // 0x20
+    uint8_t _pad_0x21[0x3];
+    int32_t field_24;  // 0x24
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DOTSSignal");
         return klass;
-    }
-    void Detected() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Detected", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void LostDetection() {
         static const il2cpp::Method method = StaticClass().GetMethod("LostDetection", 0);
@@ -47,10 +44,17 @@ struct DOTSSignal : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0x21[0x7];
+    void Detected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Detected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DOTSSignal, isDetected) == 0x20, "DOTSSignal.isDetected");
-static_assert(sizeof(DOTSSignal) == 0x28, "sizeof(DOTSSignal)");
+static_assert(offsetof(DOTSSignal, field_24) == 0x24, "DOTSSignal.field_24");
 
 }  // namespace pha::game

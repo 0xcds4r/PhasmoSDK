@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,159 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_UI_ColorBlock {
-    ::pha::unity::Color m_NormalColor;  // 0x0
-    ::pha::unity::Color m_HighlightedColor;  // 0x10
-    ::pha::unity::Color m_PressedColor;  // 0x20
-    ::pha::unity::Color m_SelectedColor;  // 0x30
-    ::pha::unity::Color m_DisabledColor;  // 0x40
+    Il2CppObject* m_NormalColor;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* m_HighlightedColor;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* m_PressedColor;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* m_SelectedColor;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* m_DisabledColor;  // 0x40
+    uint8_t _pad_0x48[0x8];
     float m_ColorMultiplier;  // 0x50
     float m_FadeDuration;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.ColorBlock");
+        return klass;
+    }
+    Il2CppObject* get_normalColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_normalColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_normalColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_normalColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_highlightedColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_highlightedColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_highlightedColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_highlightedColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_pressedColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pressedColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_pressedColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pressedColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_selectedColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectedColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_selectedColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectedColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_disabledColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disabledColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_disabledColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disabledColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_colorMultiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorMultiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_colorMultiplier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colorMultiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fadeDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fadeDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fadeDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fadeDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_ColorBlock) == 0x58, "sizeof(UnityEngine_UI_ColorBlock)");
+static_assert(offsetof(UnityEngine_UI_ColorBlock, m_NormalColor) == 0x0, "UnityEngine_UI_ColorBlock.m_NormalColor");
+static_assert(offsetof(UnityEngine_UI_ColorBlock, m_HighlightedColor) == 0x10, "UnityEngine_UI_ColorBlock.m_HighlightedColor");
+static_assert(offsetof(UnityEngine_UI_ColorBlock, m_PressedColor) == 0x20, "UnityEngine_UI_ColorBlock.m_PressedColor");
+static_assert(offsetof(UnityEngine_UI_ColorBlock, m_SelectedColor) == 0x30, "UnityEngine_UI_ColorBlock.m_SelectedColor");
+static_assert(offsetof(UnityEngine_UI_ColorBlock, m_DisabledColor) == 0x40, "UnityEngine_UI_ColorBlock.m_DisabledColor");
+static_assert(offsetof(UnityEngine_UI_ColorBlock, m_ColorMultiplier) == 0x50, "UnityEngine_UI_ColorBlock.m_ColorMultiplier");
+static_assert(offsetof(UnityEngine_UI_ColorBlock, m_FadeDuration) == 0x54, "UnityEngine_UI_ColorBlock.m_FadeDuration");
 
 }  // namespace pha::game

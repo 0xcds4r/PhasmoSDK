@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,54 +28,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Kinetic_Debugging_DebugInterface;
-struct QACommandNode;
-struct TMPro_TMP_Text;
-struct UnityEngine_Canvas;
-struct UnityEngine_UI_InputField;
+struct CosmeticItemDB;
 
+#pragma pack(push, 1)
 struct QACommandConsole : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_InputField* commandInputField;  // 0x20
-    ::pha::game::TMPro_TMP_Text* suggestionTextBox;  // 0x28
-    ::pha::game::TMPro_TMP_Text* outputTextBox;  // 0x30
-    ::pha::game::Kinetic_Debugging_DebugInterface* debugInterface;  // 0x38
-    int32_t maxCommandHistoryCount;  // 0x40
-    float offset;  // 0x44
-    float localScale;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_Canvas* canvas;  // 0x50
-    float delayTimer;  // 0x58
-    bool enableVRUIToggle;  // 0x5c
+    Il2CppObject* commandInputField;  // 0x20
+    Il2CppObject* suggestionTextBox;  // 0x28
+    Il2CppObject* outputTextBox;  // 0x30
+    Il2CppObject* screenPrintTextBox;  // 0x38
+    Il2CppObject* debugInterface;  // 0x40
+    int32_t maxCommandHistoryCount;  // 0x48
+    float offset;  // 0x4c
+    float localScale;  // 0x50
+    uint8_t _pad_0x54[0x4];
+    ::pha::game::CosmeticItemDB* cosmeticItemDatabase;  // 0x58
+    Il2CppObject* navigatorArrowImage;  // 0x60
+    Il2CppObject* navigatorTargetDistanceText;  // 0x68
+    Il2CppObject* navigatorTargetText;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    float field_80;  // 0x80
+    float field_84;  // 0x84
+    Il2CppObject* ghostInteractionVisualiser;  // 0x88
+    Il2CppObject* canvas;  // 0x90
+    float field_98;  // 0x98
+    bool field_9c;  // 0x9c
+    uint8_t _pad_0x9d[0x3];
+    Il2CppObject* consoleFrame;  // 0xa0
+    Il2CppObject* outputLogTextBox;  // 0xa8
+    Il2CppObject* commandHelpTextBox;  // 0xb0
+    Il2CppObject* shortcutTextBox;  // 0xb8
+    Il2CppObject* liveStatsHeaderTextBox;  // 0xc0
+    Il2CppObject* liveStatsPanel;  // 0xc8
+    Il2CppObject* liveStatsContent;  // 0xd0
+    Il2CppObject* outputScrollRect;  // 0xd8
+    Il2CppObject* outputContent;  // 0xe0
+    Il2CppObject* field_e8;  // 0xe8
+    Il2CppObject* field_f0;  // 0xf0
+    float field_f8;  // 0xf8
+    bool field_fc;  // 0xfc
+    bool field_fd;  // 0xfd
+    bool field_fe;  // 0xfe
+    bool field_ff;  // 0xff
+    bool field_100;  // 0x100
+    bool field_101;  // 0x101
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("QACommandConsole");
         return klass;
-    }
-    static ::pha::game::QACommandConsole* GetStatic__instance() {
-        return StaticClass().GetStaticField<::pha::game::QACommandConsole*>("_instance");
-    }
-    static ::pha::game::QACommandNode* GetStatic_commandTreeRoot() {
-        return StaticClass().GetStaticField<::pha::game::QACommandNode*>("commandTreeRoot");
-    }
-    static Il2CppObject* GetStatic_commandHistory() {
-        return StaticClass().GetStaticField<Il2CppObject*>("commandHistory");
-    }
-    static Il2CppObject* GetStatic__suggestions() {
-        return StaticClass().GetStaticField<Il2CppObject*>("_suggestions");
-    }
-    static int32_t GetStatic__currentHistoryIndex() {
-        return StaticClass().GetStaticField<int32_t>("_currentHistoryIndex");
-    }
-    static int32_t GetStatic__currentSuggestionIndex() {
-        return StaticClass().GetStaticField<int32_t>("_currentSuggestionIndex");
-    }
-    static Il2CppObject* GetStatic_floatStats() {
-        return StaticClass().GetStaticField<Il2CppObject*>("floatStats");
-    }
-    static Il2CppObject* GetStatic_stringStats() {
-        return StaticClass().GetStaticField<Il2CppObject*>("stringStats");
-    }
-    static Il2CppObject* GetStatic_boolStats() {
-        return StaticClass().GetStaticField<Il2CppObject*>("boolStats");
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -90,19 +89,88 @@ struct QACommandConsole : ::pha::unity::MonoBehaviour {
         }
         return method.InvokeStatic<::pha::game::QACommandConsole*>();
     }
-    uint8_t _tail_0x5d[0x3];
+    static void remove_OnBoolStatChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnBoolStatChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_OnStringStatChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnStringStatChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_OnFloatStatChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnFloatStatChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_OnBoolStatChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnBoolStatChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_OnFloatStatChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnFloatStatChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_OnStringStatChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnStringStatChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    uint8_t _tail_0x102[0x6];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(QACommandConsole, commandInputField) == 0x20, "QACommandConsole.commandInputField");
 static_assert(offsetof(QACommandConsole, suggestionTextBox) == 0x28, "QACommandConsole.suggestionTextBox");
 static_assert(offsetof(QACommandConsole, outputTextBox) == 0x30, "QACommandConsole.outputTextBox");
-static_assert(offsetof(QACommandConsole, debugInterface) == 0x38, "QACommandConsole.debugInterface");
-static_assert(offsetof(QACommandConsole, maxCommandHistoryCount) == 0x40, "QACommandConsole.maxCommandHistoryCount");
-static_assert(offsetof(QACommandConsole, offset) == 0x44, "QACommandConsole.offset");
-static_assert(offsetof(QACommandConsole, localScale) == 0x48, "QACommandConsole.localScale");
-static_assert(offsetof(QACommandConsole, canvas) == 0x50, "QACommandConsole.canvas");
-static_assert(offsetof(QACommandConsole, delayTimer) == 0x58, "QACommandConsole.delayTimer");
-static_assert(offsetof(QACommandConsole, enableVRUIToggle) == 0x5c, "QACommandConsole.enableVRUIToggle");
-static_assert(sizeof(QACommandConsole) == 0x60, "sizeof(QACommandConsole)");
+static_assert(offsetof(QACommandConsole, screenPrintTextBox) == 0x38, "QACommandConsole.screenPrintTextBox");
+static_assert(offsetof(QACommandConsole, debugInterface) == 0x40, "QACommandConsole.debugInterface");
+static_assert(offsetof(QACommandConsole, maxCommandHistoryCount) == 0x48, "QACommandConsole.maxCommandHistoryCount");
+static_assert(offsetof(QACommandConsole, offset) == 0x4c, "QACommandConsole.offset");
+static_assert(offsetof(QACommandConsole, localScale) == 0x50, "QACommandConsole.localScale");
+static_assert(offsetof(QACommandConsole, cosmeticItemDatabase) == 0x58, "QACommandConsole.cosmeticItemDatabase");
+static_assert(offsetof(QACommandConsole, navigatorArrowImage) == 0x60, "QACommandConsole.navigatorArrowImage");
+static_assert(offsetof(QACommandConsole, navigatorTargetDistanceText) == 0x68, "QACommandConsole.navigatorTargetDistanceText");
+static_assert(offsetof(QACommandConsole, navigatorTargetText) == 0x70, "QACommandConsole.navigatorTargetText");
+static_assert(offsetof(QACommandConsole, field_78) == 0x78, "QACommandConsole.field_78");
+static_assert(offsetof(QACommandConsole, field_80) == 0x80, "QACommandConsole.field_80");
+static_assert(offsetof(QACommandConsole, field_84) == 0x84, "QACommandConsole.field_84");
+static_assert(offsetof(QACommandConsole, ghostInteractionVisualiser) == 0x88, "QACommandConsole.ghostInteractionVisualiser");
+static_assert(offsetof(QACommandConsole, canvas) == 0x90, "QACommandConsole.canvas");
+static_assert(offsetof(QACommandConsole, field_98) == 0x98, "QACommandConsole.field_98");
+static_assert(offsetof(QACommandConsole, field_9c) == 0x9c, "QACommandConsole.field_9c");
+static_assert(offsetof(QACommandConsole, consoleFrame) == 0xa0, "QACommandConsole.consoleFrame");
+static_assert(offsetof(QACommandConsole, outputLogTextBox) == 0xa8, "QACommandConsole.outputLogTextBox");
+static_assert(offsetof(QACommandConsole, commandHelpTextBox) == 0xb0, "QACommandConsole.commandHelpTextBox");
+static_assert(offsetof(QACommandConsole, shortcutTextBox) == 0xb8, "QACommandConsole.shortcutTextBox");
+static_assert(offsetof(QACommandConsole, liveStatsHeaderTextBox) == 0xc0, "QACommandConsole.liveStatsHeaderTextBox");
+static_assert(offsetof(QACommandConsole, liveStatsPanel) == 0xc8, "QACommandConsole.liveStatsPanel");
+static_assert(offsetof(QACommandConsole, liveStatsContent) == 0xd0, "QACommandConsole.liveStatsContent");
+static_assert(offsetof(QACommandConsole, outputScrollRect) == 0xd8, "QACommandConsole.outputScrollRect");
+static_assert(offsetof(QACommandConsole, outputContent) == 0xe0, "QACommandConsole.outputContent");
+static_assert(offsetof(QACommandConsole, field_e8) == 0xe8, "QACommandConsole.field_e8");
+static_assert(offsetof(QACommandConsole, field_f0) == 0xf0, "QACommandConsole.field_f0");
+static_assert(offsetof(QACommandConsole, field_f8) == 0xf8, "QACommandConsole.field_f8");
+static_assert(offsetof(QACommandConsole, field_fc) == 0xfc, "QACommandConsole.field_fc");
+static_assert(offsetof(QACommandConsole, field_fd) == 0xfd, "QACommandConsole.field_fd");
+static_assert(offsetof(QACommandConsole, field_fe) == 0xfe, "QACommandConsole.field_fe");
+static_assert(offsetof(QACommandConsole, field_ff) == 0xff, "QACommandConsole.field_ff");
+static_assert(offsetof(QACommandConsole, field_100) == 0x100, "QACommandConsole.field_100");
+static_assert(offsetof(QACommandConsole, field_101) == 0x101, "QACommandConsole.field_101");
 
 }  // namespace pha::game

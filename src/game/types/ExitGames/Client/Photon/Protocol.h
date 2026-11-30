@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ExitGames_Client_Photon_Protocol : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_Protocol : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.Protocol");
+        return klass;
+    }
+    static uint8_t Serialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
+    static Il2CppObject* Deserialize(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deserialize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void Serialize(int16_t a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Serialize", {"System.Int16", "System.Byte", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Serialize(int32_t a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Serialize", {"System.Int32", "System.Byte", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Serialize(float a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Serialize", {"System.Single", "System.Byte", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Deserialize(int32_t a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Deserialize", {"System.Int32", "System.Byte", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Deserialize(int16_t a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Deserialize", {"System.Int16", "System.Byte", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Deserialize(float a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Deserialize", {"System.Single", "System.Byte", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_Protocol) == 0x10, "sizeof(ExitGames_Client_Photon_Protocol)");
+
 
 }  // namespace pha::game

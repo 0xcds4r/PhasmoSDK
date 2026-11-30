@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_StyleSheet;
-struct UnityEngine_UIElements_StyleValueHandle;
-
-struct alignas(8) UnityEngine_UIElements_StyleVariable : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    ::pha::game::UnityEngine_UIElements_StyleSheet* sheet;  // 0x18
-    Il2CppArray<::pha::game::UnityEngine_UIElements_StyleValueHandle*>* handles;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleVariable {
+    Il2CppString* name;  // 0x0
+    Il2CppObject* sheet;  // 0x8
+    Il2CppObject* handles;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleVariable");
+        return klass;
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleVariable) == 0x28, "sizeof(UnityEngine_UIElements_StyleVariable)");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariable, name) == 0x0, "UnityEngine_UIElements_StyleVariable.name");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariable, sheet) == 0x8, "UnityEngine_UIElements_StyleVariable.sheet");
+static_assert(offsetof(UnityEngine_UIElements_StyleVariable, handles) == 0x10, "UnityEngine_UIElements_StyleVariable.handles");
 
 }  // namespace pha::game

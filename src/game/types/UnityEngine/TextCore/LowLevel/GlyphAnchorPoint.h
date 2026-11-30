@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_LowLevel_GlyphAnchorPoint {
     float m_XCoordinate;  // 0x0
     float m_YCoordinate;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.LowLevel.GlyphAnchorPoint");
+        return klass;
+    }
+    float get_xCoordinate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xCoordinate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_xCoordinate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_xCoordinate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_yCoordinate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yCoordinate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_yCoordinate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_yCoordinate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_LowLevel_GlyphAnchorPoint) == 0x8, "sizeof(UnityEngine_TextCore_LowLevel_GlyphAnchorPoint)");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphAnchorPoint, m_XCoordinate) == 0x0, "UnityEngine_TextCore_LowLevel_GlyphAnchorPoint.m_XCoordinate");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphAnchorPoint, m_YCoordinate) == 0x4, "UnityEngine_TextCore_LowLevel_GlyphAnchorPoint.m_YCoordinate");
 
 }  // namespace pha::game

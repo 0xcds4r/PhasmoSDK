@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,145 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_KeySizes;
-
-struct alignas(8) System_Security_Cryptography_AsymmetricAlgorithm : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_AsymmetricAlgorithm : ::pha::il2cpp::Il2CppObject {
     int32_t KeySizeValue;  // 0x10
     uint8_t _pad_0x14[0x4];
-    Il2CppArray<::pha::game::System_Security_Cryptography_KeySizes*>* LegalKeySizesValue;  // 0x18
+    Il2CppObject* LegalKeySizesValue;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.AsymmetricAlgorithm");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_KeySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_KeySize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeySize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_LegalKeySizes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LegalKeySizes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_SignatureAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SignatureAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_KeyExchangeAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyExchangeAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Create(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void FromXmlString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromXmlString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToXmlString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToXmlString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    uint8_t ExportPkcs8PrivateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExportPkcs8PrivateKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t ExportSubjectPublicKeyInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExportSubjectPublicKeyInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void ImportPkcs8PrivateKey(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportPkcs8PrivateKey", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ImportSubjectPublicKeyInfo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportSubjectPublicKeyInfo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool TryExportPkcs8PrivateKey(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryExportPkcs8PrivateKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryExportSubjectPublicKeyInfo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryExportSubjectPublicKeyInfo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_AsymmetricAlgorithm) == 0x20, "sizeof(System_Security_Cryptography_AsymmetricAlgorithm)");
+static_assert(offsetof(System_Security_Cryptography_AsymmetricAlgorithm, KeySizeValue) == 0x10, "System_Security_Cryptography_AsymmetricAlgorithm.KeySizeValue");
+static_assert(offsetof(System_Security_Cryptography_AsymmetricAlgorithm, LegalKeySizesValue) == 0x18, "System_Security_Cryptography_AsymmetricAlgorithm.LegalKeySizesValue");
 
 }  // namespace pha::game

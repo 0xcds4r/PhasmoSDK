@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_MechSpiderController;
-struct UnityEngine_ParticleSystem;
-
-struct alignas(8) RootMotion_Demos_MechSpiderParticles : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_Demos_MechSpiderController* mechSpiderController;  // 0x20
-    ::pha::game::UnityEngine_ParticleSystem* particles;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_Demos_MechSpiderParticles : ::pha::unity::MonoBehaviour {
+    Il2CppObject* mechSpiderController;  // 0x20
+    Il2CppObject* particles;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.MechSpiderParticles");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_MechSpiderParticles) == 0x30, "sizeof(RootMotion_Demos_MechSpiderParticles)");
+static_assert(offsetof(RootMotion_Demos_MechSpiderParticles, mechSpiderController) == 0x20, "RootMotion_Demos_MechSpiderParticles.mechSpiderController");
+static_assert(offsetof(RootMotion_Demos_MechSpiderParticles, particles) == 0x28, "RootMotion_Demos_MechSpiderParticles.particles");
 
 }  // namespace pha::game

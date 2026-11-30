@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Collections_Generic_Dictionary_Column__float_;
-struct System_Collections_Generic_List_Column_;
-struct UnityEngine_UIElements_Columns;
-
-struct alignas(8) UnityEngine_UIElements_ColumnLayout : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_Column_* m_StretchableColumns;  // 0x10
-    ::pha::game::System_Collections_Generic_List_Column_* m_FixedColumns;  // 0x18
-    ::pha::game::System_Collections_Generic_List_Column_* m_RelativeWidthColumns;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Column_* m_MixedWidthColumns;  // 0x28
-    ::pha::game::UnityEngine_UIElements_Columns* m_Columns;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ColumnLayout : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_StretchableColumns;  // 0x10
+    Il2CppObject* m_FixedColumns;  // 0x18
+    Il2CppObject* m_RelativeWidthColumns;  // 0x20
+    Il2CppObject* m_MixedWidthColumns;  // 0x28
+    Il2CppObject* m_Columns;  // 0x30
     float m_ColumnsWidth;  // 0x38
     bool m_ColumnsWidthDirty;  // 0x3c
     uint8_t _pad_0x3d[0x3];
@@ -54,13 +51,291 @@ struct alignas(8) UnityEngine_UIElements_ColumnLayout : ::pha::il2cpp::Il2CppObj
     float m_DragLastPos;  // 0x5c
     float m_DragInitialColumnWidth;  // 0x60
     uint8_t _pad_0x64[0x4];
-    ::pha::game::System_Collections_Generic_List_Column_* m_DragStretchableColumns;  // 0x68
-    ::pha::game::System_Collections_Generic_List_Column_* m_DragRelativeColumns;  // 0x70
-    ::pha::game::System_Collections_Generic_List_Column_* m_DragFixedColumns;  // 0x78
-    ::pha::game::System_Collections_Generic_Dictionary_Column__float_* m_PreviewDesiredWidths;  // 0x80
-    ::pha::game::System_Action* layoutRequested;  // 0x88
+    Il2CppObject* m_DragStretchableColumns;  // 0x68
+    Il2CppObject* m_DragRelativeColumns;  // 0x70
+    Il2CppObject* m_DragFixedColumns;  // 0x78
+    Il2CppObject* m_PreviewDesiredWidths;  // 0x80
+    Il2CppObject* layoutRequested;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ColumnLayout");
+        return klass;
+    }
+    Il2CppObject* get_columns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_columns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_columnsWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_columnsWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_layoutWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layoutWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_minColumnsWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minColumnsWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_maxColumnsWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxColumnsWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_hasStretchableColumns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasStretchableColumns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_hasRelativeWidthColumns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasRelativeWidthColumns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void add_layoutRequested(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_layoutRequested", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_layoutRequested(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_layoutRequested", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnColumnAdded(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnColumnAdded", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnColumnRemoved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnColumnRemoved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnColumnReordered(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnColumnReordered", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool RequiresLayoutUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequiresLayoutUpdate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnColumnChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnColumnChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void MakeRoomForColumn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeRoomForColumn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnColumnResized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnColumnResized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool IsClamped(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsClamped", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    void DoLayout(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoLayout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StretchResizeColumns(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StretchResizeColumns", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void DistributeOverflow(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DistributeOverflow", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void DistributeExcess(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DistributeExcess", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    float RecomputeToMaxWidthProportionally(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecomputeToMaxWidthProportionally", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    float RecomputeToMinWidthProportionally(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecomputeToMinWidthProportionally", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    float RecomputeToMinWidth(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecomputeToMinWidth", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    float RecomputeToMaxWidth(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecomputeToMaxWidth", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    void ResizeToFit(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResizeToFit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResizeColumn(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResizeColumn", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void BeginDragResize(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginDragResize", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    float GetDesiredPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDesiredPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetDesiredWidth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDesiredWidth", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void DragResize(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DragResize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EndDragResize(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndDragResize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UpdateCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMinAndMaxColumnsWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMinAndMaxColumnsWidth", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ColumnLayout) == 0x90, "sizeof(UnityEngine_UIElements_ColumnLayout)");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_StretchableColumns) == 0x10, "UnityEngine_UIElements_ColumnLayout.m_StretchableColumns");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_FixedColumns) == 0x18, "UnityEngine_UIElements_ColumnLayout.m_FixedColumns");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_RelativeWidthColumns) == 0x20, "UnityEngine_UIElements_ColumnLayout.m_RelativeWidthColumns");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_MixedWidthColumns) == 0x28, "UnityEngine_UIElements_ColumnLayout.m_MixedWidthColumns");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_Columns) == 0x30, "UnityEngine_UIElements_ColumnLayout.m_Columns");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_ColumnsWidth) == 0x38, "UnityEngine_UIElements_ColumnLayout.m_ColumnsWidth");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_ColumnsWidthDirty) == 0x3c, "UnityEngine_UIElements_ColumnLayout.m_ColumnsWidthDirty");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_MaxColumnsWidth) == 0x40, "UnityEngine_UIElements_ColumnLayout.m_MaxColumnsWidth");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_MinColumnsWidth) == 0x44, "UnityEngine_UIElements_ColumnLayout.m_MinColumnsWidth");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_IsDirty) == 0x48, "UnityEngine_UIElements_ColumnLayout.m_IsDirty");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_PreviousWidth) == 0x4c, "UnityEngine_UIElements_ColumnLayout.m_PreviousWidth");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_LayoutWidth) == 0x50, "UnityEngine_UIElements_ColumnLayout.m_LayoutWidth");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_DragResizeInPreviewMode) == 0x54, "UnityEngine_UIElements_ColumnLayout.m_DragResizeInPreviewMode");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_DragResizing) == 0x55, "UnityEngine_UIElements_ColumnLayout.m_DragResizing");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_DragStartPos) == 0x58, "UnityEngine_UIElements_ColumnLayout.m_DragStartPos");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_DragLastPos) == 0x5c, "UnityEngine_UIElements_ColumnLayout.m_DragLastPos");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_DragInitialColumnWidth) == 0x60, "UnityEngine_UIElements_ColumnLayout.m_DragInitialColumnWidth");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_DragStretchableColumns) == 0x68, "UnityEngine_UIElements_ColumnLayout.m_DragStretchableColumns");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_DragRelativeColumns) == 0x70, "UnityEngine_UIElements_ColumnLayout.m_DragRelativeColumns");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_DragFixedColumns) == 0x78, "UnityEngine_UIElements_ColumnLayout.m_DragFixedColumns");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, m_PreviewDesiredWidths) == 0x80, "UnityEngine_UIElements_ColumnLayout.m_PreviewDesiredWidths");
+static_assert(offsetof(UnityEngine_UIElements_ColumnLayout, layoutRequested) == 0x88, "UnityEngine_UIElements_ColumnLayout.layoutRequested");
 
 }  // namespace pha::game

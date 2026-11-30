@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Util_Tokenizer_StringMaker;
+struct Tokenizer_StringMaker;
 
-struct alignas(8) System_SharedStatics : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Security_Util_Tokenizer_StringMaker* _maker;  // 0x10
+#pragma pack(push, 1)
+struct System_SharedStatics : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::Tokenizer_StringMaker* _maker;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.SharedStatics");
+        return klass;
+    }
+    static ::pha::game::Tokenizer_StringMaker* GetSharedStringMaker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSharedStringMaker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Tokenizer_StringMaker*>();
+    }
+    static void ReleaseSharedStringMaker(::pha::game::Tokenizer_StringMaker* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseSharedStringMaker", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_SharedStatics) == 0x18, "sizeof(System_SharedStatics)");
+static_assert(offsetof(System_SharedStatics, _maker) == 0x10, "System_SharedStatics._maker");
 
 }  // namespace pha::game

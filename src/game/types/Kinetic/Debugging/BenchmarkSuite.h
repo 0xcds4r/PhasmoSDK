@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Kinetic_Debugging_BenchmarkSuite : ::pha::game::Kinetic_Debugging_BenchmarkRunnable {
-    Il2CppArray<::pha::game::Kinetic_Debugging_BenchmarkRunnable*>* benchmarkRunnables;  // 0x18
-    ::pha::game::Kinetic_Debugging_BenchmarkRunnable* _CurrentBenchmarkRunnable_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct Kinetic_Debugging_BenchmarkSuite : ::pha::game::Kinetic_Debugging_BenchmarkRunnable {
+    Il2CppObject* benchmarkRunnables;  // 0x18
+    Il2CppObject* field_20;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Kinetic.Debugging.BenchmarkSuite");
+        return klass;
+    }
+    Il2CppObject* Run() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_CurrentBenchmarkRunnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentBenchmarkRunnable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CurrentBenchmarkRunnable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CurrentBenchmarkRunnable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Kinetic_Debugging_BenchmarkSuite) == 0x28, "sizeof(Kinetic_Debugging_BenchmarkSuite)");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkSuite, benchmarkRunnables) == 0x18, "Kinetic_Debugging_BenchmarkSuite.benchmarkRunnables");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkSuite, field_20) == 0x20, "Kinetic_Debugging_BenchmarkSuite.field_20");
 
 }  // namespace pha::game

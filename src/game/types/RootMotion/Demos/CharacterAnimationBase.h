@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_Demos_CharacterAnimationBase : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct RootMotion_Demos_CharacterAnimationBase : ::pha::unity::MonoBehaviour {
     bool smoothFollow;  // 0x20
     uint8_t _pad_0x21[0x3];
     float smoothFollowSpeed;  // 0x24
     bool animatePhysics;  // 0x28
     uint8_t _pad_0x29[0x3];
-    ::pha::unity::Vector3 lastPosition;  // 0x2c
-    ::pha::unity::Vector3 localPosition;  // 0x38
-    ::pha::unity::Quaternion localRotation;  // 0x44
-    ::pha::unity::Quaternion lastRotation;  // 0x54
-    uint8_t _tail_0x64[0x4];
+    Il2CppObject* lastPosition;  // 0x2c
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* localPosition;  // 0x38
+    uint8_t _pad_0x40[0x4];
+    Il2CppObject* localRotation;  // 0x44
+    uint8_t _pad_0x4c[0x8];
+    Il2CppObject* lastRotation;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.CharacterAnimationBase");
+        return klass;
+    }
+    Il2CppObject* GetPivotPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPivotPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_animationGrounded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animationGrounded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float GetAngleFromForward(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAngleFromForward", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SmoothFollow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SmoothFollow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_CharacterAnimationBase) == 0x68, "sizeof(RootMotion_Demos_CharacterAnimationBase)");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationBase, smoothFollow) == 0x20, "RootMotion_Demos_CharacterAnimationBase.smoothFollow");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationBase, smoothFollowSpeed) == 0x24, "RootMotion_Demos_CharacterAnimationBase.smoothFollowSpeed");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationBase, animatePhysics) == 0x28, "RootMotion_Demos_CharacterAnimationBase.animatePhysics");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationBase, lastPosition) == 0x2c, "RootMotion_Demos_CharacterAnimationBase.lastPosition");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationBase, localPosition) == 0x38, "RootMotion_Demos_CharacterAnimationBase.localPosition");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationBase, localRotation) == 0x44, "RootMotion_Demos_CharacterAnimationBase.localRotation");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationBase, lastRotation) == 0x54, "RootMotion_Demos_CharacterAnimationBase.lastRotation");
 
 }  // namespace pha::game

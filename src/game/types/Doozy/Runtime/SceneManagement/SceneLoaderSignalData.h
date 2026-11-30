@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_SceneManagement_SceneLoader;
-
-struct alignas(8) Doozy_Runtime_SceneManagement_SceneLoaderSignalData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Doozy_Runtime_SceneManagement_SceneLoader* _source_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Doozy_Runtime_SceneManagement_SceneLoaderSignalData {
+    Il2CppObject* _source_k__BackingField;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.SceneManagement.SceneLoaderSignalData");
+        return klass;
+    }
+    Il2CppObject* get_source() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_source", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_source(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_source", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_SceneManagement_SceneLoaderSignalData) == 0x18, "sizeof(Doozy_Runtime_SceneManagement_SceneLoaderSignalData)");
+
 
 }  // namespace pha::game

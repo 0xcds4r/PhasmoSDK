@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_SphereCollider;
-
-struct alignas(8) UnityStandardAssets_Effects_AfterburnerPhysicsForce : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct UnityStandardAssets_Effects_AfterburnerPhysicsForce : ::pha::unity::MonoBehaviour {
     float effectAngle;  // 0x20
     float effectWidth;  // 0x24
     float effectDistance;  // 0x28
     float force;  // 0x2c
-    Il2CppArray<::pha::unity::Collider*>* m_Cols;  // 0x30
-    ::pha::game::UnityEngine_SphereCollider* m_Sphere;  // 0x38
+    Il2CppObject* m_Cols;  // 0x30
+    Il2CppObject* m_Sphere;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Effects.AfterburnerPhysicsForce");
+        return klass;
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Effects_AfterburnerPhysicsForce) == 0x40, "sizeof(UnityStandardAssets_Effects_AfterburnerPhysicsForce)");
+static_assert(offsetof(UnityStandardAssets_Effects_AfterburnerPhysicsForce, effectAngle) == 0x20, "UnityStandardAssets_Effects_AfterburnerPhysicsForce.effectAngle");
+static_assert(offsetof(UnityStandardAssets_Effects_AfterburnerPhysicsForce, effectWidth) == 0x24, "UnityStandardAssets_Effects_AfterburnerPhysicsForce.effectWidth");
+static_assert(offsetof(UnityStandardAssets_Effects_AfterburnerPhysicsForce, effectDistance) == 0x28, "UnityStandardAssets_Effects_AfterburnerPhysicsForce.effectDistance");
+static_assert(offsetof(UnityStandardAssets_Effects_AfterburnerPhysicsForce, force) == 0x2c, "UnityStandardAssets_Effects_AfterburnerPhysicsForce.force");
+static_assert(offsetof(UnityStandardAssets_Effects_AfterburnerPhysicsForce, m_Cols) == 0x30, "UnityStandardAssets_Effects_AfterburnerPhysicsForce.m_Cols");
+static_assert(offsetof(UnityStandardAssets_Effects_AfterburnerPhysicsForce, m_Sphere) == 0x38, "UnityStandardAssets_Effects_AfterburnerPhysicsForce.m_Sphere");
 
 }  // namespace pha::game

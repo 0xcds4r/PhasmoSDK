@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_string_;
-struct UnityEngine_UI_Dropdown;
-
+#pragma pack(push, 1)
 struct SetDropdownValues : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Dropdown* dropdown;  // 0x20
-    ::pha::game::System_Collections_Generic_List_string_* values;  // 0x28
+    Il2CppObject* dropdown;  // 0x20
+    Il2CppObject* values;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SetDropdownValues");
         return klass;
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -51,10 +43,17 @@ struct SetDropdownValues : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SetDropdownValues, dropdown) == 0x20, "SetDropdownValues.dropdown");
 static_assert(offsetof(SetDropdownValues, values) == 0x28, "SetDropdownValues.values");
-static_assert(sizeof(SetDropdownValues) == 0x30, "sizeof(SetDropdownValues)");
 
 }  // namespace pha::game

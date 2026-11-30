@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Collections_LowLevel_Unsafe_UnsafeParallelHashMapData : ::pha::il2cpp::Il2CppObject {
-    void* values;  // 0x10
-    void* keys;  // 0x18
-    void* next;  // 0x20
-    void* buckets;  // 0x28
-    int32_t keyCapacity;  // 0x30
-    int32_t bucketCapacityMask;  // 0x34
-    int32_t allocatedIndexLength;  // 0x38
-    uint8_t _tail_0x3c[0x4];
-};
+struct AllocatorManager_AllocatorHandle;
 
-static_assert(sizeof(Unity_Collections_LowLevel_Unsafe_UnsafeParallelHashMapData) == 0x40, "sizeof(Unity_Collections_LowLevel_Unsafe_UnsafeParallelHashMapData)");
+#pragma pack(push, 1)
+struct Unity_Collections_LowLevel_Unsafe_UnsafeParallelHashMapData {
+    uint8_t _pad_0x0[0x20];
+    int32_t keyCapacity;  // 0x20
+    int32_t bucketCapacityMask;  // 0x24
+    int32_t allocatedIndexLength;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.LowLevel.Unsafe.UnsafeParallelHashMapData");
+        return klass;
+    }
+    static int64_t GetBucketSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBucketSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static int32_t GrowCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrowCapacity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void DeallocateHashMap(Il2CppObject* a0, ::pha::game::AllocatorManager_AllocatorHandle* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeallocateHashMap", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t GetCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool MoveNextSearch(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNextSearch", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool MoveNext(Il2CppObject* a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+};
+#pragma pack(pop)
+
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeParallelHashMapData, keyCapacity) == 0x20, "Unity_Collections_LowLevel_Unsafe_UnsafeParallelHashMapData.keyCapacity");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeParallelHashMapData, bucketCapacityMask) == 0x24, "Unity_Collections_LowLevel_Unsafe_UnsafeParallelHashMapData.bucketCapacityMask");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeParallelHashMapData, allocatedIndexLength) == 0x28, "Unity_Collections_LowLevel_Unsafe_UnsafeParallelHashMapData.allocatedIndexLength");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,282 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_Kernel32 : ::pha::il2cpp::Il2CppObject {
-};
+struct Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS;
+struct Interop_Kernel32_FILE_BASIC_INFO;
+struct Interop_Kernel32_SECURITY_ATTRIBUTES;
+struct Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION;
+struct Interop_Kernel32_TIME_ZONE_INFORMATION;
+struct Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA;
+struct Interop_Kernel32_WIN32_FIND_DATA;
 
-static_assert(sizeof(Interop_Kernel32) == 0x10, "sizeof(Interop_Kernel32)");
+#pragma pack(push, 1)
+struct Interop_Kernel32 : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.Kernel32");
+        return klass;
+    }
+    static int32_t CopyFileUWP(Il2CppString* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFileUWP", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t CopyFile(Il2CppString* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFile", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static bool DeleteVolumeMountPointPrivate(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteVolumeMountPointPrivate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool DeleteVolumeMountPoint(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteVolumeMountPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool FreeLibrary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeLibrary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* LoadLibraryEx(Il2CppString* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadLibraryEx", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static bool GetFileMUIPath(uint32_t a0, Il2CppString* a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4, int32_t a5, int64_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFileMUIPath", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static uint32_t GetDynamicTimeZoneInformation(::pha::game::Interop_Kernel32_TIME_DYNAMIC_ZONE_INFORMATION* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDynamicTimeZoneInformation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t GetTimeZoneInformation(::pha::game::Interop_Kernel32_TIME_ZONE_INFORMATION* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTimeZoneInformation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static bool CloseHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseHandle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t CopyFile2(Il2CppString* a0, Il2CppString* a1, ::pha::game::Interop_Kernel32_COPYFILE2_EXTENDED_PARAMETERS* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFile2", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static bool CopyFileExPrivate(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFileExPrivate", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool CopyFileEx(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFileEx", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool CreateDirectoryPrivate(Il2CppString* a0, ::pha::game::Interop_Kernel32_SECURITY_ATTRIBUTES* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDirectoryPrivate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool CreateDirectory(Il2CppString* a0, ::pha::game::Interop_Kernel32_SECURITY_ATTRIBUTES* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDirectory", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* CreateFilePrivate(Il2CppString* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFilePrivate", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* CreateFile(Il2CppString* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFile", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* CreateFile_IntPtr(Il2CppString* a0, int32_t a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFile_IntPtr", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static bool DeleteFilePrivate(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteFilePrivate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool DeleteFile(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteFile", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* FindFirstFileExPrivate(Il2CppString* a0, ::pha::game::Interop_Kernel32_FINDEX_INFO_LEVELS a1, ::pha::game::Interop_Kernel32_WIN32_FIND_DATA* a2, ::pha::game::Interop_Kernel32_FINDEX_SEARCH_OPS a3, Il2CppObject* a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindFirstFileExPrivate", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* FindFirstFile(Il2CppString* a0, ::pha::game::Interop_Kernel32_WIN32_FIND_DATA* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindFirstFile", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool FindNextFile(Il2CppObject* a0, ::pha::game::Interop_Kernel32_WIN32_FIND_DATA* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNextFile", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static int32_t FormatMessage(int32_t a0, Il2CppObject* a1, uint32_t a2, int32_t a3, Il2CppObject* a4, int32_t a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatMessage", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppString* GetMessage(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetMessage(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static bool TryGetErrorMessage(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetErrorMessage", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool GetFileAttributesExPrivate(Il2CppString* a0, ::pha::game::Interop_Kernel32_GET_FILEEX_INFO_LEVELS a1, ::pha::game::Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFileAttributesExPrivate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool GetFileAttributesEx(Il2CppString* a0, ::pha::game::Interop_Kernel32_GET_FILEEX_INFO_LEVELS a1, ::pha::game::Interop_Kernel32_WIN32_FILE_ATTRIBUTE_DATA* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFileAttributesEx", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool GetFileInformationByHandleEx(Il2CppObject* a0, ::pha::game::Interop_Kernel32_FILE_INFO_BY_HANDLE_CLASS a1, Il2CppObject* a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFileInformationByHandleEx", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool MoveFileExPrivate(Il2CppString* a0, Il2CppString* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveFileExPrivate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool MoveFile(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveFile", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool RemoveDirectoryPrivate(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveDirectoryPrivate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool RemoveDirectory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveDirectory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool SetFileInformationByHandle(Il2CppObject* a0, ::pha::game::Interop_Kernel32_FILE_INFO_BY_HANDLE_CLASS a1, ::pha::game::Interop_Kernel32_FILE_BASIC_INFO* a2, uint32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFileInformationByHandle", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool SetFileTime(Il2CppObject* a0, int64_t a1, int64_t a2, int64_t a3, int64_t a4, uint32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFileTime", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool SetThreadErrorMode(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetThreadErrorMode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

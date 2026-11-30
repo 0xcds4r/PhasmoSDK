@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Compression_CopyEncoder;
-struct System_IO_Compression_DeflateInput;
-struct System_IO_Compression_FastEncoder;
-struct System_IO_Compression_OutputBuffer;
-
-struct alignas(8) System_IO_Compression_DeflaterManaged : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_Compression_FastEncoder* _deflateEncoder;  // 0x10
-    ::pha::game::System_IO_Compression_CopyEncoder* _copyEncoder;  // 0x18
-    ::pha::game::System_IO_Compression_DeflateInput* _input;  // 0x20
-    ::pha::game::System_IO_Compression_OutputBuffer* _output;  // 0x28
-    int32_t _processingState;  // 0x30
+#pragma pack(push, 1)
+struct System_IO_Compression_DeflaterManaged : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _deflateEncoder;  // 0x10
+    Il2CppObject* _copyEncoder;  // 0x18
+    Il2CppObject* _input;  // 0x20
+    Il2CppObject* _output;  // 0x28
+    ::pha::game::DeflaterManaged_DeflaterState _processingState;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_IO_Compression_DeflateInput* _inputFromHistory;  // 0x38
+    Il2CppObject* _inputFromHistory;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.DeflaterManaged");
+        return klass;
+    }
+    bool NeedsInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NeedsInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetInput(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInput", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    int32_t GetDeflateOutput(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDeflateOutput", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool Finish(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finish", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool UseCompressed(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseCompressed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void FlushInputWindows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushInputWindows", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void WriteFinal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFinal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_DeflaterManaged) == 0x40, "sizeof(System_IO_Compression_DeflaterManaged)");
+static_assert(offsetof(System_IO_Compression_DeflaterManaged, _deflateEncoder) == 0x10, "System_IO_Compression_DeflaterManaged._deflateEncoder");
+static_assert(offsetof(System_IO_Compression_DeflaterManaged, _copyEncoder) == 0x18, "System_IO_Compression_DeflaterManaged._copyEncoder");
+static_assert(offsetof(System_IO_Compression_DeflaterManaged, _input) == 0x20, "System_IO_Compression_DeflaterManaged._input");
+static_assert(offsetof(System_IO_Compression_DeflaterManaged, _output) == 0x28, "System_IO_Compression_DeflaterManaged._output");
+static_assert(offsetof(System_IO_Compression_DeflaterManaged, _processingState) == 0x30, "System_IO_Compression_DeflaterManaged._processingState");
+static_assert(offsetof(System_IO_Compression_DeflaterManaged, _inputFromHistory) == 0x38, "System_IO_Compression_DeflaterManaged._inputFromHistory");
 
 }  // namespace pha::game

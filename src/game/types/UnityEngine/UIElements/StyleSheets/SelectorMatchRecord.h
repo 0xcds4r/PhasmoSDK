@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_StyleComplexSelector;
-struct UnityEngine_UIElements_StyleSheet;
-
-struct alignas(8) UnityEngine_UIElements_StyleSheets_SelectorMatchRecord : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_StyleSheet* sheet;  // 0x10
-    int32_t styleSheetIndexInStack;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_UIElements_StyleComplexSelector* complexSelector;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheets_SelectorMatchRecord {
+    Il2CppObject* sheet;  // 0x0
+    int32_t styleSheetIndexInStack;  // 0x8
+    uint8_t _pad_0xc[0x4];
+    Il2CppObject* complexSelector;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.SelectorMatchRecord");
+        return klass;
+    }
+    static int32_t Compare(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_SelectorMatchRecord) == 0x28, "sizeof(UnityEngine_UIElements_StyleSheets_SelectorMatchRecord)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_SelectorMatchRecord, sheet) == 0x0, "UnityEngine_UIElements_StyleSheets_SelectorMatchRecord.sheet");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_SelectorMatchRecord, styleSheetIndexInStack) == 0x8, "UnityEngine_UIElements_StyleSheets_SelectorMatchRecord.styleSheetIndexInStack");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_SelectorMatchRecord, complexSelector) == 0x10, "UnityEngine_UIElements_StyleSheets_SelectorMatchRecord.complexSelector");
 
 }  // namespace pha::game

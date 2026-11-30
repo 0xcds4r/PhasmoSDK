@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,87 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Viveport_Api : ::pha::il2cpp::Il2CppObject {
-};
+struct Api_LicenseChecker;
 
-static_assert(sizeof(Viveport_Api) == 0x10, "sizeof(Viveport_Api)");
+#pragma pack(push, 1)
+struct Viveport_Api : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Viveport.Api");
+        return klass;
+    }
+    static void GetLicense(::pha::game::Api_LicenseChecker* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLicense", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void InitIl2cppCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitIl2cppCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t Init(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void ShutdownIl2cppCallback(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShutdownIl2cppCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t Shutdown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Shutdown", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* Version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void QueryRuntimeModeIl2cppCallback(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueryRuntimeModeIl2cppCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void QueryRuntimeMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueryRuntimeMode", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetLicenseHandler(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLicenseHandler", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool VerifyMessage(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyMessage", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

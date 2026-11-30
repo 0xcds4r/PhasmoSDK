@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,31 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_Encoding;
-
-struct alignas(8) ES3Settings : ::pha::il2cpp::Il2CppObject {
-    int32_t _location;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::il2cpp::Il2CppString* path;  // 0x18
-    int32_t encryptionType;  // 0x20
-    int32_t compressionType;  // 0x24
-    ::pha::il2cpp::Il2CppString* encryptionPassword;  // 0x28
-    int32_t directory;  // 0x30
-    int32_t format;  // 0x34
+#pragma pack(push, 1)
+struct ES3Settings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _location;  // 0x10
+    Il2CppString* path;  // 0x18
+    Il2CppObject* encryptionType;  // 0x20
+    Il2CppObject* compressionType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppString* encryptionPassword;  // 0x28
+    Il2CppObject* directory;  // 0x30
+    Il2CppObject* format() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
     bool prettyPrint;  // 0x38
     uint8_t _pad_0x39[0x3];
     int32_t bufferSize;  // 0x3c
-    ::pha::game::System_Text_Encoding* encoding;  // 0x40
+    Il2CppObject* encoding;  // 0x40
     bool saveChildren;  // 0x48
     bool postprocessRawCachedData;  // 0x49
     bool typeChecking;  // 0x4a
     bool safeReflection;  // 0x4b
-    int32_t memberReferenceMode;  // 0x4c
-    int32_t referenceMode;  // 0x50
+    Il2CppObject* memberReferenceMode;  // 0x4c
+    Il2CppObject* referenceMode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
     int32_t serializationDepthLimit;  // 0x54
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* assemblyNames;  // 0x58
+    Il2CppString* assemblyNames;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Settings");
+        return klass;
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Settings) == 0x60, "sizeof(ES3Settings)");
+static_assert(offsetof(ES3Settings, _location) == 0x10, "ES3Settings._location");
+static_assert(offsetof(ES3Settings, path) == 0x18, "ES3Settings.path");
+static_assert(offsetof(ES3Settings, encryptionType) == 0x20, "ES3Settings.encryptionType");
+static_assert(offsetof(ES3Settings, encryptionPassword) == 0x28, "ES3Settings.encryptionPassword");
+static_assert(offsetof(ES3Settings, directory) == 0x30, "ES3Settings.directory");
+static_assert(offsetof(ES3Settings, prettyPrint) == 0x38, "ES3Settings.prettyPrint");
+static_assert(offsetof(ES3Settings, bufferSize) == 0x3c, "ES3Settings.bufferSize");
+static_assert(offsetof(ES3Settings, encoding) == 0x40, "ES3Settings.encoding");
+static_assert(offsetof(ES3Settings, saveChildren) == 0x48, "ES3Settings.saveChildren");
+static_assert(offsetof(ES3Settings, postprocessRawCachedData) == 0x49, "ES3Settings.postprocessRawCachedData");
+static_assert(offsetof(ES3Settings, typeChecking) == 0x4a, "ES3Settings.typeChecking");
+static_assert(offsetof(ES3Settings, safeReflection) == 0x4b, "ES3Settings.safeReflection");
+static_assert(offsetof(ES3Settings, memberReferenceMode) == 0x4c, "ES3Settings.memberReferenceMode");
+static_assert(offsetof(ES3Settings, serializationDepthLimit) == 0x54, "ES3Settings.serializationDepthLimit");
+static_assert(offsetof(ES3Settings, assemblyNames) == 0x58, "ES3Settings.assemblyNames");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,45 +30,55 @@ using il2cpp::Il2CppString;
 
 struct ImageAnimator;
 struct Prestige;
-struct TMPro_TextMeshProUGUI;
 struct TextLocaliserUI;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct ProfileTheme : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Image* backgroundImage;  // 0x20
-    ::pha::game::UnityEngine_UI_Image* cardBackgroundImage;  // 0x28
-    ::pha::game::UnityEngine_UI_Image* bannerImage;  // 0x30
-    ::pha::game::TMPro_TextMeshProUGUI* bannerText;  // 0x38
-    ::pha::game::TextLocaliserUI* bannerTextLocaliser;  // 0x40
-    ::pha::game::UnityEngine_UI_Image* platformImage;  // 0x48
-    ::pha::game::UnityEngine_UI_Image* characterBackgroundImage;  // 0x50
-    ::pha::game::TMPro_TextMeshProUGUI* expText;  // 0x58
-    ::pha::game::UnityEngine_UI_Image* expBackgroundImage;  // 0x60
-    ::pha::game::UnityEngine_UI_Image* expFillImage;  // 0x68
-    ::pha::game::UnityEngine_UI_Image* volumeBackgroundImage;  // 0x70
-    ::pha::game::UnityEngine_UI_Image* volumeFillImage;  // 0x78
-    ::pha::game::UnityEngine_UI_Image* volumeKnobImage;  // 0x80
-    ::pha::game::TMPro_TextMeshProUGUI* volumeValue;  // 0x88
-    ::pha::game::TMPro_TextMeshProUGUI* nameText;  // 0x90
-    ::pha::game::TMPro_TextMeshProUGUI* levelText;  // 0x98
-    Il2CppArray<::pha::game::TMPro_TextMeshProUGUI*>* titlesText;  // 0xa0
-    ::pha::game::ImageAnimator* roleAnimator;  // 0xa8
-    ::pha::game::ImageAnimator* prestigeAnimator;  // 0xb0
-    ::pha::game::UnityEngine_UI_Image* foilImage;  // 0xb8
-    ::pha::game::Prestige* theme;  // 0xc0
+    Il2CppObject* defaultTextFont;  // 0x20
+    Il2CppObject* defaultSubTextFont;  // 0x28
+    Il2CppObject* backgroundImage;  // 0x30
+    Il2CppObject* cardBackgroundImage;  // 0x38
+    Il2CppObject* bannerImage;  // 0x40
+    Il2CppObject* bannerText;  // 0x48
+    ::pha::game::TextLocaliserUI* bannerTextLocaliser;  // 0x50
+    Il2CppObject* platformImage;  // 0x58
+    Il2CppObject* characterBackgroundImage;  // 0x60
+    Il2CppObject* expText;  // 0x68
+    Il2CppObject* expBackgroundImage;  // 0x70
+    Il2CppObject* expFillImage;  // 0x78
+    Il2CppObject* volumeBackgroundImage;  // 0x80
+    Il2CppObject* volumeFillImage;  // 0x88
+    Il2CppObject* volumeKnobImage;  // 0x90
+    Il2CppObject* volumeValue;  // 0x98
+    Il2CppObject* nameText;  // 0xa0
+    Il2CppObject* levelText;  // 0xa8
+    Il2CppObject* titlesText;  // 0xb0
+    ::pha::game::ImageAnimator* roleAnimator;  // 0xb8
+    ::pha::game::ImageAnimator* prestigeAnimator;  // 0xc0
+    Il2CppObject* foilImage;  // 0xc8
+    Il2CppObject* roleFoilImage;  // 0xd0
+    Il2CppObject* prestigeFoilImage;  // 0xd8
+    ::pha::game::Prestige* theme;  // 0xe0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ProfileTheme");
         return klass;
     }
-    void SetTheme(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetTheme", 1);
+    void SetLevel(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLevel", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1);
     }
-    void SetPrestige(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestige", 1);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetTheme(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTheme", 1);
         if (!method) {
             return;
         }
@@ -80,29 +91,40 @@ struct ProfileTheme : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void SetPrestige(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestige", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(ProfileTheme, backgroundImage) == 0x20, "ProfileTheme.backgroundImage");
-static_assert(offsetof(ProfileTheme, cardBackgroundImage) == 0x28, "ProfileTheme.cardBackgroundImage");
-static_assert(offsetof(ProfileTheme, bannerImage) == 0x30, "ProfileTheme.bannerImage");
-static_assert(offsetof(ProfileTheme, bannerText) == 0x38, "ProfileTheme.bannerText");
-static_assert(offsetof(ProfileTheme, bannerTextLocaliser) == 0x40, "ProfileTheme.bannerTextLocaliser");
-static_assert(offsetof(ProfileTheme, platformImage) == 0x48, "ProfileTheme.platformImage");
-static_assert(offsetof(ProfileTheme, characterBackgroundImage) == 0x50, "ProfileTheme.characterBackgroundImage");
-static_assert(offsetof(ProfileTheme, expText) == 0x58, "ProfileTheme.expText");
-static_assert(offsetof(ProfileTheme, expBackgroundImage) == 0x60, "ProfileTheme.expBackgroundImage");
-static_assert(offsetof(ProfileTheme, expFillImage) == 0x68, "ProfileTheme.expFillImage");
-static_assert(offsetof(ProfileTheme, volumeBackgroundImage) == 0x70, "ProfileTheme.volumeBackgroundImage");
-static_assert(offsetof(ProfileTheme, volumeFillImage) == 0x78, "ProfileTheme.volumeFillImage");
-static_assert(offsetof(ProfileTheme, volumeKnobImage) == 0x80, "ProfileTheme.volumeKnobImage");
-static_assert(offsetof(ProfileTheme, volumeValue) == 0x88, "ProfileTheme.volumeValue");
-static_assert(offsetof(ProfileTheme, nameText) == 0x90, "ProfileTheme.nameText");
-static_assert(offsetof(ProfileTheme, levelText) == 0x98, "ProfileTheme.levelText");
-static_assert(offsetof(ProfileTheme, titlesText) == 0xa0, "ProfileTheme.titlesText");
-static_assert(offsetof(ProfileTheme, roleAnimator) == 0xa8, "ProfileTheme.roleAnimator");
-static_assert(offsetof(ProfileTheme, prestigeAnimator) == 0xb0, "ProfileTheme.prestigeAnimator");
-static_assert(offsetof(ProfileTheme, foilImage) == 0xb8, "ProfileTheme.foilImage");
-static_assert(offsetof(ProfileTheme, theme) == 0xc0, "ProfileTheme.theme");
-static_assert(sizeof(ProfileTheme) == 0xc8, "sizeof(ProfileTheme)");
+static_assert(offsetof(ProfileTheme, defaultTextFont) == 0x20, "ProfileTheme.defaultTextFont");
+static_assert(offsetof(ProfileTheme, defaultSubTextFont) == 0x28, "ProfileTheme.defaultSubTextFont");
+static_assert(offsetof(ProfileTheme, backgroundImage) == 0x30, "ProfileTheme.backgroundImage");
+static_assert(offsetof(ProfileTheme, cardBackgroundImage) == 0x38, "ProfileTheme.cardBackgroundImage");
+static_assert(offsetof(ProfileTheme, bannerImage) == 0x40, "ProfileTheme.bannerImage");
+static_assert(offsetof(ProfileTheme, bannerText) == 0x48, "ProfileTheme.bannerText");
+static_assert(offsetof(ProfileTheme, bannerTextLocaliser) == 0x50, "ProfileTheme.bannerTextLocaliser");
+static_assert(offsetof(ProfileTheme, platformImage) == 0x58, "ProfileTheme.platformImage");
+static_assert(offsetof(ProfileTheme, characterBackgroundImage) == 0x60, "ProfileTheme.characterBackgroundImage");
+static_assert(offsetof(ProfileTheme, expText) == 0x68, "ProfileTheme.expText");
+static_assert(offsetof(ProfileTheme, expBackgroundImage) == 0x70, "ProfileTheme.expBackgroundImage");
+static_assert(offsetof(ProfileTheme, expFillImage) == 0x78, "ProfileTheme.expFillImage");
+static_assert(offsetof(ProfileTheme, volumeBackgroundImage) == 0x80, "ProfileTheme.volumeBackgroundImage");
+static_assert(offsetof(ProfileTheme, volumeFillImage) == 0x88, "ProfileTheme.volumeFillImage");
+static_assert(offsetof(ProfileTheme, volumeKnobImage) == 0x90, "ProfileTheme.volumeKnobImage");
+static_assert(offsetof(ProfileTheme, volumeValue) == 0x98, "ProfileTheme.volumeValue");
+static_assert(offsetof(ProfileTheme, nameText) == 0xa0, "ProfileTheme.nameText");
+static_assert(offsetof(ProfileTheme, levelText) == 0xa8, "ProfileTheme.levelText");
+static_assert(offsetof(ProfileTheme, titlesText) == 0xb0, "ProfileTheme.titlesText");
+static_assert(offsetof(ProfileTheme, roleAnimator) == 0xb8, "ProfileTheme.roleAnimator");
+static_assert(offsetof(ProfileTheme, prestigeAnimator) == 0xc0, "ProfileTheme.prestigeAnimator");
+static_assert(offsetof(ProfileTheme, foilImage) == 0xc8, "ProfileTheme.foilImage");
+static_assert(offsetof(ProfileTheme, roleFoilImage) == 0xd0, "ProfileTheme.roleFoilImage");
+static_assert(offsetof(ProfileTheme, prestigeFoilImage) == 0xd8, "ProfileTheme.prestigeFoilImage");
+static_assert(offsetof(ProfileTheme, theme) == 0xe0, "ProfileTheme.theme");
 
 }  // namespace pha::game

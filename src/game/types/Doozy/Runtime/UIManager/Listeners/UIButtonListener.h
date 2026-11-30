@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/Doozy_Runtime_UIManager_Listeners_Internal_BaseListener.h"
+#include "game/types/Doozy/Runtime/UIManager/Listeners/Internal/BaseListener.h"
 
 namespace pha::game {
 
@@ -29,16 +30,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Input_MultiplayerInfo;
-struct Doozy_Runtime_UIManager_UIButtonId;
-struct UnityEngine_Events_UnityAction_UIButtonSignalData_;
-
-struct alignas(8) Doozy_Runtime_UIManager_Listeners_UIButtonListener : ::pha::game::Doozy_Runtime_UIManager_Listeners_Internal_BaseListener {
-    ::pha::game::Doozy_Runtime_UIManager_UIButtonId* ButtonId;  // 0x38
-    ::pha::game::UnityEngine_Events_UnityAction_UIButtonSignalData_* _signalCallback_k__BackingField;  // 0x40
-    ::pha::game::Doozy_Runtime_UIManager_Input_MultiplayerInfo* MultiplayerInfo;  // 0x48
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Listeners_UIButtonListener : ::pha::game::Doozy_Runtime_UIManager_Listeners_Internal_BaseListener {
+    Il2CppObject* ButtonId;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* MultiplayerInfo;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Listeners.UIButtonListener");
+        return klass;
+    }
+    Il2CppObject* get_buttonId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_buttonId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_signalCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_signalCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool get_multiplayerMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_inputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_hasMultiplayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasMultiplayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_multiplayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_multiplayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetMultiplayerInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMultiplayerInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_playerIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playerIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Listeners_UIButtonListener) == 0x50, "sizeof(Doozy_Runtime_UIManager_Listeners_UIButtonListener)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Listeners_UIButtonListener, ButtonId) == 0x38, "Doozy_Runtime_UIManager_Listeners_UIButtonListener.ButtonId");
+static_assert(offsetof(Doozy_Runtime_UIManager_Listeners_UIButtonListener, field_40) == 0x40, "Doozy_Runtime_UIManager_Listeners_UIButtonListener.field_40");
+static_assert(offsetof(Doozy_Runtime_UIManager_Listeners_UIButtonListener, MultiplayerInfo) == 0x48, "Doozy_Runtime_UIManager_Listeners_UIButtonListener.MultiplayerInfo");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_Tasks_Task;
-
+#pragma pack(push, 1)
 struct System_Runtime_CompilerServices_TaskAwaiter {
-    ::pha::game::System_Threading_Tasks_Task* m_task;  // 0x0
+    Il2CppObject* m_task;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.TaskAwaiter");
+        return klass;
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnsafeOnCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnsafeOnCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetResult() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResult", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void ValidateEnd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateEnd", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void HandleNonSuccessAndDebuggerNotification(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleNonSuccessAndDebuggerNotification", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ThrowForNonSuccess(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowForNonSuccess", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void OnCompletedInternal(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCompletedInternal", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* OutputWaitEtwEvents(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OutputWaitEtwEvents", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_TaskAwaiter) == 0x8, "sizeof(System_Runtime_CompilerServices_TaskAwaiter)");
+static_assert(offsetof(System_Runtime_CompilerServices_TaskAwaiter, m_task) == 0x0, "System_Runtime_CompilerServices_TaskAwaiter.m_task");
 
 }  // namespace pha::game

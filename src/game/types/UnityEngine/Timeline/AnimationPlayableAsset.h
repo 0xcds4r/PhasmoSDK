@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,24 +30,260 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationClip;
-
-struct alignas(8) UnityEngine_Timeline_AnimationPlayableAsset : ::pha::game::UnityEngine_Playables_PlayableAsset {
-    ::pha::game::UnityEngine_AnimationClip* m_Clip;  // 0x18
-    ::pha::unity::Vector3 m_Position;  // 0x20
-    ::pha::unity::Vector3 m_EulerAngles;  // 0x2c
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_AnimationPlayableAsset : ::pha::game::UnityEngine_Playables_PlayableAsset {
+    Il2CppObject* m_Clip;  // 0x18
+    Il2CppObject* m_Position;  // 0x20
+    uint8_t _pad_0x28[0x4];
+    Il2CppObject* m_EulerAngles;  // 0x2c
+    uint8_t _pad_0x34[0x4];
     bool m_UseTrackMatchFields;  // 0x38
     uint8_t _pad_0x39[0x3];
-    int32_t m_MatchTargetFields;  // 0x3c
-    bool m_RemoveStartOffset;  // 0x40
-    bool m_ApplyFootIK;  // 0x41
-    uint8_t _pad_0x42[0x2];
-    int32_t m_Loop;  // 0x44
-    int32_t _appliedOffsetMode_k__BackingField;  // 0x48
+    Il2CppObject* m_MatchTargetFields;  // 0x3c
+    bool m_RemoveStartOffset() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    bool m_ApplyFootIK() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x41, sizeof(value)); return value; }
+    ::pha::game::AnimationPlayableAsset_LoopMode m_Loop;  // 0x44
+    uint8_t _pad_0x48[0x4];
     int32_t m_Version;  // 0x4c
-    ::pha::unity::Quaternion m_Rotation;  // 0x50
+    Il2CppObject* m_Rotation;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.AnimationPlayableAsset");
+        return klass;
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_eulerAngles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eulerAngles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_eulerAngles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_eulerAngles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useTrackMatchFields() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useTrackMatchFields", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useTrackMatchFields(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useTrackMatchFields", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_matchTargetFields() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_matchTargetFields", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_matchTargetFields(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_matchTargetFields", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_removeStartOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_removeStartOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_removeStartOffset(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_removeStartOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_applyFootIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_applyFootIK", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_applyFootIK(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_applyFootIK", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::AnimationPlayableAsset_LoopMode get_loop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::AnimationPlayableAsset_LoopMode>(this);
+    }
+    void set_loop(::pha::game::AnimationPlayableAsset_LoopMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_loop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasRootTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasRootTransforms", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_appliedOffsetMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_appliedOffsetMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_appliedOffsetMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_appliedOffsetMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_clip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_clip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    Il2CppObject* get_outputs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outputs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreatePlayable(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePlayable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* CreatePlayable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, Il2CppObject* a5, bool a6, ::pha::game::AnimationPlayableAsset_LoopMode a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePlayable", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static bool ShouldApplyOffset(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldApplyOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool ShouldApplyScaleRemove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldApplyScaleRemove", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* get_clipCaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipCaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ResetOffsets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetOffsets", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GatherProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GatherProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static bool HasRootTransforms(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasRootTransforms", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    void OnUpgradeFromVersion(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpgradeFromVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_AnimationPlayableAsset) == 0x60, "sizeof(UnityEngine_Timeline_AnimationPlayableAsset)");
+static_assert(offsetof(UnityEngine_Timeline_AnimationPlayableAsset, m_Clip) == 0x18, "UnityEngine_Timeline_AnimationPlayableAsset.m_Clip");
+static_assert(offsetof(UnityEngine_Timeline_AnimationPlayableAsset, m_Position) == 0x20, "UnityEngine_Timeline_AnimationPlayableAsset.m_Position");
+static_assert(offsetof(UnityEngine_Timeline_AnimationPlayableAsset, m_EulerAngles) == 0x2c, "UnityEngine_Timeline_AnimationPlayableAsset.m_EulerAngles");
+static_assert(offsetof(UnityEngine_Timeline_AnimationPlayableAsset, m_UseTrackMatchFields) == 0x38, "UnityEngine_Timeline_AnimationPlayableAsset.m_UseTrackMatchFields");
+static_assert(offsetof(UnityEngine_Timeline_AnimationPlayableAsset, m_MatchTargetFields) == 0x3c, "UnityEngine_Timeline_AnimationPlayableAsset.m_MatchTargetFields");
+static_assert(offsetof(UnityEngine_Timeline_AnimationPlayableAsset, m_Loop) == 0x44, "UnityEngine_Timeline_AnimationPlayableAsset.m_Loop");
+static_assert(offsetof(UnityEngine_Timeline_AnimationPlayableAsset, m_Version) == 0x4c, "UnityEngine_Timeline_AnimationPlayableAsset.m_Version");
+static_assert(offsetof(UnityEngine_Timeline_AnimationPlayableAsset, m_Rotation) == 0x50, "UnityEngine_Timeline_AnimationPlayableAsset.m_Rotation");
 
 }  // namespace pha::game

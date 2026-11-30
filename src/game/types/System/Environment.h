@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,323 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Environment : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Environment : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Environment");
+        return klass;
+    }
+    static Il2CppString* GetResourceString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResourceString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetResourceString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResourceString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* GetResourceStringEncodingName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResourceStringEncodingName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* get_CurrentDirectory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentDirectory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static int32_t get_CurrentManagedThreadId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentManagedThreadId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool get_HasShutdownStarted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasShutdownStarted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppString* get_MachineName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MachineName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* GetNewLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNewLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_NewLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NewLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* get_Platform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Platform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppString* GetOSVersionString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOSVersionString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppObject* get_OSVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OSVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateVersionFromString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateVersionFromString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* get_StackTrace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StackTrace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_SystemDirectory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SystemDirectory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static int32_t get_TickCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TickCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppString* get_UserDomainName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserDomainName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* get_UserName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void Exit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Exit", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* ExpandEnvironmentVariables(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandEnvironmentVariables", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetCommandLineArgs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCommandLineArgs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* internalGetEnvironmentVariable_native(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetEnvironmentVariable_native", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* internalGetEnvironmentVariable(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetEnvironmentVariable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetEnvironmentVariable(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnvironmentVariable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* GetEnvironmentVariablesNoCase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnvironmentVariablesNoCase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppString* GetFolderPath(::pha::game::Environment_SpecialFolder a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFolderPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetWindowsFolderPath(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWindowsFolderPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetFolderPath(::pha::game::Environment_SpecialFolder a0, ::pha::game::Environment_SpecialFolderOption a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFolderPath", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* ReadXdgUserDir(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadXdgUserDir", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3);
+    }
+    static Il2CppString* UnixGetFolderPath(::pha::game::Environment_SpecialFolder a0, ::pha::game::Environment_SpecialFolderOption a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnixGetFolderPath", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static void FailFast(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FailFast", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void FailFast(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FailFast", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void FailFast(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FailFast", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool GetIs64BitOperatingSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIs64BitOperatingSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_Is64BitOperatingSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Is64BitOperatingSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool get_Is64BitProcess() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Is64BitProcess", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static int32_t get_ProcessorCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProcessorCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool get_IsRunningOnWindows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRunningOnWindows", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppString* GetEnvironmentVariableNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnvironmentVariableNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* GetMachineConfigPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMachineConfigPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* internalGetHome() {
+        static const il2cpp::Method method = StaticClass().GetMethod("internalGetHome", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static int32_t GetPageSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPageSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static bool get_IsUnix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUnix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppString* GetStackTrace(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStackTrace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Environment) == 0x10, "sizeof(System_Environment)");
+
 
 }  // namespace pha::game

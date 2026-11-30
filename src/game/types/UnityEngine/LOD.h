@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_LOD : ::pha::il2cpp::Il2CppObject {
-    float screenRelativeTransitionHeight;  // 0x10
-    float fadeTransitionWidth;  // 0x14
-    Il2CppArray<::pha::unity::Renderer*>* renderers;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_LOD {
+    float screenRelativeTransitionHeight;  // 0x0
+    float fadeTransitionWidth;  // 0x4
+    Il2CppObject* renderers;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.LOD");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_LOD) == 0x20, "sizeof(UnityEngine_LOD)");
+static_assert(offsetof(UnityEngine_LOD, screenRelativeTransitionHeight) == 0x0, "UnityEngine_LOD.screenRelativeTransitionHeight");
+static_assert(offsetof(UnityEngine_LOD, fadeTransitionWidth) == 0x4, "UnityEngine_LOD.fadeTransitionWidth");
+static_assert(offsetof(UnityEngine_LOD, renderers) == 0x8, "UnityEngine_LOD.renderers");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_DSA;
-
-struct alignas(8) System_Security_Cryptography_DSASignatureFormatter : ::pha::game::System_Security_Cryptography_AsymmetricSignatureFormatter {
-    ::pha::game::System_Security_Cryptography_DSA* _dsaKey;  // 0x10
-    ::pha::il2cpp::Il2CppString* _oid;  // 0x18
+#pragma pack(push, 1)
+struct System_Security_Cryptography_DSASignatureFormatter : ::pha::game::System_Security_Cryptography_AsymmetricSignatureFormatter {
+    Il2CppObject* _dsaKey;  // 0x10
+    Il2CppString* _oid;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.DSASignatureFormatter");
+        return klass;
+    }
+    void SetKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetHashAlgorithm(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHashAlgorithm", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t CreateSignature(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSignature", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_DSASignatureFormatter) == 0x20, "sizeof(System_Security_Cryptography_DSASignatureFormatter)");
+static_assert(offsetof(System_Security_Cryptography_DSASignatureFormatter, _dsaKey) == 0x10, "System_Security_Cryptography_DSASignatureFormatter._dsaKey");
+static_assert(offsetof(System_Security_Cryptography_DSASignatureFormatter, _oid) == 0x18, "System_Security_Cryptography_DSASignatureFormatter._oid");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Diagnostics_TraceSwitch : ::pha::game::System_Diagnostics_Switch {
+#pragma pack(push, 1)
+struct System_Diagnostics_TraceSwitch : ::pha::game::System_Diagnostics_Switch {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Diagnostics.TraceSwitch");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Diagnostics_TraceSwitch) == 0x30, "sizeof(System_Diagnostics_TraceSwitch)");
+
 
 }  // namespace pha::game

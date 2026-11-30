@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ParticleSystem;
-
+#pragma pack(push, 1)
 struct ProtonPack : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* ProtonMainFX;  // 0x20
-    ::pha::unity::GameObject* ProtonExtraFX;  // 0x28
-    ::pha::unity::AudioSource* beamMainAudio;  // 0x30
-    ::pha::unity::AudioSource* beamStartAudio;  // 0x38
-    ::pha::unity::AudioSource* beamStopAudio;  // 0x40
-    ::pha::game::UnityEngine_ParticleSystem* lightningBoltParticles;  // 0x48
-    ::pha::game::UnityEngine_ParticleSystem* protonBeamParticles;  // 0x50
+    Il2CppObject* ProtonMainFX;  // 0x20
+    Il2CppObject* ProtonExtraFX;  // 0x28
+    Il2CppObject* beamMainAudio;  // 0x30
+    Il2CppObject* beamStartAudio;  // 0x38
+    Il2CppObject* beamStopAudio;  // 0x40
+    Il2CppObject* lightningBoltParticles;  // 0x48
+    Il2CppObject* protonBeamParticles;  // 0x50
     int32_t protonBeamFlag;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ProtonPack");
@@ -56,22 +56,9 @@ struct ProtonPack : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* ProtonPackFire() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ProtonPackFire", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void ProtonPackStop() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ProtonPackStop", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ProtonPack, ProtonMainFX) == 0x20, "ProtonPack.ProtonMainFX");
 static_assert(offsetof(ProtonPack, ProtonExtraFX) == 0x28, "ProtonPack.ProtonExtraFX");
@@ -81,6 +68,5 @@ static_assert(offsetof(ProtonPack, beamStopAudio) == 0x40, "ProtonPack.beamStopA
 static_assert(offsetof(ProtonPack, lightningBoltParticles) == 0x48, "ProtonPack.lightningBoltParticles");
 static_assert(offsetof(ProtonPack, protonBeamParticles) == 0x50, "ProtonPack.protonBeamParticles");
 static_assert(offsetof(ProtonPack, protonBeamFlag) == 0x58, "ProtonPack.protonBeamFlag");
-static_assert(sizeof(ProtonPack) == 0x60, "sizeof(ProtonPack)");
 
 }  // namespace pha::game

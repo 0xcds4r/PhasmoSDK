@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/LocomotionProvider.h"
+#include "game/types/UnityEngine/XR/Interaction/Toolkit/Locomotion/LocomotionProvider.h"
 
 namespace pha::game {
 
@@ -31,23 +32,108 @@ using il2cpp::Il2CppString;
 
 struct PhysicsCharacterController;
 
-struct ContinuousPhysicsMoveProviderBase : ::pha::game::UnityEngine_XR_Interaction_Toolkit_LocomotionProvider {
-    float m_MoveSpeed;  // 0x48
-    bool m_EnableStrafe;  // 0x4c
-    bool m_EnableFly;  // 0x4d
-    bool m_UseGravity;  // 0x4e
-    uint8_t _pad_0x4f[0x1];
-    int32_t m_GravityApplicationMode;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::unity::Transform* m_ForwardSource;  // 0x58
-    ::pha::game::PhysicsCharacterController* m_CharacterController;  // 0x60
-    bool m_AttemptedGetCharacterController;  // 0x68
-    bool m_IsMovingXROrigin;  // 0x69
-    uint8_t _pad_0x6a[0x2];
-    ::pha::unity::Vector3 m_VerticalVelocity;  // 0x6c
+#pragma pack(push, 1)
+struct ContinuousPhysicsMoveProviderBase : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_LocomotionProvider {
+    float m_MoveSpeed;  // 0x98
+    bool m_EnableStrafe;  // 0x9c
+    bool m_EnableFly;  // 0x9d
+    bool m_UseGravity;  // 0x9e
+    uint8_t _pad_0x9f[0x1];
+    ::pha::game::ContinuousPhysicsMoveProviderBase_GravityApplicationMode m_GravityApplicationMode;  // 0xa0
+    uint8_t _pad_0xa4[0x4];
+    Il2CppObject* m_ForwardSource;  // 0xa8
+    ::pha::game::PhysicsCharacterController* m_CharacterController;  // 0xb0
+    bool m_AttemptedGetCharacterController;  // 0xb8
+    bool m_IsMovingXROrigin;  // 0xb9
+    uint8_t _pad_0xba[0x2];
+    Il2CppObject* m_VerticalVelocity;  // 0xbc
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ContinuousPhysicsMoveProviderBase");
         return klass;
+    }
+    float get_moveSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_moveSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_moveSpeed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_moveSpeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableStrafe() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableStrafe", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableStrafe(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableStrafe", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableFly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableFly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableFly(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableFly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useGravity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useGravity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useGravity(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useGravity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::ContinuousPhysicsMoveProviderBase_GravityApplicationMode get_gravityApplicationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gravityApplicationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ContinuousPhysicsMoveProviderBase_GravityApplicationMode>(this);
+    }
+    void set_gravityApplicationMode(::pha::game::ContinuousPhysicsMoveProviderBase_GravityApplicationMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_gravityApplicationMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_forwardSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_forwardSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_forwardSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_forwardSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -70,109 +156,19 @@ struct ContinuousPhysicsMoveProviderBase : ::pha::game::UnityEngine_XR_Interacti
         }
         method.Invoke<void>(this, a0);
     }
-    void FindCharacterController() {
-        static const il2cpp::Method method = StaticClass().GetMethod("FindCharacterController", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    float get_moveSpeed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_moveSpeed", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_moveSpeed(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_moveSpeed", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    bool get_enableStrafe() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_enableStrafe", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void set_enableStrafe(bool value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_enableStrafe", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    bool get_enableFly() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_enableFly", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void set_enableFly(bool value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_enableFly", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    bool get_useGravity() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_useGravity", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void set_useGravity(bool value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_useGravity", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    ::pha::game::ContinuousPhysicsMoveProviderBase_GravityApplicationMode get_gravityApplicationMode() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_gravityApplicationMode", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::ContinuousPhysicsMoveProviderBase_GravityApplicationMode>(this);
-    }
-    void set_gravityApplicationMode(::pha::game::ContinuousPhysicsMoveProviderBase_GravityApplicationMode value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_gravityApplicationMode", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    Il2CppObject* get_forwardSource() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_forwardSource", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void set_forwardSource(Il2CppObject* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_forwardSource", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
+    uint8_t _tail_0xc4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_MoveSpeed) == 0x48, "ContinuousPhysicsMoveProviderBase.m_MoveSpeed");
-static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_EnableStrafe) == 0x4c, "ContinuousPhysicsMoveProviderBase.m_EnableStrafe");
-static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_EnableFly) == 0x4d, "ContinuousPhysicsMoveProviderBase.m_EnableFly");
-static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_UseGravity) == 0x4e, "ContinuousPhysicsMoveProviderBase.m_UseGravity");
-static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_GravityApplicationMode) == 0x50, "ContinuousPhysicsMoveProviderBase.m_GravityApplicationMode");
-static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_ForwardSource) == 0x58, "ContinuousPhysicsMoveProviderBase.m_ForwardSource");
-static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_CharacterController) == 0x60, "ContinuousPhysicsMoveProviderBase.m_CharacterController");
-static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_AttemptedGetCharacterController) == 0x68, "ContinuousPhysicsMoveProviderBase.m_AttemptedGetCharacterController");
-static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_IsMovingXROrigin) == 0x69, "ContinuousPhysicsMoveProviderBase.m_IsMovingXROrigin");
-static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_VerticalVelocity) == 0x6c, "ContinuousPhysicsMoveProviderBase.m_VerticalVelocity");
-static_assert(sizeof(ContinuousPhysicsMoveProviderBase) == 0x78, "sizeof(ContinuousPhysicsMoveProviderBase)");
+static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_MoveSpeed) == 0x98, "ContinuousPhysicsMoveProviderBase.m_MoveSpeed");
+static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_EnableStrafe) == 0x9c, "ContinuousPhysicsMoveProviderBase.m_EnableStrafe");
+static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_EnableFly) == 0x9d, "ContinuousPhysicsMoveProviderBase.m_EnableFly");
+static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_UseGravity) == 0x9e, "ContinuousPhysicsMoveProviderBase.m_UseGravity");
+static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_GravityApplicationMode) == 0xa0, "ContinuousPhysicsMoveProviderBase.m_GravityApplicationMode");
+static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_ForwardSource) == 0xa8, "ContinuousPhysicsMoveProviderBase.m_ForwardSource");
+static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_CharacterController) == 0xb0, "ContinuousPhysicsMoveProviderBase.m_CharacterController");
+static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_AttemptedGetCharacterController) == 0xb8, "ContinuousPhysicsMoveProviderBase.m_AttemptedGetCharacterController");
+static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_IsMovingXROrigin) == 0xb9, "ContinuousPhysicsMoveProviderBase.m_IsMovingXROrigin");
+static_assert(offsetof(ContinuousPhysicsMoveProviderBase, m_VerticalVelocity) == 0xbc, "ContinuousPhysicsMoveProviderBase.m_VerticalVelocity");
 
 }  // namespace pha::game

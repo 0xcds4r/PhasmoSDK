@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,9 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Newtonsoft/Json/JsonContainerAttribute.h"
-#include "game/types/System/Nullable/MissingMemberHandling_.h"
-#include "game/types/System/Nullable/NullValueHandling_.h"
-#include "game/types/System/Nullable/Required_.h"
 
 namespace pha::game {
 
@@ -32,14 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_JsonObjectAttribute : ::pha::game::Newtonsoft_Json_JsonContainerAttribute {
-    int32_t _memberSerialization;  // 0x58
-    uint8_t _pad_0x5c[0x4];
-    ::pha::game::System_Nullable_MissingMemberHandling_ _missingMemberHandling;  // 0x60
-    ::pha::game::System_Nullable_Required_ _itemRequired;  // 0x68
-    ::pha::game::System_Nullable_NullValueHandling_ _itemNullValueHandling;  // 0x70
+#pragma pack(push, 1)
+struct Newtonsoft_Json_JsonObjectAttribute : ::pha::game::Newtonsoft_Json_JsonContainerAttribute {
+    Il2CppObject* _memberSerialization;  // 0x50
+    Il2CppObject* _missingMemberHandling() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x54, sizeof(value)); return value; }
+    uint8_t _pad_0x58[0x4];
+    Il2CppObject* _itemRequired;  // 0x5c
+    Il2CppObject* _itemNullValueHandling;  // 0x64
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.JsonObjectAttribute");
+        return klass;
+    }
+    Il2CppObject* get_MemberSerialization() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemberSerialization", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ItemNullValueHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ItemNullValueHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x6c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_JsonObjectAttribute) == 0x78, "sizeof(Newtonsoft_Json_JsonObjectAttribute)");
+static_assert(offsetof(Newtonsoft_Json_JsonObjectAttribute, _memberSerialization) == 0x50, "Newtonsoft_Json_JsonObjectAttribute._memberSerialization");
+static_assert(offsetof(Newtonsoft_Json_JsonObjectAttribute, _itemRequired) == 0x5c, "Newtonsoft_Json_JsonObjectAttribute._itemRequired");
+static_assert(offsetof(Newtonsoft_Json_JsonObjectAttribute, _itemNullValueHandling) == 0x64, "Newtonsoft_Json_JsonObjectAttribute._itemNullValueHandling");
 
 }  // namespace pha::game

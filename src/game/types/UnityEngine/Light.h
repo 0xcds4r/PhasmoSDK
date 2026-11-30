@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,53 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Light : ::pha::unity::Behaviour {
-    int32_t m_BakedIndex;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Light : ::pha::unity::Behaviour {
+    uint8_t _pad_0x18[0x4];
+    int32_t m_BakedIndex;  // 0x1c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Light");
         return klass;
     }
-    float get_intensity() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_intensity", 0);
+    Il2CppObject* get_type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_type(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_type", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_spotAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spotAngle", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<float>(this);
     }
-    void set_intensity(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_intensity", {"System.Single"});
+    void set_spotAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spotAngle", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
-    }
-    float get_range() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_range", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_range(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_range", {"System.Single"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    float get_shadowStrength() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowStrength", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_shadowStrength(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_shadowStrength", {"System.Single"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
     float get_innerSpotAngle() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_innerSpotAngle", 0);
@@ -82,12 +71,47 @@ struct alignas(8) UnityEngine_Light : ::pha::unity::Behaviour {
         }
         return method.Invoke<float>(this);
     }
-    void set_innerSpotAngle(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_innerSpotAngle", {"System.Single"});
+    Il2CppObject* get_color() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_color", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_color(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_color", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
+    }
+    float get_colorTemperature() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorTemperature", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_useColorTemperature() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useColorTemperature", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float get_intensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_intensity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_intensity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     float get_bounceIntensity() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_bounceIntensity", 0);
@@ -96,19 +120,124 @@ struct alignas(8) UnityEngine_Light : ::pha::unity::Behaviour {
         }
         return method.Invoke<float>(this);
     }
-    ::pha::unity::Color get_color() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_color", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::unity::Color>(this);
-    }
-    void set_color(::pha::unity::Color value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_color", {"UnityEngine.Color"});
+    void set_bounceIntensity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bounceIntensity", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
+    }
+    float get_luxAtDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_luxAtDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_enableSpotReflector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableSpotReflector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_shadowCustomResolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowCustomResolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_shadowCustomResolution(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowCustomResolution", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_shadowBias() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowBias", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_shadowBias(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowBias", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_shadowNormalBias() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowNormalBias", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_shadowNormalBias(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowNormalBias", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_shadowNearPlane() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowNearPlane", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_shadowNearPlane(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowNearPlane", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_range() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_range", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_range(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_range", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_dilatedRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dilatedRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* get_flare() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flare", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_flare(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_flare", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_bakingOutput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bakingOutput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
     }
     int32_t get_cullingMask() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_cullingMask", 0);
@@ -117,19 +246,467 @@ struct alignas(8) UnityEngine_Light : ::pha::unity::Behaviour {
         }
         return method.Invoke<int32_t>(this);
     }
-    void set_cullingMask(int32_t value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_cullingMask", {"System.Int32"});
+    void set_cullingMask(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cullingMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_renderingLayerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingLayerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_renderingLayerMask(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderingLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_shadows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadows", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_shadows(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadows", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_shadowStrength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowStrength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_shadowStrength(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowStrength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_shadowResolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowResolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_shadowResolution(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowResolution", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_layerShadowCullDistances(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_layerShadowCullDistances", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_cookieSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cookieSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_cookieSize(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cookieSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_cookie() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cookie", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_cookie(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cookie", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_renderMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_renderMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_areaSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_areaSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_type_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_type_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_type_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_type_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_spotAngle_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spotAngle_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_spotAngle_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spotAngle_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_innerSpotAngle_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_innerSpotAngle_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void get_color_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_color_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_color_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_color_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_colorTemperature_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorTemperature_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static bool get_useColorTemperature_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useColorTemperature_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static float get_intensity_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intensity_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_intensity_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_intensity_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_bounceIntensity_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bounceIntensity_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_bounceIntensity_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bounceIntensity_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_luxAtDistance_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_luxAtDistance_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static bool get_enableSpotReflector_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableSpotReflector_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t get_shadowCustomResolution_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowCustomResolution_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void set_shadowCustomResolution_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowCustomResolution_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_shadowBias_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowBias_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_shadowBias_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowBias_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_shadowNormalBias_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowNormalBias_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_shadowNormalBias_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowNormalBias_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_shadowNearPlane_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowNearPlane_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_shadowNearPlane_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowNearPlane_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_range_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_range_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_range_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_range_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_dilatedRange_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dilatedRange_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static Il2CppObject* get_flare_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flare_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_flare_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_flare_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_bakingOutput_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bakingOutput_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_cullingMask_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cullingMask_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void set_cullingMask_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cullingMask_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_renderingLayerMask_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderingLayerMask_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void set_renderingLayerMask_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderingLayerMask_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_shadows_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadows_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_shadows_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadows_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_shadowStrength_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowStrength_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_shadowStrength_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowStrength_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_shadowResolution_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowResolution_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_shadowResolution_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_shadowResolution_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_layerShadowCullDistances_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_layerShadowCullDistances_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_cookieSize_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cookieSize_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_cookieSize_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cookieSize_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_cookie_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cookie_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_cookie_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cookie_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* get_renderMode_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderMode_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void set_renderMode_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_renderMode_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_areaSize_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_areaSize_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void set_innerSpotAngle(float value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_innerSpotAngle", {"System.Single"});
         if (!method) {
             return;
         }
         method.Invoke<void>(this, value);
     }
-    int32_t get_shadows() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_shadows", 0);
+    void set_color(::pha::unity::Color value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_color", {"UnityEngine.Color"});
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<int32_t>(this);
+        method.Invoke<void>(this, value);
     }
     void set_shadows(int32_t value) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("set_shadows", {"UnityEngine.LightShadows"});
@@ -138,13 +715,6 @@ struct alignas(8) UnityEngine_Light : ::pha::unity::Behaviour {
         }
         method.Invoke<void>(this, value);
     }
-    int32_t get_type() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_type", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this);
-    }
     void set_type(int32_t value) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("set_type", {"UnityEngine.LightType"});
         if (!method) {
@@ -152,9 +722,9 @@ struct alignas(8) UnityEngine_Light : ::pha::unity::Behaviour {
         }
         method.Invoke<void>(this, value);
     }
-    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Light) == 0x20, "sizeof(UnityEngine_Light)");
+static_assert(offsetof(UnityEngine_Light, m_BakedIndex) == 0x1c, "UnityEngine_Light.m_BakedIndex");
 
 }  // namespace pha::game

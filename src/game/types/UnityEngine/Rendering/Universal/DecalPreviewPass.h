@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/FilteringSettings.h"
 #include "game/types/UnityEngine/Rendering/Universal/ScriptableRenderPass.h"
 
 namespace pha::game {
@@ -30,16 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ShaderTagId_;
-struct UnityEngine_Rendering_ProfilingSampler;
+struct DecalPreviewPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_DecalPreviewPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_Rendering_FilteringSettings m_FilteringSettings;  // 0xe0
-    uint8_t _pad_0xfc[0x4];
-    ::pha::game::System_Collections_Generic_List_ShaderTagId_* m_ShaderTagIdList;  // 0x100
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_ProfilingSampler;  // 0x108
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalPreviewPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_FilteringSettings;  // 0xb8
+    uint8_t _pad_0xc0[0x18];
+    Il2CppObject* m_ShaderTagIdList;  // 0xd8
+    Il2CppObject* m_ProfilingSampler;  // 0xe0
+    ::pha::game::DecalPreviewPass_PassData* m_PassData;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalPreviewPass");
+        return klass;
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void ExecutePass(Il2CppObject* a0, ::pha::game::DecalPreviewPass_PassData* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void RecordRenderGraph(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordRenderGraph", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalPreviewPass) == 0x110, "sizeof(UnityEngine_Rendering_Universal_DecalPreviewPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalPreviewPass, m_FilteringSettings) == 0xb8, "UnityEngine_Rendering_Universal_DecalPreviewPass.m_FilteringSettings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalPreviewPass, m_ShaderTagIdList) == 0xd8, "UnityEngine_Rendering_Universal_DecalPreviewPass.m_ShaderTagIdList");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalPreviewPass, m_ProfilingSampler) == 0xe0, "UnityEngine_Rendering_Universal_DecalPreviewPass.m_ProfilingSampler");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalPreviewPass, m_PassData) == 0xe8, "UnityEngine_Rendering_Universal_DecalPreviewPass.m_PassData");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Core_Internal_IPackageRegistry;
-
-struct alignas(8) Unity_Services_Core_Internal_CoreRegistration : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Core_Internal_IPackageRegistry* m_Registry;  // 0x10
-    int32_t m_PackageHash;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct Unity_Services_Core_Internal_CoreRegistration {
+    Il2CppObject* m_Registry;  // 0x0
+    int32_t m_PackageHash;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Internal.CoreRegistration");
+        return klass;
+    }
+    uint8_t _tail_0xc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Internal_CoreRegistration) == 0x20, "sizeof(Unity_Services_Core_Internal_CoreRegistration)");
+static_assert(offsetof(Unity_Services_Core_Internal_CoreRegistration, m_Registry) == 0x0, "Unity_Services_Core_Internal_CoreRegistration.m_Registry");
+static_assert(offsetof(Unity_Services_Core_Internal_CoreRegistration, m_PackageHash) == 0x8, "Unity_Services_Core_Internal_CoreRegistration.m_PackageHash");
 
 }  // namespace pha::game

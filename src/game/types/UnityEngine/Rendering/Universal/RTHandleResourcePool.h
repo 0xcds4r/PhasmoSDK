@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,88 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__SortedList_int__ValueTuple_RTHandle__int___;
-struct System_Collections_Generic_List_int_;
-
-struct alignas(8) UnityEngine_Rendering_Universal_RTHandleResourcePool : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_int__SortedList_int__ValueTuple_RTHandle__int___* m_ResourcePool;  // 0x10
-    ::pha::game::System_Collections_Generic_List_int_* m_RemoveList;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_RTHandleResourcePool : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ResourcePool;  // 0x10
+    Il2CppObject* m_RemoveList;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.RTHandleResourcePool");
+        return klass;
+    }
+    int32_t get_staleResourceCapacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_staleResourceCapacity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_staleResourceCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_staleResourceCapacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool AddResourceToPool(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddResourceToPool", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool TryGetResource(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetResource", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool ShouldReleaseResource(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldReleaseResource", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    void PurgeUnusedResources(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PurgeUnusedResources", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void LogDebugInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogDebugInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetHashCodeWithNameHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCodeWithNameHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static Il2CppObject* CreateTextureDesc(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, float a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppString* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTextureDesc", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_RTHandleResourcePool) == 0x20, "sizeof(UnityEngine_Rendering_Universal_RTHandleResourcePool)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_RTHandleResourcePool, m_ResourcePool) == 0x10, "UnityEngine_Rendering_Universal_RTHandleResourcePool.m_ResourcePool");
+static_assert(offsetof(UnityEngine_Rendering_Universal_RTHandleResourcePool, m_RemoveList) == 0x18, "UnityEngine_Rendering_Universal_RTHandleResourcePool.m_RemoveList");
 
 }  // namespace pha::game

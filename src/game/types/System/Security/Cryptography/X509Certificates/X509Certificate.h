@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,21 +28,241 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_X509Certificates_X509CertificateImpl;
-
-struct alignas(8) System_Security_Cryptography_X509Certificates_X509Certificate : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateImpl* impl;  // 0x10
-    Il2CppArray<uint8_t>* lazyCertHash;  // 0x18
-    Il2CppArray<uint8_t>* lazySerialNumber;  // 0x20
-    ::pha::il2cpp::Il2CppString* lazyIssuer;  // 0x28
-    ::pha::il2cpp::Il2CppString* lazySubject;  // 0x30
-    ::pha::il2cpp::Il2CppString* lazyKeyAlgorithm;  // 0x38
-    Il2CppArray<uint8_t>* lazyKeyAlgorithmParameters;  // 0x40
-    Il2CppArray<uint8_t>* lazyPublicKey;  // 0x48
-    ::pha::game::System_DateTime lazyNotBefore;  // 0x50
-    ::pha::game::System_DateTime lazyNotAfter;  // 0x58
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X509Certificate : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* impl;  // 0x10
+    uint8_t lazyCertHash;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    uint8_t lazySerialNumber;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    Il2CppString* lazyIssuer;  // 0x28
+    Il2CppString* lazySubject;  // 0x30
+    Il2CppString* lazyKeyAlgorithm;  // 0x38
+    uint8_t lazyKeyAlgorithmParameters;  // 0x40
+    uint8_t _pad_0x41[0x7];
+    uint8_t lazyPublicKey;  // 0x48
+    uint8_t _pad_0x49[0x7];
+    Il2CppObject* lazyNotBefore;  // 0x50
+    Il2CppObject* lazyNotAfter;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X509Certificate");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_Issuer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Issuer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Subject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Subject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    uint8_t Export(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Export", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
+    uint8_t GetCertHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCertHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* GetCertHashString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCertHashString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t GetRawCertHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRawCertHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t GetRawCertData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRawCertData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* GetKeyAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t GetKeyAlgorithmParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetKeyAlgorithmParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t GetPublicKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPublicKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t GetSerialNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSerialNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* GetSerialNumberString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSerialNumberString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t GetRawSerialNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRawSerialNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetNotAfter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNotAfter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetNotBefore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNotBefore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppString* FormatDate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatDate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void ValidateKeyStorageFlags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateKeyStorageFlags", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void VerifyContentType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyContentType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ImportHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Impl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Impl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ThrowIfInvalid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfInvalid", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509Certificate) == 0x60, "sizeof(System_Security_Cryptography_X509Certificates_X509Certificate)");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Certificate, impl) == 0x10, "System_Security_Cryptography_X509Certificates_X509Certificate.impl");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Certificate, lazyCertHash) == 0x18, "System_Security_Cryptography_X509Certificates_X509Certificate.lazyCertHash");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Certificate, lazySerialNumber) == 0x20, "System_Security_Cryptography_X509Certificates_X509Certificate.lazySerialNumber");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Certificate, lazyIssuer) == 0x28, "System_Security_Cryptography_X509Certificates_X509Certificate.lazyIssuer");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Certificate, lazySubject) == 0x30, "System_Security_Cryptography_X509Certificates_X509Certificate.lazySubject");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Certificate, lazyKeyAlgorithm) == 0x38, "System_Security_Cryptography_X509Certificates_X509Certificate.lazyKeyAlgorithm");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Certificate, lazyKeyAlgorithmParameters) == 0x40, "System_Security_Cryptography_X509Certificates_X509Certificate.lazyKeyAlgorithmParameters");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Certificate, lazyPublicKey) == 0x48, "System_Security_Cryptography_X509Certificates_X509Certificate.lazyPublicKey");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Certificate, lazyNotBefore) == 0x50, "System_Security_Cryptography_X509Certificates_X509Certificate.lazyNotBefore");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509Certificate, lazyNotAfter) == 0x58, "System_Security_Cryptography_X509Certificates_X509Certificate.lazyNotAfter");
 
 }  // namespace pha::game

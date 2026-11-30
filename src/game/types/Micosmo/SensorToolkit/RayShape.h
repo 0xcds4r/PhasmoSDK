@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Micosmo_SensorToolkit_RayShape {
     float Length;  // 0x0
-    ::pha::unity::Vector3 Direction;  // 0x4
+    Il2CppObject* Direction;  // 0x4
+    uint8_t _pad_0xc[0x4];
     bool WorldSpace;  // 0x10
-    uint8_t _tail_0x11[0x3];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.RayShape");
+        return klass;
+    }
+    uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_RayShape) == 0x14, "sizeof(Micosmo_SensorToolkit_RayShape)");
+static_assert(offsetof(Micosmo_SensorToolkit_RayShape, Length) == 0x0, "Micosmo_SensorToolkit_RayShape.Length");
+static_assert(offsetof(Micosmo_SensorToolkit_RayShape, Direction) == 0x4, "Micosmo_SensorToolkit_RayShape.Direction");
+static_assert(offsetof(Micosmo_SensorToolkit_RayShape, WorldSpace) == 0x10, "Micosmo_SensorToolkit_RayShape.WorldSpace");
 
 }  // namespace pha::game

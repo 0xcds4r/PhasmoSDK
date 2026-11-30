@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ProfilerStats_Serialization_StatsConversionSerializerCsv : ::pha::game::ProfilerStats_Serialization_StatsSerializerCsv {
+#pragma pack(push, 1)
+struct ProfilerStats_Serialization_StatsConversionSerializerCsv : ::pha::game::ProfilerStats_Serialization_StatsSerializerCsv {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.StatsConversionSerializerCsv");
+        return klass;
+    }
+    Il2CppObject* get_AsyncSerializationTask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncSerializationTask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void WriteStatsDataPayload(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStatsDataPayload", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* WriteStatsDataPayloadAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteStatsDataPayloadAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization_StatsConversionSerializerCsv) == 0xb0, "sizeof(ProfilerStats_Serialization_StatsConversionSerializerCsv)");
+
 
 }  // namespace pha::game

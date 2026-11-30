@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_Metadata_SoapFieldAttribute : ::pha::game::System_Runtime_Remoting_Metadata_SoapAttribute {
-    ::pha::il2cpp::Il2CppString* _elementName;  // 0x28
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Metadata_SoapFieldAttribute : ::pha::game::System_Runtime_Remoting_Metadata_SoapAttribute {
+    Il2CppString* _elementName;  // 0x28
     bool _isElement;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Metadata.SoapFieldAttribute");
+        return klass;
+    }
+    Il2CppString* get_XmlElementName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlElementName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool IsInteropXmlElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInteropXmlElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetReflectionObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetReflectionObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Metadata_SoapFieldAttribute) == 0x38, "sizeof(System_Runtime_Remoting_Metadata_SoapFieldAttribute)");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapFieldAttribute, _elementName) == 0x28, "System_Runtime_Remoting_Metadata_SoapFieldAttribute._elementName");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapFieldAttribute, _isElement) == 0x30, "System_Runtime_Remoting_Metadata_SoapFieldAttribute._isElement");
 
 }  // namespace pha::game

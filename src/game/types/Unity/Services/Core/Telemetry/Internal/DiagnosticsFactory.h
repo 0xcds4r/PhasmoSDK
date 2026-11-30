@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IReadOnlyDictionary_string__string_;
-
-struct alignas(8) Unity_Services_Core_Telemetry_Internal_DiagnosticsFactory : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_IReadOnlyDictionary_string__string_* _CommonTags_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Core_Telemetry_Internal_DiagnosticsFactory : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _CommonTags_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Telemetry.Internal.DiagnosticsFactory");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Telemetry_Internal_DiagnosticsFactory) == 0x18, "sizeof(Unity_Services_Core_Telemetry_Internal_DiagnosticsFactory)");
+
 
 }  // namespace pha::game

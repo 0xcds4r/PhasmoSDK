@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Xml/LineInfo.h"
-#include "game/types/System/Xml/XmlCharType.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,54 +28,786 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__DtdParser_UndeclaredNotation_;
-struct System_Text_StringBuilder;
-struct System_Xml_IDtdParserAdapter;
-struct System_Xml_IDtdParserAdapterWithValidation;
-struct System_Xml_Schema_SchemaInfo;
-struct System_Xml_XmlNameTable;
-
-struct alignas(8) System_Xml_DtdParser : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_IDtdParserAdapter* readerAdapter;  // 0x10
-    ::pha::game::System_Xml_IDtdParserAdapterWithValidation* readerAdapterWithValidation;  // 0x18
-    ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x20
-    ::pha::game::System_Xml_Schema_SchemaInfo* schemaInfo;  // 0x28
-    ::pha::game::System_Xml_XmlCharType xmlCharType;  // 0x30
-    ::pha::il2cpp::Il2CppString* systemId;  // 0x38
-    ::pha::il2cpp::Il2CppString* publicId;  // 0x40
+#pragma pack(push, 1)
+struct System_Xml_DtdParser : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* readerAdapter;  // 0x10
+    Il2CppObject* readerAdapterWithValidation;  // 0x18
+    Il2CppObject* nameTable;  // 0x20
+    Il2CppObject* schemaInfo;  // 0x28
+    Il2CppObject* xmlCharType;  // 0x30
+    Il2CppString* systemId;  // 0x38
+    Il2CppString* publicId;  // 0x40
     bool normalize;  // 0x48
     bool validate;  // 0x49
     bool supportNamespaces;  // 0x4a
     bool v1Compat;  // 0x4b
     uint8_t _pad_0x4c[0x4];
-    Il2CppArray<char16_t>* chars;  // 0x50
+    char16_t chars;  // 0x50
+    uint8_t _pad_0x52[0x6];
     int32_t charsUsed;  // 0x58
     int32_t curPos;  // 0x5c
-    int32_t scanningFunction;  // 0x60
-    int32_t nextScaningFunction;  // 0x64
-    int32_t savedScanningFunction;  // 0x68
+    ::pha::game::DtdParser_ScanningFunction scanningFunction;  // 0x60
+    ::pha::game::DtdParser_ScanningFunction nextScaningFunction;  // 0x64
+    ::pha::game::DtdParser_ScanningFunction savedScanningFunction;  // 0x68
     bool whitespaceSeen;  // 0x6c
     uint8_t _pad_0x6d[0x3];
     int32_t tokenStartPos;  // 0x70
     int32_t colonPos;  // 0x74
-    ::pha::game::System_Text_StringBuilder* internalSubsetValueSb;  // 0x78
+    Il2CppObject* internalSubsetValueSb;  // 0x78
     int32_t externalEntitiesDepth;  // 0x80
     int32_t currentEntityId;  // 0x84
     bool freeFloatingDtd;  // 0x88
     bool hasFreeFloatingInternalSubset;  // 0x89
     uint8_t _pad_0x8a[0x6];
-    ::pha::game::System_Text_StringBuilder* stringBuilder;  // 0x90
+    Il2CppObject* stringBuilder;  // 0x90
     int32_t condSectionDepth;  // 0x98
-    uint8_t _pad_0x9c[0x4];
-    ::pha::game::System_Xml_LineInfo literalLineInfo;  // 0xa0
-    uint16_t literalQuoteChar;  // 0xa8
-    uint8_t _pad_0xaa[0x6];
-    ::pha::il2cpp::Il2CppString* documentBaseUri;  // 0xb0
-    ::pha::il2cpp::Il2CppString* externalDtdBaseUri;  // 0xb8
-    ::pha::game::System_Collections_Generic_Dictionary_string__DtdParser_UndeclaredNotation_* undeclaredNotations;  // 0xc0
-    Il2CppArray<int32_t>* condSectionEntityIds;  // 0xc8
+    Il2CppObject* literalLineInfo;  // 0x9c
+    char16_t literalQuoteChar;  // 0xa4
+    uint8_t _pad_0xa6[0x2];
+    Il2CppString* documentBaseUri;  // 0xa8
+    Il2CppString* externalDtdBaseUri;  // 0xb0
+    Il2CppObject* undeclaredNotations;  // 0xb8
+    int32_t condSectionEntityIds;  // 0xc0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.DtdParser");
+        return klass;
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Initialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitializeFreeFloatingDtd(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3, Il2CppString* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeFreeFloatingDtd", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    bool get_ParsingInternalSubset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParsingInternalSubset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IgnoreEntityReferences() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreEntityReferences", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_SaveInternalSubsetValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SaveInternalSubsetValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_ParsingTopLevelMarkup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParsingTopLevelMarkup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_SupportNamespaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SupportNamespaces", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_Normalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Normalize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Parse(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ParseInDocumentDtd(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseInDocumentDtd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ParseFreeFloatingDtd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseFreeFloatingDtd", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseInternalSubset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseInternalSubset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseExternalSubset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseExternalSubset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseSubset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseSubset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseAttlistDecl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseAttlistDecl", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseAttlistType(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseAttlistType", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ParseAttlistDefault(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseAttlistDefault", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ParseElementDecl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseElementDecl", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseElementOnlyContent(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseElementOnlyContent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ParseHowMany(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseHowMany", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ParseElementMixedContent(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseElementMixedContent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ParseEntityDecl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseEntityDecl", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseNotationDecl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseNotationDecl", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddUndeclaredNotation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUndeclaredNotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ParseComment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseComment", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParsePI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParsePI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseCondSection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseCondSection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ParseExternalId(::pha::game::DtdParser_Token a0, ::pha::game::DtdParser_Token a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseExternalId", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    ::pha::game::DtdParser_Token GetToken(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetToken", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this, a0);
+    }
+    ::pha::game::DtdParser_Token ScanSubsetContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanSubsetContent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanNameExpected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanNameExpected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanQNameExpected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanQNameExpected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanNmtokenExpected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanNmtokenExpected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanDoctype1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanDoctype1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanDoctype2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanDoctype2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanClosingTag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanClosingTag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanElement1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanElement1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanElement2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanElement2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanElement3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanElement3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanElement4() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanElement4", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanElement5() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanElement5", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanElement6() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanElement6", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanElement7() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanElement7", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanAttlist1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanAttlist1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanAttlist2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanAttlist2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanAttlist3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanAttlist3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanAttlist4() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanAttlist4", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanAttlist5() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanAttlist5", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanAttlist6() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanAttlist6", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanAttlist7() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanAttlist7", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanLiteral(::pha::game::DtdParser_LiteralType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanLiteral", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this, a0);
+    }
+    Il2CppObject* ScanEntityName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanEntityName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::DtdParser_Token ScanNotation1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanNotation1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanSystemId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanSystemId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanEntity1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanEntity1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanEntity2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanEntity2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanEntity3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanEntity3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanPublicId1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanPublicId1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanPublicId2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanPublicId2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanCondSection1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanCondSection1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanCondSection2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanCondSection2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    ::pha::game::DtdParser_Token ScanCondSection3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanCondSection3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DtdParser_Token>(this);
+    }
+    void ScanName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanName", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScanQName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanQName", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ScanQName(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanQName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ReadDataInName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadDataInName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ScanNmtoken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScanNmtoken", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool EatPublicKeyword() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EatPublicKeyword", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool EatSystemKeyword() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EatSystemKeyword", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetNameQualified(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameQualified", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* GetNameString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetNmtokenString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNmtokenString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetValueWithStrippedSpaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueWithStrippedSpaces", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t ReadData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void LoadParsingBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadParsingBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SaveParsingBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveParsingBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SaveParsingBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveParsingBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool HandleEntityReference(bool a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEntityReference", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool HandleEntityReference(Il2CppObject* a0, bool a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEntityReference", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool HandleEntityEnd(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEntityEnd", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* VerifyEntityReference(Il2CppObject* a0, bool a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyEntityReference", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void SendValidationEvent(int32_t a0, Il2CppObject* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendValidationEvent", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SendValidationEvent(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendValidationEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SendValidationEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendValidationEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsAttributeValueType(::pha::game::DtdParser_Token a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAttributeValueType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t get_LineNo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LineNo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_LinePos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LinePos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_BaseUriStr() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseUriStr", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void OnUnexpectedError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUnexpectedError", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Throw(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Throw", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Throw(int32_t a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Throw", {"System.Int32", "System.String", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Throw(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Throw", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void ThrowInvalidChar(int32_t a0, Il2CppString* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ThrowInvalidChar", {"System.Int32", "System.String", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ThrowInvalidChar(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ThrowInvalidChar", {"System.Char", "System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ThrowUnexpectedToken(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowUnexpectedToken", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ThrowUnexpectedToken(int32_t a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowUnexpectedToken", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppString* ParseUnexpectedToken(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseUnexpectedToken", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static Il2CppString* StripSpaces(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StripSpaces", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    uint8_t _tail_0xc4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_DtdParser) == 0xd0, "sizeof(System_Xml_DtdParser)");
+static_assert(offsetof(System_Xml_DtdParser, readerAdapter) == 0x10, "System_Xml_DtdParser.readerAdapter");
+static_assert(offsetof(System_Xml_DtdParser, readerAdapterWithValidation) == 0x18, "System_Xml_DtdParser.readerAdapterWithValidation");
+static_assert(offsetof(System_Xml_DtdParser, nameTable) == 0x20, "System_Xml_DtdParser.nameTable");
+static_assert(offsetof(System_Xml_DtdParser, schemaInfo) == 0x28, "System_Xml_DtdParser.schemaInfo");
+static_assert(offsetof(System_Xml_DtdParser, xmlCharType) == 0x30, "System_Xml_DtdParser.xmlCharType");
+static_assert(offsetof(System_Xml_DtdParser, systemId) == 0x38, "System_Xml_DtdParser.systemId");
+static_assert(offsetof(System_Xml_DtdParser, publicId) == 0x40, "System_Xml_DtdParser.publicId");
+static_assert(offsetof(System_Xml_DtdParser, normalize) == 0x48, "System_Xml_DtdParser.normalize");
+static_assert(offsetof(System_Xml_DtdParser, validate) == 0x49, "System_Xml_DtdParser.validate");
+static_assert(offsetof(System_Xml_DtdParser, supportNamespaces) == 0x4a, "System_Xml_DtdParser.supportNamespaces");
+static_assert(offsetof(System_Xml_DtdParser, v1Compat) == 0x4b, "System_Xml_DtdParser.v1Compat");
+static_assert(offsetof(System_Xml_DtdParser, chars) == 0x50, "System_Xml_DtdParser.chars");
+static_assert(offsetof(System_Xml_DtdParser, charsUsed) == 0x58, "System_Xml_DtdParser.charsUsed");
+static_assert(offsetof(System_Xml_DtdParser, curPos) == 0x5c, "System_Xml_DtdParser.curPos");
+static_assert(offsetof(System_Xml_DtdParser, scanningFunction) == 0x60, "System_Xml_DtdParser.scanningFunction");
+static_assert(offsetof(System_Xml_DtdParser, nextScaningFunction) == 0x64, "System_Xml_DtdParser.nextScaningFunction");
+static_assert(offsetof(System_Xml_DtdParser, savedScanningFunction) == 0x68, "System_Xml_DtdParser.savedScanningFunction");
+static_assert(offsetof(System_Xml_DtdParser, whitespaceSeen) == 0x6c, "System_Xml_DtdParser.whitespaceSeen");
+static_assert(offsetof(System_Xml_DtdParser, tokenStartPos) == 0x70, "System_Xml_DtdParser.tokenStartPos");
+static_assert(offsetof(System_Xml_DtdParser, colonPos) == 0x74, "System_Xml_DtdParser.colonPos");
+static_assert(offsetof(System_Xml_DtdParser, internalSubsetValueSb) == 0x78, "System_Xml_DtdParser.internalSubsetValueSb");
+static_assert(offsetof(System_Xml_DtdParser, externalEntitiesDepth) == 0x80, "System_Xml_DtdParser.externalEntitiesDepth");
+static_assert(offsetof(System_Xml_DtdParser, currentEntityId) == 0x84, "System_Xml_DtdParser.currentEntityId");
+static_assert(offsetof(System_Xml_DtdParser, freeFloatingDtd) == 0x88, "System_Xml_DtdParser.freeFloatingDtd");
+static_assert(offsetof(System_Xml_DtdParser, hasFreeFloatingInternalSubset) == 0x89, "System_Xml_DtdParser.hasFreeFloatingInternalSubset");
+static_assert(offsetof(System_Xml_DtdParser, stringBuilder) == 0x90, "System_Xml_DtdParser.stringBuilder");
+static_assert(offsetof(System_Xml_DtdParser, condSectionDepth) == 0x98, "System_Xml_DtdParser.condSectionDepth");
+static_assert(offsetof(System_Xml_DtdParser, literalLineInfo) == 0x9c, "System_Xml_DtdParser.literalLineInfo");
+static_assert(offsetof(System_Xml_DtdParser, literalQuoteChar) == 0xa4, "System_Xml_DtdParser.literalQuoteChar");
+static_assert(offsetof(System_Xml_DtdParser, documentBaseUri) == 0xa8, "System_Xml_DtdParser.documentBaseUri");
+static_assert(offsetof(System_Xml_DtdParser, externalDtdBaseUri) == 0xb0, "System_Xml_DtdParser.externalDtdBaseUri");
+static_assert(offsetof(System_Xml_DtdParser, undeclaredNotations) == 0xb8, "System_Xml_DtdParser.undeclaredNotations");
+static_assert(offsetof(System_Xml_DtdParser, condSectionEntityIds) == 0xc0, "System_Xml_DtdParser.condSectionEntityIds");
 
 }  // namespace pha::game

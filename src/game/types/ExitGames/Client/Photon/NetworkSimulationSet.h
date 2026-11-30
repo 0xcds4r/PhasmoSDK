@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_PeerBase;
-struct System_Threading_ManualResetEvent;
-struct System_Threading_Thread;
-
-struct alignas(8) ExitGames_Client_Photon_NetworkSimulationSet : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_NetworkSimulationSet : ::pha::il2cpp::Il2CppObject {
     bool isSimulationEnabled;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t outgoingLag;  // 0x14
@@ -41,13 +39,158 @@ struct alignas(8) ExitGames_Client_Photon_NetworkSimulationSet : ::pha::il2cpp::
     int32_t incomingJitter;  // 0x24
     int32_t incomingLossPercentage;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::ExitGames_Client_Photon_PeerBase* peerBase;  // 0x30
-    ::pha::game::System_Threading_Thread* netSimThread;  // 0x38
-    ::pha::game::System_Threading_ManualResetEvent* NetSimManualResetEvent;  // 0x40
-    int32_t _LostPackagesOut_k__BackingField;  // 0x48
-    int32_t _LostPackagesIn_k__BackingField;  // 0x4c
+    Il2CppObject* peerBase;  // 0x30
+    Il2CppObject* netSimThread;  // 0x38
+    Il2CppObject* NetSimManualResetEvent;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.NetworkSimulationSet");
+        return klass;
+    }
+    bool get_IsSimulationEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSimulationEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsSimulationEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsSimulationEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_OutgoingLag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OutgoingLag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_OutgoingLag(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OutgoingLag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_OutgoingJitter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OutgoingJitter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_OutgoingJitter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OutgoingJitter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_OutgoingLossPercentage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OutgoingLossPercentage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_OutgoingLossPercentage(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OutgoingLossPercentage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_IncomingLag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IncomingLag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_IncomingLag(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IncomingLag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_IncomingJitter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IncomingJitter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_IncomingJitter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IncomingJitter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_IncomingLossPercentage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IncomingLossPercentage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_IncomingLossPercentage(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IncomingLossPercentage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LostPackagesOut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LostPackagesOut", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LostPackagesOut(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LostPackagesOut", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_LostPackagesIn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LostPackagesIn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_LostPackagesIn(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LostPackagesIn", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_NetworkSimulationSet) == 0x50, "sizeof(ExitGames_Client_Photon_NetworkSimulationSet)");
+static_assert(offsetof(ExitGames_Client_Photon_NetworkSimulationSet, isSimulationEnabled) == 0x10, "ExitGames_Client_Photon_NetworkSimulationSet.isSimulationEnabled");
+static_assert(offsetof(ExitGames_Client_Photon_NetworkSimulationSet, outgoingLag) == 0x14, "ExitGames_Client_Photon_NetworkSimulationSet.outgoingLag");
+static_assert(offsetof(ExitGames_Client_Photon_NetworkSimulationSet, outgoingJitter) == 0x18, "ExitGames_Client_Photon_NetworkSimulationSet.outgoingJitter");
+static_assert(offsetof(ExitGames_Client_Photon_NetworkSimulationSet, outgoingLossPercentage) == 0x1c, "ExitGames_Client_Photon_NetworkSimulationSet.outgoingLossPercentage");
+static_assert(offsetof(ExitGames_Client_Photon_NetworkSimulationSet, incomingLag) == 0x20, "ExitGames_Client_Photon_NetworkSimulationSet.incomingLag");
+static_assert(offsetof(ExitGames_Client_Photon_NetworkSimulationSet, incomingJitter) == 0x24, "ExitGames_Client_Photon_NetworkSimulationSet.incomingJitter");
+static_assert(offsetof(ExitGames_Client_Photon_NetworkSimulationSet, incomingLossPercentage) == 0x28, "ExitGames_Client_Photon_NetworkSimulationSet.incomingLossPercentage");
+static_assert(offsetof(ExitGames_Client_Photon_NetworkSimulationSet, peerBase) == 0x30, "ExitGames_Client_Photon_NetworkSimulationSet.peerBase");
+static_assert(offsetof(ExitGames_Client_Photon_NetworkSimulationSet, netSimThread) == 0x38, "ExitGames_Client_Photon_NetworkSimulationSet.netSimThread");
+static_assert(offsetof(ExitGames_Client_Photon_NetworkSimulationSet, NetSimManualResetEvent) == 0x40, "ExitGames_Client_Photon_NetworkSimulationSet.NetSimManualResetEvent");
 
 }  // namespace pha::game

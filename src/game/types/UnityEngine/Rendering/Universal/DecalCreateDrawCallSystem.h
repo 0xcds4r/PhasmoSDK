@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_ProfilingSampler;
-struct UnityEngine_Rendering_Universal_DecalEntityManager;
-
-struct alignas(8) UnityEngine_Rendering_Universal_DecalCreateDrawCallSystem : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_Universal_DecalEntityManager* m_EntityManager;  // 0x10
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_Sampler;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalCreateDrawCallSystem : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_EntityManager;  // 0x10
+    Il2CppObject* m_Sampler;  // 0x18
     float m_MaxDrawDistance;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalCreateDrawCallSystem");
+        return klass;
+    }
+    float get_maxDrawDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxDrawDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxDrawDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxDrawDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Execute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalCreateDrawCallSystem) == 0x28, "sizeof(UnityEngine_Rendering_Universal_DecalCreateDrawCallSystem)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCreateDrawCallSystem, m_EntityManager) == 0x10, "UnityEngine_Rendering_Universal_DecalCreateDrawCallSystem.m_EntityManager");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCreateDrawCallSystem, m_Sampler) == 0x18, "UnityEngine_Rendering_Universal_DecalCreateDrawCallSystem.m_Sampler");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalCreateDrawCallSystem, m_MaxDrawDistance) == 0x20, "UnityEngine_Rendering_Universal_DecalCreateDrawCallSystem.m_MaxDrawDistance");
 
 }  // namespace pha::game

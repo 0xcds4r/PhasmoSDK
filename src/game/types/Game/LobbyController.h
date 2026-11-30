@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,30 +30,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_Player;
-struct Photon_Realtime_RoomOptions;
+struct Player;
 struct ServerManager;
-struct System_Collections_Generic_Dictionary_string__RoomInfoWithDetails_;
 
+#pragma pack(push, 1)
 struct LobbyController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     ::pha::game::ServerManager* serverManager;  // 0x28
-    ::pha::game::System_Collections_Generic_Dictionary_string__RoomInfoWithDetails_* cachedRoomList;  // 0x30
-    ::pha::game::Photon_Realtime_RoomOptions* roomOptions;  // 0x38
-    ::pha::unity::Vector3 vrPlayerPosition;  // 0x40
-    ::pha::unity::Quaternion vrPlayerRotation;  // 0x4c
-    ::pha::unity::Vector3 pcPlayerPosition;  // 0x5c
-    ::pha::unity::Quaternion pcPlayerRotation;  // 0x68
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* roomOptions;  // 0x38
+    Il2CppObject* vrPlayerPosition;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* vrPlayerRotation;  // 0x4c
+    uint8_t _pad_0x54[0x8];
+    Il2CppObject* pcPlayerPosition;  // 0x5c
+    uint8_t _pad_0x64[0x4];
+    Il2CppObject* pcPlayerRotation;  // 0x68
+    uint8_t _pad_0x70[0x8];
     bool joinOrCreateRoomInProcess;  // 0x78
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LobbyController");
         return klass;
-    }
-    void SetRoomOptions(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetRoomOptions", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void CheckIfSingleplayer() {
         static const il2cpp::Method method = StaticClass().GetMethod("CheckIfSingleplayer", 0);
@@ -68,19 +65,33 @@ struct LobbyController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this, a0);
     }
-    void JoinServer(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("JoinServer", 1);
+    void OnJoinRoomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetRoomOptions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRoomOptions", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void OnPlayerEnteredRoomEvent(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoomEvent", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisconnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void OnDestroy() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
@@ -89,33 +100,26 @@ struct LobbyController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
-    bool ServerChange() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ServerChange", 0);
+    static void add_OnBeforeJoinOrCreateRoom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnBeforeJoinOrCreateRoom", 1);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<bool>(this);
+        method.InvokeStatic<void>(a0);
     }
-    void SaveVRPlayerPositions() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SaveVRPlayerPositions", 0);
+    static void remove_OnBeforeJoinOrCreateRoom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnBeforeJoinOrCreateRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void OnLeftRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
-    }
-    void SavePCPlayerPositions() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SavePCPlayerPositions", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* OnJoinedRoomDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoomDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
     }
     void OnLobbyStatisticsUpdate(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnLobbyStatisticsUpdate", 1);
@@ -131,12 +135,19 @@ struct LobbyController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppString* CleanRoomName(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CleanRoomName", 1);
+    void SaveVRPlayerPositions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveVRPlayerPositions", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppString*>(this, a0);
+        method.Invoke<void>(this);
+    }
+    void SavePCPlayerPositions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SavePCPlayerPositions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void OnCreateRoomFailed(int16_t a0, Il2CppString* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCreateRoomFailed", 2);
@@ -145,6 +156,13 @@ struct LobbyController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this, a0, a1);
     }
+    void JoinServer(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("JoinServer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void SetUpRoom() {
         static const il2cpp::Method method = StaticClass().GetMethod("SetUpRoom", 0);
         if (!method) {
@@ -152,43 +170,15 @@ struct LobbyController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
-    void OnJoinRoomFailed(int16_t a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomFailed", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnPlayerEnteredRoomEvent(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoomEvent", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnPlayerLeftRoomEvent(::pha::game::Photon_Realtime_Player* a0) {
+    void OnPlayerLeftRoomEvent(::pha::game::Player* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerLeftRoomEvent", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnMasterClientSwitched(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnMasterClientSwitched", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnDisconnected(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnLeftRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -196,15 +186,15 @@ struct LobbyController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     }
     uint8_t _tail_0x79[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LobbyController, serverManager) == 0x28, "LobbyController.serverManager");
-static_assert(offsetof(LobbyController, cachedRoomList) == 0x30, "LobbyController.cachedRoomList");
+static_assert(offsetof(LobbyController, field_30) == 0x30, "LobbyController.field_30");
 static_assert(offsetof(LobbyController, roomOptions) == 0x38, "LobbyController.roomOptions");
 static_assert(offsetof(LobbyController, vrPlayerPosition) == 0x40, "LobbyController.vrPlayerPosition");
 static_assert(offsetof(LobbyController, vrPlayerRotation) == 0x4c, "LobbyController.vrPlayerRotation");
 static_assert(offsetof(LobbyController, pcPlayerPosition) == 0x5c, "LobbyController.pcPlayerPosition");
 static_assert(offsetof(LobbyController, pcPlayerRotation) == 0x68, "LobbyController.pcPlayerRotation");
 static_assert(offsetof(LobbyController, joinOrCreateRoomInProcess) == 0x78, "LobbyController.joinOrCreateRoomInProcess");
-static_assert(sizeof(LobbyController) == 0x80, "sizeof(LobbyController)");
 
 }  // namespace pha::game

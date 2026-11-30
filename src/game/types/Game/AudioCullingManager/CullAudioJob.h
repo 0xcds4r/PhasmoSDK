@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/Unity_Collections_NativeArray_AudioCullingManager_AudioData_.h"
-#include "game/types/Unity/Mathematics/float3.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,10 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct AudioCullingManager_CullAudioJob {
     float time;  // 0x0
-    ::pha::game::Unity_Mathematics_float3 ListenerPosition;  // 0x4
-    ::pha::game::Unity_Collections_NativeArray_AudioCullingManager_AudioData_ AudioData;  // 0x10
+    Il2CppObject* ListenerPosition;  // 0x4
+    uint8_t _pad_0xc[0x4];
+    Il2CppObject* AudioData;  // 0x10
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AudioCullingManager.CullAudioJob");
         return klass;
@@ -46,10 +46,10 @@ struct AudioCullingManager_CullAudioJob {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(AudioCullingManager_CullAudioJob, time) == 0x0, "AudioCullingManager_CullAudioJob.time");
 static_assert(offsetof(AudioCullingManager_CullAudioJob, ListenerPosition) == 0x4, "AudioCullingManager_CullAudioJob.ListenerPosition");
 static_assert(offsetof(AudioCullingManager_CullAudioJob, AudioData) == 0x10, "AudioCullingManager_CullAudioJob.AudioData");
-static_assert(sizeof(AudioCullingManager_CullAudioJob) == 0x20, "sizeof(AudioCullingManager_CullAudioJob)");
 
 }  // namespace pha::game

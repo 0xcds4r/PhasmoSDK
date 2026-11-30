@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UIR_TextCoreSettings : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Color faceColor;  // 0x10
-    ::pha::unity::Color outlineColor;  // 0x20
-    float outlineWidth;  // 0x30
-    ::pha::unity::Color underlayColor;  // 0x34
-    ::pha::unity::Vector2 underlayOffset;  // 0x44
-    float underlaySoftness;  // 0x4c
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_TextCoreSettings {
+    Il2CppObject* faceColor;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* outlineColor;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    float outlineWidth;  // 0x20
+    Il2CppObject* underlayColor;  // 0x24
+    uint8_t _pad_0x2c[0x8];
+    Il2CppObject* underlayOffset;  // 0x34
+    float underlaySoftness;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.TextCoreSettings");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_TextCoreSettings) == 0x50, "sizeof(UnityEngine_UIElements_UIR_TextCoreSettings)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextCoreSettings, faceColor) == 0x0, "UnityEngine_UIElements_UIR_TextCoreSettings.faceColor");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextCoreSettings, outlineColor) == 0x10, "UnityEngine_UIElements_UIR_TextCoreSettings.outlineColor");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextCoreSettings, outlineWidth) == 0x20, "UnityEngine_UIElements_UIR_TextCoreSettings.outlineWidth");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextCoreSettings, underlayColor) == 0x24, "UnityEngine_UIElements_UIR_TextCoreSettings.underlayColor");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextCoreSettings, underlayOffset) == 0x34, "UnityEngine_UIElements_UIR_TextCoreSettings.underlayOffset");
+static_assert(offsetof(UnityEngine_UIElements_UIR_TextCoreSettings, underlaySoftness) == 0x3c, "UnityEngine_UIElements_UIR_TextCoreSettings.underlaySoftness");
 
 }  // namespace pha::game

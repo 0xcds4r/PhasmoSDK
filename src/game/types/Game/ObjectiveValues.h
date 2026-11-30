@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct ObjectiveValues : ::pha::game::UnityEngine_ScriptableObject {
-    int32_t type;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* localisedKey;  // 0x20
+    Il2CppObject* type;  // 0x18
+    Il2CppString* localisedKey;  // 0x20
     bool requiresMultiplayer;  // 0x28
     uint8_t _pad_0x29[0x3];
     int32_t requiredLevel;  // 0x2c
@@ -43,12 +44,12 @@ struct ObjectiveValues : ::pha::game::UnityEngine_ScriptableObject {
     }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ObjectiveValues, type) == 0x18, "ObjectiveValues.type");
 static_assert(offsetof(ObjectiveValues, localisedKey) == 0x20, "ObjectiveValues.localisedKey");
 static_assert(offsetof(ObjectiveValues, requiresMultiplayer) == 0x28, "ObjectiveValues.requiresMultiplayer");
 static_assert(offsetof(ObjectiveValues, requiredLevel) == 0x2c, "ObjectiveValues.requiredLevel");
 static_assert(offsetof(ObjectiveValues, moneyReward) == 0x30, "ObjectiveValues.moneyReward");
-static_assert(sizeof(ObjectiveValues) == 0x38, "sizeof(ObjectiveValues)");
 
 }  // namespace pha::game

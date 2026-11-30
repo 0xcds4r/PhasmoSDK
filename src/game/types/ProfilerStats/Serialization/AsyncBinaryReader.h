@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,235 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
-struct System_Text_Decoder;
+struct Stream;
 
-struct alignas(8) ProfilerStats_Serialization_AsyncBinaryReader : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_Stream* _stream;  // 0x10
-    Il2CppArray<uint8_t>* _buffer;  // 0x18
-    ::pha::game::System_Text_Decoder* _decoder;  // 0x20
-    Il2CppArray<uint8_t>* _charBytes;  // 0x28
-    Il2CppArray<char16_t>* _singleChar;  // 0x30
-    Il2CppArray<char16_t>* _charBuffer;  // 0x38
+#pragma pack(push, 1)
+struct ProfilerStats_Serialization_AsyncBinaryReader : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::Stream* _stream;  // 0x10
+    uint8_t _buffer;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    Il2CppObject* _decoder;  // 0x20
+    uint8_t _charBytes;  // 0x28
+    uint8_t _pad_0x29[0x7];
+    char16_t _singleChar;  // 0x30
+    uint8_t _pad_0x32[0x6];
+    char16_t _charBuffer;  // 0x38
+    uint8_t _pad_0x3a[0x6];
     int32_t _maxCharsSize;  // 0x40
     bool _2BytesPerChar;  // 0x44
     bool _leaveOpen;  // 0x45
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.Serialization.AsyncBinaryReader");
+        return klass;
+    }
+    ::pha::game::Stream* get_BaseStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* PeekCharAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PeekCharAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadBooleanAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBooleanAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadByteAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadByteAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadSByteAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSByteAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadCharAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCharAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadInt16Async(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInt16Async", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadUInt16Async(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUInt16Async", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadInt32Async(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInt32Async", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadUInt32Async(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUInt32Async", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadInt64Async(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInt64Async", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadUInt64Async(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUInt64Async", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadSingleAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSingleAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadDoubleAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadDoubleAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadDecimalAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadDecimalAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadStringAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadStringAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* InternalReadCharsAsync(char16_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalReadCharsAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* InternalReadOneCharAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalReadOneCharAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadCharsAsync(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCharsAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ReadBytesAsync(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBytesAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* FillBufferAsync(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillBufferAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Read7BitEncodedIntAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read7BitEncodedIntAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* CreateDecoderNLS_HasState_Delegate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDecoderNLS_HasState_Delegate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool CheckDecoderNLS_And_HasState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDecoderNLS_And_HasState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
     uint8_t _tail_0x46[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_Serialization_AsyncBinaryReader) == 0x48, "sizeof(ProfilerStats_Serialization_AsyncBinaryReader)");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryReader, _stream) == 0x10, "ProfilerStats_Serialization_AsyncBinaryReader._stream");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryReader, _buffer) == 0x18, "ProfilerStats_Serialization_AsyncBinaryReader._buffer");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryReader, _decoder) == 0x20, "ProfilerStats_Serialization_AsyncBinaryReader._decoder");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryReader, _charBytes) == 0x28, "ProfilerStats_Serialization_AsyncBinaryReader._charBytes");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryReader, _singleChar) == 0x30, "ProfilerStats_Serialization_AsyncBinaryReader._singleChar");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryReader, _charBuffer) == 0x38, "ProfilerStats_Serialization_AsyncBinaryReader._charBuffer");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryReader, _maxCharsSize) == 0x40, "ProfilerStats_Serialization_AsyncBinaryReader._maxCharsSize");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryReader, _2BytesPerChar) == 0x44, "ProfilerStats_Serialization_AsyncBinaryReader._2BytesPerChar");
+static_assert(offsetof(ProfilerStats_Serialization_AsyncBinaryReader, _leaveOpen) == 0x45, "ProfilerStats_Serialization_AsyncBinaryReader._leaveOpen");
 
 }  // namespace pha::game

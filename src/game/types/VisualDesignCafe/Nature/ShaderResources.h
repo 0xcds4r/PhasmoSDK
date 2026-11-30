@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture2D;
-
-struct alignas(8) VisualDesignCafe_Nature_ShaderResources : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Texture2D* _perlinNoise;  // 0x10
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_ShaderResources : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _perlinNoise;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.ShaderResources");
+        return klass;
+    }
+    Il2CppObject* get_PerlinNoise() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PerlinNoise", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetFloatingOrigin(double a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFloatingOrigin", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Destroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Destroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GeneratePerlinNoiseTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GeneratePerlinNoiseTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_ShaderResources) == 0x18, "sizeof(VisualDesignCafe_Nature_ShaderResources)");
+static_assert(offsetof(VisualDesignCafe_Nature_ShaderResources, _perlinNoise) == 0x10, "VisualDesignCafe_Nature_ShaderResources._perlinNoise");
 
 }  // namespace pha::game

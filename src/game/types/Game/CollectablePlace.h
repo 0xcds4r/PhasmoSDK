@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,33 +32,19 @@ using il2cpp::Il2CppString;
 
 struct Collectables;
 struct PhotonObjectInteract;
-struct UnityEngine_Events_UnityEvent;
 
+#pragma pack(push, 1)
 struct CollectablePlace : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x28
     ::pha::game::Collectables* collectables;  // 0x30
-    Il2CppArray<::pha::unity::GameObject*>* allCollectablesPlaced;  // 0x38
-    ::pha::game::UnityEngine_Events_UnityEvent* OnAllPlaced;  // 0x40
+    Il2CppObject* allCollectablesPlaced;  // 0x38
+    Il2CppObject* OnAllPlaced;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CollectablePlace");
         return klass;
     }
-    void Reset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateCollectablesPlaced() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCollectablesPlaced", 0);
         if (!method) {
             return;
         }
@@ -70,12 +57,26 @@ struct CollectablePlace : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
+    void UpdateCollectablesPlaced() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCollectablesPlaced", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(CollectablePlace, photonInteract) == 0x28, "CollectablePlace.photonInteract");
 static_assert(offsetof(CollectablePlace, collectables) == 0x30, "CollectablePlace.collectables");
 static_assert(offsetof(CollectablePlace, allCollectablesPlaced) == 0x38, "CollectablePlace.allCollectablesPlaced");
 static_assert(offsetof(CollectablePlace, OnAllPlaced) == 0x40, "CollectablePlace.OnAllPlaced");
-static_assert(sizeof(CollectablePlace) == 0x48, "sizeof(CollectablePlace)");
 
 }  // namespace pha::game

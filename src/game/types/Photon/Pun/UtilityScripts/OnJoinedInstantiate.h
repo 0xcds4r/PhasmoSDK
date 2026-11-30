@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,138 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_GameObject_;
-struct System_Collections_Generic_List_Transform_;
-struct System_Collections_Generic_Stack_GameObject_;
-
-struct alignas(8) Photon_Pun_UtilityScripts_OnJoinedInstantiate : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* SpawnPosition;  // 0x20
-    int32_t Sequence;  // 0x28
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_OnJoinedInstantiate : ::pha::unity::MonoBehaviour {
+    Il2CppObject* SpawnPosition;  // 0x20
+    ::pha::game::OnJoinedInstantiate_SpawnSequence Sequence;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Collections_Generic_List_Transform_* SpawnPoints;  // 0x30
+    Il2CppObject* SpawnPoints;  // 0x30
     bool UseRandomOffset;  // 0x38
     uint8_t _pad_0x39[0x3];
     float RandomOffset;  // 0x3c
     bool ClampY;  // 0x40
     uint8_t _pad_0x41[0x7];
-    ::pha::game::System_Collections_Generic_List_GameObject_* PrefabsToInstantiate;  // 0x48
+    Il2CppObject* PrefabsToInstantiate;  // 0x48
     bool AutoSpawnObjects;  // 0x50
     uint8_t _pad_0x51[0x7];
-    ::pha::game::System_Collections_Generic_Stack_GameObject_* SpawnedObjects;  // 0x58
+    Il2CppObject* SpawnedObjects;  // 0x58
     int32_t spawnedAsActorId;  // 0x60
     int32_t lastUsedSpawnPointIndex;  // 0x64
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.OnJoinedInstantiate");
+        return klass;
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnJoinedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SpawnObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpawnObjects", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DespawnObjects(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DespawnObjects", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFriendListUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFriendListUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCreatedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCreatedRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCreateRoomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCreateRoomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnJoinRoomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnJoinRandomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRandomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnLeftRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GetSpawnPoint(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpawnPoint", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetSpawnPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpawnPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetRandomOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRandomOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_OnJoinedInstantiate) == 0x68, "sizeof(Photon_Pun_UtilityScripts_OnJoinedInstantiate)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnJoinedInstantiate, SpawnPosition) == 0x20, "Photon_Pun_UtilityScripts_OnJoinedInstantiate.SpawnPosition");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnJoinedInstantiate, Sequence) == 0x28, "Photon_Pun_UtilityScripts_OnJoinedInstantiate.Sequence");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnJoinedInstantiate, SpawnPoints) == 0x30, "Photon_Pun_UtilityScripts_OnJoinedInstantiate.SpawnPoints");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnJoinedInstantiate, UseRandomOffset) == 0x38, "Photon_Pun_UtilityScripts_OnJoinedInstantiate.UseRandomOffset");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnJoinedInstantiate, RandomOffset) == 0x3c, "Photon_Pun_UtilityScripts_OnJoinedInstantiate.RandomOffset");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnJoinedInstantiate, ClampY) == 0x40, "Photon_Pun_UtilityScripts_OnJoinedInstantiate.ClampY");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnJoinedInstantiate, PrefabsToInstantiate) == 0x48, "Photon_Pun_UtilityScripts_OnJoinedInstantiate.PrefabsToInstantiate");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnJoinedInstantiate, AutoSpawnObjects) == 0x50, "Photon_Pun_UtilityScripts_OnJoinedInstantiate.AutoSpawnObjects");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnJoinedInstantiate, SpawnedObjects) == 0x58, "Photon_Pun_UtilityScripts_OnJoinedInstantiate.SpawnedObjects");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnJoinedInstantiate, spawnedAsActorId) == 0x60, "Photon_Pun_UtilityScripts_OnJoinedInstantiate.spawnedAsActorId");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnJoinedInstantiate, lastUsedSpawnPointIndex) == 0x64, "Photon_Pun_UtilityScripts_OnJoinedInstantiate.lastUsedSpawnPointIndex");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,201 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Microsoft_Win32_SafeHandles_SafeRegistryHandle;
-
-struct alignas(8) Microsoft_Win32_RegistryKey : ::pha::game::System_MarshalByRefObject {
-    ::pha::game::Microsoft_Win32_SafeHandles_SafeRegistryHandle* _hkey;  // 0x18
-    ::pha::il2cpp::Il2CppString* _keyName;  // 0x20
+#pragma pack(push, 1)
+struct Microsoft_Win32_RegistryKey : ::pha::game::System_MarshalByRefObject {
+    Il2CppObject* _hkey;  // 0x18
+    Il2CppString* _keyName;  // 0x20
     bool _remoteKey;  // 0x28
     uint8_t _pad_0x29[0x3];
-    int32_t _state;  // 0x2c
-    int32_t _checkMode;  // 0x30
-    int32_t _regView;  // 0x34
+    ::pha::game::RegistryKey_StateFlags _state;  // 0x2c
+    Il2CppObject* _checkMode;  // 0x30
+    Il2CppObject* _regView() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Microsoft.Win32.RegistryKey");
+        return klass;
+    }
+    void ClosePerfDataKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClosePerfDataKey", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* OpenBaseKeyCore(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenBaseKeyCore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* InternalOpenSubKeyCore(Il2CppString* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalOpenSubKeyCore", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    int32_t InternalSubKeyCountCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSubKeyCountCore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* InternalGetSubKeyNamesCore(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetSubKeyNamesCore", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* InternalGetValueCore(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetValueCore", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void Win32Error(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Win32Error", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static int32_t GetRegistryKeyAccess(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRegistryKeyAccess", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* OpenBaseKey(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenBaseKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* OpenSubKey(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenSubKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t InternalSubKeyCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalSubKeyCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* GetSubKeyNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSubKeyNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* InternalGetSubKeyNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetSubKeyNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetValue(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* InternalGetValue(Il2CppString* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetValue", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppString* FixupName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixupName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void FixupPath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixupPath", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void EnsureNotDisposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureNotDisposed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetSubKeyPermissionCheck(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSubKeyPermissionCheck", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void ValidateKeyName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateKeyName", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ValidateKeyView(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateKeyView", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool IsSystemKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSystemKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsPerfDataKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPerfDataKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Microsoft_Win32_RegistryKey) == 0x38, "sizeof(Microsoft_Win32_RegistryKey)");
+static_assert(offsetof(Microsoft_Win32_RegistryKey, _hkey) == 0x18, "Microsoft_Win32_RegistryKey._hkey");
+static_assert(offsetof(Microsoft_Win32_RegistryKey, _keyName) == 0x20, "Microsoft_Win32_RegistryKey._keyName");
+static_assert(offsetof(Microsoft_Win32_RegistryKey, _remoteKey) == 0x28, "Microsoft_Win32_RegistryKey._remoteKey");
+static_assert(offsetof(Microsoft_Win32_RegistryKey, _state) == 0x2c, "Microsoft_Win32_RegistryKey._state");
+static_assert(offsetof(Microsoft_Win32_RegistryKey, _checkMode) == 0x30, "Microsoft_Win32_RegistryKey._checkMode");
 
 }  // namespace pha::game

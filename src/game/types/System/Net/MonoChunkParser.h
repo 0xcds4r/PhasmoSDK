@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,126 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Net_WebHeaderCollection;
-struct System_Text_StringBuilder;
-
-struct alignas(8) System_Net_MonoChunkParser : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_WebHeaderCollection* headers;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_MonoChunkParser : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* headers;  // 0x10
     int32_t chunkSize;  // 0x18
     int32_t chunkRead;  // 0x1c
     int32_t totalWritten;  // 0x20
-    int32_t state;  // 0x24
-    ::pha::game::System_Text_StringBuilder* saved;  // 0x28
+    ::pha::game::MonoChunkParser_State state;  // 0x24
+    Il2CppObject* saved;  // 0x28
     bool sawCR;  // 0x30
     bool gotit;  // 0x31
     uint8_t _pad_0x32[0x2];
     int32_t trailerState;  // 0x34
-    ::pha::game::System_Collections_ArrayList* chunks;  // 0x38
+    Il2CppObject* chunks;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.MonoChunkParser");
+        return klass;
+    }
+    int32_t Read(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t ReadFromChunks(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadFromChunks", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    void Write(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void InternalWrite(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalWrite", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool get_WantMore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WantMore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_DataAvailable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataAvailable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_ChunkLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChunkLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    ::pha::game::MonoChunkParser_State ReadBody(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBody", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoChunkParser_State>(this, a0, a1, a2);
+    }
+    ::pha::game::MonoChunkParser_State GetChunkSize(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChunkSize", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoChunkParser_State>(this, a0, a1, a2);
+    }
+    static Il2CppString* RemoveChunkExtension(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveChunkExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    ::pha::game::MonoChunkParser_State ReadCRLF(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCRLF", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoChunkParser_State>(this, a0, a1, a2);
+    }
+    ::pha::game::MonoChunkParser_State ReadTrailer(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTrailer", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoChunkParser_State>(this, a0, a1, a2);
+    }
+    static void ThrowProtocolViolation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowProtocolViolation", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_MonoChunkParser) == 0x40, "sizeof(System_Net_MonoChunkParser)");
+static_assert(offsetof(System_Net_MonoChunkParser, headers) == 0x10, "System_Net_MonoChunkParser.headers");
+static_assert(offsetof(System_Net_MonoChunkParser, chunkSize) == 0x18, "System_Net_MonoChunkParser.chunkSize");
+static_assert(offsetof(System_Net_MonoChunkParser, chunkRead) == 0x1c, "System_Net_MonoChunkParser.chunkRead");
+static_assert(offsetof(System_Net_MonoChunkParser, totalWritten) == 0x20, "System_Net_MonoChunkParser.totalWritten");
+static_assert(offsetof(System_Net_MonoChunkParser, state) == 0x24, "System_Net_MonoChunkParser.state");
+static_assert(offsetof(System_Net_MonoChunkParser, saved) == 0x28, "System_Net_MonoChunkParser.saved");
+static_assert(offsetof(System_Net_MonoChunkParser, sawCR) == 0x30, "System_Net_MonoChunkParser.sawCR");
+static_assert(offsetof(System_Net_MonoChunkParser, gotit) == 0x31, "System_Net_MonoChunkParser.gotit");
+static_assert(offsetof(System_Net_MonoChunkParser, trailerState) == 0x34, "System_Net_MonoChunkParser.trailerState");
+static_assert(offsetof(System_Net_MonoChunkParser, chunks) == 0x38, "System_Net_MonoChunkParser.chunks");
 
 }  // namespace pha::game

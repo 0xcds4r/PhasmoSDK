@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Threading/Tasks/ValueTask.h"
+#include "game/types/ConfiguredValueTaskAwaitable/ConfiguredValueTaskAwaiter.h"
 
 namespace pha::game {
 
@@ -29,10 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_CompilerServices_ConfiguredValueTaskAwaitable : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_Tasks_ValueTask _value;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_ConfiguredValueTaskAwaitable {
+    Il2CppObject* _value;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.ConfiguredValueTaskAwaitable");
+        return klass;
+    }
+    ::pha::game::ConfiguredValueTaskAwaitable_ConfiguredValueTaskAwaiter GetAwaiter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAwaiter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ConfiguredValueTaskAwaitable_ConfiguredValueTaskAwaiter>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_ConfiguredValueTaskAwaitable) == 0x20, "sizeof(System_Runtime_CompilerServices_ConfiguredValueTaskAwaitable)");
+static_assert(offsetof(System_Runtime_CompilerServices_ConfiguredValueTaskAwaitable, _value) == 0x0, "System_Runtime_CompilerServices_ConfiguredValueTaskAwaitable._value");
 
 }  // namespace pha::game

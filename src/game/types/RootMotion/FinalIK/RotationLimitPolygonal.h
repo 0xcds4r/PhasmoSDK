@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,132 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_RotationLimitPolygonal_LimitPoint;
-struct RootMotion_FinalIK_RotationLimitPolygonal_ReachCone;
+struct RotationLimitPolygonal_LimitPoint;
+struct RotationLimitPolygonal_ReachCone;
 
-struct alignas(8) RootMotion_FinalIK_RotationLimitPolygonal : ::pha::game::RootMotion_FinalIK_RotationLimit {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_RotationLimitPolygonal : ::pha::game::RootMotion_FinalIK_RotationLimit {
     float twistLimit;  // 0x40
     int32_t smoothIterations;  // 0x44
-    Il2CppArray<::pha::game::RootMotion_FinalIK_RotationLimitPolygonal_LimitPoint*>* points;  // 0x48
-    Il2CppArray<::pha::unity::Vector3*>* P;  // 0x50
-    Il2CppArray<::pha::game::RootMotion_FinalIK_RotationLimitPolygonal_ReachCone*>* reachCones;  // 0x58
+    ::pha::game::RotationLimitPolygonal_LimitPoint* points;  // 0x48
+    Il2CppObject* P;  // 0x50
+    ::pha::game::RotationLimitPolygonal_ReachCone* reachCones;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.RotationLimitPolygonal");
+        return klass;
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SupportGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ASThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ASThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLimitPoints(::pha::game::RotationLimitPolygonal_LimitPoint* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLimitPoints", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* LimitRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LimitRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetToDefault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetToDefault", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BuildReachCones() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildReachCones", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SmoothPoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SmoothPoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float GetScalar(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScalar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppObject* PointToTangentPlane(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PointToTangentPlane", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* TangentPointToSphere(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TangentPointToSphere", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* LimitSwing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LimitSwing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetReachCone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReachCone", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_RotationLimitPolygonal) == 0x60, "sizeof(RootMotion_FinalIK_RotationLimitPolygonal)");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimitPolygonal, twistLimit) == 0x40, "RootMotion_FinalIK_RotationLimitPolygonal.twistLimit");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimitPolygonal, smoothIterations) == 0x44, "RootMotion_FinalIK_RotationLimitPolygonal.smoothIterations");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimitPolygonal, points) == 0x48, "RootMotion_FinalIK_RotationLimitPolygonal.points");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimitPolygonal, P) == 0x50, "RootMotion_FinalIK_RotationLimitPolygonal.P");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimitPolygonal, reachCones) == 0x58, "RootMotion_FinalIK_RotationLimitPolygonal.reachCones");
 
 }  // namespace pha::game

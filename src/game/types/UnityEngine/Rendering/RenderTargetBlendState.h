@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_RenderTargetBlendState {
     uint8_t m_WriteMask;  // 0x0
     uint8_t m_SourceColorBlendMode;  // 0x1
@@ -36,8 +38,41 @@ struct UnityEngine_Rendering_RenderTargetBlendState {
     uint8_t m_ColorBlendOperation;  // 0x5
     uint8_t m_AlphaBlendOperation;  // 0x6
     uint8_t m_Padding;  // 0x7
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.RenderTargetBlendState");
+        return klass;
+    }
+    static Il2CppObject* get_defaultValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_RenderTargetBlendState) == 0x8, "sizeof(UnityEngine_Rendering_RenderTargetBlendState)");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetBlendState, m_WriteMask) == 0x0, "UnityEngine_Rendering_RenderTargetBlendState.m_WriteMask");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetBlendState, m_SourceColorBlendMode) == 0x1, "UnityEngine_Rendering_RenderTargetBlendState.m_SourceColorBlendMode");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetBlendState, m_DestinationColorBlendMode) == 0x2, "UnityEngine_Rendering_RenderTargetBlendState.m_DestinationColorBlendMode");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetBlendState, m_SourceAlphaBlendMode) == 0x3, "UnityEngine_Rendering_RenderTargetBlendState.m_SourceAlphaBlendMode");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetBlendState, m_DestinationAlphaBlendMode) == 0x4, "UnityEngine_Rendering_RenderTargetBlendState.m_DestinationAlphaBlendMode");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetBlendState, m_ColorBlendOperation) == 0x5, "UnityEngine_Rendering_RenderTargetBlendState.m_ColorBlendOperation");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetBlendState, m_AlphaBlendOperation) == 0x6, "UnityEngine_Rendering_RenderTargetBlendState.m_AlphaBlendOperation");
+static_assert(offsetof(UnityEngine_Rendering_RenderTargetBlendState, m_Padding) == 0x7, "UnityEngine_Rendering_RenderTargetBlendState.m_Padding");
 
 }  // namespace pha::game

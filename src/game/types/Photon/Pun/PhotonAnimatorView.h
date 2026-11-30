@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,29 +30,166 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Pun_PhotonStreamQueue;
-struct System_Collections_Generic_List_PhotonAnimatorView_SynchronizedLayer_;
-struct System_Collections_Generic_List_PhotonAnimatorView_SynchronizedParameter_;
-struct System_Collections_Generic_List_string_;
-struct UnityEngine_Animator;
-
-struct alignas(8) Photon_Pun_PhotonAnimatorView : ::pha::game::Photon_Pun_MonoBehaviourPun {
+#pragma pack(push, 1)
+struct Photon_Pun_PhotonAnimatorView : ::pha::game::Photon_Pun_MonoBehaviourPun {
     bool TriggerUsageWarningDone;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::UnityEngine_Animator* m_Animator;  // 0x30
-    ::pha::game::Photon_Pun_PhotonStreamQueue* m_StreamQueue;  // 0x38
+    Il2CppObject* m_Animator;  // 0x30
+    Il2CppObject* m_StreamQueue;  // 0x38
     bool ShowLayerWeightsInspector;  // 0x40
     bool ShowParameterInspector;  // 0x41
     uint8_t _pad_0x42[0x6];
-    ::pha::game::System_Collections_Generic_List_PhotonAnimatorView_SynchronizedParameter_* m_SynchronizeParameters;  // 0x48
-    ::pha::game::System_Collections_Generic_List_PhotonAnimatorView_SynchronizedLayer_* m_SynchronizeLayers;  // 0x50
-    ::pha::unity::Vector3 m_ReceiverPosition;  // 0x58
+    Il2CppObject* m_SynchronizeParameters;  // 0x48
+    Il2CppObject* m_SynchronizeLayers;  // 0x50
+    Il2CppObject* m_ReceiverPosition;  // 0x58
+    uint8_t _pad_0x60[0x4];
     float m_LastDeserializeTime;  // 0x64
     bool m_WasSynchronizeTypeChanged;  // 0x68
     uint8_t _pad_0x69[0x7];
-    ::pha::game::System_Collections_Generic_List_string_* m_raisedDiscreteTriggersCache;  // 0x70
+    Il2CppObject* m_raisedDiscreteTriggersCache;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.PhotonAnimatorView");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CacheDiscreteTriggers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CacheDiscreteTriggers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool DoesLayerSynchronizeTypeExist(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoesLayerSynchronizeTypeExist", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool DoesParameterSynchronizeTypeExist(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoesParameterSynchronizeTypeExist", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetSynchronizedLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSynchronizedLayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetSynchronizedParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSynchronizedParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::PhotonAnimatorView_SynchronizeType GetLayerSynchronizeType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLayerSynchronizeType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PhotonAnimatorView_SynchronizeType>(this, a0);
+    }
+    ::pha::game::PhotonAnimatorView_SynchronizeType GetParameterSynchronizeType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParameterSynchronizeType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PhotonAnimatorView_SynchronizeType>(this, a0);
+    }
+    void SetLayerSynchronized(int32_t a0, ::pha::game::PhotonAnimatorView_SynchronizeType a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayerSynchronized", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetParameterSynchronized(Il2CppString* a0, ::pha::game::PhotonAnimatorView_ParameterType a1, ::pha::game::PhotonAnimatorView_SynchronizeType a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParameterSynchronized", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeDataContinuously() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeDataContinuously", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DeserializeDataContinuously() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeDataContinuously", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SerializeDataDiscretly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeDataDiscretly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DeserializeDataDiscretly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeDataDiscretly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SerializeSynchronizationTypeState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeSynchronizationTypeState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DeserializeSynchronizationTypeState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeSynchronizationTypeState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPhotonSerializeView(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPhotonSerializeView", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_PhotonAnimatorView) == 0x78, "sizeof(Photon_Pun_PhotonAnimatorView)");
+static_assert(offsetof(Photon_Pun_PhotonAnimatorView, TriggerUsageWarningDone) == 0x28, "Photon_Pun_PhotonAnimatorView.TriggerUsageWarningDone");
+static_assert(offsetof(Photon_Pun_PhotonAnimatorView, m_Animator) == 0x30, "Photon_Pun_PhotonAnimatorView.m_Animator");
+static_assert(offsetof(Photon_Pun_PhotonAnimatorView, m_StreamQueue) == 0x38, "Photon_Pun_PhotonAnimatorView.m_StreamQueue");
+static_assert(offsetof(Photon_Pun_PhotonAnimatorView, ShowLayerWeightsInspector) == 0x40, "Photon_Pun_PhotonAnimatorView.ShowLayerWeightsInspector");
+static_assert(offsetof(Photon_Pun_PhotonAnimatorView, ShowParameterInspector) == 0x41, "Photon_Pun_PhotonAnimatorView.ShowParameterInspector");
+static_assert(offsetof(Photon_Pun_PhotonAnimatorView, m_SynchronizeParameters) == 0x48, "Photon_Pun_PhotonAnimatorView.m_SynchronizeParameters");
+static_assert(offsetof(Photon_Pun_PhotonAnimatorView, m_SynchronizeLayers) == 0x50, "Photon_Pun_PhotonAnimatorView.m_SynchronizeLayers");
+static_assert(offsetof(Photon_Pun_PhotonAnimatorView, m_ReceiverPosition) == 0x58, "Photon_Pun_PhotonAnimatorView.m_ReceiverPosition");
+static_assert(offsetof(Photon_Pun_PhotonAnimatorView, m_LastDeserializeTime) == 0x64, "Photon_Pun_PhotonAnimatorView.m_LastDeserializeTime");
+static_assert(offsetof(Photon_Pun_PhotonAnimatorView, m_WasSynchronizeTypeChanged) == 0x68, "Photon_Pun_PhotonAnimatorView.m_WasSynchronizeTypeChanged");
+static_assert(offsetof(Photon_Pun_PhotonAnimatorView, m_raisedDiscreteTriggersCache) == 0x70, "Photon_Pun_PhotonAnimatorView.m_raisedDiscreteTriggersCache");
 
 }  // namespace pha::game

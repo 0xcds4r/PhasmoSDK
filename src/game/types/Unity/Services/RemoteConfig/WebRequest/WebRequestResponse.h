@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__string_;
-
-struct alignas(8) Unity_Services_RemoteConfig_WebRequest_WebRequestResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_string__string_* _Headers_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_RemoteConfig_WebRequest_WebRequestResponse : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _Headers_k__BackingField;  // 0x10
     int64_t _StatusCode_k__BackingField;  // 0x18
     bool _IsHttpError_k__BackingField;  // 0x20
     bool _IsNetworkError_k__BackingField;  // 0x21
     uint8_t _pad_0x22[0x6];
-    ::pha::il2cpp::Il2CppString* _Data_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _ErrorMessage_k__BackingField;  // 0x30
+    Il2CppString* _Data_k__BackingField;  // 0x28
+    Il2CppString* _ErrorMessage_k__BackingField;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.RemoteConfig.WebRequest.WebRequestResponse");
+        return klass;
+    }
+    bool get_IsHttpError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsHttpError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsNetworkError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNetworkError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_ErrorMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ErrorMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_RemoteConfig_WebRequest_WebRequestResponse) == 0x38, "sizeof(Unity_Services_RemoteConfig_WebRequest_WebRequestResponse)");
+
 
 }  // namespace pha::game

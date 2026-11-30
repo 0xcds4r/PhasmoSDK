@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Playables/PlayableHandle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,10 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Audio_AudioMixerPlayable : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Playables_PlayableHandle m_Handle;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Audio_AudioMixerPlayable {
+    Il2CppObject* m_Handle;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Audio.AudioMixerPlayable");
+        return klass;
+    }
+    Il2CppObject* GetHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Audio_AudioMixerPlayable) == 0x20, "sizeof(UnityEngine_Audio_AudioMixerPlayable)");
+static_assert(offsetof(UnityEngine_Audio_AudioMixerPlayable, m_Handle) == 0x0, "UnityEngine_Audio_AudioMixerPlayable.m_Handle");
 
 }  // namespace pha::game

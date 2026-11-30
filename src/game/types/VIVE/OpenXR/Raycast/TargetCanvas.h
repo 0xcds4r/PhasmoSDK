@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Canvas;
-
-struct alignas(8) VIVE_OpenXR_Raycast_TargetCanvas : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Canvas* m_Canvas;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_Canvas*>* s_ChildrenCanvas;  // 0x28
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Raycast_TargetCanvas : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Canvas;  // 0x20
+    Il2CppObject* s_ChildrenCanvas;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Raycast.TargetCanvas");
+        return klass;
+    }
+    void DEBUG(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DEBUG", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Raycast_TargetCanvas) == 0x30, "sizeof(VIVE_OpenXR_Raycast_TargetCanvas)");
+static_assert(offsetof(VIVE_OpenXR_Raycast_TargetCanvas, m_Canvas) == 0x20, "VIVE_OpenXR_Raycast_TargetCanvas.m_Canvas");
+static_assert(offsetof(VIVE_OpenXR_Raycast_TargetCanvas, s_ChildrenCanvas) == 0x28, "VIVE_OpenXR_Raycast_TargetCanvas.s_ChildrenCanvas");
 
 }  // namespace pha::game

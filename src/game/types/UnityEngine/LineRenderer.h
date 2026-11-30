@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,88 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_LineRenderer : ::pha::unity::Renderer {
+#pragma pack(push, 1)
+struct UnityEngine_LineRenderer : ::pha::unity::Renderer {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.LineRenderer");
         return klass;
+    }
+    float get_startWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_startWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_endWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_endWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_endWidth(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_endWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_widthMultiplier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_widthMultiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_useWorldSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useWorldSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useWorldSpace(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useWorldSpace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_startColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_startColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_endColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_endColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_endColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_endColor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     int32_t get_positionCount() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_positionCount", 0);
@@ -39,19 +118,222 @@ struct alignas(8) UnityEngine_LineRenderer : ::pha::unity::Renderer {
         }
         return method.Invoke<int32_t>(this);
     }
-    void set_positionCount(int32_t value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_positionCount", {"System.Int32"});
+    void set_positionCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_positionCount", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
-    ::pha::unity::Vector3 GetPosition(int32_t index) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("GetPosition", {"System.Int32"});
+    void SetPosition(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPosition", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPosition", 1);
         if (!method) {
             return {};
         }
-        return method.Invoke<::pha::unity::Vector3>(this, index);
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_widthCurve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_widthCurve", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_colorGradient() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colorGradient", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_colorGradient(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colorGradient", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetWidthCurve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWidthCurve", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetColorGradientCopy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColorGradientCopy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetColorGradient(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetColorGradient", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPositions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetPositions", {"UnityEngine.Vector3"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPositionsWithNativeContainer(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPositionsWithNativeContainer", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static float get_startWidth_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startWidth_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_startWidth_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startWidth_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static float get_endWidth_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_endWidth_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_endWidth_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_endWidth_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_widthMultiplier_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_widthMultiplier_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool get_useWorldSpace_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useWorldSpace_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void set_useWorldSpace_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_useWorldSpace_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_startColor_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startColor_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_startColor_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startColor_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void get_endColor_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_endColor_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_endColor_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_endColor_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t get_positionCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_positionCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void set_positionCount_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_positionCount_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetPosition_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPosition_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void GetPosition_Injected(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPosition_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void SetWidthCurve_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetWidthCurve_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* GetColorGradientCopy_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColorGradientCopy_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void SetColorGradient_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetColorGradient_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetPositions_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPositions_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetPositionsWithNativeContainer_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPositionsWithNativeContainer_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
     }
     void SetPosition(int32_t index, ::pha::unity::Vector3 position) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("SetPosition", {"System.Int32", "UnityEngine.Vector3"});
@@ -67,61 +349,12 @@ struct alignas(8) UnityEngine_LineRenderer : ::pha::unity::Renderer {
         }
         method.Invoke<void>(this, positions);
     }
-    float get_startWidth() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_startWidth", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_startWidth(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_startWidth", {"System.Single"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    float get_endWidth() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_endWidth", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<float>(this);
-    }
-    void set_endWidth(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_endWidth", {"System.Single"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    void set_widthMultiplier(float value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_widthMultiplier", {"System.Single"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
-    ::pha::unity::Color get_startColor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_startColor", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::unity::Color>(this);
-    }
     void set_startColor(::pha::unity::Color value) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("set_startColor", {"UnityEngine.Color"});
         if (!method) {
             return;
         }
         method.Invoke<void>(this, value);
-    }
-    ::pha::unity::Color get_endColor() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_endColor", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::unity::Color>(this);
     }
     void set_endColor(::pha::unity::Color value) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("set_endColor", {"UnityEngine.Color"});
@@ -130,22 +363,9 @@ struct alignas(8) UnityEngine_LineRenderer : ::pha::unity::Renderer {
         }
         method.Invoke<void>(this, value);
     }
-    bool get_useWorldSpace() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_useWorldSpace", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void set_useWorldSpace(bool value) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("set_useWorldSpace", {"System.Boolean"});
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, value);
-    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_LineRenderer) == 0x18, "sizeof(UnityEngine_LineRenderer)");
+
 
 }  // namespace pha::game

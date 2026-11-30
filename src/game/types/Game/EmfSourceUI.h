@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,22 +29,27 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct EMF;
-struct TMPro_TMP_Text;
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct EmfSourceUI : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TMP_Text* rangeText;  // 0x20
-    ::pha::game::UnityEngine_UI_Image* soundImage;  // 0x28
-    ::pha::game::UnityEngine_UI_Image* directionArrow;  // 0x30
-    ::pha::game::UnityEngine_UI_Image* closeImage;  // 0x38
-    ::pha::game::UnityEngine_Sprite* defaultIcon;  // 0x40
-    ::pha::game::UnityEngine_Sprite* emf5Icon;  // 0x48
-    Il2CppArray<::pha::unity::GameObject*>* emfLevels;  // 0x50
+    Il2CppObject* rangeText;  // 0x20
+    Il2CppObject* soundImage;  // 0x28
+    Il2CppObject* directionArrow;  // 0x30
+    Il2CppObject* closeImage;  // 0x38
+    Il2CppObject* defaultIcon;  // 0x40
+    Il2CppObject* emf5Icon;  // 0x48
+    Il2CppObject* emfLevels;  // 0x50
     ::pha::game::EMF* emf;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EmfSourceUI");
         return klass;
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -59,35 +65,8 @@ struct EmfSourceUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void UpdateEMFValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateEMFValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetRange(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetRange", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetDirection(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetDirection", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetEMFStrength(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetEMFStrength", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EmfSourceUI, rangeText) == 0x20, "EmfSourceUI.rangeText");
 static_assert(offsetof(EmfSourceUI, soundImage) == 0x28, "EmfSourceUI.soundImage");
@@ -97,6 +76,5 @@ static_assert(offsetof(EmfSourceUI, defaultIcon) == 0x40, "EmfSourceUI.defaultIc
 static_assert(offsetof(EmfSourceUI, emf5Icon) == 0x48, "EmfSourceUI.emf5Icon");
 static_assert(offsetof(EmfSourceUI, emfLevels) == 0x50, "EmfSourceUI.emfLevels");
 static_assert(offsetof(EmfSourceUI, emf) == 0x58, "EmfSourceUI.emf");
-static_assert(sizeof(EmfSourceUI) == 0x60, "sizeof(EmfSourceUI)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,37 +28,157 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Light;
-
-struct alignas(8) VolumetricFogAndMist2_VolumetricFogManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Light* sun;  // 0x20
-    ::pha::game::UnityEngine_Light* moon;  // 0x28
-    int32_t fogLayer;  // 0x30
-    bool flipDepthTexture;  // 0x34
-    bool mainManager;  // 0x35
-    uint8_t _pad_0x36[0x2];
-    ::pha::unity::LayerMask includeTransparent;  // 0x38
-    int32_t transparentCullMode;  // 0x3c
-    ::pha::unity::LayerMask includeSemiTransparent;  // 0x40
-    float alphaCutOff;  // 0x44
-    float scattering;  // 0x48
-    float scatteringThreshold;  // 0x4c
-    float scatteringIntensity;  // 0x50
-    float scatteringAbsorption;  // 0x54
-    ::pha::unity::Color scatteringTint;  // 0x58
-    bool scatteringHighQuality;  // 0x68
-    uint8_t _pad_0x69[0x3];
-    float downscaling;  // 0x6c
-    int32_t blurPasses;  // 0x70
-    float blurDownscaling;  // 0x74
-    float blurSpread;  // 0x78
-    bool blurHDR;  // 0x7c
-    bool blurEdgePreserve;  // 0x7d
-    uint8_t _pad_0x7e[0x2];
-    float blurEdgeDepthThreshold;  // 0x80
-    float ditherStrength;  // 0x84
+#pragma pack(push, 1)
+struct VolumetricFogAndMist2_VolumetricFogManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* sun;  // 0x20
+    Il2CppObject* moon;  // 0x28
+    bool flipDepthTexture;  // 0x30
+    bool mainManager;  // 0x31
+    uint8_t _pad_0x32[0x2];
+    Il2CppObject* includeTransparent;  // 0x34
+    Il2CppObject* transparentCullMode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    bool depthPeeling;  // 0x3c
+    uint8_t _pad_0x3d[0x3];
+    Il2CppObject* includeSemiTransparent;  // 0x40
+    float alphaCutOff() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    Il2CppObject* semiTransparentCullMode;  // 0x48
+    float scattering() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
+    float scatteringThreshold;  // 0x50
+    float scatteringIntensity;  // 0x54
+    float scatteringAbsorption;  // 0x58
+    Il2CppObject* scatteringTint;  // 0x5c
+    uint8_t _pad_0x64[0x8];
+    bool scatteringHighQuality;  // 0x6c
+    uint8_t _pad_0x6d[0x3];
+    float downscaling;  // 0x70
+    float downscalingEdgeDepthThreshold;  // 0x74
+    int32_t blurPasses;  // 0x78
+    float blurDownscaling;  // 0x7c
+    float blurSpread;  // 0x80
+    bool blurHDR;  // 0x84
+    bool blurEdgePreserve;  // 0x85
+    uint8_t _pad_0x86[0x2];
+    float blurEdgeDepthThreshold;  // 0x88
+    float ditherStrength;  // 0x8c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VolumetricFogAndMist2.VolumetricFogManager");
+        return klass;
+    }
+    Il2CppString* get_managerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_managerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static bool get_allowFogVoidRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowFogVoidRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetManagerIfExists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetManagerIfExists", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_pointLightManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointLightManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_fogVoidManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fogVoidManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupLights() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupLights", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetupDepthPrePass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupDepthPrePass", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* CreateFogVolume(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFogVolume", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateFogVoid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFogVoid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateFogSubVolume(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFogSubVolume", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VolumetricFogAndMist2_VolumetricFogManager) == 0x88, "sizeof(VolumetricFogAndMist2_VolumetricFogManager)");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, sun) == 0x20, "VolumetricFogAndMist2_VolumetricFogManager.sun");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, moon) == 0x28, "VolumetricFogAndMist2_VolumetricFogManager.moon");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, flipDepthTexture) == 0x30, "VolumetricFogAndMist2_VolumetricFogManager.flipDepthTexture");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, mainManager) == 0x31, "VolumetricFogAndMist2_VolumetricFogManager.mainManager");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, includeTransparent) == 0x34, "VolumetricFogAndMist2_VolumetricFogManager.includeTransparent");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, depthPeeling) == 0x3c, "VolumetricFogAndMist2_VolumetricFogManager.depthPeeling");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, includeSemiTransparent) == 0x40, "VolumetricFogAndMist2_VolumetricFogManager.includeSemiTransparent");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, semiTransparentCullMode) == 0x48, "VolumetricFogAndMist2_VolumetricFogManager.semiTransparentCullMode");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, scatteringThreshold) == 0x50, "VolumetricFogAndMist2_VolumetricFogManager.scatteringThreshold");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, scatteringIntensity) == 0x54, "VolumetricFogAndMist2_VolumetricFogManager.scatteringIntensity");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, scatteringAbsorption) == 0x58, "VolumetricFogAndMist2_VolumetricFogManager.scatteringAbsorption");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, scatteringTint) == 0x5c, "VolumetricFogAndMist2_VolumetricFogManager.scatteringTint");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, scatteringHighQuality) == 0x6c, "VolumetricFogAndMist2_VolumetricFogManager.scatteringHighQuality");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, downscaling) == 0x70, "VolumetricFogAndMist2_VolumetricFogManager.downscaling");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, downscalingEdgeDepthThreshold) == 0x74, "VolumetricFogAndMist2_VolumetricFogManager.downscalingEdgeDepthThreshold");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, blurPasses) == 0x78, "VolumetricFogAndMist2_VolumetricFogManager.blurPasses");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, blurDownscaling) == 0x7c, "VolumetricFogAndMist2_VolumetricFogManager.blurDownscaling");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, blurSpread) == 0x80, "VolumetricFogAndMist2_VolumetricFogManager.blurSpread");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, blurHDR) == 0x84, "VolumetricFogAndMist2_VolumetricFogManager.blurHDR");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, blurEdgePreserve) == 0x85, "VolumetricFogAndMist2_VolumetricFogManager.blurEdgePreserve");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, blurEdgeDepthThreshold) == 0x88, "VolumetricFogAndMist2_VolumetricFogManager.blurEdgeDepthThreshold");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogManager, ditherStrength) == 0x8c, "VolumetricFogAndMist2_VolumetricFogManager.ditherStrength");
 
 }  // namespace pha::game

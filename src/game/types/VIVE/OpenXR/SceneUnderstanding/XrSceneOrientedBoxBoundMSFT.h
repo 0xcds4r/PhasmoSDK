@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrPosef.h"
-#include "game/types/VIVE/OpenXR/XrVector3f.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,13 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_SceneUnderstanding_XrSceneOrientedBoxBoundMSFT : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::VIVE_OpenXR_XrPosef pose;  // 0x10
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::VIVE_OpenXR_XrVector3f extents;  // 0x30
-    uint8_t _tail_0x3c[0x4];
+#pragma pack(push, 1)
+struct VIVE_OpenXR_SceneUnderstanding_XrSceneOrientedBoxBoundMSFT {
+    Il2CppObject* pose;  // 0x0
+    uint8_t _pad_0x8[0x14];
+    Il2CppObject* extents;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrSceneOrientedBoxBoundMSFT");
+        return klass;
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneOrientedBoxBoundMSFT) == 0x40, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrSceneOrientedBoxBoundMSFT)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneOrientedBoxBoundMSFT, pose) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrSceneOrientedBoxBoundMSFT.pose");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSceneOrientedBoxBoundMSFT, extents) == 0x1c, "VIVE_OpenXR_SceneUnderstanding_XrSceneOrientedBoxBoundMSFT.extents");
 
 }  // namespace pha::game

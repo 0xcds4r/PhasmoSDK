@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_LowLevel_GlyphValueRecord {
     float m_XPlacement;  // 0x0
     float m_YPlacement;  // 0x4
     float m_XAdvance;  // 0x8
     float m_YAdvance;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.LowLevel.GlyphValueRecord");
+        return klass;
+    }
+    float get_xPlacement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xPlacement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_xPlacement(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_xPlacement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_yPlacement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yPlacement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_yPlacement(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_yPlacement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_xAdvance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_xAdvance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_xAdvance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_xAdvance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_yAdvance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_yAdvance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    static Il2CppObject* op_Addition(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Addition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_LowLevel_GlyphValueRecord) == 0x10, "sizeof(UnityEngine_TextCore_LowLevel_GlyphValueRecord)");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphValueRecord, m_XPlacement) == 0x0, "UnityEngine_TextCore_LowLevel_GlyphValueRecord.m_XPlacement");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphValueRecord, m_YPlacement) == 0x4, "UnityEngine_TextCore_LowLevel_GlyphValueRecord.m_YPlacement");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphValueRecord, m_XAdvance) == 0x8, "UnityEngine_TextCore_LowLevel_GlyphValueRecord.m_XAdvance");
+static_assert(offsetof(UnityEngine_TextCore_LowLevel_GlyphValueRecord, m_YAdvance) == 0xc, "UnityEngine_TextCore_LowLevel_GlyphValueRecord.m_YAdvance");
 
 }  // namespace pha::game

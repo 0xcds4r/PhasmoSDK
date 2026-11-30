@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,61 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Principal_WindowsImpersonationContext : ::pha::il2cpp::Il2CppObject {
-    intptr_t _token;  // 0x10
+#pragma pack(push, 1)
+struct System_Security_Principal_WindowsImpersonationContext : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _token;  // 0x10
     bool undo;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Principal.WindowsImpersonationContext");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Undo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Undo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool CloseToken(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseToken", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* DuplicateToken(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DuplicateToken", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool SetCurrentToken(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentToken", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool RevertToSelf() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RevertToSelf", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Principal_WindowsImpersonationContext) == 0x20, "sizeof(System_Security_Principal_WindowsImpersonationContext)");
+static_assert(offsetof(System_Security_Principal_WindowsImpersonationContext, _token) == 0x10, "System_Security_Principal_WindowsImpersonationContext._token");
+static_assert(offsetof(System_Security_Principal_WindowsImpersonationContext, undo) == 0x18, "System_Security_Principal_WindowsImpersonationContext.undo");
 
 }  // namespace pha::game

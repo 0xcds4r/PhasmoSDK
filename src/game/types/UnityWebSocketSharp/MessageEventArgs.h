@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityWebSocketSharp_MessageEventArgs : ::pha::game::System_EventArgs {
-    ::pha::il2cpp::Il2CppString* _data;  // 0x10
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_MessageEventArgs : ::pha::game::System_EventArgs {
+    Il2CppString* _data;  // 0x10
     bool _dataSet;  // 0x18
-    uint8_t _opcode;  // 0x19
-    uint8_t _pad_0x1a[0x6];
-    Il2CppArray<uint8_t>* _rawData;  // 0x20
+    Il2CppObject* _opcode;  // 0x19
+    uint8_t _rawData() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.MessageEventArgs");
+        return klass;
+    }
+    uint8_t get_RawData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RawData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void setData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("setData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_MessageEventArgs) == 0x28, "sizeof(UnityWebSocketSharp_MessageEventArgs)");
+static_assert(offsetof(UnityWebSocketSharp_MessageEventArgs, _data) == 0x10, "UnityWebSocketSharp_MessageEventArgs._data");
+static_assert(offsetof(UnityWebSocketSharp_MessageEventArgs, _dataSet) == 0x18, "UnityWebSocketSharp_MessageEventArgs._dataSet");
+static_assert(offsetof(UnityWebSocketSharp_MessageEventArgs, _opcode) == 0x19, "UnityWebSocketSharp_MessageEventArgs._opcode");
 
 }  // namespace pha::game

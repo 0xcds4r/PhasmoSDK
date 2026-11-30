@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_XmlUnspecifiedAttribute : ::pha::game::System_Xml_XmlAttribute {
+#pragma pack(push, 1)
+struct System_Xml_XmlUnspecifiedAttribute : ::pha::game::System_Xml_XmlAttribute {
     bool fSpecified;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XmlUnspecifiedAttribute");
+        return klass;
+    }
+    bool get_Specified() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Specified", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* CloneNode(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_InnerText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InnerText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* InsertBefore(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertBefore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* InsertAfter(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertAfter", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* RemoveChild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveChild", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AppendChild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendChild", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void WriteTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetSpecified(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSpecified", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XmlUnspecifiedAttribute) == 0x30, "sizeof(System_Xml_XmlUnspecifiedAttribute)");
+static_assert(offsetof(System_Xml_XmlUnspecifiedAttribute, fSpecified) == 0x28, "System_Xml_XmlUnspecifiedAttribute.fSpecified");
 
 }  // namespace pha::game

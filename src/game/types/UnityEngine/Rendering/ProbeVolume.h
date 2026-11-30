@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_ProbeVolume : ::pha::unity::MonoBehaviour {
-    int32_t mode;  // 0x20
-    ::pha::unity::Vector3 size;  // 0x24
-    bool overrideRendererFilters;  // 0x30
-    uint8_t _pad_0x31[0x3];
-    float minRendererVolumeSize;  // 0x34
-    ::pha::unity::LayerMask objectLayerMask;  // 0x38
-    int32_t lowestSubdivLevelOverride;  // 0x3c
-    int32_t highestSubdivLevelOverride;  // 0x40
-    bool overridesSubdivLevels;  // 0x44
-    bool mightNeedRebaking;  // 0x45
-    uint8_t _pad_0x46[0x2];
-    ::pha::unity::Matrix4x4 cachedTransform;  // 0x48
-    int32_t cachedHashCode;  // 0x88
-    bool fillEmptySpaces;  // 0x8c
-    uint8_t _pad_0x8d[0x3];
-    int32_t version;  // 0x90
-    bool globalVolume;  // 0x94
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_ProbeVolume : ::pha::unity::MonoBehaviour {
+    ::pha::game::ProbeVolume_Version version;  // 0x20
+    bool globalVolume;  // 0x24
+    uint8_t _pad_0x25[0x3];
+    ::pha::game::ProbeVolume_Mode mode;  // 0x28
+    Il2CppObject* size;  // 0x2c
+    uint8_t _pad_0x34[0x4];
+    bool overrideRendererFilters;  // 0x38
+    uint8_t _pad_0x39[0x3];
+    float minRendererVolumeSize;  // 0x3c
+    Il2CppObject* objectLayerMask;  // 0x40
+    int32_t lowestSubdivLevelOverride() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    int32_t highestSubdivLevelOverride;  // 0x48
+    bool overridesSubdivLevels;  // 0x4c
+    bool mightNeedRebaking;  // 0x4d
+    uint8_t _pad_0x4e[0x2];
+    Il2CppObject* cachedTransform;  // 0x50
+    uint8_t _pad_0x58[0x38];
+    int32_t cachedHashCode;  // 0x90
+    bool fillEmptySpaces;  // 0x94
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.ProbeVolume");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x95[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_ProbeVolume) == 0x98, "sizeof(UnityEngine_Rendering_ProbeVolume)");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, version) == 0x20, "UnityEngine_Rendering_ProbeVolume.version");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, globalVolume) == 0x24, "UnityEngine_Rendering_ProbeVolume.globalVolume");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, mode) == 0x28, "UnityEngine_Rendering_ProbeVolume.mode");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, size) == 0x2c, "UnityEngine_Rendering_ProbeVolume.size");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, overrideRendererFilters) == 0x38, "UnityEngine_Rendering_ProbeVolume.overrideRendererFilters");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, minRendererVolumeSize) == 0x3c, "UnityEngine_Rendering_ProbeVolume.minRendererVolumeSize");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, objectLayerMask) == 0x40, "UnityEngine_Rendering_ProbeVolume.objectLayerMask");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, highestSubdivLevelOverride) == 0x48, "UnityEngine_Rendering_ProbeVolume.highestSubdivLevelOverride");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, overridesSubdivLevels) == 0x4c, "UnityEngine_Rendering_ProbeVolume.overridesSubdivLevels");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, mightNeedRebaking) == 0x4d, "UnityEngine_Rendering_ProbeVolume.mightNeedRebaking");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, cachedTransform) == 0x50, "UnityEngine_Rendering_ProbeVolume.cachedTransform");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, cachedHashCode) == 0x90, "UnityEngine_Rendering_ProbeVolume.cachedHashCode");
+static_assert(offsetof(UnityEngine_Rendering_ProbeVolume, fillEmptySpaces) == 0x94, "UnityEngine_Rendering_ProbeVolume.fillEmptySpaces");
 
 }  // namespace pha::game

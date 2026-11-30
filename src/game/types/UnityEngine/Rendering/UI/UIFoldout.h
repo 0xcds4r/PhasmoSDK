@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UI/Toggle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_UI_UIFoldout : ::pha::game::UnityEngine_UI_Toggle {
-    ::pha::unity::GameObject* content;  // 0x128
-    ::pha::unity::GameObject* arrowOpened;  // 0x130
-    ::pha::unity::GameObject* arrowClosed;  // 0x138
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_UIFoldout : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x118];
+    Il2CppObject* content;  // 0x128
+    Il2CppObject* arrowOpened;  // 0x130
+    Il2CppObject* arrowClosed;  // 0x138
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.UIFoldout");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetState(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetState(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetState", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_UIFoldout) == 0x140, "sizeof(UnityEngine_Rendering_UI_UIFoldout)");
+static_assert(offsetof(UnityEngine_Rendering_UI_UIFoldout, content) == 0x128, "UnityEngine_Rendering_UI_UIFoldout.content");
+static_assert(offsetof(UnityEngine_Rendering_UI_UIFoldout, arrowOpened) == 0x130, "UnityEngine_Rendering_UI_UIFoldout.arrowOpened");
+static_assert(offsetof(UnityEngine_Rendering_UI_UIFoldout, arrowClosed) == 0x138, "UnityEngine_Rendering_UI_UIFoldout.arrowClosed");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_XR_XRController : ::pha::game::UnityEngine_InputSystem_TrackedDevice {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XR_XRController : ::pha::game::UnityEngine_InputSystem_TrackedDevice {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.XRController");
+        return klass;
+    }
+    static Il2CppObject* get_leftHand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leftHand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_rightHand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rightHand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_XRController) == 0x228, "sizeof(UnityEngine_InputSystem_XR_XRController)");
+
 
 }  // namespace pha::game

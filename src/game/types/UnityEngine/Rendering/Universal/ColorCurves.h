@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_TextureCurveParameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_ColorCurves : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_TextureCurveParameter* master;  // 0x38
-    ::pha::game::UnityEngine_Rendering_TextureCurveParameter* red;  // 0x40
-    ::pha::game::UnityEngine_Rendering_TextureCurveParameter* green;  // 0x48
-    ::pha::game::UnityEngine_Rendering_TextureCurveParameter* blue;  // 0x50
-    ::pha::game::UnityEngine_Rendering_TextureCurveParameter* hueVsHue;  // 0x58
-    ::pha::game::UnityEngine_Rendering_TextureCurveParameter* hueVsSat;  // 0x60
-    ::pha::game::UnityEngine_Rendering_TextureCurveParameter* satVsSat;  // 0x68
-    ::pha::game::UnityEngine_Rendering_TextureCurveParameter* lumVsSat;  // 0x70
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_ColorCurves : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* master;  // 0x38
+    Il2CppObject* red;  // 0x40
+    Il2CppObject* green;  // 0x48
+    Il2CppObject* blue;  // 0x50
+    Il2CppObject* hueVsHue;  // 0x58
+    Il2CppObject* hueVsSat;  // 0x60
+    Il2CppObject* satVsSat;  // 0x68
+    Il2CppObject* lumVsSat;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ColorCurves");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ColorCurves) == 0x78, "sizeof(UnityEngine_Rendering_Universal_ColorCurves)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorCurves, master) == 0x38, "UnityEngine_Rendering_Universal_ColorCurves.master");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorCurves, red) == 0x40, "UnityEngine_Rendering_Universal_ColorCurves.red");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorCurves, green) == 0x48, "UnityEngine_Rendering_Universal_ColorCurves.green");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorCurves, blue) == 0x50, "UnityEngine_Rendering_Universal_ColorCurves.blue");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorCurves, hueVsHue) == 0x58, "UnityEngine_Rendering_Universal_ColorCurves.hueVsHue");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorCurves, hueVsSat) == 0x60, "UnityEngine_Rendering_Universal_ColorCurves.hueVsSat");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorCurves, satVsSat) == 0x68, "UnityEngine_Rendering_Universal_ColorCurves.satVsSat");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ColorCurves, lumVsSat) == 0x70, "UnityEngine_Rendering_Universal_ColorCurves.lumVsSat");
 
 }  // namespace pha::game

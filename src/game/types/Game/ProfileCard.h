@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,46 +31,59 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Contract;
+struct CosmeticItemDB;
 struct Network_PlayerSpot;
-struct Photon_Realtime_Player;
+struct Player;
 struct Prestige;
-struct ProfileCustomiser;
 struct ProfileTheme;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
-struct UnityEngine_UI_Slider;
 
+#pragma pack(push, 1)
 struct ProfileCard : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    Il2CppArray<::pha::game::UnityEngine_Sprite*>* characterIcons;  // 0x28
-    ::pha::game::ProfileTheme* profileTheme;  // 0x30
-    ::pha::game::UnityEngine_UI_Image* characterIcon;  // 0x38
-    ::pha::game::TMPro_TextMeshProUGUI* nameText;  // 0x40
-    ::pha::game::TMPro_TextMeshProUGUI* levelText;  // 0x48
-    ::pha::game::TMPro_TextMeshProUGUI* xpText;  // 0x50
-    bool editable;  // 0x58
-    uint8_t _pad_0x59[0x7];
-    ::pha::game::UnityEngine_UI_Button* editButton;  // 0x60
-    ::pha::game::UnityEngine_UI_Button* playerPhotoButton;  // 0x68
-    ::pha::game::UnityEngine_UI_Slider* xpSlider;  // 0x70
-    ::pha::game::ProfileCustomiser* customise;  // 0x78
-    Il2CppArray<::pha::game::Prestige*>* allPrestiges;  // 0x80
-    Il2CppArray<::pha::game::Prestige*>* allRoles;  // 0x88
-    ::pha::game::Network_PlayerSpot* playerSpot;  // 0x90
-    ::pha::game::Photon_Realtime_Player* photonPlayer;  // 0x98
-    ::pha::game::Prestige* prestige;  // 0xa0
-    ::pha::game::Prestige* role;  // 0xa8
-    ::pha::game::Prestige* theme;  // 0xb0
-    bool isAssigned;  // 0xb8
-    uint8_t _pad_0xb9[0x7];
-    ::pha::unity::Transform* voteTape;  // 0xc0
-    ::pha::unity::Vector3 voteTapeOriginalPosition;  // 0xc8
-    int32_t cardID;  // 0xd4
-    bool isMainBoardCard;  // 0xd8
+    ::pha::game::ProfileTheme* profileTheme;  // 0x28
+    Il2CppObject* characterImage;  // 0x30
+    Il2CppObject* nameText;  // 0x38
+    Il2CppObject* levelText;  // 0x40
+    Il2CppObject* xpText;  // 0x48
+    ::pha::game::CosmeticItemDB* cosmeticItemDB;  // 0x50
+    Il2CppObject* xpSlider;  // 0x58
+    ::pha::game::Network_PlayerSpot* playerSpot;  // 0x60
+    ::pha::game::Player* photonPlayer;  // 0x68
+    ::pha::game::Prestige* field_70;  // 0x70
+    ::pha::game::Prestige* field_78;  // 0x78
+    ::pha::game::Prestige* field_80;  // 0x80
+    bool field_88;  // 0x88
+    uint8_t _pad_0x89[0x7];
+    Il2CppObject* field_90;  // 0x90
+    Il2CppObject* field_98;  // 0x98
+    uint8_t _pad_0xa0[0x8];
+    int32_t cardID;  // 0xa8
+    bool field_ac;  // 0xac
+    uint8_t _pad_0xad[0x3];
+    Il2CppObject* field_b0;  // 0xb0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ProfileCard");
         return klass;
+    }
+    void SetPrestige(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestige", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void VoteContract(::pha::game::Contract* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VoteContract", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnvoteContract(::pha::game::Contract* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnvoteContract", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -78,8 +92,15 @@ struct ProfileCard : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void AssignPlayer(::pha::game::Network_PlayerSpot* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AssignPlayer", 1);
+    void SetRoleNetworked(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRoleNetworked", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ForcePhotoIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForcePhotoIndex", 1);
         if (!method) {
             return;
         }
@@ -92,29 +113,36 @@ struct ProfileCard : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void UpdateRoles() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRoles", 0);
+    void SetBlankPortrait(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBlankPortrait", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void UnassignPlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UnassignPlayer", 0);
+    void ResetContractVotes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetContractVotes", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* GetSingleplayerMessageInfo() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSingleplayerMessageInfo", 0);
+    void SetTheme(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTheme", 1);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this, a0);
     }
-    void SetRoleLocal(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetRoleLocal", 1);
+    void ChangeCharacterNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeCharacterNetworked", 1);
         if (!method) {
             return;
         }
@@ -127,19 +155,19 @@ struct ProfileCard : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetRoleNetworked(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetRoleNetworked", 2);
+    void SetPrestigeNetworked(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestigeNetworked", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void SetPrestigeLocal(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestigeLocal", 1);
+    void UnassignPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnassignPlayer", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
     void UpdateUI(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("UpdateUI", 1);
@@ -148,47 +176,12 @@ struct ProfileCard : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetPrestige(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestige", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetPrestigeNetworked(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPrestigeNetworked", 2);
+    void SetThemeNetworked(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetThemeNetworked", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
-    }
-    void SetThemeLocal(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetThemeLocal", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetTheme(::pha::game::Prestige* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetTheme", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetThemeNetworked(int32_t a0, bool a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetThemeNetworked", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void SetLevelNumbers(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetLevelNumbers", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void ChangeCharacter() {
         static const il2cpp::Method method = StaticClass().GetMethod("ChangeCharacter", 0);
@@ -197,74 +190,33 @@ struct ProfileCard : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void ChangeCharacterNetworked(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeCharacterNetworked", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetCharacterIcon(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetCharacterIcon", 1);
+    void AssignPlayer(::pha::game::Network_PlayerSpot* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignPlayer", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void ResetContract() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetContract", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void VoteContract(::pha::game::Contract* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("VoteContract", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool HasPlayerUnlockedRole() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasPlayerUnlockedRole", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void ResetBadges() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetBadges", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    uint8_t _tail_0xd9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(ProfileCard, characterIcons) == 0x28, "ProfileCard.characterIcons");
-static_assert(offsetof(ProfileCard, profileTheme) == 0x30, "ProfileCard.profileTheme");
-static_assert(offsetof(ProfileCard, characterIcon) == 0x38, "ProfileCard.characterIcon");
-static_assert(offsetof(ProfileCard, nameText) == 0x40, "ProfileCard.nameText");
-static_assert(offsetof(ProfileCard, levelText) == 0x48, "ProfileCard.levelText");
-static_assert(offsetof(ProfileCard, xpText) == 0x50, "ProfileCard.xpText");
-static_assert(offsetof(ProfileCard, editable) == 0x58, "ProfileCard.editable");
-static_assert(offsetof(ProfileCard, editButton) == 0x60, "ProfileCard.editButton");
-static_assert(offsetof(ProfileCard, playerPhotoButton) == 0x68, "ProfileCard.playerPhotoButton");
-static_assert(offsetof(ProfileCard, xpSlider) == 0x70, "ProfileCard.xpSlider");
-static_assert(offsetof(ProfileCard, customise) == 0x78, "ProfileCard.customise");
-static_assert(offsetof(ProfileCard, allPrestiges) == 0x80, "ProfileCard.allPrestiges");
-static_assert(offsetof(ProfileCard, allRoles) == 0x88, "ProfileCard.allRoles");
-static_assert(offsetof(ProfileCard, playerSpot) == 0x90, "ProfileCard.playerSpot");
-static_assert(offsetof(ProfileCard, photonPlayer) == 0x98, "ProfileCard.photonPlayer");
-static_assert(offsetof(ProfileCard, prestige) == 0xa0, "ProfileCard.prestige");
-static_assert(offsetof(ProfileCard, role) == 0xa8, "ProfileCard.role");
-static_assert(offsetof(ProfileCard, theme) == 0xb0, "ProfileCard.theme");
-static_assert(offsetof(ProfileCard, isAssigned) == 0xb8, "ProfileCard.isAssigned");
-static_assert(offsetof(ProfileCard, voteTape) == 0xc0, "ProfileCard.voteTape");
-static_assert(offsetof(ProfileCard, voteTapeOriginalPosition) == 0xc8, "ProfileCard.voteTapeOriginalPosition");
-static_assert(offsetof(ProfileCard, cardID) == 0xd4, "ProfileCard.cardID");
-static_assert(offsetof(ProfileCard, isMainBoardCard) == 0xd8, "ProfileCard.isMainBoardCard");
-static_assert(sizeof(ProfileCard) == 0xe0, "sizeof(ProfileCard)");
+static_assert(offsetof(ProfileCard, profileTheme) == 0x28, "ProfileCard.profileTheme");
+static_assert(offsetof(ProfileCard, characterImage) == 0x30, "ProfileCard.characterImage");
+static_assert(offsetof(ProfileCard, nameText) == 0x38, "ProfileCard.nameText");
+static_assert(offsetof(ProfileCard, levelText) == 0x40, "ProfileCard.levelText");
+static_assert(offsetof(ProfileCard, xpText) == 0x48, "ProfileCard.xpText");
+static_assert(offsetof(ProfileCard, cosmeticItemDB) == 0x50, "ProfileCard.cosmeticItemDB");
+static_assert(offsetof(ProfileCard, xpSlider) == 0x58, "ProfileCard.xpSlider");
+static_assert(offsetof(ProfileCard, playerSpot) == 0x60, "ProfileCard.playerSpot");
+static_assert(offsetof(ProfileCard, photonPlayer) == 0x68, "ProfileCard.photonPlayer");
+static_assert(offsetof(ProfileCard, field_70) == 0x70, "ProfileCard.field_70");
+static_assert(offsetof(ProfileCard, field_78) == 0x78, "ProfileCard.field_78");
+static_assert(offsetof(ProfileCard, field_80) == 0x80, "ProfileCard.field_80");
+static_assert(offsetof(ProfileCard, field_88) == 0x88, "ProfileCard.field_88");
+static_assert(offsetof(ProfileCard, field_90) == 0x90, "ProfileCard.field_90");
+static_assert(offsetof(ProfileCard, field_98) == 0x98, "ProfileCard.field_98");
+static_assert(offsetof(ProfileCard, cardID) == 0xa8, "ProfileCard.cardID");
+static_assert(offsetof(ProfileCard, field_ac) == 0xac, "ProfileCard.field_ac");
+static_assert(offsetof(ProfileCard, field_b0) == 0xb0, "ProfileCard.field_b0");
 
 }  // namespace pha::game

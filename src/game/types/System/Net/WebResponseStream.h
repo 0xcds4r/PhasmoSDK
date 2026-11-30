@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,33 +30,220 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_WebCompletionSource;
-struct System_Net_WebHeaderCollection;
-struct System_Net_WebReadStream;
-struct System_Net_WebRequestStream;
-struct System_Version;
-
-struct alignas(8) System_Net_WebResponseStream : ::pha::game::System_Net_WebConnectionStream {
-    ::pha::game::System_Net_WebReadStream* innerStream;  // 0x58
+#pragma pack(push, 1)
+struct System_Net_WebResponseStream : ::pha::game::System_Net_WebConnectionStream {
+    uint8_t _pad_0x50[0x8];
+    Il2CppObject* innerStream;  // 0x58
     bool nextReadCalled;  // 0x60
     bool bufferedEntireContent;  // 0x61
     uint8_t _pad_0x62[0x6];
-    ::pha::game::System_Net_WebCompletionSource* pendingRead;  // 0x68
+    Il2CppObject* pendingRead;  // 0x68
     Il2CppObject* locker;  // 0x70
     int32_t nestedRead;  // 0x78
     bool read_eof;  // 0x7c
-    uint8_t _pad_0x7d[0x3];
-    ::pha::game::System_Net_WebRequestStream* _RequestStream_k__BackingField;  // 0x80
-    ::pha::game::System_Net_WebHeaderCollection* _Headers_k__BackingField;  // 0x88
-    int32_t _StatusCode_k__BackingField;  // 0x90
-    uint8_t _pad_0x94[0x4];
-    ::pha::il2cpp::Il2CppString* _StatusDescription_k__BackingField;  // 0x98
-    ::pha::game::System_Version* _Version_k__BackingField;  // 0xa0
-    bool _KeepAlive_k__BackingField;  // 0xa8
-    bool _ChunkedRead_k__BackingField;  // 0xa9
-    uint8_t _tail_0xaa[0x6];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebResponseStream");
+        return klass;
+    }
+    Il2CppObject* get_RequestStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequestStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Headers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Headers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Headers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Headers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_StatusCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StatusCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_StatusCode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_StatusCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_StatusDescription() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StatusDescription", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_StatusDescription(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_StatusDescription", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Version(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Version", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_KeepAlive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeepAlive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_KeepAlive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeepAlive", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CanRead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanRead", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanWrite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanWrite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_ChunkedRead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChunkedRead", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ChunkedRead(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ChunkedRead", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ReadAsync(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* ProcessRead(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessRead", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool TryReadFromBufferedContent(uint8_t a0, int32_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadFromBufferedContent", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool get_ExpectContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExpectContent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Initialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ReadAllAsyncInner(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAllAsyncInner", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadAllAsync(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAllAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* WriteAsync(uint8_t a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void Close_internal(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close_internal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetReadException(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReadException", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* InitReadAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitReadAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool GetResponse(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponse", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0x7d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebResponseStream) == 0xb0, "sizeof(System_Net_WebResponseStream)");
+static_assert(offsetof(System_Net_WebResponseStream, innerStream) == 0x58, "System_Net_WebResponseStream.innerStream");
+static_assert(offsetof(System_Net_WebResponseStream, nextReadCalled) == 0x60, "System_Net_WebResponseStream.nextReadCalled");
+static_assert(offsetof(System_Net_WebResponseStream, bufferedEntireContent) == 0x61, "System_Net_WebResponseStream.bufferedEntireContent");
+static_assert(offsetof(System_Net_WebResponseStream, pendingRead) == 0x68, "System_Net_WebResponseStream.pendingRead");
+static_assert(offsetof(System_Net_WebResponseStream, locker) == 0x70, "System_Net_WebResponseStream.locker");
+static_assert(offsetof(System_Net_WebResponseStream, nestedRead) == 0x78, "System_Net_WebResponseStream.nestedRead");
+static_assert(offsetof(System_Net_WebResponseStream, read_eof) == 0x7c, "System_Net_WebResponseStream.read_eof");
 
 }  // namespace pha::game

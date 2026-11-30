@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/ReadOnlySpan_char_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Interop_NtDll_FILE_FULL_DIR_INFORMATION;
-
-struct alignas(8) System_IO_Enumeration_FileSystemEntry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Interop_NtDll_FILE_FULL_DIR_INFORMATION* _info;  // 0x10
-    ::pha::game::System_ReadOnlySpan_char_ _Directory_k__BackingField;  // 0x18
-    ::pha::game::System_ReadOnlySpan_char_ _RootDirectory_k__BackingField;  // 0x28
-    ::pha::game::System_ReadOnlySpan_char_ _OriginalRootDirectory_k__BackingField;  // 0x38
+#pragma pack(push, 1)
+struct System_IO_Enumeration_FileSystemEntry {
+    Il2CppObject* _Directory_k__BackingField;  // 0x0
+    Il2CppObject* _RootDirectory_k__BackingField;  // 0x8
+    Il2CppObject* _OriginalRootDirectory_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Enumeration.FileSystemEntry");
+        return klass;
+    }
+    static void Initialize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* get_Directory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Directory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Directory(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Directory", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RootDirectory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RootDirectory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_RootDirectory(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RootDirectory", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_OriginalRootDirectory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OriginalRootDirectory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_OriginalRootDirectory(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OriginalRootDirectory", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_FileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Attributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Attributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsDirectory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDirectory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToSpecifiedFullPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToSpecifiedFullPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Enumeration_FileSystemEntry) == 0x48, "sizeof(System_IO_Enumeration_FileSystemEntry)");
+
 
 }  // namespace pha::game

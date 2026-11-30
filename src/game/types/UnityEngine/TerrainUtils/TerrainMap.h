@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,77 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_TerrainTileCoord__Terrain_;
-
-struct alignas(8) UnityEngine_TerrainUtils_TerrainMap : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 m_patchSize;  // 0x10
-    int32_t m_errorCode;  // 0x1c
-    ::pha::game::System_Collections_Generic_Dictionary_TerrainTileCoord__Terrain_* m_terrainTiles;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_TerrainUtils_TerrainMap : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_patchSize;  // 0x10
+    uint8_t _pad_0x18[0x4];
+    Il2CppObject* m_errorCode;  // 0x1c
+    Il2CppObject* m_terrainTiles() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TerrainUtils.TerrainMap");
+        return klass;
+    }
+    Il2CppObject* GetTerrain(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTerrain", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* CreateFromPlacement(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFromPlacement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateFromPlacement(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFromPlacement", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    Il2CppObject* get_terrainTiles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_terrainTiles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddTerrainInternal(int32_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTerrainInternal", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool TryToAddTerrain(int32_t a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryToAddTerrain", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void ValidateTerrain(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateTerrain", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Validate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TerrainUtils_TerrainMap) == 0x28, "sizeof(UnityEngine_TerrainUtils_TerrainMap)");
+static_assert(offsetof(UnityEngine_TerrainUtils_TerrainMap, m_patchSize) == 0x10, "UnityEngine_TerrainUtils_TerrainMap.m_patchSize");
+static_assert(offsetof(UnityEngine_TerrainUtils_TerrainMap, m_errorCode) == 0x1c, "UnityEngine_TerrainUtils_TerrainMap.m_errorCode");
 
 }  // namespace pha::game

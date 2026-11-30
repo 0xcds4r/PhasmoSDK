@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,94 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_TMP_DefaultControls : ::pha::il2cpp::Il2CppObject {
-};
+struct TMP_DefaultControls_Resources;
 
-static_assert(sizeof(TMPro_TMP_DefaultControls) == 0x10, "sizeof(TMPro_TMP_DefaultControls)");
+#pragma pack(push, 1)
+struct TMPro_TMP_DefaultControls : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_DefaultControls");
+        return klass;
+    }
+    static Il2CppObject* CreateUIElementRoot(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUIElementRoot", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CreateUIObject(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUIObject", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void SetDefaultTextValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaultTextValues", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetDefaultColorTransitionValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaultColorTransitionValues", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetParentAndAlign(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParentAndAlign", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetLayerRecursively(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLayerRecursively", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* CreateScrollbar(::pha::game::TMP_DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateScrollbar", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateButton(::pha::game::TMP_DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateButton", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateText(::pha::game::TMP_DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateText", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateInputField(::pha::game::TMP_DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInputField", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateDropdown(::pha::game::TMP_DefaultControls_Resources* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDropdown", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

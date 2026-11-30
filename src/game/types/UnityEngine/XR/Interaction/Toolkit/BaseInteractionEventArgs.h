@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_IXRInteractable;
-struct UnityEngine_XR_Interaction_Toolkit_IXRInteractor;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_BaseInteractionEventArgs : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractor* _interactorObject_k__BackingField;  // 0x10
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractable* _interactableObject_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_BaseInteractionEventArgs : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _interactorObject_k__BackingField;  // 0x10
+    Il2CppObject* _interactableObject_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.BaseInteractionEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_interactorObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactorObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_interactorObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactorObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_interactableObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactableObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_interactableObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactableObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_interactor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_interactor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_interactable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_interactable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_BaseInteractionEventArgs) == 0x20, "sizeof(UnityEngine_XR_Interaction_Toolkit_BaseInteractionEventArgs)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_BaseInteractionEventArgs, _interactorObject_k__BackingField) == 0x10, "UnityEngine_XR_Interaction_Toolkit_BaseInteractionEventArgs.<interactorObject>k__BackingField");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_BaseInteractionEventArgs, _interactableObject_k__BackingField) == 0x18, "UnityEngine_XR_Interaction_Toolkit_BaseInteractionEventArgs.<interactableObject>k__BackingField");
 
 }  // namespace pha::game

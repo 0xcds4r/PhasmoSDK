@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Wire_Internal_WireMessage;
-
-struct alignas(8) Unity_Services_Wire_Protocol_Internal_Publication : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Wire_Internal_WireMessage* data;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Protocol_Internal_Publication : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* data;  // 0x10
     uint64_t offset;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Protocol.Internal.Publication");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Protocol_Internal_Publication) == 0x20, "sizeof(Unity_Services_Wire_Protocol_Internal_Publication)");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_Publication, data) == 0x10, "Unity_Services_Wire_Protocol_Internal_Publication.data");
+static_assert(offsetof(Unity_Services_Wire_Protocol_Internal_Publication, offset) == 0x18, "Unity_Services_Wire_Protocol_Internal_Publication.offset");
 
 }  // namespace pha::game

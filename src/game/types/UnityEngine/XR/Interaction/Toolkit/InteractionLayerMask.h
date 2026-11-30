@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_XR_Interaction_Toolkit_InteractionLayerMask {
     uint32_t m_Bits;  // 0x0
     int32_t m_Mask;  // 0x4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.InteractionLayerMask");
+        return klass;
+    }
+    static Il2CppObject* op_Implicit(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    int32_t get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_value(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppString* LayerToName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LayerToName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t NameToLayer(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NameToLayer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetMask(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMask", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void OnAfterDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAfterDeserialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBeforeSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_InteractionLayerMask) == 0x8, "sizeof(UnityEngine_XR_Interaction_Toolkit_InteractionLayerMask)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_InteractionLayerMask, m_Bits) == 0x0, "UnityEngine_XR_Interaction_Toolkit_InteractionLayerMask.m_Bits");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_InteractionLayerMask, m_Mask) == 0x4, "UnityEngine_XR_Interaction_Toolkit_InteractionLayerMask.m_Mask");
 
 }  // namespace pha::game

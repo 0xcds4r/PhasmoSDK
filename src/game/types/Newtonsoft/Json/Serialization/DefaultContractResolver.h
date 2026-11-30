@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,424 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_DefaultJsonNameTable;
-struct Newtonsoft_Json_Serialization_NamingStrategy;
-struct Newtonsoft_Json_Utilities_ThreadSafeStore_Type__JsonContract_;
-
-struct alignas(8) Newtonsoft_Json_Serialization_DefaultContractResolver : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Newtonsoft_Json_DefaultJsonNameTable* _nameTable;  // 0x10
-    ::pha::game::Newtonsoft_Json_Utilities_ThreadSafeStore_Type__JsonContract_* _contractCache;  // 0x18
-    int32_t _DefaultMembersSearchFlags_k__BackingField;  // 0x20
-    bool _SerializeCompilerGeneratedMembers_k__BackingField;  // 0x24
-    bool _IgnoreSerializableInterface_k__BackingField;  // 0x25
-    bool _IgnoreSerializableAttribute_k__BackingField;  // 0x26
-    bool _IgnoreIsSpecifiedMembers_k__BackingField;  // 0x27
-    bool _IgnoreShouldSerializeMembers_k__BackingField;  // 0x28
-    uint8_t _pad_0x29[0x7];
-    ::pha::game::Newtonsoft_Json_Serialization_NamingStrategy* _NamingStrategy_k__BackingField;  // 0x30
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_DefaultContractResolver : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _nameTable;  // 0x10
+    Il2CppObject* _contractCache;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.DefaultContractResolver");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_DefaultMembersSearchFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultMembersSearchFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DefaultMembersSearchFlags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DefaultMembersSearchFlags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SerializeCompilerGeneratedMembers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SerializeCompilerGeneratedMembers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IgnoreSerializableInterface() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreSerializableInterface", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IgnoreSerializableAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreSerializableAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IgnoreSerializableAttribute(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IgnoreSerializableAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IgnoreIsSpecifiedMembers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreIsSpecifiedMembers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IgnoreShouldSerializeMembers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreShouldSerializeMembers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_NamingStrategy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamingStrategy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_NamingStrategy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NamingStrategy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ResolveContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveContract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool FilterMembers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FilterMembers", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* GetSerializableMembers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSerializableMembers", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool ShouldSerializeEntityMember(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldSerializeEntityMember", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* CreateObjectContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateObjectContract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void ThrowUnableToSerializeError(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowUnableToSerializeError", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppObject* GetExtensionDataMemberForType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExtensionDataMemberForType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void SetExtensionDataDelegates(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetExtensionDataDelegates", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppObject* GetAttributeConstructor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttributeConstructor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetImmutableConstructor(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetImmutableConstructor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetParameterizedConstructor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParameterizedConstructor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateConstructorParameters(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateConstructorParameters", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* MatchProperty(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchProperty", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* CreatePropertyFromConstructorParameter(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePropertyFromConstructorParameter", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ResolveContractConverter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveContractConverter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetDefaultCreator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultCreator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void InitializeContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeContract", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResolveCallbackMethods(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveCallbackMethods", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetCallbackMethodsForType(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCallbackMethodsForType", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    static bool IsConcurrentOrObservableCollection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsConcurrentOrObservableCollection", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool ShouldSkipDeserialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldSkipDeserialized", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool ShouldSkipSerializing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldSkipSerializing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* GetClassHierarchyForType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClassHierarchyForType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateDictionaryContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDictionaryContract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateArrayContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateArrayContract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreatePrimitiveContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePrimitiveContract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateLinqContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateLinqContract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateISerializableContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateISerializableContract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateDynamicContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDynamicContract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateStringContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateStringContract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateContract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool IsJsonPrimitiveType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsJsonPrimitiveType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsIConvertible(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsIConvertible", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool CanConvertToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanConvertToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValidCallback(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidCallback", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppString* GetClrTypeFullName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClrTypeFullName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    Il2CppObject* CreateProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateProperties", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetNameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateMemberValueProvider(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMemberValueProvider", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateProperty(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateProperty", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SetPropertySettingsFromAttributes(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPropertySettingsFromAttributes", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppObject* CreateShouldSerializeTest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateShouldSerializeTest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetIsSpecifiedActions(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIsSpecifiedActions", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppString* ResolvePropertyName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolvePropertyName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ResolveExtensionDataName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveExtensionDataName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ResolveDictionaryKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveDictionaryKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetResolvedPropertyName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResolvedPropertyName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_DefaultContractResolver) == 0x38, "sizeof(Newtonsoft_Json_Serialization_DefaultContractResolver)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_DefaultContractResolver, _nameTable) == 0x10, "Newtonsoft_Json_Serialization_DefaultContractResolver._nameTable");
+static_assert(offsetof(Newtonsoft_Json_Serialization_DefaultContractResolver, _contractCache) == 0x18, "Newtonsoft_Json_Serialization_DefaultContractResolver._contractCache");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FABRIK;
-
-struct alignas(8) RootMotion_FinalIK_FABRIKChain : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::RootMotion_FinalIK_FABRIK* ik;  // 0x10
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_FABRIKChain : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* ik;  // 0x10
     float pull;  // 0x18
     float pin;  // 0x1c
-    Il2CppArray<int32_t>* children;  // 0x20
+    int32_t children;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.FABRIKChain");
+        return klass;
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Initiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Stage1(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stage1", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Stage2(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stage2", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetCentroid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCentroid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_FABRIKChain) == 0x28, "sizeof(RootMotion_FinalIK_FABRIKChain)");
+static_assert(offsetof(RootMotion_FinalIK_FABRIKChain, ik) == 0x10, "RootMotion_FinalIK_FABRIKChain.ik");
+static_assert(offsetof(RootMotion_FinalIK_FABRIKChain, pull) == 0x18, "RootMotion_FinalIK_FABRIKChain.pull");
+static_assert(offsetof(RootMotion_FinalIK_FABRIKChain, pin) == 0x1c, "RootMotion_FinalIK_FABRIKChain.pin");
+static_assert(offsetof(RootMotion_FinalIK_FABRIKChain, children) == 0x20, "RootMotion_FinalIK_FABRIKChain.children");
 
 }  // namespace pha::game

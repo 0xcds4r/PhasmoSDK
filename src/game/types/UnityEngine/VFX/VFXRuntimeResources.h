@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_ComputeShader;
-struct UnityEngine_Shader;
-
-struct alignas(8) UnityEngine_VFX_VFXRuntimeResources : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_ComputeShader* m_SDFRayMapCS;  // 0x18
-    ::pha::game::UnityEngine_ComputeShader* m_SDFNormalsCS;  // 0x20
-    ::pha::game::UnityEngine_Shader* m_SDFRayMapShader;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VFXRuntimeResources : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* m_SDFRayMapCS;  // 0x18
+    Il2CppObject* m_SDFNormalsCS;  // 0x20
+    Il2CppObject* m_SDFRayMapShader;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VFXRuntimeResources");
+        return klass;
+    }
+    Il2CppObject* get_sdfRayMapCS() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sdfRayMapCS", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sdfRayMapCS(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sdfRayMapCS", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sdfNormalsCS() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sdfNormalsCS", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sdfNormalsCS(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sdfNormalsCS", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sdfRayMapShader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sdfRayMapShader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sdfRayMapShader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sdfRayMapShader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_runtimeResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runtimeResources", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VFXRuntimeResources) == 0x30, "sizeof(UnityEngine_VFX_VFXRuntimeResources)");
+static_assert(offsetof(UnityEngine_VFX_VFXRuntimeResources, m_SDFRayMapCS) == 0x18, "UnityEngine_VFX_VFXRuntimeResources.m_SDFRayMapCS");
+static_assert(offsetof(UnityEngine_VFX_VFXRuntimeResources, m_SDFNormalsCS) == 0x20, "UnityEngine_VFX_VFXRuntimeResources.m_SDFNormalsCS");
+static_assert(offsetof(UnityEngine_VFX_VFXRuntimeResources, m_SDFRayMapShader) == 0x28, "UnityEngine_VFX_VFXRuntimeResources.m_SDFRayMapShader");
 
 }  // namespace pha::game

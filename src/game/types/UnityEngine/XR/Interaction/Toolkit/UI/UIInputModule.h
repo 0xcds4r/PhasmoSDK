@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,45 +30,603 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_GameObject__AxisEventData_;
-struct System_Action_GameObject__BaseEventData_;
-struct System_Action_GameObject__PointerEventData_;
-struct System_Action_PointerEventData__List_RaycastResult__;
-struct System_Collections_Generic_Dictionary_int__PointerEventData_;
-struct System_Collections_Generic_Dictionary_int__TrackedDeviceEventData_;
-struct UnityEngine_EventSystems_AxisEventData;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule : ::pha::game::UnityEngine_EventSystems_BaseInputModule {
-    float m_ClickSpeed;  // 0x58
-    float m_MoveDeadzone;  // 0x5c
-    float m_RepeatDelay;  // 0x60
-    float m_RepeatRate;  // 0x64
-    float m_TrackedDeviceDragThresholdMultiplier;  // 0x68
-    float m_TrackedScrollDeltaMultiplier;  // 0x6c
-    ::pha::unity::Camera* m_UICamera;  // 0x70
-    ::pha::unity::Camera* m_MainCameraCache;  // 0x78
-    ::pha::game::UnityEngine_EventSystems_AxisEventData* m_CachedAxisEvent;  // 0x80
-    ::pha::game::System_Collections_Generic_Dictionary_int__PointerEventData_* m_PointerEventByPointerId;  // 0x88
-    ::pha::game::System_Collections_Generic_Dictionary_int__TrackedDeviceEventData_* m_TrackedDeviceEventByPointerId;  // 0x90
-    ::pha::game::System_Action_PointerEventData__List_RaycastResult__* finalizeRaycastResults;  // 0x98
-    ::pha::game::System_Action_GameObject__PointerEventData_* pointerEnter;  // 0xa0
-    ::pha::game::System_Action_GameObject__PointerEventData_* pointerExit;  // 0xa8
-    ::pha::game::System_Action_GameObject__PointerEventData_* pointerDown;  // 0xb0
-    ::pha::game::System_Action_GameObject__PointerEventData_* pointerUp;  // 0xb8
-    ::pha::game::System_Action_GameObject__PointerEventData_* pointerClick;  // 0xc0
-    ::pha::game::System_Action_GameObject__PointerEventData_* pointerMove;  // 0xc8
-    ::pha::game::System_Action_GameObject__PointerEventData_* initializePotentialDrag;  // 0xd0
-    ::pha::game::System_Action_GameObject__PointerEventData_* beginDrag;  // 0xd8
-    ::pha::game::System_Action_GameObject__PointerEventData_* drag;  // 0xe0
-    ::pha::game::System_Action_GameObject__PointerEventData_* endDrag;  // 0xe8
-    ::pha::game::System_Action_GameObject__PointerEventData_* drop;  // 0xf0
-    ::pha::game::System_Action_GameObject__PointerEventData_* scroll;  // 0xf8
-    ::pha::game::System_Action_GameObject__BaseEventData_* updateSelected;  // 0x100
-    ::pha::game::System_Action_GameObject__AxisEventData_* move;  // 0x108
-    ::pha::game::System_Action_GameObject__BaseEventData_* submit;  // 0x110
-    ::pha::game::System_Action_GameObject__BaseEventData_* cancel;  // 0x118
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule : ::pha::game::UnityEngine_EventSystems_BaseInputModule {
+    Il2CppObject* finalizeRaycastResults;  // 0x58
+    Il2CppObject* pointerEnter;  // 0x60
+    Il2CppObject* pointerExit;  // 0x68
+    Il2CppObject* pointerDown;  // 0x70
+    Il2CppObject* pointerUp;  // 0x78
+    Il2CppObject* pointerClick;  // 0x80
+    Il2CppObject* pointerMove;  // 0x88
+    Il2CppObject* initializePotentialDrag;  // 0x90
+    Il2CppObject* beginDrag;  // 0x98
+    Il2CppObject* drag;  // 0xa0
+    Il2CppObject* endDrag;  // 0xa8
+    Il2CppObject* drop;  // 0xb0
+    Il2CppObject* scroll;  // 0xb8
+    Il2CppObject* updateSelected;  // 0xc0
+    Il2CppObject* move;  // 0xc8
+    Il2CppObject* submit;  // 0xd0
+    Il2CppObject* cancel;  // 0xd8
+    float m_ClickSpeed;  // 0xe0
+    float m_MoveDeadzone;  // 0xe4
+    float m_RepeatDelay;  // 0xe8
+    float m_RepeatRate;  // 0xec
+    float m_TrackedDeviceDragThresholdMultiplier;  // 0xf0
+    float m_TrackedScrollDeltaMultiplier;  // 0xf4
+    float m_NonTrackedScrollDeltaMultiplier;  // 0xf8
+    bool m_BypassUIToolkitEvents;  // 0xfc
+    uint8_t _pad_0xfd[0x3];
+    Il2CppObject* m_UICamera;  // 0x100
+    Il2CppObject* m_MainCameraCache;  // 0x108
+    bool m_PrioritizeDistanceSorting;  // 0x110
+    uint8_t _pad_0x111[0x7];
+    Il2CppObject* m_CachedAxisEvent;  // 0x118
+    Il2CppObject* m_PointerEventByPointerId;  // 0x120
+    Il2CppObject* m_TrackedDeviceEventByPointerId;  // 0x128
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.UIInputModule");
+        return klass;
+    }
+    void add_finalizeRaycastResults(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_finalizeRaycastResults", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_finalizeRaycastResults(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_finalizeRaycastResults", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_pointerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_pointerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_pointerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_pointerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_pointerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_pointerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_pointerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_pointerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_pointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_pointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_pointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_pointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_pointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_pointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_pointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_pointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_pointerClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_pointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_pointerClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_pointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_pointerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_pointerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_pointerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_pointerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_initializePotentialDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_initializePotentialDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_initializePotentialDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_initializePotentialDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_beginDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_beginDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_beginDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_beginDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_drag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_drag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_drag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_drag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_endDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_endDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_endDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_endDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_drop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_drop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_drop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_drop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_scroll(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_scroll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_scroll(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_scroll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_updateSelected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_updateSelected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_updateSelected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_updateSelected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_move(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_move", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_move(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_move", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_submit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_submit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_submit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_submit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_cancel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_cancel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_cancel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_cancel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_clickSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clickSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_clickSpeed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clickSpeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_moveDeadzone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_moveDeadzone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_moveDeadzone(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_moveDeadzone", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_repeatDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_repeatDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_repeatDelay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_repeatDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_repeatRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_repeatRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_repeatRate(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_repeatRate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_trackedDeviceDragThresholdMultiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackedDeviceDragThresholdMultiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_trackedDeviceDragThresholdMultiplier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackedDeviceDragThresholdMultiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_trackedScrollDeltaMultiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackedScrollDeltaMultiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_trackedScrollDeltaMultiplier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackedScrollDeltaMultiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_nonTrackedScrollDeltaMultiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nonTrackedScrollDeltaMultiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_nonTrackedScrollDeltaMultiplier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_nonTrackedScrollDeltaMultiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_bypassUIToolkitEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bypassUIToolkitEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_bypassUIToolkitEvents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bypassUIToolkitEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uiCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uiCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_prioritizeDistanceSorting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_prioritizeDistanceSorting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_prioritizeDistanceSorting(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_prioritizeDistanceSorting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoProcess() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoProcess", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Process() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool SendUpdateEventToSelectedObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendUpdateEventToSelectedObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ActivateModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateModule", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetCurrentGameObject(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentGameObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsPointerOverGameObject(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPointerOverGameObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ProcessPointerState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessPointerState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessPointerMovement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessPointerMovement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessPointerButton(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessPointerButton", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ProcessPointerButtonDrag(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessPointerButtonDrag", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ProcessScrollWheel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessScrollWheel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessTrackedDevice(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessTrackedDevice", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool TryGetCamera(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetCamera", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void ProcessNavigationState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessNavigationState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemovePointerEventData(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePointerEventData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetOrCreateCachedPointerEvent(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrCreateCachedPointerEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetOrCreateCachedTrackedDeviceEvent(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrCreateCachedTrackedDeviceEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetOrCreateCachedAxisEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrCreateCachedAxisEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static bool CanTargetClickOnDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanTargetClickOnDown", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* ConvertPointerEventScrollDeltaToTicks(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertPointerEventScrollDeltaToTicks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule) == 0x120, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, finalizeRaycastResults) == 0x58, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.finalizeRaycastResults");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, pointerEnter) == 0x60, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.pointerEnter");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, pointerExit) == 0x68, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.pointerExit");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, pointerDown) == 0x70, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.pointerDown");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, pointerUp) == 0x78, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.pointerUp");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, pointerClick) == 0x80, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.pointerClick");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, pointerMove) == 0x88, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.pointerMove");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, initializePotentialDrag) == 0x90, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.initializePotentialDrag");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, beginDrag) == 0x98, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.beginDrag");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, drag) == 0xa0, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.drag");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, endDrag) == 0xa8, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.endDrag");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, drop) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.drop");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, scroll) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.scroll");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, updateSelected) == 0xc0, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.updateSelected");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, move) == 0xc8, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.move");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, submit) == 0xd0, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.submit");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, cancel) == 0xd8, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.cancel");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_ClickSpeed) == 0xe0, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_ClickSpeed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_MoveDeadzone) == 0xe4, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_MoveDeadzone");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_RepeatDelay) == 0xe8, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_RepeatDelay");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_RepeatRate) == 0xec, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_RepeatRate");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_TrackedDeviceDragThresholdMultiplier) == 0xf0, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_TrackedDeviceDragThresholdMultiplier");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_TrackedScrollDeltaMultiplier) == 0xf4, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_TrackedScrollDeltaMultiplier");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_NonTrackedScrollDeltaMultiplier) == 0xf8, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_NonTrackedScrollDeltaMultiplier");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_BypassUIToolkitEvents) == 0xfc, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_BypassUIToolkitEvents");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_UICamera) == 0x100, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_UICamera");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_MainCameraCache) == 0x108, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_MainCameraCache");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_PrioritizeDistanceSorting) == 0x110, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_PrioritizeDistanceSorting");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_CachedAxisEvent) == 0x118, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_CachedAxisEvent");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_PointerEventByPointerId) == 0x120, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_PointerEventByPointerId");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule, m_TrackedDeviceEventByPointerId) == 0x128, "UnityEngine_XR_Interaction_Toolkit_UI_UIInputModule.m_TrackedDeviceEventByPointerId");
 
 }  // namespace pha::game

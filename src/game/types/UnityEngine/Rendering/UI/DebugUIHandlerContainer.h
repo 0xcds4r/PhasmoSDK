@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RectTransform;
-
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerContainer : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_RectTransform* contentHolder;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerContainer : ::pha::unity::MonoBehaviour {
+    Il2CppObject* contentHolder;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerContainer");
+        return klass;
+    }
+    Il2CppObject* GetFirstItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFirstItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetLastItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastItem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsDirectChild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDirectChild", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetActiveChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActiveChildren", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerContainer) == 0x28, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerContainer)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerContainer, contentHolder) == 0x20, "UnityEngine_Rendering_UI_DebugUIHandlerContainer.contentHolder");
 
 }  // namespace pha::game

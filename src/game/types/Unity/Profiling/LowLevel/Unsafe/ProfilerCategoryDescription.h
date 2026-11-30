@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Profiling_LowLevel_Unsafe_ProfilerCategoryDescription : ::pha::il2cpp::Il2CppObject {
-    uint16_t Id;  // 0x10
-    uint16_t Flags;  // 0x12
-    ::pha::unity::Color32 Color;  // 0x14
-    int32_t reserved0;  // 0x18
-    int32_t NameUtf8Len;  // 0x1c
-    void* NameUtf8;  // 0x20
+#pragma pack(push, 1)
+struct Unity_Profiling_LowLevel_Unsafe_ProfilerCategoryDescription {
+    uint16_t Id;  // 0x0
+    uint16_t Flags;  // 0x2
+    Il2CppObject* Color;  // 0x4
+    int32_t reserved0() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    int32_t NameUtf8Len;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Profiling.LowLevel.Unsafe.ProfilerCategoryDescription");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Profiling_LowLevel_Unsafe_ProfilerCategoryDescription) == 0x28, "sizeof(Unity_Profiling_LowLevel_Unsafe_ProfilerCategoryDescription)");
+static_assert(offsetof(Unity_Profiling_LowLevel_Unsafe_ProfilerCategoryDescription, Id) == 0x0, "Unity_Profiling_LowLevel_Unsafe_ProfilerCategoryDescription.Id");
+static_assert(offsetof(Unity_Profiling_LowLevel_Unsafe_ProfilerCategoryDescription, Flags) == 0x2, "Unity_Profiling_LowLevel_Unsafe_ProfilerCategoryDescription.Flags");
+static_assert(offsetof(Unity_Profiling_LowLevel_Unsafe_ProfilerCategoryDescription, Color) == 0x4, "Unity_Profiling_LowLevel_Unsafe_ProfilerCategoryDescription.Color");
+static_assert(offsetof(Unity_Profiling_LowLevel_Unsafe_ProfilerCategoryDescription, NameUtf8Len) == 0xc, "Unity_Profiling_LowLevel_Unsafe_ProfilerCategoryDescription.NameUtf8Len");
 
 }  // namespace pha::game

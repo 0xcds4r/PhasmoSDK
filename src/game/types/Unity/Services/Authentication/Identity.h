@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_Identity : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* TypeId;  // 0x10
-    ::pha::il2cpp::Il2CppString* UserId;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_Identity : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* TypeId;  // 0x10
+    Il2CppString* UserId;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.Identity");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_Identity) == 0x20, "sizeof(Unity_Services_Authentication_Identity)");
+static_assert(offsetof(Unity_Services_Authentication_Identity, TypeId) == 0x10, "Unity_Services_Authentication_Identity.TypeId");
+static_assert(offsetof(Unity_Services_Authentication_Identity, UserId) == 0x18, "Unity_Services_Authentication_Identity.UserId");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_ZipHelper : ::pha::il2cpp::Il2CppObject {
-};
+struct Stream;
 
-static_assert(sizeof(System_IO_Compression_ZipHelper) == 0x10, "sizeof(System_IO_Compression_ZipHelper)");
+#pragma pack(push, 1)
+struct System_IO_Compression_ZipHelper : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.ZipHelper");
+        return klass;
+    }
+    static bool RequiresUnicode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequiresUnicode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void ReadBytes(::pha::game::Stream* a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBytes", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* DosTimeToDateTime(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DosTimeToDateTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static uint32_t DateTimeToDosTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DateTimeToDosTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static bool SeekBackwardsToSignature(::pha::game::Stream* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SeekBackwardsToSignature", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void AdvanceToPosition(::pha::game::Stream* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdvanceToPosition", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool SeekBackwardsAndRead(::pha::game::Stream* a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SeekBackwardsAndRead", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

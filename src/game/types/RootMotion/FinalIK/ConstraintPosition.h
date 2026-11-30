@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_ConstraintPosition : ::pha::game::RootMotion_FinalIK_Constraint {
-    ::pha::unity::Vector3 position;  // 0x20
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_ConstraintPosition : ::pha::game::RootMotion_FinalIK_Constraint {
+    Il2CppObject* position;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.ConstraintPosition");
+        return klass;
+    }
+    void UpdateConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateConstraint", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_ConstraintPosition) == 0x30, "sizeof(RootMotion_FinalIK_ConstraintPosition)");
+static_assert(offsetof(RootMotion_FinalIK_ConstraintPosition, position) == 0x20, "RootMotion_FinalIK_ConstraintPosition.position");
 
 }  // namespace pha::game

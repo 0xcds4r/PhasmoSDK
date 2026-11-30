@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_VFX_VisualEffectControlTrack : ::pha::game::UnityEngine_Timeline_TrackAsset {
-    int32_t m_VFXVersion;  // 0xa8
-    int32_t reinit;  // 0xac
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VisualEffectControlTrack : ::pha::game::UnityEngine_Timeline_TrackAsset {
+    uint8_t _pad_0x90[0x10];
+    int32_t m_VFXVersion;  // 0xa0
+    ::pha::game::VisualEffectControlTrack_ReinitMode reinit;  // 0xa4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VisualEffectControlTrack");
+        return klass;
+    }
+    bool IsUpToDate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUpToDate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnBeforeTrackSerialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeTrackSerialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateTrackMixer(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTrackMixer", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void GatherProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GatherProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VisualEffectControlTrack) == 0xb0, "sizeof(UnityEngine_VFX_VisualEffectControlTrack)");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrack, m_VFXVersion) == 0xa0, "UnityEngine_VFX_VisualEffectControlTrack.m_VFXVersion");
+static_assert(offsetof(UnityEngine_VFX_VisualEffectControlTrack, reinit) == 0xa4, "UnityEngine_VFX_VisualEffectControlTrack.reinit");
 
 }  // namespace pha::game

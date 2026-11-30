@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,102 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyChangedEventHandler;
-struct System_Dynamic_ExpandoObject_ExpandoData;
+struct ExpandoObject_ExpandoData;
 
-struct alignas(8) System_Dynamic_ExpandoObject : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Dynamic_ExpandoObject : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* LockObject;  // 0x10
-    ::pha::game::System_Dynamic_ExpandoObject_ExpandoData* _data;  // 0x18
+    ::pha::game::ExpandoObject_ExpandoData* _data;  // 0x18
     int32_t _count;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_ComponentModel_PropertyChangedEventHandler* _propertyChanged;  // 0x28
+    Il2CppObject* _propertyChanged;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Dynamic.ExpandoObject");
+        return klass;
+    }
+    bool TryGetValue(Il2CppObject* a0, int32_t a1, Il2CppString* a2, bool a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetValue", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    void TrySetValue(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, Il2CppString* a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetValue", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    bool TryDeleteValue(Il2CppObject* a0, int32_t a1, Il2CppString* a2, bool a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryDeleteValue", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4);
+    }
+    bool IsDeletedMember(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDeletedMember", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_Class() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Class", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::ExpandoObject_ExpandoData* PromoteClassCore(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PromoteClassCore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::ExpandoObject_ExpandoData*>(this, a0, a1);
+    }
+    void PromoteClass(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PromoteClass", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void TryAddMember(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryAddMember", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool TryGetValueForKey(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetValueForKey", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool ExpandoContainsKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpandoContainsKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetExpandoEnumerator(::pha::game::ExpandoObject_ExpandoData* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExpandoEnumerator", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Dynamic_ExpandoObject) == 0x30, "sizeof(System_Dynamic_ExpandoObject)");
+static_assert(offsetof(System_Dynamic_ExpandoObject, LockObject) == 0x10, "System_Dynamic_ExpandoObject.LockObject");
+static_assert(offsetof(System_Dynamic_ExpandoObject, _data) == 0x18, "System_Dynamic_ExpandoObject._data");
+static_assert(offsetof(System_Dynamic_ExpandoObject, _count) == 0x20, "System_Dynamic_ExpandoObject._count");
+static_assert(offsetof(System_Dynamic_ExpandoObject, _propertyChanged) == 0x28, "System_Dynamic_ExpandoObject._propertyChanged");
 
 }  // namespace pha::game

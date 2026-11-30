@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_DropdownMenuEventInfo : ::pha::il2cpp::Il2CppObject {
-    int32_t _modifiers_k__BackingField;  // 0x10
-    ::pha::unity::Vector2 _mousePosition_k__BackingField;  // 0x14
-    ::pha::unity::Vector2 _localMousePosition_k__BackingField;  // 0x1c
-    uint16_t _character_k__BackingField;  // 0x24
-    uint8_t _pad_0x26[0x2];
-    int32_t _keyCode_k__BackingField;  // 0x28
-    uint8_t _tail_0x2c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_DropdownMenuEventInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _modifiers_k__BackingField;  // 0x10
+    Il2CppObject* _mousePosition_k__BackingField;  // 0x18
+    Il2CppObject* _localMousePosition_k__BackingField;  // 0x20
+    char16_t _character_k__BackingField;  // 0x28
+    uint8_t _pad_0x2a[0x6];
+    Il2CppObject* _keyCode_k__BackingField;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.DropdownMenuEventInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_DropdownMenuEventInfo) == 0x30, "sizeof(UnityEngine_UIElements_DropdownMenuEventInfo)");
+
 
 }  // namespace pha::game

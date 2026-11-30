@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_Action__LinkedListNode_Action__;
-struct System_Collections_Generic_LinkedList_Action_;
-
-struct alignas(8) TMPro_FastAction : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_LinkedList_Action_* delegates;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_Action__LinkedListNode_Action__* lookup;  // 0x18
+#pragma pack(push, 1)
+struct TMPro_FastAction : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* delegates;  // 0x10
+    Il2CppObject* lookup;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.FastAction");
+        return klass;
+    }
+    void Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Call() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Call", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_FastAction) == 0x20, "sizeof(TMPro_FastAction)");
+static_assert(offsetof(TMPro_FastAction, delegates) == 0x10, "TMPro_FastAction.delegates");
+static_assert(offsetof(TMPro_FastAction, lookup) == 0x18, "TMPro_FastAction.lookup");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,16 +31,19 @@ using il2cpp::Il2CppString;
 struct Prestige;
 struct ProfileTheme;
 
+#pragma pack(push, 1)
 struct PrestigeScreen : ::pha::unity::MonoBehaviour {
     ::pha::game::ProfileTheme* currentPrestigeTheme;  // 0x20
     ::pha::game::ProfileTheme* nextPrestigeTheme;  // 0x28
-    Il2CppArray<::pha::game::Prestige*>* allPrestiges;  // 0x30
+    ::pha::game::Prestige* allPrestiges;  // 0x30
+    Il2CppObject* normalDescription;  // 0x38
+    Il2CppObject* maxAchievedDescription;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PrestigeScreen");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void Prestige() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Prestige", 0);
         if (!method) {
             return;
         }
@@ -52,18 +56,20 @@ struct PrestigeScreen : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppObject*>(this);
     }
-    void Prestige() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Prestige", 0);
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PrestigeScreen, currentPrestigeTheme) == 0x20, "PrestigeScreen.currentPrestigeTheme");
 static_assert(offsetof(PrestigeScreen, nextPrestigeTheme) == 0x28, "PrestigeScreen.nextPrestigeTheme");
 static_assert(offsetof(PrestigeScreen, allPrestiges) == 0x30, "PrestigeScreen.allPrestiges");
-static_assert(sizeof(PrestigeScreen) == 0x38, "sizeof(PrestigeScreen)");
+static_assert(offsetof(PrestigeScreen, normalDescription) == 0x38, "PrestigeScreen.normalDescription");
+static_assert(offsetof(PrestigeScreen, maxAchievedDescription) == 0x40, "PrestigeScreen.maxAchievedDescription");
 
 }  // namespace pha::game

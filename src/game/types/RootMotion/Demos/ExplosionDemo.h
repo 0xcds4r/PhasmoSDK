@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_SimpleLocomotion;
-struct RootMotion_FinalIK_FullBodyBipedIK;
-struct UnityEngine_AnimationCurve;
-
-struct alignas(8) RootMotion_Demos_ExplosionDemo : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_Demos_SimpleLocomotion* character;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_Demos_ExplosionDemo : ::pha::unity::MonoBehaviour {
+    Il2CppObject* character;  // 0x20
     float forceMlp;  // 0x28
     float upForce;  // 0x2c
     float weightFalloffSpeed;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_AnimationCurve* weightFalloff;  // 0x38
-    ::pha::game::UnityEngine_AnimationCurve* explosionForceByDistance;  // 0x40
-    ::pha::game::UnityEngine_AnimationCurve* scale;  // 0x48
+    Il2CppObject* weightFalloff;  // 0x38
+    Il2CppObject* explosionForceByDistance;  // 0x40
+    Il2CppObject* scale;  // 0x48
     float weight;  // 0x50
-    ::pha::unity::Vector3 defaultScale;  // 0x54
-    ::pha::unity::Rigidbody* r;  // 0x60
-    ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x68
+    Il2CppObject* defaultScale;  // 0x54
+    uint8_t _pad_0x5c[0x4];
+    Il2CppObject* r;  // 0x60
+    Il2CppObject* ik;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.ExplosionDemo");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetEffectorWeights(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEffectorWeights", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_ExplosionDemo) == 0x70, "sizeof(RootMotion_Demos_ExplosionDemo)");
+static_assert(offsetof(RootMotion_Demos_ExplosionDemo, character) == 0x20, "RootMotion_Demos_ExplosionDemo.character");
+static_assert(offsetof(RootMotion_Demos_ExplosionDemo, forceMlp) == 0x28, "RootMotion_Demos_ExplosionDemo.forceMlp");
+static_assert(offsetof(RootMotion_Demos_ExplosionDemo, upForce) == 0x2c, "RootMotion_Demos_ExplosionDemo.upForce");
+static_assert(offsetof(RootMotion_Demos_ExplosionDemo, weightFalloffSpeed) == 0x30, "RootMotion_Demos_ExplosionDemo.weightFalloffSpeed");
+static_assert(offsetof(RootMotion_Demos_ExplosionDemo, weightFalloff) == 0x38, "RootMotion_Demos_ExplosionDemo.weightFalloff");
+static_assert(offsetof(RootMotion_Demos_ExplosionDemo, explosionForceByDistance) == 0x40, "RootMotion_Demos_ExplosionDemo.explosionForceByDistance");
+static_assert(offsetof(RootMotion_Demos_ExplosionDemo, scale) == 0x48, "RootMotion_Demos_ExplosionDemo.scale");
+static_assert(offsetof(RootMotion_Demos_ExplosionDemo, weight) == 0x50, "RootMotion_Demos_ExplosionDemo.weight");
+static_assert(offsetof(RootMotion_Demos_ExplosionDemo, defaultScale) == 0x54, "RootMotion_Demos_ExplosionDemo.defaultScale");
+static_assert(offsetof(RootMotion_Demos_ExplosionDemo, r) == 0x60, "RootMotion_Demos_ExplosionDemo.r");
+static_assert(offsetof(RootMotion_Demos_ExplosionDemo, ik) == 0x68, "RootMotion_Demos_ExplosionDemo.ik");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Func_bool_;
-
-struct alignas(8) UnityEngine_UIElements_ScheduledItem : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Func_bool_* timerUpdateStopCondition;  // 0x10
-    int64_t _startMs_k__BackingField;  // 0x18
-    int64_t _delayMs_k__BackingField;  // 0x20
-    int64_t _intervalMs_k__BackingField;  // 0x28
-    int64_t _endTimeMs_k__BackingField;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ScheduledItem : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* timerUpdateStopCondition;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ScheduledItem");
+        return klass;
+    }
+    int64_t get_startMs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startMs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_startMs(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startMs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_delayMs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_delayMs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_delayMs(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_delayMs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_intervalMs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intervalMs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_intervalMs(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_intervalMs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_endTimeMs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_endTimeMs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void ResetStartTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetStartTime", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PerformTimerUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformTimerUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnItemUnscheduled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnItemUnscheduled", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ShouldUnschedule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldUnschedule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ScheduledItem) == 0x38, "sizeof(UnityEngine_UIElements_ScheduledItem)");
+static_assert(offsetof(UnityEngine_UIElements_ScheduledItem, timerUpdateStopCondition) == 0x10, "UnityEngine_UIElements_ScheduledItem.timerUpdateStopCondition");
 
 }  // namespace pha::game

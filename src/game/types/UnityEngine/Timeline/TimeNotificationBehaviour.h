@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Playables/Playable.h"
 #include "game/types/UnityEngine/Playables/PlayableBehaviour.h"
 
 namespace pha::game {
@@ -30,16 +30,109 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_TimeNotificationBehaviour_NotificationEntry_;
+struct TimeNotificationBehaviour_NotificationEntry;
 
-struct alignas(8) UnityEngine_Timeline_TimeNotificationBehaviour : ::pha::game::UnityEngine_Playables_PlayableBehaviour {
-    ::pha::game::System_Collections_Generic_List_TimeNotificationBehaviour_NotificationEntry_* m_Notifications;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_TimeNotificationBehaviour : ::pha::game::UnityEngine_Playables_PlayableBehaviour {
+    Il2CppObject* m_Notifications;  // 0x10
     double m_PreviousTime;  // 0x18
     bool m_NeedSortNotifications;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::UnityEngine_Playables_Playable m_TimeSource;  // 0x28
+    Il2CppObject* m_TimeSource;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.TimeNotificationBehaviour");
+        return klass;
+    }
+    void set_timeSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_timeSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, double a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void AddNotification(double a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNotification", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnGraphStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGraphStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnBehaviourPause(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBehaviourPause", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PrepareFrame(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareFrame", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SortNotifications() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SortNotifications", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool CanRestoreNotification(::pha::game::TimeNotificationBehaviour_NotificationEntry* a0, Il2CppObject* a1, double a2, double a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanRestoreNotification", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    void TriggerNotificationsInRange(double a0, double a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerNotificationsInRange", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void SyncDurationWithExternalSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncDurationWithExternalSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void Trigger_internal(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::TimeNotificationBehaviour_NotificationEntry* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Trigger_internal", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void Restore_internal(::pha::game::TimeNotificationBehaviour_NotificationEntry* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Restore_internal", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_TimeNotificationBehaviour) == 0x38, "sizeof(UnityEngine_Timeline_TimeNotificationBehaviour)");
+static_assert(offsetof(UnityEngine_Timeline_TimeNotificationBehaviour, m_Notifications) == 0x10, "UnityEngine_Timeline_TimeNotificationBehaviour.m_Notifications");
+static_assert(offsetof(UnityEngine_Timeline_TimeNotificationBehaviour, m_PreviousTime) == 0x18, "UnityEngine_Timeline_TimeNotificationBehaviour.m_PreviousTime");
+static_assert(offsetof(UnityEngine_Timeline_TimeNotificationBehaviour, m_NeedSortNotifications) == 0x20, "UnityEngine_Timeline_TimeNotificationBehaviour.m_NeedSortNotifications");
+static_assert(offsetof(UnityEngine_Timeline_TimeNotificationBehaviour, m_TimeSource) == 0x28, "UnityEngine_Timeline_TimeNotificationBehaviour.m_TimeSource");
 
 }  // namespace pha::game

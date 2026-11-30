@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,31 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Components_UIButton;
-struct ErrorManager_BanJsonObject;
-struct StoreSDKManager_BanInfo;
-struct TMPro_TMP_Text;
-struct TMPro_TextMeshProUGUI;
-
+#pragma pack(push, 1)
 struct ErrorManager : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* parentObject;  // 0x20
-    ::pha::game::TMPro_TextMeshProUGUI* errorText;  // 0x28
-    ::pha::game::Doozy_Runtime_UIManager_Components_UIButton* acceptButton;  // 0x30
-    ::pha::game::TMPro_TMP_Text* nextButtonText;  // 0x38
-    ::pha::il2cpp::Il2CppString* reportID;  // 0x40
+    Il2CppObject* parentObject;  // 0x20
+    Il2CppObject* errorText;  // 0x28
+    Il2CppObject* acceptButton;  // 0x30
+    Il2CppObject* nextButtonText;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppString* reportID;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ErrorManager");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    static Il2CppString* GetEulaNotAcceptedMessage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEulaNotAcceptedMessage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    void remove_OnOpened(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnOpened", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
-    void SetCurrentErrorMessage(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentErrorMessage", 1);
+    void remove_OnClosed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnClosed", 1);
         if (!method) {
             return;
         }
@@ -64,6 +69,27 @@ struct ErrorManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void add_OnClosed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnClosed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppString* CreateBanMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateBanMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     void NextMessageButton() {
         static const il2cpp::Method method = StaticClass().GetMethod("NextMessageButton", 0);
         if (!method) {
@@ -71,62 +97,22 @@ struct ErrorManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void GetBanData(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBanData", {"System.String"});
+    void add_OnOpened(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnOpened", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* GetBanData(::pha::game::ErrorManager_BanJsonObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBanData", {"ErrorManager.BanJsonObject"});
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    static Il2CppString* CreateBanMessage(::pha::game::StoreSDKManager_BanInfo* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("CreateBanMessage", {"StoreSDKManager.BanInfo"});
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<Il2CppString*>(a0);
-    }
-    Il2CppString* CreateBanMessage(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethodExact("CreateBanMessage", {"System.String"});
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this, a0);
-    }
-    static Il2CppString* GetBanLength(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetBanLength", 1);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<Il2CppString*>(a0);
-    }
-    static Il2CppString* GetBanCategory(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetBanCategory", 1);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<Il2CppString*>(a0);
-    }
-    static Il2CppString* GetEulaNotAcceptedMessage() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetEulaNotAcceptedMessage", 0);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<Il2CppString*>();
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ErrorManager, parentObject) == 0x20, "ErrorManager.parentObject");
 static_assert(offsetof(ErrorManager, errorText) == 0x28, "ErrorManager.errorText");
 static_assert(offsetof(ErrorManager, acceptButton) == 0x30, "ErrorManager.acceptButton");
 static_assert(offsetof(ErrorManager, nextButtonText) == 0x38, "ErrorManager.nextButtonText");
-static_assert(offsetof(ErrorManager, reportID) == 0x40, "ErrorManager.reportID");
-static_assert(sizeof(ErrorManager) == 0x48, "sizeof(ErrorManager)");
+static_assert(offsetof(ErrorManager, field_40) == 0x40, "ErrorManager.field_40");
+static_assert(offsetof(ErrorManager, field_48) == 0x48, "ErrorManager.field_48");
+static_assert(offsetof(ErrorManager, reportID) == 0x50, "ErrorManager.reportID");
 
 }  // namespace pha::game

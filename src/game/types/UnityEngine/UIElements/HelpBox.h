@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_Label;
-
-struct alignas(8) UnityEngine_UIElements_HelpBox : ::pha::game::UnityEngine_UIElements_VisualElement {
-    int32_t m_HelpBoxMessageType;  // 0x3c8
-    uint8_t _pad_0x3cc[0x4];
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_Icon;  // 0x3d0
-    ::pha::il2cpp::Il2CppString* m_IconClass;  // 0x3d8
-    ::pha::game::UnityEngine_UIElements_Label* m_Label;  // 0x3e0
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_HelpBox : ::pha::game::UnityEngine_UIElements_VisualElement {
+    Il2CppObject* m_HelpBoxMessageType;  // 0x4a8
+    Il2CppObject* m_Icon;  // 0x4b0
+    Il2CppString* m_IconClass;  // 0x4b8
+    Il2CppObject* m_Label;  // 0x4c0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.HelpBox");
+        return klass;
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_messageType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_messageType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_messageType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_messageType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetIconClass(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIconClass", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void UpdateIcon(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIcon", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_HelpBox) == 0x3e8, "sizeof(UnityEngine_UIElements_HelpBox)");
+static_assert(offsetof(UnityEngine_UIElements_HelpBox, m_HelpBoxMessageType) == 0x4a8, "UnityEngine_UIElements_HelpBox.m_HelpBoxMessageType");
+static_assert(offsetof(UnityEngine_UIElements_HelpBox, m_Icon) == 0x4b0, "UnityEngine_UIElements_HelpBox.m_Icon");
+static_assert(offsetof(UnityEngine_UIElements_HelpBox, m_IconClass) == 0x4b8, "UnityEngine_UIElements_HelpBox.m_IconClass");
+static_assert(offsetof(UnityEngine_UIElements_HelpBox, m_Label) == 0x4c0, "UnityEngine_UIElements_HelpBox.m_Label");
 
 }  // namespace pha::game

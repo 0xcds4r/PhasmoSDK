@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/LowLevel/IMECompositionString.h"
-#include "game/types/UnityEngine/InputSystem/LowLevel/InputEvent.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,12 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_LowLevel_IMECompositionEvent : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_InputSystem_LowLevel_InputEvent baseEvent;  // 0x10
-    ::pha::game::UnityEngine_InputSystem_LowLevel_IMECompositionString compositionString;  // 0x28
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_IMECompositionEvent {
+    Il2CppObject* baseEvent;  // 0x0
+    uint8_t _pad_0x8[0xc];
+    Il2CppObject* compositionString;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.IMECompositionEvent");
+        return klass;
+    }
+    Il2CppObject* get_typeStatic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_typeStatic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Create(int32_t a0, Il2CppString* a1, double a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_IMECompositionEvent) == 0x38, "sizeof(UnityEngine_InputSystem_LowLevel_IMECompositionEvent)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_IMECompositionEvent, baseEvent) == 0x0, "UnityEngine_InputSystem_LowLevel_IMECompositionEvent.baseEvent");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_IMECompositionEvent, compositionString) == 0x14, "UnityEngine_InputSystem_LowLevel_IMECompositionEvent.compositionString");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Mesh;
-
-struct alignas(8) UnityEngine_Experimental_Rendering_XRView : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Matrix4x4 projMatrix;  // 0x10
-    ::pha::unity::Matrix4x4 viewMatrix;  // 0x50
-    ::pha::unity::Rect viewport;  // 0x90
-    ::pha::game::UnityEngine_Mesh* occlusionMesh;  // 0xa0
-    int32_t textureArraySlice;  // 0xa8
-    ::pha::unity::Vector2 eyeCenterUV;  // 0xac
-    uint8_t _tail_0xb4[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_Rendering_XRView {
+    Il2CppObject* projMatrix;  // 0x0
+    uint8_t _pad_0x8[0x38];
+    Il2CppObject* viewMatrix;  // 0x40
+    uint8_t _pad_0x48[0x38];
+    Il2CppObject* prevViewMatrix;  // 0x80
+    uint8_t _pad_0x88[0x38];
+    Il2CppObject* viewport;  // 0xc0
+    uint8_t _pad_0xc8[0x8];
+    Il2CppObject* occlusionMesh;  // 0xd0
+    int32_t textureArraySlice;  // 0xd8
+    Il2CppObject* eyeCenterUV;  // 0xdc
+    bool isPrevViewMatrixValid;  // 0xe4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.Rendering.XRView");
+        return klass;
+    }
+    static Il2CppObject* ComputeEyeCenterUV(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeEyeCenterUV", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    uint8_t _tail_0xe5[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_Rendering_XRView) == 0xb8, "sizeof(UnityEngine_Experimental_Rendering_XRView)");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRView, projMatrix) == 0x0, "UnityEngine_Experimental_Rendering_XRView.projMatrix");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRView, viewMatrix) == 0x40, "UnityEngine_Experimental_Rendering_XRView.viewMatrix");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRView, prevViewMatrix) == 0x80, "UnityEngine_Experimental_Rendering_XRView.prevViewMatrix");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRView, viewport) == 0xc0, "UnityEngine_Experimental_Rendering_XRView.viewport");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRView, occlusionMesh) == 0xd0, "UnityEngine_Experimental_Rendering_XRView.occlusionMesh");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRView, textureArraySlice) == 0xd8, "UnityEngine_Experimental_Rendering_XRView.textureArraySlice");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRView, eyeCenterUV) == 0xdc, "UnityEngine_Experimental_Rendering_XRView.eyeCenterUV");
+static_assert(offsetof(UnityEngine_Experimental_Rendering_XRView, isPrevViewMatrixValid) == 0xe4, "UnityEngine_Experimental_Rendering_XRView.isPrevViewMatrixValid");
 
 }  // namespace pha::game

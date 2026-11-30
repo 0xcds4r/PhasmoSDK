@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_Schema_SchemaNotation : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlQualifiedName* name;  // 0x10
-    ::pha::il2cpp::Il2CppString* systemLiteral;  // 0x18
-    ::pha::il2cpp::Il2CppString* pubid;  // 0x20
+#pragma pack(push, 1)
+struct System_Xml_Schema_SchemaNotation : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* name;  // 0x10
+    Il2CppString* systemLiteral;  // 0x18
+    Il2CppString* pubid;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.SchemaNotation");
+        return klass;
+    }
+    Il2CppObject* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_SystemLiteral() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SystemLiteral", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_SystemLiteral(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SystemLiteral", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Pubid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Pubid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Pubid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Pubid", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_SchemaNotation) == 0x28, "sizeof(System_Xml_Schema_SchemaNotation)");
+static_assert(offsetof(System_Xml_Schema_SchemaNotation, name) == 0x10, "System_Xml_Schema_SchemaNotation.name");
+static_assert(offsetof(System_Xml_Schema_SchemaNotation, systemLiteral) == 0x18, "System_Xml_Schema_SchemaNotation.systemLiteral");
+static_assert(offsetof(System_Xml_Schema_SchemaNotation, pubid) == 0x20, "System_Xml_Schema_SchemaNotation.pubid");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,45 +30,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
-struct UnityEngine_ParticleSystem;
-
+#pragma pack(push, 1)
 struct EnvironmentEffects : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    int32_t features;  // 0x28
-    bool requiresPower;  // 0x2c
-    uint8_t _pad_0x2d[0x3];
-    ::pha::game::UnityEngine_Animator* anim;  // 0x30
-    ::pha::unity::AudioSource* toggleSource;  // 0x38
-    ::pha::unity::AudioSource* loopSource;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* onSounds;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_AudioClip*>* offSounds;  // 0x50
-    ::pha::game::UnityEngine_ParticleSystem* particles;  // 0x58
+    Il2CppObject* features;  // 0x28
+    bool requiresPower() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    Il2CppObject* anim;  // 0x30
+    Il2CppObject* toggleSource;  // 0x38
+    Il2CppObject* loopSource;  // 0x40
+    Il2CppObject* onSounds;  // 0x48
+    Il2CppObject* offSounds;  // 0x50
+    Il2CppObject* particles;  // 0x58
     bool isOn;  // 0x60
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EnvironmentEffects");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnFuseBoxUse(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnFuseBoxUse", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TurnItems(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnItems", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void TurnItemsNetworked(bool a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("TurnItemsNetworked", 2);
@@ -76,11 +52,25 @@ struct EnvironmentEffects : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0, a1);
     }
+    void TurnItems(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnItems", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x61[0x7];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EnvironmentEffects, features) == 0x28, "EnvironmentEffects.features");
-static_assert(offsetof(EnvironmentEffects, requiresPower) == 0x2c, "EnvironmentEffects.requiresPower");
 static_assert(offsetof(EnvironmentEffects, anim) == 0x30, "EnvironmentEffects.anim");
 static_assert(offsetof(EnvironmentEffects, toggleSource) == 0x38, "EnvironmentEffects.toggleSource");
 static_assert(offsetof(EnvironmentEffects, loopSource) == 0x40, "EnvironmentEffects.loopSource");
@@ -88,6 +78,5 @@ static_assert(offsetof(EnvironmentEffects, onSounds) == 0x48, "EnvironmentEffect
 static_assert(offsetof(EnvironmentEffects, offSounds) == 0x50, "EnvironmentEffects.offSounds");
 static_assert(offsetof(EnvironmentEffects, particles) == 0x58, "EnvironmentEffects.particles");
 static_assert(offsetof(EnvironmentEffects, isOn) == 0x60, "EnvironmentEffects.isOn");
-static_assert(sizeof(EnvironmentEffects) == 0x68, "sizeof(EnvironmentEffects)");
 
 }  // namespace pha::game

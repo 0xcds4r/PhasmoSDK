@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_AimIK;
-
-struct alignas(8) RootMotion_Demos_TerrainOffset : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_AimIK* aimIK;  // 0x20
-    ::pha::unity::Vector3 raycastOffset;  // 0x28
-    ::pha::unity::LayerMask raycastLayers;  // 0x34
-    float min;  // 0x38
+#pragma pack(push, 1)
+struct RootMotion_Demos_TerrainOffset : ::pha::unity::MonoBehaviour {
+    Il2CppObject* aimIK;  // 0x20
+    Il2CppObject* raycastOffset;  // 0x28
+    uint8_t _pad_0x30[0x4];
+    Il2CppObject* raycastLayers;  // 0x34
+    float min() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
     float max;  // 0x3c
     float lerpSpeed;  // 0x40
-    ::pha::unity::RaycastHit hit;  // 0x44
-    ::pha::unity::Vector3 offset;  // 0x70
-    uint8_t _tail_0x7c[0x4];
+    Il2CppObject* hit;  // 0x44
+    uint8_t _pad_0x4c[0x24];
+    Il2CppObject* offset;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.TerrainOffset");
+        return klass;
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetGroundHeightOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGroundHeightOffset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_TerrainOffset) == 0x80, "sizeof(RootMotion_Demos_TerrainOffset)");
+static_assert(offsetof(RootMotion_Demos_TerrainOffset, aimIK) == 0x20, "RootMotion_Demos_TerrainOffset.aimIK");
+static_assert(offsetof(RootMotion_Demos_TerrainOffset, raycastOffset) == 0x28, "RootMotion_Demos_TerrainOffset.raycastOffset");
+static_assert(offsetof(RootMotion_Demos_TerrainOffset, raycastLayers) == 0x34, "RootMotion_Demos_TerrainOffset.raycastLayers");
+static_assert(offsetof(RootMotion_Demos_TerrainOffset, max) == 0x3c, "RootMotion_Demos_TerrainOffset.max");
+static_assert(offsetof(RootMotion_Demos_TerrainOffset, lerpSpeed) == 0x40, "RootMotion_Demos_TerrainOffset.lerpSpeed");
+static_assert(offsetof(RootMotion_Demos_TerrainOffset, hit) == 0x44, "RootMotion_Demos_TerrainOffset.hit");
+static_assert(offsetof(RootMotion_Demos_TerrainOffset, offset) == 0x70, "RootMotion_Demos_TerrainOffset.offset");
 
 }  // namespace pha::game

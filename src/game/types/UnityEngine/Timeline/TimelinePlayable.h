@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,126 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_TrackAsset__Playable_;
-struct System_Collections_Generic_List_ITimelineEvaluateCallback_;
-struct System_Collections_Generic_List_RuntimeElement_;
-struct UnityEngine_Timeline_IntervalTree_RuntimeElement_;
-
-struct alignas(8) UnityEngine_Timeline_TimelinePlayable : ::pha::game::UnityEngine_Playables_PlayableBehaviour {
-    ::pha::game::UnityEngine_Timeline_IntervalTree_RuntimeElement_* m_IntervalTree;  // 0x10
-    ::pha::game::System_Collections_Generic_List_RuntimeElement_* m_ActiveClips;  // 0x18
-    ::pha::game::System_Collections_Generic_List_RuntimeElement_* m_CurrentListOfActiveClips;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_TimelinePlayable : ::pha::game::UnityEngine_Playables_PlayableBehaviour {
+    Il2CppObject* m_IntervalTree;  // 0x10
+    Il2CppObject* m_ActiveClips;  // 0x18
+    Il2CppObject* m_CurrentListOfActiveClips;  // 0x20
     int32_t m_ActiveBit;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Collections_Generic_List_ITimelineEvaluateCallback_* m_EvaluateCallbacks;  // 0x30
-    ::pha::game::System_Collections_Generic_Dictionary_TrackAsset__Playable_* m_PlayableCache;  // 0x38
+    Il2CppObject* m_PlayableCache;  // 0x30
+    Il2CppObject* m_EvaluateCallbacks;  // 0x38
+    Il2CppObject* m_AlwaysEvaluateCallbacks;  // 0x40
+    Il2CppObject* m_ForceEvaluateNextEvaluate;  // 0x48
+    Il2CppObject* m_InvokedThisFrame;  // 0x50
+    Il2CppObject* m_ActiveTracksToEvaluateCache;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.TimelinePlayable");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    void Compile(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compile", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void CompileTrackList(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileTrackList", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void CreateTrackOutput(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTrackOutput", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* CreateTrackPlayable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTrackPlayable", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void PrepareFrame(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareFrame", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Evaluate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Evaluate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CacheTrack(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CacheTrack", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddPlayableOutputCallbacks(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPlayableOutputCallbacks", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddOutputWeightProcessor(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddOutputWeightProcessor", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddEvaluateCallback(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddEvaluateCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InvokeOutputCallbacks(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeOutputCallbacks", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryGetCallbackList(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetCallbackList", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_TimelinePlayable) == 0x40, "sizeof(UnityEngine_Timeline_TimelinePlayable)");
+static_assert(offsetof(UnityEngine_Timeline_TimelinePlayable, m_IntervalTree) == 0x10, "UnityEngine_Timeline_TimelinePlayable.m_IntervalTree");
+static_assert(offsetof(UnityEngine_Timeline_TimelinePlayable, m_ActiveClips) == 0x18, "UnityEngine_Timeline_TimelinePlayable.m_ActiveClips");
+static_assert(offsetof(UnityEngine_Timeline_TimelinePlayable, m_CurrentListOfActiveClips) == 0x20, "UnityEngine_Timeline_TimelinePlayable.m_CurrentListOfActiveClips");
+static_assert(offsetof(UnityEngine_Timeline_TimelinePlayable, m_ActiveBit) == 0x28, "UnityEngine_Timeline_TimelinePlayable.m_ActiveBit");
+static_assert(offsetof(UnityEngine_Timeline_TimelinePlayable, m_PlayableCache) == 0x30, "UnityEngine_Timeline_TimelinePlayable.m_PlayableCache");
+static_assert(offsetof(UnityEngine_Timeline_TimelinePlayable, m_EvaluateCallbacks) == 0x38, "UnityEngine_Timeline_TimelinePlayable.m_EvaluateCallbacks");
+static_assert(offsetof(UnityEngine_Timeline_TimelinePlayable, m_AlwaysEvaluateCallbacks) == 0x40, "UnityEngine_Timeline_TimelinePlayable.m_AlwaysEvaluateCallbacks");
+static_assert(offsetof(UnityEngine_Timeline_TimelinePlayable, m_ForceEvaluateNextEvaluate) == 0x48, "UnityEngine_Timeline_TimelinePlayable.m_ForceEvaluateNextEvaluate");
+static_assert(offsetof(UnityEngine_Timeline_TimelinePlayable, m_InvokedThisFrame) == 0x50, "UnityEngine_Timeline_TimelinePlayable.m_InvokedThisFrame");
+static_assert(offsetof(UnityEngine_Timeline_TimelinePlayable, m_ActiveTracksToEvaluateCache) == 0x58, "UnityEngine_Timeline_TimelinePlayable.m_ActiveTracksToEvaluateCache");
 
 }  // namespace pha::game

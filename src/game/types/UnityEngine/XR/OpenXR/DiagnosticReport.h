@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_OpenXR_DiagnosticReport : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_DiagnosticReport : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.DiagnosticReport");
+        return klass;
+    }
+    static void StartReport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartReport", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static uint64_t GetSection(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSection", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0);
+    }
+    static void AddSectionEntry(uint64_t a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSectionEntry", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void AddSectionBreak(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSectionBreak", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void AddEventEntry(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddEventEntry", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Internal_DumpReport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DumpReport", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Internal_DumpReport(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_DumpReport", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* Internal_GenerateReport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GenerateReport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void Internal_ReleaseReport(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_ReleaseReport", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* GenerateReport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateReport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static void DumpReport(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DumpReport", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_DiagnosticReport) == 0x10, "sizeof(UnityEngine_XR_OpenXR_DiagnosticReport)");
+
 
 }  // namespace pha::game

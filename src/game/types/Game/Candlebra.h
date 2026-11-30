@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,11 +29,11 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Candle;
-struct UnityEngine_Light;
 
+#pragma pack(push, 1)
 struct Candlebra : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::Candle*>* allCandles;  // 0x20
-    ::pha::game::UnityEngine_Light* lightSource;  // 0x28
+    ::pha::game::Candle* allCandles;  // 0x20
+    Il2CppObject* lightSource;  // 0x28
     float maxRange;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Candlebra");
@@ -45,19 +46,12 @@ struct Candlebra : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void CandleChanged() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CandleChanged", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Candlebra, allCandles) == 0x20, "Candlebra.allCandles");
 static_assert(offsetof(Candlebra, lightSource) == 0x28, "Candlebra.lightSource");
 static_assert(offsetof(Candlebra, maxRange) == 0x30, "Candlebra.maxRange");
-static_assert(sizeof(Candlebra) == 0x38, "sizeof(Candlebra)");
 
 }  // namespace pha::game

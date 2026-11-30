@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/ListViewDragger/DragPosition.h"
 #include "game/types/UnityEngine/UIElements/DragEventsProcessor.h"
-#include "game/types/UnityEngine/UIElements/ListViewDragger/DragPosition.h"
 
 namespace pha::game {
 
@@ -30,19 +31,204 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_ICollectionDragAndDropController;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_ListViewDragger : ::pha::game::UnityEngine_UIElements_DragEventsProcessor {
-    ::pha::game::UnityEngine_UIElements_ListViewDragger_DragPosition m_LastDragPosition;  // 0x30
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_DragHoverBar;  // 0x50
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_DragHoverItemMarker;  // 0x58
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_DragHoverSiblingMarker;  // 0x60
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_ListViewDragger : ::pha::game::UnityEngine_UIElements_DragEventsProcessor {
+    ::pha::game::ListViewDragger_DragPosition m_LastDragPosition;  // 0x30
+    Il2CppObject* m_DragHoverBar;  // 0x50
+    Il2CppObject* m_DragHoverItemMarker;  // 0x58
+    Il2CppObject* m_DragHoverSiblingMarker;  // 0x60
     float m_LeftIndentation;  // 0x68
     float m_SiblingBottom;  // 0x6c
-    ::pha::game::UnityEngine_UIElements_ICollectionDragAndDropController* _dragAndDropController_k__BackingField;  // 0x70
+    bool m_Enabled;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.ListViewDragger");
+        return klass;
+    }
+    Il2CppObject* get_targetView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_targetScrollView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetScrollView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_dragAndDropController() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dragAndDropController", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_dragAndDropController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dragAndDropController", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CanStartDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanStartDrag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* StartDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartDrag", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void UpdateDrag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDrag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetVisualMode(Il2CppObject* a0, ::pha::game::ListViewDragger_DragPosition* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVisualMode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void OnDrop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleDragAndScroll(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleDragAndScroll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandleAutoExpansion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleAutoExpansion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplyDragAndDropUI(::pha::game::ListViewDragger_DragPosition* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyDragAndDropUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryGetDragPosition(Il2CppObject* a0, ::pha::game::ListViewDragger_DragPosition* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetDragPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void HandleTreePosition(Il2CppObject* a0, ::pha::game::ListViewDragger_DragPosition* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleTreePosition", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void HandleSiblingInsertionAtAvailableDepthsAndChangeTargetIfNeeded(::pha::game::ListViewDragger_DragPosition* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSiblingInsertionAtAvailableDepthsAndChangeTargetIfNeeded", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetPreviousAndNextItemsIgnoringDraggedItems(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreviousAndNextItemsIgnoringDraggedItems", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* MakeDragAndDropArgs(::pha::game::ListViewDragger_DragPosition* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeDragAndDropArgs", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    float GetHoverBarTopPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHoverBarTopPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void PlaceHoverBarAtElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceHoverBarAtElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PlaceHoverBarAt(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PlaceHoverBarAt", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ClearDragAndDropUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearDragAndDropUI", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetRecycledItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRecycledItem", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsDraggingDisabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDraggingDisabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x71[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_ListViewDragger) == 0x78, "sizeof(UnityEngine_UIElements_ListViewDragger)");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDragger, m_LastDragPosition) == 0x30, "UnityEngine_UIElements_ListViewDragger.m_LastDragPosition");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDragger, m_DragHoverBar) == 0x50, "UnityEngine_UIElements_ListViewDragger.m_DragHoverBar");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDragger, m_DragHoverItemMarker) == 0x58, "UnityEngine_UIElements_ListViewDragger.m_DragHoverItemMarker");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDragger, m_DragHoverSiblingMarker) == 0x60, "UnityEngine_UIElements_ListViewDragger.m_DragHoverSiblingMarker");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDragger, m_LeftIndentation) == 0x68, "UnityEngine_UIElements_ListViewDragger.m_LeftIndentation");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDragger, m_SiblingBottom) == 0x6c, "UnityEngine_UIElements_ListViewDragger.m_SiblingBottom");
+static_assert(offsetof(UnityEngine_UIElements_ListViewDragger, m_Enabled) == 0x70, "UnityEngine_UIElements_ListViewDragger.m_Enabled");
 
 }  // namespace pha::game

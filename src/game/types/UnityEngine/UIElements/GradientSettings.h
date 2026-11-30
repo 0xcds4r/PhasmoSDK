@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/RectInt.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_GradientSettings : ::pha::il2cpp::Il2CppObject {
-    int32_t gradientType;  // 0x10
-    int32_t addressMode;  // 0x14
-    ::pha::unity::Vector2 radialFocus;  // 0x18
-    ::pha::game::UnityEngine_RectInt location;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_GradientSettings {
+    Il2CppObject* gradientType;  // 0x0
+    Il2CppObject* addressMode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    Il2CppObject* radialFocus;  // 0x8
+    Il2CppObject* location;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.GradientSettings");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_GradientSettings) == 0x30, "sizeof(UnityEngine_UIElements_GradientSettings)");
+static_assert(offsetof(UnityEngine_UIElements_GradientSettings, gradientType) == 0x0, "UnityEngine_UIElements_GradientSettings.gradientType");
+static_assert(offsetof(UnityEngine_UIElements_GradientSettings, radialFocus) == 0x8, "UnityEngine_UIElements_GradientSettings.radialFocus");
+static_assert(offsetof(UnityEngine_UIElements_GradientSettings, location) == 0x10, "UnityEngine_UIElements_GradientSettings.location");
 
 }  // namespace pha::game

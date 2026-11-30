@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityWebSocketSharp_Net_HttpHeaderInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _headerName;  // 0x10
-    int32_t _headerType;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_Net_HttpHeaderInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _headerName;  // 0x10
+    Il2CppObject* _headerType;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.Net.HttpHeaderInfo");
+        return klass;
+    }
+    bool get_IsMultiValueInRequest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMultiValueInRequest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsMultiValueInResponse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMultiValueInResponse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_HeaderName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HeaderName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsRequest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRequest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsResponse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsResponse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsMultiValue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMultiValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsRestricted(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRestricted", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_Net_HttpHeaderInfo) == 0x20, "sizeof(UnityWebSocketSharp_Net_HttpHeaderInfo)");
+static_assert(offsetof(UnityWebSocketSharp_Net_HttpHeaderInfo, _headerName) == 0x10, "UnityWebSocketSharp_Net_HttpHeaderInfo._headerName");
+static_assert(offsetof(UnityWebSocketSharp_Net_HttpHeaderInfo, _headerType) == 0x18, "UnityWebSocketSharp_Net_HttpHeaderInfo._headerType");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-
-struct alignas(8) System_Xml_Schema_RestrictionFacets : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Xml_Schema_RestrictionFacets : ::pha::il2cpp::Il2CppObject {
     int32_t Length;  // 0x10
     int32_t MinLength;  // 0x14
     int32_t MaxLength;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Collections_ArrayList* Patterns;  // 0x20
-    ::pha::game::System_Collections_ArrayList* Enumeration;  // 0x28
-    int32_t WhiteSpace;  // 0x30
-    uint8_t _pad_0x34[0x4];
+    Il2CppObject* Patterns;  // 0x20
+    Il2CppObject* Enumeration;  // 0x28
+    Il2CppObject* WhiteSpace;  // 0x30
     Il2CppObject* MaxInclusive;  // 0x38
     Il2CppObject* MaxExclusive;  // 0x40
     Il2CppObject* MinInclusive;  // 0x48
     Il2CppObject* MinExclusive;  // 0x50
     int32_t TotalDigits;  // 0x58
     int32_t FractionDigits;  // 0x5c
-    int32_t Flags;  // 0x60
-    int32_t FixedFlags;  // 0x64
+    Il2CppObject* Flags;  // 0x60
+    Il2CppObject* FixedFlags() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x64, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.RestrictionFacets");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_RestrictionFacets) == 0x68, "sizeof(System_Xml_Schema_RestrictionFacets)");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, Length) == 0x10, "System_Xml_Schema_RestrictionFacets.Length");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, MinLength) == 0x14, "System_Xml_Schema_RestrictionFacets.MinLength");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, MaxLength) == 0x18, "System_Xml_Schema_RestrictionFacets.MaxLength");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, Patterns) == 0x20, "System_Xml_Schema_RestrictionFacets.Patterns");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, Enumeration) == 0x28, "System_Xml_Schema_RestrictionFacets.Enumeration");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, WhiteSpace) == 0x30, "System_Xml_Schema_RestrictionFacets.WhiteSpace");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, MaxInclusive) == 0x38, "System_Xml_Schema_RestrictionFacets.MaxInclusive");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, MaxExclusive) == 0x40, "System_Xml_Schema_RestrictionFacets.MaxExclusive");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, MinInclusive) == 0x48, "System_Xml_Schema_RestrictionFacets.MinInclusive");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, MinExclusive) == 0x50, "System_Xml_Schema_RestrictionFacets.MinExclusive");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, TotalDigits) == 0x58, "System_Xml_Schema_RestrictionFacets.TotalDigits");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, FractionDigits) == 0x5c, "System_Xml_Schema_RestrictionFacets.FractionDigits");
+static_assert(offsetof(System_Xml_Schema_RestrictionFacets, Flags) == 0x60, "System_Xml_Schema_RestrictionFacets.Flags");
 
 }  // namespace pha::game

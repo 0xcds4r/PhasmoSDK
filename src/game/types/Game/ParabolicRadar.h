@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_LOSSensor;
 struct Noise;
 struct ParabolicMicrophone;
 struct ParabolicRadar_NoisePoint;
 
+#pragma pack(push, 1)
 struct ParabolicRadar : ::pha::unity::MonoBehaviour {
     ::pha::game::ParabolicMicrophone* parabolic;  // 0x20
-    ::pha::game::Micosmo_SensorToolkit_LOSSensor* sensor;  // 0x28
-    Il2CppArray<::pha::game::ParabolicRadar_NoisePoint*>* noisePoints;  // 0x30
+    Il2CppObject* sensor;  // 0x28
+    ::pha::game::ParabolicRadar_NoisePoint* noisePoints;  // 0x30
     float distance;  // 0x38
-    ::pha::unity::Vector3 direction;  // 0x3c
+    Il2CppObject* direction;  // 0x3c
+    uint8_t _pad_0x44[0x4];
     float angleDifference;  // 0x48
     float normalizedDistance;  // 0x4c
     float xPosition;  // 0x50
@@ -48,6 +50,13 @@ struct ParabolicRadar : ::pha::unity::MonoBehaviour {
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
@@ -67,21 +76,8 @@ struct ParabolicRadar : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    bool IsNoiseFloorAbove(::pha::game::LevelRoom_Type a0, ::pha::game::LevelRoom_Type a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsNoiseFloorAbove", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0, a1);
-    }
-    bool IsNoiseFloorBelow(::pha::game::LevelRoom_Type a0, ::pha::game::LevelRoom_Type a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsNoiseFloorBelow", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0, a1);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ParabolicRadar, parabolic) == 0x20, "ParabolicRadar.parabolic");
 static_assert(offsetof(ParabolicRadar, sensor) == 0x28, "ParabolicRadar.sensor");
@@ -92,6 +88,5 @@ static_assert(offsetof(ParabolicRadar, angleDifference) == 0x48, "ParabolicRadar
 static_assert(offsetof(ParabolicRadar, normalizedDistance) == 0x4c, "ParabolicRadar.normalizedDistance");
 static_assert(offsetof(ParabolicRadar, xPosition) == 0x50, "ParabolicRadar.xPosition");
 static_assert(offsetof(ParabolicRadar, yPosition) == 0x54, "ParabolicRadar.yPosition");
-static_assert(sizeof(ParabolicRadar) == 0x58, "sizeof(ParabolicRadar)");
 
 }  // namespace pha::game

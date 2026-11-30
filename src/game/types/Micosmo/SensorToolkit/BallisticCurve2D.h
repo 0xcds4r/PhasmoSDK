@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Micosmo_SensorToolkit_BallisticCurve2D {
-    ::pha::unity::Vector2 Velocity;  // 0x0
-    ::pha::unity::Vector2 Gravity;  // 0x8
+    Il2CppObject* Velocity;  // 0x0
+    Il2CppObject* Gravity;  // 0x8
     float Time;  // 0x10
     int32_t Segments;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.BallisticCurve2D");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_BallisticCurve2D) == 0x18, "sizeof(Micosmo_SensorToolkit_BallisticCurve2D)");
+static_assert(offsetof(Micosmo_SensorToolkit_BallisticCurve2D, Velocity) == 0x0, "Micosmo_SensorToolkit_BallisticCurve2D.Velocity");
+static_assert(offsetof(Micosmo_SensorToolkit_BallisticCurve2D, Gravity) == 0x8, "Micosmo_SensorToolkit_BallisticCurve2D.Gravity");
+static_assert(offsetof(Micosmo_SensorToolkit_BallisticCurve2D, Time) == 0x10, "Micosmo_SensorToolkit_BallisticCurve2D.Time");
+static_assert(offsetof(Micosmo_SensorToolkit_BallisticCurve2D, Segments) == 0x14, "Micosmo_SensorToolkit_BallisticCurve2D.Segments");
 
 }  // namespace pha::game

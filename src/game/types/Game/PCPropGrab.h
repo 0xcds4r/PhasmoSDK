@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Photon/Pun/MonoBehaviourPun.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,102 +29,64 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct FixedEventTrigger;
+struct InputAction_CallbackContext;
+struct LocalPCPlayer;
+struct NetworkedPropGrab;
 struct PCCanvas;
 struct PCFlashlight;
 struct PhotonObjectInteract;
-struct Player;
-struct System_Collections_Generic_List_PhotonObjectInteract_;
-struct UnityEngine_FixedJoint;
 
-struct PCPropGrab : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::Player* player;  // 0x28
-    ::pha::game::PCCanvas* pcCanvas;  // 0x30
-    ::pha::game::PCFlashlight* pcFlashlight;  // 0x38
-    ::pha::unity::Transform* propDropPoint;  // 0x40
-    ::pha::game::System_Collections_Generic_List_PhotonObjectInteract_* inventoryProps;  // 0x48
-    int32_t inventoryIndex;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::unity::Camera* playerCam;  // 0x58
-    ::pha::unity::LayerMask mask;  // 0x60
-    uint8_t _pad_0x64[0x4];
-    ::pha::game::UnityEngine_FixedJoint* grabSpotJoint;  // 0x68
-    ::pha::unity::Transform* cameraItemSpot;  // 0x70
-    bool canSwap;  // 0x78
+#pragma pack(push, 1)
+struct PCPropGrab : ::pha::unity::MonoBehaviour {
+    ::pha::game::LocalPCPlayer* player;  // 0x20
+    ::pha::game::PCCanvas* pcCanvas;  // 0x28
+    ::pha::game::PCFlashlight* pcFlashlight;  // 0x30
+    Il2CppObject* propDropPoint;  // 0x38
+    Il2CppObject* rangeSensor;  // 0x40
+    ::pha::game::NetworkedPropGrab* field_48;  // 0x48
+    Il2CppObject* inventoryProps;  // 0x50
+    int32_t inventoryIndex;  // 0x58
+    bool field_5c;  // 0x5c
+    uint8_t _pad_0x5d[0x3];
+    Il2CppObject* playerCam;  // 0x60
+    Il2CppObject* mask;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    bool field_78;  // 0x78
     uint8_t _pad_0x79[0x7];
-    ::pha::unity::Collider* lastHitCollider;  // 0x80
-    ::pha::game::FixedEventTrigger* lastHitFixedEvent;  // 0x88
-    ::pha::unity::Ray playerAim;  // 0x90
-    ::pha::unity::RaycastHit hit;  // 0xa8
-    uint8_t _pad_0xd4[0x4];
-    ::pha::unity::Collider* hitCollider;  // 0xd8
-    bool canInteract;  // 0xe0
-    bool lockInteract;  // 0xe1
+    Il2CppObject* field_80;  // 0x80
+    ::pha::game::FixedEventTrigger* field_88;  // 0x88
+    Il2CppObject* field_90;  // 0x90
+    uint8_t _pad_0x98[0x10];
+    Il2CppObject* field_a8;  // 0xa8
+    uint8_t _pad_0xb0[0x28];
+    Il2CppObject* field_d8;  // 0xd8
+    bool field_e0;  // 0xe0
+    bool field_e1;  // 0xe1
+    bool field_e2;  // 0xe2
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCPropGrab");
         return klass;
     }
-    Il2CppObject* GetHitCollider(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetHitCollider", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void CheckPhotonInteractState(::pha::game::PhotonObjectInteract* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckPhotonInteractState", 1);
+    void OnSelectInventorySlot3(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectInventorySlot3", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ControlSchemeChanged() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ControlSchemeChanged", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ChangeItemSpotWithFOV(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeItemSpotWithFOV", 1);
+    void OnSelectInventorySlot4(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectInventorySlot4", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void AttemptGrab(::pha::game::PhotonObjectInteract* a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptGrab", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void Grab(::pha::game::PhotonObjectInteract* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Grab", 1);
+    void OnInteract(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInteract", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
-    }
-    void NetworkedGrab(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedGrab", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
     }
     void Drop(::pha::game::PhotonObjectInteract* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Drop", 1);
@@ -134,20 +95,6 @@ struct PCPropGrab : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void DropNetworked(::pha::game::PhotonObjectInteract* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DropNetworked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AttemptUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptUse", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void SwitchHand(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SwitchHand", 1);
         if (!method) {
@@ -155,22 +102,120 @@ struct PCPropGrab : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void SyncHeldObject(int32_t a0, bool a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SyncHeldObject", 3);
+    void ControlSchemeChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ControlSchemeChanged", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1, a2);
+        method.Invoke<void>(this);
     }
-    void EnableOrDisableObject(int32_t a0, bool a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("EnableOrDisableObject", 3);
+    void ParentItemOnLocalPlayer(::pha::game::PhotonObjectInteract* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParentItemOnLocalPlayer", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0, a1, a2);
+        method.Invoke<void>(this, a0);
+    }
+    bool IsCameraItemSpotEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCameraItemSpotEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnInventorySwapScroll(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwapScroll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPickup(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPickup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::PhotonObjectInteract* GetItemInCameraSlot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetItemInCameraSlot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PhotonObjectInteract*>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInventorySwap(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSecondaryUse(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSecondaryUse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EnableCameraSlot(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableCameraSlot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDrop(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DropAllInventoryProps(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DropAllInventoryProps", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
     void PlayerDied() {
         static const il2cpp::Method method = StaticClass().GetMethod("PlayerDied", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPrimaryUseHold(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPrimaryUseHold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPrimaryUse(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPrimaryUse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HolsterCurrentItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HolsterCurrentItem", 0);
         if (!method) {
             return;
         }
@@ -183,97 +228,58 @@ struct PCPropGrab : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void DropAllInventoryProps() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DropAllInventoryProps", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ToggleColliders(::pha::game::PhotonObjectInteract* a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleColliders", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnPickup(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPickup", 1);
+    void OnSelectInventorySlot2(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectInventorySlot2", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnDrop(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDrop", 1);
+    void OnSelectInventorySlot1(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectInventorySlot1", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnInteract(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnInteract", 1);
+    void OnWatchInspect(::pha::game::InputAction_CallbackContext* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWatchInspect", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnPrimaryUse(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPrimaryUse", 1);
+    void ChangeItemSpotWithFOV(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeItemSpotWithFOV", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnSecondaryUse(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSecondaryUse", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnInventorySwap(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwap", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnInventorySwapScroll(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnInventorySwapScroll", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* SwapTimer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SwapTimer", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    uint8_t _tail_0xe2[0x6];
+    uint8_t _tail_0xe3[0x5];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(PCPropGrab, player) == 0x28, "PCPropGrab.player");
-static_assert(offsetof(PCPropGrab, pcCanvas) == 0x30, "PCPropGrab.pcCanvas");
-static_assert(offsetof(PCPropGrab, pcFlashlight) == 0x38, "PCPropGrab.pcFlashlight");
-static_assert(offsetof(PCPropGrab, propDropPoint) == 0x40, "PCPropGrab.propDropPoint");
-static_assert(offsetof(PCPropGrab, inventoryProps) == 0x48, "PCPropGrab.inventoryProps");
-static_assert(offsetof(PCPropGrab, inventoryIndex) == 0x50, "PCPropGrab.inventoryIndex");
-static_assert(offsetof(PCPropGrab, playerCam) == 0x58, "PCPropGrab.playerCam");
-static_assert(offsetof(PCPropGrab, mask) == 0x60, "PCPropGrab.mask");
-static_assert(offsetof(PCPropGrab, grabSpotJoint) == 0x68, "PCPropGrab.grabSpotJoint");
-static_assert(offsetof(PCPropGrab, cameraItemSpot) == 0x70, "PCPropGrab.cameraItemSpot");
-static_assert(offsetof(PCPropGrab, canSwap) == 0x78, "PCPropGrab.canSwap");
-static_assert(offsetof(PCPropGrab, lastHitCollider) == 0x80, "PCPropGrab.lastHitCollider");
-static_assert(offsetof(PCPropGrab, lastHitFixedEvent) == 0x88, "PCPropGrab.lastHitFixedEvent");
-static_assert(offsetof(PCPropGrab, playerAim) == 0x90, "PCPropGrab.playerAim");
-static_assert(offsetof(PCPropGrab, hit) == 0xa8, "PCPropGrab.hit");
-static_assert(offsetof(PCPropGrab, hitCollider) == 0xd8, "PCPropGrab.hitCollider");
-static_assert(offsetof(PCPropGrab, canInteract) == 0xe0, "PCPropGrab.canInteract");
-static_assert(offsetof(PCPropGrab, lockInteract) == 0xe1, "PCPropGrab.lockInteract");
-static_assert(sizeof(PCPropGrab) == 0xe8, "sizeof(PCPropGrab)");
+static_assert(offsetof(PCPropGrab, player) == 0x20, "PCPropGrab.player");
+static_assert(offsetof(PCPropGrab, pcCanvas) == 0x28, "PCPropGrab.pcCanvas");
+static_assert(offsetof(PCPropGrab, pcFlashlight) == 0x30, "PCPropGrab.pcFlashlight");
+static_assert(offsetof(PCPropGrab, propDropPoint) == 0x38, "PCPropGrab.propDropPoint");
+static_assert(offsetof(PCPropGrab, rangeSensor) == 0x40, "PCPropGrab.rangeSensor");
+static_assert(offsetof(PCPropGrab, field_48) == 0x48, "PCPropGrab.field_48");
+static_assert(offsetof(PCPropGrab, inventoryProps) == 0x50, "PCPropGrab.inventoryProps");
+static_assert(offsetof(PCPropGrab, inventoryIndex) == 0x58, "PCPropGrab.inventoryIndex");
+static_assert(offsetof(PCPropGrab, field_5c) == 0x5c, "PCPropGrab.field_5c");
+static_assert(offsetof(PCPropGrab, playerCam) == 0x60, "PCPropGrab.playerCam");
+static_assert(offsetof(PCPropGrab, mask) == 0x68, "PCPropGrab.mask");
+static_assert(offsetof(PCPropGrab, field_70) == 0x70, "PCPropGrab.field_70");
+static_assert(offsetof(PCPropGrab, field_78) == 0x78, "PCPropGrab.field_78");
+static_assert(offsetof(PCPropGrab, field_80) == 0x80, "PCPropGrab.field_80");
+static_assert(offsetof(PCPropGrab, field_88) == 0x88, "PCPropGrab.field_88");
+static_assert(offsetof(PCPropGrab, field_90) == 0x90, "PCPropGrab.field_90");
+static_assert(offsetof(PCPropGrab, field_a8) == 0xa8, "PCPropGrab.field_a8");
+static_assert(offsetof(PCPropGrab, field_d8) == 0xd8, "PCPropGrab.field_d8");
+static_assert(offsetof(PCPropGrab, field_e0) == 0xe0, "PCPropGrab.field_e0");
+static_assert(offsetof(PCPropGrab, field_e1) == 0xe1, "PCPropGrab.field_e1");
+static_assert(offsetof(PCPropGrab, field_e2) == 0xe2, "PCPropGrab.field_e2");
 
 }  // namespace pha::game

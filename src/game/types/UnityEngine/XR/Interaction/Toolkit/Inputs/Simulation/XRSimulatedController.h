@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/XR/XRController.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,30 +28,284 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_Controls_AxisControl;
-struct UnityEngine_InputSystem_Controls_ButtonControl;
-struct UnityEngine_InputSystem_Controls_Vector2Control;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedController : ::pha::game::UnityEngine_InputSystem_XR_XRController {
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control* _primary2DAxis_k__BackingField;  // 0x228
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _trigger_k__BackingField;  // 0x230
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _grip_k__BackingField;  // 0x238
-    ::pha::game::UnityEngine_InputSystem_Controls_Vector2Control* _secondary2DAxis_k__BackingField;  // 0x240
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _primaryButton_k__BackingField;  // 0x248
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _primaryTouch_k__BackingField;  // 0x250
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _secondaryButton_k__BackingField;  // 0x258
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _secondaryTouch_k__BackingField;  // 0x260
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _gripButton_k__BackingField;  // 0x268
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _triggerButton_k__BackingField;  // 0x270
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _menuButton_k__BackingField;  // 0x278
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _primary2DAxisClick_k__BackingField;  // 0x280
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _primary2DAxisTouch_k__BackingField;  // 0x288
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _secondary2DAxisClick_k__BackingField;  // 0x290
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _secondary2DAxisTouch_k__BackingField;  // 0x298
-    ::pha::game::UnityEngine_InputSystem_Controls_AxisControl* _batteryLevel_k__BackingField;  // 0x2a0
-    ::pha::game::UnityEngine_InputSystem_Controls_ButtonControl* _userPresence_k__BackingField;  // 0x2a8
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedController : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _primary2DAxis_k__BackingField;  // 0x10
+    Il2CppObject* _trigger_k__BackingField;  // 0x18
+    Il2CppObject* _grip_k__BackingField;  // 0x20
+    Il2CppObject* _secondary2DAxis_k__BackingField;  // 0x28
+    Il2CppObject* _primaryButton_k__BackingField;  // 0x30
+    Il2CppObject* _primaryTouch_k__BackingField;  // 0x38
+    Il2CppObject* _secondaryButton_k__BackingField;  // 0x40
+    Il2CppObject* _secondaryTouch_k__BackingField;  // 0x48
+    Il2CppObject* _gripButton_k__BackingField;  // 0x50
+    Il2CppObject* _triggerButton_k__BackingField;  // 0x58
+    Il2CppObject* _menuButton_k__BackingField;  // 0x60
+    Il2CppObject* _primary2DAxisClick_k__BackingField;  // 0x68
+    Il2CppObject* _primary2DAxisTouch_k__BackingField;  // 0x70
+    Il2CppObject* _secondary2DAxisClick_k__BackingField;  // 0x78
+    Il2CppObject* _secondary2DAxisTouch_k__BackingField;  // 0x80
+    Il2CppObject* _batteryLevel_k__BackingField;  // 0x88
+    Il2CppObject* _userPresence_k__BackingField;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation.XRSimulatedController");
+        return klass;
+    }
+    Il2CppObject* get_primary2DAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_primary2DAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_primary2DAxis(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_primary2DAxis", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trigger() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trigger", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trigger(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trigger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_grip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_grip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_grip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_grip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_secondary2DAxis() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondary2DAxis", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_secondary2DAxis(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_secondary2DAxis", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_primaryButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_primaryButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_primaryButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_primaryButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_primaryTouch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_primaryTouch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_primaryTouch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_primaryTouch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_secondaryButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondaryButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_secondaryButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_secondaryButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_secondaryTouch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondaryTouch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_secondaryTouch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_secondaryTouch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_gripButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gripButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_gripButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_gripButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_triggerButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_triggerButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_triggerButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_triggerButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_menuButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_menuButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_menuButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_menuButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_primary2DAxisClick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_primary2DAxisClick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_primary2DAxisClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_primary2DAxisClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_primary2DAxisTouch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_primary2DAxisTouch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_primary2DAxisTouch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_primary2DAxisTouch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_secondary2DAxisClick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondary2DAxisClick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_secondary2DAxisClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_secondary2DAxisClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_secondary2DAxisTouch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondary2DAxisTouch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_secondary2DAxisTouch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_secondary2DAxisTouch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_batteryLevel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_batteryLevel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_batteryLevel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_batteryLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_userPresence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_userPresence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_userPresence(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_userPresence", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int64_t ExecuteCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteCommand", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedController) == 0x2b0, "sizeof(UnityEngine_XR_Interaction_Toolkit_Inputs_Simulation_XRSimulatedController)");
+
 
 }  // namespace pha::game

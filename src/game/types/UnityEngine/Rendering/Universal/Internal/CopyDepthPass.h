@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,166 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_Internal_CopyDepthPass_PassData;
+struct CopyDepthPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_Internal_CopyDepthPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_Rendering_RTHandle* _source_k__BackingField;  // 0xe0
-    ::pha::game::UnityEngine_Rendering_RTHandle* _destination_k__BackingField;  // 0xe8
-    int32_t _MssaSamples_k__BackingField;  // 0xf0
-    bool _CopyToDepth_k__BackingField;  // 0xf4
-    uint8_t _pad_0xf5[0x3];
-    ::pha::game::UnityEngine_Material* m_CopyDepthMaterial;  // 0xf8
-    bool m_CopyResolvedDepth;  // 0x100
-    bool m_ShouldClear;  // 0x101
-    uint8_t _pad_0x102[0x6];
-    ::pha::game::UnityEngine_Rendering_Universal_Internal_CopyDepthPass_PassData* m_PassData;  // 0x108
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Internal_CopyDepthPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x20];
+    Il2CppObject* m_CopyDepthMaterial;  // 0xd0
+    bool m_CopyResolvedDepth;  // 0xd8
+    bool m_ShouldClear;  // 0xd9
+    uint8_t _pad_0xda[0x6];
+    ::pha::game::CopyDepthPass_PassData* m_PassData;  // 0xe0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Internal.CopyDepthPass");
+        return klass;
+    }
+    Il2CppObject* get_source() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_source", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_source(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_source", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_destination() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destination", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_destination(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_destination", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_MssaSamples() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MssaSamples", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_MssaSamples(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MssaSamples", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CopyToDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CopyToDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CopyToDepth(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CopyToDepth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CopyToDepthXR() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CopyToDepthXR", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CopyToDepthXR(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CopyToDepthXR", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CopyToBackbuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CopyToBackbuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CopyToBackbuffer(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CopyToBackbuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Setup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCameraSetup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void ExecutePass(Il2CppObject* a0, ::pha::game::CopyDepthPass_PassData* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void OnCameraCleanup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraCleanup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, Il2CppString* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5, Il2CppString* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Internal_CopyDepthPass) == 0x110, "sizeof(UnityEngine_Rendering_Universal_Internal_CopyDepthPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_CopyDepthPass, m_CopyDepthMaterial) == 0xd0, "UnityEngine_Rendering_Universal_Internal_CopyDepthPass.m_CopyDepthMaterial");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_CopyDepthPass, m_CopyResolvedDepth) == 0xd8, "UnityEngine_Rendering_Universal_Internal_CopyDepthPass.m_CopyResolvedDepth");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_CopyDepthPass, m_ShouldClear) == 0xd9, "UnityEngine_Rendering_Universal_Internal_CopyDepthPass.m_ShouldClear");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_CopyDepthPass, m_PassData) == 0xe0, "UnityEngine_Rendering_Universal_Internal_CopyDepthPass.m_PassData");
 
 }  // namespace pha::game

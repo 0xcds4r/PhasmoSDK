@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/NativeArray_ushort_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,55 +28,670 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Experimental_Rendering_GraphicsFormat;
-struct UnityEngine_Experimental_Rendering_RenderGraphModule_TextureHandle;
-struct UnityEngine_Material;
-struct UnityEngine_Mesh;
-struct UnityEngine_Rendering_ProfilingSampler;
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass;
-struct UnityEngine_Rendering_Universal_LightCookieManager;
-
-struct alignas(8) UnityEngine_Rendering_Universal_Internal_DeferredLights : ::pha::il2cpp::Il2CppObject {
-    int32_t _RenderingLayerMaskSize_k__BackingField;  // 0x10
-    bool _UseDecalLayers_k__BackingField;  // 0x14
-    bool _UseRenderPass_k__BackingField;  // 0x15
-    bool _HasDepthPrepass_k__BackingField;  // 0x16
-    bool _HasNormalPrepass_k__BackingField;  // 0x17
-    bool _HasRenderingLayerPrepass_k__BackingField;  // 0x18
-    bool _IsOverlay_k__BackingField;  // 0x19
-    bool _AccurateGbufferNormals_k__BackingField;  // 0x1a
-    uint8_t _pad_0x1b[0x1];
-    int32_t _MixedLightingSetup_k__BackingField;  // 0x1c
-    bool _UseJobSystem_k__BackingField;  // 0x20
-    uint8_t _pad_0x21[0x3];
-    int32_t _RenderWidth_k__BackingField;  // 0x24
-    int32_t _RenderHeight_k__BackingField;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_Rendering_RTHandle*>* _GbufferAttachments_k__BackingField;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_Rendering_RTHandle*>* GbufferRTHandles;  // 0x38
-    Il2CppArray<::pha::game::UnityEngine_Experimental_Rendering_RenderGraphModule_TextureHandle*>* _GbufferTextureHandles_k__BackingField;  // 0x40
-    Il2CppArray<::pha::game::UnityEngine_Rendering_RTHandle*>* _DeferredInputAttachments_k__BackingField;  // 0x48
-    Il2CppArray<bool>* _DeferredInputIsTransient_k__BackingField;  // 0x50
-    ::pha::game::UnityEngine_Rendering_RTHandle* _DepthAttachment_k__BackingField;  // 0x58
-    ::pha::game::UnityEngine_Rendering_RTHandle* _DepthCopyTexture_k__BackingField;  // 0x60
-    Il2CppArray<::pha::game::UnityEngine_Experimental_Rendering_GraphicsFormat*>* _GbufferFormats_k__BackingField;  // 0x68
-    ::pha::game::UnityEngine_Rendering_RTHandle* _DepthAttachmentHandle_k__BackingField;  // 0x70
-    ::pha::game::Unity_Collections_NativeArray_ushort_ m_stencilVisLights;  // 0x78
-    ::pha::game::Unity_Collections_NativeArray_ushort_ m_stencilVisLightOffsets;  // 0x88
-    ::pha::game::UnityEngine_Rendering_Universal_Internal_AdditionalLightsShadowCasterPass* m_AdditionalLightsShadowCasterPass;  // 0x98
-    ::pha::game::UnityEngine_Mesh* m_SphereMesh;  // 0xa0
-    ::pha::game::UnityEngine_Mesh* m_HemisphereMesh;  // 0xa8
-    ::pha::game::UnityEngine_Mesh* m_FullscreenMesh;  // 0xb0
-    ::pha::game::UnityEngine_Material* m_StencilDeferredMaterial;  // 0xb8
-    Il2CppArray<int32_t>* m_StencilDeferredPasses;  // 0xc0
-    Il2CppArray<::pha::unity::Matrix4x4*>* m_ScreenToWorld;  // 0xc8
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_ProfilingSamplerDeferredStencilPass;  // 0xd0
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_ProfilingSamplerDeferredFogPass;  // 0xd8
-    ::pha::game::UnityEngine_Rendering_ProfilingSampler* m_ProfilingSamplerClearStencilPartialPass;  // 0xe0
-    ::pha::game::UnityEngine_Rendering_Universal_LightCookieManager* m_LightCookieManager;  // 0xe8
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Internal_DeferredLights : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x28];
+    Il2CppObject* GbufferRTHandles;  // 0x38
+    uint8_t _pad_0x40[0x38];
+    Il2CppObject* m_stencilVisLights;  // 0x78
+    uint8_t _pad_0x80[0x8];
+    Il2CppObject* m_stencilVisLightOffsets;  // 0x88
+    uint8_t _pad_0x90[0x8];
+    Il2CppObject* m_AdditionalLightsShadowCasterPass;  // 0x98
+    Il2CppObject* m_SphereMesh;  // 0xa0
+    Il2CppObject* m_HemisphereMesh;  // 0xa8
+    Il2CppObject* m_FullscreenMesh;  // 0xb0
+    Il2CppObject* m_StencilDeferredMaterial;  // 0xb8
+    int32_t m_StencilDeferredPasses;  // 0xc0
+    uint8_t _pad_0xc4[0x4];
+    Il2CppObject* m_ScreenToWorld;  // 0xc8
+    Il2CppObject* m_ProfilingSamplerDeferredStencilPass;  // 0xd0
+    Il2CppObject* m_ProfilingSamplerDeferredFogPass;  // 0xd8
+    Il2CppObject* m_ProfilingSamplerClearStencilPartialPass;  // 0xe0
+    Il2CppObject* m_LightCookieManager;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Internal.DeferredLights");
+        return klass;
+    }
+    int32_t get_GBufferAlbedoIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GBufferAlbedoIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_GBufferSpecularMetallicIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GBufferSpecularMetallicIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_GBufferNormalSmoothnessIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GBufferNormalSmoothnessIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_GBufferLightingIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GBufferLightingIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_GbufferDepthIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GbufferDepthIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_GBufferRenderingLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GBufferRenderingLayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_GBufferShadowMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GBufferShadowMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_GBufferSliceCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GBufferSliceCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_GBufferInputAttachmentCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GBufferInputAttachmentCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetGBufferFormat(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGBufferFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool get_UseShadowMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseShadowMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_UseRenderingLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseRenderingLayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::RenderingLayerUtils_MaskSize get_RenderingLayerMaskSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RenderingLayerMaskSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::RenderingLayerUtils_MaskSize>(this);
+    }
+    void set_RenderingLayerMaskSize(::pha::game::RenderingLayerUtils_MaskSize a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RenderingLayerMaskSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_UseDecalLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseDecalLayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UseDecalLayers(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseDecalLayers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_UseLightLayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseLightLayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_UseFramebufferFetch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseFramebufferFetch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UseFramebufferFetch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseFramebufferFetch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasDepthPrepass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasDepthPrepass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_HasDepthPrepass(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HasDepthPrepass", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasNormalPrepass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasNormalPrepass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_HasNormalPrepass(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HasNormalPrepass", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasRenderingLayerPrepass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasRenderingLayerPrepass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_HasRenderingLayerPrepass(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HasRenderingLayerPrepass", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsOverlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOverlay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsOverlay(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsOverlay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AccurateGbufferNormals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AccurateGbufferNormals", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_AccurateGbufferNormals(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AccurateGbufferNormals", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MixedLightingSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MixedLightingSetup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MixedLightingSetup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MixedLightingSetup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_UseJobSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseJobSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UseJobSystem(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseJobSystem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_RenderWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RenderWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_RenderWidth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RenderWidth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_RenderHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RenderHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_RenderHeight(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RenderHeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_GbufferAttachments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GbufferAttachments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_GbufferAttachments(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GbufferAttachments", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_GbufferTextureHandles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GbufferTextureHandles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_GbufferTextureHandles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GbufferTextureHandles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DeferredInputAttachments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeferredInputAttachments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DeferredInputAttachments(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeferredInputAttachments", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_DeferredInputIsTransient() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeferredInputIsTransient", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_DeferredInputIsTransient(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeferredInputIsTransient", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DepthAttachment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DepthAttachment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DepthAttachment(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DepthAttachment", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DepthCopyTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DepthCopyTexture", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DepthCopyTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DepthCopyTexture", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_GbufferFormats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GbufferFormats", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_GbufferFormats(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GbufferFormats", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DepthAttachmentHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DepthAttachmentHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DepthAttachmentHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DepthAttachmentHandle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetupRenderGraphLights(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupRenderGraphLights", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetupLights(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupLights", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void ResolveMixedLightingMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveMixedLightingMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DisableFramebufferFetchInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableFramebufferFetchInput", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReleaseGbufferResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseGbufferResources", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReAllocateGBufferIfNeeded(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReAllocateGBufferIfNeeded", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CreateGbufferResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGbufferResources", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateDeferredInputAttachments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDeferredInputAttachments", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsRuntimeSupportedThisFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRuntimeSupportedThisFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Setup(Il2CppObject* a0, bool a1, bool a2, bool a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void Setup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnCameraCleanup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraCleanup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* OverwriteStencil(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverwriteStencil", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* OverwriteStencil(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OverwriteStencil", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void ClearStencilPartial(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearStencilPartial", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteDeferredPass(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteDeferredPass", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetupShaderLightConstants(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupShaderLightConstants", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetupMainLightConstants(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupMainLightConstants", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetScreenToWorldMatrix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScreenToWorldMatrix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetupMatrixConstants(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupMatrixConstants", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PrecomputeLights(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrecomputeLights", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool HasStencilLightsOfType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasStencilLightsOfType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void RenderStencilLights(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderStencilLights", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void RenderStencilDirectionalLights(Il2CppObject* a0, bool a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5, bool a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderStencilDirectionalLights", 8);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    void RenderStencilPointLights(Il2CppObject* a0, bool a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderStencilPointLights", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void RenderStencilSpotLights(Il2CppObject* a0, bool a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderStencilSpotLights", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void RenderSSAOBeforeShading(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderSSAOBeforeShading", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RenderFog(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderFog", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InitStencilDeferredMaterial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitStencilDeferredMaterial", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* CreateSphereMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSphereMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateHemisphereMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateHemisphereMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateFullscreenMesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFullscreenMesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void SetRenderingLayersMask(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRenderingLayersMask", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetAdditionalLightsShadowsKeyword(Il2CppObject* a0, bool a1, bool a2, bool a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAdditionalLightsShadowsKeyword", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void SetSoftShadowsKeyword(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, bool a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSoftShadowsKeyword", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void SetLightCookiesKeyword(Il2CppObject* a0, int32_t a1, bool a2, bool a3, bool a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLightCookiesKeyword", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Internal_DeferredLights) == 0xf0, "sizeof(UnityEngine_Rendering_Universal_Internal_DeferredLights)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, GbufferRTHandles) == 0x38, "UnityEngine_Rendering_Universal_Internal_DeferredLights.GbufferRTHandles");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_stencilVisLights) == 0x78, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_stencilVisLights");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_stencilVisLightOffsets) == 0x88, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_stencilVisLightOffsets");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_AdditionalLightsShadowCasterPass) == 0x98, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_AdditionalLightsShadowCasterPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_SphereMesh) == 0xa0, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_SphereMesh");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_HemisphereMesh) == 0xa8, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_HemisphereMesh");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_FullscreenMesh) == 0xb0, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_FullscreenMesh");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_StencilDeferredMaterial) == 0xb8, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_StencilDeferredMaterial");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_StencilDeferredPasses) == 0xc0, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_StencilDeferredPasses");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_ScreenToWorld) == 0xc8, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_ScreenToWorld");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_ProfilingSamplerDeferredStencilPass) == 0xd0, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_ProfilingSamplerDeferredStencilPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_ProfilingSamplerDeferredFogPass) == 0xd8, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_ProfilingSamplerDeferredFogPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_ProfilingSamplerClearStencilPartialPass) == 0xe0, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_ProfilingSamplerClearStencilPartialPass");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DeferredLights, m_LightCookieManager) == 0xe8, "UnityEngine_Rendering_Universal_Internal_DeferredLights.m_LightCookieManager");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_Text_Offset {
     float m_Left;  // 0x0
     float m_Right;  // 0x4
     float m_Top;  // 0x8
     float m_Bottom;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.Offset");
+        return klass;
+    }
+    float get_left() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_left", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_right() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_right", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_top() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_top", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_bottom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bottom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    static Il2CppObject* get_zero() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_zero", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static Il2CppObject* op_Multiply(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Multiply", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_Offset) == 0x10, "sizeof(UnityEngine_TextCore_Text_Offset)");
+static_assert(offsetof(UnityEngine_TextCore_Text_Offset, m_Left) == 0x0, "UnityEngine_TextCore_Text_Offset.m_Left");
+static_assert(offsetof(UnityEngine_TextCore_Text_Offset, m_Right) == 0x4, "UnityEngine_TextCore_Text_Offset.m_Right");
+static_assert(offsetof(UnityEngine_TextCore_Text_Offset, m_Top) == 0x8, "UnityEngine_TextCore_Text_Offset.m_Top");
+static_assert(offsetof(UnityEngine_TextCore_Text_Offset, m_Bottom) == 0xc, "UnityEngine_TextCore_Text_Offset.m_Bottom");
 
 }  // namespace pha::game

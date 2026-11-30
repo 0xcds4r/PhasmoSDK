@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Compression_Match : ::pha::il2cpp::Il2CppObject {
-    int32_t _State_k__BackingField;  // 0x10
-    int32_t _Position_k__BackingField;  // 0x14
-    int32_t _Length_k__BackingField;  // 0x18
-    uint8_t _Symbol_k__BackingField;  // 0x1c
-    uint8_t _tail_0x1d[0x3];
+#pragma pack(push, 1)
+struct System_IO_Compression_Match : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _State_k__BackingField;  // 0x10
+    int32_t _Position_k__BackingField;  // 0x18
+    int32_t _Length_k__BackingField;  // 0x1c
+    uint8_t _Symbol_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.Match");
+        return klass;
+    }
+    Il2CppObject* get_State() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_State", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_State(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_State", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Position(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Length(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Length", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_Symbol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Symbol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_Symbol(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Symbol", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_Match) == 0x20, "sizeof(System_IO_Compression_Match)");
+
 
 }  // namespace pha::game

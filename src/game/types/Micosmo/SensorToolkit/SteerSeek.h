@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Micosmo/SensorToolkit/SeekPosition.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_SteerSeek : ::pha::il2cpp::Il2CppObject {
-    int32_t SeekMode;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::Micosmo_SensorToolkit_SeekPosition SeekPosition;  // 0x18
-    ::pha::unity::Vector3 SeekDirection;  // 0x40
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_SteerSeek : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* SeekMode;  // 0x10
+    Il2CppObject* SeekPosition;  // 0x18
+    uint8_t _pad_0x20[0x20];
+    Il2CppObject* SeekDirection;  // 0x40
+    uint8_t _pad_0x48[0x4];
     float ArriveDistanceThreshold;  // 0x4c
     float StoppingDistance;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.SteerSeek");
+        return klass;
+    }
     uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_SteerSeek) == 0x58, "sizeof(Micosmo_SensorToolkit_SteerSeek)");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerSeek, SeekMode) == 0x10, "Micosmo_SensorToolkit_SteerSeek.SeekMode");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerSeek, SeekPosition) == 0x18, "Micosmo_SensorToolkit_SteerSeek.SeekPosition");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerSeek, SeekDirection) == 0x40, "Micosmo_SensorToolkit_SteerSeek.SeekDirection");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerSeek, ArriveDistanceThreshold) == 0x4c, "Micosmo_SensorToolkit_SteerSeek.ArriveDistanceThreshold");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerSeek, StoppingDistance) == 0x50, "Micosmo_SensorToolkit_SteerSeek.StoppingDistance");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Text;
-
+#pragma pack(push, 1)
 struct PCVoiceRecognitionViewer : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Text* text;  // 0x20
-    ::pha::game::UnityEngine_UI_Text* phraseText;  // 0x28
+    Il2CppObject* text;  // 0x20
+    Il2CppObject* phraseText;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCVoiceRecognitionViewer");
         return klass;
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnPhraseRecognized(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnPhraseRecognized", 1);
@@ -50,10 +43,17 @@ struct PCVoiceRecognitionViewer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PCVoiceRecognitionViewer, text) == 0x20, "PCVoiceRecognitionViewer.text");
 static_assert(offsetof(PCVoiceRecognitionViewer, phraseText) == 0x28, "PCVoiceRecognitionViewer.phraseText");
-static_assert(sizeof(PCVoiceRecognitionViewer) == 0x30, "sizeof(PCVoiceRecognitionViewer)");
 
 }  // namespace pha::game

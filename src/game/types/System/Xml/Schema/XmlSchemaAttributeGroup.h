@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,157 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaAnyAttribute;
-struct System_Xml_Schema_XmlSchemaObjectCollection;
-struct System_Xml_Schema_XmlSchemaObjectTable;
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaAttributeGroup : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
-    ::pha::il2cpp::Il2CppString* name;  // 0x50
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectCollection* attributes;  // 0x58
-    ::pha::game::System_Xml_Schema_XmlSchemaAnyAttribute* anyAttribute;  // 0x60
-    ::pha::game::System_Xml_XmlQualifiedName* qname;  // 0x68
-    ::pha::game::System_Xml_Schema_XmlSchemaAttributeGroup* redefined;  // 0x70
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* attributeUses;  // 0x78
-    ::pha::game::System_Xml_Schema_XmlSchemaAnyAttribute* attributeWildcard;  // 0x80
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaAttributeGroup : ::pha::game::System_Xml_Schema_XmlSchemaAnnotated {
+    Il2CppString* name;  // 0x50
+    Il2CppObject* attributes;  // 0x58
+    Il2CppObject* anyAttribute;  // 0x60
+    Il2CppObject* qname;  // 0x68
+    Il2CppObject* redefined;  // 0x70
+    Il2CppObject* attributeUses;  // 0x78
+    Il2CppObject* attributeWildcard;  // 0x80
     int32_t selfReferenceCount;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaAttributeGroup");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Attributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Attributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AnyAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AnyAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AnyAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AnyAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_QualifiedName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QualifiedName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AttributeUses() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttributeUses", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AttributeWildcard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttributeWildcard", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AttributeWildcard(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AttributeWildcard", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RedefinedAttributeGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RedefinedAttributeGroup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Redefined() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Redefined", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Redefined(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Redefined", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_SelfReferenceCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SelfReferenceCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_SelfReferenceCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SelfReferenceCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_NameAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_NameAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NameAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetQualifiedName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetQualifiedName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x8c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaAttributeGroup) == 0x90, "sizeof(System_Xml_Schema_XmlSchemaAttributeGroup)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAttributeGroup, name) == 0x50, "System_Xml_Schema_XmlSchemaAttributeGroup.name");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAttributeGroup, attributes) == 0x58, "System_Xml_Schema_XmlSchemaAttributeGroup.attributes");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAttributeGroup, anyAttribute) == 0x60, "System_Xml_Schema_XmlSchemaAttributeGroup.anyAttribute");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAttributeGroup, qname) == 0x68, "System_Xml_Schema_XmlSchemaAttributeGroup.qname");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAttributeGroup, redefined) == 0x70, "System_Xml_Schema_XmlSchemaAttributeGroup.redefined");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAttributeGroup, attributeUses) == 0x78, "System_Xml_Schema_XmlSchemaAttributeGroup.attributeUses");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAttributeGroup, attributeWildcard) == 0x80, "System_Xml_Schema_XmlSchemaAttributeGroup.attributeWildcard");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaAttributeGroup, selfReferenceCount) == 0x88, "System_Xml_Schema_XmlSchemaAttributeGroup.selfReferenceCount");
 
 }  // namespace pha::game

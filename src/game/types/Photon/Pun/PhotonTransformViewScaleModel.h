@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_PhotonTransformViewScaleModel : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Photon_Pun_PhotonTransformViewScaleModel : ::pha::il2cpp::Il2CppObject {
     bool SynchronizeEnabled;  // 0x10
     uint8_t _pad_0x11[0x3];
-    int32_t InterpolateOption;  // 0x14
+    ::pha::game::PhotonTransformViewScaleModel_InterpolateOptions InterpolateOption;  // 0x14
     float InterpolateMoveTowardsSpeed;  // 0x18
     float InterpolateLerpSpeed;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.PhotonTransformViewScaleModel");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_PhotonTransformViewScaleModel) == 0x20, "sizeof(Photon_Pun_PhotonTransformViewScaleModel)");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewScaleModel, SynchronizeEnabled) == 0x10, "Photon_Pun_PhotonTransformViewScaleModel.SynchronizeEnabled");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewScaleModel, InterpolateOption) == 0x14, "Photon_Pun_PhotonTransformViewScaleModel.InterpolateOption");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewScaleModel, InterpolateMoveTowardsSpeed) == 0x18, "Photon_Pun_PhotonTransformViewScaleModel.InterpolateMoveTowardsSpeed");
+static_assert(offsetof(Photon_Pun_PhotonTransformViewScaleModel, InterpolateLerpSpeed) == 0x1c, "Photon_Pun_PhotonTransformViewScaleModel.InterpolateLerpSpeed");
 
 }  // namespace pha::game

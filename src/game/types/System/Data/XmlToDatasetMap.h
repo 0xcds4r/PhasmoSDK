@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,70 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_XmlToDatasetMap_TableSchemaInfo;
-struct System_Data_XmlToDatasetMap_XmlNodeIdHashtable;
+struct XmlToDatasetMap_TableSchemaInfo;
+struct XmlToDatasetMap_XmlNodeIdHashtable;
 
-struct alignas(8) System_Data_XmlToDatasetMap : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_XmlToDatasetMap_XmlNodeIdHashtable* _tableSchemaMap;  // 0x10
-    ::pha::game::System_Data_XmlToDatasetMap_TableSchemaInfo* _lastTableSchemaInfo;  // 0x18
+#pragma pack(push, 1)
+struct System_Data_XmlToDatasetMap : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::XmlToDatasetMap_XmlNodeIdHashtable* _tableSchemaMap;  // 0x10
+    ::pha::game::XmlToDatasetMap_TableSchemaInfo* _lastTableSchemaInfo;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.XmlToDatasetMap");
+        return klass;
+    }
+    static bool IsMappedColumn(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMappedColumn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* GetSelfAndDescendants(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSelfAndDescendants", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetColumnSchema(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColumnSchema", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetColumnSchema(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColumnSchema", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetSchemaForNode(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSchemaForNode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetTableForNode(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTableForNode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void HandleSpecialColumn(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::XmlToDatasetMap_XmlNodeIdHashtable* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSpecialColumn", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_XmlToDatasetMap) == 0x20, "sizeof(System_Data_XmlToDatasetMap)");
+static_assert(offsetof(System_Data_XmlToDatasetMap, _tableSchemaMap) == 0x10, "System_Data_XmlToDatasetMap._tableSchemaMap");
+static_assert(offsetof(System_Data_XmlToDatasetMap, _lastTableSchemaInfo) == 0x18, "System_Data_XmlToDatasetMap._lastTableSchemaInfo");
 
 }  // namespace pha::game

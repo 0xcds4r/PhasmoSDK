@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyDescriptorCollection;
-struct System_Data_DataViewManager;
-
-struct alignas(8) System_Data_DataViewManagerListItemTypeDescriptor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataViewManager* _dataViewManager;  // 0x10
-    ::pha::game::System_ComponentModel_PropertyDescriptorCollection* _propsCollection;  // 0x18
+#pragma pack(push, 1)
+struct System_Data_DataViewManagerListItemTypeDescriptor : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _dataViewManager;  // 0x10
+    Il2CppObject* _propsCollection;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataViewManagerListItemTypeDescriptor");
+        return klass;
+    }
+    Il2CppObject* GetDataView(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataView", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataViewManagerListItemTypeDescriptor) == 0x20, "sizeof(System_Data_DataViewManagerListItemTypeDescriptor)");
+static_assert(offsetof(System_Data_DataViewManagerListItemTypeDescriptor, _dataViewManager) == 0x10, "System_Data_DataViewManagerListItemTypeDescriptor._dataViewManager");
+static_assert(offsetof(System_Data_DataViewManagerListItemTypeDescriptor, _propsCollection) == 0x18, "System_Data_DataViewManagerListItemTypeDescriptor._propsCollection");
 
 }  // namespace pha::game

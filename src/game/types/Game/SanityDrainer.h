@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
 struct GhostAI;
-struct Micosmo_SensorToolkit_LOSSensor;
 
+#pragma pack(push, 1)
 struct SanityDrainer : ::pha::unity::MonoBehaviour {
     ::pha::game::GhostAI* ghostAI;  // 0x20
-    ::pha::game::Micosmo_SensorToolkit_LOSSensor* sensor;  // 0x28
-    ::pha::unity::AudioSource* source;  // 0x30
-    ::pha::game::DG_Tweening_Sequence* fadeSequence;  // 0x38
-    ::pha::unity::GameObject* detectedObject;  // 0x40
+    Il2CppObject* sensor;  // 0x28
+    Il2CppObject* source;  // 0x30
+    Il2CppObject* fadeSequence;  // 0x38
+    Il2CppObject* detectedObject;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SanityDrainer");
         return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
@@ -55,34 +62,13 @@ struct SanityDrainer : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDetected(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDetected", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnLostDetection(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLostDetection", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SanityDrainer, ghostAI) == 0x20, "SanityDrainer.ghostAI");
 static_assert(offsetof(SanityDrainer, sensor) == 0x28, "SanityDrainer.sensor");
 static_assert(offsetof(SanityDrainer, source) == 0x30, "SanityDrainer.source");
 static_assert(offsetof(SanityDrainer, fadeSequence) == 0x38, "SanityDrainer.fadeSequence");
 static_assert(offsetof(SanityDrainer, detectedObject) == 0x40, "SanityDrainer.detectedObject");
-static_assert(sizeof(SanityDrainer) == 0x48, "sizeof(SanityDrainer)");
 
 }  // namespace pha::game

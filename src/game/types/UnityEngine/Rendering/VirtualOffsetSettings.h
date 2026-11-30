@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_VirtualOffsetSettings {
     bool useVirtualOffset;  // 0x0
     uint8_t _pad_0x1[0x3];
-    float outOfGeoOffset;  // 0x4
-    float searchMultiplier;  // 0x8
-    float rayOriginBias;  // 0xc
-    int32_t maxHitsPerRay;  // 0x10
-    ::pha::unity::LayerMask collisionMask;  // 0x14
+    float validityThreshold;  // 0x4
+    float outOfGeoOffset;  // 0x8
+    float searchMultiplier;  // 0xc
+    float rayOriginBias;  // 0x10
+    Il2CppObject* collisionMask;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.VirtualOffsetSettings");
+        return klass;
+    }
+    void SetDefaults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaults", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpgradeFromTo(::pha::game::ProbeVolumeBakingProcessSettings_SettingsVersion a0, ::pha::game::ProbeVolumeBakingProcessSettings_SettingsVersion a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpgradeFromTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_VirtualOffsetSettings) == 0x18, "sizeof(UnityEngine_Rendering_VirtualOffsetSettings)");
+static_assert(offsetof(UnityEngine_Rendering_VirtualOffsetSettings, useVirtualOffset) == 0x0, "UnityEngine_Rendering_VirtualOffsetSettings.useVirtualOffset");
+static_assert(offsetof(UnityEngine_Rendering_VirtualOffsetSettings, validityThreshold) == 0x4, "UnityEngine_Rendering_VirtualOffsetSettings.validityThreshold");
+static_assert(offsetof(UnityEngine_Rendering_VirtualOffsetSettings, outOfGeoOffset) == 0x8, "UnityEngine_Rendering_VirtualOffsetSettings.outOfGeoOffset");
+static_assert(offsetof(UnityEngine_Rendering_VirtualOffsetSettings, searchMultiplier) == 0xc, "UnityEngine_Rendering_VirtualOffsetSettings.searchMultiplier");
+static_assert(offsetof(UnityEngine_Rendering_VirtualOffsetSettings, rayOriginBias) == 0x10, "UnityEngine_Rendering_VirtualOffsetSettings.rayOriginBias");
+static_assert(offsetof(UnityEngine_Rendering_VirtualOffsetSettings, collisionMask) == 0x14, "UnityEngine_Rendering_VirtualOffsetSettings.collisionMask");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_CompositionLayer_CompositionLayerRenderThreadSyncObject_TaskQueueDelagate;
-struct VIVE_OpenXR_CompositionLayer_PreAllocatedQueue;
+struct CompositionLayerRenderThreadSyncObject_TaskQueueDelagate;
 
-struct alignas(8) VIVE_OpenXR_CompositionLayer_CompositionLayerRenderThreadSyncObject : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::VIVE_OpenXR_CompositionLayer_PreAllocatedQueue* queue;  // 0x10
-    ::pha::game::VIVE_OpenXR_CompositionLayer_CompositionLayerRenderThreadSyncObject_TaskQueueDelagate* receiver;  // 0x18
+#pragma pack(push, 1)
+struct VIVE_OpenXR_CompositionLayer_CompositionLayerRenderThreadSyncObject : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* queue;  // 0x10
+    ::pha::game::CompositionLayerRenderThreadSyncObject_TaskQueueDelagate* receiver;  // 0x18
     int32_t taskID;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.CompositionLayer.CompositionLayerRenderThreadSyncObject");
+        return klass;
+    }
+    static Il2CppObject* GetFunctionPointerForDelegate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFunctionPointerForDelegate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* get_Queue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Queue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void RunSyncObjectInRenderThread(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunSyncObjectInRenderThread", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void IssueEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IssueEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReceiveEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_CompositionLayer_CompositionLayerRenderThreadSyncObject) == 0x28, "sizeof(VIVE_OpenXR_CompositionLayer_CompositionLayerRenderThreadSyncObject)");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerRenderThreadSyncObject, queue) == 0x10, "VIVE_OpenXR_CompositionLayer_CompositionLayerRenderThreadSyncObject.queue");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerRenderThreadSyncObject, receiver) == 0x18, "VIVE_OpenXR_CompositionLayer_CompositionLayerRenderThreadSyncObject.receiver");
+static_assert(offsetof(VIVE_OpenXR_CompositionLayer_CompositionLayerRenderThreadSyncObject, taskID) == 0x20, "VIVE_OpenXR_CompositionLayer_CompositionLayerRenderThreadSyncObject.taskID");
 
 }  // namespace pha::game

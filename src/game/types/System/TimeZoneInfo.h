@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/TimeSpan.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,19 +28,512 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_TimeZoneInfo_AdjustmentRule;
+struct Interop_Kernel32_REG_TZI_FORMAT;
+struct Interop_Kernel32_TIME_ZONE_INFORMATION;
+struct TimeZoneInfo_AdjustmentRule;
+struct TimeZoneInfo_CachedData;
+struct TimeZoneInfo_DYNAMIC_TIME_ZONE_INFORMATION;
+struct TimeZoneInfo_TransitionTime;
 
-struct alignas(8) System_TimeZoneInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _id;  // 0x10
-    ::pha::il2cpp::Il2CppString* _displayName;  // 0x18
-    ::pha::il2cpp::Il2CppString* _standardDisplayName;  // 0x20
-    ::pha::il2cpp::Il2CppString* _daylightDisplayName;  // 0x28
-    ::pha::game::System_TimeSpan _baseUtcOffset;  // 0x30
+#pragma pack(push, 1)
+struct System_TimeZoneInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _id;  // 0x10
+    Il2CppString* _displayName;  // 0x18
+    Il2CppString* _standardDisplayName;  // 0x20
+    Il2CppString* _daylightDisplayName;  // 0x28
+    Il2CppObject* _baseUtcOffset;  // 0x30
     bool _supportsDaylightSavingTime;  // 0x38
     uint8_t _pad_0x39[0x7];
-    Il2CppArray<::pha::game::System_TimeZoneInfo_AdjustmentRule*>* _adjustmentRules;  // 0x40
+    ::pha::game::TimeZoneInfo_AdjustmentRule* _adjustmentRules;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.TimeZoneInfo");
+        return klass;
+    }
+    static void PopulateAllSystemTimeZones(::pha::game::TimeZoneInfo_CachedData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateAllSystemTimeZones", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void PopulateAllSystemTimeZonesFromRegistry(::pha::game::TimeZoneInfo_CachedData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateAllSystemTimeZonesFromRegistry", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool CheckDaylightSavingTimeNotSupported(::pha::game::Interop_Kernel32_TIME_ZONE_INFORMATION* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDaylightSavingTimeNotSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* FindIdFromTimeZoneInformation(::pha::game::Interop_Kernel32_TIME_ZONE_INFORMATION* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindIdFromTimeZoneInformation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppObject* GetLocalTimeZone(::pha::game::TimeZoneInfo_CachedData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalTimeZone", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetLocalTimeZoneFromWin32Data(::pha::game::Interop_Kernel32_TIME_ZONE_INFORMATION* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalTimeZoneFromWin32Data", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetDateTimeNowUtcOffsetFromUtc(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDateTimeNowUtcOffsetFromUtc", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool TransitionTimeFromTimeZoneInformation(::pha::game::Interop_Kernel32_REG_TZI_FORMAT* a0, ::pha::game::TimeZoneInfo_TransitionTime* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TransitionTimeFromTimeZoneInformation", {"Interop.Kernel32.REG_TZI_FORMAT", "TimeZoneInfo.TransitionTime", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryCreateAdjustmentRules(Il2CppString* a0, ::pha::game::Interop_Kernel32_REG_TZI_FORMAT* a1, ::pha::game::TimeZoneInfo_AdjustmentRule* a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryCreateAdjustmentRules", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool TryGetTimeZoneEntryFromRegistry(Il2CppObject* a0, Il2CppString* a1, ::pha::game::Interop_Kernel32_REG_TZI_FORMAT* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetTimeZoneEntryFromRegistry", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryCompareStandardDate(::pha::game::Interop_Kernel32_TIME_ZONE_INFORMATION* a0, ::pha::game::Interop_Kernel32_REG_TZI_FORMAT* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryCompareStandardDate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool TryCompareTimeZoneInformationToRegistry(::pha::game::Interop_Kernel32_TIME_ZONE_INFORMATION* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryCompareTimeZoneInformationToRegistry", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppString* TryGetLocalizedNameByMuiNativeResource(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetLocalizedNameByMuiNativeResource", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* TryGetLocalizedNameByNativeResource(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetLocalizedNameByNativeResource", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static void GetLocalizedNamesByRegistryKey(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalizedNamesByRegistryKey", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static ::pha::game::TimeZoneInfo_TimeZoneInfoResult TryGetTimeZoneFromLocalMachine(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetTimeZoneFromLocalMachine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::TimeZoneInfo_TimeZoneInfoResult>(a0, a1, a2);
+    }
+    static ::pha::game::TimeZoneInfo_TimeZoneInfoResult TryGetTimeZoneFromLocalRegistry(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetTimeZoneFromLocalRegistry", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::TimeZoneInfo_TimeZoneInfoResult>(a0, a1, a2);
+    }
+    static bool get_HaveRegistry() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HaveRegistry", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static uint32_t EnumDynamicTimeZoneInformation(uint32_t a0, ::pha::game::TimeZoneInfo_DYNAMIC_TIME_ZONE_INFORMATION* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnumDynamicTimeZoneInformation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static uint32_t GetDynamicTimeZoneInformation(::pha::game::TimeZoneInfo_DYNAMIC_TIME_ZONE_INFORMATION* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDynamicTimeZoneInformation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t GetDynamicTimeZoneInformationEffectiveYears(::pha::game::TimeZoneInfo_DYNAMIC_TIME_ZONE_INFORMATION* a0, uint32_t a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDynamicTimeZoneInformationEffectiveYears", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1, a2);
+    }
+    static bool GetTimeZoneInformationForYear(uint16_t a0, ::pha::game::TimeZoneInfo_DYNAMIC_TIME_ZONE_INFORMATION* a1, ::pha::game::Interop_Kernel32_TIME_ZONE_INFORMATION* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTimeZoneInformationForYear", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TransitionTimeFromTimeZoneInformation(::pha::game::TimeZoneInfo_DYNAMIC_TIME_ZONE_INFORMATION* a0, ::pha::game::TimeZoneInfo_TransitionTime* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TransitionTimeFromTimeZoneInformation", {"TimeZoneInfo.DYNAMIC_TIME_ZONE_INFORMATION", "TimeZoneInfo.TransitionTime", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppObject* TryCreateTimeZone(::pha::game::TimeZoneInfo_DYNAMIC_TIME_ZONE_INFORMATION* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryCreateTimeZone", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetLocalTimeZoneInfoWinRTFallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalTimeZoneInfoWinRTFallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* FindSystemTimeZoneByIdWinRTFallback(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSystemTimeZoneByIdWinRTFallback", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void GetSystemTimeZonesWinRTFallback(::pha::game::TimeZoneInfo_CachedData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSystemTimeZonesWinRTFallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppString* get_Id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisplayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_BaseUtcOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseUtcOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::TimeZoneInfo_AdjustmentRule* GetPreviousAdjustmentRule(::pha::game::TimeZoneInfo_AdjustmentRule* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreviousAdjustmentRule", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimeZoneInfo_AdjustmentRule*>(this, a0, a1);
+    }
+    Il2CppObject* GetUtcOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUtcOffset", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* GetLocalUtcOffset(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalUtcOffset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ConvertTime(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertTime", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ConvertTime(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, ::pha::game::TimeZoneInfo_CachedData* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertTime", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* ConvertTimeToUtc(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertTimeToUtc", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* GetSystemTimeZones() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSystemTimeZones", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool HasSameRules(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasSameRules", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppObject* get_Local() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Local", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* get_Utc() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Utc", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateCustomTimeZone(Il2CppString* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCustomTimeZone", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    ::pha::game::TimeZoneInfo_AdjustmentRule* GetAdjustmentRuleForTime(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAdjustmentRuleForTime", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimeZoneInfo_AdjustmentRule*>(this, a0, a1);
+    }
+    ::pha::game::TimeZoneInfo_AdjustmentRule* GetAdjustmentRuleForTime(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAdjustmentRuleForTime", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimeZoneInfo_AdjustmentRule*>(this, a0, a1, a2);
+    }
+    int32_t CompareAdjustmentRuleToDateTime(::pha::game::TimeZoneInfo_AdjustmentRule* a0, ::pha::game::TimeZoneInfo_AdjustmentRule* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareAdjustmentRuleToDateTime", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* ConvertToUtc(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToUtc", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ConvertFromUtc(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertFromUtc", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* ConvertToFromUtc(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToFromUtc", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    static Il2CppObject* ConvertUtcToTimeZone(int64_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertUtcToTimeZone", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    Il2CppObject* GetDaylightTime(int32_t a0, ::pha::game::TimeZoneInfo_AdjustmentRule* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDaylightTime", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static bool GetIsDaylightSavings(Il2CppObject* a0, ::pha::game::TimeZoneInfo_AdjustmentRule* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIsDaylightSavings", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    Il2CppObject* GetDaylightSavingsStartOffsetFromUtc(Il2CppObject* a0, ::pha::game::TimeZoneInfo_AdjustmentRule* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDaylightSavingsStartOffsetFromUtc", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetDaylightSavingsEndOffsetFromUtc(Il2CppObject* a0, ::pha::game::TimeZoneInfo_AdjustmentRule* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDaylightSavingsEndOffsetFromUtc", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static bool GetIsDaylightSavingsFromUtc(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, ::pha::game::TimeZoneInfo_AdjustmentRule* a3, Il2CppObject* a4, bool a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIsDaylightSavingsFromUtc", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static bool CheckIsDst(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3, ::pha::game::TimeZoneInfo_AdjustmentRule* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIsDst", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool GetIsAmbiguousTime(Il2CppObject* a0, ::pha::game::TimeZoneInfo_AdjustmentRule* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIsAmbiguousTime", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool GetIsInvalidTime(Il2CppObject* a0, ::pha::game::TimeZoneInfo_AdjustmentRule* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIsInvalidTime", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppObject* GetUtcOffsetFromUtc(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUtcOffsetFromUtc", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetUtcOffsetFromUtc(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUtcOffsetFromUtc", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* GetUtcOffsetFromUtc(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUtcOffsetFromUtc", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* TransitionTimeToDateTime(int32_t a0, ::pha::game::TimeZoneInfo_TransitionTime* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransitionTimeToDateTime", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static ::pha::game::TimeZoneInfo_TimeZoneInfoResult TryGetTimeZone(Il2CppString* a0, bool a1, Il2CppObject* a2, Il2CppObject* a3, ::pha::game::TimeZoneInfo_CachedData* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetTimeZone", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::TimeZoneInfo_TimeZoneInfoResult>(a0, a1, a2, a3, a4, a5);
+    }
+    static ::pha::game::TimeZoneInfo_TimeZoneInfoResult TryGetTimeZoneFromLocalMachine(Il2CppString* a0, bool a1, Il2CppObject* a2, Il2CppObject* a3, ::pha::game::TimeZoneInfo_CachedData* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetTimeZoneFromLocalMachine", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::TimeZoneInfo_TimeZoneInfoResult>(a0, a1, a2, a3, a4);
+    }
+    static void ValidateTimeZoneInfo(Il2CppString* a0, Il2CppObject* a1, ::pha::game::TimeZoneInfo_AdjustmentRule* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateTimeZoneInfo", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static bool UtcOffsetOutOfRange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UtcOffsetOutOfRange", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsValidAdjustmentRuleOffest(Il2CppObject* a0, ::pha::game::TimeZoneInfo_AdjustmentRule* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidAdjustmentRuleOffest", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_TimeZoneInfo) == 0x48, "sizeof(System_TimeZoneInfo)");
+static_assert(offsetof(System_TimeZoneInfo, _id) == 0x10, "System_TimeZoneInfo._id");
+static_assert(offsetof(System_TimeZoneInfo, _displayName) == 0x18, "System_TimeZoneInfo._displayName");
+static_assert(offsetof(System_TimeZoneInfo, _standardDisplayName) == 0x20, "System_TimeZoneInfo._standardDisplayName");
+static_assert(offsetof(System_TimeZoneInfo, _daylightDisplayName) == 0x28, "System_TimeZoneInfo._daylightDisplayName");
+static_assert(offsetof(System_TimeZoneInfo, _baseUtcOffset) == 0x30, "System_TimeZoneInfo._baseUtcOffset");
+static_assert(offsetof(System_TimeZoneInfo, _supportsDaylightSavingTime) == 0x38, "System_TimeZoneInfo._supportsDaylightSavingTime");
+static_assert(offsetof(System_TimeZoneInfo, _adjustmentRules) == 0x40, "System_TimeZoneInfo._adjustmentRules");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,10 +30,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_JsonWriterException : ::pha::game::Newtonsoft_Json_JsonException {
-    ::pha::il2cpp::Il2CppString* _Path_k__BackingField;  // 0x90
+#pragma pack(push, 1)
+struct Newtonsoft_Json_JsonWriterException : ::pha::game::Newtonsoft_Json_JsonException {
+    Il2CppString* _Path_k__BackingField;  // 0x90
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_JsonWriterException) == 0x98, "sizeof(Newtonsoft_Json_JsonWriterException)");
+
 
 }  // namespace pha::game

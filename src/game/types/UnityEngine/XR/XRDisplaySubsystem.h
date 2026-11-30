@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/IntegratedSubsystem/XRDisplaySubsystemDescriptor_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,302 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_bool_;
-struct UnityEngine_HDROutputSettings;
+struct XRDisplaySubsystem_XRMirrorViewBlitDesc;
+struct XRDisplaySubsystem_XRRenderPass;
 
-struct alignas(8) UnityEngine_XR_XRDisplaySubsystem : ::pha::game::UnityEngine_IntegratedSubsystem_XRDisplaySubsystemDescriptor_ {
-    ::pha::game::System_Action_bool_* displayFocusChanged;  // 0x20
-    ::pha::game::UnityEngine_HDROutputSettings* m_HDROutputSettings;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_XR_XRDisplaySubsystem : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* displayFocusChanged;  // 0x20
+    Il2CppObject* m_HDROutputSettings;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.XRDisplaySubsystem");
+        return klass;
+    }
+    void InvokeDisplayFocusChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeDisplayFocusChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_appliedViewportScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_appliedViewportScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scaleOfAllRenderTargets(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleOfAllRenderTargets", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_zNear(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_zNear", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_zFar(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_zFar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_sRGB(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sRGB", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_textureLayout(::pha::game::XRDisplaySubsystem_TextureLayout a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textureLayout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMSAALevel(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMSAALevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_disableLegacyRenderer(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disableLegacyRenderer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetRenderPassCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderPassCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void GetRenderPass(int32_t a0, ::pha::game::XRDisplaySubsystem_XRRenderPass* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderPass", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool Internal_TryGetRenderPass(int32_t a0, ::pha::game::XRDisplaySubsystem_XRRenderPass* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_TryGetRenderPass", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void EndRecordingIfLateLatched(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRecordingIfLateLatched", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Internal_TryEndRecordingIfLateLatched(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_TryEndRecordingIfLateLatched", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void BeginRecordingIfLateLatched(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginRecordingIfLateLatched", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Internal_TryBeginRecordingIfLateLatched(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_TryBeginRecordingIfLateLatched", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void GetCullingParameters(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCullingParameters", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool Internal_TryGetCullingParams(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_TryGetCullingParams", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    int32_t GetPreferredMirrorBlitMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreferredMirrorBlitMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SetPreferredMirrorBlitMode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPreferredMirrorBlitMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetMirrorViewBlitDesc(Il2CppObject* a0, ::pha::game::XRDisplaySubsystem_XRMirrorViewBlitDesc* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMirrorViewBlitDesc", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool AddGraphicsThreadMirrorViewBlit(Il2CppObject* a0, bool a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddGraphicsThreadMirrorViewBlit", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    Il2CppObject* get_hdrOutputSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hdrOutputSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static float get_appliedViewportScale_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_appliedViewportScale_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>(a0);
+    }
+    static void set_scaleOfAllRenderTargets_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleOfAllRenderTargets_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_zNear_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_zNear_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_zFar_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_zFar_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_sRGB_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sRGB_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_textureLayout_Injected(Il2CppObject* a0, ::pha::game::XRDisplaySubsystem_TextureLayout a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_textureLayout_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetMSAALevel_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMSAALevel_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_disableLegacyRenderer_Injected(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disableLegacyRenderer_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t GetRenderPassCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderPassCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static bool Internal_TryGetRenderPass_Injected(Il2CppObject* a0, int32_t a1, ::pha::game::XRDisplaySubsystem_XRRenderPass* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_TryGetRenderPass_Injected", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool Internal_TryEndRecordingIfLateLatched_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_TryEndRecordingIfLateLatched_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Internal_TryBeginRecordingIfLateLatched_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_TryBeginRecordingIfLateLatched_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Internal_TryGetCullingParams_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_TryGetCullingParams_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static int32_t GetPreferredMirrorBlitMode_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreferredMirrorBlitMode_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void SetPreferredMirrorBlitMode_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPreferredMirrorBlitMode_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool GetMirrorViewBlitDesc_Injected(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::XRDisplaySubsystem_XRMirrorViewBlitDesc* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMirrorViewBlitDesc_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool AddGraphicsThreadMirrorViewBlit_Injected(Il2CppObject* a0, Il2CppObject* a1, bool a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddGraphicsThreadMirrorViewBlit_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_XRDisplaySubsystem) == 0x30, "sizeof(UnityEngine_XR_XRDisplaySubsystem)");
+static_assert(offsetof(UnityEngine_XR_XRDisplaySubsystem, displayFocusChanged) == 0x20, "UnityEngine_XR_XRDisplaySubsystem.displayFocusChanged");
+static_assert(offsetof(UnityEngine_XR_XRDisplaySubsystem, m_HDROutputSettings) == 0x28, "UnityEngine_XR_XRDisplaySubsystem.m_HDROutputSettings");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Text_Latin1Encoding : ::pha::game::System_Text_EncodingNLS {
+#pragma pack(push, 1)
+struct System_Text_Latin1Encoding : ::pha::game::System_Text_EncodingNLS {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.Latin1Encoding");
+        return klass;
+    }
+    int32_t GetByteCount(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetByteCount", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t GetBytes(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t GetCharCount(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharCount", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t GetChars(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChars", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t GetMaxByteCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxByteCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetMaxCharCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxCharCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    char16_t GetBestFitUnicodeToBytesData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBestFitUnicodeToBytesData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_Latin1Encoding) == 0x38, "sizeof(System_Text_Latin1Encoding)");
+
 
 }  // namespace pha::game

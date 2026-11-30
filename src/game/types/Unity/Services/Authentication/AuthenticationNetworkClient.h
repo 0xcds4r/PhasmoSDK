@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,34 +28,143 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__string_;
-struct Unity_Services_Authentication_AccessTokenComponent;
-struct Unity_Services_Authentication_INetworkHandler;
-struct Unity_Services_Core_Configuration_Internal_ICloudProjectId;
-struct Unity_Services_Core_Environments_Internal_IEnvironments;
-
-struct alignas(8) Unity_Services_Authentication_AuthenticationNetworkClient : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Authentication_AccessTokenComponent* _AccessTokenComponent_k__BackingField;  // 0x10
-    ::pha::game::Unity_Services_Core_Configuration_Internal_ICloudProjectId* _CloudProjectIdComponent_k__BackingField;  // 0x18
-    ::pha::game::Unity_Services_Core_Environments_Internal_IEnvironments* _EnvironmentComponent_k__BackingField;  // 0x20
-    ::pha::game::Unity_Services_Authentication_INetworkHandler* _NetworkHandler_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_AnonymousUrl;  // 0x30
-    ::pha::il2cpp::Il2CppString* m_SessionTokenUrl;  // 0x38
-    ::pha::il2cpp::Il2CppString* m_ExternalTokenUrl;  // 0x40
-    ::pha::il2cpp::Il2CppString* m_LinkExternalTokenUrl;  // 0x48
-    ::pha::il2cpp::Il2CppString* m_UnlinkExternalTokenUrl;  // 0x50
-    ::pha::il2cpp::Il2CppString* m_UsersUrl;  // 0x58
-    ::pha::il2cpp::Il2CppString* m_UsernamePasswordSignInUrl;  // 0x60
-    ::pha::il2cpp::Il2CppString* m_UsernamePasswordSignUpUrl;  // 0x68
-    ::pha::il2cpp::Il2CppString* m_UpdatePasswordUrl;  // 0x70
-    ::pha::il2cpp::Il2CppString* m_GenerateSignInCodeUrl;  // 0x78
-    ::pha::il2cpp::Il2CppString* m_ConfirmSignInCodeUrl;  // 0x80
-    ::pha::il2cpp::Il2CppString* m_CodeSignInUrl;  // 0x88
-    ::pha::il2cpp::Il2CppString* m_GetCodeIdentifierUrl;  // 0x90
-    ::pha::il2cpp::Il2CppString* m_GetNotificationsUrl;  // 0x98
-    ::pha::game::System_Collections_Generic_Dictionary_string__string_* m_CommonHeaders;  // 0xa0
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_AuthenticationNetworkClient : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x20];
+    Il2CppString* m_AnonymousUrl;  // 0x30
+    Il2CppString* m_SessionTokenUrl;  // 0x38
+    Il2CppString* m_ExternalTokenUrl;  // 0x40
+    Il2CppString* m_LinkExternalTokenUrl;  // 0x48
+    Il2CppString* m_UnlinkExternalTokenUrl;  // 0x50
+    Il2CppString* m_UsersUrl;  // 0x58
+    Il2CppString* m_UsernamePasswordSignInUrl;  // 0x60
+    Il2CppString* m_UsernamePasswordSignUpUrl;  // 0x68
+    Il2CppString* m_UpdatePasswordUrl;  // 0x70
+    Il2CppString* m_GenerateSignInCodeUrl;  // 0x78
+    Il2CppString* m_ConfirmSignInCodeUrl;  // 0x80
+    Il2CppString* m_CodeSignInUrl;  // 0x88
+    Il2CppString* m_GetCodeIdentifierUrl;  // 0x90
+    Il2CppString* m_GetNotificationsUrl;  // 0x98
+    Il2CppObject* m_CommonHeaders;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.AuthenticationNetworkClient");
+        return klass;
+    }
+    Il2CppObject* get_AccessTokenComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AccessTokenComponent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_CloudProjectIdComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CloudProjectIdComponent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_EnvironmentComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnvironmentComponent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NetworkHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NetworkHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_AccessToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AccessToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_EnvironmentName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnvironmentName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* SignInAnonymouslyAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SignInAnonymouslyAsync", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SignInWithSessionTokenAsync(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SignInWithSessionTokenAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SignInWithExternalTokenAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SignInWithExternalTokenAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* LinkWithExternalTokenAsync(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LinkWithExternalTokenAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetNotificationsAsync(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNotificationsAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* WithAccessToken(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithAccessToken", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* WithEnvironment(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithEnvironment", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetCommonHeaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCommonHeaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_AuthenticationNetworkClient) == 0xa8, "sizeof(Unity_Services_Authentication_AuthenticationNetworkClient)");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_AnonymousUrl) == 0x30, "Unity_Services_Authentication_AuthenticationNetworkClient.m_AnonymousUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_SessionTokenUrl) == 0x38, "Unity_Services_Authentication_AuthenticationNetworkClient.m_SessionTokenUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_ExternalTokenUrl) == 0x40, "Unity_Services_Authentication_AuthenticationNetworkClient.m_ExternalTokenUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_LinkExternalTokenUrl) == 0x48, "Unity_Services_Authentication_AuthenticationNetworkClient.m_LinkExternalTokenUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_UnlinkExternalTokenUrl) == 0x50, "Unity_Services_Authentication_AuthenticationNetworkClient.m_UnlinkExternalTokenUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_UsersUrl) == 0x58, "Unity_Services_Authentication_AuthenticationNetworkClient.m_UsersUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_UsernamePasswordSignInUrl) == 0x60, "Unity_Services_Authentication_AuthenticationNetworkClient.m_UsernamePasswordSignInUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_UsernamePasswordSignUpUrl) == 0x68, "Unity_Services_Authentication_AuthenticationNetworkClient.m_UsernamePasswordSignUpUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_UpdatePasswordUrl) == 0x70, "Unity_Services_Authentication_AuthenticationNetworkClient.m_UpdatePasswordUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_GenerateSignInCodeUrl) == 0x78, "Unity_Services_Authentication_AuthenticationNetworkClient.m_GenerateSignInCodeUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_ConfirmSignInCodeUrl) == 0x80, "Unity_Services_Authentication_AuthenticationNetworkClient.m_ConfirmSignInCodeUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_CodeSignInUrl) == 0x88, "Unity_Services_Authentication_AuthenticationNetworkClient.m_CodeSignInUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_GetCodeIdentifierUrl) == 0x90, "Unity_Services_Authentication_AuthenticationNetworkClient.m_GetCodeIdentifierUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_GetNotificationsUrl) == 0x98, "Unity_Services_Authentication_AuthenticationNetworkClient.m_GetNotificationsUrl");
+static_assert(offsetof(Unity_Services_Authentication_AuthenticationNetworkClient, m_CommonHeaders) == 0xa0, "Unity_Services_Authentication_AuthenticationNetworkClient.m_CommonHeaders");
 
 }  // namespace pha::game

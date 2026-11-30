@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,76 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolverVR;
-struct RootMotion_FinalIK_VRIK_References;
+struct VRIK_References;
 
-struct alignas(8) RootMotion_FinalIK_VRIK : ::pha::game::RootMotion_FinalIK_IK {
-    ::pha::game::RootMotion_FinalIK_VRIK_References* references;  // 0x40
-    ::pha::game::RootMotion_FinalIK_IKSolverVR* solver;  // 0x48
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_VRIK : ::pha::game::RootMotion_FinalIK_IK {
+    ::pha::game::VRIK_References* references;  // 0x40
+    Il2CppObject* solver;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.VRIK");
+        return klass;
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenSetupTutorial() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenSetupTutorial", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AutoDetectReferences() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoDetectReferences", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GuessHandOrientations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GuessHandOrientations", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetIKSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKSolver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void InitiateSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateSolver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSolver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_VRIK) == 0x50, "sizeof(RootMotion_FinalIK_VRIK)");
+static_assert(offsetof(RootMotion_FinalIK_VRIK, references) == 0x40, "RootMotion_FinalIK_VRIK.references");
+static_assert(offsetof(RootMotion_FinalIK_VRIK, solver) == 0x48, "RootMotion_FinalIK_VRIK.solver");
 
 }  // namespace pha::game

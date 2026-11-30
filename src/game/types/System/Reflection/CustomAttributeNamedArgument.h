@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Reflection/CustomAttributeTypedArgument.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,18 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_MemberInfo;
-struct System_Type;
-
-struct alignas(8) System_Reflection_CustomAttributeNamedArgument : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Reflection_CustomAttributeTypedArgument _TypedValue_k__BackingField;  // 0x10
-    bool _IsField_k__BackingField;  // 0x20
-    uint8_t _pad_0x21[0x7];
-    ::pha::il2cpp::Il2CppString* _MemberName_k__BackingField;  // 0x28
-    ::pha::game::System_Type* _attributeType;  // 0x30
-    ::pha::game::System_Reflection_MemberInfo* _lazyMemberInfo;  // 0x38
+#pragma pack(push, 1)
+struct System_Reflection_CustomAttributeNamedArgument {
+    uint8_t _pad_0x0[0x20];
+    Il2CppObject* _attributeType;  // 0x20
+    Il2CppObject* _lazyMemberInfo;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.CustomAttributeNamedArgument");
+        return klass;
+    }
+    Il2CppObject* get_TypedValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypedValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsField() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsField", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_MemberName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemberName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_MemberInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MemberInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_CustomAttributeNamedArgument) == 0x40, "sizeof(System_Reflection_CustomAttributeNamedArgument)");
+static_assert(offsetof(System_Reflection_CustomAttributeNamedArgument, _attributeType) == 0x20, "System_Reflection_CustomAttributeNamedArgument._attributeType");
+static_assert(offsetof(System_Reflection_CustomAttributeNamedArgument, _lazyMemberInfo) == 0x28, "System_Reflection_CustomAttributeNamedArgument._lazyMemberInfo");
 
 }  // namespace pha::game

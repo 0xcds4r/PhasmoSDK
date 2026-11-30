@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/Universal/BuddyAllocator.h"
-#include "game/types/Unity/Mathematics/int2.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,26 +28,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__ReflectionProbeManager_CachedProbe_;
-struct System_Collections_Generic_Dictionary_int__int_;
-struct System_Collections_Generic_List_int_;
-struct UnityEngine_RenderTexture;
-
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_Universal_ReflectionProbeManager {
-    ::pha::game::Unity_Mathematics_int2 m_Resolution;  // 0x0
-    ::pha::game::UnityEngine_RenderTexture* m_AtlasTexture0;  // 0x8
-    ::pha::game::UnityEngine_RenderTexture* m_AtlasTexture1;  // 0x10
-    ::pha::game::UnityEngine_Rendering_Universal_BuddyAllocator m_AtlasAllocator;  // 0x18
-    ::pha::game::System_Collections_Generic_Dictionary_int__ReflectionProbeManager_CachedProbe_* m_Cache;  // 0x40
-    ::pha::game::System_Collections_Generic_Dictionary_int__int_* m_WarningCache;  // 0x48
-    ::pha::game::System_Collections_Generic_List_int_* m_NeedsUpdate;  // 0x50
-    ::pha::game::System_Collections_Generic_List_int_* m_NeedsRemove;  // 0x58
-    Il2CppArray<::pha::unity::Vector4*>* m_BoxMax;  // 0x60
-    Il2CppArray<::pha::unity::Vector4*>* m_BoxMin;  // 0x68
-    Il2CppArray<::pha::unity::Vector4*>* m_ProbePosition;  // 0x70
-    Il2CppArray<::pha::unity::Vector4*>* m_MipScaleOffset;  // 0x78
+    Il2CppObject* m_Resolution;  // 0x0
+    Il2CppObject* m_AtlasTexture0;  // 0x8
+    Il2CppObject* m_AtlasTexture1;  // 0x10
+    Il2CppObject* m_AtlasTexture0Handle;  // 0x18
+    Il2CppObject* m_AtlasAllocator;  // 0x20
+    uint8_t _pad_0x28[0x20];
+    Il2CppObject* m_Cache;  // 0x48
+    Il2CppObject* m_WarningCache;  // 0x50
+    Il2CppObject* m_NeedsUpdate;  // 0x58
+    Il2CppObject* m_NeedsRemove;  // 0x60
+    Il2CppObject* m_BoxMax;  // 0x68
+    Il2CppObject* m_BoxMin;  // 0x70
+    Il2CppObject* m_ProbePosition;  // 0x78
+    Il2CppObject* m_MipScaleOffset;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.ReflectionProbeManager");
+        return klass;
+    }
+    Il2CppObject* get_atlasRT() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlasRT", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_atlasRTHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_atlasRTHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* Create() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateGpuData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateGpuData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetScaleOffset(int32_t a0, int32_t a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScaleOffset", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_ReflectionProbeManager) == 0x80, "sizeof(UnityEngine_Rendering_Universal_ReflectionProbeManager)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_Resolution) == 0x0, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_Resolution");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_AtlasTexture0) == 0x8, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_AtlasTexture0");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_AtlasTexture1) == 0x10, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_AtlasTexture1");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_AtlasTexture0Handle) == 0x18, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_AtlasTexture0Handle");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_AtlasAllocator) == 0x20, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_AtlasAllocator");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_Cache) == 0x48, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_Cache");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_WarningCache) == 0x50, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_WarningCache");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_NeedsUpdate) == 0x58, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_NeedsUpdate");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_NeedsRemove) == 0x60, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_NeedsRemove");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_BoxMax) == 0x68, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_BoxMax");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_BoxMin) == 0x70, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_BoxMin");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_ProbePosition) == 0x78, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_ProbePosition");
+static_assert(offsetof(UnityEngine_Rendering_Universal_ReflectionProbeManager, m_MipScaleOffset) == 0x80, "UnityEngine_Rendering_Universal_ReflectionProbeManager.m_MipScaleOffset");
 
 }  // namespace pha::game

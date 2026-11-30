@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/FilteringSettings.h"
-#include "game/types/UnityEngine/Rendering/ScriptableRenderContext.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,19 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_CommandBuffer;
-struct UnityEngine_Rendering_Universal_DebugHandler;
-
-struct alignas(8) UnityEngine_Rendering_Universal_DebugRenderSetup : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_Universal_DebugHandler* m_DebugHandler;  // 0x10
-    ::pha::game::UnityEngine_Rendering_ScriptableRenderContext m_Context;  // 0x18
-    ::pha::game::UnityEngine_Rendering_CommandBuffer* m_CommandBuffer;  // 0x20
-    int32_t m_Index;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_Rendering_FilteringSettings m_FilteringSettings;  // 0x30
-    uint8_t _tail_0x4c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DebugRenderSetup : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_DebugHandler;  // 0x10
+    Il2CppObject* m_FilteringSettings;  // 0x18
+    uint8_t _pad_0x20[0x18];
+    int32_t m_Index;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DebugRenderSetup");
+        return klass;
+    }
+    Il2CppObject* get_MaterialSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaterialSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RenderingSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RenderingSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_LightingSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LightingSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Begin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Begin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void End(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("End", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DrawWithRendererList(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawWithRendererList", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* CreateDrawingSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDrawingSettings", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRenderStateBlock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRenderStateBlock", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DebugRenderSetup) == 0x50, "sizeof(UnityEngine_Rendering_Universal_DebugRenderSetup)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugRenderSetup, m_DebugHandler) == 0x10, "UnityEngine_Rendering_Universal_DebugRenderSetup.m_DebugHandler");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugRenderSetup, m_FilteringSettings) == 0x18, "UnityEngine_Rendering_Universal_DebugRenderSetup.m_FilteringSettings");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DebugRenderSetup, m_Index) == 0x38, "UnityEngine_Rendering_Universal_DebugRenderSetup.m_Index");
 
 }  // namespace pha::game

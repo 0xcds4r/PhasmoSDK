@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,129 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Btls_MonoBtlsX509Name : ::pha::game::Mono_Btls_MonoBtlsObject {
-};
+struct MonoBtlsX509Name_BoringX509NameHandle;
 
-static_assert(sizeof(Mono_Btls_MonoBtlsX509Name) == 0x20, "sizeof(Mono_Btls_MonoBtlsX509Name)");
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsX509Name : ::pha::game::Mono_Btls_MonoBtlsObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsX509Name");
+        return klass;
+    }
+    static int64_t mono_btls_x509_name_hash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_name_hash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static int32_t mono_btls_x509_name_get_entry_count(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_name_get_entry_count", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* mono_btls_x509_name_get_entry_type(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_name_get_entry_type", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t mono_btls_x509_name_get_entry_oid(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_name_get_entry_oid", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t mono_btls_x509_name_get_entry_oid_data(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_name_get_entry_oid_data", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t mono_btls_x509_name_get_entry_value(Il2CppObject* a0, int32_t a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_name_get_entry_value", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* mono_btls_x509_name_from_data(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_name_from_data", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void mono_btls_x509_name_free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_name_free", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    ::pha::game::MonoBtlsX509Name_BoringX509NameHandle* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoBtlsX509Name_BoringX509NameHandle*>(this);
+    }
+    int64_t GetHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int32_t GetEntryCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEntryCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetEntryType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEntryType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* GetEntryOid(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEntryOid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    uint8_t GetEntryOidData(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEntryOidData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    Il2CppString* GetEntryValue(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEntryValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    static Il2CppObject* CreateFromData(uint8_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFromData", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

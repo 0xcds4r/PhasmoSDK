@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_ReaderWriterLock;
-
-struct alignas(8) System_Threading_LockQueue : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Threading_ReaderWriterLock* rwlock;  // 0x10
+#pragma pack(push, 1)
+struct System_Threading_LockQueue : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* rwlock;  // 0x10
     int32_t lockCount;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.LockQueue");
+        return klass;
+    }
+    bool Wait(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Wait", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Pulse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pulse", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_LockQueue) == 0x20, "sizeof(System_Threading_LockQueue)");
+static_assert(offsetof(System_Threading_LockQueue, rwlock) == 0x10, "System_Threading_LockQueue.rwlock");
+static_assert(offsetof(System_Threading_LockQueue, lockCount) == 0x18, "System_Threading_LockQueue.lockCount");
 
 }  // namespace pha::game

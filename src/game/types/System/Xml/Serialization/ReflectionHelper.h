@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-
-struct alignas(8) System_Xml_Serialization_ReflectionHelper : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Hashtable* _clrTypes;  // 0x10
-    ::pha::game::System_Collections_Hashtable* _schemaTypes;  // 0x18
+#pragma pack(push, 1)
+struct System_Xml_Serialization_ReflectionHelper : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _clrTypes;  // 0x10
+    Il2CppObject* _schemaTypes;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.ReflectionHelper");
+        return klass;
+    }
+    void RegisterSchemaType(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterSchemaType", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetRegisteredSchemaType(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRegisteredSchemaType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void RegisterClrType(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterClrType", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetRegisteredClrType(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRegisteredClrType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static void CheckSerializableType(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckSerializableType", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_ReflectionHelper) == 0x20, "sizeof(System_Xml_Serialization_ReflectionHelper)");
+static_assert(offsetof(System_Xml_Serialization_ReflectionHelper, _clrTypes) == 0x10, "System_Xml_Serialization_ReflectionHelper._clrTypes");
+static_assert(offsetof(System_Xml_Serialization_ReflectionHelper, _schemaTypes) == 0x18, "System_Xml_Serialization_ReflectionHelper._schemaTypes");
 
 }  // namespace pha::game

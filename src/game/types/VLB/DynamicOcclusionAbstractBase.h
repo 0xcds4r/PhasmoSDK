@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VLB/TransformUtils/Packed.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,21 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct VLB_MaterialModifier_Callback;
-struct VLB_VolumetricLightBeamSD;
-
-struct alignas(8) VLB_DynamicOcclusionAbstractBase : ::pha::unity::MonoBehaviour {
-    int32_t updateRate;  // 0x20
-    int32_t waitXFrames;  // 0x24
-    ::pha::game::System_Action* onOcclusionProcessed;  // 0x28
-    ::pha::game::VLB_TransformUtils_Packed m_TransformPacked;  // 0x30
-    int32_t m_LastFrameRendered;  // 0x58
+#pragma pack(push, 1)
+struct VLB_DynamicOcclusionAbstractBase : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    int32_t waitFrameCount() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    uint8_t _pad_0x38[0x20];
+    int32_t field_58;  // 0x58
     uint8_t _pad_0x5c[0x4];
-    ::pha::game::VLB_VolumetricLightBeamSD* m_Master;  // 0x60
-    ::pha::game::VLB_MaterialModifier_Callback* m_MaterialModifierCallbackCached;  // 0x68
+    Il2CppObject* m_Master;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VLB.DynamicOcclusionAbstractBase");
+        return klass;
+    }
+    void ProcessOcclusionManually() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessOcclusionManually", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_onOcclusionProcessed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onOcclusionProcessed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onOcclusionProcessed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onOcclusionProcessed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get__INTERNAL_LastFrameRendered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__INTERNAL_LastFrameRendered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnWillCameraRender(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWillCameraRender", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VLB_DynamicOcclusionAbstractBase) == 0x70, "sizeof(VLB_DynamicOcclusionAbstractBase)");
+static_assert(offsetof(VLB_DynamicOcclusionAbstractBase, field_20) == 0x20, "VLB_DynamicOcclusionAbstractBase.field_20");
+static_assert(offsetof(VLB_DynamicOcclusionAbstractBase, field_28) == 0x28, "VLB_DynamicOcclusionAbstractBase.field_28");
+static_assert(offsetof(VLB_DynamicOcclusionAbstractBase, field_30) == 0x30, "VLB_DynamicOcclusionAbstractBase.field_30");
+static_assert(offsetof(VLB_DynamicOcclusionAbstractBase, field_58) == 0x58, "VLB_DynamicOcclusionAbstractBase.field_58");
+static_assert(offsetof(VLB_DynamicOcclusionAbstractBase, m_Master) == 0x60, "VLB_DynamicOcclusionAbstractBase.m_Master");
+static_assert(offsetof(VLB_DynamicOcclusionAbstractBase, field_68) == 0x68, "VLB_DynamicOcclusionAbstractBase.field_68");
 
 }  // namespace pha::game

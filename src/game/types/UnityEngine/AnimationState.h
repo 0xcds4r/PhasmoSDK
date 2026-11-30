@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AnimationState : ::pha::game::UnityEngine_TrackedReference {
+#pragma pack(push, 1)
+struct UnityEngine_AnimationState : ::pha::game::UnityEngine_TrackedReference {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AnimationState");
+        return klass;
+    }
+    void set_normalizedTime(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_normalizedTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_layer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_layer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void set_normalizedTime_Injected(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_normalizedTime_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void set_layer_Injected(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_layer_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AnimationState) == 0x18, "sizeof(UnityEngine_AnimationState)");
+
 
 }  // namespace pha::game

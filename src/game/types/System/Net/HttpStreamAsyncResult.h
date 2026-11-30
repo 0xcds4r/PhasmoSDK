@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,25 +28,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_AsyncCallback;
-struct System_Exception;
-struct System_Threading_ManualResetEvent;
-
-struct alignas(8) System_Net_HttpStreamAsyncResult : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_HttpStreamAsyncResult : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* locker;  // 0x10
-    ::pha::game::System_Threading_ManualResetEvent* handle;  // 0x18
+    Il2CppObject* handle;  // 0x18
     bool completed;  // 0x20
     uint8_t _pad_0x21[0x7];
-    Il2CppArray<uint8_t>* Buffer;  // 0x28
+    uint8_t Buffer;  // 0x28
+    uint8_t _pad_0x29[0x7];
     int32_t Offset;  // 0x30
     int32_t Count;  // 0x34
-    ::pha::game::System_AsyncCallback* Callback;  // 0x38
+    Il2CppObject* Callback;  // 0x38
     Il2CppObject* State;  // 0x40
     int32_t SynchRead;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_Exception* Error;  // 0x50
+    Il2CppObject* Error;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.HttpStreamAsyncResult");
+        return klass;
+    }
+    void Complete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Complete", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Complete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Complete", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_AsyncState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AsyncWaitHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncWaitHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_CompletedSynchronously() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompletedSynchronously", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_HttpStreamAsyncResult) == 0x58, "sizeof(System_Net_HttpStreamAsyncResult)");
+static_assert(offsetof(System_Net_HttpStreamAsyncResult, locker) == 0x10, "System_Net_HttpStreamAsyncResult.locker");
+static_assert(offsetof(System_Net_HttpStreamAsyncResult, handle) == 0x18, "System_Net_HttpStreamAsyncResult.handle");
+static_assert(offsetof(System_Net_HttpStreamAsyncResult, completed) == 0x20, "System_Net_HttpStreamAsyncResult.completed");
+static_assert(offsetof(System_Net_HttpStreamAsyncResult, Buffer) == 0x28, "System_Net_HttpStreamAsyncResult.Buffer");
+static_assert(offsetof(System_Net_HttpStreamAsyncResult, Offset) == 0x30, "System_Net_HttpStreamAsyncResult.Offset");
+static_assert(offsetof(System_Net_HttpStreamAsyncResult, Count) == 0x34, "System_Net_HttpStreamAsyncResult.Count");
+static_assert(offsetof(System_Net_HttpStreamAsyncResult, Callback) == 0x38, "System_Net_HttpStreamAsyncResult.Callback");
+static_assert(offsetof(System_Net_HttpStreamAsyncResult, State) == 0x40, "System_Net_HttpStreamAsyncResult.State");
+static_assert(offsetof(System_Net_HttpStreamAsyncResult, SynchRead) == 0x48, "System_Net_HttpStreamAsyncResult.SynchRead");
+static_assert(offsetof(System_Net_HttpStreamAsyncResult, Error) == 0x50, "System_Net_HttpStreamAsyncResult.Error");
 
 }  // namespace pha::game

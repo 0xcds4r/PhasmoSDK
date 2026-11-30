@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_Lifetime_LifetimeServices : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Lifetime_LifetimeServices : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Lifetime.LifetimeServices");
+        return klass;
+    }
+    static Il2CppObject* get_LeaseManagerPollTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LeaseManagerPollTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_LeaseManagerPollTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LeaseManagerPollTime", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_LeaseTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LeaseTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_LeaseTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LeaseTime", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_RenewOnCallTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RenewOnCallTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_RenewOnCallTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RenewOnCallTime", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_SponsorshipTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SponsorshipTimeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_SponsorshipTimeout(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SponsorshipTimeout", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void TrackLifetime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrackLifetime", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Lifetime_LifetimeServices) == 0x10, "sizeof(System_Runtime_Remoting_Lifetime_LifetimeServices)");
+
 
 }  // namespace pha::game

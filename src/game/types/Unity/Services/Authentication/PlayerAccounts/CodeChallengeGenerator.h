@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_StringBuilder;
-
-struct alignas(8) Unity_Services_Authentication_PlayerAccounts_CodeChallengeGenerator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Text_StringBuilder* m_CodeBuilder;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerAccounts_CodeChallengeGenerator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_CodeBuilder;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerAccounts.CodeChallengeGenerator");
+        return klass;
+    }
+    Il2CppString* GenerateCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GenerateStateString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateStateString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppString* S256EncodeChallenge(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("S256EncodeChallenge", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* UrlSafeBase64Encode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UrlSafeBase64Encode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_CodeChallengeGenerator) == 0x18, "sizeof(Unity_Services_Authentication_PlayerAccounts_CodeChallengeGenerator)");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_CodeChallengeGenerator, m_CodeBuilder) == 0x10, "Unity_Services_Authentication_PlayerAccounts_CodeChallengeGenerator.m_CodeBuilder");
 
 }  // namespace pha::game

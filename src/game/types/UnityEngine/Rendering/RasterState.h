@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_RasterState {
-    int32_t m_CullingMode;  // 0x0
-    int32_t m_OffsetUnits;  // 0x4
+    Il2CppObject* m_CullingMode;  // 0x0
+    int32_t m_OffsetUnits() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
     float m_OffsetFactor;  // 0x8
     uint8_t m_DepthClip;  // 0xc
     uint8_t m_Conservative;  // 0xd
     uint8_t m_Padding1;  // 0xe
     uint8_t m_Padding2;  // 0xf
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.RasterState");
+        return klass;
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_RasterState) == 0x10, "sizeof(UnityEngine_Rendering_RasterState)");
+static_assert(offsetof(UnityEngine_Rendering_RasterState, m_CullingMode) == 0x0, "UnityEngine_Rendering_RasterState.m_CullingMode");
+static_assert(offsetof(UnityEngine_Rendering_RasterState, m_OffsetFactor) == 0x8, "UnityEngine_Rendering_RasterState.m_OffsetFactor");
+static_assert(offsetof(UnityEngine_Rendering_RasterState, m_DepthClip) == 0xc, "UnityEngine_Rendering_RasterState.m_DepthClip");
+static_assert(offsetof(UnityEngine_Rendering_RasterState, m_Conservative) == 0xd, "UnityEngine_Rendering_RasterState.m_Conservative");
+static_assert(offsetof(UnityEngine_Rendering_RasterState, m_Padding1) == 0xe, "UnityEngine_Rendering_RasterState.m_Padding1");
+static_assert(offsetof(UnityEngine_Rendering_RasterState, m_Padding2) == 0xf, "UnityEngine_Rendering_RasterState.m_Padding2");
 
 }  // namespace pha::game

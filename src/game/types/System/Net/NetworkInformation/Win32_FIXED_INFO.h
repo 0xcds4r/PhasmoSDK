@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Net/NetworkInformation/Win32_IP_ADDR_STRING.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,20 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_NetworkInformation_Win32_FIXED_INFO : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* HostName;  // 0x10
-    ::pha::il2cpp::Il2CppString* DomainName;  // 0x18
-    intptr_t CurrentDnsServer;  // 0x20
-    ::pha::game::System_Net_NetworkInformation_Win32_IP_ADDR_STRING DnsServerList;  // 0x28
-    int32_t NodeType;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::il2cpp::Il2CppString* ScopeId;  // 0x50
-    uint32_t EnableRouting;  // 0x58
-    uint32_t EnableProxy;  // 0x5c
-    uint32_t EnableDns;  // 0x60
-    uint8_t _tail_0x64[0x4];
+#pragma pack(push, 1)
+struct System_Net_NetworkInformation_Win32_FIXED_INFO {
+    Il2CppString* HostName;  // 0x0
+    Il2CppString* DomainName;  // 0x8
+    Il2CppObject* CurrentDnsServer;  // 0x10
+    Il2CppObject* DnsServerList;  // 0x18
+    uint8_t _pad_0x20[0x18];
+    Il2CppObject* NodeType;  // 0x38
+    Il2CppString* ScopeId;  // 0x40
+    uint32_t EnableRouting;  // 0x48
+    uint32_t EnableProxy;  // 0x4c
+    uint32_t EnableDns;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.NetworkInformation.Win32_FIXED_INFO");
+        return klass;
+    }
+    uint8_t _tail_0x54[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_NetworkInformation_Win32_FIXED_INFO) == 0x68, "sizeof(System_Net_NetworkInformation_Win32_FIXED_INFO)");
+static_assert(offsetof(System_Net_NetworkInformation_Win32_FIXED_INFO, HostName) == 0x0, "System_Net_NetworkInformation_Win32_FIXED_INFO.HostName");
+static_assert(offsetof(System_Net_NetworkInformation_Win32_FIXED_INFO, DomainName) == 0x8, "System_Net_NetworkInformation_Win32_FIXED_INFO.DomainName");
+static_assert(offsetof(System_Net_NetworkInformation_Win32_FIXED_INFO, CurrentDnsServer) == 0x10, "System_Net_NetworkInformation_Win32_FIXED_INFO.CurrentDnsServer");
+static_assert(offsetof(System_Net_NetworkInformation_Win32_FIXED_INFO, DnsServerList) == 0x18, "System_Net_NetworkInformation_Win32_FIXED_INFO.DnsServerList");
+static_assert(offsetof(System_Net_NetworkInformation_Win32_FIXED_INFO, NodeType) == 0x38, "System_Net_NetworkInformation_Win32_FIXED_INFO.NodeType");
+static_assert(offsetof(System_Net_NetworkInformation_Win32_FIXED_INFO, ScopeId) == 0x40, "System_Net_NetworkInformation_Win32_FIXED_INFO.ScopeId");
+static_assert(offsetof(System_Net_NetworkInformation_Win32_FIXED_INFO, EnableRouting) == 0x48, "System_Net_NetworkInformation_Win32_FIXED_INFO.EnableRouting");
+static_assert(offsetof(System_Net_NetworkInformation_Win32_FIXED_INFO, EnableProxy) == 0x4c, "System_Net_NetworkInformation_Win32_FIXED_INFO.EnableProxy");
+static_assert(offsetof(System_Net_NetworkInformation_Win32_FIXED_INFO, EnableDns) == 0x50, "System_Net_NetworkInformation_Win32_FIXED_INFO.EnableDns");
 
 }  // namespace pha::game

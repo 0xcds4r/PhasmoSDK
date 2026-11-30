@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_Label;
-
-struct alignas(8) UnityEngine_UIElements_GroupBox : ::pha::game::UnityEngine_UIElements_BindableElement {
-    ::pha::game::UnityEngine_UIElements_Label* m_TitleLabel;  // 0x3d8
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_GroupBox : ::pha::game::UnityEngine_UIElements_BindableElement {
+    Il2CppObject* m_TitleLabel;  // 0x4b8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.GroupBox");
+        return klass;
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_GroupBox) == 0x3e0, "sizeof(UnityEngine_UIElements_GroupBox)");
+static_assert(offsetof(UnityEngine_UIElements_GroupBox, m_TitleLabel) == 0x4b8, "UnityEngine_UIElements_GroupBox.m_TitleLabel");
 
 }  // namespace pha::game

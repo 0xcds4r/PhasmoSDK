@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,8 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Authenticate;
-
+#pragma pack(push, 1)
 struct LevelStats : ::pha::il2cpp::Il2CppObject {
     int32_t diedAmount;  // 0x10
     int32_t revivedAmount;  // 0x14
@@ -43,47 +43,53 @@ struct LevelStats : ::pha::il2cpp::Il2CppObject {
     float timeSpentInTruck;  // 0x38
     float timeSpentBeingChased;  // 0x3c
     int32_t photosTaken;  // 0x40
-    int32_t ghostsRepelled;  // 0x44
-    int32_t phrasesRecognized;  // 0x48
-    bool ghostSuccessfullyGuessed;  // 0x4c
-    uint8_t _pad_0x4d[0x3];
-    int32_t objectivesCompleted;  // 0x50
-    int32_t objectivesFailed;  // 0x54
-    int32_t moneyEarned;  // 0x58
-    int32_t moneySpent;  // 0x5c
-    int32_t itemsBought;  // 0x60
-    int32_t itemsLost;  // 0x64
-    int32_t amountOfCursedPossessionsUsed;  // 0x68
-    int32_t amountOfCursedHuntsTriggered;  // 0x6c
-    bool collectedBone;  // 0x70
-    uint8_t _pad_0x71[0x3];
-    float averageFPS;  // 0x74
-    float ghostDistanceTravelled;  // 0x78
-    int32_t itemsThrown;  // 0x7c
-    int32_t objectsUsed;  // 0x80
-    int32_t doorsMoved;  // 0x84
-    int32_t lightsSwitched;  // 0x88
-    int32_t fuseboxToggles;  // 0x8c
-    int32_t roomsChanged;  // 0x90
-    int32_t abilitiesUsed;  // 0x94
-    float totalHuntTime;  // 0x98
-    float timeInFavouriteRoom;  // 0x9c
-    float timeOutFavouriteRoom;  // 0xa0
-    int32_t amountOfGhostEvents;  // 0xa4
-    int32_t amountOfGhostHunts;  // 0xa8
-    int32_t amountOfGhostInteractions;  // 0xac
-    ::pha::il2cpp::Il2CppString* boneRoom;  // 0xb0
-    int32_t shortRoams;  // 0xb8
-    int32_t longRoams;  // 0xbc
-    float timeSpentChasingPlayers;  // 0xc0
-    int32_t ghost;  // 0xc4
-    ::pha::game::Authenticate* Authentication;  // 0xc8
+    int32_t videosTaken;  // 0x44
+    int32_t soundsTaken;  // 0x48
+    int32_t ghostsRepelled;  // 0x4c
+    int32_t phrasesRecognized;  // 0x50
+    bool ghostSuccessfullyGuessed;  // 0x54
+    uint8_t _pad_0x55[0x3];
+    int32_t objectivesCompleted;  // 0x58
+    int32_t objectivesFailed;  // 0x5c
+    int32_t moneyEarned;  // 0x60
+    int32_t moneySpent;  // 0x64
+    int32_t itemsBought;  // 0x68
+    int32_t itemsLost;  // 0x6c
+    int32_t amountOfCursedPossessionsUsed;  // 0x70
+    int32_t amountOfCursedHuntsTriggered;  // 0x74
+    bool collectedBone;  // 0x78
+    uint8_t _pad_0x79[0x3];
+    float averageFPS;  // 0x7c
+    float ghostDistanceTravelled;  // 0x80
+    int32_t itemsThrown;  // 0x84
+    int32_t objectsUsed;  // 0x88
+    int32_t doorsMoved;  // 0x8c
+    int32_t lightsSwitched;  // 0x90
+    int32_t fuseboxToggles;  // 0x94
+    int32_t roomsChanged;  // 0x98
+    int32_t abilitiesUsed;  // 0x9c
+    float totalHuntTime;  // 0xa0
+    float timeInFavouriteRoom;  // 0xa4
+    float timeOutFavouriteRoom;  // 0xa8
+    int32_t amountOfGhostEvents;  // 0xac
+    int32_t amountOfGhostHunts;  // 0xb0
+    int32_t amountOfGhostInteractions;  // 0xb4
+    Il2CppString* boneRoom;  // 0xb8
+    int32_t shortRoams;  // 0xc0
+    int32_t longRoams;  // 0xc4
+    float timeSpentChasingPlayers;  // 0xc8
+    Il2CppObject* ghost;  // 0xcc
+    Il2CppObject* Authentication() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xd0, sizeof(value)); return value; }
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelStats");
         return klass;
     }
-    static ::pha::game::LevelStats* GetStatic__instance() {
-        return StaticClass().GetStaticField<::pha::game::LevelStats*>("_instance");
+    static ::pha::game::LevelStats* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::LevelStats*>();
     }
     void SendData() {
         static const il2cpp::Method method = StaticClass().GetMethod("SendData", 0);
@@ -113,14 +119,9 @@ struct LevelStats : ::pha::il2cpp::Il2CppObject {
         }
         method.Invoke<void>(this);
     }
-    static ::pha::game::LevelStats* get_Instance() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
-        if (!method) {
-            return {};
-        }
-        return method.InvokeStatic<::pha::game::LevelStats*>();
-    }
+    uint8_t _tail_0xd4[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LevelStats, diedAmount) == 0x10, "LevelStats.diedAmount");
 static_assert(offsetof(LevelStats, revivedAmount) == 0x14, "LevelStats.revivedAmount");
@@ -135,39 +136,39 @@ static_assert(offsetof(LevelStats, timeSpentInvestigating) == 0x34, "LevelStats.
 static_assert(offsetof(LevelStats, timeSpentInTruck) == 0x38, "LevelStats.timeSpentInTruck");
 static_assert(offsetof(LevelStats, timeSpentBeingChased) == 0x3c, "LevelStats.timeSpentBeingChased");
 static_assert(offsetof(LevelStats, photosTaken) == 0x40, "LevelStats.photosTaken");
-static_assert(offsetof(LevelStats, ghostsRepelled) == 0x44, "LevelStats.ghostsRepelled");
-static_assert(offsetof(LevelStats, phrasesRecognized) == 0x48, "LevelStats.phrasesRecognized");
-static_assert(offsetof(LevelStats, ghostSuccessfullyGuessed) == 0x4c, "LevelStats.ghostSuccessfullyGuessed");
-static_assert(offsetof(LevelStats, objectivesCompleted) == 0x50, "LevelStats.objectivesCompleted");
-static_assert(offsetof(LevelStats, objectivesFailed) == 0x54, "LevelStats.objectivesFailed");
-static_assert(offsetof(LevelStats, moneyEarned) == 0x58, "LevelStats.moneyEarned");
-static_assert(offsetof(LevelStats, moneySpent) == 0x5c, "LevelStats.moneySpent");
-static_assert(offsetof(LevelStats, itemsBought) == 0x60, "LevelStats.itemsBought");
-static_assert(offsetof(LevelStats, itemsLost) == 0x64, "LevelStats.itemsLost");
-static_assert(offsetof(LevelStats, amountOfCursedPossessionsUsed) == 0x68, "LevelStats.amountOfCursedPossessionsUsed");
-static_assert(offsetof(LevelStats, amountOfCursedHuntsTriggered) == 0x6c, "LevelStats.amountOfCursedHuntsTriggered");
-static_assert(offsetof(LevelStats, collectedBone) == 0x70, "LevelStats.collectedBone");
-static_assert(offsetof(LevelStats, averageFPS) == 0x74, "LevelStats.averageFPS");
-static_assert(offsetof(LevelStats, ghostDistanceTravelled) == 0x78, "LevelStats.ghostDistanceTravelled");
-static_assert(offsetof(LevelStats, itemsThrown) == 0x7c, "LevelStats.itemsThrown");
-static_assert(offsetof(LevelStats, objectsUsed) == 0x80, "LevelStats.objectsUsed");
-static_assert(offsetof(LevelStats, doorsMoved) == 0x84, "LevelStats.doorsMoved");
-static_assert(offsetof(LevelStats, lightsSwitched) == 0x88, "LevelStats.lightsSwitched");
-static_assert(offsetof(LevelStats, fuseboxToggles) == 0x8c, "LevelStats.fuseboxToggles");
-static_assert(offsetof(LevelStats, roomsChanged) == 0x90, "LevelStats.roomsChanged");
-static_assert(offsetof(LevelStats, abilitiesUsed) == 0x94, "LevelStats.abilitiesUsed");
-static_assert(offsetof(LevelStats, totalHuntTime) == 0x98, "LevelStats.totalHuntTime");
-static_assert(offsetof(LevelStats, timeInFavouriteRoom) == 0x9c, "LevelStats.timeInFavouriteRoom");
-static_assert(offsetof(LevelStats, timeOutFavouriteRoom) == 0xa0, "LevelStats.timeOutFavouriteRoom");
-static_assert(offsetof(LevelStats, amountOfGhostEvents) == 0xa4, "LevelStats.amountOfGhostEvents");
-static_assert(offsetof(LevelStats, amountOfGhostHunts) == 0xa8, "LevelStats.amountOfGhostHunts");
-static_assert(offsetof(LevelStats, amountOfGhostInteractions) == 0xac, "LevelStats.amountOfGhostInteractions");
-static_assert(offsetof(LevelStats, boneRoom) == 0xb0, "LevelStats.boneRoom");
-static_assert(offsetof(LevelStats, shortRoams) == 0xb8, "LevelStats.shortRoams");
-static_assert(offsetof(LevelStats, longRoams) == 0xbc, "LevelStats.longRoams");
-static_assert(offsetof(LevelStats, timeSpentChasingPlayers) == 0xc0, "LevelStats.timeSpentChasingPlayers");
-static_assert(offsetof(LevelStats, ghost) == 0xc4, "LevelStats.ghost");
-static_assert(offsetof(LevelStats, Authentication) == 0xc8, "LevelStats.Authentication");
-static_assert(sizeof(LevelStats) == 0xd0, "sizeof(LevelStats)");
+static_assert(offsetof(LevelStats, videosTaken) == 0x44, "LevelStats.videosTaken");
+static_assert(offsetof(LevelStats, soundsTaken) == 0x48, "LevelStats.soundsTaken");
+static_assert(offsetof(LevelStats, ghostsRepelled) == 0x4c, "LevelStats.ghostsRepelled");
+static_assert(offsetof(LevelStats, phrasesRecognized) == 0x50, "LevelStats.phrasesRecognized");
+static_assert(offsetof(LevelStats, ghostSuccessfullyGuessed) == 0x54, "LevelStats.ghostSuccessfullyGuessed");
+static_assert(offsetof(LevelStats, objectivesCompleted) == 0x58, "LevelStats.objectivesCompleted");
+static_assert(offsetof(LevelStats, objectivesFailed) == 0x5c, "LevelStats.objectivesFailed");
+static_assert(offsetof(LevelStats, moneyEarned) == 0x60, "LevelStats.moneyEarned");
+static_assert(offsetof(LevelStats, moneySpent) == 0x64, "LevelStats.moneySpent");
+static_assert(offsetof(LevelStats, itemsBought) == 0x68, "LevelStats.itemsBought");
+static_assert(offsetof(LevelStats, itemsLost) == 0x6c, "LevelStats.itemsLost");
+static_assert(offsetof(LevelStats, amountOfCursedPossessionsUsed) == 0x70, "LevelStats.amountOfCursedPossessionsUsed");
+static_assert(offsetof(LevelStats, amountOfCursedHuntsTriggered) == 0x74, "LevelStats.amountOfCursedHuntsTriggered");
+static_assert(offsetof(LevelStats, collectedBone) == 0x78, "LevelStats.collectedBone");
+static_assert(offsetof(LevelStats, averageFPS) == 0x7c, "LevelStats.averageFPS");
+static_assert(offsetof(LevelStats, ghostDistanceTravelled) == 0x80, "LevelStats.ghostDistanceTravelled");
+static_assert(offsetof(LevelStats, itemsThrown) == 0x84, "LevelStats.itemsThrown");
+static_assert(offsetof(LevelStats, objectsUsed) == 0x88, "LevelStats.objectsUsed");
+static_assert(offsetof(LevelStats, doorsMoved) == 0x8c, "LevelStats.doorsMoved");
+static_assert(offsetof(LevelStats, lightsSwitched) == 0x90, "LevelStats.lightsSwitched");
+static_assert(offsetof(LevelStats, fuseboxToggles) == 0x94, "LevelStats.fuseboxToggles");
+static_assert(offsetof(LevelStats, roomsChanged) == 0x98, "LevelStats.roomsChanged");
+static_assert(offsetof(LevelStats, abilitiesUsed) == 0x9c, "LevelStats.abilitiesUsed");
+static_assert(offsetof(LevelStats, totalHuntTime) == 0xa0, "LevelStats.totalHuntTime");
+static_assert(offsetof(LevelStats, timeInFavouriteRoom) == 0xa4, "LevelStats.timeInFavouriteRoom");
+static_assert(offsetof(LevelStats, timeOutFavouriteRoom) == 0xa8, "LevelStats.timeOutFavouriteRoom");
+static_assert(offsetof(LevelStats, amountOfGhostEvents) == 0xac, "LevelStats.amountOfGhostEvents");
+static_assert(offsetof(LevelStats, amountOfGhostHunts) == 0xb0, "LevelStats.amountOfGhostHunts");
+static_assert(offsetof(LevelStats, amountOfGhostInteractions) == 0xb4, "LevelStats.amountOfGhostInteractions");
+static_assert(offsetof(LevelStats, boneRoom) == 0xb8, "LevelStats.boneRoom");
+static_assert(offsetof(LevelStats, shortRoams) == 0xc0, "LevelStats.shortRoams");
+static_assert(offsetof(LevelStats, longRoams) == 0xc4, "LevelStats.longRoams");
+static_assert(offsetof(LevelStats, timeSpentChasingPlayers) == 0xc8, "LevelStats.timeSpentChasingPlayers");
+static_assert(offsetof(LevelStats, ghost) == 0xcc, "LevelStats.ghost");
 
 }  // namespace pha::game

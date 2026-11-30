@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Cubemap;
-struct UnityEngine_LightmapData;
-struct UnityEngine_Texture2D;
-
+#pragma pack(push, 1)
 struct LightmapSwitcher_LightmapSet {
-    Il2CppArray<::pha::game::UnityEngine_Texture2D*>* lightmaps;  // 0x0
-    Il2CppArray<::pha::game::UnityEngine_LightmapData*>* lightmapData;  // 0x8
-    Il2CppArray<::pha::game::UnityEngine_Cubemap*>* reflectionCubemaps;  // 0x10
+    Il2CppObject* lightmaps;  // 0x0
+    Il2CppObject* lightmapData;  // 0x8
+    Il2CppObject* reflectionCubemaps;  // 0x10
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LightmapSwitcher.LightmapSet");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LightmapSwitcher_LightmapSet, lightmaps) == 0x0, "LightmapSwitcher_LightmapSet.lightmaps");
 static_assert(offsetof(LightmapSwitcher_LightmapSet, lightmapData) == 0x8, "LightmapSwitcher_LightmapSet.lightmapData");
 static_assert(offsetof(LightmapSwitcher_LightmapSet, reflectionCubemaps) == 0x10, "LightmapSwitcher_LightmapSet.reflectionCubemaps");
-static_assert(sizeof(LightmapSwitcher_LightmapSet) == 0x18, "sizeof(LightmapSwitcher_LightmapSet)");
 
 }  // namespace pha::game

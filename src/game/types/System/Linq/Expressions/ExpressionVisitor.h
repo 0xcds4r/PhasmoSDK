@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,190 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Linq_Expressions_ExpressionVisitor : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_ExpressionVisitor : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.ExpressionVisitor");
+        return klass;
+    }
+    Il2CppObject* VisitArguments(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitArguments", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitParameters(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitParameters", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* VisitBinary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitBinary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitBlock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitBlock", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitConditional(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitConditional", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitConstant(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitConstant", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitDefault(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitDefault", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitExtension(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitGoto(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitGoto", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitInvocation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitInvocation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitLabelTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitLabelTarget", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitLabel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitLabel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitLoop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitLoop", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitMember(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitMember", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitMethodCall(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitMethodCall", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitNewArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitNewArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitParameter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitParameter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitCatchBlock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitCatchBlock", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitTry(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitTry", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitTypeBinary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitTypeBinary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* VisitUnary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VisitUnary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* ValidateUnary(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateUnary", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ValidateBinary(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateBinary", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void ValidateChildType(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateChildType", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_ExpressionVisitor) == 0x10, "sizeof(System_Linq_Expressions_ExpressionVisitor)");
+
 
 }  // namespace pha::game

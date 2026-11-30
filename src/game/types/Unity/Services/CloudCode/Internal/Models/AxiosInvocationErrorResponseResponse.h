@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Decimal.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,15 +28,77 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseResponse : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _Type_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _Title_k__BackingField;  // 0x18
-    ::pha::game::System_Decimal _Status_k__BackingField;  // 0x20
-    ::pha::game::System_Decimal _Code_k__BackingField;  // 0x38
-    ::pha::il2cpp::Il2CppString* _Detail_k__BackingField;  // 0x50
-    ::pha::il2cpp::Il2CppString* _RequestId_k__BackingField;  // 0x58
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseResponse : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _Type_k__BackingField;  // 0x10
+    Il2CppString* _Title_k__BackingField;  // 0x18
+    Il2CppObject* _Status_k__BackingField;  // 0x20
+    Il2CppObject* _Code_k__BackingField;  // 0x28
+    Il2CppString* _Detail_k__BackingField;  // 0x30
+    Il2CppString* _RequestId_k__BackingField;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Internal.Models.AxiosInvocationErrorResponseResponse");
+        return klass;
+    }
+    Il2CppString* get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Title() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Title", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Status() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Status", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Code() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Code", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Detail() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Detail", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_RequestId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RequestId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* SerializeAsPathParam() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeAsPathParam", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetAsQueryParam() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAsQueryParam", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseResponse) == 0x60, "sizeof(Unity_Services_CloudCode_Internal_Models_AxiosInvocationErrorResponseResponse)");
+
 
 }  // namespace pha::game

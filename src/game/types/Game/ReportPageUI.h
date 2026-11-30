@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Game/PlatformPlayerId.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,71 +29,33 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct ReportCategoryButton;
-struct System_Collections_Generic_List_ReportSystem_ReportCategory_;
-struct TMPro_TMP_InputField;
-struct TMPro_TMP_Text;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_InputField;
 
+#pragma pack(push, 1)
 struct ReportPageUI : ::pha::unity::MonoBehaviour {
-    ::pha::il2cpp::Il2CppString* reportID;  // 0x20
-    ::pha::game::PlatformPlayerId playerID;  // 0x28
-    ::pha::il2cpp::Il2CppString* playerName;  // 0x38
-    ::pha::game::ReportCategoryButton* hackingCategoryButton;  // 0x40
-    ::pha::game::ReportCategoryButton* hateSpeechCategoryButton;  // 0x48
-    ::pha::game::ReportCategoryButton* griefingCategoryButton;  // 0x50
-    ::pha::game::ReportCategoryButton* verbalAbuseCategoryButton;  // 0x58
-    ::pha::game::ReportCategoryButton* offensiveCategoryButton;  // 0x60
-    ::pha::game::TMPro_TMP_Text* playerNameText;  // 0x68
-    ::pha::game::TMPro_TMP_InputField* descriptionField;  // 0x70
-    ::pha::game::UnityEngine_UI_InputField* legacyDescriptionField;  // 0x78
-    ::pha::unity::GameObject* popupUI;  // 0x80
-    ::pha::game::UnityEngine_UI_Button* recentPlayersButton;  // 0x88
-    ::pha::game::UnityEngine_UI_Button* submitButton;  // 0x90
-    ::pha::game::UnityEngine_UI_Button* backButton;  // 0x98
-    ::pha::game::System_Collections_Generic_List_ReportSystem_ReportCategory_* selectedCategories;  // 0xa0
-    bool navigatedFromRecentPlayersPage;  // 0xa8
+    Il2CppObject* field_20;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppString* field_30;  // 0x30
+    ::pha::game::ReportCategoryButton* hackingCategoryButton;  // 0x38
+    ::pha::game::ReportCategoryButton* hateSpeechCategoryButton;  // 0x40
+    ::pha::game::ReportCategoryButton* griefingCategoryButton;  // 0x48
+    ::pha::game::ReportCategoryButton* verbalAbuseCategoryButton;  // 0x50
+    ::pha::game::ReportCategoryButton* offensiveCategoryButton;  // 0x58
+    Il2CppObject* playerNameText;  // 0x60
+    Il2CppObject* descriptionField;  // 0x68
+    Il2CppObject* legacyDescriptionField;  // 0x70
+    Il2CppObject* popupUI;  // 0x78
+    Il2CppObject* recentPlayersButton;  // 0x80
+    Il2CppObject* submitButton;  // 0x88
+    Il2CppObject* backButton;  // 0x90
+    Il2CppObject* selectedCategories;  // 0x98
+    bool field_a0;  // 0xa0
+    bool field_a1;  // 0xa1
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ReportPageUI");
         return klass;
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void DescriptionFieldSelected(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DescriptionFieldSelected", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void LoadReportPage(::pha::game::PlatformPlayerId* a0, Il2CppString* a1, bool a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadReportPage", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void OnCategoryButtonClicked(::pha::game::ReportCategoryButton* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCategoryButtonClicked", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ResetCategoryButtons() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetCategoryButtons", 0);
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
         if (!method) {
             return;
         }
@@ -107,54 +68,54 @@ struct ReportPageUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void CheckSubmitButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckSubmitButton", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OnSubmitClicked() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSubmitClicked", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    Il2CppString* GetFormattedDescription(Il2CppString* a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFormattedDescription", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this, a0, a1);
-    }
-    void OnBackButtonClicked() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnBackButtonClicked", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    uint8_t _tail_0xa9[0x7];
+    void LoadReportPage(Il2CppObject* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadReportPage", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0xa2[0x6];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(ReportPageUI, reportID) == 0x20, "ReportPageUI.reportID");
-static_assert(offsetof(ReportPageUI, playerID) == 0x28, "ReportPageUI.playerID");
-static_assert(offsetof(ReportPageUI, playerName) == 0x38, "ReportPageUI.playerName");
-static_assert(offsetof(ReportPageUI, hackingCategoryButton) == 0x40, "ReportPageUI.hackingCategoryButton");
-static_assert(offsetof(ReportPageUI, hateSpeechCategoryButton) == 0x48, "ReportPageUI.hateSpeechCategoryButton");
-static_assert(offsetof(ReportPageUI, griefingCategoryButton) == 0x50, "ReportPageUI.griefingCategoryButton");
-static_assert(offsetof(ReportPageUI, verbalAbuseCategoryButton) == 0x58, "ReportPageUI.verbalAbuseCategoryButton");
-static_assert(offsetof(ReportPageUI, offensiveCategoryButton) == 0x60, "ReportPageUI.offensiveCategoryButton");
-static_assert(offsetof(ReportPageUI, playerNameText) == 0x68, "ReportPageUI.playerNameText");
-static_assert(offsetof(ReportPageUI, descriptionField) == 0x70, "ReportPageUI.descriptionField");
-static_assert(offsetof(ReportPageUI, legacyDescriptionField) == 0x78, "ReportPageUI.legacyDescriptionField");
-static_assert(offsetof(ReportPageUI, popupUI) == 0x80, "ReportPageUI.popupUI");
-static_assert(offsetof(ReportPageUI, recentPlayersButton) == 0x88, "ReportPageUI.recentPlayersButton");
-static_assert(offsetof(ReportPageUI, submitButton) == 0x90, "ReportPageUI.submitButton");
-static_assert(offsetof(ReportPageUI, backButton) == 0x98, "ReportPageUI.backButton");
-static_assert(offsetof(ReportPageUI, selectedCategories) == 0xa0, "ReportPageUI.selectedCategories");
-static_assert(offsetof(ReportPageUI, navigatedFromRecentPlayersPage) == 0xa8, "ReportPageUI.navigatedFromRecentPlayersPage");
-static_assert(sizeof(ReportPageUI) == 0xb0, "sizeof(ReportPageUI)");
+static_assert(offsetof(ReportPageUI, field_20) == 0x20, "ReportPageUI.field_20");
+static_assert(offsetof(ReportPageUI, field_30) == 0x30, "ReportPageUI.field_30");
+static_assert(offsetof(ReportPageUI, hackingCategoryButton) == 0x38, "ReportPageUI.hackingCategoryButton");
+static_assert(offsetof(ReportPageUI, hateSpeechCategoryButton) == 0x40, "ReportPageUI.hateSpeechCategoryButton");
+static_assert(offsetof(ReportPageUI, griefingCategoryButton) == 0x48, "ReportPageUI.griefingCategoryButton");
+static_assert(offsetof(ReportPageUI, verbalAbuseCategoryButton) == 0x50, "ReportPageUI.verbalAbuseCategoryButton");
+static_assert(offsetof(ReportPageUI, offensiveCategoryButton) == 0x58, "ReportPageUI.offensiveCategoryButton");
+static_assert(offsetof(ReportPageUI, playerNameText) == 0x60, "ReportPageUI.playerNameText");
+static_assert(offsetof(ReportPageUI, descriptionField) == 0x68, "ReportPageUI.descriptionField");
+static_assert(offsetof(ReportPageUI, legacyDescriptionField) == 0x70, "ReportPageUI.legacyDescriptionField");
+static_assert(offsetof(ReportPageUI, popupUI) == 0x78, "ReportPageUI.popupUI");
+static_assert(offsetof(ReportPageUI, recentPlayersButton) == 0x80, "ReportPageUI.recentPlayersButton");
+static_assert(offsetof(ReportPageUI, submitButton) == 0x88, "ReportPageUI.submitButton");
+static_assert(offsetof(ReportPageUI, backButton) == 0x90, "ReportPageUI.backButton");
+static_assert(offsetof(ReportPageUI, selectedCategories) == 0x98, "ReportPageUI.selectedCategories");
+static_assert(offsetof(ReportPageUI, field_a0) == 0xa0, "ReportPageUI.field_a0");
+static_assert(offsetof(ReportPageUI, field_a1) == 0xa1, "ReportPageUI.field_a1");
 
 }  // namespace pha::game

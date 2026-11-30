@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,10 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/Rendering/Universal/DecalChunk.h"
-#include "game/types/Unity/Collections/NativeArray_DecalSubDrawCall_.h"
-#include "game/types/Unity/Collections/NativeArray_float4x4_.h"
-#include "game/types/Unity/Collections/NativeArray_float_.h"
-#include "game/types/Unity/Collections/NativeArray_int_.h"
 
 namespace pha::game {
 
@@ -33,14 +30,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_DecalDrawCallChunk : ::pha::game::UnityEngine_Rendering_Universal_DecalChunk {
-    ::pha::game::Unity_Collections_NativeArray_float4x4_ decalToWorlds;  // 0x28
-    ::pha::game::Unity_Collections_NativeArray_float4x4_ normalToDecals;  // 0x38
-    ::pha::game::Unity_Collections_NativeArray_float_ renderingLayerMasks;  // 0x48
-    ::pha::game::Unity_Collections_NativeArray_DecalSubDrawCall_ subCalls;  // 0x58
-    ::pha::game::Unity_Collections_NativeArray_int_ subCallCounts;  // 0x68
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalDrawCallChunk : ::pha::game::UnityEngine_Rendering_Universal_DecalChunk {
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* decalToWorlds;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    Il2CppObject* normalToDecals;  // 0x38
+    uint8_t _pad_0x40[0x8];
+    Il2CppObject* renderingLayerMasks;  // 0x48
+    uint8_t _pad_0x50[0x8];
+    Il2CppObject* subCalls;  // 0x58
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* subCallCounts;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalDrawCallChunk");
+        return klass;
+    }
+    void set_subCallCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_subCallCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_subCallCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_subCallCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void RemoveAtSwapBack(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAtSwapBack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCapacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalDrawCallChunk) == 0x78, "sizeof(UnityEngine_Rendering_Universal_DecalDrawCallChunk)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalDrawCallChunk, decalToWorlds) == 0x28, "UnityEngine_Rendering_Universal_DecalDrawCallChunk.decalToWorlds");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalDrawCallChunk, normalToDecals) == 0x38, "UnityEngine_Rendering_Universal_DecalDrawCallChunk.normalToDecals");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalDrawCallChunk, renderingLayerMasks) == 0x48, "UnityEngine_Rendering_Universal_DecalDrawCallChunk.renderingLayerMasks");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalDrawCallChunk, subCalls) == 0x58, "UnityEngine_Rendering_Universal_DecalDrawCallChunk.subCalls");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalDrawCallChunk, subCallCounts) == 0x68, "UnityEngine_Rendering_Universal_DecalDrawCallChunk.subCallCounts");
 
 }  // namespace pha::game

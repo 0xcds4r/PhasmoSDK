@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Xml_Serialization_ObjectMap;
-struct System_Xml_Serialization_SerializationSource;
-
-struct alignas(8) System_Xml_Serialization_XmlMapping : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_Serialization_ObjectMap* map;  // 0x10
-    ::pha::game::System_Collections_ArrayList* relatedMaps;  // 0x18
-    int32_t format;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Xml_Serialization_SerializationSource* source;  // 0x28
-    ::pha::il2cpp::Il2CppString* _elementName;  // 0x30
-    ::pha::il2cpp::Il2CppString* _namespace;  // 0x38
-    ::pha::il2cpp::Il2CppString* key;  // 0x40
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlMapping : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* map;  // 0x10
+    Il2CppObject* relatedMaps;  // 0x18
+    Il2CppObject* format;  // 0x20
+    Il2CppObject* source;  // 0x28
+    Il2CppString* _elementName;  // 0x30
+    Il2CppString* _namespace;  // 0x38
+    Il2CppString* key;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlMapping");
+        return klass;
+    }
+    Il2CppString* get_ElementName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElementName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Namespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ObjectMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ObjectMap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ObjectMap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RelatedMaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RelatedMaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_RelatedMaps(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RelatedMaps", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Format(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Format", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Source() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Source", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlMapping) == 0x48, "sizeof(System_Xml_Serialization_XmlMapping)");
+static_assert(offsetof(System_Xml_Serialization_XmlMapping, map) == 0x10, "System_Xml_Serialization_XmlMapping.map");
+static_assert(offsetof(System_Xml_Serialization_XmlMapping, relatedMaps) == 0x18, "System_Xml_Serialization_XmlMapping.relatedMaps");
+static_assert(offsetof(System_Xml_Serialization_XmlMapping, format) == 0x20, "System_Xml_Serialization_XmlMapping.format");
+static_assert(offsetof(System_Xml_Serialization_XmlMapping, source) == 0x28, "System_Xml_Serialization_XmlMapping.source");
+static_assert(offsetof(System_Xml_Serialization_XmlMapping, _elementName) == 0x30, "System_Xml_Serialization_XmlMapping._elementName");
+static_assert(offsetof(System_Xml_Serialization_XmlMapping, _namespace) == 0x38, "System_Xml_Serialization_XmlMapping._namespace");
+static_assert(offsetof(System_Xml_Serialization_XmlMapping, key) == 0x40, "System_Xml_Serialization_XmlMapping.key");
 
 }  // namespace pha::game

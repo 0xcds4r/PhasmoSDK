@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_int__List_WeakReference__;
-
-struct alignas(8) System_Dynamic_ExpandoClass : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _keys;  // 0x10
+#pragma pack(push, 1)
+struct System_Dynamic_ExpandoClass : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _keys;  // 0x10
     int32_t _hashCode;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Collections_Generic_Dictionary_int__List_WeakReference__* _transitions;  // 0x20
+    Il2CppObject* _transitions;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Dynamic.ExpandoClass");
+        return klass;
+    }
+    Il2CppObject* FindNewClass(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindNewClass", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetTransitionList(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTransitionList", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t GetValueIndex(Il2CppString* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueIndex", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t GetValueIndexCaseSensitive(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueIndexCaseSensitive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetValueIndexCaseInsensitive(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueIndexCaseInsensitive", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppString* get_Keys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Keys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Dynamic_ExpandoClass) == 0x28, "sizeof(System_Dynamic_ExpandoClass)");
+static_assert(offsetof(System_Dynamic_ExpandoClass, _keys) == 0x10, "System_Dynamic_ExpandoClass._keys");
+static_assert(offsetof(System_Dynamic_ExpandoClass, _hashCode) == 0x18, "System_Dynamic_ExpandoClass._hashCode");
+static_assert(offsetof(System_Dynamic_ExpandoClass, _transitions) == 0x20, "System_Dynamic_ExpandoClass._transitions");
 
 }  // namespace pha::game

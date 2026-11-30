@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
+struct Stream;
 
-struct alignas(8) System_Data_SqlTypes_SqlBytes : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* _rgbBuf;  // 0x10
+#pragma pack(push, 1)
+struct System_Data_SqlTypes_SqlBytes : ::pha::il2cpp::Il2CppObject {
+    uint8_t _rgbBuf;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int64_t _lCurLen;  // 0x18
-    ::pha::game::System_IO_Stream* _stream;  // 0x20
-    int32_t _state;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    Il2CppArray<uint8_t>* _rgbWorkBuf;  // 0x30
+    ::pha::game::Stream* _stream;  // 0x20
+    Il2CppObject* _state;  // 0x28
+    uint8_t _rgbWorkBuf;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.SqlTypes.SqlBytes");
+        return klass;
+    }
+    bool get_IsNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t get_Buffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Buffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    int64_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    uint8_t get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void SetNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNull", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CopyStreamToBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyStreamToBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool FStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetBuffer(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetXsdType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXsdType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* get_Null() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Null", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_SqlTypes_SqlBytes) == 0x38, "sizeof(System_Data_SqlTypes_SqlBytes)");
+static_assert(offsetof(System_Data_SqlTypes_SqlBytes, _rgbBuf) == 0x10, "System_Data_SqlTypes_SqlBytes._rgbBuf");
+static_assert(offsetof(System_Data_SqlTypes_SqlBytes, _lCurLen) == 0x18, "System_Data_SqlTypes_SqlBytes._lCurLen");
+static_assert(offsetof(System_Data_SqlTypes_SqlBytes, _stream) == 0x20, "System_Data_SqlTypes_SqlBytes._stream");
+static_assert(offsetof(System_Data_SqlTypes_SqlBytes, _state) == 0x28, "System_Data_SqlTypes_SqlBytes._state");
+static_assert(offsetof(System_Data_SqlTypes_SqlBytes, _rgbWorkBuf) == 0x30, "System_Data_SqlTypes_SqlBytes._rgbWorkBuf");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,184 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_IDictionary;
-struct System_Runtime_Remoting_Messaging_IMethodMessage;
-
-struct alignas(8) System_Runtime_Remoting_Messaging_MessageDictionary : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_IDictionary* _internalProperties;  // 0x10
-    ::pha::game::System_Runtime_Remoting_Messaging_IMethodMessage* _message;  // 0x18
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _methodKeys;  // 0x20
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_MessageDictionary : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _internalProperties;  // 0x10
+    Il2CppObject* _message;  // 0x18
+    Il2CppString* _methodKeys;  // 0x20
     bool _ownProperties;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.MessageDictionary");
+        return klass;
+    }
+    bool HasUserData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasUserData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_InternalDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalDictionary", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MethodKeys(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MethodKeys", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* AllocInternalProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocInternalProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetInternalProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInternalProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsOverridenKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsOverridenKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_IsFixedSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFixedSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Item(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetMethodProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodProperty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetMethodProperty(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMethodProperty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Keys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Keys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Values() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Values", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Add(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Contains(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsSynchronized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSynchronized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SyncRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SyncRoot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_MessageDictionary) == 0x30, "sizeof(System_Runtime_Remoting_Messaging_MessageDictionary)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MessageDictionary, _internalProperties) == 0x10, "System_Runtime_Remoting_Messaging_MessageDictionary._internalProperties");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MessageDictionary, _message) == 0x18, "System_Runtime_Remoting_Messaging_MessageDictionary._message");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MessageDictionary, _methodKeys) == 0x20, "System_Runtime_Remoting_Messaging_MessageDictionary._methodKeys");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_MessageDictionary, _ownProperties) == 0x28, "System_Runtime_Remoting_Messaging_MessageDictionary._ownProperties");
 
 }  // namespace pha::game

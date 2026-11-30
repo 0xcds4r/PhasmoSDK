@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/UIR/LinkedPoolItem_RenderChainCommand_.h"
-#include "game/types/UnityEngine/UIElements/UIR/State.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,24 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct UnityEngine_UIElements_UIR_MeshHandle;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_UIR_RenderChainCommand : ::pha::game::UnityEngine_UIElements_UIR_LinkedPoolItem_RenderChainCommand_ {
-    ::pha::game::UnityEngine_UIElements_VisualElement* owner;  // 0x18
-    ::pha::game::UnityEngine_UIElements_UIR_RenderChainCommand* prev;  // 0x20
-    ::pha::game::UnityEngine_UIElements_UIR_RenderChainCommand* next;  // 0x28
-    bool closing;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_RenderChainCommand : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* owner;  // 0x18
+    Il2CppObject* prev;  // 0x20
+    Il2CppObject* next;  // 0x28
+    bool isTail;  // 0x30
     uint8_t _pad_0x31[0x3];
-    int32_t type;  // 0x34
-    ::pha::game::UnityEngine_UIElements_UIR_State state;  // 0x38
-    ::pha::game::UnityEngine_UIElements_UIR_MeshHandle* mesh;  // 0x50
+    Il2CppObject* type;  // 0x34
+    Il2CppObject* state() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    uint8_t _pad_0x3c[0x14];
+    Il2CppObject* mesh;  // 0x50
     int32_t indexOffset;  // 0x58
     int32_t indexCount;  // 0x5c
-    ::pha::game::System_Action* callback;  // 0x60
+    Il2CppObject* callback;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.RenderChainCommand");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteNonDrawMesh(Il2CppObject* a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteNonDrawMesh", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Blit(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Blit", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void PushScissor(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushScissor", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void PopScissor(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopScissor", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* CombineScissorRects(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineScissorRects", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* RectPointsToPixelsAndFlipYAxis(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RectPointsToPixelsAndFlipYAxis", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_RenderChainCommand) == 0x68, "sizeof(UnityEngine_UIElements_UIR_RenderChainCommand)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainCommand, owner) == 0x18, "UnityEngine_UIElements_UIR_RenderChainCommand.owner");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainCommand, prev) == 0x20, "UnityEngine_UIElements_UIR_RenderChainCommand.prev");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainCommand, next) == 0x28, "UnityEngine_UIElements_UIR_RenderChainCommand.next");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainCommand, isTail) == 0x30, "UnityEngine_UIElements_UIR_RenderChainCommand.isTail");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainCommand, type) == 0x34, "UnityEngine_UIElements_UIR_RenderChainCommand.type");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainCommand, mesh) == 0x50, "UnityEngine_UIElements_UIR_RenderChainCommand.mesh");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainCommand, indexOffset) == 0x58, "UnityEngine_UIElements_UIR_RenderChainCommand.indexOffset");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainCommand, indexCount) == 0x5c, "UnityEngine_UIElements_UIR_RenderChainCommand.indexCount");
+static_assert(offsetof(UnityEngine_UIElements_UIR_RenderChainCommand, callback) == 0x60, "UnityEngine_UIElements_UIR_RenderChainCommand.callback");
 
 }  // namespace pha::game

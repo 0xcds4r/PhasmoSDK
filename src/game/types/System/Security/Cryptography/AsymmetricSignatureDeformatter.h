@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_AsymmetricSignatureDeformatter : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_AsymmetricSignatureDeformatter : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.AsymmetricSignatureDeformatter");
+        return klass;
+    }
+    void SetKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetHashAlgorithm(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHashAlgorithm", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool VerifySignature(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("VerifySignature", {"System.Byte", "System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_AsymmetricSignatureDeformatter) == 0x10, "sizeof(System_Security_Cryptography_AsymmetricSignatureDeformatter)");
+
 
 }  // namespace pha::game

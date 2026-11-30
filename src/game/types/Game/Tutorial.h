@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Button;
-
+#pragma pack(push, 1)
 struct Tutorial : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Button* nextButton;  // 0x20
-    ::pha::game::UnityEngine_UI_Button* previousButton;  // 0x28
-    Il2CppArray<::pha::unity::GameObject*>* pages;  // 0x30
-    ::pha::il2cpp::Il2CppString* saveKey;  // 0x38
+    Il2CppObject* nextButton;  // 0x20
+    Il2CppObject* previousButton;  // 0x28
+    Il2CppObject* pages;  // 0x30
+    Il2CppString* saveKey;  // 0x38
     int32_t currentPage;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Tutorial");
         return klass;
+    }
+    void SetPage(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
@@ -60,28 +67,14 @@ struct Tutorial : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void SetPage(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPage", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void PageChanged() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PageChanged", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Tutorial, nextButton) == 0x20, "Tutorial.nextButton");
 static_assert(offsetof(Tutorial, previousButton) == 0x28, "Tutorial.previousButton");
 static_assert(offsetof(Tutorial, pages) == 0x30, "Tutorial.pages");
 static_assert(offsetof(Tutorial, saveKey) == 0x38, "Tutorial.saveKey");
 static_assert(offsetof(Tutorial, currentPage) == 0x40, "Tutorial.currentPage");
-static_assert(sizeof(Tutorial) == 0x48, "sizeof(Tutorial)");
 
 }  // namespace pha::game

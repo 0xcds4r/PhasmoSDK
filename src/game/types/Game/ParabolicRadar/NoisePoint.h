@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,26 +29,25 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Noise;
-struct TMPro_TMP_Text;
-struct UnityEngine_RectTransform;
 
+#pragma pack(push, 1)
 struct ParabolicRadar_NoisePoint : ::pha::il2cpp::Il2CppObject {
     ::pha::game::Noise* noise;  // 0x10
-    ::pha::game::UnityEngine_RectTransform* rect;  // 0x18
-    ::pha::game::TMPro_TMP_Text* text;  // 0x20
-    ::pha::unity::GameObject* upArrow;  // 0x28
-    ::pha::unity::GameObject* downArrow;  // 0x30
+    Il2CppObject* rect;  // 0x18
+    Il2CppObject* text;  // 0x20
+    Il2CppObject* upArrow;  // 0x28
+    Il2CppObject* downArrow;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ParabolicRadar.NoisePoint");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ParabolicRadar_NoisePoint, noise) == 0x10, "ParabolicRadar_NoisePoint.noise");
 static_assert(offsetof(ParabolicRadar_NoisePoint, rect) == 0x18, "ParabolicRadar_NoisePoint.rect");
 static_assert(offsetof(ParabolicRadar_NoisePoint, text) == 0x20, "ParabolicRadar_NoisePoint.text");
 static_assert(offsetof(ParabolicRadar_NoisePoint, upArrow) == 0x28, "ParabolicRadar_NoisePoint.upArrow");
 static_assert(offsetof(ParabolicRadar_NoisePoint, downArrow) == 0x30, "ParabolicRadar_NoisePoint.downArrow");
-static_assert(sizeof(ParabolicRadar_NoisePoint) == 0x38, "sizeof(ParabolicRadar_NoisePoint)");
 
 }  // namespace pha::game

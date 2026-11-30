@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_Expression;
-
-struct alignas(8) System_Linq_Expressions_MethodCallExpression5 : ::pha::game::System_Linq_Expressions_MethodCallExpression {
+#pragma pack(push, 1)
+struct System_Linq_Expressions_MethodCallExpression5 : ::pha::game::System_Linq_Expressions_MethodCallExpression {
     Il2CppObject* _arg0;  // 0x18
-    ::pha::game::System_Linq_Expressions_Expression* _arg1;  // 0x20
-    ::pha::game::System_Linq_Expressions_Expression* _arg2;  // 0x28
-    ::pha::game::System_Linq_Expressions_Expression* _arg3;  // 0x30
-    ::pha::game::System_Linq_Expressions_Expression* _arg4;  // 0x38
+    Il2CppObject* _arg1;  // 0x20
+    Il2CppObject* _arg2;  // 0x28
+    Il2CppObject* _arg3;  // 0x30
+    Il2CppObject* _arg4;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.MethodCallExpression5");
+        return klass;
+    }
+    Il2CppObject* GetArgument(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArgument", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_ArgumentCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ArgumentCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* Rewrite(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Rewrite", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_MethodCallExpression5) == 0x40, "sizeof(System_Linq_Expressions_MethodCallExpression5)");
+static_assert(offsetof(System_Linq_Expressions_MethodCallExpression5, _arg0) == 0x18, "System_Linq_Expressions_MethodCallExpression5._arg0");
+static_assert(offsetof(System_Linq_Expressions_MethodCallExpression5, _arg1) == 0x20, "System_Linq_Expressions_MethodCallExpression5._arg1");
+static_assert(offsetof(System_Linq_Expressions_MethodCallExpression5, _arg2) == 0x28, "System_Linq_Expressions_MethodCallExpression5._arg2");
+static_assert(offsetof(System_Linq_Expressions_MethodCallExpression5, _arg3) == 0x30, "System_Linq_Expressions_MethodCallExpression5._arg3");
+static_assert(offsetof(System_Linq_Expressions_MethodCallExpression5, _arg4) == 0x38, "System_Linq_Expressions_MethodCallExpression5._arg4");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_Interpreter_LocalVariable;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_ParameterByRefUpdater : ::pha::game::System_Linq_Expressions_Interpreter_ByRefUpdater {
-    ::pha::game::System_Linq_Expressions_Interpreter_LocalVariable* _parameter;  // 0x18
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_ParameterByRefUpdater : ::pha::game::System_Linq_Expressions_Interpreter_ByRefUpdater {
+    Il2CppObject* _parameter;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.ParameterByRefUpdater");
+        return klass;
+    }
+    void Update(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_ParameterByRefUpdater) == 0x20, "sizeof(System_Linq_Expressions_Interpreter_ParameterByRefUpdater)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_ParameterByRefUpdater, _parameter) == 0x18, "System_Linq_Expressions_Interpreter_ParameterByRefUpdater._parameter");
 
 }  // namespace pha::game

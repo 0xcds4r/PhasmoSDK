@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,18 +28,116 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_DigestHeaderParser;
-struct System_Security_Cryptography_HashAlgorithm;
-
-struct alignas(8) System_Net_DigestSession : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_DateTime lastUse;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_DigestSession : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* lastUse;  // 0x10
     int32_t _nc;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Security_Cryptography_HashAlgorithm* hash;  // 0x20
-    ::pha::game::System_Net_DigestHeaderParser* parser;  // 0x28
-    ::pha::il2cpp::Il2CppString* _cnonce;  // 0x30
+    Il2CppObject* hash;  // 0x20
+    Il2CppObject* parser;  // 0x28
+    Il2CppString* _cnonce;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.DigestSession");
+        return klass;
+    }
+    Il2CppString* get_Algorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Algorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Realm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Realm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Nonce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Nonce", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Opaque() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Opaque", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_QOP() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QOP", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_CNonce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CNonce", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Parse(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* HashToHexString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashToHexString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* HA1(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HA1", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* HA2(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HA2", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* Response(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Response", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    Il2CppObject* Authenticate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Authenticate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* get_LastUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LastUse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_DigestSession) == 0x38, "sizeof(System_Net_DigestSession)");
+static_assert(offsetof(System_Net_DigestSession, lastUse) == 0x10, "System_Net_DigestSession.lastUse");
+static_assert(offsetof(System_Net_DigestSession, _nc) == 0x18, "System_Net_DigestSession._nc");
+static_assert(offsetof(System_Net_DigestSession, hash) == 0x20, "System_Net_DigestSession.hash");
+static_assert(offsetof(System_Net_DigestSession, parser) == 0x28, "System_Net_DigestSession.parser");
+static_assert(offsetof(System_Net_DigestSession, _cnonce) == 0x30, "System_Net_DigestSession._cnonce");
 
 }  // namespace pha::game

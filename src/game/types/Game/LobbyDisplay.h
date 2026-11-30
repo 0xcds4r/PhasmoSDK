@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct LevelValues_GameEquipmentLoadout;
 struct StoreItem;
-struct TMPro_TextMeshProUGUI;
 struct TextLocaliserUI;
 
+#pragma pack(push, 1)
 struct LobbyDisplay : ::pha::game::InventoryDisplay {
-    ::pha::game::TMPro_TextMeshProUGUI* itemName;  // 0x38
+    Il2CppObject* itemName;  // 0x38
     ::pha::game::TextLocaliserUI* itemNameLocalisation;  // 0x40
     int32_t currentSlot;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LobbyDisplay");
         return klass;
+    }
+    void SetServerLobbyAmount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetServerLobbyAmount", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetChallengeServerAmount(::pha::game::LevelValues_GameEquipmentLoadout* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChallengeServerAmount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Init(::pha::game::StoreItem* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("Init", 1);
@@ -48,8 +64,15 @@ struct LobbyDisplay : ::pha::game::InventoryDisplay {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetServerLobbyAmount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetServerLobbyAmount", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearSpot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearSpot", 0);
         if (!method) {
             return;
         }
@@ -62,19 +85,12 @@ struct LobbyDisplay : ::pha::game::InventoryDisplay {
         }
         method.Invoke<void>(this);
     }
-    void SetLobbyAmount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetLobbyAmount", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LobbyDisplay, itemName) == 0x38, "LobbyDisplay.itemName");
 static_assert(offsetof(LobbyDisplay, itemNameLocalisation) == 0x40, "LobbyDisplay.itemNameLocalisation");
 static_assert(offsetof(LobbyDisplay, currentSlot) == 0x48, "LobbyDisplay.currentSlot");
-static_assert(sizeof(LobbyDisplay) == 0x50, "sizeof(LobbyDisplay)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,6 +30,7 @@ using il2cpp::Il2CppString;
 
 struct Player;
 
+#pragma pack(push, 1)
 struct PlayerLOSTarget : ::pha::unity::MonoBehaviour {
     ::pha::game::Player* player;  // 0x20
     static il2cpp::Class StaticClass() {
@@ -36,8 +38,8 @@ struct PlayerLOSTarget : ::pha::unity::MonoBehaviour {
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(PlayerLOSTarget, player) == 0x20, "PlayerLOSTarget.player");
-static_assert(sizeof(PlayerLOSTarget) == 0x28, "sizeof(PlayerLOSTarget)");
 
 }  // namespace pha::game

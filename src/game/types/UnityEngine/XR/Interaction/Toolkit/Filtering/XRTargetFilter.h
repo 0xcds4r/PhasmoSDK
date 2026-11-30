@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,242 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_IXRInteractor_;
-struct System_Collections_Generic_List_IXRInteractor_;
-struct System_Collections_Generic_List_XRTargetEvaluator_;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_XRBaseTargetFilter {
-    ::pha::game::System_Collections_Generic_List_IXRInteractor_* m_LinkedInteractors;  // 0x20
-    ::pha::game::System_Collections_Generic_List_XRTargetEvaluator_* m_Evaluators;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_XRBaseTargetFilter {
+    Il2CppObject* m_LinkedInteractors;  // 0x20
+    Il2CppObject* m_Evaluators;  // 0x28
     bool m_IsAwake;  // 0x30
-    bool _isProcessing_k__BackingField;  // 0x31
-    uint8_t _pad_0x32[0x6];
-    ::pha::game::System_Action_IXRInteractor_* interactorLinked;  // 0x38
-    ::pha::game::System_Action_IXRInteractor_* interactorUnlinked;  // 0x40
+    uint8_t _pad_0x31[0x7];
+    Il2CppObject* interactorLinked;  // 0x38
+    Il2CppObject* interactorUnlinked;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Filtering.XRTargetFilter");
+        return klass;
+    }
+    static int32_t InteractableScoreDescendingComparison(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InteractableScoreDescendingComparison", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    Il2CppObject* get_linkedInteractors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_linkedInteractors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_evaluators() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_evaluators", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_evaluatorCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_evaluatorCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_isProcessing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isProcessing", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isProcessing(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isProcessing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_interactorLinked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_interactorLinked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_interactorLinked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_interactorLinked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_interactorUnlinked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_interactorUnlinked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_interactorUnlinked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_interactorUnlinked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_canProcess() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canProcess", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterEvaluatorHandlers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterEvaluatorHandlers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnregisterEvaluatorHandlers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterEvaluatorHandlers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetLinkedInteractors(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLinkedInteractors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GetEvaluators(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEvaluators", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetEvaluatorAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEvaluatorAt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetEvaluator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEvaluator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void GetEnabledEvaluators(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnabledEvaluators", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* AddEvaluator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddEvaluator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void RemoveEvaluatorAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveEvaluatorAt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveEvaluator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveEvaluator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveEvaluatorTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveEvaluatorTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Link(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Link", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Unlink(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unlink", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Process(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter) == 0x48, "sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter, m_LinkedInteractors) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter.m_LinkedInteractors");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter, m_Evaluators) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter.m_Evaluators");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter, m_IsAwake) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter.m_IsAwake");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter, interactorLinked) == 0x38, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter.interactorLinked");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter, interactorUnlinked) == 0x40, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter.interactorUnlinked");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,88 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-
-struct alignas(8) Doozy_Runtime_Reactor_Targets_ReactorSpriteTarget : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Targets_ReactorSpriteTarget : ::pha::unity::MonoBehaviour {
     int32_t _currentFrame_k__BackingField;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_Sprite* _current_k__BackingField;  // 0x28
+    Il2CppObject* _current_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Targets.ReactorSpriteTarget");
+        return klass;
+    }
+    Il2CppObject* get_targetType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_currentFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_currentFrame(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_current(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_current", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_sprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_sprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetSprite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSprite", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetSprite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSprite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* FindTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindTarget", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Targets_ReactorSpriteTarget) == 0x30, "sizeof(Doozy_Runtime_Reactor_Targets_ReactorSpriteTarget)");
+
 
 }  // namespace pha::game

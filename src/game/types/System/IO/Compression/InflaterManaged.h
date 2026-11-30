@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Compression_HuffmanTree;
-struct System_IO_Compression_IFileFormatReader;
-struct System_IO_Compression_InputBuffer;
-struct System_IO_Compression_OutputWindow;
-
-struct alignas(8) System_IO_Compression_InflaterManaged : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_IO_Compression_OutputWindow* _output;  // 0x10
-    ::pha::game::System_IO_Compression_InputBuffer* _input;  // 0x18
-    ::pha::game::System_IO_Compression_HuffmanTree* _literalLengthTree;  // 0x20
-    ::pha::game::System_IO_Compression_HuffmanTree* _distanceTree;  // 0x28
-    int32_t _state;  // 0x30
-    bool _hasFormatReader;  // 0x34
-    uint8_t _pad_0x35[0x3];
+#pragma pack(push, 1)
+struct System_IO_Compression_InflaterManaged : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _output;  // 0x10
+    Il2CppObject* _input;  // 0x18
+    Il2CppObject* _literalLengthTree;  // 0x20
+    Il2CppObject* _distanceTree;  // 0x28
+    Il2CppObject* _state;  // 0x30
+    bool _hasFormatReader() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
     int32_t _bfinal;  // 0x38
-    int32_t _blockType;  // 0x3c
-    Il2CppArray<uint8_t>* _blockLengthBuffer;  // 0x40
+    Il2CppObject* _blockType;  // 0x3c
+    uint8_t _blockLengthBuffer() const { uint8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    uint8_t _pad_0x44[0x4];
     int32_t _blockLength;  // 0x48
     int32_t _length;  // 0x4c
     int32_t _distanceCode;  // 0x50
@@ -53,14 +50,105 @@ struct alignas(8) System_IO_Compression_InflaterManaged : ::pha::il2cpp::Il2CppO
     int32_t _codeLengthCodeCount;  // 0x64
     int32_t _codeArraySize;  // 0x68
     int32_t _lengthCode;  // 0x6c
-    Il2CppArray<uint8_t>* _codeList;  // 0x70
-    Il2CppArray<uint8_t>* _codeLengthTreeCodeLength;  // 0x78
+    uint8_t _codeList;  // 0x70
+    uint8_t _pad_0x71[0x7];
+    uint8_t _codeLengthTreeCodeLength;  // 0x78
+    uint8_t _pad_0x79[0x7];
     bool _deflate64;  // 0x80
     uint8_t _pad_0x81[0x7];
-    ::pha::game::System_IO_Compression_HuffmanTree* _codeLengthTree;  // 0x88
-    ::pha::game::System_IO_Compression_IFileFormatReader* _formatReader;  // 0x90
+    Il2CppObject* _codeLengthTree;  // 0x88
+    Il2CppObject* _formatReader;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.InflaterManaged");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetInput(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInput", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool Finished() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finished", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t Inflate(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Inflate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    bool Decode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool DecodeUncompressedBlock(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecodeUncompressedBlock", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool DecodeBlock(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecodeBlock", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool DecodeDynamicBlockHeader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecodeDynamicBlockHeader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_InflaterManaged) == 0x98, "sizeof(System_IO_Compression_InflaterManaged)");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _output) == 0x10, "System_IO_Compression_InflaterManaged._output");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _input) == 0x18, "System_IO_Compression_InflaterManaged._input");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _literalLengthTree) == 0x20, "System_IO_Compression_InflaterManaged._literalLengthTree");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _distanceTree) == 0x28, "System_IO_Compression_InflaterManaged._distanceTree");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _state) == 0x30, "System_IO_Compression_InflaterManaged._state");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _bfinal) == 0x38, "System_IO_Compression_InflaterManaged._bfinal");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _blockType) == 0x3c, "System_IO_Compression_InflaterManaged._blockType");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _blockLength) == 0x48, "System_IO_Compression_InflaterManaged._blockLength");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _length) == 0x4c, "System_IO_Compression_InflaterManaged._length");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _distanceCode) == 0x50, "System_IO_Compression_InflaterManaged._distanceCode");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _extraBits) == 0x54, "System_IO_Compression_InflaterManaged._extraBits");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _loopCounter) == 0x58, "System_IO_Compression_InflaterManaged._loopCounter");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _literalLengthCodeCount) == 0x5c, "System_IO_Compression_InflaterManaged._literalLengthCodeCount");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _distanceCodeCount) == 0x60, "System_IO_Compression_InflaterManaged._distanceCodeCount");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _codeLengthCodeCount) == 0x64, "System_IO_Compression_InflaterManaged._codeLengthCodeCount");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _codeArraySize) == 0x68, "System_IO_Compression_InflaterManaged._codeArraySize");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _lengthCode) == 0x6c, "System_IO_Compression_InflaterManaged._lengthCode");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _codeList) == 0x70, "System_IO_Compression_InflaterManaged._codeList");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _codeLengthTreeCodeLength) == 0x78, "System_IO_Compression_InflaterManaged._codeLengthTreeCodeLength");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _deflate64) == 0x80, "System_IO_Compression_InflaterManaged._deflate64");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _codeLengthTree) == 0x88, "System_IO_Compression_InflaterManaged._codeLengthTree");
+static_assert(offsetof(System_IO_Compression_InflaterManaged, _formatReader) == 0x90, "System_IO_Compression_InflaterManaged._formatReader");
 
 }  // namespace pha::game

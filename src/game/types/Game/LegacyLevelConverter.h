@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,86 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct CloudEvents_LegacyLevelResponse;
-struct Doozy_Runtime_UIManager_Containers_UIView;
-struct LegacyBadge;
-struct UnityEngine_UI_Button;
-
+#pragma pack(push, 1)
 struct LegacyLevelConverter : ::pha::unity::MonoBehaviour {
-    ::pha::game::LegacyBadge* badge;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_UI_Button*>* allColorButtons;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_UI_Button*>* allBackgroundButtons;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_UI_Button*>* allAccentButtons;  // 0x38
-    ::pha::game::Doozy_Runtime_UIManager_Containers_UIView* uiView;  // 0x40
-    ::pha::game::CloudEvents_LegacyLevelResponse* response;  // 0x48
+    Il2CppObject* uiView;  // 0x20
+    bool field_28;  // 0x28
+    bool field_29;  // 0x29
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LegacyLevelConverter");
         return klass;
     }
-    void TryAuthenticate() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryAuthenticate", 0);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void AcceptAndPrestige() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AcceptAndPrestige", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OnAuthenticated(::pha::game::Authenticate_AuthenticationType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnAuthenticated", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Init() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void ChooseColor(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChooseColor", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ChooseBackground(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChooseBackground", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ChooseAccent(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChooseAccent", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SaveBadge() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SaveBadge", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
+    uint8_t _tail_0x2a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(LegacyLevelConverter, badge) == 0x20, "LegacyLevelConverter.badge");
-static_assert(offsetof(LegacyLevelConverter, allColorButtons) == 0x28, "LegacyLevelConverter.allColorButtons");
-static_assert(offsetof(LegacyLevelConverter, allBackgroundButtons) == 0x30, "LegacyLevelConverter.allBackgroundButtons");
-static_assert(offsetof(LegacyLevelConverter, allAccentButtons) == 0x38, "LegacyLevelConverter.allAccentButtons");
-static_assert(offsetof(LegacyLevelConverter, uiView) == 0x40, "LegacyLevelConverter.uiView");
-static_assert(offsetof(LegacyLevelConverter, response) == 0x48, "LegacyLevelConverter.response");
-static_assert(sizeof(LegacyLevelConverter) == 0x50, "sizeof(LegacyLevelConverter)");
+static_assert(offsetof(LegacyLevelConverter, uiView) == 0x20, "LegacyLevelConverter.uiView");
+static_assert(offsetof(LegacyLevelConverter, field_28) == 0x28, "LegacyLevelConverter.field_28");
+static_assert(offsetof(LegacyLevelConverter, field_29) == 0x29, "LegacyLevelConverter.field_29");
 
 }  // namespace pha::game

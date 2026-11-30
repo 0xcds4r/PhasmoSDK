@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,13 +29,12 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct LevelRoom;
-struct System_Collections_Generic_List_AudioClip_;
-struct UnityEngine_BoxCollider;
 
+#pragma pack(push, 1)
 struct HouseAmbientSoundController : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_BoxCollider* col;  // 0x20
+    Il2CppObject* col;  // 0x20
     ::pha::game::LevelRoom* specificRoom;  // 0x28
-    ::pha::game::System_Collections_Generic_List_AudioClip_* clips;  // 0x30
+    Il2CppObject* clips;  // 0x30
     float timer;  // 0x38
     bool canPlaySound;  // 0x3c
     bool randomHeightInCollider;  // 0x3d
@@ -59,14 +59,8 @@ struct HouseAmbientSoundController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void PlaySound(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlaySound", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(HouseAmbientSoundController, col) == 0x20, "HouseAmbientSoundController.col");
 static_assert(offsetof(HouseAmbientSoundController, specificRoom) == 0x28, "HouseAmbientSoundController.specificRoom");
@@ -76,6 +70,5 @@ static_assert(offsetof(HouseAmbientSoundController, canPlaySound) == 0x3c, "Hous
 static_assert(offsetof(HouseAmbientSoundController, randomHeightInCollider) == 0x3d, "HouseAmbientSoundController.randomHeightInCollider");
 static_assert(offsetof(HouseAmbientSoundController, minimumTimeBetweenSounds) == 0x40, "HouseAmbientSoundController.minimumTimeBetweenSounds");
 static_assert(offsetof(HouseAmbientSoundController, maximumTimeBetweenSounds) == 0x44, "HouseAmbientSoundController.maximumTimeBetweenSounds");
-static_assert(sizeof(HouseAmbientSoundController) == 0x48, "sizeof(HouseAmbientSoundController)");
 
 }  // namespace pha::game

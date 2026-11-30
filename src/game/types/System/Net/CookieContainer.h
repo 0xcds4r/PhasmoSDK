@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,103 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-
-struct alignas(8) System_Net_CookieContainer : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Hashtable* m_domainTable;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_CookieContainer : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_domainTable;  // 0x10
     int32_t m_maxCookieSize;  // 0x18
     int32_t m_maxCookies;  // 0x1c
     int32_t m_maxCookiesPerDomain;  // 0x20
     int32_t m_count;  // 0x24
-    ::pha::il2cpp::Il2CppString* m_fqdnMyDomain;  // 0x28
+    Il2CppString* m_fqdnMyDomain;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.CookieContainer");
+        return klass;
+    }
+    void AddRemoveDomain(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRemoveDomain", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Add(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool AgeCookies(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AgeCookies", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t ExpireCollection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpireCollection", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool IsLocalDomain(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLocalDomain", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* CookieCutter(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CookieCutter", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* InternalGetCookies(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetCookies", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void BuildCookieCollectionFromDomainMatches(Il2CppObject* a0, bool a1, int32_t a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildCookieCollectionFromDomainMatches", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void MergeUpdateCollections(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeUpdateCollections", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppString* GetCookieHeader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCookieHeader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetCookieHeader(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCookieHeader", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_CookieContainer) == 0x30, "sizeof(System_Net_CookieContainer)");
+static_assert(offsetof(System_Net_CookieContainer, m_domainTable) == 0x10, "System_Net_CookieContainer.m_domainTable");
+static_assert(offsetof(System_Net_CookieContainer, m_maxCookieSize) == 0x18, "System_Net_CookieContainer.m_maxCookieSize");
+static_assert(offsetof(System_Net_CookieContainer, m_maxCookies) == 0x1c, "System_Net_CookieContainer.m_maxCookies");
+static_assert(offsetof(System_Net_CookieContainer, m_maxCookiesPerDomain) == 0x20, "System_Net_CookieContainer.m_maxCookiesPerDomain");
+static_assert(offsetof(System_Net_CookieContainer, m_count) == 0x24, "System_Net_CookieContainer.m_count");
+static_assert(offsetof(System_Net_CookieContainer, m_fqdnMyDomain) == 0x28, "System_Net_CookieContainer.m_fqdnMyDomain");
 
 }  // namespace pha::game

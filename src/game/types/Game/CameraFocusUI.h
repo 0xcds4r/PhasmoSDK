@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,44 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct CameraFocusController;
-struct UnityEngine_Canvas;
-struct UnityEngine_CanvasGroup;
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_UI_GraphicRaycaster;
+struct Player;
 struct VirtualMouse;
 
+#pragma pack(push, 1)
 struct CameraFocusUI : ::pha::unity::MonoBehaviour {
-    ::pha::game::CameraFocusController* controller;  // 0x20
-    ::pha::game::UnityEngine_Canvas* canvas;  // 0x28
-    ::pha::game::UnityEngine_CanvasGroup* canvasGroup;  // 0x30
-    ::pha::unity::Transform* cabinetCameraSpot;  // 0x38
-    ::pha::game::VirtualMouse* virtualMouse;  // 0x40
-    bool unlocked;  // 0x48
-    bool useArrows;  // 0x49
-    bool useDepthOfField;  // 0x4a
-    uint8_t _pad_0x4b[0x1];
-    float focusDistance;  // 0x4c
-    ::pha::game::UnityEngine_Events_UnityEvent* OnFocused;  // 0x50
-    ::pha::game::UnityEngine_Events_UnityEvent* OnUnfocused;  // 0x58
-    Il2CppArray<::pha::game::UnityEngine_UI_GraphicRaycaster*>* allRaycasters;  // 0x60
+    Il2CppObject* canvas;  // 0x20
+    Il2CppObject* canvasGroup;  // 0x28
+    Il2CppObject* cabinetCameraSpot;  // 0x30
+    ::pha::game::VirtualMouse* virtualMouse;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    int32_t field_44() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    bool field_48;  // 0x48
+    bool field_49;  // 0x49
+    bool field_4a;  // 0x4a
+    bool usePlayerProfile;  // 0x4b
+    bool useDepthOfField;  // 0x4c
+    uint8_t _pad_0x4d[0x3];
+    float focusDistance;  // 0x50
+    float focalLength;  // 0x54
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* allRaycasters;  // 0x70
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CameraFocusUI");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+    void VRFocus(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VRFocus", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
-    }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void OnTriggerEnter(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
@@ -87,15 +83,8 @@ struct CameraFocusUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Unlock() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Unlock", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Lock() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Lock", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
@@ -108,13 +97,6 @@ struct CameraFocusUI : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void Clickable(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Clickable", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     bool get_isFocused() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_isFocused", 0);
         if (!method) {
@@ -122,20 +104,66 @@ struct CameraFocusUI : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<bool>(this);
     }
+    void UpdateProfile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateProfile", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void VRUnfocus(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VRUnfocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Lock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Lock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Unlock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unlock", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnFocus(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnFocus", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(CameraFocusUI, controller) == 0x20, "CameraFocusUI.controller");
-static_assert(offsetof(CameraFocusUI, canvas) == 0x28, "CameraFocusUI.canvas");
-static_assert(offsetof(CameraFocusUI, canvasGroup) == 0x30, "CameraFocusUI.canvasGroup");
-static_assert(offsetof(CameraFocusUI, cabinetCameraSpot) == 0x38, "CameraFocusUI.cabinetCameraSpot");
-static_assert(offsetof(CameraFocusUI, virtualMouse) == 0x40, "CameraFocusUI.virtualMouse");
-static_assert(offsetof(CameraFocusUI, unlocked) == 0x48, "CameraFocusUI.unlocked");
-static_assert(offsetof(CameraFocusUI, useArrows) == 0x49, "CameraFocusUI.useArrows");
-static_assert(offsetof(CameraFocusUI, useDepthOfField) == 0x4a, "CameraFocusUI.useDepthOfField");
-static_assert(offsetof(CameraFocusUI, focusDistance) == 0x4c, "CameraFocusUI.focusDistance");
-static_assert(offsetof(CameraFocusUI, OnFocused) == 0x50, "CameraFocusUI.OnFocused");
-static_assert(offsetof(CameraFocusUI, OnUnfocused) == 0x58, "CameraFocusUI.OnUnfocused");
-static_assert(offsetof(CameraFocusUI, allRaycasters) == 0x60, "CameraFocusUI.allRaycasters");
-static_assert(sizeof(CameraFocusUI) == 0x68, "sizeof(CameraFocusUI)");
+static_assert(offsetof(CameraFocusUI, canvas) == 0x20, "CameraFocusUI.canvas");
+static_assert(offsetof(CameraFocusUI, canvasGroup) == 0x28, "CameraFocusUI.canvasGroup");
+static_assert(offsetof(CameraFocusUI, cabinetCameraSpot) == 0x30, "CameraFocusUI.cabinetCameraSpot");
+static_assert(offsetof(CameraFocusUI, virtualMouse) == 0x38, "CameraFocusUI.virtualMouse");
+static_assert(offsetof(CameraFocusUI, field_40) == 0x40, "CameraFocusUI.field_40");
+static_assert(offsetof(CameraFocusUI, field_48) == 0x48, "CameraFocusUI.field_48");
+static_assert(offsetof(CameraFocusUI, field_49) == 0x49, "CameraFocusUI.field_49");
+static_assert(offsetof(CameraFocusUI, field_4a) == 0x4a, "CameraFocusUI.field_4a");
+static_assert(offsetof(CameraFocusUI, usePlayerProfile) == 0x4b, "CameraFocusUI.usePlayerProfile");
+static_assert(offsetof(CameraFocusUI, useDepthOfField) == 0x4c, "CameraFocusUI.useDepthOfField");
+static_assert(offsetof(CameraFocusUI, focusDistance) == 0x50, "CameraFocusUI.focusDistance");
+static_assert(offsetof(CameraFocusUI, focalLength) == 0x54, "CameraFocusUI.focalLength");
+static_assert(offsetof(CameraFocusUI, field_58) == 0x58, "CameraFocusUI.field_58");
+static_assert(offsetof(CameraFocusUI, field_60) == 0x60, "CameraFocusUI.field_60");
+static_assert(offsetof(CameraFocusUI, field_68) == 0x68, "CameraFocusUI.field_68");
+static_assert(offsetof(CameraFocusUI, allRaycasters) == 0x70, "CameraFocusUI.allRaycasters");
 
 }  // namespace pha::game

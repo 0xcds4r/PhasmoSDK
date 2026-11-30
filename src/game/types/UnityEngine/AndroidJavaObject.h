@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,95 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_GlobalJavaObjectRef;
-
-struct alignas(8) UnityEngine_AndroidJavaObject : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_GlobalJavaObjectRef* m_jobject;  // 0x10
-    ::pha::game::UnityEngine_GlobalJavaObjectRef* m_jclass;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_AndroidJavaObject : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_jobject;  // 0x10
+    Il2CppObject* m_jclass;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AndroidJavaObject");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetRawObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRawObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetRawClass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRawClass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void DebugPrint(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DebugPrint", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void _AndroidJavaObject(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("_AndroidJavaObject", {"System.String", "System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* AndroidJavaObjectDeleteLocalRef(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AndroidJavaObjectDeleteLocalRef", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* AndroidJavaClassDeleteLocalRef(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AndroidJavaClassDeleteLocalRef", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* _GetRawObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("_GetRawObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* _GetRawClass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("_GetRawClass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AndroidJavaObject) == 0x20, "sizeof(UnityEngine_AndroidJavaObject)");
+static_assert(offsetof(UnityEngine_AndroidJavaObject, m_jobject) == 0x10, "UnityEngine_AndroidJavaObject.m_jobject");
+static_assert(offsetof(UnityEngine_AndroidJavaObject, m_jclass) == 0x18, "UnityEngine_AndroidJavaObject.m_jclass");
 
 }  // namespace pha::game

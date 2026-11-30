@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,226 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Net_Security_ChainValidationHelper;
-struct Mono_Net_Security_MobileAuthenticatedStream;
-struct Mono_Net_Security_MonoSslAuthenticationOptions;
-struct System_Security_Cryptography_X509Certificates_X509Certificate;
-struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-
-struct alignas(8) Mono_Net_Security_MobileTlsContext : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Mono_Net_Security_ChainValidationHelper* certificateValidator;  // 0x10
-    ::pha::game::Mono_Net_Security_MonoSslAuthenticationOptions* _Options_k__BackingField;  // 0x18
-    ::pha::game::Mono_Net_Security_MobileAuthenticatedStream* _Parent_k__BackingField;  // 0x20
-    bool _IsServer_k__BackingField;  // 0x28
-    uint8_t _pad_0x29[0x7];
-    ::pha::il2cpp::Il2CppString* _TargetHost_k__BackingField;  // 0x30
-    ::pha::il2cpp::Il2CppString* _ServerName_k__BackingField;  // 0x38
-    bool _AskForClientCertificate_k__BackingField;  // 0x40
-    uint8_t _pad_0x41[0x3];
-    int32_t _EnabledProtocols_k__BackingField;  // 0x44
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateCollection* _ClientCertificates_k__BackingField;  // 0x48
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate* _LocalServerCertificate_k__BackingField;  // 0x50
+#pragma pack(push, 1)
+struct Mono_Net_Security_MobileTlsContext : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* certificateValidator;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Net.Security.MobileTlsContext");
+        return klass;
+    }
+    Il2CppObject* get_Options() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Options", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Parent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsAuthenticated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAuthenticated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsServer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsServer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_TargetHost() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetHost", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ServerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_AskForClientCertificate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AskForClientCertificate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_EnabledProtocols() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnabledProtocols", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ClientCertificates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClientCertificates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void GetProtocolVersions(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProtocolVersions", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void StartHandshake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartHandshake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ProcessHandshake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessHandshake", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void FinishHandshake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishHandshake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_LocalServerCertificate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalServerCertificate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LocalServerCertificate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LocalServerCertificate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_LocalClientCertificate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalClientCertificate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RemoteCertificate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RemoteCertificate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Flush() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Flush", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Read(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* Write(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void Shutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Shutdown", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool PendingRenegotiation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PendingRenegotiation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ValidateCertificate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateCertificate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* SelectServerCertificate(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectServerCertificate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SelectClientCertificate(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectClientCertificate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Renegotiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Renegotiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Net_Security_MobileTlsContext) == 0x58, "sizeof(Mono_Net_Security_MobileTlsContext)");
+static_assert(offsetof(Mono_Net_Security_MobileTlsContext, certificateValidator) == 0x10, "Mono_Net_Security_MobileTlsContext.certificateValidator");
 
 }  // namespace pha::game

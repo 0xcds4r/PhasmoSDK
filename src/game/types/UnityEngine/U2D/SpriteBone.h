@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_U2D_SpriteBone : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_Guid;  // 0x18
-    ::pha::unity::Vector3 m_Position;  // 0x20
-    ::pha::unity::Quaternion m_Rotation;  // 0x2c
-    float m_Length;  // 0x3c
-    int32_t m_ParentId;  // 0x40
-    ::pha::unity::Color32 m_Color;  // 0x44
+#pragma pack(push, 1)
+struct UnityEngine_U2D_SpriteBone {
+    Il2CppString* m_Name;  // 0x0
+    Il2CppString* m_Guid;  // 0x8
+    Il2CppObject* m_Position;  // 0x10
+    uint8_t _pad_0x18[0x4];
+    Il2CppObject* m_Rotation;  // 0x1c
+    uint8_t _pad_0x24[0x8];
+    float m_Length;  // 0x2c
+    int32_t m_ParentId;  // 0x30
+    Il2CppObject* m_Color;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.U2D.SpriteBone");
+        return klass;
+    }
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_U2D_SpriteBone) == 0x48, "sizeof(UnityEngine_U2D_SpriteBone)");
+static_assert(offsetof(UnityEngine_U2D_SpriteBone, m_Name) == 0x0, "UnityEngine_U2D_SpriteBone.m_Name");
+static_assert(offsetof(UnityEngine_U2D_SpriteBone, m_Guid) == 0x8, "UnityEngine_U2D_SpriteBone.m_Guid");
+static_assert(offsetof(UnityEngine_U2D_SpriteBone, m_Position) == 0x10, "UnityEngine_U2D_SpriteBone.m_Position");
+static_assert(offsetof(UnityEngine_U2D_SpriteBone, m_Rotation) == 0x1c, "UnityEngine_U2D_SpriteBone.m_Rotation");
+static_assert(offsetof(UnityEngine_U2D_SpriteBone, m_Length) == 0x2c, "UnityEngine_U2D_SpriteBone.m_Length");
+static_assert(offsetof(UnityEngine_U2D_SpriteBone, m_ParentId) == 0x30, "UnityEngine_U2D_SpriteBone.m_ParentId");
+static_assert(offsetof(UnityEngine_U2D_SpriteBone, m_Color) == 0x34, "UnityEngine_U2D_SpriteBone.m_Color");
 
 }  // namespace pha::game

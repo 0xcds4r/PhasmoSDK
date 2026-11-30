@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC {
     float focalLengthX;  // 0x0
     float focalLengthY;  // 0x4
@@ -35,8 +37,19 @@ struct VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC {
     uint32_t imageWidth;  // 0x10
     uint32_t imageHeight;  // 0x14
     uint32_t imageChannelCount;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.SceneUnderstanding.XrSystemPassThroughCameraInfoHTC");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC) == 0x1c, "sizeof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC)");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC, focalLengthX) == 0x0, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC.focalLengthX");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC, focalLengthY) == 0x4, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC.focalLengthY");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC, opticalCenterX) == 0x8, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC.opticalCenterX");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC, opticalCenterY) == 0xc, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC.opticalCenterY");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC, imageWidth) == 0x10, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC.imageWidth");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC, imageHeight) == 0x14, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC.imageHeight");
+static_assert(offsetof(VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC, imageChannelCount) == 0x18, "VIVE_OpenXR_SceneUnderstanding_XrSystemPassThroughCameraInfoHTC.imageChannelCount");
 
 }  // namespace pha::game

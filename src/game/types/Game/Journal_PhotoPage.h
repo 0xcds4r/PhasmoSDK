@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -30,85 +31,45 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct JournalController;
-struct JournalPhoto;
-struct Photo;
-struct Photon_Realtime_Player;
-struct TMPro_TMP_Text;
-struct UnityEngine_UI_Image;
+struct JournalMedia;
+struct MediaValues;
+struct Player;
 
+#pragma pack(push, 1)
 struct Journal_PhotoPage : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::JournalController* journalController;  // 0x28
-    Il2CppArray<::pha::game::JournalPhoto*>* journalPhotos;  // 0x30
-    Il2CppArray<::pha::game::TMPro_TMP_Text*>* removalsLeftText;  // 0x38
-    ::pha::game::UnityEngine_UI_Image* notificationImage;  // 0x40
-    int32_t removedPhotosLeft;  // 0x48
-    int32_t activeVotes;  // 0x4c
+    ::pha::game::JournalMedia* journalPhotos;  // 0x30
+    ::pha::game::JournalMedia* journalVideos;  // 0x38
+    ::pha::game::JournalMedia* journalSounds;  // 0x40
+    Il2CppObject* removalsLeftText;  // 0x48
+    Il2CppObject* notificationImage;  // 0x50
+    int32_t field_58;  // 0x58
+    int32_t field_5c;  // 0x5c
+    int32_t field_60;  // 0x60
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Journal_PhotoPage");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDestroy() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnPhotoRemoved(::pha::game::Photo* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPhotoRemoved", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ResetVoting(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetVoting", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool IsFull() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsFull", 0);
+    bool HasVideo(::pha::game::MediaValues* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasVideo", 1);
         if (!method) {
             return {};
         }
-        return method.Invoke<bool>(this);
+        return method.Invoke<bool>(this, a0);
     }
-    void AddPhoto(::pha::game::Photo* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddPhoto", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RemovePhotoVote(int32_t a0, bool a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemovePhotoVote", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void RemovePhotoRPC(int32_t a0, bool a1, Il2CppObject* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemovePhotoRPC", 3);
+    void RemoveSoundRPC(int32_t a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveSoundRPC", 3);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1, a2);
     }
-    bool HasTakenGhostPhoto() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasTakenGhostPhoto", 0);
+    void RemoveAllMedia() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAllMedia", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<bool>(this);
+        method.Invoke<void>(this);
     }
     void ChangeActiveVotes(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ChangeActiveVotes", 1);
@@ -117,14 +78,144 @@ struct Journal_PhotoPage : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
+    void RemoveSoundVote(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveSoundVote", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemovePhotoVote(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePhotoVote", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveEmptyPhotoRPC(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveEmptyPhotoRPC", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ResetVoting(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetVoting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveVideoVote(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveVideoVote", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ArePhotosFull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ArePhotosFull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t NumUniqueVideos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NumUniqueVideos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool AreSoundsFull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AreSoundsFull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t NumUniquePhotos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NumUniquePhotos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemovePhotoRPC(int32_t a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePhotoRPC", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool HasSound(::pha::game::MediaValues* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasSound", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t NumUniqueSounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NumUniqueSounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void RemoveAllMediaRPC() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAllMediaRPC", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveVideoRPC(int32_t a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveVideoRPC", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool AreVideosFull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AreVideosFull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasPhoto(::pha::game::MediaValues* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasPhoto", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    uint8_t _tail_0x64[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Journal_PhotoPage, journalController) == 0x28, "Journal_PhotoPage.journalController");
 static_assert(offsetof(Journal_PhotoPage, journalPhotos) == 0x30, "Journal_PhotoPage.journalPhotos");
-static_assert(offsetof(Journal_PhotoPage, removalsLeftText) == 0x38, "Journal_PhotoPage.removalsLeftText");
-static_assert(offsetof(Journal_PhotoPage, notificationImage) == 0x40, "Journal_PhotoPage.notificationImage");
-static_assert(offsetof(Journal_PhotoPage, removedPhotosLeft) == 0x48, "Journal_PhotoPage.removedPhotosLeft");
-static_assert(offsetof(Journal_PhotoPage, activeVotes) == 0x4c, "Journal_PhotoPage.activeVotes");
-static_assert(sizeof(Journal_PhotoPage) == 0x50, "sizeof(Journal_PhotoPage)");
+static_assert(offsetof(Journal_PhotoPage, journalVideos) == 0x38, "Journal_PhotoPage.journalVideos");
+static_assert(offsetof(Journal_PhotoPage, journalSounds) == 0x40, "Journal_PhotoPage.journalSounds");
+static_assert(offsetof(Journal_PhotoPage, removalsLeftText) == 0x48, "Journal_PhotoPage.removalsLeftText");
+static_assert(offsetof(Journal_PhotoPage, notificationImage) == 0x50, "Journal_PhotoPage.notificationImage");
+static_assert(offsetof(Journal_PhotoPage, field_58) == 0x58, "Journal_PhotoPage.field_58");
+static_assert(offsetof(Journal_PhotoPage, field_5c) == 0x5c, "Journal_PhotoPage.field_5c");
+static_assert(offsetof(Journal_PhotoPage, field_60) == 0x60, "Journal_PhotoPage.field_60");
 
 }  // namespace pha::game

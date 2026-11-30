@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/DG/Tweening/Plugins/Core/ABSTweenPlugin_Vector3__Vector3__SpiralOptions_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) DG_Tweening_Plugins_SpiralPlugin : ::pha::game::DG_Tweening_Plugins_Core_ABSTweenPlugin_Vector3__Vector3__SpiralOptions_ {
+#pragma pack(push, 1)
+struct DG_Tweening_Plugins_SpiralPlugin : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Plugins.SpiralPlugin");
+        return klass;
+    }
+    void Reset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetFrom(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFrom", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetFrom(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFrom", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static Il2CppObject* Get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* ConvertToStartValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToStartValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SetRelativeEndValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRelativeEndValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetChangeValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChangeValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float GetSpeedBasedDuration(Il2CppObject* a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpeedBasedDuration", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    void EvaluateAndApply(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3, Il2CppObject* a4, float a5, Il2CppObject* a6, Il2CppObject* a7, float a8, bool a9, int32_t a10, Il2CppObject* a11) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateAndApply", 12);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Plugins_SpiralPlugin) == 0x10, "sizeof(DG_Tweening_Plugins_SpiralPlugin)");
+
 
 }  // namespace pha::game

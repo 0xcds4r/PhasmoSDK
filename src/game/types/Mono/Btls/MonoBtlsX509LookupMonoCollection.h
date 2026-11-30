@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Btls_MonoBtlsX509;
-struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-
-struct alignas(8) Mono_Btls_MonoBtlsX509LookupMonoCollection : ::pha::game::Mono_Btls_MonoBtlsX509LookupMono {
-    Il2CppArray<int64_t>* hashes;  // 0x48
-    Il2CppArray<::pha::game::Mono_Btls_MonoBtlsX509*>* certificates;  // 0x50
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateCollection* collection;  // 0x58
-    int32_t trust;  // 0x60
-    uint8_t _tail_0x64[0x4];
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsX509LookupMonoCollection : ::pha::game::Mono_Btls_MonoBtlsX509LookupMono {
+    int64_t hashes;  // 0x48
+    Il2CppObject* certificates;  // 0x50
+    Il2CppObject* collection;  // 0x58
+    Il2CppObject* trust;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsX509LookupMonoCollection");
+        return klass;
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* OnGetBySubject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGetBySubject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_MonoBtlsX509LookupMonoCollection) == 0x68, "sizeof(Mono_Btls_MonoBtlsX509LookupMonoCollection)");
+static_assert(offsetof(Mono_Btls_MonoBtlsX509LookupMonoCollection, hashes) == 0x48, "Mono_Btls_MonoBtlsX509LookupMonoCollection.hashes");
+static_assert(offsetof(Mono_Btls_MonoBtlsX509LookupMonoCollection, certificates) == 0x50, "Mono_Btls_MonoBtlsX509LookupMonoCollection.certificates");
+static_assert(offsetof(Mono_Btls_MonoBtlsX509LookupMonoCollection, collection) == 0x58, "Mono_Btls_MonoBtlsX509LookupMonoCollection.collection");
+static_assert(offsetof(Mono_Btls_MonoBtlsX509LookupMonoCollection, trust) == 0x60, "Mono_Btls_MonoBtlsX509LookupMonoCollection.trust");
 
 }  // namespace pha::game

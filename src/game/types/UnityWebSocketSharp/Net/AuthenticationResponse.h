@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Specialized_NameValueCollection;
-
-struct alignas(8) UnityWebSocketSharp_Net_AuthenticationResponse : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_Net_AuthenticationResponse : ::pha::il2cpp::Il2CppObject {
     uint32_t _nonceCount;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Collections_Specialized_NameValueCollection* _parameters;  // 0x18
-    int32_t _scheme;  // 0x20
-    uint8_t _tail_0x24[0x4];
+    Il2CppObject* _parameters;  // 0x18
+    Il2CppObject* _scheme;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.Net.AuthenticationResponse");
+        return klass;
+    }
+    uint32_t get_NonceCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NonceCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    static Il2CppString* createA1(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("createA1", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppString* createA1(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("createA1", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppString* createA2(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("createA2", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* createA2(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("createA2", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppString* hash(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("hash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void initAsDigest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("initAsDigest", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppString* CreateRequestDigest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRequestDigest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    Il2CppString* ToBasicString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToBasicString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToDigestString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToDigestString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_Net_AuthenticationResponse) == 0x28, "sizeof(UnityWebSocketSharp_Net_AuthenticationResponse)");
+static_assert(offsetof(UnityWebSocketSharp_Net_AuthenticationResponse, _nonceCount) == 0x10, "UnityWebSocketSharp_Net_AuthenticationResponse._nonceCount");
+static_assert(offsetof(UnityWebSocketSharp_Net_AuthenticationResponse, _parameters) == 0x18, "UnityWebSocketSharp_Net_AuthenticationResponse._parameters");
+static_assert(offsetof(UnityWebSocketSharp_Net_AuthenticationResponse, _scheme) == 0x20, "UnityWebSocketSharp_Net_AuthenticationResponse._scheme");
 
 }  // namespace pha::game

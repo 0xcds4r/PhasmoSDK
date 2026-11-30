@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/UI/TrackedDeviceModel.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,106 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_UI_IUIInteractor;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_UIHoverEventArgs : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_IUIInteractor* _interactorObject_k__BackingField;  // 0x10
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_UI_TrackedDeviceModel _deviceModel_k__BackingField;  // 0x18
-    ::pha::unity::GameObject* _uiObject_k__BackingField;  // 0x170
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_UI_UIHoverEventArgs : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _interactorObject_k__BackingField;  // 0x10
+    Il2CppObject* _deviceModel_k__BackingField;  // 0x18
+    Il2CppObject* _uiObject_k__BackingField;  // 0x20
+    ::pha::game::UIHoverEventArgs_UISystem _uiSystem_k__BackingField;  // 0x28
+    uint8_t _pad_0x2c[0x4];
+    Il2CppObject* _visualElement_k__BackingField;  // 0x30
+    Il2CppObject* _uiDocument_k__BackingField;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.UIHoverEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_interactorObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactorObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_interactorObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactorObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_deviceModel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceModel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_deviceModel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceModel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uiObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uiObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::UIHoverEventArgs_UISystem get_uiSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UIHoverEventArgs_UISystem>(this);
+    }
+    void set_uiSystem(::pha::game::UIHoverEventArgs_UISystem a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiSystem", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_visualElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visualElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_visualElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_visualElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_uiDocument() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uiDocument", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_uiDocument(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_uiDocument", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_UIHoverEventArgs) == 0x178, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_UIHoverEventArgs)");
+
 
 }  // namespace pha::game

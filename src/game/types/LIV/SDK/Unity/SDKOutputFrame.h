@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/LIV/SDK/Unity/SDKTrackedSpace.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct LIV_SDK_Unity_SDKOutputFrame {
-    uint32_t renderingPipeline;  // 0x0
-    uint8_t _pad_0x4[0x4];
-    ::pha::game::LIV_SDK_Unity_SDKTrackedSpace trackedSpace;  // 0x8
+    Il2CppObject* renderingPipeline;  // 0x0
+    Il2CppObject* trackedSpace() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKOutputFrame");
+        return klass;
+    }
+    static Il2CppObject* get_empty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_empty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKOutputFrame) == 0xb8, "sizeof(LIV_SDK_Unity_SDKOutputFrame)");
+static_assert(offsetof(LIV_SDK_Unity_SDKOutputFrame, renderingPipeline) == 0x0, "LIV_SDK_Unity_SDKOutputFrame.renderingPipeline");
 
 }  // namespace pha::game

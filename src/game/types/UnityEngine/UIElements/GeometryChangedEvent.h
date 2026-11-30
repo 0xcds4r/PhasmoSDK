@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/EventBase/GeometryChangedEvent_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_GeometryChangedEvent : ::pha::game::UnityEngine_UIElements_EventBase_GeometryChangedEvent_ {
-    ::pha::unity::Rect _oldRect_k__BackingField;  // 0x88
-    ::pha::unity::Rect _newRect_k__BackingField;  // 0x98
-    int32_t _layoutPass_k__BackingField;  // 0xa8
-    uint8_t _tail_0xac[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_GeometryChangedEvent : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _oldRect_k__BackingField;  // 0x10
+    Il2CppObject* _newRect_k__BackingField;  // 0x18
+    int32_t _layoutPass_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.GeometryChangedEvent");
+        return klass;
+    }
+    static Il2CppObject* GetPooled(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPooled", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LocalInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LocalInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_oldRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_oldRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_oldRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_oldRect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_newRect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_newRect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_newRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_newRect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_layoutPass() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layoutPass", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_layoutPass(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_layoutPass", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_GeometryChangedEvent) == 0xb0, "sizeof(UnityEngine_UIElements_GeometryChangedEvent)");
+
 
 }  // namespace pha::game

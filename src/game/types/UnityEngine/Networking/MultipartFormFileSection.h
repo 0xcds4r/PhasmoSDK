@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Networking_MultipartFormFileSection : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    Il2CppArray<uint8_t>* data;  // 0x18
-    ::pha::il2cpp::Il2CppString* file;  // 0x20
-    ::pha::il2cpp::Il2CppString* content;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_Networking_MultipartFormFileSection : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* name;  // 0x10
+    uint8_t data;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    Il2CppString* file;  // 0x20
+    Il2CppString* content;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Networking.MultipartFormFileSection");
+        return klass;
+    }
+    void Init(Il2CppString* a0, uint8_t a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppString* get_sectionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sectionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t get_sectionData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sectionData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* get_fileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_contentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Networking_MultipartFormFileSection) == 0x30, "sizeof(UnityEngine_Networking_MultipartFormFileSection)");
+static_assert(offsetof(UnityEngine_Networking_MultipartFormFileSection, name) == 0x10, "UnityEngine_Networking_MultipartFormFileSection.name");
+static_assert(offsetof(UnityEngine_Networking_MultipartFormFileSection, data) == 0x18, "UnityEngine_Networking_MultipartFormFileSection.data");
+static_assert(offsetof(UnityEngine_Networking_MultipartFormFileSection, file) == 0x20, "UnityEngine_Networking_MultipartFormFileSection.file");
+static_assert(offsetof(UnityEngine_Networking_MultipartFormFileSection, content) == 0x28, "UnityEngine_Networking_MultipartFormFileSection.content");
 
 }  // namespace pha::game

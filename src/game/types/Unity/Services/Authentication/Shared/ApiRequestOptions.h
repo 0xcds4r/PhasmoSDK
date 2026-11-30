@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,99 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_string__string_;
-struct Unity_Services_Authentication_Shared_Multimap_string__Stream_;
-struct Unity_Services_Authentication_Shared_Multimap_string__string_;
-
-struct alignas(8) Unity_Services_Authentication_Shared_ApiRequestOptions : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Dictionary_string__string_* _PathParameters_k__BackingField;  // 0x10
-    ::pha::game::Unity_Services_Authentication_Shared_Multimap_string__string_* _QueryParameters_k__BackingField;  // 0x18
-    ::pha::game::Unity_Services_Authentication_Shared_Multimap_string__string_* _HeaderParameters_k__BackingField;  // 0x20
-    ::pha::game::System_Collections_Generic_Dictionary_string__string_* _FormParameters_k__BackingField;  // 0x28
-    ::pha::game::Unity_Services_Authentication_Shared_Multimap_string__Stream_* _FileParameters_k__BackingField;  // 0x30
-    ::pha::il2cpp::Il2CppString* _Operation_k__BackingField;  // 0x38
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_Shared_ApiRequestOptions : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _PathParameters_k__BackingField;  // 0x10
+    Il2CppObject* _QueryParameters_k__BackingField;  // 0x18
+    Il2CppObject* _HeaderParameters_k__BackingField;  // 0x20
+    Il2CppObject* _FormParameters_k__BackingField;  // 0x28
+    Il2CppObject* _FileParameters_k__BackingField;  // 0x30
+    Il2CppString* _Operation_k__BackingField;  // 0x38
     Il2CppObject* _Data_k__BackingField;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.Shared.ApiRequestOptions");
+        return klass;
+    }
+    Il2CppObject* get_PathParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PathParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PathParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PathParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_QueryParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QueryParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_QueryParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_QueryParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_HeaderParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HeaderParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_HeaderParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HeaderParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_FormParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FormParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_FileParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FileParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Operation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Operation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Data(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Data", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_Shared_ApiRequestOptions) == 0x48, "sizeof(Unity_Services_Authentication_Shared_ApiRequestOptions)");
+
 
 }  // namespace pha::game

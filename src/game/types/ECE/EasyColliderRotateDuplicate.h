@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ECE_EasyColliderRotateDuplicate : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ECE_EasyColliderRotateDuplicate : ::pha::il2cpp::Il2CppObject {
     bool enabled;  // 0x10
     uint8_t _pad_0x11[0x3];
-    int32_t axis;  // 0x14
-    int32_t NumberOfDuplications;  // 0x18
+    Il2CppObject* axis;  // 0x14
+    int32_t NumberOfDuplications() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x18, sizeof(value)); return value; }
     float StartRotation;  // 0x1c
     float EndRotation;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::unity::GameObject* pivot;  // 0x28
-    ::pha::unity::GameObject* attachTo;  // 0x30
+    Il2CppObject* pivot;  // 0x28
+    Il2CppObject* attachTo;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ECE.EasyColliderRotateDuplicate");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ECE_EasyColliderRotateDuplicate) == 0x38, "sizeof(ECE_EasyColliderRotateDuplicate)");
+static_assert(offsetof(ECE_EasyColliderRotateDuplicate, enabled) == 0x10, "ECE_EasyColliderRotateDuplicate.enabled");
+static_assert(offsetof(ECE_EasyColliderRotateDuplicate, axis) == 0x14, "ECE_EasyColliderRotateDuplicate.axis");
+static_assert(offsetof(ECE_EasyColliderRotateDuplicate, StartRotation) == 0x1c, "ECE_EasyColliderRotateDuplicate.StartRotation");
+static_assert(offsetof(ECE_EasyColliderRotateDuplicate, EndRotation) == 0x20, "ECE_EasyColliderRotateDuplicate.EndRotation");
+static_assert(offsetof(ECE_EasyColliderRotateDuplicate, pivot) == 0x28, "ECE_EasyColliderRotateDuplicate.pivot");
+static_assert(offsetof(ECE_EasyColliderRotateDuplicate, attachTo) == 0x30, "ECE_EasyColliderRotateDuplicate.attachTo");
 
 }  // namespace pha::game

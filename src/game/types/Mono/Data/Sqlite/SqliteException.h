@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Data_Sqlite_SqliteException : ::pha::game::System_Data_Common_DbException {
-    int32_t _errorCode;  // 0x90
-    uint8_t _tail_0x94[0x4];
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SqliteException : ::pha::game::System_Data_Common_DbException {
+    Il2CppObject* _errorCode;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SqliteException");
+        return klass;
+    }
+    static Il2CppString* GetStockErrorMessage(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStockErrorMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SqliteException) == 0x98, "sizeof(Mono_Data_Sqlite_SqliteException)");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteException, _errorCode) == 0x90, "Mono_Data_Sqlite_SqliteException._errorCode");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_VRIK;
-struct RootMotion_FinalIK_VRIKCalibrator_CalibrationData;
-struct RootMotion_FinalIK_VRIKCalibrator_Settings;
+struct VRIKCalibrator_CalibrationData;
+struct VRIKCalibrator_Settings;
 
-struct alignas(8) RootMotion_Demos_VRIKCalibrationController : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_VRIK* ik;  // 0x20
-    ::pha::game::RootMotion_FinalIK_VRIKCalibrator_Settings* settings;  // 0x28
-    ::pha::unity::Transform* headTracker;  // 0x30
-    ::pha::unity::Transform* bodyTracker;  // 0x38
-    ::pha::unity::Transform* leftHandTracker;  // 0x40
-    ::pha::unity::Transform* rightHandTracker;  // 0x48
-    ::pha::unity::Transform* leftFootTracker;  // 0x50
-    ::pha::unity::Transform* rightFootTracker;  // 0x58
-    ::pha::game::RootMotion_FinalIK_VRIKCalibrator_CalibrationData* data;  // 0x60
+#pragma pack(push, 1)
+struct RootMotion_Demos_VRIKCalibrationController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
+    ::pha::game::VRIKCalibrator_Settings* settings;  // 0x28
+    Il2CppObject* headTracker;  // 0x30
+    Il2CppObject* bodyTracker;  // 0x38
+    Il2CppObject* leftHandTracker;  // 0x40
+    Il2CppObject* rightHandTracker;  // 0x48
+    Il2CppObject* leftFootTracker;  // 0x50
+    Il2CppObject* rightFootTracker;  // 0x58
+    ::pha::game::VRIKCalibrator_CalibrationData* data;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.VRIKCalibrationController");
+        return klass;
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_VRIKCalibrationController) == 0x68, "sizeof(RootMotion_Demos_VRIKCalibrationController)");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationController, ik) == 0x20, "RootMotion_Demos_VRIKCalibrationController.ik");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationController, settings) == 0x28, "RootMotion_Demos_VRIKCalibrationController.settings");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationController, headTracker) == 0x30, "RootMotion_Demos_VRIKCalibrationController.headTracker");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationController, bodyTracker) == 0x38, "RootMotion_Demos_VRIKCalibrationController.bodyTracker");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationController, leftHandTracker) == 0x40, "RootMotion_Demos_VRIKCalibrationController.leftHandTracker");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationController, rightHandTracker) == 0x48, "RootMotion_Demos_VRIKCalibrationController.rightHandTracker");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationController, leftFootTracker) == 0x50, "RootMotion_Demos_VRIKCalibrationController.leftFootTracker");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationController, rightFootTracker) == 0x58, "RootMotion_Demos_VRIKCalibrationController.rightFootTracker");
+static_assert(offsetof(RootMotion_Demos_VRIKCalibrationController, data) == 0x60, "RootMotion_Demos_VRIKCalibrationController.data");
 
 }  // namespace pha::game

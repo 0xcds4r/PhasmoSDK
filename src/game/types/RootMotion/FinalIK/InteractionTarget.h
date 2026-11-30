@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,125 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_InteractionTarget_Multiplier;
+struct InteractionTarget_Multiplier;
 
-struct alignas(8) RootMotion_FinalIK_InteractionTarget : ::pha::unity::MonoBehaviour {
-    int32_t effectorType;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    Il2CppArray<::pha::game::RootMotion_FinalIK_InteractionTarget_Multiplier*>* multipliers;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_InteractionTarget : ::pha::unity::MonoBehaviour {
+    Il2CppObject* effectorType;  // 0x20
+    ::pha::game::InteractionTarget_Multiplier* multipliers;  // 0x28
     float interactionSpeedMlp;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::unity::Transform* pivot;  // 0x38
-    int32_t rotationMode;  // 0x40
-    ::pha::unity::Vector3 twistAxis;  // 0x44
+    Il2CppObject* pivot;  // 0x38
+    ::pha::game::InteractionTarget_RotationMode rotationMode;  // 0x40
+    Il2CppObject* twistAxis;  // 0x44
+    uint8_t _pad_0x4c[0x4];
     float twistWeight;  // 0x50
     float swingWeight;  // 0x54
     float threeDOFWeight;  // 0x58
     bool rotateOnce;  // 0x5c
-    uint8_t _pad_0x5d[0x3];
-    ::pha::unity::Quaternion defaultLocalRotation;  // 0x60
-    ::pha::unity::Transform* lastPivot;  // 0x70
+    bool usePoser;  // 0x5d
+    uint8_t _pad_0x5e[0x2];
+    Il2CppObject* bones;  // 0x60
+    Il2CppObject* defaultLocalRotation;  // 0x68
+    uint8_t _pad_0x70[0x8];
+    Il2CppObject* lastPivot;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.InteractionTarget");
+        return klass;
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTutorial1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial1", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTutorial2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial2", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTutorial3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial3", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenTutorial4() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenTutorial4", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SupportGroup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SupportGroup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ASThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ASThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetValue(::pha::game::InteractionObject_WeightCurve_Type a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void ResetRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetRotation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RotateTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RotateTo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_InteractionTarget) == 0x78, "sizeof(RootMotion_FinalIK_InteractionTarget)");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, effectorType) == 0x20, "RootMotion_FinalIK_InteractionTarget.effectorType");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, multipliers) == 0x28, "RootMotion_FinalIK_InteractionTarget.multipliers");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, interactionSpeedMlp) == 0x30, "RootMotion_FinalIK_InteractionTarget.interactionSpeedMlp");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, pivot) == 0x38, "RootMotion_FinalIK_InteractionTarget.pivot");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, rotationMode) == 0x40, "RootMotion_FinalIK_InteractionTarget.rotationMode");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, twistAxis) == 0x44, "RootMotion_FinalIK_InteractionTarget.twistAxis");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, twistWeight) == 0x50, "RootMotion_FinalIK_InteractionTarget.twistWeight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, swingWeight) == 0x54, "RootMotion_FinalIK_InteractionTarget.swingWeight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, threeDOFWeight) == 0x58, "RootMotion_FinalIK_InteractionTarget.threeDOFWeight");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, rotateOnce) == 0x5c, "RootMotion_FinalIK_InteractionTarget.rotateOnce");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, usePoser) == 0x5d, "RootMotion_FinalIK_InteractionTarget.usePoser");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, bones) == 0x60, "RootMotion_FinalIK_InteractionTarget.bones");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, defaultLocalRotation) == 0x68, "RootMotion_FinalIK_InteractionTarget.defaultLocalRotation");
+static_assert(offsetof(RootMotion_FinalIK_InteractionTarget, lastPivot) == 0x78, "RootMotion_FinalIK_InteractionTarget.lastPivot");
 
 }  // namespace pha::game

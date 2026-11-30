@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/LowLevel/Unsafe/UnsafeStreamBlock/_Data_e__FixedBuffer.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlock : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlock* Next;  // 0x10
-    ::pha::game::Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlock__Data_e__FixedBuffer Data;  // 0x18
-    uint8_t _tail_0x19[0x7];
+#pragma pack(push, 1)
+struct Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlock {
+    uint8_t _pad_0x0[0x8];
+    Il2CppObject* Data;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.LowLevel.Unsafe.UnsafeStreamBlock");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlock) == 0x20, "sizeof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlock)");
+static_assert(offsetof(Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlock, Data) == 0x8, "Unity_Collections_LowLevel_Unsafe_UnsafeStreamBlock.Data");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Version;
-
-struct alignas(8) System_OperatingSystem : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Version* _version;  // 0x10
-    int32_t _platform;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* _servicePack;  // 0x20
-    ::pha::il2cpp::Il2CppString* _versionString;  // 0x28
+#pragma pack(push, 1)
+struct System_OperatingSystem : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _version;  // 0x10
+    Il2CppObject* _platform;  // 0x18
+    Il2CppString* _servicePack;  // 0x20
+    Il2CppString* _versionString;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.OperatingSystem");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Platform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Platform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_VersionString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VersionString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_OperatingSystem) == 0x30, "sizeof(System_OperatingSystem)");
+static_assert(offsetof(System_OperatingSystem, _version) == 0x10, "System_OperatingSystem._version");
+static_assert(offsetof(System_OperatingSystem, _platform) == 0x18, "System_OperatingSystem._platform");
+static_assert(offsetof(System_OperatingSystem, _servicePack) == 0x20, "System_OperatingSystem._servicePack");
+static_assert(offsetof(System_OperatingSystem, _versionString) == 0x28, "System_OperatingSystem._versionString");
 
 }  // namespace pha::game

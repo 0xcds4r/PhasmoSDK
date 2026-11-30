@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_SortingLayer : ::pha::il2cpp::Il2CppObject {
-    int32_t m_Id;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_SortingLayer {
+    int32_t m_Id;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SortingLayer");
+        return klass;
+    }
+    static int32_t GetLayerValueFromID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLayerValueFromID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t NameToID(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NameToID", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppString* IDToName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IDToName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static bool IsValid(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t NameToID_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NameToID_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void IDToName_Injected(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IDToName_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SortingLayer) == 0x18, "sizeof(UnityEngine_SortingLayer)");
+static_assert(offsetof(UnityEngine_SortingLayer, m_Id) == 0x0, "UnityEngine_SortingLayer.m_Id");
 
 }  // namespace pha::game

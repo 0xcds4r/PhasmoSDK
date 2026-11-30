@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ColorUsageAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    bool showAlpha;  // 0x10
-    bool hdr;  // 0x11
-    uint8_t _pad_0x12[0x2];
-    float minBrightness;  // 0x14
-    float maxBrightness;  // 0x18
-    float minExposureValue;  // 0x1c
-    float maxExposureValue;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_ColorUsageAttribute : ::pha::game::UnityEngine_PropertyAttribute {
+    bool showAlpha;  // 0x18
+    bool hdr;  // 0x19
+    uint8_t _pad_0x1a[0x2];
+    float minBrightness;  // 0x1c
+    float maxBrightness;  // 0x20
+    float minExposureValue;  // 0x24
+    float maxExposureValue;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ColorUsageAttribute");
+        return klass;
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ColorUsageAttribute) == 0x28, "sizeof(UnityEngine_ColorUsageAttribute)");
+static_assert(offsetof(UnityEngine_ColorUsageAttribute, showAlpha) == 0x18, "UnityEngine_ColorUsageAttribute.showAlpha");
+static_assert(offsetof(UnityEngine_ColorUsageAttribute, hdr) == 0x19, "UnityEngine_ColorUsageAttribute.hdr");
+static_assert(offsetof(UnityEngine_ColorUsageAttribute, minBrightness) == 0x1c, "UnityEngine_ColorUsageAttribute.minBrightness");
+static_assert(offsetof(UnityEngine_ColorUsageAttribute, maxBrightness) == 0x20, "UnityEngine_ColorUsageAttribute.maxBrightness");
+static_assert(offsetof(UnityEngine_ColorUsageAttribute, minExposureValue) == 0x24, "UnityEngine_ColorUsageAttribute.minExposureValue");
+static_assert(offsetof(UnityEngine_ColorUsageAttribute, maxExposureValue) == 0x28, "UnityEngine_ColorUsageAttribute.maxExposureValue");
 
 }  // namespace pha::game

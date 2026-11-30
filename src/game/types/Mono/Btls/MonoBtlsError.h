@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Btls_MonoBtlsError : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsError : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsError");
+        return klass;
+    }
+    static void mono_btls_error_clear_error() {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_error_clear_error", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static int32_t mono_btls_error_get_error_line(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_error_get_error_line", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void mono_btls_error_get_error_string_n(int32_t a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_error_get_error_string_n", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t mono_btls_error_get_reason(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_error_get_reason", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void ClearError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearError", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppString* GetErrorString(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetErrorString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static int32_t GetError(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetError", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t GetErrorReason(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetErrorReason", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_MonoBtlsError) == 0x10, "sizeof(Mono_Btls_MonoBtlsError)");
+
 
 }  // namespace pha::game

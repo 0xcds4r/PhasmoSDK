@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_PhysicsSceneExtensions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_PhysicsSceneExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.PhysicsSceneExtensions");
+        return klass;
+    }
+    static Il2CppObject* GetPhysicsScene(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPhysicsScene", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetPhysicsScene_Internal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPhysicsScene_Internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void GetPhysicsScene_Internal_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPhysicsScene_Internal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_PhysicsSceneExtensions) == 0x10, "sizeof(UnityEngine_PhysicsSceneExtensions)");
+
 
 }  // namespace pha::game

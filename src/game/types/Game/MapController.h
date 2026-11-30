@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,59 +30,64 @@ using il2cpp::Il2CppString;
 
 struct GameController;
 struct MapController_Floor;
+struct MotionSensor;
 struct MotionSensorData;
+struct Noise;
 struct Player;
 struct SoundSensor;
-struct System_Collections_Generic_List_Player_;
-struct System_Collections_Generic_List_RectTransform_;
+struct SoundSensorPingManager;
 
+#pragma pack(push, 1)
 struct MapController : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_RectTransform_* playerIcons;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Player_* players;  // 0x28
-    Il2CppArray<::pha::game::MapController_Floor*>* allFloors;  // 0x30
-    int32_t index;  // 0x38
-    float iconScale;  // 0x3c
-    float playerIconScale;  // 0x40
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::MotionSensorData* motionSensorData;  // 0x48
-    ::pha::game::GameController* gameController;  // 0x50
-    int32_t defaultFloor;  // 0x58
-    ::pha::unity::Vector3 playerIconOffset;  // 0x5c
-    ::pha::unity::Camera* mapCamera;  // 0x68
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    Il2CppObject* playerIcons;  // 0x30
+    bool field_38;  // 0x38
+    uint8_t _pad_0x39[0x7];
+    Il2CppObject* players;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    ::pha::game::MapController_Floor* allFloors;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* mapUITransform;  // 0x78
+    Il2CppObject* mapUIOffset;  // 0x80
+    bool useAutoScaling;  // 0x88
+    bool useUniformScaling;  // 0x89
+    uint8_t _pad_0x8a[0x2];
+    int32_t index;  // 0x8c
+    float iconScale;  // 0x90
+    float playerIconScale;  // 0x94
+    ::pha::game::MotionSensorData* motionSensorData;  // 0x98
+    ::pha::game::GameController* gameController;  // 0xa0
+    ::pha::game::SoundSensorPingManager* soundSensorPingManager;  // 0xa8
+    ::pha::game::LevelRoom_Type defaultFloor;  // 0xb0
+    Il2CppObject* playerIconOffset;  // 0xb4
+    uint8_t _pad_0xbc[0x4];
+    Il2CppObject* field_c0;  // 0xc0
+    Il2CppObject* field_c8;  // 0xc8
+    ::pha::game::LevelRoom_Type field_d0;  // 0xd0
+    bool field_d4;  // 0xd4
+    uint8_t _pad_0xd5[0x3];
+    Il2CppObject* field_d8;  // 0xd8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MapController");
         return klass;
     }
-    static ::pha::game::MapController* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::MapController*>("instance");
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    void AssignSoundSensor(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, ::pha::game::SoundSensor* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignSoundSensor", 4);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0, a1, a2, a3);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    bool CanChangeFloor(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanChangeFloor", 1);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
+        return method.Invoke<bool>(this, a0);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
@@ -90,55 +96,6 @@ struct MapController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ChangeFloor(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeFloor", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AllPlayersAreConnected() {
-        static const il2cpp::Method method = StaticClass().GetMethod("AllPlayersAreConnected", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AssignPlayer(::pha::game::Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AssignPlayer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RemovePlayer(::pha::game::Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemovePlayer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AssignSensor(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AssignSensor", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void AssignSensor(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, ::pha::game::SoundSensor* a3) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AssignSensor", 4);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2, a3);
-    }
-    void AssignIcon(Il2CppObject* a0, ::pha::game::LevelRoom_Type a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AssignIcon", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
     void ChangeFloorMonitor(::pha::game::MapController_Floor* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ChangeFloorMonitor", 1);
         if (!method) {
@@ -146,8 +103,22 @@ struct MapController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void ChangePlayerFloor(::pha::game::Player* a0, ::pha::game::LevelRoom_Type a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangePlayerFloor", 2);
+    void SoundSensorPlay(::pha::game::SoundSensor* a0, ::pha::game::Noise* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SoundSensorPlay", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AssignIconWhenReady(Il2CppObject* a0, ::pha::game::LevelRoom_Type a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignIconWhenReady", 2);
         if (!method) {
             return;
         }
@@ -160,19 +131,127 @@ struct MapController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0, a1);
     }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AssignMotionSensor(::pha::game::MotionSensor* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignMotionSensor", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    ::pha::game::MapController_Floor* GetSoundSensorFloor(::pha::game::SoundSensor* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSoundSensorFloor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MapController_Floor*>(this, a0);
+    }
+    void MoveNoiseToSensor(::pha::game::SoundSensor* a0, ::pha::game::SoundSensor* a1, ::pha::game::Noise* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNoiseToSensor", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void RemovePlayer(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePlayer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* WorldMapPosToUILocalMapPos(Il2CppObject* a0, ::pha::game::LevelRoom_Type a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WorldMapPosToUILocalMapPos", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void UpdateSoundSensorShape(::pha::game::SoundSensor* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSoundSensorShape", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SoundSensorStop(::pha::game::SoundSensor* a0, ::pha::game::Noise* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SoundSensorStop", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ChangePlayerFloor(::pha::game::Player* a0, ::pha::game::LevelRoom_Type a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangePlayerFloor", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ChangeFloor(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeFloor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(MapController, playerIcons) == 0x20, "MapController.playerIcons");
-static_assert(offsetof(MapController, players) == 0x28, "MapController.players");
-static_assert(offsetof(MapController, allFloors) == 0x30, "MapController.allFloors");
-static_assert(offsetof(MapController, index) == 0x38, "MapController.index");
-static_assert(offsetof(MapController, iconScale) == 0x3c, "MapController.iconScale");
-static_assert(offsetof(MapController, playerIconScale) == 0x40, "MapController.playerIconScale");
-static_assert(offsetof(MapController, motionSensorData) == 0x48, "MapController.motionSensorData");
-static_assert(offsetof(MapController, gameController) == 0x50, "MapController.gameController");
-static_assert(offsetof(MapController, defaultFloor) == 0x58, "MapController.defaultFloor");
-static_assert(offsetof(MapController, playerIconOffset) == 0x5c, "MapController.playerIconOffset");
-static_assert(offsetof(MapController, mapCamera) == 0x68, "MapController.mapCamera");
-static_assert(sizeof(MapController) == 0x70, "sizeof(MapController)");
+static_assert(offsetof(MapController, field_20) == 0x20, "MapController.field_20");
+static_assert(offsetof(MapController, field_28) == 0x28, "MapController.field_28");
+static_assert(offsetof(MapController, playerIcons) == 0x30, "MapController.playerIcons");
+static_assert(offsetof(MapController, field_38) == 0x38, "MapController.field_38");
+static_assert(offsetof(MapController, players) == 0x40, "MapController.players");
+static_assert(offsetof(MapController, field_48) == 0x48, "MapController.field_48");
+static_assert(offsetof(MapController, allFloors) == 0x50, "MapController.allFloors");
+static_assert(offsetof(MapController, field_58) == 0x58, "MapController.field_58");
+static_assert(offsetof(MapController, field_60) == 0x60, "MapController.field_60");
+static_assert(offsetof(MapController, field_68) == 0x68, "MapController.field_68");
+static_assert(offsetof(MapController, field_70) == 0x70, "MapController.field_70");
+static_assert(offsetof(MapController, mapUITransform) == 0x78, "MapController.mapUITransform");
+static_assert(offsetof(MapController, mapUIOffset) == 0x80, "MapController.mapUIOffset");
+static_assert(offsetof(MapController, useAutoScaling) == 0x88, "MapController.useAutoScaling");
+static_assert(offsetof(MapController, useUniformScaling) == 0x89, "MapController.useUniformScaling");
+static_assert(offsetof(MapController, index) == 0x8c, "MapController.index");
+static_assert(offsetof(MapController, iconScale) == 0x90, "MapController.iconScale");
+static_assert(offsetof(MapController, playerIconScale) == 0x94, "MapController.playerIconScale");
+static_assert(offsetof(MapController, motionSensorData) == 0x98, "MapController.motionSensorData");
+static_assert(offsetof(MapController, gameController) == 0xa0, "MapController.gameController");
+static_assert(offsetof(MapController, soundSensorPingManager) == 0xa8, "MapController.soundSensorPingManager");
+static_assert(offsetof(MapController, defaultFloor) == 0xb0, "MapController.defaultFloor");
+static_assert(offsetof(MapController, playerIconOffset) == 0xb4, "MapController.playerIconOffset");
+static_assert(offsetof(MapController, field_c0) == 0xc0, "MapController.field_c0");
+static_assert(offsetof(MapController, field_c8) == 0xc8, "MapController.field_c8");
+static_assert(offsetof(MapController, field_d0) == 0xd0, "MapController.field_d0");
+static_assert(offsetof(MapController, field_d4) == 0xd4, "MapController.field_d4");
+static_assert(offsetof(MapController, field_d8) == 0xd8, "MapController.field_d8");
 
 }  // namespace pha::game

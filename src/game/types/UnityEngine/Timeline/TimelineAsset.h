@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,302 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ScriptableObject_;
-struct System_Collections_Generic_List_TrackAsset_;
-struct UnityEngine_Timeline_MarkerTrack;
-struct UnityEngine_Timeline_TimelineAsset_EditorSettings;
-struct UnityEngine_Timeline_TrackAsset;
+struct TimelineAsset_EditorSettings;
 
-struct alignas(8) UnityEngine_Timeline_TimelineAsset : ::pha::game::UnityEngine_Playables_PlayableAsset {
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_TimelineAsset : ::pha::game::UnityEngine_Playables_PlayableAsset {
     int32_t m_Version;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Collections_Generic_List_ScriptableObject_* m_Tracks;  // 0x20
+    Il2CppObject* m_Tracks;  // 0x20
     double m_FixedDuration;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_Timeline_TrackAsset*>* m_CacheOutputTracks;  // 0x30
-    ::pha::game::System_Collections_Generic_List_TrackAsset_* m_CacheRootTracks;  // 0x38
-    Il2CppArray<::pha::game::UnityEngine_Timeline_TrackAsset*>* m_CacheFlattenedTracks;  // 0x40
-    ::pha::game::UnityEngine_Timeline_TimelineAsset_EditorSettings* m_EditorSettings;  // 0x48
-    int32_t m_DurationMode;  // 0x50
+    Il2CppObject* m_CacheOutputTracks;  // 0x30
+    Il2CppObject* m_CacheRootTracks;  // 0x38
+    Il2CppObject* m_CacheFlattenedTracks;  // 0x40
+    ::pha::game::TimelineAsset_EditorSettings* m_EditorSettings;  // 0x48
+    ::pha::game::TimelineAsset_DurationMode m_DurationMode;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::UnityEngine_Timeline_MarkerTrack* m_MarkerTrack;  // 0x58
+    Il2CppObject* m_MarkerTrack;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.TimelineAsset");
+        return klass;
+    }
+    void UpgradeToLatestVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpgradeToLatestVersion", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::TimelineAsset_EditorSettings* get_editorSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_editorSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimelineAsset_EditorSettings*>(this);
+    }
+    double get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    double get_fixedDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_fixedDuration(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fixedDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TimelineAsset_DurationMode get_durationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_durationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimelineAsset_DurationMode>(this);
+    }
+    void set_durationMode(::pha::game::TimelineAsset_DurationMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_durationMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_outputs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outputs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_clipCaps() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clipCaps", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_outputTrackCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outputTrackCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_rootTrackCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rootTrackCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetRootTrack(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRootTrack", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetRootTracks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRootTracks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetOutputTrack(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOutputTrack", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetOutputTracks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOutputTracks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static double GetValidFrameRate(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValidFrameRate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>(a0);
+    }
+    void UpdateRootTrackCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRootTrackCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateOutputTrackCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateOutputTrackCache", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_flattenedTracks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flattenedTracks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_markerTrack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_markerTrack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_trackObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackObjects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddTrackInternal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTrackInternal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveTrack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveTrack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreatePlayable(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePlayable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void __internalAwake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("__internalAwake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GatherProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GatherProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CreateMarkerTrack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMarkerTrack", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveMarkerTrack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveMarkerTrack", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Invalidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invalidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateFixedDurationWithItemsDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFixedDurationWithItemsDuration", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CalculateItemsDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateItemsDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void AddSubTracksRecursive(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSubTracksRecursive", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppObject* CreateTrack(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTrack", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool DeleteClip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteClip", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool DeleteTrack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteTrack", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void MoveLastTrackBefore(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveLastTrackBefore", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* AllocateTrack(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateTrack", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_TimelineAsset) == 0x60, "sizeof(UnityEngine_Timeline_TimelineAsset)");
+static_assert(offsetof(UnityEngine_Timeline_TimelineAsset, m_Version) == 0x18, "UnityEngine_Timeline_TimelineAsset.m_Version");
+static_assert(offsetof(UnityEngine_Timeline_TimelineAsset, m_Tracks) == 0x20, "UnityEngine_Timeline_TimelineAsset.m_Tracks");
+static_assert(offsetof(UnityEngine_Timeline_TimelineAsset, m_FixedDuration) == 0x28, "UnityEngine_Timeline_TimelineAsset.m_FixedDuration");
+static_assert(offsetof(UnityEngine_Timeline_TimelineAsset, m_CacheOutputTracks) == 0x30, "UnityEngine_Timeline_TimelineAsset.m_CacheOutputTracks");
+static_assert(offsetof(UnityEngine_Timeline_TimelineAsset, m_CacheRootTracks) == 0x38, "UnityEngine_Timeline_TimelineAsset.m_CacheRootTracks");
+static_assert(offsetof(UnityEngine_Timeline_TimelineAsset, m_CacheFlattenedTracks) == 0x40, "UnityEngine_Timeline_TimelineAsset.m_CacheFlattenedTracks");
+static_assert(offsetof(UnityEngine_Timeline_TimelineAsset, m_EditorSettings) == 0x48, "UnityEngine_Timeline_TimelineAsset.m_EditorSettings");
+static_assert(offsetof(UnityEngine_Timeline_TimelineAsset, m_DurationMode) == 0x50, "UnityEngine_Timeline_TimelineAsset.m_DurationMode");
+static_assert(offsetof(UnityEngine_Timeline_TimelineAsset, m_MarkerTrack) == 0x58, "UnityEngine_Timeline_TimelineAsset.m_MarkerTrack");
 
 }  // namespace pha::game

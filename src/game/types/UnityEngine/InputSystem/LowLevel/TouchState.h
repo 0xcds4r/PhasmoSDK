@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,185 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_LowLevel_TouchState {
     int32_t touchId;  // 0x0
-    ::pha::unity::Vector2 position;  // 0x4
-    ::pha::unity::Vector2 delta;  // 0xc
+    Il2CppObject* position;  // 0x4
+    Il2CppObject* delta;  // 0xc
     float pressure;  // 0x14
-    ::pha::unity::Vector2 radius;  // 0x18
+    Il2CppObject* radius;  // 0x18
     uint8_t phaseId;  // 0x20
     uint8_t tapCount;  // 0x21
     uint8_t displayIndex;  // 0x22
     uint8_t flags;  // 0x23
     uint32_t updateStepCount;  // 0x24
     double startTime;  // 0x28
-    ::pha::unity::Vector2 startPosition;  // 0x30
+    Il2CppObject* startPosition;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.TouchState");
+        return klass;
+    }
+    static Il2CppObject* get_Format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_phase() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_phase", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_phase(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_phase", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isNoneEndedOrCanceled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isNoneEndedOrCanceled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isInProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isPrimaryTouch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPrimaryTouch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isPrimaryTouch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isPrimaryTouch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isOrphanedPrimaryTouch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isOrphanedPrimaryTouch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isOrphanedPrimaryTouch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isOrphanedPrimaryTouch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isIndirectTouch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isIndirectTouch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isIndirectTouch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isIndirectTouch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isTap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isTap(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isTapPress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTapPress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isTapPress(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTapPress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isTapRelease() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isTapRelease", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isTapRelease(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isTapRelease", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_beganInSameFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_beganInSameFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_beganInSameFrame(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_beganInSameFrame", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_TouchState) == 0x38, "sizeof(UnityEngine_InputSystem_LowLevel_TouchState)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_TouchState, touchId) == 0x0, "UnityEngine_InputSystem_LowLevel_TouchState.touchId");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_TouchState, position) == 0x4, "UnityEngine_InputSystem_LowLevel_TouchState.position");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_TouchState, delta) == 0xc, "UnityEngine_InputSystem_LowLevel_TouchState.delta");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_TouchState, pressure) == 0x14, "UnityEngine_InputSystem_LowLevel_TouchState.pressure");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_TouchState, radius) == 0x18, "UnityEngine_InputSystem_LowLevel_TouchState.radius");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_TouchState, phaseId) == 0x20, "UnityEngine_InputSystem_LowLevel_TouchState.phaseId");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_TouchState, tapCount) == 0x21, "UnityEngine_InputSystem_LowLevel_TouchState.tapCount");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_TouchState, displayIndex) == 0x22, "UnityEngine_InputSystem_LowLevel_TouchState.displayIndex");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_TouchState, flags) == 0x23, "UnityEngine_InputSystem_LowLevel_TouchState.flags");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_TouchState, updateStepCount) == 0x24, "UnityEngine_InputSystem_LowLevel_TouchState.updateStepCount");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_TouchState, startTime) == 0x28, "UnityEngine_InputSystem_LowLevel_TouchState.startTime");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_TouchState, startPosition) == 0x30, "UnityEngine_InputSystem_LowLevel_TouchState.startPosition");
 
 }  // namespace pha::game

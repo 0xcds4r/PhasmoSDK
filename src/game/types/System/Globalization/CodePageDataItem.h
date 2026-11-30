@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_CodePageDataItem : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Globalization_CodePageDataItem : ::pha::il2cpp::Il2CppObject {
     int32_t m_dataIndex;  // 0x10
     int32_t m_uiFamilyCodePage;  // 0x14
-    ::pha::il2cpp::Il2CppString* m_webName;  // 0x18
-    ::pha::il2cpp::Il2CppString* m_headerName;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_bodyName;  // 0x28
-    uint32_t m_flags;  // 0x30
-    uint8_t _tail_0x34[0x4];
+    Il2CppString* m_webName;  // 0x18
+    Il2CppString* m_headerName;  // 0x20
+    uint32_t m_flags;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.CodePageDataItem");
+        return klass;
+    }
+    static Il2CppString* CreateString(Il2CppString* a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    Il2CppString* get_WebName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WebName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_HeaderName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HeaderName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_CodePageDataItem) == 0x38, "sizeof(System_Globalization_CodePageDataItem)");
+static_assert(offsetof(System_Globalization_CodePageDataItem, m_dataIndex) == 0x10, "System_Globalization_CodePageDataItem.m_dataIndex");
+static_assert(offsetof(System_Globalization_CodePageDataItem, m_uiFamilyCodePage) == 0x14, "System_Globalization_CodePageDataItem.m_uiFamilyCodePage");
+static_assert(offsetof(System_Globalization_CodePageDataItem, m_webName) == 0x18, "System_Globalization_CodePageDataItem.m_webName");
+static_assert(offsetof(System_Globalization_CodePageDataItem, m_headerName) == 0x20, "System_Globalization_CodePageDataItem.m_headerName");
+static_assert(offsetof(System_Globalization_CodePageDataItem, m_flags) == 0x28, "System_Globalization_CodePageDataItem.m_flags");
 
 }  // namespace pha::game

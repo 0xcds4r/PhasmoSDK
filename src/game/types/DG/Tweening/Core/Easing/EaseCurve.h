@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-
-struct alignas(8) DG_Tweening_Core_Easing_EaseCurve : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_AnimationCurve* _animCurve;  // 0x10
+#pragma pack(push, 1)
+struct DG_Tweening_Core_Easing_EaseCurve : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _animCurve;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Core.Easing.EaseCurve");
+        return klass;
+    }
+    float Evaluate(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Evaluate", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Core_Easing_EaseCurve) == 0x18, "sizeof(DG_Tweening_Core_Easing_EaseCurve)");
+static_assert(offsetof(DG_Tweening_Core_Easing_EaseCurve, _animCurve) == 0x10, "DG_Tweening_Core_Easing_EaseCurve._animCurve");
 
 }  // namespace pha::game

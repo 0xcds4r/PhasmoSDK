@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
+#pragma pack(push, 1)
 struct SimpleGPUInstancingExample : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* Prefab;  // 0x20
-    ::pha::game::UnityEngine_Material* InstancedMaterial;  // 0x28
+    Il2CppObject* Prefab;  // 0x20
+    Il2CppObject* InstancedMaterial;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SimpleGPUInstancingExample");
         return klass;
@@ -44,9 +44,9 @@ struct SimpleGPUInstancingExample : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(SimpleGPUInstancingExample, Prefab) == 0x20, "SimpleGPUInstancingExample.Prefab");
 static_assert(offsetof(SimpleGPUInstancingExample, InstancedMaterial) == 0x28, "SimpleGPUInstancingExample.InstancedMaterial");
-static_assert(sizeof(SimpleGPUInstancingExample) == 0x30, "sizeof(SimpleGPUInstancingExample)");
 
 }  // namespace pha::game

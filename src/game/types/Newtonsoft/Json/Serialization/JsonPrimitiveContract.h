@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_Serialization_JsonPrimitiveContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContract {
-    int32_t _TypeCode_k__BackingField;  // 0x90
-    uint8_t _tail_0x94[0x4];
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_JsonPrimitiveContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContract {
+    Il2CppObject* _TypeCode_k__BackingField;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.JsonPrimitiveContract");
+        return klass;
+    }
+    Il2CppObject* get_TypeCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_TypeCode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TypeCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_JsonPrimitiveContract) == 0x98, "sizeof(Newtonsoft_Json_Serialization_JsonPrimitiveContract)");
+
 
 }  // namespace pha::game

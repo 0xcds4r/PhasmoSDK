@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_StyleSelectorPart;
-
-struct alignas(8) UnityEngine_UIElements_StyleSelector : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_UIElements_StyleSelectorPart*>* m_Parts;  // 0x10
-    int32_t m_PreviousRelationship;  // 0x18
-    int32_t pseudoStateMask;  // 0x1c
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSelector : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Parts;  // 0x10
+    Il2CppObject* m_PreviousRelationship;  // 0x18
+    int32_t pseudoStateMask() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
     int32_t negatedPseudoStateMask;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSelector");
+        return klass;
+    }
+    Il2CppObject* get_parts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_parts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_parts(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_parts", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_previousRelationship() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousRelationship", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_previousRelationship(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_previousRelationship", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSelector) == 0x28, "sizeof(UnityEngine_UIElements_StyleSelector)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSelector, m_Parts) == 0x10, "UnityEngine_UIElements_StyleSelector.m_Parts");
+static_assert(offsetof(UnityEngine_UIElements_StyleSelector, m_PreviousRelationship) == 0x18, "UnityEngine_UIElements_StyleSelector.m_PreviousRelationship");
+static_assert(offsetof(UnityEngine_UIElements_StyleSelector, negatedPseudoStateMask) == 0x20, "UnityEngine_UIElements_StyleSelector.negatedPseudoStateMask");
 
 }  // namespace pha::game

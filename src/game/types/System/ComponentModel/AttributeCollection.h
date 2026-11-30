@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/AttributeCollection/AttributeEntry.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,16 +30,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Attribute;
-struct System_ComponentModel_AttributeCollection_AttributeEntry;
-
-struct alignas(8) System_ComponentModel_AttributeCollection : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Attribute*>* _attributes;  // 0x10
-    Il2CppArray<::pha::game::System_ComponentModel_AttributeCollection_AttributeEntry*>* _foundAttributeTypes;  // 0x18
-    int32_t _index;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct System_ComponentModel_AttributeCollection : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _attributes;  // 0x10
+    ::pha::game::AttributeCollection_AttributeEntry _foundAttributeTypes;  // 0x18
+    int32_t _index() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.AttributeCollection");
+        return klass;
+    }
+    static Il2CppObject* FromExisting(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromExisting", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* get_Attributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Attributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetDefaultAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_AttributeCollection) == 0x28, "sizeof(System_ComponentModel_AttributeCollection)");
+static_assert(offsetof(System_ComponentModel_AttributeCollection, _attributes) == 0x10, "System_ComponentModel_AttributeCollection._attributes");
+static_assert(offsetof(System_ComponentModel_AttributeCollection, _foundAttributeTypes) == 0x18, "System_ComponentModel_AttributeCollection._foundAttributeTypes");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_UserAchievementStored_t : ::pha::il2cpp::Il2CppObject {
-    uint64_t m_nGameID;  // 0x10
-    bool m_bGroupAchievement;  // 0x18
-    uint8_t _pad_0x19[0x7];
-    Il2CppArray<uint8_t>* m_rgchAchievementName_;  // 0x20
-    uint32_t m_nCurProgress;  // 0x28
-    uint32_t m_nMaxProgress;  // 0x2c
+#pragma pack(push, 1)
+struct Steamworks_UserAchievementStored_t {
+    uint64_t m_nGameID;  // 0x0
+    bool m_bGroupAchievement;  // 0x8
+    uint8_t _pad_0x9[0x7];
+    uint8_t m_rgchAchievementName_;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    uint32_t m_nCurProgress;  // 0x18
+    uint32_t m_nMaxProgress;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.UserAchievementStored_t");
+        return klass;
+    }
+    Il2CppString* get_m_rgchAchievementName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_m_rgchAchievementName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_UserAchievementStored_t) == 0x30, "sizeof(Steamworks_UserAchievementStored_t)");
+static_assert(offsetof(Steamworks_UserAchievementStored_t, m_nGameID) == 0x0, "Steamworks_UserAchievementStored_t.m_nGameID");
+static_assert(offsetof(Steamworks_UserAchievementStored_t, m_bGroupAchievement) == 0x8, "Steamworks_UserAchievementStored_t.m_bGroupAchievement");
+static_assert(offsetof(Steamworks_UserAchievementStored_t, m_rgchAchievementName_) == 0x10, "Steamworks_UserAchievementStored_t.m_rgchAchievementName_");
+static_assert(offsetof(Steamworks_UserAchievementStored_t, m_nCurProgress) == 0x18, "Steamworks_UserAchievementStored_t.m_nCurProgress");
+static_assert(offsetof(Steamworks_UserAchievementStored_t, m_nMaxProgress) == 0x1c, "Steamworks_UserAchievementStored_t.m_nMaxProgress");
 
 }  // namespace pha::game

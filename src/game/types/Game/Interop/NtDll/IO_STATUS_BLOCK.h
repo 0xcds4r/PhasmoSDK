@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_NtDll_IO_STATUS_BLOCK : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Interop_NtDll_IO_STATUS_BLOCK_IO_STATUS Status;  // 0x10
-    intptr_t Information;  // 0x20
+#pragma pack(push, 1)
+struct Interop_NtDll_IO_STATUS_BLOCK {
+    ::pha::game::Interop_NtDll_IO_STATUS_BLOCK_IO_STATUS Status;  // 0x0
+    Il2CppObject* Information;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.NtDll.IO_STATUS_BLOCK");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Interop_NtDll_IO_STATUS_BLOCK) == 0x28, "sizeof(Interop_NtDll_IO_STATUS_BLOCK)");
+static_assert(offsetof(Interop_NtDll_IO_STATUS_BLOCK, Status) == 0x0, "Interop_NtDll_IO_STATUS_BLOCK.Status");
+static_assert(offsetof(Interop_NtDll_IO_STATUS_BLOCK, Information) == 0x8, "Interop_NtDll_IO_STATUS_BLOCK.Information");
 
 }  // namespace pha::game

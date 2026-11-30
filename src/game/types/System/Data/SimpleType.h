@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,183 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_XmlQualifiedName;
-
-struct alignas(8) System_Data_SimpleType : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _baseType;  // 0x10
-    ::pha::game::System_Data_SimpleType* _baseSimpleType;  // 0x18
-    ::pha::game::System_Xml_XmlQualifiedName* _xmlBaseType;  // 0x20
-    ::pha::il2cpp::Il2CppString* _name;  // 0x28
+#pragma pack(push, 1)
+struct System_Data_SimpleType : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _baseType;  // 0x10
+    Il2CppObject* _baseSimpleType;  // 0x18
+    Il2CppObject* _xmlBaseType;  // 0x20
+    Il2CppString* _name;  // 0x28
     int32_t _length;  // 0x30
     int32_t _minLength;  // 0x34
     int32_t _maxLength;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::il2cpp::Il2CppString* _pattern;  // 0x40
-    ::pha::il2cpp::Il2CppString* _ns;  // 0x48
-    ::pha::il2cpp::Il2CppString* _maxExclusive;  // 0x50
-    ::pha::il2cpp::Il2CppString* _maxInclusive;  // 0x58
-    ::pha::il2cpp::Il2CppString* _minExclusive;  // 0x60
-    ::pha::il2cpp::Il2CppString* _minInclusive;  // 0x68
-    ::pha::il2cpp::Il2CppString* _enumeration;  // 0x70
+    Il2CppString* _pattern;  // 0x40
+    Il2CppString* _ns;  // 0x48
+    Il2CppString* _maxExclusive;  // 0x50
+    Il2CppString* _maxInclusive;  // 0x58
+    Il2CppString* _minExclusive;  // 0x60
+    Il2CppString* _minInclusive;  // 0x68
+    Il2CppString* _enumeration;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.SimpleType");
+        return klass;
+    }
+    void LoadTypeValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadTypeValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsPlainString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPlainString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_BaseType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_XmlBaseType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlBaseType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Namespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_MaxLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_MaxLength(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxLength", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_BaseSimpleType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BaseSimpleType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_SimpleTypeQualifiedName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SimpleTypeQualifiedName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* QualifiedName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QualifiedName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* ToNode(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToNode", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static Il2CppObject* CreateEnumeratedType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEnumeratedType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateByteArrayType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateByteArrayType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateLimitedStringType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateLimitedStringType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateSimpleType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSimpleType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppString* HasConflictingDefinition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasConflictingDefinition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    bool CanHaveMaxLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanHaveMaxLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ConvertToAnnonymousSimpleType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToAnnonymousSimpleType", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_SimpleType) == 0x78, "sizeof(System_Data_SimpleType)");
+static_assert(offsetof(System_Data_SimpleType, _baseType) == 0x10, "System_Data_SimpleType._baseType");
+static_assert(offsetof(System_Data_SimpleType, _baseSimpleType) == 0x18, "System_Data_SimpleType._baseSimpleType");
+static_assert(offsetof(System_Data_SimpleType, _xmlBaseType) == 0x20, "System_Data_SimpleType._xmlBaseType");
+static_assert(offsetof(System_Data_SimpleType, _name) == 0x28, "System_Data_SimpleType._name");
+static_assert(offsetof(System_Data_SimpleType, _length) == 0x30, "System_Data_SimpleType._length");
+static_assert(offsetof(System_Data_SimpleType, _minLength) == 0x34, "System_Data_SimpleType._minLength");
+static_assert(offsetof(System_Data_SimpleType, _maxLength) == 0x38, "System_Data_SimpleType._maxLength");
+static_assert(offsetof(System_Data_SimpleType, _pattern) == 0x40, "System_Data_SimpleType._pattern");
+static_assert(offsetof(System_Data_SimpleType, _ns) == 0x48, "System_Data_SimpleType._ns");
+static_assert(offsetof(System_Data_SimpleType, _maxExclusive) == 0x50, "System_Data_SimpleType._maxExclusive");
+static_assert(offsetof(System_Data_SimpleType, _maxInclusive) == 0x58, "System_Data_SimpleType._maxInclusive");
+static_assert(offsetof(System_Data_SimpleType, _minExclusive) == 0x60, "System_Data_SimpleType._minExclusive");
+static_assert(offsetof(System_Data_SimpleType, _minInclusive) == 0x68, "System_Data_SimpleType._minInclusive");
+static_assert(offsetof(System_Data_SimpleType, _enumeration) == 0x70, "System_Data_SimpleType._enumeration");
 
 }  // namespace pha::game

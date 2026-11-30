@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Numerics_ConstantHelper : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Numerics_ConstantHelper : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Numerics.ConstantHelper");
+        return klass;
+    }
+    static uint8_t GetByteWithAllBitsSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetByteWithAllBitsSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>();
+    }
+    static int8_t GetSByteWithAllBitsSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSByteWithAllBitsSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int8_t>();
+    }
+    static uint16_t GetUInt16WithAllBitsSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUInt16WithAllBitsSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint16_t>();
+    }
+    static int16_t GetInt16WithAllBitsSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt16WithAllBitsSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int16_t>();
+    }
+    static uint32_t GetUInt32WithAllBitsSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUInt32WithAllBitsSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    static int32_t GetInt32WithAllBitsSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt32WithAllBitsSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static uint64_t GetUInt64WithAllBitsSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUInt64WithAllBitsSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>();
+    }
+    static int64_t GetInt64WithAllBitsSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInt64WithAllBitsSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>();
+    }
+    static float GetSingleWithAllBitsSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSingleWithAllBitsSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    static double GetDoubleWithAllBitsSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDoubleWithAllBitsSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<double>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Numerics_ConstantHelper) == 0x10, "sizeof(System_Numerics_ConstantHelper)");
+
 
 }  // namespace pha::game

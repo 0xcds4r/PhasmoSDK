@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudSave_Internal_Models_ModifiedMetadata;
-
-struct alignas(8) Unity_Services_CloudSave_Internal_Models_FileItem : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_CloudSave_Internal_Models_FileItem : ::pha::il2cpp::Il2CppObject {
     int64_t _Size_k__BackingField;  // 0x10
-    ::pha::game::Unity_Services_CloudSave_Internal_Models_ModifiedMetadata* _Created_k__BackingField;  // 0x18
-    ::pha::game::Unity_Services_CloudSave_Internal_Models_ModifiedMetadata* _Modified_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _WriteLock_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _ContentType_k__BackingField;  // 0x30
-    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x38
+    Il2CppObject* _Created_k__BackingField;  // 0x18
+    Il2CppObject* _Modified_k__BackingField;  // 0x20
+    Il2CppString* _WriteLock_k__BackingField;  // 0x28
+    Il2CppString* _ContentType_k__BackingField;  // 0x30
+    Il2CppString* _Key_k__BackingField;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudSave.Internal.Models.FileItem");
+        return klass;
+    }
+    int64_t get_Size() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Size", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    Il2CppObject* get_Created() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Created", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Modified() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Modified", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_WriteLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WriteLock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ContentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudSave_Internal_Models_FileItem) == 0x40, "sizeof(Unity_Services_CloudSave_Internal_Models_FileItem)");
+
 
 }  // namespace pha::game

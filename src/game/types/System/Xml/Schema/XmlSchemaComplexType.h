@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,29 +30,303 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaAnyAttribute;
-struct System_Xml_Schema_XmlSchemaContentModel;
-struct System_Xml_Schema_XmlSchemaObjectCollection;
-struct System_Xml_Schema_XmlSchemaObjectTable;
-struct System_Xml_Schema_XmlSchemaParticle;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaComplexType : ::pha::game::System_Xml_Schema_XmlSchemaType {
-    int32_t block;  // 0x98
-    uint8_t _pad_0x9c[0x4];
-    ::pha::game::System_Xml_Schema_XmlSchemaContentModel* contentModel;  // 0xa0
-    ::pha::game::System_Xml_Schema_XmlSchemaParticle* particle;  // 0xa8
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectCollection* attributes;  // 0xb0
-    ::pha::game::System_Xml_Schema_XmlSchemaAnyAttribute* anyAttribute;  // 0xb8
-    ::pha::game::System_Xml_Schema_XmlSchemaParticle* contentTypeParticle;  // 0xc0
-    int32_t blockResolved;  // 0xc8
-    uint8_t _pad_0xcc[0x4];
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* localElements;  // 0xd0
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* attributeUses;  // 0xd8
-    ::pha::game::System_Xml_Schema_XmlSchemaAnyAttribute* attributeWildcard;  // 0xe0
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaComplexType : ::pha::game::System_Xml_Schema_XmlSchemaType {
+    Il2CppObject* block;  // 0x98
+    Il2CppObject* contentModel;  // 0xa0
+    Il2CppObject* particle;  // 0xa8
+    Il2CppObject* attributes;  // 0xb0
+    Il2CppObject* anyAttribute;  // 0xb8
+    Il2CppObject* contentTypeParticle;  // 0xc0
+    Il2CppObject* blockResolved;  // 0xc8
+    Il2CppObject* localElements;  // 0xd0
+    Il2CppObject* attributeUses;  // 0xd8
+    Il2CppObject* attributeWildcard;  // 0xe0
     uint8_t pvFlags;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaComplexType");
+        return klass;
+    }
+    static Il2CppObject* CreateAnyType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAnyType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* get_AnyType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AnyType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_UntypedAnyType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UntypedAnyType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_AnyTypeContentValidator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AnyTypeContentValidator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_IsAbstract() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAbstract", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsAbstract(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsAbstract", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Block() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Block", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Block(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Block", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsMixed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMixed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsMixed(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsMixed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ContentModel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentModel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ContentModel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ContentModel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Particle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Particle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Particle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Particle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Attributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Attributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AnyAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AnyAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AnyAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AnyAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ContentType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ContentTypeParticle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContentTypeParticle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_BlockResolved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BlockResolved", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AttributeUses() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttributeUses", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AttributeWildcard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AttributeWildcard", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_LocalElements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalElements", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetContentTypeParticle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetContentTypeParticle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetBlockResolved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBlockResolved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAttributeWildcard(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAttributeWildcard", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_HasWildCard(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HasWildCard", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAttributes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ContainsIdAttribute(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContainsIdAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Clone(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ClearCompiledState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearCompiledState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* CloneAttributes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneAttributes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CloneGroupBaseParticles(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneGroupBaseParticles", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CloneParticle(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneParticle", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetResolvedElementForm(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResolvedElementForm", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool HasParticleRef(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasParticleRef", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool HasAttributeQNameRef(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasAttributeQNameRef", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
     uint8_t _tail_0xe9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaComplexType) == 0xf0, "sizeof(System_Xml_Schema_XmlSchemaComplexType)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexType, block) == 0x98, "System_Xml_Schema_XmlSchemaComplexType.block");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexType, contentModel) == 0xa0, "System_Xml_Schema_XmlSchemaComplexType.contentModel");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexType, particle) == 0xa8, "System_Xml_Schema_XmlSchemaComplexType.particle");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexType, attributes) == 0xb0, "System_Xml_Schema_XmlSchemaComplexType.attributes");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexType, anyAttribute) == 0xb8, "System_Xml_Schema_XmlSchemaComplexType.anyAttribute");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexType, contentTypeParticle) == 0xc0, "System_Xml_Schema_XmlSchemaComplexType.contentTypeParticle");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexType, blockResolved) == 0xc8, "System_Xml_Schema_XmlSchemaComplexType.blockResolved");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexType, localElements) == 0xd0, "System_Xml_Schema_XmlSchemaComplexType.localElements");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexType, attributeUses) == 0xd8, "System_Xml_Schema_XmlSchemaComplexType.attributeUses");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexType, attributeWildcard) == 0xe0, "System_Xml_Schema_XmlSchemaComplexType.attributeWildcard");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaComplexType, pvFlags) == 0xe8, "System_Xml_Schema_XmlSchemaComplexType.pvFlags");
 
 }  // namespace pha::game

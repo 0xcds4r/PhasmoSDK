@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_SqlTypes_SqlStreamChars;
-
-struct alignas(8) System_Data_SqlTypes_SqlChars : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<char16_t>* _rgchBuf;  // 0x10
+#pragma pack(push, 1)
+struct System_Data_SqlTypes_SqlChars : ::pha::il2cpp::Il2CppObject {
+    char16_t _rgchBuf;  // 0x10
+    uint8_t _pad_0x12[0x6];
     int64_t _lCurLen;  // 0x18
-    ::pha::game::System_Data_SqlTypes_SqlStreamChars* _stream;  // 0x20
-    int32_t _state;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    Il2CppArray<char16_t>* _rgchWorkBuf;  // 0x30
+    Il2CppObject* _stream;  // 0x20
+    Il2CppObject* _state;  // 0x28
+    char16_t _rgchWorkBuf;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.SqlTypes.SqlChars");
+        return klass;
+    }
+    bool get_IsNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    char16_t get_Buffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Buffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    int64_t get_Length() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Length", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    char16_t get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this);
+    }
+    void SetNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNull", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool FStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CopyStreamToBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyStreamToBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetBuffer(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetXsdType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetXsdType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* get_Null() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Null", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    uint8_t _tail_0x32[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_SqlTypes_SqlChars) == 0x38, "sizeof(System_Data_SqlTypes_SqlChars)");
+static_assert(offsetof(System_Data_SqlTypes_SqlChars, _rgchBuf) == 0x10, "System_Data_SqlTypes_SqlChars._rgchBuf");
+static_assert(offsetof(System_Data_SqlTypes_SqlChars, _lCurLen) == 0x18, "System_Data_SqlTypes_SqlChars._lCurLen");
+static_assert(offsetof(System_Data_SqlTypes_SqlChars, _stream) == 0x20, "System_Data_SqlTypes_SqlChars._stream");
+static_assert(offsetof(System_Data_SqlTypes_SqlChars, _state) == 0x28, "System_Data_SqlTypes_SqlChars._state");
+static_assert(offsetof(System_Data_SqlTypes_SqlChars, _rgchWorkBuf) == 0x30, "System_Data_SqlTypes_SqlChars._rgchWorkBuf");
 
 }  // namespace pha::game

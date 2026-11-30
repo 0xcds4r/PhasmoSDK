@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_JsonSerializerSettings;
-struct Unity_Services_Authentication_PlayerAccounts_IDateTimeWrapper;
-
-struct alignas(8) Unity_Services_Authentication_PlayerAccounts_JwtDecoder : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Newtonsoft_Json_JsonSerializerSettings* m_JsonSerializerSettings;  // 0x10
-    ::pha::game::Unity_Services_Authentication_PlayerAccounts_IDateTimeWrapper* m_DateTime;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerAccounts_JwtDecoder : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_JsonSerializerSettings;  // 0x10
+    Il2CppObject* m_DateTime;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerAccounts.JwtDecoder");
+        return klass;
+    }
+    static uint8_t Base64UrlDecode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Base64UrlDecode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerAccounts_JwtDecoder) == 0x20, "sizeof(Unity_Services_Authentication_PlayerAccounts_JwtDecoder)");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_JwtDecoder, m_JsonSerializerSettings) == 0x10, "Unity_Services_Authentication_PlayerAccounts_JwtDecoder.m_JsonSerializerSettings");
+static_assert(offsetof(Unity_Services_Authentication_PlayerAccounts_JwtDecoder, m_DateTime) == 0x18, "Unity_Services_Authentication_PlayerAccounts_JwtDecoder.m_DateTime");
 
 }  // namespace pha::game

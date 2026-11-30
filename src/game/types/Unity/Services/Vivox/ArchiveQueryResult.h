@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,94 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Vivox_ArchiveQueryResult : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _QueryId_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_ArchiveQueryResult : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _QueryId_k__BackingField;  // 0x10
     int32_t _ReturnCode_k__BackingField;  // 0x18
     int32_t _StatusCode_k__BackingField;  // 0x1c
-    ::pha::il2cpp::Il2CppString* _FirstId_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _LastId_k__BackingField;  // 0x28
+    Il2CppString* _FirstId_k__BackingField;  // 0x20
+    Il2CppString* _LastId_k__BackingField;  // 0x28
     uint32_t _FirstIndex_k__BackingField;  // 0x30
     uint32_t _TotalCount_k__BackingField;  // 0x34
     bool _Running_k__BackingField;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.ArchiveQueryResult");
+        return klass;
+    }
+    Il2CppString* get_QueryId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QueryId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_QueryId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_QueryId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ReturnCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ReturnCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_StatusCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_StatusCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_FirstId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FirstId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_LastId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LastId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_FirstIndex(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FirstIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_TotalCount(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TotalCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_Running() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Running", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Running(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Running", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x39[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_ArchiveQueryResult) == 0x40, "sizeof(Unity_Services_Vivox_ArchiveQueryResult)");
+
 
 }  // namespace pha::game

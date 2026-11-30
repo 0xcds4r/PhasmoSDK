@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,7 +30,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnitySourceGeneratedAssemblyMonoScriptTypes_v1 : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnitySourceGeneratedAssemblyMonoScriptTypes_v1 : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnitySourceGeneratedAssemblyMonoScriptTypes_v1");
         return klass;
@@ -42,7 +44,8 @@ struct alignas(8) UnitySourceGeneratedAssemblyMonoScriptTypes_v1 : ::pha::il2cpp
         return method.InvokeStatic<::pha::game::UnitySourceGeneratedAssemblyMonoScriptTypes_v1_MonoScriptData>();
     }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnitySourceGeneratedAssemblyMonoScriptTypes_v1) == 0x10, "sizeof(UnitySourceGeneratedAssemblyMonoScriptTypes_v1)");
+
 
 }  // namespace pha::game

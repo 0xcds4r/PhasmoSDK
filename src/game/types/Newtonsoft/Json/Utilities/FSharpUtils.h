@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,193 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Utilities_MethodCall_object__object_;
-struct System_Func_object__object_;
-struct System_Reflection_Assembly;
-struct System_Reflection_MethodInfo;
-struct System_Type;
-
-struct alignas(8) Newtonsoft_Json_Utilities_FSharpUtils : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Reflection_MethodInfo* _ofSeq;  // 0x10
-    ::pha::game::System_Type* _mapType;  // 0x18
-    ::pha::game::System_Reflection_Assembly* _FSharpCoreAssembly_k__BackingField;  // 0x20
-    ::pha::game::Newtonsoft_Json_Utilities_MethodCall_object__object_* _IsUnion_k__BackingField;  // 0x28
-    ::pha::game::Newtonsoft_Json_Utilities_MethodCall_object__object_* _GetUnionCases_k__BackingField;  // 0x30
-    ::pha::game::Newtonsoft_Json_Utilities_MethodCall_object__object_* _PreComputeUnionTagReader_k__BackingField;  // 0x38
-    ::pha::game::Newtonsoft_Json_Utilities_MethodCall_object__object_* _PreComputeUnionReader_k__BackingField;  // 0x40
-    ::pha::game::Newtonsoft_Json_Utilities_MethodCall_object__object_* _PreComputeUnionConstructor_k__BackingField;  // 0x48
-    ::pha::game::System_Func_object__object_* _GetUnionCaseInfoDeclaringType_k__BackingField;  // 0x50
-    ::pha::game::System_Func_object__object_* _GetUnionCaseInfoName_k__BackingField;  // 0x58
-    ::pha::game::System_Func_object__object_* _GetUnionCaseInfoTag_k__BackingField;  // 0x60
-    ::pha::game::Newtonsoft_Json_Utilities_MethodCall_object__object_* _GetUnionCaseInfoFields_k__BackingField;  // 0x68
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Utilities_FSharpUtils : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _ofSeq;  // 0x10
+    Il2CppObject* _mapType;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Utilities.FSharpUtils");
+        return klass;
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void set_FSharpCoreAssembly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FSharpCoreAssembly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_IsUnion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUnion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_IsUnion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsUnion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_GetUnionCases() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GetUnionCases", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_GetUnionCases(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GetUnionCases", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_PreComputeUnionTagReader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PreComputeUnionTagReader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PreComputeUnionTagReader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PreComputeUnionTagReader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_PreComputeUnionReader() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PreComputeUnionReader", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PreComputeUnionReader(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PreComputeUnionReader", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_PreComputeUnionConstructor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PreComputeUnionConstructor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_PreComputeUnionConstructor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PreComputeUnionConstructor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_GetUnionCaseInfoDeclaringType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GetUnionCaseInfoDeclaringType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_GetUnionCaseInfoDeclaringType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GetUnionCaseInfoDeclaringType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_GetUnionCaseInfoName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GetUnionCaseInfoName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_GetUnionCaseInfoName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GetUnionCaseInfoName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_GetUnionCaseInfoTag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GetUnionCaseInfoTag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_GetUnionCaseInfoTag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GetUnionCaseInfoTag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_GetUnionCaseInfoFields() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GetUnionCaseInfoFields", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_GetUnionCaseInfoFields(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GetUnionCaseInfoFields", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void EnsureInitialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureInitialized", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetMethodWithNonPublicFallback(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodWithNonPublicFallback", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* CreateFSharpFuncCall(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFSharpFuncCall", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* CreateSeq(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSeq", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateMap(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMap", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Utilities_FSharpUtils) == 0x70, "sizeof(Newtonsoft_Json_Utilities_FSharpUtils)");
+static_assert(offsetof(Newtonsoft_Json_Utilities_FSharpUtils, _ofSeq) == 0x10, "Newtonsoft_Json_Utilities_FSharpUtils._ofSeq");
+static_assert(offsetof(Newtonsoft_Json_Utilities_FSharpUtils, _mapType) == 0x18, "Newtonsoft_Json_Utilities_FSharpUtils._mapType");
 
 }  // namespace pha::game

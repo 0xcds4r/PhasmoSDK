@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_ParameterDictionary;
-
-struct alignas(8) ExitGames_Client_Photon_OperationRequest : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_OperationRequest : ::pha::il2cpp::Il2CppObject {
     uint8_t OperationCode;  // 0x10
     uint8_t _pad_0x11[0x7];
-    ::pha::game::ExitGames_Client_Photon_ParameterDictionary* Parameters;  // 0x18
+    Il2CppObject* Parameters;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.OperationRequest");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_OperationRequest) == 0x20, "sizeof(ExitGames_Client_Photon_OperationRequest)");
+static_assert(offsetof(ExitGames_Client_Photon_OperationRequest, OperationCode) == 0x10, "ExitGames_Client_Photon_OperationRequest.OperationCode");
+static_assert(offsetof(ExitGames_Client_Photon_OperationRequest, Parameters) == 0x18, "ExitGames_Client_Photon_OperationRequest.Parameters");
 
 }  // namespace pha::game

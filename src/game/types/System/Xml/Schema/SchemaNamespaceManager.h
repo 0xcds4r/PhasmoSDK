@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaObject;
-
-struct alignas(8) System_Xml_Schema_SchemaNamespaceManager : ::pha::game::System_Xml_XmlNamespaceManager {
-    ::pha::game::System_Xml_Schema_XmlSchemaObject* node;  // 0x50
+#pragma pack(push, 1)
+struct System_Xml_Schema_SchemaNamespaceManager : ::pha::game::System_Xml_XmlNamespaceManager {
+    Il2CppObject* node;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.SchemaNamespaceManager");
+        return klass;
+    }
+    Il2CppString* LookupNamespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookupNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* LookupPrefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookupPrefix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_SchemaNamespaceManager) == 0x58, "sizeof(System_Xml_Schema_SchemaNamespaceManager)");
+static_assert(offsetof(System_Xml_Schema_SchemaNamespaceManager, node) == 0x50, "System_Xml_Schema_SchemaNamespaceManager.node");
 
 }  // namespace pha::game

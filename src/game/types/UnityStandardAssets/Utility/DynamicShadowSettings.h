@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Light;
-
-struct alignas(8) UnityStandardAssets_Utility_DynamicShadowSettings : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Light* sunLight;  // 0x20
+#pragma pack(push, 1)
+struct UnityStandardAssets_Utility_DynamicShadowSettings : ::pha::unity::MonoBehaviour {
+    Il2CppObject* sunLight;  // 0x20
     float minHeight;  // 0x28
     float minShadowDistance;  // 0x2c
     float minShadowBias;  // 0x30
@@ -41,8 +41,37 @@ struct alignas(8) UnityStandardAssets_Utility_DynamicShadowSettings : ::pha::uni
     float m_SmoothHeight;  // 0x44
     float m_ChangeSpeed;  // 0x48
     float m_OriginalStrength;  // 0x4c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityStandardAssets.Utility.DynamicShadowSettings");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityStandardAssets_Utility_DynamicShadowSettings) == 0x50, "sizeof(UnityStandardAssets_Utility_DynamicShadowSettings)");
+static_assert(offsetof(UnityStandardAssets_Utility_DynamicShadowSettings, sunLight) == 0x20, "UnityStandardAssets_Utility_DynamicShadowSettings.sunLight");
+static_assert(offsetof(UnityStandardAssets_Utility_DynamicShadowSettings, minHeight) == 0x28, "UnityStandardAssets_Utility_DynamicShadowSettings.minHeight");
+static_assert(offsetof(UnityStandardAssets_Utility_DynamicShadowSettings, minShadowDistance) == 0x2c, "UnityStandardAssets_Utility_DynamicShadowSettings.minShadowDistance");
+static_assert(offsetof(UnityStandardAssets_Utility_DynamicShadowSettings, minShadowBias) == 0x30, "UnityStandardAssets_Utility_DynamicShadowSettings.minShadowBias");
+static_assert(offsetof(UnityStandardAssets_Utility_DynamicShadowSettings, maxHeight) == 0x34, "UnityStandardAssets_Utility_DynamicShadowSettings.maxHeight");
+static_assert(offsetof(UnityStandardAssets_Utility_DynamicShadowSettings, maxShadowDistance) == 0x38, "UnityStandardAssets_Utility_DynamicShadowSettings.maxShadowDistance");
+static_assert(offsetof(UnityStandardAssets_Utility_DynamicShadowSettings, maxShadowBias) == 0x3c, "UnityStandardAssets_Utility_DynamicShadowSettings.maxShadowBias");
+static_assert(offsetof(UnityStandardAssets_Utility_DynamicShadowSettings, adaptTime) == 0x40, "UnityStandardAssets_Utility_DynamicShadowSettings.adaptTime");
+static_assert(offsetof(UnityStandardAssets_Utility_DynamicShadowSettings, m_SmoothHeight) == 0x44, "UnityStandardAssets_Utility_DynamicShadowSettings.m_SmoothHeight");
+static_assert(offsetof(UnityStandardAssets_Utility_DynamicShadowSettings, m_ChangeSpeed) == 0x48, "UnityStandardAssets_Utility_DynamicShadowSettings.m_ChangeSpeed");
+static_assert(offsetof(UnityStandardAssets_Utility_DynamicShadowSettings, m_OriginalStrength) == 0x4c, "UnityStandardAssets_Utility_DynamicShadowSettings.m_OriginalStrength");
 
 }  // namespace pha::game

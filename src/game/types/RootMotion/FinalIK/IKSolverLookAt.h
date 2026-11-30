@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolverLookAt_LookAtBone;
-struct UnityEngine_AnimationCurve;
+struct IKSolverLookAt_LookAtBone;
+struct IKSolver_Point;
 
-struct alignas(8) RootMotion_FinalIK_IKSolverLookAt : ::pha::game::RootMotion_FinalIK_IKSolver {
-    ::pha::unity::Transform* target;  // 0x58
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKSolverLookAt_LookAtBone*>* spine;  // 0x60
-    ::pha::game::RootMotion_FinalIK_IKSolverLookAt_LookAtBone* head;  // 0x68
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IKSolverLookAt_LookAtBone*>* eyes;  // 0x70
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolverLookAt : ::pha::game::RootMotion_FinalIK_IKSolver {
+    Il2CppObject* target;  // 0x58
+    ::pha::game::IKSolverLookAt_LookAtBone* spine;  // 0x60
+    ::pha::game::IKSolverLookAt_LookAtBone* head;  // 0x68
+    ::pha::game::IKSolverLookAt_LookAtBone* eyes;  // 0x70
     float bodyWeight;  // 0x78
     float headWeight;  // 0x7c
     float eyesWeight;  // 0x80
@@ -45,16 +47,219 @@ struct alignas(8) RootMotion_FinalIK_IKSolverLookAt : ::pha::game::RootMotion_Fi
     float clampWeightEyes;  // 0x8c
     int32_t clampSmoothing;  // 0x90
     uint8_t _pad_0x94[0x4];
-    ::pha::game::UnityEngine_AnimationCurve* spineWeightCurve;  // 0x98
-    ::pha::unity::Vector3 spineTargetOffset;  // 0xa0
-    uint8_t _pad_0xac[0x4];
-    Il2CppArray<::pha::unity::Vector3*>* spineForwards;  // 0xb0
-    Il2CppArray<::pha::unity::Vector3*>* headForwards;  // 0xb8
-    Il2CppArray<::pha::unity::Vector3*>* eyeForward;  // 0xc0
+    Il2CppObject* spineWeightCurve;  // 0x98
+    Il2CppObject* spineTargetOffset;  // 0xa0
+    uint8_t _pad_0xa8[0x8];
+    Il2CppObject* spineForwards;  // 0xb0
+    Il2CppObject* headForwards;  // 0xb8
+    Il2CppObject* eyeForward;  // 0xc0
     bool isDirty;  // 0xc8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolverLookAt");
+        return klass;
+    }
+    void SetLookAtWeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtWeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLookAtWeight(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtWeight", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetLookAtWeight(float a0, float a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtWeight", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetLookAtWeight(float a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtWeight", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetLookAtWeight(float a0, float a1, float a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtWeight", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void SetLookAtWeight(float a0, float a1, float a2, float a3, float a4, float a5, float a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLookAtWeight", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDirty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDirty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    ::pha::game::IKSolver_Point* GetPoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this);
+    }
+    ::pha::game::IKSolver_Point* GetPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this, a0);
+    }
+    bool SetChain(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChain", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void OnInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_spineIsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spineIsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_spineIsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spineIsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SolveSpine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveSpine", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_headIsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_headIsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_headIsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_headIsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SolveHead() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveHead", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_eyesIsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eyesIsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_eyesIsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eyesIsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SolveEyes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SolveEyes", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetForwards(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, int32_t a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetForwards", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    void SetBones(Il2CppObject* a0, ::pha::game::IKSolverLookAt_LookAtBone* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBones", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     uint8_t _tail_0xc9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolverLookAt) == 0xd0, "sizeof(RootMotion_FinalIK_IKSolverLookAt)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, target) == 0x58, "RootMotion_FinalIK_IKSolverLookAt.target");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, spine) == 0x60, "RootMotion_FinalIK_IKSolverLookAt.spine");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, head) == 0x68, "RootMotion_FinalIK_IKSolverLookAt.head");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, eyes) == 0x70, "RootMotion_FinalIK_IKSolverLookAt.eyes");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, bodyWeight) == 0x78, "RootMotion_FinalIK_IKSolverLookAt.bodyWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, headWeight) == 0x7c, "RootMotion_FinalIK_IKSolverLookAt.headWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, eyesWeight) == 0x80, "RootMotion_FinalIK_IKSolverLookAt.eyesWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, clampWeight) == 0x84, "RootMotion_FinalIK_IKSolverLookAt.clampWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, clampWeightHead) == 0x88, "RootMotion_FinalIK_IKSolverLookAt.clampWeightHead");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, clampWeightEyes) == 0x8c, "RootMotion_FinalIK_IKSolverLookAt.clampWeightEyes");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, clampSmoothing) == 0x90, "RootMotion_FinalIK_IKSolverLookAt.clampSmoothing");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, spineWeightCurve) == 0x98, "RootMotion_FinalIK_IKSolverLookAt.spineWeightCurve");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, spineTargetOffset) == 0xa0, "RootMotion_FinalIK_IKSolverLookAt.spineTargetOffset");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, spineForwards) == 0xb0, "RootMotion_FinalIK_IKSolverLookAt.spineForwards");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, headForwards) == 0xb8, "RootMotion_FinalIK_IKSolverLookAt.headForwards");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, eyeForward) == 0xc0, "RootMotion_FinalIK_IKSolverLookAt.eyeForward");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverLookAt, isDirty) == 0xc8, "RootMotion_FinalIK_IKSolverLookAt.isDirty");
 
 }  // namespace pha::game

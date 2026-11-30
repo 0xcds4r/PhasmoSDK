@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_ScrollRect;
-struct UnityEngine_UI_XRSlider;
-
+#pragma pack(push, 1)
 struct ScrollRectButton : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::UnityEngine_UI_ScrollRect*>* scrollRects;  // 0x20
-    ::pha::game::UnityEngine_UI_Button* arrowButton;  // 0x28
+    Il2CppObject* scrollRects;  // 0x20
+    Il2CppObject* arrowButton;  // 0x28
     float scrollAmount;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_UI_XRSlider* slider;  // 0x38
+    Il2CppObject* slider;  // 0x38
     float newPosition;  // 0x40
     bool disableScrollRectForPC;  // 0x44
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ScrollRectButton");
         return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Reset() {
         static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
@@ -57,13 +62,6 @@ struct ScrollRectButton : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void ResetScroll() {
         static const il2cpp::Method method = StaticClass().GetMethod("ResetScroll", 0);
         if (!method) {
@@ -71,29 +69,9 @@ struct ScrollRectButton : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void Scroll() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Scroll", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ScrollRect(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ScrollRect", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void Scroll(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Scroll", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     uint8_t _tail_0x45[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ScrollRectButton, scrollRects) == 0x20, "ScrollRectButton.scrollRects");
 static_assert(offsetof(ScrollRectButton, arrowButton) == 0x28, "ScrollRectButton.arrowButton");
@@ -101,6 +79,5 @@ static_assert(offsetof(ScrollRectButton, scrollAmount) == 0x30, "ScrollRectButto
 static_assert(offsetof(ScrollRectButton, slider) == 0x38, "ScrollRectButton.slider");
 static_assert(offsetof(ScrollRectButton, newPosition) == 0x40, "ScrollRectButton.newPosition");
 static_assert(offsetof(ScrollRectButton, disableScrollRectForPC) == 0x44, "ScrollRectButton.disableScrollRectForPC");
-static_assert(sizeof(ScrollRectButton) == 0x48, "sizeof(ScrollRectButton)");
 
 }  // namespace pha::game

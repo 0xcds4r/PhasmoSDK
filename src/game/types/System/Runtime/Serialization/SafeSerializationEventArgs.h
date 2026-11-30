@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/EventArgs.h"
-#include "game/types/System/Runtime/Serialization/StreamingContext.h"
 
 namespace pha::game {
 
@@ -30,13 +30,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_object_;
-
-struct alignas(8) System_Runtime_Serialization_SafeSerializationEventArgs : ::pha::game::System_EventArgs {
-    ::pha::game::System_Runtime_Serialization_StreamingContext m_streamingContext;  // 0x10
-    ::pha::game::System_Collections_Generic_List_object_* m_serializedStates;  // 0x20
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_SafeSerializationEventArgs : ::pha::game::System_EventArgs {
+    Il2CppObject* m_streamingContext;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* m_serializedStates;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.SafeSerializationEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_SerializedStates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SerializedStates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_SafeSerializationEventArgs) == 0x28, "sizeof(System_Runtime_Serialization_SafeSerializationEventArgs)");
+static_assert(offsetof(System_Runtime_Serialization_SafeSerializationEventArgs, m_streamingContext) == 0x10, "System_Runtime_Serialization_SafeSerializationEventArgs.m_streamingContext");
+static_assert(offsetof(System_Runtime_Serialization_SafeSerializationEventArgs, m_serializedStates) == 0x20, "System_Runtime_Serialization_SafeSerializationEventArgs.m_serializedStates");
 
 }  // namespace pha::game

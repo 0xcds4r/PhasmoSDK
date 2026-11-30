@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,32 +30,53 @@ using il2cpp::Il2CppString;
 
 struct BlockedZone;
 struct Door;
+struct LevelController_SmallMapVariationMapUI;
 struct LevelRoom;
-struct System_Collections_Generic_List_CCTV_;
 
+#pragma pack(push, 1)
 struct LevelController_SmallMapVariation : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    Il2CppArray<::pha::game::Door*>* doorsToDisable;  // 0x18
-    ::pha::game::System_Collections_Generic_List_CCTV_* cctv;  // 0x20
-    Il2CppArray<::pha::game::LevelRoom*>* rooms;  // 0x28
-    Il2CppArray<::pha::unity::GameObject*>* objectsToEnable;  // 0x30
-    Il2CppArray<::pha::unity::GameObject*>* objectsToDisable;  // 0x38
-    Il2CppArray<::pha::unity::Transform*>* fuseboxSpawns;  // 0x40
-    Il2CppArray<::pha::game::BlockedZone*>* blockedZones;  // 0x48
+    Il2CppString* name;  // 0x10
+    ::pha::game::LevelController_SmallMapVariationMapUI* mapUIFloors;  // 0x18
+    ::pha::game::Door* doorsToDisable;  // 0x20
+    Il2CppObject* cctv;  // 0x28
+    ::pha::game::LevelRoom* rooms;  // 0x30
+    Il2CppObject* objectsToEnable;  // 0x38
+    Il2CppObject* objectsToDisable;  // 0x40
+    Il2CppObject* fuseboxSpawns;  // 0x48
+    ::pha::game::BlockedZone* blockedZones;  // 0x50
+    ::pha::game::LevelRoom* huntingRooms;  // 0x58
+    ::pha::game::Door* huntingDoorsToLock;  // 0x60
+    Il2CppObject* ouijaBoardSpawn;  // 0x68
+    Il2CppObject* musicBoxSpawn;  // 0x70
+    Il2CppObject* tarotCardsSpawn;  // 0x78
+    Il2CppObject* summoningCircleSpawn;  // 0x80
+    Il2CppObject* hauntedMirrorSpawn;  // 0x88
+    Il2CppObject* voodooDollSpawn;  // 0x90
+    Il2CppObject* monkeyPawSpawn;  // 0x98
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelController.SmallMapVariation");
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LevelController_SmallMapVariation, name) == 0x10, "LevelController_SmallMapVariation.name");
-static_assert(offsetof(LevelController_SmallMapVariation, doorsToDisable) == 0x18, "LevelController_SmallMapVariation.doorsToDisable");
-static_assert(offsetof(LevelController_SmallMapVariation, cctv) == 0x20, "LevelController_SmallMapVariation.cctv");
-static_assert(offsetof(LevelController_SmallMapVariation, rooms) == 0x28, "LevelController_SmallMapVariation.rooms");
-static_assert(offsetof(LevelController_SmallMapVariation, objectsToEnable) == 0x30, "LevelController_SmallMapVariation.objectsToEnable");
-static_assert(offsetof(LevelController_SmallMapVariation, objectsToDisable) == 0x38, "LevelController_SmallMapVariation.objectsToDisable");
-static_assert(offsetof(LevelController_SmallMapVariation, fuseboxSpawns) == 0x40, "LevelController_SmallMapVariation.fuseboxSpawns");
-static_assert(offsetof(LevelController_SmallMapVariation, blockedZones) == 0x48, "LevelController_SmallMapVariation.blockedZones");
-static_assert(sizeof(LevelController_SmallMapVariation) == 0x50, "sizeof(LevelController_SmallMapVariation)");
+static_assert(offsetof(LevelController_SmallMapVariation, mapUIFloors) == 0x18, "LevelController_SmallMapVariation.mapUIFloors");
+static_assert(offsetof(LevelController_SmallMapVariation, doorsToDisable) == 0x20, "LevelController_SmallMapVariation.doorsToDisable");
+static_assert(offsetof(LevelController_SmallMapVariation, cctv) == 0x28, "LevelController_SmallMapVariation.cctv");
+static_assert(offsetof(LevelController_SmallMapVariation, rooms) == 0x30, "LevelController_SmallMapVariation.rooms");
+static_assert(offsetof(LevelController_SmallMapVariation, objectsToEnable) == 0x38, "LevelController_SmallMapVariation.objectsToEnable");
+static_assert(offsetof(LevelController_SmallMapVariation, objectsToDisable) == 0x40, "LevelController_SmallMapVariation.objectsToDisable");
+static_assert(offsetof(LevelController_SmallMapVariation, fuseboxSpawns) == 0x48, "LevelController_SmallMapVariation.fuseboxSpawns");
+static_assert(offsetof(LevelController_SmallMapVariation, blockedZones) == 0x50, "LevelController_SmallMapVariation.blockedZones");
+static_assert(offsetof(LevelController_SmallMapVariation, huntingRooms) == 0x58, "LevelController_SmallMapVariation.huntingRooms");
+static_assert(offsetof(LevelController_SmallMapVariation, huntingDoorsToLock) == 0x60, "LevelController_SmallMapVariation.huntingDoorsToLock");
+static_assert(offsetof(LevelController_SmallMapVariation, ouijaBoardSpawn) == 0x68, "LevelController_SmallMapVariation.ouijaBoardSpawn");
+static_assert(offsetof(LevelController_SmallMapVariation, musicBoxSpawn) == 0x70, "LevelController_SmallMapVariation.musicBoxSpawn");
+static_assert(offsetof(LevelController_SmallMapVariation, tarotCardsSpawn) == 0x78, "LevelController_SmallMapVariation.tarotCardsSpawn");
+static_assert(offsetof(LevelController_SmallMapVariation, summoningCircleSpawn) == 0x80, "LevelController_SmallMapVariation.summoningCircleSpawn");
+static_assert(offsetof(LevelController_SmallMapVariation, hauntedMirrorSpawn) == 0x88, "LevelController_SmallMapVariation.hauntedMirrorSpawn");
+static_assert(offsetof(LevelController_SmallMapVariation, voodooDollSpawn) == 0x90, "LevelController_SmallMapVariation.voodooDollSpawn");
+static_assert(offsetof(LevelController_SmallMapVariation, monkeyPawSpawn) == 0x98, "LevelController_SmallMapVariation.monkeyPawSpawn");
 
 }  // namespace pha::game

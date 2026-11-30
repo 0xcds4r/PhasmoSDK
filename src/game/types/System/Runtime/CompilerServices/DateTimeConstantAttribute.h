@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
 #include "game/types/System/Runtime/CompilerServices/CustomConstantAttribute.h"
 
 namespace pha::game {
@@ -30,10 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_CompilerServices_DateTimeConstantAttribute : ::pha::game::System_Runtime_CompilerServices_CustomConstantAttribute {
-    ::pha::game::System_DateTime _date;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_CompilerServices_DateTimeConstantAttribute : ::pha::game::System_Runtime_CompilerServices_CustomConstantAttribute {
+    Il2CppObject* _date;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.CompilerServices.DateTimeConstantAttribute");
+        return klass;
+    }
+    Il2CppObject* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_CompilerServices_DateTimeConstantAttribute) == 0x18, "sizeof(System_Runtime_CompilerServices_DateTimeConstantAttribute)");
+static_assert(offsetof(System_Runtime_CompilerServices_DateTimeConstantAttribute, _date) == 0x10, "System_Runtime_CompilerServices_DateTimeConstantAttribute._date");
 
 }  // namespace pha::game

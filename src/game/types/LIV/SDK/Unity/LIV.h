@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,44 +28,336 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct LIV_SDK_Unity_SDKRender;
-struct System_Action;
-struct System_Action_SDKRender_;
-struct UnityEngine_Coroutine;
-
-struct alignas(8) LIV_SDK_Unity_LIV : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Action* onActivate;  // 0x20
-    ::pha::game::System_Action_SDKRender_* onPreRender;  // 0x28
-    ::pha::game::System_Action_SDKRender_* onPreRenderBackground;  // 0x30
-    ::pha::game::System_Action_SDKRender_* onPostRenderBackground;  // 0x38
-    ::pha::game::System_Action_SDKRender_* onPreRenderForeground;  // 0x40
-    ::pha::game::System_Action_SDKRender_* onPostRenderForeground;  // 0x48
-    ::pha::game::System_Action_SDKRender_* onPostRender;  // 0x50
-    ::pha::game::System_Action* onDeactivate;  // 0x58
-    ::pha::unity::Transform* _stage;  // 0x60
-    ::pha::unity::Transform* _stageTransform;  // 0x68
-    ::pha::unity::Camera* _HMDCamera;  // 0x70
-    ::pha::unity::Camera* _MRCameraPrefab;  // 0x78
+#pragma pack(push, 1)
+struct LIV_SDK_Unity_LIV : ::pha::unity::MonoBehaviour {
+    Il2CppObject* onActivate;  // 0x20
+    Il2CppObject* onPreRender;  // 0x28
+    Il2CppObject* onPreRenderBackground;  // 0x30
+    Il2CppObject* onPostRenderBackground;  // 0x38
+    Il2CppObject* onPreRenderForeground;  // 0x40
+    Il2CppObject* onPostRenderForeground;  // 0x48
+    Il2CppObject* onPostRender;  // 0x50
+    Il2CppObject* onDeactivate;  // 0x58
+    Il2CppObject* _stage;  // 0x60
+    Il2CppObject* _stageTransform;  // 0x68
+    Il2CppObject* _HMDCamera;  // 0x70
+    Il2CppObject* _MRCameraPrefab;  // 0x78
     bool _disableStandardAssets;  // 0x80
     uint8_t _pad_0x81[0x3];
-    ::pha::unity::LayerMask _spectatorLayerMask;  // 0x84
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _excludeBehaviours;  // 0x88
+    Il2CppObject* _spectatorLayerMask;  // 0x84
+    Il2CppString* _excludeBehaviours() const { Il2CppString* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x88, sizeof(value)); return value; }
+    uint8_t _pad_0x8c[0x4];
     bool _fixPostEffectsAlpha;  // 0x90
     bool _isActive;  // 0x91
     uint8_t _pad_0x92[0x6];
-    ::pha::game::LIV_SDK_Unity_SDKRender* _render;  // 0x98
+    Il2CppObject* _render;  // 0x98
     bool _wasReady;  // 0xa0
     uint8_t _pad_0xa1[0x3];
-    uint32_t _invalidate;  // 0xa4
-    ::pha::unity::Transform* _stageCandidate;  // 0xa8
-    ::pha::unity::Camera* _HMDCameraCandidate;  // 0xb0
-    ::pha::unity::Camera* _MRCameraPrefabCandidate;  // 0xb8
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _excludeBehavioursCandidate;  // 0xc0
+    Il2CppObject* _invalidate;  // 0xa4
+    Il2CppObject* _stageCandidate() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa8, sizeof(value)); return value; }
+    uint8_t _pad_0xac[0x4];
+    Il2CppObject* _HMDCameraCandidate;  // 0xb0
+    Il2CppObject* _MRCameraPrefabCandidate;  // 0xb8
+    Il2CppString* _excludeBehavioursCandidate;  // 0xc0
     bool _enabled;  // 0xc8
     uint8_t _pad_0xc9[0x7];
-    ::pha::game::UnityEngine_Coroutine* _waitForEndOfFrameCoroutine;  // 0xd0
+    Il2CppObject* _waitForEndOfFrameCoroutine;  // 0xd0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.LIV");
+        return klass;
+    }
+    Il2CppObject* get_stage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_stage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackedSpaceOrigin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackedSpaceOrigin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackedSpaceOrigin(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackedSpaceOrigin", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_stageLocalToWorldMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stageLocalToWorldMatrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_stageWorldToLocalMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stageWorldToLocalMatrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_stageTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stageTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_stageTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stageTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_HMDCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HMDCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_HMDCamera(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HMDCamera", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MRCameraPrefab() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MRCameraPrefab", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MRCameraPrefab(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MRCameraPrefab", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_disableStandardAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disableStandardAssets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_disableStandardAssets(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_disableStandardAssets", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_spectatorLayerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spectatorLayerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_spectatorLayerMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spectatorLayerMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_excludeBehaviours() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_excludeBehaviours", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_excludeBehaviours(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_excludeBehaviours", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_fixPostEffectsAlpha() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixPostEffectsAlpha", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_fixPostEffectsAlpha(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fixPostEffectsAlpha", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get__isReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get__isReady", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_render() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_render", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* WaitForUnityEndOfFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForUnityEndOfFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateSDKReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSDKReady", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSDKReadyChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSDKReadyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSDKActivate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSDKActivate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSDKDeactivate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSDKDeactivate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAssets", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DestroyAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyAssets", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartRenderCoroutine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartRenderCoroutine", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopRenderCoroutine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopRenderCoroutine", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SubmitSDKOutput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubmitSDKOutput", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Invalidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invalidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_LIV) == 0xd8, "sizeof(LIV_SDK_Unity_LIV)");
+static_assert(offsetof(LIV_SDK_Unity_LIV, onActivate) == 0x20, "LIV_SDK_Unity_LIV.onActivate");
+static_assert(offsetof(LIV_SDK_Unity_LIV, onPreRender) == 0x28, "LIV_SDK_Unity_LIV.onPreRender");
+static_assert(offsetof(LIV_SDK_Unity_LIV, onPreRenderBackground) == 0x30, "LIV_SDK_Unity_LIV.onPreRenderBackground");
+static_assert(offsetof(LIV_SDK_Unity_LIV, onPostRenderBackground) == 0x38, "LIV_SDK_Unity_LIV.onPostRenderBackground");
+static_assert(offsetof(LIV_SDK_Unity_LIV, onPreRenderForeground) == 0x40, "LIV_SDK_Unity_LIV.onPreRenderForeground");
+static_assert(offsetof(LIV_SDK_Unity_LIV, onPostRenderForeground) == 0x48, "LIV_SDK_Unity_LIV.onPostRenderForeground");
+static_assert(offsetof(LIV_SDK_Unity_LIV, onPostRender) == 0x50, "LIV_SDK_Unity_LIV.onPostRender");
+static_assert(offsetof(LIV_SDK_Unity_LIV, onDeactivate) == 0x58, "LIV_SDK_Unity_LIV.onDeactivate");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _stage) == 0x60, "LIV_SDK_Unity_LIV._stage");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _stageTransform) == 0x68, "LIV_SDK_Unity_LIV._stageTransform");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _HMDCamera) == 0x70, "LIV_SDK_Unity_LIV._HMDCamera");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _MRCameraPrefab) == 0x78, "LIV_SDK_Unity_LIV._MRCameraPrefab");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _disableStandardAssets) == 0x80, "LIV_SDK_Unity_LIV._disableStandardAssets");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _spectatorLayerMask) == 0x84, "LIV_SDK_Unity_LIV._spectatorLayerMask");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _fixPostEffectsAlpha) == 0x90, "LIV_SDK_Unity_LIV._fixPostEffectsAlpha");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _isActive) == 0x91, "LIV_SDK_Unity_LIV._isActive");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _render) == 0x98, "LIV_SDK_Unity_LIV._render");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _wasReady) == 0xa0, "LIV_SDK_Unity_LIV._wasReady");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _invalidate) == 0xa4, "LIV_SDK_Unity_LIV._invalidate");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _HMDCameraCandidate) == 0xb0, "LIV_SDK_Unity_LIV._HMDCameraCandidate");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _MRCameraPrefabCandidate) == 0xb8, "LIV_SDK_Unity_LIV._MRCameraPrefabCandidate");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _excludeBehavioursCandidate) == 0xc0, "LIV_SDK_Unity_LIV._excludeBehavioursCandidate");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _enabled) == 0xc8, "LIV_SDK_Unity_LIV._enabled");
+static_assert(offsetof(LIV_SDK_Unity_LIV, _waitForEndOfFrameCoroutine) == 0xd0, "LIV_SDK_Unity_LIV._waitForEndOfFrameCoroutine");
 
 }  // namespace pha::game

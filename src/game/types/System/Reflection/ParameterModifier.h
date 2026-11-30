@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Reflection_ParameterModifier : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<bool>* _byRef;  // 0x10
+#pragma pack(push, 1)
+struct System_Reflection_ParameterModifier {
+    bool _byRef;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.ParameterModifier");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_ParameterModifier) == 0x18, "sizeof(System_Reflection_ParameterModifier)");
+static_assert(offsetof(System_Reflection_ParameterModifier, _byRef) == 0x0, "System_Reflection_ParameterModifier._byRef");
 
 }  // namespace pha::game

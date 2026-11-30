@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_CharacterThirdPerson;
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_Demos_CharacterAnimationThirdPerson : ::pha::game::RootMotion_Demos_CharacterAnimationBase {
-    ::pha::game::RootMotion_Demos_CharacterThirdPerson* characterController;  // 0x68
+#pragma pack(push, 1)
+struct RootMotion_Demos_CharacterAnimationThirdPerson : ::pha::game::RootMotion_Demos_CharacterAnimationBase {
+    uint8_t _pad_0x60[0x8];
+    Il2CppObject* characterController;  // 0x68
     float turnSensitivity;  // 0x70
     float turnSpeed;  // 0x74
     float runCycleLegOffset;  // 0x78
     float animSpeedMultiplier;  // 0x7c
-    ::pha::game::UnityEngine_Animator* animator;  // 0x80
-    ::pha::unity::Vector3 lastForward;  // 0x88
+    Il2CppObject* animator;  // 0x80
+    Il2CppObject* lastForward;  // 0x88
+    uint8_t _pad_0x90[0x4];
     float deltaAngle;  // 0x94
     float jumpLeg;  // 0x98
     bool lastJump;  // 0x9c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.CharacterAnimationThirdPerson");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetPivotPoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPivotPoint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_animationGrounded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animationGrounded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnAnimatorMove() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAnimatorMove", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x9d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_CharacterAnimationThirdPerson) == 0xa0, "sizeof(RootMotion_Demos_CharacterAnimationThirdPerson)");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationThirdPerson, characterController) == 0x68, "RootMotion_Demos_CharacterAnimationThirdPerson.characterController");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationThirdPerson, turnSensitivity) == 0x70, "RootMotion_Demos_CharacterAnimationThirdPerson.turnSensitivity");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationThirdPerson, turnSpeed) == 0x74, "RootMotion_Demos_CharacterAnimationThirdPerson.turnSpeed");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationThirdPerson, runCycleLegOffset) == 0x78, "RootMotion_Demos_CharacterAnimationThirdPerson.runCycleLegOffset");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationThirdPerson, animSpeedMultiplier) == 0x7c, "RootMotion_Demos_CharacterAnimationThirdPerson.animSpeedMultiplier");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationThirdPerson, animator) == 0x80, "RootMotion_Demos_CharacterAnimationThirdPerson.animator");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationThirdPerson, lastForward) == 0x88, "RootMotion_Demos_CharacterAnimationThirdPerson.lastForward");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationThirdPerson, deltaAngle) == 0x94, "RootMotion_Demos_CharacterAnimationThirdPerson.deltaAngle");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationThirdPerson, jumpLeg) == 0x98, "RootMotion_Demos_CharacterAnimationThirdPerson.jumpLeg");
+static_assert(offsetof(RootMotion_Demos_CharacterAnimationThirdPerson, lastJump) == 0x9c, "RootMotion_Demos_CharacterAnimationThirdPerson.lastJump");
 
 }  // namespace pha::game

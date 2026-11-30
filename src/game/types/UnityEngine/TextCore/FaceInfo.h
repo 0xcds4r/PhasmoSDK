@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_FaceInfo {
     int32_t m_FaceIndex;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::il2cpp::Il2CppString* m_FamilyName;  // 0x8
-    ::pha::il2cpp::Il2CppString* m_StyleName;  // 0x10
-    int32_t m_PointSize;  // 0x18
+    Il2CppString* m_FamilyName;  // 0x8
+    Il2CppString* m_StyleName;  // 0x10
+    float m_PointSize;  // 0x18
     float m_Scale;  // 0x1c
     int32_t m_UnitsPerEM;  // 0x20
     float m_LineHeight;  // 0x24
@@ -50,8 +52,208 @@ struct UnityEngine_TextCore_FaceInfo {
     float m_StrikethroughOffset;  // 0x54
     float m_StrikethroughThickness;  // 0x58
     float m_TabWidth;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.FaceInfo");
+        return klass;
+    }
+    int32_t get_faceIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_faceIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_familyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_familyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_styleName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_styleName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    float get_pointSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pointSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_scale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_unitsPerEM() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_unitsPerEM", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_unitsPerEM(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_unitsPerEM", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_lineHeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lineHeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_ascentLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ascentLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_capLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_capLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_capLine(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_capLine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_meanLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_meanLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_meanLine(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_meanLine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_baseline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_baseline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_descentLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_descentLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_superscriptOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_superscriptOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_superscriptSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_superscriptSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_subscriptOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_subscriptOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_subscriptSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_subscriptSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_underlineOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_underlineOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_underlineThickness() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_underlineThickness", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_strikethroughOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_strikethroughOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_strikethroughOffset(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_strikethroughOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_tabWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tabWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_FaceInfo) == 0x60, "sizeof(UnityEngine_TextCore_FaceInfo)");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_FaceIndex) == 0x0, "UnityEngine_TextCore_FaceInfo.m_FaceIndex");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_FamilyName) == 0x8, "UnityEngine_TextCore_FaceInfo.m_FamilyName");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_StyleName) == 0x10, "UnityEngine_TextCore_FaceInfo.m_StyleName");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_PointSize) == 0x18, "UnityEngine_TextCore_FaceInfo.m_PointSize");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_Scale) == 0x1c, "UnityEngine_TextCore_FaceInfo.m_Scale");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_UnitsPerEM) == 0x20, "UnityEngine_TextCore_FaceInfo.m_UnitsPerEM");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_LineHeight) == 0x24, "UnityEngine_TextCore_FaceInfo.m_LineHeight");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_AscentLine) == 0x28, "UnityEngine_TextCore_FaceInfo.m_AscentLine");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_CapLine) == 0x2c, "UnityEngine_TextCore_FaceInfo.m_CapLine");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_MeanLine) == 0x30, "UnityEngine_TextCore_FaceInfo.m_MeanLine");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_Baseline) == 0x34, "UnityEngine_TextCore_FaceInfo.m_Baseline");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_DescentLine) == 0x38, "UnityEngine_TextCore_FaceInfo.m_DescentLine");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_SuperscriptOffset) == 0x3c, "UnityEngine_TextCore_FaceInfo.m_SuperscriptOffset");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_SuperscriptSize) == 0x40, "UnityEngine_TextCore_FaceInfo.m_SuperscriptSize");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_SubscriptOffset) == 0x44, "UnityEngine_TextCore_FaceInfo.m_SubscriptOffset");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_SubscriptSize) == 0x48, "UnityEngine_TextCore_FaceInfo.m_SubscriptSize");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_UnderlineOffset) == 0x4c, "UnityEngine_TextCore_FaceInfo.m_UnderlineOffset");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_UnderlineThickness) == 0x50, "UnityEngine_TextCore_FaceInfo.m_UnderlineThickness");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_StrikethroughOffset) == 0x54, "UnityEngine_TextCore_FaceInfo.m_StrikethroughOffset");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_StrikethroughThickness) == 0x58, "UnityEngine_TextCore_FaceInfo.m_StrikethroughThickness");
+static_assert(offsetof(UnityEngine_TextCore_FaceInfo, m_TabWidth) == 0x5c, "UnityEngine_TextCore_FaceInfo.m_TabWidth");
 
 }  // namespace pha::game

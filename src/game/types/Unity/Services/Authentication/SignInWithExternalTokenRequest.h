@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Authentication_SignInWithExternalTokenRequest : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* IdProvider;  // 0x10
-    ::pha::il2cpp::Il2CppString* Token;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_SignInWithExternalTokenRequest : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* IdProvider;  // 0x10
+    Il2CppString* Token;  // 0x18
     bool SignInOnly;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.SignInWithExternalTokenRequest");
+        return klass;
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_SignInWithExternalTokenRequest) == 0x28, "sizeof(Unity_Services_Authentication_SignInWithExternalTokenRequest)");
+static_assert(offsetof(Unity_Services_Authentication_SignInWithExternalTokenRequest, IdProvider) == 0x10, "Unity_Services_Authentication_SignInWithExternalTokenRequest.IdProvider");
+static_assert(offsetof(Unity_Services_Authentication_SignInWithExternalTokenRequest, Token) == 0x18, "Unity_Services_Authentication_SignInWithExternalTokenRequest.Token");
+static_assert(offsetof(Unity_Services_Authentication_SignInWithExternalTokenRequest, SignInOnly) == 0x20, "Unity_Services_Authentication_SignInWithExternalTokenRequest.SignInOnly");
 
 }  // namespace pha::game

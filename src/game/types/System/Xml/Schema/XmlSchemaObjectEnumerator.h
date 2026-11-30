@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_IEnumerator;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaObjectEnumerator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_IEnumerator* enumerator;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaObjectEnumerator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* enumerator;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaObjectEnumerator");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaObjectEnumerator) == 0x18, "sizeof(System_Xml_Schema_XmlSchemaObjectEnumerator)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaObjectEnumerator, enumerator) == 0x10, "System_Xml_Schema_XmlSchemaObjectEnumerator.enumerator");
 
 }  // namespace pha::game

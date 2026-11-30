@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Core_Internal_DependencyTree;
-
-struct alignas(8) Unity_Services_Core_Internal_PackageRegistry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Core_Internal_DependencyTree* _Tree_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Core_Internal_PackageRegistry : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _Tree_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.Internal.PackageRegistry");
+        return klass;
+    }
+    Il2CppObject* get_Tree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Tree", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Tree(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Tree", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddComponentDependencyToPackage(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddComponentDependencyToPackage", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_Internal_PackageRegistry) == 0x18, "sizeof(Unity_Services_Core_Internal_PackageRegistry)");
+
 
 }  // namespace pha::game

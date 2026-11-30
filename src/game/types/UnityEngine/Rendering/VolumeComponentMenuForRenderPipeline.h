@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) UnityEngine_Rendering_VolumeComponentMenuForRenderPipeline : ::pha::game::UnityEngine_Rendering_VolumeComponentMenu {
-    Il2CppArray<::pha::game::System_Type*>* _pipelineTypes_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_VolumeComponentMenuForRenderPipeline : ::pha::game::UnityEngine_Rendering_VolumeComponentMenu {
+    Il2CppObject* _pipelineTypes_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.VolumeComponentMenuForRenderPipeline");
+        return klass;
+    }
+    Il2CppObject* get_pipelineTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pipelineTypes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_VolumeComponentMenuForRenderPipeline) == 0x20, "sizeof(UnityEngine_Rendering_VolumeComponentMenuForRenderPipeline)");
+
 
 }  // namespace pha::game

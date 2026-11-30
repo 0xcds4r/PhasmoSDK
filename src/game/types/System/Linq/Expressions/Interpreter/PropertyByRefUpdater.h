@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/Linq/Expressions/Interpreter/ByRefUpdater.h"
-#include "game/types/System/Nullable_LocalDefinition_.h"
 
 namespace pha::game {
 
@@ -30,13 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_PropertyInfo;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_PropertyByRefUpdater : ::pha::game::System_Linq_Expressions_Interpreter_ByRefUpdater {
-    ::pha::game::System_Nullable_LocalDefinition_ _object;  // 0x18
-    ::pha::game::System_Reflection_PropertyInfo* _property;  // 0x30
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_PropertyByRefUpdater : ::pha::game::System_Linq_Expressions_Interpreter_ByRefUpdater {
+    Il2CppObject* _object;  // 0x18
+    uint8_t _pad_0x20[0x10];
+    Il2CppObject* _property;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.PropertyByRefUpdater");
+        return klass;
+    }
+    void Update(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UndefineTemps(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UndefineTemps", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_PropertyByRefUpdater) == 0x38, "sizeof(System_Linq_Expressions_Interpreter_PropertyByRefUpdater)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_PropertyByRefUpdater, _object) == 0x18, "System_Linq_Expressions_Interpreter_PropertyByRefUpdater._object");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_PropertyByRefUpdater, _property) == 0x30, "System_Linq_Expressions_Interpreter_PropertyByRefUpdater._property");
 
 }  // namespace pha::game

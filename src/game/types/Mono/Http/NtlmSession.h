@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_Protocol_Ntlm_MessageBase;
-
-struct alignas(8) Mono_Http_NtlmSession : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Mono_Security_Protocol_Ntlm_MessageBase* message;  // 0x10
+#pragma pack(push, 1)
+struct Mono_Http_NtlmSession : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* message;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Http.NtlmSession");
+        return klass;
+    }
+    Il2CppObject* Authenticate(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Authenticate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Http_NtlmSession) == 0x18, "sizeof(Mono_Http_NtlmSession)");
+static_assert(offsetof(Mono_Http_NtlmSession, message) == 0x10, "Mono_Http_NtlmSession.message");
 
 }  // namespace pha::game

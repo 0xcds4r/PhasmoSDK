@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,77 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Mody_Actions_SimpleModyAction;
-
-struct alignas(8) Doozy_Runtime_UIManager_Modules_AudioSourceModule : ::pha::game::Doozy_Runtime_Mody_ModyModule {
-    ::pha::unity::AudioSource* Source;  // 0x38
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Play;  // 0x40
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Stop;  // 0x48
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Mute;  // 0x50
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Unmute;  // 0x58
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Pause;  // 0x60
-    ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Unpause;  // 0x68
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Modules_AudioSourceModule : ::pha::game::Doozy_Runtime_Mody_ModyModule {
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Modules.AudioSourceModule");
+        return klass;
+    }
+    void ExecutePauseSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePauseSource", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteSourceUnpause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteSourceUnpause", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteSourceUnmute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteSourceUnmute", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteSourcePlay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteSourcePlay", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteSourceStop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteSourceStop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ExecuteSourceMute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteSourceMute", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_hasSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Modules_AudioSourceModule) == 0x70, "sizeof(Doozy_Runtime_UIManager_Modules_AudioSourceModule)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AudioSourceModule, field_38) == 0x38, "Doozy_Runtime_UIManager_Modules_AudioSourceModule.field_38");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AudioSourceModule, field_40) == 0x40, "Doozy_Runtime_UIManager_Modules_AudioSourceModule.field_40");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AudioSourceModule, field_48) == 0x48, "Doozy_Runtime_UIManager_Modules_AudioSourceModule.field_48");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AudioSourceModule, field_50) == 0x50, "Doozy_Runtime_UIManager_Modules_AudioSourceModule.field_50");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AudioSourceModule, field_58) == 0x58, "Doozy_Runtime_UIManager_Modules_AudioSourceModule.field_58");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AudioSourceModule, field_60) == 0x60, "Doozy_Runtime_UIManager_Modules_AudioSourceModule.field_60");
+static_assert(offsetof(Doozy_Runtime_UIManager_Modules_AudioSourceModule, field_68) == 0x68, "Doozy_Runtime_UIManager_Modules_AudioSourceModule.field_68");
 
 }  // namespace pha::game

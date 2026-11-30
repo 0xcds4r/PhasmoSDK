@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,113 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Microphone : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Microphone : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Microphone");
+        return klass;
+    }
+    static int32_t GetMicrophoneDeviceIDFromName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMicrophoneDeviceIDFromName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* StartRecord(int32_t a0, bool a1, float a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartRecord", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void EndRecord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRecord", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool IsRecording(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsRecording", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t GetRecordPosition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRecordPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void GetDeviceCaps(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetDeviceCaps", {"System.Int32", "System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static Il2CppObject* Start(Il2CppString* a0, bool a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void End(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("End", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppString* get_devices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_devices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static bool IsRecording(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsRecording", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t GetPosition(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void GetDeviceCaps(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetDeviceCaps", {"System.String", "System.Int32", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t GetMicrophoneDeviceIDFromName_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMicrophoneDeviceIDFromName_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* StartRecord_Injected(int32_t a0, bool a1, float a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartRecord_Injected", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Microphone) == 0x10, "sizeof(UnityEngine_Microphone)");
+
 
 }  // namespace pha::game

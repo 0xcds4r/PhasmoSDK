@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/Signals/ProviderId.h"
+#include "game/types/Game/u__d1c__d22__d27__d25__d38__d34__d2c__d2f__d36_.h"
 
 namespace pha::game {
 
@@ -29,25 +30,158 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Signals_SignalProvider;
-struct Doozy_Runtime_Signals_SignalStream;
-struct Doozy_Runtime_Signals_StreamId;
-struct UnityEngine_Events_UnityAction_Signal_;
+struct u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_;
 
-struct alignas(8) Doozy_Runtime_Signals_SignalReceiver : ::pha::il2cpp::Il2CppObject {
-    int32_t ConnectionMode;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::Doozy_Runtime_Signals_ProviderId SignalProviderId;  // 0x18
-    ::pha::game::Doozy_Runtime_Signals_SignalProvider* ProviderReference;  // 0x30
-    ::pha::game::Doozy_Runtime_Signals_StreamId* StreamId;  // 0x38
-    ::pha::game::UnityEngine_Events_UnityAction_Signal_* _onSignal_k__BackingField;  // 0x40
-    ::pha::unity::GameObject* _signalSource_k__BackingField;  // 0x48
-    ::pha::game::Doozy_Runtime_Signals_SignalStream* _stream_k__BackingField;  // 0x50
-    bool _isConnected_k__BackingField;  // 0x58
-    bool _isDisconnecting_k__BackingField;  // 0x59
-    uint8_t _tail_0x5a[0x6];
+#pragma pack(push, 1)
+struct Doozy_Runtime_Signals_SignalReceiver : ::pha::game::u__d1c__d22__d27__d25__d38__d34__d2c__d2f__d36_ {
+    Il2CppObject* ConnectionMode;  // 0x10
+    Il2CppObject* SignalProviderId;  // 0x18
+    uint8_t _pad_0x20[0x10];
+    Il2CppObject* ProviderReference;  // 0x30
+    Il2CppObject* StreamId;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Signals.SignalReceiver");
+        return klass;
+    }
+    void set_isConnected(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isConnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isDisconnecting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isDisconnecting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_signalSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_signalSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_onSignal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onSignal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onSignal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onSignal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_streamId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::u__d1c__d22__d27__d25__d38__d34__d2c__d2f__d36_* Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1c__d22__d27__d25__d38__d34__d2c__d2f__d36_*>(this);
+    }
+    void set_streamConnection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_streamConnection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_stream(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stream", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_isDisconnecting(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isDisconnecting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d30__d2a__d2f__d28__d22__d24__d2a__d24__d3b_ get_streamConnection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_streamConnection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d30__d2a__d2f__d28__d22__d24__d2a__d24__d3b_>(this);
+    }
+    Il2CppObject* get_providerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_providerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_providerReference(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_providerReference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_providerReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_providerReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_streamId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_streamId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_* get_stream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_*>(this);
+    }
+    void set_providerId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_providerId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_signalSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_signalSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isConnected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Signals_SignalReceiver) == 0x60, "sizeof(Doozy_Runtime_Signals_SignalReceiver)");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalReceiver, ConnectionMode) == 0x10, "Doozy_Runtime_Signals_SignalReceiver.ConnectionMode");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalReceiver, SignalProviderId) == 0x18, "Doozy_Runtime_Signals_SignalReceiver.SignalProviderId");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalReceiver, ProviderReference) == 0x30, "Doozy_Runtime_Signals_SignalReceiver.ProviderReference");
+static_assert(offsetof(Doozy_Runtime_Signals_SignalReceiver, StreamId) == 0x38, "Doozy_Runtime_Signals_SignalReceiver.StreamId");
 
 }  // namespace pha::game

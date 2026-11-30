@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,122 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_MarshalByRefObject;
-struct System_Runtime_Remoting_Contexts_Context;
-struct System_Runtime_Remoting_Identity;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Remoting_Proxies_RealProxy : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Type* class_to_proxy;  // 0x10
-    ::pha::game::System_Runtime_Remoting_Contexts_Context* _targetContext;  // 0x18
-    ::pha::game::System_MarshalByRefObject* _server;  // 0x20
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Proxies_RealProxy : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* class_to_proxy;  // 0x10
+    Il2CppObject* _targetContext;  // 0x18
+    Il2CppObject* _server;  // 0x20
     int32_t _targetDomainId;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::il2cpp::Il2CppString* _targetUri;  // 0x30
-    ::pha::game::System_Runtime_Remoting_Identity* _objectIdentity;  // 0x38
+    Il2CppString* _targetUri;  // 0x30
+    Il2CppObject* _objectIdentity;  // 0x38
     Il2CppObject* _objTP;  // 0x40
     Il2CppObject* _stubData;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Proxies.RealProxy");
+        return klass;
+    }
+    static Il2CppObject* InternalGetProxyType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetProxyType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* GetProxiedType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetProxiedType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_ObjectIdentity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectIdentity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ObjectIdentity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ObjectIdentity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Invoke(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* PrivateInvoke(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrivateInvoke", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    Il2CppObject* InternalGetTransparentProxy(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalGetTransparentProxy", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetTransparentProxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTransparentProxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AttachServer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttachServer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTargetDomain(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTargetDomain", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetAppDomainTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAppDomainTarget", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* ProcessResponse(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessResponse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Proxies_RealProxy) == 0x50, "sizeof(System_Runtime_Remoting_Proxies_RealProxy)");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_RealProxy, class_to_proxy) == 0x10, "System_Runtime_Remoting_Proxies_RealProxy.class_to_proxy");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_RealProxy, _targetContext) == 0x18, "System_Runtime_Remoting_Proxies_RealProxy._targetContext");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_RealProxy, _server) == 0x20, "System_Runtime_Remoting_Proxies_RealProxy._server");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_RealProxy, _targetDomainId) == 0x28, "System_Runtime_Remoting_Proxies_RealProxy._targetDomainId");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_RealProxy, _targetUri) == 0x30, "System_Runtime_Remoting_Proxies_RealProxy._targetUri");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_RealProxy, _objectIdentity) == 0x38, "System_Runtime_Remoting_Proxies_RealProxy._objectIdentity");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_RealProxy, _objTP) == 0x40, "System_Runtime_Remoting_Proxies_RealProxy._objTP");
+static_assert(offsetof(System_Runtime_Remoting_Proxies_RealProxy, _stubData) == 0x48, "System_Runtime_Remoting_Proxies_RealProxy._stubData");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,27 +30,291 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_BaseInputModule_;
-struct UnityEngine_EventSystems_BaseEventData;
-struct UnityEngine_EventSystems_BaseInputModule;
-
-struct alignas(8) UnityEngine_EventSystems_EventSystem : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
-    ::pha::game::System_Collections_Generic_List_BaseInputModule_* m_SystemInputModules;  // 0x20
-    ::pha::game::UnityEngine_EventSystems_BaseInputModule* m_CurrentInputModule;  // 0x28
-    ::pha::unity::GameObject* m_FirstSelected;  // 0x30
+#pragma pack(push, 1)
+struct UnityEngine_EventSystems_EventSystem : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
+    Il2CppObject* m_SystemInputModules;  // 0x20
+    Il2CppObject* m_CurrentInputModule;  // 0x28
+    Il2CppObject* m_FirstSelected;  // 0x30
     bool m_sendNavigationEvents;  // 0x38
     uint8_t _pad_0x39[0x3];
     int32_t m_DragThreshold;  // 0x3c
-    ::pha::unity::GameObject* m_CurrentSelected;  // 0x40
+    Il2CppObject* m_CurrentSelected;  // 0x40
     bool m_HasFocus;  // 0x48
     bool m_SelectionGuard;  // 0x49
     uint8_t _pad_0x4a[0x6];
-    ::pha::game::UnityEngine_EventSystems_BaseEventData* m_DummyData;  // 0x50
+    Il2CppObject* m_DummyData;  // 0x50
     bool m_Started;  // 0x58
     bool m_IsTrackingUIToolkitPanels;  // 0x59
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.EventSystem");
+        return klass;
+    }
+    static Il2CppObject* get_current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void set_current(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_current", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool get_sendNavigationEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sendNavigationEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_sendNavigationEvents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_sendNavigationEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_pixelDragThreshold() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pixelDragThreshold", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_pixelDragThreshold(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_pixelDragThreshold", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_currentInputModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentInputModule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_firstSelectedGameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstSelectedGameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_firstSelectedGameObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_firstSelectedGameObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_currentSelectedGameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentSelectedGameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lastSelectedGameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lastSelectedGameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isFocused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isFocused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdateModules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateModules", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_alreadySelecting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alreadySelecting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetSelectedGameObject(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSelectedGameObject", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_baseEventDataCache() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_baseEventDataCache", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetSelectedGameObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSelectedGameObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t RaycastComparer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaycastComparer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    void RaycastAll(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaycastAll", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsPointerOverGameObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPointerOverGameObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsPointerOverGameObject(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPointerOverGameObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_isUIToolkitActiveEventSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isUIToolkitActiveEventSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_sendUIToolkitEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sendUIToolkitEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_createUIToolkitPanelGameObjectsOnStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_createUIToolkitPanelGameObjectsOnStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void SetUITookitEventSystemOverride(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUITookitEventSystemOverride", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void StartTrackingUIToolkitPanels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartTrackingUIToolkitPanels", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopTrackingUIToolkitPanels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopTrackingUIToolkitPanels", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateUIToolkitPanelGameObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUIToolkitPanelGameObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TickModules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TickModules", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationFocus(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ChangeEventModule(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeEventModule", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x5a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EventSystems_EventSystem) == 0x60, "sizeof(UnityEngine_EventSystems_EventSystem)");
+static_assert(offsetof(UnityEngine_EventSystems_EventSystem, m_SystemInputModules) == 0x20, "UnityEngine_EventSystems_EventSystem.m_SystemInputModules");
+static_assert(offsetof(UnityEngine_EventSystems_EventSystem, m_CurrentInputModule) == 0x28, "UnityEngine_EventSystems_EventSystem.m_CurrentInputModule");
+static_assert(offsetof(UnityEngine_EventSystems_EventSystem, m_FirstSelected) == 0x30, "UnityEngine_EventSystems_EventSystem.m_FirstSelected");
+static_assert(offsetof(UnityEngine_EventSystems_EventSystem, m_sendNavigationEvents) == 0x38, "UnityEngine_EventSystems_EventSystem.m_sendNavigationEvents");
+static_assert(offsetof(UnityEngine_EventSystems_EventSystem, m_DragThreshold) == 0x3c, "UnityEngine_EventSystems_EventSystem.m_DragThreshold");
+static_assert(offsetof(UnityEngine_EventSystems_EventSystem, m_CurrentSelected) == 0x40, "UnityEngine_EventSystems_EventSystem.m_CurrentSelected");
+static_assert(offsetof(UnityEngine_EventSystems_EventSystem, m_HasFocus) == 0x48, "UnityEngine_EventSystems_EventSystem.m_HasFocus");
+static_assert(offsetof(UnityEngine_EventSystems_EventSystem, m_SelectionGuard) == 0x49, "UnityEngine_EventSystems_EventSystem.m_SelectionGuard");
+static_assert(offsetof(UnityEngine_EventSystems_EventSystem, m_DummyData) == 0x50, "UnityEngine_EventSystems_EventSystem.m_DummyData");
+static_assert(offsetof(UnityEngine_EventSystems_EventSystem, m_Started) == 0x58, "UnityEngine_EventSystems_EventSystem.m_Started");
+static_assert(offsetof(UnityEngine_EventSystems_EventSystem, m_IsTrackingUIToolkitPanels) == 0x59, "UnityEngine_EventSystems_EventSystem.m_IsTrackingUIToolkitPanels");
 
 }  // namespace pha::game

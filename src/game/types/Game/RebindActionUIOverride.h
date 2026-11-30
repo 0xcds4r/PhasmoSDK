@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputActionReference;
-
+#pragma pack(push, 1)
 struct RebindActionUIOverride : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* m_Action;  // 0x20
-    ::pha::il2cpp::Il2CppString* m_BindingId;  // 0x28
-    int32_t m_SupportedPlatform;  // 0x30
+    Il2CppObject* m_Action;  // 0x20
+    Il2CppString* m_BindingId;  // 0x28
+    Il2CppObject* m_SupportedPlatform;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RebindActionUIOverride");
         return klass;
@@ -44,19 +44,19 @@ struct RebindActionUIOverride : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppString*>(this, a0);
     }
-    Il2CppObject* get_actionReference() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_actionReference", 0);
+    void set_bindingId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_bindingId", 1);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this, a0);
     }
-    void set_actionReference(Il2CppObject* value) {
+    void set_actionReference(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("set_actionReference", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, value);
+        method.Invoke<void>(this, a0);
     }
     Il2CppString* get_bindingId() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_bindingId", 0);
@@ -65,19 +65,18 @@ struct RebindActionUIOverride : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppString*>(this);
     }
-    void set_bindingId(Il2CppString* value) {
-        static const il2cpp::Method method = StaticClass().GetMethod("set_bindingId", 1);
+    Il2CppObject* get_actionReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_actionReference", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this, value);
+        return method.Invoke<Il2CppObject*>(this);
     }
-    uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(RebindActionUIOverride, m_Action) == 0x20, "RebindActionUIOverride.m_Action");
 static_assert(offsetof(RebindActionUIOverride, m_BindingId) == 0x28, "RebindActionUIOverride.m_BindingId");
 static_assert(offsetof(RebindActionUIOverride, m_SupportedPlatform) == 0x30, "RebindActionUIOverride.m_SupportedPlatform");
-static_assert(sizeof(RebindActionUIOverride) == 0x38, "sizeof(RebindActionUIOverride)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,18 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/TMPro/Extents.h"
-#include "game/types/TMPro/TMP_FontStyleStack.h"
-#include "game/types/TMPro/TMP_LineInfo.h"
-#include "game/types/TMPro/TMP_TextProcessingStack_Color32_.h"
-#include "game/types/TMPro/TMP_TextProcessingStack_FontWeight_.h"
-#include "game/types/TMPro/TMP_TextProcessingStack_HighlightState_.h"
-#include "game/types/TMPro/TMP_TextProcessingStack_HorizontalAlignmentOptions_.h"
-#include "game/types/TMPro/TMP_TextProcessingStack_MaterialReference_.h"
-#include "game/types/TMPro/TMP_TextProcessingStack_TMP_ColorGradient_.h"
-#include "game/types/TMPro/TMP_TextProcessingStack_float_.h"
-#include "game/types/TMPro/TMP_TextProcessingStack_int_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -39,85 +28,173 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_FontAsset;
-struct TMPro_TMP_SpriteAsset;
-struct TMPro_TMP_TextInfo;
-struct UnityEngine_Material;
-
+#pragma pack(push, 1)
 struct TMPro_WordWrapState {
     int32_t previous_WordBreak;  // 0x0
     int32_t total_CharacterCount;  // 0x4
     int32_t visible_CharacterCount;  // 0x8
-    int32_t visible_SpriteCount;  // 0xc
-    int32_t visible_LinkCount;  // 0x10
-    int32_t firstCharacterIndex;  // 0x14
-    int32_t firstVisibleCharacterIndex;  // 0x18
-    int32_t lastCharacterIndex;  // 0x1c
-    int32_t lastVisibleCharIndex;  // 0x20
-    int32_t lineNumber;  // 0x24
-    float maxCapHeight;  // 0x28
-    float maxAscender;  // 0x2c
-    float maxDescender;  // 0x30
-    float startOfLineAscender;  // 0x34
-    float maxLineAscender;  // 0x38
-    float maxLineDescender;  // 0x3c
-    float pageAscender;  // 0x40
-    int32_t horizontalAlignment;  // 0x44
-    float marginLeft;  // 0x48
-    float marginRight;  // 0x4c
-    float xAdvance;  // 0x50
-    float preferredWidth;  // 0x54
-    float preferredHeight;  // 0x58
-    float previousLineScale;  // 0x5c
-    int32_t wordCount;  // 0x60
-    int32_t fontStyle;  // 0x64
-    int32_t italicAngle;  // 0x68
-    float fontScaleMultiplier;  // 0x6c
-    float currentFontSize;  // 0x70
-    float baselineOffset;  // 0x74
-    float lineOffset;  // 0x78
-    bool isDrivenLineSpacing;  // 0x7c
-    uint8_t _pad_0x7d[0x3];
-    float glyphHorizontalAdvanceAdjustment;  // 0x80
-    float cSpace;  // 0x84
-    float mSpace;  // 0x88
-    uint8_t _pad_0x8c[0x4];
-    ::pha::game::TMPro_TMP_TextInfo* textInfo;  // 0x90
-    ::pha::game::TMPro_TMP_LineInfo lineInfo;  // 0x98
-    ::pha::unity::Color32 vertexColor;  // 0xf8
-    ::pha::unity::Color32 underlineColor;  // 0xfc
-    ::pha::unity::Color32 strikethroughColor;  // 0x100
-    ::pha::unity::Color32 highlightColor;  // 0x104
-    ::pha::game::TMPro_TMP_FontStyleStack basicStyleStack;  // 0x108
-    uint8_t _pad_0x112[0x6];
-    ::pha::game::TMPro_TMP_TextProcessingStack_int_ italicAngleStack;  // 0x118
-    ::pha::game::TMPro_TMP_TextProcessingStack_Color32_ colorStack;  // 0x138
-    ::pha::game::TMPro_TMP_TextProcessingStack_Color32_ underlineColorStack;  // 0x158
-    ::pha::game::TMPro_TMP_TextProcessingStack_Color32_ strikethroughColorStack;  // 0x178
-    ::pha::game::TMPro_TMP_TextProcessingStack_Color32_ highlightColorStack;  // 0x198
-    ::pha::game::TMPro_TMP_TextProcessingStack_HighlightState_ highlightStateStack;  // 0x1b8
-    ::pha::game::TMPro_TMP_TextProcessingStack_TMP_ColorGradient_ colorGradientStack;  // 0x1f0
-    ::pha::game::TMPro_TMP_TextProcessingStack_float_ sizeStack;  // 0x218
-    ::pha::game::TMPro_TMP_TextProcessingStack_float_ indentStack;  // 0x238
-    ::pha::game::TMPro_TMP_TextProcessingStack_FontWeight_ fontWeightStack;  // 0x258
-    ::pha::game::TMPro_TMP_TextProcessingStack_int_ styleStack;  // 0x278
-    ::pha::game::TMPro_TMP_TextProcessingStack_float_ baselineStack;  // 0x298
-    ::pha::game::TMPro_TMP_TextProcessingStack_int_ actionStack;  // 0x2b8
-    ::pha::game::TMPro_TMP_TextProcessingStack_MaterialReference_ materialReferenceStack;  // 0x2d8
-    ::pha::game::TMPro_TMP_TextProcessingStack_HorizontalAlignmentOptions_ lineJustificationStack;  // 0x330
-    int32_t spriteAnimationID;  // 0x350
-    uint8_t _pad_0x354[0x4];
-    ::pha::game::TMPro_TMP_FontAsset* currentFontAsset;  // 0x358
-    ::pha::game::TMPro_TMP_SpriteAsset* currentSpriteAsset;  // 0x360
-    ::pha::game::UnityEngine_Material* currentMaterial;  // 0x368
-    int32_t currentMaterialIndex;  // 0x370
-    uint8_t _pad_0x374[0x4];
-    ::pha::game::TMPro_Extents meshExtents;  // 0x378
-    bool tagNoParsing;  // 0x388
-    bool isNonBreakingSpace;  // 0x389
-    uint8_t _tail_0x38a[0x6];
+    int32_t visibleSpaceCount;  // 0xc
+    int32_t visible_SpriteCount;  // 0x10
+    int32_t visible_LinkCount;  // 0x14
+    int32_t firstCharacterIndex;  // 0x18
+    int32_t firstVisibleCharacterIndex;  // 0x1c
+    int32_t lastCharacterIndex;  // 0x20
+    int32_t lastVisibleCharIndex;  // 0x24
+    int32_t lineNumber;  // 0x28
+    float maxCapHeight;  // 0x2c
+    float maxAscender;  // 0x30
+    float maxDescender;  // 0x34
+    float startOfLineAscender;  // 0x38
+    float maxLineAscender;  // 0x3c
+    float maxLineDescender;  // 0x40
+    float pageAscender;  // 0x44
+    Il2CppObject* horizontalAlignment;  // 0x48
+    float marginLeft() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
+    float marginRight;  // 0x50
+    float xAdvance;  // 0x54
+    float preferredWidth;  // 0x58
+    float preferredHeight;  // 0x5c
+    float renderedWidth;  // 0x60
+    float renderedHeight;  // 0x64
+    float previousLineScale;  // 0x68
+    int32_t wordCount;  // 0x6c
+    Il2CppObject* fontStyle;  // 0x70
+    int32_t italicAngle() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x74, sizeof(value)); return value; }
+    float fontScaleMultiplier;  // 0x78
+    float currentFontSize;  // 0x7c
+    float baselineOffset;  // 0x80
+    float lineOffset;  // 0x84
+    bool isDrivenLineSpacing;  // 0x88
+    uint8_t _pad_0x89[0x3];
+    int32_t lastBaseGlyphIndex;  // 0x8c
+    float cSpace;  // 0x90
+    float mSpace;  // 0x94
+    Il2CppObject* textInfo;  // 0x98
+    Il2CppObject* lineInfo;  // 0xa0
+    uint8_t _pad_0xa8[0x58];
+    Il2CppObject* vertexColor;  // 0x100
+    Il2CppObject* underlineColor() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x104, sizeof(value)); return value; }
+    Il2CppObject* strikethroughColor;  // 0x108
+    Il2CppObject* highlightState() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x10c, sizeof(value)); return value; }
+    uint8_t _pad_0x110[0x10];
+    Il2CppObject* basicStyleStack;  // 0x120
+    uint8_t _pad_0x128[0x8];
+    Il2CppObject* italicAngleStack;  // 0x130
+    uint8_t _pad_0x138[0x18];
+    Il2CppObject* colorStack;  // 0x150
+    uint8_t _pad_0x158[0x18];
+    Il2CppObject* underlineColorStack;  // 0x170
+    uint8_t _pad_0x178[0x18];
+    Il2CppObject* strikethroughColorStack;  // 0x190
+    uint8_t _pad_0x198[0x18];
+    Il2CppObject* highlightColorStack;  // 0x1b0
+    uint8_t _pad_0x1b8[0x18];
+    Il2CppObject* highlightStateStack;  // 0x1d0
+    uint8_t _pad_0x1d8[0x28];
+    Il2CppObject* colorGradientStack;  // 0x200
+    uint8_t _pad_0x208[0x20];
+    Il2CppObject* sizeStack;  // 0x228
+    uint8_t _pad_0x230[0x18];
+    Il2CppObject* indentStack;  // 0x248
+    uint8_t _pad_0x250[0x18];
+    Il2CppObject* fontWeightStack;  // 0x268
+    uint8_t _pad_0x270[0x18];
+    Il2CppObject* styleStack;  // 0x288
+    uint8_t _pad_0x290[0x18];
+    Il2CppObject* baselineStack;  // 0x2a8
+    uint8_t _pad_0x2b0[0x18];
+    Il2CppObject* actionStack;  // 0x2c8
+    uint8_t _pad_0x2d0[0x18];
+    Il2CppObject* materialReferenceStack;  // 0x2e8
+    uint8_t _pad_0x2f0[0x50];
+    Il2CppObject* lineJustificationStack;  // 0x340
+    uint8_t _pad_0x348[0x18];
+    int32_t spriteAnimationID;  // 0x360
+    uint8_t _pad_0x364[0x4];
+    Il2CppObject* currentFontAsset;  // 0x368
+    Il2CppObject* currentSpriteAsset;  // 0x370
+    Il2CppObject* currentMaterial;  // 0x378
+    int32_t currentMaterialIndex;  // 0x380
+    Il2CppObject* meshExtents;  // 0x384
+    uint8_t _pad_0x38c[0x8];
+    bool tagNoParsing;  // 0x394
+    bool isNonBreakingSpace;  // 0x395
+    uint8_t _pad_0x396[0x2];
+    Il2CppObject* fxRotation;  // 0x398
+    uint8_t _pad_0x3a0[0x8];
+    Il2CppObject* fxScale;  // 0x3a8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.WordWrapState");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_WordWrapState) == 0x390, "sizeof(TMPro_WordWrapState)");
+static_assert(offsetof(TMPro_WordWrapState, previous_WordBreak) == 0x0, "TMPro_WordWrapState.previous_WordBreak");
+static_assert(offsetof(TMPro_WordWrapState, total_CharacterCount) == 0x4, "TMPro_WordWrapState.total_CharacterCount");
+static_assert(offsetof(TMPro_WordWrapState, visible_CharacterCount) == 0x8, "TMPro_WordWrapState.visible_CharacterCount");
+static_assert(offsetof(TMPro_WordWrapState, visibleSpaceCount) == 0xc, "TMPro_WordWrapState.visibleSpaceCount");
+static_assert(offsetof(TMPro_WordWrapState, visible_SpriteCount) == 0x10, "TMPro_WordWrapState.visible_SpriteCount");
+static_assert(offsetof(TMPro_WordWrapState, visible_LinkCount) == 0x14, "TMPro_WordWrapState.visible_LinkCount");
+static_assert(offsetof(TMPro_WordWrapState, firstCharacterIndex) == 0x18, "TMPro_WordWrapState.firstCharacterIndex");
+static_assert(offsetof(TMPro_WordWrapState, firstVisibleCharacterIndex) == 0x1c, "TMPro_WordWrapState.firstVisibleCharacterIndex");
+static_assert(offsetof(TMPro_WordWrapState, lastCharacterIndex) == 0x20, "TMPro_WordWrapState.lastCharacterIndex");
+static_assert(offsetof(TMPro_WordWrapState, lastVisibleCharIndex) == 0x24, "TMPro_WordWrapState.lastVisibleCharIndex");
+static_assert(offsetof(TMPro_WordWrapState, lineNumber) == 0x28, "TMPro_WordWrapState.lineNumber");
+static_assert(offsetof(TMPro_WordWrapState, maxCapHeight) == 0x2c, "TMPro_WordWrapState.maxCapHeight");
+static_assert(offsetof(TMPro_WordWrapState, maxAscender) == 0x30, "TMPro_WordWrapState.maxAscender");
+static_assert(offsetof(TMPro_WordWrapState, maxDescender) == 0x34, "TMPro_WordWrapState.maxDescender");
+static_assert(offsetof(TMPro_WordWrapState, startOfLineAscender) == 0x38, "TMPro_WordWrapState.startOfLineAscender");
+static_assert(offsetof(TMPro_WordWrapState, maxLineAscender) == 0x3c, "TMPro_WordWrapState.maxLineAscender");
+static_assert(offsetof(TMPro_WordWrapState, maxLineDescender) == 0x40, "TMPro_WordWrapState.maxLineDescender");
+static_assert(offsetof(TMPro_WordWrapState, pageAscender) == 0x44, "TMPro_WordWrapState.pageAscender");
+static_assert(offsetof(TMPro_WordWrapState, horizontalAlignment) == 0x48, "TMPro_WordWrapState.horizontalAlignment");
+static_assert(offsetof(TMPro_WordWrapState, marginRight) == 0x50, "TMPro_WordWrapState.marginRight");
+static_assert(offsetof(TMPro_WordWrapState, xAdvance) == 0x54, "TMPro_WordWrapState.xAdvance");
+static_assert(offsetof(TMPro_WordWrapState, preferredWidth) == 0x58, "TMPro_WordWrapState.preferredWidth");
+static_assert(offsetof(TMPro_WordWrapState, preferredHeight) == 0x5c, "TMPro_WordWrapState.preferredHeight");
+static_assert(offsetof(TMPro_WordWrapState, renderedWidth) == 0x60, "TMPro_WordWrapState.renderedWidth");
+static_assert(offsetof(TMPro_WordWrapState, renderedHeight) == 0x64, "TMPro_WordWrapState.renderedHeight");
+static_assert(offsetof(TMPro_WordWrapState, previousLineScale) == 0x68, "TMPro_WordWrapState.previousLineScale");
+static_assert(offsetof(TMPro_WordWrapState, wordCount) == 0x6c, "TMPro_WordWrapState.wordCount");
+static_assert(offsetof(TMPro_WordWrapState, fontStyle) == 0x70, "TMPro_WordWrapState.fontStyle");
+static_assert(offsetof(TMPro_WordWrapState, fontScaleMultiplier) == 0x78, "TMPro_WordWrapState.fontScaleMultiplier");
+static_assert(offsetof(TMPro_WordWrapState, currentFontSize) == 0x7c, "TMPro_WordWrapState.currentFontSize");
+static_assert(offsetof(TMPro_WordWrapState, baselineOffset) == 0x80, "TMPro_WordWrapState.baselineOffset");
+static_assert(offsetof(TMPro_WordWrapState, lineOffset) == 0x84, "TMPro_WordWrapState.lineOffset");
+static_assert(offsetof(TMPro_WordWrapState, isDrivenLineSpacing) == 0x88, "TMPro_WordWrapState.isDrivenLineSpacing");
+static_assert(offsetof(TMPro_WordWrapState, lastBaseGlyphIndex) == 0x8c, "TMPro_WordWrapState.lastBaseGlyphIndex");
+static_assert(offsetof(TMPro_WordWrapState, cSpace) == 0x90, "TMPro_WordWrapState.cSpace");
+static_assert(offsetof(TMPro_WordWrapState, mSpace) == 0x94, "TMPro_WordWrapState.mSpace");
+static_assert(offsetof(TMPro_WordWrapState, textInfo) == 0x98, "TMPro_WordWrapState.textInfo");
+static_assert(offsetof(TMPro_WordWrapState, lineInfo) == 0xa0, "TMPro_WordWrapState.lineInfo");
+static_assert(offsetof(TMPro_WordWrapState, vertexColor) == 0x100, "TMPro_WordWrapState.vertexColor");
+static_assert(offsetof(TMPro_WordWrapState, strikethroughColor) == 0x108, "TMPro_WordWrapState.strikethroughColor");
+static_assert(offsetof(TMPro_WordWrapState, basicStyleStack) == 0x120, "TMPro_WordWrapState.basicStyleStack");
+static_assert(offsetof(TMPro_WordWrapState, italicAngleStack) == 0x130, "TMPro_WordWrapState.italicAngleStack");
+static_assert(offsetof(TMPro_WordWrapState, colorStack) == 0x150, "TMPro_WordWrapState.colorStack");
+static_assert(offsetof(TMPro_WordWrapState, underlineColorStack) == 0x170, "TMPro_WordWrapState.underlineColorStack");
+static_assert(offsetof(TMPro_WordWrapState, strikethroughColorStack) == 0x190, "TMPro_WordWrapState.strikethroughColorStack");
+static_assert(offsetof(TMPro_WordWrapState, highlightColorStack) == 0x1b0, "TMPro_WordWrapState.highlightColorStack");
+static_assert(offsetof(TMPro_WordWrapState, highlightStateStack) == 0x1d0, "TMPro_WordWrapState.highlightStateStack");
+static_assert(offsetof(TMPro_WordWrapState, colorGradientStack) == 0x200, "TMPro_WordWrapState.colorGradientStack");
+static_assert(offsetof(TMPro_WordWrapState, sizeStack) == 0x228, "TMPro_WordWrapState.sizeStack");
+static_assert(offsetof(TMPro_WordWrapState, indentStack) == 0x248, "TMPro_WordWrapState.indentStack");
+static_assert(offsetof(TMPro_WordWrapState, fontWeightStack) == 0x268, "TMPro_WordWrapState.fontWeightStack");
+static_assert(offsetof(TMPro_WordWrapState, styleStack) == 0x288, "TMPro_WordWrapState.styleStack");
+static_assert(offsetof(TMPro_WordWrapState, baselineStack) == 0x2a8, "TMPro_WordWrapState.baselineStack");
+static_assert(offsetof(TMPro_WordWrapState, actionStack) == 0x2c8, "TMPro_WordWrapState.actionStack");
+static_assert(offsetof(TMPro_WordWrapState, materialReferenceStack) == 0x2e8, "TMPro_WordWrapState.materialReferenceStack");
+static_assert(offsetof(TMPro_WordWrapState, lineJustificationStack) == 0x340, "TMPro_WordWrapState.lineJustificationStack");
+static_assert(offsetof(TMPro_WordWrapState, spriteAnimationID) == 0x360, "TMPro_WordWrapState.spriteAnimationID");
+static_assert(offsetof(TMPro_WordWrapState, currentFontAsset) == 0x368, "TMPro_WordWrapState.currentFontAsset");
+static_assert(offsetof(TMPro_WordWrapState, currentSpriteAsset) == 0x370, "TMPro_WordWrapState.currentSpriteAsset");
+static_assert(offsetof(TMPro_WordWrapState, currentMaterial) == 0x378, "TMPro_WordWrapState.currentMaterial");
+static_assert(offsetof(TMPro_WordWrapState, currentMaterialIndex) == 0x380, "TMPro_WordWrapState.currentMaterialIndex");
+static_assert(offsetof(TMPro_WordWrapState, meshExtents) == 0x384, "TMPro_WordWrapState.meshExtents");
+static_assert(offsetof(TMPro_WordWrapState, tagNoParsing) == 0x394, "TMPro_WordWrapState.tagNoParsing");
+static_assert(offsetof(TMPro_WordWrapState, isNonBreakingSpace) == 0x395, "TMPro_WordWrapState.isNonBreakingSpace");
+static_assert(offsetof(TMPro_WordWrapState, fxRotation) == 0x398, "TMPro_WordWrapState.fxRotation");
+static_assert(offsetof(TMPro_WordWrapState, fxScale) == 0x3a8, "TMPro_WordWrapState.fxScale");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,78 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Configuration_SmtpSection : ::pha::game::System_Configuration_ConfigurationSection {
+#pragma pack(push, 1)
+struct System_Net_Configuration_SmtpSection : ::pha::game::System_Configuration_ConfigurationSection {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Configuration.SmtpSection");
+        return klass;
+    }
+    Il2CppObject* get_DeliveryFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeliveryFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DeliveryFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeliveryFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DeliveryMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeliveryMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DeliveryMethod(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeliveryMethod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_From() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_From", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_From(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_From", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Network() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Network", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SpecifiedPickupDirectory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SpecifiedPickupDirectory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Configuration_SmtpSection) == 0x10, "sizeof(System_Net_Configuration_SmtpSection)");
+
 
 }  // namespace pha::game

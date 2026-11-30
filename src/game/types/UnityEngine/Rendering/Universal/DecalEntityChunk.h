@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Jobs/TransformAccessArray.h"
 #include "game/types/UnityEngine/Rendering/Universal/DecalChunk.h"
-#include "game/types/Unity/Collections/NativeArray_DecalEntity_.h"
 
 namespace pha::game {
 
@@ -31,16 +30,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Rendering_Universal_DecalProjector;
-
-struct alignas(8) UnityEngine_Rendering_Universal_DecalEntityChunk : ::pha::game::UnityEngine_Rendering_Universal_DecalChunk {
-    ::pha::game::UnityEngine_Material* material;  // 0x28
-    ::pha::game::Unity_Collections_NativeArray_DecalEntity_ decalEntities;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_Rendering_Universal_DecalProjector*>* decalProjectors;  // 0x40
-    ::pha::game::UnityEngine_Jobs_TransformAccessArray transformAccessArray;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalEntityChunk : ::pha::game::UnityEngine_Rendering_Universal_DecalChunk {
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* material;  // 0x28
+    Il2CppObject* decalEntities;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* decalProjectors;  // 0x40
+    Il2CppObject* transformAccessArray;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalEntityChunk");
+        return klass;
+    }
+    void Push() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Push", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveAtSwapBack(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAtSwapBack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetCapacity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCapacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalEntityChunk) == 0x50, "sizeof(UnityEngine_Rendering_Universal_DecalEntityChunk)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityChunk, material) == 0x28, "UnityEngine_Rendering_Universal_DecalEntityChunk.material");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityChunk, decalEntities) == 0x30, "UnityEngine_Rendering_Universal_DecalEntityChunk.decalEntities");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityChunk, decalProjectors) == 0x40, "UnityEngine_Rendering_Universal_DecalEntityChunk.decalProjectors");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityChunk, transformAccessArray) == 0x48, "UnityEngine_Rendering_Universal_DecalEntityChunk.transformAccessArray");
 
 }  // namespace pha::game

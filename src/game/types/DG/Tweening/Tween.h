@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,33 +30,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_EaseFunction;
-struct DG_Tweening_Sequence;
-struct DG_Tweening_TweenCallback;
-struct DG_Tweening_TweenCallback_int_;
-struct System_Type;
-
-struct alignas(8) DG_Tweening_Tween : ::pha::game::DG_Tweening_Core_ABSSequentiable {
+#pragma pack(push, 1)
+struct DG_Tweening_Tween : ::pha::game::DG_Tweening_Core_ABSSequentiable {
     float timeScale;  // 0x28
     bool isBackwards;  // 0x2c
     bool isInverted;  // 0x2d
     uint8_t _pad_0x2e[0x2];
     Il2CppObject* id;  // 0x30
-    ::pha::il2cpp::Il2CppString* stringId;  // 0x38
+    Il2CppString* stringId;  // 0x38
     int32_t intId;  // 0x40
     uint8_t _pad_0x44[0x4];
     Il2CppObject* target;  // 0x48
-    int32_t updateType;  // 0x50
-    bool isIndependentUpdate;  // 0x54
-    uint8_t _pad_0x55[0x3];
-    ::pha::game::DG_Tweening_TweenCallback* onPlay;  // 0x58
-    ::pha::game::DG_Tweening_TweenCallback* onPause;  // 0x60
-    ::pha::game::DG_Tweening_TweenCallback* onRewind;  // 0x68
-    ::pha::game::DG_Tweening_TweenCallback* onUpdate;  // 0x70
-    ::pha::game::DG_Tweening_TweenCallback* onStepComplete;  // 0x78
-    ::pha::game::DG_Tweening_TweenCallback* onComplete;  // 0x80
-    ::pha::game::DG_Tweening_TweenCallback* onKill;  // 0x88
-    ::pha::game::DG_Tweening_TweenCallback_int_* onWaypointChange;  // 0x90
+    Il2CppObject* updateType;  // 0x50
+    bool isIndependentUpdate() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x54, sizeof(value)); return value; }
+    Il2CppObject* onPlay;  // 0x58
+    Il2CppObject* onPause;  // 0x60
+    Il2CppObject* onRewind;  // 0x68
+    Il2CppObject* onUpdate;  // 0x70
+    Il2CppObject* onStepComplete;  // 0x78
+    Il2CppObject* onComplete;  // 0x80
+    Il2CppObject* onKill;  // 0x88
+    Il2CppObject* onWaypointChange;  // 0x90
     bool isFrom;  // 0x98
     bool isBlendable;  // 0x99
     bool isRecyclable;  // 0x9a
@@ -64,29 +59,27 @@ struct alignas(8) DG_Tweening_Tween : ::pha::game::DG_Tweening_Core_ABSSequentia
     uint8_t _pad_0x9d[0x3];
     float duration;  // 0xa0
     int32_t loops;  // 0xa4
-    int32_t loopType;  // 0xa8
-    float delay;  // 0xac
-    bool _isRelative_k__BackingField;  // 0xb0
-    uint8_t _pad_0xb1[0x3];
-    int32_t easeType;  // 0xb4
-    ::pha::game::DG_Tweening_EaseFunction* customEase;  // 0xb8
+    Il2CppObject* loopType;  // 0xa8
+    float delay() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xac, sizeof(value)); return value; }
+    uint8_t _pad_0xb0[0x4];
+    Il2CppObject* easeType;  // 0xb4
+    Il2CppObject* customEase() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xb8, sizeof(value)); return value; }
+    uint8_t _pad_0xbc[0x4];
     float easeOvershootOrAmplitude;  // 0xc0
     float easePeriod;  // 0xc4
-    ::pha::il2cpp::Il2CppString* debugTargetId;  // 0xc8
-    ::pha::game::System_Type* typeofT1;  // 0xd0
-    ::pha::game::System_Type* typeofT2;  // 0xd8
-    ::pha::game::System_Type* typeofTPlugOptions;  // 0xe0
-    bool _active_k__BackingField;  // 0xe8
+    Il2CppString* debugTargetId;  // 0xc8
+    Il2CppObject* typeofT1;  // 0xd0
+    Il2CppObject* typeofT2;  // 0xd8
+    Il2CppObject* typeofTPlugOptions;  // 0xe0
+    uint8_t _pad_0xe8[0x1];
     bool isSequenced;  // 0xe9
     uint8_t _pad_0xea[0x6];
-    ::pha::game::DG_Tweening_Sequence* sequenceParent;  // 0xf0
+    Il2CppObject* sequenceParent;  // 0xf0
     int32_t activeId;  // 0xf8
-    int32_t specialStartupMode;  // 0xfc
-    bool creationLocked;  // 0x100
-    bool startupDone;  // 0x101
-    bool _playedOnce_k__BackingField;  // 0x102
-    uint8_t _pad_0x103[0x1];
-    float _position_k__BackingField;  // 0x104
+    Il2CppObject* specialStartupMode;  // 0xfc
+    bool creationLocked() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x100, sizeof(value)); return value; }
+    bool startupDone() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x101, sizeof(value)); return value; }
+    uint8_t _pad_0x104[0x4];
     float fullDuration;  // 0x108
     int32_t completedLoops;  // 0x10c
     bool isPlaying;  // 0x110
@@ -96,8 +89,180 @@ struct alignas(8) DG_Tweening_Tween : ::pha::game::DG_Tweening_Core_ABSSequentia
     bool delayComplete;  // 0x118
     uint8_t _pad_0x119[0x3];
     int32_t miscInt;  // 0x11c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Tween");
+        return klass;
+    }
+    bool get_isRelative() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isRelative", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isRelative(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isRelative", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_active() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_active", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_active(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_active", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_fullPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fullPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fullPosition(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_fullPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasLoops() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasLoops", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_playedOnce() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_playedOnce", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_playedOnce(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_playedOnce", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_position(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Validate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    float UpdateDelay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDelay", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    bool Startup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Startup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ApplyTween(float a0, int32_t a1, int32_t a2, bool a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyTween", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
+    static bool DoGoto(Il2CppObject* a0, float a1, int32_t a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoGoto", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool OnTweenCallback(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTweenCallback", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Tween) == 0x120, "sizeof(DG_Tweening_Tween)");
+static_assert(offsetof(DG_Tweening_Tween, timeScale) == 0x28, "DG_Tweening_Tween.timeScale");
+static_assert(offsetof(DG_Tweening_Tween, isBackwards) == 0x2c, "DG_Tweening_Tween.isBackwards");
+static_assert(offsetof(DG_Tweening_Tween, isInverted) == 0x2d, "DG_Tweening_Tween.isInverted");
+static_assert(offsetof(DG_Tweening_Tween, id) == 0x30, "DG_Tweening_Tween.id");
+static_assert(offsetof(DG_Tweening_Tween, stringId) == 0x38, "DG_Tweening_Tween.stringId");
+static_assert(offsetof(DG_Tweening_Tween, intId) == 0x40, "DG_Tweening_Tween.intId");
+static_assert(offsetof(DG_Tweening_Tween, target) == 0x48, "DG_Tweening_Tween.target");
+static_assert(offsetof(DG_Tweening_Tween, updateType) == 0x50, "DG_Tweening_Tween.updateType");
+static_assert(offsetof(DG_Tweening_Tween, onPlay) == 0x58, "DG_Tweening_Tween.onPlay");
+static_assert(offsetof(DG_Tweening_Tween, onPause) == 0x60, "DG_Tweening_Tween.onPause");
+static_assert(offsetof(DG_Tweening_Tween, onRewind) == 0x68, "DG_Tweening_Tween.onRewind");
+static_assert(offsetof(DG_Tweening_Tween, onUpdate) == 0x70, "DG_Tweening_Tween.onUpdate");
+static_assert(offsetof(DG_Tweening_Tween, onStepComplete) == 0x78, "DG_Tweening_Tween.onStepComplete");
+static_assert(offsetof(DG_Tweening_Tween, onComplete) == 0x80, "DG_Tweening_Tween.onComplete");
+static_assert(offsetof(DG_Tweening_Tween, onKill) == 0x88, "DG_Tweening_Tween.onKill");
+static_assert(offsetof(DG_Tweening_Tween, onWaypointChange) == 0x90, "DG_Tweening_Tween.onWaypointChange");
+static_assert(offsetof(DG_Tweening_Tween, isFrom) == 0x98, "DG_Tweening_Tween.isFrom");
+static_assert(offsetof(DG_Tweening_Tween, isBlendable) == 0x99, "DG_Tweening_Tween.isBlendable");
+static_assert(offsetof(DG_Tweening_Tween, isRecyclable) == 0x9a, "DG_Tweening_Tween.isRecyclable");
+static_assert(offsetof(DG_Tweening_Tween, isSpeedBased) == 0x9b, "DG_Tweening_Tween.isSpeedBased");
+static_assert(offsetof(DG_Tweening_Tween, autoKill) == 0x9c, "DG_Tweening_Tween.autoKill");
+static_assert(offsetof(DG_Tweening_Tween, duration) == 0xa0, "DG_Tweening_Tween.duration");
+static_assert(offsetof(DG_Tweening_Tween, loops) == 0xa4, "DG_Tweening_Tween.loops");
+static_assert(offsetof(DG_Tweening_Tween, loopType) == 0xa8, "DG_Tweening_Tween.loopType");
+static_assert(offsetof(DG_Tweening_Tween, easeType) == 0xb4, "DG_Tweening_Tween.easeType");
+static_assert(offsetof(DG_Tweening_Tween, easeOvershootOrAmplitude) == 0xc0, "DG_Tweening_Tween.easeOvershootOrAmplitude");
+static_assert(offsetof(DG_Tweening_Tween, easePeriod) == 0xc4, "DG_Tweening_Tween.easePeriod");
+static_assert(offsetof(DG_Tweening_Tween, debugTargetId) == 0xc8, "DG_Tweening_Tween.debugTargetId");
+static_assert(offsetof(DG_Tweening_Tween, typeofT1) == 0xd0, "DG_Tweening_Tween.typeofT1");
+static_assert(offsetof(DG_Tweening_Tween, typeofT2) == 0xd8, "DG_Tweening_Tween.typeofT2");
+static_assert(offsetof(DG_Tweening_Tween, typeofTPlugOptions) == 0xe0, "DG_Tweening_Tween.typeofTPlugOptions");
+static_assert(offsetof(DG_Tweening_Tween, isSequenced) == 0xe9, "DG_Tweening_Tween.isSequenced");
+static_assert(offsetof(DG_Tweening_Tween, sequenceParent) == 0xf0, "DG_Tweening_Tween.sequenceParent");
+static_assert(offsetof(DG_Tweening_Tween, activeId) == 0xf8, "DG_Tweening_Tween.activeId");
+static_assert(offsetof(DG_Tweening_Tween, specialStartupMode) == 0xfc, "DG_Tweening_Tween.specialStartupMode");
+static_assert(offsetof(DG_Tweening_Tween, fullDuration) == 0x108, "DG_Tweening_Tween.fullDuration");
+static_assert(offsetof(DG_Tweening_Tween, completedLoops) == 0x10c, "DG_Tweening_Tween.completedLoops");
+static_assert(offsetof(DG_Tweening_Tween, isPlaying) == 0x110, "DG_Tweening_Tween.isPlaying");
+static_assert(offsetof(DG_Tweening_Tween, isComplete) == 0x111, "DG_Tweening_Tween.isComplete");
+static_assert(offsetof(DG_Tweening_Tween, elapsedDelay) == 0x114, "DG_Tweening_Tween.elapsedDelay");
+static_assert(offsetof(DG_Tweening_Tween, delayComplete) == 0x118, "DG_Tweening_Tween.delayComplete");
+static_assert(offsetof(DG_Tweening_Tween, miscInt) == 0x11c, "DG_Tweening_Tween.miscInt");
 
 }  // namespace pha::game

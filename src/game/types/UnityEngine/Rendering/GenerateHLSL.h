@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_GenerateHLSL : ::pha::game::System_Attribute {
-    int32_t packingRules;  // 0x10
-    bool containsPackedFields;  // 0x14
-    bool needAccessors;  // 0x15
-    bool needSetters;  // 0x16
-    bool needParamDebug;  // 0x17
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_GenerateHLSL : ::pha::game::System_Attribute {
+    Il2CppObject* packingRules;  // 0x10
+    bool containsPackedFields() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    bool needAccessors() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x15, sizeof(value)); return value; }
+    bool needSetters() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x16, sizeof(value)); return value; }
+    bool needParamDebug() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x17, sizeof(value)); return value; }
     int32_t paramDefinesStart;  // 0x18
     bool omitStructDeclaration;  // 0x1c
     bool generateCBuffer;  // 0x1d
     uint8_t _pad_0x1e[0x2];
     int32_t constantRegister;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::il2cpp::Il2CppString* sourcePath;  // 0x28
+    Il2CppString* sourcePath;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.GenerateHLSL");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_GenerateHLSL) == 0x30, "sizeof(UnityEngine_Rendering_GenerateHLSL)");
+static_assert(offsetof(UnityEngine_Rendering_GenerateHLSL, packingRules) == 0x10, "UnityEngine_Rendering_GenerateHLSL.packingRules");
+static_assert(offsetof(UnityEngine_Rendering_GenerateHLSL, paramDefinesStart) == 0x18, "UnityEngine_Rendering_GenerateHLSL.paramDefinesStart");
+static_assert(offsetof(UnityEngine_Rendering_GenerateHLSL, omitStructDeclaration) == 0x1c, "UnityEngine_Rendering_GenerateHLSL.omitStructDeclaration");
+static_assert(offsetof(UnityEngine_Rendering_GenerateHLSL, generateCBuffer) == 0x1d, "UnityEngine_Rendering_GenerateHLSL.generateCBuffer");
+static_assert(offsetof(UnityEngine_Rendering_GenerateHLSL, constantRegister) == 0x20, "UnityEngine_Rendering_GenerateHLSL.constantRegister");
+static_assert(offsetof(UnityEngine_Rendering_GenerateHLSL, sourcePath) == 0x28, "UnityEngine_Rendering_GenerateHLSL.sourcePath");
 
 }  // namespace pha::game

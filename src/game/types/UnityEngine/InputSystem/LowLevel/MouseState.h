@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_LowLevel_MouseState : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector2 position;  // 0x10
-    ::pha::unity::Vector2 delta;  // 0x18
-    ::pha::unity::Vector2 scroll;  // 0x20
-    uint16_t buttons;  // 0x28
-    uint16_t displayIndex;  // 0x2a
-    uint16_t clickCount;  // 0x2c
-    uint8_t _tail_0x2e[0x2];
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_MouseState {
+    Il2CppObject* position;  // 0x0
+    Il2CppObject* delta;  // 0x8
+    Il2CppObject* scroll;  // 0x10
+    uint16_t buttons;  // 0x18
+    uint16_t displayIndex;  // 0x1a
+    uint16_t clickCount;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.MouseState");
+        return klass;
+    }
+    static Il2CppObject* get_Format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* WithButton(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WithButton", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* get_format() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_format", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x1e[0x2];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_MouseState) == 0x30, "sizeof(UnityEngine_InputSystem_LowLevel_MouseState)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_MouseState, position) == 0x0, "UnityEngine_InputSystem_LowLevel_MouseState.position");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_MouseState, delta) == 0x8, "UnityEngine_InputSystem_LowLevel_MouseState.delta");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_MouseState, scroll) == 0x10, "UnityEngine_InputSystem_LowLevel_MouseState.scroll");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_MouseState, buttons) == 0x18, "UnityEngine_InputSystem_LowLevel_MouseState.buttons");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_MouseState, displayIndex) == 0x1a, "UnityEngine_InputSystem_LowLevel_MouseState.displayIndex");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_MouseState, clickCount) == 0x1c, "UnityEngine_InputSystem_LowLevel_MouseState.clickCount");
 
 }  // namespace pha::game

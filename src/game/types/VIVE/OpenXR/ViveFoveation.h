@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_ViveFoveation : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
+#pragma pack(push, 1)
+struct VIVE_OpenXR_ViveFoveation : ::pha::game::UnityEngine_XR_OpenXR_Features_OpenXRFeature {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.ViveFoveation");
+        return klass;
+    }
+    Il2CppObject* HookGetInstanceProcAddr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HookGetInstanceProcAddr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* intercept_xrGetInstanceProcAddr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("intercept_xrGetInstanceProcAddr", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* applyFoveationHTC(Il2CppObject* a0, uint32_t a1, Il2CppObject* a2, uint64_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("applyFoveationHTC", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ApplyFoveationHTC(Il2CppObject* a0, uint32_t a1, Il2CppObject* a2, uint64_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyFoveationHTC", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_ViveFoveation) == 0x50, "sizeof(VIVE_OpenXR_ViveFoveation)");
+
 
 }  // namespace pha::game

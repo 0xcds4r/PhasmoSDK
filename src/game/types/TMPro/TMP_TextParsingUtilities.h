@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,134 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_TMP_TextParsingUtilities : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct TMPro_TMP_TextParsingUtilities : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_TextParsingUtilities");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t GetHashCode(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t GetHashCodeCaseSensitive(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCodeCaseSensitive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static char16_t ToLowerASCIIFast(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToLowerASCIIFast", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static char16_t ToUpperASCIIFast(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToUpperASCIIFast", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static uint32_t ToUpperASCIIFast(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToUpperASCIIFast", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t ToLowerASCIIFast(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToLowerASCIIFast", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static bool IsHighSurrogate(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHighSurrogate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLowSurrogate(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLowSurrogate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static uint32_t ConvertToUTF32(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertToUTF32", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static bool IsDiacriticalMark(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDiacriticalMark", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsBaseGlyph(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsBaseGlyph", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsIgnorableForLigature(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsIgnorableForLigature", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsEmoji(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmoji", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsEmojiPresentationForm(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmojiPresentationForm", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsHangul(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHangul", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsCJK(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCJK", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_TextParsingUtilities) == 0x10, "sizeof(TMPro_TMP_TextParsingUtilities)");
+
 
 }  // namespace pha::game

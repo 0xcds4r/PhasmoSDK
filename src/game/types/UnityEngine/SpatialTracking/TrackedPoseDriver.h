@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Pose.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,20 +28,233 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Experimental_XR_Interaction_BasePoseProvider;
-
-struct alignas(8) UnityEngine_SpatialTracking_TrackedPoseDriver : ::pha::unity::MonoBehaviour {
-    int32_t m_Device;  // 0x20
-    int32_t m_PoseSource;  // 0x24
-    ::pha::game::UnityEngine_Experimental_XR_Interaction_BasePoseProvider* m_PoseProviderComponent;  // 0x28
-    int32_t m_TrackingType;  // 0x30
-    int32_t m_UpdateType;  // 0x34
+#pragma pack(push, 1)
+struct UnityEngine_SpatialTracking_TrackedPoseDriver : ::pha::unity::MonoBehaviour {
+    ::pha::game::TrackedPoseDriver_DeviceType m_Device;  // 0x20
+    ::pha::game::TrackedPoseDriver_TrackedPose m_PoseSource;  // 0x24
+    Il2CppObject* m_PoseProviderComponent;  // 0x28
+    ::pha::game::TrackedPoseDriver_TrackingType m_TrackingType;  // 0x30
+    ::pha::game::TrackedPoseDriver_UpdateType m_UpdateType;  // 0x34
     bool m_UseRelativeTransform;  // 0x38
-    uint8_t _pad_0x39[0x7];
-    ::pha::game::UnityEngine_Pose m_OriginPose;  // 0x40
-    uint8_t _tail_0x5c[0x4];
+    uint8_t _pad_0x39[0x3];
+    Il2CppObject* m_OriginPose;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SpatialTracking.TrackedPoseDriver");
+        return klass;
+    }
+    ::pha::game::TrackedPoseDriver_DeviceType get_deviceType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_deviceType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TrackedPoseDriver_DeviceType>(this);
+    }
+    void set_deviceType(::pha::game::TrackedPoseDriver_DeviceType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_deviceType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TrackedPoseDriver_TrackedPose get_poseSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_poseSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TrackedPoseDriver_TrackedPose>(this);
+    }
+    void set_poseSource(::pha::game::TrackedPoseDriver_TrackedPose a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_poseSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool SetPoseSource(::pha::game::TrackedPoseDriver_DeviceType a0, ::pha::game::TrackedPoseDriver_TrackedPose a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPoseSource", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* get_poseProviderComponent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_poseProviderComponent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_poseProviderComponent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_poseProviderComponent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetPoseData(::pha::game::TrackedPoseDriver_DeviceType a0, ::pha::game::TrackedPoseDriver_TrackedPose a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoseData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    ::pha::game::TrackedPoseDriver_TrackingType get_trackingType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackingType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TrackedPoseDriver_TrackingType>(this);
+    }
+    void set_trackingType(::pha::game::TrackedPoseDriver_TrackingType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackingType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TrackedPoseDriver_UpdateType get_updateType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TrackedPoseDriver_UpdateType>(this);
+    }
+    void set_updateType(::pha::game::TrackedPoseDriver_UpdateType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_updateType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_UseRelativeTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseRelativeTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UseRelativeTransform(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseRelativeTransform", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_originPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_originPose", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_originPose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_originPose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CacheLocalPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CacheLocalPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetToCachedLocalPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetToCachedLocalPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixedUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixedUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnBeforeRender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBeforeRender", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLocalTransform(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLocalTransform", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* TransformPoseByOriginIfNeeded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransformPoseByOriginIfNeeded", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool HasStereoCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasStereoCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void PerformUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SpatialTracking_TrackedPoseDriver) == 0x60, "sizeof(UnityEngine_SpatialTracking_TrackedPoseDriver)");
+static_assert(offsetof(UnityEngine_SpatialTracking_TrackedPoseDriver, m_Device) == 0x20, "UnityEngine_SpatialTracking_TrackedPoseDriver.m_Device");
+static_assert(offsetof(UnityEngine_SpatialTracking_TrackedPoseDriver, m_PoseSource) == 0x24, "UnityEngine_SpatialTracking_TrackedPoseDriver.m_PoseSource");
+static_assert(offsetof(UnityEngine_SpatialTracking_TrackedPoseDriver, m_PoseProviderComponent) == 0x28, "UnityEngine_SpatialTracking_TrackedPoseDriver.m_PoseProviderComponent");
+static_assert(offsetof(UnityEngine_SpatialTracking_TrackedPoseDriver, m_TrackingType) == 0x30, "UnityEngine_SpatialTracking_TrackedPoseDriver.m_TrackingType");
+static_assert(offsetof(UnityEngine_SpatialTracking_TrackedPoseDriver, m_UpdateType) == 0x34, "UnityEngine_SpatialTracking_TrackedPoseDriver.m_UpdateType");
+static_assert(offsetof(UnityEngine_SpatialTracking_TrackedPoseDriver, m_UseRelativeTransform) == 0x38, "UnityEngine_SpatialTracking_TrackedPoseDriver.m_UseRelativeTransform");
+static_assert(offsetof(UnityEngine_SpatialTracking_TrackedPoseDriver, m_OriginPose) == 0x3c, "UnityEngine_SpatialTracking_TrackedPoseDriver.m_OriginPose");
 
 }  // namespace pha::game

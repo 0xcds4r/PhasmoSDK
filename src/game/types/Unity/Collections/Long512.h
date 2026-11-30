@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/Long64.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,17 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Collections_Long512 {
-    ::pha::game::Unity_Collections_Long64 f0;  // 0x0
-    ::pha::game::Unity_Collections_Long64 f1;  // 0x200
-    ::pha::game::Unity_Collections_Long64 f2;  // 0x400
-    ::pha::game::Unity_Collections_Long64 f3;  // 0x600
-    ::pha::game::Unity_Collections_Long64 f4;  // 0x800
-    ::pha::game::Unity_Collections_Long64 f5;  // 0xa00
-    ::pha::game::Unity_Collections_Long64 f6;  // 0xc00
-    ::pha::game::Unity_Collections_Long64 f7;  // 0xe00
+    Il2CppObject* f0;  // 0x0
+    uint8_t _pad_0x8[0x1f8];
+    Il2CppObject* f1;  // 0x200
+    uint8_t _pad_0x208[0x1f8];
+    Il2CppObject* f2;  // 0x400
+    uint8_t _pad_0x408[0x1f8];
+    Il2CppObject* f3;  // 0x600
+    uint8_t _pad_0x608[0x1f8];
+    Il2CppObject* f4;  // 0x800
+    uint8_t _pad_0x808[0x1f8];
+    Il2CppObject* f5;  // 0xa00
+    uint8_t _pad_0xa08[0x1f8];
+    Il2CppObject* f6;  // 0xc00
+    uint8_t _pad_0xc08[0x1f8];
+    Il2CppObject* f7;  // 0xe00
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.Long512");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_Long512) == 0x1000, "sizeof(Unity_Collections_Long512)");
+static_assert(offsetof(Unity_Collections_Long512, f0) == 0x0, "Unity_Collections_Long512.f0");
+static_assert(offsetof(Unity_Collections_Long512, f1) == 0x200, "Unity_Collections_Long512.f1");
+static_assert(offsetof(Unity_Collections_Long512, f2) == 0x400, "Unity_Collections_Long512.f2");
+static_assert(offsetof(Unity_Collections_Long512, f3) == 0x600, "Unity_Collections_Long512.f3");
+static_assert(offsetof(Unity_Collections_Long512, f4) == 0x800, "Unity_Collections_Long512.f4");
+static_assert(offsetof(Unity_Collections_Long512, f5) == 0xa00, "Unity_Collections_Long512.f5");
+static_assert(offsetof(Unity_Collections_Long512, f6) == 0xc00, "Unity_Collections_Long512.f6");
+static_assert(offsetof(Unity_Collections_Long512, f7) == 0xe00, "Unity_Collections_Long512.f7");
 
 }  // namespace pha::game

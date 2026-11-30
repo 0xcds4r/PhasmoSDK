@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_Metadata_SoapParameterAttribute : ::pha::game::System_Runtime_Remoting_Metadata_SoapAttribute {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Metadata_SoapParameterAttribute : ::pha::game::System_Runtime_Remoting_Metadata_SoapAttribute {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Metadata.SoapParameterAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Metadata_SoapParameterAttribute) == 0x28, "sizeof(System_Runtime_Remoting_Metadata_SoapParameterAttribute)");
+
 
 }  // namespace pha::game

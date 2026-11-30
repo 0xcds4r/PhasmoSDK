@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/ComponentModel/Component.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,39 +28,445 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_Common_DbCommand;
-struct System_Data_Common_DbCommandBuilder_ParameterNames;
-struct System_Data_Common_DbDataAdapter;
-struct System_Data_Common_DbSchemaRow;
-struct System_Data_DataTable;
+struct DbCommandBuilder_ParameterNames;
 
-struct alignas(8) System_Data_Common_DbCommandBuilder : ::pha::game::System_ComponentModel_Component {
-    ::pha::game::System_Data_Common_DbDataAdapter* _dataAdapter;  // 0x28
-    ::pha::game::System_Data_Common_DbCommand* _insertCommand;  // 0x30
-    ::pha::game::System_Data_Common_DbCommand* _updateCommand;  // 0x38
-    ::pha::game::System_Data_Common_DbCommand* _deleteCommand;  // 0x40
-    int32_t _missingMappingAction;  // 0x48
-    int32_t _conflictDetection;  // 0x4c
+#pragma pack(push, 1)
+struct System_Data_Common_DbCommandBuilder : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x18];
+    Il2CppObject* _dataAdapter;  // 0x28
+    Il2CppObject* _insertCommand;  // 0x30
+    Il2CppObject* _updateCommand;  // 0x38
+    Il2CppObject* _deleteCommand;  // 0x40
+    Il2CppObject* _missingMappingAction;  // 0x48
+    Il2CppObject* _conflictDetection() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
     bool _setAllValues;  // 0x50
     bool _hasPartialPrimaryKey;  // 0x51
     uint8_t _pad_0x52[0x6];
-    ::pha::game::System_Data_DataTable* _dbSchemaTable;  // 0x58
-    Il2CppArray<::pha::game::System_Data_Common_DbSchemaRow*>* _dbSchemaRows;  // 0x60
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _sourceColumnNames;  // 0x68
-    ::pha::game::System_Data_Common_DbCommandBuilder_ParameterNames* _parameterNames;  // 0x70
-    ::pha::il2cpp::Il2CppString* _quotedBaseTableName;  // 0x78
-    int32_t _catalogLocation;  // 0x80
-    uint8_t _pad_0x84[0x4];
-    ::pha::il2cpp::Il2CppString* _catalogSeparator;  // 0x88
-    ::pha::il2cpp::Il2CppString* _schemaSeparator;  // 0x90
-    ::pha::il2cpp::Il2CppString* _quotePrefix;  // 0x98
-    ::pha::il2cpp::Il2CppString* _quoteSuffix;  // 0xa0
-    ::pha::il2cpp::Il2CppString* _parameterNamePattern;  // 0xa8
-    ::pha::il2cpp::Il2CppString* _parameterMarkerFormat;  // 0xb0
+    Il2CppObject* _dbSchemaTable;  // 0x58
+    Il2CppObject* _dbSchemaRows;  // 0x60
+    Il2CppString* _sourceColumnNames;  // 0x68
+    ::pha::game::DbCommandBuilder_ParameterNames* _parameterNames;  // 0x70
+    Il2CppString* _quotedBaseTableName;  // 0x78
+    Il2CppObject* _catalogLocation;  // 0x80
+    Il2CppString* _catalogSeparator;  // 0x88
+    Il2CppString* _schemaSeparator;  // 0x90
+    Il2CppString* _quotePrefix;  // 0x98
+    Il2CppString* _quoteSuffix;  // 0xa0
+    Il2CppString* _parameterNamePattern;  // 0xa8
+    Il2CppString* _parameterMarkerFormat;  // 0xb0
     int32_t _parameterNameMaxLength;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.Common.DbCommandBuilder");
+        return klass;
+    }
+    Il2CppObject* get_ConflictOption() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConflictOption", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_CatalogLocation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CatalogLocation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_CatalogSeparator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CatalogSeparator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_DataAdapter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataAdapter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DataAdapter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DataAdapter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ParameterNameMaxLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParameterNameMaxLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_ParameterNamePattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParameterNamePattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_QuotedBaseTableName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QuotedBaseTableName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_QuotePrefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QuotePrefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_QuotePrefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_QuotePrefix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_QuoteSuffix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_QuoteSuffix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_QuoteSuffix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_QuoteSuffix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_SchemaSeparator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaSeparator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_SetAllValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SetAllValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_InsertCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InsertCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_InsertCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InsertCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_UpdateCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UpdateCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_UpdateCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UpdateCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DeleteCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeleteCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DeleteCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeleteCommand", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void BuildCache(bool a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildCache", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetSchemaTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSchemaTable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void BuildInformation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildInformation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* BuildDeleteCommand(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildDeleteCommand", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* BuildInsertCommand(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildInsertCommand", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* BuildUpdateCommand(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildUpdateCommand", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t BuildWhereClause(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildWhereClause", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4, a5);
+    }
+    Il2CppString* CreateParameterForNullTest(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, bool a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateParameterForNullTest", 9);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    Il2CppString* CreateParameterForValue(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, bool a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateParameterForValue", 9);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetBaseParameterName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBaseParameterName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetOriginalParameterName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOriginalParameterName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetNullParameterName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNullParameterName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* GetSelectCommand() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSelectCommand", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetColumnValue(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColumnValue", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetColumnValue(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetColumnValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetDataColumn(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDataColumn", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static Il2CppObject* GetNextParameter(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextParameter", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    bool IncludeInInsertValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncludeInInsertValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IncludeInUpdateSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncludeInUpdateSet", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IncludeInWhereClause(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncludeInWhereClause", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IncrementWhereCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IncrementWhereCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* InitializeCommand(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeCommand", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* QuotedColumn(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QuotedColumn", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* QuoteIdentifier(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QuoteIdentifier", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void RefreshSchema() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshSchema", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void RemoveExtraParameters(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveExtraParameters", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void RowUpdatingHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowUpdatingHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RowUpdatingHandlerBuilder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowUpdatingHandlerBuilder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* UnquoteIdentifier(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnquoteIdentifier", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void ApplyParameterInfo(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyParameterInfo", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppString* GetParameterName(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetParameterName", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetParameterName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetParameterName", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* GetParameterPlaceholder(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParameterPlaceholder", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void SetRowUpdatingHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRowUpdatingHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0xbc[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_Common_DbCommandBuilder) == 0xc0, "sizeof(System_Data_Common_DbCommandBuilder)");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _dataAdapter) == 0x28, "System_Data_Common_DbCommandBuilder._dataAdapter");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _insertCommand) == 0x30, "System_Data_Common_DbCommandBuilder._insertCommand");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _updateCommand) == 0x38, "System_Data_Common_DbCommandBuilder._updateCommand");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _deleteCommand) == 0x40, "System_Data_Common_DbCommandBuilder._deleteCommand");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _missingMappingAction) == 0x48, "System_Data_Common_DbCommandBuilder._missingMappingAction");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _setAllValues) == 0x50, "System_Data_Common_DbCommandBuilder._setAllValues");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _hasPartialPrimaryKey) == 0x51, "System_Data_Common_DbCommandBuilder._hasPartialPrimaryKey");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _dbSchemaTable) == 0x58, "System_Data_Common_DbCommandBuilder._dbSchemaTable");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _dbSchemaRows) == 0x60, "System_Data_Common_DbCommandBuilder._dbSchemaRows");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _sourceColumnNames) == 0x68, "System_Data_Common_DbCommandBuilder._sourceColumnNames");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _parameterNames) == 0x70, "System_Data_Common_DbCommandBuilder._parameterNames");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _quotedBaseTableName) == 0x78, "System_Data_Common_DbCommandBuilder._quotedBaseTableName");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _catalogLocation) == 0x80, "System_Data_Common_DbCommandBuilder._catalogLocation");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _catalogSeparator) == 0x88, "System_Data_Common_DbCommandBuilder._catalogSeparator");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _schemaSeparator) == 0x90, "System_Data_Common_DbCommandBuilder._schemaSeparator");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _quotePrefix) == 0x98, "System_Data_Common_DbCommandBuilder._quotePrefix");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _quoteSuffix) == 0xa0, "System_Data_Common_DbCommandBuilder._quoteSuffix");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _parameterNamePattern) == 0xa8, "System_Data_Common_DbCommandBuilder._parameterNamePattern");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _parameterMarkerFormat) == 0xb0, "System_Data_Common_DbCommandBuilder._parameterMarkerFormat");
+static_assert(offsetof(System_Data_Common_DbCommandBuilder, _parameterNameMaxLength) == 0xb8, "System_Data_Common_DbCommandBuilder._parameterNameMaxLength");
 
 }  // namespace pha::game

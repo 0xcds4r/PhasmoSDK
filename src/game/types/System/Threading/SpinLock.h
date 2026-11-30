@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Threading_SpinLock {
     int32_t m_owner;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.SpinLock");
+        return klass;
+    }
+    void Enter(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TryEnter(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryEnter", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ContinueTryEnter(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContinueTryEnter", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DecrementWaiters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecrementWaiters", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ContinueTryEnterWithThreadTracking(int32_t a0, uint32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContinueTryEnterWithThreadTracking", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Exit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Exit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Exit(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Exit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExitSlowPath(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExitSlowPath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsHeldByCurrentThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsHeldByCurrentThread", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsThreadOwnerTrackingEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsThreadOwnerTrackingEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_SpinLock) == 0x4, "sizeof(System_Threading_SpinLock)");
+static_assert(offsetof(System_Threading_SpinLock, m_owner) == 0x0, "System_Threading_SpinLock.m_owner");
 
 }  // namespace pha::game

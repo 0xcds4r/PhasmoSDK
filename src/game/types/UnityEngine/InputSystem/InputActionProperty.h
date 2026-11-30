@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,77 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_InputSystem_InputAction;
-struct UnityEngine_InputSystem_InputActionReference;
-
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_InputActionProperty {
     bool m_UseReference;  // 0x0
     uint8_t _pad_0x1[0x7];
-    ::pha::game::UnityEngine_InputSystem_InputAction* m_Action;  // 0x8
-    ::pha::game::UnityEngine_InputSystem_InputActionReference* m_Reference;  // 0x10
+    Il2CppObject* m_Action;  // 0x8
+    Il2CppObject* m_Reference;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.InputActionProperty");
+        return klass;
+    }
+    Il2CppObject* get_action() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_action", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_reference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_serializedAction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_serializedAction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_serializedReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_serializedReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_InputActionProperty) == 0x18, "sizeof(UnityEngine_InputSystem_InputActionProperty)");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionProperty, m_UseReference) == 0x0, "UnityEngine_InputSystem_InputActionProperty.m_UseReference");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionProperty, m_Action) == 0x8, "UnityEngine_InputSystem_InputActionProperty.m_Action");
+static_assert(offsetof(UnityEngine_InputSystem_InputActionProperty, m_Reference) == 0x10, "UnityEngine_InputSystem_InputActionProperty.m_Reference");
 
 }  // namespace pha::game

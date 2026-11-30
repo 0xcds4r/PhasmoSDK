@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,110 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_Finger;
-
-struct alignas(8) RootMotion_FinalIK_FingerRig : ::pha::game::RootMotion_SolverManager {
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_FingerRig : ::pha::game::RootMotion_SolverManager {
     float weight;  // 0x40
     uint8_t _pad_0x44[0x4];
-    Il2CppArray<::pha::game::RootMotion_FinalIK_Finger*>* fingers;  // 0x48
-    bool _initiated_k__BackingField;  // 0x50
-    uint8_t _tail_0x51[0x7];
+    Il2CppObject* fingers;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.FingerRig");
+        return klass;
+    }
+    bool get_initiated() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_initiated", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_initiated(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_initiated", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void AutoDetect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoDetect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddFinger(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFinger", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void RemoveFinger(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFinger", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddChildrenRecursive(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddChildrenRecursive", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InitiateSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateSolver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateFingerSolvers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateFingerSolvers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixFingerTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixFingerTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSolver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_FingerRig) == 0x58, "sizeof(RootMotion_FinalIK_FingerRig)");
+static_assert(offsetof(RootMotion_FinalIK_FingerRig, weight) == 0x40, "RootMotion_FinalIK_FingerRig.weight");
+static_assert(offsetof(RootMotion_FinalIK_FingerRig, fingers) == 0x48, "RootMotion_FinalIK_FingerRig.fingers");
 
 }  // namespace pha::game

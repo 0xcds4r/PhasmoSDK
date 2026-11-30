@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,158 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Reflection_SignatureConstructedGenericType : ::pha::game::System_Reflection_SignatureType {
-    ::pha::game::System_Type* _genericTypeDefinition;  // 0x18
-    Il2CppArray<::pha::game::System_Type*>* _genericTypeArguments;  // 0x20
+#pragma pack(push, 1)
+struct System_Reflection_SignatureConstructedGenericType : ::pha::game::System_Reflection_SignatureType {
+    Il2CppObject* _genericTypeDefinition;  // 0x18
+    Il2CppObject* _genericTypeArguments;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.SignatureConstructedGenericType");
+        return klass;
+    }
+    bool get_IsGenericTypeDefinition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsGenericTypeDefinition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HasElementTypeImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasElementTypeImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsArrayImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsArrayImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsByRefImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsByRefImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsPointerImpl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPointerImpl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsSZArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSZArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsVariableBoundArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsVariableBoundArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsConstructedGenericType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsConstructedGenericType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsGenericParameter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsGenericParameter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsGenericMethodParameter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsGenericMethodParameter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_ContainsGenericParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContainsGenericParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_ElementType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElementType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetArrayRank() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetArrayRank", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetGenericTypeDefinition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericTypeDefinition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetGenericArguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericArguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_GenericTypeArguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GenericTypeArguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_GenericParameterPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GenericParameterPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Namespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_SignatureConstructedGenericType) == 0x28, "sizeof(System_Reflection_SignatureConstructedGenericType)");
+static_assert(offsetof(System_Reflection_SignatureConstructedGenericType, _genericTypeDefinition) == 0x18, "System_Reflection_SignatureConstructedGenericType._genericTypeDefinition");
+static_assert(offsetof(System_Reflection_SignatureConstructedGenericType, _genericTypeArguments) == 0x20, "System_Reflection_SignatureConstructedGenericType._genericTypeArguments");
 
 }  // namespace pha::game

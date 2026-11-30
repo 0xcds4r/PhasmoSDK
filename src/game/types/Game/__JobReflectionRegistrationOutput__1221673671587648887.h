@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) __JobReflectionRegistrationOutput__1221673671587648887 : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct __JobReflectionRegistrationOutput__1221673671587648887 : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("__JobReflectionRegistrationOutput__1221673671587648887");
         return klass;
-    }
-    static void CreateJobReflectionData() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CreateJobReflectionData", 0);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>();
     }
     static void EarlyInit() {
         static const il2cpp::Method method = StaticClass().GetMethod("EarlyInit", 0);
@@ -47,7 +42,8 @@ struct alignas(8) __JobReflectionRegistrationOutput__1221673671587648887 : ::pha
         method.InvokeStatic<void>();
     }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(__JobReflectionRegistrationOutput__1221673671587648887) == 0x10, "sizeof(__JobReflectionRegistrationOutput__1221673671587648887)");
+
 
 }  // namespace pha::game

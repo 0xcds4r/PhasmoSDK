@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Micosmo/SensorToolkit/DirectionalGrid.h"
+#include "game/types/Game/u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_.h"
 
 namespace pha::game {
 
@@ -29,16 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Micosmo_SensorToolkit_SteerDecision : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_SteerDecision : ::pha::il2cpp::Il2CppObject {
     float MaxDangerThreshold;  // 0x10
     float PreferredVelocityInfluence;  // 0x14
     float InterpolationSpeed;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::Micosmo_SensorToolkit_DirectionalGrid rawDecisionMap;  // 0x20
-    ::pha::game::Micosmo_SensorToolkit_DirectionalGrid decisionMap;  // 0x60
-    ::pha::game::Micosmo_SensorToolkit_DirectionalGrid sharedDecisionMap;  // 0xa0
+    Il2CppObject* rawDecisionMap;  // 0x20
+    uint8_t _pad_0x28[0x38];
+    Il2CppObject* decisionMap;  // 0x60
+    uint8_t _pad_0x68[0x38];
+    Il2CppObject* sharedDecisionMap;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.SteerDecision");
+        return klass;
+    }
+    ::pha::game::u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_ get_DecisionMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DecisionMap", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d1d__d1c__d23__d1c__d1c__d23__d1f__d31__d34_>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_SteerDecision) == 0xe0, "sizeof(Micosmo_SensorToolkit_SteerDecision)");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDecision, MaxDangerThreshold) == 0x10, "Micosmo_SensorToolkit_SteerDecision.MaxDangerThreshold");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDecision, PreferredVelocityInfluence) == 0x14, "Micosmo_SensorToolkit_SteerDecision.PreferredVelocityInfluence");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDecision, InterpolationSpeed) == 0x18, "Micosmo_SensorToolkit_SteerDecision.InterpolationSpeed");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDecision, rawDecisionMap) == 0x20, "Micosmo_SensorToolkit_SteerDecision.rawDecisionMap");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDecision, decisionMap) == 0x60, "Micosmo_SensorToolkit_SteerDecision.decisionMap");
+static_assert(offsetof(Micosmo_SensorToolkit_SteerDecision, sharedDecisionMap) == 0xa0, "Micosmo_SensorToolkit_SteerDecision.sharedDecisionMap");
 
 }  // namespace pha::game

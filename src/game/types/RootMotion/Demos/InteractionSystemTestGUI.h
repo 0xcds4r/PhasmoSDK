@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_FullBodyBipedEffector;
-struct RootMotion_FinalIK_InteractionObject;
-struct RootMotion_FinalIK_InteractionSystem;
-
-struct alignas(8) RootMotion_Demos_InteractionSystemTestGUI : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_InteractionObject* interactionObject;  // 0x20
-    Il2CppArray<::pha::game::RootMotion_FinalIK_FullBodyBipedEffector*>* effectors;  // 0x28
-    ::pha::game::RootMotion_FinalIK_InteractionSystem* interactionSystem;  // 0x30
+#pragma pack(push, 1)
+struct RootMotion_Demos_InteractionSystemTestGUI : ::pha::unity::MonoBehaviour {
+    Il2CppObject* interactionObject;  // 0x20
+    Il2CppObject* effectors;  // 0x28
+    Il2CppObject* interactionSystem;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.InteractionSystemTestGUI");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnGUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGUI", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_InteractionSystemTestGUI) == 0x38, "sizeof(RootMotion_Demos_InteractionSystemTestGUI)");
+static_assert(offsetof(RootMotion_Demos_InteractionSystemTestGUI, interactionObject) == 0x20, "RootMotion_Demos_InteractionSystemTestGUI.interactionObject");
+static_assert(offsetof(RootMotion_Demos_InteractionSystemTestGUI, effectors) == 0x28, "RootMotion_Demos_InteractionSystemTestGUI.effectors");
+static_assert(offsetof(RootMotion_Demos_InteractionSystemTestGUI, interactionSystem) == 0x30, "RootMotion_Demos_InteractionSystemTestGUI.interactionSystem");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/Serialization/StreamingContext.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,34 +28,170 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache;
-struct System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit;
-struct System_Runtime_Serialization_ISerializationSurrogate;
-struct System_Runtime_Serialization_SerializationInfo;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo : ::pha::il2cpp::Il2CppObject {
     int32_t objectInfoId;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* obj;  // 0x18
-    ::pha::game::System_Type* objectType;  // 0x20
+    Il2CppObject* objectType;  // 0x20
     bool isSi;  // 0x28
     bool isNamed;  // 0x29
     bool isTyped;  // 0x2a
     bool isArray;  // 0x2b
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_Runtime_Serialization_SerializationInfo* si;  // 0x30
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_SerObjectInfoCache* cache;  // 0x38
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* memberData;  // 0x40
-    ::pha::game::System_Runtime_Serialization_ISerializationSurrogate* serializationSurrogate;  // 0x48
-    ::pha::game::System_Runtime_Serialization_StreamingContext context;  // 0x50
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_SerObjectInfoInit* serObjectInfoInit;  // 0x60
+    Il2CppObject* si;  // 0x30
+    Il2CppObject* cache;  // 0x38
+    Il2CppObject* memberData;  // 0x40
+    Il2CppObject* serializationSurrogate;  // 0x48
+    Il2CppObject* context;  // 0x50
+    uint8_t _pad_0x58[0x8];
+    Il2CppObject* serObjectInfoInit;  // 0x60
     int64_t objectId;  // 0x68
     int64_t assemId;  // 0x70
-    ::pha::il2cpp::Il2CppString* binderTypeName;  // 0x78
-    ::pha::il2cpp::Il2CppString* binderAssemblyString;  // 0x80
+    Il2CppString* binderTypeName;  // 0x78
+    Il2CppString* binderAssemblyString;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.WriteObjectInfo");
+        return klass;
+    }
+    void ObjectEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ObjectEnd", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InternalInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalInit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* Serialize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    void InitSerialize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSerialize", 7);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    static Il2CppObject* Serialize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5);
+    }
+    void InitSerialize(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSerialize", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void InitSiWrite() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSiWrite", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void CheckTypeForwardedFrom(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckTypeForwardedFrom", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void InitNoMembers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitNoMembers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitMemberInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitMemberInfo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* GetTypeFullName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeFullName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetAssemblyString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAssemblyString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void InvokeSerializationBinder(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeSerializationBinder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetMemberType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMemberType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void GetMemberInfo(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMemberInfo", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static Il2CppObject* GetObjectInfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void PutObjectInfo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PutObjectInfo", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo) == 0x88, "sizeof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, objectInfoId) == 0x10, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.objectInfoId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, obj) == 0x18, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.obj");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, objectType) == 0x20, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.objectType");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, isSi) == 0x28, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.isSi");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, isNamed) == 0x29, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.isNamed");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, isTyped) == 0x2a, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.isTyped");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, isArray) == 0x2b, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.isArray");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, si) == 0x30, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.si");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, cache) == 0x38, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.cache");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, memberData) == 0x40, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.memberData");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, serializationSurrogate) == 0x48, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.serializationSurrogate");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, context) == 0x50, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.context");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, serObjectInfoInit) == 0x60, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.serObjectInfoInit");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, objectId) == 0x68, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.objectId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, assemId) == 0x70, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.assemId");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, binderTypeName) == 0x78, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.binderTypeName");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo, binderAssemblyString) == 0x80, "System_Runtime_Serialization_Formatters_Binary_WriteObjectInfo.binderAssemblyString");
 
 }  // namespace pha::game

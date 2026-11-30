@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Doozy/Runtime/UIManager/Animators/BaseTargetComponentAnimator_UIContainer_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Coroutine;
-
-struct alignas(8) Doozy_Runtime_UIManager_Animators_BaseUIContainerAnimator : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseTargetComponentAnimator_UIContainer_ {
-    ::pha::game::UnityEngine_Coroutine* _executeCommandCoroutine_k__BackingField;  // 0x48
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Animators_BaseUIContainerAnimator : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x38];
+    Il2CppObject* field_48;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Animators.BaseUIContainerAnimator");
+        return klass;
+    }
+    void Show() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Show", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReverseShow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReverseShow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Hide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hide", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReverseHide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReverseHide", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InstantShow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantShow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InstantHide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantHide", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Animators_BaseUIContainerAnimator) == 0x50, "sizeof(Doozy_Runtime_UIManager_Animators_BaseUIContainerAnimator)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Animators_BaseUIContainerAnimator, field_48) == 0x48, "Doozy_Runtime_UIManager_Animators_BaseUIContainerAnimator.field_48");
 
 }  // namespace pha::game

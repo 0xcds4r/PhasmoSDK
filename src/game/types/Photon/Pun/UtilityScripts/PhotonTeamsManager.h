@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,157 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_byte__HashSet_Player__;
-struct System_Collections_Generic_Dictionary_byte__PhotonTeam_;
-struct System_Collections_Generic_Dictionary_string__PhotonTeam_;
-struct System_Collections_Generic_List_PhotonTeam_;
+struct Player;
 
-struct alignas(8) Photon_Pun_UtilityScripts_PhotonTeamsManager : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_PhotonTeam_* teamsList;  // 0x20
-    ::pha::game::System_Collections_Generic_Dictionary_byte__PhotonTeam_* teamsByCode;  // 0x28
-    ::pha::game::System_Collections_Generic_Dictionary_string__PhotonTeam_* teamsByName;  // 0x30
-    ::pha::game::System_Collections_Generic_Dictionary_byte__HashSet_Player__* playersPerTeam;  // 0x38
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_PhotonTeamsManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* teamsList;  // 0x20
+    Il2CppObject* teamsByCode;  // 0x28
+    Il2CppObject* teamsByName;  // 0x30
+    Il2CppObject* playersPerTeam;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.PhotonTeamsManager");
+        return klass;
+    }
+    static void add_PlayerJoinedTeam(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PlayerJoinedTeam", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_PlayerJoinedTeam(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PlayerJoinedTeam", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_PlayerLeftTeam(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_PlayerLeftTeam", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_PlayerLeftTeam(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_PlayerLeftTeam", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTeams() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTeams", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearTeams() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearTeams", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool TryGetTeamByCode(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetTeamByCode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryGetTeamByName(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetTeamByName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetAvailableTeams() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAvailableTeams", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool TryGetTeamMembers(uint8_t a0, ::pha::game::Player* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryGetTeamMembers", {"System.Byte", "Player"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryGetTeamMembers(Il2CppString* a0, ::pha::game::Player* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryGetTeamMembers", {"System.String", "Player"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryGetTeamMatesOfPlayer(::pha::game::Player* a0, ::pha::game::Player* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetTeamMatesOfPlayer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    int32_t GetTeamMembersCount(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetTeamMembersCount", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetTeamMembersCount(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetTeamMembersCount", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_PhotonTeamsManager) == 0x40, "sizeof(Photon_Pun_UtilityScripts_PhotonTeamsManager)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonTeamsManager, teamsList) == 0x20, "Photon_Pun_UtilityScripts_PhotonTeamsManager.teamsList");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonTeamsManager, teamsByCode) == 0x28, "Photon_Pun_UtilityScripts_PhotonTeamsManager.teamsByCode");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonTeamsManager, teamsByName) == 0x30, "Photon_Pun_UtilityScripts_PhotonTeamsManager.teamsByName");
+static_assert(offsetof(Photon_Pun_UtilityScripts_PhotonTeamsManager, playersPerTeam) == 0x38, "Photon_Pun_UtilityScripts_PhotonTeamsManager.playersPerTeam");
 
 }  // namespace pha::game

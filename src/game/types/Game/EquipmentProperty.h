@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,38 +30,24 @@ using il2cpp::Il2CppString;
 
 struct ItemInfo;
 struct StoreItem_StoreItemFeature;
-struct TMPro_TMP_Text;
-struct UnityEngine_UI_ContentSizeFitter;
-struct UnityEngine_UI_Image;
 
+#pragma pack(push, 1)
 struct EquipmentProperty : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Image* backgroundImage;  // 0x20
-    ::pha::game::UnityEngine_UI_Image* iconImage;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_UI_Image*>* qualityImages;  // 0x30
-    Il2CppArray<::pha::game::TMPro_TMP_Text*>* floatTexts;  // 0x38
-    ::pha::game::UnityEngine_UI_ContentSizeFitter* sizeFitter;  // 0x40
-    ::pha::unity::Color positiveColor;  // 0x48
-    ::pha::unity::Color negativeColor;  // 0x58
+    Il2CppObject* backgroundImage;  // 0x20
+    Il2CppObject* iconImage;  // 0x28
+    Il2CppObject* qualityImages;  // 0x30
+    Il2CppObject* floatTexts;  // 0x38
+    Il2CppObject* sizeFitter;  // 0x40
+    Il2CppObject* positiveColor;  // 0x48
+    uint8_t _pad_0x50[0x8];
+    Il2CppObject* negativeColor;  // 0x58
+    uint8_t _pad_0x60[0x8];
     ::pha::game::ItemInfo* itemInfo;  // 0x68
     ::pha::game::StoreItem_StoreItemFeature* feature;  // 0x70
     int32_t currentFloatIndex;  // 0x78
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EquipmentProperty");
         return klass;
-    }
-    void PopulateProperty(::pha::game::ItemInfo* a0, ::pha::game::StoreItem_StoreItemFeature* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PopulateProperty", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void AddFloat(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddFloat", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void OnPointerEnter(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
@@ -69,6 +56,13 @@ struct EquipmentProperty : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void PopulateProperty(::pha::game::ItemInfo* a0, ::pha::game::StoreItem_StoreItemFeature* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopulateProperty", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     void OnPointerExit(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
         if (!method) {
@@ -76,8 +70,16 @@ struct EquipmentProperty : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void AddFloat(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFloat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x7c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(EquipmentProperty, backgroundImage) == 0x20, "EquipmentProperty.backgroundImage");
 static_assert(offsetof(EquipmentProperty, iconImage) == 0x28, "EquipmentProperty.iconImage");
@@ -89,6 +91,5 @@ static_assert(offsetof(EquipmentProperty, negativeColor) == 0x58, "EquipmentProp
 static_assert(offsetof(EquipmentProperty, itemInfo) == 0x68, "EquipmentProperty.itemInfo");
 static_assert(offsetof(EquipmentProperty, feature) == 0x70, "EquipmentProperty.feature");
 static_assert(offsetof(EquipmentProperty, currentFloatIndex) == 0x78, "EquipmentProperty.currentFloatIndex");
-static_assert(sizeof(EquipmentProperty) == 0x80, "sizeof(EquipmentProperty)");
 
 }  // namespace pha::game

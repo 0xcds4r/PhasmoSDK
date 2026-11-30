@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VolumetricFogAndMist2_FogVoidManager : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* trackingCenter;  // 0x20
+#pragma pack(push, 1)
+struct VolumetricFogAndMist2_FogVoidManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* trackingCenter;  // 0x20
     float distanceSortTimeInterval;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    Il2CppArray<::pha::unity::Vector4*>* fogVoidPositions;  // 0x30
-    Il2CppArray<::pha::unity::Vector4*>* fogVoidSizes;  // 0x38
-    Il2CppArray<::pha::unity::Matrix4x4*>* fogVoidMatrices;  // 0x40
+    Il2CppObject* fogVoidPositions;  // 0x30
+    Il2CppObject* fogVoidSizes;  // 0x38
+    Il2CppObject* fogVoidMatrices;  // 0x40
     float distanceSortLastTime;  // 0x48
     int32_t lastFogVoidCount;  // 0x4c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VolumetricFogAndMist2.FogVoidManager");
+        return klass;
+    }
+    Il2CppString* get_managerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_managerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SubmitFogVoidData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubmitFogVoidData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void RegisterFogVoid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterFogVoid", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UnregisterFogVoid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterFogVoid", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void TrackFogVoids(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrackFogVoids", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t fogVoidDistanceComparer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("fogVoidDistanceComparer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    void Refresh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Refresh", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VolumetricFogAndMist2_FogVoidManager) == 0x50, "sizeof(VolumetricFogAndMist2_FogVoidManager)");
+static_assert(offsetof(VolumetricFogAndMist2_FogVoidManager, trackingCenter) == 0x20, "VolumetricFogAndMist2_FogVoidManager.trackingCenter");
+static_assert(offsetof(VolumetricFogAndMist2_FogVoidManager, distanceSortTimeInterval) == 0x28, "VolumetricFogAndMist2_FogVoidManager.distanceSortTimeInterval");
+static_assert(offsetof(VolumetricFogAndMist2_FogVoidManager, fogVoidPositions) == 0x30, "VolumetricFogAndMist2_FogVoidManager.fogVoidPositions");
+static_assert(offsetof(VolumetricFogAndMist2_FogVoidManager, fogVoidSizes) == 0x38, "VolumetricFogAndMist2_FogVoidManager.fogVoidSizes");
+static_assert(offsetof(VolumetricFogAndMist2_FogVoidManager, fogVoidMatrices) == 0x40, "VolumetricFogAndMist2_FogVoidManager.fogVoidMatrices");
+static_assert(offsetof(VolumetricFogAndMist2_FogVoidManager, distanceSortLastTime) == 0x48, "VolumetricFogAndMist2_FogVoidManager.distanceSortLastTime");
+static_assert(offsetof(VolumetricFogAndMist2_FogVoidManager, lastFogVoidCount) == 0x4c, "VolumetricFogAndMist2_FogVoidManager.lastFogVoidCount");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_AimIK;
-
-struct alignas(8) RootMotion_Demos_AimSwing : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_AimIK* ik;  // 0x20
-    ::pha::unity::Vector3 animatedAimDirection;  // 0x28
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct RootMotion_Demos_AimSwing : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
+    Il2CppObject* animatedAimDirection;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.AimSwing");
+        return klass;
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_AimSwing) == 0x38, "sizeof(RootMotion_Demos_AimSwing)");
+static_assert(offsetof(RootMotion_Demos_AimSwing, ik) == 0x20, "RootMotion_Demos_AimSwing.ik");
+static_assert(offsetof(RootMotion_Demos_AimSwing, animatedAimDirection) == 0x28, "RootMotion_Demos_AimSwing.animatedAimDirection");
 
 }  // namespace pha::game

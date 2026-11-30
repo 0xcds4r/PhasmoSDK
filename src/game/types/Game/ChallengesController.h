@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,133 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Challenge;
-struct ChallengeValues;
-struct System_Collections_Generic_List_ChallengeType_;
-struct System_Collections_Generic_List_ChallengeValues_;
-struct System_Collections_Generic_List_Challenge_;
-struct System_Collections_Generic_List_ChallengesManager_;
-struct System_Random;
+struct ChallengesManager;
+struct u__d3b__d2b__d23__d20__d1e__d28__d27__d25__d1f_;
 
-struct ChallengesController : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_ChallengesManager_* challengeManagers;  // 0x10
-    ::pha::game::System_Collections_Generic_List_Challenge_* currentDailyChallenges;  // 0x18
-    ::pha::game::System_Collections_Generic_List_Challenge_* currentWeeklyChallenges;  // 0x20
-    ::pha::game::System_Collections_Generic_List_Challenge_* unlimitedChallenges;  // 0x28
-    ::pha::game::Challenge* currentWeeklyDifficultyChallenge;  // 0x30
-    ::pha::game::ChallengeValues* weeklyDifficultyChallengeValues;  // 0x38
-    ::pha::game::System_Collections_Generic_List_ChallengeValues_* dailyChallengeValues;  // 0x40
-    ::pha::game::System_Collections_Generic_List_ChallengeValues_* weeklyChallengeValues;  // 0x48
-    ::pha::game::System_Collections_Generic_List_ChallengeValues_* unlimitedChallengeValues;  // 0x50
-    ::pha::game::System_Collections_Generic_List_ChallengeValues_* seasonalChallengeValues;  // 0x58
-    ::pha::game::System_Random* todaysChallengeSeed;  // 0x60
-    ::pha::game::System_Random* weeklyChallengeSeed;  // 0x68
-    ::pha::game::System_DateTime currentUTCTime;  // 0x70
-    ::pha::game::System_Collections_Generic_List_ChallengeType_* challengesToReward;  // 0x78
+#pragma pack(push, 1)
+struct ChallengesController : ::pha::unity::MonoBehaviour {
+    bool field_20;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    Il2CppObject* challengeManagers;  // 0x28
+    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* field_50;  // 0x50
+    bool field_58;  // 0x58
+    uint8_t _pad_0x59[0x7];
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    int32_t field_80;  // 0x80
+    int32_t field_84;  // 0x84
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* field_90;  // 0x90
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChallengesController");
         return klass;
     }
-    static ::pha::game::ChallengesController* GetStatic__instance() {
-        return StaticClass().GetStaticField<::pha::game::ChallengesController*>("_instance");
-    }
-    void Finalize() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* Setup() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void CheckForEventChange(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckForEventChange", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    bool IsNewEvent() {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsNewEvent", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void GenerateNewDailyChallenges() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GenerateNewDailyChallenges", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void GenerateNewWeeklyChallenges() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GenerateNewWeeklyChallenges", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void GenerateDailyChallenge(int32_t a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GenerateDailyChallenge", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void GenerateWeeklyChallenge(int32_t a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GenerateWeeklyChallenge", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void GenerateUnlimitedChallenge(int32_t a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GenerateUnlimitedChallenge", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void GenerateWeeklyDifficultyChallenge() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GenerateWeeklyDifficultyChallenge", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    bool IsNonProgressionChallenge(::pha::game::ChallengeType a0) {
+    bool IsNonProgressionChallenge(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("IsNonProgressionChallenge", 1);
         if (!method) {
             return {};
         }
         return method.Invoke<bool>(this, a0);
     }
-    void ChangeChallengeProgression(::pha::game::ChallengeType a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeChallengeProgression", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SetChallengeProgression(::pha::game::ChallengeType a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetChallengeProgression", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    ::pha::game::Challenge* GetChallengeFromType(::pha::game::ChallengeType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetChallengeFromType", 1);
+    bool get_IgnoreChallengeTaskOverride() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreChallengeTaskOverride", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<::pha::game::Challenge*>(this, a0);
+        return method.Invoke<bool>(this);
     }
     static ::pha::game::ChallengesController* get_Instance() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
@@ -164,22 +76,108 @@ struct ChallengesController : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<::pha::game::ChallengesController*>();
     }
+    static int32_t SanitiseObjectiveMapVariant(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SanitiseObjectiveMapVariant", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    void RequestRefreshManagers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestRefreshManagers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RemoveManager(::pha::game::ChallengesManager* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveManager", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitialSetup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitialSetup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d3b__d2b__d23__d20__d1e__d28__d27__d25__d1f_* GetChallengeFromType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChallengeFromType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d3b__d2b__d23__d20__d1e__d28__d27__d25__d1f_*>(this, a0);
+    }
+    void set_IgnoreChallengeTaskOverride(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IgnoreChallengeTaskOverride", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetNextUpdateTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextUpdateTime", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void SetChallengeProgression(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChallengeProgression", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ChangeChallengeProgression(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeChallengeProgression", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Setup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void AddManager(::pha::game::ChallengesManager* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddManager", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(ChallengesController, challengeManagers) == 0x10, "ChallengesController.challengeManagers");
-static_assert(offsetof(ChallengesController, currentDailyChallenges) == 0x18, "ChallengesController.currentDailyChallenges");
-static_assert(offsetof(ChallengesController, currentWeeklyChallenges) == 0x20, "ChallengesController.currentWeeklyChallenges");
-static_assert(offsetof(ChallengesController, unlimitedChallenges) == 0x28, "ChallengesController.unlimitedChallenges");
-static_assert(offsetof(ChallengesController, currentWeeklyDifficultyChallenge) == 0x30, "ChallengesController.currentWeeklyDifficultyChallenge");
-static_assert(offsetof(ChallengesController, weeklyDifficultyChallengeValues) == 0x38, "ChallengesController.weeklyDifficultyChallengeValues");
-static_assert(offsetof(ChallengesController, dailyChallengeValues) == 0x40, "ChallengesController.dailyChallengeValues");
-static_assert(offsetof(ChallengesController, weeklyChallengeValues) == 0x48, "ChallengesController.weeklyChallengeValues");
-static_assert(offsetof(ChallengesController, unlimitedChallengeValues) == 0x50, "ChallengesController.unlimitedChallengeValues");
-static_assert(offsetof(ChallengesController, seasonalChallengeValues) == 0x58, "ChallengesController.seasonalChallengeValues");
-static_assert(offsetof(ChallengesController, todaysChallengeSeed) == 0x60, "ChallengesController.todaysChallengeSeed");
-static_assert(offsetof(ChallengesController, weeklyChallengeSeed) == 0x68, "ChallengesController.weeklyChallengeSeed");
-static_assert(offsetof(ChallengesController, currentUTCTime) == 0x70, "ChallengesController.currentUTCTime");
-static_assert(offsetof(ChallengesController, challengesToReward) == 0x78, "ChallengesController.challengesToReward");
-static_assert(sizeof(ChallengesController) == 0x80, "sizeof(ChallengesController)");
+static_assert(offsetof(ChallengesController, field_20) == 0x20, "ChallengesController.field_20");
+static_assert(offsetof(ChallengesController, challengeManagers) == 0x28, "ChallengesController.challengeManagers");
+static_assert(offsetof(ChallengesController, field_30) == 0x30, "ChallengesController.field_30");
+static_assert(offsetof(ChallengesController, field_38) == 0x38, "ChallengesController.field_38");
+static_assert(offsetof(ChallengesController, field_40) == 0x40, "ChallengesController.field_40");
+static_assert(offsetof(ChallengesController, field_48) == 0x48, "ChallengesController.field_48");
+static_assert(offsetof(ChallengesController, field_50) == 0x50, "ChallengesController.field_50");
+static_assert(offsetof(ChallengesController, field_58) == 0x58, "ChallengesController.field_58");
+static_assert(offsetof(ChallengesController, field_60) == 0x60, "ChallengesController.field_60");
+static_assert(offsetof(ChallengesController, field_68) == 0x68, "ChallengesController.field_68");
+static_assert(offsetof(ChallengesController, field_70) == 0x70, "ChallengesController.field_70");
+static_assert(offsetof(ChallengesController, field_78) == 0x78, "ChallengesController.field_78");
+static_assert(offsetof(ChallengesController, field_80) == 0x80, "ChallengesController.field_80");
+static_assert(offsetof(ChallengesController, field_84) == 0x84, "ChallengesController.field_84");
+static_assert(offsetof(ChallengesController, field_88) == 0x88, "ChallengesController.field_88");
+static_assert(offsetof(ChallengesController, field_90) == 0x90, "ChallengesController.field_90");
 
 }  // namespace pha::game

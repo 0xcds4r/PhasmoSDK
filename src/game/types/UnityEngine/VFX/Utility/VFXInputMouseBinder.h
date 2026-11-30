@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,23 +30,133 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_Utility_ExposedProperty;
-
-struct alignas(8) UnityEngine_VFX_Utility_VFXInputMouseBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_MouseLeftClickProperty;  // 0x28
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_MouseRightClickProperty;  // 0x30
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_PositionProperty;  // 0x38
-    ::pha::game::UnityEngine_VFX_Utility_ExposedProperty* m_VelocityProperty;  // 0x40
-    ::pha::unity::Camera* Target;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_VFX_Utility_VFXInputMouseBinder : ::pha::game::UnityEngine_VFX_Utility_VFXBinderBase {
+    Il2CppObject* m_MouseLeftClickProperty;  // 0x28
+    Il2CppObject* m_MouseRightClickProperty;  // 0x30
+    Il2CppObject* m_PositionProperty;  // 0x38
+    Il2CppObject* m_VelocityProperty;  // 0x40
+    Il2CppObject* Target;  // 0x48
     float Distance;  // 0x50
     bool SetVelocity;  // 0x54
     bool CheckLeftClick;  // 0x55
     bool CheckRightClick;  // 0x56
     uint8_t _pad_0x57[0x1];
-    ::pha::unity::Vector3 m_PreviousPosition;  // 0x58
-    uint8_t _tail_0x64[0x4];
+    Il2CppObject* m_PreviousPosition;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.Utility.VFXInputMouseBinder");
+        return klass;
+    }
+    Il2CppString* get_MouseLeftClickProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MouseLeftClickProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_MouseLeftClickProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MouseLeftClickProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_MouseRightClickProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MouseRightClickProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_MouseRightClickProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MouseRightClickProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_PositionProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PositionProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_PositionProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PositionProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_VelocityProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VelocityProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_VelocityProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_VelocityProperty", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UpdateBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBinding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsRightClickPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRightClickPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsLeftClickPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLeftClickPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* GetMousePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMousePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_Utility_VFXInputMouseBinder) == 0x68, "sizeof(UnityEngine_VFX_Utility_VFXInputMouseBinder)");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputMouseBinder, m_MouseLeftClickProperty) == 0x28, "UnityEngine_VFX_Utility_VFXInputMouseBinder.m_MouseLeftClickProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputMouseBinder, m_MouseRightClickProperty) == 0x30, "UnityEngine_VFX_Utility_VFXInputMouseBinder.m_MouseRightClickProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputMouseBinder, m_PositionProperty) == 0x38, "UnityEngine_VFX_Utility_VFXInputMouseBinder.m_PositionProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputMouseBinder, m_VelocityProperty) == 0x40, "UnityEngine_VFX_Utility_VFXInputMouseBinder.m_VelocityProperty");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputMouseBinder, Target) == 0x48, "UnityEngine_VFX_Utility_VFXInputMouseBinder.Target");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputMouseBinder, Distance) == 0x50, "UnityEngine_VFX_Utility_VFXInputMouseBinder.Distance");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputMouseBinder, SetVelocity) == 0x54, "UnityEngine_VFX_Utility_VFXInputMouseBinder.SetVelocity");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputMouseBinder, CheckLeftClick) == 0x55, "UnityEngine_VFX_Utility_VFXInputMouseBinder.CheckLeftClick");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputMouseBinder, CheckRightClick) == 0x56, "UnityEngine_VFX_Utility_VFXInputMouseBinder.CheckRightClick");
+static_assert(offsetof(UnityEngine_VFX_Utility_VFXInputMouseBinder, m_PreviousPosition) == 0x58, "UnityEngine_VFX_Utility_VFXInputMouseBinder.m_PreviousPosition");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,55 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UIR_ConvertMeshJobData : ::pha::il2cpp::Il2CppObject {
-    intptr_t vertSrc;  // 0x10
-    intptr_t vertDst;  // 0x18
-    int32_t vertCount;  // 0x20
-    ::pha::unity::Matrix4x4 transform;  // 0x24
-    int32_t transformUVs;  // 0x64
-    ::pha::unity::Color32 xformClipPages;  // 0x68
-    ::pha::unity::Color32 ids;  // 0x6c
-    ::pha::unity::Color32 addFlags;  // 0x70
-    ::pha::unity::Color32 opacityPage;  // 0x74
-    ::pha::unity::Color32 textCoreSettingsPage;  // 0x78
-    int32_t isText;  // 0x7c
-    float textureId;  // 0x80
-    uint8_t _pad_0x84[0x4];
-    intptr_t indexSrc;  // 0x88
-    intptr_t indexDst;  // 0x90
-    int32_t indexCount;  // 0x98
-    int32_t indexOffset;  // 0x9c
-    int32_t flipIndices;  // 0xa0
-    uint8_t _tail_0xa4[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_ConvertMeshJobData {
+    Il2CppObject* vertSrc;  // 0x0
+    Il2CppObject* vertDst;  // 0x8
+    int32_t vertCount;  // 0x10
+    Il2CppObject* transform;  // 0x14
+    uint8_t _pad_0x1c[0x38];
+    Il2CppObject* xformClipPages;  // 0x54
+    Il2CppObject* ids() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x58, sizeof(value)); return value; }
+    Il2CppObject* addFlags;  // 0x5c
+    Il2CppObject* opacityPage() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x60, sizeof(value)); return value; }
+    Il2CppObject* textCoreSettingsPage;  // 0x64
+    int32_t usesTextCoreSettings() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x68, sizeof(value)); return value; }
+    float textureId;  // 0x6c
+    int32_t gradientSettingsIndexOffset;  // 0x70
+    uint8_t _pad_0x74[0x4];
+    Il2CppObject* indexSrc;  // 0x78
+    Il2CppObject* indexDst;  // 0x80
+    int32_t indexCount;  // 0x88
+    int32_t indexOffset;  // 0x8c
+    int32_t flipIndices;  // 0x90
+    int32_t forceZ;  // 0x94
+    float positionZ;  // 0x98
+    int32_t remapUVs;  // 0x9c
+    Il2CppObject* atlasRect;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.ConvertMeshJobData");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_ConvertMeshJobData) == 0xa8, "sizeof(UnityEngine_UIElements_UIR_ConvertMeshJobData)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, vertSrc) == 0x0, "UnityEngine_UIElements_UIR_ConvertMeshJobData.vertSrc");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, vertDst) == 0x8, "UnityEngine_UIElements_UIR_ConvertMeshJobData.vertDst");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, vertCount) == 0x10, "UnityEngine_UIElements_UIR_ConvertMeshJobData.vertCount");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, transform) == 0x14, "UnityEngine_UIElements_UIR_ConvertMeshJobData.transform");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, xformClipPages) == 0x54, "UnityEngine_UIElements_UIR_ConvertMeshJobData.xformClipPages");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, addFlags) == 0x5c, "UnityEngine_UIElements_UIR_ConvertMeshJobData.addFlags");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, textCoreSettingsPage) == 0x64, "UnityEngine_UIElements_UIR_ConvertMeshJobData.textCoreSettingsPage");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, textureId) == 0x6c, "UnityEngine_UIElements_UIR_ConvertMeshJobData.textureId");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, gradientSettingsIndexOffset) == 0x70, "UnityEngine_UIElements_UIR_ConvertMeshJobData.gradientSettingsIndexOffset");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, indexSrc) == 0x78, "UnityEngine_UIElements_UIR_ConvertMeshJobData.indexSrc");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, indexDst) == 0x80, "UnityEngine_UIElements_UIR_ConvertMeshJobData.indexDst");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, indexCount) == 0x88, "UnityEngine_UIElements_UIR_ConvertMeshJobData.indexCount");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, indexOffset) == 0x8c, "UnityEngine_UIElements_UIR_ConvertMeshJobData.indexOffset");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, flipIndices) == 0x90, "UnityEngine_UIElements_UIR_ConvertMeshJobData.flipIndices");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, forceZ) == 0x94, "UnityEngine_UIElements_UIR_ConvertMeshJobData.forceZ");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, positionZ) == 0x98, "UnityEngine_UIElements_UIR_ConvertMeshJobData.positionZ");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, remapUVs) == 0x9c, "UnityEngine_UIElements_UIR_ConvertMeshJobData.remapUVs");
+static_assert(offsetof(UnityEngine_UIElements_UIR_ConvertMeshJobData, atlasRect) == 0xa0, "UnityEngine_UIElements_UIR_ConvertMeshJobData.atlasRect");
 
 }  // namespace pha::game

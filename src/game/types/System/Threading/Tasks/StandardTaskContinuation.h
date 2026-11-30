@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,27 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Threading_Tasks_Task;
-struct System_Threading_Tasks_TaskScheduler;
-
-struct alignas(8) System_Threading_Tasks_StandardTaskContinuation : ::pha::game::System_Threading_Tasks_TaskContinuation {
-    ::pha::game::System_Threading_Tasks_Task* m_task;  // 0x10
-    int32_t m_options;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::game::System_Threading_Tasks_TaskScheduler* m_taskScheduler;  // 0x20
+#pragma pack(push, 1)
+struct System_Threading_Tasks_StandardTaskContinuation : ::pha::game::System_Threading_Tasks_TaskContinuation {
+    Il2CppObject* m_task;  // 0x10
+    Il2CppObject* m_options;  // 0x18
+    Il2CppObject* m_taskScheduler;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.StandardTaskContinuation");
+        return klass;
+    }
+    void Run(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_StandardTaskContinuation) == 0x28, "sizeof(System_Threading_Tasks_StandardTaskContinuation)");
+static_assert(offsetof(System_Threading_Tasks_StandardTaskContinuation, m_task) == 0x10, "System_Threading_Tasks_StandardTaskContinuation.m_task");
+static_assert(offsetof(System_Threading_Tasks_StandardTaskContinuation, m_options) == 0x18, "System_Threading_Tasks_StandardTaskContinuation.m_options");
+static_assert(offsetof(System_Threading_Tasks_StandardTaskContinuation, m_taskScheduler) == 0x20, "System_Threading_Tasks_StandardTaskContinuation.m_taskScheduler");
 
 }  // namespace pha::game

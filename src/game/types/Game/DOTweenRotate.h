@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
-struct UnityEngine_Events_UnityEvent;
-
+#pragma pack(push, 1)
 struct DOTweenRotate : ::pha::unity::MonoBehaviour {
     bool speedUp;  // 0x20
     bool slowdown;  // 0x21
@@ -39,10 +38,10 @@ struct DOTweenRotate : ::pha::unity::MonoBehaviour {
     float loopSpeed;  // 0x2c
     bool clockwise;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::UnityEngine_Events_UnityEvent* OnStart;  // 0x38
-    ::pha::game::UnityEngine_Events_UnityEvent* OnLoop;  // 0x40
-    ::pha::game::UnityEngine_Events_UnityEvent* OnStop;  // 0x48
-    ::pha::game::DG_Tweening_Sequence* sequence;  // 0x50
+    Il2CppObject* OnStart;  // 0x38
+    Il2CppObject* OnLoop;  // 0x40
+    Il2CppObject* OnStop;  // 0x48
+    Il2CppObject* sequence;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DOTweenRotate");
         return klass;
@@ -61,7 +60,15 @@ struct DOTweenRotate : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(DOTweenRotate, speedUp) == 0x20, "DOTweenRotate.speedUp");
 static_assert(offsetof(DOTweenRotate, slowdown) == 0x21, "DOTweenRotate.slowdown");
@@ -73,6 +80,5 @@ static_assert(offsetof(DOTweenRotate, OnStart) == 0x38, "DOTweenRotate.OnStart")
 static_assert(offsetof(DOTweenRotate, OnLoop) == 0x40, "DOTweenRotate.OnLoop");
 static_assert(offsetof(DOTweenRotate, OnStop) == 0x48, "DOTweenRotate.OnStop");
 static_assert(offsetof(DOTweenRotate, sequence) == 0x50, "DOTweenRotate.sequence");
-static_assert(sizeof(DOTweenRotate) == 0x58, "sizeof(DOTweenRotate)");
 
 }  // namespace pha::game

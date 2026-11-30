@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_SceneManagement_SceneManagerAPI : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_SceneManagement_SceneManagerAPI : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SceneManagement.SceneManagerAPI");
+        return klass;
+    }
+    static Il2CppObject* get_ActiveAPI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ActiveAPI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_overrideAPI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_overrideAPI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* GetSceneByBuildIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSceneByBuildIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* LoadSceneAsyncByNameOrIndex(Il2CppString* a0, int32_t a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadSceneAsyncByNameOrIndex", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* UnloadSceneAsyncByNameOrIndex(Il2CppString* a0, int32_t a1, bool a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadSceneAsyncByNameOrIndex", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* LoadFirstScene(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFirstScene", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SceneManagement_SceneManagerAPI) == 0x10, "sizeof(UnityEngine_SceneManagement_SceneManagerAPI)");
+
 
 }  // namespace pha::game

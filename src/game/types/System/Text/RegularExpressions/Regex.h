@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/TimeSpan.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,30 +28,302 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Text_RegularExpressions_ExclusiveReference;
-struct System_Text_RegularExpressions_RegexCode;
-struct System_Text_RegularExpressions_RegexRunnerFactory;
-struct System_WeakReference_RegexReplacement_;
+struct Regex_CachedCodeEntry;
+struct Regex_CachedCodeEntryKey;
 
-struct alignas(8) System_Text_RegularExpressions_Regex : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_TimeSpan internalMatchTimeout;  // 0x10
-    ::pha::il2cpp::Il2CppString* pattern;  // 0x18
-    int32_t roptions;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Text_RegularExpressions_RegexRunnerFactory* factory;  // 0x28
-    ::pha::game::System_Collections_Hashtable* caps;  // 0x30
-    ::pha::game::System_Collections_Hashtable* capnames;  // 0x38
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* capslist;  // 0x40
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_Regex : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* internalMatchTimeout;  // 0x10
+    Il2CppString* pattern;  // 0x18
+    Il2CppObject* roptions;  // 0x20
+    Il2CppObject* factory;  // 0x28
+    Il2CppObject* caps;  // 0x30
+    Il2CppObject* capnames;  // 0x38
+    Il2CppString* capslist;  // 0x40
     int32_t capsize;  // 0x48
     uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_Text_RegularExpressions_ExclusiveReference* _runnerref;  // 0x50
-    ::pha::game::System_WeakReference_RegexReplacement_* _replref;  // 0x58
-    ::pha::game::System_Text_RegularExpressions_RegexCode* _code;  // 0x60
+    Il2CppObject* _runnerref;  // 0x50
+    Il2CppObject* _replref;  // 0x58
+    Il2CppObject* _code;  // 0x60
     bool _refsInitialized;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.Regex");
+        return klass;
+    }
+    ::pha::game::Regex_CachedCodeEntry* GetCachedCode(::pha::game::Regex_CachedCodeEntryKey* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedCode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Regex_CachedCodeEntry*>(this, a0, a1);
+    }
+    ::pha::game::Regex_CachedCodeEntry* GetCachedCodeEntryInternal(::pha::game::Regex_CachedCodeEntryKey* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCachedCodeEntryInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Regex_CachedCodeEntry*>(this, a0, a1);
+    }
+    void FillCacheDictionary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FillCacheDictionary", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool TryGetCacheValue(::pha::game::Regex_CachedCodeEntryKey* a0, ::pha::game::Regex_CachedCodeEntry* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetCacheValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool TryGetCacheValueSmall(::pha::game::Regex_CachedCodeEntryKey* a0, ::pha::game::Regex_CachedCodeEntry* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetCacheValueSmall", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static ::pha::game::Regex_CachedCodeEntry* LookupCachedAndPromote(::pha::game::Regex_CachedCodeEntryKey* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LookupCachedAndPromote", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::Regex_CachedCodeEntry*>(a0);
+    }
+    static bool IsMatch(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsMatch", {"System.String", "System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool IsMatch(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMatch", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    bool IsMatch(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsMatch", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsMatch(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsMatch", {"System.String", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static Il2CppObject* Match(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Match", {"System.String", "System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Match(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Match", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    Il2CppObject* Match(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Match", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Match(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Match", {"System.String", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* Matches(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Matches", {"System.String", "System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Matches(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Matches", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* Matches(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Matches", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    Il2CppObject* Matches(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Matches", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Matches(Il2CppString* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Matches", {"System.String", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppString* Replace(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Replace", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2);
+    }
+    static Il2CppString* Replace(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Replace", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1, a2, a3, a4);
+    }
+    Il2CppString* Replace(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Replace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* Replace(Il2CppString* a0, Il2CppString* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Replace", {"System.String", "System.String", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2, a3);
+    }
+    static Il2CppString* Split(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Split", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    Il2CppString* Split(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Split", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* Split(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Split", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    static void ValidateMatchTimeout(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateMatchTimeout", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* InitDefaultMatchTimeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitDefaultMatchTimeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_Options() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Options", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_RightToLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RightToLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GroupNameFromNumber(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GroupNameFromNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    int32_t GroupNumberFromName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GroupNumberFromName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void InitializeReferences() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeReferences", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Run(bool a0, int32_t a1, Il2CppString* a2, int32_t a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    bool UseOptionR() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseOptionR", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool UseOptionInvariant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseOptionInvariant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x69[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_Regex) == 0x70, "sizeof(System_Text_RegularExpressions_Regex)");
+static_assert(offsetof(System_Text_RegularExpressions_Regex, internalMatchTimeout) == 0x10, "System_Text_RegularExpressions_Regex.internalMatchTimeout");
+static_assert(offsetof(System_Text_RegularExpressions_Regex, pattern) == 0x18, "System_Text_RegularExpressions_Regex.pattern");
+static_assert(offsetof(System_Text_RegularExpressions_Regex, roptions) == 0x20, "System_Text_RegularExpressions_Regex.roptions");
+static_assert(offsetof(System_Text_RegularExpressions_Regex, factory) == 0x28, "System_Text_RegularExpressions_Regex.factory");
+static_assert(offsetof(System_Text_RegularExpressions_Regex, caps) == 0x30, "System_Text_RegularExpressions_Regex.caps");
+static_assert(offsetof(System_Text_RegularExpressions_Regex, capnames) == 0x38, "System_Text_RegularExpressions_Regex.capnames");
+static_assert(offsetof(System_Text_RegularExpressions_Regex, capslist) == 0x40, "System_Text_RegularExpressions_Regex.capslist");
+static_assert(offsetof(System_Text_RegularExpressions_Regex, capsize) == 0x48, "System_Text_RegularExpressions_Regex.capsize");
+static_assert(offsetof(System_Text_RegularExpressions_Regex, _runnerref) == 0x50, "System_Text_RegularExpressions_Regex._runnerref");
+static_assert(offsetof(System_Text_RegularExpressions_Regex, _replref) == 0x58, "System_Text_RegularExpressions_Regex._replref");
+static_assert(offsetof(System_Text_RegularExpressions_Regex, _code) == 0x60, "System_Text_RegularExpressions_Regex._code");
+static_assert(offsetof(System_Text_RegularExpressions_Regex, _refsInitialized) == 0x68, "System_Text_RegularExpressions_Regex._refsInitialized");
 
 }  // namespace pha::game

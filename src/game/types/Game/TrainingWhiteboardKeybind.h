@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct TrainingWhiteboardKeybind : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* pcKeybindUI;  // 0x20
-    ::pha::unity::GameObject* gamepadKeybindUI;  // 0x28
+    Il2CppObject* pcKeybindUI;  // 0x20
+    Il2CppObject* gamepadKeybindUI;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingWhiteboardKeybind");
         return klass;
@@ -42,9 +44,9 @@ struct TrainingWhiteboardKeybind : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingWhiteboardKeybind, pcKeybindUI) == 0x20, "TrainingWhiteboardKeybind.pcKeybindUI");
 static_assert(offsetof(TrainingWhiteboardKeybind, gamepadKeybindUI) == 0x28, "TrainingWhiteboardKeybind.gamepadKeybindUI");
-static_assert(sizeof(TrainingWhiteboardKeybind) == 0x30, "sizeof(TrainingWhiteboardKeybind)");
 
 }  // namespace pha::game

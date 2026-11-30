@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_Hashtable;
-struct Photon_Realtime_TypedLobby;
-
-struct alignas(8) Photon_Realtime_OpJoinRandomRoomParams : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::ExitGames_Client_Photon_Hashtable* ExpectedCustomRoomProperties;  // 0x10
+#pragma pack(push, 1)
+struct Photon_Realtime_OpJoinRandomRoomParams : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* ExpectedCustomRoomProperties;  // 0x10
     uint8_t ExpectedMaxPlayers;  // 0x18
-    uint8_t MatchingType;  // 0x19
-    uint8_t _pad_0x1a[0x6];
-    ::pha::game::Photon_Realtime_TypedLobby* TypedLobby;  // 0x20
-    ::pha::il2cpp::Il2CppString* SqlLobbyFilter;  // 0x28
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* ExpectedUsers;  // 0x30
+    Il2CppObject* MatchingType;  // 0x19
+    Il2CppObject* TypedLobby() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x20, sizeof(value)); return value; }
+    uint8_t _pad_0x21[0x7];
+    Il2CppString* SqlLobbyFilter;  // 0x28
+    Il2CppString* ExpectedUsers;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.OpJoinRandomRoomParams");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_OpJoinRandomRoomParams) == 0x38, "sizeof(Photon_Realtime_OpJoinRandomRoomParams)");
+static_assert(offsetof(Photon_Realtime_OpJoinRandomRoomParams, ExpectedCustomRoomProperties) == 0x10, "Photon_Realtime_OpJoinRandomRoomParams.ExpectedCustomRoomProperties");
+static_assert(offsetof(Photon_Realtime_OpJoinRandomRoomParams, ExpectedMaxPlayers) == 0x18, "Photon_Realtime_OpJoinRandomRoomParams.ExpectedMaxPlayers");
+static_assert(offsetof(Photon_Realtime_OpJoinRandomRoomParams, MatchingType) == 0x19, "Photon_Realtime_OpJoinRandomRoomParams.MatchingType");
+static_assert(offsetof(Photon_Realtime_OpJoinRandomRoomParams, SqlLobbyFilter) == 0x28, "Photon_Realtime_OpJoinRandomRoomParams.SqlLobbyFilter");
+static_assert(offsetof(Photon_Realtime_OpJoinRandomRoomParams, ExpectedUsers) == 0x30, "Photon_Realtime_OpJoinRandomRoomParams.ExpectedUsers");
 
 }  // namespace pha::game

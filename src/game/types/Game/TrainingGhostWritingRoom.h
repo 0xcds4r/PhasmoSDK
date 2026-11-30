@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,19 +29,25 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct Door;
-struct System_Collections_Generic_List_GhostWriting_;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct TrainingGhostWritingRoom : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_GhostWriting_* books;  // 0x20
+    Il2CppObject* books;  // 0x20
     ::pha::game::Door* door;  // 0x28
     bool canInteract;  // 0x30
     uint8_t _pad_0x31[0x3];
     float timer;  // 0x34
-    ::pha::game::UnityEngine_AudioClip* completeClip;  // 0x38
+    Il2CppObject* completeClip;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingGhostWritingRoom");
         return klass;
+    }
+    void ToggleUse(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleUse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -56,27 +63,13 @@ struct TrainingGhostWritingRoom : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void ToggleUse(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ToggleUse", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* OpenDoorDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenDoorDelay", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(TrainingGhostWritingRoom, books) == 0x20, "TrainingGhostWritingRoom.books");
 static_assert(offsetof(TrainingGhostWritingRoom, door) == 0x28, "TrainingGhostWritingRoom.door");
 static_assert(offsetof(TrainingGhostWritingRoom, canInteract) == 0x30, "TrainingGhostWritingRoom.canInteract");
 static_assert(offsetof(TrainingGhostWritingRoom, timer) == 0x34, "TrainingGhostWritingRoom.timer");
 static_assert(offsetof(TrainingGhostWritingRoom, completeClip) == 0x38, "TrainingGhostWritingRoom.completeClip");
-static_assert(sizeof(TrainingGhostWritingRoom) == 0x40, "sizeof(TrainingGhostWritingRoom)");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,109 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Graphic_;
-struct UnityEngine_Canvas;
-
-struct alignas(8) UnityEngine_UI_GraphicRaycaster : ::pha::game::UnityEngine_EventSystems_BaseRaycaster {
+#pragma pack(push, 1)
+struct UnityEngine_UI_GraphicRaycaster : ::pha::game::UnityEngine_EventSystems_BaseRaycaster {
     bool m_IgnoreReversedGraphics;  // 0x28
     uint8_t _pad_0x29[0x3];
-    int32_t m_BlockingObjects;  // 0x2c
-    ::pha::unity::LayerMask m_BlockingMask;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_Canvas* m_Canvas;  // 0x38
-    ::pha::game::System_Collections_Generic_List_Graphic_* m_RaycastResults;  // 0x40
+    ::pha::game::GraphicRaycaster_BlockingObjects m_BlockingObjects;  // 0x2c
+    Il2CppObject* m_BlockingMask;  // 0x30
+    Il2CppObject* m_Canvas;  // 0x38
+    Il2CppObject* m_RaycastResults;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.GraphicRaycaster");
+        return klass;
+    }
+    int32_t get_sortOrderPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sortOrderPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_renderOrderPriority() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_renderOrderPriority", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_ignoreReversedGraphics() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreReversedGraphics", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ignoreReversedGraphics(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ignoreReversedGraphics", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::GraphicRaycaster_BlockingObjects get_blockingObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blockingObjects", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::GraphicRaycaster_BlockingObjects>(this);
+    }
+    void set_blockingObjects(::pha::game::GraphicRaycaster_BlockingObjects a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_blockingObjects", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_blockingMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_blockingMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_blockingMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_blockingMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_canvas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canvas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Raycast(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_eventCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void Raycast(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_GraphicRaycaster) == 0x48, "sizeof(UnityEngine_UI_GraphicRaycaster)");
+static_assert(offsetof(UnityEngine_UI_GraphicRaycaster, m_IgnoreReversedGraphics) == 0x28, "UnityEngine_UI_GraphicRaycaster.m_IgnoreReversedGraphics");
+static_assert(offsetof(UnityEngine_UI_GraphicRaycaster, m_BlockingObjects) == 0x2c, "UnityEngine_UI_GraphicRaycaster.m_BlockingObjects");
+static_assert(offsetof(UnityEngine_UI_GraphicRaycaster, m_BlockingMask) == 0x30, "UnityEngine_UI_GraphicRaycaster.m_BlockingMask");
+static_assert(offsetof(UnityEngine_UI_GraphicRaycaster, m_Canvas) == 0x38, "UnityEngine_UI_GraphicRaycaster.m_Canvas");
+static_assert(offsetof(UnityEngine_UI_GraphicRaycaster, m_RaycastResults) == 0x40, "UnityEngine_UI_GraphicRaycaster.m_RaycastResults");
 
 }  // namespace pha::game

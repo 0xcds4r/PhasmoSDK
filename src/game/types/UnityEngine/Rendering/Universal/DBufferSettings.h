@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,16 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_DBufferSettings : ::pha::il2cpp::Il2CppObject {
-    int32_t surfaceData;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DBufferSettings : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* surfaceData;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DBufferSettings");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DBufferSettings) == 0x18, "sizeof(UnityEngine_Rendering_Universal_DBufferSettings)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DBufferSettings, surfaceData) == 0x10, "UnityEngine_Rendering_Universal_DBufferSettings.surfaceData");
 
 }  // namespace pha::game

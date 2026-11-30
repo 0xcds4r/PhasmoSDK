@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,35 +28,73 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Serialization_Formatters_Binary_BinaryTypeEnum;
-struct System_Runtime_Serialization_Formatters_Binary_ParseRecord;
-struct System_Type;
-
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_ObjectProgress : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_ObjectProgress : ::pha::il2cpp::Il2CppObject {
     bool isInitial;  // 0x10
     uint8_t _pad_0x11[0x3];
     int32_t count;  // 0x14
-    int32_t expectedType;  // 0x18
-    uint8_t _pad_0x1c[0x4];
+    Il2CppObject* expectedType;  // 0x18
     Il2CppObject* expectedTypeInformation;  // 0x20
-    ::pha::il2cpp::Il2CppString* name;  // 0x28
-    int32_t objectTypeEnum;  // 0x30
-    int32_t memberTypeEnum;  // 0x34
-    int32_t memberValueEnum;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    ::pha::game::System_Type* dtType;  // 0x40
+    Il2CppString* name;  // 0x28
+    Il2CppObject* objectTypeEnum;  // 0x30
+    Il2CppObject* memberTypeEnum() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    Il2CppObject* memberValueEnum;  // 0x38
+    Il2CppObject* dtType;  // 0x40
     int32_t numItems;  // 0x48
-    int32_t binaryTypeEnum;  // 0x4c
-    Il2CppObject* typeInformation;  // 0x50
+    Il2CppObject* binaryTypeEnum;  // 0x4c
+    Il2CppObject* typeInformation() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
+    uint8_t _pad_0x54[0x4];
     int32_t nullCount;  // 0x58
     int32_t memberLength;  // 0x5c
-    Il2CppArray<::pha::game::System_Runtime_Serialization_Formatters_Binary_BinaryTypeEnum*>* binaryTypeEnumA;  // 0x60
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* typeInformationA;  // 0x68
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* memberNames;  // 0x70
-    Il2CppArray<::pha::game::System_Type*>* memberTypes;  // 0x78
-    ::pha::game::System_Runtime_Serialization_Formatters_Binary_ParseRecord* pr;  // 0x80
+    Il2CppObject* binaryTypeEnumA;  // 0x60
+    Il2CppObject* typeInformationA;  // 0x68
+    Il2CppString* memberNames;  // 0x70
+    Il2CppObject* memberTypes;  // 0x78
+    Il2CppObject* pr;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.ObjectProgress");
+        return klass;
+    }
+    void Init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ArrayCountIncrement(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ArrayCountIncrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetNext(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNext", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress) == 0x88, "sizeof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, isInitial) == 0x10, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.isInitial");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, count) == 0x14, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.count");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, expectedType) == 0x18, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.expectedType");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, expectedTypeInformation) == 0x20, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.expectedTypeInformation");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, name) == 0x28, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.name");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, objectTypeEnum) == 0x30, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.objectTypeEnum");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, memberValueEnum) == 0x38, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.memberValueEnum");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, dtType) == 0x40, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.dtType");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, numItems) == 0x48, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.numItems");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, binaryTypeEnum) == 0x4c, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.binaryTypeEnum");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, nullCount) == 0x58, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.nullCount");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, memberLength) == 0x5c, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.memberLength");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, binaryTypeEnumA) == 0x60, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.binaryTypeEnumA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, typeInformationA) == 0x68, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.typeInformationA");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, memberNames) == 0x70, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.memberNames");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, memberTypes) == 0x78, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.memberTypes");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_ObjectProgress, pr) == 0x80, "System_Runtime_Serialization_Formatters_Binary_ObjectProgress.pr");
 
 }  // namespace pha::game

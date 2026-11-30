@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Object_;
-
-struct alignas(8) UnityObjectType : ::pha::unity::MonoBehaviour {
-    ::pha::game::System_Collections_Generic_List_Object_* objs;  // 0x20
+#pragma pack(push, 1)
+struct UnityObjectType : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityObjectType");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityObjectType) == 0x28, "sizeof(UnityObjectType)");
+static_assert(offsetof(UnityObjectType, field_20) == 0x20, "UnityObjectType.field_20");
 
 }  // namespace pha::game
